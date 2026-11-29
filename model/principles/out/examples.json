@@ -1,0 +1,683 @@
+{
+ "third-graders-leaderboard": {
+  "pattern": "Timed practice race with a class leaderboard",
+  "principles": [
+   "worked-examples",
+   "retrieval-practice",
+   "competition-leaderboards",
+   "mastery-learning"
+  ],
+  "assumptions": [
+   "prior_attainment read as novice (assumed): content is above the learners' grade and prior attainment on it was not given"
+  ],
+  "required_unknown": [],
+  "narrative_unknown_no_check_run": [
+   "motivation_orientation",
+   "task_interest",
+   "goal_horizon",
+   "stereotype_threat_context"
+  ],
+  "intake_warnings": [
+   {
+    "check": "difficulty-mismatch-above",
+    "message": "difficulty mismatch: content above the learners' grade; calibrate starting difficulty to the learners, not the content's grade, and expect low early success",
+    "evidence_level": 2,
+    "basis": "roadmap sections 3 and 4 (difficulty mismatch is a level-2 output of the user model)",
+    "driven_by": {
+     "content_vs_grade": "above"
+    }
+   }
+  ],
+  "flags": [
+   {
+    "principle": "competition-leaderboards",
+    "condition": "lb-children-public",
+    "severity": "violated",
+    "direction": "harms_other_outcome",
+    "effect": "for children under 12 avoid public individual ranking and prizes for completion; prefer informational feedback and team scores",
+    "evidence_level": 1,
+    "basis": "wiki gamification, child row [-S, ~M]",
+    "phases": [
+     "Practice race"
+    ],
+    "driven_by": {
+     "age_band": "child_6_11"
+    },
+    "feature": "public_ranking"
+   },
+   {
+    "principle": "retrieval-practice",
+    "condition": "retrieval-novice-fail",
+    "severity": "at_risk",
+    "direction": "shrinks",
+    "effect": "learners who fail most recall attempts gain little; give a brief study pass or cues first so most attempts succeed",
+    "evidence_level": 1,
+    "basis": "wiki retrieval-practice, new-to-material row [~M, ~M, +M, ~M]",
+    "phases": [
+     "Practice race"
+    ],
+    "driven_by": {
+     "prior_attainment": "novice"
+    },
+    "feature": null
+   },
+   {
+    "principle": "retrieval-practice",
+    "condition": "retrieval-young",
+    "severity": "at_risk",
+    "direction": "shrinks",
+    "effect": "found across ages, but smaller in elementary school than at university",
+    "evidence_level": 1,
+    "basis": "wiki retrieval-practice, ages row [+M, +M, +M, +W]",
+    "phases": [
+     "Practice race"
+    ],
+    "driven_by": {
+     "age_band": "child_6_11"
+    },
+    "feature": null
+   }
+  ],
+  "ask_only_what_matters": [
+   {
+    "field": "motivation_orientation",
+    "kind": "narrative",
+    "would_switch_on": {
+     "intrinsic": [
+      "competition-leaderboards: lb-intrinsic (violated, level 1)",
+      "competition-leaderboards: lb-intrinsic-ranking (at_risk, level 0)"
+     ]
+    }
+   },
+   {
+    "field": "anxiety",
+    "kind": "estimate",
+    "would_switch_on": {
+     "high": [
+      "competition-leaderboards: lb-timed-anxiety (at_risk, level 3)",
+      "retrieval-practice: retrieval-anxiety-timed (at_risk, level 3)",
+      "retrieval-practice: retrieval-anxiety (at_risk, level 1)"
+     ]
+    }
+   },
+   {
+    "field": "delayed_checks_planned",
+    "kind": "calibration",
+    "would_switch_on": {
+     "no": [
+      "retrieval-practice: retrieval-no-delayed-check (at_risk, level 1)"
+     ]
+    }
+   },
+   {
+    "field": "goal_horizon",
+    "kind": "narrative",
+    "would_switch_on": {
+     "immediate": [
+      "retrieval-practice: retrieval-horizon-immediate (at_risk, level 1)"
+     ]
+    }
+   },
+   {
+    "field": "prior_spread",
+    "kind": "estimate",
+    "would_switch_on": {
+     "wide": [
+      "worked-examples: we-wide-spread (at_risk, level 1)"
+     ]
+    }
+   },
+   {
+    "field": "sequencing_control",
+    "kind": "calibration",
+    "would_switch_on": {
+     "learner": [
+      "retrieval-practice: retrieval-learner-order (at_risk, level 1)"
+     ]
+    }
+   },
+   {
+    "field": "self_efficacy",
+    "kind": "estimate",
+    "would_switch_on": {
+     "low": [
+      "competition-leaderboards: lb-low-confidence (at_risk, level 0)"
+     ]
+    }
+   }
+  ],
+  "tensions": [
+   {
+    "a": "retrieval-practice",
+    "b": "worked-examples",
+    "kind": "practice_time",
+    "evidence_level": 0,
+    "reason": "for novices, examples come first and retrieval of the procedure later; both draw on the same session time."
+   }
+  ],
+  "model": {
+   "not_represented": [],
+   "represented": {
+    "worked-examples": {
+     "level": 1,
+     "partial": false,
+     "mechanisms": [
+      "cognitive-load (proposed, rung C1)"
+     ],
+     "checks": [
+      "P4: failing 0/5"
+     ],
+     "circularity": "yes"
+    },
+    "retrieval-practice": {
+     "level": 1,
+     "partial": false,
+     "mechanisms": [
+      "item-memory (adopted, rung C0)",
+      "spacing (adopted, rung C0)"
+     ],
+     "checks": [
+      "P9: target in doubt 4/5"
+     ],
+     "circularity": "yes"
+    },
+    "competition-leaderboards": {
+     "level": 1,
+     "partial": true,
+     "mechanisms": [
+      "self-concept-comparison (proposed, rung C1)",
+      "goals-behaviour (adopted, rung C0)"
+     ],
+     "checks": [],
+     "circularity": "unknown"
+    },
+    "mastery-learning": {
+     "level": 1,
+     "partial": false,
+     "mechanisms": [
+      "state-estimation (proposed, rung C1)",
+      "known-state (adopted, rung C0)"
+     ],
+     "checks": [
+      "P12: failing, out of reach 0/5"
+     ],
+     "circularity": "no"
+    }
+   }
+  }
+ },
+ "adults-timed-retrieval": {
+  "pattern": "Timed spaced flashcards with streaks and a leaderboard",
+  "principles": [
+   "retrieval-practice",
+   "spacing",
+   "interleaving",
+   "competition-leaderboards"
+  ],
+  "assumptions": [],
+  "required_unknown": [],
+  "narrative_unknown_no_check_run": [
+   "stereotype_threat_context"
+  ],
+  "intake_warnings": [],
+  "flags": [
+   {
+    "principle": "competition-leaderboards",
+    "condition": "lb-intrinsic",
+    "severity": "violated",
+    "direction": "harms_other_outcome",
+    "effect": "expected rewards for doing an interesting task undermine later free-choice motivation (d about -0.28 to -0.40 by contingency)",
+    "evidence_level": 1,
+    "basis": "wiki gamification, already-interesting row [~S, ~S]; Deci et al. 1999 (L1 row 52)",
+    "phases": [
+     "Streaks and ranking"
+    ],
+    "driven_by": {
+     "motivation_orientation": "intrinsic"
+    },
+    "feature": "points_for_completion"
+   },
+   {
+    "principle": "interleaving",
+    "condition": "interleave-not-confusable",
+    "severity": "violated",
+    "direction": "null",
+    "effect": "if the kinds are easy to tell apart there is nothing to discriminate; keep blocks",
+    "evidence_level": 1,
+    "basis": "wiki interleaving, low-similarity row [~M, ~M]; Brunmair & Richter 2019",
+    "phases": [
+     "Mixed decks"
+    ],
+    "driven_by": {
+     "content_confusable": "no"
+    },
+    "feature": null
+   },
+   {
+    "principle": "interleaving",
+    "condition": "interleave-word-lists",
+    "severity": "violated",
+    "direction": "reverses",
+    "effect": "interleaving reversed for word lists and does not help prose passages (pooled g about -0.39 for words in Brunmair & Richter)",
+    "evidence_level": 1,
+    "basis": "wiki interleaving, prose and word-list rows [-M, -M]; L1 row 32",
+    "phases": [
+     "Mixed decks"
+    ],
+    "driven_by": {
+     "content_type": "word_lists"
+    },
+    "feature": null
+   },
+   {
+    "principle": "interleaving",
+    "condition": "interleave-learner-order",
+    "severity": "at_risk",
+    "direction": "shrinks",
+    "effect": "learners do not choose to mix; build it into materials or software",
+    "evidence_level": 1,
+    "basis": "wiki interleaving, self-paced row [+S, ~M]",
+    "phases": [
+     "Mixed decks"
+    ],
+    "driven_by": {
+     "sequencing_control": "learner"
+    },
+    "feature": null
+   },
+   {
+    "principle": "retrieval-practice",
+    "condition": "retrieval-learner-order",
+    "severity": "at_risk",
+    "direction": "shrinks",
+    "effect": "left alone most learners reread rather than test themselves; quizzes must be built in",
+    "evidence_level": 1,
+    "basis": "wiki retrieval-practice, self-study row [~M]",
+    "phases": [
+     "Daily review"
+    ],
+    "driven_by": {
+     "sequencing_control": "learner"
+    },
+    "feature": null
+   },
+   {
+    "principle": "spacing",
+    "condition": "spacing-learner-order",
+    "severity": "at_risk",
+    "direction": "shrinks",
+    "effect": "left to choose, learners mass their study and judge massing better; the spacing has to be scheduled by the course or software",
+    "evidence_level": 1,
+    "basis": "wiki spaced-learning, self-study row [~M, ~M, +W]; Kornell & Bjork 2008 (10.1111/j.1467-9280.2008.02127.x)",
+    "phases": [
+     "Daily review"
+    ],
+    "driven_by": {
+     "sequencing_control": "learner"
+    },
+    "feature": null
+   },
+   {
+    "principle": "competition-leaderboards",
+    "condition": "lb-intrinsic-ranking",
+    "severity": "at_risk",
+    "direction": "harms_other_outcome",
+    "effect": "an extrinsic, comparative feature on a self-motivated population (roadmap narrative check); the wiki holds no claim comparing a public leaderboard with private progress",
+    "evidence_level": 0,
+    "basis": "roadmap section 3 example check; wiki gamification 'not settled' note",
+    "phases": [
+     "Streaks and ranking"
+    ],
+    "driven_by": {
+     "motivation_orientation": "intrinsic"
+    },
+    "feature": "public_ranking"
+   }
+  ],
+  "ask_only_what_matters": [
+   {
+    "field": "anxiety",
+    "kind": "estimate",
+    "would_switch_on": {
+     "high": [
+      "retrieval-practice: retrieval-anxiety-timed (at_risk, level 3)",
+      "retrieval-practice: retrieval-anxiety (at_risk, level 1)"
+     ]
+    }
+   }
+  ],
+  "tensions": [],
+  "model": {
+   "not_represented": [],
+   "represented": {
+    "retrieval-practice": {
+     "level": 1,
+     "partial": false,
+     "mechanisms": [
+      "item-memory (adopted, rung C0)",
+      "spacing (adopted, rung C0)"
+     ],
+     "checks": [
+      "P9: target in doubt 4/5"
+     ],
+     "circularity": "yes"
+    },
+    "spacing": {
+     "level": 1,
+     "partial": false,
+     "mechanisms": [
+      "spacing (adopted, rung C0)",
+      "item-memory (adopted, rung C0)",
+      "memory-forgetting (proposed, rung C1)"
+     ],
+     "checks": [
+      "SP1: target in doubt 3/5"
+     ],
+     "circularity": "yes"
+    },
+    "interleaving": {
+     "level": 1,
+     "partial": false,
+     "mechanisms": [
+      "discrimination (adopted, rung C1)",
+      "spacing (adopted, rung C0)"
+     ],
+     "checks": [
+      "IL1: failing, out of reach 0/5"
+     ],
+     "circularity": "yes"
+    },
+    "competition-leaderboards": {
+     "level": 1,
+     "partial": true,
+     "mechanisms": [
+      "self-concept-comparison (proposed, rung C1)",
+      "goals-behaviour (adopted, rung C0)"
+     ],
+     "checks": [],
+     "circularity": "unknown"
+    }
+   }
+  }
+ },
+ "mixed-class-worked-examples": {
+  "pattern": "Worked examples, fading, mixed practice, mastery check",
+  "principles": [
+   "worked-examples",
+   "self-explanation",
+   "split-attention",
+   "fading",
+   "scaffolding",
+   "interleaving",
+   "retrieval-practice",
+   "mastery-learning",
+   "feedback-type"
+  ],
+  "assumptions": [],
+  "required_unknown": [],
+  "narrative_unknown_no_check_run": [
+   "motivation_orientation",
+   "task_interest",
+   "goal_horizon",
+   "stereotype_threat_context"
+  ],
+  "intake_warnings": [],
+  "flags": [
+   {
+    "principle": "interleaving",
+    "condition": "interleave-children",
+    "severity": "at_risk",
+    "direction": "shrinks",
+    "effect": "effect sizes come mostly from university samples; school evidence is thin (one seventh-grade classroom study positive)",
+    "evidence_level": 1,
+    "basis": "wiki interleaving, children row [~M, ~W, +M]",
+    "phases": [
+     "Mixed practice"
+    ],
+    "driven_by": {
+     "age_band": "adolescent"
+    },
+    "feature": null
+   },
+   {
+    "principle": "interleaving",
+    "condition": "interleave-no-delayed-check",
+    "severity": "at_risk",
+    "direction": "looks_worse_short_term",
+    "effect": "judged without a delayed mixed check, mixed practice looks worse than blocking and its benefit is never seen",
+    "evidence_level": 1,
+    "basis": "wiki interleaving, immediate-test row [+S, ~M, +M, +W]",
+    "phases": [
+     "Mixed practice"
+    ],
+    "driven_by": {
+     "delayed_checks_planned": "no"
+    },
+    "feature": null
+   },
+   {
+    "principle": "retrieval-practice",
+    "condition": "retrieval-no-delayed-check",
+    "severity": "at_risk",
+    "direction": "looks_worse_short_term",
+    "effect": "the benefit is on a delayed test; with no delayed check it is never observed and restudy can look as good",
+    "evidence_level": 1,
+    "basis": "wiki retrieval-practice, same-day row [~M, ~M]; Rowland 2014",
+    "phases": [
+     "Mixed practice"
+    ],
+    "driven_by": {
+     "delayed_checks_planned": "no"
+    },
+    "feature": null
+   },
+   {
+    "principle": "worked-examples",
+    "condition": "we-mixed-class",
+    "severity": "at_risk",
+    "direction": "shrinks",
+    "effect": "in a mixed class full examples suit the less-prepared; give completion examples to those with more prior knowledge, checked on an unsupported changed problem",
+    "evidence_level": 1,
+    "basis": "wiki worked-examples, varied-prior-knowledge row [+M, ~M]",
+    "phases": [
+     "Study examples"
+    ],
+    "driven_by": {
+     "prior_attainment": "mixed"
+    },
+    "feature": null
+   },
+   {
+    "principle": "worked-examples",
+    "condition": "we-wide-spread",
+    "severity": "at_risk",
+    "direction": "shrinks",
+    "effect": "a single level of guidance cannot suit a wide spread of prior knowledge (expertise reversal at the top of the spread)",
+    "evidence_level": 1,
+    "basis": "same as we-mixed-class",
+    "phases": [
+     "Study examples"
+    ],
+    "driven_by": {
+     "prior_spread": "wide"
+    },
+    "feature": null
+   }
+  ],
+  "ask_only_what_matters": [
+   {
+    "field": "anxiety",
+    "kind": "estimate",
+    "would_switch_on": {
+     "high": [
+      "retrieval-practice: retrieval-anxiety (at_risk, level 1)"
+     ]
+    }
+   },
+   {
+    "field": "goal_horizon",
+    "kind": "narrative",
+    "would_switch_on": {
+     "immediate": [
+      "interleaving: interleave-horizon-immediate (at_risk, level 1)",
+      "retrieval-practice: retrieval-horizon-immediate (at_risk, level 1)"
+     ]
+    }
+   },
+   {
+    "field": "reading_level",
+    "kind": "estimate",
+    "would_switch_on": {
+     "low": [
+      "self-explanation: se-low-literacy (at_risk, level 1)"
+     ]
+    }
+   },
+   {
+    "field": "self_efficacy",
+    "kind": "estimate",
+    "would_switch_on": {
+     "low": [
+      "feedback-type: fbtype-low-confidence (at_risk, level 1)"
+     ]
+    }
+   },
+   {
+    "field": "sequencing_control",
+    "kind": "calibration",
+    "would_switch_on": {
+     "learner": [
+      "interleaving: interleave-learner-order (at_risk, level 1)",
+      "retrieval-practice: retrieval-learner-order (at_risk, level 1)"
+     ]
+    }
+   },
+   {
+    "field": "stereotype_threat_context",
+    "kind": "narrative",
+    "would_switch_on": {
+     "yes": [
+      "feedback-type: fbtype-stereotype (at_risk, level 1)"
+     ]
+    }
+   }
+  ],
+  "tensions": [
+   {
+    "a": "mastery-learning",
+    "b": "interleaving",
+    "kind": "sequence",
+    "evidence_level": 0,
+    "reason": "unit-by-unit mastery keeps practice blocked by type; interleaving mixes earlier types into later sets. Resolve by mixing earlier types into review sets after each unit's criterion."
+   },
+   {
+    "a": "retrieval-practice",
+    "b": "worked-examples",
+    "kind": "practice_time",
+    "evidence_level": 0,
+    "reason": "for novices, examples come first and retrieval of the procedure later; both draw on the same session time."
+   }
+  ],
+  "model": {
+   "not_represented": [
+    "self-explanation"
+   ],
+   "represented": {
+    "worked-examples": {
+     "level": 1,
+     "partial": false,
+     "mechanisms": [
+      "cognitive-load (proposed, rung C1)"
+     ],
+     "checks": [
+      "P4: failing 0/5"
+     ],
+     "circularity": "yes"
+    },
+    "split-attention": {
+     "level": 1,
+     "partial": false,
+     "mechanisms": [
+      "cognitive-load (proposed, rung C1)"
+     ],
+     "checks": [
+      "D1: failing, out of reach 0/5"
+     ],
+     "circularity": "no"
+    },
+    "fading": {
+     "level": 1,
+     "partial": false,
+     "mechanisms": [
+      "cognitive-load (proposed, rung C1)"
+     ],
+     "checks": [
+      "P4: failing 0/5"
+     ],
+     "circularity": "yes"
+    },
+    "scaffolding": {
+     "level": 1,
+     "partial": false,
+     "mechanisms": [
+      "help-seeking-gaming (adopted, rung C2)",
+      "cognitive-load (proposed, rung C1)"
+     ],
+     "checks": [
+      "Z1: failing, out of reach 0/5",
+      "Z3: failing, out of reach 0/5"
+     ],
+     "circularity": "partly"
+    },
+    "interleaving": {
+     "level": 1,
+     "partial": false,
+     "mechanisms": [
+      "discrimination (adopted, rung C1)",
+      "spacing (adopted, rung C0)"
+     ],
+     "checks": [
+      "IL1: failing, out of reach 0/5"
+     ],
+     "circularity": "yes"
+    },
+    "retrieval-practice": {
+     "level": 1,
+     "partial": false,
+     "mechanisms": [
+      "item-memory (adopted, rung C0)",
+      "spacing (adopted, rung C0)"
+     ],
+     "checks": [
+      "P9: target in doubt 4/5"
+     ],
+     "circularity": "yes"
+    },
+    "mastery-learning": {
+     "level": 1,
+     "partial": false,
+     "mechanisms": [
+      "state-estimation (proposed, rung C1)",
+      "known-state (adopted, rung C0)"
+     ],
+     "checks": [
+      "P12: failing, out of reach 0/5"
+     ],
+     "circularity": "no"
+    },
+    "feedback-type": {
+     "level": 1,
+     "partial": true,
+     "mechanisms": [
+      "misconceptions (adopted, rung C1)",
+      "attribution-persistence (adopted, rung C0)"
+     ],
+     "checks": [
+      "RF1: failing, out of reach 0/5"
+     ],
+     "circularity": "yes"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1475 @@
+{
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "rows": {
+  "B1": {
+   "head_g": 0.4898590036478409,
+   "edit_g": 0.5243963139492047,
+   "head_sign": "+",
+   "edit_sign": "+",
+   "head_verdict": "PASS",
+   "edit_verdict": "PASS",
+   "change_D": {
+    "mean": 0.007112500000000003,
+    "se": 0.0020731166151473474,
+    "k": 2.0,
+    "sign": "+",
+    "n": 10
+   },
+   "identical": false,
+   "head_z": -0.7735636963703901,
+   "edit_z": -0.6405108877329513,
+   "abs_z_change": -0.13305280863743885
+  },
+  "B1_0d": {
+   "head_g": -0.3230012091217036,
+   "edit_g": -0.28409839400501236,
+   "head_sign": "-",
+   "edit_sign": "-",
+   "head_verdict": "PASS",
+   "edit_verdict": "PASS",
+   "change_D": {
+    "mean": 0.007100000000000014,
+    "se": 0.00223583892408296,
+    "k": 2.0,
+    "sign": "+",
+    "n": 10
+   },
+   "identical": false
+  },
+  "B2": {
+   "head_g": 0.02864401424862294,
+   "edit_g": 0.00866247210492313,
+   "head_sign": "+",
+   "edit_sign": "0",
+   "head_verdict": "PASS",
+   "edit_verdict": "FAIL (no effect)",
+   "change_D": {
+    "mean": -0.003312499999999996,
+    "se": 0.0013652113694711658,
+    "k": 2.0,
+    "sign": "-",
+    "n": 10
+   },
+   "identical": false,
+   "head_z": -1.439022467829993,
+   "edit_z": -1.4880211413533522,
+   "abs_z_change": 0.04899867352335918
+  },
+  "B3": {
+   "head_g": 0.08236638557206445,
+   "edit_g": 0.0913586103430962,
+   "head_sign": "+",
+   "edit_sign": "+",
+   "head_verdict": "PASS",
+   "edit_verdict": "PASS",
+   "change_D": {
+    "mean": 0.0019499999999999852,
+    "se": 0.0016909378561417695,
+    "k": 2.0,
+    "sign": "0",
+    "n": 10
+   },
+   "identical": false,
+   "head_z": 0.011524399067715196,
+   "edit_z": 0.03381681535966354,
+   "abs_z_change": 0.022292416291948346
+  },
+  "B4": {
+   "head_g": -0.004406810375583961,
+   "edit_g": -0.002847864866503154,
+   "head_sign": "0",
+   "edit_sign": "0",
+   "head_verdict": "PASS",
+   "edit_verdict": "PASS",
+   "change_D": {
+    "mean": 0.0004937499999999983,
+    "se": 0.001432977487320252,
+    "k": 2.0,
+    "sign": "0",
+    "n": 10
+   },
+   "identical": false,
+   "head_z": -0.14935225580182604,
+   "edit_z": -0.14329164651253878,
+   "abs_z_change": -0.006060609289287255
+  },
+  "B5": {
+   "head_g": 0.10216905143134018,
+   "edit_g": 0.12741659636874525,
+   "head_sign": "+",
+   "edit_sign": "+",
+   "head_verdict": "PASS",
+   "edit_verdict": "PASS",
+   "change_D": {
+    "mean": 0.005037499999999998,
+    "se": 0.0011982046755226962,
+    "k": 2.0,
+    "sign": "+",
+    "n": 10
+   },
+   "identical": false,
+   "head_z": -1.6418319581150835,
+   "edit_z": -1.6041954188411696,
+   "abs_z_change": -0.03763653927391397
+  },
+  "B6_novice": {
+   "head_g": 0.20582184377449128,
+   "edit_g": 0.1472556558063362,
+   "head_sign": "+",
+   "edit_sign": "+",
+   "head_verdict": "PASS",
+   "edit_verdict": "PASS",
+   "change_D": {
+    "mean": -0.0051305970149253845,
+    "se": 0.00294309331906005,
+    "k": 2.0,
+    "sign": "0",
+    "n": 10
+   },
+   "identical": false,
+   "head_z": -0.8928539024628117,
+   "edit_z": -0.9823666718049021,
+   "abs_z_change": 0.0895127693420904
+  },
+  "B6_reversal": {
+   "head_g": -0.10107882145619784,
+   "edit_g": -0.14054724670359495,
+   "head_sign": "-",
+   "edit_sign": "-",
+   "head_verdict": "PASS",
+   "edit_verdict": "PASS",
+   "change_D": {
+    "mean": -0.003910756368533255,
+    "se": 0.005970387984323059,
+    "k": 2.0,
+    "sign": "0",
+    "n": 10
+   },
+   "identical": false,
+   "head_z": 1.697157036301386,
+   "edit_z": 1.6566725535987263,
+   "abs_z_change": -0.040484482702659585
+  },
+  "B7": {
+   "head_g": 0.29671984828013886,
+   "edit_g": 0.28982269291239204,
+   "head_sign": "+",
+   "edit_sign": "+",
+   "head_verdict": "PASS",
+   "edit_verdict": "PASS",
+   "change_D": {
+    "mean": -0.0004249999999999934,
+    "se": 0.0006047985201701478,
+    "k": 2.0,
+    "sign": "0",
+    "n": 10
+   },
+   "identical": false
+  },
+  "B8": {
+   "head_g": -0.022636677377206538,
+   "edit_g": -0.07312244509663002,
+   "head_sign": "-",
+   "edit_sign": "-",
+   "head_verdict": "PASS",
+   "edit_verdict": "PASS",
+   "change_D": {
+    "mean": -0.009250000000000008,
+    "se": 0.002329349277278006,
+    "k": 2.0,
+    "sign": "-",
+    "n": 10
+   },
+   "identical": false
+  },
+  "B9": {
+   "head": "NOT EXPRESSIBLE",
+   "edit": "NOT EXPRESSIBLE",
+   "change": "NOT EXPRESSIBLE on a tree"
+  }
+ },
+ "head": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "contrasts": {
+   "B1": {
+    "D": 0.07608124999999998,
+    "se": 0.0035841817067420708,
+    "g": 0.4898590036478409,
+    "se_g": 0.019278176538155445,
+    "sign": "+",
+    "expected": "+",
+    "verdict": "PASS",
+    "per_seed": [
+     0.07393749999999998,
+     0.07124999999999995,
+     0.082875,
+     0.10056250000000005,
+     0.06587499999999996,
+     0.07356249999999998,
+     0.07837500000000003,
+     0.07056249999999999,
+     0.08418749999999997,
+     0.059624999999999956
+    ],
+    "n_seeds": 10,
+    "size": "in band",
+    "band": [
+     0.25,
+     0.8
+    ],
+    "D_95": [
+     0.0679732676793231,
+     0.08418923232067685
+    ],
+    "g_95": [
+     0.44624873850636426,
+     0.5334692687893176
+    ],
+    "p_expected": 0.9999999973164483,
+    "g_published": 0.69,
+    "spread": 0.06377668211558174,
+    "widen": 0.25,
+    "z_from_published": -0.7735636963703901,
+    "basis": "Rowland 2014 Table 1 p. 13: g .69 [.56, .81], k 56, retention interval >= 1 day (B1 reads 7 d; the pooled .50, p. 12, is PUBLISHED_SENS); spread = CI half-width / 1.96; widening .25: adults and prose vs ages 8-11 maths (judgement). Checked against the paper (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B1_0d": {
+    "D": -0.06519375000000001,
+    "se": 0.0034266172428747735,
+    "g": -0.3230012091217036,
+    "se_g": 0.011410066106243856,
+    "sign": "-",
+    "expected": "-or0",
+    "verdict": "PASS",
+    "per_seed": [
+     -0.05587500000000001,
+     -0.06856250000000008,
+     -0.06856250000000003,
+     -0.06937500000000002,
+     -0.06793750000000004,
+     -0.08850000000000008,
+     -0.06168749999999995,
+     -0.049250000000000016,
+     -0.054812499999999986,
+     -0.06737500000000002
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     -0.07294529674013701,
+     -0.057442203259863
+    ],
+    "g_95": [
+     -0.34881257189194415,
+     -0.29718984635146306
+    ],
+    "p_expected": 0.999999992950857,
+    "p_expected_note": "probability of the sign the source reports (not +)",
+    "reported_only": true
+   },
+   "B2": {
+    "D": 0.005037499999999995,
+    "se": 0.001719632349273144,
+    "g": 0.02864401424862294,
+    "se_g": 0.009453221357801885,
+    "sign": "+",
+    "expected": "+",
+    "verdict": "PASS",
+    "per_seed": [
+     0.010812499999999975,
+     0.00899999999999998,
+     0.0038750000000000173,
+     -0.005687500000000012,
+     0.0003749999999999587,
+     0.004062500000000024,
+     0.007750000000000035,
+     0.000812499999999966,
+     0.007500000000000007,
+     0.011874999999999997
+    ],
+    "n_seeds": 10,
+    "size": "out of band",
+    "band": [
+     0.4,
+     1.5
+    ],
+    "D_95": [
+     0.0011474213637122479,
+     0.008927578636287743
+    ],
+    "g_95": [
+     0.007259341842554435,
+     0.05002868665469144
+    ],
+    "p_expected": 0.9916133876119939,
+    "g_published": 0.6173309979059934,
+    "spread": 0.3236722408736886,
+    "widen": 0.25,
+    "z_from_published": -1.439022467829993,
+    "basis": "Rohrer & Taylor 2007 Exp 1 p. 489 Fig. 2: 74% (SE 8%) vs 49% (SE 10%) a week later, 60 analysed; d from the printed SEs at 20 a group (.59-.65 for 18-22), spread = SE of d; widening .25 (judgement). Checked against the paper (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B3": {
+    "D": 0.01443750000000001,
+    "se": 0.0011736028928048831,
+    "g": 0.08236638557206445,
+    "se_g": 0.005965968816262221,
+    "sign": "+",
+    "expected": "null",
+    "verdict": "PASS",
+    "per_seed": [
+     0.009625000000000078,
+     0.014937499999999992,
+     0.01849999999999999,
+     0.02149999999999999,
+     0.014562500000000006,
+     0.015125000000000027,
+     0.013750000000000012,
+     0.014562500000000006,
+     0.01293749999999999,
+     0.008874999999999994
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     0.01178262580976075,
+     0.01709237419023927
+    ],
+    "g_95": [
+     0.06887042648132614,
+     0.09586234466280276
+    ],
+    "p_expected": 0.9999999948513009,
+    "p_expected_note": "P(|g| <= .2)",
+    "g_published": 0.0777191640226259,
+    "spread": 0.3163471247786278,
+    "widen": 0.25,
+    "z_from_published": 0.011524399067715196,
+    "basis": "Rohrer & Taylor 2007 Exp 1 p. 489 Fig. 2: massers 49% (SE 10%) vs light massers 46% (SE 7%) a week later, Holm-Sidak p .8; d from the printed SEs at 20 a group (the B2 rule), spread = SE of d; widening .25 (judgement). Checked against the paper (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B4": {
+    "D": -0.0010000000000000065,
+    "se": 0.0011568785828925826,
+    "g": -0.004406810375583961,
+    "se_g": 0.005398634821322361,
+    "sign": "0",
+    "expected": "null",
+    "verdict": "PASS",
+    "per_seed": [
+     -0.0008749999999999869,
+     -0.0004999999999999727,
+     0.0021874999999999534,
+     -0.0016875000000000084,
+     0.005187499999999956,
+     -0.007187500000000013,
+     -0.0038749999999999896,
+     0.0006250000000000144,
+     0.0012500000000000011,
+     -0.005125000000000018
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     -0.003617041172778299,
+     0.001617041172778286
+    ],
+    "g_95": [
+     -0.016619370805970146,
+     0.007805750054802225
+    ],
+    "p_expected": 0.9999999999614644,
+    "p_expected_note": "P(|g| <= .2)",
+    "g_published": 0.034,
+    "spread": 0.06,
+    "widen": 0.25,
+    "z_from_published": -0.14935225580182604,
+    "basis": "Latimier et al. 2021 Table 3 p. 974: expanding vs uniform g .034, SE .06, [-.10, .17], 54 effects from 16 studies; spread = the printed SE; widening .25 (judgement). Checked against the paper (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B5": {
+    "D": 0.01973125,
+    "se": 0.002907859470708457,
+    "g": 0.10216905143134018,
+    "se_g": 0.01707443956567236,
+    "sign": "+",
+    "expected": "+",
+    "verdict": "PASS",
+    "per_seed": [
+     0.023499999999999993,
+     0.02812500000000001,
+     0.016500000000000015,
+     0.008874999999999966,
+     0.01731250000000001,
+     0.02100000000000002,
+     0.02731249999999999,
+     0.03437499999999996,
+     0.016687499999999994,
+     0.003625000000000045
+    ],
+    "n_seeds": 10,
+    "size": "out of band",
+    "band": [
+     0.4,
+     2.0
+    ],
+    "D_95": [
+     0.013153214869926266,
+     0.02630928513007373
+    ],
+    "g_95": [
+     0.06354398566708938,
+     0.14079411719559098
+    ],
+    "p_expected": 0.9999598207782111,
+    "g_published": 1.21,
+    "spread": 0.6576473218982952,
+    "widen": 0.15,
+    "z_from_published": -1.6418319581150835,
+    "basis": "Taylor & Rohrer 2010 p. 842 Fig. 2A: d 1.21, 24 fourth graders aged 10-11 (p. 840), test one day later (SE of d about .44); in band: widening .15 (judgement). Checked against the article (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B6_novice": {
+    "D": 0.017761194029850755,
+    "se": 0.002577029186626918,
+    "g": 0.20582184377449128,
+    "se_g": 0.023007843907829707,
+    "sign": "+",
+    "expected": "+",
+    "verdict": "PASS",
+    "per_seed": [
+     0.018097014925373134,
+     0.014179104477611948,
+     0.02108208955223881,
+     0.024999999999999967,
+     0.004104477611940327,
+     0.034888059701492544,
+     0.013805970149253749,
+     0.012873134328358224,
+     0.016977611940298523,
+     0.016604477611940317
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     0.01193154899658264,
+     0.02359083906311887
+    ],
+    "g_95": [
+     0.15377448487785128,
+     0.2578692026711313
+    ],
+    "p_expected": 0.9999643531384241,
+    "g_published": 0.7892110811228374,
+    "spread": 0.42,
+    "widen": 0.5,
+    "z_from_published": -0.8928539024628117,
+    "basis": "Kalyuga, Chandler, Tuovinen & Sweller 2001 Exp 1 Table 1 p. 583: worked examples vs problem solving for novice apprentices, d +.61 (stage 1) and +.97 (stage 2) from printed means and SDs, mean .79; spread .42 (one stage's SE); widening .50 (adults, same-session tests, against ages 8-11 at 7 days; judgement). Checked against the paper (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B6_reversal": {
+    "D": -0.013456682751655267,
+    "se": 0.004805401101880873,
+    "g": -0.10107882145619784,
+    "se_g": 0.03562845858711478,
+    "sign": "-",
+    "expected": "-",
+    "verdict": "PASS",
+    "per_seed": [
+     -0.003999270564470858,
+     -0.0055324879362586565,
+     -0.03987908203344179,
+     -0.034022556390977454,
+     0.007925597576029508,
+     -0.025489563460890916,
+     -0.0012119851868477027,
+     -0.014940803501290498,
+     -0.010398664571877506,
+     -0.007018011446526785
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     -0.02432725527439347,
+     -0.002586110228917065
+    ],
+    "g_95": [
+     -0.18167599424849876,
+     -0.02048164866389693
+    ],
+    "p_expected": 0.9896491723391133,
+    "g_published": -1.7258967518239952,
+    "spread": 0.5939696961966999,
+    "widen": 0.75,
+    "z_from_published": 1.697157036301386,
+    "basis": "Kalyuga, Chandler, Tuovinen & Sweller 2001 Tables 1-2 pp. 583-586: worked examples vs problem solving d -.94 for the experienced (Exp 2 stage 2) minus +.79 for novices (Exp 1 stages 1-2), -1.73 (derived); spread .59 (two SEs as independent); widening .75 (adults, same-session tests, terciles span less expertise; judgement). Kalyuga et al. 2003 gives the sign only. Checked against the paper (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B7": {
+    "D": 0.039556249999999994,
+    "se": 0.002656776091692504,
+    "g": 0.29671984828013886,
+    "se_g": 0.013074570181613699,
+    "sign": "+",
+    "expected": "+",
+    "verdict": "PASS",
+    "per_seed": [
+     0.043875000000000025,
+     0.03525000000000002,
+     0.03612499999999996,
+     0.050874999999999976,
+     0.03543749999999998,
+     0.045812500000000006,
+     0.04125000000000004,
+     0.02162499999999999,
+     0.04806250000000002,
+     0.03724999999999998
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     0.033546204934226775,
+     0.04556629506577321
+    ],
+    "g_95": [
+     0.26714311569329363,
+     0.3262965808669841
+    ],
+    "p_expected": 0.9999999398308742,
+    "reported_only": false
+   },
+   "B8": {
+    "D": -0.004068749999999991,
+    "se": 0.0016767520376708466,
+    "g": -0.022636677377206538,
+    "se_g": 0.009397267921508237,
+    "sign": "-",
+    "expected": "-or0",
+    "verdict": "PASS",
+    "per_seed": [
+     0.0032500000000000306,
+     -0.013249999999999984,
+     -0.007874999999999965,
+     -0.0073124999999999996,
+     -0.004437499999999983,
+     0.0019375000000000087,
+     6.250000000002087e-05,
+     -0.007250000000000034,
+     -0.006374999999999992,
+     0.0005624999999999936
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     -0.007861826632253582,
+     -0.0002756733677463999
+    ],
+    "g_95": [
+     -0.04389477431658019,
+     -0.0013785804378328818
+    ],
+    "p_expected": 0.9809014678035075,
+    "p_expected_note": "probability of the sign the source reports (not +)",
+    "reported_only": false
+   },
+   "B9": {
+    "verdict": "NOT EXPRESSIBLE",
+    "hole": "order-not-read-by-fact-engine",
+    "next_action": "fix-queue row 100: an order mechanism in the fact paradigm (categories on word lists, time within a day, a sourced form: Brunmair & Richter 2019; Kang & Pashler 2012)",
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "B6": {
+    "verdict": "PASS"
+   }
+  },
+  "published": "amended 16 Nov (primary-checked; diag/SOURCE-CHECKS.md)",
+  "arms": {
+   "B1": {
+    "retrieval": {
+     "immediate|all": 0.26659375,
+     "delayed_2|all": 0.23069375,
+     "delayed_7|all": 0.20593124999999998,
+     "practice_accuracy|all": 0.244706369390068,
+     "time_on_task_min|all": 2.5625193035259843,
+     "completion|all": 0.2515,
+     "disengaged_share|all": 0.234793201521019,
+     "misconception_errors|all": 0.3826108651051074,
+     "self_concept_change|all": -0.014508844766825282,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    },
+    "restudy": {
+     "immediate|all": 0.3317875,
+     "delayed_2|all": 0.2114875,
+     "delayed_7|all": 0.12985,
+     "practice_accuracy|all": NaN,
+     "time_on_task_min|all": 0.0,
+     "completion|all": 1.0,
+     "disengaged_share|all": NaN,
+     "misconception_errors|all": NaN,
+     "self_concept_change|all": 0.0,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    }
+   },
+   "B4": {
+    "uniform": {
+     "immediate|all": 0.2759375,
+     "delayed_7|all": 0.25885625,
+     "delayed_30|all": 0.23766250000000003,
+     "practice_accuracy|all": 0.2910272080705766,
+     "time_on_task_min|all": 4.183460970120132,
+     "completion|all": 0.58475,
+     "disengaged_share|all": 0.22356992374941206,
+     "misconception_errors|all": 0.36845979940490003,
+     "self_concept_change|all": -0.028307684372239766,
+     "belonging_change|all": 1.8643600124090874e-05,
+     "curriculum_attempts|all": 130.39025
+    },
+    "expanding": {
+     "immediate|all": 0.27442500000000003,
+     "delayed_7|all": 0.25796874999999997,
+     "delayed_30|all": 0.2366625,
+     "practice_accuracy|all": 0.2952507735305761,
+     "time_on_task_min|all": 4.12331331915309,
+     "completion|all": 0.578125,
+     "disengaged_share|all": 0.2275653907524962,
+     "misconception_errors|all": 0.3641900346310522,
+     "self_concept_change|all": -0.027380270673502217,
+     "belonging_change|all": -3.980991675987036e-05,
+     "curriculum_attempts|all": 130.19625000000002
+    }
+   },
+   "B5": {
+    "blocked": {
+     "immediate|all": 0.24438749999999998,
+     "delayed_7|all": 0.18299375,
+     "practice_accuracy|all": 0.2452138726014414,
+     "time_on_task_min|all": 3.035022095216811,
+     "completion|all": 0.18925,
+     "disengaged_share|all": 0.24154271445088388,
+     "misconception_errors|all": 0.37179892887610255,
+     "self_concept_change|all": -0.019724626388918285,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 13.0975
+    },
+    "interleaved": {
+     "immediate|all": 0.26411875,
+     "delayed_7|all": 0.20613125000000002,
+     "practice_accuracy|all": 0.21571564555325798,
+     "time_on_task_min|all": 2.858472148147722,
+     "completion|all": 0.1555,
+     "disengaged_share|all": 0.23444319842333305,
+     "misconception_errors|all": 0.3726642390957461,
+     "self_concept_change|all": -0.019478195021834198,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 13.09675
+    }
+   },
+   "B6": {
+    "problem_solving": {
+     "immediate|all": 0.2915,
+     "delayed_7|all": 0.27375,
+     "practice_accuracy|all": 0.308770713955134,
+     "time_on_task_min|all": 4.918170965049664,
+     "completion|all": 0.5063125,
+     "disengaged_share|all": 0.232968812476459,
+     "misconception_errors|all": 0.3549952897287255,
+     "self_concept_change|all": -0.041212049694717985,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 39.11875
+    },
+    "worked": {
+     "immediate|all": 0.30568125,
+     "delayed_7|all": 0.29071250000000004,
+     "practice_accuracy|all": 0.3569660604365067,
+     "time_on_task_min|all": 5.096040294967592,
+     "completion|all": 0.5583125,
+     "disengaged_share|all": 0.21975908001748173,
+     "misconception_errors|all": 0.34554183947161654,
+     "self_concept_change|all": -0.042611545627327274,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 39.3375
+    }
+   },
+   "B7": {
+    "extended_study": {
+     "immediate|all": 0.2583125,
+     "delayed_7|all": 0.1284625,
+     "practice_accuracy|all": NaN,
+     "time_on_task_min|all": 0.0,
+     "completion|all": 1.0,
+     "disengaged_share|all": NaN,
+     "misconception_errors|all": NaN,
+     "self_concept_change|all": 0.0,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    },
+    "pretest": {
+     "immediate|all": 0.24805625,
+     "delayed_7|all": 0.16801875,
+     "practice_accuracy|all": 0.18094166666666667,
+     "time_on_task_min|all": 1.1418137693355481,
+     "completion|all": 0.532,
+     "disengaged_share|all": 0.24530416666666666,
+     "misconception_errors|all": 0.42709857702386367,
+     "self_concept_change|all": -0.0076789616787022496,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    }
+   },
+   "B8": {
+    "I_PS": {
+     "immediate|all": 0.2537125,
+     "delayed_7|all": 0.202175,
+     "practice_accuracy|all": 0.24230188492063492,
+     "time_on_task_min|all": 1.7472194520359239,
+     "completion|all": 0.40175,
+     "disengaged_share|all": 0.23126434884559885,
+     "misconception_errors|all": 0.39092656892937644,
+     "self_concept_change|all": -0.010891641962124039,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    },
+    "PS_I": {
+     "immediate|all": 0.261,
+     "delayed_7|all": 0.19810624999999998,
+     "practice_accuracy|all": 0.23260828823953825,
+     "time_on_task_min|all": 2.0705374401266377,
+     "completion|all": 0.3645,
+     "disengaged_share|all": 0.2527656655844156,
+     "misconception_errors|all": 0.39784779281841837,
+     "self_concept_change|all": -0.013980671273009357,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    }
+   },
+   "B2SRC_M": {
+    "heavy_massed": {
+     "immediate|all": 0.24757500000000002,
+     "delayed_7|all": 0.19955625000000002,
+     "delayed_28|all": 0.18023125,
+     "practice_accuracy|all": 0.2490824404761905,
+     "time_on_task_min|all": 1.3415590568309028,
+     "completion|all": 0.518,
+     "disengaged_share|all": 0.22961220238095237,
+     "misconception_errors|all": 0.39877082836656885,
+     "self_concept_change|all": -0.00870918897823511,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    },
+    "light_massed": {
+     "immediate|all": 0.2396125,
+     "delayed_7|all": 0.18511875,
+     "delayed_28|all": 0.16756875,
+     "practice_accuracy|all": 0.2530625,
+     "time_on_task_min|all": 0.7862018622795741,
+     "completion|all": 0.6675,
+     "disengaged_share|all": 0.22341666666666668,
+     "misconception_errors|all": 0.3822923877342598,
+     "self_concept_change|all": -0.0054360259269917496,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    }
+   },
+   "B2SRC_S": {
+    "spaced": {
+     "immediate|all": 0.23776875,
+     "delayed_7|all": 0.20459375,
+     "delayed_28|all": 0.188225,
+     "practice_accuracy|all": 0.2631214285714286,
+     "time_on_task_min|all": 1.5736065932492416,
+     "completion|all": 0.6707500000000001,
+     "disengaged_share|all": 0.22469940476190478,
+     "misconception_errors|all": 0.3831529882266498,
+     "self_concept_change|all": -0.011655319559888671,
+     "belonging_change|all": 9.092516676569107e-05,
+     "curriculum_attempts|all": 65.95125
+    }
+   },
+   "B9": {
+    "blocked": {
+     "immediate|all": 0.8691330145851115,
+     "delayed_7|all": 0.6857037861867592,
+     "practice_accuracy|all": 0.8436638888888888
+    },
+    "interleaved": {
+     "immediate|all": 0.8691330145851115,
+     "delayed_7|all": 0.6857037861867592,
+     "practice_accuracy|all": 0.8436638888888888
+    }
+   }
+  },
+  "label": "known-answer readout (row 42): a readout beside the targets, not a target class",
+  "tree": "edit",
+  "spec": "qc0",
+  "readout": "ka-n400",
+  "commit": "5e96e70e177b6c3923ed11440f23cbc7d2d2b520"
+ },
+ "edit": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "contrasts": {
+   "B1": {
+    "D": 0.08319375,
+    "se": 0.004006639996618111,
+    "g": 0.5243963139492047,
+    "se_g": 0.016742496285342585,
+    "sign": "+",
+    "expected": "+",
+    "verdict": "PASS",
+    "per_seed": [
+     0.07518749999999998,
+     0.08537499999999999,
+     0.085625,
+     0.107375,
+     0.07218750000000002,
+     0.09349999999999992,
+     0.0819375,
+     0.06793749999999998,
+     0.094,
+     0.06881250000000001
+    ],
+    "n_seeds": 10,
+    "size": "in band",
+    "band": [
+     0.25,
+     0.8
+    ],
+    "D_95": [
+     0.07413010063289656,
+     0.09225739936710343
+    ],
+    "g_95": [
+     0.48652215605419463,
+     0.5622704718442147
+    ],
+    "p_expected": 0.999999996739107,
+    "g_published": 0.69,
+    "spread": 0.06377668211558174,
+    "widen": 0.25,
+    "z_from_published": -0.6405108877329513,
+    "basis": "Rowland 2014 Table 1 p. 13: g .69 [.56, .81], k 56, retention interval >= 1 day (B1 reads 7 d; the pooled .50, p. 12, is PUBLISHED_SENS); spread = CI half-width / 1.96; widening .25: adults and prose vs ages 8-11 maths (judgement). Checked against the paper (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B1_0d": {
+    "D": -0.05809375000000001,
+    "se": 0.002749467277946761,
+    "g": -0.28409839400501236,
+    "se_g": 0.010121302791445649,
+    "sign": "-",
+    "expected": "-or0",
+    "verdict": "PASS",
+    "per_seed": [
+     -0.06424999999999995,
+     -0.05706250000000007,
+     -0.06462499999999999,
+     -0.060500000000000054,
+     -0.05262499999999998,
+     -0.07568749999999996,
+     -0.057750000000000024,
+     -0.047437499999999994,
+     -0.04700000000000004,
+     -0.05400000000000002
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     -0.06431347709668656,
+     -0.051874022903313464
+    ],
+    "g_95": [
+     -0.3069943716115306,
+     -0.2612024163984941
+    ],
+    "p_expected": 0.9999999972045756,
+    "p_expected_note": "probability of the sign the source reports (not +)",
+    "reported_only": true
+   },
+   "B2": {
+    "D": 0.0017249999999999987,
+    "se": 0.0014343322585014182,
+    "g": 0.00866247210492313,
+    "se_g": 0.0073889941575706955,
+    "sign": "0",
+    "expected": "+",
+    "verdict": "FAIL (no effect)",
+    "per_seed": [
+     0.0037500000000000033,
+     0.0003124999999999656,
+     0.0026874999999999816,
+     -0.004249999999999976,
+     -0.0020000000000000018,
+     0.008437500000000042,
+     0.005687499999999984,
+     -0.0031250000000000167,
+     -0.0016874999999999807,
+     0.007437499999999986
+    ],
+    "n_seeds": 10,
+    "size": "out of band",
+    "band": [
+     0.4,
+     1.5
+    ],
+    "D_95": [
+     -0.0015196849924015107,
+     0.0049696849924015084
+    ],
+    "g_95": [
+     -0.008052593954499507,
+     0.025377538164345768
+    ],
+    "p_expected": 0.8701022792015727,
+    "g_published": 0.6173309979059934,
+    "spread": 0.3236722408736886,
+    "widen": 0.25,
+    "z_from_published": -1.4880211413533522,
+    "basis": "Rohrer & Taylor 2007 Exp 1 p. 489 Fig. 2: 74% (SE 8%) vs 49% (SE 10%) a week later, 60 analysed; d from the printed SEs at 20 a group (.59-.65 for 18-22), spread = SE of d; widening .25 (judgement). Checked against the paper (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B3": {
+    "D": 0.016387499999999992,
+    "se": 0.0017219175357722554,
+    "g": 0.0913586103430962,
+    "se_g": 0.010110084214306916,
+    "sign": "+",
+    "expected": "null",
+    "verdict": "PASS",
+    "per_seed": [
+     0.016562500000000008,
+     0.019437499999999996,
+     0.011687500000000017,
+     0.024999999999999994,
+     0.016749999999999987,
+     0.009124999999999994,
+     0.013187499999999991,
+     0.019187499999999996,
+     0.023187499999999972,
+     0.009749999999999981
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     0.012492251912704951,
+     0.020282748087295036
+    ],
+    "g_95": [
+     0.06848801092120875,
+     0.11422920976498364
+    ],
+    "p_expected": 0.9999990197377893,
+    "p_expected_note": "P(|g| <= .2)",
+    "g_published": 0.0777191640226259,
+    "spread": 0.3163471247786278,
+    "widen": 0.25,
+    "z_from_published": 0.03381681535966354,
+    "basis": "Rohrer & Taylor 2007 Exp 1 p. 489 Fig. 2: massers 49% (SE 10%) vs light massers 46% (SE 7%) a week later, Holm-Sidak p .8; d from the printed SEs at 20 a group (the B2 rule), spread = SE of d; widening .25 (judgement). Checked against the paper (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B4": {
+    "D": -0.0005062500000000081,
+    "se": 0.001081867999367552,
+    "g": -0.002847864866503154,
+    "se_g": 0.00525572682279837,
+    "sign": "0",
+    "expected": "null",
+    "verdict": "PASS",
+    "per_seed": [
+     0.0001874999999999516,
+     0.0011249999999999871,
+     0.0026249999999999885,
+     -0.0022499999999999742,
+     0.0011250000000000149,
+     0.0030000000000000027,
+     -0.00899999999999998,
+     -0.0018125000000000224,
+     -0.000250000000000028,
+     0.00018749999999997935
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     -0.0029536054439714796,
+     0.0019411054439714636
+    ],
+    "g_95": [
+     -0.014737144944407138,
+     0.00904141521140083
+    ],
+    "p_expected": 0.999999999970064,
+    "p_expected_note": "P(|g| <= .2)",
+    "g_published": 0.034,
+    "spread": 0.06,
+    "widen": 0.25,
+    "z_from_published": -0.14329164651253878,
+    "basis": "Latimier et al. 2021 Table 3 p. 974: expanding vs uniform g .034, SE .06, [-.10, .17], 54 effects from 16 studies; spread = the printed SE; widening .25 (judgement). Checked against the paper (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B5": {
+    "D": 0.02476875,
+    "se": 0.0033812577017780375,
+    "g": 0.12741659636874525,
+    "se_g": 0.020393553717871733,
+    "sign": "+",
+    "expected": "+",
+    "verdict": "PASS",
+    "per_seed": [
+     0.028312499999999963,
+     0.03631249999999997,
+     0.021625000000000005,
+     0.018562499999999982,
+     0.019625000000000004,
+     0.018937499999999996,
+     0.030437500000000006,
+     0.04518749999999999,
+     0.0216875,
+     0.007000000000000062
+    ],
+    "n_seeds": 10,
+    "size": "out of band",
+    "band": [
+     0.4,
+     2.0
+    ],
+    "D_95": [
+     0.017119813670656216,
+     0.03241768632934378
+    ],
+    "g_95": [
+     0.08128317275095175,
+     0.17355001998653874
+    ],
+    "p_expected": 0.9999777861507483,
+    "g_published": 1.21,
+    "spread": 0.6576473218982952,
+    "widen": 0.15,
+    "z_from_published": -1.6041954188411696,
+    "basis": "Taylor & Rohrer 2010 p. 842 Fig. 2A: d 1.21, 24 fourth graders aged 10-11 (p. 840), test one day later (SE of d about .44); in band: widening .15 (judgement). Checked against the article (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B6_novice": {
+    "D": 0.01263059701492537,
+    "se": 0.0021301090309071933,
+    "g": 0.1472556558063362,
+    "se_g": 0.02518038412796644,
+    "sign": "+",
+    "expected": "+",
+    "verdict": "PASS",
+    "per_seed": [
+     0.009141791044776137,
+     0.020149253731343283,
+     0.007089552238805974,
+     0.016231343283582056,
+     0.012499999999999997,
+     0.019402985074626886,
+     0.00914179104477611,
+     0.014365671641791034,
+     0.019402985074626844,
+     -0.0011194029850746245
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     0.00781195561311752,
+     0.01744923841673322
+    ],
+    "g_95": [
+     0.09029366948924669,
+     0.20421764212342572
+    ],
+    "p_expected": 0.9998895779899694,
+    "g_published": 0.7892110811228374,
+    "spread": 0.42,
+    "widen": 0.5,
+    "z_from_published": -0.9823666718049021,
+    "basis": "Kalyuga, Chandler, Tuovinen & Sweller 2001 Exp 1 Table 1 p. 583: worked examples vs problem solving for novice apprentices, d +.61 (stage 1) and +.97 (stage 2) from printed means and SDs, mean .79; spread .42 (one stage's SE); widening .50 (adults, same-session tests, against ages 8-11 at 7 days; judgement). Checked against the paper (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B6_reversal": {
+    "D": -0.01736743912018852,
+    "se": 0.0023511533527298,
+    "g": -0.14054724670359495,
+    "se_g": 0.021201317044813144,
+    "sign": "-",
+    "expected": "-",
+    "verdict": "PASS",
+    "per_seed": [
+     -0.01496885871394904,
+     -0.018269554483222858,
+     -0.002202334193693145,
+     -0.017359162832454145,
+     -0.011936090225563897,
+     -0.019966894849063097,
+     -0.02605908427785883,
+     -0.029403265626753494,
+     -0.018087195600942685,
+     -0.01542195039838401
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     -0.022686117517903254,
+     -0.012048760722473788
+    ],
+    "g_95": [
+     -0.18850795791727468,
+     -0.09258653548991522
+    ],
+    "p_expected": 0.9999791931463039,
+    "g_published": -1.7258967518239952,
+    "spread": 0.5939696961966999,
+    "widen": 0.75,
+    "z_from_published": 1.6566725535987263,
+    "basis": "Kalyuga, Chandler, Tuovinen & Sweller 2001 Tables 1-2 pp. 583-586: worked examples vs problem solving d -.94 for the experienced (Exp 2 stage 2) minus +.79 for novices (Exp 1 stages 1-2), -1.73 (derived); spread .59 (two SEs as independent); widening .75 (adults, same-session tests, terciles span less expertise; judgement). Kalyuga et al. 2003 gives the sign only. Checked against the paper (SOURCE-CHECKS.md)",
+    "reported_only": false
+   },
+   "B7": {
+    "D": 0.039131250000000006,
+    "se": 0.002938097604696317,
+    "g": 0.28982269291239204,
+    "se_g": 0.014707996151942553,
+    "sign": "+",
+    "expected": "+",
+    "verdict": "PASS",
+    "per_seed": [
+     0.046562500000000034,
+     0.03243750000000001,
+     0.03381250000000002,
+     0.05312500000000003,
+     0.035,
+     0.046437499999999965,
+     0.04118749999999999,
+     0.02087499999999999,
+     0.04531250000000002,
+     0.0365625
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     0.03248481145853598,
+     0.04577768854146403
+    ],
+    "g_95": [
+     0.25655089406686676,
+     0.3230944917579173
+    ],
+    "p_expected": 0.999999842325286,
+    "reported_only": false
+   },
+   "B8": {
+    "D": -0.013318749999999999,
+    "se": 0.0016377822593881875,
+    "g": -0.07312244509663002,
+    "se_g": 0.01040676427798368,
+    "sign": "-",
+    "expected": "-or0",
+    "verdict": "PASS",
+    "per_seed": [
+     -0.009437500000000015,
+     -0.011499999999999982,
+     -0.007874999999999938,
+     -0.013500000000000012,
+     -0.017249999999999988,
+     -0.019937500000000025,
+     -0.004062499999999997,
+     -0.019812499999999983,
+     -0.014125000000000026,
+     -0.01568750000000002
+    ],
+    "n_seeds": 10,
+    "D_95": [
+     -0.017023670869178817,
+     -0.009613829130821183
+    ],
+    "g_95": [
+     -0.09666418144962328,
+     -0.04958070874363675
+    ],
+    "p_expected": 0.9999902931062894,
+    "p_expected_note": "probability of the sign the source reports (not +)",
+    "reported_only": false
+   },
+   "B9": {
+    "verdict": "NOT EXPRESSIBLE",
+    "hole": "order-not-read-by-fact-engine",
+    "next_action": "fix-queue row 100: an order mechanism in the fact paradigm (categories on word lists, time within a day, a sourced form: Brunmair & Richter 2019; Kang & Pashler 2012)",
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "B6": {
+    "verdict": "PASS"
+   }
+  },
+  "published": "amended 16 Nov (primary-checked; diag/SOURCE-CHECKS.md)",
+  "arms": {
+   "B1": {
+    "retrieval": {
+     "immediate|all": 0.27009374999999997,
+     "delayed_2|all": 0.23686250000000003,
+     "delayed_7|all": 0.21288749999999998,
+     "practice_accuracy|all": 0.28189454819309107,
+     "time_on_task_min|all": 3.27954592910111,
+     "completion|all": 0.37374999999999997,
+     "disengaged_share|all": 0.2683893138137102,
+     "misconception_errors|all": 0.3481685337177698,
+     "self_concept_change|all": -0.022757971046989657,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    },
+    "restudy": {
+     "immediate|all": 0.32818749999999997,
+     "delayed_2|all": 0.21056250000000004,
+     "delayed_7|all": 0.12969375,
+     "practice_accuracy|all": NaN,
+     "time_on_task_min|all": 0.0,
+     "completion|all": 1.0,
+     "disengaged_share|all": NaN,
+     "misconception_errors|all": NaN,
+     "self_concept_change|all": 0.0,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    }
+   },
+   "B4": {
+    "uniform": {
+     "immediate|all": 0.27475,
+     "delayed_7|all": 0.25820624999999997,
+     "delayed_30|all": 0.23766249999999997,
+     "practice_accuracy|all": 0.29881819849243163,
+     "time_on_task_min|all": 4.588349265772601,
+     "completion|all": 0.78975,
+     "disengaged_share|all": 0.2505292572601977,
+     "misconception_errors|all": 0.3525252285406463,
+     "self_concept_change|all": -0.037587148774649755,
+     "belonging_change|all": -1.933532591636861e-05,
+     "curriculum_attempts|all": 142.4555
+    },
+    "expanding": {
+     "immediate|all": 0.2743875,
+     "delayed_7|all": 0.25825624999999997,
+     "delayed_30|all": 0.23715625,
+     "practice_accuracy|all": 0.30247638336278965,
+     "time_on_task_min|all": 4.5976630239432055,
+     "completion|all": 0.794625,
+     "disengaged_share|all": 0.2524115642895807,
+     "misconception_errors|all": 0.34984306834470813,
+     "self_concept_change|all": -0.03762796668321179,
+     "belonging_change|all": -2.6542689524728416e-05,
+     "curriculum_attempts|all": 142.5505
+    }
+   },
+   "B5": {
+    "blocked": {
+     "immediate|all": 0.24679375,
+     "delayed_7|all": 0.18690625,
+     "practice_accuracy|all": 0.2759621323839068,
+     "time_on_task_min|all": 3.8098099459027255,
+     "completion|all": 0.2385,
+     "disengaged_share|all": 0.27843784203571326,
+     "misconception_errors|all": 0.35856143694831777,
+     "self_concept_change|all": -0.029447570939832586,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 14.552000000000001
+    },
+    "interleaved": {
+     "immediate|all": 0.2715625,
+     "delayed_7|all": 0.2157,
+     "practice_accuracy|all": 0.24513409378816794,
+     "time_on_task_min|all": 3.7352332804645103,
+     "completion|all": 0.23500000000000001,
+     "disengaged_share|all": 0.2797717501853389,
+     "misconception_errors|all": 0.34083758575830414,
+     "self_concept_change|all": -0.029807827606975618,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 14.524000000000001
+    }
+   },
+   "B6": {
+    "problem_solving": {
+     "immediate|all": 0.29889375,
+     "delayed_7|all": 0.2832375,
+     "practice_accuracy|all": 0.3201376670312702,
+     "time_on_task_min|all": 5.757038201300302,
+     "completion|all": 0.7415625,
+     "disengaged_share|all": 0.26192470626295805,
+     "misconception_errors|all": 0.33067063043394695,
+     "self_concept_change|all": -0.05789465721691968,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 43.25975
+    },
+    "worked": {
+     "immediate|all": 0.30685,
+     "delayed_7|all": 0.29325625,
+     "practice_accuracy|all": 0.3638237684174376,
+     "time_on_task_min|all": 5.760980792249739,
+     "completion|all": 0.754875,
+     "disengaged_share|all": 0.2492412237590315,
+     "misconception_errors|all": 0.330861534929533,
+     "self_concept_change|all": -0.05745614968624017,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 43.345749999999995
+    }
+   },
+   "B7": {
+    "extended_study": {
+     "immediate|all": 0.25864375,
+     "delayed_7|all": 0.12779374999999998,
+     "practice_accuracy|all": NaN,
+     "time_on_task_min|all": 0.0,
+     "completion|all": 1.0,
+     "disengaged_share|all": NaN,
+     "misconception_errors|all": NaN,
+     "self_concept_change|all": 0.0,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    },
+    "pretest": {
+     "immediate|all": 0.24439375000000002,
+     "delayed_7|all": 0.16692500000000002,
+     "practice_accuracy|all": 0.19444583333333332,
+     "time_on_task_min|all": 1.273785607527693,
+     "completion|all": 0.78125,
+     "disengaged_share|all": 0.26264166666666666,
+     "misconception_errors|all": 0.4028067837643521,
+     "self_concept_change|all": -0.009535739340200128,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    }
+   },
+   "B8": {
+    "I_PS": {
+     "immediate|all": 0.25413125000000003,
+     "delayed_7|all": 0.2084375,
+     "practice_accuracy|all": 0.27639531926406924,
+     "time_on_task_min|all": 2.1096415600806475,
+     "completion|all": 0.62175,
+     "disengaged_share|all": 0.2530242153679654,
+     "misconception_errors|all": 0.3701418576405684,
+     "self_concept_change|all": -0.015129719610320802,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    },
+    "PS_I": {
+     "immediate|all": 0.25975000000000004,
+     "delayed_7|all": 0.19511875,
+     "practice_accuracy|all": 0.24964889069264068,
+     "time_on_task_min|all": 2.3699836020792526,
+     "completion|all": 0.61125,
+     "disengaged_share|all": 0.2683422619047619,
+     "misconception_errors|all": 0.3699636036973858,
+     "self_concept_change|all": -0.01855853883031887,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    }
+   },
+   "B2SRC_M": {
+    "heavy_massed": {
+     "immediate|all": 0.24675625,
+     "delayed_7|all": 0.20371875,
+     "delayed_28|all": 0.18268125,
+     "practice_accuracy|all": 0.27352767857142857,
+     "time_on_task_min|all": 1.5266265753949682,
+     "completion|all": 0.72725,
+     "disengaged_share|all": 0.24848154761904762,
+     "misconception_errors|all": 0.37714816815370267,
+     "self_concept_change|all": -0.011353872754828576,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    },
+    "light_massed": {
+     "immediate|all": 0.23817500000000003,
+     "delayed_7|all": 0.18733125,
+     "delayed_28|all": 0.1687125,
+     "practice_accuracy|all": 0.2733333333333333,
+     "time_on_task_min|all": 0.834399323613445,
+     "completion|all": 0.8472500000000001,
+     "disengaged_share|all": 0.24139583333333334,
+     "misconception_errors|all": 0.36993994786892614,
+     "self_concept_change|all": -0.006500176406650832,
+     "belonging_change|all": 0.0,
+     "curriculum_attempts|all": 0.0
+    }
+   },
+   "B2SRC_S": {
+    "spaced": {
+     "immediate|all": 0.23708749999999998,
+     "delayed_7|all": 0.20544374999999998,
+     "delayed_28|all": 0.18923125000000002,
+     "practice_accuracy|all": 0.2738547619047619,
+     "time_on_task_min|all": 1.6702601427932582,
+     "completion|all": 0.845,
+     "disengaged_share|all": 0.23920386904761903,
+     "misconception_errors|all": 0.3764009351790236,
+     "self_concept_change|all": -0.014978123902403875,
+     "belonging_change|all": 9.164184940773423e-05,
+     "curriculum_attempts|all": 71.94325
+    }
+   },
+   "B9": {
+    "blocked": {
+     "immediate|all": 0.8691330145851115,
+     "delayed_7|all": 0.6857037861867592,
+     "practice_accuracy|all": 0.8436638888888888
+    },
+    "interleaved": {
+     "immediate|all": 0.8691330145851115,
+     "delayed_7|all": 0.6857037861867592,
+     "practice_accuracy|all": 0.8436638888888888
+    }
+   }
+  },
+  "label": "known-answer readout (row 42): a readout beside the targets, not a target class",
+  "tree": "edit",
+  "spec": "rel",
+  "readout": "ka-n400",
+  "commit": "5e96e70e177b6c3923ed11440f23cbc7d2d2b520"
+ },
+ "verdicts_changed": [
+  "B2"
+ ],
+ "identical": [],
+ "spec": "rel (edit) against qc0 (edit)",
+ "commit": "5e96e70e177b6c3923ed11440f23cbc7d2d2b520",
+ "label": "development evidence on spent seeds"
+}

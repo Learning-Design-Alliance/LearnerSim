@@ -1,0 +1,48 @@
+# Decision log
+
+One file per decision, `D<nnnn>-<short-name>.md`, numbered in the order recorded. Each says what was set, why, on
+what evidence (sources by author, year and locator), and who decided. Code and configuration cite these ids
+(`D0003`), never anything outside this repository.
+
+A decision is changed by a new record that names the one it replaces; an old record is not edited except to add a
+line saying which record replaces it.
+
+| id | decision |
+|---|---|
+| [D0001](D0001-decision-log.md) | How this log works |
+| [D0002](D0002-release-base.md) | The release base: the settings every study reads its comparisons on |
+| [D0003](D0003-rival-forms.md) | Where a mechanism has rival forms, the most probable is the default and the rest are disclosed |
+| [D0004](D0004-unpublished-settings.md) | Settings from studies not yet published: a switch, with the reason added at publication |
+| [D0005](D0005-component-memory.md) | Component memory: storage and retrieval strength (G9 family) |
+| [D0006](D0006-storage-rates.md) | Storage rates of the component memory, calibrated (G9_R102, G9_R102_AS, G9_T1) |
+| [D0007](D0007-occasion-state.md) | A test sitting's occasion state (OCC_SD) |
+| [D0008](D0008-fact-memory.md) | Fact memory: first study, failure with the answer shown, learner term (FACT_FIX family) |
+| [D0009](D0009-quitting-curve.md) | The quitting curve (QUIT_CURVE) |
+| [D0010](D0010-pretesting.md) | Pretesting: a failed attempt potentiates the next study, scaled for age (R56_POT) |
+| [D0011](D0011-worked-example-load.md) | Worked-example load counts only the steps a learner can execute (R188 family) |
+| [D0012](D0012-clock-and-sleep.md) | A clock within the day, and the sleep form of item memory (WD_CLOCK, R401 family) |
+| [D0013](D0013-unpublished-results-while-private.md) | Results of unpublished studies may sit here while the repository is private |
+| [D0014](D0014-design-evaluator.md) | The design evaluator moves with V1 |
+| [D0015](D0015-paths-and-earlier-history.md) | Paths outside the model folder come from one module; references to the earlier history are named |
+| [D0016](D0016-e3-forgetting.md) | E3's forgetting term: ACT-R's law, chosen by rival comparison |
+| [D0017](D0017-halving-switch.md) | A separate switch for the halving of an assisted attempt's gain (R188_NOHALF) |
+| [D0018](D0018-new-shortcut-time-cost.md) | A switch where a newly found shortcut costs time, not accuracy (R407_NEW; off) |
+| [D0019](D0019-provisional-rungs.md) | A rung judged against an unsettled target row is provisional (the mechanism registry's rule) |
+| [D0020](D0020-scripts-that-use-e3.md) | The scripts that use E3: what runs here and what stops |
+| [D0021](D0021-same-day-switch.md) | A switch for item memory's same-day rule, in FSRS-6's form (R401_SD; off) |
+| [D0022](D0022-summer-sittings-occasions.md) | The two summer sittings are two occasions (a fix to the summer-loss readout) |
+| [D0023](D0023-fast-targets-near-miss.md) | The fast tier's TARGETS check reads each miss against seed noise: more than 2 seed SDs fails, within 2 is a near miss confirmed at full size before adoption |
+| [D0024](D0024-same-day-switch-graded-stamp.md) | The same-day switch reads the last graded review (R401_SD 3; off), and the fast tier guards the two plumbing checks P9_testing and P6_support |
+| [D0025](D0025-same-day-rule-adopted.md) | The same-day rule joins the release base (R401_SD 3) |
+| [D0026](D0026-world-defaults-are-release-base.md) | World.py's defaults are the release base (row 404) |
+| [D0027](D0027-r5-in-release-base.md) | The motivation stack R5 joins the release base |
+| [D0028](D0028-contributor-kit.md) | The contributor kit: no approval to start, a plan committed before its results, band edits labelled, checks named by role |
+| [D0029](D0029-final-calibration-settled-changes.md) | The final calibration pass adopts its settled changes into the release base (R401_SDF 2, SKIP_PAV .53, Q_RUN .74, the skip form at SKIP_K 2 with SKIP_BASE -5.36, EFF_HALF .44414) |
+| [D0030](D0030-p8-reliability-matched.md) | P8_pre_post is read on the reliability-matched form (HARNESS_P8REL 1, P8_pre_post_dis against [.867, .937]) |
+| [D0031](D0031-heldout-additions.md) | Held-out additions: a time-sampled gaming statistic (G2_heavy_ts), PS1_spin read alone and held out, TK_trap's source read in full |
+| [D0032](D0032-d0030-diagnosis-corrected.md) | D0030's diagnosis is corrected: P8's drop is partly rank instability (about 40-45%), not reliability alone; D0030's decision stands |
+| [D0033](D0033-v1-registry-fixes.md) | The V1 registries made whole: pinned-file fixes, the wiki-reference field on every sourced entry, four clauses graded blind (none now an acceptance test) |
+| [D0034](D0034-cross-family-grades-on-full-text.md) | Two cross-family grades of D0033 re-read on the full text (the grading tool's trim fixed); the same grades |
+| [D0035](D0035-name-learnersim.md) | The project is named LearnerSim; the repository keeps its name |
+| [D0036](D0036-carry-over-switch.md) | A switch for carry-over of past learning conditions (COND_LEVEL, CARRY_KAPPA, CARRY_TAU; off) |
+| [D0037](D0037-attendance-switch.md) | A switch for missed school days (ABSENT_DAYS; off) |

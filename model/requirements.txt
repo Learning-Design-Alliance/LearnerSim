@@ -1,0 +1,6 @@
+# The reference versions: every machine that produces counted or reference runs uses exactly these. The fast tier's
+# reference (checks/reference/) was produced with them. Install: python3 -m pip install -r model/requirements.txt
+numpy==2.4.6
+scipy==1.17.1
+PyYAML==6.0.3
+pandas==3.0.5   # E3 only (e3_core.cells)

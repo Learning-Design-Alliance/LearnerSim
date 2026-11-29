@@ -1,0 +1,17 @@
+# Flight 2 Amendment 12: code check of the applied E3 change (2026-11-13)
+
+Code checker: openai/gpt-6-sol through shared/llm.py (served model None; provider Azure). A model family other than the authors' (Claude); no part in the work; blind of the author's recommendation (sent no prior, no verdict string). Prompt sha256 75e424cfbc515f8c; files sent: applied-state.diff, code-excerpts.txt, eqtest-applied.log, selftest-g2.json.
+Usage: {"prompt_tokens": 20775, "completion_tokens": 2537, "total_tokens": 23312, "cost": 0.077306, "is_byok": false, "prompt_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 20772, "audio_tokens": 0, "video_tokens": 0}, "cost_details": {"upstream_inference_cost": 0.077306, "upstream_inference_prompt_cost": 0.051936, "upstream_inference_completions_cost": 0.02537}, "completion_tokens_details": {"reasoning_tokens": 1844, "image_tokens": 0, "audio_tokens": 0}}
+
+Bears on: Q5; flight 2 Amendment 12
+
+---
+**BLOCKING — The amendment also changes a comparison arm.** For real `cur` jobs with the registered gap form, `job_e3` enables `arms` and now passes `CAL_KW_A12` (`flight2.py`, job_e3 diff, lines 781–790). `run_e3` then computes **E0** from that amended model’s `a, b, c, d` (`preflight2.py`, lines 230–236). The equivalence log reports that on-versus-pinned `a`, `b`, and `d` differ (line 8). Thus this is not confined to the E3 prediction: E0 is no longer the pinned comparison in those jobs. That contradicts “nothing else does” and can change a flight-2 comparison.
+
+**MAJOR — The self-test does not establish every claimed safeguard.** It forces an ABNORMAL first result and checks two calls, the second call’s start/options, bounds, returned x against a direct refit, and the reported success (`estimator.py`, selftest_g2 diff, lines 948–1025; `selftest-g2.json`, lines 5–20). But it never records or asserts that the first and second x *differ*. If they are identical on this synthetic problem, returning the first pass’s x would still pass its x check. The logged PASS therefore does not establish that particular mutation would fail. The `finally` does restore the previously saved `scipy.optimize.minimize` on every path after patching begins (selftest_g2, final lines).
+
+**MINOR — “Same operations” is too literal a description of OFF.** OFF preserves the pinned numerical path, first minimisation, and absence of `e3_a12` metadata, but adds an assertion and list allocation in `calibrate`, keyword arguments at its `fit_gap` call, and conditionals in `fit_gap` (`estimator.py`, calibrate and fit_gap diff, lines 287–310, 395–400, 416–423, 572–621). `CAL_KW` remains the default for other `run_e3` callers (`preflight2.py`, lines 105–113, 184–208).
+
+**Scope and evidence.** The s30 group profiling, 30-row threshold and 200-row fallback match the trial hook (`estimator.py`, lines 235–282; `code-excerpts.txt`, e3_trial4 lines 111–166). The h1 bounds and g2 refit start, options, returned theta and `converged` match `fit_gap_copy` (`estimator.py`, lines 572–621; `code-excerpts.txt`, e3_dfix2 lines 70–113). Both `job_e3`—including its variants and null worlds—and `job_e3spread` receive the options, so the spread uses the same calibration settings for its corresponding P (`flight2.py`, lines 781–790, 819–830). The equivalence log **reports** bitwise equality for six listed fitted fields off-versus-pinned and on-versus-trial (lines 4–5); it does not demonstrate equality of every output, metadata field, or a forced g2 branch.
+
+VERDICT: NOT CHECKED: amended calibration changes the E0 comparison arm

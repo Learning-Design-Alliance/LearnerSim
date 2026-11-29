@@ -1,0 +1,890 @@
+{
+ "P1_share": {
+  "band": ".85–1.05; .02–.10",
+  "source": "graph-state, filter-recheck (PR l.15)",
+  "source_age": "XES3G5M Chinese primary maths; Eedi English pupils, median age 13; ASSISTments Massachusetts middle school",
+  "instrument": "Obs (logs)",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "P1_gain": {
+  "band": ".85–1.05; .02–.10",
+  "source": "graph-state, filter-recheck (PR l.15)",
+  "source_age": "XES3G5M Chinese primary maths; Eedi English pupils, median age 13; ASSISTments Massachusetts middle school",
+  "instrument": "Obs (logs)",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "P2_achievement": {
+  "band": ".55–.80",
+  "source": "Möller et al. 2009 meta (PR l.16)",
+  "source_age": "pooled across ages",
+  "instrument": "T/G",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "P2_self_concept": {
+  "band": "−.05–.25",
+  "source": "Möller 2009 (PR l.16); calibration target (`targets.py` SETTLED_AS_CALIBRATION)",
+  "source_age": "pooled; below Year 7 ≈ .23–.27",
+  "instrument": "SR",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "P3_d10": {
+  "band": "−.10–.10",
+  "source": "Sala & Gobet 2017 (PR l.17)",
+  "source_age": "chess-instruction studies, school children",
+  "instrument": "T",
+  "match": "PART",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "P4_novice": {
+  "band": ".20–.90; −.80 to −.10",
+  "source": "Tetzlaff et al. 2025 meta (PR l.18)",
+  "source_age": "pooled (Tetzlaff 2025: 2 of 60 studies primary; that stratum's novice d -0.29, against the band)",
+  "instrument": "T",
+  "match": "PART",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "P4_expert": {
+  "band": ".20–.90; −.80 to −.10",
+  "source": "Tetzlaff et al. 2025 meta (PR l.18)",
+  "source_age": "pooled; mostly older learners",
+  "instrument": "T",
+  "match": "PART",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "P5_rich_pt": {
+  "band": ".45–.85",
+  "source": "Shavelson et al. 1993 (PR l.19)",
+  "source_age": "grades 5-6 (Shavelson 1993 CRESST TR 361)",
+  "instrument": "T (rated tasks)",
+  "match": "PART",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "P5_item_repeat": {
+  "band": ".02–.12",
+  "source": "variance-sources (PR l.19)",
+  "source_age": "corpora as P1",
+  "instrument": "Obs",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "P7_level_ratio": {
+  "band": ".55–.85",
+  "source": "state-timescales / grey-box (PR l.21, correction l.40–58)",
+  "source_age": "corpora as P1",
+  "instrument": "Obs",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "P8_pre_post": {
+  "band": ".85–.89 (CORRECTED)",
+  "source": "MAP Growth Technical Report 2025 Table 7.10 (PR l.307–317; K16 3)",
+  "source_age": "grades 3–8; grade 4 = .87",
+  "instrument": "T",
+  "match": "ON",
+  "age_provenance": "repo"
+ },
+ "P8_pre_gain": {
+  "band": "−.25–.10",
+  "source": "Simonsmeier et al. 2022 meta (PR l.22)",
+  "source_age": "pooled, mostly researcher-made tests",
+  "instrument": "T",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "P10_spurt": {
+  "band": "> .05; ≥ 1.15",
+  "source": "van der Maas & Molenaar 1992 (PR l.24)",
+  "source_age": "theory paper; data ages 4-8",
+  "instrument": "Lab",
+  "match": "PART",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "P10_var_ratio": {
+  "band": "> .05; ≥ 1.15",
+  "source": "van der Maas & Molenaar 1992 (PR l.24)",
+  "source_age": "theory paper; data ages 4-8",
+  "instrument": "Lab",
+  "match": "PART",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "P13_summer_loss": {
+  "band": ".05–.35",
+  "source": "K15 §1.9 (PR \"Correction to P13 after review K15\", l.1714)",
+  "source_age": "grades 3–5 maths, ages 9–10 (NWEA, Renaissance)",
+  "instrument": "T",
+  "match": "ON",
+  "age_provenance": "repo"
+ },
+ "T1_dip_share": {
+  "band": ".60–.90",
+  "source": "Donner & Hardy 2015 (PR l.82)",
+  "source_age": "online brain-training users (adults); \"transition rate fell with age\"",
+  "instrument": "Lab",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "C4S_bottom": {
+  "band": ".15–.41; .45–.77 (CORRECTED); ≥ .15",
+  "source": "Eedi M4 (PR l.83, l.557, l.2606–2635)",
+  "source_age": "English pupils, median age 13",
+  "instrument": "Obs (MC)",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "C4S_top": {
+  "band": ".15–.41; .45–.77 (CORRECTED); ≥ .15",
+  "source": "Eedi M4 (PR l.83, l.557, l.2606–2635)",
+  "source_age": "English pupils, median age 13",
+  "instrument": "Obs (MC)",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "C4S_gap": {
+  "band": ".15–.41; .45–.77 (CORRECTED); ≥ .15",
+  "source": "Eedi M4 (PR l.83, l.557, l.2606–2635)",
+  "source_age": "English pupils, median age 13",
+  "instrument": "Obs (MC)",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "D1_trap": {
+  "band": ".10–.40; .00–.15",
+  "source": "this programme, XES3G5M (the difficulty-sources study), not Eedi",
+  "source_age": "third grade, about 8-9 (XES3G5M README: more than 18,000 third-grade students; e2e.py SCOPE)",
+  "instrument": "Obs",
+  "match": "ON",
+  "age_provenance": "verified (reviews/2026-11-09-age-match-b.yaml, blind age sweep: the catalogue's 'as C4' copied the Eedi row)"
+ },
+ "D1_interactivity": {
+  "band": ".10–.40; .00–.15",
+  "source": "this programme, XES3G5M (the difficulty-sources study), not Eedi",
+  "source_age": "third grade, about 8-9 (XES3G5M README: more than 18,000 third-grade students; e2e.py SCOPE)",
+  "instrument": "Obs",
+  "match": "ON",
+  "age_provenance": "verified (reviews/2026-11-09-age-match-b.yaml, blind age sweep: the catalogue's 'as C4' copied the Eedi row)"
+ },
+ "Z1_answer_test": {
+  "band": "−.10 to −.02; −.03–.03",
+  "source": "Bastani et al. 2025 (PR l.85)",
+  "source_age": "Turkish high school, grades 9–11",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "Z1_hint_test": {
+  "band": "−.10 to −.02; −.03–.03",
+  "source": "Bastani et al. 2025 (PR l.85)",
+  "source_age": "Turkish high school, grades 9–11",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "Z3_increase": {
+  "band": ".03–.15",
+  "source": "Feng et al. 2009 (PR l.86)",
+  "source_age": "ASSISTments vs MCAS; grade 8",
+  "instrument": "T + Obs",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "G1R_map": {
+  "band": ".05–.21; .02–.18; −.22 to −.06",
+  "source": "Van Yperen et al. 2014 meta (PR l.99, restated l.2064)",
+  "source_age": "pooled; reporting noise from PALS reliabilities, grades 3–9",
+  "instrument": "SR + G/T",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "G1R_pap": {
+  "band": ".05–.21; .02–.18; −.22 to −.06",
+  "source": "Van Yperen et al. 2014 meta (PR l.99, restated l.2064)",
+  "source_age": "pooled; reporting noise from PALS reliabilities, grades 3–9",
+  "instrument": "SR + G/T",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "G1R_pav": {
+  "band": ".05–.21; .02–.18; −.22 to −.06",
+  "source": "Van Yperen et al. 2014 meta (PR l.99, restated l.2064)",
+  "source_age": "pooled; reporting noise from PALS reliabilities, grades 3–9",
+  "instrument": "SR + G/T",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "G2_share": {
+  "band": ".01–.06; −.55 to −.09 (CORRECTED)",
+  "source": "Baker et al. 2004 (PR l.100)",
+  "source_age": "N 70 middle-school students, one Cognitive Tutor lesson",
+  "instrument": "Obs + T",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "G2_partial": {
+  "band": ".01–.06; −.55 to −.09 (CORRECTED)",
+  "source": "Baker et al. 2004 (PR l.100)",
+  "source_age": "N 70 middle-school students, one Cognitive Tutor lesson",
+  "instrument": "Obs + T",
+  "match": "OFF",
+  "age_provenance": "verified (reviews/2026-11-03-g2-rvaluepre-blind-target-review.md): Baker 2004 middle school; no sized evidence below middle school"
+ },
+ "G3_pap": {
+  "band": "−.10–.10; −.35 to −.12",
+  "source": "Baker et al. 2008 (PR l.101)",
+  "source_age": "ages 12-14",
+  "instrument": "Obs + SR",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "G3_value": {
+  "band": "−.10–.10; −.35 to −.12",
+  "source": "Baker et al. 2008 (PR l.101)",
+  "source_age": "ages 12-14",
+  "instrument": "Obs + SR",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "G4_skip": {
+  "band": "−.35 to −.10",
+  "source": "Schwinger et al. 2014 meta (PR l.102)",
+  "source_age": "pooled; the scales behind it are used at ages 9–16",
+  "instrument": "SR + G/T",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "G4_wa": {
+  "band": ".08–.30; −.28 to −.06",
+  "source": "Fritz et al. 2023 (PR l.102)",
+  "source_age": "not recorded",
+  "instrument": "SR",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "G4_map": {
+  "band": ".08–.30; −.28 to −.06",
+  "source": "Fritz et al. 2023 (PR l.102)",
+  "source_age": "not recorded",
+  "instrument": "SR",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "H1_bottom": {
+  "band": ".05–.20; .18–.40",
+  "source": "J2 1.5, Wood & Wood 1999 (PR l.103)",
+  "source_age": "42 pupils aged 14–15, UK secondary",
+  "instrument": "Obs + T",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "H1_top": {
+  "band": ".05–.20; .18–.40",
+  "source": "J2 1.5, Wood & Wood 1999 (PR l.103)",
+  "source_age": "42 pupils aged 14–15, UK secondary",
+  "instrument": "Obs + T",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "S1_harvesters": {
+  "band": ".01–.06",
+  "source": "Alexandron 2017; Northcutt 2016 (PR l.104)",
+  "source_age": "MOOC learners (adults)",
+  "instrument": "Obs",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "M4_density": {
+  "band": ".03–.29; .02–.10",
+  "source": "van Rijsewijk et al. 2016, 2018 (PR l.123)",
+  "source_age": "Dutch 12–14-year-olds",
+  "instrument": "SR (nominations)",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "M4_isolates": {
+  "band": ".03–.29; .02–.10",
+  "source": "van Rijsewijk et al. 2016, 2018 (PR l.123)",
+  "source_age": "Dutch 12–14-year-olds",
+  "instrument": "SR (nominations)",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "TK_trap": {
+  "band": "> 0",
+  "source": "Sadler et al. 2013 (PR l.124)",
+  "source_age": "middle-school physical science",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "PH_intrusive": {
+  "band": "< 0; > 0",
+  "source": "Patall et al. 2008; Pomerantz et al. 2007 (PR l.125)",
+  "source_age": "pooled; grades 1–6 stratum +.06, middle school negative",
+  "instrument": "SR + G/T",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "PH_supportive": {
+  "band": "< 0; > 0",
+  "source": "Patall et al. 2008; Pomerantz et al. 2007 (PR l.125)",
+  "source_age": "pooled; grades 1–6 stratum +.06, middle school negative",
+  "instrument": "SR + G/T",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "B1_test": {
+  "band": ".05–.30",
+  "source": "Korpershoek et al. 2020 (PR l.144)",
+  "source_age": "secondary education",
+  "instrument": "SR + G/T",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "N1_low": {
+  "band": "≤ .20; ≥ .60",
+  "source": "Centola et al. 2018 (PR l.147)",
+  "source_age": "online adults",
+  "instrument": "Lab",
+  "match": "OFF",
+  "age_provenance": "ext"
+ },
+ "N1_high": {
+  "band": "≤ .20; ≥ .60",
+  "source": "Centola et al. 2018 (PR l.147)",
+  "source_age": "online adults",
+  "instrument": "Lab",
+  "match": "OFF",
+  "age_provenance": "ext"
+ },
+ "N2_overall": {
+  "band": "−.40 to −.10; ≥ −.05",
+  "source": "Bursztyn & Jensen 2015 (PR l.148)",
+  "source_age": "US high-school students",
+  "instrument": "Obs",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "N2_bottom": {
+  "band": "−.40 to −.10; ≥ −.05",
+  "source": "Bursztyn & Jensen 2015 (PR l.148)",
+  "source_age": "US high-school students",
+  "instrument": "Obs",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "LA_diff": {
+  "band": ".27–.77 (CORRECTED)",
+  "source": "Breuer et al. 2023 Table 3 (RV `2026-10-31-c4-la-ee1-target-review.md`)",
+  "source_age": "pooled; quantitative ages 6–10 −.46, 11–14 −.45, 15–17 −.70; band contains the age stratum",
+  "instrument": "T",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "LA_r": {
+  "band": "≥ .90",
+  "source": "Rodriguez 2003 (PR l.180)",
+  "source_age": "pooled",
+  "instrument": "T",
+  "match": "PART",
+  "age_provenance": "ext"
+ },
+ "LB_ratio_k": {
+  "band": "≥ 1.69 (CORRECTED)",
+  "source": "Conway et al. 1991 (PR l.181, l.2122)",
+  "source_age": "university cognitive-psychology course",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "LC_rho": {
+  "band": "−.20–.20",
+  "source": "Kibble & Johnson 2011 (PR l.182)",
+  "source_age": "upper-level undergraduates",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "LF_rt": {
+  "band": "≤ −.10",
+  "source": "K3-i (PR l.185)",
+  "source_age": "not recorded in this search",
+  "instrument": "Lab/Obs",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "TF_ratio": {
+  "band": "1.8–3.0",
+  "source": "Gentner et al. 2003 (PR l.186)",
+  "source_age": "undergraduates",
+  "instrument": "Lab",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "TG_routine": {
+  "band": "≤ .08; ≥ 1.8",
+  "source": "Schwartz et al. 2011 (PR l.187)",
+  "source_age": "grade 8",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "TG_ratio": {
+  "band": "≤ .08; ≥ 1.8",
+  "source": "Schwartz et al. 2011 (PR l.187)",
+  "source_age": "grade 8",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "IL1_d1": {
+  "band": ".20–.70",
+  "source": "Rohrer et al. 2015; Brunmair & Richter 2019 (PR l.188)",
+  "source_age": "grade 7 (Rohrer); meta pooled. On-age study in repo: Taylor & Rohrer 2010, grade 4 / ages 10–11",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "AT1_d": {
+  "band": ".60–1.30",
+  "source": "Mezulis et al. 2004 meta (PR l.220)",
+  "source_age": "all ages pooled (meta reports age differences)",
+  "instrument": "SR",
+  "match": "PART",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "AT3_quit": {
+  "band": "−.40 to −.10; .05–.30",
+  "source": "Burnette et al. 2013 meta (PR l.222)",
+  "source_age": "pooled",
+  "instrument": "SR",
+  "match": "PART",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "AT3_beta": {
+  "band": "−.40 to −.10; .05–.30",
+  "source": "Burnette et al. 2013 meta (PR l.222)",
+  "source_age": "pooled",
+  "instrument": "SR",
+  "match": "PART",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "AT4_r": {
+  "band": "> 0 (sign only, CORRECTED)",
+  "source": "Sisk et al. 2018 (PR l.223; RV `2026-11-04-at4-blind-target-review.md`)",
+  "source_age": "by age: children .19 [.16, .23], adolescents .15, adults .02",
+  "instrument": "SR + T",
+  "match": "ON",
+  "age_provenance": "repo"
+ },
+ "AT5_d": {
+  "band": "−.02–.15",
+  "source": "Sisk 2018 .08; Yeager et al. 2019 (PR l.224)",
+  "source_age": "pooled; Yeager grade 9",
+  "instrument": "T",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "RF1_d": {
+  "band": ".20–.60",
+  "source": "Schroeder & Kucera 2022 meta (PR l.379)",
+  "source_age": "pooled",
+  "instrument": "T",
+  "match": "PART",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "NWa_r": {
+  "band": ".15–.35",
+  "source": "Kim 2005; Gerwig et al. 2021 (PR l.271)",
+  "source_age": "pooled",
+  "instrument": "T",
+  "match": "PART",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "NWc_gap_sd": {
+  "band": "2–4",
+  "source": "Bilalić et al. 2008 (PR l.272)",
+  "source_age": "adult chess players",
+  "instrument": "Lab",
+  "match": "OFF",
+  "age_provenance": "ext"
+ },
+ "NWi_wicked": {
+  "band": "1.0–3.0 (CORRECTED)",
+  "source": "Silvia et al. 2008; Hass, Rivera & Silvia 2018 (`targets.py` CORRECTED comment; RV `2026-11-04-nwi-band-blind-review.md`)",
+  "source_age": "adults (undergraduates)",
+  "instrument": "rated tasks",
+  "match": "OFF",
+  "age_provenance": "ext"
+ },
+ "KPa_intuitive": {
+  "band": "≥ .60",
+  "source": "Steinberg & Sabella 1997 via Bao & Redish (PR l.240)",
+  "source_age": "university",
+  "instrument": "T (MC vs CR)",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPb_before": {
+  "band": ".60–.80; .55–.75; .40–.60; .40–.60",
+  "source": "Bao & Redish 2006 (PR l.241, restated l.2080–2120)",
+  "source_age": "introductory university physics (FCI)",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPbT_strong": {
+  "band": ".60–.80; .55–.75; .40–.60; .40–.60",
+  "source": "Bao & Redish 2006 (PR l.241, restated l.2080–2120)",
+  "source_age": "introductory university physics (FCI)",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPbT_weak_e": {
+  "band": ".60–.80; .55–.75; .40–.60; .40–.60",
+  "source": "Bao & Redish 2006 (PR l.241, restated l.2080–2120)",
+  "source_age": "introductory university physics (FCI)",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPbT_weak_n": {
+  "band": ".60–.80; .55–.75; .40–.60; .40–.60",
+  "source": "Bao & Redish 2006 (PR l.241, restated l.2080–2120)",
+  "source_age": "introductory university physics (FCI)",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPc_l1": {
+  "band": ".70–.85; 3–5",
+  "source": "Bao & Redish 2006 (PR l.242)",
+  "source_age": "as KP-b",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPc_ratio": {
+  "band": ".70–.85; 3–5",
+  "source": "Bao & Redish 2006 (PR l.242)",
+  "source_age": "as KP-b",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPg_gap": {
+  "band": "≥ .15",
+  "source": "diSessa et al. 2004; band by judgement (PR l.243)",
+  "source_age": "ages ~5-16 (diSessa et al. 2004)",
+  "instrument": "Lab",
+  "match": "PART",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "V8E_r_value_beta (EY1)": {
+  "band": ".59–.85",
+  "source": "K39 EY1: Paschke 2025; Arens 2019",
+  "source_age": "Germany, ages 8.0 and 8.8; Grade 5",
+  "instrument": "SR (latent)",
+  "match": "ON",
+  "age_provenance": "repo"
+ },
+ "V8E_stab_value (VS9)": {
+  "band": ".43–.80",
+  "source": "K40 VS9 (PR l.3166)",
+  "source_age": "Germany G2–6, ages 8–12; Garon-Carrier's .31 at 7–8 excluded",
+  "instrument": "SR",
+  "match": "ON",
+  "age_provenance": "repo"
+ },
+ "V8E_C2_class_support": {
+  "band": ".16–.76",
+  "source": "Lazarides 2019 Table 5 (PR l.2507)",
+  "source_age": "grade 5 → 6 (about 10.5–12)",
+  "instrument": "SR",
+  "match": "ON",
+  "age_provenance": "repo"
+ },
+ "V8E_r_P_value_within_a70": {
+  "band": ".18–.29",
+  "source": "Lazarides 2019 (PR l.2471 \"w_P\")",
+  "source_age": "grade 5",
+  "instrument": "SR",
+  "match": "ON",
+  "age_provenance": "repo"
+ },
+ "V8F_EY4_within_r": {
+  "band": ".33–.77",
+  "source": "K39 EY4: Paschke 2025",
+  "source_age": "Germany G2–4, ages 8–10",
+  "instrument": "SR",
+  "match": "ON",
+  "age_provenance": "repo"
+ },
+ "V8E6_VS6_within_ar": {
+  "band": ".17–.76",
+  "source": "K40 VS6: Paschke 2025",
+  "source_age": "Germany G2–4, ages 8–10",
+  "instrument": "SR",
+  "match": "ON",
+  "age_provenance": "repo"
+ },
+ "V8E_ach_to_value": {
+  "band": ".09–.14",
+  "source": "K25: Garon-Carrier 2016 Fig. 2; Vu 2024 (PR l.2473, l.3199)",
+  "source_age": "Quebec grades 1–4 (about 7–10); Vu meta pooled",
+  "instrument": "T + SR",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "V8E2_r_sc_pre": {
+  "band": ".27–.44",
+  "source": "TIMSS 2015/2011 Grade 4; Putwain 2019 Year 6 (PR l.3209, l.3250)",
+  "source_age": "about age 10",
+  "instrument": "T + SR",
+  "match": "ON",
+  "age_provenance": "repo"
+ },
+ "V8E_r_value_pre": {
+  "band": ".12-.30 (re-stated 3 Nov)",
+  "source": "Garon-Carrier Grades 1/2/4; Lepper 2005 grades 3–8 (`RV/2026-11-01-v8f-r2-design-and-stub.md:56`)",
+  "source_age": "ages about 6–14",
+  "instrument": "T + SR",
+  "match": "ON",
+  "age_provenance": "verified (reviews/2026-11-03-g2-rvaluepre-blind-target-review.md)"
+ },
+ "V8E5_effort_on_value_given_sc": {
+  "band": ".25–.45",
+  "source": "Guo 2016, single study (PR l.2927; `RV/2026-11-01-v8e4-draft-registration.md:73`)",
+  "source_age": "Grade 9 (about 15)",
+  "instrument": "SR",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "V8E_r_effort_pre": {
+  "band": ".25–.35",
+  "source": "K25: Lei 2018 meta",
+  "source_age": "pooled",
+  "instrument": "SR + T/G",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "V8F_TE1_r_effort_score": {
+  "band": ".05–.30",
+  "source": "K42 TE1: Eklöf 2008; Butler & Adams 2007; O'Neil 2004",
+  "source_age": "Sweden Gr 8; PISA age 15; US Gr 12",
+  "instrument": "SR + T",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "V8F_TE3_effort_given_sc": {
+  "band": ".015–.21",
+  "source": "K42 TE3: Penk 2014; Eklöf 2008",
+  "source_age": "German Gr 9; Sweden Gr 8 (\"ages 14–18, disclosed\")",
+  "instrument": "SR + T",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "V8E4_PF2_value_direct": {
+  "band": "−.10–.06",
+  "source": "K35 PF2: Putwain 2019; Penk & Richter 2017; Guo 2016 (PR l.2890)",
+  "source_age": "England Year 6 (10–11); German Grade 9",
+  "instrument": "SR + T",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "DC1_near": {
+  "band": "−.03–.10",
+  "source": "Marsh et al. 2015 (+ Möller 2020, Jansen 2015 direction) (K14 row, Lit `K14…md:293`)",
+  "source_age": "ages 14–15 (Jansen: grade 9)",
+  "instrument": "**G** (midterm grades) + SR",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "DC2_far": {
+  "band": "−.15 to −.03; .04–.22",
+  "source": "Marsh et al. 2015 (Lit `K14…md:294`)",
+  "source_age": "ages 14–15",
+  "instrument": "**G** + SR",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "DC2_gap": {
+  "band": "−.15 to −.03; .04–.22",
+  "source": "Marsh et al. 2015 (Lit `K14…md:294`)",
+  "source_age": "ages 14–15",
+  "instrument": "**G** + SR",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "DC3_near_ratio": {
+  "band": "−.05–.15; −.25 to −.05",
+  "source": "Marsh et al. 2015, derived (Lit `K14…md:295`)",
+  "source_age": "ages 14–15",
+  "instrument": "**G** + SR",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "DC3_far_ratio": {
+  "band": "−.05–.15; −.25 to −.05",
+  "source": "Marsh et al. 2015, derived (Lit `K14…md:295`)",
+  "source_age": "ages 14–15",
+  "instrument": "**G** + SR",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "DC4_near_minus_far": {
+  "band": ".15–.55",
+  "source": "Marsh et al. 2015 (Lit `K14…md:296`: \"Age 14–15: at age 10 expect the low end\")",
+  "source_age": "ages 14–15",
+  "instrument": "SR",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "DV1_r_maths_verbal": {
+  "band": ".15–.35",
+  "source": "Wan et al. 2021; Möller 2009, 2020 (Lit `K14…md:305`)",
+  "source_age": "Grades 1–4 .32, 5–8 .18; \"before Year 7\" .27",
+  "instrument": "SR",
+  "match": "ON",
+  "age_provenance": "repo"
+ },
+ "BF1_context": {
+  "band": "−.35 to −.10",
+  "source": "Fang et al. 2018; Marsh & Hau 2003 (Lit `K14…md:298`)",
+  "source_age": "pooled; Marsh & Hau age 15; \"at primary age about 0.2\"",
+  "instrument": "T/G + SR",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "BF2_ratio": {
+  "band": "−.70 to −.25",
+  "source": "derived from BF1 and matching paths (Lit `K14…md:299`)",
+  "source_age": "as BF1",
+  "instrument": "—",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "RE1": {
+  "band": ".08–.20",
+  "source": "Wu et al. 2021 meta; Marsh et al. 2024 (Lit `K14…md:300`)",
+  "source_age": "pooled; Marsh 2024 ages 11–12 to 15–16",
+  "instrument": "T/G + SR",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "RE4_coef": {
+  "band": ".35–.65; .55–.80",
+  "source": "Marsh et al. 2024 Table 2 (Lit `K14…md:303`)",
+  "source_age": "ages 11–12 to 15–16 (\"younger children are less stable, so the lower ends apply\")",
+  "instrument": "SR",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "RE4_r": {
+  "band": ".35–.65; .55–.80",
+  "source": "Marsh et al. 2024 Table 2 (Lit `K14…md:303`)",
+  "source_age": "ages 11–12 to 15–16 (\"younger children are less stable, so the lower ends apply\")",
+  "instrument": "SR",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "RE2": {
+  "band": ".03–.13",
+  "source": "Wu 2021; Valentine et al. 2004; Marsh 2024 (Lit `K14…md:301`)",
+  "source_age": "pooled; Valentine age < 11 stratum .09–.11",
+  "instrument": "T/G + SR",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "P2-SC": {
+  "band": "−.05–.25",
+  "source": "Möller 2009 (as P2_self_concept)",
+  "source_age": "pooled; DV1 is the age-matched replacement",
+  "instrument": "SR",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "P1_share_1101b": {
+  "band": ".85–1.05; .02–.10",
+  "source": "as P1",
+  "source_age": "corpora as P1",
+  "instrument": "Obs",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "P1_gain_1101b": {
+  "band": ".85–1.05; .02–.10",
+  "source": "as P1",
+  "source_age": "corpora as P1",
+  "instrument": "Obs",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "H1_bottom_1101b": {
+  "band": ".05–.20; .18–.40",
+  "source": "Wood & Wood 1999",
+  "source_age": "aged 14–15",
+  "instrument": "Obs + T",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "H1_top_1101b": {
+  "band": ".05–.20; .18–.40",
+  "source": "Wood & Wood 1999",
+  "source_age": "aged 14–15",
+  "instrument": "Obs + T",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "IAFM_theta": {
+  "band": ".285–.718; < .718; .08–.22; > .08",
+  "source": "Koedinger, Carvalho, Liu & McLaughlin 2023 (PNAS), Results and SI Table S1",
+  "source_age": "27 DataShop datasets pooled: 8 upper elementary (grades 4–6), 5 middle, 3 high school, 11 college",
+  "instrument": "Obs (logs)",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "IAFM_theta_below_mastery": {
+  "band": ".285–.718; < .718; .08–.22; > .08",
+  "source": "Koedinger, Carvalho, Liu & McLaughlin 2023 (PNAS), Results and SI Table S1",
+  "source_age": "27 DataShop datasets pooled: 8 upper elementary (grades 4–6), 5 middle, 3 high school, 11 college",
+  "instrument": "Obs (logs)",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "IAFM_delta": {
+  "band": ".285–.718; < .718; .08–.22; > .08",
+  "source": "Koedinger, Carvalho, Liu & McLaughlin 2023 (PNAS), Results and SI Table S1",
+  "source_age": "27 DataShop datasets pooled: 8 upper elementary (grades 4–6), 5 middle, 3 high school, 11 college",
+  "instrument": "Obs (logs)",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "IAFM_delta_positive": {
+  "band": ".285–.718; < .718; .08–.22; > .08",
+  "source": "Koedinger, Carvalho, Liu & McLaughlin 2023 (PNAS), Results and SI Table S1",
+  "source_age": "27 DataShop datasets pooled: 8 upper elementary (grades 4–6), 5 middle, 3 high school, 11 college",
+  "instrument": "Obs (logs)",
+  "match": "PART",
+  "age_provenance": "repo"
+ },
+ "G2_heavy_ts": {
+  "band": ".059-.210 (Wilson 95% interval on 8 of 70)",
+  "source": "Baker et al. 2004 (pp. 384-387; D0031)",
+  "source_age": "N 70 middle-school students, one Cognitive Tutor lesson",
+  "instrument": "Obs + T",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
+ "P8_pre_post_dis": {
+  "band": ".867-.937 (latent; D0030)",
+  "source": "MAP Growth Technical Report 2025 Table 7.10 (PR l.307–317; K16 3)",
+  "source_age": "grades 3–8; grade 4 = .87",
+  "instrument": "T",
+  "match": "ON",
+  "age_provenance": "repo"
+ }
+}

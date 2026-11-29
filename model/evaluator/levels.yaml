@@ -1,0 +1,39 @@
+# Evidence level of each synthetic-user and mechanism row the design evaluator reads (compile.py load_levels).
+# 0 conjecture; 1 supported in the literature; 2 fits the tuned targets or spent data; 3 passed a held-out test;
+# 4 a rival was tested and excluded. Only `id` and `level` are read.
+levels:
+  synth-performance: 2
+  synth-difficulty-mismatch: 2
+  synth-completion: 1
+  synth-anxiety: 1
+  synth-motivation: 1
+  synth-belonging: 1
+  mech-attribution-persistence: 2
+  mech-spacing: 2
+  mech-belonging-identity: 2
+  mech-discrimination: 2
+  mech-effort-state: 1
+  mech-goals-behaviour: 2
+  mech-transfer-span: 2
+  mech-misconceptions: 2
+  mech-peer-help-networks: 2
+  mech-help-seeking-gaming: 2
+  mech-familiarity-recognition: 2
+  mech-memory-forgetting: 1
+  mech-coupling: 1
+  mech-option-elimination: 2
+  mech-parental-help: 2
+  mech-known-state: 2
+  mech-task-class-rich-tasks: 2
+  mech-value-achievement: 2
+  mech-observation-measurement: 1
+  mech-self-concept-comparison: 1
+  mech-state-estimation: 1
+  mech-lesson-attachment: 2
+  mech-chunking: 2
+  mech-response-and-within-task-learning: 1
+  mech-summer-break: 2
+  mech-item-memory: 2
+  mech-cognitive-load: 1
+  mech-discussion-persuasion: 2
+  mech-age-development: 1

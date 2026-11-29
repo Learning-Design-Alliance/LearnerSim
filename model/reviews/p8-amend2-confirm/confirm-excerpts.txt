@@ -1,0 +1,280 @@
+EXCERPT A. The two round-2 fixes as a diff of the amendment file (before: the text the round-2 reviewer read; after: the current text). Lines not shown are unchanged.
+diff --git a/studies/simulation/whole-model/rival_spacing_p8_amend2.py b/studies/simulation/whole-model/rival_spacing_p8_amend2.py
+index..51e51045 100644
+--- a/studies/simulation/whole-model/rival_spacing_p8_amend2.py
++++ b/studies/simulation/whole-model/rival_spacing_p8_amend2.py
+@@ -98,9 +98,9 @@ Size reading (only when the frozen pair's own 99% CI lies below 0; d_o = space_o
+   "MATCHED EFFECT UNDER HALF THE ORIGINAL (point estimate)"       matched LOWERS and m_m > m_o / 2
+   "NO MATCHED LOWERING DETECTED (the matched CI does not lie below 0)"   matched NO DETECTABLE or RAISES
+   "NOT ASSESSED (the frozen pair does not lower P8)"              otherwise
+   The label carries, in the same string, the ratio m_m / m_o and the 99% paired CI of d_m - d_o / 2 on the 10 shared
+-  seeds, so its uncertainty is read with it. The half point is a point-estimate rule, not a test (as Amendment 1
++  seeds, so its uncertainty is read with it; that CI is report-only and does not decide the label (review 2). The half point is a point-estimate rule, not a test (as Amendment 1
+   (post-freeze) stated it), and none of these labels is a causal share: "under half" says the matched estimate is
+   smaller, not how much of the original runs through dose; "no matched lowering detected" is a failure to detect, which
+   an imprecise estimate can produce (F4m (c): a true matched effect of a fifth of the original reads so .68 of the time).
+   These labels replace the first draft's "carried by practice dose and quitting" wording (review 1, blocking 1).
+@@ -117,9 +117,9 @@ Combined reading, amended (combined()):
+   "P8 SUPPORTS SPACING OVER RIVAL A AT YOKED ASSIGNMENT WITH QUITTING OFF"
+                                                            the frozen SUPPORTS conditions (Q1 REPRODUCED, Q2 NECESSARY,
+                                                            Q2s SPECIFIC AMONG THE TESTED ARMS, Q3 RIVAL A FAILS) AND
+                                                            Q2-matched LOWERS AND AT LEAST HALF AND Q3-matched DIFFERS
+-  "P8 SUPPORTS SPACING OVER RIVAL A ONLY WITHOUT THE ASSIGNMENT YOKE (<the matched readings that failed>)"
++  "P8 SUPPORTS SPACING OVER RIVAL A IN THE FROZEN PAIR; NOT SHOWN IN THE MATCHED PAIR (<the matched readings that did not meet the rule>)"
+                                                            the frozen conditions hold and a matched one does not
+   "P8 DOES NOT SUPPORT SPACING OVER RIVAL A (frozen conditions not met)"
+ Q2s (specificity) is decided on the original pair only, as frozen; it gets no matched arms.
+ Seeds and failures: the matched arms run AFTER the frozen counted run, on N_MATCHED = 20 seeds: its final counted seeds
+@@ -156,9 +156,14 @@ Measured three times, each pre-stated here before it is read:
+       every seed must pass.
+   (c) the counted seeds, inside the counted run: if any matched arm fails it on any counted seed, every matched reading
+       is VOID ("practice not matched on the counted seeds") and the combined reading says so.
+ If (a) or (b) fails: STOP. No review, registration or counted run.
+-Matched-pair floor (spent seeds 0-4, patterns.main; P8 values read only inside code, never written; `mfloor`):
++Matched-pair floor (spent seeds 0-4, patterns.main; `mfloor`). Blinding, stated exactly (review 2): each job writes its
++seed's P8_pre_post into its raw run file under out/spacing-p8/runs/amend2/ (gitignored, on the machine only, as the
++frozen floor's runs are); mfloor() reads those files in code and writes to the committed aggregates only SDs, rates
++and practice tallies, never a mean, a level, a difference of means or an I. No person or agent opens the raw files;
++the author of this amendment has not. A spent-seed floor value is not a counted value (the frozen section 12 voids on
++counted values and on discrimination_v2's runs); the raw files were deleted at the end of the drafting task.
+   F3m  SD of d_m over seeds 0-4 (ddof 1) and its one-sided 95% upper bound, sd sqrt(4 / chi2(.05, 4)).
+   F4m  The verdict machinery at the counted design (matched pair n 10 as first written, frozen pair n 10, paired,
+        4,000 replicates, generator 20261201): full_q0 and
+        full seed values with the frozen F4's seed noise (s_b = .010168); d_m with noise F3m's upper bound; d_o with the
+@@ -218,8 +223,26 @@ each on this machine under load, measured in the matched floor), about 12 h on o
+ runs (about 12 h, above its 7 h stop). So on one local core the frozen pipeline would stop at its hard stop with no verdict. The counted
+ run needs a rented machine (frozen section 11: about 1.5 h on 32 cores, standing approval for batches of about 40+
+ runs) or a recorded extension by David; this amendment does not change the frozen hard stops.
+ 
++7. Status (12 Nov 2026, Denver): AMENDED, NOT REGISTERED, NOT RUN
++------------------------------------------------------------------
++Review: a fresh cross-family review (openai/gpt-6-sol through shared/llm.py; reviews/2026-11-12-adversary-p8-amendment2.md)
++found 2 blocking items (the size and Q3 labels claimed causal shares and equivalence; the headline called the contrast
++equal-dose and half-life-only), both fixed (reviews/2026-11-12-adversary-p8-amendment2-response.md). The one re-review
++(reviews/2026-11-12-adversary-p8-amendment2-rereview.md) found both resolved and 2 NEW blocking items: the partial
++combined string "ONLY WITHOUT THE ASSIGNMENT YOKE" isolated the yoke where the matched pair also switches quitting off
++(now "IN THE FROZEN PAIR; NOT SHOWN IN THE MATCHED PAIR"), and section 4 said floor P8 values were "never written" while
++the raw run files hold them (now stated exactly). Both are fixed in text, NOT re-reviewed: the brief allows one
++re-review, and the programme does not register over blocking items fixed without a review. So this
++amendment is not registered: a short confirmation review of these two fixes comes first.
++Selftest on main at the commit that adds this section (frozen selftest, frozen synthetic pipeline, this file's strings and identity):
++PASS. rival_coupling_cc.py hashes to (pinned). world.py, patterns.py (unchanged since the
++re-pin).
++Nothing ran on seeds 118-147. No counted, refit or confirmation job ran. Even registered, the counted run cannot finish on
++one local core inside the frozen hard stops (section 6); it needs a rented machine or David's extension.
++
++
+     python3 rival_spacing_p8_amend2.py selftest     the frozen selftests, then this file's verdict strings and identity
+     python3 rival_spacing_p8_amend2.py selftest2    this file's verdict strings and identity only (writes nothing)
+     python3 rival_spacing_p8_amend2.py identity     the identity checks, written to out/spacing-p8/amend2/identity.json
+     python3 rival_spacing_p8_amend2.py mfloor       the matched-pair floor on spent seeds 0-4 (patterns.main)
+@@ -571,9 +594,9 @@ def combined(frozen: dict, v2m, carry, v3m):
+            and v3m.startswith("MATCHED RIVAL A DIFFERS"))
+     if froz and mat:
+         return "P8 SUPPORTS SPACING OVER RIVAL A AT YOKED ASSIGNMENT WITH QUITTING OFF"
+     if froz:
+-        return "P8 SUPPORTS SPACING OVER RIVAL A ONLY WITHOUT THE ASSIGNMENT YOKE (" + "; ".join(
++        return "P8 SUPPORTS SPACING OVER RIVAL A IN THE FROZEN PAIR; NOT SHOWN IN THE MATCHED PAIR (" + "; ".join(
+             x for x, ok in ((v2m, v2m.endswith("LOWERS P8")), (carry, carry.startswith("MATCHED EFFECT AT LEAST HALF")),
+                             (v3m, v3m.startswith("MATCHED RIVAL A DIFFERS"))) if not ok) + ")"
+     return "P8 DOES NOT SUPPORT SPACING OVER RIVAL A (frozen conditions not met)"
+ 
+@@ -651,9 +674,10 @@ def practice_rule(ref_y2: list, cmp_y2: list, ref_quit: float, cmp_quit: float):
+     return rv, rq, ("FAILS" if abs(rv) > 0.02 or abs(rq) > 0.10 else "PASSES")
+ 
+ 
+ def mfloor():
+-    """Spent seeds 0-4, patterns.main (the counted harness): full_q0 and space_off_q0y. Writes ONLY the paired SD of
++    """Spent seeds 0-4, patterns.main (the counted harness): full_q0 and space_off_q0y. The jobs' raw run files hold each
++    seed's P8 (gitignored; read here in code only). Writes to the committed aggregate ONLY the paired SD of
+     the matched difference and its upper bound, the practice-equality check, and F4m's rates; never a mean, a level,
+     a difference of means or an I."""
+     from scipy.stats import chi2
+     specs = [spec("mfloor", a, c, s) for s in FLOOR_SEEDS for a, c in MATCHED_ARMS.items()]
+@@ -680,9 +704,9 @@ def mfloor():
+     s_o = fl["F3_pairing"]["sd_upper95"] / sd_t
+     s_b = fl["F4_verdict_mc"]["s_b_used"] / sd_t  # the frozen F4's seed noise (the larger arm's 95% upper SD)
+     cells, q3 = _f4m(s_up / sd_t, s_o, s_b)
+     rules, ok = f4m_pass(cells, q3)
+-    res = {"phase": "mfloor", "seeds": list(FLOOR_SEEDS), "blinding": "P8 values read only inside this function; written: SDs, rates, practice tallies",
++    res = {"phase": "mfloor", "seeds": list(FLOOR_SEEDS), "blinding": "raw run files (gitignored) hold per-seed P8, read only in this code; this file holds SDs, rates and practice tallies only",
+            "F3m_paired_sd": s_p, "F3m_paired_sd_upper95": s_up, "F3m_in_sd_t": s_up / sd_t,
+            "frozen_F3_paired_sd_upper95": fl["F3_pairing"]["sd_upper95"], "s_b_sd_t": s_b,
+            "practice_check_patterns_main": pc,
+            "practice_check": "PASSES" if all(x["check"] == "PASSES" for x in pc) else "FAILS",
+@@ -697,9 +721,9 @@ def mfloor():
+ 
+ 
+ 
+ def mfloor_diag():
+-    """Diagnostic for F3m's paired SD (spent seeds 0-4; P8 read only inside code; writes SDs only): the UNYOKED
++    """Diagnostic for F3m's paired SD (spent seeds 0-4; raw run files hold P8, read only in code; writes SDs only): the UNYOKED
+     space_off_q0 against full_q0, and the yoked against the unyoked space_off_q0. Says whether the matched pair's weak
+     pairing comes from the yoke or from quitting off."""
+     sp = [spec("mfloor", "space_off_q0", {"SPACE_RULE": "none", "Q0": Q0_OFF}, s) for s in FLOOR_SEEDS]
+     run_seq(sp)
+@@ -944,12 +968,12 @@ def selftest2():
+                     "MATCHED RIVAL A DIFFERS FROM FULL (all 1 GO points)") == \
+         "P8 SUPPORTS SPACING OVER RIVAL A AT YOKED ASSIGNMENT WITH QUITTING OFF"
+     assert combined(fz, "MATCHED: NO DETECTABLE EFFECT", "NO MATCHED LOWERING DETECTED (...)",
+                     "MATCHED RIVAL A DIFFERS FROM FULL (all 1 GO points)").startswith(
+-        "P8 SUPPORTS SPACING OVER RIVAL A ONLY WITHOUT THE ASSIGNMENT YOKE")
++        "P8 SUPPORTS SPACING OVER RIVAL A IN THE FROZEN PAIR; NOT SHOWN IN THE MATCHED PAIR")
+     assert combined(fz, "MATCHED: SPACING OFF LOWERS P8", "MATCHED EFFECT AT LEAST HALF THE ORIGINAL (...)",
+                     "MATCHED RIVAL A NOT SHOWN TO DIFFER FROM FULL (1 of 1 GO points)").startswith(
+-        "P8 SUPPORTS SPACING OVER RIVAL A ONLY WITHOUT THE ASSIGNMENT YOKE")
++        "P8 SUPPORTS SPACING OVER RIVAL A IN THE FROZEN PAIR; NOT SHOWN IN THE MATCHED PAIR")
+     assert combined({**fz, "Q2": "LOWERS BUT STAYS IN BAND"}, "MATCHED: SPACING OFF LOWERS P8", "MATCHED EFFECT AT LEAST HALF",
+                     "MATCHED RIVAL A DIFFERS").startswith("P8 DOES NOT SUPPORT")
+     print("selftest2 verdict strings: PASS")
+     idn = identity()
+
+EXCERPT B. Current text of the amendment's combined reading (section 2) and its code (combined()), for context.
+  "MATCHED RIVAL A DIFFERS FROM FULL (all m GO points)"                every CI excludes 0
+  "MATCHED RIVAL A NOT SHOWN TO DIFFER FROM FULL (k of m GO points)"   k >= 1 CIs include 0 (not equivalence: review 1)
+  "MATCHED RIVAL A: NOT ASSESSED (no confirmed GO point)"
+  The frozen Q3 string (band-based) is decided on the original pair as registered.
+What counts AGAINST spacing on the matched pair (it withholds the headline; it does not show the effect absent):
+Q2-matched NO DETECTABLE EFFECT or RAISES (RAISES contradicts the mechanism's direction); a size reading other than AT
+LEAST HALF; any matched rival A point not shown to differ from full_q0. What counts FOR it: Q2-matched LOWERS with AT
+LEAST HALF, and every matched rival A point differing from full_q0.
+Combined reading, amended (combined()):
+  "P8 SUPPORTS SPACING OVER RIVAL A AT YOKED ASSIGNMENT WITH QUITTING OFF"
+                                                           the frozen SUPPORTS conditions (Q1 REPRODUCED, Q2 NECESSARY,
+                                                           Q2s SPECIFIC AMONG THE TESTED ARMS, Q3 RIVAL A FAILS) AND
+                                                           Q2-matched LOWERS AND AT LEAST HALF AND Q3-matched DIFFERS
+  "P8 SUPPORTS SPACING OVER RIVAL A IN THE FROZEN PAIR; NOT SHOWN IN THE MATCHED PAIR (<the matched readings that did not meet the rule>)"
+                                                           the frozen conditions hold and a matched one does not
+  "P8 DOES NOT SUPPORT SPACING OVER RIVAL A (frozen conditions not met)"
+Q2s (specificity) is decided on the original pair only, as frozen; it gets no matched arms.
+def combined(frozen: dict, v2m, carry, v3m):
+    """The amended combined reading (Amendment 2 (4)): the frozen SUPPORTS conditions AND the matched pair's."""
+    froz = (frozen["Q1"].startswith("REPRODUCED") and frozen["Q2"].startswith("NECESSARY")
+            and frozen["Q2s"].startswith("SPECIFIC") and frozen["Q3_A"].startswith("RIVAL A FAILS"))
+    mat = (v2m.endswith("LOWERS P8") and carry.startswith("MATCHED EFFECT AT LEAST HALF")
+           and v3m.startswith("MATCHED RIVAL A DIFFERS"))
+    if froz and mat:
+        return "P8 SUPPORTS SPACING OVER RIVAL A AT YOKED ASSIGNMENT WITH QUITTING OFF"
+    if froz:
+        return "P8 SUPPORTS SPACING OVER RIVAL A IN THE FROZEN PAIR; NOT SHOWN IN THE MATCHED PAIR (" + "; ".join(
+            x for x, ok in ((v2m, v2m.endswith("LOWERS P8")), (carry, carry.startswith("MATCHED EFFECT AT LEAST HALF")),
+                            (v3m, v3m.startswith("MATCHED RIVAL A DIFFERS"))) if not ok) + ")"
+    return "P8 DOES NOT SUPPORT SPACING OVER RIVAL A (frozen conditions not met)"
+
+
+EXCERPT C. Current section 4 floor paragraph and the code that writes and reads the floor's raw run files (job() writes; mfloor() reads).
+Measured three times, each pre-stated here before it is read:
+  (a) Amendment 1's protocol: direct main-stream loop, spent seeds 0-9, N 1,500 (traces/p8_amend2_pcheck.py; aggregate
+      out/spacing-p8/amend2/practice-check.json). Judged on the mean over seeds; every seed reported.
+  (b) the counted harness: patterns.main, spent seeds 0-4 (the matched floor below; out/spacing-p8/amend2/mfloor.json),
+      every seed must pass.
+  (c) the counted seeds, inside the counted run: if any matched arm fails it on any counted seed, every matched reading
+      is VOID ("practice not matched on the counted seeds") and the combined reading says so.
+If (a) or (b) fails: STOP. No review, registration or counted run.
+Matched-pair floor (spent seeds 0-4, patterns.main; `mfloor`). Blinding, stated exactly (review 2): each job writes its
+seed's P8_pre_post into its raw run file under out/spacing-p8/runs/amend2/ (gitignored, on the machine only, as the
+frozen floor's runs are); mfloor() reads those files in code and writes to the committed aggregates only SDs, rates
+and practice tallies, never a mean, a level, a difference of means or an I. No person or agent opens the raw files;
+the author of this amendment has not. A spent-seed floor value is not a counted value (the frozen section 12 voids on
+counted values and on discrimination_v2's runs); the raw files were deleted at the end of the drafting task.
+  F3m  SD of d_m over seeds 0-4 (ddof 1) and its one-sided 95% upper bound, sd sqrt(4 / chi2(.05, 4)).
+def job(spec: dict):
+    """One matched-arm job: full_q0 (records its main stream's practice schedule) or a yoked arm (replays the paired
+    full_q0 schedule of the same seed). Keeps P8_pre_post and practice tallies (main-stream maths attempts per learner
+    by year, quit days), never another statistic."""
+    seed, phase, name = int(spec["seed"]), spec["phase"], spec["name"]
+    assert _allowed(phase, seed), f"seed {seed} not allowed in phase {phase}"
+    assert hashlib.sha256((HERE / "rival_spacing_p8.py").read_bytes()).hexdigest() == FROZEN_SHA, "frozen file changed"
+    cfg = dict(spec["cfg"])
+    yoke = cfg.pop("_YOKE", None)
+    assert cfg.get("Q0") == Q0_OFF, "every matched arm has quitting off"
+    t0 = time.time()
+    os.environ["TAG"] = f"sp8a2-{phase}-{name}"
+    W, P = F.install(cfg)
+    assert W.Q0 == Q0_OFF
+    if yoke:
+        yf = YOKES / phase / f"{yoke}-s{seed}.npz"
+        assert yf.exists(), f"yoked arm needs its reference schedule first: {yf}"
+        holder = hook(W, "replay", load_yoke(yf), seed)
+    else:
+        holder = hook(W, "record", None, seed)
+    sys.argv = ["patterns.py", "--seed", str(seed)]
+    import contextlib
+    with open(os.devnull, "w") as dn, contextlib.redirect_stdout(dn):
+        P.main()
+    f = HERE / "out" / f"patterns-{P.VERSION}-seed{seed}.json"
+    stats = json.loads(f.read_text())["stats"]
+    f.unlink()
+    rng, w = holder["rng"], holder["w"]
+    assert rng.complete(W.SCHOOL_DAYS), "the main stream's school days were not each hooked exactly once"
+    v = stats.get(F.P8)
+    v = float(v) if isinstance(v, (int, float)) else float("nan")
+    if not math.isfinite(v):
+        raise SystemExit(f"refused: {F.P8} missing or non-finite")
+    if not yoke:
+        save_yoke(YOKES / phase / f"{name}.npz", rng.record())
+    cnt = holder["attempts"]
+    out = RUNS2 / phase / f"{name}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"spec": spec, "seconds": round(time.time() - t0, 1), "stats": {F.P8: v},
+                               "practice": {"maths_y1": cnt[0].tolist(), "maths_y2": cnt[1].tolist(),
+                                            "all_domains_y1_y2": holder["attempts_all"].tolist(),
+                                            "maths_quit_days": float(w.quit_days[:, W.MATHS].sum()),
+                                            "maths_prac_days": float(w.prac_days[:, W.MATHS].sum())}}) + "\n")
+    tmp.replace(out)
+
+
+def mfloor():
+    """Spent seeds 0-4, patterns.main (the counted harness): full_q0 and space_off_q0y. The jobs' raw run files hold each
+    seed's P8 (gitignored; read here in code only). Writes to the committed aggregate ONLY the paired SD of
+    the matched difference and its upper bound, the practice-equality check, and F4m's rates; never a mean, a level,
+    a difference of means or an I."""
+    from scipy.stats import chi2
+    specs = [spec("mfloor", a, c, s) for s in FLOOR_SEEDS for a, c in MATCHED_ARMS.items()]
+    run_seq(specs)
+    miss = [s["name"] for s in specs if load2("mfloor", s["name"]) is None]
+    if miss:
+        raise SystemExit(f"mfloor INCOMPLETE: {miss}")
+    J = {s["name"]: load2("mfloor", s["name"]) for s in specs}
+    fq = np.array([J[f"full_q0-s{s}"]["stats"][F.P8] for s in FLOOR_SEEDS])
+    yk = np.array([J[f"space_off_q0y-s{s}"]["stats"][F.P8] for s in FLOOR_SEEDS])
+    d = yk - fq
+    s_p = float(d.std(ddof=1))
+
+EXCERPT D. Current section 5 (what a pass means).
+5. Change (4): what a pass means (PROCESS 46)
+---------------------------------------------
+This amendment changes what a pass means for Q2 and Q3, and for the combined reading. Under it:
+  - "P8 SUPPORTS SPACING OVER RIVAL A" in the frozen sense is no longer the headline: the headline is "AT YOKED
+    ASSIGNMENT WITH QUITTING OFF", which ALSO needs spacing off to lower P8 in the matched pair (assignment yoked,
+    quitting off, attempts within the practice rule), with a point estimate at least half the original pair's mean
+    difference, and every confirmed rival A point to differ from full_q0 in the matched setting.
+  - A frozen Q2 NECESSARY or LOWERS with a matched reading of UNDER HALF or NO MATCHED LOWERING DETECTED no longer
+    yields the headline. That does not say the original effect ran through dose and quitting; it says the matched pair
+    did not show it at the size required.
+  - A frozen Q3 RIVAL A FAILS no longer suffices: a matched rival A point not shown to differ from full_q0 blocks the
+    headline. Q3-matched is a paired-difference test, not the frozen band test, so it can block where the band test
+    passes.
+  - The spacing claim tested is narrower: an effect at the reference arm's assignment and with no quitting, in a world
+    where the comparison arm's teacher follows the reference arm's learners (change (1) (b)); it is not a claim about
+    equal completed practice or about half-lives alone.
+  - The matched arms use 20 seeds, 10 of them (138-147) from the frozen replacement pool (section 2).
+Unchanged: P8_pre_post, the band and its record, the cut (I <= 3), TAU 1.0, the 99% CI, the frozen seeds and their
+roles (counted 118-127, confirmation 128-132, pool 133-147), the refit, the specificity arms, every frozen string, and
+the frozen hard stops (refit 9 h, counted 7 h).
+
+
+EXCERPT E. The frozen test's section 12 (what voids the test), unchanged by the amendment.
+12. What voids the test (VOID: no verdict is reported as a result; the record says why)
+--------------------------------------------------------------------------------------
+  - Any model value of P8_pre_post (or P8_pre_post_dis, P8_pre_gain) read by a person or agent in this study before
+    the counted run's report, including from out/discrimination-v2/runs.
+  - The adopting registration changes P8_pre_post's band, sd, form, role or statistic (for example, scoring
+    P8_pre_post_dis), or does not adopt the staged discrimination evidence.
+  - world.py, patterns.py, consolidate.py, rival_coupling_cc.py or this file changes between the refit's start and the counted report (hash checks).
+  - Any counted seed (118-147) used by another study before this one's report.
+  - A refit job keeps a held-out row, or a counted job keeps anything but P8_pre_post (assertions; a breach voids).
+  - The selftest fails at the adopting commit.
+  - More than 3 replacements in a phase (INCOMPLETE, which is a stop, not a verdict).
+

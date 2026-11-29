@@ -1,0 +1,14 @@
+# Clause ids and texts for the two K55-a draft targets, grade-free. Read by blind_excerpts.py --clauses; every
+# excerpt in this folder lists the same set, so both graders grade the same clauses.
+K55a_near_d:
+- id: dir
+  text: teaching number combinations alone, with no direct work on procedural calculation, raises third graders' procedural-calculation
+    scores above a no-tutoring control
+- id: size
+  text: the effect of number-combination tutoring on procedural calculation is about +0.27 SD, 95% CI -0.15 to 0.68
+K55a_near_ratio_dm:
+- id: dir
+  text: teaching one domain's text-structure intervention raises the other, untaught domain above control (reading comprehension
+    and word-problem solving, in both directions)
+- id: size
+  text: the untaught domain gains about .30 to .78 of what teaching it directly for the same 45 lessons gives

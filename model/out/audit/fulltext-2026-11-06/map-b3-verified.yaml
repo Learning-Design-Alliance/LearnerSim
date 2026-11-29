@@ -1,0 +1,218 @@
+# Independent verification of map-b3.yaml (batch 3 mapping-record fill). 2026-11-06. claude/unspecified (verifier).
+# Every locator was opened in the PDF text (pdftotext, page located per PDF page) or the code (line numbers read in
+# patterns.py and world.py). Verdicts: confirmed / corrected / rejected. Strict: a value is confirmed only if the
+# quoted number, wording and page agree with the source as read.
+# Copies read (working copy, not committed): Centola et al. 2018 (papers/56e7a04c; Fig. 2 rendered to an image and read;
+#   journal page = PDF page + 1115; SM text lit/ages/centolaSM.txt), Bursztyn & Jensen 2015 PMC text (src/bj.html.txt,
+#   located by section and table), Moller et al. 2009 (papers/5c1d7215; page located per PDF page, journal = PDF + 1127),
+#   Kitchener et al. 1993 (papers/f29c6e66), Roediger & Karpicke 2006 (bg4src/rk.pdf, journal = PDF + 248),
+#   Patall et al. 2008 (papers/ba85c518, journal = PDF + 1037), Pomerantz et al. 2007 (papers/98d9b4a7, journal = PDF +
+#   371), Cooper et al. 1996 (papers/cea40b91, journal = PDF + 225).
+# Not opened: Smith 2009 and Wu 2021 (the source of none of these keys); Online Appendix of Bursztyn & Jensen; scanned
+#   Tables 1-2 of Moller 2009 and Tables 8-12 of Patall 2008 (the map says it did not read them either; not re-read).
+# Sentinel/identity checks: the "SES" in Cooper et al. 1996 Tables 4-5 and text is the Sustaining Effects Study (a data
+#   set), not socioeconomic status (p. 254 and p. 260: "the Sustaining Effects Study (SES)"). Several map-b3 phrases
+#   ("62 samples with SES", "38,384 in the SES", "moderators (... SES ...)") use the acronym without saying so.
+# Code checks: n1_tipping/practice_game (round() on committed counts is banker rounding: C .10 -> 2, .30 -> 8, as the map
+#   says), n2_board, p9_testing, p5_p6_rich/rich_score, ph_parents, test_score, age() = 8.5 + 2*cycle + day/180
+#   (world.py:2305), calendar() = day + 2*(day//5) (world.py:684-685) all read at the lines cited.
+# Not re-checked (outside the stated keys): targets.yaml, grades.
+
+summary:
+  counts_by_verdict: {confirmed: 105, corrected: 7, rejected: 0}
+  units: 'one unit per field value in map-b3.yaml (a harness.mismatches block, a note or a still_open counts as one unit). 112 units.'
+  per_key:
+    N1_high: {confirmed: 11, corrected: 1}
+    N1_low: {confirmed: 11, corrected: 0}
+    N2_bottom: {confirmed: 2, corrected: 0}
+    N2_overall: {confirmed: 10, corrected: 1}
+    P13_summer_loss: {confirmed: 8, corrected: 0}
+    P2-SC: {confirmed: 4, corrected: 1}
+    P2_achievement: {confirmed: 11, corrected: 0}
+    P2_self_concept: {confirmed: 7, corrected: 1}
+    P6_support: {confirmed: 11, corrected: 0}
+    P9_testing: {confirmed: 10, corrected: 1}
+    PH_intrusive: {confirmed: 10, corrected: 1}
+    PH_supportive: {confirmed: 10, corrected: 1}
+  corrections_in_one_line_each:
+    - 'P2-SC / P2_self_concept estimand.reliability: "intercoder agreement ... was perfect (p. 1138)" is not in Moller 2009; the text (p. 1139) says two coders worked independently and "the very few occasional disagreements were resolved by consulting a third person"; no agreement statistic.'
+    - 'P9_testing estimand.controls: "random assignment" is not stated; Roediger & Karpicke Exp. 2 says only "Thirty subjects were assigned to each of the six between-subjects conditions" (p. 251); the word "random" appears nowhere in the paper.'
+    - 'PH_intrusive and PH_supportive source.locator: Patall et al. 2008 do relay a style contrast (p. 1042: Cooper, Lindsay & Nye 2000, autonomy support associated with higher test scores, grades and homework completion, direct aid with lower test scores and grades); the map says Patall gives no style split.'
+    - 'N2_overall harness.mismatches population_age: "required of low scorers" is not in Bursztyn & Jensen; the source says remedial English and maths, tenth and eleventh grade, used in preparation for the state exit exam.'
+    - 'N1_high estimand.unit locator: the quoted label is the caption of Fig. 2 (p. 1117), not text printed on the y-axis (the axis has no label).'
+
+N1_high:
+  source.locator:
+    verdict: confirmed
+    note: 'Quote at p. 1118 exact (PDF p. 3): "25% <= C <= 27% achieved uptake levels between 72 and 100% ... At C = 31%, the committed minority achieved consensus". Fig. 2 labels read from the rendered page (p. 1117): 5/20 (25%), 5/18 (28%), 8/26 (31%), 8/29 (28%), 8/30 (27%); the below-threshold labels as N1_low. Only the 31% trial is at C >= 30%. Qualification: the text says 25-27% while two Fig. 2 trials are labelled 28% (5/18 = 27.8%, 8/29 = 27.6%); the map quotes both faithfully, it should not be read as the source being consistent. No mean for the above-threshold trials is printed (confirmed).'
+  source.read_level: {verdict: confirmed, note: 'Full text, 4 pages plus references, and SM read.'}
+  estimand.unit:
+    verdict: corrected
+    corrected_value: same as the map value (share of noncommitted participants using the alternative name in the final round; success > 50%)
+    locator: 'Centola et al. 2018 Fig. 2 caption p. 1117 ("Time series showing adoption of the alternative convention by noncommitted subjects ... Success was achieved when more than 50% of the noncommitted population adopted the new social convention"); p. 1118 "by the final round". The y-axis itself is unlabelled.'
+    note: 'Only the locator wording is wrong: the map writes Fig. 2 y-axis "adoption of ...", which is the caption title.'
+  estimand.reliability: {verdict: confirmed, note: 'No reliability in main text or SM. "80% of subjects choices" is p. 1118 (PDF p. 3), calibrated at M about 12; SM Fig. S3 says model prediction is 80% when memory length exceeds 10. Model fit, not a reliability.'}
+  estimand.timing_lag:
+    verdict: confirmed
+    note: 'SM p. 2: two phases, phase 2 begins once a convention is reached, trial length fixed before play, phase 2 length varied; SM data file "starts at phase 2" (p. 7), so Fig. 2 axes are phase-2 rounds. Fig. 2 axes end at about 27 (Trial 4) to about 55 (Trial 7), so "about 25 to 55" is fair. Caption: round = N/2 pairwise interactions, one per player on average (p. 1117). SM p. 5: "45 rounds (the average length of experimental trials)" is said in the model discussion, as the map reports. Dates 15 July to 7 Oct 2015, SM p. 2 (the SM itself calls this a 105-day period; the dates span 84 days, a source inconsistency, not in the map).'
+  estimand.contrast:
+    verdict: confirmed
+    note: 'Five trials, each a pair with C < 25% and 25% <= C <= 31% (p. 1118; SM p. 2), "another population of the same size" per the text. Caveat for any user of the map: Fig. 2 labels show the paired sizes are not all equal if adjacent panels are paired (Trial 3 is 21 and Trial 4 is 18; Trial 5 is 29 and Trial 6 is 26; Trial 7 is 26 and Trial 8 is 29), so the pairing cannot be read off the figure. 31% = 8/26 is the only C >= 30% (confirmed).'
+  estimand.controls: {verdict: confirmed, note: 'Random assignment to 10 groups of 20-30 and random pairing (p. 1117, PDF p. 2); confederates indistinguishable (SM p. 2); Wilcoxon rank sum P = .01 over trials (p. 1118). No covariates.'}
+  estimand.estimator: {verdict: confirmed, note: 'Per-trial final shares and the 72-100% / consensus statements, Figs. 2-3, p. 1118.'}
+  estimand.observed_or_latent: {verdict: confirmed, note: 'Logged name choices; SM p. 7 data rows are response percentages.'}
+  harness.statistic:
+    verdict: confirmed
+    note: 'patterns.py:947-953 n1_tipping (rng 5403; C in .10,.15,.20,.30,.35; N1_low = max over C <= .20; N1_high = min over C >= .30), call at day == 330 (patterns.py:2306). world.py:2472-2497 practice_game: committed = round(C x class size) chosen per class (banker rounding: 2, 4, 5, 8, 9 of 25; shares .08,.16,.20,.32,.36 as stated), 160 steps (days x 4), partner by rolled permutation within class, 12-slot memory (MEMORY 12 at world.py:563, CLASS_SIZE 25 at 361, classes built at 883), update with probability sigmoid(2 x mean identity), switch to the majority of memory and keep on a tie, value = mean use among the uncommitted. Age at day 330 = 8.5 + 330/180 = 10.33 (world.py:2305). All as stated.'
+  harness.mismatches: {verdict: confirmed, note: 'All six rows checked against source and code. SM p. 3 payoff $0.10 per match and $0.10 deducted, minimum $0.00; main text: participants not incentivised to reach global consensus.'}
+  updates_offered.estimand.population_age: {verdict: confirmed, note: 'Source states 194 subjects from the World Wide Web, no age (p. 1117; SM p. 2 recruitment).'}
+
+N1_low:
+  source.locator: {verdict: confirmed, note: 'Quote "on average only 6% of the noncommitted population adopted the alternative behavior by the final round" p. 1118 exact; Fig. 2 below-threshold labels 4/20 (20%), 4/21 (19%), 6/29 (21%), 5/26 (19%), 5/30 (17%) read from the image; Fig. 1 caption "unsuccessful minority (21%)" and "smallest successful minority (25%)" (PDF p. 1, journal p. 1116).'}
+  source.read_level: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed}
+  estimand.reliability: {verdict: confirmed, note: as N1_high}
+  estimand.timing_lag: {verdict: confirmed, note: as N1_high}
+  estimand.contrast: {verdict: confirmed, note: 'C 17% to 21% exact; "each of these converts eventually reverted to the dominant norm" p. 1118.'}
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator: {verdict: confirmed, note: 'Mean over the five below-threshold trials, 6%, p. 1118. The text does not say whether the mean is of trials or of pooled participants; the map says mean over trials, which is an inference. Not contradicted.'}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: confirmed, note: 'patterns.py:947-951; N1_low = max over {.10,.15,.20}; shares .08,.16,.20 from round(C x 25) (2.5 rounds to 2, banker rounding).'}
+  harness.mismatches: {verdict: confirmed, note: 'estimator, contrast, population_age, instrument, timing_lag rows all agree with source and code.'}
+
+N2_bottom:
+  estimand.reliability: {verdict: confirmed, note: 'No "reliab" or "measurement error" anywhere in the PMC text; zero-recoding threshold robustness ("robust to other thresholds, or not recoding at all") and footnote 7 (imbalance in observations across quartiles, class sizes not divisible by 4) are as described.'}
+  still_open: {verdict: confirmed, note: 'Consistent with the above.'}
+
+N2_overall:
+  source.locator: {verdict: confirmed, note: 'Table I column (1): Post-system change dummy -0.6266*** [0.117]; mean before change 2.57; 95,342 observations; R-squared 0.185. Text: "answer 0.63 fewer questions correctly per day ... a 24 percent decline from the baseline of 2.6". All exact.'}
+  source.read_level: {verdict: confirmed, note: 'Online Appendix not read, as the map says (it is a separate PDF).'}
+  estimand.unit: {verdict: confirmed, note: 'Zero recoding only if at least two other students in the class attempted a question that day (exact). -0.6266/2.57 = -0.2438, so -24.4% (ours) is right. Appendix Table A.IV (not read) is the source for the performance at home responding like in school.'}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed, note: 'Change date 20 September 2011; post period trimmed to one month; one- or two-week windows robust (Online Appendix Tables A.I and A.II); first-day drop for quartile 4 stated.'}
+  estimand.contrast: {verdict: confirmed, note: 'Top three scorers in class, school and among all users, plus a tab showing own rank, for the past week, month and all time. Introduced without notice.'}
+  estimand.controls: {verdict: confirmed, note: 'Student fixed effects, SEs clustered by classroom (Table I note), robust to time trends and differential trends (Appendix Table A.III), 218 placebo dates for quartile 4, classrooms with fewer than five students or not using the system before excluded. All exact.'}
+  estimand.estimator: {verdict: confirmed}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: confirmed, note: 'patterns.py:956-969 n2_board; call at day == 300 (patterns.py:2295); two branches, 20 school days each (28 calendar days, world.py:684-685); grp = hide above median; world.py:1937-1939 board term exp(-VIS_COST x hide x on_board + VIS_PAP x GOAL_SCALE x g_PAP x (1 - on_board)); opt_correct incremented at world.py:1957 for slots beyond own items; hide ~ Beta(2,2) per class (1019); BOARD_TOP 5, VIS_COST 1.0, VIS_PAP 0.3 (563); board_chance 2414-2424. Age at day 300 = 10.17. All as stated.'}
+  harness.mismatches:
+    verdict: corrected
+    corrected_value: 'population_age source: tenth- and eleventh-grade students in remedial English and maths courses (the most widely used courses, used in preparation for the statewide high school exit exam), over 5,000 students in more than 100 schools; age not stated. Delete "required of low scorers".'
+    locator: 'PMC4698889 Section II.A (courses, exit exam) and II.B (sample size); not in the text: any statement that the courses are required of low scorers.'
+    note: 'The other rows (contrast, unit conversion -0.244, estimator, timing_lag) agree.'
+
+P13_summer_loss:
+  note: {verdict: confirmed, note: 'Cooper 1996 is readable; the record claims are offered updates only.'}
+  updates_offered.estimand.unit (Cooper part):
+    verdict: confirmed
+    note: 'd = (fall - spring) / the average of the two SDs, p. 250 (exact; the abstract-level wording "relative to spring" is repaired). DGLE p. 250-251. Table 4 p. 254: all subjects with SES 62 samples -.09 / +.02, without SES 57 samples -.10 / -.13; Total maths no SES 10 samples -.20 / -.18; text p. 254 weighted maths -.16 (74 d-indexes, 64 in the without-SES analysis). All exact. Warning: "SES" here is the Sustaining Effects Study (p. 254), not socioeconomic status; a reader of the map would take it as the latter.'
+  updates_offered.estimand.reliability (Cooper part): {verdict: confirmed, note: 'p. 252: each sample independently coded by two coders, discrepancies resolved in conference; no agreement statistic; no test reliability. "reliab" elsewhere is p. 235 (narrative of one study) and p. 243 (most reliable MAT subtest).'}
+  updates_offered.estimand.timing_lag (Cooper part): {verdict: confirmed, note: 'p. 252: 131 days average over the 34 samples reporting, range 92-153; pp. 259-260: at least 5 weeks of instruction; unweighted regression on the edited data set d = -.03 at 131 days, d = -.07 for a 102-day break. Exact.'}
+  updates_offered.estimand.controls (Cooper part): {verdict: confirmed, note: 'Raw spring-fall change per sample; moderators by homogeneity analysis. The map lists SES among the moderators: Cooper tests the Sustaining Effects Study samples and, separately, socioeconomic status; the word is ambiguous there.'}
+  updates_offered.estimand.estimator (Cooper part): {verdict: confirmed, note: 'Unweighted and inverse-variance weighted, variance (1 + d^2/4)/n, shifting unit of analysis (p. 251); 66 samples in 12 of 13 reports, 62 samples with d-indexes (11 reports), 47,994 students, 38,384 of them in the five Sustaining Effects Study samples (p. 252). "13 recent reports" is right.'}
+  updates_offered.harness.mismatches instrument (Cooper source side):
+    verdict: confirmed
+    note: 'p. 252: "For 12 of the samples ... absolute measures of change. For 58 samples, relative measures ... for 4 samples both". Definitions pp. 230-231 (absolute: same test twice or parallel forms; relative: against a national norm group). Qualification not in the map: 12 + 58 + 4 = 74, which is not the 66 samples the same paragraph set describes, so the source counts do not add to its own sample count; do not use them as a share of 66.'
+  updates_offered.harness.mismatches population_age (Cooper source side): {verdict: confirmed, note: 'p. 258: grade level unrelated to the effect on maths; significant for relative reading (Table 9 p. 259, grades 1-8, +.04 at grade 1 to -.21 at grade 8).'}
+
+P2-SC:
+  estimand.reliability:
+    verdict: corrected
+    corrected_value: 'not reported in source: no reliability of any self-concept or achievement measure is reported or used. Coding: "Coefficients were retrieved by two coders working independently. The very few occasional disagreements were resolved by consulting a third person." No intercoder statistic is given.'
+    locator: 'Moller et al. 2009 p. 1139 (Coding procedure, PDF p. 12). The only "reliab" hit is a reference title (Marsh, Smith, Barnes & Butler 1983).'
+    note: 'The map quotes intercoder agreement "was perfect" at p. 1138. The word "perfect" does not occur in the paper and the passage is on p. 1139.'
+  estimand.timing_lag: {verdict: confirmed, note: 'p. 1159 (PDF p. 32) exact quote.'}
+  estimand.observed_or_latent: {verdict: confirmed, note: 'Fisher z, random-effects weights (Rosenberg, Adams & Gurevitch 2000), back-transformed, p. 1140 (PDF p. 13); no unreliability correction described. "latent" appears only in a reference title.'}
+  harness.mismatches[0].source: {verdict: confirmed}
+  updates_offered: {verdict: confirmed, note: 'Pointer; the fields it points to are verified under P2_self_concept.'}
+
+P2_achievement:
+  source.locator: {verdict: confirmed, note: 'Table 3 p. 1148 (PDF p. 21): MAch-VAch Q 111.28***, E .81 (PV .07), r .67 (.64-.70); except PISA r .59 (.52-.65), k 43, N 67,726; Table 6 p. 1150: tests .74 (.72-.76), grades .54 (.50-.59); abstract p. 1129 "highly correlated overall (.67)". (The text layer garbles the CI minus sign of .72 as "J2"; legible as .72.) Exact.'}
+  source.read_level: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed, note: 'Inclusion criteria 1-2 are on p. 1137 (PDF p. 10): native-language verbal, any maths; tests or grades.'}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.contrast: {verdict: confirmed, note: '69 data sets, N 125,308; 26 from PISA 2000 via Marsh & Hau 2004 (p. 1138); Table 1: tests k 40 N 100,637, grades k 32 N 43,069, total 72 with footnote a (three studies in both, ours 72 - 69).'}
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator: {verdict: confirmed, note: 'Random-effects (Rosenberg et al. 2000); multiple measures in one study averaged for the overall analysis (p. 1139).'}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: confirmed, note: 'patterns.py:2316 (post_maths, post_verbal = W.test_score ... defaults) and 2324 (corr); world.py:2500 test_score: form None draws 40 fresh items per learner from the components taught so far, fmt "cr", mean of correct responses; N_LEARNERS 1500 (world.py:360). Age at the end of the loop = 10.5.'}
+  harness.mismatches: {verdict: confirmed, note: 'population_age row: SDQ ages as stated (p. 1139, PDF p. 12: SDQ I up to 12, SDQ II up to 17, SDQ III 16 to 25); years in school Q = 0.49 for MAch-VAch (Table 5 p. 1150, column order MAch-VAch first). Tests .74 vs grades .54 as stated.'}
+
+P2_self_concept:
+  estimand.reliability:
+    verdict: corrected
+    corrected_value: 'not reported in source; coding disagreements were few and resolved by a third person (p. 1139); no agreement statistic. See P2-SC.'
+    locator: Moller et al. 2009 p. 1139
+    note: 'The map says "intercoder agreement on study coding was perfect, p. 1138"; not in the paper.'
+  estimand.timing_lag: {verdict: confirmed, note: p. 1159}
+  estimand.observed_or_latent: {verdict: confirmed, note: p. 1140}
+  harness.mismatches[0].source: {verdict: confirmed}
+  updates_offered.source.locator: {verdict: confirmed, note: 'Table 3 p. 1148, MSelf-VSelf (last row of each block) Q 123.61***, E .10 (PV .03), r .10 (.05-.15); except PISA Q 98.64***, r .11 (.05-.17); k 69, N 125,308. Table 7 p. 1151 MSelf-VSelf: SDQ 1 .22, SDQ 2 .11, SDQ 3 -.03, cognitive -.03, efficacy .50. Table 6 p. 1150: tests .14 (.08-.20), grades .05 (.00-.12). Exact. The row labels of Table 3 are lost in the text layer; the identification of the .10 row as MSelf-VSelf follows from the block order and from Table 5 (six columns ending MSelf-VSelf).'}
+  updates_offered.source.read_level: {verdict: confirmed}
+  updates_offered.estimand.population_age: {verdict: confirmed, note: 'p. 1152 (PDF p. 25): before Year 7 r = .27, Years 7 to 9 r = .01, beyond Year 9 r = .09; Table 5 p. 1150 Years in school Q = 6.96* for MSelf-VSelf. Exact.'}
+  updates_offered.estimand.estimator: {verdict: confirmed}
+
+P6_support:
+  estimand.population_age: {verdict: confirmed, note: '156 subjects aged 14-28, twelve per age 14-24, twelve 25-26, twelve 27-28, 6 female and 6 male each; upper third of class (school students), upper half (undergraduates), pp. 895-896; 104 in the experimental group, 8 per age group, 52 test-retest (p. 897); Table 2 note n = 40, 31/32, 32 (p. 898).'}
+  estimand.unit: {verdict: confirmed, note: 'F(1, 363) = 59.99, p < .001, R2 = .56 (p. 897); Table 2 Time 1 RJI/PRJI means 3.63 (.54)/4.04 (.62), 4.42 (.63)/4.97 (1.03), 5.05 (.85)/5.66 (1.07). The derived d values were recomputed from the Table 2 means and SDs: Time 1 .705, .644, .631; Time 2 .843, 1.064, .768 (Time 2 means 3.70/4.24, 4.53/5.38, 5.47/6.07). They match the map (.71, .64, .63; .84, 1.06, .77).'}
+  estimand.instrument: {verdict: confirmed, note: 'PRJI: prototypic statements for Stages 2 to 7, one at a time, read silently while the researcher read aloud, clarifying questions, summary in own words scored hit or miss from audiotape, memory-prompt questions; pp. 896-897. "In stage order" is an inference from "Stages 2 to 7, one at a time"; not contradicted.'}
+  estimand.reliability: {verdict: confirmed, note: 'RJI: 78% agreement on first-round ratings, interrater reliability .78 (p. 896); earlier test-retest .71-.83 over 3 months, alpha .62-.96; PRJI 85% agreement on 39% of interviews, split-half .85 at both testings, r with RJI mean .71 and .74 (p. 897); control-group RJI test-retest r = .87 (p. 899).'}
+  estimand.timing_lag: {verdict: confirmed, note: '2-hr interviews, RJI then PRJI, retest about 2 weeks later, take-home statements with the same four questions (p. 897).'}
+  estimand.contrast: {verdict: confirmed, note: 'PRJI vs RJI highest stage: F(1, 363) = 0.02, p > .8 (p. 898, exact).'}
+  estimand.controls: {verdict: confirmed, note: '13 x 2 x 2 GLM; WISC-R/WAIS-R Vocabulary covariate (pp. 898-899).'}
+  estimand.estimator: {verdict: confirmed}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: confirmed, note: 'patterns.py:1864-1884 p5_p6_rich (rng 7; 400 learners; 12 tasks of 3 components of one domain and 2 of another; the first 6 tasks scored with support=True and without); call at patterns.py:2331. world.py:2619-2650 rich_score: un_eff = max(0, n_un - 2) with support (2641), SUPPORT term in eta (2646), SUPPORT 0.8 (world.py:510). P6_support = (mean a - mean b) / sqrt((var a + var b)/2). Each call draws its own state and rater noise (rng in rich_score). Note: the CHUNK_1104 branch computes level and n_un differently; the support mechanism is the same.'}
+  harness.mismatches: {verdict: confirmed}
+
+P9_testing:
+  estimand.population_age: {verdict: confirmed, note: 'Exp. 2: 180 Washington University undergraduates, ages 18 to 24, partial course credit (p. 251); Exp. 1 120 (p. 250).'}
+  estimand.unit: {verdict: confirmed, note: 'STTT 61% vs SSSS 40% after 1 week; t(58) = 4.78, d = 1.26 (p. 253); d formula not stated (confirmed).'}
+  estimand.instrument: {verdict: confirmed, note: 'The Sun 256 words, Sea Otters 275 words, 30 idea units each (p. 250); no feedback is a reading of the procedure (no feedback is described).'}
+  estimand.reliability: {verdict: confirmed, note: 'Exp. 1 scoring: 40 tests double-scored, r = .95, rest by one rater (p. 250); the paper does not restate scoring for Exp. 2.'}
+  estimand.timing_lag: {verdict: confirmed, note: 'Exp. 2: four consecutive periods (5-min study; 10-min tests), 2-min multiplication problems between periods and 5 min after the last; final test 5 min or 1 week (pp. 251-252).'}
+  estimand.contrast: {verdict: confirmed, note: 'Table 1 p. 252: SSSS 14.2 readings, STTT 3.4 (the map says "about 3.4 versus 14.2", exact).'}
+  estimand.controls:
+    verdict: corrected
+    corrected_value: 'assignment to six between-subjects conditions, 30 per cell ("Thirty subjects were assigned to each of the six between-subjects conditions", p. 251); passages counterbalanced across conditions (p. 251); the method of assignment is not stated; no covariates.'
+    locator: Roediger & Karpicke 2006 p. 251 (Design). The word "random" does not occur anywhere in the paper (searched).
+    note: 'Map says "random assignment to six cells"; unsupported.'
+  estimand.estimator: {verdict: confirmed, note: 'F(2, 174) = 18.48, partial eta2 = .18 (p. 253); 4.78 x sqrt(2/30) = 1.234 (ours) vs 1.26 printed, as stated.'}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: confirmed, note: 'patterns.py:1887-1921 p9_testing (20 typing-component facts studied once, three rounds with counterbalanced halves retrieved or restudied at one calendar time, then 5 school days = 7 calendar days; final recall from retrievability plus fast-memory boost); d_between patterns.py:257-258; call at day == 330 (2309). Age 10.33.'}
+  harness.mismatches: {verdict: confirmed}
+
+PH_intrusive:
+  source.locator:
+    verdict: corrected
+    corrected_value: 'Add: Patall et al. 2008 p. 1042 (PDF p. 5) relay Cooper, Lindsay & Nye 2000: homework involvement in the form of support for autonomy was associated with higher standardized test scores, class grades and homework completion, "although direct aid was associated with lower test scores and class grades". This is directional evidence on a style contrast, secondhand, with no effect size printed. Pomerantz pp. 381-384 and p. 391 (Ng et al. 2004: controlling responses predicted decreased performance the next day and 6 months later, more for low than high achievers) confirmed; Patall p. 1043 two thirds of parents (Cooper et al. 2000) inappropriate involvement confirmed; Patall pp. 1085-1086 direct aid r = .10 (95% CI .07-.13, fixed), elementary r = .06, random .05 (-.16 to .25), middle school -.17, maths -.19 (95% CI -.24 to -.15) confirmed.'
+    locator: 'Patall et al. 2008 p. 1042 (the passage before the "Effects on Achievement-Related Outcomes" heading); p. 1043; pp. 1085-1086. Pomerantz et al. 2007 p. 383 and p. 391.'
+    note: 'The values the map lists are exact. The correction is an omission that matters: the map says Patall "give no style split", while Patall report direct aid as negative in one primary study (Cooper et al. 2000) and positive (r = .10) in its own synthesis. Patall calls "Grades 1-6" elementary school students; the term "Grades 1-6" was not found as such in the quoted passage (not material).'
+  source.read_level: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed}
+  estimand.reliability: {verdict: confirmed, note: 'Patall p. 1050: "we did not calculate a reliability for this process" (exact, PDF p. 13).'}
+  estimand.timing_lag: {verdict: confirmed, note: 'Ng et al. 2004 next day and 6 months (p. 391); Hess and McDevitt 1984 school readiness 1 or 2 years later, school 8 years later (p. 383); Patall cross-sectional naturalistic designs (p. 1050ff).'}
+  estimand.contrast: {verdict: confirmed, note: 'Definitions p. 381: autonomy support = allowing children to explore, initiate, solve; control = pressure to channel toward outcomes by commands, directives, love withdrawal. Table 1 p. 382.'}
+  estimand.controls: {verdict: confirmed, note: 'Pomerantz p. 379: longitudinal work in which assistance predicted an increase in achievement once initial achievement was taken into account; Patall bivariate r with controlled cross-sectional studies reported separately.'}
+  estimand.estimator: {verdict: confirmed, note: 'Patall: inverse-variance weighted r, fixed and random error models (p. 1051); Pomerantz narrative.'}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: confirmed, note: 'patterns.py:865-873 ph_parents (partial correlation of par_int, par_sup with post_maths, both residualised on pre_maths); calls at 2268 (pre_maths = test_score at the summer break, age 9.5; the line sits inside the loop block around SUMMER_AT), 2316, 2348. world.py:998-1000 parent type (intrusive more likely when learner level is low: 1/(1 + exp(0.8 z)) ), 1951-1955 counters (help probability PARENT_HELP .5 at 555, ANSWER_AI / HINT_AI at 539), accumulated from day 0.'}
+  harness.mismatches: {verdict: confirmed}
+
+PH_supportive:
+  source.locator:
+    verdict: corrected
+    corrected_value: 'Add as for PH_intrusive: Patall et al. 2008 p. 1042 relay Cooper, Lindsay & Nye 2000 (autonomy support associated with higher test scores, grades, homework completion), and state the framing at p. 1042 ("forms of parent involvement that support the child autonomy, as well as provide structure ... will be the most effective"). Quote from Pomerantz p. 383 "There is now a fairly large body of research using a variety of methods consistent with the idea that parents autonomy support enhances children performance in school, whereas parents control inhibits it" confirmed; Cooper, Lindsay et al. 2000 (middle-class European American parents; elementary and middle school) p. 383 confirmed; Ng et al. 2004 p. 391 confirmed.'
+    locator: 'Patall et al. 2008 p. 1042; Pomerantz et al. 2007 p. 383, p. 391'
+    note: 'Map says Patall pp. 1085-1086 give no style split: true of Patall own synthesis tables, false of its introduction.'
+  source.read_level: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.contrast: {verdict: confirmed}
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator: {verdict: confirmed}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: confirmed, note: 'As PH_intrusive; par_sup counts type-1 parent help at HINT_AI (world.py:1951-1954).'}
+  harness.mismatches: {verdict: confirmed}

@@ -1,0 +1,55 @@
+# Second grader, batch 3 (10 Nov 2026): PLAYBOOK 4.4 re-grade of IL1_d1, under 4.4 as now enforced (a clause is
+# hazy whenever any haze code holds; soft only for direction-only evidence, with no code named).
+# Graded from the bx-grade4 excerpt, the grade-free worklist, Taylor 2008, Rohrer et al. 2015 (ERIC ED557355) and
+# Brunmair & Richter 2019. Not read: targets.yaml, reviews/ (except my own files), out/ (except my prior), traces/,
+# PREREGISTRATION.md, any ledger, any simulator output, the branch's commit messages.
+# BLIND: FALSE. PLAYBOOK 4.4, read in batch 1 as the brief required, states that made "IL1's delay clause
+# report-only knowing it was the only clause the model failed", and cites a source-only reading "(K49 DI6, p = .09)".
+# That is a model outcome for this pattern, read before grading, so every IL1_d1 clause is marked blind: false.
+# Disclosed in the prior (out/ledger/prior-second-grader-1110.json, batch3, in an earlier commit).
+meta:
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T05:20:00Z"
+  blind: false
+  regrade: true
+  key_finding: "Taylor (2008), offered as the new on-age study, is already in Brunmair & Richter 2019: its reference entry carries the asterisk that marks included studies (reference list; asterisk = included study). It is part of the original source's maths estimate (g 0.34), not independent new evidence, and cannot by itself be an upgrade_source under PLAYBOOK 4.4 'Upgrades'."
+grades:
+- key: IL1_d1
+  clause: dir
+  grade: soft
+  codes: []
+  band_adequacy: adequate
+  basis: "The direction holds in every source: Brunmair & Richter 2019 maths g 0.34, p .005, 95% CI [0.11, 0.57] (Results, overall effect by learning material). Ages are pooled with the model's inside: the samples reporting a mean age span 9.5-37, and Taylor 2008's fifth graders are included; effects are larger in younger samples (Additional Analyses, Mean age; Discussion). Rohrer et al. 2015, grade 7 RCT: 1 day d 0.42 [0.07, 0.77], 30 days d 0.79 [0.43, 1.15]. Taylor 2008, fifth graders aged 10-11, N 24, spacing equated with fillers: Test 1, 77% vs 38%, F(1, 21) = 7.43, p .013, d 1.11. This is direction-only evidence with ages pooled with the model's inside, so soft. It is not firm because no interval exists on an on-age subset of adequate size: the only on-age study has N 24."
+  evidence_used: ["Brunmair & Richter 2019 abstract, Results (maths estimate, moderators), reference list (uploaded PDF)", "Rohrer, Dedrick & Stershic 2015 Results (ERIC ED557355)", "Taylor 2008 dissertation, Method and Results pp. 14-24 (uploaded PDF)"]
+  numbers_checked: "agree: Brunmair maths g 0.34 [0.11, 0.57]; Rohrer 1 day d 0.42 [0.07, 0.77], 80% (33) vs 64% (42), t(62) = 2.39; 30 days 0.79 [0.43, 1.15]. Taylor 77% vs 38%, F(1, 21) = 7.43, p .013, d 1.11 (sqrt(F) x sqrt(1/12 + 1/12) = 1.11, consistent with 12 per arm). Differ: Rohrer 2015 (intro) describes Taylor & Rohrer 2010 as fourth graders with 1-day d 1.21; the dissertation reports fifth graders aged 10-11 and d 1.11. Source error: the dissertation prints t(22) = 4.20 with 'Cohen's d = 6.41' for error types (p. 24); with 12 per arm, t 4.20 implies d about 1.7."
+  lifts: ["none"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T05:20:00Z"
+  blind: false
+  regrade: true
+- key: IL1_d1
+  clause: size
+  grade: hazy
+  codes: ["AGE", "N"]
+  band_adequacy: adequate
+  basis: "At 1 day: Rohrer 2015 d 0.42 [0.07, 0.77], grade 7, one school (AGE). Taylor 2008 on age, d 1.11, derived 95% CI about [0.25, 1.97], N 24, one study (N); its point lies above the band [0.2, 0.7]. The meta's maths g 0.34 is pooled over retention intervals and ages, not a 1-day estimate. No source places the 1-day d within the band at the model's ages."
+  evidence_used: ["Rohrer 2015 Results", "Taylor 2008 Results", "Brunmair & Richter 2019"]
+  numbers_checked: "agree (the Taylor interval is derived, not printed)"
+  lifts: ["none"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T05:20:00Z"
+  blind: false
+  regrade: true
+- key: IL1_d1
+  clause: interaction
+  grade: hazy
+  codes: ["CI0", "AGE"]
+  band_adequacy: no-band
+  basis: "Rohrer 2015 (grade 7): practice schedule x test delay F(1, 124) = 2.84, p = .09 (CI0; AGE), although d rises from 0.42 to 0.79. Brunmair & Richter 2019 found no moderation by retention interval, but code it only as under 20 min vs longer, which does not test 1 vs 30 days. Taylor 2008 tested only at 1 day, so there is no on-age evidence on the interaction."
+  evidence_used: ["Rohrer 2015 Results", "Brunmair & Richter 2019 Results (retention interval)", "Taylor 2008 Procedure"]
+  numbers_checked: "agree: F(1, 124) = 2.84, p = .09; main effects F 24.43 and 7.69"
+  lifts: ["none"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T05:20:00Z"
+  blind: false
+  regrade: true

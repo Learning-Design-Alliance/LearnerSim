@@ -1,0 +1,407 @@
+# Grader A, batch 3, 2026-11-06. Graded from the sources alone, following PLAYBOOK.md section 4.4, the batch3.yaml worklist and the PREREGISTRATION.md pattern rows (l.118-124, 152, 178-184, 238-243). No model output seen for any target except the KP-b and LB targets marked blind: false (see the note below).
+# Read: Bao & Redish arXiv physics/0207069, full text, sec. V and Table 2 (preprint of PRST-PER 2, 010103, 2006; the publisher copy returned 403). Conway, Cohen & Stanhope 1991, JEP:General 120:395-409, full text. Crouch & Mazur 2001, AJP 69:970, full text (Fig. 4 is an image, so its values could not be read). Smith et al. 2009, Science 323:122, PubMed abstract, plus the Scheffer 2011 summary (PMC3140391) as a secondary source. Smith & Karpicke 2014 and Pan & Rickard 2018, PubMed abstracts; also K3-recall-recognition-transfer.md sec. 3.1 and 3.3. J2-peers-teachers-help.md sec. 2.7-2.8 (Tudge 1992; Roediger et al. 2001; both ABSTRACT only). Becker, Brackbill & Centola 2017, PNAS, PMC5495222 full text. van Rijsewijk et al. 2016, Dev Psych, PubMed abstract; van Rijsewijk et al. 2018, PLOS ONE, PMC6300215 full text. Centola et al. 2018, Science 360:1116, full text (Penn author copy).
+# NOT BLIND: PREREGISTRATION.md l.2080-2120, which the KP-b record cites as "restated", prints the model's values for KPbT_* and KPb_* (registered and at block end) and for LB (the ratio before and after restatement), and says KPb_before "already matches". I read those lines before I could stop. The grades for those 9 keys below are therefore blind: false and are in force only beside two blind grades (PLAYBOOK 4.4).
+# Nine records (KPb_*, LB_ratio, LD_*, LE_d, M1_*, M2_ratio, M3_*, M4_downhill, M4_reciprocity) give no citation. I took the source from the pattern's PREREGISTRATION.md row, which prints bands and source values only, no model values.
+# Grading note: requires a printed interval. Where the source prints none, the basis says so. No code covers it exactly; it adds to N.
+
+KPbT_strong:
+  dir:
+    clause: In a course strong on the misconception, the expert model dominates at the post-test (expert weight above the pre-test value and above the intuitive weight).
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Tutorial-recitation classes: post-test D11 (expert) .66 against .27 pre, D22 (intuitive) .31. 7 of 14 UMd classes, 5 FCI force-motion items, no interval or SE printed. AGE: university engineering majors (record age_status OFF). ID: 'teacher knows the misconception' stands in for tutorial recitations; the timing (post-test closes the course) and the block-end lag are inferences, and the source gives neither. N: one institution, one concept. Band [.55,.75] excludes the no-learning value .27."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069 (=PRST-PER 2006), sec. V, Table 2 (Tutorial Post density matrix)
+    blind: false
+  size:
+    clause: Expert weight at the strong-course post-test is .55-.75.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Point value .66 (one pooled tutorial group), no CI, no per-class spread. AGE, ID (tutorial recitations, not teacher knowledge; post-test timing inferred) and N, as for dir."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, Table 2, Tutorial Post D11
+    blind: false
+KPbT_weak_e:
+  dir:
+    clause: In a course weak on the misconception, the post-test expert weight rises from its pre-test value but leaves a mixed state, not an expert one.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Traditional-recitation classes: post-test D11 .46 against .27 pre; the text calls the primary state 'nearly a perfect mix (half to half)'. No interval printed. AGE: university. ID: traditional recitations stand in for 'teacher does not know'; timing inferred. N: one institution."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, sec. V, Table 2 (Traditional Post) and the text after Fig. 6
+    blind: false
+  size:
+    clause: Expert weight at the weak-course post-test is .40-.60.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Point value .46, no CI. AGE, ID and N as for dir. Band excludes the no-learning value .27."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, Table 2, Traditional Post D11
+    blind: false
+KPbT_weak_n:
+  dir:
+    clause: In a weak course, a substantial intuitive weight remains at the post-test, lower than before instruction.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Traditional post-test D22 .50 against .68 pre. No interval. AGE (university), ID (recitation type as a proxy; timing inferred), N (one institution)."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, Table 2, Traditional Pre and Post D22
+    blind: false
+  size:
+    clause: Intuitive weight at the weak-course post-test is .40-.60.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Point value .50, no CI. AGE, ID and N. Band excludes the no-learning value .68."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, Table 2, Traditional Post D22
+    blind: false
+KPb_before:
+  dir:
+    clause: Before instruction most learners use the intuitive (naive) model consistently (intuitive weight well above expert weight).
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Pre-test D22 .69 (tutorial) and .68 (traditional) against D11 .27; 778 students pooled across 14 classes; primary eigenvalue about .8. No interval printed. AGE: university engineering majors. N: one institution, one concept, 5 items. The direction is large and consistent in both arms, but AGE makes it hazy under 4.4."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, sec. V, Table 2 (Pre columns) and the text before it
+    blind: false
+  size:
+    clause: Intuitive weight before instruction is .60-.80.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Point values .68-.69, n = 778, no CI. AGE and N."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, Table 2, Pre D22
+    blind: false
+KPb_strong:
+  dir:
+    clause: At year end, in classes whose teacher knows the misconception, the expert model dominates (expert weight above the pre-test value and above the intuitive weight).
+    grade: hazy
+    band_adequacy: adequate
+    basis: "The record gives no citation; the source comes from the KP-b row (PR l.241): Bao & Redish 2006. Tutorial post D11 .66 against .27 pre, D22 .31. No interval. AGE (university). ID: tutorial recitations stand in for teacher knowledge, and a one-semester post-test for 'year end'. N (one institution)."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, sec. V, Table 2 (Tutorial Post)
+    blind: false
+  size:
+    clause: Year-end expert weight in classes whose teacher knows the misconception is .55-.75.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Point value .66, no CI. AGE, ID (proxy contrast and lag: a semester post-test, not year end) and N."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, Table 2, Tutorial Post D11
+    blind: false
+KPb_weak_e:
+  dir:
+    clause: At year end, in classes whose teacher does not know the misconception, the expert weight rises but the class stays mixed.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Source from the KP-b row. Traditional post D11 .46 against .27 pre; the text says 'nearly a perfect mix'. No interval. AGE, ID (recitation type as a proxy; semester, not year), N."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, Table 2, Traditional Post; text after Fig. 6
+    blind: false
+  size:
+    clause: Year-end expert weight in classes whose teacher does not know the misconception is .40-.60.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Point value .46, no CI. AGE, ID, N."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, Table 2, Traditional Post D11
+    blind: false
+KPb_weak_n:
+  dir:
+    clause: At year end, in classes whose teacher does not know the misconception, a substantial intuitive weight remains, lower than before.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Source from the KP-b row. Traditional D22 .68 pre to .50 post. No interval. AGE, ID, N."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, Table 2, Traditional Pre and Post D22
+    blind: false
+  size:
+    clause: Year-end intuitive weight in classes whose teacher does not know the misconception is .40-.60.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Point value .50, no CI. AGE, ID, N."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, Table 2, Traditional Post D22
+    blind: false
+KPc_l1:
+  dir:
+    clause: One class model state dominates the class density (the largest eigenvalue is far above the others and above an even split).
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Primary eigenvalues .80/.79 pre and .82 (tutorial) / .74 (traditional) post; text: 'the primary class model states ... of all classes have eigenvalues around 0.8'. No interval. AGE (university). N (one institution, 5 items, one concept). ID: the source reports separate class types; the target pools all learners at year end, which the source never does. Band [.70,.85] excludes the no-dominant-state value (about 1/3)."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, sec. V, Table 2 (Eigenvalues rows) and the text before Table 2
+    blind: true
+  size:
+    clause: The largest eigenvalue of the year-end class model density is .70-.85.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Post values .74 and .82, 'around 0.8' for all classes, no CI. AGE, N, ID (pooled across class types)."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, Table 2, Post eigenvalues
+    blind: true
+KPc_ratio:
+  dir:
+    clause: The primary class state's eigenvalue is several times the second largest.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Table 2 ratios: pre .80/.17 = 4.7 and .79/.17 = 4.6; post .82/.15 = 5.5 (tutorial) and .74/.23 = 3.2 (traditional). Text: 'In most cases we have studied, there is one primary model state with an eigenvalue 3 to 4 times larger than the second largest'. No interval. AGE, N, ID (pooled population not reported)."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, sec. IV end (model plot) and Table 2
+    blind: true
+  size:
+    clause: The ratio of the largest to the second-largest eigenvalue at year end is 3-5.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "The text says '3 to 4' in most cases; the post-test tutorial ratio of 5.5 lies outside the band, the traditional ratio of 3.2 inside it. No interval and no pooled value. AGE, N, ID. Band excludes ratio 1 (no dominant state)."
+    read_level: FULL
+    source_locator: Bao & Redish arXiv physics/0207069, Table 2 eigenvalues; text 'eigenvalue 3 to 4 times larger'
+    blind: true
+LB_ratio:
+  dir:
+    clause: Years after a course, recognition of its material exceeds recall of it.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Source from the LB row (PR l.180): Conway et al. 1991. Recognition: mean 71% of old concepts recognised (68.5% of names), never below 63%, always above chance; d' 1.20 concepts / 1.09 names, ranging 2.20 to 0.85. Cued recall: 32.3% concepts, 30.2% names; chance 0. ID: recognition was old/new, chance .50, so 71% is a hit rate. The recall and recognition tests sampled different names and concepts. Cross-sectional, 12 retention-interval groups (3-125 months, n 18-48, total 373). AGE: Open University adult students, mean age 40-59 at test. No interval on the comparison."
+    read_level: FULL
+    source_locator: Conway, Cohen & Stanhope 1991, JEP:General 120:395-409, Results (name and concept recognition; cued recall), Table 1, Figs. 1-2
+    blind: false
+  size:
+    clause: Raw share recognised over share recalled after long disuse is at least 2.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "71/32.3 = 2.2 raw, but the two sides have different chance floors (.50 against 0) and different items. ID: the raw ratio mixes guessing into recognition. The source also never states 'fades faster': both curves fall over the first 36-48 months and then level off. AGE as above. No interval. Band excludes ratio 1."
+    read_level: FULL
+    source_locator: Conway et al. 1991, Results paragraphs on recognition (71%) and cued recall (32.3%)
+    blind: false
+LB_ratio_k:
+  dir:
+    clause: Years after a course, guess-corrected recognition exceeds recall.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "As LB_ratio. With a high-threshold correction at chance .50, known = (.71-.50)/.50 = .42 against recall .323, still above 1. ID (different items; the source prints no false-alarm rate, so the correction is the grader's arithmetic), AGE (adults), N (one course, cross-sectional)."
+    read_level: FULL
+    source_locator: Conway et al. 1991, Results (recognition 71%, OLD/NEW format, d' 1.20; cued recall 32.3%)
+    blind: false
+  size:
+    clause: Guess-corrected recognition over recall after long disuse is at least 1.69.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "From the printed figures I could not reproduce a source value of 1.69 or above. The simple chance-.50 correction gives about .42/.323 = 1.30, below the band floor. Per-interval weighting by cohort n was not computed. ID (the correction rule is not the source's; different items), AGE, no interval. The band floor may rest on a derivation the source does not support; this needs checking by someone who has not seen model values."
+    read_level: FULL
+    source_locator: Conway et al. 1991, Results, Table 1 (cohort n per interval), Figs. 1-2
+    blind: false
+LD_high:
+  dir:
+    clause: When recall practice mostly succeeds, recall (short-answer) practice beats recognition (multiple-choice) practice on a final test a week later.
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "Source from the LD row (PR l.182): Smith & Karpicke 2014, 4 experiments, N = 372 undergraduates. Abstract: 'In Experiment 4, when retrieval success was improved under initial short-answer conditions, there was an advantage of answering short-answer or hybrid questions over multiple-choice'. No effect size or interval read (QUAL at this read level). N: one experiment carries the clause. AGE: college students. The band (1e-9, inf) bounds only the sign, so a null world passes about half the time."
+    read_level: ABSTRACT
+    source_locator: Smith & Karpicke 2014, Memory 22(7):784-802, abstract (PMID 24059563); K3 sec. 3.1
+    blind: true
+LD_low:
+  no-effect:
+    clause: When recall practice mostly fails (low success), recall and recognition practice give about the same final-test performance a week later.
+    grade: hazy
+    band_adequacy: null-clause
+    basis: "Abstract: 'little or no advantages of answering short-answer or hybrid format questions over multiple-choice questions in three experiments'. No interval read, so no equivalence bound is established (QUAL). ID: the abstract does not show that Experiments 1-3 were low-success regimes; that is the reading in K3, and 'not-yet-taught component' is the harness's analogue. AGE: college students."
+    read_level: ABSTRACT
+    source_locator: Smith & Karpicke 2014, abstract (PMID 24059563); K3 sec. 3.1
+    blind: true
+  dir:
+    clause: In a low-success regime, recall practice shows no reliable advantage over recognition practice.
+    grade: hazy
+    band_adequacy: null-clause
+    basis: "Same evidence as the no-effect clause: 'little or no advantages' in three experiments, with no estimates or intervals read. QUAL, ID, AGE."
+    read_level: ABSTRACT
+    source_locator: Smith & Karpicke 2014, abstract
+    blind: true
+LE_d:
+  dir:
+    clause: Retrieval practice, compared with re-exposure, improves performance on transfer items.
+    grade: soft
+    band_adequacy: adequate
+    basis: "Source from the LE row (PR l.183): Pan & Rickard 2018, random-effects meta-analysis, 192 effect sizes, 122 experiments, 67 articles, N = 10,382; d = 0.40, 95% CI [0.31, 0.50]. The direction is secure. Soft, not firm: ages and lags are pooled (mostly adult laboratory samples; the 7-day lag is not isolated). After PET-PEESE and selection-model correction, intercepts often show 'no positive transfer when none of the aforementioned moderators are present'."
+    read_level: ABSTRACT
+    source_locator: Pan & Rickard 2018, Psych Bull 144(7):710-756, abstract (PMID 29733621); K3 sec. 3.3
+    blind: true
+  size:
+    clause: The transfer benefit of retrieval practice over re-exposure at about a week is d .25-.55.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "The pooled d of .40 [.31, .50] sits inside the band. But the bias-corrected intercepts are 'substantially reduced', so the pooled magnitude depends on the moderators (response congruency, elaborated retrieval, initial success). ID: the estimand depends on which moderators the harness configuration has. AGE: ages are pooled, mostly adults. Band excludes 0."
+    read_level: ABSTRACT
+    source_locator: Pan & Rickard 2018, abstract
+    blind: true
+M1_asymmetry:
+  dir:
+    clause: During peer discussion of concept questions, wrong-to-right answer switches far outnumber right-to-wrong switches.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Source from the M1 row (PR l.122). Crouch & Mazur 2001: 'the vast majority of students who revise their answers during discussion change from an incorrect answer to the correct answer'; 'students changed from correct to incorrect answers during discussion only 6% of the time'; 'nearly half of the correct answers given were arrived at after discussion'. One semester (Fall 1997) of Harvard introductory physics, no interval. AGE: university. N: one course."
+    read_level: FULL
+    source_locator: Crouch & Mazur 2001, AJP 69:970-977, sec. II C 'ConcepTest performance', Fig. 4
+    blind: true
+  size:
+    clause: The ratio of wrong-to-right to right-to-wrong switches is at least 5.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "The text prints only the 6% right-to-wrong share. The wrong-to-right share is in Fig. 4, an image I could not read in the text copy. 'Nearly half of the correct answers arrived at after discussion' implies a wrong-to-right share of roughly 30-40% of answers, so a ratio of about 5-6, near the band floor. No interval. QUAL (the ratio is not printed in the text), AGE, N."
+    read_level: FULL
+    source_locator: Crouch & Mazur 2001, sec. II C and Fig. 4 (image not read)
+    blind: true
+M1_neither_gain:
+  dir:
+    clause: Pairs in which neither member answered correctly still gain on an isomorphic question after discussion, compared with classes without discussion.
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "Source from the M1 row: Smith et al. 2009, undergraduate genetics, about 350 students. Abstract: 'peer discussion enhances understanding, even when none of the students in a discussion group originally knows the correct answer'. Secondary (Scheffer 2011): 44% of students wrong on Q1 before and after discussion answered the isomorphic Q2 correctly, with four options. No group-level number for no-one-knew groups and no interval read. ID: the design has no no-discussion comparison classes, so 'against classes without discussion' is not the source's contrast. AGE: university. N: one course. The band (1e-9, inf) admits a null world about half the time."
+    read_level: ABSTRACT
+    source_locator: Smith et al. 2009, Science 323:122-124, abstract (PMID 19119232); Scheffer 2011 GMS Z Med Ausbild 28(1):Doc08 (PMC3140391)
+    blind: true
+M1_switch_rw:
+  dir:
+    clause: Right-to-wrong switches during peer discussion are rare but not absent.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Crouch & Mazur 2001: 'students changed from correct to incorrect answers during discussion only 6% of the time' (all ConcepTests, Fall 1997). One course, no interval. AGE (university), N."
+    read_level: FULL
+    source_locator: Crouch & Mazur 2001, sec. II C, Fig. 4
+    blind: true
+  size:
+    clause: The share of answers switching right to wrong is .02-.12.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Point value 6%. The denominator ('of the time') reads as all answers given, but the text leaves it ambiguous. No interval, one semester. AGE, N. Band excludes 0."
+    read_level: FULL
+    source_locator: Crouch & Mazur 2001, sec. II C
+    blind: true
+M2_ratio:
+  dir:
+    clause: Without feedback, pairs of similar level regress as well as improve; regression is not rare.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Source from the M2 row (PR l.123), J2 sec. 2.7: Tudge 1992, 162 children aged 5-9, balance-beam rules, dyads had to agree with no feedback. Abstract: 'regression in thinking was as likely a consequence as improvement, both proving stable'. No counts or ratio read (QUAL). ID: the abstract does not show that the regression ran within same-level pairs; the text says benefits 'accrued primarily to those whose partner was more competent'. AGE: ages 5-9. N: one study. J2 sec. 2.8 (Roediger et al. 2001, social contagion of memory) is a mechanism source with no ratio. The band excludes the one-way (ratio 0) value."
+    read_level: ABSTRACT
+    source_locator: Tudge 1992, Child Development 63(6):1364-1379, abstract via J2-peers-teachers-help.md sec. 2.7
+    blind: true
+  no-effect:
+    clause: Without feedback, P(right to wrong)/P(wrong to right) for balanced pairs is about 1.
+    grade: hazy
+    band_adequacy: null-clause
+    basis: "'As likely a consequence as improvement' is a qualitative equality with no counts, no interval and no equivalence bound read. QUAL, ID (pair composition), AGE (5-9), N."
+    read_level: ABSTRACT
+    source_locator: Tudge 1992, abstract via J2 sec. 2.7
+    blind: true
+M3_pairs:
+  dir:
+    clause: In decentralised exchange (pairs or peers, no central source), revision lowers the group's error.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Source from the M3 row (PR l.123): Becker, Brackbill & Centola 2017. In decentralised networks the error of the group mean fell from 0.69 SD to 0.62 SD, '10% reduction' (n = 13 trials, P < .01); median error -12%; individual error -23%. No CI on the percentages. ID: numeric-estimation error of a group mean, not the share wrong on a trap item, and networks of 40 online, not class pairs. AGE: adults recruited online. N: 13 trials."
+    read_level: FULL
+    source_locator: Becker et al. 2017, PNAS 114(26):E5070, Results 'Decentralized Networks', Fig. 1A/1C (PMC5495222)
+    blind: true
+  size:
+    clause: The change in the class's share wrong after decentralised revision is -.30 to -.03.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "The source's -10% is a relative change in the error of an estimate, not a change in the share wrong, so the magnitude does not transfer. ID, AGE, N; no interval. Band excludes 0."
+    read_level: FULL
+    source_locator: Becker et al. 2017, Results 'Decentralized Networks'
+    blind: true
+M3_right_hub:
+  dir:
+    clause: When the central source is right, revision lowers group error.
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "Centralised networks where the central node moved toward the truth: group-mean error fell from 0.56 to 0.32 SD, '43% lower' (n = 12, P < .01). This subset is defined by the direction the central node moved (post hoc on the outcome dynamics), not assigned. ID (estimation error; the split is not randomised), AGE (online adults), N (12 trials). The band (-inf, -1e-9) bounds only the sign; a null world passes about half the time."
+    read_level: FULL
+    source_locator: Becker et al. 2017, Results 'Centralized Networks', Fig. 1B/1C
+    blind: true
+M3_wrong_hub:
+  dir:
+    clause: When the central source is wrong, revision raises group error.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Centralised networks where the central node moved away from the truth: group-mean error rose 19%, median error 32% (n = 13, P < .01). The abstract says centralised groups 'become more likely to increase in error'. ID (estimation error; the subset is defined by the central node's movement), AGE, N."
+    read_level: FULL
+    source_locator: Becker et al. 2017, Results 'Centralized Networks'; abstract
+    blind: true
+  size:
+    clause: The rise in the class's share wrong with a wrong central source is +.10 to +.60.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "+19% (mean) and +32% (median) are relative changes in estimation error, not shares wrong; no CI. ID, AGE, N. Band excludes 0."
+    read_level: FULL
+    source_locator: Becker et al. 2017, Results 'Centralized Networks'
+    blind: true
+M4_downhill:
+  dir:
+    clause: In classroom help networks, help flows mostly from higher to lower achievers.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Source from the M4 row (PR l.124): van Rijsewijk et al. 2016, 40 Dutch secondary classes, 3 waves, N = 840, mean age 13.4. RSiena: 'lower academic achievers indicated that they received help from their higher achieving peers'. No share printed (QUAL at this read level), no interval read. ID: nominations for help of any kind ('homework, ... a flat [bicycle] tire, or when you are feeling down'), not academic help only. N: one cohort (SNARE). AGE: the record flags OFF."
+    read_level: ABSTRACT
+    source_locator: van Rijsewijk et al. 2016, Dev Psych 52(6):894-908, abstract (PMID 27228450)
+    blind: true
+  size:
+    clause: At least .60 of help ties run from higher to lower achievers.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Neither 2016 (abstract) nor 2018 (full text: 'The article does not report this measure') prints a share. QUAL, ID, N. The band excludes the no-direction value .50."
+    read_level: ABSTRACT
+    source_locator: van Rijsewijk et al. 2016 abstract; van Rijsewijk et al. 2018 PLOS ONE, Table 1 (no such measure)
+    blind: true
+M4_isolates:
+  dir:
+    clause: A few learners in a class are isolates in the help network, and many classes have none.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "van Rijsewijk et al. 2018: 54 classrooms, 1,144 first- and second-year students at one Dutch school, mean age 13.1. Proportion of isolates M = .06, SD = .09, range 0-.50; 61 students (5.4%) in 32 classrooms; 22 of 54 classrooms had none. No CI printed; from SD/sqrt(54) about [.035, .085]. N: one school, one wave. ID: help of any kind, and nominations from 30 students who named almost everyone were recoded as missing. AGE: the record flags OFF."
+    read_level: FULL
+    source_locator: van Rijsewijk et al. 2018, PLOS ONE (PMC6300215), Results, Table 1
+    blind: true
+  size:
+    clause: The share of isolates per class is .02-.10.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "M .06 (SD .09; skewed, range 0-.50); the computed interval [.035, .085] lies inside the band, but no interval is printed. N (one school), ID (help defined broadly; recoding), AGE (record OFF). Band excludes 0."
+    read_level: FULL
+    source_locator: van Rijsewijk et al. 2018, Table 1 and text on isolates
+    blind: true
+M4_reciprocity:
+  dir:
+    clause: Help ties in classes tend to be reciprocated.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Source from the M4 row. 2016 abstract: RSiena 'revealed tendencies toward reciprocation of help'; no share printed. 2018 cites earlier research: '45%-49% of the help nominations were mutual' (SECONDARY; this sample's reciprocity is not reported). N (one cohort), ID (help of any kind), AGE (record OFF)."
+    read_level: ABSTRACT
+    source_locator: van Rijsewijk et al. 2016 abstract (PMID 27228450); van Rijsewijk et al. 2018, Introduction (cited 45-49% mutual)
+    blind: true
+  size:
+    clause: The share of help ties reciprocated is .30-.60.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Only a secondary figure, 45-49%, cited from earlier work, inside the band; no interval and no primary estimate read. QUAL (the primary source prints no share), N, ID. Band excludes the chance level (about density, .12)."
+    read_level: SECONDARY
+    source_locator: van Rijsewijk et al. 2018, PLOS ONE, Introduction
+    blind: true
+N1_high:
+  dir:
+    clause: A committed minority above a critical size overturns an established convention among the rest.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Centola et al. 2018: 10 online groups (about 20 each), committed minority 15% < C < 35%; the largest failed minority was 21%, the smallest successful 25%. Groups with C >= 25% were significantly more likely to overturn the convention (P = .01, Wilcoxon rank-sum). AGE: online adults. ID: a paid naming game (coordination payoffs), not a class practice, over about 45 rounds rather than 40 school days. N: 10 groups, one per C."
+    read_level: FULL
+    source_locator: Centola et al. 2018, Science 360:1116-1119, Results text, Figs. 2-3
+    blind: true
+  size:
+    clause: For committed minorities of .30 or more, at least .60 of the rest adopt the alternative.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "'Populations with committed minorities ranging from 25% <= C <= 27% achieved uptake levels between 72 and 100%'; 'At C = 31%, the committed minority achieved consensus'. Only one group at C >= .30. No interval on uptake; the 95% CIs in Fig. 3 are the model's simulations, not the data's. N (one trial at C >= .30), ID (a naming game), AGE (adults). The authors stress that 25% 'is not expected to be a universal value'. The band excludes the no-tipping value (about 0)."
+    read_level: FULL
+    source_locator: Centola et al. 2018, Results paragraph on Fig. 3
+    blind: true

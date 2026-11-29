@@ -1,0 +1,503 @@
+{
+ "417": {
+  "candidates": {},
+  "per_k": {
+   "10": {
+    "E1": {
+     "search_D": -0.028046794371366535,
+     "search_candidate": false,
+     "search_z": -2.462149723973131,
+     "status": "NO CHANGE"
+    },
+    "E2": {
+     "search_D": 0.0062441864897049525,
+     "search_candidate": false,
+     "search_z": 0.4947871239107063,
+     "status": "NO CHANGE"
+    },
+    "E3": {
+     "search_D": -0.026231898765253614,
+     "search_candidate": false,
+     "search_z": -1.561590701247319,
+     "status": "NO CHANGE"
+    },
+    "E6": {
+     "search_D": 0.005474919504194778,
+     "search_candidate": false,
+     "search_z": 0.43839450539546604,
+     "status": "NO CHANGE"
+    },
+    "E7": {
+     "search_D": 0.004646727744949326,
+     "search_candidate": false,
+     "search_z": 0.2010983401721267,
+     "status": "NO CHANGE"
+    },
+    "E8": {
+     "search_D": 0.008105130077738075,
+     "search_candidate": false,
+     "search_z": 0.6748023203364647,
+     "status": "NO CHANGE"
+    },
+    "E9": {
+     "search_D": -0.013854490287533383,
+     "search_candidate": false,
+     "search_z": -1.3866403247640466,
+     "status": "NO CHANGE"
+    }
+   },
+   "15": {
+    "E1": {
+     "search_D": -0.010002178327983766,
+     "search_candidate": false,
+     "search_z": -0.5675153171331476,
+     "status": "NO CHANGE"
+    },
+    "E2": {
+     "search_D": -0.003348162508452209,
+     "search_candidate": false,
+     "search_z": -0.2519297564693504,
+     "status": "NO CHANGE"
+    },
+    "E3": {
+     "search_D": -0.03534703402301753,
+     "search_candidate": false,
+     "search_z": -2.304224895095207,
+     "status": "NO CHANGE"
+    },
+    "E6": {
+     "search_D": 0.002680007269505477,
+     "search_candidate": false,
+     "search_z": 0.24149110579644595,
+     "status": "NO CHANGE"
+    },
+    "E7": {
+     "search_D": 0.0120068286470629,
+     "search_candidate": false,
+     "search_z": 0.5898789312993377,
+     "status": "NO CHANGE"
+    },
+    "E8": {
+     "search_D": 0.01662046330841329,
+     "search_candidate": false,
+     "search_z": 1.256311361376069,
+     "status": "NO CHANGE"
+    },
+    "E9": {
+     "search_D": 0.006561377694105682,
+     "search_candidate": false,
+     "search_z": 0.6261495612154474,
+     "status": "NO CHANGE"
+    }
+   },
+   "20": {
+    "E1": {
+     "search_D": -0.0015010887250519606,
+     "search_candidate": false,
+     "search_z": -0.13861943446458075,
+     "status": "NO CHANGE"
+    },
+    "E2": {
+     "search_D": -0.021308437507645935,
+     "search_candidate": false,
+     "search_z": -1.6535883538386213,
+     "status": "NO CHANGE"
+    },
+    "E3": {
+     "search_D": -0.04151776838853248,
+     "search_candidate": false,
+     "search_z": -2.0263624833737284,
+     "status": "NOT SETTLED"
+    },
+    "E6": {
+     "search_D": 0.014987778254341031,
+     "search_candidate": false,
+     "search_z": 1.445623687535637,
+     "status": "NO CHANGE"
+    },
+    "E7": {
+     "search_D": 0.012063665747898526,
+     "search_candidate": false,
+     "search_z": 0.5827646665919508,
+     "status": "NO CHANGE"
+    },
+    "E8": {
+     "search_D": 0.0069965271074475316,
+     "search_candidate": false,
+     "search_z": 0.5713635948891291,
+     "status": "NO CHANGE"
+    },
+    "E9": {
+     "search_D": 0.005389860259649885,
+     "search_candidate": false,
+     "search_z": 0.39209370077239264,
+     "status": "NO CHANGE"
+    }
+   },
+   "25": {
+    "E1": {
+     "search_D": -0.019679387423745677,
+     "search_candidate": false,
+     "search_z": -1.2479792459900092,
+     "status": "NO CHANGE"
+    },
+    "E2": {
+     "search_D": -0.019257967629914514,
+     "search_candidate": false,
+     "search_z": -1.1452850586029573,
+     "status": "NO CHANGE"
+    },
+    "E3": {
+     "search_D": 0.005374995650640028,
+     "search_candidate": false,
+     "search_z": 0.199580029329511,
+     "status": "NO CHANGE"
+    },
+    "E6": {
+     "search_D": 0.023528731769688723,
+     "search_candidate": false,
+     "search_z": 1.8912687655555946,
+     "status": "NO CHANGE"
+    },
+    "E7": {
+     "search_D": 0.016391809251478734,
+     "search_candidate": false,
+     "search_z": 0.8293030635956711,
+     "status": "NO CHANGE"
+    },
+    "E8": {
+     "search_D": 0.010287427943529017,
+     "search_candidate": false,
+     "search_z": 1.082889899105068,
+     "status": "NO CHANGE"
+    },
+    "E9": {
+     "search_D": -0.007358965504236137,
+     "search_candidate": false,
+     "search_z": -0.43962113442164585,
+     "status": "NO CHANGE"
+    }
+   },
+   "5": {
+    "E1": {
+     "search_D": -0.01589898390577308,
+     "search_candidate": false,
+     "search_z": -1.6384254131844338,
+     "status": "NO CHANGE"
+    },
+    "E2": {
+     "search_D": 0.008161590277004301,
+     "search_candidate": false,
+     "search_z": 0.549816140155306,
+     "status": "NO CHANGE"
+    },
+    "E3": {
+     "search_D": -0.02170678746209921,
+     "search_candidate": false,
+     "search_z": -1.5069545119094774,
+     "status": "NO CHANGE"
+    },
+    "E6": {
+     "search_D": 0.005609591582225862,
+     "search_candidate": false,
+     "search_z": 0.4086060288257978,
+     "status": "NO CHANGE"
+    },
+    "E7": {
+     "search_D": 0.007216597264835202,
+     "search_candidate": false,
+     "search_z": 0.2889443650007295,
+     "status": "NO CHANGE"
+    },
+    "E8": {
+     "search_D": 0.0027032454073486097,
+     "search_candidate": false,
+     "search_z": 0.2887589849150943,
+     "status": "NO CHANGE"
+    },
+    "E9": {
+     "search_D": -0.013630187685698089,
+     "search_candidate": false,
+     "search_z": -0.6687359283309701,
+     "status": "NO CHANGE"
+    }
+   }
+  }
+ },
+ "425": {
+  "candidates": {},
+  "per_k": {
+   "10": {
+    "E1": {
+     "search_D": 0.0010940230419877045,
+     "search_candidate": false,
+     "search_z": 0.09551495012236785,
+     "status": "NO CHANGE"
+    },
+    "E2": {
+     "search_D": -0.008299154122455904,
+     "search_candidate": false,
+     "search_z": -1.0049002020101396,
+     "status": "NO CHANGE"
+    },
+    "E3": {
+     "search_D": -0.018779090090924835,
+     "search_candidate": false,
+     "search_z": -1.6912220818174977,
+     "status": "NO CHANGE"
+    },
+    "E6": {
+     "search_D": 0.0028383795898481185,
+     "search_candidate": false,
+     "search_z": 0.31065964411399505,
+     "status": "NO CHANGE"
+    },
+    "E7": {
+     "search_D": 0.004646727744949326,
+     "search_candidate": false,
+     "search_z": 0.2010983401721267,
+     "status": "NO CHANGE"
+    },
+    "E8": {
+     "search_D": 0.011349010401419848,
+     "search_candidate": false,
+     "search_z": 1.384407183936506,
+     "status": "NO CHANGE"
+    },
+    "E9": {
+     "search_D": 0.009643912385135064,
+     "search_candidate": false,
+     "search_z": 0.8083393850263537,
+     "status": "NO CHANGE"
+    }
+   },
+   "15": {
+    "E1": {
+     "search_D": -0.003839973574608895,
+     "search_candidate": false,
+     "search_z": -0.38291001175023825,
+     "status": "NO CHANGE"
+    },
+    "E2": {
+     "search_D": -0.01738521266278195,
+     "search_candidate": false,
+     "search_z": -2.0885275528753366,
+     "status": "NO CHANGE"
+    },
+    "E3": {
+     "search_D": -0.008852880098603445,
+     "search_candidate": false,
+     "search_z": -0.538052124094745,
+     "status": "NO CHANGE"
+    },
+    "E6": {
+     "search_D": 0.007958285490681108,
+     "search_candidate": false,
+     "search_z": 1.020553288459179,
+     "status": "NO CHANGE"
+    },
+    "E7": {
+     "search_D": 0.0120068286470629,
+     "search_candidate": false,
+     "search_z": 0.5898789312993377,
+     "status": "NO CHANGE"
+    },
+    "E8": {
+     "search_D": 0.012765063380232446,
+     "search_candidate": false,
+     "search_z": 1.333868451328468,
+     "status": "NO CHANGE"
+    },
+    "E9": {
+     "search_D": 0.014129381720251431,
+     "search_candidate": false,
+     "search_z": 1.5784371999546936,
+     "status": "NO CHANGE"
+    }
+   },
+   "20": {
+    "E1": {
+     "search_D": 0.006435427224157256,
+     "search_candidate": false,
+     "search_z": 0.5635626139243942,
+     "status": "NO CHANGE"
+    },
+    "E2": {
+     "search_D": -0.019450776642166878,
+     "search_candidate": false,
+     "search_z": -2.0963733717513593,
+     "status": "NO CHANGE"
+    },
+    "E3": {
+     "search_D": 0.003693434478746725,
+     "search_candidate": false,
+     "search_z": 0.20573408339005445,
+     "status": "NO CHANGE"
+    },
+    "E6": {
+     "search_D": 0.011749069477107955,
+     "search_candidate": false,
+     "search_z": 1.5112167611701772,
+     "status": "NO CHANGE"
+    },
+    "E7": {
+     "search_D": 0.012063665747898526,
+     "search_candidate": false,
+     "search_z": 0.5827646665919508,
+     "status": "NO CHANGE"
+    },
+    "E8": {
+     "search_D": 0.010881499596982553,
+     "search_candidate": false,
+     "search_z": 1.339597544761181,
+     "status": "NO CHANGE"
+    },
+    "E9": {
+     "search_D": 0.009866440144442561,
+     "search_candidate": false,
+     "search_z": 1.0882337716561759,
+     "status": "NO CHANGE"
+    }
+   },
+   "25": {
+    "E1": {
+     "search_D": -0.0014052193578339318,
+     "search_candidate": false,
+     "search_z": -0.1297541268680365,
+     "status": "NO CHANGE"
+    },
+    "E2": {
+     "search_D": -0.01045974642338603,
+     "search_candidate": false,
+     "search_z": -0.9475560993283262,
+     "status": "NO CHANGE"
+    },
+    "E3": {
+     "search_D": 0.011368693269496608,
+     "search_candidate": false,
+     "search_z": 0.7049178526222577,
+     "status": "NO CHANGE"
+    },
+    "E6": {
+     "search_D": 0.008967879194465952,
+     "search_candidate": false,
+     "search_z": 0.9679842418706481,
+     "status": "NO CHANGE"
+    },
+    "E7": {
+     "search_D": 0.016391809251478734,
+     "search_candidate": false,
+     "search_z": 0.8293030635956711,
+     "status": "NO CHANGE"
+    },
+    "E8": {
+     "search_D": 0.004151831665612057,
+     "search_candidate": false,
+     "search_z": 0.482411981503329,
+     "status": "NO CHANGE"
+    },
+    "E9": {
+     "search_D": 0.006578689189098166,
+     "search_candidate": false,
+     "search_z": 0.5918244057698411,
+     "status": "NO CHANGE"
+    }
+   },
+   "5": {
+    "E1": {
+     "search_D": -0.004599203544081963,
+     "search_candidate": false,
+     "search_z": -0.4212782720449056,
+     "status": "NO CHANGE"
+    },
+    "E2": {
+     "search_D": 0.002765830009210381,
+     "search_candidate": false,
+     "search_z": 0.3517169438122258,
+     "status": "NO CHANGE"
+    },
+    "E3": {
+     "search_D": -0.008991461586026383,
+     "search_candidate": false,
+     "search_z": -0.9169692580043586,
+     "status": "NO CHANGE"
+    },
+    "E6": {
+     "search_D": -0.0017046521666450772,
+     "search_candidate": false,
+     "search_z": -0.17653072472009676,
+     "status": "NO CHANGE"
+    },
+    "E7": {
+     "search_D": 0.007216597264835202,
+     "search_candidate": false,
+     "search_z": 0.2889443650007295,
+     "status": "NO CHANGE"
+    },
+    "E8": {
+     "search_D": 0.007924264760838273,
+     "search_candidate": false,
+     "search_z": 0.9214874435321636,
+     "status": "NO CHANGE"
+    },
+    "E9": {
+     "search_D": 0.009252046880356114,
+     "search_candidate": false,
+     "search_z": 0.6864335830318005,
+     "status": "NO CHANGE"
+    }
+   }
+  }
+ },
+ "426": {
+  "candidates": {},
+  "per_k": {
+   "5": {
+    "E7": {
+     "search_D": -0.005749029641558559,
+     "search_candidate": false,
+     "search_z": -0.4114421274917842,
+     "status": "NO CHANGE"
+    }
+   },
+   "10": {
+    "E7": {
+     "search_D": 0.007384420549107789,
+     "search_candidate": false,
+     "search_z": 0.680180269561767,
+     "status": "NO CHANGE"
+    }
+   },
+   "15": {
+    "E7": {
+     "search_D": 0.00407964728678818,
+     "search_candidate": false,
+     "search_z": 0.33775817607294345,
+     "status": "NO CHANGE"
+    }
+   },
+   "20": {
+    "E7": {
+     "search_D": 0.0056431564039327396,
+     "search_candidate": false,
+     "search_z": 0.48599983391130264,
+     "status": "NO CHANGE"
+    }
+   },
+   "25": {
+    "E7": {
+     "search_D": -0.003716680492431316,
+     "search_candidate": false,
+     "search_z": -0.2898358459512983,
+     "status": "NO CHANGE"
+    }
+   }
+  }
+ },
+ "verdicts": [
+  "ROW 429A 417: CONTROL PASSES (no candidate on any of 5 derangements)",
+  "ROW 429A 425: CONTROL PASSES (no candidate on any of 5 derangements)",
+  "ROW 429A 426: CONTROL PASSES (no candidate on any of 5 derangements)",
+  "ROW 429A: CANDIDATE31 IS NOT TESTABLE BY A REL-AGAINST-REL CONTROL ON THE SAME 31 SEEDS"
+ ]
+}

@@ -1,0 +1,15 @@
+# Planted effects the fast tier must find (the detection floor). Written before the plant was first run.
+#
+# Each plant sets one or more constants on top of the release base, runs the fast world (500 learners, seed 0), and
+# requires `statistic` to move from the base run's value in `direction` by at least `min_change`. A change that adds a
+# mechanism adds its own plant here: a setting that makes the mechanism's effect large, the statistic that should see
+# it, and the direction. A null from a statistic that cannot see its own plant is not a finding.
+plants:
+- id: occasion-noise
+  what: >-
+    The occasion state of a test sitting (D0007) planted at OCC_SD 1.0 instead of 0.32. Sittings on different days
+    no longer share it, so the correlation between the pre and post tests must fall.
+  set: OCC_SD=1.0
+  statistic: P8_pre_post
+  direction: down
+  min_change: 0.05

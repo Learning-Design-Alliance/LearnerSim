@@ -1,0 +1,31 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-22 08:45:50.248754605 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-22 08:45:50.266364156 +0000
+@@ -917,6 +917,10 @@
+ GOAL_SCALE_GB, GOAL_SCALE_HSG, GOAL_SCALE_Q, GOAL_SCALE_VIS = 1.0, 1.0, 1.0, 1.0
+ REFUTE_TEACH, REFUTE_DISC = 1.0, 1.0
+ NO_DECAY = 0
++# Row 267 (diag/row267_session_carry.py; clone-only probe, default 0 = HEAD, never a default): R267_G9_HOLD 1 skips G9's
++# labile decay in decay_to (the one-store step kept); R267_OS_HOLD 1 skips the one-store step on theta (G9's kept;
++# familiarity still decays).
++R267_G9_HOLD, R267_OS_HOLD = 0, 0
+ # Ablation switches for the six arms found defective (12 Nov 2026; boundaries in mechanism_map.yaml
+ # `ablations`). Each removes one named mechanism's remaining path; at 0 every result is byte-identical to the code before
+ # (traces/ablation_defect_tests.py). None adds or removes a draw of its own; under ABL_MIS a trap error no fragment
+@@ -1897,7 +1901,7 @@
+     used = w.last_prac >= 0
+     t_prev = np.maximum(0, w.decay_cal - w.last_prac)
+     t_now = np.maximum(0, cal - w.last_prac)
+-    if G9:
++    if G9 and not R267_G9_HOLD:
+         _g9_decay(w, cal)
+     if MEM_FLOOR or MEM_INTF:
+         _mem_decay(w, cal, used, t_prev, t_now)
+@@ -1911,7 +1915,7 @@
+             floor = w.theta0 + FLOOR_FRAC * np.maximum(w.peak - w.theta0, 0)
+         else:
+             floor = np.maximum(w.theta0, FLOOR_FRAC * w.peak)
+-        above = used & (w.theta > floor)
++        above = used & (w.theta > floor) & (not R267_OS_HOLD)
+         w.theta = np.where(above, floor + (w.theta - floor) * factor, w.theta)
+     hf = FAM_HALF_X * w.half
+     factor_f = (1 + t_prev / hf) / (1 + t_now / hf)

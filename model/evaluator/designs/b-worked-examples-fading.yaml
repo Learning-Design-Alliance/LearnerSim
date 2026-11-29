@@ -1,0 +1,67 @@
+# Example (b): worked examples then fading, for a mixed-attainment class, against problem solving from the start.
+# Both arms end with the same interleaved mixed practice and a mastery check. Ages 9-10 (year 2 of the world).
+# The alignment checker's own example 3 (principles/examples/mixed-class-worked-examples.yaml) was an adolescent
+# algebra class; this is its maths 8-11 counterpart. Self-explanation prompts are in the design on purpose.
+name: b-worked-examples-fading
+title: "Worked examples then fading vs problem solving (mixed-attainment class, ages 9-10)"
+population:
+  age_years: [9, 10]
+  subject: mathematics
+  setting: class_led
+  language_of_instruction: English
+  prior_attainment: mixed
+  prior_spread: wide
+  content_vs_grade: at
+  cohort_size: large
+  ell_share: unknown
+  delayed_checks_planned: "yes"
+  sequencing_control: system
+  feedback_available: immediate
+  motivation_orientation: unknown
+  stakes: graded
+  goal_horizon: unknown
+  anxiety: unknown
+  self_efficacy: unknown
+  reading_level: unknown
+content:
+  skills: 2
+  items_per_skill: 20
+  content_type: procedures
+  content_confusable: "yes"
+  element_interactivity: high
+  format: cr
+# Written as packs composed into a pattern (a pattern is packs in a certain order). Pack session days are
+# relative to the pack's own start; the pattern gives each pack use's start day.
+packs:
+  teach-problem-solving:
+    phases:
+      - {name: Teach, activity: lesson, sessions: [0]}
+      - {name: Problem solving, principles: [retrieval-practice], activity: problem_solving, sessions: [0, 1, 2, 3], attempts_per_skill: 4}
+  teach-worked-faded:
+    phases:
+      - {name: Teach, activity: lesson, sessions: [0]}
+      - {name: Worked examples to fading, principles: [worked-examples, self-explanation, fading, scaffolding], activity: worked_example,
+         sessions: [0, 1, 2, 3], attempts_per_skill: 4, assist_share: [1.0, 0.67, 0.33, 0.0]}
+  mixed-practice:
+    phases:
+      - {name: Mixed practice, principles: [interleaving, retrieval-practice], activity: retrieval, sessions: [0], attempts_per_skill: 4, order: interleaved}
+  mastery-check:
+    phases:
+      - {name: Mastery check, principles: [mastery-learning, feedback-type], activity: mastery_check, sessions: [0], mastery: {criterion: 0.8, window: 4, max_attempts: 10}}
+arms:
+  - name: problem_solving
+    reference: true
+    pattern:
+      - {pack: teach-problem-solving, start_day: 0}
+      - {pack: mixed-practice, start_day: 7}
+      - {pack: mastery-check, start_day: 8}
+  - name: worked_then_faded
+    pattern:
+      - {pack: teach-worked-faded, start_day: 0}
+      - {pack: mixed-practice, start_day: 7}
+      - {pack: mastery-check, start_day: 8, advance_when: "the class has finished mixed practice"}
+checks:
+  end_day: 8
+  delayed_days: [7, 30]
+outputs: [immediate, delayed_7, delayed_30, practice_accuracy, time_on_task_min, completion, disengaged_share, misconception_errors]
+run: {n_learners: 400, seeds: [0, 1, 2]}

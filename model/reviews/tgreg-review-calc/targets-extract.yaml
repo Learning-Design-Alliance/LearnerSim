@@ -1,0 +1,816 @@
+# Source side only (extract_targets.py); no model output.
+- key: G2_partial
+  role: held-out
+  band:
+  - -0.55
+  - -0.09
+  age_status: 'OFF'
+  source_citation: Baker, Corbett, Koedinger & Wagner 2004, CHI, doi 10.1145/985692.985741; Pardos et al. 2014, JLA 1(1),
+    107-128, doi 10.18608/jla.2014.11.6
+  estimand_population_age: 'ages about 12-14 (Baker: 70 students, 5 classrooms); Pardos: mostly Grade 8'
+  estimand_reliability: 'gaming observation: about 8 sightings a student (low; not reported as a coefficient); test reliability
+    not reported'
+  uncertainty_reference_reliability: gaming observation low (about 8 sightings a student)
+  uncertainty_reliability_range: null
+  clauses:
+  - id: dir
+    grade: soft
+    role: fit-band
+    band_adequacy: adequate
+    status: in-force
+  - id: size
+    grade: hazy
+    role: report-only
+    band_adequacy: adequate
+    status: in-force
+  replication_staged:
+    verdict: REPLICATION-OFF-AGE
+    sample_age: middle school (grade not printed; two US middle schools), N 191
+    citation: Mogessie, M., Richey, J. E., McLaren, B. M., Andres-Bray, J. M. L., & Baker, R. S. (2020). Confrustion and
+      gaming while learning with erroneous examples in a decimals game. In Artificial Intelligence in Education (AIED 2020),
+      LNCS 12164, 208-213.
+    band: '[-0.53, -0.28] (Fisher z, n 191, one control: -0.522 to -0.285). Derived from two-decimal betas; the rounding
+      alone moves the partial between -0.43 and -0.39.'
+    printed: 'gaming with pretest r = -.58, with posttest r = -.66; regression on posttest controlling pretest: pretest
+      beta .59, gaming beta -.31 (p < .001). The partial r is not printed; derived from these: r(pre,post) = .77, partial
+      r = -.41'
+    instrument_match: 'close: machine-learned gaming detector (text-replay labels, kappa .74), immediate posttest, pretest
+      controlled. Baker is a co-author: independent sample, not an independent team. Note: the paper prints the same F(2,
+      188) = 181.14 for its confrustion and gaming models, so one F is likely a copy error.'
+    effective: next-registration
+    grades_reconciled:
+    - clause: dir
+      reconciled: hazy
+      grade: null
+    - clause: size
+      reconciled: hazy
+      grade: null
+- key: G3_pap
+  role: held-out
+  band:
+  - -0.1
+  - 0.1
+  age_status: 'OFF'
+  source_citation: Baker, R. S., Walonoski, J., Heffernan, N., Roll, I., Corbett, A., & Koedinger, K. (2008). Why students
+    engage in 'gaming the system' behavior in interactive learning environments. Journal of Interactive Learning Research,
+    19(2), 185-224. No DOI.
+  estimand_population_age: Cognitive Tutor studies ages about 12-14; ASSISTments grade not stated (target-ages-verified.md)
+  estimand_reliability: 'unspecified: not reported in source (re-checked): no reliability is given for the single questionnaire
+    items or for the gaming detectors. The only near-misses are a "Disagreements" row in the teachers'' hypothesis-ranking
+    table (a vote count, not a reliability) and the detector being "significantly better than chance". The existing record
+    value (unspecified: not reported in source) stands.'
+  uncertainty_reference_reliability: 'unspecified: single items, not reported'
+  uncertainty_reliability_range: null
+  clauses:
+  - id: no-effect
+    grade: hazy
+    role: report-only
+    band_adequacy: null-clause
+    status: in-force
+  replication_staged:
+    verdict: REPLICATION-OFF-AGE
+    sample_age: 7 pre-algebra and 5 geometry classes (junior high and high school; grades not printed), N 189
+    citation: Dang, S., & Koedinger, K. R. (2019). Exploring the link between motivations and gaming. In Proceedings of
+      the 12th International Conference on Educational Data Mining (EDM 2019), 276-281. ERIC ED599218.
+    band: '[-0.16, 0.14] (Fisher z, n 189, 3 controls: -0.154 to 0.134)'
+    printed: partial correlation (controlling gender, ethnicity, free/reduced lunch) of observed gaming frequency with performance-approach
+      goal = -0.01 (n.s.); random-effects gaming estimates -0.10, -0.08, -0.14
+    instrument_match: 'close: per-student gaming frequency from a detector (the ''Observed'' row is the raw frequency the
+      source used; chosen for that reason before reading values) against a single performance-goal item, as in the source.
+      Koedinger co-authored the source; different dataset.'
+    effective: next-registration
+    grades_reconciled:
+    - clause: no-effect
+      reconciled: hazy
+      grade: null
+- key: IL1_d1
+  role: held-out
+  band:
+  - 0.2
+  - 0.7
+  age_status: 'OFF'
+  source_citation: 'Rohrer, D., Dedrick, R. F., & Stershic, S. (2015). Interleaved practice improves mathematics learning.
+    Journal of Educational Psychology, 107(3), 900-908. https://doi.org/10.1037/edu0000001; with Brunmair, M., & Richter,
+    T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators. Psychological Bulletin, 145(11),
+    1029-1052. https://doi.org/10.1037/bul0000209'
+  estimand_population_age: 'Grade 7, one Florida middle school, nine classes, n 126 (Rohrer 2015); Brunmair & Richter pooled,
+    mostly adult and perceptual materials Full-text update (2026-11-06, Rohrer et al. 2015, full text): 126 seventh graders,
+    nine classes, one large public middle school in Tampa, Florida, 2013-2014; only students with a passing Grade 6 FCAT
+    score; "Nearly every student was 12 years old at the beginning of the study"; 48% girls; 38% free or reduced-price lunch'
+  estimand_reliability: 'Cronbach''s alpha .89 for the slope problems and .77 for the graph problems, reported separately.
+    Two raters blind to condition independently scored each answer correct or not and resolved the few discrepancies (six
+    in 756), 99.2% agreement (derived: 750/756).'
+  uncertainty_reference_reliability: 'unspecified: not in the notes read'
+  uncertainty_reliability_range: null
+  clauses:
+  - id: dir
+    grade: firm
+    role: acceptance
+    band_adequacy: adequate
+    status: in-force
+    band_task:
+      status: re-derived
+      band:
+      - 0.07
+      - 0.77
+  - id: size
+    grade: soft
+    role: fit-band
+    band_adequacy: adequate
+    status: in-force
+  - id: interaction
+    grade: hazy
+    role: report-only
+    band_adequacy: no-band
+    status: in-force
+  age_match_staged:
+    verdict: NO-ON-AGE-ESTIMATE
+    sample_age: pooled; mean ages 21.32 overall in the 62 samples that reported one; 141 of 238 effect sizes report no age
+    citation: 'Brunmair, M., & Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators.
+      Psychological Bulletin, 145(11), 1029-1052.'
+    band: none (verdict NO-ON-AGE-ESTIMATE; the band and past verdicts are unchanged under rule step 4)
+    printed: see candidates_seen
+    age_status_when_adopted: 'ON'
+    effective: next-registration
+    grades_reconciled:
+    - clause: dir
+      reconciled: hazy
+      grade: null
+    - clause: size
+      reconciled: hazy
+      grade: null
+    - clause: interaction
+      reconciled: hazy
+      grade: null
+- key: AT5_d
+  role: held-out
+  band:
+  - -0.02
+  - 0.15
+  age_status: PART
+  source_citation: Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L., & Macnamara, B. N. (2018). To what extent and under
+    which circumstances are growth mind-sets important to academic achievement? Two meta-analyses. Psychological Science,
+    29(4), 549-571. https://doi.org/10.1177/0956797617739704; with Yeager, D. S., Hanselman, P., Walton, G. M., et al. (2019).
+    A national experiment reveals where a growth mindset improves achievement. Nature, 573(7774), 364-369. https://doi.org/10.1038/s41586-019-1466-y
+  estimand_population_age: Sisk pooled (ages not read); Yeager US ninth graders
+  estimand_reliability: 'unspecified: not reported in source. Sisk: no reliability is reported or used for the achievement
+    outcomes (GPA, course grades, exams, standardised tests). The only reliability discussed is for the mind-set measure
+    (assumed .80 for a Meta-analysis 1 correction; effect sizes not corrected because ''very few studies ... reported a
+    reliability estimate for mind-set''). Yeager main text: GPA is core-course GPA ''obtained from administrative data''.
+    No reliability is given, and course-to-subject coding was done independently by MDRC (SI section 12, not read).'
+  uncertainty_reference_reliability: 'unspecified: GPA and test reliabilities not reported in what was read'
+  uncertainty_reliability_range: null
+  clauses:
+  - id: dir
+    grade: soft
+    role: fit-band
+    band_adequacy: admits-null
+    status: in-force
+    band_task:
+      status: re-derived
+      band:
+      - 0.02
+      - 0.14
+  - id: size
+    grade: soft
+    role: fit-band
+    band_adequacy: admits-null
+    status: in-force
+    band_task:
+      status: re-derived
+      band:
+      - 0.02
+      - 0.14
+  - id: interaction
+    grade: soft
+    role: fit-band
+    band_adequacy: no-band
+    status: in-force
+- key: B1_test
+  role: held-out
+  band:
+  - 0.05
+  - 0.3
+  age_status: 'OFF'
+  source_citation: 'Korpershoek, H., Canrinus, E. T., Fokkens-Bruinsma, M., & de Boer, H. (2020). The relationships between
+    school belonging and students'' motivational, social-emotional, behavioural, and academic outcomes in secondary education:
+    A meta-analytic review. Research Papers in Education, 35(6), 641-680. https://doi.org/10.1080/02671522.2019.1615116'
+  estimand_population_age: secondary education, grades 6/7-12 (inclusion criterion 2)
+  estimand_reliability: 'unspecified: not reported in source. No reliability coefficient is given for the belonging or achievement
+    measures, and effect sizes are not corrected for it. The Limitations say ''results from highly unreliable instruments
+    were excluded'', but no reliability criterion or threshold is among the three stated selection criteria ((1) belonging
+    related to outcomes; (2) regular secondary classrooms; (3) quantitative, at least 30 students). Table 1 lists each study''s
+    belonging instrument (many different scales; PSSM, Goodenow 1993, in about 20 of 82 studies) and outcome category, with
+    no reliability.'
+  uncertainty_reference_reliability: 'unspecified: not reported'
+  uncertainty_reliability_range: null
+  clauses:
+  - id: dir
+    grade: firm
+    role: acceptance
+    band_adequacy: adequate
+    status: in-force
+  - id: size
+    grade: soft
+    role: fit-band
+    band_adequacy: adequate
+    status: in-force
+  age_match_staged:
+    verdict: ON-AGE-REPLICATION
+    sample_age: all fifth graders (270) of one Seoul elementary school; 250 analysed (120 boys, 130 girls) after 17 with
+      careless answers or missing grades and 3 grade outliers were dropped (연구대상, p. 46-47)
+    citation: Seol, K. O., & Jung, S. W. (2013). School belonging as a mediator of the relationship between individual and
+      parental factors and academic achievement of elementary school students. The Korean Journal of School Psychology,
+      10(1), 41-58.
+    band: '[0.20, 0.43] (Fisher z, N 250: 0.204 to 0.427)'
+    printed: Pearson r between school grades (성적) and school belonging (학교소속감) = .32, p < .001, N = 250
+    age_status_when_adopted: 'ON'
+    instrument_match: 'close. Belonging: Goodenow (1993) PSSM, 18 items, 5-point, Korean translation by Jeon (1999) (the
+      source''s most common instrument). Achievement: mean of the March 2012 school diagnostic tests in Korean, maths, social
+      studies, science and English, built by grade-5 teachers from the Seoul education office''s item bank (mean 89.46,
+      SD 7.64, near ceiling). Single school; cross-sectional; the survey date is not printed, only the test month. What
+      I could not read: I read the Korean text, tables and the English abstract directly; no part was illegible. The reliability
+      of the belonging scale in this sample was not located in the lines read.'
+    effective: next-registration
+    grades_reconciled:
+    - clause: dir
+      reconciled: soft
+      grade: null
+    - clause: size
+      reconciled: hazy
+      grade: null
+- key: H1_bottom_1101b
+  role: held-out
+  band:
+  - 0.05
+  - 0.2
+  age_status: 'OFF'
+  source_citation: Wood, H., & Wood, D. (1999). Help seeking, learning and contingent tutoring. Computers & Education, 33(2-3),
+    153-169. https://doi.org/10.1016/S0360-1315(99)00030-5
+  estimand_population_age: 42 pupils aged 14-15, two UK secondary schools (J2 §1.5; p1-sl1-h1 review)
+  estimand_reliability: 'unspecified: not reported in source. No reliability is given for the algebra pre-test (based on
+    the Chelsea diagnostic mathematics tests: Algebra, Brown, Hart & Kuchmann 1984) or for per-learner P(help | error).
+    The nearest figures are Table 3 consistency correlations for help-seeking FREQUENCY, a different statistic: quadratics
+    vs cubics r .58 (n 38), quadratics vs negatives r .48 (n 19), first vs second day r .51 (n 42).'
+  uncertainty_reference_reliability: 'unspecified: not reported in the notes read'
+  uncertainty_reliability_range: null
+  clauses:
+  - id: ordering
+    grade: hazy
+    role: report-only
+    band_adequacy: no-band
+    status: in-force
+  - id: size
+    grade: hazy
+    role: report-only
+    band_adequacy: adequate
+    status: in-force
+- key: H1_top_1101b
+  role: held-out
+  band:
+  - 0.18
+  - 0.4
+  age_status: 'OFF'
+  source_citation: Wood, H., & Wood, D. (1999). Help seeking, learning and contingent tutoring. Computers & Education, 33(2-3),
+    153-169. https://doi.org/10.1016/S0360-1315(99)00030-5
+  estimand_population_age: 42 pupils aged 14-15, two UK secondary schools
+  estimand_reliability: 'unspecified: not reported in source. As H1_bottom_1101b: no reliability for the pre-test or for
+    P(help | error); Table 3''s .58, .48, .51 concern help frequency.'
+  uncertainty_reference_reliability: unspecified
+  uncertainty_reliability_range: null
+  clauses:
+  - id: size
+    grade: hazy
+    role: report-only
+    band_adequacy: adequate
+    status: in-force
+- key: M4_density
+  role: held-out
+  band:
+  - 0.03
+  - 0.29
+  age_status: 'OFF'
+  source_citation: 'van Rijsewijk, L. G. M., Oldenburg, B., Snijders, T. A. B., Dijkstra, J. K., & Veenstra, R. (2018).
+                     A description of classroom help networks, individual network position, and their associations with
+                     academic achievement. PLOS ONE, 13(12). https://doi.org/10.1371/journal.pone.0208173 (with van Rijsewijk,
+                     Dijkstra, Pattiselanno, Steglich & Veenstra 2016, Developmental Psychology 52(6), 894-908, https://doi.org/10.1037/dev0000106)'
+  estimand_population_age: Dutch secondary years 1-2, one school, 54 classrooms, 1,144 students, M age 13.11 (SD 0.66),
+    network of December 2011
+  estimand_reliability: 'unspecified: not reported in source: no reliability, stability or validity coefficient of the help-nomination
+    network or of density is given; the only ''reliab'' string in the 2018 text is a reference title (ref. 68, Cairns et
+    al. 1995). The paper reports only handling of extreme out-degree nominators (30 students across 20 classrooms named
+    almost everyone; their outgoing nominations recoded missing)'
+  uncertainty_reference_reliability: 'unspecified: none reported for the nomination network'
+  uncertainty_reliability_range: null
+  clauses:
+  - id: size
+    grade: hazy
+    role: report-only
+    band_adequacy: adequate
+    status: in-force
+- key: TG_routine
+  role: held-out
+  band:
+  - -0.08
+  - 0.08
+  age_status: 'OFF'
+  source_citation: 'Schwartz, D. L., Chase, C. C., Oppezzo, M. A., & Chin, D. B. (2011). Practicing versus inventing with
+    contrasting cases: The effects of telling first on learning and transfer. Journal of Educational Psychology, 103(4),
+    759-775. https://doi.org/10.1037/a0025140'
+  estimand_population_age: adolescents, Grade 8 (ERIC); Exp. 1 N 128, Exp. 2 N 120
+  estimand_reliability: 'unspecified: not reported in source as test reliability; coder agreement > 98% on a 25% blind second
+    coding (as TG_ratio)'
+  uncertainty_reference_reliability: unspecified
+  uncertainty_reliability_range: null
+  clauses:
+  - id: no-effect
+    grade: hazy
+    role: report-only
+    band_adequacy: null-clause
+    status: in-force
+  age_match_staged:
+    verdict: ON-AGE-REPLICATION
+    sample_age: Year 5, independent school in Victoria, Australia, 'approximately 10 years old'; Exp. 1 N 64 (30 PS-first,
+      34 EI-first), Exp. 2 N 71 (35, 36), different cohorts, randomly assigned (Participants, pp. 237 and 240)
+    citation: 'Ashman, G., Kalyuga, S., & Sweller, J. (2020). Problem-solving or explicit instruction: Which should go first
+      when element interactivity is high? Educational Psychology Review, 32(1), 229-247.'
+    band: 'invent-first minus tell-first, proportion of available marks: Exp. 1 -0.203 (SE 0.090), Exp. 2 -0.201 (SE 0.083);
+      pooled -0.202 (SE 0.061), 95% [-0.33, -0.08] (unrounded -0.322 to -0.082)'
+    printed: 'Similar-question post-test, mean (SD): Exp. 1 problem-solving-lecture 17.57 (12.39) vs lecture-problem-solving
+      24.68 (12.78), out of 35, t(62) = 2.25, p = .03, d = 0.56. Exp. 2 21.40 (15.90) vs 31.06 (17.79), out of 48, t(69)
+      = 2.41, p = .02, d = 0.57.'
+    age_status_when_adopted: 'ON'
+    decision_flag_resolved: 'the on-age replication (Ashman et al. 2020, Year 5, two experiments pooled: [-0.33, -0.08])
+      contradicts the no-effect clause: at the model''s age, problem-solving first does worse than instruction first. Decision
+      for David'
+    decision_taken:
+      decision: restate the clause to the on-age finding; report-only until a second independent on-age study agrees (DeCaro
+        & Rittle-Johnson 2012, ages 7-10, reads about 0, so the evidence is contested)
+      by: David, 10 Nov 2026 ('go with your recommendations')
+    clause_restatement:
+      id: dir (age 8-11)
+      text: At about age 10, problem-solving before instruction scores lower than instruction first on similar questions
+        (Ashman et al. 2020, pooled -0.20 [-0.33, -0.08] of marks).
+      band:
+      - -0.33
+      - -0.08
+    instrument_match: 'partial. Same contrast class (problem-solving before instruction vs instruction before problem-solving)
+      and an outcome on problems like those practised (the source''s ''routine'' word problems). Differences: no contrasting
+      cases in the invent phase; science content (light-globe energy efficiency) rather than density and speed; scored as
+      marks for calculations plus the answer (Cronbach alpha .94 and .96), not percent of problems correct; one scorer blind
+      to condition.'
+    effective: next-registration
+    grades_reconciled:
+    - clause: no-effect
+      reconciled: hazy
+      grade: null
+- key: TK_trap
+  role: held-out
+  band:
+  - 1.0e-09
+  - .inf
+  age_status: 'OFF'
+  source_citation: Sadler, P. M., Sonnert, G., Coyle, H. P., Cook-Smith, N., & Miller, J. L. (2013). The influence of teachers'
+    knowledge on student learning in middle school physical science classrooms. American Educational Research Journal, 50(5),
+    1020-1049. https://doi.org/10.3102/0002831213477680
+  estimand_population_age: Students of 181 grade 7-8 physical science teachers; 78% grade 8, 22% grade 7; N = 9,556 with
+    two or three tests and demographics
+  estimand_reliability: 'KR-20 for the 20 common items: 0.53 at pretest, 0.64 at midyear, 0.71 at posttest'
+  uncertainty_reference_reliability: unspecified
+  uncertainty_reliability_range: null
+  clauses:
+  - id: dir
+    grade: hazy
+    role: report-only
+    band_adequacy: admits-null
+    status: in-force
+  replication_staged:
+    verdict: REPLICATION-OFF-AGE
+    sample_age: US high school life science students, 78 teachers in 78 schools, 2,749 students
+    citation: Chen, C., Sonnert, G., Sadler, P. M., & Sunbury, S. (2020). The impact of high school life science teachers'
+      subject matter knowledge and knowledge of student misconceptions on students' learning. CBE-Life Sciences Education,
+      19(1), ar9.
+    band: 'KOSM increment (SMK&KOSM minus SMK-only) in log-odds: 0.083, SE derived from the chi2 = 0.0114, [0.06, 0.11]'
+    printed: 'multilevel logistic model M1, posttest item correctness controlling pretest: SMK&KOSM vs no-SMK 0.261 (SE
+      0.033); SMK-only vs no-SMK 0.178 (SE 0.032); SMK&KOSM vs SMK-only post hoc chi2(1) = 53.40, p < .001. Aggregate gain
+      model: SMK+KOSM vs no-SMK 0.048 (SE 0.011).'
+    instrument_match: 'close: the source''s own item-level design (teacher answers the item, and names the most popular
+      wrong answer), on life science misconception items. Same research group as the source (Sadler, Sonnert); independent
+      sample. Note Table 3''s odds-ratio column does not match its coefficients (exp(0.261) = 1.30 but the OR printed is
+      1.195; the two rows'' ORs look swapped) and one SE is printed negative.'
+    effective: next-registration
+    grades_reconciled:
+    - clause: dir
+      reconciled: hazy
+      grade: null
+- key: Z3_increase
+  role: held-out
+  band:
+  - 0.03
+  - 0.15
+  age_status: 'OFF'
+  source_citation: Feng, M., Heffernan, N., & Koedinger, K. (2009). Addressing the assessment challenge with an online system
+    that tutors as it assesses. User Modeling and User-Adapted Interaction, 19(3), 243-266. https://doi.org/10.1007/s11257-009-9063-7
+  estimand_population_age: ASSISTments users, 391 (2004-05) and 616 (2005-06) students; grade 8 per target-ages (DATASETS.md
+    says grade not stated)
+  estimand_reliability: 'unspecified: MCAS reliability not quoted'
+  uncertainty_reference_reliability: unspecified
+  uncertainty_reliability_range: null
+  clauses:
+  - id: dir
+    grade: soft
+    role: fit-band
+    band_adequacy: adequate
+    status: in-force
+  - id: size
+    grade: hazy
+    role: report-only
+    band_adequacy: adequate
+    status: in-force
+- key: N2_bottom
+  role: held-out
+  band:
+  - -0.05
+  - .inf
+  age_status: 'OFF'
+  source_citation: Bursztyn, L., & Jensen, R. (2015). How does peer pressure affect educational investments? The Quarterly
+    Journal of Economics, 130(3), 1329-1367. https://doi.org/10.1093/qje/qjv021
+  estimand_population_age: 'Tenth- and eleventh-grade REMEDIAL English and math courses in high schools using a commercial
+    computer-based learning system (over 200 high schools across several states, primarily one state); students were required
+    to take them after scoring in the lowest proficiency levels on the previous year''s state test or failing the high school
+    exit exam. Schools have a higher minority share and local poverty rate than others in the main state. Analysis sample:
+    ''over 5,000 students across more than 100 schools'' after dropping classrooms with fewer than five students or no pre-change
+    use. Ages not printed; no data on students beyond first and last names [Sec. II.A p. 1335; Sec. II.B p. 1336]'
+  estimand_reliability: 'unspecified: not reported in source (re-checked on the full text): no reliability of the click-log
+    count is given. Near-misses only: robustness to the zero-recoding threshold (Section II.B) and footnote 7 on quartile
+    cell sizes. The existing record value stands.'
+  uncertainty_reference_reliability: 'unspecified: not reported in what was read'
+  uncertainty_reliability_range: null
+  clauses:
+  - id: dir
+    grade: hazy
+    role: report-only
+    band_adequacy: admits-null
+    status: in-force
+  age_match_staged:
+    verdict: ON-AGE-REPLICATION
+    sample_age: 20 third-year primary classes, seven schools, Germany (section 2.1), at the start of the school year; mean
+      age 8.61, SD 0.48 (section 2.2); range not printed. The software repeated grade-2 arithmetic.
+    citation: 'Hermes, H., Huschens, M., Rothlauf, F., & Schunk, D. (2021). Motivating low-achievers: Relative performance
+      feedback in primary schools. Journal of Economic Behavior & Organization, 187, 45-59 (read as Gutenberg School of
+      Management and Economics Discussion Paper 1908, Mainz).'
+    band: '[-0.19, 0.60] (0.209 +/- 1.96 x 0.199 = -0.181 to 0.599)'
+    printed: 'low-achievers, leaderboard vs control, voluntary tasks solved in the software (SD units): Treat + Treat x
+      Low = 0.209 (SE 0.199), clustered BRL SE, N 378'
+    age_status_when_adopted: 'ON'
+    decision_flag: 'the on-age interval [-0.19, 0.60] contains zero, and the leaderboard ranks improvement, not level (ID):
+      direction not age-supported'
+    instrument_match: 'partial: platform-logged count of tasks solved, low performers, leaderboard introduced vs not (RCT
+      rather than before/after). The leaderboard ranks improvement points, a design built to protect low achievers; the
+      source''s leaderboard ranked performance. Outcome column chosen by instrument class (platform count of tasks) before
+      reading values.'
+    effective: next-registration
+    grades_reconciled:
+    - clause: dir
+      reconciled: hazy
+      grade: null
+- key: KPa_diff
+  role: diagnostic
+  band:
+  - 0.2
+  - 0.45
+  age_status: unspecified
+  source_citation: Steinberg, R. N., & Sabella, M. S. (1997). Performance on multiple-choice diagnostics and complementary
+    exam problems. The Physics Teacher, 35(3), 150-155. Cited via Bao & Redish (K1-a); the published paper has not been
+    read.
+  estimand_population_age: unspecified
+  estimand_reliability: unspecified
+  uncertainty_reference_reliability: unspecified
+  uncertainty_reliability_range: null
+  clauses:
+  - id: dir
+    grade: hazy
+    role: report-only
+    band_adequacy: adequate
+    status: in-force
+  - id: size
+    grade: hazy
+    role: report-only
+    band_adequacy: adequate
+    status: in-force
+  respecification_staged:
+    printed: 'school children (no market work, n 271, Delhi government schools, grades 7-8): 73% anchored vs 78% abstract,
+      beta -0.06, s.e.m. 0.03, 95% CI -0.11 to -0.01, P = .028; same numbers, oral, versions randomised'
+    harness_owed: 'checked 9 Nov (code only, no values): patterns.py l.76 answers the school item constructed-response (RSP.CR)
+      and the everyday item multiple-choice (RSP.Instrument(True, 5, 1, 1)), on different item sets (l.1367-1368), so the
+      model''s KPa_diff carries the format contrast the new band excludes. The adopting registration must give both framings
+      the same instrument (and, where the model allows, the same items) before this band is scored'
+    effective: next-registration (the live band in targets.current is unchanged until a registration adopts this block)
+    grades_reconciled:
+    - clause: dir
+      reconciled: hazy
+      grade: null
+    - clause: size
+      reconciled: hazy
+      grade: null
+- key: P4_novice
+  role: held-out
+  band:
+  - 0.2
+  - 0.9
+  age_status: PART
+  source_citation: 'Tetzlaff, L., Simonsmeier, B. A., Peters, T., & Brod, G. (2025). A cornerstone of adaptivity: A meta-analysis
+    of the expertise reversal effect. Learning and Instruction, 98, 102142. https://doi.org/10.1016/j.learninstruc.2025.102142'
+  estimand_population_age: 60 studies, 5,924 participants, mostly secondary and higher education; primary 2 studies
+  estimand_reliability: 'unspecified: not reported in source. Only the coders'' agreement is given (inter-rater reliability
+    94.63% for coding; Cohen''s kappa .85 for the inclusion decision). No reliability of the outcome tests is coded or reported.'
+  uncertainty_reference_reliability: 'unspecified: not in what was read'
+  uncertainty_reliability_range: null
+  clauses:
+  - id: dir
+    grade: soft
+    role: fit-band
+    band_adequacy: adequate
+    status: in-force
+  - id: interaction
+    grade: soft
+    role: fit-band
+    band_adequacy: no-band
+    status: in-force
+  age_match_staged:
+    verdict: AGE-MATCHED-STRATUM
+    stratum: Primary Education (Tetzlaff 2025 Table 1, p. 6)
+    bands:
+      size:
+      - -0.84
+      - 0.27
+    printed: 'low-prior learners, primary: d -0.29 [-0.84, 0.27], 2 studies, 4 effect sizes (point estimate against the
+      clause''s sign)'
+    age_status_when_adopted: 'ON'
+    decision_flag: 'the on-age interval contains zero, so at ages 8-11 the target''s direction is not supported (the authors:
+      too few primary studies ''to derive meaningful conclusions'', s7.3). Decision for David, as for G4_map: adopt as a
+      no-clear-effect band for this age, or keep the pooled band and record the key as not age-supported'
+    effective: next-registration (live band and past verdicts unchanged until a registration adopts it)
+    grades_reconciled:
+    - clause: dir
+      reconciled: hazy
+      grade: null
+    - clause: interaction
+      reconciled: hazy
+      grade: null
+- key: AT1_d
+  role: held-out
+  band:
+  - 0.6
+  - 1.3
+  age_status: PART
+  source_citation: Mezulis, A. H., Abramson, L. Y., Hyde, J. S., & Hankin, B. L. (2004). Is there a universal positivity
+    bias in attributions? A meta-analytic review of individual, developmental, and cultural differences in the self-serving
+    attributional bias. Psychological Bulletin, 130(5), 711-747. https://doi.org/10.1037/0033-2909.130.5.711
+  estimand_population_age: 'Age moderator (Table 3): 8-11 y k = 111, d = 1.27 [1.13, 1.41]; 12-14 y k = 64, d = 0.78 [0.60,
+    0.96]; 15-18 y k = 68, d = 1.02 [0.85, 1.19]; 19-24 y k = 121, d = 0.97 [0.84, 1.10]; 25-55 y k = 129, d = 0.70 [0.58,
+    0.83]; over 55 k = 10, d = 1.38 [0.90, 1.86]. Between-groups H_B = 40.36 vs chi2(5) = 15.09. No studies of children
+    under 8 (p. 734). Age coding rule: undergraduates coded 20; grade + 6 years (p. 716). Age x gender (Table 4): 8-11 males
+    1.13 [0.85, 1.41] k = 27, females 1.48 [1.09, 1.86] k = 14; 12-14 males 0.63 [0.12, 1.15] k = 8, females 0.59 [0.09,
+    1.09] k = 8 [Table 3, p. 731; text p. 717; Table 4, p. 731; p. 716 (age coding); p. 734 (no under-8 studies)]'
+  estimand_reliability: 'Internal consistency of the attribution measure was reported for 92 of 503 samples; 410 did not
+    report it. By reliability band: low (< .50) d = 0.41; moderate (.50-.74) d = 1.14; high (>= .75) d = 1.06; unreported
+    d = 0.93 (k per band and CIs not printed). No test-retest reliability of the bias score is given [p. 733, right column
+    (Methodological factors, last paragraph)]'
+  uncertainty_reference_reliability: 'unspecified: not in the abstract'
+  uncertainty_reliability_range: null
+  clauses:
+  - id: dir
+    grade: soft
+    role: fit-band
+    band_adequacy: adequate
+    status: in-force
+  - id: size
+    grade: soft
+    role: fit-band
+    band_adequacy: adequate
+    status: in-force
+  age_match_staged:
+    verdict: AGE-MATCHED-STRATUM
+    stratum: 8-11 years
+    bands:
+      dir:
+      - 1.13
+      - .inf
+      size:
+      - 1.13
+      - 1.41
+    printed: d = 1.27, 95% CI [1.13, 1.41], k = 111 effect sizes (Table 3)
+    age_status_when_adopted: 'ON'
+    effective: next-registration (live band, age_status and past verdicts unchanged until a registration adopts it)
+    grades_reconciled:
+    - clause: dir
+      reconciled: firm
+      grade: null
+    - clause: size
+      reconciled: soft
+      grade: null
+- key: G4_skip
+  role: held-out
+  band:
+  - -0.35
+  - -0.1
+  age_status: PART
+  source_citation: 'Schwinger, M., Wirthwein, L., Lemmer, G., & Steinmayr, R. (2014). Academic self-handicapping and achievement:
+    A meta-analysis. Journal of Educational Psychology, 106(3), 744-761. https://doi.org/10.1037/a0035832'
+  estimand_population_age: pooled; school type (elementary, middle, high school, university) is a moderator (abstract);
+    per-level values not read
+  estimand_reliability: 'Cronbach''s alpha of the self-handicapping scale, used as a continuous moderator in a WLS meta-regression:
+    unstandardized b = -0.67, z = -3.0, p < .01 (higher reliability, more negative r). The range or mean of the alphas is
+    not printed in what was read (Table 1 lists N, school type, gender, questionnaire, achievement indicator only). In the
+    multiple meta-regression with school type and questionnaire (k = 36), reliability did not retain significance; school
+    type b = -0.09 and questionnaire b = -0.17 did. No reliability of the achievement measures is given. Coding reliability:
+    kappa .68-1.00 (school type .68) [Method p. 5 (''Reliability of the Self-Handicapping Scale''); Results p. 9; multiple
+    regression p. 10; Table 2]'
+  uncertainty_reference_reliability: 'unspecified: not in the abstract (K54 gives alpha about .84 from other studies, not
+    this meta-analysis)'
+  uncertainty_reliability_range: null
+  clauses:
+  - id: dir
+    grade: soft
+    role: fit-band
+    band_adequacy: adequate
+    status: in-force
+  - id: size
+    grade: soft
+    role: fit-band
+    band_adequacy: adequate
+    status: in-force
+  age_match_staged:
+    verdict: AGE-MATCHED-STRATUM
+    stratum: elementary school
+    bands:
+      dir:
+      - -.inf
+      - -0.23
+      size:
+      - -0.35
+      - -0.23
+    printed: r = -.29, SE .03, 95% CI [-.35, -.23], k = 6 (Table 3); text p. 8
+    age_status_when_adopted: 'ON'
+    effective: next-registration (live band, age_status and past verdicts unchanged until a registration adopts it)
+    grades_reconciled:
+    - clause: dir
+      reconciled: firm
+      grade: null
+    - clause: size
+      reconciled: contested
+      grade: null
+- key: NWa_r
+  role: held-out
+  band:
+  - 0.15
+  - 0.35
+  age_status: PART
+  source_citation: 'Kim, K. H. (2005). Can only intelligent people be creative? A meta-analysis. Journal of Secondary Gifted
+    Education, 16(2-3), 57-66. https://doi.org/10.4219/jsge-2005-473; Gerwig, A., Miroshnik, K., Forthmann, B., Benedek,
+    M., Karwowski, M., & Holling, H. (2021). The relationship between intelligence and divergent thinking: A meta-analytic
+    update. Journal of Intelligence, 9(2), 23. https://doi.org/10.3390/jintelligence9020023'
+  estimand_population_age: 'Kim: 21 studies, 45,880 participants, ages not given in the abstract. Gerwig: 112 studies, N
+    34,610, ages 4.0-72.9 (M 20.4, SD 12.2); 40.5% school students'
+  estimand_reliability: 'Gerwig: per-study DT and intelligence reliabilities, missing values imputed as .78 (DT) and .79
+    (intelligence). Kim: unspecified'
+  uncertainty_reference_reliability: Gerwig imputes .78 for DT and .79 for intelligence where unreported; Kim unspecified
+  uncertainty_reliability_range: null
+  clauses:
+  - id: dir
+    grade: soft
+    role: fit-band
+    band_adequacy: adequate
+    status: in-force
+  - id: size
+    grade: soft
+    role: fit-band
+    band_adequacy: adequate
+    status: in-force
+  age_match_staged:
+    verdict: ON-AGE-REPLICATION
+    sample_age: 101 children, mean 8.02, SD 1.43, range 6-10 (Participants); spans 8.5-10.5 only if '10' means up to 10;11
+      -- the rule's fallback (contains 8.5-10.5, within 6-12), not 'inside 8-11'
+    citation: 'Giancola, M., Palmiero, M., Pino, M. C., Sannino, M., & D''Amico, S. (2024). How do children ''think outside
+      the box''? Fluid intelligence and divergent thinking: A moderated mediation study of field dependent-independent cognitive
+      style and gender. Children, 11(1), 89.'
+    band: '[0.12, 0.48] (Fisher z, n 101: 0.122 to 0.477)'
+    printed: Gf (Raven CPM) with DT-Creativity (AUT, two judges) r = 0.31, p < .01; N 101
+    age_status_when_adopted: 'ON'
+    instrument_match: 'close: intelligence test x divergent-thinking test, uncorrected r. The DT score is a judge-rated
+      creativity score of the AUT, not fluency. Published 2024, after Gerwig''s June 2019 search cut-off, so not an included
+      study of either source.'
+    effective: next-registration
+    grades_reconciled:
+    - clause: dir
+      reconciled: firm
+      grade: null
+    - clause: size
+      reconciled: hazy
+      grade: null
+- key: P1_gain_1101b
+  role: held-out
+  band:
+  - 0.02
+  - 0.1
+  age_status: PART
+  source_citation: 'Programme-computed target (PLAYBOOK 4.2): a separate study (coupling.py, README ''M1: forecasts at
+                     nodes never seen''), re-checked by a separate study (README, comparison table rows GS1, GS2b); corpora
+                     XES3G5M, ASSISTments 2012-13, Eedi 2020'
+  estimand_population_age: XES3G5M Chinese primary maths; ASSISTments 2012-13 US middle school; Eedi 2020 English pupils
+    (median age 13, per target-ages.md)
+  estimand_reliability: 'not applicable as an instrument reliability: a corpus-level statistic computed from platform
+                          logs; its sampling uncertainty is the 95% learner-bootstrap interval printed with it (graph-state
+                          README; a separate study for ages 8-11). Attenuation widening does not apply (reliability reader,
+                          reviews/2026-11-10-reliability-ranges.yaml)'
+  uncertainty_reference_reliability: 'unspecified: not computed'
+  uncertainty_reliability_range: null
+  clauses:
+  - id: dir
+    grade: soft
+    role: fit-band
+    band_adequacy: adequate
+    status: in-force
+  - id: size
+    grade: soft
+    role: fit-band
+    band_adequacy: adequate
+    status: in-force
+  age_match_staged:
+    verdict: AGE-MATCHED-STRATUM
+    stratum: Eedi learners with 8.0 <= age at first answer < 12.0 (18,927 learners; 3,767 TEST, 95,786 TEST cold attempts)
+    bands:
+      size: &id001
+      - 0.05
+      - 0.075
+    bands_as_printed:
+      size:
+      - 0.0598
+      - 0.0655
+    printed: +0.0625 [+0.0598, +0.0655] nats per cold attempt
+    age_status_when_adopted: 'ON'
+    band_widened:
+      band: *id001
+      rule: estimate +- max(the stratum interval's half-width, the SD across the three corpora); rounded once, outward
+      between_corpus_sd: 0.01198
+      from: graph-state README M1 C2 gains (XES3G5M, ASSISTments, Eedi, all ages)
+      by: David, 10 Nov 2026 ('go with your recommendations')
+      why: a single-corpus bootstrap interval holds sampling error only; the model is not simulating Eedi
+    band_width_flag_resolved: 'a bootstrap interval from one corpus: sampling error only, no between-setting spread (the XES3G5M primary estimate lies outside it). Decision for David: adopt as printed, or widen by a declared
+      between-corpus term (the uncertainty mapping) before it is scored'
+    effective: next-registration (live band and past verdicts unchanged until a registration adopts it)
+    grades_reconciled:
+    - clause: dir
+      reconciled: firm
+      grade: null
+    - clause: size
+      reconciled: soft
+      grade: null
+- key: P1_share_1101b
+  role: held-out
+  band:
+  - 0.85
+  - 1.05
+  age_status: PART
+  source_citation: 'Programme-computed target (PLAYBOOK 4.2): a separate study and a separate study (C2g share of C2''s
+                     cold gain); corpora XES3G5M, ASSISTments 2012-13, Eedi 2020'
+  estimand_population_age: XES3G5M Chinese primary maths; ASSISTments 2012-13 US middle school; Eedi 2020 English pupils
+  estimand_reliability: 'not applicable as an instrument reliability: a corpus-level statistic computed from platform
+                          logs; its sampling uncertainty is the 95% learner-bootstrap interval printed with it (graph-state
+                          README; a separate study for ages 8-11). Attenuation widening does not apply (reliability reader,
+                          reviews/2026-11-10-reliability-ranges.yaml)'
+  uncertainty_reference_reliability: 'unspecified: not computed'
+  uncertainty_reliability_range: null
+  clauses:
+  - id: size
+    grade: contested
+    role: carry-both
+    band_adequacy: adequate
+    status: in-force
+  age_match_staged:
+    verdict: AGE-MATCHED-STRATUM
+    stratum: Eedi learners with 8.0 <= age at first answer < 12.0 (18,927 learners; 3,767 TEST, 95,786 TEST cold attempts)
+    bands:
+      size: &id002
+      - 0.96
+      - 1.04
+    bands_as_printed:
+      size:
+      - 0.988
+      - 1.01
+    printed: 1.000 [0.989, 1.010]
+    age_status_when_adopted: 'ON'
+    band_widened:
+      band: *id002
+      rule: estimate +- max(the stratum interval's half-width, the SD across the three corpora); rounded once, outward
+      between_corpus_sd: 0.03555
+      from: filter-recheck GS2 shares (XES3G5M, ASSISTments, Eedi, all ages)
+      by: David, 10 Nov 2026 ('go with your recommendations')
+      why: a single-corpus bootstrap interval holds sampling error only; the model is not simulating Eedi
+    band_width_flag_resolved: XES3G5M primary point 0.947 (no stored draws) lies outside; same between-setting caveat
+    effective: next-registration (live band and past verdicts unchanged until a registration adopts it)
+    grades_reconciled:
+    - clause: size
+      reconciled: firm
+      grade: null

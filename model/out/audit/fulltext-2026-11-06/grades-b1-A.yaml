@@ -1,0 +1,218 @@
+# Blind grader A, full-text batch 1, 6 Nov 2026. Read: the 12 clean excerpts in blind_excerpts/2026-11-06c/ and PLAYBOOK 4.4;
+# in full from the papers folder: Fang et al. 2018 (Front Psychol 9:1569), Moller et al. 2009 (RER 79), Moller et al. 2020 (RER 90),
+# Van Yperen, Blaga & Postmes 2014 (PLoS ONE 9:e93594); and Baker et al. 2004 CHI (fetched from hci.rwth-aachen.de mirror).
+# NOT available and NOT read: Marsh & Hau 2003 (Am Psychol), Marsh et al. 2015, Jansen et al. 2015, Wan et al. 2021 (+ Table S7), Pardos et al. 2014.
+# Where a clause leans on those, the value is taken from the excerpt's source-side text only and read_level is PARTIAL.
+# Nothing outside the excerpts, PLAYBOOK 4.4 and the papers was opened. Band adequacy is judged against the band printed in the excerpt.
+BF1_context:
+  dir:
+    clause: "Given own achievement, higher class-mean achievement lowers domain self-concept (BFLPE negative)."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Fang pooled beta -.28 [-.32,-.24], k=56 ES, 33 studies, N=1,276,838; Egger t=.32 ns; every age, domain and comparison-target subgroup negative. Heterogeneity I2=99.78% does not touch the sign. No evidence code applies."
+    read_level: FULL
+    source_locator: "Fang 2018 Results 'Mean Effect Size', 'Publication Bias', Tables 3-4. Marsh & Hau 2003 (26 countries) not read; excerpt abstract only."
+    blind: true
+  size:
+    clause: "BFLPE coefficient between -.10 and -.35 (primary about -.21, pooled -.28)."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Pooled -.28 [-.32,-.24] and every moderator level (age -.21 to -.32; domain general -.22, STEM -.30, verbal -.31) lie inside the band. Soft not firm: ES dependence within study/team not modelled; I2 99.8%; betas may not be standardised uniformly; ages pooled; the primary-age value (-.21, k=9) prints a garbled interval (LL -.29, UL -.29), so the age-specific figure has no usable interval; college k=2."
+    read_level: FULL
+    source_locator: "Fang 2018 Results 'Mean Effect Size' and Table 3 (age) / Table 4 (ASC domain); Method 'Inclusion criteria'."
+    blind: true
+BF2_ratio:
+  dir:
+    clause: "Contextual (class-mean) coefficient is opposite in sign to the individual coefficient in the same model."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Contextual coefficient negative is firm (Fang). Individual coefficient positive is firm for the I/E matching paths (Moller 2009 .61 math/.49 verbal; Moller 2020 dissimilar .55/.46) but Fang does not print the individual coefficient; the 'same model' pairing is not printed in any paper I could read (Marsh & Hau 2003 unread). Direction secure, pairing inferred."
+    read_level: FULL
+    source_locator: "Fang 2018 Results; Moller 2009 abstract/path analysis; Moller 2020 Table 2 intercept row. Marsh & Hau 2003 not read."
+    blind: true
+  size:
+    clause: "Ratio contextual/individual between -.25 and -.70, not about -1."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "ID: no source prints this ratio. Numerator (-.28, class-average holding individual achievement) and denominator (I/E matching path, holding other-domain achievement, a different estimand and control set) come from different meta-analyses, so -.28/.5-.6 = about -.47 to -.56 is a cross-source derivation with no interval. Different controls, standardisation unknown."
+    read_level: FULL
+    source_locator: "Fang 2018 pooled beta; Moller 2009 abstract (.61/.49); Moller 2020 Table 2 (.55/.46)."
+    blind: true
+DC1_near:
+  dir:
+    clause: "Multi-domain regression: a near domain's achievement has a small non-negative (assimilation) effect on self-concept."
+    grade: contested
+    band_adequacy: admits-null
+    basis: "Sources disagree. Moller 2020 (k=505): similar math/science near paths -.06, -.03 ns (k=14); similar verbal near paths -.09, -.11 significantly negative (k=15, still contrast, 'no significant assimilation effects'). Excerpt's Marsh 2015 values: S1 -.014 ns, S2 +.048 (SE .017) positive; Jansen small positive. Near-zero to slightly negative versus small positive."
+    read_level: PARTIAL
+    source_locator: "Moller 2020 Table 2 and text 'Similar Verbal' / 'Similar Math'; abstract. Marsh 2015, Jansen 2015 not read (excerpt values only)."
+    blind: true
+  size:
+    clause: "Near cross path between -.03 and +.10 (not +.15 or above)."
+    grade: contested
+    band_adequacy: admits-null
+    basis: "Upper edge (not >= +.15) is well supported by all sources. Lower edge fails against the best pooled source: Moller 2020 verbal near -.09/-.11 and math near -.06 are below -.03. Marsh S1/S2 values inside band. Mixture of verbal and math/science near paths in Marsh's mean vs separate pools in Moller. ID/AGE also: ages 14-15 vs elementary children."
+    read_level: PARTIAL
+    source_locator: "Moller 2020 Table 2; Marsh 2015 values from excerpt only."
+    blind: true
+  no-effect:
+    clause: "Near cross path not significantly different from zero (S1, Moller 2020)."
+    grade: hazy
+    band_adequacy: null-clause
+    basis: "CI0: holds for Moller math/science near (-.06, -.03 ns, k=14, SEs about .04) and Marsh S1 (-.014, SE .017), but is false for Moller verbal near (significantly negative) and Marsh S2 (+.048, SE .017, significant). A non-significant result in subsets is not evidence of zero; sources split by subject pair."
+    read_level: PARTIAL
+    source_locator: "Moller 2020 Table 2 and text; Marsh 2015 from excerpt only."
+    blind: true
+DV1_r_maths_verbal:
+  dir:
+    clause: "Maths and verbal self-concepts correlate positively at ages 9.5-10.5."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Positive in young groups: Moller 2009 r=.27 before Year 7; Moller 2020 elementary higher than secondary (elementary k=15). Age bins are broader than 9.5-10.5 (AGE, ages pooled), and the Wan 2021 grade-1-4 bin (.32 [.26,.37]) pools all motivational constructs and was not available to me."
+    read_level: PARTIAL
+    source_locator: "Moller 2009 Results 'Years in school' (Table 5); Moller 2020 Table 6 / school-type text. Wan 2021 not read."
+    blind: true
+  size:
+    clause: "[clause text removed by the filter; graded from the record band [.15, .35] and source values .27 / .23 / .32]"
+    grade: soft
+    band_adequacy: adequate
+    basis: "Printed values (.27 before Year 7, .23 elementary per excerpt note, .32 Grades 1-4 pooled over constructs) all inside [.15,.35], but the correlations are for age ranges wider than the target, pooled across subject pairs and constructs, with no interval I could read for the elementary bin. Ability self-concept alone in Wan is r=.13 overall (outside band at lower edge if applied to all ages)."
+    read_level: PARTIAL
+    source_locator: "Moller 2009 p.1152 Years in school; Moller 2020 Table 6 (garbled in text layer). Wan 2021 not read."
+    blind: true
+G1R_map:
+  dir:
+    clause: "Mastery-approach goal scores correlate positively with achievement."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Education MAp r=.13 [.10,.15], k=72; overall .14 [.12,.16]; positive in all domains and every AG-measure level; Egger p=.62, fail-safe N 16,824; trim-and-fill 3 imputed, negligible. Age not a moderator (ps>.10)."
+    read_level: FULL
+    source_locator: "Van Yperen 2014 Table 3 (Education row), Table 2, Publication Bias section."
+    blind: true
+  size:
+    clause: "r(mastery-approach, end test) between .05 and .21."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Education pooled .13 [.10,.15] inside the band. Soft: zero-order r of self-report goals with mixed performance measures (GPA, exams, teacher ratings), not specifically an end test; ages pooled; heterogeneity Qw=77.2 (k=72); unpublished studies lower (.06 [-.01,.14], k=9); coder agreement kappa .58 on effect sizes."
+    read_level: FULL
+    source_locator: "Van Yperen 2014 Table 3; Method 'Nonself-report Performance Measure'; Methods coder agreement."
+    blind: true
+G1R_pap:
+  dir:
+    clause: "Performance-approach goal scores correlate positively with achievement."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Education PAp r=.10 [.08,.13], k=75; overall .10, Z=7.93. Egger p=.02 flags slight asymmetry but fail-safe N=11,548 and trim-and-fill found no bias."
+    read_level: FULL
+    source_locator: "Van Yperen 2014 Table 4 (Education row), Table 2, Publication Bias."
+    blind: true
+  size:
+    clause: "r(performance-approach, end test) between .02 and .18."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Pooled .10 [.08,.13] inside band. Soft for the same reasons as MAp (mixed outcomes, pooled ages, Egger p=.02, measure differences: AGQ-4 gives higher PAp correlations)."
+    read_level: FULL
+    source_locator: "Van Yperen 2014 Table 4; Additional Moderators text on AGQ-4."
+    blind: true
+G1R_pav:
+  dir:
+    clause: "Performance-avoidance goal scores correlate negatively with achievement."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Education PAv r=-.14 [-.17,-.11], k=55; overall -.13, Z=-10.39; no publication-bias indicator (Egger p=.93, trim-and-fill k=0)."
+    read_level: FULL
+    source_locator: "Van Yperen 2014 Table 5 (Education row), Table 2."
+    blind: true
+  size:
+    clause: "r(performance-avoidance, end test) between -.22 and -.06."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Pooled -.14 [-.17,-.11] well inside the band; soft for outcome mix, pooled ages and zero-order self-report design (not an end test specifically)."
+    read_level: FULL
+    source_locator: "Van Yperen 2014 Table 5."
+    blind: true
+G1_map:
+  dir:
+    clause: "The G1 'map' statistic (mastery-approach goals) is positive; source and estimand not named in the record."
+    grade: firm
+    band_adequacy: adequate
+    basis: "As G1R_map: education MAp r=.13 [.10,.15] k=72. The record names no estimand (a record gap, not an evidence gap); graded as the same source."
+    read_level: FULL
+    source_locator: "Van Yperen 2014 Table 3 Education row."
+    blind: true
+  size:
+    clause: "The statistic is .05 to .21."
+    grade: soft
+    band_adequacy: adequate
+    basis: "As G1R_map size; .13 [.10,.15] inside band. Unspecified estimand and age/outcome in the record lowers it to soft."
+    read_level: FULL
+    source_locator: "Van Yperen 2014 Table 3."
+    blind: true
+G1_pap:
+  dir:
+    clause: "The G1 'pap' statistic (performance-approach goals) is positive."
+    grade: firm
+    band_adequacy: adequate
+    basis: "As G1R_pap: education PAp r=.10 [.08,.13], k=75."
+    read_level: FULL
+    source_locator: "Van Yperen 2014 Table 4 Education row."
+    blind: true
+  size:
+    clause: "The statistic is .02 to .18."
+    grade: soft
+    band_adequacy: adequate
+    basis: "As G1R_pap size; .10 [.08,.13] inside band."
+    read_level: FULL
+    source_locator: "Van Yperen 2014 Table 4."
+    blind: true
+G1_pav:
+  dir:
+    clause: "The G1 'pav' statistic (performance-avoidance goals) is negative."
+    grade: firm
+    band_adequacy: adequate
+    basis: "As G1R_pav: education PAv r=-.14 [-.17,-.11], k=55."
+    read_level: FULL
+    source_locator: "Van Yperen 2014 Table 5 Education row."
+    blind: true
+  size:
+    clause: "The statistic is -.22 to -.06."
+    grade: soft
+    band_adequacy: adequate
+    basis: "As G1R_pav size; -.14 [-.17,-.11] inside band."
+    read_level: FULL
+    source_locator: "Van Yperen 2014 Table 5."
+    blind: true
+G2_heavy:
+  dir:
+    clause: "The G2 'heavy' statistic (proportion of heavy gamers) is positive."
+    grade: soft
+    band_adequacy: adequate
+    basis: "A proportion is non-negative by construction; Baker 2004 does see heavy gamers: 11% of 70 students (about 8) observed gaming more than 10% of the time, 24% at least once. Single class set, so only 'some students game heavily' is secure."
+    read_level: FULL
+    source_locator: "Baker et al. 2004, section 'Which Students Game The System?' and Results (563 observations, 8.0 per student, 70 students, 5 classrooms, ages 12-14)."
+    blind: true
+  size:
+    clause: "The statistic is .05 to .20."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "N: one study, 70 students, no interval printed (8/70 = .114, Fisher/Wilson interval roughly .06 to .21, which just spans the band). ID: 'heavy' is the authors' own threshold on about 8 time-sampled sightings per student, a noisy single-observer instrument with low reliability; 5 classrooms of one curriculum. Prevalence not replicated in this paper."
+    read_level: FULL
+    source_locator: "Baker et al. 2004, 'Which Students Game The System?' ('Only 11% of the students ... more than 10% of the time')."
+    blind: true
+G2_partial:
+  dir:
+    clause: "Gaming correlates negatively with post-test, controlling prior."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Baker 2004: gaming vs post-test r=-.38, F(1,68)=11.82 p<.01; controlling pre-test and general achievement F(1,59)=7.73 p<.01, partial correlation printed as 0.34 (sign unsigned in text; negative implied by the raw r). Direction secure but single study of about 62 complete cases, gaming measured by about 8 sightings; Pardos 2014 replication not available to me."
+    read_level: PARTIAL
+    source_locator: "Baker et al. 2004, Results 'Gaming the System and Other Off-Task Behavior' and Table 1. Pardos 2014 not read."
+    blind: true
+  size:
+    clause: "Partial r in [-0.55, -0.09]."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "N: partial r about -.34 on df 59 (n about 62); Fisher interval computed from printed F is roughly [-.56,-.11], close to the whole band; one study unreplicated in what I read; low-reliability gaming measure attenuates; the derived -.32 [-.52,-.09] pre-test-only partial is not printed in Baker. Sign printed positive in the text."
+    read_level: PARTIAL
+    source_locator: "Baker et al. 2004 Results (F(1,59)=7.73, partial 0.34). Pardos 2014 Table 9 not read."
+    blind: true

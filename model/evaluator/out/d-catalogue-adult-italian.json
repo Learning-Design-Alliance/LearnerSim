@@ -1,0 +1,1256 @@
+{
+ "design": "d-catalogue-adult-italian",
+ "title": "Catalogue: Game-Based Mastery Learning for adult Italian vocabulary",
+ "label": "DESCRIPTIVE SIMULATION ON SPENT DEVELOPMENT SEEDS; NOT A VALIDATED PREDICTION",
+ "product_safe": false,
+ "harness": {
+  "version": "v1 (12 Nov 2026)",
+  "lesson_path": "curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used",
+  "check": "workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table",
+  "restudy": "workarounds.restudy: W.restudy plus one practice item's study stability (approximation)",
+  "hints_off": "workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True"
+ },
+ "engine": "facts",
+ "reference": "one_session_drill",
+ "start": {
+  "year": 2,
+  "day": 181,
+  "targets_from": 5,
+  "targets": [
+   5
+  ],
+  "window_school_days": 43
+ },
+ "population": {
+  "age_years": [
+   25,
+   55
+  ],
+  "subject": "Italian vocabulary (second language)",
+  "setting": "self_paced",
+  "language_of_instruction": "Italian",
+  "prior_attainment": "novice",
+  "content_vs_grade": "unknown",
+  "prior_spread": "unknown",
+  "cohort_size": "one_to_one",
+  "ell_share": "unknown",
+  "delayed_checks_planned": "yes",
+  "sequencing_control": "learner",
+  "feedback_available": "immediate",
+  "motivation_orientation": "intrinsic",
+  "task_interest": "interesting",
+  "stakes": "low",
+  "goal_horizon": "months",
+  "stereotype_threat_context": null,
+  "anxiety": "unknown",
+  "self_efficacy": "high",
+  "reading_level": null
+ },
+ "assumed": [
+  {
+   "field": "content_vs_grade",
+   "value": "unknown",
+   "source": "assumed at grade when not given"
+  },
+  {
+   "field": "prior_spread",
+   "value": "unknown",
+   "source": "the simulated cohort as built"
+  },
+  {
+   "field": "ell_share",
+   "value": "unknown",
+   "source": "not represented"
+  },
+  {
+   "field": "anxiety",
+   "value": "unknown",
+   "source": "not represented"
+  }
+ ],
+ "out_of_range": [
+  "age",
+  "domain"
+ ],
+ "range_uncertainty": {
+  "rule": "interim rule (fix-queue row 107): a design outside the calibrated range is run, capped at level 0, and reports its distance from the range per axis; the distance grades the extrapolation and is not converted into an interval (no source sizes it); builds that remove it: row 48 (age), hole facts-paradigm-proxy (domain)",
+  "in_range": false,
+  "age": {
+   "asked": [
+    25,
+    55
+   ],
+   "calibrated": [
+    8,
+    11
+   ],
+   "years_below": 0,
+   "years_above": 44,
+   "distance_years": 44,
+   "midpoint_distance_years": 29.0,
+   "share_of_ages_outside": 1.0,
+   "text": "44 years above the calibrated ages 8-11 at the far end, midpoint 29 years out, 100% of the asked ages outside"
+  },
+  "domain": {
+   "asked": "Italian vocabulary (second language)",
+   "tier": 2,
+   "of": 3,
+   "tier_label": "the fact paradigm (item memory only; not validated for this content)",
+   "text": "domain tier 2 of 3: the fact paradigm (item memory only; not validated for this content)"
+  }
+ },
+ "worlds": {
+  "base": {
+   "status": "clean",
+   "note": "world.py defaults at HEAD",
+   "counted": true
+  },
+  "g_stab_low": {
+   "status": "parameter",
+   "note": "G_STAB / 2 (judgement)",
+   "counted": true
+  },
+  "g_stab_high": {
+   "status": "parameter",
+   "note": "G_STAB x 2 (judgement)",
+   "counted": true
+  },
+  "no_item_memory": {
+   "status": "clean",
+   "note": "clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost",
+   "counted": true
+  }
+ },
+ "run": {
+  "n_learners": 400,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "jobs": 12,
+  "cpu_seconds": 1.6
+ },
+ "decision_check": "delayed_30",
+ "checks": {
+  "end_day": 14,
+  "delayed_days": [
+   7,
+   30
+  ],
+  "format": "cr",
+  "mc_options": 4,
+  "decision_check": "delayed_30"
+ },
+ "outputs": {
+  "immediate": {
+   "label": "immediate check (proportion correct, 40 fresh items on the target skills)",
+   "arms": {
+    "one_session_drill": {
+     "base": 0.300083568771302,
+     "base_seed_sd": 0.0006087359091104279,
+     "range": [
+      0.16791391318727458,
+      0.5450376692324819
+     ],
+     "per_world": {
+      "base": 0.300083568771302,
+      "g_stab_low": 0.16791391318727458,
+      "g_stab_high": 0.5450376692324819,
+      "no_item_memory": 0.4413508326787055
+     },
+     "level": 0
+    },
+    "game_based_mastery": {
+     "base": 0.8762497003208786,
+     "base_seed_sd": 1.3597399555105182e-16,
+     "range": [
+      0.6916342022682338,
+      0.8762497003208786
+     ],
+     "per_world": {
+      "base": 0.8762497003208786,
+      "g_stab_low": 0.8762497003208786,
+      "g_stab_high": 0.8762497003208786,
+      "no_item_memory": 0.6916342022682338
+     },
+     "level": 0
+    }
+   },
+   "comparisons": {
+    "game_based_mastery": {
+     "vs": "one_session_drill",
+     "base_diff": 0.5761661315495764,
+     "base_diff_seed_se": 0.0003514538409903156,
+     "direction": "higher",
+     "range": [
+      0.2502833695895283,
+      0.7083357871336039
+     ],
+     "share_worlds_agreeing": 1.0,
+     "share_worlds_positive": 1.0,
+     "per_world": {
+      "base": 0.5761661315495764,
+      "g_stab_low": 0.7083357871336039,
+      "g_stab_high": 0.3312120310883966,
+      "no_item_memory": 0.2502833695895283
+     },
+     "level": 0,
+     "excluded_worlds": {}
+    }
+   },
+   "by_prior_tercile": {}
+  },
+  "delayed_7": {
+   "label": "check 7 days after the design ends",
+   "arms": {
+    "one_session_drill": {
+     "base": 0.23767315693639088,
+     "base_seed_sd": 0.000492796270169564,
+     "range": [
+      0.1291231779196166,
+      0.4893099520870818
+     ],
+     "per_world": {
+      "base": 0.23767315693639088,
+      "g_stab_low": 0.1291231779196166,
+      "g_stab_high": 0.4893099520870818,
+      "no_item_memory": 0.3813965733198786
+     },
+     "level": 0
+    },
+    "game_based_mastery": {
+     "base": 0.3819034251290922,
+     "base_seed_sd": 0.0018372000381935048,
+     "range": [
+      0.26325777490673474,
+      0.5991679692291793
+     ],
+     "per_world": {
+      "base": 0.3819034251290922,
+      "g_stab_low": 0.26325777490673474,
+      "g_stab_high": 0.5401551768622235,
+      "no_item_memory": 0.5991679692291793
+     },
+     "level": 0
+    }
+   },
+   "comparisons": {
+    "game_based_mastery": {
+     "vs": "one_session_drill",
+     "base_diff": 0.14423026819270135,
+     "base_diff_seed_se": 0.0010743966996292031,
+     "direction": "higher",
+     "range": [
+      0.05084522477514175,
+      0.2177713959093007
+     ],
+     "share_worlds_agreeing": 1.0,
+     "share_worlds_positive": 1.0,
+     "per_world": {
+      "base": 0.14423026819270135,
+      "g_stab_low": 0.1341345969871181,
+      "g_stab_high": 0.05084522477514175,
+      "no_item_memory": 0.2177713959093007
+     },
+     "level": 0,
+     "excluded_worlds": {}
+    }
+   },
+   "by_prior_tercile": {}
+  },
+  "delayed_30": {
+   "label": "check 30 days after the design ends",
+   "arms": {
+    "one_session_drill": {
+     "base": 0.14956348814350093,
+     "base_seed_sd": 0.00025963021029106007,
+     "range": [
+      0.08026258041732172,
+      0.3744545797684946
+     ],
+     "per_world": {
+      "base": 0.14956348814350093,
+      "g_stab_low": 0.08026258041732172,
+      "g_stab_high": 0.3744545797684946,
+      "no_item_memory": 0.2750582208236882
+     },
+     "level": 0
+    },
+    "game_based_mastery": {
+     "base": 0.18530608146986768,
+     "base_seed_sd": 0.0012109947816469596,
+     "range": [
+      0.1100163761827525,
+      0.44704823895673956
+     ],
+     "per_world": {
+      "base": 0.18530608146986768,
+      "g_stab_low": 0.1100163761827525,
+      "g_stab_high": 0.3666096394529424,
+      "no_item_memory": 0.44704823895673956
+     },
+     "level": 0
+    }
+   },
+   "comparisons": {
+    "game_based_mastery": {
+     "vs": "one_session_drill",
+     "base_diff": 0.035742593326366756,
+     "base_diff_seed_se": 0.0007253955493949731,
+     "direction": "higher",
+     "range": [
+      -0.007844940315552273,
+      0.1719900181330513
+     ],
+     "share_worlds_agreeing": 0.75,
+     "share_worlds_positive": 0.75,
+     "per_world": {
+      "base": 0.035742593326366756,
+      "g_stab_low": 0.029753795765430763,
+      "g_stab_high": -0.007844940315552273,
+      "no_item_memory": 0.1719900181330513
+     },
+     "level": 0,
+     "excluded_worlds": {}
+    }
+   },
+   "by_prior_tercile": {}
+  },
+  "practice_accuracy": {
+   "label": "accuracy during the design's practice",
+   "arms": {
+    "one_session_drill": {
+     "base": 0.8756222222222223,
+     "base_seed_sd": 0.0008998585279755709,
+     "range": [
+      0.6913444444444444,
+      0.8756222222222223
+     ],
+     "per_world": {
+      "base": 0.8756222222222223,
+      "g_stab_low": 0.8756222222222223,
+      "g_stab_high": 0.8756222222222223,
+      "no_item_memory": 0.6913444444444444
+     },
+     "level": 0
+    },
+    "game_based_mastery": {
+     "base": 0.6818540096477598,
+     "base_seed_sd": 0.0021507642135321406,
+     "range": [
+      0.6539790922040923,
+      0.7239200746013245
+     ],
+     "per_world": {
+      "base": 0.6818540096477598,
+      "g_stab_low": 0.6539790922040923,
+      "g_stab_high": 0.7239200746013245,
+      "no_item_memory": 0.6765991346209712
+     },
+     "level": 0
+    }
+   },
+   "comparisons": {
+    "game_based_mastery": {
+     "vs": "one_session_drill",
+     "base_diff": -0.1937682125744626,
+     "base_diff_seed_se": 0.0007244818614025904,
+     "direction": "lower",
+     "range": [
+      -0.22164313001813,
+      -0.01474530982347333
+     ],
+     "share_worlds_agreeing": 1.0,
+     "share_worlds_positive": 0.0,
+     "per_world": {
+      "base": -0.1937682125744626,
+      "g_stab_low": -0.22164313001813,
+      "g_stab_high": -0.1517021476208977,
+      "no_item_memory": -0.01474530982347333
+     },
+     "level": 0,
+     "excluded_worlds": {}
+    }
+   },
+   "by_prior_tercile": {}
+  }
+ },
+ "levels": {
+  "immediate": {
+   "label": "immediate check (proportion correct, 40 fresh items on the target skills)",
+   "absolute": {
+    "one_session_drill": {
+     "level": 0,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-item-memory": 2
+     }
+    },
+    "game_based_mastery": {
+     "level": 0,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-item-memory": 2
+     }
+    }
+   },
+   "comparison": {
+    "game_based_mastery": {
+     "level": 0,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-item-memory": 2
+     }
+    }
+   }
+  },
+  "delayed_7": {
+   "label": "check 7 days after the design ends",
+   "absolute": {
+    "one_session_drill": {
+     "level": 0,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-item-memory": 2,
+      "mech-memory-forgetting": 1
+     }
+    },
+    "game_based_mastery": {
+     "level": 0,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-item-memory": 2,
+      "mech-memory-forgetting": 1
+     }
+    }
+   },
+   "comparison": {
+    "game_based_mastery": {
+     "level": 0,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-item-memory": 2,
+      "mech-memory-forgetting": 1
+     }
+    }
+   }
+  },
+  "delayed_30": {
+   "label": "check 30 days after the design ends",
+   "absolute": {
+    "one_session_drill": {
+     "level": 0,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-item-memory": 2,
+      "mech-memory-forgetting": 1
+     }
+    },
+    "game_based_mastery": {
+     "level": 0,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-item-memory": 2,
+      "mech-memory-forgetting": 1
+     }
+    }
+   },
+   "comparison": {
+    "game_based_mastery": {
+     "level": 0,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-item-memory": 2,
+      "mech-memory-forgetting": 1
+     }
+    }
+   }
+  },
+  "practice_accuracy": {
+   "label": "accuracy during the design's practice",
+   "absolute": {
+    "one_session_drill": {
+     "level": 0,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-item-memory": 2
+     }
+    },
+    "game_based_mastery": {
+     "level": 0,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-item-memory": 2
+     }
+    }
+   },
+   "comparison": {
+    "game_based_mastery": {
+     "level": 0,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-item-memory": 2
+     }
+    }
+   }
+  }
+ },
+ "mapping": [
+  {
+   "field": "population.age_years",
+   "value": [
+    25,
+    55
+   ],
+   "status": "maps",
+   "how": "the world's learners are 8.5 at the start of year 1 and 10.5 at the end of year 2 (age() = 8.5 + 2 cycle + day/180); a mean age under 9.5 starts the design in year 1 (school day 46, target maths components 2 and 3), otherwise in year 2 (day 181, components 5 and 6)",
+   "approximation": ""
+  },
+  {
+   "field": "population.subject",
+   "value": "Italian vocabulary (second language)",
+   "status": "maps",
+   "how": "school mathematics -> the maths domain; other school subjects -> their domain (calibrated mainly on maths targets); anything else is out of range",
+   "approximation": ""
+  },
+  {
+   "field": "population.setting",
+   "value": "self_paced",
+   "status": "approximates",
+   "how": "class_led: the world as built (classes of CLASS_SIZE 25, weekly teacher refutation, peers)",
+   "approximation": "self_paced and mixed run in the same class world: there is no out-of-class learner, and no learner choice of what to study (choice.py is a side model, not registered)"
+  },
+  {
+   "field": "population.language_of_instruction",
+   "value": "Italian",
+   "status": "hole",
+   "how": "no language in the model; recorded only",
+   "approximation": ""
+  },
+  {
+   "field": "population.prior_attainment",
+   "value": "novice",
+   "status": "approximates",
+   "how": "novice: outputs on the bottom third of the cohort by general maths level at the design start; advanced: the top third; mixed: everyone. Every design also reports each third, so the answer's dependence on this field is shown",
+   "approximation": "general maths level, not knowledge of THIS content"
+  },
+  {
+   "field": "population.content_vs_grade",
+   "value": "unknown",
+   "status": "approximates",
+   "assumed": true,
+   "how": "see content.difficulty_vs_population",
+   "approximation": ""
+  },
+  {
+   "field": "population.prior_spread",
+   "value": "unknown",
+   "status": "approximates",
+   "assumed": true,
+   "how": "wide: the cohort as built; narrow: outputs on the middle half by general maths level",
+   "approximation": ""
+  },
+  {
+   "field": "population.cohort_size",
+   "value": "one_to_one",
+   "status": "approximates",
+   "how": "fixed: CLASS_SIZE 25 (an infrastructure constant read at build and by board_chance)",
+   "approximation": ""
+  },
+  {
+   "field": "population.ell_share",
+   "value": "unknown",
+   "status": "hole",
+   "assumed": true,
+   "how": "",
+   "approximation": ""
+  },
+  {
+   "field": "population.delayed_checks_planned",
+   "value": "yes",
+   "status": "maps",
+   "how": "sets which checks the report leads with; the simulator computes the delayed checks either way",
+   "approximation": ""
+  },
+  {
+   "field": "population.sequencing_control",
+   "value": "learner",
+   "status": "approximates",
+   "how": "system and teacher: the harness's fixed order",
+   "approximation": ""
+  },
+  {
+   "field": "population.feedback_available",
+   "value": "immediate",
+   "status": "maps",
+   "how": "read with the design's feedback lever",
+   "approximation": ""
+  },
+  {
+   "field": "population.motivation_orientation",
+   "value": "intrinsic",
+   "status": "approximates",
+   "how": "the world's learners carry achievement-goal traits (mastery-approach, performance-approach); intrinsic -> outputs also shown for the top third by mastery-approach goal in maths",
+   "approximation": "goal orientation is not intrinsic motivation; nothing in the model is undermined by rewards"
+  },
+  {
+   "field": "population.task_interest",
+   "value": "interesting",
+   "status": "hole",
+   "how": "recorded for the checker",
+   "approximation": ""
+  },
+  {
+   "field": "population.stakes",
+   "value": "low",
+   "status": "hole",
+   "how": "recorded for the checker; test effort in the world reads class incentive, not the design's stakes",
+   "approximation": ""
+  },
+  {
+   "field": "population.goal_horizon",
+   "value": "months",
+   "status": "maps",
+   "how": "picks the decision check: immediate -> immediate; weeks -> 7 days; months -> 30 days",
+   "approximation": ""
+  },
+  {
+   "field": "population.stereotype_threat_context",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.anxiety",
+   "value": "unknown",
+   "status": "hole",
+   "assumed": true,
+   "how": "no anxiety state in the world (grep: none); PISA 2022 anxiety x item demand is a measured moderator (board moderator-anxiety, level 3) that the simulator does not carry",
+   "approximation": ""
+  },
+  {
+   "field": "population.self_efficacy",
+   "value": "high",
+   "status": "approximates",
+   "how": "maths self-concept beta; high/low -> outputs also shown for the top/bottom third by beta",
+   "approximation": "self-concept is not task self-efficacy; the PISA efficacy x demand moderator (level 3) is not in the response equation"
+  },
+  {
+   "field": "population.reading_level",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "content.content_type",
+   "value": "word_lists",
+   "status": "approximates",
+   "how": "word lists and verbal facts run in the fact paradigm (patterns._facts: recall from item memory only, FSRS stability; a TYPING component's 20 items as facts)",
+   "approximation": "facts are not school maths components: no schedule-level spacing rule, no response time, no quitting, no affect"
+  },
+  {
+   "field": "population.age_years",
+   "value": [
+    25,
+    55
+   ],
+   "status": "out of range",
+   "how": "design starts in year 2 at school day 181 (simulated age 9.51); target maths components [5], ahead of the taught position"
+  },
+  {
+   "field": "content.format",
+   "value": "cr",
+   "status": "maps",
+   "how": "attempt(fmt='mc'|'cr') in practice; test_score(fmt=...) at checks",
+   "approximation": ""
+  },
+  {
+   "field": "content.items_per_skill",
+   "value": 20,
+   "status": "approximates",
+   "how": "practice draws from the world's ITEMS_PER_COMP (20) items per component",
+   "approximation": "the item count per component is fixed at build (an infrastructure constant); a design with fewer distinct items gets 20, so item repetition and its item-memory gain are understated"
+  },
+  {
+   "field": "content.confusable",
+   "value": "no",
+   "status": "approximates",
+   "how": "not set: neighbouring components' similarity (sim, up to SIM_MAX) stands; recorded for the checker",
+   "approximation": "how confusable two skills are is drawn at build, not designed"
+  },
+  {
+   "field": "arms.game_based_mastery.Game-Based Mastery Learning (e.g., Duolingo Pattern) (catalogue defaults).sessions",
+   "value": "days [0, 1, 3, 7, 14]",
+   "status": "maps",
+   "how": "sessions run on a branch at the given calendar offsets from the design start; between sessions W.school_day runs the ordinary curriculum, whose items never touch the design's target components (they sit ahead of the taught position)",
+   "approximation": "a session falling on a weekend runs on the next school day (calendar() maps school days to calendar days, 5 in 7)"
+  },
+  {
+   "field": "arms.game_based_mastery.Game-Based Mastery Learning (e.g., Duolingo Pattern) (catalogue defaults).features.points_for_completion",
+   "value": true,
+   "status": "hole",
+   "how": "",
+   "approximation": ""
+  },
+  {
+   "field": "arms.game_based_mastery.Game-Based Mastery Learning (e.g., Duolingo Pattern) (catalogue defaults).social.leaderboard",
+   "value": true,
+   "status": "approximates",
+   "how": "World.board = True on the branch for the design window",
+   "approximation": "the board acts only on OPTIONAL curriculum practice volume, through the class's peer norm (VIS_COST x hide x chance of being on the board, VIS_PAP for performance-approach learners off it); it ranks all-subject accuracy, not the design's items; it has no self-concept, anxiety, competition or reward channel, so it cannot move the design's own outcomes except through coupling"
+  }
+ ],
+ "alignment": {
+  "one_session_drill": {
+   "pattern": "one_session_drill",
+   "principles": [
+    "retrieval-practice"
+   ],
+   "assumptions": [],
+   "required_unknown": [],
+   "narrative_unknown_no_check_run": [
+    "stereotype_threat_context"
+   ],
+   "intake_warnings": [],
+   "flags": [
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-learner-order",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "left alone most learners reread rather than test themselves; quizzes must be built in",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, self-study row [~M]",
+     "phases": [
+      "Drill"
+     ],
+     "driven_by": {
+      "sequencing_control": "learner"
+     },
+     "feature": null
+    },
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-novice-fail",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "learners who fail most recall attempts gain little; give a brief study pass or cues first so most attempts succeed",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, new-to-material row [~M, ~M, +M, ~M]",
+     "phases": [
+      "Drill"
+     ],
+     "driven_by": {
+      "prior_attainment": "novice"
+     },
+     "feature": null
+    }
+   ],
+   "ask_only_what_matters": [
+    {
+     "field": "anxiety",
+     "kind": "estimate",
+     "would_switch_on": {
+      "high": [
+       "retrieval-practice: retrieval-anxiety (at_risk, level 1)"
+      ]
+     }
+    }
+   ],
+   "tensions": [],
+   "model": {
+    "not_represented": [],
+    "represented": {
+     "retrieval-practice": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "item-memory (adopted, rung C1)",
+       "spacing (adopted, rung C0)"
+      ],
+      "circularity": "yes"
+     }
+    }
+   }
+  },
+  "game_based_mastery": {
+   "pattern": "game_based_mastery",
+   "principles": [
+    "mastery-learning",
+    "retrieval-practice",
+    "spacing",
+    "competition-leaderboards",
+    "feedback-timing"
+   ],
+   "assumptions": [],
+   "required_unknown": [],
+   "narrative_unknown_no_check_run": [
+    "stereotype_threat_context"
+   ],
+   "intake_warnings": [],
+   "flags": [
+    {
+     "principle": "competition-leaderboards",
+     "condition": "lb-intrinsic",
+     "severity": "violated",
+     "direction": "harms_other_outcome",
+     "effect": "expected rewards for doing an interesting task undermine later free-choice motivation (d about -0.28 to -0.40 by contingency)",
+     "evidence_level": 1,
+     "basis": "wiki gamification, already-interesting row [~S, ~S]; Deci et al. 1999 (L1 row 52)",
+     "phases": [
+      "Game-Based Mastery Learning (e.g., Duolingo Pattern) (catalogue defaults)"
+     ],
+     "driven_by": {
+      "motivation_orientation": "intrinsic"
+     },
+     "feature": "points_for_completion"
+    },
+    {
+     "principle": "mastery-learning",
+     "condition": "mastery-self-paced",
+     "severity": "at_risk",
+     "direction": "harms_other_outcome",
+     "effect": "self-paced mastery lowers completion; add deadlines or pacing support",
+     "evidence_level": 1,
+     "basis": "wiki mastery-learning, own-pace row [-M, ~M]",
+     "phases": [
+      "Game-Based Mastery Learning (e.g., Duolingo Pattern) (catalogue defaults)"
+     ],
+     "driven_by": {
+      "setting": "self_paced"
+     },
+     "feature": null
+    },
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-learner-order",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "left alone most learners reread rather than test themselves; quizzes must be built in",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, self-study row [~M]",
+     "phases": [
+      "Game-Based Mastery Learning (e.g., Duolingo Pattern) (catalogue defaults)"
+     ],
+     "driven_by": {
+      "sequencing_control": "learner"
+     },
+     "feature": null
+    },
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-novice-fail",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "learners who fail most recall attempts gain little; give a brief study pass or cues first so most attempts succeed",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, new-to-material row [~M, ~M, +M, ~M]",
+     "phases": [
+      "Game-Based Mastery Learning (e.g., Duolingo Pattern) (catalogue defaults)"
+     ],
+     "driven_by": {
+      "prior_attainment": "novice"
+     },
+     "feature": null
+    },
+    {
+     "principle": "spacing",
+     "condition": "spacing-learner-order",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "left to choose, learners mass their study and judge massing better; the spacing has to be scheduled by the course or software",
+     "evidence_level": 1,
+     "basis": "wiki spaced-learning, self-study row [~M, ~M, +W]; Kornell & Bjork 2008 (10.1111/j.1467-9280.2008.02127.x)",
+     "phases": [
+      "Game-Based Mastery Learning (e.g., Duolingo Pattern) (catalogue defaults)"
+     ],
+     "driven_by": {
+      "sequencing_control": "learner"
+     },
+     "feature": null
+    },
+    {
+     "principle": "competition-leaderboards",
+     "condition": "lb-intrinsic-ranking",
+     "severity": "at_risk",
+     "direction": "harms_other_outcome",
+     "effect": "an extrinsic, comparative feature on a self-motivated population (roadmap narrative check); the wiki holds no claim comparing a public leaderboard with private progress",
+     "evidence_level": 0,
+     "basis": "roadmap section 3 example check; wiki gamification 'not settled' note",
+     "phases": [
+      "Game-Based Mastery Learning (e.g., Duolingo Pattern) (catalogue defaults)"
+     ],
+     "driven_by": {
+      "motivation_orientation": "intrinsic"
+     },
+     "feature": "public_ranking"
+    },
+    {
+     "principle": "mastery-learning",
+     "condition": "mastery-not-cumulative",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "the relationship is stated for cumulative units where later units depend on earlier ones; independent facts gain less from gating",
+     "evidence_level": 0,
+     "basis": "wiki mastery-learning, conditional relationship (scope); extension by this table",
+     "phases": [
+      "Game-Based Mastery Learning (e.g., Duolingo Pattern) (catalogue defaults)"
+     ],
+     "driven_by": {
+      "content_type": "word_lists"
+     },
+     "feature": null
+    }
+   ],
+   "ask_only_what_matters": [
+    {
+     "field": "anxiety",
+     "kind": "estimate",
+     "would_switch_on": {
+      "high": [
+       "feedback-timing: fbt-public-correction (at_risk, level 1)",
+       "retrieval-practice: retrieval-anxiety (at_risk, level 1)"
+      ]
+     }
+    }
+   ],
+   "tensions": [
+    {
+     "a": "mastery-learning",
+     "b": "spacing",
+     "kind": "practice_time",
+     "evidence_level": 0,
+     "reason": "mastery gates advance until a criterion is met, concentrating practice in the current unit (massing); spacing wants the same practice spread across later sessions. Both compete for a fixed practice budget (roadmap section 9)."
+    }
+   ],
+   "model": {
+    "not_represented": [
+     "feedback-timing"
+    ],
+    "represented": {
+     "mastery-learning": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "state-estimation (proposed, rung C1)",
+       "known-state (adopted, rung C1)"
+      ],
+      "circularity": "no"
+     },
+     "retrieval-practice": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "item-memory (adopted, rung C1)",
+       "spacing (adopted, rung C0)"
+      ],
+      "circularity": "yes"
+     },
+     "spacing": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "spacing (adopted, rung C0)",
+       "item-memory (adopted, rung C1)",
+       "memory-forgetting (proposed, rung C1)"
+      ],
+      "circularity": "yes"
+     },
+     "competition-leaderboards": {
+      "level": 1,
+      "partial": true,
+      "mechanisms": [
+       "self-concept-comparison (proposed, rung C1)",
+       "goals-behaviour (adopted, rung C1)"
+      ],
+      "circularity": "unknown"
+     }
+    }
+   }
+  }
+ },
+ "levers_used": {
+  "one_session_drill": {},
+  "game_based_mastery": {
+   "schedule": "days [0, 1, 3, 7, 14]",
+   "social.points_for_completion": true,
+   "social.leaderboard": true
+  }
+ },
+ "levers_differing": {
+  "game_based_mastery": [
+   "schedule",
+   "social.leaderboard",
+   "social.points_for_completion"
+  ]
+ },
+ "holes": [
+  {
+   "id": "self-paced-not-represented",
+   "type": "APPROXIMATED LEVER",
+   "what": "population.setting = self_paced: self_paced and mixed run in the same class world: there is no out-of-class learner, and no learner choice of what to study (choice.py is a side model, not registered)",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.setting",
+   "remedy_class": "code fix",
+   "remedy": "register choice.py's learner-choice model as a mechanism and give the world a no-class setting",
+   "importance": 2,
+   "scope": "population"
+  },
+  {
+   "id": "language-not-represented",
+   "type": "UNMAPPED LEVER",
+   "what": "population.language_of_instruction = Italian: no language in the model; recorded only",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.language_of_instruction",
+   "remedy_class": "external data",
+   "remedy": "language of instruction has no channel; ELL and reading-load effects need a measured moderator first (board: moderator-reading-language, level 1)",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "default-content-level",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.content_vs_grade unknown and has no default for this age band",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.content_vs_grade",
+   "remedy_class": "study",
+   "remedy": "ask; the evaluator cannot bound it",
+   "importance": 2,
+   "scope": "population"
+  },
+  {
+   "id": "default-prior-spread",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.prior_spread unknown and has no default for this age band",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.prior_spread",
+   "remedy_class": "external data",
+   "remedy": "class-level spread norms by age band (e.g. TIMSS G4 within-class SD)",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "class-size-fixed",
+   "type": "APPROXIMATED LEVER",
+   "what": "population.cohort_size = one_to_one: fixed: CLASS_SIZE 25 (an infrastructure constant read at build and by board_chance)",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.cohort_size",
+   "remedy_class": "code fix",
+   "remedy": "run small classes as a build-time setting and check board_chance and class norms still mean what they say",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "default-ell-share",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.ell_share unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.ell_share",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "learner-sequencing-not-represented",
+   "type": "UNMAPPED LEVER",
+   "what": "population.sequencing_control = learner: system and teacher: the harness's fixed order",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.sequencing_control",
+   "remedy_class": "code fix",
+   "remedy": "learner-chosen order (choice.py, v7q5) registered as a mechanism",
+   "importance": 2,
+   "scope": "population"
+  },
+  {
+   "id": "default-anxiety",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.anxiety unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.anxiety",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "out-of-range-age",
+   "type": "OUT-OF-RANGE",
+   "what": "ages 25-55 lie outside the simulator's calibrated range 8-11 (44 years above the calibrated ages 8-11 at the far end, midpoint 29 years out, 100% of the asked ages outside; reported as range_uncertainty.age)",
+   "where": "world.py age(); mechanisms.yaml age-development (level 1)",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.age_years",
+   "remedy_class": "code fix",
+   "remedy": "build an age within the grade, then the sources' own ages (fix-queue row 48, gap G7; dossier: age-development, rank 29); until then the design runs capped at level 0 and reports its distance from ages 8-11 as range_uncertainty.age (row 107)",
+   "importance": 3,
+   "scope": "population"
+  },
+  {
+   "id": "out-of-range-domain",
+   "type": "OUT-OF-RANGE",
+   "what": "subject 'Italian vocabulary (second language)' is not school maths (domain tier 2 of 3: the fact paradigm (item memory only; not validated for this content); reported as range_uncertainty.domain)",
+   "where": "world.py domains (maths, science, verbal, history taught; chess, typing isolated)",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.subject",
+   "remedy_class": "code fix",
+   "remedy": "build a fact or vocabulary domain with response times, effort and quitting, calibrated on an open spaced-repetition log at the target ages (hole facts-paradigm-proxy; fix-queue row 107); until then the fact-memory proxy (patterns._facts) runs, capped at level 0, and the design reports its domain tier as range_uncertainty.domain",
+   "importance": 3,
+   "scope": "population"
+  },
+  {
+   "id": "facts-paradigm-proxy",
+   "type": "APPROXIMATED LEVER",
+   "what": "word-list content runs in the fact paradigm (item memory only): the schedule acts through FSRS stability (item-memory), not the component spacing rule; nothing in it times, quits or feels",
+   "where": "patterns.py _facts, _retrieve; world.py update_stability",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "content.content_type",
+   "remedy_class": "code fix",
+   "remedy": "a vocabulary/fact domain with response times, effort and quitting, calibrated on an open spaced-repetition log (e.g. Duolingo half-life regression data) at the target ages",
+   "importance": 2,
+   "scope": "pack"
+  },
+  {
+   "id": "population-settings-not-read-by-fact-engine",
+   "type": "UNMAPPED LEVER",
+   "what": "population settings {'subset': 'bottom_third'} (from prior_attainment, content_vs_grade or prior_spread) on a fact-engine design: run_facts reads the whole class on items new to every learner and scales no maths knowledge, so outputs are on everyone, not the subset asked for",
+   "where": "evaluator/evaluate.py run_facts",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.prior_attainment; population.content_vs_grade; population.prior_spread",
+   "remedy_class": "code fix",
+   "remedy": "a fact or vocabulary domain with learner-level prior knowledge of the items (hole facts-paradigm-proxy; fix-queue row 107)",
+   "importance": 2,
+   "scope": "population"
+  },
+  {
+   "id": "catalogue-defaults",
+   "type": "APPROXIMATED LEVER",
+   "what": "arm 'game_based_mastery' is the catalogue pattern 'Game-Based Mastery Learning (e.g., Duolingo Pattern)', which names principles, not a schedule or dose; defaults used: mastery-learning->mastery={'criterion': 0.8, 'window': 4, 'max_attempts': 12}; retrieval-practice->activity=retrieval; spacing->sessions=[0, 1, 3, 7, 14]; competition-leaderboards->social={'leaderboard': True}; competition-leaderboards->features=['public_ranking', 'points_for_completion']; feedback-timing->feedback={'type': 'immediate_correct', 'timing': 'immediate'}; attempts_per_skill=3 (no principle sets it)",
+   "where": "evaluator/levers.yaml catalogue_defaults",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "arms.game_based_mastery.catalogue",
+   "remedy_class": "study",
+   "remedy": "give each catalogue pattern a default dose and schedule from its sources (or from existing packs), so a pattern compiles without guessed parameters",
+   "importance": 2,
+   "scope": "pattern"
+  },
+  {
+   "id": "no-reward-contingency",
+   "type": "UNMAPPED LEVER",
+   "what": "social.points_for_completion = True: no lever in the simulator",
+   "where": "no code (principles.yaml competition-leaderboards: no contingency, no undermining)",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "arms.game_based_mastery.Game-Based Mastery Learning (e.g., Duolingo Pattern) (catalogue defaults).features.points_for_completion",
+   "remedy_class": "study",
+   "remedy": "points, badges and streaks need a reward-contingency lever (and undermining for intrinsic learners); source first, a field A/B test second",
+   "importance": 2,
+   "scope": "pack"
+  },
+  {
+   "id": "leaderboard-volume-only",
+   "type": "APPROXIMATED LEVER",
+   "what": "social.leaderboard: the board acts only on OPTIONAL curriculum practice volume, through the class's peer norm (VIS_COST x hide x chance of being on the board, VIS_PAP for performance-approach learners off it); it ranks all-subject accuracy, not the design's items; it has no self-concept, anxiety, competition or reward channel, so it cannot move the design's own outcomes except through coupling",
+   "where": "world.py school_day (w.board), board_chance",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "arms.game_based_mastery.Game-Based Mastery Learning (e.g., Duolingo Pattern) (catalogue defaults).social.leaderboard",
+   "remedy_class": "study",
+   "remedy": "a randomised leaderboard trial at ages 8-11 with achievement, self-concept and anxiety outcomes; then a comparison channel from the board into self-concept",
+   "importance": 3,
+   "scope": "pack"
+  },
+  {
+   "id": "anxiety-moderator-missing",
+   "type": "UNMAPPED LEVER",
+   "what": "the design uses public_ranking, which population.anxiety moderates; no anxiety state in the world (grep: none); PISA 2022 anxiety x item demand is a measured moderator (board moderator-anxiety, level 3) that the simulator does not carry",
+   "where": "world.py (no state)",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.anxiety",
+   "remedy_class": "code fix",
+   "remedy": "add an anxiety state with the measured PISA anxiety x demand and omission moderators (level 3, one source), and an anxiety output",
+   "importance": 3,
+   "scope": "population"
+  },
+  {
+   "id": "no-time_on_task_min-output",
+   "type": "MISSING OUTPUT",
+   "what": "output 'time_on_task_min' was asked for and the simulator cannot produce it in the fact paradigm",
+   "where": "patterns.py _facts",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "outputs.time_on_task_min",
+   "remedy_class": "code fix",
+   "remedy": "the fact paradigm has no response time, effort or quitting",
+   "importance": 2,
+   "scope": "output"
+  },
+  {
+   "id": "no-completion-output",
+   "type": "MISSING OUTPUT",
+   "what": "output 'completion' was asked for and the simulator cannot produce it in the fact paradigm",
+   "where": "patterns.py _facts",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "outputs.completion",
+   "remedy_class": "code fix",
+   "remedy": "the fact paradigm has no response time, effort or quitting",
+   "importance": 2,
+   "scope": "output"
+  },
+  {
+   "id": "no-motivation-output",
+   "type": "MISSING OUTPUT",
+   "what": "output 'motivation' was asked for and the simulator cannot produce it",
+   "where": "world.py (no state for it)",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "outputs.motivation",
+   "remedy_class": "study",
+   "remedy": "value and expectancy forms are screened, not adopted (board synth-motivation, level 1); value-achievement needs an ablation and a held-out row",
+   "importance": 2,
+   "scope": "output"
+  }
+ ]
+}

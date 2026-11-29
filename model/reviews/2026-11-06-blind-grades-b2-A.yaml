@@ -1,0 +1,464 @@
+# Grader A, batch 2, 2026-11-06. Rules: PLAYBOOK.md section 4.4 only. Input: working copy blindgrade/batch2.yaml only.
+# Read in full: Guo et al. 2016 (AERA Open, KOPS copy, Tables 3-5); Lazarides, Gaspard & Dicke 2019 (Potsdam copy, Tables 1-5);
+# Garon-Carrier et al. 2016 (selfdeterminationtheory.org copy, Tables 1-3, Fig. 2); Lepper, Corpus & Iyengar 2005 (Reed copy, Table 2);
+# Lei, Cui & Zhou 2018 (SBP journal PDF, Results); Paschke et al. 2025 (Europe PMC XML, Tables 1-6); Penk, Poehlmann & Roppelt 2014
+# (Springer OA, Tables 2-3 and review); Eklof 2008 (IERI monograph ch. 1, Findings); Baker et al. 2008 (JILR, CMU copy, H2-H5).
+# Read second-hand: Arens 2019, Lichtenfeld 2023 (K39 4.2, K40 4.1-4.3); Vu 2024 (search summary); TIMSS 2019, Butler & Adams 2007,
+# O'Neil 2004/2005 (record or Penk's review only).
+# I saw no model output file (nothing under out/, traces/, reviews/; no targets.yaml, constants.yaml, decision log, git).
+# BLINDNESS BREACHES, disclosed: while screening literature notes for model values with grep, I saw (a) K25's scope line quoting
+# simulated r(value, pre-test) .811, r(effort, pre-test) .654, r(effort, true level) .548; (b) K22's scope line quoting a simulated
+# goal rank stability .97-1.00 and "G1 fails"; (c) K51's scope quoting a simulated bottom-third systematic share of about .78.
+# K40 and K42 quote model constants and arithmetic derived from them (RHO_VALUE .05 -> 4-month carry-over .42; ZETA .4, .26 logits),
+# not simulation outputs; I mark their targets blind: false to be conservative. Every target so affected carries blind: false.
+# Effect sizes marked (derived) are my arithmetic on printed values, not printed by the source.
+
+V8E5_effort_on_value_given_sc:
+  dir:
+    clause: Maths task value predicts self-reported maths effort positively when self-concept is controlled.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Guo 2016 Table 4 Model C4 (SC, four values, global value): global value -> effort .35 (SE .10), intrinsic .25 (.06), attainment .58 (.04), p < .001; SC -.02 (.11); N 1,868. N: one study, no replication. AGE: German Grade 9 (about 15) against ages 8-12."
+    read_level: FULL
+    source_locator: Guo et al. 2016, AERA Open 2(1), Table 4 Model C4; Table 5 Models D1-D5
+    blind: true
+  size:
+    clause: The standardised path from value to effort given self-concept is .25 to .45.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Global value .35 [.15, .55] (derived 95%); intrinsic .25 [.13, .37]; attainment .58 [.50, .66]. N one study; AGE Grade 9; FORK: the number depends on which value facet or the bifactor global factor stands for 'value' (.25 to .58), and on Model C3 vs C4 (SC .30 vs -.02)."
+    read_level: FULL
+    source_locator: Guo et al. 2016, Table 4 (C3, C4), Table 5
+    blind: true
+
+V8E6_VS6_within_ar:
+  dir:
+    clause: Within-person deviations of maths intrinsic value carry over positively across 4-month lags at ages 8-10.
+    grade: firm
+    band_adequacy: adequate
+    basis: "Paschke 2025 Table 5, autoregressive RI-CLPM (preferred by BIC, Table 3), IV -> IV: Dataset 1 .37 (.14), .42 (.14), .59 (.10); Dataset 2 .38 (.12), .22 (.17, ns), .46 (.14), .68 (.09), .58 (.10), .71 (.07). 8 of 9 p < .05 in two independent samples (N 664, 542), latent, ages 8-10. Note the cross-lagged RI-CLPM gives .08 (.28) and .11 (.68) ns in Dataset 1's first intervals."
+    read_level: FULL
+    source_locator: Paschke et al. 2025, Child Development 96(6), Table 5 (RI-CLPM, autoregressive model), Table 3 (fit)
+    blind: false
+  size:
+    clause: The 4-month within-person autoregression of intrinsic value lies between .17 and .76.
+    grade: soft
+    band_adequacy: adequate
+    basis: "Band is an envelope of 9 point estimates .22-.71 (median .46, derived), not a pooled interval; estimates rise with grade (about .3-.4 in Grade 2 to .6-.7 in Grade 4); two lags span a summer; model choice (autoregressive vs cross-lagged RI-CLPM) shifts early estimates. Sound, age-matched, replicated in sign."
+    read_level: FULL
+    source_locator: Paschke et al. 2025, Table 5
+    blind: false
+
+V8E_C2_class_support:
+  dir:
+    clause: Higher class-mean perceived teacher support in Grade 5 predicts a smaller decline (more positive change) in class-mean maths interest to Grade 6.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Lazarides 2019 Table 5 (Model 3), between level: teacher support G5 -> interest change beta .46, SE .15, p = .01 (derived 95% [.17, .75]). N: 42 classes, one study; the path is estimated only in Model 3, alongside interest G5 -> change -.34 (.17). Ages 10.5-12 match."
+    read_level: FULL
+    source_locator: Lazarides, Gaspard & Dicke 2019, Learning and Instruction 60, Table 5 (Model 3, Between)
+    blind: true
+  size:
+    clause: The class-level standardised path from support to interest change is .16 to .76.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Band equals beta .46 +/- 1.96 x .15. N: 42 classes in one study, so the interval is wide; no replication read."
+    read_level: FULL
+    source_locator: Lazarides et al. 2019, Table 5
+    blind: true
+
+V8E_ach_to_value:
+  dir:
+    clause: Prior maths achievement predicts later maths intrinsic motivation positively, controlling earlier motivation.
+    grade: soft
+    band_adequacy: adequate
+    basis: "Garon-Carrier 2016 Fig. 2: achievement -> later motivation .09 (Grade 1->2) and .14 (Grade 2->4), both significant (no SE or CI printed), reverse paths ns; N about 1,478, achievement adjusted for nonverbal ability, latent motivation (alpha .75-.81). Vu 2024 (search summary only): achievement -> motivation pooled positive across 47 studies. Direction secure; no interval printed."
+    read_level: FULL
+    source_locator: Garon-Carrier et al. 2016, Child Development 87(1), Fig. 2 and Results p. 170; Vu 2024 SECONDARY
+    blind: true
+  size:
+    clause: The standardised cross-lagged path from achievement to later value is .09 to .14.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Band is the two point estimates, with no SE printed (the sampling interval at N 1,478 would be about +/-.05, wider than the band). N: one study for the size. ID/AGE: the .14 is a 2-year lag (Grade 2->4) with achievement residualised on nonverbal ability; the harness uses a within-year lag and a raw test."
+    read_level: FULL
+    source_locator: Garon-Carrier et al. 2016, Fig. 2
+    blind: true
+
+V8E_r_P_value_within_a70:
+  dir:
+    clause: Within classes, students' perceived teacher support correlates positively with their maths interest at the same wave.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Lazarides 2019 Table 2, within level, manifest: interest G5 - support G5 .18, interest G6 - support G6 .29, p < .001, N 1,000 (SE about .03, derived). N: one study (two waves of one sample); same-informant self-report on both sides."
+    read_level: FULL
+    source_locator: Lazarides et al. 2019, Table 2 (Within)
+    blind: true
+  size:
+    clause: The within-class correlation of perceived support with value is .18 to .29.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Band is the two printed within-level manifest r values (.18 at Grade 5, .29 at Grade 6); derived 95% intervals [.12, .24] and [.23, .35] reach outside it. N one study; manifest scales, reliability of this readout not stated in what I read."
+    read_level: FULL
+    source_locator: Lazarides et al. 2019, Table 2
+    blind: true
+
+V8E_r_effort_pre:
+  dir:
+    clause: Students' behavioural engagement or effort correlates positively with their achievement.
+    grade: firm
+    band_adequacy: adequate
+    basis: "Lei 2018 meta-analysis: behavioural engagement r .350, 95% CI [.344, .355], k 55; self-reported .303, other-reported .428, p < .001. Replicated across 55 samples."
+    read_level: FULL
+    source_locator: Lei, Cui & Zhou 2018, Social Behavior and Personality 46(3), Results, Overall Relationship and Method of reporting
+    blind: false
+  size:
+    clause: The correlation of self-reported effort with prior achievement is .25 to .35.
+    grade: soft
+    band_adequacy: adequate
+    basis: "Self-report subgroup r .303 sits in the band, but AGE: ages pooled across primary to university (record: PART); the fixed-effect CI is far too narrow given I2 97.3%, so the spread of true values is unstated; achievement mixes grades and tests, not a pre-test."
+    read_level: FULL
+    source_locator: Lei et al. 2018, Results (rBE, QT, method-of-reporting moderator)
+    blind: false
+
+V8E_r_value_beta:
+  dir:
+    clause: Latent maths self-concept and maths intrinsic value correlate positively at ages 8-11.
+    grade: firm
+    band_adequacy: adequate
+    basis: "Paschke 2025 Table 4, first-wave CLPM latent r: Dataset 1 .74 (.04) and .80 (.03); Dataset 2 .72 (.05); all p < .001; Arens 2019 Grade 5 .644 (K39 4.2, read second-hand). Three samples."
+    read_level: FULL
+    source_locator: Paschke et al. 2025, Table 4 (CLPM, tS1 and tW1); Arens 2019 Table 2 via K39 4.2
+    blind: true
+  size:
+    clause: The latent self-concept - intrinsic value correlation is .59 to .85.
+    grade: firm
+    band_adequacy: adequate
+    basis: "Printed SEs: .74 [.66, .82], .80 [.74, .86], .72 [.62, .82] (derived 95%), Arens .644; age-matched, latent, replicated. Caveat: later-wave CLPM values .54-.76 are residual correlations; RI-CLPM first-wave .47-.76."
+    read_level: FULL
+    source_locator: Paschke et al. 2025, Table 4; Arens 2019 via K39 4.2 (SECONDARY)
+    blind: true
+
+V8E_r_value_pre:
+  dir:
+    clause: Maths intrinsic value correlates positively with a concurrent maths test at about age 9-10.
+    grade: firm
+    band_adequacy: adequate
+    basis: "Garon-Carrier 2016 Table 2: IM - achievement Grade 2 .11, Grade 4 .22, all p < .01, N about 1,300; Lepper 2005 Table 2: intrinsic motivation - CAT5 maths .28 (p < .01, test subsample n 136 per record); TIMSS 2019 Grade 4 median .21 (record only). Independent samples agree."
+    read_level: FULL
+    source_locator: Garon-Carrier et al. 2016 Table 2; Lepper, Corpus & Iyengar 2005 Table 2; TIMSS 2019 Methods App. 16A (RECORD-ONLY)
+    blind: false
+  size:
+    clause: The correlation of value with a concurrent maths test is .12 to .30.
+    grade: soft
+    band_adequacy: adequate
+    basis: "No interval printed: Garon-Carrier .22 (derived [.17, .27]); Lepper .28 (derived [.12, .43]); Grade 2 .11 sits below the band floor. Lepper's scale is school-general and pools Grades 3-8; TIMSS not read. Sound and age-matched at Grade 4; only the direction is beyond doubt."
+    read_level: FULL
+    source_locator: Garon-Carrier et al. 2016 Table 2 and p. 170; Lepper et al. 2005 Table 2
+    blind: false
+
+V8E_stab_value:
+  dir:
+    clause: Maths intrinsic value is positively stable from one school year to the next at ages 8-12.
+    grade: firm
+    band_adequacy: adequate
+    basis: "Paschke 2025 Table 5, autoregressive CLPM 1-year: .51 (.05), .75 (.04); Lazarides 2019 Table 3 within interest G5 -> G6 .48 (.06), p < .001; Arens 2019 adjacent-year latent r .541-.640 and Lichtenfeld 2023 .59 (.04), .62 (.05) (K40 4.1-4.2, second-hand). Several samples."
+    read_level: FULL
+    source_locator: Paschke et al. 2025 Table 5 (3-wave CLPM); Lazarides et al. 2019 Table 3; Arens 2019 Table 2 and Lichtenfeld 2023 Table 4 via K40
+    blind: false
+  size:
+    clause: The 1-year stability of latent value is .43 to .80.
+    grade: soft
+    band_adequacy: adequate
+    basis: "Band is pooled over ages 8-12 and mixes zero-order correlations (Arens .54) with one-covariate paths (Paschke, Lichtenfeld); RI-CLPM within-person 1-year values are much lower (.22 ns, .59). The record says the band's source list is not in its files; I read Arens only second-hand. Sound in sign, magnitude depends on estimator."
+    read_level: SECONDARY
+    source_locator: K40 VS9 sources; Paschke 2025 Table 5 read FULL; Arens 2019 Table 2 (.559 mean lag-1) via K40 4.1
+    blind: false
+
+V8F_EY4_within_r:
+  dir:
+    clause: Within a learner, occasions of higher-than-usual self-concept are occasions of higher-than-usual intrinsic value (positive within-person correlation).
+    grade: firm
+    band_adequacy: adequate
+    basis: "Paschke 2025 Table 4, RI-CLPM concurrent within-person r: Dataset 1 .47-.77, Dataset 2 .33-.76, every one p < .01 (SE .06-.15), two samples, ages 8-10."
+    read_level: FULL
+    source_locator: Paschke et al. 2025, Table 4 (RI-CLPM columns)
+    blind: true
+  size:
+    clause: The within-person self-concept - value correlation at 4-month spacing is .33 to .77.
+    grade: soft
+    band_adequacy: adequate
+    basis: "Band is the envelope of 22 point estimates across waves and model variants, not a pooled interval; first-wave RI-CLPM terms are not purely within-person; values drift by wave (.33 at W3, .76 at W1)."
+    read_level: FULL
+    source_locator: Paschke et al. 2025, Table 4
+    blind: true
+
+V8F_TE1_r_effort_score:
+  dir:
+    clause: Self-reported test-taking effort correlates positively with the score on that test.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Eklof 2008: TTM scale - TIMSS maths r .25, p < .01, n 343, Swedish Grade 8; Eklof & Nyroos 2013 r .25 Grade 9 (via Penk 2014 review); O'Neil et al. reported no effort-performance correlation in Grade 12 (via Penk review). AGE: all ages 14-18 against 8-12 (record OFF); CI0: one source null. Butler & Adams 2007 not read."
+    read_level: FULL
+    source_locator: Eklof 2008, IERI Monograph 1, Findings p. 15; Penk et al. 2014 pp. 3-4 (SECONDARY for Eklof & Nyroos, O'Neil)
+    blind: false
+  size:
+    clause: The zero-order correlation of reported test effort with test score is .05 to .30.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Eklof r .25 (derived 95% [.15, .35]); a null in O'Neil; AGE mismatch throughout; N small (343) for the one read printed value."
+    read_level: FULL
+    source_locator: Eklof 2008, p. 15
+    blind: false
+
+V8F_TE3_effort_given_sc:
+  dir:
+    clause: Given maths self-concept, self-reported test-taking effort still predicts the test score positively.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Penk 2014 Table 2 Model 2: effort b 19.64 (SE 1.33) PISA points per scale point given SC, p < .001, N 31,740 German Grade 9 (age 15.7); Model 4 11.53 (1.56). Eklof 2008: b 11.76 (SE 4.78), p < .05, given SC and value, n 343 Grade 8. AGE: 14-16 against 8-12. Penk's review describes Eklof as finding no significant relation after controls, which contradicts the chapter I read."
+    read_level: FULL
+    source_locator: Penk et al. 2014 Tables 2-3; Eklof 2008 p. 15
+    blind: false
+  size:
+    clause: Per SD of reported effort, the score rises .015 to .21 SD given self-concept.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "(derived) Penk 19.64 x SD .58 / about 100 = .11 [.10, .13]; with all situational scales .07; Eklof 11.76 x .55 / about 80-100 = .06-.08, interval reaching about .01. Neither source prints a standardised effect; AGE mismatch; band floor .015 barely excludes zero."
+    read_level: FULL
+    source_locator: Penk et al. 2014 Table 1 (effort SD .58), Table 2; Eklof 2008 p. 14 (SD .55), p. 15
+    blind: false
+
+AT2_r:
+  dir:
+    clause: Unknown; the record names no source, estimand or statistic, so the direction this r is meant to have cannot be stated.
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "No source in the record (QUAL: nothing to read). Band (-inf, .35] contains zero."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: true
+  size:
+    clause: The correlation is at most .35.
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "No source; an upper bound only, which a null world passes."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: true
+
+C4S_bottom:
+  dir:
+    clause: On Eedi diagnostic multiple-choice items most of the lowest attainment third's wrong answers are unsystematic (systematic share well below the top third's).
+    grade: soft
+    band_adequacy: adequate
+    basis: "Source is this programme's own Eedi analysis (M4), about .30 in the bottom third, reported second-hand in a literature note's scope; no interval read; PR lines not readable to me. N: one corpus; AGE PART (median 13). Large corpus, direction plausibly secure."
+    read_level: SECONDARY
+    source_locator: Eedi M4 (programme analysis), as quoted in K51 scope; PR l.83, l.557, l.2606-2635 not read
+    blind: false
+  size:
+    clause: The bottom third's systematic share of wrong answers is .15 to .41.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Point .30, no printed interval; 'systematic' is a rule-coded construct whose definition and chance level I could not read (ID); one corpus (N). If chance concentration is about 1/3 the band contains it."
+    read_level: SECONDARY
+    source_locator: as above
+    blind: false
+
+C4S_top:
+  dir:
+    clause: On Eedi diagnostic items the top attainment third's wrong answers are mostly systematic (concentrated on one distractor).
+    grade: soft
+    band_adequacy: adequate
+    basis: "Programme's Eedi analysis, about .61 in the top third (second-hand); no interval read; N one corpus; AGE PART."
+    read_level: SECONDARY
+    source_locator: Eedi M4 via K51 scope
+    blind: false
+  size:
+    clause: The top third's systematic share of wrong answers is .45 to .77.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Point .61, no printed interval; rule-coded construct not read (ID); one corpus (N)."
+    read_level: SECONDARY
+    source_locator: Eedi M4 via K51 scope
+    blind: false
+
+C4S_gap:
+  dir:
+    clause: The systematic share of wrong answers rises with attainment (top third minus bottom third positive).
+    grade: soft
+    band_adequacy: adequate
+    basis: "About .61 vs .30 in the programme's Eedi analysis (second-hand); K51 reports a constructed-response corpus (ds1190) where the share falls with attainment, so the sign is format-specific. No interval read; N one corpus."
+    read_level: SECONDARY
+    source_locator: Eedi M4 via K51 scope
+    blind: false
+  size:
+    clause: The top-minus-bottom gap in systematic share is at least .15.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Gap about .31 (derived), no interval; rule-coded construct (ID); one corpus (N)."
+    read_level: SECONDARY
+    source_locator: Eedi M4 via K51 scope
+    blind: false
+
+C4_bottom:
+  dir:
+    clause: The lowest attainment third's share of systematic wrong answers is low (most errors unsystematic); source not named in the record.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source in the record; the band [.20, .40] resembles C4S_bottom (Eedi) but nothing says so. Nothing to grade (QUAL)."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: false
+  size:
+    clause: The bottom third's systematic share is .20 to .40.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source; no estimand."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: false
+
+C4_top:
+  dir:
+    clause: The top attainment third's wrong answers are mostly systematic; source not named in the record.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source in the record (QUAL)."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: false
+  size:
+    clause: The top third's systematic share is .50 to .75.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source; no estimand."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: false
+
+C4_gap:
+  dir:
+    clause: The systematic share of wrong answers rises from the bottom to the top attainment third; source not named in the record.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source in the record (QUAL)."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: false
+  size:
+    clause: The gap is at least .15.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source; no estimand."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: false
+
+G1_map:
+  dir:
+    clause: The G1 'map' statistic (by its name, mastery-approach goals) is positive; source and estimand not named in the record.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source in the record (QUAL). Band [.05, .21] excludes zero."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: false
+  size:
+    clause: The statistic is .05 to .21.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source; no estimand."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: false
+
+G1_pap:
+  dir:
+    clause: The G1 'pap' statistic (by its name, performance-approach goals) is positive; source and estimand not named in the record.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source in the record (QUAL). Band [.02, .18] excludes zero, barely."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: false
+  size:
+    clause: The statistic is .02 to .18.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source; no estimand."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: false
+
+G1_pav:
+  dir:
+    clause: The G1 'pav' statistic (by its name, performance-avoidance goals) is negative; source and estimand not named in the record.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source in the record (QUAL). Band [-.22, -.06] excludes zero."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: false
+  size:
+    clause: The statistic is -.22 to -.06.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source; no estimand."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: false
+
+G2_heavy:
+  dir:
+    clause: The G2 'heavy' statistic is positive; source and estimand not named in the record.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source in the record (QUAL). Band [.05, .20] excludes zero."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: true
+  size:
+    clause: The statistic is .05 to .20.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source; no estimand."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: true
+
+G3_value:
+  dir:
+    clause: Students who like maths less game the system more (gaming correlates negatively with liking maths).
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Baker 2008 ASSISTments study: 'I like math class' r -.21, F(1,323) 14.89, p < .001 (derived 95% [-.31, -.10]); Cognitive Tutor Study Two (n 97): 'math is boring' r .19 (p .07), 'I enjoy working on a difficult math problem' r -.15 (p .15). AGE: ages 12-14 (record OFF); CI0 in the second sample; FORK: several attitude items, one carried."
+    read_level: FULL
+    source_locator: Baker et al. 2008, JILR 19(2), pp. 209-210 (H3, Disliking math)
+    blind: true
+  size:
+    clause: The correlation of liking maths with gaming is -.35 to -.12.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "One item, one sample at p < .05 (r -.21); single-item self-report; AGE mismatch; the derived interval reaches -.10, outside the band. Gaming measured by a detector trained on human observation (not read here)."
+    read_level: FULL
+    source_locator: Baker et al. 2008, p. 210
+    blind: true
+
+KPa_diff:
+  dir:
+    clause: The KP-a difference is positive; source and estimand not named in the record.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source in the record (QUAL). Band [.20, .45] excludes zero."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: true
+  size:
+    clause: The difference is .20 to .45.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source; no estimand."
+    read_level: RECORD-ONLY
+    source_locator: none given
+    blind: true

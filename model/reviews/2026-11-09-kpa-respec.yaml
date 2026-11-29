@@ -1,0 +1,200 @@
+# KP-a re-specification (David's decision, 9 Nov 2026): look first for a source that isolates FRAMING
+# (everyday vs school context, response format held constant); if one exists, derive the band from it;
+# if not, restate KP-a as a FORMAT contrast.
+#
+# Blindness: read PLAYBOOK 4.4, the KP-a clean excerpts, the source card sabella-1999-dissertation, Sabella 1999
+# ch. 4, a literature note sections 2.2-2.4 only (lines 96-116; none quotes a
+# simulator or model value, though 2.3's verdict uses the phrase "matched in the simulator's sense", with no value),
+# the OpenAlex and ERIC records for Stewart et al. 2007, and the Banerjee et al. 2025 main text (Europe PMC
+# PMC11922737, full-text XML). Not read: targets.yaml, out/ (except the one source card), traces/, any model value,
+# No in-force grade or simulator value for KP-a was seen.
+#
+# Update 2026-11-09 (batch 3): Stewart 2007 now read in FULL from the PDF David uploaded (see its source block).
+# Access record (reported, not routed around):
+#   - Stewart, Griffin & Stewart 2007: the OpenAlex OA location http://link.aps.org/pdf/10.1103/PhysRevSTPER.3.010102
+#     did not resolve (link.aps.org outside the allowed domains); ERIC EJ820507 holds no full text
+#     (e_fulltextauth 0, links back to APS); export.arxiv.org did not resolve. Read at ABSTRACT level only (OpenAlex
+#     abstract_inverted_index).
+#   - Banerjee et al. 2025: main text read in full from Europe PMC. The supplementary-files zip timed out twice
+#     (partial download, 1.25 MB); Supplementary Tables 17-18 not read.
+#   - Breuer, Scherndl & Ortner 2023 (MC vs constructed response): not searched, because a framing source was found
+#     first and the brief makes the format restatement the fallback only.
+
+verdict: FRAMING-SOURCE-FOUND
+
+sources:
+  - key: banerjee-2025-nature
+    role: band source (framing, format held constant)
+    citation: >-
+      Banerjee, A. V., Bhattacharjee, S., Chattopadhyay, R., Duflo, E., Ganimian, A. J., Rajah, K., & Spelke, E. S.
+      (2025). Children's arithmetic skills do not transfer between applied and academic mathematics. Nature, 639,
+      673-681. doi:10.1038/s41586-024-08502-w (PMC11922737)
+    read_level: PARTIAL
+    read_level_note: "main text, Methods and Extended Data captions read in full; Supplementary Tables (17, 18) not read (download timed out)"
+    locator: "Results, 'Limited skill transfer is not explained by confounds' > 'Meaningfulness'; Fig. 5a; Methods, 'Study 3b' > 'Written abstract, oral abstract and oral anchored assessment'"
+    design: >-
+      Study 3b: children from Delhi government schools near the markets surveyed, "half in grade 7 and half in
+      grade 8"; 300 surveyed, analysis on "the 271 school children with no market-selling experience". Each child
+      answered oral abstract and oral anchored problems; "we balanced the complexity of the problems across these
+      sections by randomizing children into one of four versions of the survey. For example, across the versions,
+      children were tested on oral abstract and oral anchored problems with the exact same numbers." Same mode
+      (oral), same response type (spoken answer, open), same numbers; only the framing differs (bare arithmetic as
+      set in school vs the same arithmetic anchored to a concrete context).
+    printed_numbers:
+      school_children: >-
+        "non-working children performed significantly worse on oral anchored addition and multiplication problems,
+        correctly answering 73% of anchored problems and 78% of abstract problems (beta = -0.06, s.e.m. = 0.03, 95%
+        CI = -0.11 to -0.01, P = 0.028; Fig. 5a and Supplementary Table 18)"
+      working_children_reverse: >-
+        "Working children performed significantly better on anchored problems, correctly answering 72% of anchored
+        problems compared with 64% of abstract problems (beta = 0.08, s.e.m. = 0.02, 95% CI = 0.03-0.12, P = 0.001;
+        Fig. 5a and Supplementary Tables 17 and 18)"
+      authors_reading: "meaningfulness had differing effects on the performance of the two groups of children, a result consistent with the different contexts in which they learnt arithmetic skills"
+    population_age: "urban India (Delhi), government-school pupils in grades 7-8 (about ages 12-14; ages not printed for study 3b), no market-selling experience; low-income neighbourhoods near informal markets"
+
+  - key: stewart-2007-prstper
+    role: second framing source (full text, uploaded by David); read for the 2026-11-09 batch-3 re-grade
+    citation: "Stewart, J., Griffin, H., & Stewart, G. (2007). Context sensitivity in the force concept inventory. Phys. Rev. ST Phys. Educ. Res., 3, 010102. doi:10.1103/PhysRevSTPER.3.010102"
+    read_level: FULL
+    locator: "pp. 010102-2 to -5: Sec. II (design), Table I (per item), Table II (per transformation), Sec. III (tests)"
+    design: >-
+      647 students (t(647); "over 650") in the introductory calculus-based mechanics course, University of Arkansas,
+      end of semester, five semesters 2000-2003, interactive-engagement labs (normalized gain 0.5). Each took the
+      30-item FCI and a 10-item transformed FCI (FCIT), order counterbalanced, both multiple choice, both in lab
+      sections, both worth the same bonus points. Eight transformation types, usually several per item: (1) concrete
+      system to abstract ("metal balls" to "spheres"), (2) one concrete system to another ("truck" to "bowling
+      ball"), (3) remove redundant distractors, (4) add a figure, (5) remove a figure, (6) reorder responses, (7)
+      remove items from a question group, (8) make responses symbolic (p. -3).
+    direction_of_each_change: >-
+      Only transformation (1) moves along the everyday-vs-school axis, and only weakly: a concrete object renamed
+      as an abstract one, both inside physics-class wording; it moves the item toward school/physics framing.
+      Transformation (2) swaps one concrete system for another (no direction on the axis). Transformations (3)-(8)
+      change format details (distractors, figures, ordering, item grouping, symbolic responses), so they are not
+      framing at all. Format in the broad sense (multiple choice) is held constant; the narrow format details are not.
+    printed_numbers: >-
+      Table I, delta S = FCIT minus FCI percent correct (transformations): Q1 -0.01 (1,3,6); Q4 +1.42 (2,6,8); Q6 -0.00
+      (3,7); Q12 +5.37 (2,3); Q22 +10.2 (5,7); Q24 +0.15 (5,7); Q25 -3.32 (1,4); Q27 +3.50 (1,4,7); Q28 +4.45 (2,5,6);
+      Q30 +5.42 (2); total +2.72 (71 vs 68). Table II, mean delta S by transformation: (1) concrete to abstract, 3 items,
+      +0.06; (2) concrete to concrete, 4 items, +4.17; (3) +1.79; (4) +0.09; (5) +4.93; (6) +1.95; (7) +3.46; (8)
+      +1.42. Total-score difference t(647) = 5.08, p < 0.01 (paired). Per item, McNemar tests of marginal homogeneity
+      were all significant at 1%, but they test the whole response distribution (distractor shifts), not the score:
+      Q1 and Q6 are "significant" with delta S of -0.01 and -0.00. Unpaired score differences were significant at 5%
+      only for Q12, Q22 and Q30, none of which carries transformation (1). No per-item SE or CI is printed.
+    signed_school_minus_everyday: >-
+      For the three items whose transformation includes concrete-to-abstract (FCIT is the more school-like item, so
+      school minus everyday = FCIT minus FCI): Q1 -0.0001, Q25 -0.0332, Q27 +0.0350 (proportions; each confounded
+      with distractor, figure or grouping changes); mean +0.0006 (Table II, +0.06 points). No interval.
+    agreement_with_banerjee_band: >-
+      Does not agree in size: the physics concrete-to-abstract shift is about 0 (+0.0006), below the Banerjee lower
+      edge 0.01, but with no interval it cannot be said to exclude [0.01, 0.11]; its manipulation is far weaker
+      (renaming an object within physics wording, not an everyday story vs bare school arithmetic) and is
+      confounded with other item changes. It neither replicates nor refutes the Banerjee sign. Sabella 1999 ch. 4
+      is not a framing source (format, stakes and framing moved together).
+    population_age: "university, introductory calculus-based mechanics (age not printed; first- or second-year undergraduates)"
+  - key: sabella-1999-dissertation
+    role: superseded as the KP-a size source
+    note: "ch. 4 (read in full earlier today) moves format, framing, stakes and direction together (p. 37, pp. 47-48); it does not isolate framing and is not used for the band"
+
+proposed_clauses:
+  statistic: >-
+    For learners whose skill was taught in school: proportion correct on school-framed items minus proportion
+    correct on everyday-framed items posing the same operation with the same numbers, in the same mode and response
+    format. Units: proportion (0-1) of items correct; difference of two proportions, school minus everyday.
+  null_value: 0
+  clauses:
+  - id: dir
+    text: "For school-taught learners, accuracy on school-framed items exceeds accuracy on everyday-framed items with the same content and response format (difference > 0)"
+  - id: size
+    text: "The school-minus-everyday framing difference, format held constant, is 0.01 to 0.11 (proportion correct)"
+
+band_derivation:
+  printed_interval: "beta = -0.06 (anchored minus abstract), 95% CI -0.11 to -0.01 (Banerjee et al. 2025, 'Meaningfulness', Fig. 5a)"
+  sign_change: "the statistic is school (abstract) minus everyday (anchored) = -beta; interval [-(-0.01), -(-0.11)] = [0.01, 0.11]"
+  unrounded: >-
+    The printed CI endpoints (-0.11, -0.01) are the least-rounded quantities available: the source rounds them once
+    from its unrounded estimate. Reconstructing from the printed beta and s.e.m. (-0.06 +/- 1.96 x 0.03 =
+    [-0.1188, -0.0012]) would compute from rounded inputs (double rounding, forbidden), and the point percentages
+    78% and 73% (difference 0.05) are themselves rounded and disagree with beta = -0.06 at the second decimal. So the
+    unrounded inputs are not in what was read (they would be in Supplementary Table 18, not obtained).
+  rounded_once: "[0.01, 0.11] as printed, to 2 dp; no further rounding applied"
+  direction_band: "[0.01, inf): lower edge kept at 0.01, the printed edge, which is the value away from the null (rounding the reconstructed -0.0012 to 2 dp would give 0.00 and admit the null)"
+  size_band: "[0.01, 0.11]"
+  note: "if Supplementary Table 18 is obtained, recompute the interval from its unrounded counts and round once"
+
+declared_mismatches:
+  - "domain: oral arithmetic computation (addition and multiplication) vs the conceptual physics items KP-a was built on; the everyday frame here is a concrete purchase story, not a misconception-laden real-world scenario"
+  - "population: low-income urban Indian government-school pupils, grades 7-8, vs university physics students in the original KP-a source"
+  - "moderator: the sign depends on where the skill was learned; market-trained children of the same age show the reverse (+0.08 [0.03, 0.12] for everyday). The clause is restricted to school-taught learners"
+  - "the statistic is a between-version, within-child item contrast analysed by two-tailed t-tests; whether the s.e.m. accounts for clustering of items within children is not stated in the main text"
+  - "KP-a's second statistic (share of errors that are the intuitive answer) has no counterpart here; KPa_intuitive is unaffected by this re-specification"
+  - "the old size band (.20-.45) was anchored on a format+framing+stakes package; the new band is about a fifth of it"
+
+grades:
+  - clause: dir
+    grade: hazy
+    codes: [N, AGE]
+    regraded_at: "2026-11-09T21:45:16Z"
+    basis: >-
+      Banerjee et al. 2025 study 3b identifies framing with format held constant and prints a 95% CI excluding 0
+      (school minus everyday +0.01 to +0.11, P = 0.028, n = 271 grade 7-8 pupils). The second source does not move N:
+      Stewart et al. 2007 (full text) has only one transformation on the everyday-vs-school axis (concrete to
+      abstract, 3 items, each mixed with distractor, figure or grouping changes), its signed shift is about 0
+      (+0.0006, Table II) with no interval, and its per-item "significance" is McNemar on response distributions,
+      not on scores. So there is still one framing study with a CI, no concordant replication (N). AGE/domain is
+      reinforced, not relieved: the one physics estimate near KP-a's domain (university mechanics) is about 0, so the
+      arithmetic sign may not carry to physics concept items. Not graded contested: Stewart's manipulation is much
+      weaker and has no interval, so the two sources do not measure the same contrast closely enough to disagree.
+    band_adequacy: adequate
+    band_note: "[0.01, inf) excludes the null 0; a physics-item world like Stewart's (about 0) would fail it, which is the point of the dir test but also a domain risk"
+    graded_by: 'agent:blind re-grader (session a working branch)'
+    blind: true
+    regrade: true
+    superseded: see superseded_grades (first proposal, 2026-11-09T21:12:14Z)
+  - clause: size
+    grade: hazy
+    codes: [N, AGE]
+    regraded_at: "2026-11-09T21:45:16Z"
+    basis: >-
+      The band [0.01, 0.11] is Banerjee's printed interval for school-taught grade 7-8 pupils on oral arithmetic. Stewart
+      2007 gives the only physics estimate with format (multiple choice) fixed: +0.0006 for concrete-to-abstract
+      (3 items), item shifts -0.03 to +0.10 across all transformations, no interval. One framing study with an
+      interval (N); the size in physics concept items may be smaller than the arithmetic band (AGE/domain). Physics
+      vs arithmetic is a domain mismatch recorded under AGE (population or domain); it is not an ID problem, since
+      each source identifies its own contrast.
+    band_adequacy: adequate
+    band_note: "excludes 0; for physics concept items the band may sit too high (Stewart's concrete-to-abstract mean +0.0006), so a physics-only harness should treat it as fit-only"
+    graded_by: 'agent:blind re-grader (session a working branch)'
+    blind: true
+    regrade: true
+    superseded: see superseded_grades (first proposal, 2026-11-09T21:12:14Z)
+
+superseded_grades:
+  - graded_at: "2026-11-09T21:12:14Z"
+    note: "first proposal, Banerjee main text plus Stewart abstract only"
+    grades:
+        - clause: dir
+          grade: hazy
+          codes: [N, AGE]
+          basis: >-
+            Clean identification of framing (same numbers, same oral open-response mode, versions randomized; Methods,
+            Study 3b) and a printed 95% CI that excludes 0 (-0.11 to -0.01 for anchored minus abstract, P = 0.028, n = 271
+            school children). Hazy on N (one study, one comparison, P = 0.028, no replication of the school-child sign;
+            Stewart 2007 holds format fixed but its direction is not recoverable from the abstract) and on AGE/population
+            (Indian grade 7-8 arithmetic, not the KP-a population or domain).
+          band_adequacy: adequate
+          band_note: "[0.01, inf) excludes the null 0"
+        - clause: size
+          grade: hazy
+          codes: [N, AGE]
+          basis: >-
+            The interval [0.01, 0.11] is printed and the estimand is identified, but it comes from one study and one
+            population/domain away from KP-a's. Stewart 2007's abstract (context effect -3 to +10 points, mean +3, n = 647
+            university physics students, format fixed) agrees in order of magnitude but has no interval or sign mapping.
+          band_adequacy: adequate
+          band_note: "[0.01, 0.11] excludes 0; it is the printed interval, not anchored on a selected extreme"
+
+blind: true
+written_by: 'agent:blind re-grader (session a working branch)'
+written_at: "2026-11-09T21:12:14Z"
+updated_at: "2026-11-09T21:45:16Z"
+update_note: "batch 3: Stewart et al. 2007 read in full from the PDF David uploaded; Stewart source block rewritten; dir and size re-graded with both sources; first grades kept under superseded_grades"

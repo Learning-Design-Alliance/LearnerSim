@@ -1,0 +1,34 @@
+--- a/studies/simulation/whole-model/world.py
++++ b/studies/simulation/whole-model/world.py
+@@ -807,6 +807,13 @@
+ # .271. Rule values for reference: G9_AR 19.95 (x8 here), G9_AS 1 (x0.5 here).
+ G9_R102 = 0
+ G9_R102_AR, G9_R102_AS = 159.62183336038407, 0.5
++# Row 101 (diag/row101_disc_fit.py; NOT REGISTERED; 0 = off = SIM_MAX and DISC_G above). On (1): similarity U(0,
++# R101_SIM_MAX), discrimination growth R101_DISC_G per uncued choice: a CALIBRATION on spent seeds to B5 (Taylor & Rohrer
++# 2010, d 1.21) on the H1 + row 102 base: B5 g +.156 -> +.887 (z -2.22 -> -.67), no target away, BUT IL1_d1
++# .382 -> 1.568 (band .20-.70) and B6_novice PASS -> FAIL. LEAVE OFF: B5 and IL1_d1 conflict on these constants (every
++# setting read that raises B5 puts IL1_d1 above its band; fix-queue row 227). SIM_MAX 2.0 is the top of its range.
++R101 = 0
++R101_SIM_MAX, R101_DISC_G = 2.0, 1.28
+ # Rows 55 (diag/vbc_55_57.py; NOT REGISTERED, 0 = off = HEAD): a worked example. 1: an assisted short attempt's gain
+ # is halved only on an automated component (this module's docstring rule; the composite branch already does it).
+ # 2: also a study of the solution, not a retrieval: FAIL_LEARN gain, no spacing credit, item study, G9 study event.
+@@ -1189,7 +1196,7 @@
+     w.fam_peak = w.fam.copy()
+     w.span = np.full((n, K), SPAN0)
+     w.discrim = np.zeros((n, K))  # pair (k, k + 1) within a domain, stored at k
+-    w.sim = rng.uniform(0, SIM_MAX, size=K)
++    w.sim = rng.uniform(0, R101_SIM_MAX if R101 else SIM_MAX, size=K)
+     w.sim[PER_DOMAIN - 1::PER_DOMAIN] = 0.0
+     applied = ~w.item_mc & (item_comp >= 0) & (rng.random(n_items) < APPLY_SHARE)
+     w.item_dist = np.where(applied, rng.uniform(0.1, 0.5, size=n_items), 0.0)
+@@ -2007,7 +2014,7 @@
+     p_r = np.where(has_r, w.sim[k_c] / (1 + np.exp(w.discrim[idx, k_c])), 0.0)
+     confused = w.rng.random(n) < 1 - (1 - p_l) * (1 - p_r)
+     p = np.where(confused, RSP.floor(mc), p)
+-    inc = DISC_G * (1 + DISC_ERR * confused)
++    inc = (R101_DISC_G if R101 else DISC_G) * (1 + DISC_ERR * confused)
+     if learn and not GUESS_NO_RETRIEVAL:  # with the switch the increments wait until gaming etc. are known (below)
+         np.add.at(w.discrim, (idx[has_l], kl[has_l]), inc[has_l])
+         np.add.at(w.discrim, (idx[has_r], k_c[has_r]), inc[has_r])

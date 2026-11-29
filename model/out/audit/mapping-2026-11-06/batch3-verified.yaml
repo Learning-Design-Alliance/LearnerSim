@@ -1,0 +1,234 @@
+version: 1
+date: '2026-11-06'
+batch: 3
+verified_by: independent verifier agent
+keys:
+  M4_density:
+    estimand.reliability:
+      value: 'not reported in source: no reliability, stability or validity coefficient of the help-nomination network or
+        of density is given; the only ''reliab'' string in the 2018 text is a reference title (ref. 68, Cairns et al. 1995).
+        The paper reports only handling of extreme out-degree nominators (30 students across 20 classrooms named almost everyone;
+        their outgoing nominations recoded missing)'
+      locator: 'van Rijsewijk et al. 2018, PLOS ONE 13(12): Methods, ''Participants'' (outlier recoding) and ''Measures'';
+                 Limitations and further research; whole text searched for reliab/alpha/Cronbach/test-retest'
+      read_level: FULL
+      note: 2016 Developmental Psychology paper not re-read this pass; the record cites it only for density 13.0% per wave
+      status: confirmed
+      verifier_note: 'PLOS ONE full text searched: no reliability/alpha/test-retest; ''reliab'' occurs only in ref. 68 title;
+        Methods ''Participants'' says 30 students in 20 classrooms named (almost) everyone and their outgoing nominations
+        were recoded missing. Matches.'
+  N2_bottom:
+    estimand.unit:
+      value: number of questions answered correctly per student per day (days with no attempt recoded 0 when at least two
+        classmates attempted a question that day); bottom-quartile change +0.1717 correct answers/day on a pre-change mean
+        of 1.27 (+13.5% relative, derived 0.1717/1.27)
+      locator: Bursztyn & Jensen 2015 (PMC4698889), Section II.B 'Data and Empirical Analysis' (Y_it definition, zero recoding);
+        Table I column (2) 'Quartile 1'
+      read_level: FULL
+      status: confirmed
+      verifier_note: 'Table I col (2): Quartile 1 coefficient 0.1717 [0.079], pre-change mean 1.27, 37,171 obs; zero recoding
+        when >=2 classmates attempted (II.B). 0.1717/1.27 = 13.5% derived, correct.'
+    estimand.reliability:
+      value: not reported in source
+      locator: PMC4698889, Section II (II.A-II.D) and Table I; no reliability of the click-log count is given
+      read_level: FULL
+      status: confirmed
+      verifier_note: No reliability of the click-log count in Section II or Table I. Matches.
+    estimand.timing_lag:
+      value: 'one month before versus one month after the change on 20 September 2011 (post period trimmed to one month to
+        match about a month of pre-change use); robust to one- or two-week windows (Online Appendix Tables A.I, A.II, not
+        read); the effect is not lagged: the top-quartile drop occurs on the first day'
+      locator: 'PMC4698889, Section II.A (date of change), II.B (window: ''We trim the post period to one month ...''), Table
+        I notes'
+      read_level: FULL
+      status: confirmed
+      verifier_note: Change date 20 Sept 2011 and one-month post trim in II.A/II.B; one/two-week windows in Online Appendix
+        A.I, A.II (appendix not read, as stated); first-day decline for top quartile in text. Matches.
+    estimand.controls:
+      value: student fixed effects; robust standard errors clustered by classroom; robustness to time trends and differential
+        pre/post trends (Online Appendix Table A.III, not read); placebo change dates (218 alternate dates); classrooms with
+        fewer than five students or not using the system before the change excluded
+      locator: PMC4698889, Section II.B (equation, Table I notes, placebo tests, Figure II); Online Appendix not read
+      read_level: FULL
+      status: confirmed
+      verifier_note: 'Student FE, classroom-clustered SE, time-trend robustness (App. A.III), 218 placebo dates, exclusion
+        of classrooms <5 students or not using system before change: all in the text. Matches.'
+    estimand.estimator:
+      value: 'OLS per quartile: Y_it = b0 + b1 Post_t + a_i + e_it; bottom quartile = quartile 1 of the WITHIN-CLASSROOM distribution
+        of total correct answers in the month before the change; b1 = +0.1717 [SE 0.079], p < .05, n obs 37,171; pairwise
+        equality of quartile effects rejected'
+      locator: PMC4698889, Section II.B (equation and text after Table I); Table I column (2)
+      read_level: FULL
+      status: confirmed
+      verifier_note: Equation, within-classroom quartiles of prior-month correct answers, b1 0.1717 [0.079] (** = p<.05),
+        37,171 obs; text says equality rejected for each pairwise combination of quartiles. Matches.
+    note: 'The full text was reachable this pass (PMC author manuscript), so the record''s read_level ABSTRACT and its ''not
+      read'' fields can be revised by the main session. Facts bearing on existing harness.mismatches (not edited): the source
+      population is 10th- and 11th-grade remedial English and maths courses required of students in the lowest proficiency
+      levels (II.A); the source''s ''poor performers'' are the within-classroom bottom quartile of pre-change correct answers,
+      not of a pre test score; the source count includes voluntary home use (II.C), and over 90% of the top quartile''s decline
+      came from fewer attempts, not lower percent correct (II.C).'
+  P10_spurt:
+    estimand.unit:
+      value: 'not reported in source: a sudden jump is defined qualitatively as ''a large change in the value of the behavioral
+        variable because of a small change in the value of a control variable''; detection uses a developmental test whose
+        items form a Guttman-type scale (the ''yardstick'') against age (the ''clock''); no size or unit of a spurt is given'
+      locator: 'van der Maas & Molenaar 1992, Psychological Review 99(3): pp. 404-405, section ''Sudden Jumps: Spurts in Longitudinal
+        Data'''
+      read_level: FULL
+      status: confirmed
+      verifier_note: Definition 'a large change in the value of the behavioral variable because of a small change in the value
+        of a control variable' and Guttman-scale test in longitudinal design on p.404-405; no size or unit. Matches.
+    estimand.reliability:
+      value: 'not reported in source: no reliability coefficient; the paper says only that discriminating a discontinuity
+        from an acceleration needs ''reliable frequently repeated measurements'' (p. 405)'
+      locator: van der Maas & Molenaar 1992, p. 405 (Fischer's scalogram method paragraph); whole text searched for reliab
+      read_level: FULL
+      status: confirmed
+      verifier_note: Only 'reliable frequently repeated measurements' (p.405, scalogram paragraph); no coefficient anywhere
+        in text. Matches.
+    estimand.timing_lag:
+      value: 'not reported in source: ''longitudinal design'', with age as the clock; no measurement interval, window or lag
+        given'
+      locator: van der Maas & Molenaar 1992, p. 405
+      read_level: FULL
+      status: confirmed
+      verifier_note: '''longitudinal design'' only; no interval given. Matches.'
+    estimand.controls:
+      value: not reported in source as statistical controls; the paper's discriminating checks are (a) the co-occurrence of
+        the other catastrophe flags, which 'will not occur in the case of an acceleration' (p. 401), and (b) optimal test
+        conditions, under which spurts 'will only become manifest' (K. W. Fischer et al. 1984, p. 405)
+      locator: van der Maas & Molenaar 1992, p. 401 (transition vs acceleration) and p. 405 (divergence / optimal test conditions)
+      read_level: FULL
+      status: confirmed
+      verifier_note: p.401 'remaining flags will not occur in the case of [acceleration]'; p.405 Fischer et al. 1984 optimal
+        test conditions, 'spurts will only become manifest'. Matches.
+    estimand.estimator:
+      value: 'not reported in source for spurt size; methods named: K. W. Fischer''s scalogram method in longitudinal designs
+        and Wilson''s (1989) latent trait model for spurts (p. 405); Cobb''s estimation methods are given for fitting the
+        cusp model, not a spurt statistic (pp. 399-400)'
+      locator: van der Maas & Molenaar 1992, pp. 399-400 (Cobb), p. 405 (scalogram, Wilson 1989)
+      read_level: FULL
+      status: confirmed
+      verifier_note: Scalogram method and Wilson (1989) latent trait model on p.405; Cobb estimation (cusp fitting) earlier
+        in the cusp-fitting section. Matches.
+  P10_var_ratio:
+    estimand.unit:
+      value: 'not reported in source: ''the variance may become large in the neighborhood of a catastrophe''; two sources
+        named (drops in correlation / second-order transitions; a newly emerging equilibrium, related to response oscillations);
+        no ratio, unit or size defined'
+      locator: van der Maas & Molenaar 1992, p. 401 (flag definition) and p. 406, section 'Anomalous Variance', Figure 11
+      read_level: FULL
+      status: confirmed
+      verifier_note: p.406 'variance may become large in the neighborhood of a catastrophe' with two consequences (correlation
+        drops, new equilibrium); p.401 flag definition. No ratio defined. Matches.
+    estimand.reliability:
+      value: not reported in source
+      locator: van der Maas & Molenaar 1992, pp. 401, 406; whole text searched for reliab
+      read_level: FULL
+      status: confirmed
+      verifier_note: No reliability statement in the Anomalous Variance section or elsewhere on the topic. Matches.
+    estimand.controls:
+      value: not reported in source
+      locator: van der Maas & Molenaar 1992, p. 406 'Anomalous Variance'
+      read_level: FULL
+      status: confirmed
+      verifier_note: None stated. Matches.
+    estimand.estimator:
+      value: 'not reported in source; operationalisations cited, none defined as an estimator: drops in stability of individual
+        differences / changes in factorial structure (McCall, Eichorn & Hogarty 1977; McCall 1983), oscillations in response
+        patterns (Flavell & Wohlwill 1969, reanalysis of Uzgiris 1964 cross-sectional conservation data), inconsistencies
+        in verbal reports and gesture-speech discrepancies'
+      locator: van der Maas & Molenaar 1992, p. 406 'Anomalous Variance'
+      read_level: FULL
+      status: confirmed
+      verifier_note: McCall et al. 1977 / McCall 1983 (drops in stability, factorial structure), Flavell & Wohlwill 1969 reanalysis
+        of Uzgiris 1964 cross-sectional conservation data, verbal-report inconsistencies and gesture-speech discrepancies,
+        all cited not defined. Matches.
+  P1_gain_1101b:
+    estimand.reliability:
+      value: 'not reported in source: no test-retest, split-half or other reliability of the gain or of the first-action outcome
+        is computed. Reported instead: sampling uncertainty (95% percentile intervals, 200 learner bootstraps on TEST learners);
+        computational reproducibility (Laplace re-runs reproduce the original records within 6% of every threshold; the four
+        Eedi files rerun from the registry-verified answers.tsv pass every reproduction check, and an independent run on another
+        machine got the same files); and filter sensitivity (moment matching vs Laplace, GS1; figures of the learner-state analysis, not quoted here)'
+      locator: 'a separate study, ''Variants'' (intervals sentence); a separate study, ''The short answer'' (''The changes
+                 come from the step, not from drift''), ''Reproduction and CHANGE 1'', ''Original vs re-computed'' (Eedi
+                 outputs refreshed; table row GS1)'
+      read_level: FULL
+      status: confirmed
+      verifier_note: 'graph-state README: 95% percentile intervals over 200 learner bootstraps on TEST learners. filter-recheck
+                       README: Laplace re-runs within 6% of every threshold; Eedi files rerun from answers.tsv (MD5...)
+                       pass checks, independent run on another machine got the same files; GS1 numbers match table row
+                       exactly. Matches. Wording ''registry-verified'' is the README''s own.'
+  P1_share_1101b:
+    estimand.reliability:
+      value: 'not reported in source: no reliability coefficient of the share. Reported: 95% learner-bootstrap intervals (B
+        = 200) under moment matching and in the Laplace re-run, per corpus; the XES3G5M share moves partly through a change of selected rank between two nearly tied ranks (figures of the learner-state analysis, not quoted here)'
+      locator: 'a separate study, ''Original vs re-computed'', table row GS2; ''Limits'' (rank bullet)'
+      read_level: FULL
+      status: confirmed
+      verifier_note: Table row GS2 and Limits bullet reproduce every interval quoted, the Laplace intervals and the fixed-rank S2 reading in Limits; ranks 8 to 12 within 0.0001 nats in the short answer. Matches.
+    note: The ASSISTments GS2 interval is printed in filter-recheck's GS2 row; the record's uncertainty.source_se
+      says it is not quoted (not edited).
+  P3_d10:
+    estimand.reliability:
+      value: 'not reported in source as a value. Sala & Gobet 2016 corrected effect sizes for measurement error where reliability
+        coefficients were available: g'' = g / a, a = sqrt(reliability), applied to 31 of the 40 effect sizes; the reliabilities
+        themselves are not listed. Sala & Gobet 2017 reports none'
+      locator: 'Sala & Gobet 2016, Educational Research Review 18: Section 3.3 ''Effect size'', Eq. (5), p. 51; Sala & Gobet
+        2017 (PMC5724589) whole text searched'
+      read_level: FULL
+      status: confirmed
+      verifier_note: Sala & Gobet 2016 (LSE copy of published version) Eq.(5) g'=g/a, a=sqrt(reliability), applied to 31 effect
+        sizes (K=40 total), p.51; reliabilities not listed. 2017 PMC text has no reliability coefficients. Matches.
+    estimand.timing_lag:
+      value: 'post-test after programmes of 10 to 96 hours of chess instruction (3 of 24 studies ''Not Given''); post-test
+        timing after the end of instruction (immediate or delayed) not reported in source. Duration moderates: b = 0.0038
+        per hour, Q(1) = 3.89, p < .05, K = 35; >= 25 h g = 0.427 [0.271, 0.583], K = 23; < 25 h g = 0.303 [0.189, 0.417],
+        K = 12'
+      locator: 'Sala & Gobet 2016: Table 1 ''Hours'' column, p. 51; Section 4.1 ''Moderator analyses'', pp. 52-53'
+      read_level: FULL
+      status: confirmed
+      verifier_note: 'Table 1 Hours: 10 to 96, three ''Not Given'' of 24 studies; Section 4.1: b=0.0038, Q(1)=3.89, p<.05,
+        K=35; >=25h g=0.427 [0.271,0.583] K=23; <25h g=0.303 [0.189,0.417] (K=12 not rechecked by count). No post-test timing
+        reported. Matches.'
+    note: 'Bearing on existing mismatches (not edited): the 2017 chess figure 0.34 [0.24, 0.44] is the 2016 random-model estimate
+      g = 0.338 [0.242, 0.435] (p. 51), which is partly disattenuated for measurement error (31 of 40 effect sizes) and sets
+      a control group''s gain to 0 when it declined (p. 51); the harness d is an observed, uncorrected gain difference. Neither
+      is a declared mismatch in the record.'
+  P4_expert:
+    estimand.reliability:
+      value: not reported in source for the outcome measures; the only reliabilities given are of the meta-analysts' own coding
+        (inclusion Cohen's kappa 0.85; inter-rater reliability of coding 94.63%)
+      locator: 'Tetzlaff et al. 2025, Learning and Instruction 98, 102142: Section 6.3 ''Study selection'', p. 5; whole main
+        text searched for reliab'
+      read_level: FULL
+      status: confirmed
+      verifier_note: 'Tetzlaff et al. 2025 (pedocs copy): Cohen''s kappa 0.85 for inclusion decision and inter-rater reliability
+        94.63% for coding (Section 6.3); no outcome-measure reliability anywhere (single other ''reliab'' hit is ''found reliably'').
+        Matches.'
+    estimand.timing_lag:
+      value: 'not reported in source: inclusion required ''some form of quantitative learning outcome that was measured after
+        learners received instruction''; immediate versus delayed testing is neither coded nor a moderator (moderators: educational
+        status, domain, assessment of prior knowledge)'
+      locator: Tetzlaff et al. 2025, Section 6.2 criterion 3, p. 4; Section 6.4, p. 5
+      read_level: FULL
+      status: confirmed
+      verifier_note: 'Criterion 3 requires outcome ''measured after learners received instruction''; no immediate/delayed
+        coding or moderator (moderators: educational status, content area, prior-knowledge assessment). Matches.'
+    note: 'The full text was reachable this pass (pedocs, CC BY), so the record''s read_level ABSTRACT can be revised by the
+      main session. Facts bearing on existing fields (not edited): effect sizes are standardised mean differences computed
+      from the means, SDs and ns of learning outcomes in the four cells (post-instruction outcomes, not gains), with clubSandwich
+      cluster-robust SEs for dependency (Section 6.4, p. 5); high prior knowledge is a study-defined group (experimentally
+      induced, measured, or assumed from demographics such as grade level), sometimes a median split on a short knowledge
+      test (Sections 6.2, 8.2); Table 1 (p. 6) gives the primary stratum, j(k) = 2(4), high prior knowledge estimate -0.26.'
+summary:
+  checked: 21
+  confirmed: 21
+  corrected: 0
+  rejected: 0
+caveats: Sala & Gobet 2016 read via the LSE Research Online published version (same pagination, 46-57). Tetzlaff 2025 page
+  numbers are journal pages (PDF page minus cover). Online Appendix of Bursztyn & Jensen not read. Proposers' free-form 'note'
+  fields (existing-mismatch observations) were spot-checked (Table 1 primary -0.29/-0.26; 2016 g=0.338 [0.242,0.435]; bottom-quartile
+  population) and hold, but are not values.

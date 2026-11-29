@@ -1,0 +1,339 @@
+# Source-to-harness mapping fill, batch B (PLAYBOOK §4.1). claude/unspecified, 2026-11-04.
+# Blind: out/ not opened except out/audit/target-ages*.md. Every DOI below was resolved at api.crossref.org on
+# 2026-11-04 and its title and first author matched. read_level is THIS reader's level (a repo note read by another
+# agent counts as SECONDARY here). "(derived)" marks arithmetic of mine, not a figure the source prints.
+# Bands are not changed here; anything that looks wrong is under flags:.
+entries:
+  G4_wa:
+    source:
+      citation: "Fritz, T. M., González Cruz, H., Janke, S., & Daumiller, M. (2023). Elucidating the associations between achievement goals and academic dishonesty: A meta-analysis. Educational Psychology Review, 35(1), 33. https://doi.org/10.1007/s10648-023-09753-1"
+      locator: "Table 4 (p. 18 of 36), row Work-avoidance: n = 6 effect sizes, k = 3 studies, r = .190, 95% CI [.015, .354], 95% PI [-.246, .562]; text p. 19; Table 3 (p. 17) for the sample"
+      read_level: FULL
+      licence: "CC BY 4.0 (Crossref licence record; Freiburg / Augsburg repository copies)"
+    estimand:
+      population_age: "meta-analysis: 17 of 33 studies tertiary, 15 secondary, 1 primary (Table 3); the educational level of the 3 work-avoidance studies is not given in the main text (Online Resource 6, not read)"
+      unit: "Pearson r between a person's work-avoidance goal score and an academic-dishonesty score, across students"
+      instrument: "goals: self-report goal scales; dishonesty: 90% of all 163 effect sizes self-report, 5.5% intention, 4.3% behavioural (Table 3); the measure mix of the 6 work-avoidance effect sizes is not stated"
+      reliability: "not corrected for; scale reliability entered only as a moderator, non-significant (pp. 8, 20). Per-study alphas not reported in main text"
+      timing_lag: "cross-sectional (all but one study cross-sectional; p. 14)"
+      contrast: "none (a correlation)"
+      controls: "none (zero-order correlations)"
+      estimator: "three-level random-effects meta-analysis of Fisher-z correlations, back-transformed to r (metafor; pp. 14, 18)"
+      observed_or_latent: observed
+    harness:
+      statistic: "Pearson r over learners between the latent work-avoidance goal (goal_trait + goal_state, maths) and each learner's share of year-2 maths attempts that are answer-harvested (behav == 3: answering wrong on purpose to be shown the answer)"
+      function: patterns.v5b_patterns
+      mismatches:
+        - {field: instrument (predictor), harness: "latent goal, no measurement error", source: "self-report goal scale", handling: declared, conversion: none}
+        - {field: instrument (outcome), harness: "logged behaviour rate (harvest share of attempts)", source: "mostly self-reported dishonesty across behaviours (copying, plagiarism, exam cheating)", handling: declared, conversion: none}
+        - {field: observed_or_latent, harness: "latent goal against an observed rate", source: "observed against observed, uncorrected", handling: declared, conversion: "none applied; attenuation would lower the source r relative to a true-score r, so the harness's latent predictor reads high against it"}
+        - {field: unit (construct), harness: "one cheating route (answer harvesting in practice)", source: "academic dishonesty in general", handling: declared, conversion: none}
+        - {field: population_age, harness: "simulated ages 8.5-10.5", source: "mostly secondary and tertiary; 1 primary study in the whole meta", handling: declared, conversion: none}
+        - {field: estimator, harness: "one-population Pearson r", source: "meta-analytic mean of true effects over 3 studies", handling: declared, conversion: none}
+    uncertainty:
+      source_se: "95% CI [.015, .354], PI [-.246, .562] (Table 4); no SE printed"
+      reference_reliability: "unspecified: not reported in the main text for the work-avoidance studies"
+      declared_mismatch: "Harness correlates a true goal with a logged harvest rate in children; the source pools 3 studies of self-reported goals against mostly self-reported dishonesty in older students, uncorrected for unreliability."
+    basis: 'Fritz et al. 2023 full text (Freiburg repository PDF) pp. 8-9, 14, 16-19, 20, Tables 3-4; I2 §2.6; PREREGISTRATION.md
+             l.104; patterns.py l.545-569 (v5b_patterns: harvest = rate_of(beh == 3), G4_wa = corr(g[:, W.WA], harvest));
+             world.py l.149-150, l.1627 (harvest), l.1235 (goals)'
+  H1_bottom_1101b:
+    source:
+      citation: "Wood, H., & Wood, D. (1999). Help seeking, learning and contingent tutoring. Computers & Education, 33(2-3), 153-169. https://doi.org/10.1016/S0360-1315(99)00030-5"
+      locator: "§2.2 and §3.6 (as cited by reviews/2026-11-01-p1-sl1-h1-target-review.md, which read the full text); not checked by this reader"
+      read_level: SECONDARY
+      licence: "journal article, cited (Elsevier; Crossref licence: Elsevier TDM user licence)"
+    estimand:
+      population_age: "42 pupils aged 14-15, two UK secondary schools (J2 §1.5; p1-sl1-h1 review)"
+      unit: "per learner, probability that an error is followed by a help request (the next logged operation), averaged within group; Low group .11"
+      instrument: "QUADRATIC computer algebra tutor logs, two sessions; groups from an algebra pre-test"
+      reliability: "unspecified: no reliability reported for the pre-test or the log measure in the notes read"
+      timing_lag: "within session: the operation immediately after the error"
+      contrast: "Low vs High prior knowledge, median split of the pre-test (Low n = 20, High n = 22)"
+      controls: "none for this statistic; eleven High learners with no errors or nearly all self-corrected were excluded (per review)"
+      estimator: "group mean of learner-level conditional proportions; significance P < .02; no SE printed in the notes read"
+      observed_or_latent: observed
+    harness:
+      statistic: "per learner, share of engaged errors (not correct, not guess/gamed/harvested/protest) whose next attempt on the same component (or composite) on the same day has any help; mean over learners with at least one such error in the bottom half of a median split on the pre-test (ties to the bottom). Year-2 maths."
+      function: patterns.h1_help_after_error
+      mismatches:
+        - {field: timing_lag, harness: "next attempt on the same unit the same day; help is chosen before answering that attempt", source: "next logged operation on the same tutor step, help requestable at any time", handling: declared, conversion: none}
+        - {field: unit (denominator), harness: "engaged errors only, with a next attempt; unfollowed errors dropped", source: "all errors; no rapid-response or gaming filter", handling: declared, conversion: none}
+        - {field: controls (exclusions), harness: "learners with zero followed errors dropped", source: "learners with no errors or nearly all self-corrected dropped (High group)", handling: declared, conversion: none}
+        - {field: population_age, harness: "simulated ages 8.5-10.5", source: "ages 14-15", handling: declared, conversion: 'none; staged makes the level report-only
+                                                                                                                              and keeps top > bottom'}
+        - {field: instrument, harness: "model maths log; prior = the pre-test passed to v5b_patterns", source: "algebra tutor; algebra pre-test", handling: declared, conversion: none}
+        - {field: contrast (group size), harness: "about N/2 per half of the simulated cohort", source: "n = 20 Low", handling: declared, conversion: none}
+    uncertainty:
+      source_se: "unspecified: only P < .02 for the High-Low difference is reported in the notes read; no SE or CI"
+      reference_reliability: "unspecified: not reported in the notes read"
+      declared_mismatch: "Same statistic shape (per-learner P(help next | error), median split), but help in the model precedes an attempt rather than following an error, non-effortful errors are dropped, and the source is 14-15-year-olds on an algebra tutor; the level is age-transferred (staged report-only)."
+    basis: "reviews/2026-11-01-p1-sl1-h1-target-review.md §H1 (full text read there); J2-peers-teachers-help.md §1.5; out/audit/target-ages.md l.43, l.112; targets.py BANDS_1101B, passes_1101b, STAGED_OFF_AGE_1; patterns.py l.572-603 (h1_help_after_error)"
+  H1_top_1101b:
+    source:
+      citation: "Wood, H., & Wood, D. (1999). Help seeking, learning and contingent tutoring. Computers & Education, 33(2-3), 153-169. https://doi.org/10.1016/S0360-1315(99)00030-5"
+      locator: "§2.2 and §3.6 (per reviews/2026-11-01-p1-sl1-h1-target-review.md); not checked by this reader"
+      read_level: SECONDARY
+      licence: "journal article, cited (Elsevier)"
+    estimand:
+      population_age: "42 pupils aged 14-15, two UK secondary schools"
+      unit: "per learner, probability that an error is followed by a help request; High group .27"
+      instrument: "QUADRATIC computer algebra tutor logs; algebra pre-test"
+      reliability: "unspecified: not reported in the notes read"
+      timing_lag: "within session: the next logged operation"
+      contrast: "High vs Low prior knowledge, median split (High n = 22, of whom eleven with no errors or nearly all self-corrected were excluded, per review)"
+      controls: "none"
+      estimator: "group mean of learner-level conditional proportions; P < .02 for the difference"
+      observed_or_latent: observed
+    harness:
+      statistic: "as H1_bottom_1101b, for learners above the median of the pre-test"
+      function: patterns.h1_help_after_error
+      mismatches:
+        - {field: timing_lag, harness: "next attempt same unit same day; help chosen before answering", source: "next logged operation after the error", handling: declared, conversion: none}
+        - {field: unit (denominator), harness: "engaged errors with a next attempt", source: "all errors", handling: declared, conversion: none}
+        - {field: controls (exclusions), harness: "learners with zero followed errors dropped", source: "eleven High learners with no errors or near-total self-correction dropped", handling: declared, conversion: none}
+        - {field: population_age, harness: "8.5-10.5", source: "14-15", handling: declared, conversion: 'none; staged report-only'}
+        - {field: instrument, harness: "model maths log", source: "algebra tutor", handling: declared, conversion: none}
+    uncertainty:
+      source_se: "unspecified: no SE or CI in the notes read; the analysed High n after exclusions is not established"
+      reference_reliability: "unspecified"
+      declared_mismatch: "As H1_bottom_1101b."
+    basis: "as H1_bottom_1101b"
+  IL1_d1:
+    source:
+      citation: "Rohrer, D., Dedrick, R. F., & Stershic, S. (2015). Interleaved practice improves mathematics learning. Journal of Educational Psychology, 107(3), 900-908. https://doi.org/10.1037/edu0000001; with Brunmair, M., & Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators. Psychological Bulletin, 145(11), 1029-1052. https://doi.org/10.1037/bul0000209"
+      locator: "Rohrer 2015: abstract (ds 0.42 and 0.79); CI [.07, .77] and design from K49 (the article's table/page not recorded there). Brunmair & Richter: mathematical tasks g .34 [.11, .57], k 45 (K49 §2.3; the manuscript's table not recorded)"
+      read_level: "ABSTRACT (Rohrer 2015, OpenAlex); SECONDARY for its interval and design and for Brunmair & Richter (K49, which read both in full)"
+      licence: "journal articles, cited (APA)"
+    estimand:
+      population_age: "Grade 7, one Florida middle school, nine classes, n 126 (Rohrer 2015); Brunmair & Richter pooled, mostly adult and perceptual materials"
+      unit: "test score (proportion correct) difference, interleaved minus blocked, in SD units (Cohen's d)"
+      instrument: "unannounced classroom test on graph and slope problems (Rohrer 2015)"
+      reliability: "unspecified: not given in the notes or abstract read"
+      timing_lag: "1 day after a review session that followed about 3 months of practice (12 problems of each kind over 10 assignments)"
+      contrast: "interleaved vs blocked; one kind interleaved and the other blocked, counterbalanced within student; delay (1 vs 30 days) randomised within class"
+      controls: "a common review session equating the delay from the last practice problem to the test; spacing not equated (the authors say spacing is larger under interleaving)"
+      estimator: "Cohen's d; which SD forms the denominator in a within-student contrast is not established"
+      observed_or_latent: observed
+    harness:
+      statistic: "(mean interleaved - mean blocked) / SD over all learners (ddof 1) of a composite score: two 40-item CR tests (chess, typing; four components each) one day after one session of 6 practice attempts per component, blocked (cued) vs interleaved (uncued), arms assigned between learners"
+      function: patterns.il_interleaving
+      mismatches:
+        - {field: instrument (materials), harness: "chess and typing components, similarity as drawn", source: "maths problem kinds (graph, slope)", handling: declared, conversion: none}
+        - {field: contrast (design), harness: "between learners, all four components in one schedule", source: "within student, one kind each way", handling: declared, conversion: none}
+        - {field: estimator (d denominator), harness: "SD over all learners, arms pooled (includes the arm difference)", source: "unspecified in what was read", handling: declared, conversion: none}
+        - {field: timing_lag, harness: "1 day after a single practice session, no review", source: "1 day after a review that closes 3 months of practice", handling: declared, conversion: none}
+        - {field: controls, harness: "no review; spacing not equated", source: "review equates delay; spacing not equated", handling: declared, conversion: none}
+        - {field: population_age, harness: "8.5-10.5", source: "Grade 7; meta pooled; on-age Taylor & Rohrer 2010 Grade 4 d 1.21", handling: declared, conversion: 'none (staged stands_disclosed_transfer)'}
+    uncertainty:
+      source_se: "Rohrer 2015 1-day d .42, 95% CI [.07, .77] (K49); Brunmair & Richter maths g .34, 95% CI [.11, .57]"
+      reference_reliability: "unspecified: not in the notes read"
+      declared_mismatch: "The band is from Grade 7 within-student maths practice over three months and a meta of mostly adult materials; the harness runs one session of chess and typing components between learners, with a total-SD d. Similarity, the source's main moderator, is not matched."
+    basis: 'Rohrer et al. 2015 abstract (OpenAlex); K49 §2.1, §2.3 and the Rohrer 2015 record (l.41-51, l.173); L1 l.414-416;
+             reviews/2026-11-04-off-age-blind-review-batch2.md §2; PREREGISTRATION.md l.187; patterns.py l.1090-1136 (il_interleaving:
+             IL1_d{lag} = (s[a].mean() - s[~a].mean()) / s.std(ddof=1))'
+  KPa_intuitive:
+    source:
+      citation: "Steinberg, R. N., & Sabella, M. S. (1997). Performance on multiple-choice diagnostics and complementary exam problems. The Physics Teacher, 35(3), 150-155. https://doi.org/10.1119/1.2344625; as reported by Bao, L., & Redish, E. F. (2006). Model analysis: Representing and assessing the dynamics of student learning. Physical Review Special Topics - Physics Education Research, 2(1), 010103. https://doi.org/10.1103/PhysRevSTPER.2.010103"
+      locator: "Bao & Redish preprint (arXiv physics/0207069) pp. 5-6: everyday elevator item 54% correct, 36% chose the 'cable force greater than gravity' answer; N not given there (N = 28 per Redish 2003 via K16 §2.1)"
+      read_level: SECONDARY
+      licence: "Steinberg & Sabella: journal article, cited (AIP), not obtained; Bao & Redish 2006: CC BY 3.0"
+    estimand:
+      population_age: "university: first-semester calculus-based physics, engineering students, University of Maryland (K16 §2.1; target-ages-verified)"
+      unit: "share of wrong answers on ONE everyday-framed item (FCI Newton's-first-law elevator item) that are the intuitive answer: 36 of 46 points (= .78, derived)"
+      instrument: "FCI multiple-choice item, ungraded, last week of class (K16 §2.1)"
+      reliability: "unspecified: single item, none reported"
+      timing_lag: "end of the course, after instruction"
+      contrast: "none for this statistic (the paired exam item belongs to KPa_diff)"
+      controls: none
+      estimator: "item response share, one class section"
+      observed_or_latent: observed
+    harness:
+      statistic: "at year end on a branch, over every misconception component with at least two items of each framing: count of everyday-framed trap-item answers of the intuitive kind divided by the count of everyday-framed wrong answers, pooled over components and all learners"
+      function: patterns.kp_end
+      mismatches:
+        - {field: unit (items), harness: "pooled over all everyday trap items of 10-11 components", source: "one item", handling: declared, conversion: none}
+        - {field: population_age, harness: "8.5-10.5", source: "university engineering students", handling: declared, conversion: 'none (staged: Years 4-5 student-level shares
+                                                                                                                                    about .8 are a different statistic)'}
+        - {field: instrument, harness: "Instrument(True, 5, 1, 1) when INSTR_2C (5-option MC with one keyed and one lure option)", source: "5-option FCI item", handling: declared, conversion: none}
+        - {field: unit (domain), harness: "school maths misconception components", source: "Newton's first law", handling: declared, conversion: none}
+    uncertainty:
+      source_se: "unspecified: none printed; with N = 28 about 13 errors, binomial SE about .11 on .78 (derived)"
+      reference_reliability: "unspecified"
+      declared_mismatch: "A floor of .60 under one item's .78 in one university section; the harness pools many items, domains and younger learners."
+    basis: 'Bao & Redish arXiv physics/0207069 pp. 5-6 (read); K16-target-sources.md §2.1 (slides, Saul 1998, Redish 2003);
+             K1 row K1-a (l.254) and Unverified (l.270); PREREGISTRATION.md l.241; patterns.py l.1282-1330 (kp_end: KPa_intuitive
+             = intu / max(n_err, 1)); patterns.py INSTRUMENT'
+  KPg_gap:
+    source:
+      citation: "diSessa, A. A., Gillespie, N. M., & Esterly, J. B. (2004). Coherence versus fragmentation in the development of the concept of force. Cognitive Science, 28(6), 843-900. https://doi.org/10.1207/s15516709cog2806_1"
+      locator: "abstract (subjects 'changed answers systematically based on these features'); sample from §4.2 per target-ages-verified.md"
+      read_level: "ABSTRACT (this reader; publisher PDF blocked). target-ages-verified.md records an earlier FULL read of §4.2"
+      licence: "journal article, cited (Wiley)"
+    estimand:
+      population_age: "30 interviewees, preschool (mean 5;1) to high school (15;11), none had taken physics (target-ages-verified, §4.2)"
+      unit: "unspecified: the source reports qualitative coding of answer changes across contexts; no agreement statistic in the abstract or the notes read"
+      instrument: "clinical interviews about force across contexts"
+      reliability: "unspecified: coder agreement not in what was read"
+      timing_lag: "within one interview"
+      contrast: "answers across context features (qualitative)"
+      controls: "unspecified"
+      estimator: "unspecified: qualitative"
+      observed_or_latent: observed
+    harness:
+      statistic: "at year end, per misconception component: agreement (same intuitive/not indicator) between the two school-framed items and between the two everyday-framed items, averaged, minus agreement across framings (item 1 school vs item 1 everyday, item 2 vs item 2), averaged over components; read on its own branch on CR when INSTR_2C"
+      function: patterns.kp_end
+      mismatches:
+        - {field: unit, harness: "within-minus-across agreement of a binary answer kind", source: "qualitative judgement of systematic context dependence", handling: declared, conversion: none}
+        - {field: instrument, harness: "CR items, two per framing", source: "interviews", handling: declared, conversion: none}
+        - {field: population_age, harness: "8.5-10.5", source: "about 5-16 (no subgroup mean in 8-11)", handling: declared, conversion: none}
+        - {field: unit (domain), harness: "maths misconception components", source: "force", handling: declared, conversion: none}
+    uncertainty:
+      source_se: "unspecified: no quantity reported"
+      reference_reliability: "unspecified"
+      declared_mismatch: "Direction-only source: the .15 floor is a judgement (PREREGISTRATION l.244, K1 l.276), not an estimate."
+    basis: 'diSessa et al. 2004 abstract (OpenAlex); K1 §2.2 (l.109-115), row K1-g (l.260), Unverified (l.276); out/audit/target-ages-verified.md
+             l.40; PREREGISTRATION.md l.244; patterns.py l.1282-1327 (kp_end: within / across, KPg_gap)'
+  LA_diff:
+    source:
+      citation: "Breuer, S., Scherndl, T., & Ortner, T. M. (2023). Effects of response format on achievement and aptitude assessment results: multi-level random effects meta-analyses. Royal Society Open Science, 10(5), 220456. https://doi.org/10.1098/rsos.220456"
+      locator: "Table 3 (moderation analyses A), stem-equivalency: total k 242, d_av -0.52 (non-stem k 61, -0.88; d_diff -0.36, p .004); quantitative knowledge G_q stem-equivalent k 105, -0.62; Table 6 G_q by age 6-10 -0.46 (k 16), 11-14 -0.45 (k 72), 15-17 -0.70 (k 25); Table 2 overall -0.65 [-0.78, -0.53]"
+      read_level: FULL
+      licence: "CC BY (Royal Society Open Science, gold open access; Europe PMC PMC10154931)"
+    estimand:
+      population_age: "pooled; 54% school, 40% university records; ages grouped from school grade (6-10, 11-14, 15-17, 18+)"
+      unit: "d_av = mean difference (OE - CE) / average of the two SDs (Lakens), per effect size"
+      instrument: "achievement and aptitude tests, open-ended vs closed-ended versions; stem-equivalent subset"
+      reliability: "unspecified: not corrected and not reported per study"
+      timing_lag: "same sitting or same assessment (within designs 78%)"
+      contrast: "open-ended minus closed-ended (negative = CE easier)"
+      controls: "none (moderator subsets)"
+      estimator: "multi-level random-effects meta-analysis; moderator subsets by meta-regression"
+      observed_or_latent: observed
+    harness:
+      statistic: "(mean MC score - mean CR score) / sqrt of the mean of the two score variances, over learners, same learners and same items in both formats (form 6101, MC4), at year end on a branch"
+      function: patterns.la_formats
+      mismatches:
+        - {field: contrast (sign), harness: "MC - CR (positive = MC easier)", source: "OE - CE (negative = CE easier)", handling: conversion, conversion: "harness = -source; the band .27-.77 is the sign-flipped .52 +/- .25"}
+        - {field: estimator (SD), harness: "root mean square of the two SDs", source: "arithmetic mean of the two SDs", handling: declared, conversion: "none; negligible when SDs are close"}
+        - {field: instrument (length), harness: "40 items with HARNESS_1101 = 0 (20 when 1)", source: "studies' own lengths", handling: declared, conversion: "none; longer test raises an observed-score d (c4-la-ee1 review)"}
+        - {field: unit (domain), harness: "maths only", source: "all domains pooled for -.52; G_q stem-equivalent -.62", handling: declared, conversion: none}
+        - {field: population_age, harness: "8.5-10.5", source: "pooled; G_q ages 6-10 -.46", handling: declared, conversion: none}
+    uncertainty:
+      source_se: "unspecified for the stem-equivalent subset: Table 3 gives k, d and the moderator p only; overall d_av CI [-0.78, -0.53] (Table 2)"
+      reference_reliability: "unspecified: not reported"
+      declared_mismatch: "Band from all-domain stem-equivalent items; the harness is maths at age 9-10 (G_q stem-equivalent -.62 and G_q 6-10 -.46 both inside), with a 40-item form and an RMS SD."
+    basis: "Breuer et al. 2023 full text (Europe PMC XML): §2 effect sizes (d_av formula), §3.1.3, Tables 2, 3, 6; reviews/2026-10-31-c4-la-ee1-target-review.md §LA; targets.py CORRECTED LA_diff; patterns.py l.921-938 (la_formats)"
+  LA_r:
+    source:
+      citation: "Rodriguez, M. C. (2003). Construct equivalence of multiple-choice and constructed-response items: A random effects synthesis of correlations. Journal of Educational Measurement, 40(2), 163-184. https://doi.org/10.1111/j.1745-3984.2003.tb01102.x"
+      locator: "abstract: 29 studies, 56 correlations corrected for attenuation; stem-equivalent mean correlation 'approaches unity'. No number in the abstract; the full text's table was not reached"
+      read_level: ABSTRACT
+      licence: "journal article, cited (Wiley)"
+    estimand:
+      population_age: "unspecified: the abstract gives no ages (target-ages-verified)"
+      unit: "correlation between MC and CR scores of the same persons, corrected for attenuation (true-score r)"
+      instrument: "MC and CR items in both formats; stem-equivalent subset"
+      reliability: "used for the correction; the reliability coefficients used are not given in the abstract"
+      timing_lag: "unspecified: not in the abstract"
+      contrast: "none (a correlation); stem-equivalent vs non-stem-equivalent as moderator"
+      controls: none
+      estimator: "random-effects synthesis of disattenuated correlations"
+      observed_or_latent: "latent (disattenuated)"
+    harness:
+      statistic: "Pearson r over learners of mean MC score and mean CR score on the same items, divided by sqrt of the product of the two Spearman-Brown split-half (odd/even items) reliabilities"
+      function: patterns.la_formats
+      mismatches:
+        - {field: reliability, harness: "split-half, Spearman-Brown, odd/even items, on the same sitting", source: "the correction's reliability type unspecified in the abstract", handling: declared, conversion: none}
+        - {field: instrument (length), harness: "40 items when HARNESS_1101 = 0, 20 when 1", source: "studies' own", handling: declared, conversion: none}
+        - {field: population_age, harness: "8.5-10.5", source: "unspecified", handling: declared, conversion: none}
+        - {field: unit (domain), harness: maths, source: "mixed domains", handling: declared, conversion: none}
+    uncertainty:
+      source_se: "unspecified: no estimate or interval in the abstract"
+      reference_reliability: "unspecified"
+      declared_mismatch: "Band '>= .90' is a reading of 'approaches unity'; this reader saw no printed value. Breuer 2023 G_q uncorrected r .85 [.67, 1.00] (Table 4) is the nearest printed figure."
+    basis: "Rodriguez 2003 abstract (OpenAlex); K3 §2.1; out/audit/target-ages-verified.md l.27; Breuer 2023 Table 4 (G_q row); patterns.py l.915-929 (halves, la_formats)"
+  LC_rho:
+    source:
+      citation: "Kibble, J. D., & Johnson, T. (2011). Are faculty predictions or item taxonomies useful for estimating the outcome of multiple-choice examinations? Advances in Physiology Education, 35(4), 396-401. https://doi.org/10.1152/advan.00062.2011"
+      locator: "abstract: no significant correlation between item cognitive level and actual student scores, rho = -0.09, P = 0.14; 300 items (full text not reached)"
+      read_level: ABSTRACT
+      licence: "journal article, cited (American Physiological Society)"
+    estimand:
+      population_age: "upper-level undergraduate human physiology course"
+      unit: "Spearman rho over items between faculty-assigned cognitive level (knowledge, comprehension, application) and item score (proportion correct)"
+      instrument: "multiple-choice examination items; levels assigned by eight faculty before the exams"
+      reliability: "exam Cronbach's alpha .70-.92 (abstract); reliability of the level labels not reported"
+      timing_lag: "course examinations"
+      contrast: "none (a rank correlation over items)"
+      controls: none
+      estimator: "Spearman rho"
+      observed_or_latent: observed
+    harness:
+      statistic: "Spearman-type rho over practised short items with at least 30 first attempts, between item level (0 = MC, 1 = recall CR, 2 = applied CR) and difficulty -logit of first-attempt proportion correct; ties broken by a fixed random jitter. With HARNESS_1104 = 1 the verdict reads LC_rho_cr_mid instead (levels 1-2 only, midranks)"
+      function: patterns.lc_levels
+      mismatches:
+        - {field: contrast (sign), harness: "rank with difficulty (higher = harder)", source: "rank with score (higher = easier)", handling: conversion, conversion: "harness rho = -source rho; the source's -0.09 is +0.09 in the harness direction"}
+        - {field: instrument (format), harness: "level 0 is the MC format, so LC_rho mixes format with level (HARNESS_1104 = 0)", source: "all items MC", handling: declared, conversion: "LC_rho_cr_mid (CR only) from the next registration"}
+        - {field: unit (levels), harness: "two levels within CR (recall, applied)", source: "three levels", handling: declared, conversion: none}
+        - {field: estimator (ties), harness: "random tie-breaks in LC_rho (shrinks rho by about .79 at two levels, lc-z1 review)", source: "ordinary Spearman", handling: declared, conversion: "midrank in LC_rho_cr_mid"}
+        - {field: instrument (difficulty), harness: "first attempts in practice logs, non-random exposure", source: "common exam p-values", handling: declared, conversion: none}
+        - {field: instrument (level), harness: "true generating level", source: "faculty labels with their own error", handling: declared, conversion: none}
+        - {field: population_age, harness: "8.5-10.5, maths", source: "undergraduates, physiology", handling: declared, conversion: none}
+    uncertainty:
+      source_se: "unspecified: abstract gives rho -0.09 and P = 0.14 only"
+      reference_reliability: "exam alpha .70-.92; level-label reliability unspecified"
+      declared_mismatch: "Default LC_rho is a format contrast as much as a level contrast; the CR-only midrank key fixes that from the next registration. Levels two of three; true levels against faculty labels."
+    basis: "Kibble & Johnson 2011 abstract (OpenAlex); K3 §4.2; reviews/2026-11-04-lc-z1-harness-review.md §LC; targets.py STAGED_OFF_AGE_1; patterns.py l.970-991 (lc_levels), l.2329 (pass rule)"
+  LF_rt:
+    source:
+      citation: "Koedinger, K. R., Corbett, A. T., & Perfetti, C. (2012). The Knowledge-Learning-Instruction framework: Bridging the science-practice chasm to enhance robust student learning. Cognitive Science, 36(5), 757-798. https://doi.org/10.1111/j.1551-6709.2012.01245.x (pattern K3-i; the PR names no source beyond K3-i)"
+      locator: "quote 'Even after a KC is learned enough to produce accurate responses, memory and fluency-building processes continue, leading to fast and effortless performance' (K3 §5.1); page not recorded"
+      read_level: SECONDARY
+      licence: "journal article, cited (Wiley)"
+    estimand:
+      population_age: "unspecified: a theoretical framework, no sample"
+      unit: "unspecified: direction only (response time keeps falling after accuracy saturates); no quantity"
+      instrument: "unspecified"
+      reliability: "unspecified"
+      timing_lag: "unspecified"
+      contrast: "unspecified"
+      controls: "unspecified"
+      estimator: "unspecified"
+      observed_or_latent: "unspecified"
+    harness:
+      statistic: "over learner-component sequences of unaided, engaged maths attempts with at least 70 attempts: find the first 10-attempt window with accuracy > .9; median RT of attempts 41-50 after it divided by median RT of the next 10, minus 1; median over sequences"
+      function: patterns.lf_fluency
+      mismatches:
+        - {field: unit, harness: "relative change in median RT over 40 attempts", source: "direction only", handling: declared, conversion: none}
+    uncertainty:
+      source_se: "unspecified: no quantity"
+      reference_reliability: "unspecified"
+      declared_mismatch: "Direction-only source; the -.10 edge is judgement (K3 Unverified l.260)."
+    basis: 'K3-recall-recognition-transfer.md §5.1, row K3-i (l.247), Unverified (l.260); I3 §8.2-8.3 (power-law speed-up,
+             abstracts); PREREGISTRATION.md l.184; patterns.py l.1036-1056 (lf_fluency)'
+flags:
+  - key: LC_rho
+    problem: "Direction error in the LC/Z1 harness review's disclosure, not in the band. The review says the model 'passes with the opposite sign to the source, outside its interval' and places the source at about -.20 to +.02. The source's rho is level against SCORE; the harness's is level against DIFFICULTY (-logit p), so the source's -0.09 reads as +0.09 in the harness direction (interval about -.02 to +.20 by the review's own arithmetic). A positive harness rho near +.145 agrees with the source's sign. Staged STAGED_OFF_AGE_1 (0, inf) already reads Ilhan's r with proportion correct this way; the disclosure (b) should be corrected before it is carried."
+    evidence: "Kibble & Johnson 2011 abstract ('item cognitive level and ... actual student scores (rho = -0.09)'); patterns.py lc_levels diff = -log((c + .5) / (n - c + .5)); reviews/2026-11-04-lc-z1-harness-review.md §LC items 3-4(b)"
+  - key: LC_rho
+    problem: "Registered key computes a different estimand: with HARNESS_1104 = 0 the verdict reads LC_rho, whose level 0 is the MC format, so it measures format difficulty as well as level. Known; the fix (LC_rho_cr_mid) is approved for the next registration."
+    evidence: "patterns.py l.2329 (inside('LC_rho', r['LC_rho_cr_mid'] if HARNESS_1104 else r['LC_rho'])); lc_levels comment 'level 0 is the MC format'"
+  - key: IL1_d1
+    problem: "Harness estimand differs from the band's sources in materials and design: chess and typing components in one between-learner session against within-student Grade 7 maths practice over three months (Rohrer 2015) and a mostly adult meta; similarity, the meta's main moderator, is unmatched, and the on-age study (Taylor & Rohrer 2010, similar kinds, spacing equated) gives d 1.21 above the .70 edge. As staged, this is a transfer, not a validation."
+    evidence: "patterns.py il_interleaving; K49 §2.1, §2.3, Rohrer 2015 record; targets.py STAGED_OFF_AGE_2 IL1_d1"
+  - key: KPg_gap
+    problem: "Band does not follow from a source quantity: diSessa et al. 2004 report qualitative, systematic answer changes and no agreement statistic; the .15 floor is declared judgement."
+    evidence: 'PREREGISTRATION.md l.244 (''band by judgement''); K1 l.276; diSessa et al. 2004 abstract'
+  - key: LF_rt
+    problem: "Band does not follow from a source quantity: K3-i rests on KLI 2012's direction only; the -.10 edge is judgement, and the PR row names no study."
+    evidence: 'PREREGISTRATION.md l.184 (source ''K3-i''); K3 l.247, l.260'
+  - key: LA_r
+    problem: "The '>= .90' edge has no printed value behind it in what was read: Rodriguez 2003's abstract says only 'approaches unity'; the nearest printed figure (Breuer 2023 G_q) is uncorrected .85. Needs a full-text read of Rodriguez's stem-equivalent estimate."
+    evidence: "Rodriguez 2003 abstract; Breuer 2023 Table 4"
+  - key: KPa_intuitive
+    problem: "Band rests on one item in one section (36 of 46 error points, N 28 per Redish); the harness pools all everyday trap items. Minor: the floor sits well below the single value, so it is lenient rather than wrong."
+    evidence: "Bao & Redish arXiv physics/0207069 pp. 5-6; K16 §2.1"
+  - key: G4_wa
+    problem: "Minor: band .08-.30 is narrower than the source's own 95% CI [.015, .354] (k = 3; PI -.246 to .562), and the harness's latent predictor would read above an attenuated self-report r."
+    evidence: "Fritz et al. 2023 Table 4"

@@ -1,0 +1,71 @@
+diff --git a/studies/simulation/whole-model/diag/known_answers.py b/studies/simulation/whole-model/diag/known_answers.py
+index..d8ac2d1 100644
+--- a/studies/simulation/whole-model/diag/known_answers.py
++++ b/studies/simulation/whole-model/diag/known_answers.py
+@@ -569,6 +569,57 @@ elif B2_SOURCE_DESIGN and SPECS is not SPECS_A0:
+     CONTRASTS = [(c[0], "B2SRC") + tuple(c[2:]) if c[0] in ("B2", "B3") else c for c in CONTRASTS]
+ 
+ 
++# Fix-queue row 248 (diag/row248_similarity_ka.py; staged, default off = the battery as it stands): SIM1, the SIGN
++# of the category-similarity moderator of interleaving (Brunmair & Richter 2019, Psychological Bulletin 145(11),
++# 1029-1052, doi:10.1037/bul0000209, Table 3, p. 1043: the interleaving benefit rises with rated between-category
++# similarity; diag/SOURCE-CHECKS.md "Row 93"). Sign only and reported only for V1: the coefficients are g per unit
++# of a standardised material rating with no SEs printed, so there is no size to score. SIM1 is not a contrast but a
++# slope: B5's design run on J triples whose two pair similarities are redrawn at the design's start
++# (diag/row240_similarity_gradient.py grad_readout, mode redraw), scored by sim_sign. It is never in SPECS, CONTRASTS or
++# PUBLISHED (asserted after PUBLISHED is built), so it cannot enter Z, a size band or any verdict that gates.
++SIM_SIGN_IN_BATTERY = False
++SIM1 = {"id": "SIM1", "design": "B5", "x": "interleaved", "y": "blocked", "check": "immediate", "group": "all",
++        "expected": "+", "size": None, "role": "reported only, sign only", "J": 12, "k": 3.0,
++        "readout": "diag/row240_similarity_gradient.py:grad_readout, mode redraw",
++        "source": "Brunmair & Richter 2019, doi:10.1037/bul0000209, Table 3, p. 1043 (between-category similarity: +)"}
++SIGN_ONLY = {}
++
++
++def sim_sign(stats, k=None):
++    """SIM1 on grad_readout records (one stats dict per seed, each with reps [{x, g}]): per seed (the stratum) the OLS
++    slope of g_j on the triple's similarity x_j; b = mean over seeds, SE = seed SD / sqrt(S), sign at k SE (SIM1["k"]).
++    Where every x_j is equal (SIM_MAX 0) the slope is undefined: NO VARIATION, sign not reproduced."""
++    import numpy as np
++    k = SIM1["k"] if k is None else k
++    S = len(stats)
++    if all(len({r["x"] for r in s["reps"]}) == 1 for s in stats):
++        g = np.array([s["reps"][0]["g"] for s in stats], float)
++        out = {"label": "NO VARIATION", "g_mean": float(g.mean()), "g_se": float(g.std(ddof=1) / np.sqrt(S)), "n": S}
++        out["verdict"] = (f"SIM1 (REPORTED ONLY, SIGN ONLY): NO SIMILARITY VARIATION: SIGN NOT REPRODUCED (g "
++                          f"{out['g_mean']:+.3f}, SE {out['g_se']:.3f}, the same for every triple)")
++        return out
++    per = []
++    for s in stats:
++        x = np.array([r["x"] for r in s["reps"]], float)
++        y = np.array([r["g"] for r in s["reps"]], float)
++        xc = x - x.mean()
++        per.append(float((xc * (y - y.mean())).sum() / float((xc ** 2).sum())))
++    v = np.asarray(per)
++    b, se = float(v.mean()), float(v.std(ddof=1) / np.sqrt(S))
++    sign = "+" if b > k * se else ("-" if b < -k * se else "0")
++    label = {"+": "RISES", "-": "FALLS", "0": "FLAT"}[sign]
++    core = f"(slope {b:+.3f} g per unit similarity, SE {se:.3f}, {S} seeds x {len(stats[0]['reps'])} triples)"
++    tail = {"RISES": "SIGN REPRODUCED (Brunmair & Richter 2019: +)", "FLAT": "SIGN NOT REPRODUCED",
++            "FALLS": "SIGN NOT REPRODUCED (WRONG DIRECTION)"}[label]
++    return {"label": label, "b": b, "se": se, "sign": sign, "k": k, "per_seed": per, "n": S,
++            "verdict": f"SIM1 (REPORTED ONLY, SIGN ONLY): {label} {core}: {tail}"}
++
++
++if SIM_SIGN_IN_BATTERY:
++    SIGN_ONLY = {"SIM1": SIM1}
++    REPORTED_ONLY = REPORTED_ONLY | {"SIM1"}
++
++
+ # ------------------------------------------------------------------------------------------------ setup / patch
+ 
+ 
+@@ -1094,6 +1145,8 @@ assert set(PUBLISHED) == {"B1", "B2", "B3", "B4", "B5", "B6_novice", "B6_reversa
+ assert set(PUBLISHED_SENS) == {"B1"}, sorted(PUBLISHED_SENS)
+ # B1 and B2 are the 16 Nov values exactly (the same computations; joint_fit.py's Amendment 3 reads _B1_SE, _B2_D, _B2_SE)
+ assert PUBLISHED["B1"][:3] == (0.69, _B1_SE, 0.25) and PUBLISHED["B2"][:3] == (_B2_D, _B2_SE, 0.25), (PUBLISHED["B1"], PUBLISHED["B2"])
++# Row 248: a sign-only known answer never carries a size, a contrast or a design of its own.
++assert not set(SIGN_ONLY) & (set(PUBLISHED) | set(PUBLISHED_SENS) | {c[0] for c in CONTRASTS} | set(SPECS)), SIGN_ONLY
+ # Entry scripts whose own pre-registration names the A0 values (docstring): they read PUBLISHED_A0.
+ A0_READERS = ("joint_fit.py",)
+ if Path(sys.argv[0] if sys.argv and sys.argv[0] else "").name in A0_READERS:

@@ -1,0 +1,998 @@
+# Claims in (X, C, G) form: the sizes the simulator uses, each with its primary check (ontology/ONTOLOGY.md).
+#
+# A claim says that X (a design variable and its direction) was observed under conditions C (population, age, task,
+# setting) with a size on goal G (an outcome and its horizon). One claim is one estimate at the grain the source
+# reports it (learning-wiki observations/SCHEMA.md's governing rule): a pooled estimate stays one claim, a subgroup
+# the simulator uses is a claim of its own, and claims from one source share `source.key`.
+#
+# Written 16 Nov 2026 from diag/SOURCE-CHECKS.md, the record of the primary reads made that day. Nothing here was read
+# again from the papers: every printed number below is SOURCE-CHECKS.md's, and every location is the one it gives.
+# Where SOURCE-CHECKS records nothing for a field the value is `not established` (nobody recorded it) or
+# `unreported` (the source was read and does not say), never a guess (the wiki's absent/unreported discipline).
+# A value computed from printed numbers says so in `computed_from`; ontology/check.py recomputes it.
+#
+# primary_check is an agent's read of the primary source: machine-confirmed in the wiki's trust tiers, never a
+# human `verified:` (only David writes that). `status: checked` requires a location; `status: not-checked` marks a
+# source the simulator uses whose primary has not been read (CLAUDE.md: "wiki-sourced, unverified"); those are listed
+# at the end so the gap is visible, not hidden.
+#
+# used_by kinds: known-answer (diag/known_answers.py PUBLISHED / PUBLISHED_SENS / PUBLISHED_A0, CONTRASTS),
+# constant (a literal in a named file, read by AST), rival (rival_audit.yaml id), candidate-known-answer (a fix-queue
+# row, no code yet), band (a known-answer size band), row (a fix-queue row), context (a checked estimate that bears on a
+# known answer without setting it). For a known answer, `size` is the value the code carries, oriented as the contrast;
+# `spread` and `widening` the code's, with their basis.
+#
+# SINCE FIX-QUEUE ROW 175 (17 Nov 2026) THIS FILE IS THE SOURCE: diag/known_answers.py builds PUBLISHED and
+# PUBLISHED_SENS from the known-answer entries here (ontology/check.py published_tables()), with `basis` as the
+# basis string. `size_source: claim` / `spread_source: claim` mean the code takes the claim's own value at full
+# precision (recomputed from computed_from where a rule gives it, else as stated); the printed `size`/`spread` beside
+# them must agree to their printed precision (check.py checks). PUBLISHED_A0 entries record joint_fit.py's registration
+# and are not read by the code from here.
+#
+# Coder: claude/unspecified (one agent session, 16 Nov 2026), transcribing SOURCE-CHECKS.md. The (X, C, G) split and
+# the wording of each X and G are model-coded, single reader, not validated.
+
+schema_version: 0
+written: 2026-11-16
+coder: claude/unspecified (one agent session, 16 Nov 2026)
+record: diag/SOURCE-CHECKS.md
+size_types:
+  g: Hedges' g, between groups (or pooled across designs in a meta-analysis)
+  d: Cohen's d, between groups
+  paired_d: d from a within-participant contrast (not comparable to a between-groups d)
+  ratio: proportion correct in the index arm divided by the reference arm
+  difference: index minus reference, in the outcome's own units
+  parameter: a fitted model constant, not an effect
+  r: Pearson correlation across learners (or across split halves)
+
+claims:
+
+# ------------------------------------------------------------------------------------------------ testing (B1)
+- id: testing-vs-restudy-delayed-rowland-2014
+  status: checked
+  source: {key: rowland-2014, citation: "Rowland 2014, Psychological Bulletin 140(6)", doi: 10.1037/a0037559, design: meta-analysis (random effects)}
+  wiki: {pending: ingest}
+  X: {variable: retrieval practice (testing), index: testing, reference: restudy, direction: "+"}
+  C:
+    population: mixed samples; college samples dominate the meta-analysis (college g .49, k 136; other samples g .59, k 23)
+    age: not established
+    task: pooled across materials (not established per study)
+    setting: not established
+  G: {outcome: final retention test, horizon: retention interval of at least 1 day}
+  size: {value: 0.69, type: g, interval: [0.56, 0.81], interval_type: 95% CI, se: 0.064, k: 56, n: not established,
+         computed_from: {se_from_ci: [0.56, 0.81]}}
+  location: Table 1, p. 13 (online-first PDF)
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "Table 1, p. 13 (online-first PDF)", tier: machine-confirmed}
+  used_by:
+    - {kind: known-answer, ref: B1, table: PUBLISHED, size: 0.69, spread: 0.064, spread_source: claim, spread_basis: "CI half-width / 1.96",
+       widening: 0.25, widening_reason: "adults and prose against ages 8-11 maths (judgement)", band: [0.25, 0.8], expectation: "+", check: delayed_7,
+       basis: "Rowland 2014 Table 1 p. 13: g .69 [.56, .81], k 56, retention interval >= 1 day (B1 reads 7 d; the pooled .50, p. 12, is PUBLISHED_SENS); spread = CI half-width / 1.96; widening .25: adults and prose vs ages 8-11 maths (judgement). Checked against the paper (SOURCE-CHECKS.md)"}
+  note: B1 reads its contrast at 7 days, so this delay-matched estimate replaced the pooled .50 (source amendment, row 85).
+
+- id: testing-vs-restudy-pooled-rowland-2014
+  status: checked
+  source: {key: rowland-2014, citation: "Rowland 2014, Psychological Bulletin 140(6)", doi: 10.1037/a0037559, design: meta-analysis (random effects)}
+  wiki: {pending: ingest}
+  X: {variable: retrieval practice (testing), index: testing, reference: restudy, direction: "+"}
+  C: {population: as testing-vs-restudy-delayed-rowland-2014, age: not established, task: pooled across materials, setting: not established}
+  G: {outcome: final retention test, horizon: all retention intervals pooled}
+  size: {value: 0.50, type: g, interval: [0.42, 0.58], interval_type: 95% CI, se: 0.04, k: not established, n: not established,
+         heterogeneity: {tau2: 0.21, tau: 0.46, Q: 1009.42}, computed_from: {se_from_ci: [0.42, 0.58]}}
+  location: p. 12 (online-first PDF)
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "p. 12 (online-first PDF)", tier: machine-confirmed}
+  used_by:
+    - {kind: known-answer, ref: B1, table: PUBLISHED_SENS, size: 0.50, spread: 0.041, spread_source: claim, spread_basis: "CI half-width / 1.96 (row 175; the .15 it replaces pooled R&K's paired d .83 with between-groups g)",
+       widening: 0.25, widening_reason: "adults and prose against ages 8-11 maths (judgement)",
+       basis: "Rowland 2014 p. 12: pooled g .50 [.42, .58] (all retention intervals); spread = CI half-width / 1.96; widening .25 (judgement). Sensitivity beside B1: decides nothing. Checked against the paper (SOURCE-CHECKS.md)"}
+    - {kind: known-answer, ref: B1, table: PUBLISHED_A0, size: 0.50, spread: 0.15, spread_basis: "as PUBLISHED_SENS; registered by joint_fit.py Amendment 2",
+       widening: 0.25, widening_reason: "as above"}
+  note: "tau .46 says the next study's effect varies far more than the mean's CI. Until row 175 (17 Nov) PUBLISHED_SENS carried the judgement .15 (between the mean's SE and tau); it now carries the CI's SE, and PUBLISHED_A0 keeps .15 as joint_fit.py registered it."
+
+- id: testing-vs-restudy-short-delay-rowland-2014
+  status: checked
+  source: {key: rowland-2014, citation: "Rowland 2014, Psychological Bulletin 140(6)", doi: 10.1037/a0037559, design: meta-analysis (random effects)}
+  wiki: {pending: ingest}
+  X: {variable: retrieval practice (testing), index: testing, reference: restudy, direction: "+"}
+  C: {population: as testing-vs-restudy-delayed-rowland-2014, age: not established, task: pooled across materials, setting: not established}
+  G: {outcome: final retention test, horizon: retention interval under 1 day}
+  size: {value: 0.41, type: g, interval: [0.31, 0.51], interval_type: 95% CI, se: 0.051, k: 103, n: not established,
+         computed_from: {se_from_ci: [0.31, 0.51]}}
+  location: Table 1, p. 13 (online-first PDF)
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "Table 1, p. 13 (online-first PDF)", tier: machine-confirmed}
+  used_by:
+    - {kind: context, ref: B1_0d,
+       note: "not B1_0d's basis (row 175): this estimate pools designs with feedback and points the other way; B1_0d's '-or0' rests on testing-vs-restudy-5min-roediger-karpicke-2006-exp1 (one test, no feedback)"}
+
+# ------------------------------------------------------------------------------------------------ spacing (B2, B3)
+- id: spacing-vs-massed-equal-dose-rohrer-taylor-2007-exp1
+  status: checked
+  source: {key: rohrer-taylor-2007, short: "R&T", citation: "Rohrer & Taylor 2007, Instructional Science 35, 481-498", doi: 10.1007/s11251-007-9015-8, design: "experiment, three groups, between participants (Exp 1)"}
+  wiki: {pending: ingest}
+  X: {variable: spacing of an equal practice dose, index: "spaced (2 + 2 problems a week apart)", reference: "massed (4 problems in one session)", direction: "+"}
+  C:
+    population: not established (SOURCE-CHECKS records none; known_answers.py PUBLISHED_A0 calls them undergraduates, unchecked)
+    age: not established
+    task: mathematics problems (detail not recorded in SOURCE-CHECKS)
+    setting: not established
+  G: {outcome: test accuracy, horizon: 1 week after practice}
+  size: {value: 0.617, type: d, se: 0.324, n: "60 analysed of 66 (6 excluded by the practice criterion); group sizes unprinted, 20 a group assumed",
+         printed: "spacers 74% (SE 8%), massers 49% (SE 10%); F(2, 57) = 3.59, p < .05, partial eta squared .11",
+         computed_from: {d_from_means_se: {m1: 0.74, se1: 0.08, m2: 0.49, se2: 0.10, n: 20}}, range: "0.59-0.65 for group sizes 18-22"}
+  location: p. 489, Fig. 2
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "p. 489, Fig. 2", tier: machine-confirmed}
+  used_by:
+    - {kind: known-answer, ref: B2, table: PUBLISHED, size: 0.617, size_source: claim, spread: 0.324, spread_source: claim, spread_basis: "SE of d at 20 a group",
+       widening: 0.25, widening_reason: "population difference (judgement)", band: [0.4, 1.5], expectation: "+", check: delayed_7,
+       basis: "Rohrer & Taylor 2007 Exp 1 p. 489 Fig. 2: 74% (SE 8%) vs 49% (SE 10%) a week later, 60 analysed; d from the printed SEs at 20 a group (.59-.65 for 18-22), spread = SE of d; widening .25 (judgement). Checked against the paper (SOURCE-CHECKS.md)"}
+  superseded: "PUBLISHED_A0 B2 .80 (spread .30) assumed a percentage SD near .3; kept only because joint_fit.py Amendment 2 registered it"
+  note: "The band's upper end 1.5 came from other designs (Cepeda et al. 2008, R&T Exp 2); its review is open (SOURCE-CHECKS 'The B2 band')."
+
+- id: extra-massed-practice-null-rohrer-taylor-2007-exp1
+  status: checked
+  source: {key: rohrer-taylor-2007, short: "R&T", citation: "Rohrer & Taylor 2007, Instructional Science 35, 481-498", doi: 10.1007/s11251-007-9015-8, design: "experiment, three groups, between participants (Exp 1)"}
+  wiki: {pending: ingest}
+  X: {variable: massed practice dose, index: "heavy massed (4 problems)", reference: "light massed (2 problems)", direction: "0"}
+  C: {population: as spacing-vs-massed-equal-dose-rohrer-taylor-2007-exp1, age: not established, task: mathematics problems, setting: not established}
+  G: {outcome: test accuracy, horizon: 1 week after practice}
+  size: {value: 0.078, type: d, se: 0.316, n: "60 analysed in three groups; 20 a group assumed",
+         printed: "massers 49% (SE 10%), light massers 46% (SE 7%); Holm-Sidak p = .8",
+         computed_from: {d_from_means_se: {m1: 0.49, se1: 0.10, m2: 0.46, se2: 0.07, n: 20}}}
+  location: p. 489, Fig. 2
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "p. 489, Fig. 2", tier: machine-confirmed}
+  used_by:
+    - {kind: known-answer, ref: B3, table: PUBLISHED, size: 0.078, size_source: claim, spread: 0.316, spread_source: claim, spread_basis: "SE of d at 20 a group, computed here by the B2 rule",
+       widening: 0.25, widening_reason: "judgement (as B2)", expectation: "null", check: delayed_7,
+       basis: "Rohrer & Taylor 2007 Exp 1 p. 489 Fig. 2: massers 49% (SE 10%) vs light massers 46% (SE 7%) a week later, Holm-Sidak p .8; d from the printed SEs at 20 a group (the B2 rule), spread = SE of d; widening .25 (judgement). Checked against the paper (SOURCE-CHECKS.md)"}
+  note: "SOURCE-CHECKS confirms the percentages and p = .8 but prints no d for B3. Until row 175 (17 Nov) the code carried .10 and SE .26, which predated the check (PUBLISHED_A0 keeps them); the values here are computed from the printed SEs by _rt2007_d's rule."
+
+- id: interleaved-vs-blocked-maths-rohrer-taylor-2007-exp2
+  status: checked
+  source: {key: rohrer-taylor-2007, short: "R&T", citation: "Rohrer & Taylor 2007, Instructional Science 35, 481-498", doi: 10.1007/s11251-007-9015-8, design: "experiment, two groups, between participants (Exp 2)"}
+  wiki: {pending: ingest}
+  X: {variable: practice order, index: mixed (interleaved), reference: blocked, direction: "+"}
+  C: {population: not established, age: not established, task: mathematics problems (detail not recorded), setting: not established}
+  G: {outcome: test accuracy, horizon: 1 week after practice}
+  size: {value: 1.34, type: d, n: "16 analysed of 18", printed: "mixed 63% (SE 12%), blocked 20% (SE 9%); t(14) = 2.64", se: not established}
+  location: p. 492
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "p. 492", tier: machine-confirmed}
+  used_by:
+    - {kind: band, ref: B2, note: "one of two other designs behind the B2 band's upper end 1.5 (review open)"}
+  side_effect_note: "practice accuracy under mixing is not recorded in SOURCE-CHECKS for this experiment: to read"
+
+- id: optimal-gap-vs-zero-gap-cepeda-2008
+  status: checked
+  source: {key: cepeda-2008, citation: "Cepeda et al. 2008, Psychological Science 19(11)", doi: 10.1111/j.1467-9280.2008.02209.x, design: "internet experiment, gap x retention interval"}
+  wiki: {pending: ingest}
+  X: {variable: inter-study gap, index: the optimal gap for the retention interval, reference: zero-day gap, direction: "+"}
+  C: {population: internet sample of adults, age: mean 34, task: obscure facts (not mathematics), setting: online}
+  G: {outcome: final recall, horizon: "retention intervals 7, 35, 70 and 350 days (pooled)"}
+  size: {value: 1.1, type: d, se: not established, n: not established,
+         by_horizon: {7d: 1.3, 35d: 0.6, 70d: 1.7, 350d: 0.9}, recall_gain_pct_by_horizon: {7d: 10, 35d: 59, 70d: 111, 350d: 77}}
+  location: Results, author manuscript p. 5, Fig. 3
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "author manuscript p. 5, Fig. 3", tier: machine-confirmed}
+  used_by:
+    - {kind: band, ref: B2, note: "supports B2's sign; a different task and population, so not a size for B2; one source of the band's upper end (review open)"}
+
+# ------------------------------------------------------------------------------------------------ schedules (B4)
+- id: expanding-vs-uniform-schedule-latimier-2021
+  status: checked
+  source: {key: latimier-2021, citation: "Latimier, Peyre & Ramus 2021, Educational Psychology Review 33, 959-987", doi: 10.1007/s10648-020-09572-8, design: meta-analysis}
+  wiki: {pending: ingest}
+  X: {variable: retrieval schedule shape, index: expanding, reference: uniform, direction: "0"}
+  C: {population: pooled (16 studies), age: not established, task: pooled, setting: not established}
+  G: {outcome: final retention, horizon: not established (pooled)}
+  size: {value: 0.034, type: g, se: 0.06, interval: [-0.10, 0.17], interval_type: "95% CI (adjusted df 13.7)", k: "54 effect sizes from 16 studies",
+         heterogeneity: {I2: 0}, publication_bias: "Egger p = .66"}
+  location: Table 3, p. 974; text, p. 976
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "Table 3, p. 974", tier: machine-confirmed}
+  used_by:
+    - {kind: known-answer, ref: B4, table: PUBLISHED, size: 0.034, spread: 0.06, spread_source: claim, spread_basis: "the paper's printed SE (row 175; the judgement .10 it replaces was wider than printed)",
+       widening: 0.25, widening_reason: "judgement", expectation: "null", check: delayed_30,
+       basis: "Latimier et al. 2021 Table 3 p. 974: expanding vs uniform g .034, SE .06, [-.10, .17], 54 effects from 16 studies; spread = the printed SE; widening .25 (judgement). Checked against the paper (SOURCE-CHECKS.md)"}
+
+- id: spaced-vs-massed-retrieval-latimier-2021
+  status: checked
+  source: {key: latimier-2021, citation: "Latimier, Peyre & Ramus 2021, Educational Psychology Review 33, 959-987", doi: 10.1007/s10648-020-09572-8, design: meta-analysis}
+  wiki: {pending: ingest}
+  X: {variable: spacing of retrieval practice, index: spaced, reference: massed, direction: "+"}
+  C: {population: pooled, age: not established, task: pooled, setting: not established}
+  G: {outcome: final retention, horizon: not established (pooled)}
+  size: {value: 1.01, type: g, interval: [0.68, 1.34], interval_type: 95% CI, trim_and_fill: 0.74, se: 0.168, computed_from: {se_from_ci: [0.68, 1.34]}}
+  location: not established (SOURCE-CHECKS gives the value as context without a page)
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "same paper as Table 3 (page not recorded)", tier: machine-confirmed}
+  used_by: []
+  note: unused evidence (no setting reads it); the spacing principle rests on it.
+
+# ------------------------------------------------------------------------------------------------ interleaving (B5, B9, B10)
+- id: interleaved-vs-blocked-maths-children-taylor-rohrer-2010
+  status: checked
+  source: {key: taylor-rohrer-2010, citation: "Taylor & Rohrer 2010, Applied Cognitive Psychology 24, 837-848", doi: 10.1002/acp.1598, design: "randomised experiment, two groups"}
+  wiki: {pending: ingest}
+  X: {variable: practice order with spacing held equal, index: interleaved, reference: blocked, direction: "+"}
+  C: {population: "fourth grade students, an elementary school in St. Petersburg, Florida (p. 840)", age: "10-11 (M 10.5)", task: four prism formulas (mathematics), setting: school}
+  G: {outcome: test accuracy on novel problems, horizon: 1 day after practice}
+  size: {value: 1.21, type: d, se: 0.444, n: 24 (12 a group), printed: "interleaved 77% vs blocked 38%; t(22) = 2.96, p < .01",
+         computed_from: {se_of_d: {d: 1.21, n: 12}}}
+  location: p. 842, Fig. 2A
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "p. 842, Fig. 2A; sample p. 840", tier: machine-confirmed}
+  used_by:
+    - {kind: known-answer, ref: B5, table: PUBLISHED, size: 1.21, spread: 0.45, spread_basis: "SE of d about .44",
+       tau2: 0.23, tau_basis: '(row 230 (c), David 19 Nov): the mathematics between-study variance of Brunmair & Richter
+                                2019 (tau^2 .23, p. 1041; claim interleaved-vs-blocked-overall-brunmair-richter-2019),
+                                added in quadrature to the spread: B5 is one maths study inside that distribution (known_answers
+                                SOURCE AMENDMENT 4)',
+       widening: 0.15, widening_reason: "in the model's age band (judgement)", band: [0.4, 2.0], expectation: "+", check: immediate,
+       basis: "Taylor & Rohrer 2010 p. 842 Fig. 2A: d 1.21, 24 fourth graders aged 10-11 (p. 840), test one day later (SE of d about .44); in band: widening .15 (judgement). Checked against the article (SOURCE-CHECKS.md)"}
+  note: "The 2008 dissertation reporting the same data says fifth graders and d 1.11 (ANCOVA); the article is the published record (row 84 closed). Design re-read 17 Nov (row 227; pp. 839-842): ONE practice session (a tutorial, then 8 partial and 3 full problems of each of four kinds, feedback after each), spacing equated inside the session by 30-s and 75-s filler tasks, test the next day (Test 1: four problems, one per kind, no feedback). Blocked practice was near ceiling (99% partial, 98% full); the authors note this may have enlarged the effect (pp. 844-845). diag/known_answers.py's B5 design has two sessions a week apart with 4 per skill each: not the source's dose."
+
+- id: interleaving-lowers-practice-accuracy-taylor-rohrer-2010
+  status: checked
+  source: {key: taylor-rohrer-2010, citation: "Taylor & Rohrer 2010, Applied Cognitive Psychology 24, 837-848", doi: 10.1002/acp.1598, design: "randomised experiment, two groups"}
+  wiki: {pending: ingest}
+  X: {variable: practice order with spacing held equal, index: interleaved, reference: blocked, direction: '(a file not in this repository)'}
+  C: {population: as interleaved-vs-blocked-maths-children-taylor-rohrer-2010, age: "10-11", task: four prism formulas, setting: school}
+  G: {outcome: accuracy during practice, horizon: during practice}
+  size: {value: -2.02, type: d, n: 24, printed: "practice accuracy 68% vs 99% (d 2.02) and 79% vs 98% (d 1.20); the two practice measures as SOURCE-CHECKS lists them",
+         also: -1.20, se: not established}
+  location: "p. 842 (Results, Practice problems): partial-problem phase 68% vs 99%, t(22) = 4.94, d 2.02; full-problem phase 79% vs 98%, t(22) = 2.94, d 1.20; final problem F3 81% vs 100%, d 1.01"
+  primary_check: {by: claude/unspecified (row 227 session), at: 2026-11-17, location: "p. 842, Results, Practice problems (PDF supplied by David)", tier: machine-confirmed}
+  used_by:
+    - {kind: row, ref: "228", note: "candidate known-answer reading of B5's practice contrast"}
+  note: unused evidence in the simulator (no readout is checked against it); the interleaving principle's side effect rests on it. Sign oriented interleaved minus blocked.
+
+- id: interleaved-vs-blocked-words-brunmair-richter-2019
+  status: checked
+  source: {key: brunmair-richter-2019, citation: "Brunmair & Richter 2019, Psychological Bulletin 145(11), 1029-1052", doi: 10.1037/bul0000209, design: meta-analysis}
+  wiki: {pending: ingest}
+  X: {variable: practice order, index: interleaved, reference: blocked, direction: '(a file not in this repository)'}
+  C: {population: pooled, age: not established, task: "words: names in conceptual categories, pronunciation rules or translations (category learning with words, not word lists; p. 1035)", setting: not established}
+  G: {outcome: category learning test, horizon: not established (pooled)}
+  size: {value: -0.39, type: g, interval: [-0.64, -0.14], interval_type: 95% CI, se: 0.128, k: 13, computed_from: {se_from_ci: [-0.64, -0.14]}}
+  location: Table 2, p. 1043; text, p. 1041
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "Table 2, p. 1043", tier: machine-confirmed}
+  used_by:
+    - {kind: known-answer, ref: B9, table: PUBLISHED, size: -0.39, spread: 0.128, spread_source: claim, spread_basis: "CI half-width / 1.96 (row 175; the judgement .15 it replaces)",
+       widening: 0.30, widening_reason: "adults, fact engine (judgement)", expectation: '(a file not in this repository)', check: delayed_7,
+       basis: "Brunmair & Richter 2019 Table 2 p. 1043: words g -.39 [-.64, -.14], k 13; spread = CI half-width / 1.96; widening .30 (adults, fact engine; judgement). Checked against the paper (SOURCE-CHECKS.md)"}
+  note: B9 stays NOT EXPRESSIBLE until the fact engine has categories (row 100).
+
+- id: interleaved-vs-blocked-overall-brunmair-richter-2019
+  status: checked
+  source: {key: brunmair-richter-2019, citation: "Brunmair & Richter 2019, Psychological Bulletin 145(11), 1029-1052", doi: 10.1037/bul0000209, design: meta-analysis}
+  wiki: {pending: ingest}
+  X: {variable: practice order, index: interleaved, reference: blocked, direction: "+"}
+  C: {population: pooled, age: not established, task: "all materials (238 effect sizes); mathematical tasks .34 [.11, .57], k 45", setting: not established}
+  G: {outcome: category or procedure learning test, horizon: not established (pooled)}
+  size: {value: 0.42, type: g, interval: [0.34, 0.50], interval_type: 95% CI, se: 0.041, k: 238 effect sizes,
+         subgroups: {mathematics: {g: 0.34, interval: [0.11, 0.57], k: 45}}, computed_from: {se_from_ci: [0.34, 0.50]}}
+  location: "text p. 1041 (overall g .42 [.34, .50], k 238; maths g .34 [.11, .57]); Table 2 p. 1043; maths heterogeneity I2 76.9%, tau2 .23 (p. 1041)"
+  primary_check: {by: claude/unspecified (row 227 session), at: 2026-11-17, location: "p. 1041 and Table 2 p. 1043 (PDF supplied by David)", tier: machine-confirmed}
+  used_by:
+    - {kind: row, ref: "227", note: "maths tau .48 (sqrt .23): the spread of the next maths study's true effect, against which B5 (1.21) and IL1's band source (.42) are two draws"}
+  note: "unused evidence in the simulator; the interleaving principle rests on it. Maths subgroup tau2 .23 (I2 76.9%), so a single maths study's true effect is spread about .48 around .34 (a 95% prediction interval near [-.63, 1.31], ours, not printed)."
+
+- id: interleaved-vs-spaced-blocked-kang-pashler-2012-exp1
+  status: checked
+  source: {key: kang-pashler-2012, citation: "Kang & Pashler 2012, Applied Cognitive Psychology 26, 97-103", doi: 10.1002/acp.1801, design: "experiment, four groups, between participants (Exp 1)"}
+  wiki: {pending: ingest}
+  X: {variable: practice order with spacing held equal, index: interleaved, reference: "temporal spaced (blocked by artist, interleaved spacing restored by filler)", direction: "+"}
+  C: {population: undergraduates, age: not established, task: "three artists' painting styles; classify new paintings, three-alternative forced choice, no feedback", setting: laboratory}
+  G: {outcome: proportion correct on new paintings, horizon: after a 20-minute filler}
+  size: {value: 0.78, type: d, bound: "lower (the paper prints ds > 0.78)", se: 0.313, n: "88 across four conditions (22 a group)",
+         printed: "interleaved .68, temporal spaced .61, massed .60, simultaneous massed .60; F(3, 84) = 3.067, MSE .036, partial eta squared .099",
+         computed_from: {se_of_d: {d: 0.78, n: 22}}}
+  location: pp. 99-100, Fig. 3
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "pp. 99-100, Fig. 3", tier: machine-confirmed}
+  used_by:
+    - {kind: candidate-known-answer, ref: B10, row: 163, size: 0.78, spread: 0.31, widening: not established, widening_reason: "wide: adults on perceptual categories, not children on maths (value not set)"}
+    - {kind: rival, ref: discrimination/spacing-only}
+    - {kind: rival, ref: discrimination/none}
+
+- id: spacing-alone-vs-massed-kang-pashler-2012-exp1
+  status: checked
+  source: {key: kang-pashler-2012, citation: "Kang & Pashler 2012, Applied Cognitive Psychology 26, 97-103", doi: 10.1002/acp.1801, design: "experiment, four groups, between participants (Exp 1)"}
+  wiki: {pending: ingest}
+  X: {variable: spacing within blocked practice, index: temporal spaced, reference: massed, direction: "0"}
+  C: {population: undergraduates, age: not established, task: as interleaved-vs-spaced-blocked-kang-pashler-2012-exp1, setting: laboratory}
+  G: {outcome: proportion correct on new paintings, horizon: after a 20-minute filler}
+  size: {value: 0.053, type: d, se: not established, n: 22 a group,
+         printed: "temporal spaced .61 vs massed .60; MSE .036; the three non-interleaved conditions did not differ (ts < 1)",
+         computed_from: {d_from_means_mse: {m1: 0.61, m2: 0.60, mse: 0.036}}}
+  location: pp. 99-100, Fig. 3
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "pp. 99-100, Fig. 3", tier: machine-confirmed}
+  used_by:
+    - {kind: candidate-known-answer, ref: B10-null, row: 163, size: 0.053, widening: not established}
+
+- id: interleaved-vs-massed-kang-pashler-2012-exp2
+  status: checked
+  source: {key: kang-pashler-2012, citation: "Kang & Pashler 2012, Applied Cognitive Psychology 26, 97-103", doi: 10.1002/acp.1801, design: "experiment, three groups, between participants (Exp 2)"}
+  wiki: {pending: ingest}
+  X: {variable: practice order, index: interleaved, reference: massed, direction: "+"}
+  C: {population: undergraduates, age: not established, task: painting styles (as Exp 1), setting: laboratory}
+  G: {outcome: proportion correct on new paintings, horizon: after a filler (length not recorded for Exp 2)}
+  size: {value: 0.56, type: d, n: "90, 30 a group", printed: "massed .58, interleaved .65, simultaneous different .68; t(58) = 2.15", se: not established}
+  location: pp. 100-101, Fig. 4
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "pp. 100-101, Fig. 4", tier: machine-confirmed}
+  used_by: []
+
+- id: interleaved-vs-blocked-maths-1day-rohrer-dedrick-stershic-2015
+  status: checked
+  source: {key: rohrer-dedrick-stershic-2015, citation: "Rohrer, Dedrick & Stershic 2015, Journal of Educational Psychology 107(3), 900-908", doi: 10.1037/edu0000001, design: "classroom experiment, practice schedule counterbalanced within student (one kind interleaved, one blocked), test delay randomised between students"}
+  wiki: {pending: ingest}
+  X: {variable: practice order over 3 months (spacing NOT equated; the authors say the effect probably reflects spacing), index: interleaved, reference: blocked (a review session for both before the test), direction: "+"}
+  C: {population: "126 seventh graders, nine classes, one public middle school, Tampa, Florida", age: "nearly every student 12", task: "graph and slope problems, 10 assignments over 3 months", setting: school classrooms}
+  G: {outcome: unannounced test on novel problems, horizon: 1 day after the review}
+  size: {value: 0.42, type: paired_d, interval: [0.07, 0.77], interval_type: 95% CI, se: 0.179, n: "63 tested at 1 day",
+         printed: "80% (SD 33%) vs 64% (SD 42%), t(62) = 2.39, p = .02, d = 0.42, 95% CI [0.07, 0.77]",
+         between_groups_d: 0.42, computed_from: {se_from_ci: [0.07, 0.77], d_from_means_sd: {m1: 80, sd1: 33, m2: 64, sd2: 42}}}
+  location: "Results (ERIC ED557355 online-first copy, p. 6; print p. 905)"
+  primary_check: {by: claude/unspecified (row 227 session), at: 2026-11-17, location: "Results, ERIC ED557355 p. 6", tier: machine-confirmed}
+  used_by:
+    - {kind: context, ref: IL1_d1, note: "the band [.20, .70] of targets.yaml IL1_d1 rests on this estimate (with Brunmair & Richter's maths .34); the printed d equals the RMS-of-SDs form, not the paired-difference form (targets.yaml mapping)"}
+    - {kind: row, ref: "227"}
+  note: "Interleaving here is the package interleaving plus spacing: blocked problems sat in one assignment, interleaved ones across assignments; the Discussion says the large effect 'probably reflects the spacing effect'. The IL1 harness (one session, test next day) has no day-scale spacing contrast."
+
+- id: interleaved-vs-blocked-maths-30day-rohrer-dedrick-stershic-2015
+  status: checked
+  source: {key: rohrer-dedrick-stershic-2015, citation: "Rohrer, Dedrick & Stershic 2015, Journal of Educational Psychology 107(3), 900-908", doi: 10.1037/edu0000001, design: "classroom experiment, practice schedule counterbalanced within student, test delay randomised between students"}
+  wiki: {pending: ingest}
+  X: {variable: practice order over 3 months (spacing NOT equated), index: interleaved, reference: blocked, direction: "+"}
+  C: {population: as interleaved-vs-blocked-maths-1day-rohrer-dedrick-stershic-2015, age: "nearly every student 12", task: graph and slope problems, setting: school classrooms}
+  G: {outcome: unannounced test on novel problems, horizon: 30 days after the review}
+  size: {value: 0.79, type: paired_d, interval: [0.43, 1.15], interval_type: 95% CI, se: 0.184, n: "63 tested at 30 days",
+         printed: "74% (SD 39%) vs 42% (SD 43%), t(62) = 4.54, p < .001, d = 0.79, 95% CI [0.43, 1.15]",
+         between_groups_d: 0.78, computed_from: {se_from_ci: [0.43, 1.15], d_from_means_sd: {m1: 74, sd1: 39, m2: 42, sd2: 43}}}
+  location: "Results (ERIC ED557355 online-first copy, p. 6; print p. 905)"
+  primary_check: {by: claude/unspecified (row 227 session), at: 2026-11-17, location: "Results, ERIC ED557355 p. 6", tier: machine-confirmed}
+  used_by:
+    - {kind: context, ref: IL1_d30, note: 'IL1_d30 has no band; the report-only delay clause compares it with IL1_d1'}
+    - {kind: row, ref: "190"}
+  note: "between_groups_d .78 is our recomputation from the rounded printed means and SDs (printed .79). Blocked fell 64% -> 42% from 1 to 30 days, interleaved 80% -> 74%."
+
+- id: interleaved-vs-blocked-maths-1month-rohrer-dedrick-hartwig-cheung-2020
+  status: checked
+  source: {key: rohrer-dedrick-hartwig-cheung-2020, citation: "Rohrer, Dedrick, Hartwig & Cheung 2020 (online 2019), Journal of Educational Psychology 112(1), 40-52", doi: 10.1037/edu0000367, design: "randomised controlled trial, 54 seventh-grade mathematics classes assigned to interleaved or blocked practice"}
+  wiki: {pending: ingest}
+  X: {variable: "practice order over the weeks of the study (spacing NOT equated: the authors note interleaved practice guarantees spaced practice)", index: interleaved, reference: blocked, direction: "+"}
+  C: {population: "787 seventh-grade students in the analysed sample, 54 classes", age: "seventh grade (about 12-13)", task: mathematics practice assignments, setting: school classrooms}
+  G: {outcome: unannounced test, horizon: 1 month}
+  size: {value: 0.83, type: d, interval: [0.68, 0.97], interval_type: 95% CI, se: 0.074, n: "787 students, 54 classes",
+         printed: "interleaved 61% vs blocked 38%, d = 0.83 [0.68, 0.97], student level; a two-level model (students within classes) also fitted; pilot d 0.97 [0.52, 1.43]",
+         computed_from: {se_from_ci: [0.68, 0.97]}}
+  location: "abstract and results (diag/SOURCE-CHECKS.md, 'Interleaving, two further sources', 18 Nov: the locations as recorded there)"
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-18, location: "abstract; results; the clustering model; the pilot summary (diag/SOURCE-CHECKS.md)", tier: machine-confirmed}
+  used_by:
+    - {kind: row, ref: "230", note: "a one-month classroom estimate of interleaving with spacing (Rohrer 2015's design family); the band source for a re-specified IL1 design (row 230 (b')) at 30 days"}
+  note: "student-level SE (.074) ignores clustering in 54 classes; the effective precision is lower. No 1-day test, so no delay contrast."
+
+- id: blocked-vs-interleaved-representations-low-prior-rau-aleven-rummel-2010
+  status: checked
+  source: {key: rau-aleven-rummel-2010, citation: "Rau, Aleven & Rummel 2010, Intelligent Tutoring Systems (LNCS 6094), 413-422", doi: 10.1007/978-3-642-13388-6_45, design: "experiment, four practice sequences in an intelligent tutoring system"}
+  wiki: {pending: ingest}
+  X: {variable: practice order of multiple graphical representations of one concept (fractions), index: interleaved, reference: blocked, direction: '(a file not in this repository)'}
+  C: {population: "269 students in grades 5 and 6 (the abstract says 296; the Method, p. 417, and the chi-square N say 269), 215 analysed; the low-prior-knowledge subgroup (median split on the pre-test)", age: "grades 5-6 (about 10-12)", task: "fractions with multiple graphical representations (representations of one concept, not problem types needing different strategies)", setting: school, intelligent tutoring system}
+  G: {outcome: delayed representational knowledge, horizon: 7 days}
+  size: {value: -0.22, type: difference, se: not established, n: "215 analysed (low-prior-knowledge subgroup size not recorded)",
+         printed: "Table 1, low prior knowledge, delayed representational knowledge (relative means): blocked .51 (SD .25), moderate .27 (.30), interleaved .29 (.27), increased .50 (.26); high prior knowledge: blocked .72 (.19), interleaved .53 (.34). Condition x prior-knowledge interaction at the delayed test F(4, 202) = 6.08, p < .01 (p. 419); F(6, 422) = 5.54 is the test-time x condition interaction over all students (p. 419)"}
+  location: "Table 1, p. 418; interactions and post-hoc tests p. 419 (re-read 27 Nov 2026 from the authors' copy, out/audit/source-flags-2026-11-27.md; first read diag/SOURCE-CHECKS.md, 18 Nov)"
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-18, location: "p. 418 (diag/SOURCE-CHECKS.md)", tier: machine-confirmed}
+  used_by:
+    - {kind: row, ref: "231", note: "the prior-knowledge condition of the learned-choice rival (R231): its expressibility floor's X4 reads the direction (interleaving helps less at low prior knowledge), no size"}
+  note: "CORRECTION PENDING (27 Nov 2026, out/audit/source-flags-2026-11-27.md): the .27 read on 18 Nov is the MODERATE column; the interleaved column prints .29, so the value should be .29 - .51 = -.22, not -.24. The value is left for the main session to change; row 231 reads the direction only, which holds (blocked minus interleaved .22 at low and .19 at high prior knowledge at the delayed test, .14 and .06 at the immediate test, where only the low group's is significant). A boundary condition: what is interleaved here is representations of one concept, so it bears on a choice-learning rival through its moderator, not as a size for B5 or IL1."
+
+- id: interleaving-by-delay-interaction-rohrer-dedrick-stershic-2015
+  status: checked
+  source: {key: rohrer-dedrick-stershic-2015, citation: "Rohrer, Dedrick & Stershic 2015, Journal of Educational Psychology 107(3), 900-908", doi: 10.1037/edu0000001, design: "two-way ANOVA, schedule within student x delay between students"}
+  wiki: {pending: ingest}
+  X: {variable: test delay, as a moderator of the interleaving effect, index: 30 days, reference: 1 day, direction: "+"}
+  C: {population: as interleaved-vs-blocked-maths-1day-rohrer-dedrick-stershic-2015, age: "nearly every student 12", task: graph and slope problems, setting: school classrooms}
+  G: {outcome: interleaving effect on the test (d at 30 days minus d at 1 day), horizon: 30 days against 1 day}
+  size: {value: 0.37, type: difference, se: 0.257, n: "126 (63 per delay)",
+         printed: "schedule x delay F(1, 124) = 2.84, p = .09 (not significant); the Discussion: the benefit 'does not diminish over time and perhaps grows larger'",
+         computed_from: {se_of_difference: [0.179, 0.184]}}
+  location: "Results and Discussion (ERIC ED557355 online-first copy, pp. 6-7; print p. 905)"
+  primary_check: {by: claude/unspecified (row 227 session), at: 2026-11-17, location: "Results, ERIC ED557355 p. 6 (the ANOVA sentence) and Discussion p. 7", tier: machine-confirmed}
+  used_by:
+    - {kind: row, ref: "190", note: 'IL1''s report-only delay clause rests on this; graded hazy by every blind grader
+                                      (targets.yaml IL1_d1 clause interaction)'}
+  note: "value = .79 - .42, the printed ds' difference; its SE treats the two delay groups as independent (randomised between students), ours, not printed (z about 1.4, consistent with the printed p .09). Brunmair & Richter 2019 (p. 1032) describe this as 'an interaction'; the printed test is not significant."
+
+- id: interleaving-retention-interval-moderator-brunmair-richter-2019
+  status: checked
+  source: {key: brunmair-richter-2019, citation: "Brunmair & Richter 2019, Psychological Bulletin 145(11), 1029-1052", doi: 10.1037/bul0000209, design: "meta-analysis, multilevel mixed-effect metaregression"}
+  wiki: {pending: ingest}
+  X: {variable: retention interval, as a moderator of the interleaving effect, index: "longer than 20 min", reference: "short (< 20 min)", direction: "0"}
+  C: {population: pooled (238 effect sizes), age: not established, task: pooled across materials, setting: not established}
+  G: {outcome: interleaving effect (Hedges' g), horizon: "dummy-coded: < 20 min vs longer (most studies did not report the exact interval; p. 1034)"}
+  size: {value: -0.13, type: difference, se: not established, n: "238 effect sizes",
+         printed: "Table 3: retention interval b -.13 (Model 1), -.10 (Model 2), -.08 (Model 3), -.05 (outlier model), none significant; text: 'We found no evidence for a moderating effect of retention interval'",
+         by_model: {model1: -0.13, model2: -0.10, model3: -0.08, outlier: -0.05}}
+  location: "Table 3, p. 1043; text p. 1044; coding p. 1034; background p. 1032 (no interaction in Carvalho & Goldstone 2014a, Zulkiply & Burt 2013b, Rau et al. 2010; Rohrer et al. 2015 described as finding one)"
+  primary_check: {by: claude/unspecified (row 227 session), at: 2026-11-17, location: "Table 3 p. 1043; p. 1044 (PDF supplied by David)", tier: machine-confirmed}
+  used_by:
+    - {kind: row, ref: "190", note: "the pooled evidence on delay: no moderation, point estimates negative; the coding does not separate 1 day from 30 days"}
+
+- id: interleaving-reduces-discrimination-errors-taylor-rohrer-2010
+  status: checked
+  source: {key: taylor-rohrer-2010, citation: "Taylor & Rohrer 2010, Applied Cognitive Psychology 24, 837-848", doi: 10.1002/acp.1598, design: "randomised experiment, two groups"}
+  wiki: {pending: ingest}
+  X: {variable: practice order with spacing held equal, index: interleaved, reference: blocked, direction: '(a file not in this repository)'}
+  C: {population: as interleaved-vs-blocked-maths-children-taylor-rohrer-2010, age: "10-11", task: four prism formulas, setting: school}
+  G: {outcome: "share of Test 1 problems with a discrimination error (a formula from another kind)", horizon: 1 day after practice}
+  size: {value: -0.36, type: difference, se: not established, n: 24 (12 a group),
+         printed: "discrimination errors 46% blocked vs 10% interleaved; fabrication errors 15% vs 13%; strategy x error type F(1, 22) = 5.70, p < .05; Tukey: discrimination, not fabrication, errors differ (p < .001)"}
+  location: "p. 844 (Test errors), Fig. 2B"
+  primary_check: {by: claude/unspecified (row 227 session), at: 2026-11-17, location: "p. 844, Fig. 2B (PDF supplied by David)", tier: machine-confirmed}
+  used_by:
+    - {kind: row, ref: "227", note: "the blocked arm's test deficit is almost all discrimination errors on procedures it could execute (Test 2, formulas given: 90% vs 100%, n.s., p. 843)"}
+
+# ------------------------------------------------------------------------------------------------ pretesting (row 56, B7)
+- id: test-vs-read-trivia-kornell-hays-bjork-2009-exp1
+  status: checked
+  source: {key: kornell-hays-bjork-2009, citation: "Kornell, Hays & Bjork 2009, JEP:LMC 35(4)", doi: 10.1037/a0015729, design: "experiment (Exp 1); test trials 13 s, read-only 5 s: total time NOT equated"}
+  wiki: {pending: ingest}
+  X: {variable: an unsuccessful retrieval attempt before the answer, index: test (guess, then answer shown 5 s), reference: read-only (answer shown 5 s), direction: "+"}
+  C: {population: not established, age: not established, task: fictional trivia, setting: laboratory (not established)}
+  G: {outcome: final test accuracy on initially unretrieved items, horizon: not established}
+  size: {value: 1.323, type: ratio, n: "t(24)", printed: "test M .41 (SD .21) vs read-only M .31 (SD .17); t(24) = 2.97, d = 0.58",
+         computed_from: {ratio: [0.41, 0.31]}}
+  location: p. 991, Fig. 2
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "p. 991, Fig. 2", tier: machine-confirmed}
+  used_by:
+    - {kind: constant, file: diag/vbc_55_57.py, name: KHB, value: [0.41, 0.31], note: "input to POT (x1.331), the rule the committed row 56 run used"}
+  note: "Not time-equated, so this ratio leans high; SOURCE-CHECKS proposes the equal-time estimate (richland-kornell-kao-2009-five-experiments)."
+
+- id: test-vs-read-equal-time-kornell-hays-bjork-2009
+  status: checked
+  source: {key: kornell-hays-bjork-2009, citation: "Kornell, Hays & Bjork 2009, JEP:LMC 35(4)", doi: 10.1037/a0015729, design: "experiments 2, 4, 5, 6 with total trial time equal"}
+  wiki: {pending: ingest}
+  X: {variable: an unsuccessful retrieval attempt before the answer, index: test, reference: read-only for equal total time, direction: "+"}
+  C: {population: not established, age: not established, task: "trivia (Exp 2), weak associates (Exp 4), 38 h delay (Exp 5), between participants (Exp 6)", setting: not established}
+  G: {outcome: final test accuracy on initially unretrieved items, horizon: "varies by experiment (Exp 5: 38 h)"}
+  size: {value: [1.00, 1.22, 1.34, 1.15], type: ratio, labels: [Exp2, Exp4, Exp5, Exp6],
+         printed: "Exp 2 .32 vs .32 (p. 992); Exp 4 .67 vs .55 (p. 994); Exp 5 .47 vs .35 (p. 995); Exp 6 .69 vs .60 (p. 995); Exp 3, not time-equated, x1.42",
+         computed_from: {ratios: [[0.32, 0.32], [0.67, 0.55], [0.47, 0.35], [0.69, 0.60]]}}
+  location: pp. 992-995
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "pp. 992, 994, 995", tier: machine-confirmed}
+  used_by:
+    - {kind: constant, file: diag/vbc_55_57.py, name: KHB_EQ, value: {"Exp2 p.992": [0.32, 0.32], "Exp4 p.994": [0.67, 0.55], "Exp5 p.995": [0.47, 0.35], "Exp6 p.995": [0.69, 0.60]},
+       note: "half of POT_A83_RANGE (x1.00-1.43)"}
+
+- id: pretest-vs-extended-study-richland-kornell-kao-2009-exp1
+  status: checked
+  source: {key: richland-kornell-kao-2009, citation: "Richland, Kornell & Kao 2009, JEP:Applied 15(3)", doi: 10.1037/a0016496, design: "experiment (Exp 1), pretest against extended study for equal time"}
+  wiki: {pending: ingest}
+  X: {variable: a pretest at floor before reading, index: pretest, reference: extended study (equal time), direction: "+"}
+  C: {population: not established, age: not established, task: reading a text, then a test on it (detail not recorded), setting: not established}
+  G: {outcome: final test, percent correct, horizon: not established for Exp 1 (Exp 4 used one week)}
+  size: {value: 1.339, type: ratio, n: "t(61)", printed: "pretest M 75% (SE 3.2) vs extended study M 56% (SE 2.7); t(61) = 4.26, d = 1.1",
+         d: 1.1, computed_from: {ratio: [0.75, 0.56]}}
+  location: p. 246, Fig. 1
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "p. 246, Fig. 1", tier: machine-confirmed}
+  used_by:
+    - {kind: constant, file: diag/vbc_55_57.py, name: RKK, value: [0.75, 0.56], note: "input to POT (x1.331)"}
+    - {kind: known-answer, ref: B7, table: CONTRASTS, expectation: "+", check: delayed_7, note: "sign only; B7 has no published size in PUBLISHED"}
+
+- id: pretest-vs-extended-study-richland-kornell-kao-2009-five-experiments
+  status: checked
+  source: {key: richland-kornell-kao-2009, citation: "Richland, Kornell & Kao 2009, JEP:Applied 15(3)", doi: 10.1037/a0016496, design: "five experiments, pretest against extended study for equal time"}
+  wiki: {pending: ingest}
+  X: {variable: a pretest at floor before reading, index: pretest, reference: extended study (equal time), direction: "+"}
+  C: {population: not established, age: not established, task: "reading a text; Exp 2 key sentences italicised, Exp 3 keywords bolded", setting: not established}
+  G: {outcome: final test, percent correct, horizon: "per experiment; Exp 4 one week"}
+  size: {value: 1.317, type: ratio, summary: mean of five ratios, per_experiment: [1.339, 1.315, 1.281, 1.222, 1.429],
+         printed: "Exp1 75 vs 56 (p. 246); Exp2 71 vs 54 (p. 247); Exp3 82 vs 64 (p. 248); Exp4 55 vs 45 (p. 249); Exp5 90 vs 63 (p. 251)",
+         computed_from: {mean_ratio: [[75, 56], [71, 54], [82, 64], [55, 45], [90, 63]]}}
+  location: pp. 246-251
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "pp. 246, 247, 248, 249, 251", tier: machine-confirmed}
+  used_by:
+    - {kind: constant, file: diag/vbc_55_57.py, name: RKK5, value: {"Exp1 p.246": [75, 56], "Exp2 p.247": [71, 54], "Exp3 p.248": [82, 64], "Exp4 p.249": [55, 45], "Exp5 p.251": [90, 63]},
+       note: "POT_A83 = mean ratio - 1 = .317 (row 83's amendment); range x1.00-1.43 across both papers' equal-time experiments"}
+    - {kind: row, ref: 83, note: "row 56's constant: SOURCE-CHECKS proposes .317 over .331"}
+
+# ------------------------------------------------------------------------------------------------ memory constants (G9 F2)
+- id: act-r-spacing-decay-constants-pavlik-anderson-2005
+  status: checked
+  source: {key: pavlik-anderson-2005, citation: "Pavlik & Anderson 2005, Cognitive Science 29(4), 559-586", doi: 10.1207/s15516709cog0000_14, design: model fit to experiments}
+  wiki: {pending: ingest}
+  X: {variable: presentation schedule (spacing), index: not applicable (a fitted model), reference: not applicable, direction: not applicable}
+  C: {population: adults, age: not established, task: Japanese-English vocabulary, setting: laboratory}
+  G: {outcome: recall probability (activation above threshold), horizon: within and between experiment sessions}
+  size: {type: parameter, value: {a: 0.177, c: 0.217, tau: -0.704, s: 0.255, h: 0.025},
+         range_other_datasets: {a: [0.058, 0.300], c: [0.143, 0.495]}, equation: "d_i = c e^(m_(i-1)) + a (Eq. 4, p. 570); h scales between-session time (p. 569)"}
+  location: Table 1, p. 572, "Experiment" column
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "Table 1, p. 572; Eq. 4, p. 570; p. 569", tier: machine-confirmed}
+  used_by:
+    - {kind: constant, file: diag/g9_memory.py, name: F2, value: {a: 0.177, c: 0.217, tau: -0.704, s: 0.255, h: 0.025},
+       note: "ev_s 15 (seconds per event) and nmax 24 in the same dict are the code's judgement, not from the paper"}
+  note: "Population-specific: other datasets in the same table refit a and c over the ranges above; F2 should carry that range if weighed."
+
+# ------------------------------------------------------------------------------------------------ reading media (rows 166-174)
+- id: screen-vs-paper-comprehension-delgado-2018
+  status: checked
+  source: {key: delgado-2018, citation: "Delgado, Vargas, Ackerman & Salmeron 2018, Educational Research Review 25, 23-38", doi: 10.1016/j.edurev.2018.09.003, design: "meta-analysis, 54 studies 2000-2017 (38 between, 16 within participants)", copy: authors' preprint (page numbers the preprint's)}
+  wiki: {pending: ingest}
+  X: {variable: reading medium, index: screen (digital), reference: paper, direction: '(a file not in this repository)'}
+  C: {population: "171,055 participants; educational level not a significant moderator", age: not established, task: reading comprehension, setting: pooled}
+  G: {outcome: reading comprehension, horizon: not established}
+  size: {value: -0.21, type: g, interval: [-0.28, -0.14], interval_type: 95% CI, se: 0.036, k: 56, n: 171055, computed_from: {se_from_ci: [-0.28, -0.14]}}
+  moderators:
+    - {variable: time frame, levels: {time_constrained: -0.26, self_paced: -0.09}, test: "QB 4.12, p .04", location: "pp. 16-17, Table 1"}
+    - {variable: genre, levels: {informational: -0.27, mixed: -0.30, narrative: 0.01}, location: "pp. 16-17, Table 1"}
+    - {variable: publication year, effect: "paper advantage grows by .01 a year (QR 4.95)", location: "pp. 16-17"}
+    - {variable: "not significant: educational level, text length, device, scrolling, type of comprehension", location: "pp. 16-17"}
+  location: p. 15 (preprint)
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "p. 15; pp. 16-17, Table 1 (preprint)", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: reading-media/depth-of-processing}
+    - {kind: rival, ref: reading-media/time-pressure-genre}
+    - {kind: rival, ref: reading-media/screen-design}
+  note: Sign oriented screen minus paper (the paper reports "paper over digital" as -0.21 for digital).
+
+- id: screen-vs-paper-comprehension-clinton-2019
+  status: checked
+  source: {key: clinton-2019, citation: "Clinton 2019, Journal of Research in Reading 42(2), 288-325", doi: 10.1111/1467-9817.12269, design: "meta-analysis of randomised experiments, 2008-2018"}
+  wiki: {pending: ingest}
+  X: {variable: reading medium, index: screen, reference: paper, direction: '(a file not in this repository)'}
+  C: {population: pooled (n 2,799), age: not established, task: reading, setting: pooled}
+  G: {outcome: reading performance, horizon: not established}
+  size: {value: -0.25, type: g, se: 0.06, interval: [-0.37, -0.12], interval_type: 95% CI, k: 33, n: 2799}
+  moderators:
+    - {variable: genre, levels: {expository: -0.32, narrative: -0.04}, detail: "expository [-.48, -.16], k 22; narrative p .64", location: "Results; Table 2"}
+    - {variable: question type, levels: {literal: -0.33, inferential: -0.26}, location: "Results"}
+  location: abstract; Results; Table 2 (page not recorded)
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "abstract; Results; Table 2", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: reading-media/depth-of-processing}
+    - {kind: rival, ref: reading-media/time-pressure-genre}
+    - {kind: rival, ref: reading-media/screen-design}
+
+- id: screen-vs-paper-reading-time-clinton-2019
+  status: checked
+  source: {key: clinton-2019, citation: "Clinton 2019, Journal of Research in Reading 42(2), 288-325", doi: 10.1111/1467-9817.12269, design: "meta-analysis of randomised experiments, 2008-2018"}
+  wiki: {pending: ingest}
+  X: {variable: reading medium, index: screen, reference: paper, direction: "0"}
+  C: {population: pooled, age: not established, task: reading, setting: pooled}
+  G: {outcome: reading time, horizon: during reading}
+  size: {value: 0.08, type: g, se: 0.20, k: not established}
+  location: Results (page not recorded)
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "Results", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: reading-media/depth-of-processing}
+
+- id: screen-vs-paper-calibration-clinton-2019
+  status: checked
+  source: {key: clinton-2019, citation: "Clinton 2019, Journal of Research in Reading 42(2), 288-325", doi: 10.1111/1467-9817.12269, design: "meta-analysis of randomised experiments, 2008-2018"}
+  wiki: {pending: ingest}
+  X: {variable: reading medium, index: paper, reference: screen, direction: "+"}
+  C: {population: pooled, age: not established, task: reading with a judgement of one's own performance, setting: pooled}
+  G: {outcome: calibration (judgement against performance), horizon: not established}
+  size: {value: 0.20, type: g, se: not established, k: 11}
+  location: Results (page not recorded)
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "Results", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: reading-media/calibration, note: "its spread is to be read from the paper before it enters as a known answer (row 169)"}
+  note: Oriented paper minus screen, as the paper reports it (better on paper).
+
+- id: interruption-cost-comprehension-foroughi-2015
+  status: checked
+  source: {key: foroughi-2015, citation: "Foroughi, Werner, Barragan & Boehm-Davis 2015, JEP: General 144(3), 704-709", doi: 10.1037/xge0000074, design: "three within-participant experiments, 24 each", copy: "the copy at interruptions.net (not committed)"}
+  wiki: {pending: ingest}
+  X: {variable: an interruption (a short maths task hiding the passage between paragraphs), index: interrupted, reference: not interrupted, direction: '(a file not in this repository)'}
+  C: {population: undergraduates, age: not established, task: reading prose with no time limit, setting: laboratory}
+  G: {outcome: comprehension needing information connected across the passage, horizon: not established (questions after the passage)}
+  size: {value: -1.51, type: paired_d, n: 24, printed: "Exp 3: interrupted M 4.54 (SD 1.47) vs not interrupted M 5.63 (SD 1.61), t(23) = 7.42, d = 1.51",
+         between_groups_d: -0.707, computed_from: {d_from_means_sd: {m1: 4.54, sd1: 1.47, m2: 5.63, sd2: 1.61}},
+         other_experiments: {exp1_paired_d: -2.37, exp2_paired_d: -1.90}}
+  moderators:
+    - {variable: outcome kind, effect: "recognition not hurt (Exp 2: 6.46 against about 6.5, p > .249)", location: p. 706}
+    - {variable: a 15-second time-out before the interruption, effect: "removes the cost (5.58, SD 1.38)", location: p. 707}
+  location: pp. 706-707
+  primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "p. 706 (Exp 1, 2); p. 707 (Exp 3)", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: reading-media/interruptions, note: "row 167: sign and moderators; a known answer needs the between-groups d and a wide widening (adults reading prose)"}
+  note: The paired ds are not comparable to a between-groups g; size.value keeps the printed paired d and between_groups_d the computed one.
+
+# ------------------------------------------------------------------------------------------------ goals and gaming (row 193)
+# Added 17 Nov 2026 from diag/SOURCE-CHECKS.md "Row 193", read from the papers that day (same coder note as above).
+- id: performance-goals-vs-gaming-baker-2008
+  status: checked
+  source: {key: baker-2008, citation: "Baker, Walonoski, Heffernan, Roll, Corbett & Koedinger 2008, Journal of Interactive Learning Research 19(2), 185-224", doi: none, doi_basis: "the journal assigns no DOI (Crossref searched 17 Nov, row 193)", design: "three correlational questionnaire studies; gaming from a behaviour detector"}
+  wiki: {pending: ingest}
+  X: {variable: performance-goal orientation (self-report items), index: performance goal, reference: learning goal, direction: "0"}
+  C: {population: "US middle-school maths students using Cognitive Tutors (n 102) or ASSISTments (n 323)", age: "about 12-14 (Cognitive Tutor studies); ASSISTments age unreported", task: mathematics practice in an intelligent tutor, setting: classroom tutor use}
+  G: {outcome: per-student gaming frequency (hint abuse and systematic guessing, detected), horizon: concurrent}
+  size: {value: 0.10, type: r, n: 323, printed: "CT Study 1: r -.03 (F(1,100) 0.09), r -.06 (F(1,100) 0.41); ASSISTments 'get through as many items as possible' r .10 (F(1,323) 2.97, p .09); four other ASSISTments items n.s."}
+  location: pp. 207-208
+  primary_check: {by: claude/unspecified (row 193 source check), at: 2026-11-17, location: "pp. 207-208", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: goals/no-harvest-link, note: "bears on HARV_PAP (base .6): performance goals do not predict gaming at 12-14"}
+    - {kind: row, ref: "204", note: "candidate G4_pap readout"}
+  note: The journal assigns no DOI (source.doi_basis). size.value is the largest of the three printed rs.
+
+- id: self-drive-vs-gaming-baker-2008
+  status: checked
+  source: {key: baker-2008, citation: "Baker, Walonoski, Heffernan, Roll, Corbett & Koedinger 2008, Journal of Interactive Learning Research 19(2), 185-224", doi: none, doi_basis: "the journal assigns no DOI (Crossref searched 17 Nov, row 193)", design: "three correlational questionnaire studies; gaming from a behaviour detector"}
+  wiki: {pending: ingest}
+  X: {variable: low self-drive or effort (single self-report items, reverse-coded), index: less self-drive, reference: more self-drive, direction: "+"}
+  C: {population: "US middle-school maths students, Cognitive Tutor Study 2 (df 94) and ASSISTments (n 323)", age: "about 12-14 (Cognitive Tutor); ASSISTments unreported", task: mathematics practice in an intelligent tutor, setting: classroom tutor use}
+  G: {outcome: per-student gaming frequency (detected), horizon: concurrent}
+  size: {value: 0.137, type: r, spread: 0.07, n: "96 and 323",
+         printed: "CT2: 'finish whatever I begin' r -.26 (F(1,94) 6.25); 'study without anyone forcing me' -.18; 'work slowly or do a bad job on tasks I don't want to do' .12 (p. 215). ASSISTments: 'took my work very seriously' -.03; 'work hard at math' -.13 (p. 210; printed .13 on p. 214); 'do my homework' -.10",
+         computed_from_note: "mean of two study means after reverse-coding: CT2 (.26+.18+.12)/3 = .187, ASSISTments (.03+.13+.10)/3 = .087"}
+  location: pp. 210, 214-215
+  primary_check: {by: claude/unspecified (row 193 source check), at: 2026-11-17, location: "pp. 210, 214, 215", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: goals/no-harvest-link}
+    - {kind: row, ref: G4_wa, note: "construct-adjacent proposal (row 193): centre .14, spread .07, widening .10; the predictor is effort items, not a work-avoidance goal"}
+  note: No work-avoidance goal was measured. The sign of 'work hard at math' is printed both ways with one F; the text reads it as less effort with more gaming.
+
+- id: frustration-vs-gaming-baker-2008
+  status: checked
+  source: {key: baker-2008, citation: "Baker, Walonoski, Heffernan, Roll, Corbett & Koedinger 2008, Journal of Interactive Learning Research 19(2), 185-224", doi: none, doi_basis: "the journal assigns no DOI (Crossref searched 17 Nov, row 193)", design: "correlational questionnaire study (ASSISTments)"}
+  wiki: {pending: ingest}
+  X: {variable: frustration with item difficulty (one self-report item), index: more frustration, reference: less, direction: "+"}
+  C: {population: US middle-school ASSISTments users, age: unreported, task: mathematics practice in an intelligent tutor, setting: classroom and homework use over a year}
+  G: {outcome: per-student gaming frequency (hand-written detector), horizon: concurrent}
+  size: {value: 0.228, type: r, n: 323, printed: "r .228, F(1,322) 17.06"}
+  location: p. 215
+  primary_check: {by: claude/unspecified (row 193 source check), at: 2026-11-17, location: "p. 215", tier: machine-confirmed}
+  used_by:
+    - {kind: row, ref: "204", note: "candidate readout for GAME_FRUST (gaming, beh 1), not the harvest rival"}
+
+- id: gaming-split-half-reliability-muldner-2011
+  status: checked
+  source: {key: muldner-2011, citation: "Muldner, Burleson, Van de Sande & VanLehn 2011, User Modeling and User-Adapted Interaction 21, 99-135", doi: 10.1007/s11257-010-9086-0, design: "log-data analysis with a latency-based gaming detector"}
+  wiki: {pending: ingest}
+  X: {variable: the same student on two random halves of their problems, index: half A, reference: half B, direction: "+"}
+  C: {population: "high-school Algebra Cognitive Tutor users (53 students, 775 problems); also 286 college Andes physics users (r .963)", age: high school, task: algebra in an intelligent tutor, setting: classroom}
+  G: {outcome: per-student gaming rate, horizon: within a course}
+  size: {value: 0.973, type: r, n: 53, other: {andes_college: 0.963, problem_split_half_cognitive_tutor: 0.55, problem_split_half_andes: 0.89, student_alone_r2_cognitive_tutor: 0.30, student_alone_r2_andes: 0.496}}
+  location: pp. 110-111 (Andes), p. 115 (Cognitive Tutor)
+  primary_check: {by: claude/unspecified (row 193 source check), at: 2026-11-17, location: "p. 111 (Andes r .963); p. 115 (Cognitive Tutor r .973, R2 .420, student alone 30%)", tier: machine-confirmed}
+  used_by:
+    - {kind: row, ref: "204", note: "candidate target for the dispositions HARV_DISP_SD and GAME_DISP_SD, at matched items per learner"}
+  note: No goal or motivation measure. A split-half r of means depends on how many problems each half holds, so a simulated reading must match it. The authors call it a 'self-correlation' (section 4.2, two random buckets of each student's problems); it is an uncorrected split-half r, with no Spearman-Brown step printed (rechecked 27 Nov 2026).
+
+# ------------------------------------------------------------------------------------------------ problem solving before instruction (row 194)
+- id: solve-first-conceptual-decaro-rittle-johnson-2012
+  status: checked
+  source: {key: decaro-rittle-johnson-2012, citation: "DeCaro & Rittle-Johnson 2012, Journal of Experimental Child Psychology 113(4), 552-568", doi: 10.1016/j.jecp.2012.06.009, design: "randomised 2 x 2 (order x explanation), one-to-one tutoring"}
+  wiki: {pending: ingest}
+  X: {variable: problem solving before instruction, index: solve-instruct, reference: instruct-solve, direction: "+"}
+  C: {population: "159 US grade 2-4 children below 80% at pretest", age: "mean 8.5 (7.3-10.8)", task: mathematical equivalence, setting: one-to-one tutoring at school}
+  G: {outcome: conceptual knowledge (covariate-adjusted, pooled over posttest and 2-week retention), horizon: immediate and about 2 weeks}
+  size: {value: 0.391, type: d, se: 0.16, n: 159, printed: "67% (SE 2) vs 60% (SE 2), F(1,152) 5.07, etap2 .03",
+         computed_from: {d_from_means_se: {m1: 67, se1: 2, m2: 60, se2: 2, n: 80}},
+         raw_retention_d: 0.20}
+  location: pp. 560-561 (Table 2, Fig. 1)
+  primary_check: {by: claude/unspecified (row 194 source check), at: 2026-11-17, location: "p. 560 (Table 2; F(1,152) 5.07); p. 561 (by occasion)", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: transfer/no-span}
+    - {kind: row, ref: "205", note: "a conceptual-items reading, if the harness gains one"}
+  note: The invent arm here has no contrasting cases. The adjusted d (.39) and the raw retention d (.20, Table 2) bracket the size.
+
+- id: solve-first-procedural-decaro-rittle-johnson-2012
+  status: checked
+  source: {key: decaro-rittle-johnson-2012, citation: "DeCaro & Rittle-Johnson 2012, Journal of Experimental Child Psychology 113(4), 552-568", doi: 10.1016/j.jecp.2012.06.009, design: "randomised 2 x 2 (order x explanation), one-to-one tutoring"}
+  wiki: {pending: ingest}
+  X: {variable: problem solving before instruction, index: solve-instruct, reference: instruct-solve, direction: "0"}
+  C: {population: as solve-first-conceptual-decaro-rittle-johnson-2012, age: "mean 8.5 (7.3-10.8)", task: mathematical equivalence, setting: one-to-one tutoring at school}
+  G: {outcome: procedural knowledge (routine equivalence problems), horizon: "immediate (d -.13) and about 2 weeks (d +.02)"}
+  size: {value: 0.02, type: d, printed: "no effect of order, Fs < 1; Table 2 retention 75/78 vs 76/76 (SDs 27-31)", posttest_d: -0.13}
+  location: p. 560 (Table 2)
+  primary_check: {by: claude/unspecified (row 194 source check), at: 2026-11-17, location: "p. 560", tier: machine-confirmed}
+  used_by:
+    - {kind: row, ref: "205", note: "on-age anchor for TG_routine read as a difference"}
+  note: Far transfer (seven items at retention) was 'quite low' with no difference across conditions, no numbers printed (p. 558). The d values (-.13 posttest, +.02 retention) are the simulator's own, computed from Table 2's cell means and SDs averaged over the explanation arms (rechecked 27 Nov 2026); the paper prints only Fs < 1.
+
+- id: ps-i-transfer-young-children-loibl-2017
+  status: checked
+  source: {key: loibl-roll-rummel-2017, citation: "Loibl, Roll & Rummel 2017, Educational Psychology Review 29(4), 693-715", doi: 10.1007/s10648-016-9379-x, design: "narrative review of 20 papers (no meta-analysis)"}
+  wiki: {pending: ingest}
+  X: {variable: problem solving before instruction without contrasting cases or instruction built on student solutions, index: PS-I, reference: I-PS, direction: "0"}
+  C: {population: "four papers at grades 2-4 (DeCaro & Rittle-Johnson 2012; Fyfe et al. 2014; Loehr et al. 2014; Matlen & Klahr 2013)", age: "about 7-10", task: "equivalence; control of variables", setting: school studies}
+  G: {outcome: transfer, horizon: not established}
+  size: {value: not established, type: d, printed: "Matlen & Klahr 2013 (57 third graders): transfer PS-I = CG; Table 3: no clear trend in this class"}
+  location: Table 1 (pp. 696-700), Table 3 (p. 701), p. 703
+  primary_check: {by: claude/unspecified (row 194 source check), at: 2026-11-17, location: "Table 1, pp. 696-700; Table 3, p. 701", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: transfer/no-span, note: "no on-age band for invention with contrasting cases; every positive transfer study in the review is grade 7 or above"}
+  note: Table 1 row 19 gives Schwartz et al. 2011 transfer d .53-.66; TG_ratio's graders recorded .27-.33. Settle from Schwartz et al.'s tables.
+
+# ------------------------------------------------------------------------------------------------ split attention (row 196)
+- id: split-attention-pooled-ginns-2006
+  status: checked
+  source: {key: ginns-2006, citation: "Ginns 2006, Learning and Instruction 16(6), 511-525", doi: 10.1016/j.learninstruc.2006.10.001, design: "meta-analysis (random effects), 50 effects", copy: accepted manuscript}
+  wiki: {pending: ingest}
+  X: {variable: presentation format, index: integrated (spatially or temporally contiguous), reference: split, direction: "+"}
+  C: {population: "pooled; 30 of 50 effects adult", age: pooled, task: pooled (mathematics k 11), setting: pooled}
+  G: {outcome: performance (similar, transfer, time to solution), horizon: mostly immediate}
+  size: {value: 0.85, type: d, interval: [0.68, 1.02], interval_type: 95% CI, se: 0.087, k: 50, heterogeneity: {Q: 117.77, df: 49, I2: 0.58},
+         computed_from: {se_from_ci: [0.68, 1.02]}}
+  location: p. 15 (manuscript)
+  primary_check: {by: claude/unspecified (row 196 source check), at: 2026-11-17, location: "p. 15 (accepted manuscript)", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: load/extraneous-design}
+
+- id: split-attention-high-interactivity-ginns-2006
+  status: checked
+  source: {key: ginns-2006, citation: "Ginns 2006, Learning and Instruction 16(6), 511-525", doi: 10.1016/j.learninstruc.2006.10.001, design: "meta-analysis (random effects), moderator subgroup", copy: accepted manuscript}
+  wiki: {pending: ingest}
+  X: {variable: presentation format, index: integrated, reference: split, direction: "+"}
+  C: {population: pooled, age: pooled, task: high element interactivity materials, setting: pooled}
+  G: {outcome: performance, horizon: mostly immediate}
+  size: {value: 0.78, type: d, interval: [0.69, 0.87], interval_type: 95% CI, se: 0.046, k: 43, computed_from: {se_from_ci: [0.69, 0.87]}}
+  location: Table 2, p. 32; p. 16 (manuscript)
+  primary_check: {by: claude/unspecified (row 196 source check), at: 2026-11-17, location: "Table 2, p. 32 (text calls it Table 3); p. 16", tier: machine-confirmed}
+  used_by:
+    - {kind: candidate-known-answer, ref: SA1, row: 206, size: 0.78, spread: 0.30, spread_basis: "on-age SE (Mwangi & Sweller Exp 2 and 3)", widening: 0.25, widening_reason: "few children, few labs; Exp 3 with self-explanation reverses; Ginns omits Exp 3"}
+    - {kind: rival, ref: load/extraneous-design}
+
+- id: split-attention-low-interactivity-ginns-2006
+  status: checked
+  source: {key: ginns-2006, citation: "Ginns 2006, Learning and Instruction 16(6), 511-525", doi: 10.1016/j.learninstruc.2006.10.001, design: "meta-analysis (random effects), moderator subgroup", copy: accepted manuscript}
+  wiki: {pending: ingest}
+  X: {variable: presentation format, index: integrated, reference: split, direction: "+ (CI covers 0)"}
+  C: {population: "pooled; mostly junior high and technical (Cerpa et al. 1996; Sweller & Chandler 1994; Chandler & Sweller 1996)", age: pooled, task: low element interactivity materials, setting: "about 10 a condition"}
+  G: {outcome: performance, horizon: mostly immediate}
+  size: {value: 0.28, type: d, interval: [-0.03, 0.58], interval_type: 95% CI, se: 0.156, k: 7, computed_from: {se_from_ci: [-0.03, 0.58]}}
+  location: Table 2, p. 32; pp. 16, 18 (manuscript)
+  primary_check: {by: claude/unspecified (row 196 source check), at: 2026-11-17, location: "Table 2, p. 32; p. 16 (z 3.09 against high); p. 18 (n about 10)", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: load/extraneous-design, note: "the discriminating clause: does the cost stay for learners with low interactivity? Coded by material, not learner"}
+    - {kind: candidate-known-answer, ref: SA1-residual, row: 206}
+
+- id: split-attention-primary-ginns-2006
+  status: checked
+  source: {key: ginns-2006, citation: "Ginns 2006, Learning and Instruction 16(6), 511-525", doi: 10.1016/j.learninstruc.2006.10.001, design: "meta-analysis (random effects), moderator subgroup", copy: accepted manuscript}
+  wiki: {pending: ingest}
+  X: {variable: presentation format, index: integrated, reference: split, direction: "+"}
+  C: {population: "Mwangi & Sweller 1998 Exp 2 (d 1.32) and Bobis, Sweller & Cooper 1993 Exp 4 (d .67)", age: primary school, task: arithmetic word problems; geometry, setting: individual testing}
+  G: {outcome: similar problems; time to solution, horizon: not established}
+  size: {value: 1.02, type: d, interval: [0.41, 1.63], interval_type: 95% CI, se: 0.311, k: 2, computed_from: {se_from_ci: [0.41, 1.63]}}
+  location: Table 2, p. 32; Table 1, p. 29 (manuscript)
+  primary_check: {by: claude/unspecified (row 196 source check), at: 2026-11-17, location: "Table 2, p. 32; Table 1, p. 29", tier: machine-confirmed}
+  used_by:
+    - {kind: candidate-known-answer, ref: SA1, row: 206}
+  note: No pairwise educational-level differences (p. 16). Mwangi & Sweller Exp 3 (on-age, smaller) is not in the meta-analysis.
+
+- id: split-attention-delayed-similar-mwangi-sweller-1998-exp2
+  status: checked
+  source: {key: mwangi-sweller-1998, citation: "Mwangi & Sweller 1998, Cognition and Instruction 16(2), 173-199", doi: 10.1207/s1532690xci1602_2, design: "randomised two-group experiment (Exp 2)", copy: JSTOR}
+  wiki: {pending: ingest}
+  X: {variable: worked-example format, index: integrated, reference: split-source, direction: "+"}
+  C: {population: "27 Year 3 children, two Sydney public schools (14 vs 13)", age: "mean 9 years 3 months", task: two-step compare word problems, setting: individual, with self-explanation}
+  G: {outcome: similar problems solved correctly, horizon: 10 days}
+  size: {value: 1.345, type: d, se: 0.43, n: 27, printed: "2.64 (SD .63) vs 1.54 (.97), t(25) 3.54",
+         between_groups_d: 1.345, computed_from: {d_from_means_sd: {m1: 2.64, sd1: 0.63, m2: 1.54, sd2: 0.97}},
+         transfer_d: 0.04}
+  location: Table 3, p. 183; p. 182
+  primary_check: {by: claude/unspecified (row 196 source check), at: 2026-11-17, location: "Table 3, p. 183; text p. 182; sample p. 180; delay p. 181", tier: machine-confirmed}
+  used_by:
+    - {kind: candidate-known-answer, ref: SA1, row: 206}
+  note: Transfer problems at 10 days, 1.57 (.76) vs 1.54 (.66), t(25) 0.12, d .04. Ginns codes this experiment d 1.32.
+
+- id: split-attention-delayed-similar-mwangi-sweller-1998-exp3
+  status: checked
+  source: {key: mwangi-sweller-1998, citation: "Mwangi & Sweller 1998, Cognition and Instruction 16(2), 173-199", doi: 10.1207/s1532690xci1602_2, design: "randomised 2 x 2 (format x self-explanation), 12 a cell (Exp 3)", copy: JSTOR}
+  wiki: {pending: ingest}
+  X: {variable: worked-example format, index: integrated, reference: split-source, direction: "+ without self-explanation; - with it; n.s."}
+  C: {population: "48 Year 4 children, two Sydney public schools", age: "mean 9 years 11 months", task: two-step compare word problems, setting: individual}
+  G: {outcome: delayed similar problems solved correctly, horizon: delayed (as Exp 2)}
+  size: {value: 0.429, type: d, n: 24, printed: "no self-explanation: 2.42 (.67) vs 2.00 (1.21); self-explanation: 1.83 (.94) vs 2.17 (1.03); format n.s. on problems solved",
+         between_groups_d: 0.429, computed_from: {d_from_means_sd: {m1: 2.42, sd1: 0.67, m2: 2.00, sd2: 1.21}},
+         self_explanation_arm_d: -0.34}
+  location: Table 11, p. 192; p. 191
+  primary_check: {by: claude/unspecified (row 196 source check), at: 2026-11-17, location: "Table 11, p. 192; sample p. 189; tests p. 191", tier: machine-confirmed}
+  used_by:
+    - {kind: candidate-known-answer, ref: SA1, row: 206}
+  note: Not in Ginns 2006. Format did affect study time (F(1,44) 4.89) and immediate-test incorrect attempts (F(1,44) 6.17).
+
+- id: split-attention-geometry-tarmizi-sweller-1988-exp4
+  status: checked
+  source: {key: tarmizi-sweller-1988, citation: "Tarmizi & Sweller 1988, Journal of Educational Psychology 80(4), 424-436", doi: 10.1037/0022-0663.80.4.424, design: "three-group experiment, 10 a group (Exp 4); how students were allocated is not established here (the wiki record reads Exp 4 as not saying; not re-read 27 Nov 2026)"}
+  wiki: {pending: ingest}
+  X: {variable: worked-example format, index: integrated (modified) worked examples, reference: split (conventional) worked examples, direction: "+"}
+  C: {population: top 30 Year 9 students of a Sydney high school, age: about 14-15 (Year 9), task: circle geometry, setting: individual}
+  G: {outcome: test solution time (lower is better), horizon: immediate}
+  size: {value: 0.995, type: d, n: 20, printed: "Problem 1: 82.6 vs 129.0 s, F(1,27) 4.95, MSe 2173.19; Problems 2-4 d 1.20, .95, 1.08 from Table 4 and the MSe",
+         computed_from: {d_from_means_mse: {m1: 129.0, m2: 82.6, mse: 2173.19}}}
+  location: Table 4, p. 433
+  primary_check: {by: claude/unspecified (row 196 source check), at: 2026-11-17, location: "Table 4, p. 433; method p. 432", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: load/extraneous-design}
+  note: Oriented as time saved by the integrated format. Ginns codes this experiment d .95.
+
+- id: split-attention-electrical-chandler-sweller-1991-exp1
+  status: checked
+  source: {key: chandler-sweller-1991, citation: "Chandler & Sweller 1991, Cognition and Instruction 8(4), 293-332", doi: 10.1207/s1532690xci0804_2, design: "randomised two-group field experiment (Exp 1)", copy: institutional repository}
+  wiki: {pending: ingest}
+  X: {variable: instruction format, index: integrated notes, reference: conventional (split) notes, direction: "+"}
+  C: {population: 28 first-year electrical trade apprentices, age: unreported (at least Year 10 completed), task: installation testing, setting: a company training course}
+  G: {outcome: written test, horizon: "end of course (d .83) and 12 weeks (d 1.28)"}
+  size: {value: 0.827, type: d, n: 28, printed: "period 1: 13.8 (6.2) vs 8.2 (7.3); period 3: 17.1 (5.3) vs 10.1 (5.6); group F(1,26) 8.60",
+         between_groups_d: 0.827, computed_from: {d_from_means_sd: {m1: 13.8, sd1: 6.2, m2: 8.2, sd2: 7.3}}, twelve_week_d: 1.28}
+  location: Table 2, p. 303; p. 302
+  primary_check: {by: claude/unspecified (row 196 source check), at: 2026-11-17, location: "Table 2, p. 303; sample p. 297", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: load/extraneous-design}
+  note: Exp 2 (p. 308), where each source is intelligible alone, shows no benefit (conventional marginally better, F(1,26) 1.76), the boundary condition. Exp 6 (Year 9 biology, p. 327) gives d about 1.0-1.4 on Problems 1-3.
+
+# ------------------------------------------------------------------------------------------------ row 176 (17 Nov): the settings read
+# These five sources were "used, primary not read" until David supplied the papers on 17 Nov; each was read that day and
+# is recorded in diag/SOURCE-CHECKS.md "Row 176". The claim ids are kept where a claim was flipped to checked.
+- id: testing-vs-restudy-roediger-karpicke-2006-exp1
+  status: checked
+  source: {key: roediger-karpicke-2006, citation: "Roediger & Karpicke 2006, Psychological Science 17(3), 249-255, Exp 1", doi: 10.1111/j.1467-9280.2006.01693.x, design: "learning condition within subjects (restudy vs one free-recall test, no feedback), delay between subjects (40 a delay)"}
+  wiki: {pending: ingest}
+  X: {variable: retrieval practice (testing), index: testing, reference: restudy, direction: "+"}
+  C: {population: 120 Washington University undergraduates, age: undergraduates (age not printed for Exp 1; 18-24 in Exp 2), task: two 256-275-word prose passages (TOEFL), free recall of idea units, setting: laboratory, small groups}
+  G: {outcome: final free recall (proportion of idea units), horizon: 1 week}
+  size: {value: 0.694, type: ratio, printed: "1 week: tested 56% vs restudied 42%, t(39) 6.41, d .83; 2 days: 68% vs 54%, t(39) 6.97, d .95; 5 min: 75% vs 81%, t(39) 3.22, d .52 (restudy better)",
+         kappa_rule: "(42 / 81) / (56 / 75) = .694; the 2-day bracket (54 / 81) / (68 / 75) = .735", paired_d_1week: 0.83}
+  location: p. 251 (Results); Fig. 1, p. 250
+  primary_check: {by: claude/unspecified (row 176 source check), at: 2026-11-17, location: "p. 251 (percentages, t and d); Fig. 1, p. 250", tier: machine-confirmed}
+  used_by:
+    - {kind: constant, file: diag/known_answers.py, name: KAPPA, value: 0.6944444444444444, note: "the four percentages match the paper; KAPPA_2D (54/81)/(68/75) = .735 is its bracket"}
+  note: The ds are within-subject (t(39) on 40 learners a delay), so they are paired, not between groups. The wiki numbers the code used match the paper exactly.
+
+- id: testing-vs-restudy-5min-roediger-karpicke-2006-exp1
+  status: checked
+  source: {key: roediger-karpicke-2006, citation: "Roediger & Karpicke 2006, Psychological Science 17(3), 249-255, Exp 1", doi: 10.1111/j.1467-9280.2006.01693.x, design: "learning condition within subjects, delay between subjects (40 a delay)"}
+  wiki: {pending: ingest}
+  X: {variable: retrieval practice (testing), index: testing, reference: restudy, direction: '(a file not in this repository)'}
+  C: {population: 40 undergraduates (the 5-minute group), age: undergraduates, task: prose passages, free recall, no feedback, setting: laboratory}
+  G: {outcome: final free recall, horizon: 5 minutes}
+  size: {value: -0.52, type: paired_d, n: 40, printed: "restudy 81% vs test 75%, t(39) 3.22, d .52; Exp 2 at 5 min SSSS 83%, SSST 78%, STTT 71% (p. 252)"}
+  location: p. 251; Exp 2, p. 252
+  primary_check: {by: claude/unspecified (row 176 source check), at: 2026-11-17, location: "p. 251 (Exp 1); p. 252 (Exp 2)", tier: machine-confirmed}
+  used_by:
+    - {kind: known-answer, ref: B1_0d, table: CONTRASTS, expectation: "-or0", note: "the same-day expectation: R&K's design (one test, no feedback) gives restudy the edge at 5 min"}
+  note: Rowland 2014's under-a-day estimate (g .41) and Adesope et al. 2017's (g .56) pool designs with feedback and other materials; B1_0d's '-or0' rests on this design, so its expectation holds only where the simulated retrieval arm gives no feedback.
+
+- id: testing-vs-restudy-adesope-2017
+  status: checked
+  source: {key: adesope-2017, citation: "Adesope, Trevisan & Sundararajan 2017, Review of Educational Research 87(3), 659-701", doi: 10.3102/0034654316689306, design: "meta-analysis (fixed effects for all moderator analyses; random effects reported for the overall estimate)"}
+  wiki: {pending: ingest}
+  X: {variable: practice testing, index: practice test, reference: restudying or rereading, direction: "+"}
+  C: {population: "mostly postsecondary (228 of 272 effects)", age: pooled, task: pooled, setting: pooled}
+  G: {outcome: final test (retention and transfer pooled), horizon: pooled}
+  size: {value: 0.51, type: g, se: 0.02, interval: [0.47, 0.55], interval_type: 95% CI (fixed effects), k: 195, n: 10491, heterogeneity: {Q: 896.88, df: 194, I2: 0.78}}
+  location: Table 1, p. 672
+  primary_check: {by: claude/unspecified (row 176 source check), at: 2026-11-17, location: "Table 1, p. 672", tier: machine-confirmed}
+  used_by:
+    - {kind: known-answer, ref: B1, table: PUBLISHED_A0, size: 0.50, spread: 0.15, spread_basis: "the SD of the Rowland, Adesope and R&K estimates (judgement); registered by joint_fit.py Amendment 2", widening: 0.25, widening_reason: "adults and prose against ages 8-11 maths (judgement)"}
+  note: Fixed-effects. Other rows (pp. 672, 677-679), all fixed effects; overall random effects g .70 [.63, .78], k 272. Primary grades 1-6 g .64 [.45, .83], k 10. Retention interval 7-42 days g .69 [.62, .76], k 52; 1-6 days .82; under 1 day .56 [.51, .62], k 117. Time-matched comparisons g .50, k 163.
+
+- id: testing-vs-restudy-primary-adesope-2017
+  status: checked
+  source: {key: adesope-2017, citation: "Adesope, Trevisan & Sundararajan 2017, Review of Educational Research 87(3), 659-701", doi: 10.3102/0034654316689306, design: "meta-analysis (fixed effects), moderator subgroup"}
+  wiki: {pending: ingest}
+  X: {variable: practice testing, index: practice test, reference: all non-testing comparisons, direction: "+"}
+  C: {population: primary school (grades 1-6), age: about 6-12, task: pooled, setting: pooled}
+  G: {outcome: final test, horizon: pooled}
+  size: {value: 0.64, type: g, se: 0.10, interval: [0.45, 0.83], interval_type: 95% CI (fixed effects), k: 10, n: 480, heterogeneity: {Q: 51.50, df: 9, I2: 0.83}}
+  location: Table 3, p. 677
+  primary_check: {by: claude/unspecified (row 176 source check), at: 2026-11-17, location: "Table 3, p. 677", tier: machine-confirmed}
+  used_by:
+    - {kind: row, ref: "176", note: "the on-age estimate for B1's widening; its comparison is all non-testing conditions, not restudy only"}
+
+- id: testing-effect-transfer-pan-rickard-2018
+  status: checked
+  source: {key: pan-rickard-2018, citation: "Pan & Rickard 2018, Psychological Bulletin 144(7), 710-756", doi: 10.1037/bul0000151, design: "three-level random-effects meta-analysis, 192 effects from 122 experiments in 67 studies", copy: online-first PDF (pages 1-48)}
+  wiki: {pending: ingest}
+  X: {variable: retrieval practice, index: testing, reference: nontesting reexposure (restudy and similar), direction: "+"}
+  C: {population: "nearly all university students; 3 studies with elementary schoolchildren, 2 with high-school students", age: mostly young adults, task: pooled transfer categories, setting: pooled}
+  G: {outcome: transfer of learning (a final test different from the practice), horizon: pooled}
+  size: {value: 0.40, type: d, se: 0.046, interval: [0.31, 0.50], interval_type: 95% CI, k: 192, heterogeneity: {tau2_between_papers: 0.084, omega2_within_paper: 0.050},
+         categories: {test_format: 0.58, application_and_inference: 0.32, problem_solving: 0.29, stimulus_response_rearrangement: 0.22, untested_material: 0.16, mediator_cues: 0.61}}
+  location: online-first PDF p. 25 (Overall Meta-Analyses); Table 2, p. 26; sample p. 7; PEESE p. 38
+  primary_check: {by: claude/unspecified (row 176 source check), at: 2026-11-17, location: "online-first PDF p. 25; Table 2, p. 26", tier: machine-confirmed}
+  used_by:
+    - {kind: row, ref: LE_d, note: "report-only target LE_d (targets.yaml) d .40 matches; PEESE finds at least moderate publication bias, and with no enhancing moderator present the predicted transfer is null or negative"}
+
+- id: productive-failure-young-learners-sinha-kapur-2021
+  status: checked
+  source: {key: sinha-kapur-2021, citation: "Sinha & Kapur 2021, Review of Educational Research 91(5), 761-798", doi: 10.3102/00346543211019105, design: "three-level meta-analysis, 166 comparisons from 53 studies; subgroup analysis"}
+  wiki: {pending: ingest}
+  X: {variable: problem solving before instruction, index: PS-I, reference: I-PS, direction: '(a file not in this repository)'}
+  C: {population: "2nd to 5th graders: 25 of 166 comparisons", age: "grades 2-5 (about 7-11)", task: pooled (mostly mathematics and science), setting: pooled}
+  G: {outcome: conceptual knowledge and transfer, horizon: not established}
+  size: {value: -0.09, type: g, k: 25, printed: "2nd to 5th graders g -0.09 [-0.92, -0.16] (Table 4); the printed interval does not contain its point estimate, so it cannot be read as this subgroup's CI; subgroup difference marked ** (p < .01)"}
+  location: Table 4, p. 777; text pp. 779, 786; Table 1, p. 769
+  primary_check: {by: claude/unspecified (row 176 source check), at: 2026-11-17, location: "Table 4, p. 777; pp. 779, 786", tier: machine-confirmed}
+  used_by:
+    - {kind: known-answer, ref: B8, table: CONTRASTS, expectation: "-or0", check: delayed_7}
+  note: Overall g .36 [.20, .51], k 166 (pp. 776-777); procedural knowledge g -.03 [-.20, .15], k 51; p-curve bias-corrected g .87 (p. 783). The 2nd-5th grade comparisons had low PF fidelity (mean 56.9%, p. 786). The reversal is small (g -.09), so '-or0' fits it, and the outcome is conceptual and transfer, not procedural.
+
+- id: productive-failure-overall-sinha-kapur-2021
+  status: checked
+  source: {key: sinha-kapur-2021, citation: "Sinha & Kapur 2021, Review of Educational Research 91(5), 761-798", doi: 10.3102/00346543211019105, design: "three-level meta-analysis, 166 comparisons from 53 studies"}
+  wiki: {pending: ingest}
+  X: {variable: problem solving before instruction, index: PS-I, reference: I-PS, direction: "+"}
+  C: {population: "pooled: grades 2-5 15.1%, 6-10 45.2%, undergraduates 36.7% (Table 1)", age: pooled, task: pooled, setting: pooled}
+  G: {outcome: conceptual knowledge and transfer, horizon: not established}
+  size: {value: 0.36, type: g, interval: [0.20, 0.51], interval_type: 95% CI, se: 0.079, k: 166, heterogeneity: {Q: 295.91, df: 165, I2: 0.42}, computed_from: {se_from_ci: [0.20, 0.51]}}
+  location: pp. 776-777
+  primary_check: {by: claude/unspecified (row 176 source check), at: 2026-11-17, location: "pp. 776-777 (Results); abstract p. 761", tier: machine-confirmed}
+  used_by:
+    - {kind: rival, ref: transfer/no-span, note: "row 194: the age moderator; the reversal at grades 2-5 is for PS-I designs with low PF fidelity"}
+
+- id: worked-examples-novices-sweller-cooper-1985
+  status: checked
+  source: {key: sweller-cooper-1985, citation: "Sweller & Cooper 1985, Cognition and Instruction 2(1), 59-89", doi: 10.1207/s1532690xci0201_3, design: "five small experiments; Mann-Whitney and Wilcoxon tests (no SDs printed)", copy: JSTOR}
+  wiki: {pending: ingest}
+  X: {variable: worked examples against problem solving, index: worked examples, reference: conventional problems, direction: "+"}
+  C: {population: "Year 8-9 Sydney high-school students (Exps 2-5: n 20, 22, 40, 24)", age: about 13-15, task: linear algebra equations, setting: individual}
+  G: {outcome: time to solve similar test problems (and errors), horizon: immediate (same session)}
+  size: {value: not established, type: d, printed: "Exp 3 (n 22): test time 43.6 vs 78.1 s a problem, U(11,11) 27.5; errors .18 vs 1.64, U 30 (Table 6, p. 76). Exp 5 (n 24, matched pairs): similar 52.4 vs 101.1 s, T(12) 8; dissimilar 163.7 vs 183.3 s, T(12) 31, n.s. (Table 10, p. 85). Exp 2: no test-time difference (Table 3, p. 72)"}
+  location: Table 6, p. 76; Table 10, p. 85; pp. 82-83 (Exp 4)
+  primary_check: {by: claude/unspecified (row 176 source check), at: 2026-11-17, location: "Table 3, p. 72; Table 6, p. 76; pp. 82-83; Table 10, p. 85", tier: machine-confirmed}
+  used_by:
+    - {kind: known-answer, ref: B6_novice, table: CONTRASTS, expectation: "+", check: delayed_7}
+  note: "No d can be computed: no SDs, nonparametric tests. The benefit holds for similar problems only, not dissimilar ones (Exps 4, 5), and was tested in the same session, not at 7 days. The paper does not test expertise reversal: B6_reversal rests on Kalyuga et al. 2003 (below)."
+
+# ------------------------------------------------------------------------------------------------ used, primary not read
+# Sources a setting or a known answer uses whose primary has not been read against the paper. Recorded so the gap is
+# visible; each is "wiki-sourced, unverified" or quoted only from the code's own docstring.
+- id: expertise-reversal-kalyuga-2003
+  status: checked
+  source: {key: kalyuga-2003, citation: "Kalyuga, Ayres, Chandler & Sweller 2003, Educational Psychologist 38(1), 23-31 (expertise reversal)", doi: 10.1207/S15326985EP3801_4, design: narrative review}
+  wiki: {pending: ingest}
+  X: {variable: worked examples against problem solving, by expertise, index: worked examples, reference: problem solving, direction: "- (the guidance advantage shrinks, then reverses, as expertise grows)"}
+  C: {population: "mechanical trade apprentices (Kalyuga et al. 2001, as reviewed); other reviewed studies adults and secondary students", age: "adults and adolescents; no children 8-11 in the reviewed worked-example studies", task: technical procedures (manufacturing, machinery, mathematics), setting: laboratory and training}
+  G: {outcome: test performance and rated mental load, horizon: not established}
+  size: {type: d, value: unreported}
+  location: "p. 27 (worked examples and expertise, Kalyuga, Chandler, Tuovinen & Sweller 2001); pp. 25-28 (redundancy, split-attention and modality reversals)"
+  primary_check: {status: checked, by: claude/unspecified, at: 2026-11-17, location: "p. 27", note: "Read 17 Nov (PDF supplied by David). A narrative review: it states the sign (worked examples help novices; with more experience the advantage disappears and problem solving becomes superior) but prints no effect sizes, so B6_reversal's sign is supported and no size is. The reviewed worked-example evidence is from apprentices and adults, not children 8-11, so the reversal at the simulator's ages is an extrapolation and needs a wide widening. Kalyuga, Chandler, Tuovinen & Sweller 2001 (J Educ Psychol 93(3), 579-588) is the primary study with sizes."}
+  used_by:
+    - {kind: known-answer, ref: B6_reversal, table: CONTRASTS, expectation: '(a file not in this repository)', check: delayed_7}
+# Kalyuga et al. 2001, split at row 175 (17 Nov) into the two estimates the simulator uses (one claim per estimate);
+# both carry every stage's d, recomputed from the printed means and SDs (pooled SD, 12 a group).
+- id: worked-examples-novices-kalyuga-2001
+  status: checked
+  source: {key: kalyuga-2001, citation: "Kalyuga, Chandler, Tuovinen & Sweller 2001, Journal of Educational Psychology 93(3), 579-588", doi: 10.1037/0022-0663.93.3.579, design: two-group experiment with repeated stages}
+  wiki: {pending: ingest}
+  X: {variable: worked examples against problem solving, for novices, index: worked examples, reference: problem solving, direction: "+"}
+  C: {population: trade apprentices (Year 10 or more), age: adults, task: PLC programming (Exp 1), setting: workplace training centres, n: "12 per group"}
+  G: {outcome: 12-item test score, horizon: same session as instruction}
+  size: {type: d, value: 0.789, se: 0.42, by_stage: {exp1_stage1: 0.609, exp1_stage2: 0.970, exp1_stage3: 0.239, exp2_stage1: -0.293, exp2_stage2: -0.937},
+         printed: "Exp 1 (Table 1): stage 1 5.9 (3.5) vs 3.8 (3.4), F(1,22) 2.41 n.s.; stage 2 7.3 (4.0) vs 3.7 (3.4), F(1,22) 5.85; stage 3 6.3 (4.0) vs 5.4 (3.5), F(1,22) .30; group x stage F(2,44) 4.21",
+         summary: "mean of the two novice stages (Exp 1 stages 1 and 2), before the advantage fades at stage 3",
+         se_basis: "SE of one stage's d at 12 a group (.42-.43); the stages share learners, so the mean is not credited a smaller SE (judgement)",
+         computed_from: {ds_from_means_sd: {exp1_stage1: {m1: 5.9, sd1: 3.5, m2: 3.8, sd2: 3.4}, exp1_stage2: {m1: 7.3, sd1: 4.0, m2: 3.7, sd2: 3.4},
+                                           exp1_stage3: {m1: 6.3, sd1: 4.0, m2: 5.4, sd2: 3.5}, exp2_stage1: {m1: 9.4, sd1: 3.1, m2: 10.2, sd2: 2.3},
+                                           exp2_stage2: {m1: 8.2, sd1: 3.2, m2: 10.6, sd2: 1.7}},
+                         mean_of_stages: [exp1_stage1, exp1_stage2]}}
+  location: "Table 1, p. 583 and tests p. 584 (Exp 1)"
+  primary_check: {status: checked, by: claude/unspecified, at: 2026-11-17, location: "Table 1, p. 583; p. 584", note: "Read from page images of the scanned PDF supplied by David. d computed from printed means and SDs. Adults, same-session tests, n 12 per group: widen for ages 8-11 and a 7-day check."}
+  used_by:
+    - {kind: known-answer, ref: B6_novice, table: PUBLISHED, size: 0.789, size_source: claim, spread: 0.42, spread_source: claim, spread_basis: "SE of one stage's d (judgement: not reduced by averaging)",
+       widening: 0.50, widening_reason: "wide (judgement): adult apprentices on technical procedures, n 12, same-session tests, against ages 8-11 maths checked at 7 days",
+       expectation: "+", check: delayed_7,
+       basis: "Kalyuga, Chandler, Tuovinen & Sweller 2001 Exp 1 Table 1 p. 583: worked examples vs problem solving for novice apprentices, d +.61 (stage 1) and +.97 (stage 2) from printed means and SDs, mean .79; spread .42 (one stage's SE); widening .50 (adults, same-session tests, against ages 8-11 at 7 days; judgement). Checked against the paper (SOURCE-CHECKS.md)"}
+
+- id: worked-examples-by-expertise-kalyuga-2001
+  status: checked
+  source: {key: kalyuga-2001, citation: "Kalyuga, Chandler, Tuovinen & Sweller 2001, Journal of Educational Psychology 93(3), 579-588", doi: 10.1037/0022-0663.93.3.579, design: two-group experiment with repeated stages}
+  wiki: {pending: ingest}
+  X: {variable: "worked examples' advantage over problem solving, experienced minus novice (expertise reversal)", index: experienced (Exp 2 stage 2), reference: novices (Exp 1 stages 1-2), direction: '(a file not in this repository)'}
+  C: {population: trade apprentices (Year 10 or more), age: adults, task: PLC programming (Exp 1), Boolean switching equations (Exp 2), setting: workplace training centres, n: "12 per group"}
+  G: {outcome: 12-item test score, horizon: same session as instruction}
+  size: {type: d, value: -1.726, se: 0.594, by_stage: {exp1_stage1: 0.609, exp1_stage2: 0.970, exp1_stage3: 0.239, exp2_stage1: -0.293, exp2_stage2: -0.937},
+         printed: "Exp 2 (Table 2): stage 1 9.4 (3.1) vs 10.2 (2.3), F(1,22) .46 n.s.; stage 2 8.2 (3.2) vs 10.6 (1.7), F(1,22) 5.26; interaction F(1,22) 4.52. Exp 1 as worked-examples-novices-kalyuga-2001",
+         summary: "a derived difference, not printed: the experienced d (Exp 2 stage 2) minus the novice mean (Exp 1 stages 1-2), the simulator's B6_reversal (top tercile's difference minus the bottom's)",
+         se_basis: "the two SEs (.42 each) combined as independent (judgement)",
+         computed_from: {ds_from_means_sd: {exp1_stage1: {m1: 5.9, sd1: 3.5, m2: 3.8, sd2: 3.4}, exp1_stage2: {m1: 7.3, sd1: 4.0, m2: 3.7, sd2: 3.4},
+                                           exp1_stage3: {m1: 6.3, sd1: 4.0, m2: 5.4, sd2: 3.5}, exp2_stage1: {m1: 9.4, sd1: 3.1, m2: 10.2, sd2: 2.3},
+                                           exp2_stage2: {m1: 8.2, sd1: 3.2, m2: 10.6, sd2: 1.7}},
+                         stage_minus_mean: {stage: exp2_stage2, minus_mean_of: [exp1_stage1, exp1_stage2]}, se_of_difference: [0.42, 0.42]}}
+  location: "Table 1, p. 583 (Exp 1); Table 2, p. 586 (Exp 2)"
+  primary_check: {status: checked, by: claude/unspecified, at: 2026-11-17, location: "Tables 1-2, pp. 583-586", note: "Read from page images of the scanned PDF supplied by David. d computed from printed means and SDs. Adults, same-session tests, n 12 per group: widen for ages 8-11 and a 7-day check."}
+  used_by:
+    - {kind: known-answer, ref: B6_reversal, table: PUBLISHED, size: -1.726, size_source: claim, spread: 0.594, spread_source: claim, spread_basis: "SE of the difference (two stage SEs as independent; judgement)",
+       widening: 0.75, widening_reason: "wider (judgement): as B6_novice, and the simulator's prior terciles within one class span far less expertise than a training programme's stages",
+       expectation: '(a file not in this repository)', check: delayed_7,
+       basis: "Kalyuga, Chandler, Tuovinen & Sweller 2001 Tables 1-2 pp. 583-586: worked examples vs problem solving d -.94 for the experienced (Exp 2 stage 2) minus +.79 for novices (Exp 1 stages 1-2), -1.73 (derived); spread .59 (two SEs as independent); widening .75 (adults, same-session tests, terciles span less expertise; judgement). Kalyuga et al. 2003 gives the sign only. Checked against the paper (SOURCE-CHECKS.md)"}
+  note: "Kalyuga et al. 2003 (expertise-reversal-kalyuga-2003) supports the sign and prints no size. Tested in the same session; B6 checks at 7 days."

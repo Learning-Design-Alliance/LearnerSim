@@ -1,0 +1,1044 @@
+{
+ "about": "Each tuned row's fitting configuration and bands, read by emulator_v3.py. Draft for the registry's fit_config field (a working note not in this repository section 0, rows 32-33); targets.yaml is not edited. (20 Nov): a row whose band is read on another key names it in readout_key; readers key the band by readout_key, and a readout without that key gets no band for the row (clone_lab.fit_config_bands warns).",
+ "configs": {
+  "C2": {
+   "patterns": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "selfconcept": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30",
+   "evidence": [
+    "a working note not in this repository (R5, H)",
+    "score_v8g_c2.py",
+    "out/v8g-c2-RESULT.json"
+   ]
+  }
+ },
+ "rows": {
+  "BF1_context": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30",
+   "source": "explore_selfconcept",
+   "readout": "year1.observed",
+   "band_registry": [
+    -0.35,
+    -0.1
+   ],
+   "band_last_registration": [
+    -0.35,
+    -0.1
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E2_LAM"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean -0.191 in band [-0.35, -0.1] (selfconcept)"
+   ]
+  },
+  "BF2_ratio": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30",
+   "source": "explore_selfconcept",
+   "readout": "year1.observed",
+   "band_registry": [
+    -0.7,
+    -0.25
+   ],
+   "band_last_registration": [
+    -0.7,
+    -0.25
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E2_LAM"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean -0.471 in band [-0.7, -0.25] (selfconcept)"
+   ]
+  },
+  "DC1_near": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30",
+   "source": "explore_selfconcept",
+   "readout": "year1.latent",
+   "band_registry": [
+    -0.06,
+    0.08
+   ],
+   "band_last_registration": [
+    -0.06,
+    0.08
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E2_A"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.007 in band [-0.06, 0.08] (selfconcept)"
+   ],
+   "band_note": "(20 Nov): the registry now holds this band on year1.latent (targets.SCORED_ON); it equals band_last_registration"
+  },
+  "DC2_far": {
+   "config": null,
+   "excluded": "fitted by V8E2_A in the v8e2/v8e4 registrations; c2 dropped it from its calibration (score_v8g_c2.DC_ROWS): no registration checked it on this stack",
+   "fitted_by": [
+    "V8E2_A"
+   ]
+  },
+  "DC2_gap": {
+   "config": null,
+   "excluded": "fitted by V8E2_A in the v8e2/v8e4 registrations; c2 dropped it from its calibration (score_v8g_c2.DC_ROWS): no registration checked it on this stack",
+   "fitted_by": [
+    "V8E2_A"
+   ]
+  },
+  "DC3_far_ratio": {
+   "config": null,
+   "excluded": "fitted by V8E2_A in the v8e2/v8e4 registrations; c2 dropped it from its calibration (score_v8g_c2.DC_ROWS): no registration checked it on this stack",
+   "fitted_by": [
+    "V8E2_A"
+   ]
+  },
+  "DC3_near_ratio": {
+   "config": null,
+   "excluded": "fitted by V8E2_A in the v8e2/v8e4 registrations; c2 dropped it from its calibration (score_v8g_c2.DC_ROWS): no registration checked it on this stack",
+   "fitted_by": [
+    "V8E2_A"
+   ]
+  },
+  "DC4_near_minus_far": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30",
+   "source": "explore_selfconcept",
+   "readout": "year1.latent",
+   "band_registry": [
+    -0.05,
+    0.15
+   ],
+   "band_last_registration": [
+    -0.05,
+    0.15
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E2_PSI"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.034 in band [-0.05, 0.15] (selfconcept)"
+   ],
+   "band_note": "(20 Nov): the registry now holds this band on year1.latent (targets.SCORED_ON); it equals band_last_registration"
+  },
+  "DV1_r_maths_verbal": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30",
+   "source": "explore_selfconcept",
+   "readout": "year1.observed",
+   "band_registry": [
+    0.15,
+    0.35
+   ],
+   "band_last_registration": [
+    0.15,
+    0.35
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E2_PHI"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.181 in band [0.15, 0.35] (selfconcept)"
+   ]
+  },
+  "G1R_map": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.05,
+    0.21
+   ],
+   "band_last_registration": [
+    0.05,
+    0.21
+   ],
+   "band_last_registration_from": "targets.current, scored by the c2 standing scorer (= registry)",
+   "bands_differ": false,
+   "fitted_by": [
+    "GOAL_SCALE"
+   ],
+   "evidence": [
+    "GOAL_SCALE re-fitted on the c2 stack (traces/goal_refit.py, reference r7psi0-ca0.30-bi0.40)"
+   ]
+  },
+  "G1R_pap": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.02,
+    0.18
+   ],
+   "band_last_registration": [
+    0.02,
+    0.18
+   ],
+   "band_last_registration_from": "targets.current, scored by the c2 standing scorer (= registry)",
+   "bands_differ": false,
+   "fitted_by": [
+    "GOAL_SCALE"
+   ],
+   "evidence": [
+    "GOAL_SCALE re-fitted on the c2 stack (traces/goal_refit.py, reference r7psi0-ca0.30-bi0.40)"
+   ]
+  },
+  "G1R_pav": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    -0.22,
+    -0.06
+   ],
+   "band_last_registration": [
+    -0.22,
+    -0.06
+   ],
+   "band_last_registration_from": "targets.current, scored by the c2 standing scorer (= registry)",
+   "bands_differ": false,
+   "fitted_by": [
+    "GOAL_SCALE"
+   ],
+   "evidence": [
+    "GOAL_SCALE re-fitted on the c2 stack (traces/goal_refit.py, reference r7psi0-ca0.30-bi0.40)"
+   ]
+  },
+  "G2_share": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.01,
+    0.06
+   ],
+   "band_last_registration": [
+    0.01,
+    0.06
+   ],
+   "band_last_registration_from": "targets.current, scored by the c2 standing scorer (= registry)",
+   "bands_differ": false,
+   "fitted_by": [
+    "GAME_BASE",
+    "GOAL_SCALE"
+   ],
+   "evidence": [
+    "GOAL_SCALE re-fitted on the c2 stack (traces/goal_refit.py, reference r7psi0-ca0.30-bi0.40)",
+    "GAME_BASE: constants.yaml configs base, v8f-r7, v8g-c1"
+   ]
+  },
+  "H1_bottom": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.05,
+    0.2
+   ],
+   "band_last_registration": [
+    0.05,
+    0.2
+   ],
+   "band_last_registration_from": "targets.current, scored by the c2 standing scorer (= registry)",
+   "bands_differ": false,
+   "fitted_by": [
+    "GOAL_SCALE"
+   ],
+   "evidence": [
+    "GOAL_SCALE re-fitted on the c2 stack (traces/goal_refit.py, reference r7psi0-ca0.30-bi0.40)"
+   ]
+  },
+  "H1_top": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.18,
+    0.4
+   ],
+   "band_last_registration": [
+    0.18,
+    0.4
+   ],
+   "band_last_registration_from": "targets.current, scored by the c2 standing scorer (= registry)",
+   "bands_differ": false,
+   "fitted_by": [
+    "GOAL_SCALE"
+   ],
+   "evidence": [
+    "GOAL_SCALE re-fitted on the c2 stack (traces/goal_refit.py, reference r7psi0-ca0.30-bi0.40)"
+   ]
+  },
+  "P13_summer_loss": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.05,
+    0.35
+   ],
+   "band_last_registration": [
+    0.05,
+    0.35
+   ],
+   "band_last_registration_from": "targets.current, scored by the c2 standing scorer (= registry)",
+   "bands_differ": false,
+   "fitted_by": [
+    "KC_HALF",
+    "US_RATE",
+    "US_G"
+   ],
+   "evidence": [
+    "KC_HALF: constants.yaml configs base, v8f-r7, v8g-c1 (c2 is c1 with b_I .40)"
+   ]
+  },
+  "P2-SC": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30",
+   "source": "explore_selfconcept",
+   "readout": "year2.latent.DV1_r_maths_verbal",
+   "band_registry": [
+    -0.05,
+    0.25
+   ],
+   "band_last_registration": [
+    -0.05,
+    0.25
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.244 in band [-0.05, 0.25] (selfconcept)"
+   ]
+  },
+  "P2_self_concept": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    -0.05,
+    0.25
+   ],
+   "band_last_registration": [
+    -0.05,
+    0.25
+   ],
+   "band_last_registration_from": "targets.current, scored by the c2 standing scorer (= registry)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E2_PHI"
+   ],
+   "evidence": [
+    "V8E2_PHI: constants.yaml configs base, v8f-r7, v8g-c1 (c2 is c1 with b_I .40)"
+   ]
+  },
+  "RE1": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30",
+   "source": "explore_selfconcept",
+   "readout": "reciprocal_latent",
+   "band_registry": [
+    0.08,
+    0.2
+   ],
+   "band_last_registration": [
+    0.08,
+    0.2
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E2_SIGMA",
+    "V8E2_TAU"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.118 in band [0.08, 0.2] (selfconcept)"
+   ]
+  },
+  "RE2": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30",
+   "source": "explore_selfconcept",
+   "readout": "RE2_observed",
+   "band_registry": [
+    0.03,
+    0.13
+   ],
+   "band_last_registration": [
+    0.03,
+    0.13
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E2_AS"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.062 in band [0.03, 0.13] (selfconcept)"
+   ]
+  },
+  "RE4_coef": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30",
+   "source": "explore_selfconcept",
+   "readout": "reciprocal_latent",
+   "band_registry": [
+    0.35,
+    0.65
+   ],
+   "band_last_registration": [
+    0.35,
+    0.65
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E2_SIGMA",
+    "V8E2_TAU"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.542 in band [0.35, 0.65] (selfconcept)"
+   ]
+  },
+  "RE4_r": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30",
+   "source": "explore_selfconcept",
+   "readout": "reciprocal_latent",
+   "band_registry": [
+    0.55,
+    0.8
+   ],
+   "band_last_registration": [
+    0.55,
+    0.8
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E2_SIGMA",
+    "V8E2_TAU"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.610 in band [0.55, 0.8] (selfconcept)"
+   ]
+  },
+  "S1_harvesters": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.01,
+    0.06
+   ],
+   "band_last_registration": [
+    0.01,
+    0.06
+   ],
+   "band_last_registration_from": "targets.current, scored by the c2 standing scorer (= registry)",
+   "bands_differ": false,
+   "fitted_by": [
+    "GOAL_SCALE"
+   ],
+   "evidence": [
+    "GOAL_SCALE re-fitted on the c2 stack (traces/goal_refit.py, reference r7psi0-ca0.30-bi0.40)"
+   ]
+  },
+  "V8E2_r_sc_pre": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.27,
+    0.44
+   ],
+   "band_last_registration": [
+    0.27,
+    0.44
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E2_SIGMA",
+    "V8E2_TAU",
+    "V8E4_ES"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.364 in band [0.27, 0.44] (patterns)"
+   ]
+  },
+  "V8E4_PF2_value_direct": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    -0.1,
+    0.06
+   ],
+   "band_last_registration": [
+    -0.1,
+    0.06
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8F_BV"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.034 in band [-0.1, 0.06] (patterns)"
+   ]
+  },
+  "V8E5_effort_on_value_given_sc": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.25,
+    0.45
+   ],
+   "band_last_registration": [
+    0.25,
+    0.45
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E4_AV",
+    "V8F_AV"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.275 in band [0.25, 0.45] (patterns)"
+   ]
+  },
+  "V8E6_VS6_within_ar": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.17,
+    0.76
+   ],
+   "band_last_registration": [
+    0.17,
+    0.76
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8F_H",
+    "V8F_PHI_S"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.206 in band [0.17, 0.76] (patterns)"
+   ]
+  },
+  "V8E_C2_class_support": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.16,
+    0.76
+   ],
+   "band_last_registration": [
+    0.16,
+    0.76
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E2_WPC",
+    "V8F_WC"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.497 in band [0.16, 0.76] (patterns)"
+   ]
+  },
+  "V8E_ach_to_value": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.09,
+    0.14
+   ],
+   "band_last_registration": [
+    0.09,
+    0.14
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E_WB",
+    "V8E2_WB",
+    "V8F_CA"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.104 in band [0.09, 0.14] (patterns)"
+   ]
+  },
+  "V8E_r_P_value_within_a70": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.18,
+    0.29
+   ],
+   "band_last_registration": [
+    0.18,
+    0.29
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E_WP",
+    "V8E2_WPU",
+    "V8F_CP"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.262 in band [0.18, 0.29] (patterns)"
+   ]
+  },
+  "V8E_r_effort_pre": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.25,
+    0.35
+   ],
+   "band_last_registration": [
+    0.25,
+    0.35
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8F_AV"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.275 in band [0.25, 0.35] (patterns)"
+   ]
+  },
+  "V8E_r_value_beta": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.59,
+    0.85
+   ],
+   "band_last_registration": [
+    0.59,
+    0.85
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8F_WT",
+    "V8F_CS"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.658 in band [0.59, 0.85] (patterns)"
+   ]
+  },
+  "V8E_r_value_pre": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.168,
+    0.271
+   ],
+   "band_last_registration": [
+    0.168,
+    0.271
+   ],
+   "band_last_registration_from": "(targets.SCORED_ON): the band v8h and flight 1 scored, on V8E_r_value_pre_gc4; c2 scored (.06, .32) on the plain key (emulator_v2.C2_BANDS keeps that record)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8F_CA",
+    "V8F_CA95"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.291 in band [0.06, 0.32] (patterns)"
+   ],
+   "readout_key": "V8E_r_value_pre_gc4",
+   "wrong_key_runs": {
+    "runs": [
+     "run 3 (out/v3/)",
+     "run 4 (out/v4/)"
+    ],
+    "note": "these runs read the plain key V8E_r_value_pre (emulator_v2.narrow) and scored it on c2's (.06, .32). The band above belongs to V8E_r_value_pre_gc4, which neither run recorded, so their V8E readings are on the wrong key and cannot be re-read; re-running V8E with the _gc4 key is queued (work queue row 259)"
+   }
+  },
+  "V8E_stab_value": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.43,
+    0.8
+   ],
+   "band_last_registration": [
+    0.43,
+    0.8
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8E_PHI_I",
+    "V8E2_PHI_I",
+    "V8F_H",
+    "V8F_HS"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.635 in band [0.43, 0.8] (patterns)"
+   ]
+  },
+  "V8F_EY4_within_r": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.33,
+    0.77
+   ],
+   "band_last_registration": [
+    0.33,
+    0.77
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8F_CS"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.378 in band [0.33, 0.77] (patterns)"
+   ]
+  },
+  "V8F_TE1_r_effort_score": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.05,
+    0.3
+   ],
+   "band_last_registration": [
+    0.05,
+    0.3
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8F_BV",
+    "V8F_BI"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.113 in band [0.05, 0.3] (patterns)"
+   ]
+  },
+  "V8F_TE3_effort_given_sc": {
+   "config": "C2",
+   "overrides": "V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8E2_PSI=0.0,V8F_CA=0.30,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1",
+   "source": "patterns (narrow)",
+   "readout": "stats",
+   "band_registry": [
+    0.015,
+    0.21
+   ],
+   "band_last_registration": [
+    0.015,
+    0.21
+   ],
+   "band_last_registration_from": "out/v8g-c2-RESULT.json calibration (scored band)",
+   "bands_differ": false,
+   "fitted_by": [
+    "V8F_BV",
+    "V8F_BI"
+   ],
+   "evidence": [
+    "out/v8g-c2-RESULT.json calibration: scored on c2, mean 0.115 in band [0.015, 0.21] (patterns)"
+   ]
+  }
+ },
+ "fitted_constants": {
+  "GOAL_SCALE": {
+   "lo": 0.15,
+   "hi": 0.8,
+   "bound_from": "out/audit/goal-refit.txt: the c2 re-fit grid {.15, .30, .50, .80}",
+   "c2_value": 0.3,
+   "configs": [
+    "base",
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8E2_PHI": {
+   "lo": 0.05,
+   "hi": 0.6,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 0.15,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8E2_SIGMA": {
+   "lo": 0.5,
+   "hi": 3.0,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 2.0,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8E2_TAU": {
+   "lo": 12.0,
+   "hi": 72.0,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 36.0,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8E2_LAM": {
+   "lo": 0.2,
+   "hi": 0.8,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 0.5,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8E2_A": {
+   "lo": 0.05,
+   "hi": 0.6,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 0.4,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8E2_PSI": {
+   "lo": 0.0,
+   "hi": 0.5,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 0.0,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8E4_ES": {
+   "lo": 0.0,
+   "hi": 1.0,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 0.0,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8F_BV": {
+   "lo": 0.0,
+   "hi": 0.65,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 0.0,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1",
+    "harness"
+   ]
+  },
+  "V8F_AV": {
+   "lo": 0.15,
+   "hi": 0.6,
+   "bound_from": "constants.yaml fit.grid (amendment 1)",
+   "c2_value": 0.35,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8F_PHI_S": {
+   "lo": 0.7,
+   "hi": 0.98,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 0.82,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8F_WC": {
+   "lo": 0.0,
+   "hi": 0.4,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 0.12,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8F_CA": {
+   "lo": 0.0,
+   "hi": 0.5,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 0.3,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8F_CP": {
+   "lo": 0.0,
+   "hi": 0.5,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 0.3,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8F_WT": {
+   "lo": 0.0,
+   "hi": 0.92,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 0.76,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8F_CS": {
+   "lo": 0.0,
+   "hi": 0.7,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 0.2,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8F_HS": {
+   "lo": 0.2,
+   "hi": 0.9,
+   "bound_from": "constants.yaml fit.grid",
+   "c2_value": 0.5,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1"
+   ]
+  },
+  "V8F_BI": {
+   "lo": 0.15,
+   "hi": 0.6,
+   "bound_from": "constants.yaml fit.grid: the values searched {.15, .25, .40, .60}; declared range 0-1.0 not used",
+   "c2_value": 0.4,
+   "configs": [
+    "v8f-r7",
+    "v8g-c1",
+    "harness"
+   ]
+  }
+ },
+ "not_varied": {
+  "V8E4_AV": "not read in the c2 stack (constant-provenance configs exclude v8g-c1)",
+  "V8E2_WPC": "not read in the c2 stack (constant-provenance configs exclude v8g-c1)",
+  "V8E_WB": "not read in the c2 stack (constant-provenance configs exclude v8g-c1)",
+  "V8E2_WB": "not read in the c2 stack (constant-provenance configs exclude v8g-c1)",
+  "V8E_WP": "not read in the c2 stack (constant-provenance configs exclude v8g-c1)",
+  "V8E2_WPU": "not read in the c2 stack (constant-provenance configs exclude v8g-c1)",
+  "V8E_PHI_I": "not read in the c2 stack (constant-provenance configs exclude v8g-c1)",
+  "V8E2_PHI_I": "not read in the c2 stack (constant-provenance configs exclude v8g-c1)",
+  "V8E2_AS": "not read in the c2 stack (constant-provenance configs exclude v8g-c1)",
+  "V8F_CA95": "not read in the c2 stack (constant-provenance configs exclude v8g-c1)",
+  "US_RATE": "not read in the c2 stack (constant-provenance configs exclude v8g-c1)",
+  "US_G": "not read in the c2 stack (constant-provenance configs exclude v8g-c1)",
+  "KC_HALF": "no fit grid recorded (constants.yaml: TO BE SET)",
+  "V8F_H": "no fit grid recorded (constants.yaml: TO BE SET)",
+  "GAME_BASE": "fit record is the flight stack's re-fit (-5.75 to -6.25); its grid excludes C2's value -5.5"
+ },
+ "joint_constraints": [
+  {
+   "chain": [
+    [
+     "V8F_HS",
+     1
+    ],
+    [
+     "V8F_CS",
+     2
+    ],
+    [
+     "V8F_CP",
+     2
+    ],
+    [
+     "V8F_CA",
+     2
+    ]
+   ],
+   "bound": 1.0,
+   "source": "world.py build check: V8F_HS + V8F_CS ** 2 + V8F_CP ** 2 + (V8F_CA_MAX if V8F_AF == 1 else V8F_CA) ** 2 > 1 + 1e-9 raises 'V8F shares exceed 1' (V8F_AF is 0 in C2)",
+   "map": "conditional caps in chain order: the first constant on its bound; each later one = u x min(its upper bound, (room left) ** (1 / power))"
+  },
+  {
+   "chain": [
+    [
+     "V8F_WT",
+     2
+    ],
+    [
+     "V8F_WC",
+     2
+    ]
+   ],
+   "bound": 1.0,
+   "source": "world.py build check: V8F_WT ** 2 + V8F_WC ** 2 > 1 + 1e-9 raises 'V8F shares exceed 1'",
+   "map": "conditional caps in chain order"
+  }
+ ],
+ "joint_constraints_about": "Joint constraints a design over these constants must respect (emulator README bug 17); added for run 4 (emulator_v4.py), which builds its map from them. Run 3 hard-coded the same map (its Amendment 1)."
+}

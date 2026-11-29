@@ -1,0 +1,811 @@
+# Mapping-record fill from full texts, batch 3 (PLAYBOOK 4.1). 2026-11-06.
+# Written by claude/unspecified (mapping sub-agent). targets.yaml is NOT edited; a verifier and the main session
+# decide what is copied in. Only the source, estimand, harness, uncertainty and mapping_locators blocks of each record
+# were read; grades and model values were not.
+# Keys: N1_high N1_low N2_bottom N2_overall P13_summer_loss P2-SC P2_achievement P2_self_concept P6_support P9_testing
+#   PH_intrusive PH_supportive.
+# Missing fields from `python3 target_registry.py --provisional` (run 2026-11-06). P13_summer_loss is not provisional
+# (no missing field); it carries a note and offered updates only (Cooper et al. 1996 is now FULL).
+# read_level: FULL (full text read), ABSTRACT, SECONDARY, NONE, CODE.
+# "not reported in source" = the full text was read and searched and does not state it. "not established" = the
+# source could not be read, so its silence is not evidence. "(ours)" marks a derivation that is not a source statement.
+# Copies read (a working copy, not committed; PDFs never copied into the repo):
+#   Centola, Becker, Brackbill & Baronchelli 2018, Science 360, 1116-1119, author/publisher PDF (papers/56e7a04c-...);
+#     journal page = PDF page + 1115. Fig. 2 trial labels read from the rendered page (PDF p. 2). Supplementary
+#     Materials as text (working copy lit/ages/centolaSM.txt, not in papers/; page numbers are the SM's own, 1-14).
+#   Bursztyn & Jensen 2015, QJE 130(3) 1329-1367, PMC4698889 author manuscript as text (working copy src/bj.html.txt,
+#     not in papers/; no page numbers: located by section and table). NBER w20714 (papers/0c06d530) holds only a
+#     one-paragraph summary of the leaderboard study (record's p. 7) and was not used for numbers.
+#   Moller, Pohlmann, Koller & Marsh 2009, RER 79(3) 1129-1167, JSTOR copy (papers/5c1d7215-...); journal page = PDF
+#     page + 1127. Tables 1 and 2 (study list) are scans with a garbled text layer; Table 1 read from the rendered page
+#     (PDF p. 11); Table 2 (per-study ages and r) NOT read.
+#   Kitchener, Lynch, Fischer & Wood 1993, Dev Psych 29(5) 893-906 (papers/f29c6e66-...); journal page = PDF page + 892.
+#   Roediger & Karpicke 2006, Psych Sci 17(3) 249-255, publisher PDF (working copy bg4src/rk.pdf, not in papers/);
+#     journal page = PDF page + 248.
+#   Patall, Cooper & Robinson 2008, RER 78(4) 1039-1101, JSTOR copy (papers/ba85c518-...); journal page = PDF page +
+#     1037. Tables 8-12 are scans with a garbled text layer and were not read; the numbers below are from the text.
+#   Pomerantz, Moorman & Litwack 2007, RER 77(3) 373-410, JSTOR copy (papers/98d9b4a7-...); journal page = PDF page + 371.
+#   Cooper, Nye, Charlton, Lindsay & Greathouse 1996, RER 66(3) 227-268, JSTOR copy (papers/cea40b91-...); journal
+#     page = PDF page + 225.
+#   Smith et al. 2009 (Science) and Wu et al. 2021 were supplied today but are the source of none of these keys.
+# Search terms used on every full text: reliab, alpha, Cronbach, kappa, agreement, split-half, test-retest, age, aged,
+#   years old, grade, latent, attenuat, disattenuat, adjusted, control, pooled, weighted, random, SD, effect size,
+#   longitudinal, same time, simultaneous, week, month.
+# Harness: patterns.py and world.py read at the lines given (CODE). Simulated age = 8.5 + 2*cycle + day/180
+#   (world.py:2305), so school day 300 is age about 10.2 and day 330 about 10.3 (ours, from that line).
+
+N1_high:
+  source.locator:
+    value: 'Centola et al. 2018 p. 1118: "Populations with committed minorities ranging from 25% <= C <= 27% achieved
+      uptake levels between 72 and 100% within the empirical observation window. At C = 31%, the committed minority
+      achieved consensus"; Fig. 2 (p. 1117) per-trial C: above-threshold trials 5/20 (25%), 5/18 (28%), 8/26 (31%),
+      8/29 (28%), 8/30 (27%). Only one trial (31%) is at C >= 30%. No mean uptake for the C >= 25% trials is printed.'
+    read_level: FULL
+  source.read_level:
+    value: FULL
+    locator: papers/56e7a04c (Science report, 4 pp. + references); SM Materials and Methods pp. 2-3
+    read_level: FULL
+  estimand.unit:
+    value: 'share of the noncommitted participants using the alternative (minority) name in the final round of a trial
+      (proportion of noncommitted population; Fig. 2 y-axis "adoption of the alternative convention by noncommitted
+      subjects"); success defined as > 50%'
+    locator: Centola et al. 2018 Fig. 2 caption p. 1117; p. 1118 ("by the final round")
+    read_level: FULL
+  estimand.reliability:
+    value: 'not reported in source: the outcome is a logged choice count; no reliability is given. The only near-miss is
+      the model fit ("correctly predicting 80% of subjects'' choices", p. 1118; SM Fig. S3), which is a model-fit
+      statistic, not a reliability.'
+    locator: Centola et al. 2018 pp. 1116-1119 and SM pp. 1-14; searched reliab, agreement, kappa
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'phase 2 of each trial, from the confederates'' entry (after a groupwide convention was established) to the
+      trial''s end; trial length fixed before play, phase 2 length varied (Fig. 2: about 25 to 55 rounds); a round is
+      N/2 pairwise interactions, about one interaction per player; SM: 45 rounds "the average length of experimental
+      trials"; all 10 groups run between 15 July and 7 Oct 2015'
+    locator: Centola et al. 2018 Fig. 2 caption p. 1117, Fig. 2 axes; SM pp. 2 (phases, trial length), 5 (45 rounds), 2
+      (dates)
+    read_level: FULL
+  estimand.contrast:
+    value: 'committed-minority size: five matched trials, each a pair of communities of the same size, one with C < 25%
+      and one with 25% <= C <= 31%; C = confederates as a share of the whole group (e.g. 5/20). N1_high reads the
+      C >= 30% side, which in the source is the single 31% trial.'
+    locator: Centola et al. 2018 pp. 1117-1118; Fig. 2 p. 1117; SM p. 2
+    read_level: FULL
+  estimand.controls:
+    value: 'design only: random assignment of participants to one of 10 groups (20-30 people each); random pairing each
+      round; participants could not tell confederates from others; no covariates. The C < 25% vs >= 25% comparison is a
+      Wilcoxon rank sum over trials (P = .01).'
+    locator: Centola et al. 2018 pp. 1117-1118; SM p. 2-3
+    read_level: FULL
+  estimand.estimator:
+    value: 'per-trial final adoption share, reported trial by trial (Fig. 2; Fig. 3 final success levels) and as a range
+      (72-100% for 25-27%; consensus at 31%); no pooled mean for the above-threshold trials'
+    locator: Centola et al. 2018 p. 1118, Figs. 2-3
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (logged name choices)
+    locator: Centola et al. 2018 p. 1117; SM p. 7 (data rows are percentages of responses)
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.n1_tipping at school day 330 (age about 10.3): W.practice_game(w, C, days=40) for C in (.10, .15,
+      .20, .30, .35), one rng (5403). In each class of 25 the committed count is round(C x 25) = 2, 4, 5, 8, 9 (Python
+      round; shares .08, .16, .20, .32, .36: ours from the code). 160 steps (40 days x 4); each step every learner is
+      paired within class by a rolled permutation and records the partner''s practice in a 12-slot memory (MEMORY 12);
+      an uncommitted learner, with probability sigmoid(2 x mean identity), switches to the majority in memory (ties
+      keep). Value = share of uncommitted learners using the minority practice at the end. N1_high = min over C in
+      {.30, .35}.'
+    locator: patterns.py:947-953 (n1_tipping), 2306 (call at day 330); world.py:2472-2497 (practice_game), 563 (MEMORY),
+      361 (CLASS_SIZE), 883 (classes of 25)
+    read_level: CODE
+  harness.mismatches:
+    - field: population_age
+      source: 194 people recruited from the World Wide Web; the source states no age or other demographic
+      harness: simulated pupils, age about 10.3, in classes of 25
+      handling: declared
+      locator: Centola p. 1117; SM p. 2 (recruitment); patterns.py:2306
+      read_level: FULL
+    - field: instrument
+      source: a naming coordination game on a pictured face, $0.10 reward per match and $0.10 deduction per mismatch
+      harness: an abstract practice choice with no payoff; update probability rises with class identity
+      handling: declared
+      locator: SM p. 3; world.py:2476-2496
+      read_level: CODE
+    - field: timing_lag
+      source: phase 2 of about 25-55 rounds (one interaction per player per round on average)
+      harness: 160 pairings per learner
+      handling: declared
+      read_level: CODE
+    - field: contrast
+      source: one trial at C = 31% (the only C >= 30%); C as share of a group of 20-30
+      harness: C rounded to whole learners in a class of 25 (.32 and .36)
+      handling: declared
+      read_level: CODE
+    - field: estimator
+      source: final share in one trial (consensus at 31%); range 72-100% at 25-27%
+      harness: minimum of two final shares (C .32, .36), mean over all classes of one world
+      handling: declared
+      read_level: CODE
+    - field: decision rule
+      source: humans; the authors' best-response model with M = 12 fits 80% of choices
+      harness: majority of a 12-slot memory, applied with probability sigmoid(2 x identity) per step
+      handling: declared
+      read_level: CODE
+  updates_offered:
+    estimand.population_age:
+      value: 'the source states no age: "194 subjects from the World Wide Web", 10 groups of 20-30; the record''s
+        "online adults" is the catalogue''s reading, not a source statement'
+      locator: Centola et al. 2018 p. 1117; SM p. 2 (Subject Recruitment)
+      read_level: FULL
+
+N1_low:
+  source.locator:
+    value: 'Centola et al. 2018 p. 1118: "in the condition where the minority group was smaller than 25% of the
+      population, on average only 6% of the noncommitted population adopted the alternative behavior by the final
+      round"; Fig. 2 (p. 1117) below-threshold trials 4/20 (20%), 4/21 (19%), 6/29 (21%), 5/26 (19%), 5/30 (17%);
+      Fig. 1 caption: largest unsuccessful minority 21%'
+    read_level: FULL
+  source.read_level:
+    value: FULL
+    locator: papers/56e7a04c; SM pp. 2-5
+    read_level: FULL
+  estimand.unit:
+    value: share of the noncommitted participants using the alternative name in the final round (proportion)
+    locator: Centola et al. 2018 p. 1118; Fig. 2 caption p. 1117
+    read_level: FULL
+  estimand.reliability:
+    value: not reported in source (as N1_high)
+    locator: Centola et al. 2018 pp. 1116-1119, SM; searched reliab, agreement, kappa
+    read_level: FULL
+  estimand.timing_lag:
+    value: as N1_high (phase 2, about 25-55 rounds, Fig. 2; final round)
+    locator: Centola et al. 2018 Fig. 2 p. 1117; SM p. 2
+    read_level: FULL
+  estimand.contrast:
+    value: 'the C < 25% member of each of the five matched trial pairs (C 17% to 21%); converts "eventually reverted to
+      the dominant norm"'
+    locator: Centola et al. 2018 p. 1118; Fig. 2 p. 1117
+    read_level: FULL
+  estimand.controls:
+    value: as N1_high (random assignment to groups, random pairing; no covariates)
+    locator: Centola et al. 2018 pp. 1117-1118
+    read_level: FULL
+  estimand.estimator:
+    value: mean over the five below-threshold trials of the final-round adoption share (6%)
+    locator: Centola et al. 2018 p. 1118
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (logged name choices)
+    locator: Centola et al. 2018 p. 1117
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.n1_tipping (as N1_high); N1_low = max over C in {.10, .15, .20} of the final share of uncommitted
+      learners using the minority practice (whole-learner shares .08, .16, .20; ours from round(C x 25))'
+    locator: patterns.py:947-951; world.py:2472-2497
+    read_level: CODE
+  harness.mismatches:
+    - field: estimator
+      source: mean over five trials (6%)
+      harness: maximum over three committed shares
+      handling: declared
+      read_level: CODE
+    - field: contrast
+      source: C 17-21% (no trial below 17%)
+      harness: C .08, .16, .20 (the maximum is normally at .20)
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: web recruits, no age stated
+      harness: simulated pupils, age about 10.3
+      handling: declared
+      read_level: FULL
+    - field: instrument
+      source: paid naming game
+      harness: abstract practice choice, identity-weighted update
+      handling: declared
+      read_level: CODE
+    - field: timing_lag
+      source: about 25-55 rounds
+      harness: 160 pairings
+      handling: declared
+      read_level: CODE
+
+N2_bottom:
+  estimand.reliability:
+    value: 'not reported in source (re-checked on the full text): no reliability of the click-log count is given.
+      Near-misses only: robustness to the zero-recoding threshold (Section II.B) and footnote 7 on quartile cell sizes.
+      The existing record value stands.'
+    locator: Bursztyn & Jensen 2015 (PMC4698889) Sections II.A-II.D, Table I and notes, footnotes 7-13; whole text
+      searched for reliab, measurement error
+    read_level: FULL
+  still_open: 'Silent on the full text, as the verified record says. It can count only through a PROCESS 24 assumption
+                (recorded before the first outcome read, full text checked).'
+
+N2_overall:
+  source.locator:
+    value: 'Bursztyn & Jensen 2015 (PMC4698889), Section II.B and Table I column (1) "Full": Post-system change dummy
+      -0.6266 [SE 0.117], p < .01; mean before the change 2.57; 95,342 observations; R2 0.185. Text: "on average students
+      answer 0.63 fewer questions correctly per day ... a 24 percent decline from the baseline of 2.6".'
+    read_level: FULL
+  source.read_level:
+    value: FULL
+    locator: PMC4698889 author manuscript (Section II, Table I); the Online Appendix was not read
+    read_level: FULL
+  estimand.unit:
+    value: 'number of questions answered correctly per student per day (days with no attempt recoded 0 when at least
+      two classmates attempted a question that day); change -0.6266 correct answers/day on a pre-change mean of 2.57
+      (relative -24.4%, ours: -0.6266/2.57; the text rounds to 24% of 2.6)'
+    locator: PMC4698889 Section II.B (Y_it and zero recoding), Table I column (1)
+    read_level: FULL
+  estimand.reliability:
+    value: not reported in source (no reliability of the click-log count; as N2_bottom)
+    locator: PMC4698889 Section II and Table I; searched reliab, measurement error
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'one month before versus one month after the change of 20 September 2011 (post period trimmed to one month to
+      match about a month of prior use); robust to one- or two-week windows (Online Appendix Tables A.I-A.II, not read);
+      the top-quartile drop occurs on the first day'
+    locator: PMC4698889 Sections II.A, II.B; Table I notes
+    read_level: FULL
+  estimand.contrast:
+    value: 'after versus before the introduction of points and leaderboards (top three scorers by class, school and all
+      users, plus own rank), all students and schools at once, without notice (natural experiment); full sample'
+    locator: PMC4698889 Section II.A
+    read_level: FULL
+  estimand.controls:
+    value: 'student fixed effects; robust SEs clustered by classroom; robustness to time trends and differential pre/post
+      trends (Online Appendix Table A.III, not read); 218 placebo change dates (reported for quartile 4); classrooms
+      with fewer than five students or not using the system before the change excluded'
+    locator: PMC4698889 Section II.B (equation, Table I notes, placebo paragraph, Figure II)
+    read_level: FULL
+  estimand.estimator:
+    value: 'OLS Y_it = b0 + b1 Post_t + a_i + e_it on the full sample; b1 = -0.6266 [0.117]'
+    locator: PMC4698889 Section II.B (equation), Table I column (1)
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (click-log counts)
+    locator: PMC4698889 Section II.B
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.n2_board at school day 300 (age about 10.2): two branches of the same world, board off and board
+      on, each run 20 school days (about 28 calendar days); opt_correct counts correct answers on optional practice
+      items (slots beyond the learner''s own assigned items). With the board on, the optional-practice rate is
+      multiplied by exp(-VIS_COST x hide[class] x board_chance + VIS_PAP x GOAL_SCALE x g_PAP x (1 - board_chance)).
+      N2_overall = sum(on) / max(sum(off), 1) - 1 over learners in classes whose hide norm is above the median.'
+    locator: patterns.py:956-969 (n2_board), 2295 (call at day 300); world.py:1937-1939 (board term), 1957 (opt_correct),
+      1019 (hide ~ Beta(2,2) per class), 563 (VIS_COST 1.0, VIS_PAP 0.3, BOARD_TOP 5), 2414-2424 (board_chance)
+    read_level: CODE
+  harness.mismatches:
+    - field: contrast
+      source: before versus after an introduction (natural experiment, student fixed effects)
+      harness: board on versus off in two branches of one world (counterfactual), same 20 days
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: tenth- and eleventh-grade students in remedial English and maths courses required of low scorers; over
+        5,000 students, more than 100 schools; age not stated
+      harness: simulated pupils, age about 10.2, classes above the median hide norm only
+      handling: declared
+      locator: PMC4698889 Sections II.A-II.B; patterns.py:966
+      read_level: CODE
+    - field: unit
+      source: all questions answered correctly per day (in class and at home)
+      harness: correct answers on optional practice only, summed over 20 days, relative change
+      handling: conversion
+      conversion: 'relative change: source -0.6266/2.57 = -0.244 (ours); harness sum(on)/sum(off) - 1'
+      read_level: CODE
+    - field: estimator
+      source: OLS with student fixed effects, all students
+      harness: ratio of summed counts, high-hide classes only
+      handling: declared
+      read_level: CODE
+    - field: timing_lag
+      source: one month either side of the change
+      harness: 20 school days after the branch point
+      handling: declared
+      read_level: CODE
+
+P13_summer_loss:
+  note: 'Not provisional: no missing field. Cooper et al. 1996 is now available at FULL; the record''s Cooper parts are
+    ABSTRACT or SECONDARY. No field value is changed in this batch; updates are offered.'
+  updates_offered:
+    estimand.unit (Cooper part):
+      value: 'd-index = (fall mean - spring mean) / the average of the spring and fall SDs, per sample; NOT relative to
+        the spring SD alone, as the abstract''s wording ("relative to spring test scores") suggests. DGLE = fall minus
+        spring grade-level equivalent. Overall unweighted d -.09 (62 samples with SES), -.10 (57 without SES);
+        weighted -.13 without SES, +.02 with SES (Table 4). Total maths: unweighted -.20, weighted -.18 (10 samples, no
+        SES); text: weighted maths -.16 (homogeneity analysis without SES).'
+      locator: Cooper et al. 1996 p. 250 (Metrics), p. 253 (Overall Effect), Table 4 p. 254, p. 254 text
+      read_level: FULL
+    estimand.reliability (Cooper part):
+      value: 'not reported in source: no test reliability is given for the meta-analysed scores; studies were coded
+        independently by two coders with discrepancies resolved in conference, no agreement statistic'
+      locator: 'Cooper et al. 1996 p. 252 (Study coding and intercoder reliability); whole text searched for reliab
+        (other hits are in the narrative review of single studies: p. 235 "statistical tests of the reliability of the
+        losses", p. 243 the most reliable Metropolitan Achievement Test subtest)'
+      read_level: FULL
+    estimand.timing_lag (Cooper part):
+      value: 'spring-to-fall testing interval averaged 131 days (range 92-153, 34 samples reporting); the authors judge it
+        includes at least 5 weeks of instruction; their regression gives d -.03 at 131 days and -.07 extrapolated to a
+        102-day break'
+      locator: Cooper et al. 1996 p. 252, pp. 259-260
+      read_level: FULL
+    estimand.controls (Cooper part):
+      value: 'none: raw spring-to-fall change per sample; moderators (subject, SES, gender, race, grade, interval) tested
+        by homogeneity analysis'
+      locator: Cooper et al. 1996 pp. 250-251, 253-258
+      read_level: FULL
+    estimand.estimator (Cooper part):
+      value: 'unweighted mean and inverse-variance weighted mean of per-sample d (variance (1 + d^2/4)/n), shifting unit
+        of analysis; 13 recent reports, 66 samples (62 with d), 47,994 students of whom 38,384 in the SES'
+      locator: Cooper et al. 1996 pp. 251-252
+      read_level: FULL
+    harness.mismatches instrument (Cooper source side):
+      value: 'for 12 samples the change was an absolute measure (same test twice or parallel forms), for 58 a relative
+        (norm-referenced: grade equivalents, percentiles) measure, 4 both. This replaces the record''s secondary "mostly
+        fixed-form tests per K15 2.1": most of Cooper''s samples used norm-referenced relative measures.'
+      locator: Cooper et al. 1996 p. 252; definitions pp. 230-231
+      read_level: FULL
+    harness.mismatches population_age (Cooper source side):
+      value: 'grade level showed no relation to the summer effect on maths scores; the grade trend is for relative
+        reading (Table 9, grades 1-8); the abstract''s "increase with grade levels" refers to that reading result'
+      locator: Cooper et al. 1996 p. 258 (Grade level), Table 9 p. 259
+      read_level: FULL
+
+P2-SC:
+  estimand.reliability:
+    value: 'not reported in source: no reliability (alpha, test-retest) of any self-concept or achievement measure in
+      the 69 data sets is reported, and none is used in the analysis. The only "reliab" hit is a reference title (Marsh,
+      Smith, Barnes & Butler 1983). Intercoder agreement on study coding "was perfect" (p. 1138).'
+    locator: Moller et al. 2009 pp. 1129-1167; p. 1138 (intercoder); p. 1139 (coding procedure); whole text searched
+    read_level: FULL
+  estimand.timing_lag:
+    value: '"most of the studies considered in our meta-analysis assessed self-concepts and achievements at the same time
+      and did not consider the pattern of relations longitudinally": the math-verbal self-concept r is from same-occasion
+      measures in most data sets; the per-study occasions (Table 2) were not read'
+    locator: Moller et al. 2009 p. 1159
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: 'observed: study correlations were transformed to Fisher z, weighted by inverse sampling variance under a
+      random-effects model, averaged and back-transformed; no correction for unreliability is described or applied'
+    locator: Moller et al. 2009 pp. 1139-1140 (Meta-Analytic Procedure, Path Analyses); whole text searched for
+      attenuat, reliab, latent (only "latent variables" in a reference title)
+    read_level: FULL
+  harness.mismatches[0].source:
+    value: observed correlation, not corrected for unreliability (random-effects mean of Fisher z)
+    locator: Moller et al. 2009 pp. 1139-1140
+    read_level: FULL
+  updates_offered: as P2_self_concept below (source.locator, source.read_level, estimator, population_age).
+
+P2_achievement:
+  source.locator:
+    value: 'Moller et al. 2009 Table 3 p. 1148, All samples (k = 69, N = 125,308): MAch-VAch Q 111.28***, E .81 (PV .07),
+      r .67 (95% CI .64-.70); except PISA (k = 43) r .59 (.52-.65). Table 6 p. 1150 by achievement measure: tests r .74
+      (.72-.76), grades r .54 (.50-.59). Abstract p. 1129: "highly correlated overall (.67)".'
+    read_level: FULL
+  source.read_level:
+    value: FULL
+    locator: papers/5c1d7215 (JSTOR copy, 40 pp.); Tables 1-2 scanned, Table 2 not read
+    read_level: FULL
+  estimand.unit:
+    value: Pearson correlation between math and verbal (native-language) achievement, meta-analytic mean r
+    locator: Moller et al. 2009 p. 1137 (inclusion criteria 1-2), Table 3 p. 1148
+    read_level: FULL
+  estimand.reliability:
+    value: 'not reported in source: no reliability of the achievement tests or grades is reported or used'
+    locator: Moller et al. 2009 pp. 1129-1167; searched reliab, alpha, attenuat
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'same occasion in most studies ("assessed self-concepts and achievements at the same time"); math and verbal
+      achievement occasions per study not stated'
+    locator: Moller et al. 2009 p. 1159
+    read_level: FULL
+  estimand.contrast:
+    value: 'correlation across students of math with verbal achievement, pooled over 69 independent data sets (26 from
+      PISA 2000 via Marsh & Hau 2004); achievement by standardized tests (40 data sets, N 100,637) or teacher grades
+      (32, N 43,069); three studies had both'
+    locator: Moller et al. 2009 p. 1137, Table 1 p. 1138, p. 1139
+    read_level: FULL
+  estimand.controls:
+    value: none (zero-order correlation; it is an input to the path analysis, not a path)
+    locator: Moller et al. 2009 pp. 1139-1141, Table 3 p. 1148
+    read_level: FULL
+  estimand.estimator:
+    value: 'random-effects weighted mean correlation (Rosenberg, Adams & Gurevitch 2000): r to Fisher z, inverse-variance
+      weights, back-transformed; multiple measures within a study averaged for the overall analysis; Q 111.28 (p < .001)'
+    locator: Moller et al. 2009 pp. 1139-1140, Table 3 p. 1148
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (no correction for unreliability described)
+    locator: Moller et al. 2009 pp. 1139-1140
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.main after the two-year day loop (school day 360, age 10.5): P2_achievement = corr(post_maths,
+      post_verbal) over 1,500 learners, where each is W.test_score(w, d) with defaults: 40 fresh items per learner drawn
+      at random from the components taught so far (form None), constructed response, proportion correct, same sitting'
+    locator: patterns.py:2316 (tests), 2324 (statistic); world.py:2500-2562 (test_score), 360 (N_LEARNERS)
+    read_level: CODE
+  harness.mismatches:
+    - field: population_age
+      source: pooled over school years (SDQ I to age 12, SDQ II to 17, SDQ III 16-25); years in school did not moderate
+        this r (Q = 0.49, n.s., Table 5)
+      harness: one cohort at age 10.5
+      handling: declared
+      locator: Moller et al. 2009 p. 1139, Table 5 p. 1150
+      read_level: FULL
+    - field: instrument
+      source: standardized tests or teacher grades (r .74 vs .54)
+      harness: 40-item fresh-item constructed-response tests, proportion correct
+      handling: declared
+      handling_note: the harness test is a test, so the tests-only r .74 is the closer source value
+      read_level: CODE
+    - field: estimator
+      source: random-effects mean over 69 data sets
+      harness: one Pearson r per seed in one simulated population
+      handling: declared
+      read_level: CODE
+    - field: observed_or_latent
+      source: observed
+      harness: observed scores with item sampling and response noise
+      handling: declared
+      handling_note: both observed; no conversion
+      read_level: CODE
+
+P2_self_concept:
+  estimand.reliability:
+    value: not reported in source (as P2-SC; intercoder agreement on study coding was perfect, p. 1138)
+    locator: Moller et al. 2009 pp. 1129-1167; searched reliab, alpha, attenuat
+    read_level: FULL
+  estimand.timing_lag:
+    value: same occasion in most data sets ("assessed self-concepts and achievements at the same time"), p. 1159
+    locator: Moller et al. 2009 p. 1159
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: 'observed: random-effects mean of Fisher z of reported study correlations; no correction for unreliability'
+    locator: Moller et al. 2009 pp. 1139-1140
+    read_level: FULL
+  harness.mismatches[0].source:
+    value: observed correlation, not corrected for unreliability
+    locator: Moller et al. 2009 pp. 1139-1140
+    read_level: FULL
+  updates_offered:
+    source.locator:
+      value: 'Moller et al. 2009 Table 3 p. 1148: MSelf-VSelf Q 123.61***, E .10 (PV .03), r .10 (95% CI .05-.15), k 69,
+        N 125,308; except PISA r .11 (.05-.17). Table 7 p. 1151 by measure: SDQ I .22, SDQ II .11, SDQ III -.03,
+        cognitive -.03, self-efficacy .50. Table 6 p. 1150: tests .14, grades .05.'
+      read_level: FULL
+    source.read_level:
+      value: FULL (papers/5c1d7215); the record's ABSTRACT and "no open copy" are superseded by David's copy
+      read_level: FULL
+    estimand.population_age:
+      value: 'Moller 2009 itself prints the age split: "the self-concept correlation is higher for younger students
+        (before Year 7, r = .27) than for middle (between Years 7 and 9, r = .01) and older students (beyond Year 9, r =
+        .09)"; years in school moderated this r (Q = 6.96, p < .05, Table 5). This replaces the record''s secondary
+        "<Year 7 about .23-.27 (Wan et al. 2021 via K14)".'
+      locator: Moller et al. 2009 p. 1152 (Years in school), Table 5 p. 1150
+      read_level: FULL
+    estimand.estimator:
+      value: random-effects weighted mean (Rosenberg et al. 2000), inverse-variance weights on Fisher z, back-transformed
+      locator: Moller et al. 2009 pp. 1139-1140
+      read_level: FULL
+
+P6_support:
+  estimand.population_age:
+    value: '156 volunteers aged 14-28 (12 per age 14-24, twelve 25-26, twelve 27-28; 6 female, 6 male each): middle and
+      high school students from the upper third of their class, undergraduates from the upper half (University of
+      Denver), graduate students. The support contrast uses the 104-person experimental group (8 per age group).
+      Table 2 groups: 14-18 (n 40), 19-22 (n 31-32), 23-28 (n 32).'
+    locator: Kitchener et al. 1993 pp. 895-896 (Subjects), p. 897 (Procedure), Table 2 p. 898
+    read_level: FULL
+  estimand.unit:
+    value: 'reflective judgment stage (scale 1-7). RJI mean score: mean of two raters'' three-digit stage codes over two
+      problems. PRJI score: mean over two problems of the highest prototypic stage summarised accurately (hit/miss).
+      Measure effect F(1, 363) = 59.99, p < .001; no effect size printed. Table 2 means (SD), Time 1: 14-18 RJI 3.63
+      (.54) vs PRJI 4.04 (.62); 19-22 4.42 (.63) vs 4.97 (1.03); 23-28 5.05 (.85) vs 5.66 (1.07). Derived d (ours,
+      mean difference over the root mean square of the two SDs): .71, .64, .63 at Time 1; .84, 1.06, .77 at Time 2.'
+    locator: Kitchener et al. 1993 pp. 896-897 (Measures, Results), Table 2 p. 898
+    read_level: FULL
+  estimand.instrument:
+    value: 'Reflective Judgment Interview (RJI; low support: open-ended interview, two ill-structured problems,
+      chemical additives and pyramids, transcribed and rated) versus Prototypic Reflective Judgment Interview (PRJI; high
+      support: problem-specific prototypic stage statements 2-7 read aloud in stage order, clarifying questions, a
+      memory-prompt list, then a summary scored hit or miss from audiotape)'
+    locator: Kitchener et al. 1993 pp. 896-897 (Measures)
+    read_level: FULL
+  estimand.reliability:
+    value: 'RJI: raters agreed on 78% of first-round ratings, interrater reliability .78; test-retest (control group,
+      2 weeks) r = .87; earlier literature test-retest .71-.83 over 3 months, alpha .62-.96. PRJI: 85% agreement on the
+      39% of interviews double-rated; split-half reliability .85 at both testings; r with RJI mean .71 (Time 1), .74
+      (Time 2).'
+    locator: Kitchener et al. 1993 p. 896 (RJI), p. 897 (PRJI), p. 899 (test-retest)
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'within one 2-hour session at Time 1 (RJI first, then PRJI, fixed order); retested about 2 weeks later
+      (Time 2) after take-home practice statements; the measure effect pools both times'
+    locator: Kitchener et al. 1993 p. 897 (Procedure)
+    read_level: FULL
+  estimand.contrast:
+    value: 'within subject: high support (PRJI) versus no support (RJI mean score), same people and problems. Against
+      the RJI highest-stage score the PRJI did not differ, F(1, 363) = 0.02, p > .8: the support effect is against the
+      mean-stage scoring, not the highest-stage scoring of the unsupported interview.'
+    locator: Kitchener et al. 1993 p. 897 (Results), p. 898
+    read_level: FULL
+  estimand.controls:
+    value: 'Age (13 levels) x Measure x Time GLM; ANCOVA with WISC-R/WAIS-R Vocabulary scaled score (age and time
+      effects on the PRJI remained); sample selection on prior achievement (upper third / upper half)'
+    locator: Kitchener et al. 1993 pp. 897-899
+    read_level: FULL
+  estimand.estimator:
+    value: 'ANOVA main effect of measure, F(1, 363) = 59.99, p < .001 (model R2 .56), and cell means and SDs (Table 2);
+      no standardized effect size is reported'
+    locator: Kitchener et al. 1993 p. 897, Table 2 p. 898
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (rater-scored stage scores)
+    locator: Kitchener et al. 1993 pp. 896-897
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.p5_p6_rich after the two-year loop (age 10.5): 400 learners (rng 7), the first 6 of 12 rich tasks
+      (each 3 components of one taught domain and 2 of another, a context, a difficulty offset), each scored once with
+      support=True and once without (W.rich_score). Support removes 2 unautomated elements from the overload count and
+      adds SUPPORT 0.8 to eta; each call draws its own state and rater noise. P6_support = mean over learners of
+      (mean supported - mean unsupported) / sqrt((var(a) + var(b))/2), a and b the per-learner means over 6 tasks.'
+    locator: patterns.py:1864-1884 (p5_p6_rich), 2331 (call after the loop); world.py:2619-2650 (rich_score; 2641 un_eff,
+      2646 SUPPORT term), 510 (SUPPORT 0.8)
+    read_level: CODE
+  harness.mismatches:
+    - field: population_age
+      source: ages 14-28, academically selected
+      harness: age 10.5, whole simulated cohort
+      handling: declared
+      read_level: FULL
+    - field: instrument
+      source: interview scored by stage; PRJI scored as highest stage hit, RJI as mean stage (different scorings)
+      harness: one continuous rich-task score, same scoring with and without support
+      handling: declared
+      handling_note: against same-scoring (RJI highest stage) the source finds no difference (F = 0.02)
+      read_level: FULL
+    - field: timing_lag
+      source: fixed order within a session (RJI then PRJI), plus a 2-week retest after practice
+      harness: no order or practice; independent draws per call
+      handling: declared
+      read_level: CODE
+    - field: estimator
+      source: ANOVA F, no effect size
+      harness: standardized mean of within-learner differences over the root mean square SD
+      handling: conversion
+      conversion: 'source d derived from Table 2 by the same formula (ours): .63-.71 at Time 1, .77-1.06 at Time 2'
+      read_level: CODE
+
+P9_testing:
+  estimand.population_age:
+    value: 'Experiment 2: 180 Washington University undergraduates aged 18-24 (course credit); 30 per cell (Experiment 1:
+      120, ages 18-24)'
+    locator: Roediger & Karpicke 2006 p. 251 (Exp. 2 Subjects), p. 250 (Exp. 1)
+    read_level: FULL
+  estimand.unit:
+    value: 'proportion of 30 idea units recalled on a 10-min free-recall final test; STTT 61% vs SSSS 40% at 1 week;
+      d = 1.26 (t(58) = 4.78); the d formula is not stated'
+    locator: Roediger & Karpicke 2006 pp. 252-253 (Final Tests)
+    read_level: FULL
+  estimand.instrument:
+    value: 'free recall of a TOEFL prose passage ("The Sun", 256 words, or "Sea Otters", 275 words), each scored in 30
+      idea units, no feedback'
+    locator: Roediger & Karpicke 2006 p. 250 (Materials, Scoring), p. 251 (Exp. 2)
+    read_level: FULL
+  estimand.reliability:
+    value: 'Experiment 1 only: two raters scored 40 recall tests, interrater r = .95, the rest scored by one rater. Not
+      reported for Experiment 2 (the source of 61% vs 40%); no test reliability.'
+    locator: Roediger & Karpicke 2006 p. 250 (Scoring); searched reliab, rater for Exp. 2
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'final test 1 week after Phase 1 (versus 5 min); Phase 1 four consecutive periods (5-min study, 10-min tests)
+      separated by 2-min distractors'
+    locator: Roediger & Karpicke 2006 pp. 251-252 (Design, Procedure)
+    read_level: FULL
+  estimand.contrast:
+    value: 'between subjects: STTT (study once, three recall tests) versus SSSS (study four times), 1-week final test;
+      the passage read about 3.4 versus 14.2 times'
+    locator: Roediger & Karpicke 2006 p. 251 (Design), Table 1 p. 252, p. 253
+    read_level: FULL
+  estimand.controls:
+    value: 'random assignment to six between-subjects cells (30 each); passages counterbalanced; no covariates'
+    locator: Roediger & Karpicke 2006 p. 251
+    read_level: FULL
+  estimand.estimator:
+    value: '2 x 3 ANOVA (interaction F(2, 174) = 18.48, partial eta2 .18) with post hoc t tests; d per comparison, formula
+      not stated (with n 30 per cell, t x sqrt(2/30) = 1.23, ours, against the printed 1.26)'
+    locator: Roediger & Karpicke 2006 p. 253
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (scored recall)
+    locator: Roediger & Karpicke 2006 p. 250
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.p9_testing on a branch at school day 330 (age about 10.3): 20 new facts per learner (typing component
+      items), studied once; then three rounds in which, counterbalanced by learner parity, half the facts are retrieved
+      (recall draw, stability updated with the outcome) and half restudied, all at the same calendar time; then 5 school
+      days (7 calendar days); final recall drawn from retrievability with a fast-memory boost. P9_testing =
+      d_between(tested, restudied): per-learner means over 10 facts each, difference over the root mean square of the
+      two SDs.'
+    locator: patterns.py:1887-1921 (p9_testing), 2309 (call at day 330), 257-258 (d_between); world.py:684-685 (calendar)
+    read_level: CODE
+  harness.mismatches:
+    - field: population_age
+      source: undergraduates 18-24
+      harness: simulated pupils about 10.3
+      handling: declared
+      read_level: FULL
+    - field: contrast
+      source: between subjects (30 per cell)
+      harness: within learner (counterbalanced halves of 20 facts), scored with a between-groups SD formula
+      handling: declared
+      read_level: CODE
+    - field: instrument
+      source: free recall of prose idea units, no feedback
+      harness: recall of isolated facts; retrieval outcome updates stability
+      handling: declared
+      read_level: CODE
+    - field: timing_lag
+      source: 1 week; Phase 1 periods spread over about an hour
+      harness: 7 calendar days; practice rounds at one time point
+      handling: declared
+      read_level: CODE
+    - field: estimator
+      source: d formula not stated
+      harness: difference over root mean square SD
+      handling: declared
+      read_level: FULL
+
+PH_intrusive:
+  source.locator:
+    value: 'Pomerantz et al. 2007 pp. 381-384 ("Controlling Versus Autonomy-Supportive Involvement", Table 1 p. 382),
+      p. 391 (Ng et al. 2004: controlling responses predicted decreased performance the next day and 6 months later, more
+      for low achievers): direction only, narrative review, no pooled estimate. Patall et al. 2008 p. 1043: Cooper et al.
+      2000, two thirds of parents report inappropriate involvement such as giving correct answers or completing
+      assignments (no estimate). Patall pp. 1083-1087 test monitoring, rule setting and direct aid, not an intrusive
+      style: direct aid r = .10 (fixed, CI .07-.13; random-effects not different from monitoring); Grades 1-6 r = .06
+      (fixed, .04-.08), .05 (random, -.16-.25); middle school -.17; maths -.19.'
+    read_level: FULL
+  source.read_level:
+    value: FULL
+    locator: papers/98d9b4a7 (Pomerantz, 39 pp.), papers/ba85c518 (Patall, 64 pp.; Tables 8-12 scanned, not read)
+    read_level: FULL
+  estimand.unit:
+    value: 'sign of the association between controlling (intrusive) involvement and achievement; Pomerantz prints no
+      metric; Patall''s r values are for amount and type of homework involvement, not for style'
+    locator: Pomerantz et al. 2007 pp. 381-384; Patall et al. 2008 pp. 1085-1086
+    read_level: FULL
+  estimand.reliability:
+    value: 'not reported in source: neither review reports the reliability of the involvement or achievement measures;
+      Patall did not compute coder reliability ("we did not calculate a reliability for this process")'
+    locator: Patall et al. 2008 p. 1050 (Coder Reliability); Pomerantz et al. 2007 whole text searched for reliab
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'mixed across the studies reviewed: concurrent, next day and 6 months (Ng et al. 2004), 1-2 and 8 years (Hess
+      & McDevitt 1984); Patall''s correlations are cross-sectional'
+    locator: Pomerantz et al. 2007 pp. 383, 391; Patall et al. 2008 pp. 1050, 1083
+    read_level: FULL
+  estimand.contrast:
+    value: 'controlling versus autonomy-supportive involvement across families (Pomerantz: control = pressure toward
+      outcomes by commands, directives, love withdrawal; autonomy support = letting children initiate and solve)'
+    locator: Pomerantz et al. 2007 p. 381, Table 1 p. 382
+    read_level: FULL
+  estimand.controls:
+    value: 'Pomerantz: varies by study (some longitudinal studies adjust for earlier achievement; not pooled). Patall:
+      bivariate r for the correlational synthesis (no controls); controlled cross-sectional studies (betas) reported
+      separately, split between positive and negative'
+    locator: Pomerantz et al. 2007 p. 379 (extent of involvement; longitudinal designs taking earlier achievement into account), p. 391; Patall et al. 2008 p. 1050, pp. 1063-1065
+    read_level: FULL
+  estimand.estimator:
+    value: 'Pomerantz: narrative synthesis (direction). Patall: inverse-variance weighted mean r under fixed- and
+      random-error models, homogeneity tests'
+    locator: Pomerantz et al. 2007 pp. 381-384; Patall et al. 2008 p. 1051, pp. 1083-1085
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (no correction for unreliability in either review)
+    locator: Patall et al. 2008 pp. 1050-1051; Pomerantz et al. 2007
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.ph_parents after the loop: PH_intrusive = corr(residual of par_int on pre_maths, residual of
+      post_maths on pre_maths) over 1,500 learners, i.e. the partial correlation of the count of intrusive help events
+      with the year-2 maths gain. par_int counts homework slots (optional items beyond own work) in which a type-2
+      (intrusive) parent helps (probability PARENT_HELP .5) with ANSWER_AI support, accumulated from day 0 (both years);
+      pre_maths at day 180 (age 9.5), post_maths at the end (10.5). Intrusive parents are more likely for low-level
+      learners.'
+    locator: patterns.py:865-873 (ph_parents), 2268 (pre), 2316 (post), 2348 (call); world.py:998-1000 (parent type),
+      1951-1955 (help and counters), 539 (ANSWER_AI, HINT_AI), 555 (PARENT_HELP)
+    read_level: CODE
+  harness.mismatches:
+    - field: contrast
+      source: style of involvement (controlling vs autonomy-supportive), between families
+      harness: count of intrusive help events (0 for every learner without an intrusive parent), partial on pre score
+      handling: declared
+      read_level: CODE
+    - field: instrument
+      source: questionnaires, daily checklists, observation; achievement by grades or tests
+      harness: logged help events; 40-item maths tests
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: mixed (preschool to adolescence; Patall Grades 1-12)
+      harness: ages 9.5-10.5
+      handling: declared
+      read_level: FULL
+    - field: timing_lag
+      source: mixed, mostly concurrent or months
+      harness: help counted over two years against the year-2 gain
+      handling: declared
+      read_level: CODE
+    - field: estimator
+      source: narrative direction; no pooled style estimate
+      harness: partial correlation in one simulated population
+      handling: declared
+      read_level: FULL
+
+PH_supportive:
+  source.locator:
+    value: 'Pomerantz et al. 2007 pp. 381-384: "a fairly large body of research ... consistent with the idea that
+      parents'' autonomy support enhances children''s performance in school"; Cooper, Lindsay et al. 2000 (autonomy-
+      supportive homework help, children do well in elementary and middle school); p. 391 (Ng et al. 2004:
+      autonomy-supportive responses predicted increased performance). Direction only, no pooled estimate. Patall et al.
+      2008 pp. 1085-1086 give no style split (as PH_intrusive).'
+    read_level: FULL
+  source.read_level:
+    value: FULL
+    locator: papers/98d9b4a7, papers/ba85c518
+    read_level: FULL
+  estimand.unit:
+    value: sign of the association between autonomy-supportive involvement and achievement (no metric printed)
+    locator: Pomerantz et al. 2007 pp. 381-384
+    read_level: FULL
+  estimand.reliability:
+    value: not reported in source (as PH_intrusive)
+    locator: Patall et al. 2008 p. 1050; Pomerantz et al. 2007 whole text searched
+    read_level: FULL
+  estimand.timing_lag:
+    value: mixed across the studies reviewed (as PH_intrusive)
+    locator: Pomerantz et al. 2007 pp. 383, 391
+    read_level: FULL
+  estimand.contrast:
+    value: autonomy-supportive versus controlling involvement across families (as PH_intrusive)
+    locator: Pomerantz et al. 2007 p. 381, Table 1 p. 382
+    read_level: FULL
+  estimand.controls:
+    value: as PH_intrusive (varies by study; not pooled)
+    locator: Pomerantz et al. 2007 p. 379 (extent of involvement; longitudinal designs taking earlier achievement into account), p. 391
+    read_level: FULL
+  estimand.estimator:
+    value: narrative synthesis (direction); Patall's weighted mean r do not split by style
+    locator: Pomerantz et al. 2007 pp. 381-384; Patall et al. 2008 pp. 1085-1086
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed
+    locator: Pomerantz et al. 2007; Patall et al. 2008 pp. 1050-1051
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.ph_parents: PH_supportive = corr(residual of par_sup on pre_maths, residual of post_maths on
+      pre_maths); par_sup counts homework slots in which a type-1 (supportive) parent helps with HINT_AI support, from
+      day 0'
+    locator: patterns.py:865-873, 2348; world.py:998-1000, 1951-1954
+    read_level: CODE
+  harness.mismatches:
+    - field: contrast
+      source: style of involvement between families
+      harness: count of supportive (hint) help events, partial on pre score
+      handling: declared
+      read_level: CODE
+    - field: instrument
+      source: questionnaires, checklists, observation
+      harness: logged hint-help events; maths tests
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: mixed ages
+      harness: 9.5-10.5
+      handling: declared
+      read_level: FULL
+    - field: estimator
+      source: narrative direction
+      harness: partial correlation
+      handling: declared
+      read_level: FULL

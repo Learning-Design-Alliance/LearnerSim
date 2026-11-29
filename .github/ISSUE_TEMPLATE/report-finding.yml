@@ -1,0 +1,28 @@
+name: Report or read a finding
+description: A published or contributed result that should change a mechanism, a band or a piece of advice, or a study you replicated or challenged.
+title: "Finding: <short statement>"
+labels: ["kind:finding"]
+body:
+  - type: textarea
+    id: finding
+    attributes:
+      label: The finding
+      description: What was observed, in whom, measured how, with its size, interval and sign, and the source (or the study folder in experiments/).
+    validations: {required: true}
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What you propose
+      options: [a mechanism explanation, a change of form (see the rival template), a band or target change (needs a band review), an advice line, a replication or a challenge of a committed study]
+    validations: {required: true}
+  - type: textarea
+    id: test
+    attributes:
+      label: What would test it
+      description: The run, data or statistic that would confirm or refute the reading, and the result that would count against it.
+    validations: {required: true}
+  - type: textarea
+    id: mismatch
+    attributes:
+      label: For a replication, what differed
+      description: Each mismatch with its sign and size, the commit you ran and the command.

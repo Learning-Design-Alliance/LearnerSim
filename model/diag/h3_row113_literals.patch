@@ -1,0 +1,203 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-17 04:06:57.139495928 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-17 04:06:57.237389160 +0000
+@@ -474,7 +474,12 @@
+ V8E, EXT_TRANSIENT = 0, 0
+ V8E_WB, V8E_WP, V8E_PHI_I = 0.13, 0.44, 0.86  # fitted (seed 0): ach -> value, within r(P, value), value stability
+ V8E_PHI_U, V8E_ICC, EXT_RETAIN = 0.975, 0.21, 0.7  # Lazarides 2019 Tables 2 and 1; placeholder
+-V8E_SIG0 = float(np.hypot(0.3, 0.5))  # SD of the day-0 value draw
++# Fix-queue row 113 (heavy batch H3): the day-0 value draw's shared and per-domain SDs (build(); the v8e and v8e2 value
++# updates' innovations take the same shape). V8E_SIG0 is that draw's SD; every read goes through v8e_sig0(), which
++# scales it with the draws relative to these defaults, so a changed draw keeps its normalisation (exact at default).
++VALUE_SD_G, VALUE_SD_D = 0.3, 0.5
++V8E_SIG0 = float(np.hypot(VALUE_SD_G, VALUE_SD_D))  # SD of the day-0 value draw
++_VALUE_SD_REF = V8E_SIG0  # the draws' SD at the module defaults (fixed before OVERRIDE is applied)
+ # v8e2: expectancy and value rewired by theory, with a drifting self-concept (PREREGISTRATION, "v8e2: registration").
+ # One switch, default 0 (outputs identical to the base). Self-concept: SC_V7W's code path with V8E2_* constants (stream
+ # seed + 7720). Value: v8e's sources, support split into class and within-class parts (streams seed + 7760 / 7761);
+@@ -697,6 +702,23 @@
+ # get right (harmful gaming sits on the least-known steps, Cocea et al. 2009; problem-level r(gaming, accuracy) -.21,
+ # Vanacore et al. 2024): + GAME_HARD (1 - p0) inside the goal-scaled onset logit. Magnitude unsourced; sign sourced.
+ GAME_HARD = 0.0
++# Fix-queue row 113 (heavy batch H3): literals and function defaults as constants, defaults = the literals (bit-identical
++# at default), so OVERRIDE and the judgement screen can set them. Judgement, no source (constant-provenance.json).
++# Coupling loadings (build's omega): science q0-2 on maths, history q0-2 on verbal; the argument components q6-7,
++# science on history and history on science.
++OMEGA_SCI_MATHS, OMEGA_HIST_VERB, OMEGA_SCI_HIST, OMEGA_HIST_SCI = 0.5, 0.6, 0.3, 0.3
++# The ceiling's shared learner factor: general = CEIL_B b + CEIL_H h (and its variance under APT_S).
++CEIL_B, CEIL_H = 0.25, 0.15
++# choose(): share of practice on the newest component, and of composite items (a curriculum policy).
++CHOOSE_NEWEST, CHOOSE_COMPOSITE = 0.7, 0.3
++# practice_game(): days the class practice game runs (patterns n1_tipping).
++PG_DAYS = 40
++# FAMILY_FORM: the pairing of the four taught domains the world uses (sc_group and the self-concept update's near and
++# far domains, through family()); categorical, not a range. 0: FAMILY; 1: maths-verbal, science-history; 2:
++# maths-history, science-verbal. FAMILY stays the real-world pairing the statistics read (near and far targets).
++FAMILY_FORM = 0
++FAMILY_FORMS = {1: {MATHS: VERBAL, VERBAL: MATHS, SCIENCE: HISTORY, HISTORY: SCIENCE},
++                2: {MATHS: HISTORY, HISTORY: MATHS, SCIENCE: VERBAL, VERBAL: SCIENCE}}
+ XFER_TAU = 1.0
+ US_RH, US_SD, US_RATE, US_G = 0.25, 1.0, 4.0, 0.05
+ # Memory rivals (carried as an uncertainty band, traces/memory_ensemble.md; NOT REGISTERED, default off; never
+@@ -750,9 +772,20 @@
+     return day + 2 * (day // 5) + (SUMMER_DAYS if day >= SUMMER_AT else 0)
+ 
+ 
++def v8e_sig0():
++    """V8E_SIG0 scaled by the day-0 value draw's SD relative to its defaults (row 113): V8E_SIG0 at default."""
++    return V8E_SIG0 * (float(np.hypot(VALUE_SD_G, VALUE_SD_D)) / _VALUE_SD_REF)
++
++
++def family():
++    """The pairing of taught domains the world uses (FAMILY_FORM, row 113); FAMILY at default."""
++    return FAMILY if FAMILY_FORM == 0 else FAMILY_FORMS[FAMILY_FORM]
++
++
+ def sc_group():
+-    """Broad self-concept group of each domain: the lower index of its FAMILY pair, else itself."""
+-    return np.array([min(d, FAMILY.get(d, d)) for d in range(N_DOMAINS)])
++    """Broad self-concept group of each domain: the lower index of its family() pair, else itself."""
++    fam = family()
++    return np.array([min(d, fam.get(d, d)) for d in range(N_DOMAINS)])
+ 
+ 
+ def sc_residual(w):
+@@ -952,25 +985,25 @@
+     for d in range(N_DOMAINS):
+         omega[comp(d, 0):comp(d, 0) + PER_DOMAIN, d] = 1.0
+     for q in (0, 1, 2):
+-        omega[comp(SCIENCE, q), MATHS] = 0.5
+-        omega[comp(HISTORY, q), VERBAL] = 0.6
++        omega[comp(SCIENCE, q), MATHS] = OMEGA_SCI_MATHS
++        omega[comp(HISTORY, q), VERBAL] = OMEGA_HIST_VERB
+     for q in (6, 7):
+-        omega[comp(SCIENCE, q), HISTORY] = 0.3
+-        omega[comp(HISTORY, q), SCIENCE] = 0.3
++        omega[comp(SCIENCE, q), HISTORY] = OMEGA_SCI_HIST
++        omega[comp(HISTORY, q), SCIENCE] = OMEGA_HIST_SCI
+     raw = omega @ omega.T + M0
+     np.fill_diagonal(raw, 0.0)
+     M = raw * C_COUPLING / max(abs(np.linalg.eigvals(raw)))
+ 
+-    general = 0.25 * b[:, None] + 0.15 * h[:, None]
++    general = CEIL_B * b[:, None] + CEIL_H * h[:, None]
+     if APT_S > 0:  # same mean and variance per ceiling; part of it moves to a broad aptitude
+         f = np.random.default_rng(seed + 7730).standard_normal((n, 2))  # quantitative, verbal
+         grp = {MATHS: 0, SCIENCE: 0, CHESS: 0, VERBAL: 1, HISTORY: 1}
+         fk = np.column_stack([f[:, grp[k // PER_DOMAIN]] if k // PER_DOMAIN in grp else np.zeros(n) for k in range(K)])
+         has = np.array([k // PER_DOMAIN in grp for k in range(K)])
+-        general = np.where(has, np.sqrt(1 - APT_S) * general + np.sqrt(APT_S * (0.25 ** 2 + 0.15 ** 2)) * fk, general)
++        general = np.where(has, np.sqrt(1 - APT_S) * general + np.sqrt(APT_S * (CEIL_B ** 2 + CEIL_H ** 2)) * fk, general)
+     k_tilde = np.exp(general + 0.2 * rng.normal(size=(n, K)))
+     theta = 0.12 * k_tilde * np.exp(0.2 * h[:, None])
+-    beta = 0.3 * rng.normal(size=(n, 1)) + 0.5 * rng.normal(size=(n, N_DOMAINS))
++    beta = VALUE_SD_G * rng.normal(size=(n, 1)) + VALUE_SD_D * rng.normal(size=(n, N_DOMAINS))
+     value = beta.copy()
+ 
+     comp_offset = rng.normal(scale=OBS_COMP_SD if OBS_2PL else 0.3, size=K)
+@@ -1127,7 +1160,7 @@
+         raise ValueError("V8E5 is built on V8E2, V8E4 and VALUE_UNITS: switch all on")
+     if V8E or V8E2:  # own streams: interest innovations, support deviations
+         w.v8_ri, w.v8_ru = np.random.default_rng(seed + 7760), np.random.default_rng(seed + 7761)
+-        w.v8_I = w.value / V8E_SIG0
++        w.v8_I = w.value / v8e_sig0()
+         m = np.bincount(cls, weights=w.tsup) / np.bincount(cls)  # ICC(P) = V8E_ICC at day 0
+         w.v8_sdu = float(np.sqrt(m[cls].var() * (1 - V8E_ICC) / V8E_ICC))
+         w.v8_u = w.v8_ru.normal(scale=w.v8_sdu, size=n)
+@@ -1246,7 +1279,7 @@
+     T = V8F_WT * bz + V8F_WC * z(w.f_C)[:, None] + np.sqrt(max(0.0, 1 - V8F_WT ** 2 - V8F_WC ** 2)) * w.f_e
+     ca = v8f_ca(w)
+     rest = np.sqrt(max(0.0, 1 - V8F_HS - V8F_CS ** 2 - V8F_CP ** 2 - ca ** 2))
+-    return V8E_SIG0 * (np.sqrt(V8F_HS) * z(T) + V8F_CS * z(r) + V8F_CP * z(P - Pc)[:, None]
++    return v8e_sig0() * (np.sqrt(V8F_HS) * z(T) + V8F_CS * z(r) + V8F_CP * z(P - Pc)[:, None]
+                        + ca * z(w.f_slow if V8F_AF == 2 else w.f_bach) + rest * z(w.f_S))
+ 
+ 
+@@ -1691,7 +1724,7 @@
+     """v8e2 low-value disengagement: the v0 floor reads tau without the motive, plus the v0 .5 value per SD (.5 SIG0)."""
+     if V8E4:  # v8e4: the floor reads tau itself (value is inside it)
+         return tau
+-    return tau - v8e2_motive(w, idx, d) + 0.5 * V8E_SIG0 * v8e2_hat(w.value, idx, d)
++    return tau - v8e2_motive(w, idx, d) + 0.5 * v8e_sig0() * v8e2_hat(w.value, idx, d)
+ 
+ 
+ def v8e2_expectancy(w: World, idx, d, p0):
+@@ -2051,7 +2084,10 @@
+     return y
+ 
+ 
+-def choose(w: World, idx, d, newest_share=0.7, composite_share=0.3):
++def choose(w: World, idx, d, newest_share=None, composite_share=None):
++    """Practice items for learners idx in domain d; shares default to CHOOSE_NEWEST, CHOOSE_COMPOSITE (row 113)."""
++    newest_share = CHOOSE_NEWEST if newest_share is None else newest_share
++    composite_share = CHOOSE_COMPOSITE if composite_share is None else composite_share
+     q_cur = min(PER_DOMAIN - 1, w.day // DAYS_PER_COMP)
+     n = len(idx)
+     newest = w.rng.random(n) < newest_share
+@@ -2341,7 +2377,7 @@
+     else:
+         k_far, k_near = KAPPA_SELF, KAPPA_NEAR
+     for d in TAUGHT:
+-        near = FAMILY[d]
++        near = family()[d]
+         far = [o for o in TAUGHT if o not in (d, near)]
+         ok = have[:, d] & have[:, far].all(1) & have[:, near]
+         own, other, nb = zs[ok, d], zs[ok][:, far].mean(1), zs[ok, near]
+@@ -2415,13 +2451,13 @@
+         return
+     v0 = w.value + X
+     n, D = N_LEARNERS, N_DOMAINS
+-    eps = (0.3 * w.v8_ri.standard_normal((n, 1)) + 0.5 * w.v8_ri.standard_normal((n, D))) / V8E_SIG0
++    eps = (VALUE_SD_G * w.v8_ri.standard_normal((n, 1)) + VALUE_SD_D * w.v8_ri.standard_normal((n, D))) / v8e_sig0()
+     w.v8_I = V8E_PHI_I * w.v8_I + np.sqrt(1 - V8E_PHI_I ** 2) * eps
+     w.v8_u = V8E_PHI_U * w.v8_u + np.sqrt(1 - V8E_PHI_U ** 2) * w.v8_ru.normal(scale=w.v8_sdu, size=n)
+     P = w.tsup + w.v8_u
+     z = lambda x: (x - x.mean(0)) / (x.std(0) + 1e-9)
+     wi = np.sqrt(max(0.0, 1 - V8E_WB ** 2 - V8E_WP ** 2))
+-    target = V8E_SIG0 * (V8E_WB * z(w.beta) + V8E_WP * v8e_c(V8E_PHI_U) * z(P)[:, None]
++    target = v8e_sig0() * (V8E_WB * z(w.beta) + V8E_WP * v8e_c(V8E_PHI_U) * z(P)[:, None]
+                          + wi * v8e_c(V8E_PHI_I) * w.v8_I)
+     w.value = v0 + RHO_VALUE * (target - v0) - X
+ 
+@@ -2430,14 +2466,14 @@
+     """v8e2: v8e's set point with support split into its class mean (permanent warmth) and the within-class rest,
+     each with its own weight (class part fitted to C2, within part to within-class r(P, value))."""
+     n, D = N_LEARNERS, N_DOMAINS
+-    eps = (0.3 * w.v8_ri.standard_normal((n, 1)) + 0.5 * w.v8_ri.standard_normal((n, D))) / V8E_SIG0
++    eps = (VALUE_SD_G * w.v8_ri.standard_normal((n, 1)) + VALUE_SD_D * w.v8_ri.standard_normal((n, D))) / v8e_sig0()
+     w.v8_I = V8E2_PHI_I * w.v8_I + np.sqrt(1 - V8E2_PHI_I ** 2) * eps
+     w.v8_u = V8E_PHI_U * w.v8_u + np.sqrt(1 - V8E_PHI_U ** 2) * w.v8_ru.normal(scale=w.v8_sdu, size=n)
+     P = w.tsup + w.v8_u
+     Pc = (np.bincount(w.cls, weights=P) / np.bincount(w.cls))[w.cls]
+     z = lambda x: (x - x.mean(0)) / (x.std(0) + 1e-9)
+     wi = np.sqrt(max(0.0, 1 - V8E2_WB ** 2 - V8E2_WPC ** 2 - V8E2_WPU ** 2))
+-    target = V8E_SIG0 * (V8E2_WB * z(w.beta) + (V8E2_WPC * z(Pc) + V8E2_WPU * v8e_c(V8E_PHI_U) * z(P - Pc))[:, None]
++    target = v8e_sig0() * (V8E2_WB * z(w.beta) + (V8E2_WPC * z(Pc) + V8E2_WPU * v8e_c(V8E_PHI_U) * z(P - Pc))[:, None]
+                          + wi * v8e_c(V8E2_PHI_I) * w.v8_I)
+     w.value = w.value + RHO_VALUE * (target - w.value)
+ 
+@@ -2668,11 +2704,12 @@
+     return 1 / (1 + np.exp(-logit))
+ 
+ 
+-def practice_game(w: World, committed_share: float, days: int = 40, rng=None):
++def practice_game(w: World, committed_share: float, days: int | None = None, rng=None):
+     """A class practice (0 settled) against a committed minority using 1 (Centola et al. 2018). Each day
+     learners meet a random classmate and record their practice; a learner updates to the more frequent
+     practice in memory with probability rising with identity with the class. Returns the share of the
+-    uncommitted using 1 at the end."""
++    uncommitted using 1 at the end. days: default PG_DAYS (row 113)."""
++    days = PG_DAYS if days is None else days
+     rng = rng or np.random.default_rng(0)
+     n = N_LEARNERS
+     ident = w.ident[:, list(TAUGHT)].mean(1)
+--- a/studies/simulation/whole-model/patterns.py	2026-11-17 04:06:57.142001858 +0000
++++ b/studies/simulation/whole-model/patterns.py	2026-11-17 04:06:57.237768959 +0000
+@@ -946,7 +946,7 @@
+ 
+ def n1_tipping(w):
+     rng = np.random.default_rng(5403)
+-    shares = {C: W.practice_game(w, C, days=40, rng=rng) for C in (0.10, 0.15, 0.20, 0.30, 0.35)}
++    shares = {C: W.practice_game(w, C, rng=rng) for C in (0.10, 0.15, 0.20, 0.30, 0.35)}
+     out = {f"N1_C{int(C * 100)}": v for C, v in shares.items()}
+     out["N1_low"] = max(v for C, v in shares.items() if C <= 0.20)
+     out["N1_high"] = min(v for C, v in shares.items() if C >= 0.30)

@@ -1,0 +1,448 @@
+# Second blind grader, 10 Nov 2026: PLAYBOOK 4.4 re-grade of 20 held-out targets after the age-match /
+# replication week. Graded from the clean excerpts (working copy bx-grade2/), the grade-free worklist, the primary
+# papers and, for P1/P7, a separate study "Ages 8-11" and age_stratum.py's docstring.
+# Not read: targets.yaml, reviews/ (other files), out/ (except out/audit/age-match-rule-2026-11-09.md),
+# traces/, PREREGISTRATION.md, STATUS.md, patterns.py, score.py, any ledger, any simulator output,
+# git log of this branch. No first-round grade and no model value was seen. Prior: out/ledger/prior-second-grader-1110.json
+# (in an earlier commit, before any paper was opened).
+# band_adequacy refers to the live band in the excerpt; the staged (age-matched) band's adequacy is noted in basis
+# where it differs. Interaction clauses take PLAYBOOK 4.4's "no-band".
+# Codes: CI0, N, ID, AGE, FORK, QUAL (PLAYBOOK 4.4). "lifts" says what the new evidence lifts; "introduces" what it adds.
+meta:
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+  prior: out/ledger/prior-second-grader-1110.json
+  sources_refused_or_unread:
+    - "Burnette et al. 2013 (APA, not fetched; graded from the excerpt's Table 2 locator, which the new evidence does not dispute)"
+    - "Banerjee et al. 2025 Supplementary Table 18 (not read; the Results paragraph does not itself name study 3b or n 271)"
+    - "Sadler et al. 2013, Baker 2004, Pardos 2014, Baker 2008, Kibble & Johnson 2011, Steinberg & Sabella 1997, Kim 2005, Gerwig 2021, Sala & Gobet 2016/2017, Logan 1988, Rickard 1997 (originals not re-read this pass; graded from the excerpt record)"
+grades:
+- key: AT1_d
+  clause: dir
+  grade: firm
+  codes: []
+  band_adequacy: adequate
+  basis: "Mezulis et al. 2004 Table 3 p. 731: ages 8-11 k 111, d 1.27 [1.13, 1.41]; every age band positive (12-14 0.78 [0.60, 0.96] ... over 55 1.38 [0.90, 1.86]); overall 0.96 [0.89, 1.02], k 503 (p. 721). Self-report attributions about own outcomes; the clause is descriptive, so no ID."
+  evidence_used: ["Mezulis 2004 Table 3 p. 731 and Table 2 p. 730 (read in place)", "excerpt record"]
+  numbers_checked: "agree: d 1.27, 95% CI 1.13-1.41, k 111 (Table 3). Table 2: of the 111, 70 used 'other' measures and 27 CASQ."
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: AT1_d
+  clause: size
+  grade: firm
+  codes: []
+  band_adequacy: adequate
+  basis: "On-age d 1.27 [1.13, 1.41] (Table 3). The live band [0.6, 1.3] holds the point but cuts the on-age interval at 1.3; the staged band [1.13, 1.41] is the age-matched one. d is not corrected for unreliability (low-reliability measures d 0.41, p. 733), so a latent-scale target would sit higher."
+  evidence_used: ["Mezulis 2004 Table 3 p. 731"]
+  numbers_checked: agree
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: AT3_beta
+  clause: dir
+  grade: firm
+  codes: []
+  band_adequacy: adequate
+  basis: "Burnette 2013 Table 2 'Expectations' r .157 [.126, .188], k 43 (pooled ages 5-42); on age, Lee, Kim & Bong 2025 Table 1 (student level, below diagonal): S fixed mindset with S self-efficacy r -.39***, N 507, mean age 9.42; incremental = reversed fixed, so +.39. Both positive with intervals clear of 0; correlational clause, correlational evidence."
+  evidence_used: ["Lee, Kim & Bong 2025 (PMC12319187) Participants and Table 1", "excerpt record for Burnette 2013"]
+  numbers_checked: "agree: r -.39*** at row 6 'S self-efficacy', column 5 'S fixed mindset'; 507 pupils, 28 classes, mean age 9.42, SD 0.60; Fisher interval [0.31, 0.47] reproduces."
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: AT3_beta
+  clause: size
+  grade: contested
+  codes: ["AGE", "N", "ID"]
+  band_adequacy: adequate
+  basis: "The pooled meta (r .157 [.126, .188], ages 5-42, AGE as pooled) sits inside [0.05, 0.30]; the one on-age study gives .39 [.31, .47], wholly above the band. The on-age r is a within-class (group-mean-centred) correlation, and MSLQ self-efficacy ('confident I can do an excellent job') is close to, not the same as, Burnette's 'expectations' (ID). One on-age study (N). The sources disagree on size."
+  evidence_used: ["Lee, Kim & Bong 2025 Table 1 and Measures", "excerpt record for Burnette 2013"]
+  numbers_checked: agree
+  lifts: ["AGE"]
+  introduces: ["ID"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: D1_trap
+  clause: dir
+  grade: hazy
+  codes: ["ID"]
+  band_adequacy: adequate
+  basis: "This programme's xes_sources.py: XES3G5M third grade, 5,264 items, ridge in-sample coefficient, item-bootstrap [0.183, 0.254]. The 'misconception' feature is rated by 'a blind panel of two model families' (xes_sources.py docstring, block R) with family Spearman .63 and no human reference: a model-coded construct with no human reference (PLAYBOOK 4.4 ID; CLAUDE.md coded-construct rule). No primary paper is named."
+  evidence_used: ["excerpt record", "worklist", 'the difficulty-sources study docstring']
+  numbers_checked: "agree: [0.183, 0.254] -> band [0.18, 0.26]; direction band 0.19 follows the rule's 'away from the null' rounding (it tightens a lower edge)."
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: D1_trap
+  clause: size
+  grade: hazy
+  codes: ["ID"]
+  band_adequacy: adequate
+  basis: "As dir: coefficient +0.22 [0.183, 0.254] logits per SD of a model-rated feature with no human reference; in-sample ridge."
+  evidence_used: ["excerpt record", "worklist", "xes_sources.py docstring"]
+  numbers_checked: agree
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: G2_partial
+  clause: dir
+  grade: hazy
+  codes: ["AGE"]
+  band_adequacy: adequate
+  basis: "Baker 2004 partial -.34 (n 70) and Pardos 2014; replication Mogessie et al. 2020 (PMC7334704, Results para. 2): gaming with pretest r -.58, posttest r -.66; posttest on pretest beta .59 and gaming beta -.31 (p < .001), N 191; derived r(pre,post) .77-.78 and partial r -.41 [-0.52, -0.29]. Direction now replicated (N lifted), but every sample is middle school (about 11-14), and the 2020 study is a decimals game, not a tutor."
+  evidence_used: ["Mogessie 2020 Results and Methods (detectors: text-replay labels kappa .74, J-Rip kappa .62)", "excerpt record"]
+  numbers_checked: "agree: r -.58/-.66, betas .59/-.31, N 191; my derivation gives partial -0.41. Note: the paper prints the same F(2, 188) = 181.14 for the confrustion and the gaming model; both imply R2 about .66, so plausible, but it reads like a copy."
+  lifts: ["N"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: G2_partial
+  clause: size
+  grade: hazy
+  codes: ["AGE"]
+  band_adequacy: adequate
+  basis: "Partials -.34 (Baker, n 70; derived -.32 [-.52, -.09]) and -.41 [-.52, -.29] (Mogessie, n 191, derived from two-decimal betas) both inside [-0.55, -0.09]; firm but for the off-age samples."
+  evidence_used: ["Mogessie 2020", "excerpt record"]
+  numbers_checked: agree
+  lifts: ["N"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: G3_pap
+  clause: no-effect
+  grade: hazy
+  codes: ["AGE", "FORK"]
+  band_adequacy: null-clause
+  basis: "Baker 2008: r -.03, -.06 (df 100), one ASSISTments item r .10 (p .09). Dang & Koedinger 2019 Table 1.2 (p. 279), partial r controlling gender, ethnicity, FRL: Observed -0.01, All -0.10, High Gaming -0.08, Low Gaming -0.14 (p < .10), N 189. No interval lies within |r| <= .1 (Observed [-0.15, 0.13]; Baker's about +/-0.2), so the null is consistent but not established. FORK: four gaming estimates in the replication, and the three random-effects ones lean to -0.08 to -0.14. Junior high and high school (AGE)."
+  evidence_used: ["Dang & Koedinger 2019 (ERIC ED599218) sections 4-5 and Table 1.2", "excerpt record"]
+  numbers_checked: "agree: Observed -0.01; random-effects -0.10, -0.08, -0.14; N 189; 7 pre-algebra and 5 geometry classes."
+  lifts: ["N"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: G4_map
+  clause: dir
+  grade: contested
+  codes: ["AGE", "N", "CI0"]
+  band_adequacy: adequate
+  basis: "Pooled Fritz 2023 Table 4: r -.169 [-.204, -.133], 24 studies, mostly university and secondary (AGE). Age-matched stratum, Table 5 p. 24: Primary n 2 effect sizes (one study, Mendoza-Napoles 2022), r -.019 [-.158, .121] (CI0, N). The moderator is significant (F(2, 47) = 6.83, p = .003), and the text says the elementary effects 'showed no correlation' and differ from secondary. The pooled and age-matched estimates disagree. The staged band [-0.16, 0.13] admits the null."
+  evidence_used: ["Fritz et al. 2023 Table 5 p. 24 and text pp. 23-25 (Springer open access)"]
+  numbers_checked: "agree: Primary 2, r -.019 [-.158, .121]. Source-internal: the text prints beta for secondary/tertiary (-0.197, -0.110) next to the table's r intervals (r -.213, -.128); this does not touch the primary row."
+  lifts: ["AGE"]
+  introduces: ["CI0", "N"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: G4_map
+  clause: size
+  grade: contested
+  codes: ["AGE", "N", "CI0"]
+  band_adequacy: adequate
+  basis: "Live band [-0.28, -0.06] fits the pooled r -.169 (off-age); the on-age stratum r -.019 [-.158, .121] lies mostly outside it. Same disagreement as dir."
+  evidence_used: ["Fritz 2023 Table 5"]
+  numbers_checked: agree
+  lifts: ["AGE"]
+  introduces: ["CI0", "N"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: G4_skip
+  clause: dir
+  grade: firm
+  codes: []
+  band_adequacy: adequate
+  basis: "Schwinger et al. 2014 Table 3 (pp. 10-11): Elementary k 6, r -.29, SE .03, 95% CI [-.35, -.23], z -9.20; text p. 8 the same. Pooled r -.23 [-.25, -.20], k 49. By Table 1 the six elementary samples are Kleitman & Gibson 2011, Leondari & Gonida 2007 S1, Schwinger & Kreppold 2012, Shih 2005, Turner et al. 2002 and Urdan et al. 1998, total N 3,317 (derived). Grades are not printed; 'elementary' is the rule's fallback stratum. Correlational clause."
+  evidence_used: ["Schwinger 2014 Tables 1 and 3, text p. 8 (uploaded PDF)"]
+  numbers_checked: "agree: r -.29, SE .03, [-.35, -.23], k 6."
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: G4_skip
+  clause: size
+  grade: firm
+  codes: []
+  band_adequacy: adequate
+  basis: "Elementary [-.35, -.23] lies inside the live band [-0.35, -0.10]."
+  evidence_used: ["Schwinger 2014 Table 3"]
+  numbers_checked: agree
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: KPa_diff
+  clause: dir
+  grade: hazy
+  codes: ["N", "AGE"]
+  band_adequacy: adequate
+  basis: "Proposed clause, re-sourced. Banerjee et al. 2025 (PMC11922737), Results 'Meaningfulness', Fig. 5a: non-working school children 73% anchored vs 78% abstract, beta -0.06, s.e.m. 0.03, 95% CI -0.11 to -0.01, P = .028; same numbers, oral, versions randomised; study 3b's main analysis is 271 non-selling pupils in grades 7-8 (Methods). One study, with the interval's edge at 0.01 and unadjusted two-tailed tests (N). Grades 7-8 in low-income Delhi, about 12-14 (AGE). The sign reverses for working children (72% vs 64%, CI 0.03-0.12), so the clause holds only for its scoped population. Stewart et al. 2007 Table II: concrete-to-abstract on 3 items, mixed with other changes, +0.06 percent, no interval: neither supports nor contradicts. The old Steinberg & Sabella pair confounds framing with format and stakes and is not evidence for this clause."
+  evidence_used: ["Banerjee 2025 Results and Methods (Europe PMC full text)", "Stewart 2007 Tables I-II and text (uploaded PDF)", "worklist"]
+  numbers_checked: "agree: 73% vs 78%, beta -0.06, s.e.m. 0.03, CI -0.11 to -0.01, P .028; working 72% vs 64%, beta 0.08, CI 0.03-0.12. Not verified: the Results paragraph does not itself name study 3b or n 271 (Supplementary Table 18 not read). Differ, the corroboration note: it says Stewart's 'significant at 1%' is from McNemar tests on answer distributions, not scores. The paper also reports a paired t-test on total scores, t(647) = 5.08, p < .01 (p. 4). The conclusion stands, since that total shift is not framing-signed."
+  lifts: ["none"]
+  introduces: []
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: KPa_diff
+  clause: size
+  grade: hazy
+  codes: ["N", "AGE"]
+  band_adequacy: adequate
+  basis: "Band [0.01, 0.11] is the sign-flipped printed interval of one study (Banerjee 2025, grades 7-8, oral arithmetic). Stewart 2007 suggests the effect is about 0 for physics concept items at university. One study, off-age."
+  evidence_used: ["Banerjee 2025", "Stewart 2007"]
+  numbers_checked: "agree (printed endpoints used; rebuilding from beta -0.06 +/- 1.96 x 0.03 gives -0.119 to -0.001, so the worklist is right to use the printed ones)"
+  lifts: ["none"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: KPa_intuitive
+  clause: size
+  grade: hazy
+  codes: ["AGE", "N", "ID"]
+  band_adequacy: adequate
+  basis: "Steinberg & Sabella via Bao & Redish: 36 of 46 error points = .78, N 28, university (N, AGE, read secondary). Kirya et al. 2025 Table 2 p. 86, FCI item 17, N 941, ages 15-17: A 28, B 16 (correct), C 18, D 24, E 14. Option A alone (the source's definition) is .33 [0.30, 0.37] of errors, against the clause. A + D is .62 [0.58, 0.66], barely for it. The verdict turns on which options count as intuitive (ID). Responding is near chance: mean score 19.2% with 5 options, and pure guessing would give A .25 and A+D .50 of errors, so the replication measures little misconception structure (ID). Both samples are off-age."
+  evidence_used: ["Kirya 2025 Table 2 and results text (EJMSE open access)", "excerpt record"]
+  numbers_checked: "agree: 28/16/18/24/14; 28/84 = .333; 52/84 = .619."
+  lifts: ["N"]
+  introduces: ["ID"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: LC_rho
+  clause: no-effect
+  grade: contested
+  codes: ["AGE", "N"]
+  band_adequacy: null-clause
+  basis: "Kibble & Johnson 2011 (abstract only): rho -0.09, P .14, 300 items, upper-level undergraduates (AGE). On age, Ilhan, Boztunc Ozturk & Sahin 2020 Table 3 p. 51: TIMSS 2015 Turkey grade 4, 178 items, cognitive level with difficulty index (proportion correct) r -.35, p < .001; Fisher [-0.48, -0.21], wholly outside |rho| <= .2. One country and cycle (N); Pearson rather than Spearman; TIMSS-assigned domains rather than faculty-assigned Bloom levels. Grade 4 contradicts the null and the undergraduate source supports it: the sources disagree, and at the model's ages the clause looks false."
+  evidence_used: ["Ilhan 2020 Methods and Tables 1, 3 and 4 (DergiPark open access)", "excerpt record"]
+  numbers_checked: "agree: -.35 (grade 4), 178 items, 6,456 students; grade 8 -.32. Regression Table 4 standardised beta -.35 (step 1) and -.33 with item type."
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: LF_rt
+  clause: dir
+  grade: firm
+  codes: []
+  band_adequacy: adequate
+  basis: "Marinelli et al. 2021 (PMC8564173), fifth graders, n 125 analysed (mean age 10.34, SD 0.61): time per 36-letter matrix A1 141 s (SD 40) to A20 47 s (SD 12), repetition F(19, 2,356) = 361.21; errors already low at A1 (2.52%) and 1.61% at A20, so the fall comes after accuracy is high; median-curve power fit T = 45 + 95.6 N^-0.86, R2 .95. The B1 slowdown (122 s) shows item-specific instance learning. Adults agree in direction (Logan 1988; Rickard 1997, within strategy). The task is a letter+2 rule, an alphabet-arithmetic analogue, not school arithmetic; the construct (latency with practice on practised items) matches."
+  evidence_used: ["Marinelli 2021 (PMC8564173) Participants, Experimental Test, Data Analysis and Results", "excerpt record"]
+  numbers_checked: "agree: n 125, mean age 10.34, SD 0.61 (137 tested, 12 excluded for R2 < .30). The band [-0.69, -0.64] is not printed; it reproduces as (A20 - A1)/A1 = -0.667 with a delta-method interval that assumes zero A1-A20 correlation (conservative)."
+  lifts: ["AGE", "QUAL"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: LF_rt
+  clause: size
+  grade: soft
+  codes: []
+  band_adequacy: adequate
+  basis: "On age the ratio is -0.667 [-0.69, -0.64] (derived), far below -0.1. But the magnitude belongs to one task and one 20-repetition stretch, the interval is derived rather than printed, and the 12 excluded children had irregular curves. Only the side of -0.1 is secure, not the size. One on-age study for the magnitude."
+  evidence_used: ["Marinelli 2021"]
+  numbers_checked: agree (derived)
+  lifts: ["AGE", "QUAL"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: N2_bottom
+  clause: dir
+  grade: hazy
+  codes: ["CI0", "ID", "AGE"]
+  band_adequacy: admits-null
+  basis: "Bursztyn & Jensen 2015 Table I p. 1340: quartile 1 +0.1717 [SE 0.079] correct answers/day on a mean of 1.27, student FE, classroom-clustered SE, grades 10-11 remedial (AGE). There is no control group and quartiles are defined on the pre-period, so regression to the mean alone could produce a bottom-quartile rise; with time trends the quartile 1 estimate is 'essentially zero' (fn. 9, Online Appendix A.III) (ID). On age, Hermes et al. 2021 DP 1908 Table 1 p. 12: low achievers, Vol. Tasks, Treat + Treat x Low 0.209 (SE 0.199, BRL clustered), N 378, mean age 8.61, giving [-0.19, 0.60] (CI0). Its treatment scores individual improvement, a feedback design built to protect low achievers, not Bursztyn's leaderboard of correct answers (ID). The live band [-0.05, inf) admits 0."
+  evidence_used: ["Bursztyn & Jensen 2015 Section II and Table I (uploaded PDF)", "Hermes et al. 2019 DP 1908 abstract, sections 2.1-2.3 and Table 1 (Mainz repository)"]
+  numbers_checked: "agree: Bursztyn Q1 0.1717 [0.079], mean 1.27, 37,171 obs. Hermes 0.209 (0.199), N 378, age 8.61 (SD .48), 20 third-year classes, 7 schools."
+  lifts: ["AGE"]
+  introduces: ["ID", "CI0"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: NWa_r
+  clause: dir
+  grade: firm
+  codes: []
+  band_adequacy: adequate
+  basis: "Kim 2005 r .174 [.165, .183]; Gerwig 2021 r .25 [.21, .30] (disattenuated); on age, Giancola et al. 2024 (PMC10814549) Table 1: Gf (Raven CPM) with DT-Creativity r 0.31, p < .01, N 101, ages 6-10. All positive."
+  evidence_used: ["Giancola 2024 (PMC10814549) Participants, Measures and Table 1", "excerpt record"]
+  numbers_checked: "agree: r 0.31, N 101, mean 8.02, SD 1.43, range 6-10; Fisher [0.12, 0.48] reproduces."
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: NWa_r
+  clause: size
+  grade: soft
+  codes: []
+  band_adequacy: adequate
+  basis: "The metas place r at .17 (observed) to .25 (disattenuated) with ages pooled with the model's inside (soft). The on-age r .31 uses raw CPM scores across ages 6-10: age correlates .65 with Gf and .23 with DT, so the age-partialled r is about .22 (derived from Table 1). Only DT-Creativity is tabled (fluency was scored). All the estimates fall in [0.15, 0.35], but none on-age is precise."
+  evidence_used: ["Giancola 2024 Table 1", "excerpt record"]
+  numbers_checked: agree
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: P1_gain_1101b
+  clause: dir
+  grade: firm
+  codes: []
+  band_adequacy: adequate
+  basis: "graph-state README 'Ages 8-11': Eedi learners aged 8.0 to under 12.0 at first answer, 3,767 TEST learners, 95,786 TEST cold attempts: C2 cold gain over C0 +0.0625 [+0.0598, +0.0655]. The pre-registered rule (age_stratum.py docstring), positivity and pipeline reproduction were checked before reading. Full corpora: all three gains have intervals clear of 0."
+  evidence_used: ['a separate study ''Ages 8-11''', "age_stratum.py docstring", "excerpt record"]
+  numbers_checked: "agree: +0.0625 [+0.0598, +0.0655]; reproduction of the full Eedi gain within 2e-6 (at printed digits, 1.7e-6 in the worklist, consistent); check-2 deviation declared in advance, as the worklist says."
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: P1_gain_1101b
+  clause: size
+  grade: firm
+  codes: []
+  band_adequacy: adequate
+  basis: "On age [0.0598, 0.0655]; XES3G5M (primary maths, ages about 6-12) also inside; both inside [0.02, 0.10]. The magnitude is platform-dependent across corpora, and the band covers that spread."
+  evidence_used: ["graph-state README 'Ages 8-11'"]
+  numbers_checked: agree
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: P1_share_1101b
+  clause: size
+  grade: firm
+  codes: []
+  band_adequacy: adequate
+  basis: "On age 1.000 [0.989, 1.010]; the full corpora also inside (figures of the learner-state analysis, not quoted here). All inside [0.85, 1.05]. Rank chosen 16 in the stratum against 8 in the full sample, with the same verdicts."
+  evidence_used: ["graph-state README 'Ages 8-11'", "excerpt record"]
+  numbers_checked: "agree: 1.000 [0.989, 1.010], band [0.988, 1.010] rounded outward."
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: P3_d10
+  clause: no-effect
+  grade: hazy
+  superseded: [{grade: soft, codes: ["N"], graded_at: "2026-11-10", reason: "PLAYBOOK 4.4 as enforced 2026-11-10: any haze code makes a clause hazy; soft never names a code. Evidence and basis unchanged."}]
+  codes: ["N"]
+  band_adequacy: null-clause
+  basis: "Jerrim et al. 2016 EEF report (ERIC ED581100): a cluster RCT in 100 schools, Year 5 (age 9/10), 30 hours of chess against business as usual. KS2 maths ITT effect size 0.01 (95% CI -0.15 to +0.16), p 0.93, n 3,865 (Table 8, exec summary p. 5); reading -0.06 (-0.21 to +0.09), science -0.01 (-0.12 to +0.09) (Table 11). It is on age, randomised and consistent with ~0, but the maths interval reaches past +/-0.1, so |d| <= .1 is not established. One on-age trial (N). Sala & Gobet's chess estimates are passive-control (0.34) plus one active-control study (0.10), with no interval."
+  evidence_used: ["Jerrim 2016 (ERIC ED581100) exec summary, Tables 8 and 11, 'Who' section"]
+  numbers_checked: "agree: 0.01 (-0.15, +0.16), p 0.93, n 3,865; reading -0.06; science -0.01. The outcome was tested at the end of Year 6, a year after the programme."
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: P4_expert
+  clause: dir
+  grade: hazy
+  codes: ["AGE", "N", "CI0"]
+  band_adequacy: adequate
+  basis: "Tetzlaff et al. 2025 p. 6: pooled high-prior d -0.428 [-0.647, -0.209], k 88, j 60, mostly secondary and higher education (AGE). Table 1, Primary Education: j 2, k 4, d -0.26 [-0.71, 0.20] (N, CI0). Same sign, not established on age; secondary -0.10 [-0.63, 0.46] and higher education -0.09 are also null by stratum. The staged band [-0.71, 0.20] admits the null."
+  evidence_used: ["Tetzlaff 2025 sections 7.2-7.3, Table 1 and section 8 (uploaded PDF)"]
+  numbers_checked: "agree: -0.26 [-0.71; 0.20], 2(4)."
+  lifts: ["AGE"]
+  introduces: ["CI0", "N"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: P4_expert
+  clause: size
+  grade: hazy
+  codes: ["AGE", "N", "CI0"]
+  band_adequacy: adequate
+  basis: "The primary point -0.26 lies in [-0.8, -0.1], but its interval [-0.71, 0.20] spans 0; the pooled estimate is off-age."
+  evidence_used: ["Tetzlaff 2025 Table 1"]
+  numbers_checked: agree
+  lifts: ["AGE"]
+  introduces: ["CI0", "N"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: P4_novice
+  clause: dir
+  grade: contested
+  codes: ["AGE", "N", "CI0"]
+  band_adequacy: adequate
+  basis: "Pooled low-prior d 0.505 [0.260, 0.750] (p. 6; AGE). Primary Education, Table 1: j 2, k 4, d -0.29 [-0.84, 0.27], against the clause's sign. Educational status moderates the low-prior effect (R2 25.92%; secondary 0.70, p .029, higher education 0.99, p .003 against primary as reference). The authors say the effect 'seems to be especially weak in primary schools, although the number of studies ... is too low' (p. 6). The pooled and on-age estimates disagree. The staged band [-0.84, 0.27] admits the null."
+  evidence_used: ["Tetzlaff 2025 Table 1, sections 7.3 and 8.1"]
+  numbers_checked: "agree: -0.29 [-0.84; 0.27], 2(4)."
+  lifts: ["AGE"]
+  introduces: ["CI0", "N"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: P4_novice
+  clause: interaction
+  grade: contested
+  codes: ["AGE", "N", "CI0"]
+  band_adequacy: no-band
+  basis: "Pooled difference of differences d 0.971 [0.631, 1.312], k 88, j 60 (p. 6; AGE). In the primary stratum the two arms are -0.29 and -0.26, so no reversal; the derived difference is -0.03 (no interval, from the same 2 studies). The authors call the interaction ordinal over the observed range (p. 7). The off-age pooled estimate and the on-age stratum disagree."
+  evidence_used: ["Tetzlaff 2025 Table 1, pp. 6-7"]
+  numbers_checked: agree
+  lifts: ["AGE"]
+  introduces: ["CI0", "N"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: P7_level_ratio
+  clause: size
+  grade: hazy
+  codes: ["ID"]
+  band_adequacy: adequate
+  basis: "On age, graph-state README 'Ages 8-11': P7_ratio 0.810 [0.744, 0.881], C2 skill score 0.122 at >= 30 days over 0.150 under a day (M3 staleness bins), Eedi 8-11, with 30,094 and 456,320 TEST attempts. ID: the clause names a '30-day / next-answer' ratio, but the band's statistic compares attempts binned by time since last evidence. Those bins hold different learners (the source record: 'graph-state bins mix who returns'). The frozen-state construction of the same idea gives .59 / .63 / .06 (XES3G5M / Eedi / ASSISTments) against M3's .70 / .77 / .65, so the estimand is not pinned by the design. The age-stratum interval itself is sound."
+  evidence_used: ["graph-state README 'Ages 8-11'", "age_stratum.py docstring", "excerpt record"]
+  numbers_checked: "agree: 0.810 [0.744, 0.881] = 0.122 / 0.150; band [0.743, 0.881]. The staged band's upper edge (0.881) exceeds the live band's 0.85."
+  lifts: ["AGE"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true
+- key: TK_trap
+  clause: dir
+  grade: hazy
+  codes: ["AGE", "ID"]
+  band_adequacy: admits-null
+  basis: "Sadler et al. 2013 (abstract only): grades 7-8; the SMK+KOSM advantage on misconception items is significant only for high-nonscience students. Chen et al. 2020 (PMC8697650) Table 3 M1: posttest item correctness controlling pretest, SMK&KOSM vs no-SMK 0.261 (SE 0.033), SMK-only vs no-SMK 0.178 (SE 0.032); SMK&KOSM vs SMK-only chi2(1) = 53.40, p < .001; increment 0.083 log-odds, SE 0.0114 from chi2, [0.06, 0.11]; 2,749 high-school students. Replicated in direction but off-age (high school, grades 9-12) and observational: teacher knowledge is not assigned, though item-specific within teacher; same research group (ID). The live band [1e-9, inf) excludes 0 only by an epsilon, so a null world passes about half the time."
+  evidence_used: ["Chen 2020 (PMC8697650) Methods, Results and Table 3", "excerpt record"]
+  numbers_checked: "agree: 0.261 (0.033), 0.178 (0.032), chi2 53.40, increment [0.06, 0.11]. Source-internal: the abstract says 79 teachers and the Methods 78 (the worklist's 78 matches the Methods). Table 3's odds ratios for the two M1 rows look swapped (exp(.261) = 1.298, printed 1.195; exp(.178) = 1.195, printed 1.298). The worklist uses the log-odds, so this does not affect it."
+  lifts: ["N"]
+  graded_by: 'agent:second blind grader (branch a working branch)'
+  graded_at: "2026-11-10T02:55:00Z"
+  blind: true
+  regrade: true

@@ -1,0 +1,126 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-17 04:25:20.749236991 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-17 04:25:20.758706785 +0000
+@@ -772,6 +772,9 @@
+ # Heavy batch H1 (diag/h1_memory.py; NOT REGISTERED; 0 reproduces HEAD bit for bit). R10_RESTUDY_ITEM 1 (fix-queue
+ # row 10): restudy() also writes item memory, as a working note not in this repository did from outside (see _r10_wrap).
+ R10_RESTUDY_ITEM = 0
++# R11_CASE_PATH 1 (fix-queue row 11): case_lesson() takes the curriculum's lesson path (_lesson_on_direct: anchors,
++# encoding, the attachment half-life) with its kind's span widening; 0: HEAD's case_lesson (build-time half-life).
++R11_CASE_PATH = 0
+ 
+ 
+ def comp(d: int, q: int) -> int:
+@@ -1645,28 +1648,39 @@
+     if w.day % DAYS_PER_COMP or w.day // DAYS_PER_COMP >= PER_DOMAIN:
+         return
+     q = w.day // DAYS_PER_COMP
++    _lesson_on_direct(w, np.arange(N_LEARNERS), [comp(d, q) for d in TAUGHT])
++
++
++def _lesson_on_direct(w: World, idx, ks, span_add=None):
++    """The curriculum's lesson on components ks for learners idx: the one lesson path (fix-queue row 11). lessons()
++    is it for every learner on the curriculum's components; lesson_on() is it targeted; case_lesson() under
++    R11_CASE_PATH. Encoding from anchors, G_UNANCHORED of the gain to an unencoded lesson, hybrid misconceptions, the
++    attachment half-life KC_HALF exp(BETA_LAMBDA (A - ENC_MID)). Preparation and the curriculum target are relative to
++    the whole cohort. span_add: the span widening (default SPAN_CASE)."""
++    idx = np.asarray(idx)
++    ks = list(ks)
+     L = w.limit()
+-    ks = [comp(d, q) for d in TAUGHT]
+-    prep = L[:, ks] / L[:, ks].mean(0)
+-    A = anchor_strength(w, ks, L)
++    prep = (L[:, ks] / L[:, ks].mean(0))[idx]
++    A = anchor_strength(w, ks, L)[idx]
+     encoded = w.rng.random(A.shape) < ENC_FLOOR + (1 - ENC_FLOOR) / (1 + np.exp(-ENC_K * (A - ENC_MID)))
++    th, Li = w.theta[np.ix_(idx, ks)], L[np.ix_(idx, ks)]
+     if CURRIC_LESSON:  # K21 stage 1: toward the curriculum target at the common rate
+-        gain = G_LESSON * rate(w).mean() * np.maximum(0, 1 - w.theta[:, ks] / L[:, ks].mean(0))
++        gain = G_LESSON * rate(w).mean() * np.maximum(0, 1 - th / L[:, ks].mean(0))
+     else:
+-        gain = G_LESSON * rate(w)[:, None] * prep * np.maximum(0, 1 - w.theta[:, ks] / L[:, ks])
++        gain = G_LESSON * rate(w)[idx][:, None] * prep * np.maximum(0, 1 - th / Li)
+     gain = np.where(encoded, gain, G_UNANCHORED * gain)
+-    every = np.arange(N_LEARNERS)
+-    mu = np.column_stack([mis_get(w, every, k, 0) for k in ks])
++    mu = np.column_stack([mis_get(w, idx, k, 0) for k in ks])
+     hybrid = (mu > A) & (w.rng.random(A.shape) < 1 / (1 + np.exp(-6 * (mu - A))))
+     for c, k in enumerate(ks):
+-        h = every[hybrid[:, c]]
++        h = idx[hybrid[:, c]]
+         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
+-    w.theta[:, ks] += np.where(hybrid, 0.5 * gain, gain)
+-    w.half[:, ks] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
+-    w.last_prac[:, ks] = calendar(w.day)
+-    w.fam[:, ks] += FAM_LESSON * (1 - w.fam[:, ks])
+-    w.fam_peak[:, ks] = np.maximum(w.fam_peak[:, ks], w.fam[:, ks])
+-    w.span[:, ks] += SPAN_CASE * (1 - w.span[:, ks])
++    ix = np.ix_(idx, ks)
++    w.theta[ix] += np.where(hybrid, 0.5 * gain, gain)
++    w.half[ix] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
++    w.last_prac[ix] = calendar(w.day)
++    w.fam[ix] += FAM_LESSON * (1 - w.fam[ix])
++    w.fam_peak[ix] = np.maximum(w.fam_peak[ix], w.fam[ix])
++    w.span[ix] += (SPAN_CASE if span_add is None else span_add) * (1 - w.span[ix])
+ 
+ 
+ def anchor_strength(w: World, ks, L, organiser=False):
+@@ -2849,10 +2863,14 @@
+ def case_lesson(w: World, idx, k: int, kind: str):
+     """A lesson on component k for learners idx (v6a experiments): 'tell' (one case), 'separate' (two cases
+     studied apart), 'compare' (two cases compared) or 'invent' (inventing with contrasting cases, then told).
+-    The same knowledge gain; they differ in how far they widen the span."""
++    The same knowledge gain; they differ in how far they widen the span. Under R11_CASE_PATH (row 11) the gain,
++    encoding and half-life are the curriculum lesson's (_lesson_on_direct), with this kind's widening."""
++    add = {"tell": SPAN_CASE, "separate": 2 * SPAN_CASE, "compare": SPAN_CMP, "invent": SPAN_INV}[kind]
++    if R11_CASE_PATH:
++        _lesson_on_direct(w, idx, [k], span_add=add)
++        return
+     L = w.limit()
+     w.theta[idx, k] += G_LESSON * rate(w, idx) * np.maximum(0, 1 - w.theta[idx, k] / L[idx, k])
+-    add = {"tell": SPAN_CASE, "separate": 2 * SPAN_CASE, "compare": SPAN_CMP, "invent": SPAN_INV}[kind]
+     w.span[idx, k] += add * (1 - w.span[idx, k])
+     w.fam[idx, k] += FAM_LESSON * (1 - w.fam[idx, k])
+     w.fam_peak[idx, k] = np.maximum(w.fam_peak[idx, k], w.fam[idx, k])
+@@ -3010,6 +3028,17 @@
+     return r
+ 
+ 
++def lesson_on(w: World, idx, ks):
++    """Row 11: the curriculum's lesson on components ks for learners idx (lessons()'s path, targeted), with the
++    wrappers lessons() has, in its order (XFER here; MEM, R56 and G9 below)."""
++    if not XFER:
++        return _lesson_on_direct(w, idx, ks)
++    th0 = w.theta.copy()
++    r = _lesson_on_direct(w, idx, ks)
++    _xfer(w, th0)
++    return r
++
++
+ def _mem_wrap(fn):
+     """MEM_SAV / MEM_INTF: wrap a function that makes gains (attempt, lessons, case_lesson, restudy); off, it is fn."""
+     def wrapped(w: World, *a, **k):
+@@ -3170,6 +3199,7 @@
+ 
+ 
+ restudy = _r10_wrap(restudy)  # noqa: F811 (outermost: the workaround ran after W.restudy and its wrappers)
++lesson_on = _g9_wrap(_r56_wrap(_mem_wrap(lesson_on)))  # noqa: F811 (row 11: lessons()'s wrappers, in its order)
+ _G9_FORMS = {}
+ # ---- G9 forms
+ # F1: storage vs retrieval strength (Bjork & Bjork 1992; constants by diag/g9_memory.py's rule)
+--- a/studies/simulation/whole-model/evaluator/workarounds.py	2026-11-17 04:25:20.749450865 +0000
++++ b/studies/simulation/whole-model/evaluator/workarounds.py	2026-11-17 04:25:20.758956527 +0000
+@@ -204,6 +204,14 @@
+ 
+ 
+ def lesson(W, w, idx, ks):
++    """The curriculum's lesson on components ks for learners idx: world.py's lesson_on (fix-queue row 11: one lesson
++    path), which is _lesson_reference below bit for bit; the reference is used where world.py has no lesson_on."""
++    if hasattr(W, "lesson_on"):
++        return W.lesson_on(w, idx, ks)
++    return _lesson_reference(W, w, idx, ks)
++
++
++def _lesson_reference(W, w, idx, ks):
+     """The curriculum's lesson on components ks for learners idx, with world.py's XFER and MEM_SAV/MEM_INTF wrappers."""
+     th0, pk0 = w.theta.copy(), w.peak.copy()
+     _lesson_direct(W, w, idx, ks)

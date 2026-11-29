@@ -1,0 +1,9 @@
+decided_by: David (maintainer), 11 Nov 2026, in session, on the coordinator's recommendation
+target: G4_skip
+band: staged dir and size bands set to the live band [-0.35, -0.10] instead of the printed elementary 95% CI [-0.35, -0.23]
+band_why: 'the printed stratum estimate -.29 [-.35, -.23] (Table 3) does not reproduce from the source''s Figure 1 per-sample
+  values: DerSimonian-Laird pool -.247 [-.314, -.177], I2 .74; the wider band holds both. The age-match rule''s step 3 (use
+  the printed stratum) is set aside for this key because its printed value fails a reproduction check.'
+grade: 'the 11 Nov full-text regrade supersedes earlier blind grades for the size clause: reconciled hazy (counting every
+  blind grade ever recorded would read contested). Not test-capable either way.'
+model_values_read: none

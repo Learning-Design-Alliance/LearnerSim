@@ -1,0 +1,269 @@
+--- a/studies/simulation/whole-model/consolidate.py	2026-11-17 04:44:11.096247919 +0000
++++ b/studies/simulation/whole-model/consolidate.py	2026-11-17 04:44:11.247491218 +0000
+@@ -28,23 +28,31 @@
+     "base": ("nothing", ""),
+     "space_v7f": ("v7h's spacing rule replaced by v7f's", "SPACE_RULE=v7f"),
+     "space_off": ("spacing (half-lives fixed at teaching)", "SPACE_RULE=none"),
+-    "no_coupling": ("mutualism coupling between components", "C_COUPLING=0.05"),
+-    "no_forgetting": ("component forgetting", "KC_HALF=1000000.0"),
+-    "no_misconceptions": ("intuitive fragments", "MIS_PREV=0.0"),
++    # no_coupling (C_COUPLING .05) removed (fix-queue row 6, diag/h4_ablation_arms.py): it also rescaled lesson encoding
++    # through w.M. The clean coupling arm is discrimination_v2.SWITCHES' no_growth_coupling (rival_coupling_cc.install).
++    "no_forgetting": ("component forgetting (no decay of any kind)", "FORGET=0"),
++    "no_misconceptions": ("intuitive fragments (none held, none fires, none forms)", "MIS_PREV=0.0,MIS_FIRES=0"),
+     "no_discrimination": ("confusion between neighbouring components", "SIM_MAX=0.0"),
+     "no_span": ("transfer span / noticing", "NOTICE_0=50.0"),
+     "no_familiarity": ("recognition by familiarity", "FAM_REC=0.0"),
+     "no_known": ("known state with small slip", "USE_KNOWN=0"),
+     "no_elimination": ("option elimination", "USE_ELIM=0"),
+-    "no_goals": ("goal effects on behaviour", "GOAL_SCALE=0.0"),
+-    "no_attribution": ("attribution consequences and quitting", "AB_BETA=0.0,AB_PAV=0.0,HELP_TAU=0.0,EFF_TAU=0.0,EXT_VAL=0.0,Q_RUN=0.0,Q_AB=0.0"),
+-    "no_belonging": ("belonging and identity effects", "IDC=0.0,BEL_SKIP=0.0,PROT_K=0.0,BS_TEACH=0.0,BS_PEER=0.0,BS_REC=0.0"),
++    # Rows 6 (diag/h4_ablation_arms.py): each arm sets only its owner's constants (mechanism_map.yaml).
++    "no_goals": ("goal effects on behaviour (effort, skip, optional practice, careless, harvest)", "GOAL_SCALE_GB=0.0"),
++    "no_help_seeking": ("self-initiated help asks", "HELP_PROP=0.0"),
++    "no_gaming": ("gaming onset", "GAME_BASE=-50.0"),
++    "no_attribution": ("attribution consequences", "AB_BETA=0.0,AB_PAV=0.0,HELP_TAU=0.0,EFF_TAU=0.0,EXT_VAL=0.0,Q_AB=0.0"),
++    "no_error_run_quit": ("quitting after an error run", "Q_RUN=0.0"),
++    "no_belonging": ("belonging's consequences (skipping, protest, teacher support, the climate pull's identity term)",
++                     "BEL_SKIP=0.0,PROT_K=0.0,TS_AE=0.0,CLIMATE_ID=0"),
++    "belonging_frozen": ("belonging and identity held at entry", "RHO_APP=0.0,RHO_ID=0.0"),
++    "no_identity_effort": ("identity x difficulty in effort", "IDC=0.0"),
+     "no_peers": ("peer help", "PEER_SHARE=0.0"),
+     "no_parents": ("parental help", "PARENT_HELP=0.0"),
+-    "no_teacher_refute": ("teachers' work on misconceptions", "REFUTE=0.0,SC_REF=0.0"),
++    "no_teacher_refute": ("teachers' work on misconceptions (discussion's refutation kept)", "REFUTE_TEACH=0.0,SC_REF=0.0"),
+     "no_state": ("persistent state and engagement episodes", "STATE_SD=0.0,ENGAGE_SD=0.0"),
+     "no_rapid": ("rapid guessing", "RG0=-50.0"),
+-    "no_task_class": ("task-class knowledge growth", "G_TASK=0.0"),
++    "no_task_class": ("task-class knowledge (psi's spread; G_TASK is 0 at the base, so G_TASK 0 set nothing)", "PSI_SD=0.0"),
+ }
+ # Candidate changes run through the same harness (not ablations; excluded from the consolidation report)
+ CANDIDATES = {"sc_v7w3": ("v7w3 self-concept module", "SC_V7W=1,SC_LAMBDA=0.5,SC_A=0.8,SC_C=-0.05,SC_PHI=0.35,SC_PSI=0.3,"
+--- a/studies/simulation/whole-model/mechanism_map.yaml	2026-11-17 04:44:11.132027994 +0000
++++ b/studies/simulation/whole-model/mechanism_map.yaml	2026-11-17 04:44:11.249216283 +0000
+@@ -56,6 +56,7 @@
+   make_friends: peer-help-networks
+   mis_get: misconceptions
+   mis_set: misconceptions
++  _part: helper
+   mis_which: misconceptions
+   new_cycle: hub
+   new_sitting: observation-measurement
+@@ -118,33 +119,18 @@
+   space_off:
+     names:
+     - spacing
+-  no_coupling:
+-    names:
+-    - coupling
+-    extra_touches:
+-      lesson-attachment: anchor_strength() weights anchors by w.M, so C_COUPLING .05 also rescales lesson encoding's anchor
+-        weights (M reused, not coupling's output)
+   no_forgetting:
+     names:
+     - memory-forgetting
+-    extra_touches:
+-      spacing: 'KC_HALF 1e6 meets spacing''s HALF_MAX cap (2000): the first new-day retrieval sets a component''s half-life
+-        to min(2000, ...) and every failed one multiplies it by SP_FAIL .85, so spacing turns the arm''s ''no forgetting''
+-        back into forgetting (instrumented: N 200, 50 days, median half-life of taught components 0-1 about 1,230 days,
+-        minimum 11)'
+-      lesson-attachment: lessons set h = KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), so encoding's retention channel is scaled
+-        to an irrelevant 1e6 until spacing clamps it (lessons())
+-    incomplete:
+-    - 'forgetting continues on every component once spacing has clamped its half-life (see extra_touches: spacing)'
++    note: 'FORGET 0 (fix-queue row 3, diag/h4_ablation_arms.py): decay_to returns at once, so nothing decays; spacing and
++      lessons still set half-lives, which nothing reads, so their retention effects go with forgetting (a dependency, not
++      over-reach). Replaces KC_HALF 1e6, which spacing''s HALF_MAX cap and SP_FAIL turned back into forgetting'
+   no_misconceptions:
+     names:
+     - misconceptions
+-    incomplete:
+-    - MIS_PREV 0 leaves every fragment at priority 0, but fires() still fires on a trap with chance sigmoid(MIS_K (0 - frac
+-      x cue)) (about .5 at low frac), so misconception errors continue
+-    - peer passing (MIS_PASS) and discussion create fragments from 0 (cur + MIS_PASS (1 - cur))
+-    - 'instrumented (N 200, 50 days): misconception errors 455 against the base''s 893; mean fragment priority .0009 (created
+-      from 0)'
++    note: 'MIS_PREV 0 and MIS_FIRES 0 (fix-queue row 4, diag/h4_ablation_arms.py): no fragment is held, fires() answers no
++      trap item, and mis_set lets a priority fall only, so peer passing, discussion and hybrid growth form none. MIS_PREV
++      0 alone left fires() firing at priority 0 (455 misconception errors against 893)'
+   no_discrimination:
+     names:
+     - discrimination
+@@ -163,22 +149,46 @@
+   no_goals:
+     names:
+     - goals-behaviour
++    note: 'GOAL_SCALE_GB 0 (fix-queue rows 6 and 50; the world switch is H1''s diag/h1_row50_splits.patch): effort, skip,
++      optional practice, careless and harvest; help propensity, gaming onset, Q_MAP and the board keep GOAL_SCALE'
+     incomplete:
+     - 'goal state still decides who explains (attempt: goals(best)[:, MAP] > 0) and agentic engagement (weekly_belonging:
+-      .5 g_map), neither scaled by GOAL_SCALE'
+-    - help-seeking-gaming has no ablation of its own; mechanisms.yaml credits no_goals to it
++      .5 g_map), neither ever scaled by GOAL_SCALE: whether they are goal links to switch is the main session''s decision'
++  no_help_seeking:
++    names:
++    - help-seeking-gaming
++    note: 'HELP_PROP 0 (fix-queue row 6): no self-initiated ask; peer asks flow through the ask, a dependency of
++      peer-help-networks on help-seeking, not over-reach (ablation-specs s2)'
++  no_gaming:
++    names:
++    - help-seeking-gaming
++    note: GAME_BASE -50 (fix-queue row 6); the onset draw is still made
+   no_attribution:
+     names:
+     - attribution-persistence
+-    incomplete:
+-    - 'Q_RUN (quitting after an error run) is not attribution: it fires whatever the attribution'
++    note: 'the six consequence constants without Q_RUN (fix-queue row 6); no_error_run_quit is Q_RUN''s own arm'
++  no_error_run_quit:
++    names:
++    - attribution-persistence
++    note: 'Q_RUN 0 (fix-queue row 6): quitting after an error run, whatever the attribution (the map''s path ''quitting
++      (error run, no attribution)'')'
+   no_belonging:
+     names:
+     - belonging-identity
++    note: 'belonging''s consequences (fix-queue row 6): BEL_SKIP, PROT_K, TS_AE and CLIMATE_ID 0; IDC is
++      no_identity_effort''s, appraisal and identity dynamics are belonging_frozen''s'
+     incomplete:
+-    - 'identity keeps moving (RHO_ID, ID_REC) and still feeds goals (weekly_beliefs: GOAL_CLIMATE pull reads w.ident) and
+-      practice_game''s conformity; PROT_BASE leaves a belonging-free protest rate'
+-    - 'BS_STEREO is not zeroed: stereotype x low standing still moves appraisal, so belonging still varies'
++    - 'practice_game''s conformity still reads identity (a harness branch); PROT_BASE leaves a belonging-free protest
++      rate'
++  belonging_frozen:
++    names:
++    - belonging-identity
++    note: 'RHO_APP 0 and RHO_ID 0 (fix-queue row 6): appraisal and identity stay at entry; weekly_belonging''s agency draw
++      is still made'
++  no_identity_effort:
++    names:
++    - effort-state
++    note: IDC 0 (fix-queue row 6), effort-state's identity channel, taken out of no_belonging
+   no_peers:
+     names:
+     - peer-help-networks
+@@ -191,6 +201,7 @@
+   no_teacher_refute:
+     names:
+     - misconceptions
++    note: 'REFUTE_TEACH 0 and SC_REF 0 (fix-queue row 6): weekly teacher refutation only; discussion learning keeps REFUTE'
+   no_state:
+     names:
+     - effort-state
+@@ -200,9 +211,8 @@
+   no_task_class:
+     names:
+     - task-class-rich-tasks
+-    incomplete:
+-    - 'G_TASK is already 0 at the base (S1 adopted): the arm is the base. Task-class knowledge psi (drawn N(0, 1) at build)
+-      still scales rich-task load (rich_score); no constant sets its spread'
++    note: 'PSI_SD 0 (fix-queue row 5): psi (drawn at build either way) is 0 for every learner, so rich-task load is not
++      scaled by task-class knowledge. G_TASK 0 was the base (S1 fixed psi at entry)'
+   no_growth_coupling:
+     names:
+     - coupling
+@@ -450,6 +460,11 @@
+     owner: item-memory
+     read_in:
+     - update_stability
++  FORGET:
++    owner: memory-forgetting
++    reason: the no_forgetting arm's switch (fix-queue row 3); 1 at the base
++    read_in:
++    - decay_to
+   KC_HALF:
+     owner: memory-forgetting
+     reason: initial and reset half-life of every component (build, new_cycle); lessons set h = KC_HALF exp(BETA_LAMBDA (A
+@@ -1201,6 +1216,11 @@
+     read_in:
+     - build
+     - weekly_task
++  PSI_SD:
++    owner: task-class-rich-tasks
++    reason: spread of task-class knowledge psi at build (fix-queue row 5); 1 at the base
++    read_in:
++    - build
+   G_TASK:
+     owner: task-class-rich-tasks
+     read_in:
+@@ -1276,6 +1296,13 @@
+     owner: misconceptions
+     read_in:
+     - build
++  MIS_FIRES:
++    owner: misconceptions
++    path: fragment readout
++    reason: the no_misconceptions arm's gate (fix-queue row 4); 1 at the base
++    read_in:
++    - fires
++    - mis_set
+   MIS_PREV:
+     owner: misconceptions
+     path: fragment prevalence
+@@ -1551,6 +1578,12 @@
+     owner: parental-help
+     read_in:
+     - school_day
++  REFUTE_TEACH:
++    owner: misconceptions
++    path: teacher refutation
++    reason: weekly teacher refutation's own rate (fix-queue row 6); < 0 = REFUTE
++    read_in:
++    - weekly_teaching
+   REFUTE:
+     owner: shared
+     shared:
+@@ -1638,6 +1671,12 @@
+     path: appraisal sources
+     read_in:
+     - weekly_belonging
++  CLIMATE_ID:
++    owner: belonging-identity
++    path: belonging->goals
++    reason: the identity dependence of the class-climate pull on goals (weekly_beliefs; fix-queue row 6); 1 at the base
++    read_in:
++    - weekly_beliefs
+   RHO_ID:
+     owner: belonging-identity
+     read_in:
+@@ -2194,6 +2233,7 @@
+     reason: two-store memory variant (v7i); off since v7j
+     read_in:
+     - _mem_check (dead)
++    - decay_to (dead)
+     - school_day
+   LAB_S0:
+     owner: memory-forgetting
+@@ -2253,6 +2293,16 @@
+     - answer_kind
+     - attempt
+     - build
++  GOAL_SCALE_GB:
++    owner: goals-behaviour
++    reason: the goal-behaviour links alone (fix-queue rows 6 and 50, H1's switch); < 0 = GOAL_SCALE
++    read_in:
++    - attempt
++    - effort
++    - school_day
++    channels:
++      effort: 'goal terms inside effort(): goals-behaviour''s claim (goals move effort), read in effort-state''s
++        equation'
+   GOAL_SCALE:
+     owner: shared
+     shared:
+--- a/studies/simulation/whole-model/code_anchors.yaml	2026-11-17 04:44:11.138797786 +0000
++++ b/studies/simulation/whole-model/code_anchors.yaml	2026-11-17 04:44:11.243335482 +0000
+@@ -159,9 +159,8 @@
+   familiarity-recognition: []
+   goals-behaviour:
+   - fn: attempt
+-    from: careless = ~on & automated & (w.rng.random(n) < CARELESS * np.exp(GOAL_SCALE * CARELESS_PAP * g[:, PAP]))
+-    to: harvest = ~on & ~careless & (w.rng.random(n) < 1 / (1 + np.exp(-(HARV_BASE + w.harv_disp[idx] + GOAL_SCALE * (HARV_WA
+-      * g[:, WA]
++    from: careless = ~on & automated & (w.rng.random(n) < CARELESS * np.exp(
++    to: harvest = ~on & ~careless & (w.rng.random(n) < 1 / (1 + np.exp(-(HARV_BASE + w.harv_disp[idx] +
+     was: world.py 1626-1628 at an earlier commit
+   - fn: school_day
+     from: g = goals(w, np.arange(n), d)

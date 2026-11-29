@@ -1,0 +1,682 @@
+# Target source recovery, 2026-11-06 (claude/unspecified, provenance sub-agent; not a grader).
+#
+# Scope. (1) The 33 of the 98 targets blind-graded on 6 Nov (reviews/2026-11-06-blind-grades-b{1..4}-{A,B}.yaml)
+# whose targets.yaml `source.citation` is `unspecified`. (2) The targets among the 98 whose citation names only a
+# programme analysis, a literature-note line or a PREREGISTRATION line rather than an external source: C4S_bottom,
+# C4S_top, C4S_gap, P1_share, P1_gain, P5_item_repeat, P13_summer_loss, BF2_ratio, V8E_stab_value. 42 entries.
+#
+# Read: targets.yaml (source blocks only), targets.py (BANDS comments, CORRECTED, STAT_IN_DOUBT, RESTATED),
+# PREREGISTRATION.md target rows and correction sections, out/audit/target-ages.md, the target reviews named per entry,
+# a literature note/ strands (named per entry), a separate study{difficulty-sources,graph-state,
+# filter-recheck,variance-sources}/README.md. Not opened: out/sealed/, any directory, simulator output.
+# No simulator or model value is recorded here; where a note pairs a source with a model value, only the source is copied.
+#
+# Fields per entry:
+#   citation      full reference of the source the band came from, or the programme analysis for internal ones
+#   doi           DOI(s), each resolved against Crossref on 2026-11-06 (title, first author, year matched), or against
+#                 DataCite after a Crossref 404 (marked); `none` where the work has no DOI
+#   locator       table / figure / section of the source holding the figure the band rests on
+#   derivation    direct (band brackets a printed figure) or derived (how); `judgement` where the width or the band
+#                 itself is a choice not computed from the source
+#   internal      true when the band rests on this programme's own analysis (of an external dataset) or on a
+#                 modelling choice, false when it rests on a published external source
+#   class         external-direct | external-derived | external-judgement (source sets direction or a point; band
+#                 chosen) | external-borrowed (figure from a different construct) | internal | none (no source:
+#                 a modelling assumption, not a test)
+#   confidence    high | medium | low that the provenance recorded here is the band's actual origin
+#   how_found     the files that establish it
+# Band = the band as targets.py holds it today (a target, not a model value).
+version: 1
+date: '2026-11-06'
+entries:
+
+- key: AT2_r
+  band: '<= .35'
+  citation: >-
+    Goetz, T., Frenzel, A. C., Pekrun, R., Hall, N. C., & Ludtke, O. (2007). Between- and within-domain relations of
+    students' academic emotions. Journal of Educational Psychology, 99(4), 715-733.
+  doi: 10.1037/0022-0663.99.4.715
+  locator: >-
+    Goetz et al. 2007, Results on between-domain correlations, Grade 8 sample: "all coefficients were below .35 in the
+    Grade 8 sample and below .20 in the Grade 11 sample" (via F3 4.1, read FULL there). The registered row cites
+    K4 A3 (Cutrona, Russell & Jones 1984, doi 10.1037/0022-3514.47.5.1043; F3 4.1; Tulis et al. 2016), none of which
+    gives .35 for attributions.
+  derivation: >-
+    Borrowed: .35 is Goetz 2007's upper bound for academic EMOTIONS across non-neighbouring subjects at Grade 8, applied
+    to failure-ability attributions; the grade was chosen (Grade 11 gives .20). No source sizes attributions across
+    domains. A sized band would need Marsh (1984, doi 10.1037/0022-0663.76.6.1291) or Marsh et al. (1984, doi
+    10.1037/0022-0663.76.1.3) Sydney Attribution Scale reading x maths correlations, Grade 5, not yet read.
+  internal: false
+  class: external-borrowed
+  confidence: high
+  how_found: 'reviews/2026-11-04-target-review-P7-RG1-G2-AT2.md (AT2 section and Sources); PREREGISTRATION.md l.216; a
+               literature note l.105-122, l.521; targets.py STAT_IN_DOUBT[''AT2_r''].'
+- key: C4_bottom
+  band: '.20-.40'
+  citation: 'Internal: this programme''s analysis the difficulty-sources study, result M4 ("who makes which error"), on
+              the Eedi NeurIPS 2020 Education Challenge data. Dataset: Wang, Z., Lamb, A., Saveliev, E., et al. (2020).
+              Instructions and guide for diagnostic questions: The NeurIPS 2020 Education Challenge. arXiv:2007.12061.'
+  doi: 10.48550/arXiv.2007.12061 (dataset paper; DataCite, Crossref has no record)
+  locator: 'the difficulty-sources study l.136-142 (M4 table: systematic share of errors by ability third, bottom 30%,
+             middle 48%, top 61%).'
+  derivation: >-
+    Band brackets Eedi M4's bottom-third 30% (+/- .10, judgement width). Old statistic: the harness counted the share
+    of errors on the misconception's option, whereas M4's statistic is S = 1 - 3 x (least-chosen wrong option's share)
+    (PREREGISTRATION "Correction to C4's statistic", l.557-570). Restated as C4S_bottom (targets.RESTATED).
+  internal: true
+  class: internal
+  confidence: high
+  how_found: >-
+    PREREGISTRATION.md l.83 ("this programme, Eedi (30% -> 61%)"), l.557-570; targets.py RESTATED;
+    difficulty-sources README l.136-142, l.229-240; data/data-sources.json id eedi-neurips2020.
+
+- key: C4_top
+  band: '.50-.75'
+  citation: 'Internal, as C4_bottom (Eedi M4, the difficulty-sources study).'
+  doi: 10.48550/arXiv.2007.12061 (dataset paper; DataCite)
+  locator: difficulty-sources/README.md l.136-142 (top third 61%).
+  derivation: Band brackets 61% (judgement width, about -.11/+.14). Restated as C4S_top.
+  internal: true
+  class: internal
+  confidence: high
+  how_found: as C4_bottom.
+
+- key: C4_gap
+  band: '>= .15'
+  citation: Internal, as C4_bottom (Eedi M4).
+  doi: 10.48550/arXiv.2007.12061 (dataset paper; DataCite)
+  locator: difficulty-sources/README.md l.136-142 (top minus bottom = 31 points).
+  derivation: One-sided at about half the source gap of .31 (judgement). Restated as C4S_gap.
+  internal: true
+  class: internal
+  confidence: high
+  how_found: as C4_bottom.
+
+- key: C4S_bottom
+  band: '.15-.41'
+  citation: 'Internal: Eedi M4 (eedi_errors.py) as for C4_bottom, recentred by the programme''s even/odd holdout (model/eedi_m4_holdout.py,
+              out/EEDI-M4-HOLDOUT.md) on the same Eedi data.'
+  doi: 10.48550/arXiv.2007.12061 (dataset paper; DataCite)
+  locator: >-
+    difficulty-sources README l.136-142 (published 30% / 61%); holdout bracket in out/EEDI-M4-HOLDOUT.md and
+    reviews/2026-11-01-c4-bands-review.md item 2.
+  derivation: >-
+    Derived: the registered widths shifted down by (holdout primary - published) and up by (in-sample upper bound -
+    published), i.e. the band spans the interval in which Eedi's S is known to lie (c4 bands review, 1 Nov). No
+    external source; the figures are the programme's analysis of a licensed corpus.
+  internal: true
+  class: internal
+  confidence: high
+  how_found: targets.py CORRECTED comment; reviews/2026-11-01-c4-bands-review.md; PREREGISTRATION.md l.2589-2635.
+
+- key: C4S_top
+  band: '.45-.77'
+  citation: Internal, as C4S_bottom.
+  doi: 10.48550/arXiv.2007.12061 (dataset paper; DataCite)
+  locator: as C4S_bottom.
+  derivation: As C4S_bottom (spanned holdout bracket around the published 61%).
+  internal: true
+  class: internal
+  confidence: high
+  how_found: as C4S_bottom.
+
+- key: C4S_gap
+  band: '>= .15'
+  citation: Internal, as C4S_bottom.
+  doi: 10.48550/arXiv.2007.12061 (dataset paper; DataCite)
+  locator: difficulty-sources README l.136-142; c4 bands review item 2 (holdout gap).
+  derivation: Unchanged from C4_gap (half the published 31-point gap, judgement); the holdout gap agrees.
+  internal: true
+  class: internal
+  confidence: high
+  how_found: as C4S_bottom.
+
+- key: G1_map
+  band: '.05 to .21'
+  citation: >-
+    Van Yperen, N. W., Blaga, M., & Postmes, T. (2014). A meta-analysis of self-reported achievement goals and
+    nonself-report performance across three achievement domains (work, sports, and education). PLoS ONE, 9(4), e93594.
+  doi: 10.1371/journal.pone.0093594
+  locator: >-
+    Tables 3-6, education domain: mastery-approach r = .13 (k = 72). (All domains, Table 2: .14, k = 103, 95% CI .12-.16.)
+  derivation: Band = .13 +/- .08 (judgement width; no CI used). Restated as G1R_map (goals self-reported, early in year).
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: >-
+    PREREGISTRATION.md l.101 ("Van Yperen et al. 2014 (.13, .10, -.14)"); I2-goals-identity-agency.md 1.4 (l.61-71);
+    targets.py RESTATED; targets.yaml G1R_* citations.
+
+- key: G1_pap
+  band: '.02 to .18'
+  citation: Van Yperen, Blaga & Postmes 2014 (as G1_map).
+  doi: 10.1371/journal.pone.0093594
+  locator: 'Tables 3-6, education: performance-approach r = .10 (k = 75).'
+  derivation: .10 +/- .08 (judgement width). Restated as G1R_pap.
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: as G1_map.
+
+- key: G1_pav
+  band: '-.22 to -.06'
+  citation: Van Yperen, Blaga & Postmes 2014 (as G1_map).
+  doi: 10.1371/journal.pone.0093594
+  locator: 'Tables 3-6, education: performance-avoidance r = -.14 (k = 55).'
+  derivation: -.14 +/- .08 (judgement width). Restated as G1R_pav.
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: as G1_map.
+
+- key: G2_heavy
+  band: '.05-.20'
+  citation: >-
+    Baker, R. S., Corbett, A. T., Koedinger, K. R., & Wagner, A. Z. (2004). Off-task behavior in the Cognitive Tutor
+    classroom: When students "game the system". Proceedings of CHI 2004, 383-390.
+  doi: 10.1145/985692.985741
+  locator: >-
+    Results (time-sampled observations: 563 observations, about 8 per student): 8 of 70 students (11%) seen gaming on
+    more than 10% of their observations.
+  derivation: >-
+    Band brackets 11% (judgement width; the source's Wilson interval on 8/70 is about 5.9-21%, computed in the 4 Nov
+    review). Statistic mismatch: the source's share is of ~8 observed 20-s windows per student, not of a year of
+    attempts, so the review made it report-only.
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: >-
+    PREREGISTRATION.md l.102 ("Baker et al. 2004 (~3%; 11%; -.34)"); reviews/2026-11-04-target-review-P7-RG1-G2-AT2.md
+    G2 section (read the paper in full, author PDF); targets.py STAT_IN_DOUBT['G2_heavy'].
+
+- key: KPa_diff
+  band: '.20-.45'
+  citation: >-
+    Steinberg, R. N., & Sabella, M. S. (1997). Performance on multiple-choice diagnostics and complementary exam
+    problems. The Physics Teacher, 35(3), 150-155. Cited via Bao & Redish (K1-a); the published paper has not been read.
+  doi: 10.1119/1.2344625
+  locator: >-
+    First-law item pair: exam (school-framed, open-ended, graded) 90% correct vs FCI item (everyday-framed, MC,
+    ungraded) 54%, N = 28 (authors' AAPT 1997 slides 4-5; Saul 1998 dissertation ch. 4 p. 125; Redish 2003 ch. 2
+    pp. 31-32). K16 2.1 table lists all five contrasts (+36, +11, +14, -7, -2 points).
+  derivation: >-
+    Band brackets the single 36-point gap (judgement width). K16 found it is the largest of five contrasts in the
+    source (mean about +10, derived), confounded with format, stakes and timing; a context-only change on matched FCI
+    items is -3 to +10 points (Stewart, Griffin & Stewart 2007, doi 10.1103/PhysRevSTPER.3.010102, abstract).
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: >-
+    PREREGISTRATION.md l.241; K1-pprims-knowledge-in-pieces.md l.254 (K1-a); K16-target-sources.md section 2;
+    reviews/2026-10-31-target-corrections-review.md B1; targets.py STAT_IN_DOUBT['KPa_diff'].
+
+- key: KPb_strong
+  band: '.55-.75'
+  citation: >-
+    Bao, L., & Redish, E. F. (2006). Model analysis: Representing and assessing the dynamics of student learning.
+    Physical Review Special Topics - Physics Education Research, 2(1), 010103.
+  doi: 10.1103/PhysRevSTPER.2.010103
+  locator: >-
+    Table 2 (class model-density matrices, FCI pre/post, 14 introductory mechanics classes, 778 students, five
+    force-motion items): expert weight about .66 after Tutorial recitations. Read from the arXiv preprint
+    physics/0207069; K1 3.2 notes the row order was garbled in text extraction and assigned from the paper's text.
+  derivation: .66 +/- about .10 (judgement width). Restated as KPbT_strong (post-test at the end of the teaching term).
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: >-
+    PREREGISTRATION.md l.242 ("Bao & Redish 2006: .69; .66; .46 / .50"); K1-pprims-knowledge-in-pieces.md 3.2
+    (l.152-163) and K1-b (l.255); reviews/2026-10-31-corrections-g1-kpb-lb-review.md; targets.py RESTATED.
+
+- key: KPb_weak_e
+  band: '.40-.60'
+  citation: Bao & Redish 2006 (as KPb_strong).
+  doi: 10.1103/PhysRevSTPER.2.010103
+  locator: 'Table 2, traditional recitations: expert weight about .46.'
+  derivation: Both weak-course weights placed in .40-.60 around .46 / .50 (judgement width). Restated as KPbT_weak_e.
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: as KPb_strong.
+
+- key: KPb_weak_n
+  band: '.40-.60'
+  citation: Bao & Redish 2006 (as KPb_strong).
+  doi: 10.1103/PhysRevSTPER.2.010103
+  locator: 'Table 2, traditional recitations: naive weight about .50.'
+  derivation: As KPb_weak_e. Restated as KPbT_weak_n.
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: as KPb_strong.
+
+- key: LB_ratio
+  band: '>= 2.0'
+  citation: >-
+    Conway, M. A., Cohen, G., & Stanhope, N. (1991). On the very long-term retention of knowledge acquired through
+    formal education: Twelve years of cognitive psychology. Journal of Experimental Psychology: General, 120(4),
+    395-409.
+  doi: 10.1037/0096-3445.120.4.395
+  locator: >-
+    Results: overall recognition of concepts 71% (hit rate, OLD/NEW test, chance 50%) vs cued recall 32.3%;
+    Table 1 cohorts at retention intervals 3-125 months.
+  derivation: >-
+    Derived: about 0.9 x the source ratio 71 / 32 = 2.22. The source's recognition test was yes/no, so the raw ratio
+    sits on a 50% floor; restated as LB_ratio_k (band >= 1.69 = 0.9 x 1.88, false alarms recovered from mean hits
+    and mean d' 1.20).
+  internal: false
+  class: external-derived
+  confidence: high
+  how_found: >-
+    PREREGISTRATION.md l.180 ("K3-b (Conway et al. 1991: 71% vs 32%)"); K3-recall-recognition-transfer.md K3-b;
+    H2-forgetting-literature.md 2.3; reviews/2026-10-31-corrections-g1-kpb-lb-review.md (LB, follow-up);
+    targets.py CORRECTED['LB_ratio_k'] comment.
+
+- key: LD_high
+  band: '> 0'
+  citation: >-
+    Smith, M. A., & Karpicke, J. D. (2014). Retrieval practice with short-answer, multiple-choice, and hybrid tests.
+    Memory, 22(7), 784-802.
+  doi: 10.1080/09658211.2013.831454
+  locator: 'Abstract (Experiment 4: short-answer advantage when initial retrieval success was improved). Read ABS only.'
+  derivation: Sign only, from the abstract's direction. K3's Unverified section says the K3-d bands are judgement.
+  internal: false
+  class: external-judgement
+  confidence: high
+  how_found: PREREGISTRATION.md l.182; K3-recall-recognition-transfer.md 3.1 (l.60-65), K3-d (l.241), Unverified (last bullet).
+
+- key: LD_low
+  band: '-.10 to +.10'
+  citation: Smith & Karpicke 2014 (as LD_high).
+  doi: 10.1080/09658211.2013.831454
+  locator: Abstract ("little or no advantages of answering short-answer or hybrid format questions over multiple-choice questions in three experiments").
+  derivation: Null band of judgement width around the abstract's "little or no advantage"; no effect size read.
+  internal: false
+  class: external-judgement
+  confidence: high
+  how_found: as LD_high.
+
+- key: LE_d
+  band: '.25-.55'
+  citation: >-
+    Pan, S. C., & Rickard, T. C. (2018). Transfer of test-enhanced learning: Meta-analytic review and synthesis.
+    Psychological Bulletin, 144(7), 710-756.
+  doi: 10.1037/bul0000151
+  locator: 'Abstract: transfer vs non-testing re-exposure d = 0.40, 95% CI [0.31, 0.50] (192 effects, 122 experiments).'
+  derivation: >-
+    Derived: the CI widened outward (about 1.5 x its half-width about .40). The abstract also says the bias-corrected
+    intercepts often show no transfer without the three moderators, which the band does not reflect.
+  internal: false
+  class: external-derived
+  confidence: high
+  how_found: PREREGISTRATION.md l.183; K3-recall-recognition-transfer.md 3.3 (l.75-82), K3-e (l.242).
+
+- key: M1_asymmetry
+  band: '>= 5'
+  citation: >-
+    Crouch, C. H., & Mazur, E. (2001). Peer Instruction: Ten years of experience and results. American Journal of
+    Physics, 69(9), 970-977.
+  doi: 10.1119/1.1374249
+  locator: >-
+    Results on answer changes after discussion ("students changed from correct to incorrect answers during discussion
+    only 6% of the time"; "nearly half of the correct answers ... arrived at after discussion"). The figure or table
+    giving the wrong-to-right share behind "about 5:1" is not located in the programme's notes.
+  derivation: >-
+    Derived (secondary): wrong-to-right / right-to-wrong about 5:1, attributed to Crouch & Mazur in J2 2.1 and K6
+    (RC8: "J2 2.1 (6%; ~5:1)"); how the 5 was computed is not recorded. K6 places the undergraduate range at about
+    3:1 (Tullis & Goldstone 2020, doi 10.1186/s41235-020-00218-5) to 5:1, and 6.5:1 in 7-year-olds (Miller & Brownell
+    1975, doi 10.2307/1128411), so >= 5 is the top of the range (PREREGISTRATION "Corrections to M1 and M2").
+  internal: false
+  class: external-derived
+  confidence: medium
+  how_found: >-
+    PREREGISTRATION.md l.122, l.650-662; J2-peers-teachers-help.md 2.1 (l.145-153); K6-persuasion-reasons-confidence.md
+    l.11, l.366-383, l.536, l.558.
+
+- key: M1_neither_gain
+  band: '> 0'
+  citation: >-
+    Smith, M. K., Wood, W. B., Adams, W. K., Wieman, C., Knight, J. K., Guild, N., & Su, T. T. (2009). Why peer
+    discussion improves student performance on in-class concept questions. Science, 323(5910), 122-124.
+  doi: 10.1126/science.1165919
+  locator: >-
+    Abstract: isomorphic question answered alone shows "peer discussion enhances understanding, even when none of the
+    students in a discussion group originally knows the correct answer". Read ABS (2009).
+  derivation: Sign only (direction stated in the abstract); no effect size used.
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: PREREGISTRATION.md l.122; J2-peers-teachers-help.md 2.2 (l.155-161); J1-multiagent-models.md l.490.
+
+- key: M1_switch_rw
+  band: '.02-.12'
+  citation: Crouch & Mazur 2001 (as M1_asymmetry).
+  doi: 10.1119/1.1374249
+  locator: 'Results: right-to-wrong changes "only 6% of the time".'
+  derivation: Band brackets 6% (judgement width). Statistic mismatch not checked (the 6% may be of all answers or of initially right answers).
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: as M1_asymmetry.
+
+- key: M2_ratio
+  band: '.6-1.6'
+  citation: >-
+    Tudge, J. R. H. (1992). Processes and consequences of peer collaboration: A Vygotskian analysis. Child Development,
+    63(6), 1364-1379.
+  doi: 10.2307/1131562
+  locator: >-
+    Abstract: 162 children aged 5-9, balance-beam rules, dyads without feedback: "regression in thinking was as likely
+    a consequence as improvement". Read ABS. The registered row cites J2 2.7-2.8.
+  derivation: >-
+    Judgement band around 1 ("as likely"). The sized comparison K6 found later is Tudge (1986, ERIC ED275395): arguing
+    pairs declining vs improving 24/33%, 22/22%, 27/29% (ratio 0.7-1.0), measured as rule change at delayed post-tests,
+    not answer switches (PREREGISTRATION "Corrections to M1 and M2": M2 mis-specified, target in doubt).
+  internal: false
+  class: external-judgement
+  confidence: high
+  how_found: PREREGISTRATION.md l.123, l.657-662; J2-peers-teachers-help.md 2.7 (l.203-210); K6 4.1 and RC11 (l.561).
+
+- key: M3_pairs
+  band: '-.30 to -.03'
+  citation: >-
+    Becker, J., Brackbill, D., & Centola, D. (2017). Network dynamics of social influence in the wisdom of crowds.
+    Proceedings of the National Academy of Sciences, 114(26).
+  doi: 10.1073/pnas.1615978114
+  locator: >-
+    Results, decentralized networks: group mean error 0.69 -> 0.62 SD (about -10%); individual error -23% (controls
+    -3%). 1,360 online adults, numeric estimates, 40-person networks. Read FULL (PMC5495222).
+  derivation: >-
+    Judgement band around -10%. Construct mismatch: the source measures relative change in adults' numeric estimation
+    error, not pupils' share wrong on a trap item after pair revision (targets.TARGET_IN_DOUBT['M3']; PREREGISTRATION
+    l.1859-1862).
+  internal: false
+  class: external-judgement
+  confidence: high
+  how_found: PREREGISTRATION.md l.124, l.1859-1862; J1-multiagent-models.md 3.2 (l.213-221), l.492; targets.py TARGET_IN_DOUBT.
+
+- key: M3_wrong_hub
+  band: '+.10 to +.60'
+  citation: Becker, Brackbill & Centola 2017 (as M3_pairs).
+  doi: 10.1073/pnas.1615978114
+  locator: 'Results, centralized networks with the hub on the wrong side: mean error +19%, median +32%.'
+  derivation: Judgement band spanning +19% and +32% with width. Same construct mismatch as M3_pairs.
+  internal: false
+  class: external-judgement
+  confidence: high
+  how_found: as M3_pairs.
+
+- key: M3_right_hub
+  band: '< 0'
+  citation: Becker, Brackbill & Centola 2017 (as M3_pairs).
+  doi: 10.1073/pnas.1615978114
+  locator: 'Results, centralized networks with the hub on the truth''s side: mean error -43%.'
+  derivation: Sign only. Same construct mismatch as M3_pairs.
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: as M3_pairs.
+
+- key: M4_downhill
+  band: '>= .60'
+  citation: 'None for the size. Registered against van Rijsewijk, L., Dijkstra, J. K., Pattiselanno, K., Steglich, C.,
+              & Veenstra, R. (2016). Who helps whom? Investigating the development of adolescent prosocial relationships.
+              Developmental Psychology, 52(6), 894-908; and van Rijsewijk et al. (2018), PLOS ONE, 13(12).'
+  doi: 10.1037/dev0000106; 10.1371/journal.pone.0208173
+  locator: >-
+    No share of help ties from higher to lower achievers is reported in either paper (K16 1.1, 1.3, read FULL). The
+    only quantitative statement is 2016 Table 6 (selection: low-achieving askers prefer high-achieving helpers;
+    achievement does not predict being named as a helper), on self-rated achievement.
+  derivation: No source figure; the >= .60 is a modelling assumption. Direction at most from 2016 Table 6.
+  internal: true
+  class: none
+  confidence: high
+  how_found: PREREGISTRATION.md l.125; K16-target-sources.md 1.1-1.3 and "What 1.1-1.3 fix for M4"; targets.py STAT_IN_DOUBT['M4_downhill'].
+
+- key: M4_reciprocity
+  band: '.30-.60'
+  citation: >-
+    van Rijsewijk, L., Dijkstra, J. K., Pattiselanno, K., Steglich, C., & Veenstra, R. (2016). Who helps whom?
+    Investigating the development of adolescent prosocial relationships. Developmental Psychology, 52(6), 894-908.
+    Replication: van Rijsewijk, L. G. M., Snijders, T. A. B., Dijkstra, J. K., Steglich, C., & Veenstra, R. (2020).
+    The interplay between adolescents' friendships and the exchange of help. Journal of Research on Adolescence,
+    30(1), 63-77.
+  doi: 10.1037/dev0000106; 10.1111/jora.12501
+  locator: >-
+    2016 Table 2, "Reciprocity (%)": 49.1 / 43.5 / 44.5 (waves 1-3; per classroom, averaged over 40 classrooms;
+    unlimited nominations of general help). 2020 Table 2: 45.7 / 44.2 / 43.9.
+  derivation: >-
+    The registered band was set from J1 4.7's secondary "45-49%" (the 2018 PLOS ONE paper's citation of the 2016
+    paper), with judgement width; K16 found the primary range 43.5-49.1 and that the sources support .40-.50.
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: >-
+    PREREGISTRATION.md l.125; K16-target-sources.md 1.1-1.3 and the corrections table; J1-multiagent-models.md l.319;
+    reviews/2026-10-31-target-corrections-review.md M1.
+
+- key: P1_share
+  band: '.85-1.05'
+  citation: 'Internal: a separate study (gstate.py) and a separate study (filter_recheck.py), on XES3G5M (TAL Education,
+              https://github.com/ai4ed/XES3G5M), ASSISTments 2012-13 skill builders (cited as Feng, Heffernan & Koedinger
+              2009, User Modeling and User-Adapted Interaction 19(3), 243-266) and Eedi NeurIPS 2020.'
+  doi: 10.1007/s11257-009-9063-7 (ASSISTments citation); 10.48550/arXiv.2007.12061 (Eedi, DataCite); XES3G5M none
+  locator: >-
+    filter-recheck README row GS2 (C2g share of C2's cold-attempt gain); graph-state README "The short answer".
+  derivation: Band brackets the shares on the three corpora (judgement width). No external source.
+  internal: true
+  class: internal
+  confidence: high
+  how_found: PREREGISTRATION.md l.15; reviews/2026-11-01-p1-sl1-h1-target-review.md P1; graph-state and filter-recheck READMEs.
+
+- key: P1_gain
+  band: '.02-.10'
+  citation: Internal, as P1_share.
+  doi: 10.1007/s11257-009-9063-7 (ASSISTments citation); 10.48550/arXiv.2007.12061 (Eedi, DataCite)
+  locator: graph-state README C2g row; filter-recheck rows GS2b and the ASSISTments/Eedi gain rows (l.153-158).
+  derivation: Band brackets the gains on the three corpora (judgement width). No external source.
+  internal: true
+  class: internal
+  confidence: high
+  how_found: as P1_share.
+
+- key: P5_item_repeat
+  band: '.02-.12'
+  citation: 'Internal: the variance-sources study (variance.py) on XES3G5M and ASSISTments 2012-13 (and Eedi).'
+  doi: none (internal; ASSISTments citation 10.1007/s11257-009-9063-7)
+  locator: >-
+    Registered as "+0.05 to +0.07 (variance-sources)" (PREREGISTRATION l.19). That figure is not printed in
+    variance-sources/README.md; the nearest quantities are facet shares in out/xes-result.json and out/assist-result.json
+    (grader A pointed at facets.practice and facets.item). The statistic (correlation of a learner's residuals on the
+    same item attempted twice >= 7 days apart) has no located computation.
+  derivation: 'Unknown: the registered +0.05 to +0.07 cannot be traced to a computation in the study. Treat as internal and unverified.'
+  internal: true
+  class: internal
+  confidence: low
+  how_found: PREREGISTRATION.md l.19; variance-sources README and out/*-result.json; reviews/2026-11-06-blind-grades-b4-{A,B}.yaml locators.
+
+- key: P6_support
+  band: '.20-1.20'
+  citation: >-
+    Kitchener, K. S., Lynch, C. L., Fischer, K. W., & Wood, P. K. (1993). Developmental range of reflective judgment:
+    The effect of contextual support and practice on developmental stage. Developmental Psychology, 29(5), 893-906.
+  doi: 10.1037/0012-1649.29.5.893
+  locator: Abstract only (156 students aged 14-28; supported PRJI scores higher than unsupported RJI). No effect size read.
+  derivation: >-
+    Direction only; the band width is a judgement. Built-in plumbing check (the support effect is written into the
+    model), so it is not a test.
+  internal: false
+  class: external-judgement
+  confidence: high
+  how_found: PREREGISTRATION.md l.20; F5-developmental.md 1.5 (l.72-79), Unverified ("effect sizes. Abstract only").
+
+- key: P7_item_ratio
+  band: '<= .20'
+  citation: 'Internal: the exposure study (exposure.py) on XES3G5M (https://github.com/ai4ed/XES3G5M).'
+  doi: none (internal)
+  locator: >-
+    exposure README bins (withheld until the study is published).
+  derivation: >-
+    The registered row attributes the target to "about 3 days ... (state-timescales)"; H1 1e derives the ratio as
+    0.15-0.28 depending on the <= 1 day reference bin, so <= .20 is a judgement inside that range, on the logit scale
+    (the harness uses accuracy). Report-only (4 Nov review).
+  internal: true
+  class: internal
+  confidence: high
+  how_found: PREREGISTRATION.md l.21, l.37-60; H1-repo-forgetting.md 1e; reviews/2026-11-04-target-review-P7-RG1-G2-AT2.md P7.
+
+- key: P9_testing
+  band: '.20-.90'
+  citation: >-
+    Roediger, H. L., III, & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term
+    retention. Psychological Science, 17(3), 249-255.
+  doi: 10.1111/j.1467-9280.2006.01693.x
+  locator: >-
+    Experiment 2, Tables 1-2 (K20 3.2, read FULL): recall at one week 61% (STTT) vs 40% (SSSS), d = 1.26.
+  derivation: >-
+    Judgement. The band does not contain the source's one-week d (1.26); no derivation is recorded. Built-in plumbing
+    check (P9), so not a test.
+  internal: false
+  class: external-judgement
+  confidence: medium
+  how_found: PREREGISTRATION.md l.23; K20-encoding-strategies.md 3.2; H2-forgetting-literature.md 4.8; H1-repo-forgetting.md l.163.
+
+- key: PS1_spin
+  band: '.005-.12'
+  citation: >-
+    Zhang, C., Huang, Y., Wang, J., Lu, D., Fang, W., Stamper, J., Fancsali, S., Holstein, K., & Aleven, V. (2019).
+    Early detection of wheel spinning: Comparison across tutors, models, features, and operationalizations. Proceedings
+    of the 12th International Conference on Educational Data Mining (ERIC ED594575). And Kai, S., Almeda, M. V.,
+    Baker, R. S., Heffernan, C., & Heffernan, N. (2018). Decision tree modeling of wheel-spinning and productive
+    persistence in skill builders. Journal of Educational Data Mining, 10(1).
+  doi: none (Zhang 2019); 10.5281/zenodo.3344810 (Kai 2018; DataCite, Zenodo concept record cited by the JEDM article page; Crossref 404)
+  locator: >-
+    Zhang 2019 sections 1-2: wheel-spinning (three right in a row not reached within 10 opportunities) 6.6%, 0.56%,
+    10.2% of student-KC pairs (MATHia CL1, CL2, geometry). Kai 2018 sections 3-4: Beck & Gong definition gives 12.3%
+    of 287,093 ASSISTments skill-builder pairs.
+  derivation: 'Derived: band = the range of the four figures (0.56% to 12.3%, rounded to .005-.12).'
+  internal: false
+  class: external-derived
+  confidence: high
+  how_found: PREREGISTRATION.md l.220, l.2010-2019; K4-attribution-persistence.md 5.4-5.5 (l.334-358), P1 row (l.524).
+
+- key: PS2_quit
+  band: '.04-.20'
+  citation: Kai, Almeda, Baker, Heffernan & Heffernan 2018 (as PS1_spin).
+  doi: 10.5281/zenodo.3344810 (DataCite)
+  locator: >-
+    Results: of 66,533 pairs stopping before the tenth problem, 43.8% quit without mastery; K4 derives 10.2% of all
+    287,093 pairs.
+  derivation: Derived (43.8% x 66,533 / 287,093 = 10.2%), band of judgement width around it.
+  internal: false
+  class: external-derived
+  confidence: high
+  how_found: PREREGISTRATION.md l.221; K4 5.5 (l.347-356), P3 row (l.526).
+
+- key: PS2_share
+  band: '.30-.60'
+  citation: Kai et al. 2018 (as PS1_spin).
+  doi: 10.5281/zenodo.3344810 (DataCite)
+  locator: 'Results: "The remaining 43.8% ... quit the problem set without achieving mastery, before attempting their tenth problem."'
+  derivation: Band brackets 43.8% (judgement width). PS1 and PS2 bands are nearly infeasible together (PREREGISTRATION l.2010-2019).
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: as PS2_quit.
+
+- key: SL1_err
+  band: '.03-.12'
+  citation: 'None measured. Registered as "band by judgement around the convention; no empirical estimate in this programme"
+              (BKT slip convention; a separate study). The convention: Corbett, A. T., & Anderson, J. R. (1995). Knowledge
+              tracing: Modeling the acquisition of procedural knowledge. User Modeling and User-Adapted Interaction, 4(4),
+              253-278.'
+  doi: 10.1007/BF01099821
+  locator: >-
+    Corbett & Anderson 1995: a parameter bound (slip < .10), LISP tutor, university students; not a measured rate.
+    Programme identifiability simulators chose slip values .05-.15.
+  derivation: No measurement; a modelling assumption (a bound is not a rate). Not a test.
+  internal: true
+  class: none
+  confidence: high
+  how_found: PREREGISTRATION.md l.410; reviews/2026-11-01-p1-sl1-h1-target-review.md SL1; C-task.md 2.1; targets.py STAT_IN_DOUBT['SL1_err'].
+
+- key: T1_pass_share
+  band: '>= .70'
+  citation: >-
+    Donner, Y., & Hardy, J. L. (2015). Piecewise power laws in individual learning curves. Psychonomic Bulletin &
+    Review, 22(5), 1308-1319.
+  doi: 10.3758/s13423-015-0811-x
+  locator: >-
+    Results: "within 50 exercises, the posttransition PL exceeded the pretransition PL in over 80% of the transitions"
+    (25,280 curves, speeded online training tasks; scores include speed). Read FULL (PMC4577530).
+  derivation: >-
+    One-sided below "over 80%" (judgement margin). Design note: the source's scores are speed-inclusive.
+  internal: false
+  class: external-direct
+  confidence: high
+  how_found: >-
+    PREREGISTRATION.md l.82; I3-attachment-transitions.md 9.1 (l.294-302), P4 row (l.531);
+    reviews/2026-10-31-target-corrections-review.md M2; targets.py STAT_IN_DOUBT['T1_pass_share'].
+
+- key: P13_summer_loss
+  band: '.05-.35'
+  citation: >-
+    Atteberry, A., & McEachin, A. (2021). School's out: The role of summers in understanding achievement disparities.
+    American Educational Research Journal, 58(2), 239-282. Workman, J., von Hippel, P. T., & Merry, J. (2023). Findings
+    on summer learning loss often fail to replicate, even in recent data. Sociological Science, 10, 251-285. Context:
+    Cooper, H., Nye, B., Charlton, K., Lindsay, J., & Greathouse, S. (1996). The effects of summer vacation on
+    achievement test scores. Review of Educational Research, 66(3), 227-268.
+  doi: 10.3102/0002831220937285; 10.15195/v10.a8; 10.3102/00346543066003227
+  locator: >-
+    K15 1.9 table (grades 3-5 maths): Atteberry & McEachin (NWEA 2008-16) loss 28%, 30%, 34% of the school-year gain,
+    about .32 / .27 / .23 SD (derived in K15); Workman et al. 2023 about .32 SD (NWEA) and .39 (Renaissance),
+    extrapolated; Cooper 1996 about .10 (pooled, raw test dates).
+  derivation: >-
+    Judgement band "centre about .2" spanning the pure-break NWEA estimates (.23-.32) and the test-date-to-test-date
+    estimates (.06-.19); the SD conversions are K15's derivations, not printed by the sources.
+  internal: false
+  class: external-derived
+  confidence: high
+  how_found: PREREGISTRATION.md "Correction to P13 after review K15" (l.1714-1727); K15-summer-learning-loss.md 1.1, 1.5, 1.8, 1.9.
+
+- key: BF2_ratio
+  band: '-.70 to -.25'
+  citation: >-
+    Derived from two sources: Fang, J., Huang, X., Zhang, M., Huang, F., Li, Z., & Yuan, Q. (2018). The
+    big-fish-little-pond effect on academic self-concept: A meta-analysis. Frontiers in Psychology, 9, 1569; and the
+    matching achievement -> self-concept paths of the I/E meta-analyses: Moller, J., Pohlmann, B., Koller, O., &
+    Marsh, H. W. (2009). A meta-analytic path analysis of the internal/external frame of reference model of academic
+    achievement and academic self-concept. Review of Educational Research, 79(3), 1129-1167 (and Marsh et al. 2015,
+    Moller et al. 2020, via K14 1.3-1.4). Marsh & Hau (2003, American Psychologist 58(5), 364-376) for BF1.
+  doi: 10.3389/fpsyg.2018.01569; 10.3102/0034654309337522; 10.1037/0003-066X.58.5.364
+  locator: >-
+    Fang 2018 Results, overall model (pooled beta -.28 [-.32, -.24]); I/E matching paths .5-.6 (K14 1.3-1.4, 3.2).
+  derivation: >-
+    Derived: contextual (-.20 to -.35) over individual (.5-.6) coefficients from different studies; no source prints
+    the ratio within one model (both blind graders: SECONDARY, hazy on size).
+  internal: false
+  class: external-derived
+  confidence: high
+  how_found: targets.yaml BF2_ratio citation; K14-self-concept-structure-tests.md l.298-299, 3.1-3.2 (l.199-213).
+
+- key: V8E_stab_value
+  band: '.43-.80'
+  citation: >-
+    K40 VS9, four sources: Paschke, P., Steinmayr, R., Mertens, A., Neubauer, A. B., & Spinath, B. (2025).
+    Re-examination of the reciprocal relation between intrinsic motivation and competence beliefs in math using the
+    random-intercept cross-lagged panel framework. Child Development, 96(6), 2201-2220. Lichtenfeld, S., Pekrun, R.,
+    Marsh, H. W., Nett, U. E., & Reiss, K. (2023). Achievement emotions and elementary school children's academic
+    performance: Longitudinal models of developmental ordering. Journal of Educational Psychology, 115(4), 552-570.
+    Arens, A. K., Schmidt, I., & Preckel, F. (2019). Longitudinal relations among self-concept, intrinsic value, and
+    attainment value across secondary school years in three academic domains. Journal of Educational Psychology,
+    111(4), 663-684. Lazarides, R., Gaspard, H., & Dicke, A.-L. (2019). Dynamics of classroom motivation: Teacher
+    enthusiasm and the development of math interest and teacher support. Learning and Instruction, 60, 126-137.
+  doi: 10.1111/cdev.70028; 10.1037/edu0000748; 10.1037/edu0000313; 10.1016/j.learninstruc.2018.01.012
+  locator: >-
+    Paschke 2025 CLPM 1-year .51, .75 (Grades 2->3, 3->4); Lichtenfeld 2023 Table 4 enjoyment autoregression .59, .62;
+    Arens 2019 Table 2 adjacent-year latent r .541 (Grade 5->6); Lazarides 2019 interest beta .48 (Grades 5->6).
+  derivation: 'Derived by K40 rule (b): [min - .05, max + .05] over the six points = [.43, .80].'
+  internal: false
+  class: external-derived
+  confidence: high
+  how_found: K40-interest-and-value-state-dynamics.md band rule (l.17), 3.1, 4.1-4.3 (l.69-111), VS9 row (l.127); K22 5.2.

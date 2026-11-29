@@ -1,0 +1,49 @@
+# Example (c): third graders on above-grade content, with a class leaderboard, points and timed checks. Built to hit
+# the simulator's weak areas (roadmap section 3's example check: "3rd graders, 8th-grade content"). Motivation,
+# anxiety and prior attainment on this content are not given. The two arms differ only in the leaderboard.
+name: c-third-grade-leaderboard
+title: "Third graders, above-grade content, leaderboard and timed checks"
+population:
+  age_years: [8, 9]
+  subject: mathematics
+  setting: class_led
+  language_of_instruction: English
+  prior_attainment: unknown
+  content_vs_grade: above
+  prior_spread: unknown
+  cohort_size: large
+  ell_share: unknown
+  delayed_checks_planned: "no"
+  sequencing_control: system
+  feedback_available: immediate
+  motivation_orientation: unknown
+  stakes: low
+  goal_horizon: unknown
+  anxiety: unknown
+  self_efficacy: unknown
+  reading_level: unknown
+content:
+  skills: 2
+  items_per_skill: 20
+  content_type: procedures
+  content_confusable: "no"
+  element_interactivity: high
+  format: mc
+  mc_options: 4
+arms:
+  - name: no_leaderboard
+    reference: true
+    phases:
+      - {name: Teach the method, principles: [worked-examples], activity: lesson, sessions: [0]}
+      - {name: Timed practice, principles: [retrieval-practice], features: [timed], activity: retrieval,
+         sessions: [0, 1, 2, 3, 4, 7, 8, 9, 10, 11], attempts_per_skill: 3, time_budget_min: 10}
+  - name: leaderboard
+    phases:
+      - {name: Teach the method, principles: [worked-examples], activity: lesson, sessions: [0]}
+      - {name: Timed practice race, principles: [retrieval-practice, competition-leaderboards], features: [timed, public_ranking, points_for_completion],
+         activity: retrieval, sessions: [0, 1, 2, 3, 4, 7, 8, 9, 10, 11], attempts_per_skill: 3, time_budget_min: 10}
+checks:
+  end_day: 11
+  delayed_days: [7, 30]
+outputs: [immediate, delayed_7, delayed_30, practice_accuracy, time_on_task_min, completion, disengaged_share, self_concept_change, belonging_change, curriculum_attempts, anxiety, motivation]
+run: {n_learners: 400, seeds: [0, 1, 2]}

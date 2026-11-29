@@ -1,0 +1,125 @@
+# Blind grader A, 2026-11-05. Candidate targets graded from the source alone, against PLAYBOOK.md §4.4.
+# Inputs: the grade-free candidate list (working copy blind-candidates.md) and each source. No model output,
+# targets.yaml, out/, traces/ or other reviews were read. Evidence codes: CI0, N, ID, AGE, FORK, QUAL.
+# band_excludes_null: yes | no | null-clause | no-band (interaction/ordering) | not-proposed (candidate gave no band)
+# | pending (band left to the band agent).
+# Sources read: Koedinger et al. 2023 full text (Europe PMC PMC10068755 XML); Gervet et al. 2020 full text (JEDM PDF);
+# Liu et al. 2022 pyKT full text (arXiv 2206.11460 PDF); Yang et al. 2021, Rohrer et al. 2020 and Lindsey et al. 2014
+# abstracts only (publisher pages closed; Rohrer also WWC study page 88770).
+# grader: claude/unspecified (blind grader A); graded_at: 2026-11-05; blind: true
+C1:
+  size:
+    evidence: soft
+    band_excludes_null: "yes"
+    basis: "Koedinger 2023 Results: theta median 0.638 log odds, M = 0.501, 95% CI [0.285, 0.718] across 27 datasets; AGE: pools 8 elementary, 8 middle/high, 11 college; two datasets with initial success > 80% were excluded, which shifts the level down; band is on the mean, median 0.638 sits near its top. Band excludes 0 and 1.386."
+    read_level: FULL
+  dir:
+    evidence: firm
+    band_excludes_null: "yes"
+    basis: "CI upper 0.718 vs mastery logit(0.80) = 1.386; adding back the two excluded >80% datasets cannot plausibly lift a 27-dataset mean of 0.501 to 1.386. Paper states 'well below mastery'."
+    read_level: FULL
+C2:
+  dir:
+    evidence: firm
+    band_excludes_null: "yes"
+    basis: "Koedinger 2023: delta median 0.09 log odds per opportunity, M = 0.15, 95% CI [0.08, 0.22]; lower bound well above 0."
+    read_level: FULL
+  size:
+    evidence: soft
+    band_excludes_null: "yes"
+    basis: "Same CI [0.08, 0.22] on the across-dataset mean; AGE: elementary to college pooled; distribution skewed (median 0.09 near the lower bound), so the mean band is a level for a mixed population."
+    read_level: FULL
+C3:
+  dir:
+    evidence: soft
+    band_excludes_null: not-proposed
+    basis: "Median SD of student intercepts 0.651 (M 0.724, SD 0.283) vs median SD of student learning rate 0.015 (M 0.022, SD 0.019), IQR 0.830 vs 0.018; simulation recovery in SI Figs S6-S10. No interval on the ratio; ID partly: random-slope SDs are model-dependent (iAFM shrinkage) though authors check robustness. Direction secure."
+    read_level: FULL
+  size:
+    evidence: hazy
+    band_excludes_null: not-proposed
+    basis: "No interval printed for the intercept-to-rate variation ratio, only medians with across-dataset SDs; ID: magnitude of student-rate SD depends on the KC model ('better KC models ... slightly increase student learning-rate variability'). Candidate gives no estimand or band."
+    read_level: FULL
+C4:
+  dir:
+    evidence: firm
+    band_excludes_null: "yes"
+    basis: "Gervet 2020 Tables 3-11/13: Best-LR > IRT on all 9 datasets; assist09 0.772 +/- 0.004 vs 0.692 +/- 0.006 (delta 0.080); assist12 0.751 +/- 0.001 vs 0.713 +/- 0.001 (delta 0.038); learner-level 5-fold CV. Band delta > 0 excludes 0."
+    read_level: FULL
+  size:
+    evidence: soft
+    band_excludes_null: pending
+    basis: "Only per-model AUC +/- SD across folds printed, no interval on the difference; deltas 0.080 (as09) vs 0.038 (as12) differ two-fold by dataset, so size is dataset-specific. Band left to the band agent."
+    read_level: FULL
+C5:
+  dir:
+    evidence: firm
+    band_excludes_null: not-proposed
+    basis: "DKT on assist09 is far above chance in two independent groups: Gervet 2020 0.757 +/- 0.004 (Table 5), pyKT 0.7541 +/- 0.0011 question level (Table 8). Any band built from these excludes AUC 0.5."
+    read_level: FULL
+  size:
+    evidence: hazy
+    band_excludes_null: not-proposed
+    basis: "ID: a 'ceiling' is not identified by DKT, which other estimators exceed (pyKT AKT 0.7853; Gervet Best-LR 0.772). FORK: pyKT prints two DKT values, 0.7541 question level and 0.7419 KC level; only the first lies within 0.003 of Gervet's 0.757 (0.0029), the second is 0.015 below."
+    read_level: FULL
+C6:
+  dir:
+    evidence: firm
+    band_excludes_null: not-proposed
+    basis: "pyKT Table 8 NIPS34 question-level AUC: DKT 0.7689 +/- 0.0002, AKT 0.8033 +/- 0.0003 (5-fold); far above 0.5."
+    read_level: FULL
+  size:
+    evidence: hazy
+    band_excludes_null: not-proposed
+    basis: "N: one benchmark group, no independent replication read; ID: estimator spread 0.7517 (SAKT) to 0.8033 (AKT) on the same data, so 'predictability' depends on the model chosen; fold SDs (+/- 0.0002) are not an interval on the estimand. Candidate gives no estimand or band."
+    read_level: FULL
+C7:
+  no-effect:
+    evidence: soft
+    band_excludes_null: null-clause
+    basis: "Gervet Table 13, TW-LR minus Best-LR: as12 -0.001, as17 +0.003, alg05 -0.002, bri06 -0.004, squi +0.001 (5 datasets with timestamps); differences within fold SDs 0.001-0.003, but no interval on the difference and no equivalence bound; one study."
+    read_level: FULL
+  interaction:
+    evidence: hazy
+    band_excludes_null: no-band
+    basis: "Best-FFW minus NoTW-FFW: as17 +0.048, as12 +0.014, but alg05 -0.002, bri06 +0.001, squi +0.002; holds in 2 of 5 datasets; no interval on any difference (N, FORK: the text reports the two datasets where it appears, and labels the comparison 'NoTW-LR vs Best-FFW', a row Table 13 does not have)."
+    read_level: FULL
+C8:
+  dir:
+    evidence: soft
+    band_excludes_null: not-proposed
+    basis: "Yang 2021 abstract: 222 studies, 48,478 students, overall g = 0.499; no interval visible at abstract level, and the abstract says the effect is modulated by control strategy and experimental design. Direction secure, interval unread."
+    read_level: ABSTRACT
+  size:
+    evidence: hazy
+    band_excludes_null: not-proposed
+    basis: "No CI printed in the abstract (criterion 'a printed interval' unmet at this read level); the 1-28 day primary/secondary subgroup the candidate wants is not in the abstract. Provisional: regrade from full text."
+    read_level: ABSTRACT
+C9:
+  dir:
+    evidence: soft
+    band_excludes_null: not-proposed
+    basis: "Rohrer 2020 abstract: preregistered cluster RCT, 54 grade-7 classes, unannounced test one month later, 61% vs 38%, d = 0.83; WWC 88770: meets standards without reservations, 787 students, 62.17 vs 37.60, significant, improvement index 31. No CI read; outcome is an author-developed test."
+    read_level: ABSTRACT
+  size:
+    evidence: hazy
+    band_excludes_null: not-proposed
+    basis: "No interval on d = 0.83 at abstract/WWC level; ID: author-developed test (WWC lists 'Author developed 7th grade math test'), and the abstract notes 'important caveats remain'; N: single trial (pilot n = 83 is the same team)."
+    read_level: ABSTRACT
+C10:
+  all:
+    evidence: ungradeable
+    band_excludes_null: not-proposed
+    basis: "The candidate list names no source, estimand or band for C10; nothing to grade blind."
+    read_level: NONE
+C11:
+  dir:
+    evidence: hazy
+    band_excludes_null: not-proposed
+    basis: "Lindsey 2014 abstract: personalised review +16.5% course retention over massed, +10.0% over generic spaced, cumulative exam after semester, one middle-school foreign-language course; N: one study, no replication read; no interval or p printed in the abstract."
+    read_level: ABSTRACT
+  ordering:
+    evidence: hazy
+    band_excludes_null: no-band
+    basis: "Ordering personalised > generic spaced > massed rests on two point differences (16.5% and 10.0%, so generic > massed by about 6.5 points implied) with no interval; N: single school/course; AGE fits (grade 8)."
+    read_level: ABSTRACT

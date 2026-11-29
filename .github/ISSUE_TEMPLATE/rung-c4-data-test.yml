@@ -1,0 +1,48 @@
+name: Rung C4 - a discriminating data test
+description: 'Supply the evidence for rung C4: public data show something only this form predicts.'
+title: 'C4: <mechanism id> - <what>'
+labels:
+- rung:C4
+- kind:mechanism-rung
+body:
+- type: markdown
+  attributes:
+    value: '**C4 needs:** public data show something only this form predicts.
+
+
+      Find or plan the data test that tells the form from its rivals in public data, with a planted detection floor and a
+      positivity count.
+
+
+      The rungs below C4 must already stand (the mechanism''s `certainty.rung` in model/mechanisms.yaml). A rung change needs
+      no model version (VERSIONING.md).'
+- type: input
+  id: mechanism
+  attributes:
+    label: Mechanism id (model/mechanisms.yaml)
+  validations:
+    required: true
+- type: textarea
+  id: data
+  attributes:
+    label: The corpus (id in data/data-sources.json, or a new entry with its licence) and the rows used
+  validations:
+    required: true
+- type: textarea
+  id: prediction
+  attributes:
+    label: What only this form predicts there, signed, against each rival
+  validations:
+    required: true
+- type: textarea
+  id: floor
+  attributes:
+    label: 'The planted floor: the effect planted in synthetic data shaped like the corpus, and the result the test must give'
+  validations:
+    required: true
+- type: textarea
+  id: positivity
+  attributes:
+    label: 'Positivity: the counts the question needs, and the verdict if one is zero'
+  validations:
+    required: true

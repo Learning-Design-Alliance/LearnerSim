@@ -1,0 +1,156 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-17 04:25:20.758706785 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-17 04:25:20.772021483 +0000
+@@ -586,6 +586,9 @@
+ # chance a handed answer is right (answer AI, a friend's answer, intrusive parent help); Z1's harness reads its source's
+ # tool at .51 under patterns.HARNESS_1104 (Bastani et al. 2025: GPT Base right 51% of the time; K36 3.2)
+ ANSWER_AI_P = 0.95
++# Fix-queue rows 27 and 50 (heavy batch H1, diag/h1_memory.py; judgement as ANSWER_AI_P): the handed answer's chance
++# of being right by source, the answer AI, a friend, an intrusive parent; < 0 = ANSWER_AI_P (bit-identical).
++ANSWER_P_AI, ANSWER_P_FRIEND, ANSWER_P_PARENT = -1.0, -1.0, -1.0
+ # v5b
+ MAP, PAP, PAV, WA = range(4)
+ GOAL_CORR = np.array([[1, .3, 0, -.3], [.3, 1, .4, 0], [0, .4, 1, .2], [-.3, 0, .2, 1]])
+@@ -598,6 +601,9 @@
+ # v5c
+ GAME_DISP_SD, HARV_DISP_SD = 1.2, 1.5
+ N_FRIENDS, PEER_SHARE, TEACHER_KNOWS, EXPLAIN_GAIN, MIS_PASS = 4, 0.4, 0.5, 0.3, 0.10
++# Fix-queue row 50: MIS_PASS's two jobs, a friend passing a fragment while helping and a discussion partner's wrong
++# answer adopted; < 0 = MIS_PASS (bit-identical). MIS_PASS_HELP 0 is the selection-only-peers rival's setting.
++MIS_PASS_HELP, MIS_PASS_DISC = -1.0, -1.0
+ PARENT_HELP, REFUTE = 0.5, 0.2
+ SWITCH_K, CO_CONSTRUCT = 3.0, 0.15
+ ARG, MIS_ARG, HELP_SEL, F_MAX, SOC_SD = 4.0, 0.5, 4.0, 12, 0.7  # v5c2
+@@ -609,6 +615,10 @@
+ MEMORY, VIS_COST, VIS_PAP, BOARD_TOP = 12, 1.0, 0.3, 5
+ # v6a: levels of mastery, transfer span, discrimination (set before any v6a run)
+ FAM_G, FAM_LESSON, FAM_REC, FAM_HALF_X, FAIL_LEARN = 0.15, 0.3, 0.6, 3.0, 0.5
++# Fix-queue rows 50 and 134: FAIL_LEARN's three jobs, each < 0 = FAIL_LEARN (bit-identical). KT_FAIL_CREDIT: a failed
++# short attempt's gain factor (the PFA rival's failure credit, kt_mechanisms.yaml K3); REC_LEARN: a success through
++# recognition alone; RESTUDY_LEARN: restudy()'s gain and a studied worked example's (R55_WE 2). Judgement.
++KT_FAIL_CREDIT, REC_LEARN, RESTUDY_LEARN = -1.0, -1.0, -1.0
+ APPLY_SHARE, SPAN0, SPAN_G, TR_COST = 0.3, 0.3, 0.05, 4.0
+ SPAN_CASE, SPAN_CMP, SPAN_INV = 0.05, 0.25, 0.25
+ SIM_MAX, DISC_G, DISC_ERR = 0.6, 0.08, 2.0
+@@ -775,6 +785,15 @@
+ # R11_CASE_PATH 1 (fix-queue row 11): case_lesson() takes the curriculum's lesson path (_lesson_on_direct: anchors,
+ # encoding, the attachment half-life) with its kind's span widening; 0: HEAD's case_lesson (build-time half-life).
+ R11_CASE_PATH = 0
++# GOAL_SCALE_GB (fix-queue rows 50 and 6): the goal-behaviour links alone (effort, skip, optional practice, careless,
++# harvest); < 0 = GOAL_SCALE (bit-identical). GOAL_SCALE_GB 0 is the narrow no-goals arm (ablation-specs s2); help,
++# gaming onset, quitting's Q_MAP and the board keep GOAL_SCALE.
++GOAL_SCALE_GB = -1.0
++
++
++def _part(v, shared):
++    """A split constant (rows 27, 50, 134): v, or the shared constant where v < 0."""
++    return shared if v < 0 else v
+ 
+ 
+ def comp(d: int, q: int) -> int:
+@@ -1720,7 +1739,7 @@
+     g = goals(w, idx, d)
+     mot = v8e2_motive(w, idx, d) if V8E2 else 0.5 * w.value[idx, d]
+     tau = (mot + 0.4 * w.pi[idx] + w.incentive[w.cls[idx]] + w.state[idx] + w.engage[idx]
+-           + GOAL_SCALE * (0.2 * g[:, MAP] + 0.1 * g[:, PAP] - 0.15 * g[:, WA] - 0.05 * g[:, PAV])
++           + _part(GOAL_SCALE_GB, GOAL_SCALE) * (0.2 * g[:, MAP] + 0.1 * g[:, PAP] - 0.15 * g[:, WA] - 0.05 * g[:, PAV])
+            + IDC * w.ident[idx, d] * (1 - w.yesterday_acc[idx, d]) - w.helpless[idx, d]
+            + w.rng.normal(scale=DAILY_SD, size=len(idx)))
+     if V8E4:  # identity x difficulty, both centred (Oyserman); arithmetic order as the pre-check, so it restates exactly
+@@ -1893,7 +1912,7 @@
+             explains = ~passes & (frac_h > auto_at(ROLE_AUTO_BEHAV)) & (goals(w, best, d)[:, MAP] > 0)
+             answers = ~passes & ~explains
+             cur = mis_get(w, ai[passes], ak[passes], ctx_p[passes])
+-            mis_set(w, ai[passes], ak[passes], ctx_p[passes], cur + MIS_PASS * (1 - cur))
++            mis_set(w, ai[passes], ak[passes], ctx_p[passes], cur + _part(MIS_PASS_HELP, MIS_PASS) * (1 - cur))
+             sub = np.flatnonzero(to_peer)
+             support[sub[explains]] = HINT_AI   # knowledge supplied; the asker does the work
+             support[sub[answers]] = ANSWER_AI  # the friend gives the answer
+@@ -1919,7 +1938,15 @@
+             np.add.at(w.rapid_n, idx[rapid], 1)
+             np.add.at(w.rapid_d, (idx[rapid], d), 1)
+     p = np.where(guess, RSP.floor(mc) if FIX_GUESS_FLOOR else RSP.CHANCE_MC, p)
+-    p = np.where(support == ANSWER_AI, ANSWER_AI_P, p)
++    if ANSWER_P_AI >= 0 or ANSWER_P_FRIEND >= 0 or ANSWER_P_PARENT >= 0:  # rows 27, 50: by source
++        par = getattr(w, "ans_parent", None)  # school_day's intrusive-parent answers, for this attempt only
++        w.ans_parent = None
++        p_src = np.where(self_help, _part(ANSWER_P_FRIEND, ANSWER_AI_P), _part(ANSWER_P_AI, ANSWER_AI_P))
++        if par is not None:
++            p_src = np.where(~self_help & par, _part(ANSWER_P_PARENT, ANSWER_AI_P), p_src)
++        p = np.where(support == ANSWER_AI, p_src, p)
++    else:
++        p = np.where(support == ANSWER_AI, ANSWER_AI_P, p)
+     # choosing which component the item calls for (v6a)
+     q_now = min(PER_DOMAIN - 1, w.day // DAYS_PER_COMP)
+     if cued is None:
+@@ -1987,8 +2014,8 @@
+         w.gaming[idx[on], d] -= 1
+         k_c = np.where(is_short, np.maximum(k_short, 0), 0)
+         automated = is_short & (w.theta[idx, k_c] / L[idx, k_c] > auto_at(ROLE_AUTO_BEHAV))
+-        careless = ~on & automated & (w.rng.random(n) < CARELESS * np.exp(GOAL_SCALE * CARELESS_PAP * g[:, PAP]))
+-        harvest = ~on & ~careless & (w.rng.random(n) < 1 / (1 + np.exp(-(HARV_BASE + w.harv_disp[idx] + GOAL_SCALE * (HARV_WA * g[:, WA]
++        careless = ~on & automated & (w.rng.random(n) < CARELESS * np.exp(_part(GOAL_SCALE_GB, GOAL_SCALE) * CARELESS_PAP * g[:, PAP]))
++        harvest = ~on & ~careless & (w.rng.random(n) < 1 / (1 + np.exp(-(HARV_BASE + w.harv_disp[idx] + _part(GOAL_SCALE_GB, GOAL_SCALE) * (HARV_WA * g[:, WA]
+                                                                           + HARV_PAP * g[:, PAP] - HARV_MAP * g[:, MAP])))))
+         protest = ~on & ~careless & ~harvest & (w.rng.random(n) < 1 / (1 + np.exp(-(PROT_BASE - PROT_K * bel_logit(w)[idx, d]))))
+         on, careless, harvest, protest = on & free, careless & free, harvest & free, protest & free
+@@ -2026,9 +2053,13 @@
+         gen = np.select([support == ANSWER_AI, hinted & ~bottom, bottom], [0.0, HINT_GEN, 0.0], 1.0)
+         via_recall = y & (~mc | (w.rng.random(n) < q_rec / np.maximum(q_rec + (1 - q_rec) * fam_f, 1e-9)))
+         effort_bonus = (1 + RE_C * (1 - p)) / (1 + RE_C / 2)
+-        retrieved = np.where(is_short, np.where(via_recall, effort_bonus, FAIL_LEARN), 1.0)
++        if KT_FAIL_CREDIT < 0 and REC_LEARN < 0:
++            not_recalled = FAIL_LEARN
++        else:  # rows 50, 134: a failure and a recognition-only success apart
++            not_recalled = np.where(y, _part(REC_LEARN, FAIL_LEARN), _part(KT_FAIL_CREDIT, FAIL_LEARN))
++        retrieved = np.where(is_short, np.where(via_recall, effort_bonus, not_recalled), 1.0)
+         if R55_WE >= 2:  # row 55: a worked example is studied: the gain of seeing the answer, no retrieval bonus
+-            retrieved = np.where(is_short & assist, FAIL_LEARN, retrieved)
++            retrieved = np.where(is_short & assist, _part(RESTUDY_LEARN, FAIL_LEARN), retrieved)
+         gain = (G_PRACTICE * rate(w, idx) * (1 / (1 + np.exp(-(1.5 + tau)))) * np.exp(-GAMMA_L * overload)
+                 * ~guess * gen * retrieved)
+         # A copied answer is not a retrieval (COPY_NO_RETRIEVAL). prac_n counts retrievals, not time on task: it
+@@ -2180,7 +2211,7 @@
+     for d in TAUGHT:
+         base = 2 + 2 * (w.yesterday_acc[:, d] < 0.55)
+         g = goals(w, np.arange(n), d)
+-        skip_logit = (SKIP_BASE + GOAL_SCALE * (SKIP_WA * g[:, WA] + SKIP_PAV * g[:, PAV] - SKIP_MAP * g[:, MAP])
++        skip_logit = (SKIP_BASE + _part(GOAL_SCALE_GB, GOAL_SCALE) * (SKIP_WA * g[:, WA] + SKIP_PAV * g[:, PAV] - SKIP_MAP * g[:, MAP])
+                       - BEL_SKIP * (belonging(w)[:, d] - 0.5))
+         if V8E2:
+             skip_logit = skip_logit - V8E2_SKIP * w.value[:, d] / w.value[:, d].std()
+@@ -2188,7 +2219,7 @@
+         skip = w.rng.binomial(base, p_skip)
+         w.assigned[:, d] += base
+         w.skipped[:, d] += skip
+-        opt_logit = GOAL_SCALE * (0.4 * g[:, MAP] - 0.4 * g[:, WA])
++        opt_logit = _part(GOAL_SCALE_GB, GOAL_SCALE) * (0.4 * g[:, MAP] - 0.4 * g[:, WA])
+         if V8E2:
+             opt_logit = opt_logit + (V8E5_OV * w.value[:, d] / w.value[:, d].std()
+                                      + V8E5_OS * w.beta[:, d] / w.beta[:, d].std() if V8E5
+@@ -2214,6 +2245,8 @@
+             k_short, e_comp = choose(w, idx, d)
+             homework = (slot >= own[idx]) & (w.parent[idx] > 0) & (w.rng.random(len(idx)) < PARENT_HELP)
+             sup = np.where(homework, np.where(w.parent[idx] == 2, ANSWER_AI, HINT_AI), -1)
++            if ANSWER_P_AI >= 0 or ANSWER_P_FRIEND >= 0 or ANSWER_P_PARENT >= 0:  # rows 27, 50: the parent's answers
++                w.ans_parent = homework & (w.parent[idx] == 2)
+             w.par_sup[idx[homework & (w.parent[idx] == 1)]] += 1
+             w.par_int[idx[homework & (w.parent[idx] == 2)]] += 1
+             y = attempt(w, idx, d, k_short, e_comp, tau=tau[idx] - 0.05 * slot, support=sup)
+@@ -2398,7 +2431,7 @@
+     mis_set(w, up, k, c, mis_get(w, up, k, c) * (1 - REFUTE * frac))
+     if w.item_trap[item]:
+         cur = mis_get(w, down, k, c)
+-        mis_set(w, down, k, c, cur + MIS_PASS * (1 - cur))
++        mis_set(w, down, k, c, cur + _part(MIS_PASS_DISC, MIS_PASS) * (1 - cur))
+ 
+ 
+ def weekly_task(w: World):
+@@ -2881,7 +2914,7 @@
+     """Re-exposure to component k without retrieval: familiarity, and the gain of feedback without a
+     successful retrieval. scale (row 30 candidate E2): multiplies the gain per learner."""
+     L = w.limit()
+-    gain = FAIL_LEARN * G_PRACTICE * ROLE_GAIN_FAIL * rate(w, idx) * np.maximum(0, 1 - w.theta[idx, k] / L[idx, k])
++    gain = _part(RESTUDY_LEARN, FAIL_LEARN) * G_PRACTICE * ROLE_GAIN_FAIL * rate(w, idx) * np.maximum(0, 1 - w.theta[idx, k] / L[idx, k])
+     if scale is not None:
+         gain = gain * scale
+     w.theta[idx, k] += gain

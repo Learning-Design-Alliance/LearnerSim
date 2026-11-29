@@ -1,0 +1,13 @@
+--- a/studies/simulation/whole-model/evaluator/evaluate.py	2026-11-17 02:34:38.501238670 +0000
++++ b/studies/simulation/whole-model/evaluator/evaluate.py	2026-11-17 02:34:38.587599768 +0000
+@@ -235,7 +235,9 @@
+             used_s[idx] += rt
+             failed = idx[~y]
+             if len(failed):
+-                q = failed[b.rng.random(len(failed)) < W.quit_chance(b, failed, W.MATHS)]
++                q = failed[b.rng.random(len(failed)) < (
++                    W.quit_chance(b, failed, W.MATHS, slot=gslot[0] - 1) if getattr(W, "QUIT_CURVE", 0)
++                    else W.quit_chance(b, failed, W.MATHS))]  # row 12: the session slot is the sitting position
+                 stopped[q] = True
+                 quit_[q] = True
+             if m:

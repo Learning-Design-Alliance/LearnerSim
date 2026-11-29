@@ -1,0 +1,638 @@
+# Judgement-parameter review, phase 2: literature per constant (12 Nov 2026). Hand-written; read by
+# judgement_review.py. Priors were committed first (judgement-parameters-priors-2026-11-12.md). No value is changed.
+#
+# Fields: sources (citation, doi, locator, read: FULL | ABS | SECONDARY | SPEC (a specification page without DOI);
+# via = the programme's literature strand the reading is recorded in, where it was read there), published (value or
+# range the source gives for the quantity), agreement (agree | outside range | different construct | no direct
+# estimate), grade (A direct estimate of the same quantity at ages 8-11, read FULL; B direct estimate, other
+# population or age, or ABS; C a related quantity, a conversion needed; D direction or form only), direct_estimate_exists
+# (fitted and hand-tuned constants: does the literature give the same quantity directly), divergence (none |
+# construct mismatch | model limitation | source limitation | unresolved), note, rationale (optional one line).
+# Every DOI was checked against Crossref (judgement_review.py --verify-dois); searches used topic terms only.
+constants:
+  S0:
+    sources:
+      - {citation: "FSRS algorithm specification, FSRS-6 default parameters w0-w3 (open-spaced-repetition wiki 'The Algorithm')", doi: null, locator: "default parameter vector", read: SPEC, via: H2 5.9}
+      - {citation: "Ye, Su & Cao (2022). A stochastic shortest path algorithm for optimizing spaced repetition scheduling. KDD '22, 4381-4390", doi: 10.1145/3534678.3539081, locator: abstract, read: ABS, via: H2 5.9}
+    published: "initial stability after a first rating: 0.21 (again), 1.29 (hard), 2.31 (good), 8.30 (easy) days; adult self-paced flashcard users"
+    agreement: agree
+    grade: C
+    note: "1.0 day sits inside the published span, between 'hard' and 'good'. Population and item type differ (adult flashcards, not school maths items)."
+  G_STAB:
+    sources:
+      - {citation: "FSRS algorithm specification (FSRS-4.5 to FSRS-6 stability-increase rule; default w8 = 1.8722)", doi: null, locator: "stability after a successful recall", read: SPEC, via: H2 5.9}
+      - {citation: "Ye, Su & Cao (2022), KDD '22", doi: 10.1145/3534678.3539081, locator: abstract, read: ABS, via: H2 5.9}
+    published: "G_STAB replaces FSRS's e^w8 (11 - D): e^1.872 = 6.50 times (11 - D), D in 1-10, so 6.5-65 (39 at D = 5)"
+    agreement: outside range
+    grade: C
+    note: "Ours is 2-20 times below the FSRS slot it replaces. With R_EFF .8 and p near .9 a success multiplies S by about 1.25 here, against about 4 in FSRS at D 5. Same functional slot, adult flashcards; the programme's H2 verdict was 'treat its parameters as starting ranges only'."
+    divergence: source limitation
+  FAIL_FRAC:
+    sources:
+      - {citation: "FSRS algorithm specification, post-lapse stability S' = w11 D^-w12 ((S+1)^w13 - 1) e^(w14 (1 - R)), defaults w11 1.4835, w12 .0614, w13 .2629, w14 1.6483", doi: null, locator: "stability after forgetting", read: SPEC, via: K11 (formula)}
+    published: "post-lapse stability as a share of pre-lapse stability (derived at D 5, R .9): .27 at S 2 days, .14 at S 10 days, falling with S"
+    agreement: outside range
+    grade: C
+    note: "A failure halves S here; FSRS cuts it to a tenth to a quarter. Derived from the default vector, adult flashcards."
+    divergence: source limitation
+  FLOOR_FRAC:
+    sources:
+      - {citation: "Bahrick & Phelps (1987). Retention of Spanish vocabulary over 8 years. JEP:LMC 13(2), 344-349", doi: 10.1037/0278-7393.13.2.344, locator: "pp. 344, 348", read: FULL, via: K57 1.2}
+      - {citation: "Bahrick, Bahrick, Bahrick & Bahrick (1993). Maintenance of foreign language vocabulary and the spacing effect. Psychological Science 4(5), 316-321", doi: 10.1111/j.1467-9280.1993.tb00571.x, locator: "Table 4, p. 320", read: FULL, via: K57 1.3}
+      - {citation: "Bahrick (1984). Semantic memory content in permastore. JEP:General 113(1), 1-29", doi: 10.1037/0096-3445.113.1.1, locator: abstract, read: ABS, via: K57 1.1}
+    published: "long-term share of a recall gain kept: .05-.14 after 8 years (one training), .40-.76 after many widely spaced sessions; recognition .27-.62"
+    agreement: different construct
+    grade: B
+    note: "Ours keeps .5 of the peak LEVEL (max(theta0, .5 peak)); every source measures a share of the GAIN above prior knowledge, and the share depends on spacing and degree of learning (K57 4.1). Adults and adolescents; no source gives a floor for ages 8-12."
+    divergence: construct mismatch
+  SUMMER_DAYS:
+    sources:
+      - {citation: "Cooper, Nye, Charlton, Lindsay & Greathouse (1996). The effects of summer vacation on achievement test scores. Review of Educational Research 66(3), 227-268", doi: 10.3102/00346543066003227, locator: "the 10-12 week US summer break (as registered for P13)", read: SECONDARY, via: K15 / PREREGISTRATION 'Added pattern'}
+    published: "US summer vacation about 10-12 weeks (70-84 days)"
+    agreement: agree
+    grade: B
+    note: "84 days is the top of the US span; English and many European breaks are 6-9 weeks. A calendar fact, not a learning parameter."
+  G_PRACTICE:
+    sources:
+      - {citation: 'Koedinger, Carvalho, Liu & McLaughlin (2023). An astonishing regularity in student learning rate.
+                     PNAS 120(13),', doi: 10.1073/pnas.2221311120, locator: "results; SDs from PMC10068755", read: FULL, via: K21 3.1}
+    published: "about 0.1 logit (2.5 percentage points) per practice opportunity, median across 27 datasets; between-student SD of the rate .015"
+    agreement: different construct
+    grade: C
+    note: "G_PRACTICE is a share-of-limit gain per attempt scaled by effort and load, not a logit slope; the model's implied logit gain per opportunity was not derived here. A conversion on the base run is the check (needs a source-side quantity match)."
+    divergence: construct mismatch
+  STATE_HALF_LIFE:
+    sources:
+      - {citation: "Patall, Steingut, Vasquez, Trimble, Pituch & Freeman (2018). Daily autonomy supporting or thwarting and students' motivation and engagement in the high school science classroom. Journal of Educational Psychology 110(2), 269-288", doi: 10.1037/edu0000214, locator: "Table 4", read: FULL, via: K40 1.2}
+      - {citation: "Martin, Papworth, Ginns et al. (2015). Real-time motivation and engagement during a month at school. Learning and Individual Differences", doi: null, locator: "variance shares (search summary)", read: SECONDARY, via: K39 1.3}
+    published: "lag-1 carry-over of a state given a person intercept .17 (session to session, about every other day); state variance 6% between weeks, 3% between days, 23% within a day (high school ESM)"
+    agreement: outside range
+    grade: B
+    note: "A state deviation halves within one session in these data (K40 derived: 0.4-0.6 of a session); ours lasts 10 school days. Adolescent motivation states, not effort-at-practice at ages 8-11; no source at ages 8-12 was found (K40 VS14 gap)."
+    divergence: source limitation
+  RG0:
+    sources:
+      - {citation: "Welling, Fischer, Thums & Gnambs (2026). Prevalence, predictors, and consequences of rapid guessing among children in elementary school. Large-scale Assessments in Education", doi: null, locator: "abstract (ERIC EJ1521229)", read: ABS, via: K41 3.1}
+      - {citation: "Wise & Kingsbury (2016). Modeling student test-taking motivation in the context of an adaptive achievement test. Journal of Educational Measurement 53(1), 86-105", doi: 10.1111/jedm.12102, locator: abstract, read: ABS, via: K42 3.4}
+    published: "rapid-guess share of responses on low-stakes tests: .4-.8% in maths, .5-3.3% in reading (Grades 2 and 4); about 1% on MAP"
+    agreement: different construct
+    grade: B
+    note: "RG0 is the practice-attempt rapid-guess logit at a judged chance of .4 (sigmoid(-3) = 4.7%); sources are tests, not platform practice, which K41 calls an upper bound for the platform rate, not a measure of it."
+  SSB:
+    sources:
+      - {citation: "Mezulis, Abramson, Hyde & Hankin (2004). Is there a universal positivity bias in attributions? Psychological Bulletin 130(5), 711-747", doi: 10.1037/0033-2909.130.5.711, locator: abstract and meta-analytic means, read: ABS, via: K4 1.5}
+    published: "self-serving attributional bias d about .96 overall (US about 1.05); 'children and older adults displaying the largest biases'"
+    agreement: different construct
+    grade: C
+    note: "SSB is a softmax weight on internal causes for successes; the published quantity is a standardised gap in internality between success and failure attributions. A conversion through the model's attribution shares was not run."
+  KAPPA_SELF:
+    sources:
+      - {citation: "Möller, Pohlmann, Köller & Marsh (2009). A meta-analytic path analysis of the internal/external frame of reference model. Review of Educational Research 79(3), 1129-1167", doi: 10.3102/0034654309337522, locator: abstract (path coefficients), read: ABS, via: F3 2.2}
+    published: "cross paths of achievement on the other domain's self-concept: maths achievement -> verbal self-concept -.21; verbal achievement -> maths self-concept -.27"
+    agreement: different construct
+    grade: C
+    note: "KAPPA_SELF is a weekly contrast weight inside a relaxation rule; the published numbers are standardised cross-sectional paths, which the model's weights produce only through its dynamics (K14: 'Möller et al.'s correlations can only calibrate the module')."
+  GAME_BASE:
+    sources:
+      - {citation: "Baker, Corbett, Koedinger & Wagner (2004). Off-task behavior in the Cognitive Tutor classroom: when students 'game the system'. CHI 2004, 383-390", doi: 10.1145/985692.985741, locator: "share of observed time gaming", read: SECONDARY, via: I2 3.1}
+    published: "gaming 3% of observed time (24% of students ever, 11% over 10% of the time); middle school, one tutor lesson"
+    direct_estimate_exists: true
+    agreement: agree
+    grade: B
+    note: 'GAME_BASE was refitted so that G2_share matches this same quantity; the fitted value is an intercept, the published
+            one the share it produces, so they agree by construction. Off-age (middle school).'
+    divergence: none
+  SP_FAIL:
+    sources:
+      - {citation: "Kornell, Hays & Bjork (2009). Unsuccessful retrieval attempts enhance subsequent learning. JEP:LMC 35(4), 989-998", doi: 10.1037/a0015729, locator: "Experiments 1-6 (+10-12 points over equal-time study)", read: FULL, via: K7 1.1}
+      - {citation: "Rowland (2014). The effect of testing versus restudy on retention: a meta-analytic review of the testing effect. Psychological Bulletin 140(6), 1432-1463", doi: 10.1037/a0037559, locator: "moderator: initial success with feedback (g .99 at <= 50% vs .40 above 75%)", read: FULL, via: K7 2.4}
+      - {citation: "Pashler, Cepeda, Wixted & Rohrer (2005). When does feedback facilitate learning of words? JEP:LMC 31(1), 3-8", doi: 10.1037/0278-7393.31.1.3, locator: "feedback after errors", read: FULL, via: K7 2.1}
+    published: "a failed retrieval followed by the answer is at least a study: it lengthens retention (factor >= 1); no published model shortens a trace after a failure with feedback (K11)"
+    agreement: outside range
+    grade: B
+    note: "SP_FAIL .85 shrinks the half-life on every failed first-of-day retrieval although every school attempt shows the answer; memory audit s4 classes it known-wrong and finds it collapses the effective half-life to about 20 days against 6.5 months (Tatel & Ackerman 2025). Adults and adolescents in the lab; K7 Metcalfe et al. 2009 includes children."
+    divergence: model limitation
+  SP_G2:
+    sources:
+      - {citation: "FSRS algorithm specification (stability increase grows as retrievability at review falls)", doi: null, locator: "stability after a successful recall", read: SPEC, via: H2 5.9}
+      - {citation: "Cepeda, Vul, Rohrer, Wixted & Pashler (2008). Spacing effects in learning: a temporal ridgeline of optimal retention. Psychological Science 19(11), 1095-1102", doi: 10.1111/j.1467-9280.2008.02209.x, locator: "optimal gap 20-40% of a 1-week retention interval, 5-10% of 1 year", read: FULL, via: K7 4.1 / H2 4.6}
+    published: "form only: the gain from a spaced success grows as retention at review falls (FSRS; Pyc & Rawson 2009); sizes are item-level flashcard fits or ridgeline patterns, not a component half-life multiplier"
+    agreement: no direct estimate
+    grade: D
+    note: "Memory audit s3: form sourced, SP_G2 = 2 plausible-unsourced. The ridgeline (Cepeda 2008) is a pattern the rule can be checked against, not a value."
+  HALF_MAX:
+    sources: []
+    published: "none (a numerical cap)"
+    agreement: no direct estimate
+    grade: D
+    rationale: "structural cap on the component half-life; inert at 1000 days and above (memory audit s3, review N5)"
+  FAM_HALF_X:
+    sources:
+      - {citation: "Bahrick & Phelps (1987), JEP:LMC 13(2), 344-349", doi: 10.1037/0278-7393.13.2.344, locator: "recognition vs recall shares after 8 years", read: FULL, via: K57 1.2 / 4.4}
+    published: "long-term recognition share .27-.62 against recall .05-.14 (ratio about 4-5 at 8 years)"
+    agreement: different construct
+    grade: C
+    note: "Sources give recognition floors, not a half-life ratio; recognition forgetting slower than recall agrees in direction."
+  # ---------------- fitted and hand-tuned constants: the research is a target, not a setting -------------------
+  V8F_PHI_S:
+    sources:
+      - {citation: "Paschke, Steinmayr, Mertens, Neubauer & Spinath (2025). Re-examination of the reciprocal relation between intrinsic motivation and competence beliefs in math (RI-CLPM). Child Development 96(6), 2201-2220", doi: 10.1111/cdev.70028, locator: "Tables 5-6, within-person autoregressions at about 4-month lags, Grades 2-4", read: FULL, via: K40 3.1}
+      - {citation: "Patall et al. (2018), Journal of Educational Psychology 110(2), 269-288", doi: 10.1037/edu0000214, locator: "Table 4: session-to-session carry .17", read: FULL, via: K40 1.2}
+    published: "within-person carry of intrinsic value at a 4-month lag .17-.76 (the VS6 band, Paschke); session-to-session carry .17 and about 0 by the next week (ESM, high school)"
+    direct_estimate_exists: true
+    agreement: different construct
+    grade: B
+    note: "Fitted to VS6 (Paschke, 4-month lag); the chosen point puts VS6 at .190, 3% above the band floor, against a centre of .46. A weekly AR of .82 decays to about .03 over 17 weeks; holding .46 at that lag needs about .955 a week, while ESM data put week-to-week carry near 0. One AR(1) state is asked to be both the slow within-person deviation (months) and the fast state (days)."
+    divergence: model limitation
+  V8E2_PHI_I:
+    sources:
+      - {citation: "Paschke et al. (2025), Child Development 96(6)", doi: 10.1111/cdev.70028, locator: "within-person autoregressions", read: FULL, via: K40 3.1}
+    published: "as V8F_PHI_S: within-person carry .17-.76 at about 4 months; near 0 week to week in ESM data"
+    direct_estimate_exists: true
+    agreement: different construct
+    grade: C
+    note: "Off-stack v8e5 pooled fit (.86 weekly) to V8E_stab_value, a 1-year rank-order stability (.43-.8) that in the sources comes mostly from a stable trait. An AR(1) without a trait part has to carry trait stability in its weekly persistence: an effective quantity."
+    divergence: construct mismatch
+  V8E_PHI_I:
+    sources:
+      - {citation: "Paschke et al. (2025), Child Development 96(6)", doi: 10.1111/cdev.70028, locator: "within-person autoregressions", read: FULL, via: K40 3.1}
+    published: "as V8E2_PHI_I"
+    direct_estimate_exists: true
+    agreement: different construct
+    grade: C
+    note: "Off-stack v8e fit, same reading as V8E2_PHI_I."
+    divergence: construct mismatch
+  V8E2_TAU:
+    sources:
+      - {citation: "Marsh, Guo, Pekrun, Lüdtke & Núñez-Regueiro (2024). Cracking chicken-egg conundrums. Educational Psychology Review 36(2), 53", doi: 10.1007/s10648-024-09887-w, locator: "Table 2: lag-1 self-concept stability .66-.78, ages 11-12 to 15-16", read: FULL, via: K14 2.7}
+    published: "1-year self-concept stability .66-.78 (latent), lower at younger ages"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Fitted to RE1/RE4 (Wu 2021, Marsh 2024). The residual's 36-week time constant has no direct published counterpart; the sources give stabilities of the whole self-concept, which the residual feeds only in part."
+    divergence: construct mismatch
+  V8E2_SIGMA:
+    sources: []
+    published: "none (scale of the stable self-concept residual)"
+    direct_estimate_exists: false
+    agreement: no direct estimate
+    grade: D
+    note: "Fitted to RE1, RE4 and r(SC readout, pre): a first-in-band point on a superseded band (rederivation-1 s5)."
+    divergence: unresolved
+  V8E2_LAM:
+    sources:
+      - {citation: "Fang, Huang, Zhang, Huang, Li & Yuan (2018). The big-fish-little-pond effect on academic self-concept: a meta-analysis. Frontiers in Psychology 9, 1569", doi: 10.3389/fpsyg.2018.01569, locator: "pooled contextual coefficient", read: ABS, via: K14 3.2}
+    published: "contextual (class-mean) coefficient about -.2 to -.3 given own achievement; ratio to the individual path about -.35 to -.6 (derived across studies)"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Fitted to BF1/BF2. lambda (the class share of the frame of reference) is what the ratio identifies only under the model's own standardisation; no source measures lambda itself."
+    divergence: construct mismatch
+  V8E2_PHI:
+    sources:
+      - {citation: "Möller et al. (2009), Review of Educational Research 79(3)", doi: 10.3102/0034654309337522, locator: "maths-verbal self-concept correlation, younger students r .27", read: ABS, via: F3 2.2}
+    published: "r(maths, verbal self-concept) about .27 before Year 7"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Fitted to P2_self_concept and DV1; the general residual share produces that correlation together with achievement and the contrast weights, so the share itself is effective."
+    divergence: construct mismatch
+  V8E2_A:
+    sources:
+      - {citation: "Möller et al. (2009), Review of Educational Research 79(3)", doi: 10.3102/0034654309337522, locator: "cross paths -.21/-.27", read: ABS, via: F3 2.2}
+    published: "I/E cross paths -.21 and -.27 (standardised, cross-sectional)"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Tuned-hazy: fitted to re-stated adolescent DC rows on the test harness ('A absorbed the test noise'); on grades every A in .15-.40 leaves the far rows out, so the far contrast is insensitive to A (rederivation-1 s3). A target the parameter cannot reach is a mechanism finding."
+    divergence: model limitation
+  V8E2_PSI:
+    sources: []
+    published: "none (FAMILY-pair share of the residual); K53 3.2: the maths/science, verbal/history pairing is not supported at age 10"
+    direct_estimate_exists: false
+    agreement: no direct estimate
+    grade: D
+    note: "Fitted to DC4; the c1 centre fit on the re-stated band gives 0, the lower edge (edge-fit). v8g c1 runs 0."
+    divergence: unresolved
+  V8E2_WB:
+    sources:
+      - {citation: "Garon-Carrier et al. (2016). Intrinsic motivation and achievement in mathematics in elementary school. Child Development 87(1), 165-175", doi: 10.1111/cdev.12458, locator: "cross-lagged paths achievement -> motivation", read: FULL, via: K25 1.2}
+    published: "achievement -> later intrinsic motivation paths about .09-.14 (Grades 1-4, latent)"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Off-stack weight of self-concept in value's target, fitted to V8E_ach_to_value (the Garon-Carrier path); the path is the target, the weight is effective."
+    divergence: construct mismatch
+  V8E_WB:
+    sources:
+      - {citation: "Garon-Carrier et al. (2016), Child Development 87(1)", doi: 10.1111/cdev.12458, locator: "cross-lagged paths", read: FULL, via: K25 1.2}
+    published: "as V8E2_WB"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Off-stack v8e fit, as V8E2_WB."
+    divergence: construct mismatch
+  V8E_WP:
+    sources:
+      - {citation: "Lazarides, Gaspard & Dicke (2019). Dynamics of classroom motivation. Learning and Instruction 60, 126-137", doi: 10.1016/j.learninstruc.2018.01.012, locator: "Table 5; within-class r(support, value)", read: FULL, via: K22 5.2}
+    published: "within-class r(perceived support, value) .18-.29 at grade 5"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Off-stack; the correlation is the target, the support weight effective."
+    divergence: construct mismatch
+  V8E2_WPC:
+    sources:
+      - {citation: "Lazarides, Gaspard & Dicke (2019), Learning and Instruction 60", doi: 10.1016/j.learninstruc.2018.01.012, locator: "Table 5 class-level beta", read: FULL, via: K22 5.2}
+    published: "class-level beta of mean perceived support on interest .16-.76 (band)"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Off-stack; target-side reading only."
+    divergence: construct mismatch
+  V8E2_WPU:
+    sources:
+      - {citation: "Lazarides, Gaspard & Dicke (2019), Learning and Instruction 60", doi: 10.1016/j.learninstruc.2018.01.012, locator: "within-class r", read: FULL, via: K22 5.2}
+    published: "as V8E_WP"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Off-stack; target-side reading only."
+    divergence: construct mismatch
+  V8E2_AS:
+    sources: []
+    published: "none (practice effort's self-concept weight per SD); fitted to RE2 (self-concept -> later achievement .03-.13)"
+    direct_estimate_exists: false
+    agreement: no direct estimate
+    grade: D
+    note: "Off-stack."
+    divergence: none
+  V8E2_KB:
+    sources: []
+    published: "none; natural zero (fitted 0 against V8E2_kb_r_sc_mean_logit_e, range-edge fit)"
+    direct_estimate_exists: false
+    agreement: no direct estimate
+    grade: D
+    note: "Off-stack; the fit fires at the range edge (NOT ADOPTABLE at v8e2)."
+    divergence: unresolved
+  V8E4_AV:
+    sources:
+      - {citation: "Guo et al. (2016), Grade 9 (single study; as V8E5_effort_on_value_given_sc)", doi: null, locator: "registration v8e4 draft", read: SECONDARY, via: PREREGISTRATION v8e4}
+    published: "effort on value given self-concept .25-.45 (one Grade 9 study)"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Off-stack; target-side only. Off-age band."
+    divergence: source limitation
+  V8E4_ES:
+    sources: []
+    published: "none; natural zero (expectancy's direct weight in the response logit), fitted 0"
+    direct_estimate_exists: false
+    agreement: no direct estimate
+    grade: D
+    note: "Fitted to r(SC readout, pre); e_S fits 0, near-null with its zero arm run."
+    divergence: none
+  V8F_HS:
+    sources:
+      - {citation: "Paschke et al. (2025), Child Development 96(6)", doi: 10.1111/cdev.70028, locator: "random-intercept variance share", read: FULL, via: K40 3.1}
+    published: "1-year value stability .43-.8 (VS9 band, four sources); trait (random-intercept) share large at Grades 2-4"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Fitted to V8E_stab_value (VS9). The trait share is close to an RI-CLPM variance share, but no source prints it in the model's metric."
+    divergence: construct mismatch
+  V8F_WT:
+    sources:
+      - {citation: "Paschke et al. (2025), Child Development 96(6)", doi: 10.1111/cdev.70028, locator: "random-intercept r(competence, intrinsic value) .70-.89", read: FULL, via: K39 4.1}
+    published: "latent r(self-concept, intrinsic value) .59-.85 (EY1 band); random-intercept r .70-.89"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Fitted to EY1; w_T is the trait weight that yields it, an effective quantity."
+    divergence: construct mismatch
+  V8F_CS:
+    sources:
+      - {citation: "Paschke et al. (2025), Child Development 96(6)", doi: 10.1111/cdev.70028, locator: "Table 4, within-person r .33-.77", read: FULL, via: K39 EY4}
+    published: "within-person occasion r(competence, value) .33-.77 (EY4 band)"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Fitted to EY4."
+    divergence: construct mismatch
+  V8F_CA:
+    sources:
+      - {citation: "Garon-Carrier et al. (2016), Child Development 87(1)", doi: 10.1111/cdev.12458, locator: "achievement -> motivation paths", read: FULL, via: K25 1.2}
+    published: "achievement -> later motivation .09-.14; r(value, prior achievement) <= .32"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Fitted to V8E_ach_to_value with a constraint row."
+    divergence: construct mismatch
+  V8F_CA95:
+    sources: []
+    published: "none (achievement weight at age 9.5 under V8F_AF 1); fitted to V8E_r_value_pre's centre .21"
+    direct_estimate_exists: false
+    agreement: no direct estimate
+    grade: D
+    note: "Off the current stacks (V8F_AF 1 only)."
+    divergence: none
+  V8F_WC:
+    sources:
+      - {citation: "Lazarides, Gaspard & Dicke (2019), Learning and Instruction 60", doi: 10.1016/j.learninstruc.2018.01.012, locator: "Table 5", read: FULL, via: K22 5.2}
+    published: "class-level support -> interest beta .16-.76 (C2 band)"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Tuned-hazy fit to V8E_C2_class_support."
+    divergence: construct mismatch
+  V8F_CP:
+    sources:
+      - {citation: "Lazarides, Gaspard & Dicke (2019), Learning and Instruction 60", doi: 10.1016/j.learninstruc.2018.01.012, locator: "within-class r", read: FULL, via: K22 5.2}
+    published: "within-class r(support, value) .18-.29"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Tuned-hazy fit to V8E_r_P_value_within_a70."
+    divergence: construct mismatch
+  V8F_AV:
+    sources:
+      - {citation: "Guo et al. (2016), Grade 9 (single study)", doi: null, locator: "as V8E5_effort_on_value_given_sc", read: SECONDARY, via: PREREGISTRATION v8e4}
+    published: "effort on value given self-concept .25-.45 (one Grade 9 study)"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Tuned-hazy; the row sits 13% above its floor (.276); off-age band."
+    divergence: source limitation
+  V8F_BV:
+    sources:
+      - {citation: "Penk & Richter (2017), German Grade 9, N 42,298 (as recorded in K35/K42)", doi: null, locator: "r(test effort, importance) .79; importance -> performance via effort", read: SECONDARY, via: K42}
+    published: "the value behind test-taking effort is the test's importance, not subject value (K42)"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: "Fitted near its natural zero (.05; every r5-c1 arm runs 0): consistent with K42's reading that subject value does not drive test effort."
+    divergence: none
+  V8F_BI:
+    sources:
+      - {citation: "Penk & Richter (2017), as recorded in K35/K42", doi: null, locator: "importance -> effort", read: SECONDARY, via: K42}
+    published: "r(test effort, test importance) .79 (Grade 9)"
+    direct_estimate_exists: false
+    agreement: different construct
+    grade: C
+    note: 'Fitted by the smallest-passing-value rule, placing TE1 at its floor; v8g c1 failed on TE1 alone; re-fits it
+            to the band centres. A smallest-passing fit that leaves the row at its floor is a mechanism warning.'
+    divergence: unresolved
+  STAMINA:
+    sources:
+      - {citation: "TIMSS 2019 Grade 4 published item-block tables (first vs second block of a part), as read in K50", doi: null, locator: "K50-calc/timss.py on the published table", read: FULL, via: K50}
+    published: "decline in proportion correct from the first to the second 18-minute block of a part"
+    direct_estimate_exists: true
+    agreement: agree
+    grade: B
+    note: "Fitted to SM_slope, which is this same published quantity, so they agree by construction; the conversion reads an 18-minute block as 10 items (an assumption) and the model has no omitted answers."
+    divergence: source limitation
+  OPT0:
+    sources: []
+    published: "none located; 'a calibration on Scherrer & Preckel 2019' is stated in world.py with no fit record"
+    direct_estimate_exists: false
+    agreement: no direct estimate
+    grade: D
+    note: "Read only when w.adol is set; unverified calibration claim (fix queue row 17)."
+    divergence: unresolved
+  OPT_SLOPE:
+    sources: []
+    published: "as OPT0"
+    direct_estimate_exists: false
+    agreement: no direct estimate
+    grade: D
+    note: "As OPT0."
+    divergence: unresolved
+  GOAL_SCALE:
+    sources:
+      - {citation: "Baker, Corbett, Koedinger & Wagner (2004), CHI 2004", doi: 10.1145/985692.985741, locator: "gaming share (G2_share)", read: SECONDARY, via: I2 3.1}
+    published: "no source measures a common motivation-to-behaviour scale; its targets G2_share (gaming 3% of time) and G1 (goal-achievement r) are published"
+    direct_estimate_exists: false
+    agreement: no direct estimate
+    grade: D
+    note: "Hand-tuned (selected by eye for G2_share and self-concept recovery); G1 fails at .3 (rederivation-1 s2), and G1R fails 0/4. The scale cannot fix G1's gap, which comes from goals barely moving (start-to-end rank r .97-1.00): a target the parameter cannot reach."
+    divergence: model limitation
+  SC_A:
+    sources: []
+    published: "K14 DC3 near/far ratio bands (Marsh 2015); -.12 matches neither the far band's centre (-.15) nor the source mean (-.10)"
+    direct_estimate_exists: false
+    agreement: no direct estimate
+    grade: D
+    note: "Hand-set by algebra before any run; structural weights inverted from a regression ratio of noisy tests (a quantity mismatch); off every adopted configuration (read only when SC_V7W 1 and V8E2 0)."
+    divergence: construct mismatch
+  SC_C:
+    sources: []
+    published: "as SC_A"
+    direct_estimate_exists: false
+    agreement: no direct estimate
+    grade: D
+    note: "As SC_A."
+    divergence: construct mismatch
+  # ---------------- influential judgement constants (screen ranking) ---------------------------------------------
+  E_INNER:
+    sources:
+      - {citation: "Cowan (2001). The magical number 4 in short-term memory. Behavioral and Brain Sciences 24(1), 87-114", doi: 10.1017/S0140525X01003922, locator: abstract, read: ABS, via: J3 1.3}
+      - {citation: "Cowan (2014). Working memory underpins cognitive development, learning, and education. Educational Psychology Review 26(2), 197-223", doi: 10.1007/s10648-013-9246-y, locator: "age growth of capacity (PMC4207727)", read: FULL, via: F5 2.2}
+    published: "working-memory capacity about 4 chunks in adults (3-5), lower in children; no source counts the elements an unmastered school component poses"
+    agreement: no direct estimate
+    grade: D
+    note: "E_INNER sets elements per unmastered component (up to 1 + 3 = 4) against a capacity of 3 + .8 b plus age growth (an in-method literal). Only the capacity side has a published scale; the element count is the model's own grain (J3 1.3 caveat)."
+  GAMMA_R:
+    sources: []
+    published: "none: a logit penalty per element above capacity; element-interactivity studies report effects on performance, not a per-element logit"
+    agreement: no direct estimate
+    grade: D
+    note: "Needs a source: an item-level study of accuracy against element count beyond working-memory span at ages 8-11 would size it."
+  GAMMA_L:
+    sources: []
+    published: "none: learning loss per element of overload"
+    agreement: no direct estimate
+    grade: D
+  IDIO_SD:
+    sources:
+      - {citation: "Chang & Wang (2010). Examining testlet effects on the PIRLS 2006 assessment. IEA International Research Conference 2010", doi: null, locator: "Table 3, Var(gamma) .168-.489", read: FULL, via: K44 1.3}
+      - {citation: "Wang & Wilson (2005). The Rasch testlet model. Applied Psychological Measurement 29(2), 126-149", doi: 10.1177/0146621604271053, locator: "conventions: sigma^2 <= .25 negligible, about .5 moderate", read: SECONDARY, via: K44 1.2}
+    published: "person x testlet variance .17-.49 of the ability variance (Grade 4 reading); person x item variance 14-20% of total in G studies (K54)"
+    agreement: different construct
+    grade: C
+    note: "IDIO_SD .35 logit is a person x item residual for each single item, with no testlet structure; the sources size dependence among items sharing a stem or passage. Same family of quantity, different grain."
+  MIS_K:
+    sources: []
+    published: "none: slope of the misconception-answer sigmoid on strength minus share of limit"
+    agreement: no direct estimate
+    grade: D
+    note: "Needs a source: misconception answer rates by attainment on diagnostic items (K43 notes the prevalence-by-attainment data gap)."
+  G_LESSON:
+    sources: []
+    published: "none: lesson gain in share of limit; instruction effects are published as standardised gains, not this scale"
+    agreement: no direct estimate
+    grade: D
+  HELP_PROP:
+    sources:
+      - {citation: "Wood & Wood (1999). Help seeking, learning and contingent tutoring. Computers & Education 33(2-3), 153-169", doi: 10.1016/S0360-1315(99)00030-5, locator: "P(help | error) .27 high vs .11 low prior knowledge", read: FULL, via: J2 1.5}
+    published: "help sought after an error: .27 (higher prior knowledge) and .11 (lower); ages 14-15, algebra tutor"
+    agreement: different construct
+    grade: C
+    note: "HELP_PROP is the base rate of asking when success looks unlikely, before goal terms; the source rate is per error. Wood & Wood is also the source of the tuned H1 rows, so it is a target for this constant, not an independent check."
+  ANSWER_AI_P:
+    sources: []
+    published: "none for the shared quantity: one constant sets the accuracy of an AI's, a friend's and an intrusive parent's handed answer"
+    agreement: no direct estimate
+    grade: D
+    note: "An AI's accuracy on grade-school items is measurable (benchmarks report .9 and above for current models); a friend's or parent's handed-answer accuracy has no source found. Splitting the constant would let the AI part take a published value."
+  EXT_VAL:
+    sources: []
+    published: "none"
+    agreement: no direct estimate
+    grade: D
+  G_UNANCHORED:
+    sources: []
+    published: "none: share of a lesson's gain when it is not encoded; direction from prior-knowledge effects on learning"
+    agreement: no direct estimate
+    grade: D
+  RATE_B:
+    sources:
+      - {citation: 'Koedinger, Carvalho, Liu & McLaughlin (2023), PNAS 120(13),', doi: 10.1073/pnas.2221311120, locator: "between-student SD of learning rate .015 on a typical .1 logit per opportunity", read: FULL, via: K21 3.1}
+      - {citation: "Lee, Lichand, Barnard, Klotz, Thille, Kim & Domingue (2026). Revisiting the regularity of student learning rate. arXiv:2605.01690", doi: null, locator: abstract, read: ABS, via: K21 3.1}
+    published: "between-learner spread of learning rate about 15% of the mean (Koedinger), 'inflates by a median of 118%' on re-analysis (about a third of the mean)"
+    agreement: different construct
+    grade: C
+    note: "RATE_B .3 per SD of capacity (with RATE_V on value) gives a log-rate SD of about .3-.4, i.e. a 30-40% spread: above Koedinger's estimate, near Lee et al.'s. The model's rate multiplies share-of-limit gains, not a logit slope."
+  Q0:
+    sources:
+      - {citation: "Kai, Almeda, Baker, Heffernan & Heffernan (2018). Decision tree modeling of wheel-spinning and productive persistence in skill builders. Journal of Educational Data Mining 10(1)", doi: null, locator: "quitting before the tenth attempt without mastery", read: SECONDARY, via: K4 5.5}
+    published: "about 10% of learner-skill pairs quit without mastery before the tenth attempt (44% of early stops); ASSISTments skill builders"
+    agreement: different construct
+    grade: C
+    note: "Q0 is the per-error stop logit (sigmoid(-4) = 1.8% before other terms); the source is a per-pair share, a pattern the rule can be checked against. The evaluator's design (a) comparison is carried by this rule (fix queue row 12)."
+  Q_RUN:
+    sources:
+      - {citation: "Kai et al. (2018), JEDM 10(1)", doi: null, locator: "as Q0", read: SECONDARY, via: K4 5.5}
+    published: "no per-error-run hazard published; the same per-pair quitting share as Q0"
+    agreement: no direct estimate
+    grade: D
+    note: "Moves completion more than any other screened constant except Q0 (C 4.4); needs a within-session stopping hazard by error run (the stopping-hazard study's question)."
+  REFUTE:
+    sources:
+      - {citation: "Schroeder & Kucera (2022). Refutation text facilitates learning: a meta-analysis of between-subjects experiments. Educational Psychology Review 34(2), 957-987", doi: 10.1007/s10648-021-09656-z, locator: "pooled g", read: ABS, via: L1 row 9}
+    published: "refutation text vs ordinary text, g = .41"
+    agreement: different construct
+    grade: C
+    note: "REFUTE is the weekly proportional cut in misconception strength from a teacher who knows it; the source is a between-subjects effect on learning. Size conversion not derived."
+  NOTICE_K:
+    sources: []
+    published: "none: slope of noticing on span minus distance; spontaneous far transfer is rare in the analogy literature (direction only)"
+    agreement: no direct estimate
+    grade: D
+    note: "Moves one held-out key by 19.7 base SDs (largest single shift in the screen); needs a source on noticing rates by distance."
+  PK0:
+    sources: []
+    published: "none (chunked-route probability at discovery)"
+    agreement: no direct estimate
+    grade: D
+  PROF_RATE:
+    sources: []
+    published: "none (chunked-route proficiency gain per use)"
+    agreement: no direct estimate
+    grade: D
+  PEER_SHARE:
+    sources: []
+    published: "none found as a number: the help-seeking strands (J2, K17) type learners (avoidant, strategic, dependent) and report that strategic help seeking goes to the teacher, but give no share of requests sent to peers"
+    agreement: no direct estimate
+    grade: D
+  SKIP_PAV:
+    sources: []
+    published: "none: performance-avoidance's weight on the logit of leaving assigned work undone; goal-behaviour links are published as zero-order correlations (I2), not logit weights"
+    agreement: no direct estimate
+    grade: D
+  SKIP_MAP:
+    sources: []
+    published: "none (as SKIP_PAV, mastery-approach's weight)"
+    agreement: no direct estimate
+    grade: D
+  SC_MAX:
+    sources: []
+    published: "none: ceiling of a teacher-raised misconception cue"
+    agreement: no direct estimate
+    grade: D
+  TAKEOVER:
+    sources: []
+    published: "none per use; the registry notes one source number for the takeover's length (about 50-60 opportunities) that the rule (exactly 19) does not match, with no citation recorded"
+    agreement: no direct estimate
+    grade: D
+  CARELESS:
+    sources:
+      - {citation: "Baker, Corbett & Aleven (2008). More accurate student modeling through contextual estimation of slip and guess probabilities in Bayesian Knowledge Tracing. ITS 2008, LNCS 5091, 406-415", doi: 10.1007/978-3-540-69132-7_44, locator: abstract, read: ABS, via: C-task 2.2}
+    published: "no single published slip rate; BKT slip is fitted per skill and treated as degenerate above .5"
+    agreement: different construct
+    grade: D
+    note: "CARELESS is an error rate on automated components, raised under performance-approach; BKT slip mixes careless errors with model misfit."
+  ACT_DAYS:
+    sources: []
+    published: "none: recency window (days) weighting anchors at a lesson"
+    agreement: no direct estimate
+    grade: D
+  FAM_LESSON:
+    sources: []
+    published: "none: familiarity added by one lesson"
+    agreement: no direct estimate
+    grade: D
+  SKIP_BASE:
+    sources: []
+    published: "none found: a topic search (homework completion rates at primary age) found only the share of pupils who report doing any homework (NCES Digest, about 96%), not the share of assigned items left undone"
+    agreement: no direct estimate
+    grade: D
+  HARV_BASE:
+    sources: []
+    published: "none: answer harvesting (a deliberate wrong answer to be shown the answer) has no published base rate found"
+    agreement: no direct estimate
+    grade: D
+  HARV_WA:
+    sources: []
+    published: "none (work-avoidance weight on harvesting)"
+    agreement: no direct estimate
+    grade: D
+  AUTOMATED:
+    sources: []
+    published: "none: the share of the limit at which a component counts as automated"
+    agreement: no direct estimate
+    grade: D
+  RG_K:
+    sources: []
+    published: "none: slope of rapid guessing on judged chance; the direction (lower expectancy, more rapid guessing) is sourced (K41 ES13, K35 RG rows)"
+    agreement: no direct estimate
+    grade: D
+  EX0:
+    sources: []
+    published: "none: base logit of an external attribution; no source gives children's base shares of attribution causes as numbers (K4)"
+    agreement: no direct estimate
+    grade: D
+  AB_BETA:
+    sources: []
+    published: "none: self-concept loss per ability-attributed failure"
+    agreement: no direct estimate
+    grade: D
+  HELP_DECAY:
+    sources: []
+    published: "none: daily retention of helplessness after an ability-attributed failure"
+    agreement: no direct estimate
+    grade: D
+  Q_PI:
+    sources: []
+    published: "none: perseverance's weight on the stop logit; perseverance-achievement rho about .26 (Credé et al. 2017, K4 P6) is a target, not this weight"
+    agreement: no direct estimate
+    grade: D
+  MS_W:
+    sources: []
+    published: "none: mindset's weight on the ability cause (secondary reading I2 1.69)"
+    agreement: no direct estimate
+    grade: D
+  STAB_W:
+    sources: []
+    published: "none: stability weight in the attribution softmax (secondary reading I2 1.51)"
+    agreement: no direct estimate
+    grade: D

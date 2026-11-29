@@ -1,0 +1,145 @@
+{
+ "note": "Labels the templates, the issue list and the checks use. GitHub does not create them from this file: a maintainer creates them with `python3 tools/create_labels.py` before the first issue is opened.",
+ "labels": [
+  {
+   "name": "kind:source",
+   "color": "1d76db",
+   "description": "an article or source for a constant, target or mechanism"
+  },
+  {
+   "name": "kind:unsourced-constant",
+   "color": "1d76db",
+   "description": "a constant with no source"
+  },
+  {
+   "name": "kind:target",
+   "color": "1d76db",
+   "description": "a target's estimand, age or fingerprint"
+  },
+  {
+   "name": "kind:target-estimand",
+   "color": "1d76db",
+   "description": "a target short of T1"
+  },
+  {
+   "name": "kind:target-age",
+   "color": "1d76db",
+   "description": "a target whose source is off-age"
+  },
+  {
+   "name": "kind:target-fingerprint",
+   "color": "1d76db",
+   "description": "a target no ablation singles out"
+  },
+  {
+   "name": "kind:rival",
+   "color": "1d76db",
+   "description": "a rival form: build, score or propose"
+  },
+  {
+   "name": "kind:experiment",
+   "color": "1d76db",
+   "description": "a study design to run with real learners"
+  },
+  {
+   "name": "kind:finding",
+   "color": "1d76db",
+   "description": "a finding, its reading, or advice"
+  },
+  {
+   "name": "kind:replication",
+   "color": "1d76db",
+   "description": "a re-run of a committed study"
+  },
+  {
+   "name": "kind:steward",
+   "color": "1d76db",
+   "description": "a data steward's data or run"
+  },
+  {
+   "name": "kind:mechanism-rung",
+   "color": "1d76db",
+   "description": "evidence for a mechanism's next rung"
+  },
+  {
+   "name": "kind:calibration",
+   "color": "1d76db",
+   "description": "fitting or re-fitting settings against the targets (the calibration pass, a band's effect on a fit)"
+  },
+  {
+   "name": "rung:C0",
+   "color": "5319e7",
+   "description": "every term of the mechanism's claim has a source"
+  },
+  {
+   "name": "rung:C1",
+   "color": "5319e7",
+   "description": "written rivals, null, falsification signature, conditions"
+  },
+  {
+   "name": "rung:C2",
+   "color": "5319e7",
+   "description": "switch plus closed-form checks"
+  },
+  {
+   "name": "rung:C3",
+   "color": "5319e7",
+   "description": "rival test: calibrated without harm"
+  },
+  {
+   "name": "rung:C4",
+   "color": "5319e7",
+   "description": "discriminating data test"
+  },
+  {
+   "name": "rung:C5",
+   "color": "5319e7",
+   "description": "flight claim on held-out data"
+  },
+  {
+   "name": "rung:C6",
+   "color": "5319e7",
+   "description": "second dataset or steward run"
+  },
+  {
+   "name": "ladder:T1",
+   "color": "0e8a16",
+   "description": "target ladder: estimand stated"
+  },
+  {
+   "name": "ladder:T5",
+   "color": "0e8a16",
+   "description": "target ladder: on-age"
+  },
+  {
+   "name": "ladder:T6",
+   "color": "0e8a16",
+   "description": "target ladder: discriminating"
+  },
+  {
+   "name": "band-review",
+   "color": "d93f0b",
+   "description": "a band, target, fast target, plant or reference edit; its band review linked (set by a maintainer)"
+  },
+  {
+   "name": "load-bearing",
+   "color": "fbca04",
+   "description": "the entry drives many targets"
+  },
+  {
+   "name": "target-version:patch",
+   "color": "c5def5",
+   "description": "1.0.z: within seed noise, errata only (VERSIONING.md)"
+  },
+  {
+   "name": "target-version:minor",
+   "color": "c5def5",
+   "description": "1.y.0: recalibration, base change, adopted rival, new targets (VERSIONING.md)"
+  },
+  {
+   "name": "target-version:major",
+   "color": "c5def5",
+   "description": "2.0.0: structural change (VERSIONING.md)"
+  }
+ ]
+}

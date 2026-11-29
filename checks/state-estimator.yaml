@@ -1,0 +1,14 @@
+# The state estimator the smoke test checks (checks/estimator_smoke.py), named in one setting: `current`.
+#
+# Checks are named by role, never by version. A new estimator version adds an entry under `estimators` (its
+# pipeline in estimator_smoke.PIPELINES, its reference file, the default it must report) and moves `current` in the
+# same commit as its reference. A change of estimator is a structural change (VERSIONING.md: a major version).
+current: e3
+estimators:
+  e3:
+    label: E3                      # printed in the verdict line: "E3 SMOKE PASSED"
+    pipeline: e3                   # estimator_smoke.PIPELINES key
+    module: estimator              # model/estimator.py
+    default: {attribute: FORGET.name, expected: actr, what: "E3's forgetting law (D0016)"}
+    reference: checks/reference/e3-smoke-actr-seed0-obs0.json
+    job: [ACTR, 0, 0]              # law, seed, OBS_2PL: the scoring job compared with the reference

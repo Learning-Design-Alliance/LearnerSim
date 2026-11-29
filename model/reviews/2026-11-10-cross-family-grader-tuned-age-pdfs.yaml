@@ -1,0 +1,26 @@
+# Cross-family blind grades (PROCESS §47); cross_family_grade.py
+model: openai/gpt-6-sol
+grades:
+- key: DC1_near
+  kind: contested_regrade_new_fulltext
+  clause: dir
+  grade: contested
+  codes:
+  - AGE
+  band_adequacy: admits-null
+  basis: 'The record reports a positive near-path mean in Marsh et al. 2015 Study 2 (+0.048, SE 0.017), but Study 1 reports −0.014 (SE 0.017).
+    Möller et al. 2020 Table 2 instead reports negative near paths: verbal pairs −0.09 (SE 0.034) and −0.11 (SE 0.033), and math/science pairs
+    −0.06 and −0.03 (each SE 0.034); its Table 6 elementary estimates pool all subject pairs rather than isolating near paths. The sources therefore
+    disagree on the claimed non-negative direction, and neither prints an age-appropriate near-path estimate for ages 8.5–10.5; the band [−0.03,
+    0.10] also includes zero.'
+  numbers_checked: agree
+  lifts: AGE
+  read_level: FULL
+  read_note: 1 of 1 papers
+  graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
+  model_family: openai
+  served_model: openai/gpt-6-sol
+  provider: Azure
+  graded_at: '2026-11-10T22:23:43Z'
+  blind: true
+  regrade: true

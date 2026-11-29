@@ -1,0 +1,41 @@
+name: Rung C6 - a second dataset or a steward run
+description: 'Supply the evidence for rung C6: the same claim passes on a second dataset.'
+title: 'C6: <mechanism id> - <what>'
+labels:
+- rung:C6
+- kind:mechanism-rung
+body:
+- type: markdown
+  attributes:
+    value: '**C6 needs:** the same claim passes on a second dataset.
+
+
+      Bring a second dataset, or a data steward who will run the sealed scorer on theirs and return aggregates only (steward/README.md).
+
+
+      The rungs below C6 must already stand (the mechanism''s `certainty.rung` in model/mechanisms.yaml). A rung change needs
+      no model version (VERSIONING.md).'
+- type: input
+  id: mechanism
+  attributes:
+    label: Mechanism id (model/mechanisms.yaml)
+  validations:
+    required: true
+- type: textarea
+  id: claim
+  attributes:
+    label: The C5 claim to repeat (issue or flight)
+  validations:
+    required: true
+- type: textarea
+  id: data
+  attributes:
+    label: The second dataset, or the steward and their data (no rows here)
+  validations:
+    required: true
+- type: textarea
+  id: governance
+  attributes:
+    label: Licence and consent basis of the second dataset
+  validations:
+    required: true

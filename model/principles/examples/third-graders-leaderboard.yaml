@@ -1,0 +1,24 @@
+# Example 1: third graders on eighth-grade content, with a timed practice race and a public class leaderboard.
+# Roadmap section 3's example check ("3rd graders, 8th-grade content"). Prior attainment on the content is not given,
+# so the checker reads it as novice (assumed). Motivation, anxiety and the goal's horizon are unknown.
+pattern:
+  name: "Timed practice race with a class leaderboard"
+  phases:
+    - {name: "Teach the method", principles: [worked-examples]}
+    - {name: "Practice race", principles: [retrieval-practice, competition-leaderboards], features: [timed, public_ranking, points_for_completion]}
+    - {name: "Re-try until 80%", principles: [mastery-learning]}
+intake:
+  age_band: child_6_11
+  setting: class_led
+  time_available: weeks
+  subject: mathematics
+  language_of_instruction: English
+  content_vs_grade: above
+  prior_attainment: unknown
+  content_type: procedures
+  feedback_available: immediate
+  stakes: low
+  motivation_orientation: unknown
+  goal_horizon: unknown
+  anxiety: unknown
+  self_efficacy: unknown

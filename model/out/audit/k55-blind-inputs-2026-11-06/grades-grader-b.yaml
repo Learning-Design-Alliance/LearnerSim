@@ -1,0 +1,62 @@
+# grader-b blind grades, PLAYBOOK 4.4, 2026-11-06. Read: PLAYBOOK 4.4, this folder (INDEX, CLAUSES, two excerpts),
+# Fuchs 2009 (PMC2768320) and Fuchs 2024 (PMC12499653) only. blind: true.
+K55a_near_d:
+  dir:
+    grade: soft
+    codes: [N]   # one RCT, no replication; CI0 applies to the printed Table 5 interval but not to the authors' adjusted test
+    locator: Fuchs 2009 Results (procedural calculations paragraph, "NC tutoring p < .007, d = 0.27"); Table 5; Discussion para on transfer
+    reason: >
+      Direction is secure in the authors' covariate-adjusted ANCOVA (NC tutoring > control, p < .007, no direct work on procedural
+      calculation in NC tutoring), but the printed Table 5 interval [-0.15, 0.68] includes zero and it is one study (n 44 vs 47),
+      so only direction is secure. Strict reading of the CI0/N rule would make it hazy; I grade soft because the significance test
+      is the paper's own inferential test and the interval is from unadjusted means.
+  size:
+    grade: hazy
+    codes: [CI0, N]
+    locator: Fuchs 2009 Table 5 (NCs vs Control, Procedural calculations +0.27 (-0.15 to 0.68)); Table 5 note
+    reason: >
+      The printed interval includes zero and spans -0.15 to 0.68; the effect size is from unadjusted posttest means and pooled SD
+      (Table 5 note), so it is not the quantity the adjusted test judged; single study, no replication.
+  band_note: the point +0.27 is faithful to the paper; the interval is as printed. The clause's d is not pretest-adjusted.
+K55a_near_ratio_dm:
+  dir:
+    grade: soft
+    codes: [N, ID]   # one RCT; researcher-developed outcome tasks; transfer arms received a metacognitive transfer unit
+    locator: Fuchs 2024 Abstract; Table 2 (RQ3 and RQ4 rows: RC Notes 12.148 SE 1.931 p<.001; RC Retell 7.711 SE 2.316 p=.001; WP Solutions 1.4 SE 0.415 p=.001; WP Retell 5.937 SE 1.466 p<.001); Limitations para 1
+    reason: >
+      All four cross-domain transfer contrasts vs control are significant in the pre-specified multilevel models (individual randomisation,
+      n = 221), in both directions; but one study, researcher-developed outcome tasks, and the transfer arms had a 2-week unit teaching
+      the concept of transfer, which the authors say limits the conclusion to instruction that includes it. Clause says "text-structure
+      intervention" alone; the unit is part of the intervention, not an extra.
+  size:
+    grade: hazy
+    codes: [CI0, N, ID]   # CI0 here = no interval at all on any ES or on the ratio (a missing interval, not an interval including zero)
+    locator: Fuchs 2024 Abstract (g values); Table 2 (unstandardised differences and SEs); Study Analysis section ("we do not test the significance of ES differences, which are descriptive")
+    reason: >
+      The ratio is derived, no interval exists for any g or ratio, the authors treat ESs as descriptive, and a ratio of two noisy
+      estimates is wide. From Table 2 raw differences the transfer-over-acquisition ratios are 0.71 (RC Notes), 0.67 (RC Retell),
+      0.25 (WP Solutions), 0.64 (WP Retell): same order but the .30 end moves to .25 and .78 to .71, and the transfer difference on WP
+      Solutions is 1.4 with SE 0.415. The authors themselves say RC.INT-to-WPS transfer is "more complicated" and the acquisition vs
+      transfer difference is significant on three of four outcomes (RQ6; RC Retell ns, p = .074).
+  note_measure_order: >
+    The abstract does not label which g belongs to which subtest. The Discussion fixes it for the transfer values (WP.INT on RC Retell 0.54;
+    RC.INT on WP Retell 0.68; WP.INT RC Notes 0.91), and Table 2 raw differences are consistent with the acquisition values being in the
+    order Notes/Solutions first, Retell second. So the excerpt's pairing assumption holds for 0.91/1.16, 0.54/0.83, 0.68/1.05; the
+    0.41/1.36 pairing is consistent with Table 2 (WP Solutions) but is not stated in words.
+unlisted_clauses: none added
+cannot_grade_from_papers: >
+  K55a_near_d: nothing in the clause set is ungradable. The excerpt's "procedural calculation was being taught in class to every arm"
+  I did not verify beyond the Classroom Mathematics Program section (NC instruction minimal; WP instruction broad).
+excerpt_vs_papers:
+  - >
+    K55a_near_d estimand.instrument says "multi-digit calculation" and the items "not read": the paper uses a two-measure factor score
+    (Double-Digit Mixed Addition and Subtraction, alpha .93; CBM-Computation, 25 second-grade-curriculum items, alpha .95; factor score M 0, SD 1).
+  - >
+    K55a_near_d estimand.estimator says "unspecified" and "whether pretest-adjusted not established": Table 5 note says unadjusted posttest
+    means and pooled SD (Hedges-type correction per Methods), so the ES is not pretest-adjusted, while the significance test is ANCOVA.
+  - >
+    K55a_near_d "post-test at the end of 16 weeks": confirmed (tutoring Nov to second week of March; posttest weeks 3-4 of March).
+  - >
+    K55a_near_ratio_dm estimand.estimator says "the CIs of the g values are not in the record read": the paper prints none for these ESs.
+  - >
+    The excerpt's "(70, 67, 70 completed)" and the random-assignment counts 74/74/73 are consistent with the paper (74/74/73 verified; completion counts not located).

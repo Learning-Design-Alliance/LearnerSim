@@ -1,0 +1,570 @@
+# Follow-up intervention designs, children aged about 8-11 (DESIGNS ONLY)
+#
+# Feeds: model/rival_coupling_fadeout.py (replaces its stand-in
+# sample sizes through an amendment). This file carries no effect sizes, means, p-values or
+# verdicts about any study's results, so that the experiment using it stays blind to results.
+# Several sources print results in their abstracts; they were seen while reading and are
+# deliberately left out. Some titles carry a direction (e.g. 'long-term advantage', 'improves',
+# 'sustained enhancement'); they are cited as published and are not results recorded here.
+#
+# Prior: model/out/ledger/prior-followup-designs-1110.json
+# (committed alone before any search, 47686653).
+
+date: 2026-11-10
+searcher: agent (Claude Opus 5.5), literature-search subagent
+verdict: QUALIFYING-DESIGNS-FOUND
+extension_1: >
+  2026-11-10, after David uploaded Bailey et al. (2020, PSPI) and Hart et al. (2024, Psychol Bull
+  author manuscript). Read in place (Read tool, pages). Hart's manuscript has no per-study table
+  (its study list is the starred reference list, pp. 29-41; per-study data sit in the LDbase
+  supplement, not read). Bailey 2020 is a narrative review with no included-study list. Neither
+  surfaced a new QUALIFYING design: the new in-band leads are PARTIAL (entries marked
+  surfaced_by). No pooled numbers or study results were taken.
+extension_2: '2026-11-10, after David uploaded Gittelman & Feingold (1983). The prior was extended before reading (prior-followup-designs-1110.json
+               extension_2, in an earlier commit). Design fields filled from the PDF: ages, per-arm n at each of four
+               occasions, individual randomisation, intervention and attention-control content, timings (end of 18 weeks;
+               2 and 8 months after), and non-reading measures at all four occasions. It stays PARTIAL under age_note
+               (eligibility 7-13, mean 10.2 years), and now lacks age only. No results are recorded; see the entry''s
+               results_disclosure.
+
+               '
+extension_3: '2026-11-10, after David uploaded nine PDFs: Holmes et al. (2009), Barzagar Nazari & Ebersbach (ACP), Clarke
+               et al. (2010), Blachman et al. (2004), Rittle-Johnson (2006), Star & Rittle-Johnson (2009), McEldoon et
+               al. (2013), and Powell et al. (2021) as both the accepted manuscript and the published version. The prior
+               was extended before any was opened (prior-followup-designs-1110.json extension_3, in an earlier commit).
+               Read in place (Read tool, pages), Method sections only; no PDF was text-searched. Re-classified under classification_rules,
+               old values kept under `superseded` where they changed. PARTIAL -> QUALIFIES: holmes2009-cogmed, clarke2010-reading-comprehension
+               and rittlejohnson2006-promoting-transfer (the one new qualifying mathematics design; its arms are all taught,
+               with no untreated control). Still PARTIAL with design fields filled: blachman2004 (age), barzagarnazari2019
+               (no immediate post-test; the uploaded file is the same paper as the 2019 citation), star2009 (grade 6 above
+               the band) and mceldoon2013 (grade 2 below it). powell2022 stays QUALIFIES and gains its per-arm randomised
+               and post-test n from Powell et al. (2021); the manuscript and the published version agree on every field
+               read. The qualifying count is now thirteen (ten before). No results are recorded; each entry that met results
+               while being read has a results_disclosure.
+
+               '
+verdict_basis: >
+  Ten designs meet all four criteria (children aged about 8-11 at the immediate test, an
+  intervention, an immediate post-test and at least one delayed test weeks to months later,
+  n stated). Four of them measured an untaught or transfer skill at both times (Fuchs 2023
+  transfer tasks; Powell 2022 equal sign, untaught in one arm; Kim 2024 mathematics; Torgesen
+  2007 calculation, occasion to confirm). Twenty-one further designs are PARTIAL (twenty-five designs after extension_1, plus two lists of unopened leads), with what each
+  lacks, plus a list of unopened leads. The earlier "none exists" came from searching the
+  programme's own notes only. (Counts as of the first search; extension_3 moves three PARTIAL designs
+  to QUALIFIES, so thirteen now qualify.)
+
+classification_rules:
+  QUALIFIES: ages ~8-11 at the immediate test (US grades 3-5, NL groep 6-8, UK Years 4-6, Swedish grade 3+); an intervention; an immediate post-test AND >=1 delayed test >=2 weeks later; n per arm or total stated in what was read.
+  PARTIAL: one or more of those missing or not verifiable from what was read (named in `lacks`).
+  delay_threshold_note: delays of 1 week are classed PARTIAL ("below weeks-to-months"); the caller may relax this.
+  age_note: samples straddling the band (grades 2-3, grades 5-6) are PARTIAL unless the immediate test fell within 8-11.
+
+search_log:
+  1_learning_wiki:
+    path: '(72,083 files; read-only clone)'
+    method: ripgrep for timing terms (delayed post-test, retention test, follow-up test/assessment, maintenance test, delayed test, fade-out, one-year follow-up, weeks/months later) -> 1,693 claims; intersected with age/grade terms (grade 3/4/5, third/fourth/fifth grade, primary school, elementary, ages 8-11, Year 4-6) -> 165 claims; titles screened, sources of ~30 opened.
+    yield: Torgesen 2007; James-Burdumy 2010; Bouwer 2018; Barzagar Nazari 2019; Pilli & Aksu 2013; Basar & Gurbuz 2017; Sarac & Tarhan 2017; Tanrikulu & Baysal 2022; Larrain-like small studies; Dietrichson 2021 Campbell review (finder, follow-up meta-analysis K-6).
+  2_programme_notes:
+    path: 'a literature note/'
+    method: ripgrep for age terms within 200 characters of delay terms; design lines only.
+    yield: Bjorklund et al. 1994 (K20 section 4.2); Ziegler & Stern 2014 (K49, grade 6, out of band). K57 is the strand that had concluded none existed.
+  3_databases:
+    europe_pmc: field-restricted queries (ABSTRACT:"delayed posttest"/"retention test"/"follow-up test" AND third-/fourth-/fifth-grade terms; AUTH:"Fuchs LS" with fraction/word-problem/tutoring titles; TITLE fadeout/persistence with Bailey/Hart/Watts). Unrestricted first query returned 33,717 clinical hits and was discarded. Full text XML retrieved for PMC9397034; fullTextXML returned HTTP 500 for PMC11905918 (Hart 2024) and PMC7787577 (Bailey 2020); Hart 2024 reference list read from its PMC HTML page instead.
+    eric_api: queries on Fuchs fraction titles; follow-up/maintenance/long-term/fadeout titles x grades 3-5 x mathematics; Rittle-Johnson retention studies; Education Endowment Foundation reports with follow-up/long-term/delayed; named EEF trials. ERIC full texts (files.eric.ed.gov) read for ED623746, ED628154, ED604271, ED646184, ED646183, ED499018, ED579176, ED638864, ED581125.
+    openalex: used for OA locations and abstracts; returned HTTP 429 on a later search query; fell back to Europe PMC and ERIC. Crossref also returned 429 intermittently (DOIs then taken from ERIC records).
+  finders_used_not_counted:
+    - "Hart, E. R., Bailey, D. H., Luo, S., Sengupta, P., & Watts, T. W. (2024). Fadeout and persistence of intervention impacts on social-emotional and cognitive skills in children and adolescents: A meta-analytic review of randomized controlled trials. Psychological Bulletin. doi:10.1037/bul0000450 (reference list read at PMC11905918 HTML)"
+    - "Powell et al. (2022) JREE, Table 1 (follow-up studies in mathematics intervention)"
+    - "Dietrichson, J., et al. (2021). Targeted school-based interventions ... Grades K-6. Campbell Systematic Reviews. doi:10.1002/cl2.1152 (via wiki claim; full text not opened)"
+    - "Bailey, D. H., Duncan, G. J., Cunha, F., Foorman, B. R., & Yeager, D. S. (2020). Persistence and fade-out of educational-intervention effects. Psychological Science in the Public Interest, 21(2). doi:10.1177/1529100620915848 (full text not retrievable via Europe PMC REST: HTTP 500)"
+
+qualifying:
+
+  - id: fuchs2023-supersolvers-interleaved
+    citation: "Fuchs, L. S., Malone, A. S., Preacher, K. J., Cho, E., Fuchs, D., & Changas, P. (2023). Next-generation fraction intervention and the long-term advantage of interleaved instruction. Exceptional Children, 89(3), 332-352."
+    doi: 10.1177/00144029221135565
+    age_grade: grades 4-5 (US), students with intensive intervention needs in fractions
+    n_randomised: {SSINT_interleaved: 51, SSINT_blocked: 54, control: 53, total: 158}
+    n_posttest: {SSINT_interleaved: 44, SSINT_blocked: 48, control: 50, total: 142}
+    n_followup: {SSINT_interleaved: 22, SSINT_blocked: 22, control: 21, total: 65}
+    n_note: follow-up testing truncated by the March 2020 school closures; 18 further students tested in spring 2021 were excluded from follow-up analysis.
+    randomisation_unit: individual student
+    taught: small-group (dyad) fraction tutoring, Super Solvers, 3 x 40-min sessions/week for 13 weeks (late Oct - mid Feb); arms differ in blocked vs interleaved calculation instruction
+    immediate_test: February-March, at the end of intervention
+    delayed_tests: [{interval: "1 year after intervention ended (late Feb 2020)"}]
+    untaught_related_skill: "transfer measures (Number Line; General Fraction Knowledge), described as transfer across conditions; given at posttest and follow-up. Not strictly untaught."
+    outcome_type: researcher-designed fraction tests (ordering, equivalencies, calculations) plus transfer tasks
+    locator: ERIC ED623746 accepted manuscript, Participants (pp. 11-13), Outcome Measures (p. 13), Procedure
+    status: QUALIFIES
+
+  - id: powell2022-pirate-math-followup
+    citation: "Powell, S. R., Berry, K. A., Fall, A.-M., Roberts, G., Barnes, M. A., Fuchs, L. S., et al. (2022). Does word-problem performance maintain? Follow-up one year after implementation of a word-problem intervention. Journal of Research on Educational Effectiveness. (Original trial: Powell, S. R., Berry, K. A., Fall, A.-M., Roberts, G., Fuchs, L. S., & Barnes, M. A. (2021). Alternative paths to improved word-problem performance. Journal of Educational Psychology, doi:10.1037/edu0000513.)"
+    doi: 10.1080/19345747.2021.1961332
+    age_grade: grade 3 at intervention and immediate test; grade 4 at follow-up; students with mathematics difficulty (<=25th percentile)
+    n_randomised: {PMEQ: 105, PM_alone: 84, BaU: 115, total: 304}
+    n_posttest: {PMEQ: 91, PM_alone: 79, BaU: 114, total: 284}
+    n_followup: {PMEQ: 72, PM_alone: 67, BaU: 90, total: 229}
+    n_source_2021: "Powell et al. (2021), published version (uploaded EBSCO PDF, pp. 901-904): Random Assignment and Attrition, Table 1 (n per arm at randomisation, N = 304), Table 2 header (n per arm at pretest and posttest; only the n columns are recorded). The accepted manuscript (uploaded, pp. 12-15 and Table 1 p. 45) agrees on the 304, the per-arm 105/84/115, the attrition text and the schedule; its Table 2 was not opened. Attrition before posttest: 20 of 304 did not complete the intervention (16 left the school, 2 discontinued for behaviour, 2 protective custody); the paper gives about 1% (BaU), 6% (PM-alone) and 15% (PMEQ) not completing intervention or posttest."
+    randomisation_unit: individual student, allocated to condition within teachers, teachers nested in schools; two cohorts (2016-17, 2017-18)
+    taught: "one-to-one word-problem schema tutoring outside regular maths lessons, 3 sessions/week x 30 min for 16 weeks (third week of October to third week of March); 51 sessions planned, 45-51 counted as complete; mean sessions completed 47.7 (range 41-50) PMEQ and 47.4 (range 38-50) PM-alone, about 23.8 and 23.7 hours. Five activities per session (math fact flashcards; Equation Quest or Pirate Crunch; Buccaneer Problems schema instruction; Shipshape Sorting; Jolly Roger Review). PMEQ gets Equation Quest, 2-5 min/session on the equal sign as 'the same as' and solving equations with a balance scale and manipulatives; PM-alone gets Pirate Crunch instead, 2-5 min of review of time, money, geometry, perimeter, area, place value and fractions, with no equal-sign or word-problem content. Schemas introduced: Total (session 5), Difference (17), Change (34). BaU: regular classroom maths only (GO Math!, Investigations, or Motivation Math), with no schema instruction or explicit equal-sign teaching reported by teachers."
+    superseded:
+      - {date: "2026-11-10", n_randomised: {total: 304, per_arm: "not read (three arms: Pirate Math Equation Quest, Pirate Math alone, business-as-usual)"}, randomisation_unit: "individual student, blocked by classroom teacher; two cohorts (2016-17, 2017-18)", taught: "one-to-one word-problem schema tutoring, 45-51 sessions x 30 min, 3/week for 16 weeks; PMEQ adds 2-5 min/session on the equal sign and equation solving, PM-alone gets review of other topics instead"}
+    results_disclosure: "Powell et al. (2021) published p. 902 Table 2 prints pretest and posttest means and SDs beside the n columns; they were seen while reading the n and are not recorded. The p. 901 attrition paragraph reports baseline-equivalence statistics; not recorded."
+    immediate_test: 4-6 days after the last session, over three weeks (late March - mid April)
+    delayed_tests: [{interval: "6-12 months after posttest (grade 4, testing October onward over ~6 months)"}]
+    untaught_related_skill: "equal-sign understanding and open equations, measured at posttest and follow-up; taught only in the PMEQ arm, so untaught neighbours for the PM-alone arm"
+    outcome_type: researcher-designed word-problem, equal-sign and open-equation measures (follow-up battery limited to these three)
+    locator: ERIC ED628154 accepted manuscript, Participants (p. 14-15), Procedure, Table 2, Limitations (p. 30)
+    status: QUALIFIES
+
+  - id: torgesen2007-closing-reading-gap
+    citation: "Torgesen, J., Schirm, A., Castner, L., Vartivarian, S., Mansfield, W., Myers, D., Stancavage, F., Durno, D., Javorsky, R., & Haan, C. (2007). National Assessment of Title I, Final Report, Volume II: Closing the Reading Gap (NCEE 2008-4013). Washington, DC: IES."
+    doi: none (ERIC ED499018)
+    age_grade: grades 3 and 5 struggling readers (two cohorts)
+    n: {consented: 779, analytic_grade3_cohort: 328, analytic_grade5_cohort: 399, per_arm: "not read"}
+    randomisation_unit: "two-level: 50 schools randomised to one of four interventions; within schools, eligible students randomised to treatment or control (individual)"
+    taught: small-group (3 students) remedial reading, four programmes, ~90 hours, 5 days/week, Nov 2003 - May 2004
+    immediate_test: end of the intervention year (spring 2004; interim report ED491144)
+    delayed_tests: [{interval: "one year after the interventions ended (spring 2005)"}]
+    untaught_related_skill: "WJ-III Calculation (mathematics, not taught) and WJ-III Spelling reported in Appendix E; measurement occasion of Appendix E to be confirmed in the report"
+    outcome_type: standardised reading tests (word attack, word identification, fluency, passage comprehension) and state test (PSSA)
+    locator: ERIC ED499018, Executive Summary (eligibility pp. xiii-xiv), Appendix E Table E.1 (sample sizes)
+    status: QUALIFIES
+
+  - id: jamesburdumy2010-reading-comprehension
+    citation: "James-Burdumy, S., Deke, J., Lugo-Gil, J., Carey, N., Hershey, A., Gersten, R., Newman-Gonchar, R., Dimino, J., Haymond, K., & Faddis, B. (2010). Effectiveness of Selected Supplemental Reading Comprehension Interventions: Findings From Two Student Cohorts (NCEE 2010-4015). Washington, DC: IES."
+    doi: none (ERIC ED579176)
+    age_grade: grade 5 (cohort 1 followed into grade 6)
+    n: {cohort1: "10 districts, 89 schools, 268 teachers, 6,349 fifth-grade students", cohort2: "61 schools, 182 teachers, 4,142 students", per_arm: "not read (4 curricula + control)"}
+    randomisation_unit: school
+    taught: supplemental reading comprehension curricula (Project CRISS, ReadAbout, Read for Real, Reading for Knowledge) across the grade-5 year
+    immediate_test: end of grade 5 (post-test)
+    delayed_tests: [{interval: "one year after implementation ended (cohort 1 in grade 6)"}]
+    untaught_related_skill: "ETS social studies and science reading comprehension tests at post-test and follow-up (content-area comprehension; not an untaught skill in the strict sense)"
+    outcome_type: standardised reading comprehension (GRADE) plus ETS content-area comprehension
+    locator: ERIC ED579176, Executive Summary pp. xxiii-xxv; Chapter IV (post-test vs follow-up)
+    status: QUALIFIES
+
+  - id: kim2024-more-time-to-transfer
+    citation: "Kim, J. S., Gilbert, J. B., Relyea, J. E., Rich, P., Scherer, E., Burkhauser, M. A., et al. (2024). Time to transfer: Long-term effects of a sustained and spiraled content literacy intervention in the elementary grades. Developmental Psychology."
+    doi: 10.1037/dev0001710
+    age_grade: intervention grades 1-3; immediate test spring grade 3 (age ~8-9); follow-up end of grade 4
+    n: {treatment_schools: 15, control_schools: 15, treatment_students: 1587, control_students: 1283, total: 2870}
+    randomisation_unit: school (cluster RCT)
+    taught: content-literacy lessons (Model of Reading Engagement), science vocabulary and topic schemas, plus summer wide reading; control received grade-3 lessons only
+    immediate_test: spring grade 3 (May 2021)
+    delayed_tests: [{interval: "14 months later, end of grade 4"}]
+    untaught_related_skill: "MAP mathematics (untaught, far transfer) and domain-general MAP reading comprehension, at grade 3 and grade 4"
+    outcome_type: researcher vocabulary measures; standardised MAP reading and mathematics
+    locator: ERIC ED638864 (EdWorkingPaper 23-769), Abstract, Method (pp. ~20-24)
+    status: QUALIFIES
+
+  - id: wolff2011-2016-swedish-grade3
+    citation: "Wolff, U. (2011). Effects of a randomised reading intervention study: An application of structural equation modelling. Dyslexia, 17(4), 295-311. Wolff, U. (2016). Effects of a randomized reading intervention study aimed at 9-year-olds: A 5-year follow-up. Dyslexia, 22(2), 85-100."
+    doi: [10.1002/dys.438, 10.1002/dys.1529]
+    age_grade: grade 3, Sweden (~9 years)
+    n_randomised: {intervention: 57, control: 55, total: 112}
+    n_5yr_followup: {intervention: 47, control: 37}
+    randomisation_unit: individual student
+    taught: one-to-one phonics-based tutoring (phoneme/grapheme mapping, reading comprehension, reading speed), daily for 12 weeks
+    immediate_test: immediately after the intervention
+    delayed_tests: [{interval: "1 year"}, {interval: "5 years"}]
+    untaught_related_skill: "not identified from abstracts (outcomes are reading-related skills, all targeted); working memory measured at 5 years"
+    outcome_type: standardised reading, spelling, phoneme awareness tests
+    locator: Europe PMC abstracts (DOI search)
+    status: QUALIFIES
+
+  - id: okordi2022-edia-maths
+    citation: "Ökördi, R., & Molnár, G. (2022). Computer-based intervention closes learning gap in maths accumulated in remote learning. Journal of Intelligence, 10(3), 58."
+    doi: 10.3390/jintelligence10030058
+    age_grade: grades 3-4, Hungary, aged 9-11
+    n_analytic: {grade3_pairs: 207, grade4_pairs: 198, total_children: 810}
+    randomisation_unit: "individual: each child matched with a classmate on pre-test score, then one of the pair randomly assigned to intervention (propensity-score matched pairs within class)"
+    taught: online game-based maths reasoning programme (multiplication, division, word problems), 4-6 weeks in school hours
+    immediate_test: post-test at the end of the programme
+    delayed_tests: [{interval: "3 months after the programme ended (end of school year)"}]
+    untaught_related_skill: no (subtests are programme content)
+    outcome_type: computer-based multiplication/division/word-problem test (eDia)
+    locator: PMC9397034 full text, Methods (Participants, Instruments, Procedures)
+    status: QUALIFIES
+
+  - id: bouwer2018-tekster
+    citation: "Bouwer, R., Koster, M., & van den Bergh, H. (2018). Effects of a strategy-focused instructional program on the writing quality of upper elementary students in the Netherlands. Journal of Educational Psychology, 110(1), 58-71."
+    doi: 10.1037/edu0000206
+    age_grade: grades 4-6 (mean ages 9.4, 10.4, 11.5)
+    n: {group1_students: 688, group1_teachers: 31, group2_students: 732, group2_teachers: 45, schools: 27, classes: 60}
+    randomisation_unit: school assigned to Group 1 or 2 by region (holiday calendar); only the middle region randomised (quasi-experimental switching replication)
+    taught: Tekster strategy-focused writing programme, 16 lessons, 2/week over 8 weeks
+    immediate_test: M2, end of the first 8-week phase
+    delayed_tests: [{interval: "8 weeks (M3) for Group 1; Group 2 is treated in that interval, so no concurrent untreated control at M3"}]
+    untaught_related_skill: no; writing assessed in three genres (descriptive, narrative, persuasive)
+    outcome_type: rated writing quality on multiple tasks
+    locator: Utrecht repository accepted manuscript (dspace.library.uu.nl handle 1874/367564), Method (Participants; Assignment of schools to groups); OpenAlex abstract
+    status: QUALIFIES
+
+  - id: vankeer2004-reading-strategies
+    citation: "Van Keer, H. (2004). Fostering reading comprehension in fifth grade by explicit instruction in reading strategies and peer tutoring. British Journal of Educational Psychology, 74, 37-70."
+    doi: 10.1348/000709904322848815
+    age_grade: grade 5, Flanders
+    n: {students: 454, teachers: 22, schools: 19, arms: "3 experimental (STRAT, STRAT+same-age, STRAT+cross-age tutoring) + matched control; per-arm n not in abstract"}
+    randomisation_unit: none (quasi-experimental, class/teacher level)
+    taught: explicit reading-strategy instruction with peer-tutoring practice, whole school year
+    immediate_test: post-test at end of the school year
+    delayed_tests: [{interval: "retention test; interval not stated in abstract (PDF needed)"}]
+    untaught_related_skill: not stated in abstract
+    outcome_type: standardised reading comprehension test
+    locator: Europe PMC / ERIC EJ695665 abstract
+    status: QUALIFIES
+    caveat: delay interval and per-arm n need the PDF
+
+  - id: pilli2013-frizbi
+    citation: "Pilli, O., & Aksu, M. (2013). The effects of computer-assisted instruction on the achievement, attitudes and retention of fourth grade mathematics students in North Cyprus. Computers & Education. (volume and pages not verified here)"
+    doi: 10.1016/j.compedu.2012.10.010
+    age_grade: grade 4, North Cyprus
+    n: {experimental: 29, control: 26, total: 55}
+    randomisation_unit: none (quasi-experimental, intact classes)
+    taught: "computer-assisted mathematics instruction (Frizbi Mathematics 4): multiplication, division, fractions units"
+    immediate_test: achievement post-test after the units
+    delayed_tests: [{interval: "4 months after the intervention"}]
+    untaught_related_skill: no
+    outcome_type: researcher-made unit achievement/retention tests
+    locator: learning-wiki claim frizbi-retention-multiplication-division-not-fractions (source entry)
+    status: QUALIFIES
+
+partial:
+
+  - id: fyfe2014-instruct-solve
+    citation: "Fyfe, E. R., DeCaro, M. S., & Rittle-Johnson, B. (2014). An alternative time for telling: When conceptual instruction prior to problem solving improves mathematical knowledge. British Journal of Educational Psychology, 84(3), 502-519. (SREE 2013 abstract ERIC ED563040.)"
+    doi: 10.1111/bjep.12035
+    age_grade: grades 2-3 (ages ~7-9)
+    n: {total: 183, classrooms: 12, arms: "instruct-solve vs solve-instruct; per-arm n not read"}
+    randomisation_unit: individual
+    taught: mathematical equivalence, one session (conceptual instruction + exploratory problem solving)
+    immediate_test: post-test after the session
+    delayed_tests: [{interval: "2 weeks"}]
+    untaught_related_skill: "conceptual and procedural knowledge measured separately (Rittle-Johnson lab design); which was taught differs by phase"
+    outcome_type: researcher-designed procedural/conceptual knowledge assessments
+    locator: ERIC ED563040 description
+    lacks: sample straddles the 8-year floor (grade 2 half below band); per-arm n not read
+
+  - id: rittlejohnson2006-promoting-transfer
+    citation: "Rittle-Johnson, B. (2006). Promoting transfer: Effects of self-explanation and direct instruction. Child Development, 77(1), 1-15."
+    doi: 10.1111/j.1467-8624.2006.00852.x
+    age_grade: "grades 3-5 (US), urban parochial school; final sample 42 third, 22 fourth and 21 fifth graders. Ages are not printed in the Method; grades 3-5 are inside the band by the file's rule."
+    population: "children solving fewer than half of the mathematical-equivalence pretest problems correctly (121 recruited; 35 excluded for scoring half or more, 1 for missing the pretest)"
+    n_randomised: {instruct_explain: 21, instruct_no_explain: 22, invent_explain: 22, invent_no_explain: 20, total: 85}
+    n_posttest: {total: 85, note: "immediate posttest in the intervention session; no attrition stated"}
+    n_delayed: {total: 77, per_arm: "not read", note: "8 participants (9%) absent on the day of the delayed posttest, mostly from a flu outbreak; how they were treated in analysis is in the 'Treatment of Missing Data' paragraph, which continues past the page read"}
+    randomisation_unit: "individual child, randomly assigned to one of four conditions (2 x 2: instruction vs invention x self-explanation prompts vs none); grades evenly distributed across conditions"
+    taught: "one one-to-one session of about 40 min with one of two experimenters, on a laptop: eight mathematical-equivalence problems (e.g. 4+9+6 = 4+_) with accuracy feedback and the correct answer. Instruction arms were taught an add-subtract procedure on the first two problems; invention arms were told to think of a new way to solve them. On the remaining six, self-explanation arms explained how and why a correct and an incorrect answer from two other children were reached; no-explain arms saw the correct answer only."
+    control: "none untreated: all four arms solve the same problems with feedback; the comparisons are between taught arms"
+    immediate_test: "written pretest in class, then within 1 week the intervention session, immediately followed by a verbal-report posttest and the individual paper-and-pencil posttest in the same room"
+    delayed_tests: [{interval: "approximately 2 weeks after the intervention, as a group in the classroom"}]
+    untaught_related_skill: "procedural transfer problems (six unfamiliar formats: no repeated addend, blank on the left, or subtraction) and a five-item conceptual-knowledge assessment (meaning of the equal sign; structure of equations; Table 1), neither taught in any arm; both given at immediate and delayed posttest. The pretest carried the conceptual items and four of the eight procedural problems (two learning, two no-repeated-addend transfer)"
+    outcome_type: researcher-designed procedural learning, procedural transfer and conceptual-knowledge measures
+    locator: "uploaded PDF (David, 2026-11-10), pp. 4-6 of the article (Method: Participants, Design, Materials, Procedure, Coding, start of Treatment of Missing Data)"
+    lacks: "nothing under the rule; caveat for the fade-out study: no untreated control and per-arm n at the delayed test not read"
+    status: QUALIFIES
+    status_history: [{date: "2026-11-10", status: PARTIAL, lacks: "delay interval and per-arm n not in abstract (closed access; PDF needed)", locator: abstract}]
+    superseded:
+      - {date: "2026-11-10", design_read: "grades 3-5, ages 8-11, n = 85, 2 x 2 conditions (instruction vs invention x self-explanation vs none), individual; procedural learning, retention (\"remember\") and transfer, plus an independent conceptual-knowledge measure (untaught neighbour)", lacks: "delay interval and per-arm n not in abstract (closed access; PDF needed)"}
+    results_disclosure: "Design fields only. Page 3 of the article (end of the introduction, read to reach the Method) and Table 2 on p. 6 (frequencies of procedures used at pretest, intervention, posttest and delay, pooled across conditions) were seen; none of it is recorded. Ages 8-11 in the superseded design_read came from the abstract, not the Method, which prints grades only."
+
+  - id: mceldoon2013-self-explanation
+    citation: "McEldoon, K. L., Durkin, K. L., & Rittle-Johnson, B. (2013). Is self-explanation worth the time? A comparison to additional practice. British Journal of Educational Psychology. (volume and pages not verified here)"
+    doi: 10.1111/j.2044-8279.2012.02083.x
+    age_grade: "grades 2-4 (US), two urban parochial schools; final sample 34 grade 2, 23 grade 3, 12 grade 4; mean age 8.8 years, range 7.4-10.7 (Method, Participants)"
+    population: "students struggling with mathematical equivalence: 167 consented; 108 scoring under 85% on the pretest were randomised; inclusion then tightened to 75% or less on the procedural items (80 students), and 11 more were dropped (3 interrupted sessions, 1 extra maths tutoring, 1 tutored twice, 6 absent for the retention test)"
+    n_randomised: {total: 108, per_arm: "not printed for the 108"}
+    n_analysed: {control: 17, self_explain: 21, additional_practice: 31, total: 69, note: "the final sample, present at pretest, post-test and retention test; per-grade split by arm is printed (control 10/5/2, self-explain 8/8/5, additional practice 16/10/5 for grades 2/3/4)"}
+    randomisation_unit: individual student, randomly assigned to one of three conditions
+    taught: "one one-to-one session of about 50 min with one of three experimenters, a few weeks after the class pretest: all were taught an add-subtract procedure on two mathematical-equivalence problems, then solved 6 (control, self-explain) or 12 (additional practice) problems with answer feedback; the self-explain arm explained how and why a correct and an incorrect answer from hypothetical students were reached"
+    control: "taught the same procedure and solved the same six problems with feedback, without self-explanation prompts (shortest time on task)"
+    immediate_test: "in the same session, after a backward digit-span task"
+    delayed_tests: [{interval: "a 30-min whole-class retention test on average 2 weeks after all students in the class completed the intervention"}]
+    untaught_related_skill: "conceptual knowledge (meaning of the equal sign; allowable equation structures), not instructed in any arm, and procedural transfer items (subtraction, or blank on the left), at pretest, immediate post-test and retention test; a far-transfer subscale was given at the retention test only"
+    outcome_type: researcher-designed conceptual and procedural knowledge assessments (Rittle-Johnson, Matthews, Taylor & McEldoon 2011), isomorphic forms at pre and at post/retention
+    locator: "uploaded PDF (David, 2026-11-10), pp. 4-7 (Methods: Participants, Design, Materials, Procedure, Coding)"
+    lacks: "age: range 7.4-10.7 and about half the sample in grade 2, so the sample straddles the 8-year floor (age_note). Otherwise met: intervention, immediate post-test, ~2-week retention test, n per arm in the analysed sample. The 2-week interval is an average, at the threshold."
+    status: PARTIAL
+    superseded:
+      - {date: "2026-11-10", design_read: "grades 2-4, n = 69, three arms (self-explain, additional practice, control), individual random assignment; pre-test, brief session, post-test and retention test; conceptual and procedural knowledge", lacks: "retention interval and per-arm n not in abstract; sample straddles the 8-year floor"}
+    results_disclosure: "Design fields only. The Materials paragraph (p. 5) says how the far-transfer subscale performed across conditions, and the Procedure (p. 7) prints a time-on-task comparison test between conditions; both were seen and neither is recorded beyond 'shortest time on task' for the control, which is a dose field."
+
+  - id: star2009-compare-estimation
+    citation: "Star, J. R., & Rittle-Johnson, B. (2009). It pays to compare: An experimental study on computational estimation. Journal of Experimental Child Psychology. (volume and pages not verified here)"
+    doi: 10.1016/j.jecp.2008.11.004
+    age_grade: "School A: 69 fifth graders, mean 10.6 years (range 10.0-11.4). School B: 45 fifth graders, mean 10.7 (10.0-11.8), and 46 sixth graders, mean 11.8 (11.0-13.1) (Method, Participants; author manuscript pagination p. 10)"
+    n_enrolled: {total: 160, note: "69 + 45 + 46; 3 dropped for missing more than one intervention session"}
+    n_analysed: {compare: 82, sequential: 75, total: 157, note: "per-grade split by arm not printed in the Method; attrition at the retention test not stated in the Method"}
+    randomisation_unit: "students randomly paired within class, then pairs randomly assigned to condition, about equal numbers of pairs per condition in each class (pair is the unit)"
+    taught: "one week of regular maths lessons replaced: Monday 30-min pretest and 10-min introduction to estimation and the 'trunc' strategy; Tuesday to Thursday partner work on worked-example packets for estimating multi-digit multiplication (round one, round both, trunc), with explanation prompts, brief homework, a scripted lesson on proximity (Wednesday) and a 10-min integrative lesson (Thursday). Compare arm: 15 sets of side-by-side worked examples (32 examples) with compare-and-contrast questions. Sequential arm: the same 32 examples one per page with one reflection question each."
+    control: "active: the sequential arm (same strategies, examples and number of prompts, no side-by-side comparison); no untreated control"
+    immediate_test: "Friday of the intervention week (posttest, same assessment as pretest)"
+    delayed_tests: [{interval: "two weeks after the posttest (retention test, same assessment)"}]
+    untaught_related_skill: "procedural transfer problems (six, e.g. decimals and division, where the taught problems were integer multiplication), a flexibility assessment and ten conceptual-knowledge items, all at pretest, posttest and retention. Concepts of estimation were touched by the Thursday integrative lesson in both arms, so conceptual knowledge is not strictly untaught."
+    outcome_type: researcher-designed procedural (familiar and transfer, plus mental estimation), flexibility and conceptual knowledge assessments
+    locator: "uploaded author manuscript (David, 2026-11-10), manuscript pp. 10-15 (Method: Participants, Design, Materials, Procedure, Coding)"
+    lacks: "age: the 46 sixth graders (11.0-13.1) put the sample over the upper edge (age_note). The 114 fifth graders (10.0-11.8) are in band, but their per-arm n is not printed in the Method. Otherwise met: intervention, immediate posttest, 2-week retention test, n per arm."
+    status: PARTIAL
+    superseded:
+      - {date: "2026-11-10", design_read: "grades 5-6, N = 157, compare vs sequential reflection, classroom context; post-test and retention test; flexibility and conceptual knowledge", lacks: "ages 10-12 straddle the upper edge; retention interval, unit of randomisation and per-arm n not read"}
+
+  - id: holmes2009-cogmed
+    citation: "Holmes, J., Gathercole, S. E., & Dunning, D. L. (2009). Adaptive training leads to sustained enhancement of poor working memory in children. Developmental Science, 12, F9-F15."
+    doi: 10.1111/j.1467-7687.2009.00848.x
+    age_grade: "children aged 8-11 at screening (routine screening of 345 children aged 8 to 11 in six schools in north-east England); adaptive arm mean age 10 y 1 m, non-adaptive arm mean 9 y 9 m (Method, Participants)"
+    population: "scored at or below the 15th centile on two verbal working-memory tests (AWMA listening recall and backward digit recall)"
+    n_reported: {adaptive: 22, non_adaptive: 20, note: "'data are reported for' children who completed each version; n allocated and n lost are not printed in the Method"}
+    n_posttest: {adaptive: 22, non_adaptive: 20}
+    n_followup_6_months: {adaptive: "re-tested; n not printed in the Method", non_adaptive: "not re-tested"}
+    randomisation_unit: "none: the adaptive and non-adaptive programmes were implemented in separate schools (allocation by school, method not stated; schools were not told two versions existed)"
+    taught: "Cogmed computerised working-memory training in school, about 35 min a day on at least 20 days over 5-7 weeks, 115 trials a day across eight of ten tasks (one task swapped every fifth day), in small groups of 4-8 supervised by a paid research associate; adaptive version matches difficulty to the child's span trial by trial"
+    control: "non-adaptive version of the same programme, difficulty fixed at two items per trial throughout, same motivational features"
+    immediate_test: "within one week of finishing training (pre-training assessments within one week before training)"
+    delayed_tests: [{interval: "6 months after training ceased, adaptive arm only: one test of each working-memory component and all other measures"}]
+    untaught_related_skill: "WOND Mathematical Reasoning and WORD Basic Reading (attainment, not trained), and WASI verbal and performance IQ, at pre and post in both arms and at 6 months in the adaptive arm. A practice-effects group of 25 children aged 8-11 took the working-memory tests twice 6 weeks apart. Three AWMA subtests (nonword recall, mazes memory, odd-one-out) were added at post only; a following-instructions task was also given."
+    outcome_type: standardised working-memory battery (AWMA), following-instructions task, WASI IQ, WORD reading, WOND mathematical reasoning
+    locator: "uploaded PDF (David, 2026-11-10), pp. F2-F3 (Method: Participants, Procedure, Pre- and post-training assessments, Ability measures, WM training)"
+    lacks: "nothing under the rule (ages 8-11, an intervention, a post-test within a week, a 6-month delayed test, n per arm stated). Caveats for the fade-out study: allocation by school, not randomised; only the adaptive arm was followed up, so there is no comparison arm at 6 months; follow-up n not printed in the Method. Working-memory training, not a mathematics intervention: mathematics is an untrained measure."
+    status: QUALIFIES
+    status_history: [{date: "2026-11-10", status: PARTIAL, lacks: "age, n per arm and which arms were followed up are not in the abstract (closed access; PDF needed)", locator: abstract}]
+    superseded:
+      - {date: "2026-11-10", design_read: "children with low working memory, adaptive vs non-adaptive training; working memory, IQ and attainment before and after training and at 6 months; mathematics (untrained) measured at follow-up", lacks: "age, n per arm and which arms were followed up are not in the abstract (closed access; PDF needed)"}
+    results_disclosure: "Design fields only. The Method (p. F3) prints test-retest means, SDs and t-tests for the 25-child practice-effects group; they were seen and are not recorded."
+
+  - id: clarke2010-reading-comprehension
+    citation: "Clarke, P. J., Snowling, M. J., Truelove, E., & Hulme, C. (2010). Ameliorating children's reading-comprehension difficulties: A randomized controlled trial. Psychological Science, 21(8), 1106-1116."
+    doi: 10.1177/0956797610375449
+    age_grade: "Year 4 (England), 8- to 9-year-olds at screening, 23 schools in Yorkshire (Method, Participants); the immediate test came 20 weeks into the intervention"
+    population: "poor comprehenders: lowest listening-comprehension scores in class with age-appropriate spelling and nonverbal ability (standard scores > 80), then the largest NARA II comprehension vs TOWRE fluency discrepancies; reading accuracy > 85 where possible, relaxed to > 80 for 18 children"
+    n_randomised: {total: 160, per_arm: "40 each if allocation was balanced (8 children per school in 20 schools, randomly assigned to four conditions); the per-arm split is not printed in the Method pages read"}
+    n_posttest_followup: "not read (participant flow is in Supplemental Figure S1, not opened)"
+    randomisation_unit: "individual child, within school (8 per school, 20 schools); all three interventions delivered by the same teaching assistant in each school"
+    taught: "three programmes (text comprehension TC; oral language OL; combined COM), each 3 x 30-min sessions a week (two in pairs, one individual) for 20 weeks, 30 hours per child, delivered by teaching assistants after 3.5 days' training with fortnightly refreshers. TC: metacognitive strategies, reciprocal teaching with text, inferencing from text, written narrative. OL: vocabulary (60 words, one per session), reciprocal teaching with spoken language, figurative language, spoken narrative. COM: half TC and half OL components."
+    control: "waiting-list control, no additional teaching beyond standard classroom instruction"
+    immediate_test: "Time 3, after 20 weeks of intervention (Time 1 pretest; Time 2 after 10 weeks)"
+    delayed_tests: [{interval: "Time 4, about 11 months after the intervention finished"}]
+    untaught_related_skill: "WIAT II Numerical Operations (arithmetic, untaught in every arm) at Times 1-4, included to test specificity. Vocabulary: WASI Vocabulary at Times 1, 3 and 4, and a bespoke test of 16 taught and 8 nontaught words (taught directly only in OL and COM, so a neighbour for TC); the bespoke test's occasions are not stated in the paragraph read."
+    outcome_type: standardised reading comprehension (NARA II at Times 1-4; WIAT II at Times 1, 3, 4), vocabulary, arithmetic
+    locator: "uploaded PDF (David, 2026-11-10), pp. 1107-1109 (Method: Design, Participants, Measures, Interventions)"
+    lacks: "nothing under the rule (Year 4, intervention, immediate post-test, 11-month follow-up, n stated). Per-arm n at post-test and follow-up not read (Supplemental Figure S1)."
+    status: QUALIFIES
+    status_history: [{date: "2026-11-10", status: PARTIAL, lacks: "age and n not in abstract (PDF needed)", locator: abstract}]
+    superseded:
+      - {date: "2026-11-10", design_read: "RCT, three interventions (text comprehension, oral language, combined) + untreated control; pre, mid, post and 11-month follow-up; expressive vocabulary measured (taught in the oral-language arms only, so a neighbour for the text-comprehension arm)", lacks: "age and n not in abstract (PDF needed)"}
+    results_disclosure: "Design fields only. The abstract on the first page of the PDF (p. 1106) states results for the interventions at post-test and follow-up and for vocabulary; it was seen while reaching the Method and none of it is recorded."
+    surfaced_by: [search-1, Bailey2020 Box 2 (describes the sample as upper elementary; no n given)]
+
+  - id: blachman2004-reading-remediation
+    citation: "Blachman, B. A., Schatschneider, C., Fletcher, J. M., Francis, D. J., Clonan, S. M., Shaywitz, B. A., & Shaywitz, S. E. (2004). Effects of intensive reading remediation for second and third graders and a 1-year follow-up. Journal of Educational Psychology, 96(3), 444-461."
+    doi: 10.1037/0022-0663.96.3.444
+    age_grade: "grades 2 and 3 (US, 11 schools); screening excluded children above 8 years 11 months; mean age at entry 7.95 (SD 0.49) treatment and 7.82 (SD 0.57) control (Table 1, 'pretest only' rows). The posttest came about 8 months later, so the sample spans roughly 7 to 9.5 at the immediate test."
+    population: "children with standard scores below 90 on WRMT-R Word Identification or Word Attack and on Basic Skills, Verbal IQ >= 80; right-handed (neuroimaging component), English as first language"
+    n_randomised: {treatment: 48, control: 41, total: 89, note: "randomised within school, grade and gender before consent; 11 boys removed beforehand to balance sex for the imaging study"}
+    n_analysed: {treatment: 37, control: 32, total: 69, note: "after pre-consent losses (declines, moves, ineligibility) and 2 children moved from treatment to control (metal dental work, MRI-ineligible); no attrition thereafter, so 37/32 at pretest, posttest and 1-year follow-up"}
+    randomisation_unit: individual child, stratified by school, grade and gender
+    taught: "one-to-one tutoring, 50 min a day, 5 days a week, end of September to beginning of June (mean 126 sessions, about 105 hours), by 12 certified teachers, replacing school remedial reading: five-step lessons (sound-symbol review, phoneme analysis and blending with sound boards, fluency with regular and high-frequency words, oral reading of controlled and trade texts, dictation), six levels of syllable types"
+    control: "whatever remedial reading the schools provided (23 of 32 in small groups, mean 104 sessions, about 77 hours; 9 received none) plus classroom reading"
+    immediate_test: "posttest at the beginning of June, end of the tutoring year; a skills battery also every 10 weeks"
+    delayed_tests: [{interval: "1 year after the posttest (June of the follow-up year), with the skills battery four times in that year"}]
+    follow_up_year: "no project tutoring; 19 of 37 treatment and 20 of 32 control children received school remedial reading"
+    untaught_related_skill: "WJ-R Calculation and Applied Problems (mathematics, included as a control for specificity), at pretest, posttest and 1-year follow-up in both arms"
+    outcome_type: standardised reading, spelling and mathematics (WRMT-R, GORT-3, WRAT-3 Spelling, WJ-R), plus a nonnormed skills battery (phonological processing, word reading, efficiency, spelling dictation)
+    locator: "uploaded EBSCO PDF (David, 2026-11-10), pp. 445-450 (Method: participants, Measures, Procedures: Treatment Year, Control Group Instruction, Follow-Up Year)"
+    lacks: "age: grades 2-3 with mean entry age 7.9 and an upper limit of 8 y 11 m, so the sample straddles the 8-year floor at the immediate test (age_note). Every other criterion is met."
+    status: PARTIAL
+    superseded:
+      - {date: "2026-11-10", citation_tail: "Journal of Educational Psychology. (volume and pages not verified here)", doi: "10.1037/0022-0663.96.3.444 (as cited; not resolved here, Crossref 429)", design_read: "grades 2-3, individual random assignment to 8 months of explicit reading instruction vs school remedial programmes; post-test and 1-year follow-up", lacks: "per-arm n not read; sample straddles the 8-year floor"}
+    n_from_2014_followup_abstract: "69 original participants; 58 at the decade-later follow-up (Blachman et al. 2014, J Educ Psychol 106(1), 46-57, doi:10.1037/a0033663, PMC3933175)"
+    results_disclosure: "Design fields only. Table 1 on p. 447 (pretest, posttest and follow-up means, adjusted means, F, p and d for both groups) sits on the same page as the Measures; it was seen, and only its 'age at entry' baseline row is recorded. The Control Group Instruction paragraph (p. 450) reports a comparison within the control group; not recorded."
+    surfaced_by: [search-1, Hart2024 (both reports starred)]
+
+  - id: larrain2018-argumentation
+    citation: "Larrain, A., Freire, P., Grau, V., López, P., Salvat, I., Silva, M., & Gastellu, V. (2018). The effect of peer-group argumentative dialogue on delayed gains in scientific content knowledge. New Directions for Child and Adolescent Development, 2018, 67-87."
+    doi: 10.1002/cad.20263
+    design_read: grade 4 (ages 9-10), N = 61, two teachers (one argumentation unit on Forces, one teaching as usual), immediate and delayed post-tests
+    lacks: delay interval and per-arm n not in abstract; not randomised (two intact classes)
+
+  - id: yu2024-fraction-analogy
+    citation: "Yu, S., Sidney, P., Kim, D., Thompson, C. A., & Opfer, J. E. (2024). From integers to fractions: The role of analogy in transfer and long-term learning. Journal of Experimental Child Psychology, 243, 105918."
+    doi: 10.1016/j.jecp.2024.105918
+    design_read: grades 4-5, N = 109, randomly assigned to three analogy conditions or control; fraction battery incl. novel (transfer) problems
+    lacks: no immediate post-test (pretest and a 2-week delayed post-test only)
+
+  - id: barzagarnazari2019-spacing
+    citation: "Barzagar Nazari, K., & Ebersbach, M. (2019). Distributing mathematical practice of third and seventh graders: Applicability of the spacing effect in the classroom. Applied Cognitive Psychology, 33(2), 288-298."
+    doi: 10.1002/acp.3485
+    source_check: "The uploaded file (labelled 2018) is this paper: same title, DOI 10.1002/acp.3485; received 20 June 2017, accepted 17 October 2018, open access with a 2018 copyright line, and printed as Appl Cognit Psychol 2019, 33, 288-298. The 2018 and 2019 dates are online-first and issue dates of one paper, not two papers."
+    age_grade: "grade 3 (Germany, five elementary schools): analysed 95, mean age 9 y 6 m, range 8-11; grade 7 (four secondary schools): analysed 118, mean 13 y 5 m, range 12-14 (out of band)"
+    n_grade3: {recruited: 141, analysed: 95, per_arm: "not printed in the Method", note: "one class of 16 excluded before any data were examined (talking during practice and tests); others excluded for missing a lesson, practice or test session"}
+    randomisation_unit: "individual student, randomized block design within class: students ranked by last maths grade and consecutively assigned to massed or distributed, about half of each class in each condition"
+    taught: "grade 3: a 90-min introductory lesson on semiformal multiplication by student teachers supervised by the authors, then three practice sheets of four exercises, 10 min per sheet, with a summary sheet of worked examples available. Massed: all three sheets on the first practice day. Distributed: one sheet a day on 3 consecutive days (massed students did filler tasks on days 2 and 3). Practice began the day after the lesson; no feedback; teachers asked not to teach the topic before the last test."
+    control: "active: massed practice of the same sheets (between-subjects comparison of schedules)"
+    immediate_test: "none: no test at the end of practice"
+    delayed_tests: [{interval: "test 1, 7 days after the last practice set (one grade-3 class of 10 tested 10-12 days late)"}, {interval: "test 2, 5 weeks after test 1 (6 weeks after the last practice set)"}]
+    untaught_related_skill: "each test included one transfer task (problems not previously worked on), at both tests; the paper does not analyse them (details in its OSF supporting information, not read)"
+    outcome_type: researcher-designed procedural tasks similar to the practice exercises, 10 min per test in grade 3
+    locator: "uploaded PDF (David, 2026-11-10), pp. 290-291 (Method: Participants, Design, Procedure; Figure 1 schematic)"
+    lacks: "no immediate post-test (the first test is 1 week after practice). If the caller accepts the 1-week test as the post-test, test 2 is 5 weeks later and grade 3 would meet every other criterion except per-arm n."
+    status: PARTIAL
+    superseded:
+      - {date: "2026-11-10", design_read: "grades 3 and 7, N = 213 in total, massed vs distributed practice after a curriculum introduction; follow-up tests 1 and 6 weeks after the last practice set", lacks: "no immediate post-test; grade-3 n not read (publisher PDF refused, HTTP 403)"}
+    results_disclosure: "Design fields only. The Summary on p. 288 states results by grade and test, and the Procedure (p. 291) gives a reason for not analysing the transfer tasks that describes performance on them; both were seen and neither is recorded."
+
+  - id: viegut2023-fraction-number-lines
+    citation: "Viegut, A. A., & Matthews, P. G. (2023). Building fraction magnitude knowledge with number lines: Partitioning versus analogy. Developmental Psychology, 59, 1757-1770."
+    doi: 10.1037/dev0001616
+    design_read: grades 2-3 (M = 8.83 years), N = 84, three lessons (analogy, partitioning, area-model control), online, preregistered; immediate and 1-week delayed post-test; transfer test (fraction comparison)
+    lacks: delay is 1 week; per-arm n not read
+
+  - id: fyfe2017-practice-without-feedback
+    citation: "Fyfe, E. R., & Rittle-Johnson, B. (2017). Mathematics practice without feedback: A desirable difficulty in a classroom setting. Instructional Science. (volume and pages not verified here)"
+    doi: 10.1007/s11251-016-9401-1
+    design_read: grades 2-3, N = 243, randomised to immediate, summative or no feedback during small-group practice in class; immediate and 1-week delayed tests
+    lacks: delay is 1 week; ages 7-9; unit of randomisation and per-arm n not read
+
+  - id: bjorklund1994-memory-strategy
+    citation: "Bjorklund, D. F., Schneider, W., Cassel, W. S., & Ashley, E. (1994). Training and extension of a memory strategy: Evidence for utilization deficiencies in the acquisition of an organizational strategy in high- and low-IQ children. Child Development, 65(3), 951-965."
+    doi: 10.2307/1131430
+    design_read: aged 9-10, N = 143, sort-recall strategy training with near-transfer test and a 1-week extension test; trained vs untrained groups by IQ level
+    lacks: delay is 1 week; per-arm n not in the note read
+    locator: 'a literature note section 4.2 (design lines only)'
+
+  - id: hamers1998-inductive-reasoning
+    citation: "Hamers, J. H. M., de Koning, E., & Sijtsma, K. (1998). Inductive reasoning in third grade: Intervention promises and constraints. Contemporary Educational Psychology, 23(2), 132-148."
+    doi: 10.1006/ceps.1998.0966
+    design_read: "Study 1: intact classes, direct-teaching n = 17, indirect n = 13, control n = 9; 20 lessons over 10 weeks; immediate post-test and follow-up 3.5 months later. Study 2: 18 classes (experimental n = 99, control n = 232); post-test then follow-up 3 months after the programme."
+    lacks: "age below band: Dutch 'third grade' here = mean age 84-85.6 months (~7 years); not randomised"
+    locator: Utrecht repository PDF, Method (Participants and design)
+
+  - id: bailey2020-first-grade-followup
+    citation: "Bailey, D. H., Fuchs, L. S., Gilbert, J. K., Geary, D. C., & Fuchs, D. (2020). Prevention: Necessary but insufficient? A 2-year follow-up of an effective first-grade mathematics intervention. Child Development, 91(2), 382-400."
+    doi: 10.1111/cdev.13175
+    design_read: first-grade number-knowledge tutoring RCT with 2-year follow-up
+    lacks: age below band at intervention and immediate test (grade 1); n not read
+
+  - id: hanley2015-tdts
+    citation: "Hanley, P., Slavin, R., & Elliott, L. (2015). Thinking, Doing, Talking Science: Evaluation Report and Executive Summary. Education Endowment Foundation."
+    doi: none (ERIC ED581125)
+    design_read: Year 5 (ages 9-10), cluster RCT, 42 primary schools matched in pairs, one of each pair randomised to TDTS; intervention arm ~655 pupils in 21 schools; pre-test in Year 4, post-test end of Year 5
+    lacks: delayed outcome (KS2 SATs, May 2015, via National Pupil Database) planned but not reported in this report; immediate test is 18 months after pre-test
+
+  - id: fuchs-supersolvers-no-followup
+    citation: "Fuchs, L. S., Wang, A. Y., Preacher, K. J., Malone, A. S., Fuchs, D., & Pachmayr, R. (2021). Addressing challenging mathematics standards with at-risk learners: A randomized controlled trial on the effects of fractions intervention at third grade. Exceptional Children (ERIC ED604271); Fuchs et al. (2019) Effects of fourth- and fifth-grade Super Solvers intervention (ERIC ED646184); Wang et al. (2019) Effects of Super Solvers fractions intervention for at-risk third graders (ERIC ED646183)."
+    doi: "not resolved here (ERIC IDs given)"
+    design_read: grade 3 (N = 84 / 90 randomised, individual) and grades 4-5 (183 randomised, individual) fraction tutoring RCTs with acquisition and transfer word-problem measures
+    lacks: no delayed test (pre/post only)
+
+  - id: basar2017-sq4r
+    citation: "Başar, M., & Gürbüz, M. (2017). Effect of the SQ4R technique on the reading comprehension of elementary school 4th grade elementary school students. International Journal of Instruction, 10(2), 131-144."
+    doi: none found (http://www.e-iji.net/dosyalar/iji_2017_2_9.pdf)
+    design_read: grade 4, experimental vs control, permanence test 4 weeks after the post-test
+    lacks: n not read
+    locator: learning-wiki claim sq4r-reading-comprehension-permanence
+
+  - id: sarac2017-7e-multimedia
+    citation: "Sarac, H., & Tarhan, D. (2017). Effect of multimedia assisted 7e learning model applications on academic achievement and retention in students. European Journal of Educational Research, 6(3), 299-311."
+    doi: 10.12973/eu-jer.6.3.299
+    design_read: Solomon four-group design, science unit, retention test 5 weeks after the intervention
+    lacks: grade and n not read here (wiki sibling claim says fifth grade)
+    locator: learning-wiki claim multimedia-7e-retention-advantage
+
+  - id: tanrikulu2022-cartoon-pbl
+    citation: "Tanrıkulu, D. D., & Baysal, Z. N. (2022). The effect of cartoon-supported problem-based learning method in primary school, fourth-grade social studies course on students' perceptions of their problem-solving skills and their level of achievement. International Journal of Curriculum and Instruction, 15(1)."
+    doi: none found
+    design_read: grade 4, experimental group n = 28 vs control; achievement and problem-solving inventory with a retention test
+    lacks: control n and retention interval not read
+    locator: learning-wiki claim cartoon-pbl-retention-subdimensions
+
+  - id: grade6-fraction-maintenance
+    citation: "Barbieri, C. A., Rodrigues, J., Dyson, N., & Jordan, N. C. (2020). Improving fraction understanding in sixth graders with mathematics difficulties. Journal of Educational Psychology, 112(3), 628-648; Dyson et al. (2020), sixth-grade fraction sense intervention (full citation not read; cited by Fuchs et al. 2023 and Powell et al. 2022)."
+    doi: [10.1037/edu0000384, "Dyson 2020 not resolved here"]
+    design_read: grade 6 fraction interventions with 7-week maintenance tests (as described by Fuchs et al. 2023 and Powell et al. 2022)
+    lacks: age 11-12 at the upper edge; seen only secondarily; n not read
+
+  - id: wolff-like-finders-from-hart2024
+    citation: "Primary studies listed in Hart et al. (2024) with follow-up in or near the band, not opened: Volpe, R. J., DuPaul, G. J., Jitendra, A. K., & Tresco, K. E. (2009) School Psychology Review (grades 1-4, 1-year follow-up); Gittelman & Feingold (1983) J Child Psychol Psychiatry 24(2) doi:10.1111/j.1469-7610.1983.tb00568.x; Fälth et al. (2013) Dyslexia doi:10.1002/dys.1450; Morris et al. (2012) J Learn Disabil (Lovett multiple-component remediation); Kraag et al. (2009) J Child Psychol Psychiatry (grades 5-6, stress management)."
+    lacks: not read; listed for a follow-up pass
+
+
+  # ---- extension_1: leads surfaced by Hart et al. (2024) and Bailey et al. (2020) ----
+
+  - id: gittelman1983-reading-remediation
+    citation: "Gittelman, R., & Feingold, I. (1983). Children with reading disorders - I. Efficacy of reading remediation. Journal of Child Psychology and Psychiatry, 24(2), 167-191."
+    doi: 10.1111/j.1469-7610.1983.tb00568.x
+    age_grade: "Eligibility ages 7-13 (Methods, Subjects, p. 169). Age at entry in months (Table 2, p. 172): reading arm mean 120.5, SD 15.0; attention control 123.5, SD 13.4; analysed total 121.9, SD 14.2 (about 10.2 years, SD 1.2). The enrolled age range is not printed. Grades are not printed; all children read 'two years or more below grade level' at entry (p. 172). The immediate test fell at the end of an 18-week treatment, so about 4 months after entry."
+    population: "teacher-referred children with reading disorders, without behaviour problems or hyperactivity (Conners Teacher Rating Scale Hyperactivity factor < 1.5), VIQ >= 85, FSIQ >= 80, PIQ > 70; English primary language; children seen individually at a clinic; 'typical of the suburban population where the study was conducted' (p. 172)"
+    n_randomised: {reading_remediation: 33, attention_control: 28, total: 61}
+    n_posttest: {reading_remediation: 30, attention_control: 26, total: 56}
+    n_followup_2_months: {reading_remediation: 29, attention_control: 26, total: 55}
+    n_followup_8_months: {reading_remediation: 27, attention_control: 21, total: 48}
+    n_note: "Reading arm: 3 of 33 dropped out (2 withdrawn by parents over the medication, 1 seizure), so 30 were analysed. Control: none dropped out, but 2 received methylphenidate in a pharmacy error and were excluded from all analyses, leaving 26 (p. 172). At 2 months, 1 reading child had moved. At 8 months, 3 reading children were not evaluated (moved; refused; given remediation after the 2-month test and dropped), and 5 controls (2 refused, 3 moved) (Results, Long-term effects). The text does not say whether the child who moved before the 2-month test is one of the three at 8 months. The 8-month reading n of 27 assumes the three are counted from 30."
+    randomisation_unit: "individual child ('randomly assigned', p. 171). A third arm, the same reading remediation with methylphenidate, belongs to the same trial and is reported separately (Gittelman et al., 1983); both arms here received a placebo."
+    taught: "individual clinic tutoring, 3 sessions a week for 18 weeks (54 sessions), with 'motivated' reading remediation. It was phonics-based (Pollack's Intersensory Reading Method, plus commercial manuals at the child's level), whole-word recognition was introduced where possible, there was no perceptual-motor training, and extrinsic reinforcement followed Staats et al. (1967). Tutoring overlapped the school year for at least 14 of the 18 weeks. Three professional reading teachers delivered both arms (Experimental treatments, p. 170)."
+    control: "'motivated' non-specific academic tutoring (attention control) in the same format and with the same reinforcement and tutors. Tutors used the child's school texts and commercial packages in a variety of school subjects. When reading blocked progress, tutors read the material to the child but 'never provided him with instruction on how to read' (p. 170)."
+    immediate_test: "at the end of the 18-week treatment period; pre-test before treatment (Schedule of assessments, p. 171). Alternate forms were used where they existed (e.g. Gray Oral, Porteus Mazes)."
+    delayed_tests: [{interval: "2 months after treatment ended"}, {interval: "8 months after treatment ended"}]
+    no_interim_treatment: "no interim individual remediation before re-testing; transfer to special classes deliberately avoided (Results, Long-term effects)"
+    untaught_related_skill: "For the reading arm, non-reading academic tests were given at pre, post, 2 and 8 months: WRAT Arithmetic (standard scores) and the Stanford Achievement Test subtests Math computation, Math concepts, Math application, Social studies and Science (Table 6 pre/post; Table 15 at follow-up). The control arm was tutored in other school subjects, so these measures are not untaught for it. WRAT Spelling is also given at all four times, but spelling was partly touched by the phonics remediation (Discussion). Psychological tests (attention, CPT, MFFT, paired associates, ITPA visual memory, Raven CPM, CEFT, motor tests; Table 7) and behaviour ratings were given at pre and post; no follow-up table for them was seen. Some measures were added during the study and exist for part of the sample only (footnotes to Methods and Table 6)."
+    outcome_type: "standardised reading tests (WRAT Reading, Gray Oral Reading, Stanford reading subtests), basic reading skill tests (Pollack, Monroe, Roswell-Chall, Rosner), British phonetic tests (Daniels & Diack), WRAT Spelling and Arithmetic, Stanford non-reading subtests, psychological tests, teacher, parent and psychologist ratings"
+    lacks: "age: eligibility 7-13 and mean 10.2 years at entry (SD 1.2), so the sample straddles 8-11 and the enrolled range is not printed. Under age_note this is PARTIAL. Every other criterion is met: an intervention, an immediate post-test, delayed tests at 2 and 8 months, and n per arm at each test."
+    surfaced_by: [Hart2024]
+    locator: "uploaded PDF (David, 2026-11-10), pp. 169-172 (Methods: Subjects, Experimental treatments, Assessments, Schedule of assessments; Results: Subjects, Table 2), Results 'Long-term effects of reading remediation' (follow-up attrition), Tables 6, 7, 12-15 (measures by occasion: row labels only)"
+    status: PARTIAL
+    status_history: [{date: "2026-11-10", status: PARTIAL, lacks: "age and per-arm n not in abstract (PDF needed)", locator: Europe PMC abstract}]
+    results_disclosure: "Design fields only. While locating the follow-up attrition and the measures given at each occasion, this reader saw the abstract, part of Table 3 (the image of p. 173), one row of Table 12, the first rows of Table 15, and Results sentences on group differences at post-test and at the 2- and 8-month follow-ups (reading and non-reading). None of it is recorded here."
+
+  - id: morris2012-lovett-multicomponent
+    citation: "Morris, R. D., Lovett, M. W., Wolf, M., Sevcik, R. A., Steinbach, K. A., Frijters, J. C., & Shapiro, M. B. (2012). Multiple-component remediation for developmental reading disabilities: IQ, socioeconomic status, and race as factors in remedial outcome. Journal of Learning Disabilities, 45(2), 99-127."
+    doi: 10.1177/0022219409355472
+    pmcid: PMC9872281
+    design_read: "279 young disabled readers randomly assigned within a 2 x 2 x 2 (IQ x SES x race) factorial to two multiple-component reading programmes or to control programmes (classroom survival skills; MATH; phonological); 1 hour daily for 70 days in groups of 4 at three sites; tested after 70 hours and at 1-year follow-up"
+    untaught_related_skill: "the MATH control arm was taught mathematics, so reading is untaught in that arm; whether maths was measured not read"
+    lacks: age/grade and per-arm n not in abstract (PMC full text available, not read in this pass)
+    surfaced_by: [Hart2024]
+    locator: Europe PMC abstract
+
+  - id: dupaul2006-volpe2009-adhd-consultation
+    citation: "DuPaul, G. J., Jitendra, A. K., Volpe, R. J., et al. (2006). Consultation-based academic interventions for children with ADHD: Effects on reading and mathematics achievement. Journal of Abnormal Child Psychology, 34(5), 635-648; Volpe, R. J., DuPaul, G. J., Jitendra, A. K., & Tresco, K. E. (2009). ... Effects on reading and mathematics outcomes at 1-year follow-up. School Psychology Review, 38(1), 5-13."
+    doi: [10.1007/s10802-006-9046-7, "Volpe 2009 none found (ERIC EJ833821)"]
+    design_read: "N = 167 children with ADHD (ERIC lists grades 1-4), randomised to two consultation models (individualised vs generic academic intervention); teacher-delivered reading and maths interventions over 15 months; assessed at baseline, 3, 12 and 15 months, and 1 year after treatment ended"
+    lacks: no untreated control (two active arms); grades 1-4 straddle the band; per-arm n not in abstract
+    surfaced_by: [Hart2024]
+    locator: Europe PMC abstract (2006); ERIC EJ833821 description (2009)
+
+  - id: falth2013-computer-reading-grade2
+    citation: "Fälth, L., Gustafson, S., Tjus, T., Heimann, M., & Svensson, I. (2013). Computer-assisted interventions targeting reading skills of children with reading disabilities - a longitudinal study. Dyslexia, 19(1), 37-53. (Immediate results: Gustafson et al. 2011, J Learn Disabil 44(2), 123-135, doi:10.1177/0022219410391187.)"
+    doi: 10.1002/dys.1450
+    design_read: "130 grade 2 children (Sweden): three computerised reading-training arms, ordinary special instruction, and an age-matched typical-reader comparison; five test sessions over 1 year (two before, three after)"
+    lacks: "grade 2 (about age 8-9 in Sweden; band edge); allocation method and per-arm n not in abstract"
+    surfaced_by: [Hart2024]
+    locator: Europe PMC abstract
+
+  - id: hart2024-socioemotional-in-band-not-skill
+    citation: "Kraag, G., et al. (2009) J Child Psychol Psychiatry 50(9), 1185-1195, doi:10.1111/j.1469-7610.2009.02088.x (grades 5-6 stress management); Rooney, R., et al. (2006) Australian Journal of Guidance & Counselling (listed by Hart as 'Australian Journal of Psychologists and Counsellors in Schools') 16(1), 76-90, doi:10.1375/ajgc.16.1.76 (8- to 9-year-olds, depression prevention)."
+    design_read: in-band RCTs with follow-up listed by Hart 2024 (citation only)
+    lacks: socio-emotional targets, not a taught academic skill; not opened
+    surfaced_by: [Hart2024]
+
+  - id: bailey2020-quasi-experimental-mentions
+    citation: "Cohodes (2020), accelerated curriculum for children in late elementary school; E. Taylor (2014), two periods of sixth-grade maths. Both named in Bailey et al. (2020) pp. 76-77; full citations not read (reference pages 31-44 of the upload not opened)."
+    lacks: not randomised (quasi-experimental / regression-discontinuity designs); Taylor 2014 is grade 6; outcomes are later test scores and attainment, no designed immediate/delayed pair
+    surfaced_by: [Bailey2020]
+
+pdfs_needed_for_david:
+  - "OBTAINED 2026-11-10 (David; read in extension_3): Rittle-Johnson, B. (2006). Child Development, 77(1), 1-15. doi:10.1111/j.1467-8624.2006.00852.x (delay interval, per-arm n)"
+  - "OBTAINED 2026-11-10 (David; read in extension_3): Holmes, J., Gathercole, S. E., & Dunning, D. L. (2009). Developmental Science, 12, F9-F15. doi:10.1111/j.1467-7687.2009.00848.x (age, per-arm n, which arms followed up)"
+  - "OBTAINED 2026-11-10 (David; read in extension_3): Clarke, P. J., Snowling, M. J., Truelove, E., & Hulme, C. (2010). Psychological Science, 21(8), 1106-1116. doi:10.1177/0956797610375449 (age, n per arm)"
+  - "Van Keer, H. (2004). British Journal of Educational Psychology, 74, 37-70. doi:10.1348/000709904322848815 (retention interval, per-arm n)"
+  - "OBTAINED 2026-11-10 (David; read in extension_3): Blachman, B. A., et al. (2004). Journal of Educational Psychology. doi:10.1037/0022-0663.96.3.444 (n per arm, ages)"
+  - "OBTAINED 2026-11-10 (David; read in extension_3): McEldoon, K. L., Durkin, K. L., & Rittle-Johnson, B. (2013). British Journal of Educational Psychology. (volume and pages not verified here) doi:10.1111/j.2044-8279.2012.02083.x (retention interval, per-arm n)"
+  - "OBTAINED 2026-11-10 (David; read in extension_3): Star, J. R., & Rittle-Johnson, B. (2009). Journal of Experimental Child Psychology. (volume and pages not verified here) doi:10.1016/j.jecp.2008.11.004 (interval, unit, per-arm n)"
+  - "Larrain, A., et al. (2018). New Directions for Child and Adolescent Development. doi:10.1002/cad.20263 (interval, per-arm n)"
+  - "OBTAINED 2026-11-10 (David; read in extension_3): Barzagar Nazari, K., & Ebersbach, M. (2019). Applied Cognitive Psychology, 33(2), 288-298. doi:10.1002/acp.3485 (listed OA hybrid, but the publisher PDF link returned HTTP 403 to this client; grade-3 n)"
+  - "Wolff, U. (2011) Dyslexia doi:10.1002/dys.438 and Wolff, U. (2016) Dyslexia doi:10.1002/dys.1529 (1-year follow-up n, measures)"
+  - "OBTAINED 2026-11-10 (David; read in extension_3): Powell, S. R., et al. (2021). Journal of Educational Psychology. doi:10.1037/edu0000513 (per-arm n at randomisation; listed hybrid OA, not fetched)"
+  - "Hart, E. R., et al. (2024). Psychological Bulletin. doi:10.1037/bul0000450 (supplementary list of included studies with ages and follow-up intervals, to extend this search)"
+  - "Bailey, D. H., et al. (2020). Psychological Science in the Public Interest, 21(2), 55-97. doi:10.1177/1529100620915848 (finder; Europe PMC full text HTTP 500)"
+  - "OBTAINED 2026-11-10 (David; read in extension_2): Gittelman, R., & Feingold, I. (1983). J Child Psychol Psychiatry, 24(2), 167-191. doi:10.1111/j.1469-7610.1983.tb00568.x (age, per-arm n, measures per wave)"
+  - "Hart et al. (2024) LDbase supplement doi:10.33009/ldbase.1719529626.152e (per-study ages and follow-up timings; would let the remaining starred studies be screened without opening each)"

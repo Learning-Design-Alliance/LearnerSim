@@ -1,0 +1,214 @@
+"""
+Render the evaluator's aggregates: out/<design>.json and out/<design>.md per design, the merged hole log
+(out/holes.json, machine-readable) and its ranked rendering HOLES.md. Called by `evaluate.py aggregate`.
+
+Ranking. Holes with the same id are one gap; its `designs` lists every design that hit it. Score = number of designs
+affected x decision importance (1 minor, 2 changes a number a designer would read, 3 changes which design a designer
+would choose or makes an asked-for answer impossible). Ties: the type order of compile.HOLE_TYPES, then id. Printed
+numbers are rounded once, from the unrounded aggregate.
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+import compile as C
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "out"
+BANNER = ("**Descriptive simulation on spent development seeds, not a validated prediction.** Mechanisms were tuned "
+          "largely to the literature the principles come from, so agreement with a principle is not independent "
+          "evidence (roadmap section 9, circularity warning). Ranges are across plausible worlds (base, relevant "
+          "ablations, parameter settings), not confidence intervals.")
+
+
+def f(x, nd=3):
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return "n/a"
+    return f"{x:+.{nd}f}" if nd < 0 else f"{x:.{nd}f}"
+
+
+def sf(x, nd=3):
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return "n/a"
+    return f"{x:+.{nd}f}"
+
+
+def nd_for(o):
+    return 1 if o in ("time_on_task_min", "curriculum_attempts") else 3
+
+
+def render_design(agg: dict) -> str:
+    L = [f"# {agg['title']}", "", BANNER, ""]
+    r = agg["run"]
+    L.append(f"Design `{agg['design']}`; engine {agg['engine']}; reference arm `{agg['reference']}`. "
+             f"Run: N {r['n_learners']} learners, spent seeds {r['seeds']}, {len(agg['worlds'])} worlds, {r['jobs']} jobs, "
+             f"{r['cpu_seconds']:.0f} CPU seconds.")
+    if agg["engine"] == "component":
+        s = agg["start"]
+        L.append(f"Simulated start: year {s['year']}, school day {s['day']}; target maths components {s['targets']}.")
+    hz = agg.get("harness") or {}
+    if hz:
+        L.append(f"Harness {hz['version']}: lesson path {hz['lesson_path']}; checks {hz['check']}; restudy {hz['restudy']}; "
+                 f"hints off {hz['hints_off']}. Each works around a world.py defect (hole log: worked around in evaluator, "
+                 "fix belongs in world.py).")
+    if agg.get("product_safe"):
+        L += ["", f"**{agg['label'].split('; ', 1)[1]}**"]
+    if agg["out_of_range"]:
+        L += ["", f"**OUT OF RANGE ({', '.join(agg['out_of_range'])}): every output below is an extrapolation at level 0. "
+              "It shows what the machinery does, not what these learners would do.**"]
+        ru = agg.get("range_uncertainty")
+        if ru:  # fix-queue row 107: how far outside, per axis
+            L += ["", f"Distance from the calibrated range (an uncertainty, not an interval): age, {ru['age']['text']}; "
+                  f"{ru['domain']['text']}. {ru['rule'][0].upper()}{ru['rule'][1:]}."]
+    if agg["assumed"]:
+        L += ["", "Assumed (defaults, each in the hole log):"]
+        L += [f"- {a['field']} = {a['value']} ({a['source']})" for a in agg["assumed"]]
+    L += ["", f"Decision check (from the goal horizon): **{agg['decision_check']}**.", "", "## Outputs by arm",
+          "", "Base world mean (seed SD) and range across counted worlds. Level: evidence level of the rows the absolute "
+          "value rests on (evaluator/levels.yaml).", "",
+          "| output | arm | base | seed SD | range | level |", "|---|---|---:|---:|---|:-:|"]
+    for o, row in agg["outputs"].items():
+        nd = nd_for(o)
+        for a, v in row["arms"].items():
+            L.append(f"| {o} | {a} | {f(v['base'], nd)} | {f(v['base_seed_sd'], nd)} | {f(v['range'][0], nd)} to "
+                     f"{f(v['range'][1], nd)} | {v['level']} |")
+    L += ["", "## Comparisons with the reference arm", "",
+          "Difference arm minus reference (paired, same learners). Direction is called only when the base difference "
+          "exceeds two seed standard errors. Agreement: share of counted worlds whose difference has the base's sign. "
+          "Level: rows the difference rests on (the levers that differ, plus the output's own rows).", "",
+          "| output | arm vs ref | base diff | direction | range | worlds agreeing | level |", "|---|---|---:|---|---|---:|:-:|"]
+    for o, row in agg["outputs"].items():
+        nd = nd_for(o)
+        for a, c in row["comparisons"].items():
+            ag = "n/a" if isinstance(c["share_worlds_agreeing"], float) and math.isnan(c["share_worlds_agreeing"]) \
+                else f"{c['share_worlds_agreeing']:.0%}"
+            L.append(f"| {o} | {a} vs {c['vs']} | {sf(c['base_diff'], nd)} | {c['direction']} | {sf(c['range'][0], nd)} to "
+                     f"{sf(c['range'][1], nd)} | {ag} | {c['level']} |")
+    terc = {o: row["by_prior_tercile"] for o, row in agg["outputs"].items() if row.get("by_prior_tercile")}
+    if terc:
+        L += ["", "### By prior attainment third (general maths level at the start)", "",
+              "Base difference arm minus reference, and range across counted worlds. Shown for every design so the answer's "
+              "dependence on prior attainment is visible (roadmap section 3, rule 2).", "",
+              "| output | arm | bottom third | middle third | top third |", "|---|---|---|---|---|"]
+        for o, by in terc.items():
+            for a, g in by.items():
+                cells = [f"{sf(g[t]['base_diff'])} ({sf(g[t]['range'][0])} to {sf(g[t]['range'][1])})" for t in ("t1", "t2", "t3")]
+                L.append(f"| {o} | {a} | " + " | ".join(cells) + " |")
+    L += ["", "## Worlds", "", "| world | status | counted | per-world difference on the decision check | note |", "|---|---|:-:|---|---|"]
+    dc = agg["decision_check"] if agg["decision_check"] in agg["outputs"] else next(iter(agg["outputs"]))
+    for w, ws in agg["worlds"].items():
+        diffs = "; ".join(f"{a}: {sf(c['per_world'][w])}" for a, c in agg["outputs"][dc]["comparisons"].items())
+        L.append(f"| {w} | {ws['status']} | {'yes' if ws['counted'] else 'NO'} | {diffs} | {ws['note']} |")
+    L += ["", "## Alignment checker (principles/check_alignment.py), per arm", "",
+          "One AI coder, no second coder: flags are prompts for a designer, not predictions. The checker's per-principle "
+          "model-check states are not shown (this evaluator reads no pass/miss record).", ""]
+    for a, r_ in agg["alignment"].items():
+        L.append(f"**{a}** ({r_['pattern']}): {len(r_['flags'])} flags; not represented: "
+                 f"{', '.join(r_['model']['not_represented']) or 'none'}; asks about: "
+                 f"{', '.join(x['field'] for x in r_['ask_only_what_matters']) or 'nothing'}")
+        for w in r_["intake_warnings"]:
+            L.append(f"- intake warning (level {w['evidence_level']}): {w['message']}")
+        for fl in r_["flags"]:
+            L.append(f"- [{fl['severity']}] {fl['principle']} / {fl['condition']} (level {fl['evidence_level']}): {fl['effect']}")
+        for t in r_["tensions"]:
+            L.append(f"- tension {t['a']} vs {t['b']} (level {t['evidence_level']}): {t['reason']}")
+        L.append("")
+    L += ["## Mapping (spec field -> simulator)", "", "| field | value | status | how | approximation |", "|---|---|---|---|---|"]
+    seen = set()
+    for m in agg["mapping"]:
+        key = (m["field"], str(m["value"]))
+        if key in seen:
+            continue
+        seen.add(key)
+        L.append(f"| {m['field']} | {m['value']}{' (assumed)' if m.get('assumed') else ''} | {m['status']} | "
+                 f"{m.get('how', '')} | {m.get('approximation', '')} |")
+    L += ["", f"## Holes for this design ({len(agg['holes'])}), by scope", ""]
+    for sc in ("pack", "pattern", "population", "output", "world", "code"):
+        hs = [h for h in agg["holes"] if h.get("scope") == sc]
+        if not hs:
+            continue
+        L += [f"### {sc} ({len(hs)})", ""]
+        for h in sorted(hs, key=lambda h: (C.HOLE_TYPES.index(h["type"]), -h["importance"], h["id"])):
+            L.append(f"- **[{h['type']}] {h['id']}** (importance {h['importance']}; {h['remedy_class']}): {h['what']} "
+                     f"Where: {h['where']}. Remedy: {h['remedy']}")
+        L.append("")
+    return "\n".join(L) + "\n"
+
+
+def merge_holes(per_design: list) -> list:
+    merged = {}
+    for holes in per_design:
+        for h in holes:
+            m = merged.get(h["id"])
+            if m is None:
+                merged[h["id"]] = dict(h, designs=list(h["designs"]), what_by_design={h["designs"][0]: h["what"]})
+                continue
+            for d in h["designs"]:
+                if d not in m["designs"]:
+                    m["designs"].append(d)
+                m["what_by_design"].setdefault(d, h["what"])
+            m["importance"] = max(m["importance"], h["importance"])
+    out = list(merged.values())
+    for h in out:
+        h["score"] = len(h["designs"]) * h["importance"]
+    out.sort(key=lambda h: (-h["score"], C.HOLE_TYPES.index(h["type"]), h["id"]))
+    for i, h in enumerate(out, 1):
+        h["rank"] = i
+    return out
+
+
+def render_holes(holes: list, designs: list) -> str:
+    L = ["# Hole log: what the simulator could not represent or had to assume", "",
+         "Generated by `evaluate.py aggregate` from out/holes.json (do not edit by hand). The product of the evaluator: "
+         "each gap names where it is in the code, which example designs hit it, and the class of remedy (study, external "
+         "data, code fix, out of scope). Score = designs affected x decision importance (1-3).", "",
+         f"Designs: {', '.join(designs)}.", "", "## Ranked", "",
+         "Scope: pack (a lever inside one pack), pattern (order, gaps and progression between packs), population, "
+         "output, world (the plausible-world ensemble) or code.", "",
+         "| rank | score | scope | type | id | designs | remedy class | remedy |", "|---:|---:|---|---|---|---|---|---|"]
+    for h in holes:
+        L.append(f"| {h['rank']} | {h['score']} | {h['scope']} | {h['type']} | {h['id']} | {len(h['designs'])} | "
+                 f"{h['remedy_class']} | {h['remedy']} |")
+    L += ["", "## By scope", ""]
+    for sc in ("pack", "pattern", "population", "output", "world", "code"):
+        L.append(f"- {sc}: {sum(1 for h in holes if h['scope'] == sc)}")
+    L += ["", "## By type", ""]
+    for t in C.HOLE_TYPES:
+        hs = [h for h in holes if h["type"] == t]
+        L.append(f"- {t}: {len(hs)}")
+    touched = {h["id"] for h in holes}
+    rest = {k: v for k, v in C.load_levers()["code_findings"].items() if k not in touched}
+    if rest:
+        L += ["", "## Code findings no example design touched (levers.yaml code_findings)", ""]
+        for k, v in rest.items():
+            L.append(f"- **{k}** ({v['remedy_class']}; touched by lever {', '.join(v['touched_by'])}): {v['what']}. "
+                     f"Where: {v['where']}. Remedy: {C.remedy_text(v)}")
+    L += ["", "## Top ten in detail (all entries: out/holes.json; per design: out/<design>.md)", ""]
+    for h in holes[:10]:
+        L.append(f"**{h['rank']}. {h['id']}** [{h['type']}], importance {h['importance']}, designs: {', '.join(h['designs'])}.")
+        L.append(f"  What: {next(iter(h['what_by_design'].values()))}")
+        L.append(f"  Where: {h['where']}. Field: {h['field']}. Remedy ({h['remedy_class']}): {h['remedy']}")
+        L.append("")
+    return "\n".join(L)
+
+
+def write_all(specs):
+    import evaluate as E
+    OUT.mkdir(exist_ok=True)
+    levers = C.load_levers()
+    per, names, index = [], [], {}
+    for sp in specs:
+        agg = E.aggregate_design(sp, levers)
+        (OUT / f"{agg['design']}.json").write_text(json.dumps(agg, indent=1, default=float) + "\n")
+        (OUT / f"{agg['design']}.md").write_text(render_design(agg))
+        per.append(agg["holes"])
+        names.append(agg["design"])
+        index[agg["design"]] = {"title": agg["title"], "run": agg["run"]}
+        print(f"wrote out/{agg['design']}.json and .md ({len(agg['holes'])} holes)")
+    holes = merge_holes(per)
+    (OUT / "holes.json").write_text(json.dumps({"label": "hole log v0 (descriptive)", "designs": index, "holes": holes},
+                                               indent=1) + "\n")
+    (HERE / "HOLES.md").write_text(render_holes(holes, names))
+    print(f"wrote out/holes.json and HOLES.md ({len(holes)} distinct holes)")

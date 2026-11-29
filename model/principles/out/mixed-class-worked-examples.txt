@@ -1,0 +1,49 @@
+Pattern: Worked examples, fading, mixed practice, mastery check
+Principles: worked-examples, self-explanation, split-attention, fading, scaffolding, interleaving, retrieval-practice, mastery-learning, feedback-type
+
+FLAGS (5)
+- [at_risk] interleaving / interleave-children: shrinks; level 1; driven by age_band=adolescent
+    effect sizes come mostly from university samples; school evidence is thin (one seventh-grade classroom study positive)
+    basis: wiki interleaving, children row [~M, ~W, +M]
+- [at_risk] interleaving / interleave-no-delayed-check: looks_worse_short_term; level 1; driven by delayed_checks_planned=no
+    judged without a delayed mixed check, mixed practice looks worse than blocking and its benefit is never seen
+    basis: wiki interleaving, immediate-test row [+S, ~M, +M, +W]
+- [at_risk] retrieval-practice / retrieval-no-delayed-check: looks_worse_short_term; level 1; driven by delayed_checks_planned=no
+    the benefit is on a delayed test; with no delayed check it is never observed and restudy can look as good
+    basis: wiki retrieval-practice, same-day row [~M, ~M]; Rowland 2014
+- [at_risk] worked-examples / we-mixed-class: shrinks; level 1; driven by prior_attainment=mixed
+    in a mixed class full examples suit the less-prepared; give completion examples to those with more prior knowledge, checked on an unsupported changed problem
+    basis: wiki worked-examples, varied-prior-knowledge row [+M, ~M]
+- [at_risk] worked-examples / we-wide-spread: shrinks; level 1; driven by prior_spread=wide
+    a single level of guidance cannot suit a wide spread of prior knowledge (expertise reversal at the top of the spread)
+    basis: same as we-mixed-class
+
+ASK ONLY WHAT MATTERS (unknown answers that would change a flag)
+- anxiety (estimate)
+    if high: retrieval-practice: retrieval-anxiety (at_risk, level 1)
+- goal_horizon (narrative)
+    if immediate: interleaving: interleave-horizon-immediate (at_risk, level 1); retrieval-practice: retrieval-horizon-immediate (at_risk, level 1)
+- reading_level (estimate)
+    if low: self-explanation: se-low-literacy (at_risk, level 1)
+- self_efficacy (estimate)
+    if low: feedback-type: fbtype-low-confidence (at_risk, level 1)
+- sequencing_control (calibration)
+    if learner: interleaving: interleave-learner-order (at_risk, level 1); retrieval-practice: retrieval-learner-order (at_risk, level 1)
+- stereotype_threat_context (narrative)
+    if yes: feedback-type: fbtype-stereotype (at_risk, level 1)
+Narrative fields unknown, no check run on them: motivation_orientation, task_interest, goal_horizon, stereotype_threat_context
+
+TENSIONS INSIDE THE PATTERN (2)
+- mastery-learning vs interleaving (sequence, level 0): unit-by-unit mastery keeps practice blocked by type; interleaving mixes earlier types into later sets. Resolve by mixing earlier types into review sets after each unit's criterion.
+- retrieval-practice vs worked-examples (practice_time, level 0): for novices, examples come first and retrieval of the procedure later; both draw on the same session time.
+
+MODEL
+- not represented (cannot simulate): self-explanation
+- worked-examples: level 1; circularity yes; cognitive-load (proposed, rung C1); checks: P4: failing 0/5
+- split-attention: level 1; circularity no; cognitive-load (proposed, rung C1); checks: D1: failing, out of reach 0/5
+- fading: level 1; circularity yes; cognitive-load (proposed, rung C1); checks: P4: failing 0/5
+- scaffolding: level 1; circularity partly; help-seeking-gaming (adopted, rung C2); cognitive-load (proposed, rung C1); checks: Z1: failing, out of reach 0/5; Z3: failing, out of reach 0/5
+- interleaving: level 1; circularity yes; discrimination (adopted, rung C1); spacing (adopted, rung C0); checks: IL1: failing, out of reach 0/5
+- retrieval-practice: level 1; circularity yes; item-memory (adopted, rung C0); spacing (adopted, rung C0); checks: P9: target in doubt 4/5
+- mastery-learning: level 1; circularity no; state-estimation (proposed, rung C1); known-state (adopted, rung C0); checks: P12: failing, out of reach 0/5
+- feedback-type: level 1 (partial); circularity yes; misconceptions (adopted, rung C1); attribution-persistence (adopted, rung C0); checks: RF1: failing, out of reach 0/5

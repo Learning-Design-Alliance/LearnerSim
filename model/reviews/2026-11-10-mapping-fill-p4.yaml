@@ -1,0 +1,41 @@
+# Mapping fill and age match for P4_novice and P4_expert from Tetzlaff et al. 2025 (full text)
+# Source: Tetzlaff, L., Simonsmeier, B. A., Peters, T., & Brod, G. (2025). A cornerstone of adaptivity: A
+# meta-analysis of the expertise reversal effect. Learning and Instruction, 98, 102142.
+# https://doi.org/10.1016/j.learninstruc.2025.102142. Read: publisher PDF (10 pp.) supplied by David on 10 Nov,
+# used as data only and not copied into the repo. Grader: agent:blind age-matching deriver B. No model, simulator or
+# ledger value was seen. Prior addendum: out/ledger/prior-age-match-b-1109.json (addendum_p4, in an earlier commit).
+# Age rule: out/audit/age-match-rule-2026-11-09.md. Grades use PLAYBOOK 4.4 codes.
+grader: agent:blind age-matching deriver B
+read_level: FULL
+blind: true
+written_at: "2026-11-10T00:16:27Z"
+
+shared_mapping:   # the same source and design apply to both keys
+  estimand.reliability: "unspecified: not reported in source: checked inclusion criteria (section 6.2, p. 4), coding and analysis (sections 6.3-6.4, p. 5), Results (section 7, pp. 5-6), Tables 1-3, Limitations (section 8.2, p. 7). The only reliabilities printed are of the meta-analysts' own coding: Cohen's kappa 0.85 for inclusion decisions and inter-rater reliability 94.63% (section 6.3, p. 5)."
+  estimand.timing_lag: "unspecified: not reported in source: inclusion criterion 3 (section 6.2, p. 4) requires only 'some form of quantitative learning outcome that was measured after learners received instruction'; immediate versus delayed testing is neither coded nor tested as a moderator (moderators: educational status, content area, type of prior-knowledge assessment; sections 6.4 and 7.3, Tables 1-3)."
+  estimand.controls: "No covariate adjustment. Design controls: inclusion criterion 1 requires random assignment of learners to the instructional designs (section 6.2, p. 4); prior knowledge is not randomised (measured, experimentally induced, or assumed from demographic differences such as grade level or field of study; section 6.4, p. 5). Effect sizes are computed from the means, SDs and ns of the four cells (prior knowledge high/low x assistance high/low; section 6.4). Dependency is handled with clubSandwich cluster-robust SEs (section 6.4). Moderators are tested one at a time; the authors note that educational status is partly confounded with content domain, prior-knowledge assessment type (section 6.4) and age (section 8.1, p. 7)."
+  timing_lag_mismatch_source_side: "The source pools learning-outcome tests taken at some point after instruction, with the delay neither reported in the synthesis nor coded (inclusion criterion 3, section 6.2, p. 4; no timing moderator in sections 6.4 and 7.3). Its timing is 'after instruction, delay unspecified', so it can be matched neither to an immediate nor to a delayed test on the model side."
+
+targets:
+
+- key: P4_expert
+  age_match: "see reviews/2026-11-09-age-match-b.yaml, block P4_expert: AGE-MATCHED-STRATUM, primary stratum -0.26 [-0.71, 0.20], j = 2, k = 4; hazy [CI0, N]"
+  mapping: shared_mapping
+  written_at: "2026-11-10T00:16:27Z"
+
+- key: P4_novice
+  verdict: AGE-MATCHED-STRATUM
+  stratum_or_source: "Tetzlaff et al. 2025, Table 1, Low Prior Knowledge Learners, row Primary Education: j(k) = 2(4), estimate -0.29, 95% CI [-0.84; 0.27] (reference category)"
+  rule_step: "1, second clause (as P4_expert): Primary Education is the narrowest printed stratum containing 8.5-10.5 and is a primary level"
+  band: {interval: [-0.84, 0.27], direction_band: null}
+  arithmetic: "printed to 2 dp: -0.29 [-0.84; 0.27]; already at 2 dp, so the single rounding leaves [-0.84, 0.27]. The interval includes 0, so no direction band. Sign convention (section 7.2, Table 1): positive = high-assistance instruction better for low-prior learners (pooled d = 0.505 [0.260, 0.750], k = 88, j = 60)."
+  sign_check: "Confirmed at its locator: the primary novice estimate is -0.29, the opposite sign to the pooled +0.505 and to the target clause (novices learn better with high assistance). Its interval spans zero, so it neither confirms nor reverses the direction; it does not support it at this age."
+  k_or_n: "2 studies, 4 effect sizes"
+  instrument_match: "same estimand (low-prior learners, high minus low assistance, d), restricted to primary samples"
+  grade: {dir: hazy, size: hazy}
+  codes: {dir: [CI0, N], size: [CI0, N]}
+  basis: "Two studies; the interval spans zero and its point estimate runs against the clause; the authors say the primary-school number of studies 'is too low to derive meaningful conclusions' (section 7.3). Educational status is confounded with domain, assessment type and age (sections 6.4, 8.1)."
+  locator: "Table 1 (p. 6); sections 7.2-7.3 (p. 6)"
+  mapping: shared_mapping
+  blind: true
+  written_at: "2026-11-10T00:16:27Z"

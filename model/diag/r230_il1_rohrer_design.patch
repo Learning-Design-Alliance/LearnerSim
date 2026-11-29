@@ -1,0 +1,78 @@
+--- a/studies/simulation/whole-model/patterns.py
++++ b/studies/simulation/whole-model/patterns.py
+@@ -131,6 +131,8 @@
+ # way). A tie at any q gives NaN. Computed after every draw of il_interleaving from values it already holds: no stream
+ # moves. credit rule (5-seed mean of IL3q_D above +.04) is a registration's, scored by il3_credit.py.
+ HARNESS_IL3Q = 0
++# Row 230 (b'): IL1's components on Rohrer, Dedrick & Stershic 2015's schedule (il_rohrer; report-only)
++HARNESS_IL1R = 0
+ ST3_FORMS = (8301, 8302, 8303)
+ P1_RIDGE_GRID = (1e-2, 1e-1, 1.0, 10.0, 1e2, 1e3, 1e4)  # HARNESS_1101B: ridge on P1's deviations, by inner CV
+ 
+@@ -1205,6 +1207,57 @@
+     return out
+ 
+ 
++IL1R_SESSIONS, IL1R_GAP = 6, 5  # row 230 (b'): weekly sessions (5 school days = 7 calendar days)
++
++
++def il_rohrer(w):
++    """Row 230 (b') and row 231 (b), report-only (HARNESS_IL1R; diag/row230_il_b5_decomp.py): IL1's components, arms
++    and dose on Rohrer, Dedrick & Stershic 2015's classroom schedule. Lessons on every component first; six weekly
++    sessions: the interleaved arm does one uncued attempt of every component per session (shuffled), the blocked arm a
++    component's six cued attempts in one session (component q in session q); a mixed, uncued review for both arms a week
++    after the last session; tests 1 and 30 days after the review. Interleaving carries spacing here, as in the source.
++    Own branch: the main stream is untouched."""
++    b = W.branch(w)
++    a = arms(b, 6112)  # True: interleaved (IL1's assignment)
++    rng = np.random.default_rng(6118)
++    sets = [(W.CHESS, [W.comp(W.CHESS, q) for q in range(4)]), (W.TYPING, [W.comp(W.TYPING, q) for q in range(4)])]
++    every = np.arange(W.N_LEARNERS)
++    il, bl = np.flatnonzero(a), np.flatnonzero(~a)
++    for d, ks in sets:
++        for k in ks:
++            W.case_lesson(b, every, k, "tell")
++    day0 = b.day
++    prac = {True: [], False: []}
++
++    def go(who, d, k, cued):
++        return W.attempt(b, who, d, np.full(len(who), k), np.full(len(who), -1), help_ok=False,
++                         cued=np.full(len(who), cued), fmt="cr", sel_hi=3, log=False)
++    for s in range(IL1R_SESSIONS + 1):
++        if s:
++            b.day = day0 + IL1R_GAP * s
++            W.decay_to(b, W.calendar(b.day))
++        for d, ks in sets:
++            if s == IL1R_SESSIONS:  # the review: both arms, one uncued attempt per component
++                for k in rng.permutation(ks):
++                    go(every, d, k, False)
++                continue
++            for k in rng.permutation(ks):
++                prac[True].append(go(il, d, k, False).mean())
++            if s < len(ks):
++                for _ in range(6):
++                    prac[False].append(go(bl, d, ks[s], True).mean())
++    out = {"IL1R_prac_blocked": float(np.mean(prac[False])), "IL1R_prac_interleaved": float(np.mean(prac[True]))}
++    cal = W.calendar(b.day)
++    for lag in (1, 30):
++        c = W.branch(b)
++        W.decay_to(c, cal + lag)
++        s_ = np.mean([W.test_score(c, d, comps=ks, n_items=40, form=6116 + j) for j, (d, ks) in enumerate(sets)], 0)
++        out[f"IL1R_d{lag}"] = float((s_[a].mean() - s_[~a].mean()) / s_.std(ddof=1))
++        out[f"IL1R_interleaved_{lag}"], out[f"IL1R_blocked_{lag}"] = float(s_[a].mean()), float(s_[~a].mean())
++    out["IL1R_d30_minus_d1"] = out["IL1R_d30"] - out["IL1R_d1"]
++    return out
++
++
+ # ---- v6b patterns ----
+ 
+ def v6b_end(w, post):
+@@ -2310,6 +2363,8 @@
+             r.update(le_transfer(w))
+             r.update(tf_tg(w))
+             r.update(il_interleaving(w))
++            if HARNESS_IL1R:
++                r.update(il_rohrer(w))
+             r.update(ps_skill_builder(w))
+             r.update(ps4_helpless(w))
+             r.update(rf1_refutation(w))

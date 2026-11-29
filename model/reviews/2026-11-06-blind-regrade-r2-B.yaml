@@ -1,0 +1,240 @@
+# grader B, re-grade batch 2, 2026-11-06. Read: the 11 excerpt files for this batch and PLAYBOOK section 4.4 only; primary papers via web
+# (Bao & Redish 2006 arXiv physics/0207069 full text; Van Yperen et al. 2014 PLoS ONE full text, tables are images and were not read;
+# Moller et al. 2009 abstract only; Wan et al. 2021 and Moller 2020 not accessible, only citing papers incl. Wan et al. 2023 Child Dev, PMC10092452).
+# I saw no model or simulator output for any target. Nothing else in the repo was opened.
+DV1_r_maths_verbal:
+  dir:
+    clause: "Maths and verbal self-concepts correlate positively at ages 9.5-10.5."
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Direction secure but subset not isolated. Wan 2021 (not accessed; via Wan 2023 summary) = math-verbal SC correlation positive in
+      childhood, flipping negative in adolescence; Wan 2023 own data, non-referenced items r .43 at Grade 1 falling to -.16 at Grade 12
+      (Grade 4, mean age ~9.7, not in text read). Moller 2009 pooled all ages r ~ .10 (abstract: 69 data sets, N 125,308). No interval seen
+      for the age 9.5-10.5 subset; ages pooled (Grades 1-4 spans 6-10). Codes: AGE-pooled, CI0-unseen. Band [.15,.35] excludes 0.
+    read_level: SECONDARY
+    source_locator: "Wan et al. 2021 via Wan et al. 2023 (PMC10092452); Moller et al. 2009 abstract"
+    blind: true
+  size:
+    clause: "Maths-verbal self-concept correlation falls in the record's band [0.15, 0.35] (clause text removed by filter; graded from the band and record values: Grades 1-4 .32, 5-8 .18, before Year 7 .27)."
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Record values .32 / .27 could not be verified from a primary paper (Wan 2021 and Moller 2020 inaccessible; Moller 2009 pooled all-age
+      r ~ .10 is below the band, consistent with decline by grade but not a check). Grade bands pool ages (1-4 spans 6-10 yr), no CI read,
+      secondary-only. Codes: AGE-pooled, CI0-unseen, secondary. Direction/magnitude plausible (Wan 2023 Grade 1 .43 declining), so not hazy.
+      Band excludes 0 so adequate.
+    read_level: SECONDARY
+    source_locator: "Wan et al. 2021 (not accessed); Moller 2009 abstract; Wan 2023 Results"
+    blind: true
+
+G1_map:
+  dir:
+    clause: "The G1 'map' statistic (mastery-approach goals) is positive."
+    grade: firm
+    band_adequacy: adequate
+    basis: >-
+      Van Yperen, Blaga & Postmes 2014 meta-analysis of self-reported achievement goals vs NON-self-report performance (grades, exam scores,
+      supervisor ratings): MAp overall r = .14, Z = 11.78, p < .001, k = 103 effect sizes, 112 samples, 33,983 participants total. Education r = .13
+      (domain moderation Qb(2)=9.60, p=.008; work .27, sports .17). Implied SE ~ .012, so CI ~ [.12,.16] (derived from Z, not printed in text I read).
+      Egger p = .62. Uncorrected r from random effects, heterogeneity significant. Correlational, but the clause is a statistic. Band [.05,.21] excludes 0.
+    read_level: FULL
+    source_locator: "Van Yperen et al. 2014, Results (overall and Domain moderation); Tables 2-7 are images, not read"
+    blind: true
+  size:
+    clause: "The statistic is .05 to .21."
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Overall r .14 and education r .13 lie inside the band; derived CI [.12,.16] inside and excluding 0. Soft because the printed CIs per domain were not read
+      (tables unavailable), the record names no domain/age, domain estimates vary .13-.27 and heterogeneity is significant. Codes: none hazy; derived-CI.
+    read_level: FULL
+    source_locator: "Van Yperen et al. 2014, Results text; Table 2/domain tables unread"
+    blind: true
+
+G1_pap:
+  dir:
+    clause: "The G1 'pap' statistic (performance-approach goals) is positive."
+    grade: firm
+    band_adequacy: adequate
+    basis: >-
+      Van Yperen et al. 2014: PAp overall r = .10, Z = 7.93, p < .001, k = 106 effect sizes; no significant domain moderation (work .13 given). Implied SE ~ .013,
+      CI ~ [.075,.125] derived. Non-self-report performance. Egger p = .02 (slight asymmetry), trim-and-fill no concern, fail-safe N 11,548. Band [.02,.18] excludes 0.
+    read_level: FULL
+    source_locator: "Van Yperen et al. 2014, Results (overall; domain moderation; publication bias)"
+    blind: true
+  size:
+    clause: "The statistic is .02 to .18."
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Overall r .10 inside band; derived CI [.075,.125] excludes 0 and the band lower edge .02. Soft: CI derived not printed-and-read, small effect with
+      Egger asymmetry, domain value for education not stated in text. Codes: derived-CI.
+    read_level: FULL
+    source_locator: "Van Yperen et al. 2014, Results; Table 2 unread"
+    blind: true
+
+G1_pav:
+  dir:
+    clause: "The G1 'pav' statistic (performance-avoidance goals) is negative."
+    grade: firm
+    band_adequacy: adequate
+    basis: >-
+      Van Yperen et al. 2014: PAv overall r = -.13, Z = -10.39, p < .001, k = 65 effect sizes; education -.14, work -.20, sports -.04 (n.s.); Qb = 6.23, p = .044.
+      Implied SE ~ .0125, CI ~ [-.155,-.105] derived. Egger p = .93, trim-and-fill k = 0. Band [-.22,-.06] excludes 0.
+    read_level: FULL
+    source_locator: "Van Yperen et al. 2014, Results (overall; domain moderation; publication bias)"
+    blind: true
+  size:
+    clause: "The statistic is -.22 to -.06."
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Overall -.13 and education -.14 inside band; derived CI inside band. Soft: sports estimate (-.04, n.s.) falls outside and the record names no domain; printed
+      CIs not read. Codes: derived-CI, domain heterogeneity.
+    read_level: FULL
+    source_locator: "Van Yperen et al. 2014, Results; Table 2 unread"
+    blind: true
+
+KPb_before:
+  dir:
+    clause: "Before instruction most learners use the intuitive (naive) model consistently (intuitive weight well above expert weight)."
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Bao & Redish 2006, Table 2 (Force-Motion, 5 FCI items, UMd Physics 161, 14 classes, 778 students pooled): pre class density diagonals expert .27, naive .69
+      (Tutorial classes) and .27 / .68 (traditional); null-model .04; primary eigenvalue .80 (consistent). Large gap, but descriptive, no interval, one site,
+      university engineering students, one concept. Codes: AGE, N (single dataset), CI-none (qual: no interval printed).
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Sec. V, Table 2, Fig. 6"
+    blind: true
+  size:
+    clause: "Intuitive weight before instruction is .60-.80."
+    grade: hazy
+    band_adequacy: adequate
+    basis: >-
+      Printed .69 (.68) inside band, but no interval or SE, single dataset of 778 university engineering students on a 5-item force-motion cluster, no replication.
+      Codes: N, AGE. Band excludes 0 so adequate.
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Table 2"
+    blind: true
+
+KPb_strong:
+  dir:
+    clause: "At year end, in classes whose teacher knows the misconception, the expert model dominates (expert weight above the pre-test value and above the intuitive weight)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: >-
+      The named source (Bao & Redish 2006) has no teacher-knowledge variable; its contrast is Tutorial vs traditional recitations (post expert .66 vs naive .31 for Tutorial).
+      Mapping 'teacher knows the misconception' onto Tutorial classes is not stated by the source. Codes: ID (estimand not identified by this source), AGE, N.
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Sec. V, Table 2"
+    blind: true
+  size:
+    clause: "Year-end expert weight in classes whose teacher knows the misconception is .55-.75."
+    grade: hazy
+    band_adequacy: adequate
+    basis: >-
+      Tutorial post expert .66 in band, but the clause's condition (teacher knowledge) is not what the source varied; no interval; single site; university. Codes: ID, N, AGE.
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Table 2"
+    blind: true
+
+KPb_weak_e:
+  dir:
+    clause: "At year end, in classes whose teacher does not know the misconception, the expert weight rises but the class stays mixed."
+    grade: hazy
+    band_adequacy: adequate
+    basis: >-
+      Traditional-recitation classes: expert .27 -> .46, naive .50 ('nearly perfect mix', primary eigenvalue .74). But the source varies teaching format, not teacher knowledge
+      of the misconception. Codes: ID, AGE, N.
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Table 2, Sec. V text"
+    blind: true
+  size:
+    clause: "Year-end expert weight in classes whose teacher does not know the misconception is .40-.60."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Printed .46 inside band; no interval; condition mismatch (ID); single dataset (N); university (AGE)."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Table 2"
+    blind: true
+
+KPb_weak_n:
+  dir:
+    clause: "At year end, in classes whose teacher does not know the misconception, a substantial intuitive weight remains, lower than before."
+    grade: hazy
+    band_adequacy: adequate
+    basis: >-
+      Traditional classes: naive .68 -> .50 (substantial, lower). Direction supported for traditional-format classes but the teacher-knowledge condition is not in the source.
+      Codes: ID, AGE, N.
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Table 2"
+    blind: true
+  size:
+    clause: "Year-end intuitive weight in classes whose teacher does not know the misconception is .40-.60."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Printed .50 inside band; no interval; condition mismatch (ID); single dataset (N); university (AGE)."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Table 2"
+    blind: true
+
+KPbT_strong:
+  dir:
+    clause: "In a course strong on the misconception, the expert model dominates at the post-test (expert weight above the pre-test value and above the intuitive weight)."
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Bao & Redish 2006 Tutorial classes (cognitive-conflict worksheets, the record's 'strong' course): expert .27 -> .66, naive .69 -> .31, primary eigenvalue .82; 778 students
+      over 14 classes pooled by type. Large and clear direction; no interval, single site, adult engineering students, assignment of format to classes not described.
+      Codes: AGE, N, CI-none.
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Sec. V, Table 2, Fig. 6"
+    blind: true
+  size:
+    clause: "Expert weight at the strong-course post-test is .55-.75."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Printed .66 inside band; no interval or SE; single dataset, no replication (N); university (AGE); five-item cluster."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Table 2"
+    blind: true
+
+KPbT_weak_e:
+  dir:
+    clause: "In a course weak on the misconception, the post-test expert weight rises from its pre-test value but leaves a mixed state, not an expert one."
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Traditional classes: expert .27 -> .46, naive .50; authors call it a nearly half-half mixed state (primary eigenvalue .74). Direction clear; descriptive, no interval,
+      single site, adult. Codes: AGE, N, CI-none.
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Table 2, Sec. V text"
+    blind: true
+  size:
+    clause: "Expert weight at the weak-course post-test is .40-.60."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Printed .46 inside band; no interval; single dataset (N); university (AGE)."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Table 2"
+    blind: true
+
+KPbT_weak_n:
+  dir:
+    clause: "In a weak course, a substantial intuitive weight remains at the post-test, lower than before instruction."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Traditional classes: naive .68 -> .50 (post), expert .46. Direction clear, descriptive, no interval. Codes: AGE, N, CI-none."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Table 2"
+    blind: true
+  size:
+    clause: "Intuitive weight at the weak-course post-test is .40-.60."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Printed .50 inside band; no interval; single dataset (N); university (AGE)."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006, Table 2"
+    blind: true

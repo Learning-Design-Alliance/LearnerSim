@@ -1,0 +1,95 @@
+diff --git a/studies/simulation/whole-model/evaluator/evaluate.py b/studies/simulation/whole-model/evaluator/evaluate.py
+index..c281690d0 100644
+--- a/studies/simulation/whole-model/evaluator/evaluate.py
++++ b/studies/simulation/whole-model/evaluator/evaluate.py
+@@ -73,6 +73,11 @@ R58_DESIGN_FIX = False  # diag/g9_f1_timescale.py: restudy takes time, pays effo
+ # every item of the target components for the op only: integrated 0, split 2 (the world's top level: presentation,
+ # visual search), split-1 1 (dial). Judgement in the mapping; ops without the key (every design before row 196) are HEAD.
+ PRESENTATION_EXT = {"integrated": 0, "split": 2, "split-1": 1}
++# Row 245 (diag/row245_split_attention.py; staged, default off = HEAD). PRESENTATION_SPLIT_EXT: an integer maps split to
++# that item_ext (decision (a), the reading); None keeps PRESENTATION_EXT. With world SA_C or SA_RIV_C on, the lever also
++# marks the block's target items with item_sa (PRESENTATION_SA), restored after the block as item_ext is.
++PRESENTATION_SPLIT_EXT = None
++PRESENTATION_SA = {"integrated": 0.0, "split": 1.0, "split-1": 0.5}
+ OUTPUT_KEYS = ("immediate", "delayed_7", "delayed_30", "practice_accuracy", "time_on_task_min", "completion",
+                "disengaged_share", "misconception_errors", "self_concept_change", "belonging_change", "curriculum_attempts")
+ 
+@@ -241,13 +246,22 @@ def practice(W, b, op, targets, tau, acc, hrng, hi, gslot) -> np.ndarray:
+     pres = op.get("presentation")
+     if pres is not None:  # row 196: restored after the block (the checks and the curriculum see the world's own)
+         ext0 = b.item_ext.copy()
++        x = PRESENTATION_SPLIT_EXT if (pres == "split" and PRESENTATION_SPLIT_EXT is not None) else PRESENTATION_EXT[pres]
++        mark = bool(getattr(W, "SA_C", 0) or getattr(W, "SA_RIV_C", 0))
++        if mark:  # row 245
++            sa0 = getattr(b, "item_sa", None)
++            b.item_sa = np.zeros(len(b.item_ext)) if sa0 is None else sa0.copy()
+         for k in targets:
+-            b.item_ext[k * W.ITEMS_PER_COMP:(k + 1) * W.ITEMS_PER_COMP] = PRESENTATION_EXT[pres]
++            b.item_ext[k * W.ITEMS_PER_COMP:(k + 1) * W.ITEMS_PER_COMP] = x
++            if mark:
++                b.item_sa[k * W.ITEMS_PER_COMP:(k + 1) * W.ITEMS_PER_COMP] = PRESENTATION_SA[pres]
+         try:
+             return _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopped, quit_, used_s, budget,
+                                   hints)
+         finally:
+             b.item_ext[:] = ext0
++            if mark:
++                b.item_sa = sa0
+     return _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopped, quit_, used_s, budget, hints)
+ 
+ 
+diff --git a/studies/simulation/whole-model/world.py b/studies/simulation/whole-model/world.py
+index..6e80f2600 100644
+--- a/studies/simulation/whole-model/world.py
++++ b/studies/simulation/whole-model/world.py
+@@ -763,6 +763,14 @@ XFER = 0
+ # task's extraneous elements (item_ext: presentation, visual search) are paid on the chunked route too; at 0 the chunked
+ # route skips them (a fluent learner pays no visual-search cost), as before.
+ EXT_ALL_ROUTES = 0
++# Row 245 (diag/row245_split_attention.py; staged, default off = HEAD; judgement, no source for either size).
++# SA_C: a split presentation's own cost (decision (b)): an attempt off the chunked route on an item with w.item_sa > 0
++# (set only by the evaluator's presentation lever: 1 split, .5 split-1) adds SA_C x item_sa to its overload after the
++# capacity max, so it lowers the response and the gain at any spare capacity and the worked steps do not remove it.
++# SA_RIV_C: the rival load/extraneous-design in a capacity-free form: an attempt ON the chunked route adds
++# SA_RIV_C x item_ext to its overload after the capacity max (world-wide; EXT_ALL_ROUTES stays 0).
++SA_C = 0.0
++SA_RIV_C = 0.0
+ # GAME_HARD (K59, 3 Nov 2026; NOT REGISTERED, default 0): gaming onset rises on the items the learner is least likely to
+ # get right (harmful gaming sits on the least-known steps, Cocea et al. 2009; problem-level r(gaming, accuracy) -.21,
+ # Vanacore et al. 2024): + GAME_HARD (1 - p0) inside the goal-scaled onset logit. Magnitude unsourced; sign sourced.
+@@ -2253,6 +2261,18 @@ def fact_update_stability(w: World, idx, item, success, p, cal, study=False, fee
+     w.rev_day[idx, item] = cal
+ 
+ 
++def _r245_free(w: World, item, route):
++    """Row 245: the capacity-free overload of an attempt (SA_C off the chunked route on lever-marked split items;
++    SA_RIV_C on the chunked route, per extraneous element)."""
++    out = np.zeros(len(item))
++    sa = getattr(w, "item_sa", None)
++    if SA_C and sa is not None:
++        out += np.where(route, 0.0, SA_C * sa[item])
++    if SA_RIV_C:
++        out += np.where(route, SA_RIV_C * w.item_ext[item], 0.0)
++    return out
++
++
+ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True, tau=None, support=None,
+             help_ok=True, cued=None, fmt=None, sel_hi=None, hints=True):
+     """One attempt per learner in idx. support: per-learner code (NONE, HINT, ANSWER_AI, HINT_AI) imposed
+@@ -2275,6 +2295,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
+         item = np.where(is_short, w.var_base[np.maximum(var, 0)], item)
+     level, n_un, n_auto, route = elements(w, idx, k_short, e_comp, L)
+     n_un = n_un + (w.item_ext[item] if EXT_ALL_ROUTES else np.where(route, 0, w.item_ext[item]))
++    free = _r245_free(w, item, route) if (SA_C or SA_RIV_C) else None
+     k_c = np.where(is_short, np.maximum(k_short, 0), 0)
+     if COMPOSITE_CR:
+         mc = (w.item_mc[item] if fmt is None else np.full(n, fmt == "mc")) & is_short
+@@ -2301,6 +2322,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
+ 
+     def p_of(un, boost=0.0):
+         over = np.maximum(0.0, np.where(assist, np.maximum(0, un - 2), un) + 0.3 * n_auto - cap)
++        if free is not None:  # row 245: a cost after the capacity max (SA_C, SA_RIV_C)
++            over = over + free
+         eta = (item_eta_v(w, ability(level), item, var) - drop + mem + w.idio[idx, item] + ZETA * tau + v8e4_es(w, idx, d) - GAMMA_R * over
+                + 0.5 * assist + boost)
+         q = notice * respond(logistic_resp(eta), kn)

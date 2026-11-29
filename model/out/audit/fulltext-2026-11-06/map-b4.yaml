@@ -1,0 +1,680 @@
+# Mapping-record fill from full texts, batch 4 (PLAYBOOK 4.1). 2026-11-06.
+# Written by claude/unspecified (mapping sub-agent). targets.yaml is NOT edited; a verifier and the main session
+# decide what is copied in. Only the source, estimand, harness, uncertainty and mapping_locators blocks of each record
+# were read; grades and model values were not.
+# Keys: PS1_spin PS2_quit PS2_share RE1 RE2 SL1_err TG_ratio TG_routine V8E_ach_to_value V8E_r_value_beta
+#   V8E_r_value_pre V8E_stab_value.
+# Missing fields from `python3 target_registry.py --provisional` (run 2026-11-06):
+#   PS1_spin, PS2_quit, PS2_share: all nine estimand fields, harness.statistic, harness.mismatches.
+#   SL1_err: source.read_level, all nine estimand fields, harness.statistic, harness.mismatches.
+#   TG_ratio: source.locator, source.read_level, estimand unit/reliability/timing_lag/contrast/controls/estimator/
+#     observed_or_latent, harness.statistic, harness.mismatches.
+#   TG_routine: harness.mismatches[3].source.   V8E_ach_to_value: estimand.controls.
+#   RE1, RE2, V8E_r_value_beta, V8E_r_value_pre, V8E_stab_value: not provisional (no missing field); notes and
+#     offered updates only, where a paper supplied today bears on them.
+# read_level: FULL (full text read), ABSTRACT, SECONDARY, NONE, CODE.
+# "not reported in source" = the full text was read and searched and does not state it. "not established" = the
+# source could not be read, so its silence is not evidence. "(ours)" marks a derivation that is not a source statement.
+# Copies read (a working copy papers/, never copied into the repo):
+#   Kai, Almeda, Baker, Heffernan & Heffernan 2018, JEDM 10(1) 36-71 (papers/7454671a-olneykai-1.0.1.pdf); journal
+#     page = PDF page + 35.
+#   Corbett & Anderson, "Knowledge tracing: Modeling the acquisition of procedural knowledge", CMU-CS-95-129 /
+#     CMU-HCII-95-01, 15 March 1995, "To appear in the journal User Modeling and User-Adapted Interaction"
+#     (papers/04f936b1-CMU-CS-95-129.pdf). A SCAN with no text layer: all 22 PDF pages rendered (pdftoppm, 100 dpi) and
+#     read as images. Report page = PDF page - 2 (PDF p.1 title, p.2 keywords). This is the technical-report version,
+#     NOT the UMUAI 4(4) 253-278 journal text the record cites; the journal version was not supplied.
+#   Schwartz, Chase, Oppezzo & Chin 2011, "Practicing versus inventing with contrasting cases", author manuscript
+#     marked "Journal of Educational Psychology, in press" (papers/f62c3571-Practicing_versus_inventing.pdf). Page
+#     numbers are the MANUSCRIPT's running-head pages, not JEP 103(4) 759-775 pages.
+#   Garon-Carrier et al. 2016, Child Development 87(1) 165-175, peer-reviewed author version
+#     (papers/41a4e347-Garon-Carrier_2016_id_5476.pdf). Page numbers are the MANUSCRIPT's running-head pages.
+#   Wu, Guo, Yang, Zhao & Guo 2021, Educ Psychol Rev 33(4) 1749-1778, JSTOR copy
+#     (papers/17059699-Wu-MetaanalysisLongitudinalRelationship-2021.pdf); journal page = PDF page + 1747. Fig. 3
+#     read from the rendered page (PDF p.16). Online Resources 1 and 2 (study list; regression-coefficient analysis)
+#     were not supplied and not read.
+#   Lepper, Corpus & Iyengar 2005 (papers/c678dc2a-...) was opened only to confirm the record's existing Lepper
+#     fields (n = 136 CAT subset; test in the new academic period); nothing new is offered from it.
+#   Not supplied today, so those parts stay as the record has them: Zhang et al. 2019 (PS1), Marsh et al. 2024 and
+#     Valentine et al. 2004 (RE1, RE2), Paschke et al. 2025, Arens, Schmidt & Preckel 2019, Lichtenfeld et al. 2023,
+#     Lazarides et al. 2019 (V8E_r_value_beta, V8E_stab_value), TIMSS 2019. papers/0e208800 is Arens & Preckel 2018
+#     (internal/external frame of reference, physical ability), a DIFFERENT paper from Arens et al. 2019; not used.
+#   Smith et al. 2009 (Science) was supplied today but is the source of none of these keys.
+# Search terms used on every full text: reliab, alpha, omega, kappa, agreement, coder, age, aged, years old, grade,
+#   month, week, day, delay, latent, attenuat, covariat, control, random, assign, class, pairs, estimator, Mplus,
+#   FIML, ANCOVA, ANOVA, SE, CI, limitation. Scanned report: every page read in full instead.
+# Harness: patterns.py and world.py read at the lines given (CODE). Patterns run in cycle 0 (World.cycle defaults to
+#   0, world.py:840; patterns.py never calls new_cycle); simulated age = 8.5 + 2*cycle + day/180 (world.py:2305), so
+#   day 300 is age about 10.2 and day 360 about 10.5 (ours, from those lines).
+
+PS1_spin:
+  source.read_level (offered; not a missing field):
+    value: 'Kai et al. 2018: FULL. Zhang et al. 2019: NONE (not supplied today; its 6.6% / 0.56% / 10.2% figures stay
+      SECONDARY). The entry still carries the weakest: SECONDARY.'
+    locator: papers/7454671a (Kai 2018, pp. 36-71)
+    read_level: FULL
+  source.locator (offered correction of the Kai part):
+    value: 'Kai 2018 p. 43 (Section 4, not Sections 3-4): "When considering the original dataset containing all
+      student-problem set pairs, 12.3% of the original 287,093 student-problem set pairs would have been considered
+      wheel-spinning based on Beck and Gong''s definition"; same paragraph: 46.9% of the 75,481 pairs with ARRS
+      information. Table 1 p. 43 gives the Beck & Gong row as ten or more problems: Yes; mastery: Any; ARRS: Any.'
+    locator: Kai et al. 2018 p. 43
+    read_level: FULL
+  estimand.population_age:
+    value: 'Kai 2018: 23,896 students from 298 middle schools using ASSISTments Skill Builders in school year
+      2014-2015 (US platform; country of schools not stated); 619 Skill Builder problem sets; 287,093 student-problem
+      set pairs. Ages and grades not reported in source (middle school only). Zhang 2019 (MATHia CL1, CL2, geometry):
+      not established (not read).'
+    locator: Kai et al. 2018 p. 42 (Methodology, first paragraph), p. 43; whole text searched for age, grade, years old
+    read_level: FULL
+  estimand.unit:
+    value: 'share of student-problem set pairs classed as wheel-spinning under Beck & Gong''s definition (Kai p. 43:
+      "any student who completes more than 10 problems without getting 3 correct in a row and achieving mastery");
+      denominator all 287,093 pairs. INTERNAL INCONSISTENCY (ours, arithmetic on printed counts): 12.3% x 287,093 =
+      about 35,300 and 46.9% x 75,481 = about 35,400 pairs, but only 8,948 pairs attempted 10 or more problems (p. 42);
+      43.8% x 66,533 = about 29,100 pairs quit before the tenth problem without mastery (p. 43), and 35,400 - 29,100 =
+      about 6,300 <= 6,855 wheel-spinning pairs. So the printed 12.3% appears to count every pair that never reached
+      mastery, including pairs that stopped before the tenth problem, not only pairs with 10+ problems. The source does
+      not say so; the figure as printed cannot be "10+ problems without mastery".'
+    locator: Kai et al. 2018 pp. 42-43 (counts), p. 43 (definition, Table 1)
+    read_level: FULL
+  estimand.instrument:
+    value: 'ASSISTments Skill Builder logs: problems on one Common Core skill per problem set; mastery = three
+      problems answered correctly in a row; the system stops a student after 10 problems in one problem set within a
+      day (the 11th needs a return on a later day); hints, bottom-out hints and scaffolding available on each problem.'
+    locator: Kai et al. 2018 p. 41 (Skill Builders), p. 42 (10-problem daily cap)
+    read_level: FULL
+  estimand.reliability:
+    value: 'not reported in source: the outcome is a logged count. The only reliability remark concerns the ARRS
+      retention test ("success on the ARRS test can be noisy ... slipping ... guessing", p. 42), which the Beck & Gong
+      share does not use.'
+    locator: Kai et al. 2018 p. 42; whole text searched for reliab, kappa, agreement
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'a whole school year (2014-2015) of logs; a pair could be attempted more than once over the year and could
+      span several days (10-problem daily cap); the 10-problem threshold is cumulative across days, not one sitting'
+    locator: Kai et al. 2018 p. 42; p. 44 (time between problems ranged from minutes to several weeks)
+    read_level: FULL
+  estimand.contrast:
+    value: none (a population share)
+    locator: Kai et al. 2018 p. 43
+    read_level: FULL
+  estimand.controls:
+    value: 'none (descriptive share); no covariates. The 12.3% is stated on the original 287,093 pairs, before the
+      removal of the 211,612 pairs that mastered but took no ARRS test.'
+    locator: Kai et al. 2018 pp. 42-43
+    read_level: FULL
+  estimand.estimator:
+    value: 'count of pairs meeting the definition / all 287,093 pairs (a raw proportion; no weighting, no interval)'
+    locator: Kai et al. 2018 p. 43
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (logged behaviour)
+    locator: Kai et al. 2018 pp. 41-43
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.ps_skill_builder on a branch at school day 300 (age about 10.2): for each of the 4 taught domains,
+      every learner attempts the current component (W.comp(d, q), q = min(7, day // 45) = 6) up to 10 times in one
+      sitting, cued, unlogged; err_run reset first; a run of 3 correct = mastered; after each wrong answer the learner
+      stops with probability W.quit_chance (quit if fewer than 10 tries). PS1_spin = share of learner x domain pairs
+      neither mastered nor quit after 10 attempts.'
+    locator: patterns.py:1244-1271 (statistic l.1269), 2300 (called at day 300); world.py:362 (PER_DOMAIN 8),
+      world.py:367 (DAYS_PER_COMP 45), world.py:2460-2470 (quit_chance)
+    read_level: CODE
+  harness.mismatches:
+    - field: unit (definition)
+      source: 'printed share appears to include pairs that stopped before 10 problems without mastery (see unit; ours)'
+      harness: 'reached 10 attempts without mastery and did not quit'
+      handling: declared
+      read_level: FULL
+    - field: timing_lag
+      source: 'cumulative over a school year; at most 10 problems per day'
+      harness: '10 attempts in one sitting, no day boundary'
+      handling: declared
+      read_level: CODE
+    - field: instrument
+      source: 'ASSISTments problem templates with hints and scaffolds; 619 skills'
+      harness: 'one simulated component per domain, cued attempts'
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: 'US middle-school students, ages not reported; Zhang: MATHia, not read'
+      harness: 'simulated cohort at age about 10.2'
+      handling: declared
+      read_level: FULL
+    - field: unit (denominator)
+      source: 'student-problem set pairs over a year, students choosing or assigned sets'
+      harness: 'every learner x 4 taught domains, all attempted'
+      handling: declared
+      read_level: CODE
+
+PS2_quit:
+  source.read_level (offered): {value: FULL (Kai et al. 2018), locator: papers/7454671a, read_level: FULL}
+  source.locator (offered page): {value: 'Kai 2018 p. 43 (43.8%); p. 42 (287,093; 211,612 removed; 75,481; 66,533)',
+    locator: Kai et al. 2018 pp. 42-43, read_level: FULL}
+  estimand.population_age:
+    value: as PS1_spin (Kai part; 23,896 middle-school students, 298 schools, 2014-2015; ages not reported in source)
+    locator: Kai et al. 2018 p. 42
+    read_level: FULL
+  estimand.unit:
+    value: 'share of all 287,093 student-problem set pairs that quit before the tenth problem without mastery. Not
+      printed: derived (record''s derivation, re-checked here, ours) as 43.8% x 66,533 / 287,093 = 10.2%. The
+      derivation is valid on the printed counts because the 211,612 removed pairs all reached mastery at some point
+      (p. 42), so none of them is a quitter.'
+    locator: Kai et al. 2018 pp. 42-43
+    read_level: FULL
+  estimand.instrument:
+    value: as PS1_spin (Skill Builder logs; mastery 3 in a row; 10-problem daily cap)
+    locator: Kai et al. 2018 pp. 41-42
+    read_level: FULL
+  estimand.reliability:
+    value: as PS1_spin (not reported in source; logged count)
+    locator: Kai et al. 2018; searched reliab, kappa, agreement
+    read_level: FULL
+  estimand.timing_lag:
+    value: '"quit" = never reached the tenth problem or mastery within the year of data (stopping is observed only
+      as an absence over the school year 2014-2015)'
+    locator: Kai et al. 2018 pp. 42-43
+    read_level: FULL
+  estimand.contrast:
+    value: none (a share)
+    locator: Kai et al. 2018 p. 43
+    read_level: FULL
+  estimand.controls:
+    value: none (descriptive)
+    locator: Kai et al. 2018 pp. 42-43
+    read_level: FULL
+  estimand.estimator:
+    value: 'raw proportion; the source prints only the 43.8% share of the 66,533 non-persistent pairs; the share of
+      all pairs is ours'
+    locator: Kai et al. 2018 p. 43
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed
+    locator: Kai et al. 2018
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.ps_skill_builder (as PS1_spin): PS2_quit = share of learner x domain pairs that stopped after a
+      wrong answer (W.quit_chance draw) with fewer than 10 attempts'
+    locator: patterns.py:1263-1269; world.py:2460-2470
+    read_level: CODE
+  harness.mismatches:
+    - field: timing_lag
+      source: 'quit = no further attempts within a school year'
+      harness: 'a stochastic stop within one sitting after a wrong answer'
+      handling: declared
+      read_level: CODE
+    - field: estimator
+      source: 'derived share of all pairs (ours), not printed'
+      harness: 'share of all learner x domain pairs'
+      handling: conversion
+      conversion: '43.8% x 66,533 / 287,093 (ours)'
+      read_level: FULL
+    - field: population_age
+      source: 'middle school, ages not reported'
+      harness: 'age about 10.2'
+      handling: declared
+      read_level: FULL
+
+PS2_share:
+  source.read_level (offered): {value: FULL (Kai et al. 2018), locator: papers/7454671a, read_level: FULL}
+  source.locator (offered page): {value: 'Kai 2018 p. 43: "The remaining 43.8% of the non-persistent student-problem
+      set pairs quit the problem set without achieving mastery, before attempting their tenth problem"', locator:
+      Kai et al. 2018 p. 43, read_level: FULL}
+  estimand.population_age:
+    value: as PS1_spin (Kai part)
+    locator: Kai et al. 2018 p. 42
+    read_level: FULL
+  estimand.unit:
+    value: 'share of the 66,533 non-persistent pairs (fewer than 10 problems) that quit without mastery; the other
+      56.2% mastered before the tenth problem. The 66,533 are drawn from the 75,481 pairs left after removing 211,612
+      pairs that mastered (at any point) but took no ARRS test, so early masterers are under-counted in the
+      denominator relative to all pairs.'
+    locator: Kai et al. 2018 pp. 42-43
+    read_level: FULL
+  estimand.instrument:
+    value: as PS1_spin
+    locator: Kai et al. 2018 pp. 41-42
+    read_level: FULL
+  estimand.reliability:
+    value: as PS1_spin (not reported in source)
+    locator: Kai et al. 2018
+    read_level: FULL
+  estimand.timing_lag:
+    value: as PS2_quit (a school year of logs)
+    locator: Kai et al. 2018 p. 42
+    read_level: FULL
+  estimand.contrast:
+    value: none (a share)
+    locator: Kai et al. 2018 p. 43
+    read_level: FULL
+  estimand.controls:
+    value: 'none; sample restriction: only pairs with ARRS information or never mastered (211,612 mastered pairs
+      without an ARRS test removed as missing data)'
+    locator: Kai et al. 2018 p. 42
+    read_level: FULL
+  estimand.estimator:
+    value: raw proportion (count / 66,533)
+    locator: Kai et al. 2018 p. 43
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed
+    locator: Kai et al. 2018
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.ps_skill_builder: PS2_share = quit.sum() / (quit.sum() + early_mastery.sum()), early_mastery =
+      mastered with fewer than 10 attempts; over all learner x domain pairs'
+    locator: patterns.py:1267-1270
+    read_level: CODE
+  harness.mismatches:
+    - field: unit (denominator)
+      source: 'non-persistent pairs after removing 211,612 mastered pairs with no ARRS test'
+      harness: 'all quit plus all early-mastered pairs'
+      handling: declared
+      note: '(ours) bounds on an all-pairs share from the printed counts: adding back removed pairs can only lower it,
+        from 43.8% down to 29,141 / (66,533 + 211,612) = 10.5% if every removed pair mastered before the tenth problem;
+        the split of the 211,612 by problem count is not reported in source'
+      read_level: FULL
+    - field: timing_lag
+      source: 'a school year; 10 problems per day'
+      harness: 'one sitting'
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: 'middle school, ages not reported'
+      harness: 'age about 10.2'
+      handling: declared
+      read_level: FULL
+
+SL1_err:
+  note: 'The record cites the UMUAI 1995 journal article; the copy supplied is the CMU technical report of 15 March
+    1995 ("To appear in ... UMUAI"), read in full from rendered page images. The record''s locator ("a parameter bound
+    (slip < .10)") is NOT in this version: no numeric slip value, bound or range is printed anywhere in pp. 1-19
+    (report pages; Figs. 3-7, Tables I-IV, text). Whether the journal version prints one is not established. The
+    record''s statement that the band is a modelling convention, not a measurement, is consistent with what was read.'
+  source.read_level:
+    value: 'FULL for the technical-report version (CMU-CS-95-129); journal version NONE'
+    locator: papers/04f936b1 (scan, 22 PDF pages, all read as images)
+    read_level: FULL
+  estimand.population_age:
+    value: 'college students using the ACT Programming Tutor Lisp module in a self-paced introductory programming
+      course at Carnegie Mellon (report p. 1); Exp. 2: "Twenty college students" (p. 10); Exp. 3: twenty students
+      (p. 13); Exp. 4: twenty-five students, plus a comparison group of twenty-one (p. 14). Ages not reported in
+      source. Exp. 1 numbers not given in this version (it cites Corbett & Anderson 1993).'
+    locator: Corbett & Anderson tech report pp. 1, 8, 10, 13, 14 (PDF pp. 3, 10, 12, 15, 16)
+    read_level: FULL
+  estimand.unit:
+    value: 'p(S), slip: "the probability a student will slip (make a mistake) if a rule is in the learned state";
+      a probability per production rule, multiplied in odds form by a per-student slip weight (Eq. 4) in Exps. 2-4'
+    locator: report p. 6 Fig. 4; p. 7 Eq. 2; p. 12 Eq. 4
+    read_level: FULL
+  estimand.instrument:
+    value: 'first-attempt correctness at each coding goal in the Lisp tutor (the tutor accepts no incorrect action;
+      remedial exercises update the estimate but are excluded from accuracy measures); cumulative quizzes/tests
+      without tutor help for external validity'
+    locator: report pp. 7, 9
+    read_level: FULL
+  estimand.reliability:
+    value: 'not reported in source (no reliability of correctness codes or of parameter estimates; model fit is
+      reported as r between expected and actual accuracy, e.g. r = 0.85 with rule-varying parameters, p. 8)'
+    locator: report pp. 1-19 read in full
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'during tutor practice on the first Lisp chapter (sections of required plus remedial exercises); the slip
+      applies to any opportunity once the rule is in the learned state (no forgetting in the model)'
+    locator: report pp. 5, 7
+    read_level: FULL
+  estimand.contrast:
+    value: none (a model parameter)
+    locator: report p. 6
+    read_level: FULL
+  estimand.controls:
+    value: 'not applicable: conditional by construction on the learned state, which is itself the model''s posterior
+      p(L) (Eq. 1); no covariates'
+    locator: report pp. 5, 7
+    read_level: FULL
+  estimand.estimator:
+    value: '"best fitting" parameter estimates per rule (fitting method not reported in source); in Exp. 1 the four
+      parameters were first held constant across rules, estimated from an earlier group; individual-difference
+      weights per student per parameter type (best-fitting in Exp. 2, regression-predicted from tutor error rate in
+      Exps. 3-4). No slip estimate is printed.'
+    locator: report p. 8 (Exp. 1), p. 10 (Exp. 2), pp. 12-13 (Eq. 4, Exp. 3), p. 15 (slip discussion)
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: latent (a parameter of a two-state hidden-state model, not an observed error rate)
+    locator: report pp. 5-7
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.v7d_end: SL1_err = 1 - mean correctness over logged attempts from day >= 300 (comp >= 0,
+      behav == 0, help == 0) on which the learner''s true theta / limit >= W.AUTOMATED (0.75) and the item is not a
+      trap item; an observed error rate conditional on the simulator''s true state'
+    locator: patterns.py:1456-1463, 2359; world.py:406 (AUTOMATED)
+    read_level: CODE
+  harness.mismatches:
+    - field: observed_or_latent
+      source: 'fitted latent slip parameter conditional on an estimated learned state'
+      harness: 'observed error rate on attempts where the true state passes a threshold'
+      handling: declared
+      read_level: CODE
+    - field: unit (value)
+      source: 'no numeric slip value or bound printed in the version read'
+      harness: 'an error rate'
+      handling: declared
+      read_level: FULL
+    - field: population_age
+      source: 'college students, Lisp programming'
+      harness: 'simulated school learners, ages about 10.2-10.5 (days 300-360)'
+      handling: declared
+      read_level: FULL
+    - field: estimator
+      source: 'per rule, with per-student odds weights'
+      harness: 'pooled over learners, components and items'
+      handling: declared
+      read_level: CODE
+
+TG_ratio:
+  note: 'The record gives no locator and no unit, so which printed contrast the band was set from is not established
+    from the blocks read. The three printed transfer contrasts are listed; the derived ratios are ours.'
+  source.locator:
+    value: 'Schwartz et al. Table 1 (manuscript p. 53), "Ratios at Transfer": Spring Constant, Exp. 1 ICC 53.5% (SD
+      50.0) vs T&P 23.0% (42.4), F(1,124) = 13.6, p < .001, d = .33 (p. 18); Exp. 2 ICC 50.9% (49.9) vs T&P 23.3%
+      (41.8), ANCOVA F(1,111) = 10.6, p = .002, d = .31 (p. 24); Surface Pressure (Exp. 1 only) ICC 35.2% (4.6) vs T&P
+      13.8% (3.3), F(1,94) = 6.8, p = .011, d = .27 (p. 18; one class excluded). Ratios of means (ours): 2.33, 2.18,
+      2.55. The Surface Pressure "SD"s (4.6, 3.3) are implausibly small for a 0-100% score and may be SEs; the source
+      does not say.'
+    locator: Schwartz et al. manuscript p. 53 (Table 1), pp. 18, 24
+    read_level: FULL
+  source.read_level:
+    value: 'FULL (author manuscript, "in press"; not the typeset JEP 103(4) pages)'
+    locator: papers/f62c3571 (manuscript pp. 1-54)
+    read_level: FULL
+  estimand.unit:
+    value: 'percent of the transfer cases a student described with a ratio (1 point per case; 4 points = 100%), a
+      coded use-of-ratio score, not percent correct; per-condition means. Exp. 2 randomised a 1-case or a 4-case
+      version of the spring problem (no treatment x version interaction, F(1,112) = 0.5).'
+    locator: manuscript p. 15 (surface pressure scoring), p. 16 (spring constant scoring), p. 25 (1- vs 4-case)
+    read_level: FULL
+  estimand.reliability:
+    value: 'not reported in source as test reliability; coder agreement only: "A primary coder evaluated this and all
+      other measures, and a secondary coder evaluated 25% of the data for each measure. Measures were blind-coded, and
+      agreement was greater than 98% for each measure for both studies."'
+    locator: manuscript p. 13
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'Exp. 1 spring constant: delayed transfer "21 days after all students had completed their instructional
+      treatments" (p. 16), "3 weeks after both groups had completed the final word problems" (p. 18); Exp. 1 surface
+      pressure: start of Day 8, before the ICC ratio lecture (p. 15); Exp. 2: combined posttest "given one week after
+      instruction" (p. 22). Instruction ran Days 1-8.'
+    locator: manuscript pp. 15, 16, 18, 22
+    read_level: FULL
+  estimand.contrast:
+    value: 'invent-with-contrasting-cases (ICC: invent an index, then told; ratio lecture on Day 8) vs tell-and-practice
+      (T&P: told formula and worked example, then practise on the same cases; ratio lecture on Day 2); same cases and
+      tests; ICC took about 10 more minutes of instruction, T&P used the time on extra word problems'
+    locator: manuscript pp. 11-15 (Design and Instruction)
+    read_level: FULL
+  estimand.controls:
+    value: 'design: stratified random assignment of students within each of four classes on cumulative science class
+      scores; separate rooms, instructors rotated across conditions (Exp. 2 instructors blind to hypotheses); students
+      worked in self-elected, changing pairs, tested individually. Exp. 1: F tests with no covariate stated. Exp. 2:
+      ANCOVA with cumulative science grade as covariate plus treatment x covariate term (two T&P students omitted).
+      No adjustment for pairs or classes reported.'
+    locator: manuscript p. 11 (Participants), p. 22 (Exp. 2 changes), p. 23 (ANCOVA)
+    read_level: FULL
+  estimand.estimator:
+    value: 'difference in condition means tested by F (Exp. 1 model not stated; Exp. 2 ANCOVA), Cohen''s d printed;
+      no ratio is printed (the ratio is ours)'
+    locator: manuscript pp. 18, 23-24
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed
+    locator: manuscript pp. 15-16
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.tf_tg at day 300 (age about 10.2), on a branch: maths component 7, learners split at random (seed
+      6109) into an "invent" lesson plus 4 constructed-response practice attempts and a "tell" lesson plus 6, then 5
+      school days, then a far test (W.test_score dist=0.9, form 6111, 40 fresh items on that component); TG_ratio =
+      mean(invent) / mean(tell)'
+    locator: patterns.py:1118-1146 (TG_ratio l.1144), 2298; world.py:2500 (test_score)
+    read_level: CODE
+  harness.mismatches:
+    - field: unit
+      source: 'percent of cases described with a ratio (coded use of the deep structure)'
+      harness: 'proportion correct on far-transfer items'
+      handling: declared
+      read_level: CODE
+    - field: estimator
+      source: 'means and F tests; no ratio printed'
+      harness: 'ratio of condition means'
+      handling: conversion
+      conversion: 'ratio of the printed Table 1 means (ours): 2.33 (Exp. 1 spring), 2.18 (Exp. 2), 2.55 (surface pressure)'
+      read_level: FULL
+    - field: timing_lag
+      source: '21 days (Exp. 1 spring), one week (Exp. 2), start of Day 8 (surface pressure)'
+      harness: '5 school days'
+      handling: declared
+      read_level: CODE
+    - field: contrast (dose)
+      source: 'ICC: no practice with a formula before inventing, ratio lecture after; T&P: formula then practice; ~10 min more ICC instruction'
+      harness: 'invent + 4 practice vs tell + 6; no lecture'
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: 'Grade 8 (N 128, 120), one diverse middle school'
+      harness: 'age about 10.2'
+      handling: declared
+      read_level: FULL
+
+TG_routine:
+  harness.mismatches[3].source:
+    value: 'Exp. 1: word-problem test on Day 11, three days after the last instruction (word-problem worksheet and the
+      ICC ratio lecture on Day 8); Exp. 2: word problems in a combined posttest "given one week after instruction"'
+    locator: Schwartz et al. manuscript p. 15 ("The second measure was a word problem test given on Day 11"), p. 15
+      (worksheet "given on Day 8"), p. 22 (Exp. 2 change 3)
+    read_level: FULL
+  updates_offered:
+    source.read_level: {value: 'FULL (author manuscript, in press version)', locator: papers/f62c3571, read_level: FULL}
+    source.locator:
+      value: 'Table 1 (manuscript p. 53) Word Problems: Exp. 1 ICC 70.1% (SD 23.1) vs T&P 75.2% (20.3), F(1,124) = 1.7,
+        p = .20 (p. 19); Exp. 2 ICC 64.8% (19.6) vs T&P 66.4% (19.5), ANCOVA F(1,111) = 0.21, MSE = 0.03, p = .65,
+        d = .04 (p. 24)'
+      locator: manuscript pp. 19, 24, 53
+      read_level: FULL
+    estimand.instrument:
+      value: 'word-problem test of 3 density and 3 speed problems (e.g. marshmallows packed into soda cans), scored
+        percent correct'
+      locator: manuscript p. 15
+      read_level: FULL
+    estimand.reliability:
+      value: 'not reported in source as test reliability; coder agreement > 98% on a 25% blind second coding (as
+        TG_ratio)'
+      locator: manuscript p. 13
+      read_level: FULL
+    estimand.timing_lag: {value: 'as harness.mismatches[3].source above', locator: manuscript pp. 15, 22, read_level: FULL}
+    estimand.controls: {value: as TG_ratio estimand.controls, locator: manuscript pp. 11, 22-23, read_level: FULL}
+    estimand.estimator:
+      value: 'Exp. 1 F test (model not stated); Exp. 2 ANCOVA on cumulative science grade, d = .04; the record''s
+        "test statistic not quoted" is now supplied'
+      locator: manuscript pp. 19, 24
+      read_level: FULL
+    uncertainty.source_se:
+      value: 'no SE printed; SDs 23.1 / 20.3 (Exp. 1), 19.6 / 19.5 (Exp. 2); Exp. 2 MSE 0.03'
+      locator: manuscript pp. 24, 53
+      read_level: FULL
+    harness.function locator: 'patterns.tf_tg is now at patterns.py:1118-1146 (TG_routine l.1143); the record''s
+      l.1071-1084 is stale'
+
+V8E_ach_to_value:
+  estimand.controls:
+    value: 'Prior intrinsic motivation (motivation stability paths c, d; the cross-lagged model "controls for initial
+      levels of motivation and achievement"); in all models, achievement at each wave controlled for non-verbal
+      cognitive ability (WPPSI-R Block Design at age 6, age-adjusted); correlated uniquenesses of matching motivation
+      items across grades 1, 2, 4. No SES or sex covariate in the path model; sex invariance tested by multi-group
+      equality constraints (not deteriorated, p = .08). Paths: achievement -> motivation .09 (grade 1 -> 2), .14
+      (grade 2 -> 4), standardized, non-constrained model.'
+    locator: Garon-Carrier et al. 2016 manuscript p. 8 (Analyses), pp. 9-10 (results, sex invariance), p. 24 (Fig. 2)
+    read_level: FULL
+  updates_offered:
+    source.read_level: {value: 'FULL (peer-reviewed author version)', locator: papers/41a4e347, read_level: FULL}
+    source.locator: {value: 'Fig. 2 (manuscript p. 24): achievement -> intrinsic motivation .09 (G1->G2), .14 (G2->G4);
+        motivation -> achievement -.01 ns, .02 ns', locator: manuscript p. 24, read_level: FULL}
+    estimand.population_age:
+      value: 'Quebec Longitudinal Study of Child Development, representative birth cohort (born 1997-98); analysed
+        1323-1478; grade 1 age M 85.82 months (SD 3.06), grade 2 M 8.10 years, grade 4 M 10.14 years'
+      locator: manuscript p. 6
+      read_level: FULL
+    estimand.reliability:
+      value: 'motivation: 3 ESMS items, internal consistency .75-.81 from grade 1 to grade 3 as reported by Guay et
+        al. 2010 (not computed on this sample); NKT alpha .79 (grade 1); CAT alpha .76 (grade 2), .81 (grade 4)'
+      locator: manuscript pp. 6-7
+      read_level: FULL
+    estimand.timing_lag:
+      value: 'grade 1 -> grade 2 (one year), grade 2 -> grade 4 (two years); season or month of testing not reported
+        in source'
+      locator: manuscript pp. 6, 8; searched spring, fall, month
+      read_level: FULL
+    estimand.estimator:
+      value: 'cross-lagged SEM, Mplus 7.11, FIML for missing data ("All statistics reported ... estimated using
+        FIML"); estimator option beyond FIML not named; cross-lagged paths constrained equal was rejected
+        (delta chi2(2) = 10.17), so the non-constrained standardized model is reported'
+      locator: manuscript pp. 7-9
+      read_level: FULL
+    estimand.observed_or_latent:
+      value: 'latent: motivation a 3-indicator factor; achievement a factor on test subscales (NKT levels L1, L2;
+        CAT +, -, x, and / in grade 4)'
+      locator: manuscript pp. 23-24 (Figs. 1, 2)
+      read_level: FULL
+    harness.mismatches (added row):
+      field: controls
+      source: 'achievement adjusted for non-verbal cognitive ability; correlated uniquenesses'
+      harness: 'regression of end-of-year-2 value on value_y2 and the start-of-year-2 test only (patterns.py:2121-2123,
+        2135)'
+      handling: declared
+      read_level: CODE
+
+RE1:
+  note: 'Not provisional. Wu et al. 2021 is now FULL; the record''s Wu parts are ABSTRACT. No field is changed here;
+    updates to the Wu parts are offered. The Marsh 2024 parts are untouched (not supplied today).'
+  updates_offered:
+    source.locator (Wu part):
+      value: 'OSMASEM (55 studies measuring both constructs twice): achievement -> ASC beta = 0.16, Fig. 3 "0.16***
+        (0.01)", ASC stability .45, achievement stability .64, T1 concurrent .35. Separate RVE analysis (61 studies, 65
+        samples): beta = 0.15, 95% CI [0.12, 0.18], Q(60) = 874.78, I2 = 92.21%. Childhood 0.18 [0.15, 0.22],
+        adolescence 0.12 [0.09, 0.16]; 6-12-month lag 0.14; mathematics 0.17; standardised tests 0.14; latent 0.14,
+        manifest 0.15 (Table 3).'
+      locator: Wu et al. 2021 p. 1763 (text, Fig. 3), p. 1762 (Table 2), p. 1766 (Table 3), p. 1768 (age CIs)
+      read_level: FULL
+    estimand.population_age (Wu part):
+      value: '68 studies, 72 independent samples, N 43-14,985; mean age at first assessment 6.60-20.50 (M 12.19);
+        coded childhood / adolescence / adulthood (no adulthood estimate)'
+      locator: Wu et al. 2021 p. 1758 (Age coding), p. 1761 (Description of Studies)
+      read_level: FULL
+    estimand.unit (Wu part):
+      value: 'standardized regression coefficient of X1 on Y2 controlling Y1, computed per study from three
+        correlations (beta = (r_X1Y2 - r_Y1Y2 r_X1Y1) / (1 - r_X1Y1^2)), Fisher-z transformed'
+      locator: Wu et al. 2021 p. 1760
+      read_level: FULL
+    estimand.reliability (Wu part):
+      value: 'not reported in source: measure reliabilities were not coded and no disattenuation was applied; coder
+        agreement ICC > .95, kappa > .97 on 34 double-coded articles'
+      locator: Wu et al. 2021 p. 1760 (Coder Reliability); whole text searched for reliab, attenuat
+      read_level: FULL
+    estimand.timing_lag (Wu part):
+      value: 'lags 3-66 months (M 20.62, Mdn 18); coded <= 6, 6-12, > 12 months; multi-wave studies coded once per
+        T1-Tk pair; lag did not moderate (F(2, 25.6) = 2.26, p = .13)'
+      locator: Wu et al. 2021 p. 1759, p. 1761, p. 1765
+      read_level: FULL
+    estimand.controls (Wu part):
+      value: 'initial level of the outcome only (no other covariates)'
+      locator: Wu et al. 2021 p. 1758 (Effect Sizes), p. 1760
+      read_level: FULL
+    estimand.estimator (Wu part):
+      value: 'one-stage MASEM (metaSEM / OpenMx, ML, sample-size-weighted mean correlations, SEs from the summed N)
+        for the 0.16; robust variance estimation (robumeta, random effects, rho = 0.80, small-sample-corrected F tests)
+        for the 0.15 and moderators'
+      locator: Wu et al. 2021 pp. 1760-1761
+      read_level: FULL
+    estimand.observed_or_latent (Wu part):
+      value: 'mixed: each study coded latent or manifest; no difference (t(40.5) = -0.23, p = .82)'
+      locator: Wu et al. 2021 p. 1759, p. 1765, Table 3 p. 1766
+      read_level: FULL
+    uncertainty.source_se (Wu part):
+      value: 'RVE 95% CI [0.12, 0.18]; OSMASEM value in parentheses in Fig. 3 is 0.01 (unlabelled; presumably SE)'
+      locator: Wu et al. 2021 pp. 1762-1763
+      read_level: FULL
+
+RE2:
+  note: 'Not provisional. Wu et al. 2021 is now FULL (record: ABSTRACT); updates to the Wu parts are offered. Marsh
+    2024 and Valentine 2004 parts untouched (not supplied today).'
+  updates_offered:
+    source.locator (Wu part):
+      value: 'OSMASEM: ASC -> achievement beta = 0.08, Fig. 3 "0.08***(0.01)". RVE (62 studies, 66 samples): beta =
+        0.09, 95% CI [0.07, 0.11], Q(61) = 372.51, I2 = 85.2%. Childhood 0.06 [0.04, 0.08], adolescence 0.11 [0.08,
+        0.14]; standardised tests 0.06, grades 0.13, teacher rating 0.10 (F(2, 4.88) = 6.74, p = .04); low-achieving
+        0.01, typical 0.11; 6-12-month lag 0.08; mathematics 0.09; latent 0.11, manifest 0.08 (Table 4).'
+      locator: Wu et al. 2021 p. 1763, Table 2 p. 1762, p. 1766 and Table 4 p. 1767, p. 1768
+      read_level: FULL
+    estimand.population_age (Wu part): {value: as RE1 (Wu part), locator: 'Wu et al. 2021 pp. 1758, 1761', read_level: FULL}
+    estimand.reliability (Wu part): {value: as RE1 (not reported in source), locator: Wu et al. 2021 p. 1760, read_level: FULL}
+    estimand.timing_lag (Wu part):
+      value: 'as RE1; lag did not moderate ASC -> achievement (F(2, 21.6) = 0.98, p = .39)'
+      locator: Wu et al. 2021 p. 1767
+      read_level: FULL
+    estimand.estimator (Wu part): {value: as RE1 (OSMASEM for 0.08; RVE random effects for 0.09), locator: 'Wu et al.
+        2021 pp. 1760-1761', read_level: FULL}
+    estimand.observed_or_latent (Wu part):
+      value: 'mixed; latent 0.11 vs manifest 0.08, not significant (t(35.1) = 1.04, p = .30)'
+      locator: Wu et al. 2021 p. 1767, Table 4
+      read_level: FULL
+    uncertainty.source_se (Wu part):
+      value: 'RVE 95% CI [0.07, 0.11]; Fig. 3 parenthesised 0.01 (unlabelled)'
+      locator: Wu et al. 2021 pp. 1762-1763
+      read_level: FULL
+    note_on_age: 'Wu''s childhood stratum (0.06 [0.04, 0.08]) is the age-matched figure for a harness at ages
+      9.5-10.5 and is lower than the pooled 0.08-0.09; childhood is defined by development phase, not an age cut
+      (p. 1758).'
+
+V8E_r_value_beta:
+  note: 'Not provisional. Its sources (Paschke 2025, Arens, Schmidt & Preckel 2019) were not supplied today;
+    papers/0e208800 is Arens & Preckel 2018, a different study. No change offered.'
+
+V8E_r_value_pre:
+  note: 'Not provisional. Garon-Carrier 2016 is now FULL (record: SECONDARY via K25). Updates to the Garon-Carrier
+    part are offered; Lepper (FULL) and TIMSS parts untouched.'
+  updates_offered:
+    source.locator (Garon-Carrier part):
+      value: 'Table 2 (manuscript p. 21), sample correlations of intrinsic motivation with achievement in the same
+        grade: grade 1 .13, grade 2 .11, grade 4 .22 ("All coefficients are significant at p < .01"); text p. 9 "r =
+        .13 in grade 1 to r = .22 in grade 4". The record''s interval [.17, .27] for grade 4 is NOT printed in the
+        source (derived elsewhere).'
+      locator: manuscript pp. 9, 21
+      read_level: FULL
+    source.read_level: {value: 'Garon-Carrier FULL; Lepper FULL; TIMSS FULL (per record): entry FULL', locator:
+        papers/41a4e347, read_level: FULL}
+    estimand.population_age (Garon-Carrier part):
+      value: 'grade 4 age M 10.14 (SD .26), grade 2 M 8.10, grade 1 M 85.82 months; n 1323-1478'
+      locator: manuscript p. 6, Table 1 p. 20
+      read_level: FULL
+    estimand.reliability (Garon-Carrier part):
+      value: 'ESMS .75-.81 is quoted from Guay et al. 2010 (grades 1-3), not estimated in this sample; CAT alpha
+        .76 (grade 2), .81 (grade 4); NKT .79'
+      locator: manuscript pp. 6-7
+      read_level: FULL
+    estimand.observed_or_latent (Garon-Carrier part):
+      value: 'Table 2 is a "Sample correlation matrix" (scale-level correlations; the source does not say whether
+        scores are means or factor scores); the path model itself is latent'
+      locator: manuscript p. 21
+      read_level: FULL
+    estimand.timing_lag (Garon-Carrier part):
+      value: 'concurrent (same grade); month of testing not reported in source'
+      locator: manuscript pp. 6, 21
+      read_level: FULL
+
+V8E_stab_value:
+  note: 'Not provisional; its four sources were not supplied today. The record''s read_level_basis names Garon-Carrier
+    2016 Fig. 2, and age_note excludes "Garon-Carrier''s .31 at 7-8"; from the full text (manuscript p. 9, Fig. 2
+    p. 24): latent intrinsic-motivation stability paths .31 (grade 1 -> 2, one year) and .42 (grade 2 -> 4, TWO
+    years), standardized, conditional on prior achievement (cross-lagged paths) with cognitive ability controlled on
+    achievement; their equality constraint did not worsen fit (delta chi2(1) = .55, p = .46). Neither is a zero-order
+    one-year r. Offered as a note only; no field changed.'
+  locator: Garon-Carrier et al. 2016 manuscript p. 9, p. 24
+  read_level: FULL

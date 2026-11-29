@@ -1,0 +1,302 @@
+# Findings register: verdicts reached outside this folder that bear on the holistic learning model.
+#
+# Why (maintainer, 10 Nov 2026: "some work is not being applied"; OVERVIEW.md §10 candidate 13): the discovery ledger
+# records work inside model only, so a verdict from a study elsewhere had no route to the
+# component model it bears on. Two audits on 10 Nov found such verdicts applied to E3 only, contradicted in the
+# simulator, or never applied (reviews/2026-11-10-unapplied-findings-audit.md, reviews/2026-11-10-system-model-drift-audit.md).
+#
+# One entry per verdict. Fields:
+#   id          F-<short name>
+#   source      the study folder or document that holds the verdict (must exist)
+#   verdict     the verdict in a line, as the study states it
+#   bears_on    mechanisms (ids in mechanisms.yaml), targets (keys in targets.yaml), e3 (true when it bears on the
+#               state estimation model)
+#   found       what the audit found: applied | applied-e3-only | contradicted | partly | not-applied
+#   disposition what is to be done with it, one of:
+#                 apply        change the component model through the usual path (§5 of OVERVIEW.md)
+#                 rival        carry it as a rival of the component, with this verdict as its evidence
+#                 target       register a target from it
+#                 scope        record it as a limit on what the model may claim
+#                 decide       needs the maintainer's decision first (the question is in `next`)
+#                 applied      already applied (where)
+#   next        the next action
+#   item        the item in out/ledger/items.ndjson that carries the work
+#   flight2     whether it bears on test flight 2's primary claim (retention through memory, E3 and observation)
+#   source_checked  optional: the date the entry's figures were last read against the source (YYYY-MM-DD). --check
+#               warns when the source carries a re-issue, correction or superseded banner dated after it, or any such
+#               banner when it is absent (process fixes, 11 Nov 2026; F-two-channel quoted superseded figures)
+#
+# Checked by `python3 findings_registry.py --check`. A new verdict that bears on a component model is added here in
+# the same commit that records it.
+
+version: 1
+
+findings:
+
+  - id: F-greybox
+    source: 'a separate study'
+    verdict: "static general level JUSTIFIED; its dynamics, a per-sitting shift, learner-level dynamics and observed traces NOT JUSTIFIED (uncalibrated); item memory NOT JUSTIFIED (calibrated)"
+    bears_on: {mechanisms: [coupling, item-memory, response-and-within-task-learning, effort-state], targets: [], e3: true}
+    found: applied-e3-only
+    disposition: rival
+    next: 'the simulator may be richer than a forecaster; write each kept term''s rival (removal) into its component''s
+            record: growth of the general level (coupling), per-learner rates and drift (response-and-within-task-learning,
+            effort-state), item memory'
+    item: finding-greybox-simulator
+    flight2: "no: applied to E3 already"
+
+  - id: F-gap-term
+    source: 'a separate study'
+    verdict: "GAP DOSE ON bridge06 ONLY; a session-start step plus a monotone forgetting dose; every model misses short-gap forgetting"
+    bears_on: {mechanisms: [memory-forgetting], targets: [], e3: true}
+    found: applied-e3-only
+    disposition: apply
+    next: "design a session-start and short-gap form for memory-forgetting in the simulator, or carry the miss as a target with its own item; first test whether the loss is transient or lasting"
+    item: finding-gap-term-simulator
+    flight2: "the primary claim reads E3's gap term, already applied"
+
+  - id: F-effort-persistence
+    source: 'a separate study'
+    verdict: "DAY STATE PERSISTS, WEAKER THAN MODELLED: .21 [.15, .27] in the data against the model's .86"
+    bears_on: {mechanisms: [effort-state], targets: [], e3: false}
+    found: contradicted
+    disposition: apply
+    next: "register STATE_HL_SHORT (no-carry day state) as the simulator default through a registration, or remove the persistent term (mechanisms.yaml next_step already says source or remove); cite the study in effort-state's record"
+    item: effort-state-support
+    flight2: 'no: the flight bundle already sets STATE_HL_SHORT=0.001'
+
+  - id: F-transfer
+    source: 'a separate study'
+    verdict: "every verdict UNCALIBRATED; the randomised check (ds1190) gives +0.066 [-0.15, +0.29] per unit of log-practice"
+    bears_on: {mechanisms: [coupling, transfer-span], targets: [], e3: false}
+    found: not-applied
+    disposition: scope
+    next: "cite it in coupling's record as the bound on near transfer; coupling's near-transfer claim is carried as unproven, with the common-cause rival kept"
+    item: finding-transfer-bound
+    flight2: "no"
+
+  - id: F-context-holon
+    source: 'a separate study'
+    verdict: "C1 class prior on the general level JUSTIFIED (Eedi only, not replicated); C2 class drift DETECTED ONLY; C3 class learning rate NOT KEPT"
+    bears_on: {mechanisms: [coupling], targets: [], e3: false}
+    found: not-applied
+    disposition: rival
+    next: "record that coupling's shared-opportunity rival (OPP_CLASS_SD, a class multiplier on lesson gains) is the form the study did not keep; consider a class-prior target from C1"
+    item: finding-class-context
+    flight2: "no"
+
+  - id: F-learning-rate
+    source: 'a separate study'
+    verdict: "COMMON RATE ADEQUATE on ASSISTments 2012-13; UNANSWERABLE on XES3G5M and Eedi (floor fails)"
+    bears_on: {mechanisms: [response-and-within-task-learning, effort-state], targets: [], e3: false}
+    found: not-applied
+    disposition: rival
+    next: "register RATE_COMMON as a rival of the per-learner rate, citing this study; the per-learner rate needs a source whose floor passed"
+    item: finding-common-rate
+    flight2: "no"
+
+  - id: F-graded-observations
+    source: 'a separate study'
+    verdict: "the graded observation model beats pseudo-counts by +0.355 nats; a six-criterion read is worth about 2.5 independent observations"
+    bears_on: {mechanisms: [observation-measurement, task-class-rich-tasks], targets: [], e3: false}
+    found: not-applied
+    disposition: scope
+    next: 'deferred; no rich-task or AI-graded target counts until the ordinal, rater and testlet layers and a rater facet
+            are built'
+    item: finding-graded-observations
+    flight2: "no: flight 2 reads correct or incorrect answers only"
+
+  - id: F-mtmm
+    source: 'a separate study'
+    verdict: "method (halo) variance exceeds each trait's own; discriminant validity against the same rater's other traits 0 of 6"
+    bears_on: {mechanisms: [observation-measurement], targets: [], e3: false}
+    found: not-applied
+    disposition: rival
+    next: "carry a many-facet rater rival with this verdict as its evidence; it goes with F-graded-observations"
+    item: finding-graded-observations
+    flight2: "no"
+
+  - id: F-pisa-affect
+    source: 'a separate study'
+    verdict: "anxiety costs more on harder items (-0.022); self-efficacy helps more on harder items (+0.036); both SUPPORTED"
+    bears_on: {mechanisms: [effort-state, self-concept-comparison], targets: [], e3: false}
+    found: not-applied
+    disposition: rival
+    next: "carry an interaction form (state matters more on harder items) as a rival of effort-state's additive term, with these coefficients as its signature; MODEL-OF-LEARNING P8 makes the same claim"
+    item: finding-state-by-difficulty
+    flight2: "no"
+
+  - id: F-mastery-specific
+    source: 'a separate study'
+    verdict: "GENERAL ONLY (floor passed); the per-skill percent-correct profile beats every state model on a later state test"
+    bears_on: {mechanisms: [state-estimation], targets: [], e3: true}
+    found: not-applied
+    disposition: scope
+    next: "record in state-estimation's conditions that its skill-level state is forecast-only until checked against an external outcome; the state-estimator benchmark registers that check"
+    item: finding-skill-state-scope
+    flight2: "no: flight 2 reads next-answer and retention prediction, not skill-level claims"
+
+  - id: F-long-term
+    source: 'a separate study'
+    verdict: "L1: the calibrated engine state predicts a later outcome worst of the state models tried"
+    bears_on: {mechanisms: [state-estimation], targets: [], e3: true}
+    found: not-applied
+    disposition: scope
+    next: "goes with F-mastery-specific"
+    item: finding-skill-state-scope
+    flight2: "no"
+
+  - id: F-residual-structure
+    source: 'a separate study'
+    verdict: "state does not carry across sessions; a momentary state DETECTED (+0.095 on XES3G5M); item-specific stability DETECTED"
+    bears_on: {mechanisms: [item-memory, effort-state], targets: [], e3: false}
+    found: partly
+    disposition: target
+    next: "register targets for no carry-over across sessions, the momentary state and item-specific stability, for effort-state and item-memory"
+    item: finding-session-structure
+    flight2: "no"
+
+  - id: F-memory-recovery
+    source: 'a separate study'
+    verdict: "S2: RISING (no-floor shape)"
+    bears_on: {mechanisms: [memory-forgetting], targets: [], e3: false}
+    found: partly
+    disposition: rival
+    next: "cite it as evidence for memory-forgetting's power-no-floor rival (it is in the item ledger only)"
+    item: memory-discriminators
+    flight2: "the memory rivals fly as a flagged spread"
+
+  - id: F-two-channel
+    source: 'a separate study'
+    source_checked: 2026-11-11  # figures read against the 24 Sep re-issue and per-bundle correction banners
+    verdict: 'READS THE ITEMS (re-issued 24 Sep, per-bundle latency): speed adds nothing beyond the items (continuous
+               +0.00012 against a null 97.5th percentile of +0.0047; corr(accuracy, speed) -0.163, no interval). The earlier
+               ''rushing, r +0.056'' reading was superseded (corrected 10 Nov)'
+    bears_on: {mechanisms: [effort-state, help-seeking-gaming], targets: [], e3: false}
+    found: partly
+    disposition: scope
+    next: "no rushing target from this study (underpowered at 503 learners, not refuted); a rapid-guessing target for effort-state needs a corpus with per-question latency and a floor that plants rushing"
+    item: finding-session-structure
+    flight2: "no"
+
+  - id: F-multi-outcome
+    source: 'a separate study'
+    verdict: "quitting is mostly content: problem templates carry 23% of session ends and 36% of assignment exits"
+    bears_on: {mechanisms: [attribution-persistence, goals-behaviour], targets: [AT3_quit], e3: false}
+    found: not-applied
+    disposition: rival
+    next: "carry content-driven quitting as a rival of the learner-driven quit rule"
+    item: finding-quitting-content
+    flight2: "no"
+
+  - id: F-attribution
+    source: 'a separate study'
+    verdict: "NONE DETECTED; the attributable fraction is bounded"
+    bears_on: {mechanisms: [], targets: [], e3: false}
+    found: not-applied
+    disposition: scope
+    next: 'no claim about what an intervention causes until the attribution gate passes'
+    item: finding-attribution-gate
+    flight2: "no"
+
+  - id: F-system-loop
+    source: '(a file not in this repository)'
+    verdict: "the frame's loop: state, observation, estimate, design, action; the estimate drives what the system offers"
+    bears_on: {mechanisms: [state-estimation], targets: [], e3: true}
+    found: not-applied
+    disposition: apply
+    next: 'after the state-estimator benchmark, E3 runs inside the simulator with policy and propensities logged; see
+            also item e3-simulator-alignment'
+    item: finding-closed-loop
+    flight2: "no"
+
+  - id: F-significance
+    source: '(a file not in this repository)'
+    verdict: "significance is relational (learner to goal), not a learner field; the repository uses the word for at least four constructs"
+    bears_on: {mechanisms: [value-achievement, belonging-identity, effort-state], targets: [], e3: false}
+    found: not-applied
+    disposition: decide
+    next: 'literature first; name the four senses and their measures, then decide which the model needs'
+    item: significance-candidate
+    flight2: "no"
+
+  - id: F-self-concept-sc10
+    source: 'model/out/audit/beliefs.md'
+    verdict: "SC10, the self-concept comparison structure, has no trace in the component model's record"
+    bears_on: {mechanisms: [self-concept-comparison], targets: [], e3: false}
+    found: not-applied
+    disposition: apply
+    next: "read SC10 and record it in self-concept-comparison's record, or reject it with a reason"
+    item: finding-sc10
+    flight2: "no"
+
+  - id: F-p8-pre-gain
+    source: 'model/traces/p8_pre_gain_null.md'
+    verdict: "the base reads +.24 to +.37, far from either band; 'that miss is a separate question'"
+    bears_on: {mechanisms: [lesson-attachment], targets: [P8_pre_gain], e3: false}
+    found: not-applied
+    disposition: apply
+    next: "open the P8_pre_gain miss at triage"
+    item: finding-p8-pre-gain
+    flight2: "no"
+
+  # Added 10 Nov 2026 by the system-model fold-in: verdicts
+  # the system frame and its companions recorded that had no entry here.
+
+  - id: F-state-structure
+    source: 'a separate study'
+    verdict: 'cross-skill structure beyond the general level UNIDENTIFIED (UNCALIBRATED): S1''s floor failed; S1-PC shows
+               the instrument over-produces structure on EdNet''s known split (a false section factor in 2 of 3 null worlds);
+               S1-DIAG (a separate study) removed the double counting but still fails both floors'
+    bears_on: {mechanisms: [coupling, state-estimation], targets: [], e3: true}
+    found: not-applied
+    disposition: scope
+    next: "no structured cross-skill component or E3 factor beyond g rests on S1's shares; the maths shares are biased toward structure and were never re-run with the fix; state-estimation's lower-dimensional-state rival keeps graph-state's one-factor result"
+    item: finding-state-structure
+    flight2: "no"
+
+  - id: F-affect-detectors
+    source: 'a separate study'
+    verdict: "detected frustration, confusion and boredom are largely unexplained by every recorded facet: log-derived affect detectors are near-noise observations of a hidden state"
+    bears_on: {mechanisms: [effort-state, help-seeking-gaming], targets: [], e3: false}
+    found: not-applied
+    disposition: scope
+    next: "no target or component reads affect from a log detector; affect is measured with consented validated prompts (item affect-measured-not-inferred)"
+    item: affect-measured-not-inferred
+    flight2: "no"
+
+  - id: F-intervention-effects
+    source: 'a separate study'
+    source_checked: 2026-11-11  # read against the 6 Oct correction (Study 2 regrouped, policy gain withdrawn)
+    verdict: "randomised ASSISTments experiments: small effects on assignment completion either way, no between-experiment heterogeneity; the personalisation gain is withdrawn (its cross-fit estimator fails its planted-gain floor)"
+    bears_on: {mechanisms: [], targets: [], e3: false}
+    found: not-applied
+    disposition: scope
+    next: 'the size priors for any intervention prediction (d 0.10 needs about 1,570 learners per arm); with F-attribution,
+            part of the gate sets (item finding-attribution-gate)'
+    item: finding-attribution-gate
+    flight2: "no"
+
+  - id: F-innovation-audit
+    source: 'a separate study'
+    verdict: "CONTEXT MISSPECIFICATION: CLASS; the flat filter's innovations cluster by class on a learner's first 20 answers (tau 0.230 logits), fading to 0.079 after 100; sitting UNANSWERABLE (floor); time in the year below substantive size"
+    bears_on: {mechanisms: [state-estimation, coupling], targets: [], e3: true}
+    found: not-applied
+    disposition: rival
+    next: "carried as state-estimation's class-informed cold-start prior rival with H-CTX C1; test it in the benchmark on a corpus with a class field"
+    item: finding-class-context
+    flight2: "no"
+
+  - id: F-dkt2-published-auc
+    source: 'the state-estimator benchmark'
+    source_checked: 2026-11-13
+    verdict: 'the authors'' unmodified DKT2 code on today''s libraries (torch 2.15+cu132, xlstm 1.0.8) with their preprocessing
+               matched exactly reads assist17 AUC .7328 over 5 folds (SD .0053) against their published .7042, about +.03;
+               their README command runs dropout 0.2 though their config says 0.1 (at 0.1: .7293)'
+    bears_on: {mechanisms: [state-estimation], targets: [], e3: false}
+    found: not-applied
+    disposition: decide
+    next: 'DKT2''s gate re-anchored on the authors'' loop (AMENDMENT-2-DRAFT section 4 addendum); published KT numbers
+            are not reproduction anchors without a re-run of the authors'' code'
+    item: bench-dkt2-reanchor
+    flight2: "no"

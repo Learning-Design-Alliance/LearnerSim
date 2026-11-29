@@ -1,0 +1,61 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-17 02:34:38.622471173 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-17 02:34:38.718521567 +0000
+@@ -571,6 +571,10 @@
+ ENC_FLOOR, ENC_K, ENC_MID, G_UNANCHORED, ACT_DAYS, BETA_LAMBDA = 0.3, 8.0, 0.3, 1 / 8, 10.0, 1.0
+ EXT_PROBS, MC_SHARE = (0.6, 0.3, 0.1), 0.6
+ HELP_PROP, HINT_GEN, HINT_REMOVES, HINT_BOOST = 0.5, 0.8, 2, 1.0
++# Fix-queue row 8 (heavy batch H2): HELP_SPLIT 1 makes attempt(help_ok=False) turn off asking for help only (the ask
++# runs at rate 0, so its draws match a working note not in this repository); rapid guessing, goal behaviours and
++# attribution then run unless the caller also passes disengage=False (HEAD's help_ok=False). 0: help_ok gates all.
++HELP_SPLIT = 0
+ NONE, HINT, ANSWER_AI, HINT_AI = 0, 1, 2, 3
+ # chance a handed answer is right (answer AI, a friend's answer, intrusive parent help); Z1's harness reads its source's
+ # tool at .51 under patterns.HARNESS_1104 (Bastani et al. 2025: GPT Base right 51% of the time; K36 3.2)
+@@ -1758,11 +1762,12 @@
+ 
+ 
+ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True, tau=None, support=None,
+-            help_ok=True, cued=None, fmt=None, sel_hi=None):
++            help_ok=True, cued=None, fmt=None, sel_hi=None, disengage=True):
+     """One attempt per learner in idx. support: per-learner code (NONE, HINT, ANSWER_AI, HINT_AI) imposed
+     by a treatment; otherwise a learner may ask for a hint (help_ok). cued: whether the item's component is
+     announced (default: the component being taught now); fmt forces 'mc' or 'cr'; sel_hi is the highest
+-    position in the domain a learner may confuse it with (default: taught so far). Returns correctness."""
++    position in the domain a learner may confuse it with (default: taught so far). disengage: whether rapid guessing,
++    goal behaviours and attribution may run; help_ok also gates them unless HELP_SPLIT (row 8). Returns correctness."""
+     n = len(idx)
+     if assist is None:
+         assist = np.zeros(n, bool)
+@@ -1811,10 +1816,12 @@
+     self_help = support == -1
+     support[self_help] = NONE
+     peer_boost = np.zeros(n)
+-    if help_ok and self_help.any():
++    ask_ok = help_ok or bool(HELP_SPLIT and disengage)  # row 8: under HELP_SPLIT help_ok=False zeroes the ask's rate
++    beh_ok = disengage and (help_ok or bool(HELP_SPLIT))  # and leaves guessing, goal behaviours and attribution on
++    if ask_ok and self_help.any():
+         g0 = goals(w, idx, d)
+         ph = judged(w, idx, d, p0)
+-        prop = HELP_PROP * np.exp(GOAL_SCALE * (HELP_MAP * g0[:, MAP] - HELP_PAV * g0[:, PAV]))
++        prop = (HELP_PROP if help_ok else 0.0) * np.exp(GOAL_SCALE * (HELP_MAP * g0[:, MAP] - HELP_PAV * g0[:, PAV]))
+         ask = self_help & (w.rng.random(n) < np.minimum(1, prop / (1 + np.exp(-3 * (0.5 - ph))))) & (ph < 0.6)
+         to_peer = ask & is_short & (w.rng.random(n) < PEER_SHARE)
+         support[ask & ~to_peer] = HINT
+@@ -1852,7 +1859,7 @@
+     hinted = (support == HINT) | (support == HINT_AI)
+     p, overload, q_rec = p_of(np.where(hinted, np.maximum(0, n_un - HINT_REMOVES), n_un), HINT_BOOST * hinted)
+     guess = ((v8e2_floor_tau(w, idx, d, tau) if V8E2 else tau) < -1.8) & (support != ANSWER_AI)
+-    if help_ok and d in TAUGHT:
++    if beh_ok and d in TAUGHT:
+         e_rg = v8e2_expectancy(w, idx, d, p0) if V8E2 else judged(w, idx, d, p0)  # no draws: the draw order is kept
+         rapid = self_help & (w.rng.random(n) < 1 / (1 + np.exp(-(RG0 + RG_K * (0.4 - e_rg)))))
+         if V8E2 and w.day >= SUMMER_AT:  # k_beta's calibration target: each learner's mean logit expectancy (Penk)
+@@ -1920,7 +1927,7 @@
+         land_on = np.where(fired & ~frag, mis_which(w, idx, k_c, w.theta[idx, k_c] / L[idx, k_c]), 1)
+     # goal-driven behaviours (v5b), only on ordinary practice
+     behav = np.zeros(n, np.int8)
+-    if help_ok and d in TAUGHT:
++    if beh_ok and d in TAUGHT:
+         g = goals(w, idx, d)
+         free = self_help
+         frust = 1 - w.yesterday_acc[idx, d]

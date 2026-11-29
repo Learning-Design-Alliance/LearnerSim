@@ -1,0 +1,1082 @@
+{
+ "design": "e-single-pack-retrieval",
+ "title": "Single pack: teach then six knowledge checks per skill, one sitting (ages 9-10)",
+ "label": "DESCRIPTIVE SIMULATION ON SPENT DEVELOPMENT SEEDS; NOT A VALIDATED PREDICTION",
+ "product_safe": false,
+ "harness": {
+  "version": "v1 (12 Nov 2026)",
+  "lesson_path": "curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used",
+  "check": "workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table",
+  "restudy": "workarounds.restudy: W.restudy plus one practice item's study stability (approximation)",
+  "hints_off": "workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True"
+ },
+ "engine": "component",
+ "reference": "pack",
+ "start": {
+  "year": 2,
+  "day": 181,
+  "targets_from": 5,
+  "targets": [
+   5,
+   6
+  ],
+  "window_school_days": 43
+ },
+ "population": {
+  "age_years": [
+   9,
+   10
+  ],
+  "subject": "mathematics",
+  "setting": "class_led",
+  "language_of_instruction": "English",
+  "prior_attainment": "mixed",
+  "content_vs_grade": "at",
+  "prior_spread": "wide",
+  "cohort_size": null,
+  "ell_share": "unknown",
+  "delayed_checks_planned": "no",
+  "sequencing_control": "system",
+  "feedback_available": "immediate",
+  "motivation_orientation": "unknown",
+  "task_interest": null,
+  "stakes": null,
+  "goal_horizon": "weeks",
+  "stereotype_threat_context": null,
+  "anxiety": "unknown",
+  "self_efficacy": "unknown",
+  "reading_level": null
+ },
+ "assumed": [
+  {
+   "field": "prior_attainment",
+   "value": "mixed",
+   "source": "the simulated cohort as built (world.build); no TIMSS/PISA/ECLS-K norm is mapped onto it yet"
+  },
+  {
+   "field": "prior_spread",
+   "value": "wide",
+   "source": "the simulated cohort as built"
+  },
+  {
+   "field": "ell_share",
+   "value": "unknown",
+   "source": "not represented"
+  },
+  {
+   "field": "motivation_orientation",
+   "value": "unknown",
+   "source": "narrative: no check run when unknown (roadmap section 3)"
+  },
+  {
+   "field": "anxiety",
+   "value": "unknown",
+   "source": "not represented"
+  },
+  {
+   "field": "self_efficacy",
+   "value": "unknown",
+   "source": "the cohort's own self-concept spread"
+  }
+ ],
+ "out_of_range": [],
+ "range_uncertainty": {
+  "rule": "interim rule (fix-queue row 107): a design outside the calibrated range is run, capped at level 0, and reports its distance from the range per axis; the distance grades the extrapolation and is not converted into an interval (no source sizes it); builds that remove it: row 48 (age), hole facts-paradigm-proxy (domain)",
+  "in_range": true,
+  "age": {
+   "asked": [
+    9,
+    10
+   ],
+   "calibrated": [
+    8,
+    11
+   ],
+   "years_below": 0,
+   "years_above": 0,
+   "distance_years": 0,
+   "midpoint_distance_years": 0,
+   "share_of_ages_outside": 0.0,
+   "text": "inside the calibrated ages"
+  },
+  "domain": {
+   "asked": "mathematics",
+   "tier": 0,
+   "of": 3,
+   "tier_label": "school maths (calibrated)",
+   "text": "domain tier 0 of 3: school maths (calibrated)"
+  }
+ },
+ "worlds": {
+  "base": {
+   "status": "clean",
+   "note": "world.py defaults at HEAD",
+   "counted": true
+  },
+  "no_retrieval_bonus": {
+   "status": "clean",
+   "note": "ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS)",
+   "counted": true
+  },
+  "no_item_memory": {
+   "status": "clean",
+   "note": "clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost",
+   "counted": true
+  },
+  "no_lesson_attachment": {
+   "status": "clean",
+   "note": "clean_switches.py (ENC_FLOOR 1, BETA_LAMBDA 0): every lesson encoded, every half-life KC_HALF",
+   "counted": true
+  },
+  "no_anchor_encoding": {
+   "status": "incomplete",
+   "note": "rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation",
+   "counted": true
+  },
+  "no_quitting": {
+   "status": "sensitivity",
+   "note": "this evaluator's dose check: quit chance ~0 everywhere (Q0 -50), so every arm gets its planned practice (not a plausible world: shown, never counted in a range); separates a design's effect from practice lost to quitting (restudy cannot quit at all)",
+   "counted": false
+  }
+ },
+ "run": {
+  "n_learners": 400,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "jobs": 18,
+  "cpu_seconds": 277.3
+ },
+ "decision_check": "delayed_7",
+ "checks": {
+  "end_day": 0,
+  "delayed_days": [
+   7,
+   30
+  ],
+  "format": "mc",
+  "mc_options": 4,
+  "decision_check": "delayed_7"
+ },
+ "outputs": {
+  "immediate": {
+   "label": "immediate check (proportion correct, 40 fresh items on the target skills)",
+   "arms": {
+    "pack": {
+     "base": 0.5225,
+     "base_seed_sd": 0.015654596968622425,
+     "range": [
+      0.5190416666666667,
+      0.5772499999999999
+     ],
+     "per_world": {
+      "base": 0.5225,
+      "no_retrieval_bonus": 0.5368541666666666,
+      "no_item_memory": 0.5229166666666667,
+      "no_lesson_attachment": 0.5772499999999999,
+      "no_anchor_encoding": 0.5190416666666667,
+      "no_quitting": 0.5347916666666667
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {},
+   "by_prior_tercile": {}
+  },
+  "delayed_7": {
+   "label": "check 7 days after the design ends",
+   "arms": {
+    "pack": {
+     "base": 0.518625,
+     "base_seed_sd": 0.015305100252856857,
+     "range": [
+      0.5149791666666667,
+      0.5734791666666667
+     ],
+     "per_world": {
+      "base": 0.518625,
+      "no_retrieval_bonus": 0.5326458333333334,
+      "no_item_memory": 0.5194375,
+      "no_lesson_attachment": 0.5734791666666667,
+      "no_anchor_encoding": 0.5149791666666667,
+      "no_quitting": 0.5306666666666667
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {},
+   "by_prior_tercile": {}
+  },
+  "delayed_30": {
+   "label": "check 30 days after the design ends",
+   "arms": {
+    "pack": {
+     "base": 0.50775,
+     "base_seed_sd": 0.015431425930548325,
+     "range": [
+      0.5030625,
+      0.5615833333333334
+     ],
+     "per_world": {
+      "base": 0.50775,
+      "no_retrieval_bonus": 0.5207916666666667,
+      "no_item_memory": 0.5076666666666667,
+      "no_lesson_attachment": 0.5615833333333334,
+      "no_anchor_encoding": 0.5030625,
+      "no_quitting": 0.519
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {},
+   "by_prior_tercile": {}
+  },
+  "practice_accuracy": {
+   "label": "accuracy during the design's practice",
+   "arms": {
+    "pack": {
+     "base": 0.4069052429052429,
+     "base_seed_sd": 0.02872382277589304,
+     "range": [
+      0.4069052429052429,
+      0.46857464526214526
+     ],
+     "per_world": {
+      "base": 0.4069052429052429,
+      "no_retrieval_bonus": 0.42877729677729676,
+      "no_item_memory": 0.4128236832611833,
+      "no_lesson_attachment": 0.46857464526214526,
+      "no_anchor_encoding": 0.4113623136123137,
+      "no_quitting": 0.4715277777777778
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {},
+   "by_prior_tercile": {}
+  },
+  "time_on_task_min": {
+   "label": "simulated minutes on practice attempts (lessons and restudy not timed)",
+   "arms": {
+    "pack": {
+     "base": 1.989295206596454,
+     "base_seed_sd": 0.16704450148536132,
+     "range": [
+      1.9056401541150276,
+      2.000055137856139
+     ],
+     "per_world": {
+      "base": 1.989295206596454,
+      "no_retrieval_bonus": 1.9932973170909616,
+      "no_item_memory": 1.993064433273342,
+      "no_lesson_attachment": 1.9056401541150276,
+      "no_anchor_encoding": 2.000055137856139,
+      "no_quitting": 2.424747393820021
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {},
+   "by_prior_tercile": {}
+  },
+  "completion": {
+   "label": "share of learner-sessions not ended by quitting (completion proxy)",
+   "arms": {
+    "pack": {
+     "base": 0.5916666666666667,
+     "base_seed_sd": 0.06053580207888004,
+     "range": [
+      0.5733333333333334,
+      0.6191666666666668
+     ],
+     "per_world": {
+      "base": 0.5916666666666667,
+      "no_retrieval_bonus": 0.585,
+      "no_item_memory": 0.5841666666666666,
+      "no_lesson_attachment": 0.6191666666666668,
+      "no_anchor_encoding": 0.5733333333333334,
+      "no_quitting": 1.0
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {},
+   "by_prior_tercile": {}
+  },
+  "disengaged_share": {
+   "label": "share of practice attempts that were rapid guesses, gaming, harvesting or protest",
+   "arms": {
+    "pack": {
+     "base": 0.21138498075998077,
+     "base_seed_sd": 0.021426753786350783,
+     "range": [
+      0.19415367965367966,
+      0.21138498075998077
+     ],
+     "per_world": {
+      "base": 0.21138498075998077,
+      "no_retrieval_bonus": 0.19670670995670994,
+      "no_item_memory": 0.20831277056277053,
+      "no_lesson_attachment": 0.19415367965367966,
+      "no_anchor_encoding": 0.20592481361231363,
+      "no_quitting": 0.23583333333333334
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {},
+   "by_prior_tercile": {}
+  },
+  "misconception_errors": {
+   "label": "misconception errors per trap-item attempt",
+   "arms": {
+    "pack": {
+     "base": 0.48268923303469036,
+     "base_seed_sd": 0.05422096747597379,
+     "range": [
+      0.4294178087621505,
+      0.49335364796234366
+     ],
+     "per_world": {
+      "base": 0.48268923303469036,
+      "no_retrieval_bonus": 0.4771407395460172,
+      "no_item_memory": 0.4854561491448157,
+      "no_lesson_attachment": 0.4294178087621505,
+      "no_anchor_encoding": 0.49335364796234366,
+      "no_quitting": 0.4605268602933874
+     },
+     "level": 2
+    }
+   },
+   "comparisons": {},
+   "by_prior_tercile": {}
+  }
+ },
+ "levels": {
+  "immediate": {
+   "label": "immediate check (proportion correct, 40 fresh items on the target skills)",
+   "absolute": {
+    "pack": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2,
+      "mech-spacing": 2,
+      "mech-effort-state": 1
+     }
+    }
+   },
+   "comparison": {}
+  },
+  "delayed_7": {
+   "label": "check 7 days after the design ends",
+   "absolute": {
+    "pack": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-memory-forgetting": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2,
+      "mech-spacing": 2,
+      "mech-effort-state": 1
+     }
+    }
+   },
+   "comparison": {}
+  },
+  "delayed_30": {
+   "label": "check 30 days after the design ends",
+   "absolute": {
+    "pack": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-memory-forgetting": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2,
+      "mech-spacing": 2,
+      "mech-effort-state": 1
+     }
+    }
+   },
+   "comparison": {}
+  },
+  "practice_accuracy": {
+   "label": "accuracy during the design's practice",
+   "absolute": {
+    "pack": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-item-memory": 2,
+      "mech-spacing": 2,
+      "mech-effort-state": 1
+     }
+    }
+   },
+   "comparison": {}
+  },
+  "time_on_task_min": {
+   "label": "simulated minutes on practice attempts (lessons and restudy not timed)",
+   "absolute": {
+    "pack": {
+     "level": 1,
+     "rests_on": {
+      "synth-difficulty-mismatch": 2,
+      "mech-response-and-within-task-learning": 1
+     }
+    }
+   },
+   "comparison": {}
+  },
+  "completion": {
+   "label": "share of learner-sessions not ended by quitting (completion proxy)",
+   "absolute": {
+    "pack": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-attribution-persistence": 2,
+      "mech-effort-state": 1
+     }
+    }
+   },
+   "comparison": {}
+  },
+  "disengaged_share": {
+   "label": "share of practice attempts that were rapid guesses, gaming, harvesting or protest",
+   "absolute": {
+    "pack": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-effort-state": 1,
+      "mech-help-seeking-gaming": 2
+     }
+    }
+   },
+   "comparison": {}
+  },
+  "misconception_errors": {
+   "label": "misconception errors per trap-item attempt",
+   "absolute": {
+    "pack": {
+     "level": 2,
+     "rests_on": {
+      "mech-misconceptions": 2
+     }
+    }
+   },
+   "comparison": {}
+  }
+ },
+ "mapping": [
+  {
+   "field": "population.age_years",
+   "value": [
+    9,
+    10
+   ],
+   "status": "maps",
+   "how": "the world's learners are 8.5 at the start of year 1 and 10.5 at the end of year 2 (age() = 8.5 + 2 cycle + day/180); a mean age under 9.5 starts the design in year 1 (school day 46, target maths components 2 and 3), otherwise in year 2 (day 181, components 5 and 6)",
+   "approximation": ""
+  },
+  {
+   "field": "population.subject",
+   "value": "mathematics",
+   "status": "maps",
+   "how": "school mathematics -> the maths domain; other school subjects -> their domain (calibrated mainly on maths targets); anything else is out of range",
+   "approximation": ""
+  },
+  {
+   "field": "population.setting",
+   "value": "class_led",
+   "status": "approximates",
+   "how": "class_led: the world as built (classes of CLASS_SIZE 25, weekly teacher refutation, peers)",
+   "approximation": "self_paced and mixed run in the same class world: there is no out-of-class learner, and no learner choice of what to study (choice.py is a side model, not registered)"
+  },
+  {
+   "field": "population.language_of_instruction",
+   "value": "English",
+   "status": "hole",
+   "how": "no language in the model; recorded only",
+   "approximation": ""
+  },
+  {
+   "field": "population.prior_attainment",
+   "value": "mixed",
+   "status": "approximates",
+   "assumed": true,
+   "how": "novice: outputs on the bottom third of the cohort by general maths level at the design start; advanced: the top third; mixed: everyone. Every design also reports each third, so the answer's dependence on this field is shown",
+   "approximation": "general maths level, not knowledge of THIS content"
+  },
+  {
+   "field": "population.content_vs_grade",
+   "value": "at",
+   "status": "approximates",
+   "how": "see content.difficulty_vs_population",
+   "approximation": ""
+  },
+  {
+   "field": "population.prior_spread",
+   "value": "wide",
+   "status": "approximates",
+   "assumed": true,
+   "how": "wide: the cohort as built; narrow: outputs on the middle half by general maths level",
+   "approximation": ""
+  },
+  {
+   "field": "population.cohort_size",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.ell_share",
+   "value": "unknown",
+   "status": "hole",
+   "assumed": true,
+   "how": "",
+   "approximation": ""
+  },
+  {
+   "field": "population.delayed_checks_planned",
+   "value": "no",
+   "status": "maps",
+   "how": "sets which checks the report leads with; the simulator computes the delayed checks either way",
+   "approximation": ""
+  },
+  {
+   "field": "population.sequencing_control",
+   "value": "system",
+   "status": "approximates",
+   "how": "system and teacher: the harness's fixed order",
+   "approximation": ""
+  },
+  {
+   "field": "population.feedback_available",
+   "value": "immediate",
+   "status": "maps",
+   "how": "read with the design's feedback lever",
+   "approximation": ""
+  },
+  {
+   "field": "population.motivation_orientation",
+   "value": "unknown",
+   "status": "approximates",
+   "assumed": true,
+   "how": "the world's learners carry achievement-goal traits (mastery-approach, performance-approach); intrinsic -> outputs also shown for the top third by mastery-approach goal in maths",
+   "approximation": "goal orientation is not intrinsic motivation; nothing in the model is undermined by rewards"
+  },
+  {
+   "field": "population.task_interest",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.stakes",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.goal_horizon",
+   "value": "weeks",
+   "status": "maps",
+   "how": "picks the decision check: immediate -> immediate; weeks -> 7 days; months -> 30 days",
+   "approximation": ""
+  },
+  {
+   "field": "population.stereotype_threat_context",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.anxiety",
+   "value": "unknown",
+   "status": "hole",
+   "assumed": true,
+   "how": "no anxiety state in the world (grep: none); PISA 2022 anxiety x item demand is a measured moderator (board moderator-anxiety, level 3) that the simulator does not carry",
+   "approximation": ""
+  },
+  {
+   "field": "population.self_efficacy",
+   "value": "unknown",
+   "status": "approximates",
+   "assumed": true,
+   "how": "maths self-concept beta; high/low -> outputs also shown for the top/bottom third by beta",
+   "approximation": "self-concept is not task self-efficacy; the PISA efficacy x demand moderator (level 3) is not in the response equation"
+  },
+  {
+   "field": "population.reading_level",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.age_years",
+   "value": [
+    9,
+    10
+   ],
+   "status": "maps",
+   "how": "design starts in year 2 at school day 181 (simulated age 9.51); target maths components [5, 6], ahead of the taught position"
+  },
+  {
+   "field": "content.format",
+   "value": "mc",
+   "status": "maps",
+   "how": "attempt(fmt='mc'|'cr') in practice; test_score(fmt=...) at checks",
+   "approximation": ""
+  },
+  {
+   "field": "content.mc_options",
+   "value": 4,
+   "status": "approximates",
+   "how": "test_score(options=n) at checks",
+   "approximation": "practice items keep the world's option layout (response.py), whatever the spec says"
+  },
+  {
+   "field": "content.items_per_skill",
+   "value": 6,
+   "status": "approximates",
+   "how": "practice draws from the world's ITEMS_PER_COMP (20) items per component",
+   "approximation": "the item count per component is fixed at build (an infrastructure constant); a design with fewer distinct items gets 20, so item repetition and its item-memory gain are understated"
+  },
+  {
+   "field": "arms.pack.practice-pack: Teaching page",
+   "value": "tell",
+   "status": "approximates",
+   "how": "the curriculum's lesson on every target component (evaluator workarounds.lesson: lessons()'s body targeted at the design's learners and components, tested bit-identical to W.lessons): encoding from anchors, G_UNANCHORED of the gain when unencoded, hybrid misconceptions, half-life KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), familiarity and span. Harness v1 (12 Nov); v0 used W.case_lesson('tell'), which skips all of this",
+   "approximation": "world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable"
+  },
+  {
+   "field": "arms.pack.practice-pack: Knowledge checks.activity",
+   "value": "retrieval",
+   "status": "maps",
+   "how": "W.attempt on the target component, constructed response by default, help_ok True (hints, rapid guessing, gaming and attribution live), session effort drawn once as school_day does (effort(), minus .05 per slot)",
+   "approximation": ""
+  },
+  {
+   "field": "arms.pack.practice-pack: Knowledge checks.feedback.type",
+   "value": "explanation",
+   "status": "hole",
+   "how": "",
+   "approximation": ""
+  },
+  {
+   "field": "arms.pack.practice-pack: Knowledge checks.attempts_per_skill",
+   "value": "up to 12 attempts in one session",
+   "status": "approximates",
+   "how": "effort is drawn once per session and falls by .05 per attempt slot, school_day's convention",
+   "approximation": "school_day runs 2-6 attempts a day per domain; a session of more than 8 attempts extrapolates that linear fatigue (24 attempts take effort down by 1.2), and the world's quit rule after each failure, far past what they were set on"
+  }
+ ],
+ "alignment": {
+  "pack": {
+   "pattern": "pack",
+   "principles": [
+    "retrieval-practice",
+    "feedback-type"
+   ],
+   "assumptions": [],
+   "required_unknown": [],
+   "narrative_unknown_no_check_run": [
+    "motivation_orientation",
+    "task_interest",
+    "stakes",
+    "stereotype_threat_context"
+   ],
+   "intake_warnings": [],
+   "flags": [
+    {
+     "principle": "feedback-type",
+     "condition": "fbtype-children-ability-praise",
+     "severity": "at_risk",
+     "direction": "harms_other_outcome",
+     "effect": "for primary-age children praise the strategy or the work, never ability",
+     "evidence_level": 1,
+     "basis": "wiki feedback-loops, child row [-M]",
+     "phases": [
+      "practice-pack: Knowledge checks"
+     ],
+     "driven_by": {
+      "age_band": "child_6_11"
+     },
+     "feature": null
+    },
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-no-delayed-check",
+     "severity": "at_risk",
+     "direction": "looks_worse_short_term",
+     "effect": "the benefit is on a delayed test; with no delayed check it is never observed and restudy can look as good",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, same-day row [~M, ~M]; Rowland 2014",
+     "phases": [
+      "practice-pack: Knowledge checks"
+     ],
+     "driven_by": {
+      "delayed_checks_planned": "no"
+     },
+     "feature": null
+    },
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-young",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "found across ages, but smaller in elementary school than at university",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, ages row [+M, +M, +M, +W]",
+     "phases": [
+      "practice-pack: Knowledge checks"
+     ],
+     "driven_by": {
+      "age_band": "child_6_11"
+     },
+     "feature": null
+    }
+   ],
+   "ask_only_what_matters": [
+    {
+     "field": "anxiety",
+     "kind": "estimate",
+     "would_switch_on": {
+      "high": [
+       "retrieval-practice: retrieval-anxiety (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "prior_attainment",
+     "kind": "calibration",
+     "would_switch_on": {
+      "novice": [
+       "retrieval-practice: retrieval-novice-fail (at_risk, level 1)"
+      ],
+      "advanced": [
+       "feedback-type: fbtype-advanced (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "self_efficacy",
+     "kind": "estimate",
+     "would_switch_on": {
+      "low": [
+       "feedback-type: fbtype-low-confidence (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "stereotype_threat_context",
+     "kind": "narrative",
+     "would_switch_on": {
+      "yes": [
+       "feedback-type: fbtype-stereotype (at_risk, level 1)"
+      ]
+     }
+    }
+   ],
+   "tensions": [],
+   "model": {
+    "not_represented": [],
+    "represented": {
+     "retrieval-practice": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "item-memory (adopted, rung C1)",
+       "spacing (adopted, rung C0)"
+      ],
+      "circularity": "yes"
+     },
+     "feedback-type": {
+      "level": 1,
+      "partial": true,
+      "mechanisms": [
+       "misconceptions (adopted, rung C1)",
+       "attribution-persistence (adopted, rung C1)"
+      ],
+      "circularity": "yes"
+     }
+    }
+   }
+  }
+ },
+ "levers_used": {
+  "pack": {
+   "activity.lesson": "tell",
+   "activity.retrieval": "retrieval",
+   "feedback.explanation": "explanation",
+   "session_length": "up to 12 attempts in one session"
+  }
+ },
+ "levers_differing": {},
+ "holes": [
+  {
+   "id": "default-prior-attainment",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.prior_attainment unknown; defaulted to 'mixed' (the simulated cohort as built (world.build); no TIMSS/PISA/ECLS-K norm is mapped onto it yet), marked assumed",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "population.prior_attainment",
+   "remedy_class": "external data",
+   "remedy": "map the cohort's level distribution onto age-band norms (TIMSS G4, ECLS-K:2011) so 'unknown' means a sourced distribution with a width",
+   "importance": 2,
+   "scope": "population"
+  },
+  {
+   "id": "default-prior-spread",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.prior_spread unknown; defaulted to 'wide' (the simulated cohort as built), marked assumed",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "population.prior_spread",
+   "remedy_class": "external data",
+   "remedy": "class-level spread norms by age band (e.g. TIMSS G4 within-class SD)",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "default-ell-share",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.ell_share unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "population.ell_share",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "default-motivation",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.motivation_orientation unknown and has no default for this age band",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "population.motivation_orientation",
+   "remedy_class": "study",
+   "remedy": "only matters with extrinsic features (leaderboards, points); measure the moderator first (board moderator-motivation, level 1)",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "default-anxiety",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.anxiety unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "population.anxiety",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "default-self-efficacy",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.self_efficacy unknown; filled with 'unknown' (the cohort's own self-concept spread); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "population.self_efficacy",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "items-per-skill-fixed",
+   "type": "APPROXIMATED LEVER",
+   "what": "items_per_skill 6: the item count per component is fixed at build (an infrastructure constant); a design with fewer distinct items gets 20, so item repetition and its item-memory gain are understated",
+   "where": "world.py ITEMS_PER_COMP, short_item",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "content.items_per_skill",
+   "remedy_class": "code fix",
+   "remedy": "let a harness restrict short_item to the first n items of a component (draw-aligned) so item reuse can be designed",
+   "importance": 1,
+   "scope": "pack"
+  },
+  {
+   "id": "lesson-path-split",
+   "type": "APPROXIMATED LEVER",
+   "what": "activity.lesson: world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable",
+   "where": "world.py case_lesson vs lessons; evaluator workarounds.lesson",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "arms.pack.practice-pack: Teaching page",
+   "remedy_class": "code fix",
+   "remedy": "WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.lesson, the curriculum path, used for every design lesson; recorded as harness.lesson_path). give lessons() a targeted form (components and learners as arguments) so a design's lesson runs the attachment path the curriculum uses",
+   "importance": 2,
+   "worked_around": "worked around in evaluator, fix belongs in world.py (main session): workarounds.lesson, the curriculum path, used for every design lesson; recorded as harness.lesson_path",
+   "scope": "pack"
+  },
+  {
+   "id": "no-elaborated-feedback",
+   "type": "UNMAPPED LEVER",
+   "what": "feedback.explanation = explanation: no lever in the simulator",
+   "where": "world.py: feedback type is partial (principles.yaml feedback-type: representation partial)",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "arms.pack.practice-pack: Knowledge checks.feedback.type",
+   "remedy_class": "study",
+   "remedy": "separate correct-answer from elaborated feedback in the model only after a source gives their difference at this age",
+   "importance": 2,
+   "scope": "pack"
+  },
+  {
+   "id": "long-session-extrapolation",
+   "type": "APPROXIMATED LEVER",
+   "what": "session_length: school_day runs 2-6 attempts a day per domain; a session of more than 8 attempts extrapolates that linear fatigue (24 attempts take effort down by 1.2), and the world's quit rule after each failure, far past what they were set on",
+   "where": "world.py school_day (tau - 0.05 * slot); evaluator evaluate.py practice()",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "arms.pack.practice-pack: Knowledge checks.attempts_per_skill",
+   "remedy_class": "study",
+   "remedy": "within-session fatigue and quitting by attempt position from an open log (e.g. ASSISTments or Eedi sessions at ages 8-11), then a session-length rule fitted to it",
+   "importance": 3,
+   "scope": "pack"
+  },
+  {
+   "id": "case-lesson-half-life",
+   "type": "CODE DEFECT",
+   "what": "case_lesson (and refutation_lesson) leave a component's half-life at its build value KC_HALF, while lessons() sets KC_HALF exp(BETA_LAMBDA (A - ENC_MID)); a component taught through a harness forgets at a different base rate than one taught by the curriculum",
+   "where": "world.py case_lesson vs lessons (w.half)",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "activity.lesson",
+   "remedy_class": "code fix",
+   "remedy": "WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.lesson, lessons()'s body targeted (bit-identical to W.lessons), used for every design lesson). one lesson path with the attachment and half-life rule (see lesson-path-split)",
+   "importance": 2,
+   "worked_around": "worked around in evaluator, fix belongs in world.py (main session): workarounds.lesson, lessons()'s body targeted (bit-identical to W.lessons), used for every design lesson",
+   "scope": "code"
+  },
+  {
+   "id": "test-score-ignores-item-table",
+   "type": "CODE DEFECT",
+   "what": "test_score draws fresh item difficulties (0.3 component + .6 item SD) and never reads delta_item, so a check's difficulty cannot be set and practice items and check items come from different difficulty tables",
+   "where": "world.py test_score (delta drawn inside)",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "checks",
+   "remedy_class": "code fix",
+   "remedy": "WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.test_score_items: test_score's fixed form with each item's difficulty from the world's item table (delta_item), plus an offset argument; used for every check). a difficulty offset (or an item table) argument on test_score, draw-aligned at 0",
+   "importance": 2,
+   "worked_around": "worked around in evaluator, fix belongs in world.py (main session): workarounds.test_score_items: test_score's fixed form with each item's difficulty from the world's item table (delta_item), plus an offset argument; used for every check",
+   "scope": "code"
+  },
+  {
+   "id": "weak:mech-effort-state",
+   "type": "WEAK MECHANISM",
+   "what": "mech-effort-state (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "outputs.immediate; outputs.delayed_7; outputs.delayed_30; outputs.practice_accuracy; outputs.completion; outputs.disengaged_share",
+   "remedy_class": "study",
+   "remedy": "a firmer effort target and rivals",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:mech-observation-measurement",
+   "type": "WEAK MECHANISM",
+   "what": "mech-observation-measurement (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "outputs.immediate; outputs.delayed_7; outputs.delayed_30",
+   "remedy_class": "study",
+   "remedy": "an ablation; TIMSS G4 item-response study",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:mech-response-and-within-task-learning",
+   "type": "WEAK MECHANISM",
+   "what": "mech-response-and-within-task-learning (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "outputs.immediate; outputs.delayed_7; outputs.delayed_30; outputs.practice_accuracy; outputs.time_on_task_min",
+   "remedy_class": "study",
+   "remedy": "an ablation and rivals (xes3g5m study)",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:mech-memory-forgetting",
+   "type": "WEAK MECHANISM",
+   "what": "mech-memory-forgetting (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "outputs.delayed_7; outputs.delayed_30",
+   "remedy_class": "study",
+   "remedy": "a target separating memory-forgetting from spacing (flight 2 retention, half B)",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:synth-completion",
+   "type": "WEAK MECHANISM",
+   "what": "synth-completion (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "outputs.completion; outputs.disengaged_share",
+   "remedy_class": "study",
+   "remedy": "refit effort carry to the measured .21 and compare completion with j6esa and ATTR-1",
+   "importance": 3,
+   "scope": "output"
+  }
+ ]
+}

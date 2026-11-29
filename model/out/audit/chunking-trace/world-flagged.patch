@@ -1,0 +1,31 @@
+--- world.py	2026-11-03 05:27:33.766464505 +0000
++++ 	2026-11-03 08:16:42.040668747 +0000
+@@ -1588,6 +1588,11 @@
+             w.pK[i[new], e] = PK0
+             w.prof[i[new], e] = PROF0
+             old = found
++            _fx = os.environ.get("CHUNK_FIX", "")
++            if _fx == "use":
++                old = found & route[m]
++            elif _fx == "use_success":
++                old = found & route[m] & y[m]
+             pk = w.pK[i[old], e]
+             w.pK[i[old], e] = pk + TAKEOVER * pk * (1 - pk)
+             used = route[m]
+@@ -2315,6 +2320,16 @@
+     automated = frac > auto_at(ROLE_AUTO_LOAD)
+     n_auto = automated.sum(1)
+     n_un = np.where(automated, 0, 1 + E_INNER * np.maximum(0, 1 - frac)).sum(1)
++    if os.environ.get("RICH_FIX", "") == "1":
++        # a chunked hyperedge poses one automated element in place of its components' elements
++        for e, (_, comps) in enumerate(w.hyper):
++            if set(comps) <= set(task_comps):
++                pos = [task_comps.index(c) for c in comps]
++                ch = w.chunked[idx, e]
++                sub_auto = automated[np.ix_(ch, pos)].sum(1)
++                sub_un = np.where(automated[np.ix_(ch, pos)], 0, 1 + E_INNER * np.maximum(0, 1 - frac[np.ix_(ch, pos)])).sum(1)
++                n_auto[ch] = n_auto[ch] - sub_auto + 1
++                n_un[ch] = np.maximum(0, n_un[ch] - sub_un)
+     if task_class is not None:
+         # Knowing how to do this kind of whole task is a chunked schema for it: it scales the
+         # unautomated elements the task poses by 2 * sigmoid(-psi), 1 for an average learner (v3b).

@@ -1,0 +1,708 @@
+# Blind ladder search, 2026-11-10: on-age and replication evidence for 19 held-out targets.
+# Brief: age-match rule step 2 (out/audit/age-match-rule-2026-11-09.md) and PLAYBOOK 4.3 (age step) / 4.4 (grades).
+# Prior (terms, engines, P(verdict)) committed before any search: out/ledger/prior-ladder-search-1110.json (in an earlier commit).
+# Engines: Europe PMC REST and ERIC API answered every query; OpenAlex answered 50 of 58 queries (8 x HTTP 429, the
+#   fallback engines had already been queried for the same terms). Full-text reads: Europe PMC fullTextXML, ERIC
+#   full text, publisher or repository open-access PDFs. Paywalls and refusals (Cloudflare, connection resets, DNS
+#   failures) were reported, not routed around; see pdfs_needed.
+# Read by this agent: the 19 clean excerpts in bx-ladder/, the age-match rule, the 19 keys' lines of
+#   out/audit/target-ages-verified.md, PLAYBOOK.md 4.3-4.4, and the primary/candidate papers cited below. No
+#   targets.yaml, no other out/ file, no traces/, reviews/, ledgers, PREREGISTRATION.md, STATUS.md, simulator output.
+#   No model or simulator value for any of the 19 targets was seen: blind is true throughout.
+# Selection: a candidate qualifies only with the same contrast, unit and instrument class, not one of the source's own
+#   included studies, and a printed interval (or SE/N to compute one). Among qualifying candidates: on-age first, then
+#   narrowest age, then larger N. Never by value. Every candidate seen that came close is listed under candidates_seen.
+# Bands: computed from printed values (Fisher z for r; Wilson for proportions; log-RR for ratios) and rounded once,
+#   outward, at the precision shown. Arithmetic: working copy ls/bands.py.
+# Grades: PLAYBOOK 4.4 evidence grade per clause, for the original source and the chosen study taken together.
+#   AGE stays a hazy code whenever the evidence is off-age (4.4 "Evidence criteria"); n_lifts says whether the
+#   single-study (N) code is removed by the replication.
+
+meta:
+  written_at: "2026-11-10T00:36:00Z"
+  agent: blind ladder-search agent, an earlier session
+  prior_file: out/ledger/prior-ladder-search-1110.json
+  verdict_counts: {ON-AGE-REPLICATION: 7, ON-AGE-ONLY: 1, REPLICATION-OFF-AGE: 4, NONE-FOUND: 5, NEEDS-PDF: 2}
+  verdict_counts_update_2: {ON-AGE-REPLICATION: 7, ON-AGE-ONLY: 0, REPLICATION-OFF-AGE: 4, NONE-FOUND: 5, NEEDS-PDF: 3}
+  verdict_counts_first_pass: {ON-AGE-REPLICATION: 5, ON-AGE-ONLY: 0, REPLICATION-OFF-AGE: 4, NONE-FOUND: 4, NEEDS-PDF: 6}
+  update_5:
+    written_at: "2026-11-10T19:40:00Z"
+    what: 'David supplied the Tetzlaff et al. 2025 supplements (mmc1.docx forest plots, mmc2.docx PRISMA checklist), Simonsmeier
+            et al. 2022 Supplementary Table S1, and Gittelman & Feingold 1983 (recorded in reviews/2026-11-10-followup-designs.yaml).
+            The prior was extended before any of them was opened (out/ledger/prior-ladder-search-1110.json extension_7;
+            prior-followup-designs-1110.json extension_2; in an earlier commit). P4_novice: ON-AGE-ONLY -> ON-AGE-REPLICATION.
+            Leahy & Sweller 2005 is not a Tetzlaff included study (no row in Figures S1-S2), while Leslie 2012 and Kalyuga
+            2013 are. The chosen study is now Leahy & Sweller Exp. 1 + Exp. 2 pooled, 0.72 [0.19, 1.25]. dir grade contested
+            -> hazy; interaction stays hazy. P8_pre_gain: block added; the last missing mapping field (estimand.timing_lag,
+            and harness.mismatches[3].source) is filled from Table S1, which makes the mapping complete (provisional flag
+            to clear, staged). The previous P4 entry is kept under superseded.'
+    verdict_counts_update_5: {ON-AGE-REPLICATION: 8, ON-AGE-ONLY: 0, REPLICATION-OFF-AGE: 4, NONE-FOUND: 5, NEEDS-PDF: 2}
+    verdict_counts_note: "recounted from the 19 ladder targets in this file after update_5 (ON-AGE-ONLY 1 -> 0, ON-AGE-REPLICATION 7 -> 8); IL1_d1, KPa_diff and P8_pre_gain are not ladder targets and are not counted"
+  update_4:
+    written_at: "2026-11-10T06:10:00Z"
+    what: 'Banerjee 2025 supplements read: Supplementary Table S18 (MOESM1 PDF p. 38) and the MOESM7 item data. KPa_diff
+            recomputed: abstract minus anchored for school children 0.057 [0.006, 0.108], band [0.00, 0.11]; the staged
+            [0.01, 0.11] has its lower end rounded to the nearest value, not outward. Grades re-checked against PLAYBOOK
+            4.4 as written: P3_d10 soft -> contested; NWa_r size, B1_test size and P4_novice interaction soft -> hazy;
+            RF1_d, AT3_quit and IL1_d1 dir soft grades no longer name a code. Prior extension_6 committed first.'
+  update_3:
+    written_at: "2026-11-10T05:30:00Z"
+    what: 'Two more batches of PDFs supplied by David (DeCaro & Rittle-Johnson 2012; Leahy & Sweller 2005; Leslie et al.
+            2012; Kalyuga et al. 2013; Hill & Chin 2018; McMahon et al. 2009; Scott & Schumayer 2018; Eaton et al. 2019;
+            Baker et al. 2024; Banerjee et al. 2025 main article and Extended Data; Taylor 2008). Prior extended before
+            opening each batch (in an earlier commit). P4_novice NEEDS-PDF -> ON-AGE-ONLY; G2_partial chosen study ->
+            Baker et al. 2024 Study 3; IL1_d1 step 2 ON-AGE-ONLY (Taylor 2008); KPa_diff block added (staged-band check).
+            TG_routine, B1_test, TK_trap and KPa_intuitive verdicts unchanged, with new candidates and re-grades recorded.
+            Earlier grades kept under superseded.'
+    still_unread: "Mason & Tornatora 2016 (TF_ratio); Lim, Kim et al. 2018 (M4_density); Mendoza-Napoles (named by the coordinator; target not given to this agent); Banerjee et al. 2025 Supplementary Table 18 (KPa_diff raw counts); Tetzlaff 2025 included-study list and coding table (P4_novice)"
+  update_2:
+    written_at: "2026-11-10T04:52:00Z"
+    what: 'David uploaded five PDFs. Prior extended before opening them (out/ledger/prior-ladder-search-1110.json extension_2,
+            in an earlier commit). TG_routine, RF1_d and B1_test re-decided, with the earlier verdict kept under superseded.
+            IL1_d1 added as a rule step-1 block (age stratum within the source''s own pooled meta-analysis). The PDFs
+            were read in place and not copied into the repository.'
+    step1_targets: {IL1_d1: NO-ON-AGE-ESTIMATE}
+
+targets:
+
+- key: P3_d10
+  verdict: ON-AGE-REPLICATION
+  candidates_seen:
+    - "Jerrim et al. 2016 EEF Chess in Schools RCT (Year 5, N 3,865): qualifies; chosen"
+    - "Sala & Gobet 2017, Learning & Behavior 45, 414-421, doi 10.3758/s13420-017-0280-3 (grades 3-4, N 233, active control): on-age, but same authors as the source (would be ON-AGE-ONLY); loses on age width (two grades) and N; interval not checked"
+    - "Rosholm, Mikkelsen & Gumede 2017, PLOS ONE, doi 10.1371/journal.pone.0177257 (grades 1-3, N 482, non-random assignment): off-age (ages ~7-9)"
+    - "Sala & Gobet 2016 meta and 2017 CDPS: the source itself"
+  chosen: Jerrim, Macmillan, Micklewright, Sawtell & Wiggins (2016) EEF evaluation report
+  citation: "Jerrim, J., Macmillan, L., Micklewright, J., Sawtell, M., & Wiggins, M. (2016). Chess in Schools: Evaluation report and executive summary. Education Endowment Foundation (ERIC ED581100). Published as: Jerrim et al. (2018). Does teaching children how to play cognitively demanding games improve their educational attainment? Evidence from a randomized controlled trial of chess instruction in England. Journal of Human Resources, 53(4), 993-1021 (journal version not read)."
+  doi: "ERIC ED581100 (report); 10.3368/jhr.53.4.0516.7952r (journal version)"
+  sample_age: "Year 5, England (age 9/10, report p. 'Who' section); 100 schools, 3,865 pupils in the model"
+  printed: "KS2 maths effect size 0.01 (95% CI -0.15 to +0.16), p 0.93, ITT, OLS controlling KS1; reading -0.06 (-0.21 to +0.09); science -0.01 (-0.12 to +0.09)"
+  locator: "Executive summary table p. 5; Table 8 (maths); Table 11 (reading, science)"
+  band: "[-0.15, 0.16] (printed, already at 2 dp)"
+  instrument_match: "close: academic (high-stakes KS2 maths) test, standardised mean difference, chess instruction vs control. Control is business-as-usual (passive), not the active control behind the clause's 0.10 SD; the source's own contrast is 'mostly passive'. Independent team; not in the 2016 meta (report July 2016)."
+  grade_with_both: "no-effect: contested. On passive controls, the source pools chess at .34 [.24, .44]; the on-age passive-control RCT (Jerrim 2016) gives .01 [-.15, .16]. On active controls the source has one chess study (0.10, no interval). Neither secures |d| <= .1."
+  codes: "contested; N (one active-control chess study, no interval)"
+  n_lifts: true
+  blind: true
+  written_at: "2026-11-10T00:36:00Z"
+  superseded:
+    - {update: "PLAYBOOK 4.4 enforced as written (2026-11-10): hazy whenever any haze code holds; soft only for direction-only evidence and never with a code", grade_with_both: "no-effect: soft. A large on-age RCT puts the maths effect at 0.01, but its 95% interval (-0.15, 0.16) is wider than the clause's |d| <= .1, so only 'near zero' is secured, not the .1 bound.", codes: "none of CI0/ID/AGE/FORK/QUAL apply to the pair; bound not secured by either interval"}
+
+- key: NWa_r
+  verdict: ON-AGE-REPLICATION
+  candidates_seen:
+    - "Giancola et al. 2024 (ages 6-10, N 101, Raven CPM x AUT): qualifies; chosen"
+    - "Razumnikova & Bakaev 2022, J Intell 10(3) 52, doi 10.3390/jintelligence10030052 (age 11, n 99, Raven SPM x DT): prints only significant Spearman coefficients, 'n/s' otherwise, so no number for IQ x creativity in the children; does not qualify"
+    - "Andrade-Lara et al. 2025, Healthcare 13, 1682, doi 10.3390/healthcare13141682 (ages 6-11, N 584): no TTCT x TEA-1 correlation printed; does not qualify"
+    - "Rastelli, Greco & Finocchiaro 2020, J Intell 8(4) 43, doi 10.3390/jintelligence8040043 (mean age 10.01, N 58): median-split groups only, no Gf x DT r; does not qualify"
+    - "Chiang et al. 2026, J Intell 14(6) 97, doi 10.3390/jintelligence14060097 (ages 6-20, N 9,358): age span exceeds 6-12; not read further"
+  chosen: Giancola, Palmiero, Pino, Sannino & D'Amico (2024)
+  citation: "Giancola, M., Palmiero, M., Pino, M. C., Sannino, M., & D'Amico, S. (2024). How do children 'think outside the box'? Fluid intelligence and divergent thinking: A moderated mediation study of field dependent-independent cognitive style and gender. Children, 11(1), 89."
+  doi: "10.3390/children11010089"
+  sample_age: "101 children, mean 8.02, SD 1.43, range 6-10 (Participants); spans 8.5-10.5 only if '10' means up to 10;11 -- the rule's fallback (contains 8.5-10.5, within 6-12), not 'inside 8-11'"
+  printed: "Gf (Raven CPM) with DT-Creativity (AUT, two judges) r = 0.31, p < .01; N 101"
+  locator: "Results para. 1 and Table 1 (PMC10814549)"
+  band: "[0.12, 0.48] (Fisher z, n 101: 0.122 to 0.477)"
+  instrument_match: "close: intelligence test x divergent-thinking test, uncorrected r. The DT score is a judge-rated creativity score of the AUT, not fluency. Published 2024, after Gerwig's June 2019 search cut-off, so not an included study of either source."
+  grade_with_both: "dir: firm (both meta-analytic CIs exclude 0; an on-age study agrees, .31 [.12, .48]). size [0.15, 0.35]: hazy. One on-age study, with an interval wider than the band; Gerwig age moderator: r lower in younger samples."
+  codes: "dir: none; size: N"
+  n_lifts: "dir: yes (AGE lifted by an on-age study); size: no"
+  blind: true
+  written_at: "2026-11-10T00:36:00Z"
+  superseded:
+    - {update: "PLAYBOOK 4.4 enforced as written (2026-11-10): hazy whenever any haze code holds; soft only for direction-only evidence and never with a code", grade_with_both: "dir: firm (both meta-analytic CIs exclude 0 and an on-age study agrees, .31 [.12, .48]). size [0.15, 0.35]: soft (the on-age interval is wider than the band; one on-age study; Gerwig's age moderator says r is lower in younger samples).", codes: "dir: none; size: N (one on-age study)"}
+
+- key: AT3_beta
+  verdict: ON-AGE-REPLICATION
+  candidates_seen:
+    - "Lee, Kim & Bong 2025 (Korean grades 3-4, N 507, Dweck fixed-mindset x MSLQ self-efficacy): qualifies (instrument partial); chosen"
+    - "Other child mindset studies in the hits (PMC8377164 neural feedback; PMC10835763 homework support) print no mindset x expectancy correlation"
+  chosen: Lee, Kim & Bong (2025)
+  citation: "Lee, H., Kim, S., & Bong, M. (2025). Social antecedents of children's mindsets, motivation and achievement in math: Investigating parental beliefs and perceived teacher beliefs. British Journal of Educational Psychology, 95(3), 849-870."
+  doi: "10.1111/bjep.12764"
+  sample_age: "507 third and fourth graders, Seoul and Daejeon, mean age 9.42, SD 0.60 (Participants)"
+  printed: "student fixed mindset with student math self-efficacy r = -.39, p < .001 (student level, group-mean-centred, below the diagonal); incremental theory = reverse of fixed, so +.39"
+  locator: "Table 1 (PMC12319187), row 6 'S self-efficacy', column 5 'S fixed mindset'"
+  band: "[0.31, 0.47] (Fisher z, N 507: 0.314 to 0.461; with 28 class df removed 0.311 to 0.463, same after rounding)"
+  instrument_match: "partial: Dweck (1999) three fixed-mindset items (the source's predictor class). The outcome is MSLQ self-efficacy ('I'm confident I can do an excellent job on the assignments and tests in math'), which carries expectancy-for-success content but is not the source's 'expectations' item. Correlation is within classes (group-mean-centred), FIML."
+  grade_with_both: "dir: firm (source CI excludes 0; on-age study agrees). size [0.05, 0.30]: contested (pooled source .157 [.126, .188]; on-age .39 [.31, .47] lies wholly above the band; part of the gap may be the outcome measure)."
+  codes: "dir: none; size: contested, ID (outcome is self-efficacy, not expectations)"
+  n_lifts: "not applicable (source is a k=43 meta-analysis); the replication lifts AGE for dir"
+  blind: true
+  written_at: "2026-11-10T00:36:00Z"
+
+- key: LC_rho
+  verdict: ON-AGE-REPLICATION
+  candidates_seen:
+    - "Ilhan, Boztunc Ozturk & Sahin 2020 (TIMSS 2015 Turkey, grade 4: 178 items, 6,456 students): qualifies; chosen"
+    - "Same paper, grade 8 (215 items): r = -.32; off-age, not chosen"
+    - "Sao Paulo Med J 2020, doi 10.1590/1516-3180.2019.0459.r1.19112019 (medical exam items): off-age; host unresolvable from this network"
+  chosen: Ilhan, Boztunc Ozturk & Sahin (2020), grade-4 stratum
+  citation: "Ilhan, M., Boztunc Ozturk, N., & Sahin, M. G. (2020). The effect of the item's type and cognitive level on its difficulty index: The sample of TIMSS 2015. Participatory Educational Research, 7(2), 47-59."
+  doi: "10.17275/per.20.19.7.2"
+  sample_age: "TIMSS 2015 Turkey, fourth grade (about ages 9-10), 6,456 students; unit is the item (178 mathematics items)"
+  printed: "fourth grade: correlation of cognitive level (knowing, applying, reasoning) with difficulty index (proportion correct) = -.35, p < .001"
+  locator: "Table 3, p. 51"
+  band: "[-0.48, -0.21] (Fisher z, n 178 items: -0.473 to -0.214)"
+  instrument_match: "close: rank of an assigned cognitive level against item proportion correct, over items. Differences: Pearson r on an ordinal code (source Spearman rho); TIMSS framework levels assigned by the test developers (source: eight faculty); MC and open-ended items together (source MC only)."
+  grade_with_both: "no-effect (|rho| <= .2): contested. Source (abstract only, upper-level undergraduates) rho -.09; on-age TIMSS grade-4 items -.35 [-.47, -.21], which excludes the clause."
+  codes: "contested; source read at ABSTRACT level with no interval"
+  n_lifts: "no (the replication disagrees)"
+  blind: true
+  written_at: "2026-11-10T00:36:00Z"
+
+- key: N2_bottom
+  verdict: ON-AGE-REPLICATION
+  candidates_seen:
+    - "Hermes, Huschens, Rothlauf & Schunk 2021 (German third-year classes, mean age 8.61, class-randomised public leaderboard vs private points, N 378): qualifies with a partial treatment match; chosen"
+    - "Alfieri 2025, Boise State thesis, doi 10.18122/td.2437.boisestate (grades 5-6, N 69): ages 10-12 do not contain 8.5-10.5; not read"
+    - "Bai et al. 2021 Computers & Education (university), Lin et al. 2024 L&ID quasi-experiment (university): off-age"
+  chosen: Hermes et al. (2021)
+  citation: "Hermes, H., Huschens, M., Rothlauf, F., & Schunk, D. (2021). Motivating low-achievers: Relative performance feedback in primary schools. Journal of Economic Behavior & Organization, 187, 45-59 (read as Gutenberg School of Management and Economics Discussion Paper 1908, Mainz)."
+  doi: "10.1016/j.jebo.2021.04.004"
+  sample_age: "20 third-year primary classes, seven schools, Germany (section 2.1), at the start of the school year; mean age 8.61, SD 0.48 (section 2.2); range not printed. The software repeated grade-2 arithmetic."
+  printed: "low-achievers, leaderboard vs control, voluntary tasks solved in the software (SD units): Treat + Treat x Low = 0.209 (SE 0.199), clustered BRL SE, N 378"
+  locator: "Table 1, column 'Vol. Tasks', row 'Treat + Treat x Low' (DP p. 12)"
+  band: "[-0.19, 0.60] (0.209 +/- 1.96 x 0.199 = -0.181 to 0.599)"
+  instrument_match: "partial: platform-logged count of tasks solved, low performers, leaderboard introduced vs not (RCT rather than before/after). The leaderboard ranks improvement points, a design built to protect low achievers; the source's leaderboard ranked performance. Outcome column chosen by instrument class (platform count of tasks) before reading values."
+  grade_with_both: "dir: hazy. Source: abstract only ('improved slightly'), no SE read. Replication: +0.21 with an interval that includes 0, under a different leaderboard rule."
+  codes: "CI0, ID (treatment differs), source QUAL/no interval"
+  n_lifts: false
+  blind: true
+  written_at: "2026-11-10T00:36:00Z"
+
+- key: G2_partial
+  verdict: REPLICATION-OFF-AGE
+  candidates_seen:
+    - "Baker, Richey, Zhang, Karumbaiah, Andres-Bray, Nguyen, Andres & McLaren 2025 (Instructional Science 53(2), online 2024; PDF supplied by David). Three Decimal Point datasets (game designed for grades 5-7). Mean ages 11.3 (SD 0.52), 11.2 (0.60), 11.9 (0.47) (Table 1). Final N 153 (game arm 70), 158/165 (Study 2 includes one elementary school), 237. Gaming = detector rate on self-explanation steps. Regression on posttest controlling pretest: Study 1 beta -0.16 (p .055, immediate), -0.21 (p .022, delayed), t not printed; Study 2 t(155) = -2.46 (immediate), -1.22 (delayed); Study 3 t(234) = -3.92 (immediate), -4.53 (delayed). Qualifies; chosen (Study 3)."
+    - "Mogessie et al. 2020 (middle school, Decimal Point spring 2015, N 191; age not printed): qualifies; previously chosen; partial -.41 [-.53, -.28] derived from rounded betas"
+  chosen: "Baker et al. (2024), Study 3, immediate posttest. Why: no candidate is on-age (all mean ages 11.2-11.9 or 'middle school'). Of the off-age candidates whose age width is printed, Study 3 is the narrowest (SD 0.47) and has the largest N (237). Mogessie 2020 prints no age, so it cannot be ranked on width. The immediate posttest matches Baker 2004's post-test."
+  citation: "Baker, R. S., Richey, J. E., Zhang, J., Karumbaiah, S., Andres-Bray, J. M., Nguyen, H. A., Andres, J. M. A. L., & McLaren, B. M. (2025). Gaming the system mediates the relationship between gender and learning outcomes in a digital learning game. Instructional Science, 53(2), 203-238."
+  doi: "10.1007/s11251-024-09679-3"
+  sample_age: "Study 3 (spring 2018): two middle schools, 237 analysed, mean age 11.9 (SD 0.47) (Table 1). Not on-age: does not lie inside 8-11 or contain 8.5-10.5."
+  printed: "Study 3: gaming on self-explanation steps predicting immediate posttest, controlling pretest, t(234) = -3.92, p < .001 (pretest alone R2 .64, with gaming .66); delayed t(234) = -4.53"
+  locator: "Study 3 results text and Table 10"
+  band: "partial r from t: immediate -0.25, Fisher 95% [-0.37, -0.12] (n 237, one covariate). Sensitivity: delayed -0.28 [-0.40, -0.16]; Study 2 immediate -0.19 [-0.35, -0.03], delayed -0.10 [-0.26, 0.07]."
+  instrument_match: "close: machine-learned gaming detector and a pretest-controlled post-test. Differences: gaming measured on self-explanation steps only; Decimal Point game, not a Cognitive Tutor; Baker and McLaren co-author (same lab family as the source and as Mogessie 2020); the datasets differ from Mogessie's."
+  grade_with_both: "dir: hazy (AGE). Every sample is ages ~11-14 and none is on-age. Direction agrees across Baker 2004 (-.32 [-.52, -.09]), Pardos 2014, Mogessie 2020 (-.41), and Baker 2024 Studies 2-3 (-.19 to -.28; Study 2's delayed test n.s.). size [-0.55, -0.09]: hazy (AGE); Study 3's interval [-0.37, -0.12] lies inside the band."
+  codes: "AGE"
+  n_lifts: "yes (several independent samples); AGE does not lift"
+  blind: true
+  written_at: "2026-11-10T05:30:00Z"
+  superseded:
+    - {verdict: REPLICATION-OFF-AGE, chosen: "Mogessie et al. (2020)", band: "[-0.53, -0.28] (derived from rounded betas)", grade_with_both: "dir hazy (AGE); size hazy (AGE)", written_at: "2026-11-10T00:36:00Z"}
+
+- key: G3_pap
+  verdict: REPLICATION-OFF-AGE
+  candidates_seen:
+    - "Dang & Koedinger 2019 (Carnegie Learning Cognitive Tutor, pre-algebra and geometry, N 189, heuristic gaming detector, single-item performance-approach measure): qualifies; chosen"
+    - "Baker et al. 2005 'Do performance goals lead students to game the system?' (AIED): same data as the source's Cognitive Tutor Study One; not independent"
+  chosen: Dang & Koedinger (2019), 'Observed' gaming row
+  citation: "Dang, S., & Koedinger, K. R. (2019). Exploring the link between motivations and gaming. In Proceedings of the 12th International Conference on Educational Data Mining (EDM 2019), 276-281. ERIC ED599218."
+  doi: "none (ERIC ED599218)"
+  sample_age: "7 pre-algebra and 5 geometry classes (junior high and high school; grades not printed), N 189"
+  printed: "partial correlation (controlling gender, ethnicity, free/reduced lunch) of observed gaming frequency with performance-approach goal = -0.01 (n.s.); random-effects gaming estimates -0.10, -0.08, -0.14"
+  locator: "Table 1.2, row 'Observed' (p. 278-279)"
+  band: "[-0.16, 0.14] (Fisher z, n 189, 3 controls: -0.154 to 0.134)"
+  instrument_match: "close: per-student gaming frequency from a detector (the 'Observed' row is the raw frequency the source used; chosen for that reason before reading values) against a single performance-goal item, as in the source. Koedinger co-authored the source; different dataset."
+  grade_with_both: "no-effect (|r| <= .1): hazy. Both studies put r near 0, but neither interval is inside +/-.1, both use single-item goal measures, and both are off-age."
+  codes: "AGE, ID (single items)"
+  n_lifts: true
+  blind: true
+  written_at: "2026-11-10T00:36:00Z"
+
+- key: KPa_intuitive
+  verdict: REPLICATION-OFF-AGE
+  candidates_seen:
+    - "Kirya, Mashood & Yadav 2025 (Ugandan Senior Four, ages 15-17, N 941, 30-item FCI option percentages): qualifies; chosen"
+    - "PRPER FCI distractor papers (Central distractors 2018, doi 10.1103/PhysRevPhysEducRes.14.010106; Non-Newtonian world views 2019, doi 10.1103/PhysRevPhysEducRes.15.010123; Conceptual coherence 2017, doi 10.1103/PhysRevPhysEducRes.13.010126): university samples, open access, but link.aps.org did not resolve and journals.aps.org returned a challenge page; not read"
+    - "No FCI or elevator-item data exist for ages 8-11; an on-age match is not possible for this instrument"
+  chosen: Kirya, Mashood & Yadav (2025)
+  citation: "Kirya, K. R., Mashood, K. K., & Yadav, L. L. (2025). Use of item response curves to evaluate the validity of the Force Concept Inventory in secondary schools in Uganda and comparison with other educational contexts. European Journal of Mathematics and Science Education, 6(2), 79-95."
+  doi: "10.12973/ejmse.6.2.79"
+  sample_age: "941 Senior Four students, aged 15-17, preparing for the UCE examination"
+  printed: "FCI item 17 (the elevator lifted at constant speed): A 28%, B 16%, C 18%, D 24%, E 14%"
+  locator: "Table 2, p. 86"
+  band: "option A only (the source's definition, 'cable force greater than gravity'): 28/84 = .33 of errors, Wilson [0.30, 0.37]. A + D (both 'net force in the direction of motion'): .62, Wilson [0.58, 0.66]. Rounding of the printed percentages alone moves the A-only share between .325 and .341."
+  instrument_match: "close: the same FCI elevator item, multiple choice. The answer key (B correct; A = cable force greater than gravity) is the published FCI's; the paper's bold/underline marking of the key was lost in text extraction, so the key should be checked against the PDF. Secondary students after instruction, not end of a university course."
+  grade_with_both: "size (share >= 0.6): contested pending a blind choice of definition. On A-only the replication disagrees (.33). On the taxonomy CI1 coding (A + D) it agrees (.62). AGE holds either way (university source, secondary replication)."
+  codes: "contested; AGE; ID/FORK (definition of the intuitive answer chosen after values were seen)"
+  n_lifts: "no (the replication disagrees on the source's definition)"
+  update_3:
+    answer_key_settled: "Settled from two printed sources (PDFs supplied by David). Scott & Schumayer 2018, PRPER 14, 010106, mark the correct options with an asterisk: '*17B' (p. 3). Eaton, Vavruska & Willoughby 2019, PRPER 15, 010123, Table XI (p. 15) codes Q17 options with Hestenes & Jackson's taxonomy: A = CI1, B = C (Newtonian), C = M, D = G1/CI1, E = AF1. So in the 30-item FCI the elevator item is Q17 and B is correct, as I assumed for Kirya 2025. A and D both carry CI1 ('largest force determines motion'), the 'net force in the direction of motion' intuition."
+    university_replications: "Neither PRPER paper prints option shares for Q17. Scott & Schumayer (about 1,500 students/year, algebra-based, Otago, post-instruction) report factor and network statistics only (e.g. 17C node values). Eaton et al. (19,727 matched pre/post responses, PhysPort) show option percentages only as item-response curves by score bin (Figs. 12-17), not as overall shares. No university share can be read without digitising plots; not done. Kirya 2025 stays chosen."
+    definition_note: "The taxonomy codes both A and D as CI1, which supports the A + D definition (.62 [.58, .66]) over A-only (.33 [.30, .37]). I chose this definition after seeing both values, so the choice is not blind. A grader blind to Kirya's numbers should fix the definition (source's literal option (a) vs taxonomy CI1) before the band is used."
+  blind: true
+  written_at: "2026-11-10T05:30:00Z"
+  superseded:
+    - {update: "before 2026-11-10T05:30Z batch", verdict: REPLICATION-OFF-AGE, grade_with_both: "size (share >= 0.6): contested. Source: one class (N about 28), .78 of errors on option (a). Replication: .33 [.30, .37] on option A; the clause holds only if option D is counted as the intuitive answer too (.62 [.58, .66])."}
+
+- key: TK_trap
+  verdict: REPLICATION-OFF-AGE
+  candidates_seen:
+    - "Chen, Sonnert, Sadler & Sunbury 2020 (US high school life science, 78 teachers, 2,749 students, item-level SMK/KOSM design): qualifies; chosen"
+    - "Hill & Chin 2018, AERJ 55(5) 1076-1112, doi 10.3102/0002831218769614 (grades 4-5, 284 teachers): on-age, but KOSM is a teacher-level index related to whole-test scores, not item-matched; instrument mismatch; also paywalled"
+    - "She et al. 2024 AERJ, doi 10.3102/00028312241278627 (science PCK, text/video tests): overall PCK, not item-matched misconception knowledge"
+  chosen: Chen et al. (2020)
+  citation: "Chen, C., Sonnert, G., Sadler, P. M., & Sunbury, S. (2020). The impact of high school life science teachers' subject matter knowledge and knowledge of student misconceptions on students' learning. CBE-Life Sciences Education, 19(1), ar9."
+  doi: "10.1187/cbe.19-08-0164"
+  sample_age: "US high school life science students, 78 teachers in 78 schools, 2,749 students"
+  printed: "multilevel logistic model M1, posttest item correctness controlling pretest: SMK&KOSM vs no-SMK 0.261 (SE 0.033); SMK-only vs no-SMK 0.178 (SE 0.032); SMK&KOSM vs SMK-only post hoc chi2(1) = 53.40, p < .001. Aggregate gain model: SMK+KOSM vs no-SMK 0.048 (SE 0.011)."
+  locator: "Table 3 (M1) and Results text; Table 2 (PMC8697650)"
+  band: "KOSM increment (SMK&KOSM minus SMK-only) in log-odds: 0.083, SE derived from the chi2 = 0.0114, [0.06, 0.11]"
+  instrument_match: "close: the source's own item-level design (teacher answers the item, and names the most popular wrong answer), on life science misconception items. Same research group as the source (Sadler, Sonnert); independent sample. Note Table 3's odds-ratio column does not match its coefficients (exp(0.261) = 1.30 but the OR printed is 1.195; the two rows' ORs look swapped) and one SE is printed negative."
+  grade_with_both: "dir: hazy (AGE). Item-level evidence (Sadler 2013, grades 7-8; Chen 2020, high school) agrees on direction. The only on-age study, Hill & Chin 2018, tests a teacher-level, whole-test version, finds near-zero coefficients, and its KOSM reliability is .21-.40."
+  codes: "AGE; ID for the on-age study (estimand differs)"
+  n_lifts: "N lifted (Chen 2020); AGE not lifted"
+  update_3:
+    on_age_candidate: "Hill & Chin 2018, AERJ 55(5) 1076-1112, doi 10.3102/0002831218769614 (PDF supplied by David). 284 grade 4-5 maths teachers; 9,636 students (7,785 within-year)."
+    measure_match: "Teacher instrument: yes. KOSM follows Sadler et al. 2013: teachers name 'the most common incorrect answer among fourth [fifth] graders' on items from the student test (21 grade-4 and 20 grade-5 items, chosen for strong misconceptions; p. 1087-1088). Estimand: no. KOSM is scored as a teacher-level 1PL IRT trait, and the outcome is students' whole state or project test score (value-added model with prior scores, classroom and cohort aggregates, school fixed effects), not correctness on the items whose misconception the teacher knew. KOSM reliability is low: IRT marginal reliability .21 (grade 4) and .40 (grade 5)."
+    printed: "Table 4 (p. 1100): career KOSM -> project test -.009 (SE .010), state test .016 (.011); within-year KOSM -> project -.003 (.011), state .023 (.012, p < .10); outcome in student SD per teacher SD of KOSM"
+    related_band_not_adopted: "career KOSM, state test [-0.006, 0.038]; project test [-0.029, 0.011]. This is a different estimand, so it is not the target's band."
+    verdict_on_candidate: "does not qualify (estimand mismatch); Chen 2020 stays chosen. It is on-age evidence that a teacher-level KOSM index predicts whole-test gains weakly or not at all, with an unreliable measure. It neither tests nor contradicts the item-level clause."
+  blind: true
+  written_at: "2026-11-10T05:30:00Z"
+  superseded:
+    - {update: "before 2026-11-10T05:30Z batch", verdict: REPLICATION-OFF-AGE, grade_with_both: "dir: hazy (AGE: grades 7-8 and high school only). Direction agrees in both; the replication's KOSM increment excludes 0."}
+
+- key: TF_ratio
+  verdict: NEEDS-PDF
+  candidates_seen:
+    - "Mason & Tornatora 2016, Educational Psychology 36(2) 391-412, doi 10.1080/01443410.2014.953038 (165 fifth graders and 168 seventh graders; sequential vs joint presentation vs joint with comparison instructions): on-age; whether its outcome is 'used the principle on a transfer case' (the source's unit) is not in the abstract; paywalled. Chosen if it qualifies."
+    - "Loewenstein, Thompson & Gentner 1999, Psychon Bull Rev 6(4) 586-597, doi 10.3758/bf03212967 (graduate management students, Exp. 2): qualifies as a replication (same three authors as the source, independent sample); fallback"
+    - "Zheng, Goldwater & Gentner 2025, Cognitive Science (ages 5-7; high vs low alignment): different contrast, off-age"
+    - "Alfieri, Nokes-Malach & Schunn 2013 meta-analysis of case comparison (EJ1000186): pooled d, likely includes the source; not a ratio"
+  chosen: "pending PDF of Mason & Tornatora (2016); fallback Loewenstein, Thompson & Gentner (1999) Exp. 2"
+  citation: "Fallback: Loewenstein, J., Thompson, L., & Gentner, D. (1999). Analogical encoding facilitates knowledge transfer in negotiation. Psychonomic Bulletin & Review, 6(4), 586-597."
+  doi: "10.3758/bf03212967 (fallback); 10.1080/01443410.2014.953038 (on-age, needed)"
+  sample_age: "fallback: graduate management students (dyads)"
+  printed: "fallback: contingency contracts made by 13 of 27 (48%) compare dyads vs 5 of 31 (16%) no-compare dyads, chi2(1, N = 58) = 6.913"
+  locator: "fallback: Experiment 2, Results ('Negotiation outcomes') and Table 3"
+  band: "fallback ratio 2.99 (derived), log-RR 95% [1.2, 7.3]"
+  instrument_match: "fallback: same contrast (compare two cases vs study them separately) and unit (proportion using the trained principle), but the test is a face-to-face negotiation scored per dyad, not a written case scored per person."
+  grade_with_both: "with the fallback: dir hazy (AGE; same lab); size [1.8, 3.0] hazy (AGE; replication interval far wider than the band). Re-grade once the on-age PDF is read."
+  codes: "AGE, N (dyads 58)"
+  n_lifts: "not yet"
+  blind: true
+  written_at: "2026-11-10T00:36:00Z"
+
+- key: B1_test
+  verdict: ON-AGE-REPLICATION
+  candidates_seen:
+    - "Seol & Jung 2013 (all fifth graders of one Seoul elementary school, N 250 analysed; PSSM x school diagnostic test; PDF supplied by David): qualifies; chosen"
+    - "McMahon, Wernsman & Rose 2009, Elementary School Journal 109(3) 267-281, doi 10.1086/592307 (grades 4-5, N 149): ERIC abstract names self-efficacy as the outcome; not read (closed); loses on age width and N in any case"
+    - "Uslu 2024 meta-analysis: no primary-school stratum printed; misclassifies Okilwa 2016 (middle school) as primary"
+    - "Sakellariou 2025 (ECLS-K:2011 grades 4-5): no bivariate r; contrast mismatch"
+  chosen: "Seol & Jung (2013). Why: on-age (Korean grade 5 in March 2012, about ages 10-11), a single grade, the right contrast and instrument class, N 250; not part of Korpershoek et al. (secondary only)."
+  citation: "Seol, K. O., & Jung, S. W. (2013). School belonging as a mediator of the relationship between individual and parental factors and academic achievement of elementary school students. The Korean Journal of School Psychology, 10(1), 41-58."
+  doi: "10.16983/kjsp.2013.10.1.41"
+  sample_age: "all fifth graders (270) of one Seoul elementary school; 250 analysed (120 boys, 130 girls) after 17 with careless answers or missing grades and 3 grade outliers were dropped (연구대상, p. 46-47)"
+  printed: "Pearson r between school grades (성적) and school belonging (학교소속감) = .32, p < .001, N = 250"
+  locator: "표 1 (Table 1), p. 48, row 학교소속감, column 성적; checked against the page image"
+  band: "[0.20, 0.43] (Fisher z, N 250: 0.204 to 0.427)"
+  instrument_match: "close. Belonging: Goodenow (1993) PSSM, 18 items, 5-point, Korean translation by Jeon (1999) (the source's most common instrument). Achievement: mean of the March 2012 school diagnostic tests in Korean, maths, social studies, science and English, built by grade-5 teachers from the Seoul education office's item bank (mean 89.46, SD 7.64, near ceiling). Single school; cross-sectional; the survey date is not printed, only the test month. What I could not read: I read the Korean text, tables and the English abstract directly; no part was illegible. The reliability of the belonging scale in this sample was not located in the lines read."
+  grade_with_both: "dir: firm (source .18 [.15, .21]; on-age .32 [.20, .43]; both exclude 0). size [0.05, 0.30]: hazy. One on-age study, interval [.20, .43] partly above the band; source test-score stratum .12 [.06, .19]."
+  codes: "dir: none; size: N (one on-age study, one school, near-ceiling test)"
+  n_lifts: "dir: AGE lifted; size: N not lifted (one on-age study)"
+  update_3:
+    second_candidate: "McMahon, Wernsman & Rose 2009, Elementary School Journal 109(3) 267-281, doi 10.1086/592307 (PDF supplied by David). 149 low-income fourth and fifth graders, fall and spring surveys. Measures: classroom environment (MCI short form), school belonging (8-item adapted PSSM) and academic self-efficacy (language arts; math and science). No achievement measure (Measures section; Table 1 correlates environment, self-efficacy and belonging only)."
+    verdict_on_candidate: "does not qualify (no achievement outcome). No pooling with Seol & Jung; N does not lift. This also confirms that Uslu 2024's r .12 for McMahon 2009, coded as 'academic achievement', is a belonging x self-efficacy correlation."
+  blind: true
+  written_at: "2026-11-10T05:30:00Z"
+  superseded:
+    - {update: "PLAYBOOK 4.4 enforced as written (2026-11-10): hazy whenever any haze code holds; soft only for direction-only evidence and never with a code", grade_with_both: "dir: firm (source .18 [.15, .21]; on-age .32 [.20, .43]; both exclude 0). size [0.05, 0.30]: soft. One on-age study (N); its interval [.20, .43] overlaps the band's top and runs above it, while the source's test-score stratum is lower (.12 [.06, .19]).", codes: "dir: none; size: N, one school, achievement measure near ceiling"}
+    - {verdict: NEEDS-PDF, chosen: "pending PDF: Seol & Jeong (2013) [author romanisation was wrong; the paper prints Kyoung Ok Seol and Seung Won Jung]", grade_with_both: "source alone: dir hazy (AGE), size hazy (AGE)", written_at: "2026-11-10T00:36:00Z"}
+
+- key: RF1_d
+  verdict: NONE-FOUND
+  candidates_seen:
+    - "Van Hoof, Engelen & Van Dooren 2021 (84 Flemish fourth graders randomised 42/42, 76 analysed; refutation vs expository text on fraction magnitude; PDF supplied by David): on-age and the right contrast, but no person-level effect size is derivable. Table 1's SDs (e.g. delayed accuracy 76.64 (42.33) vs 86.25 (34.45), total test, in %) are SDs over binary trials, not over children, and the inferential tests are trial-level GEE (test moment x condition, chi2(1, N = 5637) = 2.12, p = .15; growth OR 1.28 [1.08, 1.53] refutation vs 1.98 [1.62, 2.43] expository). A Hedges g from these would use the wrong unit. Does not qualify (no interval in the estimand's unit)."
+    - "Korur, Erduran Avci & Gurkan 2025 (156 fourth graders in six intact classes, Antalya; PDF supplied by David): the control (TMC) is 'curriculum-based standard instruction, no intervention', teacher-led lectures from the science book (Table 2; p. 7), not a text carrying the same information; the refutation arms also add KReC-staged discussion, and in one arm animation. Fails the source's contrast criterion (non-refutation condition with the same instructional information). Does not qualify. For the record: misconception score TMC - SRT 0.365 [0.021, 0.710] (lower = fewer misconceptions, so favouring refutation stories); conceptual-understanding difference across groups n.s. (F(2,135) = 0.910, p = .405); Table 4, N 140 analysed."
+    - "Mason, Borella, Diakidoy et al. 2020 (grades 4-5): within-subjects; contrast mismatch. Mason, Zaccoletti et al. 2019 (grade 4): before the source's search date, likely included."
+  chosen: none
+  citation: none
+  doi: "none chosen (read: 10.1080/01443410.2021.1908521; 10.1177/21582440251403736)"
+  sample_age: none
+  printed: none
+  locator: none
+  band: none
+  instrument_match: "Van Hoof: contrast and instrument class match (between-subjects, refutation vs expository, a learning test); unit not derivable. Korur: contrast does not match."
+  grade_with_both: "source alone (no qualifying replication): dir soft (ages pooled with 8-11 inside; g .41 [.30, .51]); size [0.2, 0.6] soft (same basis)."
+  codes: "none (soft: ages pooled with the model ages inside)"
+  n_lifts: "not applicable (source is a meta-analysis)"
+  blind: true
+  written_at: "2026-11-10T04:52:00Z"
+  superseded:
+    - {update: "PLAYBOOK 4.4 enforced as written (2026-11-10): hazy whenever any haze code holds; soft only for direction-only evidence and never with a code", grade_with_both: "source alone (no qualifying replication): dir soft (ages pooled with 8-11 inside; g .41 [.30, .51]); size [0.2, 0.6] soft. Neither on-age study read shows a refutation advantage on its conceptual measure, but neither yields a number in g, so neither changes the grade.", codes: "AGE (pooled)"}
+    - {verdict: NEEDS-PDF, chosen: "pending PDFs: Korur et al. (2025) if its control qualifies, else Van Hoof et al. (2021)", grade_with_both: "source alone: dir soft, size soft", written_at: "2026-11-10T00:36:00Z"}
+
+- key: TG_routine
+  verdict: ON-AGE-REPLICATION
+  candidates_seen:
+    - "Ashman, Kalyuga & Sweller 2020 (two randomised experiments, Year 5, N 64 and 71): qualifies with a partial contrast match; chosen (PDF supplied by David, read 2026-11-10)"
+    - "DeCaro & Rittle-Johnson 2012, J Exp Child Psychol 113(4) 552-568, doi 10.1016/j.jecp.2012.06.009 (grades 2-4): wider age span; not read (closed)"
+    - "Fyfe, DeCaro & Rittle-Johnson 2014 (grades 2-3) and Ziegler, Trninic & Kapur 2021 (grade 6): off-age"
+  chosen: "Ashman, Kalyuga & Sweller (2020), Experiments 1 and 2 pooled. Why: the only qualifying on-age study, single year group (Year 5, about age 10). The two experiments tie on age width and both give SDs and Ns, so they are pooled by inverse variance (rule step 1's tie rule, applied to two strata of one study)."
+  citation: "Ashman, G., Kalyuga, S., & Sweller, J. (2020). Problem-solving or explicit instruction: Which should go first when element interactivity is high? Educational Psychology Review, 32(1), 229-247."
+  doi: "10.1007/s10648-019-09500-5"
+  sample_age: "Year 5, independent school in Victoria, Australia, 'approximately 10 years old'; Exp. 1 N 64 (30 PS-first, 34 EI-first), Exp. 2 N 71 (35, 36), different cohorts, randomly assigned (Participants, pp. 237 and 240)"
+  printed: "Similar-question post-test, mean (SD): Exp. 1 problem-solving-lecture 17.57 (12.39) vs lecture-problem-solving 24.68 (12.78), out of 35, t(62) = 2.25, p = .03, d = 0.56. Exp. 2 21.40 (15.90) vs 31.06 (17.79), out of 48, t(69) = 2.41, p = .02, d = 0.57."
+  locator: "Table 4 (p. 238) and Table 6 (p. 241); Results and Discussion of each experiment"
+  band: "invent-first minus tell-first, proportion of available marks: Exp. 1 -0.203 (SE 0.090), Exp. 2 -0.201 (SE 0.083); pooled -0.202 (SE 0.061), 95% [-0.33, -0.08] (unrounded -0.322 to -0.082)"
+  instrument_match: "partial. Same contrast class (problem-solving before instruction vs instruction before problem-solving) and an outcome on problems like those practised (the source's 'routine' word problems). Differences: no contrasting cases in the invent phase; science content (light-globe energy efficiency) rather than density and speed; scored as marks for calculations plus the answer (Cronbach alpha .94 and .96), not percent of problems correct; one scorer blind to condition."
+  grade_with_both: "no-effect (|diff| <= .08): contested. Schwartz 2011 (grade 8) is near zero. Ashman 2020 (Year 5, chosen) is -0.20 [-0.33, -0.08], outside the clause. DeCaro & Rittle-Johnson 2012 (grades 2-4) is -0.04 [-0.14, 0.06] at posttest, consistent with the clause but wider than it. The on-age-ish evidence itself disagrees."
+  codes: "contested; ID (no contrasting cases in either primary-age study; Ashman scores marks)"
+  n_lifts: "N lifted in count (two on-age-ish studies) but they disagree, so the grade does not rise; AGE: one study inside 8-11 and one under the fallback"
+  update_3:
+    second_on_age_study: "DeCaro & Rittle-Johnson 2012, J Exp Child Psychol 113(4) 552-568, doi 10.1016/j.jecp.2012.06.009 (PDF supplied by David). 159 children (77 grade 2, 56 grade 3, 26 grade 4), mean age 8.5, range 7.3-10.8, one US suburban school; randomised to solve-instruct or instruct-solve (each with extra practice or self-explanation). Mathematical equivalence; procedural knowledge = 10 items like the practised problems, percent correct."
+    same_contrast: "yes, close: problem solving (exploration) before instruction vs instruction before the same problems as practice, with materials held constant. Unit (percent correct on practised-type problems) is closer to the source's than Ashman's marks. No contrasting cases (as in Ashman)."
+    printed: "Table 2 (p. 560), procedural knowledge, posttest: instruct-solve 74 (33) and 73 (30); solve-instruct 70 (27) and 69 (32) (extra practice / self-explain cells, n 38/42 and 40/39). Retention: 76 (31), 76 (28); 75 (27), 78 (28). ANCOVA: no effect of order or interaction on procedural knowledge (Fs < 1)."
+    estimate: "solve-first minus instruct-first, proportion correct, cells combined: posttest -0.040 (SE 0.048), 95% [-0.14, 0.06]; retention +0.005 [-0.09, 0.10]"
+    rule_choice: "No tie, so no pooling. Ashman's sample is one year group of about-10-year-olds, inside 8-11. DeCaro's (ages 7.3-10.8) is not inside 8-11 and qualifies only under the fallback (contains 8.5-10.5 and lies within 6-12). Ashman stays chosen; DeCaro is a qualifying, not-chosen candidate. Pooled for information only (not the rule's band): Ashman -0.202 (SE .061) and DeCaro posttest -0.040 (SE .048) give -0.10 [-0.17, -0.03], with heterogeneity between them."
+  blind: true
+  written_at: "2026-11-10T05:30:00Z"
+  superseded:
+    - {update: "before 2026-11-10T05:30Z batch", verdict: ON-AGE-REPLICATION, grade_with_both: "no-effect (|diff| <= .08): contested. Source: grade 8, Exp. 1 p = .20, Exp. 2 d = .04, no interval. On-age replication: problem-solving first scores 0.20 of the marks lower, [-0.33, -0.08], outside the clause (the upper bound sits on its edge)."}
+    - {verdict: NEEDS-PDF, chosen: "pending PDF: Ashman, Kalyuga & Sweller (2020)", grade_with_both: "source alone: no-effect hazy (AGE)", written_at: "2026-11-10T00:36:00Z"}
+
+- key: P4_novice
+  verdict: ON-AGE-REPLICATION
+  verdict_note: "Tetzlaff et al. 2025's supplement (mmc1.docx, Figures S1 and S2) was read on 2026-11-10. Its forest plots list every effect, 88 for low and 88 for high prior knowledge, by first author without year. Leahy & Sweller 2005 is not an included study: no row in either plot is labelled Leahy. Its on-age Grade 4 and Grade 5 experiments are therefore independent of the source, and they qualify. Leslie et al. 2012 and Kalyuga et al. 2013 are included studies: their rows reproduce this file's recomputed cells to 2 dp. They stay out of the selection. The earlier inference that these three papers are the primary stratum ('2 studies, 4 effects') is refuted. Leahy is not included. Leslie (2 effects) and Kalyuga 2013 (1 effect) give 3 effects with a mean near +0.04, which cannot produce -0.29."
+  membership_check:
+    read: 'Tetzlaff 2025 mmc1.docx (Figure S1, low prior knowledge; Figure S2, high prior knowledge), images extracted
+            and enlarged with python3 -I from the working copy; mmc2.docx (PRISMA checklist only; item 17 ''Cite each
+            included study'' is marked ''/'', i.e. not reported); the main article PDF searched for an included-study
+            list (none; no asterisked references; ''Data will be made available on request'', Data availability, p. 8).
+            Rows counted: 88 in S1 and 88 in S2, matching k = 88 (section 7.1).'
+    Leahy_Sweller_2005: "not included: no 'Leahy' row in Figure S1 or S2"
+    Leslie_2012: "included. Two low-prior rows 'Leslie et al.': -0.17 [-0.74, 0.40] and 0.06 [-0.51, 0.62] (Figure S1). They match this file's Exp. 1 Year 5 factual (-0.17 [-0.74, 0.41]) and Exp. 2 Year 4 factual (0.06 [-0.51, 0.62]). Two high-prior rows: -0.36 [-0.92, 0.21] and -0.33 [-0.88, 0.22] (Figure S2). The transfer outcomes and the Exp. 2 Year 5 cell have no row. A+V is coded as the high-assistance arm: the signs are those of A+V minus A-only."
+    Kalyuga_2013: "included, one effect per prior-knowledge level, immediate posttest only. Low-prior row 'Kalyuga et al.' 0.24 [-0.57, 1.04] (Figure S1) equals Cohen's d from Kalyuga et al. 2013 Table 1, immediate, novices: causal 2.45 (0.82), n 11, vs no-causal 2.23 (1.01), n 13, d 0.237 [-0.57, 1.04]. High-prior row -0.23 [-1.02, 0.55] (Figure S2) matches Table 1, immediate, experts: d -0.231 [-1.02, 0.56]. The delayed test (novices d 0.92 [0.07, 1.76]) has no row. The labels carry no year, so this is a match of values, not of a printed citation."
+    primary_stratum: "not identifiable from what was supplied. Educational status is not printed per effect, and the study list is not published. Arithmetic: Leslie and Kalyuga 2013 give 3 effects with a mean near +0.04, while the stratum prints -0.29 over 4 effects (Table 1, p. 6), so it needs a clearly negative pair or triple from another study. 'Post et al.' has three low-prior rows: -0.73 [-1.43, -0.02], -0.36 [-1.07, 0.34] and -0.36 [-1.06, 0.34]. With Leslie's two rows or with Kalyuga's one, the unweighted mean is -0.30 either way. Post et al.'s sample was not checked. Hypothesis only."
+  design_note_check: "The earlier hypotheses for the -0.29 are refuted or moot. (a) Imagination coded as the high-assistance arm and (b) Phase 2 counted as novice both concern Leahy & Sweller, which Tetzlaff did not include. (c) A-only coded as high assistance in Leslie is refuted: Leslie's rows carry the A+V-minus-A-only sign. What the supplement does show is a choice of outcome. Leslie enters through its factual outcomes only (the transfer outcomes, positive for novices in this file's coding, are not coded). Kalyuga 2013 enters through the immediate test only (the delayed test, which carries the novice effect, is not coded)."
+  candidates_seen:
+    - "Leahy & Sweller 2005, JEP: Applied 11(4) 266-276: not a Tetzlaff included study. On-age (Grade 4 and Grade 5, Sydney, first term). Qualifies with a partial instrument match; chosen"
+    - "Leslie, Low, Jin & Sweller 2012, ETR&D 60(1) 1-13: on-age (Year 4, Exp. 2), but a Tetzlaff included study (two rows per level); does not qualify as a replication"
+    - "Kalyuga, Law & Lee 2013, Instructional Science 41(3) 481-497: a Tetzlaff included study (immediate test coded); also mean age 11.0, neither inside 8-11 nor containing 8.5-10.5; does not qualify"
+    - "Tetzlaff et al. 2025 Table 1 primary stratum: low prior knowledge -0.29 [-0.84, 0.27], j 2, k 4; its members are not printed (see membership_check)"
+  chosen: "Leahy & Sweller 2005, Phase 1 (novice) cells of Experiment 1 (Grade 4) and Experiment 2 (Grade 5). By the rule: both are on-age (first term of Grades 4 and 5 in Sydney, about ages 9-10 and 10-11), both are one grade wide, and both have N 30 in Phase 1 (15 per cell). That is a tie, so they are pooled by inverse variance, as age-match rule step 1 does for tied strata."
+  citation: "Leahy, W., & Sweller, J. (2005). Interactions among the imagination, expertise reversal, and element interactivity effects. Journal of Experimental Psychology: Applied, 11(4), 266-276."
+  doi: "10.1037/1076-898X.11.4.266"
+  sample_age: "Exp. 1: 'Grade 4 students' at a middle-class primary school in Sydney, in the first term of their school year (Method, Participants, p. 269). There were four groups of 15. The text says '60 Grade 4 students', yet Phase 2 used 'the same 30 students' re-randomised (p. 270), so Phase 1 has 30 pupils. Exp. 2: 'Grade 5 students', the same school type, four groups of 15, with a design and procedure identical to Exp. 1. Ages are not printed."
+  printed: "Tables 1 and 2, Phase 1, mean percent correct (SD), n 15 per cell. Exp. 1: low EI, imagination 71.6 (26.5) vs study 81.6 (17.6); high EI, 62.7 (18.8) vs 76.1 (14.7). Exp. 2: low EI, 70.4 (18.6) vs 80.7 (15.9); high EI, 40.0 (27.3) vs 66.6 (17.8)."
+  locator: "Table 1 (Exp. 1) and Table 2 (Exp. 2); Method: Participants and Experimental design (pp. 269-270, Exp. 2 Participants)"
+  band: "Study minus imagination, Hedges g. Exp. 1: low EI 0.43 [-0.29, 1.16], high EI 0.77 [0.03, 1.52]. Exp. 2: low EI 0.58 [-0.15, 1.31], high EI 1.12 [0.35, 1.89] (re-computed; they agree with the earlier block). Within each experiment the two outcomes are averaged, with the SE taken as if they were perfectly correlated (the convention used for Leslie in the superseded entry): Exp. 1 0.60 [-0.13, 1.34], Exp. 2 0.85 [0.10, 1.60]. Pooled by inverse variance: 0.724, SE 0.268, 95% [0.1996, 1.2483]. Band [0.19, 1.25], rounded once, outward."
+  instrument_match: "partial. The contrast is 'study' (read the worked instructions) vs 'imagination' (read, then imagine the procedure). Study is taken as the high-assistance arm, since it is the worked-instruction condition and imagining is the alternative recommended once learners have experience. That mapping is the main ID risk. Tetzlaff may have omitted the paper for this reason or for another (none is stated). Prior knowledge is induced experimentally by two weeks of experience (Phase 1 vs Phase 2), one of Tetzlaff's three assessment types ('experimentally induced', section 6.4). The tests are researcher-built (percent correct)."
+  grade_with_both: "dir (low-prior learners learn better with high assistance): hazy (was contested). Pooled over all ages, Tetzlaff gives d 0.505 [0.260, 0.750]. Its primary stratum gives -0.29 [-0.84, 0.27], whose interval includes zero. The stratum's identifiable members are null (Leslie, factual) or positive (Kalyuga 2013, immediate). The independent on-age study is positive, 0.72 [0.19, 1.25]. No on-age interval excludes zero on the negative side, so the earlier contested grade rested on a point estimate. CI0, N and ID hold, and under RULES.md evidence is hazy when any code holds. interaction (the assistance effect reverses with prior knowledge): hazy (unchanged). Leahy & Sweller, now independent of the source, show the crossover in both experiments: Instruction x Phase F(1, 56) = 7.46 (Exp. 1) and 14.42 (Exp. 2). But the cells hold 15 pupils, and expertise is induced within the same pupils two weeks apart."
+  codes: "dir: CI0 (Tetzlaff primary stratum), N (one independent on-age paper, 15 per cell), ID (study vs imagination as the assistance contrast); interaction: N, ID (phase-induced expertise in the same pupils), FORK (within the source's included studies, Tetzlaff codes Leslie's factual and Kalyuga's immediate outcomes only; Kalyuga's effect appears only with extreme groups)"
+  n_lifts: "dir: AGE lifted by an independent on-age study (Leahy & Sweller); N not lifted. interaction: AGE lifted (Leahy & Sweller); N not lifted."
+  blind: true
+  blind_note: "This agent read no model, simulator or run value for P4_novice. It read the ladder-search block, the mapping-fill-p4 block, RULES.md (blind_excerpts.grading_rules()), the Tetzlaff main article and supplements, and the Leahy and Kalyuga PDFs."
+  cross_family:
+    record: reviews/2026-11-10-cross-family-grader-p4-leahy.yaml
+    note: 'PROCESS 47 second-family grade, run 2026-11-10 after the coordinator supplied the Leahy & Sweller 2005 PDF
+            (uploads -EBSCO-FullText-11_09_2026.pdf, title page doi 10.1037/1076-898X.11.4.266), added to cross_family_grade.py
+            LOCAL_PDFS. Replaces the earlier skip note. Grade-free worklist (the chosen-study fields of this block, no
+            grades) and the clean excerpt bx-ladder/P4_novice.md. read_level PARTIAL (3 of 3 papers yielded text; at least
+            one publisher-restricted, so locator passages only), which cannot lift a grade on its own.'
+    grades:
+      - {clause: dir, grade: hazy, codes: [CI0, ID], band_adequacy: adequate, lifts: "N,AGE", graded_by: "openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS 47)", model_family: openai, served_model: openai/gpt-6-sol, read_level: PARTIAL, blind: true}
+      - {clause: interaction, grade: hazy, codes: [CI0, ID], band_adequacy: no-band, lifts: none, graded_by: "openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS 47)", model_family: openai, served_model: openai/gpt-6-sol, read_level: PARTIAL, blind: true}
+    reconciled:
+      dir: {grade: hazy, rule: "agree (target_grades.reconcile)", codes: [CI0, N, ID], blind_pair: "yes: two blind graders, two families (claude, openai)"}
+      interaction: {grade: hazy, rule: "agree (target_grades.reconcile)", codes: [CI0, N, ID, FORK], blind_pair: "yes: two blind graders, two families (claude, openai)"}
+  written_at: "2026-11-10T19:40:00Z"
+  superseded:
+    - {update: "update_5 (2026-11-10T19:40Z): Tetzlaff supplement read; Leahy not included, Leslie and Kalyuga 2013 included", verdict: ON-AGE-ONLY, verdict_note: "On-age primary studies were read, but the qualifying ones were taken to be Tetzlaff's own primary-stratum studies (membership inferred, not verified).", chosen: "Leslie et al. 2012, Exp. 2, Year 4 (n 49)", band: "A+V minus A-only, Hedges g (cell ns assumed 25/24): transfer 0.28 [-0.29, 0.84]; factual 0.06 [-0.51, 0.62]; averaged 0.17 [-0.40, 0.73]", design_note_on_minus_0.29: "hypotheses: Leahy imagination coded as high assistance, or Phase 2 counted as novice, or Leslie factual with A-only as high assistance", grade_with_both: "dir: contested (pooled 0.505 vs primary stratum -0.29; primary papers positive or null). interaction: hazy.", codes: "dir: contested, ID (what counts as high assistance); interaction: N, ID, FORK (Kalyuga extreme groups)", n_lifts: "no for dir (the on-age studies are probably the stratum's own); for interaction, three on-age crossovers lift AGE but not N", written_at: "2026-11-10T05:30:00Z"}
+    - {update: "PLAYBOOK 4.4 enforced as written (2026-11-10): hazy whenever any haze code holds; soft only for direction-only evidence and never with a code", grade_with_both: "dir (low-prior learners learn better with high assistance): contested. Pooled, Tetzlaff prints d 0.505; its primary stratum prints -0.29. The primary papers, as coded here, give positive or null novice effects (Leahy positive with two intervals excluding 0; Leslie null; Kalyuga positive on the delayed test only). interaction (the assistance effect reverses with prior knowledge): soft. All three on-age papers show a significant crossover, but samples are small (15 per cell in Leahy), prior knowledge is confounded with phase or year, and Kalyuga's effect appears only with extreme groups.", codes: "dir: contested, ID (what counts as high assistance); interaction: N, ID, FORK (Kalyuga extreme groups)"}
+    - {verdict: NEEDS-PDF, chosen: "pending: the Tetzlaff 2025 study list, then the PDF of whichever primary study is not included", grade_with_both: "source alone: dir hazy (no CI read; primary stratum runs against the clause at -0.29); interaction hazy", written_at: "2026-11-10T00:36:00Z"}
+
+- key: M4_density
+  verdict: NEEDS-PDF
+  candidates_seen:
+    - "Lim, Kim et al. 2018, Journal of Educational Evaluation 31(1) 281-308 (Korean; longitudinal friendship and help networks in elementary classrooms): on-age if its grades are 3-5; closed"
+    - "Who do students ask for help with classwork? (J Early Adolescence, ERIC EJ1376140; 1,037 fifth and sixth graders, peer help nominations): ages 10-12; density not stated in the abstract; paywalled"
+    - "Wang et al. 2023 Sci Rep (adolescents); PNAS Nexus 2026 (ninth grade): off-age"
+  chosen: "pending PDF: Lim, Kim et al. (2018)"
+  citation: "Lim, H., Kim, C., et al. (2018). Measurement and analysis of longitudinal networks in elementary students' friendship networks and help networks. Journal of Educational Evaluation (Korean Society for Educational Evaluation), 31(1), 281-308. (Full author list not in Crossref's record.)"
+  doi: "10.31158/jeev.2018.31.1.281"
+  sample_age: "elementary (grades not known)"
+  printed: "not read"
+  locator: "not read"
+  band: "not derivable yet (needs per-classroom density mean, SD and number of classrooms)"
+  instrument_match: "unknown: help-nomination network, nomination cap unknown"
+  grade_with_both: "source alone: size hazy (AGE: Dutch 12-14-year-olds; descriptive, one school)"
+  codes: "AGE"
+  n_lifts: "not yet"
+  blind: true
+  written_at: "2026-11-10T00:36:00Z"
+
+- key: AT3_quit
+  verdict: NONE-FOUND
+  candidates_seen:
+    - "Lee, Kim & Bong 2025 (grades 3-4): measures persistence ('won't give up easily'), which is Burnette's mastery-strategy class, not helpless strategies; does not qualify"
+    - "'The mediating role of learning emotions in the relationship between growth mindset and learned helplessness' (Int J Psychosoc Rehabil 2026, doi 10.61841/9b2jdk12): secondary and university, N 378; the abstract prints only path coefficients, and the full-text link returned 404"
+    - "Schroder et al. 2017 Dev Cogn Neurosci (school-aged children): post-error accuracy and ERPs, not self-reported helpless strategies"
+  chosen: none
+  citation: none
+  doi: none
+  sample_age: none
+  printed: none
+  locator: none
+  band: none
+  instrument_match: none
+  grade_with_both: "source alone: dir soft (ages 5-42 pooled with 8-11 inside; CI [-.293, -.182] excludes 0); size soft (same basis)"
+  codes: "none (soft: ages pooled with the model ages inside)"
+  n_lifts: "not applicable"
+  blind: true
+  written_at: "2026-11-10T00:36:00Z"
+  superseded:
+    - {update: "PLAYBOOK 4.4 enforced as written (2026-11-10): hazy whenever any haze code holds; soft only for direction-only evidence and never with a code", grade_with_both: "source alone: dir soft (pooled ages 5-42; CI [-.293, -.182] excludes 0); size soft", codes: "AGE (pooled)"}
+
+- key: H1_bottom_1101b
+  verdict: NONE-FOUND
+  candidates_seen:
+    - "Levy Cohen & Zusho 2023, New Dir Teach Learn (adolescents; help-seeking frequency by prior achievement): frequency, not P(help | error)"
+    - "Iannacchione et al. 2023 Instructional Science (middle school; hint frequency as mediator): not conditional on errors"
+    - "Norum et al. 2024 BJET (grade 7 hint requests): not conditional on errors"
+    - "The two 2017 'children's help-seeking' theses in the hits are about web search and preschool puzzles"
+  chosen: none
+  citation: none
+  doi: none
+  sample_age: none
+  printed: none
+  locator: none
+  band: none
+  instrument_match: "no study found that reports the per-learner probability of a help request on the action after an error, by prior-knowledge group"
+  grade_with_both: "source alone: ordering hazy (AGE, N 42, no SE); size hazy (AGE, N, no SE)"
+  codes: "AGE, N"
+  n_lifts: false
+  blind: true
+  written_at: "2026-11-10T00:36:00Z"
+
+- key: H1_top_1101b
+  verdict: NONE-FOUND
+  candidates_seen:
+    - "same search and candidates as H1_bottom_1101b"
+  chosen: none
+  citation: none
+  doi: none
+  sample_age: none
+  printed: none
+  locator: none
+  band: none
+  instrument_match: "as H1_bottom_1101b"
+  grade_with_both: "source alone: size hazy (AGE, N, no SE; analysed High n after exclusions not established)"
+  codes: "AGE, N"
+  n_lifts: false
+  blind: true
+  written_at: "2026-11-10T00:36:00Z"
+
+- key: Z3_increase
+  verdict: NONE-FOUND
+  candidates_seen:
+    - "Zheng, Fancsali, Ritter & Berman 2019, J Learning Analytics, ERIC EJ1224157 (MATHia, grades 6-8, 23,000+ learners): adds process/assistance features over prior knowledge; prints R2, RMSE and MAD with no interval on the increase; does not qualify"
+    - "Ritter et al. 2013 EDM and Joshi et al. 2014 EDM (Cognitive Tutor predicting state tests): R2/BIC only, as reproduced in Zheng 2019 Table 2; no interval"
+    - "Feng, Heffernan & Koedinger 2006 ITS (assistance metrics): same authors and ASSISTments data as the source; not independent"
+    - "Ayers & Junker 2008 (IRT on ASSISTments to predict exam): same platform; increase in r not printed with an interval"
+  chosen: none
+  citation: none
+  doi: none
+  sample_age: none
+  printed: none
+  locator: none
+  band: none
+  instrument_match: "the estimand (increase in r from adding assistance features) is seldom printed with an interval anywhere, the source included"
+  grade_with_both: "source alone: dir hazy (AGE grade 8; no interval on the increase); size hazy"
+  codes: "AGE, no interval"
+  n_lifts: false
+  blind: true
+  written_at: "2026-11-10T00:36:00Z"
+
+- key: IL1_d1
+  rule_step: 1
+  verdict: NO-ON-AGE-ESTIMATE
+  rule_verdict_set: "AGE-MATCHED-STRATUM | AGE-MATCHED-SOURCE | NO-ON-AGE-ESTIMATE | NOT-DERIVABLE (out/audit/age-match-rule-2026-11-09.md)"
+  inputs_read: "clean excerpt blind_excerpts/2026-11-06c/IL1_d1.md (source side only); Brunmair & Richter (2019) full text (PDF supplied by David). Rohrer et al. (2015) not re-read."
+  candidates_seen:
+    - "Mean-age moderator: continuous meta-regression on the 62 samples (97 effect sizes) that reported a mean age, range 9.5-37 years: all materials k 85, b = -0.04 per year, SE 0.01, p < .001 (smaller effects in older samples); visual materials k 42, b = -0.03, SE 0.01; university students only k 49, b = -0.07, SE 0.05, p = .19. A slope, not a stratum: no estimate for any age band is printed, and the intercept/centring needed to predict at ages 8.5-10.5 is not given."
+    - "Student vs nonstudent moderator: university students (1) vs everything else (0), where 'other' pools online samples, school students, the elderly and the general population. Not an age stratum."
+    - "Mathematical tasks: g .34 [.11, .57] in the text (Figure 5's RE line prints [0.12, 0.57]); k 45, no age or school-level split. No mathematics x age analysis is printed."
+    - "Figure 5 lists the individual mathematics studies. School-age entries include Taylor (2008), 1: g 1.07 [0.24, 1.90], and Rohrer et al. (2014), 1: 1.04 [0.80, 1.28]. Their ages are not printed in the figure. Single studies are not strata of the pooled estimate, so they are candidates for rule step 2 (Taylor & Rohrer 2010, grade 4, is the on-age study the excerpt names), not for step 1."
+  chosen: none (no printed stratum inside ages 8-11, and none containing 8.5-10.5 within 6-12)
+  citation: "Brunmair, M., & Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators. Psychological Bulletin, 145(11), 1029-1052."
+  doi: "10.1037/bul0000209"
+  sample_age: "pooled; mean ages 21.32 overall in the 62 samples that reported one; 141 of 238 effect sizes report no age"
+  printed: "see candidates_seen"
+  locator: "Method, 'Mean age' coding; Results, 'Additional Analyses: Mean age'; Results, type of learning material; Figure 5 (p. 1040)"
+  band: "none (verdict NO-ON-AGE-ESTIMATE; the band and past verdicts are unchanged under rule step 4)"
+  instrument_match: "not applicable"
+  grade_with_both: "dir: soft. Rohrer 2015 (grade 7) d .42 [.07, .77]; meta maths g .34 [.11, .57], ages pooled; one on-age study (Taylor 2008, grade 5, n 24) d 1.11 [0.25, 1.97], all excluding 0. The on-age study is small and already inside the meta. size [0.2, 0.7] at 1 day: hazy. The on-age interval [0.25, 1.97] mostly lies above the band, and the 1-day evidence comes from one grade-7 study plus one n-24 study. interaction (grows with delay): contested (unchanged; not tested in Taylor 2008)."
+  codes: "dir: none (soft: ages pooled with the model ages inside); size: N, AGE; interaction: contested, N"
+  n_lifts: "no: N does not lift (24 learners, inside the meta, same lab). AGE lifts for dir only, weakly (one on-age study)."
+  step2:
+    verdict: ON-AGE-ONLY
+    why: "On-age and the same contrast, but it is one of Brunmair & Richter's included mathematics studies (Figure 5, 'Taylor (2008), 1': g 1.07 [0.24, 1.90]), so it is not independent of the target's source. Same lab as Rohrer 2015 (Rohrer advised the dissertation)."
+    correction: "I did not find this study through OpenAlex; I saw it as a row of Brunmair & Richter's Figure 5."
+    citation: "Taylor, K. M. (2008). The benefits of interleaving different kinds of mathematics practice problems [Doctoral dissertation, University of South Florida] (PDF supplied by David)."
+    sample_age: "24 fifth-grade students (12 boys, 12 girls), ages 10-11 (Method, Participants, p. 15); randomly assigned to mixed or unmixed practice; two further students missed the test session"
+    contrast_and_unit: "same contrast: interleaved ('mixed') vs blocked ('unmixed') practice of four prism formulas (faces, corners, edges, angles), between subjects; test of novel problems one day later, percent correct; Cohen's d. Matches IL1's 1-day size clause. Rohrer 2015's contrast is within-student; the delay interaction is not tested here."
+    printed: "Test 1 (primary test), one day later: mixed 77% vs unmixed 38%, F(1, 21) = 7.43, p = .013, Cohen's d = 1.11 (ANCOVA with a general-maths covariate that was not significant) (Test Performance, p. 22-23). Practice accuracy was lower under mixing (d = 2.02, 1.20, 1.01)."
+    interval: "not printed. From d 1.11 and n 12/12: SE 0.44, 95% [0.25, 1.97]. Brunmair & Richter's Figure 5 prints g 1.07 [0.24, 1.90] for the same study."
+    band: "[0.25, 1.97] (rounded once, outward)"
+    note: "77% vs 38% on prism formulas is, I believe, also the result published as Taylor & Rohrer (2010), which the excerpt describes as grade 4. The dissertation says fifth grade. Possibly the same experiment reported twice with different grade labels; unverified (Taylor & Rohrer 2010 not read)."
+  blind: true
+  written_at: "2026-11-10T05:30:00Z"
+  superseded:
+    - {update: "PLAYBOOK 4.4 enforced as written (2026-11-10): hazy whenever any haze code holds; soft only for direction-only evidence and never with a code", codes: "dir: N (on-age), AGE partly lifted; size: N, AGE; interaction: contested, N"}
+    - {update: "step 1 only, 2026-11-10T04:52Z", grade_with_both: "Re-graded from the excerpt plus Brunmair & Richter in full (previously read at ABSTRACT level). dir: soft. Interval excludes 0 in both: Rohrer 2015, grade 7, d .42 [.07, .77]; meta maths g .34 [.11, .57], ages pooled with the model's inside. The age slope points to larger effects at younger ages. size [0.2, 0.7] at 1 day: hazy. One grade-7 study for the 1-day contrast; the maths pooled interval runs below .2. interaction (grows with delay): contested. Rohrer 2015 has 1 day .42 vs 30 days .79, but Brunmair & Richter find no moderating effect of retention interval in the metaregression."}
+
+- key: KPa_diff
+  verdict: STAGED-BAND-DIFFERS
+  verdict_note: "Check of a staged band against the printed source, not a ladder verdict. Recomputed from item counts in the source data (Banerjee et al. 2025 supplementary materials, supplied by David). The staged band [0.01, 0.11] matches the recomputed interval only if its lower end was rounded to the nearest value; rounded once outward it is [0.00, 0.11]."
+  inputs_read: 'clean excerpt working copy bx-kpa/KPa_diff.md; Banerjee et al. 2025 main text and Extended Data; Supplementary
+                 Information (MOESM1, 46 pp.), including Supplementary Table S18 (PDF p. 38); source-data spreadsheets
+                 MOESM5-7 read with python3 -I from a script outside the upload folder (MOESM6 = Fig. 4 item data; MOESM7
+                 sheet 5a = abstract vs anchored item data)'
+  citation: "Banerjee, A. V., Bhattacharjee, S., Chattopadhyay, R., Duflo, E., Ganimian, A. J., Rajah, K., & Spelke, E. S. (2025). Children's arithmetic skills do not transfer between applied and academic mathematics. Nature, 639 (20 March 2025)."
+  doi: "10.1038/s41586-024-08502-w"
+  sample_age: "study 3b: Kolkata school children, half grade 7 and half grade 8, 271 with no market-selling experience (Methods). Off-age."
+  printed: "Supplementary Table S18, school children (study 3), anchored minus abstract. Addition -0.05 [-0.11, 0.02] (N 542); subtraction 0.01 [-0.07, 0.09]; multiplication -0.07 [-0.14, 0.01]; division -0.08 [-0.16, 0.01]; 'All common questions' (addition and multiplication) -0.06 [-0.11, -0.01], SE (0.03), t -2.19, N 1084; 'All questions' -0.05 [-0.08, -0.01], SE (0.02), t -2.23, N 2168. N counts items (271 children x problems), not children."
+  counts: "MOESM7 sheet 5a, non-working (school) children: oral abstract 425 correct of 542; oral anchored 394 of 542. These are exactly the addition + multiplication items: they equal the sums of the MOESM7 sheet 5b cells, e.g. abstract addition 108 + 120 and multiplication 103 + 94. Item-level counts for subtraction and division anchored problems are not in the spreadsheets, so 'All questions' can only be taken from S18's rounded beta (-0.05) and SE (0.02)."
+  locator: "Supplementary Information PDF p. 38, Table S18 column (2); source data MOESM7 sheet 5a (and 5b)"
+  recomputed: "abstract minus anchored, common questions, from counts: 0.7841 - 0.7269 = 0.0572. Item-level SE 0.0260, t 2.20 (S18 prints t -2.19). 95% [0.0061, 0.1083]."
+  band: "[0.00, 0.11] (rounded once, outward, from 0.0061 and 0.1083). 'All questions' from S18 (rounded inputs only): abstract minus anchored 0.05, printed CI [0.01, 0.08]."
+  clustering: "S18's SEs do NOT cluster items within children. Recomputing with items treated as independent, unpaired proportions reproduces S18's t (2.20 vs printed 2.19) and SE (0.026 vs 0.03). The supplement does say 'We cluster standard errors at the individual level' (PDF p. 34), but that sentence sits in the solution-methods analysis, not in S18's note ('two-tailed t-tests'). Each child contributes 2 abstract and 2 anchored common items, so the contrast is within child. A child-clustered or paired SE cannot be computed: the spreadsheets carry no child identifier. The interval above is therefore approximate; with positive within-child correlation a paired SE would usually be smaller, and a clustered SE without pairing larger."
+  staged_band_check: "The staged band [0.01, 0.11] reproduces this recomputation with the lower end rounded to the nearest value (0.0061 -> 0.01) rather than outward (-> 0.00). Under rule step 3 the band is [0.00, 0.11]. The study-3b numbers I named in the previous update (0.01 first-attempt share; ED Table 8 [0.01, 0.09]) were coincidental matches and are not the band's source."
+  estimand_note: "The contrast is oral abstract vs oral anchored arithmetic (same numbers, with or without goods or money context), in grades 7-8, a different construct from the clean excerpt's Steinberg & Sabella physics item pair (university). Direction: school children did better on abstract (school-framed) items, the KP-a direction."
+  grade_with_both: "dir (difference positive): hazy. size: hazy. The excerpt's size clause [0.20, 0.45] is far above the recomputed 0.06 [0.006, 0.108]."
+  codes: "AGE (grades 7-8 and university), ID (construct differs from the source; item-level SEs ignore clustering within children)"
+  blind: true
+  written_at: "2026-11-10T06:10:00Z"
+  superseded:
+    - {verdict: NOT-CHECKABLE-WITHOUT-SUPPLEMENT, note: "upper bound 0.11 not found in main text or Extended Data; Supplementary Table 18 unread", written_at: "2026-11-10T05:30:00Z"}
+
+- key: P8_pre_gain
+  verdict: MAPPING-FIELD-FILLED
+  verdict_note: "A mapping fill, not a ladder verdict. target_registry.py --provisional lists P8_pre_gain as 'missing: estimand.timing_lag, harness.mismatches[3].source'. targets.yaml gives the reason as 'study durations in supplement Table S1, not read'. Simonsmeier et al. 2022 Supplementary Table S1 (sm4700, supplied by David) was read on 2026-11-10. It is a moderator table (mean r and moderator tests), not a list of study durations, but it does print the duration and timing moderators for rNG."
+  source: 'Simonsmeier, B. A., Flaig, M., Deiglmayr, A., Schalk, L., & Schneider, M. (2022). Domain-specific prior knowledge
+            and learning: A meta-analysis. Educational Psychologist, 57(1), 31-54. https://doi.org/10.1080/00461520.2021.1939700,
+            Supplementary Table S1 (read with python3 -I from the working copy; not copied into the repo)'
+  printed: "Table S1, rNG columns. Overall j 69, k 697, rNG -.059 [-.150, .034]. Intervention Duration (moderation ns, R2 .038): 0-2 hours j 16, k 66, .069 [-.217, .345]; 2-24 hours j 1, k 1; 2-7 days j 1, k 1; > 1 week j 22, k 183, -.095 [-.266, .083] (reference). Time between assessments (continuous): j 38, k 620, ns, R2 .000. Retention test: No, j 69, k 697 (no rNG effect comes from a retention test)."
+  locator: "Simonsmeier et al. 2022, Supplementary Table S1, rNG columns, rows 'Time between assessments', 'Intervention Duration' (four levels) and 'Retention test'"
+  staged_fill:
+    estimand.timing_lag: "mixed, posttest at the end of the learning phase. Intervention duration is coded for 40 of the 69 rNG studies: 0-2 hours in 16 (k 66), 2-24 hours in 1, 2-7 days in 1, more than 1 week in 22 (k 183). The time between pre- and posttest is available for 38 studies (k 620). No rNG effect is from a retention test. rNG is moderated neither by duration (ns, R2 .038) nor by time between assessments (ns, R2 .000). (Simonsmeier et al. 2022, Table S1)"
+    harness.mismatches[3].source: "more than 1 week in 22 of the 40 rNG studies with a coded duration (k 183) and 0-2 hours in 16 (k 66); no retention tests; duration and time between assessments do not moderate rNG (Table S1)"
+  re_decided:
+    provisional: "With both fields filled, target_registry.missing() returns nothing for this entry, so the mapping is complete. The provisional flag should be cleared in the same registry change that adopts the fill (target_registry.py --check reports 'mapping complete but still flagged provisional' otherwise). Staged here; targets.yaml not touched."
+    timing_mismatch: "Handling stays 'declared', but the mismatch is smaller than recorded. The harness lag (one simulated half-year) falls in the source's largest coded duration class (> 1 week, 22 studies), and neither duration nor time between assessments moderates rNG."
+    old_text: "'mostly short learning phases (K21 1.1)' is not supported for rNG by Table S1: 22 of the 40 studies with a coded duration ran longer than a week, against 16 that ran 0-2 hours. Among the posttest correlations (rP), short phases are the most frequent (0-2 hours j 127 vs > 1 week j 108)."
+  also_found_not_acted_on:
+    - "estimand.population_age says 'no moderation of rNG by age or educational level (K21 1.1)'. Table S1: age as a continuous moderator is ns (j 29, k 577, R2 .029); educational level overall is ns (R2 .138). But Table S1 prints a Primary education stratum: rNG .091 [-.043, .221], j 19, k 341, which differs from secondary education (reference, -.157 [-.325, .022]) at p < .05. This stratum contains ages 8.5-10.5 and is a primary level (age-match rule step 1, second clause). It is rNG (normalised gain); Table S1 has no rAG column, and the harness computes an absolute gain. This agent is not blind for P8_pre_gain (see blind_note), so it writes no band or grade from this stratum. A blind agent should."
+    - "Table S1 data quality: the rNG interval '[-.175, .138]' belongs to the Procedural row (j 9, k 17, repeated correctly for 'Procedural: cognitive skill'). It recurs on five unrelated rows: STEM, Language, Social sciences, Health sciences, and Similarity of the physical context, High (whose tau2 and I2 cells read -.149 and .065, which is impossible). These look like copy errors, so a Table S1 interval should be checked against the article before use. The Primary education row [-.043, .221] is not one of them."
+  superseded_by: "the blind P8_pre_gain rule_step 1 block that follows (2026-11-10T19:30Z), for the age stratum, the band and the grades. This block wrote none of those; its staged_fill (timing_lag, mismatches[3].source) is not superseded and stands."
+  blind: false
+  blind_note: 'Disclosure. A repository-wide grep for ''P8_pre_gain'' in this session printed simulator values for this
+                key from PREREGISTRATION.md and traces/ (for example .313, -.015, .020 and per-seed values near .30-.36).
+                The fill above is a source-side mapping field taken from the supplement alone and does not depend on them.
+                No grade or band was written.'
+  written_at: "2026-11-10T19:40:00Z"
+
+- key: P8_pre_gain
+  rule_step: 1
+  verdict: AGE-MATCHED-STRATUM
+  supersedes: "the non-blind P8_pre_gain block above (MAPPING-FIELD-FILLED), for the age stratum, band and grades only; its staged_fill stands"
+  rule_verdict_set: "AGE-MATCHED-STRATUM | AGE-MATCHED-SOURCE | NO-ON-AGE-ESTIMATE | NOT-DERIVABLE (out/audit/age-match-rule-2026-11-09.md)"
+  prior: 'out/ledger/prior-ladder-search-1110.json extension_8, committed alone before Table S1 was opened'
+  inputs_read: 'clean excerpt built for this task (python3 blind_excerpts.py --keys P8_pre_gain, written to the working
+                 copy bx-p8/; removal log out/audit/blind-excerpts-2026-11-10-p8-removed.tsv); RULES.md from blind_excerpts.grading_rules();
+                 the age-match rule; the non-blind P8_pre_gain block above (source-side text only); Simonsmeier et al.
+                 2022 Supplementary Table S1 (sm4700.docx, supplied by David), read in place with python3 -I from the
+                 working copy. The main article was not re-read.'
+  candidates_seen:
+    - "Educational level (rNG columns): Daycare j 0; Kindergarten/preschool -.077 [-.541, .422], j 5, k 112; Primary education .091 [-.043, .221], j 19, k 341, tau2 .186, I2 99.07, * against the reference; Secondary education (Ref) -.157 [-.325, .022], j 23, k 132; Higher education -.010 [-.194, .173], j 20, k 103; Continued education -.088, no interval; Several j 0. Educational level overall: ns, R2 .138."
+    - "Age (continuous moderator): j 29, k 577, ns, R2 .029. No age band or grade stratum is printed."
+  chosen: "Primary education (Table S1, Learner characteristics, Educational level). No printed stratum lies inside ages 8-11, so the rule's second clause applies: Primary is the narrowest printed stratum that contains ages 8.5-10.5, and it is the rule's own example ('primary'). Its exact age span is not printed (international studies; primary commonly runs from ages 6 to 10-12). No tie on width."
+  citation: "Simonsmeier, B. A., Flaig, M., Deiglmayr, A., Schalk, L., & Schneider, M. (2022). Domain-specific prior knowledge and learning: A meta-analysis. Educational Psychologist, 57(1), 31-54, Supplementary Table S1."
+  doi: "10.1080/00461520.2021.1939700"
+  printed: "Table S1, row 'Primary education', rNG columns: j 19, k 341, rNG+ .091, CI rNG+ 95% [-.043, .221], tau2 .186, I2 99.07, Sign. * (p < .05 against the reference, Secondary education). The rP columns for the same row: .589 [.554, .622], j 132, k 3227."
+  locator: "Simonsmeier et al. 2022, Supplementary Table S1, Learner characteristics > Educational level > Primary education, rNG columns"
+  row_check: "Checked in S1 by this agent: the row reads as the prior agent reported. The interval is not the repeated [-.175, .138]: that string appears on exactly 7 rNG rows (Procedural; Procedural: cognitive skill; STEM; Language; Social sciences; Health sciences; Similarity of the physical context, High), not on any Educational level row. The Primary interval is internally consistent with its point estimate on Fisher's z: atanh(-.043) = -.043 and atanh(.221) = .225, midpoint .091, tanh .091."
+  band: "[-0.05, 0.23] (from [-.043, .221], rounded once, outward, to two decimals; not a direction band). Staged only: the live band [-0.25, 0.10] and past verdicts do not change (rule step 4)."
+  instrument_match: "MISMATCH. Table S1 prints rNG (correlation of prior knowledge with the normalised gain, NG = (post - pre)/(max - pre)) and rP only; it has no absolute-gain (rAG) column, so no age or level stratum exists for rAG. The excerpt's dir clause names the absolute gain ('prior knowledge correlates negatively with absolute gain'), and its locator carries both rNG -.059 [-.150, .034] and rAG -.263 [-.370, -.149] (pooled). The staged band is an rNG band: it fits the size clause only if the size clause's estimand is rNG; for an absolute-gain estimand the source has no on-age estimate (that clause would read NO-ON-AGE-ESTIMATE). The estimand the code computes is not stated in the clean excerpt (its contrast line was removed by the filter)."
+  sign_note: "On age, the rNG point is positive (.091) and the interval spans zero; the pooled rNG is -.059 and the secondary stratum -.157. Primary differs from secondary at p < .05, while educational level as a whole is ns (R2 .138)."
+  grades:
+    - clause: dir
+      text: "prior knowledge correlates negatively with absolute gain"
+      grade: hazy
+      codes: [CI0, ID, AGE]
+      band_adequacy: admits-null
+      basis: "On age, Table S1 Primary education gives rNG .091 [-.043, .221] (j 19, k 341): the interval includes zero and the point is positive. It is a normalised-gain correlation standing in for an absolute-gain clause (ID); an absolute gain's correlation with the pretest is pushed negative by test error alone (regression to the mean), which is also ID. The only negative absolute-gain estimate, rAG -.263 [-.370, -.149], pools ages (AGE); no on-age rAG is printed."
+      graded_by: "agent:claude-opus-5-5 (blind grading agent, an earlier session)"
+      model_family: claude
+      graded_at: "2026-11-10T19:25:00Z"
+      blind: true
+    - clause: dir
+      grade: soft
+      codes: []
+      band_adequacy: admits-null
+      basis: "(cross-family, summarised) rAG -.263 [-.370, -.149] supports a negative direction with ages pooled; S1's primary estimate is normalised gain, not absolute gain; the scored band includes zero."
+      graded_by: "openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS 47)"
+      model_family: openai
+      served_model: openai/gpt-6-sol
+      provider: Azure
+      read_level: PARTIAL
+      graded_at: "2026-11-10T19:20:18Z"
+      blind: true
+      record: reviews/2026-11-10-cross-family-grader-p8-step1.yaml
+    - clause: size
+      text: "r in [-0.25, 0.10]"
+      grade: hazy
+      codes: [CI0, ID]
+      band_adequacy: admits-null
+      basis: "Primary education rNG .091 [-.043, .221], j 19, k 341, I2 99.07: a printed interval on an adequate number of studies, but it includes zero (CI0), and it is a normalised-gain estimand of researcher-made tests with a fixed maximum (the excerpt's instrument line), which does not identify an absolute-gain size (ID). The staged band [-0.05, 0.23] admits zero."
+      graded_by: "agent:claude-opus-5-5 (blind grading agent, an earlier session)"
+      model_family: claude
+      graded_at: "2026-11-10T19:25:00Z"
+      blind: true
+    - clause: size
+      grade: hazy
+      codes: [AGE, ID]
+      band_adequacy: admits-null
+      basis: "(cross-family, summarised) pooled rAG [-.370, -.149] extends below the scored band and no primary absolute-gain interval exists; the staged band rests on rNG, a different estimand; the band admits zero."
+      graded_by: "openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS 47)"
+      model_family: openai
+      served_model: openai/gpt-6-sol
+      provider: Azure
+      read_level: PARTIAL
+      graded_at: "2026-11-10T19:20:18Z"
+      blind: true
+      record: reviews/2026-11-10-cross-family-grader-p8-step1.yaml
+  reconciled:
+    dir: {grade: hazy, rule: "soft vs hazy, one step apart: the weaker (target_grades.reconcile)", codes: [CI0, ID, AGE], blind_pair: "yes: two blind graders, two families (claude, openai)"}
+    size: {grade: hazy, rule: "agree (target_grades.reconcile)", codes: [CI0, ID, AGE], blind_pair: "yes: two blind graders, two families (claude, openai)"}
+    note: "The openai dir grade is soft with no code on pooled-age evidence (the rule's own soft example); it does not weigh the on-age stratum, whose interval spans zero with a positive point. The cross-family read was PARTIAL (S1 text given; the main article not obtainable), so it cannot lift a grade on its own (PROCESS 47.2); it lifts nothing here."
+  n_lifts: "no: AGE is not lifted for an absolute-gain clause (no on-age rAG); for rNG the stratum is on-age but its interval spans zero"
+  blind: true
+  blind_note: 'This agent read no model, simulator or run value for P8_pre_gain: not PREREGISTRATION.md, traces/, targets.yaml,
+                out/ledger/model-map.json, out/discrimination.json or any run output. The non-blind block above discloses
+                simulator values seen by an earlier agent; that block''s text quotes none.'
+  written_at: "2026-11-10T19:30:00Z"
+
+pdfs_needed:
+  - "STILL UNREAD: Mason, L., & Tornatora, M. C. (2016). Analogical encoding with and without instructions for case comparison of scientific phenomena. Educational Psychology, 36(2), 391-412. https://doi.org/10.1080/01443410.2014.953038  [TF_ratio, on-age grade 5]"
+  - "OBTAINED 2026-11-10 (David): Seol, K. O., & Jung, S. W. (2013). School belonging as a mediator ... academic achievement of elementary school students. Korean Journal of School Psychology, 10(1), 41-58. https://doi.org/10.16983/kjsp.2013.10.1.41  (OA at schoolpsy.accesson.kr/assets/pdf/13049/journal-10-1-41.pdf; connection reset here)  [B1_test, grade 5]"
+  - "OBTAINED 2026-11-10 (David): McMahon, S. D., Wernsman, J., & Rose, D. S. (2009). The relation of classroom environment and school belonging to academic self-efficacy among urban fourth- and fifth-grade students. Elementary School Journal, 109(3), 267-281. https://doi.org/10.1086/592307  [B1_test, check whether achievement is measured]"
+  - "OBTAINED 2026-11-10 (David): Van Hoof, J., Engelen, A.-S., & Van Dooren, W. (2021). How robust are learners' misconceptions of fraction magnitude? Educational Psychology, 41(5), 524-543. https://doi.org/10.1080/01443410.2021.1908521  (green OA at lirias.kuleuven.be; connection reset here)  [RF1_d, grade 4]"
+  - "OBTAINED 2026-11-10 (David): Korur, F., Erduran Avci, D., & Gurkan, S. (2025). Comparison of the effects of stories and digital stories containing refutation texts ... Sage Open, 15(4). https://doi.org/10.1177/21582440251403736  (gold OA; Sage challenge page)  [RF1_d, grade 4]"
+  - "OBTAINED 2026-11-10 (David): Ashman, G., Kalyuga, S., & Sweller, J. (2020). Problem-solving or explicit instruction: Which should go first when element interactivity is high? Educational Psychology Review, 32(1), 229-247. https://doi.org/10.1007/s10648-019-09500-5  [TG_routine, Year 5]"
+  - "OBTAINED 2026-11-10 (David): DeCaro, M. S., & Rittle-Johnson, B. (2012). Exploring mathematics problems prepares children to learn from instruction. Journal of Experimental Child Psychology, 113(4), 552-568. https://doi.org/10.1016/j.jecp.2012.06.009  [TG_routine, grades 2-4, second choice]"
+  - "OBTAINED 2026-11-10 (David; supplements mmc1/mmc2, read in update_5): Tetzlaff, L., Simonsmeier, B. A., Peters, T., & Brod, G. (2025). A cornerstone of adaptivity: A meta-analysis of the expertise reversal effect. Learning and Instruction, 98, 102142. https://doi.org/10.1016/j.learninstruc.2025.102142  (pedocs open copy reset here; need the included-study list)  [P4_novice]"
+  - "OBTAINED 2026-11-10 (David): Leahy, W., & Sweller, J. (2005). Journal of Experimental Psychology: Applied, 11(4), 266-276. https://doi.org/10.1037/1076-898x.11.4.266  [P4_novice]"
+  - "OBTAINED 2026-11-10 (David): Leslie, K. C., Low, R., Jin, P., & Sweller, J. (2012). Educational Technology Research and Development, 60(1), 1-13. https://doi.org/10.1007/s11423-011-9199-0  [P4_novice]"
+  - "OBTAINED 2026-11-10 (David): Kalyuga, S., Law, Y. K., & Lee, C. H. (2013). Instructional Science, 41(3), 481-497. https://doi.org/10.1007/s11251-012-9239-0  [P4_novice]"
+  - "STILL UNREAD: Lim, H., Kim, C., et al. (2018). Measurement and analysis of longitudinal networks in elementary students' friendship networks and help networks. Journal of Educational Evaluation, 31(1), 281-308. https://doi.org/10.31158/jeev.2018.31.1.281  [M4_density]"
+  - "OBTAINED 2026-11-10 (David): Hill, H. C., & Chin, M. J. (2018). Connections between teachers' knowledge of students, instruction, and achievement outcomes. American Educational Research Journal, 55(5), 1076-1112. https://doi.org/10.3102/0002831218769614  [TK_trap, grades 4-5; to confirm the instrument mismatch]"
+  - "OBTAINED 2026-11-10 (David): Baker, R. S., Richey, J. E., Zhang, J., et al. (2024). Gaming the system mediates the relationship between gender and learning outcomes in a digital learning game. Instructional Science, 53(2), 203-238. https://doi.org/10.1007/s11251-024-09679-3  (OA; Springer refused this client)  [G2_partial, late elementary]"
+  - "OBTAINED 2026-11-10 (David): PRPER FCI distractor papers, doi 10.1103/PhysRevPhysEducRes.14.010106 and 10.1103/PhysRevPhysEducRes.15.010123 (OA; APS unreachable here)  [KPa_intuitive, university replications]"
+  - "OBTAINED 2026-11-10 (David): Banerjee et al. (2025) Supplementary Table 18 (separate supplementary file), https://doi.org/10.1038/s41586-024-08502-w  [KPa_diff raw counts]"
+  - "STILL UNREAD: Mendoza-Napoles (citation as named by the coordinator; target not given to this agent)"

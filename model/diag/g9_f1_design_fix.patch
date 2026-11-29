@@ -1,0 +1,46 @@
+--- a/studies/simulation/whole-model/evaluator/evaluate.py
++++ b/studies/simulation/whole-model/evaluator/evaluate.py
+@@ -68,6 +68,7 @@
+ R30_NO_QUIT = False  # row 30 candidate E1 (off = HEAD)
+ R30_RESTUDY_EFFORT = False  # row 30 candidate E2 (off = HEAD)
+ R30_RESTUDY_TIME = False  # known-answers: a restudy pass takes attempt()'s base time (off = HEAD)
++R58_DESIGN_FIX = False  # diag/g9_f1_timescale.py: restudy takes time, pays effort, can quit (off = HEAD)
+ OUTPUT_KEYS = ("immediate", "delayed_7", "delayed_30", "practice_accuracy", "time_on_task_min", "completion",
+                "disengaged_share", "misconception_errors", "self_concept_change", "belonging_change", "curriculum_attempts")
+ 
+@@ -190,6 +191,26 @@
+     return {k: np.asarray(v, float).tolist() for k, v in out.items()}
+ 
+ 
++def _restudy_fixed(W, b, op, targets, tau, acc, gslot) -> np.ndarray:
++    """A restudy block with the design faults fixed (row 58). Each pass takes attempt()'s base time and pays its
++    effort and fatigue weight (one slot), on the learners still studying; after it a learner quits the block with
++    quit_chance x the chance they would fail a retrieval item on the component now (noise-free), the hazard a
++    retrieval attempt would carry (judgement). Returns the learners who quit."""
++    stopped = np.zeros(W.N_LEARNERS, bool)
++    dbar = b.delta_item[:W.K * W.ITEMS_PER_COMP].reshape(W.K, W.ITEMS_PER_COMP).mean(1)
++    for _ in range(op["attempts_per_skill"]):
++        for k in targets:
++            idx = np.flatnonzero(~stopped)
++            if not len(idx):
++                return stopped
++            WA.restudy(W, b, idx, k, scale=1 / (1 + np.exp(-(1.5 + tau[idx] - 0.05 * gslot[0]))))
++            gslot[0] += 1
++            acc["rt"][idx] += W.RT_BASE * (0.6 + 0.4 / (1 + np.exp(-(1.5 + tau[idx]))))
++            p = 1 / (1 + np.exp(-(W.ability(b.theta[idx, k]) - dbar[k])))
++            stopped[idx[b.rng.random(len(idx)) < W.quit_chance(b, idx, W.MATHS) * (1 - p)]] = True
++    return stopped
++
++
+ def practice(W, b, op, targets, tau, acc, hrng, hi, gslot) -> np.ndarray:
+     """One practice block. Returns the learners who quit in it."""
+     n = W.N_LEARNERS
+@@ -199,6 +220,8 @@
+     used_s = np.zeros(n)
+     budget = op.get("budget_s")
+     hints = op["hints"] != "off"  # off: attempt(hints=False), help_ok stays True (workarounds.install_hints_switch)
++    if op["activity"] == "restudy" and R58_DESIGN_FIX:
++        return _restudy_fixed(W, b, op, targets, tau, acc, gslot)
+     if op["activity"] == "restudy":
+         for _ in range(op["attempts_per_skill"]):
+             for k in targets:

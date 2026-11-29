@@ -1,0 +1,59 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-17 04:06:57.259170593 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-17 04:06:57.349576276 +0000
+@@ -557,6 +557,10 @@
+ # test_score call is its own sitting, so it resets between sittings. 0 = off (every run before S2). Adopted 2026-11-02
+ # as a correction (PREREGISTRATION "S2: stamina adopted"): no draws, no feedback into the world, sized on TIMSS (K50 SM2).
+ STAMINA = 0.2
++# Fix-queue row 9 (heavy batch H3): TEST_ITEM_TABLE 1 makes test_score's items the components' own items at the world's
++# difficulties (delta_item; item_a under OBS_2PL) plus test_score's offset, as a working note not in this repository
++# does (bit for bit on a fixed form). 0: a fresh difficulty table per check (HEAD). Per call: test_score(items=...).
++TEST_ITEM_TABLE = 0
+ N_SETTINGS = 24
+ FAMILY = {MATHS: SCIENCE, SCIENCE: MATHS, VERBAL: HISTORY, HISTORY: VERBAL}
+ CONTEXT_SD = 0.6
+@@ -2697,14 +2701,33 @@
+ 
+ 
+ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, form: int | None = None,
+-               fmt: str = "cr", dist: float = 0.0, comps=None, select: bool = True, raw: bool = False, options: int = 4):
++               fmt: str = "cr", dist: float = 0.0, comps=None, select: bool = True, raw: bool = False, options: int = 4,
++               items=None, offset: float = 0.0):
+     """A test of fresh items on the components taught so far (or comps); no learning, no memory. With form
+     set, every learner gets the same items, and the same form can be given twice. fmt 'mc' or 'cr'; dist:
+-    distance from the taught context; select: items do not announce their component (v6a); options: on 'mc'."""
++    distance from the taught context; select: items do not announce their component (v6a); options: on 'mc'.
++    items (default TEST_ITEM_TABLE; row 9): the components' own items at the world's difficulties, not a fresh table;
++    offset: added to every item's difficulty (the check's level)."""
+     q_hi = min(PER_DOMAIN - 1, w.day // DAYS_PER_COMP) if upto is None else upto
+     pool = np.arange(comp(d, 0), comp(d, q_hi) + 1) if comps is None else np.asarray(comps)
+     n = N_LEARNERS
+-    if form is None:
++    use_items = bool(TEST_ITEM_TABLE) if items is None else bool(items)
++    if use_items:  # row 9: the world's item table (a fixed form as a working note not in this repository, bit for bit)
++        if form is None:
++            k = pool[w.rng.integers(0, len(pool), size=(n, n_items))]
++            item = k * ITEMS_PER_COMP + w.rng.integers(0, ITEMS_PER_COMP, size=(n, n_items))
++            delta = w.delta_item[item] + offset
++            if OBS_2PL:
++                a_it = w.item_a[item]
++        else:
++            f = np.random.default_rng(form)
++            k1 = pool[f.integers(0, len(pool), size=n_items)]
++            item = k1 * ITEMS_PER_COMP + f.integers(0, ITEMS_PER_COMP, size=n_items)
++            k = np.broadcast_to(k1, (n, n_items))
++            delta = np.broadcast_to(w.delta_item[item] + offset, (n, n_items))
++            if OBS_2PL:
++                a_it = np.broadcast_to(w.item_a[item], (n, n_items))
++    elif form is None:
+         k = pool[w.rng.integers(0, len(pool), size=(n, n_items))]
+         delta = w.rng.normal(scale=OBS_COMP_SD if OBS_2PL else 0.3, size=K)[k] + w.rng.normal(scale=obs_item_sd(), size=(n, n_items))
+         if OBS_2PL:  # each learner's fresh items get their own discrimination (own stream)
+@@ -2716,6 +2739,8 @@
+         delta = np.broadcast_to(f.normal(scale=OBS_COMP_SD if OBS_2PL else 0.3, size=K)[k1] + f.normal(scale=obs_item_sd(), size=n_items), (n, n_items))
+         if OBS_2PL:  # a form's items keep their discrimination when the form is given again (own stream per form)
+             a_it = np.broadcast_to(np.exp(obs_loga_sd(fmt == "mc") * np.random.default_rng([form, 2203]).standard_normal(n_items)), (n, n_items))
++    if offset and not use_items:
++        delta = delta + offset
+     th = np.take_along_axis(w.theta, k, 1)
+     mot = V8E2_BV * w.value[:, d] / w.value[:, d].std() if V8E2 else 0.5 * w.value[:, d]  # v8e2: value only (Penk)
+     if V8F:  # r4: test-taking effort mostly from the test's own importance (K42); subject value at b_V

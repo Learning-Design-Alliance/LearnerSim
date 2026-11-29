@@ -1,0 +1,121 @@
+[
+ {
+  "doc": "model",
+  "anchor": "Growth",
+  "specs": [
+   "const:world.R_INTRINSIC",
+   "re:world:w.theta \\+= R_INTRINSIC",
+   "meth:world.World.limit",
+   "func:world.space",
+   "func:world.decay_to",
+   "const:world.KC_HALF",
+   "const:world.SP_G2",
+   "const:world.HALF_MAX"
+  ],
+  "hash": "fd5158cfd89bc058",
+  "checked_at": "2026-11-19",
+  "note": "Carried on 27 Nov 2026 from the record kept with the research repository at the move, unchanged except this note; the text was last read against the code there on 2026-11-19."
+ },
+ {
+  "doc": "model",
+  "anchor": "Coupling",
+  "specs": [
+   "const:world.C_COUPLING",
+   "const:world.M0",
+   "re:world:raw = omega @ omega.T|M = raw \\* C_COUPLING|fill_diagonal\\(raw"
+  ],
+  "hash": "b4d8aaf4b609553a",
+  "checked_at": "2026-11-11",
+  "note": "Carried on 27 Nov 2026 from the record kept with the research repository at the move, unchanged except this note; the text was last read against the code there on 2026-11-11."
+ },
+ {
+  "doc": "model",
+  "anchor": "Limits",
+  "specs": [
+   "re:world:k_tilde = np.exp|general = CEIL_B \\* b"
+  ],
+  "hash": "046eac29bc95e2fc",
+  "checked_at": "2026-11-19",
+  "note": "Carried on 27 Nov 2026 from the record kept with the research repository at the move, unchanged except this note; the text was last read against the code there on 2026-11-19."
+ },
+ {
+  "doc": "model",
+  "anchor": "Chunking",
+  "specs": [
+   "func:world.readiness",
+   "func:world.elements",
+   "const:world.CHUNK_LEVEL",
+   "re:world:pK\\[i\\[old\\], e\\] = pk \\+ TAKEOVER|old = found"
+  ],
+  "hash": "f4e5987dea90e3a2",
+  "checked_at": "2026-11-27",
+  "note": "28 Nov 2026: text read against elements(), readiness() and the takeover; row 407's R407_NEW route (off by default) now described in the page's note"
+ },
+ {
+  "doc": "model",
+  "anchor": "Self-beliefs",
+  "specs": [
+   "func:world.weekly_beliefs",
+   "const:world.RHO_SELF"
+  ],
+  "hash": "985e6656818b65a7",
+  "checked_at": "2026-11-19",
+  "note": "Carried on 27 Nov 2026 from the record kept with the research repository at the move, unchanged except this note; the text was last read against the code there on 2026-11-19."
+ },
+ {
+  "doc": "model",
+  "anchor": "State that day",
+  "specs": [
+   "func:world.effort"
+  ],
+  "hash": "9e05ca3c42f518bd",
+  "checked_at": "2026-11-11",
+  "note": "Carried on 27 Nov 2026 from the record kept with the research repository at the move, unchanged except this note; the text was last read against the code there on 2026-11-11."
+ },
+ {
+  "doc": "model",
+  "anchor": "Task at the learner's grain",
+  "specs": [
+   "func:world.elements",
+   "func:world.rich_score"
+  ],
+  "hash": "bfd58959b0866761",
+  "checked_at": "2026-11-27",
+  "note": "28 Nov 2026: text read against elements() and rich_score(); row 263's OCC_PT_SD person x task x occasion term (on) now described in the page's note"
+ },
+ {
+  "doc": "model",
+  "anchor": "Response",
+  "specs": [
+   "re:world:eta = \\(ability\\(level\\) - GAMMA_R|gain = \\(G_PRACTICE \\* rate",
+   "func:world.ability"
+  ],
+  "hash": "e4be1a84d6857de0",
+  "checked_at": "2026-11-11",
+  "note": "Carried on 27 Nov 2026 from the record kept with the research repository at the move, unchanged except this note; the text was last read against the code there on 2026-11-11."
+ },
+ {
+  "doc": "theory",
+  "anchor": "How practice builds ability",
+  "specs": [
+   "func:world.space",
+   "func:world.decay_to",
+   "const:world.KC_HALF"
+  ],
+  "hash": "a403eaaf2a0c7201",
+  "checked_at": "2026-11-19",
+  "note": "Carried on 27 Nov 2026 from the record kept with the research repository at the move, unchanged except this note; the text was last read against the code there on 2026-11-19."
+ },
+ {
+  "doc": "theory",
+  "anchor": "Domain ability",
+  "specs": [
+   "const:world.C_COUPLING",
+   "const:world.M0",
+   "re:world:k_tilde = np.exp"
+  ],
+  "hash": "4fdb3e8dcc1b6ec2",
+  "checked_at": "2026-11-11",
+  "note": "Carried on 27 Nov 2026 from the record kept with the research repository at the move, unchanged except this note; the text was last read against the code there on 2026-11-11."
+ }
+]

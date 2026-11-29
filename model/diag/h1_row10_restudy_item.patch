@@ -1,0 +1,55 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-17 04:25:20.741540435 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-17 04:25:20.749236991 +0000
+@@ -769,6 +769,9 @@
+ R55_WE = 0
+ R55_GAIN = 1.0  # floor plant only: multiplies an assisted short attempt's gain
+ GOAL_SCALE = 0.3  # v5b2: one scale on every motivation-to-behaviour link, calibrated on G1 (see README)
++# Heavy batch H1 (diag/h1_memory.py; NOT REGISTERED; 0 reproduces HEAD bit for bit). R10_RESTUDY_ITEM 1 (fix-queue
++# row 10): restudy() also writes item memory, as a working note not in this repository did from outside (see _r10_wrap).
++R10_RESTUDY_ITEM = 0
+ 
+ 
+ def comp(d: int, q: int) -> int:
+@@ -3146,6 +3149,27 @@
+ 
+ lessons, case_lesson, restudy = _r56_wrap(lessons), _r56_wrap(case_lesson), _r56_wrap(restudy)  # noqa: F811
+ lessons, case_lesson, restudy = _g9_wrap(lessons), _g9_wrap(case_lesson), _g9_wrap(restudy, 3)  # noqa: F811 (3: a restudy pass)
++
++
++def _r10_wrap(fn):
++    """Row 10 (R10_RESTUDY_ITEM): after the restudy and every wrapper above, one practice item per learner on k is
++    studied (short_item, as practice draws it): study stability and last_seen; returns the items. Which item, and one
++    item per restudy, are the evaluator workaround's APPROXIMATION (p9_testing's pairing), not a sourced rule."""
++    def wrapped(w: World, idx, k, *a, **kw):
++        r = fn(w, idx, k, *a, **kw)
++        if not R10_RESTUDY_ITEM:
++            return r
++        idx = np.asarray(idx)
++        cal = calendar(w.day)
++        item = short_item(w, np.full(len(idx), k))
++        update_stability(w, idx, item, None, np.zeros(len(idx)), cal, study=True)
++        w.last_seen[idx, item] = cal
++        return item
++    wrapped.__name__, wrapped.__doc__ = fn.__name__, fn.__doc__
++    return wrapped
++
++
++restudy = _r10_wrap(restudy)  # noqa: F811 (outermost: the workaround ran after W.restudy and its wrappers)
+ _G9_FORMS = {}
+ # ---- G9 forms
+ # F1: storage vs retrieval strength (Bjork & Bjork 1992; constants by diag/g9_memory.py's rule)
+--- a/studies/simulation/whole-model/evaluator/workarounds.py	2026-11-17 04:25:20.740663017 +0000
++++ b/studies/simulation/whole-model/evaluator/workarounds.py	2026-11-17 04:25:20.749450865 +0000
+@@ -158,8 +158,11 @@
+ 
+ # ------------------------------------------------------------------------------------------------ (c) restudy
+ def restudy(W, w, idx, k, scale=None):
+-    """W.restudy on component k, plus study stability on one practice item per learner (APPROXIMATION)."""
++    """W.restudy on component k, plus study stability on one practice item per learner (APPROXIMATION). Under
++    world.py's R10_RESTUDY_ITEM (fix-queue row 10) W.restudy does both itself, bit for bit as below."""
+     idx = np.asarray(idx)
++    if getattr(W, "R10_RESTUDY_ITEM", 0):
++        return W.restudy(w, idx, k) if scale is None else W.restudy(w, idx, k, scale=scale)
+     if scale is None:
+         W.restudy(w, idx, k)
+     else:

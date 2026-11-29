@@ -1,0 +1,43 @@
+# Example (d): a patterns-catalogue entry already mapped in principles/ ("Game-Based Mastery Learning (e.g.,
+# Duolingo Pattern)": mastery, retrieval, spacing, leaderboards, feedback timing) for self-motivated adults learning
+# Italian vocabulary on their own. Built to exercise OUT-OF-RANGE: wrong ages, wrong domain, self-paced. The pattern
+# arm gives only the catalogue name, so its schedule and dose come from the compiler's catalogue defaults.
+name: d-catalogue-adult-italian
+title: "Catalogue: Game-Based Mastery Learning for adult Italian vocabulary"
+population:
+  age_years: [25, 55]
+  subject: Italian vocabulary (second language)
+  setting: self_paced
+  language_of_instruction: Italian
+  prior_attainment: novice
+  content_vs_grade: unknown
+  prior_spread: unknown
+  cohort_size: one_to_one
+  delayed_checks_planned: "yes"
+  sequencing_control: learner
+  feedback_available: immediate
+  motivation_orientation: intrinsic
+  task_interest: interesting
+  stakes: low
+  goal_horizon: months
+  anxiety: unknown
+  self_efficacy: high
+content:
+  skills: 1
+  items_per_skill: 20
+  content_type: word_lists
+  content_confusable: "no"
+  format: cr
+arms:
+  - name: one_session_drill
+    reference: true
+    phases:
+      - {name: Study the list, activity: lesson, sessions: [0]}
+      - {name: Drill, principles: [retrieval-practice], activity: retrieval, sessions: [0], attempts_per_skill: 15}
+  - name: game_based_mastery
+    catalogue: "Game-Based Mastery Learning (e.g., Duolingo Pattern)"
+checks:
+  end_day: 14
+  delayed_days: [7, 30]
+outputs: [immediate, delayed_7, delayed_30, practice_accuracy, time_on_task_min, completion, motivation]
+run: {n_learners: 400, seeds: [0, 1, 2]}

@@ -1,0 +1,542 @@
+# Mapping-record fill from full texts, batch 1 (PLAYBOOK 4.1). 2026-11-06.
+# Written by claude/unspecified (mapping sub-agent). targets.yaml is NOT edited; a verifier and the main session
+# decide what is copied in. Grades and model values in targets.yaml were not read.
+# Keys: BF1_context BF2_ratio DC1_near DV1_r_maths_verbal G1R_map G1R_pap G1R_pav G1_map G1_pap G1_pav G2_heavy G2_partial.
+# Missing fields from `python3 target_registry.py --provisional` (run 2026-11-06). DC1_near and G2_partial are not
+# provisional (no missing field); they carry a note only.
+# read_level: FULL (full text read), ABSTRACT, SECONDARY, NONE, CODE.
+# "not reported in source" = the full text was read and searched and does not state it. "not established" = the
+# source could not be read, so its silence is not evidence.
+# Copies read (a working copy, not committed; PDFs never copied into the repo):
+#   Fang et al. 2018, Front Psychol 9:1569, version of record, 11 pp. (papers/26f03f99-fpsyg-09-01569.pdf)
+#   Moller, Pohlmann, Koller & Marsh 2009, RER 79(3) 1129-1167, JSTOR copy, 40 pp. (papers/5c1d7215-...-2009.pdf);
+#     journal page = PDF page + 1127.
+#   Moller, Zitzmann, Helm, Machts & Wolff 2020, RER 90(3) 376-419, JSTOR copy, 45 pp. (papers/9c0a741c-...-2020.pdf);
+#     journal page = PDF page + 374. Supplemental Tables S1-S4 not available.
+#   Van Yperen, Blaga & Postmes 2014, PLoS ONE 9(4) e93594, version of record, 16 pp. (papers/64ababdd-file.pdf);
+#     Appendices S1-S5 are separate supporting files and were not available.
+#   Baker, Corbett, Koedinger & Wagner 2004, CHI 2004 pp. 383-390, author PDF, 8 pp. (working copy dl_baker/b.pdf;
+#     not in papers/; same text as working copy baker04.txt).
+#   Wan et al. 2021 preprint (working copy dl_wan/wan.txt), searched only to check the DV1 timing field.
+#   Marsh & Hau 2003 (American Psychologist 58(5) 364-376): NOT available (paywalled; David will fetch it from the
+#     library). Every BF1 field resting on it stays "not established" for that source.
+# Search terms used on every full text: reliab, alpha, attenuat, measurement error, latent, manifest, correct(ed/ion),
+#   longitud, cross-section, lag, time, same time, wave, repeated, age, grade, year(s) in school.
+
+BF1_context:
+  estimand.reliability:
+    value: 'not reported in source (Fang 2018): no reliability of the achievement or self-concept measures is coded
+      or reported, and none is used to correct the coefficients. The coded variables are the multilevel beta and
+      sample size (Outcome Variable) and the six moderators (age, comparison target, ASC domain, sample size,
+      publication year, location). Marsh & Hau 2003: not established (not read).'
+    locator: 'Fang et al. 2018 p. 3 (Potential Moderating Variables; Coding Procedures, Outcome Variable; Statistical
+      Analysis, Effect Size); whole text searched (the only "reliab" hits are "a reliable synthesized/quantitative
+      conclusion", pp. 6, 9)'
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'not reported in source (Fang 2018): no lag between achievement and self-concept is coded. Stated rule:
+      "if a study included repeated measurement experiments at different time, the result retrieved from the last
+      measurement would be chosen". Marsh & Hau 2003: not established (not read).'
+    locator: Fang et al. 2018 p. 3, Coding Procedures, Outcome Variable; moderator list p. 3
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: 'not reported in source (Fang 2018): coefficients are coded only as "the multilevel regression coefficients
+      beta"; latent versus manifest (or doubly-latent) estimation is not coded or discussed. "latent" occurs only in
+      a reference title (Marsh et al. 2009, doubly-latent models), p. 10. Marsh & Hau 2003: not established.'
+    locator: Fang et al. 2018 p. 3 (Outcome Variable; Effect Size); whole text searched
+    read_level: FULL
+  harness.mismatches[4].source:
+    value: 'not reported in source (Fang 2018: latent versus manifest not coded); Marsh & Hau 2003 not established'
+    locator: Fang et al. 2018 p. 3
+    read_level: FULL
+    code_check:
+      value: 'harness side unchanged: observed SC at reliability .85 (explore_selfconcept.py l.21, l.99-101, per the
+        record; not re-read in this batch)'
+      read_level: CODE
+  harness.mismatches[6].source:
+    value: 'not reported in source: no lag coded; the last measurement is used where a study had repeated measurements
+      (Fang 2018 p. 3). Marsh & Hau 2003 not established.'
+    locator: Fang et al. 2018 p. 3, Outcome Variable
+    read_level: FULL
+  still_open: 'All five stay open on Fang 2018 (full text, silent). Marsh & Hau 2003 is the second cited source and was
+    not read; the record''s locator for it is abstract-level. These can count only through a PROCESS 24 assumption.'
+
+BF2_ratio:
+  estimand.reliability:
+    value: 'not reported in source. Numerator (Fang 2018): as BF1, none coded. Denominator (Moller et al. 2009, now
+      read in full): no reliability of the achievement or self-concept measures is coded or reported; the weighted
+      mean correlations are pooled and path-analysed as reported, with no correction for unreliability.'
+    locator: 'Fang 2018 p. 3; Moller et al. 2009 pp. 1137-1141 (Data Coding and Retrieval: coded dimensions are
+      achievement measure type, self-concept measure type, country, years in school, gender distribution, publication
+      year, sample size; Meta-Analytic Procedure; Path Analyses); whole text searched, "reliab" only in reference
+      titles'
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'Numerator (Fang 2018): not reported in source (last measurement used where repeated). Denominator (Moller
+      2009): no lag is coded; the Discussion states "most of the studies considered in our meta-analysis assessed
+      self-concepts and achievements at the same time and did not consider the pattern of relations longitudinally"
+      (concurrent, for most studies).'
+    locator: Fang 2018 p. 3; Moller et al. 2009 p. 1159 (Discussion, limitations)
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: 'Numerator (Fang 2018): not reported in source. Denominator (Moller 2009): observed. The four-variable
+      matrix of weighted mean simple correlations (Fisher z, back-transformed) is fitted by a saturated manifest path
+      model (ML; "beta weights were estimated by fitting models to the correlation matrix"); no correction for
+      unreliability is described. Whether any primary study reported latent correlations is not coded.'
+    locator: Moller et al. 2009 pp. 1139-1141 (Meta-Analytic Procedure; Path Analyses); Table 8 p. 1153 (all samples
+      MAch-MSelf .61, VAch-VSelf .49)
+    read_level: FULL
+  harness.mismatches[2].source:
+    value: 'numerator not reported in source (Fang 2018); denominator observed (Moller 2009 manifest path model on
+      observed correlations, no disattenuation). The two parts may therefore differ in attenuation, so the harness
+      note that attenuation "largely cancels in the ratio" does not follow for the source ratio.'
+    locator: Fang 2018 p. 3; Moller 2009 pp. 1139-1141
+    read_level: FULL
+  updates_offered:
+    note: 'Fields not reported missing that Moller 2009 (now FULL) can update; for the verifier to accept or reject.'
+    estimand.instrument (denominator):
+      value: 'achievement: standardised tests (k = 40, N 100,637) or teacher grades (k = 32, N 43,069), native-language
+        verbal and maths only; self-concept: SDQ I/II/III, more cognitive scales (k 19), self-efficacy (k 5); SDQ I to
+        age 12, SDQ II to 17, SDQ III 16-25'
+      locator: Moller 2009 pp. 1137-1139 (inclusion criteria 1-4; Table 1 p. 1138; Self-concept measures)
+      read_level: FULL
+    harness.mismatches (population_age row, source side):
+      value: 'Moller 2009: years in school a continuous moderator; categories before Year 7, Years 7-9, beyond Year 9
+        (p. 1152); years in school did not moderate the achievement-to-self-concept paths (Table 5 p. 1150, Q n.s.
+        for MAch-MSelf and VAch-VSelf)'
+      locator: Moller 2009 p. 1139, Table 5 p. 1150, p. 1152
+      read_level: FULL
+  still_open: 'reliability stays open (silent in both sources); timing and observed_or_latent are reported for the
+    denominator and not for the numerator.'
+
+DC1_near:
+  note: 'Not provisional: no missing field. The record says Moller 2020 was not read; it is now available at FULL
+    (Table 2 p. 393: subject similarity, k = 14 similar math/science and k = 15 similar verbal data sets; Moller 2020
+    treats self-concept and achievement as assessed in single sessions, p. 411). No field value is proposed in this
+    batch. Jansen 2015 is not in papers/.'
+
+DV1_r_maths_verbal:
+  estimand.reliability:
+    value: 'not reported in source. Wan 2021: no pooled reliability, no correction for unreliability; r coded as on
+      latent or observed scores (as the record states). Moller 2009 (.27 "before Year 7"): no reliability coded or
+      reported; correlations pooled as reported, no correction. Moller 2020 (.23 elementary): no reliability coded or
+      reported; study correlation matrices aggregated as reported (weighted by N) before path fitting.'
+    locator: 'Moller 2009 pp. 1137-1140; Moller 2020 pp. 386-389 (inclusion: "data sets containing the six bivariate
+      correlations"; coding dimensions (1)-(9), p. 387; Data Analysis p. 389); both searched for reliab/attenuat;
+      Wan 2021 preprint pp. 21-23'
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'concurrent: no between-domain lag. Moller 2020: "Self-concept and achievement were treated as having been
+      assessed in single sessions" (cross-sectional primary studies). Moller 2009: most studies assessed self-concepts
+      and achievements "at the same time". Wan 2021 codes each r with one grade level and the time point within that
+      grade, and codes data type (one wave of a longitudinal study = cross-sectional); it does not state a lag between
+      the two domains'' beliefs, so for Wan the lag is not reported in source.'
+    locator: Moller 2020 p. 411; Moller 2009 p. 1159; Wan 2021 preprint pp. 21-23 (Grade Level; Type of Data)
+    read_level: FULL
+  harness_comparison:
+    value: 'harness reads maths and verbal SC at the same moment (year1.observed, day 180), so timing matches where the
+      source states it (Moller 2009/2020). No mismatch row needed for timing.'
+    locator: explore_selfconcept.py stats l.82-86, 98-100 (per the record)
+    read_level: CODE
+  updates_offered:
+    note: 'Moller 2009 and 2020 were NONE in the record; their values can now be located at FULL.'
+    source.locator (Moller part):
+      value: 'Moller 2009 p. 1152, Years in school: MSelf-VSelf r = .27 before Year 7, .01 Years 7-9, .09 beyond Year 9
+        (k and CI not printed in text). Moller 2020 Table 6 p. 404: SC1-SC2 correlation, elementary intercept .23***,
+        secondary slope -.14 (secondary .09); k = 15 elementary vs 113 secondary data sets (p. 403).'
+      read_level: FULL
+    harness.mismatches (new row, contrast):
+      value: 'Moller 2020''s .23 pools ALL subject pairs (Table 6 note "All subjects"; subject 1 nearer maths, subject 2
+        nearer L1), not maths with L1 only; the maths/L1-only rerun is reported as "quite similar" in text (p. 403),
+        its numbers are in supplemental tables not available. Moller 2009 .27 is maths with native language only.'
+      locator: Moller 2020 p. 403, Table 6 p. 404; Moller 2009 p. 1137 inclusion criteria 1-2
+      read_level: FULL
+      handling: declared
+  still_open: reliability (silent in all three sources).
+
+G1R_map:
+  estimand.reliability:
+    value: 'not reported in source: no reliability of the goal or performance measures is reported, none is used, and
+      no correction for attenuation is applied (re-checked on the version of record). The only agreement statistics
+      are coder agreement: item coding 86.3%, kappa .81 (p. 4); effect-size and moderator coding 79.5%, kappa .58
+      (p. 6). The harness''s .85 for PALS mastery is Midgley et al. 2000, not this source.'
+    locator: 'Van Yperen et al. 2014 pp. 3-4 (Eligibility Criteria; Moderators; Statistical Methods), p. 6; whole text
+      searched for reliab/alpha/attenuat/corrected (only "alpha = .05", p. 6)'
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'not reported in source: no lag or time order between goal report and performance is coded; the coded
+      moderators are domain, AG measure, age, sex, nationality and publication status. "Longitudinal" occurs only in
+      reference titles.'
+    locator: Van Yperen et al. 2014 pp. 3-4 (Study Objectives; Moderators), p. 6 (coder agreement on moderators); Table 7 p. 12
+    read_level: FULL
+  still_open: 'Both confirmed silent on the full version of record; Appendix S3 (per-study columns) is a separate
+    supporting file and was not available, so a per-study lag could exist only there. Open unless a PROCESS 24
+    assumption carries them.'
+
+G1R_pap:
+  estimand.reliability:
+    value: 'not reported in source (as G1R_map); the harness''s .89 for PALS performance-approach is Midgley et al. 2000'
+    locator: Van Yperen et al. 2014 pp. 3-4, 6; whole text searched
+    read_level: FULL
+  estimand.timing_lag:
+    value: not reported in source (as G1R_map; no lag coded)
+    locator: Van Yperen et al. 2014 pp. 3-4
+    read_level: FULL
+
+G1R_pav:
+  estimand.reliability:
+    value: 'not reported in source (as G1R_map); the harness''s .74 for PALS performance-avoidance is Midgley et al. 2000'
+    locator: Van Yperen et al. 2014 pp. 3-4, 6; whole text searched
+    read_level: FULL
+  estimand.timing_lag:
+    value: not reported in source (as G1R_map; no lag coded)
+    locator: Van Yperen et al. 2014 pp. 3-4
+    read_level: FULL
+
+G1_map:
+  estimand.population_age:
+    value: 'education-domain studies pooled (78 of 98 papers are education; 112 samples, 33,983 participants over all
+      domains). Age is a continuous moderator, approximated where a study did not report it, and not significant
+      (Table 7, ps > .10; no age x domain interaction). The age range or mean age of the education studies is not
+      reported in the main text (per-study data in Appendix S3, not available). The "primary school children to
+      undergraduates" sentence (p. 2) describes the literature, not the coded sample. Nationality over all domains:
+      59.0% US/Canada, 23.0% Europe, 10.8% Asia.'
+    locator: Van Yperen et al. 2014 p. 2 (The Present Study), p. 4 (age coding; Final Sample), p. 6 (Descriptive
+      Statistics), p. 7 and Table 7 p. 12
+    read_level: FULL
+  estimand.unit:
+    value: Pearson r (zero-order), random-effects weighted mean, Fisher z back-transformed (r_w)
+    locator: Van Yperen et al. 2014 pp. 4, 6 (Statistical Methods); Table 3 p. 8
+    read_level: FULL
+  estimand.instrument:
+    value: 'goals: self-reported, established measures at the individual level (education: AGQ-3, AGQ-4, PALS,
+      VandeWalle; adapted versions coded "other"; situationally induced goals excluded). Performance: nonself-report
+      only (education: GPA, mid-term exam scores, subject-specific exams such as mathematics or chemistry, teacher-rated
+      class performance).'
+    locator: Van Yperen et al. 2014 p. 3 (Eligibility Criteria 1, 4), p. 4 (AG Measure; Nonself-report Performance Measure)
+    read_level: FULL
+  estimand.reliability:
+    value: not reported in source (as G1R_map)
+    locator: Van Yperen et al. 2014 pp. 3-4, 6; whole text searched
+    read_level: FULL
+  estimand.timing_lag:
+    value: not reported in source (as G1R_map; no lag coded)
+    locator: Van Yperen et al. 2014 pp. 3-4
+    read_level: FULL
+  estimand.contrast:
+    value: 'association across individuals between self-reported mastery-approach goal score and nonself-report
+      performance; education row of the domain moderator (r_w = .13, k = 72, Table 3)'
+    locator: Van Yperen et al. 2014 Table 3 p. 8; Moderation by Achievement Domain p. 6
+    read_level: FULL
+  estimand.controls:
+    value: 'none: zero-order correlations were the inclusion requirement'
+    locator: Van Yperen et al. 2014 p. 3, Eligibility Criterion 5
+    read_level: FULL
+  estimand.estimator:
+    value: 'random-effects meta-analysis (SPSS macros, Wilson; Lipsey & Wilson), Fisher z, inverse-variance weights; a
+      separate data set per goal type for effect-size independence; domain as a categorical moderator (Q_b); bias
+      checks in metafor'
+    locator: Van Yperen et al. 2014 pp. 4, 6 (Statistical Methods; Tests for Publication Bias)
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: 'observed: zero-order correlations as reported by the primary studies, with no correction for unreliability;
+      whether any primary study reported a latent correlation is not coded'
+    locator: Van Yperen et al. 2014 p. 3 (Eligibility 5), pp. 4, 6 (Statistical Methods)
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.v5b_patterns(...)["G1_map"] = corr(g[:, MAP], post_maths): Pearson r over the 1,500 learners
+      between the TRUE mastery-approach goal for maths, g = world.goals(w, all, MATHS) = goal_trait + goal_state, read
+      after the last school day (loop days 0-359, SCHOOL_DAYS 360), and post_maths = world.test_score(w, MATHS)
+      read at the same moment (proportion correct on 40 fresh maths items on the components taught so far). No
+      reporting error on the goal. One value per seed.'
+    locator: patterns.py:200 (corr), 604-618 (v5b_patterns), 2316 (post_maths), 2332-2342 (lg, call); world.py:1308-1309
+      (goals), 360 (N_LEARNERS), 368 (SCHOOL_DAYS), 2500-2512 (test_score)
+    read_level: CODE
+  harness.mismatches:
+    - field: instrument (goal measure)
+      source: self-report on established scales pooled over AGQ-3, AGQ-4, PALS, VandeWalle and adapted measures
+      harness: the true goal (goal_trait + goal_state), no reporting error
+      handling: declared
+      handling_note: 'conversion exists as G1R_map (noise at the PALS reliability .85, goals read at the start of year 2)'
+      locator: patterns.py:586-597, 618; Van Yperen p. 4
+      read_level: CODE
+    - field: observed_or_latent
+      source: observed zero-order correlations, no disattenuation
+      harness: error-free goal; the r is not attenuated on the goal side
+      handling: declared
+      handling_note: in expectation the observed r would be about sqrt(rel) times the harness r; G1R_map applies it
+      locator: patterns.py:618; Van Yperen pp. 3-4
+      read_level: CODE
+    - field: instrument (performance measure)
+      source: GPA, exams, subject exams, teacher-rated class performance, any subject
+      harness: end-of-year-2 maths test (40 fresh items), no added performance-side error beyond the test's own
+      handling: declared
+      locator: patterns.py:2316; world.py:2500; Van Yperen p. 4
+      read_level: CODE
+    - field: timing_lag
+      source: not reported in source (no lag coded)
+      harness: concurrent (goal and test both read after the last school day)
+      handling: declared
+      locator: patterns.py:2316, 2342; Van Yperen pp. 3-4
+      read_level: CODE
+    - field: population_age
+      source: pooled ages; education age range not stated in the main text (Appendix S3 not available); age n.s. (Table 7)
+      harness: simulated school year 2 (about 9.5-10.5, as on the G1R rows)
+      handling: declared
+      locator: Van Yperen pp. 4, 12
+      read_level: FULL
+    - field: estimator
+      source: random-effects mean over studies
+      harness: one simulated population per seed, pooled over seeds by the scorer
+      handling: declared
+      read_level: CODE
+  note: 'world.py docstring l.151 says GOAL_SCALE was "calibrated on G1" (v5b2); the main session may want to check
+    that against this row''s role. Not a mapping field.'
+
+G1_pap:
+  estimand.population_age:
+    value: as G1_map (education-domain studies pooled; age n.s., Table 7; education age range not in main text)
+    locator: Van Yperen et al. 2014 pp. 2, 4, 6, 12
+    read_level: FULL
+  estimand.unit:
+    value: Pearson r (zero-order), random-effects weighted mean, Fisher z back-transformed
+    locator: Van Yperen et al. 2014 pp. 4, 6; Table 4
+    read_level: FULL
+  estimand.instrument:
+    value: as G1_map (self-reported performance-approach subscales of established measures; nonself-report performance)
+    locator: Van Yperen et al. 2014 pp. 3-4
+    read_level: FULL
+  estimand.reliability:
+    value: not reported in source (as G1R_map)
+    locator: Van Yperen et al. 2014 pp. 3-4, 6
+    read_level: FULL
+  estimand.timing_lag:
+    value: not reported in source (no lag coded)
+    locator: Van Yperen et al. 2014 pp. 3-4
+    read_level: FULL
+  estimand.contrast:
+    value: 'association across individuals between self-reported performance-approach goal and nonself-report
+      performance; education row (r_w = .10, k = 75; domain Q_b n.s.), Table 4'
+    locator: Van Yperen et al. 2014 Table 4; p. 6
+    read_level: FULL
+  estimand.controls:
+    value: 'none: zero-order correlations'
+    locator: Van Yperen et al. 2014 p. 3, Eligibility 5
+    read_level: FULL
+  estimand.estimator:
+    value: as G1_map (random-effects, Fisher z, inverse-variance weights, one data set per goal type)
+    locator: Van Yperen et al. 2014 pp. 4, 6
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (as G1_map)
+    locator: Van Yperen et al. 2014 pp. 3-4, 6
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.v5b_patterns(...)["G1_pap"] = corr(g[:, PAP], post_maths): Pearson r over 1,500 learners between the
+      true performance-approach goal for maths (goal_trait + goal_state) and the maths test, both read after the last
+      school day; no reporting error. One value per seed.'
+    locator: patterns.py:604-618, 2316, 2342; world.py:1308-1309
+    read_level: CODE
+  harness.mismatches:
+    - field: instrument (goal measure)
+      source: pooled self-report subscales
+      harness: true goal, no reporting error
+      handling: declared
+      handling_note: conversion exists as G1R_pap (PALS reliability .89, start of year 2)
+      read_level: CODE
+    - field: observed_or_latent
+      source: observed, no disattenuation
+      harness: error-free goal
+      handling: declared
+      read_level: CODE
+    - field: instrument (performance measure)
+      source: grades, exams, teacher ratings, any subject
+      harness: end-of-year-2 maths test
+      handling: declared
+      read_level: CODE
+    - field: timing_lag
+      source: not reported in source
+      harness: concurrent (both after the last school day)
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: pooled; age range not in main text
+      harness: simulated school year 2
+      handling: declared
+      read_level: FULL
+    - field: estimator
+      source: random-effects mean over studies
+      harness: one population per seed
+      handling: declared
+      read_level: CODE
+
+G1_pav:
+  estimand.population_age:
+    value: as G1_map
+    locator: Van Yperen et al. 2014 pp. 2, 4, 6, 12
+    read_level: FULL
+  estimand.unit:
+    value: Pearson r (zero-order), random-effects weighted mean, Fisher z back-transformed
+    locator: Van Yperen et al. 2014 pp. 4, 6; Table 5
+    read_level: FULL
+  estimand.instrument:
+    value: as G1_map (self-reported performance-avoidance subscales; nonself-report performance)
+    locator: Van Yperen et al. 2014 pp. 3-4
+    read_level: FULL
+  estimand.reliability:
+    value: not reported in source (as G1R_map)
+    locator: Van Yperen et al. 2014 pp. 3-4, 6
+    read_level: FULL
+  estimand.timing_lag:
+    value: not reported in source (no lag coded)
+    locator: Van Yperen et al. 2014 pp. 3-4
+    read_level: FULL
+  estimand.contrast:
+    value: 'association across individuals between self-reported performance-avoidance goal and nonself-report
+      performance; education row (r_w = -.14, k = 55; domain Q_b = 6.23, p = .044), Table 5'
+    locator: Van Yperen et al. 2014 Table 5; p. 7
+    read_level: FULL
+  estimand.controls:
+    value: 'none: zero-order correlations'
+    locator: Van Yperen et al. 2014 p. 3, Eligibility 5
+    read_level: FULL
+  estimand.estimator:
+    value: as G1_map
+    locator: Van Yperen et al. 2014 pp. 4, 6
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (as G1_map)
+    locator: Van Yperen et al. 2014 pp. 3-4, 6
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.v5b_patterns(...)["G1_pav"] = corr(g[:, PAV], post_maths): Pearson r over 1,500 learners between the
+      true performance-avoidance goal for maths and the maths test, both read after the last school day; no reporting
+      error. One value per seed.'
+    locator: patterns.py:604-618, 2316, 2342; world.py:1308-1309
+    read_level: CODE
+  harness.mismatches:
+    - field: instrument (goal measure)
+      source: pooled self-report subscales
+      harness: true goal, no reporting error
+      handling: declared
+      handling_note: conversion exists as G1R_pav (PALS reliability .74, start of year 2)
+      read_level: CODE
+    - field: observed_or_latent
+      source: observed, no disattenuation
+      harness: error-free goal
+      handling: declared
+      read_level: CODE
+    - field: instrument (performance measure)
+      source: grades, exams, teacher ratings, any subject
+      harness: end-of-year-2 maths test
+      handling: declared
+      read_level: CODE
+    - field: timing_lag
+      source: not reported in source
+      harness: concurrent (both after the last school day)
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: pooled; age range not in main text
+      harness: simulated school year 2
+      handling: declared
+      read_level: FULL
+    - field: estimator
+      source: random-effects mean over studies
+      harness: one population per seed
+      handling: declared
+      read_level: CODE
+
+G2_heavy:
+  estimand.population_age:
+    value: '70 students present for all phases, 5 middle-school classrooms at 2 schools in the suburbs of a
+      medium-sized city in the Northeastern United States; ages "approximately 12 to 14"; a 3-year middle-school
+      Cognitive Tutor maths curriculum in development'
+    locator: Baker et al. 2004 p. 384, Method, The Cognitive Tutor Classroom
+    read_level: FULL
+  estimand.unit:
+    value: 'share of students: 8 of 70 (11%) "observed gaming the system more than 10% of the time", i.e. in more than
+      10% of their own observations'
+    locator: Baker et al. 2004 p. 387, Which Students Game The System?
+    read_level: FULL
+  estimand.instrument:
+    value: 'quantitative field observation: each observation 20 s, by the first or fourth author, students in an order
+      fixed before class, viewed in peripheral vision; six codes, gaming = "systematic and rapid incorrect answers or
+      use of help, with several such actions taking place during the 20-second observation period"; only the first
+      behaviour seen is coded; 563 observations, average 8.0 per student'
+    locator: Baker et al. 2004 p. 385 (Data Collection, coding scheme), p. 386 (observer procedure)
+    read_level: FULL
+  estimand.reliability:
+    value: 'no traditional inter-rater reliability: the observers never coded the same student at the same time.
+      Agreement from one practice class: overall proportions of each behaviour r = .99 (F(1,4) = 287.77) and
+      proportion of each behaviour per student r = .79 (F(1,142) = 238.37). No reliability is reported for a
+      student''s gaming share, which rests on about 8 observations.'
+    locator: Baker et al. 2004 p. 386
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'observations during a short Cognitive Tutor unit of 2 class periods (scatterplots); the share is a
+      prevalence over that unit, with no lag'
+    locator: Baker et al. 2004 p. 384 (unit), p. 385 (observed "a number of times during the course of each class period")
+    read_level: FULL
+  estimand.contrast:
+    value: 'none: a descriptive share across students. The 10% threshold equals the median gaming frequency among the
+      17 students who ever gamed, used to split high (8) from low (9) gamers.'
+    locator: Baker et al. 2004 p. 387 (median split; "Only 11% ...")
+    read_level: FULL
+  estimand.controls:
+    value: none (unconditional share)
+    locator: Baker et al. 2004 p. 387
+    read_level: FULL
+  estimand.estimator:
+    value: 'sample proportion of students over threshold (8/70); no standard error or interval reported in source'
+    locator: Baker et al. 2004 p. 387
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: 'observed: counts of time-sampled observations, no correction for sampling or observer error'
+    locator: Baker et al. 2004 pp. 385-386
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.v5b_patterns(...)["G2_heavy"] = mean over the 1,500 learners of [gaming_share > 0.10], where
+      gaming_share = (the learner''s logged maths attempts with behav == 1 from day 180 (SUMMER_AT, start of year 2)
+      to the end of the run) / max(the learner''s logged maths attempts in that window, 1). behav == 1 is the true
+      gaming state drawn per attempt on ordinary practice; no observer, no detector. One value per seed.'
+    locator: patterns.py:604-610, 619, 2332-2342; world.py:377 (SUMMER_AT), 1764-1783 (behav codes, 1 = gaming)
+    read_level: CODE
+  harness.mismatches:
+    - field: instrument / reliability
+      source: about 8 human 20-s observations per student, first behaviour seen coded; per-student share unreliable
+      harness: every logged attempt over a school year, true state, no sampling error
+      handling: declared
+      handling_note: 'with about 8 observations one sighting is 12.5%, so "more than 10%" can be a single sighting;
+        per-student observation counts are not reported, so the threshold in sightings is not established'
+      locator: patterns.py:609, 619; Baker 2004 pp. 385-387
+      read_level: CODE
+    - field: unit
+      source: share of 20-s time windows
+      harness: share of attempts (events)
+      handling: declared
+      locator: patterns.py:607-609
+      read_level: CODE
+    - field: timing_lag
+      source: one 2-period unit
+      harness: school year 2 (day 180 to the end of the run)
+      handling: declared
+      locator: patterns.py:605
+      read_level: CODE
+    - field: population_age
+      source: middle school, ages about 12-14
+      harness: simulated school year 2 (about 9.5-10.5, as on G2_partial)
+      handling: declared
+      read_level: FULL
+    - field: estimator
+      source: one sample proportion, n = 70, no interval reported
+      harness: population proportion over 1,500 learners per seed
+      handling: declared
+      read_level: CODE
+  note: 'The 4 Nov review''s Wilson interval (about 5.9-21% on 8/70) is our computation, not the source''s.'
+
+G2_partial:
+  note: 'Not provisional: no missing field. Checked against the Baker 2004 full text in passing: r(gaming, post) =
+    -.38 and r(pre, post) = .32 (Table 1), r(gaming, pre) = -.27 (Table 2), partial controlling pre-test and general achievement
+    -.34, F(1,59) = 7.73 (pp. 386-387), ages about 12-14, 563 observations (8.0 per student) all match the record.
+    No change proposed.'

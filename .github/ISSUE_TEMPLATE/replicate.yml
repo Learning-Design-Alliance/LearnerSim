@@ -1,0 +1,19 @@
+name: Replicate or challenge a committed study
+description: Re-run a study from its folder and report what matched and what did not.
+title: "Replication: <study or row>"
+labels: ["kind:replication"]
+body:
+  - type: input
+    id: study
+    attributes: {label: The study (folder or file) and the commit you ran}
+    validations: {required: true}
+  - type: textarea
+    id: command
+    attributes: {label: The command and the environment (Python and library versions, OMP_NUM_THREADS)}
+    validations: {required: true}
+  - type: textarea
+    id: result
+    attributes:
+      label: What matched and what did not
+      description: Each mismatch with its sign and size. "Byte-identical" is a result too.
+    validations: {required: true}

@@ -1,0 +1,28 @@
+# Cross-family blind grades (PROCESS §47); cross_family_grade.py
+model: openai/gpt-6-sol
+grades:
+- key: IL1_d1
+  kind: re-sourced size clause
+  clause: size
+  grade: hazy
+  codes:
+  - N
+  band_adequacy: adequate
+  basis: Taylor and Rohrer (2010, Results, Tests, p. 842) report a one-day Test 1 effect of d = 1.21 (77% versus 38%) in 24 children aged 10 or
+    11 (Participants, p. 840). This identifies an age-overlapping, randomized contrast, but the precise size rests on one small study; the paper
+    does not print the proposed interval, and the supplied papers do not include Brunmair and Richter (2019) to verify its variance. The source
+    measures performance one day after one practice session, so its temporal scope matches the stated one-day clause; no simulator run duration
+    or starting state is supplied for a further timing comparison.
+  numbers_checked: 'agree: d = 1.21, 77% versus 38%, t(22) = 2.96, and p < .01 match the paper; the stated SE formula gives approximately 0.44404,
+    and the stated inputs give half-width 0.69977 and [0.5102, 1.9098], rounding to [0.51, 1.91]. The paper reports eight partial plus three full
+    practice problems per kind, not six; the claimed tau² = .23 cannot be checked against the supplied papers.'
+  lifts: N
+  read_level: PARTIAL
+  read_note: 2 of 3 papers
+  graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
+  model_family: openai
+  served_model: openai/gpt-6-sol
+  provider: Azure
+  graded_at: '2026-11-19T13:34:49Z'
+  blind: true
+  regrade: true

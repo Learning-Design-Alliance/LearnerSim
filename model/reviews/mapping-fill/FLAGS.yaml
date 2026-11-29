@@ -1,0 +1,143 @@
+flags:
+- key: D1_trap
+  problem: The target construct was coded by models only, and the catalogue names the wrong source.
+  evidence: 'xes_sources.py RATERS = gemini-3.8-flash and deepseek-v4.1-flash: misconception is rated by two model families
+    (Spearman .63) with no human reference sample. CLAUDE.md: a model-coded construct with no independent reference ''may
+    not be used as a predictor, target or gate in a later study''. The numbers (+0.22, +0.08, MC -0.15) come from XES3G5M
+    (difficulty-sources README l.38-43), not Eedi as target-ages.md and targets.yaml say.'
+  batch: A
+- key: D1_interactivity
+  problem: Model-coded target. The harness also estimates a different partial coefficient.
+  evidence: Same RATERS, no human reference (family Spearman .81). The source coefficient controls for 17 features, among
+    them conceptual and novelty (r .81 with interactivity) and misconception (.54). The harness controls for trap and MC only,
+    and its regressor adds extraneous elements (item_ext) to intrinsic size. So the harness's 3-regressor OLS slope and the
+    source's 18-feature ridge partial are different estimands.
+  batch: A
+- key: AT5_d
+  problem: The harness's dose is about three times the dose that produced the source effects.
+  evidence: 'patterns.py 1162: b.mindset[treat] += 1.0 (1 SD latent). Yeager 2019 reports the intervention''s effect on mindset
+    as a standardised 0.33, with GPA d 0.11 for lower achievers and 0.01 for higher achievers. Sisk''s d = 0.08 pools interventions
+    whose belief change was not read. A band from a 0.33 SD belief change is read against a 1 SD change.'
+  batch: A
+- key: G4_map
+  problem: At the harness's age the source puts the effect outside the band.
+  evidence: 'Fritz 2023 Table 5: primary r = -.019 [-.158, .121] (2 effect sizes), significantly different from secondary
+    (-.213). The band (-.28, -.06) follows the pooled -.169 and the secondary/tertiary strata.'
+  batch: A
+- key: AT3_quit
+  problem: The harness period differs from the registration.
+  evidence: PREREGISTRATION l.217 says 'year 2'. patterns.py 1146 uses cumulative quit_days / prac_days, which world.py 1810
+    adds from day 0 and never resets, so years 1 and 2 are pooled (attr_counts likewise for AT1).
+  batch: A
+- key: LC_rho
+  problem: Direction error in the LC/Z1 harness review's disclosure, not in the band. The review says the model 'passes with
+    the opposite sign to the source, outside its interval' and places the source at about -.20 to +.02. The source's rho is
+    level against SCORE; the harness's is level against DIFFICULTY (-logit p), so the source's -0.09 reads as +0.09 in the
+    harness direction (interval about -.02 to +.20 by the review's own arithmetic). A positive harness rho near +.145 agrees
+    with the source's sign. Staged STAGED_OFF_AGE_1 (0, inf) already reads Ilhan's r with proportion correct this way; the
+    disclosure (b) should be corrected before it is carried.
+  evidence: Kibble & Johnson 2011 abstract ('item cognitive level and ... actual student scores (rho = -0.09)'); patterns.py
+    lc_levels diff = -log((c + .5) / (n - c + .5)); reviews/2026-11-04-lc-z1-harness-review.md §LC items 3-4(b)
+  batch: B
+- key: LC_rho
+  problem: 'Registered key computes a different estimand: with HARNESS_1104 = 0 the verdict reads LC_rho, whose level 0 is
+    the MC format, so it measures format difficulty as well as level. Known; the fix (LC_rho_cr_mid) is approved for the next
+    registration.'
+  evidence: patterns.py l.2329 (inside('LC_rho', r['LC_rho_cr_mid'] if HARNESS_1104 else r['LC_rho'])); lc_levels comment
+    'level 0 is the MC format'
+  batch: B
+- key: IL1_d1
+  problem: 'Harness estimand differs from the band''s sources in materials and design: chess and typing components in one
+    between-learner session against within-student Grade 7 maths practice over three months (Rohrer 2015) and a mostly adult
+    meta; similarity, the meta''s main moderator, is unmatched, and the on-age study (Taylor & Rohrer 2010, similar kinds,
+    spacing equated) gives d 1.21 above the .70 edge. As staged, this is a transfer, not a validation.'
+  evidence: patterns.py il_interleaving; K49 §2.1, §2.3, Rohrer 2015 record; targets.py STAGED_OFF_AGE_2 IL1_d1
+  batch: B
+- key: KPg_gap
+  problem: 'Band does not follow from a source quantity: diSessa et al. 2004 report qualitative, systematic answer changes
+    and no agreement statistic; the .15 floor is declared judgement.'
+  evidence: PREREGISTRATION.md l.244 ('band by judgement'); K1 l.276; diSessa et al. 2004 abstract
+  batch: B
+- key: LF_rt
+  problem: 'Band does not follow from a source quantity: K3-i rests on KLI 2012''s direction only; the -.10 edge is judgement,
+    and the PR row names no study.'
+  evidence: PREREGISTRATION.md l.184 (source 'K3-i'); K3 l.247, l.260
+  batch: B
+- key: LA_r
+  problem: 'The ''>= .90'' edge has no printed value behind it in what was read: Rodriguez 2003''s abstract says only ''approaches
+    unity''; the nearest printed figure (Breuer 2023 G_q) is uncorrected .85. Needs a full-text read of Rodriguez''s stem-equivalent
+    estimate.'
+  evidence: Rodriguez 2003 abstract; Breuer 2023 Table 4
+  batch: B
+- key: KPa_intuitive
+  problem: 'Band rests on one item in one section (36 of 46 error points, N 28 per Redish); the harness pools all everyday
+    trap items. Minor: the floor sits well below the single value, so it is lenient rather than wrong.'
+  evidence: Bao & Redish arXiv physics/0207069 pp. 5-6; K16 §2.1
+  batch: B
+- key: G4_wa
+  problem: 'Minor: band .08-.30 is narrower than the source''s own 95% CI [.015, .354] (k = 3; PI -.246 to .562), and the
+    harness''s latent predictor would read above an attenuated self-report r.'
+  evidence: Fritz et al. 2023 Table 4
+  batch: B
+- key: M4_density
+  problem: The band .03-.29 is the range of single-classroom densities, but the harness computes the mean over classes; the
+    source's mean is .12 (SD .04, 54 classrooms), so the band is several times wider than the source's uncertainty about a
+    mean
+  evidence: 'van Rijsewijk et al. 2018 Results: ''The density in classrooms ranged from .03 to .29, with an average of .12
+    (SD = .04)''; patterns.py 778-783 (np.mean(dens) over classes); J1-multiagent-models.md:319 copies the range as the band'
+  batch: C
+- key: P3_d10
+  problem: The cited 0.03-0.05 SD with active controls are the music and working-memory training figures, not chess; chess
+    has one active-control study (0.10 SD, no CI) and a pooled 0.34 [0.24, 0.44] against mostly passive controls. The band
+    |d| <= .10 does not follow from the chess source; the 10-week duration is not in it
+  evidence: 'Sala & Gobet 2017 (PMC5724589) Experimental studies: ''0.03 SD ... k = 54'' (music) and ''0.05 SD ... k = 40''
+    (WM) against active controls; ''the chess interventions included only one study with an active control group (with minimal
+    effects: 0.10 SD)''; Table 1 chess 0.34; PREREGISTRATION l.17'
+  batch: C
+- key: P10_spurt
+  problem: 'No magnitude in the source: the paper lists sudden jumps as a qualitative catastrophe flag and warns that an acceleration
+    is not a sudden jump; the threshold > .05 is not from it, and the harness''s after-minus-before also scores a smooth acceleration'
+  evidence: van der Maas & Molenaar 1992 p. 400 Table 1, p. 401 (sudden jump versus acceleration); patterns.py 360-363
+  batch: C
+- key: P10_var_ratio
+  problem: 'No magnitude in the source: anomalous variance is ''large increases in the variance of behavioral variables near
+    a catastrophe''; the ratio >= 1.15 and the 10-0 versus 30-20 day windows are not from it'
+  evidence: van der Maas & Molenaar 1992 p. 401; p. 400 Table 1; patterns.py 364-377
+  batch: C
+- key: N2_bottom
+  problem: The source gives a direction only ('poor performing students improved slightly'); the -.05 floor is not a source
+    number, and the harness restricts to classes above the median effort-penalty norm, which the source did not select on
+  evidence: Bursztyn & Jensen 2015 abstract; patterns.py 907-912 (grp = hide above median)
+  batch: C
+- key: P7_level_ratio
+  problem: harness computes a materially different estimand (level-only staleness) from the band's sources (full-state staleness)
+  evidence: 'The band''s ratios come from forecasters that include skill-local state: graph-state M3''s coupled state and
+    grey-box''s frozen {u_lk, g}. The harness''s only feature is a level. For the level alone, the sources say there is no
+    loss over 30 days: grey-box "g dynamics NOT JUSTIFIED", dynamic-level H3 "STATIC LEVEL ADEQUATE", and PREREGISTRATION''s
+    own correction says "its real analogue is probably a ratio near 1". Grey-box''s level-only contrast M1 (g) over M0 gains
+    more at H3 than at H1 on every corpus: XES3G5M +.0396 vs +.0354, Eedi +.0663 vs +.0380, ASSISTments +.0381 vs +.0201.
+    The derived ratios are about 1.1, 1.7 and 1.9, on different attempt sets. The blind review kept [.55, .85] as "a grain
+    match, not an identity". This reading says the match does not hold for a level-only statistic.'
+  batch: D
+- key: P8_pre_gain
+  problem: band set from the normalised-gain mean; harness computes an absolute gain
+  evidence: patterns.py l.2243 computes corr(pre, post - pre), which is Simonsmeier's AG. The band -.25 to .10 is built around
+    rNG -.059. The source's own AG value is rAG -.263, 95% CI [-.370, -.149] (Table 2), and its point estimate falls outside
+    the band's lower edge. The authors note that rAG is "more distorted by ceiling effects". The harness reads proportion
+    correct, which has a ceiling. Its pre and post forms also cover different component pools. K21 §1.2 gives MAP observed
+    r(fall, raw gain) of -.13 to +.03, which would support a raw-gain band near this one, but that is a different source from
+    the one cited.
+  batch: D
+- key: Z3_increase
+  problem: band from a richer predictor set than the harness uses; registration text and harness also differ
+  evidence: .733 -> .841 is lean IRT proficiency vs mixed (IRT + scaffold % correct + question time + attempts + hints) (J3
+    §7.3). The harness's baseline is unaided share correct and it adds only hint rate and bottom-out rate. PREREGISTRATION
+    l.86 says "hint rate and attempts per item", but the harness has no attempts term. DATASETS.md l.115 already records "Differs
+    in computation". It is not established whether the increment from hints alone falls in .03-.15.
+  batch: D
+- key: TF_ratio
+  problem: 'ratio of per-participant binary use vs ratio of item-accuracy means (already staged as sign-only)'
+  evidence: 'Gentner Exp. 2 counts the participants who used the principle once in one same-session negotiation: 48% vs 19%.
+    The harness takes a ratio of mean far-item accuracy after 5 school days. A ratio depends on the denominator''s base rate
+    (adversary batch 2). Recorded for completeness; STAGED_OFF_AGE_2 already handles it.'
+  batch: D

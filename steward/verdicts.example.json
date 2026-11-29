@@ -1,0 +1,21 @@
+{
+ "format": "steward-verdicts-v1",
+ "id": "example-arm-contrast",
+ "note": "Written by the maintainers before the steward runs anything. This example goes with example-synthetic.json; its predicted bands are illustrative, not the model's.",
+ "seed": 20261125,
+ "min_cell": 6,
+ "positivity": [
+  {"id": "units-per-arm", "kind": "units_per_arm", "min": 4},
+  {"id": "S2-before-S1", "kind": "dependent_before_prerequisite", "prerequisite": "S1", "dependent": "S2", "min": 5}
+ ],
+ "statistics": [
+  {"id": "arm-difference", "kind": "arm_difference", "treatment": "T", "control": "C",
+   "predicted": {"lo": 0.02, "hi": 0.15},
+   "verdicts": {"inside": "CONSISTENT: the treatment gain is inside the model's band",
+                "below": "BELOW: the treatment gain is smaller than the model predicts",
+                "above": "ABOVE: the treatment gain is larger than the model predicts",
+                "unanswerable": "UNANSWERABLE: too few assigned units in an arm"},
+   "floor": {"plant": 0.15}},
+  {"id": "mean-outcome", "kind": "mean_outcome", "predicted": {"lo": 0.35, "hi": 0.65}}
+ ]
+}

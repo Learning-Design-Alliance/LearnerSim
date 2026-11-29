@@ -1,0 +1,465 @@
+# Lever map for the pattern/pack evaluator (v0, 11 Nov 2026). Source of truth for compile.py.
+#
+# Every design-spec field the evaluator knows is listed here with one of three statuses:
+#   maps          the simulator has the lever; `how` says which function, argument or constant carries it
+#   approximates  a nearby lever stands in for it; `approximation` says what is lost
+#   hole          nothing in the simulator represents it; the compiler logs a hole and the field is ignored
+# `mechanisms` are mechanisms.yaml ids; their evidence levels are read from levels.yaml.
+# `worlds` names the plausible-world entries (below) that bear on the lever. `where` points into the code.
+# Written from reading world.py, patterns.py, consolidate.py, rival_spacing_p8.py, rival_attribution_rc.py,
+# discrimination_v2.py, traces/intervention_response.py, out/audit/ablation-specs-2026-11-11.md and
+# out/audit/mechanism-dossier-2026-11-11.md. Nothing here edits a model file: every lever is a call the harness
+# makes, a world attribute set on a branch, or a module constant set before build in the job's own process.
+
+levers:
+
+  # ------------------------------------------------------------------ schedule and activities
+  schedule:
+    status: maps
+    mechanisms: [spacing]
+    how: "sessions run on a branch at the given calendar offsets from the design start; between sessions W.school_day runs the ordinary curriculum, whose items never touch the design's target components (they sit ahead of the taught position)"
+    approximation: "a session falling on a weekend runs on the next school day (calendar() maps school days to calendar days, 5 in 7)"
+    where: "world.py school_day, calendar, space (spacing rule v7h), decay_to"
+    worlds: [space_off, space_v7f, kc_half_short, kc_half_long, sp_g2_low, sp_g2_high, no_forgetting]
+  activity.lesson:
+    status: approximates
+    mechanisms: [lesson-attachment, transfer-span, familiarity-recognition]
+    how: "the curriculum's lesson on every target component (evaluator workarounds.lesson: lessons()'s body targeted at the design's learners and components, tested bit-identical to W.lessons): encoding from anchors, G_UNANCHORED of the gain when unencoded, hybrid misconceptions, half-life KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), familiarity and span. Harness v1 (12 Nov); v0 used W.case_lesson('tell'), which skips all of this"
+    approximation: "world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable"
+    where: "world.py case_lesson vs lessons; evaluator workarounds.lesson"
+    worlds: [no_lesson_attachment, no_anchor_encoding]
+    hole: {id: lesson-path-split, type: APPROXIMATED LEVER, remedy_class: code fix, importance: 2,
+           workaround: "workarounds.lesson, the curriculum path, used for every design lesson; recorded as harness.lesson_path",
+           remedy: "give lessons() a targeted form (components and learners as arguments) so a design's lesson runs the attachment path the curriculum uses"}
+  activity.retrieval:
+    status: maps
+    mechanisms: [response-and-within-task-learning, item-memory, spacing]
+    how: "W.attempt on the target component, constructed response by default, help_ok True (hints, rapid guessing, gaming and attribution live), session effort drawn once as school_day does (effort(), minus .05 per slot)"
+    where: "world.py attempt"
+    worlds: [no_retrieval_bonus, no_item_memory]
+  activity.restudy:
+    status: approximates
+    mechanisms: [response-and-within-task-learning, familiarity-recognition]
+    how: "evaluator workarounds.restudy: W.restudy on the target component (FAIL_LEARN x G_PRACTICE x ROLE_GAIN_FAIL of the gain, familiarity), plus W.update_stability(study=True) and last_seen on one practice item per learner, as p9_testing pairs them (W.restudy alone writes no item stability: code finding restudy-split)"
+    approximation: "restudy has no response time, no effort, no quitting and no attribution: its time on task and completion cannot be simulated. APPROXIMATION of the item store: which item is restudied (drawn as practice draws one) and that one restudy touches one item are the harness's choices, not a world rule"
+    where: "world.py restudy (no rt, no tau)"
+    worlds: [no_retrieval_bonus]
+    hole: {id: restudy-no-time, type: MISSING OUTPUT, remedy_class: code fix, importance: 2,
+           remedy: "give restudy a duration and an effort draw (as attempt has) so retrieval-vs-restudy designs can be compared on time and completion"}
+  activity.worked_example:
+    status: approximates
+    mechanisms: [cognitive-load]
+    how: "W.attempt(assist=True) for the given share of attempts: two unautomated elements removed, +.5 logit, gain halved on automated elements"
+    approximation: "an assisted attempt is still an attempt the learner answers (a completion problem), not studying a worked solution; it is credited as a retrieval for spacing (space()) and item stability (update_stability) like any unguessed attempt"
+    where: "world.py attempt (assist; retr does not exclude assist)"
+    worlds: [no_load]
+    hole: {id: worked-example-is-assisted-attempt, type: APPROXIMATED LEVER, remedy_class: code fix, importance: 2,
+           remedy: "add a study-a-solution activity (gain with no retrieval credit, load from reading the solution) and test it against the expertise-reversal literature"}
+  activity.fading:
+    status: approximates
+    mechanisms: [cognitive-load]
+    how: "the assisted share falls across sessions as the spec lists it"
+    approximation: "fading is per session, not per step within a problem"
+    where: "harness"
+    worlds: [no_load]
+  order:
+    status: maps
+    mechanisms: [discrimination]
+    how: "blocked: cued=True (the item announces its component); interleaved: cued=False, sel_hi = the highest target position, skills in a fixed shuffled order"
+    where: "world.py attempt (cued, sel_hi; sim, discrim)"
+    worlds: [no_discrimination]
+  mastery:
+    status: approximates
+    mechanisms: [known-state]
+    how: "harness stopping rule: a learner stops practising a skill in a session once the last `window` attempts reach `criterion`, or at `max_attempts`"
+    approximation: "the rule reads observed accuracy, not an estimator's belief (state-estimation is outside the world)"
+    where: "harness; world.py known()"
+    worlds: [no_known]
+  hints:
+    status: approximates
+    mechanisms: [help-seeking-gaming]
+    how: "on: the model's default (a learner may ask when success looks unlikely). off: attempt(hints=False), the evaluator's install-style switch (workarounds.install_hints_switch): HELP_PROP 0 for that call only, help_ok stays True, so rapid guessing, gaming and attribution still run (test_workarounds.py)"
+    approximation: "HELP_PROP 0 also stops peer asks, which flow through the ask. help_ok=False is not used: it also switches off rapid guessing, gaming, attribution and so quitting (see code finding help-ok-conflation)"
+    where: "world.py attempt (help_ok, HELP_PROP)"
+    worlds: [no_goals]
+  feedback.immediate_correct:
+    status: maps
+    mechanisms: [misconceptions]
+    how: "the model's default: every attempt's correctness acts at once (correct_error on misconception errors; FEEDBACK in the fact paradigm)"
+    where: "world.py attempt (correct_error); patterns.FEEDBACK"
+    worlds: [no_misconceptions]
+  feedback.refutation:
+    status: approximates
+    mechanisms: [misconceptions]
+    how: "W.refutation_lesson on misconception components at the end of the session"
+    approximation: "refutation is a whole-lesson event, not feedback on the learner's own error"
+    where: "world.py refutation_lesson"
+    worlds: [no_misconceptions]
+  feedback.none:
+    status: hole
+    hole: {id: no-feedback-off, type: UNMAPPED LEVER, remedy_class: code fix, importance: 3,
+           remedy: "add a feedback switch to attempt (no correct_error, no feedback restudy) and calibrate it on a feedback-vs-none trial"}
+    where: "world.py attempt: no feedback argument (principles.yaml feedback-timing note, L1 row 42)"
+  feedback.delayed:
+    status: hole
+    hole: {id: no-feedback-timing, type: UNMAPPED LEVER, remedy_class: study, importance: 2,
+           remedy: "find open randomised data on immediate vs delayed feedback at ages 8-11, then add a timing lever to the feedback switch"}
+    where: "no code"
+  feedback.explanation:
+    status: hole
+    hole: {id: no-elaborated-feedback, type: UNMAPPED LEVER, remedy_class: study, importance: 2,
+           remedy: "separate correct-answer from elaborated feedback in the model only after a source gives their difference at this age"}
+    where: "world.py: feedback type is partial (principles.yaml feedback-type: representation partial)"
+  social.leaderboard:
+    status: approximates
+    mechanisms: [peer-help-networks]
+    how: "World.board = True on the branch for the design window"
+    approximation: "the board acts only on OPTIONAL curriculum practice volume, through the class's peer norm (VIS_COST x hide x chance of being on the board, VIS_PAP for performance-approach learners off it); it ranks all-subject accuracy, not the design's items; it has no self-concept, anxiety, competition or reward channel, so it cannot move the design's own outcomes except through coupling"
+    where: "world.py school_day (w.board), board_chance"
+    worlds: [no_board_norm, no_goals, no_self_concept_comparison]
+    hole: {id: leaderboard-volume-only, type: APPROXIMATED LEVER, remedy_class: study, importance: 3,
+           remedy: "a randomised leaderboard trial at ages 8-11 with achievement, self-concept and anxiety outcomes; then a comparison channel from the board into self-concept"}
+  social.points_for_completion:
+    status: hole
+    hole: {id: no-reward-contingency, type: UNMAPPED LEVER, remedy_class: study, importance: 2,
+           remedy: "points, badges and streaks need a reward-contingency lever (and undermining for intrinsic learners); source first, a field A/B test second"}
+    where: "no code (principles.yaml competition-leaderboards: no contingency, no undermining)"
+  social.peer_discussion:
+    status: hole
+    hole: {id: discussion-not-wired, type: UNMAPPED LEVER, remedy_class: code fix, importance: 1,
+           remedy: "wire W.discuss_pairs into the evaluator (it exists, harness-only, patterns.m1_m2_discussion) and give discussion its own learning scale (ablation spec)"}
+    where: "world.py discuss_pairs (harness branches only)"
+  timed:
+    status: hole
+    hole: {id: no-time-pressure, type: UNMAPPED LEVER, remedy_class: study, importance: 3,
+           remedy: "timed vs untimed practice trial data with accuracy, speed and anxiety; then a time-limit lever acting on effort and the anxiety moderator"}
+    where: "world.py: response time is an output (attempt rt), never an input; no anxiety state"
+  self_explanation:
+    status: hole
+    hole: {id: no-self-explanation, type: UNMAPPED LEVER, remedy_class: study, importance: 2,
+           remedy: "a mechanism for generation of links from explanations (principles.yaml self-explanation: L1 row 38 MISSING), calibrated on a self-explanation trial at this age"}
+    where: "no code"
+  session_length:
+    status: approximates
+    mechanisms: [effort-state]
+    how: "effort is drawn once per session and falls by .05 per attempt slot, school_day's convention"
+    approximation: "school_day runs 2-6 attempts a day per domain; a session of more than 8 attempts extrapolates that linear fatigue (24 attempts take effort down by 1.2), and the world's quit rule after each failure, far past what they were set on"
+    where: "world.py school_day (tau - 0.05 * slot); evaluator evaluate.py practice()"
+    worlds: [no_quitting]
+    hole: {id: long-session-extrapolation, type: APPROXIMATED LEVER, remedy_class: study, importance: 3,
+           remedy: "within-session fatigue and quitting by attempt position from an open log (e.g. ASSISTments or Eedi sessions at ages 8-11), then a session-length rule fitted to it"}
+  time_budget:
+    status: approximates
+    mechanisms: [response-and-within-task-learning]
+    how: "a learner's session stops when the summed simulated response times of its attempts reach the budget"
+    approximation: "lesson time, reading time and restudy time are not simulated, so the budget covers attempts only"
+    where: "world.py attempt (rt)"
+    worlds: []
+
+  # ------------------------------------------------------------------ content
+  content.format:
+    status: maps
+    mechanisms: [familiarity-recognition, option-elimination]
+    how: "attempt(fmt='mc'|'cr') in practice; test_score(fmt=...) at checks"
+    where: "world.py attempt, test_score; response.py"
+    worlds: []
+  content.mc_options:
+    status: approximates
+    mechanisms: [option-elimination]
+    how: "test_score(options=n) at checks"
+    approximation: "practice items keep the world's option layout (response.py), whatever the spec says"
+    where: "world.py test_score(options); attempt has no options argument"
+    worlds: []
+  content.items_per_skill:
+    status: approximates
+    mechanisms: [item-memory]
+    how: "practice draws from the world's ITEMS_PER_COMP (20) items per component"
+    approximation: "the item count per component is fixed at build (an infrastructure constant); a design with fewer distinct items gets 20, so item repetition and its item-memory gain are understated"
+    where: "world.py ITEMS_PER_COMP, short_item"
+    worlds: []
+    hole: {id: items-per-skill-fixed, type: APPROXIMATED LEVER, remedy_class: code fix, importance: 1,
+           remedy: "let a harness restrict short_item to the first n items of a component (draw-aligned) so item reuse can be designed"}
+  content.difficulty_vs_population:
+    status: approximates
+    mechanisms: [coupling]
+    how: "content above the learners: their knowledge of the target components is scaled down (theta, theta0, peak x f; f .6 central, .4 and .8 as population settings in the ensemble); below: x 1.5 capped at .95 of the limit"
+    approximation: "there is no item-difficulty-relative-to-grade lever: within a domain coupling is uniform (no prerequisite order), and test_score draws its own item difficulties, ignoring the world's item table, so a check's items cannot be made harder"
+    where: "world.py test_score (delta drawn inside), item_eta (delta_item, practice only), M (uniform within domain)"
+    worlds: [above_mild, above_severe]
+    hole: {id: no-content-level-lever, type: APPROXIMATED LEVER, remedy_class: code fix, importance: 3,
+           remedy: "a difficulty offset argument on test_score and a prerequisite-ordered coupling, then calibrate 'content above grade' on a corpus with grade-coded items (e.g. TIMSS G4 items by curriculum grade)"}
+  content.element_interactivity:
+    status: approximates
+    mechanisms: [cognitive-load]
+    how: "not set: the components' own element counts (E_INNER) stand; recorded for the alignment checker"
+    approximation: "element interactivity is a property of the world's components, not settable per design"
+    where: "world.py elements (E_INNER)"
+    worlds: [no_load]
+  presentation:
+    status: approximates
+    mechanisms: [cognitive-load]
+    how: "row 196 (diag/row196_presentation.patch, compile.PRESENTATION_LEVER, default off): a phase's presentation sets the world's extraneous elements (item_ext) on every item of the target components for that practice block: integrated 0, split 2, split-1 1; they add to the unautomated elements, so overload lowers the response (GAMMA_R) and the gain (GAMMA_L)"
+    approximation: "split-source presentation is the world's extraneous-element count (0/1/2), not two sources a learner must integrate; the mapping integrated 0 / split 2 is judgement; short (single-component) items have no chunked route, so presentation cannot reach a chunked learner's route (the rival load/extraneous-design differs from the base only there)"
+    where: "world.py attempt (item_ext; EXT_ALL_ROUTES), elements"
+    worlds: [no_load]
+  content.confusable:
+    status: approximates
+    mechanisms: [discrimination]
+    how: "not set: neighbouring components' similarity (sim, up to SIM_MAX) stands; recorded for the checker"
+    approximation: "how confusable two skills are is drawn at build, not designed"
+    where: "world.py build (sim)"
+    worlds: [no_discrimination]
+
+# ---------------------------------------------------------------- population fields (intake, roadmap section 3)
+# kind: the intake kind (required, calibration, narrative, estimate). status as above. `default` by age band: the
+# value used when the designer answers "unknown"; every default is marked assumed and logged as a hole.
+population:
+  age_years:
+    kind: required
+    status: maps
+    how: "the world's learners are 8.5 at the start of year 1 and 10.5 at the end of year 2 (age() = 8.5 + 2 cycle + day/180); a mean age under 9.5 starts the design in year 1 (school day 46, target maths components 2 and 3), otherwise in year 2 (day 181, components 5 and 6)"
+    in_range: [8, 11]
+    mechanisms: [age-development]
+    # remedy class was "out of scope" until fix-queue row 107 (17 Nov): a build, and until it lands the design reports its distance from the range (compile.range_distance)
+    out_of_range_hole: {id: out-of-range-age, type: OUT-OF-RANGE, remedy_class: code fix, importance: 3,
+                        remedy: "build an age within the grade, then the sources' own ages (fix-queue row 48, gap G7; dossier: age-development, rank 29); until then the design runs capped at level 0 and reports its distance from ages 8-11 as range_uncertainty.age (row 107)"}
+  subject:
+    kind: required
+    status: maps
+    how: "school mathematics -> the maths domain; other school subjects -> their domain (calibrated mainly on maths targets); anything else is out of range"
+    in_range: [mathematics, maths, math, arithmetic, fractions, algebra]
+    # remedy class was "out of scope" until fix-queue row 107 (17 Nov)
+    out_of_range_hole: {id: out-of-range-domain, type: OUT-OF-RANGE, remedy_class: code fix, importance: 3,
+                        remedy: "build a fact or vocabulary domain with response times, effort and quitting, calibrated on an open spaced-repetition log at the target ages (hole facts-paradigm-proxy; fix-queue row 107); until then the fact-memory proxy (patterns._facts) runs, capped at level 0, and the design reports its domain tier as range_uncertainty.domain"}
+  setting:
+    kind: required
+    status: approximates
+    how: "class_led: the world as built (classes of CLASS_SIZE 25, weekly teacher refutation, peers)"
+    approximation: "self_paced and mixed run in the same class world: there is no out-of-class learner, and no learner choice of what to study (choice.py is a side model, not registered)"
+    hole_if: {values: [self_paced, mixed], id: self-paced-not-represented, type: APPROXIMATED LEVER, remedy_class: code fix, importance: 2,
+              remedy: "register choice.py's learner-choice model as a mechanism and give the world a no-class setting"}
+  language_of_instruction:
+    kind: required
+    status: hole
+    how: "no language in the model; recorded only"
+    hole_if: {not_values: [English, english], id: language-not-represented, type: UNMAPPED LEVER, remedy_class: external data, importance: 1,
+              remedy: "language of instruction has no channel; ELL and reading-load effects need a measured moderator first (board: moderator-reading-language, level 1)"}
+  prior_attainment:
+    kind: calibration
+    status: approximates
+    how: "novice: outputs on the bottom third of the cohort by general maths level at the design start; advanced: the top third; mixed: everyone. Every design also reports each third, so the answer's dependence on this field is shown"
+    approximation: "general maths level, not knowledge of THIS content"
+    default: {child_6_11: mixed}
+    default_source: "the simulated cohort as built (world.build); no TIMSS/PISA/ECLS-K norm is mapped onto it yet"
+    defaulted_hole: {id: default-prior-attainment, type: DEFAULTED POPULATION FIELD, remedy_class: external data, importance: 2,
+                     remedy: "map the cohort's level distribution onto age-band norms (TIMSS G4, ECLS-K:2011) so 'unknown' means a sourced distribution with a width"}
+  content_vs_grade:
+    kind: calibration
+    status: approximates
+    how: "see content.difficulty_vs_population"
+    default: {child_6_11: at}
+    default_source: "assumed at grade when not given"
+    defaulted_hole: {id: default-content-level, type: DEFAULTED POPULATION FIELD, remedy_class: study, importance: 2,
+                     remedy: "ask; the evaluator cannot bound it"}
+  prior_spread:
+    kind: estimate
+    status: approximates
+    how: "wide: the cohort as built; narrow: outputs on the middle half by general maths level"
+    default: {child_6_11: wide}
+    default_source: "the simulated cohort as built"
+    defaulted_hole: {id: default-prior-spread, type: DEFAULTED POPULATION FIELD, remedy_class: external data, importance: 1,
+                     remedy: "class-level spread norms by age band (e.g. TIMSS G4 within-class SD)"}
+  cohort_size:
+    kind: calibration
+    status: approximates
+    how: "fixed: CLASS_SIZE 25 (an infrastructure constant read at build and by board_chance)"
+    hole_if: {values: [one_to_one, small], id: class-size-fixed, type: APPROXIMATED LEVER, remedy_class: code fix, importance: 1,
+              remedy: "run small classes as a build-time setting and check board_chance and class norms still mean what they say"}
+  ell_share:
+    kind: calibration
+    status: hole
+    default: {child_6_11: unknown}
+    default_source: "not represented"
+    hole_if: {values: [high], id: ell-not-represented, type: UNMAPPED LEVER, remedy_class: external data, importance: 2,
+              remedy: "a reading-load moderator measured on items (board moderator-reading-language, level 1) before it can enter the model"}
+  delayed_checks_planned:
+    kind: calibration
+    status: maps
+    how: "sets which checks the report leads with; the simulator computes the delayed checks either way"
+  sequencing_control:
+    kind: calibration
+    status: approximates
+    how: "system and teacher: the harness's fixed order"
+    hole_if: {values: [learner], id: learner-sequencing-not-represented, type: UNMAPPED LEVER, remedy_class: code fix, importance: 2,
+              remedy: "learner-chosen order (choice.py, v7q5) registered as a mechanism"}
+  feedback_available:
+    kind: calibration
+    status: maps
+    how: "read with the design's feedback lever"
+  motivation_orientation:
+    kind: narrative
+    status: approximates
+    how: "the world's learners carry achievement-goal traits (mastery-approach, performance-approach); intrinsic -> outputs also shown for the top third by mastery-approach goal in maths"
+    approximation: "goal orientation is not intrinsic motivation; nothing in the model is undermined by rewards"
+    default: {child_6_11: unknown}
+    default_source: "narrative: no check run when unknown (roadmap section 3)"
+    defaulted_hole: {id: default-motivation, type: DEFAULTED POPULATION FIELD, remedy_class: study, importance: 1,
+                     remedy: "only matters with extrinsic features (leaderboards, points); measure the moderator first (board moderator-motivation, level 1)"}
+  task_interest:
+    kind: narrative
+    status: hole
+    how: "recorded for the checker"
+  stakes:
+    kind: narrative
+    status: hole
+    how: "recorded for the checker; test effort in the world reads class incentive, not the design's stakes"
+  goal_horizon:
+    kind: narrative
+    status: maps
+    how: "picks the decision check: immediate -> immediate; weeks -> 7 days; months -> 30 days"
+  stereotype_threat_context:
+    kind: narrative
+    status: hole
+    how: "recorded for the checker"
+  anxiety:
+    kind: estimate
+    status: hole
+    how: "no anxiety state in the world (grep: none); PISA 2022 anxiety x item demand is a measured moderator (board moderator-anxiety, level 3) that the simulator does not carry"
+    default: {child_6_11: unknown}
+    default_source: "not represented"
+    hole_if_features: {features: [timed, public_ranking, graded], id: anxiety-moderator-missing, type: UNMAPPED LEVER, remedy_class: code fix, importance: 3,
+                       remedy: "add an anxiety state with the measured PISA anxiety x demand and omission moderators (level 3, one source), and an anxiety output"}
+  self_efficacy:
+    kind: estimate
+    status: approximates
+    how: "maths self-concept beta; high/low -> outputs also shown for the top/bottom third by beta"
+    approximation: "self-concept is not task self-efficacy; the PISA efficacy x demand moderator (level 3) is not in the response equation"
+    default: {child_6_11: unknown}
+    default_source: "the cohort's own self-concept spread"
+  reading_level:
+    kind: estimate
+    status: hole
+    how: "no reading channel"
+
+# ---------------------------------------------------------------- outputs
+# synth: the board's synthetic-user output row; mechanisms: what carries the output in every design. A performance
+# output also rests on the mechanisms of the levers the design uses (lever_dependent: true).
+outputs:
+  immediate:        {label: "immediate check (proportion correct, 40 fresh items on the target skills)", synth: synth-performance, mechanisms: [observation-measurement], lever_dependent: true}
+  delayed_7:        {label: "check 7 days after the design ends", synth: synth-performance, mechanisms: [observation-measurement, memory-forgetting], lever_dependent: true}
+  delayed_30:       {label: "check 30 days after the design ends", synth: synth-performance, mechanisms: [observation-measurement, memory-forgetting], lever_dependent: true}
+  practice_accuracy: {label: "accuracy during the design's practice", synth: synth-performance, mechanisms: [response-and-within-task-learning], lever_dependent: true}
+  time_on_task_min: {label: "simulated minutes on practice attempts (lessons and restudy not timed)", synth: synth-difficulty-mismatch, mechanisms: [response-and-within-task-learning]}
+  completion:       {label: "share of learner-sessions not ended by quitting (completion proxy)", synth: synth-completion, mechanisms: [attribution-persistence, effort-state]}
+  disengaged_share: {label: "share of practice attempts that were rapid guesses, gaming, harvesting or protest", synth: synth-completion, mechanisms: [effort-state, help-seeking-gaming]}
+  misconception_errors: {label: "misconception errors per trap-item attempt", synth: null, mechanisms: [misconceptions]}
+  self_concept_change: {label: "change in maths self-concept over the window (SD units of the cohort)", synth: synth-motivation, mechanisms: [self-concept-comparison]}
+  belonging_change: {label: "change in maths belonging over the window", synth: synth-belonging, mechanisms: [belonging-identity]}
+  curriculum_attempts: {label: "ordinary curriculum attempts during the window (optional practice moves it)", synth: synth-completion, mechanisms: [peer-help-networks, goals-behaviour]}
+# outputs a designer may ask for that the model cannot produce
+missing_outputs:
+  anxiety: {id: no-anxiety-output, remedy_class: code fix, importance: 3, remedy: "add an anxiety state (see anxiety-moderator-missing); until then report the literature direction only (board synth-anxiety, level 1)"}
+  motivation: {id: no-motivation-output, remedy_class: study, importance: 2, remedy: "value and expectancy forms are screened, not adopted (board synth-motivation, level 1); value-achievement needs an ablation and a held-out row"}
+  enjoyment: {id: no-enjoyment-output, remedy_class: out of scope, importance: 1, remedy: "no affect beyond self-concept, value and belonging is modelled"}
+  transfer: {id: transfer-not-wired, remedy_class: code fix, importance: 1, remedy: "test_score(dist>0) exists; the evaluator v0 does not wire far-transfer checks"}
+
+# ---------------------------------------------------------------- plausible worlds
+# Each world is a set of module constants set before build in the job's own process (OVERRIDE semantics: `set`, or
+# `switch`, a clean_switches.py switch with its no-op and scope tests), an install of rival_coupling_cc's switches
+# (`coupling_switch`, discrimination v2's GC/AE arms), or a population setting applied to the warm world. `for` lists the levers it bears on; base runs for every design.
+# `status`: clean (changes only its mechanism), over-broad, incomplete, broken, parameter (a value inside a range
+# not ruled out by a source), or sensitivity (a lever-specific null this evaluator adds).
+worlds:
+  base:                {set: {}, status: clean, for: [all], note: "world.py defaults at HEAD"}
+  space_off:           {set: {SPACE_RULE: none}, status: clean, mechanism: spacing, for: [schedule], note: "consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting)"}
+  space_v7f:           {set: {SPACE_RULE: v7f}, status: clean, mechanism: spacing, for: [schedule], note: "the v7f rival spacing rule (consolidate.ABLATIONS)"}
+  kc_half_short:       {set: {KC_HALF: 97.5}, status: parameter, mechanism: memory-forgetting, for: [schedule], note: "KC_HALF / 2. constants.yaml flags KC_HALF wrong-quantity, abstract-only, off-population; the halving is a judgement, not a range from a source"}
+  kc_half_long:        {set: {KC_HALF: 390.0}, status: parameter, mechanism: memory-forgetting, for: [schedule], note: "KC_HALF x 2 (same caveat)"}
+  sp_g2_low:           {set: {SP_G2: 1.0}, status: parameter, mechanism: spacing, for: [schedule], note: "SP_G2 is unsourced (constants.yaml: judgement, citation NONE); 1 and 3 bracket the default 2 by judgement"}
+  sp_g2_high:          {set: {SP_G2: 3.0}, status: parameter, mechanism: spacing, for: [schedule], note: "as sp_g2_low"}
+  no_forgetting:       {set: {KC_HALF: 1000000.0}, status: broken, mechanism: memory-forgetting, for: [schedule], exclude_from_range: true,
+                        note: "ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range",
+                        hole: {id: no-forgetting-broken, type: BROKEN/OVER-BROAD ABLATION, remedy_class: code fix, importance: 3,
+                               remedy: "a switch inside decay_to (and _mem_decay) that skips the decay steps (ablation-specs section 3)"}}
+  no_retrieval_bonus:  {set: {RE_C: 0.0, FAIL_LEARN: 1.0}, status: clean, mechanism: response-and-within-task-learning, for: [activity.retrieval, activity.restudy], note: "ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS)"}
+  no_item_memory:      {switch: no_item_memory, status: clean, mechanism: item-memory, for: [activity.retrieval], note: "clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost"}
+  no_lesson_attachment: {switch: no_lesson_attachment, status: clean, mechanism: lesson-attachment, for: [activity.lesson], note: "clean_switches.py (ENC_FLOOR 1, BETA_LAMBDA 0): every lesson encoded, every half-life KC_HALF"}
+  no_anchor_encoding:  {coupling_switch: {AE: 0}, status: incomplete, mechanism: lesson-attachment, for: [activity.lesson], note: "rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation"}
+  no_growth_coupling:  {coupling_switch: {GC: 0}, status: clean, mechanism: coupling, for: [content.difficulty_vs_population], note: "rival_coupling_cc.install GC 0 (discrimination v2): limit() = k_tilde; the clean coupling arm (consolidate's no_coupling .05 also rescales lesson anchoring)"}
+  no_chunks:           {switch: no_chunks, status: clean, mechanism: chunking, for: [], note: "clean_switches.py (DISC_H0 0). Run by no design: the evaluator practises single components only, and chunking acts on composite items"}
+  no_load:             {set: {GAMMA_R: 0.0, GAMMA_L: 0.0}, status: clean, mechanism: cognitive-load, for: [activity.worked_example, activity.fading, content.element_interactivity], note: "ablation-specs section 1: the no_load arm"}
+  no_discrimination:   {set: {SIM_MAX: 0.0}, status: clean, mechanism: discrimination, for: [order, content.confusable], note: "consolidate.ABLATIONS"}
+  no_misconceptions:   {set: {MIS_PREV: 0.0}, status: incomplete, mechanism: misconceptions, for: [feedback.immediate_correct, feedback.refutation],
+                        note: "ablation-specs section 3: fires() still fires at about .5 at low knowledge and peers create fragments from 0",
+                        hole: {id: no-misconceptions-incomplete, type: BROKEN/OVER-BROAD ABLATION, remedy_class: code fix, importance: 2,
+                               remedy: "a gate in fires() and on MIS_PASS creation (ablation-specs section 3)"}}
+  no_known:            {set: {USE_KNOWN: 0}, status: clean, mechanism: known-state, for: [mastery], note: "consolidate.ABLATIONS; moves no held-out target (dossier)"}
+  no_goals:            {set: {GOAL_SCALE: 0.0}, status: over-broad, mechanism: goals-behaviour, for: [hints, social.leaderboard],
+                        note: "shared with help-seeking-gaming; also cuts Q_MAP (quitting) and VIS_PAP (board); incomplete (explain gate, agentic engagement)",
+                        hole: {id: no-goals-over-broad, type: BROKEN/OVER-BROAD ABLATION, remedy_class: code fix, importance: 2,
+                               remedy: "split GOAL_SCALE into one scale per claim (ablation-specs section 2)"}}
+  no_attribution:      {set: {AB_BETA: 0.0, AB_PAV: 0.0, HELP_TAU: 0.0, EFF_TAU: 0.0, EXT_VAL: 0.0, Q_RUN: 0.0, Q_AB: 0.0}, status: over-broad, mechanism: attribution-persistence, for: [completion],
+                        note: "bundles five paths and Q_RUN (quitting by error run, not attribution)",
+                        hole: {id: no-attribution-over-broad, type: BROKEN/OVER-BROAD ABLATION, remedy_class: code fix, importance: 2,
+                               remedy: "no_attribution_consequences without Q_RUN, Q_RUN as its own persistence arm (ablation-specs section 2)"}}
+  no_state:            {set: {STATE_SD: 0.0, ENGAGE_SD: 0.0}, status: over-broad, mechanism: effort-state, for: [completion], note: "bundles two paths of effort-state (reported, not failed, by the scope check)"}
+  no_self_concept_comparison: {set: {RHO_SELF: 0.0, KAPPA_SELF: 0.0, KAPPA_NEAR: 0.0}, status: clean, mechanism: self-concept-comparison, for: [social.leaderboard], note: "ablation-specs section 1 (not yet in consolidate.ABLATIONS)"}
+  no_board_norm:       {set: {VIS_COST: 0.0, VIS_PAP: 0.0}, status: sensitivity, mechanism: peer-help-networks, for: [social.leaderboard], note: "this evaluator's lever-specific null: the board's two channels off; not an ablation of record"}
+  no_quitting:         {set: {Q0: -50.0}, status: sensitivity, exclude_from_range: true, mechanism: attribution-persistence, for: [schedule, activity.retrieval, activity.restudy, mastery],
+                        note: "this evaluator's dose check: quit chance ~0 everywhere (Q0 -50), so every arm gets its planned practice (not a plausible world: shown, never counted in a range); separates a design's effect from practice lost to quitting (restudy cannot quit at all)"}
+  above_mild:          {population: {above_factor: 0.8}, status: parameter, for: [content.difficulty_vs_population], note: "content above grade, milder (knowledge of the targets x .8)"}
+  above_severe:        {population: {above_factor: 0.4}, status: parameter, for: [content.difficulty_vs_population], note: "content above grade, more severe (x .4)"}
+  # fact paradigm (out-of-range word lists): parameters of the item-memory (FSRS) rule it rests on
+  g_stab_low:          {set: {G_STAB: 1.5}, status: parameter, mechanism: item-memory, for: [facts], note: "G_STAB / 2 (judgement)"}
+  g_stab_high:         {set: {G_STAB: 6.0}, status: parameter, mechanism: item-memory, for: [facts], note: "G_STAB x 2 (judgement)"}
+
+# ---------------------------------------------------------------- catalogue patterns
+# A catalogue entry names principles, not a schedule. When an arm gives only `catalogue:`, each principle
+# expands to the default phase settings below, and every default is logged as an approximated lever.
+catalogue_defaults:
+  spacing:                  {sessions: [0, 1, 3, 7, 14]}
+  retrieval-practice:       {activity: retrieval}
+  mastery-learning:         {mastery: {criterion: 0.8, window: 4, max_attempts: 12}}
+  competition-leaderboards: {social: {leaderboard: true}, features: [public_ranking, points_for_completion]}
+  feedback-timing:          {feedback: {type: immediate_correct, timing: immediate}}
+  worked-examples:          {activity: worked_example}
+  fading:                   {assist_share: [1.0, 0.5, 0.0]}
+  interleaving:             {order: interleaved}
+
+# ---------------------------------------------------------------- code findings
+# Found while building the compiler; each is logged as a CODE DEFECT hole for any design that touches it. `workaround`:
+# the evaluator-side workaround (evaluator/workarounds.py, harness v1, 12 Nov); the hole is then labelled "worked
+# around in evaluator, fix belongs in world.py (main session)". world.py is pinned by flight 2 and is not edited.
+code_findings:
+  help-ok-conflation:
+    what: "attempt(help_ok=False) is the only per-call way to turn hints off, but the same flag gates rapid guessing, goal-driven behaviours (gaming, careless, harvest, protest) and attribution (and so err_run and quitting): `if help_ok and d in TAUGHT`. Every patterns.py harness that runs help_ok=False (sp1_spacing, il_interleaving, ld_practice, le_transfer, tf_tg) simulates learners who never rapid-guess or game and whose attributions do not move"
+    where: "world.py attempt: the help, rapid-guess and goal-behaviour blocks"
+    touched_by: [hints]
+    workaround: "attempt(hints=False) via workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True"
+    remedy_class: code fix
+    importance: 2
+    remedy: "separate a hints_ok argument from the disengagement/attribution gate, bit-identical at the defaults"
+  case-lesson-half-life:
+    what: "case_lesson (and refutation_lesson) leave a component's half-life at its build value KC_HALF, while lessons() sets KC_HALF exp(BETA_LAMBDA (A - ENC_MID)); a component taught through a harness forgets at a different base rate than one taught by the curriculum"
+    where: "world.py case_lesson vs lessons (w.half)"
+    touched_by: [activity.lesson]
+    workaround: "workarounds.lesson, lessons()'s body targeted (bit-identical to W.lessons), used for every design lesson"
+    remedy_class: code fix
+    importance: 2
+    remedy: "one lesson path with the attachment and half-life rule (see lesson-path-split)"
+  test-score-ignores-item-table:
+    what: "test_score draws fresh item difficulties (0.3 component + .6 item SD) and never reads delta_item, so a check's difficulty cannot be set and practice items and check items come from different difficulty tables"
+    where: "world.py test_score (delta drawn inside)"
+    touched_by: [content.difficulty_vs_population, checks]
+    workaround: "workarounds.test_score_items: test_score's fixed form with each item's difficulty from the world's item table (delta_item), plus an offset argument; used for every check"
+    remedy_class: code fix
+    importance: 2
+    remedy: "a difficulty offset (or an item table) argument on test_score, draw-aligned at 0"
+  restudy-split:
+    what: "restudy() trains the component and familiarity but not item stability; a harness must also call update_stability(study=True) (as p9_testing does) or restudied items carry no item memory"
+    where: "world.py restudy, update_stability"
+    touched_by: [activity.restudy]
+    workaround: "workarounds.restudy: W.restudy plus study stability on one practice item; an approximation (which item, one per restudy)"
+    remedy_class: code fix
+    importance: 1
+    remedy: "one restudy call that updates both stores"

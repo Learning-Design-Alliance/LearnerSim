@@ -1,0 +1,87 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-17 04:44:10.713488731 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-17 04:44:10.879670400 +0000
+@@ -982,7 +982,7 @@
+     idio = rng.normal(scale=IDIO_SD, size=(n, n_items)).astype(np.float32)
+     if RESP_PERSIST:
+         idio = np.random.default_rng(seed + 7710).normal(scale=resp_sd(), size=(n, n_items)).astype(np.float32)
+-    psi = rng.normal(size=(n, N_TASK_CLASSES))  # in units of the realised spread of task level; see rich_score
++    psi = PSI_SD * rng.normal(size=(n, N_TASK_CLASSES))  # in units of the realised spread of task level; see rich_score
+     w = World(rng=rng, b=b, pi=pi, h=h, x=x, cls=cls, incentive=incentive, k_tilde=k_tilde,
+                  theta=theta, beta=beta, value=value, M=M, omega=omega, delta_item=delta_item, idio=idio,
+                  last_seen=np.full((n, n_items), -999, np.int32), stab=np.zeros((n, n_items), np.float32),
+@@ -1300,6 +1300,8 @@
+     j = w.prim_of[k]
+     ok = j >= 0
+     i, j, ctx, new = i[ok], j[ok], ctx[ok], new[ok]
++    if not MIS_FIRES:  # the no_misconceptions arm (row 4): a fragment can weaken, never form or grow
++        new = np.minimum(new, w.prim[i, j, ctx])
+     delta = new - w.prim[i, j, ctx]
+     np.add.at(w.prim, (i, j, ctx), delta)
+     np.add.at(w.prim, (i, j, 1 - ctx), spill * delta)
+@@ -1496,6 +1498,11 @@
+     """Forgetting of each component's learned gain while unused, from the last call up to calendar day cal."""
+     if cal <= w.decay_cal:
+         return
++    if not FORGET:  # the no_forgetting arm (row 3): nothing decays
++        if SUMMER_USE or TWO_STORE:
++            raise NotImplementedError("FORGET 0 is built for the one-store decay without SUMMER_USE")
++        w.decay_cal = max(w.decay_cal, cal)  # = cal here; not the span anchor's statement (code_anchors.yaml)
++        return
+     if SUMMER_USE and not w.su_done:
+         c0, c1 = calendar(SUMMER_AT - 1) + 1, calendar(SUMMER_AT)
+         if w.decay_cal < c0 < cal:
+@@ -1651,6 +1658,8 @@
+ def fires(w: World, i, k, item, frac):
+     """Whether the intuitive fragment answers trap item(s) instead of the schema: a stable readout
+     threshold per learner, fragment and framing (v6c2)."""
++    if not MIS_FIRES:  # the no_misconceptions arm (row 4): no fragment reads out
++        return np.zeros(np.broadcast(np.asarray(i), np.asarray(k), np.asarray(item)).shape, bool)
+     ctx = w.item_ctx[item]
+     pr = 1 / (1 + np.exp(-MIS_K * (mis_get(w, i, k, ctx) - frac * w.sc[i, k, ctx])))
+     j = np.maximum(w.prim_of[k], 0)
+@@ -2168,7 +2177,8 @@
+         frac = w.theta[who, k] / L[who, k]
+         for c in (0, 1):  # refutation addresses the intuition in both framings
+             pk = w.prim_peak[who, w.prim_of[k], c]
+-            mis_set(w, who, k, c, np.maximum(MIS_FLOOR * pk, mis_get(w, who, k, c) * (1 - REFUTE * frac)), spill=0.0)
++            rate_t = REFUTE if REFUTE_TEACH < 0 else REFUTE_TEACH  # row 6: teaching's own rate
++            mis_set(w, who, k, c, np.maximum(MIS_FLOOR * pk, mis_get(w, who, k, c) * (1 - rate_t * frac)), spill=0.0)
+             w.sc[who, k, c] += SC_REF * (SC_MAX - w.sc[who, k, c])
+ 
+ 
+@@ -2366,7 +2376,8 @@
+     gs *= 1 - GOAL_DECAY
+     clim = w.climate[w.cls]
+     total = w.goal_trait + gs
+-    pull = GOAL_CLIMATE * (2 / (1 + np.exp(-2 * w.ident)) - 0.5)  # low identity: away from the climate
++    idf = (2 / (1 + np.exp(-2 * w.ident)) - 0.5) if CLIMATE_ID else 0.5  # CLIMATE_ID 0: identity-free (row 6)
++    pull = GOAL_CLIMATE * idf  # low identity: away from the climate
+     gs[:, :, MAP] += pull * (clim[:, None, 0] - total[:, :, MAP])
+     gs[:, :, PAP] += pull * (clim[:, None, 1] - total[:, :, PAP])
+     gs[:, :, PAV] += pull * (clim[:, None, 1] - total[:, :, PAV])
+@@ -2861,6 +2872,25 @@
+     return copy.deepcopy(w, memo)
+ 
+ 
++# Ablation arms (fix-queue rows 3-6, heavy batch H4, diag/h4_ablation_arms.py; a document not yet published
++# s2-s3). Each is bit-identical at its default; consolidate.ABLATIONS sets them.
++# FORGET 0: no forgetting at all (decay_to returns at once: recall, familiarity and every memory rival's decay);
++# half-lives are still computed by spacing and lessons, and unread. KC_HALF 1e6 was not this: spacing caps a
++# half-life at HALF_MAX and shrinks it on failure (row 3).
++FORGET = 1
++# MIS_FIRES 0: no fragment answers a trap item (fires), and none forms or grows (mis_set lets a priority fall only).
++# MIS_PREV 0 alone left fires() firing at priority 0 (row 4).
++MIS_FIRES = 1
++# PSI_SD: the spread of task-class knowledge psi at build (row 5: psi is fixed at entry since S1, so G_TASK sets
++# nothing; PSI_SD 0 is the task-class arm). The draw is made either way.
++PSI_SD = 1.0
++# REFUTE_TEACH: the weekly teacher refutation's rate; < 0 = REFUTE, which keeps discussion learning's rate (row 6).
++REFUTE_TEACH = -1.0
++# CLIMATE_ID 0: the class-climate pull on goals takes its identity-0 value for every learner (row 6: belonging's
++# consequences arm); 1: the pull rises with identity, 2 sigmoid(2 ident) - .5.
++CLIMATE_ID = 1
++
++
+ # Overrides for ablation and sensitivity runs (consolidate.py): OVERRIDE="NAME=value,NAME=value" replaces
+ # module constants after import; they are read at call time, so build() and every update see them. A
+ # name with a module prefix ("open_tasks.GEN_B=0.1") is applied by that module when it is imported.

@@ -1,0 +1,64 @@
+decided_by: David (maintainer), 11 Nov 2026, in session, on the coordinator's recommendation
+decision: 'KPa_intuitive, N2_bottom and S1_harvesters: estimand.reliability recorded as not applicable as an instrument reliability
+  (P1_gain_1101b / P1_share_1101b / P7_level_ratio precedent); the owed 1/sqrt(r) widening is withdrawn because attenuation
+  does not describe these statistics; their sampling uncertainty is carried by the uncertainty design. BF2_ratio stays owed
+  (a two-part rule needs cited ranges for numerator and denominator first). No band changed; no model value read.'
+why: The widening rule scales a band by 1/sqrt(r) for an attenuated correlation or effect size. A single item's error share,
+  an unstandardised slope on counts, and a detection prevalence are not attenuated by an unreliable scale (reliability agent
+  report, 11 Nov).
+superseded_records:
+  KPa_intuitive:
+    reliability: 'unspecified: not established. The secondary source (Bao & Redish) gives only the item shares (90% correct
+      on the physics-worded sphere item; 54% correct and 36% choosing "the upward force on the elevator by the cables is greater
+      than the downward force due to gravity" on the everyday elevator item) and no reliability. The primary paper (Steinberg
+      & Sabella 1997, Phys Teach 35, 150-155) full text was not obtained, so whether it reports one is unknown.'
+    unreported:
+    - field: estimand.reliability
+      checked_in: 'Sabella 1999 ch. 4, pp. 37-49 (Table 4-2, p. 41): no reliability for the single FCI item or the share of
+        errors'
+      consequence: the share is one multiple-choice item's error distribution in one class (N about 28); its sampling error
+        is binomial (10 of 13 errors, exact 95% [.46, .95]), and an item's own reliability is not defined
+      uncertainty: high
+      widening:
+        owed: no instrument reliability applies to one item's error share; its uncertainty is the binomial interval, to be
+          carried by the uncertainty design
+      written_by: 'claude/main session of branch a working branch (read no model value for this key)'
+      recorded: '2026-11-10T06:10:01Z'
+      blind: true
+  N2_bottom:
+    reliability: 'unspecified: not reported in source (re-checked on the full text): no reliability of the click-log count
+      is given. Near-misses only: robustness to the zero-recoding threshold (Section II.B) and footnote 7 on quartile cell
+      sizes. The existing record value stands.'
+    unreported:
+    - field: estimand.reliability
+      checked_in: checked Sec. II.A-II.D (pp. 1335-1345), Table I note (p. 1340), Figure I-II notes and footnotes 7-13. No
+        reliability of the daily correct-answer count or of the pre-change quartile assignment is given; the paper argues
+        against mean reversion because the quartile is based on 'over a month of performance' (p. 1344)
+      consequence: count noise in daily correct answers and quartile misassignment (regression to the mean for a bottom quartile
+        picked on the pre month) can move a before-after change for that quartile; the source's own time-trend control already
+        takes the q1 estimate to about zero
+      uncertainty: high
+      widening:
+        owed: a reliability (or test-retest) for daily platform correct-answer counts
+      written_by: agent:blind mapping filler (reviews/2026-11-09-mapping-fill-n2-qje.yaml; read no model value)
+      recorded: '2026-11-09T22:23:28Z'
+      blind: true
+  S1_harvesters:
+    reliability: 'unspecified: not reported in source as a reliability; Alexandron gives a 90% confidence lower bound of at
+      least 52 of the 65 certified masters (manual verification); Northcutt calls its thresholds conservative'
+    unreported:
+    - field: estimand.reliability
+      checked_in: 'Alexandron et al. 2017 Sections 2.2, 3.2, Table 1; Northcutt et al. 2016 ''Prevalence of CAMEO'', Tables
+        2-3: no reliability; Alexandron gives a 90% confidence lower bound of at least 52 of the 65 certified masters on manual
+        verification; Northcutt calls its thresholds conservative'
+      consequence: a log-detected prevalence carries detector misses (the filters are conservative, so a lower bound) and
+        binomial error, not measurement error of a scale
+      uncertainty: high
+      written_by: agent:tuned-evidence agent (sub-agent of an earlier session; read no model value for this
+        key)
+      recorded: '2026-11-10T21:31:00Z'
+      blind: true
+      pass: tuned-target mapping fill, 10 Nov (traces/registry_fill_tuned_1110.py)
+      widening:
+        owed: a detection precision and recall for the CAMEO filters against verified cases (the 90% lower bound bounds precision
+          only); neither that nor the binomial interval converts to a 1/sqrt(r) widening

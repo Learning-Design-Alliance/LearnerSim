@@ -1,0 +1,427 @@
+# Target mapping completion, batch 4 (PLAYBOOK 4.1). Written 2026-11-06 by claude/unspecified (mapping sub-agent).
+# Written from the SOURCE papers and the CODE only. No model output, trace, review, decision log or file was read.
+# targets.yaml was not edited. Each field is {value, locator, read_level}. read_level: FULL / ABSTRACT / SECONDARY / CODE.
+# "not reported in source" is an answer. "UNRESOLVED" means the source could not be reached this pass; the field stays open.
+#
+# Sources read this pass:
+#   Tetzlaff et al. 2025, Learning and Instruction 98, 102142: full text, CC BY published version from peDOCS
+#     (doi:10.25656/01:34113). FULL.
+#   Sadler et al. 2013, AERJ 50(5), 1020-1049: full text PDF (assess.ucr.edu/media/826/download, AERJ copy). FULL.
+#   Marsh, Luedtke, Nagengast, Trautwein, Abduljabbar, Abdelfattah & Jansen 2015, Learning and Instruction 35, 16-32
+#     (doi:10.1016/j.learninstruc.2014.08.005): accepted manuscript, ACU Research Bank hdl 20.500.14802/12965. FULL text,
+#     but Tables 2 and 4 are not in the manuscript. Section numbers below are the manuscript's.
+#   Fang et al. 2018, Frontiers in Psychology 9, 1569: full text (frontiersin.org), first 100,000 of 118,887 characters
+#     read (the rest is the end matter and references). FULL.
+#   Marsh & Hau 2003, American Psychologist 58(5), 364-376: abstract only (no open copy found). ABSTRACT.
+#   Moller, Pohlmann, Koller & Marsh 2009, RER 79(3): abstract values only, through a search summary. ABSTRACT/SECONDARY.
+#   Schwartz et al. 2011, JEP 103(4): NOT reached. Stanford copy fails TLS, Northeastern copy fails TLS (self-signed chain)
+#     and returns 503 to the fetcher, CiteSeerX resets the connection, Unpaywall lists no OA copy.
+#   Not read: Moller et al. 2020, Jansen et al. 2015 (named for DC1 direction only).
+
+P4_novice:
+  estimand.reliability:
+    value: "not reported in source. Only the coders' agreement is given (inter-rater reliability 94.63% for coding; Cohen's kappa .85 for the inclusion decision). No reliability of the outcome tests is coded or reported."
+    locator: "Tetzlaff et al. 2025, section 6.3 Study selection (p. 5); sections 6.2 and 6.4 code no reliability field"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "not reported in source. Inclusion criterion 3 needs only 'some form of quantitative learning outcome that was measured after learners received instruction'. Test timing (immediate or delayed) is neither coded nor a moderator. The moderators are educational status, content domain and how prior knowledge was assessed."
+    locator: "Tetzlaff et al. 2025, section 6.2 criterion 3 (p. 4); section 6.4 moderator list (p. 5)"
+    read_level: FULL
+  harness.mismatches (to add):
+    - field: timing_lag
+      harness: "post-probe straight after 15 school days, with 4 assisted or unassisted attempts on the unit each day; probe of 10 repetitions with learn=False"
+      source: "not reported in source (any outcome measured after instruction)"
+      handling: declared
+      locator: "patterns.py p4_assistance (l.1838-1862); Tetzlaff 2025 section 6.2 criterion 3"
+      read_level: CODE
+  notes:
+    - "Also seen in the full text (fields already filled; given so the record can be raised from ABSTRACT): low prior knowledge d = 0.505, 95% CI [0.260, 0.750], k = 88, j = 60, I2 = 90.87% (section 7.2, p. 6). The SMD comes from the post-instruction means, SDs and ns of the four Prior Knowledge x Assistance cells. No gain score or pretest adjustment is described (section 6.4). The estimator is metafor 4.60 in R 4.3.3 with clubSandwich cluster-robust SEs for effect sizes nested in studies (section 6.4). Table 1: primary education j(k) = 2(4), low prior knowledge estimate -0.29 [-0.84, 0.27] (p. 6). Prior knowledge was measured, experimentally induced, or assumed from demographic group such as grade level or field of study (section 6.2 criterion 2; section 6.4)."
+    - "Harness d (patterns.py d_between, l.257-258): difference in post-probe means over the square root of the mean of the two arms' variances (ddof 1), among learners at or below the pre-probe's 1/3 quantile."
+
+TG_routine:
+  harness.mismatches[3].source:
+    value: "UNRESOLVED: when the word-problem posttest was given relative to instruction in Schwartz et al. 2011 Experiments 1 and 2 could not be read. The full text was unreachable this pass (TLS failure or 503 on every open copy found). Not set to 'not reported in source', because the source was not read."
+    locator: "Schwartz, Chase, Oppezzo & Chin 2011, JEP 103(4), 759-775, Method sections of Experiments 1 and 2 (not reached)"
+    read_level: SECONDARY
+  harness side (confirmed from code, for the same mismatch row):
+    value: "invent or tell lesson on maths component 7, then 4 (invent) or 6 (tell) cued CR practice attempts, then 5 school days, then a fixed-form routine test (form 6110, dist 0) on that component; TG_routine = mean(invent) - mean(tell)"
+    locator: "patterns.py tf_tg l.1118-1146 (TG block l.1129-1143)"
+    read_level: CODE
+
+TK_trap:
+  estimand.reliability:
+    value: "KR-20 for the 20 common items: 0.53 at pretest, 0.64 at midyear, 0.71 at posttest"
+    locator: "Sadler et al. 2013, Instrument, p. 1031"
+    read_level: FULL
+  estimand.controls:
+    value: "Student grade, gender, highest parental education, race, half or full year between pre- and posttest, the student's math and reading items, and the student's pretest score on the item as baseline. Item difficulty (overall proportion correct) is a covariate in place of a random item factor. Table 3 adds the interactions pretest-by-item x teacher knowledge, pretest x reading and math, and item difficulty x pretest."
+    locator: "Sadler et al. 2013, Inferential Modeling, p. 1032 and p. 1033; Table 3 (Item-Level Hierarchical Logistic Regression Model Results)"
+    read_level: FULL
+  estimand.estimator:
+    value: "Item-level hierarchical logistic regression (SAS 9.2 PROC GLIMMIX): item scores within students within classrooms. Teacher SMK and KOSM are 0/1 dummies per item. Coefficients are converted to probabilities of a correct posttest response, then to a gain in SD units of the 20-item pretest. A random item factor failed to compute."
+    locator: "Sadler et al. 2013, Inferential Modeling, pp. 1032-1033; Results, p. 1038 (conversion to gain ES)"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: "observed: binary item scores (0/1) are the dependent variable. The authors chose item level over a test-level latent or total score."
+    locator: "Sadler et al. 2013, Inferential Modeling, p. 1032 ('Each item in an assessment is seen as contributing to an estimate of some underlying latent variable. However, we are interested in ... specific holes in knowledge')"
+    read_level: FULL
+  corrections to filled fields (source now read in full; targets.yaml has abstract-only values):
+    population_age:
+      value: "Students of 181 grade 7-8 physical science teachers; 78% grade 8, 22% grade 7; N = 9,556 with two or three tests and demographics"
+      locator: "Sadler et al. 2013, Sample, pp. 1026-1027"
+      read_level: FULL
+    timing_lag:
+      value: "Pretest at the start of the school year, then a midyear test and/or a year-end test. The posttest is the year-end score, or the midyear score when that is the only one; timing is a control variable (half or full year)."
+      locator: "Sadler et al. 2013, Sample, p. 1028; Inferential Modeling, p. 1032"
+      read_level: FULL
+    unit:
+      value: "gain from pretest to posttest in SD units of the 20-item pretest, from the model's predicted probabilities"
+      locator: "Sadler et al. 2013, p. 1033 and p. 1038"
+      read_level: FULL
+    contrast:
+      value: "Misconception items (12 of 20, where more than half of incorrect students chose one wrong answer): teachers with SMK and KOSM against teachers with SMK only. The SMK-plus-KOSM advantage is reported as significant for high-nonscience students; low-nonscience students show no significant gain on misconception items in any teacher-knowledge category."
+      locator: "Sadler et al. 2013, Inferential Modeling, p. 1032 (item classes); Results text and Figure 2, p. 1038"
+      read_level: FULL
+  harness.mismatches (to add):
+    - field: controls
+      harness: "No covariates. Teacher knowledge is drawn at random per class x component (w.teacher_knows = rng.random((n_cls, K)) < TEACHER_KNOWS), so the contrast is unconfounded by construction."
+      source: "Observational. Pretest, demographics, math/reading, timing and item difficulty are adjusted for (p. 1032)."
+      handling: declared
+      locator: "patterns.py tk_teacher l.845-862; world.py l.997 and l.2410"
+      read_level: CODE
+    - field: estimator
+      harness: "Mean accuracy difference (proportion correct) on trap items, knows minus not, averaged over misconception components; no model"
+      source: "Item-level hierarchical logistic regression converted to a gain effect size in pretest SD units"
+      handling: declared
+      locator: "patterns.py tk_teacher l.845-862; Sadler 2013 pp. 1032-1033"
+      read_level: CODE
+    - field: contrast (moderation)
+      harness: "all simulated learners pooled"
+      source: "KOSM advantage reported for high-nonscience students; none significant for low-nonscience students on misconception items"
+      handling: declared
+      locator: "Sadler 2013 p. 1038, Figure 2"
+      read_level: FULL
+    - field: reliability
+      harness: "harness instrument instrument('TK') (patterns.py l.148-150); its reliability is not computed in tk_teacher"
+      source: "KR-20 .53 / .64 / .71"
+      handling: declared
+      locator: "patterns.py l.148-150, l.845-862; Sadler 2013 p. 1031"
+      read_level: CODE
+
+# ---- self-concept calibration rows (shared harness: explore_selfconcept.stats) ----
+# Code read (CODE): explore_selfconcept.py wave() l.37-44, stats() l.70-96, observed() l.99-101, main() l.104-122.
+# Waves are at day W.SUMMER_AT = 180 (end of school year 1) and at the end of year 2 (world.py l.368, l.377). tests = z-scored
+# W.test_score per taught domain (maths, science, verbal, history; 40 fresh items each, world.py l.2500). sc = z(beta)
+# ('latent') or observed(): z(z(beta) + N(0, sqrt((1-.85)/.85))) at REL = .85 ('observed'). Class of 25 (world.py l.361).
+# Readout scored: year1.observed.<key> (score_v8f.py l.45; score_v8h.py l.113-115 for BF1/BF2; score_flight1.py l.222-223).
+# DC1_near is restated on year1.latent with band (-.06, .08) in score_flight1.py l.67 / score_v8h.py l.116 (not this key's
+# band (-.03, .10) from targets.V8F_SC_ROWS l.130). DC2_far and DC2_gap appear in score_flight1/v8h calib_rows only through
+# V8F_SC_ROWS falling through (not scored there); score_v8f.py l.45 scores them on year1.observed.
+
+BF1_context:
+  source.locator:
+    value: "Fang et al. 2018, Results: overall random-effects beta = -0.28, 95% CI [-0.32, -0.24], Z = -13.84, k = 56 effect sizes from 33 studies, N = 1,276,838, Q(55) = 25,478.88, I2 = 99.78%. Moderator 'age' (Q(3) = 7.86, p < .05): primary -0.21 (k 9), middle -0.28 (k 20), high -0.32 (k 25), college -0.23 (k 2). Marsh & Hau 2003 abstract: school-average achievement effect negative in all 26 countries, M beta = -.20, SD = .08."
+    locator: "Fang 2018 Results (overall effect; moderator analysis by age group); Marsh & Hau 2003 abstract"
+    read_level: FULL
+  source.read_level:
+    value: "FULL (Fang 2018); ABSTRACT (Marsh & Hau 2003)"
+    locator: "as above"
+    read_level: FULL
+  estimand.unit:
+    value: "Multilevel regression coefficient (beta) of class- or school-average achievement on academic self-concept, analysed as Fisher Z and back-transformed. Whether coefficients were standardised in each primary study is not reported in source."
+    locator: "Fang 2018 Method (effect size coding; Table 1 lists original coefficient and transformed ES)"
+    read_level: FULL
+  estimand.reliability:
+    value: "not reported in source (no reliability coded for achievement or self-concept measures)"
+    locator: "Fang 2018 Method (coding scheme)"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "not reported in source as a moderator. For studies with repeated measures, the last measurement was used; some included studies are longitudinal; no lag analysis. Marsh & Hau 2003: PISA 2000 cross-section (lag not stated in the abstract)."
+    locator: "Fang 2018 Method (coding of repeated measurements)"
+    read_level: FULL
+  estimand.contrast:
+    value: "class- or school-average achievement, holding individual achievement constant (the 'classic model', inclusion criterion 2). The comparison target (class or school) is coded."
+    locator: "Fang 2018 Method, inclusion criteria 2-4"
+    read_level: FULL
+  estimand.controls:
+    value: "individual achievement (by inclusion criterion). Further covariates in the primary studies are not coded or listed."
+    locator: "Fang 2018 Method, inclusion criteria"
+    read_level: FULL
+  estimand.estimator:
+    value: "Random-effects meta-analysis in Comprehensive Meta-Analysis v3 on Fisher Z; mixed-effects models for moderators; dependence among effect sizes from one study or team not modelled (the authors suggest a multilevel approach as future work)"
+    locator: "Fang 2018 Method (data analysis) and Discussion (limitations)"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: "not reported in source (coefficients described only as multilevel regression coefficients; no latent-versus-manifest moderator)"
+    locator: "Fang 2018 Method and Results"
+    read_level: FULL
+  estimand.instrument (refines catalogue code):
+    value: "Achievement instrument type not coded. 39 of 56 effect sizes come from large-scale assessments (PISA, TIMSS and others), 17 from independent data collections. Self-concept domain coded as general, verbal or STEM. Marsh & Hau 2003: PISA 2000 achievement tests and a common self-concept instrument."
+    locator: "Fang 2018 Method (coding) and Results; Marsh & Hau 2003 abstract"
+    read_level: FULL
+  harness.statistic:
+    value: "Year-1 wave, observed readout. For each of the 4 taught domains j: OLS of observed SC_j on [z test_j, class mean of z test_j over the learner's class of 25, self included]. BF1_context = mean over domains of the class-mean coefficient."
+    locator: "explore_selfconcept.py stats l.88-92; readout year1.observed (score_v8h.py l.113-115)"
+    read_level: CODE
+  harness.mismatches:
+    - field: estimator
+      harness: "single-level OLS with a manifest class-mean contextual term, the class mean including the learner"
+      source: "multilevel regression coefficients pooled by random-effects meta-analysis"
+      handling: declared
+      locator: "explore_selfconcept.py l.88-92; Fang 2018 Method"
+      read_level: CODE
+    - field: contrast
+      harness: "class average (class of 25)"
+      source: "class or school average (Marsh & Hau 2003: school average)"
+      handling: declared
+      locator: "explore_selfconcept.py l.89; world.py l.361; Fang 2018 inclusion criterion 4"
+      read_level: CODE
+    - field: population_age
+      harness: "simulated cohort, end of school year 1"
+      source: "primary to college pooled (primary -0.21, k 9); Marsh & Hau age 15"
+      handling: declared
+      locator: "Fang 2018 Results (age moderator)"
+      read_level: FULL
+    - field: instrument
+      harness: "40 fresh-item domain tests (W.test_score), z-scored"
+      source: "mostly large-scale assessments, instrument type not coded"
+      handling: declared
+      locator: "explore_selfconcept.py l.39; world.py l.2500"
+      read_level: CODE
+    - field: observed_or_latent
+      harness: "observed SC at simulated reliability .85 (observed(), REL = .85)"
+      source: "not reported in source"
+      handling: declared
+      locator: "explore_selfconcept.py l.21, l.99-101"
+      read_level: CODE
+    - field: unit
+      harness: "standardised coefficient, SC SD per individual-level test SD, averaged over 4 domains"
+      source: "beta via Fisher Z, standardisation per study not reported; domain-coded"
+      handling: declared
+      locator: "explore_selfconcept.py l.88-92"
+      read_level: CODE
+    - field: timing_lag
+      harness: "test and SC read at the same moment (day 180)"
+      source: "not reported in source (last wave used where repeated)"
+      handling: declared
+      locator: "explore_selfconcept.py l.104-115"
+      read_level: CODE
+
+BF2_ratio:
+  estimand.unit:
+    value: "dimensionless ratio, contextual coefficient over individual coefficient. No source prints it; it is derived across sources."
+    locator: "Fang 2018 Results (contextual beta only; the individual-achievement coefficient is not reported)"
+    read_level: FULL
+  estimand.instrument:
+    value: "numerator: as BF1 (instrument type not coded; mostly large-scale assessments). Denominator: I/E meta-analysis achievement measures (Moller 2009; instrument detail not read)."
+    locator: "Fang 2018 Method; Moller et al. 2009 abstract"
+    read_level: SECONDARY
+  estimand.reliability:
+    value: "not reported in source (Fang 2018); Moller 2009 not read beyond abstract"
+    locator: "Fang 2018 Method"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "not reported in source (as BF1)"
+    locator: "Fang 2018 Method"
+    read_level: FULL
+  estimand.contrast:
+    value: "Numerator: class/school-average achievement holding individual achievement constant (Fang). Denominator: matching achievement -> self-concept paths from the I/E model, maths .61 and verbal .49 (Moller 2009 abstract, 69 data sets, N = 125,308), where the path holds the other domain's achievement constant, not the class average."
+    locator: "Fang 2018 inclusion criteria; Moller et al. 2009 abstract"
+    read_level: SECONDARY
+  estimand.controls:
+    value: "Numerator: individual achievement. Denominator: other-domain achievement (I/E model). Different control sets."
+    locator: "as above"
+    read_level: SECONDARY
+  estimand.estimator:
+    value: "ratio of two pooled estimates from different meta-analyses (Fang: random-effects on Fisher Z; Moller: meta-analytic path analysis). No source estimates the ratio or its SE within one model."
+    locator: "Fang 2018 Method; Moller 2009 abstract"
+    read_level: SECONDARY
+  estimand.observed_or_latent:
+    value: "not reported in source (Fang); Moller 2009 not read beyond abstract"
+    locator: "Fang 2018 Method"
+    read_level: FULL
+  harness.statistic:
+    value: "Year-1 wave, observed readout: BF2_ratio = mean over 4 domains of the class-mean coefficient / mean over 4 domains of the own-test coefficient, both from the same OLS of observed SC_j on [z test_j, class mean of z test_j]. The own-test coefficient is the within-class individual effect controlling the class mean."
+    locator: "explore_selfconcept.py stats l.88-92"
+    read_level: CODE
+  harness.mismatches:
+    - field: contrast
+      harness: "both coefficients from one model; denominator = individual effect controlling class average"
+      source: "numerator and denominator from different studies and models; denominator = I/E matching path controlling the other domain's achievement"
+      handling: declared
+      locator: "explore_selfconcept.py l.88-92; Fang 2018; Moller 2009 abstract"
+      read_level: CODE
+    - field: estimator
+      harness: "ratio of means over domains (mean ctx / mean ind), one OLS per domain"
+      source: "ratio of two pooled meta-analytic estimates (derived, not printed)"
+      handling: declared
+      locator: "explore_selfconcept.py l.92"
+      read_level: CODE
+    - field: observed_or_latent
+      harness: "observed SC at reliability .85; attenuation largely cancels in the ratio (same outcome in both coefficients)"
+      source: "not reported in source"
+      handling: declared
+      locator: "explore_selfconcept.py l.99-101"
+      read_level: CODE
+    - field: population_age
+      harness: "simulated cohort, end of year 1"
+      source: "as BF1 (pooled ages); Moller 2009 ages not read"
+      handling: declared
+      locator: "Fang 2018 Results"
+      read_level: FULL
+    - field: instrument
+      harness: "40 fresh-item domain tests"
+      source: "as BF1; I/E studies not read"
+      handling: declared
+      locator: "world.py l.2500"
+      read_level: CODE
+
+DC1_near:
+  source.locator:
+    value: "Marsh et al. 2015 Study 1, section 6.2: mean of the 8 near paths -0.014 (SE .017) with no controls, -0.002 with the 4 covariates. Study 2, section 9.2.2: mean of the 12 near self-concept paths +0.048 (SE .017); +0.086 when restricted to the four most extreme scales (German, English, math, physics). Tables 2 and 4 are not in the manuscript."
+    locator: "Marsh et al. 2015 accepted manuscript, sections 6.2 (pp. 10-11) and 9.2.2 (pp. 19-20)"
+    read_level: FULL
+  source.read_level:
+    value: "FULL (accepted manuscript text; Tables 2 and 4 not in it). Moller 2020 and Jansen 2015 not read."
+    locator: "ACU Research Bank hdl 20.500.14802/12965"
+    read_level: FULL
+  estimand.unit: &dc_unit
+    value: "SEM path coefficient from a domain's achievement (grade) to a non-matching latent self-concept factor, averaged over the near (or far) paths with Mplus model constraints. Standardisation is not stated in the manuscript text."
+    locator: "Marsh 2015 sections 4.1.3 and 6.2"
+    read_level: FULL
+  estimand.instrument: &dc_instr
+    value: "Achievement: grades on the midterm report card, coded so that high = better. Self-concept: 3 parallel-worded items per domain on a 4-point Likert scale in Study 1 (5 domains: German, English, second foreign language, math, biology). Study 2 used 2 self-concept items plus 1 cross-loading homework item per domain (6 domains: German, English, history, biology, math, physics)."
+    locator: "Marsh 2015 sections 4.1.2 (Study 1) and 8.1.1 (Study 2)"
+    read_level: FULL
+  estimand.reliability: &dc_rel
+    value: "Study 1 self-concept: coefficient alpha .79 to .85 across the five domains. Study 2 self-concept reliability is not reported in the manuscript text (KR-20 .92 is given only for the cognitive-ability covariate). Grade reliability: not reported in source."
+    locator: "Marsh 2015 sections 4.1.2 and 8.1.1"
+    read_level: FULL
+  estimand.timing_lag: &dc_time
+    value: "Self-concept surveyed in class near the end of the school year; grades from the midterm report card, used as 'prior achievement'. The exact interval is not reported in source."
+    locator: "Marsh 2015 sections 4.1.1-4.1.2 and 8.1-8.1.1"
+    read_level: FULL
+  estimand.contrast:
+    value: "Near path: achievement in one domain to self-concept in a different domain of the same category (verbal-verbal or math/science-math/science), holding all other domains' achievement in the same SEM"
+    locator: "Marsh 2015 sections 4 (opening) and 6.2; 9.2.2 for Study 2"
+    read_level: FULL
+  estimand.controls: &dc_ctrl
+    value: "Two versions are reported. With no controls: all domains' achievement in one SEM. With controls: Study 1 adds home language, gender, age and year in school; Study 2 adds gender, age, year in school, track (2 dummies) and cognitive ability. The headline means quoted are the no-control ones."
+    locator: "Marsh 2015 sections 4.1.2, 6.2, 8.1.1, 9.2.2"
+    read_level: FULL
+  estimand.estimator: &dc_est
+    value: "CFA and SEM in Mplus 7.11, robust ML (MLR), design-based correction for clustering of students in classes (51 classes in Study 1), FIML for missing data; near/far/matching means and differences tested with the 'model constraint' function. Not a multilevel (two-level) model."
+    locator: "Marsh 2015 sections 4.1.3 and 8.1.2"
+    read_level: FULL
+  estimand.observed_or_latent: &dc_lat
+    value: "latent self-concept factors (with item method factors for parallel wording); achievement is manifest (single grade per domain)"
+    locator: "Marsh 2015 sections 5, 6.2 ('five latent ASC factors') and 9.1"
+    read_level: FULL
+  harness.statistic:
+    value: "Year-1 wave. For each of the 4 taught domains j: OLS of SC_j on all 4 z-scored domain tests. near_j = coefficient of the family partner's test (maths<->science, verbal<->history). DC1_near = mean of near_j over the 4 domains. Read on year1.observed (score_v8f.py l.45); restated on year1.latent with band (-.06, .08) in score_flight1.py l.67."
+    locator: "explore_selfconcept.py stats l.70-81; world.py FAMILY l.526"
+    read_level: CODE
+  harness.mismatches: &dc_mm
+    - field: instrument
+      harness: "40 fresh-item domain tests (W.test_score). Grade readouts exist only as report-only blocks (observed_grades, observed_teacher_grade)."
+      source: "midterm report-card grades"
+      handling: declared
+      locator: "explore_selfconcept.py l.39, l.47-67, l.116-121; Marsh 2015 sections 4.1.2, 8.1.1"
+      read_level: CODE
+    - field: timing_lag
+      harness: "test and SC read at the same moment (day 180)"
+      source: "midterm grades predicting self-concept near the end of the year"
+      handling: declared
+      locator: "explore_selfconcept.py l.104-115"
+      read_level: CODE
+    - field: estimator
+      harness: "single-level OLS on manifest z-scores, one regression per SC domain"
+      source: "latent-variable SEM (MLR, cluster-corrected SEs, FIML) with model-constraint means"
+      handling: declared
+      locator: "explore_selfconcept.py l.24-26, l.70-81"
+      read_level: CODE
+    - field: observed_or_latent
+      harness: "scored readout is observed SC (z(beta) + noise at REL .85); the latent restatement uses z(beta)"
+      source: "latent SC factors"
+      handling: declared
+      locator: "explore_selfconcept.py l.21, l.99-101, l.115"
+      read_level: CODE
+    - field: contrast
+      harness: "4 domains, one near partner each (4 near and 8 far paths)"
+      source: "Study 1: 5 domains, 8 near / 12 far paths. Study 2: 6 domains, 12 near / 18 far."
+      handling: declared
+      locator: "explore_selfconcept.py l.72-77; world.py l.526; Marsh 2015 sections 6.2, 9.2.2"
+      read_level: CODE
+    - field: controls
+      harness: "no covariates"
+      source: "no-control and covariate-controlled versions both reported"
+      handling: declared
+      locator: "explore_selfconcept.py l.73"
+      read_level: CODE
+    - field: population_age
+      harness: "simulated cohort, end of school year 1"
+      source: "German students: Study 1 grades 7 and 10, ages 12-18, M 14.24 (N 1,140, 51 classes, Gymnasium only). Study 2 grades 8 and 9, M age 14.7 (N 511, three tracks)."
+      handling: declared
+      locator: "Marsh 2015 sections 4.1.1 and 8.1"
+      read_level: FULL
+    - field: unit
+      harness: "standardised partial OLS coefficients (both sides z-scored)"
+      source: "SEM path coefficients; standardisation not stated in text"
+      handling: declared
+      locator: "explore_selfconcept.py l.24-26, l.39"
+      read_level: CODE
+
+DC2_far:
+  source.locator:
+    value: "Marsh et al. 2015 Study 1, section 6.2: mean of the 12 far paths -0.080 (SE .010) with no controls, -0.073 with controls. Classic I/E far paths: -0.162 (SE .023), with controls -0.135 (section 6.1). Study 2, section 9.2.2: mean of the 18 far self-concept paths -0.055 (SE .010); -0.116 for the four most extreme scales. Classic I/E Study 2: -0.143 (SE .036) (section 9.2.1)."
+    locator: "Marsh 2015 accepted manuscript, sections 6.1-6.2 (pp. 10-11), 9.2.1-9.2.2 (pp. 19-20)"
+    read_level: FULL
+  source.read_level:
+    value: "FULL (accepted manuscript text; Tables 2 and 4 not in it)"
+    locator: "ACU Research Bank hdl 20.500.14802/12965"
+    read_level: FULL
+  estimand.unit: *dc_unit
+  estimand.instrument: *dc_instr
+  estimand.reliability: *dc_rel
+  estimand.timing_lag: *dc_time
+  estimand.contrast:
+    value: "Far path: achievement in one category (verbal or math/science) to self-concept in a domain of the other category, holding all other domains' achievement in the same SEM"
+    locator: "Marsh 2015 sections 4 (opening), 6.2, 9.2.2"
+    read_level: FULL
+  estimand.controls: *dc_ctrl
+  estimand.estimator: *dc_est
+  estimand.observed_or_latent: *dc_lat
+  harness.statistic:
+    value: "Year-1 wave, observed readout. For each of the 4 domains j: OLS of SC_j on all 4 z-scored tests. far_j = mean of the coefficients of the two domains that are neither j nor its family partner. DC2_far = mean of far_j over the 4 domains."
+    locator: "explore_selfconcept.py stats l.70-81; score_v8f.py l.45 (year1.observed)"
+    read_level: CODE
+  harness.mismatches: *dc_mm
+
+DC2_gap:
+  source.locator:
+    value: "Marsh et al. 2015 Study 1, section 6.2: near minus far difference +0.066 (SE .017), 'highly significant'. Study 2, section 9.2.2: the near-far difference is called significant, but no number is printed. From the printed means it is .048 - (-.055) = .103 (our arithmetic from printed rounded means; no SE)."
+    locator: "Marsh 2015 accepted manuscript, sections 6.2 (p. 11) and 9.2.2 (p. 20)"
+    read_level: FULL
+  source.read_level:
+    value: "FULL (accepted manuscript text; Tables 2 and 4 not in it)"
+    locator: "ACU Research Bank hdl 20.500.14802/12965"
+    read_level: FULL
+  estimand.unit: *dc_unit
+  estimand.instrument: *dc_instr
+  estimand.reliability: *dc_rel
+  estimand.timing_lag: *dc_time
+  estimand.contrast:
+    value: "mean near path minus mean far path (assimilation versus contrast), within one SEM"
+    locator: "Marsh 2015 sections 6.2, 9.2.2"
+    read_level: FULL
+  estimand.controls: *dc_ctrl
+  estimand.estimator:
+    value: "As DC1/DC2: Mplus MLR SEM with cluster correction and FIML. The difference and its SE come from the 'model constraint' function (Study 1); for Study 2 only significance is stated."
+    locator: "Marsh 2015 sections 4.1.3, 6.2, 9.2.2"
+    read_level: FULL
+  estimand.observed_or_latent: *dc_lat
+  harness.statistic:
+    value: "Year-1 wave, observed readout: DC2_gap = mean over domains of near_j minus mean over domains of far_j (same regressions as DC1_near and DC2_far)"
+    locator: "explore_selfconcept.py stats l.79-80; score_v8f.py l.45"
+    read_level: CODE
+  harness.mismatches: *dc_mm

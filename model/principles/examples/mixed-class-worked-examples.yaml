@@ -1,0 +1,29 @@
+# Example 3: a mixed-attainment secondary class learning algebra procedures: worked examples with self-explanation
+# prompts, then fading, then mixed practice of confusable problem types, then a mastery check. No delayed check is
+# planned; the goal's horizon, the share of English learners and reading level are unknown.
+pattern:
+  name: "Worked examples, fading, mixed practice, mastery check"
+  phases:
+    - {name: "Study examples", principles: [worked-examples, self-explanation, split-attention]}
+    - {name: "Completion problems", principles: [fading, scaffolding]}
+    - {name: "Mixed practice", principles: [interleaving, retrieval-practice]}
+    - {name: "Unit check and correction", principles: [mastery-learning, feedback-type]}
+intake:
+  age_band: adolescent
+  setting: class_led
+  time_available: weeks
+  subject: algebra
+  language_of_instruction: English
+  prior_attainment: mixed
+  prior_spread: wide
+  content_vs_grade: at
+  content_type: procedures
+  content_confusable: "yes"
+  element_interactivity: high
+  delayed_checks_planned: "no"
+  feedback_available: immediate
+  cohort_size: large
+  stakes: graded
+  goal_horizon: unknown
+  ell_share: unknown
+  reading_level: unknown

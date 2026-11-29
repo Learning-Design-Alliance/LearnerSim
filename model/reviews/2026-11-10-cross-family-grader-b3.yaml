@@ -1,0 +1,68 @@
+# Cross-family blind grades (PROCESS §47); cross_family_grade.py
+model: openai/gpt-6-sol
+grades:
+- key: IL1_d1
+  kind: age_match_staged
+  clause: dir
+  grade: hazy
+  codes:
+  - AGE
+  - N
+  band_adequacy: adequate
+  basis: The record reports a positive 1-day effect in Rohrer et al. (2015), d = .42, 95% CI [.07, .77], from 126 seventh graders, nearly all
+    age 12. The target is ages 8.5–10.5, and the staged age search found no printed on-age estimate; the cited meta-analysis does not establish
+    an age-appropriate replication.
+  numbers_checked: agree
+  lifts: N,AGE
+  read_level: PARTIAL
+  read_note: 2 of 3 papers
+  graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
+  model_family: openai
+  served_model: openai/gpt-6-sol
+  provider: Azure
+  graded_at: '2026-11-10T05:16:02Z'
+  blind: true
+  regrade: true
+- key: IL1_d1
+  kind: age_match_staged
+  clause: size
+  grade: hazy
+  codes:
+  - AGE
+  - N
+  band_adequacy: adequate
+  basis: The record gives Rohrer et al.’s 1-day d = .42, 95% CI [.07, .77]; its point estimate falls in the proposed [0.2, 0.7] band, but its
+    interval extends beyond both ends. The participants were nearly all age 12, and the staged item found no printed estimate for the target ages.
+  numbers_checked: agree
+  lifts: N,AGE
+  read_level: PARTIAL
+  read_note: 2 of 3 papers
+  graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
+  model_family: openai
+  served_model: openai/gpt-6-sol
+  provider: Azure
+  graded_at: '2026-11-10T05:16:02Z'
+  blind: true
+  regrade: true
+- key: IL1_d1
+  kind: age_match_staged
+  clause: interaction
+  grade: hazy
+  codes:
+  - QUAL
+  - AGE
+  band_adequacy: no-band
+  basis: The record says delay was randomized within class but prints no 30-day effect or interval for the 30-day-versus-1-day contrast. Its participants
+    were nearly all age 12, and the staged item supplies no on-age estimate, so the claimed increase with delay is not established for the target
+    population.
+  numbers_checked: agree
+  lifts: AGE
+  read_level: PARTIAL
+  read_note: 2 of 3 papers
+  graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
+  model_family: openai
+  served_model: openai/gpt-6-sol
+  provider: Azure
+  graded_at: '2026-11-10T05:16:02Z'
+  blind: true
+  regrade: true

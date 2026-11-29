@@ -1,0 +1,91 @@
+# The name check, the fast tier, the state-estimator smoke test and the contributor checks, on every push and pull
+# request. A pull request's label change re-runs only the band-review check (the other jobs skip on `labeled` and
+# `unlabeled`, which change no file).
+name: ci
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+permissions:
+  contents: read
+jobs:
+  namecheck:
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+      - name: Name check (tools/namecheck.py; its rules are the NAMECHECK_PATTERNS secret, never in the repository)
+        env:
+          RULES: ${{ secrets.NAMECHECK_PATTERNS }}
+        run: |
+          rules="$(mktemp)"
+          printf '%s\n' "$RULES" > "$rules"
+          NAMECHECK_PATTERNS="$rules" python3 tools/namecheck.py .
+      - name: Target registry read whole (tools/check_targets_reads.py)
+        run: python3 tools/check_targets_reads.py
+  fast-tier:
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions
+        run: python3 -m pip install -r model/requirements.txt
+      - name: Fast tier (checks/README.md)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/fast_tier.py
+      - name: The mechanism registry's provisional-rung rule (D0019; model/test_mechanisms_registry.py)
+        working-directory: model
+        run: python3 test_mechanisms_registry.py
+      - name: The mechanism registry against the code (subsystems.json is generated here, 2 MB, never committed)
+        working-directory: model
+        run: |
+          python3 subsystems.py --export
+          python3 mechanisms_registry.py --check
+  state-estimator-smoke:
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions
+        run: python3 -m pip install -r model/requirements.txt
+      - name: State-estimator smoke test, small configuration (checks/estimator_smoke.py; the estimator is named in checks/state-estimator.yaml)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/estimator_smoke.py
+  contributor-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+        with:
+          fetch-depth: 0  # the order of commits is what the pre-registration and band-review checks read
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install PyYAML (the pinned version)
+        run: python3 -m pip install "$(grep -i '^pyyaml==' model/requirements.txt)"
+      - name: Band, target and check edits carry the band-review label (tools/check_band_review.py; D0028)
+        run: python3 tools/check_band_review.py
+      - name: Pre-registration committed before any result (tools/check_prereg.py; D0028)
+        if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+        run: python3 tools/check_prereg.py
+      - name: Cited figures against learning-wiki, REPORT-ONLY until the reference field lands (tools/check_wiki_refs.py; D0028)
+        if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+        run: python3 tools/check_wiki_refs.py
+      - name: The wiki-reference check's own tests, on a synthetic learning-wiki (checks/test_check_wiki_refs.py)
+        if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+        run: python3 checks/test_check_wiki_refs.py
+      - name: Steward kit rehearsal on its synthetic file (steward/run.py)
+        if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+        run: |
+          python3 steward/run.py validate steward/example-synthetic.json
+          python3 steward/run.py floor steward/example-synthetic.json --verdicts steward/verdicts.example.json | grep -q '"FLOOR PASS"'

@@ -1,0 +1,49 @@
+name: Rung C1 - review a mechanism
+description: 'Supply the evidence for rung C1: written rivals, a null, a falsification signature, conditions.'
+title: 'C1: <mechanism id> - <what>'
+labels:
+- rung:C1
+- kind:mechanism-rung
+body:
+- type: markdown
+  attributes:
+    value: '**C1 needs:** written rivals, a null, a falsification signature, conditions.
+
+
+      Write or revise the mechanism''s C1 review: its rivals (each with the prediction that tells it apart), its null model,
+      its falsification signature, and the conditions (assessment, regime, measurement, time scale, population) its sources
+      support.
+
+
+      The rungs below C1 must already stand (the mechanism''s `certainty.rung` in model/mechanisms.yaml). A rung change needs
+      no model version (VERSIONING.md).'
+- type: input
+  id: mechanism
+  attributes:
+    label: Mechanism id (model/mechanisms.yaml)
+  validations:
+    required: true
+- type: textarea
+  id: rivals
+  attributes:
+    label: Rivals, each with its distinguishing prediction
+  validations:
+    required: true
+- type: textarea
+  id: 'null'
+  attributes:
+    label: Null model and how it is run (a switch value)
+  validations:
+    required: true
+- type: textarea
+  id: signature
+  attributes:
+    label: 'Falsification signature: the result that would show the mechanism wrong, signed'
+  validations:
+    required: true
+- type: textarea
+  id: conditions
+  attributes:
+    label: Conditions its sources support (assessment, regime, measurement, time scale, population)
+  validations:
+    required: true

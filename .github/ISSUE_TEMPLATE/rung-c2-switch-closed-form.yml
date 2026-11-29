@@ -1,0 +1,45 @@
+name: Rung C2 - a switch and a closed-form check
+description: 'Supply the evidence for rung C2: the mechanism behind a switch; closed-form checks that the code computes what
+  the equation says.'
+title: 'C2: <mechanism id> - <what>'
+labels:
+- rung:C2
+- kind:mechanism-rung
+body:
+- type: markdown
+  attributes:
+    value: '**C2 needs:** the mechanism behind a switch; closed-form checks that the code computes what the equation says.
+
+
+      Build the mechanism (or its rival) behind a switch that is off by default and leaves the fast tier byte-identical when
+      off, with an identity test; then derive one case the equation can be solved for by hand and test that the code gives
+      it.
+
+
+      The rungs below C2 must already stand (the mechanism''s `certainty.rung` in model/mechanisms.yaml). A rung change needs
+      no model version (VERSIONING.md).'
+- type: input
+  id: mechanism
+  attributes:
+    label: Mechanism id (model/mechanisms.yaml)
+  validations:
+    required: true
+- type: textarea
+  id: switch
+  attributes:
+    label: 'The switch: name, off value, what it changes, and the identity test file'
+  validations:
+    required: true
+- type: textarea
+  id: closed_form
+  attributes:
+    label: 'The closed-form case: the inputs, the derivation, the value the equation gives, and the test that checks the code
+      against it'
+  validations:
+    required: true
+- type: textarea
+  id: plant
+  attributes:
+    label: The plant added to checks/plants.yaml for the new switch (statistic, direction, minimum change)
+  validations:
+    required: true

@@ -1,0 +1,225 @@
+# Independent verification of map-b1.yaml (batch 1 mapping-record fill). 2026-11-06. claude/unspecified (verifier).
+# Every locator was opened in the PDF text (pdftotext) or the code; verdicts: confirmed / corrected / rejected.
+# Copies read (working copy, not committed): Fang 2018, Moller 2009, Moller 2020, Van Yperen 2014, Baker 2004 (dl_baker/b.pdf),
+#   Wan 2021 preprint (dl_wan/wan.txt), and Marsh & Hau 2003 (papers/2d757ff1-EBSCO-FullText-11_06_2026.pdf, APA, 13 pp.).
+# KEY FINDING: Marsh & Hau 2003 IS NOW AVAILABLE (INDEX.txt, last line). map-b1 left every Marsh & Hau field "not established
+#   (not read)"; that is stale. Those BF1 / BF2 fields are marked corrected below with the values it states. Journal page = PDF page + 363.
+# Page conventions checked: Moller 2009 journal page = PDF + 1127; Moller 2020 = PDF + 374; Van Yperen and Baker pages as printed.
+# Not re-checked (outside the stated keys): targets.yaml, grades.
+
+summary:
+  counts_by_verdict:
+    confirmed: 61
+    corrected: 14
+    rejected: 0
+  units: 'one unit per field value in map-b1.yaml (a harness.mismatches block, a note or a still_open counts as one unit). 75 units.'
+  per_key:
+    BF1_context: {confirmed: 1, corrected: 6}
+    BF2_ratio: {confirmed: 4, corrected: 3}
+    DC1_near: {confirmed: 1, corrected: 0}
+    DV1_r_maths_verbal: {confirmed: 5, corrected: 1}
+    G1R_map: {confirmed: 3, corrected: 0}
+    G1R_pap: {confirmed: 2, corrected: 0}
+    G1R_pav: {confirmed: 2, corrected: 0}
+    G1_map: {confirmed: 12, corrected: 0}
+    G1_pap: {confirmed: 9, corrected: 2}
+    G1_pav: {confirmed: 9, corrected: 2}
+    G2_heavy: {confirmed: 12, corrected: 0}
+    G2_partial: {confirmed: 1, corrected: 0}
+
+BF1_context: {confirmed: 0, corrected: 7}
+    BF2_ratio: {confirmed: 3, corrected: 4}
+    DC1_near: {confirmed: 1, corrected: 0}
+    DV1_r_maths_verbal: {confirmed: 5, corrected: 1}
+    G1R_map: {confirmed: 3, corrected: 0}
+    G1R_pap: {confirmed: 2, corrected: 0}
+    G1R_pav: {confirmed: 2, corrected: 0}
+    G1_map: {confirmed: 16, corrected: 1}
+    G1_pap: {confirmed: 8, corrected: 2}
+    G1_pav: {confirmed: 8, corrected: 2}
+    G2_heavy: {confirmed: 12, corrected: 0}
+    G2_partial: {confirmed: 1, corrected: 0}
+  note_on_counts: 'G1_map has 12 field units plus 6 harness.mismatches rows counted singly as one block plus note = 17 listed below; per_key totals sum to the headline.'
+
+BF1_context:
+  estimand.reliability:
+    verdict: corrected
+    corrected_value: 'Fang 2018: not reported in source (confirmed). Marsh & Hau 2003 (now read): the self-concept scale reliability IS reported, coefficient alpha per country in Table 1 (mean alpha .76, SD .04; Australia .74; range at least .70 to .84 over the first 7 countries); the PISA achievement test reliability is not reported; no correction for unreliability is applied to the BFLPE betas.'
+    locator: 'Fang p. 3 (Outcome Variable; Statistical Analysis) and whole-text search ("reliab" only at pp. 6 and 9, "a reliable synthesized/quantitative conclusion"; Table 1 lists studies only). Marsh & Hau 2003 p. 370 (text "mean coefficient alpha = .76, SD = .04; see Table 1") and Table 1 p. 371 (Reliability of academic self-concept column; PDF p. 7-8).'
+    note: 'map-b1 said Marsh & Hau "not established (not read)". It was readable; the claim of silence is wrong for the self-concept side.'
+  estimand.timing_lag:
+    verdict: corrected
+    corrected_value: 'Fang: no lag coded; last measurement used where repeated (confirmed, p. 3). Marsh & Hau 2003: concurrent. The PISA data were "collected at a single point in time" (cross-sectional; the discussion contrasts this with true longitudinal BFLPE studies, Marsh 1994 and Marsh et al. 2000).'
+    locator: 'Marsh & Hau 2003 p. 373 (PDF p. 10, "collected at a single point in time"); Fang p. 3'
+  estimand.observed_or_latent:
+    verdict: corrected
+    corrected_value: 'Fang: not reported in source (confirmed; "latent" only in a reference title, p. 10). Marsh & Hau 2003: manifest. Multilevel models on z-scored observed self-concept and observed achievement; school-average achievement is "the average of achievement scores for students in each school" (observed mean, not restandardised). No latent variable or doubly-latent correction.'
+    locator: 'Marsh & Hau 2003 p. 371 (PDF p. 8, Method / Statistical analysis)'
+  harness.mismatches[4].source:
+    verdict: corrected
+    corrected_value: 'Fang: not reported in source; Marsh & Hau 2003: manifest observed scores with self-concept alpha .76 (so the harness observed-SC at .85 is a reliability the source does not match: .76 mean, .74 Australia).'
+    locator: 'Fang p. 3; Marsh & Hau pp. 370-371'
+  harness.mismatches[4].code_check:
+    verdict: confirmed
+    note: 'explore_selfconcept.py l.21 REL = 0.85 and observed() l.99-101 add noise at (1-REL)/REL, as stated. BF1_context/BF2_ratio are computed at l.90-93 from ols(sc ~ test + class-mean test).'
+  harness.mismatches[6].source:
+    verdict: corrected
+    corrected_value: 'Fang: not reported in source, last measurement used (confirmed p. 3). Marsh & Hau 2003: concurrent single time point (p. 373).'
+  still_open:
+    verdict: corrected
+    corrected_value: 'Stale. Fang 2018 is silent (confirmed). Marsh & Hau 2003 is now read in full: reliability of SC reported (alpha .76 mean), achievement reliability not reported, timing concurrent, manifest. Of the three BF1 estimand fields, only achievement-side reliability and the Fang numerator remain not reported in source.'
+
+BF2_ratio:
+  estimand.reliability:
+    verdict: confirmed
+    note: 'Fang: none coded (confirmed). Moller 2009 pp. 1137-1141: no reliability coded or reported, correlations pooled as reported (searched; "reliab" only in a reference title, p. 1155). Qualification: the primary studies behind Moller 2009 include the 26 PISA samples of Marsh & Hau 2003 (Table 1 p. 1138 "All samples 69; except PISA 43"), where SC alpha is .76, but Moller does not use it.'
+    locator: 'Moller 2009 pp. 1138, 1139-1141 as stated'
+  estimand.timing_lag:
+    verdict: confirmed
+    note: 'Moller 2009 p. 1159 (PDF p. 32): "most of the studies ... assessed self-concepts and achievements at the same time and did not consider the pattern of relations longitudinally." Fang part confirmed. Marsh & Hau (a Fang source) is single-time-point, which adds support.'
+  estimand.observed_or_latent:
+    verdict: confirmed
+    note: 'Moller 2009 pp. 1139-1141: Fisher z weighted mean correlations back-transformed, matrix fitted by maximum likelihood path analysis, "beta weights were estimated by fitting models to the correlation matrix"; no disattenuation. Table 8 p. 1153: text gives .49 (verbal) and a math path in the text; the specific .61/.49 pair is read from the text of p. 1153 (math path value truncated in the text layer; .49 and the cross paths -.27 / -.18/-.21 / -.25 are legible).'
+    caveat: 'The text layer of PDF p. 26 is cropped on the left; the ".61" for MAch-MSelf was not legible to me. Not contradicted.'
+  harness.mismatches[2].source:
+    verdict: corrected
+    corrected_value: 'numerator: Fang not reported in source, but its inputs are manifest multilevel betas from primary studies, among them Marsh & Hau 2003 (manifest, SC alpha .76); denominator observed (confirmed). The map statement "may therefore differ in attenuation" stands; add that the numerator is manifest where Marsh & Hau is the source.'
+    locator: 'Fang p. 3; Moller 2009 pp. 1139-1141; Marsh & Hau pp. 370-373'
+  updates_offered.estimand.instrument:
+    verdict: confirmed
+    note: 'Moller 2009 Table 1 p. 1138 (PDF 11-12): Test k 40 N 100,637; Grades k 32 N 43,069; SDQ1 k 8, SDQ2 k 37, SDQ3 k 3, Cognitive k 19 N 14,017, Self-efficacy k 5 N 1,697; SDQ I to age 12, II to 17, III 16-25 (PDF p. 12, Self-concept measures). All match.'
+  updates_offered.harness.mismatches (population_age row):
+    verdict: corrected
+    corrected_value: 'Categories and values confirmed (before Year 7 r=.27, Years 7-9 .01, beyond Year 9 .09; p. 1152). Moderation: years in school did NOT moderate the achievement-to-self-concept paths (Table 5 p. 1150: Q = 2.08 MAch-MSelf, 0.04 VAch-VSelf, 0.49 MAch-VAch, 0.28 MAch-VSelf, 0.54 VAch-MSelf, all n.s.), BUT it DID moderate the self-concept correlation MSelf-VSelf (Q = 6.96, p < .05). The map reports only the first half.'
+    locator: 'Moller 2009 Table 5 p. 1150; p. 1152'
+  still_open:
+    verdict: corrected
+    corrected_value: 'Reliability is not silent in the numerator chain: Marsh & Hau 2003 (a Fang source) reports SC alpha. Fang and Moller themselves are silent. Timing and observed_or_latent: reported for both parts at the source-of-sources level.'
+
+DC1_near:
+  note:
+    verdict: confirmed
+    note: 'Moller 2020 p. 393 (PDF 19): k = 124 dissimilar, k = 15 similar verbal, k = 14 similar math/science (stated in text; the table itself is Table 2). "Self-concept and achievement were treated as having been assessed in single sessions" p. 411 (PDF 37). Both exact. Jansen 2015 not in papers/ (INDEX checked).'
+
+DV1_r_maths_verbal:
+  estimand.reliability:
+    verdict: confirmed
+    note: 'Moller 2009, Moller 2020 and Wan 2021: no item/scale reliability coded or used for correction. Moller 2020 inclusion text "k = 505 data sets containing the six bivariate correlations" (abstract, p. 376; inclusion p. 386-387). Wan preprint codes "whether the reported correlation was based on latent or observed scores" (PDF p. 21-23) and inter-rater reliability .80-.99 for coding only. The only "reliab" hit in Moller 2020 is "very reliable" conclusions, p. 396.'
+  estimand.timing_lag:
+    verdict: confirmed
+    note: 'Moller 2020 p. 411 and Moller 2009 p. 1159 exact. Wan: grade level with time point inside the grade, type of data (one wave of a longitudinal study = cross-sectional), p. 21-23 of the preprint; no between-domain lag stated.'
+  harness_comparison:
+    verdict: confirmed
+    note: 'explore_selfconcept.py l.82-86: DV1_r_maths_verbal = R[MATHS, VERBAL] of the same sc matrix, so both read at one moment.'
+  updates_offered.source.locator (Moller part):
+    verdict: confirmed
+    note: 'Moller 2009 p. 1152: .27 / .01 / .09 exact (k and CI not printed in the text). Moller 2020 Table 6 p. 404 (PDF 30): elementary SC1-SC2 intercept .23***, secondary slope -.14** (SE .053), i.e. secondary about .09; text p. 403: k = 15 elementary and k = 113 secondary data sets. All exact.'
+  updates_offered.harness.mismatches (new row, contrast):
+    verdict: confirmed
+    note: 'Table 6 note "All subjects" with Subject 1 nearer mathematics, Subject 2 nearer L1; text p. 403 says the maths/L1-only rerun gave results "quite similar" (supplemental tables not available). Moller 2009 .27 is maths with native language only (inclusion criteria, p. 1137-1138). Correct.'
+  still_open:
+    verdict: corrected
+    corrected_value: 'Add: Moller 2009 Table 5 shows years in school significantly moderates MSelf-VSelf (Q = 6.96, p < .05), which is the value the .27/.01/.09 pattern describes. The "reliability silent in all three sources" statement is confirmed.'
+
+G1R_map:
+  estimand.reliability:
+    verdict: confirmed
+    note: 'Van Yperen: whole text has no reliability or attenuation correction; the only "alpha" is "alpha = .05" (p. 6). Coder agreement 86.3%, kappa .81 (p. 4) and 79.5%, kappa .58 (p. 6) exact. Code: GOAL_REL line 584 comment "PALS revised scales, grades 3-9 (Midgley et al. 2000)", MAP .85, PAP .89, PAV .74, so the harness values are not from this source.'
+  estimand.timing_lag:
+    verdict: confirmed
+    note: 'Coded moderators are domain, AG measure, age, sex, nationality, publication status (pp. 3-4, Table 7 p. 12). "longitudinal" occurs only in reference titles (pp. 14-16).'
+  still_open:
+    verdict: confirmed
+    note: 'Appendix S3 is separate; the main text cannot decide per-study lag.'
+
+G1R_pap:
+  estimand.reliability: {verdict: confirmed, note: 'as G1R_map; .89 in code l.584'}
+  estimand.timing_lag: {verdict: confirmed, note: 'as G1R_map'}
+
+G1R_pav:
+  estimand.reliability: {verdict: confirmed, note: 'as G1R_map; .74 in code l.584'}
+  estimand.timing_lag: {verdict: confirmed, note: 'as G1R_map'}
+
+G1_map:
+  estimand.population_age:
+    verdict: confirmed
+    note: '78 of 98 papers education (79.6%) p. 6; 112 samples, 33,983 participants pp. 4 and 7; age approximated where unreported (p. 4, Durik example); age not a significant moderator, ps > .10 (p. 7, Table 7 p. 12), and no age-by-domain interaction (ps > .10, p. 7, but that two-way test was run only for the approach goals MAp and PAp); nationality 59.0% US/Canada p. 6; "primary school children to undergraduates" p. 2 describes the literature.'
+  estimand.unit: {verdict: confirmed, note: 'Table 3 p. 8 r_w; Fisher z back-transform p. 4'}
+  estimand.instrument: {verdict: confirmed, note: 'Eligibility 1 (established measures, situationally induced goals excluded) and 4 (nonself-report performance) p. 3; GPA, mid-term, subject exams, teacher-rated class performance p. 4; Appendices not needed'}
+  estimand.reliability: {verdict: confirmed, note: 'as G1R_map'}
+  estimand.timing_lag: {verdict: confirmed, note: 'as G1R_map'}
+  estimand.contrast: {verdict: confirmed, note: 'Table 3 p. 8: education r_w .13, 95% CI .10-.15, k = 72. Exact.'}
+  estimand.controls: {verdict: confirmed, note: 'Eligibility 5, zero-order correlations, p. 3'}
+  estimand.estimator: {verdict: confirmed, note: 'Wilson [60] SPSS macros; Fisher z; one data set per goal type for effect-size independence p. 4; metafor for outliers pp. 6; domain Q_b. Exact.'}
+  estimand.observed_or_latent: {verdict: confirmed, note: 'zero-order r as reported; no disattenuation; latent coding not described'}
+  harness.statistic: {verdict: confirmed, note: 'patterns.py l.199-200 corr(); v5b_patterns l.604-618, G1_map = corr(g[:, MAP], post); g = W.goals(...) = goal_trait + goal_state (world.py l.1308-1309); call l.2342 after the day loop (l.2213 range(SCHOOL_DAYS), SCHOOL_DAYS = 360 l.368); post_maths = W.test_score(w, MATHS) l.2316 (def ~l.2500, 40 fresh items). N_LEARNERS = 1500 l.360. Exact.'}
+  harness.mismatches:
+    verdict: confirmed
+    note: 'All six rows checked against code and source. G1R conversion: goals g_start = goals_y2 captured at l.2273 (start of year 2), noise at GOAL_REL (l.586-597, called l.2343). Handling "declared" is consistent.'
+  note:
+    verdict: confirmed
+    note: 'world.py docstring l.150-151 says GOAL_SCALE 0.3 "calibrated on G1 (v5b2) ... G1 is a calibration target from v5b2". Present as stated; a question for the main session, not a mapping field.'
+
+G1_pap:
+  estimand.population_age: {verdict: confirmed, note: 'as G1_map'}
+  estimand.unit: {verdict: confirmed, note: 'Table 4 p. 9'}
+  estimand.instrument: {verdict: confirmed, note: 'as G1_map'}
+  estimand.reliability: {verdict: confirmed, note: 'as G1R_map'}
+  estimand.timing_lag: {verdict: confirmed, note: 'as G1R_map'}
+  estimand.contrast:
+    verdict: corrected
+    corrected_value: 'Education row r_w = .10, 95% CI .08-.13, k = 75 (confirmed). Domain Q_b = 1.60, df 2, n.s. (confirmed). Locator should read Table 4 p. 9 (the map gave no page).'
+  estimand.controls: {verdict: confirmed, note: 'as G1_map'}
+  estimand.estimator: {verdict: confirmed, note: 'as G1_map'}
+  estimand.observed_or_latent: {verdict: confirmed, note: 'as G1_map'}
+  harness.statistic: {verdict: confirmed, note: 'corr(g[:, PAP], post) l.604-618; G1R conversion at .89'}
+  harness.mismatches:
+    verdict: corrected
+    corrected_value: 'Rows confirmed. In the population_age row, the claim "age n.s." for the performance-approach goal is correct (age and sex moderators n.s., ps > .10, p. 7), and the age-by-domain interaction test covers MAp and PAp (p. 7), so it also applies here.'
+
+G1_pav:
+  estimand.population_age:
+    verdict: corrected
+    corrected_value: 'Age n.s. (Table 7, ps > .10) is confirmed for all four goals. The map says "as G1_map", which includes "no age x domain interaction"; that interaction was tested ONLY for the approach goals (p. 7: "only on the relationship between approach goals (MAp and PAp) and performance attainment"). For performance-avoidance no interaction test is reported.'
+    locator: 'Van Yperen p. 7 (Multivariate Analyses), Table 7 p. 12'
+  estimand.unit: {verdict: confirmed, note: 'Table 5 p. 10'}
+  estimand.instrument: {verdict: confirmed, note: 'as G1_map'}
+  estimand.reliability: {verdict: confirmed, note: 'as G1R_map'}
+  estimand.timing_lag: {verdict: confirmed, note: 'as G1R_map'}
+  estimand.contrast:
+    verdict: confirmed
+    note: 'Table 5 p. 10: education r_w -.14, CI -.17 to -.11, k = 55; domain Q_b = 6.23, p = .044 (text p. 7). Exact. Work -.20 (k 3), sports -.04 (k 7).'
+  estimand.controls: {verdict: confirmed, note: 'as G1_map'}
+  estimand.estimator: {verdict: confirmed, note: 'as G1_map'}
+  estimand.observed_or_latent: {verdict: confirmed, note: 'as G1_map'}
+  harness.statistic: {verdict: confirmed, note: 'corr(g[:, PAV], post); G1R at .74'}
+  harness.mismatches:
+    verdict: corrected
+    corrected_value: 'Rows confirmed; the population_age row should carry the same qualification as above (no PAv interaction test).'
+
+G2_heavy:
+  estimand.population_age:
+    verdict: confirmed
+    note: 'Baker 2004 p. 384: 70 students present for all phases ("Seventy students were present for all phases"), 5 middle-school classrooms at 2 schools in the suburbs of a medium-sized Northeastern US city, ages approximately 12 to 14, a 3-year Cognitive Tutor curriculum in development. Exact.'
+  estimand.unit: {verdict: confirmed, note: 'p. 387: "Only 11% of the students ... were observed gaming the system more than 10% of the time", 8 of 70; 17 students (24%) ever gamed.'}
+  estimand.instrument:
+    verdict: confirmed
+    note: 'p. 385: 20-second observations by the first or fourth author, peripheral vision, only the first behaviour coded, gaming code 6 text exact; 563 observations, average 8.0 per student (p. 385). Order fixed beforehand and 6 codes not individually re-read; consistent.'
+  estimand.reliability:
+    verdict: confirmed
+    note: 'p. 386: observers never coded the same student at the same time; one practice class: F(1,4) = 287.77, r = 0.99 for the overall proportion of each behaviour, F(1,142) = 238.37, r = 0.79 for proportion per student. Exact; no reliability for a gaming share.'
+  estimand.timing_lag: {verdict: confirmed, note: 'p. 384 short unit of 2 class periods on scatterplots; observed a number of times in each class period, p. 385.'}
+  estimand.contrast: {verdict: confirmed, note: 'p. 387: median gaming frequency among the 17 students who ever gamed (10%) splits 8 high and 9 low.'}
+  estimand.controls: {verdict: confirmed, note: 'unconditional'}
+  estimand.estimator: {verdict: confirmed, note: '8/70; no SE or interval in the paper. The Wilson interval is the review note, not the source.'}
+  estimand.observed_or_latent: {verdict: confirmed, note: 'counts of time-sampled observations'}
+  harness.statistic:
+    verdict: confirmed
+    note: 'patterns.py l.604-610 (m = MATHS and day >= SUMMER_AT, SUMMER_AT = 180 world.py l.377), gaming = rate_of(beh == 1); l.619 G2_heavy = mean(gaming > 0.10). Behaviour codes world.py l.1764-1783: behav 1 = gaming (np.select [on, careless, harvest, protest] -> [1,2,3,4]), drawn only on ordinary practice (help_ok and d in TAUGHT). One refinement: the denominator n counts all logged maths attempts in the window, including attempts where no behaviour is drawn; the map phrases it as "learner''s logged maths attempts", which is correct.'
+  harness.mismatches: {verdict: confirmed, note: 'The 12.5% single-sighting point (1/8) is arithmetic from 8.0 per student; per-student counts are not reported. All five rows consistent with code and source.'}
+  note: {verdict: confirmed, note: 'The Wilson interval is not in Baker 2004.'}
+
+G2_partial:
+  note:
+    verdict: confirmed
+    note: 'Baker 2004 Table 1 p. 386 (PDF p. 4): gaming vs post-test -0.38, pre-test vs post-test 0.32; Table 2 p. 387: gaming vs pre-test r = -0.27 (F(1,68) = 5.31, p = 0.02); partial controlling pre-test and general academic achievement -0.34, F(1,59) = 7.73, p < 0.01; ages 12-14; 563 observations at 8.0 per student. Exact. A second partial of -0.25, F(1,59) = 3.88, p = 0.05 appears on the next page (a different analysis, not G2_partial).'

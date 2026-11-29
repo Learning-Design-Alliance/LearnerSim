@@ -1,0 +1,120 @@
+# Second grader, batch s2, 2026-11-06. Read: the 7 excerpt files (P7_item_ratio, P9_testing, PS1_spin, PS2_quit, PS2_share, SL1_err, T1_pass_share) and PLAYBOOK section 4.4. Primary papers fetched where reachable: Roediger & Karpicke 2006 (full text, Exp 2), Zhang et al. 2019 EDM (full text, sections 2.1-3.1), Donner & Hardy 2015 (PMC, via fetch summary). Kai et al. 2018 and Corbett & Anderson 1995 could not be retrieved (404 / not reachable), so their clauses are graded from the record only. No model, simulator or run output seen. (A first glob also printed the DC1_near excerpt, outside my list; it held no model value and was not graded.)
+P7_item_ratio:
+  dir:
+    clause: "The repeated-item advantage fades within days."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "QUAL ID N. No primary paper is named; the locator is an internal exposure README with bins, with no interval, no n, no instrument. Direction (fading) is what the bins show but it is an unpublished tabulation of unknown design. Band (-inf, 0.2] admits a world with no item advantage at all."
+    read_level: RECORD-ONLY
+    source_locator: "exposure README bins (record locator); no primary paper"
+    blind: true
+  size:
+    clause: "Repeated-item advantage at 3 days is <= .20 of that at <= 1 day."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "QUAL ID N CI0. The ratio is computed from unrounded-unknown bins; no interval on either bin, so the ratio's uncertainty is unknown; the bin 1-3 d is not the same as 'at 3 days'. A zero advantage passes the one-sided band."
+    read_level: RECORD-ONLY
+    source_locator: "exposure README bins (record locator); no primary paper"
+    blind: true
+P9_testing:
+  dir:
+    clause: "Retrieval practice beats restudy on a final test 7 days later."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Roediger & Karpicke 2006 Exp 2 (n=180 college students, 60 per final-test group): 1-week recall STTT 61% vs SSSS 40%, t(58)=4.78; SSST 56% vs SSSS 40%, t(58)=3.21; Exp 1 replicates the crossover. No CI printed but t and df allow it; direction replicated within the paper and widely outside it. Mild caveat: STTT vs SSSS also differs in study amount, but SSST-vs-SSSS isolates one swapped period."
+    read_level: FULL
+    source_locator: "Exp 2, Final Tests paragraph and Figure 2; post hoc t/d paragraph"
+    blind: true
+  size:
+    clause: "The 7-day testing effect is d .20-.90."
+    grade: soft
+    band_adequacy: adequate
+    basis: "No interval printed. Paper's d at 1 week: SSST vs SSSS 0.82, STTT vs SSST 0.31 (both inside .20-.90), but STTT vs SSSS 1.26 (the record's headline) lies outside. Single study of prose idea units, college age; band is wide and reasonable for a general testing effect but the source's own clean restudy-vs-test contrast sits at .82 with unprinted CI. Direction secure, magnitude only partly pinned. Band excludes null (0.2 floor)."
+    read_level: FULL
+    source_locator: "Exp 2 post hoc analyses, d = 0.82 (SSST vs SSSS), 0.31 (STTT vs SSST), 1.26 (STTT vs SSSS)"
+    blind: true
+PS1_spin:
+  dir:
+    clause: "Wheel-spinning (ten attempts without three right in a row) is uncommon among learner-component pairs."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Zhang 2019 s2.1.1 verified: 6.6%, 0.56%, 10.2% of (student, KC) pairs under the three-correct-in-a-row-within-10 criterion in CL1, CL2, Geometry. Uncommon under this exact definition in all three. Soft not firm: indeterminate pairs (<10 steps, no streak) are discarded, so the denominator is not all pairs; the alternative PS++ operationalization gives 24.2%, 2.17%, 13.2% and agreement between operationalizations is under 50%. Kai 2018 not read."
+    read_level: FULL
+    source_locator: "Zhang et al. 2019 EDM s2.1.1 and 2.1.2, s3.1.1 (Kai 2018 not retrieved)"
+    blind: true
+  size:
+    clause: "The wheel-spinning share lies in .005-.12."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "FORK ID. Zhang's three values (0.56%, 6.6%, 10.2%) fall inside .005-.12 but only under one of two operationalizations; PS++ yields 24.2% and 13.2%, outside the band, and the band was drawn around the favourable one. Pairs labeled indeterminate are dropped from the denominator. Kai's 12.3% (unverified here) is outside the upper edge. Rates differ 20-fold across tutors, no interval printed. Band excludes zero."
+    read_level: FULL
+    source_locator: "Zhang et al. 2019 s2.1.1 (6.6/0.56/10.2%), s2.1.2 (24.2/2.17/13.2%); Kai 2018 12.3% RECORD-ONLY"
+    blind: true
+PS2_quit:
+  dir:
+    clause: "A material share of learner-component pairs quit without mastery before the tenth attempt."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "ID QUAL. Kai et al. 2018 could not be retrieved, graded from the record only: of 66,533 pairs stopping before problem 10, 43.8% did so without mastery. 'Quit' is the paper's label for stopping; teacher-assigned endings or end of term are not separable from quitting. Overall share (10.2%) is derived by the note from two printed numbers, not printed itself."
+    read_level: RECORD-ONLY
+    source_locator: "Kai 2018 Results (record locator), not verified"
+    blind: true
+  size:
+    clause: "Quitting without mastery before attempt 10 is .04-.20 of all pairs."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "ID. Derived quantity: .438 x 66,533 / 287,093 = .10, inside the band, but the derivation and both inputs are unverified by me and the quit construct is unvalidated. No interval (population counts). Band excludes zero."
+    read_level: RECORD-ONLY
+    source_locator: "Kai 2018 Results (record locator), not verified"
+    blind: true
+PS2_share:
+  dir:
+    clause: "Among pairs that stop before the tenth attempt, a large minority quit rather than mastered."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Record quotes Kai 2018: 'The remaining 43.8% ... quit the problem set without achieving mastery, before attempting their tenth problem.' Large N and a plainly printed share, so direction is secure; paper not retrievable by me (RECORD-ONLY). Soft because 'quit' is inferred from stopping without mastery (no human reference for intent; assignment-ending not separated) and one platform."
+    read_level: RECORD-ONLY
+    source_locator: "Kai 2018 Results quote (record locator), not verified"
+    blind: true
+  size:
+    clause: "Quitters are .30-.60 of early stoppers."
+    grade: soft
+    band_adequacy: adequate
+    basis: "43.8% sits in the middle of a wide band, printed point value, huge N, no interval needed for a census share but none printed. Construct caveat as in dir (ID); single corpus. Band excludes zero."
+    read_level: RECORD-ONLY
+    source_locator: "Kai 2018 Results quote (record locator), not verified"
+    blind: true
+SL1_err:
+  dir:
+    clause: "Learners who know a component still err on a small share of non-trap items (slip)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID N AGE. Corbett & Anderson 1995 could not be retrieved; the record gives no locator or value. Slip in knowledge tracing is a fitted latent parameter per production rule in a college programming tutor, not an observed error rate on non-trap items, and the model-form matters. Nothing here shows a printed value I could check."
+    read_level: RECORD-ONLY
+    source_locator: "none in record; Corbett & Anderson 1995 UMUAI 4:253-278 (not read)"
+    blind: true
+  size:
+    clause: "That error rate lies in .03-.12."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID AGE. No source value read; slip estimates vary by skill and fitting constraints, and are latent. Band excludes zero."
+    read_level: RECORD-ONLY
+    source_locator: "none in record; Corbett & Anderson 1995 (not read)"
+    blind: true
+T1_pass_share:
+  dir:
+    clause: "After a transition, the new route's performance overtakes the old within 50 exercises in most cases."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Donner & Hardy 2015 (PMC4577530) quote verified: 'within 50 exercises, the posttransition PL exceeded the pretransition PL in over 80% of the transitions'; 25,280 curves from 22,460 users, four Lumosity tasks. Large N, direction secure. Soft: transitions are detected by curve fitting (conservative fits) so the overtaking statistic is partly built by the detector; adults on speeded game tasks, scores rank-normalized within task, curves restricted to users with >=500 completions (ID AGE FORK). It is a performance-curve transition, a proxy for a route change."
+    read_level: SECONDARY
+    source_locator: "Donner & Hardy 2015 Results (PMC full text fetched through a summarizer; the quote matches)"
+    blind: true
+  size:
+    clause: "The pass share is >= .70."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "ID FORK CI0. 'Over 80%' is printed without the transition count or any interval, a lower bound only, and the share is conditional on the fitted transitions; the one-sided threshold .70 is met by the quoted figure but the quantity is a proxy for the target's construct. Record's note of 78% is not this statistic (the paper's 78% is an immediate drop after transitions). Band is one-sided above a chance share of .5, so it excludes the null."
+    read_level: SECONDARY
+    source_locator: "Donner & Hardy 2015 Results paragraph on 50 exercises (via PMC fetch summary)"
+    blind: true

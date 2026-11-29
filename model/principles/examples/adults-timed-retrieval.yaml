@@ -1,0 +1,26 @@
+# Example 2: self-motivated adults learning vocabulary on their own, with timed spaced flashcards, streak points and a
+# public leaderboard, and decks mixed together. Anxiety is unknown.
+pattern:
+  name: "Timed spaced flashcards with streaks and a leaderboard"
+  phases:
+    - {name: "Daily review", principles: [retrieval-practice, spacing], features: [timed]}
+    - {name: "Mixed decks", principles: [interleaving]}
+    - {name: "Streaks and ranking", principles: [competition-leaderboards], features: [public_ranking, points_for_completion]}
+intake:
+  age_band: adult
+  setting: self_paced
+  time_available: months
+  subject: second-language vocabulary
+  language_of_instruction: English
+  prior_attainment: mixed
+  content_type: word_lists
+  content_confusable: "no"
+  delayed_checks_planned: "yes"
+  sequencing_control: learner
+  feedback_available: immediate
+  motivation_orientation: intrinsic
+  task_interest: interesting
+  stakes: low
+  goal_horizon: months
+  anxiety: unknown
+  self_efficacy: high

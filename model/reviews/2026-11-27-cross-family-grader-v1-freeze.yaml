@@ -1,0 +1,92 @@
+# Cross-family blind grades (PROCESS §47); cross_family_grade.py
+model: openai/gpt-6-sol
+grades:
+- key: G2_heavy_ts
+  kind: new held-out size clause
+  clause: size
+  grade: hazy
+  codes:
+  - AGE
+  - N
+  - QUAL
+  band_adequacy: no-band
+  basis: The supplied paper text reports 70 students aged approximately 12–14, whereas the target concerns ages 8.5–10.5 (Method, p. 384). The
+    excerpt ends before the cited sampling procedure and Results (pp. 385–387), so it provides neither the share above 10% nor a 95% interval;
+    whether that interval excludes zero cannot be determined.
+  numbers_checked: 'differ: paper participants were approximately 12–14, not 8.5–10.5; the eight windows and interval are not verifiable from
+    the supplied text'
+  lifts: N,AGE
+  read_level: PARTIAL
+  read_note: 1 of 2 papers
+  graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
+  model_family: openai
+  served_model: openai/gpt-6-sol
+  provider: Azure
+  graded_at: '2026-11-27T01:51:51Z'
+  blind: true
+  regrade: true
+- key: P8_pre_post_dis
+  kind: restated size clause
+  clause: size
+  grade: hazy
+  codes:
+  - QUAL
+  - N
+  band_adequacy: adequate
+  basis: The supplied text identifies Table 7.10 as reporting test–retest reliability and Table 7.7 as reporting marginal reliability, but it
+    does not include either table’s values or a printed interval for the reliability-corrected fall–spring maths correlation. The report concerns
+    change between sittings in the 2024–2025 school year; the simulator statistic’s duration and starting state are not supplied, so temporal
+    comparability cannot be checked. The band [0.867, 0.937] excludes r = 0, independently of the evidence grade.
+  numbers_checked: 'differ: the band endpoints cannot be checked against the supplied paper text; no numerical discrepancy is established'
+  lifts: N
+  read_level: FULL
+  read_note: 1 of 1 papers
+  graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
+  model_family: openai
+  served_model: openai/gpt-6-sol
+  provider: Azure
+  graded_at: '2026-11-27T01:51:51Z'
+  blind: true
+  regrade: true
+- key: IAFM_delta_positive
+  kind: held-out direction clause, blind re-grade after a first model read
+  clause: dir
+  grade: soft
+  codes: []
+  band_adequacy: no-band
+  basis: The Results report a positive mean iAFM population slope of 0.15 log odds per opportunity (95% CI [0.08, 0.22]) across 27 datasets. SI
+    Table S1 reports positive first-opportunity gains in every upper-elementary dataset, but prints no interval for that age-relevant subset,
+    leaving its direction better supported than a firm age-specific estimate. No scored band was supplied, so its adequacy cannot be assessed.
+  numbers_checked: agree
+  lifts: none
+  read_level: FULL
+  read_note: 2 of 2 papers
+  graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
+  model_family: openai
+  served_model: openai/gpt-6-sol
+  provider: Azure
+  graded_at: '2026-11-27T01:51:51Z'
+  blind: true
+  regrade: true
+- key: IAFM_theta_below_mastery
+  kind: held-out direction clause, blind re-grade after a first model read
+  clause: dir
+  grade: soft
+  codes:
+  - AGE
+  band_adequacy: adequate
+  basis: The Results report a mean iAFM population intercept of 0.501 log odds (95% CI [0.285, 0.718]), wholly below the 80% mastery threshold
+    of 1.386. SI Table S1 also lists initial accuracy below 80% in all eight upper-elementary datasets, but those datasets span approximate grades
+    4–6 rather than precisely ages 8.5–10.5, and no interval is printed for that subset; the age-relevant evidence therefore secures the direction,
+    not a firm age-specific estimate.
+  numbers_checked: agree
+  lifts: N
+  read_level: FULL
+  read_note: 2 of 2 papers
+  graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
+  model_family: openai
+  served_model: openai/gpt-6-sol
+  provider: Azure
+  graded_at: '2026-11-27T01:51:51Z'
+  blind: true
+  regrade: true

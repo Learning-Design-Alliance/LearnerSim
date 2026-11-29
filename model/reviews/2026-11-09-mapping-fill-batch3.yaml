@@ -1,0 +1,128 @@
+header: 'Mapping fill, batch 3 (N2_bottom), 2026-11-09. Source side only, from the NBER working paper David uploaded (read
+          in
+
+          place, not copied). Blind: no targets.yaml, no out/ except the prior file this agent wrote, no model values,
+          nothing
+
+          private. Prior: batch3 block of out/ledger/prior-mapping-fill-at1-lfrt-z3-1109.json, committed before the
+
+          PDF was opened. Page locators are the working paper''s printed pages. The registry cites the published QJE 130(3),
+
+          1329-1367 (2015), which was NOT read; every WP-vs-QJE point below is what the WP shows, not a comparison with
+          the QJE
+
+          text. The KP-a item of batch 3 (Stewart 2007) is recorded in reviews/2026-11-09-kpa-respec.yaml.'
+blocks:
+- key: N2_bottom
+  field: source.citation (as read)
+  value: >-
+    Bursztyn, L., & Jensen, R. (2014). How does peer pressure affect educational investments? NBER Working Paper
+    20714 (November 2014). Registry cites Bursztyn & Jensen (2015), QJE 130(3), 1329-1367
+  locator: WP title page
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:46:45Z'
+  blind: true
+- key: N2_bottom
+  field: design_in_this_wp
+  value: >-
+    One field experiment only: 11th-grade students in the four largest public high schools of a disadvantaged area
+    of south Los Angeles, visited once each between December 2013 and April 2014, offered free access to a commercial
+    online SAT prep course; sign-up sheets randomly said the decision would be kept private from everyone 'except'
+    (public) or 'including' (private) the other students in the room. Honors and non-honors classes; 'two-honors'
+    students sub-analysis
+  locator: Sec. II.A pp. 9-11; abstract
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:46:45Z'
+  blind: true
+- key: N2_bottom
+  field: measure
+  value: >-
+    Primary outcome: dummy for signing up for the SAT prep course on the paper sheet in class. Secondary: account
+    activation (whether the student later logged in to activate the account); 'data on intensity of usage are unfortunately
+    not available'. There is no click-log or platform-usage measure of effort or performance in this WP
+  locator: Table 2 p. 35; Sec. III.D 'Account Login Data' pp. 23-24
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:46:45Z'
+  blind: true
+- key: N2_bottom
+  field: estimand.reliability (course-platform click-log outcome)
+  value: >-
+    unspecified: not reported in source: checked Sec. II (design), Sec. III.D (Account Login Data, pp. 23-24), Tables
+    1-4 and Appendix Figure A.1. No click-log outcome exists in this WP; the only platform outcome is binary account
+    activation, with no reliability. The sign-up outcome is a single binary decision (no reliability applicable)
+  locator: pp. 9-11, 23-24, 34-37, 42
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:46:45Z'
+  blind: true
+- key: N2_bottom
+  field: sample_age_grade
+  value: >-
+    11th grade; mean age 16.74 (SD 0.535) private, 16.75 (SD 0.489) public; 96% Hispanic; male 0.51-0.52; GPA 2.52
+    / 2.48; honors/AP classes 1.35 / 1.37. Schools: about 3,000 students each, 84% free/reduced meals (LAUSD 68%),
+    96% Hispanic (LAUSD 69%). Observations 825 (789 with covariates); two-honors subsample 107 (102)
+  locator: Table 1 p. 34; Sec. II.A pp. 9-10; Tables 2-3
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:46:45Z'
+  blind: true
+- key: N2_bottom
+  field: printed_result_bottom_group
+  value: >-
+    If 'bottom' means the lower-norm (non-honors) classes, the only lower group this WP has: Table 2, sign-up, public
+    effect in non-honors classes -0.1083 (robust SE 0.040), -0.1194 (0.040) with covariates, -0.1229 (0.040) with
+    classroom and surveyor FE; private sign-up mean in non-honors 0.717; Public x Honors +0.1240 (0.051). Two-honors
+    students in a non-honors class (Table 3): -0.2514 (0.129), -0.2383 (0.133), -0.2078 (0.133), -0.1956 (0.136);
+    private mean 0.793. Login (activation), non-honors: public -8.2 percentage points from a private base of 57%,
+    p = 0.051; two-honors in non-honors class -20 pp, p = 0.158 (Appendix Figure A.1, no table). The WP has no group
+    defined by prior performance (no bottom quartile or 'bottom' performers)
+  locator: Table 2 p. 35; Table 3 p. 36; pp. 23-24; Appendix Figure A.1 p. 42
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:46:45Z'
+  blind: true
+- key: N2_bottom
+  field: wp_vs_published_differences
+  value: >-
+    Three points visible from the WP alone. (1) The WP contains only the SAT sign-up experiment; the leaderboard
+    natural experiment (a point system and 'leaderboard' in computer-based courses required of low-performing students,
+    revealing the top three; performance fell for students near the top) is described as separate work, 'Bursztyn
+    and Jensen 2014' (pp. 8-9). If the registry's click-log outcome and 'bottom group' come from that leaderboard
+    study, as published in the QJE version, this WP cannot supply them. (2) The WP's login result is described as
+    underpowered and outside experimental control (p. 23), so it may be framed or estimated differently in the published
+    paper. (3) Sample counts (825 / 789; two-honors 107 / 102) and estimates may change between WP and journal.
+    None of these was checked against the QJE text, which was not read
+  locator: pp. 8-9, 23; Tables 2-3
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:46:45Z'
+  blind: true
+- key: N2_bottom
+  field: observed_or_latent
+  value: observed binary decisions (sign-up; later activation); OLS linear probability models with robust SEs
+  locator: Tables 2-3 notes
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:46:45Z'
+  blind: true
+- key: N2_bottom
+  field: timing_lag
+  value: sign-up decided in class on the day of the visit; activation measured later (lag not printed)
+  locator: p. 9; p. 23
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:46:45Z'
+  blind: true
+notes:
+  N2_bottom: >-
+    The uploaded file is the wrong study for a click-log, bottom-group target: NBER w20714 is the SAT-prep sign-up
+    experiment only, and it cites the leaderboard study (computer-based courses, top-three leaderboard, effects
+    by prior performance) as a separate paper. The bottom-group result and the click-log outcome's reliability must
+    come from the published QJE 2015 article (if, as the registry's citation implies, it includes the leaderboard
+    study) or from the leaderboard paper itself; neither was read. From this WP the nearest 'bottom' result is the
+    non-honors public-sign-up effect, -0.108 (SE 0.040) on a private base of 0.717, ages about 16-17, 96% Hispanic,
+    low-income LA high schools. Harness mismatch, source side: binary sign-up decision, not effort or a usage log;
+    grade 11; observed; one-shot in-class decision.

@@ -1,0 +1,79 @@
+diff --git a/studies/simulation/whole-model/world.py b/studies/simulation/whole-model/world.py
+index..dfe9fea 100644
+--- a/studies/simulation/whole-model/world.py
++++ b/studies/simulation/whole-model/world.py
+@@ -847,6 +847,18 @@ G9_F1_RBAR = 0.75  # (c) the constants rule's R for a period at full retrievabil
+ # .271. Rule values for reference: G9_AR 19.95 (x8 here), G9_AS 1 (x0.5 here).
+ G9_R102 = 0
+ G9_R102_AR, G9_R102_AS = 159.62183336038407, 0.5
++# Rows 72 and 73 (diag/row72_73_switches.py; NOT REGISTERED, 0 = off = HEAD; read only with G9 1, F1): the two spacing
++# rivals' switches carried onto G9 F1's labile level, where a week's forgetting lives (rows 52-53, 58). Each carries the
++# rival's own coefficient over, as a ratio to the base's success credit times the labile success rate (G9_R102_AR under
++# G9_R102, else G9_AR); the _SCALE constants are a dial line only (1 = the rival's own ratio).
++# R72_V7F_LAB 1 (with SPACE_RULE v7f; spacing/v7f-deficient-processing): a retrieval's labile storage follows v7f's rule,
++#   kind-blind: a new-day retrieval of a component retrieved before adds (SP_G / SP_G2) x AR x (1 - exp(-gap / SP_T))
++#   (gap: days since its last retrieval), and no other retrieval event adds storage (a same-day repeat is a massed
++#   repetition, processed deficiently). Lessons and restudy keep F1's storage.
++# R73_M1F_LAB 1 (spacing/m1f-failure-as-study): a failed retrieval that encoded something (gain > 0), the answer then
++#   shown, adds EPS_F x AR x (1 - R) to the labile storage (M1F's fraction of a success), not the study rate G9_AS.
++R72_V7F_LAB, R73_M1F_LAB = 0, 0
++R72_SCALE, R73_SCALE = 1.0, 1.0
+ # Row 101 (diag/row101_disc_fit.py; NOT REGISTERED; 0 = off = SIM_MAX and DISC_G above). On (1): similarity U(0,
+ # R101_SIM_MAX), discrimination growth R101_DISC_G per uncued choice: a CALIBRATION on spent seeds to B5 (Taylor & Rohrer
+ # 2010, d 1.21) on the H1 + row 102 base: B5 g +.156 -> +.887 (z -2.22 -> -.67), no target away, BUT IL1_d1
+@@ -1680,6 +1692,10 @@ def space(w: World, i, k, cal, y, g=None):
+         ii, kk, ok = i[new], k[new], y[new]
+         if SPACE_RULE == "v7f":
+             w.half[ii, kk] = np.minimum(HALF_MAX, w.half[ii, kk] * (1 + SP_G * (1 - np.exp(-gap[new] / SP_T))))
++            if R72_V7F_LAB and G9 == 1:  # row 72: the same rule on the labile storage
++                _g9_init(w)
++                ar = G9_R102_AR if G9_R102 else G9_AR
++                np.add.at(w.g9_ss, (ii, kk), R72_SCALE * (SP_G / SP_G2) * ar * (1 - np.exp(-gap[new] / SP_T)))
+         elif SPACE_RULE == "v7h":
+             R = 1 / (1 + gap[new] / w.half[ii, kk])
+             sat = (w.half[ii, kk] / KC_HALF) ** -MS_S if M1S else 1.0
+@@ -2466,6 +2482,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
+                 g9_kind = via_recall[is_short][ev].astype(int)
+                 if R55_WE >= 2:  # row 55: a studied worked example is a study event (kind 3)
+                     g9_kind = np.where(assist[is_short][ev], 3, g9_kind)
++                if R73_M1F_LAB and G9 == 1:  # row 73: a failure that encoded something (kind 5)
++                    g9_kind = np.where((g9_kind == 0) & (g9_dg[ev] > 0), 5, g9_kind)
+                 _g9_event(w, i[ev], k[ev], g9_kind, p[is_short][ev], cal)
+                 _g9_add(w, i, k, g9_dg)
+                 _g9_tick(w, i, cal)
+@@ -2496,6 +2514,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
+                     g9_kind = y[m][ev].astype(int)
+                     if R55_WE >= 2:  # row 55: a studied worked example is a study event (kind 3)
+                         g9_kind = np.where(assist[m][ev], 3, g9_kind)
++                    if R73_M1F_LAB and G9 == 1:  # row 73: a failure that encoded something (kind 5)
++                        g9_kind = np.where((g9_kind == 0) & ((w.theta[i, kc] - th[:, c_])[ev] > 0), 5, g9_kind)
+                     _g9_event(w, i[ev], np.full(ev.sum(), kc), g9_kind, p[m][ev], cal)
+                     _g9_add(w, i, np.full(len(i), kc), w.theta[i, kc] - th[:, c_])
+                 _g9_tick(w, i, cal)
+@@ -3700,13 +3720,24 @@ def _g9_f1_event(w, i, k, kind, R, cal):
+     if G9_F1_BLOCK or G9_F1_SESS or G9_F1_RTRACE:
+         R, wt = _g9_f1_scale(w, i, k, kind, R, cal)
+         ar, as_ = (G9_R102_AR, G9_R102_AS) if G9_R102 else (G9_AR, G9_AS)
+-        np.add.at(w.g9_ss, (i, k), wt * np.where(kind == 1, ar, as_) * np.clip(1 - R, 0, 1))
++        np.add.at(w.g9_ss, (i, k), wt * _g9_f1_rate(kind, ar, as_) * np.clip(1 - R, 0, 1))
+     else:
+-        np.add.at(w.g9_ss, (i, k), np.where(kind == 1, G9_AR, G9_AS) * np.clip(1 - R, 0, 1))
++        np.add.at(w.g9_ss, (i, k), _g9_f1_rate(kind, G9_AR, G9_AS) * np.clip(1 - R, 0, 1))
+     w.g9_tev[i, k] = cal
+     return np.ones(len(i))
+ 
+ 
++def _g9_f1_rate(kind, ar, as_):
++    """F1's storage rate per event kind (1 success, 0 failure, 2 lesson, 3 restudy pass, 5 a failure that encoded under
++    R73_M1F_LAB); rows 72 and 73 change it only under their flags."""
++    r = np.where(kind == 1, ar, as_)
++    if R73_M1F_LAB:
++        r = np.where(kind == 5, R73_SCALE * EPS_F * ar, r)
++    if R72_V7F_LAB and SPACE_RULE == "v7f":  # v7f's credit is added in space(); retrieval events add none here
++        r = np.where((kind == 0) | (kind == 1) | (kind == 5), 0.0, r)
++    return r
++
++
+ def _g9_f1_scale(w, i, k, kind, R, cal):
+     """Row 58 (diag/g9_f1_timescale.py): (c) R on the trace; (a) an attempt or restudy pass (kind 0, 1, 3) adds
+     1 / G9_F1_BLOCK of a period's storage, a lesson (kind 2) one period; (b) only the first G9_F1_SESS events per

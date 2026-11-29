@@ -1,0 +1,35 @@
+# Second blind derivation for the iAFM targets C1/C2. Reader saw only out/audit/iafm-floor.json (synthetic
+# planted and null worlds, no model runs), iafm.py, PLAYBOOK.md section 4.4, and the source: Koedinger, Carvalho, Liu &
+# McLaughlin (2023), PNAS 120(13) (Europe PMC PMC10068755, full text and SI Appendix incl. Table S1).
+# No simulator model value for any iAFM key was read. Grader: claude/unspecified (blind second deriver), 2026-11-05.
+c2_dir_band:
+  band: [0.005, .inf]
+  arithmetic:
+    null_world: F4_null_no_learning (delta 0, SD delta_i 0, SD gamma_k 0), 10 seeds, key IAFM_delta_positive
+    null_runs: [-0.000842, -0.000555, -0.001517, -0.001417, 0.000828, -0.000831, -0.001043, 0.002201, 0.001637, 0.002434]
+    null_mean: 0.0000895
+    null_sd_ddof1: 0.0015332
+    z_99: 2.32635
+    t_99_df9: 2.82144
+    correction_t_over_z: 1.21282
+    edge_unrounded: "0.0000895 + 2.32635 * 0.0015332 * 1.21282 = 0.0000895 + 0.0043259 = 0.0044154"
+    rounded_away_from_null: "0.0044154 -> 0.005 (3 dp, rounded up, away from the null at 0)"
+    checks:
+      null_runs_failing: "10 of 10 (largest null run 0.00243 < 0.005)"
+      planted_015_world_F1_source_passing: "10 of 10 (smallest run 0.1352 >= 0.005)"
+      also: "F6 negative (delta -.10) fails 10 of 10 (largest -0.0814); F2 delta .05 passes 10 of 10 (smallest 0.0378)"
+grades:
+  theta_size:
+    grade: soft
+    basis: >-
+      Printed 95% CI [0.285, 0.718] on the mean of 27 per-dataset iAFM intercepts with the estimand identified (same
+      glmer iAFM), but AGE: datasets pool upper elementary (grades 4-6), middle/high and college (Table S1), the
+      model's ages inside the pool, and the intercept is a property of each course's items and KC model (median 0.638
+      vs mean 0.501), so only the below-mastery direction is secure across settings.
+  delta_size:
+    grade: soft
+    basis: >-
+      Printed 95% CI [0.08, 0.22] on the mean of 27 per-dataset population rates, estimand identified and 27 datasets
+      (no CI0, N, ID, FORK, QUAL), but AGE: ages pooled from grade 4 to college with the model's inside and no interval
+      per age band; skewed across datasets (median 0.09 near the lower edge vs mean 0.15), so the direction is secure
+      and the size only for the pooled population.

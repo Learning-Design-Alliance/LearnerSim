@@ -1,0 +1,124 @@
+# Mapping-record fill, batch 1 (PLAYBOOK 4.1). 2026-11-06.
+# Written from the SOURCE papers and the harness CODE only. targets.yaml is NOT edited; a person or the main
+# session copies these values in. Missing fields taken from `python3 target_registry.py --provisional`.
+# read_level: FULL (full text of the source read), ABSTRACT (abstract only), SECONDARY, CODE.
+# "not reported in source" = the full text was checked and is silent. "not established" = only the abstract
+# was available, so silence there is not evidence the paper is silent; those fields stay open.
+# Copies read (working copy, not committed):
+#   Burnette 2013: published version of record (Psychol Bull 139(3) 655-701), 47 pp.
+#   Fritz 2023: Augsburg OPUS copy (CC BY 4.0), 36 pp.
+#   Korpershoek 2020: Univ. of Groningen repository, publisher's PDF (version of record), RPE 35(6) 641-680.
+#   Sisk 2018: published PDF, Psychol Sci 29(4) 549-571.
+#   Yeager 2019: Europe PMC full-text XML, PMC6786290 (main text; Supplementary Information NOT read).
+#   Baker 2008: JILR 19(2) 185-224 full article PDF (papers-we-love GitHub mirror), 40 pp.
+#   Mezulis 2004: abstract only (PubMed 15367078). No open copy: Unpaywall/OpenAlex closed, Semantic Scholar
+#     openAccessPdf CLOSED, no repository copy found, not on Drive or in uploads.
+#   Schwinger 2014: abstract only (OpenAlex/APA abstract). OpenAlex oa_status closed,
+#     any_repository_has_fulltext false; not on Drive or in uploads.
+
+AT1_d:
+  estimand.reliability:
+    value: "not established: the abstract gives no reliability for the attribution measures. Full text not read."
+    locator: "Mezulis et al. 2004 abstract (PubMed 15367078)"
+    read_level: ABSTRACT
+  estimand.timing_lag:
+    value: "not established: the abstract does not say when attributions were made relative to the events. Full text not read."
+    locator: "Mezulis et al. 2004 abstract (PubMed 15367078)"
+    read_level: ABSTRACT
+  estimand.controls:
+    value: "not established: the abstract names moderators (age, culture, psychopathology) but no covariate adjustment. Full text not read."
+    locator: "Mezulis et al. 2004 abstract (PubMed 15367078)"
+    read_level: ABSTRACT
+  estimand.observed_or_latent:
+    value: "not established: the abstract does not say whether the mean d (0.96) is corrected for unreliability. Full text not read."
+    locator: "Mezulis et al. 2004 abstract (PubMed 15367078)"
+    read_level: ABSTRACT
+  harness.mismatches[4].source:
+    value: "not established (abstract silent on correction for unreliability; full text not read)"
+    locator: "Mezulis et al. 2004 abstract (PubMed 15367078)"
+    read_level: ABSTRACT
+    code_check:
+      value: "Harness side confirmed. AT1_d is computed from w.attr_counts (counted attribution categories, no measurement error), weights [2.0, 1.0, 0.5] for ability/effort/external, among learners with more than 5 failures and more than 5 successes, as (mean success composite - mean failure composite) / sqrt((var_s + var_f)/2), ddof=1, i.e. an unpaired d. Cumulative over the run."
+      locator: "patterns.py v6b_end, lines 1210-1218"
+      read_level: CODE
+  still_open: "All five fields need the Mezulis 2004 full text (Method, coding of effect sizes; whether d was corrected). Needed article: Mezulis, Abramson, Hyde & Hankin (2004), Psychol Bull 130(5) 711-747, doi:10.1037/0033-2909.130.5.711."
+
+AT3_beta:
+  estimand.timing_lag:
+    value: "not reported in source. The meta-analysis codes no time lag between the implicit-theory measure and the expectations measure. The only design coding is 'method of assessment: 0 = naturally occurring, 1 = experimental induced'. 73% of studies assessed implicit theories as an individual difference. Appendix A gives no timing column (Author, Year, Published, Sample, N, Nationality, Independent variable, Dependent variable, r)."
+    locator: "Burnette et al. 2013 (version of record): p. 666 (moderators: domain; naturally assessed vs experimentally induced); p. 667 ('Most (73%) of the included studies assessed implicit theories as an individual difference variable'); p. 672 'Study Characteristic Moderation Analyses'; Appendices A-B column headers"
+    read_level: FULL
+
+AT3_quit:
+  estimand.timing_lag:
+    value: "not reported in source (as for AT3_beta). No time lag between implicit theory and helpless-oriented strategy measures is coded or reported. The only design moderator is method of assessment (naturally assessed vs experimentally induced). Appendix A has no timing column."
+    locator: "Burnette et al. 2013 (version of record): pp. 666-667, p. 672, Appendix A column headers"
+    read_level: FULL
+  harness.mismatches[3].source:
+    value: "not reported in source: no timing or lag coded per estimate (cross-sectional vs prospective not distinguished; only naturally assessed vs experimentally induced)"
+    locator: "Burnette et al. 2013 (version of record): p. 666, p. 672, Appendix A"
+    read_level: FULL
+    code_check:
+      value: "Harness side confirmed. quit_rate = w.quit_days[:, MATHS] / max(w.prac_days[:, MATHS], 1), cumulative over the whole run (no year-1 subtraction in v6b_end); AT3_quit = corr(w.mindset, quit_rate). A year-2-only quit rate is computed elsewhere (line 2087, quit_days - quit_y1) but not by v6b_end."
+      locator: "patterns.py v6b_end lines 1217, 1220; line 2087 (other function)"
+      read_level: CODE
+
+AT5_d:
+  estimand.reliability:
+    value: "not reported in source. Sisk: no reliability is reported or used for the achievement outcomes (GPA, course grades, exams, standardised tests). The only reliability discussed is for the mind-set measure (assumed .80 for a Meta-analysis 1 correction; effect sizes not corrected because 'very few studies ... reported a reliability estimate for mind-set'). Yeager main text: GPA is core-course GPA 'obtained from administrative data'. No reliability is given, and course-to-subject coding was done independently by MDRC (SI section 12, not read)."
+    locator: "Sisk et al. 2018 p. 554 (Meta-analysis 1 results, reliability passage); no other reliability mention in the article (full-text search). Yeager et al. 2019 main text (PMC6786290), 'Defining the primary outcome and student subgroup'. Supplementary Information not read."
+    read_level: FULL
+    note: "Sisk read FULL here (previously SECONDARY via K4 4.1). Yeager main text FULL; SI unread, so Yeager is 'not reported in main text'."
+
+B1_test:
+  estimand.reliability:
+    value: "not reported in source. No reliability coefficient is given for the belonging or achievement measures, and effect sizes are not corrected. The Limitations say 'results from highly unreliable instruments were excluded', but that criterion and its threshold are not among the stated inclusion criteria (1)-(4). Table 1 lists each study's belonging instrument (mostly PSSM, Goodenow 1993) and outcomes, with no reliability."
+    locator: "Korpershoek et al. 2020 (version of record), p. 667 Limitations ('Although results from highly unreliable instruments were excluded, the construct validity ... was often unclear'); pp. 648-650 inclusion criteria (1)-(4); Table 1 pp. 652ff"
+    read_level: FULL
+
+G3_pap:
+  estimand.reliability:
+    value: "not reported in source. No reliability is given for the questionnaire items. H1 uses two single multiple-choice items (Cognitive Tutor Study One, adapted from Mueller & Dweck 1998) and five single Likert items (ASSISTments), correlated item by item. No reliability number is given for the gaming detectors either. The Cognitive Tutor detector (Latent Response Model) is described only as 'significantly better than chance' at telling gamers from non-gamers, citing Baker 2005 and Baker et al. 2004/2006. The ASSISTments model is a knowledge-engineered hint-abuse and guess-and-check rule set (Walonoski & Heffernan 2006b), with no validity figure."
+    locator: "Baker et al. 2008 pp. 200-201 (CT detector; questionnaire), p. 206 (ASSISTments model; 22 Likert items, 1-5), pp. 207-208 (H1 results)"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "Cognitive Tutor Study One: the questionnaire was 'given along with the students' unit pretest', before a two-class-period scatterplot lesson in which gaming was measured, so goals come first and gaming follows within the same lesson (Spring 2004, second semester). ASSISTments: gaming rates come from the whole 2004-2005 school year of biweekly use, and the survey was an end-of-year survey, so goals were measured after the gaming period."
+    locator: "Baker et al. 2008 p. 200 (Study One participants: 'short (two class period) Cognitive Tutor lesson'), p. 201 (questionnaire 'given along with the students' unit pretest'), p. 205 (ASSISTments participants: used 'throughout the 2004-2005 academic year, on a biweekly basis'), p. 206 ('gaming rates were calculated for each student who completed an end-of-year survey')"
+    read_level: FULL
+    code_check:
+      value: "Harness side, for a possible timing mismatch: G3_pap = corr(gaming, PAP goal). gaming is the year-2 maths share of attempts with behav == 1 (log rows with day >= W.SUMMER_AT). The goal is W.goals(w, ...) read from the end-of-run state. So the harness pairs a year-long gaming rate with an end-of-period goal, which matches the ASSISTments order but not Study One (goal before a 2-period lesson). No timing mismatch is recorded in targets.yaml yet; proposed, not written."
+      locator: "patterns.py v5b_patterns lines 605-611, 622"
+      read_level: CODE
+
+G4_map:
+  estimand.timing_lag:
+    value: "Concurrent (cross-sectional) for every effect size. 29 of 33 studies were correlational cross-sectional and 3 experimental cross-sectional. The one longitudinal study (Anderman & Midgley 2004) contributed only its cross-sectional correlations at its three time points, treated as dependent. No lagged estimate enters the summary r."
+    locator: "Fritz et al. 2023 p. 14 ('With the exception of one study (Anderman & Midgley, 2004; study ID 3), all studies used cross-sectional study designs ... we extracted the cross-sectional correlations'); Table 3 p. 17 (Study design: correlational cross-sectional 29 / 87.88%, experimental cross-sectional 3 / 9.09%, correlational longitudinal 1 / 3.03%); Table 2 note p. 9"
+    read_level: FULL
+    code_check:
+      value: "Harness side: harvest is the year-2 maths share of attempts with behav == 3. The MAP goal is read at end of run. The goal is a state at the end of the window and harvesting is accumulated over year 2, which is not a single-occasion cross-sectional measure. Proposed timing mismatch, not written to targets.yaml."
+      locator: "patterns.py v5b_patterns lines 605-611, 624"
+      read_level: CODE
+
+G4_skip:
+  estimand.reliability:
+    value: "not established: the abstract says the 'reliability of the self-handicapping scale considerably influenced the mean correlation' (reliability is a moderator) but gives no values. Achievement-measure reliability is not mentioned. Full text not read."
+    locator: "Schwinger et al. 2014 abstract (APA/OpenAlex)"
+    read_level: ABSTRACT
+  estimand.timing_lag:
+    value: "not established: the abstract describes '36 field studies' and gives no design or lag between the self-handicapping and achievement measures. Full text not read."
+    locator: "Schwinger et al. 2014 abstract"
+    read_level: ABSTRACT
+  estimand.observed_or_latent:
+    value: "not established: the abstract does not say whether r = -.23 is corrected for unreliability. (Scale reliability is tested as a moderator, which does not by itself settle correction.) Full text not read."
+    locator: "Schwinger et al. 2014 abstract"
+    read_level: ABSTRACT
+  harness.mismatches[2].source:
+    value: "not established (abstract silent on correction for unreliability; full text not read)"
+    locator: "Schwinger et al. 2014 abstract"
+    read_level: ABSTRACT
+    code_check:
+      value: "Harness side confirmed: skip_share = w.skipped[:, MATHS] / max(w.assigned[:, MATHS], 1), a counted share with no measurement error, cumulative over the run (not filtered to year 2); G4_skip = corr(skip_share, post). post is the end-of-run test passed into v5b_patterns."
+      locator: "patterns.py v5b_patterns lines 613, 624"
+      read_level: CODE
+  still_open: "All four fields need the Schwinger 2014 full text (Method coding; moderator table for reliability; whether r was corrected). Needed article: Schwinger, Wirthwein, Lemmer & Steinmayr (2014), J Educ Psychol 106(3) 744-761, doi:10.1037/a0035832."

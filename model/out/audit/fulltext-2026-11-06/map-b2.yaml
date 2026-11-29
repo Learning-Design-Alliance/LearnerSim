@@ -1,0 +1,829 @@
+# Mapping-record fill from full texts, batch 2 (PLAYBOOK 4.1). 2026-11-06.
+# Written by claude/unspecified (mapping sub-agent). targets.yaml is NOT edited; a verifier and the main session
+# decide what is copied in. Only the source, estimand, harness, uncertainty and mapping_locators blocks of each record
+# were read; grades and model values were not.
+# Keys: G3_pap IL1_d1 LB_ratio LB_ratio_k LD_high LD_low LF_rt M1_asymmetry M1_switch_rw M3_pairs M3_right_hub M3_wrong_hub.
+# Missing fields from `python3 target_registry.py --provisional` (run 2026-11-06). IL1_d1 is not provisional (no
+# missing field); it carries a note and offered updates only.
+# read_level: FULL (full text read), ABSTRACT, SECONDARY, NONE, CODE.
+# "not reported in source" = the full text was read and searched and does not state it. "not established" = the
+# source could not be read, so its silence is not evidence.
+# Copies read (a working copy, not committed; PDFs never copied into the repo):
+#   Conway, Cohen & Stanhope 1991, JEP:General 120(4) 395-409, 15 pp. (papers/5494d948-...); journal page = PDF page + 394.
+#   Smith & Karpicke 2014, Memory 22(7) 784-802, T&F PDF with cover page (papers/d023ef58-...); journal page = PDF
+#     page + 782. Table 10 minus signs are lost by pdftotext; signs read from the rendered page (PDF p. 16).
+#   Crouch & Mazur 2001, Am J Phys 69(9) 970-977 (papers/a723b656-...); Fig. 4 percentages read from the rendered page
+#     (PDF p. 3 = journal p. 972).
+#   Rohrer, Dedrick & Stershic 2015, J Educ Psychol 107(3) 900-908, version of record (papers/50db4a0b-...);
+#     journal page = PDF page + 899.
+#   Becker, Brackbill & Centola 2017, PNAS 114(26): PMC5495222 full-text HTML as text (working copy t/becker.txt, not in
+#     papers/; main text and Materials and Methods only; SI Appendix pnas.1615978114.sapp.pdf NOT available).
+#   Baker et al. 2008, JILR 19(2) 185-224, author PDF as text (working copy mapA/baker08.txt, not in papers/), re-searched
+#     for G3_pap only.
+#   Logan 1988, Rickard 1997, Koedinger, Corbett & Perfetti 2012 (LF_rt): NOT available (not in papers/, no full copy in
+#     the working copy). LF_rt's two fields stay "not established".
+#   Smith et al. 2009 (Science) and Wu et al. 2021 were supplied today but are the source of none of these keys.
+# Search terms used on every full text: reliab, alpha, Cronbach, kappa, agreement, correlation between, age, aged,
+#   years old, mean age, undergraduate, latent, adjusted, pooled, SD, Cohen, random, control, lag, week, month, round.
+# Harness: patterns.py and world.py read at the lines given (CODE).
+
+G3_pap:
+  estimand.reliability:
+    value: 'not reported in source (re-checked): no reliability is given for the single questionnaire items or for the
+      gaming detectors. The only near-misses are a "Disagreements" row in the teachers'' hypothesis-ranking table (a vote count,
+      not a reliability) and the detector being "significantly better than chance". The existing
+      record value (unspecified: not reported in source) stands.'
+    locator: 'Baker et al. 2008 pp. 200-201, 206-208 (as the record); whole text searched for reliab, alpha, kappa,
+      Cronbach, agreement, accuracy: only a reference title ("more reliable", Harnisch et al. 1980) and the
+      "better than chance" sentence'
+    read_level: FULL
+  still_open: 'Silent on the full text, as the verified record already says. It can count only through a PROCESS 24 assumption
+                (recorded before the first outcome read, full text checked).'
+
+IL1_d1:
+  note: 'Not provisional: no missing field. Rohrer et al. 2015 is now available at FULL; the record''s source block is
+    ABSTRACT/SECONDARY for the 1-day d and its interval. No field value is changed in this batch; updates are offered.'
+  updates_offered:
+    source.locator (Rohrer part):
+      value: 'Results, p. 905: 1-day test, interleaved 80% (SD 33%) vs blocked 64% (SD 42%), t(62) = 2.39, p = .02,
+        d = 0.42, 95% CI [0.07, 0.77]; 30-day 74% (SD 39%) vs 42% (SD 43%), t(62) = 4.54, d = 0.79 [0.43, 1.15].
+        n = 63 per delay group (Design, p. 904).'
+      read_level: FULL
+    estimand.population_age:
+      value: '126 seventh graders, nine classes, one large public middle school in Tampa, Florida, 2013-2014; only
+        students with a passing Grade 6 FCAT score; "Nearly every student was 12 years old at the beginning of the
+        study"; 48% girls; 38% free or reduced-price lunch'
+      locator: Rohrer et al. 2015 p. 903 (Participants)
+      read_level: FULL
+    estimand.estimator / harness.mismatches (d denominator), source side:
+      value: 'not reported in source: the article does not say which SD forms d. Derived check (ours, from the printed
+        rounded values): (80 - 64) / sqrt((33^2 + 42^2)/2) = 0.42, so the printed d is consistent with the root mean
+        square of the two within-student condition SDs, not with the SD of the paired difference (t(62) is a paired
+        test on 63 students). The derivation is ours and is not a source statement.'
+      locator: Rohrer et al. 2015 p. 905 (Results); whole text searched for "pooled" (only the Welch note on the
+        graph/slope subtests, p. 905)
+      read_level: FULL
+    estimand.contrast (design detail):
+      value: 'practice schedule counterbalanced within student (Group 1, n 59, four classes: graph interleaved, slope
+        blocked; Group 2, n 67, five classes: the reverse); classes randomly assigned to group (two honors classes split;
+        teachers balanced); test delay (1 vs 30 days) randomised within class'
+      locator: Rohrer et al. 2015 p. 904 (Design)
+      read_level: FULL
+
+LB_ratio:
+  estimand.population_age:
+    value: '373 former Open University students of a one-year cognitive psychology course (D303) taken in the final
+      year of a part-time degree, cohorts 1978-1989; all "mature students" (over 21), typically about 25% older than
+      45; mean age at retrieval by cohort 39.6 to 58.9 (Table 1); about 40% of all former students; about half
+      volunteers, the rest traced through records (mail response 44%, telephone 90%); those who pursued cognitive
+      psychology careers or further study excluded'
+    locator: Conway et al. 1991 p. 396 (Retention of Cognitive Psychology), p. 397 (Subjects), Table 1 p. 398, p. 398
+      (contact exclusion)
+    read_level: FULL
+  estimand.unit:
+    value: 'percentage correct. Recognition: "mean percentage correctly recognized" (percentage of old items called
+      OLD, i.e. a hit rate; the text says "correctly recognized old items"), concepts 71%, names 68.5%. Cued recall:
+      percentage of items correctly recalled, concepts 32.3%, names 30.2%. The ratio is not printed; 71 / 32.3 = 2.20
+      is derived (ours).'
+    locator: Conway et al. 1991 p. 400 (recognition, Figure 1 description), p. 401 (cued recall)
+    read_level: FULL
+  estimand.instrument:
+    value: 'mailed paper tests on course content. Recognition (Test 1): 16 target and 16 foil concepts, then 16 target
+      and 16 foil names, OLD/NEW judgement with a 3-point confidence rating; subjects told about half were old; chance
+      50%. Cued recall (Test 4): 12 statements (6 names, 6 concepts) with the critical word deleted and replaced by its
+      initial letter; chance 0, set from a control group of non-CP Open University students. Four topic versions;
+      each subject''s tests sampled different topic areas, so recognition and recall used different items and topics.'
+    locator: Conway et al. 1991 pp. 398-399 (Tests 1 and 4; set rotation p. 399); p. 398 (control group, chance)
+    read_level: FULL
+  estimand.reliability:
+    value: 'not reported in source: no reliability (internal consistency, test-retest or parallel forms) of any memory
+      test is reported. The only check reported is a 20% audit of questionnaire grade and age against student records
+      (no discrepancies). Recognition was also analysed as d-prime.'
+    locator: 'Conway et al. 1991 p. 398 (questionnaire audit), pp. 398-400; whole text searched for reliab, alpha,
+      split-half, internal consist: "reliab" occurs only as "reliably" (significance)'
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'retention interval 3 to 125 months (12 cohorts: 3, 15, 27, 39, 41, 53, 65, 77, 89, 101, 113, 125;
+      unequal because testing ran in two waves), measured from the October final examination to testing; cross-sectional
+      (one test occasion per subject); 71% and 32.3% are means over all intervals. Recognition was always taken before
+      cued recall (fixed order 1-5), at home, untimed.'
+    locator: Conway et al. 1991 p. 397 (Design and Procedure), Table 1 p. 398, p. 399 (fixed order, mailed pack)
+    read_level: FULL
+  estimand.contrast:
+    value: 'recognition hit rate vs cued-recall rate, within subject but on different items and different topic areas;
+      concepts (the LB numbers) and names reported separately'
+    locator: Conway et al. 1991 p. 397 (tests sampled different names and concepts), p. 399 (set rotation), pp. 400-401
+    read_level: FULL
+  estimand.controls:
+    value: 'none on the reported means: within-year regression adjustment for grade, contact, interest, age and topic
+      (and ANCOVA) "made very little difference" and only unadjusted means are reported; chance levels fixed by a
+      non-CP control group; subjects asked not to consult course material'
+    locator: Conway et al. 1991 pp. 399-400 (Analysis of Measures of Retention; footnotes 2-3), p. 398, p. 399
+    read_level: FULL
+  estimand.estimator:
+    value: 'mean percentage correct over subjects pooled over all 12 retention intervals (unweighted subject means, so
+      weighted by cohort size); RI x test-type mixed ANOVAs (recognition on d-prime, recall on percent correct)'
+    locator: Conway et al. 1991 p. 400 (d-prime ANOVA, means), p. 401 (recall ANOVA)
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (raw percentages; recognition also as d-prime; no correction for unreliability)
+    locator: Conway et al. 1991 pp. 400-401
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.lb_year(w)["LB_ratio"] = mean MC score / mean CR score, on a branch taken after the last school day
+      and decayed to calendar + 365 days (W.decay_to); both tests 40 fresh maths items (form 6102, components 0-7,
+      upto=7), MC four options (test_score default), no chance correction; mean over all 1,500 learners. One value per
+      seed.'
+    locator: patterns.py:1000-1005 (lb_year), 2351 (call, after the day loop); world.py:2500-2560 (test_score), 1363
+      (decay_to), 360 (N_LEARNERS)
+    read_level: CODE
+  harness.mismatches:
+    - field: instrument (recognition format)
+      source: OLD/NEW yes/no with foils, chance 50%, hit rate only
+      harness: four-option multiple choice, chance 25%, proportion correct
+      handling: declared
+      handling_note: restated as LB_ratio_k (chance-corrected both sides); this row is reported only (targets.py:78 maps it to LB_ratio_k)
+      locator: Conway p. 398; patterns.py:1003
+      read_level: CODE
+    - field: instrument (recall format)
+      source: cued recall with the initial letter given, chance 0
+      harness: constructed response, no cue
+      handling: declared
+      read_level: CODE
+    - field: timing_lag
+      source: pooled over 3-125 months
+      harness: one interval, 12 months
+      handling: declared
+      handling_note: LB_ratio_k averages over Conway's intervals weighted by cohort size
+      read_level: CODE
+    - field: contrast
+      source: different items and topics for recognition and recall
+      harness: same item pool and form for both formats
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: mature university students (mean age at retrieval 39.6-58.9), final-year degree course
+      harness: simulated pupils (catalogue 8-11)
+      handling: declared
+      read_level: FULL
+    - field: unit
+      source: ratio not printed; 71 / 32.3 derived
+      harness: ratio of means
+      handling: declared
+      read_level: FULL
+
+LB_ratio_k:
+  source.locator:
+    value: 'Conway et al. 1991 p. 400: recognition d-prime means concepts 1.20, names 1.09 (range 2.20 shortest RIs to
+      0.85 longest); percentage correctly recognized concepts 71%, names 68.5%; chance 50%. p. 401: cued recall
+      concepts 32.3%, names 30.2%; chance 0. Table 1 p. 398: RIs and cohort sizes. False-alarm rate not printed.'
+    read_level: FULL
+  source.read_level:
+    value: FULL
+    locator: papers/5494d948 (version of record, 15 pp.)
+    read_level: FULL
+  estimand.unit:
+    value: 'ratio of share known on recognition, (H - FA)/(1 - FA), to cued-recall share; not printed by the source.
+      Our recovery: FA from the mean hit rate .71 and mean concept d-prime 1.20, z(FA) = z(.71) - 1.20, FA about .26,
+      (.71 - .26)/(1 - .26) = .61, / .323 = 1.88. The mean of subject d-primes is not the d-prime of the mean hit
+      rate, so the recovered FA is approximate (derivation ours).'
+    locator: Conway et al. 1991 pp. 400-401
+    read_level: FULL
+  estimand.reliability:
+    value: not reported in source (as LB_ratio)
+    locator: Conway et al. 1991 pp. 397-401; whole text searched
+    read_level: FULL
+  estimand.timing_lag:
+    value: as LB_ratio (3-125 months after the October examination, 12 cross-sectional cohorts, pooled)
+    locator: Conway et al. 1991 p. 397, Table 1 p. 398
+    read_level: FULL
+  estimand.contrast:
+    value: as LB_ratio (recognition vs cued recall, within subject, different items and topics; concepts)
+    locator: Conway et al. 1991 pp. 397, 399
+    read_level: FULL
+  estimand.controls:
+    value: as LB_ratio (unadjusted means; adjustment made very little difference; chance from a control group)
+    locator: Conway et al. 1991 pp. 399-400
+    read_level: FULL
+  estimand.estimator:
+    value: 'source: mean hit rate and mean subject d-prime over all subjects and RIs, and mean cued-recall percentage;
+      the corrected ratio itself is a derivation (ours) from those means'
+    locator: Conway et al. 1991 pp. 400-401
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (d-prime is a signal-detection transform of observed rates, not a latent-variable estimate)
+    locator: Conway et al. 1991 p. 400
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.lb_known(w)["LB_ratio_k"]: for each of Conway''s 12 RIs (months x 30.44 days), a branch after the
+      last school day decayed to that interval; known = (MC score - .25)/.75 (RSP.chance() = 1/4) and CR score, both
+      40 fresh items (form 6102, components 0-7); each averaged over intervals weighted by Conway''s cohort sizes
+      (LB_N); ratio known / recall. One value per seed.'
+    locator: patterns.py:1008-1026 (LB_MONTHS, LB_N, lb_known), 2352 (call); response.py:44-45 (chance)
+    read_level: CODE
+  harness.mismatches:
+    - field: instrument (recognition correction)
+      source: (H - FA)/(1 - FA) on an OLD/NEW test, FA recovered from mean d-prime (approximate)
+      harness: (p - .25)/.75 on four-option MC (know-or-guess)
+      handling: declared
+      read_level: CODE
+    - field: instrument (recall)
+      source: cued recall with initial letter
+      harness: uncued constructed response
+      handling: declared
+      read_level: CODE
+    - field: contrast
+      source: different items and topics per format
+      harness: same pool and form
+      handling: declared
+      read_level: CODE
+    - field: timing_lag
+      source: 3-125 months, cohort-weighted subject means
+      harness: same 12 intervals, weighted by LB_N
+      handling: converted
+      conversion: interval grid and weights taken from Table 1
+      read_level: CODE
+    - field: population_age
+      source: mature university students
+      harness: simulated pupils (catalogue 8-11)
+      handling: declared
+      read_level: FULL
+    - field: estimator
+      source: corrected ratio derived from means (Jensen gap in the FA recovery)
+      harness: ratio of interval-weighted means of per-learner scores
+      handling: declared
+      read_level: CODE
+
+LD_high:
+  estimand.population_age:
+    value: 'Experiment 4: 144 Purdue University undergraduates (36 per condition; none in Experiments 1-3); age not
+      reported in source'
+    locator: Smith & Karpicke 2014 p. 795 (Exp. 4 Subjects), p. 796 (Design); whole text searched for age, aged,
+      years old
+    read_level: FULL
+  estimand.unit:
+    value: 'Cohen''s d, short-answer minus multiple-choice practice, on final proportion correct, collapsed over final
+      test format; Exp. 4 d = 0.40, 95% CI [-0.07, 0.87] (Table 10). Proportions (Table 7): final short-answer test MC
+      .50, SA .59, hybrid .63; final MC test MC .76, SA .80, hybrid .80.'
+    locator: Smith & Karpicke 2014 Table 10 p. 798 (signs read from the rendered page), Table 7 p. 796
+    read_level: FULL
+  estimand.instrument:
+    value: 'final test 1 week later on the same 32 verbatim questions as practice (four short TOEFL reading texts),
+      two texts in short-answer and two in multiple-choice format (5 options), counterbalanced within subject; short
+      answers hand-scored 1 / 0.5 / 0 blind to condition; MC computer-scored'
+    locator: Smith & Karpicke 2014 pp. 795-796 (Materials, Design, Procedure), p. 789 (Scoring)
+    read_level: FULL
+  estimand.reliability:
+    value: 'scoring only: 20% of the data re-scored, correlation between the two scorings .94 (across all four
+      experiments). No reliability of the final test score is reported.'
+    locator: Smith & Karpicke 2014 p. 789 (Scoring); whole text searched for reliab, alpha
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'final test 1 week after a single practice session (study, one practice question set per text, feedback
+      sentence for each question)'
+    locator: Smith & Karpicke 2014 pp. 795-796 (Exp. 4 overview and Procedure, as Exp. 1 p. 788)
+    read_level: FULL
+  estimand.contrast:
+    value: 'short-answer vs multiple-choice retrieval practice, between subjects, under matched initial success
+      (piloted questions; initial success MC .83 vs SA .72, F(1, 70) = 8.81; 10.8-point gap vs 30-40 in Exps. 1-2),
+      with direct correct-answer feedback'
+    locator: Smith & Karpicke 2014 p. 795 (pilot 89% vs 83%), p. 796 (Initial performance; Table 7)
+    read_level: FULL
+  estimand.controls:
+    value: 'conditions "assigned" (the method of assignment is not stated); same texts, questions and feedback in all
+      arms; no-practice control arm; final format counterbalanced; scorers blind'
+    locator: Smith & Karpicke 2014 p. 796 (Design), p. 789 (Scoring)
+    read_level: FULL
+  estimand.estimator:
+    value: 'd per independent comparison, collapsed over final format, with 95% CI; overall effects by a random-effects
+      model citing Cumming (2012). The SD used for d is not reported in source. Significance from one-way ANOVA and
+      LSD post hoc on the final short-answer test (SA vs MC F(1, 70) = 3.34, p = .07)'
+    locator: Smith & Karpicke 2014 pp. 797-798 (Final performance; General Discussion; Table 10 note)
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (proportion correct)
+    locator: Smith & Karpicke 2014 Table 7 p. 796
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.ld_practice(w)["LD_high"]: on a branch at day 300, learners split at random (seed 6103) into a
+      recall-practice arm (CR) and a recognition-practice arm (MC); each makes 6 cued, unaided practice attempts
+      (W.attempt, log=False, learning on) on maths component 2; 5 school days later a 40-item CR test on that
+      component only (form 6104, select=False); d = (mean recall arm - mean MC arm) / SD over all learners (ddof 1).
+      LD_high_success reports the recall arm''s mean practice success. "high" = the component with the higher
+      initial recall success (component 2; component 7 is LD_low).'
+    locator: patterns.py:1053-1077 (arms, ld_practice), 2296 (call, day 300); world.py:1628-1633 (attempt), 680 (comp)
+    read_level: CODE
+  harness.function:
+    value: patterns.ld_practice
+    locator: patterns.py:1058, 2296
+    read_level: CODE
+  harness.mismatches:
+    - field: unit / estimator (d denominator)
+      source: d collapsed over final SA and MC tests, SD not stated, CI .40 [-.07, .87]
+      harness: CR final test only; SD over all learners including the arm difference
+      handling: declared
+      read_level: CODE
+    - field: timing_lag
+      source: 1 week after one practice pass with feedback
+      harness: 5 school days after 6 practice attempts
+      handling: declared
+      read_level: CODE
+    - field: contrast (how initial success is matched)
+      source: success matched by selecting questions in a pilot (MC .83 vs SA .72)
+      harness: success set by component (component 2 vs 7), not matched across arms
+      handling: declared
+      read_level: CODE
+    - field: instrument (materials)
+      source: verbatim questions on short prose texts, practised items re-tested
+      harness: fresh maths items on the practised component
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: undergraduates, age not reported
+      harness: simulated pupils (catalogue 8-11)
+      handling: declared
+      read_level: FULL
+  note: 'Type is sign. The source''s own Exp. 4 interval includes zero for SA - MC (d .40 [-.07, .87]); hybrid - MC is
+    .52 [.05, .99]. The sign rests on the SA vs MC contrast at p = .07 on the final short-answer test.'
+
+LD_low:
+  estimand.population_age:
+    value: 'Experiments 1-3: Purdue University undergraduates, native English speakers, N = 80 (16 per condition), 100
+      (20 per condition), 48 (24 per condition), no overlap; age not reported in source'
+    locator: Smith & Karpicke 2014 p. 787 (Exp. 1 Subjects), p. 791 (Exp. 2), p. 793 (Exp. 3); whole text searched
+    read_level: FULL
+  estimand.unit:
+    value: 'Cohen''s d, short-answer minus multiple-choice practice, collapsed over question type: Exp. 1 -0.37 [-1.09,
+      0.35], Exp. 2 0.08 [-0.56, 0.72], Exp. 3 -0.07 [-0.65, 0.51]; overall across all four experiments 0.07 [-0.24,
+      0.38]. No pooled value over Exps. 1-3 alone is printed.'
+    locator: Smith & Karpicke 2014 Table 10 p. 798 (signs from the rendered page)
+    read_level: FULL
+  estimand.instrument:
+    value: 'final short-answer test 1 week later on the same questions as practice (verbatim and inference questions,
+      one each per paragraph; Exp. 1 four texts, Exps. 2-3 two texts), hand-scored 1 / 0.5 / 0 blind to condition'
+    locator: Smith & Karpicke 2014 pp. 787-789 (Exp. 1 Materials, Procedure, Scoring), p. 791, p. 793
+    read_level: FULL
+  estimand.reliability:
+    value: 'scoring only: 20% re-scored, r = .94 between scorings. No reliability of the final test score is reported.'
+    locator: Smith & Karpicke 2014 p. 789 (Scoring)
+    read_level: FULL
+  estimand.timing_lag:
+    value: '1 week after one session (Exps. 1-2: study, one practice pass, feedback sentences; Exp. 3: study, practice,
+      restudy, practice again, no direct feedback)'
+    locator: Smith & Karpicke 2014 p. 788, p. 791, p. 793
+    read_level: FULL
+  estimand.contrast:
+    value: 'short-answer vs multiple-choice practice, between subjects, with initial success unmatched (initial SA .23-.58
+      vs MC .73-.90 in Exps. 1-2; Exp. 3 second-pass gap 13 points verbatim, 37 inference)'
+    locator: Smith & Karpicke 2014 Tables 1, 3, 6 (pp. 789, 791, 794); p. 794 (gaps)
+    read_level: FULL
+  estimand.controls:
+    value: 'conditions "assigned" (method not stated); same texts and questions; no-practice control arm in Exps. 1-2;
+      scorers blind; question order fixed'
+    locator: Smith & Karpicke 2014 p. 788 (Design), p. 789
+    read_level: FULL
+  estimand.estimator:
+    value: 'd per independent comparison with 95% CI and an overall random-effects estimate (Cumming 2012); ANOVAs show
+      no main effect of format in Exps. 1-3 (Exp. 3: format x question type interaction; MC better on inference, F(1,
+      46) = 3.97, p = .05). The SD used for d is not reported in source.'
+    locator: Smith & Karpicke 2014 pp. 790, 792, 794, 798
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (proportion correct)
+    locator: Smith & Karpicke 2014 Tables 1, 3, 6
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.ld_practice(w)["LD_low"]: as LD_high but on maths component 7, the component with the lower initial
+      recall success; d = (mean recall arm - mean MC arm) / SD over all learners (ddof 1), 40-item CR test 5 school
+      days after 6 practice attempts'
+    locator: patterns.py:1058-1077, 2296
+    read_level: CODE
+  harness.function:
+    value: patterns.ld_practice
+    locator: patterns.py:1058
+    read_level: CODE
+  harness.mismatches:
+    - field: unit
+      source: three per-experiment ds (-.37, .08, -.07); no pooled Exps. 1-3 value printed
+      harness: one d per seed
+      handling: declared
+      read_level: FULL
+    - field: estimator (d denominator)
+      source: SD not stated
+      harness: SD over all learners, arms pooled
+      handling: declared
+      read_level: CODE
+    - field: timing_lag
+      source: 1 week, one practice pass (Exp. 3 two)
+      harness: 5 school days after 6 attempts
+      handling: declared
+      read_level: CODE
+    - field: contrast
+      source: low initial success because of the SA format on these questions
+      harness: low success because of the component
+      handling: declared
+      read_level: CODE
+    - field: instrument
+      source: verbatim and inference questions on prose, same items re-tested
+      harness: fresh maths items
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: undergraduates, age not reported
+      harness: simulated pupils (catalogue 8-11)
+      handling: declared
+      read_level: FULL
+
+LF_rt:
+  estimand.population_age:
+    value: 'not established: Logan 1988, Rickard 1997 and Koedinger et al. 2012 are not in papers/ and no full copy is
+             in the working copy, so only the abstracts the record already cites were available; their silence is not
+             evidence'
+    locator: none (full texts not available)
+    read_level: NONE
+  estimand.reliability:
+    value: not established (full texts not available; as above)
+    locator: none
+    read_level: NONE
+  still_open: 'Both stay open until the full texts are fetched. The record''s existing mismatch row already declares the
+    population transfer as assumed.'
+
+M1_asymmetry:
+  estimand.population_age:
+    value: 'Harvard University calculus-based introductory physics for nonmajors, Fall 1997 (the semester of Fig. 4);
+      the FCI/MBT matched sample that year is N = 117 (Table I); the number of students behind Fig. 4 and their ages
+      are not reported in source'
+    locator: Crouch & Mazur 2001 p. 972 (Sec. III C; Fig. 4 caption; Table I); whole text searched for age
+    read_level: FULL
+  estimand.unit:
+    value: 'ratio of answer-pair shares: incorrect-to-correct 32% / correct-to-incorrect 6% of all ConcepTest answer
+      pairs = 5.3 (ratio derived, ours; Fig. 4 prints 40% correct twice, 32%, 6%, 22% incorrect twice). This is the
+      "about 5:1" the record attributes.'
+    locator: Crouch & Mazur 2001 Fig. 4 p. 972 (rendered page)
+    read_level: FULL
+  estimand.instrument:
+    value: 'multiple-choice ConcepTests on the concept just presented; individual answer in 1-2 minutes, discussion
+      with students "sitting around them" for 2-4 minutes, re-poll; answers collected by a classroom network system
+      (after 1991); not graded, small participation credit'
+    locator: Crouch & Mazur 2001 p. 970 (Sec. II), notes 9-10 p. 976
+    read_level: FULL
+  estimand.reliability:
+    value: not reported in source (no reliability of ConcepTest answers; whole text searched for reliab)
+    locator: Crouch & Mazur 2001, whole text
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'within one class: first vote, 2-4 minutes of discussion, second vote; all ConcepTests over the Fall 1997
+      semester pooled'
+    locator: Crouch & Mazur 2001 p. 970 (Sec. II), p. 972 (Sec. III C)
+    read_level: FULL
+  estimand.contrast:
+    value: 'answer before vs after peer discussion, same question, same student (transition categories)'
+    locator: Crouch & Mazur 2001 p. 972
+    read_level: FULL
+  estimand.controls:
+    value: none (descriptive tally; no comparison condition)
+    locator: Crouch & Mazur 2001 p. 972
+    read_level: FULL
+  estimand.estimator:
+    value: 'share of all answer pairs in each transition category, pooled over every ConcepTest of the semester (pairs
+      pooled, not averaged per question or per student)'
+    locator: Crouch & Mazur 2001 p. 972, Fig. 4 ("Answers given to all ConcepTests discussed in Fall 1997")
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (polled answers)
+    locator: Crouch & Mazur 2001 p. 972
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.m1_m2_discussion(w)["M1_asymmetry"] = wr / max(rw, 1): at day 330, on a branch, a random half of
+      the classes (seed 5303) answer concept trap items (patterns.concept_items: up to 3 trap-item pairs per
+      misconception component) alone on the M1 instrument (RSP.MC4, four options), then discuss in random pairs within
+      class (W.discuss_pairs: one pair settles on one answer, plus co-construction when both wrong); wr counts
+      wrong-to-right and rw right-to-wrong changes over every paired answer, pooled over items and classes. One value
+      per seed.'
+    locator: patterns.py:665-672 (concept_items), 691-725 (m1_m2_discussion), 2307 (call, day 330), 74-79
+      (INSTRUMENT M1 = RSP.MC4); world.py:2108-2125 (discuss_pairs)
+    read_level: CODE
+  harness.mismatches:
+    - field: instrument (items)
+      source: all ConcepTests of a semester (any difficulty)
+      harness: misconception trap items only
+      handling: declared
+      read_level: CODE
+    - field: instrument (grouping)
+      source: discussion with neighbours, group size not fixed
+      harness: random pairs that settle on one answer
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: Harvard undergraduates, nonmajors, Fall 1997
+      harness: simulated pupils (catalogue 8-11)
+      handling: declared
+      read_level: FULL
+    - field: unit
+      source: ratio derived from rounded figure percentages (32/6)
+      harness: ratio of counts
+      handling: declared
+      read_level: FULL
+
+M1_switch_rw:
+  estimand.population_age:
+    value: as M1_asymmetry (Harvard calculus-based nonmajors physics, Fall 1997; N and ages not reported for Fig. 4)
+    locator: Crouch & Mazur 2001 p. 972
+    read_level: FULL
+  estimand.unit:
+    value: 'share of ALL answer pairs that went correct-to-incorrect: 6% (Fig. 4; the text''s "only 6% of the time").
+      This settles the record''s open question: the 6% is of all answers, not of initially correct answers (of those
+      it would be 6 / (40 + 6) = 13%, derived).'
+    locator: Crouch & Mazur 2001 p. 972 text and Fig. 4 (rendered page)
+    read_level: FULL
+  estimand.instrument:
+    value: as M1_asymmetry (MC ConcepTests, neighbour discussion, network polling)
+    locator: Crouch & Mazur 2001 p. 970, notes 9-10
+    read_level: FULL
+  estimand.reliability:
+    value: not reported in source
+    locator: Crouch & Mazur 2001, whole text
+    read_level: FULL
+  estimand.timing_lag:
+    value: within one class, 2-4 minutes of discussion between votes
+    locator: Crouch & Mazur 2001 p. 970
+    read_level: FULL
+  estimand.contrast:
+    value: before vs after discussion, same student and question
+    locator: Crouch & Mazur 2001 p. 972
+    read_level: FULL
+  estimand.controls:
+    value: none (descriptive)
+    locator: Crouch & Mazur 2001 p. 972
+    read_level: FULL
+  estimand.estimator:
+    value: pooled share of answer pairs over all Fall 1997 ConcepTests
+    locator: Crouch & Mazur 2001 Fig. 4
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed
+    locator: Crouch & Mazur 2001 p. 972
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.m1_m2_discussion(w)["M1_switch_rw"] = rw / n_ans: right-to-wrong changes over all answers given in
+      discussion pairs (n_ans = 2 x pairs, summed over trap items), discussion classes only, day 330. Denominator is
+      all paired answers, matching the source''s all-answer-pairs base.'
+    locator: patterns.py:691-725, 2307
+    read_level: CODE
+  harness.mismatches:
+    - field: instrument (items)
+      source: all ConcepTests
+      harness: trap items only
+      handling: declared
+      read_level: CODE
+    - field: instrument (grouping)
+      source: neighbour groups
+      harness: random pairs
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: Harvard undergraduates
+      harness: simulated pupils (catalogue 8-11)
+      handling: declared
+      read_level: FULL
+
+M3_pairs:
+  estimand.population_age:
+    value: '1,360 participants "recruited from the World Wide Web" (1,040 in 26 networks, 320 controls), each taking part
+      once; age, and whether all were adults, not reported in the main text; the SI Appendix (not available) may say.
+      The record''s "online adults" is not stated in the main text.'
+    locator: Becker et al. 2017, Results "Experimental Design"; Materials and Methods (PMC5495222); main text searched
+      for age, aged, adult
+    read_level: FULL
+  estimand.unit:
+    value: 'percent change in the average error of the group mean from round 1 to round 3, error = |group mean - truth|
+      in SDs of that question''s independent (round-1) responses: decentralized networks 0.69 -> 0.62 SD, -10%
+      (n = 13 trials, P < 0.01). Same networks: median 0.76 -> 0.67 SD (-12%); average individual error -23%
+      (controls -3%).'
+    locator: Becker et al. 2017 Results, "Decentralized Networks"; Fig. 1A/1C
+    read_level: FULL
+  estimand.instrument:
+    value: 'numeric estimates from image prompts (count questions, e.g. candies in a jar, and percentage questions, e.g.
+      share wearing hats); 40-person decentralized random network (equal degree); in rounds 2 and 3 each sees the
+      average of their network neighbours'' current estimates; monetary prize for final-estimate accuracy'
+    locator: Becker et al. 2017 Results ("Experimental Design"), Materials and Methods
+    read_level: FULL
+  estimand.reliability:
+    value: not reported in source (no measurement reliability; main text searched)
+    locator: Becker et al. 2017 main text
+    read_level: FULL
+  estimand.timing_lag:
+    value: 'three rounds within one session of about 15 minutes; round 1 independent, two rounds of social influence;
+      round 1 vs round 3 compared'
+    locator: Becker et al. 2017 Results ("Experimental Design"), Materials and Methods
+    read_level: FULL
+  estimand.contrast:
+    value: 'round 3 vs round 1 within network (pre-post); separately, network vs a randomised control condition with three
+      independent revisions and no social information (control groups of 40, one per question set)'
+    locator: Becker et al. 2017 Results ("Experimental Design", "Control Condition")
+    read_level: FULL
+  estimand.controls:
+    value: 'random assignment to decentralized, centralized or control; control condition (independent revision); analysis
+      at the trial level (one observation per network per trial) to handle non-independence; estimates normalised by the
+      question''s SD of independent responses'
+    locator: Becker et al. 2017 Results, Materials and Methods
+    read_level: FULL
+  estimand.estimator:
+    value: 'average over 13 trials of group-level error (normalised), percent change = change / initial magnitude;
+      Wilcoxon signed-rank test across trials; bootstrapped 95% error bars in Fig. 1C (values not printed in text)'
+    locator: Becker et al. 2017 Results ("Experimental Design" last paragraph; "Decentralized Networks"); Fig. 1 caption
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed (estimates against known true answers)
+    locator: Becker et al. 2017 Results
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.m3_central(w)["M3_pairs"] = (w1 - w0) / w0: at day 330, on a branch, every learner answers each
+      concept trap item (instrument M3 = RSP.CR), then discusses it in random pairs within class (W.discuss_pairs); w0
+      and w1 are the counts of wrong answers before and after, pooled over all classes and items. Relative change in the
+      share answering wrong. One value per seed.'
+    locator: patterns.py:741-762 (m3_central), 665-683 (concept_items, class_pairs), 2308 (call, day 330), 74-79
+      (INSTRUMENT M3); world.py:2108-2125
+    read_level: CODE
+  harness.function:
+    value: patterns.m3_central
+    locator: patterns.py:741, 2308
+    read_level: CODE
+  harness.mismatches:
+    - field: unit (construct)
+      source: change in error of a numeric group mean, in SD units
+      harness: change in the share of individuals answering a binary trap item wrong
+      handling: declared
+      handling_note: already flagged in the record's derivation (construct mismatch, TARGET_IN_DOUBT['M3'])
+      read_level: CODE
+    - field: estimator (level)
+      source: group-mean error (-10%); individual error fell -23%
+      harness: pooled individual wrong share, which is nearer the source's individual-error statistic than its group-mean one
+      handling: declared
+      read_level: CODE
+    - field: instrument (network)
+      source: 40-person random network, neighbour averages, two rounds
+      harness: random pairs, one discussion, pair settles on one answer
+      handling: declared
+      read_level: CODE
+    - field: controls
+      source: no-influence control condition (-3% individual error)
+      harness: no control arm in the statistic
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: web participants, age not in main text
+      harness: simulated pupils (catalogue 8-11)
+      handling: declared
+      read_level: FULL
+
+M3_right_hub:
+  estimand.population_age:
+    value: as M3_pairs (web participants; age not reported in the main text)
+    locator: Becker et al. 2017 Results, Materials and Methods
+    read_level: FULL
+  estimand.unit:
+    value: 'percent change in average group-mean error, centralized networks, "center toward truth": 0.56 -> 0.32 SD,
+      -43% (n = 12 trials, P < 0.01); median 0.70 -> 0.36 SD, -48%'
+    locator: Becker et al. 2017 Results, "Centralized Networks"; Fig. 1B/1C
+    read_level: FULL
+  estimand.instrument:
+    value: 'as M3_pairs, but a centralized 40-person network in which one central member has a disproportionate number
+      of connections; each participant sees the average of their own neighbours; "toward truth" includes a central
+      estimate less accurate than the group mean but on the opposite side of the truth'
+    locator: Becker et al. 2017 Results ("Experimental Design"; "Centralized Networks", category definition)
+    read_level: FULL
+  estimand.reliability:
+    value: not reported in source
+    locator: Becker et al. 2017 main text
+    read_level: FULL
+  estimand.timing_lag:
+    value: as M3_pairs (round 1 vs round 3, one session of about 15 minutes)
+    locator: Becker et al. 2017 Materials and Methods
+    read_level: FULL
+  estimand.contrast:
+    value: 'round 3 vs round 1 within centralized networks, estimation tasks split post hoc by the central node''s initial
+      estimate relative to the group mean and the truth (12 trials had at least one toward-truth task)'
+    locator: Becker et al. 2017 "Centralized Networks"
+    read_level: FULL
+  estimand.controls:
+    value: as M3_pairs (randomised conditions, trial-level analysis); the split by hub position is post hoc, not assigned
+    locator: Becker et al. 2017 "Centralized Networks"
+    read_level: FULL
+  estimand.estimator:
+    value: average over 12 trials of normalised group-mean error, percent change; Wilcoxon signed-rank test
+    locator: Becker et al. 2017 "Centralized Networks"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed
+    locator: Becker et al. 2017 Results
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.m3_central(w)["M3_right_hub"] = (w1 - w0) / w0: every learner answers each trap item (CR), then
+      meets a bare right answer held at confidence 0.85 with no reason (W.revise with other_y all True) and keeps or
+      takes it; relative change in the wrong count, pooled over classes and items; day 330, own branch'
+    locator: patterns.py:741-762, 2308; world.py:2095-2105 (revise)
+    read_level: CODE
+  harness.function:
+    value: patterns.m3_central
+    locator: patterns.py:741
+    read_level: CODE
+  harness.mismatches:
+    - field: unit (construct)
+      source: numeric group-mean error in SD units
+      harness: share of individuals wrong on a binary trap item
+      handling: declared
+      read_level: CODE
+    - field: instrument (hub)
+      source: a participant hub whose estimate reaches others through neighbour averages, over two rounds
+      harness: every learner sees the source answer directly, once, at fixed confidence 0.85
+      handling: declared
+      read_level: CODE
+    - field: contrast (category)
+      source: post hoc split; "toward truth" includes inaccurate hubs on the far side of the truth
+      harness: hub answer assigned right
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: web participants, age not in main text
+      harness: simulated pupils (catalogue 8-11)
+      handling: declared
+      read_level: FULL
+
+M3_wrong_hub:
+  estimand.population_age:
+    value: as M3_pairs (web participants; age not reported in the main text)
+    locator: Becker et al. 2017 Results, Materials and Methods
+    read_level: FULL
+  estimand.unit:
+    value: 'percent change in average group error, centralized networks, "center away from truth": mean +19%, median
+      +32% (n = 13 trials, P < 0.01 for both); the SD values behind these two percentages are not printed in the text'
+    locator: Becker et al. 2017 Results, "Centralized Networks"; Fig. 1B/1C
+    read_level: FULL
+  estimand.instrument:
+    value: as M3_right_hub (centralized 40-person network, neighbour averages)
+    locator: Becker et al. 2017 Results
+    read_level: FULL
+  estimand.reliability:
+    value: not reported in source
+    locator: Becker et al. 2017 main text
+    read_level: FULL
+  estimand.timing_lag:
+    value: as M3_pairs (round 1 vs round 3)
+    locator: Becker et al. 2017 Materials and Methods
+    read_level: FULL
+  estimand.contrast:
+    value: 'round 3 vs round 1 within centralized networks, tasks where the central node''s estimate pulled the group mean
+      away from the truth (all 13 trials had at least one such task)'
+    locator: Becker et al. 2017 "Centralized Networks"
+    read_level: FULL
+  estimand.controls:
+    value: as M3_right_hub (randomised conditions; hub category post hoc)
+    locator: Becker et al. 2017 "Centralized Networks"
+    read_level: FULL
+  estimand.estimator:
+    value: average over 13 trials of normalised group-mean (and median) error, percent change; Wilcoxon signed-rank test
+    locator: Becker et al. 2017 "Centralized Networks"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: observed
+    locator: Becker et al. 2017 Results
+    read_level: FULL
+  harness.statistic:
+    value: 'patterns.m3_central(w)["M3_wrong_hub"] = (w1 - w0) / w0: as M3_right_hub with the hub''s bare answer wrong
+      (other_y all False) at confidence 0.85'
+    locator: patterns.py:741-762, 2308; world.py:2095-2105
+    read_level: CODE
+  harness.function:
+    value: patterns.m3_central
+    locator: patterns.py:741
+    read_level: CODE
+  harness.mismatches:
+    - field: unit (construct)
+      source: numeric group-mean error (+19%) and median error (+32%)
+      harness: share of individuals wrong on a trap item
+      handling: declared
+      read_level: CODE
+    - field: instrument (hub)
+      source: participant hub through neighbour averages, two rounds
+      harness: direct bare answer, once, confidence 0.85
+      handling: declared
+      read_level: CODE
+    - field: contrast (category)
+      source: post hoc split by the hub's initial estimate
+      harness: hub answer assigned wrong
+      handling: declared
+      read_level: CODE
+    - field: population_age
+      source: web participants, age not in main text
+      harness: simulated pupils (catalogue 8-11)
+      handling: declared
+      read_level: FULL
+
+uncertainty_offered:
+  note: 'Not fields; recorded where the full text prints them.'
+  LB_ratio / LB_ratio_k: 'source_se: no SE or CI for the overall 71% or 32.3% is printed; ANOVA MSe only (pp. 400-401)'
+  LD_high: 'source_se: Exp. 4 SA - MC d .40, 95% CI [-.07, .87] (Table 10)'
+  LD_low: 'source_se: Exp. 1 -.37 [-1.09, .35]; Exp. 2 .08 [-.56, .72]; Exp. 3 -.07 [-.65, .51]; overall (4 exps) .07 [-.24, .38]'
+  M1_asymmetry / M1_switch_rw: 'source_se: none printed (rounded figure percentages; N for Fig. 4 not stated)'
+  M3: 'source_se: bootstrapped 95% error bars in Fig. 1C only; P values from Wilcoxon tests, n = 13 (12 for right hub) trials'

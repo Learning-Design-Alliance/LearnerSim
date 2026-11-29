@@ -1,0 +1,26 @@
+--- a/studies/simulation/whole-model/evaluator/compile.py
++++ b/studies/simulation/whole-model/evaluator/compile.py
+@@ -54,6 +54,7 @@
+ ACTIVITIES = ("lesson", "retrieval", "problem_solving", "restudy", "worked_example", "mastery_check")
+ DEFAULT_LEVER_VALUES = {"order": "blocked", "hints": "on", "feedback": "immediate_correct", "format": "cr"}
+ FACT_CONTENT = ("word_lists", "verbal_facts")
++R57_FACT_ORDER_HOLE = False  # diag/vbc_55_57.py row 57: log the order lever the fact engine never reads (off = HEAD)
+ PRODUCT_SAFE_LABEL = ("PRODUCT-SAFE RUN: item memory off in every world (clean_switches no_item_memory: MEM_FAST and "
+                       "MEM_DUR 0), because MEM_FAST and MEM_FAST_DAYS are dataset-derived from an unpublished study "
+                       "(a document not yet published, rank 1); outputs omit the item-memory mechanism")
+@@ -348,6 +349,15 @@
+                   "patterns.py _facts, _retrieve; world.py update_stability", "content.content_type", "code fix",
+                   "a vocabulary/fact domain with response times, effort and quitting, calibrated on an open "
+                   "spaced-repetition log (e.g. Duolingo half-life regression data) at the target ages", 2)
++        orders = sorted({ph.get("order", "blocked") for a in (arms_in or []) for ph in (a.get("phases") or [])}
++                        - {"blocked"}) if R57_FACT_ORDER_HOLE else []
++        if orders:  # row 57: evaluate.run_facts never reads a phase's order
++            holes.add("order-not-read-by-fact-engine", "UNMAPPED LEVER",
++                      f"order {orders} set on a fact-engine design: run_facts runs every item in each round at one "
++                      "calendar day and never reads a phase's order, so arms that differ only in order are the same run",
++                      "a working note not in this repository run_facts; patterns.py _facts", "arms.phases.order", "code fix",
++                      "a contrast that differs only in order is not expressible here; an order lever needs a category "
++                      "structure and time within a day in the fact paradigm, from a sourced mechanism", 3)
+     mean_age = (lo + hi_age) / 2
+     start = {"year": 1, "day": 46, "targets_from": 2} if mean_age < 9.5 else {"year": 2, "day": 181, "targets_from": 5}
+     n_sk = int(content.get("skills", 2))

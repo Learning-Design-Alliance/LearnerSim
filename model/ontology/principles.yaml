@@ -1,0 +1,116 @@
+# Principles in (X, C, G) form, mirrors of the claims in claims.yaml (ontology/ONTOLOGY.md).
+#
+# A principle says: do X under C to reach G, expecting a size, with a probability that its sign holds across the
+# plausible worlds, resting on named claims, at named costs on other goals G'. Six here, each already implied by a
+# known answer. `table_id` links the v0 principles table (principles/principles.yaml, wiki-sourced, 11 Nov), whose
+# boundary conditions and intake fields are not repeated here.
+#
+# standing: `supported` when at least one rests_on claim is checked against its primary; `hypothesis` when none is
+# (a principle with no checked claim for its G). certainty.sign_holds is `not yet computed`: it is the probability of
+# the sign over the weighted world ensemble (PLAYBOOK 12.5, WORLD-ENSEMBLE-DESIGN.md step 6) and no ensemble has
+# computed it. expected_effect quotes the checked claims; it is not an estimate for the principle's own C, which
+# differs (most claims are adults; the simulator's population is ages 8-11).
+#
+# Side effects: a cost on another goal G' with the claim that shows it, or `not yet sourced` where no checked claim
+# carries it (the v0 table's short_term_costs are wiki-sourced leads).
+#
+# Coder: claude/unspecified (one agent session, 16 Nov 2026). Model-coded, single reader, not validated.
+
+schema_version: 0
+written: 2026-11-16
+principles:
+
+- id: space-practice
+  table_id: spacing
+  X: {variable: spacing of an equal practice dose, do: "split practice across sessions a week or more apart", instead_of: "massing it in one session"}
+  C: {population: any, age: "8-11 is the simulator's band; the checked claims are not established for age (Rohrer & Taylor 2007) or adults (Cepeda 2008)", task: "procedures and facts", setting: any}
+  G: {outcome: delayed test performance, horizon: "a week or more"}
+  expected_effect: "d .62 [SE .32] at 1 week (Rohrer & Taylor 2007 Exp 1); g 1.01 for spaced retrieval (Latimier et al. 2021); d 1.1 at the optimal gap for adults on facts (Cepeda et al. 2008)"
+  rests_on: [spacing-vs-massed-equal-dose-rohrer-taylor-2007-exp1, spaced-vs-massed-retrieval-latimier-2021, optimal-gap-vs-zero-gap-cepeda-2008]
+  qualified_by: [extra-massed-practice-null-rohrer-taylor-2007-exp1, expanding-vs-uniform-schedule-latimier-2021, spacing-alone-vs-massed-kang-pashler-2012-exp1]
+  qualification: "more massed practice adds nothing (B3); the schedule's shape does not matter (B4); for category learning after 20 minutes, spacing alone did not help (Kang & Pashler Exp 1)"
+  side_effects:
+    - {goal: practice accuracy, direction: '(a file not in this repository)', claims: [], status: not yet sourced}
+    - {goal: immediate test, direction: "0 or -", claims: [], status: not yet sourced}
+  known_answers: [B2, B3, B4]
+  certainty: {sign_holds: not yet computed, over: world ensemble}
+  standing: supported
+
+- id: retrieve-rather-than-restudy
+  table_id: retrieval-practice
+  X: {variable: retrieval practice, do: "practise by recalling or answering", instead_of: "rereading or restudying"}
+  C: {population: any, age: "not established in the checked claims (college samples dominate Rowland 2014)", task: any, setting: any}
+  G: {outcome: delayed retention test, horizon: "a day or more"}
+  expected_effect: "g .69 [.56, .81] at a day or more (Rowland 2014, Table 1)"
+  rests_on: [testing-vs-restudy-delayed-rowland-2014, testing-vs-restudy-pooled-rowland-2014]
+  qualified_by: [testing-vs-restudy-short-delay-rowland-2014, testing-vs-restudy-roediger-karpicke-2006-exp1]
+  qualification: "under a day the checked estimate is still positive (g .41); the expectation that restudy matches or beats testing the same day (B1_0d) rests on Roediger & Karpicke 2006, not yet read against the paper"
+  side_effects:
+    - {goal: immediate test, direction: "0 or -", claims: [testing-vs-restudy-roediger-karpicke-2006-exp1], status: "rests on an unchecked claim; the checked short-delay claim points the other way"}
+    - {goal: practice accuracy, direction: '(a file not in this repository)', claims: [], status: not yet sourced}
+  known_answers: [B1, B1_0d]
+  certainty: {sign_holds: not yet computed, over: world ensemble}
+  standing: supported
+
+- id: interleave-confusable-kinds
+  table_id: interleaving
+  X: {variable: practice order, do: "mix problems of kinds that look alike", instead_of: "practising one kind at a time"}
+  C: {population: any, age: "10-11 in Taylor & Rohrer 2010; adults in Kang & Pashler 2012", task: "kinds a learner must tell apart (maths procedures, perceptual categories)", setting: any}
+  G: {outcome: delayed test on choosing and applying the right procedure or category, horizon: "a day or more (Kang & Pashler: 20 minutes)"}
+  expected_effect: "d 1.21 for fourth graders a day later (Taylor & Rohrer 2010); g .42 overall, .34 for maths (Brunmair & Richter 2019); d > .78 against blocked practice with equal spacing (Kang & Pashler 2012)"
+  rests_on: [interleaved-vs-blocked-maths-children-taylor-rohrer-2010, interleaved-vs-blocked-overall-brunmair-richter-2019, interleaved-vs-spaced-blocked-kang-pashler-2012-exp1, interleaved-vs-blocked-maths-rohrer-taylor-2007-exp2]
+  qualified_by: [interleaved-vs-blocked-words-brunmair-richter-2019]
+  qualification: "for category learning with words, blocking is better (g -.39): a boundary on C (task)"
+  side_effects:
+    - {goal: practice accuracy, direction: '(a file not in this repository)', claims: [interleaving-lowers-practice-accuracy-taylor-rohrer-2010], status: "checked: 68% vs 99% (d 2.02) during practice"}
+    - {goal: learners' judgement of which order works, direction: '(a file not in this repository)', claims: [], status: not yet sourced}
+  known_answers: [B5, B9, B10 (candidate, row 163)]
+  certainty: {sign_holds: not yet computed, over: world ensemble}
+  standing: supported
+
+- id: worked-examples-for-novices
+  table_id: worked-examples
+  X: {variable: guidance, do: "study worked examples", instead_of: "solving problems unaided"}
+  C: {population: novices on this content (Year 8-9, Sweller & Cooper 1985), age: about 13-15, task: algebra equations, setting: any}
+  G: {outcome: solving similar problems, horizon: "the same session (Sweller & Cooper 1985); B6 reads 7 days, not yet sourced"}
+  expected_effect: "faster and fewer errors on similar problems (Exp 3: 43.6 against 78.1 s a problem; Exp 5: 52.4 against 101.1 s); no d printed; no benefit on dissimilar problems (Exps 4, 5)"
+  rests_on: [worked-examples-novices-sweller-cooper-1985]
+  qualified_by: []
+  qualification: "reverses with expertise (B6_reversal; Kalyuga et al. 2003, not checked); limited to problems similar to the examples"
+  side_effects:
+    - {goal: learning for more advanced learners, direction: '(a file not in this repository)', claims: [expertise-reversal-kalyuga-2003], status: "rests on an unchecked claim"}
+  known_answers: [B6_novice, B6_reversal]
+  certainty: {sign_holds: not yet computed, over: world ensemble}
+  standing: supported
+
+- id: pretest-before-study
+  table_id: generation
+  X: {variable: a retrieval attempt before the answer, do: "give a short pretest on material about to be studied, then the answer", instead_of: "the same time spent studying"}
+  C: {population: not established, age: not established, task: "reading a text (Richland et al.); trivia and associates (Kornell et al.)", setting: not established}
+  G: {outcome: final test on the pretested material, horizon: "not established for most experiments; one week in Richland Exp 4"}
+  expected_effect: "x1.32 (mean of five equal-time ratios, Richland et al. 2009); x1.00-1.43 across both papers' equal-time experiments"
+  rests_on: [pretest-vs-extended-study-richland-kornell-kao-2009-five-experiments, pretest-vs-extended-study-richland-kornell-kao-2009-exp1, test-vs-read-equal-time-kornell-hays-bjork-2009]
+  qualified_by: [test-vs-read-trivia-kornell-hays-bjork-2009-exp1]
+  qualification: "where time is not equated the benefit leans high (Kornell et al. Exp 1); with equal time on trivia it was x1.00 (Exp 2)"
+  side_effects:
+    - {goal: time on task, direction: '(a file not in this repository)', claims: [test-vs-read-trivia-kornell-hays-bjork-2009-exp1], status: "checked: test trials 13 s against 5 s in Exp 1"}
+    - {goal: practice accuracy (wrong guesses), direction: '(a file not in this repository)', claims: [], status: not yet sourced}
+  known_answers: [B7]
+  certainty: {sign_holds: not yet computed, over: world ensemble}
+  standing: supported
+
+- id: paper-for-expository-text
+  table_id: null
+  X: {variable: reading medium, do: "read expository text on paper, or allow more time on screens", instead_of: "reading it on a screen under time pressure"}
+  C: {population: pooled (age composition for 8-11 not read), age: not established, task: "expository or informational text read for comprehension", setting: "time-constrained reading most of all"}
+  G: {outcome: reading comprehension, horizon: not established}
+  expected_effect: "screens g -.25 [-.37, -.12] (Clinton 2019), -.32 for expository; g -.21 [-.28, -.14] (Delgado et al. 2018), -.26 time-constrained against -.09 self-paced; narrative about 0"
+  rests_on: [screen-vs-paper-comprehension-clinton-2019, screen-vs-paper-comprehension-delgado-2018]
+  qualified_by: [screen-vs-paper-reading-time-clinton-2019, interruption-cost-comprehension-foroughi-2015]
+  qualification: "reading time does not differ (g .08), so the cost is not less time; interruptions cost comprehension, not recognition, and a time-out before them removes the cost (Foroughi et al. 2015, adults)"
+  side_effects:
+    - {goal: calibration (judging one's own comprehension), direction: "+ on paper", claims: [screen-vs-paper-calibration-clinton-2019], status: "checked: g .20, k 11; a co-benefit, not a cost"}
+  known_answers: []
+  rivals: [reading-media/depth-of-processing, reading-media/time-pressure-genre, reading-media/calibration, reading-media/interruptions, reading-media/screen-design]
+  certainty: {sign_holds: not yet computed, over: "world ensemble (the medium is not yet a lever: rows 166-169)"}
+  standing: supported

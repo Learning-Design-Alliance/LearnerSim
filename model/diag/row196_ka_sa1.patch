@@ -1,0 +1,29 @@
+diff --git a/studies/simulation/whole-model/diag/known_answers.py b/studies/simulation/whole-model/diag/known_answers.py
+index..94588de94 100644
+--- a/studies/simulation/whole-model/diag/known_answers.py
++++ b/studies/simulation/whole-model/diag/known_answers.py
+@@ -511,6 +511,24 @@ if Path(sys.argv[0] if sys.argv and sys.argv[0] else "").name in SPECS_A0_READER
+           file=sys.stderr)
+     SPECS = SPECS_A0
+ 
++# Fix-queue rows 196/206 (diag/row196_split_attention.py; staged, default off = the battery as it stands): SA1,
++# integrated minus split-source presentation of the same worked material (Ginns 2006, high element interactivity, d .78,
++# Table 2 p. 32; claims.yaml split-attention-high-interactivity-ginns-2006, used_by SA1). Needs the evaluator's
++# presentation lever (diag/row196_presentation.patch, compile.PRESENTATION_LEVER on). Adopting it also needs SA1's
++# used_by entry made kind known-answer, table PUBLISHED, and the PUBLISHED key assertion widened.
++SA1_IN_BATTERY = False
++# (David, 20 Nov): SA1 judges size by B1's rule, |z| <= 1 (SIZE SHORT below -1, SIZE OVER above +1), not the
++# widened band, under which g 0 passes (z -2.0). The release base reads SIZE SHORT (g +.012, SE .005, row 196).
++SA1_Z_MAX = 1.0
++SA1_SPEC = _spec("SA1-split-attention", [
++    _arm(nm, [L0, _ph("Worked", "worked_example", [0], 6, assist_share=1.0, presentation=nm)], ref=nm == "integrated")
++    for nm in ("integrated", "split", "split-1")], 0, [7, 10])
++SA1_SPEC["content"]["element_interactivity"] = "high"
++SA1_CONTRASTS = [("SA1", "SA1", "integrated", "split", "delayed_10", "all", "+", None)]
++if SA1_IN_BATTERY:
++    SPECS["SA1"] = SA1_SPEC
++    CONTRASTS += SA1_CONTRASTS
++
+ 
+ # ------------------------------------------------------------------------------------------------ setup / patch
+ 

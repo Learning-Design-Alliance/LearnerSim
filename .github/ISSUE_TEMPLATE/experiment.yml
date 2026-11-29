@@ -1,0 +1,76 @@
+name: Experiment - a study design ready to run
+description: A study that would separate two forms of the model in real learners, close to ready for a researcher to adapt and run.
+title: "Experiment: <mechanism id> - <current form> vs <rival>"
+labels: ["kind:experiment", "rung:C4"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Generated issues (contributing/open-issues.md, kind "experiment") fill the model's half of this form: the
+        question, the rivals and their predictions, and N from a simulator power run. A researcher adds the local
+        half. Running it needs its own protocol and ethics approval where you work. A study run with learners inside an
+        edtech platform needs its own research protocol and consent mechanism: a platform's terms of service are not
+        research consent, and existing platform logs cannot be repurposed as a published study without one.
+  - type: textarea
+    id: question
+    attributes:
+      label: 1. Question
+      description: One sentence, and the mechanism, target and rival ids it bears on.
+    validations: {required: true}
+  - type: textarea
+    id: gap
+    attributes:
+      label: 2. Why the field lacks an answer
+      description: What existing studies show and do not show (age, setting, measure, design), and why the two forms cannot be told apart on them.
+    validations: {required: true}
+  - type: textarea
+    id: references
+    attributes:
+      label: 3. Key references
+      description: Author, year, DOI, and the figure each contributes with its location.
+  - type: textarea
+    id: hypotheses
+    attributes:
+      label: 4. Hypotheses and rivals, with pre-registered verdicts
+      description: Each form's signed prediction for the primary statistic, the threshold, and the verdict string for each outcome (including "floor fails" and "unanswerable").
+    validations: {required: true}
+  - type: textarea
+    id: design
+    attributes:
+      label: 5. Design
+      description: "Unit of assignment (learner, class, school); arms; dosage (sessions, minutes, items per session); duration and follow-up delays."
+    validations: {required: true}
+  - type: textarea
+    id: sample
+    attributes:
+      label: 6. Sample
+      description: "N from a simulator power run (the effect planted at the size the forms disagree by; the run and its seed), allowing for clustering; stratification; positivity (the counts each question needs, and the answer if one is zero)."
+    validations: {required: true}
+  - type: textarea
+    id: measures
+    attributes:
+      label: 7. Measures
+      description: "Outcome measures with their grading (person, rule or model; binary, ordered, partial credit) and reliability; process variables (time on task, attempts, help requests, timing of practice)."
+    validations: {required: true}
+  - type: textarea
+    id: analysis
+    attributes:
+      label: 8. Analysis
+      description: "The statistic and its code; the detection floor (planted effect in synthetic data shaped like the real data); controls deranged and family-matched; permutation of the assigned unit; one slope per stratum where the statistic is a slope; every threshold signed."
+    validations: {required: true}
+  - type: textarea
+    id: data_return
+    attributes:
+      label: 9. Data return
+      description: "Aggregates only, in the steward format (steward/README.md): one object per statistic with value, interval, n and seed. Or, where the consent and licence allow, per-learner data published with a licence."
+  - type: textarea
+    id: ethics
+    attributes:
+      label: 10. Ethics and consent
+      description: "The approving body, the consent process (and for minors, parental consent and assent), whether AI processing of the data is allowed, data retention. For a study inside an edtech platform: the research protocol and consent mechanism it runs under (not the platform's terms of service)."
+    validations: {required: true}
+  - type: input
+    id: generated_id
+    attributes:
+      label: Generated issue id, if this came from the issue list
+      placeholder: "experiment/<mechanism>/<rival>/<n>"

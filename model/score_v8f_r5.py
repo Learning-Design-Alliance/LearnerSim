@@ -1,0 +1,102 @@
+"""
+The registered analysis for v8f r5 (reviews/2026-11-04-v8f-r5-registration.md), written before any seed 32-36 run, as a
+spec for the standing scorer. Differences from score_v8f.py (r3): b_V 0 and b_I .25 in the candidate; no zero arm
+(b_V is at its natural zero); the six dimensional-comparison self-concept rows report-only (David, 4 Nov, option 1),
+printed against their old bands; HARNESS_1104 on; veto set {C4, KP-b, EE1, EE3, S1, P5, PH}. Writes out/v8f-r5-RESULT.md.
+
+    python3 score_v8f_r5.py
+"""
+from __future__ import annotations
+
+import json
+
+import numpy as np
+
+import consolidate as C
+import score as SC
+import targets as T
+from score import CalibRow
+
+SEEDS = [32, 33, 34, 35, 36]
+DC_ROWS = ("DC1_near", "DC2_far", "DC2_gap", "DC3_near_ratio", "DC3_far_ratio", "DC4_near_minus_far")
+SC_KEPT = {k: b for k, b in T.V8F_SC_ROWS.items() if k not in DC_ROWS}
+PINNED_NOT_CREDITED = {"C4", "KP-b", "EE1", "EE3", "S1", "P5", "PH"}
+_NWH_CASES = [({"NWh_wicked_early": .01, "NWh_wicked_late": -.010, "NWh_flat_late": -.004}, True),
+              ({"NWh_wicked_early": .01, "NWh_wicked_late": -.010, "NWh_flat_late": -.006}, False),
+              ({"NWh_wicked_early": -.01, "NWh_wicked_late": -.010, "NWh_flat_late": .001}, False)]
+
+
+def check_pins():
+    assert set(SC.NOT_CREDITED) == PINNED_NOT_CREDITED, f"veto set changed since registration: {sorted(SC.NOT_CREDITED)}"
+    assert all(C.nwh_check(st) == v for st, v in _NWH_CASES), "NW-h rule changed since registration"
+    assert not C.nwh_check_old(_NWH_CASES[0][0]), "old NW-h rule changed"  # the counterfactual still uses it
+    assert T.current()["AT4_r"] == (0.05, 0.20) or T.CORRECTED.get("AT4_r") == (0.0, float("inf")), "AT4 band changed"
+    if T.CORRECTED.get("AT4_r") is not None:  # David 3 Nov (option b): r5 is scored under the band it registered
+        raise SystemExit("v8f r5 was registered with AT4 at (.05, .20); its result (out/v8f-r5-RESULT.md) stands. "
+                         "The sign check applies from the next registration only (decision log).")
+    assert SPEC.match_rule == "outcome", "r5 registered the outcome match rule"
+    assert set(SC_KEPT) == {"DV1_r_maths_verbal", "BF1_context", "BF2_ratio"}, f"self-concept rows changed: {sorted(SC_KEPT)}"
+
+
+SPEC = SC.Spec(
+    version="v8f-r5", seeds=SEEDS, candidate="v8f-r5", base="base-r5h", null="v8e5-null-r5h",
+    null_label="v8e5 configuration", extra_nulls={"base": "base-r5h"}, zero_arms={},
+    other_arms={"v8e5 null": "v8e5-null-r5h"}, match_arms={"h30": "v8f-r5-h30", "h78": "v8f-r5-h78"}, counted={},
+    harm_mode="section10",
+    calibration=([CalibRow(k, b, "patterns", k) for k, b in T.V8F_CALIB.items()]
+                 + [CalibRow(k, b, "selfconcept", f"year1.observed.{k}", "{:+.3f}") for k, b in SC_KEPT.items()]
+                 + [CalibRow(k, b, "selfconcept", f"reciprocal_latent.{k}") for k, b in T.V8F_RE_ROWS.items()]
+                 + [CalibRow("RE2", T.V8F_RE2, "selfconcept", "RE2_observed")]
+                 + [CalibRow("P2-SC", T.V8F_P2_SC, "selfconcept", "year2.latent.DV1_r_maths_verbal", "{:+.3f}")]),
+    calibration_held=True, sc_tag="v8f-r5", pre_review=[],
+    report_keys=["V8E2_r_sc_pre_within", "V8E5_EV1_sc_value_r", "AT3_beta", "AT4_r", "G2_partial", "G3_value", "C4S_bottom",
+                 "C4S_gap", "P8_pre_gain", "P13_summer_loss", "P13r_loss_over_gain", "P1_gain_1101b", "N2_bottom",
+                 "NWh_wicked_early", "NWh_wicked_late", "NWh_flat_late", "PH_style_intrusive_r", "LC_rho_cr_mid"],
+    near_null_compare="verdict", counterfactual_rules=True,
+    label_adopted=("ADOPTED (calibration and no-harm only; adopts the V8E2+V8E4+VALUE_UNITS+V8E5 stack with V8F at b_V 0, "
+                   "b_I .25; makes no claim about dimensional comparison: the DC rows are report-only by David's decision, "
+                   "a correction prompted by r5 serving r5 (PROCESS section 10 departure, decided by the project lead); "
+                   "adoptable only under post-exploration corrections; counterfactual expected NOT ADOPTED: C4 harm on the "
+                   "screen, DC3 near over its old band)"),
+    label_not_adopted="NOT ADOPTED")
+
+
+RESTATED = {"DC1_near": (-.06, .08), "DC4_near_minus_far": (-.05, .15)}  # blind review, 4 Nov (DC4 latent; observed ~ .85x)
+
+
+def dc_report(counterfactual_text):
+    """The six DC rows, report-only (David, 4 Nov, option 1): pooled over 32-36 against their old bands and, where the
+    blind review re-stated one, against that too. Review B1: the counterfactual is re-stated with the DC rows at
+    their old bands, since the standing scorer's counterfactual reads only the kept calibration rows."""
+    lines = ["", "## Self-concept DC rows (report-only; David 4 Nov, option 1)", "",
+             "| Row | pooled | per seed | old band | in old band | re-stated band (blind review) | in re-stated |",
+             "|---|---|---|---|---|---|---|"]
+    sc = [json.loads((SC.OUT / f"explore-selfconcept-v8f-r5-seed{s}.json").read_text()) for s in SEEDS]
+    old_ok = True
+    for k in DC_ROWS:
+        v = [d["year1"]["observed"][k] for d in sc]
+        lo, hi = T.V8F_SC_ROWS[k]
+        m = float(np.mean(v))
+        ok = lo <= m <= hi
+        old_ok &= ok
+        rs = RESTATED.get(k)
+        rtxt = (f"{rs[0]:+.2f} to {rs[1]:+.2f} | {rs[0] <= m <= rs[1]}") if rs else "report-only | —"
+        lines.append(f"| {k} | {m:+.3f} | {' '.join(f'{x:+.3f}' for x in v)} | {lo:+.2f} to {hi:+.2f} | {ok} | {rtxt} |")
+    lines += ["", f"**Counterfactual with the DC rows at their old bands (review B1):** "
+              f"{'NOT ADOPTED (a DC row fails its old band)' if not old_ok else counterfactual_text}"]
+    return lines
+
+
+def main(standard=True):
+    check_pins()
+    lines, res = SC.run(SPEC, standard=standard)
+    cf = next((ln for ln in lines if "ounterfactual" in ln), "as the scorer's counterfactual above")
+    extra = dc_report(cf.strip())
+    print("\n".join(lines + extra))
+    with open(SC.OUT / "v8f-r5-RESULT.md", "a") as f:
+        f.write("\n".join(extra) + "\n")
+
+
+if __name__ == "__main__":
+    import sys
+    main(standard="--registered-only" not in sys.argv)

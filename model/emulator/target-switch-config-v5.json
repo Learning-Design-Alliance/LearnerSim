@@ -1,0 +1,418 @@
+{
+ "about": "emulator_v5.py (row 31): Per spent target: the switch configuration it was tuned under, and the rule for reading it in other configurations (WORLD-ENSEMBLE-DESIGN.md step 3; emulator README bug 6). Sibling of fit-config.json, which holds the constant configuration (C2) and bands. Draft for the registry (work queue section 0, rows 32 and 36); targets.yaml is not edited. A new rival switch adds its name to 'switches' with false under every existing row (those rows were tuned without it); a new target records the switch values it was tuned under.",
+ "switches": [
+  "no_item_memory",
+  "no_known",
+  "disc_spacing_only"
+ ],
+ "base": "Vbc (G9 1, G9_F1_SESS 4, G9_F1_RTRACE True) on C2; no row was tuned under Vbc",
+ "rule": "read a target only in configurations that compute it: finite on every centre seed of the configuration and on >= 95% of its design runs (established by the run, out/v5/computed-in.json)",
+ "rows": {
+  "BF1_context": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "BF2_ratio": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "DC1_near": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "DC4_near_minus_far": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "DV1_r_maths_verbal": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "G1R_map": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "G1R_pap": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "G1R_pav": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "G2_share": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "H1_bottom": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "H1_top": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "P13_summer_loss": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "P2-SC": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "P2_self_concept": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "RE1": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "RE2": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "RE4_coef": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "RE4_r": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "S1_harvesters": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8E2_r_sc_pre": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8E4_PF2_value_direct": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8E5_effort_on_value_given_sc": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8E6_VS6_within_ar": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8E_C2_class_support": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8E_ach_to_value": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8E_r_P_value_within_a70": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8E_r_effort_pre": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8E_r_value_beta": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8E_r_value_pre": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8E_stab_value": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8F_EY4_within_r": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8F_TE1_r_effort_score": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "V8F_TE3_effort_given_sc": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0,
+    "G9_AR": "world default (never re-tuned under Vbc)",
+    "G9_AS": "world default"
+   },
+   "fit_config": "C2",
+   "read_in": "every configuration that computes it"
+  },
+  "LB_ratio_k": {
+   "tuned_under": {
+    "no_item_memory": false,
+    "no_known": false,
+    "disc_spacing_only": false,
+    "G9": 0
+   },
+   "fit_config": "none (diagnostic, STAGED_OFF_AGE_2; banded output per row 237)",
+   "read_in": "every configuration that computes it"
+  }
+ }
+}

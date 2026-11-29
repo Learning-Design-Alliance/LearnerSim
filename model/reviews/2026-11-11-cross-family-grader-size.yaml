@@ -1,0 +1,91 @@
+# Cross-family blind grades (PROCESS §47); cross_family_grade.py
+model: openai/gpt-6-sol
+grades:
+- key: NWa_r
+  kind: size_regrade
+  clause: size
+  grade: hazy
+  codes:
+  - AGE
+  - N
+  band_adequacy: adequate
+  basis: Kim (2005, Table 8) reports r = .086 for elementary pupils, below the proposed band, but that group spans kindergarten through fifth
+    grade and has no printed confidence interval for ages 8.5–10.5. Gerwig (2021, §§4.1, 4.3.11) reports r = .25 [.21, .30] across ages and an
+    age trend, not an estimate for the target ages; Giancola (2024, Table 1) reports r = .31 in one study of 101 children aged 6–10, with a derived
+    interval of approximately [.122, .477]. The band excludes zero, but these sources do not establish its size bounds for ages 8.5–10.5.
+  numbers_checked: agree
+  lifts: N,AGE
+  read_level: FULL
+  read_note: 3 of 3 papers
+  graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
+  model_family: openai
+  served_model: openai/gpt-6-sol
+  provider: Azure
+  graded_at: '2026-11-11T06:58:52Z'
+  blind: true
+  regrade: true
+- key: AT3_beta
+  kind: size_regrade
+  clause: size
+  grade: soft
+  codes:
+  - AGE
+  band_adequacy: adequate
+  basis: Burnette et al. (2013), Table 2, reports an expectations correlation of r = .157, 95% CI [.126, .188], but pools ages 5–42 and provides
+    no interval for learners aged 8.5–10.5. Lee, Kim, and Bong (2025), Table 1, reports r = −.39 between fixed mindset and math self-efficacy
+    in third- and fourth-graders; self-efficacy is not the specified expectations measure, so that age-matched result does not establish this
+    clause's size or directly contest the Burnette estimate. The scored band excludes zero.
+  numbers_checked: agree
+  lifts: none
+  read_level: FULL
+  read_note: 2 of 2 papers
+  graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
+  model_family: openai
+  served_model: openai/gpt-6-sol
+  provider: Azure
+  graded_at: '2026-11-11T06:58:52Z'
+  blind: true
+  regrade: true
+- key: B1_test
+  kind: size_regrade
+  clause: size
+  grade: hazy
+  codes:
+  - N
+  band_adequacy: adequate
+  basis: Korpershoek et al. report academic achievement r = .18, 95% CI [.15, .21] across 54 studies (Table 2), but their sample is secondary-school
+    students rather than the target ages. The age-relevant fifth-grade study reports r = .32, p < .001, N = 250 (Seol & Jung, Table 1, p. 48);
+    it is one school with no replication, prints no confidence interval, and its point estimate exceeds the band's .30 upper bound.
+  numbers_checked: agree; the item's [.204, .427] interval is derived, not printed in the paper
+  lifts: AGE
+  read_level: PARTIAL
+  read_note: 1 of 2 papers
+  graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
+  model_family: openai
+  served_model: openai/gpt-6-sol
+  provider: Azure
+  graded_at: '2026-11-11T06:58:52Z'
+  blind: true
+  regrade: true
+- key: G4_skip
+  kind: size_regrade
+  clause: size
+  grade: hazy
+  codes:
+  - AGE
+  band_adequacy: adequate
+  basis: The new evidence reports Table 3's elementary-stratum estimate as r = −.29, SE = .03, 95% CI [−.35, −.23], across six samples; the interval
+    excludes zero. But the grade information identifies fifth- and sixth-grade samples, while grades are unreported for two others. The stratum
+    therefore does not establish this size specifically for ages 8.5–10.5. The live band [−.35, −.10] also excludes zero.
+  numbers_checked: 'agree: the reported Table 3 interval matches the clause. The item''s separate reconstruction, r = −.247 with CI [−.314, −.177],
+    differs from the reported Table 3 estimate; the supplied paper passage does not include Table 3 to resolve that difference.'
+  lifts: N
+  read_level: PARTIAL
+  read_note: 1 of 1 papers
+  graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
+  model_family: openai
+  served_model: openai/gpt-6-sol
+  provider: Azure
+  graded_at: '2026-11-11T06:58:52Z'
+  blind: true
+  regrade: true

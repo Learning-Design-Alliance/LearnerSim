@@ -1,0 +1,130 @@
+# Blind grader B, 2026-11-05. PLAYBOOK §4.4 rules only.
+# Inputs: the grade-free candidate list (working copy blind-candidates.md) and the sources themselves.
+# Nothing else in the repository was opened: no reviews/, targets.yaml, out/ or traces/, and no model value.
+# Graded in reverse order (C11 -> C1).
+# evidence: firm | soft | hazy | contested (null = cannot be graded: the list names no source).
+# band_excludes_null: true (band adequate) | false (band admits the null) | null (no band proposed, or an
+#   ordering/interaction clause, which takes no band).
+# The hazy codes (CI0, N, ID, AGE, FORK, QUAL) are quoted in basis where they apply.
+
+C11:
+  dir_personalised_vs_massed:
+    evidence: hazy
+    band_excludes_null: null
+    basis: "N + no interval: the abstract prints only '16.5% boost in course retention over ... massed study'; no CI, no test statistic, no n at this read level; one middle-school Spanish course, one study, no replication. No band proposed."
+    read_level: ABSTRACT (Europe PMC, Psychol Sci 25:639-647); no open full text found (S2/Unpaywall CLOSED, author copy unreachable)
+  dir_personalised_vs_generic_spaced:
+    evidence: hazy
+    band_excludes_null: null
+    basis: "N + no interval: abstract prints '10.0% improvement over a one-size-fits-all strategy for spaced study', no CI or p; single course, single study. No band proposed."
+    read_level: ABSTRACT
+  ordering_personalised_gt_generic_gt_massed:
+    evidence: hazy
+    band_excludes_null: null
+    basis: "N: ordering read from two point differences (16.5% vs massed, 10.0% vs generic, implying generic > massed by ~6.5 points) with no interval for any contrast; one study. Ordering clause: no band. 'One month after term' is not in the abstract (only 'after the semester's end')."
+    read_level: ABSTRACT
+
+C10:
+  dir:
+    evidence: null
+    band_excludes_null: null
+    basis: "Not gradable: the blind list gives a title only ('Spaced vs massed school mathematics practice, 1-6 weeks') with no source, estimand or band. Nothing to read."
+    read_level: NONE
+  size:
+    evidence: null
+    band_excludes_null: null
+    basis: "Not gradable: no source named."
+    read_level: NONE
+
+C9:
+  dir:
+    evidence: firm
+    band_excludes_null: null
+    basis: "Preregistered cluster RCT, 54 grade-7 classes, n=787, unannounced test one month later: 60.7% vs 37.6% (Table 6), d = 0.83, 95% CI [0.68, 0.97]; two-level HLM with classes, ICC .23: interleaved coefficient 22.17 (SE 2.47) points, p < .001 (Table 7); positive for each of 15 teachers (ds 0.23-1.48); pilot n=83 d = 0.97 [0.52, 1.43]. No band proposed."
+    read_level: FULL (author PDF, J Educ Psychol 112:40-52) + WWC study 88770 SECONDARY (787 students, 62.17 vs 37.60, meets standards without reservations)
+  size:
+    evidence: soft
+    band_excludes_null: null
+    basis: "Interval printed but the d CI [0.68, 0.97] is from student-level data, ignoring clustering (ICC .23), so too narrow; test is author-developed (WWC: 'Author developed 7th grade math test'; ID if the estimand is general achievement); authors flag a scheduling confound inflating per-kind ds (0.86 A ... 0.34 D). Size direction-secure, magnitude not. No band proposed."
+    read_level: FULL
+
+C8:
+  dir:
+    evidence: firm
+    band_excludes_null: null
+    basis: "222 classroom studies, 573 effects, 48,478 students: multilevel RE g = 0.499 [0.442, 0.557], p < .001; PEESE-corrected 0.475 [0.329, 0.620]; published 0.510 [0.447, 0.573] vs unpublished 0.449 [0.311, 0.588] (p = .436). No numeric band proposed; one taken from the printed CI would exclude 0."
+    read_level: FULL (online-first PDF via gwern.net copy; Psychol Bull 147:399-435 per Europe PMC)
+  size:
+    evidence: soft
+    band_excludes_null: null
+    basis: "Pooled g mixes controls and ages: vs no/filler 0.610 [0.547, 0.673], vs restudy 0.330 [0.256, 0.404], vs elaborative 0.095 [-0.005, 0.194] (CI0); elementary 0.328 [0.085, 0.571], middle 0.597 [0.428, 0.765], college 0.486 [0.420, 0.552]; Q(572) = 4,816. No retention-interval (1-28 day) subgroup is printed in Table 2, so the proposed preferred subgroup does not exist. No band proposed."
+    read_level: FULL
+
+C7:
+  no-effect_linear_time_windows:
+    evidence: hazy
+    band_excludes_null: null
+    basis: "N + no interval: Table 13 prints fold-averaged AUC only, no SD/CI; Best-LR vs TW-LR: as12 0.751/0.750, as17 0.714/0.717, alg05 0.831/0.829, bri06 0.803/0.799, squi 0.765/0.766 (|diff| <= 0.004, comparable to fold SDs 0.001-0.004 in Tables 3-11). One study. Null clause; no band proposed."
+    read_level: FULL (JEDM 12(3):31-54, publisher PDF)
+  interaction_nonlinear_gains:
+    evidence: hazy
+    band_excludes_null: null
+    basis: "N + no interval: NoTW-FFW -> Best-FFW gains only on as17 (0.713 -> 0.761, +0.048) and as12 (0.753 -> 0.767, +0.014); alg05 0.831 -> 0.829, bri06 0.801 -> 0.802, squi 0.766 -> 0.768 show none; §7.1 text says 'NoTW-LR vs Best-FFW' (a typo for NoTW-FFW). Holds on 2 of 5 timestamped datasets, no interval. Interaction clause: no band."
+    read_level: FULL
+
+C6:
+  size_level_NIPS34:
+    evidence: soft
+    band_excludes_null: null
+    basis: "Table 8 question-level AUC on NIPS34 (Eedi): DKT 0.7689 +/- 0.0002, AKT 0.8033 +/- 0.0003, range 0.7517 (SAKT) to 0.8033 over 10 models; +/- is SD over 5 CV folds on a fixed 20% held-out set, not a sampling CI; one benchmark, one preprocessing protocol; value depends on the estimator chosen. Chance (0.5) far outside. No estimand or band given in the blind list."
+    read_level: FULL (arXiv 2206.11460v5, Tables 1, 2, 8, 9)
+
+C5:
+  size_level_assist09_DKT:
+    evidence: soft
+    band_excludes_null: null
+    basis: "Two groups agree: Gervet 2020 Table 5 DKT 0.757 +/- 0.004 (5-fold learner CV) and pyKT Table 8 DKT 0.7541 +/- 0.0011 (question level), diff 0.003. But pyKT KC-level DKT is 0.7419 and pyKT reports published DKT/AKT AUCs on AS2009 ranging 0.73-0.821 and 0.747-0.835 across protocols; DKT is not the ceiling (AKT 0.7853, Best-LR 0.772), so 'ceiling' is not what DKT identifies (ID on the ceiling wording). No source named in the list (inferred Gervet 2020 + pyKT 2022); no numeric band."
+    read_level: FULL (both)
+
+C4:
+  dir:
+    evidence: firm
+    band_excludes_null: false
+    basis: "Best-LR > IRT on all 9 datasets; assist09 0.772 +/- 0.004 vs 0.692 +/- 0.006 (dAUC +0.080), assist12 0.751 +/- 0.001 vs 0.713 +/- 0.001 (+0.038); +/- = SD over 5 learner-level folds, differences >> SD. Band 'dAUC > 0' is open at the null: a null world passes about half the time (admits-null, as AT4_r [0, inf))."
+    read_level: FULL (JEDM 12(3):31-54, Tables 3-11, 13)
+  size:
+    evidence: soft
+    band_excludes_null: null
+    basis: "No interval printed on the difference, only per-model fold SDs; dAUC differs by dataset (+0.080 as09, +0.038 as12) and Best-LR adds KC features as well as history (NoKC-LR, history without KCs: as09 0.763, as12 0.739, i.e. +0.071, +0.026 over IRT). Band not yet derived."
+    read_level: FULL
+
+C3:
+  ordering_intercept_var_gt_rate_var:
+    evidence: soft
+    band_excludes_null: null
+    basis: "Across 27 datasets: median SD of student intercepts 0.651 log odds (M 0.724, SD 0.283) vs median SD of student learning rate 0.015 (M 0.022, SD 0.019); KC rate SD 0.102 shows rate variation is detectable; simulations recover high rate variation. No interval on the contrast; the two SDs are in different units (log odds vs log odds per opportunity); iAFM beat AFM on only 15/27 by BIC; ages pooled elementary-college. Direction secure, size not. Ordering clause: no band."
+    read_level: FULL (Europe PMC PMC10068755, Results and Table 2)
+
+C2:
+  dir:
+    evidence: firm
+    band_excludes_null: true
+    basis: "Overall learning rate delta across 27 datasets: median 0.09, M = 0.15, 95% CI [0.08, 0.22] log odds per opportunity; CI excludes 0. Band [0.08, 0.22] excludes 0 (adequate)."
+    read_level: FULL (Europe PMC PMC10068755)
+  size:
+    evidence: soft
+    band_excludes_null: true
+    basis: "CI [0.08, 0.22] is on the across-dataset mean (0.15) while the median is 0.09 (skewed); datasets pooled elementary, middle/high and college (AGE pooled with the model's band inside, so soft not hazy). Band [0.08, 0.22] = printed CI, excludes 0."
+    read_level: FULL
+
+C1:
+  size:
+    evidence: soft
+    band_excludes_null: true
+    basis: "Population intercept theta across 27 datasets: median 0.638 log odds, M = 0.501, 95% CI [0.285, 0.718] (61.79% [56.77, 66.82]); interval printed, but on the mean of heterogeneous datasets (median outside-centre), ages pooled elementary-college, intercept depends on each dataset's KC model. Band [0.285, 0.718] = printed CI; excludes 0 (chance) and 1.386 (80% mastery)."
+    read_level: FULL (Europe PMC PMC10068755)
+  dir_below_mastery:
+    evidence: firm
+    band_excludes_null: true
+    basis: "CI upper bound 0.718 log odds (66.82%) < log odds(0.80) = 1.386; median 65.42% correct; paper: 'the typical student is starting practice well below mastery'. Band excludes 1.386 (adequate)."
+    read_level: FULL

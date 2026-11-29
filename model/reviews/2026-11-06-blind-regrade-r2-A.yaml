@@ -1,0 +1,188 @@
+# grader A, re-grade batch 2, 2026-11-06. Read: the 11 blind excerpt files named in the brief and PLAYBOOK.md section 4.4, plus primary papers (Bao & Redish 2006 arXiv preprint in full; Van Yperen et al. 2014 PMC full text, last ~35k chars unread; Wan et al. 2021 and Moller et al. 2009 abstract/secondary only, full text blocked). I saw no model or simulator output for any target.
+KPb_before:
+  dir:
+    clause: "Before instruction most learners use the intuitive (naive) model consistently (intuitive weight well above expert weight)."
+    grade: soft
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. Direction secure (.69 vs .27, N=778, text: ''most students in the two classes consistently use the incorrect model''). Soft not firm: single study, no interval, university engineering students (population differs from any younger simulated learners; AGE flag), one 5-item concept."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+  size:
+    clause: "Intuitive weight before instruction is .60-.80."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. Point value .69 (traditional pre .68) lies inside the band but no interval; N: one study, one concept, no replication in the source; AGE: adult engineering sample. Codes: N, AGE."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+KPbT_strong:
+  dir:
+    clause: "In a course strong on the misconception, the expert model dominates at the post-test (expert weight above the pre-test value and above the intuitive weight)."
+    grade: soft
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. Tutorial (research-based) classes: expert .27 -> .66, naive .31 at post; direction secure. ''Strong course'' is identified here only as the Tutorial recitation arm (a reasonable proxy, not the source''s own label). Soft: single study, no interval."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+  size:
+    clause: "Expert weight at the strong-course post-test is .55-.75."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. Tutorial post expert .66 is inside the band; no interval; one study, one concept, adult sample, tutorial arm only a proxy for ''strong''. Codes: N, AGE, ID (mapping of ''strong'' to Tutorial)."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+KPbT_weak_e:
+  dir:
+    clause: "In a course weak on the misconception, the post-test expert weight rises from its pre-test value but leaves a mixed state, not an expert one."
+    grade: soft
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. Traditional recitation: expert .27 -> .46, naive .50, described as mixed. Direction and ''mixed'' reading secure; ''weak course'' is proxied by the traditional arm. Soft: single study, no interval."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+  size:
+    clause: "Expert weight at the weak-course post-test is .40-.60."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. Traditional post expert .46 inside band; no interval; one study; adult sample; proxy mapping. Codes: N, AGE, ID."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+KPbT_weak_n:
+  dir:
+    clause: "In a weak course, a substantial intuitive weight remains at the post-test, lower than before instruction."
+    grade: soft
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. Traditional post naive .50 vs pre .68-.69: lower, still substantial. Soft: single study, no interval, proxy for ''weak''."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+  size:
+    clause: "Intuitive weight at the weak-course post-test is .40-.60."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. Traditional post naive .50 inside band; no interval; codes: N, AGE, ID."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+KPb_strong:
+  dir:
+    clause: "At year end, in classes whose teacher knows the misconception, the expert model dominates (expert weight above the pre-test value and above the intuitive weight)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. The source does not measure or vary teacher knowledge of the misconception; it contrasts Tutorial vs traditional recitations (expert .66 vs naive .31 in Tutorial). Mapping teacher-knowledge to Tutorial is an inference, so the clause''s estimand is not identified (ID). Also N, AGE."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+  size:
+    clause: "Year-end expert weight in classes whose teacher knows the misconception is .55-.75."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. Tutorial post .66 sits in the band but only under the inferred mapping. Codes: ID, N, AGE; no interval."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+KPb_weak_e:
+  dir:
+    clause: "At year end, in classes whose teacher does not know the misconception, the expert weight rises but the class stays mixed."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. Traditional arm: expert .27 -> .46 (mixed). Teacher knowledge not measured in the source (ID); N; AGE."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+  size:
+    clause: "Year-end expert weight in classes whose teacher does not know the misconception is .40-.60."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. Traditional post expert .46 in band only under the inferred mapping. Codes: ID, N, AGE; no interval."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+KPb_weak_n:
+  dir:
+    clause: "At year end, in classes whose teacher does not know the misconception, a substantial intuitive weight remains, lower than before."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. Traditional post naive .50 vs pre .68; teacher knowledge not measured (ID); N; AGE."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+  size:
+    clause: "Year-end intuitive weight in classes whose teacher does not know the misconception is .40-.60."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "FCI force-motion cluster (5 items), 14 UMd Physics 161 engineering classes, 778 students pooled; model-analysis class density-matrix diagonals (probability of using model). Pre: expert .27, naive .69 (primary eigenvalue .80/.79). Tutorial post: expert .66, naive .31 (eigenvalue .82). Traditional post: expert .46, naive .50 (eigenvalue .74; paper calls it ''a nearly perfect mix''). No CI/SE printed; classes not randomised to recitation type as far as the text says. Traditional post naive .50 in band only under the inferred mapping. Codes: ID, N, AGE; no interval."
+    read_level: FULL
+    source_locator: "Bao & Redish 2006 (arXiv physics/0207069 preprint, Sec. V, Table 2, Fig. 6)"
+    blind: true
+G1_map:
+  dir:
+    clause: "The G1 'map' statistic (mastery-approach goals) is positive."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Meta-analysis of self-reported achievement goals vs NON-self-report performance (grades, exam scores, teacher-rated); 98 papers, 112 samples, N=33,983 overall. Heterogeneity significant for every goal (education Q_w: MAp 77.21, PAp 73.65, PAv 58.26). Correlational, which suits a correlational clause. Education subset pools school and university ages; per-goal N and age splits not printed in what I read (the last ~35k characters of the page were not read). MAp-performance: overall r=.14 [.12,.16], k=103; education r=.13 [.10,.15], k=72. Interval excludes zero; Egger p=.62; fail-safe N=16,824. No code applies to a direction clause."
+    read_level: FULL
+    source_locator: "Van Yperen, Blaga & Postmes 2014, PLoS ONE 9(4):e93594 (PMC3974764), results tables, education-domain subset"
+    blind: true
+  size:
+    clause: "The statistic is .05 to .21."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Meta-analysis of self-reported achievement goals vs NON-self-report performance (grades, exam scores, teacher-rated); 98 papers, 112 samples, N=33,983 overall. Heterogeneity significant for every goal (education Q_w: MAp 77.21, PAp 73.65, PAv 58.26). Correlational, which suits a correlational clause. Education subset pools school and university ages; per-goal N and age splits not printed in what I read (the last ~35k characters of the page were not read). Education r=.13 [.10,.15] (overall .14 [.12,.16]) sits wholly inside .05-.21. Soft because ages are pooled and effects heterogeneous, so a given age''s value is not interval-bounded."
+    read_level: FULL
+    source_locator: "Van Yperen, Blaga & Postmes 2014, PLoS ONE 9(4):e93594 (PMC3974764), results tables, education-domain subset"
+    blind: true
+G1_pap:
+  dir:
+    clause: "The G1 'pap' statistic (performance-approach goals) is positive."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Meta-analysis of self-reported achievement goals vs NON-self-report performance (grades, exam scores, teacher-rated); 98 papers, 112 samples, N=33,983 overall. Heterogeneity significant for every goal (education Q_w: MAp 77.21, PAp 73.65, PAv 58.26). Correlational, which suits a correlational clause. Education subset pools school and university ages; per-goal N and age splits not printed in what I read (the last ~35k characters of the page were not read). PAp: overall r=.10 [.07,.12], k=106; education r=.10 [.08,.13], k=75. Interval excludes zero. Egger p=.02 (slight asymmetry), trim-and-fill raised no concern; fail-safe N=11,548."
+    read_level: FULL
+    source_locator: "Van Yperen, Blaga & Postmes 2014, PLoS ONE 9(4):e93594 (PMC3974764), results tables, education-domain subset"
+    blind: true
+  size:
+    clause: "The statistic is .02 to .18."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Meta-analysis of self-reported achievement goals vs NON-self-report performance (grades, exam scores, teacher-rated); 98 papers, 112 samples, N=33,983 overall. Heterogeneity significant for every goal (education Q_w: MAp 77.21, PAp 73.65, PAv 58.26). Correlational, which suits a correlational clause. Education subset pools school and university ages; per-goal N and age splits not printed in what I read (the last ~35k characters of the page were not read). Education r=.10 [.08,.13] inside .02-.18; ages pooled, heterogeneous; slight small-study asymmetry (Egger p=.02)."
+    read_level: FULL
+    source_locator: "Van Yperen, Blaga & Postmes 2014, PLoS ONE 9(4):e93594 (PMC3974764), results tables, education-domain subset"
+    blind: true
+G1_pav:
+  dir:
+    clause: "The G1 'pav' statistic (performance-avoidance goals) is negative."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Meta-analysis of self-reported achievement goals vs NON-self-report performance (grades, exam scores, teacher-rated); 98 papers, 112 samples, N=33,983 overall. Heterogeneity significant for every goal (education Q_w: MAp 77.21, PAp 73.65, PAv 58.26). Correlational, which suits a correlational clause. Education subset pools school and university ages; per-goal N and age splits not printed in what I read (the last ~35k characters of the page were not read). PAv: overall r=-.13 [-.16,-.11], k=65; education r=-.14 [-.17,-.11], k=55. Interval excludes zero; Egger p=.93; fail-safe N=6,141. (Moderation: no negative correlation in sport, not in education.)"
+    read_level: FULL
+    source_locator: "Van Yperen, Blaga & Postmes 2014, PLoS ONE 9(4):e93594 (PMC3974764), results tables, education-domain subset"
+    blind: true
+  size:
+    clause: "The statistic is -.22 to -.06."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Meta-analysis of self-reported achievement goals vs NON-self-report performance (grades, exam scores, teacher-rated); 98 papers, 112 samples, N=33,983 overall. Heterogeneity significant for every goal (education Q_w: MAp 77.21, PAp 73.65, PAv 58.26). Correlational, which suits a correlational clause. Education subset pools school and university ages; per-goal N and age splits not printed in what I read (the last ~35k characters of the page were not read). Education r=-.14 [-.17,-.11] inside -.22 to -.06; ages pooled, heterogeneous."
+    read_level: FULL
+    source_locator: "Van Yperen, Blaga & Postmes 2014, PLoS ONE 9(4):e93594 (PMC3974764), results tables, education-domain subset"
+    blind: true
+DV1_r_maths_verbal:
+  dir:
+    clause: "Maths and verbal self-concepts correlate positively at ages 9.5-10.5."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Wan, Lauermann, Bailey & Eccles 2021, Psychological Bulletin 147(9):867-889 (142 samples, 210,954 participants, 426 effect sizes): math-language motivational-belief correlation falls with grade, positive in the youngest grades (secondary descriptions give a positive value declining toward zero/negative in adolescence; small grade moderation b=-.05 reported for the pre-Year-7 range). Moller et al. 2009 RER 79(3):1129-1167 (69 data sets, N=125,308) report an overall math-verbal self-concept correlation of about .10 (all ages), positive. I could not open the Wan full text (403/503); the grade-bin values quoted in the record (.32 G1-4, .18 G5-8) were not verified by me. Direction secure; instrument is self-report on both constructs (shared-method inflation possible: ID); the 9.5-10.5 age falls inside the youngest bins but is not isolated."
+    read_level: ABSTRACT
+    source_locator: "Wan et al. 2021 abstract/secondary; Moller et al. 2009 abstract"
+    blind: true
+  size:
+    clause: "[clause text removed by the filter]"
+    grade: soft
+    band_adequacy: adequate
+    basis: "Size clause text was removed from the excerpt; graded as the record's band [0.15, 0.35] on the math-verbal self-concept correlation at the target age. The record cites .32 (Grades 1-4), .18 (Grades 5-8), .27 before Year 7; I could not verify these or any interval (full text unreachable), and Moller 2009 gives only ~.10 pooled across ages, lower than the band. The correlation also varies with grade, and ages are pooled within bins. Soft at most; a firm grade would need the Wan table with CIs for Grades 4-5."
+    read_level: ABSTRACT
+    source_locator: "Wan et al. 2021 (abstract/secondary); Moller et al. 2009 abstract"
+    blind: true

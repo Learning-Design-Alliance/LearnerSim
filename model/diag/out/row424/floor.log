@@ -1,0 +1,59 @@
+== F0 ==
+F0a 0 PASS: row 424 switches byte-identical at defaults; sanity legs pass
+F0b fast tier IDENTITY False (exit 0 )
+F0c e3_smoke IDENTITY True (exit 0 )
+F0d seed 1: job JSON byte-identical pre/post: False
+F0d seed 2: job JSON byte-identical pre/post: False
+F0 IDENTITY: FAIL
+== F1 ==
+F1a binary rel 0.5: agreement 0.5027 (SE 0.0015) ok; deranged max |0.0097|
+F1a binary rel 0.7: agreement 0.7028 (SE 0.0008) ok; deranged max |0.0132|
+F1a binary rel 0.82: agreement 0.8221 (SE 0.0010) ok; deranged max |0.0138|
+F1a binary rel 0.94: agreement 0.9409 (SE 0.0005) ok; deranged max |0.0101|
+F1b binary rel 0.6: agreement 0.6010 (SE 0.0017) ok
+F1b binary rel 0.8: agreement 0.8008 (SE 0.0006) ok
+F1b binary rel 0.93: agreement 0.9309 (SE 0.0006) ok
+C2 binary exact grader reproduces the truth: True
+F1a categorical rel 0.5: agreement 0.5005 (SE 0.0016) ok; deranged max |0.0096|
+F1a categorical rel 0.7: agreement 0.7019 (SE 0.0014) ok; deranged max |0.0091|
+F1a categorical rel 0.82: agreement 0.8220 (SE 0.0008) ok; deranged max |0.0104|
+F1a categorical rel 0.94: agreement 0.9402 (SE 0.0004) ok; deranged max |0.0124|
+F1b categorical rel 0.6: agreement 0.5984 (SE 0.0006) ok
+F1b categorical rel 0.8: agreement 0.7992 (SE 0.0002) ok
+F1b categorical rel 0.93: agreement 0.9297 (SE 0.0001) ok
+C2 categorical exact grader reproduces the truth: True
+F1a partial rel 0.5: agreement 0.4993 (SE 0.0014) ok; deranged max |0.0074|
+F1a partial rel 0.7: agreement 0.7026 (SE 0.0011) ok; deranged max |0.0089|
+F1a partial rel 0.82: agreement 0.8216 (SE 0.0006) ok; deranged max |0.0112|
+F1a partial rel 0.94: agreement 0.9405 (SE 0.0002) ok; deranged max |0.0110|
+F1b partial rel 0.6: agreement 0.5984 (SE 0.0006) ok
+F1b partial rel 0.8: agreement 0.7992 (SE 0.0002) ok
+F1b partial rel 0.93: agreement 0.9297 (SE 0.0001) ok
+C2 partial exact grader reproduces the truth: True
+F1c categorical: +.5 bias +0.1071 (SE 0.0005); -.5 bias -0.1246
+F1c partial: +.5 bias +0.1121 (SE 0.0004); -.5 bias -0.1357
+F1d partial: corr(grade, eta | wrong) 0.5382 (SE 0.0009); without eta max |0.0103|
+F1 OBSERVATION RECOVERS STATED RELIABILITY: PASS
+== F2 ==
+F2 ZERO binary: ON at rel 1 identical to OFF: True
+F2 binary, rel 0.82: E_noise +0.3160 (SE 0.0065); D_on -0.2860 (SE 0.0025); R 0.905; specific +0.0554 (SE 0.0011) -> E3 WEIGHT RECOVERS GRADING NOISE (binary, rel 0.82)
+F2 binary, rel 0.5: E_noise +1.2768 (SE 0.0174); D_on -1.1762 (SE 0.0100); R 0.921; specific +0.3707 (SE 0.0049) -> E3 WEIGHT RECOVERS GRADING NOISE (binary, rel 0.5)
+F2 DOSE binary: larger at .50 than .82: True
+F2 ZERO categorical: ON at rel 1 identical to OFF: False
+F2 categorical, rel 0.82: E_noise -0.3748 (SE 0.0078); D_on -0.8984 (SE 0.0037); R -2.397; specific -0.0971 (SE 0.0014) -> E3 WEIGHT DOES NOT RECOVER (categorical, rel 0.82: i, iii, iv)
+F2 categorical, rel 0.5: E_noise -0.5918 (SE 0.0160); D_on -1.7073 (SE 0.0115); R -2.885; specific -0.2833 (SE 0.0040) -> E3 WEIGHT DOES NOT RECOVER (categorical, rel 0.5: i, iii, iv)
+F2 DOSE categorical: larger at .50 than .82: False
+F2 ZERO partial: ON at rel 1 identical to OFF: False
+F2 partial, rel 0.82: E_noise -0.6769 (SE 0.0081); D_on -0.7583 (SE 0.0038); R -1.120; specific -0.1282 (SE 0.0012) -> E3 WEIGHT DOES NOT RECOVER (partial, rel 0.82: i, iii, iv)
+F2 partial, rel 0.5: E_noise -0.7935 (SE 0.0154); D_on -1.6789 (SE 0.0125); R -2.116; specific -0.3340 (SE 0.0033) -> E3 WEIGHT DOES NOT RECOVER (partial, rel 0.5: i, iii, iv)
+F2 DOSE partial: larger at .50 than .82: False
+F2 E3 WEIGHT OFFSETS PLANTED GRADING NOISE: FAIL (ZERO categorical, F2 categorical, rel 0.82, F2 categorical, rel 0.5, DOSE categorical, ZERO partial, F2 partial, rel 0.82, F2 partial, rel 0.5, DOSE partial)
+ROW 424 FLOOR: FAIL (F0, F2)
+== F0 ==
+F0a 0 PASS: row 424 switches byte-identical at defaults; sanity legs pass
+F0b fast tier IDENTITY True (exit 0 )
+F0c e3_smoke IDENTITY True (exit 0 )
+F0d seed 1: job JSON identical pre/post (seconds removed): True
+F0d seed 2: job JSON identical pre/post (seconds removed): True
+F0 IDENTITY: PASS
+ROW 424 FLOOR: FAIL (F2)

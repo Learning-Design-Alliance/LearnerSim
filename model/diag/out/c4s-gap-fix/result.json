@@ -1,0 +1,143 @@
+{
+ "floor": [],
+ "floor_registered": [
+  "F3 s1",
+  "F3 s2",
+  "F3 s3"
+ ],
+ "score": {
+  "order": [
+   "MV",
+   "BASE"
+  ],
+  "families": {
+   "BASE": {
+    "posterior": 0.13680856372379738,
+    "boot_2.5": 0.09488438348930264,
+    "boot_50": 0.13680856372379738,
+    "boot_97.5": 0.21134014877383203,
+    "p_top": 0.0,
+    "log_evidence": -2.4094172497806703,
+    "best_cell": "BASE",
+    "best_cell_loglik": -2.4094172497806703,
+    "best_cell_z": {
+     "C4S_bottom": 3.400713421155517,
+     "C4S_top": 0.2786367861913791
+    },
+    "best_cell_misses": [
+     "C4S_bottom"
+    ]
+   },
+   "MV": {
+    "posterior": 0.8631914362762025,
+    "boot_2.5": 0.788659851226168,
+    "boot_50": 0.8631914362762025,
+    "boot_97.5": 0.9051156165106974,
+    "p_top": 1.0,
+    "log_evidence": -0.5673633603386261,
+    "best_cell": "MV",
+    "best_cell_loglik": -0.5673633603386261,
+    "best_cell_z": {
+     "C4S_bottom": -1.2909553390402215,
+     "C4S_top": -2.507585173687165
+    },
+    "best_cell_misses": [
+     "C4S_top"
+    ]
+   }
+  },
+  "top": "MV",
+  "runner_up": "BASE",
+  "clear": true,
+  "adequate": false,
+  "drivers_top_vs_runner_up": {
+   "C4S_bottom": 4.955553257757387,
+   "C4S_top": -3.1134993683153427
+  },
+  "leave_one_out": {
+   "C4S_bottom": {
+    "top": "BASE",
+    "posterior_MV": 0.04255384096469658
+   },
+   "C4S_top": {
+    "top": "MV",
+    "posterior_MV": 0.9930050914555006
+   }
+  },
+  "cell_loglik": {
+   "BASE": {
+    "C4S_bottom": -3.9770997684764477,
+    "C4S_top": 1.5676825186957775
+   },
+   "MV": {
+    "C4S_bottom": 0.9784534892809391,
+    "C4S_top": -1.5458168496195652
+   }
+  },
+  "cell_total_loglik": {
+   "BASE": -2.4094172497806703,
+   "MV": -0.5673633603386261
+  },
+  "cell_z": {
+   "BASE": {
+    "C4S_bottom": 3.400713421155517,
+    "C4S_top": 0.2786367861913791
+   },
+   "MV": {
+    "C4S_bottom": -1.2909553390402215,
+    "C4S_top": -2.507585173687165
+   }
+  },
+  "n_boot": 2000,
+  "targets": {
+   "C4S_bottom": {
+    "mu": 0.27999999999999997,
+    "sigma": 0.065,
+    "basis": "band [0.15, 0.41] read as +-2 sigma"
+   },
+   "C4S_top": {
+    "mu": 0.61,
+    "sigma": 0.08,
+    "basis": "band [0.45, 0.77] read as +-2 sigma"
+   }
+  },
+  "prior": {
+   "BASE": 0.5,
+   "MV": 0.5
+  }
+ },
+ "moves": {
+  "MV": [
+   "C4S_bottom",
+   "C4S_gap",
+   "C4S_top"
+  ]
+ },
+ "cell:BASE": {
+  "gap": [
+   0.12922954804499162,
+   0.00987983206127023
+  ],
+  "bottom": 0.5030678236625471,
+  "top": 0.6322973717075386,
+  "why": [
+   "C4S_gap below .15 + 2 SE",
+   "C4S_bottom out of band"
+  ],
+  "moves": []
+ },
+ "cell:MV": {
+  "gap": [
+   0.21179582910432485,
+   0.015089700129928153
+  ],
+  "bottom": 0.19586161111243136,
+  "top": 0.4076574402167562,
+  "why": [],
+  "moves": [
+   "C4S_bottom (-, OUT -> IN)",
+   "C4S_gap (+, OUT -> IN)",
+   "C4S_top (-, IN -> OUT)"
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+--- a/studies/simulation/whole-model/world.py
++++ b/studies/simulation/whole-model/world.py
+@@ -2039,6 +2039,9 @@
+                 _g9_tick(w, i, cal)
+             w.fam[i, k] += FAM_G * (1 - w.fam[i, k])  # seeing the answer still builds familiarity
+             w.fam_peak[i, k] = np.maximum(w.fam_peak[i, k], w.fam[i, k])
++            if R56_POT:  # row 56: a failed, unassisted retrieval attempt marks the component for today
++                f_ = r & ~y[is_short] & ~guess[is_short] & ~assist[is_short]
++                _r56_mark(w, i[f_], k[f_], cal)
+             far = y[is_short] & r & (w.item_dist[item[is_short]] > 0)
+             w.span[i[far], k[far]] += SPAN_G * w.item_dist[item[is_short]][far] * (1 - w.span[i[far], k[far]])
+             fix = miserr[is_short]
+@@ -3076,6 +3079,44 @@
+     return wrapped
+ 
+ 
++# ---- Row 56 (diag/vbc_55_57.py; NOT REGISTERED, 0.0 = off = HEAD): a failed retrieval attempt potentiates the
++# next study of that component the same day (Kornell, Hays & Bjork 2009; Richland, Kornell & Kao 2009).
++R56_POT = 0.0  # the study's gain x (1 + R56_POT); rule 0.331 from the two studies' recall ratios
++
++
++def _r56_mark(w: World, i, k, cal):
++    if getattr(w, 'r56_day', None) is None:
++        w.r56_day = np.full(w.theta.shape, -1)
++    w.r56_day[i, k] = cal
++
++
++def _r56_apply(w: World, th0):
++    """After a study: a marked learner and component (a failed attempt today) gains R56_POT times the study's own
++    gain more (capped at the limit); the mark is used up."""
++    if getattr(w, 'r56_day', None) is None:
++        return
++    pot = (w.r56_day == calendar(w.day)) & (w.theta > th0)
++    if not pot.any():
++        return
++    i, k = np.nonzero(pot)
++    th = w.theta[i, k]
++    w.theta[i, k] = np.minimum(th + R56_POT * (th - th0[i, k]), np.maximum(w.limit()[i, k], th))
++    w.r56_day[i, k] = -1
++
++
++def _r56_wrap(fn):
++    def wrapped(w: World, *a, **k):
++        if not R56_POT:
++            return fn(w, *a, **k)
++        th0 = w.theta.copy()
++        r = fn(w, *a, **k)
++        _r56_apply(w, th0)
++        return r
++    wrapped.__name__, wrapped.__doc__ = fn.__name__, fn.__doc__
++    return wrapped
++
++
++lessons, case_lesson, restudy = _r56_wrap(lessons), _r56_wrap(case_lesson), _r56_wrap(restudy)  # noqa: F811
+ lessons, case_lesson, restudy = _g9_wrap(lessons), _g9_wrap(case_lesson), _g9_wrap(restudy, 3)  # noqa: F811 (3: a restudy pass)
+ _G9_FORMS = {}
+ # ---- G9 forms
+--- a/studies/simulation/whole-model/evaluator/workarounds.py
++++ b/studies/simulation/whole-model/evaluator/workarounds.py
+@@ -208,5 +208,7 @@
+         W._xfer(w, th0)
+     if W.MEM_SAV or W.MEM_INTF:
+         W._mem_gain(w, th0, pk0)
++    if getattr(W, 'R56_POT', 0):  # diag/vbc_55_57.py row 56: a failed attempt today potentiates this lesson
++        W._r56_apply(w, th0)
+     if getattr(W, 'G9', 0):  # diag/g9_memory.py: the lesson's gains enter the level below the component
+         W._g9_study(w, th0)

@@ -1,0 +1,129 @@
+# Independent verification of batch8.yaml, 2026-11-06, claude/unspecified (verifier).
+# Opened by the verifier: Lazarides 2019 (author PDF, re-extracted and diffed against the cached text: identical), Lei 2018 (PDF text),
+# Paschke 2025 (PMC full-text XML, tables 1, 4, 5 and Methods read in full; the proposal's "first 100,000 of 215,119 characters" was a
+# partial read, the full text was read here), Arens 2019 (pedocs PDF), Penk 2014 (PDF), Eklof 2008 (PDF), O'Neil 2004 CRESST 625 (PDF),
+# Butler & Adams 2007 (PDF), plus patterns.py and world.py. Crossref was used only to check journal volume/pages (Lazarides 60:126-137, 2019;
+# Paschke 96(6):2201-2220). Nothing under out/ (other than this folder), traces/, reviews/, the decision log, git history, or any simulator
+# output was opened; targets.yaml and code were not edited.
+# Status per value: confirmed | corrected (corrected_value / corrected_locator given) | rejected (stays missing).
+# "value: as proposed" means the batch8.yaml text stands. Page numbers inside the Lazarides and Arens manuscripts are the manuscript's own.
+# Summary: 7 keys; corrections are in V8E_r_value_beta (Arens missing-data handling), V8E_stab_value (Paschke lag is 12 months, not ~8; the
+# .51/.75 come from the autoregressive CLPM, not a cross-lagged model), V8F_TE1_r_effort_score (Butler & Adams Table 3 page, O'Neil table page),
+# V8F_EY4_within_r (code line references). No value rejected.
+
+V8E_r_P_value_within_a70:
+  source.locator: {status: confirmed, value: as proposed, note: "Table 2 Within block, manuscript p.5: Interest G5 x TS G5 .18***, Interest G6 x TS G6 .29***, cross-time G5 interest x G6 support .13**, G6 interest x G5 support .17***. Printed 'Standardized correlation coefficients' in the Table 2 note. The band [.18, .29] is exactly the two same-wave values."}
+  source.read_level: {status: confirmed, value: as proposed, note: "FULL; PDF re-extracted, text identical to the cached extraction."}
+  estimand.unit: {status: confirmed, value: as proposed, note: "Text p.5: manifest intercorrelations computed in Mplus using FIML at both levels."}
+  estimand.reliability: {status: confirmed, value: as proposed, note: "Interest alpha .66 (G5) and .74 (G6), 3 items; teacher support alpha .89 (G5) and .91 (G6), 7 items (2.2.1, 2.2.2, p.4)."}
+  estimand.timing_lag: {status: confirmed, value: as proposed, note: "Surveyed at the beginning of Grade 5 and of Grade 6 (2.1, p.3)."}
+  estimand.contrast: {status: confirmed, value: as proposed, note: "Within block of a two-level decomposition, 47 classes."}
+  estimand.controls: {status: confirmed, value: as proposed, note: "Table 2 is zero-order."}
+  estimand.estimator: {status: confirmed, value: as proposed, note: "Mplus 7.0, FIML; missing 21.2, 23.6, 21.1 and 24.4 percent per manifest scale (3.1, p.5) = 21-24 percent."}
+  estimand.observed_or_latent: {status: confirmed, value: as proposed, note: "Table 2 is manifest; the change models are latent-manifest multilevel LCMs."}
+  population_note: {status: confirmed, value: as proposed, note: "n = 1,000 (53.6% male), 47 classes, 42 teachers, mean age 11.14 (SD .57) at T1 (the text prints SD = 0.57), Hauptschule 50.6% (26 classes), Realschule 10.4% (4), Mittelschule 37.8% (17). Germany. The sample is a subsample of the TRAIN study cohort 1 (N = 3,160): classes whose teacher did not change from G5 to G6."}
+  harness.statistic: {status: confirmed, value: as proposed, note: "patterns.py v8e_stats: rng = default_rng(6262) l.2113, within = x - class mean l.2117, val/bet/eff/P taken from v8 l.2128, key at l.2137 (within(readout(P, .90)), within(readout(val, .70))), P = tsup + v8_u under V8E or V8E2 (world.perceived_support l.2227-2229). value_y2 and P_y2 are captured at day 180 after decay_to (l.2234, 2275-2276). Note the single stream 6262 is shared with the other readouts drawn earlier in the same function, so this key's draw depends on their order; the proposal's statement that it draws on stream 6262 is correct."}
+  harness.mismatches: {status: confirmed, value: as proposed, note: "All six rows checked against the source and the code."}
+
+V8E_r_effort_pre:
+  source.locator: {status: confirmed, value: as proposed, note: "Lei et al. p.523: overall rOE = .269 (k = 30, CI .258-.279), behavioral rBE = .350 (k = 55, CI .344-.355), emotional .216 (k = 47), cognitive .245 (k = 31); self-reported behavioral .303 vs other-reported .428 (p.523). 69 independent samples, 196,473 participants, 163 effect sizes. The band [.25, .35] is not a printed pair: its top is the behavioral .350 and its lower edge .25 sits just under the overall .269 (it is a rounded cover of .245-.350, which includes the cognitive .245). The proposal's wording 'spans overall (.269) to behavioral (.350)' is therefore slightly loose at the bottom; the locator values themselves are right."}
+  source.read_level: {status: confirmed, value: as proposed, note: "FULL."}
+  estimand.unit: {status: confirmed, value: as proposed, note: "Pearson r via Fisher z, Data Analysis p.522."}
+  estimand.reliability: {status: confirmed, value: as proposed, note: "No reliability coded or corrected for anywhere in the text (searched)."}
+  estimand.timing_lag: {status: confirmed, value: as proposed, note: "p.522: where correlations came from several time periods, one effect size (the average) was kept."}
+  estimand.contrast: {status: confirmed, value: as proposed, note: "Inclusion criterion (e) p.521: engagement measured at the individual level, not the class level."}
+  estimand.controls: {status: confirmed, value: as proposed, note: "Criterion (b): Pearson r reported."}
+  estimand.estimator: {status: confirmed, value: as proposed, note: "CMA 2.0; fixed-effect model for pooled estimates and homogeneity (p.523); I2 = 88.4, 97.3, 96.6, 91.7 (overall, behavioral, emotional, cognitive)."}
+  estimand.observed_or_latent: {status: confirmed, value: as proposed, note: "Observed study-level r."}
+  population_note: {status: confirmed, value: as proposed, note: "Search 2003-2015, Chinese and English only (p.520); ages and grades not reported in the Results."}
+  harness.statistic: {status: confirmed, value: as proposed, note: "patterns.py l.2132 corr(readout(eff, .80, rng), pre); effort_y2 = W.effort(W.branch(w), ...) at l.2277 (after the summer break); world.effort l.1532-1545 includes rng.normal(scale=DAILY_SD) (DAILY_SD = .45, world.py l.515). pre = pre_maths (l.2268, after decay)."}
+  harness.mismatches: {status: confirmed, value: as proposed, note: "All five rows hold."}
+
+V8E_r_value_beta:
+  source.locator: {status: confirmed, value: as proposed, note: "Paschke Table 4: all concurrent CB-IV r .33-.80 (text 4.3.1); CLPM .47-.80 over all three datasets/versions (Dataset 1 CLPM .56-.80; Dataset 2 seven-wave CLPM .53-.72; three-wave CLPM .47-.71), RI-CLPM within-person .33-.77. Arens Table 2 math ASC x INT same wave: .644, .669, .624, .642, .716 (first coefficient of each cell = math, Model 1). Wave 1 = Grade 5 (t1, end of Grade 5, 2008), so t1..t5 = Grades 5..9. Verified cell by cell."}
+  source.read_level: {status: confirmed, value: as proposed, note: "FULL. (Paschke was read here from the complete PMC full text.)"}
+  estimand.unit: {status: confirmed, value: as proposed, note: "Arens Table 2 is titled 'Standardized Factor Correlations'."}
+  estimand.reliability: {status: confirmed, value: as proposed, note: "Arens math self-concept alpha .921, .935, .932, .945, .959; math intrinsic value .877, .865, .853, .864, .846. Paschke Dataset 1 intrinsic omega .99-1.00, competence omega .99; Dataset 2 intrinsic .78-.90, competence .80-.90."}
+  estimand.timing_lag: {status: confirmed, value: as proposed, note: "Arens: end of each school year, May-July, from 2008. Paschke Table 1: D1 June 2002, Oct 2002, Jan 2003, May 2003; D2 July 2009 to July 2011 (the table prints 'July 2001' for W7, a typo; the text says July 2011), 4 months apart."}
+  estimand.contrast: {status: confirmed, value: as proposed, note: "Arens and Paschke CLPM between-person; RI-CLPM within-person."}
+  estimand.controls: {status: confirmed, value: as proposed, note: "Paschke adds gender as a predictor of both constructs at each wave (so time-varying gender effects are controlled), and the later-wave concurrent correlations are residual covariances after the lagged paths."}
+  estimand.estimator:
+    status: corrected
+    corrected_value: "Arens: CFA in Mplus 8.0, MLR, type = complex (97 schools as clusters), with MULTIPLE IMPUTATION for missing data (twenty imputed data sets combined by Little and Rubin formulas), not FIML. Paschke: multi-indicator CLPM and RI-CLPM in Mplus 8.501, MLR, FIML; Dataset 1 with type = complex (classes), Dataset 2 without (clustering caused nonconvergence)."
+    corrected_locator: "Arens Statistical Analyses (manuscript pp.19-21; 'Multiple imputation was applied to handle missing data ... Twenty sets of imputed data'); Paschke 3.1.4, 3.1.4.1, 3.2.4"
+    note: "The proposal wrote FIML for Arens; that is wrong for Arens and right for Paschke."
+  estimand.observed_or_latent: {status: confirmed, value: as proposed, note: "latent in both."}
+  harness.statistic: {status: confirmed, value: as proposed, note: "patterns.py l.2128 and l.2138: corr(val, bet) = corr(value_y2, beta_y2); both taken after decay_to at day 180 (l.2234, 2275), no readout."}
+  harness.mismatches: {status: confirmed, value: as proposed, note: "Rows hold. The 'controls' row is right for Paschke only if the gender covariate is also named (see estimand.controls); this does not change the handling."}
+
+V8E_stab_value:
+  estimand.reliability: {status: confirmed, value: as proposed, note: "Arens intrinsic value alpha .877/.865/.853/.864/.846; Lazarides interest alpha .66/.74; Paschke omega .99-1.00 (D1) and .78-.90 (D2). Lichtenfeld 2023 was not opened by this verifier either; the 'not read in this pass' stays, it is not a confirmation."}
+  estimand.controls:
+    status: corrected
+    corrected_value: "Arens .541: none (Table 2 standardized factor correlation INT t1 x INT t2, Model 1; the CFA estimated under type = complex, with imputed data). Lazarides .48: student-level stability path (Table 3, Within, Interest G5 -> Level G6, beta .48, SE .06) in a multilevel latent change model with class-level change; manifest within r .40 (Table 2). Paschke .51 and .75: Table 5, Dataset 2 three-wave (W1-W4, W4-W7) intrinsic-value autoregressive coefficients of the CLPM AUTOREGRESSIVE model (the last column; the CLPM cross-lagged version gives .40 and .62). The autoregressive model has no cross-lagged paths, so nothing is partialled except the contemporaneous residual correlation and the gender covariate. Lichtenfeld: not read."
+    corrected_locator: "Arens Table 2; Lazarides Table 3 (manuscript p.6) and Table 2; Paschke Table 5 (Datasets 2 and 3 time points, IV -> IV, CLPM autoregressive column)"
+    note: "The proposal said Paschke's .51/.75 were 'in the cross-lagged version controlling prior competence beliefs'. They are the values of the model WITHOUT cross-lagged paths."
+  estimand.estimator:
+    status: corrected
+    corrected_value: "Arens: Mplus 8.0 CFA, MLR, type = complex, multiple imputation (not stated in the proposal; standardized factor correlation). Lazarides: Mplus 7.0 multilevel latent change model, FIML, standardized beta. Paschke: multi-indicator CLPM (autoregressive version), Mplus 8.501 MLR FIML, standardized autoregressive beta. Lichtenfeld: not read."
+    corrected_locator: "as above"
+    note: "Only the Arens missing-data handling is added; the rest stands."
+  locator_check:
+    status: corrected
+    corrected_value: "Paschke Table 5 values match the proposal: Dataset 2 seven-wave CLPM intrinsic-value autoregressive .72, .73, .80, .88, .83, .88 (range .72-.88) and cross-lagged CLPM .58, .81, .71, .87, .76, .84 (.58-.87); Dataset 1 CLPM autoregressive .81, .81, .84 and cross-lagged .59, .79, .90; three-wave Dataset 2 CLPM autoregressive .51 (W1-W4) and .75 (W4-W7). The proposal's claim that these three-wave lags are '~8 months, not 1-year lags' is WRONG: waves are 4 months apart, W1 = July 2009, W4 = July 2010, W7 = July 2011, so W1-W4 and W4-W7 are each 12 months (three 4-month intervals). Arens adjacent-year r .541, .538, .516, .640 and Table 3 stabilities .402, .374, .337, .380: confirmed."
+    corrected_locator: "Paschke Table 1 (dates) and Table 5; Arens Tables 2 and 3"
+    note: "This correction makes the .51/.75 genuine one-year lags, the same spacing as Arens (end of year to end of year) and Lazarides (start of year to start of year)."
+  harness.mismatches:
+    status: corrected
+    corrected_value: "estimator/controls, observed_or_latent and construct rows stand. The timing_lag row should read: harness day 180 (before the break) to day 360 = 180 school days plus the 84-day break; Arens one year end-to-end; Lazarides one year beginning-to-beginning; Paschke three-wave subset one year (W1-W4, W4-W7), not ~8 months."
+    corrected_locator: "Paschke Table 1; patterns.py l.2230-2234 (value_y1 captured before decay_to) and l.2317 (value_end)"
+    note: "Code side verified: value_y1 = value[:, MATHS] at day == SUMMER_AT (180) before the break; value_end after the day loop; key at patterns.py l.2136; SUMMER_DAYS = 84, SUMMER_AT = 180, SCHOOL_DAYS = 360 (world.py l.368, 377)."
+
+V8F_EY4_within_r:
+  source.locator: {status: confirmed, value: as proposed, note: "Table 4 RI-CLPM columns: Dataset 1 .57 .47 .77 .69 .67 .65 .50 .49 (min .47, max .77); Dataset 2 seven-wave .76 .74 .70 .69 .33 .39 .51 .54 .48 .50 .53 .52 .58 .56 (.33-.76); three-wave .74 .70 .56 .51 .47 .46 (.46-.74). Band [.33, .77] = min and max of the RI-CLPM entries. The earliest-wave entry is a within-person correlation of wave-1 deviations; later waves are residual covariances after the lagged paths (as the proposal says)."}
+  source.read_level: {status: confirmed, value: as proposed, note: "FULL (complete PMC text)."}
+  estimand.unit: {status: confirmed, value: as proposed, note: "Standardized; the paper says all coefficients reported are standardized."}
+  estimand.reliability: {status: confirmed, value: as proposed, note: "As in V8E_r_value_beta."}
+  estimand.timing_lag: {status: confirmed, value: as proposed, note: "Table 1 dates; D1 spacing 4, 3, 4 months."}
+  estimand.contrast: {status: confirmed, value: as proposed, note: "Within-person (RI-CLPM)."}
+  estimand.controls: {status: confirmed, value: as proposed, note: "Gender covariate at each wave; lagged paths partialled from wave 2."}
+  estimand.estimator: {status: confirmed, value: as proposed, note: "Mplus 8.501 MLR FIML; type = complex for Dataset 1 only."}
+  estimand.observed_or_latent: {status: confirmed, value: as proposed, note: "multi-indicator latent."}
+  harness.statistic:
+    status: corrected
+    corrected_value: "As proposed (pooled Pearson r over all learner x occasion cells of person-mean-centred latent value and beta at days 85, 170, 255, 340; wave 0 dropped; no readout; no lagged paths partialled). Code locators corrected: v8e6_stats l.2015-2033 with ey4 computed at l.2030-2032 (cv, cb centring at l.2031) and returned at l.2033; waves appended in main at l.2215-2216 (not ~2207-2209); VS6_DAYS l.1998 and the [1:] drop at l.2021 and l.2030."
+    corrected_locator: "patterns.py l.1998, 2021, 2030-2033, 2191, 2215-2216"
+    note: "Substance verified: V is (4 waves x N), centred by np.mean over axis 0 = each learner's four-wave mean; corrcoef over the raveled arrays. Day 180 (the break) falls between wave days 170 and 255."
+  harness.mismatches: {status: confirmed, value: as proposed, note: "Ages: Dataset 1 mean 8.81 (SD .56) at first wave in the Methods (the abstract rounds to 8.80); Dataset 2 7.96 (SD .58). Grades 2-3 and 2-4 per the abstract."}
+
+V8F_TE1_r_effort_score:
+  source.locator:
+    status: corrected
+    corrected_value: "Eklof 2008: TTM x TIMSS maths score r = 0.25, p < .01, n = 343 (p.14) - confirmed. O'Neil et al. 2004 main study: Table 2, effort x total math r = .10, n = 382, not significant (text: 'no significant relationship between level of effort and math performance'); Table 3: incentive .02 (n = 205), control .12 (n = 199); pilot: effort-math correlation 'not significant for the total sample', value not printed (p.14) - confirmed. Butler & Adams 2007: country-level r (Relative Effort x reading) .245 for all countries and .020 excluding Indonesia, Table 3, which is on p.288 (not p.290); multiple R .260 (gender and Relative Effort -> reading) in the text on p.292. No student-level zero-order effort-achievement r is printed in the paper (searched)."
+    corrected_locator: "Eklof p.14; O'Neil text p.23 and Tables 2 and 3 on p.24 (not 23-24 for the tables); Butler & Adams Table 3 p.288, R = .260 p.292"
+    note: "Values all confirmed; only the two page references are corrected."
+  source.read_level: {status: confirmed, value: as proposed, note: "FULL for all three."}
+  estimand.unit: {status: confirmed, value: as proposed, note: "Eklof and O'Neil Pearson r at student level; Butler & Adams country-level."}
+  estimand.reliability: {status: confirmed, value: as proposed, note: "Eklof TTM alpha .79 (4 items); O'Neil effort alpha .85 (6-item scale, 'three 6-item scales'); Butler & Adams thermometer reliability not reported in the text (searched); O'Neil test reliability not printed in what was searched."}
+  estimand.timing_lag: {status: confirmed, value: as proposed, note: "Eklof items 1-3 before the test, item 4 after (p.12-13). O'Neil state questionnaire asks how participants thought or felt during the math test, given after it (Method, pp.10-11)."}
+  estimand.contrast: {status: confirmed, value: as proposed, note: "Between students for Eklof and O'Neil, between countries for Butler & Adams."}
+  estimand.controls: {status: confirmed, value: as proposed, note: "Zero-order."}
+  estimand.estimator: {status: confirmed, value: as proposed, note: "Eklof: SPSS 15.0 for descriptives and correlations; the regression used the IDB Analyzer. O'Neil: two-tailed Pearson r."}
+  estimand.observed_or_latent: {status: confirmed, value: as proposed, note: "Observed."}
+  population_note: {status: confirmed, value: as proposed, note: "Eklof: Swedish Grade 8, half 14 and half 15, 17 classes. O'Neil: 415 non-AP 12th graders at nine school sites enrolled; Table 2 n = 382-396 by pair. Butler & Adams: PISA 2003, reading."}
+  harness.statistic: {status: confirmed, value: as proposed, note: "patterns.py v8f_stats l.2001-2012: zv = z(value[:, MATHS]); mot = V8F_BV*zv + V8F_BI*w.f_m if W.V8F else W.V8E2_BV*zv; rng = default_rng(seed + 7793); ter = readout(mot, .80), scr = readout(beta, .85); key = corr(ter, post). V8F_BV, V8F_BI = .05, .15 (world.py l.493, default V8F = 0 at l.489); f_m at world.py l.1093. Call at patterns.py l.2323 after the day loop, post = post_maths."}
+  harness.mismatches: {status: confirmed, value: as proposed, note: "All six rows hold."}
+
+V8F_TE3_effort_given_sc:
+  source.locator: {status: confirmed, value: as proposed, note: "Penk Table 2 (p.9) Model 2: self-concept b = 22.99 (SE .78), invested effort b = 19.64 (SE 1.33), R2 .11. Model 3 15.76, Model 4 11.53 as stated. Eklof p.14: R2 about 42 percent, MSC beta 71.34 (SE 5.91), TTM 11.76 (SE 4.78, t 2.46, p < .05), VoM -7.60 (SE 6.41, n.s.), printed 'beta' but in score points."}
+  source.read_level: {status: confirmed, value: as proposed, note: "FULL."}
+  estimand.unit: {status: confirmed, value: as proposed, note: "Penk Table 1: invested effort M 2.89, SD .58, alpha .83, 3 items; weighted maths M 500.75, SD 79.50 (Results, p.8). 19.64 x .58 / 79.50 = .1433; SE 1.33 x .58 / 79.50 = .0097. Penk states the maths SD is weighted; it does not say whether Table 1's SDs are. Eklof: the TIMSS plausible values are scaled to mean 500 / SD 100 internationally; the Swedish sample SD is not printed, so no conversion (agreed). Direction: positive b = more effort, higher score (self-concept scale 1 = strongly disagree to 4 = strongly agree; effort items recoded)."}
+  estimand.reliability: {status: confirmed, value: as proposed, note: "Penk effort .83, self-concept .89; Eklof TTM .79; MSC/VoM reliabilities not printed."}
+  estimand.timing_lag: {status: confirmed, value: as proposed, note: "Penk Procedure p.7: national extension test on day 2 of spring 2000; effort asked after the test; the background questionnaire (self-concept) was completed after the test (Measurement instruments)."}
+  estimand.contrast: {status: confirmed, value: as proposed, note: "Between students."}
+  estimand.controls: {status: confirmed, value: as proposed, note: "Penk Model 2 = self-concept only; Eklof = MSC and VoM."}
+  estimand.estimator: {status: confirmed, value: as proposed, note: "Penk: Mplus 6 multiple regression, five PVs, clustering correction of SEs, student weights. Eklof: IEA IDB Analyzer, PVs, sample weights, jackknife."}
+  estimand.observed_or_latent: {status: confirmed, value: as proposed, note: "Observed scale scores; PV outcome."}
+  population_note: {status: confirmed, value: as proposed, note: "Penk: German PISA 2000 national extension, nationally representative of ninth graders, N = 31,740, mean age 15.7 (SD .56), 70% non-academic track. Eklof: n = 343."}
+  harness.statistic: {status: confirmed, value: as proposed, note: "patterns.py l.2009-2012: X = [1, s(ter), s(scr)], coefficient index [1] of lstsq on s(post) = standardized coefficient of ter given scr; ter before scr in the draw order."}
+  harness.mismatches: {status: confirmed, value: as proposed, note: "The Penk conversion row (b x SD(effort) / SD(maths) = .143) recomputes. The 'conversion' handling is justified only as a first-order standardization (b x SDx / SDy equals the standardized slope of a multiple regression); it is not an exactly comparable beta because the harness's other predictor is a noisy readout while Penk's is its own scale; the row already declares the controls difference."}

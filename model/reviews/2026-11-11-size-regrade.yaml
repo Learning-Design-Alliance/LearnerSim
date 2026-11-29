@@ -1,0 +1,214 @@
+# Size-clause regrade, 2026-11-11: four held-out targets one clause short of test-capable
+#   (target_registry.test_capable: no construct uncertainty, every reconciled dir/size clause firm or soft).
+# Targets and their staged reconciled grades at the start (targets.yaml age_match_staged.grades_reconciled):
+#   NWa_r dir firm, size hazy; AT3_beta dir soft, size hazy; B1_test dir soft, size hazy; G4_skip dir firm, size contested.
+# Question: can each size clause honestly be upgraded, by pinning the source's uncertainty (CI, SE, n, reliability) from
+#   the full text and by checking the on-age source behind the staged evidence? A downgrade or "stays hazy" is an equally
+#   good result; the aim is not an upgrade.
+# Process (PROCESS 47; PLAYBOOK 4.4 as given to blind graders by blind_excerpts.grading_rules):
+#   1. prior (this block) written and committed alone, before any new source text is opened;
+#   2. full texts read (those on disk; anything missing goes to out/audit/articles-needed-2026-11-10.md and stops the target);
+#   3. blind grades by two model families: this agent (Claude family) and cross_family_grade.py (openai family);
+#      reconciled by;
+#   4. staged in targets.yaml age_match_staged (grades_reconciled, earlier entries kept under superseded); no live clause,
+#      role, band or past verdict changes. New bounds, if any, are derived from unrounded printed numbers, rounded once.
+# Blind: this agent has read the four targets' source-side records (citation, locator, estimand, staged evidence, earlier
+#   blind grades). No model or simulator value for any of the four keys has been or will be read (not out/, traces/,
+#   discrimination, model maps, PREREGISTRATION.md).
+
+meta:
+  written_by: agent:size-regrade agent (sub-agent of the branch's main session; read no model value for these keys)
+  prior_written_at: '2026-11-11T00:00:00Z'
+  blind: true
+
+prior:
+  written_before: any full text opened in this task (Schwinger 2014, Gerwig 2021, Kim 2005, Giancola 2024, Burnette 2013,
+    Lee et al. 2025, Korpershoek 2020, Seol & Jung 2013)
+  targets:
+  - key: NWa_r
+    clause: size
+    band: '[0.15, 0.35]'
+    prior_grade: hazy
+    p: {upgrade_to_soft_or_firm: 0.15, stays_hazy: 0.6, downgrade_to_contested: 0.25}
+    reasoning: 'The on-age evidence is one study (Giancola 2024, N 101, ages 6-10), so the N code holds and a soft grade naming
+      it is hazy by rule. The age-partialled r in that study is about .22 (earlier grader), inside the band, but its interval
+      would be wide. Against an upgrade: Kim 2005 Table 8 prints an elementary stratum (K-5) of mean r .086, below the band floor,
+      and Gerwig 2021 says r rises with sample age, so school-age values sit at or below the floor. If the full text pins
+      Kim''s elementary stratum with an interval that excludes .15, the size clause could become contested. Pinning Gerwig''s
+      age meta-regression (intercept and slope with SEs) could give a predicted r at age ~10 with an interval, but that is a
+      derivation, not a printed stratum.'
+  - key: AT3_beta
+    clause: size
+    band: '[0.05, 0.30]'
+    prior_grade: hazy
+    p: {upgrade_to_soft_or_firm: 0.1, stays_hazy: 0.8, downgrade_to_contested: 0.1}
+    reasoning: 'The band rests on Burnette 2013 Table 2 expectations r .157 [.126, .188], pooled ages 5-42 with no age stratum
+      (AGE). David''s decision (10 Nov) keeps the pooled size band because the on-age study (Lee et al. 2025) measures
+      self-efficacy, not expectations (ID). Pinning the CI does not remove AGE. An upgrade would need an on-age expectations
+      correlation (or Burnette''s appendix to yield a child-only subset with an interval, which would be a derivation). Expect
+      stays hazy.'
+  - key: B1_test
+    clause: size
+    band: '[0.05, 0.30]'
+    prior_grade: hazy
+    p: {upgrade_to_soft_or_firm: 0.1, stays_hazy: 0.75, downgrade_to_contested: 0.15}
+    reasoning: 'Korpershoek 2020 is secondary only (AGE); the one on-age study (Seol & Jung 2013, N 250, one school, grade 5)
+      gives .32 [.20, .43], whose interval runs above the band top (N; near-ceiling outcome, tail trimmed). Korpershoek''s
+      intervals are inverse-variance (fixed) weighted despite Q 1628 on 53 df, so they are too narrow. Pinning the reliability
+      (PSSM alpha in Seol & Jung) does not remove N or AGE. Hagborg 1994 (reliability) is not held. Expect stays hazy; contested
+      is possible if the on-age study is read as above the band.'
+  - key: G4_skip
+    clause: size
+    band: 'staged [-0.35, -0.23] from the elementary stratum; live [-0.35, -0.10]'
+    prior_grade: soft
+    p: {upgrade_to_soft_or_firm: 0.55, stays_contested_or_hazy: 0.4, downgrade: 0.05}
+    reasoning: 'The elementary stratum prints r -.29, SE .03, 95% CI [-.35, -.23], k 6 (Table 3). The contested grade comes from
+      the first-round grader''s soft-with-N (hazy by rule) against two firm grades. Pinning the stratum N from Table 1 (an earlier
+      grader derived 3,317 over six samples) would answer the N code: six independent samples with a printed interval is a
+      replication, not one small study. What keeps it from firm: the stratum''s grade span is not defined (could include grade 6),
+      school-type coding kappa .68, I2 overall 70% with no stratum heterogeneity printed, and scale reliability moderates r.
+      Expect soft (direction plus a printed on-age interval, with residual caveats), possibly firm.'
+
+# ---- Evidence and this agent's blind grades (written before the cross-family grader was run) ----
+evidence_and_grades:
+  graded_by: agent:size-regrade agent (Claude family; sub-agent of the branch's main session)
+  graded_at: '2026-11-11T01:10:00Z'
+  blind: true
+  worklist: 'working copy sr/xf/worklist.yaml (facts with locators, no grades) and blind_excerpts/2026-11-11-size/ (blind_excerpts.py;
+              3 removals logged in out/audit/blind-excerpts-2026-11-11-size-removed.tsv)'
+  derivations: 'working copy sr/calc/g4_elem.py (G4 reproduction); Fisher intervals and Kim''s contrast-implied SE computed
+                 inline (formulas below)'
+  targets:
+  - key: NWa_r
+    clause: size
+    clause_text: r in [0.15, 0.35]
+    read: 'FULL: Kim 2005 (PDF), Gerwig et al. 2021 (PMC8167550), Giancola et al. 2024 (PMC10814549)'
+    pinned:
+    - 'Kim 2005 Table 8 (p. 63) and Age section: elementary (kindergarten through grade 5; 87 kindergarteners included, Method p. 58) 251 r,
+      mean r .086, homogeneous Q(250) = 260.451, p = .660; middle .210 (27 r), high .261 (105 r), adult .205 (53 r); contrasts with elementary
+      chi2 59.051, 110.148, 126.945 (all p < .0001). Uncorrected r.'
+    - 'Derived (not printed): the adult contrast implies SE(z_elem - z_adult) = (atanh .205 - atanh .086) / sqrt(126.945) = .1217 / 11.267 =
+      .0108, so the elementary stratum''s 95% upper bound is below r .107. Kim treats the 251 r as independent (they are not), so the real SE
+      is larger by an unknown factor; even doubled, the upper bound (about .13) stays below .15. Corrected for unreliability at Gerwig''s
+      imputed .78 x .79, .086 becomes about .11.'
+    - 'Gerwig 2021 section 4.3.11: beta 0.01 per year of mean sample age on Fisher z (z 6.93, p < .001); no intercept for a given age is printed.
+      Derived: at about age 10 (10.4 years below the mean 20.4), atanh(.25) - .104 gives r about .15 (disattenuated).'
+    - 'Giancola 2024 Table 1: r .31, N 101, ages 6-10 (mean 8.02); Fisher [.122, .477]; age correlates with both measures (age-partialled
+      about .22, earlier grader).'
+    grade: contested
+    codes: [AGE, N]
+    band_adequacy: adequate
+    basis: 'The target''s own source prints an elementary stratum (K-5, which contains ages 8.5-10.5) at r .086, homogeneous over 251 r, whose
+      contrast-implied interval lies wholly below the band floor .15. The one on-age study (Giancola, N 101) gives .31 [.12, .48], and Gerwig''s
+      age slope puts age-10 samples at about .15 disattenuated. The sources disagree on whether r reaches .15 at these ages: contested. AGE
+      (Kim''s stratum spans K-5; Gerwig pooled), N (one on-age study).'
+    upgrade_possible: no
+  - key: AT3_beta
+    clause: size
+    clause_text: r in [0.05, 0.30]
+    read: 'FULL: Burnette et al. 2013 (in-press copy), Lee, Kim & Bong 2025 (PMC12319187)'
+    pinned:
+    - 'Burnette 2013 Table 2: expectations k 43, n 13,709, r .157, 95% CI [.126, .188], rc .196, I2 65.4%. Ages 5-42; age is not a moderator;
+      Appendix 1 lists the 43 expectations samples (author, year, published, sample, N, nationality, IV, DV, r) with no age or grade column,
+      so no child-only subset is printed or derivable from the source.'
+    - 'Lee et al. 2025 Table 1: S fixed mindset x S self-efficacy -.39***, n 472 per student measure (N 507 in 28 classes), alphas .82 and .89;
+      Fisher with n 472 [.311, .464]. The outcome is MSLQ self-efficacy, not expectations (David, 10 Nov: use for direction only).'
+    grade: hazy
+    codes: [AGE, ID]
+    band_adequacy: adequate
+    basis: 'The size rests on a pooled-age estimate (.157 [.126, .188], ages 5-42) that the source never splits by age, and the only on-age study
+      measures self-efficacy, not expectations, at .39 [.31, .46], above the band. Pinning the CI and n changes nothing: no on-age expectations
+      estimate exists in what is held. Stays hazy.'
+    upgrade_possible: 'no, short of a new on-age study of incremental theory with expectations of success (none known)'
+  - key: B1_test
+    clause: size
+    clause_text: r in [0.05, 0.30]
+    read: 'FULL: Seol & Jung 2013 (David''s PDF). Korpershoek et al. 2020: not readable in this pass (repository copy returns a challenge page;
+      publisher copy not fetched), values from the record''s earlier full read'
+    pinned:
+    - 'Seol & Jung 2013 pp. 46-48: all 270 fifth graders of one Seoul school, 250 analysed after 17 exclusions and 3 low outliers (<= -3 SD)
+      trimmed; PSSM (Goodenow 1993, Korean translation) alpha .89; achievement = mean of the March 2012 in-school diagnostic tests in five
+      subjects, teacher-assembled from the Seoul item bank, M 89.46, SD 7.64 (near ceiling), no reliability printed; r .32***, N 250;
+      Fisher [.204, .427].'
+    - 'Korpershoek 2020 (record): .18 [.15, .21], 54 studies, Q 1628.0 on 53 df, inverse-variance (fixed) weights, so the interval understates
+      between-study spread; standardised tests .12 [.06, .19]; secondary only.'
+    grade: hazy
+    codes: [AGE, N]
+    band_adequacy: adequate
+    basis: 'One on-age study (one school, ceiling-limited, tail-trimmed outcome with no printed reliability) at .32 [.20, .43], whose point lies
+      above the band; the meta-analysis is secondary-only with an understated interval. The size is located only between about .12 and .32.
+      Pinning the PSSM alpha (.89) does not remove N or AGE. Stays hazy.'
+    upgrade_possible: no, short of a second on-age study (a replication) with a printed interval
+  - key: G4_skip
+    clause: size
+    clause_text: r in [-0.35, -0.23] (staged band = the elementary stratum's printed 95% CI; live band [-0.35, -0.10])
+    read: 'FULL: Schwinger et al. 2014 (David''s PDF), including Figure 1 read from the page image (p. 10); grade levels of the six elementary
+      samples from the reference list and ERIC abstracts EJ569615, EJ775604, EJ945137, EJ725173, and the OpenAlex abstract of Turner et al. 2002'
+    pinned:
+    - 'Table 3: elementary k 6, -.29, SE .03, [-.35, -.23], z -9.20. Table 1, school type 1: Kleitman & Gibson 2011 (177), Leondari & Gonida
+      2007 S1 (255), Schwinger & Kreppold 2012 (1,023, unpublished), Shih 2005 (242), Turner et al. 2002 (1,092), Urdan et al. 1998 (528):
+      N 3,317. The N code no longer applies: six independent samples, N 3,317.'
+    - 'Figure 1 (Fisher z, 95% CI): Urdan 1998 -0.08 [-0.16, 0.00]; Schwinger & Kreppold -0.25 [-0.31, -0.19]; Turner -0.28 [-0.34, -0.22];
+      Kleitman & Gibson -0.34 [-0.49, -0.19]; Shih -0.34 [-0.47, -0.22]; Leondari & Gonida S1 -0.22 or -0.27 (unlabelled; -0.08 is S3 by CI
+      width).'
+    - 'Derived (g4_elem.py, DerSimonian-Laird on the plotted z with weights N - 3): all six, r -.247 [-.314, -.177] (S1 = -0.27) or -.240
+      [-.308, -.170] (S1 = -0.22); Q 19.5 on 5 df, I2 .74, 95% prediction interval [-.45, -.02]. Without Urdan 1998: -.270 [-.304, -.235],
+      Q 2.4. The printed -.29 [-.35, -.23] is not reproduced from the source''s own per-sample values with Table 1''s coding.'
+    - 'Grades: Urdan 1998 fifth graders (ERIC); Shih 2005 sixth graders; Kleitman & Gibson 2011 Year 6; Leondari & Gonida "upper elementary";
+      Turner 2002 not stated; Schwinger & Kreppold not printed. The stratum is mostly grades 5-6 (about ages 10-12). Its one fifth-grade
+      sample, nearest the model''s ages, is the weakest (-0.08, CI reaching 0). School-type coding kappa .68.'
+    grade: hazy
+    codes: [QUAL, AGE]
+    band_adequacy: adequate
+    basis: 'Direction is secure. The size the staged band encodes is not: the printed stratum (-.29 [-.35, -.23]) does not reproduce from the
+      plotted sample values (-.25 [-.31, -.18], heterogeneous, I2 about .74), so the deciding quantity is in doubt (QUAL, as for BF1_context''s
+      misprinted interval); the reproduced interval runs above the staged band''s top (-.23). The stratum is mostly sixth graders and its
+      fifth-grade sample is near 0 (AGE). Against the live band [-.35, -.10] both the printed and the reproduced intervals lie inside, but the
+      prediction interval does not.'
+    upgrade_possible: no; the staged band itself is in question (band_width_flag)
+
+# ---- Cross-family grades, reconciliation and staging (written after the cross-family run) ----
+cross_family:
+  record: reviews/2026-11-11-cross-family-grader-size.yaml (cross_family_grade.py, openai family, served via Azure; graded 2026-11-11T06:58:52Z)
+  tool_change: 'cross_family_grade.LOCAL_PDFS gained Kim 2005 and Burnette 2013 (working copy copies, read in place),
+                 so both were read FULL. Schwinger 2014 carries the publisher''s personal-use notice, so the grader had
+                 only locator passages (PARTIAL; Figure 1 is an image and was not sent); Korpershoek 2020 was not obtainable
+                 (PARTIAL).'
+  grades: {NWa_r: 'hazy (AGE, N)', AT3_beta: 'soft (AGE: pooled ages with the model''s inside; no soft-rule breach)', B1_test: 'hazy (N)',
+    G4_skip: 'hazy (AGE)'}
+  numbers_checked: 'agree for all four; for G4_skip the grader notes that the reconstruction (-.247 [-.314, -.177]) differs from Table 3 and
+    that its passages did not include Figure 1 to resolve it'
+reconciliation:
+  rule: 'between this agent and the cross-family grader (PROCESS 47.5). The 11 Nov round is a regrade on new evidence
+          (full-text pins, the G4 reproduction, grade levels), so its pair supersedes the earlier reconciliation, which
+          is kept under superseded in targets.yaml. Read over every blind grade ever recorded instead, G4_skip would be
+          contested (two firm, now three hazy) and the rest unchanged; no reading makes any of the four firm or soft.'
+  results:
+  - {key: NWa_r, this_agent: contested, cross_family: hazy, reconciled: hazy, why: 'contested vs hazy: hazy (never credit)', before: hazy}
+  - {key: AT3_beta, this_agent: hazy, cross_family: soft, reconciled: hazy, why: 'one step apart: the weaker', before: hazy}
+  - {key: B1_test, this_agent: hazy, cross_family: hazy, reconciled: hazy, why: agree, before: hazy}
+  - {key: G4_skip, this_agent: hazy, cross_family: hazy, reconciled: hazy, why: agree, before: contested}
+  disagreements_for_david:
+  - 'NWa_r: this agent reads Kim 2005''s elementary stratum (.086, below the band) against Giancola 2024 (.31) as a disagreement between
+    sources (contested); the cross-family grader reads the same numbers as not establishing the bounds (hazy). The reconciled grade is the
+    same either way.'
+  - 'AT3_beta: the cross-family grader allows soft for pooled ages with the model''s inside; this agent holds hazy because the only on-age
+    study measures a different construct (ID) and lies above the band.'
+  - 'G4_skip: the 10 Nov second graders (same family and cross-family) graded firm from Table 3 alone; neither had Figure 1''s per-sample
+    values, the reproduction, or the samples'' grade levels.'
+staged:
+  where: targets.yaml, each key's age_match_staged.grades_reconciled size item (reconciled grade, a regrade_2026_11_11 block, the earlier
+    reconciliation under its superseded); live clauses, roles, bands and past verdicts unchanged
+  band_changes: 'none staged. G4_skip gets a band_width_flag: its staged size band [-0.35, -0.23] is the printed Table 3 interval (age-match
+    rule step 3), but the source''s own per-sample values reproduce -.247 [-.314, -.177]; whether to keep the printed band or fall back to the
+    live [-0.35, -0.10] (which holds both) is David''s decision. No reproduced bound is staged: it rests on values read from a plot, with one
+    sample''s label ambiguous.'
+  test_capable: 'unchanged at 3 (AT4_r, P1_gain_1101b, P8_pre_post): none of the four size clauses is firm or soft (target_registry.py --summary,
+    11 Nov). target_registry.py --check: 0 problems.'
+papers_needed: 'none added. Nothing a library copy would supply changes a grade: AT3_beta and B1_test need new on-age studies, not a held
+  paper; NWa_r''s disagreement is inside papers already read; G4_skip''s question (why Table 3 does not reproduce Figure 1) needs the
+  authors'' coding file, not a paper. Low value, not added: Turner et al. 2002 (J. Educ. Psychol. 94(1), 88-106, doi 10.1037/0022-0663.94.1.88)
+  for the grade of its sample.'
+prior_vs_outcome: 'NWa_r prior hazy, outcome hazy (this agent contested, as the prior''s 0.25 branch). AT3_beta prior hazy, outcome hazy. B1_test
+  prior hazy, outcome hazy. G4_skip prior soft (p .55 upgrade), outcome hazy: the prior expected pinning N to lift the clause, and it did answer
+  N, but the full text then showed the printed stratum does not reproduce from its own samples and that the stratum is mostly sixth graders.'

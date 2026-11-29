@@ -1,0 +1,205 @@
+# Blind grader B, full-text batch 4 (6 Nov 2026). Read: the 12 excerpts in blind_excerpts/2026-11-06c (PS1_spin, PS2_quit, PS2_share, RE1, RE2, SL1_err, TG_ratio, TG_routine, V8E_*), PLAYBOOK 4.4, and the primary papers: Kai et al. 2018 (full, local PDF); Zhang et al. 2019 (ERIC PDF, sections 1-2 and 3.1, web); Wu et al. 2021 (full, local); Marsh et al. 2024 (full text, statmodel.com PDF; results and Table 3/4 passages); Schwartz et al. 2011 (full, local preprint); Garon-Carrier et al. 2016 (full, local); Lepper, Corpus & Iyengar 2005 (Table 2 passages, local); Corbett & Anderson 1995 (scanned tech report CMU-CS-95-129, pp. 6-16 read as images); Arens, Schmidt & Preckel 2019 (pedocs manuscript, Table 2); Paschke et al. 2025 (PMC page via a web fetch summary of Tables 4-5, not the PDF). NOT read: Valentine et al. 2004, Vu 2024 (abstract only via search), TIMSS 2019, Lichtenfeld 2023, Lazarides 2019. Nothing else in the repo was opened; no model output seen. All grades blind: true.
+PS1_spin:
+  dir:
+    clause: dir
+    grade: firm
+    band_adequacy: adequate
+    basis: "Wheel-spinning is a minority outcome in every dataset and under every criterion reported: 6.6, 0.56, 10.2 % (3-in-a-row, Zhang 2019 s2.1.1), 12.3 % of 287,093 ASSISTments pairs (Beck-Gong definition, Kai 2018 p.42), 2.17-24.2 % under PS++ (Zhang s2.1.2). Counts are population shares over very large pair sets; no codes apply."
+    read_level: FULL
+    source_locator: "Zhang 2019 s2.1.1-2.1.2 and s1 dataset sizes (132,551 / 419,832 / 8,175 pairs); Kai 2018 p.42-43"
+    blind: true
+  size:
+    clause: size
+    grade: soft
+    band_adequacy: adequate
+    basis: "Printed shares (0.56, 6.6, 10.2, 12.3 %) are criterion- and tutor-dependent (a 22-fold spread; Zhang says the two criteria 'differ substantially' and agree on <50 % of flagged pairs). Kai's 12.3 % is just above the .12 edge; PS++ gives 2.17-24.2 %. Different tutors/ages (MATHia, high-school geometry, ASSISTments), no interval or SE (population counts). Zhang does not say whether the shares use all pairs or only the labelled (non-indeterminate) ones. Direction and order of magnitude secure; the exact band is a span of unrelated datasets. Band lower edge .005 excludes zero."
+    read_level: FULL
+    source_locator: "Zhang 2019 s2.1.1, s3.1.1; Kai 2018 p.42-43 (12.3 % under Beck & Gong)"
+    blind: true
+PS2_quit:
+  dir:
+    clause: dir
+    grade: soft
+    band_adequacy: adequate
+    basis: "Kai 2018 p.41-42: 66,533 early stoppers, 43.8 % of them (about 29,140) stopped without mastery; that is about 10.2 % of all 287,093 pairs (derived by division, not printed). Quitters are never dropped by the ARRS filter (only pairs that reached 3-in-a-row without an ARRS test were removed), so the share of all pairs is not inflated by selection. Single study, one system, 'quit' is inferred from stopping without mastery (no intent; a year-end or teacher cut-off looks the same), so direction/materiality is secure but not the construct. Codes: N (one study), ID (stop is not quit)."
+    read_level: FULL
+    source_locator: "Kai et al. 2018 JEDM 10(1) pp.41-42 (counts 287,093; 211,612; 75,481; 8,948; 66,533; 56.2/43.8 %)"
+    blind: true
+  size:
+    clause: size
+    grade: soft
+    band_adequacy: adequate
+    basis: "Only a derived point value (about .102, no interval, one study, one ASSISTments year). The band .04-.20 is 5-fold wide and brackets it comfortably, but nothing printed fixes its edges. 'Quit before attempt 10' relies on the 10-problem daily cap in the system. Codes: N, ID (derived, inferred construct)."
+    read_level: FULL
+    source_locator: "Kai 2018 p.41-42 (derivation 0.438 x 66,533 / 287,093)"
+    blind: true
+PS2_share:
+  dir:
+    clause: dir
+    grade: hazy
+    band_adequacy: adequate
+    basis: "The printed 43.8 % (quitters among 66,533 non-persistent pairs) rests on a filtered denominator. The 211,612 pairs removed for reaching 3-in-a-row without an ARRS test are largely early masterers, and they are excluded from the 'mastered before tenth' side while every never-mastered pair (quitters) stays in. So the quit share of early stoppers is biased upward, by an amount the paper does not bound (it could be far below 43.8 %). Codes: ID (selection on ARRS availability), N (one study, no replication)."
+    read_level: FULL
+    source_locator: "Kai 2018 p.41-42, 'Of the remaining 75,481 ... 66,533 ... 56.2 % ... 43.8 %' and the 211,612 exclusion"
+    blind: true
+  size:
+    clause: size
+    grade: hazy
+    band_adequacy: adequate
+    basis: "43.8 % is printed but not interpretable as the share of all early stoppers (denominator excludes ARRS-less early masterers); no interval, one study. The .30-.60 band cannot be tied to the source. Codes: ID, N."
+    read_level: FULL
+    source_locator: "Kai 2018 p.42"
+    blind: true
+RE1:
+  dir:
+    clause: dir
+    grade: firm
+    band_adequacy: adequate
+    basis: "Wu 2021: achievement predicts later ASC controlling initial ASC, beta .15 [.12,.18] over 61 studies (separate path) and .16 in the 55-study meta-SEM, p<.01; Marsh 2024: CLPM MACH->MSC .102 (SE .011) in N=3370 over five waves, and .104-.145 across CLPM/RI-CLPM variants, all positive. Two independent sources, both with an identified cross-lagged estimand and prior-SC control. Wu's one-year-plus lags and pooled ages do not alter the sign. Band lower edge .08 excludes zero."
+    read_level: FULL
+    source_locator: "Wu 2021 Educ Psychol Rev 33:1763-1768 (Primary Analyses, Tables 3-4); Marsh 2024 EPR 36:53 pp.25-26 (CLPMs Without/With Random Intercepts)"
+    blind: true
+  size:
+    clause: size
+    grade: soft
+    band_adequacy: adequate
+    basis: "Printed intervals sit in or on the band: Wu overall .15 [.12,.18]; Marsh CLPM .102 (SE .011, about [.08,.12]). Age is PART: Wu's children stratum is .18 [.15,.22] (upper bound over .20) and adolescents .12 [.09,.16]; Marsh covers ages 11.7-15.7 only. Heterogeneity is large (I2 92 %) and standardised metrics are not harmonised. Marsh's two-wave .153 is a derivation in the excerpt that I did not re-derive. Direction secure, size secure to about .08-.20 only for pooled/adolescent ages."
+    read_level: FULL
+    source_locator: "Wu 2021 pp.1763-1767 (Q(60)=874.78, I2=92.21 %; age moderator t(54.5)=-2.26); Marsh 2024 p.25 (0.102, SE 0.011) and p.26"
+    blind: true
+RE2:
+  dir:
+    clause: dir
+    grade: firm
+    band_adequacy: adequate
+    basis: "Wu 2021: SC->achievement .09 [.07,.11] (62 studies) and .08 in meta-SEM; Marsh 2024 CLPM MSC->MACH .128 (SE .011), .104-.145 across models; Valentine .08 (excerpt only, not read). All positive, controlling prior achievement. A 2025 EPR comment disputes the within-person reading of Marsh's data, but this clause is the between-person CLPM statistic, which is not in dispute. Moderated: .01 for low achievers, .06 with standardised tests (Wu Table 4)."
+    read_level: FULL
+    source_locator: "Wu 2021 pp.1763, 1766-1768 (Table 4); Marsh 2024 p.25-26"
+    blind: true
+  size:
+    clause: size
+    grade: soft
+    band_adequacy: adequate
+    basis: "Overall .09 [.07,.11] (Wu) and .128 (Marsh CLPM, SE .011, upper CI about .150) bracket the band's .13 edge; strata run .06 (children, [.04,.08]) to .11 (adolescents), .06 for standardised tests, .13 for grades, .01 for low achievers; RI/lag-2 models give up to .145. Ages pooled (PART), I2 85 %, Valentine's .08/.11 unread. Direction firm; the .03-.13 edges depend on stratum and model."
+    read_level: FULL
+    source_locator: "Wu 2021 Tables 3-4 and pp.1766-1768; Marsh 2024 p.25-26, p.30-31 (0.104 to 0.145)"
+    blind: true
+  ordering:
+    clause: ordering
+    grade: soft
+    band_adequacy: no-band
+    basis: "RE2 <= RE1 + .03 holds in Wu (.09 vs .15; children .06 vs .18; adolescents .11 vs .12) and in Marsh CLPM-M1 by a thin margin (.128 vs .102, difference .026). Marsh's range across models (.104-.145 vs .102-.125) reaches a .036 gap in at least one pairing, and Marsh and Wu disagree on which path is larger (Marsh: slightly MSC->MACH; Wu: ACH->MSC). The tolerance is met by the primary estimates but not with margin. Codes: size margin, ID (age moderation reverses the order at adolescence)."
+    read_level: FULL
+    source_locator: "Marsh 2024 p.25-26, p.30-31 ('differences are not substantial'); Wu 2021 pp.1763, 1768 (Fig. 5)"
+    blind: true
+SL1_err:
+  dir:
+    clause: dir
+    grade: soft
+    band_adequacy: adequate
+    basis: "Corbett & Anderson 1995 (scanned report): students at knowledge probability .95-1.00 still miss test exercises (Table I tests 1-2 actual accuracy .89; Exp 4 .88/.81); the report says predictions 'depend primarily on ... the slip parameter' and slip varies persistently across students and rules (r = -.72 of ln slip with test accuracy). Direction (non-zero slip in learned state) is secure. N=20-25 college students per experiment, one tutor (Lisp), and the model's learned state is inferred, so slips and unlearned rules are confounded. Codes: N, ID (partial)."
+    read_level: FULL
+    source_locator: "Corbett & Anderson 1995 CMU-CS-95-129 pp.6-16 (Fig.4, eq.2, Tables I-IV, s5 slip discussion)"
+    blind: true
+  size:
+    clause: size
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No slip value is printed in this report (it states only that slip and guess parameters vary across rules and students, and that best-fitting estimates were used). The nearest numbers are whole-exercise error rates of about .11-.19 on tests, which multiply over several goals and include unlearned-rule errors, so they are not per-item slip on non-trap items. Population is adult programming learners. Codes: QUAL (no quantity for the clause), ID (exercise error is not item slip), N, AGE."
+    read_level: FULL
+    source_locator: "Corbett & Anderson 1995 pp.8-15 (Tables I-IV; s5 on slip)"
+    blind: true
+TG_ratio:
+  dir:
+    clause: dir
+    grade: soft
+    band_adequacy: adequate
+    basis: "Schwartz et al. 2011 replicate in two experiments (N=128, N=120, grade 8): ICC beats T&P at ratio-structure transfer, spring constant 53.5 vs 23.0 % (Exp1) and 50.9 vs 23.3 % (Exp2), surface pressure 35.2 vs 13.8 %; F tests p<.005, d about .27-.33; transfer coding blind with >98 % agreement. Strict reading of the record's age flag (OFF, grade 8) is an AGE code, which would be hazy; I grade soft because the direction is replicated and the clause names no age. One lab, one school, researcher-made tasks."
+    read_level: FULL
+    source_locator: "Schwartz et al. 2011 JEP 103(4) preprint, Table 1, Results of Exp 1 (delayed transfer F(1,124)=13.6, d=.33) and Exp 2 (F(1,111)=10.6, d=.31)"
+    blind: true
+  size:
+    clause: size
+    grade: soft
+    band_adequacy: adequate
+    basis: "Ratios from Table 1 percentages are 2.33 (Exp1 spring), 2.55 (Exp1 surface pressure), 2.18 (Exp2 spring), all above 1.8, but no ratio or interval is printed. From the printed means and SDs, a delta-method interval for a single experiment is roughly 1.3-3.8 and about 1.6-3.2 pooled, so 1.8 is not excluded. Ratios of proportions on a low T&P base (about 23 %) are unstable. Codes: CI0 for the threshold (interval not printed and includes values below 1.8), AGE. Band excludes the no-effect ratio 1."
+    read_level: FULL
+    source_locator: "Schwartz et al. 2011 Table 1 (means, SDs); my ratio and interval computations from it"
+    blind: true
+TG_routine:
+  no-effect:
+    clause: no-effect
+    grade: hazy
+    band_adequacy: null-clause
+    basis: "Word-problem means: Exp1 ICC 70.1 vs T&P 75.2 % (F(1,124)=1.7, p=.20), Exp2 64.8 vs 66.4 % (F(1,111)=.21, p=.65, d=.04). Both non-significant, but both favour T&P, and with about 60 students per arm the interval on the difference (about -5.1 +/- 7.7 in Exp1, -1.6 +/- 7 in Exp2) runs past the +/-.08 margin. A non-significant test is not an equivalence test. Researcher-made density/speed word problems, grade 8. Codes: CI0, N, AGE."
+    read_level: FULL
+    source_locator: "Schwartz et al. 2011 Table 1; Word Problem Test results of Exp 1 and Exp 2"
+    blind: true
+V8E_ach_to_value:
+  dir:
+    clause: dir
+    grade: soft
+    band_adequacy: adequate
+    basis: "Garon-Carrier 2016 (N=1,478, grades 1-4): achievement predicts later intrinsic motivation in both lags (.09 G1-2, .14 G2-4, 'small but significant'), with motivation->achievement null; achievement was adjusted for non-verbal ability, and an unadjusted CLPM was not published. Corroboration is only a meta-analytic abstract (Vu 2024, not read in full and not specific to maths intrinsic motivation). Single primary study, no replication. Codes: N."
+    read_level: FULL
+    source_locator: "Garon-Carrier et al. 2016 Child Dev 87(1): Abstract; Results 'Testing the direction of the associations'; Fig. 2"
+    blind: true
+  size:
+    clause: size
+    grade: hazy
+    band_adequacy: adequate
+    basis: "The band [.09,.14] equals the paper's two point estimates exactly; the paper prints no SE or interval for either path, so the band is narrower than the source's own uncertainty (SE would be about .03-.04 at this N). Lags differ (one year and two years), ability is a covariate of achievement only, one study. Codes: N, CI0-type (no interval printed), FORK-like (band fitted to the two estimates)."
+    read_level: FULL
+    source_locator: "Garon-Carrier 2016 Fig. 2 and Results"
+    blind: true
+V8E_r_value_beta:
+  dir:
+    clause: dir
+    grade: firm
+    band_adequacy: adequate
+    basis: "Latent competence-belief x intrinsic-motivation correlations are large and positive in every source and model: Paschke 2025 CLPM-model concurrent r .47-.80 (SEs .03-.15, ages about 8-9, two datasets), RI-CLPM within-person .33-.77; Arens 2019 math ASC x math intrinsic value .644, .669, .624, .642, .716 (Grades 5-9, N=2,116, factor correlations in Model 1). Self-report on both sides is the construct itself. Codes: none."
+    read_level: PARTIAL
+    source_locator: "Arens 2019 Table 2 (read in the manuscript); Paschke 2025 Table 4 (via a web summary of the PMC page, not the PDF)"
+    blind: true
+  size:
+    clause: size
+    grade: soft
+    band_adequacy: adequate
+    basis: "Printed values straddle the band's lower edge: Paschke CLPM r .47-.80 (several waves .53-.58, below .59), RI-CLPM within-person down to .33, Arens .62-.72 (ages 10-14, outside 8-11). Correlations are residual after lagged paths at waves 2+ in Paschke, raw factor correlations in Arens. No intervals (SEs only in Paschke; p<.05 only in Arens). Direction and rough size secure; the .59 edge is not."
+    read_level: PARTIAL
+    source_locator: "Arens 2019 Table 2; Paschke 2025 Table 4"
+    blind: true
+V8E_r_value_pre:
+  dir:
+    clause: dir
+    grade: firm
+    band_adequacy: adequate
+    basis: "Garon-Carrier 2016 Table 2 concurrent r .13 (G1), .11 (G2), .22 (G4), N about 1,300-1,500, all p<.01; Lepper 2005 intrinsic motivation x CAT5 math r = .28 (p<.01, n=136; grades 3-8 pooled). TIMSS 2019 median .21 is secondary and unread. Observed self-report vs standardised test, ages 8-10 in the age-matched estimate. Codes: none."
+    read_level: PARTIAL
+    source_locator: "Garon-Carrier 2016 Table 2; Lepper et al. 2005 Table 2 (CAT5 Math .28**)"
+    blind: true
+  size:
+    clause: size
+    grade: soft
+    band_adequacy: adequate
+    basis: "Age-matched estimate G4 r=.22 (N about 1,300, so a Fisher interval of about [.17,.27], which I derived; none is printed) lies inside .12-.30; Lepper .28 (derived interval about [.12,.43]) pools grades 3-8 and uses school-general motivation; G1 .13 and G2 .11 sit at or under the lower edge. TIMSS not read. Codes: interval not printed, one age-matched sample."
+    read_level: PARTIAL
+    source_locator: "Garon-Carrier 2016 Table 2; Lepper 2005 Table 2"
+    blind: true
+V8E_stab_value:
+  dir:
+    clause: dir
+    grade: firm
+    band_adequacy: adequate
+    basis: "Every source shows positive year-to-year stability of intrinsic value/interest: Arens 2019 adjacent-year latent r .541 (INT t1 x t2, Grade 5-6; checked in Table 2; later pairs .519-.642), Paschke 2025 12-month autoregressive .51 and .75 (CLPM; RI-CLPM within-person .22 ns and .59), Lazarides .48 and Lichtenfeld .59/.62 (as quoted in the excerpt; those two papers not read)."
+    read_level: PARTIAL
+    source_locator: "Arens 2019 Table 2; Paschke 2025 Table 5 (web summary)"
+    blind: true
+  size:
+    clause: size
+    grade: soft
+    band_adequacy: adequate
+    basis: "Between-person stabilities .48-.75 fall in .43-.80, but the estimator changes the number: Paschke's own within-person RI-CLPM autoregressions are .22 (ns) and .59 for the same 12-month intervals, and CLPM cross-lagged versions give .40 and .62; four-month waves give .72-.88, which are not one-year. Arens' .541 is a raw factor correlation. No intervals printed (SEs only); Lazarides' interest alpha .66 is low. Lichtenfeld and Lazarides unread. Codes: ID (between- vs within-person estimand), no printed interval."
+    read_level: PARTIAL
+    source_locator: "Arens 2019 Table 2; Paschke 2025 Table 5"
+    blind: true

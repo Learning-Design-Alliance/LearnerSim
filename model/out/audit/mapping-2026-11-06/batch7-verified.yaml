@@ -1,0 +1,873 @@
+# Independent verification of batch7.yaml (mapping fill, batch 7). claude/unspecified, 2026-11-06.
+# Method: every locator was opened independently (papers re-fetched: Marsh 2024 Essex copy, Alexandron post-print, Northcutt arXiv,
+# Putwain LJMU manuscript, Guo KOPS copy, Paschke Europe PMC XML, Lazarides abstract, Garon-Carrier abstract; dois checked at Crossref)
+# and every code locator was re-read in patterns.py / world.py / explore_selfconcept.py. No out/ (except this folder), traces/, reviews/,
+# decision log, git history, simulator output or file was opened for the verification. The RE4_r entry of targets.yaml and a grep of targets.py for RE4_r were glanced at for context
+# (not used for any verdict). Nothing in targets.yaml or any code was edited.
+# status: confirmed | corrected (value/locator replaced; the replacement is the value to use) | rejected (unsupported; value replaced by
+# 'not established' and it must stay missing). note: what was checked and what differs.
+RE4_r:
+  source.locator:
+    value: Marsh, Guo & Pekrun et al. (2024), Cracking Chicken-Egg Conundrums, Educational Psychology Review 36:53, doi 10.1007/s10648-024-09887-w; Table 2 (latent
+      correlations, MM2 + covariates), p. 21; text p. 20
+    locator: Essex repository author copy, Table 2 p. 21 of 55
+    read_level: FULL
+    status: confirmed
+    note: Crossref confirms doi, EPR 36(2), article 53, 2024. Table 2 is on p. 21 of 55 (PDF header); text range sentence is on p. 20. Table 2 lag-1 MSC entries are
+      .66, .66, .75, .78 (mean .7125); text says average .71 (.68-.78).
+  source.read_level:
+    value: FULL
+    locator: author copy, repository.essex.ac.uk/38615
+    read_level: FULL
+    status: confirmed
+    note: Marsh et al. 2024 full text (Essex author copy) opened; value and locator match.
+  estimand.population_age:
+    value: PALMA, Bavaria, Germany; N = 3370 secondary students, Years 5-9, mean age 11.7 (SD 0.7) at Year 5; three school tracks
+    locator: Sample, p. 18
+    read_level: FULL
+    status: confirmed
+    note: Marsh et al. 2024 full text (Essex author copy) opened; value and locator match.
+  estimand.unit:
+    value: Pearson correlation between latent math self-concept factors at adjacent annual waves (test-retest stability)
+    locator: 'p. 20: ''average lag1 correlations ... r = 0.71 (0.68-0.78) for MSC''; Table 2'
+    read_level: FULL
+    status: confirmed
+    note: Marsh et al. 2024 full text (Essex author copy) opened; value and locator match.
+  estimand.instrument:
+    value: six-item math self-concept scale, 5-point Likert ('In math, I am a talented student', ...)
+    locator: Measures, p. 18
+    read_level: FULL
+    status: confirmed
+    note: Marsh et al. 2024 full text (Essex author copy) opened; value and locator match.
+  estimand.reliability:
+    value: Cronbach alpha Year 5 .88, Year 6 .89, Year 7 .89, Year 8 .91, Year 9 .92
+    locator: Measures, p. 18
+    read_level: FULL
+    status: confirmed
+    note: Marsh et al. 2024 full text (Essex author copy) opened; value and locator match.
+  estimand.timing_lag:
+    value: one year (adjacent annual waves, questionnaires in the first two weeks of July, end of each school year)
+    locator: Sample p. 18; Table 2
+    read_level: FULL
+    status: confirmed
+    note: Marsh et al. 2024 full text (Essex author copy) opened; value and locator match.
+  estimand.contrast:
+    value: 'none (a zero-order stability correlation, not a contrast). Table 2 lag-1 MSC values: MSC1-2 .66, MSC2-3 .66, MSC3-4 .75, MSC4-5 .78. The text states the
+      average as .71 with range .68-.78; the table''s printed lag-1 entries run .66-.78 (the text range and the table do not agree at the lower end; reported as printed)'
+    locator: Table 2 p. 21; text p. 20
+    read_level: FULL
+    status: confirmed
+    note: Marsh et al. 2024 full text (Essex author copy) opened; value and locator match.
+  estimand.controls:
+    value: none on the correlation itself; the correlation matrix comes from measurement model MM2 estimated with covariates (gender, Year 4 math and German grades)
+      in the model
+    locator: Table 2 title 'MM2 + covariates' and note; Table 1
+    read_level: FULL
+    status: confirmed
+    note: Marsh et al. 2024 full text (Essex author copy) opened; value and locator match.
+  estimand.estimator:
+    value: CFA measurement model MM2 (metric invariance, correlated uniquenesses), Mplus 8, robust maximum likelihood (MLR)
+    locator: Statistical Analyses p. 18; Table 1
+    read_level: FULL
+    status: confirmed
+    note: Marsh et al. 2024 full text (Essex author copy) opened; value and locator match.
+  estimand.observed_or_latent:
+    value: latent
+    locator: 'Table 2 note: ''latent correlation matrix ... based on the measurement model MM2'''
+    read_level: FULL
+    status: confirmed
+    note: Marsh et al. 2024 full text (Essex author copy) opened; value and locator match.
+  harness.statistic:
+    value: 'mean over the four taught domains of corr(z(beta at end of year 1), z(beta at end of year 2)): latent self-concept captured at day 180 before the summer
+      decay and after day 359; no readout error (reciprocal_latent.RE4_r)'
+    locator: explore_selfconcept.py:37-44 (wave), 104-113 (waves at day SUMMER_AT before decay_to and at the end), 142-150 (re['RE4_r'] = corrcoef(c1, c2), mean over
+      T)
+    read_level: CODE
+    status: confirmed
+    note: 'Code checked: wave() at explore_selfconcept.py:37-44 returns w.beta[:, T]; waves captured at day SUMMER_AT before decay_to and after day 359 (lines 107-113,
+      the proposal''s 104-113 covers it); RE4_r = corrcoef(z(s1[:,j]), z(s2[:,j])) averaged over j in T = W.TAUGHT = (0,1,2,3) (lines 142-148). No readout error.
+      Line numbers exact to within the stated ranges.'
+  harness.mismatches:
+  - field: population_age
+    harness: simulated learners; age not set by this function
+    source: German secondary students, mean age 11.7 at the first wave, lag-1 pairs at Years 5-6 through 8-9
+    handling: declared mismatch (the record's population_age already notes the lower end applies to younger children)
+    source_locator: Sample p. 18
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: unit / domain
+    harness: average of four domains' stability correlations
+    source: mathematics only
+    handling: declared mismatch
+    source_locator: Measures p. 18
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: observed_or_latent
+    harness: true latent beta, no measurement model
+    source: latent factor correlation from a metric-invariant CFA with correlated uniquenesses
+    handling: declared; both are error-free in principle, so no attenuation conversion is applied
+    source_locator: Table 2 note
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: contrast (which lag-1 pair)
+    harness: one pair (end of year 1 to end of year 2)
+    source: four lag-1 pairs rising .66 to .78 with grade; average .71
+    handling: 'declared: the source value depends on the pair; the earliest pair (.66) is the age-nearest'
+    source_locator: Table 2
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: controls
+    harness: none
+    source: covariates (gender, Year 4 grades) present in the measurement model
+    handling: declared mismatch
+    source_locator: Table 2 title
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+S1_harvesters:
+  source.locator:
+    value: 'Alexandron et al. (2017) Computers & Education 108, 96-114, doi 10.1016/j.compedu.2017.01.015: abstract; Section 2.2 filter 3; Section 3.2 and Table 1.
+      Northcutt, Ho & Chuang (2016) Computers & Education 100, 71-80, doi 10.1016/j.compedu.2016.04.008: abstract; ''Prevalence of CAMEO''; Tables 2-3'
+    locator: Alexandron post-print (dspace.networks.imdea.org) pp. 1, 8, 13-14; Northcutt arXiv 1508.05699
+    read_level: FULL
+    status: confirmed
+    note: Both papers' dois, volumes and pages confirmed (Crossref / post-print header). Alexandron filter 3 is on p. 8; Table 1 on p. 14 (section 3.2 text on p.
+      13); Northcutt prevalence section and Tables 2-3 confirmed.
+  source.read_level:
+    value: FULL
+    locator: author post-print (Alexandron); arXiv version (Northcutt)
+    read_level: FULL
+    status: confirmed
+    note: Alexandron post-print and Northcutt arXiv text opened; value and locator match.
+  estimand.unit:
+    value: 'share of certificate earners (accounts) detected as CAMEO ''master'' accounts. Alexandron: 65 of 502 certificate earners = 12.9% pass all six filters
+      (filter 3 = more than 5% of the master''s correct submissions potentially harvested); the paper describes these 65 as having obtained more than 1% of their
+      correct answers (and at least 10 questions) by CAMEO, while its abstract says about 10% obtained >1% and more than 3% (Fig. 3a: 3.7%) obtained >50%; harvested
+      answers were 17,350 = 4.3% of all correct answers submitted by certificate earners. Northcutt: 1,237 certificates = 1.3% of certificates in the 69 courses with
+      CAMEO users, 1% across all 115 courses (text); Table 3 row N=1: 657 of 103,370 unique certificate earners with at least one CAMEO certificate, printed as 1%
+      (0.64% unrounded)'
+    locator: Alexandron abstract; filter 3 p. 8; Section 3.2, Table 1 p. 13-14; Section 3.6. Northcutt abstract; Prevalence section; Table 3 row N=1
+    read_level: FULL
+    status: corrected
+    note: 'Substance right, framing of the Alexandron figure wrong. The 12.9% (65 of 502) is the count of masters surviving all six filters, not a prevalence at a
+      ''>5% harvested'' threshold: filter 3 requires >5% of the master''s correct submissions to be POTENTIALLY harvested, while the paper itself describes the 65
+      as having obtained more than 1% of their correct answers and at least 10 questions (sections 3.2/3.6/4.1), and the abstract says ''about 10%'' for >1% and ''>3%''
+      for >50% (Fig. 3a: 3.7%). Harvested answers are 17,350 = 4.3% of all correct answers by certificate earners. Northcutt: 1,237 certificates = 1.3% of certificates
+      in the 69 courses with CAMEO users, 1% across all 115 (text); Table 3 row N=1 gives 657 of 103,370 unique certificate earners with at least one CAMEO certificate,
+      printed ''1%'' (657/103,370 = 0.64% unrounded).'
+  estimand.population_age:
+    value: 'Alexandron: the 2014 instance of one introductory physics MOOC on edX (course and provider anonymised in the post-print), ~13,500 registrants, 502 certificate
+      earners; ages roughly 15-75, 45% under 26. Northcutt: 1.9 million course participants (1,893,092 enrollments, 1,067,570 unique accounts) in 115 HarvardX/MITx
+      MOOCs, fall 2012-spring 2015; CAMEO users median age 25 vs 32 for others'
+    locator: Alexandron 3.1 and 3.1.1 p. 12-13; Northcutt abstract, Results, Table 2A
+    read_level: FULL
+    status: corrected
+    note: 'Alexandron''s post-print anonymises the course and provider (''<removed for anonymity>''); ''MITx'' is not printed in the section 3.1 text (the paper says
+      only the numbers are ''typical of MIT MOOCs''). Everything else checks: 14-week course, 2014 instance, about 13500 registrants, 502 certificates, ages roughly
+      15 to 75 with 45% under 26. Northcutt: 1,893,092 enrollments (1,067,570 unique accounts) in 115 HarvardX/MITx courses, fall 2012 to spring 2015; Table 2A median
+      age 25 for CAMEO users vs 32 for others (column order read from the abstract''s ''young, male''; female 19% vs 33%).'
+  estimand.reliability:
+    value: not reported in source as a reliability; Alexandron gives a 90% confidence lower bound of at least 52 of the 65 certified masters (manual verification);
+      Northcutt calls its thresholds conservative
+    locator: Alexandron 'Confidence Interval' p. 9; Northcutt abstract
+    read_level: FULL
+    status: confirmed
+    note: Alexandron post-print and Northcutt arXiv text opened; value and locator match.
+  estimand.timing_lag:
+    value: 'whole course run (Alexandron: 14-week course; Northcutt: each course to the analytic cutoff 2 June 2015)'
+    locator: Alexandron 3.1 p. 12; Northcutt 'Prevalence of CAMEO'
+    read_level: FULL
+    status: confirmed
+    note: Alexandron post-print and Northcutt arXiv text opened; value and locator match.
+  estimand.contrast:
+    value: none (a prevalence)
+    locator: as above
+    read_level: FULL
+    status: confirmed
+    note: Alexandron post-print and Northcutt arXiv text opened; value and locator match.
+  estimand.controls:
+    value: none (descriptive prevalence)
+    locator: Alexandron Section 3.2; Northcutt Prevalence section
+    read_level: FULL
+    status: confirmed
+    note: Alexandron post-print and Northcutt arXiv text opened; value and locator match.
+  estimand.estimator:
+    value: 'algorithmic detection from clickstream logs: master-harvester pairs from timing of ''show answer''/correct submission in one account followed by a correct
+      submission in another; Alexandron applies six filters (harvester uncertified, >=10 shared questions, >5% of master''s correct submissions, inhumanly fast submissions,
+      harvester works for masters >55%, no role reversal); Northcutt a Bayesian positive-delay criterion, 90th-percentile delay, certified-master/uncertified-harvester,
+      shared modal IP, shared-router exclusion'
+    locator: Alexandron Section 2.2 pp. 7-9; Northcutt Filters 1-5 and Table 1
+    read_level: FULL
+    status: confirmed
+    note: Alexandron post-print and Northcutt arXiv text opened; value and locator match.
+  estimand.observed_or_latent:
+    value: observed (log-detected; a lower bound because of conservative filters)
+    locator: Northcutt abstract and Table 1 notes; Alexandron Introduction and Section 4.1
+    read_level: FULL
+    status: confirmed
+    note: 'Both authors say their counts are conservative: Northcutt abstract ''conservative thresholds'' and Table 1 notes (filters trade missed users for few false
+      positives); Alexandron Introduction ''our results are still only a lower bound'' and Section 4.1 ''conservative''. The proposal''s locator ''Alexandron p. 9''
+      does not show this; the right place is the Introduction and Section 4.1 (the p. 9 text is the 90% confidence bound of at least 52).'
+  harness.statistic:
+    value: 'share of ALL simulated learners whose year-2 maths practice attempts (day >= SUMMER_AT) coded behav == 3 (harvest) make up >= 5% of their attempts: mean(harvest_rate
+      >= 0.05), harvest_rate = count(behav==3)/n_attempts'
+    locator: patterns.py:604-610, 626; harvest behaviour drawn in world.py:1764-1783 (only on ordinary practice in taught domains, when help is available)
+    read_level: CODE
+    status: confirmed
+    note: 'Code checked: patterns.py:604-610 builds the mask (domain == MATHS, day >= SUMMER_AT) and harvest = bincount(beh==3)/max(n,1); line 626 S1_harvesters =
+      mean(harvest >= 0.05) over all N_LEARNERS (1500). world.py:1763-1784: behav 3 = harvest, drawn only under ''help_ok and d in TAUGHT''; y = y & (behav == 0)
+      at 1784.'
+  harness.mismatches:
+  - field: population
+    harness: all simulated learners (school-age model population)
+    source: certificate earners in adult MOOCs (Northcutt counts certificates or unique certificate earners)
+    handling: 'declared mismatch (population and age off: report-only transfer)'
+    source_locator: Alexandron Table 1; Northcutt Table 3
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: unit (denominator)
+    harness: harvest-coded attempts / all attempts
+    source: harvested answers / the master's correct submissions (Alexandron filter 3, 5%)
+    handling: 'declared mismatch: a harvested answer in the model is not correct by construction (y = y & behav == 0, world.py:1784), so the denominators differ in
+      kind'
+    source_locator: Alexandron p. 8
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: observed_or_latent
+    harness: the generating behaviour, observed without error
+    source: algorithmic detection with conservative filters (a lower bound)
+    handling: 'declared: the source understates prevalence by its filters'' miss rate, which the source does not quantify'
+    source_locator: Northcutt abstract; Alexandron filters 1 and 3
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: estimand definition
+    harness: a second account is not modelled; 'harvest' is a per-attempt answer-collection behaviour
+    source: multiple-account copying (CAMEO)
+    handling: declared mismatch
+    source_locator: Alexandron abstract
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: threshold / spread
+    harness: '>= 5% threshold'
+    source: 'Alexandron: 12.9% (65 of 502 certificate earners) pass all six filters, described by the paper as more than 1% of correct answers (abstract: about 10%
+      for >1%, >3% for >50%); Northcutt: 1-1.3% of certificates'
+    handling: 'declared: the two sources differ by an order of magnitude on overlapping definitions'
+    source_locator: Alexandron abstract, Table 1; Northcutt abstract
+    status: corrected
+    note: 'The Alexandron side is mis-stated: 12.9% is not the ''>5%'' output. It is the six-filter count, which the paper itself describes as >1% of correct answers
+      (abstract: about 10% for >1%). Corrected source text: ''Alexandron 12.9% (65 of 502) pass all six filters, described as >1% of correct answers; abstract about
+      10% for >1% and >3% for >50%; Northcutt 1-1.3% of certificates''. The point stands that the two sources differ by about an order of magnitude.'
+V8E2_r_sc_pre:
+  source.locator:
+    value: 'Putwain, Nicholson, Pekrun, Becker & Symes (2019) Learning and Instruction, doi 10.1016/j.learninstruc.2018.11.005: Table 3 (latent bivariate correlations),
+      r(T3 Expectancy, T1 Achievement) = .35***; r(T3 Expectancy, T5 Achievement) = .37***. TIMSS 2015/2011 Grade 4: not read'
+    locator: LJMU author manuscript, Table 3 p. 33
+    read_level: FULL
+    status: confirmed
+    note: 'Putwain 2019: Learning and Instruction 60, 117-125 (Crossref). Table 3 (manuscript p. 33): T3 Expectancy x T1 Achievement .35***, T3 Expectancy x T5 Achievement
+      .37***. TIMSS component is unread and stays ''not established''; no value is proposed from it.'
+  source.read_level:
+    value: FULL for Putwain 2019; TIMSS component not read (not established)
+    locator: researchonline.ljmu.ac.uk eprint 11050
+    read_level: FULL
+    status: confirmed
+    note: FULL for Putwain; TIMSS part honestly marked not established.
+  estimand.unit:
+    value: latent correlation between math expectancy of success (self-concept items) and math achievement
+    locator: Table 3 title; 2.2.1
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 LJMU manuscript opened; value and locator match.
+  estimand.instrument:
+    value: 'expectancy: four academic self-concept items adapted from SDQ II (''I get good marks in maths lessons''), 5-point; T1 achievement: teacher-estimated National
+      Curriculum levels at end of Year 5 (15-point scale); T5: three 30-minute National Curriculum tests (0-120)'
+    locator: 2.2.1, 2.2.4
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 LJMU manuscript opened; value and locator match.
+  estimand.reliability:
+    value: 'expectancy alpha .85; T1 teacher grades: no reliability (correlate .77-.92 with standardized tests, cited Harlen 2004); T5 tests alpha .96-.97 (cited
+      He, Hayes & Wiliam 2010)'
+    locator: Table 1; 2.2.4
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 LJMU manuscript opened; value and locator match.
+  estimand.timing_lag:
+    value: 'achievement first: T1 end of Year 5, expectancy T3 spring term of Year 6 (self-report waves three months apart); T5 near end of Year 6'
+    locator: 2.3 Procedure
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 LJMU manuscript opened; value and locator match.
+  estimand.contrast:
+    value: none (a correlation)
+    locator: Table 3
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 LJMU manuscript opened; value and locator match.
+  estimand.controls:
+    value: none (bivariate latent correlation)
+    locator: Table 3
+    read_level: FULL
+    status: confirmed
+    note: Gender is in the measurement model that yields Table 3 (as a correlated variable), so the correlations are bivariate, not partialled for gender. Reading
+      stands.
+  estimand.estimator:
+    value: CFA measurement model, Mplus 8, MLR, standard errors adjusted for classroom clustering (type = complex), FIML for missing data
+    locator: 2.4 Analytic Strategy; 2.1
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 LJMU manuscript opened; value and locator match.
+  estimand.observed_or_latent:
+    value: latent (achievement single-indicator)
+    locator: Table 3 title 'Latent Bivariate Correlations'
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 LJMU manuscript opened; value and locator match.
+  harness.statistic:
+    value: 'corr(readout(beta_y2, .85), pre): observed maths self-concept at reliability .85 (stream seed + 7790) against the maths pre-test, both at the start of
+      year 2 (day 180 after the summer break); V8E2_r_sc_pre'
+    locator: patterns.py:2068-2080, 2097; v8 captured at patterns.py:2274-2279; pre at 2269
+    read_level: CODE
+    status: confirmed
+    note: 'Code checked: v8e2_stats at patterns.py:2068; rng = seed + 7790; val, sc = readout(value_y2, .80), readout(beta_y2, .85); ''V8E2_r_sc_pre'': corr(sc, pre)
+      is on line 2098 (proposal says 2097). pre_maths is test_score at line 2268 (proposal: 2269); v8 capture 2275-2279.'
+  harness.mismatches:
+  - field: timing_lag
+    harness: same occasion
+    source: achievement end of Year 5, expectancy spring of Year 6 (achievement precedes SC by several months); or SC before the T5 test
+    handling: declared mismatch
+    source_locator: Putwain 2.3
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: observed_or_latent
+    harness: observed SC (rel .85) and observed test (reliability not computed here)
+    source: latent correlation (corrected for SC unreliability)
+    handling: 'conversion available: harness r is attenuated by sqrt(.85) relative to a latent-SC r; not applied in the code'
+    source_locator: Table 1, Table 3
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: instrument (achievement)
+    harness: model maths test
+    source: teacher-estimated National Curriculum levels (T1) or national tests (T5)
+    handling: declared mismatch
+    source_locator: 2.2.4
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: source coverage
+    harness: '(a file not in this repository)'
+    source: TIMSS Grade 4 component of the citation not read
+    handling: not established
+    source_locator: '(a file not in this repository)'
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+V8E4_PF2_value_direct:
+  source.locator:
+    value: 'Putwain et al. (2019) Table 4: standardised path T3 Attainment value -> T5 Achievement = .01 (n.s.); the text of 3.4.3 prints beta = -.01 (p = .983),
+      unstandardised -0.03. Guo et al. (2016) AERA Open 2(1), doi 10.1177/2332858415626884, Table 4: attainment value -> achievement .01 (.04) Model C2, .01 (.03)
+      C3, .01 (.03) C4; intrinsic value .15 (.05) C2, .07 (.06) C3, .07 (.05) C4; Table 5 D1-D5. Penk & Richter (2017) Educational Assessment, Evaluation and Accountability
+      29(1), doi 10.1007/s11092-016-9248-7: not read'
+    locator: Putwain Table 4 p. 34; Guo Table 4 p. 9, Table 5 p. 10
+    read_level: FULL
+    status: corrected
+    note: 'Putwain Table 4 (p. 34): T3 Attainment Value -> T5 Achievement standardised .01 (unstandardised -0.03); note the text (3.4.3) prints beta = -.01, p = .983,
+      so the sign differs between Table 4 (+.01) and text (-.01); both are null. Guo Table 4 (p. 9) achievement rows: attainment .01 (.04) C2, .01 (.03) C3, .01 (.03)
+      C4; intrinsic .15 (.05) C2, .07 (.06) C3, .07 (.05) C4 (the proposal''s ''.07 (.06) C3/C4'' is C3 only; C4 SE is .05). Table 5 D1-D5 exists on p. 10. Penk &
+      Richter (Crossref: EAEA 29(1), 55-79, issued 2016-10) not read: no value taken from it.'
+  source.read_level:
+    value: FULL for Putwain 2019 and Guo 2016; NONE for Penk & Richter 2017
+    locator: as above
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 manuscript and Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.unit:
+    value: standardised SEM path coefficient of value on maths achievement
+    locator: Putwain Table 4; Guo Table 4
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 manuscript and Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.instrument:
+    value: 'Putwain: attainment value, four items adapted from MSALT (''Getting good marks on maths tests is important to me''), 5-point; achievement T5 National
+      Curriculum tests. Guo: 37 value items, 10 facets, four components, 4-point; achievement: state quality-assurance agency maths test (official school results)'
+    locator: Putwain 2.2.2, 2.2.4; Guo Measures pp. 4-5
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 manuscript and Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.reliability:
+    value: 'Putwain attainment value alpha .73, expectancy .85, T5 tests alpha .96-.97 (cited); Guo intrinsic value .94, attainment facets .88/.83, self-concept alpha
+      .92, achievement test: not reported in source'
+    locator: Putwain Table 1, 2.2.4; Guo Table 1
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 manuscript and Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.timing_lag:
+    value: 'Putwain: value spring of Year 6 (T3) to tests near end of Year 6 (T5), a few months. Guo: cross-sectional (one occasion, Grade 9, 2012)'
+    locator: Putwain 2.3; Guo Participants p. 4
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 manuscript and Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.contrast:
+    value: none (a partial path)
+    locator: Putwain Table 4; Guo Table 4
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 manuscript and Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.controls:
+    value: 'Putwain: T1 achievement (teacher grades end Year 5), T3 expectancy, expectancy x attainment value, T2 and T4 engagement, gender. Guo: self-concept, the
+      other value components and (C2/C4) a global value factor; no prior achievement'
+    locator: Putwain 3.4, Table 4; Guo Table 4 and text p. 9
+    read_level: FULL
+    status: confirmed
+    note: 'Putwain Table 4 T5 column: T1 achievement .43, T2 engagement .36, T3 expectancy .20, T3 value .01, EX x AV .12, T4 engagement .59, gender -.02. T4 engagement
+      is a mediator, so the Putwain path is a direct effect net of engagement, which is stricter than the harness''s SC + pre-test control set. Guo has no prior achievement.'
+  estimand.estimator:
+    value: 'Putwain: latent moderated-mediation SEM with latent interaction, Mplus 8, MLR, clustering adjusted. Guo: second-order bi-factor SEM, latent interactions
+      by LMS, Mplus 7.11, robust ML, type = complex'
+    locator: Putwain 2.4; Guo Statistical Analyses p. 5
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 manuscript and Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.observed_or_latent:
+    value: latent
+    locator: Putwain 2.4; Guo Statistical Analyses
+    read_level: FULL
+    status: confirmed
+    note: Putwain 2019 manuscript and Guo 2016 (KOPS copy) opened; value and locator match.
+  harness.statistic:
+    value: standardised OLS coefficient of z(readout(value_y2, .80)) in z(post) ~ z(readout(beta_y2, .85)) + z(readout(value_y2, .80)) + z(pre); readouts on stream
+      seed + 7791 at the start of year 2; post at the end of year 2 (pf[1])
+    locator: 'patterns.py:1962-1997 (ols, pf = ols(post, sr, vr, pre), ''V8E4_PF2_value_direct'': pf[1])'
+    read_level: CODE
+    status: confirmed
+    note: 'Code checked: v8e4_stats patterns.py:1962; rng seed + 7791, `vr, sr = z(readout(value_y2,.80)), z(readout(beta_y2,.85))` (value drawn first); pf = ols(post,
+      sr, vr, pre) at line 1985; pf[1] is the vr coefficient; ols standardises y and every x.'
+  harness.mismatches:
+  - field: observed_or_latent
+    harness: observed readouts (value .80, SC .85) and observed pre/post tests
+    source: latent constructs
+    handling: 'declared mismatch: measurement error in the SC control leaves residual confounding the latent source does not have'
+    source_locator: Putwain 2.4
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: controls
+    harness: SC and pre-test only
+    source: Putwain adds engagement (T2, T4), the EX x AV interaction and gender; Guo adds other value components and a global value, and has no prior achievement
+    handling: declared mismatch
+    source_locator: Putwain Table 4; Guo Table 4
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: timing_lag
+    harness: value at start of year 2 to post at end of year 2 (one school year)
+    source: Putwain a few months; Guo cross-sectional
+    handling: declared mismatch
+    source_locator: Putwain 2.3; Guo p. 4
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: instrument (value facet)
+    harness: a single model value
+    source: attainment value (Putwain); four components (Guo)
+    handling: declared mismatch
+    source_locator: Putwain 2.2.2; Guo Table 1
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: source coverage
+    harness: '(a file not in this repository)'
+    source: Penk & Richter 2017 not read
+    handling: not established
+    source_locator: '(a file not in this repository)'
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+V8E5_effort_on_value_given_sc:
+  source.locator:
+    value: 'Guo, Nagengast, Marsh, Kelava, Gaspard, Brandt, Cambria, Flunger, Dicke, Häfner, Brisson & Trautwein (2016) AERA Open 2(1), doi 10.1177/2332858415626884;
+      Table 4 (self-reported effort rows): Model C3 self-concept .30 (.05), intrinsic value .20 (.08), attainment value .57 (.04), utility .03 (.04), low cost .02
+      (.05); C2 (with global value, no SC) attainment .58 (.03), intrinsic .25 (.06), global .33 (.04); C4 SC -.02 (.11), attainment .58, intrinsic .25, global .35
+      (.10)'
+    locator: KOPS (Konstanz) copy, Table 4 p. 9
+    read_level: FULL
+    status: confirmed
+    note: 'Guo Table 4 (PDF p. 9), self-reported effort rows, all numbers match: C3 SC .30 (.05), IV .20 (.08), AV .57 (.04), UV .03 (.04), LC .02 (.05); C2 AV .58
+      (.03), IV .25 (.06), GV .33 (.04); C4 SC -.02 (.11), AV .58 (.04), IV .25 (.06), GV .35 (.10).'
+  source.read_level:
+    value: FULL
+    locator: kops.uni-konstanz.de bitstream
+    read_level: FULL
+    status: confirmed
+    note: Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.unit:
+    value: standardised SEM path coefficient (SE) of a value component on self-reported effort, given self-concept and the other components
+    locator: Table 4 title
+    read_level: FULL
+    status: confirmed
+    note: Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.instrument:
+    value: 'self-reported effort: six items (''I work hard in math'', OECD 2003), 1-4; value: 37 items, 10 facets, four components, 4-point; self-concept: five items
+      from the German SDQ III, 4-point'
+    locator: Measures pp. 4-5, Table 1
+    read_level: FULL
+    status: confirmed
+    note: Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.reliability:
+    value: effort alpha .81; self-concept alpha .92; intrinsic value .94; attainment facets .88 and .83
+    locator: Measures; Table 1
+    read_level: FULL
+    status: confirmed
+    note: Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.timing_lag:
+    value: cross-sectional (one occasion)
+    locator: Participants p. 4
+    read_level: FULL
+    status: confirmed
+    note: Single questionnaire administration in class (Participants); the paper never uses the word cross-sectional, but its limitations call for 'longitudinal panel
+      studies' to establish temporal order. Reading stands as implied.
+  estimand.contrast:
+    value: none (a partial path)
+    locator: Table 4
+    read_level: FULL
+    status: confirmed
+    note: Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.controls:
+    value: self-concept and the other value components (C3); C4 adds a global value factor (which takes SC's effect on effort to -.02)
+    locator: Table 4; text p. 9
+    read_level: FULL
+    status: confirmed
+    note: Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.estimator:
+    value: second-order bi-factor SEM, Mplus 7.11, robust ML, type = complex with cluster and stratification, FIML
+    locator: Statistical Analyses p. 5; Hierarchical data structure p. 7
+    read_level: FULL
+    status: confirmed
+    note: Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.observed_or_latent:
+    value: latent
+    locator: Statistical Analyses p. 5
+    read_level: FULL
+    status: confirmed
+    note: Guo 2016 (KOPS copy) opened; value and locator match.
+  estimand.population_age:
+    value: 1,978 students with active parental consent (abstract states 1,868 participants; the paper does not reconcile the two), Grade 9, 82 classes in 25 academic-track
+      Gymnasium schools, Baden-Wuerttemberg, 2012; mean age 14.62; 53.5% female
+    locator: Abstract; Participants p. 4
+    read_level: FULL
+    status: corrected
+    note: Participants and design match (82 classes, 25 Gymnasium schools, Baden-Wuerttemberg 2012, 1,978 with parental consent, 53.5% female, M age 14.62). The abstract
+      prints 1,868 participants; the paper does not say 1,868 are the 'analysed' number, so that gloss is the proposer's inference.
+  harness.statistic:
+    value: OLS coefficient of z(readout(value_y2, .80)) in z(readout(effort_y2, .80)) ~ z(value readout) + z(readout(beta_y2, .85)); readouts on stream seed + 7791
+      at the start of year 2; effort_y2 = W.effort on a branch at day 180
+    locator: patterns.py:2036-2050 (eff_v); effort_y2 at patterns.py:2277
+    read_level: CODE
+    status: confirmed
+    note: 'Code checked: v8e5_stats patterns.py:2036; rng seed + 7791, vr then sr then er = z(readout(effort_y2, .80)); X = [1, vr, sr]; eff_v = lstsq(X, er)[1] (vr
+      coefficient) at line 2049. effort_y2 = W.effort(branch(w), ...) at line 2277.'
+  harness.mismatches:
+  - field: instrument (outcome)
+    harness: the model's effort variable read at reliability .80
+    source: six-item self-reported effort
+    handling: declared mismatch
+    source_locator: Measures p. 5
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: instrument (value facet)
+    harness: one model value
+    source: four components; attainment .57-.58 and intrinsic .20-.25 differ by facet
+    handling: 'declared: which source coefficient the band maps to is a choice the source does not make'
+    source_locator: Table 4
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: observed_or_latent
+    harness: observed readouts
+    source: latent bi-factor SEM
+    handling: 'declared mismatch: SC readout error leaves part of SC''s effect on the value coefficient'
+    source_locator: Statistical Analyses p. 5
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: controls
+    harness: SC only
+    source: SC plus three other components (and global value in C4)
+    handling: declared mismatch
+    source_locator: Table 4
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: population_age
+    harness: model learners at the start of year 2
+    source: Grade 9 academic track, age about 14.6
+    handling: declared mismatch
+    source_locator: Participants p. 4
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+V8E6_VS6_within_ar:
+  source.locator:
+    value: 'Paschke, Steinmayr, Mertens, Neubauer & Spinath (2025) Child Development 96(6), doi 10.1111/cdev.70028; Table 5, Dataset 2 (7 time points), IV -> IV:
+      autoregressive RI-CLPM beta .38, .22, .46, .68, .58, .71 (SE .12, .17, .14, .09, .10, .07); cross-lagged RI-CLPM .22, .46, .31, .70, .50, .69. Dataset 1 (4
+      points) autoregressive RI-CLPM .37, .42, .59. Dataset 2 3-point (1, 4, 7) autoregressive RI-CLPM .22 (n.s.), .59'
+    locator: PMC12598449 full text, Table 5; Results 4.3.2
+    read_level: FULL
+    status: confirmed
+    note: 'Table 5 read from the Europe PMC XML: Dataset 2 seven points, IV -> IV autoregressive RI-CLPM beta .38 (.12), .22 (.17), .46 (.14), .68 (.09), .58 (.10),
+      .71 (.07); cross-lagged RI-CLPM .22, .46, .31, .70, .50, .69; Dataset 1 autoregressive RI-CLPM .37, .42, .59; Dataset 2 three-point (W1-W4, W4-W7) autoregressive
+      RI-CLPM .22 (SE .25, n.s.), .59 (SE .17). ''IV'' in the table is the intrinsic-motivation (intrinsic value) construct. Crossref: Child Development 96(6), 2201-2220,
+      2025.'
+  source.read_level:
+    value: FULL
+    locator: Europe PMC full-text XML, PMC12598449 (CC BY)
+    read_level: FULL
+    status: confirmed
+    note: Paschke 2025 full text (Europe PMC XML) opened; value and locator match.
+  estimand.unit:
+    value: standardised within-person autoregressive path (beta) of math intrinsic motivation between adjacent waves
+    locator: Table 5
+    read_level: FULL
+    status: confirmed
+    note: Paschke 2025 full text (Europe PMC XML) opened; value and locator match.
+  estimand.population_age:
+    value: 'Dataset 2 (MEGA): 542 Grade 2 students, 27 classes, 11 schools, Germany, mean age 7.96 (SD 0.58) at the first wave, followed July 2009 to July 2011 (Grades
+      2-4). Dataset 1: 664 students, 29 classes, NRW, Grades 2-3, mean age 8.81'
+    locator: 3.2.1; 3.1.1
+    read_level: FULL
+    status: confirmed
+    note: Paschke 2025 full text (Europe PMC XML) opened; value and locator match.
+  estimand.instrument:
+    value: 'math intrinsic value: three items (''How much do you like mental arithmetic / math problems / doing calculations?''), 5-point, recoded'
+    locator: 3.1.3.1; 3.2.3.1
+    read_level: FULL
+    status: confirmed
+    note: Paschke 2025 full text (Europe PMC XML) opened; value and locator match.
+  estimand.reliability:
+    value: Dataset 2 McDonald's omega .78-.90; Dataset 1 omega .99-1.00, adjacent-wave retest .66-.85
+    locator: 3.2.3.1; 3.1.3.1
+    read_level: FULL
+    status: confirmed
+    note: Paschke 2025 full text (Europe PMC XML) opened; value and locator match.
+  estimand.timing_lag:
+    value: 'Dataset 2: seven waves four months apart (July, November, March); Dataset 1: 3-4 months apart; the 3-point Dataset 2 model uses waves 1, 4 and 7 (12 months
+      apart)'
+    locator: 3.2.1; 3.1.1; 3.2.4; Table 1 dates
+    read_level: FULL
+    status: confirmed
+    note: Paschke 2025 full text (Europe PMC XML) opened; value and locator match.
+  estimand.contrast:
+    value: none (a within-person carry-over path)
+    locator: Table 5
+    read_level: FULL
+    status: confirmed
+    note: Paschke 2025 full text (Europe PMC XML) opened; value and locator match.
+  estimand.controls:
+    value: gender as a predictor at every wave; random intercepts remove stable between-person differences; Dataset 1 clustering by class (type = complex); Dataset
+      2 clustering not modelled (non-convergence; class ICC 1.3%); residual covariances of the same items across waves
+    locator: 3.1.4; 3.2.4
+    read_level: FULL
+    status: confirmed
+    note: Paschke 2025 full text (Europe PMC XML) opened; value and locator match.
+  estimand.estimator:
+    value: multi-indicator RI-CLPM, Mplus 8.501, MLR, FIML; measurement invariance imposed at the level each dataset supported (Dataset 1 residual; Dataset 2 scalar
+      for competence beliefs, metric for intrinsic values); autoregressive (cross-lagged paths fixed to 0) and cross-lagged variants; wave-specific (unconstrained)
+      paths
+    locator: 3.1.4, 3.1.4.1, 3.2.4; Table 5
+    read_level: FULL
+    status: corrected
+    note: Residual measurement invariance was imposed in Dataset 1 only. For Dataset 2 (the dataset the value is taken from) competence beliefs showed scalar invariance
+      and intrinsic values metric invariance, and those levels were imposed. Rest of the entry checks (Mplus 8.501, MLR, FIML, multi-indicator RI-CLPM, cross-lags
+      fixed to 0 in the autoregressive variant).
+  estimand.observed_or_latent:
+    value: latent
+    locator: '3.1.4: three items indicated each latent variable'
+    read_level: FULL
+    status: confirmed
+    note: Paschke 2025 full text (Europe PMC XML) opened; value and locator match.
+  harness.statistic:
+    value: 'phi = 1 + 2 * mean_t(D_t D_t+1) / mean(D^2), from first differences D of latent maths value at the four waves days 85, 170, 255, 340 (wave 0 dropped),
+      each difference centred over learners: a single time-invariant AR(1) coefficient under random intercept + AR(1)'
+    locator: patterns.py:2015-2024 (v8e6_stats); VS6_DAYS patterns.py:2012; capture patterns.py:2214-2216
+    read_level: CODE
+    status: confirmed
+    note: 'Code checked: VS6_DAYS = (0, 85, 170, 255, 340) at patterns.py:1998 (proposal says 2012); capture at 2214-2216 (before the day''s events); v8e6_stats at
+      2015-2033 takes [1:] (waves 85-340), D = diff, centred over learners (axis 1), phi = 1 + 2*mean(D_t D_t+1)/mean(D^2) (lines 2021-2026).'
+  harness.mismatches:
+  - field: timing_lag
+    harness: 85 model school days between waves (labelled a 17-week lag in the docstring); waves 85-340 straddle the day-180 summer break
+    source: four calendar months (Dataset 2)
+    handling: declared mismatch
+    source_locator: 3.2.1
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: estimator
+    harness: one stationary phi recovered from difference autocorrelation, no factor model, no gender, no clustering
+    source: wave-specific standardised betas from a latent RI-CLPM, larger in later intervals (.22 to .71 across the six intervals, not monotone); the source does
+      not test a constant-path model
+    handling: 'declared mismatch: the source reports wave-specific paths that tend to rise with grade (it does not test a constant)'
+    source_locator: 4.3.2; Table 5
+    status: corrected
+    note: 'Overstated: the source does not test or reject a single constant. It reports unconstrained wave-specific autoregressive paths and says they tend to be
+      larger in later intervals (increasing between almost all intervals, with exceptions: .38, .22, .46, .68, .58, .71). Corrected source text: ''wave-specific standardised
+      betas from a latent RI-CLPM, larger in later intervals (.22 to .71 across the six intervals, not monotone); the source does not test a constant-path model''.'
+  - field: unit
+    harness: unstandardised AR coefficient of the within component (equals a standardised path only under stationary within variance)
+    source: standardised beta
+    handling: declared mismatch (no conversion applied)
+    source_locator: Table 5
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: observed_or_latent
+    harness: true latent value
+    source: latent (three indicators)
+    handling: none needed
+    source_locator: 3.1.4
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: instrument
+    harness: model value (expectancy-value 'value')
+    source: intrinsic motivation (liking) only
+    handling: declared mismatch
+    source_locator: 3.2.3.1
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+V8E_C2_class_support:
+  source.locator:
+    value: Lazarides, Gaspard & Dicke (2019) Learning and Instruction 60, 126-137, doi 10.1016/j.learninstruc.2018.01.012; Table 5 not reachable (closed access; publisher
+      403, no repository full text)
+    locator: abstract only (Crossref / Tübingen bibliography record)
+    read_level: ABSTRACT
+    status: confirmed
+    note: Crossref confirms doi, Learning and Instruction 60, 126-137, 2019. Full text closed (OpenAlex closed, no repository copy; publisher page returned 403 to
+      me too). The proposal's 'Table 5' is not verifiable and nothing is taken from it.
+  source.read_level:
+    value: ABSTRACT
+    locator: 'abstract; full text closed (OpenAlex: closed, no repository copy)'
+    read_level: ABSTRACT
+    status: confirmed
+    note: Lazarides 2019 abstract (Semantic Scholar/Crossref record) opened; matches the abstract.
+  estimand.unit:
+    value: not established (Table 5 not read)
+    locator: '(a file not in this repository)'
+    read_level: ABSTRACT
+    status: confirmed
+    note: Honestly 'not established'; no value taken.
+  estimand.reliability:
+    value: not established (full text not read)
+    locator: '(a file not in this repository)'
+    read_level: ABSTRACT
+    status: confirmed
+    note: Honestly 'not established'; no value taken.
+  estimand.timing_lag:
+    value: surveyed at the beginning of Grade 5 and the beginning of Grade 6 (one year); perceived support at Grade 5 predicts later change
+    locator: abstract
+    read_level: ABSTRACT
+    status: confirmed
+    note: 'Abstract: ''over one school year after the students transitioned to secondary school'', surveyed at the beginning of Grades 5 and 6; ''perceived class-level
+      teacher support in Grade 5 positively predicted the change in student interest''.'
+  estimand.contrast:
+    value: none stated in abstract (a class-level predictor of change)
+    locator: abstract
+    read_level: ABSTRACT
+    status: confirmed
+    note: Abstract states no contrast.
+  estimand.controls:
+    value: not established beyond the abstract (teacher-reported enthusiasm is also a predictor)
+    locator: abstract
+    read_level: ABSTRACT
+    status: confirmed
+    note: 'Abstract: teacher-reported enthusiasm is also examined; nothing else stated. ''Not established beyond the abstract'' is accurate.'
+  estimand.estimator:
+    value: not established (abstract names no estimator; full text closed)
+    locator: '(a file not in this repository)'
+    read_level: ABSTRACT
+    status: rejected
+    note: Not in the abstract. The abstract (Semantic Scholar record, fetched) says only that class-level interest and perceived teacher support were analysed with
+      'bidirectional relationships'; it names no multilevel, latent or change-score method. Unsupported at the stated read level; it must stay missing (not established).
+  estimand.observed_or_latent:
+    value: not established (abstract does not say)
+    locator: '(a file not in this repository)'
+    read_level: ABSTRACT
+    status: rejected
+    note: '''latent (latent change model)'' is not in the abstract; unsupported. Stays missing.'
+  estimand.population_age_note:
+    value: 1,000 students (53.6% male) and 42 classroom teachers, surveyed at the beginning of Grades 5 and 6 (after the transition to secondary school); outcome
+      is class-level math INTEREST (country not stated in the abstract)
+    locator: abstract
+    read_level: ABSTRACT
+    status: corrected
+    note: 'Abstract: 1000 students (53.6% male) and their classroom teachers (N = 42), surveyed at the beginning of Grades 5 and 6, outcome class-level mathematics
+      interest, perceived teacher support the predictor. ''Germany'' is not printed in the abstract; ''42 classes'' is not printed either (42 teachers).'
+  harness.statistic:
+    value: 'standardised OLS coefficient over the 60 classes of class-mean perceived support at day 5 (after the first weekly update) in: class-mean change in latent
+      maths value from day 0 to day 180 (before the summer) ~ class-mean support + class-mean day-0 value; no readout error'
+    locator: patterns.py:2108-2126 (v8e_stats, r['V8E_C2_class_support'] = coef(v1 - v0, p1, v0)[0]); P_week1 patterns.py:2217-2218; value_y1 2230; value_day0 2189
+    read_level: CODE
+    status: confirmed
+    note: 'Code checked: v8e_stats patterns.py:2108; rng 6262; v0, v1, p1 = class means of value_day0 (build, line 2189), value_y1 (day 180 before decay, 2230), P_week1
+      (day 5, 2217-2218); C2 = coef(v1 - v0, p1, v0)[0] at line 2126, standardised OLS over 60 class means (1500/25). No readout.'
+  harness.mismatches:
+  - field: instrument (outcome)
+    harness: model maths value
+    source: math interest
+    handling: declared mismatch
+    source_locator: abstract
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: timing_lag
+    harness: support at day 5, value change over one school year to day 180 (end of year 1)
+    source: beginning of Grade 5 to beginning of Grade 6 (includes a summer)
+    handling: declared mismatch
+    source_locator: abstract
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+  - field: estimator
+    harness: OLS on 60 class means of true latent scores
+    source: analysis of class-level change in interest with bidirectional paths from perceived teacher support (method not stated in the abstract; 42 teachers)
+    handling: declared mismatch
+    source_locator: abstract (method not stated)
+    status: corrected
+    note: 'Source side is not supported by the abstract: it names no ''multilevel latent change model'' and gives 42 teachers, not 42 classes. Corrected source text:
+      ''analysis of class-level change in interest with bidirectional paths from perceived teacher support (method not stated in the abstract; 42 teachers)''.'
+  - field: source coverage
+    harness: '(a file not in this repository)'
+    source: Table 5 coefficient, its unit and controls not read
+    handling: not established
+    source_locator: '(a file not in this repository)'
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.
+V8E_ach_to_value:
+  estimand.timing_lag:
+    value: Grades 1 to 2 and Grades 2 to 4 (annual and two-year lags); the abstract states no within-year lag
+    locator: 'Garon-Carrier et al. 2016 abstract (Europe PMC, PMID 26548456): ''achievement predicted intrinsic motivation from Grades 1 to 2, and from Grades 2 to
+      4'''
+    read_level: ABSTRACT
+    status: confirmed
+    note: 'Abstract: 1,478 Canadian children followed Grades 1 to 4 (ages 7-10); ''achievement predicted intrinsic motivation from Grades 1 to 2, and from Grades
+      2 to 4''; PMID 26548456.'
+  estimand.contrast:
+    value: none (a cross-lagged path)
+    locator: abstract
+    read_level: ABSTRACT
+    status: confirmed
+    note: Abstract states no contrast.
+  estimand.controls:
+    value: not stated in the abstract; a cross-lagged model standardly includes autoregressive paths (inference, not printed); further controls not established; full
+      text closed
+    locator: abstract
+    read_level: ABSTRACT
+    status: corrected
+    note: The abstract does not mention autoregression or any control; 'prior intrinsic motivation' is an inference from the cross-lagged design (standard, but not
+      printed). Further controls not stated.
+  estimand.estimator:
+    value: cross-lagged models, gender-invariant; software and estimator not established (full text closed)
+    locator: abstract
+    read_level: ABSTRACT
+    status: confirmed
+    note: 'Abstract: ''Cross-lagged models ... gender invariant''. Software and estimator not stated; the proposal says so.'
+  harness_note:
+    value: 'the record''s harness.statistic holds for V8E_ach_to_value: coef(value_end, value_y2, pre)[1], latent value at end of year 2 on latent value and observed
+      pre-test at the start of year 2 (one school year); a separate V8E_ach_to_value_ab adds readout(b, .85) as a general-ability control (patterns.py:2026-2028),
+      which is not this key'
+    locator: patterns.py:2135 (V8E_ach_to_value); 2027-2029 (V8E_ach_to_value_ab)
+    read_level: CODE
+    status: confirmed
+    note: 'Code checked: patterns.py:2135 `V8E_ach_to_value: coef(v8[''value_end''], val, pre)[1]` with val = value_y2 (the pre-test coefficient). The proposal''s
+      line 2141 is wrong; the line is 2135. V8E_ach_to_value_ab (readout of b, .85, seed + 7792) is at 2028-2029 (the proposal''s 2026-2028 is two lines early).'
+  harness.mismatches_additional:
+  - field: timing_lag
+    harness: one school year within the model's year 2 (after the summer break)
+    source: Grades 1-2 (one year) and Grades 2-4 (two years)
+    handling: declared mismatch
+    source_locator: abstract
+    status: confirmed
+    note: Source and harness sides both checked against the opened paper and the code; as stated.

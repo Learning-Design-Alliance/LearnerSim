@@ -1,0 +1,121 @@
+# Blind band re-derivation for C1 and C2 (decision; targets.STAGED_AUDIT_C2P8 band tasks), 5 Nov 2026.
+# Koedinger, Carvalho, Liu & McLaughlin (2023), PNAS 120(13), doi:10.1073/pnas.2221311120.
+# Staged, NOT applied: the bands apply from the next registration, never to a past verdict, once the main session
+# adopts them into targets.py.
+deriver: claude/unspecified (subagent, an earlier session)
+derived_at: 2026-11-05
+read:
+  - PLAYBOOK.md section 4.4
+  - 'the earlier decision log (not in this repository) row '
+  - out/audit/iafm-floor.json (synthetic worlds only; sha256 08aff8cbc91598a60b31764ac40452001d04448c655bfe31ed70a67831c81341)
+  - iafm.py
+  - reviews/2026-11-05-firm-target-candidates.md, sections C1 and C2
+  - targets.py STAGED_HELDOUT_1 and STAGED_AUDIT_C2P8; target_registry.py
+  - "source: Europe PMC PMC10068755 full text, and the SI Appendix pnas.2221311120.sapp.pdf
+    (sha256 f2c39e20ff2bfa37deb1b540cec1f1818be2b19402d838a537781c7dd48cac1f), Tables S1 and S2"
+not_read: [traces/audit_C2_P8*, reviews/2026-11-05-flight1-preflight.md, model runs under out/, STATUS.md, score outputs, '(a file not in this repository)']
+blindness:
+  C1: no model value for IAFM_theta or IAFM_theta_below_mastery was read.
+  C2: 'NOT fully blind. Row, which this brief required reading, quotes model values for C2 (a run range of IAFM_delta
+        and its value under a G_PRACTICE sensitivity). The rules below were fixed by the brief and written before any
+        arithmetic, and the arithmetic uses only the floor''s synthetic worlds and the source, so the C2 numbers could
+        not be steered by those values; but under PLAYBOOK 4.4 the C2 bands were written by an agent who has read a model
+        value for that target. The main session decides whether a second, fully blind derivation is needed (the script
+        is mechanical: repeating it gives the same numbers).'
+direction_bands:
+  rule: >-
+    Written before the derivation. The null world of a direction clause is the floor world that plants exactly the
+    clause's no-effect value: C2 (rate > 0) F4_null_no_learning (delta 0, SD delta_i 0, SD gamma_k 0); C1 (below
+    mastery) F5_mastery (theta = logit .8 = 1.386). The floor's worlds are drawn at the simulator's sample size and log
+    shape (iafm.py docstring: 1,500 learners, four taught domains of eight components; not checked against world.py,
+    which this brief did not open). The band edge is the one-sided 99% prediction bound for ONE new harness run under
+    the null: edge = m +/- t(.99, k-1) * s * sqrt(1 + 1/k), k = 10 seeds, m and s the mean and SD of the k null fits,
+    + for C2 (lower edge), - for C1 (upper edge). Rounded once to 3 decimals, away from the null (C2 up, C1 down). Check
+    (reported, decides nothing): every null run fails the band, and the floor's source-value world F1 passes in >= 9/10.
+  constants: {k: 10, t_99_df9: 2.8214, sqrt_1_plus_1_over_k: 1.048809}
+  C2_IAFM_delta_positive:
+    null_world: F4_null_no_learning
+    null_fits: [-0.00084, -0.00056, -0.00152, -0.00142, 0.00083, -0.00083, -0.00104, 0.00220, 0.00164, 0.00243]
+    m: 0.000089
+    s: 0.001533
+    arithmetic: 0.000089 + 2.8214 * 0.001533 * 1.048809 = 0.004627
+    edge_unrounded: 0.004627
+    band: [0.005, .inf]
+    replaces: '[0.08, inf) (the soft size clause''s pooled lower CI edge)'
+    check: {F4_null_fail: 10/10, F6_negative_fail: 10/10, F1_source_pass: 10/10, F2_delta05_pass: 10/10}
+  C1_IAFM_theta_below_mastery:
+    null_world: F5_mastery
+    null_fits: [1.1940, 1.3803, 1.4892, 1.2788, 1.3374, 1.4510, 1.3258, 1.4107, 1.3923, 1.3501]
+    m: 1.360947
+    s: 0.084934
+    arithmetic: 1.360947 - 2.8214 * 0.084934 * 1.048809 = 1.109615
+    edge_unrounded: 1.109615
+    band: [-.inf, 1.109]
+    replaces: "(-inf, 0.718] (the size clause's pooled upper CI edge)"
+    note: >-
+      The harness's theta_hat sits .025 below the planted mastery value (mean 1.361 vs 1.386); the bound is taken
+      around the fitted null, not the planted value, so that bias is inside the band edge.
+    check: {F5_mastery_fail: 10/10, F1_source_pass: 10/10, F2_theta0_pass: 10/10, F2_theta1_pass: 9/10}
+
+size_bands:
+  source_split: >-
+    SI Table S1 gives one row per dataset, with grade level, students, "Initial Knowledge (% accuracy)" and
+    "Learning Rate (% gain for 1st opp)", both converted from the iAFM log odds to percent; it prints no log-odds
+    theta or delta per dataset and no per-dataset interval. The main text says Table S1 "shows the population intercept
+    (initial knowledge estimate) for each dataset". So per-dataset estimates exist and are back-converted:
+    theta_d = logit(IK_d); delta_d = logit(IK_d + LR_d) - logit(IK_d).
+  conversion_check: >-
+    Over all 27 rows the back-conversion gives theta mean 0.5014, median 0.6367 (printed 0.501, 0.638), normal 95% CI
+    [0.2856, 0.7173] (printed [0.285, 0.718]); delta mean 0.1448, median 0.0911 (printed 0.15, 0.09), normal CI
+    [0.0780, 0.2115] (printed [0.08, 0.22]: the upper edge does not reproduce, by .009; the percent rounding or a
+    different interval method, not established). The source's printed CI is a normal (1.96) interval over datasets.
+  rounding_error: >-
+    Table S1 prints percent to 0.1 point; the worst-case shift this gives one dataset is 0.0025 in theta and 0.0053 in
+    delta, so a band edge below carries up to that.
+  subset:
+    brief_said: grades 3-6
+    source_says: '"Upper Elementary (4-6)" (Table S1 note; Table S2: "upper elementary classes (grades 4-6)")'
+    datasets: [ds445, ds1387, ds567, ds565, ds566, ds562, ds563, ds564]
+    learners: 513
+    per_dataset:  # IK, LR as printed; theta, delta back-converted
+      ds445: {IK: .376, LR: .071, theta: -0.506561, delta: 0.293762}
+      ds1387: {IK: .717, LR: .058, theta: 0.929629, delta: 0.307134}
+      ds567: {IK: .685, LR: .025, theta: 0.776846, delta: 0.118538}
+      ds565: {IK: .629, LR: .021, theta: 0.527929, delta: 0.091110}
+      ds566: {IK: .715, LR: .014, theta: 0.919793, delta: 0.069762}
+      ds562: {IK: .615, LR: .014, theta: 0.468379, delta: 0.059550}
+      ds563: {IK: .663, LR: .013, theta: 0.676692, delta: 0.058758}
+      ds564: {IK: .631, LR: .003, theta: 0.536509, delta: 0.012906}
+  rule: >-
+    Written before the derivation. The band is the 95% interval of the mean over the upper-elementary datasets (the
+    harness key is a mean over four domains, as the source's M is a mean over datasets), mean +/- t(.975, n-1) * SD /
+    sqrt(n); t rather than the source's 1.96 because n = 8. Rounded once to 3 decimals. The normal-interval version is
+    printed beside it and decides nothing.
+  constants: {n: 8, t_975_df7: 2.3646}
+  C1_IAFM_theta:
+    mean: 0.541152
+    sd: 0.458476
+    arithmetic: 0.541152 +/- 2.3646 * 0.458476 / sqrt(8) = 0.541152 +/- 0.383296
+    interval_unrounded: [0.157857, 0.924448]
+    band: [0.158, 0.924]
+    normal_version: [0.223450, 0.858854]
+    range: [-0.506561, 0.929629]
+    replaces: "[0.285, 0.718] (27 datasets, ages pooled)"
+    adequacy: excludes chance (0) and mastery (1.386)
+  C2_IAFM_delta:
+    mean: 0.126440
+    sd: 0.111557
+    arithmetic: 0.126440 +/- 2.3646 * 0.111557 / sqrt(8) = 0.126440 +/- 0.093264
+    interval_unrounded: [0.033176, 0.219704]
+    band: [0.033, 0.220]
+    normal_version: [0.049136, 0.203744]
+    range: [0.012906, 0.307134]
+    replaces: "[0.08, 0.22] (27 datasets, ages pooled)"
+    adequacy: excludes 0, and its lower edge is above the new direction edge (0.005)
+  role: fit band (soft), for both. Not an acceptance test.
+  caveats:
+    - "N: 8 datasets, and not 8 independent replications: six (ds562-ds567) are one 2011 fractions tutor (Table S2,
+      ref 21)."
+    - "AGE/domain: all eight are fractions (one is a game); the simulator's four taught domains are not."
+    - "The interval is over datasets, not learners; Table S1 prints no per-dataset SE, so no weighting was possible."
+    - "The two widest-moving rows (ds445 theta -0.51, ds1387 delta 0.31) are the two non-ds56x datasets."

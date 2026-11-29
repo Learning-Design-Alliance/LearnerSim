@@ -1,0 +1,33 @@
+# COPY_NO_RETRIEVAL and v8e4: independent pre-run review (2026-11-01; at an earlier commit, before any seed 14–22 run)
+Read: PREREGISTRATION "v8e4: registration" and "Defect fix: copied answers…"; `reviews/2026-11-01-v8e4-review.md`; the diff (world.py, patterns.py, targets.py, checks.py, job); K36 §2, §5, §6; `out/patterns-v7k-ee-wt500-cnr-seed0.json`. Ran `checks.py` (fast): 73 tests OK, 3 SLOW skipped. Not read: a private research file of the programme, `a separate study`. No simulation run.
+## A. COPY_NO_RETRIEVAL
+- **Defect on code grounds: yes.** The design says a handed answer teaches nothing (docstring; `gen = 0`), yet `attempt` booked it as a p = .95 success: stability growth, spacing, day success, span, prac_n. That is a code path contradicting a stated design, the same class as the guessing floor. Results did not drive it. It is K36's *copy* mode applied to every handed answer. The study mode is step 2, and the docstring's "no learning" already rules it out until then.
+- **Gates verified.** One mask `retr` covers short items (space, day_tried, day_succ, last_prac, prac_n, span via `far & r`) and composites (space, last_prac, prac_n). `update_stability` is gated through `keep`. Traps already exclude ANSWER_AI, so no misconception fix. No draw is added. With the switch off, `retr` is all True and every expression reduces to the old one.
+- **All three routes reach the gate.** Answer AI: `z1_ai_arms` imposes the support. Friend: `support[sub[answers]]`, and only short items reach it. Parent: `school_day`, `parent == 2`. The parent route can choose composites, so the composite gates matter.
+- **fam and last_seen moving: right.** Seeing the answer is exposure. `last_seen` gives only the transient MEM_FAST boost, about a day. It is not durable credit.
+- **prac_n counting retrievals only: right.** It drives only RT speed-up (`speed`). Copy time is already in `rt` (5–15 s).
+- **last_prac: right, but the disclosure is incomplete.** last_prac is more than "the spacing anchor".
+  - It is also the forgetting clock in `decay_to`, for theta and for fam. The fam a copy adds therefore decays on the old clock.
+  - It sets anchor activation for new lessons (`anchor_strength`, ACT_DAYS).
+  - The model's own `restudy()`, "re-exposure without retrieval", does reset it, and K36's copy rule does not list it.
+  - Keeping it fixed is still the better choice. A copy that reset last_prac would set gap 0 and take the day's spacing event from a later real retrieval. State all of this in the section.
+- **Mutation check has gaps.** The composite `space` and `prac_n` gates and the span gate `& r` are not mutated singly. The span assertion may be vacuous if the fixture has no far item. Add those mutants, and a far-item fixture.
+- **Add to "related, not fixed".** A handed answer is logged `help = 0, correct`. Every log-reading harness (P7, H1/H1_1101b, G2, LB) sees a friend's or parent's answer as an unhelped own success. This may explain part of the P7 move. Trace P7 and P4 on the re-baseline seeds, as the draft already says.
+- **Adoption for v8e4: yes, for base and candidate alike.** Adopt it as the world default (`COPY_NO_RETRIEVAL = 1`, as FIX_GUESS_FLOOR was), not via the job's `H`.
+  - The reason: `H` does not reach the `sc-v8e4` runs or the calibration runs.
+  - Order: guessing-floor re-baseline with it on (base seeds 0–8 full, wind tunnel 0–4; old files `*-precnr`). Then the SLOW regressions against the new references. **Then the pooled v8e4 calibration on {0–4, 9}.** The placeholder's "before step 1" is too late: the calibration must see the fixed world.
+## B. v8e4 registration and implementation
+- **Equations match.** Motive = V8E4_AV·v̂ only. The floor returns τ. `v8e2_expectancy` has no k_β. e_S·β̂ appears in `attempt`, `answer_short`, `answer_kind` and `test_score`, last in each and identical to the pre-check patch. Test τ = value only. Identity × difficulty is centred on the cohort, and the gate is `V8E4 and not V8E2 → ValueError`.
+- **v8e4_stats matches the registration.** PF2 = β_v in z-OLS post ~ Ŝ + v̂ + pre. CH2 = b_V − b_S on learner-week "any optional maths". Readouts are α .80 and .85 at day SUMMER_AT on stream seed + 7791; v8e2_stats uses + 7790. The latent-level diagnostic and the L2 rows are present. `verbal_pre` is taken on a branch, so the main stream is untouched.
+- **Switches off are intact.** v8e4_es returns 0; a+0 is exact. The effort expression is unchanged. Bookkeeping is draw-free. No duplicated definitions after the concurrent edits. CopyNoRetrieval and V8E4 checks pass. The SLOW reproduction was not run (it requires a simulation); the job header requires it before step 1.
+- **Seeds: no file in `out/` (any depth) and no committed path has seed 14–22.** The job uses 14–18 and, only with RETEST, 19–22.
+- **Prior review items 1–7: all applied in text.** Item 6 is applied only in part: `passes_1101b` is defined and checked but nothing calls it. `patterns.score` and `status.py` still judge P1 and H1 on the old keys.
+- **Disclose:** the committed cnr seed-0 file has no V8E4_* keys. An uncommitted re-run of it (working tree, 02:47, after an earlier commit; not mine) adds V8E4_* null values for base + CNR on a read seed. They came after the bands, are not counted, and should be committed or discarded with a note.
+## Changes required before step 1 (B)
+1. Commit the carried-list and adoption scorer: P1 and H1 by `passes_1101b`, C4S_*, LA_diff, Eedi M2, harm and paired shifts. Add a check that it calls `passes_1101b`.
+2. Fill the placeholder before the calibration, not before step 1. Wording: "COPY_NO_RETRIEVAL adopted <date> (review); world default 1; re-baseline <files>; calibration and every batch run with it on; carried list formed on the CNR-on base re-run of 14–18; base SDs for falsifier 2 and the harm rule from that re-run". Remove "added to H" from the job header.
+3. The job hard-codes only es0 and wb0. If a_V, w_Pc or w_Pu fits at or within one step of 0, add its zero arm on 14–18 before step 1. Extend `test_job_runs_every_zero_arm`.
+4. State the constants of the v8e2 null arm. It inherits the V8E2_* values re-set by the v8e4 calibration, not v8e2's fit.
+5. With CNR on, re-check the falsifier-2 G1R_pav interval (+.04 to +.10) on seed 0. CNR alone moved G1_pap by about 2 SD there.
+6. Disclose that β̂ is uncentred (x / SD, as v8e2), so e_S > 0 also shifts mean performance. Disclose that `rich_score` and `p12_design` carry no e_S term.
+**A: ADOPT WITH CHANGES** (disclosures, mutation gaps, adopt as world default, re-baseline before calibration). **B: GO WITH CHANGES** (items 1–6).

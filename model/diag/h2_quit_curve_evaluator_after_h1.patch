@@ -1,0 +1,13 @@
+--- a/studies/simulation/whole-model/evaluator/evaluate.py
++++ b/studies/simulation/whole-model/evaluator/evaluate.py
+@@ -267,7 +267,9 @@
+             used_s[idx] += rt
+             failed = idx[~y]
+             if len(failed) and not R30_NO_QUIT:  # row 30 candidate E1 skips the quit rule
+-                q = failed[b.rng.random(len(failed)) < W.quit_chance(b, failed, W.MATHS)]
++                q = failed[b.rng.random(len(failed)) < (
++                    W.quit_chance(b, failed, W.MATHS, slot=gslot[0] - 1) if getattr(W, "QUIT_CURVE", 0)
++                    else W.quit_chance(b, failed, W.MATHS))]  # row 12: the session slot is the sitting position
+                 stopped[q] = True
+                 quit_[q] = True
+             if m:

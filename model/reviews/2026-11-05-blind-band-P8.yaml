@@ -1,0 +1,44 @@
+# Blind band re-derivation for P8_pre_post (PLAYBOOK 4.4: band from the source, by an agent who has read no model value).
+# Read: PLAYBOOK 4.4; P8_pre_post's clause text, source and band lines in targets.yaml; HARNESS_P8REL in patterns.py
+# (code and comment only); the source PDF. Not read: traces/, out/, reviews/ (other files), STATUS.md, any scorer.
+# Note: P8_pre_post is graded, so `--grade-worklist --blind` (98 ungraded keys) does not list it; its clause text
+# ("fall-spring maths correlation in [0.85, 0.89]") was read from its `text:` line in targets.yaml.
+key: P8_pre_post
+clause: size
+graded_by: claude/unspecified (blind subagent, an earlier session)
+graded_at: 2026-11-05
+blind: true
+band: [0.872, 0.922]
+scale: disattenuated (latent; for P8_pre_post_dis under HARNESS_P8REL=1). The observed-scale band stays [0.85, 0.89],
+  for the uncorrected P8_pre_post.
+basis: >-
+  Source: Math fall-spring "test-retest with alternate forms" Pearson r of RIT scores, grades 3-8, 2024-25:
+  .85 .87 .89 .87 .88 .85 (N 600,893-813,405 per grade). No interval is printed; at these N the sampling CI is about
+  +/-.001, so the band is the spread across grades (plus 2-dp rounding), not sampling error. The reliability to
+  divide by is the internal-consistency kind: IRT marginal reliability (the report's eq. 9, "a common way to estimate
+  internal consistency"), Math grades 3-8 fall .95-.97, spring .96-.98. That is the kind the harness measures:
+  parallel random forms in ONE sitting (no occasion error), r_dis = r / sqrt(rel_pre * rel_post). The report's own
+  test-retest coefficient is the fall-spring r itself (time plus item sampling), so it must not be used as the
+  divisor. Each grade's r is divided by that grade's own fall and spring reliabilities; the band is the min and max
+  of the six disattenuated values. The patterns.py comment's [.867, .937] pairs the lowest r with the highest
+  reliability and the highest r with the lowest, combinations no grade shows; it is a looser envelope, not the
+  source's band. Evidence caveats (not graded here): the source's test is adaptive on a vertical scale and its
+  reliability is high, so disattenuation moves the band by only about .02-.05; MAP is the publisher's own instrument
+  and report (no independent replication).
+source_locator: >-
+  NWEA (2026, April 2). MAP Growth Technical Report for 2024-2025.
+  https://www.nwea.org/uploads/MAP-Growth-Technical-Report-2025.pdf (no DOI). Section 7.6 eq. 9 (p. 69, marginal
+  reliability defined as internal consistency); Table 7.7 (p. 71, marginal reliability by subject, grade, term);
+  section 7.6.2 and Table 7.10 (pp. 75-76, test-retest with alternate forms, Fall/Spring column).
+read_level: full text (PDF fetched 2026-11-05, pdftotext; sections 7.6, 7.6.1, 7.6.2, Tables 7.7 and 7.10 read)
+arithmetic:
+  formula: r_dis = r_fall_spring / sqrt(rel_fall * rel_spring)   # as parallel_rel feeds P8_pre_post_dis
+  grade_3: '.85 / sqrt(.95 * .96) = .85 / .95499 = 0.8901'
+  grade_4: '.87 / sqrt(.96 * .96) = .87 / .96000 = 0.9062'
+  grade_5: '.89 / sqrt(.96 * .97) = .89 / .96499 = 0.9223'
+  grade_6: '.87 / sqrt(.96 * .97) = .87 / .96499 = 0.9016'
+  grade_7: '.88 / sqrt(.97 * .97) = .88 / .97000 = 0.9072'
+  grade_8: '.85 / sqrt(.97 * .98) = .85 / .97499 = 0.8718'
+  band: 'min 0.8718, max 0.9223 -> [0.872, 0.922]'
+  code_comment_envelope: '.85 / .98 = 0.8673, .89 / .95 = 0.9368 (unpaired; not recommended)'
+  observed_scale_band: '[0.85, 0.89] (unchanged; for the uncorrected statistic only)'

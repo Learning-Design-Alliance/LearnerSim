@@ -1,0 +1,200 @@
+# Independent verification of map-b2.yaml (batch 2 mapping fill), 2026-11-06. Written by claude/unspecified (verifier).
+# Method: every source-side value re-read in the PDF (pdftotext; the signs of Smith & Karpicke Table 10 and the Crouch & Mazur
+# Fig. 4 percentages read from rendered pages) or in the Becker PMC full text and the Baker 2008 author PDF text in the session
+# working copy; every harness-side value re-read in patterns.py, world.py, response.py and targets.py. Derived numbers recomputed.
+# Verdicts: confirmed | corrected (value and locator given) | rejected | not_verifiable (source not available to the verifier).
+# Nothing was rejected. targets.yaml was not edited. No PDF was copied into the repo.
+#
+# Counts: 151 items checked (every estimand/source/harness field, mismatch row, offered update and uncertainty line in map-b2.yaml):
+#   confirmed 132, corrected 17, rejected 0, not_verifiable 2.
+# The 17 corrections are wording, locator or caveat fixes (an INSTR_2C caveat on five harness statistics, a wrapper locator on LD, a post hoc wording on M3 hubs, one estimator weighting inference, one LD_low bound .22 for .23); only the last changes a printed number.
+#
+# Source-side checks that bear on several keys (all confirmed):
+#   Conway et al. 1991: Table 1 (p. 398) RIs 3,15,27,39,41,53,65,77,89,101,113,125 months; cohort Ns 33,37,35,25,42,48,28,27,27,23,18,30
+#     (sum 373) = patterns.LB_MONTHS and LB_N; mean age at retrieval 39.6 to 58.9; p. 397 volunteers about half, mail 44%, phone 90%,
+#     about 40% of population; p. 396 mature students over 21, about 25% over 45; p. 398 CP-career subjects excluded, 20% audit no
+#     discrepancies; p. 400 d-prime 1.20 vs 1.09, range 2.20 to 0.85, 71% vs 68.5%, adjustments "very little difference";
+#     p. 401 cued recall 32.3% vs 30.2%, chance zero from a control group. No reliability of any memory test anywhere.
+#   Smith & Karpicke 2014: Table 7 (p. 796), Table 10 (p. 798, signs from the rendered page), pilot 89% vs 83% (p. 795),
+#     F(1,70) = 8.81 initial success, final SA test SA vs MC F(1,70) = 3.34 p = .07, scoring r = .94 on 20% across all four experiments
+#     (p. 789), Ns 80/100/48/144 with 16/20/24/36 per condition, "assigned" with no method stated, d denominator never stated.
+#   Crouch & Mazur 2001: Fig. 4 (rendered, p. 972): correct twice 40, incorrect to correct 32, correct to incorrect 6, incorrect
+#     twice 22, y-axis "CT answer pairs (%)", so the 6% is of all answer pairs; Table I 1997 N = 117; network systems after 1991
+#     (scanning forms plus show of hands in 1991), note 9; discussion 2 to 4 minutes, p. 970.
+#   Rohrer et al. 2015 (PDF p. = journal p. - 899): results are on journal p. 905 (PDF p. 6), Design on p. 904, Participants on p. 903.
+#   Becker et al. 2017 (PMC text): all numbers below re-found verbatim.
+#   Baker et al. 2008 (author PDF text, 103,846 characters): searched reliab, alpha, kappa, agreement, accura, inter-rater,
+#     consistency, correlat: only a reference title and "better than chance". The silence is real.
+
+G3_pap:
+  estimand.reliability: {verdict: confirmed, note: "no reliability anywhere in the text; 'Disagreements' row is a vote count (line 488, 532)"}
+  still_open: {verdict: confirmed}
+
+IL1_d1:
+  updates_offered.source.locator: {verdict: confirmed, note: "p. 905: 80% (SD 33) vs 64% (SD 42), t(62) = 2.39, p = .02, d = 0.42 [0.07, 0.77]; 74% (39) vs 42% (43), t(62) = 4.54, d = 0.79 [0.43, 1.15]; n = 63 per delay group, p. 904"}
+  updates_offered.estimand.population_age: {verdict: confirmed, note: "p. 903: 126 students, nine classes, Tampa, 2013-14, passing FCAT, 'Nearly every student was 12 years old', 61 girls (48%), 38% free or reduced lunch"}
+  updates_offered.estimand.estimator: {verdict: confirmed, note: "recomputed: (80-64)/sqrt((33^2+42^2)/2) = 0.4236 -> 0.42; the 30-day analogue gives 0.78 against the printed 0.79 (rounded inputs), so the printed d is consistent with the RMS of the two condition SDs. Source states no denominator."}
+  updates_offered.estimand.contrast: {verdict: confirmed, note: "p. 904: Group 1 n = 59 four classes, Group 2 n = 67 five classes; classes randomly assigned with honors classes split and teacher balance; delay randomised per student within class"}
+
+LB_ratio:
+  estimand.population_age: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed, note: "71/32.3 = 2.198 -> 2.20 derived"}
+  estimand.instrument: {verdict: confirmed}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.contrast: {verdict: confirmed}
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator:
+    verdict: corrected
+    value: "mean percentage correct over subjects, pooled over the 12 retention intervals; the paper says only 'overall mean percentage' and 'mean values'. That the pooling weights intervals by cohort size is an inference from subject-level means, not a source statement. RI x test-type mixed ANOVAs on d-prime (recognition) and percent correct (recall) are confirmed."
+    locator: "Conway et al. 1991 pp. 400-401"
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: confirmed, note: "patterns.py:1000-1006 lb_year; call at 2351 after the day loop; 40 items (test_score n_items default, world.py:2500), form 6102, upto 7, mc and cr; N_LEARNERS 1500 (world.py:360). Unit check: mc default options 4."}
+  harness.mismatches: {verdict: confirmed, rows: 6, note: "targets.py:78 maps LB_ratio to LB_ratio_k (verified at line 78)"}
+
+LB_ratio_k:
+  source.locator: {verdict: confirmed}
+  source.read_level: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed, note: "recomputed: z(.71) = 0.553, z(FA) = 0.553 - 1.20 = -0.647, FA = .259; (.71-.259)/(1-.259) = .609; .609/.323 = 1.88. Approximate by the Jensen gap as stated."}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.contrast: {verdict: confirmed}
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator: {verdict: confirmed}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: confirmed, note: "patterns.py:1009-1026; months x 30.44; (mc - RSP.chance())/(1 - chance), chance() = 1/4 (response.py:44-45); np.average weights LB_N; call at 2352"}
+  harness.mismatches: {verdict: confirmed, rows: 6}
+
+LD_high:
+  estimand.population_age: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed, note: "Table 10 Exp 4 SA-MC 0.40 [-0.07, 0.87] with positive sign, Table 7 proportions all match"}
+  estimand.instrument: {verdict: confirmed}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.contrast: {verdict: confirmed}
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator: {verdict: confirmed}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic:
+    verdict: corrected
+    value: 'as the map, with one locator change: the W.attempt that ld_practice calls is the XFER wrapper at world.py:2704
+             (it redefines attempt and delegates to _attempt_direct); world.py:1628-1633 is the underlying definition.
+             learn defaults True, so learning is on. Arms seed 6103, comp 7 = lo and comp 2 = hi, 6 attempts per arm,
+             5 school days, form 6104, select=False, ddof 1: all confirmed (patterns.py:1053-1077; day-300 call at 2296).
+             ''High'' = higher initial recall success is supported by the registered run values (LD_high_success 0.329
+             vs LD_low_success 0.185, PREREGISTRATION.md), not by a code comment.'
+    locator: "patterns.py:1053-1077, 2296; world.py:2704 (wrapper), 1628"
+  harness.function: {verdict: corrected, note: "locator as above; function name confirmed"}
+  harness.mismatches: {verdict: confirmed, rows: 5}
+  note: {verdict: confirmed, note: "sign rests on SA vs MC p = .07; hybrid - MC 0.52 [0.05, 0.99] confirmed"}
+
+LD_low:
+  estimand.population_age: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed, note: "-0.37 [-1.09, 0.35], 0.08 [-0.56, 0.72], -0.07 [-0.65, 0.51], overall 0.07 [-0.24, 0.38]; signs from rendered Table 10"}
+  estimand.instrument: {verdict: confirmed}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.contrast:
+    verdict: corrected
+    value: "initial SA success .22 to .58 (not .23): Exp. 2 inference SA condition is .22 (Table 3); MC .73 to .90 confirmed; Exp. 3 second-pass gap 13 points verbatim, 37 inference confirmed (p. 794)"
+    locator: "Smith & Karpicke 2014 Tables 1, 3, 6; p. 794"
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator: {verdict: confirmed, note: "Exp. 3 interaction F(1,46) = 13.86; MC better on inference F(1,46) = 3.97, p = .05 confirmed"}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: corrected, note: "same locator change as LD_high (world.py:2704 wrapper); patterns.py:1058-1077, 2296 confirmed"}
+  harness.function: {verdict: corrected, note: "same locator change"}
+  harness.mismatches: {verdict: confirmed, rows: 6}
+
+LF_rt:
+  estimand.population_age: {verdict: not_verifiable, note: "Logan 1988, Rickard 1997, Koedinger et al. 2012 are not in papers/ (INDEX.txt checked). The map's 'not established' is correctly worded and stays."}
+  estimand.reliability: {verdict: not_verifiable, note: "same"}
+
+M1_asymmetry:
+  estimand.population_age: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed, note: "32/6 = 5.33 derived; Fig. 4 values read on the rendered page"}
+  estimand.instrument: {verdict: confirmed}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.contrast: {verdict: confirmed}
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator: {verdict: confirmed}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic:
+    verdict: corrected
+    value: "as the map, plus a caveat: the M1 instrument is MC4 only while world.INSTR_2C is on (world.py:434, set to 1; patterns.instrument returns None, the item's drawn format, when it is 0). Seed 5303, random half of classes, wr/max(rw,1), day-330 call at 2307, discuss_pairs one answer per pair plus co-construction when both wrong (world.py:2108-2125): all confirmed."
+    locator: "patterns.py:74-79, 149-150, 665-725, 2307; world.py:434, 2108-2125"
+  harness.mismatches: {verdict: confirmed, rows: 4}
+
+M1_switch_rw:
+  estimand.population_age: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed, note: "the sentence 'only 6% of the time' is ambiguous alone; Fig. 4's y-axis 'CT answer pairs (%)' with bars summing to 100 settles it as share of all pairs. 6/(40+6) = 13% derived."}
+  estimand.instrument: {verdict: confirmed}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.contrast: {verdict: confirmed}
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator: {verdict: confirmed}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: corrected, note: "rw / n_ans with n_ans = 2 x pairs confirmed (patterns.py:715-724); same INSTR_2C caveat as M1_asymmetry"}
+  harness.mismatches: {verdict: confirmed, rows: 3}
+
+M3_pairs:
+  estimand.population_age: {verdict: confirmed, note: "'recruited 1,360 participants from the World Wide Web'; no age or adult statement in the main text (searched adult, years, age)"}
+  estimand.unit: {verdict: confirmed, note: "0.69 -> 0.62 SD, 10%, n = 13 trials, P < 0.01; median 0.76 -> 0.67, 12%; individual error 23%; control 3%"}
+  estimand.instrument: {verdict: confirmed}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.contrast: {verdict: confirmed, note: "control: eight groups of 40, three independent estimates per question"}
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator: {verdict: confirmed}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: corrected, note: "confirmed at patterns.py:741-762 (every trap item, class_pairs over all classes, seed 5304 per branch, (w1-w0)/w0); same INSTR_2C caveat (M3 = CR only while INSTR_2C is on)"}
+  harness.function: {verdict: confirmed}
+  harness.mismatches: {verdict: confirmed, rows: 5}
+
+M3_right_hub:
+  estimand.population_age: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed, note: "0.56 -> 0.32, 43%, n = 12, P < 0.01; median 0.70 -> 0.36, 48%. The text's other '43%' is the SD reduction in decentralized networks, not this."}
+  estimand.instrument: {verdict: confirmed}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.contrast:
+    verdict: corrected
+    value: "round 3 vs round 1 within centralized networks, estimation tasks divided into 'center toward truth' / 'center away from truth' by the central node's initial estimate (12 trials had at least one toward-truth task). The source does not say the split was pre-specified or post hoc; 'post hoc' is the mapper's inference."
+    locator: "Becker et al. 2017 Results, 'Centralized Networks'"
+  estimand.controls:
+    verdict: corrected
+    value: "randomised conditions, trial-level analysis; the toward/away category is defined by the node's initial estimate, so it is not an assigned factor (whether it was pre-specified is not stated)"
+    locator: "Becker et al. 2017 'Centralized Networks'"
+  estimand.estimator: {verdict: confirmed}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: corrected, note: "hub = full(N, name == 'right_hub') so True for right_hub; confidence 0.85; W.revise world.py:2095-2105 confirmed; INSTR_2C caveat as M3_pairs"}
+  harness.function: {verdict: confirmed}
+  harness.mismatches: {verdict: corrected, rows: 4, note: "row 'contrast (category)' says 'post hoc split'; read it as 'split by the hub's initial estimate' (same reason)"}
+
+M3_wrong_hub:
+  estimand.population_age: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed, note: "+19% mean, +32% median, n = 13, P < 0.01 both; SDs not printed"}
+  estimand.instrument: {verdict: confirmed}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.contrast:
+    verdict: corrected
+    value: "as M3_right_hub: tasks where the central node's estimate pulled the group mean away from the truth (all 13 trials had at least one); the split is defined by the node's initial estimate, pre-specification not stated"
+    locator: "Becker et al. 2017 'Centralized Networks'"
+  estimand.controls:
+    verdict: corrected
+    value: "as M3_right_hub (randomised conditions; category defined by the node's initial estimate, not assigned)"
+    locator: "Becker et al. 2017 'Centralized Networks'"
+  estimand.estimator: {verdict: confirmed}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: corrected, note: "hub all False (name == 'right_hub' is False), confidence 0.85, confirmed; INSTR_2C caveat"}
+  harness.function: {verdict: confirmed}
+  harness.mismatches: {verdict: corrected, rows: 4, note: "same 'post hoc' wording fix as M3_right_hub"}
+
+uncertainty_offered:
+  LB: {verdict: confirmed}
+  LD_high: {verdict: confirmed}
+  LD_low: {verdict: confirmed}
+  M1: {verdict: confirmed}
+  M3: {verdict: confirmed, note: "bootstrapped 95% error bars in Fig. 1C only; n = 13 (12 right hub)"}

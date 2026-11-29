@@ -1,0 +1,449 @@
+# Knowledge-tracing models as rival mechanisms: the rival audit (fix-queue row 86 part (a); PLAYBOOK 12.2 step 5).
+# 16 Nov 2026. No simulation was run, no corpus was opened, no pinned file was changed.
+#
+# What this is. Six knowledge-tracing models (BKT, PFA, AFM/iAFM, DKVMN, AKT, HawkesKT) written as world configuration
+# specs in the rival_audit.yaml style: the state each reads and writes, its update rules and parameters as its source
+# prints them, the behavioural signature it implies, and how it maps onto world.py. Each model is split into mechanism
+# COMPONENTS, because PLAYBOOK 12.2 step 5 asks for mechanisms that can be combined, not models that can only be
+# ranked. A component is shared when two models make the same claim (HawkesKT's clock decay and BKT's lack of one are
+# two settings of one component). The pre-registration of the component floors and the mixed-mechanism design is the
+# docstring of diag/kt_mechanisms.py.
+#
+# Why a separate file. rival_audit.yaml's checker (rival_audit.py --check) derives each rival's class from coded pieces
+# and fails on unknown keys; components and models are new kinds. This file reuses its piece ids where a piece exists
+# (st.*, e.*, sw.*, x.*) and names new ones with the prefix kt.
+#
+# Build routes (PLAYBOOK 12.0: nothing is "not buildable"):
+#   DIAL     the component is an existing constant or switch of world.py at HEAD (a value, set on a clone with no edit).
+#   SWITCH   a default-off clone edit on existing state (lab/clone_lab.py apply_edits); bit-identical off. Adoption by
+#            the main session is a patch (export_patch) and a fix-queue row, like every clone edit.
+#   BUILD    a clone edit that adds state or an edge world.py lacks; the patch touches pinned world.py, so it carries its
+#            own fix-queue row now (rows 132-142 of a working note not in this repository), not only at adoption.
+#   READOUT  the mechanism exists (or can be set) but no readout computes its signature: a custom readout in
+#            diag/kt_mechanisms.py (not pinned), row 139.
+#   Every X_* signature statistic named below is built under row 139 (none exists yet except X_master_err_diff_r
+#   and X_item_rest_sd, which diag/missing_switches.py computes).
+#
+# Sources (DOIs resolved against Crossref on 16 Nov 2026; title, first author and year checked for every one):
+#   BKT       Corbett & Anderson 1995, UMUAI 4(4) 253-278, 10.1007/BF01099821. READ (journal PDF supplied by David,
+#             16 Nov; coordinator): p. 260 (two-state model, no forgetting, slip and guess), p. 261 (Fig. 4 parameters;
+#             Eq. 1 update, with P(T) independent of whether the action was correct), p. 263 (Eq. 2, P(correct)),
+#             p. 264 (parameters varying by rule fit far better: r .47 -> .85). The technical report CMU-CS-95-129
+#             numbers these Eq. 2 and Eq. 4; the journal numbers them Eq. 1 and Eq. 2. Same equations.
+#   PFA       Pavlik, Cen & Koedinger 2009, AIED, FAIA 200 531-538, 10.3233/978-1-60750-028-5-531. READ IN FULL (ERIC
+#             ED506305). Card pavlik-2009-pfa.
+#   AFM       Cen, Koedinger & Junker 2006, ITS, LNCS 4053 164-175, 10.1007/11774303_17. READ (author copy supplied by
+#             David, 16 Nov, unpaginated; coordinator): section 4.1, Eq. 2: ln(p/(1-p)) = sum alpha_i X_i + sum beta_j Y_j
+#             + sum gamma_j Y_j T_j, a student intercept, a skill intercept and a skill slope on opportunities. Assumption
+#             2: students learn at the same rate, stated as a simplification to cut parameters (the student slope
+#             iAFM later adds). Matches the form used below.
+#   iAFM      Koedinger, Carvalho, Liu & McLaughlin 2023, PNAS 120(13), 10.1073/pnas.2221311120. READ:
+#             main text from PMC10068755 (Fig. 1, Results); SI Appendix not read. Card koedinger-2023-learning-rate.
+#   DKVMN     Zhang, Shi, King & Yeung 2017, WWW 765-774, 10.1145/3038912.3052580. READ: section 3 (Eqs. 2-9) and
+#             Table 1 of arXiv:1611.08108. Card zhang-2017-dkvmn.
+#   AKT       Ghosh, Heffernan & Lan 2020, KDD 2330-2339, 10.1145/3394486.3403282. READ: sections 3.1-3.4 (Eq. 1,
+#             the context-aware distance, Rasch embeddings) and Tables 2-5 of arXiv:2007.12324. Cards ghosh-2020-akt,
+#             ghosh-2020-akt-method.
+#   HawkesKT  Wang et al. 2021, WSDM 517-525, 10.1145/3437963.3441802. READ (PDF supplied by David, 16 Nov;
+#             coordinator): p. 520 Eq. 4, lambda(x_i) = lambda0 + sum_j alpha_{xj,xi} kappa(t_i - t_j), sigmoid of lambda
+#             (Eq. 7, p. 521); p. 521 Eq. 6, kappa = exp(-(1 + beta) log dt) = dt^-(1+beta), a power law; alpha and beta
+#             indexed by (source skill x response, target skill), 2|S| x |S|, as low-rank factors (Eqs. 8-10), alpha
+#             unconstrained in sign; base intensity = question and skill biases, no learner term. The authors' code
+#             writes the exponent as beta / ln b with no "1 +": the same power-law family, a different parameterisation.
+#             Ablation (p. 523-524, Fig. 4): dropping the kernel (no forgetting) costs the most AUC; one global decay
+#             rate is consistently worse than decay rates per skill pair. No effect sizes beyond AUC are printed.
+coder: claude/unspecified (one AI session, 16 Nov 2026)
+coding_status: >-
+  SINGLE-READER, NOT VALIDATED. Every PRESENT / PARTIAL / ABSENT code, every route and every signature mapping is
+  model-coded by one reader, with no second coder and no human reference (CLAUDE.md: a construct a model coded says
+  so). Equations are transcribed from the sources named above with their locators; the mapping onto world.py is
+  judgement. Use it to find where to build and what to read, not as a finding.
+checked_at_commit:   # world.py line anchors below are at this commit
+
+components:
+  K1:
+    title: discrete two-state mastery with a per-opportunity learning transition
+    models: [BKT]
+    source_form: >-
+      BKT (Corbett & Anderson 1995 Eq. 1, p. 261): P(L_n) = P(L_{n-1} | obs) + (1 - P(L_{n-1} | obs)) P(T); the
+      state is unlearned or learned, the learned state is absorbing (no forgetting in the 1995 form), P(L_0) per rule.
+      The transition does not read whether the answer was right.
+    world: PARTIAL
+    world_anchor: >-
+      known() world.py 1379-1381 (kappa = USE_KNOWN sigmoid(KN_K (theta/L - auto_at(ROLE_AUTO_KNOW))), KN_K 12,
+      AUTOMATED .75): a smooth known-state share computed from continuous theta, read at attempt() 1785. No learner is
+      ever IN a discrete state; the transition is deterministic in theta, not a constant hazard per opportunity.
+    route:
+      - {kind: DIAL, setting: 'KN_K 60 (sharp threshold on theta/L)', what: discrete in effect, still driven by continuous growth}
+      - {kind: BUILD, switch: KT_BKT_STATE, params: [KT_PL0, KT_PT], row: 132,
+         what: 'per learner x component boolean kt_L drawn at build with P(L0); each retrieval attempt sets it with
+                probability KT_PT; respond(q, kn) reads kt_L in place of known(); absorbing unless K5 decay is on'}
+    signature:
+      statistic: X_post_mastery_slope
+      definition: >-
+        among attempts on a learner x component after its first run of three correct answers, the slope of logit
+        accuracy on opportunity number; BKT puts it near 0 (the absorbing state answers 1 - slip at every later
+        opportunity), smooth growth puts it above 0
+      direction: toward 0
+      size: none printed (sign only)
+      second: P10_spurt (targets.yaml, report-only, graded hazy) reads a spurt at a transition
+    joins: [G12 stage-like change (row 122)]
+
+  K2:
+    title: slip and guess emission (a fixed error rate in the learned state, a fixed success rate in the unlearned)
+    models: [BKT]
+    source_form: 'P(correct) = P(L)(1 - P(S)) + (1 - P(L)) P(G) (Corbett & Anderson 1995 Eq. 2, p. 263); Pavlik et al.
+      2009 section 2 bound slip at .1 and guess at .3 as values attributed to Corbett'
+    world: PRESENT (slip) / PARTIAL (guess)
+    world_anchor: >-
+      respond() 1384 (kn (1 - SLIP) + (1 - kn) q), SLIP .05 at 664: one slip for every learner and component. The
+      unknown state answers the logistic q, not a constant guess; a constant floor exists only for disengaged guesses
+      and multiple choice (RSP.floor, FIX_GUESS_FLOOR).
+    route:
+      - {kind: DIAL, setting: 'SLIP .05 -> .10', what: slip size}
+      - {kind: SWITCH, switch: 'known-state/bkt-slip-per-skill (rival_audit.yaml, class B)', row: 116,
+         what: slip per component}
+      - {kind: SWITCH, switch: KT_GUESS_CONST, params: [KT_PG], row: 132,
+         what: 'with KT_BKT_STATE on, the unlearned state answers KT_PG instead of q (the BKT emission)'}
+    signature:
+      statistic: SL1_err and X_master_err_diff_r
+      definition: SL1_err = error rate of masters (targets.yaml band [.03, .12], diagnostic); X_master_err_diff_r =
+        r(item difficulty, error) among masters (diag/missing_switches.py)
+      direction: X_master_err_diff_r toward 0 (slips are blind to difficulty)
+      size: none printed
+
+  K3:
+    title: separate credit for successes and failures
+    models: [PFA, BKT (no credit difference: P(T) ignores correctness)]
+    source_form: >-
+      PFA (Pavlik et al. 2009 Eq. 3): m = sum over KCs j of (beta_j + gamma_j s_ij + rho_j f_ij), p = logistic(m);
+      s, f the student's prior successes and failures on the KC; gamma bounded at >= 0; rho free, so a failure may
+      count as learning (rho > 0) or as an indicator of low strength (rho < 0). BKT is the other pole: every opportunity
+      transitions with the same P(T).
+    world: PRESENT (coarse) / PARTIAL (narrow)
+    world_anchor: >-
+      attempt() 1973-1974: a recalled success teaches with effort bonus (1 + RE_C (1 - p)) / (1 + RE_C/2), RE_C 1; a
+      failure or a recognition-only success at FAIL_LEARN .5 (600). Failure also shrinks the half-life (SP_FAIL .85,
+      space() 1359) and item stability (FAIL_FRAC .5, update_stability() 1745): the world's version of rho < 0.
+      FAIL_LEARN also scales restudy and recognition-only successes, so it is not a failure-only dial.
+    route:
+      - {kind: DIAL, setting: 'FAIL_LEARN 0 / .5 / 1 with RE_C 0 (BKT pole: success and failure teach alike)', what: coarse credit ratio}
+      - {kind: SWITCH, switch: KT_FAIL_CREDIT, row: 134,
+         what: 'a failure-only credit constant split from FAIL_LEARN (restudy and recognition keep FAIL_LEARN); the
+                response/pfa-success-failure rival of rival_audit.yaml'}
+    signature:
+      statistic: X_pfa_gap and X_after_fail
+      definition: >-
+        X_pfa_gap = gamma-hat minus rho-hat from a PFA fit (Eq. 3, one gamma and rho per component pooled) to the world
+        log; X_after_fail = observed accuracy on the next attempt after a failure minus the BKT-fitted prediction for it
+        (Pavlik et al. 2009 section 2.1: observed lies between BKT and PFA, much closer to PFA)
+      direction: "X_after_fail '+' (BKT over-penalises a failure); X_pfa_gap '+' when failures teach less than successes"
+      size: none printed (section 2.1 is qualitative)
+
+  K4:
+    title: per-opportunity logistic growth (logit linear in the opportunity count), learner and component rates
+    models: [AFM, iAFM, PFA (counts enter the logit linearly)]
+    source_form: >-
+      iAFM (Koedinger et al. 2023 Fig. 1): logit p_ij = theta + theta_i + sum_k q_jk (beta_k + (delta + delta_i +
+      gamma_k) T_ik); AFM drops delta_i. No ceiling term: accuracy rises toward 1 at a constant logit rate.
+    world: PARTIAL
+    world_anchor: >-
+      growth is headroom-saturating in theta (attempt() 1985: theta += g (1 - theta/L)) and the logit reads
+      ability(theta) = 1.6 log(theta/.6) (1642), so the logit is concave in opportunities. Learner rate exists
+      (rate() 1593, RATE_B .3: delta_i's analogue; RATE_COMMON 1 removes it); component-by-learner rate spread exists
+      behind SLOPE_HET (432, drawn at 1196; default 0): gamma_k's analogue. prac_n counts retrievals (1992).
+    route:
+      - {kind: DIAL, setting: 'RATE_COMMON 1 (AFM: no learner rate) / RATE_B .3 -> .75', what: learner rate spread}
+      - {kind: DIAL, setting: 'SLOPE_HET 1 (SLOPE_SD_C .5)', what: component rate spread}
+      - {kind: SWITCH, switch: KT_LOGIT_LINEAR, params: [KT_DELTA], row: 133,
+         what: 'the response logit''s ability term becomes ability(theta0) + KT_DELTA rate prac_n (linear in
+                opportunities, no saturation); the practice gain still moves theta for every other reader'}
+    signature:
+      statistic: X_iafm_sd_ratio, IAFM_delta, IAFM_theta
+      definition: >-
+        SD(delta_i) / SD(gamma_k) from iAFM fitted to the world log (patterns.HARNESS_IAFM, iafm.fit_iafm);
+        IAFM_delta band [.033, .22] and IAFM_theta band [.158, .924] (targets.yaml, held-out)
+      direction: "X_iafm_sd_ratio '-' under RATE_COMMON"
+      size: >-
+        Koedinger et al. 2023 Results: median SD of student rate .015 log odds per opportunity (M .022), of KC rate
+        .102 (M .175), so a ratio near .15 (judgement: a ratio of two medians across 27 datasets); typical rate about
+        .1 log odds per opportunity (abstract)
+
+  K5a:
+    title: forgetting in clock time at day grain
+    models: [HawkesKT (power law in clock time), BKT (none in the 1995 form), AFM/PFA (none)]
+    source_form: >-
+      HawkesKT (Wang et al. 2021 Eq. 6, p. 521): each earlier interaction j adds alpha_{xj,xi} dt^-(1+beta_{xj,xi}) to
+      the logit, a power law in absolute time since that interaction (the authors' code: alpha dt^(-beta / ln b), the
+      same family). BKT, AFM and PFA have
+      no time term (PFA counts never decay).
+    world: PRESENT
+    world_anchor: >-
+      decay_to() 1495-1520: hyperbolic decay of the gain above FLOOR_FRAC .5 of the peak at half-life KC_HALF 195 d,
+      lengthened by spaced retrievals (space(), v7h); item retrievability (retrievability() 801, FSRS power law,
+      FSRS_C .5); MEM_FAST exp(-lag / 1.2 d) (1789). MEM_FLOOR 2 gives a power law with no floor.
+    route:
+      - {kind: DIAL, setting: 'no forgetting: KC_HALF and HALF_MAX very large, FLOOR_FRAC 1, SP_FAIL 1', row: 3,
+         what: 'BKT/AFM/PFA pole; fix-queue row 3 says the ablation no_forgetting does not stop forgetting, so the
+                setting is checked bit for bit against a theta-unchanged readout before use'}
+      - {kind: DIAL, setting: 'MEM_FLOOR 2 (power law, no floor)', what: "HawkesKT's decay shape at component level"}
+      - {kind: DIAL, setting: 'KC_HALF 195 -> 60', what: faster decay}
+    signature:
+      statistic: X_gap_slope and P13_summer_loss
+      definition: >-
+        X_gap_slope = slope of logit accuracy on a return to a component on log(1 + gap in days), at matched
+        intervening practice; P13_summer_loss (band [.05, .35], tuned)
+      direction: "'-' with decay on; toward 0 with no forgetting"
+      size: none printed by the KT sources
+
+  K5b:
+    title: forgetting in clock time within a day (seconds to hours)
+    models: [HawkesKT]
+    world: ABSENT
+    world_anchor: >-
+      the world's clock is the calendar day (calendar() 749; attempt() reads cal); within a sitting no time passes,
+      so a return after 30 s and after 3 h on the same day are the same event. GAP_DROP (409) is a day-return drop,
+      not a within-day decay.
+    route:
+      - {kind: BUILD, switch: KT_SUBDAY_CLOCK, row: 135,
+         what: 'a within-day time stamp per attempt (from attempt order and rt, which the log already has) and a
+                within-day decay of the same-component boost, power law in seconds'}
+    signature:
+      statistic: X_subday_gap_slope
+      definition: within a sitting, slope of return accuracy on log(clock gap) at matched intervening count
+      direction: '-'
+      note: >-
+        kt-mechanism-triage check 1 asked the same question of public data and its floor failed (clock and count leak
+        into each other even within a sitting); in a world the two can be set independently, which is what the
+        floor below tests first
+
+  K6a:
+    title: forgetting by interactions elapsed (interference from new practice), not by clock time
+    models: [AKT (decay over time-step indices), DKVMN (erase on every write)]
+    source_form: >-
+      AKT Eq. 1: s_{t,tau} = exp(-theta d(t,tau)) q_t.k_tau / sqrt(D_k), d over step indices, theta > 0 learnable per
+      head. DKVMN Eq. 7: each write erases M(i)[1 - w_t(i) e_t] in every slot it touches: memory falls with the
+      number of related writes, with no clock.
+    world: PARTIAL
+    world_anchor: >-
+      MEM_INTF (716, env var; _mem_decay() 1554-1569): the decay clock advances with the learner's new learning
+      (summed gain on all components per day, _mem_gain()) instead of days. It counts gain, not interactions, at
+      learner level and day grain.
+    route:
+      - {kind: DIAL, setting: 'MEM_INTF 1', what: interference clock}
+    signature:
+      statistic: X_count_slope (design readout D-INTF)
+      definition: >-
+        an evaluator design: practise a component, then k = 0, 5, 20 attempts on other components, then return, with
+        the clock gap held equal across arms (all on one day, or all after one day); slope of return accuracy on k
+      direction: "'-' under count decay; 0 under clock-only decay"
+      size: none printed
+
+  K6b:
+    title: forgetting weighted by the similarity of the intervening practice
+    models: [AKT (context-aware distance)]
+    source_form: >-
+      AKT section 3.2: d(t,tau) = |t - tau| times the summed softmax similarity of the current question to each
+      intervening step, so intervening practice related to the current concept pushes old evidence further away
+      faster than unrelated practice.
+    world: ABSENT
+    world_anchor: >-
+      MEM_INTF's clock is one number per learner (all components alike); discrimination (sim[k], 1877) confuses
+      neighbours at the response but does not shorten a memory; x.negative_coupling is ABSENT (rival_audit.yaml).
+    route:
+      - {kind: BUILD, switch: KT_INTF_SIM, row: 136,
+         what: 'MEM_INTF''s clock per component, advanced by gains on other components weighted by sim (the
+                neighbour similarity world.py already draws) or by M'}
+    signature:
+      statistic: X_count_slope_by_similarity (D-INTF with similar against dissimilar intervening components)
+      direction: "steeper '-' for similar intervening practice"
+      note: >-
+        AKT reads this as how much old evidence matters to a predictor; as a world mechanism it is retrieval-induced
+        interference among similar components (Anderson, Bjork & Bjork 1994, cited in rival_audit.yaml under
+        coupling/signed). The mapping from attention weight to memory is judgement.
+
+  K7:
+    title: transfer and interference between components through similarity (cross-effects), signed and depending on
+      whether the source attempt succeeded
+    models: [HawkesKT (alpha(inter_j, skill_t), sign free), AKT (attention over related past items), DKVMN (shared slots)]
+    source_form: >-
+      HawkesKT code: alpha and beta are indexed by (source skill x correctness, target skill), alpha unconstrained in
+      sign, so practice on A can raise or lower the next answer on B, differently after a success than a failure.
+    world: PARTIAL
+    world_anchor: >-
+      positive and outcome-blind: coupling M (mutualism, limit L = k + M theta), XFER (691; _xfer() 2897, identical
+      elements across hyperedges; default 0), composite items. Negative: only confusion at the response on uncued
+      items (sim, discrim, 1877). No signed growth edge (x.negative_coupling ABSENT) and no transfer that reads the
+      source attempt's correctness beyond the size of its gain.
+    route:
+      - {kind: DIAL, setting: 'XFER 1', what: positive cross-effects of a gain}
+      - {kind: BUILD, switch: KT_CROSS_SIGNED, params: [KT_XNEG], row: 137,
+         what: 'a signed transfer of each gain to sim-neighbours (negative for confusable pairs), the confusable-pair
+                half of gap G4 (row 49) and G11 (row 121)'}
+    signature:
+      statistic: X_cross_excite
+      definition: >-
+        regression of the next answer on component B on the count of recent successes and failures on A (A != B,
+        within the last day), by tier: hyperedge partners, sim neighbours, unrelated, net of B's own history
+      direction: "'+' for partners under XFER; '-' for confusable neighbours under KT_CROSS_SIGNED"
+      size: none printed (Wang et al. 2021 report AUC only; read 16 Nov)
+
+  K8:
+    title: soft loading of an item on several latent concepts
+    models: [DKVMN (correlation weight w_t over N slots), AKT (question embeddings over concepts)]
+    source_form: >-
+      DKVMN Eq. 2: w_t(i) = Softmax(k_t . M^k(i)); read r_t = sum_i w_t(i) M^v(i) (Eq. 3); write with the same
+      weights (Eqs. 7, 9): an item reads and teaches every concept in proportion to its weight.
+    world: PARTIAL
+    world_anchor: >-
+      a short item belongs to one component (short_item(), 1646); a composite item to its hyperedge's components with
+      the fixed blend .5 min + .5 mean (e.composite_level) and gains of .7 to each (attempt() hyperedge branch).
+      There is no graded weight per item and component.
+    route:
+      - {kind: BUILD, switch: KT_SOFT_Q, params: [KT_Q_SPREAD], row: 138,
+         what: 'a per-item weight vector over the item''s domain components (Dirichlet around its own component);
+                the response level and the gain are spread by the weights. Joins gap G2 items as objects (row 44)'}
+    signature:
+      statistic: X_item_crossload
+      definition: share of an item's correctness variance explained by non-own component levels, net of its own
+      direction: '+'
+
+  K9:
+    title: item difficulty within a concept (Rasch)
+    models: [AKT-R (mu_q), iAFM (beta_k with Q3 = IRT), HawkesKT (problem bias + skill bias), PFA via beta]
+    world: PRESENT
+    world_anchor: item_eta() 779 (ability - delta_item, OBS_2PL a 2PL), IDIO_SD .35 learner x item noise
+    route:
+      - {kind: DIAL, setting: 'OBS_2PL 0/1', what: discrimination per item}
+    signature:
+      statistic: X_item_rest_sd (diag/missing_switches.py)
+      direction: present in the base
+      note: IS THE BASE for the Rasch part; nothing to build
+
+  K10:
+    title: recency of the same item and same component (self-excitation)
+    models: [HawkesKT (alpha of a skill on itself), DKVMN and AKT (latest related step weighs most)]
+    world: PRESENT
+    world_anchor: item memory MEM_FAST exp(-lag / MEM_FAST_DAYS) + MEM_DUR R (1789); P5_item_repeat (band [.02, .12])
+    route:
+      - {kind: DIAL, setting: 'MEM_FAST, MEM_DUR 0 (switch no_item_memory)', what: removes it}
+    signature:
+      statistic: P5_item_repeat
+      direction: present in the base
+
+  K11:
+    title: no learner ability term (the estimator reads no stable learner intercept)
+    models: [PFA (alpha removed), HawkesKT, DKVMN and AKT (none explicit)]
+    source_form: >-
+      Pavlik et al. 2009 section 1: alpha "has been removed from the model since it is not usually estimated ahead of
+      time in adaptive situations". A statement about what an estimator can know, not about learners.
+    world: not a world component (learners differ in the world and in every source)
+    route:
+      - {kind: READOUT, row: 141,
+         what: 'enters the recovery matrix, not the dials: fit PFA with and without alpha to every world (the cost of
+                dropping it is a recovery question)'}
+
+models:
+  BKT:
+    source: 'Corbett & Anderson 1995 (journal read 16 Nov: pp. 260-264, Eqs. 1-2)'
+    wiki: {simulator_doc: 'model/SOURCE-MODEL-PARAMETERS.md#`BKT`'}
+    state: one boolean per learner x skill (learned or not), hidden
+    reads: correctness of each attempt on the skill (to update the posterior); not time, not other skills
+    writes: P(L_n) by Bayes on the answer, then the transition P(T)
+    parameters: '[P(L0), P(T), P(G), P(S)] per skill'
+    implies: >-
+      sudden individual learning (a step), aggregate learning curves smooth only as a mixture; no forgetting; failures
+      and successes teach alike; masters err at a fixed slip rate whatever the item
+    components: {K1: on, K2: on, K3: 'BKT pole (no credit difference)', K5a: 'none', K6a: 'none', K7: 'none'}
+    world_config: 'KT_BKT_STATE 1, KT_GUESS_CONST 1, FAIL_LEARN 1 with RE_C 0, no forgetting (row 3 setting), XFER 0'
+    latent_remainder: none (every part is stated)
+  PFA:
+    source: Pavlik, Cen & Koedinger 2009 (read in full)
+    wiki: {simulator_doc: 'model/SOURCE-MODEL-PARAMETERS.md#`PFA`'}
+    state: per learner x KC counts of prior successes s and failures f
+    reads: correctness; not time; KCs summed for multi-KC items
+    writes: s or f += 1
+    parameters: '[beta_j, gamma_j (>= 0), rho_j] per KC'
+    implies: >-
+      graded, additive learning; failures count differently from successes (and may count as negative evidence);
+      no forgetting; after a failure, performance drops less than BKT predicts (section 2.1)
+    components: {K3: on, K4: 'on (counts linear in the logit)', K5a: none, K11: 'no alpha'}
+    world_config: 'KT_LOGIT_LINEAR 1, KT_FAIL_CREDIT set apart from success credit, no forgetting, RATE_COMMON 1'
+    latent_remainder: none
+  AFM_iAFM:
+    source: Koedinger et al. 2023 Fig. 1 (read); Cen et al. 2006 section 4.1 Eq. 2 (read 16 Nov)
+    wiki: {simulator_doc: 'model/SOURCE-MODEL-PARAMETERS.md#`AFM_iAFM`'}
+    state: per learner x KC opportunity count T_ik
+    reads: opportunities (not correctness), the Q-matrix
+    writes: T_ik += 1
+    parameters: [theta, delta (fixed), theta_i, delta_i, beta_k, gamma_k (random)]
+    implies: >-
+      logit linear in practice with KC rates far more variable than learner rates (median SD .102 against .015); no
+      forgetting; correctness does not change the gain
+    components: {K4: on, K3: 'none (correctness ignored)', K9: 'Q3 = IRT', K5a: none}
+    world_config: 'KT_LOGIT_LINEAR 1, FAIL_LEARN 1 with RE_C 0, SLOPE_HET 1, RATE_B small (iAFM) or RATE_COMMON 1 (AFM), no forgetting'
+    latent_remainder: none
+  DKVMN:
+    source: Zhang et al. 2017 (section 3 and Table 1 read)
+    wiki: {simulator_doc: 'model/SOURCE-MODEL-PARAMETERS.md#`DKVMN`'}
+    state: a value matrix M^v (N latent concepts x d_v), keys M^k static
+    reads: item id and correctness (q_t, r_t); not time
+    writes: erase then add in every slot, weighted by w_t (Eqs. 6-9)
+    parameters: embedding matrices A, B; E, D, W1, W2; N, d_k, d_v
+    implies: >-
+      per-concept memory with soft item-to-concept loading (K8); forgetting by related interactions (erase, K6a);
+      gains and losses learned as vectors, so a write can strengthen one aspect of a concept and erase another
+    components: {K8: on, K6a: on, K10: on}
+    world_config: 'KT_SOFT_Q 1, MEM_INTF 1, no clock decay'
+    latent_remainder:
+      - 'the d_v-dimensional content of a concept slot and the learned erase and add vectors (Eqs. 6, 8): what a
+         slot holds beyond a scalar mastery is not stated'
+      - 'the tanh summary f_t that mixes the read content with the item embedding (Eq. 4)'
+  AKT:
+    source: Ghosh, Heffernan & Lan 2020 (sections 3.1-3.4, Tables 2-5 read)
+    wiki: {simulator_doc: 'model/SOURCE-MODEL-PARAMETERS.md#`AKT`'}
+    state: none persistent; the prediction attends over the whole history of (question, response) embeddings
+    reads: question id, concept, correctness, step index; not clock time
+    writes: nothing (the history grows)
+    parameters: Rasch embeddings (c_c, d_c, mu_q, e_(c,r), f_(c,r), g_r), per-head decay theta, encoder weights
+    implies: >-
+      evidence decays with steps elapsed (K6a) and faster when the intervening steps are related (K6b); related past
+      items weigh more than unrelated ones (K7, positive only: attention weights are non-negative); item difficulty
+      within a concept (K9). The ablation (Table 4) puts most of its edge over positional variants on the monotonic
+      decay: ASSISTments2009 .8169 against .7706.
+    components: {K6a: on, K6b: on, K7: 'on, positive', K9: on}
+    world_config: 'MEM_INTF 1, KT_INTF_SIM 1, XFER 1, OBS_2PL 1, no clock decay'
+    latent_remainder:
+      - 'the question and knowledge encoders: context-aware representations of each question and response given the
+         learner''s past (section 3.1); what they encode beyond decay and similarity is not stated'
+      - 'multi-head attention with one decay rate per head (section 3.2, "multiple time scales"): whether the heads
+         correspond to distinct memory time scales is not stated'
+  HawkesKT:
+    source: Wang et al. 2021 (paper read 16 Nov, Eqs. 4-10; authors' code read)
+    wiki: {simulator_doc: 'model/SOURCE-MODEL-PARAMETERS.md#`HawkesKT`'}
+    state: none persistent; an intensity summed over all earlier interactions
+    reads: skill, problem, correctness, absolute time stamps
+    writes: nothing
+    parameters: alpha and beta per (source skill x correctness, target skill) as low-rank embeddings; problem and skill biases; time_log
+    implies: >-
+      every interaction excites (or inhibits) later answers on every skill, decaying as a power law in clock time
+      (K5a, K5b); cross-effects signed and dependent on the source's correctness (K7); same-skill self-excitation
+      (K10); no learner term (K11)
+    components: {K5a: 'on (power law)', K5b: on, K7: 'on, signed', K10: on, K9: on, K11: 'no learner term'}
+    world_config: 'MEM_FLOOR 2, KT_SUBDAY_CLOCK 1, KT_CROSS_SIGNED 1, XFER 1'
+    latent_remainder: none (additive and stated, in the paper and the code)
+
+latent_remainder:
+  # PLAYBOOK 12.2 step 5: OPEN, not excluded. Next actions in order; both are pre-registered in diag/kt_mechanisms.py
+  # stage F and carried as fix-queue row 140.
+  - part: DKVMN slot contents and erase/add vectors; AKT encoders and multi-head decays
+    state: OPEN
+    next_action_1: >-
+      behavioural probe: run each model trained on a spent corpus on synthetic sequences built from the known-answer
+      designs (B2 spacing, B3 extra massed, B4 expanding, B5 interleaving; the probe's own expressibility first: B1, B7
+      and B8 need restudy or a lesson, which no KT model observes, so they are PROBE NOT EXPRESSIBLE for every model and
+      are reported so) and read whether the model predicts the published sign at the check
+    next_action_2: >-
+      grey-box probe of hidden state against simulator latents, only after the probe floor of
+      a separate study (Part 2, FLOOR FAILS for knowledge, memory and effort) is rebuilt with its
+      own named controls: a counts-only probe for knowledge, a schedule-only probe for memory

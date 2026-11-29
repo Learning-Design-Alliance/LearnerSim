@@ -1,0 +1,450 @@
+# Grader A, batch 1, 2026-11-06. Read: PLAYBOOK.md section 4.4; batch1.yaml; a literature note lines 280-305 and sections 1-4 (grep of source passages); PREREGISTRATION.md target rows (l.95-110, 1714-1724, 2064, 2890-2891, 3209, 3250); full text of Baker et al. 2004 (CHI), Wood & Wood 1999 (C&E 33), Workman, von Hippel & Merry 2023 (Soc Sci 10); full web text of Van Yperen et al. 2014 (PLoS ONE) and Fang et al. 2018 (Front Psychol, PMC6124391); abstracts or records of Alexandron et al. 2017, Ruiperez-Valiente et al. 2016, Wan et al. 2021, Moller et al. 2009, Wu et al. 2021, Marsh et al. 2015, Putwain et al. 2019. I saw no simulator run output for these targets, but some notes I was told to read did quote model values. K14's "Order of build" paragraph and its DC3, 3.1-3.2, 2.7 and 4.1-4.4 verdicts quote the model's analytic predictions or a base-run value (DC3 ratios, the BF ratio, the DV1 attractor, RE4). A grep of PREREGISTRATION.md showed one line of v8e2 results naming RE1, RE2 and RE4 values, plus two values on V8E2_* keys that I could not attribute. The P13 correction paragraph quotes the base model's P13 values, and the PF2 row quotes a predicted range. Each target affected is marked blind: false. Its grade was made from the source alone, but it does not count as blind.
+BF1_context:
+  dir:
+    clause: "Given own achievement, a higher class-mean achievement lowers domain self-concept (BFLPE coefficient negative)."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Fang 2018 meta, 56 effects / 33 studies, N 1.28M, pooled beta -.28 [-.32, -.24], primary stratum k 9 beta -.21 (printed CI degenerate); Marsh & Hau 2003 -.20 (SD .08) across 26 countries at age 15. Direction secure; I2 99.8%. PART age, the primary interval is unusable. Codes AGE (partial)."
+    read_level: FULL
+    source_locator: "Fang et al. 2018, Results, overall model and age-moderator table; Marsh & Hau 2003 via K14 l.298 (SECONDARY)"
+    blind: false
+  size:
+    clause: "The BFLPE coefficient lies between -.10 and -.35 (primary about -.21, pooled -.28)."
+    grade: soft
+    band_adequacy: adequate
+    basis: "The pooled CI [-.32, -.24] and the middle and high school strata (-.28, -.32) sit inside the band; the primary stratum (k 9, -.21) has no valid interval; I2 99.8% and the metric varies across studies (Fang). Codes AGE (primary CI misprinted), QUAL (metric heterogeneity)."
+    read_level: FULL
+    source_locator: "Fang et al. 2018, Results, Table of moderators (school level)"
+    blind: false
+BF2_ratio:
+  dir:
+    clause: "The contextual (class-mean) coefficient is opposite in sign to the individual coefficient in the same model."
+    grade: soft
+    band_adequacy: adequate
+    basis: "The direction follows from BF1 (negative contextual, Fang -.28 [-.32, -.24]) and positive individual paths (Moller 2009 matching paths about .6-.7). No source prints the ratio. Codes AGE (partial)."
+    read_level: SECONDARY
+    source_locator: "K14 l.299 and section 3.1-3.2 verdict; Fang et al. 2018 overall model"
+    blind: false
+  size:
+    clause: "The ratio of contextual to individual coefficient lies between -.25 and -.70, not about -1."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "The ratio is derived by combining coefficients from different studies (individual .5-.6 from I/E meta-analyses, contextual -.2 to -.3 from Fang). No source prints the ratio or its interval within one model. Codes ID, QUAL."
+    read_level: SECONDARY
+    source_locator: "K14 l.299 (\"Derived\") and section 3 verdict (l.~213)"
+    blind: false
+DC1_near:
+  dir:
+    clause: "In a multi-domain regression, a near domain's achievement has a small non-negative effect (assimilation) on self-concept."
+    grade: contested
+    band_adequacy: admits-null
+    basis: "Marsh 2015 S1 near mean -.014 (SE .017, CI about [-.05, .02], not different from zero); S2 near mean +.048 (SE .017, CI about [.015, .08]); 4-subject subset +.086; Moller 2020 near-zero, no significant assimilation; Jansen 2015 small positive in grade 9. Sources disagree on whether the sign is zero or positive. Codes CI0 (S1, Moller 2020), AGE (ages 14-15)."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2015 Studies 1-2 near-path means via K14 section 1.4 (l.~86-91) and l.293; Jansen et al. 2015 abstract via K14 1.5"
+    blind: true
+  size:
+    clause: "The near cross path lies between -.03 and +.10 (not +.15 or above)."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "All reported near means (-.014, .048, .086) fall inside the band, but only S2's interval excludes zero. One age (14-15) with no primary-age sample. Codes AGE, CI0."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2015 S1/S2 via K14 l.293 and section 1.4"
+    blind: true
+  no-effect:
+    clause: "The near cross path is not significantly different from zero (S1, Moller 2020)."
+    grade: contested
+    band_adequacy: null-clause
+    basis: "S1 -.014 (SE .017) and Moller 2020 report no significant near effect, while S2 +.048 (SE .017) and Jansen 2015 report small significant positive effects. Codes AGE."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2015 S1 quote via K14 section 1.4; Moller et al. 2020 via K14 l.293"
+    blind: true
+DC2_far:
+  dir:
+    clause: "A far domain's achievement has a negative (contrast) effect on self-concept in the multi-domain regression."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Marsh 2015 far mean -.080 (SE .010, CI about [-.10, -.06]) S1, -.055 (SE .010, CI about [-.075, -.035]) S2, replicated across two studies and consistent with the I/E meta-analysis (Moller 2009). The evidence is strong but the sample is ages 14-15 (age_status OFF). Codes AGE."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2015 Studies 1-2 far-path means via K14 section 1.4 and l.294"
+    blind: true
+  size:
+    clause: "The mean far cross path lies between -.03 and -.15."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Both study CIs (about [-.10, -.06] and [-.075, -.035]) sit inside the band; the 4-subject subset -.116 has no interval read. Codes AGE."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2015 via K14 l.294"
+    blind: true
+DC2_gap:
+  dir:
+    clause: "The near cross path exceeds the far cross path (near minus far positive)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "S1 near-far difference .066 (SE .017, CI about [.03, .10]) is printed; S2 .103 and the subset .20 are derived without SEs. Codes AGE."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2015 S1 difference via K14 section 1.4 and l.294"
+    blind: true
+  size:
+    clause: "The near minus far gap lies between +.04 and +.22."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "The printed S1 interval about [.03, .10] reaches below the band floor of .04, and the other two values are derived. Codes AGE, ID (derived gaps)."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2015 via K14 l.294"
+    blind: true
+DC3_far_ratio:
+  dir:
+    clause: "The far cross path is negative relative to the matching path (far/matching ratio negative)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "The direction is implied by the far paths (-.080, -.055) over the matching paths (.70, .587). Ages 14-15. Codes AGE."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2015 via K14 l.295 and section 1.4"
+    blind: false
+  size:
+    clause: "The far/matching ratio lies between -.25 and -.05 per far domain."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Derived ratios (S1 -.11, S2 -.09) with no printed interval. Codes AGE, ID (derived ratio)."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2015 via K14 l.295"
+    blind: false
+DC3_near_ratio:
+  dir:
+    clause: "The near/matching ratio is about zero to small positive."
+    grade: contested
+    band_adequacy: admits-null
+    basis: "The derived near/matching ratios are S1 -.02 and S2 +.08. They inherit DC1's disagreement on whether the near path is zero or positive. Codes AGE, CI0, ID (derived)."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2015 via K14 l.295"
+    blind: false
+  size:
+    clause: "The near/matching ratio lies between -.05 and +.15."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "Derived ratios inside the band, with no interval. Codes AGE, ID."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2015 via K14 l.295"
+    blind: false
+DC4_near_minus_far:
+  dir:
+    clause: "Self-concepts of near domain pairs correlate more highly than those of far pairs."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Marsh 2015 maths-physics .451 and German-English .319, against far pairs -.223 to -.096 (S1 German-L2 .344 against maths-German .021). Latent correlations, no SEs read. Ages 14-15. Codes AGE."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2015 latent self-concept correlations via K14 l.296 and section 1.4"
+    blind: true
+  size:
+    clause: "The near-pair minus far-pair self-concept correlation lies between +.15 and +.55."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "The printed values give differences of about .3-.6. K14 itself says to expect the low end at age 10, so the estimate is extrapolated to that age. No intervals. Codes AGE, ID (latent against observed scoring unresolved)."
+    read_level: SECONDARY
+    source_locator: "K14 l.296"
+    blind: true
+  ordering:
+    clause: "Every near-pair self-concept correlation exceeds every far-pair correlation."
+    grade: hazy
+    band_adequacy: no-band
+    basis: "In the printed pairs the lowest near value (.319) exceeds the highest far value (.021 to -.096). No intervals; ages 14-15. Codes AGE."
+    read_level: SECONDARY
+    source_locator: "K14 l.296"
+    blind: true
+DV1_r_maths_verbal:
+  dir:
+    clause: "Maths and verbal self-concepts correlate positively at ages 9.5-10.5."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Wan 2021 meta (142 samples, N about 211,000) gives Grades 1-4 r .32 [.26, .37] and Grades 5-8 .18 (interval not read). Moller 2009 gives .27 before Year 7 (secondary) and Moller 2020 .23 elementary. The age range is on target."
+    read_level: ABSTRACT
+    source_locator: "Wan et al. 2021 Psychol Bull, abstract (Grades 1-4 estimate); Moller 2009/2020 via K14 l.305"
+    blind: false
+  size:
+    clause: "r(SC_maths, SC_verbal) at the end of year 1 lies between .15 and .35."
+    grade: soft
+    band_adequacy: adequate
+    basis: "The Grades 1-4 CI [.26, .37] crosses the band top of .35. The Grades 5-8 point .18 has no interval read. The model's ages straddle the two grade bands, and the abstract does not say whether these are latent or observed correlations. Codes AGE (straddles strata)."
+    read_level: ABSTRACT
+    source_locator: "Wan et al. 2021 abstract; K14 l.305"
+    blind: false
+G1R_map:
+  dir:
+    clause: "Mastery-approach goal scores correlate positively with achievement."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Van Yperen 2014 meta, 112 samples, N 33,983, MAp r .14 overall (Z 11.78, k 103), education domain .13. Age was not a significant moderator, but ages are pooled with the model's inside. The CI is not printed in the text (Table 2 not read). Codes AGE (pooled)."
+    read_level: FULL
+    source_locator: "Van Yperen et al. 2014 PLoS ONE, Results (overall effects; domain moderation)"
+    blind: true
+  size:
+    clause: "r(mastery-approach, end test) lies between .05 and .21."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Education r .13, with the overall effect Z 11.78 implying a tight interval. Within-class Q was significant overall. Codes AGE (pooled)."
+    read_level: FULL
+    source_locator: "Van Yperen et al. 2014, Results, domain moderator analysis"
+    blind: true
+G1R_pap:
+  dir:
+    clause: "Performance-approach goal scores correlate positively with achievement."
+    grade: soft
+    band_adequacy: adequate
+    basis: "PAp r .10 overall (Z 7.93, k 106), with no significant domain moderation. The education-specific estimate is not printed in the text, and ages are pooled. Codes AGE (pooled)."
+    read_level: FULL
+    source_locator: "Van Yperen et al. 2014, Results (overall PAp effect)"
+    blind: true
+  size:
+    clause: "r(performance-approach, end test) lies between .02 and .18."
+    grade: soft
+    band_adequacy: adequate
+    basis: "The overall .10 is inside the band; no interval was read and no education value is printed. Codes AGE (pooled)."
+    read_level: FULL
+    source_locator: "Van Yperen et al. 2014, Results"
+    blind: true
+G1R_pav:
+  dir:
+    clause: "Performance-avoidance goal scores correlate negatively with achievement."
+    grade: soft
+    band_adequacy: adequate
+    basis: "PAv r -.13 overall (Z -10.39, k 65) and -.14 in education (domain Qb 6.23, p .044). Ages are pooled. Codes AGE (pooled)."
+    read_level: FULL
+    source_locator: "Van Yperen et al. 2014, Results (overall and domain effects)"
+    blind: true
+  size:
+    clause: "r(performance-avoidance, end test) lies between -.22 and -.06."
+    grade: soft
+    band_adequacy: adequate
+    basis: "The education estimate -.14 is inside the band; no interval was read. Codes AGE (pooled)."
+    read_level: FULL
+    source_locator: "Van Yperen et al. 2014, Results, domain moderation"
+    blind: true
+G2_share:
+  dir:
+    clause: "Gaming the system occurs in a small but non-zero share of tutor attempts."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Baker 2004, 70 students aged 12-14 in 5 classes, 563 20-second field observations (8 per student). Gaming was 3% of observations, and 24% of students were seen gaming at least once. One study, one lesson. Inter-rater agreement was a per-student r of .79 from non-simultaneous observation (no kappa). The share is of observations, not of logged attempts. No interval. Codes N, AGE, ID."
+    read_level: FULL
+    source_locator: "Baker et al. 2004 CHI, Methods (observations) and Results (behaviour frequencies)"
+    blind: true
+  size:
+    clause: "The share of attempts gamed lies between .01 and .06 (about 3%)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "There is one point estimate, 3% of observations, with no interval, and observed time-slices stand in for attempts. Codes N, AGE, ID, QUAL (no interval)."
+    read_level: FULL
+    source_locator: "Baker et al. 2004, Results paragraph on time on/off task"
+    blind: true
+H1_bottom:
+  dir:
+    clause: "Low-prior-knowledge pupils seek help after an error less often than high-prior pupils."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "Wood & Wood 1999, 42 pupils aged 14-15 split at the pre-test median (Low n 20, High n 22). P(help after error) was High .27 against Low .11, p < .02. The comparison excludes 11 High pupils with almost no unself-corrected errors. One study, small n, median split rather than thirds. The two bands overlap at .18-.20, so equal rates pass both. Codes N, AGE, ID (conditional subsample, help-after-error rather than help requests per error)."
+    read_level: FULL
+    source_locator: "Wood & Wood 1999, section 3.6 \"Prior knowledge and contingent help seeking\""
+    blind: true
+  size:
+    clause: "The bottom group's help-after-error rate lies between .05 and .20 (source .11)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "There is one point value, .11 (n 20), with no interval. Codes N, AGE, ID."
+    read_level: FULL
+    source_locator: "Wood & Wood 1999, section 3.6"
+    blind: true
+H1_top:
+  dir:
+    clause: "High-prior-knowledge pupils seek help after an error more often than low-prior pupils."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "As H1_bottom. High .27 against Low .11, p < .02, on a high-group subsample of about 11 after exclusions. Codes N, AGE, ID."
+    read_level: FULL
+    source_locator: "Wood & Wood 1999, section 3.6"
+    blind: true
+  size:
+    clause: "The top group's help-after-error rate lies between .18 and .40 (source .27)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "There is one point value, .27, from about 11 pupils, with no interval. Codes N, AGE, ID."
+    read_level: FULL
+    source_locator: "Wood & Wood 1999, section 3.6"
+    blind: true
+P13_summer_loss:
+  dir:
+    clause: "Grades 3-5 maths scores fall over the summer break (projected from the last to the first day of school)."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Workman 2023 finds substantial maths summer losses on both NWEA and Renaissance; NWEA losses were 0.3-0.5 SD a summer. The same paper shows the pattern is test-dependent (ECLS-K:2011 shows trivial, non-significant losses, though only for K-2 summers) and that most summer-learning patterns fail to replicate across tests. For grades 3-5 both available vendors agree, but whether the loss is a test artefact is open. Codes ID (test-dependent)."
+    read_level: FULL
+    source_locator: "Workman, von Hippel & Merry 2023, \"Average Summer Losses\" and Table 2; Atteberry & McEachin via PREREGISTRATION l.1714-1724 (SECONDARY)"
+    blind: false
+  size:
+    clause: "The summer loss lies between .05 and .35 SD of the pre-break score."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "K15 (secondary) gives grades 3-5 NWEA .23-.32 SD, NWEA .32 and Renaissance .39 (Workman). Workman's own NWEA range across summers is 0.3-0.5 SD. The Renaissance value .39 and part of the NWEA range lie above the band top. No intervals; size depends on the test and on the projection. Codes ID, FORK (corpus- and test-dependent)."
+    read_level: FULL
+    source_locator: "Workman et al. 2023 Table 2 and text p.267; K15 via PREREGISTRATION l.1720-1723"
+    blind: false
+P2-SC:
+  dir:
+    clause: "Maths and verbal self-concepts correlate near zero to weakly positive despite highly correlated achievements."
+    grade: soft
+    band_adequacy: admits-null
+    basis: "Moller 2009 meta (69 datasets, N 125,308) gives r(maths SC, verbal SC) .10 against achievement r .67. The interval was not read. Ages are pooled, and the age-matched replacement is DV1. Codes AGE (pooled)."
+    read_level: ABSTRACT
+    source_locator: "Moller et al. 2009 Rev Educ Res 79(3), abstract"
+    blind: false
+  size:
+    clause: "r(SC_maths, SC_verbal) lies between -.05 and .25."
+    grade: soft
+    band_adequacy: admits-null
+    basis: "The pooled .10 is inside the band. Wan 2021 shows the correlation is age-dependent (.32 [.26, .37] at Grades 1-4), so a pooled band misplaces the age-10 value. Codes AGE (pooled)."
+    read_level: ABSTRACT
+    source_locator: "Moller et al. 2009 abstract; Wan et al. 2021 abstract"
+    blind: false
+P2_self_concept:
+  dir:
+    clause: "Maths and verbal self-concepts correlate near zero to weakly positive despite highly correlated achievements."
+    grade: soft
+    band_adequacy: admits-null
+    basis: "Same source as P2-SC. Moller 2009 r .10 (achievement .67), with ages pooled. Below Year 7 is about .23-.27 (secondary, Moller 2009 via K14). Codes AGE (pooled)."
+    read_level: ABSTRACT
+    source_locator: "Moller et al. 2009 abstract"
+    blind: false
+  size:
+    clause: "r(SC_maths, SC_verbal) lies between -.05 and .25."
+    grade: soft
+    band_adequacy: admits-null
+    basis: "As P2-SC. The pooled .10 is inside the band, but the age-appropriate values (.23-.32) sit at or above the band top. Codes AGE."
+    read_level: ABSTRACT
+    source_locator: "Moller et al. 2009 abstract; K14 l.305"
+    blind: false
+RE1:
+  dir:
+    clause: "Prior achievement positively predicts later same-domain self-concept, controlling prior self-concept (CLPM)."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Wu 2021 meta (68 longitudinal studies, 240 effects) gives beta .16, p < .01. Marsh 2024 gives CLPM .102 and RI-CLPM .125 at ages 11-12 to 15-16 (secondary). Wu reports the effect changes with age (skill development dominates younger). Ages are pooled. Codes AGE (pooled)."
+    read_level: ABSTRACT
+    source_locator: "Wu et al. 2021 Educ Psychol Rev 33(4), abstract; Marsh et al. 2024 via K14 l.300"
+    blind: false
+  size:
+    clause: "The achievement-to-self-concept cross-lagged coefficient lies between .08 and .20."
+    grade: soft
+    band_adequacy: adequate
+    basis: "The point values .16, .102 and .125 are inside the band; no intervals were read. Codes AGE (pooled)."
+    read_level: ABSTRACT
+    source_locator: "Wu et al. 2021 abstract; K14 l.300"
+    blind: false
+RE2:
+  dir:
+    clause: "Prior self-concept positively predicts later same-domain achievement, controlling prior achievement (CLPM statistic)."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Wu 2021 beta .08, p < .01. Valentine 2004 .08, and .09-.11 at age < 11 (secondary). Marsh 2024 .128 (secondary). Sorjonen 2024/2025 show the CLPM path need not be causal; the clause here is the CLPM statistic itself, so that does not bear on it. Ages are pooled. Codes AGE (pooled)."
+    read_level: ABSTRACT
+    source_locator: "Wu et al. 2021 abstract; Valentine et al. 2004 and Marsh 2024 via K14 l.301"
+    blind: false
+  size:
+    clause: "The self-concept-to-achievement cross-lagged coefficient lies between .03 and .13."
+    grade: soft
+    band_adequacy: adequate
+    basis: "The points .08, .08-.11 and .128 are inside the band; the age < 11 stratum of Valentine sits at .09-.11. No intervals were read. Codes AGE (pooled)."
+    read_level: ABSTRACT
+    source_locator: "Wu et al. 2021 abstract; K14 l.301"
+    blind: false
+  ordering:
+    clause: "The self-concept-to-achievement path is no larger than the achievement-to-self-concept path (RE2 <= RE1 + .03)."
+    grade: soft
+    band_adequacy: no-band
+    basis: "Wu 2021 gives .08 against .16, and Wu says skill development dominates more at younger ages. Marsh 2024 (.128 against .102-.125) is near equal. Codes AGE (pooled)."
+    read_level: ABSTRACT
+    source_locator: "Wu et al. 2021 abstract; K14 l.300-301"
+    blind: false
+RE4_coef:
+  dir:
+    clause: "Prior self-concept predicts later self-concept beyond current and prior achievement (a trait-like stable component)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Marsh 2024 gives a year-on-year latent stability of about .7 (secondary). The coefficient .54 is derived, not printed. Ages 11-12 to 15-16, and younger children are less stable. Codes AGE, ID (derived)."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2024 Table 2 via K14 l.303 and section 2.7"
+    blind: false
+  size:
+    clause: "The coefficient of SC1 in SC2 ~ SC1 + test1 + test2 (latent) lies between .35 and .65."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Derived .54 with no interval, at secondary ages. Codes AGE, ID."
+    read_level: SECONDARY
+    source_locator: "K14 l.303"
+    blind: false
+RE4_r:
+  dir:
+    clause: "Self-concept is stable from year to year (lag-1 correlation positive and substantial)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Marsh 2024 lag-1 latent r .66-.78 at ages 11-16 (secondary). Off-age. Codes AGE."
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2024 Table 2 via K14 l.303"
+    blind: false
+  size:
+    clause: "The latent r(SC1, SC2) lies between .55 and .80 (observed about .85 times that)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "The printed range .66-.78 is inside the band, but at older ages, and the band's lower extension to .55 for younger children is an inference. Codes AGE, ID (age extrapolation)."
+    read_level: SECONDARY
+    source_locator: "K14 l.303"
+    blind: false
+S1_harvesters:
+  dir:
+    clause: "A small minority of learners harvest answers (copying via multiple accounts)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Alexandron 2017 (one MOOC) finds about 10% of certificate earners got more than 1% of their correct answers by CAMEO, and over 3% got the majority that way. Ruiperez-Valiente 2016 gives about 5% harvesting at least 10%. Northcutt 2016 (1-3%) is from the record only. Adult MOOC certificate earners, detected by an algorithm whose detection is a lower bound. Codes AGE, ID, N (few courses)."
+    read_level: ABSTRACT
+    source_locator: "Alexandron et al. 2017 Comput Educ 108, abstract; Ruiperez-Valiente et al. 2016 L@S abstract"
+    blind: true
+  size:
+    clause: "The share of learners who harvest on at least 5% of attempts lies between .01 and .06."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No source uses the 5% threshold. It falls between Alexandron's more-than-1% (about 10%) and Ruiperez-Valiente's at-least-10% (about 5%), which implies roughly 5-10% at 5%, at or above the band top. The denominator (certificate earners) differs from all learners. Codes AGE, ID, QUAL (no interval, threshold mismatch)."
+    read_level: ABSTRACT
+    source_locator: "Alexandron et al. 2017 abstract; Ruiperez-Valiente et al. 2016 abstract"
+    blind: true
+V8E2_r_sc_pre:
+  dir:
+    clause: "Maths self-concept correlates positively with concurrent or prior maths achievement at about age 10."
+    grade: soft
+    band_adequacy: adequate
+    basis: "The positive association is well established. The cited sources (TIMSS 2015/2011 Grade 4; Putwain et al. 2019, 586 Year 6 pupils aged 10-11) were not read for the correlation itself: TIMSS from the record only, Putwain abstract only (it gives no r). No interval was read. Codes QUAL (quantity not read)."
+    read_level: RECORD-ONLY
+    source_locator: "batch1 record (PR l.3209, l.3250); Putwain et al. 2019 abstract"
+    blind: false
+  size:
+    clause: "r(self-concept, achievement) at about age 10 lies between .27 and .44."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "The size could not be verified from a source read, and the band was converted to the model's test (PR l.3250 heading), which I did not read. Codes QUAL, ID (conversion)."
+    read_level: RECORD-ONLY
+    source_locator: "batch1 record; PREREGISTRATION l.3209 and l.3250 headings only"
+    blind: false
+V8E4_PF2_value_direct:
+  no-effect:
+    clause: "Task value has about zero direct effect on later achievement once self-concept and prior achievement are controlled."
+    grade: soft
+    band_adequacy: null-clause
+    basis: "Putwain 2019 .01, Penk & Richter 2017 -.05 and Guo 2016 .01, all near zero across three studies (record values from PR l.2890). Intervals not read; ages 10-11 and Grade 9. Codes AGE (partial), QUAL (intervals not read)."
+    read_level: RECORD-ONLY
+    source_locator: "PREREGISTRATION l.2890-2891; Putwain et al. 2019 abstract (moderated mediation, no direct beta read)"
+    blind: false
+  dir:
+    clause: "The direct value coefficient is not clearly positive (between -.10 and +.06)."
+    grade: soft
+    band_adequacy: admits-null
+    basis: "The three near-zero points straddle zero (-.05 to .01); the band is a no-effect band. Codes AGE (partial), QUAL."
+    read_level: RECORD-ONLY
+    source_locator: "PREREGISTRATION l.2890"
+    blind: false

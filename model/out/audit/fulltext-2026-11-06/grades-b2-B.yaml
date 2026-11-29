@@ -1,0 +1,203 @@
+# Blind grader B, full-text batch 2, 6 Nov 2026. Read: the 12 excerpts under blind_excerpts/2026-11-06c and PLAYBOOK 4.4 only.
+# Papers read in full from the working copy: Rohrer, Dedrick & Stershic 2015 (IL1); Conway, Cohen & Stanhope 1991 (LB, figures 1-2 viewed);
+# Smith & Karpicke 2014 (LD, all four experiments, tables 1-10); Crouch & Mazur 2001 (M1, figure 4 viewed); Smith et al. 2009 Science (M1, figs 1-2, table 1).
+# NOT available (not in papers/, web blocked or paywalled): Baker et al. 2008 (G3), Becker, Brackbill & Centola 2017 (M3; only the Europe PMC abstract was read),
+# Logan 1988, Rickard 1997, Koedinger et al. 2012 (LF), Brunmair & Richter 2019 (IL1 meta). Those clauses are graded from the excerpt (and, for Becker, the abstract),
+# with read_level EXCERPT_ONLY or ABSTRACT, and say so. No model values, out/, traces/, literature notes or other reviews were opened.
+# Smith et al. 2009 sign convention: Table 10 of Smith & Karpicke lost its minus signs in text extraction; signs of d are inferred from the printed prose.
+G3_pap:
+  no-effect:
+    clause: "performance-approach goals unrelated to gaming (|r| <= .1)"
+    grade: hazy
+    band_adequacy: null-clause
+    basis: "CI0, ID, N, AGE. Excerpt only (Baker 2008 not obtainable). Study One r -.03 and -.06 at df 100: an interval of about +/-.2 around each, so |r| <= .1 is not established, only not rejected; ASSISTments one item r .10 (p .09), other four n.s. and unprinted. Single-item questionnaire measures with no reliability, gaming from a detector with only 'better than chance' validity (a model-coded construct, no human reference printed), no controls, one study, ages about 12-14 and ASSISTments grade unstated, goals measured after gaming in ASSISTments. The pattern's source line also carries -.21 to -.26, so the source is not uniformly null. Band [-.1,.1] is narrower than the source's own interval can resolve."
+    read_level: EXCERPT_ONLY
+    source_locator: "excerpt record: pp. 207-208 H1; not checked against the paper"
+    blind: true
+IL1_d1:
+  dir:
+    clause: "interleaved practice beats blocked practice on a later test"
+    grade: firm
+    band_adequacy: adequate
+    basis: "Rohrer 2015 read in full: d .42 95% CI [.07,.77] at 1 day and d .79 [.43,1.15] at 30 days, both CIs above zero; counterbalanced within student, two raters blind to condition (6 discrepancies in 756), alpha .89/.77, unannounced test. Single study of 126-150 grade-7 students in one school, but the excerpt adds Brunmair & Richter 2019 maths g .34 [.11,.57], k 45 (not read; EXCERPT_ONLY), which replicates the direction. Interleaving is confounded with extra spacing, which the authors state; the clause is about the package, so not an ID failure."
+    read_level: FULL
+    source_locator: "Rohrer 2015 Results (1-day and 30-day t tests, Figure 4); Brunmair & Richter from excerpt"
+    blind: true
+  size:
+    clause: "d in [0.2, 0.7] at 1 day"
+    grade: soft
+    band_adequacy: adequate
+    basis: "Printed 1-day d .42 [.07,.77]: the point sits inside the band but the interval spans both band edges and the lower end is near zero, so only the direction and rough size are secure. Per-outcome 1-day ds are .54 (graph, p .029) and .43 (slope, p .10, n.s.). One school, one grade (7), 63 per delay group; the denominator of d in a within-student contrast is not stated. Brunmair maths g .34 [.11,.57] (excerpt only) is inside the band and supports it. Band lower edge .2 excludes the null."
+    read_level: FULL
+    source_locator: "Rohrer 2015 Results paragraph 1 and graph/slope breakdown"
+    blind: true
+  interaction:
+    clause: "the benefit grows with delay (30 days > 1 day)"
+    grade: hazy
+    band_adequacy: no-band
+    basis: "CI0, N. The schedule x delay interaction F(1,124) = 2.84, p = .09 is not significant; d rises .42 -> .79 but the two intervals overlap heavily ([.07,.77] vs [.43,1.15]). Delay was randomised between students within class, so identification is good, but one study and the printed test does not support a growing benefit. Practice-to-test delay was equated by the review session only for the shorter side."
+    read_level: FULL
+    source_locator: "Rohrer 2015 Results, two-way ANOVA sentence"
+    blind: true
+LB_ratio:
+  dir:
+    clause: "Years after a course, recognition of its material exceeds recall of it."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Conway et al. 1991 read in full, figures 1-2 viewed: recognition of concepts 71% overall and never below 63% at any retention interval; cued recall of concepts 32.3% overall and about 18-28% at the long intervals. n 373 former students, 12 cohorts, 3-125 months. Raw shares as the clause states them, so recognition exceeds recall at every interval. Cross-sectional and the recognition and recall tests sampled different items (the paper says so), and the paper cites Bahrick's earlier recognition > recall finding."
+    read_level: FULL
+    source_locator: "Results, recognition and cued-recall paragraphs; Figures 1 and 2"
+    blind: true
+  size:
+    clause: "Raw share recognised over share recalled after long disuse is at least 2."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Printed means give 71 / 32.3 = 2.2 pooled over all intervals; reading the figures at the 65-125 month intervals gives roughly 63-66 / 18-28, about 2.3-3.5. No interval, no printed per-interval ratio, cross-sectional cohorts, a ratio of two means from different item sets, and the pooled value sits just above the 2.0 edge. Band [2,inf) excludes the null ratio of 1. The hit rate is not guess-corrected; the clause is about raw share, so that is not held against it."
+    read_level: FULL
+    source_locator: "Results p. 400-401; Figures 1 and 2"
+    blind: true
+LB_ratio_k:
+  dir:
+    clause: "Years after a course, guess-corrected recognition exceeds recall."
+    grade: soft
+    band_adequacy: adequate
+    basis: "ID. The paper reports d-prime (2.20 at shortest to 0.85 at longest interval) and a 50% chance line, not a guess-corrected proportion. A simple correction (71-50)/50 = 42% vs recall 32.3% keeps the direction pooled, but at the longest intervals (about 64% hit, 18-28% recall) the margin is thin and depends on the correction used; false-alarm rates are not printed. Direction secure only for the pooled data. Band [1.69,inf) excludes 1."
+    read_level: FULL
+    source_locator: "Results, recognition paragraph (d-prime, chance); Figures 1 and 2"
+    blind: true
+  size:
+    clause: "Guess-corrected recognition over recall after long disuse is at least 1.69."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "ID, QUAL (no quantity printed for the statistic). The ratio is not in the source and depends on an unspecified correction. The simple chance correction gives about 42/32.3 = 1.3 pooled, below 1.69, while a high-threshold correction with unprinted false alarms could give other values. No interval; one cross-sectional study."
+    read_level: FULL
+    source_locator: "not printed; derived from Figure 1 and the recall mean"
+    blind: true
+LD_high:
+  dir:
+    clause: "When recall practice mostly succeeds, recall (short-answer) practice beats recognition (multiple-choice) practice on a final test a week later."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "N, CI0. Smith & Karpicke 2014 read in full. Only Experiment 4 equated success (initial short-answer .72 vs multiple-choice .83): on the final short-answer test short-answer .59 vs multiple-choice .50 is marginal (p .07, partial eta-squared .05); hybrid .63 vs .50 is p < .05; on the final multiple-choice test there is no difference (.80 vs .76). The pooled Table 10 Experiment 4 short-answer vs multiple-choice d .40 [.07,.87] has a lower end near zero. One experiment, about 36 per group, no replication of the high-success regime, and the advantage appears only for one final test format. Band [1e-9,inf) is a sign test that a null world passes about half the time."
+    read_level: FULL
+    source_locator: "Experiment 4 results, Table 7, Table 10"
+    blind: true
+  interaction:
+    clause: "The recall-practice advantage over recognition practice depends on retrieval success (absent at low success, present at high)."
+    grade: hazy
+    band_adequacy: no-band
+    basis: "ID, N. Success was not randomised: it varied across Experiments 1-3 versus 4 through item selection and feedback type (Experiment 3 gave restudy rather than direct feedback and multiple-choice outperformed short-answer on the final test, p < .05). Differences between experiments are confounded with procedure, the authors present it as a suggestion, and the high-success side rests on one experiment with a marginal result."
+    read_level: FULL
+    source_locator: "Experiments 1-4; General Discussion"
+    blind: true
+LD_low:
+  dir:
+    clause: "In a low-success regime, recall practice shows no reliable advantage over recognition practice."
+    grade: soft
+    band_adequacy: null-clause
+    basis: "CI0. Three experiments (1, 2, 3; short-answer initial success .35-.46 vs multiple-choice .78-.81) show no reliable short-answer advantage; overall Table 10 short-answer vs multiple-choice d .07 [-.24, .38] (signs inferred); Experiment 3 even shows multiple-choice ahead on the final test (p < .05, partial eta-squared .08). Replicated across experiments, so the absence of an advantage is secure, but the interval cannot exclude a modest effect either way. Band is [-.1,.1], tighter than the printed interval."
+    read_level: FULL
+    source_locator: "Table 10; Experiments 1-3 final assessments"
+    blind: true
+  no-effect:
+    clause: "[text removed by the filter; graded as the no-effect clause on the band [-.1,.1] for a low-success regime]"
+    grade: hazy
+    band_adequacy: null-clause
+    basis: "CI0. A non-significant difference is not evidence that |d| <= .1: the pooled interval [-.24,.38] is about three times the band's half-width, and per-experiment intervals are about +/-.7. The excerpt hides the clause text; if it differs from this reading the grade should be re-checked."
+    read_level: FULL
+    source_locator: "Table 10, overall row"
+    blind: true
+LF_rt:
+  dir:
+    clause: "latency keeps falling with practice after accuracy is high"
+    grade: soft
+    band_adequacy: adequate
+    basis: "Excerpt only (Logan 1988, Rickard 1997 and Koedinger et al. 2012 not obtainable). The power-law speed-up with practice and its holding within the retrieval strategy (Rickard) are decades-replicated, and KLI states fluency building continues after accuracy. The direction is secure; nothing printed addresses the post-accuracy stretch quantitatively, and the tasks are speeded adult laboratory tasks, so only the direction carries. Band (-inf,-0.1] excludes zero."
+    read_level: EXCERPT_ONLY
+    source_locator: "excerpt: KLI quote, Logan and Rickard abstract passages"
+    blind: true
+  size:
+    clause: "ratio <= -0.1 over the stretch read"
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL, ID. The excerpt records that no magnitude is printed for the stretch after accuracy is high, and the 'ratio' statistic is not defined in the sources; power-law fits give per-exposure rates, not this ratio. No interval, no reliability of the latency measure. Cannot be established from the source as stated."
+    read_level: EXCERPT_ONLY
+    source_locator: "excerpt estimand.unit: no magnitude printed"
+    blind: true
+M1_asymmetry:
+  dir:
+    clause: "During peer discussion of concept questions, wrong-to-right answer switches far outnumber right-to-wrong switches."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Crouch & Mazur 2001 Figure 4 (Fall 1997, all ConcepTests): incorrect-to-correct 32%, correct-to-incorrect 6% of answer pairs, correct twice 40%, incorrect twice 22%. Smith et al. 2009 Figure 2 (350 students, 16 question pairs, 52% correct before; 8% of those switch to wrong, 42% of the incorrect switch to right): about 20% vs 4%. Two independent classes, both read in full, same direction; descriptive counts with no intervals, but the clause is itself descriptive."
+    read_level: FULL
+    source_locator: "Crouch & Mazur Sec. C and Fig. 4; Smith et al. Fig. 2"
+    blind: true
+  size:
+    clause: "The ratio of wrong-to-right to right-to-wrong switches is at least 5."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Derived, no interval: Crouch & Mazur 32/6 = 5.3 from rounded percentages; Smith et al. (.48 x .42)/(.52 x .08) = 4.8, also from rounded percentages. The two sources straddle the threshold of 5, so the direction and order of magnitude are secure and the edge is not. Questions were selected to have 35-70% initial correct (Crouch), and the ratio depends on question difficulty. Band [5,inf) excludes ratio 1."
+    read_level: FULL
+    source_locator: "Crouch & Mazur Fig. 4; Smith et al. Fig. 2"
+    blind: true
+M1_switch_rw:
+  dir:
+    clause: "Right-to-wrong switches during peer discussion are rare but not absent."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Crouch & Mazur: 6% of answer pairs correct-to-incorrect; Smith et al.: 8% of the initially correct (4.2% of all answers, derived). Two classes agree it is nonzero and small. Band [.02,.12] excludes the null (0)."
+    read_level: FULL
+    source_locator: "Crouch & Mazur Fig. 4 and text; Smith et al. Fig. 2"
+    blind: true
+  size:
+    clause: "The share of answers switching right to wrong is .02-.12."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Denominator ambiguity decides it. As a share of all answer pairs: .06 (Crouch & Mazur) and .042 (Smith, derived), both inside the band. As a share of initially correct answers: .13 (6/46, derived from Crouch) and .08 (Smith), the first just outside .12. No intervals. The excerpt's reading 'only 6% of the time' is the all-pairs one."
+    read_level: FULL
+    source_locator: "Crouch & Mazur Fig. 4; Smith et al. Fig. 2"
+    blind: true
+M3_pairs:
+  dir:
+    clause: "In decentralised exchange (pairs or peers, no central source), revision lowers the group's error."
+    grade: soft
+    band_adequacy: adequate
+    basis: "AGE (population and unit mismatch). Becker et al. 2017: only the Europe PMC abstract was read (full text blocked), plus the excerpt's numbers (1,360 online adults, 40-person networks, randomised network structure, group mean error .69 -> .62 SD, about -10%). Abstract: group estimates 'become reliably more accurate' in decentralised networks. The direction is well supported by a randomised experiment, but the source is adults estimating numbers in 40-person networks, not pairs of students answering concept questions."
+    read_level: ABSTRACT
+    source_locator: "abstract; excerpt locator 'Results, decentralized networks'"
+    blind: true
+  size:
+    clause: "The change in the class's share wrong after decentralised revision is -.30 to -.03."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "ID, AGE. The printed quantity is a change in mean numeric error (-10%, .69 to .62 SD), not a share of answers wrong; mapping it onto a class's share wrong is a translation the source does not make. No interval seen (abstract only). Adults and numeric estimation. The band excludes the null at -.03."
+    read_level: ABSTRACT
+    source_locator: "excerpt locator: mean error .69 -> .62 SD; abstract"
+    blind: true
+M3_right_hub:
+  dir:
+    clause: "When the central source is right, revision lowers group error."
+    grade: soft
+    band_adequacy: admits-null
+    basis: "N, AGE. Abstract only for Becker et al. 2017; the excerpt gives centralised networks with the hub on the truth's side at mean error -43%. Direction is secure by the mechanism (the dominant central individual is accurate) and the randomised design, but the number of centralised networks is small relative to the decentralised ones, the people are adults estimating numbers, and I could not see an interval. Band (-inf,-1e-9] is effectively a sign test that a null world passes about half the time."
+    read_level: ABSTRACT
+    source_locator: "abstract; excerpt locator 'centralized networks, hub on the truth's side: -43%'"
+    blind: true
+M3_wrong_hub:
+  dir:
+    clause: "When the central source is wrong, revision raises group error."
+    grade: soft
+    band_adequacy: adequate
+    basis: "N, AGE. Abstract: in centralised networks 'group estimates become more likely to increase in error'; excerpt gives +19% mean and +32% median error. Direction secure from a randomised design, but the abstract says 'more likely', not always, the centralised arm is small, and I could not see an interval or the n. Band [.1,.6] excludes the null."
+    read_level: ABSTRACT
+    source_locator: "abstract; excerpt locator 'hub on the wrong side: +19% mean, +32% median'"
+    blind: true
+  size:
+    clause: "The rise in the class's share wrong with a wrong central source is +.10 to +.60."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "ID, AGE, N. The printed quantity is a relative rise in mean or median numeric error (+19%, +32%), not a rise in a share of answers wrong; mean and median differ by 13 points, which shows the spread. No interval seen; small centralised arm; adults, numeric estimation. Reading the percentages as shares is the translation task, not the source's claim."
+    read_level: ABSTRACT
+    source_locator: "excerpt locator: +19% mean, +32% median; abstract"
+    blind: true

@@ -1,0 +1,317 @@
+{
+ "cone": [
+  "attribution-persistence",
+  "chunking",
+  "cognitive-load",
+  "coupling",
+  "discrimination",
+  "effort-state",
+  "familiarity-recognition",
+  "item-memory",
+  "lesson-attachment",
+  "memory-forgetting",
+  "misconceptions",
+  "observation-measurement",
+  "option-elimination",
+  "peer-help-networks",
+  "response-and-within-task-learning",
+  "spacing",
+  "state-estimation",
+  "task-class-rich-tasks",
+  "transfer-span"
+ ],
+ "critical_subsystems": [
+  "answering",
+  "effort",
+  "estimation",
+  "memory",
+  "misconceptions",
+  "observation",
+  "structure"
+ ],
+ "gated": {
+  "AT1_d": [
+   "attribution-persistence"
+  ],
+  "AT3_beta": [
+   "attribution-persistence"
+  ],
+  "AT3_quit": [
+   "attribution-persistence",
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "AT4_r": [
+   "attribution-persistence",
+   "observation-measurement",
+   "spacing",
+   "state-estimation"
+  ],
+  "AT5_d": [
+   "attribution-persistence",
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "B1_test": [
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "D1_interactivity": [
+   "cognitive-load",
+   "coupling",
+   "memory-forgetting",
+   "observation-measurement",
+   "spacing",
+   "state-estimation"
+  ],
+  "D1_trap": [
+   "misconceptions",
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "G2_partial": [
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "G3_pap": [
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "G4_map": [
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "G4_skip": [
+   "memory-forgetting",
+   "observation-measurement",
+   "spacing",
+   "state-estimation"
+  ],
+  "G4_wa": [
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "H1_bottom_1101b": [
+   "familiarity-recognition",
+   "observation-measurement",
+   "peer-help-networks",
+   "spacing",
+   "state-estimation"
+  ],
+  "H1_top_1101b": [
+   "memory-forgetting",
+   "observation-measurement",
+   "peer-help-networks",
+   "spacing",
+   "state-estimation"
+  ],
+  "IAFM_delta": [
+   "adopted for flight 1 by an earlier decision"
+  ],
+  "IAFM_delta_positive": [
+   "adopted for flight 1 by an earlier decision"
+  ],
+  "IAFM_theta": [
+   "adopted for flight 1 by an earlier decision"
+  ],
+  "IAFM_theta_below_mastery": [
+   "adopted for flight 1 by an earlier decision"
+  ],
+  "IL1_d1": [
+   "discrimination",
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "KPa_intuitive": [
+   "familiarity-recognition",
+   "misconceptions",
+   "observation-measurement",
+   "option-elimination",
+   "spacing",
+   "state-estimation"
+  ],
+  "KPg_gap": [
+   "coupling",
+   "memory-forgetting",
+   "misconceptions",
+   "observation-measurement",
+   "spacing",
+   "state-estimation"
+  ],
+  "LA_diff": [
+   "familiarity-recognition",
+   "memory-forgetting",
+   "observation-measurement",
+   "spacing",
+   "state-estimation"
+  ],
+  "LA_r": [
+   "familiarity-recognition",
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "LC_rho": [
+   "familiarity-recognition",
+   "misconceptions",
+   "observation-measurement",
+   "response-and-within-task-learning",
+   "state-estimation"
+  ],
+  "LF_rt": [
+   "coupling",
+   "memory-forgetting",
+   "observation-measurement",
+   "response-and-within-task-learning",
+   "spacing",
+   "state-estimation"
+  ],
+  "M4_density": [
+   "observation-measurement",
+   "peer-help-networks",
+   "state-estimation"
+  ],
+  "N2_bottom": [
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "NWa_r": [
+   "coupling",
+   "observation-measurement",
+   "spacing",
+   "state-estimation"
+  ],
+  "P10_spurt": [
+   "chunking",
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "P10_var_ratio": [
+   "chunking",
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "P1_gain_1101b": [
+   "attribution-persistence",
+   "chunking",
+   "lesson-attachment",
+   "observation-measurement",
+   "peer-help-networks",
+   "response-and-within-task-learning",
+   "state-estimation"
+  ],
+  "P1_share_1101b": [
+   "lesson-attachment",
+   "observation-measurement",
+   "response-and-within-task-learning",
+   "state-estimation"
+  ],
+  "P3_d10": [
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "P4_expert": [
+   "attribution-persistence",
+   "cognitive-load",
+   "coupling",
+   "memory-forgetting",
+   "observation-measurement",
+   "spacing",
+   "state-estimation",
+   "transfer-span"
+  ],
+  "P4_novice": [
+   "cognitive-load",
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "P7_level_ratio": [
+   "effort-state",
+   "observation-measurement",
+   "peer-help-networks",
+   "response-and-within-task-learning",
+   "spacing",
+   "state-estimation"
+  ],
+  "P8_pre_gain": [
+   "lesson-attachment",
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "P8_pre_post": [
+   "attribution-persistence",
+   "coupling",
+   "observation-measurement",
+   "spacing",
+   "state-estimation"
+  ],
+  "RE2": [
+   "effort-state"
+  ],
+  "RF1_d": [
+   "misconceptions",
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "TF_ratio": [
+   "observation-measurement",
+   "option-elimination",
+   "state-estimation",
+   "transfer-span"
+  ],
+  "TG_routine": [
+   "observation-measurement",
+   "state-estimation",
+   "transfer-span"
+  ],
+  "TK_trap": [
+   "misconceptions",
+   "observation-measurement",
+   "state-estimation"
+  ],
+  "V8E4_PF2_value_direct": [
+   "effort-state"
+  ],
+  "V8E_r_effort_pre": [
+   "effort-state"
+  ],
+  "V8F_TE1_r_effort_score": [
+   "effort-state"
+  ],
+  "V8F_TE3_effort_given_sc": [
+   "effort-state"
+  ],
+  "Z3_increase": [
+   "attribution-persistence",
+   "cognitive-load",
+   "observation-measurement",
+   "peer-help-networks",
+   "spacing",
+   "state-estimation"
+  ]
+ },
+ "report_only": {
+  "BF1_context": "owned by motivation only: self-concept-comparison",
+  "BF2_ratio": "owned by motivation only: self-concept-comparison",
+  "DC1_near": "owned by motivation only: self-concept-comparison",
+  "DC2_far": "owned by motivation only: self-concept-comparison",
+  "DC2_gap": "owned by motivation only: self-concept-comparison",
+  "DC3_far_ratio": "owned by motivation only: self-concept-comparison",
+  "DC3_near_ratio": "owned by motivation only: self-concept-comparison",
+  "DC4_near_minus_far": "owned by motivation only: self-concept-comparison",
+  "DV1_r_maths_verbal": "owned by motivation only: self-concept-comparison",
+  "P2-SC": "owners outside the cone: none",
+  "RE1": "owned by motivation only: self-concept-comparison",
+  "RE4_coef": "owned by motivation only: self-concept-comparison",
+  "RE4_r": "owned by motivation only: self-concept-comparison",
+  "V8E2_r_sc_pre": "owned by motivation only: self-concept-comparison",
+  "V8E5_effort_on_value_given_sc": "report-only by decision: earlier decisions (Grade 9 source read on readouts)",
+  "V8E6_VS6_within_ar": "owned by motivation only: value-achievement",
+  "V8E_C2_class_support": "owned by motivation only: value-achievement",
+  "V8E_ach_to_value": "owned by motivation only: value-achievement",
+  "V8E_r_P_value_within_a70": "owned by motivation only: value-achievement",
+  "V8E_r_value_beta": "owned by motivation only: value-achievement",
+  "V8E_r_value_pre": "owned by motivation only: value-achievement",
+  "V8E_stab_value": "owned by motivation only: value-achievement",
+  "V8F_EY4_within_r": "owned by motivation only: value-achievement"
+ }
+}

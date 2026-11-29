@@ -1,0 +1,268 @@
+# The held-out budget: simulator seeds and real corpora (PROCESS 39). One checked registry, 10 Nov 2026.
+#
+# It replaces the two ledgers a working note not in this repository carried since 2 Nov (its "Seeds" line in section 2 and its "Held-out corpora"
+# table), which had fallen behind the decision log, and the corpus lists that shared/semisynth.py and
+# data/data-sources.json kept beside them. Readers: shared/semisynth.py (its SPENT and HELD_OUT come from `corpora`),
+# data/data_sources.py (--check, and the budget line on each source in DATA-SOURCES.md), the unpinned flight loaders
+# (flight2_answerability.py, reflight_structure.py). The pinned flight code (flight2.PINNED) keeps its own constants and
+# is not edited while flight 2 is open.
+#
+#     python3 shared/holdout.py --check      vocabulary, ranges, evidence paths, source ids, seeds named in code
+#     python3 shared/holdout.py              the budget as a table
+#
+# Update it in the commit that reserves, spends or burns anything, and say which decision did it (`ref`). A state that
+# cannot be established from a file is `not-established`, never a guess.
+#
+# States. Seeds: spent (an outcome on them has been read by a counted or development use), burned (computed for a
+# counted test and discarded unread; not reused without a recorded decision), reserved (named by a registration, not yet
+# run), named (proposed by a draft, not reserved), free (no recorded use), not-established.
+# Corpora: untouched (no outcome read), reserved (for a named flight; no outcome read), spent (outcomes read by a flight
+# or a dry run), not-established. `sealed: true` marks a reserved part that a decision says may not be opened at all
+# until the maintainer lifts it.
+
+seeds:
+  namespace: world.py / patterns.py --seed (the whole-learner simulator). Other generators (flight1_bridge06.planted_world,
+    the memory-recovery and grey-box worlds, semisynth.draw) number their own seeds and are not in this ledger.
+  calibration_pool: [0, 1, 2, 3, 4, 9]
+  ranges:
+    - first: 0
+      last: 31
+      state: spent
+      use: "development, calibration and early counted tests (v8e4 on 14-18, v8e5 on 23-27)"
+      evidence: [out/v8e4-RESULT.json, out/v8e5-RESULT.json]
+      basis: 'a working note not in this repository seeds line (2 Nov): spent 0-31'
+    - first: 32
+      last: 36
+      state: spent
+      use: "v8f-r5 counted tests (NOT ADOPTED)"
+      evidence: [out/v8f-r5-RESULT.json]
+      basis: 'work queue listed 32-36 as reserved for v8f; the r5 RESULT records the run'
+    - first: 37
+      last: 41
+      state: spent
+      use: 'v8f-r6 counted tests on 37-41; 37-40 also for the state estimator only (traces/estimator_recovery.md C.5 and
+             Part I)'
+      evidence: [out/v8f-r6-RESULT.json, traces/estimator_recovery.md]
+      basis: 'work queue listed 41 as unspent; the r6 RESULT records it as counted'
+    - first: 42
+      last: 46
+      state: spent
+      use: "v8f-r7 counted tests"
+      evidence: [out/v8f-r7-RESULT.json]
+    - first: 47
+      last: 51
+      state: spent
+      use: "v8g-c1 counted tests"
+      evidence: [out/v8g-c1-RESULT.json]
+    - first: 52
+      last: 56
+      state: spent
+      use: "v8g-c2 counted tests"
+      evidence: [out/v8g-c2-RESULT.json]
+    - first: 57
+      last: 61
+      state: spent
+      use: "v8g-c3 counted tests"
+      evidence: [out/v8g-c3-RESULT.json]
+      basis: "score.IL1_SPENT_SEEDS lists 32-61 as spent"
+    - first: 62
+      last: 66
+      state: spent
+      use: "flight 1's counted pre-flight registration, attempt 2"
+      evidence: [out/flight1-preflight-a2-RESULT.json, reviews/2026-11-05-flight1-preflight.md]
+    - first: 67
+      last: 71
+      state: burned
+      use: 'staged overlay 1''s counted batch: computed sealed and discarded unread when I2 failed (work queue said the
+             outputs sat on the counted machines'' branches; on 10 Nov those hold only a machine self-check)'
+      evidence: [out/overlay1-counted-DISCARDED.json]
+    - first: 72
+      last: 76
+      state: spent
+      use: 'staged overlay 1b''s counted batch'
+      evidence: [out/overlay1b-RESULT.json, reviews/2026-11-06-overlay1b-registration.md]
+    - first: 77
+      last: 81
+      state: spent
+      use: "the bundle pre-flight's counted simulator batch (GO)"
+      evidence: [out/preflight2-RESULT.json, reviews/2026-11-06-bundle-preflight-registration.md]
+      basis: 'work queue still listed them as reserved and unread'
+    - first: 82
+      last: 86
+      state: named
+      use: "named, not reserved, by the S pre-stage draft; no output on them is in out/"
+      evidence: [reviews/2026-11-06-prestage-S.md]
+      basis: "whether any run outside out/ used them is not established"
+    - first: 87
+      last: 91
+      state: spent
+      use: 'IL3''s counted run, route B: spent for IL1 and IL3 only; no other statistic exists on them'
+      evidence: [out/il3-counted-RESULT.json, reviews/2026-11-06-il3-counted-registration.md]
+    - first: 92
+      last: 96
+      state: spent
+      use: 'rival_coupling_widebox confirmation (targets session, 10 Nov)'
+      ref: 'an earlier decision'
+      basis: 'reserved for the state-estimator benchmark''s section 6.2 c worlds until the targets session ran its wide-box
+               refit confirmation on them (branch a working branch, in an earlier commit, out/rival-coupling-widebox/RESULT.json,
+               not on main when this line was written); the benchmark moved to 97-101 (fix round, 11 Nov). Nothing of
+               the benchmark ran on 92-96'
+    - first: 97
+      last: 101
+      state: reserved
+      use: "the state-estimator benchmark's counted simulator worlds (its DESIGN section 6.2 c: matched-form, mismatched-form, null and ability-shuffled worlds share these five seeds as twins), moved here from 92-96 when those were spent (11 Nov); nothing has run on them"
+      evidence: ['the state-estimator benchmark', 'the state-estimator benchmark']
+      ref: 'an earlier decision'
+      basis: "DESIGN section 12 condition 3 and section 7; 97 was the first free seed on 11 Nov"
+    - first: 102
+      last: 106
+      state: reserved
+      use: "the simulator target registration's counted age runs (age_runs.COUNTED_SEEDS: three cycles x five seeds); nothing has run on them"
+      evidence: ['model/reviews/2026-11-11-simulator-targets-registration.md']
+      ref: 'an earlier decision'
+      basis: 'the registration review searched main, every remote branch, out/ and the working copy on 11 Nov and found
+               no file or job on 102-106 (only memory-recovery''s own namespace, 106-110, and the benchmark''s test refusing
+               simulator seed 102); reserved in the commit that makes the registration final, before any job is queued
+               (C9)'
+    - first: 107
+      last: 117
+      state: free
+      use: 'free for any counted test (the wide-box study''s never-run rig seeds 97-117 were never reserved here; a working
+             note not in this repository section 4)'
+      basis: 'carried from the 10 Nov search; the targets work queue (section 4) records nothing run on 97-117 beyond
+               the reservations above'
+    - first: 118
+      last: 132
+      state: spent
+      use: 'P8_pre_post spacing test with Amendment 2 (rival_spacing_p8.py frozen an earlier commit; rival_spacing_p8_amend2.py),
+             registered and run 12 Nov (Denver): counted 118-127 (frozen arms and matched arms), GO confirmation 128-132;
+             result committed'
+      evidence: ['model/out/spacing-p8/RESULT.json', 'model/out/spacing-p8/RESULT-amend2.json']
+      ref: 'an earlier decision'
+      basis: "the counted run scored once on these seeds (registration-amend2.json; no replacement used)"
+    - first: 133
+      last: 137
+      state: free
+      use: "released: the P8 replacement pool's unused seeds (no phase needed a replacement; 136-137 were never in any role)"
+      ref: 'an earlier decision'
+      basis: "RESULT.json replacements 0; frozen section 9 releases unused pool seeds once the result is committed"
+    - first: 138
+      last: 147
+      state: spent
+      use: "P8 Amendment 2 matched arms (full_q0, space_off_q0y, two yoked rival A points), seeds 11-20 of N_MATCHED 20"
+      evidence: ['model/out/spacing-p8/RESULT-amend2.json']
+      ref: 'an earlier decision'
+      basis: "the matched phase scored once on these seeds"
+    - first: 148
+      last: 177
+      state: reserved
+      use: 'AT4_r attribution test (rival_attribution_rc.py, frozen an earlier commit; registered at an earlier commit):
+             counted 148-157; 158-177 held for a re-run of a voided or incomplete phase only, by a recorded decision'
+      evidence: ['model/out/rival-attribution-rc/registration.json']
+      ref: 'an earlier decision'
+      basis: "registration.json decision (c); nothing had run on them (out/audit/at4r-p8-register-2026-11-11.md; the test's own seed scan, section 8b)"
+    - first: 178
+      last: null
+      state: free
+      use: "next free seed for any counted test"
+      basis: "carried from the 10 Nov search (no use of 92 or above in whole-model scripts, jobs, out/ file names, RESULT files or registrations; sealed outputs and worker branches not searched); 92-96 were since spent on a worker branch (above), so worker branches are not covered by this line"
+
+corpora:
+  - id: assist17
+    source: assist-longitudinal
+    can_test: next answers, short-gap retention
+    state: spent
+    by: 'the dry run and the pipeline check (a separate study, kt-pipeline-check)'
+    evidence: ['a separate study']
+  - id: bridge06
+    source: kddcup2010-bridge06
+    file_stem: bridge_to_algebra_2006_2007
+    label: KDD Cup Bridge to Algebra 2006-07 train
+    can_test: next answers, short-gap retention
+    state: spent
+    by: flight 1, 5 Nov 2026
+    ref: 'an earlier decision'
+    evidence: ['a separate study']
+  - id: algebra0607
+    source: kddcup2010-algebra0607
+    file_stem: algebra_2006_2007
+    label: KDD Cup Algebra I 2006-07 train
+    can_test: next answers, retention
+    split: reflight_split.py rule v1, by learner, before any outcome was read (out/reflight-split-structure.json)
+    parts:
+      - part: A
+        size: 647 learners, 1,071,313 raw rows
+        state: spent
+        by: the re-flight of flight 1 (REFLIGHT NEXT ANSWERS PASSED), 6 Nov 2026
+        ref: 'an earlier decision'
+        evidence: [out/reflight-RESULT.json]
+      - part: B
+        size: 691 learners, 1,199,071 raw rows
+        state: spent
+        by: 'flight 2 (verdict RETENTION PASSED, read 19 Nov 2026; secondaries read the same day); the generalisation
+              study may use it as its level-1 test set'
+        ref: 'an earlier decision'
+        evidence: [out/flight2-RESULT.json, out/flight2-secondaries-RESULT.json]
+  - id: assist2012
+    source: assist2012
+    can_test: not established in this ledger (flight 3's scope is set in flight.yaml)
+    state: reserved
+    by: 'flight 3'
+    ref: 'an earlier decision'
+    note: 'disputed. Six earlier studies read its outcomes before it was reserved, and own check is open (out/audit/retention-blocker-2026-11-07.md;
+            OVERVIEW.md section 8). No file stem is listed, so shared/semisynth.py does not refuse it by name.'
+  - id: algebra0506
+    file_stem: algebra_2005_2006
+    label: KDD Cup Algebra I 2005-06 train
+    can_test: next answers, retention (smaller)
+    state: untouched
+  - id: algebra0809
+    file_stem: algebra_2008_2009
+    label: KDD Cup Algebra 2008-09 train
+    size: 3.1 GB
+    can_test: next answers, retention
+    state: untouched
+  - id: bridge0809
+    file_stem: bridge_to_algebra_2008_2009
+    label: KDD Cup Bridge to Algebra 2008-09 train
+    size: 5.7 GB
+    can_test: next answers, retention
+    state: untouched
+  - id: edmcup2023
+    source: edmcup2023
+    label: EDM Cup 2023 (ASSISTments)
+    can_test: next answers (first responses per problem log), day-scale gaps
+    state: spent
+    by: the mastery-specific and effort-attention studies (outcomes read); no knowledge-tracing model fitted and no E3 design choice made on it (state-estimator benchmark DATA.md, row 4)
+    ref: 'an earlier decision'
+    evidence: ['a separate study', 'a separate study']
+    note: 'the state-estimator benchmark''s out-of-sample corpus for E3 (its DESIGN section 1); every outcome of that
+            benchmark on it is published, as the ASSISTments terms require'
+  - id: junyi2020
+    source: junyi2020
+    label: Junyi Academy learning activity 2018-19 ("Junyi 2020")
+    can_test: day-scale gaps only (98.9% of rows tie on a 15-minute grid)
+    state: spent
+    by: the retention floor (outcomes read); no knowledge-tracing model fitted on it
+    evidence: ['a separate study']
+    note: deferred from the state-estimator benchmark (its DESIGN section 2.1); no route to it from this container
+  - id: xes3g5m
+    source: xes3g5m
+    label: XES3G5M (TAL Education)
+    can_test: next answers, within-session structure, new learners and new items (level 2)
+    state: reserved
+    by: the generalisation study's level-2 primary test corpus, scored once after the level-2 plan is committed (David, 19 Nov 2026); nothing else may spend it
+    ref: 'an earlier decision'
+    evidence: ['a separate study', 'model/generalisation/PREREGISTRATION-DRAFT.md']
+    note: 'not untouched. The residual-structure study read its outcomes on 27 Sep 2026, and the D1_trap and D1_interactivity
+            targets read its items; no state model has been tuned or scored on it, and David ruled that those unconnected
+            reads do not spend it for this study. Licence MIT (its paper, section 3.1). No hint field.'
+  - id: slepemapy
+    source: slepemapy
+    label: slepemapy.cz adaptive geography practice (Masaryk University)
+    can_test: next answers, retention, new learners and new items (level 2, far transfer)
+    state: reserved
+    by: the generalisation study's level-2 secondary test corpus, scored once after the level-2 plan is committed
+    ref: 'an earlier decision'
+    evidence: ['model/generalisation/PREREGISTRATION-DRAFT.md']
+    note: ODbL + DbCL. Geography, not mathematics; adaptive item choice; no hint field.

@@ -1,0 +1,56 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-17 04:44:10.900219043 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-17 04:44:11.069590302 +0000
+@@ -740,6 +740,15 @@
+ # (with_option). 0 reproduces the base exactly.
+ MISVAR = 0
+ GOAL_SCALE = 0.3  # v5b2: one scale on every motivation-to-behaviour link, calibrated on G1 (see README)
++# GOAL_SCALE_GB (fix-queue rows 50 and 6): the goal-behaviour links alone (effort, skip, optional practice, careless,
++# harvest); < 0 = GOAL_SCALE (bit-identical). GOAL_SCALE_GB 0 is the narrow no-goals arm (ablation-specs s2); help,
++# gaming onset, quitting's Q_MAP and the board keep GOAL_SCALE.
++GOAL_SCALE_GB = -1.0
++
++
++def _part(v, shared):
++    """A split constant (rows 27, 50, 134): v, or the shared constant where v < 0."""
++    return shared if v < 0 else v
+ 
+ 
+ def comp(d: int, q: int) -> int:
+@@ -1665,7 +1674,7 @@
+     g = goals(w, idx, d)
+     mot = v8e2_motive(w, idx, d) if V8E2 else 0.5 * w.value[idx, d]
+     tau = (mot + 0.4 * w.pi[idx] + w.incentive[w.cls[idx]] + w.state[idx] + w.engage[idx]
+-           + GOAL_SCALE * (0.2 * g[:, MAP] + 0.1 * g[:, PAP] - 0.15 * g[:, WA] - 0.05 * g[:, PAV])
++           + _part(GOAL_SCALE_GB, GOAL_SCALE) * (0.2 * g[:, MAP] + 0.1 * g[:, PAP] - 0.15 * g[:, WA] - 0.05 * g[:, PAV])
+            + IDC * w.ident[idx, d] * (1 - w.yesterday_acc[idx, d]) - w.helpless[idx, d]
+            + w.rng.normal(scale=DAILY_SD, size=len(idx)))
+     if V8E4:  # identity x difficulty, both centred (Oyserman); arithmetic order as the pre-check, so it restates exactly
+@@ -1932,8 +1941,8 @@
+         w.gaming[idx[on], d] -= 1
+         k_c = np.where(is_short, np.maximum(k_short, 0), 0)
+         automated = is_short & (w.theta[idx, k_c] / L[idx, k_c] > auto_at(ROLE_AUTO_BEHAV))
+-        careless = ~on & automated & (w.rng.random(n) < CARELESS * np.exp(GOAL_SCALE * CARELESS_PAP * g[:, PAP]))
+-        harvest = ~on & ~careless & (w.rng.random(n) < 1 / (1 + np.exp(-(HARV_BASE + w.harv_disp[idx] + GOAL_SCALE * (HARV_WA * g[:, WA]
++        careless = ~on & automated & (w.rng.random(n) < CARELESS * np.exp(_part(GOAL_SCALE_GB, GOAL_SCALE) * CARELESS_PAP * g[:, PAP]))
++        harvest = ~on & ~careless & (w.rng.random(n) < 1 / (1 + np.exp(-(HARV_BASE + w.harv_disp[idx] + _part(GOAL_SCALE_GB, GOAL_SCALE) * (HARV_WA * g[:, WA]
+                                                                           + HARV_PAP * g[:, PAP] - HARV_MAP * g[:, MAP])))))
+         protest = ~on & ~careless & ~harvest & (w.rng.random(n) < 1 / (1 + np.exp(-(PROT_BASE - PROT_K * bel_logit(w)[idx, d]))))
+         on, careless, harvest, protest = on & free, careless & free, harvest & free, protest & free
+@@ -2081,7 +2090,7 @@
+     for d in TAUGHT:
+         base = 2 + 2 * (w.yesterday_acc[:, d] < 0.55)
+         g = goals(w, np.arange(n), d)
+-        skip_logit = (SKIP_BASE + GOAL_SCALE * (SKIP_WA * g[:, WA] + SKIP_PAV * g[:, PAV] - SKIP_MAP * g[:, MAP])
++        skip_logit = (SKIP_BASE + _part(GOAL_SCALE_GB, GOAL_SCALE) * (SKIP_WA * g[:, WA] + SKIP_PAV * g[:, PAV] - SKIP_MAP * g[:, MAP])
+                       - BEL_SKIP * (belonging(w)[:, d] - 0.5))
+         if V8E2:
+             skip_logit = skip_logit - V8E2_SKIP * w.value[:, d] / w.value[:, d].std()
+@@ -2089,7 +2098,7 @@
+         skip = w.rng.binomial(base, p_skip)
+         w.assigned[:, d] += base
+         w.skipped[:, d] += skip
+-        opt_logit = GOAL_SCALE * (0.4 * g[:, MAP] - 0.4 * g[:, WA])
++        opt_logit = _part(GOAL_SCALE_GB, GOAL_SCALE) * (0.4 * g[:, MAP] - 0.4 * g[:, WA])
+         if V8E2:
+             opt_logit = opt_logit + (V8E5_OV * w.value[:, d] / w.value[:, d].std()
+                                      + V8E5_OS * w.beta[:, d] / w.beta[:, d].std() if V8E5

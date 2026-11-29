@@ -1,0 +1,2786 @@
+{
+ "design": "c-third-grade-leaderboard",
+ "title": "Third graders, above-grade content, leaderboard and timed checks",
+ "label": "DESCRIPTIVE SIMULATION ON SPENT DEVELOPMENT SEEDS; NOT A VALIDATED PREDICTION",
+ "product_safe": false,
+ "harness": {
+  "version": "v1 (12 Nov 2026)",
+  "lesson_path": "curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used",
+  "check": "workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table",
+  "restudy": "workarounds.restudy: W.restudy plus one practice item's study stability (approximation)",
+  "hints_off": "workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True"
+ },
+ "engine": "component",
+ "reference": "no_leaderboard",
+ "start": {
+  "year": 1,
+  "day": 46,
+  "targets_from": 2,
+  "targets": [
+   2,
+   3
+  ],
+  "window_school_days": 43
+ },
+ "population": {
+  "age_years": [
+   8,
+   9
+  ],
+  "subject": "mathematics",
+  "setting": "class_led",
+  "language_of_instruction": "English",
+  "prior_attainment": "mixed",
+  "content_vs_grade": "above",
+  "prior_spread": "wide",
+  "cohort_size": "large",
+  "ell_share": "unknown",
+  "delayed_checks_planned": "no",
+  "sequencing_control": "system",
+  "feedback_available": "immediate",
+  "motivation_orientation": "unknown",
+  "task_interest": null,
+  "stakes": "low",
+  "goal_horizon": "unknown",
+  "stereotype_threat_context": null,
+  "anxiety": "unknown",
+  "self_efficacy": "unknown",
+  "reading_level": "unknown"
+ },
+ "assumed": [
+  {
+   "field": "prior_attainment",
+   "value": "mixed",
+   "source": "the simulated cohort as built (world.build); no TIMSS/PISA/ECLS-K norm is mapped onto it yet"
+  },
+  {
+   "field": "prior_spread",
+   "value": "wide",
+   "source": "the simulated cohort as built"
+  },
+  {
+   "field": "ell_share",
+   "value": "unknown",
+   "source": "not represented"
+  },
+  {
+   "field": "motivation_orientation",
+   "value": "unknown",
+   "source": "narrative: no check run when unknown (roadmap section 3)"
+  },
+  {
+   "field": "anxiety",
+   "value": "unknown",
+   "source": "not represented"
+  },
+  {
+   "field": "self_efficacy",
+   "value": "unknown",
+   "source": "the cohort's own self-concept spread"
+  },
+  {
+   "field": "prior_attainment (on this content)",
+   "value": "novice",
+   "source": "content above grade with prior attainment unanswered (the alignment checker's one derivation); in the simulator it is the above-grade knowledge scaling, and outputs stay on the whole class"
+  }
+ ],
+ "out_of_range": [],
+ "range_uncertainty": {
+  "rule": "interim rule (fix-queue row 107): a design outside the calibrated range is run, capped at level 0, and reports its distance from the range per axis; the distance grades the extrapolation and is not converted into an interval (no source sizes it); builds that remove it: row 48 (age), hole facts-paradigm-proxy (domain)",
+  "in_range": true,
+  "age": {
+   "asked": [
+    8,
+    9
+   ],
+   "calibrated": [
+    8,
+    11
+   ],
+   "years_below": 0,
+   "years_above": 0,
+   "distance_years": 0,
+   "midpoint_distance_years": 0,
+   "share_of_ages_outside": 0.0,
+   "text": "inside the calibrated ages"
+  },
+  "domain": {
+   "asked": "mathematics",
+   "tier": 0,
+   "of": 3,
+   "tier_label": "school maths (calibrated)",
+   "text": "domain tier 0 of 3: school maths (calibrated)"
+  }
+ },
+ "worlds": {
+  "base": {
+   "status": "clean",
+   "note": "world.py defaults at HEAD",
+   "counted": true
+  },
+  "space_off": {
+   "status": "clean",
+   "note": "consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting)",
+   "counted": true
+  },
+  "space_v7f": {
+   "status": "clean",
+   "note": "the v7f rival spacing rule (consolidate.ABLATIONS)",
+   "counted": true
+  },
+  "kc_half_short": {
+   "status": "parameter",
+   "note": "KC_HALF / 2. constants.yaml flags KC_HALF wrong-quantity, abstract-only, off-population; the halving is a judgement, not a range from a source",
+   "counted": true
+  },
+  "kc_half_long": {
+   "status": "parameter",
+   "note": "KC_HALF x 2 (same caveat)",
+   "counted": true
+  },
+  "sp_g2_low": {
+   "status": "parameter",
+   "note": "SP_G2 is unsourced (constants.yaml: judgement, citation NONE); 1 and 3 bracket the default 2 by judgement",
+   "counted": true
+  },
+  "sp_g2_high": {
+   "status": "parameter",
+   "note": "as sp_g2_low",
+   "counted": true
+  },
+  "no_forgetting": {
+   "status": "broken",
+   "note": "ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range",
+   "counted": false
+  },
+  "no_retrieval_bonus": {
+   "status": "clean",
+   "note": "ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS)",
+   "counted": true
+  },
+  "no_item_memory": {
+   "status": "clean",
+   "note": "clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost",
+   "counted": true
+  },
+  "no_lesson_attachment": {
+   "status": "clean",
+   "note": "clean_switches.py (ENC_FLOOR 1, BETA_LAMBDA 0): every lesson encoded, every half-life KC_HALF",
+   "counted": true
+  },
+  "no_anchor_encoding": {
+   "status": "incomplete",
+   "note": "rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation",
+   "counted": true
+  },
+  "no_growth_coupling": {
+   "status": "clean",
+   "note": "rival_coupling_cc.install GC 0 (discrimination v2): limit() = k_tilde; the clean coupling arm (consolidate's no_coupling .05 also rescales lesson anchoring)",
+   "counted": true
+  },
+  "no_goals": {
+   "status": "over-broad",
+   "note": "shared with help-seeking-gaming; also cuts Q_MAP (quitting) and VIS_PAP (board); incomplete (explain gate, agentic engagement)",
+   "counted": true
+  },
+  "no_self_concept_comparison": {
+   "status": "clean",
+   "note": "ablation-specs section 1 (not yet in consolidate.ABLATIONS)",
+   "counted": true
+  },
+  "no_board_norm": {
+   "status": "sensitivity",
+   "note": "this evaluator's lever-specific null: the board's two channels off; not an ablation of record",
+   "counted": true
+  },
+  "no_quitting": {
+   "status": "sensitivity",
+   "note": "this evaluator's dose check: quit chance ~0 everywhere (Q0 -50), so every arm gets its planned practice (not a plausible world: shown, never counted in a range); separates a design's effect from practice lost to quitting (restudy cannot quit at all)",
+   "counted": false
+  },
+  "above_mild": {
+   "status": "parameter",
+   "note": "content above grade, milder (knowledge of the targets x .8)",
+   "counted": true
+  },
+  "above_severe": {
+   "status": "parameter",
+   "note": "content above grade, more severe (x .4)",
+   "counted": true
+  }
+ },
+ "run": {
+  "n_learners": 400,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "jobs": 57,
+  "cpu_seconds": 311.4
+ },
+ "decision_check": "delayed_7",
+ "checks": {
+  "end_day": 11,
+  "delayed_days": [
+   7,
+   30
+  ],
+  "format": "mc",
+  "mc_options": 4,
+  "decision_check": "delayed_7"
+ },
+ "outputs": {
+  "immediate": {
+   "label": "immediate check (proportion correct, 40 fresh items on the target skills)",
+   "arms": {
+    "no_leaderboard": {
+     "base": 0.5998749999999999,
+     "base_seed_sd": 0.010072975913303868,
+     "range": [
+      0.5872291666666667,
+      0.6405625
+     ],
+     "per_world": {
+      "base": 0.5998749999999999,
+      "space_off": 0.5972291666666667,
+      "space_v7f": 0.5954791666666667,
+      "kc_half_short": 0.5979375,
+      "kc_half_long": 0.597125,
+      "sp_g2_low": 0.599875,
+      "sp_g2_high": 0.597125,
+      "no_forgetting": 0.6039375,
+      "no_retrieval_bonus": 0.6305833333333334,
+      "no_item_memory": 0.5872291666666667,
+      "no_lesson_attachment": 0.6405625,
+      "no_anchor_encoding": 0.5978125,
+      "no_growth_coupling": 0.6026458333333333,
+      "no_goals": 0.5993125,
+      "no_self_concept_comparison": 0.5984166666666667,
+      "no_board_norm": 0.5998749999999999,
+      "no_quitting": 0.6002500000000001,
+      "above_mild": 0.6087083333333334,
+      "above_severe": 0.5896458333333333
+     },
+     "level": 1
+    },
+    "leaderboard": {
+     "base": 0.5978333333333333,
+     "base_seed_sd": 0.014340901587185267,
+     "range": [
+      0.5901666666666666,
+      0.6418958333333333
+     ],
+     "per_world": {
+      "base": 0.5978333333333333,
+      "space_off": 0.597625,
+      "space_v7f": 0.5947708333333334,
+      "kc_half_short": 0.5984375000000001,
+      "kc_half_long": 0.6020833333333334,
+      "sp_g2_low": 0.6000625,
+      "sp_g2_high": 0.5940416666666666,
+      "no_forgetting": 0.6032708333333333,
+      "no_retrieval_bonus": 0.6322708333333334,
+      "no_item_memory": 0.5946875,
+      "no_lesson_attachment": 0.6418958333333333,
+      "no_anchor_encoding": 0.5984166666666667,
+      "no_growth_coupling": 0.6055625,
+      "no_goals": 0.5980000000000001,
+      "no_self_concept_comparison": 0.5960833333333334,
+      "no_board_norm": 0.5998749999999999,
+      "no_quitting": 0.5986875,
+      "above_mild": 0.60925,
+      "above_severe": 0.5901666666666666
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "leaderboard": {
+     "vs": "no_leaderboard",
+     "base_diff": -0.002041666666666645,
+     "base_diff_seed_se": 0.0025552064224072194,
+     "direction": "unclear (within 2 seed SE)",
+     "range": [
+      -0.0030833333333333637,
+      0.007458333333333345
+     ],
+     "share_worlds_agreeing": 0.29411764705882354,
+     "share_worlds_positive": 0.6470588235294118,
+     "per_world": {
+      "base": -0.002041666666666645,
+      "space_off": 0.000395833333333336,
+      "space_v7f": -0.0007083333333333108,
+      "kc_half_short": 0.0004999999999999819,
+      "kc_half_long": 0.004958333333333324,
+      "sp_g2_low": 0.0001875000000000071,
+      "sp_g2_high": -0.0030833333333333637,
+      "no_forgetting": -0.0006666666666667043,
+      "no_retrieval_bonus": 0.0016875000000000269,
+      "no_item_memory": 0.007458333333333345,
+      "no_lesson_attachment": 0.0013333333333333346,
+      "no_anchor_encoding": 0.0006041666666667019,
+      "no_growth_coupling": 0.0029166666666666785,
+      "no_goals": -0.0013124999999999758,
+      "no_self_concept_comparison": -0.0023333333333332984,
+      "no_board_norm": 0.0,
+      "no_quitting": -0.0015624999999999851,
+      "above_mild": 0.0005416666666665885,
+      "above_severe": 0.0005208333333333407
+     },
+     "level": 2,
+     "excluded_worlds": {
+      "no_forgetting": -0.0006666666666667043,
+      "no_quitting": -0.0015624999999999851
+     }
+    }
+   },
+   "by_prior_tercile": {
+    "leaderboard": {
+     "t1": {
+      "base_diff": 0.00012437810945270522,
+      "range": [
+       -0.007773631840796029,
+       0.004477611940298554
+      ]
+     },
+     "t2": {
+      "base_diff": -0.0068922305764411345,
+      "range": [
+       -0.0068922305764411345,
+       0.015288220551378462
+      ]
+     },
+     "t3": {
+      "base_diff": 0.0006265664160401233,
+      "range": [
+       -0.00939849624060148,
+       0.00670426065162899
+      ]
+     }
+    }
+   }
+  },
+  "delayed_7": {
+   "label": "check 7 days after the design ends",
+   "arms": {
+    "no_leaderboard": {
+     "base": 0.5946875,
+     "base_seed_sd": 0.009343906771260088,
+     "range": [
+      0.5818958333333334,
+      0.6356666666666667
+     ],
+     "per_world": {
+      "base": 0.5946875,
+      "space_off": 0.5934791666666667,
+      "space_v7f": 0.592125,
+      "kc_half_short": 0.5880208333333333,
+      "kc_half_long": 0.5941041666666665,
+      "sp_g2_low": 0.5945416666666666,
+      "sp_g2_high": 0.591875,
+      "no_forgetting": 0.6034583333333333,
+      "no_retrieval_bonus": 0.625125,
+      "no_item_memory": 0.5818958333333334,
+      "no_lesson_attachment": 0.6356666666666667,
+      "no_anchor_encoding": 0.5914375,
+      "no_growth_coupling": 0.5959583333333334,
+      "no_goals": 0.593375,
+      "no_self_concept_comparison": 0.5925416666666666,
+      "no_board_norm": 0.5946875,
+      "no_quitting": 0.5949583333333334,
+      "above_mild": 0.6030833333333333,
+      "above_severe": 0.584125
+     },
+     "level": 1
+    },
+    "leaderboard": {
+     "base": 0.5924999999999999,
+     "base_seed_sd": 0.013893146916735604,
+     "range": [
+      0.5845416666666666,
+      0.6373541666666667
+     ],
+     "per_world": {
+      "base": 0.5924999999999999,
+      "space_off": 0.5939583333333333,
+      "space_v7f": 0.5916041666666666,
+      "kc_half_short": 0.5880625,
+      "kc_half_long": 0.5991041666666667,
+      "sp_g2_low": 0.5940625,
+      "sp_g2_high": 0.5887291666666666,
+      "no_forgetting": 0.6026458333333333,
+      "no_retrieval_bonus": 0.6257291666666666,
+      "no_item_memory": 0.5890208333333333,
+      "no_lesson_attachment": 0.6373541666666667,
+      "no_anchor_encoding": 0.5931875,
+      "no_growth_coupling": 0.5990833333333333,
+      "no_goals": 0.5924999999999999,
+      "no_self_concept_comparison": 0.590125,
+      "no_board_norm": 0.5946875,
+      "no_quitting": 0.5933541666666666,
+      "above_mild": 0.6039166666666667,
+      "above_severe": 0.5845416666666666
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "leaderboard": {
+     "vs": "no_leaderboard",
+     "base_diff": -0.00218750000000012,
+     "base_diff_seed_se": 0.002670244995002008,
+     "direction": "unclear (within 2 seed SE)",
+     "range": [
+      -0.0031458333333333663,
+      0.007124999999999974
+     ],
+     "share_worlds_agreeing": 0.35294117647058826,
+     "share_worlds_positive": 0.5882352941176471,
+     "per_world": {
+      "base": -0.00218750000000012,
+      "space_off": 0.00047916666666666014,
+      "space_v7f": -0.0005208333333333407,
+      "kc_half_short": 4.166666666671759e-05,
+      "kc_half_long": 0.005000000000000042,
+      "sp_g2_low": -0.00047916666666666014,
+      "sp_g2_high": -0.0031458333333333663,
+      "no_forgetting": -0.0008125000000000308,
+      "no_retrieval_bonus": 0.0006041666666666279,
+      "no_item_memory": 0.007124999999999974,
+      "no_lesson_attachment": 0.0016875000000000269,
+      "no_anchor_encoding": 0.0017499999999999922,
+      "no_growth_coupling": 0.0031249999999999702,
+      "no_goals": -0.0008750000000000702,
+      "no_self_concept_comparison": -0.0024166666666666594,
+      "no_board_norm": 0.0,
+      "no_quitting": -0.0016041666666667027,
+      "above_mild": 0.0008333333333332785,
+      "above_severe": 0.0004166666666666208
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": -0.0008125000000000308,
+      "no_quitting": -0.0016041666666667027
+     }
+    }
+   },
+   "by_prior_tercile": {
+    "leaderboard": {
+     "t1": {
+      "base_diff": 0.0004975124378109874,
+      "range": [
+       -0.008084577114427968,
+       0.0047885572139303445
+      ]
+     },
+     "t2": {
+      "base_diff": -0.007393483709273248,
+      "range": [
+       -0.007393483709273248,
+       0.013972431077694228
+      ]
+     },
+     "t3": {
+      "base_diff": 0.00031328320802004317,
+      "range": [
+       -0.008521303258145338,
+       0.007205513784461178
+      ]
+     }
+    }
+   }
+  },
+  "delayed_30": {
+   "label": "check 30 days after the design ends",
+   "arms": {
+    "no_leaderboard": {
+     "base": 0.5812083333333334,
+     "base_seed_sd": 0.007939550260142874,
+     "range": [
+      0.563875,
+      0.6234791666666667
+     ],
+     "per_world": {
+      "base": 0.5812083333333334,
+      "space_off": 0.5841041666666666,
+      "space_v7f": 0.5832916666666667,
+      "kc_half_short": 0.563875,
+      "kc_half_long": 0.586,
+      "sp_g2_low": 0.579875,
+      "sp_g2_high": 0.5776041666666666,
+      "no_forgetting": 0.6018541666666667,
+      "no_retrieval_bonus": 0.6102708333333333,
+      "no_item_memory": 0.5674791666666666,
+      "no_lesson_attachment": 0.6234791666666667,
+      "no_anchor_encoding": 0.5769166666666669,
+      "no_growth_coupling": 0.5796875,
+      "no_goals": 0.5785208333333333,
+      "no_self_concept_comparison": 0.5768541666666666,
+      "no_board_norm": 0.5812083333333334,
+      "no_quitting": 0.5802916666666667,
+      "above_mild": 0.5884375,
+      "above_severe": 0.5704791666666668
+     },
+     "level": 1
+    },
+    "leaderboard": {
+     "base": 0.5773125,
+     "base_seed_sd": 0.012581763836998303,
+     "range": [
+      0.5647916666666668,
+      0.62475
+     ],
+     "per_world": {
+      "base": 0.5773125,
+      "space_off": 0.5833125,
+      "space_v7f": 0.5828125000000001,
+      "kc_half_short": 0.5647916666666668,
+      "kc_half_long": 0.5898958333333333,
+      "sp_g2_low": 0.5785208333333333,
+      "sp_g2_high": 0.5745,
+      "no_forgetting": 0.6011666666666667,
+      "no_retrieval_bonus": 0.6094166666666667,
+      "no_item_memory": 0.5747916666666667,
+      "no_lesson_attachment": 0.62475,
+      "no_anchor_encoding": 0.5783125,
+      "no_growth_coupling": 0.5819166666666667,
+      "no_goals": 0.57825,
+      "no_self_concept_comparison": 0.57475,
+      "no_board_norm": 0.5812083333333334,
+      "no_quitting": 0.5790833333333333,
+      "above_mild": 0.5893541666666667,
+      "above_severe": 0.5701041666666667
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "leaderboard": {
+     "vs": "no_leaderboard",
+     "base_diff": -0.0038958333333333575,
+     "base_diff_seed_se": 0.002760475628301029,
+     "direction": "unclear (within 2 seed SE)",
+     "range": [
+      -0.0038958333333333575,
+      0.007312499999999981
+     ],
+     "share_worlds_agreeing": 0.5294117647058824,
+     "share_worlds_positive": 0.4117647058823529,
+     "per_world": {
+      "base": -0.0038958333333333575,
+      "space_off": -0.000791666666666672,
+      "space_v7f": -0.00047916666666658614,
+      "kc_half_short": 0.0009166666666667508,
+      "kc_half_long": 0.0038958333333333206,
+      "sp_g2_low": -0.0013541666666666192,
+      "sp_g2_high": -0.0031041666666666115,
+      "no_forgetting": -0.000687499999999989,
+      "no_retrieval_bonus": -0.0008541666666666003,
+      "no_item_memory": 0.007312499999999981,
+      "no_lesson_attachment": 0.0012708333333333321,
+      "no_anchor_encoding": 0.0013958333333332629,
+      "no_growth_coupling": 0.0022291666666666896,
+      "no_goals": -0.00027083333333333126,
+      "no_self_concept_comparison": -0.0021041666666666106,
+      "no_board_norm": 0.0,
+      "no_quitting": -0.0012083333333332928,
+      "above_mild": 0.0009166666666667137,
+      "above_severe": -0.0003750000000000142
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": -0.000687499999999989,
+      "no_quitting": -0.0012083333333332928
+     }
+    }
+   },
+   "by_prior_tercile": {
+    "leaderboard": {
+     "t1": {
+      "base_diff": -0.0001865671641791411,
+      "range": [
+       -0.008457711442786101,
+       0.006094527363184055
+      ]
+     },
+     "t2": {
+      "base_diff": -0.009147869674185497,
+      "range": [
+       -0.009147869674185497,
+       0.013032581453634137
+      ]
+     },
+     "t3": {
+      "base_diff": -0.0023809523809524094,
+      "range": [
+       -0.0051378446115286636,
+       0.005263157894736896
+      ]
+     }
+    }
+   }
+  },
+  "practice_accuracy": {
+   "label": "accuracy during the design's practice",
+   "arms": {
+    "no_leaderboard": {
+     "base": 0.5376141060009065,
+     "base_seed_sd": 0.005341101814421383,
+     "range": [
+      0.5229339392156936,
+      0.6015726986322845
+     ],
+     "per_world": {
+      "base": 0.5376141060009065,
+      "space_off": 0.5379566107747812,
+      "space_v7f": 0.535053152727098,
+      "kc_half_short": 0.541170111602642,
+      "kc_half_long": 0.541740866689293,
+      "sp_g2_low": 0.5436227494641052,
+      "sp_g2_high": 0.5330250305971517,
+      "no_forgetting": 0.5433741828466093,
+      "no_retrieval_bonus": 0.5628952729640546,
+      "no_item_memory": 0.5229339392156936,
+      "no_lesson_attachment": 0.6015726986322845,
+      "no_anchor_encoding": 0.5349129279956232,
+      "no_growth_coupling": 0.5476339704445962,
+      "no_goals": 0.5513889915956001,
+      "no_self_concept_comparison": 0.5338339480670408,
+      "no_board_norm": 0.5376141060009065,
+      "no_quitting": 0.5384861111111111,
+      "above_mild": 0.5513341521567322,
+      "above_severe": 0.5295201218501623
+     },
+     "level": 1
+    },
+    "leaderboard": {
+     "base": 0.5393705792282942,
+     "base_seed_sd": 0.008806305068903654,
+     "range": [
+      0.5230432886192832,
+      0.5987593097506264
+     ],
+     "per_world": {
+      "base": 0.5393705792282942,
+      "space_off": 0.5412985643762919,
+      "space_v7f": 0.5348297310089016,
+      "kc_half_short": 0.5359118007026688,
+      "kc_half_long": 0.5399607620287926,
+      "sp_g2_low": 0.538305963633391,
+      "sp_g2_high": 0.5348236904915274,
+      "no_forgetting": 0.544479790132299,
+      "no_retrieval_bonus": 0.5651047112030071,
+      "no_item_memory": 0.5230432886192832,
+      "no_lesson_attachment": 0.5987593097506264,
+      "no_anchor_encoding": 0.5390524410500782,
+      "no_growth_coupling": 0.542403343053043,
+      "no_goals": 0.5511063725807813,
+      "no_self_concept_comparison": 0.5337859709040574,
+      "no_board_norm": 0.5376141060009065,
+      "no_quitting": 0.5364444444444444,
+      "above_mild": 0.5472010568637734,
+      "above_severe": 0.5265182302210624
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "leaderboard": {
+     "vs": "no_leaderboard",
+     "base_diff": 0.0017564732273876633,
+     "base_diff_seed_se": 0.0027768850482775,
+     "direction": "unclear (within 2 seed SE)",
+     "range": [
+      -0.005316785830714192,
+      0.004139513054455035
+     ],
+     "share_worlds_agreeing": 0.35294117647058826,
+     "share_worlds_positive": 0.35294117647058826,
+     "per_world": {
+      "base": 0.0017564732273876633,
+      "space_off": 0.0033419536015106464,
+      "space_v7f": -0.00022342171819641118,
+      "kc_half_short": -0.005258310899973195,
+      "kc_half_long": -0.0017801046605004183,
+      "sp_g2_low": -0.005316785830714192,
+      "sp_g2_high": 0.001798659894375813,
+      "no_forgetting": 0.00110560728568961,
+      "no_retrieval_bonus": 0.00220943823895244,
+      "no_item_memory": 0.0001093494035895685,
+      "no_lesson_attachment": -0.0028133888816581263,
+      "no_anchor_encoding": 0.004139513054455035,
+      "no_growth_coupling": -0.005230627391553074,
+      "no_goals": -0.0002826190148187043,
+      "no_self_concept_comparison": -4.7977162983436905e-05,
+      "no_board_norm": 0.0,
+      "no_quitting": -0.002041666666666645,
+      "above_mild": -0.004133095292958837,
+      "above_severe": -0.0030018916290999544
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": 0.00110560728568961,
+      "no_quitting": -0.002041666666666645
+     }
+    }
+   },
+   "by_prior_tercile": {}
+  },
+  "time_on_task_min": {
+   "label": "simulated minutes on practice attempts (lessons and restudy not timed)",
+   "arms": {
+    "no_leaderboard": {
+     "base": 11.18754143889745,
+     "base_seed_sd": 0.18161582258104694,
+     "range": [
+      10.611058574140072,
+      11.406392904834613
+     ],
+     "per_world": {
+      "base": 11.18754143889745,
+      "space_off": 11.24821671241356,
+      "space_v7f": 11.187944913372396,
+      "kc_half_short": 11.166742963595524,
+      "kc_half_long": 11.271925805429618,
+      "sp_g2_low": 11.16178443083995,
+      "sp_g2_high": 11.17630607210762,
+      "no_forgetting": 11.26906553558674,
+      "no_retrieval_bonus": 10.985656995129254,
+      "no_item_memory": 11.145778830917344,
+      "no_lesson_attachment": 10.611058574140072,
+      "no_anchor_encoding": 11.17859005915953,
+      "no_growth_coupling": 10.705318828187055,
+      "no_goals": 11.406392904834613,
+      "no_self_concept_comparison": 11.285378716839686,
+      "no_board_norm": 11.18754143889745,
+      "no_quitting": 12.023866545601024,
+      "above_mild": 11.06239642263121,
+      "above_severe": 11.270813881796267
+     },
+     "level": 1
+    },
+    "leaderboard": {
+     "base": 11.191200748796264,
+     "base_seed_sd": 0.17150805511719755,
+     "range": [
+      10.545984048795368,
+      11.467995729782515
+     ],
+     "per_world": {
+      "base": 11.191200748796264,
+      "space_off": 11.312990135462748,
+      "space_v7f": 11.218268276704682,
+      "kc_half_short": 11.108051594845122,
+      "kc_half_long": 11.24693691513439,
+      "sp_g2_low": 11.090013462425935,
+      "sp_g2_high": 11.233397943091061,
+      "no_forgetting": 11.304508829644982,
+      "no_retrieval_bonus": 10.906446625734368,
+      "no_item_memory": 11.161370095481473,
+      "no_lesson_attachment": 10.545984048795368,
+      "no_anchor_encoding": 11.177072455440959,
+      "no_growth_coupling": 10.756425057560206,
+      "no_goals": 11.467995729782515,
+      "no_self_concept_comparison": 11.314613168886964,
+      "no_board_norm": 11.18754143889745,
+      "no_quitting": 12.067272362194126,
+      "above_mild": 11.033378187706072,
+      "above_severe": 11.234762618324822
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "leaderboard": {
+     "vs": "no_leaderboard",
+     "base_diff": 0.003659309898814319,
+     "base_diff_seed_se": 0.007630543238263024,
+     "direction": "unclear (within 2 seed SE)",
+     "range": [
+      -0.07921036939488542,
+      0.06477342304918625
+     ],
+     "share_worlds_agreeing": 0.47058823529411764,
+     "share_worlds_positive": 0.47058823529411764,
+     "per_world": {
+      "base": 0.003659309898814319,
+      "space_off": 0.06477342304918625,
+      "space_v7f": 0.03032336333228436,
+      "kc_half_short": -0.058691368750400486,
+      "kc_half_long": -0.02498889029522881,
+      "sp_g2_low": -0.07177096841401465,
+      "sp_g2_high": 0.057091870983441595,
+      "no_forgetting": 0.03544329405824461,
+      "no_retrieval_bonus": -0.07921036939488542,
+      "no_item_memory": 0.015591264564130588,
+      "no_lesson_attachment": -0.06507452534470382,
+      "no_anchor_encoding": -0.0015176037185711995,
+      "no_growth_coupling": 0.05110622937315116,
+      "no_goals": 0.061602824947900224,
+      "no_self_concept_comparison": 0.029234452047280257,
+      "no_board_norm": 0.0,
+      "no_quitting": 0.043405816593102976,
+      "above_mild": -0.029018234925137776,
+      "above_severe": -0.03605126347144605
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": 0.03544329405824461,
+      "no_quitting": 0.043405816593102976
+     }
+    }
+   },
+   "by_prior_tercile": {}
+  },
+  "completion": {
+   "label": "share of learner-sessions not ended by quitting (completion proxy)",
+   "arms": {
+    "no_leaderboard": {
+     "base": 0.7752500000000001,
+     "base_seed_sd": 0.01574007623869717,
+     "range": [
+      0.76525,
+      0.8101666666666668
+     ],
+     "per_world": {
+      "base": 0.7752500000000001,
+      "space_off": 0.7769166666666667,
+      "space_v7f": 0.7720833333333333,
+      "kc_half_short": 0.77025,
+      "kc_half_long": 0.7808333333333334,
+      "sp_g2_low": 0.77375,
+      "sp_g2_high": 0.7755000000000001,
+      "no_forgetting": 0.7798333333333334,
+      "no_retrieval_bonus": 0.7956666666666666,
+      "no_item_memory": 0.76525,
+      "no_lesson_attachment": 0.8101666666666668,
+      "no_anchor_encoding": 0.7783333333333333,
+      "no_growth_coupling": 0.7755000000000001,
+      "no_goals": 0.7842500000000001,
+      "no_self_concept_comparison": 0.7766666666666667,
+      "no_board_norm": 0.7752500000000001,
+      "no_quitting": 1.0,
+      "above_mild": 0.77575,
+      "above_severe": 0.7690833333333332
+     },
+     "level": 1
+    },
+    "leaderboard": {
+     "base": 0.7773333333333333,
+     "base_seed_sd": 0.016158073317488426,
+     "range": [
+      0.7621666666666668,
+      0.8120833333333334
+     ],
+     "per_world": {
+      "base": 0.7773333333333333,
+      "space_off": 0.7859166666666667,
+      "space_v7f": 0.7794166666666666,
+      "kc_half_short": 0.7745000000000001,
+      "kc_half_long": 0.7815833333333333,
+      "sp_g2_low": 0.7781666666666668,
+      "sp_g2_high": 0.7755833333333334,
+      "no_forgetting": 0.7815833333333334,
+      "no_retrieval_bonus": 0.7881666666666668,
+      "no_item_memory": 0.7621666666666668,
+      "no_lesson_attachment": 0.8120833333333334,
+      "no_anchor_encoding": 0.7772499999999999,
+      "no_growth_coupling": 0.7808333333333333,
+      "no_goals": 0.7855000000000002,
+      "no_self_concept_comparison": 0.7776666666666667,
+      "no_board_norm": 0.7752500000000001,
+      "no_quitting": 1.0,
+      "above_mild": 0.7845833333333334,
+      "above_severe": 0.7670833333333332
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "leaderboard": {
+     "vs": "no_leaderboard",
+     "base_diff": 0.002083333333333363,
+     "base_diff_seed_se": 0.00033333333333327814,
+     "direction": "higher",
+     "range": [
+      -0.0074999999999999884,
+      0.008999999999999972
+     ],
+     "share_worlds_agreeing": 0.7058823529411765,
+     "share_worlds_positive": 0.7058823529411765,
+     "per_world": {
+      "base": 0.002083333333333363,
+      "space_off": 0.008999999999999972,
+      "space_v7f": 0.007333333333333303,
+      "kc_half_short": 0.00425000000000005,
+      "kc_half_long": 0.0007499999999999915,
+      "sp_g2_low": 0.004416666666666698,
+      "sp_g2_high": 8.333333333325015e-05,
+      "no_forgetting": 0.0017500000000000664,
+      "no_retrieval_bonus": -0.0074999999999999884,
+      "no_item_memory": -0.0030833333333333637,
+      "no_lesson_attachment": 0.0019166666666666776,
+      "no_anchor_encoding": -0.001083333333333436,
+      "no_growth_coupling": 0.005333333333333153,
+      "no_goals": 0.0012500000000000104,
+      "no_self_concept_comparison": 0.0010000000000000009,
+      "no_board_norm": 0.0,
+      "no_quitting": 0.0,
+      "above_mild": 0.008833333333333323,
+      "above_severe": -0.0020000000000000386
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": 0.0017500000000000664,
+      "no_quitting": 0.0
+     }
+    }
+   },
+   "by_prior_tercile": {}
+  },
+  "disengaged_share": {
+   "label": "share of practice attempts that were rapid guesses, gaming, harvesting or protest",
+   "arms": {
+    "no_leaderboard": {
+     "base": 0.14966259529410186,
+     "base_seed_sd": 0.011752968016071248,
+     "range": [
+      0.13784756612130697,
+      0.1580132856750406
+     ],
+     "per_world": {
+      "base": 0.14966259529410186,
+      "space_off": 0.1504166738985909,
+      "space_v7f": 0.1542646267657507,
+      "kc_half_short": 0.1485976892516988,
+      "kc_half_long": 0.1500384407087003,
+      "sp_g2_low": 0.14860588480221681,
+      "sp_g2_high": 0.1580132856750406,
+      "no_forgetting": 0.14921510226794296,
+      "no_retrieval_bonus": 0.14913892888577807,
+      "no_item_memory": 0.15731766363711633,
+      "no_lesson_attachment": 0.14080999039707529,
+      "no_anchor_encoding": 0.1568627133712049,
+      "no_growth_coupling": 0.15457769723678505,
+      "no_goals": 0.13784756612130697,
+      "no_self_concept_comparison": 0.14894033698587136,
+      "no_board_norm": 0.14966259529410186,
+      "no_quitting": 0.17902777777777779,
+      "above_mild": 0.15015115682890925,
+      "above_severe": 0.15407300290990736
+     },
+     "level": 1
+    },
+    "leaderboard": {
+     "base": 0.14620309016503022,
+     "base_seed_sd": 0.009231305290622431,
+     "range": [
+      0.13659361815820145,
+      0.15841299011823887
+     ],
+     "per_world": {
+      "base": 0.14620309016503022,
+      "space_off": 0.14970563853306457,
+      "space_v7f": 0.156260123610199,
+      "kc_half_short": 0.15719291963002885,
+      "kc_half_long": 0.1509177493959726,
+      "sp_g2_low": 0.15515170500369854,
+      "sp_g2_high": 0.1548060584242779,
+      "no_forgetting": 0.14724522658225545,
+      "no_retrieval_bonus": 0.1504816796633083,
+      "no_item_memory": 0.15841299011823887,
+      "no_lesson_attachment": 0.14329620356125317,
+      "no_anchor_encoding": 0.15334010115990432,
+      "no_growth_coupling": 0.15581114968286328,
+      "no_goals": 0.13659361815820145,
+      "no_self_concept_comparison": 0.15090640243321254,
+      "no_board_norm": 0.14966259529410186,
+      "no_quitting": 0.17686111111111114,
+      "above_mild": 0.15034685573174786,
+      "above_severe": 0.15580359153410941
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "leaderboard": {
+     "vs": "no_leaderboard",
+     "base_diff": -0.0034595051290716348,
+     "base_diff_seed_se": 0.0022510194151570107,
+     "direction": "unclear (within 2 seed SE)",
+     "range": [
+      -0.0035226122113005778,
+      0.008595230378330043
+     ],
+     "share_worlds_agreeing": 0.29411764705882354,
+     "share_worlds_positive": 0.6470588235294118,
+     "per_world": {
+      "base": -0.0034595051290716348,
+      "space_off": -0.0007110353655263024,
+      "space_v7f": 0.0019954968444483114,
+      "kc_half_short": 0.008595230378330043,
+      "kc_half_long": 0.0008793086872722807,
+      "sp_g2_low": 0.006545820201481728,
+      "sp_g2_high": -0.003207227250762714,
+      "no_forgetting": -0.0019698756856875075,
+      "no_retrieval_bonus": 0.0013427507775302476,
+      "no_item_memory": 0.001095326481122529,
+      "no_lesson_attachment": 0.0024862131641778715,
+      "no_anchor_encoding": -0.0035226122113005778,
+      "no_growth_coupling": 0.0012334524460782352,
+      "no_goals": -0.0012539479631055173,
+      "no_self_concept_comparison": 0.00196606544734119,
+      "no_board_norm": 0.0,
+      "no_quitting": -0.0021666666666666223,
+      "above_mild": 0.00019569890283858507,
+      "above_severe": 0.0017305886242020563
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": -0.0019698756856875075,
+      "no_quitting": -0.0021666666666666223
+     }
+    }
+   },
+   "by_prior_tercile": {}
+  },
+  "self_concept_change": {
+   "label": "change in maths self-concept over the window (SD units of the cohort)",
+   "arms": {
+    "no_leaderboard": {
+     "base": -0.10789902882679675,
+     "base_seed_sd": 0.005221064273381902,
+     "range": [
+      -0.21402171547645552,
+      -0.10596342200175701
+     ],
+     "per_world": {
+      "base": -0.10789902882679675,
+      "space_off": -0.1160150706173017,
+      "space_v7f": -0.10899738243878924,
+      "kc_half_short": -0.10642668797991646,
+      "kc_half_long": -0.10744711956626911,
+      "sp_g2_low": -0.10642463638352885,
+      "sp_g2_high": -0.10596342200175701,
+      "no_forgetting": -0.10931348709411422,
+      "no_retrieval_bonus": -0.11208754304703304,
+      "no_item_memory": -0.11281397445880985,
+      "no_lesson_attachment": -0.1102290275911103,
+      "no_anchor_encoding": -0.11053649998671733,
+      "no_growth_coupling": -0.10783470647969216,
+      "no_goals": -0.1122914325827735,
+      "no_self_concept_comparison": -0.21402171547645552,
+      "no_board_norm": -0.10789902882679675,
+      "no_quitting": -0.13522887554539822,
+      "above_mild": -0.1081018911167243,
+      "above_severe": -0.10882940785654856
+     },
+     "level": 1
+    },
+    "leaderboard": {
+     "base": -0.10719671858935163,
+     "base_seed_sd": 0.007665780011859285,
+     "range": [
+      -0.21515972106500628,
+      -0.1056712230483406
+     ],
+     "per_world": {
+      "base": -0.10719671858935163,
+      "space_off": -0.11433559407025595,
+      "space_v7f": -0.110709519368458,
+      "kc_half_short": -0.1102561292808623,
+      "kc_half_long": -0.10752939081751682,
+      "sp_g2_low": -0.10816598902161194,
+      "sp_g2_high": -0.1056712230483406,
+      "no_forgetting": -0.10998286209472992,
+      "no_retrieval_bonus": -0.10826850202098075,
+      "no_item_memory": -0.11344657677392393,
+      "no_lesson_attachment": -0.10908055718731857,
+      "no_anchor_encoding": -0.10863351836543,
+      "no_growth_coupling": -0.10853223511174227,
+      "no_goals": -0.11067274929252403,
+      "no_self_concept_comparison": -0.21515972106500628,
+      "no_board_norm": -0.10789902882679675,
+      "no_quitting": -0.13547753927153638,
+      "above_mild": -0.10804817548224549,
+      "above_severe": -0.10805943272885833
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "leaderboard": {
+     "vs": "no_leaderboard",
+     "base_diff": 0.0007023102374451353,
+     "base_diff_seed_se": 0.00183154231678154,
+     "direction": "unclear (within 2 seed SE)",
+     "range": [
+      -0.0038294413009458267,
+      0.0038190410260522992
+     ],
+     "share_worlds_agreeing": 0.5294117647058824,
+     "share_worlds_positive": 0.5294117647058824,
+     "per_world": {
+      "base": 0.0007023102374451353,
+      "space_off": 0.0016794765470457412,
+      "space_v7f": -0.0017121369296687755,
+      "kc_half_short": -0.0038294413009458267,
+      "kc_half_long": -8.227125124771195e-05,
+      "sp_g2_low": -0.0017413526380830695,
+      "sp_g2_high": 0.0002921989534164088,
+      "no_forgetting": -0.0006693750006157203,
+      "no_retrieval_bonus": 0.0038190410260522992,
+      "no_item_memory": -0.0006326023151140744,
+      "no_lesson_attachment": 0.0011484704037917348,
+      "no_anchor_encoding": 0.0019029816212873206,
+      "no_growth_coupling": -0.0006975286320501234,
+      "no_goals": 0.001618683290249473,
+      "no_self_concept_comparison": -0.0011380055885507612,
+      "no_board_norm": 0.0,
+      "no_quitting": -0.0002486637261381319,
+      "above_mild": 5.3715634478826435e-05,
+      "above_severe": 0.0007699751276902164
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": -0.0006693750006157203,
+      "no_quitting": -0.0002486637261381319
+     }
+    }
+   },
+   "by_prior_tercile": {}
+  },
+  "belonging_change": {
+   "label": "change in maths belonging over the window",
+   "arms": {
+    "no_leaderboard": {
+     "base": -0.0007264609317178937,
+     "base_seed_sd": 0.0009050723514672504,
+     "range": [
+      -0.0010360338476819103,
+      -0.0004457584293996225
+     ],
+     "per_world": {
+      "base": -0.0007264609317178937,
+      "space_off": -0.000872186238587023,
+      "space_v7f": -0.0005689582106888948,
+      "kc_half_short": -0.0008107243045793671,
+      "kc_half_long": -0.0007328933044297509,
+      "sp_g2_low": -0.0010360338476819103,
+      "sp_g2_high": -0.0009734953281559125,
+      "no_forgetting": -0.0010447891928717945,
+      "no_retrieval_bonus": -0.0009671425090236789,
+      "no_item_memory": -0.0006955549149381439,
+      "no_lesson_attachment": -0.0008546421438985142,
+      "no_anchor_encoding": -0.0007941917458964182,
+      "no_growth_coupling": -0.0004457584293996225,
+      "no_goals": -0.0006781314629201651,
+      "no_self_concept_comparison": -0.0007137777368032963,
+      "no_board_norm": -0.0007264609317178937,
+      "no_quitting": -0.0006487018353688692,
+      "above_mild": -0.000834000848647954,
+      "above_severe": -0.0007185971574138238
+     },
+     "level": 1
+    },
+    "leaderboard": {
+     "base": -0.0007168050671133648,
+     "base_seed_sd": 0.0005949593055435701,
+     "range": [
+      -0.0009765040357711949,
+      -0.000485806287950146
+     ],
+     "per_world": {
+      "base": -0.0007168050671133648,
+      "space_off": -0.0007398616833023808,
+      "space_v7f": -0.0005469413887915114,
+      "kc_half_short": -0.0006818870880461956,
+      "kc_half_long": -0.0006473603955388357,
+      "sp_g2_low": -0.000969805061010917,
+      "sp_g2_high": -0.0007102209732454825,
+      "no_forgetting": -0.0009937532467600796,
+      "no_retrieval_bonus": -0.0009715458713566333,
+      "no_item_memory": -0.0006923849568483587,
+      "no_lesson_attachment": -0.0009765040357711949,
+      "no_anchor_encoding": -0.0006512807099901126,
+      "no_growth_coupling": -0.000485806287950146,
+      "no_goals": -0.0007294397029601269,
+      "no_self_concept_comparison": -0.0007775049988126096,
+      "no_board_norm": -0.0007264609317178937,
+      "no_quitting": -0.00042978245328185674,
+      "above_mild": -0.0007950590439164731,
+      "above_severe": -0.0007397701010810817
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "leaderboard": {
+     "vs": "no_leaderboard",
+     "base_diff": 9.655864604528756e-06,
+     "base_diff_seed_se": 0.00017915837060433578,
+     "direction": "unclear (within 2 seed SE)",
+     "range": [
+      -0.00012186189187268067,
+      0.00026327435491043007
+     ],
+     "share_worlds_agreeing": 0.5882352941176471,
+     "share_worlds_positive": 0.5882352941176471,
+     "per_world": {
+      "base": 9.655864604528756e-06,
+      "space_off": 0.00013232455528464226,
+      "space_v7f": 2.2016821897383387e-05,
+      "kc_half_short": 0.00012883721653317176,
+      "kc_half_long": 8.553290889091524e-05,
+      "sp_g2_low": 6.622878667099331e-05,
+      "sp_g2_high": 0.00026327435491043007,
+      "no_forgetting": 5.1035946111714724e-05,
+      "no_retrieval_bonus": -4.403362332954457e-06,
+      "no_item_memory": 3.169958089785284e-06,
+      "no_lesson_attachment": -0.00012186189187268067,
+      "no_anchor_encoding": 0.00014291103590630564,
+      "no_growth_coupling": -4.0047858550523546e-05,
+      "no_goals": -5.130824003996163e-05,
+      "no_self_concept_comparison": -6.37272620093135e-05,
+      "no_board_norm": 0.0,
+      "no_quitting": 0.00021891938208701248,
+      "above_mild": 3.894180473148091e-05,
+      "above_severe": -2.1172943667258034e-05
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": 5.1035946111714724e-05,
+      "no_quitting": 0.00021891938208701248
+     }
+    }
+   },
+   "by_prior_tercile": {}
+  },
+  "curriculum_attempts": {
+   "label": "ordinary curriculum attempts during the window (optional practice moves it)",
+   "arms": {
+    "no_leaderboard": {
+     "base": 120.515,
+     "base_seed_sd": 0.4705382556179672,
+     "range": [
+      118.89666666666669,
+      121.82583333333334
+     ],
+     "per_world": {
+      "base": 120.515,
+      "space_off": 120.25,
+      "space_v7f": 120.28583333333334,
+      "kc_half_short": 120.64916666666666,
+      "kc_half_long": 120.41083333333334,
+      "sp_g2_low": 120.415,
+      "sp_g2_high": 120.31,
+      "no_forgetting": 120.015,
+      "no_retrieval_bonus": 119.82416666666666,
+      "no_item_memory": 121.36833333333334,
+      "no_lesson_attachment": 118.89666666666669,
+      "no_anchor_encoding": 120.78666666666668,
+      "no_growth_coupling": 120.22833333333334,
+      "no_goals": 121.82583333333334,
+      "no_self_concept_comparison": 121.15999999999998,
+      "no_board_norm": 120.515,
+      "no_quitting": 134.31666666666666,
+      "above_mild": 120.46083333333333,
+      "above_severe": 120.64583333333333
+     },
+     "level": 1
+    },
+    "leaderboard": {
+     "base": 119.515,
+     "base_seed_sd": 0.9963652693666076,
+     "range": [
+      117.40500000000002,
+      120.515
+     ],
+     "per_world": {
+      "base": 119.515,
+      "space_off": 119.25583333333333,
+      "space_v7f": 119.49083333333333,
+      "kc_half_short": 119.07416666666666,
+      "kc_half_long": 119.27333333333333,
+      "sp_g2_low": 118.99916666666667,
+      "sp_g2_high": 119.64333333333333,
+      "no_forgetting": 118.95333333333333,
+      "no_retrieval_bonus": 118.40083333333332,
+      "no_item_memory": 119.36250000000001,
+      "no_lesson_attachment": 117.40500000000002,
+      "no_anchor_encoding": 119.65833333333335,
+      "no_growth_coupling": 118.77749999999999,
+      "no_goals": 120.34166666666665,
+      "no_self_concept_comparison": 119.59416666666665,
+      "no_board_norm": 120.515,
+      "no_quitting": 132.97833333333332,
+      "above_mild": 119.60166666666667,
+      "above_severe": 119.66416666666667
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "leaderboard": {
+     "vs": "no_leaderboard",
+     "base_diff": -1.0000000000000047,
+     "base_diff_seed_se": 0.40343318323277805,
+     "direction": "lower",
+     "range": [
+      -2.005833333333333,
+      0.0
+     ],
+     "share_worlds_agreeing": 0.9411764705882353,
+     "share_worlds_positive": 0.0,
+     "per_world": {
+      "base": -1.0000000000000047,
+      "space_off": -0.9941666666666672,
+      "space_v7f": -0.7950000000000065,
+      "kc_half_short": -1.5750000000000028,
+      "kc_half_long": -1.1375000000000075,
+      "sp_g2_low": -1.4158333333333293,
+      "sp_g2_high": -0.666666666666662,
+      "no_forgetting": -1.0616666666666674,
+      "no_retrieval_bonus": -1.423333333333332,
+      "no_item_memory": -2.005833333333333,
+      "no_lesson_attachment": -1.4916666666666696,
+      "no_anchor_encoding": -1.128333333333335,
+      "no_growth_coupling": -1.4508333333333354,
+      "no_goals": -1.4841666666666669,
+      "no_self_concept_comparison": -1.5658333333333303,
+      "no_board_norm": 0.0,
+      "no_quitting": -1.3383333333333383,
+      "above_mild": -0.8591666666666669,
+      "above_severe": -0.9816666666666644
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": -1.0616666666666674,
+      "no_quitting": -1.3383333333333383
+     }
+    }
+   },
+   "by_prior_tercile": {}
+  }
+ },
+ "levels": {
+  "immediate": {
+   "label": "immediate check (proportion correct, 40 fresh items on the target skills)",
+   "absolute": {
+    "no_leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2
+     }
+    },
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-peer-help-networks": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2
+     }
+    }
+   },
+   "comparison": {
+    "leaderboard": {
+     "level": 2,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-peer-help-networks": 2
+     }
+    }
+   }
+  },
+  "delayed_7": {
+   "label": "check 7 days after the design ends",
+   "absolute": {
+    "no_leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-memory-forgetting": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2
+     }
+    },
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-memory-forgetting": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-peer-help-networks": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2
+     }
+    }
+   },
+   "comparison": {
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-memory-forgetting": 1,
+      "mech-peer-help-networks": 2
+     }
+    }
+   }
+  },
+  "delayed_30": {
+   "label": "check 30 days after the design ends",
+   "absolute": {
+    "no_leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-memory-forgetting": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2
+     }
+    },
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-memory-forgetting": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-peer-help-networks": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2
+     }
+    }
+   },
+   "comparison": {
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-memory-forgetting": 1,
+      "mech-peer-help-networks": 2
+     }
+    }
+   }
+  },
+  "practice_accuracy": {
+   "label": "accuracy during the design's practice",
+   "absolute": {
+    "no_leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-item-memory": 2
+     }
+    },
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-peer-help-networks": 2,
+      "mech-item-memory": 2
+     }
+    }
+   },
+   "comparison": {
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-peer-help-networks": 2
+     }
+    }
+   }
+  },
+  "time_on_task_min": {
+   "label": "simulated minutes on practice attempts (lessons and restudy not timed)",
+   "absolute": {
+    "no_leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-difficulty-mismatch": 2,
+      "mech-response-and-within-task-learning": 1
+     }
+    },
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-difficulty-mismatch": 2,
+      "mech-response-and-within-task-learning": 1
+     }
+    }
+   },
+   "comparison": {
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-difficulty-mismatch": 2,
+      "mech-response-and-within-task-learning": 1
+     }
+    }
+   }
+  },
+  "completion": {
+   "label": "share of learner-sessions not ended by quitting (completion proxy)",
+   "absolute": {
+    "no_leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-attribution-persistence": 2,
+      "mech-effort-state": 1
+     }
+    },
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-attribution-persistence": 2,
+      "mech-effort-state": 1
+     }
+    }
+   },
+   "comparison": {
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-attribution-persistence": 2,
+      "mech-effort-state": 1
+     }
+    }
+   }
+  },
+  "disengaged_share": {
+   "label": "share of practice attempts that were rapid guesses, gaming, harvesting or protest",
+   "absolute": {
+    "no_leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-effort-state": 1,
+      "mech-help-seeking-gaming": 2
+     }
+    },
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-effort-state": 1,
+      "mech-help-seeking-gaming": 2
+     }
+    }
+   },
+   "comparison": {
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-effort-state": 1,
+      "mech-help-seeking-gaming": 2
+     }
+    }
+   }
+  },
+  "self_concept_change": {
+   "label": "change in maths self-concept over the window (SD units of the cohort)",
+   "absolute": {
+    "no_leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-motivation": 1,
+      "mech-self-concept-comparison": 1
+     }
+    },
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-motivation": 1,
+      "mech-self-concept-comparison": 1
+     }
+    }
+   },
+   "comparison": {
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-motivation": 1,
+      "mech-self-concept-comparison": 1
+     }
+    }
+   }
+  },
+  "belonging_change": {
+   "label": "change in maths belonging over the window",
+   "absolute": {
+    "no_leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-belonging": 1,
+      "mech-belonging-identity": 2
+     }
+    },
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-belonging": 1,
+      "mech-belonging-identity": 2
+     }
+    }
+   },
+   "comparison": {
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-belonging": 1,
+      "mech-belonging-identity": 2
+     }
+    }
+   }
+  },
+  "curriculum_attempts": {
+   "label": "ordinary curriculum attempts during the window (optional practice moves it)",
+   "absolute": {
+    "no_leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-peer-help-networks": 2,
+      "mech-goals-behaviour": 2
+     }
+    },
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-peer-help-networks": 2,
+      "mech-goals-behaviour": 2
+     }
+    }
+   },
+   "comparison": {
+    "leaderboard": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-peer-help-networks": 2,
+      "mech-goals-behaviour": 2
+     }
+    }
+   }
+  }
+ },
+ "mapping": [
+  {
+   "field": "population.age_years",
+   "value": [
+    8,
+    9
+   ],
+   "status": "maps",
+   "how": "the world's learners are 8.5 at the start of year 1 and 10.5 at the end of year 2 (age() = 8.5 + 2 cycle + day/180); a mean age under 9.5 starts the design in year 1 (school day 46, target maths components 2 and 3), otherwise in year 2 (day 181, components 5 and 6)",
+   "approximation": ""
+  },
+  {
+   "field": "population.subject",
+   "value": "mathematics",
+   "status": "maps",
+   "how": "school mathematics -> the maths domain; other school subjects -> their domain (calibrated mainly on maths targets); anything else is out of range",
+   "approximation": ""
+  },
+  {
+   "field": "population.setting",
+   "value": "class_led",
+   "status": "approximates",
+   "how": "class_led: the world as built (classes of CLASS_SIZE 25, weekly teacher refutation, peers)",
+   "approximation": "self_paced and mixed run in the same class world: there is no out-of-class learner, and no learner choice of what to study (choice.py is a side model, not registered)"
+  },
+  {
+   "field": "population.language_of_instruction",
+   "value": "English",
+   "status": "hole",
+   "how": "no language in the model; recorded only",
+   "approximation": ""
+  },
+  {
+   "field": "population.prior_attainment",
+   "value": "mixed",
+   "status": "approximates",
+   "assumed": true,
+   "how": "novice: outputs on the bottom third of the cohort by general maths level at the design start; advanced: the top third; mixed: everyone. Every design also reports each third, so the answer's dependence on this field is shown",
+   "approximation": "general maths level, not knowledge of THIS content"
+  },
+  {
+   "field": "population.content_vs_grade",
+   "value": "above",
+   "status": "approximates",
+   "how": "see content.difficulty_vs_population",
+   "approximation": ""
+  },
+  {
+   "field": "population.prior_spread",
+   "value": "wide",
+   "status": "approximates",
+   "assumed": true,
+   "how": "wide: the cohort as built; narrow: outputs on the middle half by general maths level",
+   "approximation": ""
+  },
+  {
+   "field": "population.cohort_size",
+   "value": "large",
+   "status": "approximates",
+   "how": "fixed: CLASS_SIZE 25 (an infrastructure constant read at build and by board_chance)",
+   "approximation": ""
+  },
+  {
+   "field": "population.ell_share",
+   "value": "unknown",
+   "status": "hole",
+   "assumed": true,
+   "how": "",
+   "approximation": ""
+  },
+  {
+   "field": "population.delayed_checks_planned",
+   "value": "no",
+   "status": "maps",
+   "how": "sets which checks the report leads with; the simulator computes the delayed checks either way",
+   "approximation": ""
+  },
+  {
+   "field": "population.sequencing_control",
+   "value": "system",
+   "status": "approximates",
+   "how": "system and teacher: the harness's fixed order",
+   "approximation": ""
+  },
+  {
+   "field": "population.feedback_available",
+   "value": "immediate",
+   "status": "maps",
+   "how": "read with the design's feedback lever",
+   "approximation": ""
+  },
+  {
+   "field": "population.motivation_orientation",
+   "value": "unknown",
+   "status": "approximates",
+   "assumed": true,
+   "how": "the world's learners carry achievement-goal traits (mastery-approach, performance-approach); intrinsic -> outputs also shown for the top third by mastery-approach goal in maths",
+   "approximation": "goal orientation is not intrinsic motivation; nothing in the model is undermined by rewards"
+  },
+  {
+   "field": "population.task_interest",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.stakes",
+   "value": "low",
+   "status": "hole",
+   "how": "recorded for the checker; test effort in the world reads class incentive, not the design's stakes",
+   "approximation": ""
+  },
+  {
+   "field": "population.goal_horizon",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.stereotype_threat_context",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.anxiety",
+   "value": "unknown",
+   "status": "hole",
+   "assumed": true,
+   "how": "no anxiety state in the world (grep: none); PISA 2022 anxiety x item demand is a measured moderator (board moderator-anxiety, level 3) that the simulator does not carry",
+   "approximation": ""
+  },
+  {
+   "field": "population.self_efficacy",
+   "value": "unknown",
+   "status": "approximates",
+   "assumed": true,
+   "how": "maths self-concept beta; high/low -> outputs also shown for the top/bottom third by beta",
+   "approximation": "self-concept is not task self-efficacy; the PISA efficacy x demand moderator (level 3) is not in the response equation"
+  },
+  {
+   "field": "population.reading_level",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.age_years",
+   "value": [
+    8,
+    9
+   ],
+   "status": "maps",
+   "how": "design starts in year 1 at school day 46 (simulated age 8.76); target maths components [2, 3], ahead of the taught position"
+  },
+  {
+   "field": "content.difficulty_vs_population",
+   "value": "above",
+   "status": "approximates",
+   "how": "content above the learners: their knowledge of the target components is scaled down (theta, theta0, peak x f; f .6 central, .4 and .8 as population settings in the ensemble); below: x 1.5 capped at .95 of the limit",
+   "approximation": "there is no item-difficulty-relative-to-grade lever: within a domain coupling is uniform (no prerequisite order), and test_score draws its own item difficulties, ignoring the world's item table, so a check's items cannot be made harder"
+  },
+  {
+   "field": "content.format",
+   "value": "mc",
+   "status": "maps",
+   "how": "attempt(fmt='mc'|'cr') in practice; test_score(fmt=...) at checks",
+   "approximation": ""
+  },
+  {
+   "field": "content.mc_options",
+   "value": 4,
+   "status": "approximates",
+   "how": "test_score(options=n) at checks",
+   "approximation": "practice items keep the world's option layout (response.py), whatever the spec says"
+  },
+  {
+   "field": "content.items_per_skill",
+   "value": 20,
+   "status": "approximates",
+   "how": "practice draws from the world's ITEMS_PER_COMP (20) items per component",
+   "approximation": "the item count per component is fixed at build (an infrastructure constant); a design with fewer distinct items gets 20, so item repetition and its item-memory gain are understated"
+  },
+  {
+   "field": "content.element_interactivity",
+   "value": "high",
+   "status": "approximates",
+   "how": "not set: the components' own element counts (E_INNER) stand; recorded for the alignment checker",
+   "approximation": "element interactivity is a property of the world's components, not settable per design"
+  },
+  {
+   "field": "content.confusable",
+   "value": "no",
+   "status": "approximates",
+   "how": "not set: neighbouring components' similarity (sim, up to SIM_MAX) stands; recorded for the checker",
+   "approximation": "how confusable two skills are is drawn at build, not designed"
+  },
+  {
+   "field": "arms.no_leaderboard.Teach the method",
+   "value": "tell",
+   "status": "approximates",
+   "how": "the curriculum's lesson on every target component (evaluator workarounds.lesson: lessons()'s body targeted at the design's learners and components, tested bit-identical to W.lessons): encoding from anchors, G_UNANCHORED of the gain when unencoded, hybrid misconceptions, half-life KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), familiarity and span. Harness v1 (12 Nov); v0 used W.case_lesson('tell'), which skips all of this",
+   "approximation": "world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable"
+  },
+  {
+   "field": "arms.no_leaderboard.Timed practice.sessions",
+   "value": "days [0, 1, 2, 3, 4, 7, 8, 9, 10, 11]",
+   "status": "maps",
+   "how": "sessions run on a branch at the given calendar offsets from the design start; between sessions W.school_day runs the ordinary curriculum, whose items never touch the design's target components (they sit ahead of the taught position)",
+   "approximation": "a session falling on a weekend runs on the next school day (calendar() maps school days to calendar days, 5 in 7)"
+  },
+  {
+   "field": "arms.no_leaderboard.Timed practice.features.timed",
+   "value": true,
+   "status": "hole",
+   "how": "",
+   "approximation": ""
+  },
+  {
+   "field": "arms.no_leaderboard.Timed practice.activity",
+   "value": "retrieval",
+   "status": "maps",
+   "how": "W.attempt on the target component, constructed response by default, help_ok True (hints, rapid guessing, gaming and attribution live), session effort drawn once as school_day does (effort(), minus .05 per slot)",
+   "approximation": ""
+  },
+  {
+   "field": "arms.no_leaderboard.Timed practice.time_budget_min",
+   "value": "10 min",
+   "status": "approximates",
+   "how": "a learner's session stops when the summed simulated response times of its attempts reach the budget",
+   "approximation": "lesson time, reading time and restudy time are not simulated, so the budget covers attempts only"
+  },
+  {
+   "field": "arms.leaderboard.Teach the method",
+   "value": "tell",
+   "status": "approximates",
+   "how": "the curriculum's lesson on every target component (evaluator workarounds.lesson: lessons()'s body targeted at the design's learners and components, tested bit-identical to W.lessons): encoding from anchors, G_UNANCHORED of the gain when unencoded, hybrid misconceptions, half-life KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), familiarity and span. Harness v1 (12 Nov); v0 used W.case_lesson('tell'), which skips all of this",
+   "approximation": "world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable"
+  },
+  {
+   "field": "arms.leaderboard.Timed practice race.sessions",
+   "value": "days [0, 1, 2, 3, 4, 7, 8, 9, 10, 11]",
+   "status": "maps",
+   "how": "sessions run on a branch at the given calendar offsets from the design start; between sessions W.school_day runs the ordinary curriculum, whose items never touch the design's target components (they sit ahead of the taught position)",
+   "approximation": "a session falling on a weekend runs on the next school day (calendar() maps school days to calendar days, 5 in 7)"
+  },
+  {
+   "field": "arms.leaderboard.Timed practice race.features.timed",
+   "value": true,
+   "status": "hole",
+   "how": "",
+   "approximation": ""
+  },
+  {
+   "field": "arms.leaderboard.Timed practice race.features.points_for_completion",
+   "value": true,
+   "status": "hole",
+   "how": "",
+   "approximation": ""
+  },
+  {
+   "field": "arms.leaderboard.Timed practice race.social.leaderboard",
+   "value": true,
+   "status": "approximates",
+   "how": "World.board = True on the branch for the design window",
+   "approximation": "the board acts only on OPTIONAL curriculum practice volume, through the class's peer norm (VIS_COST x hide x chance of being on the board, VIS_PAP for performance-approach learners off it); it ranks all-subject accuracy, not the design's items; it has no self-concept, anxiety, competition or reward channel, so it cannot move the design's own outcomes except through coupling"
+  },
+  {
+   "field": "arms.leaderboard.Timed practice race.activity",
+   "value": "retrieval",
+   "status": "maps",
+   "how": "W.attempt on the target component, constructed response by default, help_ok True (hints, rapid guessing, gaming and attribution live), session effort drawn once as school_day does (effort(), minus .05 per slot)",
+   "approximation": ""
+  },
+  {
+   "field": "arms.leaderboard.Timed practice race.time_budget_min",
+   "value": "10 min",
+   "status": "approximates",
+   "how": "a learner's session stops when the summed simulated response times of its attempts reach the budget",
+   "approximation": "lesson time, reading time and restudy time are not simulated, so the budget covers attempts only"
+  }
+ ],
+ "alignment": {
+  "no_leaderboard": {
+   "pattern": "no_leaderboard",
+   "principles": [
+    "worked-examples",
+    "retrieval-practice"
+   ],
+   "assumptions": [
+    "prior_attainment read as novice (assumed): content is above the learners' grade and prior attainment on it was not given"
+   ],
+   "required_unknown": [],
+   "narrative_unknown_no_check_run": [
+    "motivation_orientation",
+    "task_interest",
+    "goal_horizon",
+    "stereotype_threat_context"
+   ],
+   "intake_warnings": [
+    {
+     "check": "difficulty-mismatch-above",
+     "message": "difficulty mismatch: content above the learners' grade; calibrate starting difficulty to the learners, not the content's grade, and expect low early success",
+     "evidence_level": 2,
+     "basis": "roadmap sections 3 and 4 (difficulty mismatch is a level-2 output of the user model)",
+     "driven_by": {
+      "content_vs_grade": "above"
+     }
+    }
+   ],
+   "flags": [
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-no-delayed-check",
+     "severity": "at_risk",
+     "direction": "looks_worse_short_term",
+     "effect": "the benefit is on a delayed test; with no delayed check it is never observed and restudy can look as good",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, same-day row [~M, ~M]; Rowland 2014",
+     "phases": [
+      "Timed practice"
+     ],
+     "driven_by": {
+      "delayed_checks_planned": "no"
+     },
+     "feature": null
+    },
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-novice-fail",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "learners who fail most recall attempts gain little; give a brief study pass or cues first so most attempts succeed",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, new-to-material row [~M, ~M, +M, ~M]",
+     "phases": [
+      "Timed practice"
+     ],
+     "driven_by": {
+      "prior_attainment": "novice"
+     },
+     "feature": null
+    },
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-young",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "found across ages, but smaller in elementary school than at university",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, ages row [+M, +M, +M, +W]",
+     "phases": [
+      "Timed practice"
+     ],
+     "driven_by": {
+      "age_band": "child_6_11"
+     },
+     "feature": null
+    }
+   ],
+   "ask_only_what_matters": [
+    {
+     "field": "anxiety",
+     "kind": "estimate",
+     "would_switch_on": {
+      "high": [
+       "retrieval-practice: retrieval-anxiety-timed (at_risk, level 3)",
+       "retrieval-practice: retrieval-anxiety (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "goal_horizon",
+     "kind": "narrative",
+     "would_switch_on": {
+      "immediate": [
+       "retrieval-practice: retrieval-horizon-immediate (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "prior_spread",
+     "kind": "estimate",
+     "would_switch_on": {
+      "wide": [
+       "worked-examples: we-wide-spread (at_risk, level 1)"
+      ]
+     }
+    }
+   ],
+   "tensions": [
+    {
+     "a": "retrieval-practice",
+     "b": "worked-examples",
+     "kind": "practice_time",
+     "evidence_level": 0,
+     "reason": "for novices, examples come first and retrieval of the procedure later; both draw on the same session time."
+    }
+   ],
+   "model": {
+    "not_represented": [],
+    "represented": {
+     "worked-examples": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "cognitive-load (proposed, rung C1)"
+      ],
+      "circularity": "yes"
+     },
+     "retrieval-practice": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "item-memory (adopted, rung C1)",
+       "spacing (adopted, rung C0)"
+      ],
+      "circularity": "yes"
+     }
+    }
+   }
+  },
+  "leaderboard": {
+   "pattern": "leaderboard",
+   "principles": [
+    "worked-examples",
+    "retrieval-practice",
+    "competition-leaderboards"
+   ],
+   "assumptions": [
+    "prior_attainment read as novice (assumed): content is above the learners' grade and prior attainment on it was not given"
+   ],
+   "required_unknown": [],
+   "narrative_unknown_no_check_run": [
+    "motivation_orientation",
+    "task_interest",
+    "goal_horizon",
+    "stereotype_threat_context"
+   ],
+   "intake_warnings": [
+    {
+     "check": "difficulty-mismatch-above",
+     "message": "difficulty mismatch: content above the learners' grade; calibrate starting difficulty to the learners, not the content's grade, and expect low early success",
+     "evidence_level": 2,
+     "basis": "roadmap sections 3 and 4 (difficulty mismatch is a level-2 output of the user model)",
+     "driven_by": {
+      "content_vs_grade": "above"
+     }
+    }
+   ],
+   "flags": [
+    {
+     "principle": "competition-leaderboards",
+     "condition": "lb-children-public",
+     "severity": "violated",
+     "direction": "harms_other_outcome",
+     "effect": "for children under 12 avoid public individual ranking and prizes for completion; prefer informational feedback and team scores",
+     "evidence_level": 1,
+     "basis": "wiki gamification, child row [-S, ~M]",
+     "phases": [
+      "Timed practice race"
+     ],
+     "driven_by": {
+      "age_band": "child_6_11"
+     },
+     "feature": "public_ranking"
+    },
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-no-delayed-check",
+     "severity": "at_risk",
+     "direction": "looks_worse_short_term",
+     "effect": "the benefit is on a delayed test; with no delayed check it is never observed and restudy can look as good",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, same-day row [~M, ~M]; Rowland 2014",
+     "phases": [
+      "Timed practice race"
+     ],
+     "driven_by": {
+      "delayed_checks_planned": "no"
+     },
+     "feature": null
+    },
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-novice-fail",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "learners who fail most recall attempts gain little; give a brief study pass or cues first so most attempts succeed",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, new-to-material row [~M, ~M, +M, ~M]",
+     "phases": [
+      "Timed practice race"
+     ],
+     "driven_by": {
+      "prior_attainment": "novice"
+     },
+     "feature": null
+    },
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-young",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "found across ages, but smaller in elementary school than at university",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, ages row [+M, +M, +M, +W]",
+     "phases": [
+      "Timed practice race"
+     ],
+     "driven_by": {
+      "age_band": "child_6_11"
+     },
+     "feature": null
+    }
+   ],
+   "ask_only_what_matters": [
+    {
+     "field": "motivation_orientation",
+     "kind": "narrative",
+     "would_switch_on": {
+      "intrinsic": [
+       "competition-leaderboards: lb-intrinsic (violated, level 1)",
+       "competition-leaderboards: lb-intrinsic-ranking (at_risk, level 0)"
+      ]
+     }
+    },
+    {
+     "field": "anxiety",
+     "kind": "estimate",
+     "would_switch_on": {
+      "high": [
+       "competition-leaderboards: lb-timed-anxiety (at_risk, level 3)",
+       "retrieval-practice: retrieval-anxiety-timed (at_risk, level 3)",
+       "retrieval-practice: retrieval-anxiety (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "goal_horizon",
+     "kind": "narrative",
+     "would_switch_on": {
+      "immediate": [
+       "retrieval-practice: retrieval-horizon-immediate (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "prior_spread",
+     "kind": "estimate",
+     "would_switch_on": {
+      "wide": [
+       "worked-examples: we-wide-spread (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "self_efficacy",
+     "kind": "estimate",
+     "would_switch_on": {
+      "low": [
+       "competition-leaderboards: lb-low-confidence (at_risk, level 0)"
+      ]
+     }
+    }
+   ],
+   "tensions": [
+    {
+     "a": "retrieval-practice",
+     "b": "worked-examples",
+     "kind": "practice_time",
+     "evidence_level": 0,
+     "reason": "for novices, examples come first and retrieval of the procedure later; both draw on the same session time."
+    }
+   ],
+   "model": {
+    "not_represented": [],
+    "represented": {
+     "worked-examples": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "cognitive-load (proposed, rung C1)"
+      ],
+      "circularity": "yes"
+     },
+     "retrieval-practice": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "item-memory (adopted, rung C1)",
+       "spacing (adopted, rung C0)"
+      ],
+      "circularity": "yes"
+     },
+     "competition-leaderboards": {
+      "level": 1,
+      "partial": true,
+      "mechanisms": [
+       "self-concept-comparison (proposed, rung C1)",
+       "goals-behaviour (adopted, rung C1)"
+      ],
+      "circularity": "unknown"
+     }
+    }
+   }
+  }
+ },
+ "levers_used": {
+  "no_leaderboard": {
+   "activity.lesson": "tell",
+   "schedule": "days [0, 1, 2, 3, 4, 7, 8, 9, 10, 11]",
+   "timed": true,
+   "activity.retrieval": "retrieval",
+   "time_budget": "10 min"
+  },
+  "leaderboard": {
+   "activity.lesson": "tell",
+   "schedule": "days [0, 1, 2, 3, 4, 7, 8, 9, 10, 11]",
+   "timed": true,
+   "social.points_for_completion": true,
+   "social.leaderboard": true,
+   "activity.retrieval": "retrieval",
+   "time_budget": "10 min"
+  }
+ },
+ "levers_differing": {
+  "leaderboard": [
+   "social.leaderboard",
+   "social.points_for_completion"
+  ]
+ },
+ "holes": [
+  {
+   "id": "default-prior-attainment",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.prior_attainment unknown; defaulted to 'mixed' (the simulated cohort as built (world.build); no TIMSS/PISA/ECLS-K norm is mapped onto it yet), marked assumed",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "population.prior_attainment",
+   "remedy_class": "external data",
+   "remedy": "map the cohort's level distribution onto age-band norms (TIMSS G4, ECLS-K:2011) so 'unknown' means a sourced distribution with a width",
+   "importance": 2,
+   "scope": "population"
+  },
+  {
+   "id": "default-prior-spread",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.prior_spread unknown; defaulted to 'wide' (the simulated cohort as built), marked assumed",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "population.prior_spread",
+   "remedy_class": "external data",
+   "remedy": "class-level spread norms by age band (e.g. TIMSS G4 within-class SD)",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "default-ell-share",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.ell_share unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "population.ell_share",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "default-motivation",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.motivation_orientation unknown and has no default for this age band",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "population.motivation_orientation",
+   "remedy_class": "study",
+   "remedy": "only matters with extrinsic features (leaderboards, points); measure the moderator first (board moderator-motivation, level 1)",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "default-anxiety",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.anxiety unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "population.anxiety",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "default-self-efficacy",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.self_efficacy unknown; filled with 'unknown' (the cohort's own self-concept spread); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "population.self_efficacy",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "no-content-level-lever",
+   "type": "APPROXIMATED LEVER",
+   "what": "content above grade: there is no item-difficulty-relative-to-grade lever: within a domain coupling is uniform (no prerequisite order), and test_score draws its own item difficulties, ignoring the world's item table, so a check's items cannot be made harder",
+   "where": "world.py test_score (delta drawn inside), item_eta (delta_item, practice only), M (uniform within domain)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "population.content_vs_grade",
+   "remedy_class": "code fix",
+   "remedy": "a difficulty offset argument on test_score and a prerequisite-ordered coupling, then calibrate 'content above grade' on a corpus with grade-coded items (e.g. TIMSS G4 items by curriculum grade)",
+   "importance": 3,
+   "scope": "population"
+  },
+  {
+   "id": "lesson-path-split",
+   "type": "APPROXIMATED LEVER",
+   "what": "activity.lesson: world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable",
+   "where": "world.py case_lesson vs lessons; evaluator workarounds.lesson",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "arms.no_leaderboard.Teach the method; arms.leaderboard.Teach the method",
+   "remedy_class": "code fix",
+   "remedy": "WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.lesson, the curriculum path, used for every design lesson; recorded as harness.lesson_path). give lessons() a targeted form (components and learners as arguments) so a design's lesson runs the attachment path the curriculum uses",
+   "importance": 2,
+   "worked_around": "worked around in evaluator, fix belongs in world.py (main session): workarounds.lesson, the curriculum path, used for every design lesson; recorded as harness.lesson_path",
+   "scope": "pack"
+  },
+  {
+   "id": "no-time-pressure",
+   "type": "UNMAPPED LEVER",
+   "what": "timed = True: no lever in the simulator",
+   "where": "world.py: response time is an output (attempt rt), never an input; no anxiety state",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "arms.no_leaderboard.Timed practice.features.timed; arms.leaderboard.Timed practice race.features.timed",
+   "remedy_class": "study",
+   "remedy": "timed vs untimed practice trial data with accuracy, speed and anxiety; then a time-limit lever acting on effort and the anxiety moderator",
+   "importance": 3,
+   "scope": "pack"
+  },
+  {
+   "id": "no-reward-contingency",
+   "type": "UNMAPPED LEVER",
+   "what": "social.points_for_completion = True: no lever in the simulator",
+   "where": "no code (principles.yaml competition-leaderboards: no contingency, no undermining)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "arms.leaderboard.Timed practice race.features.points_for_completion",
+   "remedy_class": "study",
+   "remedy": "points, badges and streaks need a reward-contingency lever (and undermining for intrinsic learners); source first, a field A/B test second",
+   "importance": 2,
+   "scope": "pack"
+  },
+  {
+   "id": "leaderboard-volume-only",
+   "type": "APPROXIMATED LEVER",
+   "what": "social.leaderboard: the board acts only on OPTIONAL curriculum practice volume, through the class's peer norm (VIS_COST x hide x chance of being on the board, VIS_PAP for performance-approach learners off it); it ranks all-subject accuracy, not the design's items; it has no self-concept, anxiety, competition or reward channel, so it cannot move the design's own outcomes except through coupling",
+   "where": "world.py school_day (w.board), board_chance",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "arms.leaderboard.Timed practice race.social.leaderboard",
+   "remedy_class": "study",
+   "remedy": "a randomised leaderboard trial at ages 8-11 with achievement, self-concept and anxiety outcomes; then a comparison channel from the board into self-concept",
+   "importance": 3,
+   "scope": "pack"
+  },
+  {
+   "id": "anxiety-moderator-missing",
+   "type": "UNMAPPED LEVER",
+   "what": "the design uses public_ranking, timed, which population.anxiety moderates; no anxiety state in the world (grep: none); PISA 2022 anxiety x item demand is a measured moderator (board moderator-anxiety, level 3) that the simulator does not carry",
+   "where": "world.py (no state)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "population.anxiety",
+   "remedy_class": "code fix",
+   "remedy": "add an anxiety state with the measured PISA anxiety x demand and omission moderators (level 3, one source), and an anxiety output",
+   "importance": 3,
+   "scope": "population"
+  },
+  {
+   "id": "case-lesson-half-life",
+   "type": "CODE DEFECT",
+   "what": "case_lesson (and refutation_lesson) leave a component's half-life at its build value KC_HALF, while lessons() sets KC_HALF exp(BETA_LAMBDA (A - ENC_MID)); a component taught through a harness forgets at a different base rate than one taught by the curriculum",
+   "where": "world.py case_lesson vs lessons (w.half)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "activity.lesson",
+   "remedy_class": "code fix",
+   "remedy": "WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.lesson, lessons()'s body targeted (bit-identical to W.lessons), used for every design lesson). one lesson path with the attachment and half-life rule (see lesson-path-split)",
+   "importance": 2,
+   "worked_around": "worked around in evaluator, fix belongs in world.py (main session): workarounds.lesson, lessons()'s body targeted (bit-identical to W.lessons), used for every design lesson",
+   "scope": "code"
+  },
+  {
+   "id": "test-score-ignores-item-table",
+   "type": "CODE DEFECT",
+   "what": "test_score draws fresh item difficulties (0.3 component + .6 item SD) and never reads delta_item, so a check's difficulty cannot be set and practice items and check items come from different difficulty tables",
+   "where": "world.py test_score (delta drawn inside)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "checks, content.difficulty_vs_population",
+   "remedy_class": "code fix",
+   "remedy": "WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.test_score_items: test_score's fixed form with each item's difficulty from the world's item table (delta_item), plus an offset argument; used for every check). a difficulty offset (or an item table) argument on test_score, draw-aligned at 0",
+   "importance": 2,
+   "worked_around": "worked around in evaluator, fix belongs in world.py (main session): workarounds.test_score_items: test_score's fixed form with each item's difficulty from the world's item table (delta_item), plus an offset argument; used for every check",
+   "scope": "code"
+  },
+  {
+   "id": "no-forgetting-broken",
+   "type": "BROKEN/OVER-BROAD ABLATION",
+   "what": "world 'no_forgetting' (broken): ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range",
+   "where": "consolidate.ABLATIONS / out/audit/ablation-specs-2026-11-11.md",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "worlds.no_forgetting",
+   "remedy_class": "code fix",
+   "remedy": "a switch inside decay_to (and _mem_decay) that skips the decay steps (ablation-specs section 3)",
+   "importance": 3,
+   "scope": "world"
+  },
+  {
+   "id": "no-goals-over-broad",
+   "type": "BROKEN/OVER-BROAD ABLATION",
+   "what": "world 'no_goals' (over-broad): shared with help-seeking-gaming; also cuts Q_MAP (quitting) and VIS_PAP (board); incomplete (explain gate, agentic engagement)",
+   "where": "consolidate.ABLATIONS / out/audit/ablation-specs-2026-11-11.md",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "worlds.no_goals",
+   "remedy_class": "code fix",
+   "remedy": "split GOAL_SCALE into one scale per claim (ablation-specs section 2)",
+   "importance": 2,
+   "scope": "world"
+  },
+  {
+   "id": "no-ablation:time_budget",
+   "type": "BROKEN/OVER-BROAD ABLATION",
+   "what": "lever time_budget rests on response-and-within-task-learning, and no ablation or sensitivity world bears on it, so its share of the prediction cannot be shown",
+   "where": "world.py attempt (rt)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "time_budget",
+   "remedy_class": "code fix",
+   "remedy": "an ablation of its mechanism (ablation-specs section 1)",
+   "importance": 1,
+   "scope": "world"
+  },
+  {
+   "id": "weak:mech-observation-measurement",
+   "type": "WEAK MECHANISM",
+   "what": "mech-observation-measurement (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.immediate; outputs.delayed_7; outputs.delayed_30",
+   "remedy_class": "study",
+   "remedy": "an ablation; TIMSS G4 item-response study",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:mech-response-and-within-task-learning",
+   "type": "WEAK MECHANISM",
+   "what": "mech-response-and-within-task-learning (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.immediate; outputs.delayed_7; outputs.delayed_30; outputs.practice_accuracy; outputs.time_on_task_min",
+   "remedy_class": "study",
+   "remedy": "an ablation and rivals (xes3g5m study)",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:mech-memory-forgetting",
+   "type": "WEAK MECHANISM",
+   "what": "mech-memory-forgetting (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.delayed_7; outputs.delayed_30",
+   "remedy_class": "study",
+   "remedy": "a target separating memory-forgetting from spacing (flight 2 retention, half B)",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:mech-effort-state",
+   "type": "WEAK MECHANISM",
+   "what": "mech-effort-state (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.completion; outputs.disengaged_share",
+   "remedy_class": "study",
+   "remedy": "a firmer effort target and rivals",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:synth-completion",
+   "type": "WEAK MECHANISM",
+   "what": "synth-completion (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.completion; outputs.disengaged_share; outputs.curriculum_attempts",
+   "remedy_class": "study",
+   "remedy": "refit effort carry to the measured .21 and compare completion with j6esa and ATTR-1",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:mech-self-concept-comparison",
+   "type": "WEAK MECHANISM",
+   "what": "mech-self-concept-comparison (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.self_concept_change",
+   "remedy_class": "study",
+   "remedy": "an ablation and a held-out row (TIMSS G4 I/E)",
+   "importance": 2,
+   "scope": "output"
+  },
+  {
+   "id": "weak:synth-motivation",
+   "type": "WEAK MECHANISM",
+   "what": "synth-motivation (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.self_concept_change",
+   "remedy_class": "study",
+   "remedy": "value-achievement ablation and held-out row",
+   "importance": 2,
+   "scope": "output"
+  },
+  {
+   "id": "weak:synth-belonging",
+   "type": "WEAK MECHANISM",
+   "what": "synth-belonging (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.belonging_change",
+   "remedy_class": "study",
+   "remedy": "ECLS-K:2011 belonging items at grades 3-5 as a held-out row",
+   "importance": 2,
+   "scope": "output"
+  },
+  {
+   "id": "no-anxiety-output",
+   "type": "MISSING OUTPUT",
+   "what": "output 'anxiety' was asked for and the simulator cannot produce it",
+   "where": "world.py (no state for it)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.anxiety",
+   "remedy_class": "code fix",
+   "remedy": "add an anxiety state (see anxiety-moderator-missing); until then report the literature direction only (board synth-anxiety, level 1)",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "no-motivation-output",
+   "type": "MISSING OUTPUT",
+   "what": "output 'motivation' was asked for and the simulator cannot produce it",
+   "where": "world.py (no state for it)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.motivation",
+   "remedy_class": "study",
+   "remedy": "value and expectancy forms are screened, not adopted (board synth-motivation, level 1); value-achievement needs an ablation and a held-out row",
+   "importance": 2,
+   "scope": "output"
+  },
+  {
+   "id": "lever-null-ineffective:no_self_concept_comparison",
+   "type": "BROKEN/OVER-BROAD ABLATION",
+   "what": "design c-third-grade-leaderboard: world 'no_self_concept_comparison' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, -0.002 under it): the lever has no channel to this outcome",
+   "where": "ablation-specs section 1 (not yet in consolidate.ABLATIONS)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "worlds.no_self_concept_comparison",
+   "remedy_class": "code fix",
+   "remedy": "check the lever's path to the outcome; if none is meant, say so in levers.yaml",
+   "importance": 2,
+   "scope": "world"
+  },
+  {
+   "id": "lever-null-ineffective:no_board_norm",
+   "type": "BROKEN/OVER-BROAD ABLATION",
+   "what": "design c-third-grade-leaderboard: world 'no_board_norm' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, +0.000 under it): the lever has no channel to this outcome",
+   "where": "this evaluator's lever-specific null: the board's two channels off; not an ablation of record",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "worlds.no_board_norm",
+   "remedy_class": "code fix",
+   "remedy": "check the lever's path to the outcome; if none is meant, say so in levers.yaml",
+   "importance": 2,
+   "scope": "world"
+  },
+  {
+   "id": "lever-null-ineffective:no_self_concept_comparison",
+   "type": "BROKEN/OVER-BROAD ABLATION",
+   "what": "design c-third-grade-leaderboard: world 'no_self_concept_comparison' (the null of a lever this design varies) leaves the delayed_7 comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, -0.002 under it): the lever has no channel to this outcome",
+   "where": "ablation-specs section 1 (not yet in consolidate.ABLATIONS)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "worlds.no_self_concept_comparison",
+   "remedy_class": "code fix",
+   "remedy": "check the lever's path to the outcome; if none is meant, say so in levers.yaml",
+   "importance": 2,
+   "scope": "world"
+  },
+  {
+   "id": "lever-null-ineffective:no_board_norm",
+   "type": "BROKEN/OVER-BROAD ABLATION",
+   "what": "design c-third-grade-leaderboard: world 'no_board_norm' (the null of a lever this design varies) leaves the delayed_7 comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, +0.000 under it): the lever has no channel to this outcome",
+   "where": "this evaluator's lever-specific null: the board's two channels off; not an ablation of record",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "worlds.no_board_norm",
+   "remedy_class": "code fix",
+   "remedy": "check the lever's path to the outcome; if none is meant, say so in levers.yaml",
+   "importance": 2,
+   "scope": "world"
+  }
+ ]
+}

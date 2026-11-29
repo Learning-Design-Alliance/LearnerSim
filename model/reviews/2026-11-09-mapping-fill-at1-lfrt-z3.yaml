@@ -1,0 +1,333 @@
+header: 'Mapping fill, batch 1 (AT1_d, LF_rt, Z3_increase), 2026-11-09. Source side only, from the full texts David
+
+          uploaded (read from /root/, not copied into the repository). Blind: no targets.yaml, no out/ except
+
+          the prior file this agent wrote, no model values, nothing private. Prior:
+
+          out/ledger/prior-mapping-fill-at1-lfrt-z3-1109.json (committed before any PDF was opened). Page locators are
+          the
+
+          printed journal pages (Mezulis, Logan) or the manuscript pages (Feng: the file is the in-press manuscript, pages
+          -1- to
+
+          -23-, not the UMUAI typeset version). Mezulis is an image scan: read pp. 711-718 and 728-738 as images; the
+          body of
+
+          Table 1 (pp. 719-727, the per-study listing) was not read line by line.'
+blocks:
+- key: AT1_d
+  field: source.citation
+  value: >-
+    Mezulis, A. H., Abramson, L. Y., Hyde, J. S., & Hankin, B. L. (2004). Is there a universal positivity bias in
+    attributions? A meta-analytic review of individual, developmental, and cultural differences in the self-serving
+    attributional bias. Psychological Bulletin, 130(5), 711-747. doi:10.1037/0033-2909.130.5.711
+  locator: p. 711
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: AT1_d
+  field: headline
+  value: >-
+    random-effects mean d = 0.96, 95% CI [0.89, 1.02], k = 503 effect sizes from 266 studies (41,538 participants;
+    20 outliers of 523 removed). Fixed-effects 0.90 [0.88, 0.92]. Culture (Table 5 groups, text p. 731): U.S. d
+    = 1.05, other Western (UK, Canada, Australia/NZ, Western Europe; NOT including the U.S.) d = 0.70, Asian d =
+    0.30. 'Western 0.70' is therefore the non-U.S. Western subgroup, not all Western samples
+  locator: abstract p. 711; Results p. 717; Culture p. 731 and Table 5
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: AT1_d
+  field: estimand.reliability
+  value: >-
+    Internal consistency of the attribution measure was reported for 92 of 503 samples; 410 did not report it. By
+    reliability band: low (< .50) d = 0.41; moderate (.50-.74) d = 1.14; high (>= .75) d = 1.06; unreported d =
+    0.93 (k per band and CIs not printed). No test-retest reliability of the bias score is given
+  locator: p. 733, right column (Methodological factors, last paragraph)
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: AT1_d
+  field: estimand.timing_lag
+  value: >-
+    unspecified: not reported in source: checked Method (Coding of Studies, Calculation of Effect Sizes, pp. 715-716),
+    Results (Methodological factors, pp. 732-733) and Discussion (pp. 734-738). The only timing-related coding is
+    outcome type: hypothetical (d = 1.01), experimental (d = 0.78) and naturalistic (d = 0.71) events (p. 733);
+    when attributions were made relative to the events is not coded or reported
+  locator: pp. 715-716, 732-733
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: AT1_d
+  field: estimand.controls
+  value: >-
+    unspecified: not reported in source: checked Method pp. 715-716 and Regression Analysis pp. 733-734. No study-level
+    covariates or controls enter d; d is the raw positive-minus-negative difference. Moderators are examined only
+    as subgroups and in one random-effects meta-regression (age linear and quadratic, gender, psychopathology, culture,
+    dimensional vs categorical; R2 = 27% of effect-size variance)
+  locator: pp. 716, 733-734
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: AT1_d
+  field: estimand.observed_or_latent
+  value: >-
+    observed: d is the mean composite internality+stability+globality attribution for positive events minus that
+    for negative events, divided by the mean SD (Hedges 1981), corrected only for small-sample bias (Hedges 1981).
+    It is NOT corrected for unreliability of the attribution measure
+  locator: >-
+    p. 716 (Calculation of Effect Sizes, last paragraph of left column and 'All effect sizes were then corrected
+    for bias...')
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: AT1_d
+  field: estimand.population_age
+  value: >-
+    Age moderator (Table 3): 8-11 y k = 111, d = 1.27 [1.13, 1.41]; 12-14 y k = 64, d = 0.78 [0.60, 0.96]; 15-18
+    y k = 68, d = 1.02 [0.85, 1.19]; 19-24 y k = 121, d = 0.97 [0.84, 1.10]; 25-55 y k = 129, d = 0.70 [0.58, 0.83];
+    over 55 k = 10, d = 1.38 [0.90, 1.86]. Between-groups H_B = 40.36 vs chi2(5) = 15.09. No studies of children
+    under 8 (p. 734). Age coding rule: undergraduates coded 20; grade + 6 years (p. 716). Age x gender (Table 4):
+    8-11 males 1.13 [0.85, 1.41] k = 27, females 1.48 [1.09, 1.86] k = 14; 12-14 males 0.63 [0.12, 1.15] k = 8,
+    females 0.59 [0.09, 1.09] k = 8
+  locator: Table 3, p. 731; text p. 717; Table 4, p. 731; p. 716 (age coding); p. 734 (no under-8 studies)
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: AT1_d
+  field: estimand.estimator
+  value: >-
+    Effect-size metric d (standardised mean difference, positive minus negative events) from means/SDs (380 of 523,
+    72.7%), composite from dimensions (83, 15.9%), F or t (30, 5.7%), or percentages choosing ability converted
+    to z (37, 7.1%). Design: both within- and between-subject studies are pooled; within-subject d's computed from
+    F were corrected to the between-subject metric with Morris & DeShon (2002), d = d_ws * sqrt(2(1 - r)), using
+    r = .11 averaged over 23 within-subject studies (range -.58 to .30). Weighting: inverse-variance; headline is
+    random-effects (Hedges & Vevea 1998); fixed-effects also printed. No moderator split by within vs between design
+    is printed in what was read
+  locator: p. 716 (Calculation of Effect Sizes); p. 717 (Results); Table 1 Design column
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: AT1_d
+  field: estimand.instrument
+  value: >-
+    Attribution measures (Table 7, k / d [95% CI]): ASQ 189 / 1.05 [0.95, 1.16]; adaptations of ASQ 14 / 0.63 [0.25,
+    1.00]; CASQ or CASQ-R 62 / 1.14 [0.96, 1.32]; Cognitive Style Questionnaire 4 / 1.13 [0.41, 1.86]; content analysis
+    (CAVE) 3 / 0.83 [0.02, 1.68]; IAR 19 / 0.49 [0.16, 0.82]; Math Attribution Scale 11 / 0.43 [0.02, 0.84]; MMCS
+    19 / 0.71 [0.40, 1.03]; other/developed for study 182 / 0.94 [0.83, 1.04]. Dimensional measurement d = 1.06
+    vs categorical (ability attribution) 0.84 (p. 732). All self-report (or coded verbal) attributions about one's
+    own outcomes; studies of attributions for others or teams were excluded (p. 715)
+  locator: Table 7, p. 733; p. 732; p. 715
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: LF_rt
+  field: source.citation
+  value: >-
+    Logan, G. D. (1988). Toward an instance theory of automatization. Psychological Review, 95(4), 492-527
+  locator: p. 492
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: LF_rt
+  field: estimand.population_age
+  value: >-
+    Adult undergraduates: Exp. 1, 24 subjects 'from introductory psychology courses' (course credit) or volunteers
+    paid $4; Exp. 2, 26 and Exp. 3, 32 'from the population sampled in Experiment 1'; Exp. 5, 48 'from an introductory
+    psychology class'. Exp. 4 (alphabet arithmetic) gives no N or subject description here, referring to Logan &
+    Klapp (1988). Ages not printed
+  locator: Appendix B pp. 524-526 (Subjects paragraphs); Appendix C p. 526; Exp. 4 p. 505
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: LF_rt
+  field: estimand.reliability
+  value: >-
+    unspecified: not reported in source: checked the experiments' text (pp. 501-512), Tables 2-3 (pp. 503, 508)
+    and Appendices B-C (pp. 524-527). Only fit statistics of group-mean power functions are given (r2 .996-.998
+    for lexical decision; .867-.974 for alphabet arithmetic; rmsd). No reliability of individual RTs, learning-rate
+    estimates or exponents
+  locator: Tables 2 and 3; Appendices B, C
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: LF_rt
+  field: child_sample
+  value: >-
+    none: no child sample. Children appear only as motivation (children's addition shifting from counting to retrieval;
+    Exp. 4 'intended to mimic children's acquisition of addition' with adult subjects)
+  locator: pp. 492-493; p. 505
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: LF_rt
+  field: accuracy_high_while_rt_falls
+  value: >-
+    yes for lexical decision: error rates are already .02-.11 at the first presentation and stay low (Exp. 1 old
+    words .05 -> .03 over 16 presentations; Tables B1-B3) while mean RT and SD fall as power functions over 16 presentations
+    (Table 2). Subjects were told to keep errors under 10%. Exp. 4 (alphabet arithmetic): accuracy not reported
+    in this article
+  locator: Tables B1-B3, pp. 525-526; Table 2, p. 503; Appendix B procedure p. 524
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: LF_rt
+  field: plateau
+  value: >-
+    No plateau is reported as a finding, but every fit includes an asymptote parameter: lexical decision mean-RT
+    asymptote ART 478-574 ms (constrained fits) with exponents 0.56-1.62 (Table 2); alphabet arithmetic ART 0-384
+    ms (Table 3, which its caption mislabels 'Experiment 5'). Exp. 4 shows a discontinuity, not a plateau: for addend
+    5 'a discontinuity appeared in the learning curves at about 24 presentations; learning seems faster after the
+    discontinuity', attributed to a reported strategy shift (deliberate mnemonics), and power functions for addends
+    2-4 'tended to overestimate the last few presentations'
+  locator: Table 2 p. 503; Table 3 p. 508; text pp. 507-508
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: LF_rt
+  field: practice_range
+  value: >-
+    Lexical decision: up to 16 presentations per item (one session). Alphabet arithmetic: 72 presentations per problem
+    over 12 sessions, 480 trials/session; mean RTs 816-4,285 ms
+  locator: Appendix B; p. 505; p. 506
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: Z3_increase
+  field: source.citation
+  value: >-
+    Feng, M., Heffernan, N. T., & Koedinger, K. R. (2009). Addressing the assessment challenge with an online system
+    that tutors as it assesses. User Modeling and User-Adapted Interaction, 19(3), 243-266. The file read is the
+    in-press manuscript ('To appear in UMUAI'), pages -1- to -23-; page locators below are manuscript pages
+  locator: manuscript p. 1
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: Z3_increase
+  field: estimand.reliability
+  value: >-
+    unspecified: not reported in source: checked section 4.1 (data and MCAS scaling, pp. 7-8, which cites the MCAS
+    technical report 2001 p. 41 only for the raw-to-scaled transformation), sections 4.3-4.4 (pp. 10-18) and the
+    Conclusion (pp. 18-20). No MCAS reliability (alpha, SEM) is quoted or cited, and none for the ASSISTment metrics
+  locator: pp. 7-8, 10-20
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: Z3_increase
+  field: population_age_grade
+  value: >-
+    8th-grade students, Massachusetts. 2004-05: two middle schools, 912 logged, ~700 regular users, complete data
+    for 417, final n = 391 after excluding 25 'who did less than 39 questions' (text has '396', evidently 39 plus
+    footnote 6); mean 267 min (SD 79), ~9 sessions, 147 items (SD 60); outcome 8th-grade MCAS May 2005 (10th-grade
+    2007 scores also collected). 2005-06: n = 616, Worcester Public Schools; mean 196 min (SD 76), 88 items (SD
+    42, minimum 39); outcome MCAS May 2006. Ages not printed
+  locator: section 4.1, p. 7
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: Z3_increase
+  field: measure_outcome
+  value: MCAS 8th-grade mathematics RAW score, 0-54 points (not scaled score or level)
+  locator: p. 7-8
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: Z3_increase
+  field: statistic
+  value: >-
+    Stepwise OLS regressions predicting MCAS raw score; reported per model: MAD (of leave-one-out adjusted predictions),
+    training R Square, BIC (Raftery), #variables, and correlation of leave-one-out adjusted predicted score with
+    MCAS. The 'original-item score' baseline is the LEAN model: one predictor, a Rasch (1-PL) proficiency estimate
+    from original questions only (not raw percent correct). 2004-05 (Table 2, n = 391): lean MAD 6.40, R2 .537,
+    BIC -295, 1 var, r .733; help 6.13, .585, -326, 3, .765; assistance (no original-item info) 5.46, .674, -402,
+    6, .821; mixed 5.04, .707, -450, 5, .841. Paired t on absolute deviations: lean vs help p = .031, help vs assistance
+    p = .004, assistance vs mixed p = .001. 2005-06 (Table 6, n = 616): lean 5.77, .615, -581, 1, .784; help 5.46,
+    .669, -656, 4, .818; assistance 5.39, .666, -630, 7, .816; mixed 4.89, .728, -763, 6, .853; lean vs help p <
+    .001, help vs assistance p = .693, assistance vs mixed p < .001. Derived increments lean -> mixed: R2 +.170
+    (2004-05), +.113 (2005-06); MAD -1.36, -0.88 raw points. Mixed vs assistance: 'a 0.033 increment in the R2 value,
+    48 points lower on BIC' (p. 14)
+  locator: Table 2 p. 13; Table 6 p. 15; text pp. 12-15
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: Z3_increase
+  field: statistic_validation
+  value: >-
+    Split-half within 2004-05: train 203, test 188, r = .837, MAD = 5.25 (p. 17). Across years (Table 8, p. 17):
+    train 04-05 / test 05-06 MAD 5.82, r .827, MAD after a 3-point difficulty correction 5.16; train 05-06 / test
+    04-05 MAD 6.55, r .824, corrected 5.80. The text on p. 18 gives the uncorrected MADs as 5.89 and 6.49, which
+    disagree with Table 8 (5.82, 6.55). A model trained on 2004-05 and applied to 2005-06 'does not correlate with
+    2006 MCAS score very well. The correlation is at the same level as the lean model' (footnote 15, p. 16), which
+    conflicts with Table 8's r = .827
+  locator: pp. 16-18, Table 8, footnote 15
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: Z3_increase
+  field: observed_or_latent
+  value: >-
+    observed outcome (raw MCAS points); the baseline predictor is a latent Rasch proficiency transformed to P(correct)
+    on an average item; ASSISTment metrics are observed log counts, rates and times
+  locator: pp. 11-12
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+- key: Z3_increase
+  field: timing_lag
+  value: >-
+    ASSISTment use September to May of the school year; MCAS taken in May of the same year (2005, 2006). The metrics
+    are whole-year aggregates, not a single pre-test
+  locator: p. 7
+  read_level: FULL
+  written_by: 'agent:blind mapping filler (branch a working branch)'
+  written_at: '2026-11-09T21:39:10Z'
+  blind: true
+notes:
+  AT1_d: >-
+    The headline 0.96 is an observed, uncorrected d pooled over within- and between-subject designs, hypothetical/experimental/naturalistic
+    events and ages 8 to over 55; 0.70 is the non-U.S. Western subgroup, not 'Western' including the U.S. (U.S.
+    1.05). For a child band, Table 3 gives 8-11 y d = 1.27 [1.13, 1.41] (k = 111) and 12-14 y d = 0.78 [0.60, 0.96]
+    (k = 64); there is no evidence below age 8. Measures with low internal consistency (< .50) give d = 0.41, so
+    measurement quality moves d by a factor of about 2.5 (no CIs). Harness mismatch, source side: instrument is
+    a self-report attributional-style questionnaire (mostly ASQ/CASQ, often hypothetical events), unit is a standardised
+    difference of composite attribution ratings, observed not latent, timing unspecified.
+  LF_rt: >-
+    Logan supports 'latency keeps falling while accuracy is already high' for adult lexical decision over 16 presentations
+    (errors .02-.11 from the first presentation). Every fit has a non-zero RT asymptote in lexical decision (about
+    480-570 ms), so the speed-up is a power function toward a floor within this range of practice. The alphabet-arithmetic
+    data show a strategy-shift discontinuity (addend 5, about 24 presentations), which the theory does not predict.
+    No child sample, no reliability, no individual-level estimates: everything is group-mean curves of undergraduates.
+    Harness mismatch, source side: adult undergraduates, RT on speeded laboratory tasks (lexical decision, alphabet
+    arithmetic), group-mean power fits with an asymptote parameter, single-session (lexical) or 12 sessions (arithmetic).
+  Z3_increase: >-
+    The 'beyond the original-item score' contrast is the lean model (Rasch proficiency from original items) vs the
+    mixed model (that proficiency plus scaffold accuracy, time, attempts, hints). R2 values are training-sample
+    (in-sample, stepwise) values, not cross-validated; the correlations are leave-one-out. The increment differs
+    by year: R2 +.170 (2004-05) vs +.113 (2005-06); the help-seeking variables entered in 2004-05 but not in 2005-06
+    (p. 16). There are internal inconsistencies to note before using a band: MAD 5.82/6.55 in Table 8 vs 5.89/6.49
+    in the text; footnote 15 says the cross-year model correlates only at the lean model's level, against Table
+    8's .827. No MCAS reliability is given, so no ceiling on R2 is stated. Harness mismatch, source side: grade
+    8, Massachusetts urban (Worcester), outcome is the MCAS raw score (0-54), predictors are year-long log aggregates,
+    statistic is in-sample R2 or MAD of stepwise OLS.

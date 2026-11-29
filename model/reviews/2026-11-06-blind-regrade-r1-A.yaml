@@ -1,0 +1,192 @@
+# grader A, re-grade batch 1, 2026-11-06. Read: the 11 excerpt files for AT2_r, BF1_context, BF2_ratio, C4S_bottom/gap/top,
+# C4_bottom/gap/top, DC3_far_ratio, DC3_near_ratio, PLAYBOOK section 4.4, and primary papers via web search/fetch
+# (Fang et al. 2018 full text on PMC; Marsh & Hau 2003 and Marsh et al. 2015 at abstract/search-summary level only
+# because full texts returned 403; Goetz et al. 2007 only as quoted in the AT2_r excerpt; Cutrona 1984 and Tulis 2016
+# not retrievable). I saw no model or simulator output for any target.
+AT2_r:
+  dir:
+    clause: "Unknown; the record names no source, estimand or statistic, so the direction this r is meant to have cannot be stated."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "QUAL ID. Record names no citation, estimand or instrument. The pattern source (Cutrona 1984, Tulis 2016, Goetz 2007) could not be fetched for Cutrona/Tulis. Goetz 2007 (excerpt) concerns academic EMOTIONS across domains, not attributions; it reports weak between-domain relations except neighbouring subjects (maths-physics .38-.61). Direction (weak positive) is plausible but no attribution statistic is established."
+    read_level: SECONDARY
+    source_locator: "Goetz et al. 2007 s.4.1 (as quoted in excerpt); Cutrona 1984 and Tulis 2016 unread"
+    blind: true
+  size:
+    clause: "The correlation is at most .35."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "ID N. Only support is Goetz 2007's 'all coefficients below .35 (Grade 8)' for non-neighbouring domains, but that is emotions, not attributions, Grade 8/11 German sample N=542, and the same paper reports .38-.64 for neighbouring subjects, which exceeds the ceiling. No interval printed for an attribution r. Band [-inf, .35] includes zero and negatives, so a null world passes."
+    read_level: SECONDARY
+    source_locator: "Goetz et al. 2007 s.4.1 (as quoted in excerpt)"
+    blind: true
+BF1_context:
+  dir:
+    clause: "Given own achievement, a higher class-mean achievement lowers domain self-concept (BFLPE coefficient negative)."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Fang et al. 2018 meta-analysis: 33 studies, 56 effect sizes, N=1,276,838, random-effects beta = -0.28, 95% CI [-0.32, -0.24], p<.001; Egger t=0.32 p>.05, funnel roughly symmetric. Marsh & Hau 2003: negative in all 26 countries (PISA 2000, ~103,558 15-year-olds), M beta=-.20, SD=.08. Models control individual achievement. Heterogeneity huge (I2=99.8%) but sign is consistent. Band [-.35,-.10] excludes zero."
+    read_level: FULL
+    source_locator: "Fang et al. 2018 Frontiers Psychol 9:1569, results and Table 3 (full text, PMC6124391); Marsh & Hau 2003 Am Psychol 58 abstract/summary"
+    blind: true
+  size:
+    clause: "The BFLPE coefficient lies between -.10 and -.35 (primary about -.21, pooled -.28)."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Pooled -.28 [-.32,-.24] sits inside the band; primary school beta -.21 (k=9), middle -.28 (k=20), high -.32 (k=25), college -.23 (k=2), age moderates (Q=7.86, df=3, p<.05). Soft: I2=99.8%, so individual studies spread beyond the band; the subgroup CIs in Table 3 looked implausible (identical primary bounds) so the primary -.21 has no trusted interval; pooled across ages with 15-year-olds in Marsh & Hau (-.20). Direction and rough magnitude secure; the subset estimate is not."
+    read_level: FULL
+    source_locator: "Fang et al. 2018 Table 3 and moderator analysis (PMC6124391)"
+    blind: true
+BF2_ratio:
+  dir:
+    clause: "The contextual (class-mean) coefficient is opposite in sign to the individual coefficient in the same model."
+    grade: soft
+    band_adequacy: adequate
+    basis: "No paper named for this clause. The BFLPE model is standard: individual achievement positive on self-concept, school/class mean negative (Marsh & Hau 2003 summary: school-average achievement negative in all 26 countries; Fang 2018 pooled -.28 with individual achievement controlled). The individual-path sign was not printed in what I read; it is the model's identifying premise. Soft for that reason. Band [-.7,-.25] excludes zero."
+    read_level: SECONDARY
+    source_locator: "Fang et al. 2018 methods (classic BFLPE model); Marsh & Hau 2003 summary"
+    blind: true
+  size:
+    clause: "The ratio of contextual to individual coefficient lies between -.25 and -.70, not about -1."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "ID QUAL N. The ratio is derived by the programme from BF1 against 'matching paths .5-.6' from another source; no paper prints this ratio, an interval, or both coefficients in one model that I could read. No primary paper is named for it, so it is ungradable beyond direction. Band excludes zero but the evidence for its width is a derivation."
+    read_level: RECORD-ONLY
+    source_locator: "none named; derived"
+    blind: true
+C4_top:
+  dir:
+    clause: "The top attainment third's wrong answers are mostly systematic; source not named in the record."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID N. Source is 'this programme, Eedi'; no paper named, nothing to fetch. 'Systematic share' (concentration on one distractor) is a construct computed by the programme from its own logs; no external reference or reliability. No interval, no sample size visible."
+    read_level: RECORD-ONLY
+    source_locator: "none"
+    blind: true
+  size:
+    clause: "The top third's systematic share is .50 to .75."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID N. No printed interval or n; researcher's own instrument; no replication. Band [.5,.75] excludes zero."
+    read_level: RECORD-ONLY
+    source_locator: "none"
+    blind: true
+C4_bottom:
+  dir:
+    clause: "The lowest attainment third's share of systematic wrong answers is low (most errors unsystematic); source not named in the record."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID N. As C4_top: programme's own log-derived construct, no paper, no interval."
+    read_level: RECORD-ONLY
+    source_locator: "none"
+    blind: true
+  size:
+    clause: "The bottom third's systematic share is .20 to .40."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID N. No printed interval or n. Band [.2,.4] excludes zero."
+    read_level: RECORD-ONLY
+    source_locator: "none"
+    blind: true
+C4_gap:
+  dir:
+    clause: "The systematic share of wrong answers rises from the bottom to the top attainment third; source not named in the record."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID N. Own-programme construct; no paper. A rise with attainment is also what chance-guessing on harder items could produce (ID: a statistic that test error produces on its own), so direction is not secured without the source."
+    read_level: RECORD-ONLY
+    source_locator: "none"
+    blind: true
+  size:
+    clause: "The gap is at least .15."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID N. No interval. Band [.15, inf) excludes zero."
+    read_level: RECORD-ONLY
+    source_locator: "none"
+    blind: true
+C4S_top:
+  dir:
+    clause: "On Eedi diagnostic items the top attainment third's wrong answers are mostly systematic (concentrated on one distractor)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID N. Same-programme observation/log (Eedi, English pupils, median age 13, age PART); no external paper named; construct computed by the programme, no human reference sample; no interval."
+    read_level: RECORD-ONLY
+    source_locator: "none (record cites Eedi M4 / PR lines, not readable by me)"
+    blind: true
+  size:
+    clause: "The top third's systematic share of wrong answers is .45 to .77."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID N AGE. No interval or n; own instrument; population median age 13 only part of the model's age range."
+    read_level: RECORD-ONLY
+    source_locator: "none"
+    blind: true
+C4S_bottom:
+  dir:
+    clause: "On Eedi diagnostic multiple-choice items most of the lowest attainment third's wrong answers are unsystematic (systematic share well below the top third's)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID N. As C4S_top; the comparison to the top third is ungradable without the data, and guessing on hard items produces unsystematic errors by itself."
+    read_level: RECORD-ONLY
+    source_locator: "none"
+    blind: true
+  size:
+    clause: "The bottom third's systematic share of wrong answers is .15 to .41."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID N AGE. No interval or n. Band [.15,.41] excludes zero."
+    read_level: RECORD-ONLY
+    source_locator: "none"
+    blind: true
+C4S_gap:
+  dir:
+    clause: "The systematic share of wrong answers rises with attainment (top third minus bottom third positive)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID N. No paper; own-programme construct; sign could arise from guessing on hard items. No interval on the difference."
+    read_level: RECORD-ONLY
+    source_locator: "none"
+    blind: true
+  size:
+    clause: "The top-minus-bottom gap in systematic share is at least .15."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID N. No interval on a difference; band [.15, inf) excludes zero."
+    read_level: RECORD-ONLY
+    source_locator: "none"
+    blind: true
+DC3_far_ratio:
+  dir:
+    clause: "The far cross path is negative relative to the matching path (far/matching ratio negative)."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Marsh et al. 2015 abstract and summaries: matching-domain achievement raises self-concept, far-domain (math vs verbal) cross paths are significantly negative (contrast effects). Direction secure. Full text 403, so no coefficients or intervals read; ratio is derived, not printed. Sample reported as Dutch 9th grade (15,356 students) per a secondary summary; ages 14-15 flagged OFF in the record."
+    read_level: ABSTRACT
+    source_locator: "Marsh et al. 2015 Learn Instr 35:16-32 abstract/highlights"
+    blind: true
+  size:
+    clause: "The far/matching ratio lies between -.25 and -.05 per far domain."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "ID N AGE. Ratio derived from path coefficients that I could not read; no printed ratio, SE or interval; single study (Dutch ninth-grade sample); ages 14-15 off the model's primary age. Band [-.25,-.05] excludes zero."
+    read_level: ABSTRACT
+    source_locator: "Marsh et al. 2015 (abstract only)"
+    blind: true
+DC3_near_ratio:
+  dir:
+    clause: "The near/matching ratio is about zero to small positive."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "CI0 ID N. Abstract says near domains show 'significantly less contrast or assimilation', i.e. cross paths weaker negative or sometimes positive: sign not fixed. A clause of 'about zero' is itself a null claim; no coefficient or interval read. Single study, ages 14-15."
+    read_level: ABSTRACT
+    source_locator: "Marsh et al. 2015 abstract"
+    blind: true
+  size:
+    clause: "The near/matching ratio lies between -.05 and +.15."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "CI0 ID N AGE. Derived ratio not printed; no interval read; band [-.05,+.15] contains zero so a null world passes."
+    read_level: ABSTRACT
+    source_locator: "Marsh et al. 2015 (abstract only)"
+    blind: true

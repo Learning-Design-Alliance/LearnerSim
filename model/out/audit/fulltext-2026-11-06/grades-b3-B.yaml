@@ -1,0 +1,202 @@
+# Blind grader B, full-text batch 3, 6 Nov 2026. Read from the 12 excerpts + PLAYBOOK 4.4 only, plus the papers: Centola et al. 2018 (full);
+# Moller et al. 2009 RER (full; abstract, Tables 3 and 8, age and measure moderators); Wu et al. 2021 EPR (abstract, Tables 2-3, moderators; used as
+# a longitudinal check on P2 achievement->self-concept); Cooper et al. 1996 RER (abstract, d-index results, Tables 4-5); Kitchener et al. 1993 (abstract, results, Table 2);
+# Roediger & Karpicke 2006 (full, fetched from the web: Exp 2); Patall et al. 2008 RER (abstract, grade/type moderators, discussion); Pomerantz et al. 2007 TCR (narrative review; sections on homework help and autonomy support/control);
+# Bursztyn & Jensen: NBER WP w20714 only (SAT experiment in full; leaderboard study only as a one-paragraph summary, p. 7); the QJE text was not reachable (web fetch returned the title only).
+# Not found and not read: Atteberry & McEachin 2021, Workman et al. 2023 (P13 uses values quoted in the excerpt's record, not the papers). No model output, targets.yaml, notes, out/ or other reviews read.
+N1_high:
+  dir:
+    clause: A committed minority above a critical size overturns an established convention among the rest.
+    grade: soft
+    band_adequacy: adequate
+    basis: "N (10 groups, 5 matched below/above pairs, one study, no replication); direction secure: every group with C >= 25% reached 72-100% uptake or consensus, every group below 25% stayed near 6% (Wilcoxon P = .01). Randomised online experiment, adults (age OFF), pairwise-coordination game with payoffs favouring the convention."
+    read_level: FULL
+    source_locator: "Centola et al. 2018, Science 360:1116-1119, p. 3 (Results, Figs 2-3); 194 subjects, 10 groups of 20-30"
+    blind: true
+  size:
+    clause: For committed minorities of .30 or more, at least .60 of the rest adopt the alternative.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "N: the paper prints one group at C = 31% (reached consensus) and groups at 25-27% (72-100%); no group >= 30% beyond that is reported in the text, no interval or SD; the .60 floor is not a quantity the paper states for >= .30. Band [0.6, inf] excludes the no-effect value (0 adoption) so band is adequate."
+    read_level: FULL
+    source_locator: "Centola et al. 2018, p. 3: 'At C = 31%, the committed minority achieved consensus'; '25% <= C <= 27% achieved uptake levels between 72 and 100%'; Fig 3 not extractable from text"
+    blind: true
+N1_low:
+  dir:
+    clause: "[clause text removed by the filter; graded as the complement of the above: below the critical size the convention is not overturned]"
+    grade: soft
+    band_adequacy: admits-null
+    basis: "N (5 groups below 25%, one study); direction secure, all five stayed near the old convention and converts reverted. Text removed by filter, so graded on the natural reading; band [-inf, .2] is passed by a world with zero uptake."
+    read_level: FULL
+    source_locator: "Centola et al. 2018, p. 3: 'In every trial, the community with C < 25% had only small numbers of converts ... each of these converts eventually reverted'"
+    blind: true
+  size:
+    clause: Below the tipping point, final adoption of the alternative among uncommitted members stays under 0.2 (observed mean 6%).
+    grade: soft
+    band_adequacy: admits-null
+    basis: "N, no interval: only the mean (6%, over the five sub-25% groups) is printed, no per-group values or SD in the text; direction and 'small' secure, a .2 ceiling is consistent. Band [-inf, .2] contains zero adoption, so a null world passes."
+    read_level: FULL
+    source_locator: "Centola et al. 2018, p. 3: 'on average only 6% of the noncommitted population adopted the alternative behavior by the final round'"
+    blind: true
+  no-effect:
+    clause: Below C = .25, uptake of the alternative by the uncommitted stays low (failure defined as < 50% adoption).
+    grade: soft
+    band_adequacy: null-clause
+    basis: "N: five sub-25% groups all failed the 50% criterion; the paper itself reports ranges 20-30% for the transition ('prediction is not exact') so the exact .25 boundary is not established, and groups were run one per C value."
+    read_level: FULL
+    source_locator: "Centola et al. 2018, pp. 2-3 (Fig 2 caption: success >50% of noncommitted; 'ranging from 20% < C < 30%')"
+    blind: true
+N2_bottom:
+  dir:
+    clause: low performers improve slightly when a leaderboard is introduced
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "CI0/QUAL for what I could read: the NBER paper gives the leaderboard study one paragraph and reports only the decline of near-top students; the bottom-group improvement, its size and its interval sit in the QJE text I could not reach, and the abstract says only 'improved slightly'. Band [-0.05, inf] admits the no-effect value."
+    read_level: ABSTRACT
+    source_locator: "NBER w20714 p. 7 (summary of leaderboard natural experiment); QJE leaderboard section and tables not read"
+    blind: true
+N2_overall:
+  dir:
+    clause: Making an SAT-prep sign-up decision public to classmates lowers sign-up among non-honors high-school students.
+    grade: firm
+    band_adequacy: adequate
+    basis: "Randomised field experiment, 560 non-honors 11th graders; private 72% vs public 61% (p = .007); regression -0.108 (SE .040), -0.119, -0.123 with controls/FE. Interval implied excludes zero; age-appropriate; behavioural outcome."
+    read_level: FULL
+    source_locator: "NBER w20714 Section III.B, Figure 1 and Table 2 (columns 1-3); QJE not read, same experiment"
+    blind: true
+  size:
+    clause: The public-vs-private sign-up effect is between -0.4 and -0.1 (observed -0.11 absolute, about -15% relative).
+    grade: soft
+    band_adequacy: adequate
+    basis: "Estimate -0.108 to -0.123, SE .04, so the 95% interval (about -.19 to -.03) runs past the band's -0.1 edge; direction secure, size known to about +/- .08. Single experiment, no replication (N). Band [-0.4, -0.1] excludes zero (adequate)."
+    read_level: FULL
+    source_locator: "NBER w20714 Table 2 'Public treatment' -0.1083*** [0.040]; -0.1194; -0.1229; mean private sign-up 0.717"
+    blind: true
+  interaction:
+    clause: The decline is concentrated among prior top performers (about -40%) while weaker students improve.
+    grade: hazy
+    band_adequacy: no-band
+    basis: "Not the SAT experiment: this is the leaderboard natural experiment. I could read only a one-sentence summary ('large decline for students near the top'); the -40% figure, the improvement of weaker students and any interval are in the QJE text I could not read. Also the clause joins two studies' outcomes (sign-up decline vs platform performance)."
+    read_level: ABSTRACT
+    source_locator: "NBER w20714 p. 7; the SAT result also has an honors split (non-honors -11 pp, honors none) which is not the top-vs-weaker split"
+    blind: true
+P13_summer_loss:
+  dir:
+    clause: Grades 3-5 maths scores fall over the summer break (projected from the last to the first day of school).
+    grade: firm
+    band_adequacy: adequate
+    basis: "Three independent-era sources agree in sign on grades 3-5 maths: A&M summer beta -4.6/-4.3/-4.0 RIT with SE .03-.04 (as quoted in the record); Workman SE .014-.043 on SDs lost; Cooper's maths d-index -.14 unweighted, -.16 excluding the SES sample, CI excludes 0, loss increasing with grade. Caveats not code-level: Cooper's weighted maths d = .00 when the huge NIE sample is included; ECLS-K (ages 6-7) shows no loss. Vendor-test samples are volunteer districts. A&M and Workman not read by me; their values taken from the excerpt record."
+    read_level: PARTIAL
+    source_locator: "Cooper et al. 1996 pp. 227, Tables 4-5, text on maths d (-.14 unweighted, -.16 without SES); A&M Table 3 and Workman Table 2 as quoted in the record (not read)"
+    blind: true
+  size:
+    clause: The summer loss lies between .05 and .35 SD of the pre-break score.
+    grade: soft
+    band_adequacy: adequate
+    basis: "ID/estimator-dependent: the source values are .06-.19 (test date to test date), .23-.39 (extrapolated to first/last day, K15 derived conversions, not printed by A&M or Workman) and Cooper's -.10 (-.14 maths unweighted, -.16 without SES, 0.00 weighted with SES). The Renaissance .39 lies outside the band. Direction secure, magnitude depends on estimator. Band [.05, .35] excludes zero. Cooper read, A&M/Workman not."
+    read_level: PARTIAL
+    source_locator: "Cooper et al. 1996 results (d = -.09 overall, -.14 maths-related unweighted, -.16 weighted without SES, Table 4); other values per record (not read)"
+    blind: true
+P2-SC:
+  dir:
+    clause: Maths and verbal self-concepts correlate near zero to weakly positive despite highly correlated achievements.
+    grade: firm
+    band_adequacy: admits-null
+    basis: "Moller 2009 meta-analysis of 69 data sets (N = 125,308): maths-verbal achievement r = .67 [.64, .70], maths-verbal self-concept r = .10 [.05, .15] (random effects), robust excluding PISA (.11 [.05, .17]). Printed interval, identified estimand (zero-order correlation), self-report instrument disclosed. Band [-0.05, 0.25] includes zero. Age pooled; younger students higher (before Year 7 r = .27) so age PART."
+    read_level: FULL
+    source_locator: "Moller et al. 2009, Table 3 (MSelf row, label garbled in text layer), abstract; age moderator p. 1152 (before Year 7 .27, Years 7-9 .01, beyond Year 9 .09)"
+    blind: true
+  size:
+    clause: "[clause text removed by the filter; graded against the band [-0.05, 0.25] as the pooled maths-verbal self-concept correlation]"
+    grade: soft
+    band_adequacy: admits-null
+    basis: "Pooled r = .10 [.05, .15] is inside the band, but ages are pooled with ages that differ: .27 before Year 7 (outside the band), .01 Years 7-9, .09 beyond Year 9; heterogeneity Q significant. Direction/size of the pooled value is sound, the age-matched subset has no interval here (the record points to DV1 as the age-matched replacement)."
+    read_level: FULL
+    source_locator: "Moller et al. 2009, Table 3 and Years-in-school paragraph, p. 1152"
+    blind: true
+P2_achievement:
+  dir:
+    clause: Achievement in a domain positively predicts self-concept in the same domain.
+    grade: firm
+    band_adequacy: adequate
+    basis: "Moller path analysis of the meta-analytic matrix: achievement to self-concept .61 (maths) and .49 (verbal); longitudinal meta (Wu et al. 2021, 68 studies) cross-lagged achievement to self-concept beta = .15 [.12, .18] controlling prior self-concept. Positive in both, intervals exclude zero in the longitudinal source. The contemporaneous path is not itself causal (ID noted)."
+    read_level: FULL
+    source_locator: "Moller et al. 2009 Table 8 / abstract; Wu et al. 2021 abstract and Table 2 (prospective, controlled 0.15 [0.12, 0.18]; concurrent 0.43 [0.38, 0.49])"
+    blind: true
+  size:
+    clause: The same-domain achievement-to-self-concept path is .55-.80.
+    grade: contested
+    band_adequacy: adequate
+    basis: "Within Moller the path is .61 for maths but .49 for verbal (outside the band), .57/.47 with test scores, .75/.68 with grades, no interval on the paths and estimated from a pooled correlation matrix (cross-sectional, ID). The longitudinal meta-analysis of the same relation gives a controlled prospective path of .15 [.12, .18] (.18 children, .12 adolescents), far below the band. The sources disagree because estimands differ (contemporaneous standardised path vs prospective cross-lagged effect); both are carried. Band excludes zero."
+    read_level: FULL
+    source_locator: "Moller et al. 2009 Table 8 (All samples .61, -.21, -.27, .49; Test .57/.47; Grades .75/.68); Wu et al. 2021 Table 2 and age moderator (childhood .18, adolescence .12)"
+    blind: true
+P2_self_concept:
+  dir:
+    clause: Maths and verbal self-concepts correlate near zero to weakly positive despite highly correlated achievements.
+    grade: firm
+    band_adequacy: admits-null
+    basis: "Same record and source as P2-SC: r = .10 [.05, .15], 69 data sets, N = 125,308; achievement r = .67 [.64, .70]. Printed interval, zero-order correlation, self-report. The Wan et al. 2021 values quoted in the excerpt (.13 [.08, .18] for ability self-concepts) agree but were not read by me."
+    read_level: FULL
+    source_locator: "Moller et al. 2009 Table 3, abstract"
+    blind: true
+  size:
+    clause: "[clause text removed by the filter; graded against the band [-0.05, 0.25]]"
+    grade: soft
+    band_adequacy: admits-null
+    basis: "As P2-SC: pooled .10 [.05, .15] in band; age groups pooled (before Year 7 .27 outside the band, Years 7-9 .01, beyond .09), so the pooled number is not an age-specific estimate; heterogeneity significant. The excerpt's '<Year 7 about .23-.27' matches the paper's .27 for before Year 7, so this is in the primary paper and not only a secondary account."
+    read_level: FULL
+    source_locator: "Moller et al. 2009 Table 3; p. 1152 'before Year 7, r = .27 ... between Years 7 and 9, r = .01 ... beyond Year 9, r = .09'"
+    blind: true
+P6_support:
+  dir:
+    clause: Performance on matched rich tasks is higher with contextual support than without, in the same learners.
+    grade: soft
+    band_adequacy: adequate
+    basis: "ID: the supported measure (PRJI) and unsupported measure (RJI) are different instruments scored differently; PRJI exceeds the RJI mean (F(1,363) = 59.99, p < .001) but does not differ from the RJI highest-stage score (F = 0.02, p > .8), so the effect depends on which RJI score is the comparator. Same learners (two thirds of 156), ages 14-28, retest effects present. Direction secure on the pre-registered contrast. Band [.2, 1.2] excludes zero."
+    read_level: FULL
+    source_locator: "Kitchener et al. 1993, Dev Psych 29:893-906, Results: Comparison of No Support and High Support Conditions (p. 897-898), Table 2"
+    blind: true
+  size:
+    clause: The paired d of support lies in 0.20-1.20.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "ID/FORK/QUAL: no effect size or interval printed; Table 2 means and SDs allow a rough derived d near 0.8-1.0 (Group 1 RJI T1 3.63 SD .54 vs PRJI T2 gap 0.61; Group 3 gap 1.02 on SD about 1), but the support effect is nil against the RJI highest-stage score, so it hinges on the choice of comparator score; no significant interactions with age despite visible differences, heteroscedasticity acknowledged. Band excludes zero."
+    read_level: FULL
+    source_locator: "Kitchener et al. 1993, Table 2 and p. 898 (differences 0.61 Group 1, 1.02 Group 3; F = 0.02 for highest stage vs PRJI)"
+    blind: true
+P9_testing:
+  dir:
+    clause: Retrieval practice beats restudy on a final test 7 days later.
+    grade: firm
+    band_adequacy: adequate
+    basis: "Experiment 2: 1-week recall STTT 61% vs SSSS 40% (t(58) = 4.78, d = 1.26), SSST 56% vs SSSS d = 0.82 (t(58) = 3.21); Experiment 1 shows the same pattern; interaction F(2,174) = 18.48. Randomised, effect-size printed, interval derivable (n = 30 per group). Undergraduates reading prose (AGE noted, not disqualifying)."
+    read_level: FULL
+    source_locator: "Roediger & Karpicke 2006, Psychological Science 17:249-255, Exp 2 Results (pp. 252-253), Fig 2"
+    blind: true
+  size:
+    clause: The 7-day testing effect is d .20-.90.
+    grade: soft
+    band_adequacy: adequate
+    basis: "Printed d at one week are 1.26 (STTT vs SSSS) and 0.82 (SSST vs SSSS), 1.26 outside the band; single lab, one passage, 30 per cell, no CI printed (SE of d about .29), undergraduates, repeated tests with no feedback so the repeated-testing arm is not one retrieval. Direction and a lower bound above .2 are secure, the upper end is not. Band excludes zero."
+    read_level: FULL
+    source_locator: "Roediger & Karpicke 2006, p. 253 (t(58) = 4.78, d = 1.26; t(58) = 3.21, d = 0.82; t(58) = 1.21, d = 0.31 STTT vs SSST)"
+    blind: true
+PH_intrusive:
+  dir:
+    clause: Intrusive or controlling parental homework involvement is associated with lower achievement.
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "QUAL/ID: Pomerantz et al. is a narrative review that prints no pooled quantity; the supporting homework study is one study (Cooper, Lindsay & Nye 2000: direct aid with lower test scores and grades) and concurrent help-and-poor-performance associations are explained by reverse causation (parents help struggling children). Patall et al. do not code controlling versus supportive involvement; they print direct aid r = +.10 and monitoring -.09 (fixed effects only, n.s. under random effects), middle school negative. Band admits the no-effect value (-1e-9)."
+    read_level: FULL
+    source_locator: "Pomerantz et al. 2007 pp. 378-379, 383 (autonomy support vs control); Patall et al. 2008 type-of-involvement results (monitoring -.09 [-.14, -.03] fixed), grade-level moderator, p. 1085; Cooper et al. 2000 cited only"
+    blind: true
+PH_supportive:
+  dir:
+    clause: Autonomy-supportive parental homework involvement is associated with higher achievement.
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "QUAL/ID: as above. Pomerantz is a narrative review citing Cooper et al. 2000 (autonomy support with higher test scores and grades; middle-class European American sample) and laboratory studies; no pooled quantity. Patall et al. report the nearest codable contrast, rule setting r = .54 [.51, .57] (fixed; n.s. vs others under random effects), which is structure, not autonomy support, and overall homework involvement is 'small or nonexistent'. Constructs not measured in the meta-analysis; correlational. Band admits the null (1e-9)."
+    read_level: FULL
+    source_locator: "Pomerantz et al. 2007 p. 383; Patall et al. 2008 abstract and Discussion 'Type of Parent Involvement' (p. 1090) and type-of-involvement results (p. 1085)"
+    blind: true

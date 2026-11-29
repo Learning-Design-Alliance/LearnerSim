@@ -1,0 +1,2048 @@
+{
+ "registration": "reviews/2026-11-11-simulator-targets-registration.md",
+ "targets_yaml_sha256": "3fbaba1023cb9a3af5acaa0ad34cb1fd86436ed7ceb81e27432dc3a522b23500",
+ "note": "source side only; no model output read; targets.yaml not written",
+ "items": [
+  {
+   "key": "AT1_d",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    0.6,
+    1.3
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    1.13,
+    1.41
+   ],
+   "age_status": "ON",
+   "grades": {
+    "dir": "firm",
+    "size": "soft"
+   },
+   "roles": {
+    "dir": "acceptance",
+    "size": "fit-band"
+   }
+  },
+  {
+   "key": "AT3_beta",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    0.05,
+    0.3
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    0.31,
+    0.47
+   ],
+   "age_status": "ON",
+   "grades": {
+    "dir": "soft",
+    "size": "hazy"
+   },
+   "roles": {
+    "dir": "fit-band",
+    "size": "report-only"
+   }
+  },
+  {
+   "key": "AT4_r",
+   "role": "held-out",
+   "kinds": [
+    "band_task"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    0.0,
+    Infinity
+   ],
+   "live_age_status": "ON",
+   "adopted": true,
+   "band": [
+    0.0,
+    Infinity
+   ],
+   "age_status": "ON",
+   "grades": {},
+   "roles": {}
+  },
+  {
+   "key": "AT5_d",
+   "role": "held-out",
+   "kinds": [
+    "band_task"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    -0.02,
+    0.15
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    0.02,
+    0.14
+   ],
+   "age_status": "PART",
+   "grades": {},
+   "roles": {}
+  },
+  {
+   "key": "B1_test",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    0.05,
+    0.3
+   ],
+   "live_age_status": "OFF",
+   "adopted": true,
+   "band": [
+    0.2,
+    0.43
+   ],
+   "age_status": "ON",
+   "grades": {
+    "dir": "soft",
+    "size": "hazy"
+   },
+   "roles": {
+    "dir": "fit-band",
+    "size": "report-only"
+   }
+  },
+  {
+   "key": "BF1_context",
+   "role": "tuned",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    -0.35,
+    -0.1
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    -0.3,
+    -0.12
+   ],
+   "age_status": "PART",
+   "grades": {
+    "dir": "soft",
+    "size": "hazy"
+   },
+   "roles": {
+    "dir": "fit-band",
+    "size": "report-only"
+   }
+  },
+  {
+   "key": "D1_trap",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    0.1,
+    0.4
+   ],
+   "live_age_status": "ON",
+   "adopted": true,
+   "band": [
+    0.1,
+    0.4
+   ],
+   "age_status": "ON",
+   "grades": {
+    "dir": "hazy",
+    "size": "hazy"
+   },
+   "roles": {
+    "dir": "report-only",
+    "size": "report-only"
+   }
+  },
+  {
+   "key": "G2_partial",
+   "role": "held-out",
+   "kinds": [
+    "replication_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    -0.55,
+    -0.09
+   ],
+   "live_age_status": "OFF",
+   "adopted": true,
+   "band": [
+    -0.55,
+    -0.09
+   ],
+   "age_status": "OFF",
+   "grades": {
+    "dir": "hazy",
+    "size": "hazy"
+   },
+   "roles": {
+    "dir": "report-only",
+    "size": "report-only"
+   }
+  },
+  {
+   "key": "G3_pap",
+   "role": "held-out",
+   "kinds": [
+    "replication_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    -0.1,
+    0.1
+   ],
+   "live_age_status": "OFF",
+   "adopted": true,
+   "band": [
+    -0.1,
+    0.1
+   ],
+   "age_status": "OFF",
+   "grades": {
+    "no-effect": "hazy"
+   },
+   "roles": {
+    "no-effect": "report-only"
+   }
+  },
+  {
+   "key": "G4_map",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    -0.28,
+    -0.06
+   ],
+   "live_age_status": "PART",
+   "restated_clause": {
+    "id": "no-effect (age 8-11)",
+    "text": "At ages 8-11, mastery-approach goals show no reliable association with achievement (r -.02 [-.16, .12], one primary study)."
+   },
+   "adopted": true,
+   "band": [
+    -0.16,
+    0.13
+   ],
+   "age_status": "ON",
+   "grades": {
+    "dir": "hazy",
+    "size": "hazy"
+   },
+   "roles": {
+    "dir": "report-only",
+    "size": "report-only"
+   }
+  },
+  {
+   "key": "G4_skip",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    -0.35,
+    -0.1
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    -0.35,
+    -0.1
+   ],
+   "age_status": "ON",
+   "grades": {
+    "dir": "firm",
+    "size": "hazy"
+   },
+   "roles": {
+    "dir": "acceptance",
+    "size": "report-only"
+   }
+  },
+  {
+   "key": "IL1_d1",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [
+    "staged verdict NO-ON-AGE-ESTIMATE but age_status_when_adopted ON (the on-age study, if any, must be named and accepted by the review)"
+   ],
+   "notes": [],
+   "live_band": [
+    0.51,
+    1.91
+   ],
+   "live_age_status": "OFF",
+   "adopted": true,
+   "band": [
+    0.51,
+    1.91
+   ],
+   "age_status": "ON",
+   "grades": {
+    "dir": "hazy",
+    "size": "hazy",
+    "interaction": "hazy"
+   },
+   "roles": {
+    "dir": "report-only",
+    "size": "report-only",
+    "interaction": "report-only"
+   }
+  },
+  {
+   "key": "KPa_diff",
+   "role": "diagnostic",
+   "kinds": [
+    "respecification_staged"
+   ],
+   "held": [
+    "harness owed: checked 9 Nov (code only, no values): patterns.py l.76 answers the school item constructed-response (RSP.CR) and the everyday item multiple-choice (RSP.Instrument(True, 5, 1, 1)), on different item se"
+   ],
+   "notes": [],
+   "live_band": [
+    0.2,
+    0.45
+   ],
+   "live_age_status": "unspecified",
+   "adopted": true,
+   "band": [
+    0.0,
+    0.11
+   ],
+   "age_status": "unspecified",
+   "grades": {
+    "dir": "hazy",
+    "size": "hazy"
+   },
+   "roles": {
+    "dir": "report-only",
+    "size": "report-only"
+   }
+  },
+  {
+   "key": "KPa_intuitive",
+   "role": "held-out",
+   "kinds": [
+    "replication_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    0.6,
+    Infinity
+   ],
+   "live_age_status": "OFF",
+   "adopted": true,
+   "band": [
+    0.6,
+    Infinity
+   ],
+   "age_status": "OFF",
+   "grades": {
+    "size": "hazy"
+   },
+   "roles": {
+    "size": "report-only"
+   }
+  },
+  {
+   "key": "LC_rho",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    -0.2,
+    0.2
+   ],
+   "live_age_status": "OFF",
+   "restated_clause": {
+    "id": "dir (age 8-11)",
+    "text": "At grade 4, the item property studied is associated negatively with the difficulty index (TIMSS grade 4: r -.35 [-.48, -.21]).",
+    "band": [
+     -0.48,
+     -0.21
+    ]
+   },
+   "adopted": true,
+   "band": [
+    -0.48,
+    -0.21
+   ],
+   "age_status": "ON",
+   "grades": {
+    "no-effect": "hazy"
+   },
+   "roles": {
+    "no-effect": "report-only"
+   }
+  },
+  {
+   "key": "LF_rt",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [
+    "band task dir not derivable: the clause keeps its live band"
+   ],
+   "live_band": [
+    -Infinity,
+    -0.1
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    -Infinity,
+    -0.1
+   ],
+   "age_status": "ON",
+   "grades": {
+    "dir": "contested",
+    "size": "hazy"
+   },
+   "roles": {
+    "dir": "carry-both",
+    "size": "report-only"
+   }
+  },
+  {
+   "key": "M3_right_hub",
+   "role": "diagnostic",
+   "kinds": [
+    "band_task"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    -Infinity,
+    -1e-09
+   ],
+   "live_age_status": "unspecified",
+   "adopted": true,
+   "band": [
+    -0.36,
+    -0.12
+   ],
+   "age_status": "unspecified",
+   "grades": {},
+   "roles": {}
+  },
+  {
+   "key": "N1_low",
+   "role": "diagnostic",
+   "kinds": [
+    "band_task"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    -Infinity,
+    0.2
+   ],
+   "live_age_status": "OFF",
+   "adopted": true,
+   "band": [
+    0.0,
+    0.09
+   ],
+   "age_status": "OFF",
+   "grades": {},
+   "roles": {}
+  },
+  {
+   "key": "N2_bottom",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [
+    "decision for David: the on-age interval [-0.19, 0.60] contains zero, and the leaderboard ranks improvement, not level (ID): direction not age-supported"
+   ],
+   "notes": [],
+   "live_band": [
+    -0.05,
+    Infinity
+   ],
+   "live_age_status": "OFF",
+   "adopted": true,
+   "band": [
+    -0.19,
+    0.6
+   ],
+   "age_status": "ON",
+   "grades": {
+    "dir": "hazy"
+   },
+   "roles": {
+    "dir": "report-only"
+   }
+  },
+  {
+   "key": "NWa_r",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    0.0,
+    0.28
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    0.12,
+    0.48
+   ],
+   "age_status": "ON",
+   "grades": {
+    "dir": "firm",
+    "size": "hazy"
+   },
+   "roles": {
+    "dir": "acceptance",
+    "size": "report-only"
+   }
+  },
+  {
+   "key": "P1_gain_1101b",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    0.02,
+    0.1
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    0.05,
+    0.075
+   ],
+   "age_status": "ON",
+   "grades": {
+    "dir": "firm",
+    "size": "soft"
+   },
+   "roles": {
+    "dir": "acceptance",
+    "size": "fit-band"
+   }
+  },
+  {
+   "key": "P1_share_1101b",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    0.85,
+    1.05
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    0.96,
+    1.04
+   ],
+   "age_status": "ON",
+   "grades": {
+    "size": "firm"
+   },
+   "roles": {
+    "size": "acceptance"
+   }
+  },
+  {
+   "key": "P2-SC",
+   "role": "tuned",
+   "kinds": [
+    "band_task"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    0.15,
+    0.6
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    0.05,
+    0.15
+   ],
+   "age_status": "PART",
+   "grades": {},
+   "roles": {}
+  },
+  {
+   "key": "P2_self_concept",
+   "role": "tuned",
+   "kinds": [
+    "band_task"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    0.15,
+    0.6
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    0.05,
+    0.15
+   ],
+   "age_status": "PART",
+   "grades": {},
+   "roles": {}
+  },
+  {
+   "key": "P3_d10",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    -0.1,
+    0.1
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    -0.15,
+    0.16
+   ],
+   "age_status": "ON",
+   "grades": {
+    "no-effect": "hazy"
+   },
+   "roles": {
+    "no-effect": "report-only"
+   }
+  },
+  {
+   "key": "P4_expert",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    -0.8,
+    -0.1
+   ],
+   "live_age_status": "PART",
+   "restated_clause": {
+    "id": "no-effect (age 8-11)",
+    "text": "For high-prior primary pupils, high-assistance instruction shows no reliable disadvantage (d -0.26 [-0.71, 0.20], 2 studies)."
+   },
+   "adopted": true,
+   "band": [
+    -0.71,
+    0.2
+   ],
+   "age_status": "ON",
+   "grades": {
+    "dir": "hazy",
+    "size": "hazy"
+   },
+   "roles": {
+    "dir": "report-only",
+    "size": "report-only"
+   }
+  },
+  {
+   "key": "P4_novice",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [
+    "decision for David: the on-age interval contains zero, so at ages 8-11 the target's direction is not supported (the authors: too few primary studies 'to derive meaningful conclusions', s7.3)"
+   ],
+   "notes": [],
+   "live_band": [
+    0.2,
+    0.9
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    -0.84,
+    0.27
+   ],
+   "age_status": "ON",
+   "grades": {
+    "dir": "hazy",
+    "interaction": "hazy"
+   },
+   "roles": {
+    "dir": "report-only",
+    "interaction": "report-only"
+   }
+  },
+  {
+   "key": "P7_level_ratio",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    0.55,
+    0.85
+   ],
+   "live_age_status": "PART",
+   "adopted": true,
+   "band": [
+    0.743,
+    0.881
+   ],
+   "age_status": "ON",
+   "grades": {
+    "size": "hazy"
+   },
+   "roles": {
+    "size": "report-only"
+   }
+  },
+  {
+   "key": "TG_routine",
+   "role": "held-out",
+   "kinds": [
+    "age_match_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    -0.08,
+    0.08
+   ],
+   "live_age_status": "OFF",
+   "restated_clause": {
+    "id": "dir (age 8-11)",
+    "text": "At about age 10, problem-solving before instruction scores lower than instruction first on similar questions (Ashman et al. 2020, pooled -0.20 [-0.33, -0.08] of marks).",
+    "band": [
+     -0.33,
+     -0.08
+    ]
+   },
+   "adopted": true,
+   "band": [
+    -0.33,
+    -0.08
+   ],
+   "age_status": "ON",
+   "grades": {
+    "no-effect": "hazy"
+   },
+   "roles": {
+    "no-effect": "report-only"
+   }
+  },
+  {
+   "key": "TK_trap",
+   "role": "held-out",
+   "kinds": [
+    "replication_staged"
+   ],
+   "held": [],
+   "notes": [],
+   "live_band": [
+    1e-09,
+    Infinity
+   ],
+   "live_age_status": "OFF",
+   "adopted": true,
+   "band": [
+    1e-09,
+    Infinity
+   ],
+   "age_status": "OFF",
+   "grades": {
+    "dir": "hazy"
+   },
+   "roles": {
+    "dir": "report-only"
+   }
+  }
+ ],
+ "held": {
+  "IL1_d1": [
+   "staged verdict NO-ON-AGE-ESTIMATE but age_status_when_adopted ON (the on-age study, if any, must be named and accepted by the review)"
+  ],
+  "KPa_diff": [
+   "harness owed: checked 9 Nov (code only, no values): patterns.py l.76 answers the school item constructed-response (RSP.CR) and the everyday item multiple-choice (RSP.Instrument(True, 5, 1, 1)), on different item se"
+  ],
+  "N2_bottom": [
+   "decision for David: the on-age interval [-0.19, 0.60] contains zero, and the leaderboard ranks improvement, not level (ID): direction not age-supported"
+  ],
+  "P4_novice": [
+   "decision for David: the on-age interval contains zero, so at ages 8-11 the target's direction is not supported (the authors: too few primary studies 'to derive meaningful conclusions', s7.3)"
+  ]
+ },
+ "registered": {
+  "items": [
+   {
+    "key": "AT1_d",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     0.6,
+     1.3
+    ],
+    "live_age_status": "PART",
+    "adopted": true,
+    "band": [
+     1.13,
+     1.41
+    ],
+    "age_status": "ON",
+    "grades": {
+     "dir": "firm",
+     "size": "soft"
+    },
+    "roles": {
+     "dir": "acceptance",
+     "size": "fit-band"
+    }
+   },
+   {
+    "key": "AT3_beta",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     0.05,
+     0.3
+    ],
+    "live_age_status": "PART",
+    "adopted": true,
+    "band": [
+     0.31,
+     0.47
+    ],
+    "age_status": "ON",
+    "grades": {
+     "dir": "soft",
+     "size": "hazy"
+    },
+    "roles": {
+     "dir": "fit-band",
+     "size": "report-only"
+    }
+   },
+   {
+    "key": "AT4_r",
+    "role": "held-out",
+    "kinds": [
+     "band_task"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     0.0,
+     Infinity
+    ],
+    "live_age_status": "ON",
+    "adopted": true,
+    "band": [
+     0.0,
+     Infinity
+    ],
+    "age_status": "ON",
+    "grades": {},
+    "roles": {}
+   },
+   {
+    "key": "AT5_d",
+    "role": "held-out",
+    "kinds": [
+     "band_task"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     -0.02,
+     0.15
+    ],
+    "live_age_status": "PART",
+    "adopted": true,
+    "band": [
+     0.02,
+     0.14
+    ],
+    "age_status": "PART",
+    "grades": {},
+    "roles": {}
+   },
+   {
+    "key": "B1_test",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     0.05,
+     0.3
+    ],
+    "live_age_status": "OFF",
+    "adopted": true,
+    "band": [
+     0.2,
+     0.43
+    ],
+    "age_status": "ON",
+    "grades": {
+     "dir": "soft",
+     "size": "hazy"
+    },
+    "roles": {
+     "dir": "fit-band",
+     "size": "report-only"
+    }
+   },
+   {
+    "key": "BF1_context",
+    "role": "tuned",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     -0.35,
+     -0.1
+    ],
+    "live_age_status": "PART",
+    "adopted": true,
+    "band": [
+     -0.3,
+     -0.12
+    ],
+    "age_status": "PART",
+    "grades": {
+     "dir": "soft",
+     "size": "hazy"
+    },
+    "roles": {
+     "dir": "fit-band",
+     "size": "report-only"
+    }
+   },
+   {
+    "key": "D1_trap",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     0.1,
+     0.4
+    ],
+    "live_age_status": "ON",
+    "adopted": true,
+    "band": [
+     0.1,
+     0.4
+    ],
+    "age_status": "ON",
+    "grades": {
+     "dir": "hazy",
+     "size": "hazy"
+    },
+    "roles": {
+     "dir": "report-only",
+     "size": "report-only"
+    }
+   },
+   {
+    "key": "G2_partial",
+    "role": "held-out",
+    "kinds": [
+     "replication_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     -0.55,
+     -0.09
+    ],
+    "live_age_status": "OFF",
+    "adopted": true,
+    "band": [
+     -0.55,
+     -0.09
+    ],
+    "age_status": "OFF",
+    "grades": {
+     "dir": "hazy",
+     "size": "hazy"
+    },
+    "roles": {
+     "dir": "report-only",
+     "size": "report-only"
+    }
+   },
+   {
+    "key": "G3_pap",
+    "role": "held-out",
+    "kinds": [
+     "replication_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     -0.1,
+     0.1
+    ],
+    "live_age_status": "OFF",
+    "adopted": true,
+    "band": [
+     -0.1,
+     0.1
+    ],
+    "age_status": "OFF",
+    "grades": {
+     "no-effect": "hazy"
+    },
+    "roles": {
+     "no-effect": "report-only"
+    }
+   },
+   {
+    "key": "G4_map",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     -0.28,
+     -0.06
+    ],
+    "live_age_status": "PART",
+    "restated_clause": {
+     "id": "no-effect (age 8-11)",
+     "text": "At ages 8-11, mastery-approach goals show no reliable association with achievement (r -.02 [-.16, .12], one primary study)."
+    },
+    "adopted": true,
+    "band": [
+     -0.16,
+     0.13
+    ],
+    "age_status": "ON",
+    "grades": {
+     "dir": "hazy",
+     "size": "hazy"
+    },
+    "roles": {
+     "dir": "report-only",
+     "size": "report-only"
+    }
+   },
+   {
+    "key": "G4_skip",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     -0.35,
+     -0.1
+    ],
+    "live_age_status": "PART",
+    "adopted": true,
+    "band": [
+     -0.35,
+     -0.1
+    ],
+    "age_status": "ON",
+    "grades": {
+     "dir": "firm",
+     "size": "hazy"
+    },
+    "roles": {
+     "dir": "acceptance",
+     "size": "report-only"
+    }
+   },
+   {
+    "key": "IL1_d1",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [
+     "staged verdict NO-ON-AGE-ESTIMATE but age_status_when_adopted ON (the on-age study, if any, must be named and accepted by the review)"
+    ],
+    "notes": [],
+    "live_band": [
+     0.51,
+     1.91
+    ],
+    "live_age_status": "OFF",
+    "adopted": "grades only",
+    "decision": "C1 (review recommendation)",
+    "decision_note": "ON rejected: its own record reads NO-ON-AGE-ESTIMATE and Taylor 2008 is inside the meta-analysis and from Rohrer's lab, so N does not lift; its fresh blind grades adopted on their own",
+    "band": [
+     0.51,
+     1.91
+    ],
+    "age_status": "OFF",
+    "grades": {
+     "dir": "hazy",
+     "size": "hazy",
+     "interaction": "hazy"
+    },
+    "roles": {
+     "dir": "report-only",
+     "size": "report-only",
+     "interaction": "report-only"
+    }
+   },
+   {
+    "key": "KPa_diff",
+    "role": "diagnostic",
+    "kinds": [
+     "respecification_staged"
+    ],
+    "held": [
+     "harness owed: checked 9 Nov (code only, no values): patterns.py l.76 answers the school item constructed-response (RSP.CR) and the everyday item multiple-choice (RSP.Instrument(True, 5, 1, 1)), on different item se"
+    ],
+    "notes": [],
+    "live_band": [
+     0.2,
+     0.45
+    ],
+    "live_age_status": "unspecified",
+    "adopted": false,
+    "roles": {}
+   },
+   {
+    "key": "KPa_intuitive",
+    "role": "held-out",
+    "kinds": [
+     "replication_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     0.6,
+     Infinity
+    ],
+    "live_age_status": "OFF",
+    "adopted": true,
+    "band": [
+     0.6,
+     Infinity
+    ],
+    "age_status": "OFF",
+    "grades": {
+     "size": "hazy"
+    },
+    "roles": {
+     "size": "report-only"
+    }
+   },
+   {
+    "key": "LC_rho",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     -0.2,
+     0.2
+    ],
+    "live_age_status": "OFF",
+    "restated_clause": {
+     "id": "dir (age 8-11)",
+     "text": "At grade 4, the item property studied is associated negatively with the difficulty index (TIMSS grade 4: r -.35 [-.48, -.21]).",
+     "band": [
+      -0.48,
+      -0.21
+     ]
+    },
+    "adopted": true,
+    "band": [
+     -0.48,
+     -0.21
+    ],
+    "age_status": "ON",
+    "grades": {
+     "no-effect": "hazy"
+    },
+    "roles": {
+     "no-effect": "report-only"
+    }
+   },
+   {
+    "key": "LF_rt",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [
+     "band task dir not derivable: the clause keeps its live band"
+    ],
+    "live_band": [
+     -Infinity,
+     -0.1
+    ],
+    "live_age_status": "PART",
+    "adopted": true,
+    "band": [
+     -Infinity,
+     -0.1
+    ],
+    "age_status": "ON",
+    "grades": {
+     "dir": "contested",
+     "size": "hazy"
+    },
+    "roles": {
+     "dir": "carry-both",
+     "size": "report-only"
+    }
+   },
+   {
+    "key": "M3_right_hub",
+    "role": "diagnostic",
+    "kinds": [
+     "band_task"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     -Infinity,
+     -1e-09
+    ],
+    "live_age_status": "unspecified",
+    "adopted": true,
+    "band": [
+     -0.36,
+     -0.12
+    ],
+    "age_status": "unspecified",
+    "grades": {},
+    "roles": {}
+   },
+   {
+    "key": "N1_low",
+    "role": "diagnostic",
+    "kinds": [
+     "band_task"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     -Infinity,
+     0.2
+    ],
+    "live_age_status": "OFF",
+    "adopted": true,
+    "band": [
+     0.0,
+     0.09
+    ],
+    "age_status": "OFF",
+    "grades": {},
+    "roles": {}
+   },
+   {
+    "key": "N2_bottom",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [
+     "decision for David: the on-age interval [-0.19, 0.60] contains zero, and the leaderboard ranks improvement, not level (ID): direction not age-supported"
+    ],
+    "notes": [],
+    "live_band": [
+     -0.05,
+     Infinity
+    ],
+    "live_age_status": "OFF",
+    "adopted": "grades only",
+    "decision": "(David, 11 Nov)",
+    "decision_note": "pooled band kept; not age-supported at the source's age (on-age interval contains zero)",
+    "band": [
+     -0.05,
+     Infinity
+    ],
+    "age_status": "OFF",
+    "grades": {
+     "dir": "hazy"
+    },
+    "roles": {
+     "dir": "report-only"
+    }
+   },
+   {
+    "key": "NWa_r",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     0.0,
+     0.28
+    ],
+    "live_age_status": "PART",
+    "adopted": true,
+    "band": [
+     0.12,
+     0.48
+    ],
+    "age_status": "ON",
+    "grades": {
+     "dir": "firm",
+     "size": "hazy"
+    },
+    "roles": {
+     "dir": "fit-band",
+     "size": "report-only"
+    },
+    "role_capped": [
+     "review N2: the on-age match rests on the age-match rule's fallback (sample 6-10, M 8.0); not an acceptance clause on the fallback alone until David rules"
+    ]
+   },
+   {
+    "key": "P1_gain_1101b",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     0.02,
+     0.1
+    ],
+    "live_age_status": "PART",
+    "adopted": true,
+    "band": [
+     0.05,
+     0.075
+    ],
+    "age_status": "ON",
+    "grades": {
+     "dir": "firm",
+     "size": "soft"
+    },
+    "roles": {
+     "dir": "acceptance",
+     "size": "fit-band"
+    }
+   },
+   {
+    "key": "P1_share_1101b",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     0.85,
+     1.05
+    ],
+    "live_age_status": "PART",
+    "adopted": true,
+    "band": [
+     0.96,
+     1.04
+    ],
+    "age_status": "ON",
+    "grades": {
+     "size": "firm"
+    },
+    "roles": {
+     "size": "fit-band"
+    },
+    "role_capped": [
+     "C8: the widened +-1 SD rule leaves out XES3G5M's 0.947; a fit band until David confirms the rule knowing the coverage, or a prediction-interval form is adopted"
+    ]
+   },
+   {
+    "key": "P2-SC",
+    "role": "tuned",
+    "kinds": [
+     "band_task"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     0.15,
+     0.6
+    ],
+    "live_age_status": "PART",
+    "adopted": true,
+    "band": [
+     0.05,
+     0.15
+    ],
+    "age_status": "PART",
+    "grades": {},
+    "roles": {}
+   },
+   {
+    "key": "P2_self_concept",
+    "role": "tuned",
+    "kinds": [
+     "band_task"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     0.15,
+     0.6
+    ],
+    "live_age_status": "PART",
+    "adopted": true,
+    "band": [
+     0.05,
+     0.15
+    ],
+    "age_status": "PART",
+    "grades": {},
+    "roles": {}
+   },
+   {
+    "key": "P3_d10",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     -0.1,
+     0.1
+    ],
+    "live_age_status": "PART",
+    "adopted": true,
+    "band": [
+     -0.15,
+     0.16
+    ],
+    "age_status": "ON",
+    "grades": {
+     "no-effect": "hazy"
+    },
+    "roles": {
+     "no-effect": "report-only"
+    }
+   },
+   {
+    "key": "P4_expert",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     -0.8,
+     -0.1
+    ],
+    "live_age_status": "PART",
+    "restated_clause": {
+     "id": "no-effect (age 8-11)",
+     "text": "For high-prior primary pupils, high-assistance instruction shows no reliable disadvantage (d -0.26 [-0.71, 0.20], 2 studies)."
+    },
+    "adopted": true,
+    "band": [
+     -0.71,
+     0.2
+    ],
+    "age_status": "ON",
+    "grades": {
+     "dir": "hazy",
+     "size": "hazy"
+    },
+    "roles": {
+     "dir": "report-only",
+     "size": "report-only"
+    }
+   },
+   {
+    "key": "P4_novice",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [
+     "decision for David: the on-age interval contains zero, so at ages 8-11 the target's direction is not supported (the authors: too few primary studies 'to derive meaningful conclusions', s7.3)"
+    ],
+    "notes": [],
+    "live_band": [
+     0.2,
+     0.9
+    ],
+    "live_age_status": "PART",
+    "adopted": "grades only",
+    "decision": "(David, 11 Nov); grades as C1",
+    "decision_note": "pooled band kept; not age-supported at ages 8-11 (on-age interval contains zero)",
+    "band": [
+     0.2,
+     0.9
+    ],
+    "age_status": "PART",
+    "grades": {
+     "dir": "hazy",
+     "interaction": "hazy"
+    },
+    "roles": {
+     "dir": "report-only",
+     "interaction": "report-only"
+    }
+   },
+   {
+    "key": "P7_level_ratio",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     0.55,
+     0.85
+    ],
+    "live_age_status": "PART",
+    "adopted": true,
+    "band": [
+     0.743,
+     0.881
+    ],
+    "age_status": "ON",
+    "grades": {
+     "size": "hazy"
+    },
+    "roles": {
+     "size": "report-only"
+    }
+   },
+   {
+    "key": "TG_routine",
+    "role": "held-out",
+    "kinds": [
+     "age_match_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     -0.08,
+     0.08
+    ],
+    "live_age_status": "OFF",
+    "restated_clause": {
+     "id": "dir (age 8-11)",
+     "text": "At about age 10, problem-solving before instruction scores lower than instruction first on similar questions (Ashman et al. 2020, pooled -0.20 [-0.33, -0.08] of marks).",
+     "band": [
+      -0.33,
+      -0.08
+     ]
+    },
+    "adopted": true,
+    "band": [
+     -0.33,
+     -0.08
+    ],
+    "age_status": "ON",
+    "grades": {
+     "no-effect": "hazy"
+    },
+    "roles": {
+     "no-effect": "not-in-force"
+    },
+    "registered": "restated clause dir (age 8-11) in force, report-only; no-effect restated; no reliability range"
+   },
+   {
+    "key": "TK_trap",
+    "role": "held-out",
+    "kinds": [
+     "replication_staged"
+    ],
+    "held": [],
+    "notes": [],
+    "live_band": [
+     1e-09,
+     Infinity
+    ],
+    "live_age_status": "OFF",
+    "adopted": true,
+    "band": [
+     1e-09,
+     Infinity
+    ],
+    "age_status": "OFF",
+    "grades": {
+     "dir": "hazy"
+    },
+    "roles": {
+     "dir": "report-only"
+    }
+   }
+  ],
+  "still_held": [
+   "KPa_diff"
+  ],
+  "decided": {
+   "N2_bottom": "(David, 11 Nov)",
+   "P4_novice": "(David, 11 Nov); grades as C1",
+   "IL1_d1": "C1 (review recommendation)"
+  },
+  "role_capped": {
+   "NWa_r.dir": "review N2: the on-age match rests on the age-match rule's fallback (sample 6-10, M 8.0); not an acceptance clause on the fallback alone until David rules",
+   "P1_share_1101b.size": "C8: the widened +-1 SD rule leaves out XES3G5M's 0.947; a fit band until David confirms the rule knowing the coverage, or a prediction-interval form is adopted"
+  },
+  "acceptance_clauses": [
+   "AT1_d.dir",
+   "G1R_map.dir",
+   "G1R_pap.dir",
+   "G1R_pav.dir",
+   "G1_map.dir",
+   "G1_pap.dir",
+   "G1_pav.dir",
+   "G2_heavy_ts.size",
+   "G4_skip.dir",
+   "IAFM_delta_positive.dir",
+   "IAFM_theta_below_mastery.dir",
+   "M1_asymmetry.dir",
+   "M1_switch_rw.dir",
+   "N2_overall.dir",
+   "P13_summer_loss.dir",
+   "P1_gain_1101b.dir",
+   "P2-SC.dir",
+   "P2_achievement.dir",
+   "P2_self_concept.dir",
+   "P8_pre_post.size",
+   "P9_testing.dir",
+   "PS1_spin.dir",
+   "RE1.dir",
+   "RE2.dir",
+   "RE4_r.dir",
+   "RF1_d.dir",
+   "V8E_r_effort_pre.dir",
+   "V8E_r_value_beta.dir",
+   "V8E_r_value_pre.dir",
+   "V8E_stab_value.dir",
+   "V8F_EY4_within_r.dir"
+  ],
+  "acceptance_clauses_live": [
+   "B1_test.dir",
+   "BF1_context.dir",
+   "G1R_map.dir",
+   "G1R_pap.dir",
+   "G1R_pav.dir",
+   "G1_map.dir",
+   "G1_pap.dir",
+   "G1_pav.dir",
+   "G2_heavy_ts.size",
+   "G4_map.dir",
+   "IAFM_delta_positive.dir",
+   "IAFM_theta_below_mastery.dir",
+   "IL1_d1.dir",
+   "M1_asymmetry.dir",
+   "M1_switch_rw.dir",
+   "N2_overall.dir",
+   "P13_summer_loss.dir",
+   "P2-SC.dir",
+   "P2_achievement.dir",
+   "P2_self_concept.dir",
+   "P8_pre_post.size",
+   "P9_testing.dir",
+   "PS1_spin.dir",
+   "RE1.dir",
+   "RE2.dir",
+   "RE4_r.dir",
+   "RF1_d.dir",
+   "V8E_r_effort_pre.dir",
+   "V8E_r_value_beta.dir",
+   "V8E_r_value_pre.dir",
+   "V8E_stab_value.dir",
+   "V8F_EY4_within_r.dir"
+  ]
+ },
+ "funnel": {
+  "live": {
+   "held-out": 46,
+   "counted": 41,
+   "credited": 41,
+   "age-matched": 3,
+   "discriminating": [
+    "AT4_r",
+    "D1_interactivity",
+    "D1_trap"
+   ],
+   "test-capable": [
+    "AT4_r"
+   ]
+  },
+  "as_staged": {
+   "held-out": 46,
+   "counted": 41,
+   "credited": 41,
+   "age-matched": 20,
+   "discriminating": [
+    "AT3_beta",
+    "AT4_r",
+    "B1_test",
+    "D1_interactivity",
+    "D1_trap",
+    "G4_map",
+    "G4_skip",
+    "IL1_d1",
+    "LC_rho",
+    "LF_rt",
+    "NWa_r",
+    "P1_gain_1101b",
+    "P4_expert",
+    "P7_level_ratio"
+   ],
+   "test-capable": [
+    "AT4_r",
+    "P1_gain_1101b"
+   ]
+  },
+  "held_items_kept_live": {
+   "held-out": 46,
+   "counted": 41,
+   "credited": 41,
+   "age-matched": 17,
+   "discriminating": [
+    "AT3_beta",
+    "AT4_r",
+    "B1_test",
+    "D1_interactivity",
+    "D1_trap",
+    "G4_map",
+    "G4_skip",
+    "LC_rho",
+    "LF_rt",
+    "NWa_r",
+    "P1_gain_1101b",
+    "P4_expert",
+    "P7_level_ratio"
+   ],
+   "test-capable": [
+    "AT4_r",
+    "P1_gain_1101b"
+   ]
+  },
+  "registered": {
+   "held-out": 46,
+   "counted": 41,
+   "credited": 41,
+   "age-matched": 17,
+   "discriminating": [
+    "AT3_beta",
+    "AT4_r",
+    "B1_test",
+    "D1_interactivity",
+    "D1_trap",
+    "G4_map",
+    "G4_skip",
+    "LC_rho",
+    "LF_rt",
+    "NWa_r",
+    "P1_gain_1101b",
+    "P4_expert",
+    "P7_level_ratio"
+   ],
+   "test-capable": [
+    "AT4_r",
+    "P1_gain_1101b"
+   ]
+  }
+ },
+ "ladder": {
+  "live": {
+   "rungs": [
+    "T0 sourced",
+    "T1 estimand stated",
+    "T2 graded",
+    "T3 mapped",
+    "T4 firm",
+    "T5 on-age",
+    "T6 discriminating"
+   ],
+   "reach": [
+    152,
+    58,
+    58,
+    56,
+    3,
+    1,
+    1
+   ],
+   "reach_held_out": [
+    46,
+    23,
+    23,
+    23,
+    3,
+    1,
+    1
+   ]
+  },
+  "as_staged": {
+   "rungs": [
+    "T0 sourced",
+    "T1 estimand stated",
+    "T2 graded",
+    "T3 mapped",
+    "T4 firm",
+    "T5 on-age",
+    "T6 discriminating"
+   ],
+   "reach": [
+    152,
+    58,
+    58,
+    56,
+    4,
+    2,
+    1
+   ],
+   "reach_held_out": [
+    46,
+    23,
+    23,
+    23,
+    4,
+    2,
+    1
+   ]
+  },
+  "held_items_kept_live": {
+   "rungs": [
+    "T0 sourced",
+    "T1 estimand stated",
+    "T2 graded",
+    "T3 mapped",
+    "T4 firm",
+    "T5 on-age",
+    "T6 discriminating"
+   ],
+   "reach": [
+    152,
+    58,
+    58,
+    56,
+    4,
+    2,
+    1
+   ],
+   "reach_held_out": [
+    46,
+    23,
+    23,
+    23,
+    4,
+    2,
+    1
+   ]
+  },
+  "registered": {
+   "rungs": [
+    "T0 sourced",
+    "T1 estimand stated",
+    "T2 graded",
+    "T3 mapped",
+    "T4 firm",
+    "T5 on-age",
+    "T6 discriminating"
+   ],
+   "reach": [
+    152,
+    58,
+    58,
+    56,
+    3,
+    1,
+    1
+   ],
+   "reach_held_out": [
+    46,
+    23,
+    23,
+    23,
+    3,
+    1,
+    1
+   ]
+  }
+ },
+ "uncertainty": {
+  "live": {
+   "core_candidates": [
+    "P8_pre_post",
+    "P1_gain_1101b",
+    "G4_skip",
+    "NWa_r"
+   ],
+   "core_admitted": [],
+   "core_candidate_forms": {
+    "P8_pre_post": "interval",
+    "P1_gain_1101b": "direction",
+    "G4_skip": "direction",
+    "NWa_r": "direction"
+   },
+   "forms": {
+    "held-out/interval": 1,
+    "held-out/direction": 42,
+    "held-out/contested": 1,
+    "held-out/not-scored": 2,
+    "tuned/interval": 31,
+    "tuned/direction": 0,
+    "tuned/contested": 6,
+    "tuned/not-scored": 0,
+    "diagnostic/interval": 52,
+    "diagnostic/direction": 17,
+    "diagnostic/contested": 0,
+    "diagnostic/not-scored": 0
+   }
+  },
+  "staged": {
+   "core_candidates": [
+    "P8_pre_post",
+    "P1_gain_1101b",
+    "G4_skip",
+    "NWa_r"
+   ],
+   "core_admitted": [],
+   "core_candidate_forms": {
+    "P8_pre_post": "interval",
+    "P1_gain_1101b": "interval",
+    "G4_skip": "interval",
+    "NWa_r": "interval"
+   },
+   "forms": {
+    "held-out/interval": 17,
+    "held-out/direction": 26,
+    "held-out/contested": 1,
+    "held-out/not-scored": 2,
+    "tuned/interval": 31,
+    "tuned/direction": 0,
+    "tuned/contested": 6,
+    "tuned/not-scored": 0,
+    "diagnostic/interval": 54,
+    "diagnostic/direction": 15,
+    "diagnostic/contested": 0,
+    "diagnostic/not-scored": 0
+   }
+  },
+  "registered": {
+   "core_candidates": [
+    "P8_pre_post",
+    "P1_gain_1101b",
+    "G4_skip",
+    "NWa_r"
+   ],
+   "core_admitted": [],
+   "core_candidate_forms": {
+    "P8_pre_post": "interval",
+    "P1_gain_1101b": "interval",
+    "G4_skip": "interval",
+    "NWa_r": "interval"
+   },
+   "forms": {
+    "held-out/interval": 14,
+    "held-out/direction": 29,
+    "held-out/contested": 1,
+    "held-out/not-scored": 2,
+    "tuned/interval": 31,
+    "tuned/direction": 0,
+    "tuned/contested": 6,
+    "tuned/not-scored": 0,
+    "diagnostic/interval": 54,
+    "diagnostic/direction": 15,
+    "diagnostic/contested": 0,
+    "diagnostic/not-scored": 0
+   }
+  }
+ }
+}

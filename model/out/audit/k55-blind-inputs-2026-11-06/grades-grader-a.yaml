@@ -1,0 +1,95 @@
+# Blind grades, grader-a, PLAYBOOK §4.4, k55-blind-inputs-2026-11-06.
+# Read: PLAYBOOK.md §4.4; this folder's INDEX.md, CLAUSES.yaml, K55a_near_d.md, K55a_near_ratio_dm.md; the two
+# primary papers (PMC full text, tables inline). Nothing else: no targets.yaml, literature note, PREREGISTRATION.md,
+# out/ or traces/ file, model output or other grader's file. No model value for either target was seen.
+# Locators are to the PMC author manuscripts (section / table); the PMC copies carry no journal page numbers.
+grader: grader-a
+graded_by: claude/unspecified
+graded_at: 2026-11-06
+blind: true
+read:
+  - PLAYBOOK.md section 4.4
+  - out/audit/k55-blind-inputs-2026-11-06/{INDEX.md, CLAUSES.yaml, K55a_near_d.md, K55a_near_ratio_dm.md}
+  - Fuchs et al. 2009, PMC2768320 (doi 10.1037/a0014701)
+  - Fuchs et al. 2024, PMC12499653 (doi 10.1037/edu0000911)
+
+K55a_near_d:
+  source: Fuchs et al. 2009, J Educ Psychol 101(3), PMC2768320
+  clauses:
+    - id: dir
+      grade: hazy
+      basis: [CI0, N, ID]
+      band_adequacy: admits-null
+      locator: "Table 5 (NCs vs. Control, Procedural calculations +0.27 (-0.15 to 0.68)); Results, Procedural Calculations paragraph (NC tutoring vs control p < .007, d = 0.27); Table 3 (treatment F(2) = 13.10***, n = 127 df); Method, NC tutoring (Math Flash) and Discussion ('even without direct work on procedural calculations')"
+      reason: >-
+        RCT, and the pretest-adjusted ANCOVA follow-up (multiple-comparison corrected) gives NC tutoring > control at
+        p < .007, but the only printed interval, on the unadjusted d, spans zero (CI0 as written); one study, 44 vs 47
+        (N); both procedural measures are the authors' own (Grade 3 Math Battery, CBM-Computation, footnotes 3-4,
+        'available from Lynn S. Fuchs') (ID). Counterfactual note: on the adjusted test alone the direction would read
+        soft (single study, own instruments), not hazy.
+    - id: size
+      grade: hazy
+      basis: [CI0, N, ID]
+      band_adequacy: admits-null
+      locator: "Table 5 and its note ('Effect sizes are based on unadjusted means at posttest and pooled standard deviation'); Data analysis paragraph (Cohen's d, unadjusted means, pooled SD, Hedges & Olkin correction); Table 2 pretest procedural factor score NC -0.06 (1.05), control 0.11 (1.02); Table 4 posttest NC 0.01 (0.89), control -0.26 (1.11)"
+      reason: >-
+        +0.27 [-0.15, 0.68] is printed exactly, but the interval includes zero, it is one study of 91 children, and
+        the estimand is an unadjusted posttest difference of factor scores on the authors' own measures; the
+        control group started 0.17 SD higher at pretest, so a pretest-adjusted effect would be larger than 0.27 (not
+        printed); the CI method is not stated. The band [-0.15, 0.68] is the printed CI and admits the null.
+
+K55a_near_ratio_dm:
+  source: Fuchs et al. 2024, J Educ Psychol 116(7), PMC12499653
+  clauses:
+    - id: dir
+      grade: hazy
+      basis: [ID, N]
+      band_adequacy: no-band-for-dir (the key's band is on the ratio; see size)
+      locator: "Table 2 (multilevel main effects, pretest-adjusted): RC Notes WP.INT-CON 12.148 (SE 1.931) p < .001; RC Retell WP.INT-CON 7.711 (SE 2.316) p = .001; WP Solutions RC.INT-CON 1.4 (SE 0.415) p = .001; WPS Retell RC.INT-CON 5.937 (SE 1.466) p < .001; Abstract; Method, Outcome Measures; Method, Participants (individual randomisation, 221; 70/67/70 completed)"
+      reason: >-
+        All four cross-domain contrasts, in both directions, are positive with p <= .001 in an individually
+        randomised trial with masked scoring and all four outcomes reported, so CI0 and FORK do not fire; but every
+        outcome is the authors' own experimental task, whose rubrics award points for text type and text-type
+        vocabulary that both interventions teach, and testers demonstrated the intervention solution strategy and
+        retell before testing (ID); one study, no replication, not preregistered (N). The clause omits that each
+        arm included explicit (limited) transfer instruction, to which the authors restrict the conclusion
+        (Limitations, first). Counterfactual note: without ID it would read firm.
+    - id: size
+      grade: hazy
+      basis: [ID, N]
+      band_adequacy: adequate (band [0.30, 0.78] excludes 0) but not derived from any printed interval
+      locator: "Abstract (g values); Discussion, acquisition and transfer subsections (measure-by-measure g: RC.INT RC Notes 1.16, RC Retell 0.84 [abstract 0.83]; WP.INT WP Solutions 1.36, WP Retell 1.05; transfer WP Solutions 0.41, WP Retell 0.68, RC Notes 0.91, RC Retell 0.54); Figure 3 (g, image only); Table 2 (adjusted mean differences); Discussion, Differences between the two text-structure conditions (RQ6, not prespecified)"
+      reason: >-
+        The measure pairing the excerpt assumes is confirmed by the Discussion, so g ratios are .30, .65, .78, .65;
+        but no ratio and no g interval is printed in text (Figure 3 is an image), and the ratio from the paper's own
+        pretest-adjusted Table 2 mean differences on the same measures is .71, .67, .25 and .64, so the low end
+        (.25 on WP Solutions) falls outside the band; RQ6 shows transfer significantly below acquisition on three
+        of four measures (ns on RC Retell). Same ID and N as dir; the derived ratio's range depends on the estimator
+        chosen.
+
+excerpt_vs_paper:
+  - target: K55a_near_d
+    item: "estimand.population_age / note: 'N = 133 randomised'"
+    paper: "162 were randomised; 29 left (18 before tutoring began, 11 during the year), leaving 133 evaluated at posttest (Method, Participants)"
+    kind: contradiction
+  - target: K55a_near_d
+    item: "estimand.unit: 'whether pretest-adjusted, and which SD, not established'"
+    paper: "established: unadjusted posttest means, pooled SD of the two groups compared (Table 5 note; Data analysis)"
+    kind: resolvable gap
+  - target: K55a_near_d
+    item: "estimand.contrast: 'procedural calculation was being taught in class to every arm'"
+    paper: "not stated as such; the paper says tutoring was layered on the classroom program, NC instruction there was minimal, and Nashville's classroom program put 'greater emphasis on computational requirements' (Classroom Mathematics Program; Tutoring)"
+    kind: unsupported detail
+  - target: K55a_near_d
+    item: "excerpt omits the pretest-adjusted test"
+    paper: "ANCOVA follow-up NC tutoring vs control p < .007 (Results), while the Table 5 CI on the unadjusted d spans zero; the two disagree on whether the direction is established"
+    kind: omission
+  - target: K55a_near_ratio_dm
+    item: "ratio derived from abstract g values"
+    paper: "measure order confirmed (Discussion); RC.INT on RC Retell is 0.84 in the Discussion vs 0.83 in the abstract (ratio .65 either way); Table 2 adjusted mean differences give ratios .71/.67/.25/.64, low end outside the band [0.30, 0.78]"
+    kind: estimator sensitivity
+  - target: K55a_near_ratio_dm
+    item: "instrument: 'names and reliabilities not in the record read'"
+    paper: "RC Notes/RC Retell and WP Solutions/WP Retell, the authors' experimental tasks; alpha .82 (RC) and .86 (WP Retell), interscorer agreement 96% and 98% (Outcome Measures); design and analysis not preregistered (Transparency statement)"
+    kind: resolvable gap
+new_clauses: []

@@ -1,0 +1,46 @@
+# LearnerSim changelog
+
+Versions follow VERSIONING.md. Newest first. Each tagged version records the simulator commit, the release base's
+digest, the fast tier's reference digest, the target registry's hash and the paper's release version and DOI.
+
+## Unreleased
+
+### Added
+
+- The contributor kit (D0028): `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and pull request templates per kind and
+  per rung (`.github/`), `CODEOWNERS`, the open issue list generated from the registries (`tools/issue_list.py`,
+  `contributing/open-issues.md`), the study template (`experiments/`), the test-tier and compute guide and its runner
+  (`contributing/`), the steward kit (`steward/`), and this file and `VERSIONING.md`.
+- Three CI checks: a study's pre-registration is committed before its results (`tools/check_prereg.py`); a band,
+  target, fast target, plant or reference edit needs the `band-review` label (`tools/check_band_review.py`); the
+  figures the parameter files cite are reported against learning-wiki (`tools/check_wiki_refs.py`, report-only until
+  the reference field lands).
+
+- Two switches, off by default and byte-identical when off (`checks/test_v1_switches_identity.py`): carry-over of
+  past learning conditions (`COND_LEVEL`, `CARRY_KAPPA`, `CARRY_TAU`; D0036) and missed school days (`ABSENT_DAYS`;
+  D0037), each checked against the wrapper it was screened as (`checks/v1_switch_equivalence.py`). No model output
+  changed.
+- The test flights' scripts (`model/flights/`): flight 1's run and analysis, the re-flight's driver and scorer, the
+  floor rule version 3 that flight 2's scorer calls, and the scoring of flight 2's secondary rivals, copied from the
+  scripts that flew, with E3 read from `model/estimator.py` with the
+  forgetting term that flew (`flown_forgetting.py`). Flight 1 and the re-flight can be rerun from the KDD Cup 2010
+  files; `compare_aggregate.py` checks a rerun against the published aggregates. Flight 2's driver and scorer now find
+  these files (`layout.need`), and its pinned file lists name them. No model output changed.
+
+### Changed
+
+- The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
+  `NAMECHECK_PATTERNS` (CI writes the repository secret of that name to a temporary file); CI fails without rules, a
+  local run without them checks the size limit only. The rules are unchanged.
+- The flights' E0, the prior-only arm of E3's model, is computed again as it flew in flight 1, the re-flight and flight
+  2's primary reading (`flight1_bridge06.run_e3`, `dry_flight.job_est`, `preflight2.run_e3` and the scorers' fill
+  lists). On synthetic answer logs the restored E0 equals the flown one bit for bit. Flight 2's secondaries leave out
+  the two rivals the release does not publish (`model/flights/README.md`).
+- Licences: text (the component records, documentation and the rest of the non-code files) is under CC BY 4.0
+  (`LICENSE-CC-BY-4.0`); code stays MIT.
+- The E3 smoke check is named by its role: `checks/estimator_smoke.py`, reading the current estimator from
+  `checks/state-estimator.yaml`. `checks/e3_smoke.py` still runs it, with the same output. No model output changed.
+
+## 1.0.0 (not yet tagged)
+
+V1. The entry is completed when the maintainers make the tag: commit, digests, registry hash, release version and DOI.

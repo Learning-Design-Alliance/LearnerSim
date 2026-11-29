@@ -1,0 +1,42 @@
+name: Rung C5 - propose a flight claim
+description: 'Supply the evidence for rung C5: a test flight''s primary claim passes on held-out data.'
+title: 'C5: <mechanism id> - <what>'
+labels:
+- rung:C5
+- kind:mechanism-rung
+body:
+- type: markdown
+  attributes:
+    value: '**C5 needs:** a test flight''s primary claim passes on held-out data.
+
+
+      Propose the claim a flight should test on held-out data and its verdict. The maintainers run flights on sealed data;
+      contributors never see the held-out rows or seeds.
+
+
+      The rungs below C5 must already stand (the mechanism''s `certainty.rung` in model/mechanisms.yaml). A rung change needs
+      no model version (VERSIONING.md).'
+- type: input
+  id: mechanism
+  attributes:
+    label: Mechanism id (model/mechanisms.yaml)
+  validations:
+    required: true
+- type: textarea
+  id: claim
+  attributes:
+    label: The primary claim, as a signed statistic with its threshold
+  validations:
+    required: true
+- type: textarea
+  id: verdicts
+  attributes:
+    label: The verdict strings for pass, fail, floor fail and unanswerable
+  validations:
+    required: true
+- type: textarea
+  id: evidence
+  attributes:
+    label: The C4 evidence it builds on (issue or study folder)
+  validations:
+    required: true

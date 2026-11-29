@@ -1,0 +1,121 @@
+{
+ "P5_rich_pt": {
+  "match": "PART",
+  "source_age": "grades 5-6 (Shavelson 1993 CRESST TR 361)",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPg_gap": {
+  "match": "PART",
+  "source_age": "ages ~5-16 (diSessa et al. 2004)",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "P10_spurt": {
+  "source_age": "theory paper; data ages 4-8",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "P10_var_ratio": {
+  "source_age": "theory paper; data ages 4-8",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "G3_pap": {
+  "source_age": "ages 12-14",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "G3_value": {
+  "source_age": "ages 12-14",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "LC_rho": {
+  "source_age": "upper-level undergraduates",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "TF_ratio": {
+  "source_age": "undergraduates",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPa_intuitive": {
+  "source_age": "university",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "P4_novice": {
+  "source_age": "pooled (Tetzlaff 2025: 2 of 60 studies primary; that stratum's novice d -0.29, against the band)",
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "P3_d10": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "P4_expert": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "S1_harvesters": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "N2_bottom": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "N2_overall": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "LB_ratio_k": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "TG_ratio": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "TG_routine": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "AT1_d": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "AT3_beta": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "AT3_quit": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "RF1_d": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "NWa_r": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPbT_strong": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPbT_weak_e": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPbT_weak_n": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPb_before": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPc_l1": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "KPc_ratio": {
+  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+ },
+ "V8E_r_value_pre": {
+  "match": "ON",
+  "band": ".12-.30 (re-stated 3 Nov)",
+  "age_provenance": "verified (reviews/2026-11-03-g2-rvaluepre-blind-target-review.md)"
+ },
+ "G2_partial": {
+  "age_provenance": "verified (reviews/2026-11-03-g2-rvaluepre-blind-target-review.md): Baker 2004 middle school; no sized evidence below middle school"
+ },
+ "D1_trap": {
+  "match": "ON",
+  "source": "this programme, XES3G5M (the difficulty-sources study), not Eedi",
+  "source_age": "third grade, about 8-9 (XES3G5M README: more than 18,000 third-grade students; e2e.py SCOPE)",
+  "age_provenance": "verified (reviews/2026-11-09-age-match-b.yaml, blind age sweep: the catalogue's 'as C4' copied the Eedi row)"
+ },
+ "D1_interactivity": {
+  "match": "ON",
+  "source": "this programme, XES3G5M (the difficulty-sources study), not Eedi",
+  "source_age": "third grade, about 8-9 (XES3G5M README: more than 18,000 third-grade students; e2e.py SCOPE)",
+  "age_provenance": "verified (reviews/2026-11-09-age-match-b.yaml, blind age sweep: the catalogue's 'as C4' copied the Eedi row)"
+ }
+}

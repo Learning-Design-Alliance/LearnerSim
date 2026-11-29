@@ -1,0 +1,284 @@
+# Grader A, batch 4, 2026-11-06. Read: PLAYBOOK.md section 4.4 only; batch4.yaml; Bastani et al. (SSRN preprint "Generative AI Can Harm Learning", full text, Table 1); Centola et al. 2018 (City Research Online accepted manuscript, full text); Bursztyn & Jensen 2015 QJE abstract (EconPapers) and Bursztyn, Egorov & Jensen (NBER conference draft, full text, for the replication); Bilalic, McLeod & Gobet 2008 Cognitive Psychology (Brunel accepted manuscript, full text); Moller et al. 2009 RER (abstract via search records); Shavelson, Gao & Baxter 1993 CSE TR 361 (CRESST, full text); Patall, Cooper & Robinson 2008 (abstract, Duke record); Pomerantz, Moorman & Litwack 2007 (abstract fragments and a secondary summary); Donner & Hardy 2015 (PMC full text); Hass, Rivera & Silvia 2018 (PMC full text, Table 2); Schwartz et al. 2011 (abstract only; full text unreachable, host certificate error and 503); a separate study, filter-recheck and variance-sources READMEs and their own out/ aggregates (not the whole-model out/). I saw no model or simulator output for any target.
+# Evidence codes as in PLAYBOOK 4.4. I applied AGE wherever the record's age_status is OFF, and treated PART (ages pooled with the model's inside) as soft at best.
+# Eight keys have no source in the worklist (citation unspecified) and are recorded as ungraded, not as hazy.
+
+N1_low:
+  dir:
+    clause: A committed minority below about 25% of the group fails to overturn an established naming convention.
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "5 trials, each a pair of groups (C<25% vs 25-31%); every C<25% group failed, every C>=25% group reached a majority; success vs failure P = .01 (Wilcoxon), no interval on the failure share. N (10 groups, 194 subjects, one experiment, unreplicated in the paper); AGE (online adults, paid coordination game, weak entrenchment by the authors' own account). Band (-inf, 0.2] is passed by a world with no minority influence at all (adoption 0), so it admits the null."
+    read_level: FULL
+    source_locator: Centola, Becker, Brackbill & Baronchelli 2018, Science 360:1116, results paragraphs after Fig. 2-3 ("Five trials were conducted ...")
+    blind: true
+  size:
+    clause: Below the tipping point, final adoption of the alternative among uncommitted members stays under 0.2 (observed mean 6%).
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "Mean 6% of the non-committed population adopted by the final round over the 5 sub-threshold groups; converts reverted; no SE or interval printed. N, AGE as above. Zero adoption passes the band."
+    read_level: FULL
+    source_locator: Centola et al. 2018, results ("on average only 6% of the non-committed population adopted the alternative behavior")
+    blind: true
+
+N2_overall:
+  dir:
+    clause: Making an SAT-prep sign-up decision public to classmates lowers sign-up among non-honors high-school students.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Field RCT, 825 11th graders, 4 low-income LA high schools: public decision -11 pp in non-honors classes (abstract; 61% vs 72% per J-PAL summary); honors classes unaffected overall, and the sign flips with peer composition (-15 pp with non-honors peers, +8 pp with honors peers). Direction replicated by Bursztyn, Egorov & Jensen (non-honors peers lower take-up). SE not read (abstract only). AGE (US high-school, age_status OFF). Note: 'overall' pooled over honors and non-honors would be smaller than -11 pp; the band rests on the non-honors subset."
+    read_level: ABSTRACT
+    source_locator: Bursztyn & Jensen 2015, QJE 130(3):1329-1367, abstract; Bursztyn, Egorov & Jensen (NBER draft) introduction l.62
+    blind: true
+  size:
+    clause: The public-vs-private sign-up effect is between -0.4 and -0.1 (observed -0.11 absolute, about -15% relative).
+    grade: hazy
+    band_adequacy: adequate
+    basis: "-11 pp sits just inside the band's upper edge (-0.10); no interval read, so whether the interval crosses -0.10 is unknown. AGE; FORK-ish: the honors subgroup (+8 pp) and the pooled estimate are not in the band's number."
+    read_level: ABSTRACT
+    source_locator: Bursztyn & Jensen 2015, abstract
+    blind: true
+
+NWc_gap_sd:
+  dir:
+    clause: A familiar but non-optimal solution lowers chess experts' ability to find the optimal one (Einstellung).
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Two experiments, same paradigm: all experts who missed the shorter solution in the 2-solution problem found it in the 1-solution version; replicated across problems in Exp 2 (GEE, only rating significant). Small skill groups, percentages only. AGE (adult club and titled players); N (small per-group n, one lab)."
+    read_level: FULL
+    source_locator: Bilalic, McLeod & Gobet 2008, Cognitive Psychology 56:73-102, Exp 1 Results and Exp 2 Results
+    blind: true
+  size:
+    clause: With the familiar solution present, experts perform like players about 3 SD lower in rating (band 2-4 SD).
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Gap read off by matching solution rates across skill bands: IM (5 SD) 50% vs Class A (2 SD) 63%; Master (4 SD) 18% vs Class B (1 SD) 13%; CM (3 SD) 0% vs Class C 0% (Exp 1); Exp 2 91% vs 92%, 66% vs 69%, 35% vs 47%. The 3 SD is an eyeballed match on 1-SD rating bands with no interval; floor effects (0% vs 0%) in one pair. N, AGE; no interval (soft at best before AGE)."
+    read_level: FULL
+    source_locator: Bilalic et al. 2008, Exp 1 Results ("reduced the problem solving abilities of the experts to about that of players 3 SDs lower") and Exp 2 Results
+    blind: true
+  interaction:
+    clause: The Einstellung effect is smaller the more expert the player.
+    grade: hazy
+    band_adequacy: no-band
+    basis: "Exp 2 GEE on 2-solution problems: rating B = .006, SE .0016, Z = 3.72, p = .0002 (odds x1.82 per 100 Elo); predicted .87 (2500), .67 (2300), .37 (2100). Interval excludes zero, but AGE and N (one lab, small groups)."
+    read_level: FULL
+    source_locator: Bilalic et al. 2008, Exp 2 Results (GEE paragraph)
+    blind: true
+
+NWi_wicked:
+  dir:
+    clause: A single lay rater of divergent-thinking responses does not give relative G of .80; more than one rater is needed.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Average-rating system, 80 participants, 3 raters: per-item single-rater relative reliability (p + pxi)/(p + pxi + pxr + pxixr,e) = .306/.410 = .746 (Alternative Uses) and .155/.258 = .601 (Consequences), which I re-derived from Table 2. Variance components without SEs; 3 raters only; one study. Silvia et al. 2008 states 2-3 raters suffice (direction agrees). AGE (adult undergraduates rated by adults); N."
+    read_level: FULL
+    source_locator: Hass, Rivera & Silvia 2018, Frontiers in Psychology 9:1343, Table 2 (G-study variance components, average-rating system); Silvia et al. 2008 abstract (record only, not re-read)
+    blind: true
+  size:
+    clause: Raters needed for relative G .80 on one divergent-thinking prompt are between 1 and 3 (Spearman-Brown 1.4 and 2.7).
+    grade: hazy
+    band_adequacy: adequate
+    basis: "n = 4(1 - rho)/rho gives 1.36 (AU) and 2.66 (Consequences), both inside [1, 3]; no interval on either; the Consequences person variance (11%) is small and its estimate is noisy with 80 persons. AGE, N. Caution: the paper's own decision study also needs 4-8+ items with 3 raters, so 'raters' alone understates the item facet."
+    read_level: FULL
+    source_locator: Hass et al. 2018, Table 2 and Figures 1-2 (D-studies)
+    blind: true
+
+P1_gain:
+  dir:
+    clause: A coupled (correlated-skill) state forecasts a learner's first attempt at a skill better than independent per-skill beliefs.
+    grade: soft
+    band_adequacy: adequate
+    basis: "Pre-registered, synthetic floor passed, three corpora, TEST learners only, 200 learner bootstraps: C2 over C0 cold gain positive on all three corpora (figures of the learner-state analysis, not quoted here); coupling control C2-diag gains ~0; re-computed in filter-recheck and HOLDS. Soft, not firm: ages PART (Chinese primary, English age ~13, US middle school pooled); one team's pipeline, reproduced only in-house."
+    read_level: FULL
+    source_locator: 'a separate study, ''The short answer''; a separate study, table ''Original vs re-computed'', rows
+                      GS1, GS3, A2'
+    blind: true
+  size:
+    clause: The cold-attempt gain is 0.02-0.10 nats per attempt.
+    grade: soft
+    band_adequacy: adequate
+    basis: "All three corpus intervals lie inside [0.02, 0.10]. PART ages; in-house only."
+    read_level: FULL
+    source_locator: filter-recheck README, row GS1 C2 M1 gain over C0 (original and re-computed)
+    blind: true
+
+P1_share:
+  dir:
+    clause: Almost all of the coupling gain is carried by one general factor rather than the skill graph.
+    grade: soft
+    band_adequacy: adequate
+    basis: "C2g share of C2's gain inside the band on all three corpora, originally and re-computed (figures of the learner-state analysis, not quoted here); the graph adds little (C3g over C2g). PART ages; in-house. Ambiguity: if the key means A1's share of the cold gain, the re-computed values are also inside the band but with ASSISTments at its edge."
+    read_level: FULL
+    source_locator: filter-recheck README, rows GS2 and A1/A3; graph-state README 'The short answer'
+    blind: true
+  size:
+    clause: The general-factor share of the coupling gain is 0.85-1.05.
+    grade: soft
+    band_adequacy: adequate
+    basis: "All re-computed intervals inside [0.85, 1.05]; the null (no general factor, share 0) is excluded. PART, in-house."
+    read_level: FULL
+    source_locator: filter-recheck README, row GS2 C2g share of C2's M1 gain
+    blind: true
+
+P2_achievement:
+  dir:
+    clause: Achievement in a domain positively predicts self-concept in the same domain.
+    grade: soft
+    band_adequacy: adequate
+    basis: "Meta-analytic path analysis, 69 data sets, N = 125,308: achievement -> same-domain self-concept .61 (math), .49 (verbal). Path from pooled cross-sectional correlations, so it identifies an association, which is what the clause states. Ages pooled across school ages (PART). No interval read (abstract)."
+    read_level: ABSTRACT
+    source_locator: Moller, Pohlmann, Koller & Marsh 2009, Review of Educational Research 79(3):1129-1167, abstract
+    blind: true
+  size:
+    clause: The same-domain achievement-to-self-concept path is .55-.80.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Math .61 is inside the band; verbal .49 is outside it. Unless the target is math-only, the band keeps one of the source's two outcomes (FORK). No interval read. PART."
+    read_level: ABSTRACT
+    source_locator: Moller et al. 2009, abstract (path coefficients)
+    blind: true
+
+P5_item_repeat:
+  dir:
+    clause: A practice-history (repeat) facet carries a small, nonzero share of the latent variance in single answers.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Random-effects logistic decomposition, pre-registered, synthetic floor passed, split-half STABLE: practice-so-far share 0.068 XES3G5M, 0.042 ASSISTments, not built for Eedi; item facet 0.098 Eedi, 0.177 XES3G5M, 0.088 ASSISTments. No per-facet interval. ID: observational logs with facets partly confounded (the study's own Limits), and the key name maps to no reported facet; if 'item_repeat' means the item facet, XES3G5M's 0.177 falls outside the band (FORK). PART ages."
+    read_level: FULL
+    source_locator: 'the variance-sources study, ''Result'' and ''Limits''; out/*-result.json facets'
+    blind: true
+  size:
+    clause: That share is 0.02-0.12 of the latent variance.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Practice share 0.042-0.068 inside the band (two corpora); item share 0.088-0.177 straddles its top. No intervals; ID and possible FORK as above."
+    read_level: FULL
+    source_locator: variance-sources out/xes-result.json and out/assist-result.json, facets.practice.share and facets.item.share
+    blind: true
+
+P5_rich_pt:
+  dir:
+    clause: In rich performance assessments the person x task interaction is the largest source of measurement error.
+    grade: soft
+    band_adequacy: adequate
+    basis: "Five person x rater x task G studies: person x task 82% (Science), 49% (Math), 48% (CAP) of total variance; Navy and Marine job-performance data 60% and 55%; rater facets small. Variance components, no SEs; grades 5-6 (PART). Replicated across data sets within the report."
+    read_level: FULL
+    source_locator: Shavelson, Gao & Baxter 1993, CSE Technical Report 361, 'Person x rater x task G studies' (p. 14) and footnote 4
+    blind: true
+  size:
+    clause: The person x task share of total variance is 0.45-0.85.
+    grade: soft
+    band_adequacy: adequate
+    basis: "The three school p x r x t estimates (0.48-0.82) are inside the band; no intervals. In the same report the p x r x t x o design gives person x task 32% (with p x t x o 59%) and the p x t x m design 16%; those are different designs, so I do not count them as a dropped outcome, but a reader should know the band is the p x r x t figure only. PART."
+    read_level: FULL
+    source_locator: Shavelson et al. 1993, TR 361, p. 14 (82/49/48%), Table 3 text (32%), p x t x m G study (16%)
+    blind: true
+
+PH_intrusive:
+  dir:
+    clause: Intrusive or controlling parental homework involvement is associated with lower achievement.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Patall et al. 2008 (22 samples, correlational): involvement positive in elementary and high school, negative in middle school, negative for math, rule-setting strongest; the abstract does not split intrusive vs supportive. Pomerantz et al. 2007 is a narrative review: autonomy support helps, control hinders, no pooled quantity (QUAL). ID (correlational sources for a parenting-style effect); PART ages. Band (-inf, -1e-9) excludes zero only by 1e-9, so a null world with sampling noise passes it about half the time; adequate by the letter of 4.4 only."
+    read_level: ABSTRACT
+    source_locator: Patall, Cooper & Robinson 2008, RER 78(4):1039-1101, abstract; Pomerantz, Moorman & Litwack 2007, RER 77(3):373-410, abstract (fragments) and Marshall Memo summary (SECONDARY)
+    blind: true
+
+PH_supportive:
+  dir:
+    clause: Autonomy-supportive parental homework involvement is associated with higher achievement.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "As PH_intrusive: Pomerantz 2007 states the direction qualitatively (QUAL); Patall 2008 gives only involvement-type and grade-level contrasts in the abstract, overall effect small and often not significant (CI0 on the overall); ID correlational; PART. Band (1e-9, inf) is sign-only; same caveat."
+    read_level: ABSTRACT
+    source_locator: Pomerantz et al. 2007, abstract; Patall et al. 2008, abstract
+    blind: true
+
+T1_dip_share:
+  dir:
+    clause: Most strategy transitions in individual learning curves are followed by an immediate performance drop.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "25,280 curves of 500 plays (22,460 brain-training users): piecewise power law beats single PL for every task; performance dropped immediately after the transition in 78% of transitions; post-transition piece exceeded pre within 50 exercises in >80%. No interval on 78%. ID: breakpoints are fitted, and a fitted breakpoint tends to land where noise dips, so part of the share is produced by the fit. AGE (adult online users; transition rate falls with age, -0.009 / -0.012 per year). Under no true dip the share would be about 0.5, which the band [0.6, 0.9] excludes."
+    read_level: FULL
+    source_locator: Donner & Hardy 2015, Psychon Bull Rev 22:1308, Results 'Properties of transitions' and Table 6
+    blind: true
+  size:
+    clause: The share of transitions with an immediate dip is 0.6-0.9 (observed 0.78).
+    grade: hazy
+    band_adequacy: adequate
+    basis: "0.78 point estimate, no interval (large n would make it narrow, but the ID problem is bias, not variance). AGE, ID."
+    read_level: FULL
+    source_locator: Donner & Hardy 2015, Results 'Properties of transitions'
+    blind: true
+
+TG_ratio:
+  dir:
+    clause: Inventing with contrasting cases before being told yields more transfer to ratio-structure problems than tell-and-practice.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Abstract: equal proficiency on word problems; the invention group transferred more frequently to semantically unrelated ratio topics (e.g. spring constant); Exp 2 N = 120. Transfer frequencies, tests and grade sample not read (full text unreachable). AGE (grade 8, age_status OFF)."
+    read_level: ABSTRACT
+    source_locator: Schwartz, Chase, Oppezzo & Chin 2011, J Educ Psychol 103(4):759-775, abstract
+    blind: true
+  size:
+    clause: The invent-to-tell transfer ratio is at least 1.8.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No ratio, rate or interval in the abstract; I could not read the full text, so the magnitude is unverified at my read level (QUAL at ABSTRACT). AGE. The band excludes the null ratio 1."
+    read_level: ABSTRACT
+    source_locator: Schwartz et al. 2011, abstract (transfer results section not read)
+    blind: true
+
+Z1_answer_test:
+  dir:
+    clause: Unrestricted GPT-4 access during practice lowers later unassisted exam performance.
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Field RCT, ~1,000 Turkish high-school students, grades 9-11, class-clustered: GPT Base on exam -0.054 (SE 0.022, p < .05) on a 0-1 score, 95% CI about [-0.097, -0.011]; -17% of the control mean; about -0.19 control SD (SD 0.277). Interval excludes zero, but N (one study, unreplicated) and AGE (age_status OFF). Read the SSRN preprint; the PNAS 2025 version was not read."
+    read_level: FULL
+    source_locator: Bastani et al. (preprint of PNAS 2025, 122(26)), Table 1 column (2), GPT Base row
+    blind: true
+  size:
+    clause: The exam effect of unrestricted access is between -0.10 and -0.02 (score proportion).
+    grade: hazy
+    band_adequacy: adequate
+    basis: "-0.054 [-0.097, -0.011] in raw score proportion; the interval runs past the band's upper edge (-0.02). If the band's unit is control SD, -0.19 [-0.35, -0.04] would fall mostly outside it; the worklist does not state the unit. N, AGE."
+    read_level: FULL
+    source_locator: Bastani et al. preprint, Table 1 col (2) and the text after it
+    blind: true
+
+Z1_hint_test:
+  dir:
+    clause: Access to a guarded GPT tutor (teacher hints, no direct answers) does not lower later unassisted exam performance.
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "GPT Tutor exam -0.004 (SE 0.013), 95% CI about [-0.029, 0.021]; practice +0.361. N, AGE as Z1_answer_test. The band contains zero by design."
+    read_level: FULL
+    source_locator: Bastani et al. preprint, Table 1 column (2), GPT Tutor row
+    blind: true
+  no-effect:
+    clause: The guarded tutor's exam effect lies within +/-0.03 (score proportion).
+    grade: hazy
+    band_adequacy: null-clause
+    basis: "CI [-0.029, 0.021] lies inside [-0.03, 0.03], so the equivalence reading holds at this SE, narrowly at the lower end; no equivalence test reported by the authors. N (one study), AGE."
+    read_level: FULL
+    source_locator: Bastani et al. preprint, Table 1 col (2) and text ("statistically indistinguishable ... -0.004")
+    blind: true
+
+# Ungraded: no source in the worklist (citation, locator, estimand all 'unspecified'). Nothing to read, so no evidence grade.
+P6_support:
+  dir: {clause: "unspecified in worklist", grade: ungraded, band_adequacy: unknown, basis: "no source cited", read_level: RECORD-ONLY, source_locator: none, blind: true}
+P7_item_ratio:
+  dir: {clause: "unspecified in worklist", grade: ungraded, band_adequacy: unknown, basis: "no source cited", read_level: RECORD-ONLY, source_locator: none, blind: true}
+P9_testing:
+  dir: {clause: "unspecified in worklist", grade: ungraded, band_adequacy: unknown, basis: "no source cited", read_level: RECORD-ONLY, source_locator: none, blind: true}
+PS1_spin:
+  dir: {clause: "unspecified in worklist", grade: ungraded, band_adequacy: unknown, basis: "no source cited", read_level: RECORD-ONLY, source_locator: none, blind: true}
+PS2_quit:
+  dir: {clause: "unspecified in worklist", grade: ungraded, band_adequacy: unknown, basis: "no source cited", read_level: RECORD-ONLY, source_locator: none, blind: true}
+PS2_share:
+  dir: {clause: "unspecified in worklist", grade: ungraded, band_adequacy: unknown, basis: "no source cited", read_level: RECORD-ONLY, source_locator: none, blind: true}
+SL1_err:
+  dir: {clause: "unspecified in worklist", grade: ungraded, band_adequacy: unknown, basis: "no source cited", read_level: RECORD-ONLY, source_locator: none, blind: true}
+T1_pass_share:
+  dir: {clause: "unspecified in worklist", grade: ungraded, band_adequacy: unknown, basis: "no source cited. Donner & Hardy 2015 reports the post-transition piece exceeding the pre-transition piece within 50 exercises in >80% of transitions, which may be what this key means, but the worklist does not say so and I did not assume it.", read_level: RECORD-ONLY, source_locator: none, blind: true}

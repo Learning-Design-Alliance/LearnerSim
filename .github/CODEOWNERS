@@ -1,0 +1,4 @@
+# Who approves a pull request's output (CONTRIBUTING.md, D0028). Approvers are a GitHub team, so who is on it is kept
+# in GitHub's organisation settings, not here. How many approvals a change needs is set by the ruleset on main.
+
+*       @Learning-Design-Alliance/open-source-repo-approvers

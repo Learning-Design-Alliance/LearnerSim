@@ -1,0 +1,247 @@
+# Grader B, re-grade batch 4, 2026-11-06. Read: the 8 blind excerpt files under blind_excerpts/2026-11-06/ for
+# V8E6_VS6_within_ar, V8E_C2_class_support, V8E_r_P_value_within_a70, V8E_r_effort_pre, V8E_r_value_pre,
+# V8E_stab_value, V8F_TE1_r_effort_score, V8F_TE3_effort_given_sc, plus PLAYBOOK.md section 4.4, plus the primary
+# papers fetched from the web (Paschke 2025 PMC12598449; Lazarides 2019 Learn. Instr. 60 PDF; Arens 2019 pedocs PDF;
+# Lei 2018 SBP PDF; Garon-Carrier 2016 PDF; Lepper 2005 PDF; TIMSS 2019 Grade 4 context-scale appendix; Eklof 2008
+# IERI monograph; Penk 2014 LSAEdu PDF; O'Neil 2004 CSE Report 625; Butler & Adams 2007 PDF).
+# I saw no model or simulator output for any target; no other repo file was opened.
+# Not read: Silm 2020 and Credé 2017 (named in the r_effort_pre excerpt), Wechsler 1989 and Guay 2010 (named in r_value_pre).
+# Intervals marked "derived" are computed by me from printed SEs or n (Fisher z, or b +/- 1.96 SE scaled by the printed SDs); the
+# papers print none of them unless the basis says "printed".
+
+V8E6_VS6_within_ar:
+  dir:
+    clause: Within-person deviations of maths intrinsic value carry over positively across 4-month lags at ages 8-10.
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Paschke et al. 2025 (Child Dev 96:2201) Table 5, two independent German samples (D1 n=664, ages 8.8 at wave 1,
+      4 waves 3-4 months apart; D2 n=542, ages 8.0 at wave 1, 7 waves about 4 months apart). In the restricted
+      RI-CLPM (cross-lags fixed to 0, the model the authors favour on AIC/BIC for D1 and tentatively for D2) all 9
+      intervals are positive: D1 .37 (SE .14), .42 (.14), .59 (.10); D2 .38 (.12), .22 (.17, p .185), .46 (.14),
+      .68 (.09), .58 (.10), .71 (.07). 8 of 9 are p<.05. In the full RI-CLPM all 9 are still positive but 4 are ns
+      (D1 .08 SE .28, .11 SE .68; D2 .22, .46 p .060, .31 p .053). Authors: carry-over "generally small to moderate
+      (mostly .10 to .49)", "sometimes nonsignificant in the early intervals", rising with grade. Direction secure
+      across two samples and both models; no CI printed; self-report 3 items. Codes: CI0 on some intervals, FORK
+      (restricted vs full model choice), no replication of the RI-CLPM method outside these two datasets (D1 is a reanalysis).
+    read_level: FULL
+    source_locator: Paschke et al. 2025, Table 5 and Results/Discussion (PMC12598449)
+    blind: true
+  size:
+    clause: The 4-month within-person autoregression of intrinsic value lies between .17 and .76.
+    grade: hazy
+    band_adequacy: adequate
+    basis: >-
+      The printed restricted-model estimates span .22 to .71 (median .46 over 9 intervals), inside the band, but the
+      intervals are heterogeneous (SE .07 to .17, so single-interval 95% intervals of about +/-.14 to +/-.33; the
+      .22 estimate has derived CI [-.11, .55]) and the number depends on model choice: the full RI-CLPM gives .08 to .70
+      and the authors' own summary is "mostly .10 to .49" with an overall range -.03 to .76 across their variants. No pooled
+      estimate or interval is printed. Estimates rise with age and the early intervals are at age 8, so the band pools
+      different ages. Codes: CI0 (several intervals), FORK (model variant), N (two samples, one a reanalysis).
+    read_level: FULL
+    source_locator: Paschke et al. 2025, Table 5 (restricted vs full RI-CLPM rows)
+    blind: true
+
+V8E_C2_class_support:
+  dir:
+    clause: Higher class-mean perceived teacher support in Grade 5 predicts a smaller decline (more positive change) in class-mean maths interest to Grade 6.
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Lazarides, Gaspard & Dicke 2019 (Learn Instr 60:126), Table 5 Model 3 (multilevel latent change, between level,
+      42 classes, 1000 students, non-academic-track German schools, surveys at start of Grades 5 and 6): teacher
+      support G5 -> interest change beta .46, SE .15, p .003 in the text (p .01 in the table); the same model gives
+      interest G5 -> interest change -.34 (SE .17, p .04), and Model 2 gave no support path. Sign positive, p<.05, buffering
+      of a class-level decline (mean change -0.14). Observational; the discussion elsewhere calls the support effect
+      "weakly related" to change, which sits oddly with beta .46 (internal inconsistency). One study, 42 clusters, one
+      school-type subset. Codes: N (one study, small number of clusters), ID (association, not an intervention).
+    read_level: FULL
+    source_locator: Lazarides et al. 2019, Table 5, Results 3.2
+    blind: true
+  size:
+    clause: The class-level standardised path from support to interest change is .16 to .76.
+    grade: hazy
+    band_adequacy: adequate
+    basis: >-
+      beta .46, SE .15 gives a derived 95% interval of about [.17, .75], which is the band. The interval is therefore
+      the whole claim: very wide, from "small" to "very large", from 42 classes in one non-academic-track sample with
+      no replication; the interest-to-interest-change path in the same model is -.34 (SE .17) against -.15 in Model 2, so
+      the coefficients move with specification. Class-level standardised betas on 42 units are also unstable. Codes: N, ID, wide interval
+      (lower end close to zero effect).
+    read_level: FULL
+    source_locator: Lazarides et al. 2019, Table 5; Table 4 (Model 2) for the specification contrast
+    blind: true
+
+V8E_r_P_value_within_a70:
+  dir:
+    clause: Within classes, students' perceived teacher support correlates positively with their maths interest at the same wave.
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Lazarides et al. 2019 Table 2, student (within) level manifest correlations: interest G5 with support G5 r=.18
+      (p<.001); interest G6 with support G6 r=.29 (p<.001); cross-wave .17 and .13 (all p<.01 or .001). About 1000
+      students, 21 to 24 percent missing under FIML, at the class-centred level. Sign consistent at every pairing in one
+      sample. Both variables are student self-report from the same questionnaire (shared-method inflation). Codes: N
+      (one study, no replication in the source), ID (same-source self-report; class-centred correlation).
+    read_level: FULL
+    source_locator: Lazarides et al. 2019, Table 2 (Within block)
+    blind: true
+  size:
+    clause: The within-class correlation of perceived support with value is .18 to .29.
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Printed values are .18 at Grade 5 (the wave the clause names) and .29 at Grade 6; the band's upper end is therefore
+      the Grade 6 value, not Grade 5. No interval printed; derived 95% interval for r .18 with n about 800 to 1000 is roughly
+      [.11, .25]. Sound magnitude, secure sign, but the Grade 5 value alone is .18, at the band's floor. Ages about 10.5
+      to 12. Codes: no interval printed, N.
+    read_level: FULL
+    source_locator: Lazarides et al. 2019, Table 2 (Within block, G5 and G6 diagonal pairs)
+    blind: true
+
+V8E_r_effort_pre:
+  dir:
+    clause: Students' behavioural engagement or effort correlates positively with their achievement.
+    grade: firm
+    band_adequacy: adequate
+    basis: >-
+      Lei, Cui & Zhou 2018 (Soc Behav Pers 46:517) meta-analysis, 69 samples, 163 effect sizes, N=196,473: behavioural
+      engagement r=.350 [.344, .355], k=55 (fixed effect, I2 97.3 percent so the printed interval is far narrower than a
+      random-effects one); self-reported behavioural engagement .303 and other-reported .428, both p<.001. Positive for
+      every moderator subgroup shown (Eastern .377, Western .354, gender moderates). Direction is secure with k=55 and
+      near 90,000 participants; correlational, which the clause (a correlation) permits. Codes: none that hazy the
+      direction; ID caveat applies to size, not direction.
+    read_level: FULL
+    source_locator: Lei et al. 2018, Results (Overall Relationship; Method of reporting engagement)
+    blind: true
+  size:
+    clause: The correlation of self-reported effort with prior achievement is .25 to .35.
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Pooled behavioural engagement .350 [.344, .355] and the self-report subgroup .303 (no interval printed) sit in the
+      band, and overall engagement is .269 [.258, .279]. But: behavioural engagement is not effort alone (conduct,
+      attendance and participation are mixed in), the achievement measure is concurrent or unspecified rather than
+      "prior", I2 88 to 97 percent means true values vary widely so a fixed-effect interval overstates precision, and ages
+      are pooled with no age moderator. Credé 2017 and Silm 2020 were not read. Codes: ID (construct and timing), pooled ages (AGE partial), no random-effects interval.
+    read_level: FULL
+    source_locator: Lei et al. 2018, p. 523 (overall relationship and self-reported subgroup)
+    blind: true
+
+V8E_r_value_pre:
+  dir:
+    clause: Maths intrinsic value correlates positively with a concurrent maths test at about age 9-10.
+    grade: firm
+    band_adequacy: adequate
+    basis: >-
+      Three independent sources agree in sign. Garon-Carrier et al. 2016 Table 2, Quebec cohort, Grade 4 (about age 10,
+      N=1,334): concurrent r=.22 (p<.01; derived CI [.17, .27]); Grades 1 and 2 are .13 and .11 (p<.01). Lepper, Corpus
+      & Iyengar 2005 Table 2: intrinsic motivation with CAT5 math r=.28 (p<.01, n=136), school-general intrinsic scale,
+      grades 3 to 8 pooled, test in a later period. TIMSS 2019 Grade 4 Students Like Learning Mathematics against
+      mathematics achievement: international median r=.21 (country values about .11 Sweden to .34 South Africa),
+      within-country, plausible values. Direction holds in every unit shown.
+    read_level: FULL
+    source_locator: Garon-Carrier 2016 Table 2; Lepper 2005 Table 2; TIMSS 2019 Methods Ch.16 App.16A (Grade 4, Like Learning Mathematics, p. 16.92 onward, International Median row)
+    blind: true
+  size:
+    clause: The correlation of value with a concurrent maths test is .12 to .30.
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Age-matched, interval-bearing evidence is one study: Garon-Carrier Grade 4 .22 [.17, .27] derived. TIMSS Grade 4
+      median .21 agrees but its country range (.11 to .34) is wider than the band and no interval on the median is given.
+      Lepper's .28 has derived CI [.12, .43] (n=136) and is not age- or domain-matched (school-general scale, grades 3 to 8),
+      so the band's lower edge .12 comes from a weak source. The estimates cluster at .21 to .28, inside the band. Reliability of value scales .75 to .92, tests .76 to .83, not corrected. Codes: AGE partial (Lepper pooled), one age-matched study with a printed-or-derivable interval.
+    read_level: FULL
+    source_locator: Garon-Carrier 2016 Table 2 (Grade 4); TIMSS 2019 App.16A International Median .21; Lepper 2005 Table 2 CAT5 Math
+    blind: true
+
+V8E_stab_value:
+  dir:
+    clause: Maths intrinsic value is positively stable from one school year to the next at ages 8-12.
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Arens, Schmidt & Preckel 2019 (J Educ Psychol 111:663), BiKS-8-14, N=2,116, waves at the end of Grades 5 to 9, age 11.45
+      (SD .46) at wave 1: latent factor correlations for math intrinsic value at lag 1 are .541, .538, .516, .640
+      (mean .559), lag 2 mean .454, lag 3 .396, lag 4 .323 (Table 2); the cross-lagged model's standardised first-order stability
+      paths are .402, .374, .337, .380 (Table 3), all p<.05. Value alpha .85 to .88 (2 items). The sign is unambiguous. But only
+      the first interval (age about 11.5 to 12.5) falls in the 8 to 12 age span, and the sample is German secondary pupils with
+      heavy attrition (36.6 percent present at wave 5). Codes: AGE (partial), no interval printed.
+    read_level: FULL
+    source_locator: Arens et al. 2019, Table 2 (Model 1 math coefficient), Table 3 (Model 8), Method
+    blind: true
+  size:
+    clause: The 1-year stability of latent value is .43 to .80.
+    grade: hazy
+    band_adequacy: adequate
+    basis: >-
+      Two different estimands are in play: the latent lag-1 correlations (.516 to .640) sit inside the band, while the
+      standardised stability regression paths in the cross-lagged model (.337 to .402, controlling self-concept and
+      achievement) sit below it. The source ages (11.5 to 15) are mostly outside 8 to 12, only the first interval is at the
+      band's top edge, no interval is printed, and Garon-Carrier's younger .31 to .42 is excluded from the band. The band
+      .43 to .80 is therefore extrapolated from older pupils, with a fork on the estimand. Codes: AGE, ID (correlation vs
+      path), no interval printed.
+    read_level: FULL
+    source_locator: Arens et al. 2019, Table 2 lag-1 to lag-4 entries; Table 3 stability block
+    blind: true
+
+V8F_TE1_r_effort_score:
+  dir:
+    clause: Self-reported test-taking effort correlates positively with the score on that test.
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Eklöf 2008 (IERI Monograph 1), Swedish Grade 8 TIMSS 2003, n=343 (17 classes): test-taking motivation scale
+      (3 pre-test items plus 1 post-test item, alpha .79) with math score r=.25 (p<.01; derived CI [.15, .35]). O'Neil et al. 2004
+      (CSE Report 625), US 12th grade, n=382: post-test effort scale (alpha .85) with total math score r=.10 (ns; derived CI
+      about [.00, .20]), incentive group .02 and control .12. Butler & Adams 2007 prints no student-level effort-score
+      r (country-level .245 which falls to .020 without Indonesia). Penk 2014 (not required here) has effort predict score in
+      regressions. Sign positive in both student-level correlations, but one is significant and one is not.
+      Codes: CI0 (O'Neil), N (two modest samples), ID (motivation vs effort, self-report timing differs).
+    read_level: FULL
+    source_locator: Eklöf 2008, Results p. 15 (r=.25); O'Neil et al. 2004, Table 2 and Table 3; Butler & Adams 2007, Table 3
+    blind: true
+  size:
+    clause: The zero-order correlation of reported test effort with test score is .05 to .30.
+    grade: hazy
+    band_adequacy: adequate
+    basis: >-
+      Values are .25 (derived [.15, .35]) and .10 (derived [.00, .20]); the band spans both point estimates, but the two
+      intervals only overlap at .15 to .20, the instruments differ (3 of 4 items measured before the test in Eklöf; post-test in
+      O'Neil), and neither sample is the target age span (Grade 8 and Grade 12). The O'Neil interval includes zero. No pooled
+      estimate. Band lower edge .05 is not supported by an interval-bearing source. Codes: CI0, N, AGE, ID.
+    read_level: FULL
+    source_locator: Eklöf 2008, p. 15; O'Neil et al. 2004, Table 2
+    blind: true
+
+V8F_TE3_effort_given_sc:
+  dir:
+    clause: Given maths self-concept, self-reported test-taking effort still predicts the test score positively.
+    grade: soft
+    band_adequacy: adequate
+    basis: >-
+      Penk, Pöhlmann & Roppelt 2014 (LSAEdu 2:5), PISA 2000 German extension sample, grade 9, n=31,740, age 15.7: with
+      self-concept in the model, invested effort b=19.64 (SE 1.33, p<.001) score points per scale unit (effort SD .58, score
+      SD 79.5), i.e. .143 SD per SD of effort, derived 95% CI [.124, .162]; with all other motivation facets added b=11.53
+      (SE 1.56), .084 SD. Eklöf 2008, Swedish Grade 8, n=343: TTM beta 11.76 (SE 4.78, p<.05) points on the TIMSS scale (SD
+      100) with self-concept and value held, TTM SD .55, i.e. .065 SD, derived CI [.013, .116]. Sign positive in both.
+      Effort in Penk is a post-test self-report, in Eklöf mostly pre-test. Both are low-stakes tests at ages 14 to 16, not the
+      target's age. Codes: AGE, ID (self-reported effort after the test can reflect perceived performance).
+    read_level: FULL
+    source_locator: Penk et al. 2014, Table 1 and Table 2 (Models 2 and 4); Eklöf 2008, regression paragraph p. 15
+    blind: true
+  size:
+    clause: Per SD of reported effort, the score rises .015 to .21 SD given self-concept.
+    grade: hazy
+    band_adequacy: adequate
+    basis: >-
+      Derived estimates .143 [.124, .162] (Penk, big sample) and .065 [.013, .116] (Eklöf) have non-overlapping intervals,
+      and Penk falls to .084 with other motivation facets controlled, so the value depends on the covariate set. The band
+      lower edge .015 is almost the Eklöf lower bound (.013) and is practically a null; formally the band excludes zero, so I
+      mark it adequate, but it is close to admitting a negligible effect. Age is 14 to 16, the model's range is outside it,
+      and the standardisation (b times predictor SD over the score SD) is mine, not printed. Codes: AGE, ID, FORK (covariate set),
+      conflict in magnitude between two studies.
+    read_level: FULL
+    source_locator: Penk et al. 2014, Table 2; Eklöf 2008 p. 15
+    blind: true

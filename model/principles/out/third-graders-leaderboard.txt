@@ -1,0 +1,42 @@
+Pattern: Timed practice race with a class leaderboard
+Principles: worked-examples, retrieval-practice, competition-leaderboards, mastery-learning
+Assumed: prior_attainment read as novice (assumed): content is above the learners' grade and prior attainment on it was not given
+Intake warning (difficulty-mismatch-above, level 2): difficulty mismatch: content above the learners' grade; calibrate starting difficulty to the learners, not the content's grade, and expect low early success
+
+FLAGS (3)
+- [violated] competition-leaderboards / lb-children-public: harms_other_outcome; level 1; driven by age_band=child_6_11, feature=public_ranking
+    for children under 12 avoid public individual ranking and prizes for completion; prefer informational feedback and team scores
+    basis: wiki gamification, child row [-S, ~M]
+- [at_risk] retrieval-practice / retrieval-novice-fail: shrinks; level 1; driven by prior_attainment=novice
+    learners who fail most recall attempts gain little; give a brief study pass or cues first so most attempts succeed
+    basis: wiki retrieval-practice, new-to-material row [~M, ~M, +M, ~M]
+- [at_risk] retrieval-practice / retrieval-young: shrinks; level 1; driven by age_band=child_6_11
+    found across ages, but smaller in elementary school than at university
+    basis: wiki retrieval-practice, ages row [+M, +M, +M, +W]
+
+ASK ONLY WHAT MATTERS (unknown answers that would change a flag)
+- motivation_orientation (narrative)
+    if intrinsic: competition-leaderboards: lb-intrinsic (violated, level 1); competition-leaderboards: lb-intrinsic-ranking (at_risk, level 0)
+- anxiety (estimate)
+    if high: competition-leaderboards: lb-timed-anxiety (at_risk, level 3); retrieval-practice: retrieval-anxiety-timed (at_risk, level 3); retrieval-practice: retrieval-anxiety (at_risk, level 1)
+- delayed_checks_planned (calibration)
+    if no: retrieval-practice: retrieval-no-delayed-check (at_risk, level 1)
+- goal_horizon (narrative)
+    if immediate: retrieval-practice: retrieval-horizon-immediate (at_risk, level 1)
+- prior_spread (estimate)
+    if wide: worked-examples: we-wide-spread (at_risk, level 1)
+- sequencing_control (calibration)
+    if learner: retrieval-practice: retrieval-learner-order (at_risk, level 1)
+- self_efficacy (estimate)
+    if low: competition-leaderboards: lb-low-confidence (at_risk, level 0)
+Narrative fields unknown, no check run on them: motivation_orientation, task_interest, goal_horizon, stereotype_threat_context
+
+TENSIONS INSIDE THE PATTERN (1)
+- retrieval-practice vs worked-examples (practice_time, level 0): for novices, examples come first and retrieval of the procedure later; both draw on the same session time.
+
+MODEL
+- not represented (cannot simulate): none
+- worked-examples: level 1; circularity yes; cognitive-load (proposed, rung C1); checks: P4: failing 0/5
+- retrieval-practice: level 1; circularity yes; item-memory (adopted, rung C0); spacing (adopted, rung C0); checks: P9: target in doubt 4/5
+- competition-leaderboards: level 1 (partial); circularity unknown; self-concept-comparison (proposed, rung C1); goals-behaviour (adopted, rung C0); checks: none
+- mastery-learning: level 1; circularity no; state-estimation (proposed, rung C1); known-state (adopted, rung C0); checks: P12: failing, out of reach 0/5

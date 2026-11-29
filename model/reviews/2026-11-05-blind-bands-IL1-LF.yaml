@@ -1,0 +1,48 @@
+# Blind band re-derivation (PLAYBOOK §4.4, band re-derivation task), 2026-11-05.
+# Grader: claude/unspecified, a subagent that read no model value, out/, traces/, STATUS.md, reviews/ or,
+# and of targets.yaml only the `source` field of these two targets. Inputs: the clause text from
+# `target_registry.py --grade-worklist --blind`, and the sources themselves.
+IL1_d1:
+  clause: "dir: interleaved practice beats blocked practice on a later test (1-day delay)"
+  band:
+    estimand: Cohen's d, interleaved minus blocked, unannounced test 1 day after the review (within-subject, n = 63)
+    point: 0.42
+    lower: 0.07
+    upper: 0.77
+    interval: 95% CI, as printed
+    alternative_if_estimand_is_percentage_points:
+      point: 16
+      lower: 2.6
+      upper: 29.4
+      conversion: "only if the target scores a raw score difference: 80% - 64% = 16 pp; SE = 16 / t(62) 2.39 = 6.69 pp;
+        16 +/- 1.999 x 6.69 (t crit, df 62). Not needed if the target's estimand is d."
+    excludes_null: true
+  basis: "Printed estimate and interval, no conversion: 1-day group 80% (SD 33%) vs 64% (SD 42%), t(62) = 2.39, p = .02,
+    d = 0.42, 95% CI [0.07, 0.77]. Excludes 0, but the lower bound sits close to it (p = .02, one study, n = 63 per delay;
+    the 1-day subset analyses split again: graph d = 0.54, p = .029; slope d = 0.43, p = .10). The abstract's
+    'immediate' test is this 1-day test. Brunmair & Richter (2019) was not needed for this clause and was not read."
+  source_locator: "Rohrer, Dedrick & Stershic (2015), J. Educ. Psychol. 107(3), Results, p. 905 (PDF page 6 of 9);
+    full text via ERIC ED557355 (https://files.eric.ed.gov/fulltext/ED557355.pdf). Design (p. 904): delay randomised
+    within class, n = 63 per delay; schedule a counterbalanced within-subject variable."
+  read_level: FULL
+LF_rt:
+  clause: "dir: latency keeps falling with practice after accuracy is high"
+  band:
+    estimand: sign of the response-time slope against practice once accuracy is high
+    point: null
+    lower: null
+    upper: null
+    interval: none printed in what could be read
+    excludes_null: false
+  basis: "QUAL. Neither abstract prints a quantity: Logan (1988) states the power-function speed-up (and an SD reduction
+    with the same exponent); Rickard (1997) states the full shift to retrieval by about the 60th exposure per problem,
+    with the power law failing overall but holding within each strategy. Both full texts are closed (OpenAlex,
+    Unpaywall, Semantic Scholar: no open copy) and none was fetched. No printed interval, so no band can be re-derived
+    from one; the direction is supported only qualitatively, and a sign-only band (slope < 0) does not exclude the
+    no-further-speed-up value in any interval sense. Rickard's within-strategy power law bears on the clause (the
+    retrieval phase keeps speeding up) but its exponents or intervals would need the full text (adult pseudoarithmetic
+    samples, so AGE also applies)."
+  source_locator: "Logan, G. D. (1988), Psychol. Rev. 95(4):492-527, abstract; Rickard, T. C. (1997), JEP: General
+    126(3):288-311, abstract (both via OpenAlex). Full text needed: Logan's power-function fits per experiment, Rickard
+    Exps 1-2 within-strategy fits."
+  read_level: ABSTRACT

@@ -1,0 +1,278 @@
+{
+ "w423/REL": {
+  "n": 20,
+  "mean_s": 50.7,
+  "max_s": 54.7,
+  "peak_mb": 453
+ },
+ "w423/SR0p75": {
+  "n": 20,
+  "mean_s": 44.4,
+  "max_s": 48.5,
+  "peak_mb": 453
+ },
+ "w423/SR0p5": {
+  "n": 20,
+  "mean_s": 44.3,
+  "max_s": 51.2,
+  "peak_mb": 453
+ },
+ "w423/SR0p25": {
+  "n": 20,
+  "mean_s": 48.1,
+  "max_s": 55.0,
+  "peak_mb": 453
+ },
+ "w423/SR0": {
+  "n": 20,
+  "mean_s": 53.3,
+  "max_s": 55.0,
+  "peak_mb": 453
+ },
+ "w423/K1": {
+  "n": 20,
+  "mean_s": 53.3,
+  "max_s": 54.6,
+  "peak_mb": 453
+ },
+ "w423/K3": {
+  "n": 20,
+  "mean_s": 53.2,
+  "max_s": 55.1,
+  "peak_mb": 451
+ },
+ "w423/K4": {
+  "n": 20,
+  "mean_s": 53.1,
+  "max_s": 55.0,
+  "peak_mb": 453
+ },
+ "w423/K8": {
+  "n": 20,
+  "mean_s": 52.8,
+  "max_s": 54.1,
+  "peak_mb": 446
+ },
+ "w423/KC": {
+  "n": 20,
+  "mean_s": 52.3,
+  "max_s": 53.7,
+  "peak_mb": 444
+ },
+ "w423/INERT": {
+  "n": 1,
+  "mean_s": 45.3,
+  "max_s": 45.3,
+  "peak_mb": 449
+ },
+ "w423/B408_SR1": {
+  "n": 8,
+  "mean_s": 53.1,
+  "max_s": 53.7,
+  "peak_mb": 451
+ },
+ "w423/B408_SR0p5": {
+  "n": 8,
+  "mean_s": 52.3,
+  "max_s": 53.3,
+  "peak_mb": 451
+ },
+ "w423-old414/OLD414": {
+  "n": 20,
+  "mean_s": 45.6,
+  "max_s": 54.3,
+  "peak_mb": 439
+ },
+ "pat-n1500/REL": {
+  "n": 16,
+  "mean_s": 307.5,
+  "max_s": 333.2,
+  "peak_mb": 1319
+ },
+ "pat-n1500/SR0p75": {
+  "n": 4,
+  "mean_s": 293.1,
+  "max_s": 296.6,
+  "peak_mb": 1311
+ },
+ "pat-n1500/SR0p5": {
+  "n": 4,
+  "mean_s": 278.6,
+  "max_s": 280.4,
+  "peak_mb": 1309
+ },
+ "pat-n1500/SR0p25": {
+  "n": 4,
+  "mean_s": 289.2,
+  "max_s": 303.8,
+  "peak_mb": 1313
+ },
+ "pat-n1500/SR0": {
+  "n": 16,
+  "mean_s": 324.4,
+  "max_s": 335.4,
+  "peak_mb": 1318
+ },
+ "pat-n1500/K1": {
+  "n": 4,
+  "mean_s": 330.2,
+  "max_s": 334.7,
+  "peak_mb": 1316
+ },
+ "pat-n1500/K3": {
+  "n": 4,
+  "mean_s": 324.3,
+  "max_s": 325.8,
+  "peak_mb": 1308
+ },
+ "pat-n1500/K4": {
+  "n": 16,
+  "mean_s": 328.4,
+  "max_s": 333.9,
+  "peak_mb": 1312
+ },
+ "pat-n1500/K8": {
+  "n": 4,
+  "mean_s": 323.9,
+  "max_s": 325.7,
+  "peak_mb": 1279
+ },
+ "pat-n1500/KC": {
+  "n": 4,
+  "mean_s": 321.9,
+  "max_s": 324.2,
+  "peak_mb": 1279
+ },
+ "pat-n1500/INERT": {
+  "n": 1,
+  "mean_s": 295.6,
+  "max_s": 295.6,
+  "peak_mb": 1293
+ },
+ "pat-n500/REL": {
+  "n": 1,
+  "mean_s": 131.3,
+  "max_s": 131.3,
+  "peak_mb": 491
+ },
+ "g26e-world/REL": {
+  "n": 10,
+  "mean_s": 41.2,
+  "max_s": 42.0,
+  "peak_mb": 728
+ },
+ "g26e-world/SR0": {
+  "n": 10,
+  "mean_s": 41.0,
+  "max_s": 42.0,
+  "peak_mb": 727
+ },
+ "g26e-world/K4": {
+  "n": 10,
+  "mean_s": 41.5,
+  "max_s": 42.8,
+  "peak_mb": 727
+ },
+ "g26e-world/INERT": {
+  "n": 1,
+  "mean_s": 40.8,
+  "max_s": 40.8,
+  "peak_mb": 718
+ },
+ "world-y1/REL": {
+  "n": 10,
+  "mean_s": 35.5,
+  "max_s": 36.8,
+  "peak_mb": null
+ },
+ "world-y1/SR0": {
+  "n": 10,
+  "mean_s": 35.3,
+  "max_s": 36.5,
+  "peak_mb": null
+ },
+ "world-y1/K4": {
+  "n": 10,
+  "mean_s": 36.0,
+  "max_s": 36.6,
+  "peak_mb": null
+ },
+ "world-y1/INERT": {
+  "n": 1,
+  "mean_s": 36.9,
+  "max_s": 36.9,
+  "peak_mb": null
+ },
+ "ka-n400/REL": {
+  "n": 10,
+  "mean_s": 25.4,
+  "max_s": 25.9,
+  "peak_mb": null
+ },
+ "ka-n400/SR0": {
+  "n": 10,
+  "mean_s": 23.5,
+  "max_s": 23.9,
+  "peak_mb": null
+ },
+ "ka-n400/K4": {
+  "n": 10,
+  "mean_s": 23.7,
+  "max_s": 24.3,
+  "peak_mb": null
+ },
+ "ka-n400/INERT": {
+  "n": 1,
+  "mean_s": 23.9,
+  "max_s": 23.9,
+  "peak_mb": null
+ },
+ "carry-SA1-none/REL": {
+  "n": 10,
+  "mean_s": 28.0,
+  "max_s": 29.6,
+  "peak_mb": null
+ },
+ "carry-SA1-none/SR0": {
+  "n": 10,
+  "mean_s": 27.1,
+  "max_s": 27.8,
+  "peak_mb": null
+ },
+ "carry-SA1-none/K4": {
+  "n": 10,
+  "mean_s": 27.3,
+  "max_s": 28.3,
+  "peak_mb": null
+ },
+ "carry-SA1-none/INERT": {
+  "n": 1,
+  "mean_s": 27.7,
+  "max_s": 27.7,
+  "peak_mb": null
+ },
+ "row30-n400/REL": {
+  "n": 6,
+  "mean_s": 21.1,
+  "max_s": 21.5,
+  "peak_mb": null
+ },
+ "row30-n400/SR0": {
+  "n": 6,
+  "mean_s": 21.4,
+  "max_s": 22.1,
+  "peak_mb": null
+ },
+ "row30-n400/K4": {
+  "n": 6,
+  "mean_s": 20.5,
+  "max_s": 21.2,
+  "peak_mb": null
+ },
+ "row30-n400/INERT": {
+  "n": 1,
+  "mean_s": 19.6,
+  "max_s": 19.6,
+  "peak_mb": null
+ }
+}

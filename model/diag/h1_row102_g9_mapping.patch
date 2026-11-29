@@ -1,0 +1,25 @@
+--- a/studies/simulation/whole-model/world.py
++++ b/studies/simulation/whole-model/world.py
+@@ -801,6 +801,12 @@
+ G9_F1_SESS = 0  # (b) events per learner, component and day that add storage (0: no cap)
+ G9_F1_RTRACE = False  # (c) an event's R read on the trace: 0 before its first event, else G9_F1_RBAR x ret
+ G9_F1_RBAR = 0.75  # (c) the constants rule's R for a period at full retrievability (R&K 5-minute recall)
++# Row 102 (diag/row102_g9_fit.py; NOT REGISTERED; 0 = off = the rule's G9_AR and G9_AS). On (1), the storage rates of
++# the row-58 variants (Vbc) are G9_R102_AR and G9_R102_AS: a CALIBRATION on spent seeds to B1, B2 and P13_summer_loss
++# (development evidence), chosen by a pre-registered pattern search; B1 z -2.35 -> -1.75, B2 unmoved, P13 .371 ->
++# .271. Rule values for reference: G9_AR 19.95 (x8 here), G9_AS 1 (x0.5 here).
++G9_R102 = 0
++G9_R102_AR, G9_R102_AS = 159.62183336038407, 0.5
+ # Rows 55 (diag/vbc_55_57.py; NOT REGISTERED, 0 = off = HEAD): a worked example. 1: an assisted short attempt's gain
+ # is halved only on an automated component (this module's docstring rule; the composite branch already does it).
+ # 2: also a study of the solution, not a retrieval: FAIL_LEARN gain, no spacing credit, item study, G9 study event.
+@@ -3313,7 +3319,8 @@
+ def _g9_f1_event(w, i, k, kind, R, cal):
+     if G9_F1_BLOCK or G9_F1_SESS or G9_F1_RTRACE:
+         R, wt = _g9_f1_scale(w, i, k, kind, R, cal)
+-        np.add.at(w.g9_ss, (i, k), wt * np.where(kind == 1, G9_AR, G9_AS) * np.clip(1 - R, 0, 1))
++        ar, as_ = (G9_R102_AR, G9_R102_AS) if G9_R102 else (G9_AR, G9_AS)
++        np.add.at(w.g9_ss, (i, k), wt * np.where(kind == 1, ar, as_) * np.clip(1 - R, 0, 1))
+     else:
+         np.add.at(w.g9_ss, (i, k), np.where(kind == 1, G9_AR, G9_AS) * np.clip(1 - R, 0, 1))
+     w.g9_tev[i, k] = cal

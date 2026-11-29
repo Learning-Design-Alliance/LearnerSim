@@ -1,0 +1,81 @@
+--- a/studies/simulation/whole-model/world.py
++++ b/studies/simulation/whole-model/world.py
+@@ -788,6 +788,11 @@
+                 2: {MATHS: HISTORY, HISTORY: MATHS, SCIENCE: VERBAL, VERBAL: SCIENCE}}
+ XFER_TAU = 1.0
+ US_RH, US_SD, US_RATE, US_G = 0.25, 1.0, 4.0, 0.05
++# Row 243 (diag/row243_summer_spread.py; clone only; 0.0 = off = HEAD): learners differing in forgetting rate. Each
++# learner's memory clock runs m = exp(FR_SD z - FR_C FR_SD^2 / 2) times as fast (z on its own stream [seed, 9943])
++# in every forgetting computation of the component store: decay_to (one-store and familiarity), G9 F1's
++# retrievability, the spacing rule's gap, and summer use's decay. FR_C 1: mean clock 1; FR_C 0: median clock 1.
++FR_SD, FR_C = 0.0, 1.0
+ # Memory rivals (carried as an uncertainty band, traces/memory_ensemble.md; NOT REGISTERED, default off; never
+ # fitted). Closed forms of traces/memory_discriminators.md section 1, on recall theta only (familiarity keeps its rule).
+ # MEM_FLOOR 2 (R1, power law without floor): the gain above theta0 decays by ((1 + t_prev/h) / (1 + t_now/h))^MEM_C.
+@@ -1678,10 +1683,11 @@
+     new = (last >= 0) & (gap >= 1)
+     if new.any():
+         ii, kk, ok = i[new], k[new], y[new]
++        gn = gap[new] * _fr_m(w)[ii] if FR_SD else gap[new]
+         if SPACE_RULE == "v7f":
+-            w.half[ii, kk] = np.minimum(HALF_MAX, w.half[ii, kk] * (1 + SP_G * (1 - np.exp(-gap[new] / SP_T))))
++            w.half[ii, kk] = np.minimum(HALF_MAX, w.half[ii, kk] * (1 + SP_G * (1 - np.exp(-gn / SP_T))))
+         elif SPACE_RULE == "v7h":
+-            R = 1 / (1 + gap[new] / w.half[ii, kk])
++            R = 1 / (1 + gn / w.half[ii, kk])
+             sat = (w.half[ii, kk] / KC_HALF) ** -MS_S if M1S else 1.0
+             if M1F and g is not None:
+                 fail = np.where(g[new] > 0, 1 + SP_G2 * EPS_F * sat * (1 - R), 1.0)
+@@ -1811,6 +1817,15 @@
+ def prior_z(w: World, idx, d):
+     lvl = w.theta[:, comp(d, 0):comp(d, 0) + PER_DOMAIN].mean(1)
+     return ((lvl - lvl.mean()) / lvl.std())[idx]
++
++
++def _fr_m(w: World):
++    """Row 243: each learner's memory clock speed (drawn once, on its own stream)."""
++    m = getattr(w, 'fr_m', None)
++    if m is None:
++        z = np.random.default_rng([int(w.seed), 9943]).standard_normal(w.theta.shape[0])
++        m = w.fr_m = np.exp(FR_SD * z - FR_C * FR_SD ** 2 / 2)
++    return m
+ 
+ 
+ def summer_use(w: World, c0: int, c1: int):
+@@ -1835,12 +1850,13 @@
+         lp = w.last_prac[i, k]
+         ref = max(c0, lp)
+         hl = w.half[i, k]
+-        f = (1 + (ref - lp) / hl) / (1 + (d - lp) / hl)
++        mi = _fr_m(w)[i] if FR_SD else 1
++        f = (1 + (ref - lp) * mi / hl) / (1 + (d - lp) * mi / hl)
+         floor = max(w.theta0[i, k], FLOOR_FRAC * w.peak[i, k])
+         if w.theta[i, k] > floor:
+             w.theta[i, k] = floor + (w.theta[i, k] - floor) * f
+         hf = FAM_HALF_X * hl
+-        ff = (1 + (ref - lp) / hf) / (1 + (d - lp) / hf)
++        ff = (1 + (ref - lp) * mi / hf) / (1 + (d - lp) * mi / hf)
+         floor_f = min(FLOOR_FRAC * ROLE_FLOOR_FAM, 1.0) * w.fam_peak[i, k]
+         if w.fam[i, k] > floor_f:
+             w.fam[i, k] = floor_f + (w.fam[i, k] - floor_f) * ff
+@@ -1864,6 +1880,8 @@
+     used = w.last_prac >= 0
+     t_prev = np.maximum(0, w.decay_cal - w.last_prac)
+     t_now = np.maximum(0, cal - w.last_prac)
++    if FR_SD:
++        t_prev, t_now = t_prev * _fr_m(w)[:, None], t_now * _fr_m(w)[:, None]
+     if G9:
+         _g9_decay(w, cal)
+     if MEM_FLOOR or MEM_INTF:
+@@ -3693,7 +3711,10 @@
+ 
+ 
+ def _g9_f1_ret(w, i, k, cal):
+-    return np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / (G9_T1 * (1 + w.g9_ss[i, k])))
++    dt = np.maximum(cal - w.g9_tev[i, k], 0)
++    if FR_SD:
++        dt = dt * _fr_m(w)[i]
++    return np.exp(-dt / (G9_T1 * (1 + w.g9_ss[i, k])))
+ 
+ 
+ def _g9_f1_event(w, i, k, kind, R, cal):

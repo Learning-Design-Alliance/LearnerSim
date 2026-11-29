@@ -1,0 +1,8 @@
+id: K2-curric-rate
+describes: "CURRIC_LESSON + RATE_COMMON (K21 stage 1), lessons toward the population-mean limit at the common rate; rate common everywhere"
+graph: base
+edits:
+- {op: remove, from: L, to: lesson_gain}
+- {op: remove, from: rate, to: lesson_gain}
+- {op: remove, from: rate, to: prac_gain}
+against: [current, lesson-attachment/curriculum-ceiling, lesson-attachment/rate-only, coupling/common-cause]

@@ -1,0 +1,1185 @@
+{
+ "label": "hole log v0 (descriptive)",
+ "designs": {
+  "a-spaced-retrieval": {
+   "title": "Spaced retrieval vs massed practice (ages 8-11, maths)",
+   "run": {
+    "n_learners": 400,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "jobs": 39,
+    "cpu_seconds": 894.8
+   }
+  },
+  "b-worked-examples-fading": {
+   "title": "Worked examples then fading vs problem solving (mixed-attainment class, ages 9-10)",
+   "run": {
+    "n_learners": 400,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "jobs": 48,
+    "cpu_seconds": 821.1
+   }
+  },
+  "c-third-grade-leaderboard": {
+   "title": "Third graders, above-grade content, leaderboard and timed checks",
+   "run": {
+    "n_learners": 400,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "jobs": 57,
+    "cpu_seconds": 311.4
+   }
+  },
+  "d-catalogue-adult-italian": {
+   "title": "Catalogue: Game-Based Mastery Learning for adult Italian vocabulary",
+   "run": {
+    "n_learners": 400,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "jobs": 12,
+    "cpu_seconds": 1.6
+   }
+  },
+  "e-single-pack-retrieval": {
+   "title": "Single pack: teach then six knowledge checks per skill, one sitting (ages 9-10)",
+   "run": {
+    "n_learners": 400,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "jobs": 18,
+    "cpu_seconds": 277.3
+   }
+  }
+ },
+ "holes": [
+  {
+   "id": "weak:mech-effort-state",
+   "type": "WEAK MECHANISM",
+   "what": "mech-effort-state (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "c-third-grade-leaderboard",
+    "e-single-pack-retrieval"
+   ],
+   "field": "outputs.immediate; outputs.delayed_7; outputs.delayed_30; outputs.practice_accuracy; outputs.completion; outputs.disengaged_share",
+   "remedy_class": "study",
+   "remedy": "a firmer effort target and rivals",
+   "importance": 3,
+   "scope": "output",
+   "what_by_design": {
+    "a-spaced-retrieval": "mech-effort-state (level 1) caps the evidence level of outputs that rest on it",
+    "b-worked-examples-fading": "mech-effort-state (level 1) caps the evidence level of outputs that rest on it",
+    "c-third-grade-leaderboard": "mech-effort-state (level 1) caps the evidence level of outputs that rest on it",
+    "e-single-pack-retrieval": "mech-effort-state (level 1) caps the evidence level of outputs that rest on it"
+   },
+   "score": 12,
+   "rank": 1
+  },
+  {
+   "id": "weak:mech-memory-forgetting",
+   "type": "WEAK MECHANISM",
+   "what": "mech-memory-forgetting (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "c-third-grade-leaderboard",
+    "e-single-pack-retrieval"
+   ],
+   "field": "outputs.delayed_7; outputs.delayed_30",
+   "remedy_class": "study",
+   "remedy": "a target separating memory-forgetting from spacing (flight 2 retention, half B)",
+   "importance": 3,
+   "scope": "output",
+   "what_by_design": {
+    "a-spaced-retrieval": "mech-memory-forgetting (level 1) caps the evidence level of outputs that rest on it",
+    "b-worked-examples-fading": "mech-memory-forgetting (level 1) caps the evidence level of outputs that rest on it",
+    "c-third-grade-leaderboard": "mech-memory-forgetting (level 1) caps the evidence level of outputs that rest on it",
+    "e-single-pack-retrieval": "mech-memory-forgetting (level 1) caps the evidence level of outputs that rest on it"
+   },
+   "score": 12,
+   "rank": 2
+  },
+  {
+   "id": "weak:mech-observation-measurement",
+   "type": "WEAK MECHANISM",
+   "what": "mech-observation-measurement (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "c-third-grade-leaderboard",
+    "e-single-pack-retrieval"
+   ],
+   "field": "outputs.immediate; outputs.delayed_7; outputs.delayed_30",
+   "remedy_class": "study",
+   "remedy": "an ablation; TIMSS G4 item-response study",
+   "importance": 3,
+   "scope": "output",
+   "what_by_design": {
+    "a-spaced-retrieval": "mech-observation-measurement (level 1) caps the evidence level of outputs that rest on it",
+    "b-worked-examples-fading": "mech-observation-measurement (level 1) caps the evidence level of outputs that rest on it",
+    "c-third-grade-leaderboard": "mech-observation-measurement (level 1) caps the evidence level of outputs that rest on it",
+    "e-single-pack-retrieval": "mech-observation-measurement (level 1) caps the evidence level of outputs that rest on it"
+   },
+   "score": 12,
+   "rank": 3
+  },
+  {
+   "id": "weak:mech-response-and-within-task-learning",
+   "type": "WEAK MECHANISM",
+   "what": "mech-response-and-within-task-learning (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "c-third-grade-leaderboard",
+    "e-single-pack-retrieval"
+   ],
+   "field": "outputs.immediate; outputs.delayed_7; outputs.delayed_30; outputs.practice_accuracy; outputs.time_on_task_min",
+   "remedy_class": "study",
+   "remedy": "an ablation and rivals (xes3g5m study)",
+   "importance": 3,
+   "scope": "output",
+   "what_by_design": {
+    "a-spaced-retrieval": "mech-response-and-within-task-learning (level 1) caps the evidence level of outputs that rest on it",
+    "b-worked-examples-fading": "mech-response-and-within-task-learning (level 1) caps the evidence level of outputs that rest on it",
+    "c-third-grade-leaderboard": "mech-response-and-within-task-learning (level 1) caps the evidence level of outputs that rest on it",
+    "e-single-pack-retrieval": "mech-response-and-within-task-learning (level 1) caps the evidence level of outputs that rest on it"
+   },
+   "score": 12,
+   "rank": 4
+  },
+  {
+   "id": "weak:synth-completion",
+   "type": "WEAK MECHANISM",
+   "what": "synth-completion (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "c-third-grade-leaderboard",
+    "e-single-pack-retrieval"
+   ],
+   "field": "outputs.completion; outputs.disengaged_share",
+   "remedy_class": "study",
+   "remedy": "refit effort carry to the measured .21 and compare completion with j6esa and ATTR-1",
+   "importance": 3,
+   "scope": "output",
+   "what_by_design": {
+    "a-spaced-retrieval": "synth-completion (level 1) caps the evidence level of outputs that rest on it",
+    "b-worked-examples-fading": "synth-completion (level 1) caps the evidence level of outputs that rest on it",
+    "c-third-grade-leaderboard": "synth-completion (level 1) caps the evidence level of outputs that rest on it",
+    "e-single-pack-retrieval": "synth-completion (level 1) caps the evidence level of outputs that rest on it"
+   },
+   "score": 12,
+   "rank": 5
+  },
+  {
+   "id": "long-session-extrapolation",
+   "type": "APPROXIMATED LEVER",
+   "what": "session_length: school_day runs 2-6 attempts a day per domain; a session of more than 8 attempts extrapolates that linear fatigue (24 attempts take effort down by 1.2), and the world's quit rule after each failure, far past what they were set on",
+   "where": "world.py school_day (tau - 0.05 * slot); evaluator evaluate.py practice()",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "e-single-pack-retrieval"
+   ],
+   "field": "arms.massed_practice.Block practice.attempts_per_skill",
+   "remedy_class": "study",
+   "remedy": "within-session fatigue and quitting by attempt position from an open log (e.g. ASSISTments or Eedi sessions at ages 8-11), then a session-length rule fitted to it",
+   "importance": 3,
+   "scope": "pack",
+   "what_by_design": {
+    "a-spaced-retrieval": "session_length: school_day runs 2-6 attempts a day per domain; a session of more than 8 attempts extrapolates that linear fatigue (24 attempts take effort down by 1.2), and the world's quit rule after each failure, far past what they were set on",
+    "b-worked-examples-fading": "session_length: school_day runs 2-6 attempts a day per domain; a session of more than 8 attempts extrapolates that linear fatigue (24 attempts take effort down by 1.2), and the world's quit rule after each failure, far past what they were set on",
+    "e-single-pack-retrieval": "session_length: school_day runs 2-6 attempts a day per domain; a session of more than 8 attempts extrapolates that linear fatigue (24 attempts take effort down by 1.2), and the world's quit rule after each failure, far past what they were set on"
+   },
+   "score": 9,
+   "rank": 6
+  },
+  {
+   "id": "no-forgetting-broken",
+   "type": "BROKEN/OVER-BROAD ABLATION",
+   "what": "world 'no_forgetting' (broken): ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range",
+   "where": "consolidate.ABLATIONS / out/audit/ablation-specs-2026-11-11.md",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "c-third-grade-leaderboard"
+   ],
+   "field": "worlds.no_forgetting",
+   "remedy_class": "code fix",
+   "remedy": "a switch inside decay_to (and _mem_decay) that skips the decay steps (ablation-specs section 3)",
+   "importance": 3,
+   "scope": "world",
+   "what_by_design": {
+    "a-spaced-retrieval": "world 'no_forgetting' (broken): ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range",
+    "b-worked-examples-fading": "world 'no_forgetting' (broken): ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range",
+    "c-third-grade-leaderboard": "world 'no_forgetting' (broken): ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range"
+   },
+   "score": 9,
+   "rank": 7
+  },
+  {
+   "id": "lesson-path-split",
+   "type": "APPROXIMATED LEVER",
+   "what": "activity.lesson: world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable",
+   "where": "world.py case_lesson vs lessons; evaluator workarounds.lesson",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "c-third-grade-leaderboard",
+    "e-single-pack-retrieval"
+   ],
+   "field": "arms.massed_practice.Teach; arms.spaced_retrieval.Teach; arms.massed_restudy.Teach",
+   "remedy_class": "code fix",
+   "remedy": "WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.lesson, the curriculum path, used for every design lesson; recorded as harness.lesson_path). give lessons() a targeted form (components and learners as arguments) so a design's lesson runs the attachment path the curriculum uses",
+   "importance": 2,
+   "worked_around": "worked around in evaluator, fix belongs in world.py (main session): workarounds.lesson, the curriculum path, used for every design lesson; recorded as harness.lesson_path",
+   "scope": "pack",
+   "what_by_design": {
+    "a-spaced-retrieval": "activity.lesson: world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable",
+    "b-worked-examples-fading": "activity.lesson: world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable",
+    "c-third-grade-leaderboard": "activity.lesson: world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable",
+    "e-single-pack-retrieval": "activity.lesson: world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable"
+   },
+   "score": 8,
+   "rank": 8
+  },
+  {
+   "id": "case-lesson-half-life",
+   "type": "CODE DEFECT",
+   "what": "case_lesson (and refutation_lesson) leave a component's half-life at its build value KC_HALF, while lessons() sets KC_HALF exp(BETA_LAMBDA (A - ENC_MID)); a component taught through a harness forgets at a different base rate than one taught by the curriculum",
+   "where": "world.py case_lesson vs lessons (w.half)",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "c-third-grade-leaderboard",
+    "e-single-pack-retrieval"
+   ],
+   "field": "activity.lesson",
+   "remedy_class": "code fix",
+   "remedy": "WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.lesson, lessons()'s body targeted (bit-identical to W.lessons), used for every design lesson). one lesson path with the attachment and half-life rule (see lesson-path-split)",
+   "importance": 2,
+   "worked_around": "worked around in evaluator, fix belongs in world.py (main session): workarounds.lesson, lessons()'s body targeted (bit-identical to W.lessons), used for every design lesson",
+   "scope": "code",
+   "what_by_design": {
+    "a-spaced-retrieval": "case_lesson (and refutation_lesson) leave a component's half-life at its build value KC_HALF, while lessons() sets KC_HALF exp(BETA_LAMBDA (A - ENC_MID)); a component taught through a harness forgets at a different base rate than one taught by the curriculum",
+    "b-worked-examples-fading": "case_lesson (and refutation_lesson) leave a component's half-life at its build value KC_HALF, while lessons() sets KC_HALF exp(BETA_LAMBDA (A - ENC_MID)); a component taught through a harness forgets at a different base rate than one taught by the curriculum",
+    "c-third-grade-leaderboard": "case_lesson (and refutation_lesson) leave a component's half-life at its build value KC_HALF, while lessons() sets KC_HALF exp(BETA_LAMBDA (A - ENC_MID)); a component taught through a harness forgets at a different base rate than one taught by the curriculum",
+    "e-single-pack-retrieval": "case_lesson (and refutation_lesson) leave a component's half-life at its build value KC_HALF, while lessons() sets KC_HALF exp(BETA_LAMBDA (A - ENC_MID)); a component taught through a harness forgets at a different base rate than one taught by the curriculum"
+   },
+   "score": 8,
+   "rank": 9
+  },
+  {
+   "id": "test-score-ignores-item-table",
+   "type": "CODE DEFECT",
+   "what": "test_score draws fresh item difficulties (0.3 component + .6 item SD) and never reads delta_item, so a check's difficulty cannot be set and practice items and check items come from different difficulty tables",
+   "where": "world.py test_score (delta drawn inside)",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "c-third-grade-leaderboard",
+    "e-single-pack-retrieval"
+   ],
+   "field": "checks",
+   "remedy_class": "code fix",
+   "remedy": "WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.test_score_items: test_score's fixed form with each item's difficulty from the world's item table (delta_item), plus an offset argument; used for every check). a difficulty offset (or an item table) argument on test_score, draw-aligned at 0",
+   "importance": 2,
+   "worked_around": "worked around in evaluator, fix belongs in world.py (main session): workarounds.test_score_items: test_score's fixed form with each item's difficulty from the world's item table (delta_item), plus an offset argument; used for every check",
+   "scope": "code",
+   "what_by_design": {
+    "a-spaced-retrieval": "test_score draws fresh item difficulties (0.3 component + .6 item SD) and never reads delta_item, so a check's difficulty cannot be set and practice items and check items come from different difficulty tables",
+    "b-worked-examples-fading": "test_score draws fresh item difficulties (0.3 component + .6 item SD) and never reads delta_item, so a check's difficulty cannot be set and practice items and check items come from different difficulty tables",
+    "c-third-grade-leaderboard": "test_score draws fresh item difficulties (0.3 component + .6 item SD) and never reads delta_item, so a check's difficulty cannot be set and practice items and check items come from different difficulty tables",
+    "e-single-pack-retrieval": "test_score draws fresh item difficulties (0.3 component + .6 item SD) and never reads delta_item, so a check's difficulty cannot be set and practice items and check items come from different difficulty tables"
+   },
+   "score": 8,
+   "rank": 10
+  },
+  {
+   "id": "anxiety-moderator-missing",
+   "type": "UNMAPPED LEVER",
+   "what": "the design uses public_ranking, timed, which population.anxiety moderates; no anxiety state in the world (grep: none); PISA 2022 anxiety x item demand is a measured moderator (board moderator-anxiety, level 3) that the simulator does not carry",
+   "where": "world.py (no state)",
+   "designs": [
+    "c-third-grade-leaderboard",
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.anxiety",
+   "remedy_class": "code fix",
+   "remedy": "add an anxiety state with the measured PISA anxiety x demand and omission moderators (level 3, one source), and an anxiety output",
+   "importance": 3,
+   "scope": "population",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "the design uses public_ranking, timed, which population.anxiety moderates; no anxiety state in the world (grep: none); PISA 2022 anxiety x item demand is a measured moderator (board moderator-anxiety, level 3) that the simulator does not carry",
+    "d-catalogue-adult-italian": "the design uses public_ranking, which population.anxiety moderates; no anxiety state in the world (grep: none); PISA 2022 anxiety x item demand is a measured moderator (board moderator-anxiety, level 3) that the simulator does not carry"
+   },
+   "score": 6,
+   "rank": 11
+  },
+  {
+   "id": "leaderboard-volume-only",
+   "type": "APPROXIMATED LEVER",
+   "what": "social.leaderboard: the board acts only on OPTIONAL curriculum practice volume, through the class's peer norm (VIS_COST x hide x chance of being on the board, VIS_PAP for performance-approach learners off it); it ranks all-subject accuracy, not the design's items; it has no self-concept, anxiety, competition or reward channel, so it cannot move the design's own outcomes except through coupling",
+   "where": "world.py school_day (w.board), board_chance",
+   "designs": [
+    "c-third-grade-leaderboard",
+    "d-catalogue-adult-italian"
+   ],
+   "field": "arms.leaderboard.Timed practice race.social.leaderboard",
+   "remedy_class": "study",
+   "remedy": "a randomised leaderboard trial at ages 8-11 with achievement, self-concept and anxiety outcomes; then a comparison channel from the board into self-concept",
+   "importance": 3,
+   "scope": "pack",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "social.leaderboard: the board acts only on OPTIONAL curriculum practice volume, through the class's peer norm (VIS_COST x hide x chance of being on the board, VIS_PAP for performance-approach learners off it); it ranks all-subject accuracy, not the design's items; it has no self-concept, anxiety, competition or reward channel, so it cannot move the design's own outcomes except through coupling",
+    "d-catalogue-adult-italian": "social.leaderboard: the board acts only on OPTIONAL curriculum practice volume, through the class's peer norm (VIS_COST x hide x chance of being on the board, VIS_PAP for performance-approach learners off it); it ranks all-subject accuracy, not the design's items; it has no self-concept, anxiety, competition or reward channel, so it cannot move the design's own outcomes except through coupling"
+   },
+   "score": 6,
+   "rank": 12
+  },
+  {
+   "id": "comparison-not-carried-by-its-lever",
+   "type": "WEAK MECHANISM",
+   "what": "design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.025 against +0.022; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.018 against +0.022; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): +0.117 against +0.067; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): +0.064 against +0.067; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.022 against +0.016; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.017 against +0.016; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): +0.111 against +0.063; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): +0.060 against +0.063",
+   "where": "evaluator levers.yaml worlds",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading"
+   ],
+   "field": "worlds",
+   "remedy_class": "study",
+   "remedy": "decompose the difference (dose, effort, item memory, the lever's mechanism) before quoting its level; then test the carrying path, not the named one",
+   "importance": 3,
+   "scope": "output",
+   "what_by_design": {
+    "a-spaced-retrieval": "design a-spaced-retrieval: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.025 against +0.022; immediate 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.018 against +0.022; immediate 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): +0.117 against +0.067; immediate 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): +0.064 against +0.067; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_off (spacing off): +0.022 against +0.016; delayed_30 'spaced_retrieval' vs 'massed_practice' under space_v7f (spacing off): +0.017 against +0.016; delayed_30 'massed_restudy' vs 'massed_practice' under no_retrieval_bonus (response-and-within-task-learning off): +0.111 against +0.063; delayed_30 'massed_restudy' vs 'massed_practice' under no_item_memory (item-memory off): +0.060 against +0.063",
+    "b-worked-examples-fading": "design b-worked-examples-fading: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'worked_then_faded' vs 'problem_solving' under no_load (cognitive-load off): -0.011 against -0.007; delayed_7 'worked_then_faded' vs 'problem_solving' under no_load (cognitive-load off): -0.011 against -0.007"
+   },
+   "score": 6,
+   "rank": 13
+  },
+  {
+   "id": "default-anxiety",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.anxiety unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "c-third-grade-leaderboard",
+    "d-catalogue-adult-italian",
+    "e-single-pack-retrieval"
+   ],
+   "field": "population.anxiety",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population",
+   "what_by_design": {
+    "a-spaced-retrieval": "population.anxiety unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+    "b-worked-examples-fading": "population.anxiety unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+    "c-third-grade-leaderboard": "population.anxiety unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+    "d-catalogue-adult-italian": "population.anxiety unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+    "e-single-pack-retrieval": "population.anxiety unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction"
+   },
+   "score": 5,
+   "rank": 14
+  },
+  {
+   "id": "default-ell-share",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.ell_share unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "c-third-grade-leaderboard",
+    "d-catalogue-adult-italian",
+    "e-single-pack-retrieval"
+   ],
+   "field": "population.ell_share",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population",
+   "what_by_design": {
+    "a-spaced-retrieval": "population.ell_share unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+    "b-worked-examples-fading": "population.ell_share unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+    "c-third-grade-leaderboard": "population.ell_share unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+    "d-catalogue-adult-italian": "population.ell_share unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+    "e-single-pack-retrieval": "population.ell_share unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction"
+   },
+   "score": 5,
+   "rank": 15
+  },
+  {
+   "id": "no-reward-contingency",
+   "type": "UNMAPPED LEVER",
+   "what": "social.points_for_completion = True: no lever in the simulator",
+   "where": "no code (principles.yaml competition-leaderboards: no contingency, no undermining)",
+   "designs": [
+    "c-third-grade-leaderboard",
+    "d-catalogue-adult-italian"
+   ],
+   "field": "arms.leaderboard.Timed practice race.features.points_for_completion",
+   "remedy_class": "study",
+   "remedy": "points, badges and streaks need a reward-contingency lever (and undermining for intrinsic learners); source first, a field A/B test second",
+   "importance": 2,
+   "scope": "pack",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "social.points_for_completion = True: no lever in the simulator",
+    "d-catalogue-adult-italian": "social.points_for_completion = True: no lever in the simulator"
+   },
+   "score": 4,
+   "rank": 16
+  },
+  {
+   "id": "default-motivation",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.motivation_orientation unknown and has no default for this age band",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "c-third-grade-leaderboard",
+    "e-single-pack-retrieval"
+   ],
+   "field": "population.motivation_orientation",
+   "remedy_class": "study",
+   "remedy": "only matters with extrinsic features (leaderboards, points); measure the moderator first (board moderator-motivation, level 1)",
+   "importance": 1,
+   "scope": "population",
+   "what_by_design": {
+    "a-spaced-retrieval": "population.motivation_orientation unknown and has no default for this age band",
+    "b-worked-examples-fading": "population.motivation_orientation unknown and has no default for this age band",
+    "c-third-grade-leaderboard": "population.motivation_orientation unknown and has no default for this age band",
+    "e-single-pack-retrieval": "population.motivation_orientation unknown and has no default for this age band"
+   },
+   "score": 4,
+   "rank": 17
+  },
+  {
+   "id": "default-prior-attainment",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.prior_attainment unknown; defaulted to 'mixed' (the simulated cohort as built (world.build); no TIMSS/PISA/ECLS-K norm is mapped onto it yet), marked assumed",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "c-third-grade-leaderboard",
+    "e-single-pack-retrieval"
+   ],
+   "field": "population.prior_attainment",
+   "remedy_class": "external data",
+   "remedy": "map the cohort's level distribution onto age-band norms (TIMSS G4, ECLS-K:2011) so 'unknown' means a sourced distribution with a width",
+   "importance": 2,
+   "scope": "population",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "population.prior_attainment unknown; defaulted to 'mixed' (the simulated cohort as built (world.build); no TIMSS/PISA/ECLS-K norm is mapped onto it yet), marked assumed",
+    "e-single-pack-retrieval": "population.prior_attainment unknown; defaulted to 'mixed' (the simulated cohort as built (world.build); no TIMSS/PISA/ECLS-K norm is mapped onto it yet), marked assumed"
+   },
+   "score": 4,
+   "rank": 18
+  },
+  {
+   "id": "default-prior-spread",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.prior_spread unknown; defaulted to 'wide' (the simulated cohort as built), marked assumed",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "a-spaced-retrieval",
+    "c-third-grade-leaderboard",
+    "d-catalogue-adult-italian",
+    "e-single-pack-retrieval"
+   ],
+   "field": "population.prior_spread",
+   "remedy_class": "external data",
+   "remedy": "class-level spread norms by age band (e.g. TIMSS G4 within-class SD)",
+   "importance": 1,
+   "scope": "population",
+   "what_by_design": {
+    "a-spaced-retrieval": "population.prior_spread unknown; defaulted to 'wide' (the simulated cohort as built), marked assumed",
+    "c-third-grade-leaderboard": "population.prior_spread unknown; defaulted to 'wide' (the simulated cohort as built), marked assumed",
+    "d-catalogue-adult-italian": "population.prior_spread unknown and has no default for this age band",
+    "e-single-pack-retrieval": "population.prior_spread unknown; defaulted to 'wide' (the simulated cohort as built), marked assumed"
+   },
+   "score": 4,
+   "rank": 19
+  },
+  {
+   "id": "default-self-efficacy",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.self_efficacy unknown; filled with 'unknown' (the cohort's own self-concept spread); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "a-spaced-retrieval",
+    "b-worked-examples-fading",
+    "c-third-grade-leaderboard",
+    "e-single-pack-retrieval"
+   ],
+   "field": "population.self_efficacy",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population",
+   "what_by_design": {
+    "a-spaced-retrieval": "population.self_efficacy unknown; filled with 'unknown' (the cohort's own self-concept spread); the simulator does not represent it, so the answer cannot move the prediction",
+    "b-worked-examples-fading": "population.self_efficacy unknown; filled with 'unknown' (the cohort's own self-concept spread); the simulator does not represent it, so the answer cannot move the prediction",
+    "c-third-grade-leaderboard": "population.self_efficacy unknown; filled with 'unknown' (the cohort's own self-concept spread); the simulator does not represent it, so the answer cannot move the prediction",
+    "e-single-pack-retrieval": "population.self_efficacy unknown; filled with 'unknown' (the cohort's own self-concept spread); the simulator does not represent it, so the answer cannot move the prediction"
+   },
+   "score": 4,
+   "rank": 20
+  },
+  {
+   "id": "no-motivation-output",
+   "type": "MISSING OUTPUT",
+   "what": "output 'motivation' was asked for and the simulator cannot produce it",
+   "where": "world.py (no state for it)",
+   "designs": [
+    "c-third-grade-leaderboard",
+    "d-catalogue-adult-italian"
+   ],
+   "field": "outputs.motivation",
+   "remedy_class": "study",
+   "remedy": "value and expectancy forms are screened, not adopted (board synth-motivation, level 1); value-achievement needs an ablation and a held-out row",
+   "importance": 2,
+   "scope": "output",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "output 'motivation' was asked for and the simulator cannot produce it",
+    "d-catalogue-adult-italian": "output 'motivation' was asked for and the simulator cannot produce it"
+   },
+   "score": 4,
+   "rank": 21
+  },
+  {
+   "id": "no-time-pressure",
+   "type": "UNMAPPED LEVER",
+   "what": "timed = True: no lever in the simulator",
+   "where": "world.py: response time is an output (attempt rt), never an input; no anxiety state",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "arms.no_leaderboard.Timed practice.features.timed; arms.leaderboard.Timed practice race.features.timed",
+   "remedy_class": "study",
+   "remedy": "timed vs untimed practice trial data with accuracy, speed and anxiety; then a time-limit lever acting on effort and the anxiety moderator",
+   "importance": 3,
+   "scope": "pack",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "timed = True: no lever in the simulator"
+   },
+   "score": 3,
+   "rank": 22
+  },
+  {
+   "id": "no-content-level-lever",
+   "type": "APPROXIMATED LEVER",
+   "what": "content above grade: there is no item-difficulty-relative-to-grade lever: within a domain coupling is uniform (no prerequisite order), and test_score draws its own item difficulties, ignoring the world's item table, so a check's items cannot be made harder",
+   "where": "world.py test_score (delta drawn inside), item_eta (delta_item, practice only), M (uniform within domain)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "population.content_vs_grade",
+   "remedy_class": "code fix",
+   "remedy": "a difficulty offset argument on test_score and a prerequisite-ordered coupling, then calibrate 'content above grade' on a corpus with grade-coded items (e.g. TIMSS G4 items by curriculum grade)",
+   "importance": 3,
+   "scope": "population",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "content above grade: there is no item-difficulty-relative-to-grade lever: within a domain coupling is uniform (no prerequisite order), and test_score draws its own item difficulties, ignoring the world's item table, so a check's items cannot be made harder"
+   },
+   "score": 3,
+   "rank": 23
+  },
+  {
+   "id": "dose-carried-by-quitting",
+   "type": "WEAK MECHANISM",
+   "what": "design a-spaced-retrieval: with quitting off, the immediate difference 'spaced_retrieval' vs 'massed_practice' falls from +0.022 to +0.003: most of it is practice lost to quitting (completion is a level-1 output; the model's effort carry is about four times the measured value)",
+   "where": "world.py quit_chance; evaluate.py practice()",
+   "designs": [
+    "a-spaced-retrieval"
+   ],
+   "field": "worlds.no_quitting",
+   "remedy_class": "study",
+   "remedy": "refit effort carry and quitting to measured values (board: synth-completion) before a design comparison that changes session length is read",
+   "importance": 3,
+   "scope": "output",
+   "what_by_design": {
+    "a-spaced-retrieval": "design a-spaced-retrieval: with quitting off, the immediate difference 'spaced_retrieval' vs 'massed_practice' falls from +0.022 to +0.003: most of it is practice lost to quitting (completion is a level-1 output; the model's effort carry is about four times the measured value)"
+   },
+   "score": 3,
+   "rank": 24
+  },
+  {
+   "id": "weak:mech-cognitive-load",
+   "type": "WEAK MECHANISM",
+   "what": "mech-cognitive-load (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "outputs.immediate; outputs.delayed_7; outputs.delayed_30; outputs.practice_accuracy",
+   "remedy_class": "study",
+   "remedy": "an ablation and a human-coded reference",
+   "importance": 3,
+   "scope": "output",
+   "what_by_design": {
+    "b-worked-examples-fading": "mech-cognitive-load (level 1) caps the evidence level of outputs that rest on it"
+   },
+   "score": 3,
+   "rank": 25
+  },
+  {
+   "id": "out-of-range-age",
+   "type": "OUT-OF-RANGE",
+   "what": "ages 25-55 lie outside the simulator's calibrated range 8-11 (44 years above the calibrated ages 8-11 at the far end, midpoint 29 years out, 100% of the asked ages outside; reported as range_uncertainty.age)",
+   "where": "world.py age(); mechanisms.yaml age-development (level 1)",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.age_years",
+   "remedy_class": "code fix",
+   "remedy": "build an age within the grade, then the sources' own ages (fix-queue row 48, gap G7; dossier: age-development, rank 29); until then the design runs capped at level 0 and reports its distance from ages 8-11 as range_uncertainty.age (row 107)",
+   "importance": 3,
+   "scope": "population",
+   "what_by_design": {
+    "d-catalogue-adult-italian": "ages 25-55 lie outside the simulator's calibrated range 8-11 (44 years above the calibrated ages 8-11 at the far end, midpoint 29 years out, 100% of the asked ages outside; reported as range_uncertainty.age)"
+   },
+   "score": 3,
+   "rank": 26
+  },
+  {
+   "id": "out-of-range-domain",
+   "type": "OUT-OF-RANGE",
+   "what": "subject 'Italian vocabulary (second language)' is not school maths (domain tier 2 of 3: the fact paradigm (item memory only; not validated for this content); reported as range_uncertainty.domain)",
+   "where": "world.py domains (maths, science, verbal, history taught; chess, typing isolated)",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.subject",
+   "remedy_class": "code fix",
+   "remedy": "build a fact or vocabulary domain with response times, effort and quitting, calibrated on an open spaced-repetition log at the target ages (hole facts-paradigm-proxy; fix-queue row 107); until then the fact-memory proxy (patterns._facts) runs, capped at level 0, and the design reports its domain tier as range_uncertainty.domain",
+   "importance": 3,
+   "scope": "population",
+   "what_by_design": {
+    "d-catalogue-adult-italian": "subject 'Italian vocabulary (second language)' is not school maths (domain tier 2 of 3: the fact paradigm (item memory only; not validated for this content); reported as range_uncertainty.domain)"
+   },
+   "score": 3,
+   "rank": 27
+  },
+  {
+   "id": "no-anxiety-output",
+   "type": "MISSING OUTPUT",
+   "what": "output 'anxiety' was asked for and the simulator cannot produce it",
+   "where": "world.py (no state for it)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.anxiety",
+   "remedy_class": "code fix",
+   "remedy": "add an anxiety state (see anxiety-moderator-missing); until then report the literature direction only (board synth-anxiety, level 1)",
+   "importance": 3,
+   "scope": "output",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "output 'anxiety' was asked for and the simulator cannot produce it"
+   },
+   "score": 3,
+   "rank": 28
+  },
+  {
+   "id": "learner-sequencing-not-represented",
+   "type": "UNMAPPED LEVER",
+   "what": "population.sequencing_control = learner: system and teacher: the harness's fixed order",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.sequencing_control",
+   "remedy_class": "code fix",
+   "remedy": "learner-chosen order (choice.py, v7q5) registered as a mechanism",
+   "importance": 2,
+   "scope": "population",
+   "what_by_design": {
+    "d-catalogue-adult-italian": "population.sequencing_control = learner: system and teacher: the harness's fixed order"
+   },
+   "score": 2,
+   "rank": 29
+  },
+  {
+   "id": "no-elaborated-feedback",
+   "type": "UNMAPPED LEVER",
+   "what": "feedback.explanation = explanation: no lever in the simulator",
+   "where": "world.py: feedback type is partial (principles.yaml feedback-type: representation partial)",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "arms.pack.practice-pack: Knowledge checks.feedback.type",
+   "remedy_class": "study",
+   "remedy": "separate correct-answer from elaborated feedback in the model only after a source gives their difference at this age",
+   "importance": 2,
+   "scope": "pack",
+   "what_by_design": {
+    "e-single-pack-retrieval": "feedback.explanation = explanation: no lever in the simulator"
+   },
+   "score": 2,
+   "rank": 30
+  },
+  {
+   "id": "no-self-explanation",
+   "type": "UNMAPPED LEVER",
+   "what": "self_explanation = True: no lever in the simulator",
+   "where": "no code",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "arms.worked_then_faded.teach-worked-faded: Worked examples to fading",
+   "remedy_class": "study",
+   "remedy": "a mechanism for generation of links from explanations (principles.yaml self-explanation: L1 row 38 MISSING), calibrated on a self-explanation trial at this age",
+   "importance": 2,
+   "scope": "pack",
+   "what_by_design": {
+    "b-worked-examples-fading": "self_explanation = True: no lever in the simulator"
+   },
+   "score": 2,
+   "rank": 31
+  },
+  {
+   "id": "pattern-progression-rule",
+   "type": "UNMAPPED LEVER",
+   "what": "pack use 'mastery-check' advances when the class has finished mixed practice: the evaluator runs pack uses at fixed days, so a gate between packs (advance on mastery or completion) is ignored",
+   "where": "evaluator evaluate.py run_arm (fixed session days)",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "arms.worked_then_faded.pattern",
+   "remedy_class": "code fix",
+   "remedy": "per-learner pack start days driven by the previous pack's outcome",
+   "importance": 2,
+   "scope": "pattern",
+   "what_by_design": {
+    "b-worked-examples-fading": "pack use 'mastery-check' advances when the class has finished mixed practice: the evaluator runs pack uses at fixed days, so a gate between packs (advance on mastery or completion) is ignored"
+   },
+   "score": 2,
+   "rank": 32
+  },
+  {
+   "id": "population-settings-not-read-by-fact-engine",
+   "type": "UNMAPPED LEVER",
+   "what": "population settings {'subset': 'bottom_third'} (from prior_attainment, content_vs_grade or prior_spread) on a fact-engine design: run_facts reads the whole class on items new to every learner and scales no maths knowledge, so outputs are on everyone, not the subset asked for",
+   "where": "evaluator/evaluate.py run_facts",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.prior_attainment; population.content_vs_grade; population.prior_spread",
+   "remedy_class": "code fix",
+   "remedy": "a fact or vocabulary domain with learner-level prior knowledge of the items (hole facts-paradigm-proxy; fix-queue row 107)",
+   "importance": 2,
+   "scope": "population",
+   "what_by_design": {
+    "d-catalogue-adult-italian": "population settings {'subset': 'bottom_third'} (from prior_attainment, content_vs_grade or prior_spread) on a fact-engine design: run_facts reads the whole class on items new to every learner and scales no maths knowledge, so outputs are on everyone, not the subset asked for"
+   },
+   "score": 2,
+   "rank": 33
+  },
+  {
+   "id": "catalogue-defaults",
+   "type": "APPROXIMATED LEVER",
+   "what": "arm 'game_based_mastery' is the catalogue pattern 'Game-Based Mastery Learning (e.g., Duolingo Pattern)', which names principles, not a schedule or dose; defaults used: mastery-learning->mastery={'criterion': 0.8, 'window': 4, 'max_attempts': 12}; retrieval-practice->activity=retrieval; spacing->sessions=[0, 1, 3, 7, 14]; competition-leaderboards->social={'leaderboard': True}; competition-leaderboards->features=['public_ranking', 'points_for_completion']; feedback-timing->feedback={'type': 'immediate_correct', 'timing': 'immediate'}; attempts_per_skill=3 (no principle sets it)",
+   "where": "evaluator/levers.yaml catalogue_defaults",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "arms.game_based_mastery.catalogue",
+   "remedy_class": "study",
+   "remedy": "give each catalogue pattern a default dose and schedule from its sources (or from existing packs), so a pattern compiles without guessed parameters",
+   "importance": 2,
+   "scope": "pattern",
+   "what_by_design": {
+    "d-catalogue-adult-italian": "arm 'game_based_mastery' is the catalogue pattern 'Game-Based Mastery Learning (e.g., Duolingo Pattern)', which names principles, not a schedule or dose; defaults used: mastery-learning->mastery={'criterion': 0.8, 'window': 4, 'max_attempts': 12}; retrieval-practice->activity=retrieval; spacing->sessions=[0, 1, 3, 7, 14]; competition-leaderboards->social={'leaderboard': True}; competition-leaderboards->features=['public_ranking', 'points_for_completion']; feedback-timing->feedback={'type': 'immediate_correct', 'timing': 'immediate'}; attempts_per_skill=3 (no principle sets it)"
+   },
+   "score": 2,
+   "rank": 34
+  },
+  {
+   "id": "facts-paradigm-proxy",
+   "type": "APPROXIMATED LEVER",
+   "what": "word-list content runs in the fact paradigm (item memory only): the schedule acts through FSRS stability (item-memory), not the component spacing rule; nothing in it times, quits or feels",
+   "where": "patterns.py _facts, _retrieve; world.py update_stability",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "content.content_type",
+   "remedy_class": "code fix",
+   "remedy": "a vocabulary/fact domain with response times, effort and quitting, calibrated on an open spaced-repetition log (e.g. Duolingo half-life regression data) at the target ages",
+   "importance": 2,
+   "scope": "pack",
+   "what_by_design": {
+    "d-catalogue-adult-italian": "word-list content runs in the fact paradigm (item memory only): the schedule acts through FSRS stability (item-memory), not the component spacing rule; nothing in it times, quits or feels"
+   },
+   "score": 2,
+   "rank": 35
+  },
+  {
+   "id": "pattern-skill-progression",
+   "type": "APPROXIMATED LEVER",
+   "what": "a pattern's packs all act on the same target skills; a progression across skills (pack 2 teaches what builds on pack 1) has no representation, because coupling within a domain is uniform (no prerequisite order) and the evaluator gives a design one fixed set of targets",
+   "where": "world.py M (uniform within domain); evaluator compile.py start.targets",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "arms.problem_solving.pattern; arms.worked_then_faded.pattern",
+   "remedy_class": "code fix",
+   "remedy": "per-pack target skills and a prerequisite-ordered coupling, calibrated on randomised order data (knowledge-structure edges row: almost every edge is unknown from data)",
+   "importance": 2,
+   "scope": "pattern",
+   "what_by_design": {
+    "b-worked-examples-fading": "a pattern's packs all act on the same target skills; a progression across skills (pack 2 teaches what builds on pack 1) has no representation, because coupling within a domain is uniform (no prerequisite order) and the evaluator gives a design one fixed set of targets"
+   },
+   "score": 2,
+   "rank": 36
+  },
+  {
+   "id": "self-paced-not-represented",
+   "type": "APPROXIMATED LEVER",
+   "what": "population.setting = self_paced: self_paced and mixed run in the same class world: there is no out-of-class learner, and no learner choice of what to study (choice.py is a side model, not registered)",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.setting",
+   "remedy_class": "code fix",
+   "remedy": "register choice.py's learner-choice model as a mechanism and give the world a no-class setting",
+   "importance": 2,
+   "scope": "population",
+   "what_by_design": {
+    "d-catalogue-adult-italian": "population.setting = self_paced: self_paced and mixed run in the same class world: there is no out-of-class learner, and no learner choice of what to study (choice.py is a side model, not registered)"
+   },
+   "score": 2,
+   "rank": 37
+  },
+  {
+   "id": "worked-example-is-assisted-attempt",
+   "type": "APPROXIMATED LEVER",
+   "what": "activity.worked_example: an assisted attempt is still an attempt the learner answers (a completion problem), not studying a worked solution; it is credited as a retrieval for spacing (space()) and item stability (update_stability) like any unguessed attempt",
+   "where": "world.py attempt (assist; retr does not exclude assist)",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "arms.worked_then_faded.teach-worked-faded: Worked examples to fading.activity; arms.worked_then_faded.teach-worked-faded: Worked examples to fading.assist_share",
+   "remedy_class": "code fix",
+   "remedy": "add a study-a-solution activity (gain with no retrieval credit, load from reading the solution) and test it against the expertise-reversal literature",
+   "importance": 2,
+   "scope": "pack",
+   "what_by_design": {
+    "b-worked-examples-fading": "activity.worked_example: an assisted attempt is still an attempt the learner answers (a completion problem), not studying a worked solution; it is credited as a retrieval for spacing (space()) and item stability (update_stability) like any unguessed attempt"
+   },
+   "score": 2,
+   "rank": 38
+  },
+  {
+   "id": "default-content-level",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.content_vs_grade unknown and has no default for this age band",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.content_vs_grade",
+   "remedy_class": "study",
+   "remedy": "ask; the evaluator cannot bound it",
+   "importance": 2,
+   "scope": "population",
+   "what_by_design": {
+    "d-catalogue-adult-italian": "population.content_vs_grade unknown and has no default for this age band"
+   },
+   "score": 2,
+   "rank": 39
+  },
+  {
+   "id": "weak:mech-self-concept-comparison",
+   "type": "WEAK MECHANISM",
+   "what": "mech-self-concept-comparison (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.self_concept_change",
+   "remedy_class": "study",
+   "remedy": "an ablation and a held-out row (TIMSS G4 I/E)",
+   "importance": 2,
+   "scope": "output",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "mech-self-concept-comparison (level 1) caps the evidence level of outputs that rest on it"
+   },
+   "score": 2,
+   "rank": 40
+  },
+  {
+   "id": "weak:synth-belonging",
+   "type": "WEAK MECHANISM",
+   "what": "synth-belonging (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.belonging_change",
+   "remedy_class": "study",
+   "remedy": "ECLS-K:2011 belonging items at grades 3-5 as a held-out row",
+   "importance": 2,
+   "scope": "output",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "synth-belonging (level 1) caps the evidence level of outputs that rest on it"
+   },
+   "score": 2,
+   "rank": 41
+  },
+  {
+   "id": "weak:synth-motivation",
+   "type": "WEAK MECHANISM",
+   "what": "synth-motivation (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "outputs.self_concept_change",
+   "remedy_class": "study",
+   "remedy": "value-achievement ablation and held-out row",
+   "importance": 2,
+   "scope": "output",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "synth-motivation (level 1) caps the evidence level of outputs that rest on it"
+   },
+   "score": 2,
+   "rank": 42
+  },
+  {
+   "id": "lever-null-ineffective:no_board_norm",
+   "type": "BROKEN/OVER-BROAD ABLATION",
+   "what": "design c-third-grade-leaderboard: world 'no_board_norm' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, +0.000 under it): the lever has no channel to this outcome",
+   "where": "this evaluator's lever-specific null: the board's two channels off; not an ablation of record",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "worlds.no_board_norm",
+   "remedy_class": "code fix",
+   "remedy": "check the lever's path to the outcome; if none is meant, say so in levers.yaml",
+   "importance": 2,
+   "scope": "world",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "design c-third-grade-leaderboard: world 'no_board_norm' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, +0.000 under it): the lever has no channel to this outcome"
+   },
+   "score": 2,
+   "rank": 43
+  },
+  {
+   "id": "lever-null-ineffective:no_self_concept_comparison",
+   "type": "BROKEN/OVER-BROAD ABLATION",
+   "what": "design c-third-grade-leaderboard: world 'no_self_concept_comparison' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, -0.002 under it): the lever has no channel to this outcome",
+   "where": "ablation-specs section 1 (not yet in consolidate.ABLATIONS)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "worlds.no_self_concept_comparison",
+   "remedy_class": "code fix",
+   "remedy": "check the lever's path to the outcome; if none is meant, say so in levers.yaml",
+   "importance": 2,
+   "scope": "world",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "design c-third-grade-leaderboard: world 'no_self_concept_comparison' (the null of a lever this design varies) leaves the immediate comparison 'leaderboard' vs 'no_leaderboard' where it was (-0.002 base, -0.002 under it): the lever has no channel to this outcome"
+   },
+   "score": 2,
+   "rank": 44
+  },
+  {
+   "id": "no-goals-over-broad",
+   "type": "BROKEN/OVER-BROAD ABLATION",
+   "what": "world 'no_goals' (over-broad): shared with help-seeking-gaming; also cuts Q_MAP (quitting) and VIS_PAP (board); incomplete (explain gate, agentic engagement)",
+   "where": "consolidate.ABLATIONS / out/audit/ablation-specs-2026-11-11.md",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "worlds.no_goals",
+   "remedy_class": "code fix",
+   "remedy": "split GOAL_SCALE into one scale per claim (ablation-specs section 2)",
+   "importance": 2,
+   "scope": "world",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "world 'no_goals' (over-broad): shared with help-seeking-gaming; also cuts Q_MAP (quitting) and VIS_PAP (board); incomplete (explain gate, agentic engagement)"
+   },
+   "score": 2,
+   "rank": 45
+  },
+  {
+   "id": "no-completion-output",
+   "type": "MISSING OUTPUT",
+   "what": "output 'completion' was asked for and the simulator cannot produce it in the fact paradigm",
+   "where": "patterns.py _facts",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "outputs.completion",
+   "remedy_class": "code fix",
+   "remedy": "the fact paradigm has no response time, effort or quitting",
+   "importance": 2,
+   "scope": "output",
+   "what_by_design": {
+    "d-catalogue-adult-italian": "output 'completion' was asked for and the simulator cannot produce it in the fact paradigm"
+   },
+   "score": 2,
+   "rank": 46
+  },
+  {
+   "id": "no-time_on_task_min-output",
+   "type": "MISSING OUTPUT",
+   "what": "output 'time_on_task_min' was asked for and the simulator cannot produce it in the fact paradigm",
+   "where": "patterns.py _facts",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "outputs.time_on_task_min",
+   "remedy_class": "code fix",
+   "remedy": "the fact paradigm has no response time, effort or quitting",
+   "importance": 2,
+   "scope": "output",
+   "what_by_design": {
+    "d-catalogue-adult-italian": "output 'time_on_task_min' was asked for and the simulator cannot produce it in the fact paradigm"
+   },
+   "score": 2,
+   "rank": 47
+  },
+  {
+   "id": "restudy-no-time",
+   "type": "MISSING OUTPUT",
+   "what": "activity.restudy: restudy has no response time, no effort, no quitting and no attribution: its time on task and completion cannot be simulated. APPROXIMATION of the item store: which item is restudied (drawn as practice draws one) and that one restudy touches one item are the harness's choices, not a world rule",
+   "where": "world.py restudy (no rt, no tau)",
+   "designs": [
+    "a-spaced-retrieval"
+   ],
+   "field": "arms.massed_restudy.Block restudy.activity",
+   "remedy_class": "code fix",
+   "remedy": "give restudy a duration and an effort draw (as attempt has) so retrieval-vs-restudy designs can be compared on time and completion",
+   "importance": 2,
+   "scope": "pack",
+   "what_by_design": {
+    "a-spaced-retrieval": "activity.restudy: restudy has no response time, no effort, no quitting and no attribution: its time on task and completion cannot be simulated. APPROXIMATION of the item store: which item is restudied (drawn as practice draws one) and that one restudy touches one item are the harness's choices, not a world rule"
+   },
+   "score": 2,
+   "rank": 48
+  },
+  {
+   "id": "language-not-represented",
+   "type": "UNMAPPED LEVER",
+   "what": "population.language_of_instruction = Italian: no language in the model; recorded only",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.language_of_instruction",
+   "remedy_class": "external data",
+   "remedy": "language of instruction has no channel; ELL and reading-load effects need a measured moderator first (board: moderator-reading-language, level 1)",
+   "importance": 1,
+   "scope": "population",
+   "what_by_design": {
+    "d-catalogue-adult-italian": "population.language_of_instruction = Italian: no language in the model; recorded only"
+   },
+   "score": 1,
+   "rank": 49
+  },
+  {
+   "id": "class-size-fixed",
+   "type": "APPROXIMATED LEVER",
+   "what": "population.cohort_size = one_to_one: fixed: CLASS_SIZE 25 (an infrastructure constant read at build and by board_chance)",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "d-catalogue-adult-italian"
+   ],
+   "field": "population.cohort_size",
+   "remedy_class": "code fix",
+   "remedy": "run small classes as a build-time setting and check board_chance and class norms still mean what they say",
+   "importance": 1,
+   "scope": "population",
+   "what_by_design": {
+    "d-catalogue-adult-italian": "population.cohort_size = one_to_one: fixed: CLASS_SIZE 25 (an infrastructure constant read at build and by board_chance)"
+   },
+   "score": 1,
+   "rank": 50
+  },
+  {
+   "id": "items-per-skill-fixed",
+   "type": "APPROXIMATED LEVER",
+   "what": "items_per_skill 6: the item count per component is fixed at build (an infrastructure constant); a design with fewer distinct items gets 20, so item repetition and its item-memory gain are understated",
+   "where": "world.py ITEMS_PER_COMP, short_item",
+   "designs": [
+    "e-single-pack-retrieval"
+   ],
+   "field": "content.items_per_skill",
+   "remedy_class": "code fix",
+   "remedy": "let a harness restrict short_item to the first n items of a component (draw-aligned) so item reuse can be designed",
+   "importance": 1,
+   "scope": "pack",
+   "what_by_design": {
+    "e-single-pack-retrieval": "items_per_skill 6: the item count per component is fixed at build (an infrastructure constant); a design with fewer distinct items gets 20, so item repetition and its item-memory gain are understated"
+   },
+   "score": 1,
+   "rank": 51
+  },
+  {
+   "id": "no-ablation:time_budget",
+   "type": "BROKEN/OVER-BROAD ABLATION",
+   "what": "lever time_budget rests on response-and-within-task-learning, and no ablation or sensitivity world bears on it, so its share of the prediction cannot be shown",
+   "where": "world.py attempt (rt)",
+   "designs": [
+    "c-third-grade-leaderboard"
+   ],
+   "field": "time_budget",
+   "remedy_class": "code fix",
+   "remedy": "an ablation of its mechanism (ablation-specs section 1)",
+   "importance": 1,
+   "scope": "world",
+   "what_by_design": {
+    "c-third-grade-leaderboard": "lever time_budget rests on response-and-within-task-learning, and no ablation or sensitivity world bears on it, so its share of the prediction cannot be shown"
+   },
+   "score": 1,
+   "rank": 52
+  },
+  {
+   "id": "restudy-split",
+   "type": "CODE DEFECT",
+   "what": "restudy() trains the component and familiarity but not item stability; a harness must also call update_stability(study=True) (as p9_testing does) or restudied items carry no item memory",
+   "where": "world.py restudy, update_stability",
+   "designs": [
+    "a-spaced-retrieval"
+   ],
+   "field": "activity.restudy",
+   "remedy_class": "code fix",
+   "remedy": "WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.restudy: W.restudy plus study stability on one practice item; an approximation (which item, one per restudy)). one restudy call that updates both stores",
+   "importance": 1,
+   "worked_around": "worked around in evaluator, fix belongs in world.py (main session): workarounds.restudy: W.restudy plus study stability on one practice item; an approximation (which item, one per restudy)",
+   "scope": "code",
+   "what_by_design": {
+    "a-spaced-retrieval": "restudy() trains the component and familiarity but not item stability; a harness must also call update_stability(study=True) (as p9_testing does) or restudied items carry no item memory"
+   },
+   "score": 1,
+   "rank": 53
+  }
+ ]
+}

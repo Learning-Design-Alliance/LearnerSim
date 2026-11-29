@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Learning-Design-Alliance/LearnerSim/steward/schema.json",
+  "title": "Steward data shape, version 1",
+  "description": "The shape a data steward puts their data in before running steward/run.py. Five parts: dataset, learners, items, responses, conditions. Every field that is not known is null, and its reason is given in dataset.dictionary (never a guess). Fields not listed here go in an `extra` object on the record, each described in dataset.dictionary. The file never leaves the steward's machine.",
+  "type": "object",
+  "required": ["format", "dataset", "learners", "items", "responses", "conditions"],
+  "properties": {
+    "format": {"const": "steward-data-v1"},
+    "dataset": {
+      "type": "object",
+      "description": "Part 1: what the data are and under what terms.",
+      "required": ["name", "description", "licence", "consent_basis", "ai_processing_allowed", "collected", "dictionary", "outcome_grading"],
+      "properties": {
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "licence": {"type": "string", "description": "The licence or agreement the data are held under, and its grantor."},
+        "consent_basis": {"type": "string", "description": "How learners (and, for minors, parents) agreed to research use. A platform's terms of service are not research consent."},
+        "ai_processing_allowed": {"type": ["boolean", "null"]},
+        "collected": {"type": "object", "required": ["from", "to"], "properties": {"from": {"type": "string", "format": "date"}, "to": {"type": "string", "format": "date"}}},
+        "outcome_grading": {
+          "type": "object",
+          "description": "How the outcome in responses[].outcome is graded.",
+          "required": ["graded_by", "scale"],
+          "properties": {
+            "graded_by": {"enum": ["person", "rule", "model", "mixed"]},
+            "scale": {"enum": ["binary", "ordered", "partial-credit", "score"]},
+            "max": {"type": ["number", "null"], "description": "The top of the scale (1 for binary); outcomes are read as outcome / max."},
+            "reliability": {"type": ["object", "null"], "description": "The outcome's reliability if known: {statistic, value, basis}. Null with a reason in the dictionary when not known; repeated measures let run.py bound it."},
+            "model_coder": {"type": ["string", "null"], "description": "For graded_by model: the model and prompt version, and the reference it was checked against."}
+          }
+        },
+        "dictionary": {"type": "object", "description": "One entry per field whose meaning is not obvious, per extra field, and per field left null: {meaning, or reason for null}.", "additionalProperties": {"type": "string"}}
+      }
+    },
+    "learners": {
+      "type": "array",
+      "description": "Part 2: who the learners are. Pseudonymous ids only; no names, no contact details, no free text a learner typed.",
+      "items": {
+        "type": "object",
+        "required": ["learner_id", "age", "grade", "setting", "country", "group_id"],
+        "properties": {
+          "learner_id": {"type": "string"},
+          "age": {"type": ["number", "null"], "description": "Age in years at the start of the data; null with a reason if only the grade is known."},
+          "grade": {"type": ["string", "null"]},
+          "setting": {"type": ["string", "null"], "description": "school, after-school, home, online course, ..."},
+          "country": {"type": ["string", "null"], "description": "ISO 3166 alpha-2."},
+          "group_id": {"type": ["string", "null"], "description": "The class, section or school the learner is taught in (the cluster)."},
+          "extra": {"type": "object"}
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "description": "Part 3: what was asked.",
+      "items": {
+        "type": "object",
+        "required": ["item_id", "skills", "format"],
+        "properties": {
+          "item_id": {"type": "string"},
+          "skills": {"type": "array", "items": {"type": "string"}, "description": "The skill or knowledge-component ids the item tests."},
+          "format": {"enum": ["multiple-choice", "short-answer", "numeric", "open", "task", "other"]},
+          "options": {"type": ["integer", "null"], "description": "Number of options for multiple choice (the guessing floor)."},
+          "extra": {"type": "object"}
+        }
+      }
+    },
+    "responses": {
+      "type": "array",
+      "description": "Part 4: every attempt, one record each.",
+      "items": {
+        "type": "object",
+        "required": ["learner_id", "item_id", "time", "outcome", "attempt", "help"],
+        "properties": {
+          "learner_id": {"type": "string"},
+          "item_id": {"type": "string"},
+          "time": {"type": "string", "format": "date-time", "description": "When the attempt was submitted, ISO 8601 with offset. A redacted or placeholder value is null with a reason, never a sentinel string."},
+          "duration_s": {"type": ["number", "null"]},
+          "outcome": {"type": ["number", "null"], "description": "On the scale in dataset.outcome_grading (0..max)."},
+          "attempt": {"type": "integer", "minimum": 1, "description": "1 for the learner's first attempt at this item."},
+          "help": {"type": ["string", "null"], "enum": ["none", "hint", "answer-shown", "tutor", "peer", null]},
+          "occasion": {"type": ["string", "null"], "description": "A test sitting or session id, if attempts were made in sittings."},
+          "extra": {"type": "object"}
+        }
+      }
+    },
+    "conditions": {
+      "type": "object",
+      "description": "Part 5: how conditions were assigned, if any. With no conditions: {\"assigned\": false, \"unit\": null, \"arms\": []}.",
+      "required": ["assigned", "unit", "arms"],
+      "properties": {
+        "assigned": {"type": "boolean"},
+        "unit": {"type": ["string", "null"], "enum": ["learner", "group", "item", "session", null], "description": "The unit the assignment was made to; the controls permute this unit."},
+        "method": {"type": ["string", "null"], "description": "randomised, alternating, by teacher choice, ..."},
+        "arms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["unit_id", "arm"],
+            "properties": {"unit_id": {"type": "string"}, "arm": {"type": "string"}, "assigned_at": {"type": ["string", "null"], "format": "date-time"}}
+          }
+        }
+      }
+    }
+  }
+}

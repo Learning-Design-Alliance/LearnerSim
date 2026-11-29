@@ -1,0 +1,812 @@
+{
+ "about": "Where every external input came from and how to get it back. Raw data never enters this repository; this file is what makes deleting it safe. Only openly licensed corpora are listed. $SCRATCH is the data root, shared.paths.scratch_root(): LDA_SCRATCH_DIR if set, else ./external. Analyses find each corpus through shared.paths.data_path(<env var>): the variable if set, else its `env` default here.",
+ "kinds": {
+  "url": "direct download, no login -- `data/data_sources.py --fetch <id>` does it",
+  "upload": "a person exported it from a web UI and attached it to a session; the steps are in `manual`"
+ },
+ "codebook_contract": "Every source carries `codebook`: status (verified = every field's quote checked verbatim against the official source; partial = some fields unverified, listed in `unverified`; blocked = docs not reachable, `reason`; unverified = not yet read, `reason`; not_data = software), official_source (and whether our fetch route differs), fields [{name, meaning, quote (verbatim, never paraphrased), quote_source, direction_or_units, verified (date or null), read_at}], label_provenance, invariants [{function in data/invariants.py, asserts}]. `data_sources.py --check` fails when a source any study reads has status other than verified, partial or not_data.",
+ "sources": [
+  {
+   "id": "pisa2022",
+   "name": "PISA 2022 student questionnaire and cognitive item files (OECD)",
+   "kind": "url",
+   "licence": "OECD PISA data: free to use with attribution, 'OECD (2023), PISA 2022 Database'",
+   "landing": "https://www.oecd.org/en/data/datasets/pisa-2022-database.html",
+   "fetch": [
+    {
+     "url": "https://webfs.oecd.org/pisa2022/STU_QQQ_SPSS.zip",
+     "file": "pisa2022/STU_QQQ_SPSS.zip",
+     "md5": "4d218a329d5fbfc321e849568ffe8d7d",
+     "bytes": 682364259
+    },
+    {
+     "url": "https://webfs.oecd.org/pisa2022/STU_COG_SPSS.zip",
+     "file": "pisa2022/STU_COG_SPSS.zip",
+     "md5": "8c9049f8878c4574ee88e5ca3b8ea2da",
+     "bytes": 480779795
+    }
+   ],
+   "env": {
+    "PISA_DIR": "$SCRATCH/pisa2022"
+   },
+   "retrieved": "2026-09-27",
+   "derived": [
+    {
+     "file": "pisa2022/students.parquet",
+     "by": "python3 data/ingest/pisa2022/slim.py $SCRATCH/pisa2022  (writes students.parquet and math_items.parquet)"
+    },
+    {
+     "file": "pisa2022/math_items.parquet",
+     "by": "python3 data/ingest/pisa2022/slim.py $SCRATCH/pisa2022  (writes students.parquet and math_items.parquet)"
+    },
+    {
+     "file": "derived-pisa-gc-subgroups/responses.parquet",
+     "by": "python3 a separate study extract  (PISA-GC's extract; P3_10_SCRATCH chooses the directory)"
+    },
+    {
+     "file": "derived-pisa-gc-subgroups/students_bg.parquet",
+     "by": "python3 a separate study background  (CNTSTUID, CNT, CNTSCHID, ST022Q01TA, ESCS, IMMIG from STU_QQQ)"
+    }
+   ],
+   "codebook": {
+    "status": "partial",
+    "official_source": "The variable and value labels embedded in the OECD release files (CY08MSP_STU_QQQ.SAV, CY08MSP_STU_COG.SAV). Index construction (WLE scaling) is documented in the PISA 2022 Technical Report, not yet read.",
+    "fields": [
+     {
+      "name": "MATHEFF",
+      "meaning": "maths self-efficacy index",
+      "quote": "Mathematics self-efficacy: formal and applied mathematics - response options reversed in 2022 (WLE)",
+      "quote_source": "SPSS variable label in the OECD release file (STU_QQQ)",
+      "direction_or_units": "WLE scale; higher = more efficacy (per label; reversal noted by OECD)",
+      "verified": "2026-09-27"
+     },
+     {
+      "name": "ANXMAT",
+      "meaning": "maths anxiety index",
+      "quote": "Mathematics Anxiety (WLE)",
+      "quote_source": "SPSS variable label in the OECD release file (STU_QQQ)",
+      "direction_or_units": "WLE scale; higher = more anxiety",
+      "verified": "2026-09-27"
+     },
+     {
+      "name": "BELONG",
+      "meaning": "sense of belonging index",
+      "quote": "Sense of belonging (WLE)",
+      "quote_source": "SPSS variable label in the OECD release file (STU_QQQ)",
+      "direction_or_units": "WLE scale",
+      "verified": "2026-09-27"
+     },
+     {
+      "name": "ESCS",
+      "meaning": "socio-economic index",
+      "quote": "Index of economic, social and cultural status",
+      "quote_source": "SPSS variable label in the OECD release file (STU_QQQ)",
+      "direction_or_units": "standardised index",
+      "verified": "2026-09-27"
+     },
+     {
+      "name": "MATHPERS, GROSAGR, PERSEVAGR, EXPOFA, FAMCON",
+      "meaning": "effort, mindset, perseverance, exposure, familiarity",
+      "quote": "Effort and Persistence in Mathematics  (WLE); Growth Mindset (WLE); Perseverance (agreement) (WLE); Exposure to Formal and Applied Mathematics Tasks (WLE); Subjective familiarity with mathematics concepts (WLE)",
+      "quote_source": "SPSS variable label in the OECD release file (STU_QQQ)",
+      "direction_or_units": "WLE scales",
+      "verified": "2026-09-27"
+     },
+     {
+      "name": "W_FSTUWT",
+      "meaning": "student weight",
+      "quote": "FINAL TRIMMED NONRESPONSE ADJUSTED STUDENT WEIGHT",
+      "quote_source": "SPSS variable label in the OECD release file (STU_QQQ)",
+      "direction_or_units": "sampling weight",
+      "verified": "2026-09-27"
+     },
+     {
+      "name": "<item>S",
+      "meaning": "scored maths response",
+      "quote": "0 - No credit; 1 - Full credit; 6 - Not Reached; 7 - Not Applicable; 8 - Invalid; 9 - No Response (value labels of CM033Q01S)",
+      "quote_source": "SPSS variable label in the OECD release file (STU_COG)",
+      "direction_or_units": "codes as listed; some items carry 2 = full credit on partial-credit items",
+      "verified": "2026-09-27"
+     },
+     {
+      "name": "<item>TT, <item>F, <item>A",
+      "meaning": "item timing and actions",
+      "quote": "(Total Timing); (Time to First Action); (Number of Actions)",
+      "quote_source": "SPSS variable label in the OECD release file (STU_COG), e.g. 'A View Room - Q01 (Total Timing)'",
+      "direction_or_units": "units not stated in the label (milliseconds in PISA's documentation, unverified)",
+      "verified": "2026-09-27"
+     },
+     {
+      "name": "MPATH, MS1_LEV, MS2_LEV",
+      "meaning": "adaptive path",
+      "quote": "Math Path Assignment: Adaptive or Linear; Math Adaptive Level Assignment: Stage1; Math Adaptive Level Assignment: Stage2",
+      "quote_source": "SPSS variable label in the OECD release file (STU_COG)",
+      "direction_or_units": "maths was multistage adaptive: item exposure depends on earlier performance",
+      "verified": "2026-09-27"
+     },
+     {
+      "name": "ST022Q01TA",
+      "meaning": "language spoken at home most of the time: 1 the language of the test, 2 another language (95-99 missing codes)",
+      "quote": "What language do you speak at home most of the time?",
+      "quote_source": "SPSS variable label in the OECD release file (STU_QQQ); value labels 1 'Language of the test', 2 'Other language', 95 'Valid Skip', 97 'Not Applicable', 98 'Invalid', 99 'No Response'",
+      "direction_or_units": "category",
+      "verified": "2026-10-14",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "IMMIG",
+      "meaning": "immigrant background (1 native, 2 second-generation, 3 first-generation)",
+      "quote": "Index on immigrant background (OECD definition)",
+      "quote_source": "SPSS variable label in the OECD release file (STU_QQQ); value labels 1 'Native student', 2 'Second-Generation student', 3 'First-Generation student'",
+      "direction_or_units": "category",
+      "verified": "2026-10-14",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "ST296Q01JA",
+      "meaning": "maths homework time per school day",
+      "quote": "How much time spent on homework in: Mathematics homework",
+      "quote_source": "SPSS variable label and value labels in the OECD release file (CY08MSP_STU_QQQ.SAV)",
+      "direction_or_units": "1 'Up to 30 minutes a day', 2 'More than 30 minutes and up to 1 hour a day', 3 '... up to 2 hours', 4 '... up to 3 hours', 5 '... up to 4 hours', 6 'More than 4 hours a day'; 95 Valid Skip, 97 Not Applicable, 98 Invalid, 99 No Response. Not asked (all missing) in GTM, IDN, KAZ, KHM, PRY, SLV, THA, VNM",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "ST268Q01JA",
+      "meaning": "maths is a favourite subject (interest / intrinsic value item)",
+      "quote": "Agree/disagree: Mathematics is one of my favourite subjects.",
+      "quote_source": "SPSS variable label and value labels in the OECD release file (CY08MSP_STU_QQQ.SAV)",
+      "direction_or_units": "1 Strongly disagree, 2 Disagree, 3 Agree, 4 Strongly agree (higher = more); 95-99 missing",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "ST268Q04JA",
+      "meaning": "maths is easy for me (self-concept item)",
+      "quote": "Agree/disagree: Mathematics is easy for me.",
+      "quote_source": "SPSS variable label and value labels in the OECD release file (CY08MSP_STU_QQQ.SAV)",
+      "direction_or_units": "as ST268Q01JA",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "PV1MATH-PV10MATH",
+      "meaning": "maths plausible values",
+      "quote": "Plausible Value 1 in Mathematics",
+      "quote_source": "SPSS variable label and value labels in the OECD release file (CY08MSP_STU_QQQ.SAV)",
+      "direction_or_units": "PISA scale; analyse each PV and pool by Rubin's rules",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "W_FSTURWT1-80",
+      "meaning": "Fay BRR replicate weights",
+      "quote": "FINAL TRIMMED NONRESPONSE ADJUSTED STUDENT REPLICATE BRR-FAY WEIGHTS 1",
+      "quote_source": "SPSS variable label and value labels in the OECD release file (CY08MSP_STU_QQQ.SAV)",
+      "direction_or_units": "80 replicates; with k = .5, var = sum (theta_r - theta)^2 / 20 (Fay factor from the PISA technical documentation, not read here)",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "OECD",
+      "meaning": "OECD member flag",
+      "quote": "OECD country",
+      "quote_source": "SPSS variable label and value labels in the OECD release file (CY08MSP_STU_QQQ.SAV)",
+      "direction_or_units": "0 No, 1 Yes",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     }
+    ],
+    "unverified": [
+     "timing units",
+     "WLE construction and the 2022 reversal of MATHEFF response options"
+    ],
+    "label_provenance": "Scored by PISA's coding (automatic and human-coded open responses); indices are OECD-scaled from student questionnaire items; affect and efficacy are self-reports.",
+    "invariants": []
+   }
+  },
+  {
+   "id": "hsls09",
+   "name": "HSLS:09 Base-Year to Second Follow-Up public-use student file (NCES)",
+   "kind": "url",
+   "licence": "NCES public-use data under the NCES Data Usage Agreement (DataLab, read 2026-11-01): \"Under law, public use data collected and distributed by the National Center for Education Statistics (NCES) may be used only for statistical purposes. Any effort to determine the identity of any reported case by public-use data users is prohibited by law.\" Users shall \"Use the data in any dataset for statistical purposes only. Make no use of the identity of any person or institution discovered inadvertently, and advise NCES of any such discovery. Not link any dataset with individually identifiable data from other NCES or non-NCES datasets.\" No redistribution clause; the file is a public federal release. Restricted-use HSLS files (licence) are out of scope.",
+   "landing": "https://nces.ed.gov/surveys/hsls09/hsls09_data.asp",
+   "fetch": [
+    {
+     "url": "https://nces.ed.gov/EDAT/Data/Zip/HSLS_2016_v1_0_SPSS_Datasets.zip",
+     "file": "hsls09/HSLS_2016_v1_0_SPSS_Datasets.zip",
+     "md5": "3caf3651b81f62360653abb867a8c4b9",
+     "bytes": 340693668
+    }
+   ],
+   "env": {
+    "HSLS_DIR": "$SCRATCH/hsls09"
+   },
+   "retrieved": "2026-11-01",
+   "notes": "The zip holds hsls_09_school_v1_0.sav and hsls_16_student_v1_0.sav (549 MB, 23,503 students, 8,509 columns); model/hsls_targets.py extracts the student file into HSLS_DIR. The DataLab Online Codebook (https://nces.ed.gov/datalab/onlinecodebook) shows the Data Usage Agreement before download; the direct EDAT zip does not, but the agreement binds every user. Documentation: NCES 2018-140 (https://nces.ed.gov/pubs2018/2018140.pdf): weights table 29, BRR eq. 6-1 (200 replicates, var = sum/200; public-use supports BRR only). Same sample as Jiang, Simpkins & Eccles 2020 (K37 3.1).",
+   "codebook": {
+    "status": "partial",
+    "official_source": "Variable and value labels embedded in the NCES release file; weights and variance from NCES 2018-140. The scale construction (items, IRT scaling) is in the base-year documentation (NCES 2011-328), not read.",
+    "fields": [
+     {
+      "name": "X1MTHEFF",
+      "meaning": "grade-9 maths self-efficacy (expectancy)",
+      "quote": "X1 Scale of student's mathematics self-efficacy",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "standardised scale, higher = more; -9 Missing, -8 Unit non-response, -7 Item legitimate skip/NA, -6 Component not applicable",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "X1MTHID",
+      "meaning": "grade-9 maths identity",
+      "quote": "X1 Scale of student's mathematics identity",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "standardised scale, higher = more; negative codes as X1MTHEFF",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "X1MTHINT",
+      "meaning": "grade-9 interest in the fall 2009 maths course (intrinsic value)",
+      "quote": "X1 Scale of student's interest in fall 2009 math course",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "standardised scale; only students in a fall 2009 maths course; negative codes as X1MTHEFF",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "X1MTHUTI",
+      "meaning": "grade-9 maths utility value",
+      "quote": "X1 Scale of student's mathematics utility",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "standardised scale; negative codes as X1MTHEFF",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "X1TXMTH1-5",
+      "meaning": "grade-9 maths theta, five imputations",
+      "quote": "X1 Mathematics theta score - multiple imputation value 1 of 5",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "IRT theta; pool by Rubin's rules (X1TXMATH_IM flags imputed cases)",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "X1SES1-5",
+      "meaning": "SES composite, five imputations",
+      "quote": "X1 Socio-economic status composite - multiple imputation value 1 of 5",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "composite",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "X3THIMATH",
+      "meaning": "highest maths course on the transcript",
+      "quote": "X3 Highest level mathematics course taken/pipeline",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "0 No Math ... 6 Algebra II, 7 Trigonometry, 8 Other advanced math, 9 Probability and statistics, 10 Other AP/IB math, 11 Precalculus, 12 Calculus, 13 AP/IB Calculus; -9/-8/-6 missing",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "X4EVERDROP",
+      "meaning": "any dropout episode by 2016",
+      "quote": "X4 Ever dropped out of high school",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "0 No, 1 Yes; -9..-1 missing. Includes temporary episodes: about half of those coded 1 hold a diploma by 2016 (X4HSCOMPSTAT)",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "X3EVERDROP",
+      "meaning": "known dropout episode by 2013",
+      "quote": "X3 Ever dropout",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "0 'No known dropout episode', 1 'At least one known dropout episode'",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "X4HSCOMPSTAT",
+      "meaning": "high-school credential, February 2016",
+      "quote": "X4 High school credential status and type, February 2016",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "1 Diploma, 2 GED/equivalency/certificate of attendance, 3 No HS credential",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "W3W1STUTR, W4W1STU, W1STUDENT (+001-200)",
+      "meaning": "analysis weights and BRR replicates",
+      "quote": "W3 High school transcript, base year and 2013 Update weight; Student Longitudinal Analytic Weight, BY-F2; W1 Base year student analytic weight",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "weights; replicates W...001-200, BRR var = sum (theta_a - theta)^2 / 200 (NCES 2018-140 eq. 6-1)",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "S1HRMHOMEWK",
+      "meaning": "grade-9 maths homework time (hsls_time_targets.py)",
+      "quote": "S1 E15A Hours spent on math homework/studying on typical schoolday",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "1 Less than 1 hour, 2 1 to 2 hours, 3 2 to 3, 4 3 to 4, 5 4 to 5, 6 5 or more hours (per school day); -9/-8/-7 missing. S1HRSHOMEWK (science) and S1HROTHHOMWK (other) share the coding",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "S2MHOMEWRK",
+      "meaning": "grade-11 maths homework time",
+      "quote": "S2 F04A Hours spent on math homework/studying in typical schoolweek",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "0 No time, 1 Less than 1/2 hour, 2 1/2 to 1 hour, 3 1 to 2 hours, 4 2 to 3 hours, 5 4 to 6 hours, 6 7 to 9 hours, 7 More than 9 hours (per school week); -9..-6 missing. S2SHOMEWRK and S2OHOMEWRK share the coding. A different period and scale from S1HRMHOMEWK",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "S1NOPAPER, S1NOBOOKS, S1LATE, S1NOHWDN",
+      "meaning": "grade-9 class preparedness (conscientiousness-like proxy)",
+      "quote": "S1 E02B How often 9th grader goes to class without pencil or paper (E02C without books, E02D late, E02A without their homework done)",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "1 Never, 2 Rarely, 3 Sometimes, 4 Often; -9/-8/-7 missing",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "X1SCHOOLENG, X2MEFFORT",
+      "meaning": "grade-9 school engagement scale; grade-11 maths class effort scale",
+      "quote": "X1 Scale of student's school engagement; X2 Scale of math class effort",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "scales, higher = more; component items not verified (base-year and F1 DFDs not read)",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "SCH_ID, X1NCESID",
+      "meaning": "school identifiers",
+      "quote": "School ID; X1 School identification number from CCD or PSS",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "suppressed in the public-use file: every value is -5 'Data suppressed' (string column). No within-school analysis is possible on public use",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     },
+     {
+      "name": "W2W1STU, W2STUDENT (+001-200)",
+      "meaning": "grade 9 to 11 longitudinal and grade-11 cross-sectional weights",
+      "quote": "W2 First follow-up student longitudinal weight; W2 First follow-up student analytic weight",
+      "quote_source": "SPSS variable label in the NCES release file (hsls_16_student_v1_0.sav)",
+      "direction_or_units": "weights; 200 BRR replicates, as W1STUDENT",
+      "verified": "2026-11-01",
+      "read_at": "variable and value labels"
+     }
+    ],
+    "unverified": [
+     "scale items and scaling of X1MTHEFF/ID/INT/UTI (base-year DFD not read)",
+     "how X4EVERDROP combines student report, transcript and 2013 sources"
+    ],
+    "label_provenance": "Belief scales are student self-reports scaled by NCES; theta is IRT-scaled from the base-year maths test; course from collected transcripts; dropout from student, parent and transcript sources.",
+    "invariants": []
+   }
+  },
+  {
+   "id": "ecls-k2011-k5puf",
+   "name": "ECLS-K:2011 Kindergarten-Fifth Grade public-use child file (NCES 2019-050): childK5p.dat, 18,174 children, nine rounds fall 2010 - spring 2016, with the NCES setup files and the K-5 User's Manual (NCES 2019-051)",
+   "kind": "url",
+   "licence": "NCES public-use data; no sign-in, no click-through on the direct download. Terms that bind every user: the NCES Data Usage Agreement as quoted in this registry's `hsls09` entry (DataLab, read 2026-11-01; the DataLab page renders by script and was not re-read on 2026-11-11): \"Under law, public use data collected and distributed by the National Center for Education Statistics (NCES) may be used only for statistical purposes. Any effort to determine the identity of any reported case by public-use data users is prohibited by law.\" Users shall \"Use the data in any dataset for statistical purposes only. Make no use of the identity of any person or institution discovered inadvertently, and advise NCES of any such discovery. Not link any dataset with individually identifiable data from other NCES or non-NCES datasets.\" ECLS tip sheet 'How to Obtain and Access ECLS Data' (May 2022, https://nces.ed.gov/ecls/pdf/How_to_Obtain_and_Access_ECLS_Data.pdf, read 2026-11-11), footnote 1: \"Anyone who knowingly attempts to identify a respondent in the data is subject to Class E felony charges, a fine up to $250,000, and/or a prison term up to 5 years.\" No redistribution clause read; raw files and per-child values are not committed regardless. The RESTRICTED-USE file (IES licence) is NOT requested and not needed.",
+   "landing": "https://nces.ed.gov/ecls/dataproducts.asp",
+   "fetch": [
+    {
+     "url": "https://nces.ed.gov/ecls/data/2019/ChildK5p.zip",
+     "file": "ecls-k2011/raw/ChildK5p.zip",
+     "md5": "d32a34614dab19a8dc1872b68d636e32",
+     "bytes": 482830462
+    },
+    {
+     "url": "https://nces.ed.gov/ecls/data/2019/ECLSK2011_K5PUF.sps",
+     "file": "ecls-k2011/docs/ECLSK2011_K5PUF.sps",
+     "md5": "cef3909c6ec9ba504fa261c7b8a18d3f",
+     "bytes": 5256252
+    },
+    {
+     "url": "https://nces.ed.gov/ecls/data/2019/ECLSK2011_K5PUF.dct",
+     "file": "ecls-k2011/docs/ECLSK2011_K5PUF.dct",
+     "md5": "9d9e0211e9c9901f70bd4db03c2b8b6f",
+     "bytes": 2261148
+    },
+    {
+     "url": "https://nces.ed.gov/pubs2019/2019051.pdf",
+     "file": "ecls-k2011/docs/manual_2019051.pdf",
+     "md5": "1cde11d29af2e66d91c08110f37bb20f",
+     "bytes": 3800065
+    },
+    {
+     "url": "https://nces.ed.gov/ecls/pdf/How_to_Obtain_and_Access_ECLS_Data.pdf",
+     "file": "ecls-k2011/docs/How_to_Obtain.pdf",
+     "md5": "281fdf23cf20c3c31424d347df47ce68",
+     "bytes": 235394
+    }
+   ],
+   "env": {
+    "ECLSK2011_DIR": "$SCRATCH/ecls-k2011"
+   },
+   "retrieved": "2026-11-11",
+   "notes": "HELD OUT, SPLIT BY CHILD (PROCESS 39): model/ecls_k2011_split.py version 1 (salt lda-wholemodel-ecls-k2011-k5puf-childid-v1). Half A (development) 9,119 children; half B (SEALED) 9,055. One record per child, so rows = children. NO OUTCOME HAS BEEN READ: on 2026-11-11 the data file gave only physical line lengths and CHILDID (line 1, columns 1-8); aggregates in model/out/ecls-k2011-split-structure.json. Every later read goes through ecls_k2011_loader.py, which drops the other half before any non-id byte is parsed and refuses half B without a committed, reviewed registration naming it. Set ECLSK2011_DIR explicitly (the loader never uses the registry default). Layout: childK5p.dat (2,455,670,880 bytes inside the zip) is fixed-width ASCII, 27 physical lines per child (490,698 lines), each line its layout's last column + 1 (trailing CR, INFERRED); 26,060 variables. Rounds: 1 fall K 2010, 2 spring K 2011, 3 fall G1 2011 (subsample), 4 spring G1 2012, 5 fall G2 2012 (subsample), 6 spring G2 2013, 7 spring G3 2014, 8 spring G4 2015, 9 spring G5 2016. Artefacts known before any read: X5-X9ASMTDD (day of assessment) carry only '-2: DATA SUPPRESSED' (manual appendix B lists X9ASMTDD); X1-X4ASMTDD are week-of-month bands, so assessment dates are month-grain from G2 on; X*AGE gives assessment age in months. Thetas have implied decimals in the SPSS layout ((4)); -9 not ascertained. Child-questionnaire constructs have no composites on the file (manual ch. 3). Parent homework help (P*HLPHWK) is in rounds 4, 6, 8, 9 only, not 7 (G3). Variables restricted to the RUF appear on the PUF set to -2.",
+   "codebook": {
+    "status": "partial",
+    "official_source": "NCES setup files for the K-5 PUF (ECLSK2011_K5PUF.sps/.dct: record layout, variable and value labels) and the K-5 User's Manual, Public Version (NCES 2019-051), read 2026-11-11. The Electronic Codebook (InstallationFiles.zip, Windows installer) was downloaded (MD5 2b9d46c035ffc6b6dfdfa77523cab61c) but not installed; the setup files carry the same names and labels.",
+    "fields": [
+     {
+      "name": "CHILDID",
+      "meaning": "child id; the split key (the only field read so far)",
+      "quote": "CHILD IDENTIFICATION NUMBER",
+      "quote_source": "NCES SPSS setup file ECLSK2011_K5PUF.sps (https://nces.ed.gov/ecls/data/2019/ECLSK2011_K5PUF.sps), VARIABLE LABELS / VALUE LABELS",
+      "direction_or_units": "8 characters, line 1 columns 1-8; 18,174 unique (counted)",
+      "verified": "2026-11-11",
+      "read_at": [
+       "model/ecls_k2011_split.py"
+      ]
+     },
+     {
+      "name": "X1MTHETK5-X9MTHETK5",
+      "meaning": "OUTCOME (NOT READ): maths IRT theta per round",
+      "quote": "X7 MATH THETA-K5 DATA FILE",
+      "quote_source": "NCES SPSS setup file ECLSK2011_K5PUF.sps (https://nces.ed.gov/ecls/data/2019/ECLSK2011_K5PUF.sps), VARIABLE LABELS / VALUE LABELS",
+      "direction_or_units": "theta, 4 implied decimals; -9 NOT ASCERTAINED; standard errors X*MSETHK5",
+      "verified": "2026-11-11"
+     },
+     {
+      "name": "X1RTHETK5-X9RTHETK5, X2STHETK5-X9STHETK5",
+      "meaning": "OUTCOME (NOT READ): reading and science thetas (science from round 2)",
+      "quote": "X7 READING THETA-K5 DATA FILE",
+      "quote_source": "NCES SPSS setup file ECLSK2011_K5PUF.sps (https://nces.ed.gov/ecls/data/2019/ECLSK2011_K5PUF.sps), VARIABLE LABELS / VALUE LABELS",
+      "direction_or_units": "as maths",
+      "verified": "2026-11-11"
+     },
+     {
+      "name": "X*ASMTMM, X*ASMTYY, X*ASMTDD, X*AGE",
+      "meaning": "assessment month, year, day band, age in months",
+      "quote": "X7 CHILD ASSESSMENT AGE(MNTHS)",
+      "quote_source": "NCES SPSS setup file ECLSK2011_K5PUF.sps (https://nces.ed.gov/ecls/data/2019/ECLSK2011_K5PUF.sps), VARIABLE LABELS / VALUE LABELS",
+      "direction_or_units": "X5-X9ASMTDD only '-2: DATA SUPPRESSED'; X1-X4ASMTDD '1: DAY OF MONTH 1-7' ... bands",
+      "verified": "2026-11-11"
+     },
+     {
+      "name": "C7LIKMTH, C7INTMTH, C7CTWMTH, C7GDMTH, C7ENJMTH (and reading, science, peer analogues)",
+      "meaning": "OUTCOME (NOT READ): G3 perceived interest/competence in maths, items",
+      "quote": "Perceived Interest/Competence in Math1 ... C7LIKMTH, C7INTMTH, C7CTWMTH, C7GDMTH, C7ENJMTH; 1 Adapted from the Self Description Questionnaire I (SDQI)",
+      "quote_source": "ECLS-K:2011 K-5 User's Manual, Public Version (NCES 2019-051, https://nces.ed.gov/pubs2019/2019051.pdf), Exhibit 3-4, p. 3-43",
+      "direction_or_units": "1 NOT AT ALL TRUE ... 4 VERY TRUE; -7/-8/-9; grade 3 only",
+      "verified": "2026-11-11"
+     },
+     {
+      "name": "C9FITIN, C9CLOSCL, C9CLOSTC, C9ENJOY, C9SAFE",
+      "meaning": "OUTCOME (NOT READ): G5 school belonging items",
+      "quote": "School Belonging13 5 5 C9FITIN, C9CLOSCL, C9CLOSTC, C9ENJOY, C9SAFE",
+      "quote_source": "ECLS-K:2011 K-5 User's Manual, Public Version (NCES 2019-051, https://nces.ed.gov/pubs2019/2019051.pdf), Exhibit 3-4, p. 3-43",
+      "direction_or_units": "1 NEVER, 2 SOMETIMES, 3 OFTEN, 4 ALWAYS; -7/-8/-9; grade 5 only",
+      "verified": "2026-11-11"
+     },
+     {
+      "name": "C9FINISH, C9TRYMST, C9WKGOAL, C9WKHDQT, C9WKSETDO, C9TRYIMPRV",
+      "meaning": "OUTCOME (NOT READ): G5 grit items",
+      "quote": "Grit14 5 6 C9FINISH, C9TRYMST, C9WKGOAL, C9WKHDQT, C9WKSETDO, C9TRYIMPRV",
+      "quote_source": "ECLS-K:2011 K-5 User's Manual, Public Version (NCES 2019-051, https://nces.ed.gov/pubs2019/2019051.pdf), Exhibit 3-4, p. 3-43",
+      "direction_or_units": "1 NOT AT ALL LIKE ME ... 5 VERY MUCH LIKE ME; grade 5 only",
+      "verified": "2026-11-11"
+     },
+     {
+      "name": "P4HLPHWK, P6HLPHWK, P8HLPHWK, P9HLPHWK",
+      "meaning": "OUTCOME (NOT READ): parent-reported frequency of help with homework",
+      "quote": "P8 PIQ520 FREQ PARENT HELPS W/ HOMEWORK",
+      "quote_source": "NCES SPSS setup file ECLSK2011_K5PUF.sps (https://nces.ed.gov/ecls/data/2019/ECLSK2011_K5PUF.sps), VARIABLE LABELS / VALUE LABELS",
+      "direction_or_units": "1 NEVER, 2 LESS THAN ONCE A WEEK, 3 1 TO 2 TIMES A WEEK, 4 3 TO 4 TIMES A WEEK, 5 5 OR MORE TIMES A WEEK; -1 NOT APPLICABLE, -7, -8, -9; no round-7 (G3) item",
+      "verified": "2026-11-11"
+     },
+     {
+      "name": "X8MSFLAG, X9MSFLAG",
+      "meaning": "which subject teacher questionnaire the child was sampled for (G4, G5)",
+      "quote": "X8 MATH/SCIENCE SAMPLING FLAG",
+      "quote_source": "NCES SPSS setup file ECLSK2011_K5PUF.sps (https://nces.ed.gov/ecls/data/2019/ECLSK2011_K5PUF.sps), VARIABLE LABELS / VALUE LABELS",
+      "direction_or_units": "0 CHILD SAMPLED FOR MATH TEACHER QUESTIONNAIRE; 1 ... SCIENCE",
+      "verified": "2026-11-11"
+     }
+    ],
+    "label_provenance": "Thetas: NCES adaptive two-stage IRT assessments, K-5 scale (manual ch. 3). Child questionnaire items: self-report, adapted scales named in manual Exhibit 3-4. Homework help: parent interview item PIQ520.",
+    "unverified": [
+     "which weight (W*) suits a G3-G5 child-level panel (manual ch. 4 not read)",
+     "the K-5 psychometric report's scale reliabilities for G3-G5 child-questionnaire constructs (Najarian et al., not read)",
+     "that no target variable is wholly suppressed beyond X5-X9ASMTDD (INFERRED from value labels; checking needs the data)",
+     "per-half participation by round (X*ASMTST, X*CQFLG, X*PARDAT not counted, by design)",
+     "every value: no column other than CHILDID read"
+    ]
+   }
+  },
+  {
+   "id": "oulad",
+   "name": "Open University Learning Analytics Dataset (OULAD; Kuzilek, Hlosta & Zdrahal 2017, Sci Data 4:170171): 7 modules, 22 module-presentations, 32,593 enrolments, daily VLE clicks, assessment marks, registration and withdrawal dates, final result",
+   "kind": "url",
+   "licence": "CC BY 4.0. UCI page (https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset, read 2026-11-12): \"This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license. This allows for the sharing and adaptation of the datasets for any purpose, provided that the appropriate credit is given.\" Kuzilek et al. 2017 (https://www.nature.com/articles/sdata2017171, read 2026-11-12): \"it is freely available at https://analyse.kmi.open.ac.uk/open_dataset under a CC-BY 4.0 license.\" Credit: Kuzilek, J., Hlosta, M., & Zdrahal, Z. (2015). Open University Learning Analytics dataset [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5KK69. The OU's own link (http://schools.stem.open.ac.uk/cdn/files/anonymisedData.zip) returned 404 on 2026-11-04. Raw files and per-student values are not committed regardless (house rule), and the paper's anonymisation statement is not a licence to attempt re-identification.",
+   "landing": "https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset",
+   "fetch": [
+    {
+     "url": "https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip",
+     "file": "oulad/raw/oulad.zip",
+     "md5": "ea9f1293b549c3a93b70b8d349b442e2",
+     "bytes": 46748244
+    }
+   ],
+   "env": {
+    "OULAD_DIR": "$SCRATCH/oulad"
+   },
+   "retrieved": "2026-11-12",
+   "notes": "HELD OUT, SPLIT BY MODULE (PROCESS 39 pattern of ecls-k2011-k5puf): model/oulad_split.py version 1 (salt lda-wholemodel-oulad-code_module-v1). Half A (development) BBB, CCC, EEE, FFF: 13 presentations, 23,039 enrolments, 20,555 students; half B (SEALED) AAA, DDD, GGG: 9 presentations, 9,554 enrolments, 9,083 students; 853 students have enrolments in both halves. Counts per half in model/out/oulad-split-structure.json (keys only). Every later read goes through oulad_loader.py, which drops the other half's rows in awk before Python sees them and refuses half B without a committed, reviewed registration. Set OULAD_DIR explicitly. SPENT BEFORE THE SPLIT: before the split, an earlier simulator read all 7 modules and 22 presentations (studentInfo factors, date_unregistration, TMA/CMA score, date_submitted, is_banked, and studentVle daily sum_click) and was fitted leave-one-module-out. Half B is therefore sealed against further reads here, NOT unspent for those fields. Not read by that simulator: final_result, Exam score, vle.csv, courses.csv, date_registration, id_site-level clicks. Layout: 7 CSVs, every value in double quotes, CRLF lines, header row (Kuzilek 2017: \"each value is within quotation marks and the first line represents column names\"); studentAssessment has no module column (join through assessments.id_assessment); vle.csv's module is field 2. Artefacts known before any read: OULAD.names says \"students in courses: 32953\" but its class table totals 32593 and the paper says 32,593 (the 32953 is a transposition); exams have no date in some presentations (unverified here); is_banked marks carried from an earlier presentation; Kuzilek 2017: 'The structure of B and J presentations may differ and therefore it is recommended to analyse the B and J presentations separately'; age_band and imd_band were generalised by ARX anonymisation.",
+   "codebook": {
+    "status": "partial",
+    "official_source": "OULAD.names (in the UCI zip; attribute descriptions) and Kuzilek, Hlosta & Zdrahal 2017, Scientific Data 4:170171 (https://www.nature.com/articles/sdata2017171), both read 2026-11-12. Our fetch route (UCI) differs from the paper's (analyse.kmi.open.ac.uk), whose OU mirror was 404 on 2026-11-04.",
+    "fields": [
+     {
+      "name": "code_module",
+      "meaning": "module id; the split key",
+      "quote": "identification code of the module, to which the assessment belongs",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "AAA..GGG (7)",
+      "verified": "2026-11-12",
+      "read_at": [
+       "model/oulad_split.py"
+      ]
+     },
+     {
+      "name": "code_presentation",
+      "meaning": "presentation id (year + B Feb / J Oct start)",
+      "quote": "code name of the presentation. It consists of the year and “B” for the presentation starting in February and “J” for the presentation starting in October",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "e.g. 2013J; 22 module-presentations",
+      "verified": "2026-11-12",
+      "read_at": [
+       "model/oulad_split.py"
+      ]
+     },
+     {
+      "name": "id_student",
+      "meaning": "student id (repeats across module-presentations)",
+      "quote": "a unique identification number for the student",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "integer",
+      "verified": "2026-11-12",
+      "read_at": [
+       "model/oulad_split.py"
+      ]
+     },
+     {
+      "name": "id_assessment",
+      "meaning": "assessment id",
+      "quote": "identification number of the assessment",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "integer; studentAssessment joins on it",
+      "verified": "2026-11-12",
+      "read_at": [
+       "model/oulad_split.py"
+      ]
+     },
+     {
+      "name": "assessment_type",
+      "meaning": "TMA / CMA / Exam (design, not outcome)",
+      "quote": "type of assessment",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "values TMA, CMA, Exam per the paper (counted per half from keys)",
+      "verified": "2026-11-12",
+      "read_at": [
+       "model/oulad_split.py"
+      ]
+     },
+     {
+      "name": "id_site",
+      "meaning": "VLE material id",
+      "quote": "an identification number of the material",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "integer",
+      "verified": "2026-11-12",
+      "read_at": [
+       "model/oulad_split.py"
+      ]
+     },
+     {
+      "name": "final_result",
+      "meaning": "OUTCOME (NOT READ here)",
+      "quote": "student’s final result in the module-presentation",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "Distinction / Fail / Pass / Withdrawn (OULAD.names class table)",
+      "verified": "2026-11-12",
+      "read_at": []
+     },
+     {
+      "name": "date_unregistration",
+      "meaning": "OUTCOME (NOT READ here; read by the earlier simulator before the split)",
+      "quote": "date of student unregistration from the module presentation, this is the number of days measured relative to the start of the module-presentation. Students, who completed the course have this field empty. Students who unregistered have Withdrawal as the value of the final_result column in the studentInfo.csv file",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "days from presentation start; empty = completed",
+      "verified": "2026-11-12",
+      "read_at": []
+     },
+     {
+      "name": "score",
+      "meaning": "OUTCOME (NOT READ here; TMA/CMA read by the earlier simulator before the split)",
+      "quote": "the student’s score in this assessment. The range is from 0 to 100. The score lower than 40 is interpreted as Fail. The marks are in the range from 0 to 100",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "0-100; <40 fail",
+      "verified": "2026-11-12",
+      "read_at": []
+     },
+     {
+      "name": "date_submitted",
+      "meaning": "OUTCOME (NOT READ here; read by the earlier simulator before the split)",
+      "quote": "the date of student submission, measured as the number of days since the start of the module presentation",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "days",
+      "verified": "2026-11-12",
+      "read_at": []
+     },
+     {
+      "name": "is_banked",
+      "meaning": "flag (NOT READ here)",
+      "quote": "a status flag indicating that the assessment result has been transferred from a previous presentation",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "0/1",
+      "verified": "2026-11-12",
+      "read_at": []
+     },
+     {
+      "name": "sum_click",
+      "meaning": "OUTCOME (NOT READ here; daily totals read by the earlier simulator before the split)",
+      "quote": "the number of times a student interacts with the material in that day",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "clicks per student per site per day",
+      "verified": "2026-11-12",
+      "read_at": []
+     },
+     {
+      "name": "date (assessments)",
+      "meaning": "assessment deadline (design)",
+      "quote": "information about the final submission date of the assessment calculated as the number of days since the start of the module-presentation. The starting date of the presentation has number 0 (zero)",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "days",
+      "verified": "2026-11-12",
+      "read_at": []
+     },
+     {
+      "name": "highest_education, imd_band, age_band, num_of_prev_attempts, studied_credits, disability, gender, region",
+      "meaning": "moderators (NOT READ here)",
+      "quote": "highest student education level on entry to the module presentation",
+      "quote_source": "OULAD.names inside oulad.zip (UCI, https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip), section 7",
+      "direction_or_units": "see OULAD.names section 7 for each",
+      "verified": "2026-11-12",
+      "read_at": []
+     }
+    ],
+    "label_provenance": "Administrative records of the Open University data warehouse, selected and anonymised with ARX 3.2.1 (Kuzilek 2017); final_result is the institution's module outcome; scores are tutor (TMA), computer (CMA) or exam marks.",
+    "unverified": [
+     "value sets of age_band, imd_band, highest_education (no rows read)",
+     "which presentations lack an Exam date",
+     "per-module study domain (paper Table 1 is an image, not read; 4 STEM + 3 Social Sciences VERIFIED in text)",
+     "every value: only key columns read so far"
+    ],
+    "invariants": []
+   }
+  },
+  {
+   "id": "pisa2012",
+   "name": "PISA 2012 international student questionnaire and achievement file (OECD)",
+   "kind": "upload",
+   "licence": "OECD Terms and Conditions (page not reachable from the session: Cloudflare challenge; wording from search summaries of https://www.oecd.org/en/about/terms-conditions.html, 2026-11-01): material published before 1 July 2024 is \"generally available for commercial and non-commercial purposes on terms similar to CC BY 4.0\"; cite as \"OECD (year), Title, URL\"; third-party material and the OECD logo excluded. Cite as OECD (2014), PISA 2012 Database. Verify the exact text on the page before publishing.",
+   "landing": "https://www.oecd.org/en/data/datasets/pisa-2012-database.html",
+   "manual": "www.oecd.org answers cloud sessions with a Cloudflare challenge (403, cf-mitigated: challenge; checked 2026-11-01), so a person downloads in a browser: from the landing page, 'Data sets in TXT format' -> INT_STU12_DEC03.zip (student questionnaire + plausible values, fixed-width; URL https://www.oecd.org/content/dam/oecd/en/data/datasets/pisa/pisa-2012-datasets/main-survey/data-sets-in-txt-format/INT_STU12_DEC03.zip, per the EdSurvey package's URL table), and 'SAS and SPSS control files' -> 'SPSS syntax to read in student questionnaire data file.txt'. Unzip and place both in $SCRATCH/pisa2012/ (or set PISA2012_DIR). Size not checked (the zip is roughly 250-300 MB; INT_STU12_DEC03.txt about 1 GB unzipped: unverified). Record md5 and bytes here when retrieved.",
+   "env": {
+    "PISA2012_DIR": "$SCRATCH/pisa2012"
+   },
+   "codebook": {
+    "status": "partial",
+    "official_source": "OECD, Codebook for PISA 2012 Main Study Student Questionnaire - MAIN DATABASE (ACER, 23 Nov 2015), https://www.oecd.org/content/dam/oecd/en/data/datasets/pisa/pisa-2012-datasets/main-survey/codebooks/Codebook%20for%20student%20questionnaire%20data%20file.pdf (md5 7ba308f051f3ff4d784e7421ceed4754, 871.8 KB); OECD (2014), PISA 2012 Technical Report, https://www.oecd.org/content/dam/oecd/en/about/programmes/edu/pisa/publications/technical-report/PISA-2012-technical-report-final.pdf (md5 324baff0548f1ba9c30a9b89c5931243); Student Questionnaire Form C, https://www.oecd.org/content/dam/oecd/en/data/datasets/pisa/pisa-2012-datasets/main-survey/questionnaires/Student%20Questionnaire%20Form%20C%20PISA%202012.pdf. Read 2026-11-04 through WebFetch (curl still gets the Cloudflare 403); the SPSS control file itself was not read.",
+    "fields": [
+     {
+      "name": "CNT",
+      "meaning": "country/economy code, 3 characters (codebook position 1-3)",
+      "quote": "CNT Country code 3-character Char $3. 1 1-3",
+      "quote_source": "Student codebook p.1; Technical Report p.399: \"for several PISA 2012 participants the value for the CNT variable does not correspond to this classification system\" (ISO 3166-1 alpha-3)",
+      "direction_or_units": "categorical; some codes are sub-national (not ISO)",
+      "verified": true
+     },
+     {
+      "name": "OUTHOURS",
+      "meaning": "Out-of-School Study Time: index summed from ST57Q01-Q06, hours per week, ALL school subjects (not maths-specific)",
+      "quote": "Students were asked in open-ended format how much time they spent studying outside school, for example, with a tutor or parent (ST57Q01- ST57Q06). The index OUTHOURS was computed by summing the time spent studying for school subjects.",
+      "quote_source": "Technical Report ch.16, 'Out-of-school study time'; codebook: \"OUTHOURS Out-of-School Study Time Num 8.2 471 914 - 921 0.00-9999.00\"; ST57 stem (Form C Q30): \"Thinking about all school subjects: on average, how many hours do you spend each week on the following? ... _____ hours per week\"",
+      "direction_or_units": "hours per week, higher = more; ROTATED: asked on questionnaire Forms A and C only (TR Figure 3.9), so N/A for Form B students",
+      "verified": true
+     },
+     {
+      "name": "INTMAT",
+      "meaning": "Mathematics Interest (WLE index; items ST29Q01, Q03, Q04, Q06)",
+      "quote": "Four items measuring mathematics interest (INTMAT) were used in the Main Survey of PISA 2012 ... All items were reversed so that the higher difficulty corresponds to a higher level of interest.",
+      "quote_source": "Technical Report ch.16, Table 16.9; codebook: \"INTMAT Mathematics Interest Num 8.2 453 828 - 835\"",
+      "direction_or_units": "WLE, OECD mean 0 SD 1, higher = more interest; ROTATED: ST29 on Forms A and B only",
+      "verified": true
+     },
+     {
+      "name": "INSTMOT",
+      "meaning": "Instrumental Motivation for Mathematics (WLE index; items ST29Q02, Q05, Q07, Q08)",
+      "quote": "Four items measuring instrumental motivation for mathematics (INSTMOT) ... All items were reversed, so the higher difficulty corresponds to the higher level of motivation.",
+      "quote_source": "Technical Report ch.16, Table 16.10; codebook: \"INSTMOT Instrumental Motivation for Mathematics Num 8.2 452 820 - 827\"",
+      "direction_or_units": "WLE, OECD mean 0 SD 1, higher = more; ROTATED: ST29 on Forms A and B only",
+      "verified": true
+     },
+     {
+      "name": "MATHEFF",
+      "meaning": "Mathematics Self-Efficacy (WLE index; items ST37Q01-Q08, confidence in eight maths tasks)",
+      "quote": "Eight items measuring mathematics self-efficacy (MATHEFF) ... All items were reversed, so the higher difficulty corresponds to the higher level of confidence.",
+      "quote_source": "Technical Report ch.16, Table 16.12; codebook: \"MATHEFF Mathematics Self-Efficacy Num 8.2 462 857 - 864\"",
+      "direction_or_units": "WLE, OECD mean 0 SD 1, higher = more confident; ROTATED: ST37 on Forms A and B only",
+      "verified": true
+     },
+     {
+      "name": "SCMAT",
+      "meaning": "Mathematics Self-Concept (WLE index; items ST42Q02, Q04, Q06, Q07, Q09)",
+      "quote": "Five items measuring mathematics self-concept (SCMAT) ... All items except ST42Q02 were reversed, so the higher difficulty corresponds to the higher self-concept.",
+      "quote_source": "Technical Report ch.16, Table 16.14; codebook: \"SCMAT Mathematics Self-Concept Num 8.2 475 940 - 947\"",
+      "direction_or_units": "WLE, OECD mean 0 SD 1, higher = higher self-concept; ROTATED: ST42 on Forms B and C only",
+      "verified": true
+     },
+     {
+      "name": "PV1MATH-PV5MATH",
+      "meaning": "five plausible values for mathematical literacy",
+      "quote": "Sixty-five plausible values, five for each of the 13 PISA 2012 scales are included in the PISA 2012 database. PV1MATH to PV5MATH are for mathematical literacy",
+      "quote_source": "Technical Report ch.9; codebook: \"PV1MATH Plausible value 1 in mathematics Num 9.4 500 1150 - 1158\"",
+      "direction_or_units": "PISA scale (mapped to the PISA 2003 maths scale), higher = more; 5 PVs, not 10",
+      "verified": true
+     },
+     {
+      "name": "W_FSTUWT",
+      "meaning": "final student weight",
+      "quote": "The variable W_FSTUWT is the final student weight. The sum of these weights constitutes an estimate of the size of the target population.",
+      "quote_source": "Technical Report p.~398; codebook: \"W_FSTUWT FINAL STUDENT WEIGHT Num 9.4 550 1600 - 1608 1.00-2597.88\"",
+      "direction_or_units": "students represented",
+      "verified": true
+     },
+     {
+      "name": "W_FSTR1-W_FSTR80",
+      "meaning": "80 Fay BRR replicate weights (factor 1.5 / 0.5, so k = 0.5 and var = (1/20) sum (theta_r - theta)^2)",
+      "quote": "A set of 80 replicate estimates ... was formed by multiplying the survey weights from one of the two schools in each stratum by 1.5, and the weights from the remaining schools by 0.5.",
+      "quote_source": "Technical Report ch.8 (Fay's method); codebook: \"W_FSTR1 FINAL STUDENT REPLICATE BRR-FAY WEIGHT1 Num 9.4 551 1609 - 1617\" ... \"W_FSTR80 ... 630 2320 - 2328\"",
+      "direction_or_units": "weights",
+      "verified": true
+     },
+     {
+      "name": "missing codes (items)",
+      "meaning": "7 / 97 / 997 not administered (including by questionnaire rotation), 8 / 98 / 998 invalid, 9 / 99 / 999 missing, by digit width",
+      "quote": "Item level non-response: 9 for a one-digit variable, 99 for a two-digit variable, 999 for a three-digit variable, and so on. ... Not-administered: 7 for a one-digit variable, 97 for a two-digit variables, 997 for a three-digit variable, and so on.",
+      "quote_source": "Technical Report p.399, 'Representing missing data'; ST55Q02 codebook entry lists \"7 N/A\", \"8 Invalid\", \"9 Missing\"",
+      "direction_or_units": "codes",
+      "verified": true
+     },
+     {
+      "name": "QUESTID",
+      "meaning": "which rotated student questionnaire form the student received (1 Form A, 2 Form B, 3 Form C); read by pisa_targets.py since amendment 1 (4 Nov) to put each statistic on the forms that carry its variables; code 3 = Form C is from TR Figure 3.9, the codebook excerpt quoted shows 1 and 2",
+      "quote": "QUESTID Student Questionnaire Num 1. 408 515 - 515 1 StQ Form A ... 2 StQ Form B",
+      "quote_source": "Student codebook; rotation design: Technical Report Figure 3.9 'Questions in the rotated parts'",
+      "direction_or_units": "categorical",
+      "verified": true
+     }
+    ],
+    "unverified": [
+     "missing codes of the 8.2 derived indices (OUTHOURS, INTMAT, INSTMOT, MATHEFF, SCMAT): the codebook prints only the range '... -9999.00'; 9997 N/A / 9998 invalid / 9999 missing is INFERRED from the TR's 'and so on' digit rule and the 997/998/999 labels on six-digit fields; confirm from the SPSS syntax's MISSING VALUES",
+     "OUTHOURS composition: ST57Q02 (guided homework) is asked as 'Out of the time spent in (a)', a subset of ST57Q01; the TR says only 'summing the time spent studying', so whether Q02 is double counted in the sum is not stated",
+     "ST55Q02 (named in the pisa_targets.py docstring as 'reported') is not read by the code; its codebook labels are 1 'I do not attend' to 5 '6 or more hours a week', 7 N/A, 8 Invalid, 9 Missing (ROTATED: Forms A and C)"
+    ],
+    "label_provenance": "self-report indices scaled by the OECD (WLE, OECD mean 0, SD 1); plausible values from the PISA conditioning model",
+    "notes": "ROTATED QUESTIONNAIRE: each student answered the common part plus two of three rotated question sets (TR: 'a rotation with constructs being asked in two of the three forms'). Form A: ST29 (INTMAT, INSTMOT), ST37 (MATHEFF), ST55, ST57 (OUTHOURS); Form B: ST42 (SCMAT), ST29, ST37; Form C: ST57, ST42, ST55 (TR Figure 3.9). So no student carries OUTHOURS, INTMAT/INSTMOT, MATHEFF and SCMAT together: OUTHOURS x INTMAT/INSTMOT/MATHEFF exists only on Form A, OUTHOURS x SCMAT only on Form C, SCMAT x INTMAT/MATHEFF only on Form B. pisa_targets.py's 2012 branch drops every student missing any of them, which (INFERRED from the design, not counted) leaves no student in any country. Analyses must be per pair, on the form that carries it, using QUESTID. FIXED 4 Nov: pisa_targets.py amendment 1 does exactly that (FORMS_2012); it also reads ST57Q01-Q06 (codebook entries not yet quoted here, UNVERIFIED) only to test whether OUTHOURS double counts ST57Q02.",
+    "invariants": []
+   }
+  }
+ ]
+}

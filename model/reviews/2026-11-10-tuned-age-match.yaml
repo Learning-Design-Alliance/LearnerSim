@@ -1,0 +1,490 @@
+# Age matching for the off-age TUNED targets, 2026-11-10 (task B of the tuned-evidence brief).
+# Rule: out/audit/age-match-rule-2026-11-09.md, steps 1-5, applied in order to each target: step 1 (a printed stratum in
+#   the target's own source), step 2 (another source of the same estimand, found by a search fixed in advance) only where
+#   step 1 finds no eligible stratum, step 3 (band = printed 95% interval, or one from printed SE; else NOT-DERIVABLE).
+# Scope: every tuned target whose age_status is not ON (target_registry entries, role tuned): 27 keys (13 PART, 14 OFF).
+# Prior (terms, engines, P(verdict)) committed alone before any search: out/ledger/prior-tuned-age-match-1110.json
+#   (in an earlier commit). Raw hits (titles, years, DOIs, abstracts; every term on every engine) are in the session
+#   working copy (agesearch/hits-*.json), not committed.
+# Engines, in order (PROCESS 25 addendum): (1) learning wiki (#   scripts/mcp_server.py search, every term): hits were general learner-variable and claim pages (e.g.
+#   learner-variable/academic-self-concept, learner-variable/achievement-goal-orientation,
+#   claim/achievement-goals-small-correlations-achievement); no wiki page supplied a source used below. (2) Europe PMC
+#   REST, first 25 per term. (3) ERIC API, first 25 per term. (4) OpenAlex: NOT queried. Its free daily budget for this
+#   network was exhausted ("Insufficient budget", HTTP 429) when the searches began; it resets at 00:00 UTC. Every term
+#   ran on engines 1-3. Crossref and Unpaywall were used only to resolve DOIs and open copies of candidates already found.
+# Refusals, reported and not routed around: lirias.kuleuven.be (connection reset, twice), onlinelibrary.wiley.com and
+#   journals.sagepub.com PDF links (an HTML challenge page instead of the PDF), pedocs.de (connection reset, then refused
+#   by this session's network), www.umich.edu (DNS; the PALS manual was read from public.websites.umich.edu).
+# Blind: read the source side of the 27 entries (citation, locator, population, clause texts), the rule, and the
+#   primary papers named below. No model or simulator value for any of these keys was seen. Not read:
+#   out/ledger/model-map.json, out/discrimination.json, PREREGISTRATION.md, traces/, run outputs.
+# Selection among qualifying candidates: on-age (inside 8-11) first, then the narrowest stratum, then larger N; never
+#   by value. A candidate that would outrank the best open one but whose text is closed makes the verdict NEEDS-PDF
+#   (operational): the rule cannot be applied until it is read. Its citation is in out/audit/articles-needed-2026-11-10.md.
+# Grades: only BF1_context has a new band clause. Graded blind under RULES.md (blind_excerpts.py) by this agent
+#   (Claude) and by the cross-family grader (cross_family_grade.py, openai/gpt-6-sol, read FULL;
+#   reviews/2026-11-10-cross-family-grader-tuned-age.yaml). Reconciled by (one step apart: the weaker).
+
+meta:
+  written_by: agent:tuned-evidence agent (sub-agent of an earlier session; read no model value for these keys)
+  written_at: '2026-11-10T22:05:00Z'
+  prior_file: out/ledger/prior-tuned-age-match-1110.json
+  blind: true
+  verdict_counts:
+    AGE-MATCHED-STRATUM: 1
+    AGE-MATCHED-SOURCE: 0
+    NO-ON-AGE-ESTIMATE: 4
+    NOT-DERIVABLE: 6
+    NEEDS-PDF: 16
+  staged_bands:
+  - BF1_context
+  update_1:
+    written_at: '2026-11-10T23:40:00Z'
+    what: 'David supplied Moller et al. 2020, Newman & Schwager 1995, Penk & Richter 2017, Xia et al. 2022 and Bryant
+            2009 (Nuffield Paper 5). Prior extension_1 committed first. Bryant 2009: no tuned or held-out target cites
+            or needs it; not used, not read further. No new band; no new age_strata (no new source prints strata of a
+            target''s own estimand on its own metric). DC1_near.dir re-graded with two families from Moller 2020: contested
+            stands. Earlier verdicts kept under superseded.'
+    verdict_counts_update_1:
+      AGE-MATCHED-STRATUM: 1
+      NOT-DERIVABLE: 7
+      NEEDS-PDF: 13
+      NO-ON-AGE-ESTIMATE: 6
+
+targets:
+- key: BF1_context
+  step: 1
+  verdict: AGE-MATCHED-STRATUM
+  chosen: Fang et al. 2018, Table 3 'Student age as moderator of the BFLPE', row Primary school
+  citation: 'Fang, J., Huang, X., Zhang, M., Huang, F., Li, Z., & Yuan, Q. (2018). The big-fish-little-pond effect on academic self-concept: A
+    meta-analysis. Frontiers in Psychology, 9, 1569.'
+  doi: 10.3389/fpsyg.2018.01569
+  read: FULL (Europe PMC PMC6124391 fullTextXML)
+  why_the_rule_picks_it: Step 1. Student age is coded primary / middle / high school / college; no stratum inside ages 8-11 is printed, and 'primary
+    school' is the narrowest printed stratum that contains 8.5-10.5 within 6-12 (the rule's own example). No value comparison involved.
+  sample_age: 'primary school; 9 effect sizes from 6 studies (Table 1: Arens & Watermann 2015; Liou 2014 x2; Lohbeck & Moller 2017; Marsh 1984;
+    Roy et al. 2015; Szumski & Karwowski 2015 x2; Thijs et al. 2010)'
+  printed: 'Primary school: k 9, beta -0.21, 95% CI LL -0.29, UL -0.29, Z -4.98***. Middle k 20, -0.28 [-0.35, -0.26]; High k 25, -0.32 [-0.37,
+    -0.20]; College k 2, -0.23 [-0.27, -0.13]'
+  data_quality: 'The printed primary interval [-0.29, -0.29] excludes its own point estimate: a misprint. The interval is computed from the printed
+    beta and Z (SE = 0.21 / 4.98 = 0.0422): [-0.293, -0.127]. The analysis is on Fisher Z, so beta/Z is an approximation at |beta| about .2 (Fisher
+    z(.21) = .213).'
+  bands:
+    size:
+    - -0.3
+    - -0.12
+    dir:
+    - -.inf
+    - -0.13
+  band_rounding: size rounded once outward (-0.293 -> -0.30, -0.127 -> -0.12); dir edge rounded away from the null (-0.127 -> -0.13)
+  age_status_when_adopted: PART
+  age_note_when_adopted: 'stratum ''primary school'' (rule step 1 fallback: contains 8.5-10.5, within 6-12; not inside 8-11)'
+  grades:
+  - clause: dir
+    grader: this agent (Claude)
+    grade: soft
+    codes: []
+    band_adequacy: adequate
+    basis: 'Primary-school beta -0.21, Z -4.98 (p < .001), 9 effect sizes from 6 studies; the interval computed from beta and Z excludes 0. The
+      printed interval is a misprint and the stratum pools primary grades around the model''s ages, so only the direction is secure: soft.'
+  - clause: dir
+    grader: openrouter:openai/gpt-6-sol
+    grade: soft
+    codes: []
+    band_adequacy: adequate
+    record: reviews/2026-11-10-cross-family-grader-tuned-age.yaml
+  - clause: size
+    grader: this agent (Claude)
+    grade: hazy
+    codes:
+    - QUAL
+    band_adequacy: adequate
+    basis: 'The stratum''s printed interval is unusable (LL = UL = -0.29, excluding the point -0.21); the band rests on an SE inferred from Z
+      on the Fisher-Z scale, not on a printed interval. QUAL here: the deciding quantity is misprinted. I2 for the whole set 99.78%.'
+  - clause: size
+    grader: openrouter:openai/gpt-6-sol
+    grade: soft
+    codes: []
+    band_adequacy: adequate
+    record: reviews/2026-11-10-cross-family-grader-tuned-age.yaml
+  grades_reconciled:
+  - clause: dir
+    grade: soft
+    reconciled: agree
+  - clause: size
+    grade: hazy
+    reconciled: 'one step apart: the weaker'
+  note: The live band [-0.35, -0.10] is unchanged; the staged band applies only from a registration that adopts it.
+- key: BF2_ratio
+  step: 1 and 2
+  verdict: NOT-DERIVABLE
+  why: 'The target is a ratio of a contextual to an individual coefficient taken from different meta-analyses; no source prints the ratio, its
+    interval or its SE, in any age stratum. Step 1: Fang 2018 prints a primary stratum for the numerator only; Moller et al. 2009 prints its years-in-school
+    moderation as Q tests without stratum values for the matching paths (Table 5, p. 1150). Step 2 (BFLPE terms): candidates that print both coefficients
+    in one model at primary age, e.g. ERIC EJ1422727 (2024 meta-analysis of individual and school-average achievement on self-concept, open),
+    EJ1325000 (BFLPE development in primary school), EJ1312130 (ability stratification and the BFLPE, grade 4), would give the two coefficients
+    but not an interval for their ratio. A ratio interval would need the coefficients'' covariance.'
+  band: none (rule step 3); the live band and past verdicts unchanged
+  age_status_when_adopted: PART
+- key: DC1_near
+  step: 1 then 2
+  verdict: NEEDS-PDF
+  step1: 'Marsh et al. 2015: two samples aged 14-15, no age stratum. Moller et al. 2020 (cited in the record for direction) is a meta-analysis
+    with elementary and secondary data sets (k 15 elementary for the self-concept correlation, p. 403); whether it prints elementary-stratum near
+    (similar-subject) paths with SE is unread: closed.'
+  step2_candidates_seen: &id001
+  - 'Moller, Zitzmann, Helm, Machts & Wolff 2020, Review of Educational Research 90(3), 376-419, doi 10.3102/0034654320919354 (ERIC EJ1253816):
+    closed (Unpaywall is_oa false); the deciding text'
+  - 'Lohbeck, ERIC EJ1208043, Educational Psychology, doi 10.1080/01443410.2018.1527018 (grade 4, social and dimensional comparison effects):
+    closed'
+  - 'Weidinger, Steinmayr & Spinath 2019, Developmental Psychology, doi 10.1037/dev0000695 (ERIC EJ1212468; elementary, ''no dimensional comparison
+    effects across time''): closed'
+  - 'Schneider, Sparfeldt et al. 2020, Social Psychology of Education, doi 10.1007/s11218-019-09532-3 (ERIC EJ1243942; elementary competence and
+    affect self-concepts): closed'
+  - 'Ehm, Lindberg & Hasselhorn 2014, EJPE, doi 10.1007/s10212-013-0198-x (grades 1-3): not eligible (does not contain ages 8.5-10.5)'
+  band: none until read
+  age_status_when_adopted: false
+  superseded:
+  - update: update_1 (supplied PDFs, 10 Nov)
+    verdict: NEEDS-PDF
+    step2_candidates_seen: *id001
+    step1: 'Marsh et al. 2015: two samples aged 14-15, no age stratum. Moller et al. 2020 (cited in the record for direction) is a meta-analysis
+      with elementary and secondary data sets (k 15 elementary for the self-concept correlation, p. 403); whether it prints elementary-stratum
+      near (similar-subject) paths with SE is unread: closed.'
+  why_update_1: 'Moller et al. 2020 (David''s PDF, read FULL): Table 6 (school type) prints an elementary intercept for all subject pairs pooled
+    (k 15; cross paths Ach1-SC2 -0.10, SE .035; Ach2-SC1 -0.12, SE .036); the near-pair analysis (Table 2: Ve/Ve -0.09 SE .034, -0.11 SE .033;
+    Ma/Ma -0.06, -0.03, SE .034) is not split by school type. So the target''s own sources print no near-path stratum at any age within 6-12 (step
+    1 fails). Step 2 stays open: the closed on-age candidates (Lohbeck 2019; Weidinger et al. 2019; Schneider et al. 2020) are marked library.'
+  contested_dir_regrade:
+    agent_grade: 'contested (Moller 2020 Table 2 verbal near paths significantly negative, maths near paths ns; Marsh 2015 S2 +.048 SE .017, S1
+      -.014 SE .017: the sources disagree on the sign the clause names; AGE)'
+    cross_family: contested, codes AGE, band admits-null (reviews/2026-11-10-cross-family-grader-tuned-age-pdfs.yaml, openai/gpt-6-sol, read FULL)
+    reconciled: contested (agree)
+    outcome: 'not resolved by the full text: it confirms the values the 6 Nov graders cited. The disagreement is real, not a reading gap. What
+      would resolve it: an on-age multi-domain study printing near cross paths with SE, or a ruling that Moller 2020 (k 15 verbal and 14 maths
+      near pairs) outweighs Marsh 2015 (two samples).'
+- key: DC2_far
+  step: 1 then 2
+  verdict: NEEDS-PDF
+  why: as DC1_near; the far (dissimilar-subject) paths are Moller 2020's math-verbal cross paths, for which an elementary-stratum estimate with
+    SE is likely but unread
+  band: none until read
+  age_status_when_adopted: false
+  superseded:
+  - update: update_1 (supplied PDFs, 10 Nov)
+    verdict: NEEDS-PDF
+    why: as DC1_near; the far (dissimilar-subject) paths are Moller 2020's math-verbal cross paths, for which an elementary-stratum estimate with
+      SE is likely but unread
+  why_update_1: 'Moller et al. 2020 (David''s PDF, read FULL) Table 6 elementary cross paths (all subject pairs, mostly dissimilar; two-subject
+    I/E models): Ach1-SC2 -0.10 (SE .035), Ach2-SC1 -0.12 (SE .036). A qualifying step-2 source, but the elementary stratum is wider than the
+    closed grade-4 candidate (Lohbeck 2019), which ranks first under the ordering rule if it prints the cross path; marked library.'
+  provisional_if_closed_candidates_do_not_qualify: 'Moller 2020 elementary: hull of the two printed-SE intervals, [-0.169, -0.031] and [-0.191,
+    -0.049], rounded outward to [-0.20, -0.03]; two-subject I/E paths pooled over pair types, not a multi-domain far-path mean. Not staged.'
+- key: DC2_gap
+  step: 1 then 2
+  verdict: NOT-DERIVABLE
+  why: 'as DC1_near. Note: a near-minus-far difference is printed with an SE only in Marsh 2015 Study 1; if the elementary source prints the two
+    paths but not their difference, this becomes NOT-DERIVABLE'
+  band: none until read
+  age_status_when_adopted: false
+  superseded:
+  - update: update_1 (supplied PDFs, 10 Nov)
+    verdict: NEEDS-PDF
+    why: 'as DC1_near. Note: a near-minus-far difference is printed with an SE only in Marsh 2015 Study 1; if the elementary source prints the
+      two paths but not their difference, this becomes NOT-DERIVABLE'
+  why_update_1: 'Moller et al. 2020 (David''s PDF, read FULL): the elementary stratum pools near and far pairs, so no elementary near-minus-far
+    difference or SE is printed; Table 2''s near-far slopes (Delta beta .08 verbal, .10/.16 maths) are pooled over ages.'
+- key: DC3_far_ratio
+  step: 1 and 2
+  verdict: NOT-DERIVABLE
+  why: a ratio of two path means (far / matching) computed by the record, not printed in any source; no source in the candidates above prints
+    such a ratio or its interval
+  band: none (rule step 3)
+  age_status_when_adopted: false
+- key: DC3_near_ratio
+  step: 1 and 2
+  verdict: NOT-DERIVABLE
+  why: as DC3_far_ratio
+  band: none (rule step 3)
+  age_status_when_adopted: false
+- key: DC4_near_minus_far
+  step: 1 then 2
+  verdict: NEEDS-PDF
+  why: 'self-concept correlations by subject-pair type: Moller 2020 meta-analyses the self-concept correlations of similar and dissimilar subjects
+    with an elementary indicator (Table 6, p. 404, read on 6 Nov for the math-verbal pair only); closed'
+  band: none until read
+  age_status_when_adopted: false
+  superseded:
+  - update: update_1 (supplied PDFs, 10 Nov)
+    verdict: NEEDS-PDF
+    why: 'self-concept correlations by subject-pair type: Moller 2020 meta-analyses the self-concept correlations of similar and dissimilar subjects
+      with an elementary indicator (Table 6, p. 404, read on 6 Nov for the math-verbal pair only); closed'
+  why_update_1: 'Moller et al. 2020 (David''s PDF, read FULL): the self-concept correlation is split by subject similarity (Table 2: dissimilar
+    .08, Ve/Ve .24, Ma/Ma .42) and by school type (Table 6: elementary .23, SE .050, all pairs) but not by both, so no elementary near-minus-far
+    value is printed. Step 2 candidates remain closed (library).'
+- key: G1R_map
+  step: 1 then 2
+  verdict: NEEDS-PDF
+  step1: 'Van Yperen et al. 2014 codes age as a continuous moderator only (Table 7: simple regressions of effect sizes on age, B .12, Z 1.22 for
+    MAp; .12, 1.33 PAp; -.08, -.74 PAv); no stratum. FULL (PMC3974764).'
+  step2_candidates_seen:
+  - 'Hornstra, Majoor & Peetsma 2017, British Journal of Educational Psychology 87(3), doi 10.1111/bjep.12167 (ERIC EJ1160485): grade 5, N 722,
+    achievement goals in mathematics and language with tested achievement; open access per Unpaywall, but the Wiley PDF returned an HTML challenge
+    page. On-age, one grade, the largest N: it decides if it prints goal-achievement correlations'
+  - 'Magi, Lerkkanen, Poikkeus, Rasku-Puttonen & Kikas 2010, Scandinavian Journal of Educational Research (ERIC EJ892867): grades 2-3 then 3-4,
+    N 179, goal orientations and tested maths: closed'
+  - 'Achievement goal profiles in third grade, Journal of Intelligence 2025, 13(9), 108, doi 10.3390/jintelligence13090108 (PMC12470418): N 185,
+    mean age 8.73, open and read. Table ''Descriptive statistics and Pearson correlation coefficients'': mathematics performance with mastery-approach
+    .14, with performance-approach -.04; no performance-avoidance scale (mastery-avoidance instead). Qualifies for G1R_map and G1R_pap only; ranks
+    below Hornstra on N'
+  - 'ERIC EJ1052011 (grade 5, n 81, open): mastery and performance goal orientation as regression predictors; ranks below on N'
+  provisional_if_hornstra_does_not_qualify: 'G1R_map [-0.01, 0.28] (r .14, n 185, Fisher z: -0.004 to 0.280); G1R_pap [-0.19, 0.11] (r -.04: -0.183
+    to 0.105). Not staged.'
+  band: none until read
+  age_status_when_adopted: PART
+- key: G1R_pap
+  step: 1 then 2
+  verdict: NEEDS-PDF
+  why: as G1R_map
+  band: none until read
+  age_status_when_adopted: PART
+- key: G1R_pav
+  step: 1 then 2
+  verdict: NEEDS-PDF
+  why: as G1R_map; the third-grade open study has no performance-avoidance scale, so Hornstra 2017 or Magi 2010 decide
+  band: none until read
+  age_status_when_adopted: PART
+- key: G2_share
+  step: 1 then 2
+  verdict: NO-ON-AGE-ESTIMATE
+  why: 'Baker et al. 2004: one middle-school sample. Step 2 (gaming terms): no qualifying elementary-age source of the observed share of gaming
+    in tutor use. Seen: ED599218 (middle school, motivations and gaming), ED539066 (grades 9-10), EJ1020008 (Philippines comparison, not elementary),
+    ED624076 (detector robustness, not a prevalence by age); the elementary off-task observation studies (EJ1265578, ED500845) code classroom
+    off-task behaviour, not gaming the system.'
+  band: none; live band and past verdicts unchanged
+  age_status_when_adopted: false
+- key: H1_bottom
+  step: 1 then 2
+  verdict: NO-ON-AGE-ESTIMATE
+  why: 'Wood & Wood 1999: one sample aged 14-15. Step 2 (help terms): the only on-age candidate is Newman & Schwager 1995, ''Students'' help seeking
+    during problem solving: Effects of grade, goal, and prior achievement'', American Educational Research Journal 32(2), 352-376 (ERIC EJ511005):
+    grades 3 and 6 by prior achievement; closed, and whether it prints a help-after-error rate per prior-achievement group with SE is unread.
+    Others seen are older or adult tutor studies (EJ1044739 high school; EJ1371788 and ED628284 middle school, hint use by prior knowledge; EJ1190038,
+    EJ880070 higher education).'
+  band: none until read
+  age_status_when_adopted: false
+  superseded:
+  - update: update_1 (supplied PDFs, 10 Nov)
+    verdict: NEEDS-PDF
+    why: 'Wood & Wood 1999: one sample aged 14-15. Step 2 (help terms): the only on-age candidate is Newman & Schwager 1995, ''Students'' help
+      seeking during problem solving: Effects of grade, goal, and prior achievement'', American Educational Research Journal 32(2), 352-376 (ERIC
+      EJ511005): grades 3 and 6 by prior achievement; closed, and whether it prints a help-after-error rate per prior-achievement group with SE
+      is unread. Others seen are older or adult tutor studies (EJ1044739 high school; EJ1371788 and ED628284 middle school, hint use by prior
+      knowledge; EJ1190038, EJ880070 higher education).'
+  why_update_1: 'Newman & Schwager 1995 (David''s PDF, read FULL): grade 3 (mean age 9.0, n 59) and grade 6 (12.1, n 59), high / medium / low
+    achievers by CTBS quartile, adult tutor, 10 problems. The error-contingent measure (ADAP: a wrong answer followed by a process-related request)
+    is a frequency summed over 10 problems (low achievers M 1.33, high .50, pooled over grades; Table 1 is a rotated scan not legible in the text
+    layer), not the proportion of errors followed by help, and no errors-per-group denominator is printed in the text. Different unit and instrument
+    (adult tutor, not a tutor log): it does not qualify. No other on-age candidate was found.'
+- key: H1_top
+  step: 1 then 2
+  verdict: NO-ON-AGE-ESTIMATE
+  why: as H1_bottom
+  band: none until read
+  age_status_when_adopted: false
+  superseded:
+  - update: update_1 (supplied PDFs, 10 Nov)
+    verdict: NEEDS-PDF
+    why: as H1_bottom
+  why_update_1: 'Newman & Schwager 1995 (David''s PDF, read FULL): grade 3 (mean age 9.0, n 59) and grade 6 (12.1, n 59), high / medium / low
+    achievers by CTBS quartile, adult tutor, 10 problems. The error-contingent measure (ADAP: a wrong answer followed by a process-related request)
+    is a frequency summed over 10 problems (low achievers M 1.33, high .50, pooled over grades; Table 1 is a rotated scan not legible in the text
+    layer), not the proportion of errors followed by help, and no errors-per-group denominator is printed in the text. Different unit and instrument
+    (adult tutor, not a tutor log): it does not qualify. No other on-age candidate was found.'
+- key: P2_self_concept
+  step: 1 then 2
+  verdict: NEEDS-PDF
+  step1: 'Moller et al. 2009 (David''s PDF) p. 1152: ''the self-concept correlation is higher for younger students (before Year 7, r = .27) than
+    for middle (between Years 7 and 9, r = .01) and older students (beyond Year 9, r = .09)''; years in school is coded as a continuous moderator
+    (Method, ''Years in school'') and the strata are printed without k, SE or interval: not derivable from the target''s own source.'
+  step2_candidates_seen: &id002
+  - 'Lohbeck 2020, Social Psychology of Education, doi 10.1007/s11218-020-09586-8 (ERIC EJ1273891), open and read: study 1, 366 children aged
+    7-11, grades 2-4; Table 2 latent correlation German self-concept with math self-concept .11 (SE 0.08) and .12 (0.08) in the two groups (inclusive,
+    mainstream classes). Eligible under the fallback (7-11 contains 8.5-10.5, within 6-12)'
+  - 'Lohbeck, ERIC EJ1208043 (grade 4; inside 8-11): closed; would outrank Lohbeck 2020 if it prints the math-verbal self-concept correlation'
+  - 'Wolff, Nagy & Retelsdorf 2019, Journal of Educational Psychology, doi 10.1037/edu0000319 (ERIC EJ1230828; elementary): closed'
+  - 'Wolff, Sticca, Niepel et al. 2021, Journal of Educational Psychology, doi 10.1037/edu0000632 (ERIC EJ1318835): open per Unpaywall at lirias.kuleuven.be,
+    refused (connection reset twice); sample age unread'
+  - 'Moller et al. 2020 (as DC1_near): elementary intercept .23 for the self-concept correlation (Table 6, p. 404, read 6 Nov); SE of the intercept
+    unread; closed. ''Elementary'' is wider than 7-11, so it ranks below Lohbeck 2020'
+  - 'Ehm et al. 2014 (grades 1-3): not eligible'
+  provisional_if_closed_candidates_do_not_qualify: 'Lohbeck 2020 pooled by inverse variance: .115 (SE .057), 95% [0.004, 0.226] -> [0.00, 0.23];
+    latent (the source the target cites is observed). Not staged.'
+  band: none until read
+  age_status_when_adopted: PART
+  superseded:
+  - update: update_1 (supplied PDFs, 10 Nov)
+    verdict: NEEDS-PDF
+    step2_candidates_seen: *id002
+    step1: 'Moller et al. 2009 (David''s PDF) p. 1152: ''the self-concept correlation is higher for younger students (before Year 7, r = .27)
+      than for middle (between Years 7 and 9, r = .01) and older students (beyond Year 9, r = .09)''; years in school is coded as a continuous
+      moderator (Method, ''Years in school'') and the strata are printed without k, SE or interval: not derivable from the target''s own source.'
+    provisional_if_closed_candidates_do_not_qualify: 'Lohbeck 2020 pooled by inverse variance: .115 (SE .057), 95% [0.004, 0.226] -> [0.00, 0.23];
+      latent (the source the target cites is observed). Not staged.'
+  why_update_1: 'Moller et al. 2020 (David''s PDF, read FULL) Table 6: elementary intercept for the self-concept correlation SC1-SC2 0.23 (SE
+    .050), k 15, all subject pairs (mostly maths-L1); secondary 0.09 (SE .018). A qualifying step-2 source (elementary, within 6-12), but it ranks
+    below Lohbeck 2020 (ages 7-11, narrower) and below the closed on-age candidates (Lohbeck 2019 grade 4; Wolff 2019, 2021), which stay library.
+    Moller 2020 is not P2''s own or a sibling source, so its strata do not enter age_strata (age-transport rule 1.5).'
+  moller2020_band_if_chosen: '[0.13, 0.33] (0.23 +/- 1.96 x 0.050 = 0.132 to 0.328)'
+- key: P2-SC
+  step: 1 then 2
+  verdict: NEEDS-PDF
+  why: as P2_self_concept (same source and estimand)
+  band: none until read
+  age_status_when_adopted: PART
+  superseded:
+  - update: update_1 (supplied PDFs, 10 Nov)
+    verdict: NEEDS-PDF
+    why: as P2_self_concept (same source and estimand)
+  why_update_1: 'Moller et al. 2020 (David''s PDF, read FULL) Table 6: elementary intercept for the self-concept correlation SC1-SC2 0.23 (SE
+    .050), k 15, all subject pairs (mostly maths-L1); secondary 0.09 (SE .018). A qualifying step-2 source (elementary, within 6-12), but it ranks
+    below Lohbeck 2020 (ages 7-11, narrower) and below the closed on-age candidates (Lohbeck 2019 grade 4; Wolff 2019, 2021), which stay library.
+    Moller 2020 is not P2''s own or a sibling source, so its strata do not enter age_strata (age-transport rule 1.5).'
+  moller2020_band_if_chosen: '[0.13, 0.33] (0.23 +/- 1.96 x 0.050 = 0.132 to 0.328)'
+- key: RE1
+  step: 1
+  verdict: NEEDS-PDF
+  why: 'Wu et al. 2021 (Educational Psychology Review 33, 1749-1778, doi 10.1007/s10648-021-09600-1) prints a ''childhood'' stratum with an interval
+    (achievement -> self-concept 0.18 [0.15, 0.22], Table 3 and p. 1768, per the 6 Nov full-text verification); whether ''childhood'' (coded by
+    developmental phase, p. 1758) lies within ages 6-12 and contains 8.5-10.5 is unread here: closed (Unpaywall is_oa false). If it does, the
+    verdict is AGE-MATCHED-STRATUM with band [0.15, 0.22].'
+  band: none until read
+  age_status_when_adopted: PART
+- key: RE2
+  step: 1
+  verdict: NEEDS-PDF
+  why: 'as RE1: Wu 2021 childhood self-concept -> achievement 0.06 [0.04, 0.08] (Table 4, p. 1768); Valentine et al. 2004''s age < 11 stratum
+    is read only secondarily and its lower age bound is unknown. If Wu''s childhood stratum qualifies, band [0.04, 0.08].'
+  band: none until read
+  age_status_when_adopted: PART
+- key: RE4_r
+  step: 1 then 2
+  verdict: NEEDS-PDF
+  why: 'Marsh et al. 2024 (PALMA) begins at Year 5, mean age 11.7: no stratum inside 8-11 or containing 8.5-10.5. Step 2: Grygiel et al. 2017
+    (EJPE, doi 10.1007/s10212-016-0300-2, open, read): grades 3 and 5 at ages 10 and 12, general academic self-concept, two-year lag: not eligible
+    (10-12 does not contain 8.5-10.5) and a different lag and construct. Closed on-age candidates: Jansen, Ludtke, Robitzsch et al. 2020 (JEP,
+    doi 10.1037/edu0000448, ERIC EJ1272218; sources of stability of academic self-concept, elementary and secondary samples); ERIC EJ1232470 (self-concept
+    and achievement in elementary school, grade 1 onward).'
+  band: none until read
+  age_status_when_adopted: false
+- key: RE4_coef
+  step: 1 and 2
+  verdict: NOT-DERIVABLE
+  why: the coefficient of SC1 in SC2 ~ SC1 + test1 + test2 is computed by the record from a latent correlation matrix, not printed with an interval;
+    an on-age correlation matrix (if one is found for RE4_r) would again give a computed coefficient without a printed interval
+  band: none (rule step 3)
+  age_status_when_adopted: false
+- key: S1_harvesters
+  step: 1 then 2
+  verdict: NO-ON-AGE-ESTIMATE
+  why: 'Alexandron 2017 and Northcutt 2016: adult MOOC learners. Step 2 (harvest terms): every multiple-account or answer-copying prevalence study
+    found is in higher education or MOOCs (ED596613 MOOC replication; EJ1212477; EJ1343381), or is a psychometric copying index (EJ672382, EJ746446
+    and others); none in children.'
+  band: none; live band and past verdicts unchanged
+  age_status_when_adopted: false
+- key: V8E4_PF2_value_direct
+  step: 1
+  verdict: NOT-DERIVABLE
+  why: 'Step 1 picks Putwain et al. 2019 (Year 6, ages 10-11, mean 10.2, N 586; inside 8-11), the cited source''s on-age part. Read FULL (accepted
+    manuscript, researchonline.ljmu.ac.uk eprint 9602). Table 4: T3 attainment value -> T5 achievement standardised .01, unstandardised -0.03,
+    no SE or interval; text 3.4.3: beta = -.01, p = .983. A p of .983 on a beta printed to two decimals does not give a usable SE. No interval:
+    NOT-DERIVABLE; the target stays PART with the stratum noted.'
+  stratum_noted: Putwain 2019, England Year 6
+  band: none (rule step 3)
+  age_status_when_adopted: PART
+  mapping_update_1: 'Penk & Richter 2017 read FULL (David''s PDF): harness.mismatches[4].source filled (Grade 9; test-importance -> maths test
+    b -0.09, SE 0.04, beta -.05, ns; indirect via effort .13; Appendix B Table B1). Mapping complete; provisional cleared. Age verdict unchanged
+    (NOT-DERIVABLE; Penk is Grade 9).'
+- key: V8E5_effort_on_value_given_sc
+  step: 1 then 2
+  verdict: NEEDS-PDF
+  why: 'Guo et al. 2016: Grade 9 only. Step 2: on-age candidate Kilp-Kabel & Madamurk 2024, ''Expectancies, values, and task persistence can alleviate
+    the negative effects of math anxiety on math performance'', European Journal of Psychology of Education, doi 10.1007/s10212-024-00928-0 (ERIC
+    EJ1450896; grade 5): closed, and whether persistence is the same outcome class as self-reported effort is unread. Others: EJ740638 (Trautwein
+    et al., homework effort grades 5-9: wider than 6-12 and homework-specific), EJ896163 (grades 5-6, profiles).'
+  band: none until read
+  age_status_when_adopted: false
+- key: V8E_ach_to_value
+  step: 1
+  verdict: NOT-DERIVABLE
+  why: 'Garon-Carrier et al. 2016 (Child Development 87(1), 165-175; journal PDF as posted at selfdeterminationtheory.org, read FULL): the Grade
+    2 -> Grade 4 cross-lagged path (ages 8.10 -> 10.14) lies inside 8-11, but Figure 2 prints standardised paths (.09, .14) with significance
+    marks only; no SE or interval anywhere in the text or tables.'
+  stratum_noted: Garon-Carrier 2016, G2 -> G4 path (ages 8.1-10.1)
+  band: none (rule step 3)
+  age_status_when_adopted: PART
+- key: V8E_r_effort_pre
+  step: 1 then 2
+  verdict: NEEDS-PDF
+  why: 'Lei et al. 2018: ages not reported, no stratum. Step 2 (engagement terms) found many on-age candidates, none readable here: Quintero et
+    al. 2022, BJEP, doi 10.1111/bjep.12482 (ERIC EJ1344765; grades 4-5; open per Unpaywall, Wiley returned a challenge page); Xia, Yin & Hu 2022,
+    SAGE Open, doi 10.1177/21582440221134609 (ERIC EJ1363906; Chinese primary students; open, SAGE returned a challenge page); Datu et al. 2025,
+    School Psychology International (EJ1491989; grades 4-5): closed; Guo et al. 2015 JEP (EJ1061913, behavioural engagement and reading): closed.'
+  band: none until read
+  age_status_when_adopted: PART
+  superseded:
+  - update: update_1 (supplied PDFs, 10 Nov)
+    verdict: NEEDS-PDF
+    why: 'Lei et al. 2018: ages not reported, no stratum. Step 2 (engagement terms) found many on-age candidates, none readable here: Quintero
+      et al. 2022, BJEP, doi 10.1111/bjep.12482 (ERIC EJ1344765; grades 4-5; open per Unpaywall, Wiley returned a challenge page); Xia, Yin &
+      Hu 2022, SAGE Open, doi 10.1177/21582440221134609 (ERIC EJ1363906; Chinese primary students; open, SAGE returned a challenge page); Datu
+      et al. 2025, School Psychology International (EJ1491989; grades 4-5): closed; Guo et al. 2015 JEP (EJ1061913, behavioural engagement and
+      reading): closed.'
+  why_update_1: 'Xia et al. 2022 (David''s PDF, read FULL): grades 4-6, ages 9-12, N 1,538; Table 2 r(adaptive engagement, maths final-exam score)
+    .136, n 1,538, correlations not split by grade. Ages 9-12 neither lie inside 8-11 nor contain 8.5-10.5, so it is not eligible. The other on-age
+    candidates (Quintero et al. 2022; Datu et al. 2025; Guo et al. 2015) stay library.'
+- key: V8F_TE1_r_effort_score
+  step: 1 then 2
+  verdict: NO-ON-AGE-ESTIMATE
+  why: 'Eklof 2008 (grade 8), Butler & Adams 2007 (PISA), O''Neil 2004 (grade 12): no stratum inside 8-11. Step 2 (test-effort terms): all self-report
+    test-taking effort studies found are grade 8 or older (EJ773836 TIMSS 2003 grade 8; EJ1131340 grade 9; EJ1024936 TIMSS Advanced; many higher
+    education). The grade-4 hits measure effort from process data (EJ1412256, time-management indicators; EJ1371892, performance decline), a different
+    instrument class.'
+  band: none; live band and past verdicts unchanged
+  age_status_when_adopted: false
+- key: V8F_TE3_effort_given_sc
+  step: 1 then 2
+  verdict: NO-ON-AGE-ESTIMATE
+  why: as V8F_TE1_r_effort_score; no on-age study regresses a test score on self-reported test effort with self-concept controlled
+  band: none; live band and past verdicts unchanged
+  age_status_when_adopted: false
+contested_tuned_clauses:
+- key: DC1_near
+  clause: dir
+  why: 'sources disagree on sign: Moller 2020 near paths negative or ns (verbal-verbal -.09/-.11, maths-science -.06/-.03) vs Marsh 2015 S2 +.048
+    (SE .017)'
+  resolves: Moller 2020 full text (elementary-stratum near paths with SE) and Marsh 2015 Tables 2 and 4 (not in the manuscript), read by a cross-family
+    grader
+- key: RE4_coef
+  clause: dir
+  why: grader A hazy (the regression is not printed), grader B firm (derived from the Table 2 correlation matrix)
+  resolves: a ruling on whether a grader-derived coefficient counts, or a printed autoregressive SC path controlling achievement (Marsh 2024 Table
+    3 in a readable copy), ideally on-age
+- key: V8E2_r_sc_pre
+  clause: dir
+  why: grader A firm from TIMSS 2015 grade 4; grader B hazy without reading TIMSS or Putwain
+  resolves: a cross-family grade given the TIMSS 2015 Exhibit 15.9 / 2011 Exhibit 6 text read in this pass (r positive in every country, medians
+    .41 and .36) and Putwain 2019 Table 3
+- key: V8E6_VS6_within_ar
+  clause: dir
+  why: same Paschke 2025 Table 5 evidence; A firm, B hazy (one of nine paths has p .185; model choice)
+  resolves: a third, cross-family blind grade on Paschke 2025, or David's ruling on whether one non-significant path among nine positive ones
+    keeps a direction clause from firm
+- key: V8F_TE1_r_effort_score
+  clause: dir
+  why: A firm (Eklof .25; Penk 2014), B hazy (O'Neil r .10 ns; Butler & Adams country level)
+  resolves: an on-age self-report test-effort study (none found, V8F_TE1 block above) or a cross-family third grade on the same papers
+- key: V8F_TE3_effort_given_sc
+  clause: dir
+  why: A firm (Penk 2014 b 19.64, SE 1.33), B hazy (older samples, effort-score units)
+  resolves: a cross-family third grade on Penk 2014 and Eklof 2008, or an on-age source (none found)

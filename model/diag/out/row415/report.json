@@ -1,0 +1,102 @@
+{
+ "BESIDE": {
+  "E1": {
+   "g_r5off": 0.3039380403316775,
+   "g_rel": 0.31665161921485224,
+   "shift_rel_minus_r5off": 0.012713578883174759
+  },
+  "E2": {
+   "g_r5off": 0.24615460189728458,
+   "g_rel": 0.3062788144728477,
+   "shift_rel_minus_r5off": 0.060124212575563135
+  },
+  "E3": {
+   "g_r5off": -0.4404485256407352,
+   "g_rel": -0.5221713125209304,
+   "shift_rel_minus_r5off": -0.08172278688019519
+  },
+  "E6": {
+   "g_r5off": 0.029570535605550473,
+   "g_rel": 0.04703601452578982,
+   "shift_rel_minus_r5off": 0.01746547892023935
+  },
+  "E7": {
+   "g_r5off": -0.011866185633956366,
+   "g_rel": -0.004535667173668484,
+   "shift_rel_minus_r5off": 0.007330518460287882
+  },
+  "E8": {
+   "g_r5off": -0.111273948892998,
+   "g_rel": -0.07831325731763343,
+   "shift_rel_minus_r5off": 0.032960691575364576
+  },
+  "E9": {
+   "g_r5off": 0.002700521941532757,
+   "g_rel": 0.0410665310526886,
+   "shift_rel_minus_r5off": 0.03836600911115584
+  }
+ },
+ "D": {
+  "digest_h": "79d2d478eab32bead781492196761247ed350666f3f597e2b1a50148d648aa95",
+  "digest_plain": "79d2d478eab32bead781492196761247ed350666f3f597e2b1a50148d648aa95",
+  "same_digest": true
+ },
+ "FH": {
+  "patterns_flags_in_H_job": null,
+  "patterns_flags_in_plain_job": null
+ },
+ "FM": {
+  "differs": [
+   "V8E2",
+   "V8E2_PSI",
+   "V8E4",
+   "V8E5",
+   "V8F",
+   "V8F_BI",
+   "V8F_BV",
+   "V8F_CA",
+   "VALUE_UNITS"
+  ]
+ },
+ "M": {
+  "allowed_values": {},
+  "design_sets_at_A": [],
+  "differs": [],
+  "differs_not_allowed": [],
+  "n_compared": 576,
+  "patterns_flags_A": null,
+  "patterns_flags_T": {
+   "HARNESS_1101": 1,
+   "HARNESS_1101B": 1,
+   "HARNESS_1104": 1
+  }
+ },
+ "S1": {
+  "differs_from_world": {},
+  "r5": {
+   "V8E2": "1",
+   "V8E2_PSI": "0.0",
+   "V8E4": "1",
+   "V8E5": "1",
+   "V8F": "1",
+   "V8F_BI": "0.40",
+   "V8F_BV": "0.0",
+   "V8F_CA": "0.30",
+   "VALUE_UNITS": "1"
+  },
+  "r5_not_in_rel": {}
+ },
+ "clone_commit": "ae4d8811911a3e2515a61f7799dfccb878cbd156",
+ "floor": {
+  "FD": true,
+  "FH": true,
+  "FM": true,
+  "FN": true,
+  "S1": true
+ },
+ "verdicts": [
+  "ROW 415: FLOOR PASS",
+  "ROW 415: TARGETS AND ADVICE READ THE SAME MODEL (576 world constants identical; H cannot reach the advice: patterns not imported)",
+  "ROW 415 BESIDE: R5 reaches the advice readout at seed 0 (E1 +0.013, E2 +0.060, E3 -0.082, E6 +0.017, E7 +0.007, E8 +0.033, E9 +0.038)"
+ ]
+}

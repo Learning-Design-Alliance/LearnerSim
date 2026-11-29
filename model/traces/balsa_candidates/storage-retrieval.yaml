@@ -1,0 +1,25 @@
+# Balsa prototype candidate (PLAYBOOK 5d rig 0): the memory trio's storage/retrieval rival, written as graph edits
+# on the P3 event graph (balsa.py configuration p3: one first-return event after a failure, exposed or not).
+# Screen: python3 balsa.py --screen traces/balsa_candidates/storage-retrieval.yaml
+#
+# Known outcome (traces/p3_misclassification.md): on the first-return retention contrast this rival equals
+# the trio exactly (the first return precedes any relearning gain, and with no study gain at the exposure there is
+# nothing for storage strength to multiply). The screen must report it indistinguishable from the trio on
+# P3_first_return and separable only through relearning (P3_second_return: savings); against power-no-floor it
+# differs (that rival has no path from exposure at all).
+#
+# Screen result (4 Nov 2026): PASS (go to rig 1), magnitude only. Equivalent to the trio in sign and in every
+# implication the rig reads (the same single path from exposure to first-return accuracy; storage feeds only the
+# relearning gain), separable from it only by the size of the second-return (savings) contrast; separable from
+# interference by an implication (first-return accuracy independent of other components' new learning in the gap,
+# given the gap, holds here and fails there) and from power-no-floor and the current form by sign (they have no
+# path from exposure). Never take it to data on P3's first return as if that could separate it from the trio.
+id: storage-retrieval
+describes: rival of memory-forgetting (mechanisms.yaml rivals[storage-retrieval], switch MEM_SAV)
+graph: p3
+edits:
+  - {op: node, id: S, kind: state, observed: false}       # storage strength: past gains, never decays
+  - {op: add, from: hist, to: S, sign: "+", mech: memory-forgetting, coef: null}
+  - {op: add, from: peak_e, to: S, sign: "+", mech: memory-forgetting, coef: null}
+  - {op: add, from: S, to: relearn, sign: "+", mech: memory-forgetting, coef: SAV_K}   # x (1 + SAV_K S / L) while theta < peak
+against: [current, memory-forgetting/power-no-floor, memory-forgetting/interference, memory-forgetting/current]

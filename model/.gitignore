@@ -1,0 +1,20 @@
+traces/effort_state_rig/whole-*.npy
+
+# per-run files written while a run is in progress; the worker commits its aggregates at the end (git add -f for any per-run file it keeps)
+out/rival-coupling-cc/runs/
+out/rival-coupling-fadeout/runs/
+out/rival-coupling-widebox/runs/
+out/rival-coupling-widebox/markers/
+out/size-invariance/runs/
+out/phase-selfcheck/runs/
+out/discrimination-v2/runs/
+out/discrimination-v2/logs/
+out/spacing-p8/runs/
+out/spacing-p8/markers/
+out/rival-attribution-rc/runs/
+out/rival-attribution-rc/markers/
+out/judgement-screen/runs/
+out/judgement-screen/logs/
+
+# flight 2 secondary rivals (A12.4 item 7): half-B per-row predictions never go through git
+out/sealed/flight2-secondary-rivals/rows/

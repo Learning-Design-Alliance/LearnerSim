@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+# run outputs (regenerated; the fast tier writes here)
+model/out/patterns-*.json
+model/out/audit/iafm-floor*.json
+checks/out/
+# generated in CI and locally by model/subsystems.py --export (2 MB; over the namecheck size limit)
+model/out/ledger/subsystems.json
+
+# the name check's rule file is kept privately (tools/namecheck.py); never commit it
+tools/namecheck-patterns.txt
+namecheck-patterns*.txt

@@ -1,0 +1,56 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-19 13:32:27.383572453 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-19 13:32:27.498592446 +0000
+@@ -925,6 +925,9 @@
+ #          curriculum lesson set knowledge and half-life the same way. 0: case_lesson as before (build-time half-life).
+ HELP_OK_SPLIT = 0
+ LESSON_ONE_PATH = 0
++# Fix-queue row 10's world switch (diag/row219_r102_reads.py; NOT REGISTERED; 0 = HEAD bit for bit). On (1): every
++# restudy() call also studies one practice item per learner (see _r10_wrap), as a working note not in this repository does.
++R10_RESTUDY_ITEM = 0
+ 
+ # (fixstage port: H1 row 50's GOAL_SCALE_GB = -1.0 dropped; main's GOAL_SCALE_GB, a multiplier on GOAL_SCALE at 1.0,
+ # landed 12 Nov and is kept, with the goal-behaviour lines in main's form.)
+@@ -3601,6 +3604,28 @@
+ 
+ lessons, case_lesson, restudy = _r56_wrap(lessons), _r56_wrap(case_lesson), _r56_wrap(restudy)  # noqa: F811
+ lessons, case_lesson, restudy = _g9_wrap(lessons), _g9_wrap(case_lesson), _g9_wrap(restudy, 3)  # noqa: F811 (3: a restudy pass)
++
++
++def _r10_wrap(fn):
++    """Row 10 (R10_RESTUDY_ITEM): after the restudy and every wrapper above, one practice item per learner on k is
++    studied (short_item, as practice draws it): study stability and last_seen; returns the items. Which item, and one
++    item per restudy, are the evaluator workaround's APPROXIMATION, not a sourced rule. A caller that already passed
++    item_memory=True is left as it is."""
++    def wrapped(w: World, idx, k, *a, **kw):
++        r = fn(w, idx, k, *a, **kw)
++        if not R10_RESTUDY_ITEM or kw.get("item_memory") or (len(a) > 0 and a[0]):
++            return r
++        idx = np.asarray(idx)
++        cal = calendar(w.day)
++        item = short_item(w, np.full(len(idx), k))
++        update_stability(w, idx, item, None, np.zeros(len(idx)), cal, study=True)
++        w.last_seen[idx, item] = cal
++        return item
++    wrapped.__name__, wrapped.__doc__ = fn.__name__, fn.__doc__
++    return wrapped
++
++
++restudy = _r10_wrap(restudy)  # noqa: F811 (outermost: the workaround ran after W.restudy and its wrappers)
+ _G9_FORMS = {}
+ # ---- G9 forms
+ # F1: storage vs retrieval strength (Bjork & Bjork 1992; constants by diag/g9_memory.py's rule)
+--- a/studies/simulation/whole-model/evaluator/workarounds.py	2026-11-19 13:32:27.419726892 +0000
++++ b/studies/simulation/whole-model/evaluator/workarounds.py	2026-11-19 13:32:27.498885737 +0000
+@@ -163,8 +163,11 @@
+ 
+ # ------------------------------------------------------------------------------------------------ (c) restudy
+ def restudy(W, w, idx, k, scale=None):
+-    """W.restudy on component k, plus study stability on one practice item per learner (APPROXIMATION)."""
++    """W.restudy on component k, plus study stability on one practice item per learner (APPROXIMATION). Under
++    world.py's R10_RESTUDY_ITEM (fix-queue row 10) W.restudy does both itself."""
+     idx = np.asarray(idx)
++    if getattr(W, "R10_RESTUDY_ITEM", 0):
++        return W.restudy(w, idx, k) if scale is None else W.restudy(w, idx, k, scale=scale)
+     if scale is None:
+         W.restudy(w, idx, k)
+     else:

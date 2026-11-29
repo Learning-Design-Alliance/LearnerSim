@@ -1,0 +1,793 @@
+"""
+The whole learner model as one simulator, for the Phase 1 pattern check (PREREGISTRATION.md).
+
+Every equation of the learner model's specification is here once, so that the patterns in
+`patterns.py` emerge from one world rather than from a model built for each. No corpus is read.
+
+**Learners.** Capacity b (working memory and speed: develops with age, is not learned), traits pi
+(conscientiousness), home h, out-of-school familiarity x with three kinds of setting, and for each of
+48 components a stable level theta, below a limit. Six domains of eight components: maths, science,
+verbal, history are taught; chess and typing are isolated and used only by the far-transfer branch.
+Each learner also has per-domain self-concept beta and value v, a daily state tau, item memory (a
+fast trace lasting days and a slow trace built by successful retrieval), and chunks.
+
+**Domains overlap through membership, not nesting.** Omega (components x domains) puts each
+component in its own domain and some in others: three science components also in maths (quantitative
+tools), three history components also in verbal (reading sources), and argument components shared by
+science and history. Coupling is M = scale * (Omega Omega^T + M0) with a zero diagonal and spectral
+radius C_COUPLING; M0 is a weak coupling among all components (shared processes).
+
+**Growth (mutualism).** At rest mutualism gives theta = K + M theta (van der Maas et al. 2006), so
+each component grows towards an effective limit L = K + M theta: its own limit K raised by the levels
+of the components it is coupled to. Growth per school day is intrinsic r * theta * (1 - theta/L) plus
+practice; forgetting acts only while a component is unused (v4). Ability enters a response on a log scale, A(theta) = 1.6 log(theta/0.6),
+because levels at rest can sit several times above K when coupling is strong.
+
+**Practice.** Each attempt trains the components the item needs, by G * effort * exp(-GAMMA_L *
+overload) * (1 - theta/L). Overload = unautomated elements + 0.3 * automated elements - capacity.
+High assistance removes two unautomated elements (worked steps) but halves practice on elements the
+learner has already automated (redundant reading in place of practice).
+
+**Chunks.** Tasks bind components in hyperedges. When every component of a hyperedge is past
+CHUNK_LEVEL of its limit and the learner has practised them together CHUNK_COUNT times, they become
+one element for that learner: the item then poses one automated element and its level is their mean.
+
+**Response.** eta = A(C) - delta + memory + idiosyncratic(learner, item) + ZETA * tau -
+GAMMA_R * overload + context familiarity (rich tasks) + support, with C = 0.5 min + 0.5 mean over the
+item's elements at the learner's grain. A very low tau is a rapid guess (p = 0.25, no learning).
+
+**Beliefs.** Weekly, self-concept moves towards the learner's standing in their class in that domain
+and away from their standing in other domains (internal/external comparison); value follows
+self-concept; effort follows value, conscientiousness and the class's incentives.
+
+**Platform.** Each school day, in each taught domain: two attempts, two more if yesterday's accuracy
+was below 0.55 (a mastery policy), plus optional attempts that rise with conscientiousness. A
+component is introduced every 45 school days; 70% of short practice is on the newest, 30% review; a
+composite item is chosen 30% of the time once its hyperedge is taught.
+
+Parameters are set by judgement before the first run (v0) and are not tuned to the patterns.
+
+**v1 structural changes** (each prompted by a v0 failure; see README):
+- Lessons. When a component is introduced, each learner learns from the lesson before practising, by
+  G_LESSON * rate * (L_k / mean L_k) * (1 - theta/L): what they already know in coupled components
+  prepares them to learn it (prompted by P1 and P2: v0 had no way for existing knowledge to help
+  learning something new).
+- Learning rate. rate = exp(RATE_B * b + RATE_V * mean value) scales lesson and practice gains:
+  capacity sets how fast expertise is gained (Stern 2017), and motivation, which follows self-concept,
+  lets a learner's standing drift (prompted by P7b: in v0 old data predicted as well as recent).
+- Elements inside a component. An unmastered component poses 1 + E_INNER * (1 - theta/L) elements,
+  as in a separate study (prompted by P4: in v0 a novice was never overloaded).
+
+**v2 structural changes** (each prompted by a v1 failure; see README):
+- Self-concept compares by distance (dimensional comparison theory, Moller & Marsh 2013): a learner
+  contrasts each taught domain with the other family (maths and science against verbal and history)
+  and assimilates with its near partner (prompted by P2: with four subjects compared equally, maths
+  and verbal self-concepts both subtracted science and history and so moved together).
+- State that day persists. Effort has a learner-level part that carries over from day to day with a
+  half-life of STATE_HALF_LIFE school days (fatigue, other priorities, threat last for days), beside
+  the daily part (prompted by P7b and P8: with independent days nobody's standing drifted).
+- Settings are many. Each rich task is set in its own setting, and each learner has their own
+  experience of each of N_SETTINGS settings (prompted by P5: a rich task averages many components,
+  so component levels alone cannot make person x task large).
+
+**v3 structural changes** (each prompted by a v2 failure; see README):
+- Task-class knowledge. Each learner knows how to do each of N_TASK_CLASSES kinds of whole task (the
+  procedure, materials and how the parts fit): psi, standard normal at the start (experience outside
+  school), growing only by doing whole tasks of that class, one class a week. It acts as a chunked
+  schema for the task: it scales the unautomated elements a rich task poses by 2 / (1 + exp(psi))
+  (v3b; v3 added psi to the score directly and left load, a person-level term, dominating). A long task can also take an early wrong turn,
+  with a chance that falls as the learner's level and task-class knowledge rise (prompted by P5).
+- Mixed strategies. A learner uses the chunked strategy on a composite item with probability
+  s = 1 / (1 + exp(-8 (readiness - 1))), readiness = (lowest share of limit / CHUNK_LEVEL) *
+  min(1, practice together / CHUNK_COUNT); the chunk counts as formed when s first reaches 0.5
+  (prompted by P10: an instant switch has no period of mixed performance).
+- Retrieval effort (v3; replaced by stability in v4). A successful retrieval adds MEM_SLOW_MAX * (1 - p) to the durable item trace, p
+  being the chance it would succeed, so hard retrievals build lasting memory and easy repeats build
+  little; restudy adds MEM_STUDY * (1 - p) (Pyc & Rawson 2009; prompted by P7a and P9).
+- Engagement episodes. A learner-level engagement state with a half-life of ENGAGE_HALF_LIFE weeks
+  moves both effort and learning rate (prompted by P7b and P8: standing still did not drift).
+
+**v4 forgetting, from the programme's evidence and a literature review**
+(a literature note, H2-forgetting-literature.md):
+- Item memory has two stores. A short boost MEM_FAST fading with e-folding MEM_FAST_DAYS (its setting's reason joins when its source study is
+  published, D0004), and a
+  stability S in days with power-law retrievability R = (1 + F t / S)^-C (FSRS form, R(S) = 0.9). A
+  first successful retrieval sets S = S0; each later success multiplies S by
+  1 + G_STAB * S^-S_EXP * (exp(R_EFF * (1 - p)) - 1), p being the chance it would succeed, so easy
+  repeats add little and effortful ones add much (FSRS; Pyc & Rawson 2009); a failure halves S. In skill
+  items the durable store adds at most MEM_DUR logits: the lasting gain from practice lives in the
+  component, not the item. The v0-v3 slow trace (MEM_SLOW_*) is gone.
+- Components forget only while unused. The learned gain above a floor shrinks hyperbolically with
+  calendar days since the component was last practised or taught, losing half in KC_HALF days (about
+  6.5 months: Tatel & Ackerman 2025); the floor is the higher of the starting level and FLOOR_FRAC of the
+  highest level reached. The v0-v3 flat FORGET per school day is gone.
+- The domain level has no decay of its own; it follows its components. A summer break of SUMMER_DAYS
+  calendar days separates the two school years.
+
+**v5a: cognitive core** (V5-DESIGN.md parts A-E; reviews I3 and J3; patterns registered first):
+- Response times. Each attempt takes seconds from its route: worked out (a base plus time per
+  element, falling with practice on the component) or the chunked route (fast); low effort shortens
+  it (rushing); a rapid guess takes 2-5 s; a hint adds time.
+- Transitions as a second route. Each learner-hyperedge is undiscovered until a discovery event, whose
+  chance per composite attempt rises with readiness and after a failure (an impasse). After discovery
+  the chunked route is chosen with probability pK, which takes over logistically with use; the new
+  route starts less accurate (proficiency PROF0, rising with use), so its arrival can dip performance.
+  A chunk counts as formed when pK reaches 0.5.
+- Attachment. A lesson attaches to anchors: coupled components weighted by how recently they were
+  used. The lesson is encoded with probability ENC_FLOOR + (1 - ENC_FLOOR) * sigmoid(ENC_K (A -
+  ENC_MID)); an unencoded lesson gives G_UNANCHORED of the gain; anchored knowledge forgets more
+  slowly (half-life KC_HALF * exp(BETA_LAMBDA (A - ENC_MID))).
+- Misconceptions. MIS_PER_DOMAIN components per taught domain carry an intuitive misconception, held
+  by MIS_PREV of learners at a strength mu. On a trap item the misconception answers instead of the
+  correct schema with probability sigmoid(MIS_K (mu - share of limit)); feedback on a trap error
+  weakens mu in proportion to the correct schema's strength, never below MIS_FLOOR of its peak. A
+  lesson met with a stronger misconception than anchor strengthens the misconception (a hybrid) and
+  halves the lesson's gain.
+- Task profile. Each item has extraneous elements (adding load), a format (multiple choice has a
+  guessing floor of 0.25) and, on misconception components, may be a trap.
+- Zone of proximal development. Before answering, a learner may ask for a hint when success looks
+  unlikely; a hint removes two unautomated elements, supplies knowledge worth HINT_BOOST logits (v5a2:
+  in v5a a hint only lowered load, and hint-only AI did not raise practice) and keeps HINT_GEN of the learning; a hinted
+  attempt that still fails ends in a bottom-out answer, which teaches nothing. AI support (for the
+  registered experiment): answer-giving (correct 95% of the time, no learning) or hint-only (as a hint).
+
+**v5b: goals behind behaviours** (V5-DESIGN.md parts F-G; review I2; patterns registered first):
+- Each learner has, per domain, four achievement goals: mastery-approach, performance-approach,
+  performance-avoidance, work avoidance. Each is a stable part (correlated across goals, shared across
+  domains with a domain deviation) plus a weekly state. A week of low standing in class lowers
+  mastery-approach and raises performance-avoidance; the class's mastery and performance climates
+  pull the goals; classmates' work avoidance spreads.
+- Goals act through behaviour: effort rises with mastery and falls with work avoidance; help requests
+  rise with mastery and fall with performance-avoidance; gaming comes in bursts (mean GAME_BURST
+  attempts) started by low value for the domain, frustration and low prior level, not by
+  performance goals; careless errors strike on automated skills, more under performance-approach;
+  assigned work is left undone with work avoidance and performance-avoidance, less with mastery;
+  answer harvesting (answering wrong on purpose to be shown the answer) rises with work avoidance and
+  performance-approach and falls with mastery. Gamed and harvested attempts teach nothing.
+"""
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, field
+
+import numpy as np
+
+# ---- parameters (v0, set before any run) ----
+N_LEARNERS = 1500
+CLASS_SIZE = 25
+N_DOMAINS, PER_DOMAIN = 6, 8
+TAUGHT = (0, 1, 2, 3)
+MATHS, SCIENCE, VERBAL, HISTORY, CHESS, TYPING = range(6)
+K = N_DOMAINS * PER_DOMAIN
+ITEMS_PER_COMP = 20
+DAYS_PER_COMP = 45
+SCHOOL_DAYS = 360
+C_COUPLING = 0.80
+M0 = 0.08
+R_INTRINSIC = 0.002
+G_PRACTICE = 0.04
+MEM_DUR = 0.3
+FSRS_C, FSRS_F = 0.5, 19 / 81
+S0, G_STAB, S_EXP, R_EFF, FAIL_FRAC, STUDY_FRAC = 1.0, 3.0, 0.17, 0.8, 0.5, 0.2
+KC_HALF, FLOOR_FRAC = 195.0, 0.5
+SUMMER_DAYS, SUMMER_AT = 84, 180
+GAMMA_L = 0.6
+GAMMA_R = 0.5
+ZETA = 0.4
+MEM_FAST, MEM_FAST_DAYS = 1.2, 1.2
+IDIO_SD = 0.35
+CHUNK_LEVEL, CHUNK_COUNT = 0.70, 25
+AUTOMATED = 0.75
+HYPER = ((0, 1), (1, 2, 3), (3, 4), (4, 5, 6), (5, 6, 7))
+COMPOSITE_ITEMS = 10
+RHO_SELF, KAPPA_SELF, RHO_VALUE = 0.10, 0.15, 0.05
+SUPPORT = 0.8
+G_LESSON = 0.35
+RATE_B, RATE_V = 0.3, 0.3
+E_INNER = 3.0
+KAPPA_NEAR = 0.05
+STATE_SD, DAILY_SD, STATE_HALF_LIFE = 0.45, 0.45, 10
+N_SETTINGS = 24
+FAMILY = {MATHS: SCIENCE, SCIENCE: MATHS, VERBAL: HISTORY, HISTORY: VERBAL}
+CONTEXT_SD = 0.6
+N_TASK_CLASSES = 12
+G_TASK = 0.10
+CASCADE = 1.0
+ENGAGE_SD, ENGAGE_HALF_LIFE = 0.3, 8
+# v5a
+DISC_H0, DISC_K, IMPASSE, TAKEOVER, PK0, PROF0, PROF_RATE = 0.05, 8.0, 1.0, 0.12, 0.10, 0.60, 0.05
+RT_BASE, RT_PER_ELEM, RT_CHUNK, RT_SPEED, RT_SD, RT_HINT = 4.0, 3.0, 3.0, 40.0, 0.3, 15.0
+MIS_PER_DOMAIN, MIS_PREV, TRAP_SHARE, MIS_K, MIS_GROW, MIS_CORRECT, MIS_FLOOR = 3, 0.7, 0.4, 4.0, 0.15, 0.15, 0.3
+ENC_FLOOR, ENC_K, ENC_MID, G_UNANCHORED, ACT_DAYS, BETA_LAMBDA = 0.3, 8.0, 0.3, 1 / 8, 10.0, 1.0
+EXT_PROBS, MC_SHARE = (0.6, 0.3, 0.1), 0.6
+HELP_PROP, HINT_GEN, HINT_REMOVES, HINT_BOOST = 0.5, 0.8, 2, 1.0
+NONE, HINT, ANSWER_AI, HINT_AI = 0, 1, 2, 3
+# v5b
+MAP, PAP, PAV, WA = range(4)
+GOAL_CORR = np.array([[1, .3, 0, -.3], [.3, 1, .4, 0], [0, .4, 1, .2], [-.3, 0, .2, 1]])
+GOAL_DOMAIN_SD, GOAL_FAIL, GOAL_DECAY, GOAL_CLIMATE, WA_SPREAD = 0.5, 0.08, 0.10, 0.05, 0.05
+GAME_BASE, GAME_VALUE, GAME_FRUST, GAME_PRIOR, GAME_BURST = -5.5, 0.8, 2.0, 0.6, 4.5
+CARELESS, CARELESS_PAP = 0.03, 0.3
+SKIP_BASE, SKIP_WA, SKIP_PAV, SKIP_MAP = -3.5, 0.8, 0.6, 0.5
+HARV_BASE, HARV_WA, HARV_PAP, HARV_MAP = -6.0, 1.0, 0.6, 0.8
+HELP_MAP, HELP_PAV = 0.4, 0.5
+
+
+def comp(d: int, q: int) -> int:
+    return d * PER_DOMAIN + q
+
+
+def calendar(day: int) -> int:
+    return day + 2 * (day // 5) + (SUMMER_DAYS if day >= SUMMER_AT else 0)
+
+
+def retrievability(S, t):
+    return np.where(S > 0, (1 + FSRS_F * np.maximum(t, 0) / np.maximum(S, 1e-6)) ** -FSRS_C, 0.0)
+
+
+@dataclass
+class World:
+    rng: np.random.Generator
+    b: np.ndarray
+    pi: np.ndarray
+    h: np.ndarray
+    x: np.ndarray
+    cls: np.ndarray
+    incentive: np.ndarray
+    k_tilde: np.ndarray
+    theta: np.ndarray
+    beta: np.ndarray
+    value: np.ndarray
+    M: np.ndarray
+    omega: np.ndarray
+    delta_item: np.ndarray
+    idio: np.ndarray
+    last_seen: np.ndarray
+    stab: np.ndarray
+    rev_day: np.ndarray
+    hyper: list
+    chunked: np.ndarray
+    together: np.ndarray
+    chunk_day: np.ndarray
+    yesterday_acc: np.ndarray
+    state: np.ndarray
+    week_correct: np.ndarray
+    week_n: np.ndarray
+    day: int = 0
+    log: dict = field(default_factory=dict)
+    psi: np.ndarray = None
+    engage: np.ndarray = None
+    last_prac: np.ndarray = None
+    peak: np.ndarray = None
+    theta0: np.ndarray = None
+    decay_cal: int = 0
+    # v5a
+    disc: np.ndarray = None
+    disc_n: np.ndarray = None
+    pK: np.ndarray = None
+    prof: np.ndarray = None
+    last_fail: np.ndarray = None
+    mis: np.ndarray = None
+    mis_peak: np.ndarray = None
+    half: np.ndarray = None
+    prac_n: np.ndarray = None
+    item_ext: np.ndarray = None
+    item_mc: np.ndarray = None
+    item_trap: np.ndarray = None
+    mis_comps: tuple = ()
+    # v5b
+    goal_trait: np.ndarray = None
+    goal_state: np.ndarray = None
+    climate: np.ndarray = None
+    gaming: np.ndarray = None
+    assigned: np.ndarray = None
+    skipped: np.ndarray = None
+
+    def limit(self):
+        return self.k_tilde + self.theta @ self.M.T
+
+    def capacity(self):
+        return 3.0 + 0.8 * self.b + 0.25 * self.day / 180
+
+
+def build(seed: int = 0) -> World:
+    rng = np.random.default_rng(seed)
+    n = N_LEARNERS
+    b, pi, h = rng.normal(size=n), rng.normal(size=n), rng.normal(size=n)
+    x = rng.normal(size=(n, N_SETTINGS))
+    order = np.argsort(h + rng.normal(scale=1.0, size=n))
+    cls = np.empty(n, int)
+    cls[order] = np.arange(n) // CLASS_SIZE
+    incentive = rng.normal(scale=0.3, size=cls.max() + 1)
+
+    omega = np.zeros((K, N_DOMAINS))
+    for d in range(N_DOMAINS):
+        omega[comp(d, 0):comp(d, 0) + PER_DOMAIN, d] = 1.0
+    for q in (0, 1, 2):
+        omega[comp(SCIENCE, q), MATHS] = 0.5
+        omega[comp(HISTORY, q), VERBAL] = 0.6
+    for q in (6, 7):
+        omega[comp(SCIENCE, q), HISTORY] = 0.3
+        omega[comp(HISTORY, q), SCIENCE] = 0.3
+    raw = omega @ omega.T + M0
+    np.fill_diagonal(raw, 0.0)
+    M = raw * C_COUPLING / max(abs(np.linalg.eigvals(raw)))
+
+    k_tilde = np.exp(0.25 * b[:, None] + 0.15 * h[:, None] + 0.2 * rng.normal(size=(n, K)))
+    theta = 0.12 * k_tilde * np.exp(0.2 * h[:, None])
+    beta = 0.3 * rng.normal(size=(n, 1)) + 0.5 * rng.normal(size=(n, N_DOMAINS))
+    value = beta.copy()
+
+    comp_offset = rng.normal(scale=0.3, size=K)
+    n_short = K * ITEMS_PER_COMP
+    hyper = [(d, tuple(comp(d, q) for q in e)) for d in TAUGHT for e in HYPER]
+    n_items = n_short + len(hyper) * COMPOSITE_ITEMS
+    delta_item = np.concatenate([np.repeat(comp_offset, ITEMS_PER_COMP) + rng.normal(scale=0.6, size=n_short),
+                                 rng.normal(scale=0.5, size=len(hyper) * COMPOSITE_ITEMS)])
+    idio = rng.normal(scale=IDIO_SD, size=(n, n_items)).astype(np.float32)
+    psi = rng.normal(size=(n, N_TASK_CLASSES))  # in units of the realised spread of task level; see rich_score
+    w = World(rng=rng, b=b, pi=pi, h=h, x=x, cls=cls, incentive=incentive, k_tilde=k_tilde,
+                 theta=theta, beta=beta, value=value, M=M, omega=omega, delta_item=delta_item, idio=idio,
+                 last_seen=np.full((n, n_items), -999, np.int32), stab=np.zeros((n, n_items), np.float32),
+                 rev_day=np.zeros((n, n_items), np.int32), hyper=hyper,
+                 chunked=np.zeros((n, len(hyper)), bool), together=np.zeros((n, len(hyper)), np.int32),
+                 chunk_day=np.full((n, len(hyper)), -1, np.int32), yesterday_acc=np.full((n, N_DOMAINS), 0.7),
+                 state=rng.normal(scale=STATE_SD, size=n), engage=rng.normal(scale=ENGAGE_SD, size=n),
+                 week_correct=np.zeros((n, N_DOMAINS)), week_n=np.zeros((n, N_DOMAINS)),
+                 log={k: [] for k in ("learner", "day", "item", "comp", "hyper", "domain", "correct", "assist",
+                                      "rt", "help", "route", "miserr", "behav")})
+    w.psi = psi
+    w.last_prac = np.full((n, K), -1, np.int32)
+    w.peak = theta.copy()
+    w.theta0 = theta.copy()
+    ne = len(hyper)
+    w.disc = np.zeros((n, ne), bool)
+    w.disc_n = np.full((n, ne), -1, np.int32)
+    w.pK = np.zeros((n, ne))
+    w.prof = np.zeros((n, ne))
+    w.last_fail = np.zeros((n, ne), bool)
+    w.mis_comps = tuple(comp(d, q) for d in TAUGHT for q in (1, 3, 5)[:MIS_PER_DOMAIN])
+    w.mis = np.zeros((n, K))
+    has = rng.random((n, len(w.mis_comps))) < MIS_PREV
+    w.mis[:, list(w.mis_comps)] = np.where(has, 0.9 * rng.beta(2, 2, size=has.shape), 0.0)
+    w.mis_peak = w.mis.copy()
+    w.half = np.full((n, K), KC_HALF)
+    w.prac_n = np.zeros((n, K), np.int32)
+    w.item_ext = rng.choice(3, size=n_items, p=EXT_PROBS)
+    w.item_mc = rng.random(n_items) < MC_SHARE
+    item_comp = np.r_[np.arange(n_short) // ITEMS_PER_COMP, np.full(n_items - n_short, -1)]
+    w.item_trap = np.isin(item_comp, w.mis_comps) & (rng.random(n_items) < TRAP_SHARE)
+    general = rng.normal(size=(n, 4)) @ np.linalg.cholesky(GOAL_CORR).T
+    w.goal_trait = general[:, None, :] + GOAL_DOMAIN_SD * rng.normal(size=(n, N_DOMAINS, 4))
+    w.goal_state = np.zeros((n, N_DOMAINS, 4))
+    w.climate = rng.normal(scale=0.5, size=(cls.max() + 1, 2))  # mastery, performance climate
+    w.gaming = np.zeros((n, N_DOMAINS), np.int32)
+    w.assigned = np.zeros((n, N_DOMAINS))
+    w.skipped = np.zeros((n, N_DOMAINS))
+    return w
+
+
+def goals(w: World, idx, d):
+    return w.goal_trait[idx, d] + w.goal_state[idx, d]
+
+
+def prior_z(w: World, idx, d):
+    lvl = w.theta[:, comp(d, 0):comp(d, 0) + PER_DOMAIN].mean(1)
+    return ((lvl - lvl.mean()) / lvl.std())[idx]
+
+
+def decay_to(w: World, cal: int):
+    """Forgetting of each component's learned gain while unused, from the last call up to calendar day cal."""
+    if cal <= w.decay_cal:
+        return
+    used = w.last_prac >= 0
+    t_prev = np.maximum(0, w.decay_cal - w.last_prac)
+    t_now = np.maximum(0, cal - w.last_prac)
+    factor = (1 + t_prev / w.half) / (1 + t_now / w.half)
+    floor = np.maximum(w.theta0, FLOOR_FRAC * w.peak)
+    above = used & (w.theta > floor)
+    w.theta = np.where(above, floor + (w.theta - floor) * factor, w.theta)
+    w.decay_cal = cal
+
+
+def rate(w: World, idx=None):
+    r = np.exp(RATE_B * w.b + RATE_V * w.value[:, list(TAUGHT)].mean(1) + w.engage)
+    return r if idx is None else r[idx]
+
+
+def lessons(w: World):
+    if w.day % DAYS_PER_COMP or w.day // DAYS_PER_COMP >= PER_DOMAIN:
+        return
+    q = w.day // DAYS_PER_COMP
+    L = w.limit()
+    ks = [comp(d, q) for d in TAUGHT]
+    prep = L[:, ks] / L[:, ks].mean(0)
+    A = anchor_strength(w, ks, L)
+    encoded = w.rng.random(A.shape) < ENC_FLOOR + (1 - ENC_FLOOR) / (1 + np.exp(-ENC_K * (A - ENC_MID)))
+    gain = G_LESSON * rate(w)[:, None] * prep * np.maximum(0, 1 - w.theta[:, ks] / L[:, ks])
+    gain = np.where(encoded, gain, G_UNANCHORED * gain)
+    mu = w.mis[:, ks]
+    hybrid = (mu > A) & (w.rng.random(A.shape) < 1 / (1 + np.exp(-6 * (mu - A))))
+    w.mis[:, ks] = np.where(hybrid, mu + MIS_GROW * (1 - mu), mu)
+    w.mis_peak = np.maximum(w.mis_peak, w.mis)
+    w.theta[:, ks] += np.where(hybrid, 0.5 * gain, gain)
+    w.half[:, ks] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
+    w.last_prac[:, ks] = calendar(w.day)
+
+
+def anchor_strength(w: World, ks, L, organiser=False):
+    """Coupled knowledge, weighted by how recently each anchor was used (or fully, with an organiser),
+    as a share of what the coupled components could hold."""
+    cal = calendar(w.day)
+    act = np.where(w.last_prac >= 0, np.exp(-(cal - w.last_prac) / ACT_DAYS), 0.0)
+    if organiser:
+        act = np.ones_like(act)
+    Mk = w.M[ks]  # (len ks, K)
+    return (w.theta * act) @ Mk.T / np.maximum(L @ Mk.T, 1e-9)
+
+
+def ability(theta):
+    return 1.6 * np.log(np.maximum(theta, 1e-3) / 0.6)
+
+
+def short_item(w: World, k: np.ndarray) -> np.ndarray:
+    return k * ITEMS_PER_COMP + w.rng.integers(0, ITEMS_PER_COMP, size=len(k))
+
+
+def composite_item(w: World, e: np.ndarray) -> np.ndarray:
+    return K * ITEMS_PER_COMP + e * COMPOSITE_ITEMS + w.rng.integers(0, COMPOSITE_ITEMS, size=len(e))
+
+
+def effort(w: World, idx: np.ndarray, d: int) -> np.ndarray:
+    g = goals(w, idx, d)
+    return (0.5 * w.value[idx, d] + 0.4 * w.pi[idx] + w.incentive[w.cls[idx]] + w.state[idx] + w.engage[idx]
+            + 0.2 * g[:, MAP] + 0.1 * g[:, PAP] - 0.15 * g[:, WA] - 0.05 * g[:, PAV]
+            + w.rng.normal(scale=DAILY_SD, size=len(idx)))
+
+
+def elements(w: World, idx, k_short, e_comp, L):
+    """Levels and overload for each attempt at the learner's own grain. k_short: component (or -1);
+    e_comp: hyperedge index (or -1)."""
+    n = len(idx)
+    level = np.empty(n)
+    n_un = np.zeros(n)
+    n_auto = np.zeros(n)
+    s = k_short >= 0
+    if s.any():
+        lv = w.theta[idx[s], k_short[s]]
+        level[s] = lv
+        frac = lv / L[idx[s], k_short[s]]
+        auto = frac > AUTOMATED
+        n_auto[s], n_un[s] = auto, np.where(auto, 0, 1 + E_INNER * np.maximum(0, 1 - frac))
+    route = np.zeros(n, bool)
+    for e in np.unique(e_comp[~s]):
+        m = (~s) & (e_comp == e)
+        comps = list(w.hyper[e][1])
+        th = w.theta[np.ix_(idx[m], comps)]
+        ch = w.disc[idx[m], e] & (w.rng.random(m.sum()) < w.pK[idx[m], e])
+        route[m] = ch
+        level[m] = np.where(ch, th.mean(1) * w.prof[idx[m], e], 0.5 * th.min(1) + 0.5 * th.mean(1))
+        frac = th / L[np.ix_(idx[m], comps)]
+        auto = frac > AUTOMATED
+        inner = np.where(auto, 0, 1 + E_INNER * np.maximum(0, 1 - frac)).sum(1)
+        n_auto[m] = np.where(ch, 1, auto.sum(1))
+        n_un[m] = np.where(ch, 0, inner)
+    return level, n_un, n_auto, route
+
+
+def readiness(w: World, idx, e, L):
+    comps = list(w.hyper[e][1])
+    frac = (w.theta[np.ix_(idx, comps)] / L[np.ix_(idx, comps)]).min(1)
+    return frac / CHUNK_LEVEL * np.minimum(1.0, w.together[idx, e] / CHUNK_COUNT)
+
+
+def update_stability(w: World, idx, item, success, p, cal, study=False):
+    """Durable item memory: grows with effortful success, halves on failure; restudy grows it a little."""
+    S = w.stab[idx, item].astype(float)
+    grow = 1 + G_STAB * np.maximum(S, 1e-6) ** -S_EXP * (np.exp(R_EFF * (1 - p)) - 1)
+    if study:
+        new = np.where(S > 0, S * (1 + STUDY_FRAC * (grow - 1)), STUDY_FRAC * S0)
+    else:
+        new = np.where(success, np.where(S > 0, S * grow, S0), S * FAIL_FRAC)
+    w.stab[idx, item] = new
+    w.rev_day[idx, item] = cal
+
+
+def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True, tau=None, support=None,
+            help_ok=True):
+    """One attempt per learner in idx. support: per-learner code (NONE, HINT, ANSWER_AI, HINT_AI) imposed
+    by a treatment; otherwise a learner may ask for a hint (help_ok). Returns correctness."""
+    n = len(idx)
+    if assist is None:
+        assist = np.zeros(n, bool)
+    L = w.limit()
+    is_short = k_short >= 0
+    item = np.where(is_short, short_item(w, np.maximum(k_short, 0)), composite_item(w, np.maximum(e_comp, 0)))
+    level, n_un, n_auto, route = elements(w, idx, k_short, e_comp, L)
+    n_un = n_un + np.where(route, 0, w.item_ext[item])
+    cal = calendar(w.day)
+    lag = cal - w.last_seen[idx, item]
+    R = retrievability(w.stab[idx, item], cal - w.rev_day[idx, item])
+    mem = MEM_FAST * np.exp(-lag / MEM_FAST_DAYS) + MEM_DUR * R
+    if tau is None:
+        tau = effort(w, idx, d)
+    cap = w.capacity()[idx]
+
+    def p_of(un, boost=0.0):
+        over = np.maximum(0.0, np.where(assist, np.maximum(0, un - 2), un) + 0.3 * n_auto - cap)
+        eta = (ability(level) - w.delta_item[item] + mem + w.idio[idx, item] + ZETA * tau - GAMMA_R * over
+               + 0.5 * assist + boost)
+        q = 1 / (1 + np.exp(-eta))
+        return np.where(w.item_mc[item], 0.25 + 0.75 * q, q), over
+
+    p0, _ = p_of(n_un)
+    if support is None:
+        support = np.zeros(n, int)
+        if help_ok:
+            g0 = goals(w, idx, d)
+            prop = HELP_PROP * np.exp(HELP_MAP * g0[:, MAP] - HELP_PAV * g0[:, PAV])
+            ask = w.rng.random(n) < np.minimum(1, prop / (1 + np.exp(-3 * (0.5 - p0))))
+            support[ask & (p0 < 0.6)] = HINT
+    hinted = (support == HINT) | (support == HINT_AI)
+    p, overload = p_of(np.where(hinted, np.maximum(0, n_un - HINT_REMOVES), n_un), HINT_BOOST * hinted)
+    guess = (tau < -1.8) & (support != ANSWER_AI)
+    p = np.where(guess, 0.25, p)
+    p = np.where(support == ANSWER_AI, 0.95, p)
+    # a misconception answers a trap instead of the correct schema
+    miserr = np.zeros(n, bool)
+    trap = is_short & w.item_trap[item] & (support != ANSWER_AI) & ~guess
+    if trap.any():
+        i, k = idx[trap], k_short[trap]
+        frac = w.theta[i, k] / L[i, k]
+        miserr[trap] = w.rng.random(trap.sum()) < 1 / (1 + np.exp(-MIS_K * (w.mis[i, k] - frac)))
+    y = (w.rng.random(n) < p) & ~miserr
+    # goal-driven behaviours (v5b), only on ordinary practice
+    behav = np.zeros(n, np.int8)
+    if help_ok and d in TAUGHT:
+        g = goals(w, idx, d)
+        frust = 1 - w.yesterday_acc[idx, d]
+        start = w.rng.random(n) < 1 / (1 + np.exp(-(GAME_BASE - GAME_VALUE * w.value[idx, d] + GAME_FRUST * frust
+                                                       - GAME_PRIOR * prior_z(w, idx, d))))
+        on = (w.gaming[idx, d] > 0) | start
+        w.gaming[idx[start], d] = w.rng.geometric(1 / GAME_BURST, size=start.sum())
+        w.gaming[idx[on], d] -= 1
+        k_c = np.where(is_short, np.maximum(k_short, 0), 0)
+        automated = is_short & (w.theta[idx, k_c] / L[idx, k_c] > AUTOMATED)
+        careless = ~on & automated & (w.rng.random(n) < CARELESS * np.exp(CARELESS_PAP * g[:, PAP]))
+        harvest = ~on & ~careless & (w.rng.random(n) < 1 / (1 + np.exp(-(HARV_BASE + HARV_WA * g[:, WA]
+                                                                          + HARV_PAP * g[:, PAP] - HARV_MAP * g[:, MAP]))))
+        behav = np.select([on, careless, harvest], [1, 2, 3], 0).astype(np.int8)
+        y = y & (behav == 0)
+        guess = guess | on | harvest  # no learning, no memory update from these
+    bottom = hinted & ~y & (support == HINT)
+    help_code = np.where(bottom, 2, np.where(hinted, 1, 0))
+    help_code = np.where(behav == 1, 2, help_code)  # gaming clicks through to the bottom-out answer
+    # response time
+    k_for_rt = np.where(is_short, np.maximum(k_short, 0), 0)
+    speed = 0.5 + 0.5 * np.exp(-w.prac_n[idx, k_for_rt] / RT_SPEED)
+    t_alg = RT_BASE + RT_PER_ELEM * (n_un + 0.3 * n_auto) * speed
+    t_route = np.where(route, RT_CHUNK, t_alg)
+    rush = 0.6 + 0.4 / (1 + np.exp(-(1.5 + tau)))
+    rt = t_route * rush * np.exp(w.rng.normal(scale=RT_SD, size=n)) + RT_HINT * hinted
+    rt = np.where(guess, w.rng.uniform(2, 5, size=n), rt)
+    rt = np.where(support == ANSWER_AI, w.rng.uniform(5, 15, size=n), rt)
+    rt = np.where(behav == 1, w.rng.uniform(2, 6, size=n), rt)
+    rt = np.where(behav == 2, 0.6 * rt, rt)
+    rt = np.where(behav == 3, w.rng.uniform(2, 4, size=n), rt)
+    if learn:
+        gen = np.select([support == ANSWER_AI, hinted & ~bottom, bottom], [0.0, HINT_GEN, 0.0], 1.0)
+        gain = (G_PRACTICE * rate(w, idx) * (1 / (1 + np.exp(-(1.5 + tau)))) * np.exp(-GAMMA_L * overload)
+                * ~guess * gen)
+        if is_short.any():
+            i, k = idx[is_short], k_short[is_short]
+            g = gain[is_short] * np.where(assist[is_short], 0.5, 1.0)
+            w.theta[i, k] += g * np.maximum(0, 1 - w.theta[i, k] / L[i, k])
+            w.last_prac[i, k] = cal
+            w.prac_n[i, k] += 1
+            fix = miserr[is_short]
+            if fix.any():
+                fi, fk = i[fix], k[fix]
+                w.mis[fi, fk] = np.maximum(MIS_FLOOR * w.mis_peak[fi, fk],
+                                           w.mis[fi, fk] * (1 - MIS_CORRECT * w.theta[fi, fk] / L[fi, fk]))
+        for e in np.unique(e_comp[~is_short]):
+            m = (~is_short) & (e_comp == e)
+            comps = list(w.hyper[e][1])
+            i = idx[m]
+            th, Lm = w.theta[np.ix_(i, comps)], L[np.ix_(i, comps)]
+            automated = th / Lm > AUTOMATED
+            mult = np.where(assist[m][:, None] & automated, 0.5, 1.0)
+            w.theta[np.ix_(i, comps)] = th + 0.7 * gain[m][:, None] * mult * np.maximum(0, 1 - th / Lm)
+            w.together[i, e] += 1
+            w.last_prac[np.ix_(i, comps)] = cal
+            w.prac_n[np.ix_(i, comps)] += 1
+            # discovery of the chunked route, and its takeover once discovered
+            found = w.disc[i, e]
+            ready = readiness(w, i, e, L)
+            hazard = DISC_H0 / (1 + np.exp(-DISC_K * (ready - 1))) * (1 + IMPASSE * w.last_fail[i, e])
+            new = ~found & (w.rng.random(len(i)) < hazard)
+            w.disc[i[new], e] = True
+            w.disc_n[i[new], e] = w.together[i[new], e]
+            w.pK[i[new], e] = PK0
+            w.prof[i[new], e] = PROF0
+            old = found
+            pk = w.pK[i[old], e]
+            w.pK[i[old], e] = pk + TAKEOVER * pk * (1 - pk)
+            used = route[m]
+            w.prof[i[used], e] += PROF_RATE * (1 - w.prof[i[used], e])
+            w.last_fail[i, e] = ~y[m]
+        w.last_seen[idx, item] = cal
+        update_stability(w, idx[~guess], item[~guess], y[~guess], p[~guess], cal)
+    if log:
+        for key, val, dt in (("learner", idx, np.int16), ("day", np.full(n, w.day), np.int16), ("item", item, np.int16),
+                             ("comp", k_short, np.int8), ("hyper", e_comp, np.int8), ("domain", np.full(n, d), np.int8),
+                             ("correct", y, np.bool_), ("assist", assist, np.bool_), ("rt", rt, np.float32),
+                             ("help", help_code, np.int8), ("route", route, np.bool_), ("miserr", miserr, np.bool_),
+                             ("behav", behav, np.int8)):
+            w.log[key].append(np.asarray(val).astype(dt))
+    w.week_correct[idx, d] += y
+    w.week_n[idx, d] += 1
+    return y
+
+
+def choose(w: World, idx, d, newest_share=0.7, composite_share=0.3):
+    q_cur = min(PER_DOMAIN - 1, w.day // DAYS_PER_COMP)
+    n = len(idx)
+    newest = w.rng.random(n) < newest_share
+    q = np.where(newest, q_cur, w.rng.integers(0, q_cur + 1, size=n))
+    k_short = comp(d, 0) + q
+    avail = [e for e, (dd, comps) in enumerate(w.hyper) if dd == d and max(comps) <= comp(d, q_cur)]
+    e_comp = np.full(n, -1)
+    if avail:
+        use = w.rng.random(n) < composite_share
+        e_comp[use] = w.rng.choice(avail, size=use.sum())
+        k_short[use] = -1
+    return k_short, e_comp
+
+
+def school_day(w: World, extra=None):
+    """One school day of the taught curriculum. extra: optional callback(w) for branch treatments."""
+    n = N_LEARNERS
+    decay_to(w, calendar(w.day))
+    lessons(w)
+    acc_today = np.zeros((n, N_DOMAINS))
+    n_today = np.zeros((n, N_DOMAINS))
+    for d in TAUGHT:
+        base = 2 + 2 * (w.yesterday_acc[:, d] < 0.55)
+        g = goals(w, np.arange(n), d)
+        p_skip = 1 / (1 + np.exp(-(SKIP_BASE + SKIP_WA * g[:, WA] + SKIP_PAV * g[:, PAV] - SKIP_MAP * g[:, MAP])))
+        skip = w.rng.binomial(base, p_skip)
+        w.assigned[:, d] += base
+        w.skipped[:, d] += skip
+        optional = w.rng.poisson(np.maximum(0.0, 0.6 * w.pi + 0.3) * np.exp(0.4 * g[:, MAP] - 0.4 * g[:, WA]))
+        count = base - skip + optional
+        tau = effort(w, np.arange(n), d)
+        for slot in range(int(count.max())):
+            idx = np.flatnonzero(count > slot)
+            k_short, e_comp = choose(w, idx, d)
+            y = attempt(w, idx, d, k_short, e_comp, tau=tau[idx] - 0.05 * slot)
+            acc_today[idx, d] += y
+            n_today[idx, d] += 1
+    with np.errstate(invalid="ignore", divide="ignore"):
+        w.yesterday_acc = np.where(n_today > 0, acc_today / np.maximum(n_today, 1), w.yesterday_acc)
+    if extra is not None:
+        extra(w)
+    phi = 0.5 ** (1 / STATE_HALF_LIFE)
+    w.state = phi * w.state + np.sqrt(1 - phi ** 2) * w.rng.normal(scale=STATE_SD, size=n)
+    L = w.limit()
+    w.theta += R_INTRINSIC * w.theta * np.maximum(0, 1 - w.theta / L)
+    w.peak = np.maximum(w.peak, w.theta)
+    new = (w.pK >= 0.5) & ~w.chunked
+    w.chunked |= new
+    w.chunk_day[new] = w.day
+    if w.day % 5 == 4:
+        weekly_beliefs(w)
+        weekly_task(w)
+        phi_e = 0.5 ** (1 / ENGAGE_HALF_LIFE)
+        w.engage = phi_e * w.engage + np.sqrt(1 - phi_e ** 2) * w.rng.normal(scale=ENGAGE_SD, size=n)
+    w.day += 1
+
+
+def weekly_task(w: World):
+    """One whole task a week, cycling through the task classes: only this raises task-class knowledge."""
+    r = (w.day // 5) % N_TASK_CLASSES
+    w.psi[:, r] += G_TASK * rate(w)
+
+
+def weekly_beliefs(w: World):
+    have = w.week_n > 0
+    acc = np.where(have, w.week_correct / np.maximum(w.week_n, 1), np.nan)
+    z = np.full_like(acc, np.nan)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            for c in np.unique(w.cls):
+                m = w.cls == c
+                a = acc[m]
+                mu, sd = np.nanmean(a, 0), np.nanstd(a, 0) + 1e-6
+                z[m] = (a - mu) / sd
+    for d in TAUGHT:
+        near = FAMILY[d]
+        far = [o for o in TAUGHT if o not in (d, near)]
+        ok = have[:, d] & have[:, far].all(1) & have[:, near]
+        own, other, nb = z[ok, d], z[ok][:, far].mean(1), z[ok, near]
+        w.beta[ok, d] += RHO_SELF * (own - w.beta[ok, d]) - KAPPA_SELF * (other - own) + KAPPA_NEAR * (nb - own)
+    w.value += RHO_VALUE * (w.beta - w.value)
+    # goal states: failure, decay, class climate, spread of work avoidance
+    gs = w.goal_state
+    zz = np.nan_to_num(z)
+    fail = np.maximum(0, -zz)
+    gs[:, :, MAP] -= GOAL_FAIL * fail
+    gs[:, :, PAV] += GOAL_FAIL * fail
+    gs *= 1 - GOAL_DECAY
+    clim = w.climate[w.cls]
+    total = w.goal_trait + gs
+    gs[:, :, MAP] += GOAL_CLIMATE * (clim[:, None, 0] - total[:, :, MAP])
+    gs[:, :, PAP] += GOAL_CLIMATE * (clim[:, None, 1] - total[:, :, PAP])
+    gs[:, :, PAV] += GOAL_CLIMATE * (clim[:, None, 1] - total[:, :, PAV])
+    wa = total[:, :, WA]
+    class_wa = np.zeros((w.cls.max() + 1, N_DOMAINS))
+    np.add.at(class_wa, w.cls, wa)
+    class_wa /= np.bincount(w.cls)[:, None]
+    gs[:, :, WA] += WA_SPREAD * (class_wa[w.cls] - wa)
+    w.week_correct[:] = 0
+    w.week_n[:] = 0
+
+
+def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, form: int | None = None) -> np.ndarray:
+    """A test of fresh items on the components taught so far; no learning, no memory. With form set,
+    every learner gets the same items, and the same form can be given twice (before and after a break)."""
+    q_hi = min(PER_DOMAIN - 1, w.day // DAYS_PER_COMP) if upto is None else upto
+    n = N_LEARNERS
+    if form is None:
+        q = w.rng.integers(0, q_hi + 1, size=(n, n_items))
+        delta = w.rng.normal(scale=0.3, size=K)[comp(d, 0) + q] + w.rng.normal(scale=0.6, size=(n, n_items))
+    else:
+        f = np.random.default_rng(form)
+        q = np.broadcast_to(f.integers(0, q_hi + 1, size=n_items), (n, n_items))
+        delta = np.broadcast_to(f.normal(scale=0.3, size=K)[comp(d, 0) + q[0]] + f.normal(scale=0.6, size=n_items), (n, n_items))
+    k = comp(d, 0) + q
+    th = np.take_along_axis(w.theta, k, 1)
+    tau = (0.5 * w.value[:, d] + 0.4 * w.pi + w.incentive[w.cls])[:, None] + w.rng.normal(scale=0.6, size=(n, n_items))
+    eta = ability(th) - delta + ZETA * tau + w.rng.normal(scale=IDIO_SD, size=(n, n_items))
+    p = np.where(tau < -1.8, 0.25, 1 / (1 + np.exp(-eta)))
+    return (w.rng.random((n, n_items)) < p).mean(1)
+
+
+def rich_score(w: World, idx, task_comps, context, support=False, task_class=None):
+    """A rich task scored on a continuous scale by a rater: elements across domains, a setting the
+    learner may know from outside school, overload, state that day, rater error."""
+    L = w.limit()
+    th = w.theta[np.ix_(idx, task_comps)]
+    for e, (_, comps) in enumerate(w.hyper):
+        if set(comps) <= set(task_comps):
+            pos = [task_comps.index(c) for c in comps]
+            ch = w.chunked[idx, e]
+            th[np.ix_(ch, pos)] = th[np.ix_(ch, pos)].mean(1, keepdims=True)
+    level = 0.5 * th.min(1) + 0.5 * th.mean(1)
+    frac = th / L[np.ix_(idx, task_comps)]
+    automated = frac > AUTOMATED
+    n_auto = automated.sum(1)
+    n_un = np.where(automated, 0, 1 + E_INNER * np.maximum(0, 1 - frac)).sum(1)
+    if task_class is not None:
+        # Knowing how to do this kind of whole task is a chunked schema for it: it scales the
+        # unautomated elements the task poses by 2 * sigmoid(-psi), 1 for an average learner (v3b).
+        n_un = n_un * 2 / (1 + np.exp(w.psi[idx, task_class]))
+    un_eff = np.maximum(0, n_un - 2) if support else n_un
+    overload = np.maximum(0.0, un_eff + 0.3 * n_auto - w.capacity()[idx])
+    tau = (0.5 * w.value[idx][:, list({c // PER_DOMAIN for c in task_comps})].mean(1) + 0.4 * w.pi[idx] + w.state[idx]
+           + w.rng.normal(scale=DAILY_SD, size=len(idx)))
+    eta = (ability(level) - GAMMA_R * overload + ZETA * tau + CONTEXT_SD * w.x[idx, context]
+           + SUPPORT * support)
+    if task_class is not None:
+        wrong_turn = w.rng.random(len(idx)) < 1 / (1 + np.exp(eta))
+        eta = eta - CASCADE * wrong_turn
+    return eta + w.rng.normal(scale=0.3, size=len(idx))
+
+
+def logs(w: World) -> dict:
+    return {k: np.concatenate(v) if v else np.array([]) for k, v in w.log.items()}
+
+
+def branch(w: World) -> World:
+    return copy.deepcopy(w)

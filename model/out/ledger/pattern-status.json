@@ -1,0 +1,291 @@
+{
+ "about": "Pattern state on the registration mechanisms_registry.py judges open misses on (PLAYBOOK §5b): the base-s2 pattern table, frozen. Written by `mechanisms_registry.py --freeze-pattern-status`; the next registration replaces it with its own table and provenance.",
+ "registration": "base-s2 (world defaults with the deciding harnesses, re-run after S1 and S2, 2 Nov 2026)",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "rule": "carried = passes >= 3 of 5 (states starting 'carried'); every other state is an open miss",
+ "built_by": "a working note not in this repository, 4 Nov 2026 (before graded counting); never regenerated",
+ "frozen_from": {
+  "path": "a working note not in this repository",
+  "commit": "an earlier commit"
+ },
+ "patterns": {
+  "AT2": {
+   "state": "statistic in doubt",
+   "base_passes": 0
+  },
+  "AT3": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "AT4": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "AT5": {
+   "state": "fragile",
+   "base_passes": 2
+  },
+  "B1": {
+   "state": "failing",
+   "base_passes": 0
+  },
+  "B2r": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "C4": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "C4m": {
+   "state": "target in doubt",
+   "base_passes": 0
+  },
+  "D1": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "EE1": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "EE2": {
+   "state": "target in doubt",
+   "base_passes": 0
+  },
+  "EE3": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "G1": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "G2": {
+   "state": "fragile",
+   "base_passes": 2
+  },
+  "G3": {
+   "state": "carried, not every seed",
+   "base_passes": 4
+  },
+  "G4": {
+   "state": "failing",
+   "base_passes": 0
+  },
+  "H1": {
+   "state": "failing",
+   "base_passes": 0
+  },
+  "IL1": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "IL3": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "KP-a": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "KP-b": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "KP-c": {
+   "state": "failing",
+   "base_passes": 0
+  },
+  "KP-g": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "LA": {
+   "state": "failing",
+   "base_passes": 0
+  },
+  "LB": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "LC": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "LD": {
+   "state": "target in doubt",
+   "base_passes": 3
+  },
+  "LE": {
+   "state": "target in doubt",
+   "base_passes": 0
+  },
+  "LF": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "M1": {
+   "state": "target in doubt",
+   "base_passes": 0
+  },
+  "M2": {
+   "state": "target in doubt",
+   "base_passes": 3
+  },
+  "M3": {
+   "state": "target in doubt",
+   "base_passes": 5
+  },
+  "M4": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "N1": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "N2": {
+   "state": "carried, not every seed",
+   "base_passes": 4
+  },
+  "NW-a": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "NW-c": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "NW-h": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "NW-i": {
+   "state": "fragile",
+   "base_passes": 1
+  },
+  "P1": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "P10": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "P11": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "P12": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "P13": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "P2": {
+   "state": "calibration / fails",
+   "base_passes": 0
+  },
+  "P3": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "P4": {
+   "state": "failing",
+   "base_passes": 0
+  },
+  "P5": {
+   "state": "carried, not every seed",
+   "base_passes": 4
+  },
+  "P6": {
+   "state": "target in doubt",
+   "base_passes": 5
+  },
+  "P7": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "P8": {
+   "state": "excluded",
+   "base_passes": 0
+  },
+  "P9": {
+   "state": "target in doubt",
+   "base_passes": 4
+  },
+  "PH": {
+   "state": "failing",
+   "base_passes": 0
+  },
+  "PS1": {
+   "state": "statistic in doubt",
+   "base_passes": 0
+  },
+  "PS2": {
+   "state": "statistic in doubt",
+   "base_passes": 0
+  },
+  "PS4": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "RF1": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "RG1": {
+   "state": "fragile",
+   "base_passes": 2
+  },
+  "S1": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "SL1": {
+   "state": "statistic in doubt",
+   "base_passes": 2
+  },
+  "SP1": {
+   "state": "target in doubt",
+   "base_passes": 3
+  },
+  "T1": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "TF": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "TG": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "TK": {
+   "state": "carried, every seed",
+   "base_passes": 5
+  },
+  "W1": {
+   "state": "failing",
+   "base_passes": 0
+  },
+  "Z1": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  },
+  "Z3": {
+   "state": "failing, out of reach",
+   "base_passes": 0
+  }
+ }
+}

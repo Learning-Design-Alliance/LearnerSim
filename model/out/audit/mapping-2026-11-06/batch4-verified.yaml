@@ -1,0 +1,99 @@
+# Independent verification of batch4.yaml, 2026-11-06. Source texts opened by the verifier: Sadler 2013 (full PDF), Tetzlaff 2025 (full PDF, peDOCS),
+# Fang 2018 (full PDF), Marsh 2015 (accepted manuscript), Moller 2009 and Marsh & Hau 2003 (abstracts via Crossref / OpenAlex), plus the code.
+# Each entry: field, status (confirmed | corrected | rejected), note. "value: as proposed" means the batch4.yaml text stands unchanged;
+# corrected entries give corrected_value / corrected_locator. Code line numbers checked against the files as they stand.
+# Page numbers inside Tetzlaff and Marsh manuscripts were not individually re-derived (section numbers and text were); Sadler and Fang pages were.
+
+P4_novice:
+  estimand.reliability: {status: confirmed, value: as proposed, note: "Tetzlaff: inter-rater 94.63 % and kappa 0.85 present; no reliability of outcome tests coded or mentioned anywhere in the text (searched)."}
+  estimand.timing_lag: {status: confirmed, value: as proposed, note: "Criterion 3 reads 'measured after learners received instruction'; moderators are educational status, content domain, prior-knowledge assessment (section 6.4). No immediate/delayed text anywhere."}
+  harness.mismatches[timing_lag]: {status: confirmed, value: as proposed, note: "patterns.py p4_assistance l.1838-1862: 15 school days with a 4-attempt unit, post-probe 10 reps learn=False."}
+  notes[0] (d 0.505 etc.): {status: confirmed, value: as proposed, note: "d 0.505 [0.260, 0.750], k 88, j 60, I2 90.87 %, Table 1 primary 2(4) -0.29 [-0.84, 0.27], metafor 4.60 / R 4.3.3 / clubSandwich, four-cell SMD: all verified."}
+  notes[1] (harness d): {status: confirmed, value: as proposed, note: "d_between l.257-258 is as described."}
+
+TG_routine:
+  harness.mismatches[3].source: {status: rejected, note: "Proposal is itself 'UNRESOLVED'. Schwartz et al. 2011 is closed access (OpenAlex: no OA copy; Stanford copies fail TLS). Verifier also could not read it. The source side stays missing; do not write 'not reported in source'."}
+  harness side: {status: confirmed, value: as proposed, note: "tf_tg l.1118-1146: invent 4 / tell 6 cued CR attempts, 5 school days, form 6110, dist default 0.0 (world.test_score l.2500-2501), TG_routine = r[a].mean()-r[~a].mean() at l.1143."}
+
+TK_trap:
+  estimand.reliability: {status: confirmed, value: as proposed, note: "Sadler p.1031: KR-20 0.53, 0.64, 0.71 for the 20 common items."}
+  estimand.controls:
+    status: corrected
+    corrected_value: "As proposed, plus Table 3 also carries the interaction 'reading and math score x SMK&KOSM by item' (omitted from the proposal's list). Interactions: pretest-by-item x teacher knowledge; reading and math x teacher knowledge; pretest x reading and math; item difficulty x pretest by item."
+    corrected_locator: "Sadler 2013 pp. 1032-1033, Table 3 (p. 1036-1037)"
+    note: "Core list (grade, gender, parental education, race, half/full year, reading and math score, pretest by item, item difficulty in place of random item factor) verified. Minor omission only."
+  estimand.estimator: {status: confirmed, value: as proposed, note: "p.1033: PROC GLIMMIX 9.2, item scores in students in classrooms, 0/1 SMK and KOSM dummies, random item factor failed to compute; conversion to gain in pretest-SD units p.1038."}
+  estimand.observed_or_latent: {status: confirmed, value: as proposed, note: "p.1032: binary item score is the DV; quote verified."}
+  corrections.population_age: {status: confirmed, value: as proposed, note: "pp.1026-1027: 620 teachers of 7th and 8th grade physical science; 78 % 8th, 22 % 7th; 9,556 with two or three tests and demographics; 181 teachers."}
+  corrections.timing_lag: {status: confirmed, value: as proposed, note: "p.1028 pretests at start of year, midyear and/or year-end; p.1032 year-end score else midyear, timing a control."}
+  corrections.unit: {status: confirmed, value: as proposed, note: "p.1033 and p.1038."}
+  corrections.contrast: {status: confirmed, value: as proposed, note: "p.1032 (12 misconception items, >half of incorrect chose one wrong answer); p.1038: low-nonscience no significant gain on misconception items in any category; high-nonscience gains significantly larger only with SMK plus KOSM (SMK-only not different from no-SMK). Figure 2 numbers were not read."}
+  harness.mismatches[controls]: {status: confirmed, value: as proposed, note: "world.py l.997 and l.2410 draw teacher_knows at random (rng.random(...) < TEACHER_KNOWS); tk_teacher l.845-862 has no covariates."}
+  harness.mismatches[estimator]: {status: confirmed, value: as proposed, note: "tk_teacher averages knows-minus-not accuracy differences on trap items over misconception components."}
+  harness.mismatches[contrast (moderation)]: {status: confirmed, value: as proposed, note: "Sadler p.1038."}
+  harness.mismatches[reliability]: {status: confirmed, value: as proposed, note: "instrument('TK') l.148-150, INSTRUMENT map l.77 (MC5); no reliability computed in tk_teacher."}
+
+BF1_context:
+  source.locator: {status: confirmed, value: as proposed, note: "Fang: beta -0.28, Z -13.84, CI [-0.32,-0.24], k 56, 33 studies, N 1,276,838, Q(55) 25,478.88, I2 99.78 %; age Q(3)=7.86 p<.05; Table 3 primary -0.21 k9, middle -0.28 k20, high -0.32 k25, college -0.23 k2. Marsh & Hau 2003 abstract: negative in all 26 countries, M beta -.20, SD .08 (OpenAlex abstract), N 103,558, 15-year-olds."}
+  source.read_level: {status: confirmed, value: as proposed, note: "Fang FULL, Marsh & Hau ABSTRACT."}
+  estimand.unit: {status: confirmed, value: as proposed, note: "'multilevel regression coefficients beta' transformed to Fisher Z, back-converted; per-study standardisation not coded."}
+  estimand.reliability: {status: confirmed, value: as proposed, note: "No reliability coded."}
+  estimand.timing_lag:
+    status: corrected
+    corrected_value: "not reported in source as a moderator. For repeated measurements the last measurement was chosen (Fang 2018, Outcome Variable). Marsh & Hau 2003 abstract: nationally representative samples of about 4,000 15-year-olds per country, who 'completed the same self-concept instrument and achievement tests'; lag not stated."
+    corrected_locator: "Fang 2018, Coding Procedures / Outcome Variable; Marsh & Hau 2003 abstract"
+    note: "The proposal's 'PISA 2000 cross-section' is not in the abstract that was read; removed."
+  estimand.contrast: {status: confirmed, value: as proposed, note: "Inclusion criteria 2-4 verified; comparison target coded school/class (39 school, 17 class per Limitations)."}
+  estimand.controls: {status: confirmed, value: as proposed, note: "Criterion 2: 'after controlling for student effect'; no other covariates coded."}
+  estimand.estimator: {status: confirmed, value: as proposed, note: "CMA 3.0, Fisher Z, random effects, mixed-effects moderators; Limitations: dependence of ESs not examined, multilevel model suggested."}
+  estimand.observed_or_latent: {status: confirmed, value: as proposed, note: "Not coded."}
+  estimand.instrument:
+    status: corrected
+    corrected_value: "Achievement instrument type not coded (Fang says tool type 'can't be categorized'). 39 of 56 ESs from large-scale assessments (7 PISA, 6 TIMSS, 26 other e.g. TOSCA), 17 from independent data collection. ASC domain coded general (14), STEM (30), verbal (12). Marsh & Hau 2003: the same self-concept instrument and achievement tests across countries."
+    corrected_locator: "Fang 2018 Results (Characteristics) and Coding Procedures; Marsh & Hau 2003 abstract"
+    note: "Dropped 'PISA 2000' (not in the read abstract). Counts verified."
+  harness.statistic: {status: confirmed, value: as proposed, note: "explore_selfconcept.py l.87-92 (ctx, ind loop; class mean includes self); readout year1.observed in score_v8h.py l.113-115."}
+  harness.mismatches[estimator, contrast, population_age, instrument, observed_or_latent, unit, timing_lag]: {status: confirmed, value: as proposed, note: "Code refs checked: l.88-92, REL=.85 l.21 and observed() l.99-101, CLASS_SIZE 25 world.py l.361, test_score l.2500 n_items=40, wave at SUMMER_AT=180 (world.py l.377). Source sides verified above (population_age row uses Fang age table)."}
+
+BF2_ratio:
+  estimand.unit: {status: confirmed, value: as proposed, note: "Fang reports only the contextual beta; no individual coefficient (no such table)."}
+  estimand.instrument: {status: confirmed, value: as proposed, note: "Numerator as BF1; denominator Moller abstract only; read level SECONDARY/ABSTRACT stands."}
+  estimand.reliability: {status: confirmed, value: as proposed, note: "Fang: none coded."}
+  estimand.timing_lag: {status: confirmed, value: as proposed, note: "As BF1."}
+  estimand.contrast: {status: confirmed, value: as proposed, note: "Moller abstract (Crossref): 69 data sets, N 125,308, paths .61 math and .49 verbal, cross paths -.21 and -.27. 'Holds the other domain constant' follows from the I/E path model and is inference from the abstract, which is why read level stays ABSTRACT."}
+  estimand.controls: {status: confirmed, value: as proposed, note: "Same caveat; abstract-level."}
+  estimand.estimator: {status: confirmed, value: as proposed, note: "'meta-analytic path analysis' per Moller title; ratio not printed anywhere."}
+  estimand.observed_or_latent: {status: confirmed, value: as proposed, note: "Fang: not coded."}
+  harness.statistic: {status: confirmed, value: as proposed, note: "explore_selfconcept.py l.92: mean(ctx)/mean(ind)."}
+  harness.mismatches[contrast, estimator, observed_or_latent, population_age, instrument]: {status: confirmed, value: as proposed, note: "Verified against code l.88-92, l.99-101, world.py l.2500."}
+
+DC1_near:
+  source.locator: {status: confirmed, value: as proposed, note: "Marsh 2015 6.2: 8 near mean -.014 (SE .017), -.002 with 4 covariates; 9.2.2: 12 near +.048 (SE .017); four extreme scales +.086 vs .048. Tables 2 and 4 absent from manuscript (true)."}
+  source.read_level: {status: confirmed, value: as proposed, note: "Manuscript FULL minus tables."}
+  estimand.unit: {status: confirmed, value: as proposed, note: "Path coefficients; the word 'standardized' does not appear in relation to them."}
+  estimand.instrument: {status: confirmed, value: as proposed, note: "4.1.2: three parallel items, 4-point scale, five domains (German, English, second foreign language, mathematics, biology), midterm report-card grades; 8.1.1: two SC items plus one cross-loading homework item, six domains."}
+  estimand.reliability: {status: confirmed, value: as proposed, note: "alpha .79-.85 (Study 1); Study 2 SC reliability not given; KR-20 .92 is the cognitive-ability test only."}
+  estimand.timing_lag: {status: confirmed, value: as proposed, note: "Both studies 'near the end of the school year'; midterm grades."}
+  estimand.contrast: {status: confirmed, value: as proposed, note: "Section 4 opening and 6.2 definitions of near/far."}
+  estimand.controls: {status: confirmed, value: as proposed, note: "Study 1: home language, gender, age, year in school; Study 2: gender, age, year, track (2 dummies), cognitive ability."}
+  estimand.estimator: {status: confirmed, value: as proposed, note: "Mplus 7.11 MLR, design-based clustering correction, FIML, model constraint. Source does not call it multilevel."}
+  estimand.observed_or_latent: {status: confirmed, value: as proposed, note: "Latent SC with item method factors (l.403), grades manifest."}
+  harness.statistic: {status: confirmed, value: as proposed, note: "stats l.70-81; FAMILY world.py l.526; DC1_near restated on year1.latent (-.06,.08) score_flight1.py l.67; observed readout score_v8f.py l.45."}
+  harness.mismatches: {status: confirmed, value: as proposed, note: "All eight rows checked: Study 1 N 1,140, 51 classes, grades 7 and 10, M 14.24, Gymnasium; Study 2 N 511, grades 8-9, M 14.7, three tracks; 8/12 and 12/18 path counts; report-only grade blocks l.47-67 and l.116-121 of explore_selfconcept.py."}
+
+DC2_far:
+  source.locator: {status: confirmed, value: as proposed, note: "12 far -.080 (SE .010), -.073 with controls; classic far -.162 (SE .023), -.135 controlled; Study 2 18 far -.055 (SE .010), four extreme -.116; classic Study 2 -.143 (SE .036). All verified in manuscript text."}
+  source.read_level: {status: confirmed, value: as proposed, note: ""}
+  estimand.unit/instrument/reliability/timing_lag/controls/estimator/observed_or_latent: {status: confirmed, value: "as DC1_near", note: "Anchors shared, verified under DC1_near."}
+  estimand.contrast: {status: confirmed, value: as proposed, note: "Section 4 opening, far = other category."}
+  harness.statistic: {status: confirmed, value: as proposed, note: "far_j = mean of coefficients on the two non-partner, non-own domains (l.74-77)."}
+  harness.mismatches: {status: confirmed, value: "as DC1_near", note: ""}
+
+DC2_gap:
+  source.locator: {status: confirmed, value: as proposed, note: "Study 1 difference +.066 (SE .017) 'highly significant'; Study 2 difference said significant with no number; .048-(-.055)=.103 is correct arithmetic from rounded means."}
+  source.read_level: {status: confirmed, value: as proposed, note: ""}
+  estimand.unit/instrument/reliability/timing_lag/controls/observed_or_latent: {status: confirmed, value: "as DC1_near", note: ""}
+  estimand.contrast: {status: confirmed, value: as proposed, note: "Mean near minus mean far within one SEM."}
+  estimand.estimator: {status: confirmed, value: as proposed, note: "Model-constraint SE for Study 1 (.017) verified; Study 2 only significance."}
+  harness.statistic: {status: confirmed, value: as proposed, note: "explore_selfconcept.py l.79-80."}
+  harness.mismatches: {status: confirmed, value: "as DC1_near", note: ""}

@@ -1,0 +1,34 @@
+name: Propose or test a rival form
+description: A different form for a mechanism the model has, built behind an off switch and tested against the default.
+title: "Rival: <mechanism id> - <rival name>"
+labels: ["kind:rival", "rung:C3"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        A rival is adopted only by the monthly validation, never by its own pull request. It merges as a switch that is
+        off by default and leaves the fast tier byte-identical when off, with its own identity test and plant.
+  - type: input
+    id: mechanism
+    attributes: {label: Mechanism id (model/mechanisms.yaml)}
+    validations: {required: true}
+  - type: textarea
+    id: form
+    attributes:
+      label: The rival form
+      description: The equation or rule, what it replaces, and its source (author, year, location).
+    validations: {required: true}
+  - type: textarea
+    id: prediction
+    attributes:
+      label: What tells it apart
+      description: The statistic or data pattern where it and the current form (and the other rivals) disagree, with the sign of the disagreement.
+    validations: {required: true}
+  - type: textarea
+    id: test
+    attributes:
+      label: The pre-registered rival test
+      description: "Two questions, both answered: is the default rejected against the family; which alternative leads. Targets read, seeds (development only), verdict strings."
+  - type: input
+    id: switch
+    attributes: {label: Proposed switch name and its off value}

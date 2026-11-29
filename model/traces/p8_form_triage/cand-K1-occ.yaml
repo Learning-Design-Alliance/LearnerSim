@@ -1,0 +1,9 @@
+id: K1-occ
+describes: OCC_SD, a test sitting's occasion state, independent at the pre and the post sitting
+graph: base
+edits:
+- {op: node, id: occ_pre, kind: state, observed: false}
+- {op: node, id: occ_post, kind: state, observed: false}
+- {op: add, from: occ_pre, to: pre, sign: "+", mech: observation-measurement, timing: same}
+- {op: add, from: occ_post, to: post, sign: "+", mech: observation-measurement, timing: same}
+against: [current]

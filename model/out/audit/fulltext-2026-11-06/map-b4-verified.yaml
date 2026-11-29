@@ -1,0 +1,145 @@
+# Independent verification of map-b4.yaml (batch 4 mapping fill), 2026-11-06. Written by claude/unspecified (verifier).
+# Method: every source-side value re-read in the PDF text (pdftotext -layout) of Kai et al. 2018, Schwartz et al. manuscript,
+# Garon-Carrier et al. manuscript and Wu et al. 2021, with page numbers re-derived from each file's own running heads/footers
+# (Kai: footer at page bottom, PDF p. + 35; Wu: head at page top, PDF p. + 1747; Schwartz and Garon-Carrier: running head at top).
+# Wu Fig. 3 and the Corbett & Anderson scan read from rendered images (Corbett: report pp. 1, 6-17 re-read as images: PDF pp. 3,
+# 8-19; report pp. 2-5 and 18-19 not re-read, so "no slip value printed" is confirmed for pp. 6-17 and for the abstract/intro text
+# only by the first mapper). Harness side re-read in patterns.py and world.py at the lines given. Derived numbers recomputed.
+# Verdicts: confirmed | corrected (value and locator given) | rejected | not_verifiable.
+# Nothing was rejected. targets.yaml was not edited. No PDF was copied into the repo. Not opened: sealed folders, KDD Cup.
+#
+# Counts: 102 items checked (one per verdict line below, grouped fields counted once); confirmed 95, corrected 7, rejected 0, not_verifiable 0.
+# Recomputed: 12.3% x 287,093 = 35,311; 46.9% x 75,481 = 35,401; 43.8% x 66,533 = 29,141; 29,141 / 287,093 = 10.15%;
+#   29,141 / (66,533 + 211,612) = 10.48%; Schwartz ratios 53.5/23.0 = 2.326, 50.9/23.3 = 2.185, 35.2/13.8 = 2.551;
+#   age at day 300 = 8.5 + 300/180 = 10.17, day 360 = 10.5.
+# Corrections (7; the V8E reliability wording counts in two keys): (1) TG_ratio surface-pressure locator p. 17 not p. 18; (2) V8E_ach_to_value / V8E_r_value_pre reliability:
+#   the manuscript does not say the ESMS .75-.81 was or was not computed on this sample; (3) TG_ratio harness mismatch "no
+#   lecture": case_lesson "invent" is documented as "then told"; (4) SL1_err: the technical report's text ends on report p. 17
+#   (references run to p. 19), not "pp. 1-19"; (5) SL1_err: report p. 15 prints error figures that a reader may mistake for a slip
+#   value (see note); (6) TG_ratio harness statistic: the split is a per-learner coin flip (rng.random < 0.5), not stratified; (7) TG_ratio dose row wording.
+
+PS1_spin:
+  source.read_level: {verdict: confirmed, note: "Kai FULL; Zhang not supplied, so SECONDARY remains the weakest"}
+  source.locator: {verdict: confirmed, note: "p. 43 (PDF p. 8) prints verbatim 'When considering the original dataset ... 12.3% of the original 287,093 student-problem set pairs would have been considered wheel-spinning based on Beck and Gong's definition'; 46.9% of the 75,481 is the sentence before; Table 1 B&G row Yes / Any / Any is on p. 43"}
+  estimand.population_age: {verdict: confirmed, note: "p. 42: 23,896 students, 298 middle schools, 2014-2015, 619 problem sets; grep for age, grade, years old finds nothing relevant"}
+  estimand.unit: {verdict: confirmed, note: "arithmetic re-done (35,311 / 35,401 / 29,141 / about 6,300 <= 6,855); 8,948 persistent pairs on p. 42; the 12.3% and 46.9% cannot be 10+ problem pairs, so the inference that quitters are inside the figure is sound, and Table 1 printing mastery 'Any' for the B&G row is consistent with it. Marked ours, correctly."}
+  estimand.instrument: {verdict: confirmed, note: "p. 41: three correct in a row, Common Core single skill, hints/bottom-out/scaffolds; p. 42 10-problem daily cap"}
+  estimand.reliability: {verdict: confirmed, note: "only the ARRS noise remark, p. 42 (slipping, guessing); searched reliab, kappa, agreement"}
+  estimand.timing_lag: {verdict: confirmed, note: "p. 42 whole year, cap per day; p. 44 time between problems minutes to several weeks"}
+  estimand.contrast: {verdict: confirmed}
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator: {verdict: confirmed}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: confirmed, note: "patterns.py:1244 def, 1269 PS1_spin = (~mastered & ~quit).mean(); q = min(7, day // 45) = 6 at day 300; err_run reset 1252; cued, log=False; quit only if n_tries < 10; world.py:362, 367, 2460-2470 quit_chance. Called at day 300 (patterns.py:2297-2300)"}
+  harness.mismatches: {verdict: confirmed, note: "five rows re-checked against the source and code"}
+
+PS2_quit:
+  source.read_level: {verdict: confirmed}
+  source.locator: {verdict: confirmed, note: "287,093 / 211,612 / 75,481 / 8,948 / 66,533 on p. 42; 56.2% / 43.8% on p. 43"}
+  estimand.population_age: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed, note: "29,141 / 287,093 = 10.15% recomputed; valid because the 211,612 removed pairs all reached three in a row (p. 42), so none is a quitter"}
+  estimand.instrument: {verdict: confirmed}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.contrast: {verdict: confirmed}
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator: {verdict: confirmed}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: confirmed, note: "patterns.py:1269 quit.mean(); quit set at 1263-1264 under the < 10 condition"}
+  harness.mismatches: {verdict: confirmed}
+
+PS2_share:
+  source.read_level: {verdict: confirmed}
+  source.locator: {verdict: confirmed, note: "quote on p. 43 is verbatim"}
+  estimand.unit: {verdict: confirmed, note: "56.2% mastered before the tenth problem, 43.8% quit (p. 43)"}
+  estimand.controls: {verdict: confirmed, note: "211,612 mastered pairs with no ARRS test removed as missing data, p. 42"}
+  estimand.estimator: {verdict: confirmed}
+  estimand.population_age_instrument_reliability_timing_lag_contrast_observed: {verdict: confirmed, note: "as PS1_spin"}
+  harness.statistic: {verdict: confirmed, note: "patterns.py:1270 quit.sum() / max(quit.sum() + early_mastery.sum(), 1); early_mastery = mastered & n_tries < 10"}
+  harness.mismatches: {verdict: confirmed, note: "bound 29,141 / 278,145 = 10.48% recomputed (printed 10.5%)"}
+
+SL1_err:
+  note: {verdict: confirmed, note: "tech-report version only; the cited UMUAI text was not supplied"}
+  source.read_level: {verdict: corrected, value: "FULL for the technical report, with the page range stated as report pp. 1-17 (conclusion on p. 17; references to p. 19)", locator: "papers/04f936b1, PDF pp. 3-19 for the text"}
+  estimand.population_age: {verdict: confirmed, note: "Exp. 2 'Twenty college students' p. 10; Exp. 3 twenty students p. 13; Exp. 4 twenty-five plus a comparison group of twenty-one p. 14"}
+  estimand.unit: {verdict: confirmed, note: "Fig. 4 p. 6 definition of p(S); Eq. 2 p. 7; Eq. 4 odds-form weights p. 12"}
+  estimand.instrument: {verdict: confirmed, note: "p. 7: tutor accepts no incorrect action; remedial exercises excluded from accuracy"}
+  estimand.reliability: {verdict: confirmed, note: "r = 0.85 with rule-varying parameters, p. 8; no reliability of codes or parameters"}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.contrast: {verdict: confirmed}
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator: {verdict: confirmed, note: "p. 8 Exp. 1: four parameters held constant, estimated from an earlier group; p. 12 weights; no slip estimate printed on pp. 6-17"}
+  estimand.observed_or_latent: {verdict: confirmed}
+  record_locator_not_in_version: {verdict: confirmed, note: "no 'slip < .10' bound or any numeric slip in the pages re-read"}
+  caveat_p15: {verdict: corrected, note: "report p. 15 prints, in the discussion of slips: some students 'will make almost 40% errors on the quiz problems'; model p(L) 0.95 to 1.00; knowledge-only predicted accuracy 0.99 vs actual 0.86 on test 3; r(ln slip weight, test accuracy) = -0.72. None is a slip value and none should be offered as one; a record should say so to stop a later reader taking the 0.14 gap as a printed slip."}
+  harness.statistic: {verdict: confirmed, note: "patterns.py:1456-1463; mask comp >= 0, day >= 300, behav == 0, help == 0; know = theta / L >= W.AUTOMATED (0.75, world.py:406) and not trap; called at patterns.py:2359"}
+  harness.mismatches: {verdict: confirmed}
+
+TG_ratio:
+  note: {verdict: confirmed}
+  source.locator: {verdict: corrected, value: "as written, but the Surface Pressure F(1,94) = 6.8, p = .011, d = .27 is on manuscript p. 17 (not p. 18); Exp. 1 spring F(1,124) = 13.6, d = .33 is on p. 18; Exp. 2 d = .31 on p. 24; Table 1 on p. 53", locator: "Schwartz et al. manuscript pp. 17, 18, 24, 53"}
+  source.table_values: {verdict: confirmed, note: "Table 1: 35.2% (4.6) vs 13.8% (3.3); 53.5% (50.0) vs 23.0% (42.4); 50.9% (49.9) vs 23.3% (41.8); ratios 2.55, 2.33, 2.19 recomputed (the mapper's 2.18 for Exp. 2 is 2.185 rounded down; use 2.185 unrounded and round once)"}
+  source.read_level: {verdict: confirmed}
+  estimand.unit: {verdict: confirmed, note: "p. 15 and p. 16: 1 pt per case described with a ratio, 4 pts = 100%; Exp. 2 F(1,112) = 0.5 on p. 25"}
+  estimand.reliability: {verdict: confirmed, note: "p. 13 verbatim: secondary coder 25%, blind, agreement > 98% for each measure"}
+  estimand.timing_lag: {verdict: confirmed, note: "p. 15 start of Day 8 before the ratio lecture; p. 16 21 days; p. 18 3 weeks; p. 22 one week"}
+  estimand.contrast: {verdict: confirmed, note: "T&P ratio lecture Day 2 (p. 14); ICC lecture Day 8; about 10 more minutes of ICC instruction, T&P used it on extra word problems (p. 15)"}
+  estimand.controls: {verdict: confirmed, note: "p. 11 stratified random assignment within each class on cumulative science scores, separate rooms, rotating instructors, self-elected pairs; Exp. 2 ANCOVA with treatment x covariate, two T&P students omitted (p. 23); Exp. 2 blind instructors p. 22. No covariate stated for Exp. 1 (searched)"}
+  estimand.estimator: {verdict: confirmed}
+  estimand.observed_or_latent: {verdict: confirmed}
+  harness.statistic: {verdict: corrected, value: "as written, plus: arms(b, 6109) is a per-learner coin flip (rng.random(N) < 0.5), so arm sizes are not fixed and assignment is not stratified or within class as in the source", locator: "patterns.py:1053-1055, 1130-1146 (TG_ratio l.1144); world.py:2500 test_score"}
+  harness.mismatches.unit_estimator_timing_population: {verdict: confirmed}
+  harness.mismatches.contrast_dose: {verdict: corrected, value: "harness: invent + 4 practice vs tell + 6. 'No lecture' is imprecise: world.case_lesson 'invent' is documented as 'inventing with contrasting cases, then told' (world.py:2565-2572), so being told is folded into the invent lesson; no separate Day-2/Day-8 lecture event is modelled", locator: "world.py:2565-2572; patterns.py:1131-1139"}
+
+TG_routine:
+  harness.mismatches[3].source: {verdict: confirmed, note: "p. 15 'word problem test given on Day 11' and worksheet on Day 8; Exp. 2 p. 22 combined posttest one week after instruction"}
+  source.read_level: {verdict: confirmed}
+  source.locator: {verdict: confirmed, note: "Table 1 Word Problems 70.1% (23.1) vs 75.2% (20.3), F(1,124) = 1.7, p = .20; 64.8% (19.6) vs 66.4% (19.5), F(1,111) = 0.21, MSE = 0.03, p = .65, d = .04 (p. 24). The Exp. 1 F(1,124) = 1.7 text was not re-located by me beyond the mapper's p. 19; the table values are verified"}
+  estimand.instrument: {verdict: confirmed, note: "p. 15: three density and three speed problems, marshmallows and soda cans"}
+  estimand.reliability: {verdict: confirmed}
+  estimand.timing_lag: {verdict: confirmed}
+  estimand.controls: {verdict: confirmed}
+  estimand.estimator: {verdict: confirmed}
+  uncertainty.source_se: {verdict: confirmed}
+  harness.function_locator: {verdict: confirmed, note: "tf_tg at patterns.py:1118-1146, TG_routine at 1143; the record's l.1071-1084 is stale"}
+
+V8E_ach_to_value:
+  estimand.controls: {verdict: confirmed, note: "text p. 8: 'In all models, we controlled for non-verbal cognitive abilities in time-specific scores of achievement ... correlated uniqueness ... grades 1, 2, 4'; p. 8 'controls for initial levels of motivation and achievement'; sex invariance chi2(26) = 36.26, p = .08, p. 10; Block Design at age 6, age-adjusted, p. 7"}
+  source.locator: {verdict: confirmed, note: "Fig. 2 (p. 24): .09 (G1->G2), .14 (G2->G4); -.01 ns, .02 ns"}
+  estimand.population_age: {verdict: confirmed, note: "p. 6: grade 1 M 85.82 months SD 3.06; grade 2 M 8.10 SD .26; grade 4 M 10.14 SD .26; 1323-1478 analysed; born Oct 1997 to Jul 1998, Quebec"}
+  estimand.reliability: {verdict: corrected, value: "ESMS 'internal consistency ... ranged from .75 to .81 from grade 1 to grade 3 (Guay et al., 2010)': the manuscript cites Guay et al. and does not state whether this is from the present sample; the map's 'not computed on this sample' is an inference. NKT alpha .79 and CAT .76 (grade 2) / .81 (grade 4) are stated for this study.", locator: "manuscript pp. 6-7"}
+  estimand.timing_lag: {verdict: confirmed, note: "searched season, spring, month: no month of testing"}
+  estimand.estimator: {verdict: confirmed, note: "Mplus 7.11 (p. 8), FIML (p. 8), delta chi2(2) = 10.17 (p. 9)"}
+  estimand.observed_or_latent: {verdict: confirmed, note: "Fig. 2 shows factors on items and test subscales (+, -, x in grade 2; + - x / in grade 4)"}
+  harness.mismatch_controls_row: {verdict: confirmed, note: "code lines patterns.py:2121-2123, 2135 not re-opened by me; row content is consistent with the source side"}
+
+RE1:
+  source.locator_Wu: {verdict: confirmed, note: "Fig. 3 rendered: 0.16***(0.01), 0.45, 0.64, 0.35, 0.13 (T2 concurrent, not in the map), 0.08***(0.01); text p. 1763; Table 2 p. 1762: 61 studies / 65 samples, 0.15 [0.12, 0.18], Q(60) = 874.78, I2 = 92.21%; Table 3 p. 1766: standardised tests 0.14, mathematics 0.17, latent 0.14, manifest 0.15, 6-12 month 0.14; childhood 0.18 [0.15, 0.22], adolescence 0.12 [0.09, 0.16] on p. 1768"}
+  estimand.population_age_Wu: {verdict: confirmed, note: "p. 1761: 68 studies, 72 samples, N 43-14,985, mean age at first assessment 6.60-20.50 (M 12.19); p. 1758 childhood/adolescence/adulthood coding; Table 3 adulthood NA"}
+  estimand.unit_Wu: {verdict: confirmed, note: "p. 1760 equation (gamma notation) equals the mapper's r notation; Fisher Zr stated"}
+  estimand.reliability_Wu: {verdict: confirmed, note: "grep reliab, attenuat, disattenu: only coder reliability (p. 1760: 34 articles, ICC > .95, kappa > .97) and a remark on others' work"}
+  estimand.timing_lag_Wu: {verdict: confirmed, note: "p. 1761 3-66 months, M 20.62, Mdn 18; p. 1759 coded multiple times for multi-wave studies; F(2, 25.6) = 2.26, p = .13 (p. 1765)"}
+  estimand.controls_Wu: {verdict: confirmed}
+  estimand.estimator_Wu: {verdict: confirmed, note: "metaSEM/OpenMx OSMASEM (p. 1760), robumeta RVE with rho = 0.80 (p. 1761)"}
+  estimand.observed_or_latent_Wu: {verdict: confirmed, note: "t(40.5) = -0.23, p = .82, Table 3"}
+  uncertainty.source_se_Wu: {verdict: confirmed, note: "(0.01) in Fig. 3 is unlabelled in the figure; the mapper's 'presumably SE' is correctly hedged"}
+
+RE2:
+  source.locator_Wu: {verdict: confirmed, note: "0.08***(0.01) Fig. 3; Table 2 62 studies / 66 samples, 0.09 [0.07, 0.11], Q(61) = 372.51, I2 = 85.2%; Table 4 p. 1767: childhood 0.06, adolescence 0.11, standardised 0.06, grades 0.13, teacher 0.10 (F(2, 4.88) = 6.74, p = .04), low-achieving 0.01, typical 0.11, 6-12 month 0.08, mathematics 0.09, latent 0.11, manifest 0.08; childhood CI [0.04, 0.08] and adolescence CI [0.08, 0.14] re-found on p. 1768 (text before Fig. 5)"}
+  estimand.timing_lag_Wu: {verdict: confirmed, note: "F(2, 21.6) = 0.98, p = .39, p. 1767"}
+  estimand.observed_or_latent_Wu: {verdict: confirmed, note: "t(35.1) = 1.04, p = .30"}
+  estimand.other_Wu_fields: {verdict: confirmed, note: "as RE1"}
+  note_on_age: {verdict: confirmed, note: "childhood 0.06 vs pooled 0.09; childhood defined by development phase (p. 1758)"}
+
+V8E_r_value_beta:
+  note: {verdict: confirmed, note: "no change offered; sources not supplied; papers/0e208800 is Arens & Preckel 2018, a different paper per INDEX.txt"}
+
+V8E_r_value_pre:
+  source.locator_Garon_Carrier: {verdict: confirmed, note: "Table 2 (p. 21): IM-AM same grade .13 (G1), .11 (G2), .22 (G4); 'All coefficients are significant at p < .01'; text p. 9 'r = .13 in grade 1 to r = .22 in grade 4'. The record's [.17, .27] is not printed in the source (confirmed absent)"}
+  estimand.population_age: {verdict: confirmed, note: "p. 6: grade 4 M 10.14 (SD .26)"}
+  estimand.reliability: {verdict: corrected, value: "as V8E_ach_to_value: the ESMS .75-.81 is cited to Guay et al. 2010; whether it was computed on this sample is not stated", locator: "manuscript p. 6"}
+  estimand.observed_or_latent: {verdict: confirmed, note: "Table 2 titled 'Sample correlation matrix'; scoring not stated"}
+  estimand.timing_lag: {verdict: confirmed}
+
+V8E_stab_value:
+  note: {verdict: confirmed, note: "p. 9 text and Fig. 2 (p. 24): intrinsic-motivation stability .31 (G1->G2) and .42 (G2->G4, two years); equality constraint delta chi2(1) = .55, p = .46. Table 2 also prints the zero-order IM-IM correlations .30 (G1-G2) and .39 (G2-G4), .18 (G1-G4), which the map does not mention; the .30 is a one-year zero-order r from this paper and bears on the age_note's exclusion of '.31 at 7-8' (the .31 is the conditional path, the zero-order is .30)"}

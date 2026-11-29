@@ -1,0 +1,43 @@
+name: Rung C3 - a rival test (calibration)
+description: 'Supply the evidence for rung C3: calibrated: it fits the targets it moves without harming others.'
+title: 'C3: <mechanism id> - <what>'
+labels:
+- rung:C3
+- kind:mechanism-rung
+body:
+- type: markdown
+  attributes:
+    value: '**C3 needs:** calibrated: it fits the targets it moves without harming others.
+
+
+      Run the pre-registered rival test against every target the mechanism moves. Two questions, both answered: is the default
+      rejected against the family; which alternative leads.
+
+
+      The rungs below C3 must already stand (the mechanism''s `certainty.rung` in model/mechanisms.yaml). A rung change needs
+      no model version (VERSIONING.md).'
+- type: input
+  id: mechanism
+  attributes:
+    label: Mechanism id (model/mechanisms.yaml)
+  validations:
+    required: true
+- type: textarea
+  id: targets
+  attributes:
+    label: The targets it moves (from an ablation) and those it must not harm
+  validations:
+    required: true
+- type: textarea
+  id: registration
+  attributes:
+    label: 'The pre-registration: experiments/<id>/preregistration.md, committed before any run'
+  validations:
+    required: true
+- type: textarea
+  id: q1q2
+  attributes:
+    label: 'Q1 (is the default rejected?) and Q2 (which alternative leads?): the statistic, threshold and verdict strings
+      for each'
+  validations:
+    required: true

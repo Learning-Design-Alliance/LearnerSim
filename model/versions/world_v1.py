@@ -1,0 +1,416 @@
+"""
+The whole learner model as one simulator, for the Phase 1 pattern check (PREREGISTRATION.md).
+
+Every equation of the learner model's specification is here once, so that the patterns in
+`patterns.py` emerge from one world rather than from a model built for each. No corpus is read.
+
+**Learners.** Capacity b (working memory and speed: develops with age, is not learned), traits pi
+(conscientiousness), home h, out-of-school familiarity x with three kinds of setting, and for each of
+48 components a stable level theta, below a limit. Six domains of eight components: maths, science,
+verbal, history are taught; chess and typing are isolated and used only by the far-transfer branch.
+Each learner also has per-domain self-concept beta and value v, a daily state tau, item memory (a
+fast trace lasting days and a slow trace built by successful retrieval), and chunks.
+
+**Domains overlap through membership, not nesting.** Omega (components x domains) puts each
+component in its own domain and some in others: three science components also in maths (quantitative
+tools), three history components also in verbal (reading sources), and argument components shared by
+science and history. Coupling is M = scale * (Omega Omega^T + M0) with a zero diagonal and spectral
+radius C_COUPLING; M0 is a weak coupling among all components (shared processes).
+
+**Growth (mutualism).** At rest mutualism gives theta = K + M theta (van der Maas et al. 2006), so
+each component grows towards an effective limit L = K + M theta: its own limit K raised by the levels
+of the components it is coupled to. Growth per school day is intrinsic r * theta * (1 - theta/L) plus
+practice, minus slow forgetting. Ability enters a response on a log scale, A(theta) = 1.6 log(theta/0.6),
+because levels at rest can sit several times above K when coupling is strong.
+
+**Practice.** Each attempt trains the components the item needs, by G * effort * exp(-GAMMA_L *
+overload) * (1 - theta/L). Overload = unautomated elements + 0.3 * automated elements - capacity.
+High assistance removes two unautomated elements (worked steps) but halves practice on elements the
+learner has already automated (redundant reading in place of practice).
+
+**Chunks.** Tasks bind components in hyperedges. When every component of a hyperedge is past
+CHUNK_LEVEL of its limit and the learner has practised them together CHUNK_COUNT times, they become
+one element for that learner: the item then poses one automated element and its level is their mean.
+
+**Response.** eta = A(C) - delta + memory + idiosyncratic(learner, item) + ZETA * tau -
+GAMMA_R * overload + context familiarity (rich tasks) + support, with C = 0.5 min + 0.5 mean over the
+item's elements at the learner's grain. A very low tau is a rapid guess (p = 0.25, no learning).
+
+**Beliefs.** Weekly, self-concept moves towards the learner's standing in their class in that domain
+and away from their standing in other domains (internal/external comparison); value follows
+self-concept; effort follows value, conscientiousness and the class's incentives.
+
+**Platform.** Each school day, in each taught domain: two attempts, two more if yesterday's accuracy
+was below 0.55 (a mastery policy), plus optional attempts that rise with conscientiousness. A
+component is introduced every 45 school days; 70% of short practice is on the newest, 30% review; a
+composite item is chosen 30% of the time once its hyperedge is taught.
+
+Parameters are set by judgement before the first run (v0) and are not tuned to the patterns.
+
+**v1 structural changes** (each prompted by a v0 failure; see README):
+- Lessons. When a component is introduced, each learner learns from the lesson before practising, by
+  G_LESSON * rate * (L_k / mean L_k) * (1 - theta/L): what they already know in coupled components
+  prepares them to learn it (prompted by P1 and P2: v0 had no way for existing knowledge to help
+  learning something new).
+- Learning rate. rate = exp(RATE_B * b + RATE_V * mean value) scales lesson and practice gains:
+  capacity sets how fast expertise is gained (Stern 2017), and motivation, which follows self-concept,
+  lets a learner's standing drift (prompted by P7b: in v0 old data predicted as well as recent).
+- Elements inside a component. An unmastered component poses 1 + E_INNER * (1 - theta/L) elements,
+  as in a separate study (prompted by P4: in v0 a novice was never overloaded).
+"""
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, field
+
+import numpy as np
+
+# ---- parameters (v0, set before any run) ----
+N_LEARNERS = 1500
+CLASS_SIZE = 25
+N_DOMAINS, PER_DOMAIN = 6, 8
+TAUGHT = (0, 1, 2, 3)
+MATHS, SCIENCE, VERBAL, HISTORY, CHESS, TYPING = range(6)
+K = N_DOMAINS * PER_DOMAIN
+ITEMS_PER_COMP = 20
+DAYS_PER_COMP = 45
+SCHOOL_DAYS = 360
+C_COUPLING = 0.80
+M0 = 0.08
+R_INTRINSIC = 0.002
+G_PRACTICE = 0.04
+FORGET = 0.0004
+GAMMA_L = 0.6
+GAMMA_R = 0.5
+ZETA = 0.4
+MEM_FAST, MEM_FAST_DAYS = 1.2, 1.2
+MEM_SLOW_STEP, MEM_SLOW_DAYS = 0.12, 60.0
+IDIO_SD = 0.35
+CHUNK_LEVEL, CHUNK_COUNT = 0.70, 25
+AUTOMATED = 0.75
+HYPER = ((0, 1), (1, 2, 3), (3, 4), (4, 5, 6), (5, 6, 7))
+COMPOSITE_ITEMS = 10
+RHO_SELF, KAPPA_SELF, RHO_VALUE = 0.10, 0.15, 0.05
+SUPPORT = 0.8
+G_LESSON = 0.35
+RATE_B, RATE_V = 0.3, 0.3
+E_INNER = 3.0
+CONTEXT_SD = 0.6
+
+
+def comp(d: int, q: int) -> int:
+    return d * PER_DOMAIN + q
+
+
+def calendar(day: int) -> int:
+    return day + 2 * (day // 5)
+
+
+@dataclass
+class World:
+    rng: np.random.Generator
+    b: np.ndarray
+    pi: np.ndarray
+    h: np.ndarray
+    x: np.ndarray
+    cls: np.ndarray
+    incentive: np.ndarray
+    k_tilde: np.ndarray
+    theta: np.ndarray
+    beta: np.ndarray
+    value: np.ndarray
+    M: np.ndarray
+    omega: np.ndarray
+    delta_item: np.ndarray
+    idio: np.ndarray
+    last_seen: np.ndarray
+    slow: np.ndarray
+    slow_day: np.ndarray
+    hyper: list
+    chunked: np.ndarray
+    together: np.ndarray
+    chunk_day: np.ndarray
+    yesterday_acc: np.ndarray
+    week_correct: np.ndarray
+    week_n: np.ndarray
+    day: int = 0
+    log: dict = field(default_factory=dict)
+
+    def limit(self):
+        return self.k_tilde + self.theta @ self.M.T
+
+    def capacity(self):
+        return 3.0 + 0.8 * self.b + 0.25 * self.day / 180
+
+
+def build(seed: int = 0) -> World:
+    rng = np.random.default_rng(seed)
+    n = N_LEARNERS
+    b, pi, h = rng.normal(size=n), rng.normal(size=n), rng.normal(size=n)
+    x = rng.normal(size=(n, 3))
+    order = np.argsort(h + rng.normal(scale=1.0, size=n))
+    cls = np.empty(n, int)
+    cls[order] = np.arange(n) // CLASS_SIZE
+    incentive = rng.normal(scale=0.3, size=cls.max() + 1)
+
+    omega = np.zeros((K, N_DOMAINS))
+    for d in range(N_DOMAINS):
+        omega[comp(d, 0):comp(d, 0) + PER_DOMAIN, d] = 1.0
+    for q in (0, 1, 2):
+        omega[comp(SCIENCE, q), MATHS] = 0.5
+        omega[comp(HISTORY, q), VERBAL] = 0.6
+    for q in (6, 7):
+        omega[comp(SCIENCE, q), HISTORY] = 0.3
+        omega[comp(HISTORY, q), SCIENCE] = 0.3
+    raw = omega @ omega.T + M0
+    np.fill_diagonal(raw, 0.0)
+    M = raw * C_COUPLING / max(abs(np.linalg.eigvals(raw)))
+
+    k_tilde = np.exp(0.25 * b[:, None] + 0.15 * h[:, None] + 0.2 * rng.normal(size=(n, K)))
+    theta = 0.12 * k_tilde * np.exp(0.2 * h[:, None])
+    beta = 0.3 * rng.normal(size=(n, 1)) + 0.5 * rng.normal(size=(n, N_DOMAINS))
+    value = beta.copy()
+
+    comp_offset = rng.normal(scale=0.3, size=K)
+    n_short = K * ITEMS_PER_COMP
+    hyper = [(d, tuple(comp(d, q) for q in e)) for d in TAUGHT for e in HYPER]
+    n_items = n_short + len(hyper) * COMPOSITE_ITEMS
+    delta_item = np.concatenate([np.repeat(comp_offset, ITEMS_PER_COMP) + rng.normal(scale=0.6, size=n_short),
+                                 rng.normal(scale=0.5, size=len(hyper) * COMPOSITE_ITEMS)])
+    idio = rng.normal(scale=IDIO_SD, size=(n, n_items)).astype(np.float32)
+    return World(rng=rng, b=b, pi=pi, h=h, x=x, cls=cls, incentive=incentive, k_tilde=k_tilde,
+                 theta=theta, beta=beta, value=value, M=M, omega=omega, delta_item=delta_item, idio=idio,
+                 last_seen=np.full((n, n_items), -999, np.int32), slow=np.zeros((n, n_items), np.float32),
+                 slow_day=np.zeros((n, n_items), np.int32), hyper=hyper,
+                 chunked=np.zeros((n, len(hyper)), bool), together=np.zeros((n, len(hyper)), np.int32),
+                 chunk_day=np.full((n, len(hyper)), -1, np.int32), yesterday_acc=np.full((n, N_DOMAINS), 0.7),
+                 week_correct=np.zeros((n, N_DOMAINS)), week_n=np.zeros((n, N_DOMAINS)),
+                 log={k: [] for k in ("learner", "day", "item", "comp", "hyper", "domain", "correct", "assist")})
+
+
+def rate(w: World, idx=None):
+    r = np.exp(RATE_B * w.b + RATE_V * w.value[:, list(TAUGHT)].mean(1))
+    return r if idx is None else r[idx]
+
+
+def lessons(w: World):
+    if w.day % DAYS_PER_COMP or w.day // DAYS_PER_COMP >= PER_DOMAIN:
+        return
+    q = w.day // DAYS_PER_COMP
+    L = w.limit()
+    ks = [comp(d, q) for d in TAUGHT]
+    prep = L[:, ks] / L[:, ks].mean(0)
+    w.theta[:, ks] += G_LESSON * rate(w)[:, None] * prep * np.maximum(0, 1 - w.theta[:, ks] / L[:, ks])
+
+
+def ability(theta):
+    return 1.6 * np.log(np.maximum(theta, 1e-3) / 0.6)
+
+
+def short_item(w: World, k: np.ndarray) -> np.ndarray:
+    return k * ITEMS_PER_COMP + w.rng.integers(0, ITEMS_PER_COMP, size=len(k))
+
+
+def composite_item(w: World, e: np.ndarray) -> np.ndarray:
+    return K * ITEMS_PER_COMP + e * COMPOSITE_ITEMS + w.rng.integers(0, COMPOSITE_ITEMS, size=len(e))
+
+
+def effort(w: World, idx: np.ndarray, d: int) -> np.ndarray:
+    return (0.5 * w.value[idx, d] + 0.4 * w.pi[idx] + w.incentive[w.cls[idx]]
+            + w.rng.normal(scale=0.6, size=len(idx)))
+
+
+def elements(w: World, idx, k_short, e_comp, L):
+    """Levels and overload for each attempt at the learner's own grain. k_short: component (or -1);
+    e_comp: hyperedge index (or -1)."""
+    n = len(idx)
+    level = np.empty(n)
+    n_un = np.zeros(n)
+    n_auto = np.zeros(n)
+    s = k_short >= 0
+    if s.any():
+        lv = w.theta[idx[s], k_short[s]]
+        level[s] = lv
+        frac = lv / L[idx[s], k_short[s]]
+        auto = frac > AUTOMATED
+        n_auto[s], n_un[s] = auto, np.where(auto, 0, 1 + E_INNER * np.maximum(0, 1 - frac))
+    for e in np.unique(e_comp[~s]):
+        m = (~s) & (e_comp == e)
+        comps = list(w.hyper[e][1])
+        th = w.theta[np.ix_(idx[m], comps)]
+        ch = w.chunked[idx[m], e]
+        level[m] = np.where(ch, th.mean(1), 0.5 * th.min(1) + 0.5 * th.mean(1))
+        frac = th / L[np.ix_(idx[m], comps)]
+        auto = frac > AUTOMATED
+        inner = np.where(auto, 0, 1 + E_INNER * np.maximum(0, 1 - frac)).sum(1)
+        n_auto[m] = np.where(ch, 1, auto.sum(1))
+        n_un[m] = np.where(ch, 0, inner)
+    return level, n_un, n_auto
+
+
+def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True, tau=None):
+    """One attempt per learner in idx. Returns correctness."""
+    n = len(idx)
+    if assist is None:
+        assist = np.zeros(n, bool)
+    L = w.limit()
+    is_short = k_short >= 0
+    item = np.where(is_short, short_item(w, np.maximum(k_short, 0)), composite_item(w, np.maximum(e_comp, 0)))
+    level, n_un, n_auto = elements(w, idx, k_short, e_comp, L)
+    un_eff = np.where(assist, np.maximum(0, n_un - 2), n_un)
+    overload = np.maximum(0.0, un_eff + 0.3 * n_auto - w.capacity()[idx])
+    cal = calendar(w.day)
+    lag = cal - w.last_seen[idx, item]
+    mem = MEM_FAST * np.exp(-lag / MEM_FAST_DAYS) + w.slow[idx, item] * np.exp(-(cal - w.slow_day[idx, item]) / MEM_SLOW_DAYS)
+    if tau is None:
+        tau = effort(w, idx, d)
+    eta = (ability(level) - w.delta_item[item] + mem + w.idio[idx, item] + ZETA * tau
+           - GAMMA_R * overload + 0.5 * assist)
+    guess = tau < -1.8
+    p = np.where(guess, 0.25, 1 / (1 + np.exp(-eta)))
+    y = w.rng.random(n) < p
+    if learn:
+        gain = G_PRACTICE * rate(w, idx) * (1 / (1 + np.exp(-(1.5 + tau)))) * np.exp(-GAMMA_L * overload) * ~guess
+        if is_short.any():
+            i, k = idx[is_short], k_short[is_short]
+            g = gain[is_short] * np.where(assist[is_short], 0.5, 1.0)
+            w.theta[i, k] += g * np.maximum(0, 1 - w.theta[i, k] / L[i, k])
+        for e in np.unique(e_comp[~is_short]):
+            m = (~is_short) & (e_comp == e)
+            comps = list(w.hyper[e][1])
+            i = idx[m]
+            th, Lm = w.theta[np.ix_(i, comps)], L[np.ix_(i, comps)]
+            automated = th / Lm > AUTOMATED
+            mult = np.where(assist[m][:, None] & automated, 0.5, 1.0)
+            w.theta[np.ix_(i, comps)] = th + 0.7 * gain[m][:, None] * mult * np.maximum(0, 1 - th / Lm)
+            w.together[i, e] += 1
+        w.last_seen[idx, item] = cal
+        succ = y & ~guess
+        w.slow[idx[succ], item[succ]] = (w.slow[idx[succ], item[succ]] * np.exp(-(cal - w.slow_day[idx[succ], item[succ]]) / MEM_SLOW_DAYS)
+                                         + MEM_SLOW_STEP)
+        w.slow_day[idx[succ], item[succ]] = cal
+    if log:
+        for key, val, dt in (("learner", idx, np.int16), ("day", np.full(n, w.day), np.int16), ("item", item, np.int16),
+                             ("comp", k_short, np.int8), ("hyper", e_comp, np.int8), ("domain", np.full(n, d), np.int8),
+                             ("correct", y, np.bool_), ("assist", assist, np.bool_)):
+            w.log[key].append(np.asarray(val).astype(dt))
+    w.week_correct[idx, d] += y
+    w.week_n[idx, d] += 1
+    return y
+
+
+def choose(w: World, idx, d, newest_share=0.7, composite_share=0.3):
+    q_cur = min(PER_DOMAIN - 1, w.day // DAYS_PER_COMP)
+    n = len(idx)
+    newest = w.rng.random(n) < newest_share
+    q = np.where(newest, q_cur, w.rng.integers(0, q_cur + 1, size=n))
+    k_short = comp(d, 0) + q
+    avail = [e for e, (dd, comps) in enumerate(w.hyper) if dd == d and max(comps) <= comp(d, q_cur)]
+    e_comp = np.full(n, -1)
+    if avail:
+        use = w.rng.random(n) < composite_share
+        e_comp[use] = w.rng.choice(avail, size=use.sum())
+        k_short[use] = -1
+    return k_short, e_comp
+
+
+def school_day(w: World, extra=None):
+    """One school day of the taught curriculum. extra: optional callback(w) for branch treatments."""
+    n = N_LEARNERS
+    lessons(w)
+    acc_today = np.zeros((n, N_DOMAINS))
+    n_today = np.zeros((n, N_DOMAINS))
+    for d in TAUGHT:
+        base = 2 + 2 * (w.yesterday_acc[:, d] < 0.55)
+        optional = w.rng.poisson(np.maximum(0.0, 0.6 * w.pi + 0.3))
+        count = base + optional
+        tau = effort(w, np.arange(n), d)
+        for slot in range(int(count.max())):
+            idx = np.flatnonzero(count > slot)
+            k_short, e_comp = choose(w, idx, d)
+            y = attempt(w, idx, d, k_short, e_comp, tau=tau[idx] - 0.05 * slot)
+            acc_today[idx, d] += y
+            n_today[idx, d] += 1
+    with np.errstate(invalid="ignore", divide="ignore"):
+        w.yesterday_acc = np.where(n_today > 0, acc_today / np.maximum(n_today, 1), w.yesterday_acc)
+    if extra is not None:
+        extra(w)
+    L = w.limit()
+    w.theta += R_INTRINSIC * w.theta * np.maximum(0, 1 - w.theta / L) - FORGET * w.theta
+    ready = np.ones_like(w.chunked)
+    for e, (_, comps) in enumerate(w.hyper):
+        ready[:, e] = (w.theta[:, list(comps)] / L[:, list(comps)]).min(1) > CHUNK_LEVEL
+    new = ready & (w.together >= CHUNK_COUNT) & ~w.chunked
+    w.chunked |= new
+    w.chunk_day[new] = w.day
+    if w.day % 5 == 4:
+        weekly_beliefs(w)
+    w.day += 1
+
+
+def weekly_beliefs(w: World):
+    have = w.week_n > 0
+    acc = np.where(have, w.week_correct / np.maximum(w.week_n, 1), np.nan)
+    z = np.full_like(acc, np.nan)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            for c in np.unique(w.cls):
+                m = w.cls == c
+                a = acc[m]
+                mu, sd = np.nanmean(a, 0), np.nanstd(a, 0) + 1e-6
+                z[m] = (a - mu) / sd
+    for d in TAUGHT:
+        others = [o for o in TAUGHT if o != d]
+        ok = have[:, d] & have[:, others].all(1)
+        own, other = z[ok, d], z[ok][:, others].mean(1)
+        w.beta[ok, d] += RHO_SELF * (own - w.beta[ok, d]) - KAPPA_SELF * (other - own)
+    w.value += RHO_VALUE * (w.beta - w.value)
+    w.week_correct[:] = 0
+    w.week_n[:] = 0
+
+
+def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None) -> np.ndarray:
+    """A test of fresh items on the components taught so far; no learning, no memory."""
+    q_hi = min(PER_DOMAIN - 1, w.day // DAYS_PER_COMP) if upto is None else upto
+    n = N_LEARNERS
+    q = w.rng.integers(0, q_hi + 1, size=(n, n_items))
+    k = comp(d, 0) + q
+    th = np.take_along_axis(w.theta, k, 1)
+    delta = w.rng.normal(scale=0.3, size=K)[k] + w.rng.normal(scale=0.6, size=(n, n_items))
+    tau = (0.5 * w.value[:, d] + 0.4 * w.pi + w.incentive[w.cls])[:, None] + w.rng.normal(scale=0.6, size=(n, n_items))
+    eta = ability(th) - delta + ZETA * tau + w.rng.normal(scale=IDIO_SD, size=(n, n_items))
+    p = np.where(tau < -1.8, 0.25, 1 / (1 + np.exp(-eta)))
+    return (w.rng.random((n, n_items)) < p).mean(1)
+
+
+def rich_score(w: World, idx, task_comps, context, support=False):
+    """A rich task scored on a continuous scale by a rater: elements across domains, a setting the
+    learner may know from outside school, overload, state that day, rater error."""
+    L = w.limit()
+    th = w.theta[np.ix_(idx, task_comps)]
+    for e, (_, comps) in enumerate(w.hyper):
+        if set(comps) <= set(task_comps):
+            pos = [task_comps.index(c) for c in comps]
+            ch = w.chunked[idx, e]
+            th[np.ix_(ch, pos)] = th[np.ix_(ch, pos)].mean(1, keepdims=True)
+    level = 0.5 * th.min(1) + 0.5 * th.mean(1)
+    frac = th / L[np.ix_(idx, task_comps)]
+    automated = frac > AUTOMATED
+    n_auto = automated.sum(1)
+    n_un = np.where(automated, 0, 1 + E_INNER * np.maximum(0, 1 - frac)).sum(1)
+    un_eff = np.maximum(0, n_un - 2) if support else n_un
+    overload = np.maximum(0.0, un_eff + 0.3 * n_auto - w.capacity()[idx])
+    tau = 0.5 * w.value[idx][:, list({c // PER_DOMAIN for c in task_comps})].mean(1) + 0.4 * w.pi[idx] + w.rng.normal(scale=0.6, size=len(idx))
+    eta = (ability(level) - GAMMA_R * overload + ZETA * tau + CONTEXT_SD * w.x[idx, context]
+           + SUPPORT * support)
+    return eta + w.rng.normal(scale=0.3, size=len(idx))
+
+
+def logs(w: World) -> dict:
+    return {k: np.concatenate(v) if v else np.array([]) for k, v in w.log.items()}
+
+
+def branch(w: World) -> World:
+    return copy.deepcopy(w)

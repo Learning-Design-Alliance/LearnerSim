@@ -1,0 +1,45 @@
+name: Add an article or source
+description: Bring a published article, dataset or report that bears on a mechanism, a target or a constant.
+title: "Source: <first author> <year>, <short title>"
+labels: ["kind:source"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        A figure the simulator uses must trace to a public record. Give the article, what it measured and where in
+        it the number is. If you only have the article, say so; an agent can map it to mechanisms, targets and rivals.
+        A number read off a secondary page (a wiki page, a review's summary) is a lead, not a source: give the primary.
+  - type: input
+    id: reference
+    attributes:
+      label: Reference (APA) and DOI
+      placeholder: "Author, A. (2024). Title. Journal, 1(2), 3-4. https://doi.org/10...."
+    validations: {required: true}
+  - type: input
+    id: open_copy
+    attributes:
+      label: A legal open copy, if there is one (publisher, repository, author page)
+  - type: textarea
+    id: figures
+    attributes:
+      label: Figures and their locations
+      description: Each number, as printed, with its table, figure or page; the population (ages, setting, country), the measure and its reliability, and the design.
+      placeholder: "d = 0.42 [0.21, 0.63], Table 3, grade 4 pupils (ages 9-10), researcher test, alpha .81, cluster RCT (24 classes)"
+    validations: {required: true}
+  - type: textarea
+    id: bears_on
+    attributes:
+      label: What it bears on
+      description: Ids from model/mechanisms.yaml, model/targets.yaml or model/constants.yaml, or a row of contributing/open-issues.md. "Not sure" is fine.
+  - type: dropdown
+    id: read_level
+    attributes:
+      label: How much of the source you read
+      options: [full text, abstract only, a secondary account of it]
+    validations: {required: true}
+  - type: checkboxes
+    id: wiki
+    attributes:
+      label: learning-wiki
+      options:
+        - label: I will (or the kit's agent will) open the matching learning-wiki pull request for the figure's record

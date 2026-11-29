@@ -1,0 +1,46 @@
+name: Data steward - offer data or return a run
+description: You hold data the maintainers cannot read, and will run the sealed scorer on it and return aggregates only.
+title: "Steward: <dataset name>"
+labels: ["kind:steward", "rung:C6"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        We never receive rows. You validate your data against steward/schema.json, run steward/run.py's positivity,
+        floor and score steps, and return the aggregates file it writes (steward/README.md). Do not attach data here.
+  - type: textarea
+    id: dataset
+    attributes:
+      label: The data
+      description: What it is, who the learners are (age or grade, setting, country), its size, and its time span.
+    validations: {required: true}
+  - type: textarea
+    id: grading
+    attributes:
+      label: Outcomes and how each is graded
+      description: By a person, a rule or a model; binary, ordered, partial credit or a score; reliability of each, or the repeated measures to estimate it.
+    validations: {required: true}
+  - type: textarea
+    id: assignment
+    attributes:
+      label: Conditions, if any
+      description: How conditions were assigned, and the unit assigned (learner, class, school).
+  - type: textarea
+    id: governance
+    attributes:
+      label: Licence and consent
+      description: The licence, the consent basis, whether AI processing is allowed, and who approved the research use.
+    validations: {required: true}
+  - type: checkboxes
+    id: promises
+    attributes:
+      label: Before a run
+      options:
+        - label: The data stay unread by me for this purpose until the run, and are not shared with the maintainers or contributors
+          required: true
+        - label: "steward/run.py validate passes on my data, and the synthetic example runs end to end on my machine"
+  - type: textarea
+    id: aggregates
+    attributes:
+      label: After a run - the aggregates file
+      description: Paste the JSON steward/run.py score wrote (aggregates only), with the run's printed versions and digest.

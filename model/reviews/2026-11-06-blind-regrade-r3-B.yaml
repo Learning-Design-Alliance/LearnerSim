@@ -1,0 +1,253 @@
+# grader B, re-grade batch 3, 2026-11-06. Read: the 11 blind excerpts for batch 3 and PLAYBOOK section 4.4 only, plus primary papers.
+# Primary papers read in full text: Conway, Cohen & Stanhope 1991 (JEP:General, PDF); Marsh et al. 2024 (Educ Psych Rev 36:53, PDF).
+# Primary papers reached only as abstract or search summary: Wu et al. 2021 (abstract: b=.16, .08), Moller et al. 2009 (abstract), Putwain et al. 2019 (abstract),
+# von Hippel & Hamrock 2019 (abstract). Not reached: Cooper 1996 (redirect/paywall), Valentine 2004, Penk & Richter 2017, Guo 2016, TIMSS 2015, NWEA/Renaissance/Workman papers.
+# Where only the excerpt table was available the read_level says so. I saw no model or simulator output for any target.
+# Derived numbers marked "grader-derived" were computed by me from source-printed values.
+
+LB_ratio:
+  dir:
+    clause: "Years after a course, recognition of its material exceeds recall of it."
+    grade: soft
+    band_adequacy: adequate
+    basis: >
+      Conway 1991 (N=373 former students, RIs 3 to 125 months): mean recognition of concepts 71%, names 68.5%
+      (never below 63%); cued recall of concepts 32.3%, names 30.2%. Direction secure, and the authors note recognition
+      exceeded recall as in Bahrick. But recognition and recall used different items ("sampled different names and concepts"),
+      one cohort-study, no interval on the difference. Codes: N, ID (cross-format, different chance floors: recall chance 0, recognition above 0).
+    read_level: FULL
+    source_locator: "Conway et al. 1991, Results: recognition (Fig. 1) and cued recall (Fig. 2) sections"
+    blind: true
+  size:
+    clause: "Raw share recognised over share recalled after long disuse is at least 2."
+    grade: hazy
+    band_adequacy: adequate
+    basis: >
+      Grader-derived raw ratios 71/32.3 = 2.20 (concepts) and 68.5/30.2 = 2.27 (names), pooled over all RIs, no interval printed.
+      Ratio depends on test format and chance floor (recognition is a forced old/new judgement), so it is a property of these two tests
+      not of memory; the 2.0 cut sits close to the point value. Codes: CI0 (no interval), N, ID.
+    read_level: FULL
+    source_locator: "Conway et al. 1991, Results (recognition and cued-recall ANOVAs)"
+    blind: true
+
+LB_ratio_k:
+  dir:
+    clause: "Years after a course, guess-corrected recognition exceeds recall."
+    grade: hazy
+    band_adequacy: adequate
+    basis: >
+      The paper prints no guess-corrected recognition percentage; it gives d-prime (2.20 shortest RI to 0.85 longest, concepts 1.20 vs names 1.09)
+      and plots raw percent with a chance line. Taking chance as 50% (assumption; exact plotted level not printed), grader-derived corrected
+      recognition = (71-50)/50 = 42% vs recall 32.3%; direction holds but the margin rests on the assumed chance level and different item sets.
+      Codes: N, ID, CI0 (no interval).
+    read_level: FULL
+    source_locator: "Conway et al. 1991, Results; Fig. 1 and Fig. 2; Method (control group fixed recall chance at zero)"
+    blind: true
+  size:
+    clause: "Guess-corrected recognition over recall after long disuse is at least 1.69."
+    grade: hazy
+    band_adequacy: adequate
+    basis: >
+      Grader-derived ratios under 50% chance: 42/32.3 = 1.30 (concepts), 37/30.2 = 1.23 (names), below 1.69; under a lower chance level the ratio would be higher,
+      so the source does not fix the value. The source cannot establish a threshold of 1.69. Codes: CI0, N, ID, FORK (correction rule chosen by the reader).
+    read_level: FULL
+    source_locator: "Conway et al. 1991, Results (derived)"
+    blind: true
+
+P13_summer_loss:
+  dir:
+    clause: "Grades 3-5 maths scores fall over the summer break (projected from the last to the first day of school)."
+    grade: soft
+    band_adequacy: adequate
+    basis: >
+      Excerpt table (secondary): extrapolated estimates .23 to .39 SD in NWEA/Renaissance grades 2-5, and still positive (.06 to .19) without extrapolation; Cooper 1996 meta
+      (grades 1-8, ~1 month loss, larger in maths). Direction is consistent but vendor-test samples, scale-dependent (von Hippel & Hamrock caution on scales),
+      and the one nationally representative cohort at ages 6-7 shows n.s. loss. Primary papers not read. Codes: ID (scale/extrapolation), no printed intervals in the excerpt.
+    read_level: SECONDARY
+    source_locator: "Excerpt table K15 s1.9 (Cooper 1996; Atteberry & McEachin; Workman 2023); von Hippel & Hamrock 2019 abstract"
+    blind: true
+  size:
+    clause: "The summer loss lies between .05 and .35 SD of the pre-break score."
+    grade: hazy
+    band_adequacy: adequate
+    basis: >
+      Estimates run from ~.06 to ~.39 SD depending on estimator (extrapolated vs test date to test date) and vendor; part of the range lies outside the band
+      (.39 Renaissance extrapolated). The band covers most values but the source does not select one estimator. Derived values, no CIs in the excerpt.
+      Codes: ID (estimator), FORK (estimator choice), CI0/unknown (no interval seen).
+    read_level: SECONDARY
+    source_locator: "Excerpt table K15 s1.9"
+    blind: true
+
+P2-SC:
+  dir:
+    clause: "Maths and verbal self-concepts correlate near zero to weakly positive despite highly correlated achievements."
+    grade: soft
+    band_adequacy: admits-null
+    basis: >
+      Moller et al. 2009 meta-analytic path analysis (69 data sets, N=125,308): achievement-to-own-domain-SC paths about .61 maths and .49 verbal, negative cross-domain paths,
+      the IEF pattern. The specific SC-SC correlation (~.10) and achievement correlation (.67) could not be verified from the abstract. Pooled ages (PART). Self-report instrument.
+      Direction is well replicated. Codes: AGE (pooled), no printed interval seen.
+    read_level: ABSTRACT
+    source_locator: "Moller et al. 2009 Rev Educ Res 79(3), abstract"
+    blind: true
+  size:
+    clause: "(text removed) the correlation falls in the band [-.05, .25]"
+    grade: soft
+    band_adequacy: admits-null
+    basis: >
+      Source value ~.10 as given in the record's citation line; not confirmed from the paper text. Band includes zero, so it passes a null world. Codes: AGE, no CI seen.
+    read_level: ABSTRACT
+    source_locator: "Moller et al. 2009"
+    blind: true
+
+P2_self_concept:
+  dir:
+    clause: "Maths and verbal self-concepts correlate near zero to weakly positive despite highly correlated achievements."
+    grade: soft
+    band_adequacy: admits-null
+    basis: "Same source and reading as P2-SC dir; record notes younger children (below Year 7) show about .23-.27, which I could not check. Codes: AGE (PART)."
+    read_level: ABSTRACT
+    source_locator: "Moller et al. 2009 Rev Educ Res 79(3), abstract"
+    blind: true
+  size:
+    clause: "(text removed) the correlation falls in the band [-.05, .25]"
+    grade: soft
+    band_adequacy: admits-null
+    basis: "Pooled value ~.10 (record citation), younger-child values .23-.27 sit at the upper edge; not verified from the paper. Codes: AGE, no CI seen."
+    read_level: ABSTRACT
+    source_locator: "Moller et al. 2009"
+    blind: true
+
+RE1:
+  dir:
+    clause: "Prior achievement positively predicts later same-domain self-concept, controlling prior self-concept (CLPM)."
+    grade: firm
+    band_adequacy: adequate
+    basis: >
+      Marsh 2024 (N=3370, math, Years 5-9): CLPM MACH->MSC .102 (SE .011, 95% CI about [.080, .124]); RI-CLPM .125 (SE .022, about [.082, .168]). Wu 2021 meta (68 studies, 240 effects): b=.16.
+      Positive in all. A 2024 critique (Sorjonen) argues cross-lagged control can be spurious from regression to the mean; the clause is the CLPM statistic, so the ID worry attaches to the causal reading, not this clause.
+    read_level: FULL
+    source_locator: "Marsh et al. 2024 s Results (CLPM-M1) and Table 5 Alt1; Wu et al. 2021 abstract"
+    blind: true
+  size:
+    clause: "The achievement-to-self-concept cross-lagged coefficient lies between .08 and .20."
+    grade: soft
+    band_adequacy: adequate
+    basis: >
+      Marsh CLPM .102 [.080, .124], RI-CLPM .125 [.082, .168] (lower CI bound right at .08); Wu .16 (CI not seen). Sources consistent inside the band. One-sample German maths, ages 11.7-15.7 (PART), Wu pooled with no interval seen.
+      Codes: AGE, N (one sample for the CI).
+    read_level: FULL
+    source_locator: "Marsh et al. 2024 Results; Table 4/5"
+    blind: true
+
+RE2:
+  dir:
+    clause: "Prior self-concept positively predicts later same-domain achievement, controlling prior achievement (CLPM statistic)."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Marsh 2024 CLPM MSC->MACH .128 (SE .011, about [.106, .150]); RI-CLPM .145 (SE .026); Wu 2021 b=.08 (p<.01); Valentine 2004 not read. All positive and significant."
+    read_level: FULL
+    source_locator: "Marsh et al. 2024 Results; Table 5 Alt1; Wu et al. 2021 abstract"
+    blind: true
+  size:
+    clause: "The self-concept-to-achievement cross-lagged coefficient lies between .03 and .13."
+    grade: soft
+    band_adequacy: adequate
+    basis: >
+      Marsh CLPM .128 [.106, .150] straddles the top of the band; Marsh RI-CLPM .145 [.094, .196] and lag-1 values by wave .085 to .218 in RI-CCLPM-M6 lie above it; Wu .08 lies inside; Valentine .08 (not read).
+      Sources disagree mildly about size, the top edge is exceeded in the one full-text source. Codes: AGE (PART), N.
+    read_level: FULL
+    source_locator: "Marsh et al. 2024 Table 3 note b, Table 5; Wu et al. 2021 abstract"
+    blind: true
+  ordering:
+    clause: "The self-concept-to-achievement path is no larger than the achievement-to-self-concept path (RE2 <= RE1 + .03)."
+    grade: soft
+    band_adequacy: no-band
+    basis: >
+      Marsh: MSC->MACH exceeds MACH->MSC (CLPM .128 vs .102, diff .026; RI-CLPM .145 vs .125, diff .020), inside the .03 allowance but only just, and the authors call the difference "not substantial" with no test of the difference.
+      Wu: ach->SC .16 vs SC->ach .08, the other direction. Sources point opposite ways, both satisfy the rule with the tolerance. Codes: CI0 (no interval on the difference), FORK.
+    read_level: FULL
+    source_locator: "Marsh et al. 2024 Results (Table 4, Table 5; 'effects tend to be larger than ... differences not substantial'); Wu et al. 2021 abstract"
+    blind: true
+
+RE4_coef:
+  dir:
+    clause: "Prior self-concept predicts later self-concept beyond current and prior achievement (a trait-like stable component)."
+    grade: firm
+    band_adequacy: adequate
+    basis: >
+      Marsh 2024 latent correlation matrix (Table 2, N=3370): MSC lag-1 r .66, .66, .75, .78. Grader-derived standardized coefficient of MSC(t) in MSC(t+1) ~ MSC(t)+MACH(t)+MACH(t+1)
+      from Table 2: .54, .59, .65, .65 (waves 1-2 to 4-5); the achievement terms are small or negative. Clearly positive and large. The paper does not print this regression.
+    read_level: FULL
+    source_locator: "Marsh et al. 2024 Table 2 (latent correlations), grader-derived"
+    blind: true
+  size:
+    clause: "The coefficient of SC1 in SC2 ~ SC1 + test1 + test2 (latent) lies between .35 and .65."
+    grade: soft
+    band_adequacy: adequate
+    basis: >
+      Grader-derived .54 (waves 1-2), .59, .65, .65 for later waves, all in or at the edge of [.35, .65]; no printed interval, derived by me, single German maths sample ages 11-16, not the younger children the band's note targets.
+      Codes: N, AGE (OFF), CI0-unknown.
+    read_level: FULL
+    source_locator: "Marsh et al. 2024 Table 2, grader-derived"
+    blind: true
+
+RE4_r:
+  dir:
+    clause: "Self-concept is stable from year to year (lag-1 correlation positive and substantial)."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Marsh 2024 Table 2 latent lag-1 r .66, .66, .75, .78 (text states mean .71 'range .68-.78', which does not match the table's .66); N=3370. Substantial and positive."
+    read_level: FULL
+    source_locator: "Marsh et al. 2024 Table 2 and text above Table 1"
+    blind: true
+  size:
+    clause: "The latent r(SC1, SC2) lies between .55 and .80 (observed about .85 times that)."
+    grade: soft
+    band_adequacy: adequate
+    basis: >
+      Latent r .66 (waves 1-2) to .78 (4-5), inside [.55, .80]; text average .71. The ".85 times" observed factor is not printed in the paper. No interval printed; one sample, ages 11-16 (AGE OFF for younger children).
+      Small internal discrepancy (.68 vs .66) in the source. Codes: N, AGE, CI0-unknown.
+    read_level: FULL
+    source_locator: "Marsh et al. 2024 Table 2"
+    blind: true
+
+V8E2_r_sc_pre:
+  dir:
+    clause: "Maths self-concept correlates positively with concurrent or prior maths achievement at about age 10."
+    grade: soft
+    band_adequacy: adequate
+    basis: >
+      Marsh 2024 (ages ~12) shows MSC-MACH latent r .27 to .49 within wave; TIMSS 2015 and Putwain 2019 (586 English Year 6) not read in full. Direction is a robust finding but my read of the age-10 sources is secondary.
+      Codes: no printed interval seen, AGE (Marsh older).
+    read_level: SECONDARY
+    source_locator: "Marsh et al. 2024 Table 2 (older sample); Putwain 2019 abstract"
+    blind: true
+  size:
+    clause: "r(self-concept, achievement) at about age 10 lies between .27 and .44."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Age-10 sources (TIMSS 2015/2011 grade 4, Putwain Year 6) not read; only older-sample latent r .27-.49 seen, and measured vs latent correlations differ. Codes: AGE, ID (latent vs observed), no interval."
+    read_level: RECORD-ONLY
+    source_locator: "none read for age 10"
+    blind: true
+
+V8E4_PF2_value_direct:
+  dir:
+    clause: "The direct value coefficient is not clearly positive (between -.10 and +.06)."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: >
+      Excerpt values .01, -.05 n.s., .01 (cross-sectional); Putwain 2019 abstract: expectancy predicts achievement directly, attainment value matters mainly as a moderator. Penk & Richter 2017 and Guo 2016 not read.
+      Mixed ages (Year 6 and Grade 9), one cross-sectional estimate, no intervals seen. Codes: CI0, N, AGE (PART), ID (cross-sectional).
+    read_level: ABSTRACT
+    source_locator: "Putwain et al. 2019 abstract; excerpt row PF2"
+    blind: true
+  no-effect:
+    clause: "Task value has about zero direct effect on later achievement once self-concept and prior achievement are controlled."
+    grade: hazy
+    band_adequacy: null-clause
+    basis: "A null supported by n.s. estimates with no printed intervals: absence of evidence, not evidence of zero (CI0). Mixed ages, one cross-sectional. Codes: CI0, N, AGE, ID."
+    read_level: ABSTRACT
+    source_locator: "Putwain et al. 2019 abstract; excerpt row PF2"
+    blind: true

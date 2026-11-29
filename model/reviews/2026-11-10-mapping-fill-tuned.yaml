@@ -1,0 +1,163 @@
+# Mapping fill for the provisional TUNED targets, 2026-11-10 (task A of the tuned-evidence brief).
+# Pattern: the P8_pre_gain fill (mapping_record + mapping_locators) and the `unreported:` records of
+# target_registry.py (uncertainty mapping, David 9 Nov 2026), with reliability widenings in the form of
+# reviews/2026-11-10-reliability-ranges.yaml. Applied to targets.yaml by traces/registry_fill_tuned_1110.py.
+# Blind: read the source side of each record (source, estimand, harness descriptions and mismatches), the
+# sources named below, and the reliability-ranges review. Not read: out/ledger/model-map.json,
+# out/discrimination.json, the pre-registration (a record not in this repository), traces/ outputs, run outputs. No model value seen
+# for any of the 14 keys. No band changed; a numeric widening applies only from a registration that adopts it.
+# Rule for every derived reliability range: a correlation between two error-laden measures is attenuated by
+# sqrt(r_x * r_y), so where both sides have a cited range the widening range is [min r_x * min r_y,
+# max r_x * max r_y], rounded once, outward, to 2 dp. Where only one side has a cited range, that side alone
+# (the AT5_d / B1_test pattern), and the note says the widening understates.
+
+meta:
+  written_by: "agent:tuned-evidence agent (sub-agent of an earlier session; read no model value for these keys)"
+  written_at: "2026-11-10T21:31:00Z"
+  blind: true
+  sources_opened:
+    - id: VanYperen2014
+      citation: "Van Yperen, N. W., Blaga, M., & Postmes, T. (2014). A meta-analysis of self-reported achievement goals and nonself-report performance across three achievement domains (work, sports, and education). PLoS ONE, 9(4), e93594. https://doi.org/10.1371/journal.pone.0093594"
+      url: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3974764/fullTextXML
+      check: "body text (reference list removed) searched for reliab, attenuat, alpha, Cronbach, longitudinal, prospective, concurrent, lag, cross-sectional: the only hits are 'alpha = .05' (fail-safe N) and 'Achievement goals were measured at the individual level' (Eligibility Criteria). Confirms the 6 Nov full-text verification."
+    - id: PALS2000
+      citation: "Midgley, C., Maehr, M. L., Hruda, L. Z., Anderman, E., Anderman, L., Freeman, K. E., Gheen, M., Kaplan, A., Kumar, R., Middleton, M. J., Nelson, J., Roeser, R., & Urdan, T. (2000). Manual for the Patterns of Adaptive Learning Scales. University of Michigan."
+      url: "https://public.websites.umich.edu/~pals/PALS%202000_V13Word97.pdf"
+      printed: "Section II Student Scales, Personal Achievement Goal Orientations (Revised; administered to 6th grade, elementary): Mastery alpha .85, Performance-Approach alpha .89, Performance-Avoid alpha .74. Footnote 1: 'Since internal consistency reliability is more difficult to achieve with younger children, we have included alphas for younger elementary-aged children whenever possible. The reliability coefficients for older children are usually higher.'"
+    - id: Lazarides2019
+      citation: "Lazarides, R., Gaspard, H., & Dicke, A.-L. (2019). Dynamics of classroom motivation: Teacher enthusiasm and the development of math interest and teacher support. Learning and Instruction, 60, 126-137. https://doi.org/10.1016/j.learninstruc.2018.01.012"
+      url: "https://www.uni-potsdam.de/fileadmin/projects/schulpaedagogik/Publikationen_%C3%9Cbersicht/Lazarides__Gaspard_Dicke_2018_Lehrermotivation_Dynamics_of_classroom_motivation.pdf"
+      read_level: "FULL (authors' manuscript, journal layout, the copy the 6 Nov batch-8 verifier used for V8E_r_P_value_within_a70)"
+    - id: TIMSS2015M
+      citation: "Martin, M. O., Mullis, I. V. S., & Hooper, M. (Eds.) (2016). Methods and Procedures in TIMSS 2015, Chapter 15 (Creating and interpreting the TIMSS 2015 context questionnaire scales), Appendix 15A: Students Confident in Mathematics scale, fourth grade; Exhibit 15.9. TIMSS & PIRLS International Study Center, Boston College."
+      url: "https://elvis.bc.edu/publications/timss/2015-methods/pdf/T15_MP_Chap15_AppxA_Students_Confident_Mathematics_Fourth_Grade.pdf; https://elvis.bc.edu/publications/timss/2015-methods/pdf/T15_MP_Exh15-9_Relationship_Students_Confident_Achievement_Math.pdf"
+    - id: TIMSS2011M
+      citation: "TIMSS & PIRLS International Study Center (2012). Item parameters for the TIMSS 2011 Students Confident in Mathematics scale, fourth grade (Methods and Procedures in TIMSS and PIRLS 2011, context questionnaire scales), Exhibits 5-6. Boston College."
+      url: https://elvis.bc.edu/methods/pdf/T11_G4_M_Scales_SCM.pdf
+    - id: PIRLS2016M
+      citation: "Martin, M. O., Mullis, I. V. S., & Hooper, M. (Eds.) (2017). Methods and Procedures in PIRLS 2016, Appendix 14A: Students Confident in Reading scale. TIMSS & PIRLS International Study Center, Boston College."
+      url: https://elvis.bc.edu/publications/pirls/2016-methods/pdf/P16_MP_App_14-A_Students_Confident_in_Reading_Scale.pdf
+  not_obtained:
+    - "Penk, C., & Richter, D. (2017). Change in test-taking motivation and its relationship to test performance in low-stakes assessments. Educational Assessment, Evaluation and Accountability, 29(1), 55-79. https://doi.org/10.1007/s11092-016-9248-7. Green OA copy listed by OpenAlex at pedocs (doi 10.25656/01:17428): pedocs.de refused (connection reset, then DNS refused by this session's network); Potsdam frontdoor docId 55381 has no file; Springer PDF 303 to login. Listed in out/audit/articles-needed-2026-11-10.md."
+
+targets:
+
+- key: G1R_map
+  fills:
+    - field: estimand.reliability
+      how: unreported record (field stays 'unspecified: not reported in source')
+      checked_in: "Van Yperen et al. 2014 full text (VanYperen2014 check above); 6 Nov verifications out/audit/mapping-2026-11-06/batch5-verified.yaml and out/audit/fulltext-2026-11-06/map-b1-verified.yaml"
+      widening: {kind: reliability, range: [0.56, 0.80]}
+      range_derivation: "goal side PALS2000 Mastery (Revised) .85; performance side class default [0.66, 0.93] (SaupeEimers2013 one/two-semester GPA .66-.84; MCAS1999/MCAS2016 state tests .85-.93; reviews/2026-11-10-reliability-ranges.yaml, AT5_d). .85 x .66 = .561 -> .56; .85 x .93 = .7905 -> .80 (outward)"
+    - field: estimand.timing_lag
+      how: unreported record, no widening (only reliability takes one)
+      checked_in: "Van Yperen et al. 2014 pp. 3-4 (Study Objectives; Moderators), Table 7 p. 12; coded moderators are domain, AG measure, age, sex, nationality and publication status; no time-order coding"
+- key: G1R_pap
+  fills:
+    - field: estimand.reliability
+      widening: {kind: reliability, range: [0.58, 0.83]}
+      range_derivation: "PALS2000 Performance-Approach (Revised) .89 x [0.66, 0.93] = .587-.828 -> [0.58, 0.83]"
+    - field: estimand.timing_lag
+      checked_in: as G1R_map
+- key: G1R_pav
+  fills:
+    - field: estimand.reliability
+      widening: {kind: reliability, range: [0.48, 0.69]}
+      range_derivation: "PALS2000 Performance-Avoid (Revised) .74 x [0.66, 0.93] = .488-.688 -> [0.48, 0.69]"
+    - field: estimand.timing_lag
+      checked_in: as G1R_map
+  note_all_G1R: "The goal side uses one instrument (PALS, the harness's own reliability source) for a source that pools AGQ, AGQ-R, PALS, VandeWalle and others; no pooled goal-measure reliability is printed in Van Yperen 2014. PALS2000 says younger children's alphas are lower, so the lower ends may still overstate reliability at ages 9-10."
+
+- key: H1_bottom
+  fills:
+    - field: estimand.reliability
+      how: "unreported record carried from H1_bottom_1101b (same source, Wood & Wood 1999, same grouping pre-test); widening [0.93, 0.95] RANGE-CITED from reviews/2026-11-10-reliability-ranges.yaml (Hodgen2024 p. 98; CelikGunes2013 p. 1170)"
+      pattern_check: "unreported_status(): estimand.reliability unset ('unspecified: not reported in source'), source.read_level FULL, blind writer: declared"
+- key: H1_top
+  fills:
+    - field: estimand.reliability
+      how: as H1_bottom, from H1_top_1101b (same range; top-tail ceiling caveat kept)
+
+- key: P2_self_concept
+  fills:
+    - field: estimand.reliability
+      how: unreported record; source Moller et al. 2009 (FULL) reports no reliability
+      widening: {kind: reliability, range: [0.36, 0.76]}
+      range_derivation: "class default for children's self-concept/confidence scales, both sides of the maths-verbal correlation: maths TIMSS 2015 grade 4 Students Confident in Mathematics, Cronbach alpha over 53 countries/benchmarking rows .69-.89 (TIMSS2015M Appendix 15A alpha table; England .87); verbal PIRLS 2016 Students Confident in Reading, alpha over 57 rows .53-.85 (PIRLS2016M Appendix 14A; England .82). Product .69 x .53 = .366 -> .36; .89 x .85 = .757 -> .76"
+      note: "Class default, not Moller's instruments (mostly SDQ I/II/III). Grade-4 national-survey confidence scales; the low end comes from a few systems (Saudi Arabia .53, Morocco .56, South Africa .58 in reading)."
+- key: P2-SC
+  fills:
+    - field: estimand.reliability
+      how: as P2_self_concept (same source and estimand; harness latent)
+      widening: {kind: reliability, range: [0.36, 0.76]}
+- key: DV1_r_maths_verbal
+  fills:
+    - field: estimand.reliability
+      how: unreported record; Wan 2021, Moller 2009 and Moller 2020 report none (6 Nov full-text pass)
+      widening: {kind: reliability, range: [0.36, 0.76]}
+      range_derivation: as P2_self_concept
+      note: "Wan's bins pool five motivational constructs; the class default is for self-concept/confidence scales only."
+- key: BF2_ratio
+  fills:
+    - field: estimand.reliability
+      how: unreported record with widening owed
+      owed: "a reliability for each coefficient of the ratio. The numerator (Fang 2018, contextual beta) and denominator (Moller 2009 I/E path) come from different models and may be attenuated differently; a ratio does not take the 1/sqrt(r) widening, so a numeric widening needs the propagated attenuation of both parts"
+- key: S1_harvesters
+  fills:
+    - field: estimand.reliability
+      how: unreported record with widening owed
+      owed: "a detection accuracy (precision and recall against verified cases) for the CAMEO filters; Alexandron's 90% lower bound (at least 52 of the 65 certified masters on manual verification) bounds precision only. A prevalence's error is a binomial interval plus the miss rate; neither converts to a 1/sqrt(r) widening"
+
+- key: V8E2_r_sc_pre
+  fills:
+    - field: harness.mismatches[3].source
+      value: "TIMSS component now read: Pearson r of the Students Confident in Mathematics scale with mathematics achievement, fourth grade, observed scale scores. TIMSS 2015: international median .41, England .32 (Methods Exhibit 15.9); scale alpha .69-.89 across countries, England .87 (Appendix 15A). TIMSS 2011: international median .36, England .28 (Exhibit 6); alpha England .83 (Exhibit 5). Same-occasion, observed, cross-country medians."
+      locator: "TIMSS2015M Exhibit 15.9 and Appendix 15A alpha table; TIMSS2011M Exhibits 5-6"
+      read_level: FULL
+      handling: "declared (the TIMSS r is observed and same-occasion; Putwain's is latent and lagged)"
+
+- key: V8E4_PF2_value_direct
+  fills: []
+  still_open:
+    - field: harness.mismatches[4].source
+      why: "Penk & Richter 2017 not obtained (see meta.not_obtained); stays unspecified; target stays provisional"
+
+- key: V8E_C2_class_support
+  source_read: "Lazarides2019 FULL (author manuscript): 2.1-2.3, Table 1, Table 5 (p. 7), Appendix B"
+  fills:
+    - field: source.locator
+      value: "Table 5 (Model 3, Between): Teacher Support G5 -> Change in Interest beta .46, SE .15, p .01 (text, 3.2: p = .003); the band [0.16, 0.76] is .46 +/- 1.96 x .15. Appendix B (Model 3a, adds school type and class achievement): Teacher Support G5 .31 (.14), p .03 in the interest block (the column is not legible in the text layer; Level G6 is not a path of this predictor in Model 3, so it is most likely the change column)."
+    - field: source.read_level
+      value: FULL
+    - field: estimand.unit
+      value: "standardised coefficient (beta, STDYX-type) at the classroom level: class-mean perceived teacher support at the start of Grade 5 predicting the latent change in class-level maths interest from the start of Grade 5 to the start of Grade 6; 47 classes, 42 teachers, 1,000 students"
+      locator: "Table 5 title 'Standardized coefficients from the multilevel latent change modeling'; 2.1; Table 1"
+    - field: estimand.reliability
+      value: "interest: 3 items, alpha .66 (G5) and .74 (G6) (2.2.1); teacher support: 7 items, alpha .89 (G5) and .91 (G6) (2.2.2). Class-mean reliability ICC2: interest initial level .64, change .71; teacher support initial .85, change .78 (Table 1; ICC1 .13/.16 and .21/.15)"
+      locator: "2.2.1, 2.2.2, Table 1"
+    - field: estimand.controls
+      value: "Model 3 (Table 5): at the class level the change in interest is regressed jointly on class-level interest G5 (-.34, SE .17) and teacher-reported enthusiasm G5 (.26, SE .19), with the reverse path (interest G5 -> change in teacher support) estimated; student level carries stability paths only. Robustness (Appendix B, Model 3a): plus school type (Realschule, Mittelschule vs Hauptschule) and class-mean achievement (last class exam)"
+      locator: "Table 5; 2.3 last paragraph; Appendix B"
+    - field: estimand.estimator
+      value: "two-level latent change model (latent-manifest: class-level indicators are manifest aggregations of student items), strong measurement invariance across time and levels, Mplus 7.0, FIML for 21-24% missing, Yuan-Bentler scaled chi-square (robust ML); Model 3 fit chi2 764.39, df 414, CFI .94, RMSEA .03"
+      locator: "2.3; 3.2; Appendix A"
+    - field: estimand.observed_or_latent
+      value: "latent: latent change scores of latent class-level constructs from multiple item indicators; the latent-manifest approach does not correct the class means for sampling error (2.3)"
+      locator: 2.3
+    - field: harness.mismatches[3].source
+      value: "now read (Table 5, Model 3): beta .46 (SE .15) for class-mean support G5 on the latent class-level change in interest, controlling class-level interest G5 and teacher enthusiasm, in a two-level latent change model with item indicators (alpha .66-.91; ICC2 .64-.85)"
+      locator: "Table 5; 2.2; Table 1"
+  age_note_flag: "Mean age 11.14 (SD .57) at T1 (batch-8 verifier, from the manuscript 2.1). The record's age_status ON ('about 10.5-12') is not changed here; at the age-match rule's ON = inside ages 8-11 the sample mean lies above 11, so the age status deserves a re-check by the age-match task."
+
+- key: V8E_r_effort_pre
+  fills:
+    - field: estimand.reliability
+      how: unreported record (Lei et al. 2018, FULL, no reliability coded or corrected; batch-8 verified)
+      widening: {kind: reliability, range: [0.66, 0.93]}
+      range_derivation: "achievement side only: class default grades/state tests [0.66, 0.93] (reviews/2026-11-10-reliability-ranges.yaml, AT5_d). The engagement side has no cited range here, so the widening understates"
+    - field: estimand.timing_lag
+      how: unreported record
+      checked_in: "Lei et al. 2018 p. 522 (Data Analysis): where a study reported correlations at several time periods, one effect size (their average) was kept; no lag coded"
+    - field: harness.mismatches[1].source
+      value: "not reported in source: no reliability coded and no correction for attenuation (Lei et al. 2018 Method, searched; 6 Nov batch-8 verifier)"
+      read_level: FULL

@@ -1,0 +1,37 @@
+--- a/studies/simulation/whole-model/evaluator/evaluate.py	2026-11-21 18:51:03.039481737 +0000
++++ b/studies/simulation/whole-model/evaluator/evaluate.py	2026-11-21 18:51:03.052345248 +0000
+@@ -64,6 +64,7 @@
+ SPENT_SEEDS = set(range(0, 32)) - {12}  # a working note not in this repository: 0-31 spent; 12 avoided (patterns.py es1_answers fault at small N)
+ FORM = 9101  # one fixed check form for every arm and world
+ FACT_DIFF = 2.0  # the fact paradigm's difficulty mean (p9_testing, sp1f_spacing)
++SLOT_TAU = 0.05  # within-session fatigue: effort falls by this much per practice slot (as world.py school_day; row 115)
+ NOT_SIMULATED_WITHOUT_ATTEMPTS = ("time_on_task_min", "completion", "disengaged_share")
+ R30_NO_QUIT = False  # row 30 candidate E1 (off = HEAD)
+ R30_RESTUDY_EFFORT = False  # row 30 candidate E2 (off = HEAD)
+@@ -207,7 +208,7 @@
+             idx = np.flatnonzero(~stopped)
+             if not len(idx):
+                 return stopped
+-            WA.restudy(W, b, idx, k, scale=1 / (1 + np.exp(-(1.5 + tau[idx] - 0.05 * gslot[0]))))
++            WA.restudy(W, b, idx, k, scale=1 / (1 + np.exp(-(1.5 + tau[idx] - SLOT_TAU * gslot[0]))))
+             gslot[0] += 1
+             acc["rt"][idx] += W.RT_BASE * (0.6 + 0.4 / (1 + np.exp(-(1.5 + tau[idx]))))
+             p = 1 / (1 + np.exp(-(W.ability(b.theta[idx, k]) - dbar[k])))
+@@ -231,7 +232,7 @@
+         for _ in range(op["attempts_per_skill"]):
+             for k in targets:
+                 if R30_RESTUDY_EFFORT:  # row 30 candidate E2: attempt()'s effort and fatigue weight, one slot each
+-                    WA.restudy(W, b, every, k, scale=1 / (1 + np.exp(-(1.5 + tau - 0.05 * gslot[0]))))
++                    WA.restudy(W, b, every, k, scale=1 / (1 + np.exp(-(1.5 + tau - SLOT_TAU * gslot[0]))))
+                     gslot[0] += 1
+                 else:
+                     WA.restudy(W, b, every, k)  # W.restudy plus one item's study stability (approximation)
+@@ -270,7 +271,7 @@
+                 break
+             assist = hrng.random(len(idx)) < op["assist"]
+             y = W.attempt(b, idx, W.MATHS, np.full(len(idx), k), np.full(len(idx), -1), assist=assist,
+-                          tau=tau[idx] - 0.05 * gslot[0], cued=np.full(len(idx), op["order"] == "blocked"),
++                          tau=tau[idx] - SLOT_TAU * gslot[0], cued=np.full(len(idx), op["order"] == "blocked"),
+                           fmt=op["fmt"], sel_hi=hi, log=True, hints=hints)
+             gslot[0] += 1
+             rt, guess = b.log["rt"][-1], b.log["guess"][-1]

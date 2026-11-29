@@ -1,0 +1,443 @@
+"""
+Run the whole-model simulator once and score it against the twelve pre-registered patterns
+(PREREGISTRATION.md, committed before any run). Experiments branch from the main world at the day
+stated, so every pattern comes from the same learners. No corpus is read.
+
+    python3 patterns.py            # v0, seed 0
+    python3 patterns.py --seed 1   # a replicate
+
+Writes out/patterns-<version>-seed<seed>.json.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+
+import world as W
+
+VERSION = "v4"
+BANDS = {  # copied from PREREGISTRATION.md
+    "P1_share": (0.85, 1.05), "P1_gain": (0.02, 0.10),
+    "P2_achievement": (0.55, 0.80), "P2_self_concept": (-0.05, 0.25),
+    "P3_d10": (-0.10, 0.10),
+    "P4_novice": (0.20, 0.90), "P4_expert": (-0.80, -0.10),
+    "P5_rich_pt": (0.45, 0.85), "P5_item_repeat": (0.02, 0.12),
+    "P6_support": (0.20, 1.20),
+    "P7_item_ratio": (-np.inf, 0.20), "P7_level_ratio": (0.55, 0.85),
+    "P8_pre_post": (0.40, 0.70), "P8_pre_gain": (-0.25, 0.10),
+    "P9_testing": (0.20, 0.90),
+    "P10_spurt": (0.05, np.inf), "P10_var_ratio": (1.15, np.inf),
+    "P13_summer_loss": (0.03, 0.20),
+}
+BUILT_IN = {"P6", "P9"}
+
+
+def logit(p):
+    p = np.clip(p, 1e-4, 1 - 1e-4)
+    return np.log(p / (1 - p))
+
+
+def fit_logistic(X, y, offset, ridge=1e-2, iters=50):
+    X = np.column_stack([np.ones(len(y)), X])
+    b = np.zeros(X.shape[1])
+    for _ in range(iters):
+        p = 1 / (1 + np.exp(-(X @ b + offset)))
+        g = X.T @ (y - p) - ridge * np.r_[0, b[1:]]
+        H = (X * (p * (1 - p))[:, None]).T @ X + ridge * np.diag(np.r_[0, np.ones(len(b) - 1)])
+        step = np.linalg.solve(H, g)
+        b += step
+        if np.abs(step).max() < 1e-8:
+            break
+    return b
+
+
+def cv_logloss(X, y, offset, folds):
+    """Two-fold log-loss (nats per observation) of y ~ offset + X, folds by learner."""
+    ll = np.empty(len(y))
+    for f in (0, 1):
+        tr, te = folds != f, folds == f
+        b = fit_logistic(X[tr], y[tr], offset[tr])
+        eta = np.column_stack([np.ones(te.sum()), X[te]]) @ b + offset[te]
+        p = np.clip(1 / (1 + np.exp(-eta)), 1e-6, 1 - 1e-6)
+        ll[te] = -(y[te] * np.log(p) + (1 - y[te]) * np.log(1 - p))
+    return ll.mean()
+
+
+def item_offset(item, y, folds):
+    """Out-of-fold item difficulty on the logit scale."""
+    off = np.zeros(len(y))
+    for f in (0, 1):
+        tr, te = folds != f, folds == f
+        n = np.bincount(item[tr], minlength=item.max() + 1)
+        c = np.bincount(item[tr], weights=y[tr], minlength=item.max() + 1)
+        off[te] = logit((c[item[te]] + 1) / (n[item[te]] + 2))
+    return off
+
+
+def corr(a, b):
+    return float(np.corrcoef(a, b)[0, 1])
+
+
+def d_between(a, b):
+    return float((a.mean() - b.mean()) / np.sqrt((a.var(ddof=1) + b.var(ddof=1)) / 2))
+
+
+# ---- patterns from the main run's records ----
+
+def p1_cold_nodes(lg):
+    """First attempts at a newly introduced maths component, predicted from item difficulty, then a
+    general level, then every earlier component separately."""
+    gains_g, gains_c, n_total = 0.0, 0.0, 0
+    short = (lg["domain"] == W.MATHS) & (lg["comp"] >= 0)
+    for q in range(2, W.PER_DOMAIN):
+        start = q * W.DAYS_PER_COMP
+        rows = np.flatnonzero(short & (lg["comp"] == q))
+        learners = lg["learner"][rows]
+        _, first = np.unique(learners, return_index=True)
+        rows = rows[first]
+        i, y = lg["learner"][rows].astype(int), lg["correct"][rows].astype(float)
+        before = short & (lg["day"] < start) & (lg["comp"] < q)
+        n = np.zeros((W.N_LEARNERS, q))
+        c = np.zeros((W.N_LEARNERS, q))
+        np.add.at(n, (lg["learner"][before].astype(int), lg["comp"][before].astype(int)), 1)
+        np.add.at(c, (lg["learner"][before].astype(int), lg["comp"][before].astype(int)), lg["correct"][before])
+        each = logit((c + 1) / (n + 2))[i]
+        general = logit((c.sum(1) + 1) / (n.sum(1) + 2))[i][:, None]
+        folds = i % 2
+        off = item_offset(lg["item"][rows].astype(int), y, folds)
+        base = cv_logloss(np.zeros((len(y), 0)), y, off, folds)
+        gains_g += (base - cv_logloss(general, y, off, folds)) * len(y)
+        gains_c += (base - cv_logloss(each, y, off, folds)) * len(y)
+        n_total += len(y)
+    return {"P1_share": gains_g / gains_c, "P1_gain": gains_c / n_total, "P1_first_attempts": n_total}
+
+
+def p5_item_repeat(lg):
+    m = lg["comp"] >= 0
+    i, it, day, y = lg["learner"][m].astype(np.int64), lg["item"][m].astype(np.int64), lg["day"][m].astype(np.int64), lg["correct"][m].astype(float)
+    cal = day + 2 * (day // 5)
+    month = day // 20
+    # residual from learner-by-month and item means
+    key = i * 100 + month
+    _, kinv = np.unique(key, return_inverse=True)
+    lm = np.bincount(kinv, weights=y) / np.bincount(kinv)
+    im = np.bincount(it, weights=y) / np.maximum(np.bincount(it), 1)
+    r = y - lm[kinv] - im[it] + y.mean()
+    order = np.lexsort((cal, it, i))
+    i, it, cal, r = i[order], it[order], cal[order], r[order]
+    same = (i[1:] == i[:-1]) & (it[1:] == it[:-1]) & (cal[1:] - cal[:-1] >= 7)
+    return {"P5_item_repeat": corr(r[:-1][same], r[1:][same]), "P5_item_pairs": int(same.sum())}
+
+
+def p7_memory(lg):
+    m = (lg["comp"] >= 0)
+    i, it, day, y, k = (lg["learner"][m].astype(np.int64), lg["item"][m].astype(np.int64), lg["day"][m].astype(np.int64),
+                        lg["correct"][m].astype(float), lg["comp"][m].astype(np.int64))
+    cal = day + 2 * (day // 5)
+    order = np.lexsort((np.arange(len(y)), cal, it, i))
+    i, it, cal, y, k, day = i[order], it[order], cal[order], y[order], k[order], day[order]
+    prev_same = np.r_[False, (i[1:] == i[:-1]) & (it[1:] == it[:-1])]
+    lag = np.full(len(y), -1)
+    lag[prev_same] = (cal[1:] - cal[:-1])[prev_same[1:]]
+    first = ~prev_same
+    key = (i * 64 + k) * 400 + day // 5
+    _, kinv = np.unique(key, return_inverse=True)
+    nf = np.bincount(kinv, weights=first)
+    cf = np.bincount(kinv, weights=y * first)
+    ok = nf[kinv] > 0
+    base = np.where(ok, cf[kinv] / np.maximum(nf[kinv], 1), np.nan)
+    adv = lambda lo, hi: np.nanmean((y - base)[(lag >= lo) & (lag <= hi) & ok])
+    a01, a3 = adv(0, 1), adv(3, 3)
+    out = {"P7_item_adv_0_1": float(a01), "P7_item_adv_3": float(a3), "P7_item_ratio": float(a3 / a01)}
+    # (b) domain level estimated L school days before, on first exposures to maths items in year 2
+    # The level is item-adjusted (mean of correct minus the item's mean), as the real study's level was
+    # model-based; raw accuracy is confounded with curriculum position (v0 harness fix, see README).
+    mm = (lg["domain"] == W.MATHS)
+    di, dd, dy, dit = lg["learner"][mm].astype(int), lg["day"][mm].astype(int), lg["correct"][mm].astype(float), lg["item"][mm].astype(int)
+    imean = np.bincount(dit, weights=dy) / np.maximum(np.bincount(dit), 1)
+    nd = np.zeros((W.N_LEARNERS, W.SCHOOL_DAYS + 1))
+    cd = np.zeros_like(nd)
+    np.add.at(nd, (di, dd + 1), 1)
+    np.add.at(cd, (di, dd + 1), dy - imean[dit])
+    Nc, Cc = nd.cumsum(1), cd.cumsum(1)
+    sel = first & (lg["domain"][m][order] == W.MATHS) & (day >= 200)
+    si, sd, sy, sit = i[sel], day[sel], y[sel], it[sel]
+    folds = si % 2
+    off = item_offset(sit, sy, folds)
+    base_ll = cv_logloss(np.zeros((len(sy), 0)), sy, off, folds)
+    gains = {}
+    for L in (1, 21):
+        hi, lo = sd - L + 1, sd - L - 19
+        n = Nc[si, hi] - Nc[si, lo]
+        c = Cc[si, hi] - Cc[si, lo]
+        gains[L] = base_ll - cv_logloss((c / np.maximum(n, 1))[:, None], sy, off, folds)
+    out.update({"P7_level_gain_1": gains[1], "P7_level_gain_21": gains[21], "P7_level_ratio": gains[21] / gains[1]})
+    return out
+
+
+def p10_chunks(lg, w):
+    m = lg["hyper"] >= 0
+    i, e, day, y = lg["learner"][m].astype(int), lg["hyper"][m].astype(int), lg["day"][m].astype(int), lg["correct"][m].astype(float)
+    spurt, var_before, var_base, n_ev, n_var = [], [], [], 0, 0
+    order = np.lexsort((day, e, i))
+    i, e, day, y = i[order], e[order], day[order], y[order]
+    key = i * 64 + e
+    starts = np.searchsorted(key, np.arange(W.N_LEARNERS * 64))
+    for li, ei in zip(*np.nonzero(w.chunk_day >= 30)):
+        cd = w.chunk_day[li, ei]
+        k = li * 64 + ei
+        s, t = starts[k], starts[k + 1] if k + 1 < len(starts) else len(key)
+        dd, yy = day[s:t], y[s:t]
+        before, after = yy[(dd >= cd - 10) & (dd < cd)], yy[(dd > cd) & (dd <= cd + 10)]
+        if len(before) and len(after):
+            spurt.append(after.mean() - before.mean())
+            n_ev += 1
+        def daily_var(lo, hi):
+            sel = (dd >= lo) & (dd < hi)
+            days = np.unique(dd[sel])
+            if len(days) < 3:
+                return None
+            return np.var([yy[sel][dd[sel] == x].mean() for x in days])
+        vb, v0 = daily_var(cd - 10, cd), daily_var(cd - 30, cd - 20)
+        if vb is not None and v0 is not None:
+            var_before.append(vb)
+            var_base.append(v0)
+            n_var += 1
+    return {"P10_spurt": float(np.mean(spurt)) if spurt else float("nan"), "P10_events": n_ev,
+            "P10_var_ratio": float(np.mean(var_before) / np.mean(var_base)) if n_var else float("nan"), "P10_var_events": n_var}
+
+
+def p11_between_within(lg):
+    t = np.isin(lg["domain"], W.TAUGHT)
+    i, day, y = lg["learner"][t].astype(int), lg["day"][t].astype(int), lg["correct"][t].astype(float)
+    n = np.zeros((W.N_LEARNERS, W.SCHOOL_DAYS))
+    c = np.zeros_like(n)
+    np.add.at(n, (i, day), 1)
+    np.add.at(c, (i, day), y)
+    acc = c / np.maximum(n, 1)
+    vm, am = n.mean(1), acc.mean(1)
+    between = np.polyfit(vm, am, 1)[0]
+    vd, ad = (n - vm[:, None]).ravel(), (acc - am[:, None]).ravel()
+    within = float(vd @ ad / (vd @ vd))
+    return {"P11_between": float(between), "P11_within": within, "P11_ratio": float(between / within)}
+
+
+# ---- branch experiments ----
+
+def p3_far_transfer(w):
+    b = W.branch(w)
+    treat = b.rng.random(W.N_LEARNERS) < 0.5
+    pre = (W.test_score(b, W.MATHS) + W.test_score(b, W.VERBAL)) / 2
+    def train(x):
+        for d, who in ((W.CHESS, np.flatnonzero(treat)), (W.TYPING, np.flatnonzero(~treat))):
+            for _ in range(4):
+                W.attempt(x, who, d, W.comp(d, 0) + x.rng.integers(0, W.PER_DOMAIN, size=len(who)), np.full(len(who), -1), log=False)
+    for _ in range(50):
+        W.school_day(b, extra=train)
+    post10 = (W.test_score(b, W.MATHS) + W.test_score(b, W.VERBAL)) / 2
+    for _ in range(80):
+        W.school_day(b)
+    post26 = (W.test_score(b, W.MATHS) + W.test_score(b, W.VERBAL)) / 2
+    sd = post10.std(ddof=1)
+    g10, g26 = post10 - pre, post26 - pre
+    return {"P3_d10": float((g10[treat].mean() - g10[~treat].mean()) / sd),
+            "P3_d26": float((g26[treat].mean() - g26[~treat].mean()) / post26.std(ddof=1)),
+            "P3_chess_gain_true": float(b.theta[treat, 32:40].mean() - b.theta[~treat, 32:40].mean())}
+
+
+def p4_assistance(w):
+    b = W.branch(w)
+    # The unit is content some learners already know (components 3 and 4, taught from days 135 and
+    # 180); v0 and v1 used a component introduced that day, so no one was expert (v2 harness fix).
+    e = next(ix for ix, (d, comps) in enumerate(b.hyper) if d == W.SCIENCE and comps == tuple(W.comp(W.SCIENCE, q) for q in (3, 4)))
+    every = np.arange(W.N_LEARNERS)
+    def probe(x, reps=10):
+        return np.mean([W.attempt(x, every, W.SCIENCE, np.full(W.N_LEARNERS, -1), np.full(W.N_LEARNERS, e), learn=False, log=False)
+                        for _ in range(reps)], 0)
+    pre = probe(b)
+    assist = b.rng.random(W.N_LEARNERS) < 0.5
+    def unit(x):
+        for _ in range(4):
+            W.attempt(x, every, W.SCIENCE, np.full(W.N_LEARNERS, -1), np.full(W.N_LEARNERS, e), assist=assist, log=False)
+    for _ in range(15):
+        W.school_day(b, extra=unit)
+    post = probe(b)
+    lo, hi = np.quantile(pre, [1 / 3, 2 / 3])
+    nov, exp_ = pre <= lo, pre >= hi
+    return {"P4_novice": d_between(post[nov & assist], post[nov & ~assist]),
+            "P4_expert": d_between(post[exp_ & assist], post[exp_ & ~assist]),
+            "P4_n_novice": int(nov.sum()), "P4_n_expert": int(exp_.sum())}
+
+
+def p5_p6_rich(w):
+    rng = np.random.default_rng(7)
+    idx = rng.choice(W.N_LEARNERS, 400, replace=False)
+    tasks = []
+    for _ in range(12):
+        d1, d2 = rng.choice(W.TAUGHT, 2, replace=False)
+        comps = sorted(set(W.comp(d1, q) for q in rng.choice(8, 3, replace=False)) | set(W.comp(d2, q) for q in rng.choice(8, 2, replace=False)))
+        tasks.append((comps, len(tasks), rng.normal(scale=0.4)))
+    S = np.column_stack([W.rich_score(w, idx, c, ctx, task_class=ctx % W.N_TASK_CLASSES) - dlt for c, ctx, dlt in tasks])
+    n_p, n_t = S.shape
+    gm = S.mean()
+    ms_p = n_t * ((S.mean(1) - gm) ** 2).sum() / (n_p - 1)
+    ms_t = n_p * ((S.mean(0) - gm) ** 2).sum() / (n_t - 1)
+    res = S - S.mean(1, keepdims=True) - S.mean(0, keepdims=True) + gm
+    ms_r = (res ** 2).sum() / ((n_p - 1) * (n_t - 1))
+    vp, vt, vr = max(0, (ms_p - ms_r) / n_t), max(0, (ms_t - ms_r) / n_p), ms_r
+    sup = np.column_stack([W.rich_score(w, idx, c, ctx, support=True, task_class=ctx % W.N_TASK_CLASSES) - dlt for c, ctx, dlt in tasks[:6]])
+    nos = np.column_stack([W.rich_score(w, idx, c, ctx, task_class=ctx % W.N_TASK_CLASSES) - dlt for c, ctx, dlt in tasks[:6]])
+    a, b2 = sup.mean(1), nos.mean(1)
+    return {"P5_rich_pt": vr / (vp + vt + vr), "P5_rich_p": vp / (vp + vt + vr), "P5_rich_t": vt / (vp + vt + vr),
+            "P6_support": float((a - b2).mean() / np.sqrt((a.var(ddof=1) + b2.var(ddof=1)) / 2))}
+
+
+def p9_testing(w):
+    """Retrieval practice vs restudy on new facts, final test 7 calendar days later. Facts are pure item
+    memory: recall = sigmoid(logit R + boost - difficulty), with the world's own stability rules."""
+    b = W.branch(w)
+    n = W.N_LEARNERS
+    every = np.repeat(np.arange(n), 20)
+    items = np.tile(W.comp(W.TYPING, 0) * W.ITEMS_PER_COMP + np.arange(20), n)
+    retrieval = np.tile(np.arange(20) % 2 == 0, n)
+    diff = b.rng.normal(2.0, 0.7, size=20)[np.tile(np.arange(20), n)]
+
+    def recall_p(cal):
+        R = np.clip(W.retrievability(b.stab[every, items], cal - b.rev_day[every, items]), 0.02, 0.95)
+        boost = W.MEM_FAST * np.exp(-(cal - b.last_seen[every, items]) / W.MEM_FAST_DAYS)
+        return 1 / (1 + np.exp(-(np.log(R / (1 - R)) + boost - diff)))
+
+    cal = W.calendar(b.day)
+    W.update_stability(b, every, items, None, np.zeros(len(items)), cal, study=True)  # one study of every fact
+    b.last_seen[every, items] = cal
+    for _ in range(3):
+        p = recall_p(cal)
+        y = b.rng.random(len(p)) < p
+        r = retrieval
+        W.update_stability(b, every[r], items[r], y[r], p[r], cal)
+        W.update_stability(b, every[~r], items[~r], None, p[~r], cal, study=True)
+        b.last_seen[every, items] = cal
+    for _ in range(5):
+        W.school_day(b)
+    y = b.rng.random(len(items)) < recall_p(W.calendar(b.day))
+    score = y.reshape(n, 20)
+    ret = retrieval.reshape(n, 20)[0]
+    return {"P9_testing": d_between(score[:, ret].mean(1), score[:, ~ret].mean(1)),
+            "P9_recall_tested": float(score[:, ret].mean()), "P9_recall_restudied": float(score[:, ~ret].mean())}
+
+
+def p12_design(w):
+    b = W.branch(w)
+    every = np.arange(W.N_LEARNERS)
+    q_cur = min(W.PER_DOMAIN - 1, b.day // W.DAYS_PER_COMP)
+    pool = np.arange(W.comp(W.MATHS, 0) * W.ITEMS_PER_COMP, (W.comp(W.MATHS, q_cur) + 1) * W.ITEMS_PER_COMP)
+    med = np.median(b.delta_item[pool])
+    curated = pool[np.argsort(np.abs(b.delta_item[pool] - med))[:60]]
+
+    def run(item_for):
+        rows = []
+        for s in range(20):
+            item = item_for(s)
+            k = item // W.ITEMS_PER_COMP
+            tau = W.effort(b, every, W.MATHS)
+            eta = W.ability(b.theta[every, k]) - b.delta_item[item] + b.idio[every, item] + W.ZETA * tau
+            y = b.rng.random(W.N_LEARNERS) < 1 / (1 + np.exp(-eta))
+            rows.append((every, item, y.astype(float)))
+        i = np.concatenate([r[0] for r in rows]); it = np.concatenate([r[1] for r in rows]); y = np.concatenate([r[2] for r in rows])
+        a, c = np.zeros(W.N_LEARNERS), np.zeros(it.max() + 1)
+        mu = y.mean()
+        for _ in range(30):
+            a = np.bincount(i, weights=y - mu - c[it], minlength=W.N_LEARNERS) / np.bincount(i, minlength=W.N_LEARNERS)
+            n_it = np.bincount(it, minlength=len(c))
+            c = np.where(n_it > 0, np.bincount(it, weights=y - mu - a[i], minlength=len(c)) / np.maximum(n_it, 1), 0)
+        return float(a[i].var() / y.var()), float(c[it].var() / y.var())
+
+    quiz_items = {cl: b.rng.choice(curated, 20, replace=False) for cl in np.unique(b.cls)}
+    quiz = run(lambda s: np.array([quiz_items[c][s] for c in b.cls]))
+    selfpaced = run(lambda s: b.rng.choice(np.arange(W.comp(W.MATHS, 0) * W.ITEMS_PER_COMP, W.comp(W.MATHS, 7) * W.ITEMS_PER_COMP + W.ITEMS_PER_COMP), W.N_LEARNERS))
+    return {"P12_quiz_learner": quiz[0], "P12_quiz_item": quiz[1], "P12_self_learner": selfpaced[0], "P12_self_item": selfpaced[1]}
+
+
+def inside(key, val):
+    lo, hi = BANDS[key]
+    return bool(lo <= val <= hi)
+
+
+def score(r):
+    checks = {
+        "P1": inside("P1_share", r["P1_share"]) and inside("P1_gain", r["P1_gain"]),
+        "P2": inside("P2_achievement", r["P2_achievement"]) and inside("P2_self_concept", r["P2_self_concept"]),
+        "P3": inside("P3_d10", r["P3_d10"]),
+        "P4": inside("P4_novice", r["P4_novice"]) and inside("P4_expert", r["P4_expert"]),
+        "P5": inside("P5_rich_pt", r["P5_rich_pt"]) and inside("P5_item_repeat", r["P5_item_repeat"]),
+        "P6": inside("P6_support", r["P6_support"]),
+        "P7": inside("P7_item_ratio", r["P7_item_ratio"]) and inside("P7_level_ratio", r["P7_level_ratio"]),
+        "P8": inside("P8_pre_post", r["P8_pre_post"]) and inside("P8_pre_gain", r["P8_pre_gain"]),
+        "P9": inside("P9_testing", r["P9_testing"]),
+        "P10": inside("P10_spurt", r["P10_spurt"]) and inside("P10_var_ratio", r["P10_var_ratio"]),
+        "P11": (np.sign(r["P11_between"]) != np.sign(r["P11_within"])) or abs(r["P11_ratio"]) >= 3,
+        "P12": (r["P12_quiz_learner"] > r["P12_quiz_item"]) and (r["P12_self_item"] > r["P12_self_learner"]),
+    }
+    emergent = [p for p in checks if p not in BUILT_IN]
+    passed = [p for p in emergent if checks[p]]
+    verdict = f"REPRODUCES {len(passed)} OF {len(emergent)} EMERGENT PATTERNS"
+    failed = [p for p in emergent if not checks[p]]
+    plumbing = "PLUMBING OK" if all(checks[p] for p in BUILT_IN) else "PLUMBING FAILED"
+    return checks, verdict, failed, plumbing
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=0)
+    args = ap.parse_args()
+    t0 = time.time()
+    w = W.build(args.seed)
+    r = {}
+    for day in range(W.SCHOOL_DAYS):
+        if day == W.SUMMER_AT:
+            # The same test form before and after the break: a change of form moves the mean by itself
+            # (von Hippel & Hamrock 2019), which v4's first run showed (harness fix, see README).
+            before = W.test_score(w, W.MATHS, form=1301)
+            W.decay_to(w, W.calendar(day))  # the summer break
+            after = W.test_score(w, W.MATHS, form=1301)
+            r["P13_summer_loss"] = float((before.mean() - after.mean()) / before.std(ddof=1))
+            pre_maths = W.test_score(w, W.MATHS)
+            r.update(p3_far_transfer(w))
+        if day == 270:
+            r.update(p4_assistance(w))
+        if day == 300:
+            r.update(p9_testing(w))
+            r.update(p12_design(w))
+        W.school_day(w)
+    post_maths, post_verbal = W.test_score(w, W.MATHS), W.test_score(w, W.VERBAL)
+    r["P2_achievement"] = corr(post_maths, post_verbal)
+    r["P2_self_concept"] = corr(w.beta[:, W.MATHS], w.beta[:, W.VERBAL])
+    r["P8_pre_post"] = corr(pre_maths, post_maths)
+    r["P8_pre_gain"] = corr(pre_maths, post_maths - pre_maths)
+    r.update(p5_p6_rich(w))
+    lg = W.logs(w)
+    r.update(p1_cold_nodes(lg))
+    r.update(p5_item_repeat(lg))
+    r.update(p7_memory(lg))
+    r.update(p10_chunks(lg, w))
+    r.update(p11_between_within(lg))
+    r = {k: (float(v) if isinstance(v, (np.floating, float)) else v) for k, v in r.items()}
+    checks, verdict, failed, plumbing = score(r)
+    summer = "SUMMER LOSS REPRODUCED" if inside("P13_summer_loss", r["P13_summer_loss"]) else "SUMMER LOSS NOT REPRODUCED"
+    out = {"version": VERSION, "seed": args.seed, "seconds": round(time.time() - t0), "verdict": verdict, "summer": summer,
+           "note_P7b": "target in doubt: see the Corrections section of the pre-registration (not yet published)",
+           "failed": failed, "plumbing": plumbing, "checks": checks, "stats": r, "bands": {k: list(v) for k, v in BANDS.items()},
+           "attempts": int(len(lg["correct"]))}
+    Path(__file__).with_name("out").mkdir(exist_ok=True)
+    Path(__file__).with_name("out").joinpath(f"patterns-{VERSION}-seed{args.seed}.json").write_text(json.dumps(out, indent=1, default=float))
+    print(verdict, "| failed:", ", ".join(failed) or "none", "|", plumbing, "|", summer)
+    for k, v in r.items():
+        print(f"  {k:22s} {v:.4f}" if isinstance(v, float) else f"  {k:22s} {v}")
+
+
+if __name__ == "__main__":
+    main()

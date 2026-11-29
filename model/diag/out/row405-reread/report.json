@@ -1,0 +1,377 @@
+{
+ "label": "DEVELOPMENT EVIDENCE ON SPENT SEEDS; a re-read on the release base, not a fit",
+ "commit": "81fe89dede4d103d09bff51134f10f46754a1639",
+ "digest": "27c8636ceda0d0c5",
+ "base": {
+  "G9": 1,
+  "G9_F1_SESS": 4,
+  "G9_F1_RTRACE": true,
+  "G9_R102": 1,
+  "OCC_SD": 0.32,
+  "FACT_FIX": 1,
+  "FACT_FIX_GROWTH": 1,
+  "QUIT_CURVE": 2,
+  "FACT_FIX_SHOWN": 1,
+  "R56_POT": 0.11248,
+  "G9_R102_AS": 0.0625,
+  "G9_T1": 1.7435547991921907,
+  "R188_RED": 2,
+  "R188_KNOWN": 4,
+  "R188_TAU": 0.0,
+  "R188_RED_C": 32.0,
+  "WD_CLOCK": 1,
+  "R401_CS": 1,
+  "R401_T": 13.649,
+  "R401_SIGMA": 1.0,
+  "R401_RHO": 0.0,
+  "R401_TS": 1.896,
+  "R401_IOTA": 0.0,
+  "R401_TAU": 0.0,
+  "R401_BRANCH": 0,
+  "R401_SD": 3,
+  "V8E2": 1,
+  "V8E4": 1,
+  "VALUE_UNITS": 1,
+  "V8E5": 1,
+  "V8F": 1,
+  "V8F_BV": 0.0,
+  "V8F_BI": 0.4,
+  "V8E2_PSI": 0.0,
+  "V8F_CA": 0.3
+ },
+ "pend": {
+  "R401_SDF": 2,
+  "SKIP_PAV": 0.53,
+  "Q_RUN": 0.74
+ },
+ "margin": 0.05,
+ "k": 3.0,
+ "floor": {
+  "checks": {
+   "FL1": true,
+   "FL2": true,
+   "FL3/4 PLUS": true,
+   "FL3/4 MINUS": true,
+   "FL3/4 INERT": false,
+   "FL3/4 PEND_PLUS": true,
+   "FL3/4 PEND_MINUS": true,
+   "FL3/4 PEND_INERT": true
+  },
+  "plants": {
+   "PLUS": {
+    "g_shift": 1.0212431281904322,
+    "I3": [
+     0.9973816794660408,
+     1.0451045769148235
+    ],
+    "d_shift": 0.05635577045863076,
+    "expected_d_shift": 0.05635577045863076,
+    "side_ok": true,
+    "size_ok": true,
+    "label": "SETTLED FOR ADVICE: ARM AHEAD",
+    "pass": true
+   },
+   "MINUS": {
+    "g_shift": -0.9218181645181878,
+    "I3": [
+     -0.9428446643456192,
+     -0.9007916646907563
+    ],
+    "d_shift": -0.06155320537490401,
+    "expected_d_shift": -0.06155320537490401,
+    "side_ok": true,
+    "size_ok": true,
+    "label": "SETTLED FOR ADVICE: ARM AHEAD",
+    "pass": true
+   },
+   "INERT": {
+    "g_shift": 0.03194217727094405,
+    "label": "SETTLED FOR ADVICE: ARM AHEAD",
+    "pass": false
+   },
+   "PEND_PLUS": {
+    "g_shift": 0.45253739881555216,
+    "I3": [
+     0.42884862003481733,
+     0.476226177596287
+    ],
+    "d_shift": 0.05346156845924656,
+    "expected_d_shift": 0.05346156845924655,
+    "side_ok": true,
+    "size_ok": true,
+    "label": "SETTLED FOR ADVICE: ARM AHEAD",
+    "pass": true
+   },
+   "PEND_MINUS": {
+    "g_shift": -0.4497083763210311,
+    "I3": [
+     -0.4706692884568354,
+     -0.4287474641852268
+    ],
+    "d_shift": -0.0579922759822848,
+    "expected_d_shift": -0.0579922759822848,
+    "side_ok": true,
+    "size_ok": true,
+    "label": "SETTLED FOR ADVICE: ARM AHEAD",
+    "pass": true
+   },
+   "PEND_INERT": {
+    "g_shift": 0.013194979588907639,
+    "label": "SETTLED FOR ADVICE: ARM AHEAD",
+    "pass": true
+   }
+  },
+  "bad_installs": []
+ },
+ "res": {
+  "a": {
+   "spec": "REL",
+   "g": 4.916392153610977,
+   "se_g": 0.03302500770480126,
+   "I3": [
+    4.817317130496574,
+    5.015467176725381
+   ],
+   "label": "SETTLED FOR ADVICE: ARM AHEAD",
+   "verdict": "ARM AHEAD",
+   "d": 0.39070480343033875,
+   "se_d": 0.0002888649638738211,
+   "arms": {
+    "one_session_drill": {
+     "p44": 0.28233061516147806,
+     "R_latent44": 0.7370756340145473,
+     "clip_share44": 0.0,
+     "sessions": 1.0,
+     "attempts_per_fact": 15.0,
+     "facts_seen": 20.0,
+     "days_per_fact": 1.0,
+     "lg_first_per_fact": 0.0,
+     "lg_same_per_fact": 0.6209140387513218,
+     "lg_same_fsrs_per_fact": 0.0
+    },
+    "game_based_mastery": {
+     "p44": 0.6730354185918167,
+     "R_latent44": 0.9726550289965787,
+     "clip_share44": 0.8483266129032258,
+     "sessions": 5.0,
+     "attempts_per_fact": 8.74725806451613,
+     "facts_seen": 20.0,
+     "days_per_fact": 5.0,
+     "lg_first_per_fact": 2.8633065858790876,
+     "lg_same_per_fact": 0.6209140387513218,
+     "lg_same_fsrs_per_fact": 0.0
+    }
+   },
+   "ka": {
+    "ratio": 1.3596331138548774,
+    "ci95": [
+     1.3583704732739823,
+     1.3608957544357725
+    ],
+    "d": 1.4300963953660772,
+    "tag": "INSIDE THE SOURCE BAND",
+    "conds": {
+     "ri35_g0": 0.38696287646914423,
+     "ri35_g1": 0.527197687032787,
+     "ri35_g11": 0.5261245460209014,
+     "ri35_g21": 0.5114892279411303,
+     "ri7_g0": 0.6289539938235633,
+     "ri7_g1": 0.6641606399124952
+    },
+    "ri7_ratio_g1_g0": 1.0559837773624705,
+    "line": "ROW 405 KA-C08 REL: ratio 1.360 [1.358, 1.361], d +1.43: INSIDE THE SOURCE BAND"
+   },
+   "consistency": "E10 IS CONSISTENT WITH THE SPACING SOURCE",
+   "digest_equal_to_REL": 31
+  },
+  "b": {
+   "spec": "PEND",
+   "g": 4.258491036022238,
+   "se_g": 0.03874514097693598,
+   "I3": [
+    4.14225561309143,
+    4.374726458953046
+   ],
+   "label": "SETTLED FOR ADVICE: ARM AHEAD",
+   "verdict": "ARM AHEAD",
+   "d": 0.4844542714908047,
+   "se_d": 0.0008214780014982922,
+   "arms": {
+    "one_session_drill": {
+     "p44": 0.14490255150595355,
+     "R_latent44": 0.42740921670609033,
+     "clip_share44": 0.0,
+     "sessions": 1.0,
+     "attempts_per_fact": 15.0,
+     "facts_seen": 20.0,
+     "days_per_fact": 1.0,
+     "lg_first_per_fact": 0.0,
+     "lg_same_per_fact": 0.7778878762196492,
+     "lg_same_fsrs_per_fact": 0.15697383474927049
+    },
+    "game_based_mastery": {
+     "p44": 0.6293568229967583,
+     "R_latent44": 0.9241847860148401,
+     "clip_share44": 0.6927620967741934,
+     "sessions": 5.0,
+     "attempts_per_fact": 8.77814516129032,
+     "facts_seen": 20.0,
+     "days_per_fact": 5.0,
+     "lg_first_per_fact": 2.8759239201255857,
+     "lg_same_per_fact": 0.6491767849862422,
+     "lg_same_fsrs_per_fact": 0.028262745913055113
+    }
+   },
+   "ka": {
+    "ratio": 1.6018936243318274,
+    "ci95": [
+     1.599103013013403,
+     1.6046842356502518
+    ],
+    "d": 1.563495518652536,
+    "tag": "INSIDE THE SOURCE BAND",
+    "conds": {
+     "ri35_g0": 0.28126762206999995,
+     "ri35_g1": 0.44905943541652893,
+     "ri35_g11": 0.4505318355172592,
+     "ri35_g21": 0.4437916925563024,
+     "ri7_g0": 0.5100059514946241,
+     "ri7_g1": 0.6153671867645835
+    },
+    "ri7_ratio_g1_g0": 1.2066359003322678,
+    "line": "ROW 405 KA-C08 PEND: ratio 1.602 [1.599, 1.605], d +1.56: INSIDE THE SOURCE BAND"
+   },
+   "consistency": "E10 IS CONSISTENT WITH THE SPACING SOURCE",
+   "digest_equal_to_REL": 0
+  },
+  "SDF": {
+   "spec": "SDF",
+   "g": 4.258491036022238,
+   "se_g": 0.03874514097693598,
+   "I3": [
+    4.14225561309143,
+    4.374726458953046
+   ],
+   "label": "SETTLED FOR ADVICE: ARM AHEAD",
+   "verdict": "ARM AHEAD",
+   "d": 0.4844542714908047,
+   "se_d": 0.0008214780014982922,
+   "arms": {
+    "one_session_drill": {
+     "p44": 0.14490255150595355,
+     "R_latent44": 0.42740921670609033,
+     "clip_share44": 0.0,
+     "sessions": 1.0,
+     "attempts_per_fact": 15.0,
+     "facts_seen": 20.0,
+     "days_per_fact": 1.0,
+     "lg_first_per_fact": 0.0,
+     "lg_same_per_fact": 0.7778878762196492,
+     "lg_same_fsrs_per_fact": 0.15697383474927049
+    },
+    "game_based_mastery": {
+     "p44": 0.6293568229967583,
+     "R_latent44": 0.9241847860148401,
+     "clip_share44": 0.6927620967741934,
+     "sessions": 5.0,
+     "attempts_per_fact": 8.77814516129032,
+     "facts_seen": 20.0,
+     "days_per_fact": 5.0,
+     "lg_first_per_fact": 2.8759239201255857,
+     "lg_same_per_fact": 0.6491767849862422,
+     "lg_same_fsrs_per_fact": 0.028262745913055113
+    }
+   },
+   "ka": {
+    "ratio": 1.6018936243318274,
+    "ci95": [
+     1.599103013013403,
+     1.6046842356502518
+    ],
+    "d": 1.563495518652536,
+    "tag": "INSIDE THE SOURCE BAND",
+    "conds": {
+     "ri35_g0": 0.28126762206999995,
+     "ri35_g1": 0.44905943541652893,
+     "ri35_g11": 0.4505318355172592,
+     "ri35_g21": 0.4437916925563024,
+     "ri7_g0": 0.5100059514946241,
+     "ri7_g1": 0.6153671867645835
+    },
+    "ri7_ratio_g1_g0": 1.2066359003322678,
+    "line": "ROW 405 KA-C08 SDF: ratio 1.602 [1.599, 1.605], d +1.56: INSIDE THE SOURCE BAND"
+   },
+   "consistency": "E10 IS CONSISTENT WITH THE SPACING SOURCE",
+   "digest_equal_to_REL": 0
+  },
+  "SKQ": {
+   "spec": "SKQ",
+   "g": 4.916392153610977,
+   "se_g": 0.03302500770480126,
+   "I3": [
+    4.817317130496574,
+    5.015467176725381
+   ],
+   "label": "SETTLED FOR ADVICE: ARM AHEAD",
+   "verdict": "ARM AHEAD",
+   "d": 0.39070480343033875,
+   "se_d": 0.0002888649638738211,
+   "arms": {
+    "one_session_drill": {
+     "p44": 0.28233061516147806,
+     "R_latent44": 0.7370756340145473,
+     "clip_share44": 0.0,
+     "sessions": 1.0,
+     "attempts_per_fact": 15.0,
+     "facts_seen": 20.0,
+     "days_per_fact": 1.0,
+     "lg_first_per_fact": 0.0,
+     "lg_same_per_fact": 0.6209140387513218,
+     "lg_same_fsrs_per_fact": 0.0
+    },
+    "game_based_mastery": {
+     "p44": 0.6730354185918167,
+     "R_latent44": 0.9726550289965787,
+     "clip_share44": 0.8483266129032258,
+     "sessions": 5.0,
+     "attempts_per_fact": 8.74725806451613,
+     "facts_seen": 20.0,
+     "days_per_fact": 5.0,
+     "lg_first_per_fact": 2.8633065858790876,
+     "lg_same_per_fact": 0.6209140387513218,
+     "lg_same_fsrs_per_fact": 0.0
+    }
+   },
+   "ka": {
+    "ratio": 1.3596331138548774,
+    "ci95": [
+     1.3583704732739823,
+     1.3608957544357725
+    ],
+    "d": 1.4300963953660772,
+    "tag": "INSIDE THE SOURCE BAND",
+    "conds": {
+     "ri35_g0": 0.38696287646914423,
+     "ri35_g1": 0.527197687032787,
+     "ri35_g11": 0.5261245460209014,
+     "ri35_g21": 0.5114892279411303,
+     "ri7_g0": 0.6289539938235633,
+     "ri7_g1": 0.6641606399124952
+    },
+    "ri7_ratio_g1_g0": 1.0559837773624705,
+    "line": "ROW 405 KA-C08 SKQ: ratio 1.360 [1.358, 1.361], d +1.43: INSIDE THE SOURCE BAND"
+   },
+   "consistency": "E10 IS CONSISTENT WITH THE SPACING SOURCE",
+   "digest_equal_to_REL": 31
+  }
+ },
+ "verdict": "ROW 405 REREAD: FLOOR FAIL: NOT READ (FL3/4 INERT)",
+ "lines": [
+  "ROW 405 REREAD (a): E10 ARM AHEAD: g +4.9164 (SE 0.0330) [+4.8173, +5.0155]; 30-day recall drill 0.2823, mastery 0.6730",
+  "ROW 405 REREAD KA-C08 (a): ratio 1.360 [1.358, 1.361], d +1.43: INSIDE THE SOURCE BAND",
+  "ROW 405 REREAD (a): E10 IS CONSISTENT WITH THE SPACING SOURCE",
+  "ROW 405 REREAD (b): E10 ARM AHEAD: g +4.2585 (SE 0.0387) [+4.1423, +4.3747]; 30-day recall drill 0.1449, mastery 0.6294",
+  "ROW 405 REREAD KA-C08 (b): ratio 1.602 [1.599, 1.605], d +1.56: INSIDE THE SOURCE BAND",
+  "ROW 405 REREAD (b): E10 IS CONSISTENT WITH THE SPACING SOURCE"
+ ]
+}

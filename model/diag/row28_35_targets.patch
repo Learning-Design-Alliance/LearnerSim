@@ -1,0 +1,291 @@
+diff --git a/studies/simulation/whole-model/targets.py b/studies/simulation/whole-model/targets.py
+index..d883d1db4 100644
+--- a/studies/simulation/whole-model/targets.py
++++ b/studies/simulation/whole-model/targets.py
+@@ -353,6 +353,13 @@ STAGED_DRAFT_1 = {
+     "SS2_momentary_lag1_r": (0.0403, 0.0488),
+     "SS3_item_stability_r": (0.0104, 0.0450),
+     "SS5_residual_dll_excess": (-0.0020, 0.0032),
++    # Fix-queue rows 28 and 35 (20 Nov 2026; diag/ROW28-35-TARGETS.md). Drafts, not held-out, internal sources on spent
++    # corpora: TREP1/TREP0 EdNet KT1 same-day repeat advantage after a correct / wrong first meeting (diag/row28_data.py,
++    # ednet-read.json, 95% learner intervals rounded outward); T2b_item_value_lrr the hull of section 15's two jackknife
++    # intervals (unpublished: cannot reach the product until published; the harness cuts follow-ups to 65 per item a half).
++    "TREP1_same_day_repeat_adv": (0.2323, 0.2448),
++    "TREP0_same_day_repeat_adv": (0.3264, 0.3354),
++    "T2b_item_value_lrr": (0.087, 0.323),
+ }
+ 
+ 
+diff --git a/studies/simulation/whole-model/targets.yaml b/studies/simulation/whole-model/targets.yaml
+index..c23770364 100644
+--- a/studies/simulation/whole-model/targets.yaml
++++ b/studies/simulation/whole-model/targets.yaml
+@@ -41140,3 +41140,268 @@ entries:
+   grading: 'ungraded (no `clauses:` block, so --grade-worklist --blind lists the key): the clause ids and texts for the two
+     blind graders are in out/audit/session-structure-blind-inputs-2026-11-10/CLAUSES.yaml, grade-free. Clauses: no-effect
+     (noise at the model''s own p).'
++- key: TREP1_same_day_repeat_adv
++  pattern: TREP
++  band:
++  - 0.2323
++  - 0.2448
++  band_from: targets.STAGED_DRAFT_1
++  band_derivations:
++  - by: claude/unspecified (fix-queue rows 28 and 35, 20 Nov 2026)
++    record: diag/row28_data.py (pre-registered an earlier commit); diag/out/row28-35/ednet-read.json
++    blind: false
++    blindness: 'NOT blind: the drafter ran the simulator readout of this statistic (diag/out/row28-35/row35-report.json)
++      on the same day; the band is the corpus estimate''s 95% interval, no choice made, but a blind agent re-derives it
++      before any adoption (PLAYBOOK 4.4)'
++    band:
++    - 0.2323
++    - 0.2448
++    at: '2026-11-20'
++    how: +0.2385 +/- 1.96 x 0.00317 (learner SE), rounded once and outward to 4 dp; no conversion and no widening
++  band_basis: 'EdNet KT1 (every 10th member, 78,431 adults), T-REP1: item-centred accuracy on the second meeting of an item
++    within 24 h of a CORRECT first meeting, minus the same learner''s first meetings of other items of the same TOEIC part
++    in the same window, mean over 5,869 learners: +0.239 [0.232, 0.245]. Floor passed (synthetic plant .5 logit recovered
++    as +0.089 against a known +0.085; idio selection offset +0.016). SIGN: positive.'
++  type: constant
++  type_basis: one estimate with a 95% learner interval for one contrast (PLAYBOOK 4.1)
++  source:
++    citation: 'Internal: diag/row28_data.py (fix-queue row 28, pre-registered an earlier commit, read 20 Nov 2026): the programme''s
++      own analysis of EdNet KT1 (Riiid; Choi et al. 2020, arXiv:1912.03072; data/data-sources.json ednet-kt1)'
++    locator: diag/out/row28-35/ednet-read.json trep."1"; floor in ednet-floor.json
++    read_level: FULL
++    licence: 'EdNet: CC BY-NC 4.0 (data/data-sources.json ednet-kt1); project rule: no model training. Only aggregates are
++      committed'
++    read_note: computed by the drafter
++    class: internal
++    internal: true
++    corpus: ednet-kt1, SPENT (development evidence only); never a held-out test
++    test_status: 'not a test of the model (PLAYBOOK 4.2, 4.4): the programme''s own analysis of a spent corpus, adults: a
++      fit band at most'
++  estimand:
++    population_age: adults preparing for TOEIC in the Santa app (no ages recorded)
++    unit: difference in item-centred proportion correct (repeat minus new items), per learner, then mean over learners
++    instrument: 4-option multiple-choice TOEIC questions; correctness = user_answer equals the key
++    reliability: 'unspecified'
++    timing_lag: 'repeat within 24 h of the first meeting (median gap 14 min; 66% within 1 h)'
++    contrast: same-item repeat after a correct first meeting vs first meetings of other items of the same part in the same
++      window (same bundle excluded)
++    controls: item centring by the other learner half's first-meeting means; within-learner comparison
++    estimator: mean over learners of per-learner differences; SE = SD / sqrt(n)
++    observed_or_latent: observed
++  harness:
++    statistic: 'diag/row28_data.trep on the simulator''s maths log (diag/row35_sim.lab_readout, trep."1"): same school day,
++      component in place of part, no bundles'
++    function: diag/row35_sim.lab_readout (not in patterns.py)
++    mismatches:
++    - field: contrast (repeat selection)
++      harness: a same-day repeat is a random redraw of the practice item (short_item, with replacement)
++      source: 'a learner-chosen re-do in Santa''s review system (README: "re-do the questions that he already solved before
++        using review system"); 80% of EdNet''s repeat events follow a failure'
++      handling: declared
++      conversion: none
++    - field: timing_lag (feedback)
++      harness: no answer feedback; item memory (MEM_FAST) is outcome-independent
++      source: 'an explanation is offered after each bundle (README, KT3: "After each student solves given questions, corresponding
++        explanations are given to him")'
++      handling: declared
++      conversion: none
++    - field: population_age
++      harness: the simulated cohort (school ages)
++      source: adults
++      handling: declared
++      conversion: none
++    - field: timing_lag (window)
++      harness: same school day
++      source: within 24 h (timestamps shifted by fixed values, so calendar days are unavailable)
++      handling: declared
++      conversion: none
++  uncertainty:
++    source_se: 0.00317 (learner SE), 5,869 learners, 49,746 events
++    mc_se: '0.0019 (SE over release-base seeds 0-5, N 1500; diag/out/row28-35/row35-report.json)'
++    reference_reliability: 'unspecified'
++    declared_mismatch: adults, learner-chosen review with an explanation between; one corpus; a sampling interval only.
++      The release base reads +0.138 (no_item_memory +0.019), below the band
++  age_status: unspecified
++  age_note: EdNet KT1 holds no ages; Santa's users prepare for TOEIC (adults); not in the age catalogue
++  discriminating:
++    value: unspecified
++    basis: 'not in out/discrimination.json; row 35''s readout: no_item_memory moves it -0.121 +/- 0.006 (seeds 0-2), no_chunks
++      -0.007 +/- 0.003'
++  role: diagnostic
++  role_basis: 'Draft (pattern; fix-queue row 28). Internal, spent, adult source: a fit band at most; a decision
++    adopting it sets the role after two blind graders grade its clauses. The drafter has read model values.'
++  effective: draft
++  staged: 'targets.STAGED_DRAFT_1 (row 28 draft): adopted by no registration; a decision moves it'
++  mechanism:
++  - item-memory
++  sign: 'positive: a same-day repeat of an item answered correctly is answered better than new items of its component'
++  mapping_basis: diag/row28_data.py docstring (T-REP, positivity, floor); diag/ROW28-35-TARGETS.md
++  mapping_record: this entry (20 Nov 2026, fix-queue row 28 draft; item t-rep)
++  provisional: true
++  grading: 'ungraded (no `clauses:` block). Clauses: dir (positive), size (about +.24, adults, review re-dos).'
++- key: TREP0_same_day_repeat_adv
++  pattern: TREP
++  band:
++  - 0.3264
++  - 0.3354
++  band_from: targets.STAGED_DRAFT_1
++  band_derivations:
++  - by: claude/unspecified (fix-queue rows 28 and 35, 20 Nov 2026)
++    record: diag/row28_data.py (pre-registered an earlier commit); diag/out/row28-35/ednet-read.json
++    blind: false
++    blindness: as TREP1_same_day_repeat_adv
++    band:
++    - 0.3264
++    - 0.3354
++    at: '2026-11-20'
++    how: +0.3309 +/- 1.96 x 0.00226, rounded once and outward to 4 dp; no conversion
++  band_basis: 'EdNet KT1, T-REP0: as TREP1 after a WRONG first meeting, 13,782 learners, 202,226 events: +0.331 [0.326, 0.335].
++    Dominated by learning the key from the explanation offered between the two meetings, which the simulator has no
++    mechanism for; reported beside TREP1, not a test of item memory. SIGN: positive.'
++  type: constant
++  type_basis: one estimate with a 95% learner interval for one contrast (PLAYBOOK 4.1)
++  source:
++    citation: as TREP1_same_day_repeat_adv
++    locator: diag/out/row28-35/ednet-read.json trep."0"
++    read_level: FULL
++    licence: as TREP1_same_day_repeat_adv
++    read_note: computed by the drafter
++    class: internal
++    internal: true
++    corpus: ednet-kt1, SPENT
++    test_status: report-only diagnostic of the feedback gap
++  estimand:
++    population_age: adults (TOEIC), no ages recorded
++    unit: as TREP1
++    instrument: as TREP1
++    reliability: 'unspecified'
++    timing_lag: as TREP1
++    contrast: same-item repeat after a wrong first meeting vs first meetings of other items of the part in the window
++    controls: as TREP1
++    estimator: as TREP1
++    observed_or_latent: observed
++  harness:
++    statistic: diag/row28_data.trep on the simulator's maths log, trep."0"
++    function: diag/row35_sim.lab_readout (not in patterns.py)
++    mismatches:
++    - field: timing_lag (feedback)
++      harness: no feedback; a failure teaches the item nothing specific
++      source: an explanation is offered between the meetings (README, KT3)
++      handling: declared
++      conversion: none
++    - field: population_age
++      harness: the simulated cohort
++      source: adults
++      handling: declared
++      conversion: none
++  uncertainty:
++    source_se: 0.00226 (learner SE)
++    mc_se: 0.0040 (SE over release-base seeds 0-5)
++    reference_reliability: 'unspecified'
++    declared_mismatch: feedback between meetings; the release base reads +0.066 (no_item_memory -0.021)
++  age_status: unspecified
++  age_note: as TREP1_same_day_repeat_adv
++  discriminating:
++    value: unspecified
++    basis: 'row 35''s readout: no_item_memory -0.092 +/- 0.001, no_chunks -0.001 +/- 0.006'
++  role: diagnostic
++  role_basis: 'Draft (fix-queue row 28). Report-only: the feedback mismatch makes it a measure of what the simulator lacks
++    (learning the key from an explanation), not of item memory'
++  effective: draft
++  staged: 'targets.STAGED_DRAFT_1 (row 28 draft): adopted by no registration; a decision moves it'
++  mechanism:
++  - item-memory
++  sign: 'positive'
++  mapping_basis: diag/row28_data.py docstring; diag/ROW28-35-TARGETS.md
++  mapping_record: this entry (20 Nov 2026, fix-queue row 28 draft; item t-rep)
++  provisional: true
++  grading: 'ungraded (no `clauses:` block). Clauses: dir (positive), size (about +.33, after a failure, explanation between).'
++- key: T2b_item_value_lrr
++  pattern: T2b
++  band:
++  - 0.087
++  - 0.323
++  band_from: targets.STAGED_DRAFT_1
++  band_derivations:
++  - by: claude/unspecified (fix-queue row 35, 20 Nov 2026)
++    record: a working note not in this repository section 15; a separate study
++    blind: false
++    blindness: 'NOT blind: the drafter read the simulator''s value (diag/out/row28-35/row35-report.json). The band is the hull
++      of the two corpora''s printed jackknife intervals, no choice made beyond taking the hull'
++    band:
++    - 0.087
++    - 0.323
++    at: '2026-11-20'
++    how: hull of bridge06 +.203 [.151, .255] and half A +.205 [.087, .323] (LR-recent residual), as section 15 prints them
++  band_basis: 'Item teaching value (check 2b of a separate study, follow-up verdict ITEM EFFECT CANDIDATE):
++    split-half correlation over items of the mean centred LR-recent residual of the learner''s next first try on the same
++    component after a first try on the item. Spent corpora; dataset-derived from UNPUBLISHED work: like row 16 it cannot
++    reach the product until published. SIGN: positive.'
++  type: constant
++  type_basis: two estimates with jackknife intervals for one statistic, hull taken (PLAYBOOK 4.1)
++  source:
++    citation: 'Internal, unpublished: a separate study (PREREG.md check 2 follow-up; followup.py; commits
++      to), on kddcup2010-bridge06 and kddcup2010-algebra0607 half A'
++    locator: out/followup/readout-*-real.json T2b_lrr; a working note not in this repository section 15
++    read_level: FULL
++    licence: 'DataShop terms: research use, no redistribution (data/data-sources.json); only aggregates committed'
++    read_note: read from the study's outputs and section 15
++    class: internal
++    internal: true
++    corpus: both spent; unpublished; cannot reach the product until published (row 35)
++    test_status: not a test of the model; a fit band at most
++  estimand:
++    population_age: US secondary algebra learners (Cognitive Tutor, KDD Cup 2010); ages not recorded
++    unit: Pearson correlation of per-item means between two learner halves
++    instrument: first-attempt correctness on tutor steps
++    reliability: 'unspecified: the statistic is itself a split-half reliability; it grows with follow-ups per item'
++    timing_lag: the learner's next first try on the same component
++    contrast: items vs each other (item-specific carry-over)
++    controls: LR-recent residual (item, component, counts, last answer, recent share), out of fold on 2 learner folds; centring
++      within the learner half
++    estimator: triage_checks.c2_jack (20-group jackknife)
++    observed_or_latent: observed residual
++  harness:
++    statistic: 'diag/row35_sim.t2b_family T2b_lrr on the simulator''s maths log through day 541 (the same functions:
++      followup.history, design, lrr_fit, folds2; triage_checks.c2_rows, c2_centred, c2_jack), WITH each item''s follow-ups
++      cut to 65 per half (the conversion below)'
++    function: diag/row35_sim.t2b_family; diag/row35_subsample.py (the conversion, exploratory)
++    mismatches:
++    - field: reliability (follow-ups per item)
++      harness: about 700 follow-ups per item per half (149 maths items)
++      source: about 65 per half on bridge06 (805,583 pairs on 6,207 qualifying items)
++      handling: conversion
++      conversion: subsample each item's follow-ups to 65 per half, mean over 40 draws (diag/row35_subsample.py); without
++        it the simulator reads +0.213, with it +0.039 (seed 0, SD over draws .062)
++    - field: controls (residual model qualification)
++      harness: 'LR-recent r_lag1 on the simulator -0.035 (seed 0), outside the corpora''s qualification |r_lag1| <= .010'
++      source: r_lag1 -.008 and -.006
++      handling: declared
++      conversion: none
++    - field: population_age
++      harness: the simulated cohort, maths
++      source: secondary algebra
++      handling: declared
++      conversion: none
++  uncertainty:
++    source_se: jackknife intervals [.151, .255] and [.087, .323]
++    mc_se: '0.0255 (SE over release-base seeds 0-5, unconverted); per-seed jackknife SE 0.093'
++    reference_reliability: 'unspecified'
++    declared_mismatch: follow-up counts (converted); residual model does not qualify on the simulator; unpublished source
++  age_status: unspecified
++  age_note: KDD Cup 2010 holds no ages; Cognitive Tutor algebra, US secondary
++  discriminating:
++    value: 'no'
++    basis: 'row 35''s readout: blind to no_item_memory (+0.095 +/- 0.058) and no_chunks (+0.085 +/- 0.075), seeds 0-2'
++  role: diagnostic
++  role_basis: 'Draft (fix-queue row 35). Internal, unpublished, spent: a fit band at most; cannot reach the product
++    until published'
++  effective: draft
++  staged: 'targets.STAGED_DRAFT_1 (row 35 draft): adopted by no registration; a decision moves it'
++  mechanism:
++  - item-memory
++  sign: 'positive'
++  mapping_basis: work queue section 15; diag/row35_sim.py docstring; diag/ROW28-35-TARGETS.md
++  mapping_record: this entry (20 Nov 2026, fix-queue row 35 draft; item t2b-item-value)
++  provisional: true
++  grading: 'ungraded (no `clauses:` block). Clauses: dir (positive), size (about +.20 at about 65 follow-ups per item a half).'

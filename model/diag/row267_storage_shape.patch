@@ -1,0 +1,45 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-22 09:56:59.950492483 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-22 09:56:59.977595405 +0000
+@@ -880,6 +880,10 @@
+ # .271. Rule values for reference: G9_AR 19.95 (x8 here), G9_AS 1 (x0.5 here).
+ G9_R102 = 0
+ G9_R102_AR, G9_R102_AS = 159.62183336038407, 0.5
++# Row 267 storage shape (diag/row267_storage_shape.py; clone-only screen, default 0.0 = HEAD, never a default): on, a
++# counted successful retrieval's storage is multiplied by m ** R267_SAT_P, m its rank (1, 2, ...) among the learner's
++# counted successes on that component that day (repeated pairs in one call share a rank): a less saturating curve.
++R267_SAT_P = 0.0
+ # Row 101 (diag/row101_disc_fit.py; NOT REGISTERED; 0 = off = SIM_MAX and DISC_G above). On (1): similarity U(0,
+ # R101_SIM_MAX), discrimination growth R101_DISC_G per uncued choice: a CALIBRATION on spent seeds to B5 (Taylor & Rohrer
+ # 2010, d 1.21) on the H1 + row 102 base: B5 g +.156 -> +.887 (z -2.22 -> -.67), no target away, BUT IL1_d1
+@@ -3792,13 +3796,30 @@
+     if G9_F1_BLOCK or G9_F1_SESS or G9_F1_RTRACE:
+         R, wt = _g9_f1_scale(w, i, k, kind, R, cal)
+         ar, as_ = (G9_R102_AR, G9_R102_AS) if G9_R102 else (G9_AR, G9_AS)
+-        np.add.at(w.g9_ss, (i, k), wt * np.where(kind == 1, ar, as_) * np.clip(1 - R, 0, 1))
++        inc = wt * np.where(kind == 1, ar, as_) * np.clip(1 - R, 0, 1)
++        if R267_SAT_P:
++            inc = inc * _r267_rank(w, i, k, kind, wt, cal) ** R267_SAT_P
++        np.add.at(w.g9_ss, (i, k), inc)
+     else:
+         np.add.at(w.g9_ss, (i, k), np.where(kind == 1, G9_AR, G9_AS) * np.clip(1 - R, 0, 1))
+     w.g9_tev[i, k] = cal
+     return np.ones(len(i))
+ 
+ 
++def _r267_rank(w, i, k, kind, wt, cal):
++    """Row 267 storage shape: each event's rank m among the counted successes (kind 1, wt > 0) of its learner and
++    component today, 1 for every other event; the day's count is then advanced."""
++    if getattr(w, 'r267_ns', None) is None:
++        w.r267_ns, w.r267_day = np.zeros(w.theta.shape), np.full(w.theta.shape, -1)
++    new = w.r267_day[i, k] != cal
++    w.r267_ns[i[new], k[new]] = 0
++    w.r267_day[i, k] = cal
++    s = (np.asarray(kind) == 1) & (wt > 0)
++    m = np.where(s, w.r267_ns[i, k] + 1, 1.0)
++    np.add.at(w.r267_ns, (i[s], k[s]), 1)
++    return m
++
++
+ def _g9_f1_scale(w, i, k, kind, R, cal):
+     """Row 58 (diag/g9_f1_timescale.py): (c) R on the trace; (a) an attempt or restudy pass (kind 0, 1, 3) adds
+     1 / G9_F1_BLOCK of a period's storage, a lesson (kind 2) one period; (b) only the first G9_F1_SESS events per

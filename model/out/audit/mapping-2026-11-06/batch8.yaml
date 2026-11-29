@@ -1,0 +1,286 @@
+# Mapping batch 8 (PLAYBOOK §4.1), 2026-11-06, claude/unspecified (mapping sub-agent).
+# Written from the SOURCE papers and from the CODE (patterns.py) only. No file under out/ (other than this folder),
+# traces/, reviews/, the decision log, git history or simulator output was opened. Grades, role_basis, fitted_by and
+# discriminating fields in targets.yaml were not read. targets.yaml is NOT edited: these are proposed field values.
+#
+# read_level: FULL = the full text was read (PDF text extracted, or publisher HTML); ABSTRACT; SECONDARY; CODE.
+# "not reported in source" = the full text was read and is silent. "not read in this pass" = a cited source this batch
+# could not open; the field is left open for that source.
+#
+# Shared code facts (patterns.py, main(), l.2200-2323; world.py):
+#   - the run is 360 school days (world.SCHOOL_DAYS), summer break at day 180 (world.SUMMER_AT; 84 days, SUMMER_DAYS).
+#   - value_y1 = w.value[:, MATHS] at day 180 BEFORE the summer decay (l.~2228, v8.update(value_y1=...)).
+#   - value_y2, beta_y2, P_y2, effort_y2 and pre_maths are taken at day 180 AFTER the summer break, i.e. the start of
+#     year 2 (patterns.py l.2268-2278). effort_y2 = world.effort(...) on a branch: one day's effort tau, including the
+#     daily noise term rng.normal(scale=DAILY_SD) (world.py l.1532-1545).
+#   - value_end and post_maths are taken after the day loop, i.e. end of year 2 (l.2316-2317).
+#   - readout(x, rel, rng) = x + N(0, sd(x) * sqrt((1-rel)/rel)) (patterns.py l.599-601): classical error at reliability rel.
+#   - corr = Pearson r (patterns.py l.200-201). Learner level, no weights, no clustering correction.
+
+V8E_r_P_value_within_a70:
+  source.locator:
+    value: "Lazarides, Gaspard & Dicke 2019, Learning and Instruction 60, 126-137, Table 2 (Manifest intercorrelations), Within level: Interest G5 x Teacher Support G5 r = .18***, Interest G6 x Teacher Support G6 r = .29*** (cross-time .13**, .17***). Band [.18, .29] equals the two same-wave within-level values."
+    locator: "Table 2, p.5 (author PDF, uni-potsdam.de)"
+    read_level: FULL
+  source.read_level: {value: FULL, locator: "author PDF, full text extracted", read_level: FULL}
+  estimand.unit:
+    value: "Pearson r (standardized manifest correlation), student (within-class) level"
+    locator: "Table 2 note: 'Standardized correlation coefficients are reported'; text p.5 'manifest intercorrelations ... computed in Mplus using FIML ... at both levels'"
+    read_level: FULL
+  estimand.reliability:
+    value: "Maths interest alpha .66 (Grade 5), .74 (Grade 6); perceived teacher support alpha .89 (Grade 5), .91 (Grade 6). Correlations are of manifest scales, so attenuated by these."
+    locator: "2.2.1 and 2.2.2, p.4"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "Concurrent (same wave). Waves at the beginning of Grade 5 (Time 1) and beginning of Grade 6 (Time 2), one year apart."
+    locator: "2.1 Participants, p.3"
+    read_level: FULL
+  estimand.contrast:
+    value: "Between students within classes (within level of a two-level decomposition, 47 classes)"
+    locator: "Table 2 'Within' block; 2.3"
+    read_level: FULL
+  estimand.controls:
+    value: "None (zero-order within-level correlation)"
+    locator: "Table 2"
+    read_level: FULL
+  estimand.estimator:
+    value: "Two-level manifest correlations in Mplus 7.0 with FIML for missing data (21-24% missing per scale)"
+    locator: "p.4-5, 2.3 and 3.1"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: "observed (manifest scale scores) for Table 2; the change models are latent"
+    locator: "p.5 'manifest intercorrelations'"
+    read_level: FULL
+  population_note:
+    value: "N = 1000 students, 47 classes, 42 teachers; Germany; mean age 11.14 (SD .57) at T1; Hauptschule 50.6%, Realschule 10.4%, Mittelschule 37.8% (no academic-track Gymnasium)"
+    locator: "2.1 Participants, p.3"
+    read_level: FULL
+  harness.statistic:
+    value: "corr(within-class deviation of readout(P_y2, .90), within-class deviation of readout(value_y2, .70)): Pearson r over learners after subtracting each class mean, P = perceived support (tsup + v8_u) and latent maths value, both at the start of year 2 (day 180, after the summer break); readout draws on stream default_rng(6262)."
+    locator: "patterns.py v8e_stats l.2108-2141 ('V8E_r_P_value_within_a70'); within() l.2117; P_y2/value_y2 l.2275-2276; world.perceived_support l.2227-2229"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - {field: reliability, harness: "readouts at .70 (value) and .90 (support), fixed", source: "alpha .66/.74 (interest), .89/.91 (support)", handling: declared, conversion: "none; the harness alphas sit inside/between the source's two waves"}
+      - {field: instrument/construct, harness: "latent maths value (model state)", source: "3-item maths interest scale (enjoyment, e.g. 'Doing exercises in mathematics is fun for me')", handling: declared}
+      - {field: timing, harness: "one occasion, start of year 2 after an 84-day break", source: "two occasions, start of Grade 5 (just after the primary-secondary transition) and start of Grade 6; band spans both", handling: declared}
+      - {field: within-class decomposition, harness: "observed class-mean centring of the readouts", source: "two-level model with FIML (latent within/between split of manifest variables in Mplus)", handling: declared, conversion: "none; class-mean centring includes sampling error of the class mean, which the two-level model separates"}
+      - {field: population, harness: "model cohort (all ability levels)", source: "non-academic tracks only, Germany, age ~11", handling: declared}
+      - {field: missing data, harness: "complete", source: "FIML, 21-24% missing", handling: declared}
+
+V8E_r_effort_pre:
+  source.locator:
+    value: "Lei, Cui & Zhou 2018, Social Behavior and Personality 46(3), 517-528 (DOI 10.2224/sbp.7054). Overall engagement r = .269 (k = 30, 95% CI .258-.279); behavioral r = .350 (k = 55, CI .344-.355); emotional .216; cognitive .245; self-reported behavioral .303, other-reported .428. Band [.25, .35] spans overall (.269) to behavioral (.350)."
+    locator: "Results, 'Overall Relationship', p.523; 'Method of reporting engagement', p.523"
+    read_level: FULL
+  source.read_level: {value: FULL, locator: "sbp-journal.com PDF, full text extracted", read_level: FULL}
+  estimand.unit: {value: "Pearson r, pooled via Fisher z", locator: "Data Analysis, p.522", read_level: FULL}
+  estimand.reliability: {value: "not reported in source (no reliability coding or correction for attenuation)", locator: "Coding and Data Analysis, p.521-522", read_level: FULL}
+  estimand.timing_lag:
+    value: "not reported in source as a single lag; where a study reported correlations at several time periods, one effect size (their average) was kept"
+    locator: "Coding, p.522"
+    read_level: FULL
+  estimand.contrast: {value: "Between students (individual-level engagement; class-level measures excluded)", locator: "Criteria (e), p.521", read_level: FULL}
+  estimand.controls: {value: "None (zero-order Pearson r was an inclusion criterion)", locator: "Criteria (b), p.521", read_level: FULL}
+  estimand.estimator:
+    value: "Comprehensive Meta-Analysis 2.0; weighted mean r after Fisher z; fixed-effect model for the pooled estimates and CIs; heterogeneity I2 = 88-97%"
+    locator: "Data Analysis p.522; Overall Relationship and Moderator Analysis p.523"
+    read_level: FULL
+  estimand.observed_or_latent: {value: "observed (published study-level Pearson r)", locator: "p.521-522", read_level: FULL}
+  population_note:
+    value: "69 independent samples, 196,473 participants, studies 2003-2015, Chinese- and English-language; age/grade not reported in source; achievement index (grades or tests) coded but its pooled split not reported"
+    locator: "Literature Search p.520-521; Sample Features p.522-523"
+    read_level: FULL
+  harness.statistic:
+    value: "corr(readout(effort_y2, .80), pre): Pearson r over learners of one day's practice-effort tau for maths (world.effort on a branch, including that day's DAILY_SD noise) read at reliability .80, against the start-of-year-2 maths test score (pre_maths), both at day 180 after the summer break; stream default_rng(6262)."
+    locator: "patterns.py v8e_stats l.2128-2131; effort_y2 l.2277; world.effort l.1532-1545"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - {field: instrument/construct, harness: "model's daily effort propensity tau (one day)", source: "engagement questionnaires/ratings: overall, behavioral, emotional, cognitive; self- and other-report", handling: declared}
+      - {field: reliability, harness: "readout at .80 on top of a one-day draw that already carries daily noise", source: "not reported; no attenuation correction", handling: declared}
+      - {field: achievement measure, harness: "model maths test score at one sitting", source: "pooled grades and test scores, any subject", handling: declared}
+      - {field: population/age, harness: "model cohort", source: "pooled ages, not reported", handling: declared}
+      - {field: estimator, harness: "single-population r", source: "fixed-effect pooled r with I2 88-97%; the printed CIs ignore between-study heterogeneity", handling: declared}
+
+V8E_r_value_beta:
+  source.locator:
+    value: "Paschke et al. 2025 (Child Development 96(6), 2201-2220), Table 4: same-wave competence belief x intrinsic motivation r; CLPM .47-.80 across waves and models, RI-CLPM within-person .33-.77; Dataset 1 (Grades 2-3) CLPM .56-.80, Dataset 2 seven-wave CLPM .53-.72. Arens, Schmidt & Preckel 2019 (J Educ Psychol 111(4), 663-684), Table 2, math self-concept x math intrinsic value latent factor r at the same wave: Grade 5 .644, 6 .669, 7 .624, 8 .642, 9 .716."
+    locator: "Paschke 2025 Table 4; Arens 2019 Table 2 (pedocs author version p.60) and Results 'Math' p.23-24"
+    read_level: FULL
+  source.read_level: {value: FULL, locator: "Paschke: publisher HTML through a fetch summariser (first 100,000 of 215,119 characters: Method, Tables 1, 4, 5); Arens: pedocs author PDF, full text extracted", read_level: FULL}
+  estimand.unit: {value: "Pearson r between latent factors (standardized factor correlations)", locator: "Arens Table 2 title 'Standardized Factor Correlations'; Paschke Table 4", read_level: FULL}
+  estimand.reliability:
+    value: "Arens math self-concept alpha .921-.959, math intrinsic value alpha .846-.877 (Grades 5-9). Paschke Dataset 1 omega .99-1.00 (intrinsic) and .99 (competence) as reported, Dataset 2 omega .78-.90 and .80-.90. Correlations are latent (disattenuated)."
+    locator: "Arens Instruments p.18-19; Paschke Measures"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "Concurrent (same wave). Arens: end of each school year (May-July), Grades 5-9, from 2008. Paschke: Dataset 1 four waves 3-4 months apart (June 2002-May 2003); Dataset 2 seven waves ~4 months apart (July 2009-July 2011)."
+    locator: "Arens Design p.17-18; Paschke Table 1"
+    read_level: FULL
+  estimand.contrast:
+    value: "Between persons (Arens factor correlations; Paschke CLPM); within-person occasion deviations in Paschke RI-CLPM"
+    locator: "Arens Table 2; Paschke Table 4 and Statistical Analysis"
+    read_level: FULL
+  estimand.controls:
+    value: "None for Arens Table 2 (CFA factor correlations, Model 1). Paschke: gender as time-varying covariate; CLPM/RI-CLPM concurrent correlations are residual correlations after the lagged paths at waves 2+"
+    locator: "Arens Results Math p.23; Paschke Statistical Analysis"
+    read_level: FULL
+  estimand.estimator:
+    value: "Arens: CFA in Mplus 8.0, MLR, type = complex (schools), FIML. Paschke: multi-indicator CLPM and RI-CLPM in Mplus 8.501, MLR, FIML (Dataset 1 with cluster option)"
+    locator: "Arens Statistical Analyses p.21-22; Paschke Statistical Analysis"
+    read_level: FULL
+  estimand.observed_or_latent: {value: latent, locator: "Arens Table 2; Paschke multi-indicator models", read_level: FULL}
+  harness.statistic:
+    value: "corr(value_y2, beta_y2): Pearson r over learners of latent maths value and latent maths self-concept (beta), both at the start of year 2 (day 180, after the summer break); no readout error; zero-order."
+    locator: "patterns.py v8e_stats l.2128 and l.2138 ('V8E_r_value_beta'); value_y2/beta_y2 l.2275"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - {field: observed_or_latent, harness: "true latent states, no error", source: "latent factor correlations", handling: declared, conversion: "none needed: both disattenuated"}
+      - {field: controls, harness: "zero-order", source: "Arens zero-order; Paschke residual (after lagged paths, gender covariate) at waves 2+", handling: declared}
+      - {field: timing, harness: "start of year after a break", source: "Arens end of school year; Paschke waves through the year", handling: declared}
+      - {field: construct, harness: "model 'value'", source: "intrinsic value/motivation (enjoyment, looking forward to lessons)", handling: declared}
+      - {field: population/age, harness: "model cohort", source: "Paschke Germany Grades 2-4 (ages ~8-10); Arens Germany Grades 5-9 (ages ~11-15)", handling: declared}
+
+V8E_stab_value:
+  estimand.reliability:
+    value: "Arens math intrinsic value alpha .877/.865/.853/.864/.846 (t1-t5); Lazarides maths interest alpha .66 (G5), .74 (G6); Paschke intrinsic motivation omega .99-1.00 (Dataset 1, as reported), .78-.90 (Dataset 2); Lichtenfeld 2023: not read in this pass"
+    locator: "Arens Instruments p.18-19; Lazarides 2.2.1 p.4; Paschke Measures > Intrinsic Values"
+    read_level: FULL
+  estimand.controls:
+    value: "Arens .541: none (Table 2 factor correlation, Model 1 CFA). Lazarides .48: student-level stability path in a two-level latent change model (Model 1, class-level change modelled). Paschke .51/.75: CLPM autoregressive paths (Table 5), in the cross-lagged version controlling prior competence beliefs, gender covariate. Lichtenfeld: not read in this pass."
+    locator: "Arens Table 2; Lazarides Table 3 Within, p.6; Paschke Table 5"
+    read_level: FULL
+  estimand.estimator:
+    value: "Arens: Mplus 8.0 CFA, MLR, standardized factor correlation. Lazarides: Mplus 7.0 multilevel latent change model, standardized beta (Table 3; manifest Table 2 within r .40). Paschke: multi-indicator CLPM, Mplus 8.501 MLR, standardized autoregressive beta. Lichtenfeld: not read in this pass."
+    locator: "as above"
+    read_level: FULL
+  locator_check:
+    value: "Paschke Table 5 Dataset 2 seven-wave CLPM autoregressive betas are .72-.88 and cross-lagged .58-.87; Dataset 1 CLPM .81-.84 / .59-.90; the record's '.51, .75' match the three-wave Dataset 2 CLPM autoregressive betas (tW1-tW4 .51, tW4-tW7 .75), which are ~8-month lags (t1, t4, t7 of waves ~4 months apart), not 1-year lags. Arens adjacent-year latent r for math intrinsic value: .541, .538, .516, .640 (Table 2); the Table 3 stabilities in the cross-lagged model are .402, .374, .337, .380."
+    locator: "Paschke Table 1 and Table 5; Arens Table 2 and Table 3"
+    read_level: FULL
+  harness.mismatches:
+    value:
+      - {field: estimator/controls, harness: "zero-order Pearson r of true latent value", source: "mix: factor correlation (Arens), standardized autoregressive betas conditional on other paths (Paschke CLPM, Lazarides LCM)", handling: declared}
+      - {field: timing_lag, harness: "day 180 before the summer break to day 360 (180 school days + 84-day break)", source: "Arens 1 year end-to-end; Lazarides 1 year beginning-to-beginning; Paschke three-wave subset ~8 months", handling: declared}
+      - {field: observed_or_latent, harness: "latent, no readout", source: "latent in all four", handling: declared, conversion: "none needed"}
+      - {field: construct, harness: "model value", source: "intrinsic value / interest / enjoyment", handling: declared}
+
+V8F_EY4_within_r:
+  source.locator:
+    value: "Paschke et al. 2025, Table 4, RI-CLPM within-person concurrent r (competence beliefs x intrinsic motivation): Dataset 1 .47-.77 (four waves, two model versions), Dataset 2 seven-wave .33-.76, three-wave .46-.74. Band [.33, .77] equals the min and max of the RI-CLPM within-person concurrent r."
+    locator: "Table 4; RQ2 Concurrent Correlations"
+    read_level: FULL
+  source.read_level: {value: FULL, locator: "publisher HTML via fetch summariser (first 100,000 of 215,119 characters)", read_level: FULL}
+  estimand.unit: {value: "Pearson r between within-person latent deviations (RI-CLPM)", locator: "Table 4; Statistical Analysis", read_level: FULL}
+  estimand.reliability:
+    value: "Dataset 1: intrinsic motivation omega .99-1.00, competence beliefs omega .99 (as reported); Dataset 2: .78-.90 and .80-.90. Multi-indicator latent model (disattenuated)."
+    locator: "Measures > Intrinsic Values; Measures > Competence Beliefs"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "Concurrent (same wave); Dataset 1 waves 3-4 months apart (June 2002, Oct 2002, Jan 2003, May 2003); Dataset 2 waves ~4 months apart, July 2009-July 2011"
+    locator: "Table 1"
+    read_level: FULL
+  estimand.contrast: {value: "within person (occasion deviation from the person's random intercept)", locator: "Statistical Analysis; Figure 1", read_level: FULL}
+  estimand.controls:
+    value: "Gender as time-varying covariate; from wave 2 on, the concurrent r is a residual correlation after autoregressive (and in the cross-lagged version, cross-lagged) paths"
+    locator: "Statistical Analysis"
+    read_level: FULL
+  estimand.estimator: {value: "Multi-indicator RI-CLPM, Mplus 8.501, MLR, FIML; Dataset 1 with type = complex", locator: "Statistical Analysis", read_level: FULL}
+  estimand.observed_or_latent: {value: latent, locator: "multi-indicator RI-CLPM", read_level: FULL}
+  harness.statistic:
+    value: "Pearson r over all learner x occasion cells of person-mean-centred latent maths value and latent maths self-concept (beta) at days 85, 170, 255, 340 (wave 0 dropped; each learner's four-wave mean removed); no readout error; no lagged paths partialled."
+    locator: "patterns.py v8e6_stats l.2015-2034 (ey4, l.2031-2033); VS6_DAYS l.1998; waves captured in main l.~2207-2209"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - {field: estimator, harness: "pooled within-person r of person-mean-centred true states over 4 waves", source: "RI-CLPM per-wave within correlation, residual after lagged paths from wave 2", handling: declared}
+      - {field: centring, harness: "observed four-wave person mean (removes 1/4 of each occasion's own deviation; biases the pooled within r)", source: "latent random intercept", handling: declared}
+      - {field: timing, harness: "85-day (~17-week) spacing, spanning the summer break", source: "3-4 month spacing", handling: declared}
+      - {field: observed_or_latent, harness: "true states", source: "latent", handling: declared, conversion: "none needed"}
+      - {field: age, harness: "model cohort", source: "Germany Grades 2-4, mean age 8.81 (D1) and 7.96 (D2) at first wave", handling: declared}
+
+V8F_TE1_r_effort_score:
+  source.locator:
+    value: "Eklof 2008 (IERI Monograph Vol 1, 9-21): TTM scale x TIMSS maths PV r = 0.25 (p < .01), n = 343. O'Neil et al. 2004 (CRESST CSE Report 625) main study: effort x total math r = .10 (ns, n = 382; Table 2), incentive .02 (n = 205) and control .12 (n = 199) (Table 3); pilot: not significant, value not printed. Butler & Adams 2007 (J Appl Meas 8(3), 279-304): no student-level zero-order effort-achievement r found in the full text; country-level r Relative Effort x reading .245 (all countries) and .020 (excluding Indonesia), Table 3; student-level multiple R (gender, Relative Effort -> reading) = .260."
+    locator: "Eklof p.14 'Relationships between Ratings...'; O'Neil Tables 2-3, p.23-24; Butler & Adams Table 3, p.290 and text p.292"
+    read_level: FULL
+  source.read_level: {value: FULL, locator: "all three PDFs, full text extracted (ierinstitute.org; cresst.org R625.pdf; acer.org butler.pdf)", read_level: FULL}
+  estimand.unit: {value: "Pearson r, student level (Eklof, O'Neil); country-level r (Butler & Adams Table 3)", locator: "as above", read_level: FULL}
+  estimand.reliability:
+    value: "Eklof TTM alpha 0.79 (4 items); O'Neil state effort alpha .85 (6 items); Butler & Adams Effort Thermometer: not reported in source; achievement: plausible values (Eklof, Butler & Adams), O'Neil TIMSS released items raw score, reliability not reported in source"
+    locator: "Eklof p.14; O'Neil p.14 and p.22; Butler & Adams"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "Concurrent with the test: Eklof items 1-3 before the test, item 4 after; O'Neil state questionnaire after the test about the test; Butler & Adams thermometer after the PISA 2003 test"
+    locator: "Eklof p.12-13; O'Neil Motivation Questionnaire p.10"
+    read_level: FULL
+  estimand.contrast: {value: "between students (Eklof, O'Neil); between countries (Butler & Adams Table 3)", locator: "as above", read_level: FULL}
+  estimand.controls: {value: "None (zero-order)", locator: "as above", read_level: FULL}
+  estimand.estimator:
+    value: "Eklof: SPSS 15.0 correlation with PVs; O'Neil: Pearson r (two-tailed); Butler & Adams: country-mean correlation"
+    locator: "Eklof p.14; O'Neil Table 2"
+    read_level: FULL
+  estimand.observed_or_latent: {value: observed (self-report scale scores; PV or raw test scores), locator: "as above", read_level: FULL}
+  population_note:
+    value: "Eklof: Sweden Grade 8, ages 14-15, 17 classes; O'Neil: US Grade 12, non-AP, nine southern California sites, low-stakes TIMSS items with/without $10 per item; Butler & Adams: PISA 2003, age 15, all countries, reading"
+    locator: "Eklof Participants p.12; O'Neil p.17-18; Butler & Adams"
+    read_level: FULL
+  harness.statistic:
+    value: "corr(ter, post): ter = readout(mot, .80), mot = V8F_BV * z(latent maths value at end of year 2) + V8F_BI * f_m (f_m a fixed per-learner standard normal, world.py l.1093) when V8F is on, else V8E2_BV * z(value); post = end-of-year-2 maths test score. Stream default_rng(seed + 7793)."
+    locator: "patterns.py v8f_stats l.2001-2012; V8F_BV, V8F_BI world.py l.493; call at l.2323 after the day loop"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - {field: instrument/construct, harness: "readout of the model's motive term (value and f_m), not of the effort tau at the sitting", source: "self-reported test-taking effort/motivation for that test", handling: declared}
+      - {field: reliability, harness: ".80 readout", source: "Eklof .79, O'Neil .85, Butler & Adams not reported", handling: declared}
+      - {field: contrast, harness: "between learners", source: "Butler & Adams Table 3 is between countries", handling: declared, conversion: "none; the country-level r is not an estimate of the student-level r"}
+      - {field: achievement, harness: "model maths test", source: "Eklof maths PV; O'Neil TIMSS released maths items; Butler & Adams reading", handling: declared}
+      - {field: stakes, harness: "no stakes manipulation", source: "low-stakes tests; O'Neil incentive arm", handling: declared}
+      - {field: age, harness: "model cohort", source: "ages 14-18 (off-age)", handling: declared}
+
+V8F_TE3_effort_given_sc:
+  source.locator:
+    value: "Penk, Pohlmann & Roppelt 2014 (Large-scale Assessments in Education 2:5), Table 2 Model 2: invested effort b = 19.64 (SE 1.33) PISA points per scale point, with self-concept b = 22.99 in the model; R2 .11. Eklof 2008: TTM b = 11.76 (SE 4.78, p < .05; printed as 'beta' but in score points) with math self-concept (71.34) and valuing of mathematics (-7.60) in the model; R2 .42."
+    locator: "Penk Table 2, p.9; Eklof p.14"
+    read_level: FULL
+  source.read_level: {value: FULL, locator: "Springer open-access PDF; IERI chapter PDF; full text extracted", read_level: FULL}
+  estimand.unit:
+    value: "unstandardized regression coefficient, achievement-scale points per 1 point of a 4-point effort scale. Converted for Penk: 19.64 x 0.58 / 79.50 = 0.143 (SE ~0.010), using effort SD .58 (Table 1) and weighted maths SD 79.50 (Results p.8); whether Table 1's SD is weighted is not stated. Eklof: not convertible from printed values (TTM SD .55 printed; the sample's maths PV SD is not reported in source)."
+    locator: "Penk Table 1 p.7, Results p.8, Table 2 p.9; Eklof p.14"
+    read_level: FULL
+  estimand.reliability:
+    value: "Penk invested effort internal consistency 0.83 (3 items), self-concept 0.89 (3 items); maths = 5 plausible values. Eklof TTM alpha 0.79; MSC and VoM reliabilities not reported in source."
+    locator: "Penk Table 1; Eklof p.14"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "Penk: effort asked after the national PISA 2000 extension test on day 2 (spring 2000), self-concept in the background questionnaire after the test; concurrent. Eklof: TTM pre/post the TIMSS 2003 test; concurrent."
+    locator: "Penk Procedure and Motivation subscale p.7; Eklof p.12-13"
+    read_level: FULL
+  estimand.contrast: {value: "between students", locator: "as above", read_level: FULL}
+  estimand.controls:
+    value: "Penk Model 2: maths self-concept only (Models 3-4 add test attractiveness, usefulness, emotional state, worry, distraction; effort b 15.76 and 11.53). Eklof: maths self-concept and student valuing of mathematics."
+    locator: "Penk Table 2; Eklof p.14"
+    read_level: FULL
+  estimand.estimator:
+    value: "Penk: Mplus 6 multiple regression over 5 PVs, cluster-corrected SEs, weighted. Eklof: IEA IDB Analyzer regression on 5 PVs with sampling weights and jackknife SEs."
+    locator: "Penk Analyses p.8; Eklof Quantitative Data Analysis p.13-14"
+    read_level: FULL
+  estimand.observed_or_latent: {value: "observed scale scores as predictors; PV outcome", locator: "as above", read_level: FULL}
+  population_note:
+    value: "Penk: German PISA 2000 national extension, ninth graders, N = 31,740, mean age 15.7 (SD .56). Eklof: Sweden Grade 8, n = 343, ages 14-15."
+    locator: "Penk Participants p.6; Eklof Participants p.12"
+    read_level: FULL
+  harness.statistic:
+    value: "Standardized OLS coefficient of s(ter) in s(post) ~ 1 + s(ter) + s(scr): ter = readout(motive, .80) as in TE1, scr = readout(latent maths self-concept beta at end of year 2, .85), post = end-of-year-2 maths test; z-scored across learners."
+    locator: "patterns.py v8f_stats l.2009-2012"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - {field: unit, harness: "standardized beta", source: "unstandardized points per scale point", handling: conversion, conversion: "Penk: b x SD(effort) / SD(maths) = 19.64 x .58 / 79.50 = .143; Eklof: SD(maths) not reported in source, no conversion"}
+      - {field: controls, harness: "self-concept readout only", source: "Penk Model 2 self-concept only (matches); Eklof adds valuing of mathematics", handling: declared}
+      - {field: instrument/construct, harness: "readout of the model's motive term", source: "self-reported invested effort on that test (Penk) / test-taking motivation (Eklof)", handling: declared}
+      - {field: reliability, harness: "effort .80, self-concept .85", source: "Penk .83 and .89; Eklof .79 and not reported", handling: declared}
+      - {field: estimator, harness: "unweighted OLS, no clustering", source: "weighted regression over PVs with cluster/jackknife SEs", handling: declared}
+      - {field: age, harness: "model cohort", source: "ages 14-16 (off-age)", handling: declared}

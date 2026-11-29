@@ -1,0 +1,142 @@
+--- a/studies/simulation/whole-model/evaluator/evaluate.py	2026-11-16 02:25:45.450602054 +0000
++++ b/studies/simulation/whole-model/evaluator/evaluate.py	2026-11-16 02:25:45.523869205 +0000
+@@ -65,6 +65,8 @@
+ FORM = 9101  # one fixed check form for every arm and world
+ FACT_DIFF = 2.0  # the fact paradigm's difficulty mean (p9_testing, sp1f_spacing)
+ NOT_SIMULATED_WITHOUT_ATTEMPTS = ("time_on_task_min", "completion", "disengaged_share")
++R30_NO_QUIT = False  # row 30 candidate E1 (off = HEAD)
++R30_RESTUDY_EFFORT = False  # row 30 candidate E2 (off = HEAD)
+ OUTPUT_KEYS = ("immediate", "delayed_7", "delayed_30", "practice_accuracy", "time_on_task_min", "completion",
+                "disengaged_share", "misconception_errors", "self_concept_change", "belonging_change", "curriculum_attempts")
+ 
+@@ -199,7 +201,11 @@
+     if op["activity"] == "restudy":
+         for _ in range(op["attempts_per_skill"]):
+             for k in targets:
+-                WA.restudy(W, b, every, k)  # W.restudy plus one item's study stability (approximation)
++                if R30_RESTUDY_EFFORT:  # row 30 candidate E2: attempt()'s effort and fatigue weight, one slot each
++                    WA.restudy(W, b, every, k, scale=1 / (1 + np.exp(-(1.5 + tau - 0.05 * gslot[0]))))
++                    gslot[0] += 1
++                else:
++                    WA.restudy(W, b, every, k)  # W.restudy plus one item's study stability (approximation)
+         return quit_
+     m = op.get("mastery")
+     if m:
+@@ -234,7 +240,7 @@
+             acc["design_logged"][idx] += 1
+             used_s[idx] += rt
+             failed = idx[~y]
+-            if len(failed):
++            if len(failed) and not R30_NO_QUIT:  # row 30 candidate E1 skips the quit rule
+                 q = failed[b.rng.random(len(failed)) < W.quit_chance(b, failed, W.MATHS)]
+                 stopped[q] = True
+                 quit_[q] = True
+--- a/studies/simulation/whole-model/evaluator/workarounds.py	2026-11-16 02:25:45.452708518 +0000
++++ b/studies/simulation/whole-model/evaluator/workarounds.py	2026-11-16 02:25:45.523163281 +0000
+@@ -71,6 +71,9 @@
+ 
+ 
+ # ------------------------------------------------------------------------------------------------ (b) checks
++R30_CHECK_MEM = False  # row 30 candidate S1 (off = HEAD)
++
++
+ def test_score_items(W, w, d, comps, n_items=40, form=9101, fmt="cr", options=4, offset=0.0, select=True, raw=False):
+     """A fixed-form check whose items are the components' own items, at the world's difficulties (+ offset)."""
+     pool = np.asarray(comps)
+@@ -81,6 +84,11 @@
+     k = np.broadcast_to(k1, (n, n_items))
+     delta = np.broadcast_to(w.delta_item[item] + offset, (n, n_items))
+     a_it = np.broadcast_to(w.item_a[item], (n, n_items)) if W.OBS_2PL else None
++    if R30_CHECK_MEM:  # row 30 candidate S1: the check reads item memory as attempt() does (eta + mem)
++        cal = W.calendar(w.day)
++        lag = cal - w.last_seen[:, item]
++        R = W.retrievability(w.stab[:, item], cal - w.rev_day[:, item])
++        delta = delta - (W.MEM_FAST * np.exp(-lag / W.MEM_FAST_DAYS) + W.MEM_DUR * R)
+     return _score(W, w, d, k, delta, a_it, form, fmt, 0.0, select, raw, options, pool)
+ 
+ 
+@@ -149,10 +157,13 @@
+ 
+ 
+ # ------------------------------------------------------------------------------------------------ (c) restudy
+-def restudy(W, w, idx, k):
++def restudy(W, w, idx, k, scale=None):
+     """W.restudy on component k, plus study stability on one practice item per learner (APPROXIMATION)."""
+     idx = np.asarray(idx)
+-    W.restudy(w, idx, k)
++    if scale is None:
++        W.restudy(w, idx, k)
++    else:
++        W.restudy(w, idx, k, scale=scale)
+     cal = W.calendar(w.day)
+     item = W.short_item(w, np.full(len(idx), k))
+     W.update_stability(w, idx, item, None, np.zeros(len(idx)), cal, study=True)
+--- a/studies/simulation/whole-model/world.py	2026-11-16 02:25:45.425481671 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-16 02:25:45.511994162 +0000
+@@ -379,6 +379,12 @@
+ GAMMA_R = 0.5
+ ZETA = 0.4
+ MEM_FAST, MEM_FAST_DAYS = 1.2, 1.2
++# Row 30 candidates (diag/row30_restudy.py; all 0 = off = HEAD behaviour):
++# R30_FLOOR_GAIN 1: decay floor = theta0 + FLOOR_FRAC (peak - theta0), a share of the gain above prior knowledge (row 25).
++# R30_LAB_DAYS > 0: restudy's component gain is labile, fading with this e-folding (calendar days) unless a later
++#   recalled success on the component makes it durable (retrieval vs storage strength).
++# R30_RET_HALF > 0: a recalled success multiplies the component half-life by 1 + R30_RET_HALF (1 - p) on any day.
++R30_FLOOR_GAIN, R30_LAB_DAYS, R30_RET_HALF = 0, 0.0, 0.0
+ IDIO_SD = 0.35
+ # Response noise structure (switch, off by default): most of an answer's noise is a persistent
+ # learner-by-item state drifting over days, with fresh logistic noise of scale S_RESP per attempt; the
+@@ -1508,8 +1514,15 @@
+     if MEM_FLOOR or MEM_INTF:
+         _mem_decay(w, cal, used, t_prev, t_now)
+     else:
++        if R30_LAB_DAYS > 0 and getattr(w, "r30_lab", None) is not None:
++            kept = w.r30_lab * np.exp(-(cal - w.decay_cal) / R30_LAB_DAYS)
++            w.theta = w.theta - (w.r30_lab - kept)
++            w.r30_lab = kept
+         factor = (1 + t_prev / w.half) / (1 + t_now / w.half)
+-        floor = np.maximum(w.theta0, FLOOR_FRAC * w.peak)
++        if R30_FLOOR_GAIN:
++            floor = w.theta0 + FLOOR_FRAC * np.maximum(w.peak - w.theta0, 0)
++        else:
++            floor = np.maximum(w.theta0, FLOOR_FRAC * w.peak)
+         above = used & (w.theta > floor)
+         w.theta = np.where(above, floor + (w.theta - floor) * factor, w.theta)
+     hf = FAM_HALF_X * w.half
+@@ -1986,6 +1999,14 @@
+             r = retr[is_short]
+             ir, kr, yr = i[r], k[r], y[is_short][r]
+             space(w, ir, kr, cal, yr, g[r])
++            if R30_RET_HALF > 0 or (R30_LAB_DAYS > 0 and getattr(w, "r30_lab", None) is not None):
++                rec = via_recall[is_short][r]
++                ia, ka = ir[rec], kr[rec]
++                if R30_RET_HALF > 0:
++                    pr = p[is_short][r][rec]
++                    w.half[ia, ka] = np.minimum(HALF_MAX, w.half[ia, ka] * (1 + R30_RET_HALF * (1 - pr)))
++                if R30_LAB_DAYS > 0 and getattr(w, "r30_lab", None) is not None:
++                    w.r30_lab[ia, ka] = 0.0
+             w.day_tried[ir, kr] = True
+             w.day_succ[ir[yr], kr[yr]] = True
+             w.last_prac[ir, kr] = cal
+@@ -2774,11 +2795,18 @@
+     w.last_prac[idx, k] = calendar(w.day)
+ 
+ 
+-def restudy(w: World, idx, k: int):
++def restudy(w: World, idx, k: int, scale=None):
+     """Re-exposure to component k without retrieval: familiarity, and the gain of feedback without a
+-    successful retrieval."""
++    successful retrieval. scale (row 30 candidate E2): multiplies the gain per learner."""
+     L = w.limit()
+-    w.theta[idx, k] += FAIL_LEARN * G_PRACTICE * ROLE_GAIN_FAIL * rate(w, idx) * np.maximum(0, 1 - w.theta[idx, k] / L[idx, k])
++    gain = FAIL_LEARN * G_PRACTICE * ROLE_GAIN_FAIL * rate(w, idx) * np.maximum(0, 1 - w.theta[idx, k] / L[idx, k])
++    if scale is not None:
++        gain = gain * scale
++    w.theta[idx, k] += gain
++    if R30_LAB_DAYS > 0:
++        if getattr(w, "r30_lab", None) is None:
++            w.r30_lab = np.zeros_like(w.theta)
++        w.r30_lab[idx, k] += gain
+     w.fam[idx, k] += FAM_G * (1 - w.fam[idx, k])
+     w.fam_peak[idx, k] = np.maximum(w.fam_peak[idx, k], w.fam[idx, k])
+     w.last_prac[idx, k] = calendar(w.day)

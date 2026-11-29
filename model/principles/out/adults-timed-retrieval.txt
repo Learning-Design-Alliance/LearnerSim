@@ -1,0 +1,39 @@
+Pattern: Timed spaced flashcards with streaks and a leaderboard
+Principles: retrieval-practice, spacing, interleaving, competition-leaderboards
+
+FLAGS (7)
+- [violated] competition-leaderboards / lb-intrinsic: harms_other_outcome; level 1; driven by motivation_orientation=intrinsic, feature=points_for_completion
+    expected rewards for doing an interesting task undermine later free-choice motivation (d about -0.28 to -0.40 by contingency)
+    basis: wiki gamification, already-interesting row [~S, ~S]; Deci et al. 1999 (L1 row 52)
+- [violated] interleaving / interleave-not-confusable: null; level 1; driven by content_confusable=no
+    if the kinds are easy to tell apart there is nothing to discriminate; keep blocks
+    basis: wiki interleaving, low-similarity row [~M, ~M]; Brunmair & Richter 2019
+- [violated] interleaving / interleave-word-lists: reverses; level 1; driven by content_type=word_lists
+    interleaving reversed for word lists and does not help prose passages (pooled g about -0.39 for words in Brunmair & Richter)
+    basis: wiki interleaving, prose and word-list rows [-M, -M]; L1 row 32
+- [at_risk] interleaving / interleave-learner-order: shrinks; level 1; driven by sequencing_control=learner
+    learners do not choose to mix; build it into materials or software
+    basis: wiki interleaving, self-paced row [+S, ~M]
+- [at_risk] retrieval-practice / retrieval-learner-order: shrinks; level 1; driven by sequencing_control=learner
+    left alone most learners reread rather than test themselves; quizzes must be built in
+    basis: wiki retrieval-practice, self-study row [~M]
+- [at_risk] spacing / spacing-learner-order: shrinks; level 1; driven by sequencing_control=learner
+    left to choose, learners mass their study and judge massing better; the spacing has to be scheduled by the course or software
+    basis: wiki spaced-learning, self-study row [~M, ~M, +W]; Kornell & Bjork 2008 (10.1111/j.1467-9280.2008.02127.x)
+- [at_risk] competition-leaderboards / lb-intrinsic-ranking: harms_other_outcome; level 0; driven by motivation_orientation=intrinsic, feature=public_ranking
+    an extrinsic, comparative feature on a self-motivated population (roadmap narrative check); the wiki holds no claim comparing a public leaderboard with private progress
+    basis: roadmap section 3 example check; wiki gamification 'not settled' note
+
+ASK ONLY WHAT MATTERS (unknown answers that would change a flag)
+- anxiety (estimate)
+    if high: retrieval-practice: retrieval-anxiety-timed (at_risk, level 3); retrieval-practice: retrieval-anxiety (at_risk, level 1)
+Narrative fields unknown, no check run on them: stereotype_threat_context
+
+TENSIONS INSIDE THE PATTERN (0)
+
+MODEL
+- not represented (cannot simulate): none
+- retrieval-practice: level 1; circularity yes; item-memory (adopted, rung C0); spacing (adopted, rung C0); checks: P9: target in doubt 4/5
+- spacing: level 1; circularity yes; spacing (adopted, rung C0); item-memory (adopted, rung C0); memory-forgetting (proposed, rung C1); checks: SP1: target in doubt 3/5
+- interleaving: level 1; circularity yes; discrimination (adopted, rung C1); spacing (adopted, rung C0); checks: IL1: failing, out of reach 0/5
+- competition-leaderboards: level 1 (partial); circularity unknown; self-concept-comparison (proposed, rung C1); goals-behaviour (adopted, rung C0); checks: none

@@ -1,0 +1,155 @@
+# Blind re-grade of IAFM_delta_positive, IAFM_theta_below_mastery, KPa_diff, KPa_intuitive (2026-11-09)
+# Feeds: target_registry.py --check (staged held-out IAFM keys, PLAYBOOK 4.4 /) and queued blind
+# re-grade of the KP-a clause from card sabella-1999-dissertation.
+#
+# Run 1 (19:50Z): no primary source reachable (network policy denied www.ebi.ac.uk, europepmc.org,
+# www.pnas.org, www.physics.umd.edu); all four keys UNGRADABLE-SOURCE-UNREACHABLE. Refusals reported, not
+# routed around.
+# Scope change (coordinator, mid-run): the IAFM keys are no longer required; with full git history the
+# registration exception holds. Their blocks are kept as written in run 1, marked not required. Koedinger
+# 2023 was not read.
+# Run 2 (20:06Z, network opened by the coordinator): Sabella (1999) ch. 4 read in full (Chapter4.pdf,
+# pp. 37-49, from https://www.physics.umd.edu/perg/dissertations/Sabella/). The KP-a blocks are graded from it.
+# Not read: Steinberg & Sabella (1997) Phys. Teach. (ch. 4, p. 39 says it reports this same work), Bao &
+# Redish (2006), Redish (2003), Saul (1998). The run-1 excerpt notes for KP-a are superseded and removed.
+#
+# Read in total: PLAYBOOK.md 4.4; the four clean excerpts; the single source-card line
+# sabella-1999-dissertation; Sabella 1999 ch. 4. No in-force grade or simulator value for any key was seen.
+#
+# WHAT THE SOURCE MEASURES (KP-a). Ch. 4 p. 37: "we have changed the contexts by changing the format of the
+# questions (i.e. multiple choice vs. open-ended) and by changing the type of questions (i.e. real world vs.
+# physics class)". Every pair moves both at once, and also stakes (FCI "an ungraded diagnostic, near the end",
+# exam a graded final, p. 38) and, for the first-law pair, direction of motion (elevator up vs ball down,
+# p. 40). The author does not separate them: the summary (pp. 47-48) offers colloquial-vs-formal look AND
+# instrument format (appealing research-based distractors) as candidate causes, untested. So the source
+# measures a format+framing+stakes package, not framing. The one manipulation inside it (spring 1999,
+# both ungraded, Fig. 4-3) varies direction within format and still pairs MC-elevator with open-ended-ball,
+# between classes. (The source card's note that both first-law items are "physics-class contexts" understates
+# it: the source itself classes the FCI elevator item as real-world/colloquial; the point that the contrast is
+# not framing alone stands.)
+
+verdicts:
+  IAFM_delta_positive: UNGRADABLE-SOURCE-UNREACHABLE   # not required (shallow-clone artefact)
+  IAFM_theta_below_mastery: UNGRADABLE-SOURCE-UNREACHABLE   # not required (shallow-clone artefact)
+  KPa_diff: GRADED
+  KPa_intuitive: GRADED
+
+clauses:
+  - key: IAFM_delta_positive
+    clause: dir
+    note: "not required (shallow-clone artefact)"
+    grade: null
+    codes: []
+    basis: "not graded: Koedinger et al. 2023 PNAS full text and SI unreachable (europepmc.org, www.ebi.ac.uk, www.pnas.org denied by network policy)"
+    read_level: null
+    source_locator: "doi:10.1073/pnas.2221311120 (PMC10068755): not read"
+    band_adequacy: null
+    excerpt_only_note:
+      counts: false
+      reading: "excerpt prints delta mean 0.15, 95% CI [0.08, 0.22] over 27 datasets (median 0.09); the CI excludes 0, so dir would read firm unless the paper shows datasets with delta <= 0 or the pooled-age caveat bears on direction; band [0.005, inf] excludes the no-effect value 0 (would read adequate)"
+      primary_must_confirm: "the CI and its locator; per-dataset deltas in SI Table S1 (any non-positive?); the two excluded datasets"
+    graded_by: 'agent:blind re-grader (session a working branch)'
+    graded_at: "2026-11-09T19:50:07Z"
+    blind: true
+    regrade: true
+
+  - key: IAFM_theta_below_mastery
+    clause: dir
+    note: "not required (shallow-clone artefact)"
+    grade: null
+    codes: []
+    basis: "not graded: Koedinger et al. 2023 PNAS full text and SI unreachable (europepmc.org, www.ebi.ac.uk, www.pnas.org denied by network policy)"
+    read_level: null
+    source_locator: "doi:10.1073/pnas.2221311120 (PMC10068755): not read"
+    band_adequacy: null
+    excerpt_only_note:
+      counts: false
+      reading: "excerpt prints theta mean 0.501, 95% CI [0.285, 0.718] (median 0.638); the upper limit sits far below mastery logit 1.386, so dir would read firm; band [-inf, 1.109] excludes the mastery value (would read adequate). Note theta is fitted after excluding the two datasets with initial success above 80%, a selection that pushes toward this clause (possible FORK/ID to check)"
+      primary_must_confirm: "the CI and its locator; the exclusion rule and whether it was set before fitting"
+    graded_by: 'agent:blind re-grader (session a working branch)'
+    graded_at: "2026-11-09T19:50:07Z"
+    blind: true
+    regrade: true
+
+  - key: KPa_diff
+    clause: dir
+    grade: hazy
+    codes: [ID, FORK, N, AGE]
+    basis: >-
+      The positive pair is real for one concept: Newton's 1st law, same 28 students, FCI Q18 (elevator up, MC)
+      54% vs exam (ball lowered, open-ended) 90% (ch. 4 p. 40); matched Table 4-2 (p. 41): both correct 14,
+      exam-only 11, FCI-only 1, both wrong 2 (exact McNemar p = .006, derived). Spring 1999 follow-up, both
+      ungraded, different classes: open-ended 84% (down) / 76% (up) vs MC 40% (down) / 60% (up) (p. 41,
+      Fig. 4-3; N per cell not printed). But the clause's direction does not hold across the chapter's own
+      contrasts: impetus exam 57% (16/28, Table 4-3, derived) vs FCI 46% / 43% (p. 42), +11/+14; motion
+      diagram FCI Q7 61% vs exam "about half" (pp. 43-44), negative; Newton's 3rd law exam 50% vs FCI Q13 52%
+      (Table 4-6 row/column sums, N = 128, derived), about -2. ID: format, framing, stakes and direction move
+      together and the source names both format and framing as untested candidates (pp. 47-48), so a framing
+      difference is not identified. FORK: the band rests on the largest of five contrasts. N: one course,
+      N = 28 for three concepts. AGE: university engineering students (p. 38, Physics 161).
+    read_level: PARTIAL
+    read_level_note: "the dissertation chapter that reports the study was read in full; the published Steinberg & Sabella (1997) article was not"
+    source_locator: "Sabella (1999) UMD dissertation, ch. 4, pp. 37-48: Table 4-2 (p. 41), Fig. 4-3 (p. 42), Tables 4-3 to 4-6 (pp. 43-47)"
+    band_adequacy: wrong-estimand
+    band_note: "the band [0.2, 0.45] excludes 0 but scores a framing difference; the source measures a format+framing+stakes package, and on two of five contrasts its sign is negative"
+    contrast_measured: "multiple-choice FCI item with research-based distractors (real-world/colloquial, ungraded) vs open-ended free-body exam problem (physics-class, graded final), plus direction of motion in the first-law pair; not framing alone"
+    clause_as_written_supported: "no: positive for the first-law pair (and impetus, not tested), not across concepts, and not attributable to framing"
+    graded_by: 'agent:blind re-grader (session a working branch)'
+    graded_at: "2026-11-09T20:06:21Z"
+    blind: true
+    regrade: true
+    superseded:
+      - {run: 1, graded_at: "2026-11-09T19:50:07Z", grade: null, verdict: UNGRADABLE-SOURCE-UNREACHABLE}
+
+  - key: KPa_diff
+    clause: size
+    grade: hazy
+    codes: [FORK, ID, N, AGE]
+    basis: >-
+      The .20-.45 band matches only the first-law pair: 90% - 54% = +.36 (p. 40); its paired 95% CI from
+      Table 4-2 is about [.15, .56] (derived, discordant 11 vs 1, N = 28), wider than the band on both sides.
+      The 1999 between-class replication gives +.44 (down) and +.16 (up) (p. 41). The other contrasts in the
+      same chapter are +.11, +.14 (impetus), about -.07 to -.11 (motion diagram) and about -.02 (3rd law,
+      N = 128) (pp. 42-47, derived). No interval is printed for any difference; Fig. 4-3 has error bars only.
+      Selecting the extreme item is FORK; the estimand is a format+framing+stakes package (ID); one course (N);
+      university (AGE).
+    read_level: PARTIAL
+    read_level_note: "the dissertation chapter read in full; the 1997 article not read"
+    source_locator: "Sabella (1999) ch. 4, pp. 40-47: Table 4-2, Fig. 4-3, Tables 4-3 to 4-6"
+    band_adequacy: wrong-estimand
+    band_note: "also too narrow for its own anchor pair: the first-law difference's interval [.15, .56] spills past both edges, and across the chapter's items the differences run about -.1 to +.44"
+    contrast_measured: "as for dir"
+    clause_as_written_supported: "no: .20-.45 holds for one of five item contrasts (and one of two 1999 versions)"
+    graded_by: 'agent:blind re-grader (session a working branch)'
+    graded_at: "2026-11-09T20:06:21Z"
+    blind: true
+    regrade: true
+    superseded:
+      - {run: 1, graded_at: "2026-11-09T19:50:07Z", grade: null, verdict: UNGRADABLE-SOURCE-UNREACHABLE}
+
+  - key: KPa_intuitive
+    clause: size
+    grade: hazy
+    codes: [N, AGE, ID]
+    basis: >-
+      "Ten of the thirteen students who answered the FCI question incorrectly selected choice A, stating that
+      the force directed up from the cable was greater than the downward force of gravity" (ch. 4 p. 40): .77,
+      exact 95% CI [.46, .95] (Wilson [.50, .92]), derived; the interval reaches below .6 and P(>= 10 of 13 |
+      share .6) = .17, so the n of 13 does not establish >= .6 (N). Supporting but unquantified: UMd PERG
+      "consistently" sees about 50% correct after instruction and "approximately 40%" choosing the
+      cable-greater answer (p. 40), about .8 of errors, with no N, years or interval. AGE: university
+      engineering students. ID: the share is of a multiple-choice item whose distractors are built from known
+      misconceptions; the source notes they "may have triggered responses ... that would not have been produced
+      by the students on their own" (p. 48), so the share is partly the instrument's. Direction (most errors are
+      the intuitive answer) is secure; the >= .6 threshold is not.
+    read_level: PARTIAL
+    read_level_note: "the dissertation chapter read in full; Bao & Redish (2006) and the 1997 article not read"
+    source_locator: "Sabella (1999) ch. 4, p. 40 (FCI Q18, N = 28, 13 wrong) and p. 48 (distractors)"
+    band_adequacy: adequate
+    band_note: "the band [0.6, inf] excludes the no-preference share (about .25 over four wrong options), so a null world fails it; the source's own interval on the anchor item straddles the .6 edge"
+    graded_by: 'agent:blind re-grader (session a working branch)'
+    graded_at: "2026-11-09T20:06:21Z"
+    blind: true
+    regrade: true
+    superseded:
+      - {run: 1, graded_at: "2026-11-09T19:50:07Z", grade: null, verdict: UNGRADABLE-SOURCE-UNREACHABLE}

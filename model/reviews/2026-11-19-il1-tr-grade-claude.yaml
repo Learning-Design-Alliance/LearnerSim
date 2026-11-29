@@ -1,0 +1,33 @@
+# Cross-family blind grades (PROCESS §47); cross_family_grade.py
+model: anthropic/claude-opus-5
+grades:
+- key: IL1_d1
+  kind: re-sourced size clause
+  clause: size
+  grade: hazy
+  codes:
+  - N
+  - AGE
+  band_adequacy: adequate
+  basis: The size anchor is a single experiment with 24 children, 12 per group (Taylor & Rohrer 2010, Participants p. 840), Test 1 interleaved
+    77% vs blocked 38%, t(22) = 2.96, p < .01, Cohen's d = 1.21 (Results, Tests p. 842) — randomized and spacing-equated, so the contrast is identified
+    and p < .05, but n is very small, no interval or test reliability is printed (a four-problem, 2-min test), and the size clause has no replication
+    at this magnitude (code N); the sample is 10–11 years (M 10.5, SD 0.51), i.e. at or just above the 8.5–10.5 window, a mild population mismatch
+    (AGE). The authors themselves caution that the blocked group's near-ceiling practice performance and the single prism-formula material may
+    inflate the effect (Caveats, pp. 844–845), which is partly why the band_rule adds a judgement term w = .25 rather than a sourced quantity.
+    Scored band [0.51, 1.91] lies entirely above zero, so it excludes d = 0 and is adequate.
+  numbers_checked: 'agree (Taylor & Rohrer: 77% vs 38%, t(22) = 2.96, p < .01, d = 1.21, N = 24 / 12 per group, M age 10.5, SD 0.51 all as printed;
+    arithmetic checks: se = sqrt(2/12 + 1.21^2/48) = sqrt(.16667 + .03050) = .44404; half-width = sqrt(.44404^2 + .25^2 + .47958^2) = sqrt(.48967)
+    = .69977; 1.21 -+ .69977 = [0.5102, 1.9098] -> [0.51, 1.91]. Two notes: the se uses d^2/(2N) = d^2/48 rather than the more common d^2/(2(N-2))
+    = d^2/44, which would give se .45516 and a slightly wider band (~[0.50, 1.92]); and tau^2 = .23 (Brunmair & Richter 2019 p. 1041) could not
+    be verified here because that paper was not supplied — the tau term is unchecked, though the band excludes zero under either se variant.)'
+  lifts: none
+  read_level: PARTIAL
+  read_note: 2 of 3 papers
+  graded_by: openrouter:anthropic/claude-opus-5 (cross_family_grade.py; PROCESS §47)
+  model_family: claude
+  served_model: anthropic/claude-opus-5
+  provider: Amazon Bedrock
+  graded_at: '2026-11-19T13:35:08Z'
+  blind: true
+  regrade: true

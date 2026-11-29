@@ -1,0 +1,108 @@
+--- a/studies/simulation/whole-model/world.py
++++ b/studies/simulation/whole-model/world.py
+@@ -635,6 +635,9 @@
+ APPLY_SHARE, SPAN0, SPAN_G, TR_COST = 0.3, 0.3, 0.05, 4.0
+ SPAN_CASE, SPAN_CMP, SPAN_INV = 0.05, 0.25, 0.25
+ SIM_MAX, DISC_G, DISC_ERR = 0.6, 0.08, 2.0
++# Row 231's rival form, 'learned choice' (default off; diag/row230_il_b5_decomp.py): the choice of an uncued item's
++# component is that component's own learned skill, gained only on a correct choice, by the known state.
++R231, R231_G, R231_C0 = 0, 0.08, 0.0
+ NOTICE_K, NOTICE_0, RE_C = 8.0, 2.0, 1.0  # v6a2
+ # v6b: attribution and persistence (set before any v6b run)
+ STYLE_GEN, STYLE_DOM, AB0, EF0, EX0, SSB = 0.3, 0.8, -1.0, 0.0, -0.5, 0.5
+@@ -1208,6 +1211,7 @@
+     w.fam_peak = w.fam.copy()
+     w.span = np.full((n, K), SPAN0)
+     w.discrim = np.zeros((n, K))  # pair (k, k + 1) within a domain, stored at k
++    w.r231_choice = np.zeros((n, K))  # row 231: each component's learned choice (read only under R231)
+     w.sim = rng.uniform(0, R101_SIM_MAX if R101 else SIM_MAX, size=K)
+     w.sim[PER_DOMAIN - 1::PER_DOMAIN] = 0.0
+     applied = ~w.item_mc & (item_comp >= 0) & (rng.random(n_items) < APPLY_SHARE)
+@@ -2034,14 +2038,25 @@
+     choose_it = is_short & ~np.asarray(cued) & (support != ANSWER_AI) & ~guess
+     has_l, has_r = choose_it & (pos > 0), choose_it & (pos < hi)
+     kl = np.maximum(k_c - 1, 0)
+-    p_l = np.where(has_l, w.sim[kl] / (1 + np.exp(w.discrim[idx, kl])), 0.0)
+-    p_r = np.where(has_r, w.sim[k_c] / (1 + np.exp(w.discrim[idx, k_c])), 0.0)
++    if R231:  # row 231 rival: choosing is the item's own component's choice, learned (diag/row230_il_b5_decomp.py)
++        ch_c = 1 / (1 + np.exp(w.r231_choice[idx, k_c] - R231_C0))
++        p_l = np.where(has_l, w.sim[kl] * ch_c, 0.0)
++        p_r = np.where(has_r, w.sim[k_c] * ch_c, 0.0)
++    else:
++        p_l = np.where(has_l, w.sim[kl] / (1 + np.exp(w.discrim[idx, kl])), 0.0)
++        p_r = np.where(has_r, w.sim[k_c] / (1 + np.exp(w.discrim[idx, k_c])), 0.0)
+     confused = w.rng.random(n) < 1 - (1 - p_l) * (1 - p_r)
+     p = np.where(confused, RSP.floor(mc), p)
+     inc = (R101_DISC_G if R101 else DISC_G) * (1 + DISC_ERR * confused)
++    if R231:  # learned only from a correct choice, by the known state before the attempt (no gain from a confusion)
++        inc = np.where(confused, 0.0, R231_G * kn)
+     if learn and not GUESS_NO_RETRIEVAL:  # with the switch the increments wait until gaming etc. are known (below)
+-        np.add.at(w.discrim, (idx[has_l], kl[has_l]), inc[has_l])
+-        np.add.at(w.discrim, (idx[has_r], k_c[has_r]), inc[has_r])
++        if R231:
++            ch_i = has_l | has_r
++            np.add.at(w.r231_choice, (idx[ch_i], k_c[ch_i]), inc[ch_i])
++        else:
++            np.add.at(w.discrim, (idx[has_l], kl[has_l]), inc[has_l])
++            np.add.at(w.discrim, (idx[has_r], k_c[has_r]), inc[has_r])
+     # a misconception answers a trap instead of the correct schema
+     miserr = np.zeros(n, bool)
+     fired, frag = np.zeros(n, bool), np.zeros(n, bool)
+@@ -2108,7 +2123,10 @@
+     if GUESS_NO_RETRIEVAL:  # W1b review B1/A4: gamed, harvested and protest attempts train no discrimination and
+         # carry no misconception error (the trap code above read guess before they joined it); draw-free
+         miserr = miserr & ~guess
+-        if learn:
++        if learn and R231:  # row 231: one increment to the item's own component's choice
++            dc = (has_l | has_r) & ~guess
++            np.add.at(w.r231_choice, (idx[dc], k_c[dc]), inc[dc])
++        elif learn:
+             dl, dr = has_l & ~guess, has_r & ~guess
+             np.add.at(w.discrim, (idx[dl], kl[dl]), inc[dl])
+             np.add.at(w.discrim, (idx[dr], k_c[dr]), inc[dr])
+@@ -2762,6 +2780,7 @@
+     w.fam_peak = w.fam.copy()
+     w.span[:] = SPAN0
+     w.discrim[:] = 0
++    w.r231_choice[:] = 0
+     w.last_seen[:] = -999
+     w.stab[:] = 0
+     w.rev_day[:] = 0
+@@ -2998,9 +3017,14 @@
+         in_pool[pool] = True
+         pos = k % PER_DOMAIN
+         kl = np.maximum(k - 1, 0)
+-        p_l = np.where((pos > 0) & in_pool[kl], w.sim[kl] / (1 + np.exp(np.take_along_axis(w.discrim, kl, 1))), 0.0)
+-        p_r = np.where((pos < PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)],
+-                       w.sim[k] / (1 + np.exp(np.take_along_axis(w.discrim, k, 1))), 0.0)
++        if R231:  # row 231 rival (diag/row230_il_b5_decomp.py): the item's own component's learned choice
++            ch_k = 1 / (1 + np.exp(np.take_along_axis(w.r231_choice, k, 1) - R231_C0))
++            p_l = np.where((pos > 0) & in_pool[kl], w.sim[kl] * ch_k, 0.0)
++            p_r = np.where((pos < PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)], w.sim[k] * ch_k, 0.0)
++        else:
++            p_l = np.where((pos > 0) & in_pool[kl], w.sim[kl] / (1 + np.exp(np.take_along_axis(w.discrim, kl, 1))), 0.0)
++            p_r = np.where((pos < PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)],
++                           w.sim[k] / (1 + np.exp(np.take_along_axis(w.discrim, k, 1))), 0.0)
+         confused = w.rng.random((n, n_items)) < 1 - (1 - p_l) * (1 - p_r)
+         p = np.where(confused, RSP.floor(fmt == "mc", options), p)
+     y = w.rng.random((n, n_items)) < p
+--- a/studies/simulation/whole-model/evaluator/workarounds.py
++++ b/studies/simulation/whole-model/evaluator/workarounds.py
+@@ -131,9 +131,14 @@
+         in_pool[pool] = True
+         pos = k % W.PER_DOMAIN
+         kl = np.maximum(k - 1, 0)
+-        p_l = np.where((pos > 0) & in_pool[kl], w.sim[kl] / (1 + np.exp(np.take_along_axis(w.discrim, kl, 1))), 0.0)
+-        p_r = np.where((pos < W.PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)],
+-                       w.sim[k] / (1 + np.exp(np.take_along_axis(w.discrim, k, 1))), 0.0)
++        if W.R231:  # row 231 rival (diag/row230_il_b5_decomp.py): the item's own component's learned choice
++            ch_k = 1 / (1 + np.exp(np.take_along_axis(w.r231_choice, k, 1) - W.R231_C0))
++            p_l = np.where((pos > 0) & in_pool[kl], w.sim[kl] * ch_k, 0.0)
++            p_r = np.where((pos < W.PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)], w.sim[k] * ch_k, 0.0)
++        else:
++            p_l = np.where((pos > 0) & in_pool[kl], w.sim[kl] / (1 + np.exp(np.take_along_axis(w.discrim, kl, 1))), 0.0)
++            p_r = np.where((pos < W.PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)],
++                           w.sim[k] / (1 + np.exp(np.take_along_axis(w.discrim, k, 1))), 0.0)
+         confused = w.rng.random((n, n_items)) < 1 - (1 - p_l) * (1 - p_r)
+         p = np.where(confused, W.RSP.floor(fmt == "mc", options), p)
+     y = w.rng.random((n, n_items)) < p

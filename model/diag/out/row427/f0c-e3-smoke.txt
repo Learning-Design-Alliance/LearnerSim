@@ -1,0 +1,4 @@
+DEFAULT   passed: E3's forgetting law is 'actr'
+SELFTEST  passed
+IDENTITY  passed: 0 floats within 1e-9 relative, not exactly
+E3 SMOKE PASSED

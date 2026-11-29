@@ -1,0 +1,53 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-17 02:34:38.455611918 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-17 02:34:38.587422287 +0000
+@@ -607,6 +607,14 @@
+ MS_W, STAB_W, TASK_W, CLIM_W = 0.6, 2.0, 2.0, 0.5
+ AB_BETA, AB_PAV, HELP_TAU, EFF_TAU, EXT_VAL, HELP_DECAY = 0.02, 0.05, 0.3, 0.15, 0.01, 0.7
+ Q0, Q_RUN, Q_AB, Q_PI, Q_MAP, Q_CLIM = -4.0, 0.5, 1.0, 0.5, 0.5, 0.5
++# Fix-queue row 12 (heavy batch H2): the measured quitting curve, behind QUIT_CURVE (0 off: the rule above, bit-identical;
++# 1: position term; 2: position term and the flattened error-run step). quit_chance's slot is the attempt's 0-based
++# position in its sitting; t = slot + 1. Odds x (max(t, QC_T0) / QC_T0) ** QC_GAMMA; Q_RUN x err_run becomes
++# Q_RUN x min(err_run, 1) + QC_KSTEP x [err_run >= 2]. DATASET-DERIVED, UNPUBLISHED (the stopping-hazard study,
++# 12 Nov 2026, out/candidate_quit_curve.json): ASSISTments 2012-13, within-learner Mantel-Haenszel; QC_GAMMA = the
++# floor-calibrated gamma .43277 [.41724, .44962]; QC_KSTEP = log of the k 2 vs 1 OR 1.19861. EdNet KT1 bound (never a
++# default): .188, .137. Research use in the simulator only: a product default needs the study published first.
++QUIT_CURVE, QC_GAMMA, QC_KSTEP, QC_T0 = 0, 0.433, 0.181, 6
+ # v6c: knowledge in pieces (set before any v6c run)
+ N_PRIM, PRIM_OF_Q, SPILL, CUE_EVERY, EVERY_SHARE = 2, {1: 0, 3: 1, 5: 0}, 0.3, 0.7, 0.5
+ # v7a: rival fixes for over-predictable learners, chosen by the RIVAL environment variable (A, B, C)
+@@ -2120,7 +2128,8 @@
+             y = attempt(w, idx, d, k_short, e_comp, tau=tau[idx] - 0.05 * slot, support=sup)
+             np.add.at(w.opt_correct, idx[(slot >= own[idx]) & y], 1)
+             failed = idx[~y]
+-            stopped[failed[w.rng.random(len(failed)) < quit_chance(w, failed, d)]] = True
++            stopped[failed[w.rng.random(len(failed)) < (quit_chance(w, failed, d, slot=slot) if QUIT_CURVE
++                                                        else quit_chance(w, failed, d))]] = True
+             acc_today[idx, d] += y
+             n_today[idx, d] += 1
+         w.quit_days[:, d] += stopped
+@@ -2656,15 +2665,23 @@
+     return VU_MU + VU_SD * (raw - v.mean(0)) / (v.std(0) + 1e-9)
+ 
+ 
+-def quit_chance(w: World, idx, d):
++def quit_chance(w: World, idx, d, slot=None):
++    """Chance that a learner stops this sitting's practice after a failure. slot: the attempt's 0-based position in
++    its sitting, read only under QUIT_CURVE (None: no position term)."""
+     g = goals(w, idx, d)
+-    logit = (Q0 + Q_RUN * w.err_run[idx, d] + Q_AB * (w.last_attr[idx] == 1) - Q_PI * w.pi[idx]
++    run = Q_RUN * w.err_run[idx, d]
++    if QUIT_CURVE >= 2:  # row 12: the rule's step at the first failure, one measured step from the second, then flat
++        k = w.err_run[idx, d]
++        run = Q_RUN * np.minimum(k, 1) + QC_KSTEP * (k >= 2)
++    logit = (Q0 + run + Q_AB * (w.last_attr[idx] == 1) - Q_PI * w.pi[idx]
+              - GOAL_SCALE * Q_MAP * g[:, MAP] - Q_CLIM * w.errclim[w.cls[idx]])
+     if V8E2:
+         if V8E5:
+             logit = logit - V8E5_QV * w.value[idx, d] / w.value[:, d].std() - V8E5_QS * w.beta[idx, d] / w.beta[:, d].std()
+         else:
+             logit = logit - V8E2_QUIT * w.value[idx, d] / w.value[:, d].std()
++    if QUIT_CURVE and slot is not None:  # row 12: position t = slot + 1, flat to QC_T0
++        logit = logit + QC_GAMMA * np.log2(np.maximum(np.asarray(slot) + 1, QC_T0) / QC_T0)
+     return 1 / (1 + np.exp(-logit))
+ 
+ 

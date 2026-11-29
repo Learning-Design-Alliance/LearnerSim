@@ -1,0 +1,347 @@
+You are an independent reviewer of a pre-registration for a simulation test. You have no part in the work. Do NOT open any repository, file, ledger or URL: everything you need is pasted below, and you must not look at any results. Reply ONCE, in this conversation, with: (1) a list of numbered findings (each: what is wrong, why it matters, the fix), (2) exactly one final line beginning 'Verdict: ' reading 'Verdict: APPROVED', 'Verdict: APPROVED WITH CONDITIONS' (then list the conditions as numbered items) or 'Verdict: NOT APPROVED'. Then stop.
+
+CONTEXT. A simulated whole-learner model reports statistics per simulator seed. IL3 is a target: interleaving helps more for similar components. The decision-maker's credit rule (decision, his wording): 'a registration credits IL3 when the 5-seed mean of the fixed statistic is above +.04'. The fixed statistic is IL3q_D = IL3q_high - IL3q_low (the within-position similarity split). The +.04 is the .05 false-pass threshold of the 5-seed mean in null worlds where similarity was made inert. A prior gate (rig 3, on spent seeds 0-4) checked that this coded statistic reproduces an earlier screen exactly, moves no other statistic, and that the rule fails the inert null and passes the base; its verdict line read: 'IL3 STAGED (rig 3, spent seeds 0-4): HARNESS_IL3Q reproduces the screened within-position split exactly, moves no other statistic, the base clears +.04 and the inert null does not. Not credited: credit only from a reviewed registration on unspent seeds.' Credit may come only from unspent ('counted') seeds; spent seeds can only give a counterfactual. Sealed runs (PROCESS 38): a counted run may compute before the review approves, writing under out/sealed/<gate>/, and is read only after the approval exists; if the review changes the simulation the sealed runs are discarded unread.
+
+SEED STATE (the project's seed ledger, verbatim excerpt): spent 0-31; 32-61 spent or carry outputs; 62-66 spent; 67-71 burned unread; 72-76 reserved for another counted batch; 77-81 reserved for the bundle pre-flight counted batch; 82-86 named, not reserved, by another draft (the S pre-stage); 87-91 reserved for IL3's counted run, route B (this registration); next free 92+. At reservation no output file for seeds 87-91 existed anywhere in the outputs or traces directories (checked by filename search).
+
+CHECK: (1) the rule and threshold against wording; (2) the scorer and the statistic code below: the split, the tie rule, refusal of spent seeds and of the sealed directory without approval, score-once; (3) that the seeds are unspent and reserved and no output existed before the run; (4) that the driver runs the registered arm and nothing else; (5) anything that would let the result be read as credit when it should not be, or that a verdict string misstates.
+
+===== THE REGISTRATION (spent-seed numbers redacted as [redacted]) =====
+# IL3 counted registration (DRAFT, not reviewed; item il3-null)
+
+Drafted 6 Nov 2026 (claude/unspecified, il3-null blocker owner). **Not in force until an independent review approves it
+and the orchestrator reserves its seeds in a working note not in this repository.** No counted seed has been run or read for it.
+
+## What is tested
+IL3 (the similarity moderator: interleaving helps more for similar components). Statistic: `IL3q_D = IL3q_high -
+IL3q_low`, the within-position similarity split (`patterns.HARNESS_IL3Q=1`). Rule (David, 6 Nov):
+credited when the 5-seed mean of `IL3q_D` is above +.04 (the .05 false-pass threshold of the 5-seed mean in the
+inert-similarity null worlds, conditional on those worlds). Scorer: `python3 il3_credit.py <tag> <5 seeds>`, whose
+verdict lines are the strings: "IL3 CREDITED: 5-seed mean IL3q_D <m> > +.04 on seeds <s>" or "IL3 NOT CREDITED
+: 5-seed mean IL3q_D <m> <= +.04 on seeds <s>" (or "IL3 NOT SCORED: ..." if a seed is missing or undefined).
+Printed beside it, deciding nothing: the old sign rule per seed (`IL3_high > IL3_low`), the median-split D, and the
+chess - typing contrast per seed.
+
+## Gate before it (must hold first)
+README.md, "IL3: the staged within-position split": the rig 3 check on spent seeds 0-4 reads "IL3 STAGED ...". If
+it reads anything else, this draft is void.
+
+## Arm and seeds (two routes; the review picks one)
+- **Route A (preferred, no extra compute).** The next registration that already runs the base arm (`ov1b-base`, or the
+  base that registration names) on fresh seeds adds `patterns.HARNESS_IL3Q=1` to that arm's flags. The flag adds three
+  keys and moves no draw (rig 3 R1), so nothing else in that registration changes. IL3 is scored on that arm's five
+  counted seeds with `il3_credit.py`.
+- **Route B (standalone, about 6 min of one core).** Five truncated runs (`traces/il3_rig3.py`, `IL3_NULL=off`,
+  `ov1b-base` flags + `patterns.HARNESS_IL3Q=1`) on five fresh seeds reserved for IL3 alone; proposed 87-91 (82-86 are
+  named by the S pre-stage draft). The driver stops after `il_interleaving` and stubs the patterns before it, so only the
+  six IL keys and the three IL3q keys exist on those seeds; they are spent for IL1 and IL3 and recorded as such.
+  Route B tests the base model's IL3, not a candidate's.
+
+## Prior (written now, before any counted run)
+Spent seeds 0-4 gave a base mean of [redacted] [redacted]; the threshold is +.04. P(IL3 CREDITED) .95; the
+residual is a world-draw spread wider than the five spent seeds showed, or a route A base that differs from
+`ov1b-base` in the IL harness.
+
+## What the reviewer checks (paste these inputs into the brief; do not point at the ledgers, PROCESS 36)
+1. The rule and threshold above against wording ("a registration credits IL3 when the 5-seed mean of the fixed
+   statistic is above +.04").
+2. `il3_credit.py` and the `HARNESS_IL3Q` block in `patterns.il_interleaving`: the split, the tie rule, the refusal of
+   spent seeds (below 82) and of `out/sealed/`.
+3. That the chosen seeds are unspent and reserved, and that no output for them exists before the run.
+4. The rig 3 result (README section) and its verdict line.
+
+## Route chosen, seeds and run (filled 6 Nov 2026, before any counted run; claude/unspecified)
+- **Route B.** Route A has no host yet: the only drafted registration that runs `ov1b-base` on fresh seeds (the S
+  pre-stage, seeds 82-86) is unreviewed and unreserved, and waiting on it would leave the blocker behind a run (PROCESS
+  37). Route B costs five truncated runs of about 50 s each.
+- **Seeds 87, 88, 89, 90, 91**, reserved for IL3 alone in a working note not in this repository's seeds line in the commit that adds this section
+  (82-86 left to the S pre-stage; 77-81 to the bundle pre-flight). No output for any of them exists in `out/` or
+  `traces/` at reservation.
+- **Arm.** `TAG=il3c-base`, `OVERRIDE=patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1,
+  patterns.HARNESS_P8REL=1,patterns.HARNESS_IAFM=1,patterns.HARNESS_OCCRT=1,patterns.HARNESS_IAFM_EXACT=1,
+  patterns.HARNESS_IL3Q=1` (`preflight2.SIM_HARNESS`, the `ov1b-base` harness flags, plus the IL3 flag), inert null off.
+  Driver `traces/il3_counted.py` (the rig 3 driver with mode and output directory fixed in code; it refuses any other
+  seed, tag or flag string and any seed whose output exists). These seeds are spent for IL1 and IL3 only; the truncated
+  run stubs every pattern before `il_interleaving` and stops after it.
+- **Sealed (PROCESS 38).** Runs go to the shared pool with `--sealed il3-counted`; outputs land under
+  `out/sealed/il3-counted/` and are read only by `python3 il3_credit.py --sealed il3-counted`, which opens the directory
+  only when `reviews/2026-11-06-il3-counted-REVIEW.md` holds exactly one verdict line reading `Verdict: APPROVED` (or
+  `Verdict: APPROVED WITH CONDITIONS`, with a line `All review conditions met: yes` added here after the fixes), and
+  scores once: it writes `out/il3-counted-RESULT.json` and refuses a second scoring. If the review changes the
+  simulation (arm, flags, driver, seeds), the sealed runs are discarded unread and rerun on newly reserved seeds; if it
+  changes only reading rules, they stand.
+- **Printed beside the verdict, deciding nothing:** the old sign rule per seed (`IL3_high > IL3_low`) and the old
+  median-split D (`IL3_high - IL3_low`) per seed. (The chess - typing contrast named above is not in the truncated
+  record and is dropped.)
+
+## After
+On "IL3 CREDITED": the item il3-null moves to APPLIED, and IL3's credit from that registration on follows. On
+"IL3 NOT CREDITED": IL3 is failing on that registration, and the miss goes to triage with a fresh-eyes level 1-4 audit
+first (PROCESS 28).
+
+===== il3_credit.py (scorer, full) =====
+"""
+IL3's credit rule (David, 6 Nov 2026), as a registration-level scorer.
+
+A registration credits IL3 when the 5-seed mean of the fixed statistic IL3q_D = IL3q_high - IL3q_low (the
+within-position similarity split; patterns.HARNESS_IL3Q=1) is above +.04. The rule replaces the sign rule
+"IL3_high > IL3_low" for credit; the per-run sign check in patterns.py and score.py is unchanged (score.py is pinned
+for the bundle pre-flight, and a 5-seed mean is not a per-run verdict). The +.04 is the .05 false-pass threshold of the
+5-seed mean in the inert-similarity null worlds of traces/il3_harness_fix.md (step 4), conditional on those worlds.
+
+Credit only on unspent seeds: a seed below FIRST_UNSPENT, or with no reservation, is read as a
+counterfactual ("would credit"), never as credit. Never reads anything under out/sealed/ (PROCESS 38: the sealed
+reader is the registration's own scorer, after its approval record exists).
+
+    python3 il3_credit.py <tag> <s1,s2,s3,s4,s5> [--dir out]      # prints the verdict line; exit 0 always
+    python3 il3_credit.py --rig                                     # the staged rig check (README, IL3 section)
+    python3 il3_credit.py --sealed il3-counted                      # the counted run (route B, seeds 87-91), ONCE
+
+--sealed opens out/sealed/il3-counted/ only when the registration's review file carries one verdict line reading
+"Verdict: APPROVED" (or "Verdict: APPROVED WITH CONDITIONS ..." with every condition marked met in the registration),
+and only once: it writes out/il3-counted-RESULT.json and refuses to score again while that file exists.
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+THRESHOLD = 0.04          # 
+N_SEEDS = 5               #: "the 5-seed mean"
+FIRST_UNSPENT = 82        # a working note not in this repository seeds line, 6 Nov 2026: 0-81 spent, burned or reserved for other registrations
+KEYS = ("IL3q_high", "IL3q_low", "IL3q_D")
+
+
+def load(path: Path) -> dict:
+    if "sealed" in path.parts:
+        raise SystemExit(f"{path}: under a sealed directory; il3_credit.py never opens one (PROCESS 38)")
+    return json.loads(path.read_text())["stats"]
+
+
+def d_of(st: dict) -> float:
+    if not all(k in st for k in KEYS):
+        raise SystemExit("run has no IL3q_* keys: it ran without patterns.HARNESS_IL3Q=1")
+    return float(st["IL3q_D"])
+
+
+def verdict(ds: list, seeds: list) -> tuple[str, dict]:
+    """ds: IL3q_D per seed, in seed order. Returns (verdict line, numbers)."""
+    if len(ds) != N_SEEDS:
+        return f"IL3 NOT SCORED: needs {N_SEEDS} seeds, got {len(ds)}", {}
+    if not all(math.isfinite(d) for d in ds):
+        return "IL3 NOT SCORED: IL3q_D is undefined on a seed (a tie in similarity at some position)", {}
+    m = sum(ds) / len(ds)
+    nums = {"seeds": seeds, "IL3q_D": ds, "mean": m, "threshold": THRESHOLD}
+    clears = m > THRESHOLD
+    spent = [s for s in seeds if s < FIRST_UNSPENT]
+    if spent:
+        return (f"IL3 {'WOULD CREDIT' if clears else 'WOULD NOT CREDIT'} ON SPENT SEEDS (not credited): "
+                f"5-seed mean IL3q_D {m:+.3f} {'>' if clears else '<='} +{THRESHOLD:.2f}"), nums
+    return (f"IL3 {'CREDITED' if clears else 'NOT CREDITED'}: 5-seed mean IL3q_D {m:+.3f} "
+            f"{'>' if clears else '<='} +{THRESHOLD:.2f} on seeds {','.join(map(str, seeds))}"), nums
+
+
+def score(tag: str, seeds: list, d: Path) -> tuple[str, dict]:
+    ds = [d_of(load(d / f"patterns-v7k-ee-{tag}-seed{s}.json")) for s in seeds]
+    return verdict(ds, seeds)
+
+
+SEALED_GATE = "il3-counted"
+SEALED_SEEDS = [87, 88, 89, 90, 91]   # reserved in a working note not in this repository, 6 Nov 2026
+SEALED_TAG = "il3c-base"
+REVIEW = HERE / "reviews" / "2026-11-06-il3-counted-REVIEW.md"
+REGISTRATION = HERE / "reviews" / "2026-11-06-il3-counted-registration.md"
+RESULT = HERE / "out" / "il3-counted-RESULT.json"
+
+
+def approved() -> tuple[bool, str]:
+    if not REVIEW.exists():
+        return False, f"no review file {REVIEW.name}"
+    v = [l.strip() for l in REVIEW.read_text().splitlines() if l.strip().startswith("Verdict:")]
+    if len(v) != 1:
+        return False, f"review has {len(v)} verdict lines, needs exactly one"
+    if v[0] == "Verdict: APPROVED":
+        return True, "review APPROVED"
+    if v[0].startswith("Verdict: APPROVED WITH CONDITIONS"):
+        reg = REGISTRATION.read_text()
+        if "All review conditions met: yes" in reg:
+            return True, "review APPROVED WITH CONDITIONS, registration records every condition met"
+        return False, "APPROVED WITH CONDITIONS, but the registration has no 'All review conditions met: yes' line"
+    return False, f"review verdict is not APPROVED: {v[0]!r}"
+
+
+def score_sealed(gate: str) -> None:
+    if gate != SEALED_GATE:
+        raise SystemExit(f"unknown gate {gate}")
+    ok, why = approved()
+    if not ok:
+        raise SystemExit(f"sealed directory stays closed: {why}")
+    if RESULT.exists():
+        raise SystemExit(f"{RESULT.name} exists: the counted run is scored once")
+    d = HERE / "out" / "sealed" / gate
+    paths = [d / f"patterns-v7k-ee-{SEALED_TAG}-seed{s}.json" for s in SEALED_SEEDS]
+    missing = [p.name for p in paths if not p.exists()]
+    if missing:
+        line, nums = f"IL3 NOT SCORED: missing {', '.join(missing)}", {}
+    else:
+        recs = [json.loads(p.read_text()) for p in paths]
+        ds = [d_of(r["stats"]) for r in recs]
+        line, nums = verdict(ds, SEALED_SEEDS)
+        if nums:   # printed beside the verdict, deciding nothing
+            nums["old_sign_rule_high_gt_low"] = [r["stats"]["IL3_high"] > r["stats"]["IL3_low"] for r in recs]
+            nums["IL3_high_minus_low"] = [r["stats"]["IL3_high"] - r["stats"]["IL3_low"] for r in recs]
+    RESULT.write_text(json.dumps({"gate": gate, "approval": why, "verdict": line, **nums}, indent=1) + "\n")
+    print(line)
+    if nums:
+        print(json.dumps(nums))
+
+
+def main(argv):
+    if argv[:1] == ["--sealed"]:
+        score_sealed(argv[1])
+        return
+    if argv[:1] == ["--rig"]:
+        sys.path.insert(0, str(HERE / "traces"))
+        import il3_rig3
+        il3_rig3.report()
+        return
+    if len(argv) < 2:
+        raise SystemExit(__doc__)
+    d = Path(argv[argv.index("--dir") + 1]) if "--dir" in argv else HERE / "out"
+    line, nums = score(argv[0], [int(x) for x in argv[1].split(",")], d)
+    print(line)
+    if nums:
+        print(json.dumps(nums))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
+
+===== traces/il3_counted.py (counted driver, full) =====
+# IL3's counted run (item il3-null; registration reviews/2026-11-06-il3-counted-registration.md, route B).
+# One truncated run of the base model (ov1b-base flags + patterns.HARNESS_IL3Q=1, IL3_NULL off) on one reserved counted
+# seed, written SEALED under out/sealed/il3-counted/ (PROCESS 38). It is traces/il3_rig3.py's driver with two things
+# fixed in code rather than by environment: the mode is "off" (no inert null) and the output directory is the sealed
+# one. traces/il3_harness_fix.py is reused unchanged (its install() and run(); only its module-level OUT is pointed at
+# the sealed directory). Refuses a seed outside the reservation and a seed whose output already exists.
+#   OVERRIDE=<ov1b-base flags>,patterns.HARNESS_IL3Q=1 TAG=il3c-base python3 traces/il3_counted.py --seed S
+#   python3 il3_credit.py --sealed il3-counted     # the scorer; opens the directory only after the review APPROVES
+import os
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE / "traces"))
+import il3_harness_fix as H  # noqa: E402
+
+GATE = "il3-counted"
+SEEDS = (87, 88, 89, 90, 91)   # reserved in a working note not in this repository seeds line, 6 Nov 2026
+TAG = "il3c-base"
+FLAGS = ("patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1,patterns.HARNESS_P8REL=1,"
+         "patterns.HARNESS_IAFM=1,patterns.HARNESS_OCCRT=1,patterns.HARNESS_IAFM_EXACT=1,patterns.HARNESS_IL3Q=1")
+SEALED = HERE / "out" / "sealed" / GATE
+
+
+def main():
+    seed = int(sys.argv[sys.argv.index("--seed") + 1])
+    if seed not in SEEDS:
+        raise SystemExit(f"seed {seed} is not reserved for IL3's counted run ({SEEDS})")
+    if os.environ.get("TAG") != TAG or os.environ.get("OVERRIDE") != FLAGS:
+        raise SystemExit(f"TAG must be {TAG} and OVERRIDE the registered flags (ov1b-base + HARNESS_IL3Q=1)")
+    out = SEALED / f"patterns-v7k-ee-{TAG}-seed{seed}.json"
+    if out.exists():
+        raise SystemExit(f"{out.name} exists: a counted seed runs once")
+    SEALED.mkdir(parents=True, exist_ok=True)
+    H.OUT = SEALED
+    H.IL_KEYS = H.IL_KEYS + ["IL3q_high", "IL3q_low", "IL3q_D"]
+    H.run("off", seed)
+
+
+if __name__ == "__main__":
+    main()
+
+===== patterns.py, inside il_interleaving: the HARNESS_IL3Q block (sets: per domain, chess and typing, a list of its four component ids at positions q=0..3; sims[k]: a component's neighbour similarity; per_comp[k]: per-learner score on component k, NaN where a learner has no item on it; a: boolean, interleaved arm) =====
+        if lag == 1:
+            sims = {}
+            for d, ks in sets:
+                for q, k in enumerate(ks):
+                    nb = ([w.sim[k - 1]] if q > 0 else []) + ([w.sim[k]] if q < 3 else [])
+                    sims[k] = np.mean(nb)
+            med = np.median(list(sims.values()))
+            for name, grp in (("high", [k for k in sims if sims[k] > med]), ("low", [k for k in sims if sims[k] <= med])):
+                if not grp:  # every pair equally similar (the no_discrimination ablation)
+                    out[f"IL3_{name}"] = float("nan")
+                    continue
+                v = np.nanmean(np.column_stack([per_comp[k] for k in grp]), 1)
+                out[f"IL3_{name}"] = float((v[a].mean() - v[~a].mean()) / np.nanstd(v, ddof=1))
+            if HARNESS_IL3Q:  #: the within-position split (same formula, groups balanced by position)
+                pairs = list(zip(sets[0][1], sets[1][1]))  # (chess q, typing q), q = 0..3
+                if any(sims[x] == sims[y] for x, y in pairs):
+                    out["IL3q_high"] = out["IL3q_low"] = float("nan")
+                else:
+                    groups = (("high", [x if sims[x] > sims[y] else y for x, y in pairs]),
+                              ("low", [y if sims[x] > sims[y] else x for x, y in pairs]))
+                    for name, grp in groups:
+                        v = np.nanmean(np.column_stack([per_comp[k] for k in grp]), 1)
+                        out[f"IL3q_{name}"] = float((v[a].mean() - v[~a].mean()) / np.nanstd(v, ddof=1))
+                out["IL3q_D"] = out["IL3q_high"] - out["IL3q_low"]
+    out["IL1_d30_minus_d1"] = out["IL1_d30"] - out["IL1_d1"]  #: printed on every run (the report-only clause)
+    return out
+
+===== traces/il3_harness_fix.py: install() and run() (reused unchanged by the driver; with mode 'off' sim_true equals sim) =====
+
+def install(mode):
+    import numpy as np
+    import patterns as P
+    W = P.W
+    orig_build = W.build
+
+    def build(seed=0):
+        w = orig_build(seed)
+        w.sim_true = w.sim.copy()
+        if mode == "inert":
+            k = np.arange(len(w.sim))
+            free = (k % W.PER_DOMAIN) != (W.PER_DOMAIN - 1)  # domain-end pairs are structural zeros
+            w.sim = np.where(free, w.sim[free].mean(), 0.0)
+        return w
+    W.build = build
+    src = textwrap.dedent(inspect.getsource(P.il_interleaving))
+    old = "nb = ([w.sim[k - 1]] if q > 0 else []) + ([w.sim[k]] if q < 3 else [])"
+    assert src.count(old) == 1, "grouping line not found exactly once"
+    src = src.replace(old, old.replace("w.sim[", "w.sim_true["))
+    old2 = "out[f\"IL1_d{lag}\"] = float((s[a].mean() - s[~a].mean()) / s.std(ddof=1))"
+    assert src.count(old2) == 1, "IL1 line not found exactly once"
+    src = src.replace(old2, old2 + "; _IL3_DUMP[lag] = {int(k): v.tolist() for k, v in per_comp.items()}; "
+                      "_IL3_DUMP['a'] = a.tolist(); _IL3_DUMP['sim_true'] = w.sim_true.tolist()")
+    P._IL3_DUMP = DUMP
+    exec(compile(src, P.__file__, "exec"), P.__dict__)
+    real = P.il_interleaving
+
+    def il(w):
+        out = real(w)
+        DUMP["stats"] = out
+        raise Stop
+    P.il_interleaving = il
+    for name in STUBS:
+        setattr(P, name, (lambda *a, **k: {}))
+    return P
+
+
+def run(mode, seed):
+    t0 = time.time()
+    P = install(mode)
+    sys.argv = [sys.argv[0], "--seed", str(seed)]
+    try:
+        P.main()
+        raise SystemExit("il_interleaving was never reached")
+    except Stop:
+        pass
+    tag = os.environ["TAG"]
+    rec = {"version": f"il3fix-{mode}", "seed": seed, "seconds": round(time.time() - t0), "mode": mode,
+           "stats": {k: DUMP["stats"][k] for k in IL_KEYS}, "a": DUMP["a"], "sim_true": DUMP["sim_true"],
+           "per_comp_d1": DUMP[1], "per_comp_d30": DUMP[30]}
+    (OUT / f"patterns-v7k-ee-{tag}-seed{seed}.json").write_text(json.dumps(rec))

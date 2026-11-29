@@ -1,0 +1,396 @@
+# Grader B, batch 4, 2026-11-06. Read: batch4.yaml (the only target list); PLAYBOOK.md section 4.4; PREREGISTRATION.md pattern rows (source column only, to identify sources the batch left unspecified); sources: Bastani et al. 2025 (FULL, preprint PDF, Table 1); Centola et al. 2018 (FULL text, Science PDF via upenn); Roediger & Karpicke 2006 (FULL, PDF); Shavelson, Baxter & Gao 1993 (FULL, CRESST TR 361); Donner & Hardy 2015 (FULL, PMC4577530); Bursztyn & Jensen 2015 (NBER w20714 FULL for the SAT experiment; leaderboard figures SECONDARY, from search summaries of the QJE version); Möller et al. 2009 (SECONDARY, abstract via search); Kitchener et al. 1993 (record only, no abstract reachable); literature notes K2 (Bilalić 2008a), K3 (Schwartz 2011), K4 (Kai 2018, Zhang 2019), J2 (Patall 2008, Pomerantz 2007), K54 (Hass 2018, Silvia 2008) at the cited entries; programme real-data studies a separate study{graph-state,filter-recheck,variance-sources,exposure} READMEs. I saw no model output: nothing under whole-model out/, traces/ or reviews/ (other than this file), no targets.yaml, constants.yaml, decision log or git history. K14 was opened only to grep for a Möller entry; it describes the simulator's self-concept structure but quoted no value for any key in this batch, and it was closed without being used.
+N1_low:
+  dir:
+    clause: "A committed minority below the tipping point (C <= .20) fails to overturn an established convention."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "Centola 2018: 10 online groups of 20-30 (194 adults); minorities <25% failed (largest failure 21%), C>=25% succeeded (uptake 72-100% at 25-27%); failure vs success P = .01 (Wilcoxon over trials). No interval on uptake in failed trials (figure only). Codes: N (10 groups, one study), AGE (online adults; a paid naming-coordination game, not a class practice). Band: the no-tipping (null) world passes it."
+    read_level: FULL
+    source_locator: "Centola et al. 2018 Science 360:1116, main text para on Fig. 3 and Fig. 2 caption"
+    blind: true
+  no-effect:
+    clause: "Below C = .25, uptake of the alternative by the uncommitted stays low (failure defined as < 50% adoption)."
+    grade: hazy
+    band_adequacy: null-clause
+    basis: "Source defines failure as <50% uptake, not <=.20; uptake levels of failed trials are not printed in text. Codes: N, AGE, QUAL (no printed uptake for C <= .20)."
+    read_level: FULL
+    source_locator: "Centola et al. 2018, Fig. 2 caption ('Success was achieved when more than 50%'), Fig. 3"
+    blind: true
+N2_overall:
+  dir:
+    clause: "Making top performers visible lowers practice performance where peers penalise effort."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Bursztyn & Jensen 2015 (QJE) leaderboard natural experiment in LAUSD computer-based courses for low-performing students: performance fell 24% (Jan-2015 draft 23%); SE not read. SAT-prep field experiment (NBER w20714, FULL): public sign-up 11 pp lower in non-honors classes. Codes: ID (before/after natural experiment; the peer norm is inferred, not measured), AGE (US high school, mismatch per record), N (one leaderboard study)."
+    read_level: SECONDARY
+    source_locator: "Bursztyn & Jensen 2015 QJE 130(3):1329, Section on the leaderboard natural experiment (via search summaries); NBER w20714 p.7 summary"
+    blind: true
+  size:
+    clause: "Overall relative change in performance under the board lies in -.40 to -.10."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "-24% overall printed (secondary); no CI read. Codes: ID, AGE, N, CI0 not checkable (no interval read)."
+    read_level: SECONDARY
+    source_locator: "Bursztyn & Jensen 2015 QJE, leaderboard results (abstract-level figure 24%)"
+    blind: true
+  interaction:
+    clause: "The decline is concentrated among prior top performers (about -40%) while weaker students improve."
+    grade: hazy
+    band_adequacy: no-band
+    basis: "Top prior performers -40%; weaker students improved (secondary). Codes: ID, AGE, N."
+    read_level: SECONDARY
+    source_locator: "Bursztyn & Jensen 2015 QJE, leaderboard heterogeneity by prior performance"
+    blind: true
+NWc_gap_sd:
+  dir:
+    clause: "A familiar adequate solution lowers the rate of finding the better one, in players matched on skill."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Bilalić et al. 2008a Exp 1: IM 50%, M 18%, CM 0% found the shorter mate with the familiar one present, comparable to players ~3 SD lower on the 1-solution version; Exp 2 repeated it; odds x1.82 per 100 Elo. No interval on the SD gap. Codes: N (small expert groups), AGE (adult chess players), CI0 not checkable (no interval)."
+    read_level: SECONDARY
+    source_locator: "Bilalić, McLeod & Gobet 2008a Cogn Psychol 56:73, Exp 1-2 (via Lit K2 §4.2, lines 134-143)"
+    blind: true
+  size:
+    clause: "The familiar route costs 2-4 SD of effective skill level."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "'about 3 SDs lower in skill' stated, no interval; matched by grouping, not estimated. Codes: N, AGE, QUAL (approximate verbal quantity)."
+    read_level: SECONDARY
+    source_locator: "Bilalić et al. 2008a abstract and Exp 1 results (Lit K2 line 138-139)"
+    blind: true
+  interaction:
+    clause: "The more expert the player, the smaller the Einstellung cost (and it vanishes on easier problems)."
+    grade: hazy
+    band_adequacy: no-band
+    basis: "'the more expert they were, the less prone they were'; all CMs solved the easier problem. Codes: N, AGE, QUAL (no top-decile ratio printed)."
+    read_level: SECONDARY
+    source_locator: "Bilalić et al. 2008a abstract; Exp 2 (Lit K2 lines 138, 141)"
+    blind: true
+NWi_wicked:
+  dir:
+    clause: "Subjective ratings of open products need more than one rater to reach G .80."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Hass, Rivera & Silvia 2018 (3 MTurk lay raters, 80 persons): derived single-rater relative per-item reliability .746 (AU) and .601 (consequences), so 1.36 and 2.66 raters for .80 (derived, not printed); Silvia 2008 abstract 'dependable scores with only 2 or 3 raters', its own components unread. Item facet, not raters, limits Erho2. Codes: ID (divergent-thinking prompts, not wicked-task solutions; derived quantity), AGE (adult lay raters; no learner age), QUAL (2008 figure is verbal)."
+    read_level: SECONDARY
+    source_locator: "Hass et al. 2018 Front Psychol 9:1343 Table 2 (derived in Lit K54 §2.1 lines 67-100); Silvia et al. 2008 abstract"
+    blind: true
+  size:
+    clause: "Raters needed for relative G >= .80 on a wicked task is 1 to 3."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "1.36 / 2.66 derived; no interval; 2008 '2 or 3' unread beyond abstract. Codes: ID, AGE, QUAL, N (one related G-study)."
+    read_level: SECONDARY
+    source_locator: "Lit K54 line 87 (derived from Hass 2018 Table 2)"
+    blind: true
+P1_gain:
+  dir:
+    clause: "A full-coupling state improves first-attempt log loss on unattempted maths components over item difficulty alone."
+    grade: soft
+    band_adequacy: adequate
+    basis: "graph-state C2 cold gain positive on XES3G5M, ASSISTments and Eedi, 95% learner-bootstrap intervals clear of 0 (figures of the learner-state analysis, not quoted here); filter-recheck moves these by less than their half-widths. Replicated across three corpora. Codes: AGE (PART: Chinese primary, US middle school, UK median 13; ages pooled)."
+    read_level: FULL
+    source_locator: 'a separate study README, cold-node table (C2 row); filter-recheck README ''short answer'''
+    blind: true
+  size:
+    clause: "The full model's cold-component gain is 0.02-0.10 nats per attempt."
+    grade: soft
+    band_adequacy: adequate
+    basis: "All three corpora inside the band, with tight CIs. Codes: AGE (PART)."
+    read_level: FULL
+    source_locator: "graph-state README C2 cold gains; filter-recheck README"
+    blind: true
+P1_share:
+  dir:
+    clause: "One general domain level carries most of what coupling adds for not-yet-attempted components."
+    grade: soft
+    band_adequacy: adequate
+    basis: "filter-recheck (moment matching) and graph-state (Laplace): general factor share inside the band on all three corpora (figures of the learner-state analysis, not quoted here). Codes: AGE (PART)."
+    read_level: FULL
+    source_locator: "filter-recheck README, the general-factor verdict; graph-state README C2g row"
+    blind: true
+  size:
+    clause: "General-level gain divided by full-coupling gain lies in 0.85-1.05."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Inside the band, with intervals inside it; moved under the filter change on XES3G5M, so estimator-sensitive. Codes: AGE (PART)."
+    read_level: FULL
+    source_locator: "filter-recheck README; graph-state README"
+    blind: true
+P2_achievement:
+  dir:
+    clause: "Maths and verbal achievement correlate positively across learners."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Möller et al. 2009 meta-analysis, 69 data sets, N = 125,308: r(maths, verbal achievement) = .67 (self-concepts .10). Interval not read. Codes: AGE (ages pooled across samples; PART)."
+    read_level: SECONDARY
+    source_locator: "Möller, Pohlmann, Köller & Marsh 2009 RER 79(3):1129, abstract (via search summary)"
+    blind: true
+  size:
+    clause: "The achievement correlation lies in .55-.80."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Pooled r = .67, very large N; no CI or heterogeneity read; age-specific values not read. Codes: AGE (PART)."
+    read_level: SECONDARY
+    source_locator: "Möller et al. 2009 abstract"
+    blind: true
+P5_item_repeat:
+  dir:
+    clause: "On short items, a learner's residuals on the same item attempted twice >= 7 days apart correlate only slightly positively."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Cited 'variance-sources' (+0.05 to +0.07 per PR source column) but no same-item 7-day residual correlation appears in variance-sources README or its out/ aggregates; README gives facet shares only. Could not locate the statistic. Codes: QUAL (no quantity found at source), ID (learner x item not separable at ~1.6 answers per cell, per README)."
+    read_level: RECORD-ONLY
+    source_locator: 'the variance-sources study README (Result table) - statistic not found'
+    blind: true
+  size:
+    clause: "That correlation lies in .02-.12."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No printed quantity found. Codes: QUAL."
+    read_level: RECORD-ONLY
+    source_locator: "variance-sources (not found)"
+    blind: true
+P5_rich_pt:
+  dir:
+    clause: "Person x task is the major variance source in rich performance tasks."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Shavelson, Baxter & Gao 1993: p x t = 82% (Science), 49% (Math), 48% (CAP) of total variance; 32% (with p x t x o 59%) when occasion is a facet; school-level (p:s)t 41%. No SEs. Codes: AGE (PART, grades 5-6); task variance partly occasion-confounded (authors' later note), so the 'with error' share is the right reading."
+    read_level: FULL
+    source_locator: "Shavelson et al. 1993 CRESST TR 361, 'Person x rater x task G studies' and Table 3"
+    blind: true
+  size:
+    clause: "The person x task (with error) share in rich tasks lies in .45-.85."
+    grade: soft
+    band_adequacy: adequate
+    basis: "48-82% across three data sets (n = 186, 105, CAP 15 schools x 8 students); no intervals; values span almost the whole band. Codes: AGE (PART)."
+    read_level: FULL
+    source_locator: "Shavelson et al. 1993, p.14 text and footnote 4; Table 4"
+    blind: true
+P6_support:
+  dir:
+    clause: "Performance on matched rich tasks is higher with contextual support than without, in the same learners."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Batch gives no source; PR names Kitchener, Lynch, Fischer & Wood 1993 (Dev Psychol 29:893). Only the bibliographic record was reachable (PsycNet did not load, Crossref has no abstract). No quantity read. Codes: QUAL (no printed quantity seen), AGE (not established)."
+    read_level: RECORD-ONLY
+    source_locator: "Kitchener et al. 1993 Developmental Psychology 29(5):893-906 (record only)"
+    blind: true
+  size:
+    clause: "The paired d of support lies in 0.20-1.20."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "No effect size read. Codes: QUAL."
+    read_level: RECORD-ONLY
+    source_locator: "Kitchener et al. 1993 (record only)"
+    blind: true
+P7_item_ratio:
+  dir:
+    clause: "The repeated-item advantage fades within days."
+    grade: soft
+    band_adequacy: admits-null
+    basis: 'Batch gives no source; PR cites state-timescales (''about 3 days''), whose README does not carry it; the forgetting
+             table is in the exposure study: XES3G5M item gain +1.0 to +1.7 logits within 30 min, then binned item
+             gains (withheld) in both corpora; half-lives 13.9 h [9.7, 18.8] and 91 h [56, 144]. Direction secure in both; observational under platform selection. Codes:
+             ID (repeat timing set by the platform). Band: a ratio <= .20 is also what no item memory at all gives.'
+    read_level: FULL
+    source_locator: 'the exposure study README, ''Forgetting: time since the last exposure'' table and half-life table'
+    blind: true
+  size:
+    clause: "Repeated-item advantage at 3 days is <= .20 of that at <= 1 day."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "XES3G5M ratio near or below 0 at 3-7 d; ASSISTments at 1-3 d about equal to <= 1 d (ratio ~1) and ~.2 at 3-7 d; half-lives differ 6x between corpora. Codes: ID, FORK (corpora disagree; the result depends on which lag bin is '3 days')."
+    read_level: FULL
+    source_locator: 'the exposure study README, forgetting tables'
+    blind: true
+P9_testing:
+  dir:
+    clause: "Retrieval practice beats restudy on a final test 7 days later."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Roediger & Karpicke 2006 Exp 1: 1-week recall 56% vs 42%, t(39) = 6.41, d = 0.83; Exp 2: STTT 61% > SSST 56% > SSSS 40% at 1 week; reversed at 5 min. Replicated within the paper. Codes: AGE (Washington University undergraduates; prose passages)."
+    read_level: FULL
+    source_locator: "Roediger & Karpicke 2006 Psychol Sci 17:249, Exp 1 Results; Exp 2 Results"
+    blind: true
+  size:
+    clause: "The 7-day testing effect is d .20-.90."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "d = 0.83 (Exp 1, 40 per interval), no CI printed; near the band's top. Codes: AGE (undergraduates), N (one study's d, n = 40 per cell)."
+    read_level: FULL
+    source_locator: "Roediger & Karpicke 2006, Exp 1 post hoc tests"
+    blind: true
+PH_intrusive:
+  dir:
+    clause: "Intrusive (controlling, taking-over) parental help goes with lower achievement, prior controlled."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "Cited sources do not split help by quality with a number: Patall 2008 (22 correlational samples) gives positive associations in elementary and high school, negative in middle school and maths; Pomerantz 2007 is a narrative review ('how parents become involved determines... success'). The clause is stated by Dumont 2012 and Moroni 2015 (not the cited sources; abstracts only). Codes: QUAL (no partial r for intrusive help printed in cited sources), AGE (mixed signs by school level), ID (correlational; reverse arrow from struggle). Band: (-inf, -1e-9) passes any near-zero negative."
+    read_level: SECONDARY
+    source_locator: "Patall, Cooper & Robinson 2008 RER 78:1039 abstract; Pomerantz et al. 2007 RER 77:373 abstract (via Lit J2 §5.1-5.3)"
+    blind: true
+  upgrade_source: "Moroni et al. 2015 J Educ Res 108:417; Dumont et al. 2012 Contemp Educ Psychol 37:55 (read only at abstract)"
+PH_supportive:
+  dir:
+    clause: "Supportive parental help goes with higher achievement, prior controlled."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "As PH_intrusive: cited sources give no quality-split quantity; Patall's rule-setting association is strongest; Pomerantz narrative. Codes: QUAL, AGE, ID. Band (1e-9, inf) passes a null world half the time."
+    read_level: SECONDARY
+    source_locator: "Patall et al. 2008 abstract; Pomerantz et al. 2007 abstract (Lit J2 §5.1-5.2)"
+    blind: true
+PS1_spin:
+  dir:
+    clause: "Wheel-spinning (ten attempts without three right in a row) is uncommon among learner-component pairs."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Batch gives no source; PR cites Zhang et al. 2019 and Kai et al. 2018. Zhang: 6.6%, 0.56%, 10.2% of pairs in two MATHia sections and a geometry tutor (132,551 / 419,832 / 8,175 pairs); Kai: 12.3% of 287,093 ASSISTments pairs under Beck & Gong's definition. No intervals but large n; replicated across tutors. Codes: none blocking; definition-sensitive (24.2% under predictive stability, a different operationalisation)."
+    read_level: SECONDARY
+    source_locator: "Zhang et al. 2019 EDM, sections 1-2; Kai et al. 2018 JEDM 10(1) sections 3-4 (via Lit K4 §5.4-5.5, lines 340-354)"
+    blind: true
+  size:
+    clause: "The wheel-spinning share lies in .005-.12."
+    grade: soft
+    band_adequacy: adequate
+    basis: "Estimates 0.56%-12.3%; ASSISTments 12.3% sits just above the band's top; spread across platforms is 20-fold. Codes: (AGE not established; US secondary tutors)."
+    read_level: SECONDARY
+    source_locator: "Lit K4 lines 342, 354"
+    blind: true
+PS2_quit:
+  dir:
+    clause: "A material share of learner-component pairs quit without mastery before the tenth attempt."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Kai 2018: of 66,533 pairs stopping before attempt 10, 43.8% quit without mastery = about 29,100 of 287,093 pairs (10.1%, derived). One study, one platform. Codes: N (no replication), AGE (not established)."
+    read_level: SECONDARY
+    source_locator: "Kai et al. 2018 JEDM 10(1), results (Lit K4 line 351)"
+    blind: true
+  size:
+    clause: "Quitting without mastery before attempt 10 is .04-.20 of all pairs."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "~10% derived, no interval. Codes: N."
+    read_level: SECONDARY
+    source_locator: "Lit K4 line 351 (derived from 43.8% x 66,533 / 287,093)"
+    blind: true
+PS2_share:
+  dir:
+    clause: "Among pairs that stop before the tenth attempt, a large minority quit rather than mastered."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Kai 2018: 43.8% quit, 56.2% mastered (of 66,533). Codes: N (one study, one platform), AGE (not established)."
+    read_level: SECONDARY
+    source_locator: "Kai et al. 2018 (Lit K4 line 351, quoted)"
+    blind: true
+  size:
+    clause: "Quitters are .30-.60 of early stoppers."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "43.8%, no interval. Codes: N."
+    read_level: SECONDARY
+    source_locator: "Kai et al. 2018 (Lit K4 line 351)"
+    blind: true
+SL1_err:
+  dir:
+    clause: "Learners who know a component still err on a small share of non-trap items (slip)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Batch gives no source; PR says 'band by judgement around the convention; no empirical estimate in this programme' (BKT slip convention). No source quantity. Codes: QUAL, ID (BKT slip parameters are model estimates, not observed error rates)."
+    read_level: RECORD-ONLY
+    source_locator: "PREREGISTRATION.md SL1 row (source column only)"
+    blind: true
+  size:
+    clause: "That error rate lies in .03-.12."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Judgement band; no printed estimate. Codes: QUAL."
+    read_level: RECORD-ONLY
+    source_locator: "PREREGISTRATION.md SL1 row"
+    blind: true
+T1_dip_share:
+  dir:
+    clause: "Performance drops immediately after a strategy transition in most transitions."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Donner & Hardy 2015: 'Immediately posttransition, performance dropped in 78% of the transitions'; 25,280 curves, 22,460 adults (mean age 51) on four Lumosity tasks; no CI; share is of fitted transitions, not of logged discoveries. Codes: AGE (adults; transition rate falls with age), ID (transitions are breakpoints of a fitted piecewise power law; a dip can partly be a fitting artefact)."
+    read_level: FULL
+    source_locator: "Donner & Hardy 2015 Psychon Bull Rev, Results 'Properties of transitions'"
+    blind: true
+  size:
+    clause: "The dip share lies in .60-.90."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "78%, no interval, per-task values not given. Codes: AGE, ID."
+    read_level: FULL
+    source_locator: "Donner & Hardy 2015, Results 'Properties of transitions'"
+    blind: true
+T1_pass_share:
+  dir:
+    clause: "After a transition, the new route's performance overtakes the old within 50 exercises in most cases."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Batch gives no source; PR cites Donner & Hardy 2015: 'the posttransition PL exceeded the pretransition PL in over 80% of the transitions' within 50 exercises. Compares fitted curves, not raw accuracy windows; no CI. Codes: AGE (adults), ID (fitted-curve comparison)."
+    read_level: FULL
+    source_locator: "Donner & Hardy 2015, Results 'Properties of transitions'"
+    blind: true
+  size:
+    clause: "The pass share is >= .70."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "'over 80%', no interval. Codes: AGE, ID, QUAL (bound only)."
+    read_level: FULL
+    source_locator: "Donner & Hardy 2015, Results"
+    blind: true
+TG_ratio:
+  dir:
+    clause: "Invention with contrasting cases yields more far transfer than tell-and-practice."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Schwartz et al. 2011 Exp 1 (N = 128): ratio use at spring-constant transfer 53.5% vs 23.0%, surface pressure 35.2% vs 13.8%; Exp 2 (N = 120): 50.9% vs 23.3%. Replicated in two experiments; no CI read. Codes: AGE (grade 8, OFF per record), ID (researchers' own transfer coding)."
+    read_level: SECONDARY
+    source_locator: "Schwartz, Chase, Oppezzo & Chin 2011 J Educ Psychol 103:759, results tables Exp 1-2 (via Lit K3 §8.2, lines 170-176)"
+    blind: true
+  size:
+    clause: "The far-transfer ratio is >= 1.8."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Ratios 2.33 and 2.18 (spring constant), 2.55 (surface pressure) derived; no interval. Codes: AGE, ID."
+    read_level: SECONDARY
+    source_locator: "Lit K3 line 174 (Schwartz et al. 2011 results)"
+    blind: true
+Z1_answer_test:
+  dir:
+    clause: "Answer-giving AI during practice lowers later unassisted test performance against no AI."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "Bastani et al. 2025: GPT Base exam -0.054 (SE 0.022, class-clustered; 95% CI about -0.097 to -0.011), p < .05, 2,848 obs, classes randomised; control mean 0.321. One study. Codes: N (single trial, no replication), AGE (Turkish high school grades 9-11, OFF per record)."
+    read_level: FULL
+    source_locator: 'Bastani et al. 2025 PNAS (preprint PDF), Table 1 col 2'
+    blind: true
+  size:
+    clause: "The unassisted test change lies in -.10 to -.02 on a 0-1 scale."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "-0.054, CI about [-0.097, -0.011]: lower CI edge inside band, upper edge just past -.02. Codes: N, AGE."
+    read_level: FULL
+    source_locator: "Bastani et al. 2025, Table 1"
+    blind: true
+Z1_hint_test:
+  dir:
+    clause: "Hint-only AI leaves unassisted test performance unchanged against no AI."
+    grade: hazy
+    band_adequacy: null-clause
+    basis: "GPT Tutor exam -0.004 (SE 0.013; 95% CI about -0.029 to +0.021), not significant; practice +0.361 (SE 0.032). Interval fits inside +/-.03. Codes: N (single trial), AGE (grades 9-11)."
+    read_level: FULL
+    source_locator: "Bastani et al. 2025, Table 1 col 2, GPT Tutor row"
+    blind: true
+  no-effect:
+    clause: "The hint-AI test effect lies in -.03 to +.03 on a 0-1 scale."
+    grade: hazy
+    band_adequacy: null-clause
+    basis: "CI [-0.029, +0.021] within band; equivalence rests on one trial. Codes: N, AGE."
+    read_level: FULL
+    source_locator: "Bastani et al. 2025, Table 1"
+    blind: true

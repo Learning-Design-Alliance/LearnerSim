@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How to contribute
+    url: https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/CONTRIBUTING.md
+    about: Read this first. Anyone may take any issue or start a study; no approval is needed to begin.
+  - name: The open issue list, generated from the model's registries
+    url: https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/contributing/open-issues.md
+    about: Every gap the model's own registries record, with the template to use for each.

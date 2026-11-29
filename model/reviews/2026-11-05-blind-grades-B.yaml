@@ -1,0 +1,436 @@
+# Blind grades B, 5 Nov 2026: 40 held-out targets graded from sources alone under PLAYBOOK 4.4,
+# worked in reverse list order. Grader saw only the grading list and PLAYBOOK 4.4; no model output.
+Z3_increase:
+  dir:
+    grade: soft
+    basis: 'r with MCAS rises from lean .733 to mixed .841 (2004-05) and .784 to .853 (2005-06), held-out .827/.824; grade
+      8, two cohorts on one platform. No test of the r difference read; in-sample gain partly from added predictors (2006
+      precursor: adj R2 .566 -> .659 with online measures, N 417). Direction secure, interval missing.'
+    read_level: SECONDARY
+    source_locator: 2009 UMUAI text not reached; Feng, Heffernan & Koedinger 2006 WWW precursor Table 2 read in full (same
+      2004-05 data); 2009 values from grading-list locator Table 2
+  size:
+    grade: soft
+    basis: 'Increases .108 and .069 fall inside [.03,.15]; no interval on the difference, overfitting not corrected in the
+      in-sample r (held-out lean r not given). N: one platform.'
+    read_level: SECONDARY
+    source_locator: as above
+TK_trap:
+  dir:
+    grade: hazy
+    basis: 'NULL+ID: abstract says teachers who identify the misconception had ''much larger'' gains (9,556 students, 181
+      teachers, grades 7-8) but prints no effect metric or interval; teacher knowledge is observed, not assigned (confounded
+      with subject knowledge: medium gains only with both high SMK and KOSM, AFT 2016 summary); a direction-only band at >0
+      is passed by half of null draws.'
+    read_level: ABSTRACT
+    source_locator: abstract (OpenAlex) + Sadler & Sonnert 2016 American Educator summary, 'Student Achievement' section
+TG_routine:
+  no-effect:
+    grade: hazy
+    basis: 'CI0/N: ''Both groups exhibited equal proficiency'' on word problems is a non-significant test, not an equivalence
+      test; Exp. 1 70.1% vs 75.2% (diff -5.1 pts, N 128) has an approximate 95% CI near [-12, +2] pts that cannot exclude
+      -.08; Exp. 2 64.8 vs 66.4 (N 120) agrees in sign. Two small experiments, students clustered in classes.'
+    read_level: ABSTRACT
+    source_locator: abstract (OpenAlex); percent-correct values from grading-list locator (Exps 1-2 results tables); full
+      text unreachable (HTTP 503)
+TF_ratio:
+  dir:
+    grade: soft
+    basis: 48% vs 19% transfer, chi2(1, N = 128) = 11.85, p < .01; same advantage in Exps 1 and 3. Undergraduates only (AGE),
+      but the comparison effect is direction-secure across the paper's three experiments.
+    read_level: FULL
+    source_locator: Gentner, Loewenstein & Thompson 2003, Exp. 2 Results p. 399 and Table 3
+  size:
+    grade: hazy
+    basis: 'N/AGE: ratio 2.5 is derived from 31/64 vs 12/64 (approx 95% CI 1.4-4.4, wider than [1.8, 3.0]); one experiment,
+      adult negotiation task.'
+    read_level: FULL
+    source_locator: Exp. 2 Results p. 399
+RF1_d:
+  dir:
+    grade: firm
+    basis: g = 0.41, 95% CI [0.30, 0.51], k 44, n 3,869; Egger t(42) = 0.55, p = .29; trim-and-fill g 0.28 [0.16, 0.39]; replicated
+      by a later pre-registered meta-analysis (Danielson et al. 2024).
+    read_level: FULL
+    source_locator: 'Schroeder & Kucera 2022 (PMC8784251), Results: overall effect, Fig. 2, Publication Bias'
+  size:
+    grade: soft
+    basis: Band [0.2, 0.6] holds the CI and the trim-and-fill estimate, but 30 of 44 comparisons are post-secondary; K-12
+      strata rest on 2-4 comparisons each (ages pooled with the model's inside).
+    read_level: FULL
+    source_locator: Results, overall effect; learner-age moderator table
+P8_pre_post:
+  size:
+    grade: firm
+    basis: 'Fall/Spring maths test-retest r: grade 3 .85, 4 .87, 5 .89, 6 .87, 7 .88, 8 .85; N 600,893-813,405 per grade,
+      2024-25. Vendor report, but the quantity is descriptive and a null world (r = 0) fails the band.'
+    read_level: FULL
+    source_locator: NWEA MAP Growth Technical Report 2024-25, section 7.6 and Table 7.10 (p. 76)
+P8_pre_gain:
+  dir:
+    grade: hazy
+    basis: 'NULL/ID: rAG = -.263, 95% CI [-.370, -.149], 50 studies, but the authors call it ''likely to be biased by a ceiling
+      effect''; a negative pretest-absolute-gain correlation is produced by test error alone (regression to the mean). The
+      registered rNG = -.059 [-.150, .034] includes zero.'
+    read_level: FULL
+    source_locator: Simonsmeier et al. 2021 accepted manuscript (uni-trier.de), Results RQ on rAG and Table 2; abstract rNG
+  size:
+    grade: hazy
+    basis: 'NULL/CI0: band [-.25, .10] contains zero and the rNG CI [-.150, .034]; the rAG point -.263 named by the dir clause
+      lies outside the band; PI for rNG [-.688, .621].'
+    read_level: FULL
+    source_locator: as above
+P7_level_ratio:
+  size:
+    grade: hazy
+    basis: 'FORK/N: ASSISTments (frozen ratio .06; M3 .051 -> .033) dropped from the band; no interval on any ratio; two estimators
+      give .70/.77 (M3) vs .59/.63 (frozen); in-programme study.'
+    read_level: SECONDARY
+    source_locator: 'programme study under a separate study; not opened (blindness rule), graded from the grading list''s
+                      locator only'
+P4_novice:
+  dir:
+    grade: soft
+    basis: 'd = 0.505, 95% CI [0.260, 0.750], k 88, j 60, I2 90.9%; no Egger asymmetry. Pooled mostly higher-education; primary
+      stratum 2 studies with a negative point (-0.26, CI [-0.71, 0.20]); authors: ''especially weak in primary schools''.'
+    read_level: FULL
+    source_locator: Tetzlaff et al. 2025 (peDOCS copy), section 7.2 results and Table 1 (educational status)
+  interaction:
+    grade: soft
+    basis: Within-study difference d = 0.971, 95% CI [0.631, 1.312], j 60; direction secure but pooled ages, asymmetric, and
+      weaker in primary samples.
+    read_level: FULL
+    source_locator: section 7.2 point 3, Fig. 4
+P4_expert:
+  dir:
+    grade: soft
+    basis: d = -0.428, 95% CI [-0.647, -0.209], k 88, j 60, I2 87.6%; mostly secondary and higher education; primary stratum
+      2 studies.
+    read_level: FULL
+    source_locator: section 7.2 point 2, Table 1
+  size:
+    grade: soft
+    basis: Band [-0.8, -0.1] contains the CI; ages pooled with school ages inside; heterogeneity high.
+    read_level: FULL
+    source_locator: as above
+P3_d10:
+  no-effect:
+    grade: hazy
+    basis: 'N/ID: chess against mostly passive controls g 0.34 [0.24, 0.44] (2016: g 0.338, 24 studies); the ~0 rests on ''only
+      one study with an active control group (0.10 SD)'', on the band''s edge. Music (0.03 [-0.07, 0.12], k 54) and WM (0.05
+      [-0.05, 0.15], k 40) active-control nulls are other trainings.'
+    read_level: FULL
+    source_locator: Sala & Gobet 2017 (PMC5724589) 'Experimental studies', Fig. 1; 2016 abstract
+P1_share_1101b:
+  size:
+    grade: soft
+    basis: 'Shares all inside [.85, 1.05] (figures of the learner-state analysis, not quoted here); three corpora, bootstrap intervals; in-programme computation (ID: the programme''s own model), not independently replicated.'
+    read_level: SECONDARY
+    source_locator: 'programme study under a separate study; not opened (blindness rule), graded from the grading list''s
+                      locator only'
+P1_gain_1101b:
+  dir:
+    grade: soft
+    basis: C2 cold gain over C0 positive (figures of the learner-state analysis, not quoted here); intervals exclude zero in three corpora; re-check by the same programme only.
+    read_level: SECONDARY
+    source_locator: 'programme study under a separate study; not opened (blindness rule), graded from the grading list''s
+                      locator only'
+  size:
+    grade: soft
+    basis: All three gains inside [.02, .10]; the climatology row shows part of the gain
+      is a baseline choice.
+    read_level: SECONDARY
+    source_locator: 'programme study under a separate study; not opened (blindness rule), graded from the grading list''s
+                      locator only'
+P10_var_ratio:
+  dir:
+    grade: hazy
+    basis: 'QUAL: theory paper; ''anomalous variance'' near a catastrophe is a predicted flag, no variance ratio defined or
+      measured; worked example cross-sectional (Bentler 1970, ages 4-8).'
+    read_level: ABSTRACT
+    source_locator: van der Maas & Molenaar 1992 abstract (OpenAlex); the UvA PDF is a scan with no text layer, so pp. 400-401
+      not read
+P10_spurt:
+  dir:
+    grade: hazy
+    basis: 'QUAL: spurts are a catastrophe flag the theory predicts if a stage transition is genuine; no spurt size measured;
+      the authors note a jump must be told from an acceleration that continuous processes also show.'
+    read_level: ABSTRACT
+    source_locator: abstract (OpenAlex)
+NWa_r:
+  dir:
+    grade: firm
+    basis: Kim r = .174, 95% CI .165-.183 (447 r, 21 studies, N 45,880); Gerwig r = .25 [.21, .30] (849 r, 112 studies, N
+      34,610); two meta-analyses agree.
+    read_level: FULL
+    source_locator: Kim 2005 abstract; Gerwig et al. 2021 (PMC8167550) abstract, section 4.1
+  size:
+    grade: soft
+    basis: Band [.15, .35] spans uncorrected (.174) and disattenuated (.25) estimates; ages pooled 4-73 (M 20.4) and correlation
+      rises with sample age (Gerwig 4.3.11), so school-age values sit toward the lower end.
+    read_level: FULL
+    source_locator: Gerwig section 4.3.11, Figure 3
+N2_bottom:
+  dir:
+    grade: hazy
+    basis: 'QUAL/NULL/ID: abstract says only that poor performers ''improved slightly'' after the leaderboard; no statistic;
+      before-after natural experiment; band [-0.05, inf] contains zero.'
+    read_level: ABSTRACT
+    source_locator: Bursztyn & Jensen 2015 abstract (OpenAlex)
+M4_density:
+  size:
+    grade: hazy
+    basis: 'N: density ''ranged from .03 to .29, with an average of .12 (SD = .04)'' over 54 classrooms of one Dutch school
+      (M age 13.1); no replication outside this school''s SNARE data; the band is the observed range.'
+    read_level: FULL
+    source_locator: van Rijsewijk et al. 2018 PLOS ONE, Results 'Description of classroom network indices'
+LF_rt:
+  dir:
+    grade: soft
+    basis: 'Logan: practice yields a power-function speed-up; Rickard: the power law holds within the retrieval strategy (transition
+      by ~60th exposure), not overall; KLI states the direction. Direction secure; adult lab tasks, no ages (AGE).'
+    read_level: ABSTRACT
+    source_locator: Logan 1988, Rickard 1997 and KLI 2012 abstracts (OpenAlex)
+  size:
+    grade: hazy
+    basis: 'QUAL: no magnitude of the post-accuracy latency decline is printed in what was read; ''ratio <= -0.1'' is not
+      a quantity any source states.'
+    read_level: ABSTRACT
+    source_locator: as above
+LC_rho:
+  no-effect:
+    grade: hazy
+    basis: 'N/AGE: rho = -0.09, P = 0.14 over 300 items from one undergraduate physiology course (8 faculty); approx 95% CI
+      [-.20, .02] reaches the band edge; a non-significant test, not an equivalence test.'
+    read_level: ABSTRACT
+    source_locator: Kibble & Johnson 2011 abstract (OpenAlex)
+LA_r:
+  size:
+    grade: hazy
+    basis: 'QUAL: abstract says only that stem-equivalent disattenuated correlation ''approaches unity'' (29 studies, 56 correlations,
+      highly heterogeneous); no number or interval read; ages unspecified.'
+    read_level: ABSTRACT
+    source_locator: Rodriguez 2003 abstract (OpenAlex)
+LA_diff:
+  dir:
+    grade: firm
+    basis: 'CE higher: overall d_av -0.65, 95% CI [-0.78, -0.53], 102 studies, 392 effects; stem-equivalent subset -0.52 (k
+      242). Egger z = -6.06 flags asymmetry, too small to reverse the sign.'
+    read_level: FULL
+    source_locator: Breuer et al. 2023 (PMC10154931) abstract, Table 3 (moderation A, stem-equivalency)
+  size:
+    grade: soft
+    basis: Stem-equivalent -0.52 and Gq -0.62 lie inside [0.27, 0.77] in magnitude, but no interval printed for the subset,
+      funnel asymmetry, ages pooled (54% school).
+    read_level: FULL
+    source_locator: Table 3, publication-bias paragraph
+KPg_gap:
+  size:
+    grade: hazy
+    basis: 'QUAL: subjects ''changed answers systematically based on these features''; qualitative coding of 30 interviews,
+      no agreement statistic, so no within- vs cross-framing gap is printed.'
+    read_level: ABSTRACT
+    source_locator: diSessa et al. 2004 abstract (OpenAlex)
+KPa_intuitive:
+  size:
+    grade: hazy
+    basis: 'N/AGE: one FCI elevator item, one university class: 54% correct, 36% chose ''cable force greater than gravity''
+      (36/46 of errors = .78, derived); N about 28; second-hand report.'
+    read_level: SECONDARY
+    source_locator: Bao & Redish (arXiv physics/0207069) pp. 5-6, lines on Steinberg & Sabella 1997
+IL1_d1:
+  dir:
+    grade: firm
+    basis: Interleaved > blocked, F(1,124) = 24.43, p < .001; 1 day 80% vs 64%, d 0.42 [0.07, 0.77]; 30 days 74% vs 42%, d
+      0.79 [0.43, 1.15]; grade 7, n 126; maths g .34 [.11, .57] in Brunmair & Richter. Spacing not equated (authors note).
+    read_level: FULL
+    source_locator: Rohrer, Dedrick & Stershic 2015 (ERIC ED557355), Results p. 6, Fig. 4
+  size:
+    grade: soft
+    basis: d 0.42 inside [0.2, 0.7], but its CI [0.07, 0.77] is wider than the band; one school, students in nine classes
+      analysed individually.
+    read_level: FULL
+    source_locator: Results p. 6
+  interaction:
+    grade: hazy
+    basis: 'CI0: schedule x delay interaction ''not statistically significant, F(1, 124) = 2.84, p = .09''; d rises from 0.42
+      to 0.79 but the CIs overlap.'
+    read_level: FULL
+    source_locator: Results p. 6
+H1_top_1101b:
+  size:
+    grade: hazy
+    basis: 'N: High-prior group (n 22, eleven excluded for no errors or self-correction) error-then-help rate .27; 42 pupils
+      aged 14-15 in one study, no SE; source not reached by this grader.'
+    read_level: SECONDARY
+    source_locator: Wood & Wood 1999 sections 2.2, 3.6 per grading-list locator; full text paywalled, no abstract in OpenAlex
+H1_bottom_1101b:
+  ordering:
+    grade: hazy
+    basis: 'N/FORK: High .27 vs Low .11, P < .02, 42 pupils in one study; half the High group excluded from the rate; not
+      replicated.'
+    read_level: SECONDARY
+    source_locator: as above
+  size:
+    grade: hazy
+    basis: 'N: Low group (n 20) rate .11, no SE or interval; one study.'
+    read_level: SECONDARY
+    source_locator: as above
+G4_wa:
+  dir:
+    grade: hazy
+    basis: 'N: work-avoidance r = .190, 95% CI [.015, .354], 95% PI [-.246, .562], from k = 3 studies (6 effects); CI lower
+      bound near zero.'
+    read_level: ABSTRACT
+    source_locator: Fritz et al. 2023 abstract (OpenAlex); Table 4 values from grading-list locator (Springer full text blocked)
+  size:
+    grade: hazy
+    basis: 'N: k = 3; CI [.015, .354] wider than band [.08, .30]; education level of the 3 studies not given.'
+    read_level: ABSTRACT
+    source_locator: as above
+G4_skip:
+  dir:
+    grade: firm
+    basis: r = -.23, p < .001, 36 field studies, 49 effects, N 25,550, random effects.
+    read_level: ABSTRACT
+    source_locator: Schwinger et al. 2014 abstract (OpenAlex)
+  size:
+    grade: soft
+    basis: -.23 inside [-.35, -.10]; no CI in the abstract (range -.46 to .02); school type moderates and per-level values
+      were not read.
+    read_level: ABSTRACT
+    source_locator: abstract
+G4_map:
+  dir:
+    grade: firm
+    basis: 'Mastery-approach r = -.169, 95% CI [-.204, -.133], k 24, 50 effects; abstract: ''confirmed the expected negative
+      associations'', no publication bias found.'
+    read_level: ABSTRACT
+    source_locator: Fritz et al. 2023 abstract; Table 4/5 values from grading-list locator (secondary -.213 [-.253, -.172],
+      k 21)
+  size:
+    grade: firm
+    basis: Pooled CI and the secondary stratum CI both lie inside [-.28, -.06]; correlational clause from a correlational
+      source.
+    read_level: ABSTRACT
+    source_locator: as above
+G3_pap:
+  no-effect:
+    grade: hazy
+    basis: 'N/FORK/NULL: Cognitive Tutor r = -0.03 and -0.06 with n about 102 (approx 95% CI +/-.19, beyond |.1|); ASSISTments
+      one item r = .10, p = .09, four items unprinted; an underpowered null passes a band centred on zero.'
+    read_level: SECONDARY
+    source_locator: Baker et al. 2008 JILR pp. 207-208 per grading-list locator; author copy not reached (mirror 404)
+G2_partial:
+  dir:
+    grade: firm
+    basis: Gaming with post-test r = -0.38, F(1,68) = 11.82, p < .01; controlling pre-test and achievement F(1,59) = 7.73,
+      p < .01, partial |r| 0.34 (human field observations, ages ~12-14); replicated by detector-coded gaming in ASSISTments,
+      r -.25 to -.43, p < .01 (Pardos 2014).
+    read_level: FULL
+    source_locator: Baker et al. 2004 CHI Results; Pardos et al. 2014 JLA section on gaming
+  size:
+    grade: soft
+    basis: Band [-.55, -.09] is about the Fisher CI of one n = 70 partial r; the replication reports bivariate r, not partial.
+    read_level: FULL
+    source_locator: as above
+D1_trap:
+  dir:
+    grade: hazy
+    basis: 'ID/N: +0.218 [0.183, 0.254] logits per SD, but item features are ratings whose coder and human reference are not
+      stated in what this grader may read; one corpus, in-sample ridge fit.'
+    read_level: SECONDARY
+    source_locator: 'programme study under a separate study; not opened (blindness rule), graded from the grading list''s
+                      locator only'
+  size:
+    grade: hazy
+    basis: 'ID/N: as dir; a coefficient on a rated feature from one corpus, in-sample.'
+    read_level: SECONDARY
+    source_locator: 'programme study under a separate study; not opened (blindness rule), graded from the grading list''s
+                      locator only'
+D1_interactivity:
+  dir:
+    grade: hazy
+    basis: 'CI0-adjacent/ID: +0.077 [0.006, 0.145]; lower bound at zero; rated feature, one corpus, in-sample.'
+    read_level: SECONDARY
+    source_locator: 'programme study under a separate study; not opened (blindness rule), graded from the grading list''s
+                      locator only'
+  size:
+    grade: hazy
+    basis: 'NULL: band [0, 0.15] contains the no-effect value.'
+    read_level: SECONDARY
+    source_locator: 'programme study under a separate study; not opened (blindness rule), graded from the grading list''s
+                      locator only'
+B1_test:
+  dir:
+    grade: firm
+    basis: 'Academic achievement r = .18 [.15, .21], 54 studies, secondary grades 6/7-12; abstract: ''small positive correlation
+      with academic achievement''.'
+    read_level: ABSTRACT
+    source_locator: Korpershoek et al. 2020 abstract (OpenAlex); Table 2/3 values from grading-list locator
+  size:
+    grade: soft
+    basis: Standardised tests .12 [.06, .19] and grades .18 inside [.05, .30], but the mean is inverse-variance (fixed) weighted
+      despite Q = 1628 (53 df), so the intervals are too narrow; not verified by this grader.
+    read_level: ABSTRACT
+    source_locator: as above
+AT5_d:
+  dir:
+    grade: soft
+    basis: 'Sisk MA2 d = 0.08, 95% CI [0.02, 0.14], k 43, N 57,155 (''overall effects were weak''); Yeager: higher achievers
+      0.01 [-0.03, 0.06], full-sample average not pre-registered. Direction holds, lower bound near zero.'
+    read_level: ABSTRACT
+    source_locator: Sisk 2018 abstract; Yeager et al. 2019 (PMC6786290) main text read in full
+  size:
+    grade: hazy
+    basis: 'NULL: band [-0.02, 0.15] contains zero.'
+    read_level: ABSTRACT
+    source_locator: as above
+  interaction:
+    grade: firm
+    basis: 'Pre-registered: lower achievers B = 0.10 grade points (0.11 SD), higher 0.01 [-0.03, 0.06]; intervention x lower-achiever
+      interaction B = 0.09 [0.01, 0.17], P = .034, n 12,490, 65 schools, US grade 9; Sisk reports at-risk students benefit.'
+    read_level: FULL
+    source_locator: Yeager et al. 2019, 'Defining the primary outcome' and moderation paragraphs
+AT4_r:
+  dir:
+    grade: hazy
+    basis: 'NULL: band [0, inf] contains the no-effect value. The evidence itself is strong: overall r .10 [.08, .13], k 273,
+      N 365,915; children r .19 [.16, .23] (counterfactual: firm).'
+    read_level: ABSTRACT
+    source_locator: Sisk 2018 abstract; CIs from grading-list locator
+AT3_quit:
+  dir:
+    grade: firm
+    basis: Helpless-oriented strategies r = -.238 (k 19, n 10,093; CI [-.293, -.182] per locator); correlational clause.
+    read_level: ABSTRACT
+    source_locator: Burnette et al. 2013 abstract (OpenAlex); Table 2 from grading-list locator
+  size:
+    grade: soft
+    basis: -.238 inside [-.40, -.10]; ages pooled 5-42, mindset assessed or manipulated, I2 85%.
+    read_level: ABSTRACT
+    source_locator: as above
+AT3_beta:
+  dir:
+    grade: firm
+    basis: Expectations r = .157 (k 43, n 13,709; CI [.126, .188] per locator).
+    read_level: ABSTRACT
+    source_locator: Burnette et al. 2013 abstract
+  size:
+    grade: soft
+    basis: .157 inside [.05, .30]; ages pooled 5-42, I2 65%.
+    read_level: ABSTRACT
+    source_locator: as above
+AT1_d:
+  dir:
+    grade: firm
+    basis: d = 0.96 from 266 studies, 503 effects; 'the bias was present in nearly all samples'; children among the largest
+      biases.
+    read_level: ABSTRACT
+    source_locator: Mezulis et al. 2004 abstract (OpenAlex)
+  size:
+    grade: soft
+    basis: 0.96 inside [0.6, 1.3], but no interval in the abstract; Asian samples 0.30 and clinical samples fall outside;
+      ages pooled.
+    read_level: ABSTRACT
+    source_locator: abstract

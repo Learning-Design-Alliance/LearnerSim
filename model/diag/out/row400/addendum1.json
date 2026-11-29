@@ -1,0 +1,452 @@
+{
+ "effort/short-day-state": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.004442028104205021,
+    "se": 0.01389735685295444,
+    "z": -0.31963114649824154,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 effort/short-day-state: (a) NO CHANGE31 at 31 seeds [E7: D -0.004 (SE 0.014, z -0.3), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN CLEAR, SIZE NOT SETTLED]"
+ },
+ "load/extraneous-design": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.008398773603037469,
+    "se": 0.011550083616155912,
+    "z": -0.7271612814377825,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 load/extraneous-design: (a) NO CHANGE31 at 31 seeds [E7: D -0.008 (SE 0.012, z -0.7), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN NOT SETTLED]"
+ },
+ "spacing/forgetting-only": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": 0.018530302814198058,
+    "se": 0.01635162653578434,
+    "z": 1.133239116833169,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 spacing/forgetting-only: (a) NO CHANGE31 at 31 seeds [E7: D +0.019 (SE 0.016, z +1.1), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN CLEAR, SIZE NOT SETTLED]"
+ },
+ "item-memory/none": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.0031235476487968014,
+    "se": 0.015188272970556636,
+    "z": -0.2056552219499862,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 item-memory/none: (a) NO CHANGE31 at 31 seeds [E7: D -0.003 (SE 0.015, z -0.2), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN CLEAR, SIZE NOT SETTLED]"
+ },
+ "item-memory/persistent-recall-state": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": 0.0006023915794297707,
+    "se": 0.015472851443862025,
+    "z": 0.038932163319433624,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 item-memory/persistent-recall-state: (a) NO CHANGE31 at 31 seeds [E7: D +0.001 (SE 0.015, z +0.0), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN CLEAR, SIZE NOT SETTLED]"
+ },
+ "observation/2pl-items": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.01633552194001264,
+    "se": 0.015415244975944032,
+    "z": -1.0596991462350893,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "SETTLED FOR ADVICE: NO MATERIAL DIFFERENCE",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 observation/2pl-items: (a) NO CHANGE31 at 31 seeds [E7: D -0.016 (SE 0.015, z -1.1), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> SETTLED FOR ADVICE: NO MATERIAL DIFFERENCE]"
+ },
+ "transfer/no-span": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.010600380920627445,
+    "se": 0.012794279027949669,
+    "z": -0.8285250694838251,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 transfer/no-span: (a) NO CHANGE31 at 31 seeds [E7: D -0.011 (SE 0.013, z -0.8), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN NOT SETTLED] [PROVISIONAL: THREE-CONSTANT RE-SCORE]"
+ },
+ "discrimination/spacing-only": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": 0.013040652399977143,
+    "se": 0.015238054549842261,
+    "z": 0.8557950988639909,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 discrimination/spacing-only: (a) NO CHANGE31 at 31 seeds [E7: D +0.013 (SE 0.015, z +0.9), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN CLEAR, SIZE NOT SETTLED]"
+ },
+ "discrimination/none": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.0201192694780682,
+    "se": 0.012367052447644277,
+    "z": -1.6268443562637753,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "SETTLED FOR ADVICE: NO MATERIAL DIFFERENCE",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 discrimination/none: (a) NO CHANGE31 at 31 seeds [E7: D -0.020 (SE 0.012, z -1.6), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> SETTLED FOR ADVICE: NO MATERIAL DIFFERENCE]"
+ },
+ "known-state/logistic-only": {
+  "class31": "c?",
+  "advice31": "STILL NOT SETTLED",
+  "cells": {
+   "E7": {
+    "D": 0.007889304614056639,
+    "se": 0.017019677469597042,
+    "z": 0.4635401950565533,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": false,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 known-state/logistic-only: (c?) STILL NOT SETTLED at 31 seeds [E7: D +0.008 (SE 0.017, z +0.5), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN CLEAR, SIZE NOT SETTLED]"
+ },
+ "familiarity/none": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.008419240881175967,
+    "se": 0.016272804182080196,
+    "z": -0.5173810725533915,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 familiarity/none: (a) NO CHANGE31 at 31 seeds [E7: D -0.008 (SE 0.016, z -0.5), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN NOT SETTLED]"
+ },
+ "goals/no-harvest-link": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.00432494165348523,
+    "se": 0.013180215198563511,
+    "z": -0.3281389255280595,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 goals/no-harvest-link: (a) NO CHANGE31 at 31 seeds [E7: D -0.004 (SE 0.013, z -0.3), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN CLEAR, SIZE NOT SETTLED]"
+ },
+ "gaming/hard-item": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.026519874864867097,
+    "se": 0.013434802009899703,
+    "z": -1.973968417645857,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "SETTLED FOR ADVICE: NO MATERIAL DIFFERENCE",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 gaming/hard-item: (a) NO CHANGE31 at 31 seeds [E7: D -0.027 (SE 0.013, z -2.0), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> SETTLED FOR ADVICE: NO MATERIAL DIFFERENCE]"
+ },
+ "attribution/error-run-quitting": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": 0.011017655689237087,
+    "se": 0.015107312553428736,
+    "z": 0.7292928937739184,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 attribution/error-run-quitting: (a) NO CHANGE31 at 31 seeds [E7: D +0.011 (SE 0.015, z +0.7), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN CLEAR, SIZE NOT SETTLED] [PROVISIONAL: THREE-CONSTANT RE-SCORE]"
+ },
+ "belonging/standing-only": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.009170456471164348,
+    "se": 0.015433187881141763,
+    "z": -0.5942036435887611,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 belonging/standing-only: (a) NO CHANGE31 at 31 seeds [E7: D -0.009 (SE 0.015, z -0.6), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN NOT SETTLED]"
+ },
+ "belonging/none": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.00952356983310795,
+    "se": 0.012848678508545666,
+    "z": -0.7412100650486209,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 belonging/none: (a) NO CHANGE31 at 31 seeds [E7: D -0.010 (SE 0.013, z -0.7), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN NOT SETTLED] [PROVISIONAL: THREE-CONSTANT RE-SCORE]"
+ },
+ "peers/teacher-only": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.0007788594711647891,
+    "se": 0.014084398606155958,
+    "z": -0.0552994482011016,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 peers/teacher-only: (a) NO CHANGE31 at 31 seeds [E7: D -0.001 (SE 0.014, z -0.1), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN CLEAR, SIZE NOT SETTLED]"
+ },
+ "parental/none": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.010985883091825457,
+    "se": 0.01465390055481189,
+    "z": -0.7496900262652616,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 parental/none: (a) NO CHANGE31 at 31 seeds [E7: D -0.011 (SE 0.015, z -0.7), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN NOT SETTLED]"
+ },
+ "summer/use": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.001770683348631086,
+    "se": 0.01483985467564304,
+    "z": -0.11931945341333734,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 summer/use: (a) NO CHANGE31 at 31 seeds [E7: D -0.002 (SE 0.015, z -0.1), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN CLEAR, SIZE NOT SETTLED]"
+ },
+ "belonging-identity/ae-goal-at-source-size": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.0004938441794072326,
+    "se": 0.014341961999506759,
+    "z": -0.034433516099416285,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 belonging-identity/ae-goal-at-source-size: (a) NO CHANGE31 at 31 seeds [E7: D -0.000 (SE 0.014, z -0.0), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN CLEAR, SIZE NOT SETTLED]"
+ },
+ "belonging-identity/ae-goal-general": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.0027000817044910154,
+    "se": 0.012951650598107047,
+    "z": -0.2084739457753475,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 belonging-identity/ae-goal-general: (a) NO CHANGE31 at 31 seeds [E7: D -0.003 (SE 0.013, z -0.2), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN NOT SETTLED]"
+ },
+ "belonging-identity/ae-interest": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.0073260600014440165,
+    "se": 0.0158972438881159,
+    "z": -0.4608383725508965,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 belonging-identity/ae-interest: (a) NO CHANGE31 at 31 seeds [E7: D -0.007 (SE 0.016, z -0.5), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN NOT SETTLED]"
+ },
+ "belonging-identity/ae-efficacy": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.027311817387890798,
+    "se": 0.015685465811008565,
+    "z": -1.7412181261918587,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "SETTLED FOR ADVICE: NO MATERIAL DIFFERENCE",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 belonging-identity/ae-efficacy: (a) NO CHANGE31 at 31 seeds [E7: D -0.027 (SE 0.016, z -1.7), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> SETTLED FOR ADVICE: NO MATERIAL DIFFERENCE]"
+ },
+ "belonging-identity/ae-autonomy-support": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": -0.01228069295728441,
+    "se": 0.014115929307940582,
+    "z": -0.8699882727789092,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "SETTLED FOR ADVICE: NO MATERIAL DIFFERENCE",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 belonging-identity/ae-autonomy-support: (a) NO CHANGE31 at 31 seeds [E7: D -0.012 (SE 0.014, z -0.9), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> SETTLED FOR ADVICE: NO MATERIAL DIFFERENCE]"
+ },
+ "mechanism_map/R231": {
+  "class31": "a",
+  "advice31": "NO CHANGE31",
+  "cells": {
+   "E7": {
+    "D": 0.006739722027212768,
+    "se": 0.015794954186746646,
+    "z": 0.4267009544648117,
+    "base": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "rival": "OPEN: SIGN CLEAR, SIZE NOT SETTLED",
+    "class_change": false,
+    "candidate": false,
+    "FR": true,
+    "identical": false
+   }
+  },
+  "line": "ROW 400 ADDENDUM 1 mechanism_map/R231: (a) NO CHANGE31 at 31 seeds [E7: D +0.007 (SE 0.016, z +0.4), OPEN: SIGN CLEAR, SIZE NOT SETTLED -> OPEN: SIGN CLEAR, SIZE NOT SETTLED]"
+ }
+}

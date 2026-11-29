@@ -1,0 +1,180 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-16 05:59:25.818567465 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-16 05:59:25.834284498 +0000
+@@ -739,6 +739,14 @@
+ # trajectory are unchanged, nothing new is drawn, and the option is only logged (column `opt`) and returned by answer_kind
+ # (with_option). 0 reproduces the base exactly.
+ MISVAR = 0
++# G9 (diag/g9_memory.py; NOT REGISTERED, default 0 = off = HEAD): a memory level below the component. Per learner and
++# component a labile trace, G (stored labile gain) and ret (its retrievability); theta holds G x ret, so every reader
++# of theta (the check included) reads it. 1 F1 storage vs retrieval strength (Bjork & Bjork 1992), 2 F2 ACT-R
++# activation (Pavlik & Anderson 2005), 3 F3 FSRS stability (the item-memory rule, at the component). No draws.
++G9 = 0
++G9_T1, G9_AS, G9_AR = 3.4871095983843814, 1.0, 19.95272917004801  # F1: rule from Roediger & Karpicke 2006 Exp 2
++G9_A, G9_C, G9_TAU, G9_S, G9_H = 0.177, 0.217, -0.704, 0.255, 0.025  # F2: Pavlik & Anderson 2005
++G9_EV_S, G9_NMAX = 15.0, 24  # F2: seconds per event (judgement); presentations kept (approximation)
+ GOAL_SCALE = 0.3  # v5b2: one scale on every motivation-to-behaviour link, calibrated on G1 (see README)
+ 
+ 
+@@ -1505,6 +1513,8 @@
+     used = w.last_prac >= 0
+     t_prev = np.maximum(0, w.decay_cal - w.last_prac)
+     t_now = np.maximum(0, cal - w.last_prac)
++    if G9:
++        _g9_decay(w, cal)
+     if MEM_FLOOR or MEM_INTF:
+         _mem_decay(w, cal, used, t_prev, t_now)
+     else:
+@@ -1982,7 +1992,8 @@
+             g = gain[is_short] * np.where(assist[is_short], 0.5, 1.0)
+             if SLOPE_HET:
+                 g = g * w.slope_mult[i, k]
+-            w.theta[i, k] += g * np.maximum(0, 1 - w.theta[i, k] / L[i, k])
++            g9_dg = g * np.maximum(0, 1 - w.theta[i, k] / L[i, k])
++            w.theta[i, k] += g9_dg
+             r = retr[is_short]
+             ir, kr, yr = i[r], k[r], y[is_short][r]
+             space(w, ir, kr, cal, yr, g[r])
+@@ -1990,6 +2001,11 @@
+             w.day_succ[ir[yr], kr[yr]] = True
+             w.last_prac[ir, kr] = cal
+             w.prac_n[ir, kr] += 1
++            if G9:  # the level: retrieval events (not guessed, gamed or copied), then this attempt's gains
++                ev = r & ~guess[is_short]
++                _g9_event(w, i[ev], k[ev], via_recall[is_short][ev].astype(int), p[is_short][ev], cal)
++                _g9_add(w, i, k, g9_dg)
++                _g9_tick(w, i, cal)
+             w.fam[i, k] += FAM_G * (1 - w.fam[i, k])  # seeing the answer still builds familiarity
+             w.fam_peak[i, k] = np.maximum(w.fam_peak[i, k], w.fam[i, k])
+             far = y[is_short] & r & (w.item_dist[item[is_short]] > 0)
+@@ -2008,6 +2024,12 @@
+             if SLOPE_HET:
+                 mult = mult * w.slope_mult[np.ix_(i, comps)]
+             w.theta[np.ix_(i, comps)] = th + 0.7 * gain[m][:, None] * mult * np.maximum(0, 1 - th / Lm)
++            if G9:
++                ev = retr[m] & ~guess[m]
++                for c_, kc in enumerate(comps):
++                    _g9_event(w, i[ev], np.full(ev.sum(), kc), y[m][ev].astype(int), p[m][ev], cal)
++                    _g9_add(w, i, np.full(len(i), kc), w.theta[i, kc] - th[:, c_])
++                _g9_tick(w, i, cal)
+             w.together[i, e] += 1
+             ir = i[retr[m]]
+             for c_ in comps:
+@@ -2935,6 +2957,110 @@
+                                           _mem_wrap(restudy))
+ 
+ 
++# ---- G9: the shared level (diag/g9_memory.py)
++def _g9_init(w: World):
++    if getattr(w, 'g9_G', None) is not None:
++        return
++    if TWO_STORE or MEM_FLOOR or MEM_INTF or MEM_SAV:
++        raise NotImplementedError('G9 is built on the one-store decay without the memory rivals')
++    n, kk = w.theta.shape
++    w.g9_G, w.g9_ret = np.zeros((n, kk)), np.ones((n, kk))
++    w.g9_clk, w.g9_cday = np.zeros(n), np.full(n, -1)
++    w.g9_dbar = w.delta_item[:K * ITEMS_PER_COMP].reshape(K, ITEMS_PER_COMP).mean(1)
++    _G9_FORMS[G9]['init'](w)
++
++
++def _g9_tick(w: World, i, cal):
++    """Each learner's seconds within the day (F2's psychological time); reset on a new day."""
++    i = np.unique(i)
++    new = w.g9_cday[i] != cal
++    w.g9_clk[i[new]] = 0.0
++    w.g9_cday[i] = cal
++    w.g9_clk[i] += G9_EV_S
++
++
++def _g9_set_ret(w: World, i, k, new):
++    """Move ret to new, moving theta by G x the change (a rise is capped at the limit; a fall stops at theta0)."""
++    d = w.g9_G[i, k] * (new - w.g9_ret[i, k])
++    th = w.theta[i, k]
++    w.theta[i, k] = np.where(d >= 0, th + np.minimum(d, np.maximum(w.limit()[i, k] - th, 0)),
++                             np.maximum(th + d, np.minimum(th, w.theta0[i, k])))
++    w.g9_ret[i, k] = new
++
++
++def _g9_event(w: World, i, k, kind, R, cal):
++    """kind 1 successful retrieval, 0 failed retrieval followed by the answer, 2 study; R retrieval strength."""
++    if not len(i):
++        return
++    _g9_init(w)
++    _g9_set_ret(w, i, k, _G9_FORMS[G9]['event'](w, i, k, np.asarray(kind), np.asarray(R, float), cal))
++
++
++def _g9_add(w: World, i, k, dg):
++    up = dg > 0
++    if up.any():
++        _g9_init(w)
++        i, k = i[up], k[up]
++        w.g9_G[i, k] += dg[up] / np.maximum(w.g9_ret[i, k], 1e-6)
++
++
++def _g9_decay(w: World, cal):
++    if getattr(w, 'g9_G', None) is None:
++        return
++    i, k = np.nonzero(w.g9_G > 0)
++    if len(i):
++        _g9_set_ret(w, i, k, np.minimum(w.g9_ret[i, k], _G9_FORMS[G9]['ret'](w, i, k, cal)))
++
++
++def _g9_study(w: World, th0):
++    """After a study (lesson, restudy): an event at the component's expected correctness, then its gains."""
++    dg = w.theta - th0
++    i, k = np.nonzero(dg > 0)
++    if not len(i):
++        return
++    _g9_init(w)
++    R = 1 / (1 + np.exp(-(ability(th0[i, k]) - w.g9_dbar[k])))
++    cal = calendar(w.day)
++    _g9_event(w, i, k, np.full(len(i), 2), R, cal)
++    _g9_add(w, i, k, dg[i, k])
++    _g9_tick(w, i, cal)
++
++
++def _g9_wrap(fn):
++    def wrapped(w: World, *a, **k):
++        if not G9:
++            return fn(w, *a, **k)
++        th0 = w.theta.copy()
++        r = fn(w, *a, **k)
++        _g9_study(w, th0)
++        return r
++    wrapped.__name__, wrapped.__doc__ = fn.__name__, fn.__doc__
++    return wrapped
++
++
++lessons, case_lesson, restudy = _g9_wrap(lessons), _g9_wrap(case_lesson), _g9_wrap(restudy)  # noqa: F811
++_G9_FORMS = {}
++# ---- G9 forms
++# F1: storage vs retrieval strength (Bjork & Bjork 1992; constants by diag/g9_memory.py's rule)
++def _g9_f1_init(w):
++    w.g9_ss, w.g9_tev = np.zeros_like(w.theta), np.zeros_like(w.theta)
++
++
++def _g9_f1_ret(w, i, k, cal):
++    return np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / (G9_T1 * (1 + w.g9_ss[i, k])))
++
++
++def _g9_f1_event(w, i, k, kind, R, cal):
++    np.add.at(w.g9_ss, (i, k), np.where(kind == 1, G9_AR, G9_AS) * np.clip(1 - R, 0, 1))
++    w.g9_tev[i, k] = cal
++    return np.ones(len(i))
++
++
++_G9_FORMS[1] = {'init': _g9_f1_init, 'ret': _g9_f1_ret, 'event': _g9_f1_event}
++
++
++
++
+ apply_overrides(globals())
+ if STATE_HL_SHORT < 0:  #: a negative half-life would make phi > 1 (an exploding state)
+     raise ValueError(f"STATE_HL_SHORT must be >= 0 (0 = off), got {STATE_HL_SHORT}")
+--- a/studies/simulation/whole-model/evaluator/workarounds.py	2026-11-16 05:59:25.821016831 +0000
++++ b/studies/simulation/whole-model/evaluator/workarounds.py	2026-11-16 05:59:25.833340950 +0000
+@@ -197,3 +197,5 @@
+         W._xfer(w, th0)
+     if W.MEM_SAV or W.MEM_INTF:
+         W._mem_gain(w, th0, pk0)
++    if getattr(W, 'G9', 0):  # diag/g9_memory.py: the lesson's gains enter the level below the component
++        W._g9_study(w, th0)

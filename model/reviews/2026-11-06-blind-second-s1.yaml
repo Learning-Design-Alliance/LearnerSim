@@ -1,0 +1,162 @@
+# Second grader, batch s1, 2026-11-06. Read: the seven blind excerpts (DC1_near, H1_top, LD_high, LE_d, N1_low, N2_overall, P6_support), PLAYBOOK 4.4, and the primary papers via web (Pan & Rickard PDF full text; Smith & Karpicke PDF full text; Wood & Wood PDF full text; Bursztyn & Jensen PMC page, first 100k chars; Centola et al. supplement PDF; abstracts/snippets only for Moller 2020, Marsh 2015, Kitchener 1993, Jansen 2015). No model or simulator output seen.
+grader: second-grader-s1
+graded_at: 2026-11-06
+DC1_near:
+  dir:
+    clause: "In a multi-domain regression, a near domain's achievement has a small non-negative effect (assimilation) on self-concept."
+    grade: contested
+    band_adequacy: admits-null
+    basis: "CI0 ID AGE. Moller et al. 2020 (RER 90:376, k=505 data sets) abstract/citing work report positive paths between similar subjects, which reads as assimilation, against the excerpt's gloss of near-zero. The Marsh 2015 S1/S2 values (-.014, +.048) could not be located: the Marsh 2015 JEP paper I found is the TIMSS big-fish-little-pond study, which has no cross-domain paths. Jansen 2015 not retrieved. Ages 14-15 not matched to the pooled meta-analysis. Band includes 0."
+    read_level: ABSTRACT
+    source_locator: "Moller et al. 2020 abstract; Marsh et al. 2015 JEP 107(1) 258-271 abstract (not the cross-domain source)"
+    blind: true
+  size:
+    clause: "The near cross path lies between -.03 and +.10 (not +.15 or above)."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "CI0 ID AGE. No printed near-domain coefficient with interval was reached for the cited sources; the S1/S2 numbers could not be verified. Band straddles zero."
+    read_level: SECONDARY
+    source_locator: "none located; excerpt record only"
+    blind: true
+  no-effect:
+    clause: "The near cross path is not significantly different from zero (S1, Moller 2020)."
+    grade: contested
+    band_adequacy: null-clause
+    basis: "CI0 ID. Moller 2020 as summarised reports positive same/similar-subject paths, which is against 'not significantly different from zero'; S1 not located."
+    read_level: ABSTRACT
+    source_locator: "Moller et al. 2020 abstract"
+    blind: true
+H1_top:
+  dir:
+    clause: "High-prior-knowledge pupils seek help after an error more often than low-prior pupils."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "N FORK CI0. One study, 42 pupils (22 high, 20 low, median split), no replication, no interval printed (0.27 vs 0.11, P < .02). The comparison excludes 11 high-group pupils who made no or almost no errors (Wood & Wood sec 3.6), a post hoc subset. Raw help seeking runs the other way (low group sought help more often)."
+    read_level: FULL
+    source_locator: "Wood & Wood 1999, Computers & Education 33, sec 2.2 (n = 22/20) and sec 3.6"
+    blind: true
+  size:
+    clause: "The top group's help-after-error rate lies between .18 and .40 (source .27)."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "N FORK CI0. Point estimate .27 only, no SE or interval; computed on the high-group subset left after excluding 11 pupils; one tutor, one task. Band excludes 0."
+    read_level: FULL
+    source_locator: "Wood & Wood 1999 sec 3.6"
+    blind: true
+  ordering:
+    clause: "High prior-knowledge learners' help-after-error rate exceeds low prior-knowledge learners'."
+    grade: hazy
+    band_adequacy: no-band
+    basis: "N FORK. Same single p < .02 contrast on a post hoc subset (see dir)."
+    read_level: FULL
+    source_locator: "Wood & Wood 1999 sec 3.6"
+    blind: true
+LD_high:
+  dir:
+    clause: "When recall practice mostly succeeds, recall (short-answer) practice beats recognition (multiple-choice) practice on a final test a week later."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "CI0 N FORK. Experiment 4 only: on the final short-answer test SA .59 vs MC .50 was marginal (F(1,70)=3.34, p = .07, partial eta2 .05); on the final MC test no format effect (F < 1). Only the hybrid-vs-MC contrast was significant. Initial SA success was still lower (.72 vs .83). Experiments 1-3 showed no SA advantage. Two final formats, one reported as favourable. Band [1e-9, inf) admits any positive value."
+    read_level: FULL
+    source_locator: "Smith & Karpicke 2014, Memory 22(7), Experiment 4 results, Table 7"
+    blind: true
+  interaction:
+    clause: "The recall-practice advantage over recognition practice depends on retrieval success (absent at low success, present at high)."
+    grade: hazy
+    band_adequacy: no-band
+    basis: "ID N CI0. Success was not manipulated within an experiment; the inference compares Experiments 1-3 with Experiment 4, which also changed questions and feedback. The Experiment 4 advantage is marginal. Authors' abstract states it, but the design does not isolate it."
+    read_level: FULL
+    source_locator: "Smith & Karpicke 2014 abstract; Experiment 4; General Discussion"
+    blind: true
+LE_d:
+  dir:
+    clause: "Retrieval practice, compared with re-exposure, improves performance on transfer items."
+    grade: firm
+    band_adequacy: adequate
+    basis: "Pan & Rickard abstract: random-effects d = 0.40, 95% CI [0.31, 0.50], 192 effects, 122 experiments, 67 articles, N = 10,382, against a nontesting re-exposure control. Some categories show no transfer (untested material d .16 [-.10, .43]) but the pooled direction is secure. Band [.25,.55] excludes 0."
+    read_level: FULL
+    source_locator: "Pan & Rickard 2018, Psychological Bulletin 144(7), abstract; category analyses"
+    blind: true
+  size:
+    clause: "The transfer benefit of retrieval practice over re-exposure at about a week is d .25-.55."
+    grade: soft
+    band_adequacy: adequate
+    basis: "ID. The interval [.31,.50] is for all retention intervals pooled and all transfer categories; no estimate at 'about a week' was found. Retention interval is a significant moderator only in some categories (small per-hour increments), and heterogeneity between papers is substantial. Pooled d lies inside the band."
+    read_level: FULL
+    source_locator: "Pan & Rickard 2018 abstract; moderator sections (retention interval)"
+    blind: true
+  interaction:
+    clause: "Transfer is larger with response congruency, elaborated retrieval and higher initial test performance."
+    grade: soft
+    band_adequacy: no-band
+    basis: "ID FORK. Abstract: response congruency, elaborated retrieval and initial test performance 'strongly influence the likelihood of positive transfer'. Moderator fits are within categories on few papers (elaborated retrieval d +.37 in one category, CI [.04,.70]; others marginal or df-limited); the three are not shown jointly in one model. Direction secure, size unsettled."
+    read_level: FULL
+    source_locator: "Pan & Rickard 2018 abstract; moderator sections per category"
+    blind: true
+N1_low:
+  dir:
+    clause: "[clause text removed by the filter]"
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "N ID. Clause text not shown; graded as the below-threshold non-adoption claim. 5 below-threshold trials of 10 (groups of 20, convenience online sample, $0.10 coordination game); only the supplement was read, main-text results not reached."
+    read_level: SECONDARY
+    source_locator: "Centola et al. 2018 Science 360:1116, Supplementary Materials (design, 5 trials below 25%)"
+    blind: true
+  size:
+    clause: "Below the tipping point, final adoption of the alternative among uncommitted members stays under 0.2 (observed mean 6%)."
+    grade: hazy
+    band_adequacy: admits-null
+    basis: "N ID. A handful of groups, the 6% mean could not be verified from the main text (supplement read only), no interval. Band [-inf, .2] is an upper bound a no-effect world passes."
+    read_level: SECONDARY
+    source_locator: "Centola et al. 2018 supplement; main text Fig. 2 not accessed"
+    blind: true
+  no-effect:
+    clause: "Below C = .25, uptake of the alternative by the uncommitted stays low (failure defined as < 50% adoption)."
+    grade: hazy
+    band_adequacy: null-clause
+    basis: "N ID. The supplement does not state the <50% failure rule; the 24.2% threshold is a simulation result, with only 10 experimental groups testing it. Artificial task, online adults."
+    read_level: SECONDARY
+    source_locator: "Centola et al. 2018 supplement, Model Definition and Tipping Point"
+    blind: true
+N2_overall:
+  dir:
+    clause: "Making an SAT-prep sign-up decision public to classmates lowers sign-up among non-honors high-school students."
+    grade: soft
+    band_adequacy: adequate
+    basis: "N. Randomised within-classroom field experiment, 560 non-honors students (825 total, 26 classes, 4 schools): sign-up 72% private vs 61% public, -11 pp (abstract). One study, one disadvantaged urban district, not replicated; interval not extracted."
+    read_level: FULL
+    source_locator: "Bursztyn & Jensen 2015, QJE 130(3), abstract and field experiment results"
+    blind: true
+  size:
+    clause: "The public-vs-private sign-up effect is between -0.4 and -0.1 (observed -0.11 absolute, about -15% relative)."
+    grade: soft
+    band_adequacy: adequate
+    basis: "N CI0. Observed -0.11 sits 0.01 inside the band edge; no interval read, so the true effect could fall above -0.1. Band excludes 0. Relative -15% is the excerpt's own arithmetic (11/72)."
+    read_level: FULL
+    source_locator: "Bursztyn & Jensen 2015 abstract; PMC4698889"
+    blind: true
+  interaction:
+    clause: "The decline is concentrated among prior top performers (about -40%) while weaker students improve."
+    grade: hazy
+    band_adequacy: no-band
+    basis: "ID FORK. The -40% for top performers and slight gains for weak students come from a separate natural experiment (a leaderboard in a remedial computer course, >5,000 students, performance outcome), not from the SAT sign-up experiment; the sign-up heterogeneity splits by popularity and honors status. Different outcome, setting and age mix."
+    read_level: FULL
+    source_locator: "Bursztyn & Jensen 2015 abstract; leaderboard natural experiment, Table I"
+    blind: true
+P6_support:
+  dir:
+    clause: "Performance on matched rich tasks is higher with contextual support than without, in the same learners."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL ID AGE. Abstract could not be retrieved; the record states supported scores exceeded unsupported, no effect size read. Outcome is reflective-judgment stage on interview dilemmas (developmental range), ages 14-28 pooled, so 'matched rich tasks' and 'paired d' are loose fits."
+    read_level: RECORD-ONLY
+    source_locator: "Kitchener et al. 1993, Developmental Psychology 29(5), 893-906 (bibliographic record only)"
+    blind: true
+  size:
+    clause: "The paired d of support lies in 0.20-1.20."
+    grade: hazy
+    band_adequacy: adequate
+    basis: "QUAL CI0 ID. No effect size or interval reached; band is six-fold wide, excludes 0."
+    read_level: RECORD-ONLY
+    source_locator: "none located"
+    blind: true

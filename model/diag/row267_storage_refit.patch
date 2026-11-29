@@ -1,0 +1,21 @@
+--- a/studies/simulation/whole-model/world.py
++++ b/studies/simulation/whole-model/world.py
+@@ -880,6 +880,9 @@
+ # .271. Rule values for reference: G9_AR 19.95 (x8 here), G9_AS 1 (x0.5 here).
+ G9_R102 = 0
+ G9_R102_AR, G9_R102_AS = 159.62183336038407, 0.5
++# Row 267 storage refit (diag/row267_storage_refit.py; clone-only rival, default 1.0 = off = HEAD, never a default): a
++# failed retrieval's storage (kind 0) times R267R_FAIL; 0.0 is the no-feedback form (a failure stores nothing).
++R267R_FAIL = 1.0
+ # Row 101 (diag/row101_disc_fit.py; NOT REGISTERED; 0 = off = SIM_MAX and DISC_G above). On (1): similarity U(0,
+ # R101_SIM_MAX), discrimination growth R101_DISC_G per uncued choice: a CALIBRATION on spent seeds to B5 (Taylor & Rohrer
+ # 2010, d 1.21) on the H1 + row 102 base: B5 g +.156 -> +.887 (z -2.22 -> -.67), no target away, BUT IL1_d1
+@@ -3817,6 +3820,8 @@
+     if G9_F1_BLOCK or G9_F1_SESS or G9_F1_RTRACE:
+         R, wt = _g9_f1_scale(w, i, k, kind, R, cal)
+         ar, as_ = (G9_R102_AR, G9_R102_AS) if G9_R102 else (G9_AR, G9_AS)
++        if R267R_FAIL != 1.0:
++            wt = wt * np.where(kind == 0, R267R_FAIL, 1.0)
+         np.add.at(w.g9_ss, (i, k), wt * np.where(kind == 1, ar, as_) * np.clip(1 - R, 0, 1))
+     else:
+         np.add.at(w.g9_ss, (i, k), np.where(kind == 1, G9_AR, G9_AS) * np.clip(1 - R, 0, 1))

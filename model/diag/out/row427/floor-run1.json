@@ -1,0 +1,717 @@
+{
+ "F0": {
+  "a_identity_tests": true,
+  "b_fast_tier_identity": true,
+  "c_e3_smoke_identity": true,
+  "d_e3_seeds_identity": true,
+  "pass": true
+ },
+ "F1": {
+  "C1": {
+   "binary@0.5": {
+    "max_abs": 0.012175283067116155,
+    "pass": true
+   },
+   "binary@0.7": {
+    "max_abs": 0.010993563712660305,
+    "pass": true
+   },
+   "binary@0.82": {
+    "max_abs": 0.013023148800199495,
+    "pass": true
+   },
+   "binary@0.94": {
+    "max_abs": 0.011146550659325962,
+    "pass": true
+   },
+   "categorical@0.5": {
+    "max_abs": 0.007638096457057375,
+    "pass": true
+   },
+   "categorical@0.7": {
+    "max_abs": 0.008896888538093006,
+    "pass": true
+   },
+   "categorical@0.82": {
+    "max_abs": 0.010575299768078139,
+    "pass": true
+   },
+   "categorical@0.94": {
+    "max_abs": 0.014261528492512165,
+    "pass": true
+   },
+   "partial@0.5": {
+    "max_abs": 0.014025089862548135,
+    "pass": true
+   },
+   "partial@0.7": {
+    "max_abs": 0.013156081164015898,
+    "pass": true
+   },
+   "partial@0.82": {
+    "max_abs": 0.016699789904109696,
+    "pass": true
+   },
+   "partial@0.94": {
+    "max_abs": 0.015629327026430495,
+    "pass": true
+   },
+   "scalar@0.5": {
+    "max_abs": 0.00890449173722322,
+    "pass": true
+   },
+   "scalar@0.7": {
+    "max_abs": 0.011358882477124342,
+    "pass": true
+   },
+   "scalar@0.82": {
+    "max_abs": 0.014060838588207872,
+    "pass": true
+   },
+   "scalar@0.94": {
+    "max_abs": 0.017712095582368137,
+    "pass": true
+   }
+  },
+  "F1a": {
+   "binary sign 0.5->0.7": {
+    "diff": 0.19972525598177207,
+    "pass": true,
+    "se": 0.0007068242623036338
+   },
+   "binary sign 0.7->0.82": {
+    "diff": 0.12099868229355035,
+    "pass": true,
+    "se": 0.0009919482043145625
+   },
+   "binary sign 0.82->0.94": {
+    "diff": 0.12020899289905321,
+    "pass": true,
+    "se": 0.0005451010543844881
+   },
+   "binary@0.5": {
+    "mean": 0.49993524296215563,
+    "pass": true,
+    "se": 0.0017465199550139108
+   },
+   "binary@0.7": {
+    "mean": 0.6996604989439276,
+    "pass": true,
+    "se": 0.001784207800777176
+   },
+   "binary@0.82": {
+    "mean": 0.8206591812374778,
+    "pass": true,
+    "se": 0.0010857689465978795
+   },
+   "binary@0.94": {
+    "mean": 0.9408681741365312,
+    "pass": true,
+    "se": 0.0007360563967586806
+   },
+   "categorical sign 0.5->0.7": {
+    "diff": 0.19739918400689443,
+    "pass": true,
+    "se": 0.0009958748442543013
+   },
+   "categorical sign 0.7->0.82": {
+    "diff": 0.12069358676497062,
+    "pass": true,
+    "se": 0.0006727431986571606
+   },
+   "categorical sign 0.82->0.94": {
+    "diff": 0.12181156338428116,
+    "pass": true,
+    "se": 0.0006894987490639981
+   },
+   "categorical@0.5": {
+    "mean": 0.500043527776097,
+    "pass": true,
+    "se": 0.0015258156784350777
+   },
+   "categorical@0.7": {
+    "mean": 0.6974427117829913,
+    "pass": true,
+    "se": 0.0009136258953158892
+   },
+   "categorical@0.82": {
+    "mean": 0.818136298547962,
+    "pass": true,
+    "se": 0.0008299120670572382
+   },
+   "categorical@0.94": {
+    "mean": 0.939947861932243,
+    "pass": true,
+    "se": 0.000338942697215702
+   },
+   "partial sign 0.5->0.7": {
+    "diff": 0.2001450900747213,
+    "pass": true,
+    "se": 0.0010113986391978495
+   },
+   "partial sign 0.7->0.82": {
+    "diff": 0.1207505536864633,
+    "pass": true,
+    "se": 0.0012381484187868426
+   },
+   "partial sign 0.82->0.94": {
+    "diff": 0.11864090145439303,
+    "pass": true,
+    "se": 0.001162011216848996
+   },
+   "partial@0.5": {
+    "mean": 0.500695360098625,
+    "pass": true,
+    "se": 0.0015557312631901818
+   },
+   "partial@0.7": {
+    "mean": 0.7008404501733463,
+    "pass": true,
+    "se": 0.0016211274211104328
+   },
+   "partial@0.82": {
+    "mean": 0.8215910038598097,
+    "pass": true,
+    "se": 0.0012845932661595578
+   },
+   "partial@0.94": {
+    "mean": 0.9402319053142026,
+    "pass": true,
+    "se": 0.000495448522513454
+   },
+   "scalar sign 0.5->0.7": {
+    "diff": 0.19870060099473758,
+    "pass": true,
+    "se": 0.00023927178791470922
+   },
+   "scalar sign 0.7->0.82": {
+    "diff": 0.11973099174814679,
+    "pass": true,
+    "se": 0.00022201971099718848
+   },
+   "scalar sign 0.82->0.94": {
+    "diff": 0.12021889380233253,
+    "pass": true,
+    "se": 0.0003270129621172065
+   },
+   "scalar@0.5": {
+    "mean": 0.5010352433743906,
+    "pass": true,
+    "se": 0.0008089801606422301
+   },
+   "scalar@0.7": {
+    "mean": 0.6997358443691283,
+    "pass": true,
+    "se": 0.000688334689104151
+   },
+   "scalar@0.82": {
+    "mean": 0.819466836117275,
+    "pass": true,
+    "se": 0.0004923426881681016
+   },
+   "scalar@0.94": {
+    "mean": 0.9396857299196076,
+    "pass": true,
+    "se": 0.00017452124879252883
+   }
+  },
+  "F1b": {
+   "binary sign 0.6->0.8": {
+    "diff": 0.19720919995450809,
+    "pass": true,
+    "se": 0.0006910036888085775
+   },
+   "binary sign 0.8->0.93": {
+    "diff": 0.13167555496478994,
+    "pass": true,
+    "se": 0.0009882439785285214
+   },
+   "binary@0.6": {
+    "mean": 0.5999857470578066,
+    "pass": true,
+    "se": 0.0012080415911546324
+   },
+   "binary@0.8": {
+    "mean": 0.7971949470123147,
+    "pass": true,
+    "se": 0.0010455578976659057
+   },
+   "binary@0.93": {
+    "mean": 0.9288705019771045,
+    "pass": true,
+    "se": 0.000989925990539942
+   },
+   "categorical sign 0.6->0.8": {
+    "diff": 0.19872686532864353,
+    "pass": true,
+    "se": 0.0008857434625974501
+   },
+   "categorical sign 0.8->0.93": {
+    "diff": 0.12885065994467984,
+    "pass": true,
+    "se": 0.0003464497161197127
+   },
+   "categorical@0.6": {
+    "mean": 0.6023004039432179,
+    "pass": true,
+    "se": 0.0012898127061882498
+   },
+   "categorical@0.8": {
+    "mean": 0.8010272692718615,
+    "pass": true,
+    "se": 0.0007855942537274482
+   },
+   "categorical@0.93": {
+    "mean": 0.9298779292165413,
+    "pass": true,
+    "se": 0.0005966240634827852
+   },
+   "partial sign 0.6->0.8": {
+    "diff": 0.19954251785170035,
+    "pass": true,
+    "se": 0.0006722450298649245
+   },
+   "partial sign 0.8->0.93": {
+    "diff": 0.13118047783705186,
+    "pass": true,
+    "se": 0.0010802316804636096
+   },
+   "partial@0.6": {
+    "mean": 0.5987532132023725,
+    "pass": true,
+    "se": 0.0019679107330407503
+   },
+   "partial@0.8": {
+    "mean": 0.798295731054073,
+    "pass": true,
+    "se": 0.0016256229100409202
+   },
+   "partial@0.93": {
+    "mean": 0.9294762088911247,
+    "pass": true,
+    "se": 0.0008200710394767613
+   },
+   "scalar sign 0.6->0.8": {
+    "diff": 0.20018718984916362,
+    "pass": true,
+    "se": 0.0006094696664170186
+   },
+   "scalar sign 0.8->0.93": {
+    "diff": 0.1297199236896099,
+    "pass": true,
+    "se": 0.0005321338144720292
+   },
+   "scalar@0.6": {
+    "mean": 0.6004301139105663,
+    "pass": true,
+    "se": 0.001344362686456168
+   },
+   "scalar@0.8": {
+    "mean": 0.80061730375973,
+    "pass": true,
+    "se": 0.0007699626787316093
+   },
+   "scalar@0.93": {
+    "mean": 0.9303372274493398,
+    "pass": true,
+    "se": 0.0002494175124677252
+   }
+  },
+  "F1c": {
+   "0.05": {
+    "pass": true,
+    "ratio": 0.9846658101146663
+   },
+   "0.0956": {
+    "pass": true,
+    "ratio": 0.9594572760198881
+   }
+  },
+  "fails": [],
+  "pass": true
+ },
+ "F2": {
+  "fails": [
+   "categorical",
+   "partial"
+  ],
+  "pass": false,
+  "schemes": {
+   "binary": {
+    "cells": {
+     "assessment rel 0.6": {
+      "E": 0.2964501627998321,
+      "E_se": 0.01197302644001469,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.9017,
+      "lpd_gain": 0.031412059960633176,
+      "lpd_gain_se": 0.002311392028053014,
+      "string": "E3 READS BINARY NOISE (assessment rel 0.6)",
+      "z2_ignore": 1.3134881085642216,
+      "z2_own": 0.9964751408195728
+     },
+     "assessment rel 0.8": {
+      "E": 0.056806010689264975,
+      "E_se": 0.005764280516535709,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.89925,
+      "lpd_gain": 0.002373183712700222,
+      "lpd_gain_se": 0.0003951482661136186,
+      "string": "E3 READS BINARY NOISE (assessment rel 0.8)",
+      "z2_ignore": 1.0738439564536544,
+      "z2_own": 1.005877015316391
+     },
+     "grader rel 0.5": {
+      "E": 1.3320285743305829,
+      "E_se": 0.019067201012872886,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.8879999999999999,
+      "lpd_gain": 0.30724828488848094,
+      "lpd_gain_se": 0.006450628109390413,
+      "string": "E3 READS BINARY NOISE (grader rel 0.5)",
+      "z2_ignore": 2.3490665200949725,
+      "z2_own": 1.0934501751577779
+     },
+     "grader rel 0.82": {
+      "E": 0.3310733209715556,
+      "E_se": 0.008212686817604103,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.8955,
+      "lpd_gain": 0.04123040553823067,
+      "lpd_gain_se": 0.0020271679081099304,
+      "string": "E3 READS BINARY NOISE (grader rel 0.82)",
+      "z2_ignore": 1.3481112667359452,
+      "z2_own": 1.0434911031592613
+     }
+    },
+    "clean": {
+     "cov": 0.897725,
+     "pass": true,
+     "string": "BINARY: CALIBRATED ON CLEAN GRADES",
+     "z2": 1.0170379457643892,
+     "z2_row424_reading": 1.0196407860834877,
+     "z2_se": 0.004850704326449295
+    },
+    "control": {
+     "corr_deranged_max_abs": 0.02092700634984667,
+     "gain_deranged": -3.589115299632663,
+     "gain_deranged_se": 0.023591959475946205,
+     "gain_real": 0.8381926378567783,
+     "gain_real_se": 0.0026995636262503635,
+     "pass": true,
+     "string": "DERANGED CONTROL PASSES (binary)"
+    },
+    "dose": {
+     "assessment": true,
+     "grader": true
+    },
+    "fails": [],
+    "verdict": "SCHEME binary: READABLE",
+    "zero": true
+   },
+   "categorical": {
+    "cells": {
+     "assessment rel 0.6": {
+      "E": 0.7732478923897854,
+      "E_se": 0.012776952324163406,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.8995999999999998,
+      "lpd_gain": 0.1682362024721597,
+      "lpd_gain_se": 0.0036298941700573517,
+      "string": "E3 READS CATEGORICAL NOISE (assessment rel 0.6)",
+      "z2_ignore": 1.7810472857134159,
+      "z2_own": 0.9983808211320933
+     },
+     "assessment rel 0.8": {
+      "E": 0.2535436956982484,
+      "E_se": 0.007071565641089754,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.8986999999999998,
+      "lpd_gain": 0.0321961534656637,
+      "lpd_gain_se": 0.001091206059224107,
+      "string": "E3 READS CATEGORICAL NOISE (assessment rel 0.8)",
+      "z2_ignore": 1.2613430890218786,
+      "z2_own": 1.0029914245221458
+     },
+     "grader rel 0.5": {
+      "E": 1.1857854465882323,
+      "E_se": 0.017709188345018965,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.90055,
+      "lpd_gain": 0.3028675107347335,
+      "lpd_gain_se": 0.00710565958395324,
+      "string": "E3 READS CATEGORICAL NOISE (grader rel 0.5)",
+      "z2_ignore": 2.1935848399118627,
+      "z2_own": 0.9959606295186602
+     },
+     "grader rel 0.82": {
+      "E": 0.21484698172465957,
+      "E_se": 0.004835368187485131,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.9003,
+      "lpd_gain": 0.02426590623799469,
+      "lpd_gain_se": 0.0013597939939556222,
+      "string": "E3 READS CATEGORICAL NOISE (grader rel 0.82)",
+      "z2_ignore": 1.2226463750482899,
+      "z2_own": 1.0028304801662908
+     }
+    },
+    "clean": {
+     "cov": 0.8994250000000001,
+     "pass": true,
+     "string": "CATEGORICAL: CALIBRATED ON CLEAN GRADES",
+     "z2": 1.0077993933236304,
+     "z2_row424_reading": 7.668459248880852,
+     "z2_se": 0.010231576551366594
+    },
+    "control": {
+     "corr_deranged_max_abs": 0.035623197375303,
+     "gain_deranged": -5.2276854460143465,
+     "gain_deranged_se": 0.06201517745841579,
+     "gain_real": 1.0212890697438386,
+     "gain_real_se": 0.004624518924118805,
+     "pass": false,
+     "string": "DERANGED CONTROL FAILS (categorical)"
+    },
+    "dose": {
+     "assessment": true,
+     "grader": true
+    },
+    "fails": [
+     "(iii)"
+    ],
+    "verdict": "SCHEME categorical: NOT READABLE ((iii))",
+    "zero": true
+   },
+   "partial": {
+    "cells": {
+     "assessment rel 0.6": {
+      "E": 1.177955789604427,
+      "E_se": 0.019823809119061748,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.901425,
+      "lpd_gain": 0.25057344225803846,
+      "lpd_gain_se": 0.004978855535267838,
+      "string": "E3 READS PARTIAL NOISE (assessment rel 0.6)",
+      "z2_ignore": 2.1940247627942897,
+      "z2_own": 0.9901166088912163
+     },
+     "assessment rel 0.8": {
+      "E": 0.31517152220083716,
+      "E_se": 0.006266665994584669,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.9009,
+      "lpd_gain": 0.031889224844922494,
+      "lpd_gain_se": 0.0013921652836703024,
+      "string": "E3 READS PARTIAL NOISE (assessment rel 0.8)",
+      "z2_ignore": 1.3312404953906998,
+      "z2_own": 1.000256232669363
+     },
+     "grader rel 0.5": {
+      "E": 3.8818883482693542,
+      "E_se": 0.055357731505146696,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.8996000000000001,
+      "lpd_gain": 1.4660278985158723,
+      "lpd_gain_se": 0.02467992068548937,
+      "string": "E3 READS PARTIAL NOISE (grader rel 0.5)",
+      "z2_ignore": 4.897957321459217,
+      "z2_own": 0.9992000115212102
+     },
+     "grader rel 0.82": {
+      "E": 0.2984297101908808,
+      "E_se": 0.009638516193536659,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.8985,
+      "lpd_gain": 0.05911662674466781,
+      "lpd_gain_se": 0.002699583347939292,
+      "string": "E3 READS PARTIAL NOISE (grader rel 0.82)",
+      "z2_ignore": 1.3144986833807433,
+      "z2_own": 1.0114725564445441
+     }
+    },
+    "clean": {
+     "cov": 0.89825,
+     "pass": true,
+     "string": "PARTIAL: CALIBRATED ON CLEAN GRADES",
+     "z2": 1.0160689731898627,
+     "z2_row424_reading": 0.3898112279094716,
+     "z2_se": 0.008068140097574235
+    },
+    "control": {
+     "corr_deranged_max_abs": 0.04215270458680515,
+     "gain_deranged": -17.180415063490315,
+     "gain_deranged_se": 0.12331312153721191,
+     "gain_real": 1.506698945084747,
+     "gain_real_se": 0.0051206181067218,
+     "pass": false,
+     "string": "DERANGED CONTROL FAILS (partial)"
+    },
+    "dose": {
+     "assessment": true,
+     "grader": true
+    },
+    "fails": [
+     "(iii)"
+    ],
+    "verdict": "SCHEME partial: NOT READABLE ((iii))",
+    "zero": true
+   },
+   "scalar": {
+    "cells": {
+     "assessment rel 0.6": {
+      "E": 8.443471742021504,
+      "E_se": 0.5376504618581003,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.8950249999999998,
+      "lpd_gain": 3.2862718140330927,
+      "lpd_gain_se": 0.26927863107091654,
+      "string": "E3 READS SCALAR NOISE (assessment rel 0.6)",
+      "z2_ignore": 9.49323104707126,
+      "z2_own": 1.0367073018081918
+     },
+     "assessment rel 0.8": {
+      "E": 2.7070224672392453,
+      "E_se": 0.02662086722030441,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.8965249999999999,
+      "lpd_gain": 0.7834181811293822,
+      "lpd_gain_se": 0.009584150967045818,
+      "string": "E3 READS SCALAR NOISE (assessment rel 0.8)",
+      "z2_ignore": 3.7567817722890027,
+      "z2_own": 1.0279732905284946
+     },
+     "grader rel 0.5": {
+      "E": 38.3253571384075,
+      "E_se": 10.873917634315697,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.889225,
+      "lpd_gain": 18.06725132985539,
+      "lpd_gain_se": 5.438671504296253,
+      "string": "E3 READS SCALAR NOISE (grader rel 0.5)",
+      "z2_ignore": 39.37511644345725,
+      "z2_own": 1.0908860698897929
+     },
+     "grader rel 0.82": {
+      "E": 1.9735884561279846,
+      "E_se": 0.014122597091553024,
+      "checks": {
+       "CALIB": true,
+       "LPD": true,
+       "SIGN": true,
+       "VISIBLE": true
+      },
+      "cov_own": 0.89165,
+      "lpd_gain": 0.46298432634023445,
+      "lpd_gain_se": 0.005330536388770517,
+      "string": "E3 READS SCALAR NOISE (grader rel 0.82)",
+      "z2_ignore": 3.0233477611777424,
+      "z2_own": 1.0736409966343854
+     }
+    },
+    "clean": {
+     "cov": 0.895125,
+     "pass": true,
+     "string": "SCALAR: CALIBRATED ON CLEAN GRADES",
+     "z2": 1.049759305049758,
+     "z2_row424_reading": 0.28676233334436924,
+     "z2_se": 0.0058359090874523425
+    },
+    "control": {
+     "corr_deranged_max_abs": 0.027426785470268326,
+     "gain_deranged": -36.40731060354378,
+     "gain_deranged_se": 0.27302114342260164,
+     "gain_real": 1.8223888801656425,
+     "gain_real_se": 0.004233762814609449,
+     "pass": true,
+     "string": "DERANGED CONTROL PASSES (scalar)"
+    },
+    "dose": {
+     "assessment": true,
+     "grader": true
+    },
+    "fails": [],
+    "verdict": "SCHEME scalar: READABLE",
+    "zero": true
+   }
+  }
+ },
+ "seconds": 936,
+ "smoke": false,
+ "verdict": "ROW 427 FLOOR: FAIL (F2)"
+}

@@ -1,0 +1,20 @@
+--- a/studies/simulation/whole-model/world.py
++++ b/studies/simulation/whole-model/world.py
+@@ -697,6 +697,8 @@
+ # get right (harmful gaming sits on the least-known steps, Cocea et al. 2009; problem-level r(gaming, accuracy) -.21,
+ # Vanacore et al. 2024): + GAME_HARD (1 - p0) inside the goal-scaled onset logit. Magnitude unsourced; sign sourced.
+ GAME_HARD = 0.0
++# Starting level (fix-queue row 26: the literal 0.12 k_tilde exp(0.2 h) as two constants; defaults = the literal):
++START_SCALE, START_H = 0.12, 0.2
+ XFER_TAU = 1.0
+ US_RH, US_SD, US_RATE, US_G = 0.25, 1.0, 4.0, 0.05
+ # Memory rivals (carried as an uncertainty band, traces/memory_ensemble.md; NOT REGISTERED, default off; never
+@@ -969,7 +971,7 @@
+         has = np.array([k // PER_DOMAIN in grp for k in range(K)])
+         general = np.where(has, np.sqrt(1 - APT_S) * general + np.sqrt(APT_S * (0.25 ** 2 + 0.15 ** 2)) * fk, general)
+     k_tilde = np.exp(general + 0.2 * rng.normal(size=(n, K)))
+-    theta = 0.12 * k_tilde * np.exp(0.2 * h[:, None])
++    theta = START_SCALE * k_tilde * np.exp(START_H * h[:, None])
+     beta = 0.3 * rng.normal(size=(n, 1)) + 0.5 * rng.normal(size=(n, N_DOMAINS))
+     value = beta.copy()
+ 

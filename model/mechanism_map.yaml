@@ -1,0 +1,3409 @@
+# Mechanism-to-constant ownership map for world.py (mechanism_map.py; 11 Nov 2026). Hand decisions: owner,
+# shared, reason, path, channels, functions, ablations[].names. Derived (rewrite with --refresh): read_in.
+# owner: a mechanism id | shared (with `shared:` list) | infra:<area>. read_in: functions reading the constant,
+# '(dead)' when every read there is under a switch that is off at world.py's defaults.
+version: 1
+functions:
+  ability: observation-measurement
+  age: age-development
+  age_precycles: age-development
+  anchor_strength: lesson-attachment
+  answer_kind: hub
+  answer_short: hub
+  apply_overrides: infra:harness
+  attempt: hub
+  attribute: attribution-persistence
+  auto_at: helper
+  bel_logit: belonging-identity
+  belonging: belonging-identity
+  board_chance: peer-help-networks
+  branch: infra:harness
+  build: hub
+  calendar: summer-break
+  case_lesson: hub
+  choose: infra:curriculum
+  comp: infra:curriculum
+  composite_item: infra:items
+  correct_error: misconceptions
+  day_end: memory-forgetting
+  day_start: memory-forgetting
+  decay_to: memory-forgetting
+  discuss_pairs: discussion-persuasion
+  _discussion_learning: discussion-persuasion
+  drift_resp: observation-measurement
+  effort: effort-state
+  elements: cognitive-load
+  fires: misconceptions
+  frag_share: misconceptions
+  goals: goals-behaviour
+  _ic_at: memory-forgetting
+  _ic_extend: memory-forgetting
+  init_miss_switches: infra:e3-misses
+  init_stores: memory-forgetting
+  intuitive_fires: misconceptions
+  item_eta: observation-measurement
+  item_eta_v: observation-measurement
+  judged: helper
+  known: known-state
+  lab_retained: memory-forgetting
+  _lesson_targeted: hub
+  lessons: hub
+  logged_items: infra:items
+  logistic_resp: observation-measurement
+  logs: infra:harness
+  make_friends: peer-help-networks
+  _mem_check: memory-forgetting
+  _mem_decay: memory-forgetting
+  _mem_gain: memory-forgetting
+  _mem_wrap: memory-forgetting
+  mis_get: misconceptions
+  mis_set: misconceptions
+  mis_which: misconceptions
+  new_cycle: hub
+  new_sitting: observation-measurement
+  _no_decay: memory-forgetting
+  obs_item_sd: observation-measurement
+  obs_loga_sd: observation-measurement
+  peer_weight: age-development
+  perceived_support: value-achievement
+  practice_game: peer-help-networks
+  prior_z: helper
+  probe_u: observation-measurement
+  puberty: age-development
+  quit_chance: attribution-persistence
+  rate: response-and-within-task-learning
+  readiness: chunking
+  readout: misconceptions
+  reason: discussion-persuasion
+  refutation_lesson: misconceptions
+  resp_sd: observation-measurement
+  respond: known-state
+  restudy: hub
+  retrievability: item-memory
+  revise: discussion-persuasion
+  rich_contract: chunking
+  rich_score: task-class-rich-tasks
+  route_gains: memory-forgetting
+  sc_group: self-concept-comparison
+  sc_residual: self-concept-comparison
+  schema_cue: misconceptions
+  school_day: hub
+  short_item: infra:items
+  space: spacing
+  sparse_variant: infra:items
+  start_adolescence: age-development
+  summer_use: summer-break
+  test_score: hub
+  to_middle_school: age-development
+  update_stability: item-memory
+  v8e2_expectancy: effort-state
+  v8e2_floor_tau: effort-state
+  v8e2_hat: helper
+  v8e2_motive: effort-state
+  v8e2_sigma: self-concept-comparison
+  v8e2_value_update: value-achievement
+  v8e4_es: self-concept-comparison
+  v8e_c: value-achievement
+  v8f_ca: value-achievement
+  v8f_value: value-achievement
+  v8f_value_update: value-achievement
+  value_units: value-achievement
+  value_update: value-achievement
+  weekly_adolescence: age-development
+  weekly_beliefs: hub
+  weekly_belonging: belonging-identity
+  weekly_task: task-class-rich-tasks
+  weekly_teaching: misconceptions
+  World.capacity: hub
+  World.limit: coupling
+  _xfer: coupling
+  xfer_matrix: coupling
+  _goal_derange: goals-behaviour
+  _explain_draw: peer-help-networks
+  _explain_record: infra:harness
+  _g9_add: memory-forgetting
+  _g9_decay: memory-forgetting
+  _g9_event: memory-forgetting
+  _g9_f1_event: memory-forgetting
+  _g9_f1_init: memory-forgetting
+  _g9_f1_ret: memory-forgetting
+  _g9_f1_scale: memory-forgetting
+  _g9_init: memory-forgetting
+  _g9_set_ret: memory-forgetting
+  _g9_study: memory-forgetting
+  _g9_tick: memory-forgetting
+  _g9_wrap: memory-forgetting
+  _part: helper
+  _r56_mark: response-and-within-task-learning
+  _r56_apply: response-and-within-task-learning
+  _r56_wrap: response-and-within-task-learning
+  sitting_seconds: infra:calendar
+  init_sittings: infra:calendar
+  sit_mass: infra:calendar
+  v8e_sig0: value-achievement
+  family: self-concept-comparison
+ablations:
+  space_v7f:
+    names:
+    - spacing
+  space_off:
+    names:
+    - spacing
+  no_coupling:
+    names:
+    - coupling
+    extra_touches:
+      lesson-attachment: anchor_strength() weights anchors by w.M, so C_COUPLING .05 also rescales lesson encoding's anchor
+        weights (M reused, not coupling's output)
+    superseded_by: no_growth_coupling
+    note: consolidate.ABLATIONS' C_COUPLING .05 (cuts growth coupling to 1/16 and rescales anchor weights); superseded by
+      no_growth_coupling (ABL_GROWTH_COUP 1); discrimination_v2 never ran it
+  no_forgetting@consolidate:
+    names:
+    - memory-forgetting
+    extra_touches:
+      spacing: 'KC_HALF 1e6 meets spacing''s HALF_MAX cap (2000): the first new-day retrieval sets a component''s half-life
+        to min(2000, ...) and every failed one multiplies it by SP_FAIL .85, so spacing turns the arm''s ''no forgetting''
+        back into forgetting (instrumented: N 200, 50 days, median half-life of taught components 0-1 about 1,230 days,
+        minimum 11)'
+      lesson-attachment: lessons set h = KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), so encoding's retention channel is scaled
+        to an irrelevant 1e6 until spacing clamps it (lessons())
+    incomplete:
+    - 'forgetting continues on every component once spacing has clamped its half-life (see extra_touches: spacing)'
+    superseded_by: no_forgetting
+    note: consolidate.ABLATIONS' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
+      the landed world.py switches); kept so the 2 Nov and 11 Nov results it produced stay explained. Not run by the discrimination
+      audit (discrimination_v2 Amendment 1)
+  no_discrimination:
+    names:
+    - discrimination
+  no_span:
+    names:
+    - transfer-span
+  no_familiarity:
+    names:
+    - familiarity-recognition
+  no_known:
+    names:
+    - known-state
+  no_elimination:
+    names:
+    - option-elimination
+  no_goals@consolidate:
+    names:
+    - goals-behaviour
+    incomplete:
+    - 'goal state still decides who explains (attempt: goals(best)[:, MAP] > 0) and agentic engagement (weekly_belonging:
+      .5 g_map), neither scaled by GOAL_SCALE'
+    - help-seeking-gaming has no ablation of its own; mechanisms.yaml credits no_goals to it
+    superseded_by: no_goals
+    note: consolidate.ABLATIONS' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
+      the landed world.py switches); kept so the 2 Nov and 11 Nov results it produced stay explained. Not run by the discrimination
+      audit (discrimination_v2 Amendment 1)
+  no_belonging@consolidate:
+    names:
+    - belonging-identity
+    incomplete:
+    - 'identity keeps moving (RHO_ID, ID_REC) and still feeds goals (weekly_beliefs: GOAL_CLIMATE pull reads w.ident) and
+      practice_game''s conformity; PROT_BASE leaves a belonging-free protest rate'
+    - 'BS_STEREO is not zeroed: stereotype x low standing still moves appraisal, so belonging still varies'
+    superseded_by: no_belonging
+    note: consolidate.ABLATIONS' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
+      the landed world.py switches); kept so the 2 Nov and 11 Nov results it produced stay explained. Not run by the discrimination
+      audit (discrimination_v2 Amendment 1)
+  no_parents:
+    names:
+    - parental-help
+  no_teacher_refute@consolidate:
+    names:
+    - misconceptions
+    superseded_by: no_teacher_refute
+    note: consolidate.ABLATIONS' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
+      the landed world.py switches); kept so the 2 Nov and 11 Nov results it produced stay explained. Not run by the discrimination
+      audit (discrimination_v2 Amendment 1)
+  no_state:
+    names:
+    - effort-state
+  no_rapid:
+    names:
+    - effort-state
+  no_growth_coupling:
+    names:
+    - coupling
+    note: '12 Nov 2026: ABL_GROWTH_COUP 1 (world.py; identical to the rival_coupling_cc GC 0 install it replaces, traces/ablation_switch_tests.py
+      T5)'
+  no_anchor_encoding:
+    names:
+    - lesson-attachment
+    - coupling
+    partial: true
+    note: '12 Nov 2026: ABL_ANCHOR 1 (world.py; identical to the rival_coupling_cc AE 0 patch it replaces, traces/ablation_switch_tests.py
+      T5). The targets branch''s relabel holds: a PARTIAL lesson-attachment arm (ABL_ANCHOR is owned by lesson-attachment,
+      path ''anchor dependence''). It removes only the between-learner variation in lesson anchoring A (cohort mean kept);
+      the encoding curve, G_UNANCHORED and the half-life rule stay (no_lesson_attachment is the clean arm). Coupling is
+      named second because what it removes is coupling''s channel (iii) into encoding (anchors weighted by M); growth coupling''s
+      arm is no_growth_coupling'
+  no_item_memory:
+    names:
+    - item-memory
+    note: clean_switches.SWITCHES (12 Nov 2026); MEM_FAST and MEM_DUR 0; item stability still tracked, unread in the skill
+      response
+  no_lesson_attachment:
+    names:
+    - lesson-attachment
+    note: clean_switches.SWITCHES (12 Nov 2026); ENC_FLOOR 1 (encoding draw still made), BETA_LAMBDA 0
+  no_chunks:
+    names:
+    - chunking
+    note: clean_switches.SWITCHES (12 Nov 2026); DISC_H0 0 (discovery and route draws still made)
+  no_help_seeking:
+    names:
+    - help-seeking-gaming
+    note: clean_switches.SWITCHES (H4's arm rebuilt 18 Nov 2026); HELP_PROP 0, gaming kept
+  no_gaming:
+    names:
+    - help-seeking-gaming
+    note: clean_switches.SWITCHES (H4's arm rebuilt 18 Nov 2026); GAME_BASE -50, help-seeking kept
+  no_error_run_quit:
+    names:
+    - attribution-persistence
+    note: clean_switches.SWITCHES (H4's arm rebuilt 18 Nov 2026); Q_RUN 0, the error-run quitting path only
+  belonging_frozen:
+    names:
+    - belonging-identity
+    note: clean_switches.SWITCHES (H4's arm rebuilt 18 Nov 2026); RHO_APP and RHO_ID 0, appraisal and identity held at entry
+  no_identity_effort:
+    names:
+    - effort-state
+    note: clean_switches.SWITCHES (H4's arm rebuilt 18 Nov 2026); IDC 0, effort-state's identity channel only
+  path_quit:
+    names:
+    - attribution-persistence
+  path_sc:
+    names:
+    - attribution-persistence
+  path_val:
+    names:
+    - attribution-persistence
+  msw0:
+    names:
+    - attribution-persistence
+  no_goals:
+    names:
+    - goals-behaviour
+    replaces_landed_arm:
+      note: 'clean_switches.SWITCHES (12 Nov 2026): GOAL_SCALE_GB 0 with ABL_GOALS 1 (the 12 Nov arm; ABL_GOALS stays
+              in world.py, so it reproduces as an override). Since (19 Nov 2026, row 222) the arm is GOAL_SCALE_GB 0 alone'
+      incomplete: []
+    boundary:
+      code_path: goal state goal_trait + goal_state (goals()) read by effort, skipping, optional practice, careless, harvest
+        (GOAL_SCALE_GB), help/gaming (GOAL_SCALE_HSG), quitting (GOAL_SCALE_Q), the board (GOAL_SCALE_VIS), the explain
+        gate (attempt, scaled by EXPLAIN_GOAL_SCALE x GOAL_SCALE_GB) and agentic engagement's goal terms (weekly_belonging,
+        scaled by AE_GOAL_SCALE x GOAL_SCALE_GB)
+      removes: 'goals'' effects on behaviour (GOAL_SCALE_GB 0) and, through the same scale, the two goal reads row 222 named:
+        an automated friend explains at the constant rate EXPLAIN_RATE (own stream [seed, 7412]; the dependence on the friend''s
+        goal is gone, the share kept), and agentic engagement''s goal term is the cohort mean of g_map that week'
+      keeps: 'goal dynamics (weekly_beliefs), help propensity and gaming onset (GOAL_SCALE_HSG: help-seeking-gaming''s),
+        quitting''s goal term (GOAL_SCALE_Q: attribution-persistence''s), the board (GOAL_SCALE_VIS: peer-help-networks''),
+        every main-stream draw (the explain draw has its own stream)'
+      anchors_at: 'world.py with the switches (built)'
+  no_forgetting:
+    names:
+    - memory-forgetting
+    note: 'clean_switches.SWITCHES (12 Nov 2026): NO_DECAY 1. Half-lives are still computed (spacing, lesson attachment),
+      but nothing decays, so their effect on recall is nil by construction: an arm without forgetting cannot also test what
+      sets the rate of forgetting. Built on the one-store decay (raises under TWO_STORE, MEM_FLOOR or MEM_INTF)'
+  no_teacher_refute:
+    names:
+    - misconceptions
+    note: 'clean_switches.SWITCHES (12 Nov 2026): REFUTE_TEACH 0, SC_REF 0; discussion''s refutation (REFUTE_DISC) kept'
+  no_belonging:
+    names:
+    - belonging-identity
+    replaces_landed_arm:
+      note: 'clean_switches.SWITCHES (12 Nov 2026): the old arm without IDC'
+      incomplete:
+      - 'identity keeps moving (RHO_ID, ID_REC) and still feeds goals (weekly_beliefs: GOAL_CLIMATE pull reads w.ident)
+        and practice_game''s conformity; PROT_BASE leaves a belonging-free protest rate'
+      - 'BS_STEREO is not zeroed: stereotype x low standing still moves appraisal, so belonging still varies'
+    boundary:
+      code_path: 'belonging = afford x sigmoid(app_trait + app_state) (world.py 1534); weekly_belonging (world.py 2589):
+        appraisal target BS_TEACH tsup + BS_PEER peer + BS_REC z - BS_STEREO stereo low (world.py 2601), identity world.py
+        2604 (built world.py 1159), agentic engagement''s belonging term world.py 2615; consequences: skipping BEL_SKIP
+        (world.py 2229), protest PROT_K (world.py 2082), identity read by effort (IDC, effort-state''s channel), goals (weekly_beliefs''
+        GOAL_CLIMATE pull) and practice_game''s conformity'
+      removes: 'appraisal formation (all four sources 0, BS_STEREO included: app_state stays 0), identity''s variation and
+        dynamics (ABL_BELONGING 1: w.ident built at its cohort mean per domain and never updated), belonging''s term in
+        agentic engagement (replaced by its cohort mean), and the consequences BEL_SKIP, PROT_K 0'
+      keeps: 'belonging itself as a measured state (afford x sigmoid(app_trait): B1/B2 read it), PROT_BASE (a belonging-free
+        protest rate), IDC (effort-state''s coefficient, now reading a cohort-constant identity), teacher support''s response
+        to engagement (TS_AE: agency is kept; its goals term is goals-behaviour''s), every draw (aligned)'
+      anchors_at: world.py with the switches (built)
+  no_misconceptions@consolidate:
+    names:
+    - misconceptions
+    incomplete:
+    - MIS_PREV 0 leaves every fragment at priority 0, but fires() still fires on a trap with chance sigmoid(MIS_K (0 - frac
+      x cue)) (about .5 at low frac), so misconception errors continue
+    - peer passing (MIS_PASS) and discussion create fragments from 0 (cur + MIS_PASS (1 - cur))
+    - 'instrumented (N 200, 50 days): misconception errors 455 against the base''s 893; mean fragment priority .0009 (created
+      from 0)'
+    superseded_by: no_misconceptions
+    note: 'consolidate.ABLATIONS'' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
+            fixed by the ablation-defects worker); kept so the 2 Nov, 11 Nov and 12 Nov (result-landed.json) results it
+            produced stay explained'
+  no_misconceptions:
+    names:
+    - misconceptions
+    boundary:
+      code_path: 'fragment state w.prim (build world.py 1081), its writes through mis_set (world.py 1368: lesson hybrids
+        MIS_GROW, peer passing MIS_PASS, discussion passing, error correction, refutation), and its readout on trap items
+        fires/readout (world.py 1786, world.py 1471), read by attempt''s trap answer and peer passing, intuitive_fires (answer_short,
+        answer_kind) and reason''s MIS_ARG'
+      removes: 'every fragment (none at build: the prevalence draw is still made; mis_set writes nothing, so none is created
+        later) and every fragment answer: fires() is False on every trap item, whatever the priority (the defect: at priority
+        0 it fired with chance sigmoid(-MIS_K frac sc), about .5 at low frac), and readout''s fragmentary share is False
+        (FRAG, off by default)'
+      keeps: 'trap items and their framing (item tables), readout_u and frag-stream draws (aligned), the schema-cue state
+        w.sc (written, now unread), option elimination on trap MC items (option-elimination''s: a non-firing trap error
+        enters its lure draw, as any non-fired error does in the base), peer help''s explain/answer split (a friend who
+        does not pass a fragment explains or answers, as in the base), discussion''s argument rule (reason reads priority
+        0)'
+      anchors_at: world.py with the switches (built)
+  no_task_class@consolidate:
+    names:
+    - task-class-rich-tasks
+    incomplete:
+    - 'G_TASK is already 0 at the base (S1 adopted): the arm is the base. Task-class knowledge psi (drawn N(0, 1) at build)
+      still scales rich-task load (rich_score); no constant sets its spread'
+    superseded_by: no_task_class
+    note: 'consolidate.ABLATIONS'' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
+            fixed by the ablation-defects worker); kept so the 2 Nov, 11 Nov and 12 Nov (result-landed.json) results it
+            produced stay explained'
+  no_task_class:
+    names:
+    - task-class-rich-tasks
+    boundary:
+      decision: 'the task-class schema term is live: psi is drawn N(0, 1) at build and rich_score scales the unautomated
+        elements of a rich task by 2 sigmoid(-psi) whenever task_class is passed, which patterns.p5_p6_rich does for every
+        rich task (P5, P6). Only its growth is off (G_TASK 0, S1), so the old arm G_TASK 0 was the base. Testable by removal.'
+      code_path: w.psi (build world.py 1054; weekly_task growth world.py 2452, inert at G_TASK 0) and its one read, rich_score's
+        scaling (world.py 3029)
+      removes: 'the task-class scaling: every learner''s unautomated elements on a rich task as for psi 0 (factor 1)'
+      keeps: psi drawn (aligned) and still grown by G_TASK (0), the setting term CONTEXT_SD x, overload, the wrong-turn
+        cascade (CASCADE; a long task's early wrong turn, gated by task_class but not task-class knowledge), rater error
+      anchors_at: world.py with the switches (built)
+  no_attribution@consolidate:
+    names:
+    - attribution-persistence
+    incomplete:
+    - 'Q_RUN (quitting after an error run) is not attribution: it fires whatever the attribution'
+    superseded_by: no_attribution
+    note: 'consolidate.ABLATIONS'' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
+            fixed by the ablation-defects worker); kept so the 2 Nov, 11 Nov and 12 Nov (result-landed.json) results it
+            produced stay explained'
+  no_attribution:
+    names:
+    - attribution-persistence
+    boundary:
+      code_path: 'attribute() (world.py 2776) draws an attribution per outcome and, on a failure, applies its consequences:
+        AB_BETA (self-concept), AB_PAV (goals), HELP_TAU/EFF_TAU (helplessness, effort), EXT_VAL (value; ext_out under EXT_TRANSIENT);
+        quit_chance (world.py 2811) reads the last attribution (Q_AB)'
+      removes: 'every attribution consequence: AB_BETA, AB_PAV, HELP_TAU, EFF_TAU, EXT_VAL, Q_AB 0 (constant-only; no world.py
+        code is needed, which is the narrowest switch)'
+      keeps: 'the attribution draw and its counts (attr_counts, last_attr: aligned, read by AT1/AT2), err_run, and quitting''s
+        attribution-free terms: Q0, Q_RUN (error run, the defect: quitting after a run of errors fires whatever the attribution),
+        Q_PI, Q_MAP (GOAL_SCALE_Q), Q_CLIM and the value/self-concept terms'
+      anchors_at: world.py with the switches (built)
+  no_peers@consolidate:
+    names:
+    - peer-help-networks
+    incomplete:
+    - 'friendship ties still feed appraisal (weekly_belonging, RELATIONAL: friend count) and adolescence (FRIEND_V, off
+      by default); practice_game''s spread is untouched'
+    superseded_by: no_peers
+    note: 'consolidate.ABLATIONS'' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
+            fixed by the ablation-defects worker); kept so the 2 Nov, 11 Nov and 12 Nov (result-landed.json) results it
+            produced stay explained'
+  no_peers:
+    names:
+    - peer-help-networks
+    boundary:
+      code_path: 'peer help in attempt (world.py 1962: asking a friend, the friend''s pass/explain/answer, help_recv/help_given),
+        and friendship''s read by appraisal: weekly_belonging''s peer source (world.py 2595, RELATIONAL; world.py 2598)'
+      removes: 'peer help (PEER_SHARE 0: nobody asks a friend; the draw is still made) and friendship''s appraisal input
+        (ABL_PEERS 1: the peer source in appraisal is 0, as it is with no ties and no help)'
+      keeps: the friendship network itself (make_friends; nominations and M4N read it), practice_game (a harness-only conformity
+        game over random classmates, reading identity, not friendships or help), FRIEND_V (age-development's, off by default),
+        the board (VIS_*), BS_PEER (belonging's coefficient, now on a zero input)
+      anchors_at: world.py with the switches (built)
+constants:
+  N_LEARNERS:
+    owner: infra:population
+    reason: 'cohort size and class formation: world scaffolding every mechanism runs on, not a mechanism'
+    read_in:
+    - age_precycles (dead)
+    - board_chance
+    - build
+    - lessons
+    - make_friends
+    - new_cycle
+    - peer_weight
+    - practice_game
+    - probe_u
+    - puberty
+    - school_day
+    - start_adolescence
+    - test_score
+    - to_middle_school
+    - v8e2_value_update (dead)
+    - v8f_value_update (dead)
+    - value_update (dead)
+    - weekly_adolescence
+    - weekly_belonging
+  CLASS_SIZE:
+    owner: infra:population
+    reason: 'cohort size and class formation: world scaffolding every mechanism runs on, not a mechanism'
+    read_in:
+    - board_chance
+    - build
+    - to_middle_school
+  N_DOMAINS:
+    owner: infra:curriculum
+    reason: 'curriculum structure (domains, components, pacing, which components a composite task joins): read as index
+      arithmetic or schedule by many mechanisms'
+    read_in:
+    - age_precycles (dead)
+    - build
+    - sc_group
+    - school_day
+    - v8e2_value_update (dead)
+    - v8f_value_update (dead)
+    - value_update (dead)
+    - weekly_beliefs
+  PER_DOMAIN:
+    owner: infra:curriculum
+    reason: 'curriculum structure (domains, components, pacing, which components a composite task joins): read as index
+      arithmetic or schedule by many mechanisms'
+    read_in:
+    - attempt
+    - build
+    - choose
+    - comp
+    - lessons
+    - new_cycle
+    - prior_z
+    - rich_score
+    - summer_use (dead)
+    - test_score
+    - weekly_teaching
+  TAUGHT:
+    owner: infra:curriculum
+    reason: 'curriculum structure (domains, components, pacing, which components a composite task joins): read as index
+      arithmetic or schedule by many mechanisms'
+    read_in:
+    - attempt
+    - board_chance
+    - build
+    - init_sittings (dead)
+    - lessons
+    - new_cycle
+    - practice_game
+    - rate
+    - school_day
+    - weekly_adolescence
+    - weekly_beliefs
+    - weekly_belonging
+    - xfer_matrix (dead)
+  MATHS:
+    owner: infra:curriculum
+    reason: 'curriculum structure (domains, components, pacing, which components a composite task joins): read as index
+      arithmetic or schedule by many mechanisms'
+    read_in:
+    - build
+    - school_day
+    - summer_use (dead)
+  SCIENCE:
+    owner: infra:curriculum
+    reason: 'curriculum structure (domains, components, pacing, which components a composite task joins): read as index
+      arithmetic or schedule by many mechanisms'
+    read_in:
+    - build
+  VERBAL:
+    owner: infra:curriculum
+    reason: 'curriculum structure (domains, components, pacing, which components a composite task joins): read as index
+      arithmetic or schedule by many mechanisms'
+    read_in:
+    - build
+  HISTORY:
+    owner: infra:curriculum
+    reason: 'curriculum structure (domains, components, pacing, which components a composite task joins): read as index
+      arithmetic or schedule by many mechanisms'
+    read_in:
+    - build
+  CHESS:
+    owner: infra:curriculum
+    reason: 'curriculum structure (domains, components, pacing, which components a composite task joins): read as index
+      arithmetic or schedule by many mechanisms'
+    read_in:
+    - build (dead)
+  TYPING:
+    owner: infra:curriculum
+    reason: 'curriculum structure (domains, components, pacing, which components a composite task joins): read as index
+      arithmetic or schedule by many mechanisms'
+    read_in: []
+  K:
+    owner: infra:curriculum
+    reason: 'curriculum structure (domains, components, pacing, which components a composite task joins): read as index
+      arithmetic or schedule by many mechanisms'
+    read_in:
+    - _g9_init (dead)
+    - attempt (dead)
+    - build
+    - composite_item
+    - init_miss_switches (dead)
+    - logged_items
+    - test_score
+    - to_middle_school
+    - xfer_matrix (dead)
+  ITEMS_PER_COMP:
+    owner: infra:items
+    reason: 'item-bank layout: item -> component index arithmetic in every answering path'
+    read_in:
+    - _g9_init (dead)
+    - answer_kind
+    - answer_short
+    - attempt (dead)
+    - build
+    - composite_item
+    - discuss_pairs
+    - intuitive_fires
+    - logged_items
+    - reason
+    - revise
+    - test_score
+  DAYS_PER_COMP:
+    owner: infra:curriculum
+    reason: 'curriculum structure (domains, components, pacing, which components a composite task joins): read as index
+      arithmetic or schedule by many mechanisms'
+    read_in:
+    - attempt
+    - choose
+    - lessons
+    - test_score
+    - weekly_teaching
+  SCHOOL_DAYS:
+    owner: infra:calendar
+    reason: length of the school year (bookkeeping windows)
+    read_in:
+    - age_precycles (dead)
+    - build
+    - school_day
+  C_COUPLING:
+    owner: coupling
+    read_in:
+    - build
+  M0:
+    owner: coupling
+    read_in:
+    - build
+  R_INTRINSIC:
+    owner: coupling
+    read_in:
+    - school_day
+  G_PRACTICE:
+    owner: shared
+    shared:
+    - response-and-within-task-learning
+    - peer-help-networks
+    - discussion-persuasion
+    reason: the unit practice gain; reused as the scale of the explainer's gain (attempt) and of discussion learning, so
+      changing it changes both
+    read_in:
+    - _discussion_learning
+    - attempt
+    - restudy
+  MEM_DUR:
+    owner: item-memory
+    read_in:
+    - attempt
+  FSRS_C:
+    owner: item-memory
+    read_in:
+    - retrievability
+  FSRS_F:
+    owner: item-memory
+    read_in:
+    - retrievability
+  S0:
+    owner: item-memory
+    read_in:
+    - update_stability
+  G_STAB:
+    owner: item-memory
+    read_in:
+    - update_stability
+  S_EXP:
+    owner: item-memory
+    read_in:
+    - update_stability
+  R_EFF:
+    owner: item-memory
+    read_in:
+    - update_stability
+  FAIL_FRAC:
+    owner: item-memory
+    read_in:
+    - update_stability
+  STUDY_FRAC:
+    owner: item-memory
+    read_in:
+    - update_stability
+  KC_HALF:
+    owner: memory-forgetting
+    reason: initial and reset half-life of every component (build, new_cycle); lessons set h = KC_HALF exp(BETA_LAMBDA (A
+      - ENC_MID)); spacing's M1S saturation reference (off). A huge KC_HALF hits spacing's HALF_MAX cap (see no_forgetting)
+    read_in:
+    - _lesson_targeted
+    - build
+    - lessons
+    - new_cycle
+    - space
+    channels:
+      space: 'M1S''s saturation reference (off): spacing reads the starting half-life'
+  FLOOR_FRAC:
+    owner: memory-forgetting
+    read_in:
+    - _mem_decay (dead)
+    - decay_to
+    - summer_use (dead)
+    channels:
+      summer_use: forgetting applied at each summer use (SUMMER_USE, off)
+  SUMMER_DAYS:
+    owner: summer-break
+    read_in:
+    - calendar
+  SUMMER_AT:
+    owner: summer-break
+    reason: 'when the break starts (calendar); its other reads are year-2 bookkeeping windows (attempt, school_day, build)
+      and the v8f summer step, which a summer switch must not move: switch summer with SUMMER_DAYS, not SUMMER_AT'
+    read_in:
+    - _ic_extend (dead)
+    - attempt
+    - build
+    - calendar
+    - decay_to (dead)
+    - school_day
+    - v8f_value_update (dead)
+    channels:
+      _ic_extend: the interference clock's term/summer ratio (MEM_INTF, off)
+      decay_to: decay_to locates the break to apply summer uses (SUMMER_USE, off)
+      v8f_value_update: v8f's 12-week summer step for the value state (off)
+  GAMMA_L:
+    owner: cognitive-load
+    read_in:
+    - attempt
+  GAMMA_R:
+    owner: cognitive-load
+    read_in:
+    - attempt
+    - rich_score
+    channels:
+      rich_score: rich_score restates the response, load and effort equations for a whole task; the constant is read there
+        as its owner's term
+  ZETA:
+    owner: effort-state
+    read_in:
+    - answer_kind
+    - answer_short
+    - attempt
+    - rich_score
+    - test_score
+    channels:
+      rich_score: rich_score restates the response, load and effort equations for a whole task; the constant is read there
+        as its owner's term
+  MEM_FAST:
+    owner: item-memory
+    read_in:
+    - attempt
+  MEM_FAST_DAYS:
+    owner: item-memory
+    read_in:
+    - attempt
+  IDIO_SD:
+    owner: observation-measurement
+    read_in:
+    - build
+    - resp_sd (dead)
+    - test_score
+  RESP_PERSIST:
+    owner: observation-measurement
+    read_in:
+    - build
+    - logistic_resp
+    - school_day
+    - test_score
+  S_RESP:
+    owner: observation-measurement
+    read_in:
+    - logistic_resp
+    - resp_sd (dead)
+  RESP_TAU:
+    owner: observation-measurement
+    read_in:
+    - drift_resp (dead)
+  OBS_2PL:
+    owner: observation-measurement
+    read_in:
+    - build
+    - item_eta
+    - item_eta_v
+    - obs_item_sd
+    - test_score
+  OBS_ABILITY_SD:
+    owner: observation-measurement
+    read_in:
+    - obs_item_sd (dead)
+  OBS_B_RATIO:
+    owner: observation-measurement
+    read_in:
+    - obs_item_sd (dead)
+  OBS_COMP_SD:
+    owner: observation-measurement
+    read_in:
+    - build
+    - obs_item_sd (dead)
+    - test_score
+  OBS_LOGA_SD:
+    owner: observation-measurement
+    read_in:
+    - obs_loga_sd (dead)
+  OBS_LOGA_SD_CR:
+    owner: observation-measurement
+    read_in:
+    - obs_loga_sd (dead)
+  OBS_C_MC:
+    owner: observation-measurement
+    read_in:
+    - build
+  SC_V7W:
+    owner: self-concept-comparison
+    read_in:
+    - build
+    - weekly_beliefs
+  SC_LAMBDA:
+    owner: self-concept-comparison
+    read_in:
+    - weekly_beliefs
+  SC_A:
+    owner: self-concept-comparison
+    read_in:
+    - weekly_beliefs
+  SC_C:
+    owner: self-concept-comparison
+    read_in:
+    - weekly_beliefs
+  SC_SIGMA:
+    owner: self-concept-comparison
+    read_in:
+    - weekly_beliefs
+  SC_PHI:
+    owner: self-concept-comparison
+    read_in:
+    - sc_residual
+  SC_SCALE:
+    owner: self-concept-comparison
+    read_in:
+    - weekly_beliefs
+  SC_RESID_TAU:
+    owner: self-concept-comparison
+    read_in:
+    - weekly_beliefs
+  APT_S:
+    owner: coupling
+    read_in:
+    - build
+  SC_PSI:
+    owner: self-concept-comparison
+    read_in:
+    - sc_residual
+  CHUNK_LEVEL:
+    owner: chunking
+    read_in:
+    - readiness
+  CHUNK_COUNT:
+    owner: chunking
+    read_in:
+    - readiness
+  AUTOMATED:
+    owner: shared
+    shared:
+    - cognitive-load
+    - known-state
+    - goals-behaviour
+    - peer-help-networks
+    reason: one automation threshold (auto_at) gates the known state (known), load (elements, rich_score), careless slips
+      and who explains (attempt); the ROLE_AUTO_* multipliers exist because these roles were merged (panel identity test)
+    read_in:
+    - auto_at
+  ROLE_AUTO_KNOW:
+    owner: known-state
+    read_in:
+    - known
+  ROLE_AUTO_LOAD:
+    owner: cognitive-load
+    read_in:
+    - attempt
+    - elements
+    - rich_contract (dead)
+    - rich_score
+    channels:
+      rich_score: rich_score restates the response, load and effort equations for a whole task; the constant is read there
+        as its owner's term
+      rich_contract: CHUNK_1104's contraction counts the remaining automated elements (off)
+  ROLE_AUTO_BEHAV:
+    owner: shared
+    shared:
+    - goals-behaviour
+    - peer-help-networks
+    reason: 'attempt reads it twice: careless slips need an automated component (goals-behaviour) and a friend explains
+      only past it (peer-help-networks)'
+    read_in:
+    - attempt
+  ROLE_FLOOR_FAM:
+    owner: memory-forgetting
+    read_in:
+    - decay_to
+    - summer_use (dead)
+    channels:
+      summer_use: forgetting applied at each summer use (SUMMER_USE, off)
+  ROLE_GAIN_SOCIAL:
+    owner: shared
+    shared:
+    - peer-help-networks
+    - discussion-persuasion
+    reason: scales the explainer's gain (attempt, peer help) and discussion learning (_discussion_learning)
+    read_in:
+    - _discussion_learning
+    - attempt
+  ROLE_GAIN_FAIL:
+    owner: response-and-within-task-learning
+    read_in:
+    - restudy
+  FIX_GUESS_FLOOR:
+    owner: observation-measurement
+    read_in:
+    - attempt
+    - test_score
+  RESP_RECOG_SHORT:
+    owner: observation-measurement
+    read_in:
+    - answer_short
+  RESP_RECOG_KIND:
+    owner: observation-measurement
+    read_in:
+    - answer_kind
+  COPY_NO_RETRIEVAL:
+    owner: infra:correction
+    reason: adopted defect fixes that gate retrieval credit across spacing, item memory, discrimination, misconceptions
+      and span; not a mechanism and never ablated
+    read_in:
+    - attempt
+  GUESS_NO_RETRIEVAL:
+    owner: infra:correction
+    reason: adopted defect fixes that gate retrieval credit across spacing, item memory, discrimination, misconceptions
+      and span; not a mechanism and never ablated
+    read_in:
+    - attempt
+  INSTR_2C:
+    owner: infra:harness
+    reason: read only by the harness (patterns.py, checks.py), never in world.py
+    read_in: []
+  V8E:
+    owner: value-achievement
+    reason: value-source switch (value_update, perceived_support); off
+    read_in:
+    - age_precycles (dead)
+    - build
+    - perceived_support
+    - value_update
+    - weekly_adolescence
+    channels:
+      weekly_adolescence: 'model-version flag read by age-development to pick the value stack''s adolescence form (V8_ADOL:
+        stack = V8_ADOL and (V8E or V8E2); V8F''s adolescence offset); not a parameter of age-development'
+      age_precycles: model-version flag read by age-development's pre-cycles to zero the value stack's year tallies when
+        the stack is on (V8_ADOL (c)); not a parameter of age-development
+  EXT_TRANSIENT:
+    owner: attribution-persistence
+    reason: 'EXT_VAL''s hits given back over days: attribution''s external-value path; off'
+    path: attribution->value
+    read_in:
+    - attribute
+    - build
+    - school_day
+    - value_update
+    channels:
+      value_update: value relaxes without the outstanding external-attribution hits (off)
+  V8E_WB:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - value_update (dead)
+  V8E_WP:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - value_update (dead)
+  V8E_PHI_I:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - value_update (dead)
+  V8E_PHI_U:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - v8e2_value_update (dead)
+    - v8f_value_update (dead)
+    - value_update (dead)
+  V8E_ICC:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - build (dead)
+  EXT_RETAIN:
+    owner: attribution-persistence
+    reason: EXT_TRANSIENT give-back rate; off
+    path: attribution->value
+    read_in:
+    - school_day (dead)
+  V8E_SIG0:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - v8e_sig0
+    channels:
+      v8e2_floor_tau: the v0 disengagement floor's value weight, in value units (V8E2, off)
+  V8E2:
+    owner: shared
+    shared:
+    - value-achievement
+    - self-concept-comparison
+    - effort-state
+    - goals-behaviour
+    - attribution-persistence
+    - response-and-within-task-learning
+    reason: model-version switch (v8e2) rewiring value, self-concept, effort, skipping/optional practice, quitting and the
+      rate; off at defaults
+    read_in:
+    - age_precycles (dead)
+    - attempt
+    - attribute
+    - build
+    - effort
+    - perceived_support
+    - quit_chance
+    - rate
+    - sc_residual
+    - school_day
+    - test_score
+    - value_units
+    - value_update
+    - weekly_adolescence
+    - weekly_beliefs
+    channels:
+      weekly_adolescence: 'model-version flag read by age-development to pick the value stack''s adolescence form (V8_ADOL:
+        stack = V8_ADOL and (V8E or V8E2); V8F''s adolescence offset); not a parameter of age-development'
+      age_precycles: model-version flag read by age-development's pre-cycles to zero the value stack's year tallies when
+        the stack is on (V8_ADOL (c)); not a parameter of age-development
+  V8E2_LAM:
+    owner: self-concept-comparison
+    read_in:
+    - weekly_beliefs
+  V8E2_SIGMA:
+    owner: self-concept-comparison
+    read_in:
+    - v8e2_sigma
+  V8E2_TAU:
+    owner: self-concept-comparison
+    read_in:
+    - weekly_beliefs
+  V8E2_S:
+    owner: self-concept-comparison
+    read_in:
+    - build (dead)
+    - weekly_beliefs
+  V8E2_A:
+    owner: self-concept-comparison
+    read_in:
+    - weekly_beliefs
+  V8E2_C:
+    owner: self-concept-comparison
+    read_in:
+    - weekly_beliefs
+  V8E2_PHI:
+    owner: self-concept-comparison
+    read_in:
+    - sc_residual
+  V8E2_PSI:
+    owner: self-concept-comparison
+    read_in:
+    - sc_residual
+  V8E2_WB:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - v8e2_value_update (dead)
+  V8E2_WPC:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - v8e2_value_update (dead)
+  V8E2_WPU:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - v8e2_value_update (dead)
+  V8E2_PHI_I:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - v8e2_value_update (dead)
+  V8E2_AS:
+    owner: effort-state
+    read_in:
+    - v8e2_motive
+  V8E2_KB:
+    owner: effort-state
+    reason: self-concept colouring of the rapid-guess expectancy (v8e2_expectancy); off
+    read_in:
+    - v8e2_expectancy
+  V8E2_BV:
+    owner: effort-state
+    reason: test effort per SD of value (test_score); off
+    read_in:
+    - test_score
+  V8E2_AV:
+    owner: effort-state
+    read_in:
+    - v8e2_motive
+  V8E2_OPT:
+    owner: value-achievement
+    reason: value's effect on optional practice (school_day); off
+    read_in:
+    - school_day (dead)
+  V8E2_SKIP:
+    owner: value-achievement
+    reason: value's effect on skipping; off
+    read_in:
+    - school_day (dead)
+  V8E2_QUIT:
+    owner: value-achievement
+    reason: value's effect on quitting (quit_chance); off
+    read_in:
+    - quit_chance (dead)
+    channels:
+      quit_chance: value's effect on quitting (V8E2, off)
+  V8E4:
+    owner: shared
+    shared:
+    - effort-state
+    - self-concept-comparison
+    reason: 'model-version switch (v8e4): practice and test effort read value only; expectancy enters the response logit;
+      off at defaults'
+    read_in:
+    - build
+    - effort
+    - test_score
+    - v8e2_expectancy
+    - v8e2_floor_tau
+    - v8e2_motive
+    - v8e4_es
+  V8E4_AV:
+    owner: effort-state
+    read_in:
+    - v8e2_motive (dead)
+  V8E4_ES:
+    owner: self-concept-comparison
+    reason: expectancy's direct term in the response logit (v8e4_es, test_score); off
+    read_in:
+    - test_score (dead)
+    - v8e4_es
+  VALUE_UNITS:
+    owner: value-achievement
+    reason: value's units for its pre-v8e2 consumers (value_units); off
+    read_in:
+    - build
+    - value_units
+  VU_MU:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - value_units (dead)
+  VU_SD:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - value_units (dead)
+  V8E5:
+    owner: shared
+    shared:
+    - value-achievement
+    - self-concept-comparison
+    - goals-behaviour
+    - attribution-persistence
+    reason: 'model-version switch (v8e5): value and self-concept move optional practice and quitting; off at defaults'
+    read_in:
+    - build
+    - quit_chance (dead)
+    - school_day
+  V8E5_OV:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - school_day (dead)
+  V8E5_OS:
+    owner: self-concept-comparison
+    reason: self-concept's effect on optional practice; off
+    read_in:
+    - school_day (dead)
+  V8E5_QV:
+    owner: value-achievement
+    reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
+      value_units) or as value consequences; off at defaults
+    read_in:
+    - quit_chance (dead)
+    channels:
+      quit_chance: value's effect on quitting (V8E5, off)
+  V8E5_QS:
+    owner: self-concept-comparison
+    reason: self-concept's effect on quitting; off
+    read_in:
+    - quit_chance (dead)
+    channels:
+      quit_chance: self-concept's effect on quitting (V8E5, off)
+  V8E5_CPI:
+    owner: goals-behaviour
+    reason: optional practice's rate form (conscientiousness); off
+    read_in:
+    - school_day
+  V8E5_R0:
+    owner: goals-behaviour
+    reason: optional practice's mean rate under V8E5_CPI; off
+    read_in:
+    - school_day (dead)
+  V8F:
+    owner: shared
+    shared:
+    - value-achievement
+    - effort-state
+    - self-concept-comparison
+    reason: 'model-version switch (v8f): trait + state value; test effort; the accuracy-only self-concept shadow; off at
+      defaults'
+    read_in:
+    - build
+    - new_cycle
+    - start_adolescence
+    - test_score
+    - v8e2_motive (dead)
+    - value_update (dead)
+    - weekly_adolescence
+    - weekly_beliefs
+    channels:
+      start_adolescence: 'model-version flag read by age-development to pick the value stack''s adolescence form (V8_ADOL:
+        stack = V8_ADOL and (V8E or V8E2); V8F''s adolescence offset); not a parameter of age-development'
+      weekly_adolescence: 'model-version flag read by age-development to pick the value stack''s adolescence form (V8_ADOL:
+        stack = V8_ADOL and (V8E or V8E2); V8F''s adolescence offset); not a parameter of age-development'
+  V8F_H:
+    owner: value-achievement
+    read_in:
+    - v8f_value_update (dead)
+  V8F_HS:
+    owner: value-achievement
+    read_in:
+    - build
+    - v8f_value (dead)
+  V8F_WT:
+    owner: value-achievement
+    read_in:
+    - build
+    - v8f_value (dead)
+  V8F_WC:
+    owner: value-achievement
+    read_in:
+    - build
+    - v8f_value (dead)
+  V8F_CS:
+    owner: value-achievement
+    read_in:
+    - build
+    - v8f_value (dead)
+  V8F_CP:
+    owner: value-achievement
+    read_in:
+    - build
+    - v8f_value (dead)
+  V8F_PHI_S:
+    owner: value-achievement
+    read_in:
+    - v8f_value_update (dead)
+  V8F_CA:
+    owner: value-achievement
+    read_in:
+    - build
+    - v8f_ca (dead)
+  V8F_BV:
+    owner: effort-state
+    read_in:
+    - test_score (dead)
+  V8F_BI:
+    owner: effort-state
+    read_in:
+    - test_score (dead)
+  V8F_AV:
+    owner: effort-state
+    read_in:
+    - v8e2_motive (dead)
+  V8F_AF:
+    owner: shared
+    shared:
+    - value-achievement
+    - self-concept-comparison
+    reason: value-form switch; its R3 form changes the self-concept residual's weight (v8e2_sigma). Off at defaults
+    read_in:
+    - build
+    - v8e2_sigma
+    - v8f_ca (dead)
+    - v8f_value (dead)
+    - v8f_value_update (dead)
+  V8F_CA95:
+    owner: value-achievement
+    read_in:
+    - v8f_ca (dead)
+  V8F_CA_K:
+    owner: value-achievement
+    read_in:
+    - v8f_ca (dead)
+  V8F_CA_MAX:
+    owner: value-achievement
+    read_in:
+    - build
+    - v8f_ca (dead)
+  V8F_HA:
+    owner: value-achievement
+    read_in:
+    - v8f_value_update (dead)
+  V8F_R1_INIT:
+    owner: value-achievement
+    read_in:
+    - v8f_value_update (dead)
+  V8F_SIG_NU:
+    owner: shared
+    shared:
+    - value-achievement
+    - self-concept-comparison
+    reason: R3's fall in the self-concept residual weight with age (v8e2_sigma), under V8F_AF 4. Off at defaults
+    read_in:
+    - v8e2_sigma
+  COMPOSITE_CR:
+    owner: observation-measurement
+    read_in:
+    - attempt
+    - build (dead)
+  HYPER:
+    owner: infra:curriculum
+    reason: 'curriculum structure (domains, components, pacing, which components a composite task joins): read as index
+      arithmetic or schedule by many mechanisms'
+    read_in:
+    - build
+    - xfer_matrix (dead)
+  COMPOSITE_ITEMS:
+    owner: infra:items
+    reason: 'item-bank layout: item -> component index arithmetic in every answering path'
+    read_in:
+    - build
+    - composite_item
+  RHO_SELF:
+    owner: self-concept-comparison
+    read_in:
+    - weekly_beliefs
+  KAPPA_SELF:
+    owner: self-concept-comparison
+    read_in:
+    - weekly_beliefs
+  RHO_VALUE:
+    owner: value-achievement
+    read_in:
+    - v8e2_value_update (dead)
+    - v8e_c (dead)
+    - v8f_value_update (dead)
+    - value_update
+  SUPPORT:
+    owner: cognitive-load
+    read_in:
+    - rich_score
+    channels:
+      rich_score: rich_score restates the response, load and effort equations for a whole task; the constant is read there
+        as its owner's term
+  G_LESSON:
+    owner: lesson-attachment
+    read_in:
+    - _lesson_targeted
+    - case_lesson
+    - lessons
+  RATE_B:
+    owner: response-and-within-task-learning
+    read_in:
+    - rate
+  RATE_V:
+    owner: response-and-within-task-learning
+    read_in:
+    - rate
+  E_INNER:
+    owner: cognitive-load
+    read_in:
+    - elements
+    - rich_contract (dead)
+    - rich_score
+    channels:
+      rich_score: rich_score restates the response, load and effort equations for a whole task; the constant is read there
+        as its owner's term
+      rich_contract: CHUNK_1104's contraction counts the remaining unautomated elements (off)
+  KAPPA_NEAR:
+    owner: self-concept-comparison
+    read_in:
+    - weekly_beliefs
+  STATE_SD:
+    owner: effort-state
+    path: day state
+    read_in:
+    - build
+    - school_day
+  DAILY_SD:
+    owner: effort-state
+    read_in:
+    - effort
+    - rich_score
+    channels:
+      rich_score: rich_score restates the response, load and effort equations for a whole task; the constant is read there
+        as its owner's term
+  EFF_HALF:
+    owner: effort-state
+    path: day state
+    read_in:
+    - school_day
+  STATE_HL_SHORT:
+    owner: effort-state
+    reason: switch on the day state's half-life (school_day)
+    read_in:
+    - school_day
+  STAMINA:
+    owner: effort-state
+    read_in:
+    - school_day (dead)
+    - test_score
+  N_SETTINGS:
+    owner: task-class-rich-tasks
+    read_in:
+    - build
+  FAMILY:
+    owner: self-concept-comparison
+    read_in:
+    - family
+  CONTEXT_SD:
+    owner: task-class-rich-tasks
+    read_in:
+    - rich_score
+  N_TASK_CLASSES:
+    owner: task-class-rich-tasks
+    read_in:
+    - build
+    - weekly_task
+  G_TASK:
+    owner: task-class-rich-tasks
+    read_in:
+    - weekly_task
+  CASCADE:
+    owner: task-class-rich-tasks
+    read_in:
+    - rich_score
+  ENGAGE_SD:
+    owner: effort-state
+    path: engagement episodes
+    read_in:
+    - build
+    - school_day
+  ENGAGE_HALF_LIFE:
+    owner: effort-state
+    path: engagement episodes
+    read_in:
+    - school_day
+  DISC_H0:
+    owner: chunking
+    read_in:
+    - attempt
+  DISC_K:
+    owner: chunking
+    read_in:
+    - attempt
+  IMPASSE:
+    owner: chunking
+    read_in:
+    - attempt
+  TAKEOVER:
+    owner: chunking
+    read_in:
+    - attempt
+  PK0:
+    owner: chunking
+    read_in:
+    - attempt
+  PROF0:
+    owner: chunking
+    read_in:
+    - attempt
+  PROF_RATE:
+    owner: chunking
+    read_in:
+    - attempt
+  RT_BASE:
+    owner: response-and-within-task-learning
+    read_in:
+    - attempt
+  RT_PER_ELEM:
+    owner: response-and-within-task-learning
+    read_in:
+    - attempt
+  RT_CHUNK:
+    owner: chunking
+    read_in:
+    - attempt
+  RT_SPEED:
+    owner: response-and-within-task-learning
+    read_in:
+    - attempt
+  RT_SD:
+    owner: response-and-within-task-learning
+    read_in:
+    - attempt
+  RT_HINT:
+    owner: help-seeking-gaming
+    read_in:
+    - attempt
+  MIS_PER_DOMAIN:
+    owner: misconceptions
+    read_in:
+    - build
+  MIS_PREV:
+    owner: misconceptions
+    path: fragment prevalence
+    read_in:
+    - build
+  TRAP_SHARE:
+    owner: misconceptions
+    read_in:
+    - build
+  MIS_K:
+    owner: misconceptions
+    read_in:
+    - fires
+  MIS_GROW:
+    owner: misconceptions
+    read_in:
+    - _lesson_targeted
+    - lessons
+  MIS_CORRECT:
+    owner: misconceptions
+    read_in:
+    - correct_error
+  MIS_FLOOR:
+    owner: misconceptions
+    read_in:
+    - correct_error
+    - weekly_teaching
+  ENC_FLOOR:
+    owner: lesson-attachment
+    read_in:
+    - _lesson_targeted
+    - lessons
+  ENC_K:
+    owner: lesson-attachment
+    read_in:
+    - _lesson_targeted
+    - lessons
+  ENC_MID:
+    owner: lesson-attachment
+    read_in:
+    - _lesson_targeted
+    - lessons
+  G_UNANCHORED:
+    owner: lesson-attachment
+    read_in:
+    - _lesson_targeted
+    - lessons
+  ACT_DAYS:
+    owner: lesson-attachment
+    read_in:
+    - anchor_strength
+  BETA_LAMBDA:
+    owner: lesson-attachment
+    read_in:
+    - _lesson_targeted
+    - lessons
+    reason: 'read only in lessons(): h = KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), how strongly a lesson''s anchoring sets
+      its retention; lesson-attachment''s equation (mechanisms.yaml lesson-attachment `equation`) though constant_names
+      lists it under memory-forgetting'
+  EXT_PROBS:
+    owner: cognitive-load
+    read_in:
+    - build
+  MC_SHARE:
+    owner: observation-measurement
+    read_in:
+    - build
+  HELP_PROP:
+    owner: help-seeking-gaming
+    read_in:
+    - attempt
+  HINT_GEN:
+    owner: help-seeking-gaming
+    read_in:
+    - attempt
+  HINT_REMOVES:
+    owner: cognitive-load
+    read_in:
+    - attempt
+  HINT_BOOST:
+    owner: help-seeking-gaming
+    read_in:
+    - attempt
+  NONE:
+    owner: infra:codes
+    reason: enumeration codes (support kinds, goal indices); renaming them changes nothing
+    read_in:
+    - attempt
+  HINT:
+    owner: infra:codes
+    reason: enumeration codes (support kinds, goal indices); renaming them changes nothing
+    read_in:
+    - attempt
+  ANSWER_AI:
+    owner: infra:codes
+    reason: enumeration codes (support kinds, goal indices); renaming them changes nothing
+    read_in:
+    - attempt
+    - school_day
+  HINT_AI:
+    owner: infra:codes
+    reason: enumeration codes (support kinds, goal indices); renaming them changes nothing
+    read_in:
+    - attempt
+    - school_day
+  ANSWER_AI_P:
+    owner: help-seeking-gaming
+    read_in:
+    - attempt
+  MAP:
+    owner: infra:codes
+    reason: enumeration codes (support kinds, goal indices); renaming them changes nothing
+    read_in:
+    - _explain_draw
+    - _explain_record (dead)
+    - attempt
+    - effort
+    - quit_chance
+    - school_day
+    - weekly_adolescence
+    - weekly_beliefs
+    - weekly_belonging
+  PAP:
+    owner: infra:codes
+    reason: enumeration codes (support kinds, goal indices); renaming them changes nothing
+    read_in:
+    - _explain_draw (dead)
+    - _explain_record (dead)
+    - attempt
+    - effort
+    - school_day
+    - weekly_beliefs
+    - weekly_belonging (dead)
+  PAV:
+    owner: infra:codes
+    reason: enumeration codes (support kinds, goal indices); renaming them changes nothing
+    read_in:
+    - attempt
+    - attribute
+    - effort
+    - school_day
+    - weekly_beliefs
+  WA:
+    owner: infra:codes
+    reason: enumeration codes (support kinds, goal indices); renaming them changes nothing
+    read_in:
+    - attempt
+    - effort
+    - school_day
+    - weekly_beliefs
+  GOAL_CORR:
+    owner: goals-behaviour
+    read_in:
+    - build
+  GOAL_DOMAIN_SD:
+    owner: goals-behaviour
+    read_in:
+    - build
+  GOAL_FAIL:
+    owner: goals-behaviour
+    read_in:
+    - weekly_beliefs
+  GOAL_DECAY:
+    owner: goals-behaviour
+    read_in:
+    - weekly_beliefs
+  GOAL_CLIMATE:
+    owner: goals-behaviour
+    read_in:
+    - weekly_beliefs
+  WA_SPREAD:
+    owner: goals-behaviour
+    read_in:
+    - weekly_beliefs
+  GAME_BASE:
+    owner: help-seeking-gaming
+    read_in:
+    - attempt
+  GAME_VALUE:
+    owner: help-seeking-gaming
+    read_in:
+    - attempt
+  GAME_FRUST:
+    owner: help-seeking-gaming
+    read_in:
+    - attempt
+  GAME_PRIOR:
+    owner: help-seeking-gaming
+    read_in:
+    - attempt
+  GAME_BURST:
+    owner: help-seeking-gaming
+    read_in:
+    - attempt
+  CARELESS:
+    owner: goals-behaviour
+    read_in:
+    - attempt
+  CARELESS_PAP:
+    owner: goals-behaviour
+    read_in:
+    - attempt
+  SKIP_BASE:
+    owner: goals-behaviour
+    read_in:
+    - school_day
+  SKIP_WA:
+    owner: goals-behaviour
+    read_in:
+    - school_day
+  SKIP_PAV:
+    owner: goals-behaviour
+    read_in:
+    - school_day
+  SKIP_MAP:
+    owner: goals-behaviour
+    read_in:
+    - school_day
+  HARV_BASE:
+    owner: goals-behaviour
+    read_in:
+    - attempt
+  HARV_WA:
+    owner: goals-behaviour
+    read_in:
+    - attempt
+  HARV_PAP:
+    owner: goals-behaviour
+    read_in:
+    - attempt
+  HARV_MAP:
+    owner: goals-behaviour
+    read_in:
+    - attempt
+  HELP_MAP:
+    owner: help-seeking-gaming
+    read_in:
+    - attempt
+  HELP_PAV:
+    owner: help-seeking-gaming
+    read_in:
+    - attempt
+  GAME_DISP_SD:
+    owner: help-seeking-gaming
+    read_in:
+    - build
+  HARV_DISP_SD:
+    owner: goals-behaviour
+    read_in:
+    - build
+  N_FRIENDS:
+    owner: peer-help-networks
+    read_in:
+    - build
+    - make_friends
+  PEER_SHARE:
+    owner: peer-help-networks
+    read_in:
+    - attempt
+  TEACHER_KNOWS:
+    owner: misconceptions
+    reason: which teachers know a component misconception; re-drawn at the middle-school move (to_middle_school)
+    read_in:
+    - build
+    - to_middle_school
+    channels:
+      to_middle_school: teachers re-drawn at the middle-school move (adolescence, off by default)
+  EXPLAIN_GAIN:
+    owner: peer-help-networks
+    read_in:
+    - attempt
+  MIS_PASS:
+    owner: shared
+    shared:
+    - misconceptions
+    - peer-help-networks
+    - discussion-persuasion
+    reason: a fragment passed by a friend whose fragment fires (attempt, peer help) or taken in discussion after a wrong
+      answer (_discussion_learning); moves misconception state
+    read_in:
+    - _discussion_learning
+    - attempt
+  PARENT_HELP:
+    owner: parental-help
+    read_in:
+    - school_day
+  REFUTE:
+    owner: shared
+    shared:
+    - misconceptions
+    - discussion-persuasion
+    reason: weekly teacher refutation (weekly_teaching) and the fragment's weakening after a right answer is taken in discussion
+      (_discussion_learning)
+    path: teacher refutation
+    read_in:
+    - _discussion_learning
+    - weekly_teaching
+  SWITCH_K:
+    owner: discussion-persuasion
+    read_in:
+    - discuss_pairs
+    - revise
+  CO_CONSTRUCT:
+    owner: discussion-persuasion
+    read_in:
+    - discuss_pairs
+  ARG:
+    owner: discussion-persuasion
+    read_in:
+    - discuss_pairs
+    - revise
+  MIS_ARG:
+    owner: discussion-persuasion
+    read_in:
+    - reason
+  HELP_SEL:
+    owner: peer-help-networks
+    read_in:
+    - attempt
+  F_MAX:
+    owner: peer-help-networks
+    read_in:
+    - build
+    - make_friends
+  SOC_SD:
+    owner: peer-help-networks
+    read_in:
+    - build
+    - make_friends
+  APP_MEAN:
+    owner: belonging-identity
+    read_in:
+    - build
+  APP_SD:
+    owner: belonging-identity
+    read_in:
+    - build
+  AFF_MEAN:
+    owner: belonging-identity
+    read_in:
+    - build
+  AFF_SD:
+    owner: belonging-identity
+    read_in:
+    - build
+  STEREO_SHARE:
+    owner: belonging-identity
+    read_in:
+    - build
+  RHO_APP:
+    owner: belonging-identity
+    read_in:
+    - weekly_belonging
+  BS_TEACH:
+    owner: belonging-identity
+    path: appraisal sources
+    read_in:
+    - weekly_belonging
+  BS_PEER:
+    owner: belonging-identity
+    path: appraisal sources
+    read_in:
+    - weekly_belonging
+  BS_REC:
+    owner: belonging-identity
+    path: appraisal sources
+    read_in:
+    - weekly_belonging
+  BS_STEREO:
+    owner: belonging-identity
+    path: appraisal sources
+    read_in:
+    - weekly_belonging
+  RHO_ID:
+    owner: belonging-identity
+    read_in:
+    - weekly_belonging
+  ID_REC:
+    owner: belonging-identity
+    read_in:
+    - weekly_belonging
+  IDC:
+    owner: effort-state
+    reason: 'identity x difficulty term inside effort(): belonging-identity''s channel into effort-state''s equation (reads
+      w.ident); listed under effort-state in mechanisms.yaml and kept there'
+    path: identity->effort
+    read_in:
+    - effort
+  BEL_SKIP:
+    owner: belonging-identity
+    path: belonging->skipping
+    read_in:
+    - school_day
+  RHO_TS:
+    owner: belonging-identity
+    read_in:
+    - weekly_belonging
+  TS_AE:
+    owner: belonging-identity
+    read_in:
+    - weekly_belonging
+  PROT_BASE:
+    owner: belonging-identity
+    path: belonging->protest
+    read_in:
+    - attempt
+  PROT_K:
+    owner: belonging-identity
+    path: belonging->protest
+    read_in:
+    - attempt
+  MEMORY:
+    owner: peer-help-networks
+    read_in:
+    - practice_game
+  VIS_COST:
+    owner: peer-help-networks
+    read_in:
+    - school_day
+  VIS_PAP:
+    owner: peer-help-networks
+    read_in:
+    - school_day
+  BOARD_TOP:
+    owner: peer-help-networks
+    read_in:
+    - board_chance
+  FAM_G:
+    owner: familiarity-recognition
+    read_in:
+    - attempt
+    - restudy
+  FAM_LESSON:
+    owner: familiarity-recognition
+    read_in:
+    - _lesson_targeted
+    - case_lesson
+    - lessons
+  FAM_REC:
+    owner: familiarity-recognition
+    read_in:
+    - answer_kind
+    - answer_short
+    - attempt
+    - test_score
+  FAM_HALF_X:
+    owner: memory-forgetting
+    read_in:
+    - decay_to
+    - summer_use (dead)
+    channels:
+      summer_use: forgetting applied at each summer use (SUMMER_USE, off)
+  FAIL_LEARN:
+    owner: response-and-within-task-learning
+    read_in:
+    - attempt
+    - restudy
+  APPLY_SHARE:
+    owner: transfer-span
+    read_in:
+    - build
+  SPAN0:
+    owner: transfer-span
+    read_in:
+    - build
+    - new_cycle
+  SPAN_G:
+    owner: transfer-span
+    read_in:
+    - attempt
+  TR_COST:
+    owner: transfer-span
+    read_in: []
+  SPAN_CASE:
+    owner: transfer-span
+    read_in:
+    - _lesson_targeted
+    - case_lesson
+    - lessons
+  SPAN_CMP:
+    owner: transfer-span
+    read_in:
+    - case_lesson
+  SPAN_INV:
+    owner: transfer-span
+    read_in:
+    - case_lesson
+  SIM_MAX:
+    owner: discrimination
+    read_in:
+    - build
+  DISC_G:
+    owner: discrimination
+    read_in:
+    - attempt
+  DISC_ERR:
+    owner: discrimination
+    read_in:
+    - attempt
+  NOTICE_K:
+    owner: transfer-span
+    read_in:
+    - attempt
+    - test_score
+  NOTICE_0:
+    owner: transfer-span
+    read_in:
+    - attempt
+    - test_score
+  RE_C:
+    owner: response-and-within-task-learning
+    read_in:
+    - attempt
+  STYLE_GEN:
+    owner: attribution-persistence
+    path: attribution formation
+    read_in:
+    - build
+  STYLE_DOM:
+    owner: attribution-persistence
+    path: attribution formation
+    read_in:
+    - build
+  AB0:
+    owner: attribution-persistence
+    path: attribution formation
+    read_in:
+    - attribute
+  EF0:
+    owner: attribution-persistence
+    path: attribution formation
+    read_in:
+    - attribute
+  EX0:
+    owner: attribution-persistence
+    path: attribution formation
+    read_in:
+    - attribute
+  SSB:
+    owner: attribution-persistence
+    path: attribution formation
+    read_in:
+    - attribute
+  MS_W:
+    owner: attribution-persistence
+    path: attribution formation
+    read_in:
+    - attribute
+  STAB_W:
+    owner: attribution-persistence
+    path: attribution formation
+    read_in:
+    - attribute
+  TASK_W:
+    owner: attribution-persistence
+    path: attribution formation
+    read_in:
+    - attribute
+  CLIM_W:
+    owner: attribution-persistence
+    path: attribution formation
+    read_in:
+    - attribute
+  AB_BETA:
+    owner: attribution-persistence
+    path: attribution->self-concept
+    read_in:
+    - attribute
+  AB_PAV:
+    owner: attribution-persistence
+    path: attribution->goals
+    read_in:
+    - attribute
+  HELP_TAU:
+    owner: attribution-persistence
+    path: attribution->effort
+    read_in:
+    - attribute
+  EFF_TAU:
+    owner: attribution-persistence
+    path: attribution->effort
+    read_in:
+    - attribute
+  EXT_VAL:
+    owner: attribution-persistence
+    path: attribution->value
+    read_in:
+    - attribute
+  HELP_DECAY:
+    owner: attribution-persistence
+    path: attribution->effort
+    read_in:
+    - school_day
+  Q0:
+    owner: attribution-persistence
+    path: quitting base
+    read_in:
+    - quit_chance
+  Q_RUN:
+    owner: attribution-persistence
+    path: quitting (error run, no attribution)
+    read_in:
+    - quit_chance
+  Q_AB:
+    owner: attribution-persistence
+    path: attribution->quitting
+    read_in:
+    - quit_chance
+  Q_PI:
+    owner: attribution-persistence
+    path: quitting base
+    read_in:
+    - quit_chance
+  Q_MAP:
+    owner: attribution-persistence
+    path: quitting base
+    read_in:
+    - quit_chance
+  Q_CLIM:
+    owner: attribution-persistence
+    path: quitting base
+    read_in:
+    - quit_chance
+  N_PRIM:
+    owner: misconceptions
+    read_in:
+    - build
+  PRIM_OF_Q:
+    owner: misconceptions
+    read_in:
+    - build
+  SPILL:
+    owner: misconceptions
+    read_in:
+    - correct_error
+    - mis_set
+  CUE_EVERY:
+    owner: misconceptions
+    read_in:
+    - build
+    - schema_cue
+  EVERY_SHARE:
+    owner: misconceptions
+    read_in:
+    - build
+  RIVAL:
+    owner: shared
+    shared:
+    - effort-state
+    - transfer-span
+    reason: 'v7a rival selector from the environment: A test-sitting state, C drifting rate (effort-state), B test distance
+      (transfer-span); empty at defaults'
+    read_in:
+    - build
+    - school_day
+    - test_score
+  TEST_SD:
+    owner: effort-state
+    read_in:
+    - test_score (dead)
+  TEST_DIST:
+    owner: transfer-span
+    read_in:
+    - test_score (dead)
+  DRIFT_SD:
+    owner: effort-state
+    read_in:
+    - build
+    - school_day (dead)
+  DRIFT_HALF:
+    owner: effort-state
+    read_in:
+    - school_day (dead)
+  OCC_SD:
+    owner: observation-measurement
+    reason: a test sitting's occasion state (test_score)
+    read_in:
+    - test_score
+  CURRIC_LESSON:
+    owner: lesson-attachment
+    reason: switch on the lesson gain form (lessons)
+    read_in:
+    - _lesson_targeted
+    - lessons
+  RATE_COMMON:
+    owner: response-and-within-task-learning
+    reason: 'switch: one common learning rate (rate)'
+    read_in:
+    - rate
+  ONSET_MEAN:
+    owner: age-development
+    read_in:
+    - start_adolescence
+  ONSET_SD:
+    owner: age-development
+    read_in:
+    - start_adolescence
+  P_WIDTH:
+    owner: age-development
+    read_in:
+    - puberty
+  RESIST_SLOPE:
+    owner: age-development
+    read_in:
+    - peer_weight
+  AUT_NEED0:
+    owner: age-development
+    read_in:
+    - weekly_adolescence
+  AUT_P:
+    owner: age-development
+    read_in:
+    - weekly_adolescence
+  AUT_ELEM:
+    owner: age-development
+    read_in:
+    - start_adolescence
+  AUT_MS:
+    owner: age-development
+    read_in:
+    - to_middle_school
+  FIT_V:
+    owner: age-development
+    read_in:
+    - weekly_adolescence
+  FIT_G:
+    owner: age-development
+    read_in:
+    - weekly_adolescence
+  TV_W:
+    owner: age-development
+    read_in:
+    - weekly_adolescence
+  LOW_W:
+    owner: age-development
+    read_in:
+    - weekly_adolescence
+  FRIEND_V:
+    owner: age-development
+    read_in:
+    - weekly_adolescence
+  OPT0:
+    owner: age-development
+    read_in:
+    - weekly_beliefs
+  OPT_SLOPE:
+    owner: age-development
+    read_in:
+    - weekly_beliefs
+  WARM_DROP:
+    owner: age-development
+    read_in:
+    - to_middle_school
+  CLIM_SHIFT:
+    owner: age-development
+    read_in:
+    - to_middle_school
+  CARRY:
+    owner: age-development
+    read_in:
+    - new_cycle
+  SC_MAX:
+    owner: misconceptions
+    read_in:
+    - correct_error
+    - refutation_lesson
+    - weekly_teaching
+  SC_REF:
+    owner: misconceptions
+    path: teacher refutation
+    read_in:
+    - weekly_teaching
+  SC_ERR:
+    owner: misconceptions
+    read_in:
+    - correct_error
+  RF_SC:
+    owner: misconceptions
+    read_in:
+    - refutation_lesson
+  RF_PRIM:
+    owner: misconceptions
+    read_in:
+    - refutation_lesson
+  SLIP:
+    owner: known-state
+    read_in:
+    - respond
+  KN_K:
+    owner: known-state
+    read_in:
+    - known
+  SP_G:
+    owner: spacing
+    read_in:
+    - space (dead)
+  SP_T:
+    owner: spacing
+    read_in:
+    - space (dead)
+  HALF_MAX:
+    owner: spacing
+    read_in:
+    - attempt (dead)
+    - space
+  RELATIONAL:
+    owner: belonging-identity
+    read_in:
+    - weekly_belonging
+  SP_G2:
+    owner: spacing
+    read_in:
+    - space
+  SP_FAIL:
+    owner: spacing
+    read_in:
+    - space
+  RG0:
+    owner: effort-state
+    path: rapid guessing
+    read_in:
+    - attempt
+  RG_K:
+    owner: effort-state
+    path: rapid guessing
+    read_in:
+    - attempt
+  M1F:
+    owner: spacing
+    read_in:
+    - space
+  EPS_F:
+    owner: spacing
+    read_in:
+    - space (dead)
+  SUMMER_USE:
+    owner: summer-break
+    read_in:
+    - _mem_check (dead)
+    - decay_to
+    channels:
+      decay_to: decay_to calls summer_use at the break
+      _mem_check: the memory rivals refuse SUMMER_USE
+  M1S:
+    owner: spacing
+    read_in:
+    - space
+  MS_S:
+    owner: spacing
+    read_in:
+    - space
+  CHUNK_1104:
+    owner: chunking
+    read_in:
+    - attempt
+    - rich_score
+    channels:
+      rich_score: chunk contraction inside whole tasks (off)
+  XFER:
+    owner: coupling
+    read_in:
+    - attempt
+    - case_lesson (dead)
+    - lessons
+  EXT_ALL_ROUTES:
+    owner: cognitive-load
+    read_in:
+    - attempt
+  GAME_HARD:
+    owner: help-seeking-gaming
+    read_in:
+    - attempt
+  XFER_TAU:
+    owner: coupling
+    read_in:
+    - _xfer (dead)
+  US_RH:
+    owner: summer-break
+    read_in:
+    - summer_use (dead)
+  US_SD:
+    owner: summer-break
+    read_in:
+    - summer_use (dead)
+  US_RATE:
+    owner: summer-break
+    read_in:
+    - summer_use (dead)
+  US_G:
+    owner: summer-break
+    read_in:
+    - summer_use (dead)
+  MEM_FLOOR:
+    owner: memory-forgetting
+    reason: memory rival switch or constant (R1-R3); off
+    read_in:
+    - _g9_init (dead)
+    - _mem_check (dead)
+    - _mem_decay (dead)
+    - _no_decay (dead)
+    - decay_to
+  MEM_C:
+    owner: memory-forgetting
+    reason: memory rival switch or constant (R1-R3); off
+    read_in:
+    - _mem_decay (dead)
+  MEM_SAV:
+    owner: memory-forgetting
+    reason: memory rival switch or constant (R1-R3); off
+    read_in:
+    - _g9_init (dead)
+    - _mem_check (dead)
+    - _mem_gain (dead)
+    - _mem_wrap
+  SAV_K:
+    owner: memory-forgetting
+    reason: memory rival switch or constant (R1-R3); off
+    read_in:
+    - _mem_gain (dead)
+  MEM_INTF:
+    owner: memory-forgetting
+    reason: memory rival switch or constant (R1-R3); off
+    read_in:
+    - _g9_init (dead)
+    - _mem_check (dead)
+    - _mem_decay (dead)
+    - _mem_gain (dead)
+    - _mem_wrap
+    - _no_decay (dead)
+    - decay_to
+  INTF_WG:
+    owner: memory-forgetting
+    reason: memory rival switch or constant (R1-R3); off
+    read_in:
+    - _ic_extend (dead)
+  TWO_STORE:
+    owner: memory-forgetting
+    reason: two-store memory variant (v7i); off since v7j
+    read_in:
+    - _g9_init (dead)
+    - _mem_check (dead)
+    - _no_decay (dead)
+    - school_day
+  LAB_S0:
+    owner: memory-forgetting
+    reason: two-store memory variant (v7i); off since v7j
+    read_in:
+    - init_stores
+  CONS:
+    owner: memory-forgetting
+    reason: two-store memory variant (v7i); off since v7j
+    read_in:
+    - day_end (dead)
+  LAB_G:
+    owner: memory-forgetting
+    reason: two-store memory variant (v7i); off since v7j
+    read_in:
+    - day_end (dead)
+  LAB_FAIL:
+    owner: memory-forgetting
+    reason: two-store memory variant (v7i); off since v7j
+    read_in:
+    - day_end (dead)
+  FB_S:
+    owner: item-memory
+    read_in:
+    - update_stability
+  USE_KNOWN:
+    owner: known-state
+    read_in:
+    - known
+  USE_ELIM:
+    owner: option-elimination
+    read_in:
+    - answer_kind
+    - attempt
+  SPACE_RULE:
+    owner: spacing
+    read_in:
+    - space
+  FRAG:
+    owner: misconceptions
+    read_in:
+    - attempt
+    - build
+    - intuitive_fires
+    - readout
+  FRAG_H:
+    owner: misconceptions
+    read_in:
+    - frag_share (dead)
+  PSTATE:
+    owner: observation-measurement
+    read_in:
+    - probe_u
+  MISVAR:
+    owner: misconceptions
+    read_in:
+    - answer_kind
+    - attempt
+    - build
+  GOAL_SCALE:
+    owner: shared
+    shared:
+    - goals-behaviour
+    - help-seeking-gaming
+    - attribution-persistence
+    - peer-help-networks
+    reason: 'one scale on every goal link: effort, skipping, optional practice, careless, harvesting (goals-behaviour);
+      help propensity and gaming onset (help-seeking-gaming); Q_MAP in quit_chance (attribution-persistence); VIS_PAP on
+      the board (peer-help-networks)'
+    read_in:
+    - attempt
+    - effort
+    - quit_chance
+    - school_day
+    channels:
+      effort: 'goal terms inside effort(): goals-behaviour''s claim (goals move effort), read in effort-state''s equation'
+  GAP_DROP:
+    owner: infra:e3-misses
+    reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
+              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
+              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
+              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
+              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+    read_in:
+    - attempt
+    - build
+    - init_miss_switches (dead)
+  GAP_STEP:
+    owner: infra:e3-misses
+    reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
+              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
+              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
+              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
+              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+    read_in:
+    - attempt (dead)
+  GAP_DOSE:
+    owner: infra:e3-misses
+    reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
+              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
+              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
+              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
+              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+    read_in:
+    - attempt (dead)
+  GAP_DROP_OBS:
+    owner: infra:e3-misses
+    reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
+              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
+              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
+              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
+              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+    read_in:
+    - attempt
+    - build
+    - init_miss_switches (dead)
+  GAP_OBS_STEP:
+    owner: infra:e3-misses
+    reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
+              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
+              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
+              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
+              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+    read_in:
+    - attempt (dead)
+  GAP_OBS_DOSE:
+    owner: infra:e3-misses
+    reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
+              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
+              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
+              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
+              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+    read_in:
+    - attempt (dead)
+  SPARSE_ITEMS:
+    owner: infra:e3-misses
+    reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
+              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
+              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
+              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
+              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+    read_in:
+    - attempt
+    - build
+    - init_miss_switches (dead)
+  SPARSE_V:
+    owner: infra:e3-misses
+    reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
+              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
+              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
+              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
+              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+    read_in:
+    - attempt (dead)
+    - init_miss_switches (dead)
+    - logged_items
+    - sparse_variant (dead)
+  SPARSE_S:
+    owner: infra:e3-misses
+    reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
+              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
+              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
+              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
+              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+    read_in:
+    - init_miss_switches (dead)
+  SPARSE_GRAD:
+    owner: infra:e3-misses
+    reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
+              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
+              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
+              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
+              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+    read_in:
+    - init_miss_switches (dead)
+  SLOPE_HET:
+    owner: infra:e3-misses
+    reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
+              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
+              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
+              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
+              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+    read_in:
+    - attempt
+    - build
+    - init_miss_switches (dead)
+  SLOPE_SD_C:
+    owner: infra:e3-misses
+    reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
+              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
+              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
+              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
+              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+    read_in:
+    - init_miss_switches (dead)
+  SLOPE_SD_LC:
+    owner: infra:e3-misses
+    reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
+              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
+              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
+              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
+              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+    read_in:
+    - init_miss_switches (dead)
+  AGE_CYCLES:
+    owner: age-development
+    reason: 'age as an input (step 2): pre-cycles of the v7b age machinery before the year a harness reads; off by default'
+    read_in:
+    - age_precycles (dead)
+    - build
+  AGE_MS:
+    owner: age-development
+    read_in:
+    - age_precycles (dead)
+  V8_ADOL:
+    owner: shared
+    shared:
+    - age-development
+    - value-achievement
+    reason: 'the value stack (V8E, V8E2, V8F) in adolescence mode (part 3): adolescence''s support and increment terms
+              (weekly_adolescence, start_adolescence, new_cycle) and value_update''s refusal of the stack under w.adol;
+              one value moves both'
+    read_in:
+    - age_precycles (dead)
+    - new_cycle
+    - start_adolescence
+    - v8f_value_update (dead)
+    - value_update (dead)
+    - weekly_adolescence
+  ABL_GROWTH_COUP:
+    owner: coupling
+    reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): World.limit
+              returns k_tilde (growth coupling off; M kept for lesson anchors)'
+    read_in:
+    - World.limit
+  ABL_ANCHOR:
+    owner: lesson-attachment
+    path: anchor dependence
+    reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): anchor_strength
+              (lesson-attachment''s function) replaced by its cohort mean (1) or 0 (2). What it removes is coupling''s
+              channel (iii) into encoding (anchors weighted by M), so the arm is a partial lesson-attachment arm; growth
+              coupling has its own switch (ABL_GROWTH_COUP)'
+    read_in:
+    - anchor_strength
+  GOAL_SCALE_GB:
+    owner: goals-behaviour
+    reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): goals-behaviour''s
+              share of GOAL_SCALE (effort, skipping, optional practice, careless, harvest)'
+    channels:
+      effort: 'goal terms inside effort(): goals-behaviour''s claim (goals move effort), read in effort-state''s equation
+        (as GOAL_SCALE)'
+      weekly_belonging: '(row 222): scales agentic engagement''s goal terms (goals-behaviour''s input to belonging-identity''s
+                          engagement), so no_goals needs no ABL_GOALS patch'
+    read_in:
+    - attempt
+    - effort
+    - school_day
+    - weekly_belonging
+  GOAL_SCALE_HSG:
+    owner: help-seeking-gaming
+    reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): help
+              propensity and gaming onset'
+    read_in:
+    - attempt
+  GOAL_SCALE_Q:
+    owner: attribution-persistence
+    path: quitting base
+    reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): Q_MAP''s
+              goal term in quit_chance'
+    read_in:
+    - quit_chance
+  GOAL_SCALE_VIS:
+    owner: peer-help-networks
+    reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): VIS_PAP
+              on the board'
+    read_in:
+    - school_day
+  REFUTE_TEACH:
+    owner: misconceptions
+    path: teacher refutation
+    reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): REFUTE
+              in weekly teaching'
+    read_in:
+    - weekly_teaching
+  REFUTE_DISC:
+    owner: discussion-persuasion
+    reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): REFUTE
+              in discussion learning'
+    read_in:
+    - _discussion_learning
+  NO_DECAY:
+    owner: memory-forgetting
+    reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): decay_to
+              leaves recall and familiarity unchanged'
+    read_in:
+    - decay_to
+  HELP_OK_SPLIT:
+    owner: infra:harness
+    reason: 'defect-fix switch (12 Nov 2026, a working note not in this repository fix-queue row 8); default off, byte-identical
+              when off: what a harness''s help_ok=False means (hints off only, or every help-gated behaviour off); a call
+              convention, not a mechanism''s parameter'
+    read_in:
+    - attempt
+  LESSON_ONE_PATH:
+    owner: infra:harness
+    reason: 'defect-fix switch (12 Nov 2026, a working note not in this repository fix-queue row 11); default off, byte-identical
+              when off: which code path a harness lesson (case_lesson) runs, the curriculum''s attachment path or its
+              own; a call convention, not a mechanism''s parameter (the path''s constants keep their owners)'
+    read_in:
+    - case_lesson
+  ABL_MIS:
+    owner: misconceptions
+    reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
+              misconceptions off (no fragment, none created, none answers)'
+    read_in:
+    - build
+    - fires
+    - mis_set
+    - readout (dead)
+  ABL_TASK_CLASS:
+    owner: task-class-rich-tasks
+    reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
+              rich_score''s task-class scaling off'
+    read_in:
+    - rich_score
+  ABL_BELONGING:
+    owner: belonging-identity
+    reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
+              identity at its cohort mean and never updated; belonging''s term in agentic engagement at its cohort mean'
+    channels:
+      build: sets belonging-identity's own initial state (w.ident) at build
+    read_in:
+    - build
+    - weekly_belonging
+  ABL_PEERS:
+    owner: peer-help-networks
+    reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
+              friendship''s and peer help''s input to appraisal set to 0'
+    channels:
+      weekly_belonging: the peer source of appraisal is peer-help-networks' output read in belonging-identity's update;
+        the switch zeroes that input, not BS_PEER
+    read_in:
+    - weekly_belonging
+  AE_GOAL_SCALE:
+    owner: goals-behaviour
+    reason: '(row 222, 19 Nov 2026): scale on agentic engagement''s goal terms (1 at the base); default off or 1, byte-identical
+              (diag/_row222.py)'
+    channels:
+      weekly_belonging: goals-behaviour's input to belonging-identity's agentic engagement (row 222)
+    read_in:
+    - weekly_belonging
+  AE_SRC:
+    owner: goals-behaviour
+    reason: '(row 222, 19 Nov 2026): switch: engagement''s mastery slope at the sources'' size (rival); default off or
+              1, byte-identical (diag/_row222.py)'
+    channels:
+      weekly_belonging: goals-behaviour's input to belonging-identity's agentic engagement (row 222)
+    read_in:
+    - weekly_belonging
+  AE_MAP_W:
+    owner: goals-behaviour
+    reason: '(row 222, 19 Nov 2026): prior centre of the goal-link-at-the-sources''-size rival; default off or 1, byte-identical
+              (diag/_row222.py)'
+    channels:
+      weekly_belonging: goals-behaviour's input to belonging-identity's agentic engagement (row 222)
+    read_in:
+    - weekly_belonging
+  AE_PAP:
+    owner: goals-behaviour
+    reason: '(row 222, 19 Nov 2026): switch: performance-approach term in engagement (rival: not mastery-specific); default
+              off or 1, byte-identical (diag/_row222.py)'
+    channels:
+      weekly_belonging: goals-behaviour's input to belonging-identity's agentic engagement (row 222)
+    read_in:
+    - weekly_belonging
+  AE_PAP_W:
+    owner: goals-behaviour
+    reason: '(row 222, 19 Nov 2026): prior centre of the performance-approach rival; default off or 1, byte-identical
+              (diag/_row222.py)'
+    channels:
+      weekly_belonging: goals-behaviour's input to belonging-identity's agentic engagement (row 222)
+    read_in:
+    - weekly_belonging (dead)
+  AE_INT:
+    owner: belonging-identity
+    reason: '(row 222, 19 Nov 2026): switch: interest/value term in agentic engagement (rival); default off or 1, byte-identical
+              (diag/_row222.py)'
+    read_in:
+    - weekly_belonging
+  AE_INT_W:
+    owner: belonging-identity
+    reason: '(row 222, 19 Nov 2026): prior centre of the interest rival; default off or 1, byte-identical (diag/_row222.py)'
+    read_in:
+    - weekly_belonging (dead)
+  AE_INT_SCALE:
+    owner: belonging-identity
+    reason: '(row 222, 19 Nov 2026): scale on the interest term; default off or 1, byte-identical (diag/_row222.py)'
+    read_in:
+    - weekly_belonging (dead)
+  AE_EFF:
+    owner: belonging-identity
+    reason: '(row 222, 19 Nov 2026): switch: efficacy term in agentic engagement (rival); default off or 1, byte-identical
+              (diag/_row222.py)'
+    read_in:
+    - weekly_belonging
+  AE_EFF_W:
+    owner: belonging-identity
+    reason: '(row 222, 19 Nov 2026): prior centre of the efficacy rival; default off or 1, byte-identical (diag/_row222.py)'
+    read_in:
+    - weekly_belonging (dead)
+  AE_EFF_SCALE:
+    owner: belonging-identity
+    reason: '(row 222, 19 Nov 2026): scale on the efficacy term; default off or 1, byte-identical (diag/_row222.py)'
+    read_in:
+    - weekly_belonging (dead)
+  AE_AUT:
+    owner: belonging-identity
+    reason: '(row 222, 19 Nov 2026): switch: autonomy-support term in agentic engagement (rival); default off or 1, byte-identical
+              (diag/_row222.py)'
+    read_in:
+    - weekly_belonging
+  AE_AUT_W:
+    owner: belonging-identity
+    reason: '(row 222, 19 Nov 2026): prior centre of the autonomy-support rival; default off or 1, byte-identical (diag/_row222.py)'
+    read_in:
+    - weekly_belonging (dead)
+  AE_AUT_SCALE:
+    owner: belonging-identity
+    reason: '(row 222, 19 Nov 2026): scale on the autonomy-support term; default off or 1, byte-identical (diag/_row222.py)'
+    read_in:
+    - weekly_belonging (dead)
+  AE_SD_REF:
+    owner: belonging-identity
+    reason: '(row 222, 19 Nov 2026): units of the rival engagement terms; default off or 1, byte-identical (diag/_row222.py)'
+    read_in:
+    - weekly_belonging
+  EXPLAIN_GOAL_SCALE:
+    owner: goals-behaviour
+    reason: '(row 222, 19 Nov 2026): scale on who-explains'' goal term (the goal gate rival; 1 at the base); byte-identical
+              at its default (diag/_row222.py)'
+    channels:
+      _explain_draw: goals-behaviour's input to peer-help-networks' choice of who explains (row 222)
+    read_in:
+    - attempt
+  EXPLAIN_PAP_W:
+    owner: goals-behaviour
+    reason: '(row 222, 19 Nov 2026): prior centre of the performance-approach slope in who explains (rival); byte-identical
+              at its default (diag/_row222.py)'
+    channels:
+      _explain_draw: goals-behaviour's input to peer-help-networks' choice of who explains (row 222)
+    read_in:
+    - _explain_draw (dead)
+  EXPLAIN_PROB:
+    owner: peer-help-networks
+    reason: '(row 222, 19 Nov 2026): switch: who explains as a probability (rival of the goal gate); byte-identical at
+              its default (diag/_row222.py)'
+    read_in:
+    - _explain_draw
+    - attempt
+  EXPLAIN_RATE:
+    owner: peer-help-networks
+    reason: '(row 222, 19 Nov 2026): the constant explaining rate (the base share); byte-identical at its default (diag/_row222.py)'
+    read_in:
+    - _explain_draw
+  EXPLAIN_LOG:
+    owner: infra:harness
+    reason: '(row 222, 19 Nov 2026): diagnostic log of explain events; draws nothing; byte-identical at its default (diag/_row222.py)'
+    read_in:
+    - attempt
+  ABL_GOALS:
+    owner: goals-behaviour
+    reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
+              the two goal reads no GOAL_SCALE_* scales (explain gate, agentic engagement)'
+    channels:
+      attempt: the explain gate reads the friend's mastery goal (goals-behaviour's input to peer help)
+      weekly_belonging: agentic engagement's goal term (goals-behaviour's input to belonging-identity's engagement)
+    read_in:
+    - attempt
+    - weekly_belonging
+  R30_FLOOR_GAIN:
+    owner: memory-forgetting
+    reason: 'row 30 candidates (off): the decay floor''s base and restudy''s labile, fading gain; parameters of forgetting'
+    read_in:
+    - decay_to
+  R30_LAB_DAYS:
+    owner: memory-forgetting
+    reason: 'row 30 candidates (off): the decay floor''s base and restudy''s labile, fading gain; parameters of forgetting'
+    read_in:
+    - attempt
+    - decay_to
+    - restudy
+  R30_KAPPA:
+    owner: memory-forgetting
+    reason: 'row 30 candidates (off): the decay floor''s base and restudy''s labile, fading gain; parameters of forgetting'
+    read_in:
+    - restudy (dead)
+  R30_RET_HALF:
+    owner: spacing
+    reason: 'row 30 candidate (off): a recalled success lengthens the component half-life on any day, spacing''s half-life
+      update without the new-day condition'
+    read_in:
+    - attempt
+  R18_FB:
+    owner: item-memory
+    reason: 'row 18 (off): attempt passes feedback to update_stability (v7k''s restudy-after-failure stability rule)'
+    read_in:
+    - attempt
+  SIT_TIME:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - logs
+  SIT_GAP_MED:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - sitting_seconds (dead)
+  SIT_GAP_LSD:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - sitting_seconds (dead)
+  SIT_START_LO:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - sitting_seconds (dead)
+  SIT_START_HI:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - sitting_seconds (dead)
+  SIT_BREAK_MED:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - sitting_seconds (dead)
+  SIT_BREAK_LSD:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - sitting_seconds (dead)
+  SIT_SCHED:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - build
+    - init_sittings (dead)
+    - school_day
+  SIT_P_MED:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - init_sittings (dead)
+  SIT_P_LSD:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - init_sittings (dead)
+  SIT_P2:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - school_day (dead)
+  SIT_LEN_MED:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - init_sittings (dead)
+  SIT_LEN_LSD:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - init_sittings (dead)
+  SIT_LEN_WSD:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - school_day (dead)
+  SIT_LEN_MAX:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - school_day (dead)
+  SIT_MASS:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - build
+    - init_sittings (dead)
+    - school_day
+  SIT_RUN:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - sit_mass (dead)
+  SIT_DOMS:
+    owner: infra:calendar
+    reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
+              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+    read_in:
+    - init_sittings (dead)
+    - school_day (dead)
+  VALUE_SD_G:
+    owner: value-achievement
+    reason: 'row 113: the day-0 value draw''s spreads and their default reference, read at build and by v8e_sig0 (value-model
+      constants)'
+    read_in:
+    - build
+    - v8e2_value_update (dead)
+    - v8e_sig0
+    - value_update (dead)
+  VALUE_SD_D:
+    owner: value-achievement
+    reason: 'row 113: the day-0 value draw''s spreads and their default reference, read at build and by v8e_sig0 (value-model
+      constants)'
+    read_in:
+    - build
+    - v8e2_value_update (dead)
+    - v8e_sig0
+    - value_update (dead)
+  _VALUE_SD_REF:
+    owner: value-achievement
+    reason: 'row 113: the day-0 value draw''s spreads and their default reference, read at build and by v8e_sig0 (value-model
+      constants)'
+    read_in:
+    - v8e_sig0
+  ANSWER_P_AI:
+    owner: help-seeking-gaming
+    reason: 'row 27/50 split of ANSWER_AI_P (its owner): the answer AI''s handed answer; < 0 = ANSWER_AI_P'
+    read_in:
+    - attempt
+    - school_day
+  ANSWER_P_FRIEND:
+    owner: peer-help-networks
+    reason: 'row 27/50 split of ANSWER_AI_P: a friend''s handed answer, a peer-help link; < 0 = ANSWER_AI_P'
+    read_in:
+    - attempt
+    - school_day
+  ANSWER_P_PARENT:
+    owner: parental-help
+    reason: 'row 27/50 split of ANSWER_AI_P: an intrusive parent''s handed answer; < 0 = ANSWER_AI_P'
+    read_in:
+    - attempt
+    - school_day
+  MIS_PASS_HELP:
+    owner: shared
+    reason: 'row 50 split of MIS_PASS: a fragment passed by a friend while helping (attempt); moves misconception state'
+    shared:
+    - misconceptions
+    - peer-help-networks
+    read_in:
+    - attempt
+  MIS_PASS_DISC:
+    owner: shared
+    reason: 'row 50 split of MIS_PASS: a partner''s wrong answer adopted in discussion (_discussion_learning); moves misconception
+      state'
+    shared:
+    - misconceptions
+    - discussion-persuasion
+    read_in:
+    - _discussion_learning
+  KT_FAIL_CREDIT:
+    owner: response-and-within-task-learning
+    reason: 'rows 50/134 split of FAIL_LEARN (its owner): the gain from a failed attempt, a recognised success and a restudy;
+      < 0 = FAIL_LEARN'
+    read_in:
+    - attempt
+  REC_LEARN:
+    owner: response-and-within-task-learning
+    reason: 'rows 50/134 split of FAIL_LEARN (its owner): the gain from a failed attempt, a recognised success and a restudy;
+      < 0 = FAIL_LEARN'
+    read_in:
+    - attempt
+  RESTUDY_LEARN:
+    owner: response-and-within-task-learning
+    reason: 'rows 50/134 split of FAIL_LEARN (its owner): the gain from a failed attempt, a recognised success and a restudy;
+      < 0 = FAIL_LEARN'
+    read_in:
+    - attempt (dead)
+    - restudy
+  R231:
+    owner: discrimination
+    reason: 'row 231 rival form (off): an uncued item''s component choice as a learned skill'
+    read_in:
+    - attempt
+    - test_score
+  R231_G:
+    owner: discrimination
+    reason: 'row 231 rival form (off): an uncued item''s component choice as a learned skill'
+    read_in:
+    - attempt (dead)
+  R231_C0:
+    owner: discrimination
+    reason: 'row 231 rival form (off): an uncued item''s component choice as a learned skill'
+    read_in:
+    - attempt (dead)
+    - test_score (dead)
+  QUIT_CURVE:
+    owner: attribution-persistence
+    reason: 'row 12 (off): the measured quitting curve in quit_chance, beside Q_RUN'
+    path: quitting (error run, no attribution)
+    read_in:
+    - quit_chance
+    - school_day
+  QC_GAMMA:
+    owner: attribution-persistence
+    reason: 'row 12 (off): the measured quitting curve in quit_chance, beside Q_RUN'
+    path: quitting (error run, no attribution)
+    read_in:
+    - quit_chance (dead)
+  QC_KSTEP:
+    owner: attribution-persistence
+    reason: 'row 12 (off): the measured quitting curve in quit_chance, beside Q_RUN'
+    path: quitting (error run, no attribution)
+    read_in:
+    - quit_chance (dead)
+  QC_T0:
+    owner: attribution-persistence
+    reason: 'row 12 (off): the measured quitting curve in quit_chance, beside Q_RUN'
+    path: quitting (error run, no attribution)
+    read_in:
+    - quit_chance (dead)
+  START_SCALE:
+    owner: coupling
+    reason: 'row 26: starting level as a share of the carrying capacity k_tilde (theta = START_SCALE k_tilde exp(START_H
+      h)), coupling''s logistic state'
+    read_in:
+    - build
+  START_H:
+    owner: coupling
+    reason: 'row 26: starting level as a share of the carrying capacity k_tilde (theta = START_SCALE k_tilde exp(START_H
+      h)), coupling''s logistic state'
+    read_in:
+    - build
+  OMEGA_SCI_MATHS:
+    owner: coupling
+    reason: 'row 113: build''s coupling loadings omega, literals as constants'
+    read_in:
+    - build
+  OMEGA_HIST_VERB:
+    owner: coupling
+    reason: 'row 113: build''s coupling loadings omega, literals as constants'
+    read_in:
+    - build
+  OMEGA_SCI_HIST:
+    owner: coupling
+    reason: 'row 113: build''s coupling loadings omega, literals as constants'
+    read_in:
+    - build
+  OMEGA_HIST_SCI:
+    owner: coupling
+    reason: 'row 113: build''s coupling loadings omega, literals as constants'
+    read_in:
+    - build
+  CEIL_B:
+    owner: coupling
+    reason: 'row 113: the ceiling''s shared learner factor, beside APT_S (coupling)'
+    read_in:
+    - build
+  CEIL_H:
+    owner: coupling
+    reason: 'row 113: the ceiling''s shared learner factor, beside APT_S (coupling)'
+    read_in:
+    - build
+  CHOOSE_NEWEST:
+    owner: infra:curriculum
+    reason: 'row 113: choose()''s practice mix, a curriculum policy (world.py''s comment)'
+    read_in:
+    - choose
+  CHOOSE_COMPOSITE:
+    owner: infra:curriculum
+    reason: 'row 113: choose()''s practice mix, a curriculum policy (world.py''s comment)'
+    read_in:
+    - choose
+  PG_DAYS:
+    owner: peer-help-networks
+    reason: 'row 113: days the class practice game runs (practice_game, where practices spread)'
+    read_in:
+    - practice_game
+  FAMILY_FORM:
+    owner: self-concept-comparison
+    reason: 'row 113: the domain pairing family() gives sc_group and the self-concept update (FAMILY''s owner)'
+    read_in:
+    - family
+  FAMILY_FORMS:
+    owner: self-concept-comparison
+    reason: 'row 113: the domain pairing family() gives sc_group and the self-concept update (FAMILY''s owner)'
+    read_in:
+    - family
+  G9:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in:
+    - _g9_decay (dead)
+    - _g9_event (dead)
+    - _g9_init (dead)
+    - _g9_wrap
+    - attempt
+    - decay_to
+  G9_T1:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in:
+    - _g9_f1_ret
+  G9_AS:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in:
+    - _g9_f1_event
+  G9_AR:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in:
+    - _g9_f1_event
+  G9_A:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in: []
+  G9_C:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in: []
+  G9_TAU:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in: []
+  G9_S:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in: []
+  G9_H:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in: []
+  G9_EV_S:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in:
+    - _g9_tick (dead)
+  G9_NMAX:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in: []
+  G9_F1_BLOCK:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in:
+    - _g9_f1_event
+    - _g9_f1_scale (dead)
+  G9_F1_SESS:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in:
+    - _g9_f1_event
+    - _g9_f1_scale (dead)
+  G9_F1_RTRACE:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in:
+    - _g9_f1_event
+    - _g9_f1_scale (dead)
+  G9_F1_RBAR:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in:
+    - _g9_f1_scale (dead)
+  G9_R102:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in:
+    - _g9_f1_event (dead)
+  G9_R102_AR:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in:
+    - _g9_f1_event (dead)
+  G9_R102_AS:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in:
+    - _g9_f1_event (dead)
+  _G9_FORMS:
+    owner: memory-forgetting
+    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
+      time-scale variants; off at default
+    read_in:
+    - _g9_decay (dead)
+    - _g9_event (dead)
+    - _g9_init (dead)
+  R101:
+    owner: discrimination
+    reason: 'row 101 (off): similarity-scaled discrimination between neighbouring components'
+    read_in:
+    - attempt
+    - build
+  R101_SIM_MAX:
+    owner: discrimination
+    reason: 'row 101 (off): similarity-scaled discrimination between neighbouring components'
+    read_in:
+    - build
+  R101_DISC_G:
+    owner: discrimination
+    reason: 'row 101 (off): similarity-scaled discrimination between neighbouring components'
+    read_in:
+    - attempt
+  R55_WE:
+    owner: response-and-within-task-learning
+    reason: 'row 55 (off): a worked example''s gain in an assisted short attempt'
+    read_in:
+    - attempt
+  R55_GAIN:
+    owner: response-and-within-task-learning
+    reason: 'row 55 (off): a worked example''s gain in an assisted short attempt'
+    read_in:
+    - attempt (dead)
+  R56_POT:
+    owner: response-and-within-task-learning
+    reason: 'row 56 (off): a failed retrieval potentiates the next same-day study''s gain'
+    read_in:
+    - _r56_apply (dead)
+    - _r56_wrap
+    - attempt

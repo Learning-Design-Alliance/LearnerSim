@@ -1,0 +1,42 @@
+diff --git a/studies/simulation/whole-model/diag/known_answers.py b/studies/simulation/whole-model/diag/known_answers.py
+index..3d54798 100644
+--- a/studies/simulation/whole-model/diag/known_answers.py
++++ b/studies/simulation/whole-model/diag/known_answers.py
+@@ -530,6 +530,28 @@ if SA1_IN_BATTERY:
+     CONTRASTS += SA1_CONTRASTS
+ 
+ 
++# Fix-queue row 241 (diag/row241_b2_source_design.py; staged, default off = the battery as it stands): B2
++# and B3 on Rohrer & Taylor 2007 Exp 1's own design (pp. 486-487, Fig. 2a; diag/SOURCE-CHECKS.md "Row 72"). Every arm has
++# the lesson and its first practice set on day 0; heavy massed does both sets on day 0, light massed the first only, and
++# both are checked a week later (day 7); spaced does its second set on day 7 and is checked a week after that (day 14).
++# The arms end on different days, so they are two designs (B2SRC_M, B2SRC_S), read as one design "B2SRC" through
++# MERGED_DESIGNS. Contrasts, expectations, bands and PUBLISHED are unchanged. Adopting it: set B2_SOURCE_DESIGN True and,
++# as Source Amendment 3 did for B5, give every entry script that made or reads records under the battery's B2 design a
++# readers list that keeps SPECS_PRE_B2SRC (scripts reading SPECS_A0 already keep the old B2).
++B2_SOURCE_DESIGN = False
++B2SRC_SPECS = {
++    "B2SRC_M": _spec("B2RT-massed", [_arm("heavy_massed", [L0, _ph("Massed 4", "retrieval", [0], 4)], ref=True),
++                                     _arm("light_massed", [L0, _ph("Massed 2", "retrieval", [0], 2)])], 0, [7, 28]),
++    "B2SRC_S": _spec("B2RT-spaced", [_arm("spaced", [L0, _ph("Spaced 2+2", "retrieval", [0, 7], 2)], ref=True)], 7,
++                     [7, 28])}
++MERGED_DESIGNS = {"B2SRC": ("B2SRC_M", "B2SRC_S")}
++SPECS_PRE_B2SRC = copy.deepcopy(SPECS)
++if B2_SOURCE_DESIGN and SPECS is not SPECS_A0:
++    SPECS = {k: v for k, v in SPECS.items() if k != "B2"}
++    SPECS.update(copy.deepcopy(B2SRC_SPECS))
++    CONTRASTS = [(c[0], "B2SRC") + tuple(c[2:]) if c[0] in ("B2", "B3") else c for c in CONTRASTS]
++
++
+ # ------------------------------------------------------------------------------------------------ setup / patch
+ 
+ 
+@@ -822,7 +844,7 @@ def contrast(recs, c):
+     cid, d, x, y, key, grp, exp, band = c
+     vals, gs = [], []
+     for r in recs:
+-        s = r["summary"][d]
++        s = r["summary"][d] if d in r["summary"] else {a: v for dd_ in MERGED_DESIGNS[d] for a, v in r["summary"][dd_].items()}
+ 
+         def dd(g):
+             return s[x][f"{key}|{g}"][0] - s[y][f"{key}|{g}"][0]

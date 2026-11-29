@@ -1,0 +1,804 @@
+# Mapping-record fill, batch 6 (PLAYBOOK 4.1). 2026-11-06. claude/unspecified (mapping sub-agent).
+# Keys: H1_bottom, H1_top, P13_summer_loss, P2-SC, P2_self_concept, RE1, RE2, RE4_coef.
+# Written from the SOURCE papers and the harness CODE only. targets.yaml is NOT edited; a person or the main
+# session copies these values in. Missing fields taken from `python3 target_registry.py --provisional`.
+# Grade, role_basis, fitted_by and discriminating fields were not read or used.
+# read_level: FULL (full text of the source read), ABSTRACT (abstract only), SECONDARY (another document's account),
+# CODE (the harness code). "not reported in source" = the full text was checked and says nothing. "not established" =
+# only the abstract was available, so the abstract's silence is not evidence the paper is silent. Those fields stay open.
+# Copies read (working copy, not committed):
+#   Wood & Wood 1999: full article PDF, Computers & Education 33 (1999) 153-169 (tlu.ee course copy, 17 pp., text
+#     matches the published pagination).
+#   Atteberry & McEachin: EdWorkingPaper 19-82 (June 2019), the working-paper version of the AERJ 2021 article. The AERJ
+#     version of record was not read. PDF page numbers are given.
+#   Workman, von Hippel & Merry 2023: Sociological Science 10, 251-285, published PDF (open access).
+#   Cooper et al. 1996: abstract only (OpenAlex). Closed, no open copy.
+#   Moller, Pohlmann, Koller & Marsh 2009: abstract only (OpenAlex). Closed (oa_status closed, no repository copy).
+#   Wu et al. 2021: abstract only (ERIC EJ1319468). Closed.
+#   Valentine, DuBois & Cooper 2004: abstract only (OpenAlex). The DukeSpace copy could not be fetched from here. Table
+#     values are quoted from a literature note 2.2 (SECONDARY).
+#   Marsh, Guo, Pekrun, Ludtke & Nunez-Regueiro 2024: Educ Psychol Rev 36:53, Essex repository PDF (version of record,
+#     CC BY), 55 pp.
+# Code read: patterns.py (v5b_patterns, main), world.py (test_score, decay_to, calendar, age, the practice step's help
+#   and behaviour coding, logs), explore_selfconcept.py (whole file), score_v8g_c3.py l.63-65 (which output key each
+#   calibration row reads), targets.py l.120-135.
+
+H1_bottom:
+  source.locator:
+    value: >-
+      Wood & Wood 1999, section 3.6 'Prior knowledge and contingent help seeking', p. 163: 'children in the high group
+      being more likely to seek help after error (0.27 against 0.11, P < 0.02)'. H1_bottom is the Low group's 0.11.
+      Groups defined in section 2.2, p. 159.
+    locator: "Wood & Wood 1999, Computers & Education 33, p. 163 (3.6) and p. 159 (2.2)"
+    read_level: FULL
+  source.read_level:
+    value: FULL
+    locator: "full article PDF, pp. 153-169"
+    read_level: FULL
+  estimand.population_age:
+    value: >-
+      Confirms the record: 42 pupils aged 14 and 15 from two medium-sized secondary schools in England, one in a mainly
+      middle-class residential area, one in an urban area on the edge of a large industrial city. The Low group is n = 20.
+    locator: "Wood & Wood 1999, abstract and 2.1 'Participants', p. 159; 2.2, p. 159 (n = 20 Low, n = 22 High)"
+    read_level: FULL
+  estimand.unit:
+    value: >-
+      A proportion: the share of errors followed by a help request ('more likely to seek help after error'). Errors and
+      help requests are logged operations on the tutor (QUADRATIC). Whether 0.11 is a mean of per-learner proportions or
+      a pooled group ratio is not reported in source. For the next statistic in the same paragraph (success after help)
+      the paper says it was 'determined for each learner', which suggests per-learner rates, but the paper does not say
+      so for help after error.
+    locator: "Wood & Wood 1999, p. 163 (3.6); p. 159 (2.3, 'The system logs every operation (success, error and request for help)')"
+    read_level: FULL
+  estimand.reliability:
+    value: >-
+      not reported in source. The help-after-error rate is counted from the system log, so it has no rating error, but
+      the paper gives no reliability or split-half figure for it. The grouping variable (pre-test, an algebra test based
+      on the Chelsea diagnostic mathematics tests: Algebra, Brown, Hart & Kuchmann 1984) has no reliability reported
+      either. Section 3.4 (Table 3) reports that help-seeking frequency was consistent across task types and across the
+      two days, but that is frequency, not help after error.
+    locator: "Wood & Wood 1999, p. 159 (2.2), pp. 162-163 (3.4, Table 3); no reliability statement anywhere in the paper"
+    read_level: FULL
+  estimand.timing_lag:
+    value: >-
+      Pre-test (Chelsea algebra) before tutoring; then two tutoring sessions of 30-50 min, one day apart. 'Most analyses
+      involve only the data from interactions ... up to and including the expansion of (x+n)^2 (all learners got this far
+      on the first day)'. So the rate is from at most one 30-50 min session. The help request is the operation right after
+      the error (no time lag stated beyond 'follow an error').
+    locator: "Wood & Wood 1999, p. 159 (2.2 'Procedure', 2.3)"
+    read_level: FULL
+  estimand.contrast:
+    value: >-
+      Low vs High prior-knowledge group, split at the median of the pre-test: High scored at or above the median (n = 22),
+      Low below it (n = 20). Reported: High 0.27 vs Low 0.11, P < 0.02. The comparison 'excludes those learners in the
+      High group who made no errors or who self-corrected all but the odd one (11 in total)', so the High value rests on
+      about 11 learners. Whether any Low learners were excluded is not reported in source.
+    locator: "Wood & Wood 1999, p. 159 (2.2) and p. 163 (3.6)"
+    read_level: FULL
+  estimand.controls:
+    value: "none. A raw two-group comparison; no covariate. (Section 3.2 partials out prior knowledge for the outcome analyses, not for this comparison.)"
+    locator: "Wood & Wood 1999, p. 163 (3.6); p. 161 (3.2)"
+    read_level: FULL
+  estimand.estimator:
+    value: >-
+      Group means of the help-after-error proportion with a significance test (P < 0.02). The test is not named, and no
+      SD, SE or confidence interval is reported. Whether per-learner rates were averaged or errors pooled is not reported
+      in source.
+    locator: "Wood & Wood 1999, p. 163 (3.6)"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: "observed. Rates counted from the tutor log, with no correction for unreliability."
+    locator: "Wood & Wood 1999, p. 159 (2.3), p. 163 (3.6)"
+    read_level: FULL
+  harness.statistic:
+    value: >-
+      patterns.v5b_patterns 'H1_bottom' = per_err(pre <= lo). Restricted to maths log rows in year 2 (day >= SUMMER_AT,
+      180 school days, simulated ages 9.5-10.5). pre is the maths test score at the start of year 2 (40 fresh items,
+      proportion correct). lo and hi are the 1/3 and 2/3 quantiles of pre. The bottom group is the bottom third
+      (pre <= lo). per_err(grp) = sum over the group's learners of req / sum of err, a single pooled ratio, not a mean of
+      per-learner rates. req counts attempts with help > 0 AND behaviour == 0 (ordinary engaged attempts that used any
+      hint). err counts every attempt logged incorrect. That includes gamed, careless, harvested and protest attempts,
+      whose logged correct is forced to False. The numerator is help on any attempt, not help on the operation after an
+      error, so attempts are not paired with errors. N = all 1500 learners (500 per third). Nobody is excluded.
+    locator: >-
+      patterns.py l.604-627 (v5b_patterns; l.605 mask, l.614 tertiles, l.615 req, l.616 err, l.617 per_err, l.625
+      H1_bottom); patterns.py l.2268 (pre_maths at the start of year 2) and l.2342 (call); world.py l.1784 (y & behav==0),
+      l.1800 (help code), l.1874-1879 (log fields); world.py l.2304-2305 (age = 8.5 + day/180)
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: estimand (conditioning event)
+        harness: "help on any engaged attempt divided by all errors; help is not tied to an error"
+        source: "probability that an error is followed by a help request (Wood & Wood 1999 p. 163)"
+        handling: declared
+        conversion: >-
+          none in this harness. HARNESS_1101B (h1_help_after_error, patterns.py l.630-661; H1_bottom_1101b) computes the
+          source's conditional: the next attempt after an engaged error on the same component and day. It is off by
+          default (HARNESS_1101B = 0, l.95).
+      - field: contrast (grouping)
+        harness: "bottom third vs top third of the pre-test (middle third dropped)"
+        source: "median split, Low < median (n = 20) vs High >= median (n = 22) (p. 159)"
+        handling: declared
+        conversion: "none. Tertiles are more extreme than halves and should widen the gap. The 1101b harness uses the median split."
+      - field: estimator (aggregation)
+        harness: "one pooled ratio over the group's attempts (learners with many errors weigh more)"
+        source: "group mean; per-learner vs pooled not reported in source (p. 163)"
+        handling: declared
+        conversion: none
+      - field: denominator (which errors)
+        harness: "every attempt logged incorrect, including gamed, harvested, protest and careless attempts"
+        source: "errors logged by the tutor (an operation the system marks as an error, p. 159); gaming not separated"
+        handling: declared
+        conversion: none
+      - field: exclusions
+        harness: "no exclusion; learners with no errors add 0 to both sums"
+        source: "High group excludes learners who made no errors or self-corrected all but the odd one (11 excluded) (p. 163)"
+        handling: declared
+        conversion: none
+      - field: population_age
+        harness: "simulated ages 9.5-10.5 (year 2)"
+        source: "ages 14-15, UK secondary (p. 159)"
+        handling: declared
+        conversion: 'none (off-age; the staged sign-only correction keeps top > bottom only)'
+      - field: timing_lag (exposure)
+        harness: "a full simulated school year of maths practice (180 days)"
+        source: "the first session only, at most 30-50 min, up to the (x+n)^2 expansion (p. 159)"
+        handling: declared
+        conversion: none
+      - field: instrument (help levels)
+        harness: "help > 0: any hint level, including a parent's homework hint logged as help"
+        source: "learner-solicited help at one of five levels of specificity, chosen by the tutor's contingency rule (p. 158, 1.3)"
+        handling: declared
+        conversion: none
+    locator: "code and source as cited per item"
+    read_level: CODE
+  uncertainty.source_se:
+    value: "not reported in source (only P < 0.02; group n 20 and about 11 after exclusions)"
+    locator: "Wood & Wood 1999, p. 163"
+    read_level: FULL
+
+H1_top:
+  source.locator:
+    value: "Wood & Wood 1999, section 3.6, p. 163: High group 0.27 against Low 0.11, P < 0.02. H1_top is the High group's 0.27."
+    locator: "Wood & Wood 1999, Computers & Education 33, p. 163 (3.6); groups p. 159 (2.2)"
+    read_level: FULL
+  source.read_level:
+    value: FULL
+    locator: "full article PDF, pp. 153-169"
+    read_level: FULL
+  estimand.unit:
+    value: "As H1_bottom: share of errors followed by a help request. Per-learner mean vs pooled not reported in source."
+    locator: "Wood & Wood 1999, p. 163"
+    read_level: FULL
+  estimand.reliability:
+    value: "not reported in source (as H1_bottom)"
+    locator: "Wood & Wood 1999, whole paper; p. 159 (2.2)"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "As H1_bottom: the first 30-50 min session, up to and including the (x+n)^2 expansion. Pre-test before tutoring."
+    locator: "Wood & Wood 1999, p. 159 (2.2, 2.3)"
+    read_level: FULL
+  estimand.contrast:
+    value: >-
+      High (pre-test at or above the median, n = 22) vs Low (n = 20). For this comparison the High group excludes the
+      learners who made no errors or self-corrected all but the odd one (11 in total), so the 0.27 rests on about 11
+      High learners, those who erred and did not nearly always self-correct.
+    locator: "Wood & Wood 1999, p. 159 (2.2), p. 163 (3.6)"
+    read_level: FULL
+  estimand.controls:
+    value: "none"
+    locator: "Wood & Wood 1999, p. 163"
+    read_level: FULL
+  estimand.estimator:
+    value: "Group mean with an unnamed significance test (P < 0.02). No SD, SE or CI."
+    locator: "Wood & Wood 1999, p. 163"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: "observed (log counts)"
+    locator: "Wood & Wood 1999, p. 159 (2.3)"
+    read_level: FULL
+  harness.statistic:
+    value: >-
+      patterns.v5b_patterns 'H1_top' = per_err(pre >= hi), where hi is the 2/3 quantile of the year-2 starting maths test.
+      This is the top third of 1500 learners. The pooled ratio of engaged attempts with any help (help > 0, behaviour 0)
+      to all attempts logged incorrect, over year-2 maths log rows. Otherwise as H1_bottom.
+    locator: "patterns.py l.614-617, l.625; l.2268, l.2342"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: estimand (conditioning event)
+        harness: "help on any engaged attempt divided by all errors"
+        source: "error followed by a help request (p. 163)"
+        handling: declared
+        conversion: "none here; HARNESS_1101B's H1_top_1101b computes the conditional (off by default)"
+      - field: contrast (grouping)
+        harness: "top third of pre-test"
+        source: "at or above the median (n = 22) (p. 159)"
+        handling: declared
+        conversion: none
+      - field: exclusions
+        harness: "no exclusion"
+        source: "11 High learners excluded: no errors, or self-corrected all but the odd one (p. 163)"
+        handling: declared
+        conversion: >-
+          none. The source's exclusion drops the learners who rarely err without help. With no exclusion, the harness
+          keeps them, and they add attempts to the numerator and few errors to the denominator.
+      - field: estimator (aggregation)
+        harness: "pooled ratio"
+        source: "group mean; per-learner vs pooled not reported (p. 163)"
+        handling: declared
+        conversion: none
+      - field: denominator (which errors)
+        harness: "includes gamed, harvested, protest and careless attempts"
+        source: "tutor-logged errors (p. 159)"
+        handling: declared
+        conversion: none
+      - field: population_age
+        harness: "ages 9.5-10.5"
+        source: "ages 14-15 (p. 159)"
+        handling: declared
+        conversion: 'none (off-age; staged sign-only)'
+      - field: timing_lag (exposure)
+        harness: "a full simulated school year (180 days)"
+        source: "first session, 30-50 min (p. 159)"
+        handling: declared
+        conversion: none
+    locator: "code and source as cited per item"
+    read_level: CODE
+  uncertainty.source_se:
+    value: "not reported in source (P < 0.02 only; about 11 learners after exclusions)"
+    locator: "Wood & Wood 1999, p. 163"
+    read_level: FULL
+
+P13_summer_loss:
+  estimand.unit:
+    value: >-
+      Atteberry & McEachin: NWEA MAP RIT points (a vertical, interval, Rasch-based scale), and the share of the preceding
+      school year's gain lost (grade 3: -4.6 RIT after a 16.5 gain, 28%; grade 4: -4.3 after 14.2, 30%; grade 5: -4.0
+      after 11.7, 34%). Workman et al.: SD of the first test given in each data set (Table 2, 'Total SDs lost during
+      summer'). Cooper et al.: one tenth of an SD relative to spring scores, or about one month of grade-level equivalent.
+      The band's SD-of-spring-score values (.23-.39) are K15's conversions, not printed by any source.
+    locator: >-
+      Atteberry & McEachin WP 19-82: PDF p. 8 (RIT scale), PDF pp. 14-15 ('loses between 25 and 34 percent'), Table 3 PDF
+      p. 29; Workman et al. 2023 p. 264 ('standard deviation is that of the first test given') and Table 2 p. 268;
+      Cooper et al. 1996 abstract
+    read_level: FULL
+  estimand.reliability:
+    value: >-
+      Atteberry & McEachin: not reported in source as a coefficient. The authors say raw SDs of summer gains 'almost
+      certainly reflect a great deal of measurement error', and use empirical-Bayes shrinkage. Workman et al.: 'Theta
+      scores were more than 90 percent reliable' (ECLS-K:2011 only). No reliability is given for the NWEA or Renaissance
+      scores. Cooper et al.: not established (abstract only).
+    locator: "Atteberry & McEachin WP PDF p. 13 (Methods); Workman et al. 2023 p. 259; Cooper et al. 1996 abstract"
+    read_level: FULL
+  estimand.timing_lag:
+    value: >-
+      A summer break, about 3 months (A&M: 'a 3-month period'). Workman et al.: an average summer vacation of 2.65 months.
+      The pure-break estimates are projected or extrapolated to the last and first day of school. A&M say students take
+      the fall test on average about 26 days after the first day of school and the spring test 39 days before the last
+      day, and each score is projected linearly at the student's own school-year rate. Workman et al. extrapolate
+      linearly in a growth model. Cooper et al. compare raw spring and fall test dates (abstract: 'relative to spring
+      test scores').
+    locator: >-
+      Atteberry & McEachin WP PDF pp. 14-15 and Appendix A PDF p. 41; Workman et al. 2023 pp. 263-264 (Methods, Growth Models);
+      Cooper et al. 1996 abstract
+    read_level: FULL
+  estimand.contrast:
+    value: >-
+      Within-student change from the end of one school year (spring, projected to the last day) to the start of the next
+      (fall, projected to the first day): mean summer gain/loss. A&M also express it relative to the school-year gain.
+      For grades 3-5 maths, A&M give grade-specific estimates after grades 3, 4 and 5. Workman et al. pool grades 2-5
+      (NWEA) or 1-5 (Renaissance) into one average summer rate.
+    locator: "Atteberry & McEachin WP PDF pp. 13-14 (Eq. 1) and Table 3 PDF p. 29; Workman et al. 2023 pp. 263-264, Table 2 p. 268"
+    read_level: FULL
+  estimand.controls:
+    value: >-
+      A&M: none for the mean gains. A two-level random-effects model with grade-semester dummies. Students must have all
+      10 maths scores in grades 1-5. Workman et al. (average model): a random child intercept, school-clustered SEs and,
+      in the vendor data, a dummy for each cohort. No covariates. Cooper et al.: not established (abstract only).
+    locator: "Atteberry & McEachin WP PDF pp. 13-14; Workman et al. 2023 p. 264"
+    read_level: FULL
+  estimand.estimator:
+    value: >-
+      A&M: the fixed effect (beta) of the summer dummy in a two-level growth model on projected RIT scores (Eq. 1). Student
+      SDs (tau) are empirical-Bayes. Workman et al.: a linear growth model of the standardised score on months in each
+      grade and summer. The summer loss is 2.65 x the average monthly summer rate. Cooper et al.: a meta-analytic mean
+      over 13 studies (abstract).
+    locator: "Atteberry & McEachin WP PDF pp. 13-14 (Eq. 1); Workman et al. 2023 pp. 263-264; Cooper et al. 1996 abstract"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: >-
+      Means are of observed IRT scale scores (RIT or theta), projected. There is no correction of the mean for
+      unreliability, and none is needed for a mean. A&M's student-level SDs are empirical-Bayes shrunk, which removes part
+      of the error variance.
+    locator: "Atteberry & McEachin WP PDF p. 13; Workman et al. 2023 pp. 259, 264"
+    read_level: FULL
+  harness.statistic:
+    value: >-
+      patterns.main: at school day 180 (SUMMER_AT, simulated age 9.5), before = W.test_score(w, MATHS, form=1301). This is
+      40 items, the same fixed form for every learner, drawn from the maths components taught so far (0-4). Then
+      W.decay_to(w, calendar(180)) applies 84 calendar days of forgetting with no practice (SUMMER_USE = 0 by default).
+      Then after = the same form 1301 again. P13_summer_loss = (mean(before) - mean(after)) / SD(before, ddof=1), on
+      proportion-correct scores, over 1500 learners. Response noise is drawn fresh at each sitting. There is no projection
+      because the two sittings are on either side of the break itself.
+    locator: "patterns.py l.2213, l.2227-2236 (l.2231 before, l.2234 decay, l.2235 after, l.2236 statistic); world.py l.377 (SUMMER_DAYS 84, SUMMER_AT 180), l.612 (SUMMER_USE 0), l.684-685 (calendar), l.1363-1388 (decay_to), l.2500-2562 (test_score)"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: unit
+        harness: "SD of the pre-break observed score (proportion correct on one 40-item fixed form)"
+        source: "RIT points and percent of school-year gain (A&M); SD of the first test in the data set (Workman et al.); spring SD (Cooper et al., abstract)"
+        handling: conversion
+        conversion: >-
+          K15 converts the sources to spring-score SD (A&M RIT loss / NWEA 2017-18 spring SD; Workman total SD / Table 3
+          spring SD). These are derived values, not printed. The share-of-gain unit is computed separately in the
+          harness as P13r_loss_over_gain (report-only, patterns.py l.2256).
+      - field: timing_lag
+        harness: "immediately before and after an 84-day break; no school days inside the interval"
+        source: "projected to last/first day of school (A&M, Workman); raw test dates for Cooper et al."
+        handling: declared
+        conversion: >-
+          none. The projected estimators match the harness's interval. Cooper's raw-date estimate includes about 5-9
+          weeks of school, and projection assumes linear learning outside the test window (A&M fn. 3, PDF p. 10).
+      - field: instrument
+        harness: "the same fixed 40-item form twice, proportion correct, 4 components' worth of fresh items"
+        source: "adaptive IRT tests (NWEA MAP, Renaissance Star); Cooper: mostly fixed forms (abstract)"
+        handling: declared
+        conversion: none
+      - field: estimator
+        harness: "difference of cohort means of observed scores over the pre SD (one cohort, one break)"
+        source: "growth-model fixed effect over many cohorts and grades (A&M Eq. 1; Workman linear growth model)"
+        handling: declared
+        conversion: none
+      - field: population_age
+        harness: "simulated age 9.5 at the break"
+        source: "grades 3-5 maths (A&M by grade); Workman pooled grades 2-5 or 1-5; Cooper grades 1-8 pooled, all subjects"
+        handling: declared
+        conversion: "none (Cooper's figure is all subjects and grades; only the maths grade 3-5 estimates are on-age)"
+      - field: summer activity
+        harness: "pure decay, no learning or use over the break (SUMMER_USE = 0)"
+        source: "real summers, with whatever practice children had (Cooper abstract: practice opportunities differ)"
+        handling: declared
+        conversion: none
+    locator: "code and source as cited per item"
+    read_level: CODE
+  uncertainty.source_se:
+    value: >-
+      A&M Table 3 maths summer beta SE: 0.03 (grades 3 and 4), 0.04 (grade 5) RIT. Workman Table 2 maths total SDs lost
+      SE: Renaissance 0.015, NWEA K-5 0.043, NWEA 2-5 0.014, ECLS-K:2011 0.011. Cooper: not established.
+    locator: "Atteberry & McEachin WP Table 3 PDF p. 29; Workman et al. 2023 Table 2 p. 268"
+    read_level: FULL
+
+P2_self_concept:
+  source.locator:
+    value: >-
+      Moller, Pohlmann, Koller & Marsh (2009), Review of Educational Research 79(3), 1129-1167,
+      doi:10.3102/0034654309337522, abstract: 'the correlation between math and verbal self-concepts (.10) was close to
+      zero'. Table or page not established (full text not read). The record's '<Year 7 about .23-.27' is from secondary
+      accounts (Wan et al. 2021 preprint, via K14 4.3), not from Moller 2009 as read here.
+    locator: "Moller et al. 2009 abstract (OpenAlex W record for doi:10.3102/0034654309337522)"
+    read_level: ABSTRACT
+  source.read_level:
+    value: ABSTRACT
+    locator: "OpenAlex: oa_status closed, any_repository_has_fulltext false; no open copy found"
+    read_level: ABSTRACT
+  estimand.unit:
+    value: "Pearson correlation (meta-analytic mean r = .10 between math and verbal self-concept)"
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  estimand.reliability:
+    value: "not established: the abstract gives no reliability for the self-concept measures. Full text not read."
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  estimand.timing_lag:
+    value: >-
+      not established: the abstract describes 'studies that simultaneously evaluate the effects of math and verbal
+      achievements on math and verbal self-concepts'. Same-occasion self-concept measures are implied by the I/E design
+      but not stated. Full text not read.
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  estimand.contrast:
+    value: "correlation of math self-concept with verbal self-concept across students, pooled over 69 data sets (N = 125,308)"
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  estimand.controls:
+    value: "none for the zero-order correlation (it is the input to the path analysis, not a path)"
+    locator: "Moller et al. 2009 abstract (the .10 is reported as a correlation, separately from the path coefficients)"
+    read_level: ABSTRACT
+  estimand.estimator:
+    value: "meta-analytic mean correlation over 69 data sets. The weighting (fixed or random, sample-size weights) is not established; full text not read."
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  estimand.observed_or_latent:
+    value: "not established: the abstract does not say whether the pooled correlations were corrected for unreliability. Full text not read."
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  harness.statistic:
+    value: >-
+      patterns.main: P2_self_concept = corr(w.beta[:, MATHS], w.beta[:, VERBAL]). The Pearson correlation across 1500
+      learners of the latent self-concept (beta) in maths and verbal, taken after the two-year loop ends (school day 360,
+      simulated age 10.5). Latent, no measurement error.
+    locator: "patterns.py l.2213 (loop over SCHOOL_DAYS = 360), l.2325; world.py l.368, l.2304-2305"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: observed_or_latent
+        harness: "latent beta, no measurement error"
+        source: "not established (abstract silent on disattenuation)"
+        handling: declared
+        conversion: >-
+          none. If the source is observed, the observed analogue is attenuated by sqrt(rel_M x rel_V); at the .85
+          readout the explore harness uses, a latent r is multiplied by .85.
+      - field: population_age
+        harness: "age 10.5 (end of year 2)"
+        source: "pooled across ages (69 data sets); the abstract says the I/E model holds across age groups but gives no age-specific r"
+        handling: declared
+        conversion: "none (DV1, year 1 observed, is the staged age-matched replacement per targets.py STAGED_AUDIT_VALUE)"
+      - field: instrument
+        harness: "the simulator's beta state"
+        source: "self-concept questionnaires (self-efficacy measures were analysed separately)"
+        handling: declared
+        conversion: none
+    locator: "code and source as cited per item"
+    read_level: CODE
+  still_open: >-
+    reliability, timing_lag, estimator weighting and observed_or_latent need the full text. Needed article: Moller,
+    Pohlmann, Koller & Marsh (2009), Review of Educational Research 79(3), 1129-1167, doi:10.3102/0034654309337522.
+
+P2-SC:
+  source.locator:
+    value: "As P2_self_concept: Moller et al. 2009 abstract, math-verbal self-concept r = .10. Table or page not established."
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  source.read_level:
+    value: ABSTRACT
+    locator: "closed; no open copy"
+    read_level: ABSTRACT
+  estimand.unit:
+    value: "Pearson correlation (meta-analytic mean)"
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  estimand.reliability:
+    value: "not established (abstract silent; full text not read)"
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  estimand.timing_lag:
+    value: "not established (abstract silent on measurement occasion; full text not read)"
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  estimand.contrast:
+    value: "math vs verbal self-concept correlation across students, 69 data sets, N = 125,308"
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  estimand.controls:
+    value: "none (zero-order correlation)"
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  estimand.estimator:
+    value: "meta-analytic mean correlation; weighting not established"
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  estimand.observed_or_latent:
+    value: "not established (abstract silent on correction for unreliability)"
+    locator: "Moller et al. 2009 abstract"
+    read_level: ABSTRACT
+  harness.statistic_check:
+    value: >-
+      Confirms the record. score_v8g_c3 reads 'year2.latent.DV1_r_maths_verbal' from explore_selfconcept. That is
+      stats(tests, z(beta), cls)['DV1_r_maths_verbal'] at the year-2 wave (end of the loop, school day 360, age 10.5). It
+      is the Pearson correlation of z-scored latent beta for maths and verbal (R = corrcoef(sc.T)), over 1500 learners,
+      seed from SEED.
+    locator: "score_v8g_c3.py l.65; explore_selfconcept.py l.70-86 (stats, DV1 at l.86), l.104-121 (main, waves), l.37-45 (wave)"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: observed_or_latent
+        harness: "latent beta (year2.latent)"
+        source: "not established (abstract)"
+        handling: declared
+        conversion: "none; the same module's year2.observed path reads beta + noise at reliability .85 (explore_selfconcept.py l.99-101)"
+      - field: population_age
+        harness: "end of year 2, age 10.5"
+        source: "pooled over ages"
+        handling: declared
+        conversion: "none; DV1 (year 1, observed, .15-.35) is the age-matched replacement (targets.py l.379-385)"
+      - field: instrument
+        harness: "beta state"
+        source: "self-concept questionnaires"
+        handling: declared
+        conversion: none
+    locator: "code and source as cited per item"
+    read_level: CODE
+  still_open: "as P2_self_concept: the Moller et al. 2009 full text"
+
+RE1:
+  source.locator:
+    value: >-
+      Wu et al. 2021 abstract: 'achievement significantly predicted ASC ([beta] = 0.16, p < 0.01) ... after controlling
+      for the initial level of outcome variables'. Marsh et al. 2024: CLPM-M1, 'MACH->MSC = 0.102 (SE = 0.011)', section
+      'Traditional CLPMs (Research Hypothesis 1)', p. 23 of 55. RI-CLPM range 'MACH->MSC was 0.102 in CLPM-M1 but
+      higher in the subsequent models (0.109-0.125)'. Two-wave Years 5-6 path derived here from Table 2 (p. 21 of 55):
+      MSC2 ~ MSC1 + MACH1 gives MACH1 beta = .153 (MSC1 .585).
+    locator: "Wu et al. 2021 abstract (ERIC EJ1319468); Marsh et al. 2024, Educ Psychol Rev 36:53, pp. 21, 23 of 55 and the results summary near Table 3"
+    read_level: FULL
+  source.read_level:
+    value: "Marsh et al. 2024 FULL; Wu et al. 2021 ABSTRACT"
+    locator: "Essex repository PDF; ERIC abstract"
+    read_level: FULL
+  estimand.population_age:
+    value: >-
+      Marsh 2024: PALMA, N = 3370 Bavarian secondary students (50% girls), mean age 11.7 (SD 0.7) at Year 5, five annual
+      waves, Years 5-9 (record's 'ages 11-12 to 15-16' agrees). Three school tracks. Wu 2021: 68 longitudinal studies,
+      ages pooled (the abstract says age moderated the achievement -> ASC path).
+    locator: "Marsh et al. 2024 p. 18 of 55 (Method); Wu et al. 2021 abstract"
+    read_level: FULL
+  estimand.unit:
+    value: "standardised path or regression coefficient (beta)"
+    locator: "Marsh et al. 2024 pp. 23; Wu et al. 2021 abstract"
+    read_level: FULL
+  estimand.reliability:
+    value: >-
+      Marsh 2024: math self-concept, six items, alpha Year 5 .88, Year 6 .89, Year 7 .89, Year 8 .91, Year 9 .92.
+      Achievement (end-of-year school grade, single indicator) has no reliability reported. Wu 2021: not established
+      (abstract).
+    locator: "Marsh et al. 2024 p. 18 of 55 (Measures); Wu et al. 2021 abstract"
+    read_level: FULL
+  estimand.timing_lag:
+    value: >-
+      Marsh 2024: one year (lag1, adjacent annual waves). Questionnaires were given in the first two weeks of July, near
+      the end of each school year, and grades are end-of-year final grades. Wu 2021: lag not established (abstract).
+    locator: "Marsh et al. 2024 p. 18 of 55; p. 14 (lag1 defined as adjacent waves)"
+    read_level: FULL
+  estimand.contrast:
+    value: "cross-lagged path: prior math achievement (grades) -> later math self-concept, same domain"
+    locator: "Marsh et al. 2024 pp. 23; Wu et al. 2021 abstract"
+    read_level: FULL
+  estimand.controls:
+    value: >-
+      Prior self-concept (autoregression). In Marsh's models, also gender and Year 4 primary-school maths and German grades
+      as covariates. The four lag1 paths are constrained equal across waves. Wu: 'after controlling for the initial level
+      of outcome variables'.
+    locator: "Marsh et al. 2024 p. 18 (covariates), p. 23 (invariance constraints); Wu et al. 2021 abstract"
+    read_level: FULL
+  estimand.estimator:
+    value: >-
+      Marsh 2024: latent SEM cross-lagged panel model (CLPM-M1, no random intercepts or lag2), Mplus MLR. Wu 2021:
+      meta-analytic pooled standardised beta over 240 effect sizes from 68 studies (method not established).
+    locator: "Marsh et al. 2024 pp. 18-19 (Statistical Analyses), p. 23; Wu et al. 2021 abstract"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: >-
+      Marsh 2024: latent. Self-concept is a multi-indicator factor. Achievement is a single-indicator latent factor, so it
+      is not corrected for its own unreliability. Wu 2021: not established.
+    locator: "Marsh et al. 2024 p. 14 of 55 (models are latent; one MACH indicator); Wu et al. 2021 abstract"
+    read_level: FULL
+  harness.statistic:
+    value: >-
+      explore_selfconcept.main, reciprocal_latent.RE1 (read by score_v8g_c3 l.63). For each of the 4 taught domains,
+      OLS of z(beta at year-2 wave) on [z(beta at year-1 wave), year-1 test]. The coefficient on the year-1 test is kept
+      and averaged over the 4 domains. Waves are school day 180 (before the summer decay, age 9.5) and day 360 (age
+      10.5). Tests are W.test_score per domain (40 fresh items, components taught so far), z-scored across 1500
+      learners. Self-concept is latent beta. No covariates.
+    locator: "explore_selfconcept.py l.29-31 (ols), l.37-45 (wave), l.104-112 (waves), l.142-149 (RE rows), l.150; score_v8g_c3.py l.63"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: instrument (achievement)
+        harness: "a 40-item test of fresh items per domain"
+        source: "end-of-year school grades (Marsh 2024 p. 18); Wu: mixed, moderated by measurement type"
+        handling: declared
+        conversion: none
+      - field: observed_or_latent
+        harness: "latent self-concept; observed test (both sides as computed)"
+        source: "latent self-concept factor; single-indicator grade (Marsh)"
+        handling: declared
+        conversion: none
+      - field: domain
+        harness: "mean over 4 taught domains (maths, science, verbal, history)"
+        source: "maths only (Marsh); Wu pooled domains"
+        handling: declared
+        conversion: none
+      - field: controls
+        harness: "prior self-concept only"
+        source: "prior self-concept plus gender and Year 4 grades, invariance over 4 lags (Marsh)"
+        handling: declared
+        conversion: none
+      - field: estimator
+        harness: "two-wave OLS on one simulated cohort"
+        source: "five-wave latent CLPM with equal lag1 paths (Marsh); meta-analytic mean (Wu)"
+        handling: conversion
+        conversion: "the two-wave Years 5-6 analogue from Marsh Table 2 latent correlations is .153 (derived here)"
+      - field: population_age
+        harness: "ages 9.5-10.5"
+        source: "ages about 11.7-15.7 (Marsh); pooled (Wu)"
+        handling: declared
+        conversion: none
+      - field: timing_lag
+        harness: "one simulated school year, spanning the summer, with the summer decay between the waves"
+        source: "one year, end-of-year waves (Marsh)"
+        handling: declared
+        conversion: "none (both one year, end of year to end of year)"
+    locator: "code and source as cited per item"
+    read_level: CODE
+  uncertainty.source_se:
+    value: "Marsh 2024 CLPM MACH->MSC SE = 0.011; Wu 2021 not established (p < 0.01 only)"
+    locator: "Marsh et al. 2024 p. 23; Wu et al. 2021 abstract"
+    read_level: FULL
+
+RE2:
+  source.locator:
+    value: >-
+      Wu et al. 2021 abstract: ASC -> achievement beta = 0.08, p < 0.01. Valentine et al. 2004 abstract: 'an average
+      standardized path or regression coefficient of .08 for self-beliefs as a predictor of later achievement, controlling
+      for initial levels of achievement'. Valentine Table 4 values (self-concept .08/.07, k = 35; age < 11 .11/.09;
+      latent .06) are secondary, from K14 2.2. Marsh et al. 2024 CLPM-M1: 'MSC->MACH = 0.128 (SE = 0.011)', p. 23 of
+      55. Two-wave Years 5-6 analogue derived here from Table 2: MACH2 ~ MACH1 + MSC1 gives MSC1 beta = .108.
+    locator: "Wu et al. 2021 abstract; Valentine et al. 2004 abstract (Educ Psychol 39(2) 111-133); Marsh et al. 2024 pp. 21, 23 of 55"
+    read_level: FULL
+  source.read_level:
+    value: "Marsh 2024 FULL; Wu 2021 ABSTRACT; Valentine 2004 ABSTRACT (Tables 3-4 SECONDARY via K14 2.2)"
+    locator: "as above"
+    read_level: FULL
+  estimand.unit:
+    value: "standardised path or regression coefficient (beta)"
+    locator: "Valentine 2004 abstract; Wu 2021 abstract; Marsh 2024 p. 23"
+    read_level: FULL
+  estimand.reliability:
+    value: >-
+      Marsh 2024: self-concept alpha .88-.92 (Years 5-9); grades not reported. Valentine 2004: mean internal consistency
+      of self-belief measures M = .82, SD = .12 (SECONDARY, K14 2.2). Wu 2021: not established.
+    locator: "Marsh et al. 2024 p. 18 of 55; K14 2.2 (Valentine Table 3 text)"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "Marsh: one year between end-of-year waves. Valentine: delay 6-12 months subgroup .08/.08 (SECONDARY). Wu: not established."
+    locator: "Marsh et al. 2024 p. 18; K14 2.2"
+    read_level: FULL
+  estimand.contrast:
+    value: "cross-lagged path: prior self-concept -> later achievement, same domain (Marsh, maths; Wu and Valentine pooled over domains)"
+    locator: "Marsh 2024 p. 23; Valentine 2004 abstract; Wu 2021 abstract"
+    read_level: FULL
+  estimand.controls:
+    value: "Prior achievement. Marsh also adds gender and Year 4 grades as covariates, with lag1 paths equal over waves."
+    locator: "Marsh 2024 pp. 18, 23; Valentine 2004 abstract; Wu 2021 abstract"
+    read_level: FULL
+  estimand.estimator:
+    value: "Marsh: latent CLPM, Mplus MLR. Valentine: meta-analytic fixed/random-effects mean of standardised betas. Wu: meta-analytic pooled beta."
+    locator: "Marsh 2024 pp. 18-19; Valentine abstract and Table 4 (SECONDARY); Wu abstract"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: >-
+      Mixed. Marsh: latent self-concept, single-indicator grades. Valentine: mostly manifest. Latent-variable analyses
+      gave smaller coefficients (fixed .06 vs .09) (SECONDARY). Wu: not established.
+    locator: "Marsh 2024 p. 14; K14 2.2 (Valentine Table 3)"
+    read_level: FULL
+  harness.statistic_check:
+    value: >-
+      Confirms the record. score_v8g_c3 reads 'RE2_observed'. For each of the 4 taught domains, OLS of the year-2 test
+      (z) on [year-1 test (z), observed year-1 self-concept]. Observed self-concept = z(z(beta) + N(0, sqrt(.15/.85))),
+      i.e. beta read at reliability .85. The coefficient on self-concept is averaged over domains. Waves at school days
+      180 and 360. The latent version (reciprocal_latent.RE2) is computed but not scored.
+    locator: "explore_selfconcept.py l.99-101 (observed), l.151-157 (RE2_observed), l.19-21 (REL = .85); score_v8g_c3.py l.64"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: instrument (achievement)
+        harness: "40-item fresh-item domain test at both waves"
+        source: "grades (Marsh); mixed tests and grades (Valentine, Wu; Valentine standardized tests .10/.08, grades .08/.08, SECONDARY)"
+        handling: declared
+        conversion: none
+      - field: observed_or_latent
+        harness: "observed self-concept at reliability .85, observed test"
+        source: "latent self-concept (Marsh); mostly manifest (Valentine); not established (Wu)"
+        handling: conversion
+        conversion: "self-concept noise at .85, near Valentine's mean internal consistency .82 (SECONDARY)"
+      - field: domain
+        harness: "mean over 4 taught domains, matched domain"
+        source: "maths (Marsh); pooled, matched .11/.10 vs unmatched .06/.05 (Valentine, SECONDARY)"
+        handling: declared
+        conversion: none
+      - field: controls
+        harness: "prior achievement only"
+        source: "prior achievement plus covariates (Marsh)"
+        handling: declared
+        conversion: none
+      - field: estimator
+        harness: "two-wave OLS, one cohort"
+        source: "five-wave latent CLPM (Marsh); meta-analytic means (Wu, Valentine)"
+        handling: conversion
+        conversion: "two-wave Years 5-6 analogue from Marsh Table 2 latent correlations = .108 (derived here)"
+      - field: population_age
+        harness: "ages 9.5-10.5"
+        source: "Marsh 11.7-15.7; Valentine age < 11 subgroup .11/.09 (SECONDARY); Wu pooled"
+        handling: declared
+        conversion: none
+    locator: "code and source as cited per item"
+    read_level: CODE
+  uncertainty.source_se:
+    value: "Marsh 2024 CLPM MSC->MACH SE = 0.011; Wu and Valentine not established from the abstracts"
+    locator: "Marsh et al. 2024 p. 23"
+    read_level: FULL
+
+RE4_coef:
+  source.locator:
+    value: >-
+      Marsh et al. 2024 Table 2 'Correlations (MM2 + covariates)', a latent correlation matrix, p. 21 of 55. The band's .54
+      is derived, not printed: MSC2 ~ MSC1 + MACH1 + MACH2 from Table 2 (r MSC1-MSC2 .66, MACH1-MSC2 .44, MACH2-MSC2 .56,
+      MSC1-MACH1 .49, MSC1-MACH2 .42, MACH1-MACH2 .69) gives MSC1 beta = .541 (MACH1 -.104, MACH2 .405), recomputed here.
+    locator: "Marsh et al. 2024, Educ Psychol Rev 36:53, Table 2, p. 21 of 55"
+    read_level: FULL
+  source.read_level:
+    value: FULL
+    locator: "Essex repository PDF (version of record, CC BY)"
+    read_level: FULL
+  estimand.unit:
+    value: "standardised partial regression coefficient (derived from latent correlations)"
+    locator: "Marsh et al. 2024 Table 2 p. 21 (derivation by the reader)"
+    read_level: FULL
+  estimand.reliability:
+    value: "Math self-concept alpha Year 5 .88, Year 6 .89. Grades (single indicator) not reported."
+    locator: "Marsh et al. 2024 p. 18 of 55 (Measures)"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "one year: Year 5 to Year 6 end-of-year waves (July questionnaires, end-of-year final grades)"
+    locator: "Marsh et al. 2024 p. 18 of 55"
+    read_level: FULL
+  estimand.contrast:
+    value: "self-concept stability given achievement: coefficient of Year 5 MSC on Year 6 MSC, holding Year 5 and Year 6 maths grades constant"
+    locator: "derived from Marsh et al. 2024 Table 2"
+    read_level: FULL
+  estimand.controls:
+    value: >-
+      Year 5 and Year 6 maths achievement, in the derivation. Table 2's correlations come from measurement model MM2 with
+      covariates (gender, Year 4 maths and German grades) estimated, not partialled out: the covariates are correlates in
+      the matrix.
+    locator: "Marsh et al. 2024 Table 2 note and Table 1 (MM2 + covariates), pp. 20-21"
+    read_level: FULL
+  estimand.estimator:
+    value: "OLS-equivalent standardised betas solved from the Table 2 latent correlation matrix (no SE). Source estimator for the matrix: CFA MM2, Mplus MLR."
+    locator: "Marsh et al. 2024 pp. 18-21"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: "latent (Table 2 is a latent correlation matrix). Self-concept is multi-indicator; grades are a single-indicator latent factor."
+    locator: "Marsh et al. 2024 p. 20 ('Table 2 is a latent correlation matrix'), p. 14"
+    read_level: FULL
+  harness.statistic:
+    value: >-
+      explore_selfconcept.main reciprocal_latent.RE4_coef (score_v8g_c3 l.63). For each of the 4 taught domains, OLS of
+      z(beta at year-2 wave) on [z(beta at year-1 wave), year-1 test (z), year-2 test (z)]. The coefficient on year-1
+      beta is kept and averaged over domains. Waves at school days 180 and 360 (ages 9.5 and 10.5). Latent beta, observed
+      40-item tests.
+    locator: "explore_selfconcept.py l.142-150 (l.147 RE4_coef); score_v8g_c3.py l.63"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: estimator
+        harness: "OLS on one simulated cohort's individual data"
+        source: "a coefficient derived from a published latent correlation matrix"
+        handling: conversion
+        conversion: "solve the same 3-predictor regression on Table 2 latent correlations: .541"
+      - field: instrument (achievement)
+        harness: "40-item fresh-item domain tests, observed (measurement error stays in the controls)"
+        source: "end-of-year maths grades, single-indicator latent"
+        handling: declared
+        conversion: "none. Error in the achievement controls inflates the self-concept coefficient in the harness."
+      - field: domain
+        harness: "mean over 4 taught domains"
+        source: "maths only"
+        handling: declared
+        conversion: none
+      - field: population_age
+        harness: "ages 9.5-10.5"
+        source: "Years 5-6, mean age 11.7 at Year 5"
+        handling: declared
+        conversion: 'none (staged report-only: ''one derived figure at ages 11-12'', targets.py l.159)'
+      - field: covariates
+        harness: "none"
+        source: "matrix estimated with gender and Year 4 grades in the model (not partialled)"
+        handling: declared
+        conversion: none
+    locator: "code and source as cited per item"
+    read_level: CODE
+  uncertainty.source_se:
+    value: "not reported in source (the .541 is derived; Table 2 prints no SEs)"
+    locator: "Marsh et al. 2024 Table 2 p. 21"
+    read_level: FULL

@@ -1,0 +1,195 @@
+# Age matching, set A (2026-11-09). Applies the fixed rule in out/audit/age-match-rule-2026-11-09.md exactly:
+# (1) narrowest printed stratum inside ages 8-11 (grades 3-5); else the narrowest printed stratum containing 8.5-10.5
+# and spanning no more than ages 6-12 ("elementary", "primary"); never choose between eligible strata by value; ties on
+# width pool by inverse variance if both print an interval, else larger N. (2) Another source only if same estimand,
+# chosen by pre-written search terms: NOT attempted here (the brief limits this task to texts already read plus the QJE
+# PDF), so no target below is AGE-MATCHED-SOURCE. (3) Band = the stratum's printed 95% interval (or from printed SE and
+# N), rounded once outward, away from the null for a direction band; no interval -> NOT-DERIVABLE.
+#
+# Blind: no targets.yaml, no model values, nothing private. The only out/ files read: the rule file above and
+# this agent's own prior. Prior: out/ledger/prior-age-match-a-1109.json, committed before the QJE PDF was opened and
+# before any stratum table was re-opened. Clause ids are not known to this agent (targets.yaml not read); grades are
+# given for a direction clause (dir) and a size clause (size) on the chosen stratum, as in the earlier grading rounds.
+# Strata were chosen by the rule's width criterion before their values were looked at again; the values below were
+# then copied from the tables read earlier today (Mezulis Table 3 page image; Schwinger Table 3; Sisk Table 2 and
+# p. 565; Rodriguez Tables 2 and 7; Wood & Wood section 2.1; Feng section 4.1; Bursztyn & Jensen Sec. II.A).
+
+written_by: 'agent:blind age-match filler (branch a working branch)'
+written_at: "2026-11-09T22:24:25Z"
+blind: true
+
+targets:
+  - key: AT1_d
+    source: "Mezulis, Abramson, Hyde & Hankin (2004), Psychological Bulletin 130(5), Table 3, p. 731"
+    verdict: AGE-MATCHED-STRATUM
+    printed_strata: "8-11, 12-14, 15-18, 19-24, 25-55, over 55 (years; age coded as the sample's average age, grade + 6 when only grade was given, p. 716)"
+    stratum: "8-11 years"
+    why_the_rule_picks_it: >-
+      Step 1: it is the only printed age stratum lying inside ages 8-11 (it is exactly 8-11). Table 4 splits the same
+      8-11 bin by sample gender (males k = 27, females k = 14); those are partitions of the age stratum by a non-age
+      variable, not narrower age strata, and together they drop the 70 mixed-gender effect sizes, so Table 3's 8-11 is
+      the stratum. No value comparison involved.
+    printed: "d = 1.27, 95% CI [1.13, 1.41], k = 111 effect sizes (Table 3)"
+    band:
+      size: "[1.13, 1.41]: printed to 2 dp; rounding once outward at 2 dp leaves it unchanged (no further rounding)"
+      dir: "[1.13, inf): lower edge as printed, away from the null 0"
+    k_or_N: "k = 111 effect sizes (participants in the stratum not printed)"
+    grades:
+      - clause: dir
+        grade: firm
+        codes: []
+        basis: >-
+          k = 111, interval far from 0, on-age. The construct is a self-report attribution contrast (internal, stable,
+          global ratings for positive minus negative events), observed and uncorrected (p. 716); a descriptive
+          within-person bias, so no causal identification is needed.
+      - clause: size
+        grade: soft
+        codes: []
+        basis: >-
+          Interval printed on the stratum, but the Table 3 note does not say whether its CIs are fixed- or
+          random-effects; the categorical moderator tests follow Hedges & Becker (1986), and the full set was
+          heterogeneous (H = 7,040 fixed, H = 773 random; p. 717), so the stratum interval may be too narrow. The
+          stratum also pools hypothetical, experimental and naturalistic events, within- and between-subject designs and
+          cultures (mostly U.S.), and measures of mixed reliability (d = 0.41 where alpha < .50; p. 733). Direction
+          secure, size less so: soft.
+    band_adequacy: adequate
+
+  - key: G4_skip
+    source: "Schwinger, Wirthwein, Lemmer & Steinmayr (2014), J. Educ. Psychol. (Online First), Table 3, pp. 10-11"
+    verdict: AGE-MATCHED-STRATUM
+    printed_strata: "school type: elementary, middle school, high school, university (no ages printed; coding 1 = elementary school, Table 2)"
+    stratum: "elementary school"
+    why_the_rule_picks_it: >-
+      Step 1 finds no stratum inside ages 8-11 (no ages or grade ranges are printed). Step 1's fallback: the narrowest
+      printed stratum that contains ages 8.5-10.5 and spans no more than ages 6-12; the rule names "elementary" as such
+      a stratum, and it is the only one of the four that contains 8.5-10.5 (middle school starts at about 11-12). The
+      source does not define elementary's grade span, so it could include kindergarten (age 5) or grade 6 (age 12);
+      recorded as a caveat, not a reason to choose otherwise.
+    printed: "r = -.29, SE .03, 95% CI [-.35, -.23], k = 6 (Table 3); text p. 8"
+    band:
+      size: "[-.35, -.23]: printed to 2 dp; unchanged by rounding once outward"
+      dir: "(-inf, -.23]: upper edge as printed, away from the null 0"
+    k_or_N: "k = 6 independent samples; N for the stratum not printed (total N = 25,550 across k = 49)"
+    grades:
+      - clause: dir
+        grade: firm
+        codes: []
+        basis: >-
+          Six independent samples, interval well clear of 0, on-age (elementary). An observed correlation (uncorrected)
+          between self-reported self-handicapping and achievement; a correlational clause from a correlational source.
+      - clause: size
+        grade: soft
+        codes: [N]
+        basis: >-
+          Interval printed on the stratum, but k = 6 with stratum N not printed; school-type coding had the lowest
+          inter-coder agreement of all moderators (kappa = .68, pp. 6-7); the stratum pools concurrent and prospective
+          designs and several scales whose reliability moved r (b = -0.67, p. 9); observed, uncorrected. Soft rather
+          than hazy because six samples replicate and the CI is narrow; N noted.
+    band_adequacy: adequate
+
+  - key: AT5_d
+    source: "Sisk, Burgoyne, Sun, Butler & Macnamara (2018), Psychological Science 29(4), Meta-Analysis 2 (interventions), p. 565 and Table 2 p. 563"
+    verdict: NOT-DERIVABLE
+    printed_strata: "developmental stage: children (primary school), adolescents (middle, junior high, high school), adults"
+    stratum: "children (primary school students)"
+    why_the_rule_picks_it: >-
+      Step 1 fallback: "children (primary school students)" is the eligible stratum (primary contains 8.5-10.5 and
+      spans no more than 6-12; adolescents and adults do not contain 8.5-10.5). It has k = 2 (N = 181, Table 2), and the
+      paper excluded it from the moderator analysis ("Only two effect sizes associated with children were available",
+      p. 565), so no estimate or interval is printed for it. Rule 3: no interval, NOT-DERIVABLE; the target stays
+      PART/OFF. (Meta-Analysis 1's children r = .19 [.16, .23] is a different estimand, mind-set-achievement
+      correlation, not an intervention d, so it does not qualify.)
+    printed: "none for children in MA2; adolescents d = 0.08 [-0.01, 0.17], adults d = 0.08 [-0.02, 0.17] (not eligible)"
+    band: null
+    k_or_N: "k = 2, N = 181 (Table 2)"
+    grades:
+      - clause: dir
+        grade: hazy
+        codes: [QUAL, N]
+        basis: "no estimate printed for the on-age stratum (k = 2, excluded by the authors)"
+      - clause: size
+        grade: hazy
+        codes: [QUAL, N]
+        basis: "as for dir"
+    band_adequacy: no-band
+
+  - key: LA_r
+    source: "Rodriguez (2003), J. Educ. Meas. 40(2), Table 2 p. 172, Table 7 p. 179, text pp. 171, 177-178"
+    verdict: NOT-DERIVABLE
+    printed_strata: "age level of subjects: primary education (11 correlations), secondary (25), post-secondary (18), adult or professional (2)"
+    stratum: "primary education"
+    why_the_rule_picks_it: >-
+      Step 1 fallback: primary education is the only age level that contains 8.5-10.5 within ages 6-12. The source
+      prints only its count (11 correlations), not a mean correlation or interval; age enters only as a continuous
+      predictor in the random-effects regression (B = 0.191, SE 0.116, p = .105, Table 7), and the text says "the
+      magnitude of the correlation is similar for primary education level, secondary education level, and
+      post-secondary/adult level examinees" (p. 178) without numbers. The stem-equivalent subset (0.948) is not split
+      by age. Rule 3: no interval, NOT-DERIVABLE.
+    printed: "count only: 11 correlations; all primary-level correlations were language arts and stem-equivalent or essay-type (p. 171)"
+    band: null
+    k_or_N: "k = 11 correlations (N not printed by level)"
+    grades:
+      - clause: dir
+        grade: hazy
+        codes: [QUAL]
+        basis: "no estimate printed for the on-age stratum; only a statement that age had no significant effect"
+      - clause: size
+        grade: hazy
+        codes: [QUAL]
+        basis: "as for dir"
+    band_adequacy: no-band
+
+  - key: H1_bottom_1101b
+    source: "Wood & Wood (1999), Computers & Education 33(2-3), section 2.1 p. 158, section 3.6 p. 162"
+    verdict: NO-ON-AGE-ESTIMATE
+    printed_strata: "one sample, ages 14 and 15; strata are by algebra pre-test (High n = 22, Low n = 20), not by age"
+    stratum: none
+    why_the_rule_picks_it: "no printed stratum lies inside ages 8-11 or contains 8.5-10.5; rule 2 (another source) not attempted in this task"
+    printed: "Low group P(help after error) 0.11 (vs High 0.27, P < 0.02); ages 14-15 only"
+    band: null
+    k_or_N: "n = 20 (Low group)"
+    grades: "not re-graded: no on-age stratum exists to grade"
+    band_adequacy: no-band
+
+  - key: H1_top_1101b
+    source: "Wood & Wood (1999), Computers & Education 33(2-3), section 2.1 p. 158, section 3.6 p. 162"
+    verdict: NO-ON-AGE-ESTIMATE
+    printed_strata: "as for H1_bottom_1101b"
+    stratum: none
+    why_the_rule_picks_it: "no printed stratum lies inside ages 8-11 or contains 8.5-10.5; rule 2 not attempted"
+    printed: "High group P(help after error) 0.27 (about 11 of 22 High learners contribute); ages 14-15 only"
+    band: null
+    k_or_N: "n = 22 (High group; about 11 in the help-after-error comparison)"
+    grades: "not re-graded: no on-age stratum exists to grade"
+    band_adequacy: no-band
+
+  - key: Z3_increase
+    source: "Feng, Heffernan & Koedinger (2009), UMUAI 19(3), in-press manuscript section 4.1 p. 7"
+    verdict: NO-ON-AGE-ESTIMATE
+    printed_strata: "none by age; both samples are 8th grade (2004-05 n = 391; 2005-06 n = 616)"
+    stratum: none
+    why_the_rule_picks_it: "grade 8 (about ages 13-14) lies outside 8-11 and does not contain 8.5-10.5; no other stratum is printed; rule 2 not attempted"
+    printed: "R2 lean -> mixed +.170 (2004-05) and +.113 (2005-06), grade 8 only"
+    band: null
+    k_or_N: "n = 391 and 616 (grade 8)"
+    grades: "not re-graded: no on-age stratum exists to grade"
+    band_adequacy: no-band
+
+  - key: N2_bottom
+    source: "Bursztyn & Jensen (2015), QJE 130(3), Sec. II.A p. 1335 and Table I p. 1340 (see reviews/2026-11-09-mapping-fill-n2-qje.yaml)"
+    verdict: NO-ON-AGE-ESTIMATE
+    printed_strata: "none by age; the sample is 10th- and 11th-grade remedial English and math students; strata are prechange-performance quartiles"
+    stratum: none
+    why_the_rule_picks_it: "grades 10-11 (about ages 15-17) lie outside 8-11 and do not contain 8.5-10.5; rule 2 not attempted"
+    printed: "bottom quartile +0.1717 (SE 0.079) correct answers per day; derived 95% CI [0.0169, 0.3265], [0.01, 0.33] rounded once outward (not an age-matched band)"
+    band: null
+    k_or_N: "37,171 student-days in quartile 1; students in the quartile not printed (full sample over 5,000 students, 100+ schools)"
+    grades: "not re-graded for age: no on-age stratum exists. Source-side note: the quartile-1 sign is not robust (essentially zero with time trends, footnote 9)"
+    band_adequacy: no-band
+
+summary:
+  AGE-MATCHED-STRATUM: [AT1_d, G4_skip]
+  AGE-MATCHED-SOURCE: []
+  NOT-DERIVABLE: [AT5_d, LA_r]
+  NO-ON-AGE-ESTIMATE: [H1_bottom_1101b, H1_top_1101b, Z3_increase, N2_bottom]
+  rule_2_note: "Rule 2 (an on-age source with the same estimand, found by pre-written search terms) was not attempted for any target; the six without a band are candidates for it."

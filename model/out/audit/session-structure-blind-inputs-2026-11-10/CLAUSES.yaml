@@ -1,0 +1,27 @@
+# Clause ids and texts for the four session-structure draft targets (item finding-session-structure, 10 Nov 2026),
+# grade-free. Read by blind_excerpts.py --clauses; both graders grade the same clause set. The fifth target the item
+# names (rushing as a second channel, F-two-channel) was not drafted: its current source figures do not support it.
+SS1_session_carry_r:
+- id: dir
+  text: a learner's session-level surprise (the session's mean standardised residual) correlates positively with the same
+    learner's next session's
+- id: size
+  text: 'that session-to-session correlation is small, below .05 (about +0.037, 95% CI +0.028 to +0.045): state barely carries
+    across sessions'
+SS2_momentary_lag1_r:
+- id: dir
+  text: within one sitting, consecutive answers' standardised residuals correlate positively (a momentary state), beyond a
+    within-learner shuffled null and beyond null worlds that have no state
+- id: size
+  text: for consecutive answers submitted separately, the excess lag-1 residual correlation is about +0.045 (95% CI +0.040
+    to +0.049)
+SS3_item_stability_r:
+- id: dir
+  text: when a learner meets the same item again in a later session (within 7 days), the residuals of the two answers correlate
+    positively (a stable learner x item effect that item and learner x skill effects miss)
+- id: size
+  text: that same-item correlation is about +0.028 (95% CI +0.010 to +0.045)
+SS5_residual_dll_excess:
+- id: no-effect
+  text: given the fitted answer probabilities, held-out answers show no log-loss misfit beyond what answers drawn at random
+    from those same fitted probabilities show (excess about +0.0007 nats per answer, 95% CI -0.0020 to +0.0031)

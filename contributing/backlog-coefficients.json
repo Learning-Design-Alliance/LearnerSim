@@ -1,0 +1,22 @@
+{
+ "basis": "first guesses, 25 Nov 2026, from the agent sessions' pace on comparable work; replace with --github measurements once the issues are open",
+ "units": "mu: issues of the kind closed per session-week (one agent session working every day); lambda: new issues of the kind per week; issues_per_pr: issues a contributor's pull request closes on average (review is per pull request)",
+ "capacity": {
+  "sessions": 2,
+  "contributors": 0,
+  "eta": 0.1,
+  "issues_per_pr": 4,
+  "review_hours_per_pr": 1.0,
+  "review_hours_per_week": 5,
+  "measured_capacity": null
+ },
+ "kinds": {
+  "kind:unsourced-constant": {"mu": 70, "lambda": 2, "note": "about 10 a session-day; many close as no source, disclosed"},
+  "kind:target-age": {"mu": 56, "lambda": 2, "note": "about 8 a session-day; many close as no on-age source exists"},
+  "kind:target-estimand": {"mu": 70, "lambda": 2, "note": "about 10 a session-day"},
+  "kind:target-fingerprint": {"mu": 21, "lambda": 1, "note": "about 3 a session-day (an ablation read each)"},
+  "kind:rival-unscored": {"mu": 9, "lambda": 2, "note": "about 1.3 a session-day (build, floor and score a rival)"},
+  "kind:mechanism-rung": {"mu": 4.5, "lambda": 0.5, "note": "about 0.65 a session-day"},
+  "kind:experiment": {"mu": 7, "lambda": 1, "note": "DESIGN only, about 1 a session-day; running one needs real learners and outside contributors, months each"}
+ }
+}

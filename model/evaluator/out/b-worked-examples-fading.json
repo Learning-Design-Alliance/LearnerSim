@@ -1,0 +1,2401 @@
+{
+ "design": "b-worked-examples-fading",
+ "title": "Worked examples then fading vs problem solving (mixed-attainment class, ages 9-10)",
+ "label": "DESCRIPTIVE SIMULATION ON SPENT DEVELOPMENT SEEDS; NOT A VALIDATED PREDICTION",
+ "product_safe": false,
+ "harness": {
+  "version": "v1 (12 Nov 2026)",
+  "lesson_path": "curriculum: lessons()'s attachment path targeted at the design's components (evaluator/workarounds.py lesson); case_lesson is not used",
+  "check": "workarounds.test_score_items: test_score's fixed form, item difficulties from the world's item table",
+  "restudy": "workarounds.restudy: W.restudy plus one practice item's study stability (approximation)",
+  "hints_off": "workarounds.install_hints_switch: HELP_PROP 0 per call, help_ok stays True"
+ },
+ "engine": "component",
+ "reference": "problem_solving",
+ "start": {
+  "year": 2,
+  "day": 181,
+  "targets_from": 5,
+  "targets": [
+   5,
+   6
+  ],
+  "window_school_days": 43
+ },
+ "population": {
+  "age_years": [
+   9,
+   10
+  ],
+  "subject": "mathematics",
+  "setting": "class_led",
+  "language_of_instruction": "English",
+  "prior_attainment": "mixed",
+  "content_vs_grade": "at",
+  "prior_spread": "wide",
+  "cohort_size": "large",
+  "ell_share": "unknown",
+  "delayed_checks_planned": "yes",
+  "sequencing_control": "system",
+  "feedback_available": "immediate",
+  "motivation_orientation": "unknown",
+  "task_interest": null,
+  "stakes": "graded",
+  "goal_horizon": "unknown",
+  "stereotype_threat_context": null,
+  "anxiety": "unknown",
+  "self_efficacy": "unknown",
+  "reading_level": "unknown"
+ },
+ "assumed": [
+  {
+   "field": "ell_share",
+   "value": "unknown",
+   "source": "not represented"
+  },
+  {
+   "field": "motivation_orientation",
+   "value": "unknown",
+   "source": "narrative: no check run when unknown (roadmap section 3)"
+  },
+  {
+   "field": "anxiety",
+   "value": "unknown",
+   "source": "not represented"
+  },
+  {
+   "field": "self_efficacy",
+   "value": "unknown",
+   "source": "the cohort's own self-concept spread"
+  }
+ ],
+ "out_of_range": [],
+ "range_uncertainty": {
+  "rule": "interim rule (fix-queue row 107): a design outside the calibrated range is run, capped at level 0, and reports its distance from the range per axis; the distance grades the extrapolation and is not converted into an interval (no source sizes it); builds that remove it: row 48 (age), hole facts-paradigm-proxy (domain)",
+  "in_range": true,
+  "age": {
+   "asked": [
+    9,
+    10
+   ],
+   "calibrated": [
+    8,
+    11
+   ],
+   "years_below": 0,
+   "years_above": 0,
+   "distance_years": 0,
+   "midpoint_distance_years": 0,
+   "share_of_ages_outside": 0.0,
+   "text": "inside the calibrated ages"
+  },
+  "domain": {
+   "asked": "mathematics",
+   "tier": 0,
+   "of": 3,
+   "tier_label": "school maths (calibrated)",
+   "text": "domain tier 0 of 3: school maths (calibrated)"
+  }
+ },
+ "worlds": {
+  "base": {
+   "status": "clean",
+   "note": "world.py defaults at HEAD",
+   "counted": true
+  },
+  "space_off": {
+   "status": "clean",
+   "note": "consolidate.ABLATIONS; half-lives frozen at teaching (interacts with forgetting)",
+   "counted": true
+  },
+  "space_v7f": {
+   "status": "clean",
+   "note": "the v7f rival spacing rule (consolidate.ABLATIONS)",
+   "counted": true
+  },
+  "kc_half_short": {
+   "status": "parameter",
+   "note": "KC_HALF / 2. constants.yaml flags KC_HALF wrong-quantity, abstract-only, off-population; the halving is a judgement, not a range from a source",
+   "counted": true
+  },
+  "kc_half_long": {
+   "status": "parameter",
+   "note": "KC_HALF x 2 (same caveat)",
+   "counted": true
+  },
+  "sp_g2_low": {
+   "status": "parameter",
+   "note": "SP_G2 is unsourced (constants.yaml: judgement, citation NONE); 1 and 3 bracket the default 2 by judgement",
+   "counted": true
+  },
+  "sp_g2_high": {
+   "status": "parameter",
+   "note": "as sp_g2_low",
+   "counted": true
+  },
+  "no_forgetting": {
+   "status": "broken",
+   "note": "ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range",
+   "counted": false
+  },
+  "no_retrieval_bonus": {
+   "status": "clean",
+   "note": "ablation-specs section 1, arm (i): retrieval-independent learning (not yet in consolidate.ABLATIONS)",
+   "counted": true
+  },
+  "no_item_memory": {
+   "status": "clean",
+   "note": "clean_switches.py (MEM_FAST, MEM_DUR 0; no-op and scope tests in test_clean_switches.py); leaves FSRS stability (tracked, unread in the skill response), so in the fact paradigm it removes only the short boost",
+   "counted": true
+  },
+  "no_lesson_attachment": {
+   "status": "clean",
+   "note": "clean_switches.py (ENC_FLOOR 1, BETA_LAMBDA 0): every lesson encoded, every half-life KC_HALF",
+   "counted": true
+  },
+  "no_anchor_encoding": {
+   "status": "incomplete",
+   "note": "rival_coupling_cc.install AE 0 (discrimination v2): a PARTIAL lesson-attachment arm (only the between-learner variation in anchoring removed; mean kept), not a coupling ablation",
+   "counted": true
+  },
+  "no_load": {
+   "status": "clean",
+   "note": "ablation-specs section 1: the no_load arm",
+   "counted": true
+  },
+  "no_discrimination": {
+   "status": "clean",
+   "note": "consolidate.ABLATIONS",
+   "counted": true
+  },
+  "no_known": {
+   "status": "clean",
+   "note": "consolidate.ABLATIONS; moves no held-out target (dossier)",
+   "counted": true
+  },
+  "no_quitting": {
+   "status": "sensitivity",
+   "note": "this evaluator's dose check: quit chance ~0 everywhere (Q0 -50), so every arm gets its planned practice (not a plausible world: shown, never counted in a range); separates a design's effect from practice lost to quitting (restudy cannot quit at all)",
+   "counted": false
+  }
+ },
+ "run": {
+  "n_learners": 400,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "jobs": 48,
+  "cpu_seconds": 821.1
+ },
+ "decision_check": "delayed_7",
+ "checks": {
+  "end_day": 8,
+  "delayed_days": [
+   7,
+   30
+  ],
+  "format": "cr",
+  "mc_options": 4,
+  "decision_check": "delayed_7"
+ },
+ "outputs": {
+  "immediate": {
+   "label": "immediate check (proportion correct, 40 fresh items on the target skills)",
+   "arms": {
+    "problem_solving": {
+     "base": 0.33241666666666664,
+     "base_seed_sd": 0.018214577495328663,
+     "range": [
+      0.32060416666666663,
+      0.41743749999999996
+     ],
+     "per_world": {
+      "base": 0.33241666666666664,
+      "space_off": 0.3444375,
+      "space_v7f": 0.35370833333333335,
+      "kc_half_short": 0.32531249999999995,
+      "kc_half_long": 0.34349999999999997,
+      "sp_g2_low": 0.3345,
+      "sp_g2_high": 0.3419375,
+      "no_forgetting": 0.3494166666666667,
+      "no_retrieval_bonus": 0.38147916666666665,
+      "no_item_memory": 0.33068749999999997,
+      "no_lesson_attachment": 0.41743749999999996,
+      "no_anchor_encoding": 0.3340208333333334,
+      "no_load": 0.37297916666666664,
+      "no_discrimination": 0.3722916666666667,
+      "no_known": 0.32060416666666663,
+      "no_quitting": 0.35347916666666673
+     },
+     "level": 1
+    },
+    "worked_then_faded": {
+     "base": 0.3251458333333333,
+     "base_seed_sd": 0.02012774955337366,
+     "range": [
+      0.3192916666666667,
+      0.41512499999999997
+     ],
+     "per_world": {
+      "base": 0.3251458333333333,
+      "space_off": 0.3353333333333333,
+      "space_v7f": 0.35460416666666666,
+      "kc_half_short": 0.3192916666666667,
+      "kc_half_long": 0.33920833333333333,
+      "sp_g2_low": 0.33141666666666664,
+      "sp_g2_high": 0.33383333333333337,
+      "no_forgetting": 0.34158333333333335,
+      "no_retrieval_bonus": 0.3763541666666666,
+      "no_item_memory": 0.3227083333333333,
+      "no_lesson_attachment": 0.41512499999999997,
+      "no_anchor_encoding": 0.332125,
+      "no_load": 0.36237499999999995,
+      "no_discrimination": 0.3623333333333334,
+      "no_known": 0.31960416666666663,
+      "no_quitting": 0.340625
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "worked_then_faded": {
+     "vs": "problem_solving",
+     "base_diff": -0.007270833333333356,
+     "base_diff_seed_se": 0.0021807435340065033,
+     "direction": "lower",
+     "range": [
+      -0.010604166666666673,
+      0.0008958333333332994
+     ],
+     "share_worlds_agreeing": 0.9285714285714286,
+     "share_worlds_positive": 0.07142857142857142,
+     "per_world": {
+      "base": -0.007270833333333356,
+      "space_off": -0.009104166666666672,
+      "space_v7f": 0.0008958333333332994,
+      "kc_half_short": -0.006020833333333327,
+      "kc_half_long": -0.004291666666666694,
+      "sp_g2_low": -0.0030833333333333823,
+      "sp_g2_high": -0.008104166666666671,
+      "no_forgetting": -0.00783333333333334,
+      "no_retrieval_bonus": -0.005125000000000046,
+      "no_item_memory": -0.007979166666666648,
+      "no_lesson_attachment": -0.002312500000000032,
+      "no_anchor_encoding": -0.0018958333333333373,
+      "no_load": -0.010604166666666673,
+      "no_discrimination": -0.009958333333333328,
+      "no_known": -0.0009999999999999825,
+      "no_quitting": -0.012854166666666703
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": -0.00783333333333334,
+      "no_quitting": -0.012854166666666703
+     }
+    }
+   },
+   "by_prior_tercile": {
+    "worked_then_faded": {
+     "t1": {
+      "base_diff": 0.0008706467661691586,
+      "range": [
+       -0.008333333333333387,
+       0.0067164179104477655
+      ]
+     },
+     "t2": {
+      "base_diff": -0.005952380952380987,
+      "range": [
+       -0.014849624060150316,
+       0.005137844611528812
+      ]
+     },
+     "t3": {
+      "base_diff": -0.01679197994987462,
+      "range": [
+       -0.024122807017543952,
+       -0.002318295739348386
+      ]
+     }
+    }
+   }
+  },
+  "delayed_7": {
+   "label": "check 7 days after the design ends",
+   "arms": {
+    "problem_solving": {
+     "base": 0.32397916666666665,
+     "base_seed_sd": 0.017322913534776208,
+     "range": [
+      0.311375,
+      0.4102708333333333
+     ],
+     "per_world": {
+      "base": 0.32397916666666665,
+      "space_off": 0.3394791666666667,
+      "space_v7f": 0.349,
+      "kc_half_short": 0.311375,
+      "kc_half_long": 0.339375,
+      "sp_g2_low": 0.32575,
+      "sp_g2_high": 0.33416666666666667,
+      "no_forgetting": 0.34893750000000007,
+      "no_retrieval_bonus": 0.37316666666666665,
+      "no_item_memory": 0.3223333333333333,
+      "no_lesson_attachment": 0.4102708333333333,
+      "no_anchor_encoding": 0.32602083333333326,
+      "no_load": 0.3645833333333333,
+      "no_discrimination": 0.36437499999999995,
+      "no_known": 0.3137083333333333,
+      "no_quitting": 0.3445
+     },
+     "level": 1
+    },
+    "worked_then_faded": {
+     "base": 0.31670833333333337,
+     "base_seed_sd": 0.01947477668892082,
+     "range": [
+      0.3047916666666666,
+      0.40772916666666664
+     ],
+     "per_world": {
+      "base": 0.31670833333333337,
+      "space_off": 0.32997916666666666,
+      "space_v7f": 0.34972916666666665,
+      "kc_half_short": 0.3047916666666666,
+      "kc_half_long": 0.3352291666666667,
+      "sp_g2_low": 0.32335416666666666,
+      "sp_g2_high": 0.32575,
+      "no_forgetting": 0.3411666666666667,
+      "no_retrieval_bonus": 0.3672708333333334,
+      "no_item_memory": 0.3142916666666667,
+      "no_lesson_attachment": 0.40772916666666664,
+      "no_anchor_encoding": 0.32377083333333334,
+      "no_load": 0.3531250000000001,
+      "no_discrimination": 0.35370833333333335,
+      "no_known": 0.31245833333333334,
+      "no_quitting": 0.3323333333333333
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "worked_then_faded": {
+     "vs": "problem_solving",
+     "base_diff": -0.0072708333333333,
+     "base_diff_seed_se": 0.0020805189323286136,
+     "direction": "lower",
+     "range": [
+      -0.011458333333333348,
+      0.0007291666666666696
+     ],
+     "share_worlds_agreeing": 0.9285714285714286,
+     "share_worlds_positive": 0.07142857142857142,
+     "per_world": {
+      "base": -0.0072708333333333,
+      "space_off": -0.009500000000000064,
+      "space_v7f": 0.0007291666666666696,
+      "kc_half_short": -0.00658333333333333,
+      "kc_half_long": -0.004145833333333311,
+      "sp_g2_low": -0.002395833333333338,
+      "sp_g2_high": -0.008416666666666664,
+      "no_forgetting": -0.007770833333333338,
+      "no_retrieval_bonus": -0.005895833333333341,
+      "no_item_memory": -0.008041666666666633,
+      "no_lesson_attachment": -0.00254166666666672,
+      "no_anchor_encoding": -0.0022499999999999556,
+      "no_load": -0.011458333333333348,
+      "no_discrimination": -0.010666666666666677,
+      "no_known": -0.0012500000000000104,
+      "no_quitting": -0.012166666666666659
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": -0.007770833333333338,
+      "no_quitting": -0.012166666666666659
+     }
+    }
+   },
+   "by_prior_tercile": {
+    "worked_then_faded": {
+     "t1": {
+      "base_diff": 0.001368159203980095,
+      "range": [
+       -0.009452736318407975,
+       0.006032338308457716
+      ]
+     },
+     "t2": {
+      "base_diff": -0.007205513784461141,
+      "range": [
+       -0.014661654135338376,
+       0.004197994987468682
+      ]
+     },
+     "t3": {
+      "base_diff": -0.016040100250626483,
+      "range": [
+       -0.02431077694235591,
+       -0.00144110275689228
+      ]
+     }
+    }
+   }
+  },
+  "delayed_30": {
+   "label": "check 30 days after the design ends",
+   "arms": {
+    "problem_solving": {
+     "base": 0.30358333333333337,
+     "base_seed_sd": 0.016849092767366857,
+     "range": [
+      0.28125,
+      0.39125000000000004
+     ],
+     "per_world": {
+      "base": 0.30358333333333337,
+      "space_off": 0.3249166666666667,
+      "space_v7f": 0.3354375,
+      "kc_half_short": 0.28125,
+      "kc_half_long": 0.32810416666666664,
+      "sp_g2_low": 0.3032708333333333,
+      "sp_g2_high": 0.3131041666666667,
+      "no_forgetting": 0.34689583333333335,
+      "no_retrieval_bonus": 0.3504375,
+      "no_item_memory": 0.3018125,
+      "no_lesson_attachment": 0.39125000000000004,
+      "no_anchor_encoding": 0.30489583333333337,
+      "no_load": 0.34145833333333336,
+      "no_discrimination": 0.34214583333333337,
+      "no_known": 0.29452083333333334,
+      "no_quitting": 0.3227708333333334
+     },
+     "level": 1
+    },
+    "worked_then_faded": {
+     "base": 0.2964166666666666,
+     "base_seed_sd": 0.019113592730916208,
+     "range": [
+      0.2730625,
+      0.38808333333333334
+     ],
+     "per_world": {
+      "base": 0.2964166666666666,
+      "space_off": 0.3150833333333333,
+      "space_v7f": 0.33577083333333335,
+      "kc_half_short": 0.2730625,
+      "kc_half_long": 0.32331249999999995,
+      "sp_g2_low": 0.30097916666666663,
+      "sp_g2_high": 0.3056041666666667,
+      "no_forgetting": 0.3395208333333333,
+      "no_retrieval_bonus": 0.34456250000000005,
+      "no_item_memory": 0.294,
+      "no_lesson_attachment": 0.38808333333333334,
+      "no_anchor_encoding": 0.30135416666666665,
+      "no_load": 0.33068749999999997,
+      "no_discrimination": 0.3311458333333333,
+      "no_known": 0.29458333333333336,
+      "no_quitting": 0.31135416666666665
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "worked_then_faded": {
+     "vs": "problem_solving",
+     "base_diff": -0.007166666666666692,
+     "base_diff_seed_se": 0.002185812841433991,
+     "direction": "lower",
+     "range": [
+      -0.011000000000000046,
+      0.00033333333333333365
+     ],
+     "share_worlds_agreeing": 0.8571428571428571,
+     "share_worlds_positive": 0.14285714285714285,
+     "per_world": {
+      "base": -0.007166666666666692,
+      "space_off": -0.009833333333333341,
+      "space_v7f": 0.00033333333333333365,
+      "kc_half_short": -0.008187499999999995,
+      "kc_half_long": -0.004791666666666676,
+      "sp_g2_low": -0.002291666666666673,
+      "sp_g2_high": -0.007500000000000007,
+      "no_forgetting": -0.007374999999999983,
+      "no_retrieval_bonus": -0.005875000000000019,
+      "no_item_memory": -0.007812500000000019,
+      "no_lesson_attachment": -0.0031666666666667065,
+      "no_anchor_encoding": -0.003541666666666665,
+      "no_load": -0.010770833333333396,
+      "no_discrimination": -0.011000000000000046,
+      "no_known": 6.250000000000237e-05,
+      "no_quitting": -0.011416666666666686
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": -0.007374999999999983,
+      "no_quitting": -0.011416666666666686
+     }
+    }
+   },
+   "by_prior_tercile": {
+    "worked_then_faded": {
+     "t1": {
+      "base_diff": 0.0013059701492537333,
+      "range": [
+       -0.007027363184079612,
+       0.005472636815920413
+      ]
+     },
+     "t2": {
+      "base_diff": -0.006704260651629083,
+      "range": [
+       -0.015601503759398469,
+       0.0021303258145363526
+      ]
+     },
+     "t3": {
+      "base_diff": -0.016165413533834567,
+      "range": [
+       -0.022681704260651674,
+       -0.002882205513784449
+      ]
+     }
+    }
+   }
+  },
+  "practice_accuracy": {
+   "label": "accuracy during the design's practice",
+   "arms": {
+    "problem_solving": {
+     "base": 0.32156234794684885,
+     "base_seed_sd": 0.0037752662396767726,
+     "range": [
+      0.3019583845460412,
+      0.3956643271609279
+     ],
+     "per_world": {
+      "base": 0.32156234794684885,
+      "space_off": 0.32951167470075976,
+      "space_v7f": 0.3441984461068097,
+      "kc_half_short": 0.320762115295548,
+      "kc_half_long": 0.3296085725063688,
+      "sp_g2_low": 0.324478309069441,
+      "sp_g2_high": 0.32908547574224667,
+      "no_forgetting": 0.3342004167305506,
+      "no_retrieval_bonus": 0.3509244143377445,
+      "no_item_memory": 0.3019583845460412,
+      "no_lesson_attachment": 0.3956643271609279,
+      "no_anchor_encoding": 0.3216964374058726,
+      "no_load": 0.36969440293853856,
+      "no_discrimination": 0.3338232586115002,
+      "no_known": 0.3221446343325209,
+      "no_quitting": 0.33630845665175957
+     },
+     "level": 1
+    },
+    "worked_then_faded": {
+     "base": 0.33574172895459875,
+     "base_seed_sd": 0.005307062061970789,
+     "range": [
+      0.30907773106943237,
+      0.420677218909779
+     ],
+     "per_world": {
+      "base": 0.33574172895459875,
+      "space_off": 0.3467005326533065,
+      "space_v7f": 0.36284206343812353,
+      "kc_half_short": 0.334323401213998,
+      "kc_half_long": 0.3489711019417568,
+      "sp_g2_low": 0.34268347681777306,
+      "sp_g2_high": 0.3459679732206831,
+      "no_forgetting": 0.34883104829246275,
+      "no_retrieval_bonus": 0.3652515002989441,
+      "no_item_memory": 0.30907773106943237,
+      "no_lesson_attachment": 0.420677218909779,
+      "no_anchor_encoding": 0.33788486985589805,
+      "no_load": 0.3756782638951312,
+      "no_discrimination": 0.34343787691411115,
+      "no_known": 0.3386592041295761,
+      "no_quitting": 0.3453535137813357
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "worked_then_faded": {
+     "vs": "problem_solving",
+     "base_diff": 0.014179381007749903,
+     "base_diff_seed_se": 0.002699110213186491,
+     "direction": "higher",
+     "range": [
+      0.005983860956592572,
+      0.025012891748851147
+     ],
+     "share_worlds_agreeing": 1.0,
+     "share_worlds_positive": 1.0,
+     "per_world": {
+      "base": 0.014179381007749903,
+      "space_off": 0.017188857952546727,
+      "space_v7f": 0.01864361733131381,
+      "kc_half_short": 0.013561285918450053,
+      "kc_half_long": 0.019362529435387965,
+      "sp_g2_low": 0.018205167748332085,
+      "sp_g2_high": 0.01688249747843649,
+      "no_forgetting": 0.014630631561912133,
+      "no_retrieval_bonus": 0.0143270859611996,
+      "no_item_memory": 0.007119346523391172,
+      "no_lesson_attachment": 0.025012891748851147,
+      "no_anchor_encoding": 0.016188432450025398,
+      "no_load": 0.005983860956592572,
+      "no_discrimination": 0.009614618302610975,
+      "no_known": 0.01651456979705518,
+      "no_quitting": 0.00904505712957615
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": 0.014630631561912133,
+      "no_quitting": 0.00904505712957615
+     }
+    }
+   },
+   "by_prior_tercile": {}
+  },
+  "time_on_task_min": {
+   "label": "simulated minutes on practice attempts (lessons and restudy not timed)",
+   "arms": {
+    "problem_solving": {
+     "base": 7.802082018992967,
+     "base_seed_sd": 0.2942403048008645,
+     "range": [
+      7.60079789909886,
+      8.475006065905093
+     ],
+     "per_world": {
+      "base": 7.802082018992967,
+      "space_off": 8.228837967817983,
+      "space_v7f": 8.337192169707683,
+      "kc_half_short": 7.60079789909886,
+      "kc_half_long": 8.010918860685495,
+      "sp_g2_low": 7.771049522058831,
+      "sp_g2_high": 7.894488050726552,
+      "no_forgetting": 8.200782504944337,
+      "no_retrieval_bonus": 7.945951428814067,
+      "no_item_memory": 7.792617467928263,
+      "no_lesson_attachment": 7.702942014950845,
+      "no_anchor_encoding": 7.925823312838872,
+      "no_load": 8.475006065905093,
+      "no_discrimination": 7.797871610128216,
+      "no_known": 7.968597430398067,
+      "no_quitting": 10.580304994553329
+     },
+     "level": 1
+    },
+    "worked_then_faded": {
+     "base": 7.96762614947723,
+     "base_seed_sd": 0.29002534180863165,
+     "range": [
+      7.837684892848134,
+      8.651411479795973
+     ],
+     "per_world": {
+      "base": 7.96762614947723,
+      "space_off": 8.410793137174513,
+      "space_v7f": 8.6029425490631,
+      "kc_half_short": 7.837684892848134,
+      "kc_half_long": 8.06262679859499,
+      "sp_g2_low": 7.937243339127964,
+      "sp_g2_high": 8.010563349442348,
+      "no_forgetting": 8.380997203369935,
+      "no_retrieval_bonus": 8.093580132676495,
+      "no_item_memory": 7.845785212647584,
+      "no_lesson_attachment": 7.918982629173333,
+      "no_anchor_encoding": 8.179654450279143,
+      "no_load": 8.651411479795973,
+      "no_discrimination": 7.964629255162346,
+      "no_known": 8.121448421940206,
+      "no_quitting": 10.583157454677753
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "worked_then_faded": {
+     "vs": "problem_solving",
+     "base_diff": 0.16554413048426278,
+     "base_diff_seed_se": 0.06846704700764124,
+     "direction": "higher",
+     "range": [
+      0.051707937909497424,
+      0.265750379355417
+     ],
+     "share_worlds_agreeing": 1.0,
+     "share_worlds_positive": 1.0,
+     "per_world": {
+      "base": 0.16554413048426278,
+      "space_off": 0.1819551693565309,
+      "space_v7f": 0.265750379355417,
+      "kc_half_short": 0.23688699374927383,
+      "kc_half_long": 0.051707937909497424,
+      "sp_g2_low": 0.16619381706913275,
+      "sp_g2_high": 0.11607529871579707,
+      "no_forgetting": 0.18021469842559856,
+      "no_retrieval_bonus": 0.14762870386242857,
+      "no_item_memory": 0.053167744719320176,
+      "no_lesson_attachment": 0.21604061422248755,
+      "no_anchor_encoding": 0.2538311374402709,
+      "no_load": 0.17640541389087794,
+      "no_discrimination": 0.16675764503412852,
+      "no_known": 0.15285099154213988,
+      "no_quitting": 0.0028524601244270067
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": 0.18021469842559856,
+      "no_quitting": 0.0028524601244270067
+     }
+    }
+   },
+   "by_prior_tercile": {}
+  },
+  "completion": {
+   "label": "share of learner-sessions not ended by quitting (completion proxy)",
+   "arms": {
+    "problem_solving": {
+     "base": 0.4744444444444445,
+     "base_seed_sd": 0.02298222944734409,
+     "range": [
+      0.46069444444444446,
+      0.5513888888888889
+     ],
+     "per_world": {
+      "base": 0.4744444444444445,
+      "space_off": 0.5,
+      "space_v7f": 0.5016666666666667,
+      "kc_half_short": 0.47041666666666665,
+      "kc_half_long": 0.48611111111111116,
+      "sp_g2_low": 0.47611111111111115,
+      "sp_g2_high": 0.486388888888889,
+      "no_forgetting": 0.49874999999999997,
+      "no_retrieval_bonus": 0.513888888888889,
+      "no_item_memory": 0.46069444444444446,
+      "no_lesson_attachment": 0.5513888888888889,
+      "no_anchor_encoding": 0.4819444444444445,
+      "no_load": 0.5284722222222222,
+      "no_discrimination": 0.48569444444444443,
+      "no_known": 0.48652777777777784,
+      "no_quitting": 1.0
+     },
+     "level": 1
+    },
+    "worked_then_faded": {
+     "base": 0.4993055555555556,
+     "base_seed_sd": 0.011948481230001749,
+     "range": [
+      0.47347222222222224,
+      0.5759722222222222
+     ],
+     "per_world": {
+      "base": 0.4993055555555556,
+      "space_off": 0.5170833333333335,
+      "space_v7f": 0.5383333333333333,
+      "kc_half_short": 0.4905555555555556,
+      "kc_half_long": 0.5108333333333334,
+      "sp_g2_low": 0.4991666666666667,
+      "sp_g2_high": 0.5047222222222222,
+      "no_forgetting": 0.5158333333333333,
+      "no_retrieval_bonus": 0.5356944444444444,
+      "no_item_memory": 0.47347222222222224,
+      "no_lesson_attachment": 0.5759722222222222,
+      "no_anchor_encoding": 0.5041666666666668,
+      "no_load": 0.5443055555555555,
+      "no_discrimination": 0.5016666666666666,
+      "no_known": 0.5034722222222222,
+      "no_quitting": 1.0
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "worked_then_faded": {
+     "vs": "problem_solving",
+     "base_diff": 0.024861111111111056,
+     "base_diff_seed_se": 0.007349309197401667,
+     "direction": "higher",
+     "range": [
+      0.012777777777777796,
+      0.036666666666666625
+     ],
+     "share_worlds_agreeing": 1.0,
+     "share_worlds_positive": 1.0,
+     "per_world": {
+      "base": 0.024861111111111056,
+      "space_off": 0.017083333333333377,
+      "space_v7f": 0.036666666666666625,
+      "kc_half_short": 0.020138888888888873,
+      "kc_half_long": 0.024722222222222184,
+      "sp_g2_low": 0.02305555555555555,
+      "sp_g2_high": 0.018333333333333295,
+      "no_forgetting": 0.01708333333333334,
+      "no_retrieval_bonus": 0.02180555555555556,
+      "no_item_memory": 0.012777777777777796,
+      "no_lesson_attachment": 0.02458333333333329,
+      "no_anchor_encoding": 0.022222222222222216,
+      "no_load": 0.015833333333333293,
+      "no_discrimination": 0.01597222222222224,
+      "no_known": 0.01694444444444441,
+      "no_quitting": 0.0
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": 0.01708333333333334,
+      "no_quitting": 0.0
+     }
+    }
+   },
+   "by_prior_tercile": {}
+  },
+  "disengaged_share": {
+   "label": "share of practice attempts that were rapid guesses, gaming, harvesting or protest",
+   "arms": {
+    "problem_solving": {
+     "base": 0.22533525166641122,
+     "base_seed_sd": 0.010584111233416701,
+     "range": [
+      0.20716051274902048,
+      0.2397578641109628
+     ],
+     "per_world": {
+      "base": 0.22533525166641122,
+      "space_off": 0.21977126957369478,
+      "space_v7f": 0.21971462960535318,
+      "kc_half_short": 0.23966099462960389,
+      "kc_half_long": 0.22445416631325296,
+      "sp_g2_low": 0.2241963543859744,
+      "sp_g2_high": 0.23323128649316063,
+      "no_forgetting": 0.21962302769256417,
+      "no_retrieval_bonus": 0.2280664270273507,
+      "no_item_memory": 0.2397578641109628,
+      "no_lesson_attachment": 0.21349019181239282,
+      "no_anchor_encoding": 0.22422484031069764,
+      "no_load": 0.20716051274902048,
+      "no_discrimination": 0.23870716088222674,
+      "no_known": 0.22481841010049156,
+      "no_quitting": 0.28595640359865654
+     },
+     "level": 1
+    },
+    "worked_then_faded": {
+     "base": 0.23274596206459722,
+     "base_seed_sd": 0.02423015855877455,
+     "range": [
+      0.20107809011225378,
+      0.23352243554691396
+     ],
+     "per_world": {
+      "base": 0.23274596206459722,
+      "space_off": 0.2112311102086676,
+      "space_v7f": 0.210091334495868,
+      "kc_half_short": 0.23267420538111463,
+      "kc_half_long": 0.2276720566449761,
+      "sp_g2_low": 0.2258087565671004,
+      "sp_g2_high": 0.2229868806077805,
+      "no_forgetting": 0.21605964381513607,
+      "no_retrieval_bonus": 0.22397841319880082,
+      "no_item_memory": 0.232913995754382,
+      "no_lesson_attachment": 0.20772460231823775,
+      "no_anchor_encoding": 0.22349207149155656,
+      "no_load": 0.20107809011225378,
+      "no_discrimination": 0.23352243554691396,
+      "no_known": 0.2251894373498118,
+      "no_quitting": 0.29003713827465355
+     },
+     "level": 1
+    }
+   },
+   "comparisons": {
+    "worked_then_faded": {
+     "vs": "problem_solving",
+     "base_diff": 0.007410710398186017,
+     "base_diff_seed_se": 0.007915924851873653,
+     "direction": "unclear (within 2 seed SE)",
+     "range": [
+      -0.010244405885380161,
+      0.007410710398186017
+     ],
+     "share_worlds_agreeing": 0.2857142857142857,
+     "share_worlds_positive": 0.2857142857142857,
+     "per_world": {
+      "base": 0.007410710398186017,
+      "space_off": -0.008540159365027195,
+      "space_v7f": -0.009623295109485175,
+      "kc_half_short": -0.006986789248489241,
+      "kc_half_long": 0.00321789033172315,
+      "sp_g2_low": 0.001612402181125951,
+      "sp_g2_high": -0.010244405885380161,
+      "no_forgetting": -0.0035633838774281335,
+      "no_retrieval_bonus": -0.004088013828549897,
+      "no_item_memory": -0.006843868356580786,
+      "no_lesson_attachment": -0.005765589494155075,
+      "no_anchor_encoding": -0.000732768819141083,
+      "no_load": -0.006082422636766671,
+      "no_discrimination": -0.005184725335312769,
+      "no_known": 0.0003710272493202549,
+      "no_quitting": 0.004080734675997029
+     },
+     "level": 1,
+     "excluded_worlds": {
+      "no_forgetting": -0.0035633838774281335,
+      "no_quitting": 0.004080734675997029
+     }
+    }
+   },
+   "by_prior_tercile": {}
+  },
+  "misconception_errors": {
+   "label": "misconception errors per trap-item attempt",
+   "arms": {
+    "problem_solving": {
+     "base": 0.31959854033318674,
+     "base_seed_sd": 0.05049925405282151,
+     "range": [
+      0.2519957527476342,
+      0.3300466195494783
+     ],
+     "per_world": {
+      "base": 0.31959854033318674,
+      "space_off": 0.3244782490246062,
+      "space_v7f": 0.32500499612731565,
+      "kc_half_short": 0.3197645096353902,
+      "kc_half_long": 0.32014407697267694,
+      "sp_g2_low": 0.31715426700653365,
+      "sp_g2_high": 0.3085113733309653,
+      "no_forgetting": 0.3326796561883261,
+      "no_retrieval_bonus": 0.28920180224264425,
+      "no_item_memory": 0.3108900131996286,
+      "no_lesson_attachment": 0.2519957527476342,
+      "no_anchor_encoding": 0.3300466195494783,
+      "no_load": 0.31309055473565894,
+      "no_discrimination": 0.3229567536250382,
+      "no_known": 0.32090750438089466,
+      "no_quitting": 0.2779449313045273
+     },
+     "level": 2
+    },
+    "worked_then_faded": {
+     "base": 0.33415711989990804,
+     "base_seed_sd": 0.06628290082434134,
+     "range": [
+      0.2596058509310199,
+      0.34304710946066597
+     ],
+     "per_world": {
+      "base": 0.33415711989990804,
+      "space_off": 0.34304710946066597,
+      "space_v7f": 0.3410561785712148,
+      "kc_half_short": 0.3291060696425467,
+      "kc_half_long": 0.32061624816565054,
+      "sp_g2_low": 0.3228146973133228,
+      "sp_g2_high": 0.3297032084181966,
+      "no_forgetting": 0.3398425759495339,
+      "no_retrieval_bonus": 0.30400674415006673,
+      "no_item_memory": 0.3255323183793967,
+      "no_lesson_attachment": 0.2596058509310199,
+      "no_anchor_encoding": 0.33097747018164103,
+      "no_load": 0.33270225890491223,
+      "no_discrimination": 0.31737824987880087,
+      "no_known": 0.3222377167781194,
+      "no_quitting": 0.27599468198346827
+     },
+     "level": 2
+    }
+   },
+   "comparisons": {
+    "worked_then_faded": {
+     "vs": "problem_solving",
+     "base_diff": 0.014558579566721297,
+     "base_diff_seed_se": 0.010185059364437225,
+     "direction": "unclear (within 2 seed SE)",
+     "range": [
+      -0.005578503746237307,
+      0.021191835087231364
+     ],
+     "share_worlds_agreeing": 0.9285714285714286,
+     "share_worlds_positive": 0.9285714285714286,
+     "per_world": {
+      "base": 0.014558579566721297,
+      "space_off": 0.018568860436059747,
+      "space_v7f": 0.01605118244389921,
+      "kc_half_short": 0.009341560007156488,
+      "kc_half_long": 0.00047217119297360277,
+      "sp_g2_low": 0.005660430306789144,
+      "sp_g2_high": 0.021191835087231364,
+      "no_forgetting": 0.007162919761207791,
+      "no_retrieval_bonus": 0.014804941907422505,
+      "no_item_memory": 0.014642305179768092,
+      "no_lesson_attachment": 0.0076100981833856956,
+      "no_anchor_encoding": 0.0009308506321627311,
+      "no_load": 0.01961170416925323,
+      "no_discrimination": -0.005578503746237307,
+      "no_known": 0.0013302123972247504,
+      "no_quitting": -0.001950249321059074
+     },
+     "level": 2,
+     "excluded_worlds": {
+      "no_forgetting": 0.007162919761207791,
+      "no_quitting": -0.001950249321059074
+     }
+    }
+   },
+   "by_prior_tercile": {}
+  }
+ },
+ "levels": {
+  "immediate": {
+   "label": "immediate check (proportion correct, 40 fresh items on the target skills)",
+   "absolute": {
+    "problem_solving": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2,
+      "mech-discrimination": 2,
+      "mech-effort-state": 1,
+      "mech-known-state": 2
+     }
+    },
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-cognitive-load": 1,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2,
+      "mech-discrimination": 2,
+      "mech-effort-state": 1,
+      "mech-known-state": 2
+     }
+    }
+   },
+   "comparison": {
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-cognitive-load": 1
+     }
+    }
+   }
+  },
+  "delayed_7": {
+   "label": "check 7 days after the design ends",
+   "absolute": {
+    "problem_solving": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-memory-forgetting": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2,
+      "mech-discrimination": 2,
+      "mech-effort-state": 1,
+      "mech-known-state": 2
+     }
+    },
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-memory-forgetting": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-cognitive-load": 1,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2,
+      "mech-discrimination": 2,
+      "mech-effort-state": 1,
+      "mech-known-state": 2
+     }
+    }
+   },
+   "comparison": {
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-memory-forgetting": 1,
+      "mech-cognitive-load": 1
+     }
+    }
+   }
+  },
+  "delayed_30": {
+   "label": "check 30 days after the design ends",
+   "absolute": {
+    "problem_solving": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-memory-forgetting": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2,
+      "mech-discrimination": 2,
+      "mech-effort-state": 1,
+      "mech-known-state": 2
+     }
+    },
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-observation-measurement": 1,
+      "mech-memory-forgetting": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-cognitive-load": 1,
+      "mech-response-and-within-task-learning": 1,
+      "mech-item-memory": 2,
+      "mech-discrimination": 2,
+      "mech-effort-state": 1,
+      "mech-known-state": 2
+     }
+    }
+   },
+   "comparison": {
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-memory-forgetting": 1,
+      "mech-cognitive-load": 1
+     }
+    }
+   }
+  },
+  "practice_accuracy": {
+   "label": "accuracy during the design's practice",
+   "absolute": {
+    "problem_solving": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-item-memory": 2,
+      "mech-discrimination": 2,
+      "mech-effort-state": 1,
+      "mech-known-state": 2
+     }
+    },
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-lesson-attachment": 2,
+      "mech-transfer-span": 2,
+      "mech-familiarity-recognition": 2,
+      "mech-spacing": 2,
+      "mech-cognitive-load": 1,
+      "mech-item-memory": 2,
+      "mech-discrimination": 2,
+      "mech-effort-state": 1,
+      "mech-known-state": 2
+     }
+    }
+   },
+   "comparison": {
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-performance": 2,
+      "mech-response-and-within-task-learning": 1,
+      "mech-cognitive-load": 1
+     }
+    }
+   }
+  },
+  "time_on_task_min": {
+   "label": "simulated minutes on practice attempts (lessons and restudy not timed)",
+   "absolute": {
+    "problem_solving": {
+     "level": 1,
+     "rests_on": {
+      "synth-difficulty-mismatch": 2,
+      "mech-response-and-within-task-learning": 1
+     }
+    },
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-difficulty-mismatch": 2,
+      "mech-response-and-within-task-learning": 1
+     }
+    }
+   },
+   "comparison": {
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-difficulty-mismatch": 2,
+      "mech-response-and-within-task-learning": 1
+     }
+    }
+   }
+  },
+  "completion": {
+   "label": "share of learner-sessions not ended by quitting (completion proxy)",
+   "absolute": {
+    "problem_solving": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-attribution-persistence": 2,
+      "mech-effort-state": 1
+     }
+    },
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-attribution-persistence": 2,
+      "mech-effort-state": 1
+     }
+    }
+   },
+   "comparison": {
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-attribution-persistence": 2,
+      "mech-effort-state": 1
+     }
+    }
+   }
+  },
+  "disengaged_share": {
+   "label": "share of practice attempts that were rapid guesses, gaming, harvesting or protest",
+   "absolute": {
+    "problem_solving": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-effort-state": 1,
+      "mech-help-seeking-gaming": 2
+     }
+    },
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-effort-state": 1,
+      "mech-help-seeking-gaming": 2
+     }
+    }
+   },
+   "comparison": {
+    "worked_then_faded": {
+     "level": 1,
+     "rests_on": {
+      "synth-completion": 1,
+      "mech-effort-state": 1,
+      "mech-help-seeking-gaming": 2
+     }
+    }
+   }
+  },
+  "misconception_errors": {
+   "label": "misconception errors per trap-item attempt",
+   "absolute": {
+    "problem_solving": {
+     "level": 2,
+     "rests_on": {
+      "mech-misconceptions": 2
+     }
+    },
+    "worked_then_faded": {
+     "level": 2,
+     "rests_on": {
+      "mech-misconceptions": 2
+     }
+    }
+   },
+   "comparison": {
+    "worked_then_faded": {
+     "level": 2,
+     "rests_on": {
+      "mech-misconceptions": 2
+     }
+    }
+   }
+  }
+ },
+ "mapping": [
+  {
+   "field": "population.age_years",
+   "value": [
+    9,
+    10
+   ],
+   "status": "maps",
+   "how": "the world's learners are 8.5 at the start of year 1 and 10.5 at the end of year 2 (age() = 8.5 + 2 cycle + day/180); a mean age under 9.5 starts the design in year 1 (school day 46, target maths components 2 and 3), otherwise in year 2 (day 181, components 5 and 6)",
+   "approximation": ""
+  },
+  {
+   "field": "population.subject",
+   "value": "mathematics",
+   "status": "maps",
+   "how": "school mathematics -> the maths domain; other school subjects -> their domain (calibrated mainly on maths targets); anything else is out of range",
+   "approximation": ""
+  },
+  {
+   "field": "population.setting",
+   "value": "class_led",
+   "status": "approximates",
+   "how": "class_led: the world as built (classes of CLASS_SIZE 25, weekly teacher refutation, peers)",
+   "approximation": "self_paced and mixed run in the same class world: there is no out-of-class learner, and no learner choice of what to study (choice.py is a side model, not registered)"
+  },
+  {
+   "field": "population.language_of_instruction",
+   "value": "English",
+   "status": "hole",
+   "how": "no language in the model; recorded only",
+   "approximation": ""
+  },
+  {
+   "field": "population.prior_attainment",
+   "value": "mixed",
+   "status": "approximates",
+   "how": "novice: outputs on the bottom third of the cohort by general maths level at the design start; advanced: the top third; mixed: everyone. Every design also reports each third, so the answer's dependence on this field is shown",
+   "approximation": "general maths level, not knowledge of THIS content"
+  },
+  {
+   "field": "population.content_vs_grade",
+   "value": "at",
+   "status": "approximates",
+   "how": "see content.difficulty_vs_population",
+   "approximation": ""
+  },
+  {
+   "field": "population.prior_spread",
+   "value": "wide",
+   "status": "approximates",
+   "how": "wide: the cohort as built; narrow: outputs on the middle half by general maths level",
+   "approximation": ""
+  },
+  {
+   "field": "population.cohort_size",
+   "value": "large",
+   "status": "approximates",
+   "how": "fixed: CLASS_SIZE 25 (an infrastructure constant read at build and by board_chance)",
+   "approximation": ""
+  },
+  {
+   "field": "population.ell_share",
+   "value": "unknown",
+   "status": "hole",
+   "assumed": true,
+   "how": "",
+   "approximation": ""
+  },
+  {
+   "field": "population.delayed_checks_planned",
+   "value": "yes",
+   "status": "maps",
+   "how": "sets which checks the report leads with; the simulator computes the delayed checks either way",
+   "approximation": ""
+  },
+  {
+   "field": "population.sequencing_control",
+   "value": "system",
+   "status": "approximates",
+   "how": "system and teacher: the harness's fixed order",
+   "approximation": ""
+  },
+  {
+   "field": "population.feedback_available",
+   "value": "immediate",
+   "status": "maps",
+   "how": "read with the design's feedback lever",
+   "approximation": ""
+  },
+  {
+   "field": "population.motivation_orientation",
+   "value": "unknown",
+   "status": "approximates",
+   "assumed": true,
+   "how": "the world's learners carry achievement-goal traits (mastery-approach, performance-approach); intrinsic -> outputs also shown for the top third by mastery-approach goal in maths",
+   "approximation": "goal orientation is not intrinsic motivation; nothing in the model is undermined by rewards"
+  },
+  {
+   "field": "population.task_interest",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.stakes",
+   "value": "graded",
+   "status": "hole",
+   "how": "recorded for the checker; test effort in the world reads class incentive, not the design's stakes",
+   "approximation": ""
+  },
+  {
+   "field": "population.goal_horizon",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.stereotype_threat_context",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.anxiety",
+   "value": "unknown",
+   "status": "hole",
+   "assumed": true,
+   "how": "no anxiety state in the world (grep: none); PISA 2022 anxiety x item demand is a measured moderator (board moderator-anxiety, level 3) that the simulator does not carry",
+   "approximation": ""
+  },
+  {
+   "field": "population.self_efficacy",
+   "value": "unknown",
+   "status": "approximates",
+   "assumed": true,
+   "how": "maths self-concept beta; high/low -> outputs also shown for the top/bottom third by beta",
+   "approximation": "self-concept is not task self-efficacy; the PISA efficacy x demand moderator (level 3) is not in the response equation"
+  },
+  {
+   "field": "population.reading_level",
+   "value": "unknown",
+   "status": "not used",
+   "how": "narrative or estimate field unknown: no check run on it (roadmap section 3)"
+  },
+  {
+   "field": "population.age_years",
+   "value": [
+    9,
+    10
+   ],
+   "status": "maps",
+   "how": "design starts in year 2 at school day 181 (simulated age 9.51); target maths components [5, 6], ahead of the taught position"
+  },
+  {
+   "field": "content.format",
+   "value": "cr",
+   "status": "maps",
+   "how": "attempt(fmt='mc'|'cr') in practice; test_score(fmt=...) at checks",
+   "approximation": ""
+  },
+  {
+   "field": "content.items_per_skill",
+   "value": 20,
+   "status": "approximates",
+   "how": "practice draws from the world's ITEMS_PER_COMP (20) items per component",
+   "approximation": "the item count per component is fixed at build (an infrastructure constant); a design with fewer distinct items gets 20, so item repetition and its item-memory gain are understated"
+  },
+  {
+   "field": "content.element_interactivity",
+   "value": "high",
+   "status": "approximates",
+   "how": "not set: the components' own element counts (E_INNER) stand; recorded for the alignment checker",
+   "approximation": "element interactivity is a property of the world's components, not settable per design"
+  },
+  {
+   "field": "content.confusable",
+   "value": "yes",
+   "status": "approximates",
+   "how": "not set: neighbouring components' similarity (sim, up to SIM_MAX) stands; recorded for the checker",
+   "approximation": "how confusable two skills are is drawn at build, not designed"
+  },
+  {
+   "field": "arms.problem_solving.teach-problem-solving: Teach",
+   "value": "tell",
+   "status": "approximates",
+   "how": "the curriculum's lesson on every target component (evaluator workarounds.lesson: lessons()'s body targeted at the design's learners and components, tested bit-identical to W.lessons): encoding from anchors, G_UNANCHORED of the gain when unencoded, hybrid misconceptions, half-life KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), familiarity and span. Harness v1 (12 Nov); v0 used W.case_lesson('tell'), which skips all of this",
+   "approximation": "world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable"
+  },
+  {
+   "field": "arms.problem_solving.teach-problem-solving: Problem solving.sessions",
+   "value": "days [0, 1, 2, 3]",
+   "status": "maps",
+   "how": "sessions run on a branch at the given calendar offsets from the design start; between sessions W.school_day runs the ordinary curriculum, whose items never touch the design's target components (they sit ahead of the taught position)",
+   "approximation": "a session falling on a weekend runs on the next school day (calendar() maps school days to calendar days, 5 in 7)"
+  },
+  {
+   "field": "arms.problem_solving.teach-problem-solving: Problem solving.activity",
+   "value": "retrieval",
+   "status": "maps",
+   "how": "W.attempt on the target component, constructed response by default, help_ok True (hints, rapid guessing, gaming and attribution live), session effort drawn once as school_day does (effort(), minus .05 per slot)",
+   "approximation": ""
+  },
+  {
+   "field": "arms.problem_solving.mixed-practice: Mixed practice.activity",
+   "value": "retrieval",
+   "status": "maps",
+   "how": "W.attempt on the target component, constructed response by default, help_ok True (hints, rapid guessing, gaming and attribution live), session effort drawn once as school_day does (effort(), minus .05 per slot)",
+   "approximation": ""
+  },
+  {
+   "field": "arms.problem_solving.mixed-practice: Mixed practice.order",
+   "value": "interleaved",
+   "status": "maps",
+   "how": "blocked: cued=True (the item announces its component); interleaved: cued=False, sel_hi = the highest target position, skills in a fixed shuffled order",
+   "approximation": ""
+  },
+  {
+   "field": "arms.problem_solving.mastery-check: Mastery check.activity",
+   "value": "retrieval",
+   "status": "maps",
+   "how": "W.attempt on the target component, constructed response by default, help_ok True (hints, rapid guessing, gaming and attribution live), session effort drawn once as school_day does (effort(), minus .05 per slot)",
+   "approximation": ""
+  },
+  {
+   "field": "arms.problem_solving.mastery-check: Mastery check.attempts_per_skill",
+   "value": "up to 20 attempts in one session",
+   "status": "approximates",
+   "how": "effort is drawn once per session and falls by .05 per attempt slot, school_day's convention",
+   "approximation": "school_day runs 2-6 attempts a day per domain; a session of more than 8 attempts extrapolates that linear fatigue (24 attempts take effort down by 1.2), and the world's quit rule after each failure, far past what they were set on"
+  },
+  {
+   "field": "arms.problem_solving.mastery-check: Mastery check.mastery",
+   "value": "{'criterion': 0.8, 'window': 4, 'max_attempts': 10}",
+   "status": "approximates",
+   "how": "harness stopping rule: a learner stops practising a skill in a session once the last `window` attempts reach `criterion`, or at `max_attempts`",
+   "approximation": "the rule reads observed accuracy, not an estimator's belief (state-estimation is outside the world)"
+  },
+  {
+   "field": "arms.worked_then_faded.teach-worked-faded: Teach",
+   "value": "tell",
+   "status": "approximates",
+   "how": "the curriculum's lesson on every target component (evaluator workarounds.lesson: lessons()'s body targeted at the design's learners and components, tested bit-identical to W.lessons): encoding from anchors, G_UNANCHORED of the gain when unencoded, hybrid misconceptions, half-life KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), familiarity and span. Harness v1 (12 Nov); v0 used W.case_lesson('tell'), which skips all of this",
+   "approximation": "world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable"
+  },
+  {
+   "field": "arms.worked_then_faded.teach-worked-faded: Worked examples to fading.sessions",
+   "value": "days [0, 1, 2, 3]",
+   "status": "maps",
+   "how": "sessions run on a branch at the given calendar offsets from the design start; between sessions W.school_day runs the ordinary curriculum, whose items never touch the design's target components (they sit ahead of the taught position)",
+   "approximation": "a session falling on a weekend runs on the next school day (calendar() maps school days to calendar days, 5 in 7)"
+  },
+  {
+   "field": "arms.worked_then_faded.teach-worked-faded: Worked examples to fading",
+   "value": true,
+   "status": "hole",
+   "how": "",
+   "approximation": ""
+  },
+  {
+   "field": "arms.worked_then_faded.teach-worked-faded: Worked examples to fading.activity",
+   "value": "worked_example",
+   "status": "approximates",
+   "how": "W.attempt(assist=True) for the given share of attempts: two unautomated elements removed, +.5 logit, gain halved on automated elements",
+   "approximation": "an assisted attempt is still an attempt the learner answers (a completion problem), not studying a worked solution; it is credited as a retrieval for spacing (space()) and item stability (update_stability) like any unguessed attempt"
+  },
+  {
+   "field": "arms.worked_then_faded.teach-worked-faded: Worked examples to fading.assist_share",
+   "value": "assist share [1.0, 0.67, 0.33, 0.0]",
+   "status": "approximates",
+   "how": "W.attempt(assist=True) for the given share of attempts: two unautomated elements removed, +.5 logit, gain halved on automated elements",
+   "approximation": "an assisted attempt is still an attempt the learner answers (a completion problem), not studying a worked solution; it is credited as a retrieval for spacing (space()) and item stability (update_stability) like any unguessed attempt"
+  },
+  {
+   "field": "arms.worked_then_faded.teach-worked-faded: Worked examples to fading.assist_share",
+   "value": "assist share [1.0, 0.67, 0.33, 0.0]",
+   "status": "approximates",
+   "how": "the assisted share falls across sessions as the spec lists it",
+   "approximation": "fading is per session, not per step within a problem"
+  },
+  {
+   "field": "arms.worked_then_faded.mixed-practice: Mixed practice.activity",
+   "value": "retrieval",
+   "status": "maps",
+   "how": "W.attempt on the target component, constructed response by default, help_ok True (hints, rapid guessing, gaming and attribution live), session effort drawn once as school_day does (effort(), minus .05 per slot)",
+   "approximation": ""
+  },
+  {
+   "field": "arms.worked_then_faded.mixed-practice: Mixed practice.order",
+   "value": "interleaved",
+   "status": "maps",
+   "how": "blocked: cued=True (the item announces its component); interleaved: cued=False, sel_hi = the highest target position, skills in a fixed shuffled order",
+   "approximation": ""
+  },
+  {
+   "field": "arms.worked_then_faded.mastery-check: Mastery check.activity",
+   "value": "retrieval",
+   "status": "maps",
+   "how": "W.attempt on the target component, constructed response by default, help_ok True (hints, rapid guessing, gaming and attribution live), session effort drawn once as school_day does (effort(), minus .05 per slot)",
+   "approximation": ""
+  },
+  {
+   "field": "arms.worked_then_faded.mastery-check: Mastery check.attempts_per_skill",
+   "value": "up to 20 attempts in one session",
+   "status": "approximates",
+   "how": "effort is drawn once per session and falls by .05 per attempt slot, school_day's convention",
+   "approximation": "school_day runs 2-6 attempts a day per domain; a session of more than 8 attempts extrapolates that linear fatigue (24 attempts take effort down by 1.2), and the world's quit rule after each failure, far past what they were set on"
+  },
+  {
+   "field": "arms.worked_then_faded.mastery-check: Mastery check.mastery",
+   "value": "{'criterion': 0.8, 'window': 4, 'max_attempts': 10}",
+   "status": "approximates",
+   "how": "harness stopping rule: a learner stops practising a skill in a session once the last `window` attempts reach `criterion`, or at `max_attempts`",
+   "approximation": "the rule reads observed accuracy, not an estimator's belief (state-estimation is outside the world)"
+  },
+  {
+   "field": "arms.problem_solving.pattern",
+   "value": "teach-problem-solving@0 -> mixed-practice@7 -> mastery-check@8",
+   "status": "approximates",
+   "how": "packs run in the given order on the same target skills; the gaps between pack starts are the schedule lever (spacing between packs)",
+   "approximation": "every pack works on the same target skills: a progression in which later packs teach new skills that build on earlier ones is not represented"
+  },
+  {
+   "field": "arms.worked_then_faded.pattern",
+   "value": "teach-worked-faded@0 -> mixed-practice@7 -> mastery-check@8",
+   "status": "approximates",
+   "how": "packs run in the given order on the same target skills; the gaps between pack starts are the schedule lever (spacing between packs)",
+   "approximation": "every pack works on the same target skills: a progression in which later packs teach new skills that build on earlier ones is not represented"
+  }
+ ],
+ "alignment": {
+  "problem_solving": {
+   "pattern": "problem_solving",
+   "principles": [
+    "retrieval-practice",
+    "interleaving",
+    "mastery-learning",
+    "feedback-type"
+   ],
+   "assumptions": [],
+   "required_unknown": [],
+   "narrative_unknown_no_check_run": [
+    "motivation_orientation",
+    "task_interest",
+    "goal_horizon",
+    "stereotype_threat_context"
+   ],
+   "intake_warnings": [],
+   "flags": [
+    {
+     "principle": "feedback-type",
+     "condition": "fbtype-children-ability-praise",
+     "severity": "at_risk",
+     "direction": "harms_other_outcome",
+     "effect": "for primary-age children praise the strategy or the work, never ability",
+     "evidence_level": 1,
+     "basis": "wiki feedback-loops, child row [-M]",
+     "phases": [
+      "mastery-check: Mastery check"
+     ],
+     "driven_by": {
+      "age_band": "child_6_11"
+     },
+     "feature": null
+    },
+    {
+     "principle": "interleaving",
+     "condition": "interleave-children",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "effect sizes come mostly from university samples; school evidence is thin (one seventh-grade classroom study positive)",
+     "evidence_level": 1,
+     "basis": "wiki interleaving, children row [~M, ~W, +M]",
+     "phases": [
+      "mixed-practice: Mixed practice"
+     ],
+     "driven_by": {
+      "age_band": "child_6_11"
+     },
+     "feature": null
+    },
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-young",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "found across ages, but smaller in elementary school than at university",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, ages row [+M, +M, +M, +W]",
+     "phases": [
+      "teach-problem-solving: Problem solving",
+      "mixed-practice: Mixed practice"
+     ],
+     "driven_by": {
+      "age_band": "child_6_11"
+     },
+     "feature": null
+    }
+   ],
+   "ask_only_what_matters": [
+    {
+     "field": "anxiety",
+     "kind": "estimate",
+     "would_switch_on": {
+      "high": [
+       "retrieval-practice: retrieval-anxiety (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "goal_horizon",
+     "kind": "narrative",
+     "would_switch_on": {
+      "immediate": [
+       "interleaving: interleave-horizon-immediate (at_risk, level 1)",
+       "retrieval-practice: retrieval-horizon-immediate (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "self_efficacy",
+     "kind": "estimate",
+     "would_switch_on": {
+      "low": [
+       "feedback-type: fbtype-low-confidence (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "stereotype_threat_context",
+     "kind": "narrative",
+     "would_switch_on": {
+      "yes": [
+       "feedback-type: fbtype-stereotype (at_risk, level 1)"
+      ]
+     }
+    }
+   ],
+   "tensions": [
+    {
+     "a": "mastery-learning",
+     "b": "interleaving",
+     "kind": "sequence",
+     "evidence_level": 0,
+     "reason": "unit-by-unit mastery keeps practice blocked by type; interleaving mixes earlier types into later sets. Resolve by mixing earlier types into review sets after each unit's criterion."
+    }
+   ],
+   "model": {
+    "not_represented": [],
+    "represented": {
+     "retrieval-practice": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "item-memory (adopted, rung C1)",
+       "spacing (adopted, rung C0)"
+      ],
+      "circularity": "yes"
+     },
+     "interleaving": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "discrimination (adopted, rung C1)",
+       "spacing (adopted, rung C0)"
+      ],
+      "circularity": "yes"
+     },
+     "mastery-learning": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "state-estimation (proposed, rung C1)",
+       "known-state (adopted, rung C1)"
+      ],
+      "circularity": "no"
+     },
+     "feedback-type": {
+      "level": 1,
+      "partial": true,
+      "mechanisms": [
+       "misconceptions (adopted, rung C1)",
+       "attribution-persistence (adopted, rung C1)"
+      ],
+      "circularity": "yes"
+     }
+    }
+   }
+  },
+  "worked_then_faded": {
+   "pattern": "worked_then_faded",
+   "principles": [
+    "worked-examples",
+    "self-explanation",
+    "fading",
+    "scaffolding",
+    "interleaving",
+    "retrieval-practice",
+    "mastery-learning",
+    "feedback-type"
+   ],
+   "assumptions": [],
+   "required_unknown": [],
+   "narrative_unknown_no_check_run": [
+    "motivation_orientation",
+    "task_interest",
+    "goal_horizon",
+    "stereotype_threat_context"
+   ],
+   "intake_warnings": [],
+   "flags": [
+    {
+     "principle": "feedback-type",
+     "condition": "fbtype-children-ability-praise",
+     "severity": "at_risk",
+     "direction": "harms_other_outcome",
+     "effect": "for primary-age children praise the strategy or the work, never ability",
+     "evidence_level": 1,
+     "basis": "wiki feedback-loops, child row [-M]",
+     "phases": [
+      "mastery-check: Mastery check"
+     ],
+     "driven_by": {
+      "age_band": "child_6_11"
+     },
+     "feature": null
+    },
+    {
+     "principle": "interleaving",
+     "condition": "interleave-children",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "effect sizes come mostly from university samples; school evidence is thin (one seventh-grade classroom study positive)",
+     "evidence_level": 1,
+     "basis": "wiki interleaving, children row [~M, ~W, +M]",
+     "phases": [
+      "mixed-practice: Mixed practice"
+     ],
+     "driven_by": {
+      "age_band": "child_6_11"
+     },
+     "feature": null
+    },
+    {
+     "principle": "retrieval-practice",
+     "condition": "retrieval-young",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "found across ages, but smaller in elementary school than at university",
+     "evidence_level": 1,
+     "basis": "wiki retrieval-practice, ages row [+M, +M, +M, +W]",
+     "phases": [
+      "mixed-practice: Mixed practice"
+     ],
+     "driven_by": {
+      "age_band": "child_6_11"
+     },
+     "feature": null
+    },
+    {
+     "principle": "worked-examples",
+     "condition": "we-mixed-class",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "in a mixed class full examples suit the less-prepared; give completion examples to those with more prior knowledge, checked on an unsupported changed problem",
+     "evidence_level": 1,
+     "basis": "wiki worked-examples, varied-prior-knowledge row [+M, ~M]",
+     "phases": [
+      "teach-worked-faded: Worked examples to fading"
+     ],
+     "driven_by": {
+      "prior_attainment": "mixed"
+     },
+     "feature": null
+    },
+    {
+     "principle": "worked-examples",
+     "condition": "we-wide-spread",
+     "severity": "at_risk",
+     "direction": "shrinks",
+     "effect": "a single level of guidance cannot suit a wide spread of prior knowledge (expertise reversal at the top of the spread)",
+     "evidence_level": 1,
+     "basis": "same as we-mixed-class",
+     "phases": [
+      "teach-worked-faded: Worked examples to fading"
+     ],
+     "driven_by": {
+      "prior_spread": "wide"
+     },
+     "feature": null
+    }
+   ],
+   "ask_only_what_matters": [
+    {
+     "field": "anxiety",
+     "kind": "estimate",
+     "would_switch_on": {
+      "high": [
+       "retrieval-practice: retrieval-anxiety (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "goal_horizon",
+     "kind": "narrative",
+     "would_switch_on": {
+      "immediate": [
+       "interleaving: interleave-horizon-immediate (at_risk, level 1)",
+       "retrieval-practice: retrieval-horizon-immediate (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "reading_level",
+     "kind": "estimate",
+     "would_switch_on": {
+      "low": [
+       "self-explanation: se-low-literacy (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "self_efficacy",
+     "kind": "estimate",
+     "would_switch_on": {
+      "low": [
+       "feedback-type: fbtype-low-confidence (at_risk, level 1)"
+      ]
+     }
+    },
+    {
+     "field": "stereotype_threat_context",
+     "kind": "narrative",
+     "would_switch_on": {
+      "yes": [
+       "feedback-type: fbtype-stereotype (at_risk, level 1)"
+      ]
+     }
+    }
+   ],
+   "tensions": [
+    {
+     "a": "mastery-learning",
+     "b": "interleaving",
+     "kind": "sequence",
+     "evidence_level": 0,
+     "reason": "unit-by-unit mastery keeps practice blocked by type; interleaving mixes earlier types into later sets. Resolve by mixing earlier types into review sets after each unit's criterion."
+    },
+    {
+     "a": "retrieval-practice",
+     "b": "worked-examples",
+     "kind": "practice_time",
+     "evidence_level": 0,
+     "reason": "for novices, examples come first and retrieval of the procedure later; both draw on the same session time."
+    }
+   ],
+   "model": {
+    "not_represented": [
+     "self-explanation"
+    ],
+    "represented": {
+     "worked-examples": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "cognitive-load (proposed, rung C1)"
+      ],
+      "circularity": "yes"
+     },
+     "fading": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "cognitive-load (proposed, rung C1)"
+      ],
+      "circularity": "yes"
+     },
+     "scaffolding": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "help-seeking-gaming (adopted, rung C2)",
+       "cognitive-load (proposed, rung C1)"
+      ],
+      "circularity": "partly"
+     },
+     "interleaving": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "discrimination (adopted, rung C1)",
+       "spacing (adopted, rung C0)"
+      ],
+      "circularity": "yes"
+     },
+     "retrieval-practice": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "item-memory (adopted, rung C1)",
+       "spacing (adopted, rung C0)"
+      ],
+      "circularity": "yes"
+     },
+     "mastery-learning": {
+      "level": 1,
+      "partial": false,
+      "mechanisms": [
+       "state-estimation (proposed, rung C1)",
+       "known-state (adopted, rung C1)"
+      ],
+      "circularity": "no"
+     },
+     "feedback-type": {
+      "level": 1,
+      "partial": true,
+      "mechanisms": [
+       "misconceptions (adopted, rung C1)",
+       "attribution-persistence (adopted, rung C1)"
+      ],
+      "circularity": "yes"
+     }
+    }
+   }
+  }
+ },
+ "levers_used": {
+  "problem_solving": {
+   "activity.lesson": "tell",
+   "schedule": "days [0, 1, 2, 3]",
+   "activity.retrieval": "retrieval",
+   "order": "interleaved",
+   "session_length": "up to 20 attempts in one session",
+   "mastery": "{'criterion': 0.8, 'window': 4, 'max_attempts': 10}"
+  },
+  "worked_then_faded": {
+   "activity.lesson": "tell",
+   "schedule": "days [0, 1, 2, 3]",
+   "self_explanation": true,
+   "activity.worked_example": "assist share [1.0, 0.67, 0.33, 0.0]",
+   "activity.fading": "assist share [1.0, 0.67, 0.33, 0.0]",
+   "activity.retrieval": "retrieval",
+   "order": "interleaved",
+   "session_length": "up to 20 attempts in one session",
+   "mastery": "{'criterion': 0.8, 'window': 4, 'max_attempts': 10}"
+  }
+ },
+ "levers_differing": {
+  "worked_then_faded": [
+   "activity.fading",
+   "activity.worked_example",
+   "self_explanation"
+  ]
+ },
+ "holes": [
+  {
+   "id": "default-ell-share",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.ell_share unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "population.ell_share",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "default-motivation",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.motivation_orientation unknown and has no default for this age band",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "population.motivation_orientation",
+   "remedy_class": "study",
+   "remedy": "only matters with extrinsic features (leaderboards, points); measure the moderator first (board moderator-motivation, level 1)",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "default-anxiety",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.anxiety unknown; filled with 'unknown' (not represented); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "population.anxiety",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "default-self-efficacy",
+   "type": "DEFAULTED POPULATION FIELD",
+   "what": "population.self_efficacy unknown; filled with 'unknown' (the cohort's own self-concept spread); the simulator does not represent it, so the answer cannot move the prediction",
+   "where": "evaluator/levers.yaml population",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "population.self_efficacy",
+   "remedy_class": "external data",
+   "remedy": "a sourced age-band distribution, and a channel in the model if the field is a measured moderator",
+   "importance": 1,
+   "scope": "population"
+  },
+  {
+   "id": "lesson-path-split",
+   "type": "APPROXIMATED LEVER",
+   "what": "activity.lesson: world.py has no targeted lesson, so the evaluator runs a copy of lessons()'s body; one lesson kind only (the curriculum's), so case_lesson's 'separate', 'compare' and 'invent' kinds are not designable",
+   "where": "world.py case_lesson vs lessons; evaluator workarounds.lesson",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "arms.problem_solving.teach-problem-solving: Teach; arms.worked_then_faded.teach-worked-faded: Teach",
+   "remedy_class": "code fix",
+   "remedy": "WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.lesson, the curriculum path, used for every design lesson; recorded as harness.lesson_path). give lessons() a targeted form (components and learners as arguments) so a design's lesson runs the attachment path the curriculum uses",
+   "importance": 2,
+   "worked_around": "worked around in evaluator, fix belongs in world.py (main session): workarounds.lesson, the curriculum path, used for every design lesson; recorded as harness.lesson_path",
+   "scope": "pack"
+  },
+  {
+   "id": "long-session-extrapolation",
+   "type": "APPROXIMATED LEVER",
+   "what": "session_length: school_day runs 2-6 attempts a day per domain; a session of more than 8 attempts extrapolates that linear fatigue (24 attempts take effort down by 1.2), and the world's quit rule after each failure, far past what they were set on",
+   "where": "world.py school_day (tau - 0.05 * slot); evaluator evaluate.py practice()",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "arms.problem_solving.mastery-check: Mastery check.attempts_per_skill; arms.worked_then_faded.mastery-check: Mastery check.attempts_per_skill",
+   "remedy_class": "study",
+   "remedy": "within-session fatigue and quitting by attempt position from an open log (e.g. ASSISTments or Eedi sessions at ages 8-11), then a session-length rule fitted to it",
+   "importance": 3,
+   "scope": "pack"
+  },
+  {
+   "id": "no-self-explanation",
+   "type": "UNMAPPED LEVER",
+   "what": "self_explanation = True: no lever in the simulator",
+   "where": "no code",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "arms.worked_then_faded.teach-worked-faded: Worked examples to fading",
+   "remedy_class": "study",
+   "remedy": "a mechanism for generation of links from explanations (principles.yaml self-explanation: L1 row 38 MISSING), calibrated on a self-explanation trial at this age",
+   "importance": 2,
+   "scope": "pack"
+  },
+  {
+   "id": "worked-example-is-assisted-attempt",
+   "type": "APPROXIMATED LEVER",
+   "what": "activity.worked_example: an assisted attempt is still an attempt the learner answers (a completion problem), not studying a worked solution; it is credited as a retrieval for spacing (space()) and item stability (update_stability) like any unguessed attempt",
+   "where": "world.py attempt (assist; retr does not exclude assist)",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "arms.worked_then_faded.teach-worked-faded: Worked examples to fading.activity; arms.worked_then_faded.teach-worked-faded: Worked examples to fading.assist_share",
+   "remedy_class": "code fix",
+   "remedy": "add a study-a-solution activity (gain with no retrieval credit, load from reading the solution) and test it against the expertise-reversal literature",
+   "importance": 2,
+   "scope": "pack"
+  },
+  {
+   "id": "pattern-skill-progression",
+   "type": "APPROXIMATED LEVER",
+   "what": "a pattern's packs all act on the same target skills; a progression across skills (pack 2 teaches what builds on pack 1) has no representation, because coupling within a domain is uniform (no prerequisite order) and the evaluator gives a design one fixed set of targets",
+   "where": "world.py M (uniform within domain); evaluator compile.py start.targets",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "arms.problem_solving.pattern; arms.worked_then_faded.pattern",
+   "remedy_class": "code fix",
+   "remedy": "per-pack target skills and a prerequisite-ordered coupling, calibrated on randomised order data (knowledge-structure edges row: almost every edge is unknown from data)",
+   "importance": 2,
+   "scope": "pattern"
+  },
+  {
+   "id": "pattern-progression-rule",
+   "type": "UNMAPPED LEVER",
+   "what": "pack use 'mastery-check' advances when the class has finished mixed practice: the evaluator runs pack uses at fixed days, so a gate between packs (advance on mastery or completion) is ignored",
+   "where": "evaluator evaluate.py run_arm (fixed session days)",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "arms.worked_then_faded.pattern",
+   "remedy_class": "code fix",
+   "remedy": "per-learner pack start days driven by the previous pack's outcome",
+   "importance": 2,
+   "scope": "pattern"
+  },
+  {
+   "id": "case-lesson-half-life",
+   "type": "CODE DEFECT",
+   "what": "case_lesson (and refutation_lesson) leave a component's half-life at its build value KC_HALF, while lessons() sets KC_HALF exp(BETA_LAMBDA (A - ENC_MID)); a component taught through a harness forgets at a different base rate than one taught by the curriculum",
+   "where": "world.py case_lesson vs lessons (w.half)",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "activity.lesson",
+   "remedy_class": "code fix",
+   "remedy": "WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.lesson, lessons()'s body targeted (bit-identical to W.lessons), used for every design lesson). one lesson path with the attachment and half-life rule (see lesson-path-split)",
+   "importance": 2,
+   "worked_around": "worked around in evaluator, fix belongs in world.py (main session): workarounds.lesson, lessons()'s body targeted (bit-identical to W.lessons), used for every design lesson",
+   "scope": "code"
+  },
+  {
+   "id": "test-score-ignores-item-table",
+   "type": "CODE DEFECT",
+   "what": "test_score draws fresh item difficulties (0.3 component + .6 item SD) and never reads delta_item, so a check's difficulty cannot be set and practice items and check items come from different difficulty tables",
+   "where": "world.py test_score (delta drawn inside)",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "checks",
+   "remedy_class": "code fix",
+   "remedy": "WORKED AROUND IN EVALUATOR, FIX BELONGS IN WORLD.PY (MAIN SESSION) (workarounds.test_score_items: test_score's fixed form with each item's difficulty from the world's item table (delta_item), plus an offset argument; used for every check). a difficulty offset (or an item table) argument on test_score, draw-aligned at 0",
+   "importance": 2,
+   "worked_around": "worked around in evaluator, fix belongs in world.py (main session): workarounds.test_score_items: test_score's fixed form with each item's difficulty from the world's item table (delta_item), plus an offset argument; used for every check",
+   "scope": "code"
+  },
+  {
+   "id": "no-forgetting-broken",
+   "type": "BROKEN/OVER-BROAD ABLATION",
+   "what": "world 'no_forgetting' (broken): ablation-specs section 3: does not stop forgetting (spacing caps half-lives at HALF_MAX 2000 on the first new-day retrieval); run to show its effect on this design, never counted in a range",
+   "where": "consolidate.ABLATIONS / out/audit/ablation-specs-2026-11-11.md",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "worlds.no_forgetting",
+   "remedy_class": "code fix",
+   "remedy": "a switch inside decay_to (and _mem_decay) that skips the decay steps (ablation-specs section 3)",
+   "importance": 3,
+   "scope": "world"
+  },
+  {
+   "id": "weak:mech-cognitive-load",
+   "type": "WEAK MECHANISM",
+   "what": "mech-cognitive-load (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "outputs.immediate; outputs.delayed_7; outputs.delayed_30; outputs.practice_accuracy",
+   "remedy_class": "study",
+   "remedy": "an ablation and a human-coded reference",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:mech-effort-state",
+   "type": "WEAK MECHANISM",
+   "what": "mech-effort-state (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "outputs.immediate; outputs.delayed_7; outputs.delayed_30; outputs.practice_accuracy; outputs.completion; outputs.disengaged_share",
+   "remedy_class": "study",
+   "remedy": "a firmer effort target and rivals",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:mech-observation-measurement",
+   "type": "WEAK MECHANISM",
+   "what": "mech-observation-measurement (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "outputs.immediate; outputs.delayed_7; outputs.delayed_30",
+   "remedy_class": "study",
+   "remedy": "an ablation; TIMSS G4 item-response study",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:mech-response-and-within-task-learning",
+   "type": "WEAK MECHANISM",
+   "what": "mech-response-and-within-task-learning (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "outputs.immediate; outputs.delayed_7; outputs.delayed_30; outputs.practice_accuracy; outputs.time_on_task_min",
+   "remedy_class": "study",
+   "remedy": "an ablation and rivals (xes3g5m study)",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:mech-memory-forgetting",
+   "type": "WEAK MECHANISM",
+   "what": "mech-memory-forgetting (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "outputs.delayed_7; outputs.delayed_30",
+   "remedy_class": "study",
+   "remedy": "a target separating memory-forgetting from spacing (flight 2 retention, half B)",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "weak:synth-completion",
+   "type": "WEAK MECHANISM",
+   "what": "synth-completion (level 1) caps the evidence level of outputs that rest on it",
+   "where": "evaluator/levels.yaml",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "outputs.completion; outputs.disengaged_share",
+   "remedy_class": "study",
+   "remedy": "refit effort carry to the measured .21 and compare completion with j6esa and ATTR-1",
+   "importance": 3,
+   "scope": "output"
+  },
+  {
+   "id": "comparison-not-carried-by-its-lever",
+   "type": "WEAK MECHANISM",
+   "what": "design b-worked-examples-fading: differences survive switching off the mechanism their evidence level is read from, so something else in the world carries them: immediate 'worked_then_faded' vs 'problem_solving' under no_load (cognitive-load off): -0.011 against -0.007; delayed_7 'worked_then_faded' vs 'problem_solving' under no_load (cognitive-load off): -0.011 against -0.007",
+   "where": "evaluator levers.yaml worlds",
+   "designs": [
+    "b-worked-examples-fading"
+   ],
+   "field": "worlds",
+   "remedy_class": "study",
+   "remedy": "decompose the difference (dose, effort, item memory, the lever's mechanism) before quoting its level; then test the carrying path, not the named one",
+   "importance": 3,
+   "scope": "output"
+  }
+ ]
+}

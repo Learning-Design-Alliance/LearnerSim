@@ -1,0 +1,91 @@
+--- a/studies/simulation/whole-model/world.py
++++ b/studies/simulation/whole-model/world.py
+@@ -763,6 +763,11 @@
+ G9_F1_SESS = 0  # (b) events per learner, component and day that add storage (0: no cap)
+ G9_F1_RTRACE = False  # (c) an event's R read on the trace: 0 before its first event, else G9_F1_RBAR x ret
+ G9_F1_RBAR = 0.75  # (c) the constants rule's R for a period at full retrievability (R&K 5-minute recall)
++# Rows 55 (diag/vbc_55_57.py; NOT REGISTERED, 0 = off = HEAD): a worked example. 1: an assisted short attempt's gain
++# is halved only on an automated component (this module's docstring rule; the composite branch already does it).
++# 2: also a study of the solution, not a retrieval: FAIL_LEARN gain, no spacing credit, item study, G9 study event.
++R55_WE = 0
++R55_GAIN = 1.0  # floor plant only: multiplies an assisted short attempt's gain
+ GOAL_SCALE = 0.3  # v5b2: one scale on every motivation-to-behaviour link, calibrated on G1 (see README)
+ 
+ 
+@@ -2005,6 +2010,8 @@
+         via_recall = y & (~mc | (w.rng.random(n) < q_rec / np.maximum(q_rec + (1 - q_rec) * fam_f, 1e-9)))
+         effort_bonus = (1 + RE_C * (1 - p)) / (1 + RE_C / 2)
+         retrieved = np.where(is_short, np.where(via_recall, effort_bonus, FAIL_LEARN), 1.0)
++        if R55_WE >= 2:  # row 55: a worked example is studied: the gain of seeing the answer, no retrieval bonus
++            retrieved = np.where(is_short & assist, FAIL_LEARN, retrieved)
+         gain = (G_PRACTICE * rate(w, idx) * (1 / (1 + np.exp(-(1.5 + tau)))) * np.exp(-GAMMA_L * overload)
+                 * ~guess * gen * retrieved)
+         # A copied answer is not a retrieval (COPY_NO_RETRIEVAL). prac_n counts retrievals, not time on task: it
+@@ -2012,14 +2019,22 @@
+         retr = ~((support == ANSWER_AI) & bool(COPY_NO_RETRIEVAL)) & ~(guess & bool(GUESS_NO_RETRIEVAL))
+         if is_short.any():
+             i, k = idx[is_short], k_short[is_short]
+-            g = gain[is_short] * np.where(assist[is_short], 0.5, 1.0)
++            if R55_WE:  # row 55: halved only where automated (redundant study), as the composite branch does
++                g = gain[is_short] * np.where(assist[is_short], R55_GAIN, 1.0) * np.where(
++                    assist[is_short] & (w.theta[i, k] / L[i, k] > auto_at(ROLE_AUTO_LOAD)), 0.5, 1.0)
++            else:
++                g = gain[is_short] * np.where(assist[is_short], 0.5, 1.0)
+             if SLOPE_HET:
+                 g = g * w.slope_mult[i, k]
+             g9_dg = g * np.maximum(0, 1 - w.theta[i, k] / L[i, k])
+             w.theta[i, k] += g9_dg
+             r = retr[is_short]
+             ir, kr, yr = i[r], k[r], y[is_short][r]
+-            space(w, ir, kr, cal, yr, g[r])
++            if R55_WE >= 2:  # row 55: a studied worked example earns no spacing credit
++                sp_ = ~assist[is_short][r]
++                space(w, ir[sp_], kr[sp_], cal, yr[sp_], g[r][sp_])
++            else:
++                space(w, ir, kr, cal, yr, g[r])
+             if R30_RET_HALF > 0 or (R30_LAB_DAYS > 0 and getattr(w, "r30_lab", None) is not None):
+                 rec = via_recall[is_short][r]
+                 ia, ka = ir[rec], kr[rec]
+@@ -2034,7 +2049,10 @@
+             w.prac_n[ir, kr] += 1
+             if G9:  # the level: retrieval events (not guessed, gamed or copied), then this attempt's gains
+                 ev = r & ~guess[is_short]
+-                _g9_event(w, i[ev], k[ev], via_recall[is_short][ev].astype(int), p[is_short][ev], cal)
++                g9_kind = via_recall[is_short][ev].astype(int)
++                if R55_WE >= 2:  # row 55: a studied worked example is a study event (kind 3)
++                    g9_kind = np.where(assist[is_short][ev], 3, g9_kind)
++                _g9_event(w, i[ev], k[ev], g9_kind, p[is_short][ev], cal)
+                 _g9_add(w, i, k, g9_dg)
+                 _g9_tick(w, i, cal)
+             w.fam[i, k] += FAM_G * (1 - w.fam[i, k])  # seeing the answer still builds familiarity
+@@ -2058,13 +2076,17 @@
+             if G9:
+                 ev = retr[m] & ~guess[m]
+                 for c_, kc in enumerate(comps):
+-                    _g9_event(w, i[ev], np.full(ev.sum(), kc), y[m][ev].astype(int), p[m][ev], cal)
++                    g9_kind = y[m][ev].astype(int)
++                    if R55_WE >= 2:  # row 55: a studied worked example is a study event (kind 3)
++                        g9_kind = np.where(assist[m][ev], 3, g9_kind)
++                    _g9_event(w, i[ev], np.full(ev.sum(), kc), g9_kind, p[m][ev], cal)
+                     _g9_add(w, i, np.full(len(i), kc), w.theta[i, kc] - th[:, c_])
+                 _g9_tick(w, i, cal)
+             w.together[i, e] += 1
+             ir = i[retr[m]]
++            sp_m = retr[m] & ~(assist[m] & (R55_WE >= 2))  # row 55: a studied worked example earns no spacing credit
+             for c_ in comps:
+-                space(w, ir, np.full(len(ir), c_), cal, y[m][retr[m]], gain[m][retr[m]])
++                space(w, i[sp_m], np.full(int(sp_m.sum()), c_), cal, y[m][sp_m], gain[m][sp_m])
+             w.last_prac[np.ix_(ir, comps)] = cal
+             w.prac_n[np.ix_(ir, comps)] += 1
+             # discovery of the chunked route, and its takeover once discovered
+@@ -2084,6 +2106,10 @@
+             w.last_fail[i, e] = ~y[m]
+         w.last_seen[idx, item] = cal
+         keep = ~guess & retr
++        if R55_WE >= 2:  # row 55: a studied worked example updates item memory as a study
++            st_ = keep & assist
++            keep = keep & ~assist
++            update_stability(w, idx[st_], item[st_], None, np.zeros(int(st_.sum())), cal, study=True)
+         update_stability(w, idx[keep], item[keep], y[keep], p[keep], cal, feedback=bool(R18_FB))
+     if log:
+         logged, it_dt = item, np.int16

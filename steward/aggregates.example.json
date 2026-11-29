@@ -1,0 +1,77 @@
+{
+ "format": "steward-aggregates-v1",
+ "verdicts_id": "example-arm-contrast",
+ "dataset": "SYNTHETIC example (steward/run.py synth)",
+ "run": {
+  "input_sha256": "46c860d637cf629e6d4b9e7971ed583860122aa57971efd9e43fc338051b0be5",
+  "verdicts_sha256": "8e67b3fb6b7f3dbdca72d702203d689c16874803388865eec2f8b98395e1e2eb",
+  "run_py_sha256": "b2fe7591f12357689ddacbf48f91e7c16104606c0758e82ba3a3d1f113d2e9a3",
+  "python": "3.13.18",
+  "at": "2026-11-25T20:41:17+00:00"
+ },
+ "positivity": [
+  {
+   "id": "units-per-arm",
+   "count": 8,
+   "min": 4,
+   "detail": {
+    "C": 8,
+    "T": 8
+   },
+   "status": "ok"
+  },
+  {
+   "id": "S2-before-S1",
+   "count": 0,
+   "min": 5,
+   "detail": {
+    "learners": 128
+   },
+   "status": "UNANSWERABLE"
+  }
+ ],
+ "floor": [
+  {
+   "id": "arm-difference",
+   "planted": 0.15,
+   "recovered": 0.11210937499999996,
+   "interval": [
+    0.03359374999999998,
+    0.19414062500000007
+   ],
+   "null_copy": -0.029296875,
+   "status": "FLOOR PASS"
+  }
+ ],
+ "statistics": [
+  {
+   "id": "arm-difference",
+   "kind": "arm_difference",
+   "seed": 20261125,
+   "value": 0.001953125,
+   "interval": [
+    -0.08203125,
+    0.091796875
+   ],
+   "interval_type": "95% bootstrap over assigned units",
+   "p_permutation": 1.0,
+   "n": 128,
+   "n_units": 16,
+   "verdict": "BELOW: the treatment gain is smaller than the model predicts"
+  },
+  {
+   "id": "mean-outcome",
+   "kind": "mean_outcome",
+   "seed": 20261125,
+   "value": 0.4833984375,
+   "interval": [
+    0.4443359375,
+    0.52734375
+   ],
+   "interval_type": "95% bootstrap over groups",
+   "n": 128,
+   "n_units": 16,
+   "verdict": "INSIDE the predicted band"
+  }
+ ]
+}

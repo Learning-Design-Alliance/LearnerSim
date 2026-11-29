@@ -1,0 +1,15 @@
+--- a/studies/simulation/whole-model/world.py	2026-11-17 04:06:56.919970442 +0000
++++ b/studies/simulation/whole-model/world.py	2026-11-17 04:06:57.012289011 +0000
+@@ -1292,8 +1292,10 @@
+     return np.where(j >= 0, w.prim[i, np.maximum(j, 0), ctx], 0.0)
+ 
+ 
+-def mis_set(w: World, i, k, ctx, new, spill=SPILL):
+-    """Move that priority to new in framing ctx; the other framing moves by spill of the change."""
++def mis_set(w: World, i, k, ctx, new, spill=None):
++    """Move that priority to new in framing ctx; the other framing moves by spill of the change (default SPILL,
++    read at call time: fix-queue row 14, so an override of SPILL reaches every call)."""
++    spill = SPILL if spill is None else spill
+     i, k = np.atleast_1d(i), np.broadcast_to(k, np.shape(np.atleast_1d(i)))
+     ctx = np.broadcast_to(ctx, i.shape)
+     new = np.broadcast_to(new, i.shape)

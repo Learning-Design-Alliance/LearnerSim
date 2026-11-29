@@ -1,0 +1,133 @@
+# Independent verification of batch2.yaml, claude/unspecified, 2026-11-06.
+# Sources re-fetched by the verifier: Wood & Wood (tlu.ee copy), Rohrer et al. (gwern copy), diSessa et al. (moodle2.units.it copy),
+# Breuer et al. (PMC10154931), Bao & Redish (arXiv physics/0207069), UMD PERG abstract pages. No model output, decision log or git history opened.
+# status: confirmed | corrected | rejected. "rejected" on a not-established value means no value is proposed and the field must stay missing.
+
+H1_bottom_1101b:
+  estimand.reliability:
+    status: corrected
+    value: >-
+      not reported in source. No reliability is given for the algebra pre-test (based on the Chelsea diagnostic mathematics tests: Algebra,
+      Brown, Hart & Kuchmann 1984) or for per-learner P(help | error). The nearest figures are Table 3 consistency correlations for help-seeking
+      FREQUENCY, a different statistic: quadratics vs cubics r .58 (n 38), quadratics vs negatives r .48 (n 19), first vs second day r .51 (n 42).
+    locator: >-
+      Wood & Wood (1999), Computers & Education 33, 153-169: section 2.2 Procedure (p. 159), pre-test described with no reliability;
+      section 3.4 and Table 3 (p. 162); section 3.6 (p. 163), 0.27 vs 0.11, P < 0.02, with no reliability attached
+    note: >-
+      Value confirmed (all quoted numbers and the 11 excluded High-group learners verified in the text). Locator corrected: section 3.4 and
+      Table 3 are on p. 162 and section 3.6 on p. 163 (the proposal said 163 and 164). The "no reliability" claim is an absence read from the whole paper.
+
+H1_top_1101b:
+  estimand.reliability:
+    status: corrected
+    value: >-
+      not reported in source. As H1_bottom_1101b: no reliability for the pre-test or for P(help | error); Table 3's .58, .48, .51 concern help frequency.
+    locator: Wood & Wood (1999), section 2.2 (p. 159), section 3.4 and Table 3 (p. 162), section 3.6 (p. 163)
+    note: Page numbers corrected as for H1_bottom_1101b; content confirmed.
+
+IL1_d1:
+  estimand.reliability:
+    status: confirmed
+    value: >-
+      Cronbach's alpha .89 for the slope problems and .77 for the graph problems, reported separately. Two raters blind to condition independently
+      scored each answer correct or not and resolved the few discrepancies (six in 756), 99.2% agreement (derived: 750/756).
+    locator: >-
+      Rohrer, Dedrick & Stershic, J Educ Psychol, Online First 20 Oct 2014 (doi 10.1037/edu0000001), Method, final paragraph of the test description
+      before Results; printed article 107(3), 900-908
+    note: >-
+      Verified verbatim ("Internal consistency reliabilities, as measured by Cronbach's alpha, were .89 and .77 for the slope and graphing problems,
+      respectively"). The proposal's side note on the estimator is partly wrong and is corrected here: the paper says that in three of the FOUR
+      graph/slope comparisons equal variances were rejected and Welch-Satterthwaite was used for those. The headline 1-day test (80% SD 33% vs 64% SD 42%,
+      t(62) = 2.39, d = 0.42, 95% CI [0.07, 0.77]) has integer df and is not one of the Welch tests. Numbers themselves match. The alphas are
+      per problem kind and do not carry to a chess/typing composite.
+
+KPa_intuitive:
+  estimand.reliability:
+    status: corrected
+    value: >-
+      not established. The secondary source (Bao & Redish) gives only the item shares (90% correct on the physics-worded sphere item; 54% correct and
+      36% choosing "the upward force on the elevator by the cables is greater than the downward force due to gravity" on the everyday elevator item) and
+      no reliability. The primary paper (Steinberg & Sabella 1997, Phys Teach 35, 150-155) full text was not obtained, so whether it reports one is unknown.
+    locator: >-
+      Bao & Redish, arXiv physics/0207069, pp. 5-6 (passage begins at the foot of p. 5; the 54% and 36% figures are on p. 6). UMD PERG abstract pages for
+      Steinberg & Sabella (physics.umd.edu/perg/papers/sabella/mcpaper.htm, aapt97/mcoep.htm) state no reliability.
+    note: >-
+      Locator corrected from "p. 5" to pp. 5-6. This is an absence, not a value: the field must stay missing/not established. The remark that one
+      ungraded item has no internal-consistency figure is reasoning, not source.
+
+KPg_gap:
+  estimand.unit:
+    status: confirmed
+    value: >-
+      Per subject: a categorical coded answer per question set; context-dependence results are counts of subjects by answer pattern (Table 2: of 18
+      responding subjects, 6 same, 12 different, "67% of subjects said forces were different in isomorphic tube and string situations"). In the
+      quasi-replication the unit is a per-subject meaning deviation score, the number of sets (out of 10) on which responses did not match a meaning's allowed responses.
+    locator: diSessa, Gillespie & Esterly (2004), Cognitive Science 28, 843-900, section 6.1.1 and Table 2 (pp. 873-874); section 5.1 (p. 868)
+    note: Verified in text, Table 2 counts and 5.1 definition match.
+  estimand.reliability:
+    status: corrected
+    value: >-
+      Intercoder agreement: two coders independently coded a representative 6 subjects (two each elementary, middle, high school) on the first 10 question sets
+      (the quasi-replication): 99.4% on existence and comparison codes (158/159), 98% on codes used in mapping to I&V models (265/270), 94% on all codes
+      (286/293). No kappa. The sample covers only the quasi-replication sets; the string and tube sets (13 and 14) lie outside it. No preschool subjects were included.
+    locator: diSessa et al. (2004), section 4.3 Coding (pp. 867-868; the reliability paragraph is on p. 868)
+    note: Figures verified. Locator widened to pp. 867-868 as section 4.3 starts on p. 867. The proposal's statement that tube/string are outside the checked sets is correct (Sets 13, 14).
+  estimand.controls:
+    status: confirmed
+    value: >-
+      No statistical controls; descriptive analysis. Coding rules: final response coded when a subject changed their mind; earlier coding may be imported into
+      adjacent sets when the subject said so (4.3). Analysis concentrates on elementary, middle and high school subjects, setting preschool aside as
+      uncertain to code (5.1, pp. 869-870). Not every subject was asked every extension question (6.1.1).
+    locator: diSessa et al. (2004), sections 4.3 (pp. 867-868), 5.1 (pp. 869-870), 6.1.1 (p. 873)
+    note: >-
+      Verified. The wording "no statistical controls" is the verifier-confirmed absence in the sections read (4.2 to 6.1.2), not a quote.
+  estimand.estimator:
+    status: confirmed
+    value: >-
+      Counts and proportions of subjects per response category by age group and Gravity-and-Other group (Table 2). Only inferential test, in the
+      quasi-replication: two-tailed z-test of the difference of two population proportions (subjects matching any I&V meaning within the 20% allowance, vs I&V),
+      p < 1e-7, or p < 1e-5 without preschool. Authors: "very crude statistics". Context-dependence results carry no agreement index or test statistic.
+    locator: diSessa et al. (2004), section 5.1 (p. 870); section 6.1.1 and Table 2 (pp. 873-874)
+    note: >-
+      Verified (p. 870). DOI note confirmed: the PDF prints doi:10.1016/j.cogsci.2004.05.003. The claim of no test in 6.1.1 holds for the sections read; later sections not checked.
+
+LA_diff:
+  estimand.reliability:
+    status: confirmed
+    value: >-
+      not reported in source. The meta-analysis neither reports nor corrects for reliability of the included tests in d_av. Section 5: "most of the original
+      studies included here did not report corrected estimates or sufficient information to correct for potentially biased effects" and the reported effect
+      sizes "are probably underestimations".
+    locator: Breuer, Scherndl & Ortner (2023), R Soc Open Sci 10, 220456 (PMC10154931), section 5 Implications and limitations
+    note: >-
+      Quotes checked verbatim against the PMC HTML. Every use of "reliab" in the article was reviewed: only inter-rater ICCs for screening/extraction and
+      generic mentions; no test reliability. The proposal's "section 4 mentions item reliability in passing" is correct.
+
+LA_r:
+  estimand.population_age:
+    status: rejected
+    value: no value proposed; field stays missing
+    locator: Rodriguez (2003), JEM 40(2), 163-184
+    note: The proposal says "not established" from an abstract only; an unread source supports no value. Honest statement, but nothing to fill.
+  estimand.timing_lag:
+    status: rejected
+    value: no value proposed; field stays missing
+    locator: Rodriguez (2003), abstract
+    note: As above.
+  harness.mismatches[2].source:
+    status: rejected
+    value: no value proposed; the source side of the mismatch stays unknown
+    locator: Rodriguez (2003), abstract
+    note: As above.
+
+LF_rt:
+  estimand.population_age:
+    status: rejected
+    value: no value proposed; field stays missing
+    locator: Logan (1988); Rickard (1997); abstracts only
+    note: Full texts not read, so no value is supported.
+  estimand.reliability:
+    status: rejected
+    value: no value proposed; field stays missing
+    locator: as population_age
+    note: As above.

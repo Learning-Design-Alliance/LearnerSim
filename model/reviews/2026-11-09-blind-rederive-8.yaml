@@ -1,0 +1,289 @@
+# Blind band re-derivation, 8 clauses (PLAYBOOK 4.4). Brief: main session, 2026-11-09.
+# Inputs read: PLAYBOOK.md 4.4; working copy bx-rederive/ clean excerpts (INDEX, LD_low, M3_right_hub, N1_low,
+# P2-SC, P2_self_concept); web-search result snippets; and, in round 2, the primary sources listed per block.
+# Prior written and committed first: out/ledger/prior-blind-rederive-8-1109.json (in an earlier commit); it stands unchanged.
+#
+# Round 1 (first commit of this file): no primary reachable (proxy CONNECT 403 / hosts outside the allowed domains);
+# all 8 SOURCE-UNREACHABLE with provisional bands computed from the excerpt's quoted numbers.
+# Round 2 (this revision, after the coordinator reported the network open):
+#   - Smith & Karpicke 2014: full PDF, learninglab.psych.purdue.edu (200). Read Tables 1, 3, 6, 9, 10, Exps 1-4 text.
+#   - Centola et al. 2018: accepted manuscript, openaccess.city.ac.uk (200); supplementary materials and the authors'
+#     complete per-round data file linked from the manuscript ("Centola-Becker-Baronchelli_Complete-Data.pdf"),
+#     ndg.asc.upenn.edu (200 over https).
+#   - Becker et al. 2017: pmc.ncbi.nlm.nih.gov returned HTTP 200 but the body is a reCAPTCHA bot check ("Checking
+#     your browser"), no article text. Treated as a refusal and reported. The brief forbids routing a refusal through
+#     another address for the same resource, so I did not use the Europe PMC REST API the coordinator suggested or the
+#     UCL Discovery copy. The coordinator or a human can make that call.
+#   - Moller et al. 2009: acuresearchbank.acu.edu.au (200) holds metadata only (DSpace API: no bundles, no file);
+#     pure.mpg.de returned 403 (refusal, reported, not routed around). No other open-access copy found by search.
+# Provisional bands that changed in round 2: N1_low.dir [0, 0.33] -> [0, 0.08]; N1_low.size [0, 0.25] -> [0, 0.09].
+# Confirmed unchanged: LD_low.dir [-0.47, 0.28]. Still provisional (source unreachable): M3_right_hub.dir, and the
+# four P2 clauses.
+# Round 3 (this revision): David uploaded the two unreachable papers as local PDFs (read in place, not copied into the
+# repository): Becker, Brackbill & Centola 2017 PNAS (full article incl. Fig. 1C) and Moller, Pohlmann, Koller & Marsh
+# 2009 RER (40 pp., JSTOR copy). M3_right_hub.dir and the four P2 clauses re-derived from them. Every block now carries
+# claim_type (direction against a named null, size, or no-effect) so the band is filed under the right clause kind.
+# Provisional bands vs round 3: M3 (-inf, 0) -> [-0.36, -0.12]; P2 x4 [0.05, 0.15] confirmed unchanged.
+# No model, simulator, run or base value was seen in any round. The excerpt 'band' lines are the registry's current
+# bands, not model output.
+- key: LD_low.dir
+  clause: "In a low-success regime, recall practice shows no reliable advantage over recognition practice."
+  claim_type: |
+    NO-EFFECT claim (null value d = 0, short-answer minus multiple-choice). File the band below as an equivalence band
+    on the no-effect clause, not as a direction band: it straddles 0 by design. The key is named .dir, but the text
+    claims "no reliable advantage", so a direction band cannot represent it.
+  verdict: RE-DERIVED
+  band: [-0.47, 0.28]
+  units: "Cohen's d, short-answer minus multiple-choice practice, final short-answer test 1 week later, collapsed over question type"
+  provisional_band_round1: [-0.47, 0.28]
+  changed_from_provisional: false
+  from:
+    source: "Smith, M. A., & Karpicke, J. D. (2014). Retrieval practice with short-answer, multiple-choice, and hybrid tests. Memory, 22(7), 784-802. doi:10.1080/09658211.2013.831454"
+    locator: "Table 10, p. 798 ('Effect size d for the retrieval practice conditions compared to one another for all four experiments and overall', column SA-MC; 95% CI in brackets; random-effects overall per p. 797, Cumming 2012)"
+    printed: "SA-MC: Exp1 -0.37 [-1.09, 0.35]; Exp2 0.08 [-0.56, 0.72]; Exp3 -0.07 [-0.65, 0.51]; Exp4 0.40 [-0.07, 0.87]; Overall 0.07 [-0.24, 0.38]"
+  arithmetic: |
+    Text extraction drops the minus glyphs, so each sign was recovered from the CI midpoint ((lo+hi)/2 = d) and checked
+    against direction: Exp1 (-1.09+0.35)/2 = -0.37; Exp2 (-0.56+0.72)/2 = 0.08; Exp3 (-0.65+0.51)/2 = -0.07;
+    Exp4 (-0.07+0.87)/2 = 0.40 (the SA advantage the abstract reports, which confirms the column is SA minus MC).
+    Low-success regime = Exps 1-3. The paper says (p. 795) that Exp 4 'more closely equated initial retrieval success'
+    (pilot 89% MC vs 83% SA), and its initial gaps in Exps 1-3 are 42, 32 and 13 points (verbatim) and 44, 46 and 37 (inference).
+    So the printed overall (which includes Exp 4) is not the estimand. No Exps 1-3 pool is printed; pooled from Table 10:
+    SE_i = (hi - lo)/(2*1.959964): 0.3673537, 0.3265366, 0.2959238; w_i = 7.4102216, 9.3785617, 11.4193189; W = 28.2081022.
+    d = -0.0989379; SE = 0.1882838; Q = 0.8543 on 2 df, tau^2 = 0, so random-effects = fixed-effect.
+    95% CI [-0.4679674, 0.2700917] -> rounded once outward: [-0.47, 0.28].
+  note: |
+    The no-effect clause gets an equivalence band, and the source certifies only about +/-0.4 d. Primary checked: the
+    provisional band holds unchanged. Declared mismatches:
+    (1) d uses an SD the paper does not report, so no conversion to proportion correct is made.
+    (2) Initial success was unmatched (Table 1: Exp 1 initial SA .39/.35 vs MC .81/.79; Table 3: Exp 2 SA .58 vs MC .90 verbatim).
+    (3) Final test is short-answer.
+    (4) Purdue undergraduates (N = 80, 100, 48), age not reported.
+    (5) Exp 3: format x question-type interaction, F(1,46) = 13.86; MC better on inference, F(1,46) = 3.97, p = .05; d collapses over question type.
+    (6) The fixed-effect pool of three d values is the deriver's, not the authors'.
+  written_by: 'agent:blind band re-deriver (branch a working branch)'
+  written_at: "2026-11-09T21:35:36Z"
+  blind: true
+  read_level: "FULL (primary PDF: Tables 1, 3, 6, 9, 10; Exps 1-4 text)"
+
+- key: M3_right_hub.dir
+  clause: "When the central source is right, revision lowers group error."
+  claim_type: |
+    DIRECTION claim, null value 0 (no change in the group mean's normalised error from round 1 to round 3). The band
+    lies wholly below 0.
+  verdict: RE-DERIVED
+  band: [-0.36, -0.12]
+  units: "change in normalised error of the group mean (SD units of the question's independent estimates), round 3 minus round 1, centralized networks, centre toward truth, averaged over 12 trials"
+  band_alt_percent: [-0.65, -0.21]
+  provisional_band_round1: ["-inf", 0]
+  changed_from_provisional: true
+  from:
+    source: "Becker, J., Brackbill, D., & Centola, D. (2017). Network dynamics of social influence in the wisdom of crowds. PNAS, 114(26), E5070-E5076. doi:10.1073/pnas.1615978114 (uploaded PDF)"
+    locator: "p. E5072 Fig. 1C ('Total change from round 1 to round 3 with bootstrapped 95% error bars'), bar 'Centralized Toward Truth', mean (green); Results p. E5074 text"
+    printed: "text: error of the group mean 0.56 SD -> 0.32 SD, 43% lower, n = 12 trials, P < 0.01, Wilcoxon signed rank; median 0.70 -> 0.36 SD (-48%), n = 12, P < 0.01. Fig. 1C: bar about -0.24 with a bootstrapped 95% error bar (no numeric interval in the text)"
+  arithmetic: |
+    No numeric interval is printed, so the bootstrap bar was read from Fig. 1C, page rendered at 600 dpi.
+    Axis calibration from the tick centres: 0.0 at y = 414.5 px, -0.4 at y = 733.5 px, so 319 px per 0.4 = 797.5 px/unit.
+    Mean bar bottom edge (centre of border) y = 604.5 -> -(604.5-414.5)/797.5 = -0.2382. This matches the text's 0.32 - 0.56 = -0.24,
+    which validates the reading.
+    Error-bar line ends: top y = 507 -> -(507-414.5)/797.5 = -0.1160; bottom y = 701 -> -(701-414.5)/797.5 = -0.3592.
+    Reading precision: about +/-0.003, from the stroke end caps (about 2 px) and 1.25e-3 units per px.
+    Band [-0.3592, -0.1160], rounded once away from the null (0): [-0.36, -0.12]. It excludes 0.
+    As a percent of the round-1 error (0.56 SD): -0.3592/0.56 = -0.6414, -0.1160/0.56 = -0.2071 -> [-0.65, -0.21].
+    This is approximate: it divides the interval of a difference by a point value, and the paper's -43% is the
+    'percent change' statistic defined in its SI.
+  note: |
+    Changed from the round-1 sign band (-inf, 0); the bar gives a finite upper bound of -0.12.
+    Declared mismatches:
+    (1) Figure-read interval, not a printed number.
+    (2) Toward/away is defined post hoc by the central node's initial estimate. It includes cases where the hub was less
+        accurate but on the other side of truth from the group mean (p. E5074), so 'the central source is right' in the
+        clause is broader in the source than its wording.
+    (3) 12 trials; online participants recruited "from the World Wide Web" (1,360 total; ages not given); estimation tasks.
+    (4) Median: bar about -0.23, error bar read y 495-707 -> [-0.37, -0.10]; not the clause's estimand.
+  written_by: 'agent:blind band re-deriver (branch a working branch)'
+  written_at: "2026-11-09T21:35:36Z"
+  blind: true
+  read_level: "FULL (uploaded PDF; Fig. 1C read at 600 dpi)"
+
+- key: N1_low.dir
+  clause: "A committed minority below about 25% of the group fails to overturn an established naming convention."
+  claim_type: |
+    DIRECTION claim against a threshold, null value 0.5: "fails to overturn" means final adoption by the uncommitted
+    stays below the paper's own success line (>50% of the noncommitted, Fig. 2 caption). The band [0, 0.08] excludes 0.5.
+    It is not a no-effect claim in the sense of 'adoption = 0'. The source shows nonzero converts (peak 24%, final up to 8%),
+    and the clause does not claim the minority has no influence. If the registry still files it as no-effect, the null
+    is 0.5 and [0, 0.08] is the region the source places the outcome in; the numbers do not change.
+  verdict: RE-DERIVED
+  band: [0, 0.08]
+  units: "final-round share of noncommitted players using the alternative name, per below-threshold trial (range across the five trials)"
+  provisional_band_round1: [0, 0.33]
+  changed_from_provisional: true
+  from:
+    source: "Centola, D., Becker, J., Brackbill, D., & Baronchelli, A. (2018). Experimental evidence for tipping points in social convention. Science, 360(6393), 1116-1119. doi:10.1126/science.aas8827 (accepted manuscript, City Research Online); plus the authors' 'Complete time series data for established and alternative convention adoption in 10 trials', linked from the manuscript"
+    locator: "manuscript Results ('on average only 6% ... by the final round'; success = >50% of noncommitted, Fig. 2 caption); data file, last round of trials 1, 3, 5, 7, 9 (cm_count/N = 4/20, 4/21, 6/29, 5/26, 5/30)"
+    printed: "final-round adoption_alternative: trial 1 (C .200, round 41) 0.00%; trial 3 (C .190, round 30) 6.67%; trial 5 (C .207, round 42) 8.00%; trial 7 (C .192, round 52) 5.26%; trial 9 (C .167, round 44) 0.00%. Peak in any round: 18.75%, 21.43%, 23.81%, 19.05%, 13.04%"
+  arithmetic: |
+    Range across the five below-threshold trials of the final-round share: min 0.0000, max 0.0800 -> [0, 0.08] (printed
+    to two decimals of a percent; no rounding needed). It excludes 0.5, the paper's success criterion (>50%), in every
+    trial. Even the peak in any round (max 0.2381) stays below 0.5.
+  note: |
+    Changed from the round-1 provisional [0, 0.33], which was a worst-case bound from the printed mean. The data file gives
+    the actual per-trial values. A band this narrow is the observed range of 5 trials. If the clause is meant only as 'fails to
+    overturn', the peak-over-rounds range [0, 0.24] is the looser alternative the source also supports. Declared mismatches:
+    online adults (AGE: OFF); naming game; 5 trials; observed C spans 16.7%-20.7%, so nothing between 21% and 25% is observed;
+    shares are of noncommitted players who played that round (the denominator varies by round). The paper's text says each
+    convert 'eventually reverted', but three of the five trials end with nonzero final-round adoption (6.67%, 8.00%, 5.26%).
+  written_by: 'agent:blind band re-deriver (branch a working branch)'
+  written_at: "2026-11-09T21:35:36Z"
+  blind: true
+  read_level: "FULL (manuscript, SM, authors' per-round data file)"
+
+- key: N1_low.size
+  clause: "Below the tipping point, final adoption of the alternative among uncommitted members stays under 0.2 (observed mean 6%)."
+  claim_type: |
+    SIZE claim (an upper bound: mean final adoption < 0.2), not a no-effect claim. No null value is excluded. The band is
+    the source's 95% interval for the mean, and the clause's 0.2 lies above it.
+  verdict: RE-DERIVED
+  band: [0, 0.09]
+  units: "mean over the five below-threshold trials of the final-round adoption share"
+  provisional_band_round1: [0, 0.25]
+  changed_from_provisional: true
+  from:
+    source: "Centola et al. 2018, Science 360:1116-1119 (accepted manuscript) and the authors' complete per-round data file"
+    locator: "data file, last round of trials 1, 3, 5, 7, 9; manuscript Results ('on average only 6% ... by the final round')"
+    printed: "final-round shares 0.0000, 0.0667, 0.0800, 0.0526, 0.0000"
+  arithmetic: |
+    mean = (0 + 0.0667 + 0.08 + 0.0526 + 0)/5 = 0.03986; SD = 0.0376549; SE = 0.0376549/sqrt(5) = 0.0168398;
+    t(4, .975) = 2.7764451; 95% CI = 0.03986 -/+ 0.0467544 = [-0.0068947, 0.0866147]; floored at 0 (a proportion);
+    upper rounded once upward: [0, 0.09]. Upper bound < 0.2, so the clause holds on the source's own data.
+  note: |
+    ERROR CAUGHT: the printed '6%' is not the final-round mean. The authors' data give a final-round mean of 3.99%. The 6%
+    matches the mean over all rounds per trial (per-trial all-round means 0.0489, 0.0750, 0.1035, 0.0464, 0.0279; grand
+    mean 0.06035) and nearly matches the last-3-rounds mean (0.0595). So either the paper's sentence ('by the final round')
+    describes a different average, or the published text and the data file disagree. The excerpt's estimand ('mean over the five
+    below-threshold trials of the final-round adoption share (6%)') and the clause's '(observed mean 6%)' pair a
+    final-round label with the all-rounds number. Pick one estimand:
+    - final round: band [0, 0.09] (mean 0.0399);
+    - all rounds: mean 0.06035, SD 0.0294087, SE 0.0131520, CI [0.0238344, 0.0968658] -> [0.02, 0.10].
+    Both upper bounds are under 0.2. Changed from the round-1 provisional [0, 0.25] (a worst-case bound). Mismatches as for
+    N1_low.dir; n = 5 trials.
+  written_by: 'agent:blind band re-deriver (branch a working branch)'
+  written_at: "2026-11-09T21:35:36Z"
+  blind: true
+  read_level: "FULL (manuscript, SM, authors' per-round data file)"
+
+- key: P2-SC.dir
+  clause: "Maths and verbal self-concepts correlate near zero to weakly positive despite highly correlated achievements."
+  claim_type: |
+    DIRECTION claim, null value r = 0. As worded, the clause mostly bounds the magnitude ('near zero to weakly positive').
+    The part a band can test as a direction is r(SC_maths, SC_verbal) > 0, and the CI excludes 0. A second direction,
+    r(SC) < r(Ach), with null difference 0, is supported: .10 [.05, .15] vs .67 [.64, .70], intervals far apart. It is not
+    banded here because the key scores only r(SC).
+  verdict: RE-DERIVED
+  band: [0.05, 0.15]
+  units: "Pearson r, math with verbal self-concept, random-effects mean over 69 data sets (observed, uncorrected)"
+  provisional_band_round1: [0.05, 0.15]
+  changed_from_provisional: false
+  from:
+    source: "Moller, J., Pohlmann, B., Koller, O., & Marsh, H. W. (2009). A meta-analytic path analysis of the internal/external frame of reference model of academic achievement and academic self-concept. Review of Educational Research, 79(3), 1129-1167. doi:10.3102/0034654309337522 (uploaded PDF)"
+    locator: "Table 3, p. 1148 (random effects, row All samples, MSelf-VSelf); Table 6, p. 1150; Table 7, p. 1151; Table 5, p. 1150; text p. 1152 ('Years in school')"
+    printed: "MSelf-VSelf all samples (k = 69, N = 125,308): Q 123.61***, E .10 (PV .03), r .10 (95% CI .05-.15); except PISA (k = 43, N = 67,726): r .11 (.05-.17). MAch-VAch r .67 (.64-.70). Table 6: tests .14 (.08-.20), grades .05 (.00-.12). Table 7: SDQ I .22 (.15-.29), SDQ II .11 (.08-.14), SDQ III -.03 (-.25-.19), cognitive -.03 (-.07-.01), self-efficacy .50 (.41-.59). Table 5: years in school Q = 6.96* (MSelf-VSelf). p. 1152: before Year 7 r = .27, Years 7-9 r = .01, beyond Year 9 r = .09 (no CI or k printed)"
+  arithmetic: |
+    Band = printed 95% CI [.05, .15]. It is printed to two decimals, so rounding away from the null is not possible without more
+    digits; used as printed. Excludes 0. The excerpt's quoted values all match Table 3 / 6 / 7 at the stated pages.
+  note: |
+    Significant heterogeneity (Q 123.61 on 68 df). The CI is for the mean, not a prediction interval. Instrument (Table 7)
+    and achievement-measure (Table 6) subgroups range from -.03 to .22 for self-concept measures (.50 for self-efficacy,
+    a different construct, where the paper says the I/E model fails). Publication year also moderates: older studies .19,
+    newer .03 (p. 1151). No correction for unreliability; mostly same-occasion; self-report.
+    Age moderator: Moller prints one. Years in school is a significant continuous moderator of the self-concept
+    correlation (Table 5, Q = 6.96, p < .05). Subgroup means on p. 1152: before Year 7 .27, Years 7-9 .01, beyond Year 9
+    .09. They have no CI, no k and no N, so no band can be derived for an age subgroup from this source. A model of
+    under-Year-7 learners would be an AGE mismatch against the pooled [.05, .15]: the printed .27 for that group lies above
+    the pooled interval.
+  written_by: 'agent:blind band re-deriver (branch a working branch)'
+  written_at: "2026-11-09T21:35:36Z"
+  blind: true
+  read_level: "FULL (uploaded PDF: Tables 3, 5, 6, 7; pp. 1148-1152, 1159)"
+
+- key: P2-SC.size
+  clause: "r(SC_maths, SC_verbal) lies between -.05 and .25."
+  claim_type: |
+    SIZE claim (an interval for r), not a no-effect claim and not a direction claim. It needs no null excluded. The band
+    is the source's 95% CI for the pooled mean.
+  verdict: RE-DERIVED
+  band: [0.05, 0.15]
+  band_alt_range_across_instruments: [-0.03, 0.22]
+  units: "Pearson r, as P2-SC.dir"
+  provisional_band_round1: [0.05, 0.15]
+  changed_from_provisional: false
+  from:
+    source: "Moller, J., Pohlmann, B., Koller, O., & Marsh, H. W. (2009). A meta-analytic path analysis of the internal/external frame of reference model of academic achievement and academic self-concept. Review of Educational Research, 79(3), 1129-1167. doi:10.3102/0034654309337522 (uploaded PDF)"
+    locator: "Table 3, p. 1148 (random effects, row All samples, MSelf-VSelf); Table 6, p. 1150; Table 7, p. 1151; Table 5, p. 1150; text p. 1152 ('Years in school')"
+    printed: "MSelf-VSelf all samples (k = 69, N = 125,308): Q 123.61***, E .10 (PV .03), r .10 (95% CI .05-.15); except PISA (k = 43, N = 67,726): r .11 (.05-.17). MAch-VAch r .67 (.64-.70). Table 6: tests .14 (.08-.20), grades .05 (.00-.12). Table 7: SDQ I .22 (.15-.29), SDQ II .11 (.08-.14), SDQ III -.03 (-.25-.19), cognitive -.03 (-.07-.01), self-efficacy .50 (.41-.59). Table 5: years in school Q = 6.96* (MSelf-VSelf). p. 1152: before Year 7 r = .27, Years 7-9 r = .01, beyond Year 9 r = .09 (no CI or k printed)"
+  arithmetic: |
+    Band = printed CI [.05, .15]. The clause's [-.05, .25] is .10 wider on each side. Alternative: the printed range of
+    subgroup means across self-concept instruments (Table 7, excluding self-efficacy): -.03 (SDQ III, cognitive) to .22
+    (SDQ I) -> [-0.03, 0.22]. That is a range across conditions; use it only if the model's estimand is a single
+    population of unspecified instrument rather than the pooled mean.
+  note: |
+    Same estimand as P2_self_concept.size. Mismatches as P2-SC.dir.
+    Age moderator: Moller prints one. Years in school is a significant continuous moderator of the self-concept
+    correlation (Table 5, Q = 6.96, p < .05). Subgroup means on p. 1152: before Year 7 .27, Years 7-9 .01, beyond Year 9
+    .09. They have no CI, no k and no N, so no band can be derived for an age subgroup from this source. A model of
+    under-Year-7 learners would be an AGE mismatch against the pooled [.05, .15]: the printed .27 for that group lies above
+    the pooled interval.
+  written_by: 'agent:blind band re-deriver (branch a working branch)'
+  written_at: "2026-11-09T21:35:36Z"
+  blind: true
+  read_level: "FULL (uploaded PDF: Tables 3, 5, 6, 7; pp. 1148-1152)"
+
+- key: P2_self_concept.dir
+  clause: "Maths and verbal self-concepts correlate near zero to weakly positive despite highly correlated achievements."
+  claim_type: "DIRECTION claim, null value r = 0, as P2-SC.dir."
+  verdict: RE-DERIVED
+  band: [0.05, 0.15]
+  units: "Pearson r, as P2-SC.dir"
+  provisional_band_round1: [0.05, 0.15]
+  changed_from_provisional: false
+  from:
+    source: "Moller, J., Pohlmann, B., Koller, O., & Marsh, H. W. (2009). A meta-analytic path analysis of the internal/external frame of reference model of academic achievement and academic self-concept. Review of Educational Research, 79(3), 1129-1167. doi:10.3102/0034654309337522 (uploaded PDF)"
+    locator: "Table 3, p. 1148 (random effects, row All samples, MSelf-VSelf); Table 6, p. 1150; Table 7, p. 1151; Table 5, p. 1150; text p. 1152 ('Years in school')"
+    printed: "MSelf-VSelf all samples (k = 69, N = 125,308): Q 123.61***, E .10 (PV .03), r .10 (95% CI .05-.15); except PISA (k = 43, N = 67,726): r .11 (.05-.17). MAch-VAch r .67 (.64-.70). Table 6: tests .14 (.08-.20), grades .05 (.00-.12). Table 7: SDQ I .22 (.15-.29), SDQ II .11 (.08-.14), SDQ III -.03 (-.25-.19), cognitive -.03 (-.07-.01), self-efficacy .50 (.41-.59). Table 5: years in school Q = 6.96* (MSelf-VSelf). p. 1152: before Year 7 r = .27, Years 7-9 r = .01, beyond Year 9 r = .09 (no CI or k printed)"
+  arithmetic: "Derived once under P2-SC.dir and applied here: printed CI [.05, .15]."
+  note: |
+    Estimand: identical to P2-SC (same unit, estimator, contrast, locator). The two excerpts differ only in their age notes.
+    Source of this excerpt's age note 'below Year 7 about .23-.27': the .27 is Moller p. 1152 ('before Year 7, r = .27',
+    years-in-school moderator, no CI). The .23 is not in Moller 2009. No MSelf-VSelf value of .23 appears in Tables 3-8
+    or the text; .23 appears only in unrelated cells (Table 7 VAch-MSelf SDQ I upper CI .23; Table 8 SDQ2 path -.23).
+    So the lower end of '.23-.27' comes from elsewhere (another source or a note), and this source does not support it.
+    Timing: 'same time' in most data sets (p. 1159) confirmed as the excerpt states.
+    Age moderator: Moller prints one. Years in school is a significant continuous moderator of the self-concept
+    correlation (Table 5, Q = 6.96, p < .05). Subgroup means on p. 1152: before Year 7 .27, Years 7-9 .01, beyond Year 9
+    .09. They have no CI, no k and no N, so no band can be derived for an age subgroup from this source. A model of
+    under-Year-7 learners would be an AGE mismatch against the pooled [.05, .15]: the printed .27 for that group lies above
+    the pooled interval.
+  written_by: 'agent:blind band re-deriver (branch a working branch)'
+  written_at: "2026-11-09T21:35:36Z"
+  blind: true
+  read_level: "FULL (uploaded PDF: Tables 3, 5, 6, 7, 8; pp. 1148-1152, 1159)"
+
+- key: P2_self_concept.size
+  clause: "r(SC_maths, SC_verbal) lies between -.05 and .25."
+  claim_type: "SIZE claim, as P2-SC.size."
+  verdict: RE-DERIVED
+  band: [0.05, 0.15]
+  band_alt_range_across_instruments: [-0.03, 0.22]
+  units: "Pearson r, as P2-SC.dir"
+  provisional_band_round1: [0.05, 0.15]
+  changed_from_provisional: false
+  from:
+    source: "Moller, J., Pohlmann, B., Koller, O., & Marsh, H. W. (2009). A meta-analytic path analysis of the internal/external frame of reference model of academic achievement and academic self-concept. Review of Educational Research, 79(3), 1129-1167. doi:10.3102/0034654309337522 (uploaded PDF)"
+    locator: "Table 3, p. 1148 (random effects, row All samples, MSelf-VSelf); Table 6, p. 1150; Table 7, p. 1151; Table 5, p. 1150; text p. 1152 ('Years in school')"
+    printed: "MSelf-VSelf all samples (k = 69, N = 125,308): Q 123.61***, E .10 (PV .03), r .10 (95% CI .05-.15); except PISA (k = 43, N = 67,726): r .11 (.05-.17). MAch-VAch r .67 (.64-.70). Table 6: tests .14 (.08-.20), grades .05 (.00-.12). Table 7: SDQ I .22 (.15-.29), SDQ II .11 (.08-.14), SDQ III -.03 (-.25-.19), cognitive -.03 (-.07-.01), self-efficacy .50 (.41-.59). Table 5: years in school Q = 6.96* (MSelf-VSelf). p. 1152: before Year 7 r = .27, Years 7-9 r = .01, beyond Year 9 r = .09 (no CI or k printed)"
+  arithmetic: "As P2-SC.size: printed CI [.05, .15]; alternative range across self-concept instruments [-0.03, 0.22]."
+  note: "Same estimand as P2-SC.size. The age-note difference and the provenance of '.23-.27' are under P2_self_concept.dir."
+  written_by: 'agent:blind band re-deriver (branch a working branch)'
+  written_at: "2026-11-09T21:35:36Z"
+  blind: true
+  read_level: "FULL (uploaded PDF: Tables 3, 5, 6, 7; pp. 1148-1152)"

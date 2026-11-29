@@ -1,0 +1,792 @@
+# Mapping-record fill, batch 5 (PLAYBOOK 4.1). 2026-11-06.
+# Written from the SOURCE papers and the harness CODE only. targets.yaml is NOT edited; a person or the main
+# session copies these values in. Missing fields taken from `python3 target_registry.py --provisional`.
+# read_level: FULL (full text of the source read), ABSTRACT (abstract only), SECONDARY, CODE.
+# "not reported in source" = the full text was checked and is silent.
+# Copies read (working copy, not committed):
+#   Marsh, Luedtke, Nagengast, Trautwein, Abduljabbar, Abdelfattah & Jansen 2015, Learning and Instruction 35,
+#     16-32, doi 10.1016/j.learninstruc.2014.08.005: accepted manuscript, ACU Research Bank
+#     (hdl 20.500.14802/12965). Page numbers below are the manuscript's printed page numbers. The manuscript
+#     copy carries NO tables (Tables 1-4 and the Supplemental Materials were not in it), so every number below
+#     is one quoted in the running text.
+#   Wan, Lauermann, Bailey & Eccles 2021, Psychol Bull 147(9) 867-889, doi 10.1037/bul0000340: PsyArXiv
+#     preprint osf.io/uwtkg (may differ from the published version). Page numbers = the preprint's running-head
+#     page numbers. Supplemental Tables S2-S10 NOT read (not in the preprint file).
+#   Moeller et al. 2009 (RER 79(3)) and 2020: NOT read (closed); every value from them in the record is secondary.
+#   Van Yperen, Blaga & Postmes 2014, PLoS ONE 9(4) e93594, doi 10.1371/journal.pone.0093594: Europe PMC
+#     full-text XML, PMC3974764 (main text and Tables 1-7; Appendices S1-S3 NOT read). No page numbers in this
+#     copy; locators are section and table names.
+#   Baker, Corbett, Koedinger & Wagner 2004, CHI 2004 383-390, "Off-task behavior in the cognitive tutor
+#     classroom: when students 'game the system'": the CHI paper PDF (hci.rwth-aachen.de mirror), 8 pp.
+# Code read: explore_selfconcept.py (stats, observed, wave, main), score_v8f.py:45, score_v8g_c3.py:24-27,61-62,
+#   116, score_v8h.py:113-116, patterns.py:586-597 (g1_reported), 604-627 (v5b_patterns), 2227-2273, 2316,
+#   2342-2343, world.py:360-377, 526, 1308-1309, 1760-1790 (behav draw), 2500-2562 (test_score).
+
+# ------------------------------------------------------------------------------------------------------------
+# Common to the three DC keys (Marsh et al. 2015). Values repeated per key so each key stands alone.
+# ------------------------------------------------------------------------------------------------------------
+
+DC3_far_ratio:
+  source.locator:
+    value: >-
+      Study 1 sec. 6.2 "DCT extension to include five domains", p. 11 (five-domain SEM, no control: matching
+      Mn = .700, SE .026; far Mn = -.080, SE .010); Study 2 sec. 9.2.2 "DCT extension to include six domains",
+      p. 20 (self-concept, no control: matching Mn = .587, SE .028; far Mn = -.055, SE .010). The band's points
+      -.11 (S1) and -.09 (S2) are ratios computed from these means (-.080/.700 = -.114; -.055/.587 = -.094);
+      the paper prints no ratio.
+    locator: "Marsh et al. 2015 accepted manuscript pp. 11, 20"
+    read_level: FULL
+  source.read_level:
+    value: "FULL (accepted manuscript text; Table 2 and Table 4, which hold the individual paths, are not in the copy read)"
+    locator: "ACU Research Bank copy, hdl 20.500.14802/12965"
+    read_level: FULL
+  estimand.unit:
+    value: >-
+      Ratio (dimensionless) of the mean far cross-path coefficient to the mean matching path coefficient,
+      computed by us from the paper's means; the paths are SEM path coefficients from grades to latent
+      self-concept. Whether they are standardised is not stated in the running text read (the tables are not
+      in the copy).
+    locator: "pp. 11, 20; derivation is ours (K14 line 295 'derived')"
+    read_level: FULL
+  estimand.instrument:
+    value: >-
+      Self-concept: Study 1 three items per subject, strictly parallel wording ("I am good in [subject]"),
+      4-point Likert; Study 2 two pure self-concept items plus one homework item cross-loading on self-concept
+      and self-efficacy, 4-point Likert. Achievement: grades on the midterm report card (both studies), coded
+      so high = better.
+    locator: "Study 1 sec. 4.1.2 Measures, p. 8; Study 2 sec. 8.1.1 Measures, pp. 16-17"
+    read_level: FULL
+  estimand.reliability:
+    value: >-
+      Self-concept: Study 1 coefficient alpha .79 < alpha < .85 for all five domains; Study 2 self-concept
+      reliability not reported in source (only the cognitive-ability control's KR-20 .92). Grades: reliability
+      not reported in source. Self-concept enters as a latent factor (measurement error modelled).
+    locator: "p. 8 (Study 1 Measures); pp. 16-17 (Study 2 Measures)"
+    read_level: FULL
+  estimand.timing_lag:
+    value: >-
+      Questionnaire "near the end of the school year" (both studies; Study 1 a 45-min session); achievement =
+      midterm report-card grades, used "as an indicator of prior achievement". So grades precede self-concept
+      by roughly the second half of a school year; the exact lag is not reported in source.
+    locator: "p. 8 (sec. 4.1.1-4.1.2); pp. 16-17 (sec. 8.1, 8.1.1)"
+    read_level: FULL
+  estimand.contrast:
+    value: >-
+      Within one multi-domain SEM: far cross-paths (achievement in a domain of the other group to self-concept;
+      verbal group vs math/science group, classified a priori) against the matching path (achievement to the
+      same domain's self-concept). Study 1: 5 subjects (German, English, second foreign language = verbal;
+      biology, maths = math/science), 12 far paths. Study 2: 6 subjects (German, English, history = verbal;
+      biology, physics, maths = math/science), 18 far paths.
+    locator: "sec. 6.2 p. 11; sec. 9.2.2 p. 20"
+    read_level: FULL
+  estimand.controls:
+    value: >-
+      The values used are from the models with NO control covariates. With controls (Study 1: home language,
+      gender, age, year in school; Study 2: gender, age, year, school track (two dummies), cognitive ability)
+      Study 1 means become matching .689, far -.073; Study 2 matching means smaller, near-far difference "nearly
+      the same" (control-model far mean for the six-domain model not printed in the text).
+    locator: "p. 8 and p. 11 (Study 1); p. 17 and pp. 20-21 (Study 2)"
+    read_level: FULL
+  estimand.estimator:
+    value: >-
+      Latent-variable SEM in Mplus 7.11, robust maximum likelihood (MLR), design-based correction for
+      non-independence of students within classes (not a multilevel model), FIML for missing data (coverage
+      94%), item-method factors for parallel wording and invariant loadings (CFA M3); means of path classes and
+      their SEs via Mplus "model constraint".
+    locator: "sec. 4.1.3 p. 8; sec. 5.1 p. 9; sec. 8.1.2 p. 17"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: "Self-concept latent (CFA factors); achievement observed (manifest grades)."
+    locator: "sec. 4.1.3 p. 8; sec. 5.1 pp. 9-10"
+    read_level: FULL
+  harness.statistic:
+    value: >-
+      explore_selfconcept.stats(tests, sc, cls)["DC3_far_ratio"]: for each taught domain j (maths, science,
+      verbal, history; world.TAUGHT), OLS with intercept of SC_j on all four z-scored domain test scores
+      (world.test_score: proportion correct on 40 fresh items, z-scored over the 1,500 learners); far = mean of
+      the two coefficients of the domains that are neither j nor FAMILY[j]; statistic = mean over the 4 domains
+      of (far_j / matching_j), i.e. a mean of per-domain ratios. Registered readout year1.observed: wave at day
+      180 (end of school year 1, before the summer), SC = z(z(beta) + N(0, sqrt(.15/.85))) i.e. observed at
+      reliability .85. One value per seed.
+    locator: "explore_selfconcept.py:70-81 (stats), 98-100 (observed), 37-44 (wave), 103-114 (main); score_v8f.py:45 (path year1.observed.<key>); world.py:363, 526"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: estimator (ratio construction)
+        source: "ratio of the MEAN far path to the MEAN matching path (our derivation from Mn values, pp. 11, 20)"
+        harness: "MEAN over domains of per-domain ratios far_j / matching_j"
+        handling: "declared mismatch: a mean of ratios differs from a ratio of means when matching paths vary by domain; no conversion applied"
+      - field: instrument (achievement measure)
+        source: "midterm report-card grades (p. 8, p. 16)"
+        harness: "end-of-year domain test scores (tests at the wave); grade-like readouts exist (observed_grades, observed_teacher_grade) but the registered path reads tests"
+        handling: "declared mismatch"
+      - field: timing_lag
+        source: "grades from the midterm report card, self-concept near the end of the year (prior achievement)"
+        harness: "test and self-concept read at the same moment (day 180)"
+        handling: "declared mismatch"
+      - field: observed_or_latent
+        source: "latent self-concept"
+        harness: "observed self-concept (noise at reliability .85, re-standardised)"
+        handling: "conversion not needed for this statistic: noise on the outcome only and a common rescaling of SC_j multiply every coefficient of one regression by the same factor, so the per-domain ratio is unchanged in expectation (code-level argument from explore_selfconcept.observed and ols)"
+      - field: contrast (domain set and near/far classification)
+        source: "5 (S1) or 6 (S2) school subjects in two groups (verbal vs math/science); 12 or 18 far paths"
+        harness: "4 domains in two FAMILY pairs (maths-science, verbal-history); each domain has 2 far domains; history is verbal-like in the harness and in S2's a priori grouping, but the paper reports history correlating as highly with physics as with German (p. 19)"
+        handling: "declared mismatch"
+      - field: estimator (model)
+        source: "latent SEM, MLR, design-based clustering correction"
+        harness: "OLS on z-scores pooled over classes, no clustering adjustment (affects SEs only in the source; point estimates compared)"
+        handling: "declared mismatch"
+      - field: unit (standardisation)
+        source: "standardisation of the path coefficients not stated in the text read"
+        harness: "coefficients on z-scored predictors and outcome"
+        handling: "declared mismatch (unverified: Table 2/4 not read)"
+      - field: population_age
+        source: "Study 1 ages 12-18 (M 14.24), Grades 7 and 10, Gymnasium; Study 2 M age 14.7, Grades 8-9, three tracks (pp. 8, 16)"
+        harness: "year-1 wave; simulated learners about 9.5 years old at day 180 (K14 harness notes; world.age)"
+        handling: "declared mismatch (age_status OFF)"
+      - field: controls
+        source: "no-control models"
+        harness: "no covariates"
+        handling: "matches"
+    locator: "as per item; code: explore_selfconcept.py:70-81, 98-100; score_v8f.py:45"
+    read_level: CODE
+
+DC3_near_ratio:
+  source.locator:
+    value: >-
+      Study 1 sec. 6.2 p. 11 (no control: matching Mn = .700, SE .026; near Mn = -.014, SE .017; "not
+      significantly different from zero"); Study 2 sec. 9.2.2 p. 20 (self-concept, no control: matching
+      Mn = .587, SE .028; near Mn = .048, SE .017). The band's points -.02 (S1) and +.08 (S2) are ratios computed
+      from these means (-.014/.700 = -.020; .048/.587 = .082); the paper prints no ratio. Four-subject subset
+      (maths, physics, German, English): near .086 (p. 21; its matching mean is not printed).
+    locator: "Marsh et al. 2015 accepted manuscript pp. 11, 20-21"
+    read_level: FULL
+  source.read_level:
+    value: "FULL (accepted manuscript text; Tables 2 and 4 not in the copy read)"
+    locator: "ACU Research Bank copy, hdl 20.500.14802/12965"
+    read_level: FULL
+  estimand.unit:
+    value: >-
+      Ratio (dimensionless) of the mean near cross-path coefficient to the mean matching path coefficient,
+      computed by us from the paper's means; standardisation of the paths not stated in the text read.
+    locator: "pp. 11, 20; derivation is ours"
+    read_level: FULL
+  estimand.instrument:
+    value: >-
+      Self-concept: S1 three parallel items, S2 two items plus one cross-loading homework item, 4-point Likert.
+      Achievement: midterm report-card grades.
+    locator: "p. 8; pp. 16-17"
+    read_level: FULL
+  estimand.reliability:
+    value: >-
+      Self-concept S1 alpha between .79 and .85; S2 not reported in source. Grades: not reported in source.
+      Self-concept latent.
+    locator: "p. 8; pp. 16-17"
+    read_level: FULL
+  estimand.timing_lag:
+    value: >-
+      Self-concept near the end of the school year; grades from the midterm report card (prior achievement);
+      exact lag not reported in source.
+    locator: "pp. 8, 16-17"
+    read_level: FULL
+  estimand.contrast:
+    value: >-
+      Near cross-paths (achievement in another domain of the SAME group to self-concept: within verbal, or within
+      math/science) against the matching path, in one multi-domain SEM. S1: 8 near paths (German, English, second
+      foreign language; biology, maths). S2: 12 near paths (German, English, history; biology, physics, maths).
+    locator: "sec. 6.2 p. 11; sec. 9.2.2 p. 20"
+    read_level: FULL
+  estimand.controls:
+    value: >-
+      Values from the no-control models. With controls S1 near Mn = -.002 and matching .689 (p. 11); S2
+      control-model near mean not printed (near-far difference "nearly the same", p. 21).
+    locator: "pp. 11, 20-21"
+    read_level: FULL
+  estimand.estimator:
+    value: >-
+      Latent SEM, Mplus 7.11 MLR, design-based correction for clustering in classes, FIML, item-method factors,
+      means of path classes via "model constraint".
+    locator: "sec. 4.1.3 p. 8; sec. 8.1.2 p. 17"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: "Self-concept latent; achievement observed (grades)."
+    locator: "sec. 4.1.3 p. 8"
+    read_level: FULL
+  harness.statistic:
+    value: >-
+      explore_selfconcept.stats(...)["DC3_near_ratio"]: per taught domain j, OLS of SC_j on all four z-scored
+      test scores; statistic = mean over the 4 domains of (coefficient of FAMILY[j]'s test / coefficient of j's
+      own test). FAMILY: maths<->science, verbal<->history. Registered readout year1.observed (day 180, SC
+      observed at reliability .85). One value per seed.
+    locator: "explore_selfconcept.py:70-81, 98-100; score_v8f.py:45; world.py:526"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: estimator (ratio construction)
+        source: "ratio of mean near path to mean matching path (our derivation)"
+        harness: "mean of per-domain ratios"
+        handling: "declared mismatch"
+      - field: contrast (near set)
+        source: "near = every pair within a group of 2-3 subjects (8 or 12 paths); biology counted math-like though the paper reports it correlating as highly with German as with maths (p. 10) and history verbal-like though it correlates as highly with physics (p. 19)"
+        harness: "near = one FAMILY partner per domain (maths-science, verbal-history)"
+        handling: "declared mismatch"
+      - field: instrument (achievement)
+        source: "midterm grades"
+        harness: "end-of-year test scores"
+        handling: "declared mismatch"
+      - field: timing_lag
+        source: "grades prior to self-concept"
+        harness: "simultaneous at day 180"
+        handling: "declared mismatch"
+      - field: observed_or_latent
+        source: "latent self-concept"
+        harness: "observed at reliability .85"
+        handling: "no conversion needed: outcome-only noise rescales all coefficients of a regression equally, leaving the ratio unchanged in expectation"
+      - field: estimator (model)
+        source: "latent SEM, MLR, design-based clustering correction"
+        harness: "OLS on z-scores, no clustering"
+        handling: "declared mismatch"
+      - field: population_age
+        source: "M age 14.24 (S1), 14.7 (S2)"
+        harness: "about 9.5 at the year-1 wave"
+        handling: "declared mismatch (age_status OFF)"
+      - field: controls
+        source: "no-control models"
+        harness: "none"
+        handling: "matches"
+    locator: "as per item; code explore_selfconcept.py:70-81"
+    read_level: CODE
+
+DC4_near_minus_far:
+  source.locator:
+    value: >-
+      Self-concept factor correlations quoted in the text: Study 1 sec. 5.1 pp. 9-10 (range .021 to .344; maths-
+      German .021, maths-English .085, maths-second foreign language .041; German-second foreign language .344;
+      the two foreign languages .255; biology-German .258, biology-maths .257); Study 2 sec. 9.1.2 p. 19
+      (maths-physics .451, German-English .319; the four correlations of maths and physics with German and
+      English -.223 to -.096; history and biology correlations .063 to .264). The band (+.15 to +.55) is our
+      derivation; the paper prints no near-minus-far difference.
+    locator: "Marsh et al. 2015 accepted manuscript pp. 9-10, 19"
+    read_level: FULL
+  source.read_level:
+    value: "FULL (accepted manuscript text; Tables 1 and 3, which hold the full correlation matrices, are not in the copy read)"
+    locator: "ACU Research Bank copy, hdl 20.500.14802/12965"
+    read_level: FULL
+  estimand.unit:
+    value: "Difference of Pearson-type latent correlations among self-concept factors (dimensionless); the difference itself is our derivation."
+    locator: "pp. 9-10, 19"
+    read_level: FULL
+  estimand.reliability:
+    value: >-
+      Self-concept S1 alpha .79-.85; S2 not reported in source. The correlations are between latent factors,
+      i.e. corrected for measurement error by the CFA.
+    locator: "p. 8; sec. 5.1 pp. 9-10; sec. 9.1.2 p. 19"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "All self-concept scales answered in the same session near the end of the school year (concurrent; lag zero)."
+    locator: "p. 8 (S1: 45-min classroom session near end of year); p. 16 (S2: near end of school year)"
+    read_level: FULL
+  estimand.contrast:
+    value: >-
+      Correlations of near pairs (same group: maths-physics, German-English; S1 German-second foreign language)
+      against far pairs (maths or physics with German or English; S1 maths with German, English, second foreign
+      language). The pairs the band rests on are the most extreme ones the paper names, not a mean over all
+      near and far pairs (biology and history fall between, p. 19).
+    locator: "pp. 9-10, 19"
+    read_level: FULL
+  estimand.controls:
+    value: >-
+      None: zero-order latent correlations from the measurement model in which self-concepts, achievement and
+      the control covariates are all simply correlated (Table 1 / Table 3, not partialled).
+    locator: "sec. 5.1 p. 9 ('Correlations among all the constructs ... are presented in Table 1'); sec. 9.1.2 p. 18-19"
+    read_level: FULL
+  estimand.estimator:
+    value: >-
+      CFA in Mplus 7.11, MLR, design-based correction for clustering, FIML, item-method factors for parallel
+      wording, loadings invariant across domains (final model M3).
+    locator: "sec. 4.1.3 p. 8; sec. 5.1 p. 9; sec. 9.1 p. 18"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: "Latent (correlations between CFA self-concept factors)."
+    locator: "sec. 5.1 p. 9; sec. 9.1.2 p. 19 ('Latent correlations (Table 3)')"
+    read_level: FULL
+  harness.statistic:
+    value: >-
+      explore_selfconcept.stats(...)["DC4_near_minus_far"]: R = correlation matrix of the four domains' SC;
+      near_r = mean over the 4 domains of R[d, FAMILY[d]] (the 2 distinct near pairs, each counted twice);
+      far_r = mean of R over the 4 non-family pairs i<j (maths-verbal, maths-history, science-verbal,
+      science-history); statistic = near_r - far_r. The V8F_SC_ROWS band [.15, .55] was registered on
+      year1.observed (day 180, SC observed at reliability .85). Later scorers judge DC4 on a re-stated band
+      (-.05, .15) on year1.latent (score_v8g_c3.py:25, 62; score_v8h.py:39, 116); that is a different band.
+    locator: "explore_selfconcept.py:82-86, 98-100; score_v8f.py:45; score_v8g_c3.py:25,62,116"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: observed_or_latent
+        source: "latent factor correlations"
+        harness: "observed SC at reliability .85 on the registered year1.observed path"
+        handling: "conversion: with independent noise at equal reliability .85 on every domain, each observed r = .85 x latent r, so the observed difference = .85 x the latent difference; compare year1.latent, or divide the observed value by .85 (code: explore_selfconcept.observed adds independent N(0, sqrt(.15/.85)) per domain)"
+      - field: contrast (pair selection)
+        source: "band set on the most extreme named pairs (maths-physics .451, German-English .319 vs -.223 to -.096; S1 .344 vs .021)"
+        harness: "mean over all FAMILY pairs minus mean over all 4 non-family pairs"
+        handling: "declared mismatch"
+      - field: contrast (domain set)
+        source: "5-6 school subjects; history and biology sit between the poles (p. 19)"
+        harness: "4 domains, FAMILY maths-science and verbal-history"
+        handling: "declared mismatch"
+      - field: estimator
+        source: "CFA with method factors, MLR"
+        harness: "Pearson correlation of z-scored SC over 1,500 learners"
+        handling: "declared mismatch"
+      - field: population_age
+        source: "M age 14.24 / 14.7"
+        harness: "about 9.5 at the year-1 wave"
+        handling: "declared mismatch (age_status OFF; K14 line 296: at age 10 expect the low end)"
+      - field: timing_lag
+        source: "concurrent"
+        harness: "concurrent (one snapshot of beta)"
+        handling: "matches"
+      - field: controls
+        source: "none"
+        harness: "none"
+        handling: "matches"
+    locator: "as per item; code explore_selfconcept.py:82-86, 98-100"
+    read_level: CODE
+
+DV1_r_maths_verbal:
+  source.locator:
+    value: >-
+      Wan et al. 2021 (preprint): Results, "Moderation Effects of Grade Level", pp. 26-27: binned correlations
+      (Table S7, supplemental, not read) "decrease from r = .32, 95% CI [.26, .37] in Grades 1-4, to r = .18, 95%
+      CI [.12, .23] in Grades 5-8, and r = -.01, 95% CI [-.07, .04] in Grades 9-12/13"; these bins pool ALL
+      motivational constructs. Ability self-concept alone: Table 3 p. 69, r = .13 [.08, .18], k = 261; grade
+      slope for ability self-concept b = -.06 [-.07, -.04], Table 5 p. 71. Moeller et al. 2009 (.27 "before Year
+      7") and 2020 (.23 elementary): not read.
+    locator: "Wan et al. 2021 preprint pp. 26-27, 69, 71"
+    read_level: FULL
+  source.read_level:
+    value: >-
+      FULL for Wan et al. 2021 (PsyArXiv preprint; supplemental tables S2-S10 not read); NONE for Moeller et al.
+      2009 and 2020 (values in the record are SECONDARY, via K14).
+    locator: "osf.io/uwtkg; K14 header (closed sources list)"
+    read_level: FULL
+  estimand.unit:
+    value: "Pearson r between maths and language motivational beliefs, meta-analytic mean back-transformed from Fisher z."
+    locator: "Method, effect size and analysis, pp. 23-24"
+    read_level: FULL
+  estimand.reliability:
+    value: >-
+      Not reported in source as a pooled value; no correction for unreliability is described. Studies are coded
+      by whether r was computed on latent or observed (mean/sum) scores (197 latent, 229 observed effect sizes,
+      Table 3 p. 69).
+    locator: "pp. 23, 69"
+    read_level: FULL
+  estimand.timing_lag:
+    value: >-
+      Not reported in source as a lag: r is between the two domains' beliefs, coded cross-sectional (250 effect
+      sizes) or longitudinal (176) by data type; the binned values are by grade level of measurement.
+    locator: "Method, 'Type of Data', p. 23; Table 3 p. 69"
+    read_level: FULL
+  estimand.contrast:
+    value: "Association across students between their maths and their language belief scores (no group contrast); age bins Grades 1-4 and 5-8."
+    locator: "pp. 26-27"
+    read_level: FULL
+  estimand.controls:
+    value: >-
+      None for the binned values (bivariate r). The grade slope is reported both with all moderators entered
+      (b = -.06, Table 4) and without (b = -.05, Table 7).
+    locator: "pp. 26-27; Tables 4 (p. 70), 7"
+    read_level: FULL
+  estimand.estimator:
+    value: >-
+      Correlated-effects robust variance estimation (RVE) meta-analysis and meta-regression (robumeta in R),
+      Fisher z, working correlation rho = .80, 426 effect sizes in 142 independent samples; results back-
+      transformed to r.
+    locator: "Method, pp. 23-24"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: >-
+      Mixed: pooled over latent-score and observed-score correlations. Direction of the difference is stated
+      inconsistently in the preprint: Table 4 (reference latent) gives observed b = -.07 [-.13, -.01], while the
+      text on p. 29 says studies using latent scores had LOWER correlations.
+    locator: "Table 3 p. 69; Table 4 p. 70; Results text p. 29 (moderators)"
+    read_level: FULL
+  harness.statistic:
+    value: >-
+      explore_selfconcept.stats(...)["DV1_r_maths_verbal"] = R[maths, verbal], the Pearson correlation of the
+      maths and verbal self-concept (beta) over the 1,500 learners. Registered readout year1.observed (day 180,
+      end of school year 1): SC = z(z(beta) + N(0, sqrt(.15/.85))) per domain, i.e. observed at reliability
+      .85. One value per seed.
+    locator: "explore_selfconcept.py:82-86, 98-100; score_v8g_c3.py:61; score_v8h.py:113-115"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: instrument (construct)
+        source: "Grades 1-4 .32 and 5-8 .18 pool five constructs: ability self-concept, interest, self-concept, self-efficacy (overall .44), task values (pp. 26-27; Table 3)"
+        harness: "self-concept/expectancy beta only"
+        handling: "declared mismatch; the ability-self-concept-only bins are in Table S7, not read. Ability self-concept overall .13 [.08, .18] is lower than the construct-pooled overall .16"
+      - field: observed_or_latent
+        source: "mixed latent and observed effect sizes"
+        harness: "observed at reliability .85 (independent noise per domain, so observed r = .85 x latent r)"
+        handling: "declared mismatch; conversion available: year1.latent = observed / .85 in expectation"
+      - field: population_age
+        source: "grade bins 1-4 and 5-8"
+        harness: "year-1 wave, about age 9.5 (Grade 4-5 boundary)"
+        handling: "declared: the harness sits between the two bins"
+      - field: estimator
+        source: "RVE meta-analytic mean over studies and countries"
+        harness: "one simulated population per seed"
+        handling: "declared mismatch"
+      - field: timing_lag
+        source: "concurrent pairs, cross-sectional or longitudinal data"
+        harness: "concurrent snapshot at day 180"
+        handling: "matches"
+      - field: controls
+        source: "none"
+        harness: "none"
+        handling: "matches"
+    locator: "as per item"
+    read_level: CODE
+
+# ------------------------------------------------------------------------------------------------------------
+# G1R_* (Van Yperen et al. 2014). Band centres .13, .10, -.14 are the EDUCATION-domain rows of Tables 3-5.
+# ------------------------------------------------------------------------------------------------------------
+
+G1R_map:
+  source.locator:
+    value: >-
+      Table 3 "Results of the Moderator Analyses: Mastery-Approach Goals", Domain row "1. Education":
+      r_w = .13, 95% CI [.10, .15], k = 72, Z = 9.57; text "Moderation by Achievement Domain" (education r = .13).
+      Overall (all domains) MAp r = .14 [.12, .16], k = 103 (Table 2).
+    locator: "Van Yperen et al. 2014, Table 3; Results, 'Moderation by Achievement Domain'"
+    read_level: FULL
+  source.read_level:
+    value: "FULL (Europe PMC full text, PMC3974764; Appendices S1-S3 with per-study data not read)"
+    locator: "PMC3974764"
+    read_level: FULL
+  estimand.unit:
+    value: "Pearson r (zero-order), random-effects weighted mean back-transformed from Fisher z."
+    locator: "Method, 'Statistical Methods'"
+    read_level: FULL
+  estimand.reliability:
+    value: >-
+      Not reported in source (no reliabilities of goal or performance measures are reported and no correction
+      for attenuation is applied). The harness's .85 for PALS mastery comes from Midgley et al. 2000, not from
+      this source.
+    locator: "full text searched for reliability/attenuation; patterns.py:583 (GOAL_REL)"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "Not reported in source: lag between goal report and performance is not coded (coded moderators: domain, AG measure, age, sex, nationality, publication status)."
+    locator: "Method, 'Moderators'"
+    read_level: FULL
+  estimand.contrast:
+    value: "Association across individuals between self-reported mastery-approach goal score and a non-self-report performance measure; education-domain subset."
+    locator: "Method, 'Eligibility Criteria'; Table 3"
+    read_level: FULL
+  estimand.controls:
+    value: "None: zero-order correlations were the inclusion requirement."
+    locator: "Method, 'Eligibility Criteria' ('Zero-order correlations ... were reported')"
+    read_level: FULL
+  estimand.estimator:
+    value: >-
+      Random-effects meta-analysis (SPSS macros, Lipsey & Wilson / Wilson), Fisher z, inverse-variance weights,
+      separate data sets per goal type for effect-size independence; domain as a categorical moderator (Q_b).
+    locator: "Method, 'Statistical Methods'"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: "Observed (zero-order correlations of manifest scores; no correction for unreliability)."
+    locator: "Method, 'Eligibility Criteria', 'Statistical Methods'"
+    read_level: FULL
+  harness.statistic:
+    value: >-
+      patterns.g1_reported(goals_y2, post_maths)["G1R_map"]: corr(g + N(0, sd(g)*sqrt((1-.85)/.85)), post) where
+      g = the mastery-approach column of world.goals(w, all learners, MATHS) = goal_trait + goal_state, copied at
+      day 180 after the summer decay (start of year 2), noise from a fixed stream (seed 6161), and post =
+      world.test_score(w, MATHS) at the end of day 360 (proportion correct on 40 fresh maths items). Pearson r
+      over 1,500 learners, one value per seed.
+    locator: "patterns.py:583, 586-597, 2227-2234, 2273, 2316, 2343; world.py:1308-1309, 2500-2562"
+    read_level: CODE
+  harness.function:
+    value: "patterns.g1_reported (called from patterns.main at patterns.py:2343)"
+    locator: "patterns.py:586"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: instrument (goal measure)
+        source: "pooled over AGQ-3, AGQ-4, PALS, VandeWalle and other measures (Table 3: PALS alone .17 [.11, .23], k = 15)"
+        harness: "true goal plus noise at the PALS reliability .85 (Midgley et al. 2000)"
+        handling: "declared mismatch: the noise level is one instrument's, the target pools several"
+      - field: instrument (performance measure)
+        source: "GPA, midterm exams, subject exams, teacher-assessed class performance, any subject"
+        harness: "end-of-year-2 maths test, no added performance-side error beyond the test's own"
+        handling: "declared mismatch"
+      - field: timing_lag
+        source: "not coded"
+        harness: "about 180 school days (day 180 to day 360)"
+        handling: "declared mismatch (lag unknown in source)"
+      - field: population_age
+        source: "education domain spans primary school to undergraduates; age a non-significant moderator (Table 7)"
+        harness: "year-2 learners (about 9.5 to 10.5)"
+        handling: "declared mismatch (age_status PART)"
+      - field: estimator
+        source: "random-effects mean over studies"
+        harness: "one population per seed, pooled by the scorer over seeds"
+        handling: "declared mismatch"
+      - field: observed_or_latent
+        source: "observed"
+        harness: "observed on the goal side (reporting noise); achievement side read by the harness's test"
+        handling: "matches by construction"
+      - field: controls
+        source: "none"
+        harness: "none"
+        handling: "matches"
+    locator: "as per item; patterns.py:586-597"
+    read_level: CODE
+
+G1R_pap:
+  source.locator:
+    value: >-
+      Table 4 "Results of the Moderator Analyses: Performance-Approach Goals", Domain row "1. Education":
+      r_w = .10, 95% CI [.08, .13], k = 75, Z = 7.28 (domain Q_b = 1.60, n.s.). Overall PAp r = .10 [.07, .12],
+      k = 106 (Table 2).
+    locator: "Van Yperen et al. 2014, Table 4"
+    read_level: FULL
+  source.read_level:
+    value: "FULL (Europe PMC full text, PMC3974764; Appendices S1-S3 not read)"
+    locator: "PMC3974764"
+    read_level: FULL
+  estimand.unit:
+    value: "Pearson r (zero-order), random-effects weighted mean back-transformed from Fisher z."
+    locator: "Method, 'Statistical Methods'"
+    read_level: FULL
+  estimand.reliability:
+    value: "Not reported in source; no correction for attenuation. The harness's .89 for PALS performance-approach is from Midgley et al. 2000."
+    locator: "full text; patterns.py:583"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "Not reported in source (lag not coded)."
+    locator: "Method, 'Moderators'"
+    read_level: FULL
+  estimand.contrast:
+    value: "Association across individuals between self-reported performance-approach goal score and non-self-report performance; education subset."
+    locator: "Method, 'Eligibility Criteria'; Table 4"
+    read_level: FULL
+  estimand.controls:
+    value: "None (zero-order correlations)."
+    locator: "Method, 'Eligibility Criteria'"
+    read_level: FULL
+  estimand.estimator:
+    value: "Random-effects meta-analysis, Fisher z, inverse-variance weights, one data set per goal type."
+    locator: "Method, 'Statistical Methods'"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: "Observed."
+    locator: "Method, 'Statistical Methods'"
+    read_level: FULL
+  harness.statistic:
+    value: >-
+      patterns.g1_reported(...)["G1R_pap"]: corr(g_PAP + N(0, sd*sqrt((1-.89)/.89)), post_maths); g_PAP = the
+      performance-approach goal at day 180 after the summer (start of year 2); post_maths = maths test at the end
+      of day 360. Pearson r over 1,500 learners, one value per seed.
+    locator: "patterns.py:583, 586-597, 2273, 2316, 2343"
+    read_level: CODE
+  harness.function:
+    value: "patterns.g1_reported"
+    locator: "patterns.py:586"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: instrument (goal measure)
+        source: "pooled measures (Table 4: PALS alone .07 [.01, .13], k = 16)"
+        harness: "noise at PALS reliability .89"
+        handling: "declared mismatch"
+      - field: instrument (performance measure)
+        source: "grades, exams, teacher ratings, any subject"
+        harness: "end-of-year-2 maths test"
+        handling: "declared mismatch"
+      - field: timing_lag
+        source: "not coded"
+        harness: "about 180 school days"
+        handling: "declared mismatch"
+      - field: population_age
+        source: "primary to undergraduate"
+        harness: "about 9.5-10.5"
+        handling: "declared mismatch (age_status PART)"
+      - field: estimator
+        source: "random-effects mean over studies"
+        harness: "one population per seed"
+        handling: "declared mismatch"
+      - field: controls
+        source: "none"
+        harness: "none"
+        handling: "matches"
+    locator: "as per item"
+    read_level: CODE
+
+G1R_pav:
+  source.locator:
+    value: >-
+      Table 5 "Results of the Moderator Analyses: Performance-Avoidance Goals", Domain row "1. Education":
+      r_w = -.14, 95% CI [-.17, -.11], k = 55, Z = -10.10; text "Moderation by Achievement Domain" (education
+      r = -.14). Overall PAv r = -.13 [-.16, -.11], k = 65 (Table 2).
+    locator: "Van Yperen et al. 2014, Table 5"
+    read_level: FULL
+  source.read_level:
+    value: "FULL (Europe PMC full text, PMC3974764; Appendices S1-S3 not read)"
+    locator: "PMC3974764"
+    read_level: FULL
+  estimand.unit:
+    value: "Pearson r (zero-order), random-effects weighted mean back-transformed from Fisher z."
+    locator: "Method, 'Statistical Methods'"
+    read_level: FULL
+  estimand.reliability:
+    value: "Not reported in source; no correction for attenuation. The harness's .74 for PALS performance-avoidance is from Midgley et al. 2000."
+    locator: "full text; patterns.py:583"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "Not reported in source (lag not coded)."
+    locator: "Method, 'Moderators'"
+    read_level: FULL
+  estimand.contrast:
+    value: "Association across individuals between self-reported performance-avoidance goal score and non-self-report performance; education subset."
+    locator: "Method, 'Eligibility Criteria'; Table 5"
+    read_level: FULL
+  estimand.controls:
+    value: "None (zero-order correlations)."
+    locator: "Method, 'Eligibility Criteria'"
+    read_level: FULL
+  estimand.estimator:
+    value: "Random-effects meta-analysis, Fisher z, inverse-variance weights, one data set per goal type."
+    locator: "Method, 'Statistical Methods'"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: "Observed."
+    locator: "Method, 'Statistical Methods'"
+    read_level: FULL
+  harness.statistic:
+    value: >-
+      patterns.g1_reported(...)["G1R_pav"]: corr(g_PAV + N(0, sd*sqrt((1-.74)/.74)), post_maths); g_PAV = the
+      performance-avoidance goal at day 180 after the summer; post_maths = maths test at the end of day 360.
+      Pearson r over 1,500 learners, one value per seed.
+    locator: "patterns.py:583, 586-597, 2273, 2316, 2343"
+    read_level: CODE
+  harness.function:
+    value: "patterns.g1_reported"
+    locator: "patterns.py:586"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: instrument (goal measure)
+        source: "pooled measures (Table 5: PALS alone -.11 [-.16, -.05], k = 14)"
+        harness: "noise at PALS reliability .74"
+        handling: "declared mismatch"
+      - field: instrument (performance measure)
+        source: "grades, exams, teacher ratings, any subject"
+        harness: "end-of-year-2 maths test"
+        handling: "declared mismatch"
+      - field: timing_lag
+        source: "not coded"
+        harness: "about 180 school days"
+        handling: "declared mismatch"
+      - field: population_age
+        source: "primary to undergraduate"
+        harness: "about 9.5-10.5"
+        handling: "declared mismatch (age_status PART)"
+      - field: estimator
+        source: "random-effects mean over studies"
+        harness: "one population per seed"
+        handling: "declared mismatch"
+      - field: controls
+        source: "none"
+        harness: "none"
+        handling: "matches"
+    locator: "as per item"
+    read_level: CODE
+
+# ------------------------------------------------------------------------------------------------------------
+# G2_share (Baker et al. 2004)
+# ------------------------------------------------------------------------------------------------------------
+
+G2_share:
+  source.locator:
+    value: >-
+      Results, p. 386: "The most frequent off-task behavior was off-task conversation (11%),
+      followed by gaming the system (3%), inactivity (3%), and off-task solitary behavior (1%)"; 24% of students
+      observed gaming at least once. Observation protocol: Method, "Data Collection", p. 385.
+    locator: "Baker et al. 2004, CHI 2004, pp. 385-386"
+    read_level: FULL
+  source.read_level:
+    value: "FULL (CHI 2004 paper PDF, 8 pp.)"
+    locator: "hci.rwth-aachen.de/materials/conferences/CHI2004/1p383.pdf"
+    read_level: FULL
+  estimand.unit:
+    value: >-
+      Share of 20-second observation time-samples coded as gaming the system (pooled over students; 563
+      observations, mean 8.0 per student), reported rounded to a whole percent (3%).
+    locator: "p. 385 (Data Collection); p. 386 (Results)"
+    read_level: FULL
+  estimand.reliability:
+    value: >-
+      Inter-rater reliability on the same time slice not computed ("cannot directly compute a traditional
+      measure of inter-rater reliability"); in one jointly observed practice period the two observers agreed on
+      overall behaviour proportions r = .99 and per-student proportions r = .79.
+    locator: "p. 386 (left column)"
+    read_level: FULL
+  estimand.timing_lag:
+    value: "During tutor use in a 2-class-period Cognitive Tutor unit on scatterplots; observations within each class period (no lag)."
+    locator: "p. 384 (Method); p. 385 (Data Collection)"
+    read_level: FULL
+  estimand.contrast:
+    value: "None (a descriptive share of observations); category 6 of a six-category coding scheme, first behaviour seen in the 20 s coded if two occurred."
+    locator: "p. 385"
+    read_level: FULL
+  estimand.controls:
+    value: "None (descriptive share)."
+    locator: "p. 385"
+    read_level: FULL
+  estimand.estimator:
+    value: >-
+      Observed proportion of quantitative field observations (round-robin order fixed before class, observed
+      from peripheral vision), pooled over 70 students in 5 classrooms; no SE reported.
+    locator: "pp. 384-385"
+    read_level: FULL
+  estimand.observed_or_latent:
+    value: "Observed (human-coded behaviour)."
+    locator: "p. 385"
+    read_level: FULL
+  harness.statistic:
+    value: >-
+      patterns.v5b_patterns(...)["G2_share"] = mean(behav == 1) over every logged maths attempt from day 180 on
+      (school year 2; component and hyperedge items alike), pooled over learners, i.e. the share of attempts the
+      simulator labels as gamed. behav = 1 is drawn per attempt in ordinary practice of a taught domain when
+      self-help is available (world.py:1765-1783); one value per seed.
+    locator: "patterns.py:604-608, 618-619; world.py:1765-1783"
+    read_level: CODE
+  harness.mismatches:
+    value:
+      - field: unit
+        source: "share of 20-s time-samples (time-based, first behaviour only)"
+        harness: "share of logged attempts (action-based); a gamed attempt is rapid (rt 2-6 s vs ordinary rt, world.py:1810), so an attempt share and a time share differ"
+        handling: "declared mismatch; no conversion applied"
+      - field: instrument
+        source: "two human observers' field coding of systematic rapid guessing or help abuse"
+        harness: "the simulator's own latent label behav == 1 (no observer error)"
+        handling: "declared mismatch"
+      - field: timing_lag
+        source: "one 2-period scatterplot unit"
+        harness: "a whole school year of maths practice (days 180-360)"
+        handling: "declared mismatch"
+      - field: population_age
+        source: "ages about 12-14, 5 middle-school classrooms, 2 suburban schools, NE United States, N = 70"
+        harness: "about 9.5-10.5"
+        handling: "declared mismatch (age_status OFF; targets.py: 'no observation-based rate below Grade 6')"
+      - field: estimator
+        source: "pooled observed share, rounded to 3%"
+        harness: "pooled attempt share per seed"
+        handling: "declared: the source's rounding means 2.5-3.5%"
+      - field: controls
+        source: "none"
+        harness: "none"
+        handling: "matches"
+    locator: "as per item"
+    read_level: CODE
