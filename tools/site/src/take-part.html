@@ -1,0 +1,122 @@
+
+<h1>Take part</h1>
+<p class="lede">LearnerSim grows by evidence: an article that sources a setting, a rival explanation that beats the
+  default, a study that tells two forms apart, a dataset someone can score the model on. Anyone may contribute, and no
+  study needs approval to start.</p>
+
+<div class="prose">
+<p>Every contribution starts as an issue in the <a href="https://github.com/Learning-Design-Alliance/LearnerSim">LearnerSim
+  repository</a> on GitHub, using the form that fits it. Each form asks for what a maintainer needs to act on it: the
+  source and its location, the prediction that would tell two explanations apart, or the test that would show a reading
+  wrong. A free GitHub account is enough to open one. You do not need to write code to question the theory or bring a
+  source; building a rival form or running a study does need some work in Python, and an AI agent may do that work for
+  you if you say so.</p>
+</div>
+
+<section aria-labelledby="ways">
+<h2 id="ways">Ways to take part</h2>
+<p class="plain">You do not need to be a programmer. A teacher, trainer or designer who knows a study the model misses, or who thinks one of
+  its explanations is wrong, is exactly who the model needs to hear from.</p>
+<div class="cards">
+  <div class="card">
+    <h3>Question the theory</h3>
+    <p>A published result that should change a process model, a band or a piece of advice; a reading of a finding you
+      think is wrong; or a gap in an entry. Say what was observed, in whom, and what would test your reading.</p>
+    <p><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues/new?template=report-finding.yml">Report or
+      read a finding</a></p>
+  </div>
+  <div class="card">
+    <h3>Propose a rival explanation</h3>
+    <p>A different form for a [[process-model|process the model has]] (a [[rival|rival explanation]]): the equation or rule, its source, and the statistic or pattern on
+      which it and the current form disagree, with the sign of the disagreement.</p>
+    <p><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues/new?template=propose-rival.yml">Propose or
+      test a rival form</a></p>
+  </div>
+  <div class="card">
+    <h3>Bring a source or a target</h3>
+    <p>A published article, dataset or report that bears on a process model, a [[target|target]] or a [[setting|setting]]: its reference and
+      DOI, a legal open copy if there is one, and each number as printed with its table, figure or page, its population
+      and its measure. This form also serves to fill in or correct a target, or to confirm whether its source's learners
+      match the simulated ages.</p>
+    <p><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues/new?template=add-source.yml">Add an article
+      or source</a></p>
+  </div>
+  <div class="card">
+    <h3>Offer a dataset</h3>
+    <p>If you hold learner data the maintainers cannot see, you can run the model's scorer on your own machine and
+      return aggregate results only, never the rows. The form asks who the learners are, how outcomes were graded and
+      how reliable they are, and the data's license and consent. Data from learners and settings version 1 does not
+      yet cover (adults, workplaces, other subjects, other kinds of program) are especially useful.</p>
+    <p><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues/new?template=steward-submission.yml">Data
+      steward: offer data or return a run</a></p>
+  </div>
+  <div class="card">
+    <h3>Report a correction</h3>
+    <p>A mistake in an entry, a number, a citation or the code. To rerun a committed study and report what matched and
+      what did not, use the replication form; for anything else, report it as a finding.</p>
+    <p><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues/new?template=replicate.yml">Replicate or
+      challenge a study</a> ·
+      <a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues/new?template=report-finding.yml">Report a
+      finding</a></p>
+  </div>
+  <div class="card">
+    <h3>Design an experiment</h3>
+    <p>A study with real learners that would separate two forms of a process model, written close to ready for a
+      researcher to adapt and run: the question, the rivals' predictions, the design, the sample, the measures and the
+      analysis.</p>
+    <p><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues/new?template=experiment.yml">Experiment: a
+      study design ready to run</a></p>
+  </div>
+</div>
+<p class="prose">There are also forms for supplying the evidence that moves a process model up its
+  <a href="theory.html#certainty">ladder of certainty</a>, from writing its review to running a test on a second
+  dataset. All the forms are listed on the repository's
+  <a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues/new/choose">new issue page</a>.</p>
+</section>
+
+<section aria-labelledby="where">
+<h2 id="where">Where to start</h2>
+<div class="prose">
+<ul>
+  <li><a href="https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/contributing/open-issues.md">The open
+    issue list</a> is generated from the model's own records, so every gap it shows is one the model itself records:
+    settings with no source, targets with missing details, process models waiting for their next check.</li>
+  <li><a href="theory.html">The theory page</a> says, for each process model, what is open. Each of those is a place
+    to start.</li>
+  <li><a href="explorer.html">The model explorer</a> holds every process model's full entry, its targets and its
+    sources.</li>
+  <li><a href="https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
+    sets out the whole process, the checks every contribution passes, and the rules that keep studies honest.</li>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="process">
+<h2 id="process">How a contribution gets in</h2>
+<div class="prose">
+<ol>
+  <li><strong>Pick an issue, or bring your own question or article.</strong> No assignment or approval is needed.</li>
+  <li><strong>[[registered|Register]] the plan before any run.</strong> A study's plan, with its threshold and its verdicts, is
+    committed on its own before any result exists. The checks confirm that it came first.</li>
+  <li><strong>Run it and open a pull request</strong> with the form for its kind. The automatic checks run.</li>
+  <li><strong>A maintainer approves the output.</strong> Nothing about a plan is approved in advance.</li>
+</ol>
+<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The rules every study
+  keeps</summary><div class="inner">
+<p>A few rules apply to every study, because each was learned from a mistake. Before reading any real number, check the [[detection-floor|detection floor]]: plant a
+  known effect in data shaped like the real data and confirm the test finds it. Write every threshold with its
+  direction. Name who or what coded each measure, and what it was checked against. Treat graded outcomes, such as exams,
+  as noisy, and state their reliability. Raw data never enter the repository: only aggregates do.</p>
+</div></details>
+<p>A new process or rival joins the model behind a switch that is off by default. It becomes the default only when the
+  maintainers' validation, run on data no contributor has seen, picks it as the most probable form among its rivals.
+  Please read the <a href="https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/CODE_OF_CONDUCT.md">code of
+  conduct</a> before taking part.</p>
+</div>
+</section>
+
+<section aria-labelledby="licenses">
+<h2 id="licenses">Licenses</h2>
+<p class="prose">LearnerSim's code is under the MIT License, and its text, records and documentation are under the
+  Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
+</section>

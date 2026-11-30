@@ -1,14 +1,18 @@
 # LearnerSim
 
-LearnerSim (this repository) is a whole-learner simulator: simulated learners whose
-knowledge, memory, motivation, help-seeking and social ties change over two school years, built from published research and tested against patterns reported in it and in open
-datasets. Every result here is **development evidence** unless it carries a validated tag.
+LearnerSim (this repository) is a whole-learner simulator. Its aim is to simulate learners of every kind (children,
+adolescents, adults and professionals), in every setting (classrooms, workplaces, self-study, online courses, tutoring)
+and in every discipline: simulated learners whose knowledge, memory, motivation, help-seeking and social ties change
+over time, built from published research and tested against patterns reported in it and in open datasets. Version 1,
+the first version, is calibrated and tested on one slice of that: school mathematics for learners aged about 8 to 11,
+over two school years. Later versions add ages, subjects and settings. Every result here is **development evidence**
+unless it carries a validated tag.
 
 Licences: the code is under the MIT licence (`LICENSE`); the component records, the parameter and target files'
 text, the documentation and every other text in this repository are under Creative Commons Attribution 4.0
 International (`LICENSE-CC-BY-4.0`).
 
-Website: `site/`, served by GitHub Pages. `site/index.html` is the landing page, with `how-it-works.html`, `theory.html`, `status.html`, `methods.html`, `glossary.html` and `take-part.html` beside it, all hand-written static pages sharing `site/assets/`. The model explorer, `site/explorer.html`, is one page showing the mechanisms, targets and sources from the registries (open it as a file; `python3 tools/build_explorer.py` rebuilds it, `--check` checks it is current).
+Website: `site/`, served by GitHub Pages. `site/index.html` is the landing page, with `how-it-works.html`, `theory.html`, `status.html`, `methods.html`, `glossary.html` and `take-part.html` beside it, static pages sharing `site/assets/`, built by `python3 tools/site/build.py` (`--check` checks they are current; `tools/site/README.md`). The model explorer, `site/explorer.html`, is one page showing the mechanisms, targets and sources from the registries (open it as a file; `python3 tools/build_explorer.py` rebuilds it, `--check` checks it is current).
 
 ## Layout
 

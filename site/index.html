@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LearnerSim: an open simulator of learning</title>
-<meta name="description" content="LearnerSim is an open simulator of learning: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. Version 1 covers school mathematics at ages 8 to 11.">
+<meta name="description" content="LearnerSim is an open simulator of learning, aiming to cover learners of every age in every setting and discipline: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. Version 1, its first slice, covers school mathematics at ages 8 to 11.">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 </head>
@@ -25,31 +25,37 @@
 <main id="main">
 <p class="kicker">An open simulator of learning · Version 1</p>
 <h1>LearnerSim</h1>
-<p class="lede">LearnerSim is a computer model of how children learn. Its simulated children remember and forget,
-  grow more or less confident, try harder on some days than others, ask for help or give up, and take tests that never
-  measure them perfectly. Each of these processes follows a rule taken from published research. Version 1 covers
-  school mathematics for children aged about 8 to 11.</p>
+<p class="lede">LearnerSim is an open computer model of how people learn. Its aim is to simulate every kind of learner,
+  from young children to adults and professionals, in every setting, from classrooms and workplaces to self-study,
+  online courses and tutoring, and in every discipline. Its simulated learners remember and forget, grow more or less
+  confident, try harder on some days than others, ask for help or give up, and are measured by tests that are never
+  perfect. Each of these processes follows a rule taken from published research.</p>
+<p class="plain">Version 1 is the first version, and the first slice of learning it has been calibrated and tested on:
+  school mathematics, for learners aged about 8 to 11. It is a starting point. Later versions will add ages, subjects
+  and settings, each tested against research and data of its own.</p>
 
 <section aria-labelledby="what">
 <h2 id="what">What is learning engineering, and what is a learning simulator?</h2>
 <div class="plain">
-<p>You already know that a child who practices a little every day remembers more than one who crams the night before,
-  and that a worked example can help a beginner more than a hard problem. Research has confirmed findings like these
-  many times. But in a real classroom they all act at once on the same child: the practice that builds memory also
-  tires them, and a wrong answer that corrects a mistake can also dent their confidence.</p>
+<p>You already know that someone who practices a little every day remembers more than someone who crams the night
+  before, whether they are learning fractions, a language or a new piece of software, and that a worked example can
+  help a beginner more than a hard problem. Research has confirmed findings like these many times. But in real learning
+  they all act at once on the same person: the practice that builds memory also tires them, and a wrong answer that
+  corrects a mistake can also dent their confidence.</p>
 <p><strong>Learning engineering</strong> is designing learning the way engineers design anything that has to work:
   start from what research says, build something, measure how well it works, and improve it. A
   <strong>learning simulator</strong> is one of its tools. Think of a <em>flight simulator</em>, where pilots can try a
   maneuver safely before flying it for real, or a <em>weather forecast</em>, which combines what is known about wind,
   heat and water to predict tomorrow. LearnerSim combines what is known about many learning processes into simulated
-  children, so that a teaching idea can be tried on them first.</p>
+  learners, so that a design for teaching or training can be tried on them first.</p>
 </div>
 <div class="example">
 <h3>An example: worked examples or problem solving?</h3>
-<p>A teacher wonders whether to show students <a class="term" href="glossary.html#worked-examples">worked examples</a> or have them solve problems on their
-  own. LearnerSim gives the same simulated children both, one after the other in two copies of the same class, and
-  compares what they learned. In version 1, the worked examples helped the beginners, and helped the most
-  knowledgeable children less, which is what the research has found (the <a class="term" href="glossary.html#expertise-reversal">expertise reversal</a>).
+<p>A teacher, a trainer or a course designer wonders whether to show learners <a class="term" href="glossary.html#worked-examples">worked examples</a> or
+  have them solve problems on their own. LearnerSim gives the same simulated learners both, in two otherwise identical
+  copies of the same group, and compares what they learned. In version 1's setting, school mathematics, the worked
+  examples helped the beginners, and helped the most knowledgeable learners less, which is what the research has found
+  (the <a class="term" href="glossary.html#expertise-reversal">expertise reversal</a>).
   That agreement is a check on the model, not new advice: the point is to then try questions research has not yet
   answered.</p>
 </div>
@@ -76,22 +82,25 @@
 <div class="cards">
   <div class="card">
     <h3>For learning designers</h3>
-    <p><strong>Now:</strong> compare two ways of teaching on the same simulated children, and see whether the answer
-      holds under every explanation the evidence still allows.</p>
-    <p><strong>Later:</strong> as the model is tested against more real data, rank designs before a classroom trial and
-      pick the ones worth trying.</p>
+    <p>Whether you design school lessons, online courses, apps or workplace training.</p>
+    <p><strong>Now:</strong> compare two ways of teaching on the same simulated learners, and see whether the answer
+      holds under every explanation the evidence still allows. In version 1's setting, school mathematics at ages 8 to
+      11, that comparison has been checked against research; for other learners and settings it is an extrapolation.</p>
+    <p><strong>Later:</strong> as versions add learners and settings and are tested on more data, rank designs before a
+      trial and pick the ones worth trying.</p>
   </div>
   <div class="card">
-    <h3>For teachers</h3>
+    <h3>For teachers and trainers</h3>
     <p><strong>Now:</strong> read a plain account of how practice, memory, mistakes, motivation and help act together
-      on one child, with how sure the research is about each part.</p>
+      on one learner, with how sure the research is about each part. Much of that research comes from older learners
+      and adults; what version 1 has not done is test the whole account outside school mathematics.</p>
     <p><strong>Later:</strong> tools built on the model could suggest what a learner needs next, with the reasons
       visible.</p>
   </div>
   <div class="card">
     <h3>For researchers</h3>
     <p><strong>Now:</strong> each process is a stated hypothesis with its sources, its rivals and the test that would
-      show it wrong. Each gap is a study someone could run.</p>
+      show it wrong. Each gap is a study someone could run, and data from other learners and settings can extend it.</p>
     <p><strong>Later:</strong> a shared, testable account of learning that each new study can correct.</p>
   </div>
 </div>
@@ -109,8 +118,8 @@
     <a class="term" href="glossary.html#spacing">spacing practice out</a> and <a class="term" href="glossary.html#interleaving">mixing problem types</a> is well established; the simulator
     predicts benefits far smaller than the research shows. That points to the part of the model that most needs work:
     its account of memory.</li>
-  <li><strong>Its estimate of what a learner knows passed a test on real students.</strong> On real tutoring records of
-    students it had never seen, it was the only one of 12 models that did not overestimate how well students would do
+  <li><strong>Its estimate of what a learner knows passed a test on real learners.</strong> On real tutoring records of
+    algebra students it had never seen, it was the only one of 12 models that did not overestimate how well students would do
     after a break of a day or more.</li>
 </ol>
 <details class="depth"><summary><span class="tag">More detail</span>The same results, with their numbers</summary><div class="inner">
@@ -127,12 +136,6 @@
 </ul>
 <p><a href="methods.html#results">All the results, and what they do not show</a></p>
 </div></details>
-<details class="depth check"><summary><span class="tag">Check your understanding</span>If the simulator says design A
-  beats design B, will A beat B in your classroom?</summary><div class="inner">
-<p>Not necessarily. The simulator says what follows from the rules it was given. Its advice is a well-reasoned ranking
-  to test, not a result about real children, and its estimates of <em>how much</em> better are less secure than which
-  design comes out ahead.</p>
-</div></details>
 </section>
 
 <section aria-labelledby="left">
@@ -142,10 +145,14 @@
     told apart from its rival explanations inside the simulator. About half of the model's <a class="term" href="glossary.html#setting">settings</a> rest
     on the modelers' judgment rather than on measurement.</li>
   <li><strong>Fix the memory account</strong>, so the model reproduces how much spacing and interleaving help.</li>
-  <li><strong>Widen the evidence.</strong> Version 1 covers mathematics at ages 8 to 11, yet most of its evidence
-    comes from studies of other ages, and its estimator was tested on one subject from one tutoring program.</li>
+  <li><strong>Grow beyond the first slice.</strong> Version 1 covers school mathematics at ages 8 to 11, and even there
+    most of its evidence comes from studies of other ages; its estimator was tested on one subject from one tutoring
+    program. Later versions are to add other ages, from adolescents to adults and professionals, other disciplines,
+    and other settings, such as workplaces, self-study, online courses and tutoring, each tested on its own
+    evidence.</li>
   <li><strong>Close the loop.</strong> The model's estimate of what a learner knows does not yet choose what they are
-    offered next, and teaching design and the school context have no process model of their own.</li>
+    offered next, and the design of instruction and the learning context (in version 1, classes, teachers and
+    schools) have no process model of their own.</li>
 </ul>
 <p class="prose"><a href="status.html">See how each part of the model is maturing</a>, and what would move it up.</p>
 </section>
@@ -153,7 +160,7 @@
 <section aria-labelledby="onward">
 <h2 id="onward">Where to go next</h2>
 <div class="cards">
-  <a class="card" href="how-it-works.html"><h3>How it works</h3><p>Follow one simulated child through a week of
+  <a class="card" href="how-it-works.html"><h3>How it works</h3><p>Follow one simulated learner through a week of
     practice, step by step.</p><p class="go">Step through it</p></a>
   <a class="card" href="theory.html"><h3>The theory of learning</h3><p>What each of the 29 process models says, and
     the research behind it.</p><p class="go">Read the theory</p></a>
@@ -164,9 +171,6 @@
   <a class="card" href="take-part.html"><h3>Take part</h3><p>Question the theory, propose a rival explanation, or
     bring a source or a dataset.</p><p class="go">See how</p></a>
 </div>
-<p class="principle"><b>How this site is written.</b> It tries to follow the learning research the model encodes: it
-  starts from what you already know, gives one concrete example before the general idea, keeps sections short, pairs
-  words with pictures, and lets you choose your depth. Terms with a dotted underline link to the <a href="glossary.html">glossary</a>.</p>
 </section>
 
 <section aria-labelledby="cite">

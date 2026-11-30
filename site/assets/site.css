@@ -174,11 +174,6 @@ details.depth.tech { background: var(--surface-2); }
 details.depth.tech > summary .tag, dd.tech .tag { background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
 details.depth > .inner { max-width: 78ch; }
 details.depth > .inner p, details.depth > .inner li { font-family: var(--f-read); }
-details.check { border-color: var(--warn); background: var(--warn-soft); }
-details.check > summary::marker { color: var(--warn); }
-details.check > summary .tag { background: var(--surface); color: var(--warn); border: 1px solid var(--warn); }
-.principle { font-size: .9rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 10px; font-family: var(--f-body); }
-.principle b { color: var(--ink); }
 .plain { font-family: var(--f-read); font-size: 1.1rem; line-height: 1.6; max-width: 70ch; }
 .example { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 16px 0; max-width: 78ch; }
 .example h3 { margin-top: 0; }

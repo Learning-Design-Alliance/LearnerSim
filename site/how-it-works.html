@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How LearnerSim works</title>
-<meta name="description" content="Follow one simulated child through a task, a test and an estimate, step by step, with the process models behind each part.">
+<meta name="description" content="Follow one simulated learner through a task, a test and an estimate, step by step, with the process models behind each part.">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 </head>
@@ -24,25 +24,29 @@
 </nav>
 <main id="main">
 <h1>How it works</h1>
-<p class="lede">The simplest way to see how LearnerSim works is to follow one simulated child. We will call them Sam.
-  Sam is not a real child, but everything that happens to them follows a rule taken from research.</p>
+<p class="lede">The simplest way to see how LearnerSim works is to follow one simulated learner. We will call them
+  Sam. Sam is not a real person, but everything that happens to them follows a rule taken from research.</p>
+<p class="plain">Version 1 simulates school mathematics, so Sam's week takes place in a mathematics class with a
+  practice program. The same processes would be at work if a later version put Sam in a workplace course, an online
+  program or a language app: a lesson, practice, a tired day, a stubborn wrong idea, comparison with peers, and
+  forgetting.</p>
 
 <div class="example">
-<h3>A week in Sam's simulated school</h3>
+<h3>A week in Sam's simulated class</h3>
 <ol>
   <li><strong>Monday.</strong> Sam's class has a mathematics lesson on a new skill. Because Sam already knows the skill it
     builds on, the lesson sticks.</li>
-  <li><strong>Tuesday.</strong> Sam practices on the class's tutoring program. Sam slept badly and tries less hard; a
+  <li><strong>Tuesday.</strong> Sam practices on a tutoring program. Sam slept badly and tries less hard; a
     question that mixes three steps overloads them, and they get it wrong.</li>
   <li><strong>Wednesday.</strong> Sam answers quickly and well. The program's estimate of what Sam knows rises.</li>
   <li><strong>Thursday.</strong> A trap question tempts Sam with a common wrong idea. Sam falls for it, sees the right
     answer, and the right idea grows a little stronger.</li>
-  <li><strong>Friday.</strong> Sam's classmates did well this week, and Sam's belief in their own ability in
+  <li><strong>Friday.</strong> Sam's peers did well this week, and Sam's belief in their own ability in
     mathematics slips a little, which will shape how hard they try next week.</li>
   <li><strong>The weekend.</strong> Nothing is practiced, and some of the week's gains begin to fade.</li>
 </ol>
 <p>Each sentence above is one of the model's <a class="term" href="glossary.html#process-model">process models</a> at work. The diagram and the seven steps
-  below show the same loop in general: a child meets a task in a setting, is observed through an imperfect test, an
+  below show the same loop in general: a learner meets a task in a setting, is observed through an imperfect test, an
   estimate of what they know is updated, and practice changes them.</p>
 </div>
 <p class="small muted">Read each step in plain words. Open <em>More detail</em> to see which process models are involved,
@@ -52,14 +56,14 @@
 <figure class="diagram" style="margin:0">
 <svg id="loop" viewBox="0 0 560 626" role="img" aria-labelledby="loop-title loop-desc">
   <title id="loop-title">The learning loop in LearnerSim</title>
-  <desc id="loop-desc">A context of class, peers, home and calendar sends incentives to the learner and sets the
+  <desc id="loop-desc">A context of teachers, peers, home and calendar sends incentives to the learner and sets the
     conditions of a task. The learner has four layers: knowledge; beliefs and value; state that day; and traits, home and
     growth. The learner meets the task; the performance passes through an instrument; the answers update an estimate of
     what the learner knows, which supports claims. Practice on the task changes the learner. A dashed arrow from the
     estimate to the task marks the choice of the next task, which version 1 does not make.</desc>
   <g data-part="context"><rect class="dg-box" x="20" y="16" width="520" height="74" rx="12"/>
     <text class="dg-title" x="36" y="45">Context</text>
-    <text class="dg-text" x="36" y="72">class, teacher and peers · home · school calendar</text></g>
+    <text class="dg-text" x="36" y="72">teachers and peers · home · the calendar</text></g>
   <g data-part="learner"><rect class="dg-box" x="20" y="126" width="250" height="316" rx="12"/>
     <text class="dg-title" x="36" y="153">Learner</text></g>
   <g data-part="plane-know"><rect class="dg-layer" x="34" y="166" width="222" height="58" rx="8"/>
@@ -179,7 +183,7 @@
     day. The context also holds who is in the class, friends who help or mislead, help at home, and the school
     calendar, including the summer break. Version 1 also carries two switches that are off by default: missed school
     days, and the carry-over of past learning conditions into the next grade.</p>
-  <p class="samline"><strong>For Sam:</strong> Sam's class rewards effort with praise, but Sam slept badly on Tuesday, so their effort is low.</p>
+  <p class="samline"><strong>For Sam:</strong> Sam's group rewards effort with praise, but Sam slept badly on Tuesday, so their effort is low.</p>
   <details class="depth"><summary><span class="tag">More detail</span>The process models in this step</summary><div class="inner">
     <ul class="pmlist">
     <li><a href="theory.html#pm-effort-state">Effort and the state that day</a></li>
@@ -386,7 +390,7 @@
     version 1. The estimator gives the nearest thing for a single knowledge component: the probability that the
     learner's success level exceeds a threshold, given their answers. Whether such claims predict later courses or
     work is not known.</p>
-  <p class="samline"><strong>For Sam:</strong> A teacher might want to say “Sam has mastered this”. Version 1 does not make such claims yet.</p>
+  <p class="samline"><strong>For Sam:</strong> A teacher or trainer might want to say “Sam has mastered this”. Version 1 does not make such claims yet.</p>
   <details class="depth"><summary><span class="tag">More detail</span>The process models in this step</summary><div class="inner">
     <p class="small muted">None in version 1.</p>
     <p class="small">Each links to its entry on the theory page.</p>
@@ -405,17 +409,10 @@
 </div>
 </div>
 
-<details class="depth check"><summary><span class="tag">Check your understanding</span>On Tuesday Sam answered wrong.
-  Does the model conclude that Sam does not know the skill?</summary><div class="inner">
-<p>Not on its own. A wrong answer can come from low effort that day, overload, a hard question or the test itself, as
-  well as from not knowing. The estimate moves a little after each answer and becomes surer only as evidence builds up,
-  which is also why a single test score should be read with care.</p>
-</div></details>
-
 <section aria-labelledby="day">
-<h2 id="day">The simulated school</h2>
+<h2 id="day">Version 1's simulated school</h2>
 <div class="prose">
-<p>The loop runs inside a simulated school. Each learner belongs to a class. On each school day the simulated platform
+<p>In version 1, its first setting, the loop runs inside a simulated school. Each learner belongs to a class. On each school day the simulated platform
   offers practice in each taught domain: a fixed number of attempts, more when the previous day's accuracy was low, and
   optional attempts that rise with conscientiousness. A new knowledge component is introduced at a fixed interval with a
   lesson, and practice mixes the newest component with review. Each week, self-concept, value and goals are updated from

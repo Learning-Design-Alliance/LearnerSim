@@ -1,0 +1,126 @@
+"""Build the LearnerSim site's hand-written pages (site/*.html except explorer.html) from the fragments in src/,
+the theory entries (theory_gen.py), the status ladder (status_gen.py) and the glossary (glossary_data.py), with one nav
+and one footer. [[id|text]] in any fragment becomes a link to that glossary term; an unknown id stops the build.
+
+    python3 tools/site/build.py           write the pages into site/
+    python3 tools/site/build.py --check   exit 1 if a committed page differs from a fresh build
+"""
+import sys, re, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from glossary_data import GROUPS, IDS
+from theory_gen import theory_html
+from status_gen import status_html
+SRC = pathlib.Path(__file__).parent / "src"
+OUT = pathlib.Path(__file__).resolve().parent.parent.parent / "site"
+CHECK = "--check" in sys.argv[1:]
+REPO = "https://github.com/Learning-Design-Alliance/LearnerSim"
+REPORT = "https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"
+PAGES = [
+    ("index.html", "LearnerSim", "LearnerSim: an open simulator of learning",
+     "LearnerSim is an open simulator of learning, aiming to cover learners of every age in every setting and discipline: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. Version 1, its first slice, covers school mathematics at ages 8 to 11."),
+    ("how-it-works.html", "How it works", "How LearnerSim works",
+     "Follow one simulated learner through a task, a test and an estimate, step by step, with the process models behind each part."),
+    ("theory.html", "Theory of learning", "LearnerSim's theory of learning",
+     "The theory of learning behind LearnerSim version 1: what each process model claims, the research behind it, the rival explanations recorded against it, and what is open."),
+    ("status.html", "Status", "How the model is maturing",
+     "How far each of LearnerSim version 1's 29 process models has been checked, shown as a ladder, with what would move each one up."),
+    ("methods.html", "Methods and results", "How LearnerSim version 1 was built and tested, and what it found",
+     "How LearnerSim version 1 was built and tested, and what it found: published targets, calibration, rival explanations, design advice and test flights on real tutor data."),
+    ("glossary.html", "Glossary", "LearnerSim glossary",
+     "Plain-language definitions of the terms used on the LearnerSim site, with technical notes."),
+    ("explorer.html", "Model explorer", None, None),
+    ("take-part.html", "Take part", "Take part in LearnerSim",
+     "How to question LearnerSim's theory, propose a rival explanation, bring a source, a target or a dataset, or report a correction."),
+]
+def nav(cur):
+    items = []
+    for f, label, *_ in PAGES:
+        if f == "index.html":
+            continue
+        a = ' aria-current="page"' if f == cur else ""
+        items.append(f'  <a href="{f}"{a}>{label}</a>')
+    home = ' aria-current="page"' if cur == "index.html" else ""
+    return ('<nav class="sitenav" aria-label="LearnerSim site">\n'
+            f'  <a class="home" href="index.html"{home}>LearnerSim</a>\n' + "\n".join(items) +
+            '\n  <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>\n</nav>')
+FOOT = f'''<footer class="site">
+  <p>LearnerSim is an open simulator of learning, developed in the public repository
+    <a href="{REPO}">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
+    are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
+  <p>Version 1 is reported in the research release <a href="{REPORT}"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
+    (Porcaro, 2026). Every number on these pages is copied from that release. Where this site and the release differ,
+    the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
+</footer>'''
+def page(f, title, desc, body):
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+{nav(f)}
+<main id="main">
+{body.strip()}
+</main>
+{FOOT}
+</div>
+</body>
+</html>
+'''
+def terms(html, fname):
+    def rep(m):
+        tid, text = m.group(1), m.group(2)
+        if tid not in IDS:
+            sys.exit(f"{fname}: unknown glossary term {tid}")
+        href = f"#{tid}" if fname == "glossary.html" else f"glossary.html#{tid}"
+        return f'<a class="term" href="{href}">{text}</a>'
+    return re.sub(r"\[\[([a-z0-9-]+)\|(.+?)\]\]", rep, html)
+
+def glossary():
+    out = ['<h1>Glossary</h1>',
+           '<p class="lede">The terms used on this site, in plain words first. Where a term has a more exact technical '
+           'meaning, a note follows for researchers and engineers.</p>',
+           '<ul class="toc">' + "".join(f'<li><a href="#g-{i}">{name}</a></li>' for i, (name, _) in enumerate(GROUPS)) + '</ul>']
+    for i, (name, items) in enumerate(GROUPS):
+        out.append(f'<section aria-labelledby="g-{i}"><h2 id="g-{i}">{name}</h2><dl class="glossary">')
+        for tid, term, plain, tech in items:
+            t = f'<dd class="tech"><span class="tag">For researchers and engineers</span> {tech}</dd>' if tech else ""
+            out.append(f'<dt id="{tid}">{term}</dt><dd>{plain}</dd>{t}')
+        out.append('</dl></section>')
+    return "\n".join(out)
+
+stale = []
+for f, label, title, desc in PAGES:
+    if title is None:
+        continue
+    if f == "glossary.html":
+        body = glossary()
+    elif f == "theory.html":
+        body = theory_html()
+    elif f == "status.html":
+        body = status_html()
+    else:
+        src = SRC / f
+        if not src.exists():
+            print("missing", src); continue
+        body = src.read_text()
+    out = page(f, title, desc, terms(body, f))
+    if "[[" in out:
+        sys.exit(f"{f}: unconverted [[ macro")
+    if CHECK:
+        if not (OUT / f).exists() or (OUT / f).read_text() != out:
+            stale.append(f)
+        continue
+    (OUT / f).write_text(out)
+    print(f"wrote site/{f} ({len(out.encode())} bytes)")
+if CHECK:
+    if stale:
+        sys.exit("differ from a fresh build: " + ", ".join(stale) + "; run python3 tools/site/build.py")
+    print("site pages match a fresh build")
