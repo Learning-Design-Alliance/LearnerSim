@@ -68,7 +68,10 @@ of the issue list) ranks which next rung would matter most. A rung change needs 
    `steward.md`, `experiment.md`, `rung-c1.md` ... `rung-c6.md`). The checks run.
 6. **A maintainer approves the output**: a member of the approvers team named in `.github/CODEOWNERS`; the ruleset
    on `main` sets how many approvals a change needs. Changes to defaults, bands or the scorer should get a second
-   maintainer's review.
+   maintainer's review. One exception: a pull request a maintainer's own agent opens for that maintainer's work may be
+   merged by the agent on the maintainer's authority once every required check passes (the ruleset's admin bypass).
+   Pull requests from anyone else always wait for a maintainer's review; an agent never approves or merges them. A
+   band, target or check change still needs its band review and label first.
 7. **Merge** with an ordinary merge commit (not squash or rebase): squashing would put a plan and its results in one
    commit and the pre-registration check would then fail on `main`.
 
