@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LearnerSim: an open simulator of learning</title>
 <meta name="description" content="LearnerSim is an open simulator of learning, aiming to cover learners of every age in every setting and discipline: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. Version 1, its first slice, covers school mathematics at ages 8 to 11.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 </head>
@@ -35,19 +38,27 @@
   and settings, each tested against research and data of its own.</p>
 
 <section aria-labelledby="what">
-<h2 id="what">What is learning engineering, and what is a learning simulator?</h2>
+<h2 id="what">Why learning engineers use a simulator</h2>
 <div class="plain">
 <p>You already know that someone who practices a little every day remembers more than someone who crams the night
   before, whether they are learning fractions, a language or a new piece of software, and that a worked example can
   help a beginner more than a hard problem. Research has confirmed findings like these many times. But in real learning
   they all act at once on the same person: the practice that builds memory also tires them, and a wrong answer that
   corrects a mistake can also dent their confidence.</p>
-<p><strong>Learning engineering</strong> is designing learning the way engineers design anything that has to work:
-  start from what research says, build something, measure how well it works, and improve it. A
-  <strong>learning simulator</strong> is one of its tools. Think of a <em>flight simulator</em>, where pilots can try a
-  maneuver safely before flying it for real, or a <em>weather forecast</em>, which combines what is known about wind,
-  heat and water to predict tomorrow. LearnerSim combines what is known about many learning processes into simulated
-  learners, so that a design for teaching or training can be tried on them first.</p>
+<p>A <a class="term" href="glossary.html#learning-simulator">learning simulator</a> puts what is known about these processes together in simulated
+  learners. Think of a <em>flight simulator</em>, where pilots can try a maneuver safely before flying it for real, or a
+  <em>weather forecast</em>, which combines what is known about wind, heat and water to predict tomorrow. For people who
+  design and improve learning, a simulator helps in four ways:</p>
+<ul>
+  <li><strong>Try a design first.</strong> A design for teaching or training can be run on many simulated learners
+    before it reaches real ones.</li>
+  <li><strong>See what the evidence still allows.</strong> Where research leaves more than one explanation open, the
+    simulator runs each, and shows whether a recommendation holds under all of them.</li>
+  <li><strong>Find where theory is too vague.</strong> Writing each process down precisely enough to run shows which
+    parts rest on measurement and which on judgment.</li>
+  <li><strong>Choose the next study.</strong> Where advice depends on a process no study has tested, the simulator
+    points to the experiment that would decide it.</li>
+</ul>
 </div>
 <div class="example">
 <h3>An example: worked examples or problem solving?</h3>

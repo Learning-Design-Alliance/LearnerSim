@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LearnerSim glossary</title>
 <meta name="description" content="Plain-language definitions of the terms used on the LearnerSim site, with technical notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 </head>
@@ -27,7 +30,6 @@
 <p class="lede">The terms used on this site, in plain words first. Where a term has a more exact technical meaning, a note follows for researchers and engineers.</p>
 <ul class="toc"><li><a href="#g-0">The idea</a></li><li><a href="#g-1">Judging the model</a></li><li><a href="#g-2">Rival explanations and advice</a></li><li><a href="#g-3">Learning research</a></li><li><a href="#g-4">Knowing what a learner knows</a></li><li><a href="#g-5">How certain a part is</a></li></ul>
 <section aria-labelledby="g-0"><h2 id="g-0">The idea</h2><dl class="glossary">
-<dt id="learning-engineering">Learning engineering</dt><dd>Designing learning the way engineers design other things that must work: drawing on what research says about how people learn, building something, measuring how well it works, and improving it in cycles.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> It joins the learning sciences, design and data: hypotheses about learning are stated precisely enough to test, and the tests feed the next version of a design.</dd>
 <dt id="learning-simulator">Learning simulator</dt><dd>A computer model of learners, in which each way people learn (remembering, forgetting, getting discouraged, asking for help) follows a rule taken from research. Like a flight simulator, it lets people try designs safely before trying them for real; like a weather forecast, it combines many processes to predict what happens next.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> LearnerSim is a bottom-up, mechanistic simulator: every process is an explicit equation with sources and rivals, and the whole is judged by whether it reproduces published findings.</dd>
 <dt id="process-model">Process model</dt><dd>The model of one learning process, such as forgetting, spacing or self-concept: a rule written as an equation, with the research behind it and the other explanations that could replace it. LearnerSim version 1 has 29.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> In the code a process model is called a mechanism. Each has one entry in a checked registry holding its claim, equation, sources, rivals, null, falsification signature, conditions and tests.</dd>
 <dt id="knowledge-component">Knowledge component</dt><dd>A unit of what is learned, such as one skill or a set of facts. Each simulated learner has a level on 48 of them, in six domains (subjects) of eight.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Four domains are taught (mathematics, science, verbal, history); two are used only to test transfer. Components in different domains overlap through shared membership, and their growth is coupled.</dd>

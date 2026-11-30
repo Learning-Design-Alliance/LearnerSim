@@ -1,11 +1,6 @@
 """The glossary: (id, term, plain definition, technical note or None), grouped. Every [[id|text]] on a page links here."""
 GROUPS = [
  ("The idea", [
-  ("learning-engineering", "Learning engineering",
-   "Designing learning the way engineers design other things that must work: drawing on what research says about how "
-   "people learn, building something, measuring how well it works, and improving it in cycles.",
-   "It joins the learning sciences, design and data: hypotheses about learning are stated precisely enough to test, and "
-   "the tests feed the next version of a design."),
   ("learning-simulator", "Learning simulator",
    "A computer model of learners, in which each way people learn (remembering, forgetting, getting discouraged, asking "
    "for help) follows a rule taken from research. Like a flight simulator, it lets people try designs safely before trying "
