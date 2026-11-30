@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the model explorer: one static page (site/index.html) showing LearnerSim's mechanisms, targets and sources.
+"""Build the model explorer: one static page (site/explorer.html) showing LearnerSim's mechanisms, targets and sources.
 
 The page carries all of its data inline and fetches nothing, so it works opened as a local file and served by GitHub
 Pages alike. Everything on it is read from this repository's own registries; nothing is inferred or filled in, and a
@@ -54,7 +54,7 @@ pages and observation records that cite it; for each `wiki:` reference, its targ
 or alias is exactly a principle, element or theory id, that page. Without a checkout the committed lookup is used, so
 the build and --check need no wiki (CI has none). The checkout must be clean, so that its commit names its content.
 
-    python3 tools/build_explorer.py                 write site/index.html
+    python3 tools/build_explorer.py                 write site/explorer.html
     python3 tools/build_explorer.py --wiki ../learning-wiki   refresh site/wiki-links.json, then write the page
     python3 tools/build_explorer.py --check         exit 1 if the committed page (and, with --wiki, the lookup)
                                                     differs from a fresh build
@@ -88,7 +88,7 @@ import code_anchors  # noqa: E402
 import targets_files  # noqa: E402
 
 SITE = ROOT / "site"
-OUT = SITE / "index.html"
+OUT = SITE / "explorer.html"  # site/index.html is the hand-written landing page
 WIKI_LINKS = SITE / "wiki-links.json"
 TEMPLATE = Path(__file__).resolve().parent / "explorer_template.html"
 STAGE_C = MODEL / "diag" / "out" / "final-calibration" / "stage-c.md"

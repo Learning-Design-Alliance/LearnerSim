@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How LearnerSim works</title>
+<meta name="description" content="One simulated learner meets a task in a context, is observed through an instrument, and is estimated; step through each part, the process models behind it and its equation.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+<nav class="sitenav" aria-label="LearnerSim site">
+  <a class="home" href="index.html">LearnerSim</a>
+  <a href="how-it-works.html" aria-current="page">How it works</a>
+  <a href="theory.html">Theory of learning</a>
+  <a href="methods.html">Methods</a>
+  <a href="explorer.html">Model explorer</a>
+  <a href="take-part.html">Take part</a>
+  <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>
+</nav>
+<main id="main">
+<h1>How it works</h1>
+<p class="lede">One simulated learner meets one task in one context. Their answer is observed through an imperfect
+  instrument, an estimate of what they know is updated, and practice changes them. This page follows that loop in seven
+  steps and names the process models behind each part.</p>
+<div class="prose">
+<p>A <em>process model</em> is the model of one learning process, such as forgetting or self-concept, written as an
+  equation with the published sources for each of its terms and the rival explanations recorded against it. A
+  <em>knowledge component</em> is a unit of what is learned, such as a skill or a set of facts: each simulated learner
+  has a level on 48 of them, in six domains of eight. Each step below explains its part in plain words first. Its
+  equation is optional reading, behind a heading you can open.</p>
+</div>
+
+<div class="stage">
+<figure class="diagram" style="margin:0">
+<svg id="loop" viewBox="0 0 560 626" role="img" aria-labelledby="loop-title loop-desc">
+  <title id="loop-title">The learning loop in LearnerSim</title>
+  <desc id="loop-desc">A context of class, peers, home and calendar sends incentives to the learner and sets the
+    conditions of a task. The learner has four layers: knowledge; beliefs and value; state that day; and traits, home and
+    growth. The learner meets the task; the performance passes through an instrument; the answers update an estimate of
+    what the learner knows, which supports claims. Practice on the task changes the learner. A dashed arrow from the
+    estimate to the task marks the choice of the next task, which version 1 does not make.</desc>
+  <g data-part="context"><rect class="dg-box" x="20" y="16" width="520" height="74" rx="12"/>
+    <text class="dg-title" x="36" y="45">Context</text>
+    <text class="dg-text" x="36" y="72">class, teacher and peers · home · school calendar</text></g>
+  <g data-part="learner"><rect class="dg-box" x="20" y="126" width="250" height="316" rx="12"/>
+    <text class="dg-title" x="36" y="153">Learner</text></g>
+  <g data-part="plane-know"><rect class="dg-layer" x="34" y="166" width="222" height="58" rx="8"/>
+    <text class="dg-lt" x="46" y="190">Knowledge</text>
+    <text class="dg-text" x="46" y="212">levels and memory</text></g>
+  <g data-part="plane-belief"><rect class="dg-layer" x="34" y="232" width="222" height="58" rx="8"/>
+    <text class="dg-lt" x="46" y="256">Beliefs and value</text>
+    <text class="dg-text" x="46" y="278">self-concept and value</text></g>
+  <g data-part="plane-today"><rect class="dg-layer" x="34" y="298" width="222" height="58" rx="8"/>
+    <text class="dg-lt" x="46" y="322">State that day</text>
+    <text class="dg-text" x="46" y="344">effort, focus, load</text></g>
+  <g data-part="traits"><rect class="dg-layer" x="34" y="364" width="222" height="64" rx="8"/>
+    <text class="dg-lt" x="46" y="388">Traits, home and growth</text>
+    <text class="dg-text" x="46" y="410">capacity grows with age</text></g>
+  <g data-part="task"><rect class="dg-box" x="310" y="126" width="230" height="120" rx="12"/>
+    <text class="dg-title" x="326" y="153">Task</text>
+    <text class="dg-text" x="326" y="180">demands: a set of knowledge</text>
+    <text class="dg-text" x="326" y="200">components</text>
+    <text class="dg-text" x="326" y="226">conditions and criteria</text></g>
+  <g data-part="instrument"><rect class="dg-box" x="310" y="300" width="230" height="110" rx="12"/>
+    <text class="dg-title" x="326" y="327">Instrument</text>
+    <text class="dg-text" x="326" y="354">items sampled, scoring,</text>
+    <text class="dg-text" x="326" y="374">a rater, a guess that lands</text></g>
+  <g data-part="estimate"><rect class="dg-box" x="20" y="496" width="250" height="110" rx="12"/>
+    <text class="dg-title" x="36" y="523">Estimate</text>
+    <text class="dg-text" x="36" y="550">what the learner knows,</text>
+    <text class="dg-text" x="36" y="570">updated after every answer</text></g>
+  <g data-part="claims"><rect class="dg-box" x="310" y="496" width="230" height="110" rx="12"/>
+    <text class="dg-title" x="326" y="523">Claims</text>
+    <text class="dg-text" x="326" y="550">a level in a domain, under</text>
+    <text class="dg-text" x="326" y="570">stated conditions</text></g>
+  <g data-part="f-incent" class="dg-arrowgroup"><path class="dg-arrow" d="M145 90 V118"/>
+    <polygon class="dg-arrowhead" points="139,116 151,116 145,126"/>
+    <text class="dg-label" x="153" y="112">incentives</text></g>
+  <g data-part="f-cond" class="dg-arrowgroup"><path class="dg-arrow" d="M425 90 V118"/>
+    <polygon class="dg-arrowhead" points="419,116 431,116 425,126"/>
+    <text class="dg-label" x="433" y="112">conditions</text></g>
+  <g data-part="f-meet" class="dg-arrowgroup"><path class="dg-arrow" d="M270 178 H302"/>
+    <polygon class="dg-arrowhead" points="300,172 300,184 310,178"/></g>
+  <g data-part="f-practice" class="dg-arrowgroup"><path class="dg-arrow" d="M310 222 H278"/>
+    <polygon class="dg-arrowhead" points="280,216 280,228 270,222"/></g>
+  <g data-part="f-perf" class="dg-arrowgroup"><path class="dg-arrow" d="M425 246 V292"/>
+    <polygon class="dg-arrowhead" points="419,290 431,290 425,300"/>
+    <text class="dg-label" x="433" y="278">performance</text></g>
+  <g data-part="f-obs" class="dg-arrowgroup"><path class="dg-arrow" d="M425 410 V462 H170 V488"/>
+    <polygon class="dg-arrowhead" points="164,486 176,486 170,496"/>
+    <text class="dg-label" x="433" y="448">answers</text></g>
+  <g data-part="f-choose" class="dg-arrowgroup"><path class="dg-arrow dashed" d="M250 496 L290 470 V250 L302 240"/>
+    <polygon class="dg-arrowhead" points="297,235 305,244 310,234"/></g>
+  <g data-part="f-claim" class="dg-arrowgroup"><path class="dg-arrow" d="M270 551 H302"/>
+    <polygon class="dg-arrowhead" points="300,545 300,557 310,551"/></g>
+</svg>
+<figcaption class="legend"><span>Solid arrows: what version 1 simulates.</span>
+  <span>Dashed arrow: the estimate choosing the next task, drawn as designed; in version 1 the estimate does not
+  feed what a learner is offered.</span></figcaption>
+</figure>
+
+<div>
+<div class="stepbar" id="stepbar" hidden>
+  <p class="small muted" style="margin:0">Choose a step, or use Previous and Next. The diagram highlights the parts
+    each step involves.</p>
+  <ol class="stepnav" id="stepnav" aria-label="Steps"></ol>
+  <div class="stepctl"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+  <p id="steplive" class="small muted" aria-live="polite" style="margin:0 0 10px"></p>
+</div>
+
+<section class="step" id="step-1" data-parts="learner plane-know plane-belief plane-today traits" aria-labelledby="s1h">
+  <p class="stepno">Step 1 of 7</p>
+  <h3 id="s1h" tabindex="-1">The learner arrives</h3>
+  <p>Three layers sit over the same knowledge components: what the learner knows, what they believe about themselves
+    and value in each domain, and their state that day. Beneath them are stable traits, a home background, and a
+    capacity (working memory and speed) that grows with age but is not learned. A knowledge component can belong to
+    several domains at once, and growth in one supports growth in related ones.</p>
+  <h4>Process models in this step</h4>
+  <ul class="pmlist">
+    <li><a href="theory.html#pm-age-development">Growing up</a></li>
+    <li><a href="theory.html#pm-coupling">Coupling between knowledge components</a></li>
+    <li><a href="theory.html#pm-known-state">Knowing, but for a slip</a></li>
+    <li><a href="theory.html#pm-misconceptions">Misconceptions and conceptual change</a></li>
+    <li><a href="theory.html#pm-item-memory">Memory for individual items</a></li>
+  </ul>
+  <details><summary>The equation: what the model holds about a learner</summary><div class="inner">
+    <p class="math"><i>S</i><sub><i>i</i></sub>(<i>t</i>) = (<i>b</i><sub><i>i</i></sub>, <i>s</i><sub><i>i</i></sub>,
+      <i>&pi;</i><sub><i>i</i></sub>, <i>h</i><sub><i>i</i></sub>, <i>&theta;</i><sub><i>i</i></sub>(<i>t</i>),
+      &Pscr;<sub><i>i</i></sub>(<i>t</i>), <i>&beta;</i><sub><i>i</i></sub>(<i>t</i>), <i>v</i><sub><i>i</i></sub>(<i>t</i>),
+      <i>&tau;</i><sub><i>it</i></sub>)</p>
+    <dl class="defs">
+      <dt><i>i</i>, <i>t</i></dt><dd>One learner, and time in school days.</dd>
+      <dt><i>b</i><sub><i>i</i></sub></dt><dd>Capacity: working memory and speed. Drawn once for each learner, rising with
+        age, never learned. It also raises how far and how fast the learner's knowledge can grow.</dd>
+      <dt><i>s</i><sub><i>i</i></sub></dt><dd>Senses such as sight and hearing. Not modeled in version 1.</dd>
+      <dt><i>&pi;</i><sub><i>i</i></sub></dt><dd>Stable traits. In version 1, conscientiousness only, which raises effort,
+        optional practice and persistence after errors.</dd>
+      <dt><i>h</i><sub><i>i</i></sub></dt><dd>Home resources. They sort learners into classes, raise starting levels and
+        limits, and make help from a parent more likely.</dd>
+      <dt><i>&theta;</i><sub><i>i</i></sub>(<i>t</i>)</dt><dd>Knowledge: the learner's level on each of the 48 knowledge
+        components, growing toward a limit.</dd>
+      <dt>&Pscr;<sub><i>i</i></sub>(<i>t</i>)</dt><dd>The learner's grain: which groups of knowledge components they have
+        fused into a chunk, so that a task meets the group as one element.</dd>
+      <dt><i>&beta;</i><sub><i>i</i></sub>(<i>t</i>)</dt><dd>Self-concept: how able the learner believes they are in each
+        domain, updated weekly from their standing in class.</dd>
+      <dt><i>v</i><sub><i>i</i></sub>(<i>t</i>)</dt><dd>Value: how much the learner values each domain.</dd>
+      <dt><i>&tau;</i><sub><i>it</i></sub></dt><dd>The learner's state that day: their effort, which enters every answer
+        (step 2).</dd>
+    </dl>
+  </div></details>
+</section>
+
+<section class="step" id="step-2" data-parts="context plane-belief plane-today f-incent" aria-labelledby="s2h">
+  <p class="stepno">Step 2 of 7</p>
+  <h3 id="s2h" tabindex="-1">The context sets incentives</h3>
+  <p>Motivation is part of the learner's state, set against what the context rewards: relevance, stakes and
+    recognition. With fatigue and any threat the setting carries, it shapes how much effort the learner brings that
+    day. The context also holds who is in the class, friends who help or mislead, help at home, and the school
+    calendar, including the summer break. Version 1 also carries two switches that are off by default: missed school
+    days, and the carry-over of past learning conditions into the next grade.</p>
+  <h4>Process models in this step</h4>
+  <ul class="pmlist">
+    <li><a href="theory.html#pm-effort-state">Effort and the state that day</a></li>
+    <li><a href="theory.html#pm-value-achievement">Valuing mathematics</a></li>
+    <li><a href="theory.html#pm-goals-behaviour">Achievement goals</a></li>
+    <li><a href="theory.html#pm-belonging-identity">Belonging and identity</a></li>
+    <li><a href="theory.html#pm-peer-help-networks">Friends and help between peers</a></li>
+    <li><a href="theory.html#pm-parental-help">Help from parents with homework</a></li>
+  </ul>
+  <details><summary>The equation: effort on a given day</summary><div class="inner">
+    <p class="math"><i>&tau;</i><sub><i>it</i></sub> = <i>g</i>(<i>v</i><sub><i>i</i>,<i>d</i>(<i>j</i>)</sub>,
+      <i>&iota;</i><sub><i>c</i></sub>, <i>f</i><sub><i>it</i></sub>, <i>&chi;</i><sub><i>ic</i></sub>)</p>
+    <dl class="defs">
+      <dt><i>&tau;</i><sub><i>it</i></sub></dt><dd>The learner's effort on day <i>t</i>, entering every answer that day.</dd>
+      <dt><i>g</i></dt><dd>How the parts combine. In version 1 a sum: value for the domain, conscientiousness, the class's
+        incentive, a state carried from day to day, episodes of engagement lasting weeks, achievement goals, identity with
+        the domain, less helplessness after failures put down to ability, and fresh day-to-day noise.</dd>
+      <dt><i>v</i><sub><i>i</i>,<i>d</i>(<i>j</i>)</sub></dt><dd>The learner's value for the domain <i>d</i> of task <i>j</i>.</dd>
+      <dt><i>&iota;</i><sub><i>c</i></sub></dt><dd>The class's incentive, shared by its members. It stands for relevance,
+        stakes and recognition together; version 1 does not separate them.</dd>
+      <dt><i>f</i><sub><i>it</i></sub></dt><dd>Fatigue: effort falls with earlier practice the same day, and with an item's
+        position in a test sitting.</dd>
+      <dt><i>&chi;</i><sub><i>ic</i></sub></dt><dd>Threat the setting carries. Schematic: no threat term enters effort in
+        version 1.</dd>
+    </dl>
+  </div></details>
+</section>
+
+<section class="step" id="step-3" data-parts="task context f-cond plane-know" aria-labelledby="s3h">
+  <p class="stepno">Step 3 of 7</p>
+  <h3 id="s3h" tabindex="-1">A task makes demands</h3>
+  <p>A task binds a set of knowledge components under conditions (support, tools, time) and criteria for success. A
+    learner who has fused some of those components into a chunk meets fewer separate elements, so the same task is
+    easier for them in a way its difficulty alone does not capture. Elements beyond what working memory can hold cost
+    both accuracy and learning. Outside the context in which something was taught, the learner must also notice that it
+    applies, and must tell the task apart from similar ones.</p>
+  <h4>Process models in this step</h4>
+  <ul class="pmlist">
+    <li><a href="theory.html#pm-task-class-rich-tasks">Rich tasks</a></li>
+    <li><a href="theory.html#pm-cognitive-load">Working-memory load</a></li>
+    <li><a href="theory.html#pm-chunking">Chunking</a></li>
+    <li><a href="theory.html#pm-transfer-span">Transfer and noticing</a></li>
+    <li><a href="theory.html#pm-discrimination">Telling similar problems apart</a></li>
+  </ul>
+  <details><summary>The equation: the task as this learner meets it</summary><div class="inner">
+    <p class="math">&Dscr;<sub><i>j</i></sub><sup>(<i>i</i>)</sup> = &Dscr;<sub><i>j</i></sub> / &Pscr;<sub><i>i</i></sub>(<i>t</i>),
+      &nbsp;&nbsp; <i>n</i><sub><i>ij</i></sub> = |&Dscr;<sub><i>j</i></sub><sup>(<i>i</i>)</sup>|</p>
+    <dl class="defs">
+      <dt>&Dscr;<sub><i>j</i></sub></dt><dd>The knowledge components task <i>j</i> needs: one for a short item, or a group
+        that a composite task binds together.</dd>
+      <dt>&Pscr;<sub><i>i</i></sub>(<i>t</i>)</dt><dd>The groups learner <i>i</i> has fused into chunks (step 1).</dd>
+      <dt>&Dscr;<sub><i>j</i></sub><sup>(<i>i</i>)</sup></dt><dd>The same components as this learner meets them, a chunk
+        counting as one element.</dd>
+      <dt><i>n</i><sub><i>ij</i></sub></dt><dd>The number of elements the task poses to this learner. Schematic: in version 1
+        a component not yet automated poses more elements the less it is known, an automated one counts for less, and an
+        item can add elements of its own that the task does not need.</dd>
+    </dl>
+  </div></details>
+</section>
+
+<section class="step" id="step-4" data-parts="task instrument plane-know plane-today f-meet f-perf" aria-labelledby="s4h">
+  <p class="stepno">Step 4 of 7</p>
+  <h3 id="s4h" tabindex="-1">Performance meets the instrument</h3>
+  <p>Knowledge, the state that day, the task and the context combine in one response. A learner who has automated a
+    component answers right but for an occasional slip. The instrument then adds noise of its own: which items happened
+    to be sampled, how a rater scored the work, a guess that happens to land, or, on a multiple-choice item, an option
+    recognized as familiar or eliminated as implausible. Learners can also ask for help, or game the system by abusing
+    hints and guessing.</p>
+  <h4>Process models in this step</h4>
+  <ul class="pmlist">
+    <li><a href="theory.html#pm-response-and-within-task-learning">Answering, and learning within an attempt</a></li>
+    <li><a href="theory.html#pm-help-seeking-gaming">Asking for help, and gaming the system</a></li>
+    <li><a href="theory.html#pm-observation-measurement">Observation and scoring</a></li>
+    <li><a href="theory.html#pm-familiarity-recognition">Recognizing a familiar answer</a></li>
+    <li><a href="theory.html#pm-option-elimination">Eliminating options</a></li>
+  </ul>
+  <details><summary>The equation: the strength of an answer, and what is observed</summary><div class="inner">
+    <p class="math"><i>&eta;</i> = &Sigma;<sub><i>e</i></sub> <i>&lambda;</i><sub><i>je</i></sub>
+      <i>C</i><sub><i>e</i></sub>(<i>&theta;</i><sub><i>i</i></sub>) &minus; <i>&delta;</i><sub><i>j</i></sub> &minus;
+      <i>&gamma;</i>(<i>n</i><sub><i>ij</i></sub> &minus; <i>b</i><sub><i>i</i></sub>)<sub>+</sub> +
+      <i>&zeta;</i><i>&tau;</i><sub><i>it</i></sub>, &nbsp;&nbsp; <i>Y</i> = <i>h</i>(<i>&eta;</i> + <i>&epsilon;</i>)</p>
+    <dl class="defs">
+      <dt><i>&eta;</i></dt><dd>The strength of the answer, on the log-odds scale, before the instrument acts.</dd>
+      <dt>&Sigma;<sub><i>e</i></sub> <i>&lambda;</i><sub><i>je</i></sub> <i>C</i><sub><i>e</i></sub></dt><dd>The learner's levels
+        on the task's elements, combined. Schematic: version 1 has no weight for each element; every task combines its
+        components by one fixed rule that mixes the weakest component's level with the average level.</dd>
+      <dt><i>&delta;</i><sub><i>j</i></sub></dt><dd>The item's difficulty.</dd>
+      <dt>(<i>n</i><sub><i>ij</i></sub> &minus; <i>b</i><sub><i>i</i></sub>)<sub>+</sub></dt><dd>Overload: elements beyond
+        working-memory capacity, zero when the task fits; <i>&gamma;</i> is its cost.</dd>
+      <dt><i>&zeta;</i><i>&tau;</i><sub><i>it</i></sub></dt><dd>The learner's effort that day, and how much it counts.</dd>
+      <dt><i>Y</i></dt><dd>What is observed: whether the answer is right, with its response time.</dd>
+      <dt><i>h</i></dt><dd>The instrument: the chance of a right answer given <i>&eta;</i>, with a known state answered
+        right but for a slip, recognition and guessing on multiple choice, and rater error on rich tasks.</dd>
+      <dt><i>&epsilon;</i></dt><dd>The chance part of each answer.</dd>
+    </dl>
+  </div></details>
+</section>
+
+<section class="step" id="step-5" data-parts="instrument estimate f-obs" aria-labelledby="s5h">
+  <p class="stepno">Step 5 of 7</p>
+  <h3 id="s5h" tabindex="-1">The estimate updates</h3>
+  <p>An estimator reads the learner's answers, and only what a practice platform records (the item, its knowledge
+    component, the time, whether the answer was right and whether help was used), never the simulator's hidden state.
+    Like a weather forecast, it forecasts, observes and updates: before each answer it predicts the chance of success,
+    and after it, it revises its belief and how uncertain that belief is. Evidence counts for less the longer ago it was
+    gathered, and a term expects the drop in accuracy after a break. This estimator, labeled E3, is the part of version 1
+    that was tested on real learners' data.</p>
+  <h4>Process model in this step</h4>
+  <ul class="pmlist">
+    <li><a href="theory.html#pm-state-estimation">Estimating what a learner knows (E3)</a></li>
+  </ul>
+  <details><summary>The equations: the estimator's state and its model of an answer</summary><div class="inner">
+    <p>For learner <i>l</i> and knowledge component <i>k</i>, the estimate is a success level on the log-odds scale:</p>
+    <p class="math"><i>s</i><sub><i>lk</i></sub> = <i>&mu;</i><sub><i>k</i></sub> + <i>&lambda;</i><sub><i>k</i></sub>
+      <i>g</i><sub><i>l</i></sub> + <i>u</i><sub><i>lk</i></sub></p>
+    <p>An item <i>i</i> on that component, answered after <i>x</i> earlier attempts on it, is right with probability</p>
+    <p class="math"><i>P</i> = <i>c</i><sub><i>i</i></sub> + (<i>d</i><sub><i>i</i></sub> &minus; <i>c</i><sub><i>i</i></sub>)
+      &sigma;( <i>a</i><sub><i>i</i></sub> (<i>m</i> + <i>&beta;</i> log(1 + <i>x</i>) &minus; <i>h</i> &minus;
+      <i>b</i><sub><i>i</i></sub>) / <i>&kappa;</i> )</p>
+    <dl class="defs">
+      <dt><i>&mu;</i><sub><i>k</i></sub></dt><dd>How hard the knowledge component is for learners in general.</dd>
+      <dt><i>g</i><sub><i>l</i></sub>, <i>&lambda;</i><sub><i>k</i></sub></dt><dd>The learner's general level, and how much it
+        counts on this component.</dd>
+      <dt><i>u</i><sub><i>lk</i></sub></dt><dd>What is particular to this learner on this component.</dd>
+      <dt><i>m</i>, <i>&kappa;</i></dt><dd>The estimator's current mean belief about <i>s</i><sub><i>lk</i></sub>, and a factor
+        that widens the prediction by its uncertainty.</dd>
+      <dt><i>a</i><sub><i>i</i></sub>, <i>b</i><sub><i>i</i></sub></dt><dd>The item's discrimination and difficulty.</dd>
+      <dt><i>c</i><sub><i>i</i></sub>, <i>d</i><sub><i>i</i></sub></dt><dd>The item's floor for lucky guesses and its ceiling
+        below certainty for slips (a four-parameter logistic item model; Barton &amp; Lord, 1981).</dd>
+      <dt><i>&beta;</i> log(1 + <i>x</i>)</dt><dd>Gains from earlier practice on the component.</dd>
+      <dt><i>h</i></dt><dd>The gap term: the expected drop in accuracy after a break, rising with its length.</dd>
+      <dt>&sigma;</dt><dd>The logistic function, which turns log-odds into a probability.</dd>
+    </dl>
+    <p>After each answer the belief is updated by an assumed-density filter, which keeps only the mean and the variance
+      of the belief (Minka, 2001). Before evidence on a component is read, it is discounted for the time since that
+      component was last practiced.</p>
+  </div></details>
+</section>
+
+<section class="step" id="step-6" data-parts="task learner plane-know plane-belief f-practice estimate f-choose" aria-labelledby="s6h">
+  <p class="stepno">Step 6 of 7</p>
+  <h3 id="s6h" tabindex="-1">Practice changes the learner</h3>
+  <p>Lessons and practice raise knowledge components, more when a lesson can attach to what the learner already knows.
+    Coupling spreads gains slowly to related components. Unused gains fade, more slowly after practice spread over time,
+    and across the summer break. Components used together can fuse into a chunk. Errors can correct a misconception,
+    discussion with a partner can change an answer, and self-concept follows the learner's standing in class and in their
+    other subjects. In the model as designed, the estimate would then choose the next task, so that measuring changes
+    what the learner meets; in version 1 that loop is open, and the simulated platform follows a fixed policy.</p>
+  <h4>Process models in this step</h4>
+  <ul class="pmlist">
+    <li><a href="theory.html#pm-lesson-attachment">Lessons attach to prior knowledge</a></li>
+    <li><a href="theory.html#pm-memory-forgetting">Forgetting</a></li>
+    <li><a href="theory.html#pm-spacing">Spacing</a></li>
+    <li><a href="theory.html#pm-summer-break">The summer break</a></li>
+    <li><a href="theory.html#pm-chunking">Chunking</a></li>
+    <li><a href="theory.html#pm-self-concept-comparison">Self-concept by comparison</a></li>
+    <li><a href="theory.html#pm-attribution-persistence">Explaining success and failure</a></li>
+    <li><a href="theory.html#pm-discussion-persuasion">Discussion between partners</a></li>
+  </ul>
+  <details><summary>The equation: how a level changes</summary><div class="inner">
+    <p class="math"><i>&theta;&#775;</i><sub><i>ik</i></sub> = <i>a</i><sub><i>i</i></sub><i>&theta;</i><sub><i>ik</i></sub>
+      (1 &minus; <i>&theta;</i><sub><i>ik</i></sub>/<i>K</i><sub><i>ik</i></sub>) +
+      (<i>a</i><sub><i>i</i></sub><i>&theta;</i><sub><i>ik</i></sub>/<i>K</i><sub><i>ik</i></sub>)
+      &Sigma;<sub><i>l</i></sub> <i>M</i><sub><i>kl</i></sub><i>&theta;</i><sub><i>il</i></sub> +
+      <i>u</i><sub><i>ik</i></sub> &minus; <i>&phi;</i><sub><i>k</i></sub><i>&theta;</i><sub><i>ik</i></sub></p>
+    <dl class="defs">
+      <dt><i>&theta;&#775;</i><sub><i>ik</i></sub></dt><dd>The change per school day in learner <i>i</i>'s level on knowledge
+        component <i>k</i>.</dd>
+      <dt><i>a</i><sub><i>i</i></sub></dt><dd>A growth rate. Schematic: in version 1 growth without practice has one rate for
+        everyone, and the learner's own rate scales what lessons and practice add.</dd>
+      <dt><i>K</i><sub><i>ik</i></sub></dt><dd>The learner's own limit on the component, set by capacity, home and the
+        component.</dd>
+      <dt><i>M</i><sub><i>kl</i></sub></dt><dd>How strongly component <i>l</i> supports growth in component <i>k</i>: the
+        same for every learner, stronger within a domain, after the mutualism model of general intelligence (van der Maas
+        et al., 2006).</dd>
+      <dt><i>u</i><sub><i>ik</i></sub></dt><dd>What practice and lessons add, scaled by effort and reduced by overload; more
+        after an effortful success, less after a failure.</dd>
+      <dt><i>&phi;</i><sub><i>k</i></sub><i>&theta;</i><sub><i>ik</i></sub></dt><dd>Forgetting. Schematic: version 1 has no
+        constant rate. While a component is unused, its gain above a floor fades with the days since it was last
+        practiced, along a curve whose half-life grows with spaced retrieval.</dd>
+    </dl>
+  </div></details>
+</section>
+
+<section class="step" id="step-7" data-parts="estimate claims f-claim" aria-labelledby="s7h">
+  <p class="stepno">Step 7 of 7</p>
+  <h3 id="s7h" tabindex="-1">Claims are made</h3>
+  <p>In the model as designed, a claim about a learner is a probability about their level in a domain, under stated
+    conditions: with or without support, and for typical or best performance. No process model covers claims in
+    version 1. The estimator gives the nearest thing for a single knowledge component: the probability that the
+    learner's success level exceeds a threshold, given their answers. Whether such claims predict later courses or
+    work is not known.</p>
+  <h4>Process models in this step</h4>
+  <p class="small muted">None in version 1.</p>
+  <details><summary>The equation: a claim as designed</summary><div class="inner">
+    <p class="math">Pr(<i>&theta;&#772;</i><sub><i>iD</i></sub> &ge; <i>c</i> | <i>Y</i>, conditions)</p>
+    <dl class="defs">
+      <dt><i>&theta;&#772;</i><sub><i>iD</i></sub></dt><dd>Learner <i>i</i>'s level in domain <i>D</i> as a whole. Not
+        modeled in version 1: a domain is a set of knowledge components, and a test samples items across them.</dd>
+      <dt><i>c</i></dt><dd>The level the claim asserts.</dd>
+      <dt><i>Y</i>, conditions</dt><dd>Every answer observed, and the conditions under which it was given. Not modeled in
+        version 1.</dd>
+    </dl>
+  </div></details>
+</section>
+</div>
+</div>
+
+<section aria-labelledby="day">
+<h2 id="day">The simulated school</h2>
+<div class="prose">
+<p>The loop runs inside a simulated school. Each learner belongs to a class. On each school day the simulated platform
+  offers practice in each taught domain: a fixed number of attempts, more when the previous day's accuracy was low, and
+  optional attempts that rise with conscientiousness. A new knowledge component is introduced at a fixed interval with a
+  lesson, and practice mixes the newest component with review. Each week, self-concept, value and goals are updated from
+  the learner's standing in their class. The 29 process models belong to ten subsystems, sets of process models that
+  work together to produce one kind of behavior and are tested together.</p>
+<p>For the full entry of every process model, with its equation as the code runs it, its settings and its tests, see
+  the <a href="explorer.html">model explorer</a>.</p>
+</div>
+</section>
+
+<script>
+/* The step-through: shows one step at a time and highlights its parts in the diagram. Without this script every step
+   is shown in order and the diagram is static. */
+(function () {
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var svg = document.getElementById("loop");
+  var nav = document.getElementById("stepnav");
+  var bar = document.getElementById("stepbar");
+  var live = document.getElementById("steplive");
+  var prev = document.getElementById("prev"), next = document.getElementById("next");
+  if (!steps.length || !svg || !nav) return;
+  var cur = 0, buttons = [];
+  steps.forEach(function (s, i) {
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = String(i + 1);
+    var title = s.querySelector("h3").textContent;
+    b.setAttribute("aria-label", "Step " + (i + 1) + ": " + title);
+    b.title = title;
+    b.addEventListener("click", function () { show(i, true); });
+    li.appendChild(b); nav.appendChild(li); buttons.push(b);
+  });
+  function show(i, focus) {
+    cur = i;
+    var parts = steps[i].getAttribute("data-parts").split(/\s+/);
+    steps.forEach(function (s, j) { s.hidden = j !== i; });
+    buttons.forEach(function (b, j) { if (j === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    svg.classList.add("dim");
+    Array.prototype.forEach.call(svg.querySelectorAll("[data-part]"), function (g) {
+      g.classList.toggle("on", parts.indexOf(g.getAttribute("data-part")) >= 0);
+    });
+    prev.disabled = i === 0; next.disabled = i === steps.length - 1;
+    live.textContent = "Step " + (i + 1) + " of " + steps.length + ": " + steps[i].querySelector("h3").textContent;
+    if (focus) steps[i].querySelector("h3").focus({ preventScroll: window.matchMedia("(min-width: 900px)").matches });
+  }
+  prev.addEventListener("click", function () { if (cur > 0) show(cur - 1, true); });
+  next.addEventListener("click", function () { if (cur < steps.length - 1) show(cur + 1, true); });
+  bar.hidden = false;
+  var h = location.hash.match(/^#step-(\d)$/);
+  show(h ? Math.min(steps.length, Math.max(1, +h[1])) - 1 : 0, false);
+})();
+</script>
+</main>
+<footer class="site">
+  <p>LearnerSim is an open simulator of learning, developed in the public repository
+    <a href="https://github.com/Learning-Design-Alliance/LearnerSim">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
+    are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
+  <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
+    (Porcaro, 2026). Every number on these pages is copied from that release. Where this site and the release differ,
+    the release is the authority.</p>
+</footer>
+</div>
+</body>
+</html>
