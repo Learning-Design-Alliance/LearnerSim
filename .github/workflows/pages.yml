@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read   # the deploy step lists this run's artifacts
   pages: write
   id-token: write
 concurrency:
