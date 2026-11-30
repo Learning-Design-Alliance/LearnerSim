@@ -41,6 +41,15 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 - The E3 smoke check is named by its role: `checks/estimator_smoke.py`, reading the current estimator from
   `checks/state-estimator.yaml`. `checks/e3_smoke.py` still runs it, with the same output. No model output changed.
 
-## 1.0.0 (not yet tagged)
+## 1.0.0 (tagged 30 Nov 2026)
 
-V1. The entry is completed when the maintainers make the tag: commit, digests, registry hash, release version and DOI.
+V1, the version the research release *An Open, Bottom-Up Simulator of Learning* (learning-model-2026 1.0.0) specifies.
+
+- Simulator commit: `v1.0.0` = 0119d088b9b604b673006324bdaa7539025006d8.
+- Release base digest: `edaf43761f67e507` (`checks/reference/base.json`, checked by the fast tier's BASE check).
+- Fast tier reference: `checks/reference/release-base-n500-seed0.json`, SHA-256
+  051a3828d5c05c7fa5d6dcee57dfabff83d52db73bb2429803dcb25c9947b573; `checks/reference/base.json`, SHA-256
+  8653d2964815d0a86cfd0b68eb0d80b96a4d8133848820ea82db76b83d2fdf3e.
+- Target registry (`model/targets.yaml` and its parts): SHA-256 of the file listing
+  3d59b6e963f07d8743049039f78cf24642566bc9c216309d4a6fde3bbc0c52cc, as the release file records it.
+- Research release: learning-model-2026 1.0.0, DOI [10.5281/zenodo.24693808](https://doi.org/10.5281/zenodo.24693808).
