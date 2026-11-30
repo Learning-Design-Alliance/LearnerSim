@@ -1,0 +1,441 @@
+# The maintainers' overlay on the generated issue list (tools/issue_list.py applies it last).
+# held: entries left out while their work is under way elsewhere; groups: several entries opened as one issue;
+# extra: work no registry produces. Edit here, then run tools/issue_list.py; never edit open-issues.* by hand.
+held:
+  rival-unscored/attribution-persistence/error-run-quitting: Switch built; being scored in a calibration search against the
+    fitting targets. Reopens if that search does not decide it.
+  rival-unscored/belonging-identity/ae-autonomy-support: Switch built; being scored in a calibration search against the fitting
+    targets. Reopens if that search does not decide it.
+  rival-unscored/belonging-identity/ae-efficacy: Switch built; being scored in a calibration search against the fitting targets.
+    Reopens if that search does not decide it.
+  rival-unscored/belonging-identity/ae-goal-at-source-size: Switch built; being scored in a calibration search against the
+    fitting targets. Reopens if that search does not decide it.
+  rival-unscored/belonging-identity/ae-goal-general: Switch built; being scored in a calibration search against the fitting
+    targets. Reopens if that search does not decide it.
+  rival-unscored/belonging-identity/ae-interest: Switch built; being scored in a calibration search against the fitting targets.
+    Reopens if that search does not decide it.
+  rival-unscored/belonging-identity/no-belonging: Switch built; being scored in a calibration search against the fitting targets.
+    Reopens if that search does not decide it.
+  rival-unscored/chunking/no-chunks: Switch built; being scored in a calibration search against the fitting targets. Reopens
+    if that search does not decide it.
+  rival-unscored/coupling/no intrinsic growth: Switch built; being scored in a calibration search against the fitting targets.
+    Reopens if that search does not decide it.
+  rival-unscored/discrimination/no-discrimination: Switch built; being scored in a calibration search against the fitting
+    targets. Reopens if that search does not decide it.
+  rival-unscored/discussion-persuasion/confidence-only: Switch built; being scored in a calibration search against the fitting
+    targets. Reopens if that search does not decide it.
+  rival-unscored/discussion-persuasion/truth-wins: Switch built; being scored in a calibration search against the fitting
+    targets. Reopens if that search does not decide it.
+  rival-unscored/effort-state/no rate drift: Switch built; being scored in a calibration search against the fitting targets.
+    Reopens if that search does not decide it.
+  rival-unscored/familiarity-recognition/no-familiarity: Switch built; being scored in a calibration search against the fitting
+    targets. Reopens if that search does not decide it.
+  rival-unscored/goals-behaviour/goals-as-readout: Switch built; being scored in a calibration search against the fitting
+    targets. Reopens if that search does not decide it.
+  rival-unscored/goals-behaviour/no-goals: Switch built; being scored in a calibration search against the fitting targets.
+    Reopens if that search does not decide it.
+  rival-unscored/help-seeking-gaming/competence-threat-avoidance: Switch built; being scored in a calibration search against
+    the fitting targets. Reopens if that search does not decide it.
+  rival-unscored/help-seeking-gaming/content-placed-gaming: Switch built; being scored in a calibration search against the
+    fitting targets. Reopens if that search does not decide it.
+  rival-unscored/help-seeking-gaming/error-triggered-help: Switch built; being scored in a calibration search against the
+    fitting targets. Reopens if that search does not decide it.
+  rival-unscored/help-seeking-gaming/hard-item-gaming: Switch built; being scored in a calibration search against the fitting
+    targets. Reopens if that search does not decide it.
+  rival-unscored/item-memory/no item memory beyond the component: Switch built; being scored in a calibration search against
+    the fitting targets. Reopens if that search does not decide it.
+  rival-unscored/misconceptions/no-misconceptions: Switch built; being scored in a calibration search against the fitting
+    targets. Reopens if that search does not decide it.
+  rival-unscored/option-elimination/format: Switch built; being scored in a calibration search against the fitting targets.
+    Reopens if that search does not decide it.
+  rival-unscored/option-elimination/misconception-only: Switch built; being scored in a calibration search against the fitting
+    targets. Reopens if that search does not decide it.
+  rival-unscored/parental-help/no-parents: Switch built; being scored in a calibration search against the fitting targets.
+    Reopens if that search does not decide it.
+  rival-unscored/peer-help-networks/explain-competence-rate: Switch built; being scored in a calibration search against the
+    fitting targets. Reopens if that search does not decide it.
+  rival-unscored/peer-help-networks/explain-goal-gate: Switch built; being scored in a calibration search against the fitting
+    targets. Reopens if that search does not decide it.
+  rival-unscored/peer-help-networks/teacher-only: Switch built; being scored in a calibration search against the fitting targets.
+    Reopens if that search does not decide it.
+  rival-unscored/response-and-within-task-learning/common learning rate: Switch built; being scored in a calibration search
+    against the fitting targets. Reopens if that search does not decide it.
+  rival-unscored/task-class-rich-tasks/exposure: Switch built; being scored in a calibration search against the fitting targets.
+    Reopens if that search does not decide it.
+  rival-unscored/task-class-rich-tasks/no-task-class: Switch built; being scored in a calibration search against the fitting
+    targets. Reopens if that search does not decide it.
+  rival-unscored/transfer-span/no-span: Switch built; being scored in a calibration search against the fitting targets. Reopens
+    if that search does not decide it.
+groups:
+- id: group/import-estimands-and-ages
+  labels:
+  - kind:target
+  - kind:target-estimand
+  - kind:target-age
+  title: Import the estimands and age matches established for 226 target-ladder entries
+  note: Each of these targets has had its estimand fields and its age match established from its source, recorded outside
+    the registry so far. Import them into the target registry (a band review where a band would move), and these entries leave
+    the list.
+  members:
+  - target-age/AT1_d
+  - target-age/AT2_r
+  - target-age/AT3_beta
+  - target-age/AT3_quit
+  - target-age/AT5_d
+  - target-age/B1_test
+  - target-age/BF1_context
+  - target-age/BF2_ratio
+  - target-age/C4S_bottom
+  - target-age/C4S_gap
+  - target-age/C4S_top
+  - target-age/C4_bottom
+  - target-age/C4_gap
+  - target-age/C4_top
+  - target-age/DC1_near
+  - target-age/DC2_far
+  - target-age/DC2_gap
+  - target-age/DC3_far_ratio
+  - target-age/DC3_near_ratio
+  - target-age/DC4_near_minus_far
+  - target-age/G1R_map
+  - target-age/G1R_pap
+  - target-age/G1R_pav
+  - target-age/G1_map
+  - target-age/G1_pap
+  - target-age/G1_pav
+  - target-age/G2_heavy
+  - target-age/G2_heavy_ts
+  - target-age/G2_partial
+  - target-age/G2_share
+  - target-age/G3_pap
+  - target-age/G3_value
+  - target-age/G4_map
+  - target-age/G4_skip
+  - target-age/G4_wa
+  - target-age/H1_bottom
+  - target-age/H1_bottom_1101b
+  - target-age/H1_top
+  - target-age/H1_top_1101b
+  - target-age/IAFM_delta
+  - target-age/IAFM_delta_positive
+  - target-age/IAFM_theta
+  - target-age/IAFM_theta_below_mastery
+  - target-age/IL1_d1
+  - target-age/K55a_near_d
+  - target-age/K55a_near_ratio_dm
+  - target-age/KPa_diff
+  - target-age/KPa_intuitive
+  - target-age/KPbT_strong
+  - target-age/KPbT_weak_e
+  - target-age/KPbT_weak_n
+  - target-age/KPb_before
+  - target-age/KPb_strong
+  - target-age/KPb_weak_e
+  - target-age/KPb_weak_n
+  - target-age/KPc_l1
+  - target-age/KPc_ratio
+  - target-age/KPg_gap
+  - target-age/LA_diff
+  - target-age/LA_r
+  - target-age/LB_ratio
+  - target-age/LB_ratio_k
+  - target-age/LC_rho
+  - target-age/LD_high
+  - target-age/LD_low
+  - target-age/LE_d
+  - target-age/LF_rt
+  - target-age/M1_asymmetry
+  - target-age/M1_neither_gain
+  - target-age/M1_switch_rw
+  - target-age/M2_ratio
+  - target-age/M3_pairs
+  - target-age/M3_right_hub
+  - target-age/M3_wrong_hub
+  - target-age/M4_density
+  - target-age/M4_downhill
+  - target-age/M4_isolates
+  - target-age/M4_reciprocity
+  - target-age/N1_high
+  - target-age/N1_low
+  - target-age/N2_bottom
+  - target-age/N2_overall
+  - target-age/NWa_r
+  - target-age/NWc_gap_sd
+  - target-age/NWi_wicked
+  - target-age/P10_spurt
+  - target-age/P10_var_ratio
+  - target-age/P1_gain
+  - target-age/P1_gain_1101b
+  - target-age/P1_share
+  - target-age/P1_share_1101b
+  - target-age/P2-SC
+  - target-age/P2_achievement
+  - target-age/P2_self_concept
+  - target-age/P3_d10
+  - target-age/P4_expert
+  - target-age/P4_novice
+  - target-age/P5_item_repeat
+  - target-age/P5_rich_pt
+  - target-age/P6_support
+  - target-age/P7_item_ratio
+  - target-age/P7_level_ratio
+  - target-age/P8_pre_gain
+  - target-age/P9_testing
+  - target-age/PH_intrusive
+  - target-age/PH_supportive
+  - target-age/PS1_spin
+  - target-age/PS2_quit
+  - target-age/PS2_share
+  - target-age/RE1
+  - target-age/RE2
+  - target-age/RE4_coef
+  - target-age/RE4_r
+  - target-age/RF1_d
+  - target-age/S1_harvesters
+  - target-age/SL1_err
+  - target-age/SS1_session_carry_r
+  - target-age/SS2_momentary_lag1_r
+  - target-age/SS3_item_stability_r
+  - target-age/SS5_residual_dll_excess
+  - target-age/T1_dip_share
+  - target-age/T1_pass_share
+  - target-age/T2b_item_value_lrr
+  - target-age/TF_ratio
+  - target-age/TG_ratio
+  - target-age/TG_routine
+  - target-age/TK_trap
+  - target-age/TREP0_same_day_repeat_adv
+  - target-age/TREP1_same_day_repeat_adv
+  - target-age/V8E4_PF2_value_direct
+  - target-age/V8E5_effort_on_value_given_sc
+  - target-age/V8E_ach_to_value
+  - target-age/V8E_r_effort_pre
+  - target-age/V8F_TE1_r_effort_score
+  - target-age/V8F_TE3_effort_given_sc
+  - target-age/Z1_answer_test
+  - target-age/Z1_hint_test
+  - target-age/Z3_increase
+  - target-estimand/AT1_d
+  - target-estimand/AT2_r
+  - target-estimand/AT3_beta
+  - target-estimand/AT3_quit
+  - target-estimand/AT5_d
+  - target-estimand/B1_test
+  - target-estimand/BF2_ratio
+  - target-estimand/C4S_bottom
+  - target-estimand/C4S_gap
+  - target-estimand/C4S_top
+  - target-estimand/C4_bottom
+  - target-estimand/C4_gap
+  - target-estimand/C4_top
+  - target-estimand/DV1_r_maths_verbal
+  - target-estimand/G1R_map
+  - target-estimand/G1R_pap
+  - target-estimand/G1R_pav
+  - target-estimand/G1_map
+  - target-estimand/G1_pap
+  - target-estimand/G1_pav
+  - target-estimand/G3_pap
+  - target-estimand/G3_value
+  - target-estimand/H1_bottom
+  - target-estimand/H1_bottom_1101b
+  - target-estimand/H1_top
+  - target-estimand/H1_top_1101b
+  - target-estimand/IL1_d1
+  - target-estimand/KPa_diff
+  - target-estimand/KPbT_strong
+  - target-estimand/KPbT_weak_e
+  - target-estimand/KPbT_weak_n
+  - target-estimand/KPb_before
+  - target-estimand/KPb_strong
+  - target-estimand/KPb_weak_e
+  - target-estimand/KPb_weak_n
+  - target-estimand/KPc_l1
+  - target-estimand/KPc_ratio
+  - target-estimand/LA_diff
+  - target-estimand/LA_r
+  - target-estimand/LB_ratio
+  - target-estimand/LB_ratio_k
+  - target-estimand/LE_d
+  - target-estimand/LF_rt
+  - target-estimand/M1_asymmetry
+  - target-estimand/M1_neither_gain
+  - target-estimand/M1_switch_rw
+  - target-estimand/M2_ratio
+  - target-estimand/M3_pairs
+  - target-estimand/M3_right_hub
+  - target-estimand/M3_wrong_hub
+  - target-estimand/M4_density
+  - target-estimand/M4_downhill
+  - target-estimand/M4_isolates
+  - target-estimand/M4_reciprocity
+  - target-estimand/N1_high
+  - target-estimand/N1_low
+  - target-estimand/N2_overall
+  - target-estimand/NWc_gap_sd
+  - target-estimand/P10_spurt
+  - target-estimand/P10_var_ratio
+  - target-estimand/P2-SC
+  - target-estimand/P2_achievement
+  - target-estimand/P2_self_concept
+  - target-estimand/P3_d10
+  - target-estimand/P4_expert
+  - target-estimand/P4_novice
+  - target-estimand/P5_rich_pt
+  - target-estimand/PH_intrusive
+  - target-estimand/PH_supportive
+  - target-estimand/PS1_spin
+  - target-estimand/PS2_quit
+  - target-estimand/PS2_share
+  - target-estimand/RF1_d
+  - target-estimand/SL1_err
+  - target-estimand/SS1_session_carry_r
+  - target-estimand/SS2_momentary_lag1_r
+  - target-estimand/SS3_item_stability_r
+  - target-estimand/SS5_residual_dll_excess
+  - target-estimand/T1_dip_share
+  - target-estimand/T1_pass_share
+  - target-estimand/TG_ratio
+  - target-estimand/TG_routine
+  - target-estimand/TREP0_same_day_repeat_adv
+  - target-estimand/TREP1_same_day_repeat_adv
+  - target-estimand/V8E_r_effort_pre
+  - target-estimand/Z1_answer_test
+  - target-estimand/Z1_hint_test
+  - target-estimand/Z3_increase
+- id: group/unsourced-constants-no-fitting-target
+  labels:
+  - kind:source
+  - kind:unsourced-constant
+  title: 77 unsourced constants move no fitting target (low priority)
+  note: A one-at-a-time screen moved each of these constants across a plausible range and no fitting target moved beyond the
+    screen's threshold. A source for any of them is welcome but will not change the calibration, so they are one issue rather
+    than one each.
+  members:
+  - unsourced-constant/AUT_ELEM
+  - unsourced-constant/AUT_MS
+  - unsourced-constant/AUT_NEED0
+  - unsourced-constant/AUT_P
+  - unsourced-constant/CARRY
+  - unsourced-constant/CASCADE
+  - unsourced-constant/CLIM_SHIFT
+  - unsourced-constant/CONS
+  - unsourced-constant/CONTEXT_SD
+  - unsourced-constant/DRIFT_HALF
+  - unsourced-constant/DRIFT_SD
+  - unsourced-constant/EF0
+  - unsourced-constant/EXT_PROBS
+  - unsourced-constant/EXT_RETAIN
+  - unsourced-constant/EXT_VAL
+  - unsourced-constant/FB_S
+  - unsourced-constant/FIT_G
+  - unsourced-constant/FIT_V
+  - unsourced-constant/FRAG_H
+  - unsourced-constant/FRIEND_V
+  - unsourced-constant/G9_EV_S
+  - unsourced-constant/G9_NMAX
+  - unsourced-constant/GOAL_CORR
+  - unsourced-constant/HALF_MAX
+  - unsourced-constant/INTF_WG
+  - unsourced-constant/KAPPA_NEAR
+  - unsourced-constant/KAPPA_SELF
+  - unsourced-constant/LAB_FAIL
+  - unsourced-constant/LAB_G
+  - unsourced-constant/LAB_S0
+  - unsourced-constant/LOW_W
+  - unsourced-constant/MEM_C
+  - unsourced-constant/MEM_FLOOR
+  - unsourced-constant/MEM_INTF
+  - unsourced-constant/MEM_SAV
+  - unsourced-constant/OBS_COMP_SD
+  - unsourced-constant/ONSET_MEAN
+  - unsourced-constant/ONSET_SD
+  - unsourced-constant/OPT0
+  - unsourced-constant/OPT_SLOPE
+  - unsourced-constant/P_WIDTH
+  - unsourced-constant/R231_C0
+  - unsourced-constant/R231_G
+  - unsourced-constant/R30_KAPPA
+  - unsourced-constant/R30_LAB_DAYS
+  - unsourced-constant/RATE_V
+  - unsourced-constant/RESIST_SLOPE
+  - unsourced-constant/RESP_TAU
+  - unsourced-constant/RF_PRIM
+  - unsourced-constant/RF_SC
+  - unsourced-constant/RHO_VALUE
+  - unsourced-constant/SAV_K
+  - unsourced-constant/SC_LAMBDA
+  - unsourced-constant/SC_PHI
+  - unsourced-constant/SC_PSI
+  - unsourced-constant/SC_RESID_TAU
+  - unsourced-constant/SC_SCALE
+  - unsourced-constant/SC_SIGMA
+  - unsourced-constant/SPAN_CMP
+  - unsourced-constant/SP_G
+  - unsourced-constant/SP_T
+  - unsourced-constant/STUDY_FRAC
+  - unsourced-constant/S_RESP
+  - unsourced-constant/TEST_DIST
+  - unsourced-constant/TEST_SD
+  - unsourced-constant/TR_COST
+  - unsourced-constant/TV_W
+  - unsourced-constant/US_RH
+  - unsourced-constant/US_SD
+  - unsourced-constant/V8E2_AV
+  - unsourced-constant/V8E2_BV
+  - unsourced-constant/V8E2_OPT
+  - unsourced-constant/V8E2_QUIT
+  - unsourced-constant/VIS_COST
+  - unsourced-constant/VIS_PAP
+  - unsourced-constant/WARM_DROP
+  - unsourced-constant/XFER_TAU
+extra:
+- id: maintenance/record-constant-ranges
+  labels:
+  - kind:source
+  - kind:unsourced-constant
+  title: Record a plausible range and its basis with every unsourced constant
+  note: Give each unsourced constant a range (low, high, scale) with its basis (an analogue source or a stated judgement),
+    so its provenance shows how far the value is pinned without a source and calibration has a defined space to search.
+- id: maintenance/speed-up-world
+  labels:
+  - enhancement
+  - target-version:patch
+  title: Speed up world.py's hot loops without changing what they compute
+  note: A profile of one full run puts almost all of its time in world simulation, with world.limit (called from the general
+    level's update) and the per-attempt loop in world.attempt the largest shares. Start there. Every statistic must stay byte-identical
+    on fixed configurations and seeds; a difference is a bug, not a tolerance.
+- id: maintenance/one-world-observers
+  labels:
+  - enhancement
+  - target-version:patch
+  title: One world loop with observers instead of one world per readout
+  note: 'patterns.main and explore_selfconcept.main each build and simulate their own world. Move to one world per run, with
+    each readout declaring the days it observes and recording on branches. Note: patterns.main gives its summer tests on the
+    main world, which draws from w.rng, so readouts after the summer break are a different realisation from a fresh world
+    (the same model). Statistics read before the first main-world draw must stay byte-identical; after it, no systematic difference
+    over seeds.'
+- id: maintenance/kp-before-no-trap-item
+  labels:
+  - bug
+  - target-version:patch
+  title: patterns.kp_before crashes on a world with no trap item on a component
+  note: A world that draws no trap item on a component kp_before reads (possible at low TRAP_SHARE) crashes the whole pattern
+    run (np.column_stack of nothing) and loses every other statistic. Skip such a component, as kp_end already does, and return
+    NaN only when no domain has one. Unchanged wherever every domain has a trap item.
+- id: maintenance/gaming-share-unit
+  labels:
+  - kind:target
+  - target-version:patch
+  title: 'G2_share: compare gaming in the same unit as its source'
+  note: The source reports gaming as a share of twenty-second observation windows; the simulator reads a share of attempts,
+    so the band is probably too low. Derive an attempt-level band (state the actions-per-window assumption and widen the band),
+    with a band review, then refit and re-check the targets.
+- id: maintenance/readouts-k55a-ss5
+  labels:
+  - kind:target
+  - enhancement
+  title: Readouts for K55a_near_ratio_dm and SS5_residual_dll_excess
+  note: Both are fitting targets with a band but no code that computes them from a run, so no calibration can use them. Each
+    readout passes an identity check (other statistics unchanged) and a sensitivity check (a planted change moves it beyond
+    seed noise).
