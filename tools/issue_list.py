@@ -31,6 +31,10 @@ the entry leaves the list.
     python3 tools/issue_list.py --check    # exit 1 if the committed files differ from a fresh run
     python3 tools/issue_list.py --counts   # counts per kind only
 
+The maintainers' overlay, contributing/issue-pruning.yaml, is applied last (`prune`): entries held while their work is
+under way elsewhere, entries opened as one grouped issue, and work no registry produces. Without it the list is the
+registries' alone.
+
 Reads only; standard library and PyYAML (and model/target_registry.py for the target ladder).
 """
 from __future__ import annotations
@@ -46,6 +50,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "model"
 OUT_MD = ROOT / "contributing" / "open-issues.md"
 OUT_JSON = ROOT / "contributing" / "open-issues.json"
+PRUNING = ROOT / "contributing" / "issue-pruning.yaml"
 sys.path.insert(0, str(MODEL))
 
 RUNGS = ("C0", "C1", "C2", "C3", "C4", "C5", "C6")
@@ -61,6 +66,8 @@ KIND_TITLE = {
     "target-age": "Confirm a target's age match",
     "rival-unscored": "Build or score a rival",
     "experiment": "Run an experiment that separates a rival",
+    "group": "Grouped work (several registry entries, one issue)",
+    "maintenance": "Maintenance and release work",
 }
 
 
@@ -176,10 +183,38 @@ def rival_issues(M) -> tuple[list, list]:
     return riv, exp
 
 
-def build() -> list:
+def build_raw() -> list:
     M = mechanisms()
     riv, exp = rival_issues(M)
     return mechanism_issues(M) + constant_issues() + target_issues() + riv + exp
+
+
+def prune(raw: list) -> tuple[list, list]:
+    """Apply contributing/issue-pruning.yaml, the maintainers' reviewed overlay on the generated list:
+      held     {id: reason}  entries left out while their work is under way elsewhere (they return when removed)
+      groups   [{id, title, labels, note, members}]  several entries opened as ONE issue (members left out)
+      extra    [{id, title, labels, note}]  work no registry produces (kind `maintenance`)
+    Returns the list and the overlay ids no longer in the generated list (reported, so the overlay stays current)."""
+    if not PRUNING.exists():
+        return raw, []
+    P = yaml.safe_load(PRUNING.read_text(encoding="utf-8")) or {}
+    ids = {i["id"] for i in raw}
+    held = dict(P.get("held") or {})
+    groups = list(P.get("groups") or [])
+    member = {m for g in groups for m in g.get("members", [])}
+    named = set(held) | member
+    out = [i for i in raw if i["id"] not in named]
+    for g in groups:
+        out.append({"id": g["id"], "kind": "group", "title": g["title"], "labels": list(g.get("labels", [])),
+                    "note": short(g.get("note", ""), 600), "members": list(g["members"])})
+    for x in P.get("extra") or []:
+        out.append({"id": x["id"], "kind": "maintenance", "title": x["title"], "labels": list(x.get("labels", [])),
+                    "note": short(x.get("note", ""), 1200)})
+    return out, sorted(named - ids)
+
+
+def build() -> list:
+    return prune(build_raw())[0]
 
 
 def cell(s) -> str:
@@ -196,7 +231,8 @@ def markdown(issues: list) -> str:
          "| kind | open | issue template |", "|---|---:|---|"]
     tmpl = {"mechanism-rung": "per rung (`rung-c*.yml`)", "unsourced-constant": "`add-source.yml`",
             "target-estimand": "`add-source.yml`", "target-fingerprint": "`rung-c4-data-test.yml`",
-            "target-age": "`add-source.yml`", "rival-unscored": "`propose-rival.yml`", "experiment": "`experiment.yml`"}
+            "target-age": "`add-source.yml`", "rival-unscored": "`propose-rival.yml`", "experiment": "`experiment.yml`",
+            "group": "per member's kind", "maintenance": "none"}
     L += [f"| [{KIND_TITLE[k]}](#{k}) | {count[k]} | {tmpl[k]} |" for k in kinds]
     L += ["", f"{len(issues)} issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.", ""]
     cols = {
@@ -217,6 +253,8 @@ def markdown(issues: list) -> str:
         "experiment": [("mechanism / rival", lambda i: i["entry"]["id"]), ("against", "against"),
                        ("prediction to test in data", "prediction"),
                        ("evidence already recorded", "recorded_evidence")],
+        "group": [("issue", "title"), ("entries", lambda i: len(i["members"])), ("note", "note")],
+        "maintenance": [("issue", "title"), ("note", "note")],
     }
     for k in kinds:
         L += [f"## {KIND_TITLE[k]}", "", f'<a id="{k}"></a>', ""]
@@ -237,7 +275,10 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--counts", action="store_true")
     a = ap.parse_args()
-    issues = build()
+    issues, stale_overlay = prune(build_raw())
+    if stale_overlay:
+        print(f"note: {len(stale_overlay)} id(s) in {PRUNING.relative_to(ROOT)} are no longer in the generated list "
+              f"(remove them): {', '.join(stale_overlay[:8])}{' ...' if len(stale_overlay) > 8 else ''}")
     if a.counts:
         for k in KIND_TITLE:
             print(f"{k:20s} {sum(1 for i in issues if i['kind'] == k)}")
