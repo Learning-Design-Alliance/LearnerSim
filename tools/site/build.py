@@ -52,6 +52,7 @@ FOOT = f'''<footer class="site">
     the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
 </footer>'''
 def page(f, title, desc, body):
+    url = "https://sim.learningdesignalliance.org/" + ("" if f == "index.html" else f)
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -59,6 +60,17 @@ def page(f, title, desc, body):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearnerSim">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="https://sim.learningdesignalliance.org/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LearnerSim: an open simulator of learning. How people learn, written as explicit, testable processes, each with its evidence and its rivals.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
