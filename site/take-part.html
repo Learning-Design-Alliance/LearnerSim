@@ -15,7 +15,9 @@
   <a class="home" href="index.html">LearnerSim</a>
   <a href="how-it-works.html">How it works</a>
   <a href="theory.html">Theory of learning</a>
-  <a href="methods.html">Methods</a>
+  <a href="status.html">Status</a>
+  <a href="methods.html">Methods and results</a>
+  <a href="glossary.html">Glossary</a>
   <a href="explorer.html">Model explorer</a>
   <a href="take-part.html" aria-current="page">Take part</a>
   <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>
@@ -37,6 +39,8 @@
 
 <section aria-labelledby="ways">
 <h2 id="ways">Ways to take part</h2>
+<p class="plain">You do not need to be a programmer. A teacher who knows a study the model misses, or who thinks one of
+  its explanations is wrong, is exactly who the model needs to hear from.</p>
 <div class="cards">
   <div class="card">
     <h3>Question the theory</h3>
@@ -47,14 +51,14 @@
   </div>
   <div class="card">
     <h3>Propose a rival explanation</h3>
-    <p>A different form for a process the model has: the equation or rule, its source, and the statistic or pattern on
+    <p>A different form for a <a class="term" href="glossary.html#process-model">process the model has</a> (a <a class="term" href="glossary.html#rival">rival explanation</a>): the equation or rule, its source, and the statistic or pattern on
       which it and the current form disagree, with the sign of the disagreement.</p>
     <p><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues/new?template=propose-rival.yml">Propose or
       test a rival form</a></p>
   </div>
   <div class="card">
     <h3>Bring a source or a target</h3>
-    <p>A published article, dataset or report that bears on a process model, a target or a setting: its reference and
+    <p>A published article, dataset or report that bears on a process model, a <a class="term" href="glossary.html#target">target</a> or a <a class="term" href="glossary.html#setting">setting</a>: its reference and
       DOI, a legal open copy if there is one, and each number as printed with its table, figure or page, its population
       and its measure. This form also serves to fill in or correct a target, or to confirm whether its source's learners
       match the simulated ages.</p>
@@ -115,15 +119,18 @@
 <div class="prose">
 <ol>
   <li><strong>Pick an issue, or bring your own question or article.</strong> No assignment or approval is needed.</li>
-  <li><strong>Register the plan before any run.</strong> A study's plan, with its threshold and its verdicts, is
+  <li><strong><a class="term" href="glossary.html#registered">Register</a> the plan before any run.</strong> A study's plan, with its threshold and its verdicts, is
     committed on its own before any result exists. The checks confirm that it came first.</li>
   <li><strong>Run it and open a pull request</strong> with the form for its kind. The automatic checks run.</li>
   <li><strong>A maintainer approves the output.</strong> Nothing about a plan is approved in advance.</li>
 </ol>
-<p>A few rules apply to every study, because each was learned from a mistake. Before reading any real number, plant a
+<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The rules every study
+  keeps</summary><div class="inner">
+<p>A few rules apply to every study, because each was learned from a mistake. Before reading any real number, check the <a class="term" href="glossary.html#detection-floor">detection floor</a>: plant a
   known effect in data shaped like the real data and confirm the test finds it. Write every threshold with its
   direction. Name who or what coded each measure, and what it was checked against. Treat graded outcomes, such as exams,
   as noisy, and state their reliability. Raw data never enter the repository: only aggregates do.</p>
+</div></details>
 <p>A new process or rival joins the model behind a switch that is off by default. It becomes the default only when the
   maintainers' validation, run on data no contributor has seen, picks it as the most probable form among its rivals.
   Please read the <a href="https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/CODE_OF_CONDUCT.md">code of
@@ -143,7 +150,7 @@
     are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
   <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
     (Porcaro, 2026). Every number on these pages is copied from that release. Where this site and the release differ,
-    the release is the authority.</p>
+    the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
 </footer>
 </div>
 </body>

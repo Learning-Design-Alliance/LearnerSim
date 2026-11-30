@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How the model is maturing</title>
+<meta name="description" content="How far each of LearnerSim version 1's 29 process models has been checked, shown as a ladder, with what would move each one up.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+<nav class="sitenav" aria-label="LearnerSim site">
+  <a class="home" href="index.html">LearnerSim</a>
+  <a href="how-it-works.html">How it works</a>
+  <a href="theory.html">Theory of learning</a>
+  <a href="status.html" aria-current="page">Status</a>
+  <a href="methods.html">Methods and results</a>
+  <a href="glossary.html">Glossary</a>
+  <a href="explorer.html">Model explorer</a>
+  <a href="take-part.html">Take part</a>
+  <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>
+</nav>
+<main id="main">
+<p class="kicker">Version 1 · November 2026</p>
+<h1>How the model is maturing</h1>
+<p class="lede">A new medicine passes through stages before anyone relies on it: an idea, laboratory checks, small
+  trials, then large ones. Each part of LearnerSim climbs a similar ladder of checks. This page records where each of
+  version 1's 29 <a class="term" href="glossary.html#process-model">process models</a> stands, and what would move it up. Later versions will update it.</p>
+<div class="note"><p>This is a record, not a scoreboard. A process model low on the ladder is not wrong; it has simply not
+  been checked as far yet. The ladder says how much weight a result can bear.</p></div>
+
+<section aria-labelledby="ladder">
+<h2 id="ladder">The ladder</h2>
+<p class="plain">Each level needs every level below it. The first two are about writing the idea down carefully; the
+  third is about checking the computer code; the last four are about testing the idea against evidence.</p>
+<ol class="levels"><li><b>1.</b> <strong>Stated with a source</strong> <span class="muted small">(version 1 calls it stated)</span><br>The rule is written as an equation, and every part of it names published research.</li><li><b>2.</b> <strong>Rivals named</strong> <span class="muted small">(version 1 calls it specified)</span><br>Its rival explanations, the simplest alternative, the result that would show it wrong, and the conditions its evidence covers are written down, and two independent reviews have been answered.</li><li><b>3.</b> <strong>Code checked</strong> <span class="muted small">(version 1 calls it verified)</span><br>It runs behind an on-off switch, switching it off changes nothing else, and cases worked out by hand show the code does what the equation says.</li><li><b>4.</b> <strong>Settings fitted by a stated rule</strong> <span class="muted small">(version 1 calls it calibrated)</span><br>Its settings were fitted by a rule written before looking, and it matches the findings it is judged on without pushing any other finding out of range.</li><li><b>5.</b> <strong>Told apart from its rivals</strong> <span class="muted small">(version 1 calls it discriminated)</span><br>A pattern only it produces, or a test on public data, separates it from its rival explanations.</li><li><b>6.</b> <strong>Passed a test on new data</strong> <span class="muted small">(version 1 calls it tested)</span><br>A prediction registered in advance passed on fresh simulations or on a public dataset it never saw.</li><li><b>7.</b> <strong>Passed again on a second dataset</strong> <span class="muted small">(version 1 calls it robust)</span><br>The same test passed on a second dataset.</li></ol>
+<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The rungs as version 1 records
+  them</summary><div class="inner">
+<p>Version 1 calls the levels rungs: C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, C5 tested,
+  C6 robust, with "none" below C0. The registry's checker refuses a rung for which no evidence is recorded, for that
+  rung or any below it; it does not check an entry's fields against the rung's definition. A rung judged against a
+  target whose band is not yet settled is recorded as provisional. The rungs here are those of version 1's Table 2,
+  for each process model as it runs inside the simulator. Each entry also records a coarser support tier for what its
+  settings rest on; version 1 reads nothing from it, so it is not shown here.</p>
+</div></details>
+</section>
+
+<section aria-labelledby="where">
+<h2 id="where">Where version 1 stands</h2>
+<ul class="tally">
+  <li><b>2</b> not yet stated with a source for every part</li>
+  <li><b>2</b> stated with a source</li>
+  <li><b>19</b> with rival explanations named</li>
+  <li><b>6</b> with their code checked</li>
+  <li><b>0</b> with settings fitted on their own, or higher</li>
+</ul>
+<p class="plain">So most of the model is carefully written down, and some of its code has been checked, but none of its
+  parts has yet been fitted or tested on its own. For most process models, the next step needs no new data, only a check
+  of the code against a case worked out by hand, or a rule for fitting settings now set by judgment. The rest need data
+  no available dataset provides, such as practice records of children aged 8 to 11 with belonging measured beside
+  standing, or a summer break with dated tests before and after it.</p>
+<details class="depth"><summary><span class="tag">More detail</span>Why the whole can be tested when its parts are
+  not</summary><div class="inner">
+<p>A part's level describes checks of that part alone. The model as a whole has still been compared with research
+  findings and, for its estimator, with real tutoring records (see <a href="methods.html#results">the results</a>).
+  Those whole-model results are more informative where the model never saw the findings while it was being tuned,
+  and less where its settings were chosen to reproduce them.</p>
+</div></details>
+<p class="small muted" style="margin-top:20px">Each bar shows seven levels, filled up to the one reached; the ringed
+  segment marks the current level. Names link to each process model's entry on the theory page.</p>
+<div class="ladder-key" aria-hidden="true"><span>Stated with a source</span><span>Rivals named</span><span>Code checked</span><span>Settings fitted by a stated rule</span><span>Told apart from its rivals</span><span>Passed a test on new data</span><span>Passed again on a second dataset</span></div>
+<section aria-labelledby="st-knowledge"><h3 id="st-knowledge" style="margin-top:32px">Knowledge</h3>
+<div class="status-pm" id="s-coupling">
+  <h3><a href="theory.html#pm-coupling">Coupling between knowledge components</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 9.</span></p>
+  <p><span class="muted">To move up:</span> Settings fitted by a stated rule: its three settings are judgment, and no statistic on data already used separates coupling from a common cause.</p>
+</div>
+<div class="status-pm" id="s-memory-forgetting">
+  <h3><a href="theory.html#pm-memory-forgetting">Forgetting</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 4.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: the specified form of the forgetting floor is not yet built.</p>
+</div>
+<div class="status-pm" id="s-spacing">
+  <h3><a href="theory.html#pm-spacing">Spacing</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 2.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of the spacing rule against a case worked out by hand, in the code's tests.</p>
+</div>
+<div class="status-pm" id="s-item-memory">
+  <h3><a href="theory.html#pm-item-memory">Memory for individual items</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 3.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of how retrievable an item is, and of how its memory strengthens, against cases worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-lesson-attachment">
+  <h3><a href="theory.html#pm-lesson-attachment">Lessons attach to prior knowledge</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 2.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of the lesson gain and of how it is kept, against cases worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-chunking">
+  <h3><a href="theory.html#pm-chunking">Chunking</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 1 of 7: Stated with a source.</span> <span class="muted small">Rival explanations recorded: 2.</span></p>
+  <p><span class="muted">To move up:</span> Rivals named: its specification did not pass the review by a second model family after three revisions.</p>
+</div>
+<div class="status-pm" id="s-transfer-span">
+  <h3><a href="theory.html#pm-transfer-span">Transfer and noticing</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 3.</span></p>
+  <p><span class="muted">To move up:</span> Settings fitted by a stated rule: seven settings are judgment, and its targets come from other ages and are read for direction only.</p>
+</div>
+<div class="status-pm" id="s-discrimination">
+  <h3><a href="theory.html#pm-discrimination">Telling similar problems apart</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 3.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of the rule for confusing neighboring knowledge components against a case worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-misconceptions">
+  <h3><a href="theory.html#pm-misconceptions">Misconceptions and conceptual change</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 3.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of the rule that changes a misconception against a case worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-known-state">
+  <h3><a href="theory.html#pm-known-state">Knowing, but for a slip</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 3.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of the known state and the slip against cases worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-response-and-within-task-learning">
+  <h3><a href="theory.html#pm-response-and-within-task-learning">Answering, and learning within an attempt</a></h3>
+  <div class="ladder" aria-hidden="true"><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 0 of 7: Not yet stated.</span> <span class="muted small">Rival explanations recorded: 3.</span></p>
+  <p><span class="muted">To move up:</span> Stated with a source: a source for the logarithmic scale on which ability is read.</p>
+</div>
+<div class="status-pm" id="s-task-class-rich-tasks">
+  <h3><a href="theory.html#pm-task-class-rich-tasks">Rich tasks</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 3.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of the rich-task score against a case worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-summer-break">
+  <h3><a href="theory.html#pm-summer-break">The summer break</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 1 of 7: Stated with a source.</span> <span class="muted small">Rival explanations recorded: 2.</span></p>
+  <p><span class="muted">To move up:</span> Rivals named: a finding it was not tuned to; its only target is the one its settings were fitted to.</p>
+</div></section><section aria-labelledby="st-beliefs-and-value"><h3 id="st-beliefs-and-value" style="margin-top:32px">Beliefs and value</h3>
+<div class="status-pm" id="s-self-concept-comparison">
+  <h3><a href="theory.html#pm-self-concept-comparison">Self-concept by comparison</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 7.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of the weekly update's resting point.</p>
+</div>
+<div class="status-pm" id="s-value-achievement">
+  <h3><a href="theory.html#pm-value-achievement">Valuing mathematics</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 5.</span></p>
+  <p><span class="muted">To move up:</span> Settings fitted by a stated rule: no setting of the form or its rivals met its targets in three rounds of fitting.</p>
+</div>
+<div class="status-pm" id="s-belonging-identity">
+  <h3><a href="theory.html#pm-belonging-identity">Belonging and identity</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 8.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of belonging and the weekly updates against cases worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-attribution-persistence">
+  <h3><a href="theory.html#pm-attribution-persistence">Explaining success and failure, and persisting</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 5.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of attribution and of quitting against cases worked out by hand.</p>
+</div></section><section aria-labelledby="st-state-that-day"><h3 id="st-state-that-day" style="margin-top:32px">State that day</h3>
+<div class="status-pm" id="s-effort-state">
+  <h3><a href="theory.html#pm-effort-state">Effort and the state that day</a></h3>
+  <div class="ladder" aria-hidden="true"><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 0 of 7: Not yet stated.</span> <span class="muted small">Rival explanations recorded: 7.</span></p>
+  <p><span class="muted">To move up:</span> Stated with a source: sources for the state carried from day to day and for the episodes of engagement.</p>
+</div>
+<div class="status-pm" id="s-cognitive-load">
+  <h3><a href="theory.html#pm-cognitive-load">Working-memory load</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 4.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a likely defect in the route a chunked task takes, and a check against a case worked out by hand.</p>
+</div></section><section aria-labelledby="st-traits-home-and-growth"><h3 id="st-traits-home-and-growth" style="margin-top:32px">Traits, home and growth</h3>
+<div class="status-pm" id="s-age-development">
+  <h3><a href="theory.html#pm-age-development">Growing up</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 2.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of capacity growth and puberty against cases worked out by hand; all 18 of its settings are judgment.</p>
+</div>
+<div class="status-pm" id="s-parental-help">
+  <h3><a href="theory.html#pm-parental-help">Help from parents with homework</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 3.</span></p>
+  <p><span class="muted">To move up:</span> Settings fitted by a stated rule: three settings are judgment, with no fitting rule stated.</p>
+</div></section><section aria-labelledby="st-action"><h3 id="st-action" style="margin-top:32px">Action</h3>
+<div class="status-pm" id="s-goals-behaviour">
+  <h3><a href="theory.html#pm-goals-behaviour">Achievement goals</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 4.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of the goal terms against a case worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-help-seeking-gaming">
+  <h3><a href="theory.html#pm-help-seeking-gaming">Asking for help, and gaming the system</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 5.</span></p>
+  <p><span class="muted">To move up:</span> Settings fitted by a stated rule: the size of gaming on hard items can only be fitted, and the other settings are judgment.</p>
+</div>
+<div class="status-pm" id="s-peer-help-networks">
+  <h3><a href="theory.html#pm-peer-help-networks">Friends and help between peers</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 5.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of friendship and of the choice of helper against cases worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-discussion-persuasion">
+  <h3><a href="theory.html#pm-discussion-persuasion">Discussion between partners</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 2.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of how partners switch answers against a case worked out by hand.</p>
+</div></section><section aria-labelledby="st-observation"><h3 id="st-observation" style="margin-top:32px">Observation</h3>
+<div class="status-pm" id="s-observation-measurement">
+  <h3><a href="theory.html#pm-observation-measurement">Observation and scoring</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 2.</span></p>
+  <p><span class="muted">To move up:</span> Settings fitted by a stated rule: the spreads of items, learners and raters on the default path are judgment.</p>
+</div>
+<div class="status-pm" id="s-familiarity-recognition">
+  <h3><a href="theory.html#pm-familiarity-recognition">Recognizing a familiar answer</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 2.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of recognition on multiple choice against a case worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-option-elimination">
+  <h3><a href="theory.html#pm-option-elimination">Eliminating options</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 3.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of how a wrong option is picked against a case worked out by hand.</p>
+</div></section><section aria-labelledby="st-estimation"><h3 id="st-estimation" style="margin-top:32px">Estimation</h3>
+<div class="status-pm" id="s-state-estimation">
+  <h3><a href="theory.html#pm-state-estimation">Estimating what a learner knows (E3)</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 5.</span></p>
+  <p><span class="muted">To move up:</span> Code checked, inside the simulator: no target reads the estimate there. (Outside the simulator, the estimator has been tested on real tutor logs.)</p>
+</div></section>
+</section>
+
+<section aria-labelledby="help">
+<h2 id="help">Help move a part up</h2>
+<p class="plain">Each next step above is a task someone can take on. The repository has a form for supplying the
+  evidence for each level; <a href="take-part.html">take part</a> says how.</p>
+</section>
+</main>
+<footer class="site">
+  <p>LearnerSim is an open simulator of learning, developed in the public repository
+    <a href="https://github.com/Learning-Design-Alliance/LearnerSim">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
+    are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
+  <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
+    (Porcaro, 2026). Every number on these pages is copied from that release. Where this site and the release differ,
+    the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
+</footer>
+</div>
+</body>
+</html>

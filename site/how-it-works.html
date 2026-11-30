@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How LearnerSim works</title>
-<meta name="description" content="One simulated learner meets a task in a context, is observed through an instrument, and is estimated; step through each part, the process models behind it and its equation.">
+<meta name="description" content="Follow one simulated child through a task, a test and an estimate, step by step, with the process models behind each part.">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 </head>
@@ -15,23 +15,38 @@
   <a class="home" href="index.html">LearnerSim</a>
   <a href="how-it-works.html" aria-current="page">How it works</a>
   <a href="theory.html">Theory of learning</a>
-  <a href="methods.html">Methods</a>
+  <a href="status.html">Status</a>
+  <a href="methods.html">Methods and results</a>
+  <a href="glossary.html">Glossary</a>
   <a href="explorer.html">Model explorer</a>
   <a href="take-part.html">Take part</a>
   <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>
 </nav>
 <main id="main">
 <h1>How it works</h1>
-<p class="lede">One simulated learner meets one task in one context. Their answer is observed through an imperfect
-  instrument, an estimate of what they know is updated, and practice changes them. This page follows that loop in seven
-  steps and names the process models behind each part.</p>
-<div class="prose">
-<p>A <em>process model</em> is the model of one learning process, such as forgetting or self-concept, written as an
-  equation with the published sources for each of its terms and the rival explanations recorded against it. A
-  <em>knowledge component</em> is a unit of what is learned, such as a skill or a set of facts: each simulated learner
-  has a level on 48 of them, in six domains of eight. Each step below explains its part in plain words first. Its
-  equation is optional reading, behind a heading you can open.</p>
+<p class="lede">The simplest way to see how LearnerSim works is to follow one simulated child. We will call them Sam.
+  Sam is not a real child, but everything that happens to them follows a rule taken from research.</p>
+
+<div class="example">
+<h3>A week in Sam's simulated school</h3>
+<ol>
+  <li><strong>Monday.</strong> Sam's class has a mathematics lesson on a new skill. Because Sam already knows the skill it
+    builds on, the lesson sticks.</li>
+  <li><strong>Tuesday.</strong> Sam practices on the class's tutoring program. Sam slept badly and tries less hard; a
+    question that mixes three steps overloads them, and they get it wrong.</li>
+  <li><strong>Wednesday.</strong> Sam answers quickly and well. The program's estimate of what Sam knows rises.</li>
+  <li><strong>Thursday.</strong> A trap question tempts Sam with a common wrong idea. Sam falls for it, sees the right
+    answer, and the right idea grows a little stronger.</li>
+  <li><strong>Friday.</strong> Sam's classmates did well this week, and Sam's belief in their own ability in
+    mathematics slips a little, which will shape how hard they try next week.</li>
+  <li><strong>The weekend.</strong> Nothing is practiced, and some of the week's gains begin to fade.</li>
+</ol>
+<p>Each sentence above is one of the model's <a class="term" href="glossary.html#process-model">process models</a> at work. The diagram and the seven steps
+  below show the same loop in general: a child meets a task in a setting, is observed through an imperfect test, an
+  estimate of what they know is updated, and practice changes them.</p>
 </div>
+<p class="small muted">Read each step in plain words. Open <em>More detail</em> to see which process models are involved,
+  and <em>For researchers and engineers</em> for the equation, with every symbol defined.</p>
 
 <div class="stage">
 <figure class="diagram" style="margin:0">
@@ -114,19 +129,22 @@
 <section class="step" id="step-1" data-parts="learner plane-know plane-belief plane-today traits" aria-labelledby="s1h">
   <p class="stepno">Step 1 of 7</p>
   <h3 id="s1h" tabindex="-1">The learner arrives</h3>
-  <p>Three layers sit over the same knowledge components: what the learner knows, what they believe about themselves
+  <p>Three <a class="term" href="glossary.html#layer">layers</a> sit over the same <a class="term" href="glossary.html#knowledge-component">knowledge components</a>: what the learner knows, what they believe about themselves
     and value in each domain, and their state that day. Beneath them are stable traits, a home background, and a
     capacity (working memory and speed) that grows with age but is not learned. A knowledge component can belong to
     several domains at once, and growth in one supports growth in related ones.</p>
-  <h4>Process models in this step</h4>
-  <ul class="pmlist">
+  <p class="samline"><strong>For Sam:</strong> Sam arrives with what they already know, how able they believe they are in mathematics, and how they feel that morning.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>The process models in this step</summary><div class="inner">
+    <ul class="pmlist">
     <li><a href="theory.html#pm-age-development">Growing up</a></li>
     <li><a href="theory.html#pm-coupling">Coupling between knowledge components</a></li>
     <li><a href="theory.html#pm-known-state">Knowing, but for a slip</a></li>
     <li><a href="theory.html#pm-misconceptions">Misconceptions and conceptual change</a></li>
     <li><a href="theory.html#pm-item-memory">Memory for individual items</a></li>
   </ul>
-  <details><summary>The equation: what the model holds about a learner</summary><div class="inner">
+    <p class="small">Each links to its entry on the theory page.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The equation: what the model holds about a learner</summary><div class="inner">
     <p class="math"><i>S</i><sub><i>i</i></sub>(<i>t</i>) = (<i>b</i><sub><i>i</i></sub>, <i>s</i><sub><i>i</i></sub>,
       <i>&pi;</i><sub><i>i</i></sub>, <i>h</i><sub><i>i</i></sub>, <i>&theta;</i><sub><i>i</i></sub>(<i>t</i>),
       &Pscr;<sub><i>i</i></sub>(<i>t</i>), <i>&beta;</i><sub><i>i</i></sub>(<i>t</i>), <i>v</i><sub><i>i</i></sub>(<i>t</i>),
@@ -161,8 +179,9 @@
     day. The context also holds who is in the class, friends who help or mislead, help at home, and the school
     calendar, including the summer break. Version 1 also carries two switches that are off by default: missed school
     days, and the carry-over of past learning conditions into the next grade.</p>
-  <h4>Process models in this step</h4>
-  <ul class="pmlist">
+  <p class="samline"><strong>For Sam:</strong> Sam's class rewards effort with praise, but Sam slept badly on Tuesday, so their effort is low.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>The process models in this step</summary><div class="inner">
+    <ul class="pmlist">
     <li><a href="theory.html#pm-effort-state">Effort and the state that day</a></li>
     <li><a href="theory.html#pm-value-achievement">Valuing mathematics</a></li>
     <li><a href="theory.html#pm-goals-behaviour">Achievement goals</a></li>
@@ -170,7 +189,9 @@
     <li><a href="theory.html#pm-peer-help-networks">Friends and help between peers</a></li>
     <li><a href="theory.html#pm-parental-help">Help from parents with homework</a></li>
   </ul>
-  <details><summary>The equation: effort on a given day</summary><div class="inner">
+    <p class="small">Each links to its entry on the theory page.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The equation: effort on a given day</summary><div class="inner">
     <p class="math"><i>&tau;</i><sub><i>it</i></sub> = <i>g</i>(<i>v</i><sub><i>i</i>,<i>d</i>(<i>j</i>)</sub>,
       <i>&iota;</i><sub><i>c</i></sub>, <i>f</i><sub><i>it</i></sub>, <i>&chi;</i><sub><i>ic</i></sub>)</p>
     <dl class="defs">
@@ -197,15 +218,18 @@
     easier for them in a way its difficulty alone does not capture. Elements beyond what working memory can hold cost
     both accuracy and learning. Outside the context in which something was taught, the learner must also notice that it
     applies, and must tell the task apart from similar ones.</p>
-  <h4>Process models in this step</h4>
-  <ul class="pmlist">
+  <p class="samline"><strong>For Sam:</strong> Tuesday's question needs three steps at once. Sam has not yet fused them into one, so it overloads their working memory.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>The process models in this step</summary><div class="inner">
+    <ul class="pmlist">
     <li><a href="theory.html#pm-task-class-rich-tasks">Rich tasks</a></li>
     <li><a href="theory.html#pm-cognitive-load">Working-memory load</a></li>
     <li><a href="theory.html#pm-chunking">Chunking</a></li>
     <li><a href="theory.html#pm-transfer-span">Transfer and noticing</a></li>
     <li><a href="theory.html#pm-discrimination">Telling similar problems apart</a></li>
   </ul>
-  <details><summary>The equation: the task as this learner meets it</summary><div class="inner">
+    <p class="small">Each links to its entry on the theory page.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The equation: the task as this learner meets it</summary><div class="inner">
     <p class="math">&Dscr;<sub><i>j</i></sub><sup>(<i>i</i>)</sup> = &Dscr;<sub><i>j</i></sub> / &Pscr;<sub><i>i</i></sub>(<i>t</i>),
       &nbsp;&nbsp; <i>n</i><sub><i>ij</i></sub> = |&Dscr;<sub><i>j</i></sub><sup>(<i>i</i>)</sup>|</p>
     <dl class="defs">
@@ -227,17 +251,20 @@
   <p>Knowledge, the state that day, the task and the context combine in one response. A learner who has automated a
     component answers right but for an occasional slip. The instrument then adds noise of its own: which items happened
     to be sampled, how a rater scored the work, a guess that happens to land, or, on a multiple-choice item, an option
-    recognized as familiar or eliminated as implausible. Learners can also ask for help, or game the system by abusing
-    hints and guessing.</p>
-  <h4>Process models in this step</h4>
-  <ul class="pmlist">
+    recognized as familiar or eliminated as implausible. Learners can also ask for help, or <a class="term" href="glossary.html#gaming">game the system</a> by
+    abusing hints and guessing.</p>
+  <p class="samline"><strong>For Sam:</strong> Sam's tired effort, the overload and the question's difficulty combine, and Sam answers wrong; a lucky guess could still have landed.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>The process models in this step</summary><div class="inner">
+    <ul class="pmlist">
     <li><a href="theory.html#pm-response-and-within-task-learning">Answering, and learning within an attempt</a></li>
     <li><a href="theory.html#pm-help-seeking-gaming">Asking for help, and gaming the system</a></li>
     <li><a href="theory.html#pm-observation-measurement">Observation and scoring</a></li>
     <li><a href="theory.html#pm-familiarity-recognition">Recognizing a familiar answer</a></li>
     <li><a href="theory.html#pm-option-elimination">Eliminating options</a></li>
   </ul>
-  <details><summary>The equation: the strength of an answer, and what is observed</summary><div class="inner">
+    <p class="small">Each links to its entry on the theory page.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The equation: the strength of an answer, and what is observed</summary><div class="inner">
     <p class="math"><i>&eta;</i> = &Sigma;<sub><i>e</i></sub> <i>&lambda;</i><sub><i>je</i></sub>
       <i>C</i><sub><i>e</i></sub>(<i>&theta;</i><sub><i>i</i></sub>) &minus; <i>&delta;</i><sub><i>j</i></sub> &minus;
       <i>&gamma;</i>(<i>n</i><sub><i>ij</i></sub> &minus; <i>b</i><sub><i>i</i></sub>)<sub>+</sub> +
@@ -266,13 +293,15 @@
     component, the time, whether the answer was right and whether help was used), never the simulator's hidden state.
     Like a weather forecast, it forecasts, observes and updates: before each answer it predicts the chance of success,
     and after it, it revises its belief and how uncertain that belief is. Evidence counts for less the longer ago it was
-    gathered, and a term expects the drop in accuracy after a break. This estimator, labeled E3, is the part of version 1
+    gathered, and a term expects the drop in accuracy after a break. This estimator, labeled <a class="term" href="glossary.html#e3">E3</a>, is the part of version 1
     that was tested on real learners' data.</p>
-  <h4>Process model in this step</h4>
-  <ul class="pmlist">
+  <details class="depth"><summary><span class="tag">More detail</span>The process models in this step</summary><div class="inner">
+    <ul class="pmlist">
     <li><a href="theory.html#pm-state-estimation">Estimating what a learner knows (E3)</a></li>
   </ul>
-  <details><summary>The equations: the estimator's state and its model of an answer</summary><div class="inner">
+    <p class="small">Each links to its entry on the theory page.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The equations: the estimator's state and its model of an answer</summary><div class="inner">
     <p>For learner <i>l</i> and knowledge component <i>k</i>, the estimate is a success level on the log-odds scale:</p>
     <p class="math"><i>s</i><sub><i>lk</i></sub> = <i>&mu;</i><sub><i>k</i></sub> + <i>&lambda;</i><sub><i>k</i></sub>
       <i>g</i><sub><i>l</i></sub> + <i>u</i><sub><i>lk</i></sub></p>
@@ -304,13 +333,15 @@
   <p class="stepno">Step 6 of 7</p>
   <h3 id="s6h" tabindex="-1">Practice changes the learner</h3>
   <p>Lessons and practice raise knowledge components, more when a lesson can attach to what the learner already knows.
-    Coupling spreads gains slowly to related components. Unused gains fade, more slowly after practice spread over time,
+    Coupling spreads gains slowly to related components. Unused gains fade, more slowly after <a class="term" href="glossary.html#spacing">practice spread over time</a>,
     and across the summer break. Components used together can fuse into a chunk. Errors can correct a misconception,
     discussion with a partner can change an answer, and self-concept follows the learner's standing in class and in their
     other subjects. In the model as designed, the estimate would then choose the next task, so that measuring changes
     what the learner meets; in version 1 that loop is open, and the simulated platform follows a fixed policy.</p>
-  <h4>Process models in this step</h4>
-  <ul class="pmlist">
+  <p class="samline"><strong>For Sam:</strong> After Wednesday's good answers, the estimate of what Sam knows goes up, and it becomes a little more sure of itself.</p>
+  <p class="samline"><strong>For Sam:</strong> Thursday's corrected mistake strengthens the right idea; over the weekend, unused gains fade a little.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>The process models in this step</summary><div class="inner">
+    <ul class="pmlist">
     <li><a href="theory.html#pm-lesson-attachment">Lessons attach to prior knowledge</a></li>
     <li><a href="theory.html#pm-memory-forgetting">Forgetting</a></li>
     <li><a href="theory.html#pm-spacing">Spacing</a></li>
@@ -320,7 +351,9 @@
     <li><a href="theory.html#pm-attribution-persistence">Explaining success and failure</a></li>
     <li><a href="theory.html#pm-discussion-persuasion">Discussion between partners</a></li>
   </ul>
-  <details><summary>The equation: how a level changes</summary><div class="inner">
+    <p class="small">Each links to its entry on the theory page.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The equation: how a level changes</summary><div class="inner">
     <p class="math"><i>&theta;&#775;</i><sub><i>ik</i></sub> = <i>a</i><sub><i>i</i></sub><i>&theta;</i><sub><i>ik</i></sub>
       (1 &minus; <i>&theta;</i><sub><i>ik</i></sub>/<i>K</i><sub><i>ik</i></sub>) +
       (<i>a</i><sub><i>i</i></sub><i>&theta;</i><sub><i>ik</i></sub>/<i>K</i><sub><i>ik</i></sub>)
@@ -353,9 +386,12 @@
     version 1. The estimator gives the nearest thing for a single knowledge component: the probability that the
     learner's success level exceeds a threshold, given their answers. Whether such claims predict later courses or
     work is not known.</p>
-  <h4>Process models in this step</h4>
-  <p class="small muted">None in version 1.</p>
-  <details><summary>The equation: a claim as designed</summary><div class="inner">
+  <p class="samline"><strong>For Sam:</strong> A teacher might want to say “Sam has mastered this”. Version 1 does not make such claims yet.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>The process models in this step</summary><div class="inner">
+    <p class="small muted">None in version 1.</p>
+    <p class="small">Each links to its entry on the theory page.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The equation: a claim as designed</summary><div class="inner">
     <p class="math">Pr(<i>&theta;&#772;</i><sub><i>iD</i></sub> &ge; <i>c</i> | <i>Y</i>, conditions)</p>
     <dl class="defs">
       <dt><i>&theta;&#772;</i><sub><i>iD</i></sub></dt><dd>Learner <i>i</i>'s level in domain <i>D</i> as a whole. Not
@@ -369,6 +405,13 @@
 </div>
 </div>
 
+<details class="depth check"><summary><span class="tag">Check your understanding</span>On Tuesday Sam answered wrong.
+  Does the model conclude that Sam does not know the skill?</summary><div class="inner">
+<p>Not on its own. A wrong answer can come from low effort that day, overload, a hard question or the test itself, as
+  well as from not knowing. The estimate moves a little after each answer and becomes surer only as evidence builds up,
+  which is also why a single test score should be read with care.</p>
+</div></details>
+
 <section aria-labelledby="day">
 <h2 id="day">The simulated school</h2>
 <div class="prose">
@@ -376,7 +419,7 @@
   offers practice in each taught domain: a fixed number of attempts, more when the previous day's accuracy was low, and
   optional attempts that rise with conscientiousness. A new knowledge component is introduced at a fixed interval with a
   lesson, and practice mixes the newest component with review. Each week, self-concept, value and goals are updated from
-  the learner's standing in their class. The 29 process models belong to ten subsystems, sets of process models that
+  the learner's standing in their class. The 29 process models belong to ten <a class="term" href="glossary.html#subsystem">subsystems</a>, sets of process models that
   work together to produce one kind of behavior and are tested together.</p>
 <p>For the full entry of every process model, with its equation as the code runs it, its settings and its tests, see
   the <a href="explorer.html">model explorer</a>.</p>
@@ -433,7 +476,7 @@
     are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
   <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
     (Porcaro, 2026). Every number on these pages is copied from that release. Where this site and the release differ,
-    the release is the authority.</p>
+    the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
 </footer>
 </div>
 </body>

@@ -162,3 +162,51 @@ footer.site p { margin: 6px 0; max-width: 90ch; }
   text-decoration: none; font-size: .9rem; border: 1px solid var(--line); font-family: var(--f-body); }
 .pmlist a:hover { border-color: var(--accent); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .88rem; color: var(--muted); margin: 8px 4px 2px; }
+
+/* Layers of depth: every section opens in plain words; "More detail" and "For researchers and engineers" open on demand. */
+a.term { color: inherit; text-decoration: underline dotted; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a.term:hover { color: var(--accent); text-decoration-style: solid; }
+details.depth { margin: 12px 0; }
+details.depth > summary { font-family: var(--f-body); }
+details.depth > summary .tag, .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  border-radius: 999px; padding: 1px 9px; margin-right: 8px; vertical-align: 2px; background: var(--accent-soft); color: var(--accent); }
+details.depth.tech { background: var(--surface-2); }
+details.depth.tech > summary .tag, dd.tech .tag { background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+details.depth > .inner { max-width: 78ch; }
+details.depth > .inner p, details.depth > .inner li { font-family: var(--f-read); }
+details.check { border-color: var(--warn); background: var(--warn-soft); }
+details.check > summary::marker { color: var(--warn); }
+details.check > summary .tag { background: var(--surface); color: var(--warn); border: 1px solid var(--warn); }
+.principle { font-size: .9rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 10px; font-family: var(--f-body); }
+.principle b { color: var(--ink); }
+.plain { font-family: var(--f-read); font-size: 1.1rem; line-height: 1.6; max-width: 70ch; }
+.example { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 16px 0; max-width: 78ch; }
+.example h3 { margin-top: 0; }
+.example p, .example li { font-family: var(--f-read); }
+
+/* Glossary */
+dl.glossary { margin: 10px 0; max-width: 80ch; }
+dl.glossary dt { font-weight: 700; font-size: 1.05rem; margin-top: 18px; scroll-margin-top: 12px; }
+dl.glossary dt:target { background: var(--accent-soft); border-radius: 4px; padding: 0 4px; }
+dl.glossary dd { margin: 4px 0 0; font-family: var(--f-read); font-size: 1.03rem; }
+dl.glossary dd.tech { color: var(--muted); font-size: .95rem; }
+
+/* Status: the ladder of certainty for each process model */
+.ladder { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin: 8px 0 4px; max-width: 520px; }
+.ladder span { height: 16px; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--line); }
+.ladder span.on { background: var(--accent); border-color: var(--accent); }
+.ladder span.here { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
+.ladder-key { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; max-width: 520px; font-size: .72rem; color: var(--muted); line-height: 1.25; }
+.status-pm { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 12px 0; }
+.status-pm h3 { margin: 0; font-size: 1.08rem; }
+.status-pm .lvl { font-weight: 650; }
+.status-pm p { margin: 6px 0 0; }
+.levels { counter-reset: lvl; list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+.levels li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.levels li b { display: inline-block; min-width: 2.2em; }
+.tally { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); list-style: none; padding: 0; margin: 14px 0; }
+.tally li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.tally b { display: block; font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.plainsum { font-family: var(--f-read); font-size: 1.1rem; line-height: 1.6; margin: 6px 0; }
+.samline { background: var(--accent-soft); border-radius: 8px; padding: 8px 12px; }
+@media (max-width: 560px) { .ladder-key { display: none; } }

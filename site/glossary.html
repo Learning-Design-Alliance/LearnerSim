@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LearnerSim glossary</title>
+<meta name="description" content="Plain-language definitions of the terms used on the LearnerSim site, with technical notes.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+<nav class="sitenav" aria-label="LearnerSim site">
+  <a class="home" href="index.html">LearnerSim</a>
+  <a href="how-it-works.html">How it works</a>
+  <a href="theory.html">Theory of learning</a>
+  <a href="status.html">Status</a>
+  <a href="methods.html">Methods and results</a>
+  <a href="glossary.html" aria-current="page">Glossary</a>
+  <a href="explorer.html">Model explorer</a>
+  <a href="take-part.html">Take part</a>
+  <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>
+</nav>
+<main id="main">
+<h1>Glossary</h1>
+<p class="lede">The terms used on this site, in plain words first. Where a term has a more exact technical meaning, a note follows for researchers and engineers.</p>
+<ul class="toc"><li><a href="#g-0">The idea</a></li><li><a href="#g-1">Judging the model</a></li><li><a href="#g-2">Rival explanations and advice</a></li><li><a href="#g-3">Learning research</a></li><li><a href="#g-4">Knowing what a learner knows</a></li><li><a href="#g-5">How certain a part is</a></li></ul>
+<section aria-labelledby="g-0"><h2 id="g-0">The idea</h2><dl class="glossary">
+<dt id="learning-engineering">Learning engineering</dt><dd>Designing learning the way engineers design other things that must work: drawing on what research says about how people learn, building something, measuring how well it works, and improving it in cycles.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> It joins the learning sciences, design and data: hypotheses about learning are stated precisely enough to test, and the tests feed the next version of a design.</dd>
+<dt id="learning-simulator">Learning simulator</dt><dd>A computer model of learners, in which each way people learn (remembering, forgetting, getting discouraged, asking for help) follows a rule taken from research. Like a flight simulator, it lets people try designs safely before trying them for real; like a weather forecast, it combines many processes to predict what happens next.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> LearnerSim is a bottom-up, mechanistic simulator: every process is an explicit equation with sources and rivals, and the whole is judged by whether it reproduces published findings.</dd>
+<dt id="process-model">Process model</dt><dd>The model of one learning process, such as forgetting, spacing or self-concept: a rule written as an equation, with the research behind it and the other explanations that could replace it. LearnerSim version 1 has 29.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> In the code a process model is called a mechanism. Each has one entry in a checked registry holding its claim, equation, sources, rivals, null, falsification signature, conditions and tests.</dd>
+<dt id="knowledge-component">Knowledge component</dt><dd>A unit of what is learned, such as one skill or a set of facts. Each simulated learner has a level on 48 of them, in six domains (subjects) of eight.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Four domains are taught (mathematics, science, verbal, history); two are used only to test transfer. Components in different domains overlap through shared membership, and their growth is coupled.</dd>
+<dt id="layer">Layer</dt><dd>The part of the learner a process model describes: what they know; what they believe and value; their state that day; their traits, home and growth; how they act; how they are observed; and the estimate of what they know.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Layers are a way of sorting the process models for readers; the model itself does not record them.</dd>
+<dt id="subsystem">Subsystem</dt><dd>A group of process models that work together to produce one kind of behavior and are tested together. Version 1 has ten.</dd>
+<dt id="setting">Setting</dt><dd>A number in the model, such as how fast memory fades. Some come from published research, some are fitted to findings, and some are the modelers' best judgment.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Each setting has one of four roles: sourced (a published value), fitted (calibrated to targets), judgment, or structural (it fixes the model's form or units). Version 1 has 583: 48 sourced, 63 fitted, 295 judgment and 177 structural.</dd>
+<dt id="base">Version 1 base</dt><dd>The model as version 1 releases it: its default settings and forms, the way it runs when nothing is changed.</dd>
+</dl></section>
+<section aria-labelledby="g-1"><h2 id="g-1">Judging the model</h2><dl class="glossary">
+<dt id="target">Target</dt><dd>A published research finding the model must reproduce, such as how much children forget over the summer. Version 1 is checked against 153.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Each target records its source, what the study measured, how the simulator's statistic maps onto it, the ages it applies to, a band, an evidence grade for each clause, and a role set before any fit (tuned, held out or diagnostic).</dd>
+<dt id="band">Band</dt><dd>The range of values within which the model counts as reproducing a finding. It is taken from the research itself, usually the study's own margin of uncertainty, and set before the model's answer is looked at.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Usually the source's 95% confidence interval, sometimes restated for the simulated ages or widened where the source is weak; one-sided where the source establishes only a direction.</dd>
+<dt id="tuned-target">Tuned target</dt><dd>A finding used to adjust the model's settings. Matching it is expected, so it is weak evidence.</dd>
+<dt id="held-out">Held-out finding</dt><dd>A finding the model never saw while it was being tuned. Only these can really test the model, the way a student is tested on questions they have not practiced.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Version 1 holds 46 held-out targets. None is yet an acceptance test, because no held-out target's evidence is graded firm enough, so their readings describe the model.</dd>
+<dt id="evidence-grade">Evidence grade</dt><dd>How firmly a source supports a finding: firm, soft, hazy, or contested (the evidence disagrees with itself).</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Each clause of a target is graded from the source alone, by two AI graders from different model families, blind to the model's output, and reconciled by a fixed rule. No human reference sample has been graded.</dd>
+<dt id="calibration">Calibration</dt><dd>Adjusting the model's settings until it reproduces the findings it is tuned to, like tuning an instrument against a reference note.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Version 1 is calibrated jointly, against the tuned targets only, by a rule written before any run; every target is read after every change, and moving one out of its band counts as harm.</dd>
+<dt id="history-matching">History matching</dt><dd>A way of calibrating that, instead of picking one best setting, rules out the settings that cannot reproduce the evidence and keeps all the rest.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> A setting is ruled out when its implausibility (the distance from a finding, divided by the combined uncertainty of the finding, the model's structural error and the emulator) exceeds 3 (Vernon, Goldstein &amp; Bower, 2010).</dd>
+<dt id="emulator">Emulator</dt><dd>A fast statistical stand-in for the slow simulator, fitted to a set of its runs, that predicts what it would output and how sure that prediction is.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Version 1 uses Gaussian processes (Kennedy &amp; O'Hagan, 2001).</dd>
+<dt id="seed">Seed</dt><dd>The number that starts the simulator's random draws. The same settings with the same seed always give the same result; different seeds show how much a result varies by chance.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> A spent seed is one whose runs have already been seen during development, so a result on it cannot test the model. Seeds kept for registered tests are never used for calibration.</dd>
+<dt id="detection-floor">Detection floor</dt><dd>A check that a test can see what it is looking for: a known effect is planted in made-up data shaped like the real data, and the test must find it, and find nothing where nothing was planted. A test that fails this is not read.</dd>
+<dt id="registered">Registered in advance</dt><dd>Writing down a test's data, measure, threshold and verdict before any result exists, so the result cannot be explained away afterward.</dd>
+<dt id="known-answer">Known answer</dt><dd>A comparison of two teaching designs whose real result research has established, run through the model to see whether it gives the published answer.</dd>
+<dt id="effect-size">Effect size (g)</dt><dd>How big a difference is, in a common unit: the difference between two groups' average scores divided by how spread out the scores are (their standard deviation). Because it is measured in that common unit, a difference in one study can be compared with a difference in another; zero means no difference, and the larger g is, the bigger the gap.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> The simulator's g is a standardized mean difference without Hedges' small-sample correction; published sizes are Cohen's d or Hedges' g.</dd>
+</dl></section>
+<section aria-labelledby="g-2"><h2 id="g-2">Rival explanations and advice</h2><dl class="glossary">
+<dt id="rival">Rival explanation</dt><dd>Another way the same learning process might work, which could explain the same evidence. Each process model records its rivals, and the prediction that would tell each one apart.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> A rival is screened on paper (can the two forms produce the same data?), on public data (a registered test), or in the simulator (built as a switch and run against the same targets).</dd>
+<dt id="null-model">Null model</dt><dd>The simplest rival: the process switched off entirely.</dd>
+<dt id="switch">Switch</dt><dd>An on-off setting that adds or removes one process or rival form, so its effect can be seen alone.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> A new process joins behind a switch that is off by default, and the output with it off must be identical to the output before it was added.</dd>
+<dt id="ablation">Ablation</dt><dd>Running the model with one process switched off, to see what changes.</dd>
+<dt id="fingerprint">Fingerprint</dt><dd>The findings that clearly move when one process model is switched off. A process model with no fingerprint cannot be checked against findings, because removing it changes nothing they can see.</dd>
+<dt id="ensemble">World ensemble</dt><dd>Running the model in every version that the evidence has not ruled out, the way weather forecasters run many forecasts, and trusting advice only where all of them agree.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Each combination of kept rival forms is a configuration; version 1 has three rival forms, so eight configurations, each history-matched on its own. Advice is judged without weights.</dd>
+<dt id="design-advice">Design advice</dt><dd>The model's recommendation between two ways of teaching, found by giving both to the same simulated learners. It is a ranking to test in real classrooms, not a guarantee.</dd>
+</dl></section>
+<section aria-labelledby="g-3"><h2 id="g-3">Learning research</h2><dl class="glossary">
+<dt id="retrieval-practice">Retrieval practice</dt><dd>Learning by recalling something from memory, such as answering a quiz question, rather than rereading it.</dd>
+<dt id="spacing">Spacing</dt><dd>Spreading practice over several days or weeks rather than doing it all at once (massed practice).</dd>
+<dt id="interleaving">Interleaving</dt><dd>Mixing different kinds of problems in one practice session, rather than practicing one kind at a time (blocked practice).</dd>
+<dt id="worked-examples">Worked example</dt><dd>A problem shown fully solved, step by step, for the learner to study before or instead of solving one themselves.</dd>
+<dt id="expertise-reversal">Expertise reversal</dt><dd>Support that helps beginners, such as worked examples, helping more knowledgeable learners less or even hindering them.</dd>
+<dt id="misconception">Misconception</dt><dd>A wrong idea that competes with the right one, such as thinking a longer decimal is always larger.</dd>
+<dt id="self-concept">Self-concept</dt><dd>What a learner believes about their own ability in a subject.</dd>
+<dt id="gaming">Gaming the system</dt><dd>Getting through a tutoring program without learning, for example by clicking through hints or guessing quickly.</dd>
+</dl></section>
+<section aria-labelledby="g-4"><h2 id="g-4">Knowing what a learner knows</h2><dl class="glossary">
+<dt id="knowledge-tracing">Knowledge tracing</dt><dd>Estimating what a learner knows from their record of right and wrong answers, updating the estimate after each one.</dd>
+<dt id="e3">E3</dt><dd>LearnerSim's estimator of what a learner knows: its knowledge-tracing model. It reads only what a practice platform records, never the simulator's hidden state.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> A one-factor state per learner and knowledge component, a four-parameter logistic item model, an assumed-density filter, a discount of old evidence and a term for the drop after a break.</dd>
+<dt id="flight">Test flight</dt><dd>A prediction registered in advance and scored once on real data that no part of the model has been tuned to, named after an aircraft's test flights.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Its pipeline is rehearsed on spent data, its detection floors run, its code checksummed by an independent agent, and its outputs sealed until the scorer opens them once.</dd>
+<dt id="auc">AUC</dt><dd>A score for how well a model ranks answers: the chance that it gives a randomly chosen right answer a higher predicted chance than a randomly chosen wrong one. 0.5 is guessing; 1 is perfect.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> The area under the receiver operating characteristic curve (Hanley &amp; McNeil, 1982).</dd>
+<dt id="retention-t">T, the unpredicted drop after a break</dt><dd>How much worse learners did on their first answers after a break of a day or more than a model expected, compared with their answers within the same sitting. Zero means the model expected the drop correctly.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Below zero means the model expected learners to do better after the break than they did. Intervals resample learners.</dd>
+<dt id="calibration-error">Calibration error</dt><dd>How far a model's predicted chances are from what happens: if it says 70% for a set of answers, about 70% should be right. Zero is perfect.</dd>
+<dt id="best-lr">Best-LR</dt><dd>A well-known logistic model for predicting a learner's next answer from the item, the skill and their past successes and failures. It matched or beat deep-learning models in a comparison across datasets (Gervet et al., 2020).</dd>
+<dt id="irt">IRT (item response theory)</dt><dd>A standard testing model that predicts each answer from a learner's fixed ability and the item's difficulty.</dd>
+</dl></section>
+<section aria-labelledby="g-5"><h2 id="g-5">How certain a part is</h2><dl class="glossary">
+<dt id="certainty-level">Certainty level</dt><dd>How far a process model has been checked, on a ladder from stated with a source, through rivals named, code checked, settings fitted and told apart from rivals, to tested on new data and on a second dataset. Each level needs the ones below it.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Version 1 calls the levels rungs: none, C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, C5 tested, C6 robust. See the <a href="status.html">status page</a>.</dd>
+</dl></section>
+</main>
+<footer class="site">
+  <p>LearnerSim is an open simulator of learning, developed in the public repository
+    <a href="https://github.com/Learning-Design-Alliance/LearnerSim">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
+    are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
+  <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
+    (Porcaro, 2026). Every number on these pages is copied from that release. Where this site and the release differ,
+    the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -8,7 +8,7 @@ Licences: the code is under the MIT licence (`LICENSE`); the component records, 
 text, the documentation and every other text in this repository are under Creative Commons Attribution 4.0
 International (`LICENSE-CC-BY-4.0`).
 
-Website: `site/`, served by GitHub Pages. `site/index.html` is the landing page, with `how-it-works.html`, `theory.html`, `methods.html` and `take-part.html` beside it, all hand-written static pages sharing `site/assets/`. The model explorer, `site/explorer.html`, is one page showing the mechanisms, targets and sources from the registries (open it as a file; `python3 tools/build_explorer.py` rebuilds it, `--check` checks it is current).
+Website: `site/`, served by GitHub Pages. `site/index.html` is the landing page, with `how-it-works.html`, `theory.html`, `status.html`, `methods.html`, `glossary.html` and `take-part.html` beside it, all hand-written static pages sharing `site/assets/`. The model explorer, `site/explorer.html`, is one page showing the mechanisms, targets and sources from the registries (open it as a file; `python3 tools/build_explorer.py` rebuilds it, `--check` checks it is current).
 
 ## Layout
 

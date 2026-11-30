@@ -15,7 +15,9 @@
   <a class="home" href="index.html" aria-current="page">LearnerSim</a>
   <a href="how-it-works.html">How it works</a>
   <a href="theory.html">Theory of learning</a>
-  <a href="methods.html">Methods</a>
+  <a href="status.html">Status</a>
+  <a href="methods.html">Methods and results</a>
+  <a href="glossary.html">Glossary</a>
   <a href="explorer.html">Model explorer</a>
   <a href="take-part.html">Take part</a>
   <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>
@@ -23,177 +25,153 @@
 <main id="main">
 <p class="kicker">An open simulator of learning · Version 1</p>
 <h1>LearnerSim</h1>
-<p class="lede">LearnerSim is a simulator of how children learn. Each simulated learner has knowledge that grows and
-  fades, beliefs about their own ability, a state of effort that changes from day to day, ways of acting such as asking
-  for help or giving up, and answers that are observed through imperfect tests. Every one of these processes is written
-  as an explicit equation, with the published research behind it and the rival explanations that could replace it.
-  Version 1 covers school mathematics for children aged about 8 to 11.</p>
+<p class="lede">LearnerSim is a computer model of how children learn. Its simulated children remember and forget,
+  grow more or less confident, try harder on some days than others, ask for help or give up, and take tests that never
+  measure them perfectly. Each of these processes follows a rule taken from published research. Version 1 covers
+  school mathematics for children aged about 8 to 11.</p>
 
 <section aria-labelledby="what">
-<h2 id="what">What LearnerSim is</h2>
-<div class="prose">
-<p>Research on learning has produced many well-replicated findings. Retrieval strengthens memory more than rereading;
-  practice spread over time lasts longer than practice crammed together; worked examples help beginners and can hinder
-  learners who already know the material. Each finding is usually explained by its own account and tested in its own
-  kind of experiment. In a classroom, though, these processes act at once on the same child: the practice that builds
-  memory also tires the learner, the error that corrects a misconception also lowers confidence, and what a child
-  believes about their ability changes how much they practice. An account that is right on its own can be wrong once
-  the rest of the learner is present, and no school can test every combination of design, learner and time span.</p>
-<p>Fields that study systems too large or slow to experiment on directly, such as weather, climate and pharmacology,
-  have answered this problem with simulators. They write down each process they understand, couple the processes into
-  one model, and judge the whole by how well it reproduces what has actually been observed. LearnerSim applies that
-  approach to learning. It couples 29 <em>process models</em> (models of single learning processes such as forgetting,
-  spacing, self-concept, help-seeking or how an answer is scored) into whole simulated learners, and judges them against
-  published findings, each within a range of values taken from its source.</p>
-<p>The simulator reads no data. Its inputs are its settings and a random seed, and its output is the record that a
-  classroom and a practice platform would produce over one or more school years. Because of that, anyone can rerun it
-  and get the same result, and anyone can change one process and see what follows.</p>
+<h2 id="what">What is learning engineering, and what is a learning simulator?</h2>
+<div class="plain">
+<p>You already know that a child who practices a little every day remembers more than one who crams the night before,
+  and that a worked example can help a beginner more than a hard problem. Research has confirmed findings like these
+  many times. But in a real classroom they all act at once on the same child: the practice that builds memory also
+  tires them, and a wrong answer that corrects a mistake can also dent their confidence.</p>
+<p><strong>Learning engineering</strong> is designing learning the way engineers design anything that has to work:
+  start from what research says, build something, measure how well it works, and improve it. A
+  <strong>learning simulator</strong> is one of its tools. Think of a <em>flight simulator</em>, where pilots can try a
+  maneuver safely before flying it for real, or a <em>weather forecast</em>, which combines what is known about wind,
+  heat and water to predict tomorrow. LearnerSim combines what is known about many learning processes into simulated
+  children, so that a teaching idea can be tried on them first.</p>
 </div>
+<div class="example">
+<h3>An example: worked examples or problem solving?</h3>
+<p>A teacher wonders whether to show students <a class="term" href="glossary.html#worked-examples">worked examples</a> or have them solve problems on their
+  own. LearnerSim gives the same simulated children both, one after the other in two copies of the same class, and
+  compares what they learned. In version 1, the worked examples helped the beginners, and helped the most
+  knowledgeable children less, which is what the research has found (the <a class="term" href="glossary.html#expertise-reversal">expertise reversal</a>).
+  That agreement is a check on the model, not new advice: the point is to then try questions research has not yet
+  answered.</p>
+</div>
+<details class="depth"><summary><span class="tag">More detail</span>What makes LearnerSim different</summary><div class="inner">
+<p>Each separate way of learning, such as forgetting, <a class="term" href="glossary.html#spacing">spacing practice out</a>, self-concept or asking for
+  help, is a <a class="term" href="glossary.html#process-model">process model</a>: a rule written as an equation, with the research behind it and the
+  <a class="term" href="glossary.html#rival">rival explanations</a> that could replace it. Version 1 couples 29 of them into whole simulated learners, and
+  judges the result by whether it reproduces published research findings. Because the simulator reads no real data,
+  anyone can rerun it, get the same result, change one rule and see what follows.</p>
+</div></details>
+<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The method in brief</summary><div class="inner">
+<p>LearnerSim is a bottom-up, mechanistic simulator in the tradition of climate models and pattern-oriented ecological
+  modeling: explicit process equations, joint <a class="term" href="glossary.html#calibration">calibration</a> against published findings by
+  <a class="term" href="glossary.html#history-matching">history matching</a> with <a class="term" href="glossary.html#emulator">emulators</a>, validation against
+  <a class="term" href="glossary.html#held-out">held-out findings</a> and <a class="term" href="glossary.html#known-answer">known answers</a>, rival forms carried as <a class="term" href="glossary.html#switch">switches</a> through
+  a <a class="term" href="glossary.html#ensemble">world ensemble</a>, and <a class="term" href="glossary.html#registered">pre-registered</a> <a class="term" href="glossary.html#flight">test flights</a> of its
+  <a class="term" href="glossary.html#knowledge-tracing">knowledge-tracing</a> model on public tutor logs. See <a href="methods.html">methods and
+  results</a>.</p>
+</div></details>
 </section>
 
 <section aria-labelledby="sowhat">
-<h2 id="sowhat">Why it matters</h2>
+<h2 id="sowhat">Why it matters, now and later</h2>
 <div class="cards">
   <div class="card">
     <h3>For learning designers</h3>
-    <p>Two instructional designs can be given to the same simulated learners and compared before anyone runs a trial
-      in a school. The comparison says which design comes out ahead and whether that holds across every version of the
-      model the evidence has not ruled out. It is a way to rank designs and find the ones worth testing, not a promise
-      of how much a design will help.</p>
+    <p><strong>Now:</strong> compare two ways of teaching on the same simulated children, and see whether the answer
+      holds under every explanation the evidence still allows.</p>
+    <p><strong>Later:</strong> as the model is tested against more real data, rank designs before a classroom trial and
+      pick the ones worth trying.</p>
   </div>
   <div class="card">
     <h3>For teachers</h3>
-    <p>The model is a plain, inspectable account of how practice, memory, misconceptions, motivation and help-seeking
-      act together on one child over a school year. Each part says what research it rests on, how sure that research is,
-      and what other explanations remain in play.</p>
+    <p><strong>Now:</strong> read a plain account of how practice, memory, mistakes, motivation and help act together
+      on one child, with how sure the research is about each part.</p>
+    <p><strong>Later:</strong> tools built on the model could suggest what a learner needs next, with the reasons
+      visible.</p>
   </div>
   <div class="card">
     <h3>For researchers</h3>
-    <p>Each process model is a stated hypothesis with its sources, its rivals and the test that would show it wrong.
-      The model shows which parts of learning theory can be stated precisely enough to simulate, which settings rest on
-      measurement and which on judgment, and which findings the combined account cannot yet reproduce. Each gap is a
-      study someone could run.</p>
+    <p><strong>Now:</strong> each process is a stated hypothesis with its sources, its rivals and the test that would
+      show it wrong. Each gap is a study someone could run.</p>
+    <p><strong>Later:</strong> a shared, testable account of learning that each new study can correct.</p>
   </div>
 </div>
 </section>
 
 <section aria-labelledby="found">
 <h2 id="found">What version 1 found</h2>
-<p class="prose">The figures below are those of the version 1 research release. A <em>target</em> is a published
-  finding the simulator must reproduce, within a range (its <em>band</em>) set from the source before the simulator's
-  value is read. A <em>design with a published answer</em> is a comparison of two ways of teaching for which a
-  meta-analysis or a well-replicated experiment reports which leads to more learning.</p>
-<ul class="results">
-  <li><span class="big">22 of 27</span><span class="what">findings used to calibrate the model, and scored, lie inside
-    their bands when all the process models run together.</span></li>
-  <li><span class="big">All 8</span><span class="what">scored designs with a published answer come out in the published
-    direction, from retrieval practice and spacing to worked examples and pretesting.</span></li>
-  <li><span class="big">Far smaller</span><span class="what">advantages than published for spacing and interleaving:
-    g&nbsp;=&nbsp;0.040 against a band of 0.4 to 1.5, and g&nbsp;=&nbsp;0.145 against 0.4 to 2.0.</span></li>
-  <li><span class="big">No reversal</span><span class="what">of a design recommendation by any of the 39 rival forms of
-    process models that were built and sorted, although some change how large a difference is.</span></li>
-  <li><span class="big">13 of 38</span><span class="what">findings held out from calibration, and given a band, lie
-    outside it. These readings describe the model; none is yet a passed or failed test.</span></li>
-  <li><span class="big">+0.003</span><span class="what">is the drop in accuracy after a break of a day or more that the
-    model's estimator of what a learner knows failed to predict on held-out tutor logs [&minus;0.003, +0.008], against
-    &minus;0.063 [&minus;0.068, &minus;0.058] for Best-LR, a logistic model.</span></li>
-</ul>
-<div class="prose">
-<p>In plain terms: run together, the process models reproduce most of the findings they were tuned to and point the
-  right way on every design with a published answer that the simulator can express. They get the sizes of the spacing
-  and interleaving advantages badly wrong, which locates the weakest part of the memory account. Their advice about
-  which design is better proved steadier than their estimate of how much better.</p>
-<p>The part of the model that estimates what a learner knows from their answers (the knowledge-tracing model, labeled
-  E3) failed its first registered test and was fixed. On learners it had never seen, it was the only one of 12 models
-  whose retention was read that did not detectably overestimate learners after a break of a day or more. On logs from a
-  second tutor that was not used to develop it (EDM Cup 2023), it ranked fourth of eight models at predicting next
-  answers, above Best-LR. That shows a term for the drop after a break predicts the drop on the corpus tested; it does
-  not show that the drop is forgetting, because other explanations were not excluded.</p>
-</div>
-<p><a href="methods.html">How these results were reached, and what they do not show</a></p>
-</section>
-
-<section aria-labelledby="covers">
-<h2 id="covers">What version 1 covers, and what it does not</h2>
-<div class="cards">
-  <div class="card">
-    <h3>Covered</h3>
-    <ul class="small">
-      <li>School mathematics at ages about 8 to 11, with science, verbal skills and history coupled to it, and two
-        further domains used only to test transfer: 48 knowledge components in six domains of eight.</li>
-      <li>29 process models in seven layers: knowledge; beliefs and value; the learner's state that day; traits, home
-        and growth; action; observation; and the estimate of what the learner knows.</li>
-      <li>Rival explanations recorded against every process model, and the design advice read across every combination
-        of rival forms the evidence has not excluded.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3>Not covered</h3>
-    <ul class="small">
-      <li>Other subjects and ages are untested, and most of the evidence comes from other ages: of 153 published
-        findings the simulator is tested against, only 15 come from studies whose learners are the simulated ages.</li>
-      <li>No anxiety, no learner groups, no comparisons of the average levels of schools or groups, no stage-like
-        change, and no self-explanation.</li>
-      <li>The teaching design and the school context have no process model of their own, and the estimate of what a
-        learner knows does not yet choose what they are offered next.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <h3>Not yet established</h3>
-    <ul class="small">
-      <li>No process model has yet been calibrated on its own, or told apart from its rivals inside the
-        simulator.</li>
-      <li>About half of the simulator's settings rest on the modelers' judgment rather than on a published value or a
-        fit to data.</li>
-      <li>The tests of the knowledge-tracing model used one subject (algebra), one tutor and one era of learners.</li>
-    </ul>
-  </div>
-</div>
-</section>
-
-<section aria-labelledby="read">
-<h2 id="read">How to read the evidence</h2>
-<div class="note">
-<p><strong>A simulator's output is not a finding about real children.</strong> It says what follows from the model's
-  stated processes. Where the model gives design advice, that advice is the simulator's until it is tested with
-  learners, and where it rests on an untested process, the model names the experiment that would decide it.</p>
-</div>
-<div class="prose">
+<ol class="prose">
+  <li><strong>Run together, the processes reproduce most of the research they were tuned to.</strong> Of 27 published
+    findings used to tune the model and scored, it reproduces 22.</li>
+  <li><strong>It gets the direction of teaching advice right.</strong> On all eight comparisons of teaching designs for
+    which research has a settled answer and the model could run, it gives the research's answer: the same design ahead,
+    or no real difference where the research found none.</li>
+  <li><strong>It does not yet reproduce how much spacing and interleaving help.</strong> The research on
+    <a class="term" href="glossary.html#spacing">spacing practice out</a> and <a class="term" href="glossary.html#interleaving">mixing problem types</a> is well established; the simulator
+    predicts benefits far smaller than the research shows. That points to the part of the model that most needs work:
+    its account of memory.</li>
+  <li><strong>Its estimate of what a learner knows passed a test on real students.</strong> On real tutoring records of
+    students it had never seen, it was the only one of 12 models that did not overestimate how well students would do
+    after a break of a day or more.</li>
+</ol>
+<details class="depth"><summary><span class="tag">More detail</span>The same results, with their numbers</summary><div class="inner">
 <ul>
-  <li><strong>Fitted findings are weak evidence.</strong> The model's settings were chosen to reproduce the findings
-    used for calibration, and most process models were built from the same literature, so agreement with them is
-    expected. Findings held out from calibration are more informative.</li>
-  <li><strong>Directions are firmer than sizes.</strong> Version 1's recommendations held their direction across every
-    rival form tested; the sizes of the differences moved.</li>
-  <li><strong>The evidence grades were assigned by AI models, not people.</strong> Each target's evidence was graded
-    firm, soft, hazy or contested by two AI graders from different model families, blind to the model's output. No
-    human reference sample has been graded, so results resting on these grades are read with lowered confidence.</li>
-  <li><strong>Version 1 is a first specification, not a finished model.</strong> Its gaps are recorded with the work
-    or data each needs, and later versions will be judged against this record.</li>
+  <li>22 of the 27 scored <a class="term" href="glossary.html#tuned-target">tuned findings</a> lie inside their <a class="term" href="glossary.html#band">bands</a> (the range taken from each
+    study). Of 38 <a class="term" href="glossary.html#held-out">findings the model never saw while it was being tuned</a> that have a band, 13 lie outside
+    it.</li>
+  <li>Spaced practice beats massed practice in the simulator, but by an <a class="term" href="glossary.html#effect-size">effect size</a> of g = 0.040, far
+    below the published range of 0.4 to 1.5. Interleaving reads g = 0.145, against 0.4 to 2.0.</li>
+  <li>None of the 39 <a class="term" href="glossary.html#rival">rival explanations</a> tried against the advice reversed which design comes out ahead,
+    though some changed by how much.</li>
+  <li>The estimator's <a class="term" href="glossary.html#retention-t">unpredicted drop after a break</a> was +0.003 [&minus;0.003, +0.008], meaning none
+    detected, against &minus;0.063 [&minus;0.068, &minus;0.058] for <a class="term" href="glossary.html#best-lr">Best-LR</a>, a standard model.</li>
 </ul>
-</div>
+<p><a href="methods.html#results">All the results, and what they do not show</a></p>
+</div></details>
+<details class="depth check"><summary><span class="tag">Check your understanding</span>If the simulator says design A
+  beats design B, will A beat B in your classroom?</summary><div class="inner">
+<p>Not necessarily. The simulator says what follows from the rules it was given. Its advice is a well-reasoned ranking
+  to test, not a result about real children, and its estimates of <em>how much</em> better are less secure than which
+  design comes out ahead.</p>
+</div></details>
+</section>
+
+<section aria-labelledby="left">
+<h2 id="left">What is left to do</h2>
+<ul class="prose">
+  <li><strong>Check each part on its own.</strong> No process model has yet had its settings fitted by itself, or been
+    told apart from its rival explanations inside the simulator. About half of the model's <a class="term" href="glossary.html#setting">settings</a> rest
+    on the modelers' judgment rather than on measurement.</li>
+  <li><strong>Fix the memory account</strong>, so the model reproduces how much spacing and interleaving help.</li>
+  <li><strong>Widen the evidence.</strong> Version 1 covers mathematics at ages 8 to 11, yet most of its evidence
+    comes from studies of other ages, and its estimator was tested on one subject from one tutoring program.</li>
+  <li><strong>Close the loop.</strong> The model's estimate of what a learner knows does not yet choose what they are
+    offered next, and teaching design and the school context have no process model of their own.</li>
+</ul>
+<p class="prose"><a href="status.html">See how each part of the model is maturing</a>, and what would move it up.</p>
 </section>
 
 <section aria-labelledby="onward">
-<h2 id="onward">Go further</h2>
+<h2 id="onward">Where to go next</h2>
 <div class="cards">
-  <a class="card" href="how-it-works.html"><h3>How it works</h3><p>Follow one learner through a task, a test and an
-    estimate, step by step, with the process models behind each part.</p><p class="go">Step through it</p></a>
-  <a class="card" href="theory.html"><h3>The theory of learning</h3><p>What each of the 29 process models claims, the
-    research behind it, its rival explanations and what is open.</p><p class="go">Read the theory</p></a>
-  <a class="card" href="methods.html"><h3>Methods</h3><p>How version 1 was built and tested: targets, calibration,
-    rivals, design advice and tests on real tutor data.</p><p class="go">Read the methods</p></a>
-  <a class="card" href="explorer.html"><h3>Model explorer</h3><p>Every process model's full entry, the targets it is
-    tested against and its sources, read from the model's registries.</p><p class="go">Open the explorer</p></a>
-  <a class="card" href="take-part.html"><h3>Take part</h3><p>Question the theory, propose a rival explanation, or bring
-    a source, a finding or a dataset.</p><p class="go">See how</p></a>
+  <a class="card" href="how-it-works.html"><h3>How it works</h3><p>Follow one simulated child through a week of
+    practice, step by step.</p><p class="go">Step through it</p></a>
+  <a class="card" href="theory.html"><h3>The theory of learning</h3><p>What each of the 29 process models says, and
+    the research behind it.</p><p class="go">Read the theory</p></a>
+  <a class="card" href="status.html"><h3>Status</h3><p>How far each part has been checked, as a ladder.</p>
+    <p class="go">See the status</p></a>
+  <a class="card" href="methods.html"><h3>Methods and results</h3><p>How version 1 was built and tested, and
+    everything it found.</p><p class="go">Read the methods</p></a>
+  <a class="card" href="take-part.html"><h3>Take part</h3><p>Question the theory, propose a rival explanation, or
+    bring a source or a dataset.</p><p class="go">See how</p></a>
 </div>
+<p class="principle"><b>How this site is written.</b> It tries to follow the learning research the model encodes: it
+  starts from what you already know, gives one concrete example before the general idea, keeps sections short, pairs
+  words with pictures, and lets you choose your depth. Terms with a dotted underline link to the <a href="glossary.html">glossary</a>.</p>
 </section>
 
 <section aria-labelledby="cite">
 <h2 id="cite">The version 1 release</h2>
 <div class="prose">
-<p>Version 1 is reported, with its code, its records and the outputs behind every number, in a research release:</p>
 <p>Porcaro, D. S. (2026). <cite>An open, bottom-up simulator of learning</cite> (LearnerSim version 1.0.0)
   [Research release]. Learning Design Alliance.
   <!-- Placeholder: the maintainer replaces the text of #v1-doi with the release's DOI link. -->
@@ -210,7 +188,7 @@
     are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
   <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
     (Porcaro, 2026). Every number on these pages is copied from that release. Where this site and the release differ,
-    the release is the authority.</p>
+    the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
 </footer>
 </div>
 </body>

@@ -15,94 +15,85 @@
   <a class="home" href="index.html">LearnerSim</a>
   <a href="how-it-works.html">How it works</a>
   <a href="theory.html" aria-current="page">Theory of learning</a>
-  <a href="methods.html">Methods</a>
+  <a href="status.html">Status</a>
+  <a href="methods.html">Methods and results</a>
+  <a href="glossary.html">Glossary</a>
   <a href="explorer.html">Model explorer</a>
   <a href="take-part.html">Take part</a>
   <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>
 </nav>
 <main id="main">
 <h1>The theory of learning</h1>
-<p class="lede">LearnerSim's theory of learning is the set of process models it couples together. Each one is a claim
-  about one learning process, stated precisely enough to run, with the research behind it, the rival explanations that
-  could replace it, and what is still open. This page sets out version 1's 29 process models for a reader.</p>
+<p class="lede">Every teacher carries a theory of how children learn: that practice helps, that confidence matters,
+  that some mistakes are stubborn. LearnerSim writes such a theory down precisely enough for a computer to run it. This
+  page sets out its 29 parts, each a <a class="term" href="glossary.html#process-model">process model</a> of one way children learn.</p>
 
 <div class="note">
-<p><strong>How to read an entry.</strong> <em>What it claims</em> is what the process model is meant to produce.
-  <em>The research behind it</em> names the main published sources for its terms; the full list, with how fully each
-  source was read, is in the process model's entry in the <a href="explorer.html">model explorer</a>. <em>Rival
-  explanations recorded</em> are the alternatives written into the entry: some have been built into the simulator and
-  tested, others only stated. <em>What is open</em> says what the process model still needs, and where it misses.</p>
+<p><strong>How to read this page.</strong> Each process model starts with one or two sentences in plain words, and how
+  far it has been checked. Open <em>More detail</em> for what it claims exactly and what is still open; open <em>For
+  researchers and engineers</em> for its sources and its <a class="term" href="glossary.html#rival">rival explanations</a> in full.</p>
 </div>
 
 <section aria-labelledby="picture">
-<h2 id="picture">The picture as a whole</h2>
-<div class="prose">
-<h3>One learner, many processes</h3>
+<h2 id="picture">The big ideas</h2>
+<div class="cards">
+  <div class="card"><h3>Many processes, one child</h3><p>Memory, confidence, effort, help-seeking and testing are usually
+    studied separately. LearnerSim's starting point is that they act on the same child at once, so each idea should be
+    judged in the company of the others.</p></div>
+  <div class="card"><h3>A test score is a reading, not the child</h3><p>An answer comes from the child, the task and the
+    setting together, read through an imperfect test. A tired day is information about the child that day, not
+    chance.</p></div>
+  <div class="card"><h3>Knowledge is a web, not a ladder</h3><p>Skills support one another's growth, and a skill can
+    belong to several subjects at once.</p></div>
+  <div class="card"><h3>Every idea has rivals</h3><p>For each process, the model records other explanations that could
+    fit the same evidence, and keeps them in play until evidence tells them apart.</p></div>
+</div>
+<details class="depth"><summary><span class="tag">More detail</span>The big ideas, explained</summary><div class="inner">
+<h4>Many processes, one child</h4>
 <p>The findings a model of school mathematics learning must reproduce come from separate literatures: memory and
   practice, beliefs and value, the learner's state on a given day, how learners act, and how what they do is observed.
   These literatures rarely test their accounts against one another's findings, and their studies span ages from primary
-  school to adulthood. LearnerSim's theory is that these processes act on the same child at once, so an account should
-  be judged in the company of the others, not only in its own experiment.</p>
-<h3>A performance is a reading, not the learner</h3>
-<p>A learner's answer comes from the learner, the task and the context together, and is read through an instrument.
-  In LearnerSim only the instrument adds noise: which items were sampled, the rater, a guess that lands. Everything else
-  belongs to the learner, the task or the context. A learner who is tired or distracted on a test day is in a different
-  state that day, and that state is information about the learner, not chance. Which parts of a performance matter
-  depends on the claim being made: a claim about what someone can do at their best should not be lowered by a bad day,
-  while a claim about how they usually perform should include it
-  (<a href="https://doi.org/10.1037/0021-9010.73.3.482">Sackett, Zedeck &amp; Fogli, 1988</a>).</p>
-<h3>Knowledge grows as a web, not a tree</h3>
-<p>Each simulated learner has 48 knowledge components in six domains of eight. A component can belong to several
-  domains at once, and growth in one supports growth in related ones. That coupling alone can make achievement
-  correlate across subjects, with no general ability behind it
-  (<a href="https://doi.org/10.1037/0033-295X.113.4.842">van der Maas et al., 2006</a>). A single common cause produces
-  the same correlations, so measurements taken at one time cannot tell the two apart. LearnerSim keeps the common
-  cause as a recorded rival.</p>
-<h3>Differences between learners are not changes within one</h3>
+  school to adulthood.</p>
+<h4>A test score is a reading, not the child</h4>
+<p>In LearnerSim only the instrument adds noise: which items were sampled, the rater, a guess that lands. Everything
+  else belongs to the learner, the task or the context. Which parts of a performance matter depends on the claim being
+  made: a claim about what someone can do at their best should not be lowered by a bad day, while a claim about how they
+  usually perform should include it (<a href="https://doi.org/10.1037/0021-9010.73.3.482">Sackett, Zedeck &amp; Fogli,
+  1988</a>).</p>
+<h4>Knowledge is a web, not a ladder</h4>
+<p>Each simulated learner has 48 <a class="term" href="glossary.html#knowledge-component">knowledge components</a> in six domains of eight. Growth in one
+  supports growth in related ones, and that coupling alone can make achievement correlate across subjects with no
+  general ability behind it (<a href="https://doi.org/10.1037/0033-295X.113.4.842">van der Maas et al., 2006</a>). A single
+  common cause produces the same correlations, so measurements taken at one time cannot tell the two apart; LearnerSim
+  keeps the common cause as a recorded rival.</p>
+<h4>Differences between children are not changes within one</h4>
 <p>What holds across a population of learners need not hold within one learner over time
-  (<a href="https://doi.org/10.1207/s15366359mea0204_1">Molenaar, 2004</a>). Most of the findings version 1 is judged
-  against describe differences between learners, so matching them does not by itself show that the model describes how
-  any one learner changes.</p>
-<h3>Every process is a hypothesis with rivals</h3>
-<p>Each process model records at least two rival explanations and a null model (the process switched off), with the
-  prediction that would tell each rival apart. Where no open data separate a process model from its rivals, the
-  rivals are kept rather than settled by argument, and the model's design advice is read across all of them (see
-  <a href="methods.html#rivals">rivals and the world ensemble</a>).</p>
-</div>
+  (<a href="https://doi.org/10.1207/s15366359mea0204_1">Molenaar, 2004</a>). Most findings version 1 is judged against
+  describe differences between learners, so matching them does not by itself show the model describes how any one
+  learner changes.</p>
+<h4>Every idea has rivals</h4>
+<p>Each process model records at least two rival explanations and a <a class="term" href="glossary.html#null-model">null model</a> (the process switched
+  off), with the prediction that would tell each apart. Where no open data separate them, the rivals are kept, and the
+  model's advice is read across all of them (see <a href="methods.html#rivals">rival explanations</a>).</p>
+</div></details>
+<details class="depth check"><summary><span class="tag">Check your understanding</span>A child does badly on a test on
+  a day they slept poorly. In LearnerSim's theory, is that bad luck?</summary><div class="inner">
+<p>No. It is the child's state that day, which is information about the child. Whether it should count depends on the
+  claim: it belongs in a claim about how they usually perform, not in one about what they can do at their best.</p>
+</div></details>
 </section>
 
 <section aria-labelledby="certainty">
 <h2 id="certainty">How certain each part is</h2>
-<div class="prose">
-<p>Each process model's certainty is recorded on a ladder, and each level requires the evidence for every level below
-  it:</p>
-<ol>
-  <li><strong>Stated</strong>: its equation is written, and every term names a published source.</li>
-  <li><strong>Specified</strong>: its rivals, its null, the result that would show it wrong, and the conditions under
-    which its evidence holds are written, and two independent reviews (one from a different AI model family) have been
-    answered.</li>
-  <li><strong>Verified</strong>: it is coded behind an on-off switch, the simulator's output with the switch off is
-    identical to the output before it was added, and cases computed by hand show the code computes the equation.</li>
-  <li><strong>Calibrated</strong>: its settings were fitted by a rule written before looking, and the findings it is
-    judged on lie inside their bands with no harm to any other.</li>
-  <li><strong>Discriminated</strong>: a pattern only it reproduces, or a test on public data, separates it from its
-    rivals.</li>
-  <li><strong>Tested</strong>: a prediction registered in advance has passed on fresh simulations or on a held-out
-    public dataset.</li>
-  <li><strong>Robust</strong>: that pass is repeated on a second dataset.</li>
-</ol>
-<p>In version 1, most process models stand at the specified level and some have been verified in code. Two have not
-  yet reached the first level, because a term still lacks a source. None has been calibrated on its own or separated
-  from its rivals inside the simulator, and about half of the simulator's settings rest on judgment. The estimator of
-  what a learner knows has been tested on real tutor logs, but that test was of the estimator on its own, not inside
-  the simulator. Each entry below says what the process model needs next.</p>
-</div>
+<p class="plain">Each part climbs a ladder of checks, from "stated with a source" to "passed again on a second dataset".
+  In version 1 most parts have their rival explanations named, some have had their code checked, and none has yet been
+  fitted or tested on its own. The <a href="status.html">status page</a> shows the ladder for every part.</p>
 </section>
 
 <section aria-labelledby="contents">
 <h2 id="contents">The process models, by layer</h2>
-<p class="prose">The process models are grouped by the part of the learner they describe. The grouping is for reading;
-  the simulator also groups them into ten subsystems that are tested together.</p>
+<p class="plain">The 29 process models are grouped by the part of the child they describe, from what they know to how
+  they are observed.</p>
 <ul class="toc"><li><a href="#layer-knowledge">Knowledge</a>: <a href="#pm-coupling">Coupling between knowledge components</a>, <a href="#pm-memory-forgetting">Forgetting</a>, <a href="#pm-spacing">Spacing</a>, <a href="#pm-item-memory">Memory for individual items</a>, <a href="#pm-lesson-attachment">Lessons attach to prior knowledge</a>, <a href="#pm-chunking">Chunking</a>, <a href="#pm-transfer-span">Transfer and noticing</a>, <a href="#pm-discrimination">Telling similar problems apart</a>, <a href="#pm-misconceptions">Misconceptions and conceptual change</a>, <a href="#pm-known-state">Knowing, but for a slip</a>, <a href="#pm-response-and-within-task-learning">Answering, and learning within an attempt</a>, <a href="#pm-task-class-rich-tasks">Rich tasks</a>, <a href="#pm-summer-break">The summer break</a></li>
 <li><a href="#layer-beliefs">Beliefs and value</a>: <a href="#pm-self-concept-comparison">Self-concept by comparison</a>, <a href="#pm-value-achievement">Valuing mathematics</a>, <a href="#pm-belonging-identity">Belonging and identity</a>, <a href="#pm-attribution-persistence">Explaining success and failure, and persisting</a></li>
 <li><a href="#layer-today">The state that day</a>: <a href="#pm-effort-state">Effort and the state that day</a>, <a href="#pm-cognitive-load">Working-memory load</a></li>
@@ -113,354 +104,616 @@
 </section>
 <section aria-labelledby="layer-knowledge">
 <h2 id="layer-knowledge">Knowledge</h2>
-<p class="prose">What the learner knows: how it grows, how it is forgotten, how it combines into larger units, and how it is misapplied.</p>
+<p class="plain">What the learner knows: how it grows, how it is forgotten, how it combines into larger units, and how it is misapplied.</p>
 <article class="pm" id="pm-coupling" aria-labelledby="h-coupling">
-  <h3 id="h-coupling">Coupling between knowledge components <span class="id">coupling</span></h3>
+  <h3 id="h-coupling">Coupling between knowledge components</h3>
+  <p class="plainsum">Getting better at one thing helps related things grow too: a child strong in number sense finds fractions easier to build on. The model uses this to explain why children who do well in one subject tend to do well in others.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-coupling">level 3 of 7, code checked</a>.
+    Rival explanations recorded: no growth of its own; directed; signed; conjunctive; common cause; shared opportunity; overlap; motivation; measurement overlap.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Knowledge components support one another's growth. A learner's level on one component raises the limit toward which related components grow, more strongly within a domain. This is the mutualism account of why abilities correlate: achievement correlates across components and subjects without any single general ability behind it. It also predicts that a lasting difference in one domain raises later growth in the others, at lags of about a year. The entry does not claim quick transfer to an untaught neighboring skill within a term: the sources tie that kind of transfer to elements the two skills share, which is a rival's mechanism.</p>
+  <h4>What is open</h4>
+  <p>Its settings are judgment, and correlations measured at one time cannot separate coupling from a common cause, since both produce the same pattern. Only growth within learners over time, or randomized practice, can. In the rival sort, a form of coupling without growth of its own changed the size of one comparison (restudy against retrieval practice) with no target able to tell it from the default; a study that could separate them has been designed for others to run, and has not been run.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>van der Maas et al. (2006), the mutualism model of general intelligence (<a href="https://doi.org/10.1037/0033-295X.113.4.842">doi:10.1037/0033-295X.113.4.842</a>)</li><li>Kievit et al. (2017), mutualism between vocabulary and reasoning in adolescents and young adults (<a href="https://doi.org/10.1177/0956797617710785">doi:10.1177/0956797617710785</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>No growth of its own.</b> The general level does not grow by itself; only teaching and practice move it.</li><li><b>Directed.</b> Prerequisites gate a dependent skill's growth, and the dependent does not feed back.</li><li><b>Signed.</b> Some coupling is negative: confusion between similar skills, misconceptions that spread to a neighbor, and practice on one skill taking time from another.</li><li><b>Conjunctive.</b> A skill grows only when all of its prerequisites are present, not by the sum of their contributions.</li><li><b>Common cause.</b> One learner factor raises growth everywhere, with no influence between skills: the one-ability reading of the correlations (Spearman, 1904).</li><li><b>Shared opportunity.</b> Skills move together because they share inputs: the same class, teacher, home, time and curriculum calendar.</li><li><b>Overlap.</b> Skills share elements, so training one moves another by the share of elements they have in common (Thomson's account).</li><li><b>Motivation.</b> Success on one skill raises self-concept, value or effort, and that raises practice and gains elsewhere.</li><li><b>Measurement overlap.</b> Tests sample shared components, so scores correlate and transfer appears with no change in what is known.</li></ul>
-  <h4>What is open</h4>
-  <p>Its settings are judgment, and correlations measured at one time cannot separate coupling from a common cause, since both produce the same pattern. Only growth within learners over time, or randomized practice, can. In the rival sort, a form of coupling without growth of its own changed the size of one comparison (restudy against retrieval practice) with no target able to tell it from the default; a study that could separate them has been designed for others to run, and has not been run.</p>
+  <p class="small">Registry id <code>coupling</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-memory-forgetting" aria-labelledby="h-memory-forgetting">
-  <h3 id="h-memory-forgetting">Forgetting <span class="id">memory-forgetting</span></h3>
+  <h3 id="h-memory-forgetting">Forgetting</h3>
+  <p class="plainsum">What a child learns fades when it is not used, fast at first and then slowly, but some of it stays for a very long time.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-memory-forgetting">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: a power law with no floor; storage and retrieval strength; interference; a forgetting trait.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>What a learner has gained on a knowledge component fades while it is not used, quickly at first and then more slowly, down to a floor that is kept for a very long time. How high that floor sits depends on how many sessions the knowledge was practiced in and how they were spaced. A failed attempt followed by the answer does not shorten the memory.</p>
+  <h4>What is open</h4>
+  <p>The specified form of the floor is not yet built into the simulator. The sources are mostly studies of adults; for school ages there are only data on summer loss. The rival forms of memory were not separable on open data, so the design advice was read across them (see <a href="methods.html#ensemble">the world ensemble</a>).</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Bahrick and Phelps (1987) and Bahrick et al. (1993), on knowledge retained for decades after study (the permanent store, or permastore)</li><li>Tatel and Ackerman (2025), a meta-analysis of skill loss while unused</li><li>Wixted and Ebbesen (1991) and Rubin and Wenzel (1996), on the shape of forgetting curves</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>A power law with no floor.</b> One forgetting curve with no lasting floor (Wixted &amp; Ebbesen, 1991): what looks like a permanent store is the curve's long tail.</li><li><b>Storage and retrieval strength.</b> Bjork's new theory of disuse: retrieval strength decays while storage strength does not, and storage strength speeds relearning even after the knowledge seems lost.</li><li><b>Interference.</b> Forgetting is driven by new learning in the interval (Wixted, 2004), not by time passing.</li><li><b>A forgetting trait.</b> Each learner has a stable forgetting rate for each kind of material (Sense et al., 2016).</li></ul>
-  <h4>What is open</h4>
-  <p>The specified form of the floor is not yet built into the simulator. The sources are mostly studies of adults; for school ages there are only data on summer loss. The rival forms of memory were not separable on open data, so the design advice was read across them (see <a href="methods.html#ensemble">the world ensemble</a>).</p>
+  <p class="small">Registry id <code>memory-forgetting</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-spacing" aria-labelledby="h-spacing">
-  <h3 id="h-spacing">Spacing <span class="id">spacing</span></h3>
+  <h3 id="h-spacing">Spacing</h3>
+  <p class="plainsum">Practicing again after a gap, when the memory has started to fade, makes it last longer than practicing again straight away.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-spacing">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: the gap alone; a failure followed by the answer is a study.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>When a learner retrieves a knowledge component on a new day, its memory lasts longer afterward, and more so the less was retained at that moment: a harder successful retrieval builds more durable memory. A failed retrieval shortens it.</p>
+  <h4>What is open</h4>
+  <p>This is where the model falls furthest short of the research. The benefit of spacing is well established; the simulator reproduces its direction but predicts a far smaller benefit: <a class="term" href="glossary.html#effect-size">g</a>&nbsp;=&nbsp;0.040, against a published range of 0.4 to 1.5. No setting of the model's mapping from practice to memory reaches the published size, so what needs work is the form of the model's memory account, not its settings. The sources are mostly laboratory studies of adults and flashcard users, and none read sizes the effect at the simulated ages. The code still needs a check against a case computed by hand.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Cepeda et al. (2008), the gap between study sessions that gives the best retention (<a href="https://doi.org/10.1111/j.1467-9280.2008.02209.x">doi:10.1111/j.1467-9280.2008.02209.x</a>)</li><li>Pyc and Rawson (2009), the retrieval effort hypothesis (<a href="https://doi.org/10.1016/j.jml.2009.01.004">doi:10.1016/j.jml.2009.01.004</a>)</li><li>the open-source FSRS spaced-repetition scheduler, whose rule for how memory stability grows has the same direction</li><li>Rohrer and Taylor (2007), spaced practice in mathematics; one of version 1's designs with a published answer (<a href="https://doi.org/10.1007/s11251-007-9015-8">doi:10.1007/s11251-007-9015-8</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>The gap alone.</b> How much longer the memory lasts depends only on the gap since the last practice (Cepeda et al., 2008), not on how much was retained.</li><li><b>A failure followed by the answer is a study.</b> A failed retrieval, once the answer is shown, lengthens the memory or leaves it unchanged, as several models of memory hold.</li></ul>
-  <h4>What is open</h4>
-  <p>This is version 1's clearest shortfall. Spaced practice at equal dose comes out ahead, as published, but at g&nbsp;=&nbsp;0.040 against a band of 0.4 to 1.5, and no setting of the mapping from practice to memory reaches the published size. The shortfall therefore lies in the form of the memory account rather than in its settings. The sources are mostly laboratory studies of adults and flashcard users, and none read sizes the effect at the simulated ages. The code still needs a check against a case computed by hand.</p>
+  <p class="small">Registry id <code>spacing</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-item-memory" aria-labelledby="h-item-memory">
-  <h3 id="h-item-memory">Memory for individual items <span class="id">item-memory</span></h3>
+  <h3 id="h-item-memory">Memory for individual items</h3>
+  <p class="plainsum">Besides knowing a skill, a child remembers particular questions they have seen, for a few days and sometimes longer.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-item-memory">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: no item memory; a cascade of traces; a persistent recall state.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Besides a learner's level on a knowledge component, each item they have practiced leaves its own memory: a short boost that fades over days, and a more durable trace built by effortful, successful retrieval. Version 1 adds a clock within the school day, a form in which a night's sleep acts on memory, and a rule for items repeated on the same day.</p>
+  <h4>What is open</h4>
+  <p>The short boost fades more slowly in the simulator than in the corpus it was sized on. Durable memory for single items at school age lies outside the evidence: the sources for it are studies of adults. The code needs checks of its two memory rules against cases computed by hand. Sleep protecting memory against later learning is not modeled: the form that adds it was scored improbable, in line with two replications that found no protection (Bailes et al., 2020 (<a href="https://doi.org/10.1371/journal.pone.0220419">doi:10.1371/journal.pone.0220419</a>); Pöhlchen et al., 2021 (<a href="https://doi.org/10.1111/jsr.13042">doi:10.1111/jsr.13042</a>)).</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>the FSRS spaced-repetition scheduler's account of memory stability and retrievability</li><li>Pyc and Rawson (2009) (<a href="https://doi.org/10.1016/j.jml.2009.01.004">doi:10.1016/j.jml.2009.01.004</a>)</li><li>the size and duration of the short boost were derived from public practice logs from a Chinese primary mathematics platform (XES3G5M; Liu et al., 2023) (<a href="https://doi.org/10.52202/075280-1429">doi:10.52202/075280-1429</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>No item memory.</b> Answers depend only on the knowledge component's level; individual items leave no trace. This is one of the three rival forms carried through the world ensemble.</li><li><b>A cascade of traces.</b> Memory is held in several traces that decay at different rates.</li><li><b>A persistent recall state</b> for each item, in place of the two traces.</li></ul>
-  <h4>What is open</h4>
-  <p>The short boost fades more slowly in the simulator than in the corpus it was sized on. Durable memory for single items at school age lies outside the evidence: the sources for it are studies of adults. The code needs checks of its two memory rules against cases computed by hand. Sleep protecting memory against later learning is not modeled: the form that adds it was scored improbable, in line with two replications that found no protection (Bailes et al., 2020 (<a href="https://doi.org/10.1371/journal.pone.0220419">doi:10.1371/journal.pone.0220419</a>); Pöhlchen et al., 2021 (<a href="https://doi.org/10.1111/jsr.13042">doi:10.1111/jsr.13042</a>)).</p>
+  <p class="small">Registry id <code>item-memory</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-lesson-attachment" aria-labelledby="h-lesson-attachment">
-  <h3 id="h-lesson-attachment">Lessons attach to prior knowledge <span class="id">lesson-attachment</span></h3>
+  <h3 id="h-lesson-attachment">Lessons attach to prior knowledge</h3>
+  <p class="plainsum">A lesson sticks better when it connects to something the child already knows.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-lesson-attachment">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: a curriculum ceiling; rate only.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>A lesson teaches more when related knowledge is already in place, and what it teaches is kept with a chance that rises with how strongly it attaches to that knowledge. Knowledge anchored this way is forgotten more slowly.</p>
+  <h4>What is open</h4>
+  <p>An early version of the model with no way for prior knowledge to help a new lesson could not reproduce the link between prior attainment and later gain, which is why this process exists. It now overshoots: the correlation between prior knowledge and the gain from a lesson reads +0.188, against Simonsmeier et al.'s (2022) interval of &minus;0.150 to +0.034. The curriculum-ceiling rival made spaced retrieval's lead larger in the rival sort, and the targets that separate it count against it. The code needs checks against cases computed by hand.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Ausubel's account of new learning anchored in existing knowledge</li><li>Stern (2017), intelligence as what sets how fast expertise is gained (<a href="https://doi.org/10.1038/s41539-016-0003-0">doi:10.1038/s41539-016-0003-0</a>)</li><li>Simonsmeier et al. (2022), a meta-analysis of prior knowledge and learning, which the model is judged against (<a href="https://doi.org/10.1080/00461520.2021.1939700">doi:10.1080/00461520.2021.1939700</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>A curriculum ceiling.</b> A lesson's gain is capped by how far the curriculum goes, with no role for preparation.</li><li><b>Rate only.</b> The learner's learning rate alone carries every effect of prior level.</li></ul>
-  <h4>What is open</h4>
-  <p>An early version of the model with no way for prior knowledge to help a new lesson could not reproduce the link between prior attainment and later gain, which is why this process exists. It now overshoots: the correlation between prior knowledge and the gain from a lesson reads +0.188, against Simonsmeier et al.'s (2022) interval of &minus;0.150 to +0.034. The curriculum-ceiling rival made spaced retrieval's lead larger in the rival sort, and the targets that separate it count against it. The code needs checks against cases computed by hand.</p>
+  <p class="small">Registry id <code>lesson-attachment</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-chunking" aria-labelledby="h-chunking">
-  <h3 id="h-chunking">Chunking <span class="id">chunking</span></h3>
+  <h3 id="h-chunking">Chunking</h3>
+  <p class="plainsum">With practice, several steps that used to need separate thought become one smooth step, like reading a whole word instead of sounding out letters.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-chunking">level 1 of 7, stated with a source</a>.
+    Rival explanations recorded: a relational state; no chunks.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>When a learner knows the knowledge components a task binds together and has practiced them together, they can discover a chunked way of doing the task, which then takes over. A chunked task poses one automated element instead of several, which lightens the load on working memory.</p>
+  <h4>What is open</h4>
+  <p>Chunking is well documented, but the rule for when a chunk is discovered and how it takes over has no source. Its specification did not pass the review by a second model family after three revisions. A registered test on response times in public tutor logs could not be read, because its detection floor failed: the test could not reliably find a known effect planted in synthetic data.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Chase and Simon (1973), chess masters' memory for positions (<a href="https://doi.org/10.1016/0010-0285(73)90004-2">doi:10.1016/0010-0285(73)90004-2</a>)</li><li>Chi, Feltovich and Glaser (1981), how experts and novices categorize physics problems (<a href="https://doi.org/10.1207/s15516709cog0502_2">doi:10.1207/s15516709cog0502_2</a>)</li><li>Gobet et al. (2001), chunking mechanisms in human learning (<a href="https://doi.org/10.1016/S1364-6613(00)01662-4">doi:10.1016/S1364-6613(00)01662-4</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>A relational state.</b> The relation among components is itself a learnable state, rather than a discrete chunk that appears.</li><li><b>No chunks.</b> Components never fuse.</li></ul>
-  <h4>What is open</h4>
-  <p>Chunking is well documented, but the rule for when a chunk is discovered and how it takes over has no source. Its specification did not pass the review by a second model family after three revisions. A registered test on response times in public tutor logs could not be read, because its detection floor failed: the test could not reliably find a known effect planted in synthetic data.</p>
+  <p class="small">Registry id <code>chunking</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-transfer-span" aria-labelledby="h-transfer-span">
-  <h3 id="h-transfer-span">Transfer and noticing <span class="id">transfer-span</span></h3>
+  <h3 id="h-transfer-span">Transfer and noticing</h3>
+  <p class="plainsum">Knowing how to do something is not enough outside the lesson where it was taught: a child also has to notice that it applies to the new problem.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-transfer-span">level 3 of 7, code checked</a>.
+    Rival explanations recorded: transfer-appropriate processing; no barrier; preparation for future learning.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Outside the context in which something was taught, a learner must first notice that it applies. The reach of that noticing widens with success at a distance from the taught context, and with comparing cases or inventing a method for contrasting cases.</p>
+  <h4>What is open</h4>
+  <p>Seven of its settings are judgment, and its targets come from studies of older learners and are read only for direction.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Gentner and colleagues on comparing cases</li><li>Schwartz and colleagues on invention with contrasting cases (Schwartz &amp; Martin, 2004)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Transfer-appropriate processing.</b> What transfers depends on the match between how something was learned and how it is tested.</li><li><b>No barrier.</b> Knowledge applies wherever it is relevant.</li><li><b>Preparation for future learning</b> (Bransford &amp; Schwartz, 1999). Invention prepares a learner to learn from a resource when they meet a new problem, without widening what they can do unaided.</li></ul>
-  <h4>What is open</h4>
-  <p>Seven of its settings are judgment, and its targets come from studies of older learners and are read only for direction.</p>
+  <p class="small">Registry id <code>transfer-span</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-discrimination" aria-labelledby="h-discrimination">
-  <h3 id="h-discrimination">Telling similar problems apart <span class="id">discrimination</span></h3>
+  <h3 id="h-discrimination">Telling similar problems apart</h3>
+  <p class="plainsum">When problems of different kinds are mixed, a child has to work out which kind each one is, and gets better at telling them apart.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-discrimination">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: spacing only; no confusion; recency intrusion.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>When an item does not announce which knowledge component it needs, a learner may choose a similar neighbor and answer wrong. The ability to tell neighbors apart grows when the learner has to make that choice, which is one account of why mixing problem types (interleaving) helps.</p>
+  <h4>What is open</h4>
+  <p>The benefit of interleaving is well established; the simulator reproduces its direction but predicts a far smaller benefit: g&nbsp;=&nbsp;0.145, against a published range of 0.4 to 2.0. Interleaving categories learned through words, where blocked practice wins in the meta-analysis, cannot be expressed in version 1, because its memory for facts does not read the order in which items are practiced. The code needs a check against a case computed by hand.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Taylor and Rohrer (2010), interleaved mathematics practice in fourth grade (<a href="https://doi.org/10.1002/acp.1598">doi:10.1002/acp.1598</a>)</li><li>Rohrer (2012) and Rohrer et al. (2014), on interleaved mathematics practice</li><li>Brunmair and Richter (2019), a meta-analysis of interleaved learning and its moderators (<a href="https://doi.org/10.1037/bul0000209">doi:10.1037/bul0000209</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Spacing only.</b> Interleaving helps only because it spaces practice, not because learners learn to tell problem types apart. A form of this, in which learners do not improve at telling types apart, is one of the three rivals carried through the world ensemble.</li><li><b>No confusion</b> between neighbors.</li><li><b>Recency intrusion.</b> The most recently practiced procedure intrudes for a while and the intrusion fades with delay; no discrimination skill is learned.</li></ul>
-  <h4>What is open</h4>
-  <p>Interleaving with spacing held equal comes out ahead, as published, but at g&nbsp;=&nbsp;0.145 against a band of 0.4 to 2.0. Interleaving categories learned through words, where blocked practice wins in the meta-analysis, cannot be expressed in version 1, because its memory for facts does not read the order in which items are practiced. The code needs a check against a case computed by hand.</p>
+  <p class="small">Registry id <code>discrimination</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-misconceptions" aria-labelledby="h-misconceptions">
-  <h3 id="h-misconceptions">Misconceptions and conceptual change <span class="id">misconceptions</span></h3>
+  <h3 id="h-misconceptions">Misconceptions and conceptual change</h3>
+  <p class="plainsum">Children hold intuitive wrong ideas, such as “a longer decimal is bigger”. Teaching does not erase them; it strengthens the right idea until it wins.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-misconceptions">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: a coherent theory; a coherent rule; no misconceptions.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Intuitive fragments of knowledge, cued by the situation, answer trap items when they win out over the correct idea. Correction after an error, teaching and texts that refute the misconception strengthen the correct idea's hold in that context, rather than erasing the wrong one.</p>
+  <h4>What is open</h4>
+  <p>Direct tests favor fragments for conceptual knowledge of the natural world and coherent rules for bounded procedural tasks, so for school mathematics the fragment form is an extrapolation. The benefit of refutation texts is one of the held-out findings the model reads outside its band. The code needs a check against a case computed by hand.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>diSessa, Gillespie and Esterly (2004), knowledge in pieces</li><li>Potvin et al. (2015), conceptual change as the correct idea coming to prevail</li><li>Butterfield and Metcalfe (2001), errors made with high confidence being corrected more readily</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>A coherent theory.</b> One underlying presupposition per learner and domain sets all their intuitive answers together (Vosniadou; Chi).</li><li><b>A coherent rule.</b> In bounded procedural mathematics, learners hold a rule they apply consistently, such as a wrong rule for comparing decimals, and change by switching rules.</li><li><b>No misconceptions.</b> Errors on trap items are slips, guesses and elimination.</li></ul>
-  <h4>What is open</h4>
-  <p>Direct tests favor fragments for conceptual knowledge of the natural world and coherent rules for bounded procedural tasks, so for school mathematics the fragment form is an extrapolation. The benefit of refutation texts is one of the held-out findings the model reads outside its band. The code needs a check against a case computed by hand.</p>
+  <p class="small">Registry id <code>misconceptions</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-known-state" aria-labelledby="h-known-state">
-  <h3 id="h-known-state">Knowing, but for a slip <span class="id">known-state</span></h3>
+  <h3 id="h-known-state">Knowing, but for a slip</h3>
+  <p class="plainsum">Once a child really knows something, they get it right almost every time, apart from the occasional careless slip.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-known-state">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: no known state; a slip for each skill; a slip for each learner.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Once a knowledge component is automated, the learner is in a known state and answers right except for an occasional slip.</p>
+  <h4>What is open</h4>
+  <p>The sources are studies of older learners: middle-school fractions and a university programming tutor. The code needs checks against cases computed by hand.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Corbett and Anderson (1995), knowledge tracing with guess and slip (<a href="https://doi.org/10.1007/BF01099821">doi:10.1007/BF01099821</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>No known state.</b> A single logistic curve gives every response. This is one of the three rival forms carried through the world ensemble.</li><li><b>A slip for each skill</b>, fitted separately.</li><li><b>A slip for each learner.</b> Some learners slip more than others, persistently.</li></ul>
-  <h4>What is open</h4>
-  <p>The sources are studies of older learners: middle-school fractions and a university programming tutor. The code needs checks against cases computed by hand.</p>
+  <p class="small">Registry id <code>known-state</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-response-and-within-task-learning" aria-labelledby="h-response-and-within-task-learning">
-  <h3 id="h-response-and-within-task-learning">Answering, and learning within an attempt <span class="id">response-and-within-task-learning</span></h3>
+  <h3 id="h-response-and-within-task-learning">Answering, and learning within an attempt</h3>
+  <p class="plainsum">Whether a child answers correctly depends on what they know, how hard the question is, how hard they are trying and how overloaded they are; and every attempt teaches a little.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-response-and-within-task-learning">level 0 of 7, not yet stated</a>.
+    Rival explanations recorded: one learning rate; a rule for each task; steps and repairs.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Each attempt produces one response from the learner's levels on the knowledge components the task needs, combined partly like a chain limited by its weakest link and partly like an average, together with the item's difficulty, a lasting learner-by-item effect, overload and effort. Each attempt also teaches a little, scaled by effort and reduced by overload, with a fixed share of the gain after a failure.</p>
+  <h4>What is open</h4>
+  <p>It has no source yet for the logarithmic scale on which ability is read, so it has not reached the first level of certainty, at which every term names a published source. One rule for combining components serves every task, and the weight in it is a judgment. Because a lesson adds a gain that does not grow with a learner's level, while ability is read on the logarithm of the level, cohorts that start apart end a school year much closer together on what they were taught: version 1 does not support comparisons of the average levels of cohorts, schools or groups.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Cen, Koedinger and Junker (2008), additive and conjunctive factor models (<a href="https://doi.org/10.1007/978-3-540-69132-7_111">doi:10.1007/978-3-540-69132-7_111</a>)</li><li>Pavlik, Cen and Koedinger (2009), performance factors analysis (<a href="https://doi.org/10.3233/978-1-60750-028-5-531">doi:10.3233/978-1-60750-028-5-531</a>)</li><li>Almond et al. (2001), on conjunctive and compensatory rules for combining skills</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>One learning rate.</b> Every learner learns at the same rate. In the rival sort this form made spaced retrieval's lead larger, and the targets that separate it count against it.</li><li><b>A rule for each task.</b> Each task combines its components in its own way: the weakest for essential steps, an average or the best for alternatives.</li><li><b>Steps and repairs.</b> An attempt is a sequence of steps with impasses and repairs, and a failed attempt can teach more than a fluent success (productive failure, Kapur; impasse-driven learning, VanLehn).</li></ul>
-  <h4>What is open</h4>
-  <p>It has no source yet for the logarithmic scale on which ability is read, so it has not reached the first level of certainty, at which every term names a published source. One rule for combining components serves every task, and the weight in it is a judgment. Because a lesson adds a gain that does not grow with a learner's level, while ability is read on the logarithm of the level, cohorts that start apart end a school year much closer together on what they were taught: version 1 does not support comparisons of the average levels of cohorts, schools or groups.</p>
+  <p class="small">Registry id <code>response-and-within-task-learning</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-task-class-rich-tasks" aria-labelledby="h-task-class-rich-tasks">
-  <h3 id="h-task-class-rich-tasks">Rich tasks <span class="id">task-class-rich-tasks</span></h3>
+  <h3 id="h-task-class-rich-tasks">Rich tasks</h3>
+  <p class="plainsum">On a rich task, such as an open-ended project, a score reflects the child's skills, how familiar the setting is, and the day it was done, as well as who marked it.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-task-class-rich-tasks">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: exposure; no task-class knowledge; instability across occasions.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>A score on a rich task, such as a performance assessment, reflects the knowledge components it needs, the learner's familiarity with its setting, their knowledge of that class of task, overload, their state that day and the rater. A learner's fit to a particular task varies from one sitting to the next.</p>
+  <h4>What is open</h4>
+  <p>The school-age evidence comes from a few generalizability studies. The code needs a check of the rich-task score against a case computed by hand.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Shavelson, Baxter and Gao (1993), sampling variability of performance assessments (<a href="https://doi.org/10.1111/j.1745-3984.1993.tb00424.x">doi:10.1111/j.1745-3984.1993.tb00424.x</a>)</li><li>Shavelson, Ruiz-Primo and Wiley (1999) (<a href="https://doi.org/10.1111/j.1745-3984.1999.tb00546.x">doi:10.1111/j.1745-3984.1999.tb00546.x</a>)</li><li>Ruiz-Primo, Baxter and Shavelson (1993), the stability of performance assessments (<a href="https://doi.org/10.1111/j.1745-3984.1993.tb00421.x">doi:10.1111/j.1745-3984.1993.tb00421.x</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Exposure.</b> Learners differ in how much they have met each class of task.</li><li><b>No task-class knowledge.</b></li><li><b>Instability across occasions.</b> Much of what looks like a stable learner-by-task effect changes between sittings. This was absorbed into the default form.</li></ul>
-  <h4>What is open</h4>
-  <p>The school-age evidence comes from a few generalizability studies. The code needs a check of the rich-task score against a case computed by hand.</p>
+  <p class="small">Registry id <code>task-class-rich-tasks</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-summer-break" aria-labelledby="h-summer-break">
-  <h3 id="h-summer-break">The summer break <span class="id">summer-break</span></h3>
+  <h3 id="h-summer-break">The summer break</h3>
+  <p class="plainsum">Over the summer, without school, some of what was learned fades.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-summer-break">level 1 of 7, stated with a source</a>.
+    Rival explanations recorded: summer use; a measurement artifact.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Between school years comes a break with no school input, during which knowledge decays.</p>
+  <h4>What is open</h4>
+  <p>Its only target is the one its settings were fitted to, so it needs a target it was not tuned to. Summer loss does useful work elsewhere: it is the target that separates the one-learning-rate rival, and the one that ruled out switching off the same-day rule of item memory in every configuration of the world ensemble. Data that would test it directly: a summer break with dated tests before and after it.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Cooper et al. (1996), von Hippel et al. (2018) and Workman et al. (2023), on summer learning loss</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Summer use.</b> Some children use mathematics out of school over the summer, more in some homes than others.</li><li><b>A measurement artifact.</b> Apparent summer loss comes from test dates and scaling.</li></ul>
-  <h4>What is open</h4>
-  <p>Its only target is the one its settings were fitted to, so it needs a target it was not tuned to. Summer loss does useful work elsewhere: it is the target that separates the one-learning-rate rival, and the one that ruled out switching off the same-day rule of item memory in every configuration of the world ensemble. Data that would test it directly: a summer break with dated tests before and after it.</p>
+  <p class="small">Registry id <code>summer-break</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 </section>
 <section aria-labelledby="layer-beliefs">
 <h2 id="layer-beliefs">Beliefs and value</h2>
-<p class="prose">What the learner believes about their own ability, how much they value a subject, whether they feel they belong, and how they explain success and failure.</p>
+<p class="plain">What the learner believes about their own ability, how much they value a subject, whether they feel they belong, and how they explain success and failure.</p>
 <article class="pm" id="pm-self-concept-comparison" aria-labelledby="h-self-concept-comparison">
-  <h3 id="h-self-concept-comparison">Self-concept by comparison <span class="id">self-concept-comparison</span></h3>
+  <h3 id="h-self-concept-comparison">Self-concept by comparison</h3>
+  <p class="plainsum">Children judge how good they are at a subject by comparing themselves with classmates, and with their own other subjects: doing very well in reading can make a child feel worse at mathematics.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-self-concept-comparison">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: individual differences; personal similarity; a general anchor; feedback; a general factor plus noise; a statistical artifact; comparison develops with age.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Each week a learner's self-concept in a domain follows their standing in their class and their cohort, and falls when their other subjects go better. So self-concepts in different subjects correlate weakly even though achievement in those subjects correlates strongly.</p>
+  <h4>What is open</h4>
+  <p>Several of the findings it was meant to fit have evidence that disagrees with itself (it was graded contested), so they are reported and not scored: among them the correlation of mathematics self-concept with achievement at about age 10, and prior self-concept predicting later self-concept beyond achievement. Which subjects a child of these ages treats as near or far has no source. The code needs a check of the weekly update's resting point.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Möller et al. (2009), a meta-analysis of the internal/external frame of reference model (<a href="https://doi.org/10.3102/0034654309337522">doi:10.3102/0034654309337522</a>)</li><li>Möller and Marsh (2013), dimensional comparison theory</li><li>Marsh and colleagues on the big-fish-little-pond effect: the same learner feels less able in a stronger class</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Individual differences.</b> Learners differ in whether and how strongly they compare.</li><li><b>Personal similarity.</b> Each learner has their own sense of which subjects are alike, and contrasts only across subjects they see as unlike (Helm et al., 2016).</li><li><b>A general anchor.</b> A stable general academic self-concept pulls every subject's self-concept toward it.</li><li><b>Feedback.</b> Self-concept follows grades and what teachers and parents say, not the learner's own comparisons.</li><li><b>A general factor plus noise</b>, with no comparison at all: the null.</li><li><b>A statistical artifact.</b> Negative paths between subjects arise from analyzing highly correlated achievements together (Arens &amp; Preckel, 2018).</li><li><b>Comparison develops with age</b> through the primary years.</li></ul>
-  <h4>What is open</h4>
-  <p>Several of the findings it was meant to fit have evidence that disagrees with itself (it was graded contested), so they are reported and not scored: among them the correlation of mathematics self-concept with achievement at about age 10, and prior self-concept predicting later self-concept beyond achievement. Which subjects a child of these ages treats as near or far has no source. The code needs a check of the weekly update's resting point.</p>
+  <p class="small">Registry id <code>self-concept-comparison</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-value-achievement" aria-labelledby="h-value-achievement">
-  <h3 id="h-value-achievement">Valuing mathematics <span class="id">value-achievement</span></h3>
+  <h3 id="h-value-achievement">Valuing mathematics</h3>
+  <p class="plainsum">Children who do well in mathematics come to like and value it more, and the link grows stronger as they get older.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-value-achievement">level 3 of 7, code checked</a>.
+    Rival explanations recorded: slow consolidation; change against oneself; through self-concept; reliability.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>How much a child values mathematics takes a direct input from their achievement, and the weight of that input rises with age, so that liking mathematics and doing well in it move together and draw closer over the primary years.</p>
+  <h4>What is open</h4>
+  <p>No setting of the form or of its rivals met its targets in three rounds of fitting. The correlation between valuing mathematics and the earlier test score at age 9 to 10 reads 0.308, above its band of 0.168 to 0.271 (Garon-Carrier et al., 2016 (<a href="https://doi.org/10.1111/cdev.12458">doi:10.1111/cdev.12458</a>)).</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Garon-Carrier et al. (2016), intrinsic motivation and achievement in mathematics in elementary school (<a href="https://doi.org/10.1111/cdev.12458">doi:10.1111/cdev.12458</a>)</li><li>the TIMSS 2023 Longitudinal study of Grades 4 and 5, the second source for the target's band (<a href="https://doi.org/10.58150/iea_timss_2023_longitudinal_g5_data_edition_1">doi:10.58150/iea_timss_2023_longitudinal_g5_data_edition_1</a>)</li><li>Scherrer and Preckel (2019), the decline of motivation across the school career (<a href="https://doi.org/10.3102/0034654318819127">doi:10.3102/0034654318819127</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Slow consolidation.</b> Value absorbs information about competence over a school year, not week by week.</li><li><b>Change against oneself.</b> Value follows a learner's change in accuracy against their own baseline.</li><li><b>Through self-concept.</b> The input is constant, self-concept grows more realistic with age, and value follows self-concept.</li><li><b>Reliability.</b> The link is constant, and the apparent rise with age comes from measures growing more reliable.</li></ul>
-  <h4>What is open</h4>
-  <p>No setting of the form or of its rivals met its targets in three rounds of fitting. The correlation between valuing mathematics and the earlier test score at age 9 to 10 reads 0.308, above its band of 0.168 to 0.271 (Garon-Carrier et al., 2016 (<a href="https://doi.org/10.1111/cdev.12458">doi:10.1111/cdev.12458</a>)).</p>
+  <p class="small">Registry id <code>value-achievement</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-belonging-identity" aria-labelledby="h-belonging-identity">
-  <h3 id="h-belonging-identity">Belonging and identity <span class="id">belonging-identity</span></h3>
+  <h3 id="h-belonging-identity">Belonging and identity</h3>
+  <p class="plainsum">Feeling that you belong in a class, and that the subject is “for people like me”, depends on support from teachers and classmates, and shapes how much a child engages.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-belonging-identity">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: standing only; no belonging effects; additive; smaller, broader, or other links to agency.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>A learner's sense of belonging is what the setting affords, combined with their own appraisal of their place in it. The appraisal moves with teacher support, peers and recognition, and is lowered by exposure to stereotypes when standing is low. Identity with a subject follows belonging and standing, and a learner's agency draws more support from the teacher.</p>
+  <h4>What is open</h4>
+  <p>The sources are studies of secondary-school and college students in the United States. Testing it needs practice logs of children aged 8 to 11 with belonging measured beside standing. The code needs checks against cases computed by hand.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Walton and Cohen (2007) and Walton et al. (2023), on belonging</li><li>Good, Rattan and Dweck (2012), on sense of belonging in mathematics</li><li>Reeve (2013), on agentic engagement</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Standing only.</b> Belonging is simply standing in class.</li><li><b>No belonging effects.</b></li><li><b>Additive.</b> Appraisal and affordance add rather than combine.</li><li><b>Smaller, broader, or other links to agency.</b> Agentic engagement's link to mastery goals is smaller than the default assumes, is not specific to mastery goals, or is driven by interest (Hulleman et al., 2010), by efficacy, or by the teacher's support for autonomy.</li></ul>
-  <h4>What is open</h4>
-  <p>The sources are studies of secondary-school and college students in the United States. Testing it needs practice logs of children aged 8 to 11 with belonging measured beside standing. The code needs checks against cases computed by hand.</p>
+  <p class="small">Registry id <code>belonging-identity</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-attribution-persistence" aria-labelledby="h-attribution-persistence">
-  <h3 id="h-attribution-persistence">Explaining success and failure, and persisting <span class="id">attribution-persistence</span></h3>
+  <h3 id="h-attribution-persistence">Explaining success and failure, and persisting</h3>
+  <p class="plainsum">How a child explains a failure matters: “I'm no good at this” lowers effort more than “I didn't try hard enough”, and a run of errors can make a child give up.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-attribution-persistence">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: content; mindset through attributions; mindset acting directly; adjustment after errors; error runs.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Learners explain outcomes by ability, effort or outside causes, with a self-serving bias: success is credited to oneself more readily than failure. Putting failure down to ability lowers self-concept and effort. Runs of errors lead to quitting.</p>
+  <h4>What is open</h4>
+  <p>Learners stop according to a quitting curve measured on one corpus of older, middle-school learners, and it acts only after a failed attempt, although the same analysis finds that stopping after a correct answer rises about as much with time in a sitting. The size of the self-serving bias is one of the held-out findings the model reads outside its band. The code needs checks against cases computed by hand.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Weiner's attribution theory; Mezulis et al. (2004), a meta-analysis of the self-serving bias</li><li>Diener and Dweck (1978), mastery and helpless responses to failure in children</li><li>Johansson et al. (2024), runs of errors and quitting (a preprint) (<a href="https://doi.org/10.31234/osf.io/6tduv">doi:10.31234/osf.io/6tduv</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Content.</b> Learners quit because of the content in front of them, not mainly their explanations of failure.</li><li><b>Mindset through attributions.</b> A growth or fixed mindset acts by changing how failure is explained.</li><li><b>Mindset acting directly</b> on goals, effort beliefs and strategy (Burnette et al., 2013), or on nothing (Li &amp; Bates, 2019).</li><li><b>Adjustment after errors.</b> After an error, children slow down and the next answer is more accurate: errors bring control, not helplessness.</li><li><b>Error runs.</b> Quitting is set by runs of errors, not by attributions.</li></ul>
-  <h4>What is open</h4>
-  <p>Learners stop according to a quitting curve measured on one corpus of older, middle-school learners, and it acts only after a failed attempt, although the same analysis finds that stopping after a correct answer rises about as much with time in a sitting. The size of the self-serving bias is one of the held-out findings the model reads outside its band. The code needs checks against cases computed by hand.</p>
+  <p class="small">Registry id <code>attribution-persistence</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 </section>
 <section aria-labelledby="layer-today">
 <h2 id="layer-today">The state that day</h2>
-<p class="prose">Effort, focus and the load on working memory during an attempt.</p>
+<p class="plain">Effort, focus and the load on working memory during an attempt.</p>
 <article class="pm" id="pm-effort-state" aria-labelledby="h-effort-state">
-  <h3 id="h-effort-state">Effort and the state that day <span class="id">effort-state</span></h3>
+  <h3 id="h-effort-state">Effort and the state that day</h3>
+  <p class="plainsum">Some days a child tries harder and focuses better than others, and that changes both how well they do and how much they learn.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-effort-state">level 0 of 7, not yet stated</a>.
+    Rival explanations recorded: no drift; a short-lived day state; effort and attention as two states; value for each task; realized activity; more slips.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>One quantity for each attempt carries the learner's effort and focus. It drives accuracy, rapid guessing, response time and learning, and on a test it falls as the sitting goes on.</p>
+  <h4>What is open</h4>
+  <p>Its persistent day state and its episodes of engagement have no source, so it has not reached the first level of certainty. Testing it needs effort measured week by week.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Eccles's expectancy-value theory</li><li>Oyserman et al. (2006), identity-based motivation</li><li>Diener and Dweck (1978), on helplessness</li><li>Wise and Kong (2005), rapid guessing as a measure of test effort (<a href="https://doi.org/10.1207/s15324818ame1802_2">doi:10.1207/s15324818ame1802_2</a>)</li><li>Debeer et al. (2014), on effort falling within a test sitting</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>No drift</b> in the learning rate from day to day.</li><li><b>A short-lived day state</b> that carries little from one day to the next.</li><li><b>Effort and attention as two states</b> that vary separately: high effort with lapses of attention, or focus with little effort.</li><li><b>Value for each task.</b> Value and interest vary by task within a subject, and the subject's value is a slow summary of them (Eccles &amp; Wigfield, 2020).</li><li><b>Realized activity.</b> A design makes activity available, and the activity the learner actually organizes is what changes them; answers are traces of that activity, not the activity itself (activity theory).</li><li><b>More slips.</b> A tired or distracted day lowers the ceiling on accuracy rather than shifting ability.</li></ul>
-  <h4>What is open</h4>
-  <p>Its persistent day state and its episodes of engagement have no source, so it has not reached the first level of certainty. Testing it needs effort measured week by week.</p>
+  <p class="small">Registry id <code>effort-state</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-cognitive-load" aria-labelledby="h-cognitive-load">
-  <h3 id="h-cognitive-load">Working-memory load <span class="id">cognitive-load</span></h3>
+  <h3 id="h-cognitive-load">Working-memory load</h3>
+  <p class="plainsum">Working memory can hold only a few new things at once; a task that asks for more overwhelms a child, which is why support helps beginners.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-cognitive-load">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: relational complexity; load as task design; context-dependent chunks; significance.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>The elements a task poses that the learner has not automated, plus a smaller cost for those they have, can exceed working-memory capacity. The excess lowers both accuracy and learning. Support, hints and chunks reduce the count. This is meant to produce the expertise reversal (help that aids beginners hinders the more expert), split attention and overload.</p>
+  <h4>What is open</h4>
+  <p>There is a likely defect in the route a chunked task takes, and the code needs a check against a case computed by hand. The sources are mostly studies of secondary-school and university students. The worked-example account reproduces the expertise reversal in direction, but it trades the novices' benefit against the reversal, and no setting meets both parts of the target. Split attention is barely shown. The rise in an item's difficulty with its element interactivity, and the benefit of worked examples for novices, are held-out findings the model reads outside their bands.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Sweller, Ayres and Kalyuga (2011), cognitive load theory</li><li>Kalyuga et al. (2001), when problem solving is superior to studying worked examples (<a href="https://doi.org/10.1037/0022-0663.93.3.579">doi:10.1037/0022-0663.93.3.579</a>)</li><li>Kalyuga et al. (2003), the expertise reversal effect (<a href="https://doi.org/10.1207/S15326985EP3801_4">doi:10.1207/S15326985EP3801_4</a>)</li><li>Tetzlaff et al. (2025), a meta-analysis of the expertise reversal effect (<a href="https://doi.org/10.1016/j.learninstruc.2025.102142">doi:10.1016/j.learninstruc.2025.102142</a>)</li><li>Halford et al. (2005), how many variables people can process at once (<a href="https://doi.org/10.1111/j.0956-7976.2005.00782.x">doi:10.1111/j.0956-7976.2005.00782.x</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Relational complexity.</b> Load is set by how many variables must be related at once, not by how many elements there are (Halford, Wilson &amp; Phillips, 1998).</li><li><b>Load as task design.</b> Each presentation carries its own extraneous load (split attention, visual search, inconsistent notation), paid by every learner and more by novices.</li><li><b>Context-dependent chunks.</b> A chunk is cued by surface context, so it helps only where the learner recognizes the situation.</li><li><b>Significance.</b> Whether a demand is productive depends on the learner's state, how the activity is organized and how much the result matters to them, as the idea of desirable difficulty implies.</li></ul>
-  <h4>What is open</h4>
-  <p>There is a likely defect in the route a chunked task takes, and the code needs a check against a case computed by hand. The sources are mostly studies of secondary-school and university students. The worked-example account reproduces the expertise reversal in direction, but it trades the novices' benefit against the reversal, and no setting meets both parts of the target. Split attention is barely shown. The rise in an item's difficulty with its element interactivity, and the benefit of worked examples for novices, are held-out findings the model reads outside their bands.</p>
+  <p class="small">Registry id <code>cognitive-load</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 </section>
 <section aria-labelledby="layer-traits">
 <h2 id="layer-traits">Traits, home and growth</h2>
-<p class="prose">What the learner brings that teaching does not change directly: capacity that grows with age, and home resources.</p>
+<p class="plain">What the learner brings that teaching does not change directly: capacity that grows with age, and home resources.</p>
 <article class="pm" id="pm-age-development" aria-labelledby="h-age-development">
-  <h3 id="h-age-development">Growing up <span class="id">age-development</span></h3>
+  <h3 id="h-age-development">Growing up</h3>
+  <p class="plainsum">As children grow, how much they can hold in mind at once grows too; in adolescence, puberty and the move to a new school change motivation.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-age-development">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: grade, not puberty; no age input.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Working-memory capacity grows with age. Later, in adolescence, puberty, the fit between the school and the young person, the pull of peers and the move to middle school change motivation. Over the ages version 1 simulates, only the growth of capacity acts.</p>
+  <h4>What is open</h4>
+  <p>All 18 of its settings are judgment: the sources give the direction and form of growth, not its size in the model's units. The code needs checks of capacity growth and puberty against cases computed by hand.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Cowan (2014), working memory development (<a href="https://doi.org/10.1007/s10648-013-9246-y">doi:10.1007/s10648-013-9246-y</a>)</li><li>Kail (1991), developmental change in speed of processing (<a href="https://doi.org/10.1037/0033-2909.109.3.490">doi:10.1037/0033-2909.109.3.490</a>)</li><li>Demetriou, Spanoudis and Mouyi (2011), the development of processing capacity (<a href="https://doi.org/10.1007/s10648-011-9178-3">doi:10.1007/s10648-011-9178-3</a>)</li><li>Eccles and colleagues on stage-environment fit; Simmons and Blyth (1987) on puberty and the move between schools</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Grade, not puberty.</b> School grade and school change, not puberty, carry the changes in motivation.</li><li><b>No age input</b> beyond capacity.</li></ul>
-  <h4>What is open</h4>
-  <p>All 18 of its settings are judgment: the sources give the direction and form of growth, not its size in the model's units. The code needs checks of capacity growth and puberty against cases computed by hand.</p>
+  <p class="small">Registry id <code>age-development</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-parental-help" aria-labelledby="h-parental-help">
-  <h3 id="h-parental-help">Help from parents with homework <span class="id">parental-help</span></h3>
+  <h3 id="h-parental-help">Help from parents with homework</h3>
+  <p class="plainsum">Parents help with homework more in some homes than others, and help can mean explaining or simply giving the answer.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-parental-help">level 3 of 7, code checked</a>.
+    Rival explanations recorded: selection; frequency harms; no parental help.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>A parent helps with optional homework with a probability that rises with home resources. Help more often gives the answers (intrusive help) to children whose prior level is low, and is supportive otherwise.</p>
+  <h4>What is open</h4>
+  <p>Three of its settings are judgment, with no rule for fitting them, and the evidence at these ages is thin and mixed in sign.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Barger et al. (2019), a meta-analysis of parents' involvement in children's schooling</li><li>Moroni et al. (2015) and Dumont et al. (2012), on how much and what kind of homework help</li><li>Patall et al. (2008), a synthesis that includes experiments training parents to help</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Selection.</b> Parents help more when, and because, the child struggles, so the negative link between help and achievement is reverse causation.</li><li><b>Frequency harms.</b> Help harms in proportion to its amount, whatever its kind.</li><li><b>No parental help</b>: the null.</li></ul>
-  <h4>What is open</h4>
-  <p>Three of its settings are judgment, with no rule for fitting them, and the evidence at these ages is thin and mixed in sign.</p>
+  <p class="small">Registry id <code>parental-help</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 </section>
 <section aria-labelledby="layer-action">
 <h2 id="layer-action">Action</h2>
-<p class="prose">What the learner does: the goals they pursue, asking for help or gaming the system, helping friends, and discussing answers.</p>
+<p class="plain">What the learner does: the goals they pursue, asking for help or gaming the system, helping friends, and discussing answers.</p>
 <article class="pm" id="pm-goals-behaviour" aria-labelledby="h-goals-behaviour">
-  <h3 id="h-goals-behaviour">Achievement goals <span class="id">goals-behaviour</span></h3>
+  <h3 id="h-goals-behaviour">Achievement goals</h3>
+  <p class="plainsum">Whether a child is trying to master the material, to look good, to avoid looking bad, or to avoid work shapes how they behave in practice.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-goals-behaviour">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: value as a common cause; no goal effects; no link to gaming; goals as a readout.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Four achievement goals (mastering the material, outperforming others, avoiding looking worse than others, and avoiding work), each a stable trait with a weekly state, move effort, skipping assigned work, careless errors and gaming. One scale sets the strength of every link from motivation to behavior.</p>
+  <h4>What is open</h4>
+  <p>Three of the five tuned findings the model misses are here: the correlations of the three kinds of goal with performance, all from one meta-analysis. Mastery goals read 0.230 against a band of 0.05 to 0.21, performance-approach goals 0.014 against 0.02 to 0.18, and performance-avoidance goals &minus;0.308 against &minus;0.22 to &minus;0.06. The misses point to how the simulator ties goals to performance. No source at the simulated ages relates a goal to logged behavior; testing it needs goals measured twice, beside logged behavior.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Van Yperen, Blaga and Postmes (2014), a meta-analysis of achievement goals and performance (<a href="https://doi.org/10.1371/journal.pone.0093594">doi:10.1371/journal.pone.0093594</a>)</li><li>meta-analyses of achievement goals and behavior, among them Fritz et al. (2023)</li><li>Baker, Walonoski et al. (2008), which found almost no relation between goal orientation and gaming the system</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Value as a common cause.</b> Valuing the subject drives both the goals and the behaviors.</li><li><b>No goal effects.</b></li><li><b>No link to gaming.</b> Gaming does not depend on goals.</li><li><b>Goals as a readout.</b> Goals follow results (Senko &amp; Harackiewicz, 2005) and do not cause behavior.</li></ul>
-  <h4>What is open</h4>
-  <p>Three of the five tuned findings the model misses are here: the correlations of the three kinds of goal with performance, all from one meta-analysis. Mastery goals read 0.230 against a band of 0.05 to 0.21, performance-approach goals 0.014 against 0.02 to 0.18, and performance-avoidance goals &minus;0.308 against &minus;0.22 to &minus;0.06. The misses point to how the simulator ties goals to performance. No source at the simulated ages relates a goal to logged behavior; testing it needs goals measured twice, beside logged behavior.</p>
+  <p class="small">Registry id <code>goals-behaviour</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-help-seeking-gaming" aria-labelledby="h-help-seeking-gaming">
-  <h3 id="h-help-seeking-gaming">Asking for help, and gaming the system <span class="id">help-seeking-gaming</span></h3>
+  <h3 id="h-help-seeking-gaming">Asking for help, and gaming the system</h3>
+  <p class="plainsum">Children ask for a hint when they think they will get something wrong, and sometimes “game” a tutoring program by clicking through hints instead of learning.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-help-seeking-gaming">level 3 of 7, code checked</a>.
+    Rival explanations recorded: hard items; content; boredom; threat; errors.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Learners ask for a hint when success looks unlikely, and ask a friend or the teacher. Gaming the system (abusing hints or guessing to get through) comes in bursts started by low value, frustration and a low prior level, and more often on hard items.</p>
+  <h4>What is open</h4>
+  <p>The size of gaming on hard items can only be fitted, and the other settings are judgment. Help-seeking after an error among learners of low prior attainment reads 0.208, just above its band of 0.05 to 0.20 (Wood &amp; Wood, 1999). No study sizes gaming at the simulated ages.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Wood and Wood (1999), help seeking and contingent tutoring (<a href="https://doi.org/10.1016/S0360-1315(99)00030-5">doi:10.1016/S0360-1315(99)00030-5</a>)</li><li>Aleven et al. (2006), help seeking in tutoring systems</li><li>Baker, Walonoski et al. (2008), why students game the system</li><li>Muldner et al. (2011), predictors and impacts of gaming (<a href="https://doi.org/10.1007/s11257-010-9086-0">doi:10.1007/s11257-010-9086-0</a>)</li><li>Ryan and Shin (2011), help seeking and self-efficacy</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Hard items.</b> Gaming concentrates on the least-known steps and the hardest problems.</li><li><b>Content.</b> Which lesson or problem it is predicts gaming as much as who the learner is (Baker, 2007).</li><li><b>Boredom.</b> Boredom and low challenge precede gaming, not frustration (Baker, D'Mello et al., 2010).</li><li><b>Threat.</b> At equal knowledge, low self-efficacy or perceived threat lowers help requests (Ryan &amp; Pintrich, 1997).</li><li><b>Errors.</b> An error is the signal of need, so help rises after an error (Nelson-Le Gall, 1985).</li></ul>
-  <h4>What is open</h4>
-  <p>The size of gaming on hard items can only be fitted, and the other settings are judgment. Help-seeking after an error among learners of low prior attainment reads 0.208, just above its band of 0.05 to 0.20 (Wood &amp; Wood, 1999). No study sizes gaming at the simulated ages.</p>
+  <p class="small">Registry id <code>help-seeking-gaming</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-peer-help-networks" aria-labelledby="h-peer-help-networks">
-  <h3 id="h-peer-help-networks">Friends and help between peers <span class="id">peer-help-networks</span></h3>
+  <h3 id="h-peer-help-networks">Friends and help between peers</h3>
+  <p class="plainsum">Children turn to friends for help; friends may explain, give the answer, or pass on their own mistakes.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-peer-help-networks">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: teacher only; nominations; explaining gated by goals; explaining set by competence; who knows.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Learners form mutual friendships with similar classmates. A learner who needs help goes to a friend chosen for skill, and friends pass on misconceptions, explain, or simply give the answer. Practices spread through the network.</p>
+  <h4>What is open</h4>
+  <p>No source sizes help networks at these ages or for mathematics help alone. Testing it needs data on who helps whom in a class. The code needs checks against cases computed by hand.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>van Rijsewijk et al. (2018), help-seeking networks among adolescents</li><li>Centola et al. (2018), on how practices spread through networks</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Teacher only.</b> Help comes from the teacher.</li><li><b>Nominations.</b> Ties are friendship nominations, not help given.</li><li><b>Explaining gated by goals</b>: the default form, kept as a named rival.</li><li><b>Explaining set by competence.</b> How often a friend explains depends on their skill, not their goals.</li><li><b>Who knows.</b> Some help goes to competent classmates who are not friends (Kilday &amp; Ryan, 2022).</li></ul>
-  <h4>What is open</h4>
-  <p>No source sizes help networks at these ages or for mathematics help alone. Testing it needs data on who helps whom in a class. The code needs checks against cases computed by hand.</p>
+  <p class="small">Registry id <code>peer-help-networks</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-discussion-persuasion" aria-labelledby="h-discussion-persuasion">
-  <h3 id="h-discussion-persuasion">Discussion between partners <span class="id">discussion-persuasion</span></h3>
+  <h3 id="h-discussion-persuasion">Discussion between partners</h3>
+  <p class="plainsum">When two partners disagree, they usually settle on one answer, swayed by confidence and by reasons the other can follow.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-discussion-persuasion">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: confidence only; truth wins.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Partners who disagree end on one answer, moved by confidence and by reasons the listener can follow.</p>
+  <h4>What is open</h4>
+  <p>Evidence at the simulated ages gives only the direction of the effect. The code needs a check of the switch of answers against a case computed by hand.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Laughlin and Ellis (1986), demonstrability in group problem solving</li><li>Tudge (1992), peer collaboration among children</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Confidence only.</b> The more confident partner wins; reasons carry no weight.</li><li><b>Truth wins.</b> Whoever holds the right answer wins (Laughlin &amp; Ellis, 1986).</li></ul>
-  <h4>What is open</h4>
-  <p>Evidence at the simulated ages gives only the direction of the effect. The code needs a check of the switch of answers against a case computed by hand.</p>
+  <p class="small">Registry id <code>discussion-persuasion</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 </section>
 <section aria-labelledby="layer-observation">
 <h2 id="layer-observation">Observation</h2>
-<p class="prose">How what a learner does becomes the score that is seen. In LearnerSim only the instrument adds noise; everything else in a performance belongs to the learner, the task or the context.</p>
+<p class="plain">How what a learner does becomes the score that is seen. In LearnerSim only the instrument adds noise; everything else in a performance belongs to the learner, the task or the context.</p>
 <article class="pm" id="pm-observation-measurement" aria-labelledby="h-observation-measurement">
-  <h3 id="h-observation-measurement">Observation and scoring <span class="id">observation-measurement</span></h3>
+  <h3 id="h-observation-measurement">Observation and scoring</h3>
+  <p class="plainsum">A test never measures a child perfectly: which questions happened to be asked, a lucky guess and how a marker scored the work all add noise.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-observation-measurement">level 3 of 7, code checked</a>.
+    Rival explanations recorded: items differ in quality; raters differ.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>An observed score is the response passed through the instrument: the item's difficulty, a lasting learner-by-item effect, noise from the test occasion and, on rich tasks, from the rater, and guessing and recognition on multiple-choice items.</p>
+  <h4>What is open</h4>
+  <p>The spreads of items, learners and raters on the default path are judgment. The published correlation of fall and spring scores comes from tests more reliable than the simulator's, so it is compared on a scale matched for reliability.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Hass, Rivera and Silvia (2018), on rater error</li><li>Shavelson, Baxter and Gao (1993), on how much a score depends on the task and occasion sampled (<a href="https://doi.org/10.1111/j.1745-3984.1993.tb00424.x">doi:10.1111/j.1745-3984.1993.tb00424.x</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>Items differ in quality.</b> Each item has its own discrimination, so an item that scores low may be hard or simply noisy.</li><li><b>Raters differ.</b> Each rater has a severity and thresholds for each score category (Linacre's many-facet model), and may be swayed by other information.</li></ul>
-  <h4>What is open</h4>
-  <p>The spreads of items, learners and raters on the default path are judgment. The published correlation of fall and spring scores comes from tests more reliable than the simulator's, so it is compared on a scale matched for reliability.</p>
+  <p class="small">Registry id <code>observation-measurement</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-familiarity-recognition" aria-labelledby="h-familiarity-recognition">
-  <h3 id="h-familiarity-recognition">Recognizing a familiar answer <span class="id">familiarity-recognition</span></h3>
+  <h3 id="h-familiarity-recognition">Recognizing a familiar answer</h3>
+  <p class="plainsum">On a multiple-choice question, a child who cannot recall the answer may still recognize it when they see it.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-familiarity-recognition">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: a single process; no familiarity route.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>Exposure makes an answer familiar. On a multiple-choice item, a learner who cannot recall the answer may still recognize it among weak alternatives.</p>
+  <h4>What is open</h4>
+  <p>Familiarity fades more slowly than recall, by a judgment. The code needs a check of recognition on multiple choice against a case computed by hand.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Yonelinas (2002), recollection and familiarity (<a href="https://doi.org/10.1006/jmla.2002.2864">doi:10.1006/jmla.2002.2864</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>A single process.</b> One memory strength serves recall and recognition, read through different response curves for each format.</li><li><b>No familiarity route.</b></li></ul>
-  <h4>What is open</h4>
-  <p>Familiarity fades more slowly than recall, by a judgment. The code needs a check of recognition on multiple choice against a case computed by hand.</p>
+  <p class="small">Registry id <code>familiarity-recognition</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 <article class="pm" id="pm-option-elimination" aria-labelledby="h-option-elimination">
-  <h3 id="h-option-elimination">Eliminating options <span class="id">option-elimination</span></h3>
+  <h3 id="h-option-elimination">Eliminating options</h3>
+  <p class="plainsum">On a multiple-choice question, a child who knows a little can rule out options that are plainly wrong, which makes their wrong answers less random.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-option-elimination">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: the misconception alone; format; ordered partial knowledge.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>When a learner gets a multiple-choice trap item wrong, their answer lands on the misconception's option more often the more they know, because partial knowledge eliminates implausible options.</p>
+  <h4>What is open</h4>
+  <p>The partial-knowledge sources are mostly in science, while the simulator's items are mathematics. Version 1 corrected one consequence: an error produced by eliminating options no longer corrects a misconception. The code needs a check against a case computed by hand.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>Katz and colleagues (1996), on partial knowledge in multiple-choice answering</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>The misconception alone</b> sets which wrong option is chosen.</li><li><b>Format.</b> Able learners re-solve the problem when their answer is not offered.</li><li><b>Ordered partial knowledge.</b> Options are ordered from naive to partial to correct, and weaker learners' errors go mainly to the naive option.</li></ul>
-  <h4>What is open</h4>
-  <p>The partial-knowledge sources are mostly in science, while the simulator's items are mathematics. Version 1 corrected one consequence: an error produced by eliminating options no longer corrects a misconception. The code needs a check against a case computed by hand.</p>
+  <p class="small">Registry id <code>option-elimination</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 </section>
 <section aria-labelledby="layer-estimation">
 <h2 id="layer-estimation">Estimation</h2>
-<p class="prose">The estimate of what the learner knows, made from their answers alone.</p>
+<p class="plain">The estimate of what the learner knows, made from their answers alone.</p>
 <article class="pm" id="pm-state-estimation" aria-labelledby="h-state-estimation">
-  <h3 id="h-state-estimation">Estimating what a learner knows (E3) <span class="id">state-estimation</span></h3>
+  <h3 id="h-state-estimation">Estimating what a learner knows (E3)</h3>
+  <p class="plainsum">From a child's record of right and wrong answers, the model estimates what they know, and how sure it is, updating after every answer, as a weather forecast updates with each new reading.</p>
+  <p class="small muted">How far it has been checked: <a href="status.html#s-state-estimation">level 2 of 7, rivals named</a>.
+    Rival explanations recorded: a smaller state; steps within a task; dynamics for each learner; a non-linear link; a class prior; for the drop after a break.</p>
+  <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>
   <p>A learner's state is tracked by forecasting, observing and updating, as in weather forecasting. Before each answer the estimator predicts the chance of success; after it, it revises its belief about the learner and how uncertain that belief is. Claims about a learner are probabilities. The estimator reads only what a practice platform records, and includes a term for the drop in accuracy after a break.</p>
+  <h4>What is open</h4>
+  <p>Inside the simulator no target reads the estimate, so it has not been checked there. Three known weaknesses flew as disclosed gaps: it misplaces items with little calibration data when an item's difficulty depends on how often it is used; it underfits differences between learners in how fast they learn an item; and on simulated learners its intervals for the knowledge state are overconfident, its 80% intervals covering between 0.54 and 0.71 of true states. The tests on real data used one subject, one tutor and one era of learners, and the form of forgetting version 1 adopted after those tests has not been flown. See <a href="methods.html#flights">the test flights</a>.</p>
+  </div></details>
+  <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Sources and rival explanations</summary><div class="inner">
   <h4>The research behind it</h4>
   <ul><li>de la Torre and Douglas (2004), a general level beneath skill-specific states (<a href="https://doi.org/10.1007/bf02295640">doi:10.1007/bf02295640</a>)</li><li>Barton and Lord (1981), an item model with a ceiling below certainty (<a href="https://doi.org/10.1002/j.2333-8504.1981.tb01255.x">doi:10.1002/j.2333-8504.1981.tb01255.x</a>)</li><li>Minka (2001), the assumed-density update (<a href="https://doi.org/10.48550/arXiv.1301.2294">doi:10.48550/arXiv.1301.2294</a>)</li><li>Efron and Morris (1975), pooling estimates toward a group average (<a href="https://doi.org/10.1080/01621459.1975.10479864">doi:10.1080/01621459.1975.10479864</a>)</li><li>Qiu et al. (2011), knowledge tracing's overprediction after a day or more (<a href="http://educationaldatamining.org/EDM2011/wp-content/uploads/proc/edm2011_paper5_full_Qiu.pdf">link</a>)</li><li>Pavlik and Anderson (2005), the activation law of forgetting that version 1's estimator now uses to discount old evidence (<a href="https://doi.org/10.1207/s15516709cog0000_14">doi:10.1207/s15516709cog0000_14</a>)</li></ul>
   <h4>Rival explanations recorded</h4>
   <ul><li><b>A smaller state.</b> A few quantities (a domain level, a general factor, engagement) carry nearly all the forecasting information.</li><li><b>Steps within a task.</b> Steps, hints and repairs within an attempt are observed and update the estimate during the task.</li><li><b>Dynamics for each learner.</b> The learner's own trajectory updates their own rates of gain and forgetting.</li><li><b>A non-linear link</b> between the state and the response.</li><li><b>A class prior.</b> A new learner's starting level is drawn from their class rather than the whole population.</li><li><b>For the drop after a break</b>, explanations other than forgetting: the learner's position in the curriculum, effects of the day, and the weekday, time of day or point in the term were not excluded as the whole drop in the test flight, and seven further explanations could not be tested on those data.</li></ul>
-  <h4>What is open</h4>
-  <p>Inside the simulator no target reads the estimate, so it has not been checked there. Three known weaknesses flew as disclosed gaps: it misplaces items with little calibration data when an item's difficulty depends on how often it is used; it underfits differences between learners in how fast they learn an item; and on simulated learners its intervals for the knowledge state are overconfident, its 80% intervals covering between 0.54 and 0.71 of true states. The tests on real data used one subject, one tutor and one era of learners, and the form of forgetting version 1 adopted after those tests has not been flown. See <a href="methods.html#flights">the test flights</a>.</p>
+  <p class="small">Registry id <code>state-estimation</code>. Its full entry, with its equation as the code runs it, its settings
+    and its tests, is in the <a href="explorer.html">model explorer</a>.</p>
+  </div></details>
 </article>
 </section>
 <section aria-labelledby="missing">
 <h2 id="missing">What the theory leaves out</h2>
 <div class="prose">
+<p class="plain">No model includes everything. These are the gaps version 1 knows about.</p>
 <p>The 29 process models are not all the processes by which people learn. They are the ones version 1 could state with
   an equation and sources, and more will be added as further processes are identified, defined, measured and validated.
   Several processes the literature describes have no place in version 1, and the simulator says nothing about them:</p>
@@ -494,7 +747,7 @@
     are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
   <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
     (Porcaro, 2026). Every number on these pages is copied from that release. Where this site and the release differ,
-    the release is the authority.</p>
+    the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
 </footer>
 </div>
 </body>
