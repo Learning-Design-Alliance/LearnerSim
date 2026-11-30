@@ -27,7 +27,7 @@ jobs:
           python-version: "3.13"
       - name: The committed pages match a fresh build
         run: |
-          python3 -m pip install "$(grep -i '^pyyaml==' model/requirements.txt)"
+          python3 -m pip install -r model/requirements.txt
           python3 tools/site/build.py --check
           python3 tools/build_explorer.py --check
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b  # v5.0.0
