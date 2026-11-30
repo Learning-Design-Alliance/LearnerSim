@@ -14,13 +14,20 @@ narrow entry point and its post-trajectory LB_ratio_k (Amendment 1), the skipped
 (Amendment 2), the floor FL1-FL7, the step-6 world picks, the frozen copy and hash checks).
 
 WHAT CHANGES FROM RUN 5, AND WHY (each change is forced by the base or by a decision made after run 5):
-  BASE: B1, the base the final calibration kept (D0029-D0031; its commit is BASE_COMMIT below, the stage C result;
-    no D0032 calibration change). Since D0026 world.py's defaults are the release base, so no base string goes
-    into OVERRIDE (run 5 set Vbc and the R5 string on C2; both are in B1). The frozen copy is taken at BASE_COMMIT
-    (run 5: its branch head); every job asserts that each release_base.REL key holds its B1 value (release_base.py is
-    added to the copy), except a key the point varies. The evaluator jobs set evaluate.R58_DESIGN_FIX True, as run 5
-    (release_base.HARNESS).
-    Every file the copy holds is byte-identical between BASE_COMMIT and this commit's parent.
+  BASE: B1, the base the final calibration kept (D0029-D0031; the stage C result, no D0032 calibration change).
+    Since D0026 world.py's defaults are the release base, so no base string goes into OVERRIDE (run 5 set Vbc and
+    the R5 string on C2; both are in B1). Every job asserts that each release_base.REL key holds its B1 value
+    (release_base.py is added to the copy), except a key the point varies. The evaluator jobs set
+    evaluate.R58_DESIGN_FIX True, as run 5 (release_base.HARNESS).
+  FROZEN COPY (rewritten after the run, 30 Nov 2026, so that the script needs no git history). `freeze` copies each
+    file in FILES from this repository's own working tree and records their SHA-256 and the HEAD commit (null when
+    there is no git). The run itself took the copy with `git show` at B1's commit in the history it was first run in,
+    which this repository does not carry; out/v6/freeze.json is that record. The two copies are
+    equivalent: 18 of the files are byte-identical; world.py here only adds switches whose defaults are off
+    (D0036-D0037, byte-identical when off); and compile.py and levers.yaml differ only in reading the evidence levels
+    from evaluator/levels.yaml instead of the programme's certainty/board.yaml (not in this repository), whose 35
+    synth-/mech- id -> level pairs are the same, so levels.yaml replaces board.yaml in FILES. Checked on 30 Nov by
+    building both copies and running freeze, check, trace and corners, and single jobs, from each: the same outputs.
   CENTRE: every varied constant is centred on B1's value. Only Q_RUN differs from run 5's centre (.74, row 408's
     constant in D0029; run 5 .5); its scale is run 5's (log, x0.5 to x2). `corners` checks that the centre equals the
     frozen world's defaults for every varied constant and fails otherwise; its comparison with run 3's map leaves out
@@ -158,8 +165,7 @@ DISC = .25            # sigma_disc = DISC x half-width (fixed in the docstring)
 DISC_READINGS = (0.0, .5)
 FILES = V2.FILES + [f for f in V1.FILES if "/evaluator/" in f] + [f"{WMREL}/clean_switches.py", f"{WMREL}/emulator/ensemble_switches.py",
                                                                  f"{WMREL}/release_base.py"]
-BASE_COMMIT = "1bc0d3506d1262f4a4226333ccd320b7f9423bb6"  # B1: the final calibration's kept base (D0029-D0031)
-# B1 is world.py's own defaults at BASE_COMMIT (release_base.REL, asserted in every job), so no base string is set.
+# B1 is world.py's own defaults (release_base.REL, asserted in every job), so no base string is set.
 # G9_R102 is on in B1, so the active storage rates are G9_R102_AR and G9_R102_AS; they are the dials, on run 5's
 # rule-relative grid (value = the rule's G9_AR or G9_AS x 2^j). B1 sits at j = 3 and a = -4; a's range is widened one
 # octave down (run 5: [-4, 2]) so that B1 is inside the box, not on its edge.
@@ -280,7 +286,7 @@ def default_u():
     f = cfg_json()["fitted_constants"]
     v = {n: val for n, val, _ in JUDGE}
     v.update({n: float(f[n]["c2_value"]) for n, *_ in FITTED})
-    v.update({"G9_R102_AR": 159.62183336038407, "G9_R102_AS": 0.0625})  # world.py at BASE_COMMIT
+    v.update({"G9_R102_AR": 159.62183336038407, "G9_R102_AS": 0.0625})  # world.py's defaults (B1)
     return to_u(v)
 
 
@@ -294,10 +300,15 @@ def off_u():
 
 # ------------------------------------------------------------------------------------------------ frozen copy
 def freeze():
-    commit = subprocess.check_output(["git", "rev-parse", BASE_COMMIT], cwd=REPO, text=True).strip()
-    rec = {"branch": "B1", "commit": commit, "sim": str(SIM), "files": {}}
+    """Copy FILES from this repository's working tree into SIM; record each SHA-256 and HEAD (null without git)."""
+    try:
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True,
+                                         stderr=subprocess.DEVNULL).strip()
+    except (OSError, subprocess.CalledProcessError):
+        commit = None
+    rec = {"branch": "B1", "commit": commit, "source": "working tree", "sim": str(SIM), "files": {}}
     for f in FILES:
-        data = subprocess.check_output(["git", "show", f"{commit}:{f}"], cwd=REPO)
+        data = (REPO / f).read_bytes()
         p = SIM / f
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(data)
@@ -305,7 +316,7 @@ def freeze():
     (SIMWM / "out").mkdir(exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "freeze.json").write_text(json.dumps(rec, indent=1) + "\n")
-    print(f"froze {len(FILES)} files at {commit} into {SIM}")
+    print(f"froze {len(FILES)} files from the working tree (HEAD {commit}) into {SIM}")
 
 
 def check_hashes():

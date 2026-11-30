@@ -857,3 +857,12 @@ E3's change is a result of the re-run, not something to fix. Per-configuration m
 - `design.json`, `floor.json`, `match.json` and `worlds.json`.
 - `runs.json`, compacted: its design rows carry no `u`, which is in `design.json`.
 - `check.json`, `corners.json`, `trace.json` and `freeze.json`, with scratch paths replaced.
+
+**The frozen copy, from this repository (30 Nov).** `freeze` now copies the 22 files from this repository's own
+working tree and records their SHA-256 and the HEAD commit; nothing in run 6 reads git history. The run took its copy
+with `git show` at B1's commit in the history it was first run in, which this repository does not carry, and
+`out/v6/freeze.json` is that record. The two copies are equivalent. 18 files are byte-identical. `world.py` here only
+adds switches whose defaults are off (byte-identical when off). `evaluator/compile.py` and `levers.yaml` read the
+evidence levels from `evaluator/levels.yaml` instead of the programme's board file, with the same 35 id -> level
+pairs, so `levels.yaml` takes the board file's place in the copy. Both copies were built and `freeze`, `check`,
+`trace`, `corners` and single jobs run from each gave the same outputs.
