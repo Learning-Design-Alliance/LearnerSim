@@ -537,15 +537,33 @@ entries:
     citation_pointer_before: unspecified
   wiki: {pending: ingest}
   estimand:
-    population_age: unspecified
-    unit: unspecified
-    instrument: unspecified
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    population_age: 'German high school students: Grade 8, n = 307, ''mean age = 14.42 years, SD = 0.61; range =
+      13.25-16.50''; Grade 11, n = 235, mean age 17.53 (Method, Sample and Data Collection, p. 719)'
+    unit: 'Student; relation between two latent domain-specific emotion factors (same emotion, two school subjects)
+      (Results, Between-Domains Analyses, p. 720; Table 2, p. 721)'
+    instrument: 'Achievement Emotions Questionnaire (mathematics version) adapted to maths, physics, German, English;
+      5 emotions (enjoyment, pride, anxiety, anger, boredom) x 4 domains x 4 items, 5-point Likert, classroom-related
+      emotions (Method, Measurement of Discrete Emotions, p. 719). No attribution scale anywhere in the study.'
+    reliability: '''Standardized alphas for the emotion scales ranged from .72 to .92 (Mdn = .88) in the Grade 8
+      sample and from .66 to .93 (Mdn = .88) in the Grade 11 sample'' (p. 719, Appendix A); the reported correlations
+      are disattenuated (''corrected for unreliability'', p. 721)'
+    timing_lag: 'Cross-sectional; one questionnaire session, April-May 2005 (p. 719). No lag.'
+    contrast: 'None (correlational): between-domain correlation of the same emotion across subjects. Quoted bound:
+      ''With the exception of substantial relations between emotions in mathematics and physics and the relatively
+      strong relations between pride in English and German, all coefficients were below .35 in the Grade 8 sample and
+      below .20 in the Grade 11 sample'' (p. 720)'
+    controls: 'Correlated uniquenesses between parallel-worded items (method factors); four extra correlated
+      uniquenesses for boredom (p. 720, footnote 2). No covariates.'
+    estimator: 'Structural equation models, one per emotion per grade (LISREL 8.72), latent factor correlations (Table
+      2, p. 721); separate multilevel h(d) index (Mplus 4.0, Table 3)'
+    observed_or_latent: 'Latent (disattenuated factor correlations), p. 720-721'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
   harness:
     statistic: unspecified
     function: patterns.v6b_end
@@ -2903,15 +2921,45 @@ entries:
     citation_pointer_before: Eedi M4 (PR l.83, l.557, l.2606–2635)
   wiki: {pending: unpublished}
   estimand:
-    population_age: English pupils, median age 13
-    unit: unspecified
+    population_age: 'Eedi NeurIPS 2020 learners with at least 20 answers on the retained questions; the analysis
+      reports no ages. The dataset spans pupils roughly 7 to 18 (Wang et al. 2020, arXiv 2007.12061, ''Primary
+      Data''); the corpus median age at first answer is 13.4 (another of the programme''s analyses of the same
+      corpus).'
+    unit: 'Wrong answers (errors) of learners in the bottom ability third, pooled per question; the statistic is a
+      per-question S averaged over questions with weights = that third''s error count on the question (the
+      programme''s internal analysis lines 221-229: "ok = C4.sum(1) >= 30; w = C4.sum(1)[ok]"). 12,383 questions enter
+      the bottom third (the programme''s internal analysis, M4.bottom.questions).'
     instrument: observation or log (catalogue code Obs (MC))
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'not reported in the source: not reported for the items or for ability (searched: the programme''s
+      internal analysis, README, result JSON). Reported instrument bias instead: S = 1 - 3 x least-chosen distractor
+      share "treating the least-chosen distractor as receiving only diffuse errors (a lower bound on the systematic
+      share)" (docstring M1); and an in-sample small-count upward bias sized at "+.013 bottom, +.016 middle, +.033
+      top" (README, "C4 target in the model''s form", Result 3 Nov 2026, from the programme''s internal analysis).
+      Synthetic floor passed ("planted systematic shares recovered within 0.06", README, Eedi section).'
+    timing_lag: 'none: one cross-sectional pooling of each learner''s latest answer per question over Sept 2018 - May
+      2020; ability and errors come from the same answer set (leave-one-out) (the programme''s internal analysis lines
+      189-194).'
+    contrast: 'Level, not a contrast: the bottom third''s systematic share of errors. Thirds = leave-one-out accuracy
+      deciles 1-3 (bottom) / 4-7 / 8-10, decile edges over learners'' overall accuracy (the programme''s internal
+      analysis lines 189-194, 222).'
+    controls: 'none in the published M4 (error-weighted, in-sample). Re-analyses: S1 equal question weights on 6,544
+      common questions; S2 equal weights and 30 errors per cell (README "C4''s gradient", table); a holdout pick (the
+      programme''s internal analysis).'
+    estimator: 'S_q = 1 - 3 x (smallest of the three distractor shares among the third''s errors on question q), then
+      the error-weighted mean over questions with >= 30 errors in the third. Value: bottom 0.29984908496920987 (the
+      programme''s internal analysis M4.bottom; README table "bottom | 30%"). Same quantity under other estimators: S1
+      .312, S2 .391 (README "C4''s gradient" table); holdout primary 0.254 [0.250, 0.259], M4 reproduced 0.300 [0.296,
+      0.303] (the programme''s internal analysis table).'
+    observed_or_latent: 'observed (computed from chosen options), but an estimator-defined bound: a lower bound on the
+      systematic share by construction (docstring M1), with an upward small-count bias from taking the in-sample
+      minimum.'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: [population_age]
   harness:
     statistic: unspecified
     function: patterns.v7d_end
@@ -3120,15 +3168,40 @@ entries:
     citation_pointer_before: Eedi M4 (PR l.83, l.557, l.2606–2635)
   wiki: {pending: unpublished}
   estimand:
-    population_age: English pupils, median age 13
-    unit: unspecified
+    population_age: 'as C4S_bottom: Eedi NeurIPS 2020 learners, ages not reported by the analysis; dataset roughly 7
+      to 18; corpus median age at first answer 13.4 (another of the programme''s analyses).'
+    unit: 'A wrong answer (error), pooled by ability third. Per question and third, S = 1 - 3 x the share of that
+      third''s errors on the least-chosen distractor. Each third''s figure is the average of S over questions,
+      weighted by that third''s error count on each question, using questions with >= 30 errors in the third (the
+      programme''s internal analysis M4 code, l.221-229; difficulty-sources README l.263-265). Data: one answer per
+      (learner, question), the latest.'
     instrument: observation or log (catalogue code Obs (MC))
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'not reported in the source: Not reported as a reliability. The source sizes its own bias: "M4''s own
+      small-count bias at the real counts: +.013 bottom, +.016 middle, +.033 top" (difficulty-sources README, "Result
+      (3 Nov 2026): floor FAILED", l.337), so the top-minus-bottom gap is inflated by about +.02. The synthetic floor
+      recovered planted S "within 0.06" (README l.156). S is described as "a lower bound on the systematic share" (the
+      programme''s internal analysis M1).'
+    timing_lag: 'Cross-sectional over the release window, Sep 2018 to May 2020 (dataset paper). The latest answer per
+      (learner, question) is used. Ability is leave-one-out accuracy on the learner''s other answers.'
+    contrast: 'Top ability third (deciles 8-10) minus bottom third (deciles 1-3). Deciles are of leave-one-out
+      accuracy, cut at learner-accuracy decile edges. M4 printed .300 / .483 / .615, so the gap is .315 (README
+      "Result (3 Nov 2026)" table, S0 row, "top - bottom" .315; the programme''s internal analysis M4: 0.29985 /
+      0.48343 / 0.61493).'
+    controls: 'None in M4. A re-analysis (the programme''s internal analysis) controls question composition and small
+      counts: S1 uses 6,544 common questions with equal weights, gap .293 [.287, .298]; S2 also downsamples each cell
+      to 30 errors, gap .234 [.229, .239], verdict "SURVIVES" (README l.299-306).'
+    estimator: 'Error-weighted mean over questions of the in-sample S = 1 - 3*s_min, computed separately per third. M4
+      is "(reported)": it has no interval and no pre-registered verdict (the programme''s internal analysis docstring
+      M4).'
+    observed_or_latent: 'Observed: shares of raw answer choices, with no measurement model. Described as a lower bound
+      on the misconception share.'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: [population_age]
   harness:
     statistic: unspecified
     function: patterns.v7d_end
@@ -3338,15 +3411,38 @@ entries:
     citation_pointer_before: Eedi M4 (PR l.83, l.557, l.2606–2635)
   wiki: {pending: unpublished}
   estimand:
-    population_age: English pupils, median age 13
-    unit: unspecified
+    population_age: 'as C4S_bottom: Eedi NeurIPS 2020 learners, ages not reported by the analysis; dataset roughly 7
+      to 18; corpus median age at first answer 13.4 (another of the programme''s analyses).'
+    unit: 'Answer-weighted share of wrong answers, pooled within an ability third over questions; per question x third
+      cell, S = 1 - 3 * (share of that cell''s wrong answers on the least-chosen distractor); averaged with weights =
+      the cell''s error count over questions with >= 30 errors in that third (the programme''s internal analysis
+      analyse(), M4 block; README ''C4 target in the model''s form'', l.263-265).'
     instrument: observation or log (catalogue code Obs (MC))
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'not reported in the source: Not reported for the instrument. Estimator calibration: synthetic floor
+      passed (planted S recovered within 0.06, README l.156). Small-count bias of M4''s method sized on synthetic
+      answers at the real counts: ''+.013 bottom, +.016 middle, +.033 top'' (README ''Result (3 Nov 2026): floor
+      FAILED'', reported, not pre-registered). Composition: S1 (equal question weights) top .605, S2 (equal weights,
+      30 errors per cell) top .625 (README composition table).'
+    timing_lag: 'Cross-sectional; only each learner''s latest answer per (learner, question) is kept (docstring
+      ''LIMITS''; README Limits). No time window.'
+    contrast: 'None within the target: a level for the top third. Thirds are deciles 8-10 (top), 4-7 (middle), 1-3
+      (bottom) of leave-one-out accuracy (the programme''s internal analysis: third = bottom if decile <= 3, middle if
+      <= 7, else top). The paired contrast in the source is top vs bottom (C4S_bottom).'
+    controls: 'None for the level. Ability = learner''s accuracy on all other answers (leave-one-out), deciles over
+      learners with >= 20 answers. No adjustment for which questions each third answered (README composition: top
+      answered slightly easier questions, mean error rate .352 vs bottom .386).'
+    estimator: 'Error-weighted mean of the lower-bound systematic share S = 1 - 3*s_min within the third; same answers
+      used to pick and to measure the least-chosen option. Value printed: top 0.614928812772691 (6,710 questions) (the
+      programme''s internal analysis M4.top; README M4 table ''61%'').'
+    observed_or_latent: 'Observed: a descriptive statistic on chosen options; a lower bound on the misconception share
+      (''treats every choice of the least-chosen wrong option as scattered'', README M1).'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: [population_age]
   harness:
     statistic: unspecified
     function: patterns.v7d_end
@@ -3560,15 +3656,33 @@ entries:
     citation_pointer_before: unspecified
   wiki: {pending: unpublished}
   estimand:
-    population_age: unspecified
-    unit: unspecified
-    instrument: unspecified
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    population_age: 'Eedi platform learners, ''from primary to high school (roughly between 7 and 18 years old)''
+      (Wang et al. 2020, p. 8); analysis restricts to learners with >= 20 answers (the programme''s internal analysis,
+      MIN_LEARNER). Ages of the analysed learners not reported (searched docstring, README).'
+    unit: 'Errors (wrong answers) of learners in the bottom ability group, pooled per question; question x third cell
+      with >= 30 errors (the programme''s internal analysis lines 221-229)'
+    instrument: 'Eedi four-option diagnostic multiple-choice maths questions, NeurIPS 2020 release train_task_1_2.csv;
+      one (latest) answer per learner-question (docstring; Wang et al. p. 9: ''we keep the latest answer record'')'
+    reliability: 'not reported in the source: not reported for the items (searched docstring, README). Statistic''s
+      bias sized: small-count bias of M4 at real counts ''+.013 bottom, +.016 middle, +.033 top'' (README, held-out
+      result 3 Nov 2026); synthetic floor: planted S recovered within 0.1 (docstring)'
+    timing_lag: 'None; cross-sectional over the release (Sept 2018-May 2020, Wang et al. p. 8)'
+    contrast: 'Descriptive by ability third; bottom = deciles 1-3 of leave-one-out accuracy (code line 222:
+      ''np.where(a.decile <= 3, "bottom", ...)'')'
+    controls: 'None in M4. Re-analysis eedi_c4_composition S2 equalises question weights and downsamples each cell to
+      30 errors: bottom .391 (README table)'
+    estimator: 'Systematic share S = 1 - 3 s3 per question (s3 = share of the least-chosen distractor among that
+      group''s errors; a lower bound), error-weighted mean over questions with >= 30 errors in the third (docstring
+      M1/M4; code line 229). Value: 0.29984908496920987 over 12,383 questions (the programme''s internal analysis);
+      README prints ''30%'''
+    observed_or_latent: 'Observed answer shares; ability is observed leave-one-out accuracy (code lines 190-193)'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
   harness:
     statistic: unspecified
     function: patterns.c4_misconceptions
@@ -3776,15 +3890,35 @@ entries:
     citation_pointer_before: unspecified
   wiki: {pending: unpublished}
   estimand:
-    population_age: unspecified
-    unit: unspecified
-    instrument: unspecified
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    population_age: 'As C4S_bottom: Eedi task 1-2 learners, "roughly between 7 and 18 years old" (dataset paper pdf p.
+      8); analysed learners'' ages not reported (searched: the programme''s internal analysis, README, result JSON).'
+    unit: 'Wrong answers per ability third, aggregated per question; gap = top-third statistic minus bottom-third
+      statistic. Questions entering: bottom 12,383, top 6,710 (the programme''s internal analysis M4).'
+    instrument: 'As C4S_bottom (Eedi four-option diagnostic maths questions; latest answer per learner-question).'
+    reliability: 'not reported in the source: not reported. Instrument bias reported: small-count inflation of M4''s
+      in-sample S, +.013 bottom and +.033 top (README, held-out Result 3 Nov 2026), so M4''s gap carries about +.02; a
+      floor with no true gradient gave M4''s method "a spurious +.073 gap" (README "C4''s gradient", Result 3 Nov
+      2026).'
+    timing_lag: 'none (cross-sectional, as C4S_bottom).'
+    contrast: 'Top third (accuracy deciles 8-10) minus bottom third (deciles 1-3) in systematic share of errors,
+      between groups of learners (the programme''s internal analysis line 222).'
+    controls: 'none in M4. S1 removes question composition (equal weights, common questions); S2 also equalises counts
+      (30 errors per cell). Questions served differ little: mean error rate .386 / .366 / .352 by third (README "C4''s
+      gradient" Result).'
+    estimator: 'Difference of the two error-weighted mean S values. M4: 0.614928812772691 - 0.29984908496920987 = .315
+      (result JSON M4; README table S0 ".315"). S1 .293 [.287, .298]; S2 (pre-registered primary of the composition
+      study) .234 [.229, .239], verdict "SURVIVES" (README "C4''s gradient" table and verdict). Holdout primary 0.310
+      [0.302, 0.319] (the programme''s internal analysis). Intervals: 95% bootstrap over questions.'
+    observed_or_latent: 'observed (estimator-defined bound, as C4S_bottom); the S2 floor shows S2 "understates a real
+      gap by about a quarter" (planted +.20 read +.154), so the source itself reads the true within-question gap as
+      "plausibly near .3" (README "C4''s gradient", Result).'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
   harness:
     statistic: unspecified
     function: patterns.c4_misconceptions
@@ -5189,7 +5323,9 @@ entries:
     read_level_note: FULL (accepted manuscript text; Tables 2 and 4 not in it)
   wiki: {pending: ingest}
   estimand:
-    population_age: ages 14–15
+    population_age: 'Study 1: 1,140 German Gymnasium students, Grades 7 (59%) and 10 (41%), ''ages varied from 12 to
+      18 years (M = 14.24, SD = 1.6)'' (section 4.1.1); Study 2: 511 students, Grades 8 and 9, mean age 14.7 (section
+      8.1).'
     unit: SEM path coefficient from a domain's achievement (grade) to a non-matching latent self-concept factor, averaged
       over the near (or far) paths with Mplus model constraints. Standardisation is not stated in the manuscript text.
     instrument: 'Achievement: grades on the midterm report card, coded so that high = better. Self-concept: 3 parallel-worded
@@ -5209,6 +5345,13 @@ entries:
       constraint'' function (Study 1); for Study 2 only significance is stated.'
     observed_or_latent: latent self-concept factors (with item method factors for parallel wording); achievement is manifest
       (single grade per domain)
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: PARTIAL
+    filled: []
+    corrected: [population_age]
   harness:
     statistic: 'Year-1 wave, observed readout: DC2_gap = mean over domains of near_j minus mean over domains of far_j (same
       regressions as DC1_near and DC2_far)'
@@ -10489,15 +10632,32 @@ entries:
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
   wiki: {pending: ingest}
   estimand:
-    population_age: ages 12-14
-    unit: unspecified
+    population_age: 'ASSISTments study: 323 students from two urban schools, eight teachers, Worcester, Massachusetts
+      (p. 205); ages and grades not reported for this study. The ''approximately 12 to 14'' (pp. 200, 203) belongs to
+      the paper''s two Cognitive Tutor studies.'
+    unit: 'Student (N = 323): one survey answer and one gaming frequency per student (p. 205-206).'
     instrument: observation or log (catalogue code Obs + SR)
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'not reported in the source: Not reported (searched: ASSISTments method pp. 205-207, Results pp.
+      207-212). The predictor is a single item. The paper gives no validity or accuracy figure for the ASSISTments
+      gaming model.'
+    timing_lag: 'Gaming is measured over the 2004-2005 academic year ("biweekly" use, p. 205). The survey was given at
+      the end of the year (p. 206). The two measures are concurrent, with no lag modelled.'
+    contrast: 'The correlation of the item "I like math class." with gaming frequency: "r= -0.21, F(1,323)=14.89,
+      p<0.001" (p. 210, H3). Other H3 items: "I am good at math." r = -0.26 and "I work hard at math." r = -0.13 (p.
+      210). Cognitive Tutor Study Two (N = 108): "Math is boring" r = 0.19 (p = .07) and "I enjoy working on a
+      difficult math problem" r = -0.15 (p = .15) (p. 210).'
+    controls: 'None. These are bivariate correlations (p. 207: ''correlating the answers on the relevant questionnaire
+      items to each student''s frequency of gaming'').'
+    estimator: 'Pearson correlation with an F test, one item at a time, with no correction for multiple comparisons
+      (p. 207, p. 210).'
+    observed_or_latent: 'Observed (single item against a detector''s frequency estimate). No disattenuation.'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: [population_age]
   harness:
     statistic: unspecified
     function: patterns.v5b_patterns
@@ -12920,7 +13080,7 @@ entries:
   type_basis: 'band shape: a scalar band'
   source:
     citation: Steinberg, R. N., & Sabella, M. S. (1997). Performance on multiple-choice diagnostics and complementary exam
-      problems. The Physics Teacher, 35(3), 150-155. The article (obtained 24 Nov 2026) prints only the first-law pair, exam 90% against FCI 54%, N 28; the
+      problems. The Physics Teacher, 35(3), 150-155. The article prints the first-law pair (exam 90% against FCI 54%, N 28, p. 151), a motion-diagram pair (FCI 61% against about half on the exam, p. 152) and a Third-Law matrix (Table I, p. 154); the band rests on the first-law pair; the
       other four contrasts (+11, +14, -7, -2) are from Sabella's 1999 dissertation, ch. 4 (pp. 37-49), read by the blind
       graders on 9-10 Nov 2026, and the authors' slides (first cited via Bao & Redish, K1-a).
     locator: 'First-law item pair: exam (school-framed, open-ended, graded) 90% correct vs FCI item (everyday-framed, MC,
@@ -12967,9 +13127,18 @@ entries:
       minus accuracy on everyday-framed trap items, all learners, end of year 2; the school item answered constructed-
       response, the everyday item multiple choice (patterns.py l.76), on different item sets'
     function: patterns.kp_end
-    mismatches: 'the source is one item pair in one class of 28 university physics students; the model averages over
-      every misconception component and its simulated school-age learners; framing, format and stakes change together
-      in both (the staged respecification, reviews/2026-11-09-kpa-respec.yaml, isolates framing)'
+    mismatches:
+    - field: population_age
+      source: one lecture class of 28 first-semester calculus-based physics students (University of Maryland)
+      harness: every simulated learner, school ages
+      handling: declared
+      locator: Steinberg & Sabella 1997 p. 150; patterns.kp_end
+    - field: contrast
+      source: one item pair; framing, format, stakes and timing change together
+      harness: mean over every misconception component; framing and format change together (school item constructed
+        response, everyday item multiple choice, on different item sets)
+      handling: declared
+      locator: pp. 151, 153-154; patterns.py l.76, l.1367-1368
   uncertainty:
     source_se: unspecified
     mc_se:
@@ -13063,7 +13232,7 @@ entries:
       records: reviews/2026-11-10-second-grader.yaml; reviews/2026-11-10-cross-family-grader.yaml
     source_check: 'reviews/2026-11-10-ladder-search.yaml meta.update_4 (verdict STAGED-BAND-DIFFERS: size band corrected from
       [0.01, 0.11])'
-  provisional: true
+  provisional: false
   ladder_notes:
   - verdict: NOT-CHECKABLE-WITHOUT-SUPPLEMENT
     note: ''
@@ -14186,14 +14355,35 @@ entries:
   wiki: {pending: ingest}
   estimand:
     population_age: introductory university physics (FCI)
-    unit: unspecified
+    unit: 'Class model density matrix diagonal = ''the percentage of the responses generated with the corresponding
+      models used by the class'' (Sec. IV.B, p. 010103-9); per-student model probabilities over the five FCI
+      force-motion questions. Model 2 = naive (intuitive) model, Model 1 = expert, Model 3 = null.'
     instrument: test (catalogue code T)
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'not reported in the source: Not reported (searched: Secs. IV-V, Appendix). Text: interviews estimate
+      that applying a model inappropriately is ''<10% empirically'' (Sec. IV.A).'
+    timing_lag: 'Pre-test, before instruction in the course; pre-post testing of 14 classes (Sec. V). Term length not
+      stated.'
+    contrast: 'None for this level (pre state). The paper contrasts pre vs post and tutorial vs traditional
+      recitations (Table II, Fig. 5).'
+    controls: 'None. Pre-test ''by combining all classes (778 students)'' (Sec. V), though Table II prints pre
+      separately for tutorial and traditional classes.'
+    estimator: 'Class density matrix D = average of students'' model density matrices, eigen-decomposed (Eq. 8; Sec.
+      IV.B). Printed pre values (Table II): naive diagonal 0.69 (tutorial), 0.68 (traditional); expert diagonal 0.27
+      (both). Primary eigenvalue 0.80 (tutorial), 0.79 (traditional); primary eigenvector (0.40, 0.91, 0.09) and
+      (0.40, 0.91, 0.12). Model-plot coordinate P2 = sigma^2 v2^2 (Sec. IV.C) is not printed. Text: ''before
+      instruction most students in the two classes consistently use the incorrect model on all the questions related
+      to force and motion'' (Sec. V).'
+    observed_or_latent: 'Observed response-pattern summary (probabilities from chosen options), interpreted as model
+      use; no latent-variable model.'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
+    published_check: 'values confirmed against the published article (Phys. Rev. ST Phys. Educ. Res. 2, 010103), Table II,
+      p. 010103-11; page references in the fields above are the 2002 preprint''s (physics/0207069)'
   harness:
     statistic: unspecified
     function: patterns.kp_before
@@ -14426,15 +14616,34 @@ entries:
     citation_pointer_before: unspecified
   wiki: {pending: ingest}
   estimand:
-    population_age: unspecified
-    unit: unspecified
-    instrument: unspecified
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    population_age: 'Introductory calculus-based mechanics classes (Physics 161), University of Maryland, ''mostly
+      engineering majors''; 14 classes, 778 students (preprint section V, p. 18). Ages not reported (searched section
+      V).'
+    unit: 'Class type (Tutorial vs Traditional recitations); class model density matrix averaged over students (eq.
+      for class density matrix, p. 14-15; Table 2, p. 18)'
+    instrument: 'Force Concept Inventory, five force-motion items (Q5, 9, 18, 22, 28), each response mapped to Model 1
+      (expert), Model 2 (force in direction of motion), Model 3 (null) (Table 1, p. 13)'
+    reliability: 'not reported in the source: not reported as a coefficient (searched sections IV-V); assumes
+      P(applying a cued model inappropriately) small ''(<10%)'', evaluable by interviews (p. 13-14)'
+    timing_lag: 'Pre- and post-test around one semester of instruction (section V, p. 18; semester length not stated)'
+    contrast: 'Tutorial recitations (groups of 3-5 on research-based guided-discovery worksheets using a cognitive
+      conflict model) vs traditional TA-led problem-solving recitations; pre vs post (p. 18)'
+    controls: 'None; both arms had the same lectures, readings and homework (p. 18). Pre states ''nearly the same'' in
+      both arms (Table 2).'
+    estimator: 'Diagonal elements of the class model density matrix = class-average probability of using each model.
+      Tutorial post: expert 0.66, naive 0.31, null 0.03; Tutorial pre: expert 0.27, naive 0.69; Traditional post: 0.46
+      / 0.50; primary eigenvalues ~0.8 (Table 2, p. 18). Text: ''most students use the correct model rather
+      consistently'' after Tutorials.'
+    observed_or_latent: 'Observed (model-use proportions from item responses; eigen-decomposition descriptive)'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
+    published_check: 'values confirmed against the published article (Phys. Rev. ST Phys. Educ. Res. 2, 010103), Table II,
+      p. 010103-11; page references in the fields above are the 2002 preprint''s (physics/0207069)'
   harness:
     statistic: unspecified
     function: patterns.kp_end
@@ -14655,15 +14864,40 @@ entries:
     citation_pointer_before: unspecified
   wiki: {pending: ingest}
   estimand:
-    population_age: unspecified
-    unit: unspecified
-    instrument: unspecified
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    population_age: 'University of Maryland introductory mechanics (Physics 161) students, "mostly engineering
+      majors"; ages not reported (searched: section V and abstract) (Bao & Redish 2006, Sec. V, p. 010103-11).'
+    unit: 'A class type (the traditional-recitation classes pooled): class model density matrix averaged over students
+      (Eq. 8, p. 010103-9). 14 classes in all, "In half of the classes recitations were traditional"; 778 students
+      across all classes at pre (p. 010103-11). Post-test N for the traditional classes not reported (searched: Sec.
+      V, Table II).'
+    instrument: 'Five FCI items on the force-motion concept, each response mapped to model 1 (expert), model 2 (naive)
+      or a null model (Table I; Sec. IV, pp. 010103-8 - 010103-9). Multiple-choice, single response.'
+    reliability: 'not reported in the source: not reported (searched: Secs. IV-V, Table II, conclusions).'
+    timing_lag: 'Pre and post instruction in one course ("pre-post testing of 14 introductory mechanics classes", p.
+      010103-11). Course length and post-test date not stated (searched: Sec. V). No "year end".'
+    contrast: 'Post-instruction state of traditional-recitation classes (and, in the same table, against
+      tutorial-recitation classes and against pre). Traditional recitations were "TA-led problem-solving sessions";
+      tutorials were McDermott & Shaffer guided-discovery worksheets (p. 010103-11).'
+    controls: 'none; all classes had the same lectures, readings and homework; pre states "nearly the same" for both
+      types (p. 010103-11). Not randomised (assignment of classes not described).'
+    estimator: 'Class model density matrix D = average over students of the outer product of the amplitude vector
+      (sqrt(n_k/m)); "the diagonal elements of D reflect the percentage of the responses generated with the
+      corresponding models used by the class" (p. 010103-9). Traditional post: D11 = 0.46, D22 = 0.50, D33 = 0.04,
+      off-diagonal D12 = 0.25; primary eigenvalue 0.74 with eigenvector (0.67, 0.73, 0.08) (Table II, p. 010103-11).
+      Text: "the primary model state of the traditional classes indicates a mixed model state" (p. 010103-11).
+      Tutorial post D11 = 0.66; both pre D11 = 0.27.'
+    observed_or_latent: 'observed response shares (D11 is the share of responses consistent with the expert model on 5
+      items); the model state is a representation, which the authors call "a projection of student knowledge against a
+      set of normative instructional goals" that depends on the item set (p. 010103-6).'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
+    published_check: 'values confirmed against the published article (Phys. Rev. ST Phys. Educ. Res. 2, 010103), Table II,
+      p. 010103-11; page references in the fields above are the 2002 preprint''s (physics/0207069)'
   harness:
     statistic: unspecified
     function: patterns.kp_end
@@ -14998,14 +15232,32 @@ entries:
   wiki: {pending: ingest}
   estimand:
     population_age: as KP-b
-    unit: unspecified
+    unit: 'A class, or a type of class: Tutorial-recitation classes pooled and traditional-recitation classes pooled.
+      The class model density matrix D averages the students'' model vectors over 5 FCI force-motion items (preprint
+      pp. 14, 18).'
     instrument: test (catalogue code T)
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'not reported in the source: Not reported (searched: Sections IV-V, appendix).'
+    timing_lag: 'Pre- and post-instruction within one semester''s course (pre-post FCI testing, p. 18). This is not a
+      school year.'
+    contrast: 'The largest eigenvalue of D, reported against the second. Table 2 (preprint p. 18): Tutorial pre 0.80 /
+      0.17 / 0.03, post 0.82 / 0.15 / 0.03; Traditional pre 0.79 / 0.17 / 0.04, post 0.74 / 0.23 / 0.03. Text: "the
+      primary class model states ... of all classes have eigenvalues around 0.8" (p. 18). "In most cases we have
+      studied, there is one primary model state with an eigenvalue 3 to 4 times larger than the second largest" (p.
+      17). Below 0.65 is read as a "flat" distribution (p. 16).'
+    controls: 'None. Descriptive, by recitation type.'
+    estimator: 'Eigenvalue decomposition of the class density matrix D = (1/N) sum of u_k u_k^T, where u_k is the
+      square-root model vector (preprint pp. 14-15, appendix).'
+    observed_or_latent: 'Observed: a descriptive decomposition of response-pattern vectors, with no latent measurement
+      model.'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: PARTIAL
+    filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
+    published_check: 'values confirmed against the published article (Phys. Rev. ST Phys. Educ. Res. 2, 010103), Table II,
+      p. 010103-11; page references in the fields above are the 2002 preprint''s (physics/0207069)'
   harness:
     statistic: unspecified
     function: patterns.kp_end
@@ -15114,14 +15366,28 @@ entries:
   wiki: {pending: ingest}
   estimand:
     population_age: as KP-b
-    unit: unspecified
+    unit: 'Ratio of the largest to the second-largest eigenvalue of the class model density matrix (dimensionless).'
     instrument: test (catalogue code T)
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'not reported in the source: Not reported (searched: Secs. IV-VI, Appendix).'
+    timing_lag: 'Post-test after the course''s instruction (pre-post testing, Sec. V); the course length is not
+      stated. Not year end.'
+    contrast: 'None within the target. Table II separates tutorial vs traditional recitations, pre vs post.'
+    controls: 'None.'
+    estimator: 'Eigen-decomposition of D (Appendix). Printed eigenvalues (Table II): tutorial pre 0.80/0.17/0.03, post
+      0.82/0.15/0.03; traditional pre 0.79/0.17/0.04, post 0.74/0.23/0.03. Ratios not printed; computed from printed
+      values: post 5.5 (tutorial), 3.2 (traditional); pre 4.7 (both, to two decimals of input). General statement:
+      ''In most cases we have studied, there is one primary model state with an eigenvalue 3-4 times larger than the
+      second largest eigenvalue'' (Sec. IV.D, p. 010103-10). Primary eigenvalue ''around 0.8'' (Sec. V).'
+    observed_or_latent: 'Observed: eigenstructure of an averaged response-pattern matrix.'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
+    published_check: 'values confirmed against the published article (Phys. Rev. ST Phys. Educ. Res. 2, 010103), Table II,
+      p. 010103-11; page references in the fields above are the 2002 preprint''s (physics/0207069)'
   harness:
     statistic: unspecified
     function: patterns.kp_end
