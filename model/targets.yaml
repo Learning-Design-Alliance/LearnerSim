@@ -12926,7 +12926,8 @@ entries:
     locator: 'First-law item pair: exam (school-framed, open-ended, graded) 90% correct vs FCI item (everyday-framed, MC,
       ungraded) 54%, N = 28 (authors'' AAPT 1997 slides 4-5; Saul 1998 dissertation ch. 4 p. 125; Redish 2003 ch. 2 pp. 31-32).
       K16 2.1 table lists all five contrasts (+36, +11, +14, -7, -2 points).'
-    read_level: SECONDARY
+    read_level: FULL
+    read_level_note: 'the 1997 article (publisher PDF) read in full 1 Dec 2026: the first-law pair the band rests on is printed there (p. 151); the other four contrasts stay SECONDARY (Sabella 1999 ch. 4)'
     licence: unspecified
     catalogue: unspecified
     doi: 10.1119/1.2344625
@@ -12946,19 +12947,29 @@ entries:
     citation_pointer_before: unspecified
   wiki: {pending: ingest}
   estimand:
-    population_age: unspecified
-    unit: unspecified
-    instrument: unspecified
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    population_age: 'University of Maryland first-semester introductory calculus-based physics, one lecture class, spring
+      1996; N 28 who completed both the FCI and the final exam (p. 150); age not reported (university undergraduates)'
+    unit: 'proportion correct, exam item minus FCI item; one item pair (Newton''s first law); 0.90 - 0.54 = +0.36 (p. 151)'
+    instrument: 'FCI question 18 (multiple choice, everyday framing: an elevator raised by cables, ungraded, after
+      instruction in the last week of the semester) against final-exam problem 1A (open-ended: free-body diagram and
+      force comparison for a steel ball lowered at constant speed on a platform, graded), pp. 150-151, Fig. 1'
+    reliability: 'not reported; the authors: "the number of students is perhaps too small for statistical confidence"
+      (p. 150)'
+    timing_lag: FCI in the last week of the semester, the exam problem the following week (p. 150)
+    contrast: 'within students, two items on one law that differ together in framing (colloquial vs formal), format
+      (multiple choice vs open-ended), stakes (ungraded vs graded) and timing; the authors name framing, format and
+      stakes as candidate explanations (pp. 153-154)'
+    controls: none
+    estimator: difference of two percentages correct; no standard error or interval printed
+    observed_or_latent: observed
   harness:
-    statistic: unspecified
+    statistic: 'patterns.kp_end: mean over misconception components (w.mis_comps) of accuracy on school-framed trap items
+      minus accuracy on everyday-framed trap items, all learners, end of year 2; the school item answered constructed-
+      response, the everyday item multiple choice (patterns.py l.76), on different item sets'
     function: patterns.kp_end
-    mismatches: unspecified
+    mismatches: 'the source is one item pair in one class of 28 university physics students; the model averages over
+      every misconception component and its simulated school-age learners; framing, format and stakes change together
+      in both (the staged respecification, reviews/2026-11-09-kpa-respec.yaml, isolates framing)'
   uncertainty:
     source_se: unspecified
     mc_se:
