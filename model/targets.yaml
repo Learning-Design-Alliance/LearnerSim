@@ -14382,6 +14382,8 @@ entries:
     read_level: FULL
     filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
     corrected: []
+    published_check: 'values confirmed against the published article (Phys. Rev. ST Phys. Educ. Res. 2, 010103), Table II,
+      p. 010103-11; page references in the fields above are the 2002 preprint''s (physics/0207069)'
   harness:
     statistic: unspecified
     function: patterns.kp_before
@@ -14640,6 +14642,8 @@ entries:
     read_level: FULL
     filled: [population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
     corrected: []
+    published_check: 'values confirmed against the published article (Phys. Rev. ST Phys. Educ. Res. 2, 010103), Table II,
+      p. 010103-11; page references in the fields above are the 2002 preprint''s (physics/0207069)'
   harness:
     statistic: unspecified
     function: patterns.kp_end
@@ -14892,6 +14896,8 @@ entries:
     read_level: FULL
     filled: [population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
     corrected: []
+    published_check: 'values confirmed against the published article (Phys. Rev. ST Phys. Educ. Res. 2, 010103), Table II,
+      p. 010103-11; page references in the fields above are the 2002 preprint''s (physics/0207069)'
   harness:
     statistic: unspecified
     function: patterns.kp_end
@@ -15250,6 +15256,8 @@ entries:
     read_level: PARTIAL
     filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
     corrected: []
+    published_check: 'values confirmed against the published article (Phys. Rev. ST Phys. Educ. Res. 2, 010103), Table II,
+      p. 010103-11; page references in the fields above are the 2002 preprint''s (physics/0207069)'
   harness:
     statistic: unspecified
     function: patterns.kp_end
@@ -15378,6 +15386,8 @@ entries:
     read_level: FULL
     filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
     corrected: []
+    published_check: 'values confirmed against the published article (Phys. Rev. ST Phys. Educ. Res. 2, 010103), Table II,
+      p. 010103-11; page references in the fields above are the 2002 preprint''s (physics/0207069)'
   harness:
     statistic: unspecified
     function: patterns.kp_end
