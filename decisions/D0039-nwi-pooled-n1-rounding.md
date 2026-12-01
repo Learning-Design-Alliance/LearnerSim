@@ -15,7 +15,7 @@ the whole of its spread across settings. It also found a rounding bug in `world.
 - `world.practice_game` commits `floor(share x class size + 0.5)` learners per class (round half up).
 
 **Test.** Six of X4's design points on three spent seeds (13-15), the new and old keys from the same runs
-(`studies/simulation/whole-model/search/d0039_noise_check.py` in the research programme):
+(the programme's internal analysis):
 | Key | Seed variance | Seed share of the spread across points |
 |---|---|---|
 | NWi_wicked | 0.638 | 1.00 |

@@ -48,3 +48,4 @@ line saying which record replaces it.
 | [D0037](D0037-attendance-switch.md) | A switch for missed school days (ABSENT_DAYS; off) |
 | [D0038](D0038-harness-1101-1104-default.md) | The reviewed harnesses HARNESS_1101 (C4S, LA, EE1) and HARNESS_1104 (LC, Z1) are the default |
 | [D0039](D0039-nwi-pooled-n1-rounding.md) | NWi_wicked_pooled beside NWi_wicked; practice_game rounds half up |
+| [D0040](D0040-band-review-label-by-author.md) | The pull request's author adds the band-review label once a band review is linked |
