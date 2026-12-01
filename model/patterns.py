@@ -83,8 +83,9 @@ INSTRUMENT = MappingProxyType({
 # Blind target and harness review (PREREGISTRATION, "C4, LA and EE1", 2026-11-01). 1: C4S's thirds are 30/40/30 by
 # observed leave-one-out accuracy; LA gives the registered 20 items; EE1 follows Eedi M2 (deciles by leave-one-out
 # accuracy, popular option picked on a holdout half of learners). 0 reproduces the harnesses before the review.
-# Settable as OVERRIDE=patterns.HARNESS_1101=1.
-HARNESS_1101 = 0
+# Settable as OVERRIDE=patterns.HARNESS_1101=1. Default 1 since D0038 (the review's "from the next registration");
+# 0 reproduces the harnesses wave 1 and earlier runs read.
+HARNESS_1101 = 1
 H1101_HOLDOUT = 1101  # EE1's holdout halves draw from their own stream, so nothing else moves
 EEDI_MIN_ANSWERS = 20  # Eedi M2/M4: learners with at least 20 answers
 
@@ -93,9 +94,10 @@ EEDI_MIN_ANSWERS = 20  # Eedi M2/M4: learners with at least 20 answers
 # C2g); H1 is Wood & Wood 1999's chance that an error is followed by a help request, by median split of the pre-test.
 # 0 reproduces the harnesses before the review. Settable as OVERRIDE=patterns.HARNESS_1101B=1.
 HARNESS_1101B = 0
-# HARNESS_1104 (default 0; from the next registration): LC on midrank rho within constructed response, Z1 on the unit's own test
-# (reviews/2026-11-04-lc-z1-harness-review.md: LC APPROVE WITH CHANGES (midrank), Z1 APPROVE THE SWAP)
-HARNESS_1104 = 0
+# HARNESS_1104 (default 1 since D0038; 0 reproduces wave 1 and earlier runs): LC on midrank rho within constructed response,
+# Z1 on the unit's own test (reviews/2026-11-04-lc-z1-harness-review.md: LC APPROVE WITH CHANGES (midrank), Z1 APPROVE
+# THE SWAP)
+HARNESS_1104 = 1
 # HARNESS_P8REL (default 1 since D0030: P8_pre_post is scored as P8_pre_post_dis; 0 skips it): P8_pre_post's own instrument
 # reliability. Two fresh random 40-item forms in the same sitting, on a branch with its own stream (so the run's draws
 # are unchanged), at the pre and the post time point; P8_pre_post_dis = P8_pre_post / sqrt(rel_pre * rel_post), to be
