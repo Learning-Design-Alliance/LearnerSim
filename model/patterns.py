@@ -392,7 +392,9 @@ def p7_memory(lg):
     base = np.where(ok, cf[kinv] / np.maximum(nf[kinv], 1), np.nan)
     adv = lambda lo, hi: np.nanmean((y - base)[(lag >= lo) & (lag <= hi) & ok])
     a01, a3 = adv(0, 1), adv(3, 3)
-    out = {"P7_item_adv_0_1": float(a01), "P7_item_adv_3": float(a3), "P7_item_ratio": float(a3 / a01)}
+    out = {"P7_item_adv_0_1": float(a01), "P7_item_adv_3": float(a3), "P7_item_ratio": float(a3 / a01),
+           # D0041: the band a3 <= .20 a01 as the linear contrast it is; the ratio divides by drift when a01 is near 0
+           "P7_item_excess": float(a3 - BANDS["P7_item_ratio"][1] * a01)}
     # (b) domain level estimated L school days before, on first exposures to maths items in year 2
     # The level is item-adjusted (mean of correct minus the item's mean), as the real study's level was
     # model-based; raw accuracy is confounded with curriculum position (v0 harness fix, see README).
@@ -1095,6 +1097,27 @@ def lc_levels(lg, w):
 def arms(b, seed):
     rng = np.random.default_rng(seed)
     return rng.random(W.N_LEARNERS) < 0.5
+
+
+def ld_paired(w):
+    """LD_high on a paired design (D0041): every learner practises the high-success component in recall ('cr') on one
+    branch and recognition ('mc') on an identical copy, then both run the same five days and sit form 6104. The copies
+    share their state (common random numbers), so the per-learner difference carries little of the between-learner
+    variance: SE about .011 against LD_high's .052. Scaled by the pooled SD of the two copies' scores."""
+    hi = W.comp(W.MATHS, 2)
+    every = np.arange(W.N_LEARNERS)
+    t = {}
+    for fmt in ("cr", "mc"):
+        b = W.branch(w)
+        for _ in range(6):
+            W.attempt(b, every, W.MATHS, np.full(len(every), hi), np.full(len(every), -1), **_no_help(),
+                      cued=np.ones(len(every), bool), fmt=fmt, log=False)
+        for _ in range(5):
+            W.school_day(b)
+        t[fmt] = W.test_score(b, W.MATHS, comps=[hi], select=False, form=6104)
+    diff = t["cr"] - t["mc"]
+    sd = float(np.sqrt((t["cr"].var(ddof=1) + t["mc"].var(ddof=1)) / 2))
+    return {"LD_high_paired": float(diff.mean() / sd), "LD_high_paired_se": float(diff.std(ddof=1) / np.sqrt(len(diff)) / sd)}
 
 
 def ld_practice(w):
@@ -2352,6 +2375,7 @@ def main():
         if day == 300:
             r.update(n2_board(w, pre_maths))
             r.update(ld_practice(w))
+            r.update(ld_paired(w))
             r.update(le_transfer(w))
             r.update(tf_tg(w))
             r.update(il_interleaving(w))

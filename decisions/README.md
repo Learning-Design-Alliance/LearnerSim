@@ -49,3 +49,4 @@ line saying which record replaces it.
 | [D0038](D0038-harness-1101-1104-default.md) | The reviewed harnesses HARNESS_1101 (C4S, LA, EE1) and HARNESS_1104 (LC, Z1) are the default |
 | [D0039](D0039-nwi-pooled-n1-rounding.md) | NWi_wicked_pooled beside NWi_wicked; practice_game rounds half up |
 | [D0040](D0040-band-review-label-by-author.md) | The pull request's author adds the band-review label once a band review is linked |
+| [D0041](D0041-angle-excess-paired-keys.md) | Well-defined keys beside BF2_ratio, DC3_far_ratio, P7_item_ratio and LD_high (angles, a linear excess, a paired design) |
