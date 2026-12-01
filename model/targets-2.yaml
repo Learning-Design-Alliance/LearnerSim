@@ -2263,15 +2263,32 @@ entries:
     citation_pointer_before: unspecified
   wiki: {pending: ingest}
   estimand:
-    population_age: unspecified
-    unit: unspecified
-    instrument: unspecified
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    population_age: '162 children ''aged from 5 to 9'', 9 dropped (Rule 0); 153 continued: kindergarten M = 66.6
+      months, grades 1-2 M = 82.9 months, grades 3-4 M = 112.0 months (Method, Subjects, p. 1366)'
+    unit: 'Child (one member per dyad retained for analysis, chosen at random) for t-tests; dyad for Table 2 counts
+      (p. 1368, 1374)'
+    instrument: 'Siegler-type balance beam, 14 problems; child assigned to rule 0-6 from predictions and
+      justifications; >= 13 of 14 consistent (p. 1367-1368)'
+    reliability: 'Interrater rule assignment 89.9% (pretest), 94.8% (treatment), 96.3% (first posttest), 94.8% (second
+      posttest); consistent rules 97.7%, inconsistent 88.7%, Rule 1 76.7% (p. 1368-1369)'
+    timing_lag: 'Treatment 2-12 days after pretest (M 3.87); first posttest M = 2.68 days after treatment; second
+      posttest >= 4 weeks later (M = 32.65 days, range 28-47); analyses focus on the second posttest (p. 1368-1370)'
+    contrast: 'Equal-rule dyads vs unequal-rule dyads (less / more competent partner) vs no partner; discuss to
+      agreement, no feedback (abstract; p. 1368)'
+    controls: 'ANCOVA with pretest as covariate, gender and age group (p. 1370); pairs same gender and class, <= 2
+      rules apart'
+    estimator: 'Mean rule change (second posttest - pretest) with dependent t-tests: equal-rule group M = -0.37, SD =
+      0.83, t(18) = -1.93, p < .07 (p. 1371). Dyad outcomes Table 2 (p. 1374): equal consistent dyads both down 1, one
+      down 1, both stay 7, both up 2 (n = 11); equal inconsistent both down 4, one down 1, both stay 2, both up 1 (n =
+      8). Abstract: ''regression in thinking was as likely a consequence as improvement''.'
+    observed_or_latent: 'Observed rule level (coded)'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
   harness:
     statistic: unspecified
     function: patterns.m1_m2_discussion
@@ -3760,14 +3777,28 @@ entries:
   wiki: {pending: ingest}
   estimand:
     population_age: Dutch 12–14-year-olds
-    unit: unspecified
+    unit: 'Classroom: proportion of isolates per classroom, 54 classrooms, mean size 21.27 (SD 4.69), 1,144 students
+      (2018, p. 6; Table 1, p. 8).'
     instrument: self-report (catalogue code SR (nominations))
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'not reported in the source: not reported (searched: 2018 Measures, Results). Data handling: 30
+      students who named (almost) everyone had their outgoing nominations recoded as missing; 35 students absent at
+      the December assessment (2018, p. 6).'
+    timing_lag: 'Network measured December 2011 (2018, p. 6), one time point; no lag for the isolate count.'
+    contrast: 'Distribution across classrooms; no contrast.'
+    controls: 'none for the descriptive statistic.'
+    estimator: 'Proportion of isolates = isolates / classroom size. Across 54 classrooms: "ranged from 0 to .50 (M =
+      .06, SD = .09), where .50 was an outlier (it was followed by value .31)"; "In many networks (22 of the 54
+      classrooms), however, no one was excluded from help relations" (2018, Results, p. 9; Table 1, p. 8). Students:
+      "61 isolates in the sample (5.4%), spread out over 32 classrooms" (p. 11). Cluster means .05, .02, .27 (p.
+      12-13).'
+    observed_or_latent: 'observed (from nominations).'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
   harness:
     statistic: unspecified
     function: patterns.m4_help_network
@@ -7177,14 +7208,33 @@ entries:
   wiki: {pending: unpublished}
   estimand:
     population_age: XES3G5M Chinese primary maths; Eedi English pupils, median age 13; ASSISTments Massachusetts middle school
-    unit: unspecified
+    unit: 'A cold attempt: an attempt whose skills the learner has never attempted, excluding the learner''s first
+      attempt. Measured on TEST learners (20% by hash). TEST cold attempts: 200,000 / 23,678 / 116,573. In Eedi
+      "first" means first in last-answer order (graph-state README, Data).'
     instrument: observation or log (catalogue code Obs (logs))
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'not reported in the source: Not applicable or not reported. The outcome is a held-out predictive log
+      loss; intervals are 95% percentile intervals over 200 learner bootstraps (README, Variants).'
+    timing_lag: 'The forecast for the next attempt, at a learner''s first encounter with a skill (one-step-ahead).'
+    contrast: 'Log loss of C0 (the engine''s calibrated independent Beta per skill) minus log loss of the coupled
+      variant, in nats per cold attempt. C2 (full low-rank covariance): XES3G5M +0.0457 [+0.0424, +0.0486],
+      ASSISTments +0.0473 [+0.0423, +0.0533], Eedi +0.0672 [+0.0634, +0.0711]. C2g (one general factor): +0.0433,
+      +0.0470, +0.0666 (README M1 table). Under moment matching (filter-recheck README l.152-160): C2 +0.0481 /
+      +0.0462 / +0.0691; C2g +0.0447 / +0.0461 / +0.0679. Eedi aged 8-11, C2: +0.0625 [+0.0598, +0.0655] (README "Ages
+      8-11").'
+    controls: 'C2-diag (the same filter without coupling): +0.0001 / +0.0151 / +0.0016. C2-shuf (skill labels
+      deranged): +0.0382 / +0.0457 / +0.0621. The practice term is zero on cold attempts. A TRAIN/TEST learner split
+      (README M1, Variants).'
+    estimator: 'Mean over TEST cold attempts of the difference in log loss (C0 minus variant), with a 95% bootstrap
+      over learners (200).'
+    observed_or_latent: 'Observed: held-out predictive log loss on real responses. The states compared are latent
+      model states.'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
   harness:
     statistic: unspecified
     function: patterns.p1_cold_nodes
@@ -10682,15 +10732,31 @@ entries:
     citation_pointer_before: unspecified
   wiki: {pending: unpublished}
   estimand:
-    population_age: unspecified
-    unit: unspecified
-    instrument: unspecified
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    population_age: 'XES3G5M (TAL Education) Chinese primary maths; grade ''UNVERIFIED'' in the repository''s own
+      notes; ages not reported in the exposure study (searched README, docstring). KT/curve sample: learners with
+      sha256(uid) even, 2,739,000 attempts, 9,013 learners (the programme''s internal analysis).'
+    unit: 'Attempt (learner x item), TRAIN learners; learner-clustered sandwich SEs (docstring (c))'
+    instrument: 'Correctness of attempts on XES3G5M maths items (0/1), skills = expert leaf KCs (docstring)'
+    reliability: 'not reported in the source: not reported (searched docstring, README); floor: item-rung slopes
+      attenuated 13-19% (README)'
+    timing_lag: 'Time since the latest same-item exposure in bins: <1, 1-3, 3-10, 10-30 min, 30 min-2 h, 2-8, 8-24 h,
+      1-3 days, 3-7, 7-30, >30 days (docstring (c); README table)'
+    contrast: 'Item gain G(t): attempts at lag t since last same-item exposure vs attempts with no item-rung prior
+      (docstring: ''reference: no item-rung prior'')'
+    controls: 'Item offset, intercept, U (overall prior successes/failures), log1p successes and failures at item and
+      skill rung, SPACING, plus seen_skill, rec_skill (docstring (c), forgetting item)'
+    estimator: 'Logistic regression with lag dummies; logit gain per bin. XES3G5M item column: 8-24 h
+      +0.5663721105943738, 1-3 days +0.1324050957322567, 3-7 days -0.2104486769640959; first bin (<1 min)
+      +1.212906578253671; skill column 1-3 days -0.03, 8-24 h -0.01 (README; the programme''s internal analysis).
+      Exponential half-life 13.948 h [9.74, 18.75]. No ratio is printed in the source.'
+    observed_or_latent: 'Observed (regression on observed correctness, logit scale)'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    filled: [population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
   harness:
     statistic: unspecified
     function: patterns.p7_memory

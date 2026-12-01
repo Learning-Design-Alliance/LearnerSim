@@ -6099,14 +6099,26 @@ entries:
   wiki: {pending: ingest}
   estimand:
     population_age: Turkish high school, grades 9–11
-    unit: unspecified
+    unit: 'Student x session (four 90-min sessions); Observations 2,848 (Table 1). Randomised unit: classroom ("SEs
+      are clustered at the classroom level (which is the unit of randomization)", Eq. 1 text).'
     instrument: test (catalogue code T)
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'not reported in the source: not reported in the main text (searched: main text; rubric details are
+      in SI Appendix A.5, not read). Graders balanced across arms; grader fixed effects in the model.'
+    timing_lag: 'Same session: exam is the third part of the same 90-min session, after a whole-class review of the
+      practice answers (study design). No delayed test ("we focus on short-term outcomes", Discussion).'
+    contrast: 'GPT Tutor arm (GPT-4 with teacher-designed hints, solutions in the prompt, instructed not to give
+      answers) vs control (textbook and notes, no devices), intention to treat.'
+    controls: 'Previous-year normalized GPA; session, grader, grade-level and teacher fixed effects (Eq. 1).'
+    estimator: 'OLS on normalized exam grade, ITT, classroom-clustered HC1 SEs. GPT Tutor: -0.004 (0.013), not
+      significant; control mean 0.321, SD 0.277 (Table 1, column 2). GPT Base: -0.054 (0.022), p < .05.'
+    observed_or_latent: 'observed (graded exam score).'
+  estimand_audit:
+    by: 'blind source audit, 1 Dec 2026 (four readers who did not see the registry''s estimand, harness or any
+      model output; compared with the registry afterwards)'
+    coder: 'model (agent readers); reference none (no human check), so read at lowered confidence'
+    read_level: PARTIAL
+    filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
   harness:
     statistic: unspecified
     function: unspecified
