@@ -3925,7 +3925,8 @@ def practice_game(w: World, committed_share: float, days: int | None = None, rng
     committed = np.zeros(n, bool)
     for c in np.unique(w.cls):
         m = np.flatnonzero(w.cls == c)
-        committed[rng.choice(m, int(round(committed_share * len(m))), replace=False)] = True
+        # D0039: round half up (Python's round sends 2.5 to 2, so C = .10 committed 2 of 25, 8%, not 3)
+        committed[rng.choice(m, int(np.floor(committed_share * len(m) + 0.5)), replace=False)] = True
     use = committed.astype(int)
     mem = np.zeros((n, MEMORY), int)
     for t in range(days * 4):

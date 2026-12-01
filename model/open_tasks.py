@@ -127,6 +127,16 @@ def logistic_fit(x, y, iters=50):
     return beta
 
 
+def rater_components(scores):
+    """(ms_e, var_p) of a learners x raters score matrix (one facet, crossed): the pieces raters_needed divides."""
+    n, r = scores.shape
+    pm, rm, gm = scores.mean(1), scores.mean(0), scores.mean()
+    ms_p = r * ((pm - gm) ** 2).sum() / (n - 1)
+    resid = scores - pm[:, None] - rm[None, :] + gm
+    ms_e = (resid ** 2).sum() / ((n - 1) * (r - 1))
+    return ms_e, (ms_p - ms_e) / r
+
+
 def raters_needed(scores):
     """Raters needed for G >= .80 from a learners x raters score matrix (one facet, crossed)."""
     n, r = scores.shape
@@ -143,11 +153,12 @@ def run(w, seed):
     st = learner_state(w, seed)
     out = {}
     # NW-a and NW-i: wicked tasks from random starts
-    hits, finals_w, finals_s = [], [], []
+    hits, finals_w, finals_s, finals_all = [], [], [], []
     for t in range(4):
         land = landscape(rng, 3, 3)
         X, best, nh, _ = search(st, land, rng)
         hits.append(nh)
+        finals_all.append((land, X))
         if t == 0:
             finals_w = (land, X)
     h = np.mean(hits, 0)
@@ -157,6 +168,18 @@ def run(w, seed):
     land, X = finals_w
     sc = values(land, X) @ raters.T + rng.normal(scale=RATER_SD, size=(len(X), 10))
     out["NWi_wicked"] = raters_needed(sc)
+    # D0039: the same quantity pooled over all four wicked landscapes already searched and 50 ten-rater panels each,
+    # as the ratio of summed components, on its own stream so no other key moves. NWi_wicked reads one landscape and
+    # one panel, which set most of its run-to-run variance (untrusted-emulator investigation, 1 Dec 2026).
+    prng = np.random.default_rng(seed + 6499)
+    se_, vp_ = 0.0, 0.0
+    for land_, X_ in finals_all:
+        v_ = values(land_, X_)
+        for _ in range(50):
+            rt_ = prng.dirichlet(np.full(3, RATER_ALPHA), size=10)
+            e_, p_ = rater_components(v_ @ rt_.T + prng.normal(scale=RATER_SD, size=(len(X_), 10)))
+            se_, vp_ = se_ + e_, vp_ + p_
+    out["NWi_wicked_pooled"] = float(4 * se_ / vp_) if vp_ > 1e-12 else float("nan")
     land1 = landscape(rng, 1, 0)
     X1, _, _, _ = search(st, land1, rng)
     sc1 = values(land1, X1) @ np.ones((1, 10)) + rng.normal(scale=RATER_SD, size=(len(X1), 10))
