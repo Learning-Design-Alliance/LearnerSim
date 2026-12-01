@@ -439,14 +439,18 @@ little. The fields to show a target's progress already exist in `targets.yaml`; 
 | T1 estimand stated | what the study measured is written down: all nine estimand fields (population and age, unit, instrument, reliability, timing and lag, contrast, controls, estimator, observed or latent) are established, or carried by a valid assumption; `unspecified` does not count | `estimand` (`target_registry.py` `ESTIMAND`) |
 | T2 graded | two graders who have seen no model output have graded each clause from the source alone | `clauses[].grades`, `status: in-force` |
 | T3 mapped | the simulator statistic computes the same thing, field by field, or each difference is converted or declared | `provisional: false` |
-| T4 firm | every clause the band tests is graded firm, on a band that excludes "no effect" | `clauses[].role: acceptance` |
-| T6 discriminating | switching some component models off moves it and switching others off does not, so it can tell them apart | `discriminating` |
+| T4 discriminating | switching some component models off moves it and switching others off does not, so it can tell them apart | `discriminating` |
 
 Three things sit beside the ladder rather than on it:
-- **Age** is a lever, not a rung (maintainer decision, 1 Dec 2026; T5 "on-age" is retired, and the other rung names are
-  kept so their labels and earlier records hold). The simulator can be run at the source's ages (`world.AGE_CYCLES`),
-  so a target is read at the ages its estimand records instead of having to match one simulated age. `age_status`
-  stays as information.
+- **Age** is a lever, not a rung (maintainer decision, 1 Dec 2026; T5 "on-age" is retired). The simulator can be run
+  at the source's ages (`world.AGE_CYCLES`), so a target is read at the ages its estimand records instead of having to
+  match one simulated age. `age_status` stays as information.
+- **Firmness** is uncertainty, not a rung (maintainer decision, 1 Dec 2026; "T4 firm" is retired, and "discriminating",
+  formerly T6, is now T4, so the ladder has no gaps). Most education research is graded soft, and the gate left one
+  target above T3. `firmness()` reports each target as firm (every clause the band tests graded firm, `clauses[].role:
+  acceptance`) or soft; a reading carries a soft grade as added uncertainty and reports whether each finding survives
+  without the soft targets. A finding that rests on soft targets alone is reported as a question for the field, not
+  as a result. Ladder records written before this name no rungs and are read with the old six.
 - **Role** (tuned, held-out or diagnostic) is what a target is used for, set before any fit. Only a held-out target can
   test anything; a tuned one has been used to set constants.
 - **Corrections** to a target are work items: noticed, triaged, fixed, staged, then applied at the next registration.
@@ -613,7 +617,7 @@ Proposals, not adopted. Each names the drift or cost it answers.
     rung, and `mechanisms_registry.py --check` warns when the evidence exists but the rung was not updated (§5).
 11. *Built 10 Nov: the state-estimator benchmark §6.3.* **Use the spent-data bank for generalisation.** Leave-one-dataset-out development and results reported across the
     whole bank (§5.8).
-12. *Built 10 Nov: `target_registry.py --ladder`, shown by the pre-commit hook when targets change.* **A target ladder.** `target_registry.py --ladder` prints each target's rung (T0–T6, §5.9) and the count at each,
+12. *Built 10 Nov: `target_registry.py --ladder`, shown by the pre-commit hook when targets change.* **A target ladder.** `target_registry.py --ladder` prints each target's rung (T0–T4, §5.9) and the count at each,
     so a target's progress, and the programme's stock of firm tests, is visible beside the component ladder.
 13. **Every finding reaches what it bears on.** *Adopted 10 Nov: `findings.yaml` and its checker; not yet in
     the pre-commit hook.* A study's verdict that bears on a component model, target or constant
