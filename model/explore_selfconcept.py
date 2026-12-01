@@ -67,6 +67,13 @@ def grades(w, year):
     return {"acc": acc, "grade": z(base + np.sqrt(noise_var) * g_rng.standard_normal(acc.shape))}
 
 
+def _angle(num, den, lo):
+    """atan2(num, den) wrapped to [lo, lo + 2 pi) (D0041). tan of it is num / den wherever den > 0, and it is continuous
+    through den = 0, so a ratio band (r1, r2) on a positive denominator is the band (atan r1, atan r2) here. The cut (the
+    ray at angle lo) lies where neither the source nor the runs go."""
+    return float((np.arctan2(num, den) - lo) % (2 * np.pi) + lo)
+
+
 def stats(tests, sc, cls):
     out = {}
     near, far, match, ratio_n, ratio_f = [], [], [], [], []
@@ -79,6 +86,9 @@ def stats(tests, sc, cls):
     out.update({"DC_match": float(np.mean(match)), "DC1_near": float(np.mean(near)), "DC2_far": float(np.mean(far)),
                 "DC2_gap": float(np.mean(near) - np.mean(far)), "DC3_near_ratio": float(np.mean(ratio_n)),
                 "DC3_far_ratio": float(np.mean(ratio_f))})
+    # D0041: DC3_far_ratio averages per-domain ratios whose denominator (the matching path) crosses 0 where V8E4_ES < 0,
+    # so one domain can send it anywhere. The angle of the mean far path against the mean matching path has no pole.
+    out["DC3_far_angle"] = _angle(float(np.mean(far)), float(np.mean(match)), -0.75 * np.pi)
     R = np.corrcoef(sc.T)
     near_r = [R[T.index(d), T.index(W.FAMILY[d])] for d in T]
     far_r = [R[i, j] for i in range(len(T)) for j in range(len(T)) if i < j and T[j] != W.FAMILY[T[i]]]
@@ -90,6 +100,8 @@ def stats(tests, sc, cls):
         c = ols(sc[:, j], np.column_stack([tests[:, j], cm]))
         ind.append(c[0]); ctx.append(c[1])
     out.update({"BF1_context": float(np.mean(ctx)), "BF2_ratio": float(np.mean(ctx) / np.mean(ind))})
+    # D0041: BF2_ratio's denominator (the individual coefficient) crosses 0 where V8E4_ES < 0; report it, and the angle
+    out.update({"BF_ind": float(np.mean(ind)), "BF2_angle": _angle(float(np.mean(ctx)), float(np.mean(ind)), -1.25 * np.pi)})
     jm, jv = T.index(W.MATHS), T.index(W.VERBAL)
     fit = np.column_stack([np.ones(len(sc)), tests[:, [jm, jv]]]) @ np.r_[0, ols(sc[:, jm], tests[:, [jm, jv]])]
     out["R2_maths"] = float(1 - ((sc[:, jm] - fit) ** 2).mean() / sc[:, jm].var())
