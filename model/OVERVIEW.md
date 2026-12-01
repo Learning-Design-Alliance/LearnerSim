@@ -440,10 +440,13 @@ little. The fields to show a target's progress already exist in `targets.yaml`; 
 | T2 graded | two graders who have seen no model output have graded each clause from the source alone | `clauses[].grades`, `status: in-force` |
 | T3 mapped | the simulator statistic computes the same thing, field by field, or each difference is converted or declared | `provisional: false` |
 | T4 firm | every clause the band tests is graded firm, on a band that excludes "no effect" | `clauses[].role: acceptance` |
-| T5 on-age | the study's learners match the ages the model simulates | `age_status: ON` |
 | T6 discriminating | switching some component models off moves it and switching others off does not, so it can tell them apart | `discriminating` |
 
-Two things sit beside the ladder rather than on it:
+Three things sit beside the ladder rather than on it:
+- **Age** is a lever, not a rung (maintainer decision, 1 Dec 2026; T5 "on-age" is retired, and the other rung names are
+  kept so their labels and earlier records hold). The simulator can be run at the source's ages (`world.AGE_CYCLES`),
+  so a target is read at the ages its estimand records instead of having to match one simulated age. `age_status`
+  stays as information.
 - **Role** (tuned, held-out or diagnostic) is what a target is used for, set before any fit. Only a held-out target can
   test anything; a tuned one has been used to set constants.
 - **Corrections** to a target are work items: noticed, triaged, fixed, staged, then applied at the next registration.

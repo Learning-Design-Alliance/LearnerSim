@@ -143,11 +143,8 @@ def target_issues() -> list:
                         "labels": ["kind:target", "kind:target-fingerprint", "ladder:T6"],
                         "template": "rung-c4-data-test.yml", "discriminating": disc,
                         "basis": short((e.get("discriminating") or {}).get("basis"), 200), **base})
-        age = e.get("age_status")
-        if age != "ON":
-            out.append({"id": f"target-age/{k}", "kind": "target-age", "title": f"{k}: source is {age or 'unknown'} for age",
-                        "labels": ["kind:target", "kind:target-age", "ladder:T5"], "template": "add-source.yml",
-                        "age_status": age, "age_note": short(e.get("age_note"), 200), "source": cite, **base})
+        # no target-age issue: age is a lever, not a rung (T5 retired, 1 Dec 2026); a source's ages are part of its
+        # estimand, which the target-estimand issue above already asks for
     return out
 
 

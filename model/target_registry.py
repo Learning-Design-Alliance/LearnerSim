@@ -1104,7 +1104,10 @@ def dump(reg: dict, path=REGISTRY):
     Path(path).write_text(head + body)
 
 
-LADDER = ("T0 sourced", "T1 estimand stated", "T2 graded", "T3 mapped", "T4 firm", "T5 on-age", "T6 discriminating")
+# T5 on-age is retired (maintainer decision, 1 Dec 2026): age is a lever, not a rung. The simulator can be run at a
+# source's ages (world.AGE_CYCLES), so a target is read at the ages its estimand records rather than required to match
+# one simulated age. The other rung names are kept, so ladder:T6 labels and earlier records still mean what they meant.
+LADDER = ("T0 sourced", "T1 estimand stated", "T2 graded", "T3 mapped", "T4 firm", "T6 discriminating")
 _BAND_CLAUSES = ("dir", "size", "no-effect")
 
 
@@ -1135,7 +1138,6 @@ def ladder_rungs(e: dict) -> list:
             bool(cl) and all(c.get("status") == "in-force" for c in cl),
             e.get("provisional") is False,
             bool(band) and all(c.get("role") == "acceptance" for c in band),
-            e.get("age_status") == "ON",
             (e.get("discriminating") or {}).get("value") == "yes"]
 
 
