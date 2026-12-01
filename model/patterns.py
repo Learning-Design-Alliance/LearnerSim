@@ -374,7 +374,10 @@ def p7_memory(lg):
     m = (lg["comp"] >= 0)
     i, it, day, y, k = (lg["learner"][m].astype(np.int64), lg["item"][m].astype(np.int64), lg["day"][m].astype(np.int64),
                         lg["correct"][m].astype(float), lg["comp"][m].astype(np.int64))
-    cal = day + 2 * (day // 5)
+    # calendar days, as world.calendar counts them: weekends and the summer break (1 Dec 2026: this harness had its own
+    # clock with no summer term, so an item repeated across the break, Friday of day 179 to Monday of day 180, counted
+    # as a 3-day lag instead of 87 and entered the short-lag bins)
+    cal = day + 2 * (day // 5) + np.where(day >= W.SUMMER_AT, W.SUMMER_DAYS, 0)
     order = np.lexsort((np.arange(len(y)), cal, it, i))
     i, it, cal, y, k, day = i[order], it[order], cal[order], y[order], k[order], day[order]
     prev_same = np.r_[False, (i[1:] == i[:-1]) & (it[1:] == it[:-1])]
