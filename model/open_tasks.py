@@ -181,7 +181,10 @@ def run(w, seed):
     fp, fa = np.concatenate(found[True]).astype(float), np.concatenate(found[False]).astype(float)
     zp, za = np.concatenate(zs[True]), np.concatenate(zs[False])
     bp, ba = logistic_fit(zp, fp), logistic_fit(za, fa)
-    out["NWc_gap_sd"] = float((ba[0] - bp[0]) / bp[1]) if bp[1] > 1e-6 else float("inf")
+    # Undefined, not infinite, when the entrenched arm's logistic slope is not positive: the gap is read in units of that
+    # slope (SD of z per logit), so a flat or reversed slope gives no scale. It was inf in 868 of 2,328 wave-1 runs (37%),
+    # the only statistic ever infinite there; NaN is how every other statistic says "undefined", and the emulators drop it.
+    out["NWc_gap_sd"] = float((ba[0] - bp[0]) / bp[1]) if bp[1] > 1e-6 else float("nan")
     out["NWc_find_present"], out["NWc_find_absent"] = float(fp.mean()), float(fa.mean())
     topp, topa = zp >= np.quantile(zp, 0.9), za >= np.quantile(za, 0.9)
     out["NWc_ratio_all"] = float(fp.mean() / max(fa.mean(), 1e-9))
