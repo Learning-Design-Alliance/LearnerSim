@@ -611,8 +611,6 @@ def g1_reported(g_start, post):
         g = g_start[:, j]
         rho = GOAL_REL[j]
         out["G1R_" + name] = corr(g + rng.normal(scale=g.std() * np.sqrt((1 - rho) / rho), size=len(g)), post)
-        # D0039: the expected observed correlation at reliability rho, without the one injected noise draw
-        out["G1R_" + name + "_exp"] = corr(g, post) * float(np.sqrt(rho))
     return out
 
 def readout(x, rel, rng):
