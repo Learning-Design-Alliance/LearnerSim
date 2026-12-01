@@ -107,12 +107,7 @@
    "description": "target ladder: estimand stated"
   },
   {
-   "name": "ladder:T5",
-   "color": "0e8a16",
-   "description": "target ladder: on-age"
-  },
-  {
-   "name": "ladder:T6",
+   "name": "ladder:T4",
    "color": "0e8a16",
    "description": "target ladder: discriminating"
   },

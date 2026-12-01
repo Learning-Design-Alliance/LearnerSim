@@ -140,7 +140,7 @@ def target_issues() -> list:
         if disc != "yes":
             out.append({"id": f"target-fingerprint/{k}", "kind": "target-fingerprint",
                         "title": f"{k}: no ablation singles it out",
-                        "labels": ["kind:target", "kind:target-fingerprint", "ladder:T6"],
+                        "labels": ["kind:target", "kind:target-fingerprint", "ladder:T4"],
                         "template": "rung-c4-data-test.yml", "discriminating": disc,
                         "basis": short((e.get("discriminating") or {}).get("basis"), 200), **base})
         # no target-age issue: age is a lever, not a rung (T5 retired, 1 Dec 2026); a source's ages are part of its

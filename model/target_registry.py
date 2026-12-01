@@ -32,7 +32,7 @@ it was fitted to (score.apply_target_registry, on when a registration's Spec set
                                                moves them into targets.current()
                                                Draft rows (targets.STAGED_DRAFT_1) carry `effective: draft`:
                                                checked like any row, never held-out, read by no scorer
-    python3 target_registry.py --ladder        each target's rung on the target ladder (T0 sourced .. T6
+    python3 target_registry.py --ladder        each target's rung on the target ladder (T0 sourced .. T4
                                                discriminating, OVERVIEW.md §5.9) and the count reaching each rung
     python3 target_registry.py --ladder --record   also append it to out/ledger/target-ladder.ndjson if it changed
                                                (a working note not in this repository records it on every rebuild and shows the change)
@@ -1104,10 +1104,13 @@ def dump(reg: dict, path=REGISTRY):
     Path(path).write_text(head + body)
 
 
-# T5 on-age is retired (maintainer decision, 1 Dec 2026): age is a lever, not a rung. The simulator can be run at a
-# source's ages (world.AGE_CYCLES), so a target is read at the ages its estimand records rather than required to match
-# one simulated age. The other rung names are kept, so ladder:T6 labels and earlier records still mean what they meant.
-LADDER = ("T0 sourced", "T1 estimand stated", "T2 graded", "T3 mapped", "T4 firm", "T6 discriminating")
+# The ladder has no gaps (maintainer decisions, 1 Dec 2026). T5 on-age is retired: age is a lever, not a rung (the
+# simulator runs at a source's ages, world.AGE_CYCLES). Firmness is off the ladder: most education research is graded
+# soft, and a gate on it left one target above T3. It is reported beside the ladder (firmness()) and carried as
+# uncertainty in the reading. Discriminating, formerly T6, is now T4; records written before this carry no `rungs` list
+# and are read with the old six rungs (LADDER_V1).
+LADDER = ("T0 sourced", "T1 estimand stated", "T2 graded", "T3 mapped", "T4 discriminating")
+LADDER_V1 = ("T0 sourced", "T1 estimand stated", "T2 graded", "T3 mapped", "T4 firm", "T6 discriminating")
 _BAND_CLAUSES = ("dir", "size", "no-effect")
 
 
@@ -1132,13 +1135,20 @@ def ladder_rungs(e: dict) -> list:
     """Which of the target ladder's conditions a target meets (OVERVIEW.md §5.9), in rung order. Each rung needs the
     ones before it; ladder_rung() reads the highest consecutive one. T1 needs every estimand field (estimand_stated)."""
     cl = e.get("clauses") or []
-    band = [c for c in cl if str(c.get("id", "")).split(".")[-1] in _BAND_CLAUSES] or cl
     return [bool((e.get("source") or {}).get("citation")),
             estimand_stated(e),
             bool(cl) and all(c.get("status") == "in-force" for c in cl),
             e.get("provisional") is False,
-            bool(band) and all(c.get("role") == "acceptance" for c in band),
             (e.get("discriminating") or {}).get("value") == "yes"]
+
+
+def firmness(e: dict) -> str:
+    """Beside the ladder, not on it: `firm` when every clause the band tests is graded firm (`role: acceptance`),
+    otherwise `soft`. A soft target still counts; the reading carries its grade as uncertainty and reports whether a
+    finding survives without it."""
+    cl = e.get("clauses") or []
+    band = [c for c in cl if str(c.get("id", "")).split(".")[-1] in _BAND_CLAUSES] or cl
+    return "firm" if band and all(c.get("role") == "acceptance" for c in band) else "soft"
 
 
 def ladder_rung(e: dict) -> int:
@@ -1158,7 +1168,7 @@ def ladder_counts(reg: dict) -> dict:
     """The ladder as data: count reaching each rung, held-out count reaching each, and each target's rung index."""
     ents = entries(reg)
     rung = {k: ladder_rung(e) for k, e in ents.items()}
-    return {"targets": len(ents),
+    return {"targets": len(ents), "rungs": list(LADDER),
             "reach": [sum(1 for r in rung.values() if r >= i) for i in range(len(LADDER))],
             "reach_held_out": [sum(1 for k, r in rung.items() if r >= i and ents[k].get("role") == "held-out")
                                for i in range(len(LADDER))],
@@ -1192,6 +1202,15 @@ def ladder_moves(cur: dict, last: dict | None) -> list[str]:
         return []
     out = []
     a, b = last.get("rung", {}), cur["rung"]
+    old = tuple(last.get("rungs") or LADDER_V1)
+    if old != LADDER:  # the rungs themselves changed: compare by name, not by index
+        names = [n.split(" ", 1)[1] for n in LADDER]  # matched by meaning: old "T6 discriminating" is now T4
+
+        def carry(r):  # an old rung that no longer exists reads as the highest surviving rung below it
+            while r >= 0 and old[r].split(" ", 1)[1] not in names:
+                r -= 1
+            return names.index(old[r].split(" ", 1)[1]) if r >= 0 else -1
+        a = {k: carry(r) for k, r in a.items()}
     for k in sorted(set(a) | set(b)):
         if k not in a:
             out.append(f"{k} added at {LADDER[b[k]] if b[k] >= 0 else 'none'}")
@@ -1211,6 +1230,10 @@ def ladder(reg: dict) -> str:
         n = sum(1 for r in rung.values() if r >= i)
         h = sum(1 for k, r in rung.items() if r >= i and ents[k].get("role") == "held-out")
         out.append(f"  {name:22} {n:4d} reach it  ({h} held-out)")
+    top = [k for k, r in rung.items() if r == len(LADDER) - 1]
+    nf = sum(1 for k in top if firmness(ents[k]) == "firm")
+    out.append(f"beside the ladder: of the {len(top)} at {LADDER[-1].split()[0]}, {nf} firm and {len(top) - nf} soft "
+               "(firmness is carried as uncertainty, not gated)")
     gaps = collections.Counter(f for e in ents.values() for f in estimand_unstated(e))
     if gaps:
         out.append("estimand fields not yet established (targets missing each; T1 needs all of "
