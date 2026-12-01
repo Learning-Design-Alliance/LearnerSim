@@ -97,8 +97,8 @@ most probable form in its family.
 - **No change to a model output without saying so.** A new mechanism sits behind a switch that is off by default and
   leaves the fast tier byte-identical. A change meant to move the reference says why, regenerates it in the same
   commit, and is a release-base change that waits for the monthly validation and a D-record.
-- **No band, target or check edit without a band review**, linked from the pull request; a maintainer adds the
-  `band-review` label. A band edited to make a model pass is the failure this rule exists for.
+- **No band, target or check edit without a band review**, linked from the pull request; once it is linked, the
+  pull request's author adds the `band-review` label (D0040; it was the maintainer before). A band edited to make a model pass is the failure this rule exists for.
 - **The study rules.** Check the detection floor before reading any real number (plant a known effect in data shaped
   like the real data and confirm the instrument finds it). Check positivity before fitting ("unanswerable" is an
   answer; "null" is not the same answer). Controls are family-matched and deranged, and the size of what they control

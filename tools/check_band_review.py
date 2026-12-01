@@ -2,7 +2,7 @@
 """Fail a pull request that edits a band, a target or a fast-tier check without the `band-review` label.
 
 A band is what a model output is judged against, so moving one can make any model look right. The rule (D0028): a
-pull request that changes any of the guarded things below carries the label `band-review`, which a maintainer adds
+pull request that changes any of the guarded things below carries the label `band-review`, which the pull request's author adds (D0040; a maintainer before)
 once a band review is linked from the pull request (the pull request template asks for the link). The label is the
 reviewer's statement that the review exists; the check only reads it.
 
@@ -121,7 +121,7 @@ def main() -> int:
         return 0
     if changes and LABEL not in labels:
         print(f"check_band_review: FAILED: {len(changes)} guarded change(s) and no '{LABEL}' label. Link the band "
-              f"review in the pull request; a maintainer adds the label (CONTRIBUTING.md, D0028)")
+              f"review in the pull request; its author then adds the label (CONTRIBUTING.md, D0028, D0040)")
         return 1
     print(f"check_band_review: passed ({len(changes)} guarded change(s)"
           + (f", labelled '{LABEL}')" if changes else ")"))

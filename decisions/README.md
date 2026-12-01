@@ -47,3 +47,4 @@ line saying which record replaces it.
 | [D0036](D0036-carry-over-switch.md) | A switch for carry-over of past learning conditions (COND_LEVEL, CARRY_KAPPA, CARRY_TAU; off) |
 | [D0037](D0037-attendance-switch.md) | A switch for missed school days (ABSENT_DAYS; off) |
 | [D0038](D0038-harness-1101-1104-default.md) | The reviewed harnesses HARNESS_1101 (C4S, LA, EE1) and HARNESS_1104 (LC, Z1) are the default |
+| [D0040](D0040-band-review-label-by-author.md) | The pull request's author adds the band-review label once a band review is linked |
