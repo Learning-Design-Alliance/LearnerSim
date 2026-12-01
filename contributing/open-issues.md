@@ -6,7 +6,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 |---|---:|---|
 | [Help a mechanism climb a rung](#mechanism-rung) | 31 | per rung (`rung-c*.yml`) |
 | [Source a constant](#unsourced-constant) | 176 | `add-source.yml` |
-| [Fill a target's estimand (T1)](#target-estimand) | 6 | `add-source.yml` |
+| [Fill a target's estimand (T1)](#target-estimand) | 4 | `add-source.yml` |
 | [Give a target a fingerprint](#target-fingerprint) | 71 | `rung-c4-data-test.yml` |
 | [Confirm a target's age match](#target-age) | 0 | `add-source.yml` |
 | [Build or score a rival](#rival-unscored) | 60 | `propose-rival.yml` |
@@ -14,7 +14,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | [Grouped work (several registry entries, one issue)](#group) | 2 | per member's kind |
 | [Maintenance and release work](#maintenance) | 6 | none |
 
-373 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
+371 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
 
 ## Help a mechanism climb a rung
 
@@ -244,10 +244,8 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | target | role | ladder | fields not established | source |
 |---|---|---|---|---|
 | G2_heavy_ts | held-out | T0 | reliability | Baker, R. S., Corbett, A. T., Koedinger, K. R., & Wagner, A. Z. (2004). Off-task behavior in the cognitive tutor classroom: When students "game the system". Pr… |
-| P1_gain | diagnostic | T0 | unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Internal, as P1_share. |
 | P1_share | diagnostic | T0 | unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Internal: a separate study (gstate.py) and a separate study (filter_recheck.py), on XES3G5M (TAL Education, https://github.com/ai4ed/XES3G5M), ASSISTments 2012… |
 | P5_item_repeat | diagnostic | T0 | unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |
-| P7_item_ratio | diagnostic | T0 | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |
 | T2b_item_value_lrr | diagnostic | T0 | reliability | Internal: a separate study (PREREG.md check 2 follow-up; followup.py; in an earlier commit to), on kddcup2010-bridge06 and kddcup2010-algebra0607 half A |
 
 ## Give a target a fingerprint
@@ -435,7 +433,7 @@ None open.
 
 | issue | entries | note |
 |---|---|---|
-| Import the estimands and age matches established for 226 target-ladder entries | 226 | Each of these targets has had its estimand fields and its age match established from its source, recorded outside the registry so far. Import them into the target registry (a band review where a band would move), and these entries leave the list. |
+| Import the estimands and age matches established for 226 target-ladder entries | 72 | Each of these targets has had its estimand fields and its age match established from its source, recorded outside the registry so far. Import them into the target registry (a band review where a band would move), and these entries leave the list. |
 | 77 unsourced constants move no fitting target (low priority) | 77 | A one-at-a-time screen moved each of these constants across a plausible range and no fitting target moved beyond the screen's threshold. A source for any of them is welcome but will not change the calibration, so they are one issue rather than one each. |
 
 ## Maintenance and release work
