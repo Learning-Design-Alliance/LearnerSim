@@ -110,6 +110,8 @@ ALIASES = {"TE1": "V8F_TE1_r_effort_score", "TE3": "V8F_TE3_effort_given_sc", "P
 
 # Fit rules whose named rows are in prose or a script rather than constants.yaml's fit block (decisions -and
 # traces/). (constant, [rows], record). The checker requires each row to be tuned and to name the constant.
+# RE2 joins the sigma/tau re-fit's rows (2 Dec 2026): traces/sigtau_refit.py accepts a (sigma, tau) point only if every
+# self-concept calibration row of score_v8g_c2 is in band, RE2 among them, so RE2 constrains both live constants.
 FIT_RECORDS = [
     ("V8F_CA", ["V8E_ach_to_value", "V8E_r_value_pre"], "; traces/ca_refit.py; out/audit/ca-refit.txt"),
     ("V8F_BI", ["V8F_TE1_r_effort_score", "V8F_TE3_effort_given_sc"], "; traces/bi_refit.py; out/audit/bi-refit.txt"),
@@ -121,8 +123,8 @@ FIT_RECORDS = [
     ("V8F_CS", ["V8E_r_value_beta", "V8F_EY4_within_r"], "; traces/v8faf_fit.md step 2 (nearest .72, EY4 in band)"),
     ("GOAL_SCALE", ["G1R_map", "G1R_pap", "G1R_pav", "G2_share", "H1_bottom", "H1_top", "S1_harvesters"],
      "traces/goal_refit.py; out/audit/goal-refit.txt (distance to band centres; choice .30, unchanged)"),
-    ("V8E2_SIGMA", ["RE1", "RE4_coef", "RE4_r"], "traces/sigtau_refit.py; out/audit/sigtau-refit.txt"),
-    ("V8E2_TAU", ["RE1", "RE4_coef", "RE4_r"], "traces/sigtau_refit.py; out/audit/sigtau-refit.txt"),
+    ("V8E2_SIGMA", ["RE1", "RE4_coef", "RE4_r", "RE2"], "traces/sigtau_refit.py; out/audit/sigtau-refit.txt"),
+    ("V8E2_TAU", ["RE1", "RE4_coef", "RE4_r", "RE2"], "traces/sigtau_refit.py; out/audit/sigtau-refit.txt"),
 ]
 
 
