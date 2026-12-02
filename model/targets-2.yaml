@@ -14602,9 +14602,14 @@ entries:
     value: unspecified
     basis: statistic not in out/discrimination.json (2 Nov base)
   role: tuned
-  role_basis: 'fitted: V8E2_AS (constants.yaml V8E2_AS fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0
-                calibration record''))'
+  role_basis: 'fitted: V8E2_SIGMA, V8E2_TAU (traces/sigtau_refit.py: RE2 is an in-band constraint of the 3 Nov re-fit); V8E2_AS,
+    its first fit, is inert at the release base (fitted_by_superseded)'
   fitted_by:
+  - constant: V8E2_SIGMA
+    record: 'traces/sigtau_refit.py; out/audit/sigtau-refit.txt (the 3 Nov re-fit: a point qualifies only if every self-concept calibration row of score_v8g_c2, RE2 among them, is in band)'
+  - constant: V8E2_TAU
+    record: 'traces/sigtau_refit.py; out/audit/sigtau-refit.txt (the 3 Nov re-fit: a point qualifies only if every self-concept calibration row of score_v8g_c2, RE2 among them, is in band)'
+  fitted_by_superseded:  # off at the release base (studies: inert-settings); kept as history
   - constant: V8E2_AS
     record: 'constants.yaml V8E2_AS fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0 calibration record'')'
   provisional: false
