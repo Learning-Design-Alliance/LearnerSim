@@ -6976,7 +6976,7 @@ entries:
   - constant: G9_R102_AS
     record: constants.yaml G9_R102_AS fit (diag/row102_g9_fit.py; diag/out/row102-g9fit/records/); a calibration on spent
       seeds, live only when G9_R102 is on (on at the release base, world.py G9_R102 = 1, D0006 and D0026)
-  fitted_by_superseded:  # off at the release base (studies: inert-settings); kept as history
+  fitted_by_superseded:  # off at the release base (an audit of the inert settings); kept as history
   - constant: US_RATE
     record: constants.yaml US_RATE fit (out/audit/summer-use.md)
   - constant: US_G
@@ -14609,7 +14609,7 @@ entries:
     record: 'traces/sigtau_refit.py; out/audit/sigtau-refit.txt (the 3 Nov re-fit: a point qualifies only if every self-concept calibration row of score_v8g_c2, RE2 among them, is in band)'
   - constant: V8E2_TAU
     record: 'traces/sigtau_refit.py; out/audit/sigtau-refit.txt (the 3 Nov re-fit: a point qualifies only if every self-concept calibration row of score_v8g_c2, RE2 among them, is in band)'
-  fitted_by_superseded:  # off at the release base (studies: inert-settings); kept as history
+  fitted_by_superseded:  # off at the release base (an audit of the inert settings); kept as history
   - constant: V8E2_AS
     record: 'constants.yaml V8E2_AS fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0 calibration record'')'
   provisional: false

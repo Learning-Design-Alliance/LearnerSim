@@ -95,7 +95,7 @@ Ran `python3 target_registry.py --check` in the worktree and a `python3 -c` comp
    - `check()` does not enforce that a `FIT_RETIRED` key is registered diagnostic; a later edit back to `tuned` with no
      `fitted_by` would pass (V8F_RE2 is exempt from "tuned but fitted_by names no constant", l.903-905). A one-line
      check would close that.
-   - The `fitted_by_superseded` comment ("off at the release base (studies: inert-settings)") is copied from PR #390
+   - The `fitted_by_superseded` comment ("off at the release base (an audit of the inert settings)") is copied from PR #390
      and fits; the `record` string is unchanged. Fine.
 
 ## Overall verdict
