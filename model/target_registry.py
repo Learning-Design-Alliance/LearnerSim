@@ -201,6 +201,9 @@ def _expand(spec: str) -> list:
     return out
 
 
+NOT_ON_STACK = {"off-stack", "inert-on-stack"}  # constants.yaml flags: a fitted constant the release stack does not read
+
+
 def fit_records() -> dict:
     """Banded key -> {constant: record} from constants.yaml's fitted entries and FIT_RECORDS."""
     keys = banded_keys()
@@ -209,12 +212,17 @@ def fit_records() -> dict:
     for e in reg["entries"]:
         if e.get("role") != "fitted":
             continue
+        if NOT_ON_STACK & set(e.get("flags") or []):  # not read on the release stack: its fit is history, not a current fit
+            continue
         f = e.get("fit") or {}
         for row in f.get("target_rows") or []:
             k = resolve_row(str(row), keys)
             if k:
                 out[k].setdefault(e["name"], f"constants.yaml {e['name']} fit ({f.get('record', '')})".strip())
+    off = {e["name"] for e in reg["entries"] if NOT_ON_STACK & set(e.get("flags") or [])}
     for const, rows, rec in FIT_RECORDS:
+        if const in off:
+            continue
         for r in rows:
             prev = out[r].get(const)
             out[r][const] = rec if not prev else (prev if rec in prev else f"{prev}; {rec}")

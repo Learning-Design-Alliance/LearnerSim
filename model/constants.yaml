@@ -3692,7 +3692,8 @@ entries:
   drives:
   - V8E_r_value_pre
   - V8E_ach_to_value
-  flags: []
+  flags:
+  - off-stack
   verified_by: unverified
   audit:
   - 'traces/v8faf_fit.md'
