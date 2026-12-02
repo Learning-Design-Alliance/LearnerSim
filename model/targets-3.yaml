@@ -5998,8 +5998,8 @@ entries:
     estimator: unspecified
     observed_or_latent: unspecified
   harness:
-    statistic: unspecified
-    function: unspecified
+    statistic: 'Z1_answer_test_unit under HARNESS_1104 (on by default since D0038; Z1_answer_test with it off): unit test on the practised components, answer arm minus control'
+    function: patterns.z1_ai_arms (patterns.py:547-583)
     mismatches: unspecified
   uncertainty:
     source_se: unspecified
@@ -6120,8 +6120,8 @@ entries:
     filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
     corrected: []
   harness:
-    statistic: unspecified
-    function: unspecified
+    statistic: 'Z1_hint_test_unit under HARNESS_1104 (on by default since D0038; Z1_hint_test with it off): unit test on the practised components, hint arm minus control'
+    function: patterns.z1_ai_arms (patterns.py:547-583)
     mismatches: unspecified
   uncertainty:
     source_se: unspecified

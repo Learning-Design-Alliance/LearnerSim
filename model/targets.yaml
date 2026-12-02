@@ -13660,8 +13660,8 @@ entries:
     estimator: unspecified
     observed_or_latent: unspecified
   harness:
-    statistic: unspecified
-    function: unspecified
+    statistic: KPbT_strong (the KP-b strong-misconception statistic at the term end, pooled over components by count)
+    function: patterns.kp_term_pooled (from patterns.kp_term_end, patterns.py:1401-1416)
     mismatches: unspecified
   uncertainty:
     source_se: unspecified
@@ -13897,8 +13897,8 @@ entries:
     estimator: unspecified
     observed_or_latent: unspecified
   harness:
-    statistic: unspecified
-    function: unspecified
+    statistic: KPbT_weak_e (as KPbT_strong, the weak-misconception contrast, e)
+    function: patterns.kp_term_pooled (from patterns.kp_term_end, patterns.py:1401-1416)
     mismatches: unspecified
   uncertainty:
     source_se: unspecified
@@ -14129,8 +14129,8 @@ entries:
     estimator: unspecified
     observed_or_latent: unspecified
   harness:
-    statistic: unspecified
-    function: unspecified
+    statistic: KPbT_weak_n (as KPbT_strong, the weak-misconception contrast, n)
+    function: patterns.kp_term_pooled (from patterns.kp_term_end, patterns.py:1401-1416)
     mismatches: unspecified
   uncertainty:
     source_se: unspecified
