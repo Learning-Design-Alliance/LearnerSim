@@ -3,8 +3,8 @@
 Reviewer: Claude (subagent), independent of the change. Reading only: no simulator run, and no simulated value of any
 target was opened (`out/audit/sigtau-refit.txt` and the explore files were not read).
 
-Read: the commit (`git show HEAD`, 79d5c6e) and `git diff origin/main` (model/targets.py, model/target_registry.py,
-model/targets-2.yaml); the parent commit 2567255 (PR #390) message; `world.py` l.600-660 (switch and constant
+Read: the commit (`git show HEAD` of the RE2 -> diagnostic version) and `git diff origin/main` (model/targets.py, model/target_registry.py,
+model/targets-2.yaml); the commit message of PR #390; `world.py` l.600-660 (switch and constant
 defaults), l.1565-1580 (stack guards), l.2510-2560 (`effort`, `v8e2_motive`, `v8e2_floor_tau`, `v8e2_expectancy`) and
 every other `V8E2_AS` reference in the repository; `release_base.py` l.30-60 (`REL`, `SOURCES`);
 `decisions/D0027-r5-in-release-base.md` (opening); `constants.yaml` entries V8E2_AS, V8E2_SIGMA, V8E2_TAU, V8E2_PSI,

@@ -3,10 +3,10 @@
 Reviewer: Claude (subagent), independent of the change. Reading only: no simulator run, and no simulated value of any
 target was opened (`out/audit/sigtau-refit.txt` and the explore files were not read).
 
-Read: the commit (`git show HEAD`, 75e17c8) and `git diff origin/main` (model/target_registry.py, model/targets-2.yaml,
+Read: the commit (`git show HEAD`) and `git diff origin/main` (model/target_registry.py, model/targets-2.yaml,
 model/reviews/2026-12-02-re2-role-review.md); the previous review of this target (the committed
-`2026-12-02-re2-role-review.md`, which judged the earlier RE2 -> diagnostic version, 79d5c6e, DO NOT MERGE); the parent
-commit 2567255 (PR #390) message; `traces/sigtau_refit.py` (code only); `score_v8g_c2.py` l.1-75; `targets.py` l.160-184;
+`2026-12-02-re2-role-review.md`, which judged the earlier RE2 -> diagnostic version DO NOT MERGE); the parent
+commit message of PR #390; `traces/sigtau_refit.py` (code only); `score_v8g_c2.py` l.1-75; `targets.py` l.160-184;
 `world.py` l.615, l.1937-1938, l.3527-3530; `release_base.py` l.42; `constants.yaml` entries V8E2_SIGMA and V8E2_TAU
 (l.2196-2300); `target_registry.py` `FIT_RECORDS`, `fit_records` (l.209-231), `tuned_by` (l.783-786), the calibration-row
 rules (l.143-171, l.303-308, l.903-904); `score_flight1.py` l.71-74, l.103-141, l.236-250; `mechanisms.yaml` l.639,
@@ -72,7 +72,7 @@ RE2 and the two constants); CONTRIBUTING.md l.100-101; reviews 2026-11-04-nwi-ba
      this repository, flight 1 is a closed registration, and PR #390 moved six rows' `fitted_by` the same way, so this
      is not a blocker; the PR description should say it.
    - The previous review is committed in this change as `2026-12-02-re2-role-review.md`. Its title and verdict concern
-     the superseded commit 79d5c6e (not on this branch). Keeping it is right, as the record of why the change took this
+     the superseded commit (RE2 -> diagnostic; not on this branch). Keeping it is right, as the record of why the change took this
      form, but the PR description should say that it judged the earlier version and that this review judges the current
      one, so a reader does not take its DO NOT MERGE as the verdict on this PR.
 
