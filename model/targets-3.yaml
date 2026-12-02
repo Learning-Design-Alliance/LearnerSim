@@ -2621,12 +2621,13 @@ entries:
                 confirmation, point P2); reviews/2026-11-01-v8f-r2-design-and-stub.md (ranges, rows, selection rule; amendments
                 1-2)))'
   fitted_by:
-  - constant: V8E2_WPC
-    record: 'constants.yaml V8E2_WPC fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0 calibration record'';
-              PREREGISTRATION.md ''v8e5: registration''; reviews/2026-11-01-v8e5-draft-registration.md)'
   - constant: V8F_WC
     record: constants.yaml V8F_WC fit (reviews/2026-11-01-v8f-registration.md 'Calibration' (HM r4, six-seed confirmation,
       point P2); reviews/2026-11-01-v8f-r2-design-and-stub.md (ranges, rows, selection rule; amendments 1-2))
+  fitted_by_superseded:  # off at the release base (studies: inert-settings); kept as history
+  - constant: V8E2_WPC
+    record: 'constants.yaml V8E2_WPC fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0 calibration record'';
+              PREREGISTRATION.md ''v8e5: registration''; reviews/2026-11-01-v8e5-draft-registration.md)'
   provisional: false
   mapping_locators:
   - field: source.locator
@@ -2999,17 +3000,18 @@ entries:
                 ''c_A re-fit rule at psi 0''; out/audit/ca-refit.txt); traces/ca_refit.py; out/audit/ca-refit.txt; traces/value_pre_trace.md
                 (c_A .27 not adopted))'
   fitted_by:
+  - constant: V8F_CA
+    record: 'constants.yaml V8F_CA fit (reviews/2026-11-01-v8f-registration.md ''Calibration'' (HM r4, six-seed confirmation,
+              point P2); reviews/2026-11-01-v8f-r2-design-and-stub.md amendment 1; PREREGISTRATION.md ''c_A re-fit rule
+              at psi 0''; out/audit/ca-refit.txt); traces/ca_refit.py; out/audit/ca-refit.txt; traces/value_pre_trace.md
+              (c_A .27 not adopted)'
+  fitted_by_superseded:  # off at the release base (studies: inert-settings); kept as history
   - constant: V8E_WB
     record: 'constants.yaml V8E_WB fit (PREREGISTRATION.md ''v8e: sources of value - registration''; ''Ruling on the range-edge
               rule'')'
   - constant: V8E2_WB
     record: 'constants.yaml V8E2_WB fit (PREREGISTRATION.md ''v8e5: registration''; reviews/2026-11-01-v8e5-draft-registration.md;
               PREREGISTRATION.md ''w_B''s upper bound re-sourced'' and ''v8e6: withdrawn'')'
-  - constant: V8F_CA
-    record: 'constants.yaml V8F_CA fit (reviews/2026-11-01-v8f-registration.md ''Calibration'' (HM r4, six-seed confirmation,
-              point P2); reviews/2026-11-01-v8f-r2-design-and-stub.md amendment 1; PREREGISTRATION.md ''c_A re-fit rule
-              at psi 0''; out/audit/ca-refit.txt); traces/ca_refit.py; out/audit/ca-refit.txt; traces/value_pre_trace.md
-              (c_A .27 not adopted)'
   provisional: false
   mapping_locators:
   - field: estimand.timing_lag
@@ -3400,14 +3402,15 @@ entries:
                 confirmation, point P2); reviews/2026-11-01-v8f-r2-design-and-stub.md (ranges, rows, selection rule; amendments
                 1-2)))'
   fitted_by:
+  - constant: V8F_CP
+    record: constants.yaml V8F_CP fit (reviews/2026-11-01-v8f-registration.md 'Calibration' (HM r4, six-seed confirmation,
+      point P2); reviews/2026-11-01-v8f-r2-design-and-stub.md (ranges, rows, selection rule; amendments 1-2))
+  fitted_by_superseded:  # off at the release base (studies: inert-settings); kept as history
   - constant: V8E_WP
     record: 'constants.yaml V8E_WP fit (PREREGISTRATION.md ''v8e: sources of value - registration'' calibration record)'
   - constant: V8E2_WPU
     record: 'constants.yaml V8E2_WPU fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0 calibration record'';
               PREREGISTRATION.md ''v8e5: registration''; reviews/2026-11-01-v8e5-draft-registration.md)'
-  - constant: V8F_CP
-    record: constants.yaml V8F_CP fit (reviews/2026-11-01-v8f-registration.md 'Calibration' (HM r4, six-seed confirmation,
-      point P2); reviews/2026-11-01-v8f-r2-design-and-stub.md (ranges, rows, selection rule; amendments 1-2))
   provisional: false
   mapping_locators:
   - field: source.locator
@@ -4520,6 +4523,7 @@ entries:
               point P2); reviews/2026-11-01-v8f-r2-design-and-stub.md amendment 1; PREREGISTRATION.md ''c_A re-fit rule
               at psi 0''; out/audit/ca-refit.txt); traces/ca_refit.py; out/audit/ca-refit.txt; traces/value_pre_trace.md
               (c_A .27 not adopted); traces/v8faf_fit.md step 1 (R1, R3 level)'
+  fitted_by_superseded:  # off at the release base (studies: inert-settings); kept as history
   - constant: V8F_CA95
     record: 'constants.yaml V8F_CA95 fit (traces/v8faf_fit.md); traces/v8faf_fit.md step 1 (nearest .21)'
   provisional: false
@@ -4968,17 +4972,18 @@ entries:
                 (HM r4, six-seed confirmation, point P2); reviews/2026-11-01-v8f-r2-design-and-stub.md (ranges, rows,
                 selection rule; amendments 1-2)))'
   fitted_by:
-  - constant: V8E_PHI_I
-    record: 'constants.yaml V8E_PHI_I fit (PREREGISTRATION.md ''v8e: sources of value - registration'')'
-  - constant: V8E2_PHI_I
-    record: 'constants.yaml V8E2_PHI_I fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0 calibration record'';
-              PREREGISTRATION.md ''v8e5: registration''; reviews/2026-11-01-v8e5-draft-registration.md)'
   - constant: V8F_H
     record: 'constants.yaml V8F_H fit (out/audit/rederivation-1.md); traces/v8fh_refit.md (choice: nearest .559; none
               qualified)'
   - constant: V8F_HS
     record: constants.yaml V8F_HS fit (reviews/2026-11-01-v8f-registration.md 'Calibration' (HM r4, six-seed confirmation,
       point P2); reviews/2026-11-01-v8f-r2-design-and-stub.md (ranges, rows, selection rule; amendments 1-2))
+  fitted_by_superseded:  # off at the release base (studies: inert-settings); kept as history
+  - constant: V8E_PHI_I
+    record: 'constants.yaml V8E_PHI_I fit (PREREGISTRATION.md ''v8e: sources of value - registration'')'
+  - constant: V8E2_PHI_I
+    record: 'constants.yaml V8E2_PHI_I fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0 calibration record'';
+              PREREGISTRATION.md ''v8e5: registration''; reviews/2026-11-01-v8e5-draft-registration.md)'
   provisional: false
   mapping_locators:
   - field: estimand.reliability

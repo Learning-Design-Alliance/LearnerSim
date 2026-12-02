@@ -6970,16 +6970,17 @@ entries:
   fitted_by:
   - constant: KC_HALF
     record: constants.yaml KC_HALF fit (out/audit/rederivation-1.md)
+  - constant: G9_R102_AR
+    record: constants.yaml G9_R102_AR fit (diag/row102_g9_fit.py; diag/out/row102-g9fit/records/); a calibration on spent
+      seeds, live only when G9_R102 is on (on at the release base, world.py G9_R102 = 1, D0006 and D0026)
+  - constant: G9_R102_AS
+    record: constants.yaml G9_R102_AS fit (diag/row102_g9_fit.py; diag/out/row102-g9fit/records/); a calibration on spent
+      seeds, live only when G9_R102 is on (on at the release base, world.py G9_R102 = 1, D0006 and D0026)
+  fitted_by_superseded:  # off at the release base (studies: inert-settings); kept as history
   - constant: US_RATE
     record: constants.yaml US_RATE fit (out/audit/summer-use.md)
   - constant: US_G
     record: constants.yaml US_G fit (out/audit/summer-use.md)
-  - constant: G9_R102_AR
-    record: constants.yaml G9_R102_AR fit (diag/row102_g9_fit.py; diag/out/row102-g9fit/records/); a calibration on spent
-      seeds, live only when G9_R102 is on (off at the release base)
-  - constant: G9_R102_AS
-    record: constants.yaml G9_R102_AS fit (diag/row102_g9_fit.py; diag/out/row102-g9fit/records/); a calibration on spent
-      seeds, live only when G9_R102 is on (off at the release base)
   provisional: false
   mapping_locators:
   - field: estimand.unit
