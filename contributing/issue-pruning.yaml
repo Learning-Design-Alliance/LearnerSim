@@ -153,10 +153,11 @@ groups:
   labels:
   - kind:source
   - kind:unsourced-constant
-  title: 77 unsourced constants move no fitting target (low priority)
+  title: 78 unsourced constants move no fitting target (low priority)
   note: A one-at-a-time screen moved each of these constants across a plausible range and no fitting target moved beyond the
     screen's threshold. A source for any of them is welcome but will not change the calibration, so they are one issue rather
-    than one each.
+    than one each. KN_K joined on 3 Dec 2026 (issue 140). Across 6 to 24 it moves the accuracy of a learner who
+    knows the item by under .001.
   members:
   - unsourced-constant/AUT_ELEM
   - unsourced-constant/AUT_MS
@@ -185,6 +186,7 @@ groups:
   - unsourced-constant/INTF_WG
   - unsourced-constant/KAPPA_NEAR
   - unsourced-constant/KAPPA_SELF
+  - unsourced-constant/KN_K
   - unsourced-constant/LAB_FAIL
   - unsourced-constant/LAB_G
   - unsourced-constant/LAB_S0

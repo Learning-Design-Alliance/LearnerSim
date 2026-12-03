@@ -3,7 +3,8 @@ The constants registry for world.py (PROCESS section 20): constants.yaml, checke
 
     python3 constants_registry.py --check      exit 1 if a module-level UPPER_CASE constant assigned in world.py is
                                                missing from constants.yaml, a registered value differs from world.py's,
-                                               a required field is empty, or a registered literal's pattern is gone
+                                               a required field is empty, a range block is malformed or disagrees with
+                                               the value, or a registered literal's pattern is gone
     python3 constants_registry.py --flags      every flagged entry, grouped by flag
     python3 constants_registry.py --worklist   constants to re-derive independently first: fitted or sourced constants
                                                read on the v8f r7 / v8g c1 stack, ranked by how many calibration rows
@@ -35,6 +36,8 @@ STACK = {"v8f-r7", "v8g-c1"}
 REQUIRED = ("name", "role", "quantity_measured", "quantity_used", "verified_by")
 SOURCE_REQUIRED = ("citation", "doi", "locator", "read_level")
 FIT_REQUIRED = ("target_rows", "grid", "selection_rule", "record")
+RANGE_SCALES = {"linear", "log"}
+RANGE_KINDS = {"judgement", "analogue", "sourced"}
 
 
 def _value(src: str, node: ast.AST):
@@ -102,6 +105,61 @@ def _empty(v) -> bool:
     return v is None or (isinstance(v, str) and not v.strip()) or (isinstance(v, (list, dict)) and not v)
 
 
+def _number(v):
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    if isinstance(v, str):
+        try:
+            return float(eval(v, {"__builtins__": {}}, {}))  # literal arithmetic only, e.g. "1 / 3"
+        except Exception:
+            return None
+    return None
+
+
+def check_range(name: str, e: dict, rng) -> list[str]:
+    """An entry's optional `range`: the interval a search would sample it over, and where that interval came from."""
+    p: list[str] = []
+    if not isinstance(rng, dict):
+        return [f"{name}: range must be a mapping"]
+    lo, hi = rng.get("low"), rng.get("high")
+    if not all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in (lo, hi)):
+        p.append(f"{name}: range.low and range.high must be numbers")
+    elif lo > hi:
+        p.append(f"{name}: range.low {lo} is above range.high {hi}")
+    elif rng.get("scale") == "log" and lo <= 0:
+        p.append(f"{name}: a log-scale range needs low > 0")
+    if rng.get("scale") not in RANGE_SCALES:
+        p.append(f"{name}: range.scale {rng.get('scale')!r} not in {sorted(RANGE_SCALES)}")
+    if rng.get("kind") not in RANGE_KINDS:
+        p.append(f"{name}: range.kind {rng.get('kind')!r} not in {sorted(RANGE_KINDS)}")
+    if _empty(rng.get("basis")):
+        p.append(f"{name}: range.basis is empty")
+    if rng.get("kind") in ("analogue", "sourced") and not rng.get("sources"):
+        p.append(f"{name}: range.kind {rng.get('kind')} needs range.sources")
+    for s in rng.get("sources") or []:
+        if not isinstance(s, dict) or any(_empty(s.get(k)) for k in SOURCE_REQUIRED):
+            p.append(f"{name}: each range.sources entry needs {SOURCE_REQUIRED}")
+        elif s.get("read_level") not in READ_LEVELS | {"PARTIAL"}:
+            p.append(f"{name}: range source read_level {s.get('read_level')!r} not in {sorted(READ_LEVELS | {'PARTIAL'})}")
+    for r in rng.get("rival_ranges") or []:
+        if not isinstance(r, dict) or _empty(r.get("reason")) or not all(
+                isinstance(r.get(k), (int, float)) for k in ("low", "high")) or r["low"] > r["high"]:
+            p.append(f"{name}: each range.rival_ranges entry needs low <= high and a reason")
+    v = _number(e.get("value"))
+    if "off_value" in rng and v is not None and v == _number(rng["off_value"]):
+        v = None  # a switch at its off value: the range is for when it is on
+    if v is not None and isinstance(lo, (int, float)) and isinstance(hi, (int, float)):
+        outside = not (lo <= v <= hi)
+        if outside != bool(rng.get("value_outside", False)):
+            p.append(f"{name}: value {'is' if outside else 'is not'} outside range [{lo}, {hi}] but range.value_outside"
+                     f" says {bool(rng.get('value_outside', False))}")
+        if outside and "value-outside-sourced-range" not in (e.get("flags") or []):
+            p.append(f"{name}: value outside its range but no value-outside-sourced-range flag")
+    return p
+
+
 def check(reg: dict, world: dict) -> list[str]:
     problems: list[str] = []
     entries = reg.get("entries") or []
@@ -160,6 +218,8 @@ def check(reg: dict, world: dict) -> list[str]:
                 for k in FIT_REQUIRED:
                     if _empty(f.get(k)):
                         problems.append(f"{name}: fit.{k} is empty")
+        if "range" in e:
+            problems += check_range(name, e, e["range"])
         if not isinstance(e.get("flags", []), list):
             problems.append(f"{name}: flags must be a list")
         if not isinstance(e.get("drives", []), list):
