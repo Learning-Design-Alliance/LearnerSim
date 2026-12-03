@@ -36,6 +36,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   stopping after an easy or a hard error (`PS_stop_*`, with positivity counts) and perceived support's stability
   (`V8_P_stab_13w`, `V8_r_P_ae_t1`). The simulator's log gains a draw-free `ask` column. No existing statistic changed;
   the fast tier's reference gains 21 keys (`checks/test_readouts.py`).
+- A plausible range with its basis for each of the 253 unsourced constants that had none (issue #370), and the
+  sources read for 57 of them, in a new optional `range` block in `model/constants.yaml` (low, high, scale, kind, basis,
+  sources, rival ranges not adopted, and the earlier range a source replaced); `constants_registry.py --check` now
+  checks each block. No constant's value or role changed. Seven values sit outside their sourced range and carry the
+  flag `value-outside-sourced-range`: GAMMA_R, G_STAB, PROF0, SOC_SD, SP_FAIL, STATE_SD and TAKEOVER. KN_K joins the
+  group of unsourced constants that move no fitting target (issue #140).
 - Closed-form checks of the known state (issue #28): `known()` and `respond()` are computed exactly at planted
   constants, with hand-derived anchors, and `answer_kind` and `answer_short` end to end at planted values
   (`model/checks.py`, `KnownRespondClosedForm`); each check fails on a mutant of the line it guards. No model output

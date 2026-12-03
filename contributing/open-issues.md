@@ -5,7 +5,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | kind | open | issue template |
 |---|---:|---|
 | [Help a mechanism climb a rung](#mechanism-rung) | 31 | per rung (`rung-c*.yml`) |
-| [Source a constant](#unsourced-constant) | 176 | `add-source.yml` |
+| [Source a constant](#unsourced-constant) | 175 | `add-source.yml` |
 | [Fill a target's estimand (T1)](#target-estimand) | 4 | `add-source.yml` |
 | [Give a target a fingerprint](#target-fingerprint) | 71 | `rung-c4-data-test.yml` |
 | [Confirm a target's age match](#target-age) | 0 | `add-source.yml` |
@@ -14,7 +14,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | [Grouped work (several registry entries, one issue)](#group) | 2 | per member's kind |
 | [Maintenance and release work](#maintenance) | 6 | none |
 
-371 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
+370 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
 
 ## Help a mechanism climb a rung
 
@@ -166,7 +166,6 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | IDC | judgement |  | 0 | world.py: Effort gains IDC * identity * yesterday's difficulty: difficulty read as identity-congruent raises effort, incongruent lowers it (Oyserman et al. 2006). |
 | IDIO_SD | judgement |  | 0 | world.py line 382 (v0, set before any run); no description beyond the code |
 | ID_REC | judgement |  | 0 | world.py: - Identity with the domain's community moves slowly toward the belonging logit plus ID_REC * standing. |
-| KN_K | judgement |  | 0 | world.py: **v7d: a known state with a small slip** (PREREGISTRATION.md v7d): the response to a short item mixes a known state, kappa = sigmoid(KN_K (share of limit - AUTOMATED)), answered right but f… |
 | MC_SHARE | judgement |  | 0 | world.py line 512 (v5a); no description beyond the code |
 | MEM_DUR | judgement |  | 0 | world.py: In skill items the durable store adds at most MEM_DUR logits: the lasting gain from practice lives in the component, not the item. |
 | MIS_ARG | judgement |  | 0 | world.py: A partner's answer persuades through confidence and through the reason that comes with it: ARG * (s_other - s_self), where s is the share of limit on the component for a right answer (an un… |
@@ -434,7 +433,7 @@ None open.
 | issue | entries | note |
 |---|---|---|
 | Import the estimands and age matches established for 226 target-ladder entries | 72 | Each of these targets has had its estimand fields and its age match established from its source, recorded outside the registry so far. Import them into the target registry (a band review where a band would move), and these entries leave the list. |
-| 77 unsourced constants move no fitting target (low priority) | 77 | A one-at-a-time screen moved each of these constants across a plausible range and no fitting target moved beyond the screen's threshold. A source for any of them is welcome but will not change the calibration, so they are one issue rather than one each. |
+| 78 unsourced constants move no fitting target (low priority) | 78 | A one-at-a-time screen moved each of these constants across a plausible range and no fitting target moved beyond the screen's threshold. A source for any of them is welcome but will not change the calibration, so they are one issue rather than one each. KN_K joined on 3 Dec 2026 (issue 140). Across 6 to 24 it moves the accuracy of a learner who knows the item by under .001. |
 
 ## Maintenance and release work
 
