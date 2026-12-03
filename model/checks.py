@@ -3525,5 +3525,138 @@ class PopulationSettingsRefused(unittest.TestCase):
                 self.CL.refuse_population_settings({"a": q}, "readout_design")
 
 
+# known-state (issue #28): closed-form cases of known() and respond(), and the mutants each must catch.
+KR_SAVED = ("N_LEARNERS", "KN_K", "AUTOMATED", "ROLE_AUTO_KNOW", "USE_KNOWN", "SLIP", "logistic_resp")
+KR_MUTANTS = {
+    "no-slip": ("    return kn * (1 - SLIP) + (1 - kn) * q", "    return kn + (1 - kn) * q"),
+    "slope-sign": ("USE_KNOWN / (1 + np.exp(-KN_K * (frac - auto_at(ROLE_AUTO_KNOW))))",
+                   "USE_KNOWN / (1 + np.exp(KN_K * (frac - auto_at(ROLE_AUTO_KNOW))))"),
+    "no-role": ("USE_KNOWN / (1 + np.exp(-KN_K * (frac - auto_at(ROLE_AUTO_KNOW))))",
+                "USE_KNOWN / (1 + np.exp(-KN_K * (frac - AUTOMATED)))"),
+    "kind-swapped": ("""    q = respond(logistic_resp(eta), known(w.theta[idx, k] / L[idx, k]))
+    mc, opt = (w.item_mc[item], {}) if inst is None else (inst.mc, dict(options=inst.options, keyed=inst.keyed))
+    if RESP_RECOG_KIND:""", """    q = respond(known(w.theta[idx, k] / L[idx, k]), logistic_resp(eta))
+    mc, opt = (w.item_mc[item], {}) if inst is None else (inst.mc, dict(options=inst.options, keyed=inst.keyed))
+    if RESP_RECOG_KIND:"""),
+}
+
+
+def kr_known(frac, kn_k, automated, role, use_known):
+    """known() as the equation states it: USE_KNOWN sigmoid(KN_K (frac - min(AUTOMATED ROLE_AUTO_KNOW, .95)))."""
+    return use_known / (1 + np.exp(-kn_k * (frac - min(automated * role, 0.95))))
+
+
+def kr_check_known(M):
+    """known() equals the equation on a grid of planted constants, and the hand-derived anchors hold."""
+    frac = np.linspace(0.0, 1.2, 25)
+    for kn_k, automated, role, use_known in ((12.0, 0.75, 1.0, 1), (6.0, 0.5, 1.0, 1), (24.0, 0.9, 1.0, 1),
+                                             (12.0, 0.75, 0.5, 1), (12.0, 0.75, 1.4, 1), (12.0, 0.75, 1.0, 0)):
+        M.KN_K, M.AUTOMATED, M.ROLE_AUTO_KNOW, M.USE_KNOWN = kn_k, automated, role, use_known
+        np.testing.assert_allclose(M.known(frac), kr_known(frac, kn_k, automated, role, use_known), rtol=1e-13, atol=0)
+    M.KN_K, M.USE_KNOWN = 12.0, 1
+    for automated, role, t in ((0.75, 1.0, 0.75), (0.75, 0.5, 0.375), (0.75, 1.4, 0.95)):  # the threshold, capped at .95
+        M.AUTOMATED, M.ROLE_AUTO_KNOW = automated, role
+        assert abs(M.known(t) - 0.5) < 1e-15, (automated, role)  # half way at the threshold
+        x = np.array([0.05, 0.1, 0.2])
+        np.testing.assert_allclose(M.known(t + x) + M.known(t - x), 1.0, rtol=0, atol=1e-15)  # symmetric about it
+        assert np.all(np.diff(M.known(frac)) > 0)  # rises with the share of the limit
+    M.AUTOMATED, M.ROLE_AUTO_KNOW = 0.75, 1.0
+    assert abs(M.known(1.0) - 0.9525741268224334) < 1e-15, M.known(1.0)  # 1 / (1 + e^-3), by hand
+    assert abs(M.known(0.0) - 1 / (1 + np.exp(9.0))) < 1e-15
+    M.USE_KNOWN = 0
+    assert np.all(M.known(frac) == 0)
+
+
+def kr_check_respond(M):
+    """respond(q, kn) = kn (1 - SLIP) + (1 - kn) q: q at kn 0, 1 - SLIP at kn 1, affine in kn between; the cap at full
+    knowledge, 1 - known(1) SLIP, by hand."""
+    q = np.linspace(0.0, 1.0, 11)
+    for slip in (0.05, 0.01, 0.15):
+        M.SLIP = slip
+        np.testing.assert_array_equal(M.respond(q, 0.0), q)
+        np.testing.assert_allclose(M.respond(q, 1.0), 1 - slip, rtol=0, atol=1e-15)
+        for kn in (0.25, 0.5, 0.9):
+            np.testing.assert_allclose(M.respond(q, kn), kn * (1 - slip) + (1 - kn) * q, rtol=1e-14, atol=0)
+            np.testing.assert_allclose(M.respond(q, kn), (1 - kn) * M.respond(q, 0.0) + kn * M.respond(q, 1.0),
+                                       rtol=0, atol=1e-15)
+    M.SLIP = 0.1
+    assert abs(M.respond(0.6, 0.3) - 0.69) < 1e-15  # .3 x .9 + .7 x .6
+    M.SLIP, M.KN_K, M.AUTOMATED, M.ROLE_AUTO_KNOW, M.USE_KNOWN = 0.05, 12.0, 0.75, 1.0, 1
+    assert abs(M.respond(1.0, M.known(1.0)) - 0.9523712936588783) < 1e-15  # 1 - .05 / (1 + e^-3)
+
+
+def kr_check_sites(M, n=60):
+    """answer_kind and answer_short (constructed response, non-trap items) give p = respond(q, known(theta / limit))
+    at planted q and planted shares of the limit, through the code's own path: logistic_resp is replaced by the planted
+    q, so the check reads how the call site wires the two functions, not the response's logit."""
+    import response as R
+    M.N_LEARNERS = n
+    w = M.build(0)
+    k = M.comp(M.MATHS, 0)
+    its = np.arange(k * M.ITEMS_PER_COMP, (k + 1) * M.ITEMS_PER_COMP)
+    item = int(its[~w.item_trap[its]][0])
+    w.theta[:, k] = np.linspace(0.3, 1.0, n) * w.limit()[:, k]
+    frac = w.theta[:, k] / w.limit()[:, k]
+    q = np.linspace(0.05, 0.95, n)
+    M.logistic_resp = lambda eta: q.copy()
+    kappa = kr_known(frac, M.KN_K, M.AUTOMATED, M.ROLE_AUTO_KNOW, M.USE_KNOWN)
+    want = kappa * (1 - M.SLIP) + (1 - kappa) * q
+    idx = np.arange(n)
+    np.testing.assert_allclose(M.answer_kind(w, idx, M.MATHS, item, R.CR)[1], want, rtol=1e-12, atol=0)
+    got, orig = [], M.judged
+    M.judged = lambda w_, i_, d_, p: got.append(np.array(p)) or orig(w_, i_, d_, p)
+    try:
+        M.answer_short(w, idx, M.MATHS, item, R.CR)
+    finally:
+        M.judged = orig
+    np.testing.assert_allclose(got[-1], want, rtol=1e-12, atol=0)
+
+
+class KnownRespondClosedForm(unittest.TestCase):
+    """C2 evidence for `known-state` (mechanisms.yaml; issue #28): known(frac) = USE_KNOWN sigmoid(KN_K (frac -
+    min(AUTOMATED ROLE_AUTO_KNOW, .95))) and respond(q, kn) = kn (1 - SLIP) + (1 - kn) q are computed exactly at planted
+    constants, with hand-derived anchors (half way at the threshold, symmetry about it, known(1) = 1 / (1 + e^-3) and the
+    constructed-response cap 1 - known(1) SLIP = .95237 at the defaults). answer_kind and answer_short are checked end
+    to end at planted q and shares of the limit; the attempt and test_score lines, which sit inside their draws, by a
+    code-token match. Each check also runs on mutants of world.py (slip dropped, slope sign flipped, ROLE_AUTO_KNOW
+    ignored, answer_kind's arguments swapped) and must fail on the one it targets. No world behaviour is changed."""
+
+    def setUp(self):
+        self.saved = {k: getattr(W, k) for k in KR_SAVED}
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            setattr(W, k, v)
+
+    def test_defaults(self):
+        self.assertEqual((W.SLIP, W.KN_K, W.AUTOMATED, W.ROLE_AUTO_KNOW, W.USE_KNOWN), (0.05, 12.0, 0.75, 1.0, 1))
+
+    def test_known_closed_form(self):
+        kr_check_known(W)
+
+    def test_respond_closed_form(self):
+        kr_check_respond(W)
+
+    def test_call_sites_end_to_end(self):
+        kr_check_sites(W)
+
+    def test_attempt_and_test_lines(self):
+        src = " ".join(code_tokens((HERE / "world.py").read_text()).split())
+        self.assertIn("kn = np . where ( is_short , known ( w . theta [ idx , k_c ] / L [ idx , k_c ] ) , 0.0 )", src)
+        self.assertIn("q = notice * respond ( logistic_resp ( eta ) , kn )", src)
+        self.assertIn("q = respond ( logistic_resp ( eta ) , known ( th / Lk ) ) / ( 1 + np . exp ( - ( NOTICE_K * ( span - "
+                      "dist ) + NOTICE_0 ) ) )", src)
+        self.assertEqual(src.count("respond ( logistic_resp ( eta ) , known ( w . theta [ idx , k ] / L [ idx , k ] ) )"), 2)
+
+    def test_mutants_caught(self):
+        for name, check in (("no-slip", kr_check_respond), ("slope-sign", kr_check_known), ("no-role", kr_check_known),
+                            ("kind-swapped", kr_check_sites)):
+            M = source_variant("world", (KR_MUTANTS[name],), "krmut")
+            with self.assertRaises(AssertionError, msg=name):
+                check(M)
+        for check in (kr_check_known, kr_check_respond, kr_check_sites):  # an unmutated copy passes all three
+            check(source_variant("world", (), "krbase"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

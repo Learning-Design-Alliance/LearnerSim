@@ -36,6 +36,10 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   stopping after an easy or a hard error (`PS_stop_*`, with positivity counts) and perceived support's stability
   (`V8_P_stab_13w`, `V8_r_P_ae_t1`). The simulator's log gains a draw-free `ask` column. No existing statistic changed;
   the fast tier's reference gains 21 keys (`checks/test_readouts.py`).
+- Closed-form checks of the known state (issue #28): `known()` and `respond()` are computed exactly at planted
+  constants, with hand-derived anchors, and `answer_kind` and `answer_short` end to end at planted values
+  (`model/checks.py`, `KnownRespondClosedForm`); each check fails on a mutant of the line it guards. No model output
+  changed.
 
 ### Changed
 
