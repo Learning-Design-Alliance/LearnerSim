@@ -31,6 +31,11 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   `HARNESS_P10FIX`), and 18 report-only keys, among them `G2_share_time` (issue #374), `M1_prevail_ratio` and the C4G
   route check. No existing statistic changed; the fast tier's reference gains the 18 keys
   (`checks/test_statistic_fix_keys.py`).
+- Report-only readouts for six rival families (D0043): where help requests go (`H_peer_share`, `H_r_ask_*`), the
+  explanation gap under `EXPLAIN_LOG` (`EX_*`), weekly engagement (`AE_*`), value's lag (`V8_lag_Q`, `V8_lag_Q_end`),
+  stopping after an easy or a hard error (`PS_stop_*`, with positivity counts) and perceived support's stability
+  (`V8_P_stab_13w`, `V8_r_P_ae_t1`). The simulator's log gains a draw-free `ask` column. No existing statistic changed;
+  the fast tier's reference gains 21 keys (`checks/test_readouts.py`).
 
 ### Changed
 
