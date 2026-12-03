@@ -26,6 +26,11 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   forgetting term that flew (`flown_forgetting.py`). Flight 1 and the re-flight can be rerun from the KDD Cup 2010
   files; `compare_aggregate.py` checks a rerun against the published aggregates. Flight 2's driver and scorer now find
   these files (`layout.need`), and its pinned file lists name them. No model output changed.
+- Corrected and new statistic keys beside fourteen statistics that did not compute what their source measured (D0042):
+  five behind switches that are off by default (`HARNESS_SUFIX`, `HARNESS_SU4R`, `HARNESS_A3`, `HARNESS_Z3CV`,
+  `HARNESS_P10FIX`), and 18 report-only keys, among them `G2_share_time` (issue #374), `M1_prevail_ratio` and the C4G
+  route check. No existing statistic changed; the fast tier's reference gains the 18 keys
+  (`checks/test_statistic_fix_keys.py`).
 
 ### Changed
 
