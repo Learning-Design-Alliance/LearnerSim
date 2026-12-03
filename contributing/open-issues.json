@@ -492,8 +492,8 @@
    "rung": "C1",
    "next_rung": "C2",
    "focus_score": 0,
-   "blockers": "C2: no checks.py closed-form case for known() and respond(); C3: SLIP's spread (per skill, per learner) is a parameterisation question (S3, S3p); C4: no discriminating target yet (S1b, S3, S3p need registering on held logs, positivity first: tutors stop at mastery)",
-   "next_step": "checks.py closed-form cases: known(frac) = USE_KNOWN sigmoid(KN_K (frac - AUTOMATED)) and respond(q, kn) at planted values; then positivity counts for S1b and S3p on ASSISTments 2009-10"
+   "blockers": "C2: the closed-form cases for known() and respond() are in checks.py KnownRespondClosedForm (3 Dec 2026, issue #28); the rung is not yet moved. C3: SLIP's spread (per skill, per learner) is a parameterisation question (S3, S3p); C4: no discriminating target yet (S1b, S3, S3p need registering on held logs, positivity first: tutors stop at mastery)",
+   "next_step": "positivity counts for S1b and S3p on ASSISTments 2009-10; done 3 Dec: checks.py KnownRespondClosedForm (known(frac) = USE_KNOWN sigmoid(KN_K (frac - AUTOMATED)) and respond(q, kn) at planted values)"
   },
   {
    "id": "mechanism-rung/self-concept-comparison",
