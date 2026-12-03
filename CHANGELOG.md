@@ -41,6 +41,13 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 - The E3 smoke check is named by its role: `checks/estimator_smoke.py`, reading the current estimator from
   `checks/state-estimator.yaml`. `checks/e3_smoke.py` still runs it, with the same output. No model output changed.
 
+### Fixed
+
+- Two statistics no longer crash the run. `kp_before` skips a component on which the world drew no trap item, as
+  `kp_end` does (NaN only when no domain has one; issue #373). `z3_assistance` leaves out learners with no year-2
+  maths attempt (NaN when fewer than ten remain). Only runs that crashed change: the fast tier is byte-identical
+  (`checks/test_crash_fixes.py`).
+
 ## 1.0.0 (tagged 30 Nov 2026)
 
 V1, the version the research release *An Open, Bottom-Up Simulator of Learning* (learning-model-2026 1.0.0) specifies.

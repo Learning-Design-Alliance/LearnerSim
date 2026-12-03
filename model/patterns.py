@@ -583,6 +583,9 @@ def z1_ai_arms(w, shift=0.0):
     return out
 
 
+Z3_MIN_LEARNERS = 10  # below this the four-column fit is near-saturated and its r means nothing
+
+
 def z3_assistance(lg, post_maths):
     m = (lg["domain"] == W.MATHS) & (lg["comp"] >= 0) & (lg["day"] >= W.SUMMER_AT)
     i = lg["learner"][m].astype(int)
@@ -590,8 +593,15 @@ def z3_assistance(lg, post_maths):
     unaided = np.bincount(i, weights=(lg["correct"][m] & (lg["help"][m] == 0)), minlength=W.N_LEARNERS) / n
     hint = np.bincount(i, weights=(lg["help"][m] > 0), minlength=W.N_LEARNERS) / n
     bottom = np.bincount(i, weights=(lg["help"][m] == 2), minlength=W.N_LEARNERS) / n
+    # A learner with no year-2 maths attempt has n = 0 and NaN rates, and lstsq raises on NaN rows (a calibration run
+    # crashed on it at a setting with few attempts). Such learners leave every Z3 key; NaN when fewer than
+    # Z3_MIN_LEARNERS remain. Where every learner has attempts the mask keeps all rows, so the keys are unchanged.
+    has = n > 0
+    if has.sum() < Z3_MIN_LEARNERS:
+        return dict.fromkeys(("Z3_r_correct", "Z3_r_with_help", "Z3_increase", "Z3_r_hint_rate"), float("nan"))
+    post_maths, unaided, hint, bottom = post_maths[has], unaided[has], hint[has], bottom[has]
     r1 = corr(post_maths, unaided)
-    X = np.column_stack([np.ones(W.N_LEARNERS), unaided, hint, bottom])
+    X = np.column_stack([np.ones(len(post_maths)), unaided, hint, bottom])
     fit = X @ np.linalg.lstsq(X, post_maths, rcond=None)[0]
     r2 = corr(post_maths, fit)
     return {"Z3_r_correct": r1, "Z3_r_with_help": r2, "Z3_increase": r2 - r1, "Z3_r_hint_rate": corr(post_maths, hint)}
@@ -1381,16 +1391,21 @@ def kinds_on(w, idx, k, items, inst=None):
 
 
 def kp_before(w):
-    """Day 220: the q = 5 misconception components are taught at day 225."""
+    """Day 220: the q = 5 misconception components are taught at day 225. A component on which the world drew no trap
+    item (possible at low TRAP_SHARE) is skipped, as kp_end skips one; NaN only when no domain has one (issue #373: an
+    empty component crashed the whole run in np.column_stack). It draws nothing, so the other domains do not move."""
     W.new_sitting(w)
     b = W.branch(w)
     every = np.arange(W.N_LEARNERS)
     naive = []
     for d in W.TAUGHT:
         k = W.comp(d, 5)
-        diag, _ = density(kinds_on(b, every, k, trap_items(b, k)[:5], instrument("KP-b")))
+        items = trap_items(b, k)[:5]
+        if len(items) == 0:
+            continue
+        diag, _ = density(kinds_on(b, every, k, items, instrument("KP-b")))
         naive.append(diag[1])
-    return {"KPb_before": float(np.mean(naive))}
+    return {"KPb_before": float(np.mean(naive)) if naive else float("nan")}
 
 
 # KP-b's post-test closes the course that taught the concept (Bao & Redish 2006): each misconception component
