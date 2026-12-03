@@ -213,6 +213,33 @@ def corr(a, b):
     return float(np.corrcoef(a, b)[0, 1])
 
 
+# HARNESS_SUFIX (default 0; a corrected statistic definition, from a code review of 2 Dec 2026):
+# SU_year_gain_sd_ratio_theta divides raw theta averaged over all eight maths components, four of them untaught by day
+# 180, while its source (Atteberry & McEachin's latent gain SD over NWEA's spring SD) is on RIT, a Rasch logit scale
+# over the content the test covers. A ratio of SDs is not invariant to theta = 0.6 exp(ability / 1.6). 1 adds, from
+# values already held (no draw):
+#   SU_year_gain_sd_ratio_logit  year 1, day 0 to the last school day before the summer, components 0-3 (the taught
+#                                ones), on world.ability;
+#   SU_y2_gain_sd_ratio_logit    year 2, fall (after the summer) to spring (end of day 359), all eight components (all
+#                                taught by then), on world.ability: the source's fall-to-spring gain over the spring SD,
+#                                with year 1's attainment in the spring level as the source's prior attainment is.
+# The theta keys are unchanged.
+HARNESS_SUFIX = 0
+SU_TAUGHT = tuple(range(W.SUMMER_AT // W.DAYS_PER_COMP))  # maths components taught before the summer (0-3)
+
+
+def su_level(th, comps=None):
+    """Each learner's level on the model's logit scale (world.ability), averaged over maths components comps (positions
+    within the domain; None: every column of th)."""
+    th = np.asarray(th) if comps is None else np.asarray(th)[:, list(comps)]
+    return W.ability(th).mean(1)
+
+
+def su_ratio(l0, l1):
+    """SD(l1 - l0) / SD(l1): the spread of the gain over the spread of the later level."""
+    return float(np.std(l1 - l0, ddof=1) / np.std(l1, ddof=1))
+
+
 def parallel_rel(w, seed: int, at: int) -> float:
     """HARNESS_P8REL: r between two fresh random-form maths tests (test_score's defaults, form=None) given in one sitting
     on a branch; own stream [seed, 9960, at], so nothing the run draws moves. The parallel-forms reliability of the
@@ -222,6 +249,16 @@ def parallel_rel(w, seed: int, at: int) -> float:
     if getattr(b, "obs_rng", None) is not None:
         b.obs_rng = np.random.default_rng([int(seed), 9961, int(at)])
     return corr(W.test_score(b, W.MATHS), W.test_score(b, W.MATHS))
+
+
+# HARNESS_SU4R (default 0; a corrected statistic definition, from a blind derivation of the source's estimand):
+# SU4_home_r2_theta is r^2 of the summer change in raw theta over all eight maths components (four untaught) on the home
+# factor h. The source (von Hippel, Workman & Downey 2018, Table 5) is a signed, weak relation (higher SES, slightly
+# better summers) on an IRT scale, and r^2 hides the sign, which in the model is the contest between decay (falls with
+# level, which h raises) and summer use (rises with h). 1 adds, from values already held (no draw):
+#   SU4_home_r_logit   corr(summer change in world.ability averaged over the taught components 0-3, h), signed;
+#   SU4_home_r_escore  corr(summer change in the expected score on form 1301, h), signed (SU4_home_r2's measure).
+HARNESS_SU4R = 0
 
 
 def occ_retest(w, seed: int) -> dict:
@@ -238,10 +275,40 @@ def occ_retest(w, seed: int) -> dict:
     return {"OCC_rt_same": same, "OCC_rt_week": week, "OCC_retest_drop": (same - week) / same}
 
 
+# HARNESS_A3 (default 0; a corrected statistic definition, from a code review of 2 Dec 2026): test_score's default pool
+# runs to comp(d, day // DAYS_PER_COMP) inclusive, so a sitting before the day's events on the first day of a block
+# includes the component whose first lesson is that day (at day 180, component 4). P13_summer_loss, the SU expected
+# scores (su_upto), pre_maths and the self-concept year-1 wave all sit there. 1 adds P13_summer_loss_taught: the same
+# form before and after the break on the taught pool only (upto = taught_upto(day)), on branches with their own streams
+# [seed, 9990, 0 / 1], so nothing the run draws moves. Moving su_upto, pre_maths and explore_selfconcept to taught_upto
+# changes every statistic that reads them: that is a base change, not a key.
+HARNESS_A3 = 0
+
+
+def taught_upto(day: int) -> int:
+    """The last maths position taught before day's events (a sitting before school_day(day)). Day 0 keeps component 0, as
+    test_score's default does, so a pool is never empty."""
+    return int(min(W.PER_DOMAIN - 1, max(0, (day - 1) // W.DAYS_PER_COMP)))
+
+
+def _own_stream(w, seed, tag):
+    b = W.branch(w)
+    b.rng = np.random.default_rng([int(seed), 9990, int(tag)])
+    if getattr(b, "obs_rng", None) is not None:
+        b.obs_rng = np.random.default_rng([int(seed), 9991, int(tag)])
+    return b
+
+
 def stamina_stats(w):
     """S2/K50: per learner, correct answers by position in one 40-item maths sitting; quarters of 10 items. SM_slope =
     mean over learners of the OLS slope of correctness on position (per 10 items, in proportion points); SM_t = its
-    one-sided t over learners (SM1 asks for a significant decline); SM_q1..q4 the quarter accuracies."""
+    one-sided t over learners (SM1 asks for a significant decline); SM_q1..q4 the quarter accuracies.
+    What it can test (from a code review, 2 Dec 2026): items are fresh and random per learner, so position carries no
+    item difficulty, and the only position term in test_score is STAMINA's centred effort decline, entering the logit as
+    ZETA x STAMINA x (position - mean) / 10. SM_slope is therefore 0 in expectation at STAMINA 0 and negative for every
+    STAMINA > 0: a band's upper edge below 0 cannot fail in a search whose STAMINA range starts above 0, and its lower
+    edge constrains the product STAMINA x ZETA (through the response curve). It is a readout of two constants, not a
+    test of a mechanism."""
     y, _ = W.test_score(W.branch(w), W.MATHS, n_items=40, raw=True)
     y = y.astype(float)
     x = (np.arange(40) - 19.5) / 10.0
@@ -421,10 +488,34 @@ def p7_memory(lg):
     return out
 
 
+# HARNESS_P10FIX (default 0; a corrected statistic definition, from a blind derivation of the source's estimand): van
+# der Maas & Molenaar (1992) mean a sudden jump, and warn (p. 401) that smooth growth also gives an after-minus-before
+# difference; P10_spurt > 0 holds for any learner still improving. And P10_var_ratio's between-day variance of daily
+# accuracy includes the binomial noise of each day's mean, which grows when a day has fewer attempts. 1 adds:
+#   P10_jump               (after - before) - (before - prior), windows (cd, cd+10], [cd-10, cd), [cd-21, cd-11) in
+#                          school days: equally spaced, so steady (linear) growth scores 0 and a step at cd scores its size;
+#   P10_excess_var_ratio   mean over events of the between-day variance net of its binomial part (mean over days of
+#                          p(1 - p) / (n - 1), days with n >= 2), 10 days before over days 30-20 before; 1 when only the
+#                          attempt counts change.
+# Both are aligned on the latent formation day, as the registered keys are. No draw.
+HARNESS_P10FIX = 0
+
+
+def _excess_var(dd, yy, lo, hi):
+    sel = (dd >= lo) & (dd < hi)
+    days = [x for x in np.unique(dd[sel]) if (dd[sel] == x).sum() >= 2]
+    if len(days) < 3:
+        return None
+    m = np.array([yy[sel][dd[sel] == x].mean() for x in days])
+    n = np.array([(dd[sel] == x).sum() for x in days])
+    return float(np.var(m, ddof=1) - np.mean(m * (1 - m) / (n - 1)))
+
+
 def p10_chunks(lg, w):
     m = lg["hyper"] >= 0
     i, e, day, y = lg["learner"][m].astype(int), lg["hyper"][m].astype(int), lg["day"][m].astype(int), lg["correct"][m].astype(float)
     spurt, var_before, var_base, n_ev, n_var = [], [], [], 0, 0
+    jump, xv_before, xv_base = [], [], []
     order = np.lexsort((day, e, i))
     i, e, day, y = i[order], e[order], day[order], y[order]
     key = i * 64 + e
@@ -438,6 +529,14 @@ def p10_chunks(lg, w):
         if len(before) and len(after):
             spurt.append(after.mean() - before.mean())
             n_ev += 1
+        if HARNESS_P10FIX:
+            prior = yy[(dd >= cd - 21) & (dd < cd - 11)]
+            if len(before) and len(after) and len(prior):
+                jump.append((after.mean() - before.mean()) - (before.mean() - prior.mean()))
+            xb, x0 = _excess_var(dd, yy, cd - 10, cd), _excess_var(dd, yy, cd - 30, cd - 20)
+            if xb is not None and x0 is not None:
+                xv_before.append(xb)
+                xv_base.append(x0)
         def daily_var(lo, hi):
             sel = (dd >= lo) & (dd < hi)
             days = np.unique(dd[sel])
@@ -449,8 +548,13 @@ def p10_chunks(lg, w):
             var_before.append(vb)
             var_base.append(v0)
             n_var += 1
-    return {"P10_spurt": float(np.mean(spurt)) if spurt else float("nan"), "P10_events": n_ev,
-            "P10_var_ratio": float(np.mean(var_before) / np.mean(var_base)) if n_var else float("nan"), "P10_var_events": n_var}
+    out = {"P10_spurt": float(np.mean(spurt)) if spurt else float("nan"), "P10_events": n_ev,
+           "P10_var_ratio": float(np.mean(var_before) / np.mean(var_base)) if n_var else float("nan"), "P10_var_events": n_var}
+    if HARNESS_P10FIX:
+        out.update({"P10_jump": float(np.mean(jump)) if jump else float("nan"), "P10_jump_events": len(jump),
+                    "P10_excess_var_ratio": float(np.mean(xv_before) / np.mean(xv_base)) if xv_base else float("nan"),
+                    "P10_excess_var_events": len(xv_base)})
+    return out
 
 
 def p11_between_within(lg):
@@ -604,7 +708,34 @@ def z3_assistance(lg, post_maths):
     X = np.column_stack([np.ones(len(post_maths)), unaided, hint, bottom])
     fit = X @ np.linalg.lstsq(X, post_maths, rcond=None)[0]
     r2 = corr(post_maths, fit)
-    return {"Z3_r_correct": r1, "Z3_r_with_help": r2, "Z3_increase": r2 - r1, "Z3_r_hint_rate": corr(post_maths, hint)}
+    out = {"Z3_r_correct": r1, "Z3_r_with_help": r2, "Z3_increase": r2 - r1, "Z3_r_hint_rate": corr(post_maths, hint)}
+    if HARNESS_Z3CV:
+        out.update(z3_cv(post_maths, X))
+    return out
+
+
+# HARNESS_Z3CV (default 0; a corrected statistic definition, from a blind derivation of the source's estimand):
+# Z3_increase compares r(test, unaided share) with r(test, in-sample OLS fit on three predictors that include the
+# unaided share). The multiple correlation of an in-sample fit is at least |r1|, so Z3_increase >= 0 by construction and
+# a sign test on it cannot fail. The source (Feng, Heffernan & Koedinger 2009) also reports the models on held-out
+# years. 1 adds Z3_increase_cv: K-fold out-of-sample predictions for the lean model (intercept + unaided share) and the
+# full one (+ hint rate, bottom-out rate), r of each with the test, difference. It can be negative when the added rates
+# carry no information. Folds come from their own stream (Z3_CV_SEED), so nothing the run draws moves.
+HARNESS_Z3CV = 0
+Z3_CV_K, Z3_CV_SEED = 10, 3303
+
+
+def z3_cv(y, X, k=Z3_CV_K, seed=Z3_CV_SEED):
+    """Out-of-sample r for the lean (columns 0-1 of X) and full (all columns) OLS models, K folds; returns their keys."""
+    fold = np.random.default_rng(seed).permutation(len(y)) % k
+    pred = {"lean": np.empty(len(y)), "full": np.empty(len(y))}
+    for f in range(k):
+        tr, te = fold != f, fold == f
+        for name, cols in (("lean", slice(0, 2)), ("full", slice(None))):
+            beta = np.linalg.lstsq(X[tr][:, cols], y[tr], rcond=None)[0]
+            pred[name][te] = X[te][:, cols] @ beta
+    r_lean, r_full = corr(y, pred["lean"]), corr(y, pred["full"])
+    return {"Z3_r_correct_cv": r_lean, "Z3_r_with_help_cv": r_full, "Z3_increase_cv": r_full - r_lean}
 
 
 # ---- v5b patterns ----
@@ -654,6 +785,18 @@ def g2_time_sampled(lg, m):
     return {"G2_heavy_ts": float(np.mean(heavy)) if heavy else float("nan")}
 
 
+def g2_time_share(lg, m):
+    """G2_share_time (issue #374): gaming as a share of time, the unit of its source. Baker, Corbett, Koedinger & Wagner
+    (2004) coded each 20-s observation by the first behaviour seen, so a window's code is the behaviour in progress when
+    it opens, and the expected share of gaming windows is gaming's share of the time observed. G2_share counts attempts,
+    and a gamed attempt is rapid (rt 2-6 s, world.py:3030), so it is not that share. Here: sum of rt over gaming attempts
+    (behav 1) / sum of rt, over G2_share's mask, pooled as G2_share pools. The model logs no off-task time; the source's
+    denominator includes it. Reads the log only: nothing else moves."""
+    rt = lg["rt"][m].astype(float)
+    tot = rt.sum()
+    return {"G2_share_time": float(rt[lg["behav"][m] == 1].sum() / tot) if tot > 0 else float("nan")}
+
+
 def v5b_patterns(lg, w, pre, post):
     m = (lg["domain"] == W.MATHS) & (lg["day"] >= W.SUMMER_AT)
     i = lg["learner"][m].astype(int)
@@ -668,6 +811,12 @@ def v5b_patterns(lg, w, pre, post):
     req = np.bincount(i, weights=(hp > 0) & (beh == 0), minlength=W.N_LEARNERS)
     err = np.bincount(i, weights=~yc, minlength=W.N_LEARNERS)
     per_err = lambda grp: float(req[grp].sum() / max(err[grp].sum(), 1))
+    # H1 on engaged errors (a corrected statistic definition, from a code review): gamed, harvested and protest attempts
+    # and rapid guesses are wrong by rule and carry the guess flag (world.py 3000-3002); the source (Wood & Wood 1999)
+    # counted help after an engaged error, so they leave the denominator. Same numerator as H1_bottom/H1_top; careless
+    # slips stay. Draws nothing.
+    err_eng = np.bincount(i, weights=~yc & ~lg["guess"][m].astype(bool), minlength=W.N_LEARNERS)
+    per_eng = lambda grp: float(req[grp].sum() / max(err_eng[grp].sum(), 1))
     return {"G1_map": corr(g[:, W.MAP], post), "G1_pap": corr(g[:, W.PAP], post), "G1_pav": corr(g[:, W.PAV], post),
             "G2_share": float((beh == 1).mean()), "G2_heavy": float((gaming > 0.10).mean()),
             "G2_partial": corr(resid(gaming), resid(post)),
@@ -676,9 +825,10 @@ def v5b_patterns(lg, w, pre, post):
             "V8E_G3_value_readout": corr(gaming, readout(w.value[:, W.MATHS], 0.89, np.random.default_rng(6263))),
             "G4_skip": corr(skip_share, post), "G4_wa": corr(g[:, W.WA], harvest), "G4_map": corr(g[:, W.MAP], harvest),
             "H1_bottom": per_err(pre <= lo), "H1_top": per_err(pre >= hi),
+            "H1_bottom_eng": per_eng(pre <= lo), "H1_top_eng": per_eng(pre >= hi),
             "S1_harvesters": float((harvest >= 0.05).mean()),
             "careless_share": float((beh == 2).mean()), "harvest_share": float((beh == 3).mean()),
-            **g2_time_sampled(lg, m),
+            **g2_time_sampled(lg, m), **g2_time_share(lg, m),
             **(h1_help_after_error(lg, pre) if HARNESS_1101B else {})}
 
 
@@ -752,11 +902,13 @@ def m1_m2_discussion(w):
     disc = rng.permutation(classes)[:len(classes) // 2]
     in_disc = np.isin(w.cls, disc)
     rows, rw, wr, n_ans, gain_n, gain_c = [], 0, 0, 0, [], []
+    tally = []  # each pair's answers before and after, for the prevail keys (M1_asymmetry corrected; no draw)
     for item, iso in concept_items(b):
         y, c = first_answers(b, item, instrument("M1"))
         a_, b_ = class_pairs(b, rng, disc)
         ca, cb = class_pairs(b, rng, np.setdiff1d(classes, disc))  # the same pairing, no discussion
         na, nb = W.discuss_pairs(b, a_, b_, item, y, c)
+        tally.append((y[a_], y[b_], na, nb))
         after = y.copy(); after[a_], after[b_] = na, nb
         rw += int((y[a_] & ~na).sum() + (y[b_] & ~nb).sum())
         wr += int((~y[a_] & na).sum() + (~y[b_] & nb).sum())
@@ -773,10 +925,25 @@ def m1_m2_discussion(w):
     rows = np.array(rows)
     bins = np.digitize(rows[:, 0], [0.35, 0.70])
     gains = [float(rows[bins == j, 1].mean()) if (bins == j).any() else float("nan") for j in range(3)]
-    out = {"M1_gain_low": gains[0], "M1_gain_mid": gains[1], "M1_gain_high": gains[2],
+    # A corrected statistic definition (the registry grades M1_neither_gain: "against classes without discussion is not
+    # the source's contrast"): Smith et al. 2009 report the share answering the isomorphic question right in groups
+    # where nobody had answered the first one right; they had no comparison classes. M1_neither_q2 is that share (no
+    # draw).
+    q2_neither = float(np.concatenate(gain_n).mean())
+    out = {"M1_neither_q2": q2_neither, "M1_gain_low": gains[0], "M1_gain_mid": gains[1], "M1_gain_high": gains[2],
            "M1_n_low": int((bins == 0).sum()), "M1_n_mid": int((bins == 1).sum()), "M1_n_high": int((bins == 2).sum()),
            "M1_switch_rw": rw / n_ans, "M1_switch_wr": wr / n_ans, "M1_asymmetry": wr / max(rw, 1),
            "M1_neither_gain": float(np.concatenate(gain_n).mean() - np.concatenate(gain_c).mean())}
+    # M1_asymmetry = wr / rw mixes the persuasion asymmetry with item difficulty and co-construction
+    # (a blind derivation of the source's estimand: = q_r / q_w + (1 - p) c / (p q_w)). The source's quantity is the
+    # prevail ratio in mixed pairs, base-rate free. The keys and definitions match an earlier readout of the same
+    # quantity, so runs that read it stay comparable. Identity: rw == M1_prevail_wrong and
+    # wr == M1_prevail_right + 2 x (both-wrong pairs reaching right).
+    ya, yb, na, nb = (np.concatenate([t[i] for t in tally]) for i in range(4))
+    mixed, bw = ya != yb, ~ya & ~yb
+    right, wrong, co = int((mixed & na & nb).sum()), int((mixed & ~na & ~nb).sum()), int((bw & na & nb).sum())
+    out.update({"M1_prevail_right": right, "M1_prevail_wrong": wrong, "M1_prevail_ratio": right / max(wrong, 1),
+                "M1_p0": float(np.r_[ya, yb].mean()), "M1_coconstruct": co / max(int(bw.sum()), 1)})
     # M2: pairs of similar level, no feedback
     b2 = W.branch(w)
     level = b2.theta[:, list(w.mis_comps)].mean(1)
@@ -833,7 +1000,8 @@ def m4_nominations(w, q=None):
     ev = ev[ev[:, 0] != ev[:, 1]]
     out = {}
     if not len(ev):
-        return {"M4N_named_mean": 0.0, "M4N_reciprocity": float("nan"), "M4N_null_reciprocity": float("nan")}
+        return {"M4N_named_mean": 0.0, "M4N_reciprocity": float("nan"), "M4N_null_reciprocity": float("nan"),
+                "M4N_isolates": 1.0, "M4_peer_help": 0}
     pairs, counts = np.unique(ev, axis=0, return_counts=True)  # (helper, asker), events
     total = np.bincount(pairs[:, 1], weights=counts, minlength=W.N_LEARNERS)
     share = counts / total[pairs[:, 1]]
@@ -868,6 +1036,17 @@ def m4_nominations(w, q=None):
         return {pre + k: v for k, v in d.items()}
 
     out.update(describe(pairs[counts >= M4_C], "M4N_"))
+    # A corrected statistic definition (M4_isolates): the source's isolate is a pupil who names no helper and is named
+    # by nobody, in a nomination network (van Rijsewijk et al. 2018); M4_isolates counts a learner as tied after one
+    # help event in either direction. M4N_isolates is the share per class, averaged, on the registered count rule's
+    # nominations. M4_peer_help is 0 where no peer help exists (the no-peer and teacher-only rivals): every isolate
+    # share is 1 there by construction, so a reader can treat the row as that rival's definitional row.
+    nom = pairs[counts >= M4_C]
+    tied = np.zeros(W.N_LEARNERS, bool)
+    tied[nom[:, 0]] = True
+    tied[nom[:, 1]] = True
+    out["M4N_isolates"] = float(np.mean([np.mean(~tied[w.cls == c]) for c in np.unique(w.cls)]))
+    out["M4_peer_help"] = 1
     lo, hi = 0.0, 1.0  # share rule: mean named falls as q rises
     for _ in range(40):
         mid = (lo + hi) / 2
@@ -1361,8 +1540,16 @@ def ps4_helpless(w):
         cat = W.attribute(b, every, W.MATHS, np.zeros(n, bool), W.judged(b, every, W.MATHS, np.full(n, 0.6)), np.full(n, 0.5))
         ability |= cat == 0
     change = score() - pre
+    # A corrected statistic definition (from a blind derivation of the source's estimand): Diener & Dweck (1978, Table
+    # 2) report the share of children whose performance deteriorated, stayed the same or improved after failure, with
+    # ties as "same". These are those shares among the ability-attributing learners (no draw); a tie (no change in
+    # proportion correct) is "same".
+    ch = change[ability]
     return {"PS4_helpless": float(change[ability].mean()), "PS4_other": float(change[~ability].mean()),
-            "PS4_share_helpless": float(ability.mean())}
+            "PS4_share_helpless": float(ability.mean()),
+            "PS4_share_deteriorated": float(np.mean(ch < 0)) if len(ch) else float("nan"),
+            "PS4_share_same": float(np.mean(ch == 0)) if len(ch) else float("nan"),
+            "PS4_share_improved": float(np.mean(ch > 0)) if len(ch) else float("nan")}
 
 
 # ---- v6c patterns ----
@@ -1572,6 +1759,8 @@ def v7d_end(lg, w):
         out.update({"C4S_middle": S(ms[1]), "C4S_n_by_third": [int((mc & (third == t)).sum()) for t in range(3)]})
         b_, t_ = ms[0], ms[2]
     out.update({"C4S_bottom": S(b_), "C4S_top": S(t_), "C4S_gap": S(t_) - S(b_)})
+    # C4G (a route check): reported beside C4S, never scored. Reads the log only; draws nothing.
+    out.update(c4_guess_shares(lg["guess"][m], mc, c4_loo_thirds(lg, m)))
     if W.MISVAR:  # c4m: the same keys from the expected option shares (equal to the above at M = 1: c4m lemma in checks)
         sel = mc & (third >= 0)
         sub = {key: lg[key][m][sel] for key in ("miserr", "guess", "opt", "item", "learner")}
@@ -1634,6 +1823,19 @@ def c4_holdout_S(sh, item, third, learner, n):
             num += (c & ~a).sum() * (1 - 3 * sh[c & ~a, o].mean())
             den += (c & ~a).sum()
         out.append(float(num / den) if den else float("nan"))
+    return out
+
+
+def c4_guess_shares(guess, mc, third):
+    """C4G_bottom / _middle / _top: the guessed share of wrong multiple-choice trap answers in each Eedi M4 third (0, 1, 2;
+    -1 unplaced is left out). The model reaches C4S's bottom-third dispersion largely through guessed and coin-flip
+    errors, where its sources (K41) put guessing at about 1-25% of low attainers' dispersed errors; this measures that
+    route so the contradiction is disclosed beside the fit. NaN for a third with no answer."""
+    guess, mc, third = np.asarray(guess, bool), np.asarray(mc, bool), np.asarray(third)
+    out = {}
+    for t, name in enumerate(("C4G_bottom", "C4G_middle", "C4G_top")):
+        sel = mc & (third == t)
+        out[name] = float(guess[sel].mean()) if sel.any() else float("nan")
     return out
 
 
@@ -2304,6 +2506,8 @@ def main():
 
     su5 = {"T0": w.theta[:, mcomp].mean(1).copy(), "X0": W.test_score(W.branch(w), W.MATHS, form=1301, upto=su_upto),
            "E0": escore(w)}
+    if HARNESS_SUFIX:
+        su5["TH0"] = w.theta[:, mcomp].copy()
     for day in range(W.SCHOOL_DAYS):
         if day in VS6_DAYS:  # VS6 / EY4 waves (17-week spacing), before the day's events; no draw
             v8["vs6"].append(w.value[:, W.MATHS].copy())
@@ -2327,8 +2531,14 @@ def main():
             before = W.test_score(w, W.MATHS, form=1301, occ_cal=W.calendar(day - 1))
             th_b, floor_b = w.theta[:, mcomp].copy(), np.maximum(w.theta0, W.FLOOR_FRAC * w.peak)[:, mcomp]
             e1 = escore(w)
+            if HARNESS_A3:
+                before_t = W.test_score(_own_stream(w, args.seed, 0), W.MATHS, form=1301, upto=taught_upto(day),
+                                        occ_cal=W.calendar(day - 1))
             W.decay_to(w, W.calendar(day))  # the summer break
             after = W.test_score(w, W.MATHS, form=1301)
+            if HARNESS_A3:
+                after_t = W.test_score(_own_stream(w, args.seed, 1), W.MATHS, form=1301, upto=taught_upto(day))
+                r["P13_summer_loss_taught"] = float((before_t.mean() - after_t.mean()) / before_t.std(ddof=1))
             r["P13_summer_loss"] = float((before.mean() - after.mean()) / before.std(ddof=1))
             th_a = w.theta[:, mcomp]
             t1, t2 = th_b.mean(1), th_a.mean(1)
@@ -2337,6 +2547,9 @@ def main():
             r["SU5_theta_r"] = corr(t1 - su5["T0"], t2 - t1)  # report-only (mean theta, all 8 components)
             r["SU5_obs_r"] = corr(before - su5["X0"], after - before)  # report-only (blind review)
             r["SU5_obs_more_negative"] = bool(r["SU5_obs_r"] < r["SU5_true_r"])  # guard
+            if HARNESS_SUFIX:
+                r["SU_year_gain_sd_ratio_logit"] = su_ratio(su_level(su5["TH0"], SU_TAUGHT), su_level(th_b, SU_TAUGHT))
+                su5["TH_fall"] = th_a.copy()
             over = th_b > floor_b
             num = np.where(over, th_a - floor_b, 0).sum(1)
             den = np.where(over, th_b - floor_b, 0).sum(1)
@@ -2355,6 +2568,10 @@ def main():
                 r["SU3_monthly_sd_ratio" + tag] = float((ds.std(ddof=1) / (W.SUMMER_DAYS / 30.4)) / (dy.std(ddof=1) / 9.0))  # 1.5-2.5
                 r["SU4_home_r2" + tag] = corr(ds, w.h) ** 2  # guard, <= .10 (K15)
                 r["SU_year_gain_sd_ratio" + tag] = float(dy.std(ddof=1) / sd_b)  # sources (NWEA) .39-.46
+            if HARNESS_SU4R:
+                tq = list(range(W.SUMMER_AT // W.DAYS_PER_COMP))  # components taught before the summer
+                r["SU4_home_r_logit"] = corr(W.ability(th_a[:, tq]).mean(1) - W.ability(th_b[:, tq]).mean(1), w.h)
+                r["SU4_home_r_escore"] = corr(e2 - e1, w.h)
             if W.SUMMER_USE:
                 r["SU_share_no_use"] = float((w.su_n == 0).mean())
                 r["SU_mean_uses"] = float(w.su_n.mean())
@@ -2373,6 +2590,11 @@ def main():
                       effort_y2=W.effort(W.branch(w), np.arange(W.N_LEARNERS), W.MATHS),
                       level_y2=w.theta[:, W.comp(W.MATHS, 0):W.comp(W.MATHS, 0) + W.PER_DOMAIN].mean(1),
                       verbal_pre=W.test_score(W.branch(w), W.VERBAL))  # a branch: the main stream is untouched
+            # A new statistic (from a blind derivation of the source's estimand): no key computed the cross-domain
+            # correlation of value, which Goetz et al. (2007) measure (maths with the language of instruction, latent).
+            # Day 0 sets it to VALUE_SD_G^2 / (VALUE_SD_G^2 + VALUE_SD_D^2); under V8E2 the weekly update moves it. Read
+            # beside value_y2.
+            r["V8_value_r_cross_y2"] = corr(w.value[:, W.MATHS], w.value[:, W.VERBAL])
             r.update(p3_far_transfer(w))
         if day == 220:
             r.update(kp_before(w))
@@ -2410,6 +2632,8 @@ def main():
         r.update(st3_stability(w, st3))
     if HARNESS_STAMINA:
         r.update(stamina_stats(w))
+    if HARNESS_SUFIX:  # before the end-of-year sittings (they draw, but do not change theta)
+        r["SU_y2_gain_sd_ratio_logit"] = su_ratio(su_level(su5["TH_fall"]), su_level(w.theta[:, mcomp]))
     post_maths, post_verbal = W.test_score(w, W.MATHS), W.test_score(w, W.VERBAL)
     v8["value_end"] = w.value[:, W.MATHS].copy()
     r.update(v8e_stats(v8, pre_maths, post_maths, start_full))
