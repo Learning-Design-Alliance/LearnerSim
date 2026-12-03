@@ -1230,6 +1230,27 @@ def la_formats(w):
     return out
 
 
+def ex_gap_map(rows):
+    """EX_gap_map, EX_r_expl_pap, EX_explain_share, EX_n_elig (the explain-goal-gate and explain-competence-rate rivals
+    of peer-help-networks, as row 222 reads them). Over eligible peer-help events (a classmate is asked, her skill is
+    automated and she passes no misconception; world._explain_record, written only under world.EXPLAIN_LOG 1, which
+    draws nothing): the explaining rate of helpers with a mastery goal above 0 minus that of the others (1 under the
+    base gate, about 0 at EXPLAIN_GOAL_SCALE 0, about -.025 under EXPLAIN_PROB 1); r(explains, the helper's
+    performance-approach goal z-scored over the cohort that day); the share who explain; and the number of events. rows:
+    the world's _explain_log (a list of (explains, g_MAP, g_PAP, cohort mean and SD of g_PAP) arrays) or None. NaN where
+    there is no event, a goal group is empty, or a column is constant."""
+    nan = float("nan")
+    if not rows:
+        return {"EX_gap_map": nan, "EX_r_expl_pap": nan, "EX_explain_share": nan, "EX_n_elig": 0.0}
+    ex, gm, gp, mu, sd = np.vstack(rows).T
+    ex = ex.astype(bool)
+    hi = gm > 0
+    zp = (gp - mu) / (sd + 1e-9)
+    return {"EX_gap_map": float(ex[hi].mean() - ex[~hi].mean()) if hi.any() and (~hi).any() else nan,
+            "EX_r_expl_pap": corr(ex.astype(float), zp) if ex.std() > 0 and zp.std() > 0 else nan,
+            "EX_explain_share": float(ex.mean()), "EX_n_elig": float(len(ex))}
+
+
 def lb_year(w):
     b = W.branch(w)
     W.decay_to(b, W.calendar(b.day) + 365)
@@ -1241,6 +1262,15 @@ def lb_year(w):
 # Conway, Cohen & Stanhope 1991, Table 1: retention intervals (months) and cohort sizes.
 LB_MONTHS = (3, 15, 27, 39, 41, 53, 65, 77, 89, 101, 113, 125)
 LB_N = (33, 37, 35, 25, 42, 48, 28, 27, 27, 23, 18, 30)
+
+
+def v8_support_stability(p_t1, p_t2, ae_t1):
+    """V8_P_stab_13w, V8_r_P_ae_t1 (a lead from a constant's source: Matos, Reeve, Herrera & Claux 2018, perceived
+    autonomy support at weeks 1-2 (T1) and 14-15 (T2) of a course with a new teacher, stability beta .55-.59 and T1
+    latent r(support, agentic engagement) .42; the model at defaults about .74 and .16 by a Monte Carlo of its weekly
+    formulas). r(perceived support in week 2, in week 15) and r(perceived support, agentic engagement) in week 2, total
+    across learners, latent. A lead for TS_AE, RHO_TS and V8E_ICC jointly, not a target."""
+    return {"V8_P_stab_13w": corr(p_t1, p_t2), "V8_r_P_ae_t1": corr(p_t1, ae_t1)}
 
 
 def lb_known(w):
@@ -1921,6 +1951,32 @@ def _retrieve(b, every, items, recall_p, cal, who, n_times=2, fmt="cr", k=None):
         W.stamp_seen(b, every[who], items[who], cal)
 
 
+AE_SKIP = 2  # weekly records left out at the start: the first carry the build's engagement
+
+
+def ae_week_stats(rec):
+    """AE_r_map, AE_r_pap, AE_r_val, AE_r_beta, AE_r_tsup, AE_r_bel, AE_partial_tsup (the ae-* rivals of
+    belonging-identity, as row 222 reads them). rec: one
+    dict a week, the agentic engagement the weekly update sets ("ae") beside the states it is set from, read just before
+    that update: taught-domain means of the mastery ("gm") and performance-approach ("gp") goals, value ("val"),
+    self-concept ("be") and the belonging logit ("bel"), and the teacher support of the week before ("ts"). Each r is
+    across learners within a week, averaged over weeks; AE_partial_tsup is the weekly standardised slope of engagement
+    on that support with belonging and the mastery goal held (the partial the ae-autonomy-support row reads, Reeve 2013
+    Study 3), averaged. Latent states, no readout error: a source's reliability-corrected r is the comparison. The
+    first AE_SKIP records are left out. NaN with no record left."""
+    keys = (("AE_r_map", "gm"), ("AE_r_pap", "gp"), ("AE_r_val", "val"), ("AE_r_beta", "be"), ("AE_r_tsup", "ts"),
+            ("AE_r_bel", "bel"))
+    R = rec[AE_SKIP:]
+    if not R:
+        return {**{k: float("nan") for k, _ in keys}, "AE_partial_tsup": float("nan")}
+    out = {k: float(np.mean([corr(x["ae"], x[f]) for x in R])) for k, f in keys}
+    z = lambda v: (v - v.mean()) / v.std()
+    sl = [np.linalg.lstsq(np.column_stack([np.ones(len(x["ae"])), z(x["ts"]), z(x["bel"]), z(x["gm"])]), z(x["ae"]),
+                          rcond=None)[0][1] for x in R]
+    out["AE_partial_tsup"] = float(np.mean(sl))
+    return out
+
+
 def sp1f_spacing(w):
     b = W.branch(w)
     every, items, diff, recall_p = _facts(b, W.comp(W.TYPING, 3), 2.0, 7701)
@@ -1940,6 +1996,28 @@ def sp1f_spacing(w):
     return {"SP1f_best_gap": gaps[int(np.argmax(means))], "SP1f_means": means}
 
 
+def h_ask_route(lg, goals_y2):
+    """H_peer_share: the share of logged help requests in the taught domains that go to a classmate (the signature of
+    peer-help-networks' teacher-only rival: teacher-only and the null send none; Araya & Gormaz 2021 about .75).
+    H_r_ask_map, H_r_ask_pap, H_r_ask_pav: r across learners of the year-2 maths request rate (requests / attempts) with
+    the mastery, performance-approach and performance-avoidance goals at the start of year 2 (a lead from the sources:
+    Huet et al. 2011 r(PAp, help use) -.23 to -.32, which the model has no term for; and competence-threat-avoidance's
+    help avoidance). From the log's `ask` only (0 none, 1 the teacher or the system, 2 a classmate; world.attempt). NaN
+    with no request, or when the rate is constant."""
+    nan = float("nan")
+    ask, dom, day, who = lg["ask"], lg["domain"], lg["day"], lg["learner"]
+    req = np.isin(dom, list(W.TAUGHT)) & (ask > 0)
+    out = {"H_peer_share": float((ask[req] == 2).mean()) if req.any() else nan}
+    y2 = (day >= W.SUMMER_AT) & (dom == W.MATHS)
+    n_at = np.bincount(who[y2], minlength=len(goals_y2))
+    n_ask = np.bincount(who[y2 & (ask > 0)], minlength=len(goals_y2))
+    ok = n_at > 0
+    rate = n_ask[ok] / n_at[ok]
+    for name, j in (("map", W.MAP), ("pap", W.PAP), ("pav", W.PAV)):
+        out[f"H_r_ask_{name}"] = corr(rate, goals_y2[ok, j]) if ok.sum() > 2 and rate.std() > 0 else nan
+    return out
+
+
 def ldf_practice(w):
     out = {}
     for name, diff_mean in (("low", 3.5), ("high", 0.5)):
@@ -1956,6 +2034,56 @@ def ldf_practice(w):
         final = recall_p(cal0 + 7).reshape(W.N_LEARNERS, W.ITEMS_PER_COMP).mean(1)
         out[f"LDf_{name}"] = float((final[a_l].mean() - final[~a_l].mean()) / final.std(ddof=1))
     return out
+
+
+PS_EASY, PS_HARD = 0.8, 0.3  # item p bounds of the easy and the hard error (error-run-quitting's statistic)
+
+
+def ps_stop_easy_hard(lg):
+    """PS_stop_or_easy_hard (attribution-persistence's error-run-quitting rival; its statistic, to be read on EDM Cup
+    2023's logs): within learner at equal error run, the odds ratio of stopping after an error on an easy item (item p
+    >= PS_EASY) against one on a hard item (p <= PS_HARD), item p the population's first-attempt correctness. Read off
+    the log as it would be off a platform's: a sitting is a learner's attempts in one domain on one school day, in
+    logged order; an error 'stops' when it is the sitting's last attempt; its error run is the number of consecutive
+    errors in the sitting ending at it (1, 2, 3 or more). Mantel-Haenszel odds ratio over the strata learner x run.
+    Taught domains, the main year (day < SCHOOL_DAYS). PS_stop_easy and PS_stop_hard: the pooled stopping shares. NaN
+    when no stratum holds a stop or a continuation on each side. Positivity (the row's design: errors on both easy and
+    hard items): PS_n_easy_err and PS_n_hard_err count the errors on each side, and PS_item_p_max is the largest item p;
+    on the release base no item reaches p .8 (N 500, seed 0), so the odds ratio and the easy share are NaN there:
+    unanswerable at the source's cut, not null."""
+    nan = float("nan")
+    m = np.isin(lg["domain"], list(W.TAUGHT)) & (lg["day"] < W.SCHOOL_DAYS)
+    who, day, dom = lg["learner"][m].astype(np.int64), lg["day"][m].astype(np.int64), lg["domain"][m].astype(np.int64)
+    item, y = lg["item"][m].astype(np.int64), lg["correct"][m].astype(bool)
+    o = np.lexsort((np.arange(len(who)), dom, day, who))  # learner, day, domain, then logged order
+    who, day, dom, item, y = who[o], day[o], dom[o], item[o], y[o]
+    if not len(who):
+        return {"PS_stop_or_easy_hard": nan, "PS_stop_easy": nan, "PS_stop_hard": nan, "PS_n_easy_err": 0,
+                "PS_n_hard_err": 0, "PS_item_p_max": nan}
+    new = np.r_[True, (who[1:] != who[:-1]) | (day[1:] != day[:-1]) | (dom[1:] != dom[:-1])]
+    last = np.r_[new[1:], True]
+    pos = np.arange(len(y))
+    err = ~y
+    base = np.where(err, np.where(new, pos - 1, -1), pos)  # a reset at each correct answer and before each sitting
+    run = pos - np.maximum.accumulate(base)
+    key = item * 64 + dom  # an item within its domain
+    first = np.unique(np.column_stack([who, key]), axis=0, return_index=True)[1]
+    ks, inv = np.unique(key[first], return_inverse=True)
+    p_item = np.bincount(inv, weights=y[first]) / np.bincount(inv)
+    p = p_item[np.searchsorted(ks, key)]
+    easy, hard = err & (p >= PS_EASY), err & (p <= PS_HARD)
+    sel = easy | hard
+    stratum = who[sel] * 3 + np.minimum(run[sel], 3) - 1
+    stop, e = last[sel], easy[sel]
+    su, si = np.unique(stratum, return_inverse=True)
+    cnt = lambda mask: np.bincount(si, weights=mask.astype(float), minlength=len(su))
+    a, b, c, d = cnt(stop & e), cnt(~stop & e), cnt(stop & ~e), cnt(~stop & ~e)
+    n = a + b + c + d
+    num, den = (a * d / np.maximum(n, 1)).sum(), (b * c / np.maximum(n, 1)).sum()
+    return {"PS_stop_or_easy_hard": float(num / den) if den > 0 and num > 0 else nan,
+            "PS_stop_easy": float(last[easy].mean()) if easy.any() else nan,
+            "PS_stop_hard": float(last[hard].mean()) if hard.any() else nan,
+            "PS_n_easy_err": int(easy.sum()), "PS_n_hard_err": int(hard.sum()), "PS_item_p_max": float(p_item.max())}
 
 
 # ---- EE: the model against the programme's Eedi results ----
@@ -2446,6 +2574,20 @@ def v8e_stats(v8, pre, post, start_full):
     return r
 
 
+def v8_lag_ratios(v8, pre, post):
+    """V8_lag_Q and V8_lag_Q_end (value-achievement's R1, value as a year-long average of competence information, from
+    a design note on value's form).
+    Q = r(value at the end of year 2, pre) / r(value at the start of year 2, pre): value against the year-old pre-test
+    over value at the time of that test. Q_end = r(value_end, pre) / r(value_end, post): the end value's lag profile
+    over a year. Latent maths value (a readout's reliability cancels in each ratio), the observed pre and post tests.
+    Predicted: the base form Q about .89; R1 .92-1.00 and a flat profile; an age-graded weight about 1.05. NaN if a
+    denominator is 0 (or NaN, as on empty input)."""
+    nan = float("nan")
+    r1, r0, rp = corr(v8["value_end"], pre), corr(v8["value_y2"], pre), corr(v8["value_end"], post)
+    return {"V8_lag_Q": float(r1 / r0) if abs(r0) > 1e-12 else nan,
+            "V8_lag_Q_end": float(r1 / rp) if abs(rp) > 1e-12 else nan}
+
+
 def score(r):
     checks = {
         "P1": inside("P1_share", r["P1_share"]) and inside("P1_gain", r["P1_gain"]),
@@ -2475,6 +2617,22 @@ def main():
     args = ap.parse_args()
     t0 = time.time()
     w = W.build(args.seed)
+    # ae-* rivals: each weekly update of the main world records its engagement beside the states it is set
+    # from (ae_week_stats). A wrapper that reads only, on the main world only; restored after the year.
+    ae_rec, _wb = [], W.weekly_belonging
+
+    def _wb_rec(world, *a, **kw):
+        if world is not w:
+            return _wb(world, *a, **kw)
+        T = list(W.TAUGHT)
+        g = world.goal_trait + world.goal_state
+        pre = {"gm": g[:, T, W.MAP].mean(1), "gp": g[:, T, W.PAP].mean(1), "val": world.value[:, T].mean(1),
+               "be": world.beta[:, T].mean(1), "bel": W.bel_logit(world)[:, T].mean(1), "ts": world.tsup.copy()}
+        res = _wb(world, *a, **kw)
+        pre["ae"] = world.ae.copy()
+        ae_rec.append(pre)
+        return res
+    W.weekly_belonging = _wb_rec
     r = {}
     sig = {}
     start_full = W.test_score(W.branch(w), W.MATHS, form=7101, upto=7)  # signature: growth vs start (v7a)
@@ -2603,6 +2761,8 @@ def main():
             r.update(at5_mindset(w))
         if day == 270:
             r.update(p4_assistance(w))
+        if day == 70 and len(w.weekly_ae) > 1:  # week 15, 13 weeks after P_week1 (week 2); no draw
+            r.update(v8_support_stability(v8["P_week1"], W.perceived_support(w), w.weekly_ae[1][0]))
         if day == 300:
             r.update(z1_ai_arms(w))
             if HARNESS_1104:  # report-only: Z1 with the source's answer tool (K36 3.2); own branch, after the registered keys
@@ -2639,6 +2799,8 @@ def main():
     r.update(v8e_stats(v8, pre_maths, post_maths, start_full))
     r.update(v8e2_stats(w, v8, W.logs(w), pre_maths, post_maths, args.seed))
     r.update(v8e4_stats(w, v8, pre_maths, post_maths, post_verbal, args.seed))
+    W.weekly_belonging = _wb  # the year is over
+    r.update(ae_week_stats(ae_rec))
     r.update(v8e5_stats(w, v8, pre_maths, post_maths, args.seed))
     r.update(v8e6_stats(v8, pre_maths, args.seed))
     r.update(v8f_stats(w, post_maths, args.seed))
@@ -2646,6 +2808,7 @@ def main():
     r["P2_self_concept"] = corr(w.beta[:, W.MATHS], w.beta[:, W.VERBAL])
     r["P8_pre_post"] = corr(pre_maths, post_maths)
     r["P8_pre_gain"] = corr(pre_maths, post_maths - pre_maths)
+    r.update(v8_lag_ratios(v8, pre_maths, post_maths))  # value-achievement R1's lag ratios
     if HARNESS_P8REL:  # the scored form of P8 (D0030)
         r["P8_rel_pre"], r["P8_rel_post"] = sig["P8_rel_pre"], parallel_rel(w, args.seed, 1)
         r["P8_pre_post_dis"] = r["P8_pre_post"] / np.sqrt(r["P8_rel_pre"] * r["P8_rel_post"])
@@ -2656,6 +2819,7 @@ def main():
     r.update(p7_memory(lg))
     r.update(p10_chunks(lg, w))
     r.update(p11_between_within(lg))
+    r.update(h_ask_route(lg, goals_y2))  # where help requests go (teacher-only), and help by goal
     r.update(t1_transitions(lg, w))
     r.update(c4_misconceptions(lg, w))
     r.update(d1_item_difficulty(lg, w))
@@ -2665,6 +2829,8 @@ def main():
     r.update(kp_term_pooled(kp_term))
     r.update(m4_help_network(w))
     r.update(m4_nominations(w))
+    if W.EXPLAIN_LOG:  # explain-* rivals: the gap map needs the event record, which EXPLAIN_LOG 1 keeps
+        r.update(ex_gap_map(getattr(w, "_explain_log", None)))
     r.update(tk_teacher(w))
     r.update(ph_parents(w, pre_maths, post_maths))
     r.update(v5d_end(w, post_maths, lg))
@@ -2672,6 +2838,7 @@ def main():
     r.update(lb_year(w))
     r.update(lb_known(w))
     r.update(lc_levels(lg, w))
+    r.update(ps_stop_easy_hard(lg))  # easy-vs-hard stopping odds (error-run-quitting)
     r.update(lf_fluency(lg))
     if HARNESS_IAFM:
         r.update(iafm_stats(lg))

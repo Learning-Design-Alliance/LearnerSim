@@ -1439,7 +1439,7 @@ def build(seed: int = 0) -> World:
                  state=rng.normal(scale=state_sd(), size=n), engage=rng.normal(scale=ENGAGE_SD * ENG_EPISODE, size=n),
                  week_correct=np.zeros((n, N_DOMAINS)), week_n=np.zeros((n, N_DOMAINS)),
                  log={k: [] for k in ("learner", "day", "item", "comp", "hyper", "domain", "correct", "assist",
-                                      "rt", "help", "route", "miserr", "miserr_elim", "behav", "guess")
+                                      "rt", "help", "route", "miserr", "miserr_elim", "behav", "guess", "ask")
                       + (("frag",) if FRAG else ()) + (("opt",) if MISVAR else ())})
     w.psi = psi
     w.last_prac = np.full((n, K), -1, np.int32)
@@ -2839,6 +2839,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     self_help = support == -1
     support[self_help] = NONE
     peer_boost = np.zeros(n)
+    ask_to = np.zeros(n, np.int8)  # logged as `ask`: 1 a request to the teacher or the system, 2 to a classmate
     if help_ok and self_help.any():
         g0 = goals(w, idx, d)
         ph = judged(w, idx, d, p0)
@@ -2852,6 +2853,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             alone = w.friends[idx, 0] < 0
             support[to_peer & alone] = HINT  # no friends: ask the teacher
             to_peer &= ~alone
+        ask_to[ask] = 1
+        ask_to[to_peer] = 2  # draw-free: read only by the log
         if to_peer.any():
             ai, ak = idx[to_peer], k_short[to_peer]
             fr = w.friends[ai]
@@ -3160,7 +3163,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                              ("comp", k_short, np.int8), ("hyper", e_comp, np.int8), ("domain", np.full(n, d), np.int8),
                              ("correct", y, np.bool_), ("assist", assist, np.bool_), ("rt", rt, np.float32),
                              ("help", help_code, np.int8), ("route", route, np.bool_), ("miserr", miserr, np.bool_),
-                             ("miserr_elim", miserr & ~mis_read, np.bool_), ("behav", behav, np.int8), ("guess", guess, np.bool_)):
+                             ("miserr_elim", miserr & ~mis_read, np.bool_), ("behav", behav, np.int8), ("guess", guess, np.bool_),
+                             ("ask", ask_to, np.int8)):
             w.log[key].append(np.asarray(val).astype(dt))
         if WD_CLOCK:  # row 401: the attempt's start on the clock
             w.log["sec"].append(np.asarray(w.wd_t[idx], dtype=np.float64).copy())

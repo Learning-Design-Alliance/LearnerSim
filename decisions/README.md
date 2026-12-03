@@ -51,3 +51,4 @@ line saying which record replaces it.
 | [D0040](D0040-band-review-label-by-author.md) | The pull request's author adds the band-review label once a band review is linked |
 | [D0041](D0041-angle-excess-paired-keys.md) | Well-defined keys beside BF2_ratio, DC3_far_ratio, P7_item_ratio and LD_high (angles, a linear excess, a paired design) |
 | [D0042](D0042-statistic-fix-keys.md) | Corrected and new statistic keys beside fourteen statistics that do not compute what their source measured (five behind switches, off; the rest report-only) |
+| [D0043](D0043-help-engagement-readouts.md) | Report-only readouts for six rival families (help route, explanation, weekly engagement, value's lag, stopping after an error, perceived support) and a draw-free `ask` log column |
