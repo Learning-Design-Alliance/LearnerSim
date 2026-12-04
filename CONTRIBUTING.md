@@ -90,6 +90,7 @@ most probable form in its family.
 | identity tests | `python3 checks/test_<switch>_identity.py` | a switch at its default gives byte-identical output |
 | pre-registration first | `python3 tools/check_prereg.py` | every result in `experiments/` was committed after its study's plan |
 | band review | `python3 tools/check_band_review.py` | a pull request that edits a band, a target's band or role, a fast target, a plant or a reference carries the `band-review` label |
+| held-out values | `python3 tools/check_sealed_values.py` | no file gains a held-out statistic's value: a name in `checks/sealed-keys.json` within 80 characters of a number, or holding a number in JSON or YAML, beyond the hits that predate the check (D0047) |
 | wiki references | `python3 tools/check_wiki_refs.py` | report-only for now: counts the sourced figures with and without a learning-wiki record |
 
 ### Rules that every contribution keeps

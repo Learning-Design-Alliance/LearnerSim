@@ -25,6 +25,11 @@ Five checks, each named in its output line:
             run, the rule checks itself on the reference (RULE): a planted value well outside a band fails, one just
             outside within 2 SDs is a near miss, and an in-band value passes.
 
+Held-out statistics (checks/sealed-keys.json, D0047) are scored only at the programme's stage 5, so none is stored,
+printed or gated here: the reference and fast-targets-sd.json hold none, IDENTITY compares the run with a held-out
+statistic's entries dropped (as checks/sealed_keys.redact), RULE and TARGETS skip any sealed fast target and print how
+many they skipped, and a plant on a held-out statistic prints its verdict alone.
+
     python3 checks/fast_tier.py                    # run all five; exit 1 if any fails
     python3 checks/fast_tier.py --update-reference # rewrite the reference and base files from a fresh run
     python3 checks/fast_tier.py --measure-sd       # remeasure the seed SDs (16 spent seeds; with a base change)
@@ -74,6 +79,8 @@ RTOL, ATOL = 1e-9, 1e-12
 PORTABLE = {"NPY_DISABLE_CPU_FEATURES": "X86_V4 AVX512_ICL AVX512_SPR", "OPENBLAS_CORETYPE": "Haswell"}
 
 sys.path.insert(0, str(MODEL))
+sys.path.insert(0, str(ROOT / "checks"))
+import sealed_keys as SK  # noqa: E402  held-out statistics: never stored, printed or gated here (D0047)
 
 
 # The configuration the stored reference, plants and seed SDs were made on: the release base with the motivation stack
@@ -222,10 +229,17 @@ def load_sd(digest_ref: str) -> tuple[dict, str]:
                                                             f"N {d['N_LEARNERS']} on base {d['base_digest']}")
 
 
+def fast_keys() -> tuple[list, int]:
+    """The fast targets the tier gates, and how many sealed ones it skipped (none should be listed; D0047)."""
+    listed = yaml.safe_load(FAST_TARGETS.read_text())["targets"]
+    keys = [k for k in listed if not SK.is_sealed(k)]
+    return keys, len(listed) - len(keys)
+
+
 def measure_sd() -> int:
     """Run the fast world on every seed in SD_SEEDS and write each fast target's mean and SD across them."""
     rel, harness, over, sources, digest = base()
-    keys = yaml.safe_load(FAST_TARGETS.read_text())["targets"]
+    keys, _ = fast_keys()
     with ThreadPoolExecutor(max_workers=max(1, (os.cpu_count() or 2))) as ex:
         runs = dict(zip(SD_SEEDS, ex.map(lambda s: flat(run("sd", [], s)), SD_SEEDS)))
     for s in SD_SEEDS:
@@ -263,12 +277,13 @@ def main() -> int:
 
     import targets as T
     bands = T.current()
-    keys = yaml.safe_load(FAST_TARGETS.read_text())["targets"]
+    keys, skipped = fast_keys()
+    skip_note = f"; {skipped} held-out fast target(s) skipped (D0047)" if skipped else ""
     ref_base = json.loads(REF_BASE.read_text())
     sds, sd_note = load_sd(read_digest())  # the seed SDs must be of the configuration the runs read (D0027)
     wrong = self_test(bands, keys, sds, flat(json.loads(REF_RUN.read_text())))
     print(f"RULE      {'FAIL' if wrong else 'PASS'}: the near-miss rule on the reference ({len(keys)} targets, "
-          f"{sum(1 for k in keys if sds.get(k))} with a seed SD; {sd_note})"
+          f"{sum(1 for k in keys if sds.get(k))} with a seed SD; {sd_note}{skip_note})"
           + "".join("\n             " + w for w in wrong[:15]))
     if a.self_test:
         return 1 if wrong else 0
@@ -287,7 +302,8 @@ def main() -> int:
 
     if a.update_reference:
         REF.mkdir(parents=True, exist_ok=True)
-        REF_RUN.write_text(json.dumps({k: v for k, v in got.items() if k not in IGNORED}, indent=1, default=float))
+        REF_RUN.write_text(json.dumps(SK.redact({k: v for k, v in got.items() if k not in IGNORED}), indent=1,
+                                      default=float))
         REF_BASE.write_text(json.dumps({"digest": read_digest(), "REL": rel, "HARNESS": harness, "SOURCES": sources,
                                         "N_LEARNERS": N, "seed": SEED}, indent=1) + "\n")
         print(f"reference written: {REF_RUN.relative_to(ROOT)}, {REF_BASE.relative_to(ROOT)} (base {digest})")
@@ -312,7 +328,14 @@ def main() -> int:
         print(f"BASE      PASS: release base {digest}, world.py's defaults ({len(rel)} settings; decisions "
               f"{', '.join(sorted(set(sources.values())))}), read with R5 off as {read_digest()}, the reference's base")
 
-    diffs = same(json.loads(REF_RUN.read_text()), got)
+    ref_run = json.loads(REF_RUN.read_text())
+    if SK.sealed_count(ref_run):
+        bad += 1
+        print(f"IDENTITY  FAIL: the reference holds {SK.sealed_count(ref_run)} held-out entries; run "
+              f"tools/seal_reference.py (D0047)")
+    n_sealed = SK.sealed_count(got)
+    got_open = SK.redact(got)  # a held-out statistic is not compared here: stage 5 computes it fresh (D0047)
+    diffs = same(ref_run, got_open)
     if diffs and extra:  # a candidate differs from the release base's reference by construction: reported, not counted
         print(f"IDENTITY  n/a (candidate): {len(diffs)} statistics differ from the release base's reference; the "
               f"built-in plumbing reads {got.get('plumbing')!r}")
@@ -322,9 +345,9 @@ def main() -> int:
         for d in diffs[:15]:
             print("            ", d)
     else:
-        print(f"IDENTITY  PASS: every statistic equals the reference ({len(flat(got))} scalars; "
-              + (f"{len(NEAR)} equal only to within {RTOL:g} relative, largest difference {max(NEAR):.1e})" if NEAR
-                 else "all exactly)"))
+        print(f"IDENTITY  PASS: every statistic equals the reference ({len(flat(got_open))} scalars; "
+              + (f"{len(NEAR)} equal only to within {RTOL:g} relative, largest difference {max(NEAR):.1e}" if NEAR
+                 else "all exactly") + f"; {n_sealed} held-out entries skipped, D0047)")
 
     fb = flat(got)
     for p in plants:
@@ -333,6 +356,9 @@ def main() -> int:
         ch = fp[k] - fb[k]
         ok = ch <= -p["min_change"] if p["direction"] == "down" else ch >= p["min_change"]
         bad += not ok
+        if SK.is_sealed(k):  # a held-out statistic: the verdict alone (D0047)
+            print(f"PLANTS    {'PASS' if ok else 'FAIL'}: {p['id']}: a held-out statistic (values withheld; D0047)")
+            continue
         print(f"PLANTS    {'PASS' if ok else 'FAIL'}: {p['id']}: {k} {fb[k]:.4f} -> {fp[k]:.4f} "
               f"(change {ch:+.4f}; needed {p['direction']} by {p['min_change']})")
 
@@ -350,7 +376,7 @@ def main() -> int:
     print(f"TARGETS   {'FAIL' if fails else 'PASS'}: {len(keys) - len(fails) - len(near)} of {len(keys)} fast "
           f"targets in band" + (f", {len(near)} near miss{'es' if len(near) > 1 else ''}" if near else "")
           + (f", {len(fails)} outside by more than {Z_FAIL:g} seed SDs" if fails else "")
-          + "".join("\n             " + f for f in fails))
+          + "".join("\n             " + f for f in fails) + skip_note)
     for m in near:
         print("          " + m)
         if os.environ.get("GITHUB_ACTIONS"):
