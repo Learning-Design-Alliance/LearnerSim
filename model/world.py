@@ -1023,7 +1023,7 @@ G9_EV_S = 15.0  # seconds of psychological time per event (judgement); read by _
 # it applies to theta, so theta - G x ret (the durable part) and G x ret stay consistent. No draws.
 G9_GFIX = 0
 # G9 5, M1 multiplicative stability (D0062; off: G9 = 1 is the release form): m, the stability gain of a success at
-# R = e^-1 (judgement, E4's central setting), and S1, the stability in days set by the first success (FITTED to
+# R = e^-1 (judgement, from B2's closed form), and S1, the stability in days set by the first success (FITTED to
 # P13_summer_loss on spent seeds with G9_GFIX 1; 20, 30, 45 and 90 tried, D0062).
 G9_M1_M, G9_M1_S1 = 5.0, 30.0
 # G9 F1 time scale and reading (diag/g9_f1_timescale.py, row 58; NOT REGISTERED, 0/False = off = F1 as committed)

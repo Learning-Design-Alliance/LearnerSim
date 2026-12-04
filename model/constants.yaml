@@ -16134,7 +16134,7 @@ entries:
     doi: NONE
     locator: NONE
     read_level: NONE
-  quantity_measured: 'none: a judgement (E4''s central setting in the spacing-interleaving-fix study), set from B2''s closed form, not from a reading'
+  quantity_measured: 'none: a judgement, set from B2''s closed form, not from a reading'
   quantity_used: M1's stability multiplier for a success at R = e^-1 (G9 5)
   match:
     verdict: n/a
