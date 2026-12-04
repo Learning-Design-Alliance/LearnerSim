@@ -80,6 +80,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   paired standardised difference as keys. The interleaving contrast is refused (a held-out statistic's estimand).
   Nothing in the main run, the fast tier's reference or any band changes (`checks/test_design_contrast.py`).
 
+- The target registry's optional `proxy:` block (D0058; `model/target_registry.py`): a target kept as the closest
+  measure of a construct that no source measures directly states its construct, what the source measured, the search
+  that found nothing closer (with its date and reader), how the simulator produces the analogue, why the contrast
+  should transport and the study wanted. `--check` refuses a block with any field unfilled; `--ladder` labels proxies.
+  KPb_strong (read as KPbT_strong) is the first. No output, band or role changes (`checks/test_proxy_block.py`).
+
 ### Changed
 
 - The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
