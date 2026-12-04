@@ -2929,7 +2929,7 @@ mechanisms:
 
   - id: spacing
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: knowledge growth and retention
       boundary_inputs:
@@ -3017,7 +3017,7 @@ mechanisms:
         basis: 'C0 on literature (FSRS and SuperMemo stability rules, Cepeda 2008); 1 of 10 constants sourced, the rest judgement
           or structural; no data test or held-out mapped target supports it. SP_FAIL''s direction is sourced (FSRS lapse), its
           size is not, and it remains a suspected compensating constant (suspected_causes)'
-      rung: C1
+      rung: C2
       rung_evidence:
       - rung: C0
         evidence:
@@ -3027,10 +3027,15 @@ mechanisms:
       - rung: C1
         evidence:
         - 'out/audit/c1-drafts-2026-11-24/spacing.md'
-      rung_blockers: 'C2: no checks.py closed-form case for space() (the success and failure multipliers and R at review at
-                       planted h and gap). C3: 1 of 10 constants sourced; SP_G2 and SP_FAIL are judgement and SP_FAIL a
-                       suspected compensating constant. C4: S1-S3 (out/audit/c1-drafts-2026-11-24/spacing.md) need a
-                       review design with two post-review delays; no such school-maths data are held'
+      - rung: C2
+        evidence:
+        - checks.py
+        - 'out/audit/c1-drafts-2026-11-24/spacing.md'
+      rung_blockers: 'C3: 1 of 10 constants sourced; SP_G2 and SP_FAIL are judgement and SP_FAIL a suspected compensating
+                       constant. C4: S1-S3 (out/audit/c1-drafts-2026-11-24/spacing.md) need a review design with two
+                       post-review delays; no such school-maths data are held. C2 residual: the closed-form cases are in
+                       checks.py SpacingClosedForm (4 Dec 2026); the null space_off is an ablation, with no byte-identity
+                       run of its own'
       performance:
         held_out_targets:
         - D1_interactivity
@@ -3084,16 +3089,18 @@ mechanisms:
         level: parameter
         rival: SP_FAIL compensates another error (M1F loses AT3, M3, N2)
       next_step:
-        action: 'a checks.py closed-form case for space(): the success multiplier 1 + SP_G2 gap/(gap + h), the failure
-                  multiplier SP_FAIL and no change within a day, at planted h and gap (S1-S3''s in-world values); spacing
-                  still rides with the memory rivals'' flagged band'
-        rung_it_reaches: C2
-        horizon: now
+        action: 'C3: a pre-stated fitting rule for SP_G2 and SP_FAIL on spent data (development only), or a source for
+                  their sizes; spacing still rides with the memory rivals'' flagged band. Done 4 Dec: checks.py
+                  SpacingClosedForm (the success multiplier 1 + SP_G2 gap/(gap + h), capped at HALF_MAX, the failure
+                  multiplier SP_FAIL, no change within a day or before a first practice, at planted h and gap and at
+                  S1-S3''s in-world values, with mutants of world.py caught)'
+        rung_it_reaches: C3
+        horizon: weeks
         needs_people: none
-      focus_score: 1408
+      focus_score: 1056
       focus_inputs:
         influence: 44
-        distance_to_C5: 4
+        distance_to_C5: 3
         open_misses: 8
       inputs:
         ablations:
@@ -4355,7 +4362,7 @@ mechanisms:
 
   - id: familiarity-recognition
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: knowledge growth and retention
       boundary_inputs:
@@ -4451,7 +4458,7 @@ mechanisms:
         tier: inferred
         basis: rests on literature at the strand level and 3 of 3 judgement or structural constants; no data test or held-out
           mapped target supports it
-      rung: C1
+      rung: C2
       rung_evidence:
       - rung: C0
         evidence:
@@ -4461,10 +4468,15 @@ mechanisms:
         - out/audit/c1-drafts-2026-11-06/familiarity-recognition.md
         - 'an earlier decision'
         - 'an earlier decision'
-      rung_blockers: 'C2: no checks.py closed-form case for response.observed on MC (c + (1 - c)(q + (1 - q) FAM_REC f
-        (1 - lure))), the familiarity gains (FAM_G on every attempt, FAM_LESSON) and its slower forgetting (FAM_HALF_X); C4:
+      - rung: C2
+        evidence:
+        - checks.py
+        - response.py
+      rung_blockers: 'C3: FAM_G, FAM_LESSON and FAM_REC are judgement, with no pre-stated fitting rule on spent data; C4:
         S2-exp needs an experiment, S3 stem-equivalent pairs at school age (none held); a strand must read state-trace
-        analysis (Dunn 2008) before S1 is registered'
+        analysis (Dunn 2008) before S1 is registered. C2 residual: the closed-form cases are in checks.py
+        FamiliarityClosedForm (4 Dec 2026); the lesson gain FAM_LESSON (1 - f) has no closed-form case, and the null
+        no_familiarity is an ablation, with no byte-identity run of its own'
       performance:
         held_out_targets:
         - D1_interactivity
@@ -4521,16 +4533,18 @@ mechanisms:
         level: unspecified
         rival: observation-measurement
       next_step:
-        action: 'checks.py closed-form cases: observed() on MC and CR at planted q, f, lure; one attempt''s familiarity
-          gain FAM_G (1 - f) with gen 0 leaving theta; the familiarity floor .5 x peak and the 3x half-life; then the
-          S2-exp world computation of D'
-        rung_it_reaches: C2
-        horizon: now
+        action: 'the S2-exp world computation of D (the C1 signature''s size, computed before any registration); C3
+          needs a pre-stated fitting rule for FAM_REC, FAM_G and FAM_LESSON on spent data. Done 4 Dec: checks.py
+          FamiliarityClosedForm (observed() on MC and CR at planted q, f, lure; one attempt''s familiarity gain FAM_G (1 -
+          f) with gen 0 leaving theta; the familiarity floor .5 x peak and the 3x half-life; mutants of world.py and
+          response.py caught)'
+        rung_it_reaches: C3
+        horizon: weeks
         needs_people: none
-      focus_score: 720
+      focus_score: 540
       focus_inputs:
         influence: 18
-        distance_to_C5: 4
+        distance_to_C5: 3
         open_misses: 10
       inputs:
         ablations:

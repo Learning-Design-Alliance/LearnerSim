@@ -7,6 +7,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Added
 
+- Closed-form checks for spacing and familiarity-recognition (`model/checks.py` `SpacingClosedForm`,
+  `FamiliarityClosedForm`): the half-life update 1 + SP_G2 gap/(gap + h) on success, SP_FAIL on failure and no change
+  within a day; observed() on multiple choice and constructed response at planted q, f and lure; one attempt's
+  familiarity gain FAM_G (1 - f) with theta unchanged on a copied answer; the floor at half the peak and the threefold
+  half-life. Each check fails on a mutant of the code. Both mechanisms move from C1 to C2 in `model/mechanisms.yaml`.
+  No model output changed.
 - The contributor kit (D0028): `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and pull request templates per kind and
   per rung (`.github/`), `CODEOWNERS`, the open issue list generated from the registries (`tools/issue_list.py`,
   `contributing/open-issues.md`), the study template (`experiments/`), the test-tier and compute guide and its runner
