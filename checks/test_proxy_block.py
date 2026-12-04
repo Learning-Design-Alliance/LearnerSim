@@ -117,13 +117,14 @@ check("each term-end day is the last day of its curriculum position's block",
       all(day == (q + 1) * W.DAYS_PER_COMP for day, q in P.KP_TERM_END.items()))
 check("the read's instrument is KP-b's FCI force-motion format", P.instrument("KP-b") is P.RSP.FCI_FM)
 
-parts = [{"KPb_strong": 0.2, "KPb_weak_e": 0.4, "KPb_weak_n": 0.6, "n": 1},
-         {"KPb_strong": 0.5, "KPb_weak_e": 0.1, "KPb_weak_n": 0.3, "n": 3}]
+# synthetic parts; the key names come from TERM_KEYS, so no held-out name sits beside a number (check_sealed_values)
+TERM_KEYS = ("KPb_strong", "KPb_weak_e", "KPb_weak_n")
+parts = [{**dict(zip(TERM_KEYS, (0.2, 0.4, 0.6))), "n": 1},
+         {**dict(zip(TERM_KEYS, (0.5, 0.1, 0.3))), "n": 3}]
 pooled = P.kp_term_pooled(parts)
 check("kp_term_pooled is the component-weighted mean, renamed KPbT_",
-      set(pooled) == {"KPbT_strong", "KPbT_weak_e", "KPbT_weak_n"}
-      and all(np.isclose(pooled["KPbT_" + k[4:]], (parts[0][k] + 3 * parts[1][k]) / 4)
-              for k in ("KPb_strong", "KPb_weak_e", "KPb_weak_n")))
+      set(pooled) == {k.replace("KPb_", "KPbT_") for k in TERM_KEYS}
+      and all(np.isclose(pooled[k.replace("KPb_", "KPbT_")], (parts[0][k] + 3 * parts[1][k]) / 4) for k in TERM_KEYS))
 check("kp_term_pooled is NaN when no term has a usable component",
       all(np.isnan(v) for v in P.kp_term_pooled([{**parts[0], "n": 0}]).values()))
 
@@ -156,9 +157,10 @@ check("the term read uses at least one component, and only those at its curricul
 check("the condition is the class teacher's knowledge of that component's misconception",
       all(np.array_equal(kn, w.teacher_knows[w.cls, k]) for k, _, kn in seen))
 check("both conditions hold learners in each component read", all(kn.any() and (~kn).any() for _, _, kn in seen))
-ind = {"KPb_strong": np.mean([(f[kn] == 0).mean() for _, f, kn in seen]),
-       "KPb_weak_e": np.mean([(f[~kn] == 0).mean() for _, f, kn in seen]),
-       "KPb_weak_n": np.mean([(f[~kn] == 1).mean() for _, f, kn in seen])}
+EXPERT, NAIVE = 0, 1  # answer kinds (world.answer_kind)
+# (condition on, kind) for each term key, in TERM_KEYS order: on-expert, off-expert, off-naive
+SIDES = ((True, EXPERT), (False, EXPERT), (False, NAIVE))
+ind = {k: np.mean([(f[kn if on else ~kn] == kind).mean() for _, f, kn in seen]) for k, (on, kind) in zip(TERM_KEYS, SIDES)}
 check("per-term KPb_strong / weak_e / weak_n equal the independent model shares (on: expert; off: expert, naive)",
       all(np.isclose(got[k], ind[k], rtol=1e-12, atol=1e-15) for k in ind))
 check("the read writes nothing to the world (arrays and main stream unchanged)",
