@@ -50,6 +50,7 @@ ROLES = ("acceptance", "fit-band", "report-only", "carry-both")
 STATUSES = {"in-force", "pending-second-grade"}
 BAND_CLAUSES = ("dir", "size", "no-effect")
 NULL_VALUE = {"TF_ratio": 1.0, "P10_var_ratio": 1.0,  # ratio statistics: no effect is 1; everything else 0
+              "M1_prevail_ratio": 1.0,  # mixed pairs settling right / settling wrong: parity is 1 (D0045)
               # C1's direction is "below mastery": its no-effect value is the source's 80% criterion, logit .8
               "IAFM_theta_below_mastery": math.log(4.0),
               # N1_low claims the committed minority FAILS to overturn the convention: the null it rules out is the

@@ -67,6 +67,14 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   aggregates of the Eedi NeurIPS 2020 data (Wang et al., 2020; CC BY-NC-ND 4.0, not redistributed). No statistic
   changed; the reference's stored pattern verdicts against these bands do (D0044). Shipped under the maintainer's
   waiver of 4 Dec 2026, as D0038.
+- Further bands, new targets and roles (D0045; band review `model/reviews/2026-12-04-band-review-further-rows.md`,
+  written from the sources by reviewers who saw no model value of the rows): KPa_diff, PS2_quit, PS2_share,
+  M1_switch_rw and M3_pairs get bands from sources in the simulator's context; G2_share_time, SM_slope and
+  M1_prevail_ratio become targets, persistence_1y a draft; KPa_diff, PS2_* and AT2_r leave STAT_IN_DOUBT; P2-SC is
+  recorded as a duplicate of P2_self_concept (#251). `model/ps_shares.py` computes the PS2 bands from the ASSISTments
+  2015 skill-builder data (we acknowledge the ASSISTments TestBed; Heffernan & Heffernan, 2014; research use only, no
+  commercial use, data not redistributed). No statistic changed; the reference's stored KP-a verdicts against the new
+  band do (D0045). Shipped under the maintainer's waiver of 4 Dec 2026, as D0038.
 
 ### Fixed
 

@@ -894,5 +894,77 @@
   "instrument": "SR",
   "match": "ON",
   "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md)"
+ },
+ "KPa_diff": {
+  "band": "−.20 to .34",
+  "source": "Steinberg & Sabella 1997; Sabella 1999, ch. 4",
+  "source_age": "university calculus-based physics students",
+  "instrument": "T",
+  "match": "OFF",
+  "age_provenance": "band review 2026-12-04 (D0045; reviews/2026-12-04-band-review-further-rows.md)"
+ },
+ "PS2_quit": {
+  "band": ".058–.14",
+  "source": "ASSISTments 2015 skill-builder data (Heffernan & Heffernan 2014), all pairs; aggregates by model/ps_shares.py",
+  "source_age": "ASSISTments users, grades 6-8",
+  "instrument": "Obs (logs)",
+  "match": "PART",
+  "age_provenance": "band review 2026-12-04 (D0045; reviews/2026-12-04-band-review-further-rows.md)"
+ },
+ "PS2_share": {
+  "band": ".063–.15",
+  "source": "ASSISTments 2015 skill-builder data (Heffernan & Heffernan 2014), all pairs; aggregates by model/ps_shares.py",
+  "source_age": "ASSISTments users, grades 6-8",
+  "instrument": "Obs (logs)",
+  "match": "PART",
+  "age_provenance": "band review 2026-12-04 (D0045; reviews/2026-12-04-band-review-further-rows.md)"
+ },
+ "M1_switch_rw": {
+  "band": ".05–.17",
+  "source": "Levin & Druyan 1993, Table 4, p. 1580",
+  "source_age": "grades 6-10, ages 11-15",
+  "instrument": "Lab",
+  "match": "PART",
+  "age_provenance": "band review 2026-12-04 (D0045; reviews/2026-12-04-band-review-further-rows.md)"
+ },
+ "M3_pairs": {
+  "band": "−.16 to .17",
+  "source": "Levin & Druyan 1993, Table 4, p. 1580",
+  "source_age": "grades 6-10, ages 11-15",
+  "instrument": "Lab",
+  "match": "PART",
+  "age_provenance": "band review 2026-12-04 (D0045; reviews/2026-12-04-band-review-further-rows.md)"
+ },
+ "M1_prevail_ratio": {
+  "band": ".5–1.5",
+  "source": "Levin & Druyan 1993, Table 4, p. 1580",
+  "source_age": "grades 6-10, ages 11-15",
+  "instrument": "Lab",
+  "match": "PART",
+  "age_provenance": "band review 2026-12-04 (D0045; reviews/2026-12-04-band-review-further-rows.md)"
+ },
+ "G2_share_time": {
+  "band": ".002–.071",
+  "source": "Ocumpaugh et al. 2013, Table 1; Baker et al. 2004, p. 387",
+  "source_age": "elementary maths classrooms; middle school",
+  "instrument": "Obs",
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0045; reviews/2026-12-04-band-review-further-rows.md)"
+ },
+ "SM_slope": {
+  "band": "−.025 to −.001",
+  "source": "TIMSS 2019 Methods ch. 10, Exhibit 10.7 and Appendix 10D",
+  "source_age": "grade 4, ages 9-10",
+  "instrument": "T",
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0045; reviews/2026-12-04-band-review-further-rows.md)"
+ },
+ "persistence_1y": {
+  "band": ".20–.55",
+  "source": "Chetty, Friedman & Rockoff 2014b, App. Table 10; Jacob, Lefgren & Sims 2010 (NBER w14065), Tables 3-4",
+  "source_age": "US grades 3-8",
+  "instrument": "T",
+  "match": "PART",
+  "age_provenance": "band review 2026-12-04 (D0045; reviews/2026-12-04-band-review-further-rows.md)"
  }
 }

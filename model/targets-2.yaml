@@ -1910,7 +1910,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b2-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The share of answers switching right to wrong is .02-.12.
+    text: 'The share of paired answers switching right to wrong on misconception items is .05-.17.'
     grade: soft
     reconciled: agree
     band_adequacy: adequate
@@ -1990,8 +1990,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b2-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - 0.02
-  - 0.12
+  - 0.05
+  - 0.17
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -2013,6 +2013,10 @@ entries:
       confidence: high
       how_found: as M1_asymmetry.
     citation_pointer_before: unspecified
+    band_review_2026_12_04:
+      citation: 'Levin & Druyan 1993, Table 4, p. 1580 (misconception problem, grades 6-10)'
+      review: model/reviews/2026-12-04-band-review-further-rows.md
+      note: 'p(1-p) q_w with q_w from the misconception-item prevail ratio (q_r/q_w .5-1.5, so q_w .40-.67, centre .56); p .15-.55, centre .30. On-context only: ordinary concept items (undergraduate peer instruction) are a different measure and are not pooled. Rival: [.02, .15], centre .08, the union over contexts. Grades unchanged (two blind grades needed).'
   wiki: {pending: ingest}
   estimand:
     population_age: as M1_asymmetry (Harvard calculus-based nonmajors physics, Fall 1997; N and ages not reported for Fig.
@@ -2057,8 +2061,8 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: unspecified
-  age_note: unspecified
+  age_status: 'PART'
+  age_note: 'Levin & Druyan 1993: grades 6-10, ages 11-9 to 15-10'
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 5 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
@@ -2310,10 +2314,10 @@ entries:
   pattern: M3
   clauses:
   - id: dir
-    text: In decentralised exchange (pairs or peers, no central source), revision lowers the group's error.
+    text: 'In decentralised exchange on misconception items, revision need not lower the group''s error: a right answer does not reliably win a mixed pair.'
     grade: hazy
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: admits-null
       how: 'differ: the weaker'
@@ -2419,10 +2423,10 @@ entries:
              under '
       at: '2026-11-10'
   - id: size
-    text: The change in the class's share wrong after decentralised revision is -.30 to -.03.
+    text: 'The change in the class''s share wrong after pair revision on misconception items is -.16 to +.17.'
     grade: hazy
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
@@ -2498,8 +2502,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b2-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - -0.3
-  - -0.03
+  - -0.16
+  - 0.17
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -2524,6 +2528,10 @@ entries:
       confidence: high
       how_found: 'PREREGISTRATION.md l.124, l.1859-1862; J1-multiagent-models.md 3.2 (l.213-221), l.492; targets.py TARGET_IN_DOUBT.'
     citation_pointer_before: unspecified
+    band_review_2026_12_04:
+      citation: 'Levin & Druyan 1993, Table 4, p. 1580 (misconception problem, grades 6-10)'
+      review: model/reviews/2026-12-04-band-review-further-rows.md
+      note: 'p(2 q_w - 1) - (1 - p)c with q_w .40-.67, p .15-.55, c .03-.10 (joint extremes; one at a time narrower). On-context only. Rival: [-.35, +.05], the union over contexts; replaces [-.30, -.03] from adults'' numeric networks. Caveat: Levin & Druyan''s groups often did not settle (14 of 30); the simulator''s pairs always do.'
   wiki: {pending: ingest}
   estimand:
     population_age: 1,360 participants "recruited from the World Wide Web" (1,040 in 26 networks, 320 controls), each taking
@@ -2591,8 +2599,8 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: unspecified
-  age_note: unspecified
+  age_status: 'PART'
+  age_note: 'Levin & Druyan 1993: grades 6-10, ages 11-9 to 15-10'
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 7 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
@@ -8159,8 +8167,11 @@ entries:
       step 1)'
     rule: out/audit/age-transport-default-2026-11-10.md 1.5 (V_transport = sample variance of the printed stratum points)
   discriminating:
-    value: unspecified
-    basis: statistic not in out/discrimination.json (2 Nov base)
+    value: 'yes'
+    basis: 'as P2_self_concept, the same statistic (duplicate_of): moved (|z| >= 3) by 3 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)'
+  duplicate_of:
+    key: P2_self_concept
+    basis: 'the same estimand and band; identical at all 2,510 points of a parameter search (r 1.000, largest difference 0.0); earlier separate runs r .996 (a separate study, to be reported in the next research report). Read its discrimination from P2_self_concept (D0045, issue #251)'
   role: tuned
   role_basis: targets.V8F_P2_SC calibration row
   fitted_by: []
@@ -12868,7 +12879,7 @@ entries:
   pattern: PS2
   clauses:
   - id: dir
-    text: A material share of learner-component pairs quit without mastery before the tenth attempt.
+    text: 'A material share of learner-skill pairs stop before the tenth attempt without mastery.'
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -12986,7 +12997,7 @@ entries:
              under '
       at: '2026-11-10'
   - id: size
-    text: Quitting without mastery before attempt 10 is .04-.20 of all pairs.
+    text: 'Stopping without mastery before attempt 10 is .058-.14 of all pairs.'
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -13095,8 +13106,8 @@ entries:
              under '
       at: '2026-11-10'
   band:
-  - 0.04
-  - 0.2
+  - 0.058
+  - 0.14
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -13121,6 +13132,10 @@ entries:
       how_found: 'PREREGISTRATION.md l.221; K4 5.5 (l.347-356), P3 row (l.526).'
     citation_pointer_before: unspecified
     read_level_note: FULL (Kai et al. 2018)
+    band_review_2026_12_04:
+      citation: 'ASSISTments 2015 skill-builder data (Heffernan & Heffernan 2014, https://doi.org/10.1007/s40593-014-0024-x; we acknowledge the ASSISTments TestBed); aggregates by model/ps_shares.py, model/out/ps-shares/result.json'
+      review: model/reviews/2026-12-04-band-review-further-rows.md
+      note: 'all 124,936 learner-by-skill-builder pairs (19,917 learners, 100 sets): .0872 [.0849, .0894] (learner-clustered bootstrap); band = union of the 95% interval and the point / 1.5 to point x 1.5, rounded outward to two significant figures; Kai et al. 2018 .101 on all pairs lies inside. Data: non-commercial research use, not redistributed.'
   wiki: {pending: ingest}
   estimand:
     population_age: as PS1_spin (Kai part; 23,896 middle-school students, 298 schools, 2014-2015; ages not reported in source)
@@ -13166,13 +13181,13 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: unspecified
-  age_note: unspecified
+  age_status: 'PART'
+  age_note: 'ASSISTments users, grades 6-8 (ages about 11-14)'
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 1 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: diagnostic
-  role_basis: 'targets.STAT_IN_DOUBT: PS1 and PS2 bands nearly infeasible together (PREREGISTRATION, PS1 and PS2)'
+  role_basis: 'D0045: off targets.STAT_IN_DOUBT with a band read on all pairs of its own corpus (ASSISTments 2015) by model/ps_shares.py; hazy, so report-only. Diagnostic until a registration sets its role.'
   provisional: true
   mapping_locators:
   - field: estimand.population_age
@@ -13275,7 +13290,7 @@ entries:
   pattern: PS2
   clauses:
   - id: dir
-    text: Among pairs that stop before the tenth attempt, a large minority quit rather than mastered.
+    text: 'Among pairs that end before the tenth attempt, a minority stopped without mastery.'
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -13369,7 +13384,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: Quitters are .30-.60 of early stoppers.
+    text: 'Pairs stopping without mastery are .063-.15 of pairs ending before attempt 10 (stopped plus mastered).'
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -13451,8 +13466,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - 0.3
-  - 0.6
+  - 0.063
+  - 0.15
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -13477,6 +13492,10 @@ entries:
       how_found: as PS2_quit.
     citation_pointer_before: unspecified
     read_level_note: FULL (Kai et al. 2018)
+    band_review_2026_12_04:
+      citation: 'ASSISTments 2015 skill-builder data (Heffernan & Heffernan 2014, https://doi.org/10.1007/s40593-014-0024-x; we acknowledge the ASSISTments TestBed); aggregates by model/ps_shares.py, model/out/ps-shares/result.json'
+      review: model/reviews/2026-12-04-band-review-further-rows.md
+      note: 'all 124,936 learner-by-skill-builder pairs (19,917 learners, 100 sets): .0949 [.0923, .0973] (learner-clustered bootstrap); band = union of the 95% interval and the point / 1.5 to point x 1.5, rounded outward to two significant figures; Kai et al. 2018 43.8% is on a filtered denominator, an upper bound, not used. Data: non-commercial research use, not redistributed.'
   wiki: {pending: ingest}
   estimand:
     population_age: as PS1_spin (Kai part)
@@ -13526,13 +13545,13 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: unspecified
-  age_note: unspecified
+  age_status: 'PART'
+  age_note: 'ASSISTments users, grades 6-8 (ages about 11-14)'
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 1 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: diagnostic
-  role_basis: 'targets.STAT_IN_DOUBT: PS1 and PS2 bands nearly infeasible together (PREREGISTRATION, PS1 and PS2)'
+  role_basis: 'D0045: off targets.STAT_IN_DOUBT with a band read on all pairs of its own corpus (ASSISTments 2015) by model/ps_shares.py; hazy, so report-only. Diagnostic until a registration sets its role.'
   provisional: true
   mapping_locators:
   - field: estimand.unit
