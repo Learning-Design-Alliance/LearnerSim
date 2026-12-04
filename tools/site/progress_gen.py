@@ -218,8 +218,8 @@ def section_glance(pm, tg, st):
     wave (<a href="#search">the search</a>).</span></li>
   <li><span class="big">{n(FIG["rivals_modelled"]["value"]["rivals"])}</span><span class="what">rival explanations written
     down, {FIG["rivals_in_search"]["value"]["categorical_inputs"]} of them in the search (<a href="#rivals">rivals</a>).</span></li>
-  <li><span class="big">{ds["used"]} and {ds["held out"]}</span><span class="what">datasets used to date, and datasets
-    held out for later tests (<a href="#datasets">datasets</a>).</span></li>
+  <li><span class="big">{ds["used"]}</span><span class="what">datasets used to date, and {ds["held out"]} held out
+    for later tests (<a href="#datasets">datasets</a>).</span></li>
 </ul>
 </section>'''
 
@@ -623,7 +623,7 @@ def section_future():
 <ul class="prose">
   <li><strong>The sealed test</strong> of the current model, on the findings and datasets held for it.</li>
   <li><strong>The next search wave</strong>, with new findings, and settings whose ranges the research has changed.
-    Its settings can enter the model only through the monthly validation.</li>
+    A setting it changes is adopted only once it passes every check a change must pass.</li>
   <li><strong>Two more test flights</strong>: motivation over a term, and outcomes over a year or more.</li>
   <li><strong>Checks of code against cases worked out by hand</strong>, the next step for most process models.</li>
 </ul>
