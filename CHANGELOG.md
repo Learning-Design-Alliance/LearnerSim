@@ -70,6 +70,10 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   averaged over 27 games on their own streams, in place of a maximum over three. No existing output changed
   (`checks/test_n1_low_mean.py`); the reference gains the three keys.
 
+- Report-only PS_rel keys (D0055): error-run quitting at the model-relative cut (item p's 80th and 20th percentiles),
+  mathematics only, with forced ends out when the log carries `quit` (QUIT_LOG 1); the literal and all-domain readings
+  beside. No existing output changed (`checks/test_ps_rel.py`); the reference gains the keys present at QUIT_LOG 0.
+
 ### Changed
 
 - The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
