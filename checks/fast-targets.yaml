@@ -5,6 +5,7 @@
 # P9_testing and P6_support (added 24 Nov 2026, D0024) are the model's two built-in plumbing checks (patterns.BUILT_IN,
 # P9 and P6): targets.bands() leaves them out as "plumbing check", so they were not among the 41, and row 401's
 # same-day switch reversed P9 without the fast tier seeing it. Their bands are targets.current()'s.
+# TG_ratio left the list with D0046: it went report-only (targets.STAT_IN_DOUBT), so it is no longer a live band.
 targets:
 - P9_testing
 - P6_support
@@ -42,7 +43,6 @@ targets:
 - KPb_before
 - KPg_gap
 - TG_routine
-- TG_ratio
 - C4S_bottom
 - C4S_top
 - C4S_gap

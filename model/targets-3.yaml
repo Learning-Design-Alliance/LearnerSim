@@ -221,6 +221,10 @@ entries:
     band_review_2026_12_03:
       citation: Ashman, Kalyuga & Sweller 2020 Tables 4, 6; DeCaro & Rittle-Johnson 2012; Schwartz et al. 2011
       review: model/reviews/2026-12-04-band-review-existing-rows.md
+    band_review_2026_12_04_context:
+      citation: 'Ashman, Kalyuga & Sweller 2019, https://doi.org/10.1007/s10648-019-09500-5 (Year 5); DeCaro & Rittle-Johnson 2012, https://doi.org/10.1016/j.jecp.2012.06.009 (grades 2-4); Schwartz, Chase, Oppezzo & Chin 2011, https://doi.org/10.1037/a0025140 (grade 8)'
+      review: model/reviews/2026-12-04-band-review-context-rows.md
+      note: 'Report-only (targets.STAT_IN_DOUBT): the sources nearest on age disagree (problem-solving first .70 [.55, .90] of instruction first; exploration first about 1), and each tests an ordering design other than the simulator''s; Schwartz''s invention design is grade 8. No source matches on age and design together. D0044''s band [.5, 2.6] is kept, reported beside the row and not counted. Rival: keep the off-age band as a counted target, refused. Missing: an on-age study with the simulator''s teach/solve ordering and its far-transfer outcome.'
   wiki: {pending: ingest}
   estimand:
     population_age: grade 8
@@ -302,8 +306,9 @@ entries:
     value: 'yes'
     basis: moved (|z| >= 3) by 1 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: diagnostic
-  role_basis: 'STAGED_OFF_AGE_2 report_only: no age-8-11 source for the far-transfer ratio; the Grades 2-5 subgroup trend
-                (Sinha & Kapur 2021, ABS) is another outcome, so no reversal is claimed'
+  role_basis: 'targets.STAT_IN_DOUBT (D0046): no on-age source shares the simulator''s design, so report-only; before it, STAGED_OFF_AGE_2
+                report_only: no age-8-11 source for the far-transfer ratio; the Grades 2-5 subgroup trend (Sinha & Kapur 2021,
+                ABS) is another outcome, so no reversal is claimed'
   staged: 'STAGED_OFF_AGE_2 report_only: no age-8-11 source for the far-transfer ratio; the Grades 2-5 subgroup trend
             (Sinha & Kapur 2021, ABS) is another outcome, so no reversal is claimed'
   provisional: true
@@ -2756,7 +2761,7 @@ entries:
     text: Prior maths achievement predicts later maths intrinsic motivation positively, controlling earlier motivation.
     grade: hazy
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
@@ -2858,10 +2863,10 @@ entries:
              under '
       at: '2026-11-10'
   - id: size
-    text: The standardised cross-lagged path from achievement to later value is .02 to .16.
+    text: The standardised cross-lagged path from achievement to later value is -.01 to .15.
     grade: hazy
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
@@ -2939,8 +2944,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - 0.02
-  - 0.16
+  - -0.01
+  - 0.15
   band_from: targets.V8F_CALIB
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -2955,6 +2960,10 @@ entries:
     band_review_2026_12_03:
       citation: Lichtenfeld 2023 Tables 4, S5; Garon-Carrier et al. 2016
       review: model/reviews/2026-12-04-band-review-existing-rows.md
+    band_review_2026_12_04_context:
+      citation: 'Lichtenfeld, Pekrun, Marsh, Nett & Reiss 2023, https://doi.org/10.1037/edu0000748, Table S5 (test paths, one-year lag)'
+      review: model/reviews/2026-12-04-band-review-context-rows.md
+      note: 'Restricted to the test paths over one year, as the simulator reads (a test, a one-year lag): .07 (SE .04) and .05 (SE .03); the edges are the two 95% CIs'' extremes, centre .06. Dropped: the grade paths (.12, .11, Table 4) and Garon-Carrier et al. 2016''s two-year lag (.14). Construct caveat: enjoyment, not value. Rival: D0044''s [.02, .16], centre .08, refused. The band now holds zero.'
   wiki: {pending: ingest}
   estimand:
     population_age: Quebec Longitudinal Study of Child Development, representative birth cohort (born 1997-98); analysed 1323-1478;
@@ -3004,7 +3013,7 @@ entries:
     reference_reliability: unspecified
     declared_mismatch: unspecified
   age_status: 'ON'
-  age_note: Quebec grades 1–4 (about 7–10); Vu meta pooled
+  age_note: Lichtenfeld et al. 2023, ages 8-10, test paths
   discriminating:
     value: 'no'
     basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
@@ -3494,11 +3503,19 @@ entries:
     text: Students' behavioural engagement or effort correlates positively with their achievement.
     grade: firm
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
-    role: acceptance
+    role: fit-band
+    band_task:
+      status: not-derivable
+      needs: an on-context source (ages 8-11, achievement measured before effort) whose printed interval is clear of zero
+      finding: 'the one on-context source, Putwain et al. 2019 Table 3, gives .14 and .06 at the readout; their 95% sampling
+        intervals at n 586 reach -.02, so no on-context band clear of zero can be derived (D0046). The clause is a fit band,
+        not an acceptance test, until such a source is read; its grade does not move'
+      written_by: claude/unspecified, from the band-context review (model/reviews/2026-12-04-band-review-context-rows.md)
+      written_at: '2026-12-04'
     grades:
     - grader: A
       graded_by: agent:blind re-grader A, re-grade batch 4 (reviews/2026-11-06-blind-regrade-r4-A.yaml; clean excerpt blind_excerpts/2026-11-06/,
@@ -3578,11 +3595,11 @@ entries:
       superseded_because: 'graded with model values seen: literature notes quote simulator constants, derived model values
         or model output (K25 scope, K40, K42, K41, K18, K22 scope lines)'
   - id: size
-    text: 'The correlation of self-reported effort with prior achievement is .05 to .45 (the two on-age sources disagree by measure:
-      Putwain''s engagement scale is skewed; Furrer''s marks are concurrent).'
+    text: 'The correlation of self-reported effort with prior achievement is -.02 to .22 (Putwain et al. 2019, achievement measured
+      before engagement; a skewed engagement scale caps r, so if anything the band is low).'
     grade: hazy
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
@@ -3690,8 +3707,8 @@ entries:
              under '
       at: '2026-11-10'
   band:
-  - 0.05
-  - 0.45
+  - -0.02
+  - 0.22
   band_from: targets.V8F_CALIB
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -3706,6 +3723,10 @@ entries:
     band_review_2026_12_03:
       citation: Furrer & Skinner 2003 Table 2 (r .33, n 251, marks); Putwain et al. 2019 Table 3 (.16, .07 latent)
       review: model/reviews/2026-12-04-band-review-existing-rows.md
+    band_review_2026_12_04_context:
+      citation: 'Putwain, Nicholson, Pekrun, Becker & Symes 2019, https://doi.org/10.1016/j.learninstruc.2018.11.005, Table 3'
+      review: model/reviews/2026-12-04-band-review-context-rows.md
+      note: 'The simulator''s pre-test precedes effort; restricted to Putwain (teacher-assessed level before engagement, lagged): .14 (T2-T1) and .06 (T4-T1) at the readout, each with its 95% sampling interval at n 586 (clustering ignored), centre .10. Furrer & Skinner 2003''s .34 uses marks concurrent with engagement, which partly reward effort and confound the direction the statistic reads; dropped. Rival: D0044''s [.05, .45], centre .24, refused. Second rival: a split into a lagged target (Putwain) and a concurrent target (Furrer), which needs a new key. The band now holds zero.'
   wiki: {pending: ingest}
   estimand:
     population_age: pooled
@@ -3751,7 +3772,7 @@ entries:
     reference_reliability: unspecified
     declared_mismatch: unspecified
   age_status: 'ON'
-  age_note: pooled
+  age_note: Putwain et al. 2019, Year 6 (about 10)
   discriminating:
     value: 'no'
     basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
@@ -4732,7 +4753,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The 1-year stability of latent value is .33 to .78.
+    text: The 1-year stability of latent value is .43 to .80.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -4891,8 +4912,8 @@ entries:
              under '
       at: '2026-11-10'
   band:
-  - 0.33
-  - 0.78
+  - 0.43
+  - 0.8
   band_from: targets.V8F_CALIB
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -4929,6 +4950,10 @@ entries:
     band_review_2026_12_03:
       citation: Wigfield 1997 Table 4; Lichtenfeld 2023; Paschke 2025
       review: model/reviews/2026-12-04-band-review-existing-rows.md
+    band_review_2026_12_04_context:
+      citation: 'Lichtenfeld et al. 2023, https://doi.org/10.1037/edu0000748 (latent, .59-.65); Paschke, Steinmayr, Mertens, Neubauer & Spinath 2025, https://doi.org/10.1111/cdev.70028 (.51, .75)'
+      review: model/reviews/2026-12-04-band-review-context-rows.md
+      note: 'The simulator''s statistic is latent; restricted to the latent on-age estimates, which sit inside the band registered before D0044: [.43, .80], centre .62 (the midpoint of the latent range .51-.75). Wigfield et al. 1997''s manifest interest stabilities (.29-.47; disattenuated .33-.54) are dropped: disattenuation corrects for reliability and is not a latent model. Rival: D0044''s [.33, .78], centre .55, refused.'
   wiki: {pending: ingest}
   estimand:
     population_age: band pooled over ages 8-12; Arens point at ages about 11-15 (end of Grades 5-9)
@@ -4983,7 +5008,7 @@ entries:
     reference_reliability: unspecified
     declared_mismatch: unspecified
   age_status: 'ON'
-  age_note: Germany G2–6, ages 8–12; Garon-Carrier's .31 at 7–8 excluded
+  age_note: Germany G2–6, ages 8–12; latent estimates only (Lichtenfeld 2023, Paschke 2025)
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 4 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
