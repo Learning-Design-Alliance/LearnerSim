@@ -2319,7 +2319,15 @@ def decay_to(w: World, cal: int):
         else:
             floor = np.maximum(w.theta0, FLOOR_FRAC * w.peak)
         above = used & (w.theta > floor)
-        w.theta = np.where(above, floor + (w.theta - floor) * factor, w.theta)
+        if G9 and G9_GFIX == 2 and getattr(w, 'g9_G', None) is not None:
+            lab = w.g9_G * w.g9_ret
+            dur = w.theta - lab
+            above = used & (dur > floor)
+            w.theta = np.where(above, floor + (dur - floor) * factor + lab, w.theta)
+        else:
+            if G9 and G9_GFIX == 1 and getattr(w, 'g9_G', None) is not None:
+                w.g9_G = np.where(above, w.g9_G * factor, w.g9_G)
+            w.theta = np.where(above, floor + (w.theta - floor) * factor, w.theta)
     hf = FAM_HALF_X * w.half
     factor_f = (1 + t_prev / hf) / (1 + t_now / hf)
     floor_f = min(FLOOR_FRAC * ROLE_FLOOR_FAM, 1.0) * w.fam_peak
@@ -4527,6 +4535,129 @@ _G9_FORMS[1] = {'init': _g9_f1_init, 'ret': _g9_f1_ret, 'event': _g9_f1_event}
 
 
 
+
+
+# G9 form 2, M2 = F2: ACT-R activation-dependent decay (Pavlik & Anderson 2005; Learning-engineering-research
+# studies/simulation/memory-form). Default off: G9 = 1 is the release form. Constants G9_A ... G9_NMAX above.
+
+def _g9_f2_init(w):
+    n, kk = w.theta.shape
+    w.g9_tj, w.g9_dj = np.zeros((n, kk, G9_NMAX)), np.zeros((n, kk, G9_NMAX), np.float32)
+    w.g9_wj, w.g9_nj = np.zeros((n, kk, G9_NMAX), np.float32), np.zeros((n, kk), np.int16)
+
+
+def _g9_f2_m(w, i, k, t):
+    wj = w.g9_wj[i, k].astype(float)
+    lag = np.maximum(np.asarray(t, float)[:, None] - w.g9_tj[i, k], 1.0)
+    s = (wj * lag ** -w.g9_dj[i, k].astype(float)).sum(1)
+    with np.errstate(divide='ignore'):
+        return np.where(s > 0, np.log(np.maximum(s, 1e-300)), -np.inf)
+
+
+def _g9_f2_p(m):
+    with np.errstate(over='ignore'):
+        return 1 / (1 + np.exp((G9_TAU - m) / G9_S))
+
+
+def _g9_f2_ret(w, i, k, cal):
+    return _g9_f2_p(_g9_f2_m(w, i, k, np.full(len(i), G9_H * 86400.0 * cal)))
+
+
+def _g9_f2_event(w, i, k, kind, R, cal):
+    clk = np.where(w.g9_cday[i] == cal, w.g9_clk[i], 0.0)
+    t = G9_H * 86400.0 * cal + clk
+    m = _g9_f2_m(w, i, k, t)
+    d = G9_C * np.exp(m) + G9_A
+    full = w.g9_nj[i, k] >= G9_NMAX
+    if full.any():  # merge the two oldest presentations into one weighted term
+        fi, fk = i[full], k[full]
+        w0, w1 = w.g9_wj[fi, fk, 0].astype(float), w.g9_wj[fi, fk, 1].astype(float)
+        tm = (w0 * w.g9_tj[fi, fk, 0] + w1 * w.g9_tj[fi, fk, 1]) / (w0 + w1)
+        dm = (w0 * w.g9_dj[fi, fk, 0] + w1 * w.g9_dj[fi, fk, 1]) / (w0 + w1)
+        for a_ in (w.g9_tj, w.g9_dj, w.g9_wj):
+            a_[fi, fk, 1:-1] = a_[fi, fk, 2:]
+            a_[fi, fk, -1] = 0
+        w.g9_tj[fi, fk, 0], w.g9_dj[fi, fk, 0], w.g9_wj[fi, fk, 0] = tm, dm, w0 + w1
+        w.g9_nj[fi, fk] -= 1
+    j = w.g9_nj[i, k].astype(int)
+    w.g9_tj[i, k, j], w.g9_dj[i, k, j], w.g9_wj[i, k, j] = t, d, 1.0
+    w.g9_nj[i, k] += 1
+    return _g9_f2_p(_g9_f2_m(w, i, k, t + 1.0))
+
+
+_G9_FORMS[2] = {'init': _g9_f2_init, 'ret': _g9_f2_ret, 'event': _g9_f2_event}
+
+# G9 form 4, M3: the multiscale context model's cascade (Mozer, Pashler, Cepeda, Lindsey & Vul 2009) at the
+# component's labile level (Learning-engineering-research studies/simulation/memory-form). Default off: G9 = 1
+# is the release form. Shape (TAU1, NU, XI at K 8): least squares to Cepeda et al.'s zero-gap surface
+# (1 + .011 t)^-2.1; ER, EF, ES: MCM's eps_r 9 and eps 1; LAM: every time constant's multiplier (1 = the shape).
+G9_M3_K, G9_M3_TAU1, G9_M3_NU, G9_M3_XI = 8, 22.8746, 1.4008, 0.8443
+G9_M3_ER, G9_M3_EF, G9_M3_ES, G9_M3_LAM = 9.0, 1.0, 1.0, 1.0
+
+def _g9_m3_consts():
+    tau = G9_M3_TAU1 * G9_M3_LAM * G9_M3_NU ** np.arange(G9_M3_K)
+    g = G9_M3_XI ** np.arange(G9_M3_K)
+    return tau, g / g.sum()
+
+
+def _g9_m3_init(w):
+    n, kk = w.theta.shape
+    w.g9_x, w.g9_tev = np.zeros((n, kk, G9_M3_K)), np.zeros((n, kk))
+
+
+def _g9_m3_ret(w, i, k, cal):
+    tau, g = _g9_m3_consts()
+    dt = np.maximum(cal - w.g9_tev[i, k], 0.0)
+    return np.minimum(1.0, (w.g9_x[i, k] * np.exp(-dt[:, None] / tau) * g).sum(1))
+
+
+def _g9_m3_event(w, i, k, kind, R, cal):
+    tau, g = _g9_m3_consts()
+    kind = np.broadcast_to(np.asarray(kind), (len(i),))
+    t = cal + np.where(w.g9_cday[i] == cal, w.g9_clk[i], 0.0) / 86400.0
+    x = w.g9_x[i, k] * np.exp(-np.maximum(t - w.g9_tev[i, k], 0.0)[:, None] / tau)
+    c = np.cumsum(g * x, 1) / np.cumsum(g)
+    eps = np.where(kind == 1, G9_M3_ER, np.where(kind == 0, G9_M3_EF, G9_M3_ES))
+    x = x + eps[:, None] * np.maximum(0.0, 1.0 - c)
+    w.g9_x[i, k] = x
+    w.g9_tev[i, k] = t
+    return np.minimum(1.0, (g * x).sum(1))
+
+
+_G9_FORMS[4] = {'init': _g9_m3_init, 'ret': _g9_m3_ret, 'event': _g9_m3_event}
+
+# G9 form 5, M1 multiplicative stability (reference only; spacing-interleaving-fix/g9_m1_form.py).
+G9_M1_M, G9_M1_S1 = 5.0, 7.0
+
+def _g9_m1_init(w):
+    sh = w.theta.shape
+    w.g9_S, w.g9_tev = np.full(sh, G9_T1), np.zeros(sh)
+    w.g9_seen, w.g9_succ = np.zeros(sh, bool), np.zeros(sh, bool)
+
+
+def _g9_m1_ret(w, i, k, cal):
+    return np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(w.g9_S[i, k], 1e-9))
+
+
+def _g9_m1_event(w, i, k, kind, R, cal):
+    kind = np.broadcast_to(np.asarray(kind), (len(i),))
+    seen, S = w.g9_seen[i, k], w.g9_S[i, k]
+    Rt = np.where(seen, np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(S, 1e-9)), 0.0)
+    sinc = 1 + (G9_M1_M - 1) * (1 - Rt) / (1 - np.exp(-1.0))
+    succ = kind == 1
+    first = succ & ~w.g9_succ[i, k]
+    study = np.where(seen, S, G9_T1) + G9_T1 * G9_R102_AS * (1 - Rt)
+    w.g9_S[i, k] = np.where(first, np.maximum(S, G9_M1_S1), np.where(succ, S * sinc, study))
+    w.g9_succ[i, k] = w.g9_succ[i, k] | succ
+    w.g9_seen[i, k] = True
+    w.g9_tev[i, k] = cal
+    return np.ones(len(i))
+
+
+_G9_FORMS[5] = {'init': _g9_m1_init, 'ret': _g9_m1_ret, 'event': _g9_m1_event}
+
+# G9 core double-count fix (memory-form study; 0 = release)
+G9_GFIX = 0
 
 apply_overrides(globals())
 _check_effort_state()
