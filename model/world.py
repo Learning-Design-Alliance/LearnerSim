@@ -918,6 +918,13 @@ OMEGA_SCI_MATHS, OMEGA_HIST_VERB, OMEGA_SCI_HIST, OMEGA_HIST_SCI = 0.5, 0.6, 0.3
 CEIL_B, CEIL_H = 0.25, 0.15
 # choose(): share of practice on the newest component, and of composite items (a curriculum policy).
 CHOOSE_NEWEST, CHOOSE_COMPOSITE = 0.7, 0.3
+# Practice accuracy (D0057; off by default). PRAC_SEL 1: the teacher picks each learner's
+# practice item among the PRAC_M school items whose predicted success, from a noisy estimate of the learner's ability
+# (SD PRAC_NOISE logit, own stream), is nearest PRAC_P (Rosenshine 2012, p. 17: about 80% success); 2: the same from
+# the class mean ability. The w.rng draw count is unchanged. COMP_READY 1: composite items only on components the class
+# has finished (all below the component taught now).
+PRAC_SEL, PRAC_P, PRAC_NOISE, PRAC_M = 0, 0.8, 0.5, 4
+COMP_READY = 0
 # practice_game(): days the class practice game runs (patterns n1_tipping).
 PG_DAYS = 40
 # FAMILY_FORM: the pairing of the four taught domains the world uses (sc_group and the self-concept update's near and
@@ -2517,9 +2524,26 @@ def ability(theta):
     return 1.6 * np.log(np.maximum(theta, 1e-3) / 0.6)
 
 
-def short_item(w: World, k: np.ndarray) -> np.ndarray:
-    """A practice item on each component in k: school-framed items only (v6c2)."""
-    return w.practice_items[k, (w.rng.random(len(k)) * w.practice_n[k]).astype(int)]
+def short_item(w: World, k: np.ndarray, idx=None) -> np.ndarray:
+    """A practice item on each component in k: school-framed items only (v6c2). With PRAC_SEL and the learners idx,
+    targeted to predicted success PRAC_P (see PRAC_SEL)."""
+    u = w.rng.random(len(k))
+    if not PRAC_SEL or idx is None:
+        return w.practice_items[k, (u * w.practice_n[k]).astype(int)]
+    if getattr(w, "prac_rng", None) is None:
+        w.prac_rng = np.random.default_rng([int(w.seed), 4121])
+    idx = np.asarray(idx)
+    a = ability(w.theta[idx, k])
+    if PRAC_SEL == 2:
+        cl = w.cls[idx]
+        a = (np.bincount(cl, weights=a) / np.maximum(np.bincount(cl), 1))[cl]
+    a = a + PRAC_NOISE * w.prac_rng.normal(size=len(k))
+    items = w.practice_items[k]
+    ok = np.arange(items.shape[1])[None, :] < w.practice_n[k][:, None]
+    dist = np.where(ok, np.abs(1 / (1 + np.exp(-(a[:, None] - w.delta_item[items]))) - PRAC_P), np.inf)
+    m = np.minimum(PRAC_M, w.practice_n[k])
+    near = np.argsort(dist, axis=1, kind="stable")
+    return items[np.arange(len(k)), near[np.arange(len(k)), (u * m).astype(int)]]
 
 
 def fires(w: World, i, k, item, frac):
@@ -2797,7 +2821,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         assist = np.zeros(n, bool)
     L = w.limit()
     is_short = k_short >= 0
-    item = np.where(is_short, short_item(w, np.maximum(k_short, 0)), composite_item(w, np.maximum(e_comp, 0)))
+    item = np.where(is_short, short_item(w, np.maximum(k_short, 0), idx), composite_item(w, np.maximum(e_comp, 0)))
     var = None
     if SPARSE_ITEMS:  # the logged variant (own stream); its base item carries format, memory, lure and noise
         var = np.where(is_short, sparse_variant(w, np.maximum(k_short, 0)), -1)
@@ -3236,7 +3260,7 @@ def choose(w: World, idx, d, newest_share=None, composite_share=None):
     newest = w.rng.random(n) < newest_share
     q = np.where(newest, q_cur, w.rng.integers(0, q_cur + 1, size=n))
     k_short = comp(d, 0) + q
-    avail = [e for e, (dd, comps) in enumerate(w.hyper) if dd == d and max(comps) <= comp(d, q_cur)]
+    avail = [e for e, (dd, comps) in enumerate(w.hyper) if dd == d and max(comps) < comp(d, q_cur) + (not COMP_READY)]
     e_comp = np.full(n, -1)
     if avail:
         use = w.rng.random(n) < composite_share

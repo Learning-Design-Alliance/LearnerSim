@@ -3246,6 +3246,31 @@ constants:
     reason: 'row 113: choose()''s practice mix, a curriculum policy (world.py''s comment)'
     read_in:
     - choose
+  PRAC_SEL:
+    owner: infra:curriculum
+    reason: 'the teacher's targeting of each practice item to a predicted success (D0057); 0 off, byte-identical (checks/test_prac_sel.py)'
+    read_in:
+    - short_item
+  PRAC_P:
+    owner: infra:curriculum
+    reason: 'PRAC_SEL's target predicted success (checks/test_prac_sel.py)'
+    read_in:
+    - short_item
+  PRAC_NOISE:
+    owner: infra:curriculum
+    reason: 'PRAC_SEL's noise on the teacher's estimate of ability (logit SD, own stream) (checks/test_prac_sel.py)'
+    read_in:
+    - short_item
+  PRAC_M:
+    owner: infra:curriculum
+    reason: 'PRAC_SEL: items nearest the target among which one is drawn (checks/test_prac_sel.py)'
+    read_in:
+    - short_item
+  COMP_READY:
+    owner: infra:curriculum
+    reason: 'composite items only on components the class has finished (D0057); 0 off, byte-identical (checks/test_prac_sel.py)'
+    read_in:
+    - choose
   PG_DAYS:
     owner: peer-help-networks
     reason: 'row 113: days the class practice game runs (practice_game, where practices spread)'

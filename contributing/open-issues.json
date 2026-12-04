@@ -251,21 +251,21 @@
   {
    "id": "mechanism-rung/response-and-within-task-learning",
    "kind": "mechanism-rung",
-   "title": "response-and-within-task-learning: from none to C0",
+   "title": "response-and-within-task-learning: from C0 to C1",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C0"
+    "rung:C1"
    ],
    "template": "rung-c1-review.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "response-and-within-task-learning"
    },
-   "rung": "none",
-   "next_rung": "C0",
-   "focus_score": 60,
-   "blockers": "C0: the log ability scale A = 1.6 log(theta/.6) has no source (the world.py docstring says it was chosen because levels sit above K); the logistic response and the min-mean blend are sourced (20 Nov). AFM and PFA put learning linear in opportunities on the logit (row 133), so the log mapping of level is a structural assumption that needs a source or a data comparison of log against linear level o…",
-   "next_step": "source the log ability scale, or compare log against linear level in the logit on spent step data (development only); the blend weight per task type (XES3G5M triples already read) is a C3 matter"
+   "rung": "C0",
+   "next_rung": "C1",
+   "focus_score": 50,
+   "blockers": "C1: a falsification signature is not written. Carried to C3: FAIL_LEARN .5 sits at the lower edge of its sourced range (centre .9); the relative-rate form and the effort factor rest on analogues; the blend weight .5 and the log unit 1.6 are judgement",
+   "next_step": "write the falsification signature (a gain per opportunity outside the sourced .02-.12 log odds, or failed recalls learning more than successes, counts against the form); the blend weight per task type, the log curve's scale and FAIL_LEARN against its range are C3 matters"
   },
   {
    "id": "mechanism-rung/belonging-identity",
@@ -327,21 +327,21 @@
   {
    "id": "mechanism-rung/effort-state",
    "kind": "mechanism-rung",
-   "title": "effort-state: from none to C0",
+   "title": "effort-state: from C0 to C1",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C0"
+    "rung:C1"
    ],
    "template": "rung-c1-review.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "effort-state"
    },
-   "rung": "none",
-   "next_rung": "C0",
-   "focus_score": 18,
-   "blockers": "C0: the persistent state and engagement terms have no source, and K50 argues against their persistence",
-   "next_step": "source or remove the persistent state term: size day-level carry-over on a held corpus (ASSISTments 2012-13 response times, K58) after a planted-effect floor"
+   "rung": "C0",
+   "next_rung": "C1",
+   "focus_score": 15,
+   "blockers": "C1: a falsification signature is not written. Carried to C3: four terms rest on analogues (class incentive, daily noise, rapid-guess rule; the goal weights' sizes are judgement); the model's +.1 on performance-approach against a unique effect of about 0 (Putwain et al. 2018); five terms (value motive, conscientiousness, identity x difficulty, helplessness, stamina) name sources whose read level i…",
+   "next_step": "write the falsification signature (a lesson-level share of effort variance outside the sourced 17-41%, or rapid guesses above chance accuracy, counts against the form); read the five unspecified sources; a test of the engagement half-life against the sourced 3.5-9.5 weeks (the model's 8 is outside the 2016 value)"
   },
   {
    "id": "mechanism-rung/parental-help",
@@ -403,40 +403,40 @@
   {
    "id": "mechanism-rung/attendance",
    "kind": "mechanism-rung",
-   "title": "attendance: from none to C0",
+   "title": "attendance: from C0 to C1",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C0"
+    "rung:C1"
    ],
    "template": "rung-c1-review.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "attendance"
    },
-   "rung": "none",
-   "next_rung": "C0",
+   "rung": "C0",
+   "next_rung": "C1",
    "focus_score": 0,
-   "blockers": "C0: the per-day cost check is UNRESOLVED; chronic absence concentrated in some learners and classmates' absences are not modelled",
-   "next_step": "a per-learner distribution of absence and, if needed, a per-day dose to reach the sourced cost; a registered check against the same band"
+   "blockers": "C1: a falsification signature is not written. Carried from C0 to C3: the per-day cost check is UNRESOLVED (a calibration item); the fixed count per learner contradicts the sources' spread; chronic absence concentrated in some learners and classmates' absences are not modelled; the cost rises about fourfold from grade 3 to grade 5 in North Carolina (Aucejo & Romano Table 10), where the model has n…",
+   "next_step": "write the falsification signature (a within-student cost a day outside .004-.010 SD, or one not linear in days missed, counts against the make-up form); then a per-learner distribution of absence and a registered check against the same band (C3)"
   },
   {
    "id": "mechanism-rung/carry-over",
    "kind": "mechanism-rung",
-   "title": "carry-over: from none to C0",
+   "title": "carry-over: from C0 to C1",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C0"
+    "rung:C1"
    ],
    "template": "rung-c1-review.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "carry-over"
    },
-   "rung": "none",
-   "next_rung": "C0",
+   "rung": "C0",
+   "next_rung": "C1",
    "focus_score": 0,
-   "blockers": "C0: no source for its constants; which events change the learning-conditions level is not decided",
-   "next_step": "a multi-year design for CARRY_TAU (two- and three-year persistence), the design of what changes the level, and a fresh held-out check; then switched on and validated in the next release"
+   "blockers": "C1: a falsification signature is not written. Carried to C3: both routes rest on analogues; Carroll's interaction (poor conditions cost most for learners low in ability to understand instruction) is not modelled; CARRY_KAPPA and CARRY_TAU are to be fitted to Chetty, Friedman & Rockoff 2014b Appendix Table 10 t+1 to t+4",
+   "next_step": "write the falsification signature (a persistence profile at t+1 to t+4 outside Appendix Table 10's, or no fade toward about 25%, counts against the form); fit CARRY_KAPPA and CARRY_TAU to it (C3); a fresh held-out check; then switched on and validated in the next release"
   },
   {
    "id": "mechanism-rung/discussion-persuasion",
@@ -4289,6 +4289,46 @@
    "rung": "T0"
   },
   {
+   "id": "target-estimand/G2_share_time",
+   "kind": "target-estimand",
+   "title": "G2_share_time: state its estimand",
+   "labels": [
+    "kind:target",
+    "kind:target-estimand",
+    "ladder:T1"
+   ],
+   "template": "add-source.yml",
+   "missing": [
+    "reliability"
+   ],
+   "source": "Ocumpaugh, J., Baker, R. S. J. d., Gaudino, S., Labrum, M. J., & Dezendorf, T. (2013). Field observations of engagement in Reasoning Mind. In Artificial Intell…",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "G2_share_time"
+   },
+   "role": "diagnostic",
+   "rung": "T0"
+  },
+  {
+   "id": "target-fingerprint/G2_share_time",
+   "kind": "target-fingerprint",
+   "title": "G2_share_time: no ablation singles it out",
+   "labels": [
+    "kind:target",
+    "kind:target-fingerprint",
+    "ladder:T4"
+   ],
+   "template": "rung-c4-data-test.yml",
+   "discriminating": "unspecified",
+   "basis": "out/discrimination.json not found",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "G2_share_time"
+   },
+   "role": "diagnostic",
+   "rung": "T0"
+  },
+  {
    "id": "target-fingerprint/G3_pap",
    "kind": "target-fingerprint",
    "title": "G3_pap: no ablation singles it out",
@@ -4536,6 +4576,46 @@
    "rung": "T0"
   },
   {
+   "id": "target-estimand/M1_prevail_ratio",
+   "kind": "target-estimand",
+   "title": "M1_prevail_ratio: state its estimand",
+   "labels": [
+    "kind:target",
+    "kind:target-estimand",
+    "ladder:T1"
+   ],
+   "template": "add-source.yml",
+   "missing": [
+    "reliability"
+   ],
+   "source": "Levin, I., & Druyan, S. (1993). When sociocognitive transaction among peers fails: The case of misconceptions in science. Child Development, 64(5), 1571-1591.…",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "M1_prevail_ratio"
+   },
+   "role": "diagnostic",
+   "rung": "T0"
+  },
+  {
+   "id": "target-fingerprint/M1_prevail_ratio",
+   "kind": "target-fingerprint",
+   "title": "M1_prevail_ratio: no ablation singles it out",
+   "labels": [
+    "kind:target",
+    "kind:target-fingerprint",
+    "ladder:T4"
+   ],
+   "template": "rung-c4-data-test.yml",
+   "discriminating": "unspecified",
+   "basis": "out/discrimination.json not found",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "M1_prevail_ratio"
+   },
+   "role": "diagnostic",
+   "rung": "T0"
+  },
+  {
    "id": "target-fingerprint/N1_high",
    "kind": "target-fingerprint",
    "title": "N1_high: no ablation singles it out",
@@ -4694,25 +4774,6 @@
    },
    "role": "held-out",
    "rung": "T3"
-  },
-  {
-   "id": "target-fingerprint/P2-SC",
-   "kind": "target-fingerprint",
-   "title": "P2-SC: no ablation singles it out",
-   "labels": [
-    "kind:target",
-    "kind:target-fingerprint",
-    "ladder:T4"
-   ],
-   "template": "rung-c4-data-test.yml",
-   "discriminating": "unspecified",
-   "basis": "statistic not in out/discrimination.json (2 Nov base)",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "P2-SC"
-   },
-   "role": "tuned",
-   "rung": "T0"
   },
   {
    "id": "target-fingerprint/P3_d10",
@@ -5024,6 +5085,46 @@
     "id": "SL1_err"
    },
    "role": "diagnostic",
+   "rung": "T0"
+  },
+  {
+   "id": "target-estimand/SM_slope",
+   "kind": "target-estimand",
+   "title": "SM_slope: state its estimand",
+   "labels": [
+    "kind:target",
+    "kind:target-estimand",
+    "ladder:T1"
+   ],
+   "template": "add-source.yml",
+   "missing": [
+    "reliability"
+   ],
+   "source": "TIMSS & PIRLS International Study Center (2020). Methods and Procedures: TIMSS 2019 Technical Report, chapter 10 (Exhibit 10.7, p. 10.15) and Appendix 10D (pp.…",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "SM_slope"
+   },
+   "role": "tuned",
+   "rung": "T0"
+  },
+  {
+   "id": "target-fingerprint/SM_slope",
+   "kind": "target-fingerprint",
+   "title": "SM_slope: no ablation singles it out",
+   "labels": [
+    "kind:target",
+    "kind:target-fingerprint",
+    "ladder:T4"
+   ],
+   "template": "rung-c4-data-test.yml",
+   "discriminating": "unspecified",
+   "basis": "out/discrimination.json not found",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "SM_slope"
+   },
+   "role": "tuned",
    "rung": "T0"
   },
   {
@@ -5371,6 +5472,46 @@
    "rung": "T0"
   },
   {
+   "id": "target-estimand/persistence_1y",
+   "kind": "target-estimand",
+   "title": "persistence_1y: state its estimand",
+   "labels": [
+    "kind:target",
+    "kind:target-estimand",
+    "ladder:T1"
+   ],
+   "template": "add-source.yml",
+   "missing": [
+    "reliability"
+   ],
+   "source": "Chetty, R., Friedman, J. N., & Rockoff, J. E. (2014). Measuring the impacts of teachers II: Teacher value-added and student outcomes in adulthood. American Eco…",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "persistence_1y"
+   },
+   "role": "diagnostic",
+   "rung": "T0"
+  },
+  {
+   "id": "target-fingerprint/persistence_1y",
+   "kind": "target-fingerprint",
+   "title": "persistence_1y: no ablation singles it out",
+   "labels": [
+    "kind:target",
+    "kind:target-fingerprint",
+    "ladder:T4"
+   ],
+   "template": "rung-c4-data-test.yml",
+   "discriminating": "unspecified",
+   "basis": "no readout",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "persistence_1y"
+   },
+   "role": "diagnostic",
+   "rung": "T0"
+  },
+  {
    "id": "rival-unscored/self-concept-comparison/individual differences in comparison",
    "kind": "rival-unscored",
    "title": "self-concept-comparison: build and score the rival 'individual differences in comparison'",
@@ -5497,9 +5638,9 @@
    "prediction": "cross-path size increases from grade 2-3 to 5-6 (Ehm et al. 2014: contrast only at grade 3); part of the age-as-input item"
   },
   {
-   "id": "rival-unscored/effort-state/short day state",
+   "id": "rival-unscored/effort-state/ten-day day state",
    "kind": "rival-unscored",
-   "title": "effort-state: build and score the rival 'short day state'",
+   "title": "effort-state: build and score the rival 'ten-day day state'",
    "labels": [
     "kind:rival",
     "rung:C3"
@@ -5507,12 +5648,12 @@
    "template": "propose-rival.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
-    "id": "effort-state/short day state"
+    "id": "effort-state/ten-day day state"
    },
    "built": false,
    "switch": "",
-   "mechanism": "the day state carries little from one day to the next: STATE_HL_SHORT on",
-   "prediction": "effort-persistence measured day-to-day carry .21 [.15, .27] against the model's .86; the flight bundle already sets it; a registration decides the simulator default (findings.yaml F-effort-persistence)"
+   "mechanism": "the earlier form: the day state keeps a half-life of 10 school days (EFF_HALF 10, the default before D0029)",
+   "prediction": "day-to-day carry-over of about .93 against the sources' .21 (Vasalampi et al. 2021) and .07-.08 (Malmberg & Martin 2019); the short-lag form replaced it in the release base (D0029)"
   },
   {
    "id": "rival-unscored/effort-state/state matters more on harder items",
@@ -6965,7 +7106,6 @@
     "unsourced-constant/FRAG_H",
     "unsourced-constant/FRIEND_V",
     "unsourced-constant/G9_EV_S",
-    "unsourced-constant/G9_NMAX",
     "unsourced-constant/GOAL_CORR",
     "unsourced-constant/HALF_MAX",
     "unsourced-constant/INTF_WG",
