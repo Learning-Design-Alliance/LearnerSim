@@ -58,3 +58,4 @@ line saying which record replaces it.
 | [D0047](D0047-held-out-statistics-out-of-fast-tier.md) | Held-out statistics out of the fast tier: the reference, seed SDs and fast targets hold none; a fitting plant; a CI check against new held-out values |
 | [D0048](D0048-kpbt-weak-n-held-out.md) | KPbT_weak_n, a restatement of the held-out KPb_weak_n, joins the held-out set and leaves the fast tier |
 | [D0049](D0049-quit-log-column.md) | A draw-free log column `quit` under the switch `QUIT_LOG` (off by default) that tells a sitting's quit from its forced end (the school-day budget) |
+| [D0050](D0050-m3-qw-readout.md) | M3_qw: report-only keys beside M3_pairs reading q_w (mixed pairs settling on the wrong answer), p and c from the pairs' answers, no draw |

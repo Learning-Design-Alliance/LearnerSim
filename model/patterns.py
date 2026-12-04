@@ -959,11 +959,38 @@ def m1_m2_discussion(w):
     return out
 
 
+def m3_pair_counts(ya, yb, na, nb):
+    """Counts behind M3_qw from pairs' answers before (ya, yb) and after (na, nb) discussion (booleans, True = right):
+    mixed pairs (one right, one wrong), mixed pairs ending both wrong and both right, both-wrong pairs and those ending
+    both right. Draws nothing."""
+    mixed, bw = ya != yb, ~ya & ~yb
+    return {"mixed": int(mixed.sum()), "mixed_wrong": int((mixed & ~na & ~nb).sum()),
+            "mixed_right": int((mixed & na & nb).sum()), "pairs": int(len(ya)),
+            "both_wrong": int(bw.sum()), "both_wrong_right": int((bw & na & nb).sum())}
+
+
+def m3_qw_keys(n):
+    """The matched readout of M3_pairs (D0050). The source (Levin & Druyan 1993, as the band derivation reads it)
+    reports which answer prevails in mixed groups: q_w, the share of mixed pairs that settle on the wrong answer. M3_pairs'
+    band is derived through M3 = p (2 q_w - 1) - (1 - p) c, with p (share of mixed pairs) and c (both-wrong pairs reaching
+    right) taken as ranges; these keys read q_w, p and c directly. The simulator's mixed pairs always settle
+    (world.discuss_pairs), so M3_qw_settled equals M3_qw; it is kept as the source's settled-groups reading."""
+    nan = float("nan")
+    settled = n["mixed_wrong"] + n["mixed_right"]
+    return {"M3_qw": n["mixed_wrong"] / n["mixed"] if n["mixed"] else nan,
+            "M3_qw_settled": n["mixed_wrong"] / settled if settled else nan,
+            "M3_p_mixed": n["mixed"] / n["pairs"] if n["pairs"] else nan,
+            "M3_coconstruct": n["both_wrong_right"] / n["both_wrong"] if n["both_wrong"] else nan,
+            "M3_n_mixed": n["mixed"]}
+
+
 def m3_central(w):
     """Revision on trap items: in random pairs, or after seeing a central source (confidence 0.85) whose
-    answer is wrong or right. Relative change in the share answering wrong, pooled over classes and items."""
+    answer is wrong or right. Relative change in the share answering wrong, pooled over classes and items.
+    The pairs arm also gives M3_qw and its companions (m3_qw_keys), read from the answers with no draw."""
     W.new_sitting(w)
     out = {}
+    counts = dict.fromkeys(("mixed", "mixed_wrong", "mixed_right", "pairs", "both_wrong", "both_wrong_right"), 0)
     for name in ("pairs", "wrong_hub", "right_hub"):
         b = W.branch(w)
         rng = np.random.default_rng(5304)
@@ -974,12 +1001,15 @@ def m3_central(w):
                 a_, b_ = class_pairs(b, rng, np.unique(b.cls))
                 after = y.copy()
                 after[a_], after[b_] = W.discuss_pairs(b, a_, b_, item, y, c)
+                for k, v in m3_pair_counts(y[a_], y[b_], after[a_], after[b_]).items():
+                    counts[k] += v
             else:
                 every = np.arange(W.N_LEARNERS)
                 hub = np.full(W.N_LEARNERS, name == "right_hub")
                 after = W.revise(b, every, item, y, c, hub, np.full(W.N_LEARNERS, 0.85))
             w0 += int((~y).sum()); w1 += int((~after).sum())
         out[f"M3_{name}"] = (w1 - w0) / w0
+    out.update(m3_qw_keys(counts))
     return out
 
 
