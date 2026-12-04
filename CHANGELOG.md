@@ -74,6 +74,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   mathematics only, with forced ends out when the log carries `quit` (QUIT_LOG 1); the literal and all-domain readings
   beside. No existing output changed (`checks/test_ps_rel.py`); the reference gains the keys present at QUIT_LOG 0.
 
+- Design contrasts at a run's own constants (D0056; `model/evaluator/design_contrast.py`): paired arms on branches of
+  one warm world (practice spacing, retrieval against restudy, mastery-gated correctives, worked examples), each beside
+  its ablation worlds, run after a unit's main run in processes of their own at the unit's OVERRIDE and seed, with the
+  paired standardised difference as keys. The interleaving contrast is refused (a held-out statistic's estimand).
+  Nothing in the main run, the fast tier's reference or any band changes (`checks/test_design_contrast.py`).
+
 ### Changed
 
 - The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
