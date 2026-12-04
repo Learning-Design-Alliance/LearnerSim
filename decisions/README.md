@@ -65,3 +65,4 @@ line saying which record replaces it.
 | [D0054](D0054-n1-low-mean.md) | N1_low_mean: report-only mean of the low-C game shares over 27 games on their own streams, beside N1_low |
 | [D0055](D0055-ps-rel.md) | PS_rel: report-only error-run quitting at the model-relative cut, mathematics only, forced ends out (QUIT_LOG 1), literal and all-domain readings beside |
 | [D0056](D0056-design-contrast-wave.md) | Design contrasts at a run's own constants: the evaluator's paired-arm designs run beside a search unit, report-only, the interleaving contrast refused |
+| [D0058](D0058-fast-tier-on-shipped-base.md) | The fast tier reads the shipped base (R5 on): reference and seed SDs remade, P6_support's reviewed band applied, C4S_gap and C4S_bottom confirmed out (printed, not gated, bands kept) |

@@ -10441,8 +10441,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b3-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - 0.2
-  - 1.2
+  - 0.45
+  - 1.5
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -10465,6 +10465,13 @@ entries:
       confidence: high
       how_found: 'PREREGISTRATION.md l.20; F5-developmental.md 1.5 (l.72-79), Unverified ("effect sizes. Abstract only").'
     citation_pointer_before: unspecified
+    band_review_2026_12_03:
+      citation: Lamborn, Fischer & Pipp 1994, Table 2 and Fig. 1, p. 502 (ages 9-12, d_av of the same learners with high
+        against low support)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: 'held back by D0044 (the fast tier read R5 off); applied by D0058 with the fast tier on the shipped base
+        (model/reviews/2026-12-04-band-review-fast-tier-r5-on.md); targets.CORRECTED carries the band (patterns.BANDS
+        keeps the band first registered)'
   wiki: {pending: ingest}
   estimand:
     population_age: '156 volunteers aged 14-28 (12 per age 14-24, twelve 25-26, twelve 27-28; 6 female, 6 male each): middle
