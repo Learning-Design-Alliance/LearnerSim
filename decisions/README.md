@@ -69,3 +69,4 @@ line saying which record replaces it.
 | [D0058](D0058-proxy-block.md) | The `proxy:` block in the target registry, every field required; KPb_strong (read as KPbT_strong) the first proxy, its production checked against the code |
 | [D0059](D0059-w5-blind-bands.md) | Wave-5 band records for M3_qw, the DC4 pair readings, V8_lag_Q_angle, N1_low_mean, the PS_rel rows and KPbT_strong (proxy), set by an unexposed reader; no registry edit |
 | [D0060](D0060-g9-labile-decays-once.md) | G9's labile part decays once: the component decay also shrinks the stored labile gain (G9_GFIX), a defect fix, off |
+| [D0061](D0061-fast-tier-on-shipped-base.md) | The fast tier reads the shipped base (R5 on): reference and seed SDs remade, P6_support's reviewed band applied, C4S_gap and C4S_bottom confirmed out (printed, not gated, bands kept) |

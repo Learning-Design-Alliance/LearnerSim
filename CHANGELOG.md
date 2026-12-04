@@ -156,6 +156,14 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   out with it. `checks/sealed-keys.json` is re-exported (98 names, three prefixes); `tools/seal_reference.py` drops it
   from the fast tier's reference, seed SDs and fast targets (20 remain); `checks/sealed-baseline.json` gains its 53
   pre-existing rows. No model output, statistic or band changed.
+- The fast tier reads the release base as it ships, the motivation stack R5 on (D0061; band review
+  `model/reviews/2026-12-04-band-review-fast-tier-r5-on.md`): its reference and seed SDs are remade on the shipped base
+  (digest `ee7be3200aeb46cd`); from D0027 it had set R5 off. P6_support's reviewed band [0.45, 1.50] (Lamborn, Fischer &
+  Pipp 1994), held back by D0044, is applied. C4S_gap and C4S_bottom are outside their bands on the shipped base on
+  every spent seed at full size (.106 and .514): a finding about the model, recorded under the fast tier's new
+  `confirmed_out` (printed on every run, not gated); their bands do not move, and C4 stays not credited. `--measure-sd`
+  is restart-safe. No world setting or model output changed. Shipped under the maintainer's waiver of 4 Dec 2026, as
+  D0038.
 
 ### Fixed
 
