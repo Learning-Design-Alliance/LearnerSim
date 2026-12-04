@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "model"
 SETTING = ROOT / "checks" / "state-estimator.yaml"
 sys.path.insert(0, str(ROOT / "checks"))
-from fast_tier import NEAR, PORTABLE, R5_OFF, base, same  # noqa: E402
+from fast_tier import FORMS_OFF, NEAR, PORTABLE, R5_OFF, base, same  # noqa: E402
 
 
 def current() -> tuple[str, dict]:
@@ -62,7 +62,7 @@ def step(args, env, label):
 def e3_pipeline(cfg: dict) -> tuple[bool, dict]:
     """E3: DEFAULT and SELFTEST, then the scoring job; returns (DEFAULT and SELFTEST passed, the job's readouts)."""
     _, _, over, _, _ = base()
-    over = over + R5_OFF  # the reference was made with R5 off, before D0027 (fast_tier.R5_OFF)
+    over = over + R5_OFF + FORMS_OFF  # the reference was made with R5 off, before D0027 (fast_tier.R5_OFF), and before D0063
     ok = True
     law, seed, obs = (str(x) for x in cfg["job"])
     with tempfile.TemporaryDirectory(prefix="estimator-smoke-") as tmp:
