@@ -62,6 +62,10 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   (`model/checks.py`, `KnownRespondClosedForm`); each check fails on a mutant of the line it guards. No model output
   changed.
 
+- A defect fix under a switch, off by default and byte-identical when off (D0060): `G9_GFIX` makes the component
+  decay shrink G9's stored labile gain by the factor it applies to theta, so the labile part is lost once, not twice
+  (`checks/test_g9_gfix.py`). No model output changed.
+
 - Two switches for practice accuracy, off by default and byte-identical when off (D0057): `PRAC_SEL` targets each
   short practice item to a predicted success of `PRAC_P` (.80) and `COMP_READY` assigns composites only on finished
   components (`checks/test_prac_sel.py`). No model output changed.
