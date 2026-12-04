@@ -47,6 +47,10 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   (`model/checks.py`, `KnownRespondClosedForm`); each check fails on a mutant of the line it guards. No model output
   changed.
 
+- Two switches for practice accuracy, off by default and byte-identical when off (D0057): `PRAC_SEL` targets each
+  short practice item to a predicted success of `PRAC_P` (.80) and `COMP_READY` assigns composites only on finished
+  components (`checks/test_prac_sel.py`). No model output changed.
+
 - A draw-free log column `quit` under a new switch `QUIT_LOG`, off by default and byte-identical when off (D0049):
   True on a failed attempt whose quit draw ended the domain's sitting while planned slots remained, so a reader can
   tell a quit from a forced end (the school-day budget). No model output changed (`checks/test_quit_log.py`).

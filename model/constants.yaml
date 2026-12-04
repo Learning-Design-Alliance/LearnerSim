@@ -12558,7 +12558,7 @@ entries:
     off): each direct gain on component B from an attempt or a lesson passes tau * S_AB * gain *...); not yet audited'
 - name: XFER_TAU
   value: 1.0
-  line: 913
+  line: 920
   role: judgement
   configs: []
   source:
@@ -12587,7 +12587,7 @@ entries:
   notes: '''XFER_TAU = 1, fixed by rule'' (world.py comment); no source for 1.'
 - name: US_RH
   value: 0.25
-  line: 914
+  line: 921
   role: judgement
   configs: []
   source:
@@ -12616,7 +12616,7 @@ entries:
   notes: '''rho_H .25 fixed'' (summer-use.md); K15 gives a weak SES link; no number.'
 - name: US_SD
   value: 1.0
-  line: 914
+  line: 921
   role: judgement
   configs: []
   source:
@@ -12646,7 +12646,7 @@ entries:
     source)''.'
 - name: US_RATE
   value: 4.0
-  line: 914
+  line: 921
   role: fitted
   configs: []
   source: &id053
@@ -12687,7 +12687,7 @@ entries:
     settings).'
 - name: US_G
   value: 0.05
-  line: 914
+  line: 921
   role: fitted
   configs: []
   source: *id053
@@ -12710,7 +12710,7 @@ entries:
     settings).'
 - name: MEM_FLOOR
   value: int(os.environ.get("MEM_FLOOR", "0"))
-  line: 925
+  line: 932
   role: judgement
   configs: []
   source:
@@ -12744,7 +12744,7 @@ entries:
            section 1).'
 - name: MEM_C
   value: float(os.environ.get("MEM_C", "1.0"))
-  line: 926
+  line: 933
   role: judgement
   configs: []
   source:
@@ -12782,7 +12782,7 @@ entries:
            section 1).'
 - name: MEM_SAV
   value: int(os.environ.get("MEM_SAV", "0"))
-  line: 927
+  line: 934
   role: judgement
   configs: []
   source:
@@ -12814,7 +12814,7 @@ entries:
            section 1).'
 - name: SAV_K
   value: float(os.environ.get("SAV_K", "1.0"))
-  line: 928
+  line: 935
   role: judgement
   configs: []
   source:
@@ -12847,7 +12847,7 @@ entries:
            section 1).'
 - name: MEM_INTF
   value: int(os.environ.get("MEM_INTF", "0"))
-  line: 929
+  line: 936
   role: judgement
   configs: []
   source:
@@ -12879,7 +12879,7 @@ entries:
            section 1).'
 - name: INTF_WG
   value: float(os.environ.get("INTF_WG", "1.0"))
-  line: 930
+  line: 937
   role: judgement
   configs: []
   source:
@@ -12912,7 +12912,7 @@ entries:
            section 1).'
 - name: TWO_STORE
   value: os.environ.get("TWO_STORE", "0") == "1"
-  line: 931
+  line: 938
   role: structural
   configs:
   - base
@@ -12938,7 +12938,7 @@ entries:
     not yet audited'
 - name: LAB_S0
   value: 2.0
-  line: 932
+  line: 939
   role: judgement
   configs: []
   source:
@@ -12974,7 +12974,7 @@ entries:
     not yet audited'
 - name: CONS
   value: 0.15
-  line: 932
+  line: 939
   role: judgement
   configs: []
   source:
@@ -13005,7 +13005,7 @@ entries:
     not yet audited'
 - name: LAB_G
   value: 3.0
-  line: 932
+  line: 939
   role: judgement
   configs: []
   source:
@@ -13041,7 +13041,7 @@ entries:
     not yet audited'
 - name: LAB_FAIL
   value: 0.8
-  line: 932
+  line: 939
   role: judgement
   configs: []
   source:
@@ -13076,7 +13076,7 @@ entries:
     not yet audited'
 - name: FB_S
   value: 1.0
-  line: 933
+  line: 940
   role: judgement
   configs: []
   source:
@@ -13106,7 +13106,7 @@ entries:
   notes: '(a file not in this repository)'
 - name: FACT_FIX
   value: 1
-  line: 945
+  line: 952
   role: structural
   configs: []
   source:
@@ -13130,7 +13130,7 @@ entries:
   notes: default off; adoption is David's World default set to the release base's value by row 404 (D0026); it was 0.
 - name: FACT_S_STUDY
   value: 11.0
-  line: 945
+  line: 952
   role: sourced
   configs: []
   source:
@@ -13158,7 +13158,7 @@ entries:
   notes: read only when FACT_FIX is 1
 - name: FACT_SD
   value: 0.46
-  line: 945
+  line: 952
   role: sourced
   configs: []
   source:
@@ -13186,7 +13186,7 @@ entries:
   notes: read only when FACT_FIX is 1; independent of every other learner trait (no source for a correlation)
 - name: FACT_FIX_GROWTH
   value: 1
-  line: 952
+  line: 959
   role: structural
   configs: []
   source:
@@ -13210,7 +13210,7 @@ entries:
   notes: default off; adoption is David's World default set to the release base's value by row 404 (D0026); it was 0.
 - name: FACT_G_S_STUDY
   value: 6.75
-  line: 952
+  line: 959
   role: fitted
   configs: []
   source:
@@ -13243,7 +13243,7 @@ entries:
   notes: read only when FACT_FIX_GROWTH is 1
 - name: FACT_G_STAB
   value: 15.0
-  line: 952
+  line: 959
   role: fitted
   configs: []
   source:
@@ -13274,7 +13274,7 @@ entries:
   notes: read only when FACT_FIX_GROWTH is 1; skill items keep G_STAB
 - name: FACT_G_STUDY_FRAC
   value: 0.0
-  line: 952
+  line: 959
   role: judgement
   configs: []
   source:
@@ -13298,7 +13298,7 @@ entries:
   notes: read only when FACT_FIX_GROWTH is 1; also the study after a failure with the answer shown (row 266 part 2)
 - name: FACT_FIX_SHOWN
   value: 1
-  line: 958
+  line: 965
   role: structural
   configs: []
   source:
@@ -13325,7 +13325,7 @@ entries:
   notes: default off; adoption is David's World default set to the release base's value by row 404 (D0026); it was 0.
 - name: USE_KNOWN
   value: 1
-  line: 959
+  line: 966
   role: structural
   configs:
   - base
@@ -13349,7 +13349,7 @@ entries:
     not yet audited'
 - name: USE_ELIM
   value: 1
-  line: 959
+  line: 966
   role: structural
   configs:
   - base
@@ -13373,7 +13373,7 @@ entries:
     not yet audited'
 - name: OCC_PT_SD
   value: 4.79
-  line: 967
+  line: 974
   role: sourced
   configs:
   - base
@@ -13413,7 +13413,7 @@ entries:
            po 0, against SRW 1999 Table 2 13.1 / 25.8 / 50.1 / 0.'
 - name: ELIM_NO_CORRECT
   value: 1
-  line: 963
+  line: 970
   role: structural
   configs:
   - base
@@ -13442,7 +13442,7 @@ entries:
            re-baseline with the on-arm values of out/row250-elim-correct/result.json.'
 - name: SPACE_RULE
   value: v7h
-  line: 959
+  line: 966
   role: structural
   configs:
   - base
@@ -13466,7 +13466,7 @@ entries:
     not yet audited'
 - name: FRAG
   value: 0
-  line: 972
+  line: 979
   role: structural
   configs:
   - base
@@ -13492,7 +13492,7 @@ entries:
            default 0: an effortful attempt at a short trap item is fragmentary with chance FRAG_H ...); not yet audited'
 - name: FRAG_H
   value: 0.0
-  line: 972
+  line: 979
   role: judgement
   configs:
   - harness
@@ -13523,7 +13523,7 @@ entries:
            default 0: an effortful attempt at a short trap item is fragmentary with chance FRAG_H ...); not yet audited'
 - name: PSTATE
   value: 1
-  line: 980
+  line: 987
   role: structural
   configs:
   - base
@@ -13549,7 +13549,7 @@ entries:
            review, with a scope limit: rho = 1 is sourced only for near-ident...); not yet audited'
 - name: MISVAR
   value: 0
-  line: 987
+  line: 994
   role: structural
   configs:
   - base
@@ -13575,7 +13575,7 @@ entries:
            component has three misconceptions, all keyed on every trap MC item...); not yet audited'
 - name: GOAL_SCALE
   value: 0.3
-  line: 1048
+  line: 1055
   role: judgement  # was fitted; re-derivation 3 Nov (out/audit/rederivation-1.md)
   configs:
   - base
@@ -13625,7 +13625,7 @@ entries:
            stays out (in band only at >= .50, which harms G2 and G3). the re-fit is done; G1 is a goal-mechanism miss.'
 - name: ABL_GROWTH_COUP
   value: 0
-  line: 1068
+  line: 1075
   role: structural
   configs:
   - harness
@@ -13647,7 +13647,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: ABL_ANCHOR
   value: 0
-  line: 1069
+  line: 1076
   role: structural
   configs:
   - harness
@@ -13669,7 +13669,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: GOAL_SCALE_GB
   value: 1.0
-  line: 1070
+  line: 1077
   role: structural
   configs:
   - harness
@@ -13691,7 +13691,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: GOAL_SCALE_HSG
   value: 1.0
-  line: 1070
+  line: 1077
   role: structural
   configs:
   - harness
@@ -13713,7 +13713,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: GOAL_SCALE_Q
   value: 1.0
-  line: 1070
+  line: 1077
   role: structural
   configs:
   - harness
@@ -13735,7 +13735,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: GOAL_SCALE_VIS
   value: 1.0
-  line: 1070
+  line: 1077
   role: structural
   configs:
   - harness
@@ -13757,7 +13757,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: REFUTE_TEACH
   value: 1.0
-  line: 1071
+  line: 1078
   role: structural
   configs:
   - harness
@@ -13779,7 +13779,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: REFUTE_DISC
   value: 1.0
-  line: 1071
+  line: 1078
   role: structural
   configs:
   - harness
@@ -13801,7 +13801,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: NO_DECAY
   value: 0
-  line: 1072
+  line: 1079
   role: structural
   configs:
   - harness
@@ -13823,7 +13823,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: ABL_MIS
   value: 0
-  line: 1091
+  line: 1098
   role: structural
   configs:
   - harness
@@ -13845,7 +13845,7 @@ entries:
            result is byte-identical to the code before it (traces/ablation_defect_tests.py)'
 - name: ABL_TASK_CLASS
   value: 0
-  line: 1092
+  line: 1099
   role: structural
   configs:
   - harness
@@ -13867,7 +13867,7 @@ entries:
            result is byte-identical to the code before it (traces/ablation_defect_tests.py)'
 - name: ABL_BELONGING
   value: 0
-  line: 1093
+  line: 1100
   role: structural
   configs:
   - harness
@@ -13889,7 +13889,7 @@ entries:
            result is byte-identical to the code before it (traces/ablation_defect_tests.py)'
 - name: ABL_PEERS
   value: 0
-  line: 1094
+  line: 1101
   role: structural
   configs:
   - harness
@@ -13911,7 +13911,7 @@ entries:
            result is byte-identical to the code before it (traces/ablation_defect_tests.py)'
 - name: ABL_GOALS
   value: 0
-  line: 1095
+  line: 1102
   role: structural
   configs:
   - harness
@@ -14808,7 +14808,7 @@ entries:
   notes: "Added 12 Nov 2026 (realism fix 1 Amendment 2, after the SIT_LEN_MED fit saturated under quitting)."
 - name: HELP_OK_SPLIT
   value: 0
-  line: 1147
+  line: 1154
   role: structural
   configs:
   - harness
@@ -14830,7 +14830,7 @@ entries:
            at 0 every result is byte-identical to the code before it (traces/ablation_switch_tests.py, traces/defect_fix_tests.py)'
 - name: LESSON_ONE_PATH
   value: 0
-  line: 1148
+  line: 1155
   role: structural
   configs:
   - harness
@@ -15818,9 +15818,114 @@ entries:
   audit: []
   notes: 'Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py''s own comment, diag/SOURCE-CHECKS.md
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
+- name: PRAC_SEL
+  value: 0
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: '1: each short practice item is drawn among the PRAC_M school items whose predicted success, from a noisy estimate of the learner''s ability, is nearest PRAC_P; 2: the same from the class mean ability; 0: a uniform draw'
+  match:
+    verdict: n/a
+    reason: a switch, scale or unit, not a sourced number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'default-off switch (D0057); off, every result is byte-identical (checks/test_prac_sel.py) (added 4 Dec 2026)'
+- name: PRAC_P
+  value: 0.8
+  role: judgement
+  configs:
+  - harness
+  source:
+    citation: 'Rosenshine, B. (2012). Principles of instruction: Research-based strategies that all teachers should know. American Educator, 36(1), 12-19, 39'
+    doi: NONE
+    locator: 'p. 17: optimal success rate about 80 percent; 82% vs 73% in the most and least successful fourth-grade maths classrooms (secondary report)'
+    read_level: FULL
+  quantity_measured: none (a judgement setting)
+  quantity_used: 'PRAC_SEL''s target predicted success of a practice item'
+  match:
+    verdict: n/a
+    reason: the source reports a classroom success rate, used as the target
+  drives: []
+  flags:
+  - secondary-source
+  verified_by: unverified
+  audit: []
+  notes: 'default-off switch (D0057); off, every result is byte-identical (checks/test_prac_sel.py) (added 4 Dec 2026)'
+- name: PRAC_NOISE
+  value: 0.5
+  role: judgement
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a judgement setting)
+  quantity_used: 'PRAC_SEL: SD (logit) of the teacher''s error in estimating a learner''s ability, own random stream'
+  match:
+    verdict: n/a
+    reason: a switch, scale or unit, not a sourced number
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'default-off switch (D0057); off, every result is byte-identical (checks/test_prac_sel.py) (added 4 Dec 2026)'
+- name: PRAC_M
+  value: 4
+  role: judgement
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a judgement setting)
+  quantity_used: 'PRAC_SEL: the number of items nearest the target among which one is drawn (keeps item variety)'
+  match:
+    verdict: n/a
+    reason: a switch, scale or unit, not a sourced number
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'default-off switch (D0057); off, every result is byte-identical (checks/test_prac_sel.py) (added 4 Dec 2026)'
+- name: COMP_READY
+  value: 0
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: '1: choose() assigns composite items only on hyperedges whose components are all below the component taught now'
+  match:
+    verdict: n/a
+    reason: a switch, scale or unit, not a sourced number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'default-off switch (D0057); off, every result is byte-identical (checks/test_prac_sel.py) (added 4 Dec 2026)'
 - name: PG_DAYS
   value: 40
-  line: 906
+  line: 913
   role: judgement
   configs:
   - harness
@@ -15850,7 +15955,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: FAMILY_FORM
   value: 0
-  line: 910
+  line: 917
   role: structural
   configs:
   - harness
@@ -15875,7 +15980,7 @@ entries:
 - name: FAMILY_FORMS
   value: "{1: {MATHS: VERBAL, VERBAL: MATHS, SCIENCE: HISTORY, HISTORY: SCIENCE},\n                2: {MATHS: HISTORY, HISTORY:\
     \ MATHS, SCIENCE: VERBAL, VERBAL: SCIENCE}}"
-  line: 911
+  line: 918
   role: structural
   configs:
   - harness
@@ -15898,7 +16003,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9
   value: 1
-  line: 992
+  line: 999
   role: structural
   configs:
   - harness
@@ -15923,7 +16028,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.
 - name: G9_T1
   value: 1.7435547991921907
-  line: 993
+  line: 1000
   role: sourced
   configs:
   - harness
@@ -15951,7 +16056,7 @@ entries:
     release base's value by row 404 (D0026); it was 3.4871095983843814 (the rule's value).
 - name: G9_AS
   value: 1.0
-  line: 993
+  line: 1000
   role: judgement
   configs:
   - harness
@@ -15974,7 +16079,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_AR
   value: 19.95272917004801
-  line: 993
+  line: 1000
   role: sourced
   configs:
   - harness
@@ -16000,7 +16105,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_EV_S
   value: 15.0
-  line: 995
+  line: 1002
   role: judgement
   configs:
   - harness
@@ -16031,7 +16136,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_F1_BLOCK
   value: 0
-  line: 997
+  line: 1004
   role: structural
   configs:
   - harness
@@ -16055,7 +16160,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_F1_SESS
   value: 4
-  line: 998
+  line: 1005
   role: structural
   configs:
   - harness
@@ -16080,7 +16185,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.
 - name: G9_F1_RTRACE
   value: true
-  line: 999
+  line: 1006
   role: structural
   configs:
   - harness
@@ -16104,7 +16209,7 @@ entries:
     release base's value by row 404 (D0026); it was False.
 - name: G9_F1_RBAR
   value: 0.75
-  line: 1000
+  line: 1007
   role: sourced
   configs:
   - harness
@@ -16130,7 +16235,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_R102
   value: 1
-  line: 1005
+  line: 1012
   role: structural
   configs:
   - harness
@@ -16154,7 +16259,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.
 - name: G9_R102_AR
   value: 159.62183336038407
-  line: 1006
+  line: 1013
   role: fitted
   configs:
   - harness
@@ -16186,7 +16291,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_R102_AS
   value: 0.0625
-  line: 1006
+  line: 1013
   role: fitted
   configs:
   - harness
@@ -16219,7 +16324,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.5.
 - name: R101
   value: 0
-  line: 1012
+  line: 1019
   role: structural
   configs:
   - harness
@@ -16243,7 +16348,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R101_SIM_MAX
   value: 2.0
-  line: 1013
+  line: 1020
   role: fitted
   configs:
   - harness
@@ -16274,7 +16379,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R101_DISC_G
   value: 1.28
-  line: 1013
+  line: 1020
   role: fitted
   configs:
   - harness
@@ -16304,7 +16409,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R55_WE
   value: 0
-  line: 1017
+  line: 1024
   role: structural
   configs:
   - harness
@@ -16328,7 +16433,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R55_GAIN
   value: 1.0
-  line: 1018
+  line: 1025
   role: structural
   configs:
   - harness
@@ -16351,7 +16456,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R188_RED
   value: 2
-  line: 1023
+  line: 1030
   role: structural
   configs:
   - harness
@@ -16375,7 +16480,7 @@ entries:
     base's value by row 404 (D0026); it was 0.
 - name: R188_RED_C
   value: 32.0
-  line: 1024
+  line: 1031
   role: judgement
   configs:
   - harness
@@ -16399,7 +16504,7 @@ entries:
     to the release base's value by row 404 (D0026); it was 0.0.
 - name: R188_NOHALF
   value: 1
-  line: 1028
+  line: 1035
   role: structural
   configs:
   - harness
@@ -16423,7 +16528,7 @@ entries:
   notes: Registered 24 Nov 2026 with the build (D0017). The default keeps D0011.
 - name: R188_KNOWN
   value: 4
-  line: 1033
+  line: 1040
   role: structural
   configs:
   - harness
@@ -16446,7 +16551,7 @@ entries:
     value by row 404 (D0026); it was 0.
 - name: R188_TAU
   value: 0.0
-  line: 1034
+  line: 1041
   role: judgement
   configs:
   - harness
@@ -16468,7 +16573,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_rivals.py). Not adopted.'
 - name: R188_GAIN
   value: 0
-  line: 1035
+  line: 1042
   role: structural
   configs:
   - harness
@@ -16491,7 +16596,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_rivals.py). Not adopted.'
 - name: R188_RHO
   value: 0.0
-  line: 1036
+  line: 1043
   role: judgement
   configs:
   - harness
@@ -16513,7 +16618,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_rivals.py). Not adopted.'
 - name: R188_EI
   value: 0
-  line: 1043
+  line: 1050
   role: structural
   configs:
   - harness
@@ -16535,7 +16640,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_followup.py, follow-up to). Not adopted.'
 - name: R188_EI_W
   value: 1.0
-  line: 1044
+  line: 1051
   role: judgement
   configs:
   - harness
@@ -16557,7 +16662,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_followup.py, follow-up to). Not adopted.'
 - name: R188_MOT
   value: 0
-  line: 1045
+  line: 1052
   role: structural
   configs:
   - harness
@@ -16579,7 +16684,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_followup.py, follow-up to). Not adopted.'
 - name: R188_MOT_C
   value: 0.0
-  line: 1046
+  line: 1053
   role: judgement
   configs:
   - harness
@@ -16601,7 +16706,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_followup.py, follow-up to). Not adopted.'
 - name: R188_MOT_M
   value: 0.5
-  line: 1047
+  line: 1054
   role: judgement
   configs:
   - harness
@@ -17662,7 +17767,7 @@ entries:
   notes: Registered 24 Nov 2026 with the build (D0021). Read by the release base since 24 Nov 2026 (R401_SD 3, D0025).
 - name: R56_POT
   value: 0.11248
-  line: 4346
+  line: 4370
   role: sourced
   configs:
   - harness
@@ -17691,7 +17796,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.0.
 - name: _G9_FORMS
   value: {}
-  line: 4385
+  line: 4409
   role: structural
   configs:
   - harness
