@@ -1118,6 +1118,12 @@ AE_AUT, AE_AUT_W, AE_AUT_SCALE = 0, 0.12, 1.0
 AE_SD_REF = 0.79
 EXPLAIN_GOAL_SCALE, EXPLAIN_PROB, EXPLAIN_RATE, EXPLAIN_PAP_W = 1.0, 0, 0.516, 0.438
 EXPLAIN_LOG = 0
+# QUIT_LOG 1 (diagnostics; draws nothing): the log gains a boolean column `quit`, True on a failed attempt whose quit
+#   draw (quit_chance) ended the domain's sitting while planned slots remained. A sitting's last attempt that is not a
+#   quit ended because the day's planned slots ran out (a forced end, the school-day budget), including a failed last
+#   slot whose quit draw fired: the sitting was ending anyway. Every attempt logged outside school_day's sitting loop is
+#   False. Off, the log has no such column.
+QUIT_LOG = 0
 # Defect fixes (12 Nov 2026; a working note not in this repository fix-queue rows 8-11; evaluator/HOLES.md and
 # evaluator/workarounds.py, whose tests are their acceptance tests). Each is off by default (a module switch at 0, or a
 # keyword at its default) and every result is then byte-identical to the code before (traces/ablation_switch_tests.py;
@@ -1440,7 +1446,7 @@ def build(seed: int = 0) -> World:
                  week_correct=np.zeros((n, N_DOMAINS)), week_n=np.zeros((n, N_DOMAINS)),
                  log={k: [] for k in ("learner", "day", "item", "comp", "hyper", "domain", "correct", "assist",
                                       "rt", "help", "route", "miserr", "miserr_elim", "behav", "guess", "ask")
-                      + (("frag",) if FRAG else ()) + (("opt",) if MISVAR else ())})
+                      + (("frag",) if FRAG else ()) + (("opt",) if MISVAR else ()) + (("quit",) if QUIT_LOG else ())})
     w.psi = psi
     w.last_prac = np.full((n, K), -1, np.int32)
     w.peak = theta.copy()
@@ -3174,6 +3180,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             w.log["sit"].append(w.sit_now[idx].copy())
         if "opt" in w.log:  # c4m: MISVAR worlds only; 0 for every answer but a misconception error on a trap MC item
             w.log["opt"].append(np.where(miserr & is_short & mc & w.item_trap[item], land_on, 0).astype(np.int8))
+        if "quit" in w.log:  # QUIT_LOG worlds only; school_day's sitting loop sets a quit on this chunk
+            w.log["quit"].append(np.zeros(n, np.bool_))
     if WD_CLOCK:  # row 401: the attempt took rt (drawn above: no new draw), then WD_GAP_S to the next
         w.wd_t[idx] = np.minimum(w.wd_t[idx] + rt + WD_GAP_S, WD_DAY_MAX)
     w.week_correct[idx, d] += y
@@ -3315,11 +3323,15 @@ def school_day(w: World, extra=None):
                 tau_s = tau[idx] - STAMINA / 10.0 * (slot - np.where(second, n0[idx], 0))
             else:
                 tau_s = tau[idx] - 0.05 * slot
+            q_at = len(w.log["quit"]) if "quit" in w.log else -1
             y = attempt(w, idx, d, k_short, e_comp, tau=tau_s, support=sup)
             np.add.at(w.opt_correct, idx[(slot >= own[idx]) & y], 1)
             failed = idx[~y]
-            stopped[failed[w.rng.random(len(failed)) < (quit_chance(w, failed, d, slot=slot) if QUIT_CURVE
-                                                        else quit_chance(w, failed, d))]] = True
+            quits = w.rng.random(len(failed)) < (quit_chance(w, failed, d, slot=slot) if QUIT_CURVE
+                                                 else quit_chance(w, failed, d))
+            stopped[failed[quits]] = True
+            if q_at >= 0 and len(w.log["quit"]) == q_at + 1:  # QUIT_LOG: a quit with planned slots left (no draw)
+                w.log["quit"][q_at][np.flatnonzero(~y)[quits & (count[failed] > slot + 1)]] = True
             acc_today[idx, d] += y
             n_today[idx, d] += 1
         if SIT_SCHED:

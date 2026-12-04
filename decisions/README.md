@@ -57,3 +57,4 @@ line saying which record replaces it.
 | [D0046](D0046-bands-restricted-to-context.md) | Bands restricted to the simulator's context, union across contexts the rival: RE1, RE2, V8E_ach_to_value, V8E_stab_value, V8E_r_effort_pre, BF2_ratio; TG_ratio report-only |
 | [D0047](D0047-held-out-statistics-out-of-fast-tier.md) | Held-out statistics out of the fast tier: the reference, seed SDs and fast targets hold none; a fitting plant; a CI check against new held-out values |
 | [D0048](D0048-kpbt-weak-n-held-out.md) | KPbT_weak_n, a restatement of the held-out KPb_weak_n, joins the held-out set and leaves the fast tier |
+| [D0049](D0049-quit-log-column.md) | A draw-free log column `quit` under the switch `QUIT_LOG` (off by default) that tells a sitting's quit from its forced end (the school-day budget) |

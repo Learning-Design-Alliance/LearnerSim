@@ -14722,7 +14722,7 @@ entries:
   notes: "Added 12 Nov 2026 (realism fix 1 Amendment 2, after the SIT_LEN_MED fit saturated under quitting)."
 - name: HELP_OK_SPLIT
   value: 0
-  line: 1141
+  line: 1147
   role: structural
   configs:
   - harness
@@ -14744,7 +14744,7 @@ entries:
            at 0 every result is byte-identical to the code before it (traces/ablation_switch_tests.py, traces/defect_fix_tests.py)'
 - name: LESSON_ONE_PATH
   value: 0
-  line: 1142
+  line: 1148
   role: structural
   configs:
   - harness
@@ -17725,7 +17725,7 @@ entries:
   notes: Registered 24 Nov 2026 with the build (D0021). Read by the release base since 24 Nov 2026 (R401_SD 3, D0025).
 - name: R56_POT
   value: 0.11248
-  line: 4334
+  line: 4346
   role: sourced
   configs:
   - harness
@@ -17754,7 +17754,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.0.
 - name: _G9_FORMS
   value: {}
-  line: 4373
+  line: 4385
   role: structural
   configs:
   - harness
@@ -18215,6 +18215,28 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'default-off switch (row 222); off, every result is byte-identical (diag/_row222.py F0) (added 19 Nov 2026)'
+- name: QUIT_LOG
+  value: 0
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a diagnostic switch)
+  quantity_used: '1: the log gains a boolean column quit, a failed attempt whose quit draw ended the sitting with planned
+    slots left; draws nothing'
+  match:
+    verdict: n/a
+    reason: a switch, scale or unit, not a sourced number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'default-off switch (D0049); off, every result is byte-identical (checks/test_quit_log.py) (added 4 Dec 2026)'
 - name: R401_SDF
   value: 2
   line: 553
