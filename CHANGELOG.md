@@ -7,6 +7,10 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Added
 
+- Band records for six report-only rows (D0059; `model/reviews/2026-12-04-band-review-w5-blind-bands.md`): M3_qw,
+  the three DC4 pair readings, V8_lag_Q_angle, N1_low_mean, the PS_rel rows (kept as set) and KPbT_strong as a proxy
+  with a transport variance, each with its source location, interval type and variance components, set by a reader who
+  had seen no simulated value of them. No registry entry, band edge, role or reference changed.
 - Closed-form checks for spacing and familiarity-recognition (`model/checks.py` `SpacingClosedForm`,
   `FamiliarityClosedForm`): the half-life update 1 + SP_G2 gap/(gap + h) on success, SP_FAIL on failure and no change
   within a day; observed() on multiple choice and constructed response at planted q, f and lure; one attempt's
