@@ -863,6 +863,10 @@ WARM_DROP, CLIM_SHIFT, CARRY = 0.6, 0.5, 0.4
 # v7c: conceptual change by prevalence (set before any v7c run)
 SC_MAX, SC_REF, SC_ERR, RF_SC, RF_PRIM = 1.6, 0.04, 0.10, 0.3, 0.4
 SLIP, KN_K = 0.05, 12.0  # v7d
+# ATT_ETA0 (practice-accuracy observation screen; 0.0 = release, unchanged): a constant added to attempt()'s response
+# logit, i.e. every item's difficulty as attempt() sees it shifted by -ATT_ETA0 (1PL). test_score's checks do not
+# read it. Screen only: unsourced, spent seeds.
+ATT_ETA0 = 0.0
 SP_G, SP_T, HALF_MAX = 0.15, 10.0, 2000.0  # v7f
 RELATIONAL = os.environ.get("RELATIONAL", "1") == "1"  # v7g
 SP_G2, SP_FAIL, RG0, RG_K = 2.0, 0.85, -3.0, 4.0  # v7h
@@ -2894,7 +2898,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         if red is not None and R188_RED == 2:
             over = over + red
         eta = (item_eta_v(w, ability(level), item, var) - drop + mem + w.idio[idx, item] + ZETA * tau + v8e4_es(w, idx, d) - GAMMA_R * over
-               + 0.5 * assist + boost)
+               + 0.5 * assist + boost + ATT_ETA0)
         if IL_D2:
             eta = eta + np.where(is_short, d2_eta(w, idx, k_c), 0.0)
         q = notice * respond(logistic_resp(eta), kn)
