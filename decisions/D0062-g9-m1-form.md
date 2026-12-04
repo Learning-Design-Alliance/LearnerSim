@@ -51,7 +51,8 @@ difficulty" reading of Bjork & Bjork 1992), at the component's labile level.
   - B2 paired against the release: -.015 [-.061, +.030];
   - no retention-by-gap bin is worse;
   - no fast target newly out of band;
-  - the fast tier passes with 4 near misses (P2_achievement, PH_supportive, C4S_top, C4S_gap).
+  - the fast tier passes: on the shipped base as D0061 reads it (R5 on), with 3 near misses (P2_achievement,
+    PH_supportive, C4S_top); with R5 off, as before D0061, with 4 (the same and C4S_gap).
 - **Readings beside it:**
   - the release: no lag effect (-.0059 at RI 35);
   - `G9_GFIX` alone: no lag effect;
