@@ -80,6 +80,20 @@ CORRECTED = {"P8_pre_post": (0.85, 0.89),
              # two-sided: Ashman, Kalyuga & Sweller 2020 (Year 5) .70 problem-solving first against instruction first;
              # DeCaro & Rittle-Johnson 2012 (grades 2-4) no difference; was one-sided >= 1.8 (grade 8)
              "TG_ratio": (0.50, 2.60),
+             # D0045 (band review reviews/2026-12-04-band-review-further-rows.md): on-context bands for rows in doubt.
+             # KPa_diff: mean over the four concepts Steinberg & Sabella 1997 compare item to item (+.09), not the largest pair
+             "KPa_diff": (-0.20, 0.34),
+             # PS2: aggregates of the ASSISTments 2015 skill-builder data (124,936 student-skill pairs, 19,917 learners;
+             # Heffernan & Heffernan 2014), computed by ps_shares.py: the 95% interval and the point / 1.5 to point x 1.5
+             "PS2_quit": (0.058, 0.14), "PS2_share": (0.063, 0.15),
+             # M1 and M3 on their own context only (Levin & Druyan 1993, Table 4, p. 1580), never a union across contexts
+             "M1_switch_rw": (0.05, 0.17), "M3_pairs": (-0.16, 0.17),
+             # D0045 new targets. G2_share_time: gaming as a share of time (Ocumpaugh et al. 2013, Table 1; Baker et al. 2004)
+             "G2_share_time": (0.002, 0.071),
+             # SM_slope: TIMSS 2019 Methods ch. 10, Exhibit 10.7 (p. 10.15) and Appendix 10D, per 10 items of position
+             "SM_slope": (-0.025, -0.001),
+             # M1_prevail_ratio: mixed pairs settling right over settling wrong, on misconception items (Levin & Druyan 1993, Table 4)
+             "M1_prevail_ratio": (0.5, 1.5),
              # D0031: gaming read as Baker et al. 2004 sampled it (8 windows a learner): the Wilson 95% interval on the
              # source's 8 of 70 students gaming more than 10% of the time (p. 387)
              "G2_heavy_ts": (0.059061289466376454, 0.20964221582154374)}
@@ -87,17 +101,13 @@ CORRECTED = {"P8_pre_post": (0.85, 0.89),
 STAT_IN_DOUBT = {  # blind target review 2026-11-04 (reviews/2026-11-04-target-review-P7-RG1-G2-AT2.md), prospective:
                  "P7_item_ratio": "one corpus, depends on the reference bin (H1 derives .15-.28), logit-to-accuracy conversion; report-only (blind review 2026-11-04)",
                  "G2_heavy": "about 8 observations a student in the source, so 'over 10%' is one or two sightings; report-only (blind review 2026-11-04)",
-                 "AT2_r": ".35 is Goetz 2007's emotions-across-subjects figure, not attributions; no source sizes attributions across domains (blind review 2026-11-04)",
-                 "KPa_diff": "band rests on one extreme item pair (K16 2); level-matched statistic to register",
                  "T1_pass_share": "built in by response-time constants (target-corrections review); T1 counts its dip",
                  "M4_downhill": "no source reports the share (K16 1)",
                  "SL1_err": "band rests on a BKT parameter bound and the model's own SLIP, no measurement (blind target review, 2026-11-01)",
                  "M4_reciprocity": "counts any help as a tie; the source asked for nominations (M4N_*, count rule), whose reciprocity the candidate set implies (m4 harness review)",
-                 # D0031: PS1 and PS2 are not read jointly (different tutors and denominators: Zhang et al. 2019's MATHia
-                 # student-KC pairs, Kai et al. 2018's ASSISTments student-problem-set pairs), so PS1_spin is read alone;
-                 # PS2 stays in doubt on its own source: Kai's printed 12.3% cannot be its stated definition
-                 "PS2_quit": "Kai et al. 2018's printed shares are internally inconsistent (targets-2.yaml PS1_spin unit); not read jointly with PS1 (D0031)",
-                 "PS2_share": "Kai et al. 2018's printed shares are internally inconsistent (targets-2.yaml PS1_spin unit); not read jointly with PS1 (D0031)"}
+                 # D0045: AT2_r, KPa_diff, PS2_quit and PS2_share left this set with their on-context bands (CORRECTED);
+                 # PS2 is read on its own corpus, ASSISTments 2015, by ps_shares.py
+                 }
 
 # HARNESS_1101B's corrected harnesses (P1 nested full model; H1 help after an engaged error, median split; the blind
 # review kept both bands): their keys' bands and pass rules. Registered for v8e4 and later (PREREGISTRATION, "v8e4:
@@ -435,6 +445,9 @@ STAGED_DRAFT_1 = {
     "TREP1_same_day_repeat_adv": (0.2323, 0.2448),
     "TREP0_same_day_repeat_adv": (0.3264, 0.3354),
     "T2b_item_value_lrr": (0.087, 0.323),
+    # D0045: one-year persistence of a teacher's effect on test scores (Chetty, Friedman & Rockoff 2014b, Appendix Table 10;
+    # Jacob, Lefgren & Sims 2008, NBER w14065, Tables 3-4). A draft: the model has no readout for it yet.
+    "persistence_1y": (0.20, 0.55),
 }
 
 

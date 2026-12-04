@@ -1,4 +1,4 @@
-# Continuation of targets.yaml: entries 119 to 151. Fields: see targets.yaml.
+# Continuation of targets.yaml: entries 121 to 157. Fields: see targets.yaml.
 version: 1
 entries:
 - key: TG_ratio
@@ -8548,3 +8548,351 @@ entries:
   mapping_record: this entry (20 Nov 2026, fix-queue row 35 draft; item t2b-item-value)
   provisional: true
   grading: 'ungraded (no `clauses:` block). Clauses: dir (positive), size (about +.20 at about 65 follow-ups per item a half).'
+- key: G2_share_time
+  pattern: G2
+  clauses:
+  - id: dir
+    text: Learners game the system for a small but non-zero share of logged time.
+    grade: soft
+    band_adequacy: adequate
+    role: fit-band
+    status: pending-second-grade
+    grades:
+    - graded_by: agent:band reviewer, blind to every simulated value (model/reviews/2026-12-04-band-review-further-rows.md)
+      graded_at: '2026-12-03'
+      blind: true
+      grade: soft
+      basis: 'Ocumpaugh et al. 2013, Table 1: elementary maths classrooms, 2 of 296 BROMP observations coded gaming; Baker
+        et al. 2004: .03 of observations in a middle-school Cognitive Tutor lesson. Both above zero, same observation protocol.'
+    pending: a second blind grade by a grader of another model family (PROCESS §47)
+  - id: size
+    text: Gaming is .002 to .071 of logged time.
+    grade: hazy
+    band_adequacy: adequate
+    role: report-only
+    counterfactual_print: true
+    status: pending-second-grade
+    grades:
+    - graded_by: agent:band reviewer, blind to every simulated value (model/reviews/2026-12-04-band-review-further-rows.md)
+      graded_at: '2026-12-03'
+      blind: true
+      grade: hazy
+      basis: Two sources, one per edge, a factor of four apart; the rescaling to logged time (x 1.21 and / .85) is assumed;
+        one elementary sample of 296 observations.
+    pending: a second blind grade by a grader of another model family (PROCESS §47)
+  band:
+  - 0.002
+  - 0.071
+  band_from: targets.current
+  type: constant
+  type_basis: 'band shape: a scalar band'
+  source:
+    citation: 'Ocumpaugh, J., Baker, R. S. J. d., Gaudino, S., Labrum, M. J., & Dezendorf, T. (2013). Field observations of
+      engagement in Reasoning Mind. In Artificial Intelligence in Education (LNCS 7926, pp. 624-627). Springer.
+      https://doi.org/10.1007/978-3-642-39112-5_74, Table 1; Baker, R. S., Corbett, A. T., Koedinger, K. R., & Wagner,
+      A. Z. (2004). Off-task behavior in the Cognitive Tutor classroom. CHI 2004, 383-390. https://doi.org/10.1145/985692.985741'
+    locator: Ocumpaugh et al. 2013 Table 1 (2 of 296 observations gaming); Baker et al. 2004 p. 387 (.03 of observations)
+    read_level: FULL
+    licence: unspecified
+    catalogue: unspecified
+    class: external-direct
+    internal: false
+    derivation: 'Each source share rescaled to the model''s denominator, which logs no off-task time: 2/296 becomes 2/245
+      on logged behaviour (x 1.21), Baker''s .03 x 1/.85; edges .0019 and .06 scaled and rounded outward; centre .017, the
+      geometric mean of .0082 and .035.'
+    band_review_2026_12_04:
+      citation: Ocumpaugh et al. 2013, Table 1; Baker et al. 2004, p. 387
+      review: model/reviews/2026-12-04-band-review-further-rows.md
+      note: 'new target (D0045, issue #374): gaming as a share of time, the unit of its sources; G2_share counts attempts'
+  wiki:
+    pending: ingest
+  estimand:
+    population_age: elementary maths classrooms (Ocumpaugh et al. 2013); middle school (Baker et al. 2004)
+    unit: share of 20-s observation windows coded gaming
+    instrument: Obs (BROMP field observation)
+    reliability: 'unspecified: inter-rater kappa reported for the protocol, not for this share'
+    timing_lag: within lessons
+    contrast: none (a level)
+    controls: none
+    estimator: count of windows / windows observed
+    observed_or_latent: observed
+  harness:
+    statistic: 'patterns.g2_time_share: sum of response time over gaming attempts / sum of response time, over G2_share''s
+      mask, pooled as G2_share pools'
+    function: patterns.g2_time_share
+    mismatches:
+    - field: unit
+      source: observation windows, the denominator including off-task time
+      harness: logged response time only (the model logs no off-task time)
+      handling: conversion
+      conversion: source shares rescaled to logged behaviour (x 1.21; / .85)
+      locator: band derivation above
+  uncertainty:
+    source_se: unspecified
+    mc_se: unspecified
+    reference_reliability: unspecified
+    declared_mismatch: unspecified
+  age_status: 'ON'
+  age_note: elementary maths (Ocumpaugh et al. 2013)
+  discriminating:
+    value: unspecified
+    basis: out/discrimination.json not found
+  role: diagnostic
+  role_basis: 'D0045: new target; the next calibration may fit on it (GAME_BASE), so it is not held out. Diagnostic until
+    a registration sets its role. G2_share stays tuned until its fit records are re-run on this row.'
+  provisional: true
+- key: SM_slope
+  pattern: S2
+  clauses:
+  - id: dir
+    text: Accuracy falls with item position within one continuous test sitting.
+    grade: soft
+    band_adequacy: adequate
+    role: fit-band
+    status: pending-second-grade
+    grades:
+    - graded_by: agent:band reviewer, blind to every simulated value (model/reviews/2026-12-04-band-review-further-rows.md)
+      graded_at: '2026-12-03'
+      blind: true
+      grade: soft
+      basis: 'TIMSS 2019 Methods ch. 10, Exhibit 10.7 p. 10.15: grade 4 maths, percent correct in a part''s second block below
+        its first in every country listed (Appendix 10D, pp. 10.44-10.45: -3.6 to -0.1 points); block difficulty cancels by
+        design.'
+    pending: a second blind grade by a grader of another model family (PROCESS §47)
+  - id: size
+    text: The change in proportion correct per 10 items of position is -.025 to -.001.
+    grade: soft
+    band_adequacy: adequate
+    role: fit-band
+    status: pending-second-grade
+    grades:
+    - graded_by: agent:band reviewer, blind to every simulated value (model/reviews/2026-12-04-band-review-further-rows.md)
+      graded_at: '2026-12-03'
+      blind: true
+      grade: soft
+      basis: 'International mean -1.40 points per block (SD .72 across 61 countries and benchmarking entities), blocks 12.5
+        items apart: -.011 per 10 items, middle 90% of countries -.021 to -.002, the steep side widened for a 40-item sitting.'
+    pending: a second blind grade by a grader of another model family (PROCESS §47)
+  band:
+  - -0.025
+  - -0.001
+  band_from: targets.current
+  type: constant
+  type_basis: 'band shape: a scalar band'
+  source:
+    citation: 'TIMSS & PIRLS International Study Center (2020). Methods and Procedures: TIMSS 2019 Technical Report, chapter
+      10 (Exhibit 10.7, p. 10.15) and Appendix 10D (pp. 10.41-10.45). Boston College.'
+    locator: Exhibit 10.7 p. 10.15 (eTIMSS 49.9 vs 48.3; paperTIMSS 49.4 vs 48.1); Appendix 10D pp. 10.44-10.45 (per country)
+    read_level: FULL
+    licence: unspecified
+    catalogue: unspecified
+    class: external-direct
+    internal: false
+    derivation: positions 1&3 against 2&4 is the first block against the second block of one sitting; -1.40 points / 12.5
+      items x 10 = -.0112; band from the middle 90% of countries (-1.40 +/- 1.645 x .72), the negative side widened for the
+      extrapolation from 25 to 40 items.
+    band_review_2026_12_04:
+      citation: TIMSS 2019 Methods ch. 10, Exhibit 10.7 and Appendix 10D
+      review: model/reviews/2026-12-04-band-review-further-rows.md
+      note: 'new target (D0045): the only number constraining STAMINA; replaces the fit band [-.021, -.0065] named in its
+        fit record'
+  wiki:
+    pending: ingest
+  estimand:
+    population_age: grade 4 (ages 9-10), 58 countries and 6 benchmarking entities
+    unit: percent correct, second block minus first block of one booklet part, per 10 items
+    instrument: T (TIMSS maths, MC and constructed response)
+    reliability: unspecified
+    timing_lag: within one sitting (two blocks, about 36 minutes)
+    contrast: block position within a part, each block in both positions
+    controls: block difficulty cancels by rotation
+    estimator: difference of average percent correct; per-country values in Appendix 10D
+    observed_or_latent: observed
+  harness:
+    statistic: 'patterns.stamina_stats: one 40-item maths test at the end of year 2 under HARNESS_STAMINA; each learner''s
+      OLS slope of 0/1 correctness on (position - 19.5) / 10; mean over learners'
+    function: patterns.stamina_stats
+    mismatches:
+    - field: unit
+      source: per block of 12.5 items
+      harness: per 10 items
+      handling: conversion
+      conversion: divide by 12.5, multiply by 10 (linearity assumed)
+      locator: TIMSS 2019 Methods p. 10.1
+    - field: timing_lag
+      source: two blocks, about 25 items, then a break
+      harness: 40 items without a break
+      handling: declared
+      locator: p. 10.14
+    - field: estimator
+      source: not-reached items excluded from percent correct
+      harness: every item answered
+      handling: declared
+      locator: p. 10.4
+  uncertainty:
+    source_se: negligible for the international mean (162,500 student-blocks a column)
+    mc_se: unspecified
+    reference_reliability: unspecified
+    declared_mismatch: sitting length; not-reached items
+  age_status: 'ON'
+  age_note: grade 4, ages 9-10
+  discriminating:
+    value: unspecified
+    basis: out/discrimination.json not found
+  role: tuned
+  role_basis: 'fitted: STAMINA (constants.yaml STAMINA fit)'
+  fitted_by:
+  - constant: STAMINA
+    record: 'constants.yaml STAMINA fit (PREREGISTRATION.md ''S2: test-taking stamina in, day-level state out'' and ''S2:
+      stamina adopted as a correction'')'
+  provisional: true
+- key: M1_prevail_ratio
+  pattern: M1
+  clauses:
+  - id: dir
+    text: On misconception items, a mixed pair is about as likely to settle on the wrong answer as on the right one.
+    grade: hazy
+    band_adequacy: admits-null
+    role: report-only
+    counterfactual_print: true
+    status: pending-second-grade
+    grades:
+    - graded_by: agent:band reviewer, blind to every simulated value (model/reviews/2026-12-04-band-review-further-rows.md)
+      graded_at: '2026-12-03'
+      blind: true
+      grade: hazy
+      basis: 'Levin & Druyan 1993, Table 4, p. 1580: on the misconception problem the right answer prevailed in about as many
+        groups as the wrong one (ratio .5-1.5); one study, groups of four, often unsettled (14 of 30), ages 11-15.'
+    pending: a second blind grade by a grader of another model family (PROCESS §47)
+  - id: size
+    text: Mixed pairs settling right over mixed pairs settling wrong is .5 to 1.5.
+    grade: hazy
+    band_adequacy: admits-null
+    role: report-only
+    counterfactual_print: true
+    status: pending-second-grade
+    grades:
+    - graded_by: agent:band reviewer, blind to every simulated value (model/reviews/2026-12-04-band-review-further-rows.md)
+      graded_at: '2026-12-03'
+      blind: true
+      grade: hazy
+      basis: 'As dir: the transport from groups of four to pairs gives .5-1.5, centre .8; one study.'
+    pending: a second blind grade by a grader of another model family (PROCESS §47)
+  band:
+  - 0.5
+  - 1.5
+  band_from: targets.current
+  type: constant
+  type_basis: 'band shape: a scalar band'
+  source:
+    citation: 'Levin, I., & Druyan, S. (1993). When sociocognitive transaction among peers fails: The case of misconceptions
+      in science. Child Development, 64(5), 1571-1591. https://doi.org/10.2307/1131553'
+    locator: Table 4, p. 1580 (misconception problem)
+    read_level: FULL
+    licence: unspecified
+    catalogue: unspecified
+    class: external-direct
+    internal: false
+    derivation: 'the misconception-item prevail ratio transported from groups of four to pairs: .5-1.5, centre .8.'
+    band_review_2026_12_04:
+      citation: Levin & Druyan 1993, Table 4, p. 1580
+      review: model/reviews/2026-12-04-band-review-further-rows.md
+      note: 'new target (D0045). On-context only (misconception items, the simulator''s trap items). Rival: [.5, 7], centre
+        1.5, the union with ordinary concept items (undergraduate peer instruction, Miller & Brownell 1975 conservation pairs),
+        refused as a union across contexts.'
+  wiki:
+    pending: ingest
+  estimand:
+    population_age: grades 6-10, ages 11-9 to 15-10 (Israel)
+    unit: ratio of groups settling right to groups settling wrong
+    instrument: Lab (a misconception problem discussed in groups)
+    reliability: unspecified
+    timing_lag: within one discussion
+    contrast: right against wrong prevailing in mixed groups
+    controls: none
+    estimator: ratio of counts
+    observed_or_latent: observed
+  harness:
+    statistic: 'patterns.m1_m2_discussion: mixed pairs whose settled answer is right / mixed pairs whose settled answer is
+      wrong (M1_prevail_right / max(M1_prevail_wrong, 1)), trap items at day 330'
+    function: patterns.m1_m2_discussion
+    mismatches:
+    - field: contrast
+      source: groups of four, often unsettled
+      harness: pairs that always settle
+      handling: declared
+      locator: p. 1580
+    - field: population_age
+      source: ages 11-15
+      harness: school ages 8-11
+      handling: declared
+      locator: p. 1574
+  uncertainty:
+    source_se: unspecified
+    mc_se: unspecified
+    reference_reliability: unspecified
+    declared_mismatch: group size and settling; age
+  age_status: PART
+  age_note: grades 6-10, ages 11-9 to 15-10
+  discriminating:
+    value: unspecified
+    basis: out/discrimination.json not found
+  role: diagnostic
+  role_basis: 'targets.TARGET_IN_DOUBT: asymmetry band (K6); new target (D0045)'
+  provisional: true
+- key: persistence_1y
+  pattern: persistence
+  effective: draft
+  band:
+  - 0.2
+  - 0.55
+  band_from: targets.STAGED_DRAFT_1
+  type: constant
+  type_basis: 'band shape: a scalar band'
+  source:
+    citation: 'Chetty, R., Friedman, J. N., & Rockoff, J. E. (2014). Measuring the impacts of teachers II: Teacher value-added
+      and student outcomes in adulthood. American Economic Review, 104(9), 2633-2679, Appendix Table 10; Jacob, B. A., Lefgren,
+      L., & Sims, D. P. (2010). The persistence of teacher-induced learning. Journal of Human Resources, 45(4), 915-943 (NBER
+      Working Paper 14065, 2008, Tables 3-4).'
+    locator: Chetty et al. 2014b Appendix Table 10 (.537 at t+1); Jacob et al. NBER w14065 Tables 3-4 (.19-.22)
+    read_level: FULL
+    licence: unspecified
+    catalogue: unspecified
+    class: external-direct
+    internal: false
+    derivation: edges and centre from the two on-age point estimates; two-year persistence [.12, .40] recorded beside it.
+    band_review_2026_12_04:
+      citation: Chetty et al. 2014b App. Table 10; Jacob, Lefgren & Sims 2008/2010 Tables 3-4
+      review: model/reviews/2026-12-04-band-review-further-rows.md
+      note: 'draft (D0045): report-only until an unexposed check and a readout exist; the deriver was exposed to a diagnostic
+        trace of the quantity before reading sources'
+  wiki:
+    pending: ingest
+  estimand:
+    population_age: US grades 3-8 (Chetty et al.); elementary grades (Jacob et al.)
+    unit: next-year score difference / boost-year score difference, scores standardised within grade
+    instrument: T (state tests)
+    reliability: unspecified
+    timing_lag: one school year
+    contrast: teacher value-added boost
+    controls: prior scores and demographics
+    estimator: regression coefficient ratio
+    observed_or_latent: observed
+  harness:
+    statistic: 'unspecified: no readout key yet'
+    function: 'unspecified: no readout key yet'
+    mismatches: unspecified
+  uncertainty:
+    source_se: unspecified
+    mc_se: unspecified
+    reference_reliability: unspecified
+    declared_mismatch: unspecified
+  age_status: PART
+  age_note: US grades 3-8
+  discriminating:
+    value: unspecified
+    basis: no readout
+  role: diagnostic
+  role_basis: 'Draft (D0045): no readout; report-only until an unexposed check and a readout exist'
+  provisional: true
+  grading: 'ungraded (no `clauses:` block). Proposed: size soft, [.20, .55], centre .38.'

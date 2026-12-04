@@ -59,9 +59,9 @@
   "PS2": false,
   "PS4": true
  },
- "v6c": "V6C: 3 OF 4 | failed: KP-a",
+ "v6c": "V6C: 4 OF 4",
  "v6c_checks": {
-  "KP-a": false,
+  "KP-a": true,
   "KP-b": true,
   "KP-c": true,
   "KP-g": true
@@ -73,19 +73,19 @@
   "NW-h": true,
   "NW-i": true
  },
- "v7c": "V7C: 1 OF 4 | failed: RF1, KP-a, C4 | HC1 plumbing OK",
+ "v7c": "V7C: 2 OF 4 | failed: RF1, C4 | HC1 plumbing OK",
  "v7c_checks": {
   "RF1": false,
-  "KP-a": false,
+  "KP-a": true,
   "KP-b": true,
   "C4": false
  },
- "v7d": "V7D: 1 OF 4 | failed: C4t, RF1, KP-a",
+ "v7d": "V7D: 2 OF 4 | failed: C4t, RF1",
  "v7d_checks": {
   "SL1": true,
   "C4t": false,
   "RF1": false,
-  "KP-a": false
+  "KP-a": true
  },
  "v7e": "V7E: 1 OF 3 | failed: C4m, RF1",
  "v7e_checks": {

@@ -582,8 +582,7 @@ entries:
     value: 'no'
     basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: diagnostic
-  role_basis: 'targets.STAT_IN_DOUBT: .35 is Goetz 2007''s emotions-across-subjects figure, not attributions; no source sizes
-    attributions across domains (blind review 2026-11-04)'
+  role_basis: 'D0045: off targets.STAT_IN_DOUBT (the doubt, a band from emotions, is answered by the on-age attribution source D0044 adopted, Marsh et al. 1984 Table 4); hazy, so report-only. Diagnostic until a registration sets its role.'
   provisional: true
 - key: AT3_beta
   pattern: AT3
@@ -2997,6 +2996,14 @@ entries:
   role: diagnostic
   role_basis: 'score.NOT_CREDITED: bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their
     trap errors on the current base (full size, seeds 0-4; .29-.50 in the'
+  route_check:
+    key: C4G_bottom
+    sources:
+    - 0.01
+    - 0.25
+    basis: 'school-age rapid guessing is .4-3.3% of test responses (the sources PREREGISTRATION.md cites under C4), which puts guessing at about 1-25% of low attainers'' dispersed errors, most plausibly under a tenth'
+    use: reported beside C4S_bottom at every reading, never scored
+    review: model/reviews/2026-12-04-band-review-further-rows.md
   provisional: true
 - key: C4S_gap
   pattern: C4
@@ -3968,6 +3975,10 @@ entries:
     basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: diagnostic
   role_basis: 'retired: restated as C4S_gap (targets.RESTATED)'
+  role_review_2026_12_04:
+    recommended: diagnostic
+    review: model/reviews/2026-12-04-band-review-further-rows.md
+    note: 'already diagnostic (retired, restated as C4S_gap); no change'
   provisional: true
 - key: C4_top
   pattern: C4
@@ -5215,6 +5226,10 @@ entries:
   role_basis: 'fitted: V8E2_A (constants.yaml V8E2_A fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0
                 calibration record''; PREREGISTRATION.md ''v8e4: registration'', pre-run record (pooled {0,1,2,3,4,9},
                 copy fix on); refit on grades: PREREGISTRATION.md ''DC rows on grades: A refit result''))'
+  role_review_2026_12_04:
+    recommended: component only
+    review: model/reviews/2026-12-04-band-review-further-rows.md
+    note: 'as defined the far set mixes contrast and assimilation paths, so it has no sign; it is a component of DC3_far_angle, which is scored. Band unchanged; a maths-verbal split ([-.22, -.03], hazy; Guo et al. 2018, Ehm et al. 2014) needs a new key.'
   fitted_by:
   - constant: V8E2_A
     record: 'constants.yaml V8E2_A fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0 calibration record'';
@@ -5466,6 +5481,10 @@ entries:
   role_basis: 'fitted: V8E2_A (constants.yaml V8E2_A fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0
                 calibration record''; PREREGISTRATION.md ''v8e4: registration'', pre-run record (pooled {0,1,2,3,4,9},
                 copy fix on); refit on grades: PREREGISTRATION.md ''DC rows on grades: A refit result''))'
+  role_review_2026_12_04:
+    recommended: report-only
+    review: model/reviews/2026-12-04-band-review-further-rows.md
+    note: 'the on-age gap runs from about 0 (history unlike writing) to about +.15: the directional band has no on-age basis. Held: a fit record binds it (target_registry --check keeps it tuned); the role changes when the next calibration refits without it.'
   fitted_by:
   - constant: V8E2_A
     record: 'constants.yaml V8E2_A fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0 calibration record'';
@@ -6128,6 +6147,10 @@ entries:
   role_basis: 'fitted: V8E2_A (constants.yaml V8E2_A fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0
                 calibration record''; PREREGISTRATION.md ''v8e4: registration'', pre-run record (pooled {0,1,2,3,4,9},
                 copy fix on); refit on grades: PREREGISTRATION.md ''DC rows on grades: A refit result''))'
+  role_review_2026_12_04:
+    recommended: report-only
+    review: model/reviews/2026-12-04-band-review-further-rows.md
+    note: 'unstable: per-domain values -.46 to +.55; the mean of ratios is dominated by the smallest matching path. Held: a fit record binds it (target_registry --check keeps it tuned); the role changes when the next calibration refits without it.'
   fitted_by:
   - constant: V8E2_A
     record: 'constants.yaml V8E2_A fit (PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0 calibration record'';
@@ -10297,6 +10320,10 @@ entries:
   role: tuned
   role_basis: 'fitted: GAME_BASE (out/audit/gbase-refit.txt (G2_share nearest .035)); GOAL_SCALE (traces/goal_refit.py;
                 out/audit/goal-refit.txt (distance to band centres; choice .30, unchanged))'
+  role_review_2026_12_04:
+    recommended: report-only
+    review: model/reviews/2026-12-04-band-review-further-rows.md
+    note: 'counts attempts where its sources count time; G2_share_time (D0045) carries the on-age band. Held: a fit record binds it (target_registry --check keeps it tuned); the role changes when the next calibration refits without it.'
   fitted_by:
   - constant: GAME_BASE
     record: 'out/audit/gbase-refit.txt (G2_share nearest .035)'
@@ -13043,10 +13070,10 @@ entries:
   pattern: KP-a
   clauses:
   - id: dir
-    text: The KP-a difference is positive; source and estimand not named in the record.
+    text: 'The KP-a difference (school-framed minus everyday-framed accuracy) has no established sign: across the four concepts the source compares item to item it runs from -.11 to +.36, mean +.09.'
     grade: hazy
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     role: report-only
     grades:
     - grader: A
@@ -13097,10 +13124,10 @@ entries:
     decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
     counterfactual_print: true
   - id: size
-    text: The difference is .20 to .45.
+    text: 'The mean school-minus-everyday difference over components is -.20 to .34.'
     grade: hazy
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     role: report-only
     grades:
     - grader: A
@@ -13147,8 +13174,8 @@ entries:
     decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
     counterfactual_print: true
   band:
-  - 0.2
-  - 0.45
+  - -0.2
+  - 0.34
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -13179,6 +13206,10 @@ entries:
       how_found: 'PREREGISTRATION.md l.241; K1-pprims-knowledge-in-pieces.md l.254 (K1-a); K16-target-sources.md section
                    2; reviews/2026-10-31-target-corrections-review.md B1; targets.py STAT_IN_DOUBT[''KPa_diff''].'
     citation_pointer_before: unspecified
+    band_review_2026_12_04:
+      citation: 'Steinberg & Sabella 1997, pp. 150-154; Sabella 1999, ch. 4, Tables 4-2 to 4-6'
+      review: model/reviews/2026-12-04-band-review-further-rows.md
+      note: 'four concepts, equal weight: mean +.089, between-concept SD .20; random-effects prediction SE .13 for a new set of components gives [-.16, +.34]; the low edge widened .04 for the graded exam and the one-week lag, both of which raise the exam side. Replaces [.20, .45], which bracketed the one +.36 pair. The staged respecification (Banerjee 2025) is unchanged.'
   wiki: {pending: ingest}
   estimand:
     population_age: 'University of Maryland first-semester introductory calculus-based physics, one lecture class, spring
@@ -13221,13 +13252,13 @@ entries:
       basis: 'out/harm-reference.json, pooled base re-runs'
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: unspecified
-  age_note: unspecified
+  age_status: 'OFF'
+  age_note: 'university calculus-based physics students (Steinberg & Sabella 1997)'
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 5 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: diagnostic
-  role_basis: 'targets.STAT_IN_DOUBT: band rests on one extreme item pair (K16 2); level-matched statistic to register'
+  role_basis: 'D0045: off targets.STAT_IN_DOUBT with a band over all four item-to-item concepts, not the largest pair; hazy, so report-only. Diagnostic until a registration sets its role (the next calibration may fit on it).'
   respecification_staged:
     decided_by: 'david (9 Nov 2026, this branch''s session), on choice: search for a framing-isolating source first, otherwise
                   restate KP-a as a format contrast. A framing source was found, so the band is re-sourced'
@@ -13997,6 +14028,11 @@ entries:
   role: diagnostic
   role_basis: 'score.NOT_CREDITED: strong arm runs on teacher knowledge (refutation; fails without it on both seeds), not
     the source''s teaching mode (K24)'
+  haze_codes_proposed:
+    codes:
+    - ID
+    review: model/reviews/2026-12-04-band-review-further-rows.md
+    note: 'the reviewers name ID: the source does not measure the teacher knowledge the strong arm runs on, and its weak arm is ordinary teaching. Recorded on the entry; the clause grades are already hazy and change only through two blind grades from two model families.'
   staged: 'STAGED_OFF_AGE_1 report_only: no FCI-style model analysis below university; Bao-Redish densities are properties
             of the item set'
   provisional: true
@@ -14233,6 +14269,11 @@ entries:
   role: diagnostic
   role_basis: 'score.NOT_CREDITED: strong arm runs on teacher knowledge (refutation; fails without it on both seeds), not
     the source''s teaching mode (K24)'
+  haze_codes_proposed:
+    codes:
+    - ID
+    review: model/reviews/2026-12-04-band-review-further-rows.md
+    note: 'the reviewers name ID: the source does not measure the teacher knowledge the strong arm runs on, and its weak arm is ordinary teaching. Recorded on the entry; the clause grades are already hazy and change only through two blind grades from two model families.'
   staged: 'STAGED_OFF_AGE_1 report_only: no FCI-style model analysis below university; Bao-Redish densities are properties
             of the item set'
   provisional: true
@@ -15010,6 +15051,11 @@ entries:
     basis: moved (|z| >= 3) by 7 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: diagnostic
   role_basis: 'retired: restated as KPbT_weak_e (targets.RESTATED)'
+  haze_codes_proposed:
+    codes:
+    - ID
+    review: model/reviews/2026-12-04-band-review-further-rows.md
+    note: 'the reviewers name ID: the source does not measure the teacher knowledge the strong arm runs on, and its weak arm is ordinary teaching. Recorded on the entry; the clause grades are already hazy and change only through two blind grades from two model families.'
   staged: 'STAGED_OFF_AGE_1 report_only: no FCI-style model analysis below university; Bao-Redish densities are properties
             of the item set'
   provisional: true
