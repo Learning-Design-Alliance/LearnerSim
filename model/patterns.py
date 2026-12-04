@@ -892,6 +892,19 @@ def first_answers(w, item, inst=None):
     return W.answer_short(w, every, d, item, inst)
 
 
+def m1_prevail_bounded(right, wrong):
+    """M1_prevail_ratio = right / max(wrong, 1) has a pole: with few mixed pairs settling wrong it jumps by whole units
+    from one seed to the next, so its distribution over runs is heavy-tailed and no emulator fits it (D0052). Two forms
+    of the same comparison without the pole, beside it:
+      M1_prevail_share     right / (right + wrong), the share of settled mixed pairs that settle right, in [0, 1]
+                           (NaN with no settled mixed pair); ratio = share / (1 - share) wherever wrong > 0;
+      M1_prevail_logratio  log((right + .5) / (wrong + .5)), the continuity-corrected log ratio (a rival form).
+    Draws nothing."""
+    n = right + wrong
+    return {"M1_prevail_share": right / n if n else float("nan"),
+            "M1_prevail_logratio": float(np.log((right + 0.5) / (wrong + 0.5)))}
+
+
 def m1_m2_discussion(w):
     """Half the classes discuss concept questions in random pairs; the rest answer alone. Then an
     isomorphic item alone. M2: discussion classes again, from the same day, in pairs of similar level."""
@@ -944,6 +957,7 @@ def m1_m2_discussion(w):
     right, wrong, co = int((mixed & na & nb).sum()), int((mixed & ~na & ~nb).sum()), int((bw & na & nb).sum())
     out.update({"M1_prevail_right": right, "M1_prevail_wrong": wrong, "M1_prevail_ratio": right / max(wrong, 1),
                 "M1_p0": float(np.r_[ya, yb].mean()), "M1_coconstruct": co / max(int(bw.sum()), 1)})
+    out.update(m1_prevail_bounded(right, wrong))
     # M2: pairs of similar level, no feedback
     b2 = W.branch(w)
     level = b2.theta[:, list(w.mis_comps)].mean(1)
