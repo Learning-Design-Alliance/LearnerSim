@@ -1,4 +1,4 @@
-"""The log's `quit` column under QUIT_LOG (D0048): off, the world is byte-identical; on, the column marks exactly the
+"""The log's `quit` column under QUIT_LOG (D0049): off, the world is byte-identical; on, the column marks exactly the
 failed attempts whose quit draw ended the domain's sitting while planned slots remained.
 
     python3 checks/test_quit_log.py

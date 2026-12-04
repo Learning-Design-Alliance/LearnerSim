@@ -47,7 +47,7 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   (`model/checks.py`, `KnownRespondClosedForm`); each check fails on a mutant of the line it guards. No model output
   changed.
 
-- A draw-free log column `quit` under a new switch `QUIT_LOG`, off by default and byte-identical when off (D0048):
+- A draw-free log column `quit` under a new switch `QUIT_LOG`, off by default and byte-identical when off (D0049):
   True on a failed attempt whose quit draw ended the domain's sitting while planned slots remained, so a reader can
   tell a quit from a forced end (the school-day budget). No model output changed (`checks/test_quit_log.py`).
 
@@ -93,6 +93,11 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   to `SIG_retest_r`, a fitting statistic with the same mechanism. A new CI check refuses any new held-out value
   (`tools/check_sealed_values.py`, baseline `checks/sealed-baseline.json`). No model output, statistic or band
   changed; the band registry is unchanged; the removed values remain in git history.
+- KPbT_weak_n joins the held-out set (D0048; band review
+  `model/reviews/2026-12-04-band-review-kpbt-weak-n-held-out.md`): it restates the held-out KPb_weak_n, so it is held
+  out with it. `checks/sealed-keys.json` is re-exported (98 names, three prefixes); `tools/seal_reference.py` drops it
+  from the fast tier's reference, seed SDs and fast targets (20 remain); `checks/sealed-baseline.json` gains its 53
+  pre-existing rows. No model output, statistic or band changed.
 
 ### Fixed
 

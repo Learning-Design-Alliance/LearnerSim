@@ -18236,7 +18236,7 @@ entries:
   - unregistered-switch
   verified_by: unverified
   audit: []
-  notes: 'default-off switch (D0048); off, every result is byte-identical (checks/test_quit_log.py) (added 4 Dec 2026)'
+  notes: 'default-off switch (D0049); off, every result is byte-identical (checks/test_quit_log.py) (added 4 Dec 2026)'
 - name: R401_SDF
   value: 2
   line: 553

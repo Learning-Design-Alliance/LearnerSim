@@ -1,4 +1,4 @@
-# D0048 A log column that tells a quit from a forced end
+# D0049 A log column that tells a quit from a forced end
 
 Recorded 4 Dec 2026. Proposed and tested by an agent for the maintainer; adopted on the evidence under the maintainer's
 rule of 1 Dec 2026. A diagnostic switch, off by default: off, every output is byte-identical.
@@ -35,5 +35,5 @@ stability, quit and practice days and the random stream equal the off world's; `
 failed attempts, and always its learner x day x domain group's last logged attempt; both quits and forced failed ends
 occur; quits never exceed the days the quit draw fired.
 
-**Checks.** Fast tier: RULE, BASE, IDENTITY (408 scalars, all exact), PLANTS, TARGETS (18 of 21, the same 3 near misses)
+**Checks.** Fast tier: RULE, BASE, IDENTITY (407 scalars, all exact), PLANTS, TARGETS (17 of 20, the same 3 near misses)
 pass; `constants_registry.py --check` and `mechanisms_registry.py --check` report 0 problems.
