@@ -1011,7 +1011,7 @@ MISVAR = 0
 # G9 (diag/g9_memory.py; default 0 = off; the release base sets 1, D0005): a memory level below the component. Per learner and
 # component a labile trace, G (stored labile gain) and ret (its retrievability); theta holds G x ret, so every reader
 # of theta (the check included) reads it. 1 F1 storage vs retrieval strength (Bjork & Bjork 1992), 2 F2 ACT-R
-# activation (Pavlik & Anderson 2005), 3 F3 FSRS stability (2 and 3 removed after 90fe484), 5 M1 multiplicative
+# activation (Pavlik & Anderson 2005), 3 F3 FSRS stability (2 and 3 since removed), 5 M1 multiplicative
 # stability (D0062). No draws.
 G9 = 1  # release base (D0005); world default since row 404 (D0026); 0 = off
 G9_T1, G9_AS, G9_AR = 1.7435547991921907, 1.0, 19.95272917004801  # F1: Roediger & Karpicke 2006 Exp 2; G9_T1 the base's (D0006, D0026), rule's 3.4871

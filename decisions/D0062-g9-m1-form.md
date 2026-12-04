@@ -37,7 +37,7 @@ difficulty" reading of Bjork & Bjork 1992), at the component's labile level.
 
   P13 barely separates 30 from 45. The tie went to the value nearer the reference S1 of 7 days.
 
-**Evidence: fresh seeds 396-403** (shipped base, N 1500; memory-form study, registered before the run). M1 with
+**Evidence: eight fresh seeds** (shipped base, N 1500; memory-form study, registered before the run). M1 with
 `G9_GFIX` 1, S1 30:
 - **Lag effect:**
   - latent gap-8 minus gap-1 at RI 35: +.0068 [+.0051, +.0084];
