@@ -29,7 +29,7 @@ def check(name, ok, note=""):
 
 
 def main():
-    check("the release form is F1 (G9 1), M1 is registered as 5", W.G9 == 1 and 5 in W._G9_FORMS)
+    check("the release form is M1 (G9 5, 1.1.0 base, D0063), registered as 5", W.G9 == 5 and 5 in W._G9_FORMS)
     old = W.G9
     W.G9 = 5
     try:
