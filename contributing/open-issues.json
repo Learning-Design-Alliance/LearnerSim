@@ -4287,27 +4287,6 @@
    "rung": "T0"
   },
   {
-   "id": "target-estimand/G2_heavy_ts",
-   "kind": "target-estimand",
-   "title": "G2_heavy_ts: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "reliability"
-   ],
-   "source": "Baker, R. S., Corbett, A. T., Koedinger, K. R., & Wagner, A. Z. (2004). Off-task behavior in the cognitive tutor classroom: When students \"game the system\". Pr…",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "G2_heavy_ts"
-   },
-   "role": "held-out",
-   "rung": "T0"
-  },
-  {
    "id": "target-fingerprint/G2_heavy_ts",
    "kind": "target-fingerprint",
    "title": "G2_heavy_ts: no ablation singles it out",
@@ -4324,7 +4303,7 @@
     "id": "G2_heavy_ts"
    },
    "role": "held-out",
-   "rung": "T0"
+   "rung": "T3"
   },
   {
    "id": "target-estimand/G2_share_time",
@@ -4749,33 +4728,6 @@
    "rung": "T0"
   },
   {
-   "id": "target-estimand/P1_share",
-   "kind": "target-estimand",
-   "title": "P1_share: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "unit",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "Internal: a separate study (gstate.py) and a separate study (filter_recheck.py), on XES3G5M (TAL Education, https://github.com/ai4ed/XES3G5M), ASSISTments 2012…",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "P1_share"
-   },
-   "role": "diagnostic",
-   "rung": "T0"
-  },
-  {
    "id": "target-fingerprint/P1_share",
    "kind": "target-fingerprint",
    "title": "P1_share: no ablation singles it out",
@@ -4792,7 +4744,7 @@
     "id": "P1_share"
    },
    "role": "diagnostic",
-   "rung": "T0"
+   "rung": "T2"
   },
   {
    "id": "target-fingerprint/P1_share_1101b",
@@ -5261,27 +5213,6 @@
    "rung": "T0"
   },
   {
-   "id": "target-estimand/T2b_item_value_lrr",
-   "kind": "target-estimand",
-   "title": "T2b_item_value_lrr: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "reliability"
-   ],
-   "source": "Internal: a separate study (PREREG.md check 2 follow-up; followup.py; in an earlier commit to), on kddcup2010-bridge06 and kddcup2010-algebra0607 half A",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "T2b_item_value_lrr"
-   },
-   "role": "diagnostic",
-   "rung": "T0"
-  },
-  {
    "id": "target-fingerprint/T2b_item_value_lrr",
    "kind": "target-fingerprint",
    "title": "T2b_item_value_lrr: no ablation singles it out",
@@ -5298,7 +5229,7 @@
     "id": "T2b_item_value_lrr"
    },
    "role": "diagnostic",
-   "rung": "T0"
+   "rung": "T1"
   },
   {
    "id": "target-fingerprint/TG_routine",

@@ -6,7 +6,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 |---|---:|---|
 | [Help a mechanism climb a rung](#mechanism-rung) | 31 | per rung (`rung-c*.yml`) |
 | [Source a constant](#unsourced-constant) | 177 | `add-source.yml` |
-| [Fill a target's estimand (T1)](#target-estimand) | 8 | `add-source.yml` |
+| [Fill a target's estimand (T1)](#target-estimand) | 5 | `add-source.yml` |
 | [Give a target a fingerprint](#target-fingerprint) | 74 | `rung-c4-data-test.yml` |
 | [Confirm a target's age match](#target-age) | 0 | `add-source.yml` |
 | [Build or score a rival](#rival-unscored) | 60 | `propose-rival.yml` |
@@ -14,7 +14,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | [Grouped work (several registry entries, one issue)](#group) | 2 | per member's kind |
 | [Maintenance and release work](#maintenance) | 6 | none |
 
-379 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
+376 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
 
 ## Help a mechanism climb a rung
 
@@ -244,13 +244,10 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 
 | target | role | ladder | fields not established | source |
 |---|---|---|---|---|
-| G2_heavy_ts | held-out | T0 | reliability | Baker, R. S., Corbett, A. T., Koedinger, K. R., & Wagner, A. Z. (2004). Off-task behavior in the cognitive tutor classroom: When students "game the system". Pr… |
 | G2_share_time | diagnostic | T0 | reliability | Ocumpaugh, J., Baker, R. S. J. d., Gaudino, S., Labrum, M. J., & Dezendorf, T. (2013). Field observations of engagement in Reasoning Mind. In Artificial Intell… |
 | M1_prevail_ratio | diagnostic | T0 | reliability | Levin, I., & Druyan, S. (1993). When sociocognitive transaction among peers fails: The case of misconceptions in science. Child Development, 64(5), 1571-1591.… |
-| P1_share | diagnostic | T0 | unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Internal: a separate study (gstate.py) and a separate study (filter_recheck.py), on XES3G5M (TAL Education, https://github.com/ai4ed/XES3G5M), ASSISTments 2012… |
 | P5_item_repeat | diagnostic | T0 | unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |
 | SM_slope | tuned | T0 | reliability | TIMSS & PIRLS International Study Center (2020). Methods and Procedures: TIMSS 2019 Technical Report, chapter 10 (Exhibit 10.7, p. 10.15) and Appendix 10D (pp.… |
-| T2b_item_value_lrr | diagnostic | T0 | reliability | Internal: a separate study (PREREG.md check 2 follow-up; followup.py; in an earlier commit to), on kddcup2010-bridge06 and kddcup2010-algebra0607 half A |
 | persistence_1y | diagnostic | T0 | reliability | Chetty, R., Friedman, J. N., & Rockoff, J. E. (2014). Measuring the impacts of teachers II: Teacher value-added and student outcomes in adulthood. American Eco… |
 
 ## Give a target a fingerprint
