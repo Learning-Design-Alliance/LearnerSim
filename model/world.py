@@ -229,8 +229,8 @@ L1; patterns registered first):
 - Levels. A share APPLY_SHARE of constructed short items are new instances away from the taught context
   (distance U(0.1, 0.5)); recall items sit at distance 0.
 - Span. Each learner and component has a span (start SPAN0): how far from the taught context the
-  learner sees that the component applies. An item at distance beyond the span costs TR_COST logits
-  per unit of excess. A success at distance widens the span (SPAN_G x distance); a lesson case adds
+  learner sees that the component applies. An item is noticed with chance sigmoid(NOTICE_K (span -
+  distance) + NOTICE_0). A success at distance widens the span (SPAN_G x distance); a lesson case adds
   SPAN_CASE; comparing cases adds SPAN_CMP; inventing with contrasting cases adds SPAN_INV.
 - Discrimination. Neighbouring components in a domain have a similarity in [0, SIM_MAX]. When an item
   does not announce its component (review practice, tests), the learner picks the neighbour instead
@@ -757,7 +757,7 @@ FAM_G, FAM_LESSON, FAM_REC, FAM_HALF_X, FAIL_LEARN = 0.15, 0.3, 0.6, 3.0, 0.5
 # short attempt's gain factor (the PFA rival's failure credit, kt_mechanisms.yaml K3); REC_LEARN: a success through
 # recognition alone; RESTUDY_LEARN: restudy()'s gain and a studied worked example's (R55_WE 2). Judgement.
 KT_FAIL_CREDIT, REC_LEARN, RESTUDY_LEARN = -1.0, -1.0, -1.0
-APPLY_SHARE, SPAN0, SPAN_G, TR_COST = 0.3, 0.3, 0.05, 4.0
+APPLY_SHARE, SPAN0, SPAN_G = 0.3, 0.3, 0.05
 SPAN_CASE, SPAN_CMP, SPAN_INV = 0.05, 0.25, 0.25
 SIM_MAX, DISC_G, DISC_ERR = 0.6, 0.08, 2.0
 # Row 231's rival form, 'learned choice' (default off; diag/row230_il_b5_decomp.py): the choice of an uncued item's
@@ -991,8 +991,8 @@ MISVAR = 0
 # activation (Pavlik & Anderson 2005), 3 F3 FSRS stability (the item-memory rule, at the component). No draws.
 G9 = 1  # release base (D0005); world default since row 404 (D0026); 0 = off
 G9_T1, G9_AS, G9_AR = 1.7435547991921907, 1.0, 19.95272917004801  # F1: Roediger & Karpicke 2006 Exp 2; G9_T1 the base's (D0006, D0026), rule's 3.4871
-G9_A, G9_C, G9_TAU, G9_S, G9_H = 0.177, 0.217, -0.704, 0.255, 0.025  # F2: Pavlik & Anderson 2005
-G9_EV_S, G9_NMAX = 15.0, 24  # F2: seconds per event (judgement); presentations kept (approximation)
+# F2's own constants (a, c, tau, s, h, presentations kept) went with F2's code; diag/g9_memory.py holds them
+G9_EV_S = 15.0  # seconds of psychological time per event (judgement); read by _g9_tick
 # G9 F1 time scale and reading (diag/g9_f1_timescale.py, row 58; NOT REGISTERED, 0/False = off = F1 as committed)
 G9_F1_BLOCK = 0  # (a) events per R&K 5-minute period for an attempt or restudy pass (0: one event is one period)
 G9_F1_SESS = 4  # release base (D0005, D0026). (b) events per learner, component and day that add storage (0: no cap)

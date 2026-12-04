@@ -2362,10 +2362,14 @@ entries:
   flags:
   - superseded
   - off-stack
+  - inert-on-stack
   verified_by: unverified
   audit: &id012
   - 'PREREGISTRATION.md ''v8e: sources of value - registration'''
-  notes: Fitted on seed 0 in v8e; off every current stack.
+  notes: 'Fitted on seed 0 in v8e; off every current stack. Inert at the release base (4 Dec 2026): a static read of world.py
+    finds it reaches no target there, so the base''s fit cannot move it; its fit block is the record of a fit made on an
+    earlier form or with its switch on, kept as history, not a fit on the release base (flag inert-on-stack; the role
+    stays fitted, the register''s four roles having none for inert settings).'
 - name: V8E_WP
   value: 0.44
   line: 597
@@ -2385,9 +2389,13 @@ entries:
   flags:
   - superseded
   - off-stack
+  - inert-on-stack
   verified_by: unverified
   audit: *id012
-  notes: Fitted on seed 0 in v8e; off every current stack.
+  notes: 'Fitted on seed 0 in v8e; off every current stack. Inert at the release base (4 Dec 2026): a static read of world.py
+    finds it reaches no target there, so the base''s fit cannot move it; its fit block is the record of a fit made on an
+    earlier form or with its switch on, kept as history, not a fit on the release base (flag inert-on-stack; the role
+    stays fitted, the register''s four roles having none for inert settings).'
 - name: V8E_PHI_I
   value: 0.86
   line: 597
@@ -2407,9 +2415,13 @@ entries:
   flags:
   - superseded
   - off-stack
+  - inert-on-stack
   verified_by: unverified
   audit: *id012
-  notes: Fitted on seed 0 in v8e; off every current stack.
+  notes: 'Fitted on seed 0 in v8e; off every current stack. Inert at the release base (4 Dec 2026): a static read of world.py
+    finds it reaches no target there, so the base''s fit cannot move it; its fit block is the record of a fit made on an
+    earlier form or with its switch on, kept as history, not a fit on the release base (flag inert-on-stack; the role
+    stays fitted, the register''s four roles having none for inert settings).'
 - name: V8E_PHI_U
   value: 0.975
   line: 598
@@ -2947,7 +2959,10 @@ entries:
   - out/audit/wb-refit.txt
   - 'PREREGISTRATION.md ''Shift-gated threshold re-sized off v8f'' (w_B screen void)'
   notes: 'Not read under V8F: v8f_value never reads V8E2_WB, so the c1 w_B screen was void (every arm identical). Its bound
-    was moved twice after the edge rule fired (.30 -> .75 -> .85 -> .75).'
+    was moved twice after the edge rule fired (.30 -> .75 -> .85 -> .75). Inert at the release base (4 Dec 2026): a
+    static read of world.py finds it reaches no target there, so the base''s fit cannot move it; its fit block is the
+    record of a fit made on an earlier form or with its switch on, kept as history, not a fit on the release base (flag
+    inert-on-stack; the role stays fitted, the register''s four roles having none for inert settings).'
 - name: V8E2_WPC
   value: 0.13
   line: 617
@@ -2974,9 +2989,13 @@ entries:
   - V8E_C2_class_support
   flags:
   - off-stack
+  - inert-on-stack
   verified_by: unverified
   audit: &id027 []
-  notes: Replaced by V8F_WC under V8F.
+  notes: 'Replaced by V8F_WC under V8F. Inert at the release base (4 Dec 2026): a static read of world.py finds it reaches no
+    target there, so the base''s fit cannot move it; its fit block is the record of a fit made on an earlier form or
+    with its switch on, kept as history, not a fit on the release base (flag inert-on-stack; the role stays fitted, the
+    register''s four roles having none for inert settings).'
 - name: V8E2_WPU
   value: 0.39
   line: 617
@@ -2997,9 +3016,13 @@ entries:
   - V8E_r_P_value_within_a70
   flags:
   - off-stack
+  - inert-on-stack
   verified_by: unverified
   audit: *id027
-  notes: Replaced by V8F_CP under V8F.
+  notes: 'Replaced by V8F_CP under V8F. Inert at the release base (4 Dec 2026): a static read of world.py finds it reaches no
+    target there, so the base''s fit cannot move it; its fit block is the record of a fit made on an earlier form or
+    with its switch on, kept as history, not a fit on the release base (flag inert-on-stack; the role stays fitted, the
+    register''s four roles having none for inert settings).'
 - name: V8E2_PHI_I
   value: 0.86
   line: 617
@@ -3023,9 +3046,13 @@ entries:
   - fitted-to-restated-band
   - off-age-band
   - off-stack
+  - inert-on-stack
   verified_by: unverified
   audit: *id027
-  notes: Fitted to the .31-.42 band (ages 7-8, two-year lag) before the K40 correction.
+  notes: 'Fitted to the .31-.42 band (ages 7-8, two-year lag) before the K40 correction. Inert at the release base (4 Dec
+    2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot move it; its fit block
+    is the record of a fit made on an earlier form or with its switch on, kept as history, not a fit on the release base
+    (flag inert-on-stack; the role stays fitted, the register''s four roles having none for inert settings).'
 - name: V8E2_AS
   value: 0.4
   line: 618
@@ -3054,8 +3081,11 @@ entries:
   audit:
   - out/audit/beliefs.md section 1.2
   - 'PREREGISTRATION.md ''v8e2: registration'' and ''v8e2: seed-0 calibration record'''
-  notes: Fitted in v8e2 to K14 RE2 .03-.13 (a_S .4); on the r5/r7/c1 stack self-concept is not in effort (V8E4), so it is
-    read only off the stack (beliefs.md section 1.2).
+  notes: 'Fitted in v8e2 to K14 RE2 .03-.13 (a_S .4); on the r5/r7/c1 stack self-concept is not in effort (V8E4), so it is
+    read only off the stack (beliefs.md section 1.2). Inert at the release base (4 Dec 2026): a static read of world.py
+    finds it reaches no target there, so the base''s fit cannot move it; its fit block is the record of a fit made on an
+    earlier form or with its switch on, kept as history, not a fit on the release base (flag inert-on-stack; the role
+    stays fitted, the register''s four roles having none for inert settings).'
 - name: V8E2_KB
   value: 0.0
   line: 618
@@ -4131,12 +4161,16 @@ entries:
   - V8E_ach_to_value
   flags:
   - off-stack
+  - inert-on-stack
   verified_by: unverified
   audit:
   - 'traces/v8faf_fit.md'
-  notes: 'Read only under V8F_AF 1. Rules written before any run (traces/v8faf_fit.md). Rule''s choice .150 (r_value_pre
-           .215 at c_S .20, .220 at c_S .35); the setting does not qualify (ach_to_value .089, V8E5_effort_on_value_given_sc
-           .249 out), so it is recorded, not adopted.'
+  notes: 'Read only under V8F_AF 1. Rules written before any run (traces/v8faf_fit.md). Rule''s choice .150 (r_value_pre .215
+    at c_S .20, .220 at c_S .35); the setting does not qualify (ach_to_value .089, V8E5_effort_on_value_given_sc .249
+    out), so it is recorded, not adopted. Inert at the release base (4 Dec 2026): a static read of world.py finds it
+    reaches no target there, so the base''s fit cannot move it; its fit block is the record of a fit made on an earlier
+    form or with its switch on, kept as history, not a fit on the release base (flag inert-on-stack; the role stays
+    fitted, the register''s four roles having none for inert settings).'
 - name: V8F_CA_K
   value: 0.152
   line: 664
@@ -9622,35 +9656,6 @@ entries:
   audit: []
   notes: 'default entry generated from world.py (group: v6a: levels of mastery, transfer span, discrimination (set before
     any v6a run)); not yet audited'
-- name: TR_COST
-  value: 4.0
-  line: 760
-  role: judgement
-  configs: []
-  source:
-    citation: NONE
-    doi: NONE
-    locator: NONE
-    read_level: NONE
-  quantity_measured: 'none (no source found in world.py, PREREGISTRATION.md, reviews/ or out/audit/)'
-  quantity_used: 'world.py: An item at distance beyond the span costs TR_COST logits per unit of excess.'
-  match:
-    verdict: n/a
-    reason: no source number to compare
-  drives: []
-  flags:
-  - unsourced
-  range:
-    low: 2
-    high: 8
-    scale: log
-    kind: judgement
-    basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
-      counterpart. Default half-to-double on a log scale.'
-  verified_by: unverified
-  audit: []
-  notes: 'default entry generated from world.py (group: v6a: levels of mastery, transfer span, discrimination (set before
-    any v6a run)); not yet audited'
 - name: SPAN_CASE
   value: 0.05
   line: 761
@@ -12671,10 +12676,15 @@ entries:
   flags:
   - not-registered
   - off-stack
+  - inert-on-stack
   verified_by: unverified
   audit: &id057
   - out/audit/summer-use.md
-  notes: world.py's 4.0 is a placeholder until the calibration is run on a registered stub.
+  notes: 'world.py''s 4.0 is a placeholder until the calibration is run on a registered stub. Inert at the release base (4
+    Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot move it; its fit
+    block is the record of a fit made on an earlier form or with its switch on, kept as history, not a fit on the
+    release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for inert
+    settings).'
 - name: US_G
   value: 0.05
   line: 914
@@ -12690,9 +12700,14 @@ entries:
   flags:
   - not-registered
   - off-stack
+  - inert-on-stack
   verified_by: unverified
   audit: *id057
-  notes: world.py's 4.0 is a placeholder until the calibration is run on a registered stub.
+  notes: 'world.py''s 4.0 is a placeholder until the calibration is run on a registered stub. Inert at the release base (4
+    Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot move it; its fit
+    block is the record of a fit made on an earlier form or with its switch on, kept as history, not a fit on the
+    release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for inert
+    settings).'
 - name: MEM_FLOOR
   value: int(os.environ.get("MEM_FLOOR", "0"))
   line: 925
@@ -14283,12 +14298,17 @@ entries:
     selection_rule: "the setter corpus's value, rounded"
     record: realism/out/fix1-setstats.json
   drives: []
-  flags: []
+  flags:
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_GAP_LSD
   value: 1.374
   line: 456
@@ -14311,12 +14331,17 @@ entries:
     selection_rule: "the setter's value, rounded"
     record: realism/out/fix1-setstats.json
   drives: []
-  flags: []
+  flags:
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_START_LO
   value: 6.42
   line: 456
@@ -14339,12 +14364,17 @@ entries:
     selection_rule: "the setter's value, rounded"
     record: realism/out/fix1-setstats.json
   drives: []
-  flags: []
+  flags:
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_START_HI
   value: 12.65
   line: 456
@@ -14367,12 +14397,17 @@ entries:
     selection_rule: "the setter's value, rounded"
     record: realism/out/fix1-setstats.json
   drives: []
-  flags: []
+  flags:
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_BREAK_MED
   value: 2679.0
   line: 457
@@ -14395,12 +14430,17 @@ entries:
     selection_rule: "the setter's value, rounded"
     record: realism/out/fix1-setstats.json
   drives: []
-  flags: []
+  flags:
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_BREAK_LSD
   value: 0.873
   line: 457
@@ -14423,12 +14463,17 @@ entries:
     selection_rule: "the setter's value, rounded"
     record: realism/out/fix1-setstats.json
   drives: []
-  flags: []
+  flags:
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_SCHED
   value: 0
   line: 467
@@ -14474,12 +14519,17 @@ entries:
     selection_rule: 'first value whose simulated median sessions per learner is within 1 of 17'
     record: realism/out/fix1-fit.json
   drives: []
-  flags: []
+  flags:
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_P_LSD
   value: 0.62
   line: 467
@@ -14502,12 +14552,17 @@ entries:
     selection_rule: 'sqrt(max(0, robust SD of log sessions per learner squared - 1/median))'
     record: realism/out/fix1-setstats.json
   drives: []
-  flags: []
+  flags:
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_P2
   value: 0.029
   line: 467
@@ -14530,12 +14585,17 @@ entries:
     selection_rule: "the setter's value, rounded"
     record: realism/out/fix1-setstats.json
   drives: []
-  flags: []
+  flags:
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_LEN_MED
   value: 193.1
   line: 468
@@ -14558,12 +14618,18 @@ entries:
     selection_rule: 'first value whose simulated median session length is within 1 row of 52'
     record: realism/out/fix1-fit.json
   drives: []
-  flags: [edge-fit]
+  flags:
+  - edge-fit
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_LEN_LSD
   value: 0.549
   line: 468
@@ -14586,12 +14652,17 @@ entries:
     selection_rule: "the setter's value, rounded"
     record: realism/out/fix1-setstats.json
   drives: []
-  flags: []
+  flags:
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_LEN_WSD
   value: 0.826
   line: 468
@@ -14614,12 +14685,17 @@ entries:
     selection_rule: "the setter's value, rounded"
     record: realism/out/fix1-setstats.json
   drives: []
-  flags: []
+  flags:
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_LEN_MAX
   value: 287
   line: 468
@@ -14642,12 +14718,17 @@ entries:
     selection_rule: "the setter's value, rounded up"
     record: realism/out/fix1-setstats.json
   drives: []
-  flags: []
+  flags:
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_MASS
   value: 0
   line: 472
@@ -14693,12 +14774,17 @@ entries:
     selection_rule: "the setter's value, rounded"
     record: realism/out/fix1-setstats.json
   drives: []
-  flags: []
+  flags:
+  - inert-on-stack
   verified_by: unverified
   audit:
   - realism/fix1.py
   - realism/out/fix1-setstats.json
-  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json).'
+  notes: 'Added 12 Nov 2026 (realism fix 1; design and prior: realism/fix1.py, out/ledger/prior-realism-fix1.json). Inert at
+    the release base (4 Dec 2026): a static read of world.py finds it reaches no target there, so the base''s fit cannot
+    move it; its fit block is the record of a fit made on an earlier form or with its switch on, kept as history, not a
+    fit on the release base (flag inert-on-stack; the role stays fitted, the register''s four roles having none for
+    inert settings).'
 - name: SIT_DOMS
   value: 1
   line: 476
@@ -15912,136 +15998,6 @@ entries:
   audit: []
   notes: 'Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py''s own comment, diag/SOURCE-CHECKS.md
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
-- name: G9_A
-  value: 0.177
-  line: 994
-  role: sourced
-  configs:
-  - harness
-  source:
-    citation: 'Pavlik, P. I., & Anderson, J. R. (2005). Practice and forgetting effects on vocabulary memory: an activation-based
-      model of the spacing effect. Cognitive Science, 29(4), 559-586'
-    doi: 10.1207/s15516709cog0000_14
-    locator: Table 1, p. 572, 'Experiment' column; Eq. 4 p. 570; h p. 569
-    read_level: FULL
-  wiki: {simulator_doc: 'model/SOURCE-MODEL-PARAMETERS.md#`G9_A`'}
-  quantity_measured: decay intercept a 0.177
-  quantity_used: F2 decay intercept
-  match:
-    verdict: 'yes'
-    reason: Table 1 matches exactly (diag/SOURCE-CHECKS.md)
-  drives: []
-  flags:
-  - off-population
-  - not-registered
-  verified_by: unverified
-  audit: []
-  notes: 'Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py''s own comment, diag/SOURCE-CHECKS.md
-           and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
-- name: G9_C
-  value: 0.217
-  line: 994
-  role: sourced
-  configs:
-  - harness
-  source:
-    citation: 'Pavlik, P. I., & Anderson, J. R. (2005). Practice and forgetting effects on vocabulary memory: an activation-based
-      model of the spacing effect. Cognitive Science, 29(4), 559-586'
-    doi: 10.1207/s15516709cog0000_14
-    locator: Table 1, p. 572, 'Experiment' column; Eq. 4 p. 570; h p. 569
-    read_level: FULL
-  wiki: {simulator_doc: 'model/SOURCE-MODEL-PARAMETERS.md#`G9_C`'}
-  quantity_measured: decay scale c 0.217
-  quantity_used: F2 decay scale
-  match:
-    verdict: 'yes'
-    reason: Table 1 matches exactly
-  drives: []
-  flags:
-  - off-population
-  - not-registered
-  verified_by: unverified
-  audit: []
-  notes: 'Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py''s own comment, diag/SOURCE-CHECKS.md
-           and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
-- name: G9_TAU
-  value: -0.704
-  line: 994
-  role: sourced
-  configs:
-  - harness
-  source:
-    citation: 'Pavlik, P. I., & Anderson, J. R. (2005). Practice and forgetting effects on vocabulary memory: an activation-based
-      model of the spacing effect. Cognitive Science, 29(4), 559-586'
-    doi: 10.1207/s15516709cog0000_14
-    locator: Table 1, p. 572, 'Experiment' column; Eq. 4 p. 570; h p. 569
-    read_level: FULL
-  wiki: {simulator_doc: 'model/SOURCE-MODEL-PARAMETERS.md#`G9_TAU`'}
-  quantity_measured: threshold tau -0.704
-  quantity_used: F2 retrieval threshold
-  match:
-    verdict: 'yes'
-    reason: Table 1 matches exactly
-  drives: []
-  flags:
-  - off-population
-  - not-registered
-  verified_by: unverified
-  audit: []
-  notes: 'Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py''s own comment, diag/SOURCE-CHECKS.md
-           and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
-- name: G9_S
-  value: 0.255
-  line: 994
-  role: sourced
-  configs:
-  - harness
-  source:
-    citation: 'Pavlik, P. I., & Anderson, J. R. (2005). Practice and forgetting effects on vocabulary memory: an activation-based
-      model of the spacing effect. Cognitive Science, 29(4), 559-586'
-    doi: 10.1207/s15516709cog0000_14
-    locator: Table 1, p. 572, 'Experiment' column; Eq. 4 p. 570; h p. 569
-    read_level: FULL
-  wiki: {simulator_doc: 'model/SOURCE-MODEL-PARAMETERS.md#`G9_S`'}
-  quantity_measured: noise s 0.255
-  quantity_used: F2 activation noise
-  match:
-    verdict: 'yes'
-    reason: Table 1 matches exactly
-  drives: []
-  flags:
-  - off-population
-  - not-registered
-  verified_by: unverified
-  audit: []
-  notes: 'Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py''s own comment, diag/SOURCE-CHECKS.md
-           and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
-- name: G9_H
-  value: 0.025
-  line: 994
-  role: sourced
-  configs:
-  - harness
-  source:
-    citation: 'Pavlik, P. I., & Anderson, J. R. (2005). Practice and forgetting effects on vocabulary memory: an activation-based
-      model of the spacing effect. Cognitive Science, 29(4), 559-586'
-    doi: 10.1207/s15516709cog0000_14
-    locator: Table 1, p. 572, 'Experiment' column; Eq. 4 p. 570; h p. 569
-    read_level: FULL
-  wiki: {simulator_doc: 'model/SOURCE-MODEL-PARAMETERS.md#`G9_H`'}
-  quantity_measured: interference scalar h 0.025 (between-session time scale)
-  quantity_used: 'F2: h x 86400 x the calendar gap'
-  match:
-    verdict: 'yes'
-    reason: Table 1 and p. 569 match; applied to the whole calendar gap, as the paper's rule
-  drives: []
-  flags:
-  - off-population
-  - not-registered
-  verified_by: unverified
-  audit: []
-  notes: 'Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py''s own comment, diag/SOURCE-CHECKS.md
-           and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_EV_S
   value: 15.0
   line: 995
@@ -16069,37 +16025,6 @@ entries:
     kind: judgement
     basis: 'Judgement, default half to double. The code''s own judgement (diag/SOURCE-CHECKS.md: ''not from the paper''); Pavlik
       & Anderson 2005''s activation model is in seconds but this reader did not read the paper''s trial timings.'
-  verified_by: unverified
-  audit: []
-  notes: 'Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py''s own comment, diag/SOURCE-CHECKS.md
-           and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
-- name: G9_NMAX
-  value: 24
-  line: 995
-  role: judgement
-  configs:
-  - harness
-  source:
-    citation: NONE
-    doi: NONE
-    locator: NONE
-    read_level: NONE
-  quantity_measured: 'none: an approximation'
-  quantity_used: F2 presentations kept per component
-  match:
-    verdict: n/a
-    reason: no source number to compare
-  drives: []
-  flags:
-  - unsourced
-  - not-registered
-  range:
-    low: 12
-    high: 48
-    scale: log
-    kind: judgement
-    basis: 'Judgement, default half to double (integer). An approximation: how many past presentations the ACT-R sum keeps;
-      larger values only add old, decayed terms.'
   verified_by: unverified
   audit: []
   notes: 'Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py''s own comment, diag/SOURCE-CHECKS.md
@@ -17536,12 +17461,16 @@ entries:
   flags:
   - not-registered
   - wiki-free
+  - inert-on-stack
   verified_by: unverified
   audit:
   - diag/row401_rivals.py
-  notes: 'Registered 23 Nov 2026 when row 401''s clock and sleep form were built into world.py (diag/row401_rerun.EDITS
-           and diag/row401_rivals.R401_EDITS moved verbatim, byte-identical when off). Value C2''s (J3P; diag/row401_rivals.py
-           _C2); not read at R401_BRANCH 0.'
+  notes: 'Registered 23 Nov 2026 when row 401''s clock and sleep form were built into world.py (diag/row401_rerun.EDITS and
+    diag/row401_rivals.R401_EDITS moved verbatim, byte-identical when off). Value C2''s (J3P; diag/row401_rivals.py
+    _C2); not read at R401_BRANCH 0. Inert at the release base (4 Dec 2026): a static read of world.py finds it reaches
+    no target there, so the base''s fit cannot move it; its fit block is the record of a fit made on an earlier form or
+    with its switch on, kept as history, not a fit on the release base (flag inert-on-stack; the role stays fitted, the
+    register''s four roles having none for inert settings).'
 - name: R401_RHO_R
   value: 0.017
   line: 534
@@ -17569,12 +17498,16 @@ entries:
   flags:
   - not-registered
   - wiki-free
+  - inert-on-stack
   verified_by: unverified
   audit:
   - diag/row401_rivals.py
-  notes: 'Registered 23 Nov 2026 when row 401''s clock and sleep form were built into world.py (diag/row401_rerun.EDITS
-           and diag/row401_rivals.R401_EDITS moved verbatim, byte-identical when off). Value C2''s (J3P; diag/row401_rivals.py
-           _C2); not read at R401_BRANCH 0.'
+  notes: 'Registered 23 Nov 2026 when row 401''s clock and sleep form were built into world.py (diag/row401_rerun.EDITS and
+    diag/row401_rivals.R401_EDITS moved verbatim, byte-identical when off). Value C2''s (J3P; diag/row401_rivals.py
+    _C2); not read at R401_BRANCH 0. Inert at the release base (4 Dec 2026): a static read of world.py finds it reaches
+    no target there, so the base''s fit cannot move it; its fit block is the record of a fit made on an earlier form or
+    with its switch on, kept as history, not a fit on the release base (flag inert-on-stack; the role stays fitted, the
+    register''s four roles having none for inert settings).'
 - name: R401_TS_R
   value: 55.253
   line: 534
@@ -17602,12 +17535,16 @@ entries:
   flags:
   - not-registered
   - wiki-free
+  - inert-on-stack
   verified_by: unverified
   audit:
   - diag/row401_rivals.py
-  notes: 'Registered 23 Nov 2026 when row 401''s clock and sleep form were built into world.py (diag/row401_rerun.EDITS
-           and diag/row401_rivals.R401_EDITS moved verbatim, byte-identical when off). Value C2''s (J3P; diag/row401_rivals.py
-           _C2); not read at R401_BRANCH 0.'
+  notes: 'Registered 23 Nov 2026 when row 401''s clock and sleep form were built into world.py (diag/row401_rerun.EDITS and
+    diag/row401_rivals.R401_EDITS moved verbatim, byte-identical when off). Value C2''s (J3P; diag/row401_rivals.py
+    _C2); not read at R401_BRANCH 0. Inert at the release base (4 Dec 2026): a static read of world.py finds it reaches
+    no target there, so the base''s fit cannot move it; its fit block is the record of a fit made on an earlier form or
+    with its switch on, kept as history, not a fit on the release base (flag inert-on-stack; the role stays fitted, the
+    register''s four roles having none for inert settings).'
 - name: R401_SD
   value: 3
   line: 544
@@ -18366,9 +18303,10 @@ entries:
   flags:
   - unregistered-switch
   - unsourced
+  - should-be-fitted
   verified_by: unverified
   audit: []
-  notes: 'Registered 28 Nov 2026 with the switch (D0036; off in V1). Not identified by a one-year test together with CARRY_TAU.'
+  notes: 'Registered 28 Nov 2026 with the switch (D0036; off in V1). Not identified by a one-year test together with CARRY_TAU. To be fitted to the persistence profile of a one-year teacher difference at one to four years (Chetty, Friedman & Rockoff 2014b Appendix Table 10; C3, mechanisms.yaml carry-over).'
 - name: CARRY_TAU
   value: 360.0
   line: 804
@@ -18388,9 +18326,10 @@ entries:
   flags:
   - unregistered-switch
   - unsourced
+  - should-be-fitted
   verified_by: unverified
   audit: []
-  notes: 'Registered 28 Nov 2026 with the switch (D0036; off in V1). A multi-year design is the next release''s.'
+  notes: 'Registered 28 Nov 2026 with the switch (D0036; off in V1). A multi-year design is the next release''s. To be fitted to the persistence profile of a one-year teacher difference at one to four years (Chetty, Friedman & Rockoff 2014b Appendix Table 10; C3, mechanisms.yaml carry-over).'
 - name: ABSENT_DAYS
   value: 0
   line: 811

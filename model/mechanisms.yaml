@@ -848,8 +848,9 @@ mechanisms:
       harness: none
     certainty:  # model map record, PLAYBOOK 5b (4 Nov 2026); checked by mechanisms_registry.py
       equation: tau = motive + .4 pi + class incentive + state + engagement + GOAL_SCALE goals + IDC identity x difficulty - helplessness
-        + N(0, DAILY_SD) (effort(), world.py 1380-1391); state AR(1), half-life 10 days (1822-1823); engagement AR(1), 8 weeks
-        (1834-1835); rapid guess when tau < -1.8 or sigmoid(RG0 + RG_K (.4 - judged)) (1558-1569); test effort with stamina (2364-2376).
+        + N(0, DAILY_SD) (effort(), world.py 2523-2534); state AR(1), carry-over .21 a school day (EFF_HALF .444 = ln .5 / ln .21,
+        D0029; 3357-3358); engagement AR(1), half-life 8 weeks (3369-3370); rapid guess when tau < -1.8 or sigmoid(RG0 + RG_K
+        (.4 - judged)) (2900-2903); test effort with stamina (test_score()).
       sources:
       - term: value motive
         source: Eccles expectancy-value (K25, K35)
@@ -866,9 +867,27 @@ mechanisms:
       - term: test stamina
         source: TIMSS 2019, Debeer et al. 2014 (K50)
         read_level: unspecified
-      - term: persistent day state, engagement episodes
-        source: none; K50 reports weak carry-over of reported effort (rho .07-.08), against a 10-day half-life
-        read_level: NONE
+      - term: day state, AR(1) with a carry-over of .21 a school day (EFF_HALF .444; D0029)
+        source: 'Vasalampi, Muotka, Malmberg, Aunola & Lerkkanen 2021, Br. J. Educ. Psychol. 91(3), 997-1014: lesson-to-lesson
+          autoregression .21 [.10, .32] behavioural and cognitive engagement, .22 [.12, .33] emotional (Table 4 of the accepted
+          manuscript); a day-to-day carry-over of a behavioural timing index on ASSISTments 2012-13, grades 6-8, .212 [.153,
+          .265] (D0029); Malmberg & Martin 2019, Contemp. Educ. Psychol. 58, 299-309: next lesson .07, same subject next day
+          .08 (manuscript pp. 11-12), lower. All three are lag-1: none shows the AR(1) form beyond one day, a lesson lag is
+          not a school day, and two are self-report (reviews/2026-12-04-c0-sources-four-mechanisms.md)'
+        read_level: 'Vasalampi et al. 2021 Table 4 and Malmberg & Martin 2019 pp. 11-12, read 25-26 Nov (not re-read 4 Dec);
+          the ASSISTments carry-over is the programme''s own analysis'
+      - term: engagement episode, weekly AR(1) with a half-life of ENGAGE_HALF_LIFE 8 weeks
+        source: 'Jang, Kim & Reeve 2012, J. Educ. Psychol. 104(4), 1175-1188, doi 10.1037/a0028089: latent classroom
+          engagement of 500 Korean 8th-graders at weeks 2, about 9 and 16 of a 17-week semester correlates .69 (T1-T2), .71
+          (T2-T3) and .52 (T1-T3) (Table 2, p. 1182; design p. 1179). A stable share plus a weekly AR(1) solved on the three
+          (derived, not reported by the paper) gives a half-life of 6.2-9.5 weeks, 9.5 at the best-fitting placement of T2.
+          Jang, Kim & Reeve 2016, Learning and Instruction 43, 27-38, doi 10.1016/j.learninstruc.2016.01.002: latent engagement
+          at weeks 1, 9 and 17 correlates .77, .68 and .67 (Table 5); the same fit gives a half-life of 3.5 weeks with a
+          stable share of .66 (disengagement 2.5 weeks). Sourced range 3.5-9.5 weeks: the model''s 8 sits at the top of the
+          2012 range and outside the 2016 value; the number is unchanged until it is tested. Three waves only solve the model;
+          the 2012 autoregressions were not stationary (p. 1183); self-reported engagement, Korean secondary students
+          (reviews/2026-12-04-c0-sources-four-mechanisms.md)'
+        read_level: 'PART (2012: Method and Procedure p. 1179, Table 2 p. 1182, p. 1183; 2016: Table 5)'
       null_model: effort = daily noise only (no_state)
       conditions:
         assessment_support: test-taking effort (K42), rapid guessing in low-stakes tests (K49 Lindner 2019), TIMSS/PISA position
@@ -917,10 +936,13 @@ mechanisms:
           judgement: 13
           structural: 0
         tier: insufficient
-        basis: 'below C0: a term of the main claim has no source, so no rung rests on data'
+        basis: 'below C0: four terms of the equation have no source, so no rung rests on data'
       rung: none
       rung_evidence: []
-      rung_blockers: 'C0: the persistent state and engagement terms have no source, and K50 argues against their persistence'
+      rung_blockers: 'C0: four terms of the equation name no source in this record: the class incentive, the goal weights on
+        effort (GOAL_SCALE x (.2 MAP + .1 PAP - .15 WA - .05 PAV)), the daily noise N(0, DAILY_SD), and the rapid-guess rule
+        (the conditions cite Lindner 2019 for rapid guessing; no term does). The day state and the engagement episode are
+        sourced (4 Dec, reviews/2026-12-04-c0-sources-four-mechanisms.md)'
       performance:
         held_out_targets:
         - P7_level_ratio
@@ -942,10 +964,11 @@ mechanisms:
         level: harness
         rival: level-only staleness harness (FLAGS.yaml)
       next_step:
-        action: 'source or remove the persistent state term: size day-level carry-over on a held corpus (ASSISTments 2012-13 response
-          times, K58) after a planted-effect floor'
+        action: 'name a source, or record a search that found none, for the class incentive, the goal weights on effort, the
+          daily noise and the rapid-guess rule; a test of the engagement half-life against the sourced 3.5-9.5 weeks
+          (the model''s 8 is outside the 2016 value)'
         rung_it_reaches: C0
-        horizon: weeks
+        horizon: now
         needs_people: none
       focus_score: 18
       focus_inputs:
@@ -968,11 +991,10 @@ mechanisms:
         mechanism: "the learning rate does not drift: DRIFT_SD 0 (removal test)"
         discriminating_prediction: 'grey-box S3 found learner-level dynamics NOT JUSTIFIED; held-out targets in band with
                                      DRIFT_SD 0 make the drift surplus (findings.yaml F-greybox)'
-      - name: "short day state"
-        mechanism: "the day state carries little from one day to the next: STATE_HL_SHORT on"
-        discriminating_prediction: 'effort-persistence measured day-to-day carry .21 [.15, .27] against the model''s .86;
-                                     the flight bundle already sets it; a registration decides the simulator default (findings.yaml
-                                     F-effort-persistence)'
+      - name: "ten-day day state"
+        mechanism: "the earlier form: the day state keeps a half-life of 10 school days (EFF_HALF 10, the default before D0029)"
+        discriminating_prediction: 'day-to-day carry-over of about .93 against the sources'' .21 (Vasalampi et al. 2021) and
+                                     .07-.08 (Malmberg & Martin 2019); the short-lag form replaced it in the release base (D0029)'
       - name: "state matters more on harder items"
         mechanism: 'Withheld until the study it comes from is published; the setting stands as set.'
         discriminating_prediction: "PISA: anxiety costs more on harder items (-0.022), self-efficacy helps more (+0.036); an additive term cannot produce a difficulty slope (findings.yaml F-pisa-affect; archived MODEL-OF-LEARNING.md P8)"
@@ -999,6 +1021,8 @@ mechanisms:
       - '10 Nov 2026, grey-box removal batch: DRIFT_SD 0 NOT RUN. The rate drift is not in the base (world.py draws it
           only with RIVAL containing C, never adopted, v7a); the quick check changed 0 of 448 statistics. This rival removes
           nothing; recorded as an unadopted rival, corrected'
+      - 'D0029 (final calibration): the short-lag day state, a carry-over of .21 a school day (EFF_HALF .44414), entered
+          the release base in place of the ten-day state, which is now a rival; the engagement episode kept (ENG_EPISODE 1)'
 
   # added 3 Nov 2026 after an outside review of the load equation
   - id: cognitive-load
@@ -1716,9 +1740,16 @@ mechanisms:
                   rules compared in KT (strand2). The blend''s form is sourced; its weight .5, one fixed for every item,
                   is a judgement (XES3G5M: 21.6% of triples conjunctive, a separate study)'
         read_level: 'FULL (Almond et al. 2001); SECONDARY (Spray et al. 1990, via sirt documentation)'
-      - term: log ability scale
-        source: 'none (world.py docstring: chosen because levels sit above K)'
-        read_level: NONE
+      - term: log ability scale, A = 1.6 log(theta/.6)
+        source: 'Rasch 1961, Proc. Fourth Berkeley Symposium on Mathematical Statistics and Probability, vol. 4, 321-333: the
+          multiplicative model P = theta sigma / (1 + theta sigma), ability and easiness on ratio scales, so the logit is linear
+          in log ability (eq. 3.1-3.2, pp. 323-324). A = 1.6 log(theta/.6) is that form with two constants, neither sourced:
+          .6 the origin (the level at which A = 0; it trades exactly against item difficulty: structural) and 1.6 the unit
+          (judgement). With level growing about linearly with practice, the implied count curve is log(1 + x), the feature
+          logistic knowledge tracing keeps (Pavlik & Eglington 2023, JEDM 15(3), 58-86, p. 60, Table 8 p. 74); AFM fits a
+          linear gain per opportunity (Koedinger et al. 2023), so the log form is not tested here on step data in maths
+          (reviews/2026-12-04-c0-sources-four-mechanisms.md)'
+        read_level: 'PART (Rasch 1961 sections 1-3, eq. 3.1-3.11; Pavlik & Eglington 2023 p. 60 and Table 8)'
       null_model: a constant per-learner accuracy (no component structure)
       conditions:
         assessment_support: unspecified
@@ -1761,11 +1792,10 @@ mechanisms:
         basis: 'below C0: a term of the main claim has no source, so no rung rests on data'
       rung: none
       rung_evidence: []
-      rung_blockers: 'C0: the log ability scale A = 1.6 log(theta/.6) has no source (the world.py docstring says it was
-                       chosen because levels sit above K); the logistic response and the min-mean blend are sourced (20
-                       Nov). AFM and PFA put learning linear in opportunities on the logit (row 133), so the log mapping
-                       of level is a structural assumption that needs a source or a data comparison of log against linear
-                       level on step data'
+      rung_blockers: 'C0: the gain term (gain = G_PRACTICE rate sigmoid(1.5 + tau) exp(-GAMMA_L over) x retrieved,
+                       FAIL_LEARN on a failed single item) names no source in this record. The log ability scale is
+                       sourced as the Rasch multiplicative model (4 Dec; its unit 1.6 judgement, its origin .6 structural);
+                       the logistic response and the min-mean blend were sourced on 20 Nov'
       performance:
         held_out_targets:
         - LC_rho
@@ -1799,8 +1829,8 @@ mechanisms:
         level: harness
         rival: format confound in the registered key (FLAGS.yaml)
       next_step:
-        action: 'source the log ability scale, or compare log against linear level in the logit on spent step data
-          (development only); the blend weight per task type (XES3G5M triples already read) is a C3 matter'
+        action: 'name the gain term''s sources in this record (G_PRACTICE, FAIL_LEARN), by whoever owns the practice gain;
+          the blend weight per task type (XES3G5M triples already read) and the log curve''s scale are C3 matters'
         rung_it_reaches: C0
         horizon: weeks
         needs_people: none
@@ -3630,7 +3660,6 @@ mechanisms:
         - APPLY_SHARE
         - SPAN0
         - SPAN_G
-        - TR_COST
         - SPAN_CASE
         - SPAN_CMP
         - SPAN_INV
@@ -3640,10 +3669,10 @@ mechanisms:
         constants:
           sourced: 0
           fitted: 0
-          judgement: 10
+          judgement: 9
           structural: 0
         tier: inferred
-        basis: rests on literature at the strand level and 10 of 10 judgement or structural constants; no data test or held-out
+        basis: rests on literature at the strand level and 9 of 9 judgement or structural constants; no data test or held-out
           mapped target supports it
       rung: C2
       rung_evidence:
@@ -6457,17 +6486,31 @@ mechanisms:
         each school day; rate x exp(RATE_B eff) (rate()), capacity + 0.8 eff (World.capacity()); applied only when
         COND_LEVEL or CARRY_KAPPA is not 0 (D0036)'
       sources:
-      - term: persistence of a one-year difference in learning conditions
-        source: 'Chetty, Friedman & Rockoff 2014b (a one-year teacher effect keeps about half on the next year); sets the
-          screen''s band .20-.60, no constant'
-        read_level: SECONDARY
+      - term: persistence of a one-year classroom (teacher) difference on next-year to four-year scores, through the slow
+          history (CARRY_KAPPA, CARRY_TAU)
+        source: 'Chetty, Friedman & Rockoff 2014b, Am. Econ. Rev. 104(9), 2633-2679 (NBER w19424): impact of teacher
+          value-added on test scores t .993 (.006), t+1 .533 (.007), t+2 .362 (.007), t+3 .255 (.008), t+4 .221 (.012)
+          (Appendix Table 10); impacts "appear to stabilize at approximately 25% of the initial impact after 3-4 years"
+          (p. 20, note 28). It sources the profile at four lags, not CARRY_KAPPA or CARRY_TAU, which are to be fitted to t+1
+          to t+4 (C3). Persistence is gross of tracking (Appendix Table 12, p. 28)
+          (reviews/2026-12-04-c0-sources-four-mechanisms.md)'
+        read_level: 'PART, primary (NBER w19424: section III pp. 20-21 and note 28, Appendix Tables 10 and 12)'
+      - term: the event that changes the conditions level
+        source: 'a one-year classroom (teacher) difference, as in Chetty, Friedman & Rockoff 2014b; COND_LEVEL is set from it
+          in score-SD units converted through the model''s response. Other events (a school change, a programme) are outside
+          the source: extrapolation'
+        read_level: 'PART, primary (as above)'
+      - term: how the effective level acts, rate x exp(RATE_B eff) and capacity + 0.8 eff (D0036)
+        source: 'none: the source measures scores, not the route a classroom difference acts through'
+        read_level: NONE
       null_model: learning follows current conditions only (CARRY_KAPPA 0)
       conditions:
-        assessment_support: state maths tests, value-added persistence (one year on)
+        assessment_support: state maths tests, value-added persistence (one to four years on)
         performance_regime: typical schooling
-        measurement_assumptions: test-score standing in true-score SD units
-        temporal_scope: one school year after a change of conditions
-        population_context: US Grades 3-8
+        measurement_assumptions: test-score standing in true-score SD units; persistence gross of tracking (a 1 SD better
+          teacher raises later teachers' value-added by about .03-.06 SD in elementary and .2-.4 in middle school)
+        temporal_scope: one to four school years after a one-year difference in conditions
+        population_context: US Grades 3-8, one large urban district
         claim_support: performance claims (next-year test standing after a change of conditions)
       construct_coverage:
         facets: unspecified
@@ -6482,11 +6525,13 @@ mechanisms:
           judgement: 0
           structural: 3
         tier: insufficient
-        basis: 'below C0: both of its constants are unsourced, set by a screen and a registered one-year run; the time
-          constant is not identified by a one-year test'
+        basis: 'below C0: the route term has no source; CARRY_KAPPA and CARRY_TAU, set by a screen and a registered one-year
+          run, are to be fitted to the four-lag persistence profile (C3); a one-year test does not identify the time constant'
       rung: none
       rung_evidence: []
-      rung_blockers: 'C0: no source for its constants; which events change the learning-conditions level is not decided'
+      rung_blockers: 'C0: the route term, how the effective level acts (rate x exp(RATE_B eff), capacity + 0.8 eff), names no
+        source. The persistence profile and the event are sourced (Chetty, Friedman & Rockoff 2014b Appendix Table 10, read
+        4 Dec); CARRY_KAPPA and CARRY_TAU are to be fitted to it (C3)'
       performance:
         held_out_targets: []
         passing: 0
@@ -6498,8 +6543,9 @@ mechanisms:
         from: harness reads (no ablation)
       suspected_causes: []
       next_step:
-        action: 'a multi-year design for CARRY_TAU (two- and three-year persistence), the design of what changes the
-          level, and a fresh held-out check; then switched on and validated in the next release'
+        action: 'source the route of the conditions level onto the rate and capacity, or record a search that found none;
+          fit CARRY_KAPPA and CARRY_TAU to Appendix Table 10 t+1 to t+4 (C3); a fresh held-out check; then switched on and
+          validated in the next release'
         rung_it_reaches: C0
         horizon: months
         needs_people: none
@@ -6534,7 +6580,7 @@ mechanisms:
 
   - id: attendance
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "none"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C0"}
     isolation:
       block: misconceptions and transfer
       boundary_inputs:
@@ -6555,10 +6601,28 @@ mechanisms:
         day''s lesson withheld and given on the next present day through _lesson_targeted() (lessons(),
         _lesson_present(); D0037)'
       sources:
+      - term: days missed a learner a school year (ABSENT_DAYS)
+        source: 'about 6-9 days a year in grades 3-8 from student records: Aucejo & Romano 2016, Econ. Educ. Rev. 55, 70-87,
+          North Carolina grades 3-5, 6.28 (SD 5.66) before the spring test (Table 1, p. 11 of the accepted manuscript);
+          Gershenson, Jacknowitz & Brannegan 2017, Educ. Finance Policy 12(2), 137-165, NC grades 4-5 6.22 (5.66), ECLS-K
+          K-1 7.98 (9.54) (Table 1, IZA DP 9558 p. 37); Goodman 2014, NBER WP 20221, Massachusetts grades 3-8 and 10, 8.01
+          (Table 1, p. 30), about 7.0-8.9 by grade in grades 3-8 (Figure A.2, p. 38, read off the figure); Snyder & Dillow
+          2015, Digest of Education Statistics 2013 Table 203.90, about 9.1 (elementary) and 14.9 (secondary) days from
+          average daily attendance, an upper bound. The fixed count per learner contradicts the sources'' spread (SD about
+          the mean, CV .9-1.2, a chronic tail of 4-8%) (reviews/2026-12-04-c0-sources-four-mechanisms.md)'
+        read_level: 'FULL (Aucejo & Romano accepted manuscript; Gershenson et al. working paper; Goodman 2014); the Digest
+          table'
+      - term: what an absent day does (no practice; the lesson given on the next present day)
+        source: 'the authors'' interpretation, not a measured quantity: Goodman 2014 pp. 17-18 (the teacher catches the absent
+          student up, at classmates'' cost, or does not and the student loses the time); Gershenson et al. 2017 p. 28 (an
+          absence costs a tenth of a snow day, "perhaps because the average student is able to catch up"). The make-up rule
+          is the first branch, the lost-lesson rival the second'
+        read_level: FULL (the passages named)
       - term: cost of a missed school day
         source: 'fixed-effects and natural-experiment studies of individual students, about .006 SD of a maths test a day
-          (.004-.010); the cost target only, no constant'
-        read_level: SECONDARY
+          (.004-.010): Aucejo & Romano 2016 -.0055 (.0002), Table 3 col. 5; Gershenson et al. 2017 NC -.007 (.0002), ECLS-K
+          -.002 (.001), Table 4; Goodman 2014 student fixed effects -.008, Table 2 panel B. The cost target only, no constant'
+        read_level: FULL
       null_model: no learner misses a day (ABSENT_DAYS 0)
       conditions:
         assessment_support: state maths tests
@@ -6578,12 +6642,17 @@ mechanisms:
           judgement: 0
           structural: 1
         tier: insufficient
-        basis: 'below C0: the model''s day cost (.0035 SD) sits at the sourced band''s lower edge (UNRESOLVED); no
-          distribution of absence across learners'
-      rung: none
-      rung_evidence: []
-      rung_blockers: 'C0: the per-day cost check is UNRESOLVED; chronic absence concentrated in some learners and
-        classmates'' absences are not modelled'
+        basis: 'C0 (every term names a source); no rung rests on data: the model''s day cost (.0035 SD) sits at the sourced
+          band''s lower edge (UNRESOLVED); no distribution of absence across learners'
+      rung: C0
+      rung_evidence:
+      - rung: C0
+        evidence:
+        - reviews/2026-12-04-c0-sources-four-mechanisms.md
+      rung_blockers: 'C1: a falsification signature is not written. Carried from C0 to C3: the per-day cost check is
+        UNRESOLVED (a calibration item); the fixed count per learner contradicts the sources'' spread; chronic absence
+        concentrated in some learners and classmates'' absences are not modelled; the cost rises about fourfold from grade
+        3 to grade 5 in North Carolina (Aucejo & Romano Table 10), where the model has no grade term'
       performance:
         held_out_targets: []
         passing: 0
@@ -6595,15 +6664,16 @@ mechanisms:
         from: harness reads (no ablation)
       suspected_causes: []
       next_step:
-        action: 'a per-learner distribution of absence and, if needed, a per-day dose to reach the sourced cost; a
-          registered check against the same band'
-        rung_it_reaches: C0
-        horizon: months
+        action: 'write the falsification signature (a within-student cost a day outside .004-.010 SD, or one not linear in
+          days missed, counts against the make-up form); then a per-learner distribution of absence and a registered check
+          against the same band (C3)'
+        rung_it_reaches: C1
+        horizon: now
         needs_people: none
       focus_score: 0
       focus_inputs:
         influence: 0
-        distance_to_C5: 6
+        distance_to_C5: 5
         open_misses: 0
       inputs:
         ablations: []
