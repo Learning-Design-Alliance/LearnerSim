@@ -924,6 +924,10 @@ CHOOSE_NEWEST, CHOOSE_COMPOSITE = 0.7, 0.3
 # the class mean ability. The w.rng draw count is unchanged. COMP_READY 1: composite items only on components the class
 # has finished (all below the component taught now).
 PRAC_SEL, PRAC_P, PRAC_NOISE, PRAC_M = 0, 0.8, 0.5, 4
+# LESSON_K > 1: the unit's instruction continues over LESSON_K lessons, every LESSON_S school days from the component's
+# first day (TIMSS 1999 Video Study: 9-15 near-daily lessons a unit); a later lesson gains LESSON_KG x a first lesson's and
+# draws no new hybrid (first encoding only). Off: one lesson per component. A screen, not a release setting.
+LESSON_K, LESSON_S, LESSON_KG = 1, 1, 1.0
 COMP_READY = 0
 # practice_game(): days the class practice game runs (patterns n1_tipping).
 PG_DAYS = 40
@@ -2418,7 +2422,9 @@ def lessons(w: World, idx=None, ks=None):
     learner) on components ks, on any day (fix-queue row 11; _lesson_targeted)."""
     if ks is not None:
         return _lesson_targeted(w, np.arange(N_LEARNERS) if idx is None else np.asarray(idx), list(ks))
-    if w.day % DAYS_PER_COMP or w.day // DAYS_PER_COMP >= PER_DOMAIN:
+    off = w.day % DAYS_PER_COMP
+    later = LESSON_K > 1 and 0 < off < LESSON_K * LESSON_S and off % LESSON_S == 0
+    if (off and not later) or w.day // DAYS_PER_COMP >= PER_DOMAIN:
         return
     q = w.day // DAYS_PER_COMP
     L = w.limit()
@@ -2435,7 +2441,11 @@ def lessons(w: World, idx=None, ks=None):
     gain = np.where(encoded, gain, G_UNANCHORED * gain)
     every = np.arange(N_LEARNERS)
     mu = np.column_stack([mis_get(w, every, k, 0) for k in ks])
-    hybrid = (mu > A) & (w.rng.random(A.shape) < 1 / (1 + np.exp(-6 * (mu - A))))
+    if later:
+        gain = LESSON_KG * gain
+        hybrid = np.zeros(A.shape, bool)
+    else:
+        hybrid = (mu > A) & (w.rng.random(A.shape) < 1 / (1 + np.exp(-6 * (mu - A))))
     if ABSENT_DAYS:  # D0037: every draw made; the absent are left out and given the lesson on their next present day
         away = absent_today(w)
         if away.any():
