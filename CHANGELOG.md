@@ -13,6 +13,11 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   familiarity gain FAM_G (1 - f) with theta unchanged on a copied answer; the floor at half the peak and the threefold
   half-life. Each check fails on a mutant of the code. Both mechanisms move from C1 to C2 in `model/mechanisms.yaml`.
   No model output changed.
+- Estimands filled for three targets on the T1 backlog: the reliability field of `G2_heavy_ts` (read from the
+  source's Method) and of `T2b_item_value_lrr`, and every open field of `P1_share` (read from the two internal studies'
+  READMEs), each with an `estimand_audit` block naming its reader and locator. No band, value or harness changed;
+  `G2_heavy_ts` and `T2b_item_value_lrr` now have complete mappings, so their provisional flags are cleared, as the
+  registry check requires. `P5_item_repeat` is left open: its registered source does not report the estimand.
 - The contributor kit (D0028): `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and pull request templates per kind and
   per rung (`.github/`), `CODEOWNERS`, the open issue list generated from the registries (`tools/issue_list.py`,
   `contributing/open-issues.md`), the study template (`experiments/`), the test-tier and compute guide and its runner

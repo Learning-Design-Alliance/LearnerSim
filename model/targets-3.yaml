@@ -8520,13 +8520,24 @@ entries:
     population_age: US secondary algebra learners (Cognitive Tutor, KDD Cup 2010); ages not recorded
     unit: Pearson correlation of per-item means between two learner halves
     instrument: first-attempt correctness on tutor steps
-    reliability: 'unspecified: the statistic is itself a split-half reliability; it grows with follow-ups per item'
+    reliability: 'not reported in the source for step-level correctness. The statistic is itself a split-half
+      reliability (per-item mean residuals across two halves of the learners, with jackknife intervals), and it grows
+      with follow-ups per item (the harness converts for this); the strict derangement null is not centred at zero,
+      so part of it is shared by items in the same cell'
     timing_lag: the learner's next first try on the same component
     contrast: items vs each other (item-specific carry-over)
     controls: LR-recent residual (item, component, counts, last answer, recent share), out of fold on 2 learner folds; centring
       within the learner half
     estimator: triage_checks.c2_jack (20-group jackknife)
     observed_or_latent: observed residual
+  estimand_audit:
+    by: 'estimand fill, the T1 backlog pass of December (one agent reader of the study''s README, not blind to the
+      registry''s estimand)'
+    coder: 'model (one agent reader); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    locator: 'kt-mechanism-triage README, "Check 2 follow-up" (item teaching value)'
+    filled: [reliability]
+    corrected: []
   harness:
     statistic: 'diag/row35_sim.t2b_family T2b_lrr on the simulator''s maths log through day 541 (the same functions:
       followup.history, design, lrr_fit, folds2; triage_checks.c2_rows, c2_centred, c2_jack), WITH each item''s follow-ups
@@ -8571,7 +8582,7 @@ entries:
   sign: 'positive'
   mapping_basis: 'work queue section 15; diag/row35_sim.py docstring; diag/ROW28-35-TARGETS.md'
   mapping_record: this entry (20 Nov 2026, fix-queue row 35 draft; item t2b-item-value)
-  provisional: true
+  provisional: false
   grading: 'ungraded (no `clauses:` block). Clauses: dir (positive), size (about +.20 at about 65 follow-ups per item a half).'
 - key: G2_share_time
   pattern: G2

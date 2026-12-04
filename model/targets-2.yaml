@@ -7585,14 +7585,33 @@ entries:
   wiki: {pending: unpublished}
   estimand:
     population_age: XES3G5M Chinese primary maths; Eedi English pupils, median age 13; ASSISTments Massachusetts middle school
-    unit: unspecified
+    unit: 'ratio of two gains in cold-attempt log loss per attempt on test learners, per corpus: the gain of the
+      one-general-factor model (C2g) over the independent baseline (C0), divided by the gain of the full coupled model
+      (C2) over the same baseline'
     instrument: observation or log (catalogue code Obs (logs))
-    reliability: unspecified
-    timing_lag: unspecified
-    contrast: unspecified
-    controls: unspecified
-    estimator: unspecified
-    observed_or_latent: unspecified
+    reliability: 'not reported in the source as a reliability: the re-check gives learner-bootstrap percentile
+      intervals for the gains, the original analysis none for the share; the share is sensitive to the filter''s
+      update (the Laplace and moment-matching updates give different shares on two of the corpora)'
+    timing_lag: 'a learner''s first attempt at a component never attempted before (a cold attempt), forecast from the
+      learner''s history on other components'
+    contrast: 'one general factor (C2g) against a low-rank-plus-diagonal covariance over components (C2), each against
+      an independent calibrated Beta state per component (C0)'
+    controls: 'split of learners into training and test sets, covariance fitted on training learners only; a
+      diagonal-only control (C2-diag) and a shuffled-covariance control (C2-shuf); the practice term is zero on cold
+      attempts'
+    estimator: 'Gaussian state filter over components with the covariance fitted by EM, updated by Laplace (graph-state)
+      or moment matching (filter re-check); the share is the ratio of the mean cold-attempt gains'
+    observed_or_latent: 'observed: a ratio of predictive log-loss gains on observed answers (the state itself is
+      latent)'
+  estimand_audit:
+    by: 'estimand fill, the T1 backlog pass of December (one agent reader of the two studies'' READMEs, not blind to
+      the registry''s estimand; no model output read)'
+    coder: 'model (one agent reader); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    locator: 'filter-recheck README, the GS2 row and the general-factor verdict; graph-state README, "The short
+      answer" and the model definitions (C0, C2, C2g)'
+    filled: [unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent]
+    corrected: []
   harness:
     statistic: unspecified
     function: patterns.p1_cold_nodes

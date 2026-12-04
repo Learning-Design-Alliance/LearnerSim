@@ -9839,12 +9839,24 @@ entries:
     population_age: 70 students of 5 classes, ages approximately 12 to 14, one Cognitive Tutor lesson (US)
     unit: share of students observed gaming in more than 10% of their observations (8 of 70, .114)
     instrument: quantitative field observation, about 8 twenty-second windows a student
-    reliability: 'unspecified: not reported for the per-student share'
+    reliability: 'not reported in the source for the per-student share: the two observers coded one practice class
+      together but never watched the same student at the same moment, so the authors say no traditional inter-rater
+      reliability could be computed; agreement is given only as correlations, of the overall proportion of each
+      behaviour in the class and of each student''s proportion of each behaviour. The share rests on a few windows a
+      student, and no reliability is given for it'
     timing_lag: two class periods of one tutor lesson
     contrast: none (a population share)
     controls: none
     estimator: count of students over 70
     observed_or_latent: observed (time-sampled behaviour)
+  estimand_audit:
+    by: 'estimand fill, the T1 backlog pass of December (one agent reader of the open copy, not blind to the registry''s
+      estimand; no model output read)'
+    coder: 'model (one agent reader); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    locator: 'Method, the paragraph on the two observers and their practice class (observer agreement)'
+    filled: [reliability]
+    corrected: []
   harness:
     statistic: 'patterns.g2_time_sampled: per learner with maths attempts in year 2 (the mask G2_share reads), one pair of
       consecutive days with maths attempts is drawn, 8 of their attempts on those days are drawn uniformly (with
@@ -9871,7 +9883,7 @@ entries:
   role: held-out
   role_basis: 'D0031: a gaming statistic read with the source''s instrument; nothing was fitted to it (GAME_BASE was fitted to
     G2_share, which counts every attempt). Its detection floor is the fingerprint run''s (discrimination_v2.py)'
-  provisional: true
+  provisional: false
 - key: G2_partial
   pattern: G2
   clauses:
