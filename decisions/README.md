@@ -71,3 +71,4 @@ line saying which record replaces it.
 | [D0060](D0060-g9-labile-decays-once.md) | G9's labile part decays once: the component decay also shrinks the stored labile gain (G9_GFIX), a defect fix, off |
 | [D0061](D0061-fast-tier-on-shipped-base.md) | The fast tier reads the shipped base (R5 on): reference and seed SDs remade, P6_support's reviewed band applied, C4S_gap and C4S_bottom confirmed out (printed, not gated, bands kept) |
 | [D0062](D0062-g9-m1-form.md) | G9 form 5, M1 multiplicative stability: the review-gap effect on G9_GFIX, S1 fitted to P13; off |
+| [D0063](D0063-release-base-1-1-0.md) | The 1.1.0 release base: IL_D1 and IL_D2 (interleaving), G9_GFIX and G9 5 (M1) on by default, confirmed together on fresh seeds; fast-tier reference remade |
