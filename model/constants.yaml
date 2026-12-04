@@ -16002,7 +16002,7 @@ entries:
   notes: 'Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py''s own comment, diag/SOURCE-CHECKS.md
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9
-  value: 1
+  value: 5
   line: 1016
   role: structural
   configs:
@@ -16025,7 +16025,7 @@ entries:
   audit: []
   notes: Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py's own comment, diag/SOURCE-CHECKS.md
     and the diag scripts' docstrings; replaces the port's placeholder. Not independently verified. World default set to the
-    release base's value by row 404 (D0026); it was 0.
+    release base's value by row 404 (D0026); it was 0. In the 1.1.0 base (D0063) it is 5, M1 (D0062); it was 1, F1.
 - name: G9_T1
   value: 1.7435547991921907
   line: 1017
@@ -16104,7 +16104,7 @@ entries:
   notes: 'Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py''s own comment, diag/SOURCE-CHECKS.md
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_GFIX
-  value: 0
+  value: 1
   role: structural
   configs:
   - harness
@@ -16123,7 +16123,7 @@ entries:
   - unregistered-switch
   verified_by: unverified
   audit: []
-  notes: 'default-off defect fix (D0060); off, every result is byte-identical; closed form in checks/test_g9_gfix.py (added 4 Dec 2026)'
+  notes: 'defect fix (D0060), added off 4 Dec 2026; closed form in checks/test_g9_gfix.py. 1.1.0 base (D0063): 1; it was 0'
 - name: G9_M1_M
   value: 5.0
   role: judgement
@@ -16186,6 +16186,168 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'G9 form 5 (D0062), read only when G9 = 5 (added 4 Dec 2026)'
+- name: IL_D1
+  value: 1
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: '1: strategy choice separated from execution, discrimination learned from juxtaposition (Taylor & Rohrer 2010; Birnbaum et al. 2013); 0: the 1.0 interleaving rule'
+  match:
+    verdict: n/a
+    reason: a switch, scale or unit, not a sourced number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'added off by LearnerSim #413 (4 Dec 2026); 1.1.0 base (D0063): 1'
+- name: D1_C0
+  value: 0.0
+  role: judgement
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a judgement (the literature review''s ceiling near .5 per side)'
+  quantity_used: 'IL_D1: confusion logit offset; 0 gives a ceiling of .5 per side at similarity 1, the review figure'
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - not-registered
+  verified_by: unverified
+  audit: []
+  notes: 'read only when IL_D1 = 1 (D0063)'
+- name: D1_SIM_MAX
+  value: 1.0
+  role: judgement
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a scale'
+  quantity_used: 'IL_D1: the top of the neighbour-similarity draw U(0, D1_SIM_MAX) (the same draw rescaled)'
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - not-registered
+  verified_by: unverified
+  audit: []
+  notes: 'read only when IL_D1 = 1 (D0063)'
+- name: D1_G
+  value: 0.092
+  role: sourced
+  configs:
+  - harness
+  source:
+    citation: Taylor, K., & Rohrer, D. (2010). The effects of interleaved practice. Applied Cognitive Psychology, 24(6), 837-848
+    doi: 10.1002/acp.1598
+    locator: Fig. 2B
+    read_level: FULL
+  quantity_measured: 'Taylor & Rohrer (2010) Fig. 2B: discrimination errors 46% blocked against 10% interleaved; set by formula so one session of 11 interleaved problems on each of three kinds takes the mean confusion chance to 10/46 of its start'
+  quantity_used: 'IL_D1: discrimination gained per juxtaposed uncued choice, x (1 + DISC_ERR confused)'
+  match:
+    verdict: partial
+    reason: derived through the form's own rule (one session's confusion ratio), a translation; adults on maths problems
+  drives: []
+  flags:
+  - derived-translation
+  - not-registered
+  verified_by: unverified
+  audit: []
+  notes: 'set by formula, not fitted to the simulator (interleaving-form study, D0063)'
+- name: IL_D2
+  value: 1
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: '1: sequential attention, commonality from same-kind runs adds to execution (Carvalho & Goldstone 2014, 2017); 0: off'
+  match:
+    verdict: n/a
+    reason: a switch, scale or unit, not a sourced number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'added off by LearnerSim #413 (4 Dec 2026); 1.1.0 base (D0063): 1'
+- name: D2_G
+  value: 0.1
+  role: judgement
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: no source gives the rate; stated, not fitted'
+  quantity_used: 'IL_D2: commonality gained per same-kind attempt, D2_G (1 - r)'
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  - not-registered
+  range:
+    low: 0.025
+    high: 0.4
+    scale: log
+    kind: judgement
+    basis: 'Unsourced: widened to a quarter and four times the stated value, as for any unpublished value (D0063).'
+  verified_by: unverified
+  audit: []
+  notes: 'UNSOURCED (D0063 discloses it); read only when IL_D2 = 1'
+- name: D2_B
+  value: 0.5
+  role: judgement
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: no source gives the size; stated, not fitted'
+  quantity_used: 'IL_D2: logits of execution per unit of commonality r x (1 - s)'
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  - not-registered
+  range:
+    low: 0.125
+    high: 2.0
+    scale: log
+    kind: judgement
+    basis: 'Unsourced: widened to a quarter and four times the stated value, as for any unpublished value (D0063).'
+  verified_by: unverified
+  audit: []
+  notes: 'UNSOURCED (D0063 discloses it); read only when IL_D2 = 1'
 - name: G9_EV_S
   value: 15.0
   line: 1019

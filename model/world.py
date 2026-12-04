@@ -763,8 +763,8 @@ SIM_MAX, DISC_G, DISC_ERR = 0.6, 0.08, 2.0
 # Row 231's rival form, 'learned choice' (default off; diag/row230_il_b5_decomp.py): the choice of an uncued item's
 # component is that component's own learned skill, gained only on a correct choice, by the known state.
 R231, R231_G, R231_C0 = 0, 0.08, 0.0
-# IL_D1, strategy choice separated from execution with discrimination learned from juxtaposition (default off = the
-# release; the strategy-choice account, Taylor & Rohrer 2010, Rohrer 2012, Birnbaum et al. 2013). On:
+# IL_D1, strategy choice separated from execution with discrimination learned from juxtaposition (on in the release
+# base, D0063; 0 = the 1.0 form; the strategy-choice account, Taylor & Rohrer 2010, Rohrer 2012, Birnbaum et al. 2013). On:
 # the similarity draw is rescaled to U(0, D1_SIM_MAX) (the same draw), an uncued item calls up a neighbour's procedure
 # with chance sim x sigmoid(D1_C0 - discrimination) per side (ceiling .5 for the most similar kinds at D1_C0 0), and
 # discrimination grows only on an uncued choice whose previous attempt that day was on a different component
@@ -773,12 +773,12 @@ R231, R231_G, R231_C0 = 0, 0.08, 0.0
 # blocked, 10% interleaved): one session of 11 interleaved problems on each of three kinds at similarity 1 takes the mean
 # confusion chance to 10/46 of its start (expected over random orders, Monte Carlo of this rule alone, 4,000 orders);
 # no simulator reading set it.
-IL_D1, D1_C0, D1_SIM_MAX, D1_G = 0, 0.0, 1.0, 0.092
+IL_D1, D1_C0, D1_SIM_MAX, D1_G = 1, 0.0, 1.0, 0.092  # IL_D1: release base (D0063); 0 = the 1.0 form
 # IL_D2, sequential attention (Carvalho & Goldstone 2014, 2017; D2): commonality per learner and component grows by
 # D2_G (1 - r) on each attempt whose previous attempt that day was on the same component, and adds D2_B r (1 - s) logits
 # to the component's execution, s its larger neighbour similarity on [0, 1] (blocking helps most for dissimilar kinds).
-# Default off. D2_G and D2_B are not sourced (no source gives them); the values are stated, not fitted.
-IL_D2, D2_G, D2_B = 0, 0.1, 0.5
+# On in the release base (D0063). D2_G and D2_B are not sourced (no source gives them); the values are stated, not fitted.
+IL_D2, D2_G, D2_B = 1, 0.1, 0.5  # IL_D2: release base (D0063); 0 = off
 NOTICE_K, NOTICE_0, RE_C = 8.0, 2.0, 1.0  # v6a2
 # v6b: attribution and persistence (set before any v6b run)
 STYLE_GEN, STYLE_DOM, AB0, EF0, EX0, SSB = 0.3, 0.8, -1.0, 0.0, -0.5, 0.5
@@ -1013,16 +1013,16 @@ MISVAR = 0
 # of theta (the check included) reads it. 1 F1 storage vs retrieval strength (Bjork & Bjork 1992), 2 F2 ACT-R
 # activation (Pavlik & Anderson 2005), 3 F3 FSRS stability (2 and 3 since removed), 5 M1 multiplicative
 # stability (D0062). No draws.
-G9 = 1  # release base (D0005); world default since row 404 (D0026); 0 = off
+G9 = 5  # release base: M1 (D0063); F1 (1) from D0005 to D0063; world default since row 404 (D0026); 0 = off
 G9_T1, G9_AS, G9_AR = 1.7435547991921907, 1.0, 19.95272917004801  # F1: Roediger & Karpicke 2006 Exp 2; G9_T1 the base's (D0006, D0026), rule's 3.4871
 # F2's own constants (a, c, tau, s, h, presentations kept) went with F2's code; diag/g9_memory.py holds them
 G9_EV_S = 15.0  # seconds of psychological time per event (judgement); read by _g9_tick
-# G9_GFIX (D0060; 0 = off = the release): the component decay above multiplies theta, which holds G x ret, while the
+# G9_GFIX (D0060; on in the release base, D0063): the component decay above multiplies theta, which holds G x ret, while the
 # level's own loss already lowers ret, so the labile part decays twice (g9_memory.py's 'small double count'; on the
 # release base G x ret reached .59 against a theta gain of .26 by day 180). 1: the decay also multiplies G by the factor
 # it applies to theta, so theta - G x ret (the durable part) and G x ret stay consistent. No draws.
-G9_GFIX = 0
-# G9 5, M1 multiplicative stability (D0062; off: G9 = 1 is the release form): m, the stability gain of a success at
+G9_GFIX = 1  # release base (D0063); 0 = the double count, as from D0005 to D0063
+# G9 5, M1 multiplicative stability (D0062; the release form since D0063; F1 is G9 1): m, the stability gain of a success at
 # R = e^-1 (judgement, from B2's closed form), and S1, the stability in days set by the first success (FITTED to
 # P13_summer_loss on spent seeds with G9_GFIX 1; 20, 30, 45 and 90 tried, D0062).
 G9_M1_M, G9_M1_S1 = 5.0, 30.0

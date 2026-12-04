@@ -32,7 +32,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 # The world settings. Rows 72/73's flags and ELIM_NO_CORRECT stay at world.py's defaults (0, 0, 1).
-REL = {"G9": 1, "G9_F1_SESS": 4, "G9_F1_RTRACE": True, "G9_R102": 1, "OCC_SD": 0.32, "FACT_FIX": 1,
+REL = {"G9": 5, "G9_F1_SESS": 4, "G9_F1_RTRACE": True, "G9_R102": 1, "OCC_SD": 0.32, "FACT_FIX": 1,
        "FACT_FIX_GROWTH": 1, "QUIT_CURVE": 2, "FACT_FIX_SHOWN": 1,
        "R56_POT": 0.11248,
        "G9_R102_AS": 0.0625, "G9_T1": 1.7435547991921907,
@@ -42,10 +42,12 @@ REL = {"G9": 1, "G9_F1_SESS": 4, "G9_F1_RTRACE": True, "G9_R102": 1, "OCC_SD": 0
        "V8E2": 1, "V8E4": 1, "VALUE_UNITS": 1, "V8E5": 1, "V8F": 1, "V8F_BV": 0.0, "V8F_BI": 0.40, "V8E2_PSI": 0.0,
        "V8F_CA": 0.30,
        "R401_SDF": 2, "NOTICE_K": 8.0, "SKIP_PAV": 0.53, "Q_RUN": 0.74, "SKIP_FORM": 1, "SKIP_K": 2.0, "SKIP_BASE": -5.36,
-       "EFF_HALF": 0.44414069820090835, "ENG_EPISODE": 1}
+       "EFF_HALF": 0.44414069820090835, "ENG_EPISODE": 1,
+       "G9_GFIX": 1, "G9_M1_M": 5.0, "G9_M1_S1": 30.0,
+       "IL_D1": 1, "D1_C0": 0.0, "D1_SIM_MAX": 1.0, "D1_G": 0.092, "IL_D2": 1, "D2_G": 0.1, "D2_B": 0.5}
 # The evaluator flags read with it.
 HARNESS = {"evaluate.R58_DESIGN_FIX": True}
-SOURCES = {"G9": "D0005", "G9_F1_SESS": "D0005", "G9_F1_RTRACE": "D0005", "G9_R102": "D0006", "OCC_SD": "D0007",
+SOURCES = {"G9": "D0063", "G9_F1_SESS": "D0005", "G9_F1_RTRACE": "D0005", "G9_R102": "D0006", "OCC_SD": "D0007",
            "FACT_FIX": "D0008", "FACT_FIX_GROWTH": "D0008", "QUIT_CURVE": "D0009", "FACT_FIX_SHOWN": "D0008",
            "R56_POT": "D0010", "G9_R102_AS": "D0006", "G9_T1": "D0006", "R188_RED": "D0011", "R188_KNOWN": "D0011",
            "R188_TAU": "D0011", "R188_RED_C": "D0011", "WD_CLOCK": "D0012", "R401_CS": "D0012", "R401_T": "D0012",
@@ -54,6 +56,8 @@ SOURCES = {"G9": "D0005", "G9_F1_SESS": "D0005", "G9_F1_RTRACE": "D0005", "G9_R1
            "V8E5": "D0027", "V8F": "D0027", "V8F_BV": "D0027", "V8F_BI": "D0027", "V8E2_PSI": "D0027", "V8F_CA": "D0027",
            **{k: "D0029" for k in ("R401_SDF", "NOTICE_K", "SKIP_PAV", "Q_RUN", "SKIP_FORM", "SKIP_K", "SKIP_BASE", "EFF_HALF",
                                    "ENG_EPISODE")},
+           **{k: "D0063" for k in ("G9_GFIX", "G9_M1_M", "G9_M1_S1", "IL_D1", "D1_C0", "D1_SIM_MAX", "D1_G", "IL_D2",
+                                   "D2_G", "D2_B")},
            "evaluate.R58_DESIGN_FIX": "D0002"}
 REL_OVERRIDE = [f"{k}={int(v) if isinstance(v, bool) else v}" for k, v in REL.items()]
 

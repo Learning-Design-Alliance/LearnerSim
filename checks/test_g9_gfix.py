@@ -41,7 +41,7 @@ def decayed(w0, gfix, days=30):
 
 
 def main():
-    check("the release default is off", W.G9_GFIX == 0)
+    check("the release default is on (1.1.0 base, D0063)", W.G9_GFIX == 1)
     w0 = W.build(0)
     for _ in range(40):
         W.school_day(w0)

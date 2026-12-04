@@ -42,10 +42,12 @@ mechanisms:
     isolation:
       block: knowledge growth and retention
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - locals of _lesson_targeted()
       - locals of anchor_strength()
       - locals of lessons()
@@ -820,11 +822,13 @@ mechanisms:
     isolation:
       block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - 'bus: state value'
       - 'bus: v8f_value locals'
@@ -1069,11 +1073,13 @@ mechanisms:
     isolation:
       block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - 'bus: state value'
       - 'bus: v8f_value locals'
@@ -1742,11 +1748,13 @@ mechanisms:
     isolation:
       block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - 'bus: state value'
       - 'bus: v8f_value locals'
@@ -1963,12 +1971,14 @@ mechanisms:
     isolation:
       block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - 'bus: state value'
       - 'bus: v8f_value locals'
@@ -3323,12 +3333,14 @@ mechanisms:
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
     isolation:
-      block: misconceptions and transfer
+      block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - locals of anchor_strength()
       - locals of lessons()
@@ -3495,9 +3507,11 @@ mechanisms:
     isolation:
       block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - w.last_fail
       harness: exists
@@ -3642,13 +3656,15 @@ mechanisms:
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
-      block: misconceptions and transfer
+      block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - locals of test_score()
       - ret:logistic_resp
@@ -3820,6 +3836,7 @@ mechanisms:
       block: attempt and response
       boundary_inputs:
       - 'bus: attempt outcome'
+      - 'bus: calendar locals'
       - 'bus: practice volume and selection'
       - 'bus: state beta'
       - 'bus: state gaming'
@@ -3965,11 +3982,13 @@ mechanisms:
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
     isolation:
-      block: misconceptions + option-elimination
+      block: knowledge growth and retention
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - locals of _discussion_learning()
       - locals of _lesson_targeted()
       - locals of answer_kind()
@@ -4231,13 +4250,15 @@ mechanisms:
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
     isolation:
-      block: misconceptions and transfer
+      block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - locals of _r188_known()
       - locals of answer_kind()
       - locals of answer_short()
@@ -4366,8 +4387,10 @@ mechanisms:
     isolation:
       block: knowledge growth and retention
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - locals of answer_kind()
       - locals of answer_short()
       - locals of test_score()
@@ -4558,7 +4581,7 @@ mechanisms:
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
     isolation:
-      block: misconceptions + option-elimination
+      block: knowledge growth and retention
       boundary_inputs:
       - 'bus: attempt outcome'
       - 'bus: state gaming'
@@ -4914,11 +4937,13 @@ mechanisms:
     isolation:
       block: motivation, beliefs and behaviour
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state value'
       - 'bus: v8f_value locals'
       - ret:elements
@@ -5379,10 +5404,12 @@ mechanisms:
     isolation:
       block: motivation, beliefs and behaviour
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - locals of weekly_belonging()
       - w.help_given
@@ -5646,11 +5673,13 @@ mechanisms:
     isolation:
       block: motivation, beliefs and behaviour
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state value'
       - 'bus: v8f_value locals'
       - locals of _discussion_learning()
@@ -5870,8 +5899,10 @@ mechanisms:
     isolation:
       block: knowledge growth and retention
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - locals of _discussion_learning()
       - locals of discuss_pairs()
       - locals of reason()
@@ -6174,10 +6205,12 @@ mechanisms:
     isolation:
       block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - 'bus: state value'
       - 'bus: v8f_value locals'
       - locals of value_units()
@@ -6429,8 +6462,10 @@ mechanisms:
     isolation:
       block: motivation, beliefs and behaviour
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - 'bus: state value'
       - 'bus: v8f_value locals'
       - locals of new_cycle()
@@ -6687,12 +6722,14 @@ mechanisms:
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C0"}
     isolation:
-      block: misconceptions and transfer
+      block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - locals of lessons()
       - ret:anchor_strength

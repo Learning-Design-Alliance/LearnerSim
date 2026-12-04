@@ -93,6 +93,11 @@ import sealed_keys as SK  # noqa: E402  held-out statistics: never stored, print
 # (checks/estimator_smoke.py), and for diagnostic scripts that reproduce reads made with R5 off.
 R5_OFF = ["V8E2=0", "V8E4=0", "VALUE_UNITS=0", "V8E5=0", "V8F=0", "V8F_BV=0.05", "V8F_BI=0.15", "V8E2_PSI=0.30",
           "V8F_CA=0.25"]
+# The 1.1.0 forms off (D0063): G9 back to F1 (1) with its double count (G9_GFIX 0), and the interleaving forms IL_D1 and
+# IL_D2 off. The constants D0063 added to the base (G9_M1_M, G9_M1_S1, D1_C0, D1_SIM_MAX, D1_G, D2_G, D2_B) are read
+# only under those switches, so these four return the base to what it was before D0063. Kept for the state-estimator
+# smoke, whose reference was made before D0063 (checks/estimator_smoke.py), and for scripts that reproduce 1.0 reads.
+FORMS_OFF = ["G9=1", "G9_GFIX=0", "IL_D1=0", "IL_D2=0"]
 
 
 def _digest(rel: dict, harness: dict) -> str:
