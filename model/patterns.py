@@ -2629,7 +2629,23 @@ def v8_lag_ratios(v8, pre, post):
     nan = float("nan")
     r1, r0, rp = corr(v8["value_end"], pre), corr(v8["value_y2"], pre), corr(v8["value_end"], post)
     return {"V8_lag_Q": float(r1 / r0) if abs(r0) > 1e-12 else nan,
-            "V8_lag_Q_end": float(r1 / rp) if abs(rp) > 1e-12 else nan}
+            "V8_lag_Q_end": float(r1 / rp) if abs(rp) > 1e-12 else nan,
+            **v8_lag_angle(r1, r0)}
+
+
+V8_LAG_CUT = -0.75 * np.pi  # the angle's cut: the ray r1 = r0 < 0, opposite the predicted Q near 1 (angle near pi / 4)
+
+
+def v8_lag_angle(r1, r0):
+    """V8_lag_Q without its pole (D0053). V8_lag_Q = r1 / r0 runs to infinity where r0, value's correlation with the pre-test
+    at the start of year 2, nears 0, as it does where value carries little competence information; over the search's
+    designs that made it the most heavy-tailed statistic and no emulator could fit it. The angle atan2(r1, r0), wrapped to
+    [V8_LAG_CUT, V8_LAG_CUT + 2 pi) as D0041's angles are, is continuous through r0 = 0, and tan of it is r1 / r0 wherever
+    r0 > 0, so a ratio band (q1, q2) on a positive r0 is the band (atan q1, atan q2) on the angle. r1 and r0 are kept as
+    keys. NaN where either is NaN (empty input). Draws nothing."""
+    ok = np.isfinite(r1) and np.isfinite(r0)
+    ang = float((np.arctan2(r1, r0) - V8_LAG_CUT) % (2 * np.pi) + V8_LAG_CUT) if ok else float("nan")
+    return {"V8_lag_Q_angle": ang, "V8_lag_r1": float(r1), "V8_lag_r0": float(r0)}
 
 
 def score(r):
