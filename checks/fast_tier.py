@@ -6,7 +6,7 @@ Five checks, each named in its output line:
   RULE      the TARGETS rule's own floor, on the reference, before any run (below; D0023).
   BASE      the release base is the one the reference was made on (model/release_base.py, D0002), and world.py's
             defaults are that base (row 404, D0026). The runs read that base as it ships, the motivation stack R5 on
-            (D0060; from D0027 to D0060 they set R5 off). A change to the base is a decision: set world.py's default
+            (D0061; from D0027 to D0061 they set R5 off). A change to the base is a decision: set world.py's default
             and regenerate the reference in the same commit (--update-reference), and record it.
   IDENTITY  the fast world (500 learners, seed 0) on world.py's defaults, the release base, gives the reference's statistics
             (checks/reference/release-base-n500-seed0.json; NaN equals NaN): exactly on one machine, and to 1e-9
@@ -87,8 +87,8 @@ sys.path.insert(0, str(ROOT / "checks"))
 import sealed_keys as SK  # noqa: E402  held-out statistics: never stored, printed or gated here (D0047)
 
 
-# The motivation stack R5 off: its nine settings before D0027. From D0027 to D0060 the fast tier set these over the base,
-# so its reference and seed SDs were of the base without R5. D0060 remade both on the shipped base (R5 on), and the
+# The motivation stack R5 off: its nine settings before D0027. From D0027 to D0061 the fast tier set these over the base,
+# so its reference and seed SDs were of the base without R5. D0061 remade both on the shipped base (R5 on), and the
 # runs no longer set them. Kept for the state-estimator smoke, whose reference was made with R5 off
 # (checks/estimator_smoke.py), and for diagnostic scripts that reproduce reads made with R5 off.
 R5_OFF = ["V8E2=0", "V8E4=0", "VALUE_UNITS=0", "V8E5=0", "V8F=0", "V8F_BV=0.05", "V8F_BI=0.15", "V8E2_PSI=0.30",
@@ -100,14 +100,14 @@ def _digest(rel: dict, harness: dict) -> str:
 
 
 def read_digest() -> str:
-    """The digest of the configuration the runs read: the release base as it ships (D0060), so BASE and the seed SDs
-    are checked against the release base's own digest. (From D0027 to D0060 it was the base's digest with R5_OFF
+    """The digest of the configuration the runs read: the release base as it ships (D0061), so BASE and the seed SDs
+    are checked against the release base's own digest. (From D0027 to D0061 it was the base's digest with R5_OFF
     applied.)"""
     return base()[4]
 
 
 def r5_off_digest() -> str:
-    """The digest of the release base with R5_OFF applied, what the fast tier read from D0027 to D0060: REL without
+    """The digest of the release base with R5_OFF applied, what the fast tier read from D0027 to D0061: REL without
     the nine keys D0027 added (R5_OFF returns them to their defaults before D0027). For scripts that reproduce those
     reads. The keys R5_OFF sets must be exactly those D0027 added to REL, or this would hide some other change."""
     import release_base as RB
@@ -125,7 +125,7 @@ def base():
 
 
 def run(tag: str, extra: list[str], seed: int = SEED) -> dict:
-    # world.py's defaults are the release base (row 404, D0026; BASE checks it), read as it ships (D0060): the run sets
+    # world.py's defaults are the release base (row 404, D0026; BASE checks it), read as it ships (D0061): the run sets
     # only the fast world's size and any extra settings over them.
     env = dict(os.environ, OMP_NUM_THREADS="1", TAG=f"fasttier-{tag}", **PORTABLE,
                OVERRIDE=",".join([f"N_LEARNERS={N}"] + extra))

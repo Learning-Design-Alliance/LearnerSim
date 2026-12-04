@@ -8,7 +8,7 @@
 # TG_ratio left the list with D0046: it went report-only (targets.STAT_IN_DOUBT), so it is no longer a live band.
 # The 21 held-out statistics among them left the list with D0047 (checks/sealed-keys.json): a public gate on every
 # push would select each change to keep them in band, and print their values and bands in public CI logs.
-# D0060: the fast tier reads the release base as it ships (R5 on). A fast target confirmed outside its band at full size
+# D0061: the fast tier reads the release base as it ships (R5 on). A fast target confirmed outside its band at full size
 # on that base moves to confirmed_out with its reading: printed on every run, not gated, its band not moved.
 targets:
 - P9_testing
@@ -30,7 +30,7 @@ targets:
 - KPbT_strong
 - KPbT_weak_e
 confirmed_out:
-  C4S_gap: 'D0060: full size on the shipped base (1,500 learners, 16 spent seeds) .106, below [.26, .44] on 16 of 16; R5
+  C4S_gap: 'D0061: full size on the shipped base (1,500 learners, 16 spent seeds) .106, below [.26, .44] on 16 of 16; R5
     raises the bottom third''s systematic share; C4 is carried, not credited (score.NOT_CREDITED)'
-  C4S_bottom: 'D0060: full size on the shipped base (16 spent seeds) .514, above [.23, .44] on 16 of 16 (C4S_top minus
+  C4S_bottom: 'D0061: full size on the shipped base (16 spent seeds) .514, above [.23, .44] on 16 of 16 (C4S_top minus
     C4S_gap per seed, patterns.py computes C4S_gap as top minus bottom); the same finding as C4S_gap; C4 not credited'

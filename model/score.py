@@ -91,7 +91,7 @@ NOT_CREDITED = {
     # PH style review 2026-11-04 (reviews/2026-11-04-ph-style-review.md): intrusive help is ANSWER_AI and supportive HINT_AI
     # by construction, so the style sign is built in; PH is a calibration check (prospective, from HARNESS_1104 on)
     "PH": "the style effect is built in (intrusive = answer help, supportive = hint help); a calibration check, not a test",
-    # D0060: on the shipped base (R5 on) C4S_gap reads .106 at full size (16 spent seeds, 0 of 16 in [.26, .44]) and
+    # D0061: on the shipped base (R5 on) C4S_gap reads .106 at full size (16 spent seeds, 0 of 16 in [.26, .44]) and
     # C4S_bottom .514 (0 of 16 in [.23, .44]); C4S_top is in band. A confirmed finding, recorded in the fast tier's
     # confirmed_out (checks/fast-targets.yaml); the bands stand
     "C4": "bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their trap errors on the current base (full size, seeds 0-4; .29-.50 in the first trace), where test sources put guessing at about 1-25% of low attainers' dispersed errors (K41); moderate evidence (platform disengagement unsized); PREREGISTRATION \"C4: carried, not credited\" (rationale amended)",

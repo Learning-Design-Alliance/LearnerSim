@@ -10488,7 +10488,7 @@ entries:
       citation: Lamborn, Fischer & Pipp 1994, Table 2 and Fig. 1, p. 502 (ages 9-12, d_av of the same learners with high
         against low support)
       review: model/reviews/2026-12-04-band-review-existing-rows.md
-      note: 'held back by D0044 (the fast tier read R5 off); applied by D0060 with the fast tier on the shipped base
+      note: 'held back by D0044 (the fast tier read R5 off); applied by D0061 with the fast tier on the shipped base
         (model/reviews/2026-12-04-band-review-fast-tier-r5-on.md); targets.CORRECTED carries the band (patterns.BANDS
         keeps the band first registered)'
   wiki: {pending: ingest}

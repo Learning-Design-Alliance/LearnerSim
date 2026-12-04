@@ -62,6 +62,10 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   (`model/checks.py`, `KnownRespondClosedForm`); each check fails on a mutant of the line it guards. No model output
   changed.
 
+- A defect fix under a switch, off by default and byte-identical when off (D0060): `G9_GFIX` makes the component
+  decay shrink G9's stored labile gain by the factor it applies to theta, so the labile part is lost once, not twice
+  (`checks/test_g9_gfix.py`). No model output changed.
+
 - Two switches for practice accuracy, off by default and byte-identical when off (D0057): `PRAC_SEL` targets each
   short practice item to a predicted success of `PRAC_P` (.80) and `COMP_READY` assigns composites only on finished
   components (`checks/test_prac_sel.py`). No model output changed.
@@ -152,7 +156,7 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   out with it. `checks/sealed-keys.json` is re-exported (98 names, three prefixes); `tools/seal_reference.py` drops it
   from the fast tier's reference, seed SDs and fast targets (20 remain); `checks/sealed-baseline.json` gains its 53
   pre-existing rows. No model output, statistic or band changed.
-- The fast tier reads the release base as it ships, the motivation stack R5 on (D0060; band review
+- The fast tier reads the release base as it ships, the motivation stack R5 on (D0061; band review
   `model/reviews/2026-12-04-band-review-fast-tier-r5-on.md`): its reference and seed SDs are remade on the shipped base
   (digest `ee7be3200aeb46cd`); from D0027 it had set R5 off. P6_support's reviewed band [0.45, 1.50] (Lamborn, Fischer &
   Pipp 1994), held back by D0044, is applied. C4S_gap and C4S_bottom are outside their bands on the shipped base on

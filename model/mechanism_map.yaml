@@ -3315,6 +3315,11 @@ constants:
       time-scale variants; off at default
     read_in:
     - _g9_f1_event
+  G9_GFIX:
+    owner: memory-forgetting
+    reason: 'G9''s labile part decays once: the component decay also shrinks G (D0060); 0 off, byte-identical (checks/test_g9_gfix.py)'
+    read_in:
+    - decay_to
   G9_EV_S:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1

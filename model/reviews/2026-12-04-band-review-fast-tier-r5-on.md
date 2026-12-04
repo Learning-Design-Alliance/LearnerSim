@@ -1,6 +1,6 @@
-# Band review: the fast tier on the shipped base (D0060)
+# Band review: the fast tier on the shipped base (D0061)
 
-Written 4 Dec 2026 for the pull request that records D0060. It edits guarded files (`model/targets.py`,
+Written 4 Dec 2026 for the pull request that records D0061. It edits guarded files (`model/targets.py`,
 `model/targets-2.yaml`, `checks/fast-targets.yaml`, `checks/fast-targets-sd.json`, `checks/reference/`), so
 `tools/check_band_review.py` asks for a band review.
 
@@ -20,9 +20,9 @@ The band [0.45, 1.50] was set in D0044's review (`2026-12-04-band-review-existin
 Pipp 1994, Table 2 and Fig. 1, p. 502 (cells ages 9-12: d_av of the same learners with high against low support), by
 reviewers who saw no simulated value. D0044 held it back for one reason: the fast tier read the model with R5 off and
 did not pass it there. It was not moved to make anything pass, and it is not moved now: it is applied as reviewed,
-because the decision that held it back (the fast tier's R5-off configuration) is reversed by D0060. On the shipped
+because the decision that held it back (the fast tier's R5-off configuration) is reversed by D0061. On the shipped
 base it passes (fast tier .501; full size .503, 16 of 16 spent seeds in band, from the near-miss reading recorded in
-D0060). The size clause still describes the registered band and its source; restating it waits for two blind grades.
+D0061). The size clause still describes the registered band and its source; restating it waits for two blind grades.
 
 ## C4S_gap and C4S_bottom: confirmed out, bands not moved
 

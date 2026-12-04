@@ -1016,6 +1016,11 @@ G9 = 1  # release base (D0005); world default since row 404 (D0026); 0 = off
 G9_T1, G9_AS, G9_AR = 1.7435547991921907, 1.0, 19.95272917004801  # F1: Roediger & Karpicke 2006 Exp 2; G9_T1 the base's (D0006, D0026), rule's 3.4871
 # F2's own constants (a, c, tau, s, h, presentations kept) went with F2's code; diag/g9_memory.py holds them
 G9_EV_S = 15.0  # seconds of psychological time per event (judgement); read by _g9_tick
+# G9_GFIX (D0060; 0 = off = the release): the component decay above multiplies theta, which holds G x ret, while the
+# level's own loss already lowers ret, so the labile part decays twice (g9_memory.py's 'small double count'; on the
+# release base G x ret reached .59 against a theta gain of .26 by day 180). 1: the decay also multiplies G by the factor
+# it applies to theta, so theta - G x ret (the durable part) and G x ret stay consistent. No draws.
+G9_GFIX = 0
 # G9 F1 time scale and reading (diag/g9_f1_timescale.py, row 58; NOT REGISTERED, 0/False = off = F1 as committed)
 G9_F1_BLOCK = 0  # (a) events per R&K 5-minute period for an attempt or restudy pass (0: one event is one period)
 G9_F1_SESS = 4  # release base (D0005, D0026). (b) events per learner, component and day that add storage (0: no cap)
@@ -2315,6 +2320,8 @@ def decay_to(w: World, cal: int):
         else:
             floor = np.maximum(w.theta0, FLOOR_FRAC * w.peak)
         above = used & (w.theta > floor)
+        if G9 and G9_GFIX and getattr(w, 'g9_G', None) is not None:
+            w.g9_G = np.where(above, w.g9_G * factor, w.g9_G)  # G9_GFIX: the labile part decays once (D0060)
         w.theta = np.where(above, floor + (w.theta - floor) * factor, w.theta)
     hf = FAM_HALF_X * w.half
     factor_f = (1 + t_prev / hf) / (1 + t_now / hf)

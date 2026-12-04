@@ -80,7 +80,7 @@ CORRECTED = {"P8_pre_post": (0.85, 0.89),
              # two-sided: Ashman, Kalyuga & Sweller 2020 (Year 5) .70 problem-solving first against instruction first;
              # DeCaro & Rittle-Johnson 2012 (grades 2-4) no difference; was one-sided >= 1.8 (grade 8)
              "TG_ratio": (0.50, 2.60),
-             # D0060: the D0044 review's band, held back there (reviews/2026-12-04-band-review-existing-rows.md): Lamborn,
+             # D0061: the D0044 review's band, held back there (reviews/2026-12-04-band-review-existing-rows.md): Lamborn,
              # Fischer & Pipp 1994, Table 2 and Fig. 1, p. 502, ages 9-12, d_av of the same learners with high against
              # low support; applied with the fast tier on the shipped base (reviews/2026-12-04-band-review-fast-tier-r5-on.md)
              "P6_support": (0.45, 1.50),

@@ -1,4 +1,4 @@
-# D0060 The fast tier reads the shipped base (R5 on)
+# D0061 The fast tier reads the shipped base (R5 on)
 
 Recorded 4 Dec 2026, on the maintainer's decision of 4 Dec 2026 ("rebuild the fast tier with R5 on ... rebuild the
 fast-tier reference"): D0027's option (c), not taken then. Proposed and merged by the maintainer's agent.
