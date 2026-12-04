@@ -867,6 +867,10 @@ SLIP, KN_K = 0.05, 12.0  # v7d
 # logit, i.e. every item's difficulty as attempt() sees it shifted by -ATT_ETA0 (1PL). test_score's checks do not
 # read it. Screen only: unsourced, spent seeds.
 ATT_ETA0 = 0.0
+# ATT_ETA0_OBS (screen only; 0 = ATT_ETA0 as above): 1 applies ATT_ETA0 to the recorded outcome only (the log's
+# `correct`, and w.att_y_obs for a harness), drawn on the same uniform as the outcome. Everything the world does with an
+# attempt (help decisions, learning, stability, G9 events, the returned y its callers learn from) sees the release p.
+ATT_ETA0_OBS = 0
 SP_G, SP_T, HALF_MAX = 0.15, 10.0, 2000.0  # v7f
 RELATIONAL = os.environ.get("RELATIONAL", "1") == "1"  # v7g
 SP_G2, SP_FAIL, RG0, RG_K = 2.0, 0.85, -3.0, 4.0  # v7h
@@ -2904,7 +2908,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         if red is not None and R188_RED == 2:
             over = over + red
         eta = (item_eta_v(w, ability(level), item, var) - drop + mem + w.idio[idx, item] + ZETA * tau + v8e4_es(w, idx, d) - GAMMA_R * over
-               + 0.5 * assist + boost + ATT_ETA0)
+               + 0.5 * assist + boost + (0.0 if ATT_ETA0_OBS else ATT_ETA0))
         if IL_D2:
             eta = eta + np.where(is_short, d2_eta(w, idx, k_c), 0.0)
         q = notice * respond(logistic_resp(eta), kn)
@@ -2967,6 +2971,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                     w.help_edges.append(np.column_stack([best, ai]))
     hinted = (support == HINT) | (support == HINT_AI)
     p, overload, q_rec = p_of(np.where(hinted, np.maximum(0, n_un - HINT_REMOVES), n_un), HINT_BOOST * hinted)
+    p_obs = (p_of(np.where(hinted, np.maximum(0, n_un - HINT_REMOVES), n_un), HINT_BOOST * hinted + ATT_ETA0)[0]
+             if ATT_ETA0_OBS else None)  # draw-free
+    p_pre = p
     guess = ((v8e2_floor_tau(w, idx, d, tau) if V8E2 else tau) < -1.8) & (support != ANSWER_AI)
     if help_ok and d in TAUGHT:
         e_rg = v8e2_expectancy(w, idx, d, p0) if V8E2 else judged(w, idx, d, p0)  # no draws: the draw order is kept
@@ -3055,6 +3062,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         elif log:
             w.gap_obs_stats[0] += is_short.sum()
     y = (u_y < p_y) & ~miserr
+    if ATT_ETA0_OBS:  # where p was replaced (guess floor, answers given, confusion) the recorded p is that p
+        p_o = np.where(p != p_pre, p, p_obs)
+        y_obs = (u_y < p_o) & ~miserr
     # row 226 (20 Nov 2026): miserr so far is the fragment's readout alone; option elimination (USE_ELIM: `pick`, and
     # FRAG's `land`) sets entries below, never on one the readout set, so miserr & ~mis_read is the elimination share
     # (logged as `miserr_elim`; the misconception count is miserr & ~miserr_elim). A copy: draw-free, read only by the log.
@@ -3092,6 +3102,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         on, careless, harvest, protest = on & free, careless & free, harvest & free, protest & free
         behav = np.select([on, careless, harvest, protest], [1, 2, 3, 4], 0).astype(np.int8)
         y = y & (behav == 0)
+        if ATT_ETA0_OBS:
+            y_obs = y_obs & (behav == 0)
         guess = guess | on | harvest | protest  # no learning, no memory update from these
         frag = frag & ~(on | harvest | protest)  # not effortful: not fragmentary (c4e)
         if learn:
@@ -3245,13 +3257,16 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             keep = keep & ~assist
             update_stability(w, idx[st_], item[st_], None, np.zeros(int(st_.sum())), cal, study=True)
         update_stability(w, idx[keep], item[keep], y[keep], p[keep], cal, feedback=bool(R18_FB))
+    if ATT_ETA0_OBS:
+        y_obs = y_obs & ~miserr
+        w.att_y_obs = y_obs
     if log:
         logged, it_dt = item, np.int16
         if SPARSE_ITEMS:  # variant ids, then composites shifted after them (logged_items)
             logged, it_dt = np.where(is_short, var, item + K * (SPARSE_V - ITEMS_PER_COMP)), np.int32
         for key, val, dt in (("learner", idx, np.int16), ("day", np.full(n, w.day), np.int16), ("item", logged, it_dt),
                              ("comp", k_short, np.int8), ("hyper", e_comp, np.int8), ("domain", np.full(n, d), np.int8),
-                             ("correct", y, np.bool_), ("assist", assist, np.bool_), ("rt", rt, np.float32),
+                             ("correct", y_obs if ATT_ETA0_OBS else y, np.bool_), ("assist", assist, np.bool_), ("rt", rt, np.float32),
                              ("help", help_code, np.int8), ("route", route, np.bool_), ("miserr", miserr, np.bool_),
                              ("miserr_elim", miserr & ~mis_read, np.bool_), ("behav", behav, np.int8), ("guess", guess, np.bool_),
                              ("ask", ask_to, np.int8)):
