@@ -115,6 +115,15 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Changed
 
+- **The 1.1.0 release base (D0063).** Four defaults change, and every model output with them: interleaving's strategy
+  choice separated from execution (`IL_D1` 1) with sequential attention (`IL_D2` 1); G9's labile part decays once
+  (`G9_GFIX` 1, D0060); and G9 form 5, M1 multiplicative stability (`G9` 5, `G9_M1_S1` 30, `G9_M1_M` 5, D0062). Each
+  form was confirmed alone on fresh seeds, and the combination on fresh seeds with every component's pattern held and
+  no guard worse than under each form alone. `G9_R102_AS`, `G9_T1` and `KC_HALF` are carried from fits made under F1;
+  `G9_R102_AR` is inert under M1. `D2_G` and `D2_B` are unsourced and flagged. The fast tier's reference and seed SDs
+  are remade on the new base (band review `model/reviews/2026-12-04-band-review-release-base-1-1-0.md`); the 1.0 forms
+  stay reachable as `FORMS_OFF` in `checks/fast_tier.py`.
+
 - The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
   `NAMECHECK_PATTERNS` (CI writes the repository secret of that name to a temporary file); CI fails without rules, a
   local run without them checks the size limit only. The rules are unchanged.

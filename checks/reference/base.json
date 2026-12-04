@@ -1,7 +1,7 @@
 {
- "digest": "ee7be3200aeb46cd",
+ "digest": "98a97a1c7a647a6d",
  "REL": {
-  "G9": 1,
+  "G9": 5,
   "G9_F1_SESS": 4,
   "G9_F1_RTRACE": true,
   "G9_R102": 1,
@@ -44,13 +44,23 @@
   "SKIP_K": 2.0,
   "SKIP_BASE": -5.36,
   "EFF_HALF": 0.44414069820090835,
-  "ENG_EPISODE": 1
+  "ENG_EPISODE": 1,
+  "G9_GFIX": 1,
+  "G9_M1_M": 5.0,
+  "G9_M1_S1": 30.0,
+  "IL_D1": 1,
+  "D1_C0": 0.0,
+  "D1_SIM_MAX": 1.0,
+  "D1_G": 0.092,
+  "IL_D2": 1,
+  "D2_G": 0.1,
+  "D2_B": 0.5
  },
  "HARNESS": {
   "evaluate.R58_DESIGN_FIX": true
  },
  "SOURCES": {
-  "G9": "D0005",
+  "G9": "D0063",
   "G9_F1_SESS": "D0005",
   "G9_F1_RTRACE": "D0005",
   "G9_R102": "D0006",
@@ -94,6 +104,16 @@
   "SKIP_BASE": "D0029",
   "EFF_HALF": "D0029",
   "ENG_EPISODE": "D0029",
+  "G9_GFIX": "D0063",
+  "G9_M1_M": "D0063",
+  "G9_M1_S1": "D0063",
+  "IL_D1": "D0063",
+  "D1_C0": "D0063",
+  "D1_SIM_MAX": "D0063",
+  "D1_G": "D0063",
+  "IL_D2": "D0063",
+  "D2_G": "D0063",
+  "D2_B": "D0063",
   "evaluate.R58_DESIGN_FIX": "D0002"
  },
  "N_LEARNERS": 500,
