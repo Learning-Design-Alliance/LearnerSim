@@ -1011,7 +1011,8 @@ MISVAR = 0
 # G9 (diag/g9_memory.py; default 0 = off; the release base sets 1, D0005): a memory level below the component. Per learner and
 # component a labile trace, G (stored labile gain) and ret (its retrievability); theta holds G x ret, so every reader
 # of theta (the check included) reads it. 1 F1 storage vs retrieval strength (Bjork & Bjork 1992), 2 F2 ACT-R
-# activation (Pavlik & Anderson 2005), 3 F3 FSRS stability (the item-memory rule, at the component). No draws.
+# activation (Pavlik & Anderson 2005), 3 F3 FSRS stability (2 and 3 since removed), 5 M1 multiplicative
+# stability (D0062). No draws.
 G9 = 1  # release base (D0005); world default since row 404 (D0026); 0 = off
 G9_T1, G9_AS, G9_AR = 1.7435547991921907, 1.0, 19.95272917004801  # F1: Roediger & Karpicke 2006 Exp 2; G9_T1 the base's (D0006, D0026), rule's 3.4871
 # F2's own constants (a, c, tau, s, h, presentations kept) went with F2's code; diag/g9_memory.py holds them
@@ -1021,6 +1022,10 @@ G9_EV_S = 15.0  # seconds of psychological time per event (judgement); read by _
 # release base G x ret reached .59 against a theta gain of .26 by day 180). 1: the decay also multiplies G by the factor
 # it applies to theta, so theta - G x ret (the durable part) and G x ret stay consistent. No draws.
 G9_GFIX = 0
+# G9 5, M1 multiplicative stability (D0062; off: G9 = 1 is the release form): m, the stability gain of a success at
+# R = e^-1 (judgement, from B2's closed form), and S1, the stability in days set by the first success (FITTED to
+# P13_summer_loss on spent seeds with G9_GFIX 1; 20, 30, 45 and 90 tried, D0062).
+G9_M1_M, G9_M1_S1 = 5.0, 30.0
 # G9 F1 time scale and reading (diag/g9_f1_timescale.py, row 58; NOT REGISTERED, 0/False = off = F1 as committed)
 G9_F1_BLOCK = 0  # (a) events per R&K 5-minute period for an attempt or restudy pass (0: one event is one period)
 G9_F1_SESS = 4  # release base (D0005, D0026). (b) events per learner, component and day that add storage (0: no cap)
@@ -4521,6 +4526,40 @@ def _g9_f1_scale(w, i, k, kind, R, cal):
 
 
 _G9_FORMS[1] = {'init': _g9_f1_init, 'ret': _g9_f1_ret, 'event': _g9_f1_event}
+
+
+# M1: multiplicative stability (G9 5; D0062). Per learner and component, ret(t) = exp(-(t - t_ev) / S). The first
+# successful retrieval sets S = max(S, G9_M1_S1); a later success multiplies S by 1 + (m - 1)(1 - R) / (1 - e^-1), R the
+# trace's ret at the event, so a review at full retrievability adds nothing and one at R = e^-1 multiplies S by m; a
+# failure followed by the answer, a lesson or a restudy pass (kinds 0, 2, 3) adds F1's study storage,
+# S = S0 + G9_T1 x G9_R102_AS x (1 - R), S0 = S once the trace has an event, else G9_T1. Every event sets ret to 1.
+# Repeated (learner, component) pairs inside one call take the last assignment (attempt()'s np.add.at case).
+def _g9_m1_init(w):
+    sh = w.theta.shape
+    w.g9_S, w.g9_tev = np.full(sh, G9_T1), np.zeros(sh)
+    w.g9_seen, w.g9_succ = np.zeros(sh, bool), np.zeros(sh, bool)
+
+
+def _g9_m1_ret(w, i, k, cal):
+    return np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(w.g9_S[i, k], 1e-9))
+
+
+def _g9_m1_event(w, i, k, kind, R, cal):
+    kind = np.broadcast_to(np.asarray(kind), (len(i),))
+    seen, S = w.g9_seen[i, k], w.g9_S[i, k]
+    Rt = np.where(seen, np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(S, 1e-9)), 0.0)
+    sinc = 1 + (G9_M1_M - 1) * (1 - Rt) / (1 - np.exp(-1.0))
+    succ = kind == 1
+    first = succ & ~w.g9_succ[i, k]
+    study = np.where(seen, S, G9_T1) + G9_T1 * G9_R102_AS * (1 - Rt)
+    w.g9_S[i, k] = np.where(first, np.maximum(S, G9_M1_S1), np.where(succ, S * sinc, study))
+    w.g9_succ[i, k] = w.g9_succ[i, k] | succ
+    w.g9_seen[i, k] = True
+    w.g9_tev[i, k] = cal
+    return np.ones(len(i))
+
+
+_G9_FORMS[5] = {'init': _g9_m1_init, 'ret': _g9_m1_ret, 'event': _g9_m1_event}
 
 
 

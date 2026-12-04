@@ -62,6 +62,10 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   (`model/checks.py`, `KnownRespondClosedForm`); each check fails on a mutant of the line it guards. No model output
   changed.
 
+- A new G9 form, M1 multiplicative stability (`G9 = 5`, D0062; the release keeps `G9 = 1`): a success stores in
+  proportion to how far its trace has fallen, which gives the review-gap effect on `G9_GFIX` 1. Closed form in
+  `checks/test_g9_m1.py`. No model output changed.
+
 - A defect fix under a switch, off by default and byte-identical when off (D0060): `G9_GFIX` makes the component
   decay shrink G9's stored labile gain by the factor it applies to theta, so the labile part is lost once, not twice
   (`checks/test_g9_gfix.py`). No model output changed.
