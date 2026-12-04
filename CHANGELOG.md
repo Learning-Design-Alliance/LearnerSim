@@ -51,6 +51,10 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   True on a failed attempt whose quit draw ended the domain's sitting while planned slots remained, so a reader can
   tell a quit from a forced end (the school-day budget). No model output changed (`checks/test_quit_log.py`).
 
+- Report-only keys `M3_qw`, `M3_qw_settled`, `M3_p_mixed`, `M3_coconstruct` and `M3_n_mixed` beside M3_pairs (D0050):
+  the share of mixed pairs settling on the wrong answer, read from the pairs' answers with no draw (the matched readout
+  of M3_pairs' source). No existing output changed (`checks/test_m3_qw.py`); the reference gains the five keys.
+
 ### Changed
 
 - The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
