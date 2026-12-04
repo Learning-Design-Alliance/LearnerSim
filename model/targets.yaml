@@ -9839,12 +9839,24 @@ entries:
     population_age: 70 students of 5 classes, ages approximately 12 to 14, one Cognitive Tutor lesson (US)
     unit: share of students observed gaming in more than 10% of their observations (8 of 70, .114)
     instrument: quantitative field observation, about 8 twenty-second windows a student
-    reliability: 'unspecified: not reported for the per-student share'
+    reliability: 'not reported in the source for the per-student share: the two observers coded one practice class
+      together but never watched the same student at the same moment, so the authors say no traditional inter-rater
+      reliability could be computed; agreement is given only as correlations, of the overall proportion of each
+      behaviour in the class and of each student''s proportion of each behaviour. The share rests on a few windows a
+      student, and no reliability is given for it'
     timing_lag: two class periods of one tutor lesson
     contrast: none (a population share)
     controls: none
     estimator: count of students over 70
     observed_or_latent: observed (time-sampled behaviour)
+  estimand_audit:
+    by: 'estimand fill, the T1 backlog pass of December (one agent reader of the open copy, not blind to the registry''s
+      estimand; no model output read)'
+    coder: 'model (one agent reader); reference none (no human check), so read at lowered confidence'
+    read_level: FULL
+    locator: 'Method, the paragraph on the two observers and their practice class (observer agreement)'
+    filled: [reliability]
+    corrected: []
   harness:
     statistic: 'patterns.g2_time_sampled: per learner with maths attempts in year 2 (the mask G2_share reads), one pair of
       consecutive days with maths attempts is drawn, 8 of their attempts on those days are drawn uniformly (with
@@ -9871,7 +9883,7 @@ entries:
   role: held-out
   role_basis: 'D0031: a gaming statistic read with the source''s instrument; nothing was fitted to it (GAME_BASE was fitted to
     G2_share, which counts every attempt). Its detection floor is the fingerprint run''s (discrimination_v2.py)'
-  provisional: true
+  provisional: false
 - key: G2_partial
   pattern: G2
   clauses:
@@ -14781,6 +14793,63 @@ entries:
     corrected: []
     published_check: 'values confirmed against the published article (Phys. Rev. ST Phys. Educ. Res. 2, 010103), Table II,
       p. 010103-11; page references in the fields above are the 2002 preprint''s (physics/0207069)'
+  proxy:
+    construct: >-
+      Whether the teacher knows the misconception a learner holds (world.TEACHER_KNOWS), as the active ingredient of
+      instruction that moves learners from the misconception model to the expert one.
+    stands_in_for: >-
+      Bao & Redish (2006), Table II: the class model-density matrices for the FCI force-motion items before and after a
+      term of Tutorial recitations against traditional recitations (University of Maryland, introductory mechanics,
+      mostly engineering majors); the Tutorial post-test expert weight. The contrast is recitation format, not teacher
+      knowledge.
+    why_closest:
+      searched: >-
+        (1) The programme's articles register, by reference and note, for teacher knowledge, pedagogical content
+        knowledge, misconceptions, the FCI and model analysis: Sadler, Sonnert, Coyle, Cook-Smith & Miller (2013),
+        Chen, Sonnert, Sadler & Sunbury (2020; high-school life science), Hill, Rowan & Ball (2005; mathematical
+        knowledge for teaching) and Bao & Redish (2006). (2) learning-wiki's claims on teachers' knowledge of student
+        misconceptions, as leads only: two claim pages reach Sadler et al. (2013) at second hand; the rest concern
+        teachers' own misconceptions, diagnostic tools or professional development. (3) OpenAlex, four queries:
+        "teacher knowledge of misconceptions model analysis", "teacher knowledge of misconceptions force concept
+        inventory", "knowledge of student misconceptions FCI" and "teaching assistants identify student difficulties
+        force concept inventory" (first twelve results each). Maries & Singh (2016) and Yang et al. (2024) measure
+        instructors' or preservice teachers' knowledge of FCI distractors with no learner outcome; no result measures
+        teacher knowledge of the misconception together with learners' model weights. Sadler et al. (2013), read in
+        full, measures teachers' knowledge of student misconceptions directly (predicting the most popular wrong
+        answer, p. 1035) against 9,556 middle-school students' pre-post item scores (Table 3, p. 1037; Figure 2,
+        p. 1039), but it does not make this target a new one: its outcome is item correctness, not a model-density
+        weight; its twelve misconception items span three physical-science standards and are analysed together, with
+        no force-motion result; the main effect of teacher knowledge is not significant and the advantage holds only
+        for students with high reading and maths scores (p. 1038); it is correlational (p. 1042); and it is already
+        the source of the trap-item teacher-knowledge target, which reads that contrast.
+      date: 2026-12-04
+      by: >-
+        agent: proxy-block reader, a model reader (role: the search above, Sadler et al. 2013 read in full, and the
+        production mapping read from the code); reference none (no human check), so read at lowered confidence. It read
+        no simulated value of the KP-b keys.
+    production: >-
+      T3 mapping, field by field. statistic: KPbT_strong (on) against KPbT_weak_e (off), with KPbT_weak_n the naive
+      weight off; each is a diagonal entry of the Bao-Redish model-density matrix D = U'U / n, U the square roots of
+      each learner's shares of expert, intuitive and other answers over the items (patterns.density), expert for
+      KPbT_strong and KPbT_weak_e. function: patterns.kp_term_end at each day in patterns.KP_TERM_END, pooled by
+      patterns.kp_term_pooled; these are the restated keys of patterns.kp_end (targets.RESTATED maps KPb_strong to
+      KPbT_strong). condition: on is the learners whose class teacher knows that component's misconception
+      (world.teacher_knows[cls, k], drawn per class and component with probability TEACHER_KNOWS; such a teacher
+      teaches against it weekly, world.weekly_teaching); off is the other learners of the same run. TEACHER_KNOWS
+      sets how many classes are on; it is not itself switched. unit: every simulated learner in the condition, classes
+      pooled, per misconception component; then the mean over components and the component-weighted mean over terms,
+      NaN when no term has a usable component. instrument: up to the first five trap items of the component, answer
+      kinds from world.answer_kind under instrument KP-b (the FCI force-motion format). timing: the end of the term
+      that taught the component (its block's last day, before that day's events), one sitting on a branch, so the
+      read teaches nothing and draws nothing from the run. observed_or_latent: observed answer kinds.
+    transport: >-
+      Tutorials are built around the known misconceptions of introductory mechanics, so they deliver what a teacher who
+      knows the misconception would. It fails where Tutorials work through something else, such as group discussion or
+      more time on task, and the population (university engineering majors against school learners) and the unit
+      (class types against learners pooled by condition) differ as well.
+    wanted: >-
+      A study that measures teachers' knowledge of the force-motion misconception and their learners' model weights on
+      the same items before and after, in the same classes.
   harness:
     statistic: unspecified
     function: patterns.kp_end

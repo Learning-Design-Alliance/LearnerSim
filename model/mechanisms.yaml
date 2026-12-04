@@ -816,7 +816,7 @@ mechanisms:
   # added 3 Nov 2026 after an outside review of the state-that-day equation
   - id: effort-state
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "none"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C0"}
     isolation:
       block: attempt and response
       boundary_inputs:
@@ -888,6 +888,40 @@ mechanisms:
           the 2012 autoregressions were not stationary (p. 1183); self-reported engagement, Korean secondary students
           (reviews/2026-12-04-c0-sources-four-mechanisms.md)'
         read_level: 'PART (2012: Method and Procedure p. 1179, Table 2 p. 1182, p. 1183; 2016: Table 5)'
+      - term: class incentive, a per-class intercept on tau, N(0, .3) drawn once per class
+        source: 'ANALOGUE. Blazar & Kraft 2017, Educ. Eval. Policy Anal. 39(1), 146-170, doi 10.3102/0162373716670260:
+          teacher-level random effects, SD of the teacher-level variance .14 Self-Efficacy in Math, .15 Behavior in Class,
+          .31 Happiness in Class, against .17-.18 on maths tests (Table 4, p. 156); upper-elementary maths classrooms. The
+          source''s intercept is on self-reported attitudes and teacher-rated behaviour, not effort, and belongs to a
+          teacher, not an incentive; the model''s .3 is in tau units and is compared at C3 (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (ERIC copy EJ1128763: Table 4 p. 156 and the text beside it)'
+      - term: goal weights on effort, GOAL_SCALE x GOAL_SCALE_GB x (.2 MAP + .1 PAP - .15 WA - .05 PAV)
+        source: 'SOURCED for the sign of MAP, WA and PAV; the weights are judgement. Putwain, Symes, Nicholson & Becker 2018,
+          Learn. Individ. Differ. 68, 12-19, doi 10.1016/j.lindif.2018.09.006: mastery-approach predicts later behavioural
+          engagement beta .38, performance-approach beta .03 (p .79) (Results, manuscript p. 14), latent correlations .57
+          and .43 (Table 3), 1,057 English pupils aged 9-11; Mendoza & King 2022, Eur. J. Psychol. Educ. 37(2), 325-340,
+          doi 10.1007/s10212-020-00521-1: work avoidance predicts behavioural disengagement beta .398 (Results), 1,524
+          students in 50 classes; Senko, Hulleman & Harackiewicz 2011, Educ. Psychol. 46(1), 26-47: performance-avoidance
+          with disorganised study, self-handicapping and help avoidance, performance-approach with effort and persistence.
+          DISAGREEMENT, not resolved: the model''s +.1 on PAP against a unique effect of about 0 in Putwain et al. (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (Putwain et al. accepted manuscript, Results and Table 3; Mendoza & King, PubMed Central copy,
+          Method and Results); FULL (Senko et al. 2011)'
+      - term: daily noise N(0, DAILY_SD), drawn fresh each call of effort(), once per attempt
+        source: 'ANALOGUE. Martin, Mansour & Malmberg 2020, Educ. Psychol. 40(9), 1113-1135, doi 10.1080/01443410.2018.1545997:
+          experience sampling, persistence variance lesson (within day) .34 (32%), day .01 (1%), week .01 (1%), student .69
+          (66%); disengagement lesson .40 (37%) (Table 2); the lesson level holds 17-41% across measures (Results). It
+          sources a large occasion-level share with almost none at the day level; the source''s occasion is a lesson and
+          its measure self-report, the model''s an attempt (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (Table 2 and Results)'
+      - term: rapid-guess rule, chance-level response when tau < -1.8 or with probability sigmoid(RG0 + RG_K (.4 - judged))
+        source: 'ANALOGUE. Wise & DeMars 2006, J. Educ. Meas. 43(1), 19-38, doi 10.1111/j.1745-3984.2006.00002.x (read in its
+          AERA 2005 version, ERIC ED490201): solution behaviour a dichotomy set by a response-time threshold (Eq. 1, p. 6),
+          P = 1/d under rapid guessing whatever the ability (Eqs. 3-4, pp. 7-8). Lindner, Ludtke & Nagy 2019, Front.
+          Psychol. 10, 1533, doi 10.3389/fpsyg.2019.01533: a logit model of rapid guessing (Eq. 1, p. 5), low expectancy
+          when items are too hard (p. 2), lower working memory and ability with more and earlier rapid guessing (Table 3,
+          p. 9). The sources switch on response time; the model on latent effort or judged chance; -1.8, RG0 and RG_K
+          are not sourced (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (Wise, DeMars & Kong 2005 pp. 5-8; Lindner et al. 2019 pp. 2, 5, 9)'
       null_model: effort = daily noise only (no_state)
       conditions:
         assessment_support: test-taking effort (K42), rapid guessing in low-stakes tests (K49 Lindner 2019), TIMSS/PISA position
@@ -936,13 +970,17 @@ mechanisms:
           judgement: 13
           structural: 0
         tier: insufficient
-        basis: 'below C0: four terms of the equation have no source, so no rung rests on data'
-      rung: none
-      rung_evidence: []
-      rung_blockers: 'C0: four terms of the equation name no source in this record: the class incentive, the goal weights on
-        effort (GOAL_SCALE x (.2 MAP + .1 PAP - .15 WA - .05 PAV)), the daily noise N(0, DAILY_SD), and the rapid-guess rule
-        (the conditions cite Lindner 2019 for rapid guessing; no term does). The day state and the engagement episode are
-        sourced (4 Dec, reviews/2026-12-04-c0-sources-four-mechanisms.md)'
+        basis: 'C0 (every term names a source, four of them analogues); no rung rests on data'
+      rung: C0
+      rung_evidence:
+      - rung: C0
+        evidence:
+        - reviews/2026-12-04-c0-sources-four-mechanisms.md
+        - reviews/2026-12-04-c0-sources-three-mechanisms.md
+      rung_blockers: 'C1: a falsification signature is not written. Carried to C3: four terms rest on analogues (class
+        incentive, daily noise, rapid-guess rule; the goal weights'' sizes are judgement); the model''s +.1 on
+        performance-approach against a unique effect of about 0 (Putwain et al. 2018); five terms (value motive,
+        conscientiousness, identity x difficulty, helplessness, stamina) name sources whose read level is unspecified'
       performance:
         held_out_targets:
         - P7_level_ratio
@@ -964,16 +1002,16 @@ mechanisms:
         level: harness
         rival: level-only staleness harness (FLAGS.yaml)
       next_step:
-        action: 'name a source, or record a search that found none, for the class incentive, the goal weights on effort, the
-          daily noise and the rapid-guess rule; a test of the engagement half-life against the sourced 3.5-9.5 weeks
-          (the model''s 8 is outside the 2016 value)'
-        rung_it_reaches: C0
+        action: 'write the falsification signature (a lesson-level share of effort variance outside the sourced 17-41%, or
+          rapid guesses above chance accuracy, counts against the form); read the five unspecified sources; a test of the
+          engagement half-life against the sourced 3.5-9.5 weeks (the model''s 8 is outside the 2016 value)'
+        rung_it_reaches: C1
         horizon: now
         needs_people: none
-      focus_score: 18
+      focus_score: 15
       focus_inputs:
         influence: 3
-        distance_to_C5: 6
+        distance_to_C5: 5
         open_misses: 1
       inputs:
         ablations:
@@ -1700,7 +1738,7 @@ mechanisms:
   # added 3 Nov 2026 after an outside review of the response equation
   - id: response-and-within-task-learning
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "none"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C0"}
     isolation:
       block: attempt and response
       boundary_inputs:
@@ -1750,6 +1788,39 @@ mechanisms:
           linear gain per opportunity (Koedinger et al. 2023), so the log form is not tested here on step data in maths
           (reviews/2026-12-04-c0-sources-four-mechanisms.md)'
         read_level: 'PART (Rasch 1961 sections 1-3, eq. 3.1-3.11; Pavlik & Eglington 2023 p. 60 and Table 8)'
+      - term: gain form, a constant rate relative to what is left, level += gain x max(0, 1 - theta/L)
+        source: 'ANALOGUE. Heathcote, Brown & Mewhort 2000, Psychon. Bull. Rev. 7(2), 185-207, doi 10.3758/BF03212979: "an
+          exponential function implies a constant learning rate relative to the amount left to be learned" (authors''
+          final manuscript p. 4); the relative learning rate, constant under the exponential (Eqs. 2 and 4, pp. 6-7). The
+          source fits response-time practice curves; the model''s level is latent (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (authors'' final manuscript pp. 1-7)'
+      - term: gain per opportunity, G_PRACTICE x rate
+        source: 'SOURCED. Koedinger, Carvalho, Liu & McLaughlin 2023, PNAS 120(13), doi 10.1073/pnas.2221311120: median .09 log odds per
+          opportunity, little variation in rate across students (Results; the G_PRACTICE range in constants.yaml);
+          rate as aptitude, Carroll 1963, Teach. Coll. Rec. 64(8), 723-733, section Time allowed for learning. G_PRACTICE
+          is on the level scale, not log odds: the comparison through A is C3 (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'FULL (Koedinger et al. 2023, as in constants.yaml); FULL (Carroll 1963)'
+      - term: effort factor sigmoid(1.5 + tau) and no gain on a rapid guess
+        source: 'ANALOGUE. Carroll 1963, sections Perseverance (only time actively engaged counts; learning falls in
+          proportion) and The complete model (degree of learning = f(time spent / time needed)); a rapid guess is not
+          engagement with the item (Wise & DeMars 2006, as in effort-state). Carroll''s factor is a ratio of engaged
+          time, the model''s a logistic in effort per attempt; the centre 1.5 is judgement (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: FULL (Carroll 1963; no page numbers in the copy read, sections named)
+      - term: failure weight, FAIL_LEARN after a failed recall
+        source: 'form SOURCED. Performance Factors Analysis, Pavlik, Cen & Koedinger 2009, doi 10.3233/978-1-60750-028-5-531:
+          separate success and failure weights (Eq. 3, p. 532). DISAGREEMENT on the value, not resolved: the sourced
+          range is .5-1.3, centre .9 (Kornell, Hays & Bjork 2009 Exp. 5, constants.yaml); the model''s .5 is at its lower
+          edge (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (Pavlik et al. 2009 section 1, p. 532); FULL (Kornell et al. 2009)'
+      - term: retrieval-effort bonus (1 + RE_C (1 - p)) / (1 + RE_C/2) after a successful recall
+        source: 'direction SOURCED. Pyc & Rawson 2009, J. Mem. Lang. 60(4), 437-447, doi 10.1016/j.jml.2009.01.004:
+          difficult but successful retrievals are better for memory (abstract p. 437); Exp. 2 final test .87 after long
+          lags against .62 after short (p. 443). Difficulty there is set by the lag, here by the predicted p; the linear
+          form and RE_C are judgement (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (abstract; Exp. 2 results)'
+      - term: overload, exp(-GAMMA_L over)
+        source: 'the cognitive-load record (its sources and the GAMMA_L range in constants.yaml)'
+        read_level: as in the cognitive-load record
       null_model: a constant per-learner accuracy (no component structure)
       conditions:
         assessment_support: unspecified
@@ -1789,13 +1860,16 @@ mechanisms:
           judgement: 9
           structural: 1
         tier: insufficient
-        basis: 'below C0: a term of the main claim has no source, so no rung rests on data'
-      rung: none
-      rung_evidence: []
-      rung_blockers: 'C0: the gain term (gain = G_PRACTICE rate sigmoid(1.5 + tau) exp(-GAMMA_L over) x retrieved,
-                       FAIL_LEARN on a failed single item) names no source in this record. The log ability scale is
-                       sourced as the Rasch multiplicative model (4 Dec; its unit 1.6 judgement, its origin .6 structural);
-                       the logistic response and the min-mean blend were sourced on 20 Nov'
+        basis: 'C0 (every term names a source, two of the gain''s terms analogues); no rung rests on data'
+      rung: C0
+      rung_evidence:
+      - rung: C0
+        evidence:
+        - reviews/2026-12-04-c0-sources-four-mechanisms.md
+        - reviews/2026-12-04-c0-sources-three-mechanisms.md
+      rung_blockers: 'C1: a falsification signature is not written. Carried to C3: FAIL_LEARN .5 sits at the lower edge
+        of its sourced range (centre .9); the relative-rate form and the effort factor rest on analogues; the blend weight
+        .5 and the log unit 1.6 are judgement'
       performance:
         held_out_targets:
         - LC_rho
@@ -1829,15 +1903,16 @@ mechanisms:
         level: harness
         rival: format confound in the registered key (FLAGS.yaml)
       next_step:
-        action: 'name the gain term''s sources in this record (G_PRACTICE, FAIL_LEARN), by whoever owns the practice gain;
-          the blend weight per task type (XES3G5M triples already read) and the log curve''s scale are C3 matters'
-        rung_it_reaches: C0
+        action: 'write the falsification signature (a gain per opportunity outside the sourced .02-.12 log odds, or
+          failed recalls learning more than successes, counts against the form); the blend weight per task type, the
+          log curve''s scale and FAIL_LEARN against its range are C3 matters'
+        rung_it_reaches: C1
         horizon: weeks
         needs_people: none
-      focus_score: 60
+      focus_score: 50
       focus_inputs:
         influence: 5
-        distance_to_C5: 6
+        distance_to_C5: 5
         open_misses: 2
       inputs:
         ablations: []
@@ -2854,7 +2929,7 @@ mechanisms:
 
   - id: spacing
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: knowledge growth and retention
       boundary_inputs:
@@ -2942,7 +3017,7 @@ mechanisms:
         basis: 'C0 on literature (FSRS and SuperMemo stability rules, Cepeda 2008); 1 of 10 constants sourced, the rest judgement
           or structural; no data test or held-out mapped target supports it. SP_FAIL''s direction is sourced (FSRS lapse), its
           size is not, and it remains a suspected compensating constant (suspected_causes)'
-      rung: C1
+      rung: C2
       rung_evidence:
       - rung: C0
         evidence:
@@ -2952,10 +3027,15 @@ mechanisms:
       - rung: C1
         evidence:
         - 'out/audit/c1-drafts-2026-11-24/spacing.md'
-      rung_blockers: 'C2: no checks.py closed-form case for space() (the success and failure multipliers and R at review at
-                       planted h and gap). C3: 1 of 10 constants sourced; SP_G2 and SP_FAIL are judgement and SP_FAIL a
-                       suspected compensating constant. C4: S1-S3 (out/audit/c1-drafts-2026-11-24/spacing.md) need a
-                       review design with two post-review delays; no such school-maths data are held'
+      - rung: C2
+        evidence:
+        - checks.py
+        - 'out/audit/c1-drafts-2026-11-24/spacing.md'
+      rung_blockers: 'C3: 1 of 10 constants sourced; SP_G2 and SP_FAIL are judgement and SP_FAIL a suspected compensating
+                       constant. C4: S1-S3 (out/audit/c1-drafts-2026-11-24/spacing.md) need a review design with two
+                       post-review delays; no such school-maths data are held. C2 residual: the closed-form cases are in
+                       checks.py SpacingClosedForm (4 Dec 2026); the null space_off is an ablation, with no byte-identity
+                       run of its own'
       performance:
         held_out_targets:
         - D1_interactivity
@@ -3009,16 +3089,18 @@ mechanisms:
         level: parameter
         rival: SP_FAIL compensates another error (M1F loses AT3, M3, N2)
       next_step:
-        action: 'a checks.py closed-form case for space(): the success multiplier 1 + SP_G2 gap/(gap + h), the failure
-                  multiplier SP_FAIL and no change within a day, at planted h and gap (S1-S3''s in-world values); spacing
-                  still rides with the memory rivals'' flagged band'
-        rung_it_reaches: C2
-        horizon: now
+        action: 'C3: a pre-stated fitting rule for SP_G2 and SP_FAIL on spent data (development only), or a source for
+                  their sizes; spacing still rides with the memory rivals'' flagged band. Done 4 Dec: checks.py
+                  SpacingClosedForm (the success multiplier 1 + SP_G2 gap/(gap + h), capped at HALF_MAX, the failure
+                  multiplier SP_FAIL, no change within a day or before a first practice, at planted h and gap and at
+                  S1-S3''s in-world values, with mutants of world.py caught)'
+        rung_it_reaches: C3
+        horizon: weeks
         needs_people: none
-      focus_score: 1408
+      focus_score: 1056
       focus_inputs:
         influence: 44
-        distance_to_C5: 4
+        distance_to_C5: 3
         open_misses: 8
       inputs:
         ablations:
@@ -4280,7 +4362,7 @@ mechanisms:
 
   - id: familiarity-recognition
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: knowledge growth and retention
       boundary_inputs:
@@ -4376,7 +4458,7 @@ mechanisms:
         tier: inferred
         basis: rests on literature at the strand level and 3 of 3 judgement or structural constants; no data test or held-out
           mapped target supports it
-      rung: C1
+      rung: C2
       rung_evidence:
       - rung: C0
         evidence:
@@ -4386,10 +4468,15 @@ mechanisms:
         - out/audit/c1-drafts-2026-11-06/familiarity-recognition.md
         - 'an earlier decision'
         - 'an earlier decision'
-      rung_blockers: 'C2: no checks.py closed-form case for response.observed on MC (c + (1 - c)(q + (1 - q) FAM_REC f
-        (1 - lure))), the familiarity gains (FAM_G on every attempt, FAM_LESSON) and its slower forgetting (FAM_HALF_X); C4:
+      - rung: C2
+        evidence:
+        - checks.py
+        - response.py
+      rung_blockers: 'C3: FAM_G, FAM_LESSON and FAM_REC are judgement, with no pre-stated fitting rule on spent data; C4:
         S2-exp needs an experiment, S3 stem-equivalent pairs at school age (none held); a strand must read state-trace
-        analysis (Dunn 2008) before S1 is registered'
+        analysis (Dunn 2008) before S1 is registered. C2 residual: the closed-form cases are in checks.py
+        FamiliarityClosedForm (4 Dec 2026); the lesson gain FAM_LESSON (1 - f) has no closed-form case, and the null
+        no_familiarity is an ablation, with no byte-identity run of its own'
       performance:
         held_out_targets:
         - D1_interactivity
@@ -4446,16 +4533,18 @@ mechanisms:
         level: unspecified
         rival: observation-measurement
       next_step:
-        action: 'checks.py closed-form cases: observed() on MC and CR at planted q, f, lure; one attempt''s familiarity
-          gain FAM_G (1 - f) with gen 0 leaving theta; the familiarity floor .5 x peak and the 3x half-life; then the
-          S2-exp world computation of D'
-        rung_it_reaches: C2
-        horizon: now
+        action: 'the S2-exp world computation of D (the C1 signature''s size, computed before any registration); C3
+          needs a pre-stated fitting rule for FAM_REC, FAM_G and FAM_LESSON on spent data. Done 4 Dec: checks.py
+          FamiliarityClosedForm (observed() on MC and CR at planted q, f, lure; one attempt''s familiarity gain FAM_G (1 -
+          f) with gen 0 leaving theta; the familiarity floor .5 x peak and the 3x half-life; mutants of world.py and
+          response.py caught)'
+        rung_it_reaches: C3
+        horizon: weeks
         needs_people: none
-      focus_score: 720
+      focus_score: 540
       focus_inputs:
         influence: 18
-        distance_to_C5: 4
+        distance_to_C5: 3
         open_misses: 10
       inputs:
         ablations:
@@ -6476,7 +6565,7 @@ mechanisms:
   # added 28 Nov 2026 with the V1 default-off switch batch (D0036, D0037); both switches are off in V1
   - id: carry-over
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "none"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C0"}
     isolation:
       block: attempt and response
       boundary_inputs: []
@@ -6500,9 +6589,20 @@ mechanisms:
           in score-SD units converted through the model''s response. Other events (a school change, a programme) are outside
           the source: extrapolation'
         read_level: 'PART, primary (as above)'
-      - term: how the effective level acts, rate x exp(RATE_B eff) and capacity + 0.8 eff (D0036)
-        source: 'none: the source measures scores, not the route a classroom difference acts through'
-        read_level: NONE
+      - term: how the effective level acts on the rate, rate x exp(RATE_B eff) (D0036)
+        source: 'ANALOGUE. Carroll 1963, Teach. Coll. Rec. 64(8), 723-733, sections Quality of instruction and The complete
+          model: the time a learner needs depends on aptitude and, below optimal instruction, on its quality, so conditions
+          act on the rate where aptitude does, as eff shares the exponent with b. DISAGREEMENT, not resolved: Carroll''s
+          model has an interaction (poor instruction costs most for learners low in ability to understand instruction);
+          the model''s effect is the same for every learner. RATE_B shared with b is judgement (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: FULL (Carroll 1963; sections named)
+      - term: how the effective level acts on capacity, capacity + 0.8 eff (D0036)
+        source: 'ANALOGUE. Ritchie & Tucker-Drob 2018, Psychol. Sci. 29(8), 1358-1369, doi 10.1177/0956797618774253: a year of
+          education raises intelligence scores by 1.197 IQ points (controlling prior intelligence), 2.056 (policy change),
+          5.229 (school-age cutoff), 3.394 (SE .503) overall (preprint p. 9), lasting across the lifespan (abstract). The
+          source varies the quantity of schooling, not the quality of conditions, and measures general ability, not
+          working capacity; 0.8 shared with b is judgement (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (PsyArXiv preprint, abstract and Results p. 9)'
       null_model: learning follows current conditions only (CARRY_KAPPA 0)
       conditions:
         assessment_support: state maths tests, value-added persistence (one to four years on)
@@ -6525,13 +6625,18 @@ mechanisms:
           judgement: 0
           structural: 3
         tier: insufficient
-        basis: 'below C0: the route term has no source; CARRY_KAPPA and CARRY_TAU, set by a screen and a registered one-year
-          run, are to be fitted to the four-lag persistence profile (C3); a one-year test does not identify the time constant'
-      rung: none
-      rung_evidence: []
-      rung_blockers: 'C0: the route term, how the effective level acts (rate x exp(RATE_B eff), capacity + 0.8 eff), names no
-        source. The persistence profile and the event are sourced (Chetty, Friedman & Rockoff 2014b Appendix Table 10, read
-        4 Dec); CARRY_KAPPA and CARRY_TAU are to be fitted to it (C3)'
+        basis: 'C0 (every term names a source, the two routes analogues); CARRY_KAPPA and CARRY_TAU, set by a screen and a
+          registered one-year run, are to be fitted to the four-lag persistence profile (C3); a one-year test does not
+          identify the time constant'
+      rung: C0
+      rung_evidence:
+      - rung: C0
+        evidence:
+        - reviews/2026-12-04-c0-sources-four-mechanisms.md
+        - reviews/2026-12-04-c0-sources-three-mechanisms.md
+      rung_blockers: 'C1: a falsification signature is not written. Carried to C3: both routes rest on analogues; Carroll''s
+        interaction (poor conditions cost most for learners low in ability to understand instruction) is not modelled;
+        CARRY_KAPPA and CARRY_TAU are to be fitted to Chetty, Friedman & Rockoff 2014b Appendix Table 10 t+1 to t+4'
       performance:
         held_out_targets: []
         passing: 0
@@ -6543,16 +6648,16 @@ mechanisms:
         from: harness reads (no ablation)
       suspected_causes: []
       next_step:
-        action: 'source the route of the conditions level onto the rate and capacity, or record a search that found none;
-          fit CARRY_KAPPA and CARRY_TAU to Appendix Table 10 t+1 to t+4 (C3); a fresh held-out check; then switched on and
-          validated in the next release'
-        rung_it_reaches: C0
+        action: 'write the falsification signature (a persistence profile at t+1 to t+4 outside Appendix Table 10''s, or no
+          fade toward about 25%, counts against the form); fit CARRY_KAPPA and CARRY_TAU to it (C3); a fresh held-out
+          check; then switched on and validated in the next release'
+        rung_it_reaches: C1
         horizon: months
         needs_people: none
       focus_score: 0
       focus_inputs:
         influence: 0
-        distance_to_C5: 6
+        distance_to_C5: 5
         open_misses: 0
       inputs:
         ablations: []

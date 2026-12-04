@@ -66,6 +66,22 @@ For reliability, `widening.range` gives the plausible reliability range of the s
 `range_source`); widened_band() turns it into the band the harness's value is read against, the hull of the band and
 the band scaled by 1/sqrt(r) over the range. It is reported now and applies to scoring only from a registration that
 adopts it. A record with `widening: {owed: ...}` carries its field as a label only, and --summary counts it as owed.
+
+Proxy targets (David, 1 Dec 2026: "a way of saying 'we theorize this is important and this is the closest target we
+can find' and have a clear way of producing to that target"). An optional `proxy:` block beside `estimand` and
+`harness` keeps a target whose source measured something nearby:
+    proxy:
+      construct:      what we theorize matters, in the simulator's terms
+      stands_in_for:  what the source actually measured (contrast, instrument, population, timing)
+      why_closest:    {searched: where and how, with the terms; date: YYYY-MM-DD; by: the reader, with its role}
+      production:     how the simulator produces the closest analogue, field by field, as a T3 mapping
+      transport:      why the measured contrast should move with the construct, and when it would not
+      wanted:         the study that would measure the construct directly
+The block is allowed only when every field is filled; --check refuses `unspecified` and placeholders (proxy_problems).
+At T3 `production` counts as the harness mapping (it carries harness.statistic; the mismatches are still compared).
+--ladder labels proxies; a block on a retired key covers the key it was restated as (proxy_keys). A proxy is read
+with a transport variance and is never the sole basis of a reported finding: both are the reading's rules, set in its
+band review, not here.
 Modelled on constants_registry.py. Standard library, PyYAML, and the repo's own modules.
 """
 from __future__ import annotations
@@ -102,6 +118,10 @@ ESTIMAND = ("population_age", "unit", "instrument", "reliability", "timing_lag",
             "observed_or_latent")
 MAPPING_FIELDS = (("source", "citation"), ("source", "locator"), ("source", "read_level"),
                   *(("estimand", f) for f in ESTIMAND), ("harness", "statistic"), ("harness", "function"))
+# The optional `proxy:` block (a target kept as the closest measure of a construct theory says matters, when no source
+# measures the construct itself). Allowed only with every field filled: `unspecified` and TODO are refused.
+PROXY_FIELDS = ("construct", "stands_in_for", "why_closest", "production", "transport", "wanted")
+PROXY_WHY_FIELDS = ("searched", "date", "by")
 
 # Short labels the fit records use for banded keys (constants.yaml fit.target_rows, trace prose).
 ALIASES = {"TE1": "V8F_TE1_r_effort_score", "TE3": "V8F_TE3_effort_given_sc", "PF2": "V8E4_PF2_value_direct",
@@ -752,9 +772,72 @@ def first_outcome(key: str, names_only_maps_excluded: bool = False):
     return tuple(line.split()) if line else None
 
 
+def _todo(v) -> bool:
+    """A placeholder left in a value: TODO, TBD or FIXME as a word, in any case."""
+    return isinstance(v, str) and re.search(r"\b(TODO|TBD|FIXME)\b", v, re.IGNORECASE) is not None
+
+
+def proxy_problems(e: dict) -> list:
+    """Why an entry's `proxy:` block cannot stand ([] when it has none, or when every field is filled). A proxy keeps a
+    target as the closest measure of a construct that no source measures directly, so each field must say something:
+    `unspecified` (any spelling _unset reads) and placeholders (_todo) are refused, as are fields not in the schema."""
+    if "proxy" not in e:
+        return []
+    p = e["proxy"]
+    if not isinstance(p, dict):
+        return ["proxy must be a mapping of " + ", ".join(PROXY_FIELDS)]
+    out = [f"proxy.{f} is not a proxy field ({', '.join(PROXY_FIELDS)})" for f in p if f not in PROXY_FIELDS]
+    for f in PROXY_FIELDS:
+        if f == "why_closest":
+            continue
+        v = p.get(f)
+        if not isinstance(v, str) or _unset(v) or _todo(v):
+            out.append(f"proxy.{f} must be filled (a sentence, not `unspecified` or a placeholder)")
+    w = p.get("why_closest")
+    if not isinstance(w, dict):
+        out.append("proxy.why_closest must be a mapping of " + ", ".join(PROXY_WHY_FIELDS))
+        return out
+    out += [f"proxy.why_closest.{f} is not a why_closest field ({', '.join(PROXY_WHY_FIELDS)})"
+            for f in w if f not in PROXY_WHY_FIELDS]
+    for f in ("searched", "by"):
+        v = w.get(f)
+        if not isinstance(v, str) or _unset(v) or _todo(v):
+            out.append(f"proxy.why_closest.{f} must be filled (a sentence, not `unspecified` or a placeholder)")
+    import datetime as dt
+    d = w.get("date")
+    if _unset(d) or _todo(d) or _when(d) is None:
+        out.append("proxy.why_closest.date must be the search's date (YYYY-MM-DD)")
+    elif _when(d) > dt.datetime.now(dt.timezone.utc):
+        out.append(f"proxy.why_closest.date {d} is in the future")
+    return out
+
+
+def is_proxy(e: dict) -> bool:
+    """A target read as a proxy: it carries a `proxy:` block that passes proxy_problems()."""
+    return "proxy" in e and not proxy_problems(e)
+
+
+def proxy_keys(reg: dict | None = None) -> dict:
+    """Key -> the entry whose block makes it a proxy. A retired key's block also covers the key it was restated as
+    (targets.RESTATED): the block names the restated statistic in `production`, and the reading uses that key."""
+    reg = load() if reg is None else reg
+    restated = getattr(_T(), "RESTATED", {}) or {}
+    out = {}
+    for k, e in entries(reg).items():
+        if is_proxy(e):
+            out[k] = k
+            if k in restated:
+                out[restated[k]] = k
+    return out
+
+
 def missing(e: dict) -> list:
-    """fields not established in an entry (a field carried by a recorded PROCESS 24 assumption is established)."""
+    """fields not established in an entry (a field carried by a recorded PROCESS 24 assumption is established). A proxy's
+    `production` is its harness mapping (PROXY-BLOCK rule: at T3 it counts as the mapping), so it carries
+    harness.statistic; the mismatches with the source are still compared field by field."""
     asm = {**assumed(e), **declared(e)}
+    if is_proxy(e):
+        asm["harness.statistic"] = e["proxy"]["production"]
     out = [f"{a}.{b}" for a, b in MAPPING_FIELDS if _unset((e.get(a) or {}).get(b)) and f"{a}.{b}" not in asm]
     mm = (e.get("harness") or {}).get("mismatches")
     if not isinstance(mm, list):
@@ -913,6 +996,7 @@ def check(reg: dict) -> list:
         P.append(f"{f} ({where}): a names-only gated-row file holds {what}; it is refused and counts as an outcome record")
     import target_grades as TG  # PLAYBOOK §4.4: clause grades (an ungraded target is reported, not failed)
     for k, e in sorted(ents.items()):
+        P += [f"{k}: {p}" for p in proxy_problems(e)]
         P += TG.check_entry(k, e)
         P += [f"{k}: {p} spells an unspecified value {_bad_unspecified_value(e, p)!r}; write `unspecified` or "
               f"`unspecified: <reason>`" for p in _bad_unspecified(e)]
@@ -1244,13 +1328,18 @@ def ladder(reg: dict) -> str:
     nf = sum(1 for k in top if firmness(ents[k]) == "firm")
     out.append(f"beside the ladder: of the {len(top)} at {LADDER[-1].split()[0]}, {nf} firm and {len(top) - nf} soft "
                "(firmness is carried as uncertainty, not gated)")
+    prox = proxy_keys(reg)
+    if prox:
+        out.append("proxies (a label, not a gate; read with a transport variance, never the sole basis of a finding): "
+                   + ", ".join(k if b == k else f"{k} (block on {b})" for k, b in sorted(prox.items())))
     gaps = collections.Counter(f for e in ents.values() for f in estimand_unstated(e))
     if gaps:
         out.append("estimand fields not yet established (targets missing each; T1 needs all of "
                    f"{', '.join(ESTIMAND)}): " + ", ".join(f"{f} {n}" for f, n in gaps.most_common()))
     out.append("highest rung per target (role):")
     for k in sorted(ents, key=lambda k: (-rung[k], k)):
-        out.append(f"  {k:28} {LADDER[rung[k]] if rung[k] >= 0 else 'none':22} {ents[k].get('role', '?')}")
+        out.append(f"  {k:28} {LADDER[rung[k]] if rung[k] >= 0 else 'none':22} {ents[k].get('role', '?')}"
+                   + ("  proxy" if k in prox else ""))
     return "\n".join(out)
 
 

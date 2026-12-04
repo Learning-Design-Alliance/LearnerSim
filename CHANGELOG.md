@@ -7,6 +7,21 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Added
 
+- Band records for six report-only rows (D0059; `model/reviews/2026-12-04-band-review-w5-blind-bands.md`): M3_qw,
+  the three DC4 pair readings, V8_lag_Q_angle, N1_low_mean, the PS_rel rows (kept as set) and KPbT_strong as a proxy
+  with a transport variance, each with its source location, interval type and variance components, set by a reader who
+  had seen no simulated value of them. No registry entry, band edge, role or reference changed.
+- Closed-form checks for spacing and familiarity-recognition (`model/checks.py` `SpacingClosedForm`,
+  `FamiliarityClosedForm`): the half-life update 1 + SP_G2 gap/(gap + h) on success, SP_FAIL on failure and no change
+  within a day; observed() on multiple choice and constructed response at planted q, f and lure; one attempt's
+  familiarity gain FAM_G (1 - f) with theta unchanged on a copied answer; the floor at half the peak and the threefold
+  half-life. Each check fails on a mutant of the code. Both mechanisms move from C1 to C2 in `model/mechanisms.yaml`.
+  No model output changed.
+- Estimands filled for three targets on the T1 backlog: the reliability field of `G2_heavy_ts` (read from the
+  source's Method) and of `T2b_item_value_lrr`, and every open field of `P1_share` (read from the two internal studies'
+  READMEs), each with an `estimand_audit` block naming its reader and locator. No band, value or harness changed;
+  `G2_heavy_ts` and `T2b_item_value_lrr` now have complete mappings, so their provisional flags are cleared, as the
+  registry check requires. `P5_item_repeat` is left open: its registered source does not report the estimand.
 - The contributor kit (D0028): `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and pull request templates per kind and
   per rung (`.github/`), `CODEOWNERS`, the open issue list generated from the registries (`tools/issue_list.py`,
   `contributing/open-issues.md`), the study template (`experiments/`), the test-tier and compute guide and its runner
@@ -47,6 +62,10 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   (`model/checks.py`, `KnownRespondClosedForm`); each check fails on a mutant of the line it guards. No model output
   changed.
 
+- Two switches for practice accuracy, off by default and byte-identical when off (D0057): `PRAC_SEL` targets each
+  short practice item to a predicted success of `PRAC_P` (.80) and `COMP_READY` assigns composites only on finished
+  components (`checks/test_prac_sel.py`). No model output changed.
+
 - A draw-free log column `quit` under a new switch `QUIT_LOG`, off by default and byte-identical when off (D0049):
   True on a failed attempt whose quit draw ended the domain's sitting while planned slots remained, so a reader can
   tell a quit from a forced end (the school-day budget). No model output changed (`checks/test_quit_log.py`).
@@ -79,6 +98,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   its ablation worlds, run after a unit's main run in processes of their own at the unit's OVERRIDE and seed, with the
   paired standardised difference as keys. The interleaving contrast is refused (a held-out statistic's estimand).
   Nothing in the main run, the fast tier's reference or any band changes (`checks/test_design_contrast.py`).
+
+- The target registry's optional `proxy:` block (D0058; `model/target_registry.py`): a target kept as the closest
+  measure of a construct that no source measures directly states its construct, what the source measured, the search
+  that found nothing closer (with its date and reader), how the simulator produces the analogue, why the contrast
+  should transport and the study wanted. `--check` refuses a block with any field unfilled; `--ladder` labels proxies.
+  KPb_strong (read as KPbT_strong) is the first. No output, band or role changes (`checks/test_proxy_block.py`).
 
 ### Changed
 
@@ -127,7 +152,7 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   out with it. `checks/sealed-keys.json` is re-exported (98 names, three prefixes); `tools/seal_reference.py` drops it
   from the fast tier's reference, seed SDs and fast targets (20 remain); `checks/sealed-baseline.json` gains its 53
   pre-existing rows. No model output, statistic or band changed.
-- The fast tier reads the release base as it ships, the motivation stack R5 on (D0058; band review
+- The fast tier reads the release base as it ships, the motivation stack R5 on (D0060; band review
   `model/reviews/2026-12-04-band-review-fast-tier-r5-on.md`): its reference and seed SDs are remade on the shipped base
   (digest `ee7be3200aeb46cd`); from D0027 it had set R5 off. P6_support's reviewed band [0.45, 1.50] (Lamborn, Fischer &
   Pipp 1994), held back by D0044, is applied. C4S_gap and C4S_bottom are outside their bands on the shipped base on
