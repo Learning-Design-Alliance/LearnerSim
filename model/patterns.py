@@ -892,6 +892,19 @@ def first_answers(w, item, inst=None):
     return W.answer_short(w, every, d, item, inst)
 
 
+def m1_prevail_bounded(right, wrong):
+    """M1_prevail_ratio = right / max(wrong, 1) has a pole: with few mixed pairs settling wrong it jumps by whole units
+    from one seed to the next, so its distribution over runs is heavy-tailed and no emulator fits it (D0052). Two forms
+    of the same comparison without the pole, beside it:
+      M1_prevail_share     right / (right + wrong), the share of settled mixed pairs that settle right, in [0, 1]
+                           (NaN with no settled mixed pair); ratio = share / (1 - share) wherever wrong > 0;
+      M1_prevail_logratio  log((right + .5) / (wrong + .5)), the continuity-corrected log ratio (a rival form).
+    Draws nothing."""
+    n = right + wrong
+    return {"M1_prevail_share": right / n if n else float("nan"),
+            "M1_prevail_logratio": float(np.log((right + 0.5) / (wrong + 0.5)))}
+
+
 def m1_m2_discussion(w):
     """Half the classes discuss concept questions in random pairs; the rest answer alone. Then an
     isomorphic item alone. M2: discussion classes again, from the same day, in pairs of similar level."""
@@ -944,6 +957,7 @@ def m1_m2_discussion(w):
     right, wrong, co = int((mixed & na & nb).sum()), int((mixed & ~na & ~nb).sum()), int((bw & na & nb).sum())
     out.update({"M1_prevail_right": right, "M1_prevail_wrong": wrong, "M1_prevail_ratio": right / max(wrong, 1),
                 "M1_p0": float(np.r_[ya, yb].mean()), "M1_coconstruct": co / max(int(bw.sum()), 1)})
+    out.update(m1_prevail_bounded(right, wrong))
     # M2: pairs of similar level, no feedback
     b2 = W.branch(w)
     level = b2.theta[:, list(w.mis_comps)].mean(1)
@@ -959,11 +973,38 @@ def m1_m2_discussion(w):
     return out
 
 
+def m3_pair_counts(ya, yb, na, nb):
+    """Counts behind M3_qw from pairs' answers before (ya, yb) and after (na, nb) discussion (booleans, True = right):
+    mixed pairs (one right, one wrong), mixed pairs ending both wrong and both right, both-wrong pairs and those ending
+    both right. Draws nothing."""
+    mixed, bw = ya != yb, ~ya & ~yb
+    return {"mixed": int(mixed.sum()), "mixed_wrong": int((mixed & ~na & ~nb).sum()),
+            "mixed_right": int((mixed & na & nb).sum()), "pairs": int(len(ya)),
+            "both_wrong": int(bw.sum()), "both_wrong_right": int((bw & na & nb).sum())}
+
+
+def m3_qw_keys(n):
+    """The matched readout of M3_pairs (D0050). The source (Levin & Druyan 1993, as the band derivation reads it)
+    reports which answer prevails in mixed groups: q_w, the share of mixed pairs that settle on the wrong answer. M3_pairs'
+    band is derived through M3 = p (2 q_w - 1) - (1 - p) c, with p (share of mixed pairs) and c (both-wrong pairs reaching
+    right) taken as ranges; these keys read q_w, p and c directly. The simulator's mixed pairs always settle
+    (world.discuss_pairs), so M3_qw_settled equals M3_qw; it is kept as the source's settled-groups reading."""
+    nan = float("nan")
+    settled = n["mixed_wrong"] + n["mixed_right"]
+    return {"M3_qw": n["mixed_wrong"] / n["mixed"] if n["mixed"] else nan,
+            "M3_qw_settled": n["mixed_wrong"] / settled if settled else nan,
+            "M3_p_mixed": n["mixed"] / n["pairs"] if n["pairs"] else nan,
+            "M3_coconstruct": n["both_wrong_right"] / n["both_wrong"] if n["both_wrong"] else nan,
+            "M3_n_mixed": n["mixed"]}
+
+
 def m3_central(w):
     """Revision on trap items: in random pairs, or after seeing a central source (confidence 0.85) whose
-    answer is wrong or right. Relative change in the share answering wrong, pooled over classes and items."""
+    answer is wrong or right. Relative change in the share answering wrong, pooled over classes and items.
+    The pairs arm also gives M3_qw and its companions (m3_qw_keys), read from the answers with no draw."""
     W.new_sitting(w)
     out = {}
+    counts = dict.fromkeys(("mixed", "mixed_wrong", "mixed_right", "pairs", "both_wrong", "both_wrong_right"), 0)
     for name in ("pairs", "wrong_hub", "right_hub"):
         b = W.branch(w)
         rng = np.random.default_rng(5304)
@@ -974,12 +1015,15 @@ def m3_central(w):
                 a_, b_ = class_pairs(b, rng, np.unique(b.cls))
                 after = y.copy()
                 after[a_], after[b_] = W.discuss_pairs(b, a_, b_, item, y, c)
+                for k, v in m3_pair_counts(y[a_], y[b_], after[a_], after[b_]).items():
+                    counts[k] += v
             else:
                 every = np.arange(W.N_LEARNERS)
                 hub = np.full(W.N_LEARNERS, name == "right_hub")
                 after = W.revise(b, every, item, y, c, hub, np.full(W.N_LEARNERS, 0.85))
             w0 += int((~y).sum()); w1 += int((~after).sum())
         out[f"M3_{name}"] = (w1 - w0) / w0
+    out.update(m3_qw_keys(counts))
     return out
 
 
@@ -1177,13 +1221,31 @@ def w1_belonging_intervention(w):
             "W1_done_high_aff": eff(hi_aff, done, done.std()), "W1_done_low_aff": eff(~hi_aff, done, done.std())}
 
 
+N1_REPS = 8  # further games per low C for N1_low_mean (D0054), each on its own stream [5403, C x 100, rep]
+
+
 def n1_tipping(w):
     rng = np.random.default_rng(5403)
     shares = {C: W.practice_game(w, C, rng=rng) for C in (0.10, 0.15, 0.20, 0.30, 0.35)}
     out = {f"N1_C{int(C * 100)}": v for C, v in shares.items()}
     out["N1_low"] = max(v for C, v in shares.items() if C <= 0.20)
     out["N1_high"] = min(v for C, v in shares.items() if C >= 0.30)
+    out.update(n1_low_mean(w, shares))
     return out
+
+
+def n1_low_mean(w, shares, reps=None):
+    """N1_low is the largest of three games' final shares (C .10, .15, .20), one game each: a maximum of single noisy
+    games, so about half its variance over spent seeds is the seed's (D0054). N1_low_mean is the mean of the low-C final
+    shares over the same three games and N1_REPS further games per C, each on its own stream (practice_game reads the
+    world and writes nothing, so nothing else moves): the same question, whether a committed minority at or below 20%
+    leaves the convention standing, over 3 (1 + N1_REPS) games instead of a maximum over 3. N1_low_mean_1game is the
+    mean over the three original games alone (the definition's change without the replication)."""
+    reps = N1_REPS if reps is None else reps
+    low = [C for C in shares if C <= 0.20]
+    extra = [W.practice_game(w, C, rng=np.random.default_rng([5403, int(round(C * 100)), r])) for C in low for r in range(reps)]
+    return {"N1_low_mean": float(np.mean([shares[C] for C in low] + extra)),
+            "N1_low_mean_1game": float(np.mean([shares[C] for C in low])), "N1_low_games": len(low) * (1 + reps)}
 
 
 def n2_board(w, pre):
@@ -2086,6 +2148,96 @@ def ps_stop_easy_hard(lg):
             "PS_n_easy_err": int(easy.sum()), "PS_n_hard_err": int(hard.sum()), "PS_item_p_max": float(p_item.max())}
 
 
+# PS_rel (D0055): error-run quitting at the model-relative cut, with forced ends out. The source cut (item p >= .8 easy,
+# <= .3 hard) is unanswerable in the model (no item reaches p .8: PS_n_easy_err is 0), so the readout cuts at the 80th
+# and 20th percentiles of item p over the items (each item in its domain counted once). Classroom data remove forced
+# ends (an error on a completed assignment's last problem) from the risk set before reading stopping; the log tells a
+# quit from a forced end only with QUIT_LOG=1 (D0049). Every step up to the odds ratio is ps_stop_easy_hard's.
+#   PS_rel_or, PS_rel_stop_easy, PS_rel_stop_hard   mathematics only (the source's platform is a mathematics one),
+#        forced ends out: a forced error leaves the risk set, and a stop is a sitting's last attempt that is not forced;
+#        NaN without the quit column
+#   PS_rel_cut_easy, PS_rel_cut_hard, PS_rel_n_easy_err, PS_rel_n_hard_err, PS_rel_n_forced_err   the cuts and counts
+#   PS_rel_*_literal   mathematics only, every error on a sitting's last attempt a stop (the reading without the column)
+#   PS_rel_*_all       every taught domain, forced ends out (the all-domain pool, a rival reading)
+#   PS_rel_quit_log    1 when the log carried the quit column
+PS_REL_Q = (0.2, 0.8)
+
+
+def ps_prep(lg, domains):
+    """ps_stop_easy_hard's steps up to the cut, on the given domains: sittings, error runs, item p, and (with the quit
+    column) forced ends: a sitting's last attempt that is not a quit."""
+    m = np.isin(lg["domain"], list(domains)) & (lg["day"] < W.SCHOOL_DAYS)
+    who, day, dom = lg["learner"][m].astype(np.int64), lg["day"][m].astype(np.int64), lg["domain"][m].astype(np.int64)
+    item, y = lg["item"][m].astype(np.int64), lg["correct"][m].astype(bool)
+    o = np.lexsort((np.arange(len(who)), dom, day, who))
+    who, day, dom, item, y = who[o], day[o], dom[o], item[o], y[o]
+    quit = np.asarray(lg["quit"])[m].astype(bool)[o] if "quit" in lg and len(lg["quit"]) == len(lg["learner"]) else None
+    if not len(who):
+        return None
+    new = np.r_[True, (who[1:] != who[:-1]) | (day[1:] != day[:-1]) | (dom[1:] != dom[:-1])]
+    last = np.r_[new[1:], True]
+    pos = np.arange(len(y))
+    err = ~y
+    base = np.where(err, np.where(new, pos - 1, -1), pos)
+    run = pos - np.maximum.accumulate(base)
+    key = item * 64 + dom
+    first = np.unique(np.column_stack([who, key]), axis=0, return_index=True)[1]
+    ks, inv = np.unique(key[first], return_inverse=True)
+    p_item = np.bincount(inv, weights=y[first]) / np.bincount(inv)
+    p = p_item[np.searchsorted(ks, key)]
+    forced = None if quit is None else last & ~quit
+    return dict(who=who, err=err, last=last, run=run, p=p, p_item=p_item, forced=forced)
+
+
+def ps_or(d, easy_cut, hard_cut, forced=None):
+    """ps_stop_easy_hard's Mantel-Haenszel odds ratio and pooled stopping shares at the given cuts; with `forced`, forced
+    errors leave the risk set and a stop is a last attempt that is not forced."""
+    nan = float("nan")
+    err, p, who, run, last = d["err"], d["p"], d["who"], d["run"], d["last"]
+    if forced is not None:
+        err, last = err & ~forced, last & ~forced
+    easy, hard = err & (p >= easy_cut), err & (p <= hard_cut)
+    sel = easy | hard
+    stratum = who[sel] * 3 + np.minimum(run[sel], 3) - 1
+    stop, e = last[sel], easy[sel]
+    su, si = np.unique(stratum, return_inverse=True)
+    cnt = lambda mask: np.bincount(si, weights=mask.astype(float), minlength=len(su))
+    a, b, c, dd = cnt(stop & e), cnt(~stop & e), cnt(stop & ~e), cnt(~stop & ~e)
+    n = a + b + c + dd
+    num, den = (a * dd / np.maximum(n, 1)).sum(), (b * c / np.maximum(n, 1)).sum()
+    return {"or": float(num / den) if den > 0 and num > 0 else nan,
+            "stop_easy": float(last[easy].mean()) if easy.any() else nan,
+            "stop_hard": float(last[hard].mean()) if hard.any() else nan,
+            "n_easy": int(easy.sum()), "n_hard": int(hard.sum())}
+
+
+def ps_rel(lg):
+    """The PS_rel keys (D0055; the block comment above)."""
+    nan = float("nan")
+    out = {}
+    for suffix, domains in (("", (W.MATHS,)), ("_all", W.TAUGHT)):
+        d = ps_prep(lg, domains)
+        if d is None:
+            continue
+        lo, hi = np.quantile(d["p_item"], PS_REL_Q)
+        out[f"PS_rel_cut_easy{suffix}"], out[f"PS_rel_cut_hard{suffix}"] = float(hi), float(lo)
+        if d["forced"] is not None:
+            r = ps_or(d, hi, lo, forced=d["forced"])
+            out[f"PS_rel_n_forced_err{suffix}"] = int((d["err"] & d["forced"]).sum())
+        else:
+            r = {"or": nan, "stop_easy": nan, "stop_hard": nan, "n_easy": 0, "n_hard": 0}
+        out.update({f"PS_rel_or{suffix}": r["or"], f"PS_rel_stop_easy{suffix}": r["stop_easy"],
+                    f"PS_rel_stop_hard{suffix}": r["stop_hard"], f"PS_rel_n_easy_err{suffix}": r["n_easy"],
+                    f"PS_rel_n_hard_err{suffix}": r["n_hard"]})
+        if suffix == "":
+            lit = ps_or(d, hi, lo)
+            out.update({"PS_rel_or_literal": lit["or"], "PS_rel_stop_easy_literal": lit["stop_easy"],
+                        "PS_rel_stop_hard_literal": lit["stop_hard"], "PS_rel_n_easy_err_literal": lit["n_easy"],
+                        "PS_rel_n_hard_err_literal": lit["n_hard"]})
+            out["PS_rel_quit_log"] = int(d["forced"] is not None)
+    return out
+
+
 # ---- EE: the model against the programme's Eedi results ----
 
 def ee_check(w):
@@ -2585,7 +2737,23 @@ def v8_lag_ratios(v8, pre, post):
     nan = float("nan")
     r1, r0, rp = corr(v8["value_end"], pre), corr(v8["value_y2"], pre), corr(v8["value_end"], post)
     return {"V8_lag_Q": float(r1 / r0) if abs(r0) > 1e-12 else nan,
-            "V8_lag_Q_end": float(r1 / rp) if abs(rp) > 1e-12 else nan}
+            "V8_lag_Q_end": float(r1 / rp) if abs(rp) > 1e-12 else nan,
+            **v8_lag_angle(r1, r0)}
+
+
+V8_LAG_CUT = -0.75 * np.pi  # the angle's cut: the ray r1 = r0 < 0, opposite the predicted Q near 1 (angle near pi / 4)
+
+
+def v8_lag_angle(r1, r0):
+    """V8_lag_Q without its pole (D0053). V8_lag_Q = r1 / r0 runs to infinity where r0, value's correlation with the pre-test
+    at the start of year 2, nears 0, as it does where value carries little competence information; over the search's
+    designs that made it the most heavy-tailed statistic and no emulator could fit it. The angle atan2(r1, r0), wrapped to
+    [V8_LAG_CUT, V8_LAG_CUT + 2 pi) as D0041's angles are, is continuous through r0 = 0, and tan of it is r1 / r0 wherever
+    r0 > 0, so a ratio band (q1, q2) on a positive r0 is the band (atan q1, atan q2) on the angle. r1 and r0 are kept as
+    keys. NaN where either is NaN (empty input). Draws nothing."""
+    ok = np.isfinite(r1) and np.isfinite(r0)
+    ang = float((np.arctan2(r1, r0) - V8_LAG_CUT) % (2 * np.pi) + V8_LAG_CUT) if ok else float("nan")
+    return {"V8_lag_Q_angle": ang, "V8_lag_r1": float(r1), "V8_lag_r0": float(r0)}
 
 
 def score(r):
@@ -2839,6 +3007,7 @@ def main():
     r.update(lb_known(w))
     r.update(lc_levels(lg, w))
     r.update(ps_stop_easy_hard(lg))  # easy-vs-hard stopping odds (error-run-quitting)
+    r.update(ps_rel(lg))  # the same at the model-relative cut, forced ends out (D0055; no draw)
     r.update(lf_fluency(lg))
     if HARNESS_IAFM:
         r.update(iafm_stats(lg))

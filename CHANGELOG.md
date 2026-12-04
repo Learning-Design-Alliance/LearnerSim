@@ -51,6 +51,35 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   True on a failed attempt whose quit draw ended the domain's sitting while planned slots remained, so a reader can
   tell a quit from a forced end (the school-day budget). No model output changed (`checks/test_quit_log.py`).
 
+- Report-only keys `M3_qw`, `M3_qw_settled`, `M3_p_mixed`, `M3_coconstruct` and `M3_n_mixed` beside M3_pairs (D0050):
+  the share of mixed pairs settling on the wrong answer, read from the pairs' answers with no draw (the matched readout
+  of M3_pairs' source). No existing output changed (`checks/test_m3_qw.py`); the reference gains the five keys.
+
+- Report-only keys `DC4_vh_near`, `DC4_vh_far`, `DC4_vh_out`, `SC_r_ms` and `SC_r_vh` in every block of
+  `explore_selfconcept.stats` (D0051): DC4 once per reading of whether verbal-history is a near pair, on the domains'
+  names. No existing output changed (`checks/test_dc4_readings.py`).
+
+- Report-only keys `M1_prevail_share` (right / (right + wrong)) and `M1_prevail_logratio` (log((right + .5) /
+  (wrong + .5))) beside M1_prevail_ratio, the same comparison without its pole (D0052). No existing output changed
+  (`checks/test_m1_prevail_bounded.py`); the reference gains the two keys.
+
+- Report-only keys `V8_lag_Q_angle` (atan2(r1, r0), no pole), `V8_lag_r1` and `V8_lag_r0` beside V8_lag_Q (D0053).
+  No existing output changed (`checks/test_v8_lag_angle.py`); the reference gains the three keys.
+
+- Report-only keys `N1_low_mean`, `N1_low_mean_1game` and `N1_low_games` beside N1_low (D0054): the low-C game shares
+  averaged over 27 games on their own streams, in place of a maximum over three. No existing output changed
+  (`checks/test_n1_low_mean.py`); the reference gains the three keys.
+
+- Report-only PS_rel keys (D0055): error-run quitting at the model-relative cut (item p's 80th and 20th percentiles),
+  mathematics only, with forced ends out when the log carries `quit` (QUIT_LOG 1); the literal and all-domain readings
+  beside. No existing output changed (`checks/test_ps_rel.py`); the reference gains the keys present at QUIT_LOG 0.
+
+- Design contrasts at a run's own constants (D0056; `model/evaluator/design_contrast.py`): paired arms on branches of
+  one warm world (practice spacing, retrieval against restudy, mastery-gated correctives, worked examples), each beside
+  its ablation worlds, run after a unit's main run in processes of their own at the unit's OVERRIDE and seed, with the
+  paired standardised difference as keys. The interleaving contrast is refused (a held-out statistic's estimand).
+  Nothing in the main run, the fast tier's reference or any band changes (`checks/test_design_contrast.py`).
+
 ### Changed
 
 - The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
