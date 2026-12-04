@@ -74,6 +74,35 @@ def _angle(num, den, lo):
     return float((np.arctan2(num, den) - lo) % (2 * np.pi) + lo)
 
 
+DC4_SOURCE_NEAR = ((W.MATHS, W.SCIENCE),)  # the near pair the on-age sources measure (Guo et al. 2018: maths, science)
+DC4_VH = (W.VERBAL, W.HISTORY)  # the pair the sources do not settle: reading-writing (Ehm et al. 2013) is near; history is unread
+
+
+def dc4_readings(R):
+    """DC4 (near-pair minus far-pair self-concept r) once per reading of the pair map (D0051), on the domains' names, not
+    world.FAMILY, so a family rival does not move them. DC4_near_minus_far reads world.FAMILY (maths-science and
+    verbal-history near). The on-age sources settle maths-science as near and do not settle verbal-history:
+      DC4_vh_far  near: maths-science; far: the four cross pairs and verbal-history;
+      DC4_vh_out  near: maths-science; far: the four cross pairs; verbal-history in neither;
+      DC4_vh_near near: maths-science and verbal-history; far: the four cross pairs (DC4_near_minus_far under the
+                  default family map).
+    SC_r_ms and SC_r_vh are the two pairs' r. R: the self-concept correlation matrix over T. Draws nothing."""
+    at = {d: T.index(d) for d in T}
+    r = lambda a, b: float(R[at[a], at[b]])
+    pairs = [(T[i], T[j]) for i in range(len(T)) for j in range(i + 1, len(T))]
+    key = lambda a, b: frozenset((a, b))
+    ms = [key(*p) for p in DC4_SOURCE_NEAR]
+    vh = key(*DC4_VH)
+    cross = [p for p in pairs if key(*p) not in ms and key(*p) != vh]
+    rms = float(np.mean([r(*p) for p in DC4_SOURCE_NEAR]))
+    rcross = [r(*p) for p in cross]
+    rvh = r(*DC4_VH)
+    return {"SC_r_ms": rms, "SC_r_vh": rvh,
+            "DC4_vh_far": rms - float(np.mean(rcross + [rvh])),
+            "DC4_vh_out": rms - float(np.mean(rcross)),
+            "DC4_vh_near": float(np.mean([rms, rvh])) - float(np.mean(rcross))}
+
+
 def stats(tests, sc, cls):
     out = {}
     near, far, match, ratio_n, ratio_f = [], [], [], [], []
@@ -94,6 +123,7 @@ def stats(tests, sc, cls):
     far_r = [R[i, j] for i in range(len(T)) for j in range(len(T)) if i < j and T[j] != W.FAMILY[T[i]]]
     out.update({"DC4_near_minus_far": float(np.mean(near_r) - np.mean(far_r)), "SC_r_near": float(np.mean(near_r)),
                 "SC_r_far": float(np.mean(far_r)), "DV1_r_maths_verbal": float(R[T.index(W.MATHS), T.index(W.VERBAL)])})
+    out.update(dc4_readings(R))
     ctx, ind = [], []
     for j in range(len(T)):
         cm = np.array([tests[cls == c, j].mean() for c in cls])

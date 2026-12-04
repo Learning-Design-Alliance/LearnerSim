@@ -55,6 +55,10 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   the share of mixed pairs settling on the wrong answer, read from the pairs' answers with no draw (the matched readout
   of M3_pairs' source). No existing output changed (`checks/test_m3_qw.py`); the reference gains the five keys.
 
+- Report-only keys `DC4_vh_near`, `DC4_vh_far`, `DC4_vh_out`, `SC_r_ms` and `SC_r_vh` in every block of
+  `explore_selfconcept.stats` (D0051): DC4 once per reading of whether verbal-history is a near pair, on the domains'
+  names. No existing output changed (`checks/test_dc4_readings.py`).
+
 ### Changed
 
 - The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
