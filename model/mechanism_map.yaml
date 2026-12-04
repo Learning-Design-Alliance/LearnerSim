@@ -2918,6 +2918,14 @@ constants:
     reason: '(row 222, 19 Nov 2026): diagnostic log of explain events; draws nothing; byte-identical at its default (diag/_row222.py)'
     read_in:
     - attempt
+  QUIT_LOG:
+    owner: infra:harness
+    reason: '(D0048, 4 Dec 2026): log column quit, a failed attempt whose quit ended the sitting; draws nothing; byte-identical
+      at its default (checks/test_quit_log.py)'
+    read_in:
+    - build
+    - attempt
+    - school_day
   ABL_GOALS:
     owner: goals-behaviour
     reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
