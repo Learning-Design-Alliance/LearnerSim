@@ -59,6 +59,10 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   `explore_selfconcept.stats` (D0051): DC4 once per reading of whether verbal-history is a near pair, on the domains'
   names. No existing output changed (`checks/test_dc4_readings.py`).
 
+- Report-only keys `M1_prevail_share` (right / (right + wrong)) and `M1_prevail_logratio` (log((right + .5) /
+  (wrong + .5))) beside M1_prevail_ratio, the same comparison without its pole (D0052). No existing output changed
+  (`checks/test_m1_prevail_bounded.py`); the reference gains the two keys.
+
 ### Changed
 
 - The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
