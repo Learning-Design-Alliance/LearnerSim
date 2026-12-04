@@ -180,7 +180,6 @@ groups:
   - unsourced-constant/FRAG_H
   - unsourced-constant/FRIEND_V
   - unsourced-constant/G9_EV_S
-  - unsourced-constant/G9_NMAX
   - unsourced-constant/GOAL_CORR
   - unsourced-constant/HALF_MAX
   - unsourced-constant/INTF_WG

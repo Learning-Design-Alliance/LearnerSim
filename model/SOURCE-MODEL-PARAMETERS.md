@@ -1,8 +1,8 @@
 # Source-model parameters
 
-The simulator uses some parameters fitted inside other published models: the FSRS spaced-repetition scheduler and
-Pavlik & Anderson's ACT-R memory model, and it names the knowledge-tracing models it compares against (BKT, PFA, iAFM,
-DKVMN, AKT, HawkesKT). A fitted parameter of another model is not an empirical finding, so these are documented here,
+The simulator uses some parameters fitted inside other published models, the FSRS spaced-repetition scheduler's, and
+it names the knowledge-tracing models it compares against (BKT, PFA, iAFM, DKVMN, AKT, HawkesKT). (Pavlik & Anderson's
+ACT-R parameters left world.py with G9's F2 form; `model/diag/g9_memory.py` holds them.) A fitted parameter of another model is not an empirical finding, so these are documented here,
 not in learning-wiki (maintainers' decision, 25 Nov 2026). Each entry in `model/constants.yaml` or
 `model/kt_mechanisms.yaml` that rests on one of them will point here, once the reference field lands, with `wiki: {simulator_doc: model/SOURCE-MODEL-PARAMETERS.md#<name>}`,
 and keeps its own citation beside it. `tools/check_wiki_refs.py` checks that the reference resolves to this file and
@@ -20,11 +20,6 @@ that the name appears in it. When a value or its source changes, change it here 
 | `R401_SD_W17` | 0.5425 | FSRS-6 default parameters (open-spaced-repetition, py-fsrs 6.3.3 and the awesome-fsrs wiki); no DOI | py-fsrs 6.3.3 fsrs/scheduler.py DEFAULT_PARAMETERS l. 32-54 (w17 .5425, w18 .0912, w19 .0658) and _short_term_stability l. 697-714 (S' = S e^(w17 (G - 3 + w18)) S^-w19, clamped at 1 for Hard, Good, Easy); awesome-fsrs wiki "The Algorithm", section FSRS-6 (formula and defaults); srs-benchmark models/fsrs_v6.py stability_short_term and step; read 24 Nov 2026 | FULL |
 | `R401_SD_W18` | 0.0912 | FSRS-6 default parameters (open-spaced-repetition, py-fsrs 6.3.3 and the awesome-fsrs wiki); no DOI | py-fsrs 6.3.3 fsrs/scheduler.py DEFAULT_PARAMETERS l. 32-54 (w17 .5425, w18 .0912, w19 .0658) and _short_term_stability l. 697-714 (S' = S e^(w17 (G - 3 + w18)) S^-w19, clamped at 1 for Hard, Good, Easy); awesome-fsrs wiki "The Algorithm", section FSRS-6 (formula and defaults); srs-benchmark models/fsrs_v6.py stability_short_term and step; read 24 Nov 2026 | FULL |
 | `R401_SD_W19` | 0.0658 | FSRS-6 default parameters (open-spaced-repetition, py-fsrs 6.3.3 and the awesome-fsrs wiki); no DOI | py-fsrs 6.3.3 fsrs/scheduler.py DEFAULT_PARAMETERS l. 32-54 (w17 .5425, w18 .0912, w19 .0658) and _short_term_stability l. 697-714 (S' = S e^(w17 (G - 3 + w18)) S^-w19, clamped at 1 for Hard, Good, Easy); awesome-fsrs wiki "The Algorithm", section FSRS-6 (formula and defaults); srs-benchmark models/fsrs_v6.py stability_short_term and step; read 24 Nov 2026 | FULL |
-| `G9_A` | 0.177 | Pavlik, P. I., & Anderson, J. R. (2005). Practice and forgetting effects on vocabulary memory: an activation-based model of the spacing effect. Cognitive Science, 29(4), 559-586 https://doi.org/10.1207/s15516709cog0000_14 | Table 1, p. 572, 'Experiment' column; Eq. 4 p. 570; h p. 569 | FULL |
-| `G9_C` | 0.217 | Pavlik, P. I., & Anderson, J. R. (2005). Practice and forgetting effects on vocabulary memory: an activation-based model of the spacing effect. Cognitive Science, 29(4), 559-586 https://doi.org/10.1207/s15516709cog0000_14 | Table 1, p. 572, 'Experiment' column; Eq. 4 p. 570; h p. 569 | FULL |
-| `G9_TAU` | -0.704 | Pavlik, P. I., & Anderson, J. R. (2005). Practice and forgetting effects on vocabulary memory: an activation-based model of the spacing effect. Cognitive Science, 29(4), 559-586 https://doi.org/10.1207/s15516709cog0000_14 | Table 1, p. 572, 'Experiment' column; Eq. 4 p. 570; h p. 569 | FULL |
-| `G9_S` | 0.255 | Pavlik, P. I., & Anderson, J. R. (2005). Practice and forgetting effects on vocabulary memory: an activation-based model of the spacing effect. Cognitive Science, 29(4), 559-586 https://doi.org/10.1207/s15516709cog0000_14 | Table 1, p. 572, 'Experiment' column; Eq. 4 p. 570; h p. 569 | FULL |
-| `G9_H` | 0.025 | Pavlik, P. I., & Anderson, J. R. (2005). Practice and forgetting effects on vocabulary memory: an activation-based model of the spacing effect. Cognitive Science, 29(4), 559-586 https://doi.org/10.1207/s15516709cog0000_14 | Table 1, p. 572, 'Experiment' column; Eq. 4 p. 570; h p. 569 | FULL |
 
 ## Knowledge-tracing models (model/kt_mechanisms.yaml)
 

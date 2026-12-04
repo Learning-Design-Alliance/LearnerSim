@@ -1977,9 +1977,6 @@ constants:
     owner: transfer-span
     read_in:
     - attempt
-  TR_COST:
-    owner: transfer-span
-    read_in: []
   SPAN_CASE:
     owner: transfer-span
     read_in:
@@ -3293,42 +3290,12 @@ constants:
       time-scale variants; off at default
     read_in:
     - _g9_f1_event
-  G9_A:
-    owner: memory-forgetting
-    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
-      time-scale variants; off at default
-    read_in: []
-  G9_C:
-    owner: memory-forgetting
-    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
-      time-scale variants; off at default
-    read_in: []
-  G9_TAU:
-    owner: memory-forgetting
-    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
-      time-scale variants; off at default
-    read_in: []
-  G9_S:
-    owner: memory-forgetting
-    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
-      time-scale variants; off at default
-    read_in: []
-  G9_H:
-    owner: memory-forgetting
-    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
-      time-scale variants; off at default
-    read_in: []
   G9_EV_S:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
       time-scale variants; off at default
     read_in:
     - _g9_tick (dead)
-  G9_NMAX:
-    owner: memory-forgetting
-    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
-      time-scale variants; off at default
-    read_in: []
   G9_F1_BLOCK:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
