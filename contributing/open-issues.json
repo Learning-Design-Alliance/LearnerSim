@@ -61,40 +61,21 @@
   {
    "id": "mechanism-rung/spacing",
    "kind": "mechanism-rung",
-   "title": "spacing: from C1 to C2",
+   "title": "spacing: from C2 to C3",
    "labels": [
     "kind:mechanism-rung",
-    "rung:C2"
+    "rung:C3"
    ],
-   "template": "rung-c2-switch-closed-form.yml",
+   "template": "rung-c3-rival-test.yml",
    "entry": {
     "file": "model/mechanisms.yaml",
     "id": "spacing"
    },
-   "rung": "C1",
-   "next_rung": "C2",
-   "focus_score": 1408,
-   "blockers": "C2: no checks.py closed-form case for space() (the success and failure multipliers and R at review at planted h and gap). C3: 1 of 10 constants sourced; SP_G2 and SP_FAIL are judgement and SP_FAIL a suspected compensating constant. C4: S1-S3 (out/audit/c1-drafts-2026-11-24/spacing.md) need a review design with two post-review delays; no such school-maths data are held",
-   "next_step": "a checks.py closed-form case for space(): the success multiplier 1 + SP_G2 gap/(gap + h), the failure multiplier SP_FAIL and no change within a day, at planted h and gap (S1-S3's in-world values); spacing still rides with the memory rivals' flagged band"
-  },
-  {
-   "id": "mechanism-rung/familiarity-recognition",
-   "kind": "mechanism-rung",
-   "title": "familiarity-recognition: from C1 to C2",
-   "labels": [
-    "kind:mechanism-rung",
-    "rung:C2"
-   ],
-   "template": "rung-c2-switch-closed-form.yml",
-   "entry": {
-    "file": "model/mechanisms.yaml",
-    "id": "familiarity-recognition"
-   },
-   "rung": "C1",
-   "next_rung": "C2",
-   "focus_score": 720,
-   "blockers": "C2: no checks.py closed-form case for response.observed on MC (c + (1 - c)(q + (1 - q) FAM_REC f (1 - lure))), the familiarity gains (FAM_G on every attempt, FAM_LESSON) and its slower forgetting (FAM_HALF_X); C4: S2-exp needs an experiment, S3 stem-equivalent pairs at school age (none held); a strand must read state-trace analysis (Dunn 2008) before S1 is registered",
-   "next_step": "checks.py closed-form cases: observed() on MC and CR at planted q, f, lure; one attempt's familiarity gain FAM_G (1 - f) with gen 0 leaving theta; the familiarity floor .5 x peak and the 3x half-life; then the S2-exp world computation of D"
+   "rung": "C2",
+   "next_rung": "C3",
+   "focus_score": 1056,
+   "blockers": "C3: 1 of 10 constants sourced; SP_G2 and SP_FAIL are judgement and SP_FAIL a suspected compensating constant. C4: S1-S3 (out/audit/c1-drafts-2026-11-24/spacing.md) need a review design with two post-review delays; no such school-maths data are held. C2 residual: the closed-form cases are in checks.py SpacingClosedForm (4 Dec 2026); the null space_off is an ablation, with no byte-identity run of i…",
+   "next_step": "C3: a pre-stated fitting rule for SP_G2 and SP_FAIL on spent data (development only), or a source for their sizes; spacing still rides with the memory rivals' flagged band. Done 4 Dec: checks.py SpacingClosedForm (the success multiplier 1 + SP_G2 gap/(gap + h), capped at HALF_MAX, the failure multiplier SP_FAIL, no change within a day or before a first practice, at planted h and gap and at S1-S3'…"
   },
   {
    "id": "mechanism-rung/misconceptions",
@@ -114,6 +95,25 @@
    "focus_score": 700,
    "blockers": "C2: checks.py covers the readout (c4e checks on fires, intuitive_fires, FRAG_H) but has no closed-form case for the change rule (correct_error priority and cue update, SPILL, refutation_lesson, weekly teacher cue); C4: S3 has no target or analysis (Eedi 2024 labels untried), S5 no sized source",
    "next_step": "checks.py closed-form cases for correct_error, SPILL and refutation_lesson on planted fragments; then a study of whether the Eedi 2024 misconception labels link questions (S3) and the item-level KP-a statistic"
+  },
+  {
+   "id": "mechanism-rung/familiarity-recognition",
+   "kind": "mechanism-rung",
+   "title": "familiarity-recognition: from C2 to C3",
+   "labels": [
+    "kind:mechanism-rung",
+    "rung:C3"
+   ],
+   "template": "rung-c3-rival-test.yml",
+   "entry": {
+    "file": "model/mechanisms.yaml",
+    "id": "familiarity-recognition"
+   },
+   "rung": "C2",
+   "next_rung": "C3",
+   "focus_score": 540,
+   "blockers": "C3: FAM_G, FAM_LESSON and FAM_REC are judgement, with no pre-stated fitting rule on spent data; C4: S2-exp needs an experiment, S3 stem-equivalent pairs at school age (none held); a strand must read state-trace analysis (Dunn 2008) before S1 is registered. C2 residual: the closed-form cases are in checks.py FamiliarityClosedForm (4 Dec 2026); the lesson gain FAM_LESSON (1 - f) has no closed-form…",
+   "next_step": "the S2-exp world computation of D (the C1 signature's size, computed before any registration); C3 needs a pre-stated fitting rule for FAM_REC, FAM_G and FAM_LESSON on spent data. Done 4 Dec: checks.py FamiliarityClosedForm (observed() on MC and CR at planted q, f, lure; one attempt's familiarity gain FAM_G (1 - f) with gen 0 leaving theta; the familiarity floor .5 x peak and the 3x half-life; mut…"
   },
   {
    "id": "mechanism-rung/attribution-persistence",
@@ -2955,6 +2955,44 @@
    "drives": 0,
    "load_bearing": false,
    "used_as": "days the class practice game runs (patterns n1_tipping)"
+  },
+  {
+   "id": "unsourced-constant/PRAC_M",
+   "kind": "unsourced-constant",
+   "title": "Source PRAC_M (judgement)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "PRAC_M"
+   },
+   "role": "judgement",
+   "value": "4",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "PRAC_SEL: the number of items nearest the target among which one is drawn (keeps item variety)"
+  },
+  {
+   "id": "unsourced-constant/PRAC_NOISE",
+   "kind": "unsourced-constant",
+   "title": "Source PRAC_NOISE (judgement)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "PRAC_NOISE"
+   },
+   "role": "judgement",
+   "value": "0.5",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "PRAC_SEL: SD (logit) of the teacher's error in estimating a learner's ability, own random stream"
   },
   {
    "id": "unsourced-constant/PROT_BASE",
