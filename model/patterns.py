@@ -1823,6 +1823,11 @@ def v7d_end(lg, w):
     i, k, it = lg["learner"][m].astype(int), lg["comp"][m].astype(int), lg["item"][m].astype(int)
     know = (w.theta[i, k] / L[i, k] >= W.AUTOMATED) & ~w.item_trap[it]
     out = {"SL1_err": float(1 - lg["correct"][m][know].mean()), "SL1_n": int(know.sum())}
+    if W.C4S_DIAG:  # C4S on its source's instrument: the diagnostic outcome (world.C4S_DIAG), thirds included
+        lg = {**lg, "correct": lg["correct_diag"]}
+        md = np.isin(lg["comp"], w.mis_comps) & (lg["day"] >= W.SUMMER_AT) & w.item_trap[lg["item"].astype(int)]
+        md = md & w.item_mc[lg["item"].astype(int)]
+        out["C4S_diag_acc"] = float(lg["correct"][md].mean())
     m = np.isin(lg["comp"], w.mis_comps) & (lg["day"] >= W.SUMMER_AT) & ~lg["correct"] & w.item_trap[lg["item"].astype(int)]
     # (row 251): C4t and C4m count misconception errors only (miserr & ~miserr_elim: the fragment's readout);
     # every C4S key stays on miserr, Eedi's observed option share, where a lure landing is a choice of the
