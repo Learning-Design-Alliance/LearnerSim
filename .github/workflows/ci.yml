@@ -75,6 +75,12 @@ jobs:
         run: python3 -m pip install "$(grep -i '^pyyaml==' model/requirements.txt)"
       - name: Band, target and check edits carry the band-review label (tools/check_band_review.py; D0028)
         run: python3 tools/check_band_review.py
+      - name: No held-out statistic's value enters the repository (tools/check_sealed_values.py; D0047)
+        if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+        run: |
+          python3 checks/sealed_keys.py --self-test
+          python3 tools/check_sealed_values.py --self-test
+          python3 tools/check_sealed_values.py
       - name: Pre-registration committed before any result (tools/check_prereg.py; D0028)
         if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
         run: python3 tools/check_prereg.py

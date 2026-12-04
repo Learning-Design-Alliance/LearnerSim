@@ -81,6 +81,14 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   from the sources that share the simulator's age, measure and time order; D0044's unions across contexts are the
   rivals. TG_ratio goes report-only (no on-age source shares the simulator's design) and leaves the fast targets. No
   statistic changed. Shipped under the maintainer's waiver of 4 Dec 2026, as D0038.
+- Held-out statistics out of the fast tier (D0047; band review
+  `model/reviews/2026-12-04-band-review-held-out-fast-targets.md`). The held-out set is listed in plaintext
+  (`checks/sealed-keys.json`, `checks/sealed_keys.py`). The fast tier's reference drops 101 held-out entries, and
+  `checks/fast-targets.yaml` and `checks/fast-targets-sd.json` drop 21 held-out statistics each
+  (`tools/seal_reference.py`); IDENTITY, RULE and TARGETS skip held-out keys and print only how many; the plant moves
+  to `SIG_retest_r`, a fitting statistic with the same mechanism. A new CI check refuses any new held-out value
+  (`tools/check_sealed_values.py`, baseline `checks/sealed-baseline.json`). No model output, statistic or band
+  changed; the band registry is unchanged; the removed values remain in git history.
 
 ### Fixed
 

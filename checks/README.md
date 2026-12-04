@@ -18,6 +18,15 @@ for a base change, in a decision record.
 A base change also remeasures the seed SDs (`python3 checks/fast_tier.py --measure-sd`, 16 spent seeds, about
 ten minutes on four cores); until then every miss fails.
 
+**Held-out statistics** (`sealed-keys.json`, in plaintext: names and name prefixes) are scored only at the programme's
+held-out stage, so the fast tier never stores, prints or gates on them (D0047): the reference and
+`fast-targets-sd.json` hold none of them, IDENTITY compares the run with their entries dropped (`sealed_keys.py`),
+RULE and TARGETS skip any listed as a fast target and print how many they skipped, and a plant on one prints its
+verdict alone. `tools/check_sealed_values.py` (CI) refuses any new held-out name within 80 characters of a number, and
+any held-out key holding a number in JSON or YAML, against the hits that predate it (`sealed-baseline.json`); it
+prints the path, the lines and the name, never the value. A new held-out set replaces `sealed-keys.json`; then
+`python3 tools/seal_reference.py` drops its keys from the fast tier's files.
+
 Everything the fast tier reads is development evidence: the fast world is small, one seed, and its targets are the
 ones it passes on the reference. A nightly full run and sealed validation are separate (not built yet).
 
