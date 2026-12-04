@@ -128,28 +128,28 @@
   "age_provenance": "repo"
  },
  "C4S_bottom": {
-  "band": ".15–.41; .45–.77 (CORRECTED); ≥ .15",
-  "source": "Eedi M4 (PR l.83, l.557, l.2606–2635)",
+  "band": ".23–.44",
+  "source": "Eedi NeurIPS 2020 Education Challenge data (Wang et al., 2020; CC BY-NC-ND 4.0), ages 8.0-11.99, aggregates computed by the programme; data not redistributed",
   "source_age": "English pupils, median age 13",
   "instrument": "Obs (MC)",
-  "match": "PART",
-  "age_provenance": "repo"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "C4S_top": {
-  "band": ".15–.41; .45–.77 (CORRECTED); ≥ .15",
-  "source": "Eedi M4 (PR l.83, l.557, l.2606–2635)",
+  "band": ".60–.78",
+  "source": "Eedi NeurIPS 2020 Education Challenge data (Wang et al., 2020; CC BY-NC-ND 4.0), ages 8.0-11.99, aggregates computed by the programme; data not redistributed",
   "source_age": "English pupils, median age 13",
   "instrument": "Obs (MC)",
-  "match": "PART",
-  "age_provenance": "repo"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "C4S_gap": {
-  "band": ".15–.41; .45–.77 (CORRECTED); ≥ .15",
-  "source": "Eedi M4 (PR l.83, l.557, l.2606–2635)",
+  "band": ".26–.44",
+  "source": "Eedi NeurIPS 2020 Education Challenge data (Wang et al., 2020; CC BY-NC-ND 4.0), ages 8.0-11.99, aggregates computed by the programme; data not redistributed",
   "source_age": "English pupils, median age 13",
   "instrument": "Obs (MC)",
-  "match": "PART",
-  "age_provenance": "repo"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "D1_trap": {
   "band": ".10–.40; .00–.15",
@@ -320,20 +320,20 @@
   "age_provenance": "repo"
  },
  "PH_intrusive": {
-  "band": "< 0; > 0",
-  "source": "Patall et al. 2008; Pomerantz et al. 2007 (PR l.125)",
+  "band": "−.40–−.10",
+  "source": "Moroni et al. 2015, Tables 1-2 (partials computed from Table 1)",
   "source_age": "pooled; grades 1–6 stratum +.06, middle school negative",
   "instrument": "SR + G/T",
-  "match": "PART",
-  "age_provenance": "repo"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "PH_supportive": {
-  "band": "< 0; > 0",
-  "source": "Patall et al. 2008; Pomerantz et al. 2007 (PR l.125)",
+  "band": ".05–.35",
+  "source": "Moroni et al. 2015, Tables 1-2 (partials computed from Table 1)",
   "source_age": "pooled; grades 1–6 stratum +.06, middle school negative",
   "instrument": "SR + G/T",
-  "match": "PART",
-  "age_provenance": "repo"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "B1_test": {
   "band": ".05–.30",
@@ -528,12 +528,12 @@
   "age_provenance": "verified (out/audit/target-ages-verified.md)"
  },
  "KPb_before": {
-  "band": ".60–.80; .55–.75; .40–.60; .40–.60",
-  "source": "Bao & Redish 2006 (PR l.241, restated l.2080–2120)",
+  "band": ".60–.95",
+  "source": "Steinle & Stacey 2003, Fig. 3; Falkner, Levi & Carpenter 1999, Table 1 (intuitive answer share .83-.93, grades 3-5); Alibali 1999",
   "source_age": "introductory university physics (FCI)",
   "instrument": "T",
-  "match": "OFF",
-  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+  "match": "PART",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was verified (out/audit/target-ages-verified.md)"
  },
  "KPbT_strong": {
   "band": ".60–.80; .55–.75; .40–.60; .40–.60",
@@ -560,20 +560,20 @@
   "age_provenance": "verified (out/audit/target-ages-verified.md)"
  },
  "KPc_l1": {
-  "band": ".70–.85; 3–5",
-  "source": "Bao & Redish 2006 (PR l.242)",
+  "band": ".55–.85",
+  "source": "Steinle & Stacey 2003, Fig. 3 (grades 4-6, density reconstructed)",
   "source_age": "as KP-b",
   "instrument": "T",
-  "match": "OFF",
-  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was verified (out/audit/target-ages-verified.md)"
  },
  "KPc_ratio": {
-  "band": ".70–.85; 3–5",
-  "source": "Bao & Redish 2006 (PR l.242)",
+  "band": "1.3–5",
+  "source": "Steinle & Stacey 2003, Fig. 3 (grades 4-6, density reconstructed)",
   "source_age": "as KP-b",
   "instrument": "T",
-  "match": "OFF",
-  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was verified (out/audit/target-ages-verified.md)"
  },
  "KPg_gap": {
   "band": "≥ .15",
@@ -632,12 +632,12 @@
   "age_provenance": "repo"
  },
  "V8E_ach_to_value": {
-  "band": ".09–.14",
-  "source": "K25: Garon-Carrier 2016 Fig. 2; Vu 2024 (PR l.2473, l.3199)",
+  "band": ".02–.16",
+  "source": "Lichtenfeld 2023 Tables 4, S5; Garon-Carrier et al. 2016",
   "source_age": "Quebec grades 1–4 (about 7–10); Vu meta pooled",
   "instrument": "T + SR",
-  "match": "PART",
-  "age_provenance": "repo"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "V8E2_r_sc_pre": {
   "band": ".27–.44",
@@ -656,20 +656,20 @@
   "age_provenance": "verified (reviews/2026-11-03-g2-rvaluepre-blind-target-review.md)"
  },
  "V8E5_effort_on_value_given_sc": {
-  "band": ".25–.45",
-  "source": "Guo 2016, single study (PR l.2927; `RV/2026-11-01-v8e4-draft-registration.md:73`)",
+  "band": ".20–.47",
+  "source": "Putwain 2019 Table 3 (derived)",
   "source_age": "Grade 9 (about 15)",
   "instrument": "SR",
-  "match": "OFF",
-  "age_provenance": "repo"
+  "match": "PART",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "V8E_r_effort_pre": {
-  "band": ".25–.35",
-  "source": "K25: Lei 2018 meta",
+  "band": ".05–.45",
+  "source": "Furrer & Skinner 2003 Table 2 (r .33, n 251, marks); Putwain et al. 2019 Table 3 (.16, .07 latent)",
   "source_age": "pooled",
   "instrument": "SR + T/G",
-  "match": "PART",
-  "age_provenance": "repo"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "V8F_TE1_r_effort_score": {
   "band": ".05–.30",
@@ -752,12 +752,12 @@
   "age_provenance": "repo"
  },
  "BF1_context": {
-  "band": "−.35 to −.10",
-  "source": "Fang et al. 2018; Marsh & Hau 2003 (Lit `K14…md:298`)",
+  "band": "−.30–−.12",
+  "source": "Fang et al. 2018, Table 1 (re-pooled); Guo et al. 2018",
   "source_age": "pooled; Marsh & Hau age 15; \"at primary age about 0.2\"",
   "instrument": "T/G + SR",
-  "match": "PART",
-  "age_provenance": "repo"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "BF2_ratio": {
   "band": "−.70 to −.25",
@@ -768,36 +768,36 @@
   "age_provenance": "repo"
  },
  "RE1": {
-  "band": ".08–.20",
-  "source": "Wu et al. 2021 meta; Marsh et al. 2024 (Lit `K14…md:300`)",
+  "band": ".12–.30",
+  "source": "Wu et al. 2021 childhood stratum; Weidinger, Steinmayr & Spinath 2019 Table 2; Guay, Marsh & Boivin 2003 Tables 1-2 (grades 3-5 cells, derived)",
   "source_age": "pooled; Marsh 2024 ages 11–12 to 15–16",
   "instrument": "T/G + SR",
-  "match": "PART",
-  "age_provenance": "repo"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "RE4_coef": {
-  "band": ".35–.65; .55–.80",
-  "source": "Marsh et al. 2024 Table 2 (Lit `K14…md:303`)",
+  "band": ".35–.65",
+  "source": "Weidinger 2019 Table 2 (derived); Guay 2003",
   "source_age": "ages 11–12 to 15–16 (\"younger children are less stable, so the lower ends apply\")",
   "instrument": "SR",
-  "match": "OFF",
-  "age_provenance": "repo"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "RE4_r": {
-  "band": ".35–.65; .55–.80",
-  "source": "Marsh et al. 2024 Table 2 (Lit `K14…md:303`)",
+  "band": ".47–.80",
+  "source": "Weidinger 2019; Wigfield et al. 1997 Table 4; Guay 2003 Table 1",
   "source_age": "ages 11–12 to 15–16 (\"younger children are less stable, so the lower ends apply\")",
   "instrument": "SR",
-  "match": "OFF",
-  "age_provenance": "repo"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "RE2": {
-  "band": ".03–.13",
-  "source": "Wu 2021; Valentine et al. 2004; Marsh 2024 (Lit `K14…md:301`)",
+  "band": ".03–.20",
+  "source": "Wu et al. 2021 childhood stratum and measure moderator; Weidinger 2019 Table 2; Guay 2003 Tables 1-2",
   "source_age": "pooled; Valentine age < 11 stratum .09–.11",
   "instrument": "T/G + SR",
-  "match": "PART",
-  "age_provenance": "repo"
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "P2-SC": {
   "band": "−.05–.25",
@@ -886,5 +886,13 @@
   "instrument": "T",
   "match": "ON",
   "age_provenance": "repo"
+ },
+ "AT2_r": {
+  "band": ".30–.65",
+  "source": "Marsh, Cairns, Relich, Barnes & Debus 1984, Table 4 p. 20 (248 fifth graders)",
+  "source_age": "fifth graders",
+  "instrument": "SR",
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md)"
  }
 }

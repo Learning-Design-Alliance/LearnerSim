@@ -5,7 +5,8 @@ entries:
   pattern: TG
   clauses:
   - id: dir
-    text: Inventing with contrasting cases before being told yields more transfer to ratio-structure problems than tell-and-practice.
+    text: 'Inventing with contrasting cases before being told and tell-and-practice yield far transfer within a ratio of .5 to
+      2.6 of each other (two-sided: adjacent on-age evidence points the other way, problem-solving first .70 of instruction first).'
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -114,7 +115,7 @@ entries:
              under '
       at: '2026-11-10'
   - id: size
-    text: The invent-to-tell transfer ratio is at least 1.8.
+    text: The invent-to-tell transfer ratio is 0.5 to 2.6.
     grade: hazy
     reconciled: 'one step apart: the weaker'
     band_adequacy: adequate
@@ -199,8 +200,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - 1.8
-  - .inf
+  - 0.5
+  - 2.6
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -217,6 +218,9 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL (author manuscript, "in press"; not the typeset JEP 103(4) pages)
+    band_review_2026_12_03:
+      citation: Ashman, Kalyuga & Sweller 2020 Tables 4, 6; DeCaro & Rittle-Johnson 2012; Schwartz et al. 2011
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: grade 8
@@ -1234,6 +1238,10 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL for Putwain 2019; TIMSS component not read (not established)
+    band_review_2026_12_03:
+      citation: Putwain et al. 2019 Table 3 (now read)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: band unchanged
   wiki: {pending: ingest}
   estimand:
     population_age: about age 10
@@ -1383,7 +1391,7 @@ entries:
   pattern: V8F calibration
   clauses:
   - id: dir
-    text: The direct value coefficient is not clearly positive (between -.10 and +.06).
+    text: The direct value coefficient is about zero to small positive (between -.07 and +.14).
     grade: hazy
     reconciled: 'one step apart: the weaker'
     band_adequacy: admits-null
@@ -1558,8 +1566,8 @@ entries:
       superseded_because: blind, but its pair was graded with model values seen, so the clause could not go in force; the
         clause takes the clean re-grade pair whole
   band:
-  - -0.1
-  - 0.06
+  - -0.07
+  - 0.14
   band_from: targets.V8F_CALIB
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -1574,6 +1582,9 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL for Putwain 2019, Guo 2016 and Penk & Richter 2017 (read 10 Nov from David's PDF)
+    band_review_2026_12_03:
+      citation: Putwain 2019 Table 3 (derived); Lichtenfeld et al. 2023 Table S5
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: England Year 6 (10–11); German Grade 9
@@ -1760,7 +1771,7 @@ entries:
     decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
     counterfactual_print: true
   - id: size
-    text: The standardised path from value to effort given self-concept is .25 to .45.
+    text: The standardised path from value to effort given self-concept is .20 to .47.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -1793,8 +1804,8 @@ entries:
     decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
     counterfactual_print: true
   band:
-  - 0.25
-  - 0.45
+  - 0.2
+  - 0.47
   band_from: targets.V8F_CALIB
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -1808,6 +1819,9 @@ entries:
     read_level: FULL
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+    band_review_2026_12_03:
+      citation: Putwain 2019 Table 3 (derived)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: 1,978 students with active parental consent (abstract states 1,868 participants; the paper does not reconcile
@@ -1866,7 +1880,7 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: 'OFF'
+  age_status: PART
   age_note: Grade 9 (about 15)
   discriminating:
     value: 'no'
@@ -2844,7 +2858,7 @@ entries:
              under '
       at: '2026-11-10'
   - id: size
-    text: The standardised cross-lagged path from achievement to later value is .09 to .14.
+    text: The standardised cross-lagged path from achievement to later value is .02 to .16.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -2925,8 +2939,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - 0.09
-  - 0.14
+  - 0.02
+  - 0.16
   band_from: targets.V8F_CALIB
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -2938,6 +2952,9 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     reviewed_in: reviews/2026-11-04-value-family-reliabilities-blind.md
+    band_review_2026_12_03:
+      citation: Lichtenfeld 2023 Tables 4, S5; Garon-Carrier et al. 2016
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: Quebec Longitudinal Study of Child Development, representative birth cohort (born 1997-98); analysed 1323-1478;
@@ -2986,7 +3003,7 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: PART
+  age_status: 'ON'
   age_note: Quebec grades 1–4 (about 7–10); Vu meta pooled
   discriminating:
     value: 'no'
@@ -3561,7 +3578,8 @@ entries:
       superseded_because: 'graded with model values seen: literature notes quote simulator constants, derived model values
         or model output (K25 scope, K40, K42, K41, K18, K22 scope lines)'
   - id: size
-    text: The correlation of self-reported effort with prior achievement is .25 to .35.
+    text: 'The correlation of self-reported effort with prior achievement is .05 to .45 (the two on-age sources disagree by measure:
+      Putwain''s engagement scale is skewed; Furrer''s marks are concurrent).'
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -3672,8 +3690,8 @@ entries:
              under '
       at: '2026-11-10'
   band:
-  - 0.25
-  - 0.35
+  - 0.05
+  - 0.45
   band_from: targets.V8F_CALIB
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -3685,6 +3703,9 @@ entries:
     read_level: FULL
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+    band_review_2026_12_03:
+      citation: Furrer & Skinner 2003 Table 2 (r .33, n 251, marks); Putwain et al. 2019 Table 3 (.16, .07 latent)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: pooled
@@ -3729,7 +3750,7 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: PART
+  age_status: 'ON'
   age_note: pooled
   discriminating:
     value: 'no'
@@ -4711,7 +4732,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The 1-year stability of latent value is .43 to .80.
+    text: The 1-year stability of latent value is .33 to .78.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -4870,8 +4891,8 @@ entries:
              under '
       at: '2026-11-10'
   band:
-  - 0.43
-  - 0.8
+  - 0.33
+  - 0.78
   band_from: targets.V8F_CALIB
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -4905,6 +4926,9 @@ entries:
         5.2.
     citation_pointer_before: VS9 band (pooled over ages 8-12; its source list is not in the files read); Arens, Schmidt &
       Preckel 2019 for V8F_H's point (.559)
+    band_review_2026_12_03:
+      citation: Wigfield 1997 Table 4; Lichtenfeld 2023; Paschke 2025
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: band pooled over ages 8-12; Arens point at ages about 11-15 (end of Grades 5-9)

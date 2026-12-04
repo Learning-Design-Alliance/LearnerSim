@@ -60,6 +60,13 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   (`LICENSE-CC-BY-4.0`); code stays MIT.
 - The E3 smoke check is named by its role: `checks/estimator_smoke.py`, reading the current estimator from
   `checks/state-estimator.yaml`. `checks/e3_smoke.py` still runs it, with the same output. No model output changed.
+- On-age bands for 39 existing target rows (D0044; band review `model/reviews/2026-12-04-band-review-existing-rows.md`,
+  written from the sources by reviewers who saw no model value): bands move on 29 rows and `age_status` on 17, in the
+  registry and in `targets.py`; M3_right_hub's sign band, which could not fail, becomes a magnitude band; clause texts
+  that described a quantity the code does not compute are corrected; grades stay as reconciled. The C4S bands are
+  aggregates of the Eedi NeurIPS 2020 data (Wang et al., 2020; CC BY-NC-ND 4.0, not redistributed). No statistic
+  changed; the reference's stored pattern verdicts against these bands do (D0044). Shipped under the maintainer's
+  waiver of 4 Dec 2026, as D0038.
 
 ### Fixed
 

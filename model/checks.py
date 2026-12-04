@@ -2743,7 +2743,7 @@ class ScoredOn(unittest.TestCase):
         import yaml
         for mod in (F1, H):
             for k, b in mod.DC_ROWS_RESTATED.items():
-                self.assertEqual(tuple(b), T.SCORED_ON[k]["band"], (mod.__name__, k))
+                self.assertEqual(tuple(b), T.SCORED_ON[k].get("registered", T.SCORED_ON[k]["band"]), (mod.__name__, k))
                 self.assertEqual(T.SCORED_ON[k]["readout"], f"year1.latent.{k}")
         self.assertEqual(T.SCORED_ON["V8E_r_value_pre"]["readout"], T.STAGED_PATH_1["deciding_key"]["V8E_r_value_pre"])
         self.assertEqual(T.SCORED_ON["V8E_r_value_pre"]["band"], tuple(T.STAGED_AUDIT_VALUE["V8E_r_value_pre"]["band"]))
@@ -2754,7 +2754,7 @@ class ScoredOn(unittest.TestCase):
         # the emulator's band for each row is SCORED_ON's, keyed by the readout it is read on
         fc = json.loads((Path(__file__).parent / "emulator" / "fit-config.json").read_text())["rows"]
         for k, v in T.SCORED_ON.items():
-            self.assertEqual(tuple(fc[k]["band_last_registration"]), v["band"], k)
+            self.assertEqual(tuple(fc[k]["band_last_registration"]), v.get("registered", v["band"]), k)
             key = v["readout"].rsplit(".", 1)[-1] if v["source"] == "selfconcept" else v["readout"]
             self.assertEqual(fc[k].get("readout_key", k), key, k)
 
