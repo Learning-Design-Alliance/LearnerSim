@@ -63,6 +63,13 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   (wrong + .5))) beside M1_prevail_ratio, the same comparison without its pole (D0052). No existing output changed
   (`checks/test_m1_prevail_bounded.py`); the reference gains the two keys.
 
+- Report-only keys `V8_lag_Q_angle` (atan2(r1, r0), no pole), `V8_lag_r1` and `V8_lag_r0` beside V8_lag_Q (D0053).
+  No existing output changed (`checks/test_v8_lag_angle.py`); the reference gains the three keys.
+
+- Report-only keys `N1_low_mean`, `N1_low_mean_1game` and `N1_low_games` beside N1_low (D0054): the low-C game shares
+  averaged over 27 games on their own streams, in place of a maximum over three. No existing output changed
+  (`checks/test_n1_low_mean.py`); the reference gains the three keys.
+
 ### Changed
 
 - The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by

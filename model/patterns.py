@@ -1221,13 +1221,31 @@ def w1_belonging_intervention(w):
             "W1_done_high_aff": eff(hi_aff, done, done.std()), "W1_done_low_aff": eff(~hi_aff, done, done.std())}
 
 
+N1_REPS = 8  # further games per low C for N1_low_mean (D0054), each on its own stream [5403, C x 100, rep]
+
+
 def n1_tipping(w):
     rng = np.random.default_rng(5403)
     shares = {C: W.practice_game(w, C, rng=rng) for C in (0.10, 0.15, 0.20, 0.30, 0.35)}
     out = {f"N1_C{int(C * 100)}": v for C, v in shares.items()}
     out["N1_low"] = max(v for C, v in shares.items() if C <= 0.20)
     out["N1_high"] = min(v for C, v in shares.items() if C >= 0.30)
+    out.update(n1_low_mean(w, shares))
     return out
+
+
+def n1_low_mean(w, shares, reps=None):
+    """N1_low is the largest of three games' final shares (C .10, .15, .20), one game each: a maximum of single noisy
+    games, so about half its variance over spent seeds is the seed's (D0054). N1_low_mean is the mean of the low-C final
+    shares over the same three games and N1_REPS further games per C, each on its own stream (practice_game reads the
+    world and writes nothing, so nothing else moves): the same question, whether a committed minority at or below 20%
+    leaves the convention standing, over 3 (1 + N1_REPS) games instead of a maximum over 3. N1_low_mean_1game is the
+    mean over the three original games alone (the definition's change without the replication)."""
+    reps = N1_REPS if reps is None else reps
+    low = [C for C in shares if C <= 0.20]
+    extra = [W.practice_game(w, C, rng=np.random.default_rng([5403, int(round(C * 100)), r])) for C in low for r in range(reps)]
+    return {"N1_low_mean": float(np.mean([shares[C] for C in low] + extra)),
+            "N1_low_mean_1game": float(np.mean([shares[C] for C in low])), "N1_low_games": len(low) * (1 + reps)}
 
 
 def n2_board(w, pre):
@@ -2629,7 +2647,23 @@ def v8_lag_ratios(v8, pre, post):
     nan = float("nan")
     r1, r0, rp = corr(v8["value_end"], pre), corr(v8["value_y2"], pre), corr(v8["value_end"], post)
     return {"V8_lag_Q": float(r1 / r0) if abs(r0) > 1e-12 else nan,
-            "V8_lag_Q_end": float(r1 / rp) if abs(rp) > 1e-12 else nan}
+            "V8_lag_Q_end": float(r1 / rp) if abs(rp) > 1e-12 else nan,
+            **v8_lag_angle(r1, r0)}
+
+
+V8_LAG_CUT = -0.75 * np.pi  # the angle's cut: the ray r1 = r0 < 0, opposite the predicted Q near 1 (angle near pi / 4)
+
+
+def v8_lag_angle(r1, r0):
+    """V8_lag_Q without its pole (D0053). V8_lag_Q = r1 / r0 runs to infinity where r0, value's correlation with the pre-test
+    at the start of year 2, nears 0, as it does where value carries little competence information; over the search's
+    designs that made it the most heavy-tailed statistic and no emulator could fit it. The angle atan2(r1, r0), wrapped to
+    [V8_LAG_CUT, V8_LAG_CUT + 2 pi) as D0041's angles are, is continuous through r0 = 0, and tan of it is r1 / r0 wherever
+    r0 > 0, so a ratio band (q1, q2) on a positive r0 is the band (atan q1, atan q2) on the angle. r1 and r0 are kept as
+    keys. NaN where either is NaN (empty input). Draws nothing."""
+    ok = np.isfinite(r1) and np.isfinite(r0)
+    ang = float((np.arctan2(r1, r0) - V8_LAG_CUT) % (2 * np.pi) + V8_LAG_CUT) if ok else float("nan")
+    return {"V8_lag_Q_angle": ang, "V8_lag_r1": float(r1), "V8_lag_r0": float(r0)}
 
 
 def score(r):
