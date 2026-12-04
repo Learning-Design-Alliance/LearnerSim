@@ -28,8 +28,8 @@ GROUPS = [
    "A number in the model, such as how fast memory fades. Some come from published research, some are fitted to findings, "
    "and some are the modelers' best judgment.",
    "Each setting has one of four roles: sourced (a published value), fitted (calibrated to targets), judgment, or "
-   "structural (it fixes the model's form or units). Version 1 has 583: 48 sourced, 63 fitted, 295 judgment and 177 "
-   "structural."),
+   "structural (it fixes the model's form or units). The <a href=\"progress.html#settings\">Progress page</a> counts "
+   "them by role."),
   ("base", "Version 1 base",
    "The model as version 1 releases it: its default settings and forms, the way it runs when nothing is changed.", None),
  ]),
@@ -177,7 +177,7 @@ GROUPS = [
    "settings fitted and told apart from rivals, to tested on new data and on a second dataset. Each level needs the ones "
    "below it.",
    "Version 1 calls the levels rungs: none, C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, "
-   "C5 tested, C6 robust. See the <a href=\"status.html\">status page</a>."),
+   "C5 tested, C6 robust. See the <a href=\"progress.html#process-models\">Progress page</a>."),
  ]),
 ]
 IDS = {t[0] for g in GROUPS for t in g[1]}
