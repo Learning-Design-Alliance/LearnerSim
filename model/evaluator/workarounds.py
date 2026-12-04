@@ -119,6 +119,8 @@ def _score(W, w, d, k, delta, a_it, form, fmt, dist, select, raw, options, pool)
     if W.OBS_2PL:
         core = a_it * core
     eta = core + W.ZETA * tau + noise
+    if W.IL_D2:  # world.py test_score's IL_D2 term
+        eta = eta + W.d2_eta_grid(w, k)
     if W.OCC_SD:
         eta = eta + W.OCC_SD * np.random.default_rng([int(w.seed), 9971, int(W.calendar(w.day)), int(d)]).standard_normal(n)[:, None]
     if W.V8E4:
@@ -137,6 +139,11 @@ def _score(W, w, d, k, delta, a_it, form, fmt, dist, select, raw, options, pool)
             ch_k = 1 / (1 + np.exp(np.take_along_axis(w.r231_choice, k, 1) - W.R231_C0))
             p_l = np.where((pos > 0) & in_pool[kl], w.sim[kl] * ch_k, 0.0)
             p_r = np.where((pos < W.PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)], w.sim[k] * ch_k, 0.0)
+        elif W.IL_D1:  # world.py test_score's IL_D1 branch
+            p_l = np.where((pos > 0) & in_pool[kl],
+                           w.sim[kl] / (1 + np.exp(np.take_along_axis(w.discrim, kl, 1) - W.D1_C0)), 0.0)
+            p_r = np.where((pos < W.PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)],
+                           w.sim[k] / (1 + np.exp(np.take_along_axis(w.discrim, k, 1) - W.D1_C0)), 0.0)
         else:
             p_l = np.where((pos > 0) & in_pool[kl], w.sim[kl] / (1 + np.exp(np.take_along_axis(w.discrim, kl, 1))), 0.0)
             p_r = np.where((pos < W.PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)],

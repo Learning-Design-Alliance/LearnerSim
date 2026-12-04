@@ -763,6 +763,22 @@ SIM_MAX, DISC_G, DISC_ERR = 0.6, 0.08, 2.0
 # Row 231's rival form, 'learned choice' (default off; diag/row230_il_b5_decomp.py): the choice of an uncued item's
 # component is that component's own learned skill, gained only on a correct choice, by the known state.
 R231, R231_G, R231_C0 = 0, 0.08, 0.0
+# IL_D1, strategy choice separated from execution with discrimination learned from juxtaposition (default off = the
+# release; the strategy-choice account, Taylor & Rohrer 2010, Rohrer 2012, Birnbaum et al. 2013). On:
+# the similarity draw is rescaled to U(0, D1_SIM_MAX) (the same draw), an uncued item calls up a neighbour's procedure
+# with chance sim x sigmoid(D1_C0 - discrimination) per side (ceiling .5 for the most similar kinds at D1_C0 0), and
+# discrimination grows only on an uncued choice whose previous attempt that day was on a different component
+# (juxtaposition, Birnbaum et al. 2013), by D1_G (1 + DISC_ERR confused). Execution is unchanged: blocked practice
+# trains it under the cue. D1_G .092 is set by formula from Taylor & Rohrer (2010) Fig. 2B (discrimination errors 46%
+# blocked, 10% interleaved): one session of 11 interleaved problems on each of three kinds at similarity 1 takes the mean
+# confusion chance to 10/46 of its start (expected over random orders, Monte Carlo of this rule alone, 4,000 orders);
+# no simulator reading set it.
+IL_D1, D1_C0, D1_SIM_MAX, D1_G = 0, 0.0, 1.0, 0.092
+# IL_D2, sequential attention (Carvalho & Goldstone 2014, 2017; D2): commonality per learner and component grows by
+# D2_G (1 - r) on each attempt whose previous attempt that day was on the same component, and adds D2_B r (1 - s) logits
+# to the component's execution, s its larger neighbour similarity on [0, 1] (blocking helps most for dissimilar kinds).
+# Default off. D2_G and D2_B are not sourced (no source gives them); the values are stated, not fitted.
+IL_D2, D2_G, D2_B = 0, 0.1, 0.5
 NOTICE_K, NOTICE_0, RE_C = 8.0, 2.0, 1.0  # v6a2
 # v6b: attribution and persistence (set before any v6b run)
 STYLE_GEN, STYLE_DOM, AB0, EF0, EX0, SSB = 0.3, 0.8, -1.0, 0.0, -0.5, 0.5
@@ -1550,6 +1566,12 @@ def build(seed: int = 0) -> World:
     w.r231_choice = np.zeros((n, K))  # row 231: each component's learned choice (read only under R231)
     w.sim = rng.uniform(0, R101_SIM_MAX if R101 else SIM_MAX, size=K)
     w.sim[PER_DOMAIN - 1::PER_DOMAIN] = 0.0
+    if IL_D1:  # the same draw, rescaled (R101 and IL_D1 are not combined)
+        assert not R101, "IL_D1 and R101 both rescale similarity"
+        w.sim = w.sim * (D1_SIM_MAX / SIM_MAX)
+    w.il_prev_k = np.full(n, -1, np.int64)  # IL_D1 / IL_D2: each learner's last attempted component and its day
+    w.il_prev_cal = np.full(n, -999, np.int64)
+    w.d2_r = np.zeros((n, K))  # IL_D2: commonality per learner and component (read only under IL_D2)
     applied = ~w.item_mc & (item_comp >= 0) & (rng.random(n_items) < APPLY_SHARE)
     w.item_dist = np.where(applied, rng.uniform(0.1, 0.5, size=n_items), 0.0)
     w.item_level = np.where(item_comp < 0, -1, np.where(w.item_mc, 0, np.where(applied, 2, 1)))
@@ -2837,6 +2859,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             over = over + red
         eta = (item_eta_v(w, ability(level), item, var) - drop + mem + w.idio[idx, item] + ZETA * tau + v8e4_es(w, idx, d) - GAMMA_R * over
                + 0.5 * assist + boost)
+        if IL_D2:
+            eta = eta + np.where(is_short, d2_eta(w, idx, k_c), 0.0)
         q = notice * respond(logistic_resp(eta), kn)
         return RSP.observed(q, mc, fam_f), over, q
 
@@ -2932,12 +2956,26 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         ch_c = 1 / (1 + np.exp(w.r231_choice[idx, k_c] - R231_C0))
         p_l = np.where(has_l, w.sim[kl] * ch_c, 0.0)
         p_r = np.where(has_r, w.sim[k_c] * ch_c, 0.0)
+    elif IL_D1:
+        p_l = np.where(has_l, w.sim[kl] / (1 + np.exp(w.discrim[idx, kl] - D1_C0)), 0.0)
+        p_r = np.where(has_r, w.sim[k_c] / (1 + np.exp(w.discrim[idx, k_c] - D1_C0)), 0.0)
     else:
         p_l = np.where(has_l, w.sim[kl] / (1 + np.exp(w.discrim[idx, kl])), 0.0)
         p_r = np.where(has_r, w.sim[k_c] / (1 + np.exp(w.discrim[idx, k_c])), 0.0)
     confused = w.rng.random(n) < 1 - (1 - p_l) * (1 - p_r)
     p = np.where(confused, RSP.floor(mc), p)
     inc = (R101_DISC_G if R101 else DISC_G) * (1 + DISC_ERR * confused)
+    if IL_D1 or IL_D2:  # draw-free: the learner's previous attempt today, then this one becomes it
+        prev_k, prev_today = w.il_prev_k[idx], w.il_prev_cal[idx] == cal
+        if IL_D1:  # juxtaposition: only a choice that follows a different component today trains discrimination
+            inc = D1_G * (1 + DISC_ERR * confused) * (prev_today & (prev_k >= 0) & (prev_k != k_c))
+        if IL_D2 and learn:  # a same-kind run builds the component's commonality
+            run_ = is_short & prev_today & (prev_k == k_c)
+            r0 = w.d2_r[idx[run_], k_c[run_]]
+            w.d2_r[idx[run_], k_c[run_]] = r0 + D2_G * (1 - r0)
+        if learn:
+            w.il_prev_k[idx] = np.where(is_short, k_c, -1)
+            w.il_prev_cal[idx] = cal
     if R231:  # learned only from a correct choice, by the known state before the attempt (no gain from a confusion)
         inc = np.where(confused, 0.0, R231_G * kn)
     if learn and not GUESS_NO_RETRIEVAL:  # with the switch the increments wait until gaming etc. are known (below)
@@ -4018,6 +4056,8 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     if OBS_2PL:
         core = a_it * core
     eta = core + ZETA * tau + noise
+    if IL_D2:
+        eta = eta + d2_eta_grid(w, k)
     if OCC_SD:  # the sitting's occasion state: own stream per learner, day and domain
         oc = calendar(w.day) if occ_cal is None else occ_cal
         eta = eta + OCC_SD * np.random.default_rng([int(w.seed), 9971, int(oc), int(d)]).standard_normal(n)[:, None]
@@ -4037,6 +4077,11 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
             ch_k = 1 / (1 + np.exp(np.take_along_axis(w.r231_choice, k, 1) - R231_C0))
             p_l = np.where((pos > 0) & in_pool[kl], w.sim[kl] * ch_k, 0.0)
             p_r = np.where((pos < PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)], w.sim[k] * ch_k, 0.0)
+        elif IL_D1:
+            p_l = np.where((pos > 0) & in_pool[kl],
+                           w.sim[kl] / (1 + np.exp(np.take_along_axis(w.discrim, kl, 1) - D1_C0)), 0.0)
+            p_r = np.where((pos < PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)],
+                           w.sim[k] / (1 + np.exp(np.take_along_axis(w.discrim, k, 1) - D1_C0)), 0.0)
         else:
             p_l = np.where((pos > 0) & in_pool[kl], w.sim[kl] / (1 + np.exp(np.take_along_axis(w.discrim, kl, 1))), 0.0)
             p_r = np.where((pos < PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)],
@@ -4045,6 +4090,26 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
         p = np.where(confused, RSP.floor(fmt == "mc", options), p)
     y = w.rng.random((n, n_items)) < p
     return (y, k) if raw else y.mean(1)
+
+
+def d2_dissim(w: World, k):
+    """IL_D2: 1 - the component's larger neighbour similarity, on [0, 1]."""
+    k = np.asarray(k)
+    pos = k % PER_DOMAIN
+    top = D1_SIM_MAX if IL_D1 else (R101_SIM_MAX if R101 else SIM_MAX)
+    s_l = np.where(pos > 0, w.sim[np.maximum(k - 1, 0)], 0.0)
+    s_r = np.where(pos < PER_DOMAIN - 1, w.sim[np.minimum(k, K - 1)], 0.0)
+    return 1 - np.maximum(s_l, s_r) / top
+
+
+def d2_eta(w: World, idx, k):
+    """IL_D2: commonality's execution term for learners idx on components k (same length)."""
+    return D2_B * w.d2_r[idx, k] * d2_dissim(w, k)
+
+
+def d2_eta_grid(w: World, k):
+    """IL_D2 on a test grid k (n x items)."""
+    return D2_B * np.take_along_axis(w.d2_r, k, 1) * d2_dissim(w, k)
 
 
 def case_lesson(w: World, idx, k: int, kind: str):
