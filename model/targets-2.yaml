@@ -13795,7 +13795,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The achievement-to-self-concept cross-lagged coefficient lies between .12 and .30.
+    text: The achievement-to-self-concept cross-lagged coefficient lies between .12 and .22.
     grade: soft
     reconciled: agree
     band_adequacy: adequate
@@ -13922,7 +13922,7 @@ entries:
       superseded_because: full-text pass 6 Nov
   band:
   - 0.12
-  - 0.3
+  - 0.22
   band_from: targets.V8F_RE_ROWS
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -13946,6 +13946,10 @@ entries:
       citation: Wu et al. 2021 childhood stratum; Weidinger, Steinmayr & Spinath 2019 Table 2; Guay, Marsh & Boivin 2003 Tables
         1-2 (grades 3-5 cells, derived)
       review: model/reviews/2026-12-04-band-review-existing-rows.md
+    band_review_2026_12_04_context:
+      citation: 'Wu, Guo, Yang, Zhao & Guo 2021, https://doi.org/10.1007/s10648-021-09600-1, Tables 3-4, p. 1767 (childhood stratum)'
+      review: model/reviews/2026-12-04-band-review-context-rows.md
+      note: 'Restricted to Wu''s childhood stratum, whose achievement measures are mostly tests (the simulator reads a test): .18 [.15, .22]. High edge Wu''s CI upper; low edge .12 kept, because Wu''s test-based estimate (.14, all ages) sits below the childhood CI. The teacher-judgement and teacher-grade cells (Guay, Marsh & Boivin 2003; Weidinger, Steinmayr & Spinath 2019) are dropped: judgements include the teacher''s view of the child and inflate the path (Wu''s measure moderator). Rival: D0044''s [.12, .30], centre .20, the union across measures, refused.'
   wiki: {pending: ingest}
   estimand:
     population_age: 'Marsh 2024: PALMA, N = 3370 Bavarian secondary students (50% girls), mean age 11.7 (SD 0.7) at Year 5,
@@ -14032,7 +14036,7 @@ entries:
     reference_reliability: unspecified
     declared_mismatch: unspecified
   age_status: 'ON'
-  age_note: pooled; Marsh 2024 ages 11–12 to 15–16
+  age_note: Wu et al. 2021 childhood stratum
   discriminating:
     value: unspecified
     basis: statistic not in out/discrimination.json (2 Nov base)
@@ -14327,7 +14331,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The self-concept-to-achievement cross-lagged coefficient lies between .03 and .20.
+    text: The self-concept-to-achievement cross-lagged coefficient lies between .03 and .13.
     grade: soft
     reconciled: agree
     band_adequacy: adequate
@@ -14591,7 +14595,7 @@ entries:
       at: '2026-11-10'
   band:
   - 0.03
-  - 0.2
+  - 0.13
   band_from: targets.V8F_RE2
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -14614,6 +14618,10 @@ entries:
     band_review_2026_12_03:
       citation: Wu et al. 2021 childhood stratum and measure moderator; Weidinger 2019 Table 2; Guay 2003 Tables 1-2
       review: model/reviews/2026-12-04-band-review-existing-rows.md
+    band_review_2026_12_04_context:
+      citation: 'Wu et al. 2021, https://doi.org/10.1007/s10648-021-09600-1, Tables 3-4, p. 1767 (childhood stratum)'
+      review: model/reviews/2026-12-04-band-review-context-rows.md
+      note: 'Restricted to Wu''s childhood stratum: .06 [.04, .08]; the band is the one registered before D0044, centre .06. The test-based conversions of the judgement cells (about .10 and .07) fall inside. Rival: D0044''s [.03, .20], centre .09, teacher judgements scaled to tests, refused. The ordering clause RE2 <= RE1 + .03 holds on Wu (by .12) and stays hazy.'
   wiki: {pending: ingest}
   estimand:
     population_age: 'pooled; Valentine age < 11 stratum .09–.11 Full-text update (2026-11-06, Wu et al. 2021, full text, in
@@ -14682,7 +14690,7 @@ entries:
     reference_reliability: unspecified
     declared_mismatch: unspecified
   age_status: 'ON'
-  age_note: pooled; Valentine age < 11 stratum .09–.11
+  age_note: Wu et al. 2021 childhood stratum
   discriminating:
     value: unspecified
     basis: statistic not in out/discrimination.json (2 Nov base)

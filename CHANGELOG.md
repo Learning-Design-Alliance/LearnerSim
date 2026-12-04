@@ -75,6 +75,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   2015 skill-builder data (we acknowledge the ASSISTments TestBed; Heffernan & Heffernan, 2014; research use only, no
   commercial use, data not redistributed). No statistic changed; the reference's stored KP-a verdicts against the new
   band do (D0045). Shipped under the maintainer's waiver of 4 Dec 2026, as D0038.
+- Bands restricted to the simulator's context (D0046; band review `model/reviews/2026-12-04-band-review-context-rows.md`,
+  written from the sources by a reviewer who saw no model value of the rows): RE1 [.12, .22], RE2 [.03, .13],
+  V8E_ach_to_value [−.01, .15], V8E_stab_value [.43, .80], V8E_r_effort_pre [−.02, .22] and BF2_ratio [−.90, −.45] come
+  from the sources that share the simulator's age, measure and time order; D0044's unions across contexts are the
+  rivals. TG_ratio goes report-only (no on-age source shares the simulator's design) and leaves the fast targets. No
+  statistic changed. Shipped under the maintainer's waiver of 4 Dec 2026, as D0038.
 
 ### Fixed
 

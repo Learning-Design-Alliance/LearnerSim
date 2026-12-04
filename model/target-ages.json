@@ -593,11 +593,11 @@
  },
  "V8E_stab_value (VS9)": {
   "band": ".43–.80",
-  "source": "K40 VS9 (PR l.3166)",
-  "source_age": "Germany G2–6, ages 8–12; Garon-Carrier's .31 at 7–8 excluded",
+  "source": "Lichtenfeld et al. 2023; Paschke et al. 2025 (latent estimates)",
+  "source_age": "Germany G2–6, ages 8–12; latent estimates only (Lichtenfeld 2023, Paschke 2025)",
   "instrument": "SR",
   "match": "ON",
-  "age_provenance": "repo"
+  "age_provenance": "band review 2026-12-04, context (D0046; reviews/2026-12-04-band-review-context-rows.md); was repo"
  },
  "V8E_C2_class_support": {
   "band": ".16–.76",
@@ -632,12 +632,12 @@
   "age_provenance": "repo"
  },
  "V8E_ach_to_value": {
-  "band": ".02–.16",
-  "source": "Lichtenfeld 2023 Tables 4, S5; Garon-Carrier et al. 2016",
-  "source_age": "Quebec grades 1–4 (about 7–10); Vu meta pooled",
+  "band": "−.01–.15",
+  "source": "Lichtenfeld et al. 2023 Table S5 (test paths, one-year lag)",
+  "source_age": "Lichtenfeld et al. 2023, ages 8-10, test paths",
   "instrument": "T + SR",
   "match": "ON",
-  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
+  "age_provenance": "band review 2026-12-04, context (D0046; reviews/2026-12-04-band-review-context-rows.md); was band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "V8E2_r_sc_pre": {
   "band": ".27–.44",
@@ -664,12 +664,12 @@
   "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "V8E_r_effort_pre": {
-  "band": ".05–.45",
-  "source": "Furrer & Skinner 2003 Table 2 (r .33, n 251, marks); Putwain et al. 2019 Table 3 (.16, .07 latent)",
-  "source_age": "pooled",
+  "band": "−.02–.22",
+  "source": "Putwain et al. 2019 Table 3 (achievement before engagement; .14, .06 at the readout)",
+  "source_age": "Putwain et al. 2019, Year 6 (about 10)",
   "instrument": "SR + T/G",
   "match": "ON",
-  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
+  "age_provenance": "band review 2026-12-04, context (D0046; reviews/2026-12-04-band-review-context-rows.md); was band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "V8F_TE1_r_effort_score": {
   "band": ".05–.30",
@@ -760,20 +760,20 @@
   "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "BF2_ratio": {
-  "band": "−.70 to −.25",
-  "source": "derived from BF1 and matching paths (Lit `K14…md:299`)",
-  "source_age": "as BF1",
-  "instrument": "—",
-  "match": "PART",
-  "age_provenance": "repo"
+  "band": "−.90 to −.45",
+  "source": "Guo et al. 2018 (grade 4; ratio −.68)",
+  "source_age": "Guo et al. 2018, grade 4 (TIMSS and PIRLS 2011)",
+  "instrument": "T + SR",
+  "match": "ON",
+  "age_provenance": "band review 2026-12-04, context (D0046; reviews/2026-12-04-band-review-context-rows.md); was repo"
  },
  "RE1": {
-  "band": ".12–.30",
-  "source": "Wu et al. 2021 childhood stratum; Weidinger, Steinmayr & Spinath 2019 Table 2; Guay, Marsh & Boivin 2003 Tables 1-2 (grades 3-5 cells, derived)",
-  "source_age": "pooled; Marsh 2024 ages 11–12 to 15–16",
+  "band": ".12–.22",
+  "source": "Wu et al. 2021 childhood stratum, Tables 3-4, p. 1767 (tests mostly; teacher-judgement cells dropped)",
+  "source_age": "Wu et al. 2021 childhood stratum",
   "instrument": "T/G + SR",
   "match": "ON",
-  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
+  "age_provenance": "band review 2026-12-04, context (D0046; reviews/2026-12-04-band-review-context-rows.md); was band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "RE4_coef": {
   "band": ".35–.65",
@@ -792,12 +792,12 @@
   "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "RE2": {
-  "band": ".03–.20",
-  "source": "Wu et al. 2021 childhood stratum and measure moderator; Weidinger 2019 Table 2; Guay 2003 Tables 1-2",
-  "source_age": "pooled; Valentine age < 11 stratum .09–.11",
+  "band": ".03–.13",
+  "source": "Wu et al. 2021 childhood stratum, Tables 3-4, p. 1767",
+  "source_age": "Wu et al. 2021 childhood stratum",
   "instrument": "T/G + SR",
   "match": "ON",
-  "age_provenance": "band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
+  "age_provenance": "band review 2026-12-04, context (D0046; reviews/2026-12-04-band-review-context-rows.md); was band review 2026-12-04 (D0044; reviews/2026-12-04-band-review-existing-rows.md); was repo"
  },
  "P2-SC": {
   "band": "−.05–.25",
