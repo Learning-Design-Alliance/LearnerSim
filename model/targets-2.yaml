@@ -2705,10 +2705,11 @@ entries:
   pattern: M3
   clauses:
   - id: dir
-    text: When the central source is right, revision lowers group error.
+    text: 'When the central source is right, revision lowers group error (structural: only wrong learners can move, so the sign
+      cannot fail).'
     grade: hazy
     reconciled: agree
-    band_adequacy: admits-null
+    band_adequacy: adequate
     band_adequacy_graders:
       reading: admits-null
       how: agree
@@ -2831,9 +2832,23 @@ entries:
       why: 'PLAYBOOK 4.4 as written (David, 10 Nov 2026): a blind grade that named a haze code is hazy; the clause re-reconciled
              under '
       at: '2026-11-10'
+  - id: size
+    text: Meeting a right central answer without reasons, .05 to .75 of wrong learners take it (relative change -.75 to -.05).
+    grade: hazy
+    band_adequacy: adequate
+    role: report-only
+    counterfactual_print: true
+    status: pending-second-grade
+    grades:
+    - graded_by: 'agent:band adoption reviewer, unexposed to any simulated value (model/reviews/2026-12-04-band-review-existing-rows.md)'
+      graded_at: '2026-12-03'
+      blind: true
+      grade: hazy
+      basis: "Metcalfe & Finn 2012, pp. 255-259: children in grades 3-6 corrected .40, .54 and .74 of their errors after labelled feedback; the share of wrong learners who take a right answer offered without reasons is at most that, so .05 to .75"
+    pending: a second blind grade by a grader of another model family (PROCESS §47)
   band:
-  - -.inf
-  - -1.0e-09
+  - -0.75
+  - -0.05
   band_from: targets.current
   type: sign
   type_basis: 'band shape: one-sided at zero'
@@ -2855,6 +2870,10 @@ entries:
       confidence: high
       how_found: as M3_pairs.
     citation_pointer_before: unspecified
+    band_review_2026_12_03:
+      citation: Metcalfe & Finn 2012, pp. 255-259 (grades 3-5/3-6)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: 'form: magnitude; targets.CORRECTED carries the band (patterns.BANDS keeps the band first registered)'
   wiki: {pending: ingest}
   estimand:
     population_age: as M3_pairs (web participants; age not reported in the main text)
@@ -8309,7 +8328,7 @@ entries:
   pattern: P2
   clauses:
   - id: dir
-    text: Achievement in a domain positively predicts self-concept in the same domain.
+    text: End-of-year maths and verbal achievement correlate positively.
     grade: firm
     reconciled: agree
     band_adequacy: adequate
@@ -8393,7 +8412,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b3-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The same-domain achievement-to-self-concept path is .55-.80.
+    text: r(maths test, verbal test) lies between .55 and .80.
     grade: hazy
     reconciled: 'two steps apart, or contested vs firm/soft: contested'
     band_adequacy: adequate
@@ -8502,6 +8521,10 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL
+    band_review_2026_12_03:
+      citation: Moller et al. 2009, Tables 5-6
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: band unchanged; the self-concept path belongs to P2_self_concept
   wiki: {pending: ingest}
   estimand:
     population_age: pooled across ages
@@ -11824,7 +11847,7 @@ entries:
     text: Intrusive or controlling parental homework involvement is associated with lower achievement.
     grade: hazy
     reconciled: 'one step apart: the weaker'
-    band_adequacy: admits-null
+    band_adequacy: adequate
     band_adequacy_graders:
       reading: admits-null
       how: agree
@@ -11922,9 +11945,24 @@ entries:
       clause_text: Intrusive (controlling, taking-over) parental help goes with lower achievement, prior controlled.
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b3-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
+  - id: size
+    text: The partial r of intrusive parental involvement with achievement, prior achievement controlled, lies between -.40
+      and -.10.
+    grade: hazy
+    band_adequacy: adequate
+    role: report-only
+    counterfactual_print: true
+    status: pending-second-grade
+    grades:
+    - graded_by: 'agent:band adoption reviewer, unexposed to any simulated value (model/reviews/2026-12-04-band-review-existing-rows.md)'
+      graded_at: '2026-12-03'
+      blind: true
+      grade: hazy
+      basis: "Moroni et al. 2015, Tables 1-2 (grade 5): partial r of intrusive homework help with achievement, prior achievement controlled, computed from Table 1; the two styles are nearly uncorrelated (r -.04)"
+    pending: a second blind grade by a grader of another model family (PROCESS §47)
   band:
-  - -.inf
-  - -1.0e-09
+  - -0.4
+  - -0.1
   band_from: targets.current
   type: sign
   type_basis: 'band shape: one-sided at zero'
@@ -11948,6 +11986,9 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL
+    band_review_2026_12_03:
+      citation: Moroni et al. 2015, Tables 1-2 (partials computed from Table 1)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: pooled; grades 1–6 stratum +.06, middle school negative
@@ -12009,7 +12050,7 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: PART
+  age_status: 'ON'
   age_note: pooled; grades 1–6 stratum +.06, middle school negative
   discriminating:
     value: 'no'
@@ -12123,7 +12164,7 @@ entries:
     text: Autonomy-supportive parental homework involvement is associated with higher achievement.
     grade: hazy
     reconciled: 'one step apart: the weaker'
-    band_adequacy: admits-null
+    band_adequacy: adequate
     band_adequacy_graders:
       reading: admits-null
       how: agree
@@ -12206,9 +12247,24 @@ entries:
       clause_text: Supportive parental help goes with higher achievement, prior controlled.
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b3-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
+  - id: size
+    text: The partial r of supportive parental involvement with achievement, prior achievement controlled, lies between +.05
+      and +.35.
+    grade: hazy
+    band_adequacy: adequate
+    role: report-only
+    counterfactual_print: true
+    status: pending-second-grade
+    grades:
+    - graded_by: 'agent:band adoption reviewer, unexposed to any simulated value (model/reviews/2026-12-04-band-review-existing-rows.md)'
+      graded_at: '2026-12-03'
+      blind: true
+      grade: hazy
+      basis: "Moroni et al. 2015, Tables 1-2 (grade 5): partial r of supportive homework help with achievement, prior achievement controlled, computed from Table 1"
+    pending: a second blind grade by a grader of another model family (PROCESS §47)
   band:
-  - 1.0e-09
-  - .inf
+  - 0.05
+  - 0.35
   band_from: targets.current
   type: sign
   type_basis: 'band shape: one-sided at zero'
@@ -12229,6 +12285,9 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL
+    band_review_2026_12_03:
+      citation: Moroni et al. 2015, Tables 1-2 (partials computed from Table 1)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: pooled; grades 1–6 stratum +.06, middle school negative
@@ -12274,7 +12333,7 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: PART
+  age_status: 'ON'
   age_note: pooled; grades 1–6 stratum +.06, middle school negative
   discriminating:
     value: 'no'
@@ -13717,7 +13776,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The achievement-to-self-concept cross-lagged coefficient lies between .08 and .20.
+    text: The achievement-to-self-concept cross-lagged coefficient lies between .12 and .30.
     grade: soft
     reconciled: agree
     band_adequacy: adequate
@@ -13843,8 +13902,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - 0.08
-  - 0.2
+  - 0.12
+  - 0.3
   band_from: targets.V8F_RE_ROWS
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -13864,6 +13923,10 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: Marsh et al. 2024 FULL; Wu et al. 2021 ABSTRACT
+    band_review_2026_12_03:
+      citation: Wu et al. 2021 childhood stratum; Weidinger, Steinmayr & Spinath 2019 Table 2; Guay, Marsh & Boivin 2003 Tables
+        1-2 (grades 3-5 cells, derived)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: 'Marsh 2024: PALMA, N = 3370 Bavarian secondary students (50% girls), mean age 11.7 (SD 0.7) at Year 5,
@@ -13949,7 +14012,7 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: PART
+  age_status: 'ON'
   age_note: pooled; Marsh 2024 ages 11–12 to 15–16
   discriminating:
     value: unspecified
@@ -14245,7 +14308,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The self-concept-to-achievement cross-lagged coefficient lies between .03 and .13.
+    text: The self-concept-to-achievement cross-lagged coefficient lies between .03 and .20.
     grade: soft
     reconciled: agree
     band_adequacy: adequate
@@ -14509,7 +14572,7 @@ entries:
       at: '2026-11-10'
   band:
   - 0.03
-  - 0.13
+  - 0.2
   band_from: targets.V8F_RE2
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -14529,6 +14592,9 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: Marsh 2024 FULL; Wu 2021 ABSTRACT; Valentine 2004 ABSTRACT (Tables 3-4 SECONDARY via K14 2.2)
+    band_review_2026_12_03:
+      citation: Wu et al. 2021 childhood stratum and measure moderator; Weidinger 2019 Table 2; Guay 2003 Tables 1-2
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: 'pooled; Valentine age < 11 stratum .09–.11 Full-text update (2026-11-06, Wu et al. 2021, full text, in
@@ -14596,7 +14662,7 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: PART
+  age_status: 'ON'
   age_note: pooled; Valentine age < 11 stratum .09–.11
   discriminating:
     value: unspecified
@@ -14922,6 +14988,10 @@ entries:
     read_level: FULL
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+    band_review_2026_12_03:
+      citation: Weidinger 2019 Table 2 (derived); Guay 2003
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: band unchanged
   wiki: {pending: ingest}
   estimand:
     population_age: ages 11–12 to 15–16 ("younger children are less stable, so the lower ends apply")
@@ -14975,7 +15045,7 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: 'OFF'
+  age_status: 'ON'
   age_note: ages 11–12 to 15–16 ("younger children are less stable, so the lower ends apply")
   discriminating:
     value: unspecified
@@ -15137,7 +15207,7 @@ entries:
       superseded_because: blind, but its pair was graded with model values seen, so the clause could not go in force; the
         clause takes the clean re-grade pair whole
   - id: size
-    text: The latent r(SC1, SC2) lies between .55 and .80 (observed about .85 times that).
+    text: The latent r(SC1, SC2) lies between .47 and .80 (observed about .85-.95 times that).
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -15237,7 +15307,7 @@ entries:
              under '
       at: '2026-11-10'
   band:
-  - 0.55
+  - 0.47
   - 0.8
   band_from: targets.V8F_RE_ROWS
   type: constant
@@ -15249,6 +15319,9 @@ entries:
     read_level: FULL
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+    band_review_2026_12_03:
+      citation: Weidinger 2019; Wigfield et al. 1997 Table 4; Guay 2003 Table 1
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: PALMA, Bavaria, Germany; N = 3370 secondary students, Years 5-9, mean age 11.7 (SD 0.7) at Year 5; three
@@ -15308,7 +15381,7 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: 'OFF'
+  age_status: 'ON'
   age_note: ages 11–12 to 15–16 ("younger children are less stable, so the lower ends apply")
   discriminating:
     value: unspecified

@@ -37,8 +37,13 @@ CORRECTED = {"P8_pre_post": (0.85, 0.89),
              "LB_ratio_k": (1.69, float("inf")),
              # Breuer 2023 Table 3, stem-equivalent items d_av .52 (blind target review, 2026-11-01)
              "LA_diff": (0.27, 0.77),
-             # span the Eedi M4 holdout / in-sample bracket (c4 bands review, 2026-11-01); gap stays >= .15
-             "C4S_bottom": (0.15, 0.41), "C4S_top": (0.45, 0.77),
+             # span the Eedi M4 holdout / in-sample bracket (c4 bands review, 2026-11-01), all ages: bottom (0.15, 0.41), top
+             # (0.45, 0.77), gap >= .15.
+             # D0044: on-age (ages 8.0-11.99) bands computed by the programme from the Eedi NeurIPS 2020 Education Challenge
+             # data (Wang et al., 2020, https://doi.org/10.48550/arXiv.2007.12061; CC BY-NC-ND 4.0, not redistributed: only
+             # these aggregates are published, under this repository's CC BY 4.0), bracketing the holdout and in-sample
+             # estimators; the gap is now an interval (reviews/2026-12-04-band-review-existing-rows.md)
+             "C4S_bottom": (0.23, 0.44), "C4S_top": (0.60, 0.78), "C4S_gap": (0.26, 0.44),
              # sign check only (blind target review 2026-11-03, reviews/2026-11-04-at4-blind-target-review.md): the .05-.20
              # band is unsourced for an independent mindset trait run one year; David (3 Nov, option b) applies it from the
              # next registration only; v8f r5's verdict stands under the band it registered (score_v8f_r5.py pins it)
@@ -58,6 +63,23 @@ CORRECTED = {"P8_pre_post": (0.85, 0.89),
              # (P8_pre_post) stays reported beside. A blind re-derivation pairing each grade's r with its own two
              # reliabilities gives [.872, .922] (reviews/2026-11-05-blind-band-P8.yaml), inside this envelope
              "P8_pre_post_dis": (0.85 / 0.98, 0.89 / 0.95),
+             # D0044: on-age bands from a band review written from the sources by reviewers who saw no simulated value
+             # (reviews/2026-12-04-band-review-existing-rows.md, each row's source and derivation there)
+             "AT2_r": (0.30, 0.65),  # Marsh, Cairns, Relich, Barnes & Debus 1984, Table 4 (fifth graders, r .45); was Goetz 2007's ceiling
+             "G2_heavy": (0.01, 0.20),  # Baker et al. 2004's learner shares scaled by Ocumpaugh et al. 2013's elementary rate
+             # H1 levels: Newman & Schwager 1995 (grade 3) and Wood & Wood 1999 order bottom and top the opposite ways
+             "H1_bottom": (0.03, 0.45), "H1_top": (0.03, 0.45),
+             # Steinle & Stacey 2003, Fig. 3 (grades 4-6) and Falkner, Levi & Carpenter 1999, Table 1 (grades 3-5)
+             "KPb_before": (0.60, 0.95), "KPbT_weak_e": (0.40, 0.70), "KPb_weak_e": (0.40, 0.70), "KPbT_weak_n": (0.30, 0.55),
+             "KPc_l1": (0.55, 0.85), "KPc_ratio": (1.3, 5.0),
+             # magnitude, not sign: the share of wrong learners who take a right answer offered without reasons, at most the
+             # .40-.74 of errors children correct after labelled feedback (Metcalfe & Finn 2012); the sign band could not fail
+             "M3_right_hub": (-0.75, -0.05),
+             # partial r with prior achievement controlled (Moroni et al. 2015, Tables 1-2, grade 5); were sign bands
+             "PH_intrusive": (-0.40, -0.10), "PH_supportive": (0.05, 0.35),
+             # two-sided: Ashman, Kalyuga & Sweller 2020 (Year 5) .70 problem-solving first against instruction first;
+             # DeCaro & Rittle-Johnson 2012 (grades 2-4) no difference; was one-sided >= 1.8 (grade 8)
+             "TG_ratio": (0.50, 2.60),
              # D0031: gaming read as Baker et al. 2004 sampled it (8 windows a learner): the Wilson 95% interval on the
              # source's 8 of 70 students gaming more than 10% of the time (p. 387)
              "G2_heavy_ts": (0.059061289466376454, 0.20964221582154374)}
@@ -147,20 +169,25 @@ def excluded() -> dict:
 # v8f calibration rows (registration r3, reviews/2026-11-02-v8f-r3-registration.md; bands as registered 2026-11-01 in
 # the r2 stub and amendments 1-2, moved here unchanged per checklist 22). Pooled over the counted seeds.
 V8F_CALIB = {
-    "V8E_r_value_beta": (.59, .85), "V8E_stab_value": (.43, .80), "V8E_C2_class_support": (.16, .76),
+    "V8E_r_value_beta": (.59, .85), "V8E_stab_value": (.33, .78), "V8E_C2_class_support": (.16, .76),
     "V8E_r_P_value_within_a70": (.18, .29), "V8F_EY4_within_r": (.33, .77), "V8E6_VS6_within_ar": (.17, .76),
-    "V8E_ach_to_value": (.09, .14), "V8E2_r_sc_pre": (.27, .44), "V8E_r_value_pre": (.12, .30),  # re-stated 3 Nov 2026 (reviews/2026-11-03-g2-rvaluepre-blind-target-review.md): age 9.5, observed value vs a test; was (.06, .32); prospective, past verdicts stand. Scored on SCORED_ON's _gc4 key at (.168, .271) since 
+    "V8E_ach_to_value": (.02, .16), "V8E2_r_sc_pre": (.27, .44), "V8E_r_value_pre": (.12, .30),  # re-stated 3 Nov 2026 (reviews/2026-11-03-g2-rvaluepre-blind-target-review.md): age 9.5, observed value vs a test; was (.06, .32); prospective, past verdicts stand. Scored on SCORED_ON's _gc4 key at (.168, .271) since 
    
-    "V8E5_effort_on_value_given_sc": (.25, .45), "V8E_r_effort_pre": (.25, .35),
-    "V8F_TE1_r_effort_score": (.05, .30), "V8F_TE3_effort_given_sc": (.015, .21), "V8E4_PF2_value_direct": (-.10, .06)}
+    "V8E5_effort_on_value_given_sc": (.20, .47), "V8E_r_effort_pre": (.05, .45),
+    "V8F_TE1_r_effort_score": (.05, .30), "V8F_TE3_effort_given_sc": (.015, .21), "V8E4_PF2_value_direct": (-.07, .14)}
+# D0044 (reviews/2026-12-04-band-review-existing-rows.md): V8E_stab_value, V8E_ach_to_value, V8E5_effort_on_value_given_sc,
+# V8E_r_effort_pre and V8E4_PF2_value_direct re-derived on-age (Wigfield et al. 1997; Lichtenfeld et al. 2023;
+# Garon-Carrier et al. 2016; Putwain et al. 2019; Furrer & Skinner 2003). Registrations before it scored the bands above
+# as they stood then; their verdicts stand.
 # DC1_near and DC4_near_minus_far below are the bands as registered (Marsh et al. 2015, ages 14-15, year1.observed); the
 # r3-c3 scorers read them and re-score as registered. Scoring uses SCORED_ON's bands on year1.latent.
 # DC2_far is [-.15, +.10], sign contested (the blind band review of four targets (reviews/2026-11-25-blind-band-review-four.md), section 2): on-age far paths disagree in sign
 # (Schneider & Sparfeldt 2020 Table 3 mean -.10, Lohbeck 2019 Table 3 mean +.06); was Marsh et al. 2015's [-.15, -.03] at ages 14-15.
 V8F_SC_ROWS = {"DC1_near": (-.03, .10), "DC2_far": (-.15, .10), "DC2_gap": (.04, .22), "DC3_near_ratio": (-.05, .15),
                "DC3_far_ratio": (-.25, -.05), "DC4_near_minus_far": (.15, .55), "DV1_r_maths_verbal": (.15, .35),
-               "BF1_context": (-.35, -.10), "BF2_ratio": (-.70, -.25)}
-V8F_RE_ROWS = {"RE1": (.08, .20), "RE4_coef": (.35, .65), "RE4_r": (.55, .80)}
+               "BF1_context": (-.30, -.12), "BF2_ratio": (-.90, -.25)}  # BF1, BF2: D0044 (Fang et al. 2018; Guo et al. 2018)
+V8F_RE_ROWS = {"RE1": (.12, .30), "RE4_coef": (.35, .65), "RE4_r": (.47, .80)}  # D0044: on-age (Wu et al. 2021 childhood
+# stratum; Weidinger, Steinmayr & Spinath 2019; Guay, Marsh & Boivin 2003; Wigfield et al. 1997)
 
 # (David, 20 Nov 2026; work queue row 33; reviews/2026-11-20-row33-bands.md): the band AND the readout these tuned
 # rows are scored on, superseding their entries in V8F_SC_ROWS (Marsh 2015 adolescent bands, year1.observed) and
@@ -170,16 +197,19 @@ V8F_RE_ROWS = {"RE1": (.08, .20), "RE4_coef": (.35, .65), "RE4_r": (.55, .80)}
 #   source "selfconcept": `readout` is the dotted path in explore-selfconcept-<tag>-seed<n>.json; "patterns": the stats key.
 # DC4's second clause ("every near-pair r above every far-pair r") is dropped: age-10 data do not support it (review).
 SCORED_ON = {
-    "DC1_near": {"band": (-.06, .08), "source": "selfconcept", "readout": "year1.latent.DC1_near",
-                 "from": "(reviews/2026-11-04-dc-bands-blind-review.md; Guo et al. 2018, tests, age 10)"},
-    "DC4_near_minus_far": {"band": (-.05, .15), "source": "selfconcept", "readout": "year1.latent.DC4_near_minus_far",
-                           "from": "(reviews/2026-11-04-dc-bands-blind-review.md; Guo 2018, Wan/Moller, age 10)"},
+    # D0044 widened DC1_near and DC4_near_minus_far with Ehm, Lindberg & Hasselhorn 2014 (grade 3); `registered` is the
+    # band v8h, flight 1 and the emulator's last registration scored, which their own copies keep
+    "DC1_near": {"band": (-.06, .12), "registered": (-.06, .08), "source": "selfconcept", "readout": "year1.latent.DC1_near",
+                 "from": "(reviews/2026-12-04-band-review-existing-rows.md; Guo et al. 2018, tests, age 10; Ehm et al. 2014, grade 3)"},
+    "DC4_near_minus_far": {"band": (-.05, .30), "registered": (-.05, .15), "source": "selfconcept",
+                           "readout": "year1.latent.DC4_near_minus_far",
+                           "from": "(reviews/2026-12-04-band-review-existing-rows.md; Guo 2018, Wan/Moller, age 10; Ehm et al. 2014, grade 3)"},
     "V8E_r_value_pre": {"band": (.168, .271), "source": "patterns", "readout": "V8E_r_value_pre_gc4",
                         "from": "(Garon-Carrier 2016 Grade 4 Fisher CI projected to her instruments, STAGED_PATH_1)",
                         "flag": "contested (Garon-Carrier .22 vs TIMSS 2023 Longitudinal .123 [.098, .168] at G4)"},
 }
 SCORED_FROM = {k: v["band"] for k, v in SCORED_ON.items()}  # key -> band, the view target_registry reads
-V8F_RE2 = (.03, .13)
+V8F_RE2 = (.03, .20)  # D0044: Guay 2003 and Weidinger 2019 scaled from teacher judgements to tests (Wu 2021's moderator)
 # Same estimand as P2_self_concept, so the same band (the blind band review of four targets, section 1).
 V8F_P2_SC = (.15, .60)
 

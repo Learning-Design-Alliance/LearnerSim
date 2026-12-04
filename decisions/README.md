@@ -52,3 +52,4 @@ line saying which record replaces it.
 | [D0041](D0041-angle-excess-paired-keys.md) | Well-defined keys beside BF2_ratio, DC3_far_ratio, P7_item_ratio and LD_high (angles, a linear excess, a paired design) |
 | [D0042](D0042-statistic-fix-keys.md) | Corrected and new statistic keys beside fourteen statistics that do not compute what their source measured (five behind switches, off; the rest report-only) |
 | [D0043](D0043-help-engagement-readouts.md) | Report-only readouts for six rival families (help route, explanation, weekly engagement, value's lag, stopping after an error, perceived support) and a draw-free `ask` log column |
+| [D0044](D0044-on-age-bands-existing-rows.md) | On-age bands for 39 existing target rows from a band review written from the sources (M3_right_hub a magnitude band; C4S from Eedi aggregates); grades stay as reconciled; ten sealed rows and P6_support held back |

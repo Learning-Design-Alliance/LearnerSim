@@ -342,10 +342,10 @@ entries:
   pattern: AT2
   clauses:
   - id: dir
-    text: Unknown; the record names no source, estimand or statistic, so the direction this r is meant to have cannot be stated.
+    text: Ability attributions for failure are consistent across maths and verbal (positive r).
     grade: hazy
     reconciled: agree
-    band_adequacy: admits-null
+    band_adequacy: adequate
     band_adequacy_graders:
       reading: admits-null
       how: agree
@@ -426,10 +426,10 @@ entries:
       superseded_because: 'graded with model values seen: literature notes quote simulator constants, derived model values
         or model output (K25 scope, K40, K42, K41, K18, K22 scope lines)'
   - id: size
-    text: The correlation is at most .35.
+    text: The cross-domain correlation of failure-ability attribution shares is .30-.65.
     grade: hazy
     reconciled: agree
-    band_adequacy: admits-null
+    band_adequacy: adequate
     band_adequacy_graders:
       reading: admits-null
       how: agree
@@ -505,8 +505,8 @@ entries:
       superseded_because: 'graded with model values seen: literature notes quote simulator constants, derived model values
         or model output (K25 scope, K40, K42, K41, K18, K22 scope lines)'
   band:
-  - -.inf
-  - 0.35
+  - 0.3
+  - 0.65
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -535,6 +535,9 @@ entries:
       how_found: 'reviews/2026-11-04-target-review-P7-RG1-G2-AT2.md (AT2 section and Sources); PREREGISTRATION.md l.216;
                    a literature note l.105-122, l.521; targets.py STAT_IN_DOUBT[''AT2_r''].'
     citation_pointer_before: unspecified
+    band_review_2026_12_03:
+      citation: Marsh, Cairns, Relich, Barnes & Debus 1984, Table 4 p. 20 (248 fifth graders)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: 'German high school students: Grade 8, n = 307, ''mean age = 14.42 years, SD = 0.61; range =
@@ -573,7 +576,7 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: unspecified
+  age_status: 'ON'
   age_note: unspecified
   discriminating:
     value: 'no'
@@ -1795,7 +1798,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The BFLPE coefficient lies between -.10 and -.35 (primary about -.21, pooled -.28).
+    text: The BFLPE coefficient lies between -.12 and -.30 (on-age re-pool, centre about -.21).
     grade: soft
     reconciled: agree
     band_adequacy: adequate
@@ -1925,8 +1928,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - -0.35
-  - -0.1
+  - -0.3
+  - -0.12
   band_from: targets.V8F_SC_ROWS
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -1940,6 +1943,9 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL (Fang 2018); ABSTRACT (Marsh & Hau 2003)
+    band_review_2026_12_03:
+      citation: Fang et al. 2018, Table 1 (re-pooled); Guo et al. 2018
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: pooled; Marsh & Hau age 15; "at primary age about 0.2"
@@ -2024,7 +2030,7 @@ entries:
     mc_se: unspecified
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: PART
+  age_status: 'ON'
   age_note: pooled; Marsh & Hau age 15; "at primary age about 0.2"
   age_strata:
     metric: r-type (multilevel beta, Fisher Z back-transformed; the band's own scale)
@@ -2345,7 +2351,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The ratio of contextual to individual coefficient lies between -.25 and -.70, not about -1.
+    text: The ratio of contextual to individual coefficient lies between -.90 and -.25.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -2470,7 +2476,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - -0.7
+  - -0.9
   - -0.25
   band_from: targets.V8F_SC_ROWS
   type: constant
@@ -2499,6 +2505,9 @@ entries:
       confidence: high
       how_found: targets.yaml BF2_ratio citation; K14-self-concept-structure-tests.md l.298-299, 3.1-3.2 (l.199-213).
     citation_pointer_before: derived from BF1 and matching paths (Lit `K14…md:299`)
+    band_review_2026_12_03:
+      citation: Guo et al. 2018 (ratio derived)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: as BF1
@@ -2815,7 +2824,7 @@ entries:
       superseded_because: 'graded with model values seen: literature notes quote simulator constants, derived model values
         or model output (K25 scope, K40, K42, K41, K18, K22 scope lines)'
   - id: size
-    text: The bottom third's systematic share of wrong answers is .15 to .41.
+    text: The bottom third's systematic share of wrong answers is .23 to .44.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -2892,8 +2901,8 @@ entries:
       superseded_because: 'graded with model values seen: literature notes quote simulator constants, derived model values
         or model output (K25 scope, K40, K42, K41, K18, K22 scope lines)'
   band:
-  - 0.15
-  - 0.41
+  - 0.23
+  - 0.44
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -2919,6 +2928,14 @@ entries:
       target is a calibration to that analysis: a fit band at most, never an acceptance test; it counts as a test only once
       an external source for the estimand is found and graded'
     citation_pointer_before: Eedi M4 (PR l.83, l.557, l.2606–2635)
+    band_review_2026_12_03:
+      citation: Computed by the programme from the Eedi NeurIPS 2020 Education Challenge data (Wang et al., 2020; CC BY-NC-ND
+        4.0), answers of learners aged 8.0-11.99; the data are not redistributed.
+      credit: 'Eedi. Wang, Lamb, Saveliev, Cameron, Zaykov, Hernandez-Lobato, Turner, Baraniuk, Barton, Peyton Jones, Woodhead
+        & Zhang (2020), Diagnostic questions: The NeurIPS 2020 education challenge, https://doi.org/10.48550/arXiv.2007.12061'
+      data_licence: "CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/); only aggregates computed by the
+        programme are published here, under LearnerSim's CC BY 4.0, which covers those aggregates and not the Eedi data"
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: unpublished}
   estimand:
     population_age: 'Eedi NeurIPS 2020 learners with at least 20 answers on the retained questions; the analysis
@@ -2972,7 +2989,7 @@ entries:
       basis: 'out/harm-reference.json, pooled base re-runs'
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: PART
+  age_status: 'ON'
   age_note: English pupils, median age 13
   discriminating:
     value: 'yes'
@@ -3066,7 +3083,7 @@ entries:
       superseded_because: 'graded with model values seen: literature notes quote simulator constants, derived model values
         or model output (K25 scope, K40, K42, K41, K18, K22 scope lines)'
   - id: size
-    text: The top-minus-bottom gap in systematic share is at least .15.
+    text: The top-minus-bottom gap in systematic share is .26 to .44.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -3141,8 +3158,8 @@ entries:
       superseded_because: 'graded with model values seen: literature notes quote simulator constants, derived model values
         or model output (K25 scope, K40, K42, K41, K18, K22 scope lines)'
   band:
-  - 0.15
-  - .inf
+  - 0.26
+  - 0.44
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -3166,6 +3183,14 @@ entries:
       target is a calibration to that analysis: a fit band at most, never an acceptance test; it counts as a test only once
       an external source for the estimand is found and graded'
     citation_pointer_before: Eedi M4 (PR l.83, l.557, l.2606–2635)
+    band_review_2026_12_03:
+      citation: Computed by the programme from the Eedi NeurIPS 2020 Education Challenge data (Wang et al., 2020; CC BY-NC-ND
+        4.0), answers of learners aged 8.0-11.99; the data are not redistributed.
+      credit: 'Eedi. Wang, Lamb, Saveliev, Cameron, Zaykov, Hernandez-Lobato, Turner, Baraniuk, Barton, Peyton Jones, Woodhead
+        & Zhang (2020), Diagnostic questions: The NeurIPS 2020 education challenge, https://doi.org/10.48550/arXiv.2007.12061'
+      data_licence: "CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/); only aggregates computed by the
+        programme are published here, under LearnerSim's CC BY 4.0, which covers those aggregates and not the Eedi data"
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: unpublished}
   estimand:
     population_age: 'as C4S_bottom: Eedi NeurIPS 2020 learners, ages not reported by the analysis; dataset roughly 7
@@ -3214,7 +3239,7 @@ entries:
       basis: 'out/harm-reference.json, pooled base re-runs'
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: PART
+  age_status: 'ON'
   age_note: English pupils, median age 13
   discriminating:
     value: 'yes'
@@ -3309,7 +3334,7 @@ entries:
       superseded_because: 'graded with model values seen: literature notes quote simulator constants, derived model values
         or model output (K25 scope, K40, K42, K41, K18, K22 scope lines)'
   - id: size
-    text: The top third's systematic share of wrong answers is .45 to .77.
+    text: The top third's systematic share of wrong answers is .60 to .78.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -3384,8 +3409,8 @@ entries:
       superseded_because: 'graded with model values seen: literature notes quote simulator constants, derived model values
         or model output (K25 scope, K40, K42, K41, K18, K22 scope lines)'
   band:
-  - 0.45
-  - 0.77
+  - 0.6
+  - 0.78
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -3409,6 +3434,14 @@ entries:
       target is a calibration to that analysis: a fit band at most, never an acceptance test; it counts as a test only once
       an external source for the estimand is found and graded'
     citation_pointer_before: Eedi M4 (PR l.83, l.557, l.2606–2635)
+    band_review_2026_12_03:
+      citation: Computed by the programme from the Eedi NeurIPS 2020 Education Challenge data (Wang et al., 2020; CC BY-NC-ND
+        4.0), answers of learners aged 8.0-11.99; the data are not redistributed.
+      credit: 'Eedi. Wang, Lamb, Saveliev, Cameron, Zaykov, Hernandez-Lobato, Turner, Baraniuk, Barton, Peyton Jones, Woodhead
+        & Zhang (2020), Diagnostic questions: The NeurIPS 2020 education challenge, https://doi.org/10.48550/arXiv.2007.12061'
+      data_licence: "CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/); only aggregates computed by the
+        programme are published here, under LearnerSim's CC BY 4.0, which covers those aggregates and not the Eedi data"
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: unpublished}
   estimand:
     population_age: 'as C4S_bottom: Eedi NeurIPS 2020 learners, ages not reported by the analysis; dataset roughly 7
@@ -3455,7 +3488,7 @@ entries:
       basis: 'out/harm-reference.json, pooled base re-runs'
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: PART
+  age_status: 'ON'
   age_note: English pupils, median age 13
   discriminating:
     value: 'yes'
@@ -4629,7 +4662,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The near cross path lies between -.06 and +.08.
+    text: The near cross path lies between -.06 and +.12.
     grade: hazy
     reconciled: 'contested vs hazy: hazy (never credit)'
     band_adequacy: admits-null
@@ -4807,7 +4840,7 @@ entries:
       superseded_because: full-text pass 6 Nov
   band:
   - -0.06
-  - 0.08
+  - 0.12
   band_from: targets.SCORED_ON
   band_basis: '(human:david, 20 Nov 2026; work queue row 33; reviews/2026-11-20-row33-bands.md): restated band, read on
                 year1.latent (targets.SCORED_ON); it rests on reviews/2026-11-04-dc-bands-blind-review.md (Guo et al.
@@ -4825,6 +4858,9 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL (accepted manuscript text; Tables 2 and 4 not in it). Moller 2020 and Jansen 2015 not read.
+    band_review_2026_12_03:
+      citation: Guo et al. 2018; Ehm, Lindberg & Hasselhorn 2014, Table 1 grade 3
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: 'ages 14–15 (Jansen: grade 9)'
@@ -4991,7 +5027,9 @@ entries:
   pattern: self-concept calibration
   clauses:
   - id: dir
-    text: A far domain's achievement has a negative (contrast) effect on self-concept in the multi-domain regression (contested at ages 8-10, on-age sources disagree in sign).
+    text: A far domain's achievement has a negative (contrast) effect on self-concept in the multi-domain regression (contested
+      at ages 8-10, on-age sources disagree in sign). On-age this holds for the maths-verbal far pairs only; the statistic's far
+      set also holds science-verbal pairs, which are assimilative on-age.
     grade: hazy
     reconciled: agree
     band_adequacy: admits-null
@@ -5079,6 +5117,10 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL (accepted manuscript text; Tables 2 and 4 not in it)
+    band_review_2026_12_03:
+      citation: Guo et al. 2018; Ehm, Lindberg & Hasselhorn 2014
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: band unchanged; as defined no sign at ages 8-10; a maths-verbal split key would take [-0.22, -0.03]
   wiki: {pending: ingest}
   estimand:
     population_age: ages 14–15
@@ -5321,6 +5363,9 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL (accepted manuscript text; Tables 2 and 4 not in it)
+    band_review_2026_12_03:
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: 'sign not established on-age: report-only (registry role not edited here)'
   wiki: {pending: ingest}
   estimand:
     population_age: 'Study 1: 1,140 German Gymnasium students, Grades 7 (59%) and 10 (41%), ''ages varied from 12 to
@@ -5667,6 +5712,9 @@ entries:
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL (accepted manuscript text; Table 2 and Table 4, which hold the individual paths, are not in the
       copy read)
+    band_review_2026_12_03:
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: 'band unchanged; an angle form (atan of the ratio) pooled over five two-domain samples with Ehm et al. 2014 grade 3 gives [-0.278, 0.088] rad, centre -0.070 (band review)'
   wiki: {pending: ingest}
   estimand:
     population_age: ages 14–15
@@ -6004,6 +6052,9 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL (accepted manuscript text; Tables 2 and 4 not in the copy read)
+    band_review_2026_12_03:
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: 'unstable on-age (per-domain -.46 to +.55): report-only (registry role not edited here)'
   wiki: {pending: ingest}
   estimand:
     population_age: ages 14–15
@@ -6183,7 +6234,7 @@ entries:
     band_note: 'band restated by to [-.05, .15] on year1.latent, which holds 0, so band_adequacy is admits-null (was adequate
                  on [.15, .55]); the grades above were given on the earlier band and stand'
   - id: size
-    text: The near-pair minus far-pair self-concept correlation lies between -.05 and +.15.
+    text: The near-pair minus far-pair self-concept correlation lies between -.05 and +.30.
     grade: hazy
     reconciled: agree
     band_adequacy: admits-null
@@ -6218,7 +6269,7 @@ entries:
                  on the earlier text and stand'
   band:
   - -0.05
-  - 0.15
+  - 0.3
   band_from: targets.SCORED_ON
   band_basis: '(human:david, 20 Nov 2026; work queue row 33; reviews/2026-11-20-row33-bands.md): restated band, read on
                 year1.latent (targets.SCORED_ON). At age 10 far-pair correlations are positive (.23-.32) and the near-minus-far
@@ -6273,6 +6324,9 @@ entries:
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL (accepted manuscript text; Tables 1 and 3, which hold the full correlation matrices, are not in
       the copy read)
+    band_review_2026_12_03:
+      citation: Ehm, Lindberg & Hasselhorn 2014, Table 1 grade 3; Guo et al. 2018
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: ages 14–15
@@ -9392,7 +9446,7 @@ entries:
              under '
       at: '2026-11-10'
   - id: size
-    text: The statistic is .05 to .20.
+    text: The statistic is .01 to .20.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -9469,7 +9523,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - 0.05
+  - 0.01
   - 0.2
   band_from: targets.current
   type: constant
@@ -9496,6 +9550,9 @@ entries:
       how_found: 'PREREGISTRATION.md l.102 ("Baker et al. 2004 (~3%; 11%; -.34)"); reviews/2026-11-04-target-review-P7-RG1-G2-AT2.md
                    G2 section (read the paper in full, author PDF); targets.py STAT_IN_DOUBT[''G2_heavy''].'
     citation_pointer_before: unspecified
+    band_review_2026_12_03:
+      citation: Ocumpaugh et al. 2013 (on-age elementary rate) scaling Baker's learner shares
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: 70 students present for all phases, 5 middle-school classrooms at 2 schools in the suburbs of a medium-sized
@@ -10125,7 +10182,8 @@ entries:
     decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
     counterfactual_print: true
   - id: size
-    text: The share of attempts gamed lies between .01 and .06 (about 3%).
+    text: 'The share of attempts gamed lies between .01 and .06 (about 3%). The source''s share is a share of time (20-s observations),
+      not of attempts: its band belongs on G2_share_time.'
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -10170,6 +10228,10 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL (CHI 2004 paper PDF, 8 pp.)
+    band_review_2026_12_03:
+      citation: Ocumpaugh, Baker, Gaudino, Labrum & Dezendorf 2013, Table 1; Baker et al. 2004
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: 'attempt share; the source band is a time share, so it moves to a time-share key with [0.002, 0.071] in a later change (issue #374)'
   wiki: {pending: ingest}
   estimand:
     population_age: N 70 middle-school students, one Cognitive Tutor lesson
@@ -11325,7 +11387,8 @@ entries:
   pattern: H1
   clauses:
   - id: dir
-    text: Low-prior-knowledge pupils seek help after an error less often than high-prior pupils.
+    text: 'No direction: on-age sources disagree on whether high- or low-prior pupils seek help after an error more often (Newman
+      & Schwager 1995, grade 3, reverses Wood & Wood 1999).'
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -11359,7 +11422,8 @@ entries:
     decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
     counterfactual_print: true
   - id: size
-    text: The bottom group's help-after-error rate lies between .05 and .20 (source .11).
+    text: The bottom group's help-after-error rate lies between .03 and .45. The numerator counts help on any non-gaming attempt,
+      not help following an error; the 1101b keys are the source's estimand.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -11389,8 +11453,8 @@ entries:
     decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
     counterfactual_print: true
   band:
-  - 0.05
-  - 0.2
+  - 0.03
+  - 0.45
   band_from: targets.current
   type: ordering
   type_basis: 'STAGED_OFF_AGE_1 sign_only: top > bottom holds at Grade 4; the levels are report-only'
@@ -11402,6 +11466,10 @@ entries:
     read_level: FULL
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+    band_review_2026_12_03:
+      citation: 'Newman & Schwager 1995 pp. 357-365; Wood & Wood 1999; Puustinen 1998, Table 1, Figs. 1-3 (grade 4): the ordering''s
+        sign depends on the help counted'
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: 42 pupils aged 14 and 15 from two medium-sized secondary schools (one mainly middle-class residential
@@ -11818,7 +11886,8 @@ entries:
   pattern: H1
   clauses:
   - id: dir
-    text: High-prior-knowledge pupils seek help after an error more often than low-prior pupils.
+    text: 'No direction: on-age sources disagree on whether high- or low-prior pupils seek help after an error more often (Newman
+      & Schwager 1995, grade 3, reverses Wood & Wood 1999).'
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -11864,7 +11933,8 @@ entries:
       band_adequacy_read: adequate
       clause_text: High-prior-knowledge pupils seek help after an error more often than low-prior pupils.
   - id: size
-    text: The top group's help-after-error rate lies between .18 and .40 (source .27).
+    text: The top group's help-after-error rate lies between .03 and .45. The numerator counts help on any non-gaming attempt,
+      not help following an error; the 1101b keys are the source's estimand.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -11907,7 +11977,7 @@ entries:
       band_adequacy_read: adequate
       clause_text: The top group's help-after-error rate lies between .18 and .40 (source .27).
   - id: ordering
-    text: High prior-knowledge learners' help-after-error rate exceeds low prior-knowledge learners'.
+    text: The top-minus-bottom difference in help-after-error rate lies between -.25 and +.20 (two-sided).
     grade: hazy
     reconciled: agree
     band_adequacy: no-band
@@ -11943,8 +12013,8 @@ entries:
       reading: no-band
       how: agree
   band:
-  - 0.18
-  - 0.4
+  - 0.03
+  - 0.45
   band_from: targets.current
   type: ordering
   type_basis: 'STAGED_OFF_AGE_1 sign_only: top > bottom holds at Grade 4; the levels are report-only'
@@ -11955,6 +12025,10 @@ entries:
     read_level: FULL
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+    band_review_2026_12_03:
+      citation: 'Newman & Schwager 1995 pp. 357-365; Wood & Wood 1999; Puustinen 1998, Table 1, Figs. 1-3 (grade 4): the ordering''s
+        sign depends on the help counted'
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: 42 pupils aged 14–15, UK secondary
@@ -13648,6 +13722,9 @@ entries:
     read_level: unspecified
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+    band_review_2026_12_03:
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: 'band unchanged; bearing only: Falkner, Levi & Carpenter 1999 p. 236, one taught grade 1-2 class, 14/16 = .88'
   wiki: {pending: ingest}
   estimand:
     population_age: introductory university physics (FCI)
@@ -13792,7 +13869,7 @@ entries:
              under '
       at: '2026-11-10'
   - id: size
-    text: Expert weight at the weak-course post-test is .40-.60.
+    text: Expert weight at the weak-course post-test is .40-.70.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -13875,7 +13952,7 @@ entries:
         clause takes the clean re-grade pair whole
   band:
   - 0.4
-  - 0.6
+  - 0.7
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -13885,6 +13962,10 @@ entries:
     read_level: unspecified
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+    band_review_2026_12_03:
+      citation: Steinle & Stacey 2003, Fig. 3 (grades 5-6 derived density)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: 'haze ID: teacher knowledge not measured'
   wiki: {pending: ingest}
   estimand:
     population_age: introductory university physics (FCI)
@@ -14025,7 +14106,7 @@ entries:
              under '
       at: '2026-11-10'
   - id: size
-    text: Intuitive weight at the weak-course post-test is .40-.60.
+    text: Intuitive weight at the weak-course post-test is .30-.55.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -14106,8 +14187,8 @@ entries:
       superseded_because: blind, but its pair was graded with model values seen, so the clause could not go in force; the
         clause takes the clean re-grade pair whole
   band:
-  - 0.4
-  - 0.6
+  - 0.3
+  - 0.55
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -14117,6 +14198,10 @@ entries:
     read_level: unspecified
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+    band_review_2026_12_03:
+      citation: Steinle & Stacey 2003, Fig. 3 (grades 5-6 derived density)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: 'haze ID: teacher knowledge not measured'
   wiki: {pending: ingest}
   estimand:
     population_age: introductory university physics (FCI)
@@ -14261,7 +14346,7 @@ entries:
              under '
       at: '2026-11-10'
   - id: size
-    text: Intuitive weight before instruction is .60-.80.
+    text: Intuitive weight before instruction is .60-.95.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -14342,7 +14427,7 @@ entries:
         clause takes the clean re-grade pair whole
   band:
   - 0.6
-  - 0.8
+  - 0.95
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -14352,6 +14437,10 @@ entries:
     read_level: unspecified
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+    band_review_2026_12_03:
+      citation: Steinle & Stacey 2003, Fig. 3; Falkner, Levi & Carpenter 1999, Table 1 (intuitive answer share .83-.93, grades
+        3-5); Alibali 1999
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: introductory university physics (FCI)
@@ -14396,7 +14485,7 @@ entries:
       basis: 'out/harm-reference.json, pooled base re-runs'
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: 'OFF'
+  age_status: PART
   age_note: introductory university physics (FCI)
   discriminating:
     value: 'yes'
@@ -14614,6 +14703,9 @@ entries:
       how_found: 'PREREGISTRATION.md l.242 ("Bao & Redish 2006: .69; .66; .46 / .50"); K1-pprims-knowledge-in-pieces.md
                    3.2 (l.152-163) and K1-b (l.255); reviews/2026-10-31-corrections-g1-kpb-lb-review.md; targets.py RESTATED.'
     citation_pointer_before: unspecified
+    band_review_2026_12_03:
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: 'band unchanged; bearing only: Falkner, Levi & Carpenter 1999 p. 236, one taught grade 1-2 class, 14/16 = .88'
   wiki: {pending: ingest}
   estimand:
     population_age: 'Introductory calculus-based mechanics classes (Physics 161), University of Maryland, ''mostly
@@ -14757,7 +14849,7 @@ entries:
       superseded_because: blind, but its pair was graded with model values seen, so the clause could not go in force; the
         clause takes the clean re-grade pair whole
   - id: size
-    text: Year-end expert weight in classes whose teacher does not know the misconception is .40-.60.
+    text: Year-end expert weight in classes whose teacher does not know the misconception is .40-.70.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -14840,7 +14932,7 @@ entries:
         clause takes the clean re-grade pair whole
   band:
   - 0.4
-  - 0.6
+  - 0.7
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -14862,6 +14954,10 @@ entries:
       confidence: high
       how_found: as KPb_strong.
     citation_pointer_before: unspecified
+    band_review_2026_12_03:
+      citation: Steinle & Stacey 2003, Fig. 3 (grades 5-6 derived density)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
+      note: 'haze ID: teacher knowledge not measured'
   wiki: {pending: ingest}
   estimand:
     population_age: 'University of Maryland introductory mechanics (Physics 161) students, "mostly engineering
@@ -15187,7 +15283,7 @@ entries:
     decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
     counterfactual_print: true
   - id: size
-    text: The largest eigenvalue of the year-end class model density is .70-.85.
+    text: The largest eigenvalue of the year-end class model density is .55-.85.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -15218,7 +15314,7 @@ entries:
     decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
     counterfactual_print: true
   band:
-  - 0.7
+  - 0.55
   - 0.85
   band_from: targets.current
   type: constant
@@ -15229,6 +15325,9 @@ entries:
     read_level: unspecified
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+    band_review_2026_12_03:
+      citation: Steinle & Stacey 2003, Fig. 3 (grades 4-6, density reconstructed)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: as KP-b
@@ -15270,7 +15369,7 @@ entries:
       basis: 'out/harm-reference.json, pooled base re-runs'
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: 'OFF'
+  age_status: 'ON'
   age_note: as KP-b
   discriminating:
     value: 'yes'
@@ -15320,7 +15419,7 @@ entries:
     decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
     counterfactual_print: true
   - id: size
-    text: The ratio of the largest to the second-largest eigenvalue at year end is 3-5.
+    text: The ratio of the largest to the second-largest eigenvalue at year end is 1.3-5.
     grade: hazy
     reconciled: agree
     band_adequacy: adequate
@@ -15352,8 +15451,8 @@ entries:
     decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
     counterfactual_print: true
   band:
-  - 3
-  - 5
+  - 1.3
+  - 5.0
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -15363,6 +15462,9 @@ entries:
     read_level: unspecified
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+    band_review_2026_12_03:
+      citation: Steinle & Stacey 2003, Fig. 3 (grades 4-6, density reconstructed)
+      review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki: {pending: ingest}
   estimand:
     population_age: as KP-b
@@ -15400,7 +15502,7 @@ entries:
       basis: 'out/harm-reference.json, pooled base re-runs'
     reference_reliability: unspecified
     declared_mismatch: unspecified
-  age_status: 'OFF'
+  age_status: 'ON'
   age_note: as KP-b
   discriminating:
     value: 'yes'

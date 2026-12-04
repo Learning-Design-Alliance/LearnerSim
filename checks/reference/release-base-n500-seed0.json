@@ -2,10 +2,10 @@
  "seed": 0,
  "verdict": "REPRODUCES 3 OF 10 EMERGENT PATTERNS",
  "summer": "SUMMER LOSS REPRODUCED",
- "v5a": "V5A: 1 OF 5 | failed: T1, D1, Z1, Z3",
+ "v5a": "V5A: 0 OF 5 | failed: T1, C4, D1, Z1, Z3",
  "v5a_checks": {
   "T1": false,
-  "C4": true,
+  "C4": false,
   "D1": false,
   "Z1": false,
   "Z3": false
@@ -19,11 +19,11 @@
   "H1": true,
   "S1": true
  },
- "v5c": "V5C: 2 OF 6 | failed: M1, M2, M4, PH | re-reported: G2 pass, H1 pass, S1 pass",
+ "v5c": "V5C: 1 OF 6 | failed: M1, M2, M3, M4, PH | re-reported: G2 pass, H1 pass, S1 pass",
  "v5c_checks": {
   "M1": false,
   "M2": false,
-  "M3": true,
+  "M3": false,
   "M4": false,
   "TK": true,
   "PH": false
@@ -59,11 +59,11 @@
   "PS2": false,
   "PS4": true
  },
- "v6c": "V6C: 2 OF 4 | failed: KP-a, KP-c",
+ "v6c": "V6C: 3 OF 4 | failed: KP-a",
  "v6c_checks": {
   "KP-a": false,
   "KP-b": true,
-  "KP-c": false,
+  "KP-c": true,
   "KP-g": true
  },
  "v6d": "V6D: 3 OF 4 | failed: NW-a",
@@ -73,12 +73,12 @@
   "NW-h": true,
   "NW-i": true
  },
- "v7c": "V7C: 2 OF 4 | failed: RF1, KP-a | HC1 plumbing OK",
+ "v7c": "V7C: 1 OF 4 | failed: RF1, KP-a, C4 | HC1 plumbing OK",
  "v7c_checks": {
   "RF1": false,
   "KP-a": false,
   "KP-b": true,
-  "C4": true
+  "C4": false
  },
  "v7d": "V7D: 1 OF 4 | failed: C4t, RF1, KP-a",
  "v7d_checks": {
