@@ -67,3 +67,4 @@ line saying which record replaces it.
 | [D0056](D0056-design-contrast-wave.md) | Design contrasts at a run's own constants: the evaluator's paired-arm designs run beside a search unit, report-only, the interleaving contrast refused |
 | [D0057](D0057-practice-item-targeting.md) | Targeted practice items (PRAC_SEL) and composite readiness (COMP_READY): switches, off |
 | [D0058](D0058-proxy-block.md) | The `proxy:` block in the target registry, every field required; KPb_strong (read as KPbT_strong) the first proxy, its production checked against the code |
+| [D0059](D0059-w5-blind-bands.md) | Wave-5 band records for M3_qw, the DC4 pair readings, V8_lag_Q_angle, N1_low_mean, the PS_rel rows and KPbT_strong (proxy), set by an unexposed reader; no registry edit |
