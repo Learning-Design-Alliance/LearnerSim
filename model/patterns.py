@@ -2148,6 +2148,96 @@ def ps_stop_easy_hard(lg):
             "PS_n_easy_err": int(easy.sum()), "PS_n_hard_err": int(hard.sum()), "PS_item_p_max": float(p_item.max())}
 
 
+# PS_rel (D0055): error-run quitting at the model-relative cut, with forced ends out. The source cut (item p >= .8 easy,
+# <= .3 hard) is unanswerable in the model (no item reaches p .8: PS_n_easy_err is 0), so the readout cuts at the 80th
+# and 20th percentiles of item p over the items (each item in its domain counted once). Classroom data remove forced
+# ends (an error on a completed assignment's last problem) from the risk set before reading stopping; the log tells a
+# quit from a forced end only with QUIT_LOG=1 (D0049). Every step up to the odds ratio is ps_stop_easy_hard's.
+#   PS_rel_or, PS_rel_stop_easy, PS_rel_stop_hard   mathematics only (the source's platform is a mathematics one),
+#        forced ends out: a forced error leaves the risk set, and a stop is a sitting's last attempt that is not forced;
+#        NaN without the quit column
+#   PS_rel_cut_easy, PS_rel_cut_hard, PS_rel_n_easy_err, PS_rel_n_hard_err, PS_rel_n_forced_err   the cuts and counts
+#   PS_rel_*_literal   mathematics only, every error on a sitting's last attempt a stop (the reading without the column)
+#   PS_rel_*_all       every taught domain, forced ends out (the all-domain pool, a rival reading)
+#   PS_rel_quit_log    1 when the log carried the quit column
+PS_REL_Q = (0.2, 0.8)
+
+
+def ps_prep(lg, domains):
+    """ps_stop_easy_hard's steps up to the cut, on the given domains: sittings, error runs, item p, and (with the quit
+    column) forced ends: a sitting's last attempt that is not a quit."""
+    m = np.isin(lg["domain"], list(domains)) & (lg["day"] < W.SCHOOL_DAYS)
+    who, day, dom = lg["learner"][m].astype(np.int64), lg["day"][m].astype(np.int64), lg["domain"][m].astype(np.int64)
+    item, y = lg["item"][m].astype(np.int64), lg["correct"][m].astype(bool)
+    o = np.lexsort((np.arange(len(who)), dom, day, who))
+    who, day, dom, item, y = who[o], day[o], dom[o], item[o], y[o]
+    quit = np.asarray(lg["quit"])[m].astype(bool)[o] if "quit" in lg and len(lg["quit"]) == len(lg["learner"]) else None
+    if not len(who):
+        return None
+    new = np.r_[True, (who[1:] != who[:-1]) | (day[1:] != day[:-1]) | (dom[1:] != dom[:-1])]
+    last = np.r_[new[1:], True]
+    pos = np.arange(len(y))
+    err = ~y
+    base = np.where(err, np.where(new, pos - 1, -1), pos)
+    run = pos - np.maximum.accumulate(base)
+    key = item * 64 + dom
+    first = np.unique(np.column_stack([who, key]), axis=0, return_index=True)[1]
+    ks, inv = np.unique(key[first], return_inverse=True)
+    p_item = np.bincount(inv, weights=y[first]) / np.bincount(inv)
+    p = p_item[np.searchsorted(ks, key)]
+    forced = None if quit is None else last & ~quit
+    return dict(who=who, err=err, last=last, run=run, p=p, p_item=p_item, forced=forced)
+
+
+def ps_or(d, easy_cut, hard_cut, forced=None):
+    """ps_stop_easy_hard's Mantel-Haenszel odds ratio and pooled stopping shares at the given cuts; with `forced`, forced
+    errors leave the risk set and a stop is a last attempt that is not forced."""
+    nan = float("nan")
+    err, p, who, run, last = d["err"], d["p"], d["who"], d["run"], d["last"]
+    if forced is not None:
+        err, last = err & ~forced, last & ~forced
+    easy, hard = err & (p >= easy_cut), err & (p <= hard_cut)
+    sel = easy | hard
+    stratum = who[sel] * 3 + np.minimum(run[sel], 3) - 1
+    stop, e = last[sel], easy[sel]
+    su, si = np.unique(stratum, return_inverse=True)
+    cnt = lambda mask: np.bincount(si, weights=mask.astype(float), minlength=len(su))
+    a, b, c, dd = cnt(stop & e), cnt(~stop & e), cnt(stop & ~e), cnt(~stop & ~e)
+    n = a + b + c + dd
+    num, den = (a * dd / np.maximum(n, 1)).sum(), (b * c / np.maximum(n, 1)).sum()
+    return {"or": float(num / den) if den > 0 and num > 0 else nan,
+            "stop_easy": float(last[easy].mean()) if easy.any() else nan,
+            "stop_hard": float(last[hard].mean()) if hard.any() else nan,
+            "n_easy": int(easy.sum()), "n_hard": int(hard.sum())}
+
+
+def ps_rel(lg):
+    """The PS_rel keys (D0055; the block comment above)."""
+    nan = float("nan")
+    out = {}
+    for suffix, domains in (("", (W.MATHS,)), ("_all", W.TAUGHT)):
+        d = ps_prep(lg, domains)
+        if d is None:
+            continue
+        lo, hi = np.quantile(d["p_item"], PS_REL_Q)
+        out[f"PS_rel_cut_easy{suffix}"], out[f"PS_rel_cut_hard{suffix}"] = float(hi), float(lo)
+        if d["forced"] is not None:
+            r = ps_or(d, hi, lo, forced=d["forced"])
+            out[f"PS_rel_n_forced_err{suffix}"] = int((d["err"] & d["forced"]).sum())
+        else:
+            r = {"or": nan, "stop_easy": nan, "stop_hard": nan, "n_easy": 0, "n_hard": 0}
+        out.update({f"PS_rel_or{suffix}": r["or"], f"PS_rel_stop_easy{suffix}": r["stop_easy"],
+                    f"PS_rel_stop_hard{suffix}": r["stop_hard"], f"PS_rel_n_easy_err{suffix}": r["n_easy"],
+                    f"PS_rel_n_hard_err{suffix}": r["n_hard"]})
+        if suffix == "":
+            lit = ps_or(d, hi, lo)
+            out.update({"PS_rel_or_literal": lit["or"], "PS_rel_stop_easy_literal": lit["stop_easy"],
+                        "PS_rel_stop_hard_literal": lit["stop_hard"], "PS_rel_n_easy_err_literal": lit["n_easy"],
+                        "PS_rel_n_hard_err_literal": lit["n_hard"]})
+            out["PS_rel_quit_log"] = int(d["forced"] is not None)
+    return out
+
+
 # ---- EE: the model against the programme's Eedi results ----
 
 def ee_check(w):
@@ -2917,6 +3007,7 @@ def main():
     r.update(lb_known(w))
     r.update(lc_levels(lg, w))
     r.update(ps_stop_easy_hard(lg))  # easy-vs-hard stopping odds (error-run-quitting)
+    r.update(ps_rel(lg))  # the same at the model-relative cut, forced ends out (D0055; no draw)
     r.update(lf_fluency(lg))
     if HARNESS_IAFM:
         r.update(iafm_stats(lg))

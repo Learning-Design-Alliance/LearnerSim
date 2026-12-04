@@ -63,3 +63,4 @@ line saying which record replaces it.
 | [D0052](D0052-m1-prevail-bounded.md) | M1_prevail_ratio without its pole: report-only M1_prevail_share (registered form) and M1_prevail_logratio (rival), no draw |
 | [D0053](D0053-v8-lag-angle.md) | V8_lag_Q as an angle: report-only V8_lag_Q_angle = atan2(r1, r0) with r1 and r0 kept, beside V8_lag_Q, no draw |
 | [D0054](D0054-n1-low-mean.md) | N1_low_mean: report-only mean of the low-C game shares over 27 games on their own streams, beside N1_low |
+| [D0055](D0055-ps-rel.md) | PS_rel: report-only error-run quitting at the model-relative cut, mathematics only, forced ends out (QUIT_LOG 1), literal and all-domain readings beside |
