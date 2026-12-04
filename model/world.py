@@ -871,6 +871,14 @@ ATT_ETA0 = 0.0
 # `correct`, and w.att_y_obs for a harness), drawn on the same uniform as the outcome. Everything the world does with an
 # attempt (help decisions, learning, stability, G9 events, the returned y its callers learn from) sees the release p.
 ATT_ETA0_OBS = 0
+# C4S_DIAG (0 = off = the release): C4S's source answered Eedi's diagnostic multiple-choice questions, a different instrument
+# from tutored practice (Eedi M4: the thirds' questions ran at error rates .386 / .366 / .352). 1 logs a second outcome,
+# `correct_diag`, drawn on the same uniform at C4_ETA0 in place of ATT_ETA0 (the instrument's own intercept), and
+# patterns.v7d_end reads C4S from it. Everything else, learning included, is unchanged. Draw-free.
+C4S_DIAG, C4_ETA0 = 0, 0.0
+# ASK_DT (0.0 = the release): shifts the help-ask rule's judged-success threshold and its cut-off (.5 and .6) together.
+# A behavioural constant: refitted with ATT_ETA0, which raises judged success and so lowers asking (M4_isolates).
+ASK_DT = 0.0
 SP_G, SP_T, HALF_MAX = 0.15, 10.0, 2000.0  # v7f
 RELATIONAL = os.environ.get("RELATIONAL", "1") == "1"  # v7g
 SP_G2, SP_FAIL, RG0, RG_K = 2.0, 0.85, -3.0, 4.0  # v7h
@@ -2920,7 +2928,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         prop = HELP_PROP * np.exp(GOAL_SCALE * GOAL_SCALE_HSG * (HELP_MAP * g0[:, MAP] - HELP_PAV * g0[:, PAV]))
         if not hints:  # row 8: nobody asks (as HELP_PROP 0); the ask and peer draws are still made
             prop = np.zeros_like(prop)
-        ask = self_help & (w.rng.random(n) < np.minimum(1, prop / (1 + np.exp(-3 * (0.5 - ph))))) & (ph < 0.6)
+        ask = self_help & (w.rng.random(n) < np.minimum(1, prop / (1 + np.exp(-3 * (0.5 + ASK_DT - ph))))) & (ph < 0.6 + ASK_DT)
         to_peer = ask & is_short & (w.rng.random(n) < PEER_SHARE)
         support[ask & ~to_peer] = HINT
         if to_peer.any():
@@ -2967,6 +2975,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     p, overload, q_rec = p_of(np.where(hinted, np.maximum(0, n_un - HINT_REMOVES), n_un), HINT_BOOST * hinted)
     p_obs = (p_of(np.where(hinted, np.maximum(0, n_un - HINT_REMOVES), n_un), HINT_BOOST * hinted + ATT_ETA0)[0]
              if ATT_ETA0_OBS else None)  # draw-free
+    p_diag = (p_of(np.where(hinted, np.maximum(0, n_un - HINT_REMOVES), n_un),
+                   HINT_BOOST * hinted + C4_ETA0 - (0.0 if ATT_ETA0_OBS else ATT_ETA0))[0]
+              if C4S_DIAG else None)  # draw-free
     p_pre = p
     guess = ((v8e2_floor_tau(w, idx, d, tau) if V8E2 else tau) < -1.8) & (support != ANSWER_AI)
     if help_ok and d in TAUGHT:
@@ -3059,6 +3070,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     if ATT_ETA0_OBS:  # where p was replaced (guess floor, answers given, confusion) the recorded p is that p
         p_o = np.where(p != p_pre, p, p_obs)
         y_obs = (u_y < p_o) & ~miserr
+    if C4S_DIAG:
+        y_diag = (u_y < np.where(p != p_pre, p, p_diag)) & ~miserr
     # row 226 (20 Nov 2026): miserr so far is the fragment's readout alone; option elimination (USE_ELIM: `pick`, and
     # FRAG's `land`) sets entries below, never on one the readout set, so miserr & ~mis_read is the elimination share
     # (logged as `miserr_elim`; the misconception count is miserr & ~miserr_elim). A copy: draw-free, read only by the log.
@@ -3098,6 +3111,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         y = y & (behav == 0)
         if ATT_ETA0_OBS:
             y_obs = y_obs & (behav == 0)
+        if C4S_DIAG:
+            y_diag = y_diag & (behav == 0)
         guess = guess | on | harvest | protest  # no learning, no memory update from these
         frag = frag & ~(on | harvest | protest)  # not effortful: not fragmentary (c4e)
         if learn:
@@ -3254,6 +3269,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     if ATT_ETA0_OBS:
         y_obs = y_obs & ~miserr
         w.att_y_obs = y_obs
+    if C4S_DIAG:
+        y_diag = y_diag & ~miserr
     if log:
         logged, it_dt = item, np.int16
         if SPARSE_ITEMS:  # variant ids, then composites shifted after them (logged_items)
@@ -3265,6 +3282,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                              ("miserr_elim", miserr & ~mis_read, np.bool_), ("behav", behav, np.int8), ("guess", guess, np.bool_),
                              ("ask", ask_to, np.int8)):
             w.log[key].append(np.asarray(val).astype(dt))
+        if C4S_DIAG:
+            w.log.setdefault("correct_diag", []).append(np.asarray(y_diag, dtype=np.bool_))
         if WD_CLOCK:  # row 401: the attempt's start on the clock
             w.log["sec"].append(np.asarray(w.wd_t[idx], dtype=np.float64).copy())
         if "frag" in w.log:  # c4e: FRAG worlds only
