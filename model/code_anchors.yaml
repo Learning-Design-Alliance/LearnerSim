@@ -168,7 +168,7 @@ mechanisms:
   help-seeking-gaming:
   - fn: attempt
     from: prop = HELP_PROP * np.exp(GOAL_SCALE * GOAL_SCALE_HSG * (HELP_MAP * g0[:, MAP] - HELP_PAV * g0[:, PAV]))
-    to: ask = self_help & (w.rng.random(n) < np.minimum(1, prop / (1 + np.exp(-3 * (0.5 - ph))))) & (ph < 0.6)
+    to: ask = self_help & (w.rng.random(n) < np.minimum(1, prop / (1 + np.exp(-3 * (0.5 + ASK_DT - ph))))) & (ph < 0.6 + ASK_DT)
     was: 'world.py 1521-1522 at an earlier commit'
   - fn: attempt
     from: start = w.rng.random(n) < 1 / (1 + np.exp(-(GAME_BASE + w.game_disp[idx] + GOAL_SCALE * GOAL_SCALE_HSG * (-GAME_VALUE * value_units(w,
