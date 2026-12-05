@@ -1602,7 +1602,8 @@ def build(seed: int = 0) -> World:
     w.sim[PER_DOMAIN - 1::PER_DOMAIN] = 0.0
     if IL_D1:  # the same draw, rescaled (R101 and IL_D1 are not combined)
         assert not R101, "IL_D1 and R101 both rescale similarity"
-        w.sim = w.sim * (D1_SIM_MAX / SIM_MAX)
+        if SIM_MAX > 0:  # SIM_MAX 0 (the no-discrimination rival) draws every similarity at 0: nothing to rescale
+            w.sim = w.sim * (D1_SIM_MAX / SIM_MAX)
     w.il_prev_k = np.full(n, -1, np.int64)  # IL_D1 / IL_D2: each learner's last attempted component and its day
     w.il_prev_cal = np.full(n, -999, np.int64)
     w.d2_r = np.zeros((n, K))  # IL_D2: commonality per learner and component (read only under IL_D2)
