@@ -26,11 +26,15 @@ targets:
 - N1_high
 - NWi_wicked
 - KPb_before
-- C4S_top
 - KPbT_strong
 - KPbT_weak_e
 confirmed_out:
   C4S_gap: 'D0061: full size on the shipped base (1,500 learners, 16 spent seeds) .106, below [.26, .44] on 16 of 16; R5
     raises the bottom third''s systematic share; C4 is carried, not credited (score.NOT_CREDITED)'
   C4S_bottom: 'D0061: full size on the shipped base (16 spent seeds) .514, above [.23, .44] on 16 of 16 (C4S_top minus
-    C4S_gap per seed, patterns.py computes C4S_gap as top minus bottom); the same finding as C4S_gap; C4 not credited'
+    C4S_gap per seed, patterns.py computes C4S_gap as top minus bottom); the same finding as C4S_gap; C4 not credited.
+    D0064 (C4S on the diagnostic instrument): .424 in the fast world, inside on 12 of 16 spent seeds, .417 on eight fresh
+    seeds; kept out while C4S_gap is'
+  C4S_top: 'D0064: on the diagnostic instrument the thirds move together and the gap stays closed (C4S_gap): .546 in the
+    fast world, inside [.60, .78] on 1 of 16 spent seeds, .537 on eight fresh seeds; the same finding as C4S_gap; C4 not
+    credited'

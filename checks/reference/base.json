@@ -1,5 +1,5 @@
 {
- "digest": "98a97a1c7a647a6d",
+ "digest": "c6e49e9e1f3fa037",
  "REL": {
   "G9": 5,
   "G9_F1_SESS": 4,
@@ -47,14 +47,21 @@
   "ENG_EPISODE": 1,
   "G9_GFIX": 1,
   "G9_M1_M": 5.0,
-  "G9_M1_S1": 30.0,
+  "G9_M1_S1": 33.6053,
   "IL_D1": 1,
   "D1_C0": 0.0,
   "D1_SIM_MAX": 1.0,
   "D1_G": 0.092,
   "IL_D2": 1,
   "D2_G": 0.1,
-  "D2_B": 0.5
+  "D2_B": 0.5,
+  "ATT_ETA0": 3.40044,
+  "ATT_ETA0_OBS": 0,
+  "C4S_DIAG": 1,
+  "C4_ETA0": 1.34405,
+  "ASK_DT": 0.220698,
+  "G_LESSON": 0.159941,
+  "G_PRACTICE": 0.0416837
  },
  "HARNESS": {
   "evaluate.R58_DESIGN_FIX": true
@@ -106,7 +113,6 @@
   "ENG_EPISODE": "D0029",
   "G9_GFIX": "D0063",
   "G9_M1_M": "D0063",
-  "G9_M1_S1": "D0063",
   "IL_D1": "D0063",
   "D1_C0": "D0063",
   "D1_SIM_MAX": "D0063",
@@ -114,6 +120,14 @@
   "IL_D2": "D0063",
   "D2_G": "D0063",
   "D2_B": "D0063",
+  "G9_M1_S1": "D0064",
+  "ATT_ETA0": "D0064",
+  "ATT_ETA0_OBS": "D0064",
+  "C4S_DIAG": "D0064",
+  "C4_ETA0": "D0064",
+  "ASK_DT": "D0064",
+  "G_LESSON": "D0064",
+  "G_PRACTICE": "D0064",
   "evaluate.R58_DESIGN_FIX": "D0002"
  },
  "N_LEARNERS": 500,

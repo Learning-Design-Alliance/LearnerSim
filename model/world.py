@@ -372,7 +372,7 @@ SCHOOL_DAYS = 360
 C_COUPLING = 0.80
 M0 = 0.08
 R_INTRINSIC = 0.002
-G_PRACTICE = 0.04
+G_PRACTICE = 0.0416837  # release base: fitted jointly (D0064); 0.04 before D0064 (v0 judgement)
 MEM_DUR = 0.3
 FSRS_C, FSRS_F = 0.5, 19 / 81
 S0, G_STAB, S_EXP, R_EFF, FAIL_FRAC, STUDY_FRAC = 1.0, 3.0, 0.17, 0.8, 0.5, 0.2
@@ -670,7 +670,7 @@ HYPER = ((0, 1), (1, 2, 3), (3, 4), (4, 5, 6), (5, 6, 7))
 COMPOSITE_ITEMS = 10
 RHO_SELF, KAPPA_SELF, RHO_VALUE = 0.10, 0.15, 0.05
 SUPPORT = 0.8
-G_LESSON = 0.35
+G_LESSON = 0.159941  # release base: fitted jointly (D0064); 0.35 before D0064 (v0 judgement)
 RATE_B, RATE_V = 0.3, 0.3
 E_INNER = 3.0
 KAPPA_NEAR = 0.05
@@ -863,22 +863,22 @@ WARM_DROP, CLIM_SHIFT, CARRY = 0.6, 0.5, 0.4
 # v7c: conceptual change by prevalence (set before any v7c run)
 SC_MAX, SC_REF, SC_ERR, RF_SC, RF_PRIM = 1.6, 0.04, 0.10, 0.3, 0.4
 SLIP, KN_K = 0.05, 12.0  # v7d
-# ATT_ETA0 (practice observation intercept, D0064; 0.0 = release, unchanged): a constant added to attempt()'s response
-# logit, i.e. every item's difficulty as attempt() sees it shifted by -ATT_ETA0 (1PL). test_score's checks do not
-# read it. Fitted with C4_ETA0, ASK_DT and the learning rates (D0064); off by default.
-ATT_ETA0 = 0.0
+# ATT_ETA0 (practice observation intercept, D0064; 0.0 = the base before D0064): a constant added to attempt()'s
+# response logit, i.e. every item's difficulty as attempt() sees it shifted by -ATT_ETA0 (1PL). test_score's checks do
+# not read it. Release base: fitted jointly with C4_ETA0, ASK_DT and the learning rates (D0064).
+ATT_ETA0 = 3.40044
 # ATT_ETA0_OBS (screen only; 0 = ATT_ETA0 as above): 1 applies ATT_ETA0 to the recorded outcome only (the log's
 # `correct`, and w.att_y_obs for a harness), drawn on the same uniform as the outcome. Everything the world does with an
 # attempt (help decisions, learning, stability, G9 events, the returned y its callers learn from) sees the release p.
 ATT_ETA0_OBS = 0
-# C4S_DIAG (0 = off = the release): C4S's source answered Eedi's diagnostic multiple-choice questions, a different instrument
+# C4S_DIAG (on in the release base, D0064; 0 = the practice-log readout before D0064): C4S's source answered Eedi's diagnostic multiple-choice questions, a different instrument
 # from tutored practice (Eedi M4: the thirds' questions ran at error rates .386 / .366 / .352). 1 logs a second outcome,
 # `correct_diag`, drawn on the same uniform at C4_ETA0 in place of ATT_ETA0 (the instrument's own intercept), and
 # patterns.v7d_end reads C4S from it. Everything else, learning included, is unchanged. Draw-free.
-C4S_DIAG, C4_ETA0 = 0, 0.0
-# ASK_DT (0.0 = the release): shifts the help-ask rule's judged-success threshold and its cut-off (.5 and .6) together.
+C4S_DIAG, C4_ETA0 = 1, 1.34405  # release base (D0064); 0, 0.0 before it
+# ASK_DT (release base .220698, fitted jointly, D0064; 0.0 before D0064): shifts the help-ask rule's judged-success threshold and its cut-off (.5 and .6) together.
 # A behavioural constant: refitted with ATT_ETA0, which raises judged success and so lowers asking (M4_isolates).
-ASK_DT = 0.0
+ASK_DT = 0.220698
 SP_G, SP_T, HALF_MAX = 0.15, 10.0, 2000.0  # v7f
 RELATIONAL = os.environ.get("RELATIONAL", "1") == "1"  # v7g
 SP_G2, SP_FAIL, RG0, RG_K = 2.0, 0.85, -3.0, 4.0  # v7h
@@ -1040,8 +1040,9 @@ G9_EV_S = 15.0  # seconds of psychological time per event (judgement); read by _
 G9_GFIX = 1  # release base (D0063); 0 = the double count, as from D0005 to D0063
 # G9 5, M1 multiplicative stability (D0062; the release form since D0063; F1 is G9 1): m, the stability gain of a success at
 # R = e^-1 (judgement, from B2's closed form), and S1, the stability in days set by the first success (FITTED to
-# P13_summer_loss on spent seeds with G9_GFIX 1; 20, 30, 45 and 90 tried, D0062).
-G9_M1_M, G9_M1_S1 = 5.0, 30.0
+# P13_summer_loss on spent seeds with G9_GFIX 1; 20, 30, 45 and 90 tried, D0062; refitted jointly with the practice
+# constants to 33.6053, D0064; 30.0 from D0063 to D0064).
+G9_M1_M, G9_M1_S1 = 5.0, 33.6053
 # G9 F1 time scale and reading (diag/g9_f1_timescale.py, row 58; NOT REGISTERED, 0/False = off = F1 as committed)
 G9_F1_BLOCK = 0  # (a) events per R&K 5-minute period for an attempt or restudy pass (0: one event is one period)
 G9_F1_SESS = 4  # release base (D0005, D0026). (b) events per learner, component and day that add storage (0: no cap)

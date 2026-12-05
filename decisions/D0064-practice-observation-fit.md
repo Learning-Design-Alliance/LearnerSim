@@ -1,8 +1,8 @@
-# D0064 Practice accuracy: the observation intercept, C4S on its source's instrument and the help-ask shift, fitted jointly (off)
+# D0064 Practice accuracy: the observation intercept, C4S on its source's instrument and the help-ask shift, fitted jointly (adopted)
 
-Recorded 5 Dec 2026. Proposed and tested by an agent for the maintainer. Four switches in `model/world.py`, all off by
-default, so the release is unchanged bit for bit (`checks/test_practice_switches.py`). A candidate setting is recorded
-here for the 1.1.0 release session to adopt or not; nothing here changes a default.
+Recorded 5 Dec 2026. Proposed and tested by an agent for the maintainer. Four switches in `model/world.py`, first merged
+off by default with their fitted candidate recorded here. **Adopted 5 Dec 2026** for the 1.1.0 release base: the
+candidate's settings are the defaults (`model/world.py`, `model/release_base.py`), see *Adoption* below.
 
 **Why.** On the 1.1.0 base the simulated learners answer tutored practice correctly about half the time (curriculum
 practice accuracy .50) and first attempts .35. Three tutor-log corpora put practice accuracy at .74-.87 and the first
@@ -65,3 +65,23 @@ before the run). Verdict CONFIRMED:
   .28 / .36).
 - Every constant above is fitted on simulated statistics against published bands; none is read from a source directly.
   The three practice corpora are fitting-only.
+
+**Adoption (5 Dec 2026).** The release session adopted the candidate as the 1.1.0 default, on top of D0063. The
+defaults in `model/world.py` and `model/release_base.py` are the candidate's values; `model/constants.yaml` records the
+four learning and observation constants as fitted (`G_LESSON` flagged: .160 is below its registered range [.175, .7]).
+`checks/fast_tier.py` keeps the base before this decision reachable as `PRACTICE_OFF` (the four switches off, `G_LESSON`
+.35, `G_PRACTICE` .04, `G9_M1_S1` 30), and `FORMS_OFF` now includes it, so the state-estimator smoke still reads the
+1.0 base. The fast tier's reference and seed SDs are remade on the new base
+(`model/reviews/2026-12-05-band-review-practice-observation-fit.md`, *Adoption*; base digest
+`c6e49e9e1f3fa037`). C4S_top moves to the fast
+tier's `confirmed_out` (in band on 1 of 16 spent seeds; the C4S_gap finding seen from the top); the fast tier passes,
+17 of 17 gated targets in band.
+
+Rivals not taken:
+- **The 1.1.0 base as D0063 left it** (every switch off). Practice accuracy .504 against a real .74-.87 and first
+  attempts .35 against .61-.66; the candidate brings practice accuracy into its band with no fitted target implausible
+  and the known-answer battery no worse.
+- **The runner-up exact point of round 2.** Its first-attempt accuracy was lower than the candidate's, its rule (ii)
+  objective higher, and its P13 .370 at N 500, outside [.05, .35], which the registered amendment refuses. The selection
+  rule (highest first-attempt accuracy, then the lowest objective within one standard error) was registered before the
+  round was read.

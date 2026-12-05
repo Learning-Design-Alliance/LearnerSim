@@ -10,8 +10,8 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 - Practice-observation switches, off by default (D0064; `model/reviews/2026-12-05-band-review-practice-observation-fit.md`):
   `ATT_ETA0` (an intercept on the attempt logit), `ATT_ETA0_OBS` (screen only), `C4S_DIAG` and `C4_ETA0` (C4S read on a
   draw-free diagnostic outcome, its source's instrument; reports `C4S_diag_acc`) and `ASK_DT` (the help-ask threshold).
-  A jointly fitted candidate, confirmed on fresh seeds, is recorded for the release session; no default changes.
-  `checks/test_practice_switches.py` checks they are off and that `C4S_DIAG` is draw-free.
+  A jointly fitted candidate, confirmed on fresh seeds, is recorded for the release session (since adopted: see
+  Changed). `checks/test_practice_switches.py` checks the defaults and that `C4S_DIAG` is draw-free.
 - Band records for six report-only rows (D0059; `model/reviews/2026-12-04-band-review-w5-blind-bands.md`): M3_qw,
   the three DC4 pair readings, V8_lag_Q_angle, N1_low_mean, the PS_rel rows (kept as set) and KPbT_strong as a proxy
   with a transport variance, each with its source location, interval type and variance components, set by a reader who
@@ -119,6 +119,16 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   KPb_strong (read as KPbT_strong) is the first. No output, band or role changes (`checks/test_proxy_block.py`).
 
 ### Changed
+
+- **The practice-observation fit adopted into the 1.1.0 base (D0064).** Seven defaults change on top of D0063, and every
+  model output with them: an intercept on the attempt logit (`ATT_ETA0` 3.40), C4S read on its source's diagnostic
+  instrument (`C4S_DIAG` 1, `C4_ETA0` 1.34), the help-ask shift (`ASK_DT` .22), and the learning constants refitted
+  with them (`G_LESSON` .160 from .35, flagged below its registered range; `G_PRACTICE` .0417 from .04; `G9_M1_S1` 33.6
+  from 30). Practice accuracy .789 (was .504) on fresh seeds. Disclosed in D0064: first-attempt accuracy .576 stays
+  below its band, C4S_gap is the binding target, C4S_top leaves its band while C4S_bottom and P1_gain enter, and help
+  asked after an error roughly doubles. The fast tier's reference and seed SDs are remade on the new base (band review
+  `model/reviews/2026-12-05-band-review-practice-observation-fit.md`); the base before D0064 stays reachable as
+  `PRACTICE_OFF` in `checks/fast_tier.py`, and `FORMS_OFF` includes it.
 
 - **The 1.1.0 release base (D0063).** Four defaults change, and every model output with them: interleaving's strategy
   choice separated from execution (`IL_D1` 1) with sequential attention (`IL_D2` 1); G9's labile part decays once
