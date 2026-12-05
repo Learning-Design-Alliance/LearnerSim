@@ -863,9 +863,9 @@ WARM_DROP, CLIM_SHIFT, CARRY = 0.6, 0.5, 0.4
 # v7c: conceptual change by prevalence (set before any v7c run)
 SC_MAX, SC_REF, SC_ERR, RF_SC, RF_PRIM = 1.6, 0.04, 0.10, 0.3, 0.4
 SLIP, KN_K = 0.05, 12.0  # v7d
-# ATT_ETA0 (practice-accuracy observation screen; 0.0 = release, unchanged): a constant added to attempt()'s response
+# ATT_ETA0 (practice observation intercept, D0064; 0.0 = release, unchanged): a constant added to attempt()'s response
 # logit, i.e. every item's difficulty as attempt() sees it shifted by -ATT_ETA0 (1PL). test_score's checks do not
-# read it. Screen only: unsourced, spent seeds.
+# read it. Fitted with C4_ETA0, ASK_DT and the learning rates (D0064); off by default.
 ATT_ETA0 = 0.0
 # ATT_ETA0_OBS (screen only; 0 = ATT_ETA0 as above): 1 applies ATT_ETA0 to the recorded outcome only (the log's
 # `correct`, and w.att_y_obs for a harness), drawn on the same uniform as the outcome. Everything the world does with an
