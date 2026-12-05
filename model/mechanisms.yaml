@@ -1864,8 +1864,8 @@ mechanisms:
         - RT_SD
         constants:
           sourced: 0
-          fitted: 0
-          judgement: 9
+          fitted: 1
+          judgement: 8
           structural: 1
         tier: insufficient
         basis: 'C0 (every term names a source, two of the gain''s terms analogues); no rung rests on data'
@@ -3423,8 +3423,8 @@ mechanisms:
         - DAYS_PER_COMP
         constants:
           sourced: 0
-          fitted: 0
-          judgement: 6
+          fitted: 1
+          judgement: 5
           structural: 1
         tier: inferred
         basis: rests on literature at the strand level and 7 of 7 judgement or structural constants; no data test or held-out
