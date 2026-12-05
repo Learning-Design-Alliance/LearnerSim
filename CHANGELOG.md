@@ -7,6 +7,11 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Added
 
+- Practice-observation switches, off by default (D0064; `model/reviews/2026-12-05-band-review-practice-observation-fit.md`):
+  `ATT_ETA0` (an intercept on the attempt logit), `ATT_ETA0_OBS` (screen only), `C4S_DIAG` and `C4_ETA0` (C4S read on a
+  draw-free diagnostic outcome, its source's instrument; reports `C4S_diag_acc`) and `ASK_DT` (the help-ask threshold).
+  A jointly fitted candidate, confirmed on fresh seeds, is recorded for the release session; no default changes.
+  `checks/test_practice_switches.py` checks they are off and that `C4S_DIAG` is draw-free.
 - Band records for six report-only rows (D0059; `model/reviews/2026-12-04-band-review-w5-blind-bands.md`): M3_qw,
   the three DC4 pair readings, V8_lag_Q_angle, N1_low_mean, the PS_rel rows (kept as set) and KPbT_strong as a proxy
   with a transport variance, each with its source location, interval type and variance components, set by a reader who
