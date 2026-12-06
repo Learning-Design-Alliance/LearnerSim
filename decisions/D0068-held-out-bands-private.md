@@ -49,8 +49,8 @@ public band is a target any fitting session can read.
   an SD, a default of 0.0, counts in `site/explorer.html`).
 - The names, and the code that computes and scores each held-out statistic.
 
-**Disclosure.** Every held-out band was public in `model/patterns.py` from this repository's first commit (`f95eea9`,
-29 Nov 2026) until this change, and stays readable in its history, which is not rewritten. The targets are kept held
+**Disclosure.** Every held-out band was public in `model/patterns.py` from this repository's first commit (29 Nov
+2026) until this change, and stays readable in its history, which is not rewritten. The targets are kept held
 out, not replaced (the maintainer, 6 Dec 2026: there are not enough targets left to choose new ones), and every result
 scored on them carries this disclosure: the held-out stage's scorer prints it, and the release paper states it. The
 fast tier's earlier references (until this change) carried pass and fail verdicts of held-out checks. G1R_map, a

@@ -394,7 +394,7 @@ def self_test() -> int:
         sf = Path(td) / "sealed-keys.json"
         sf.write_text(json.dumps({"names": ["FK1_d", "FK2_r"], "families": ["FKF_"]}))
         sealed = lambda n: SK.is_sealed(n, sf)  # noqa: E731
-        src = ('import numpy as np\n'
+        src = ('import math as np\n'
                'BANDS = {"FIT_r": (0.1, 0.5),\n'
                '         # derived from a source: d 0.42\n'
                '         "FK1_d": (0.2, np.inf),  # held out\n'
