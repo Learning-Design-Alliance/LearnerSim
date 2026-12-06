@@ -57,6 +57,7 @@ BANDS = _SB.restore("model/versions/patterns_v6b.py:BANDS", {  # copied from PRE
 "PS1_spin": (0.005, 0.12), "PS2_quit": (0.04, 0.20),
     "PS2_share": (0.30, 0.60),
 "TG_ratio": (1.8, np.inf), 
+"IL1_d1": (0.20, 0.70),
 })
 BUILT_IN = {"P6", "P9"}
 

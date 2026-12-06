@@ -2108,7 +2108,6 @@ mechanisms:
         - G4_wa
         - H1_bottom_1101b
         - H1_top_1101b
-        - IL1_d1
         - KPa_intuitive
         - KPg_gap
         - LA_diff
@@ -2182,10 +2181,6 @@ mechanisms:
         - target: H1_top_1101b
           level: unspecified
           note: pattern H1 failing
-        - target: IL1_d1
-          level: harness
-          note: 'pattern IL1 failing, out of reach; Harness estimand differs from the band''s sources in materials and design: chess
-            and typing components in one between-learner session against within-student Grad'
         - target: KPa_intuitive
           level: harness
           note: pattern KP-a failing, out of reach; Band rests on one item in one section (36 of 46 error points, N 28 per Redish);
@@ -2315,11 +2310,11 @@ mechanisms:
         rung_it_reaches: C3
         horizon: weeks
         needs_people: none
-      focus_score: 3198
+      focus_score: 3075
       focus_inputs:
         influence: 41
         distance_to_C5: 3
-        open_misses: 26
+        open_misses: 25
       inputs:
         ablations: []
         reads: []
@@ -2449,7 +2444,6 @@ mechanisms:
         - G4_wa
         - H1_bottom_1101b
         - H1_top_1101b
-        - IL1_d1
         - KPa_intuitive
         - KPg_gap
         - LA_diff
@@ -2523,10 +2517,6 @@ mechanisms:
         - target: H1_top_1101b
           level: unspecified
           note: pattern H1 failing
-        - target: IL1_d1
-          level: harness
-          note: 'pattern IL1 failing, out of reach; Harness estimand differs from the band''s sources in materials and design: chess
-            and typing components in one between-learner session against within-student Grad'
         - target: KPa_intuitive
           level: harness
           note: pattern KP-a failing, out of reach; Band rests on one item in one section (36 of 46 error points, N 28 per Redish);
@@ -2654,11 +2644,11 @@ mechanisms:
         rung_it_reaches: C2
         horizon: weeks
         needs_people: none
-      focus_score: 4264
+      focus_score: 4100
       focus_inputs:
         influence: 41
         distance_to_C5: 4
-        open_misses: 26
+        open_misses: 25
       inputs:
         ablations: []
         reads: []
@@ -3332,6 +3322,7 @@ mechanisms:
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
     isolation:
       block: attempt and response
+      block_without_held_out: misconceptions and transfer
       boundary_inputs:
       - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
@@ -3654,6 +3645,7 @@ mechanisms:
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: attempt and response
+      block_without_held_out: misconceptions and transfer
       boundary_inputs:
       - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
@@ -3940,15 +3932,10 @@ mechanisms:
         test sittings); C4: S1 needs the on-age harness and the confusion flag logged; S4 and S5 lean against the form on held
         data, weakly'
       performance:
-        held_out_targets:
-        - IL1_d1
+        held_out_targets: []
         passing: 0
         passing_targets: []
-        misses:
-        - target: IL1_d1
-          level: harness
-          note: 'pattern IL1 failing, out of reach; Harness estimand differs from the band''s sources in materials and design:
-            chess and typing components in one between-learner session against within-student Grad'
+        misses: []
         basis: 'out/ledger/pattern-status.json (base-s2 pattern table frozen from a working note not in this repository,
                  seeds 0-4; carried = passes >= 3 of 5)'
       influence:
@@ -3964,11 +3951,11 @@ mechanisms:
         rung_it_reaches: C2
         horizon: now
         needs_people: none
-      focus_score: 4
+      focus_score: 0
       focus_inputs:
         influence: 1
         distance_to_C5: 4
-        open_misses: 1
+        open_misses: 0
       inputs:
         ablations:
         - no_discrimination
@@ -3980,6 +3967,7 @@ mechanisms:
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
     isolation:
       block: knowledge growth and retention
+      block_without_held_out: misconceptions and transfer
       boundary_inputs:
       - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
@@ -4248,6 +4236,7 @@ mechanisms:
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
     isolation:
       block: attempt and response
+      block_without_held_out: misconceptions and transfer
       boundary_inputs:
       - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
@@ -4579,6 +4568,7 @@ mechanisms:
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
     isolation:
       block: knowledge growth and retention
+      block_without_held_out: option-elimination (alone)
       boundary_inputs:
       - 'bus: attempt outcome'
       - 'bus: state gaming'
@@ -6043,6 +6033,7 @@ mechanisms:
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: motivation, beliefs and behaviour
+      block_without_held_out: parental-help (alone)
       boundary_inputs:
       - 'bus: practice volume and selection'
       - 'bus: state beta'
@@ -6720,6 +6711,7 @@ mechanisms:
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C0"}
     isolation:
       block: attempt and response
+      block_without_held_out: misconceptions and transfer
       boundary_inputs:
       - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'

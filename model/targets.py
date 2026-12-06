@@ -41,6 +41,10 @@ CORRECTED = _SB.restore("model/targets.py:CORRECTED", {
              # these aggregates are published, under this repository's CC BY 4.0), bracketing the holdout and in-sample
              # estimators; the gap is now an interval (reviews/2026-12-04-band-review-existing-rows.md)
              "C4S_bottom": (0.23, 0.44), "C4S_top": (0.60, 0.78), "C4S_gap": (0.26, 0.44),
+             # (David, 19 Nov 2026; row 230 (b) with (c)): re-sourced to Taylor & Rohrer 2010 (d 1.21, the design the
+             # harness runs), 1.21 -+ sqrt(.44404^2 + .25^2 + .23) (SE of d, row 230's widening, Brunmair & Richter's maths
+             # tau^2), [0.5102, 1.9098]; was Rohrer et al. 2015's [0.2, 0.7] (diag/_flags.py)
+             "IL1_d1": (0.51, 1.91),
              # the blind band review of four targets (reviews/2026-11-25-blind-band-review-four.md), applied before the final calibration: P2_self_concept is the on-age latent maths-German competence r
              # (Lohbeck 2019 .45, Table 2 p. 142; Weidinger et al. 2019 .39-.46, Table 2; Schneider & Sparfeldt 2020 .26,
              # Table 2; random-effects mean .395, 95% prediction interval [.16, .59]), was Moller et al. 2009's pooled .10
@@ -300,7 +304,7 @@ STAGED_OFF_AGE_2 = {
         "G2_share": "no observation-based rate below Grade 6",
         "KPa_intuitive": "Years 4-5 student-level misconception shares (~N) are a different statistic from the harness's "
                          "answer-level conditional share",
-        "IL1_d1": "Grade 4 d N [~N, N] (Taylor & Rohrer 2010) sits above the N edge; one study, wide interval; flagged "
+        "IL1_d1": "Grade 4 d 1.21 [~.34, 2.08] (Taylor & Rohrer 2010) sits above the .70 edge; one study, wide interval; flagged "
                   "for the source-to-harness mapping",
         "B1_test": "TIMSS Grade 4 is a country-level ordering of school belonging, not an individual r(maths belonging, post)",
         "TK_trap": "source sample's grade unread", "LA_r": "no age moderator reported", "Z3_increase": "no study below Grade 8",
@@ -465,6 +469,7 @@ STAGED_DRAFT_1 = {
 #   (STAGED_ESTIMAND_1 acceptance_pending_harness_change) is not built, so AT5_d stays report-only.
 # - IL1_d1: Rohrer, Dedrick & Stershic 2015, 1-day d [sealed], [sealed] CI [[sealed], [sealed]], in place of STAGED_MAPPING_1's d > 0.
 STAGED_GRADES_1 = _SB.restore("model/targets.py:STAGED_GRADES_1", {
+    "IL1_d1": (0.07, 0.77),
 })
 
 

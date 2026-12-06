@@ -202,6 +202,7 @@ import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, where
 _sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
 import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 MAIN_BANDS = _SB.restore("model/diag/row101_disc_fit.py:MAIN_BANDS", {"TG_ratio": (1.8, float("inf")),
+                                                                      "IL1_d1": (0.20, 0.70),
 })  # h1_memory.MAIN_BANDS (main_reads_103_104's banded keys)
 TR_PRACTICE_D = -2.02  # Taylor & Rohrer 2010 practice accuracy 68% vs 99% (claims.yaml, unused by any readout)
 

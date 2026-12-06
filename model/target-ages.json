@@ -498,14 +498,12 @@
   "age_provenance": "verified (out/audit/target-ages-verified.md)"
  },
  "IL1_d1": {
+  "band": ".20–.70",
   "source": "Rohrer et al. 2015; Brunmair & Richter 2019 (PR l.188)",
   "source_age": "grade 7 (Rohrer); meta pooled. On-age study in repo: Taylor & Rohrer 2010, grade 4 / ages 10–11",
   "instrument": "T",
   "match": "OFF",
-  "age_provenance": "repo",
-  "sealed_fields": [
-   "band"
-  ]
+  "age_provenance": "repo"
  },
  "AT1_d": {
   "source": "Mezulis et al. 2004 meta (PR l.220)",

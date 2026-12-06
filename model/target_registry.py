@@ -112,6 +112,13 @@ SCORED_ON = "targets.SCORED_ON"  # band_from of a row scored on a restated band 
 U = "unspecified"
 TYPES = {"constant", "sign", "ordering", "distribution", "function"}
 ROLES = {"tuned", "held-out", "diagnostic"}
+# Rows the maintainer moved from held out to calibration by decision, before any constant is fitted to them: tuned with
+# no fitted_by. A fit record that later uses one names its constant as for any tuned row.
+CALIBRATION_BY_DECISION = {
+    "IL1_d1": "the maintainer's decision of 4 Dec 2026: no longer held out (its band was seen during the programme's "
+              "fitting work, and a review could not establish that a battery reading from the same source is a "
+              "different statistic, so the two are compared openly); a calibration target (D0069)",
+}
 AGE = {"ON", "PART", "OFF", U}
 HANDLING = {"conversion", "declared"}
 READ_LEVELS = {"FULL", "ABSTRACT", "SECONDARY", "NONE", U}
@@ -323,6 +330,8 @@ def propose_role(key: str, where: str, fits: dict, staged: dict) -> tuple:
     where = home(key, where)
     if key in fits:
         return "tuned", "fitted: " + "; ".join(f"{c} ({r})" for c, r in fits[key].items())
+    if key in CALIBRATION_BY_DECISION:
+        return "tuned", "a calibration target by " + CALIBRATION_BY_DECISION[key]
     if where == "targets.V8F_CALIB":
         return "tuned", "targets.V8F_CALIB calibration row (registration r3)"
     if where.startswith("targets.V8F_") or where == "targets.V8F_RE2":
@@ -987,7 +996,8 @@ def check(reg: dict) -> list:
             P.append(f"{k}: a V8F_CALIB row must be tuned")
         named = {f.get("constant") for f in e.get("fitted_by") or [] if isinstance(f, dict)}
         if role == "tuned" and not named and home(k, where) not in ("targets.V8F_CALIB", "targets.V8F_SC_ROWS", "targets.V8F_RE_ROWS",
-                                                           "targets.V8F_RE2", "targets.V8F_P2_SC") and k != "P2_self_concept":
+                                                           "targets.V8F_RE2", "targets.V8F_P2_SC") and k != "P2_self_concept" \
+                and k not in CALIBRATION_BY_DECISION:
             P.append(f"{k}: tuned but fitted_by names no constant")
         for c in fits.get(k, {}):
             if role != "tuned":

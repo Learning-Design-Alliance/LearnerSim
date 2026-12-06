@@ -73,6 +73,7 @@ VERSION = "v7k-ee"  # patterns.VERSION's stem; the output file is patterns-<VERS
 # the statistic key the run reads (patterns.py), and a note on the age reading.
 import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 AGE_SPEC = _SB.restore("model/age_runs.py:AGE_SPEC", {
+    "IL1_d1": ((12.0, 13.0), 1, "IL1_d1", "Rohrer et al. 2015 grade 7 (the band's on-age stratum is still being decided)"),
 })
 # TK_trap: the midpoint is weighted to grade 8 ([sealed]): [sealed] rather than [sealed], which would tie and go to cycle 1.
 MIDPOINT_OVERRIDE = _SB.restore("model/age_runs.py:MIDPOINT_OVERRIDE", {})
@@ -96,6 +97,7 @@ VALUE_NOTE_12 = ("value enters through skipping and optional work (world.py scho
 # original source's band at the source's age; never a band adopted from evidence at another age. --check holds each
 # against targets.yaml (live: the entry's `band`; re-derived: its clause's band_task band).
 AGE_BAND = _SB.restore("model/age_runs.py:AGE_BAND", {
+    "IL1_d1": ((0.20, 0.70), "live", "Rohrer, Dedrick & Stershic 2015, with Brunmair & Richter 2019", "size"),
 })
 
 # Per-target flags (C3, C4), reported beside each reading, never NOT READ. The rule's clock is the source's ages
@@ -108,7 +110,7 @@ FLAGS = _SB.restore("model/age_runs.py:FLAGS", {
                    "school timing: the source's pupils are in middle school; cycle 1 reads an elementary setting"),
     "G3_pap": ("partial age: reads N-N (model grade 6), the youngest half-year of the source's 12-14",
                "school timing: the source's pupils are in middle school; cycle 1 reads an elementary setting"),
-    "IL1_d1": ("partial age: the source is grade 7; the read year is model grade 6 (ages overlap N-N only)",
+    "IL1_d1": ("partial age: the source is grade 7; the read year is model grade 6 (ages overlap 12.0-12.5 only)",
                "school timing: the source's pupils are in middle school; cycle 1 reads an elementary setting"),
     "AT5_d": ("partial age: the source is grade 9; the read year is model grade 8 (ages overlap N-N only)",
               "school timing: the source's ninth graders have just entered high school, which the model does not have"),

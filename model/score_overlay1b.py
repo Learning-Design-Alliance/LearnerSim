@@ -85,7 +85,7 @@ PATS = {"LC_rho": "LC", "LF_rt": "LF", "IL1_d1": "IL1", "P8_pre_gain": "P8", "AT
         "Z3_increase": "Z3", "G4_map": "G4", "P3_d10": "P3", "KPa_intuitive": "KP-a", "LA_r": "LA"}
 # STAGED-CHECK.md's last column, frozen here (registration s3): what each named key does at this registration
 import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
-HELD_OUT_YES = _SB.restore("model/score_overlay1b.py:HELD_OUT_YES", {})
+HELD_OUT_YES = _SB.restore("model/score_overlay1b.py:HELD_OUT_YES", {"IL1_d1": ("IL1_d1", (0.0, INF))})
 FIT_BANDS = {"P8_pre_gain": "P8_pre_gain", "Z3_increase": "Z3_increase", "V8E_r_value_pre": "V8E_r_value_pre_gc4",
              "V8E_ach_to_value": "V8E_ach_to_value"}
 REPORT_ONLY = ("AT3_quit", "AT5_d", "G4_map", "KPa_intuitive", "LA_r", "P3_d10")
@@ -96,7 +96,8 @@ BESIDE = {"IL1_d1": (tuple(T.STAGED_GRADES_1["IL1_d1"]), "re-derived band (fligh
 # literal (bands, report-only set, declared keys by item); the sha256 of targets.py and targets.yaml at the review.
 FROZEN_OVERLAY = {
     "band": _SB.restore("model/score_overlay1b.py:FROZEN_OVERLAY/band", {"V8E_r_value_pre": (0.168, 0.271),
-             "V8E_ach_to_value": (0.035, 0.094), }),
+             "V8E_ach_to_value": (0.035, 0.094), 
+             "IL1_d1": (0.0, INF),}),
     "ro": ["AT3_quit", "AT5_d", "G4_map", "KPa_intuitive", "LA_r", "P3_d10"],
     "item": {"estimand-audit": ["AT3_quit", "AT5_d", "G4_map", "KPa_intuitive", "LA_r", "P3_d10", "P8_pre_gain",
                                 "V8E_ach_to_value", "V8E_r_value_pre", "Z3_increase"],
@@ -175,7 +176,7 @@ def build(seeds=COUNTED_SEEDS, cand=CAND, base=BASE):
     return SC.Spec(
         version="overlay1b", seeds=list(seeds), candidate=cand, base=base, null=base, null_label="base re-run",
         counted={"LF_rt": Counted(key="LF_rt", band=(-INF, _SB.lit("model/score_overlay1b.py@177-1")), rule="band", k=4, direction=1),
-                 "IL1_d1": Counted(key="IL1_d1", band=(_SB.lit("model/score_overlay1b.py@178-2"), INF), rule="band", k=4, direction=1)},
+                 "IL1_d1": Counted(key="IL1_d1", band=(0.0, INF), rule="band", k=4, direction=1)},
         calibration=[], calibration_held=True, harm_mode="gated", harm_reference=HARM_REF,
         counterfactual_rules=False, target_registry=True, fits=(), graded_scoring=True,
         report_keys=["LC_rho_cr_mid", "LF_rt", "IL1_d1", "IL1_d30", "P8_pre_gain", "Z3_increase", *VALUE_KEYS[:3],

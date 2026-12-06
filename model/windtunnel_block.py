@@ -94,7 +94,7 @@ RULES = {
     "B08": {"targets": [], "verdict_if_no_target": "NO ISOLATED TEST POSSIBLE"},
     "B07": {"targets": _SB.restore("model/windtunnel_block.py:RULES/B07/targets", {}),
             "report_only": ["T1_dip_share"]},
-    "B48": {"targets": _SB.restore("model/windtunnel_block.py:RULES/B48/targets", {})},
+    "B48": {"targets": _SB.restore("model/windtunnel_block.py:RULES/B48/targets", {"IL1_d1": [0.2, 0.7]})},
 }
 
 

@@ -36,7 +36,7 @@
   "N1": true,
   "N2": "sealed"
  },
- "v6a": "V6A: 2 OF 3 | failed: LB | sealed: LA, LC, LE, LF, TF, TG, IL1",
+ "v6a": "V6A: 2 OF 4 | failed: LB, IL1 | sealed: LA, LC, LE, LF, TF, TG",
  "v6a_checks": {
   "LA": "sealed",
   "LB": false,
@@ -46,7 +46,7 @@
   "LF": "sealed",
   "TF": "sealed",
   "TG": "sealed",
-  "IL1": "sealed",
+  "IL1": false,
   "IL3": true
  },
  "v6b": "V6B: 3 OF 4 | failed: PS2 | sealed: AT3, AT4, AT5 | AT1 plumbing SEALED",
@@ -93,31 +93,31 @@
   "RF1": "sealed",
   "SL1": "sealed"
  },
- "v7f": "V7F: 2 OF 2 | sealed: IL1",
+ "v7f": "V7F: 2 OF 3 | failed: IL1",
  "v7f_checks": {
   "SP1": true,
   "P13": true,
-  "IL1": "sealed"
+  "IL1": false
  },
  "v7g": "V7G: 1 OF 1 | sealed: NW-a",
  "v7g_checks": {
   "B2r": true,
   "NW-a": "sealed"
  },
- "v7h": "V7H: 3 OF 4 | failed: C4m | sealed: IL1",
+ "v7h": "V7H: 3 OF 5 | failed: IL1, C4m",
  "v7h_checks": {
   "SP1": true,
-  "IL1": "sealed",
+  "IL1": false,
   "C4m": false,
   "P13": true,
   "RG1": true
  },
- "v7i": "V7I: 3 OF 3 | sealed: LE, IL1",
+ "v7i": "V7I: 3 OF 4 | failed: IL1 | sealed: LE",
  "v7i_checks": {
   "LD": true,
   "LE": "sealed",
   "SP1": true,
-  "IL1": "sealed",
+  "IL1": false,
   "P13": true
  },
  "v7j": "V7J: 1 OF 1 | sealed: AT3, AT4",
@@ -243,6 +243,7 @@
   "TG_tell_far": 0.03087044534412956,
   "IL1_prac_blocked": 0.8571998722860791,
   "IL1_prac_interleaved": 0.6891562064156206,
+  "IL1_d1": 0.3165398251251845,
   "IL3_high": 0.5599987981504403,
   "IL3_low": 0.1756757727276393,
   "IL1_d30": 0.20991297182619428,
@@ -869,6 +870,10 @@
   "TG_ratio": [
    1.8,
    Infinity
+  ],
+  "IL1_d1": [
+   0.2,
+   0.7
   ]
  },
  "attempts": 1961096,
