@@ -70,3 +70,73 @@ definition and the source only.
 - **LD_high_paired**: stays report-only; no affordable size reaches a fitting ceiling (D0066, section 3).
 - **G1R_pap**: stays report-only (noise ceiling .57); no change.
 - **N1_low_mean**: unchanged; its band record stands (D0059).
+
+## 5. The bands, set by a blind reader
+
+Written 6 Dec 2026 by a reader who had seen no simulated value of N1_low_takeovers, N1_low_mean, N1_low_games,
+BF1_context or its sub-run keys, BF_ind, BF2_angle or the P7 rows. This section is the band record the requests above
+ask for. **It contains no model value.** The registry and `model/targets.py` are not edited: every row stays
+report-only, as requested, and the bands are read by the search programme's reading with this record.
+
+**What the reader saw.** This file's sections 1-4, the registry entries they name (N1_low, BF1_context, BF2_angle,
+P7_item_ratio) and `model/targets.py`. Disclosed, as possible anchors: in section 4, "noise ceiling .57" for G1R_pap
+(a property of the row's noise, not a reading of it; no band here concerns G1R_pap); while reading `model/targets.py`
+for another band record (`2026-12-06-band-review-prediction-intervals.md`), an earlier simulated reading of
+P2_achievement and the bands, not values, of three held-out keys. None concerns a row here.
+
+| row | centre | low | high | interval_type | variance holds |
+|---|---|---|---|---|---|
+| N1_low_takeovers (games of 27) | 0 | 0 | 11 | prediction, one-sided (beta-binomial predictive) | sampling of the source's trials and of the 27 games; transport bounded (below); off-age widening added at reading, as for N1_low_mean |
+| BF1_context_sub | as BF1_context | | | as BF1_context | as BF1_context: nothing in it is sized to the model's sample |
+| BF_ind_sub, BF2_angle_sub | as BF_ind, BF2_angle | | | as registered | as registered |
+| P7_item_excess (as the ratio a3/a01) | .20 | .15 | .39 | judgement envelope (reference bin x scale transport) | the source derivation's range, and the logit-to-accuracy transport; internal source, so report-only or a fit band at most |
+
+### N1_low_takeovers
+
+**Source.** Centola et al. (2018), above. Below the tipping point no trial took over: the five below-threshold trials
+(Fig. 2, p. 1117: committed minorities of 4 of 20, 4 of 21, 6 of 29, 5 of 26 and 5 of 30, 17% to 21%) ended with
+final adoption shares among the non-committed of 0, .056, .165, 0 and .078 (Fig. 3 of the accepted manuscript), every
+one below the .5 line; p. 1118 gives their mean, 6%. So the source's count is 0 takeovers in 5 trials.
+
+**Derivation.** The band is on the count, a prediction for 27 new games from 0 of 5. With a Jeffreys prior on the
+per-game takeover probability, the posterior is Beta(.5, 5.5) and the predictive for 27 games is beta-binomial; its 97.5%
+quantile is 11, so the band is [0, 11] (a share of games at most .41). Sensitivity: the 95% quantile is 9; a uniform
+prior gives 13 (97.5%) and 11 (95%); Kerman's prior gives 10 and 7; the Clopper-Pearson upper bound on 0 of 5 (.52)
+gives 14. The games share a world and are not fully independent, which widens the true predictive somewhat; the
+Jeffreys band is kept as the stance's default and the uniform prior's 13 is its rival.
+
+**Transport.** The harness's committed shares are .08, .16 and .20 (2, 4 and 5 of 25). Two of the three sit below the
+source's 17-21% and one inside it, so the per-game takeover probability can be no higher than in the source's trials
+(a smaller minority tips no more often): the band is conservative upward for those games. The source's participants
+were adults online with no age stated; the reading adds N1_low's off-age widening, as for N1_low_mean. Lower edge 0 is
+the count's floor, not a test: a model that takes over in no game is inside the band, as the source is.
+
+### BF1_context_sub, BF_ind_sub and BF2_angle_sub
+
+The bands carry over unchanged. No component of either band was sized to the model's 60 classes. BF1_context's band
+describes the coefficient of one study like Fang et al.'s primary-school studies: its sampling and between-study parts
+come from those studies, not from the model, and the model's own sampling enters the implausibility through the seed
+term, which shrinks with the larger world as it should. Class size stays 25, so the bias in the contextual coefficient
+from the class mean's unreliability, which depends on class size and not on the number of classes, is the same.
+BF2_angle's band [-0.733, -0.423] is the arctangent of Guo et al.'s ratio [-.90, -.45] (a judgement conversion, D0046);
+nothing in it depends on the model's size. BF_ind_sub carries BF_ind's band likewise.
+
+So `BF1_context_sub` carries whichever band `BF1_context` holds. `2026-12-06-band-review-prediction-intervals.md` (pull
+request #434) rebuilds that band as a prediction interval, [-.48, .10]; until it merges, the registered band stands.
+
+### P7_item_excess
+
+**Source.** The internal analysis cited in `P7_item_ratio`'s registry entry: item-repeat gains on the logit scale of
+1.21 below one minute, .566 at 8-24 hours and .132 at 1-3 days, so a3 / a01 is .15 to .28 depending on which bin
+stands for lags 0-1 (the derivation's range; .20 a judgement inside it).
+
+**Derivation.** The harness reads accuracy, not logits. Transported over base accuracies .5 to .9 and an a01 of .57 to
+1.21 on the logit scale (the two candidate reference bins), the accuracy ratio a3 / a01 spans [.154, .392]. The
+two-sided band is on the ratio: **[.15, .39]** (width .24), centre the registered .20. On the excess as defined
+(a3 − .20 a01), the same band is excess / a01 in [−.05, +.19], a width of .24 a01. The source cannot give a01's size on
+the accuracy scale (it runs from .04 to .27 over the transport), so a width in absolute units would be invented.
+
+**Recommendation.** The band-relative trust test uses the ratio form, or a width of .24 a01 with the model's own a01 as
+the scale, disclosed beside its verdict. The registered one-sided band (excess ≤ 0, ratio ≤ .20) is stricter than the
+source supports once the scale is transported: a ratio up to .39 is inside the source's range. The row stays report-only
+(internal source); this record does not change the registry.
