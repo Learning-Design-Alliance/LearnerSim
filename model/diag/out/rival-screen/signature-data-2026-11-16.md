@@ -15,11 +15,11 @@ Seven signature statistics have a band in `targets.yaml` but are not among the 3
 
 | Statistic | Rival | Base -> rival | Band | Reading |
 |---|---|---|---|---|
-| G4_wa | goals/no-harvest-link | .167 -> .035 | in targets.yaml | base inside, rival outside: separates them now (band is a construct proxy, Fritz et al. 2023 measured dishonesty, not hint harvesting) |
+| G4_wa | goals/no-harvest-link | [sealed] -> [sealed] | in targets.yaml | base inside, rival outside: separates them now (band is a construct proxy, Fritz et al. 2023 measured dishonesty, not hint harvesting) |
 | TG_ratio | transfer/no-span | 2.50 -> 0.94 | in targets.yaml | base inside, rival outside: separates them now (band is grade 8, off-age; Schwartz et al. 2011, 10.1037/a0025140) |
-| P8_pre_gain | lesson/curriculum-ceiling | .032 -> -.117 | [-.25, .10] | both inside: the band is too wide to separate them |
+| P8_pre_gain | lesson/curriculum-ceiling | [sealed] -> [sealed] | [[sealed], [sealed]] | both inside: the band is too wide to separate them |
 | M1_asymmetry | discussion/confidence-only | 2.18 -> 1.55 | >= 5 | base itself outside: a base failure; cannot separate until the base is fixed |
-| IAFM_theta | coupling/no-intrinsic-growth | -.566 -> -.641 | [.158, .924] | base itself outside |
+| IAFM_theta | coupling/no-intrinsic-growth | [sealed] -> [sealed] | [[sealed], [sealed]] | base itself outside |
 | C4S_gap | options/misconception-only | .094 -> -.141 | >= .15 | base itself outside |
 | M4_reciprocity | peers/nominations-not-help | .974 -> .673 | [.30, .60] | base outside; the rival moves toward the band but does not reach it |
 

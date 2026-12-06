@@ -8,8 +8,8 @@ Epistemology: what kind of knowing each measure reads.*
 ## The clash, read ontologically
 
 KP-b needs *more* right answers at year end (strong .32 → .55–.75, weak .26 → .40–.60). The other five
-need performance to be *less* a function of the practised scalar: LB 1.74 → ≥ 2, G1_map .30 → ≤ .21,
-G4_skip −.36 → ≥ −.35, D1 .17 → ≤ .15, P5 .40 → ≥ .45. One quantity cannot be both decisively acquired
+need performance to be *less* a function of the practised scalar: LB [sealed] → ≥ 2, G1_map [sealed] → ≤ [sealed],
+G4_skip −[sealed] → ≥ −[sealed], D1 [sealed] → ≤ [sealed], P5 [sealed] → ≥ [sealed]. One quantity cannot be both decisively acquired
 and loosely expressed. The code shows why. `answer_kind` (world.py:1436) scores the Bao–Redish "expert"
 answer as `respond(logistic(ability(theta)), known(theta/L))` unless the fragment fires, and `fires`
 (world.py:1020) also reads theta/L. So *which model the learner uses* (KP-b) and *can they produce the

@@ -43,15 +43,15 @@ KPbT_weak_n:
     clause: In a weak course, a substantial intuitive weight remains at the post-test, lower than before instruction.
     grade: hazy
     band_adequacy: adequate
-    basis: "Traditional post-test D22 .50 against .68 pre. No interval. AGE (university), ID (recitation type as a proxy; timing inferred), N (one institution)."
+    basis: "Traditional post-test D22 sealed against sealed pre. No interval. AGE (university), ID (recitation type as a proxy; timing inferred), N (one institution)."
     read_level: FULL
     source_locator: Bao & Redish arXiv physics/0207069, Table 2, Traditional Pre and Post D22
     blind: false
   size:
-    clause: Intuitive weight at the weak-course post-test is .40-.60.
+    clause: Intuitive weight at the weak-course post-test is sealed-sealed.
     grade: hazy
     band_adequacy: adequate
-    basis: "Point value .50, no CI. AGE, ID and N. Band excludes the no-learning value .68."
+    basis: "Point value sealed, no CI. AGE, ID and N. Band excludes the no-learning value sealed."
     read_level: FULL
     source_locator: Bao & Redish arXiv physics/0207069, Table 2, Traditional Post D22
     blind: false
@@ -111,15 +111,15 @@ KPb_weak_n:
     clause: At year end, in classes whose teacher does not know the misconception, a substantial intuitive weight remains, lower than before.
     grade: hazy
     band_adequacy: adequate
-    basis: "Source from the KP-b row. Traditional D22 .68 pre to .50 post. No interval. AGE, ID, N."
+    basis: "Source from the KP-b row. Traditional D22 sealed pre to sealed post. No interval. AGE, ID, N."
     read_level: FULL
     source_locator: Bao & Redish arXiv physics/0207069, Table 2, Traditional Pre and Post D22
     blind: false
   size:
-    clause: Year-end intuitive weight in classes whose teacher does not know the misconception is .40-.60.
+    clause: Year-end intuitive weight in classes whose teacher does not know the misconception is sealed-sealed.
     grade: hazy
     band_adequacy: adequate
-    basis: "Point value .50, no CI. AGE, ID, N."
+    basis: "Point value sealed, no CI. AGE, ID, N."
     read_level: FULL
     source_locator: Bao & Redish arXiv physics/0207069, Table 2, Traditional Post D22
     blind: false
@@ -222,15 +222,15 @@ LE_d:
     clause: Retrieval practice, compared with re-exposure, improves performance on transfer items.
     grade: soft
     band_adequacy: adequate
-    basis: "Source from the LE row (PR l.183): Pan & Rickard 2018, random-effects meta-analysis, 192 effect sizes, 122 experiments, 67 articles, N = 10,382; d = 0.40, 95% CI [0.31, 0.50]. The direction is secure. Soft, not firm: ages and lags are pooled (mostly adult laboratory samples; the 7-day lag is not isolated). After PET-PEESE and selection-model correction, intercepts often show 'no positive transfer when none of the aforementioned moderators are present'."
+    basis: "Source from the LE row (PR l.183): Pan & Rickard 2018, random-effects meta-analysis, 192 effect sizes, 122 experiments, 67 articles, N = 10,382; d = sealed, sealed CI [sealed, sealed]. The direction is secure. Soft, not firm: ages and lags are pooled (mostly adult laboratory samples; the 7-day lag is not isolated). After PET-PEESE and selection-model correction, intercepts often show 'no positive transfer when none of the aforementioned moderators are present'."
     read_level: ABSTRACT
-    source_locator: Pan & Rickard 2018, Psych Bull 144(7):710-756, abstract (PMID 29733621); K3 sec. 3.3
+    source_locator: Pan & Rickard 2018, Psych Bull 144(7):710-756, abstract (PMID 29733621); K3 sec. sealed
     blind: true
   size:
-    clause: The transfer benefit of retrieval practice over re-exposure at about a week is d .25-.55.
+    clause: The transfer benefit of retrieval practice over re-exposure at about a week is d sealed-sealed.
     grade: hazy
     band_adequacy: adequate
-    basis: "The pooled d of .40 [.31, .50] sits inside the band. But the bias-corrected intercepts are 'substantially reduced', so the pooled magnitude depends on the moderators (response congruency, elaborated retrieval, initial success). ID: the estimand depends on which moderators the harness configuration has. AGE: ages are pooled, mostly adults. Band excludes 0."
+    basis: "The pooled d of sealed [sealed, sealed] sits inside the band. But the bias-corrected intercepts are 'substantially reduced', so the pooled magnitude depends on the moderators (response congruency, elaborated retrieval, initial success). ID: the estimand depends on which moderators the harness configuration has. AGE: ages are pooled, mostly adults. Band excludes sealed"
     read_level: ABSTRACT
     source_locator: Pan & Rickard 2018, abstract
     blind: true
@@ -256,7 +256,7 @@ M1_neither_gain:
     clause: Pairs in which neither member answered correctly still gain on an isomorphic question after discussion, compared with classes without discussion.
     grade: hazy
     band_adequacy: admits-null
-    basis: "Source from the M1 row: Smith et al. 2009, undergraduate genetics, about 350 students. Abstract: 'peer discussion enhances understanding, even when none of the students in a discussion group originally knows the correct answer'. Secondary (Scheffer 2011): 44% of students wrong on Q1 before and after discussion answered the isomorphic Q2 correctly, with four options. No group-level number for no-one-knew groups and no interval read. ID: the design has no no-discussion comparison classes, so 'against classes without discussion' is not the source's contrast. AGE: university. N: one course. The band (1e-9, inf) admits a null world about half the time."
+    basis: "Source from the M1 row: Smith et al. 2009, undergraduate genetics, about 350 students. Abstract: 'peer discussion enhances understanding, even when none of the students in a discussion group originally knows the correct answer'. Secondary (Scheffer 2011): sealed of students wrong on Q1 before and after discussion answered the isomorphic Q2 correctly, with four options. No group-level number for no-one-knew groups and no interval read. ID: the design has no no-discussion comparison classes, so 'against classes without discussion' is not the source's contrast. AGE: university. N: one course. The band (sealed, inf) admits a null world about half the time."
     read_level: ABSTRACT
     source_locator: Smith et al. 2009, Science 323:122-124, abstract (PMID 19119232); Scheffer 2011 GMS Z Med Ausbild 28(1):Doc08 (PMC3140391)
     blind: true
@@ -325,15 +325,15 @@ M3_wrong_hub:
     clause: When the central source is wrong, revision raises group error.
     grade: hazy
     band_adequacy: adequate
-    basis: "Centralised networks where the central node moved away from the truth: group-mean error rose 19%, median error 32% (n = 13, P < .01). The abstract says centralised groups 'become more likely to increase in error'. ID (estimation error; the subset is defined by the central node's movement), AGE, N."
+    basis: "Centralised networks where the central node moved away from the truth: group-mean error rose sealed, median error sealed (n = 13, P < sealed). The abstract says centralised groups 'become more likely to increase in error'. ID (estimation error; the subset is defined by the central node's movement), AGE, N."
     read_level: FULL
     source_locator: Becker et al. 2017, Results 'Centralized Networks'; abstract
     blind: true
   size:
-    clause: The rise in the class's share wrong with a wrong central source is +.10 to +.60.
+    clause: The rise in the class's share wrong with a wrong central source is sealed to sealed.
     grade: hazy
     band_adequacy: adequate
-    basis: "+19% (mean) and +32% (median) are relative changes in estimation error, not shares wrong; no CI. ID, AGE, N. Band excludes 0."
+    basis: "sealed (mean) and sealed (median) are relative changes in estimation error, not shares wrong; no CI. ID, AGE, N. Band excludes sealed"
     read_level: FULL
     source_locator: Becker et al. 2017, Results 'Centralized Networks'
     blind: true
@@ -342,15 +342,15 @@ M4_downhill:
     clause: In classroom help networks, help flows mostly from higher to lower achievers.
     grade: hazy
     band_adequacy: adequate
-    basis: "Source from the M4 row (PR l.124): van Rijsewijk et al. 2016, 40 Dutch secondary classes, 3 waves, N = 840, mean age 13.4. RSiena: 'lower academic achievers indicated that they received help from their higher achieving peers'. No share printed (QUAL at this read level), no interval read. ID: nominations for help of any kind ('homework, ... a flat [bicycle] tire, or when you are feeling down'), not academic help only. N: one cohort (SNARE). AGE: the record flags OFF."
+    basis: "Source from the M4 row (PR l.124): van Rijsewijk et al. 2016, 40 Dutch secondary classes, 3 waves, N = 840, mean age sealed. RSiena: 'lower academic achievers indicated that they received help from their higher achieving peers'. No share printed (QUAL at this read level), no interval read. ID: nominations for help of any kind ('homework, ... a flat [bicycle] tire, or when you are feeling down'), not academic help only. N: one cohort (SNARE). AGE: the record flags OFF."
     read_level: ABSTRACT
     source_locator: van Rijsewijk et al. 2016, Dev Psych 52(6):894-908, abstract (PMID 27228450)
     blind: true
   size:
-    clause: At least .60 of help ties run from higher to lower achievers.
+    clause: At least sealed of help ties run from higher to lower achievers.
     grade: hazy
     band_adequacy: adequate
-    basis: "Neither 2016 (abstract) nor 2018 (full text: 'The article does not report this measure') prints a share. QUAL, ID, N. The band excludes the no-direction value .50."
+    basis: "Neither 2016 (abstract) nor 2018 (full text: 'The article does not report this measure') prints a share. QUAL, ID, N. The band excludes the no-direction value sealed."
     read_level: ABSTRACT
     source_locator: van Rijsewijk et al. 2016 abstract; van Rijsewijk et al. 2018 PLOS ONE, Table 1 (no such measure)
     blind: true

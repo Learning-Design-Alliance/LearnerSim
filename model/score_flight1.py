@@ -7,9 +7,9 @@ harvesting cut; value constants at their current values, nothing staged from the
 fix that touches a flight-critical row, applied in memory (never written into targets.py):
 - staged_check.overlay: STAGED_ESTIMAND_1, STAGED_MAPPING_1's sign bands for LF_rt and IL1_d1,
   STAGED_OFF_AGE_1's LC sign band on LC_rho_cr_mid (HARNESS_1104);
-- IL1_d1's re-derived band [.07, .77] (targets.STAGED_GRADES_1, reviews/2026-11-05-blind-bands-IL1-LF.yaml). AT4_r's
+- IL1_d1's re-derived band [[sealed], [sealed]] (targets.STAGED_GRADES_1, reviews/2026-11-05-blind-bands-IL1-LF.yaml). AT4_r's
   re-derived band is NOT applied (AT4_r stays on its sign band, fit-only, not counted); AT5_d stays report-only;
-- HARNESS_P8REL = 1, P8 counted on P8_pre_post_dis against the blind band [.872, .922]
+- HARNESS_P8REL = 1, P8 counted on P8_pre_post_dis against the blind band [[sealed], [sealed]]
   (reviews/2026-11-05-blind-band-P8.yaml); the observed P8_pre_post is printed with its counterfactual;
 - HARNESS_IAFM = 1: C1 and C2 (targets.STAGED_HELDOUT_1) as held-out tests; their null-first condition is the
   floor's null worlds (out/audit/iafm-floor.json F4, F5), not the base re-run (FloorNullBand below);
@@ -55,14 +55,15 @@ BASE = "base-f1"   # unchanged: the base carries no candidate switch; its attemp
 OCC_SD = 0.32
 CANDIDATE_SWITCHES = ("V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.40,V8F_CA=0.30,GAME_HARD=2.0,"
                       "GAME_BASE=-6.25,OBS_2PL=1,HARV_MAP=0.0,HARV_PAP=0.0,V8E2_PSI=0.0,OCC_SD=0.32")
-CANDIDATE_FIXES = {  # BASE-FAIL bookkeeping (review condition (c), 5 Nov): what in the candidate aims at each row
-    "P8_pre_post_dis": "OCC_SD 0.32: occasion error, sourced blind",
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+CANDIDATE_FIXES = _SB.restore("model/score_flight1.py:CANDIDATE_FIXES", {  # BASE-FAIL bookkeeping (review condition (c), 5 Nov): what in the candidate aims at each row
+    "P8_pre_post_dis": "OCC_SD N: occasion error, sourced blind",
     "V8E_r_effort_pre": "the value stack (V8E/V8F switches): a calibration row of it (tuned by V8F_AV/V8F_BI/V8F_BV)",
     "V8F_TE1_r_effort_score": "the value stack (V8E/V8F switches): a calibration row of it (tuned by V8F_AV/V8F_BI/V8F_BV)",
     "V8F_TE3_effort_given_sc": "the value stack (V8E/V8F switches): a calibration row of it (tuned by V8F_AV/V8F_BI/V8F_BV)",
     "V8E4_PF2_value_direct": "the value stack (V8E/V8F switches): a calibration row of it (tuned by V8F_BV)",
-}
-ATTEMPT1_BANDS = {"IAFM_theta_below_mastery": (float("-inf"), 0.718), "IAFM_delta_positive": (0.08, float("inf"))}
+})
+ATTEMPT1_BANDS = _SB.restore("model/score_flight1.py:ATTEMPT1_BANDS", {})
 OCC_CHECK_BAND = (0.03, 0.08)  # the same-day vs one-week retest drop, read before any GO pass
 DC_ROWS_RESTATED = {"DC1_near": (-.06, .08), "DC4_near_minus_far": (-.05, .15)}  # latent readout (as v8h)
 K = 2.0
@@ -156,7 +157,7 @@ def apply_staged():
         T.STAT_IN_DOUBT[k] = "staged report-only (flight 1): " + note.get(k, "")
     T._CURRENT = None
     _APPLIED.update({"corrected": corrected, "calibration": calib, "report_only": sorted(ro),
-                     "not_applied": {"AT4_r [.16, .23]": ": back to its sign band, fit-only, not counted",
+                     "not_applied": {_SB.lit("model/score_flight1.py@160-1"): ": back to its sign band, fit-only, not counted",
                                      "AT5_d": "harness change not built: report-only",
                                      "value re-fit": ": nothing staged from it",
                                      "rows": "no staged check on spent seeds (as v8h)"}})

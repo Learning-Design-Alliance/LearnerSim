@@ -60,7 +60,7 @@ of each other), so the gate is failing on a known miss that H does not touch (tr
 carries it).
 
 Ungated, the H nearest .559 is **15**, the grid end (lag-1 .565, within 1 SE of the aim). It would need the grid extended
-below 15 before it could be taken, and at 15 G2 passes on only 2 of 5 seeds (G2_partial -.087 against -.125 at 42).
+below 15 before it could be taken, and at 15 G2 passes on only 2 of 5 seeds (G2_partial [sealed] against [sealed] at 42).
 Edge-fit condition: not applicable, since nothing was chosen. No calibration row at any H lies within 1 SE of a band edge
 except `V8E_r_value_pre`, which is outside its band.
 

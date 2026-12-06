@@ -218,7 +218,7 @@ not run.
    Restate the verdict as "C1 as specified; C4 blocked on data (S1, S3b)", and state `rung_blockers` in those terms.
 2. **S3a against the null has no sink that held targets can meet, though held targets exist.** The draft says no data
    are available against the null. But the record's own null signature is on registered targets: G3_pap, G4_map,
-   G4_wa and G4_skip are goal–behaviour associations that `no_goals` sets to 0. Write the null's signature on those
+   G4_wa and G4_skip are goal–behaviour associations that `no_goals` sets to [sealed] Write the null's signature on those
    targets: their sign, with a minimum size taken from the bands. Keep the literature directions (S3a) as supporting
    evidence.
 3. **Two source readings are stronger than the source.**
@@ -250,15 +250,15 @@ those terms.
 - **G4_map** (r(latent MAP, year-2 harvest rate)): the form's latent r with the harvest logit is **-.19** (derived:
   coefficients .3 × (-.8, .6, 0, 1.0) on (MAP, PAP, PAV, WA), GOAL_CORR plus domain variance .25, harvest disposition SD
   1.5; the check verified it), attenuated toward 0 on a rare-event share; the null gives 0. Band [-.28, -.06].
-- **G4_wa** (r(latent WA, year-2 harvest share)): the form's latent r is **+.253** (derived the same way); the null 0.
+- **G4_wa** (r(latent WA, year-2 harvest share)): the form's latent r is **[sealed]** (derived the same way); the null 0.
   Band [.08, .30].
 - **Rules (restated 20 Nov, fix-queue row 257), midpoint rules on the form's own value, not on a band edge,** on
   a registered data value of the matched estimand. Let m_map and m_wa be the form's value of the G4_map and G4_wa
   statistics, computed in the world at the base in force at registration (spent seeds, before any data value is read);
-  the null gives 0. **G4_map: an interval including 0 and wholly above m_map / 2 sinks the form in favour of the null;
+  the null gives [sealed] **G4_map: an interval including 0 and wholly above m_map / 2 sinks the form in favour of the null;
   wholly below 0 sinks the null. G4_wa: an interval including 0 and wholly below m_wa / 2 sinks the form in favour of the
   null; wholly above 0 sinks the null.** On the C2 base of 4 Nov (out/audit/goal-harvest-ablation.txt, A0, spent seeds
-  0-4) the form gave G4_map -.133 and G4_wa +.112, and the arm with the goal -> harvest link removed gave -.025 and
+  0-4) the form gave G4_map [sealed] and G4_wa [sealed], and the arm with the goal -> harvest link removed gave [sealed] and
   +.009 (near the null's 0), so the cut points were -.067 and +.056. These replace the registered band edges -.06 and +.08:
   G4_map's band came from Fritz et al.'s dishonesty construct and was withdrawn (an earlier decision), and G4_wa's band rests on the
   same source (an earlier decision). The bands' sources
@@ -304,12 +304,12 @@ $0.034 a call). **PASS** in the first round (all four gaps answered, new problem
 the revision were tidied (no content change): **PASS** again.
 
 Note added when applying (no change to the checked signatures): the record says G4_map's band came from Fritz et al.'s
-dishonesty construct and is withdrawn as a source band (an earlier decision), so item 2's -.06 edge for G4_map is the registered
+dishonesty construct and is withdrawn as a source band (an earlier decision), so item 2's [sealed] edge for G4_map is the registered
 band's edge, kept as the rule's number until the band is replaced; if it is replaced, the rule moves to the new inner
 edge.
 
 Restated 20 Nov (fix-queue row 257): that edge rested on a withdrawn band, so item 2's rules now cut at half the
-form's own computed value of each statistic (G4_map -.133 and G4_wa +.112 on the 4 Nov C2 base, cut points -.067 and
+form's own computed value of each statistic (G4_map [sealed] and G4_wa [sealed] on the 4 Nov C2 base, cut points [sealed] and
 +.056), with the null at 0. The restated rule was put through the same cross-family check; the result is recorded below.
 
 Cross-family check of the restatement, 20 Nov (row 257): openai/gpt-6-sol through `c1_crosscheck.py` (the earlier cross-check brief,

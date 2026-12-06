@@ -50,10 +50,13 @@ HERE = Path(__file__).resolve().parent
 MODEL = HERE.parent.parent
 sys.path.insert(0, str(MODEL))
 import world as W  # noqa: E402
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 OUT = HERE
 SPENT = set(range(0, 32))
-BAND = (0.27, 0.77)  # LA_diff, targets.yaml (Breuer et al. 2023; clauses dir and size soft, fit-band)
+BAND = (_SB.lit("model/traces/familiarity_rig1/familiarity_rig1.py@56-1"), _SB.lit("model/traces/familiarity_rig1/familiarity_rig1.py@56-2"))  # LA_diff, targets.yaml (Breuer et al. 2023; clauses dir and size soft, fit-band)
 EXPOSURES = 6
 TEST_DAY = 359
 GAP = 28  # calendar days, descriptive retention reading (flight 2's weeks)

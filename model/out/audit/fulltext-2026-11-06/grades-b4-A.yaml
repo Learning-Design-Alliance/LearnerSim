@@ -102,17 +102,17 @@ SL1_err:
     clause: "Learners who know a component still err on a small share of non-trap items (slip)."
     grade: soft
     band_adequacy: adequate
-    basis: "Corbett & Anderson 1995 model p(S) as a nonzero slip. Test accuracy of students at the 0.95 mastery criterion was .89 (Exp 2 tests 1-2, whole exercises), .81-.88 (Exp 4 tests), and the authors report persistent individual slip differences (ln slip vs test accuracy r = -.72). Whole-exercise error compounds several goals, and slip is a latent parameter, so the direction (slip > 0, small) is secure but not isolated per item."
+    basis: "Corbett & Anderson 1995 model p(S) as a nonzero slip. Test accuracy of students at the sealed mastery criterion was sealed (Exp 2 tests 1-2, whole exercises), sealed-sealed (Exp 4 tests), and the authors report persistent individual slip differences (ln slip vs test accuracy r = sealed). Whole-exercise error compounds several goals, and slip is a latent parameter, so the direction (slip > 0, small) is secure but not isolated per item."
     read_level: "PARTIAL (scanned; pp. 1, 5-18 read as images)"
     source_locator: "CMU-CS-95-129 pp. 9-17: Tables I-IV, s5 Future Directions (slip parameter)"
     blind: true
   size:
-    clause: "That error rate lies in .03-.12."
+    clause: "That error rate lies in sealed-sealed."
     grade: hazy
     band_adequacy: adequate
-    basis: "No population slip value is printed on the pages I read; the pages give model-implied accuracy and whole-exercise error (.04-.12 absolute errors in prediction, test accuracy .55-.92), not a per-item slip rate for mastered rules, and slip varies across students and rules (individualised estimates, range not printed). An estimate of a slip parameter is not identified separately from guess and state error. Codes: QUAL (no slip quantity printed), ID (latent parameter). I could not confirm the value in pp. 2-4 and 19-22 (not read)."
+    basis: "No population slip value is printed on the pages I read; the pages give model-implied accuracy and whole-exercise error (sealed-sealed absolute errors in prediction, test accuracy sealed-sealed), not a per-item slip rate for mastered rules, and slip varies across students and rules (individualised estimates, range not printed). An estimate of a slip parameter is not identified separately from guess and state error. Codes: QUAL (no slip quantity printed), ID (latent parameter). I could not confirm the value in pp. 2-4 and 19-22 (not read)."
     read_level: "PARTIAL (scanned)"
-    source_locator: "CMU-CS-95-129 Figure 4 definition (p. 6), s4.2-4.4, s5"
+    source_locator: "CMU-CS-95-129 Figure 4 definition (p. 6), s4.2-sealed, s5"
     blind: true
 TG_ratio:
   dir:
@@ -133,10 +133,10 @@ TG_ratio:
     blind: true
 TG_routine:
   no-effect:
-    clause: "invent-first vs tell-first makes no difference on routine problems (|diff| <= .08)"
+    clause: "invent-first vs tell-first makes no difference on routine problems (|diff| <= sealed)"
     grade: hazy
     band_adequacy: null-clause
-    basis: "Word problems (computation): Exp 1 ICC 70.1% (SD 23.1) vs T&P 75.2% (SD 20.3), F(1,124)=1.7, p=.20; Exp 2 64.8 (19.6) vs 66.4 (19.5), F(1,111)=0.21, p=.65, d=.04. T&P is numerically higher in both. Non-significance is not equivalence: with about 64 and 60 per cell the derived 95% intervals for the difference are about [-12.6, +2.4] (Exp 1) and [-8.6, +5.4] (Exp 2) points, so a gap of -8 or worse is not excluded. No equivalence test, one lab, researcher-made test, grade 8 (record: age OFF). Codes: CI0 (cannot exclude +-.08), N, ID."
+    basis: "Word problems (computation): Exp 1 ICC sealed (SD sealed) vs T&P sealed (SD sealed), F(1,124)=sealed, p=sealed; Exp 2 sealed (sealed) vs sealed (sealed), F(1,111)=sealed, p=sealed, d=sealed. T&P is numerically higher in both. Non-significance is not equivalence: with about 64 and 60 per cell the derived sealed intervals for the difference are about [sealed, sealed] (Exp 1) and [sealed, sealed] (Exp 2) points, so a gap of -8 or worse is not excluded. No equivalence test, one lab, researcher-made test, grade 8 (record: age OFF). Codes: CI0 (cannot exclude +sealed), N, ID."
     read_level: FULL
     source_locator: "Schwartz et al. 2011 Table 1, Word Problem Test: Computation (Exp 1), Exp 2 ANCOVA"
     blind: true

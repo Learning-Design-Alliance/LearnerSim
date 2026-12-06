@@ -1,4 +1,4 @@
-# Second grader, batch s2, 2026-11-06. Read: the 7 excerpt files (P7_item_ratio, P9_testing, PS1_spin, PS2_quit, PS2_share, SL1_err, T1_pass_share) and PLAYBOOK section 4.4. Primary papers fetched where reachable: Roediger & Karpicke 2006 (full text, Exp 2), Zhang et al. 2019 EDM (full text, sections 2.1-3.1), Donner & Hardy 2015 (PMC, via fetch summary). Kai et al. 2018 and Corbett & Anderson 1995 could not be retrieved (404 / not reachable), so their clauses are graded from the record only. No model, simulator or run output seen. (A first glob also printed the DC1_near excerpt, outside my list; it held no model value and was not graded.)
+# Second grader, batch s2, 2026-11-06. Read: the 7 excerpt files (P7_item_ratio, P9_testing, PS1_spin, PS2_quit, PS2_share, SL1_err, T1_pass_share) and PLAYBOOK section sealed. Primary papers fetched where reachable: Roediger & Karpicke 2006 (full text, Exp 2), Zhang et al. 2019 EDM (full text, sections 2.1-3.1), Donner & Hardy 2015 (PMC, via fetch summary). Kai et al. 2018 and Corbett & Anderson 1995 could not be retrieved (404 / not reachable), so their clauses are graded from the record only. No model, simulator or run output seen. (A first glob also printed the DC1_near excerpt, outside my list; it held no model value and was not graded.)
 P7_item_ratio:
   dir:
     clause: "The repeated-item advantage fades within days."
@@ -94,7 +94,7 @@ SL1_err:
     source_locator: "none in record; Corbett & Anderson 1995 UMUAI 4:253-278 (not read)"
     blind: true
   size:
-    clause: "That error rate lies in .03-.12."
+    clause: "That error rate lies in sealed-sealed."
     grade: hazy
     band_adequacy: adequate
     basis: "QUAL ID AGE. No source value read; slip estimates vary by skill and fitting constraints, and are latent. Band excludes zero."
@@ -106,15 +106,15 @@ T1_pass_share:
     clause: "After a transition, the new route's performance overtakes the old within 50 exercises in most cases."
     grade: soft
     band_adequacy: adequate
-    basis: "Donner & Hardy 2015 (PMC4577530) quote verified: 'within 50 exercises, the posttransition PL exceeded the pretransition PL in over 80% of the transitions'; 25,280 curves from 22,460 users, four Lumosity tasks. Large N, direction secure. Soft: transitions are detected by curve fitting (conservative fits) so the overtaking statistic is partly built by the detector; adults on speeded game tasks, scores rank-normalized within task, curves restricted to users with >=500 completions (ID AGE FORK). It is a performance-curve transition, a proxy for a route change."
+    basis: "Donner & Hardy 2015 (PMC4577530) quote verified: 'within 50 exercises, the posttransition PL exceeded the pretransition PL in over sealed of the transitions'; 25,280 curves from 22,460 users, four Lumosity tasks. Large N, direction secure. Soft: transitions are detected by curve fitting (conservative fits) so the overtaking statistic is partly built by the detector; adults on speeded game tasks, scores rank-normalized within task, curves restricted to users with >=500 completions (ID AGE FORK). It is a performance-curve transition, a proxy for a route change."
     read_level: SECONDARY
     source_locator: "Donner & Hardy 2015 Results (PMC full text fetched through a summarizer; the quote matches)"
     blind: true
   size:
-    clause: "The pass share is >= .70."
+    clause: "The pass share is >= sealed."
     grade: hazy
     band_adequacy: adequate
-    basis: "ID FORK CI0. 'Over 80%' is printed without the transition count or any interval, a lower bound only, and the share is conditional on the fitted transitions; the one-sided threshold .70 is met by the quoted figure but the quantity is a proxy for the target's construct. Record's note of 78% is not this statistic (the paper's 78% is an immediate drop after transitions). Band is one-sided above a chance share of .5, so it excludes the null."
+    basis: "ID FORK CI0. 'Over sealed' is printed without the transition count or any interval, a lower bound only, and the share is conditional on the fitted transitions; the one-sided threshold sealed is met by the quoted figure but the quantity is a proxy for the target's construct. Record's note of sealed is not this statistic (the paper's sealed is an immediate drop after transitions). Band is one-sided above a chance share of sealed, so it excludes the null."
     read_level: SECONDARY
     source_locator: "Donner & Hardy 2015 Results paragraph on 50 exercises (via PMC fetch summary)"
     blind: true

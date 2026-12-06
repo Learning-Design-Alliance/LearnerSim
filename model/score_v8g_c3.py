@@ -17,6 +17,7 @@ import consolidate as C
 import score as SC
 import targets as T
 from score import CalibRow
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 SEEDS = [57, 58, 59, 60, 61]
 DC_ROWS = ("DC1_near", "DC2_far", "DC2_gap", "DC3_near_ratio", "DC3_far_ratio", "DC4_near_minus_far")
@@ -33,7 +34,7 @@ def check_pins():
     assert set(SC.NOT_CREDITED) == PINNED_NOT_CREDITED, f"veto set changed since registration: {sorted(SC.NOT_CREDITED)}"
     assert all(C.nwh_check(st) == v for st, v in _NWH_CASES), "NW-h rule changed since registration"
     assert not C.nwh_check_old(_NWH_CASES[0][0]), "old NW-h rule changed"  # the counterfactual still uses it
-    assert T.current()["AT4_r"] == (0.0, float("inf")), "AT4 must be the sign check r7 registers"
+    assert T.current()["AT4_r"] == (_SB.lit("model/score_v8g_c3.py@37-1"), float("inf")), "AT4 must be the sign check r7 registers"
     assert SPEC.harm_mode == "gated" and SPEC.harm_reference == "harm-reference.json", "c3 registers the gated harm rule"
     assert SC.GATE_K == 1.5 and SC.CARRIED_SHARE == 0.5, "gated rule parameters changed since registration"
     SC.load_harm_reference(SPEC.harm_reference)  # refuses a reference that no longer matches the live statistics
@@ -98,7 +99,7 @@ def at4_report():
     arms = {"base": "base-c3h", "v8g-c3": "v8g-c3", "h30": "v8g-c3-h30", "h78": "v8g-c3-h78", "mindset off": "v8g-c3-msoff",
             "r7 stack (psi .30)": "v8g-c3-psi30"}
     lines = ["", "## AT4 against both rules (report-only)", "",
-             "| Arm | AT4_r per seed | > 0 | in old band .05-.20 |", "|---|---|---|---|"]
+             _SB.lit("model/score_v8g_c3.py@101-1"), "|---|---|---|---|"]
     for name, tag in arms.items():
         v = [json.loads(C.out_path(tag, s).read_text())["stats"]["AT4_r"] for s in SEEDS]
         lines.append(f"| {name} | {' '.join(f'{x:+.3f}' for x in v)} | {sum(x > 0 for x in v)}/5 | {sum(.05 <= x <= .20 for x in v)}/5 |")

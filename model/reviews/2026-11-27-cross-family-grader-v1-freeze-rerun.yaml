@@ -9,11 +9,11 @@ grades:
   - N
   - AGE
   band_adequacy: adequate
-  basis: The paper reports 8 high-gaming students among 70 (about 11%) and defines high gaming as more than 10% of observed time (pp. 386–387);
-    it reports an average of eight 20-second observations per student over two class periods (pp. 384–385). It does not print a 95% interval;
+  basis: The paper reports 8 high-gaming students among 70 (about sealed) and defines high gaming as more than sealed of observed time (pp. 386–387);
+    it reports an average of eight 20-second observations per student over two class periods (pp. 384–385). It does not print a sealed interval;
     a binomial interval calculated from 8/70 excludes zero. This is one study with only eight high-gaming students, and its participants were
-    approximately 12–14 years old, not 8.5–10.5 (p. 384).
-  numbers_checked: 'agree: 8/70 rounds to the paper’s 11%; no 95% interval is printed'
+    approximately 12–14 years old, not sealed–sealed (p. 384).
+  numbers_checked: 'agree: 8/70 rounds to the paper’s sealed; no sealed interval is printed'
   lifts: N,AGE
   read_level: FULL
   read_note: 1 of 1 papers
@@ -31,10 +31,10 @@ grades:
   codes:
   - N
   band_adequacy: adequate
-  basis: Table 7.10 reports fall–spring Math correlations of 0.85, 0.87, and 0.89 for grades 3–5; correcting with the fall and spring marginal
-    reliabilities in Table 7.7 gives approximately 0.890, 0.906, and 0.922. The report provides no interval for the corrected correlation and
-    covers one school year without a replication. The band [0.867, 0.937] excludes r = 0.
-  numbers_checked: 'differ: 0.867 and 0.937 are not printed in the paper; the calculated grade 3–5 values are approximately 0.890–0.922.'
+  basis: Table sealed reports fall–spring Math correlations of sealed, sealed, and sealed for grades 3–5; correcting with the fall and spring marginal
+    reliabilities in Table sealed gives approximately sealed, sealed, and sealed. The report provides no interval for the corrected correlation and
+    covers one school year without a replication. The band [sealed, sealed] excludes r = sealed
+  numbers_checked: 'differ: sealed and sealed are not printed in the paper; the calculated grade 3–5 values are approximately sealed–sealed.'
   lifts: N
   read_level: FULL
   read_note: 1 of 1 papers

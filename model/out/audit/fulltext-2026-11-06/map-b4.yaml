@@ -288,7 +288,7 @@ PS2_share:
 SL1_err:
   note: 'The record cites the UMUAI 1995 journal article; the copy supplied is the CMU technical report of 15 March
     1995 ("To appear in ... UMUAI"), read in full from rendered page images. The record''s locator ("a parameter bound
-    (slip < .10)") is NOT in this version: no numeric slip value, bound or range is printed anywhere in pp. 1-19
+    (slip < sealed)") is NOT in this version: no numeric slip value, bound or range is printed anywhere in pp. 1-19
     (report pages; Figs. 3-7, Tables I-IV, text). Whether the journal version prints one is not established. The
     record''s statement that the band is a modelling convention, not a measurement, is consistent with what was read.'
   source.read_level:
@@ -315,7 +315,7 @@ SL1_err:
     read_level: FULL
   estimand.reliability:
     value: 'not reported in source (no reliability of correctness codes or of parameter estimates; model fit is
-      reported as r between expected and actual accuracy, e.g. r = 0.85 with rule-varying parameters, p. 8)'
+      reported as r between expected and actual accuracy, e.g. r = sealed with rule-varying parameters, p. 8)'
     locator: report pp. 1-19 read in full
     read_level: FULL
   estimand.timing_lag:
@@ -344,8 +344,8 @@ SL1_err:
     locator: report pp. 5-7
     read_level: FULL
   harness.statistic:
-    value: 'patterns.v7d_end: SL1_err = 1 - mean correctness over logged attempts from day >= 300 (comp >= 0,
-      behav == 0, help == 0) on which the learner''s true theta / limit >= W.AUTOMATED (0.75) and the item is not a
+    value: 'patterns.v7d_end: SL1_err = sealed - mean correctness over logged attempts from day >= 300 (comp >= 0,
+      behav == 0, help == 0) on which the learner''s true theta / limit >= W.AUTOMATED (sealed) and the item is not a
       trap item; an observed error rate conditional on the simulator''s true state'
     locator: patterns.py:1456-1463, 2359; world.py:406 (AUTOMATED)
     read_level: CODE
@@ -362,7 +362,7 @@ SL1_err:
       read_level: FULL
     - field: population_age
       source: 'college students, Lisp programming'
-      harness: 'simulated school learners, ages about 10.2-10.5 (days 300-360)'
+      harness: 'simulated school learners, ages about sealed-sealed (days 300-360)'
       handling: declared
       read_level: FULL
     - field: estimator
@@ -474,9 +474,9 @@ TG_routine:
   updates_offered:
     source.read_level: {value: 'FULL (author manuscript, in press version)', locator: papers/f62c3571, read_level: FULL}
     source.locator:
-      value: 'Table 1 (manuscript p. 53) Word Problems: Exp. 1 ICC 70.1% (SD 23.1) vs T&P 75.2% (20.3), F(1,124) = 1.7,
-        p = .20 (p. 19); Exp. 2 ICC 64.8% (19.6) vs T&P 66.4% (19.5), ANCOVA F(1,111) = 0.21, MSE = 0.03, p = .65,
-        d = .04 (p. 24)'
+      value: 'Table 1 (manuscript p. 53) Word Problems: Exp. 1 ICC sealed (SD sealed) vs T&P sealed (sealed), F(1,124) = sealed,
+        p = sealed (p. 19); Exp. 2 ICC sealed (sealed) vs T&P sealed (sealed), ANCOVA F(1,111) = sealed, MSE = sealed, p = sealed,
+        d = sealed (p. 24)'
       locator: manuscript pp. 19, 24, 53
       read_level: FULL
     estimand.instrument:
@@ -485,19 +485,19 @@ TG_routine:
       locator: manuscript p. 15
       read_level: FULL
     estimand.reliability:
-      value: 'not reported in source as test reliability; coder agreement > 98% on a 25% blind second coding (as
+      value: 'not reported in source as test reliability; coder agreement > sealed on a sealed blind second coding (as
         TG_ratio)'
       locator: manuscript p. 13
       read_level: FULL
     estimand.timing_lag: {value: 'as harness.mismatches[3].source above', locator: manuscript pp. 15, 22, read_level: FULL}
     estimand.controls: {value: as TG_ratio estimand.controls, locator: manuscript pp. 11, 22-23, read_level: FULL}
     estimand.estimator:
-      value: 'Exp. 1 F test (model not stated); Exp. 2 ANCOVA on cumulative science grade, d = .04; the record''s
+      value: 'Exp. 1 F test (model not stated); Exp. 2 ANCOVA on cumulative science grade, d = sealed; the record''s
         "test statistic not quoted" is now supplied'
       locator: manuscript pp. 19, 24
       read_level: FULL
     uncertainty.source_se:
-      value: 'no SE printed; SDs 23.1 / 20.3 (Exp. 1), 19.6 / 19.5 (Exp. 2); Exp. 2 MSE 0.03'
+      value: 'no SE printed; SDs sealed / sealed (Exp. 1), sealed / sealed (Exp. 2); Exp. 2 MSE sealed'
       locator: manuscript pp. 24, 53
       read_level: FULL
     harness.function locator: 'patterns.tf_tg is now at patterns.py:1118-1146 (TG_routine l.1143); the record''s

@@ -189,7 +189,7 @@ I² 43.15, τ² .010, no PI; adolescents 0.08 [-0.01, 0.17]; high-risk (8 ES) 0.
 
 **Verdict: MATCH-AFTER-HARNESS-CHANGE.** Changes: dose = Yeager's 0.33 SD *observed* change, converted to the latent scale
 by the mindset measure's reliability (0.33/sqrt(rho); rho not printed in the main text); split at the class median of
-prior achievement, not terciles; and declare the outcome (one maths test, not GPA). Bands: **AT5_d [0.02, 0.14]
+prior achievement, not terciles; and declare the outcome (one maths test, not GPA). Bands: **AT5_d [[sealed], [sealed]]
 (Sisk, mean-matching; dose not matched)**; the subgroup check against Yeager: lower half **[0.04, 0.16]**, upper half
 **[-0.03, 0.06]** (grade points, read as SD on the source's statement that GPA SD is about 1). Age OFF for both.
 The current band [-0.02, 0.15] is not either source's interval.
@@ -255,13 +255,13 @@ have no printed interval.
 
 | Row | Verdict | Band |
 |---|---|---|
-| Z3_increase | MATCH-AFTER-HARNESS-CHANGE | [0.013, 0.054] (two cohort CIs; off-age) |
-| G4_map | MATCH-AFTER-HARNESS-CHANGE | [-0.354, 0.030] PI |
-| P3_d10 | NO-MATCHABLE-SOURCE | (proxies, mean-matching: [-0.07, 0.12], [-0.05, 0.15]) |
-| KPa_intuitive | NO-MATCHABLE-SOURCE | none (point .783, no N) |
-| P8_pre_gain | MATCH | [-0.370, -0.149] mean-matching |
-| AT3_quit | MATCH-AFTER-HARNESS-CHANGE | [-0.293, -0.182] mean-matching |
-| AT5_d | MATCH-AFTER-HARNESS-CHANGE | [0.02, 0.14] mean-matching; Yeager halves [0.04, 0.16] / [-0.03, 0.06] |
+| Z3_increase | MATCH-AFTER-HARNESS-CHANGE | [[sealed], [sealed]] (two cohort CIs; off-age) |
+| G4_map | MATCH-AFTER-HARNESS-CHANGE | [[sealed], [sealed]] PI |
+| P3_d10 | NO-MATCHABLE-SOURCE | (proxies, mean-matching: [[sealed], [sealed]], [[sealed], [sealed]]) |
+| KPa_intuitive | NO-MATCHABLE-SOURCE | none (point [sealed], no N) |
+| P8_pre_gain | MATCH | [[sealed], [sealed]] mean-matching |
+| AT3_quit | MATCH-AFTER-HARNESS-CHANGE | [[sealed], [sealed]] mean-matching |
+| AT5_d | MATCH-AFTER-HARNESS-CHANGE | [[sealed], [sealed]] mean-matching; Yeager halves [[sealed], 0.16] / [-0.03, 0.06] |
 | LA_r | NO-MATCHABLE-SOURCE | none at abstract level |
 | V8E_r_value_pre | MATCH-AFTER-HARNESS-CHANGE | [0.168, 0.271] |
 | V8E_ach_to_value | MATCH-AFTER-HARNESS-CHANGE | [0.059, 0.158] |

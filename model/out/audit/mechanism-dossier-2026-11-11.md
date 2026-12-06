@@ -19,7 +19,7 @@ A defensible single-mechanism claim needs, in order: an ablation that switches t
 | rank | mechanism | status | ablation | fingerprint (held-out, alone) | test-capable + on-age fingerprint | what is missing first |
 |---|---|---|---|---|---|---|
 | 1 | attribution-persistence | adopted | no_attribution | AT3_beta, AT3_quit, AT4_r, Z3_increase | AT4_r | implement the decided reverse-causation rival; narrower switch than the bundle |
-| 2 | spacing | adopted | space_v7f, space_off | P8_pre_post | P8_pre_post | refitted v7f rival; exclusivity borderline (two near misses at -2.73) |
+| 2 | spacing | adopted | space_v7f, space_off | P8_pre_post | P8_pre_post | refitted v7f rival; exclusivity borderline (two near misses at [sealed]) |
 | 3 | belonging-identity | adopted | no_belonging | B1_test | - | adopt staged age; firmer size (hazy) or direction-only; a rival |
 | 4 | discrimination | adopted | no_discrimination | IL1_d1 | - | firmer grades (both hazy); borderline z; a rival |
 | 5 | effort-state | proposed | no_state, no_rapid | P7_level_ratio | - | target is descriptive and hazy; mechanism proposed; rivals |
@@ -86,11 +86,11 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | AT3_beta | `no_attribution` -6.0 | **alone** | PART -> ON staged | staged dir soft, size hazy | none | no | yes |
-  | AT3_quit | `no_attribution` +8.4 | **alone** | PART | live dir soft/fit-band, size soft/fit-band | none | yes | yes |
-  | AT4_r | `no_attribution` -5.3 | **alone** | ON | live dir firm/fit-band | none | yes | yes |
-  | G4_skip | `no_attribution` +3.1 | no: no_belonging, no_forgetting, no_goals, space_off, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
-  | Z3_increase | `no_attribution` +4.7 | **alone** | OFF | live dir soft/fit-band, size hazy/report-only | none | no | yes |
+  | AT3_beta | `no_attribution` [sealed] | **alone** | PART -> ON staged | staged dir soft, size hazy | none | no | yes |
+  | AT3_quit | `no_attribution` [sealed] | **alone** | PART | live dir soft/fit-band, size soft/fit-band | none | yes | yes |
+  | AT4_r | `no_attribution` [sealed] | **alone** | ON | live dir firm/fit-band | none | yes | yes |
+  | G4_skip | `no_attribution` [sealed] | no: no_belonging, no_forgetting, no_goals, space_off, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
+  | Z3_increase | `no_attribution` [sealed] | **alone** | OFF | live dir soft/fit-band, size hazy/report-only | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): AT3_beta, AT3_quit, AT4_r, Z3_increase; test-capable and on-age (live or staged): **AT4_r**.
 - **Tuned targets moved** (cannot validate it; fitted constants from targets.yaml `fitted_by` via target_registry.tuned_by): G1R_pav (`no_attribution` +6.6; fitted by GOAL_SCALE); H1_bottom (`no_attribution` +3.4; fitted by GOAL_SCALE); P13_summer_loss (`no_attribution` +3.9; fitted by KC_HALF, US_G, US_RATE); P2_self_concept (`no_attribution` +3.4; fitted by V8E2_PHI); V8E6_VS6_within_ar (`no_attribution` -3.1; fitted by V8F_H, V8F_PHI_S); V8E_r_effort_pre (`no_attribution` -3.6; fitted by V8F_AV); V8E_r_value_beta (`no_attribution` -3.0; fitted by V8F_CS, V8F_WT); V8E_r_value_pre (`no_attribution` -3.9; fitted by V8F_CA, V8F_CA95); V8E_stab_value (`no_attribution` -4.3; fitted by V8E2_PHI_I, V8E_PHI_I, V8F_H, V8F_HS); V8F_EY4_within_r (`no_attribution` -3.7; fitted by V8F_CS); V8F_TE3_effort_given_sc (`no_attribution` -5.3; fitted by V8F_BI, V8F_BV).
@@ -110,22 +110,22 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | D1_interactivity | `space_v7f` -10.1, `space_off` -6.7 | no: no_familiarity, no_forgetting, no_growth_coupling | ON | live dir hazy/report-only, size hazy/report-only | high | no | yes |
-  | G4_skip | `space_v7f` -8.0, `space_off` -5.3 | no: no_attribution, no_belonging, no_forgetting, no_goals | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
-  | H1_bottom_1101b | `space_v7f` -4.8 | no: no_familiarity, no_peers | OFF | live ordering hazy/report-only, size hazy/report-only | none | no | yes |
-  | H1_top_1101b | `space_v7f` -4.7 | no: no_forgetting, no_parents, no_peers | OFF | live size hazy/report-only | none | no | yes |
-  | KPa_intuitive | `space_v7f` +7.5, `space_off` +4.5 | no: no_elimination, no_familiarity, no_misconceptions, no_teacher_refute | OFF | live size hazy/report-only | none | no | yes |
-  | KPg_gap | `space_v7f` -20.7, `space_off` -10.8 | no: no_forgetting, no_growth_coupling, no_misconceptions, no_teacher_refute | PART | live size hazy/report-only | none | no | yes |
-  | LA_diff | `space_v7f` -8.8, `space_off` -3.9 | no: no_familiarity, no_forgetting | PART | live dir soft/fit-band, size soft/fit-band | none | yes | yes |
-  | LF_rt | `space_v7f` -5.8 | no: no_forgetting, no_growth_coupling | PART -> ON staged | staged dir contested, size hazy | none | no | yes |
-  | NWa_r | `space_v7f` -5.5 | no: no_forgetting, no_growth_coupling | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
-  | P4_expert | `space_v7f` -6.2, `space_off` -5.8 | no: no_forgetting, no_growth_coupling | PART -> ON staged | staged dir hazy, size hazy | none | no | yes |
-  | P8_pre_post | `space_v7f` -6.2, `space_off` -5.6 | **alone** | ON | live size firm/acceptance | none | yes | yes |
+  | D1_interactivity | `space_v7f` [sealed], `space_off` [sealed] | no: no_familiarity, no_forgetting, no_growth_coupling | ON | live dir hazy/report-only, size hazy/report-only | high | no | yes |
+  | G4_skip | `space_v7f` [sealed], `space_off` [sealed] | no: no_attribution, no_belonging, no_forgetting, no_goals | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
+  | H1_bottom_1101b | `space_v7f` [sealed] | no: no_familiarity, no_peers | OFF | live ordering hazy/report-only, size hazy/report-only | none | no | yes |
+  | H1_top_1101b | `space_v7f` [sealed] | no: no_forgetting, no_parents, no_peers | OFF | live size hazy/report-only | none | no | yes |
+  | KPa_intuitive | `space_v7f` [sealed], `space_off` [sealed] | no: no_elimination, no_familiarity, no_misconceptions, no_teacher_refute | OFF | live size hazy/report-only | none | no | yes |
+  | KPg_gap | `space_v7f` [sealed], `space_off` [sealed] | no: no_forgetting, no_growth_coupling, no_misconceptions, no_teacher_refute | PART | live size hazy/report-only | none | no | yes |
+  | LA_diff | `space_v7f` [sealed], `space_off` [sealed] | no: no_familiarity, no_forgetting | PART | live dir soft/fit-band, size soft/fit-band | none | yes | yes |
+  | LF_rt | `space_v7f` [sealed] | no: no_forgetting, no_growth_coupling | PART -> ON staged | staged dir contested, size hazy | none | no | yes |
+  | NWa_r | `space_v7f` [sealed] | no: no_forgetting, no_growth_coupling | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
+  | P4_expert | `space_v7f` [sealed], `space_off` [sealed] | no: no_forgetting, no_growth_coupling | PART -> ON staged | staged dir hazy, size hazy | none | no | yes |
+  | P8_pre_post | `space_v7f` [sealed], `space_off` [sealed] | **alone** | ON | live size firm/acceptance | none | yes | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): P8_pre_post; test-capable and on-age (live or staged): **P8_pre_post**.
 - **Tuned targets moved** (cannot validate it; fitted constants from targets.yaml `fitted_by` via target_registry.tuned_by): G1R_map (`space_v7f` +6.6, `space_off` +4.4; fitted by GOAL_SCALE); G1R_pav (`space_v7f` -4.1; fitted by GOAL_SCALE); H1_bottom (`space_v7f` -6.2, `space_off` -3.8; fitted by GOAL_SCALE); H1_top (`space_v7f` -3.9; fitted by GOAL_SCALE); P13_summer_loss (`space_v7f` -15.8, `space_off` +11.6; fitted by KC_HALF, US_G, US_RATE); P2_self_concept (`space_v7f` -4.0; fitted by V8E2_PHI); V8E6_VS6_within_ar (`space_v7f` +3.2; fitted by V8F_H, V8F_PHI_S); V8E_r_effort_pre (`space_v7f` +3.6, `space_off` +3.1; fitted by V8F_AV); V8F_EY4_within_r (`space_v7f` +5.6, `space_off` +3.9; fitted by V8F_CS).
   Calibrated against them: no; none of these rows was fitted with one of its constants (`certainty.support.constant_names`).
-- **Diagnostic targets moved**: 25 (C4S_bottom, G1_map (alone), G1_pav, KPa_diff, KPbT_strong, KPbT_weak_e, KPbT_weak_n, KPb_strong, KPb_weak_e, KPb_weak_n, KPc_l1, KPc_ratio, LB_ratio, LB_ratio_k, M1_asymmetry, M1_switch_rw, M2_ratio, M3_pairs, M3_right_hub, M3_wrong_hub, P2_achievement (alone), P5_item_repeat, P5_rich_pt, P6_support, T1_pass_share). Unregistered statistics moved: 78.
+- **Diagnostic targets moved**: 25 (C4S_bottom, G1_map (alone), G1_pav, KPa_diff, KPbT_strong, KPbT_weak_e, KPbT_weak_n, KPb_strong, KPb_weak_e, KPb_weak_n, KPc_l1, KPc_ratio, LB_ratio, LB_ratio_k, M1_asymmetry, M1_switch_rw, M2_ratio, M3_pairs, M3_right_hub, M3_wrong_hub, P2_achievement (alone), P5_item_repeat, P5_rich_pt, P6_support, T1_pass_share). Unregistered statistics moved: [sealed]
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: v7f (gap-only lengthening): compared on equal seeds, sign test p = .118, not separated (mechanisms.yaml spacing `rivals[0].discriminating_prediction`; reviews/2026-10-31-spacing-comparison.md). M1F named only. The v7f arm is in discrimination v2 as `space_v7f`, so the rival is implemented as a switch but has not been refitted.
 - **On-age data we hold** (section 0 caveat): (has an on-age fingerprint target; not asked)
@@ -140,8 +140,8 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | B1_test | `no_belonging` -10.6 | **alone** | OFF -> ON staged | staged dir soft, size hazy | none | no | yes |
-  | G4_skip | `no_belonging` +5.2 | no: no_attribution, no_forgetting, no_goals, space_off, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
+  | B1_test | `no_belonging` [sealed] | **alone** | OFF -> ON staged | staged dir soft, size hazy | none | no | yes |
+  | G4_skip | `no_belonging` [sealed] | no: no_attribution, no_forgetting, no_goals, space_off, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): B1_test; test-capable and on-age (live or staged): **none**.
 - **Tuned targets moved** (cannot validate it; fitted constants from targets.yaml `fitted_by` via target_registry.tuned_by): V8E_r_P_value_within_a70 (`no_belonging` -3.5; fitted by V8E2_WPU, V8E_WP, V8F_CP).
@@ -150,7 +150,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: standing-only named; no-belonging is the ablation (out/PARSIMONY.md). No verdict.
 - **On-age data we hold** (section 0 caveat): No on-age source held (PISA is age 15; ECLS-K:2011 G5 belonging is a candidate, ATLAS C15).
-- **Distance to a claim**: B1_test moved alone by `no_belonging` at -10.6, on-age once staged evidence is adopted. Missing: adoption of the staged age match; a firmer size clause (staged size hazy) or a direction-only claim (staged direction soft); the standing-only rival implemented; a switch that leaves effort-state's IDC on.
+- **Distance to a claim**: B1_test moved alone by `no_belonging` at [sealed], on-age once staged evidence is adopted. Missing: adoption of the staged age match; a firmer size clause (staged size hazy) or a direction-only claim (staged direction soft); the standing-only rival implemented; a switch that leaves effort-state's IDC on.
 
 ### 4. discrimination (adopted)
 
@@ -161,7 +161,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | IL1_d1 | `no_discrimination` -3.4 | **alone** | OFF -> ON staged | staged dir hazy, size hazy | none | no | yes |
+  | IL1_d1 | `no_discrimination` [sealed] | **alone** | OFF -> ON staged | staged dir hazy, size hazy | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): IL1_d1; test-capable and on-age (live or staged): **none**.
 - **Tuned targets moved**: none.
@@ -180,7 +180,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | P7_level_ratio | `no_state` +3.9 | **alone** | PART -> ON staged | staged size hazy | none | no | yes |
+  | P7_level_ratio | `no_state` [sealed] | **alone** | PART -> ON staged | staged size hazy | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): P7_level_ratio; test-capable and on-age (live or staged): **none**.
 - **Tuned targets moved** (cannot validate it; fitted constants from targets.yaml `fitted_by` via target_registry.tuned_by): V8E_r_effort_pre (`no_state` +3.2; fitted by V8F_AV; **calibrated on its own constant V8F_AV**); V8E_stab_value (`no_state` +3.6; fitted by V8E2_PHI_I, V8E_PHI_I, V8F_H, V8F_HS).
@@ -200,9 +200,9 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | G4_map | `no_goals` +3.6 | **alone** | PART -> ON staged | staged dir hazy, size hazy | none | no | yes |
-  | G4_skip | `no_goals` +13.6 | no: no_attribution, no_belonging, no_forgetting, space_off, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
-  | G4_wa | `no_goals` -3.4 | **alone** | PART | live dir hazy/report-only, size hazy/report-only | none | no | yes |
+  | G4_map | `no_goals` [sealed] | **alone** | PART -> ON staged | staged dir hazy, size hazy | none | no | yes |
+  | G4_skip | `no_goals` [sealed] | no: no_attribution, no_belonging, no_forgetting, space_off, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
+  | G4_wa | `no_goals` [sealed] | **alone** | PART | live dir hazy/report-only, size hazy/report-only | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): G4_map, G4_wa; test-capable and on-age (live or staged): **none**.
 - **Tuned targets moved** (cannot validate it; fitted constants from targets.yaml `fitted_by` via target_registry.tuned_by): G1R_map (`no_goals` -4.2; fitted by GOAL_SCALE; **calibrated on its own constant GOAL_SCALE**); G2_share (`no_goals` -9.7; fitted by GAME_BASE, GOAL_SCALE; **calibrated on its own constant GOAL_SCALE**); H1_bottom (`no_goals` +12.8; fitted by GOAL_SCALE; **calibrated on its own constant GOAL_SCALE**).
@@ -222,7 +222,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | TF_ratio | `no_span` -12.9 | **alone** | OFF | live dir hazy/report-only, size hazy/report-only | none | no | yes |
+  | TF_ratio | `no_span` [sealed] | **alone** | OFF | live dir hazy/report-only, size hazy/report-only | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): TF_ratio; test-capable and on-age (live or staged): **none**.
 - **Tuned targets moved**: none.
@@ -230,7 +230,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: no-span is the ablation (out/PARSIMONY.md: needed); tap (transfer-appropriate processing) named, not implemented.
 - **On-age data we hold** (section 0 caveat): No held on-age source. The Gilbert item-level RCT collection (candidate, ATLAS C18) is the route.
-- **Distance to a claim**: TF_ratio moved alone at -12.9 but off-age (OFF) with hazy grades. Missing: an on-age source (none held); firmer grades; the tap rival.
+- **Distance to a claim**: TF_ratio moved alone at [sealed] but off-age (OFF) with hazy grades. Missing: an on-age source (none held); firmer grades; the tap rival.
 
 ### 8. misconceptions (adopted)
 
@@ -241,15 +241,15 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | D1_trap | `no_misconceptions` -8.5 | **alone** | ON | staged dir hazy, size hazy | high | no | yes |
-  | KPa_intuitive | `no_misconceptions` -13.1, `no_teacher_refute` +11.3 | no: no_elimination, no_familiarity, space_off, space_v7f | OFF | live size hazy/report-only | none | no | yes |
-  | KPg_gap | `no_misconceptions` -7.6, `no_teacher_refute` +6.5 | no: no_forgetting, no_growth_coupling, space_off, space_v7f | PART | live size hazy/report-only | none | no | yes |
-  | LC_rho | `no_misconceptions` +5.4 | no: no_familiarity | OFF -> ON staged | live no-effect hazy/report-only | none | no | yes |
-  | TK_trap | `no_misconceptions` -4.9, `no_teacher_refute` -9.1 | **alone** | OFF | live dir hazy/report-only | none | no | yes |
+  | D1_trap | `no_misconceptions` [sealed] | **alone** | ON | staged dir hazy, size hazy | high | no | yes |
+  | KPa_intuitive | `no_misconceptions` [sealed], `no_teacher_refute` [sealed] | no: no_elimination, no_familiarity, space_off, space_v7f | OFF | live size hazy/report-only | none | no | yes |
+  | KPg_gap | `no_misconceptions` [sealed], `no_teacher_refute` [sealed] | no: no_forgetting, no_growth_coupling, space_off, space_v7f | PART | live size hazy/report-only | none | no | yes |
+  | LC_rho | `no_misconceptions` [sealed] | no: no_familiarity | OFF -> ON staged | live no-effect hazy/report-only | none | no | yes |
+  | TK_trap | `no_misconceptions` [sealed], `no_teacher_refute` [sealed] | **alone** | OFF | live dir hazy/report-only | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): D1_trap, TK_trap; test-capable and on-age (live or staged): **none**.
 - **Tuned targets moved**: none.
-- **Diagnostic targets moved**: 14 (C4S_bottom, C4S_top, KPa_diff, KPbT_strong, KPbT_weak_e, KPbT_weak_n, KPb_before, KPb_strong, KPb_weak_e, KPb_weak_n, KPc_l1, KPc_ratio, M3_pairs, M3_wrong_hub). Unregistered statistics moved: 14.
+- **Diagnostic targets moved**: 14 (C4S_bottom, C4S_top, KPa_diff, KPbT_strong, KPbT_weak_e, KPbT_weak_n, KPb_before, KPb_strong, KPb_weak_e, KPb_weak_n, KPc_l1, KPc_ratio, M3_pairs, M3_wrong_hub). Unregistered statistics moved: [sealed]
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: coherent-theory, coherent-rule and no-misconceptions carry written falsification signatures on existing targets (KPg_gap, KPa_diff; out/audit/c1-drafts-2026-11-06/misconceptions.md); none run.
 - **On-age data we hold** (section 0 caveat): No held source with learner-level misconception tags over time at 8-11; `eedi-neurips2020` is spent (ATLAS C9, C29 item 2). TIMSS 2019 G4 ASA gives the option chosen (untagged).
@@ -264,13 +264,13 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | H1_bottom_1101b | `no_peers` +6.1 | no: no_familiarity, space_v7f | OFF | live ordering hazy/report-only, size hazy/report-only | none | no | yes |
-  | H1_top_1101b | `no_peers` +3.2 | no: no_forgetting, no_parents, space_v7f | OFF | live size hazy/report-only | none | no | yes |
-  | IAFM_delta | `no_peers` +8.1 | no: no_familiarity | PART | live size soft/fit-band | none | yes | yes |
-  | IAFM_delta_positive | `no_peers` +8.1 | no: no_familiarity | PART | live dir firm/acceptance | none | yes | yes |
-  | IAFM_theta | `no_peers` -10.1 | no: no_familiarity | PART | live size soft/fit-band | none | yes | yes |
-  | IAFM_theta_below_mastery | `no_peers` -10.1 | no: no_familiarity | PART | live dir firm/acceptance | none | yes | yes |
-  | M4_density | `no_peers` -38.9 | **alone** | OFF | live size hazy/report-only | none | no | yes |
+  | H1_bottom_1101b | `no_peers` [sealed] | no: no_familiarity, space_v7f | OFF | live ordering hazy/report-only, size hazy/report-only | none | no | yes |
+  | H1_top_1101b | `no_peers` [sealed] | no: no_forgetting, no_parents, space_v7f | OFF | live size hazy/report-only | none | no | yes |
+  | IAFM_delta | `no_peers` [sealed] | no: no_familiarity | PART | live size soft/fit-band | none | yes | yes |
+  | IAFM_delta_positive | `no_peers` [sealed] | no: no_familiarity | PART | live dir firm/acceptance | none | yes | yes |
+  | IAFM_theta | `no_peers` [sealed] | no: no_familiarity | PART | live size soft/fit-band | none | yes | yes |
+  | IAFM_theta_below_mastery | `no_peers` [sealed] | no: no_familiarity | PART | live dir firm/acceptance | none | yes | yes |
+  | M4_density | `no_peers` [sealed] | **alone** | OFF | live size hazy/report-only | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): M4_density; test-capable and on-age (live or staged): **none**.
 - **Tuned targets moved** (cannot validate it; fitted constants from targets.yaml `fitted_by` via target_registry.tuned_by): H1_bottom (`no_peers` +7.6; fitted by GOAL_SCALE).
@@ -290,9 +290,9 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | G4_map | `no_goals` +3.6 | **alone** | PART -> ON staged | staged dir hazy, size hazy | none | no | yes |
-  | G4_skip | `no_goals` +13.6 | no: no_attribution, no_belonging, no_forgetting, space_off, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
-  | G4_wa | `no_goals` -3.4 | **alone** | PART | live dir hazy/report-only, size hazy/report-only | none | no | yes |
+  | G4_map | `no_goals` [sealed] | **alone** | PART -> ON staged | staged dir hazy, size hazy | none | no | yes |
+  | G4_skip | `no_goals` [sealed] | no: no_attribution, no_belonging, no_forgetting, space_off, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
+  | G4_wa | `no_goals` [sealed] | **alone** | PART | live dir hazy/report-only, size hazy/report-only | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): G4_map, G4_wa; test-capable and on-age (live or staged): **none**.
 - **Tuned targets moved** (cannot validate it; fitted constants from targets.yaml `fitted_by` via target_registry.tuned_by): G1R_map (`no_goals` -4.2; fitted by GOAL_SCALE); G2_share (`no_goals` -9.7; fitted by GAME_BASE, GOAL_SCALE; **calibrated on its own constant GAME_BASE**); H1_bottom (`no_goals` +12.8; fitted by GOAL_SCALE).
@@ -312,15 +312,15 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | D1_interactivity | `no_familiarity` -3.2 | no: no_forgetting, no_growth_coupling, space_off, space_v7f | ON | live dir hazy/report-only, size hazy/report-only | high | no | yes |
-  | H1_bottom_1101b | `no_familiarity` +3.1 | no: no_peers, space_v7f | OFF | live ordering hazy/report-only, size hazy/report-only | none | no | yes |
-  | IAFM_delta | `no_familiarity` -6.5 | no: no_peers | PART | live size soft/fit-band | none | yes | yes |
-  | IAFM_delta_positive | `no_familiarity` -6.5 | no: no_peers | PART | live dir firm/acceptance | none | yes | yes |
-  | IAFM_theta | `no_familiarity` -4.2 | no: no_peers | PART | live size soft/fit-band | none | yes | yes |
-  | IAFM_theta_below_mastery | `no_familiarity` -4.2 | no: no_peers | PART | live dir firm/acceptance | none | yes | yes |
-  | KPa_intuitive | `no_familiarity` -3.8 | no: no_elimination, no_misconceptions, no_teacher_refute, space_off, space_v7f | OFF | live size hazy/report-only | none | no | yes |
-  | LA_diff | `no_familiarity` -6.4 | no: no_forgetting, space_off, space_v7f | PART | live dir soft/fit-band, size soft/fit-band | none | yes | yes |
-  | LC_rho | `no_familiarity` -7.9 | no: no_misconceptions | OFF -> ON staged | live no-effect hazy/report-only | none | no | yes |
+  | D1_interactivity | `no_familiarity` [sealed] | no: no_forgetting, no_growth_coupling, space_off, space_v7f | ON | live dir hazy/report-only, size hazy/report-only | high | no | yes |
+  | H1_bottom_1101b | `no_familiarity` [sealed] | no: no_peers, space_v7f | OFF | live ordering hazy/report-only, size hazy/report-only | none | no | yes |
+  | IAFM_delta | `no_familiarity` [sealed] | no: no_peers | PART | live size soft/fit-band | none | yes | yes |
+  | IAFM_delta_positive | `no_familiarity` [sealed] | no: no_peers | PART | live dir firm/acceptance | none | yes | yes |
+  | IAFM_theta | `no_familiarity` [sealed] | no: no_peers | PART | live size soft/fit-band | none | yes | yes |
+  | IAFM_theta_below_mastery | `no_familiarity` [sealed] | no: no_peers | PART | live dir firm/acceptance | none | yes | yes |
+  | KPa_intuitive | `no_familiarity` [sealed] | no: no_elimination, no_misconceptions, no_teacher_refute, space_off, space_v7f | OFF | live size hazy/report-only | none | no | yes |
+  | LA_diff | `no_familiarity` [sealed] | no: no_forgetting, space_off, space_v7f | PART | live dir soft/fit-band, size soft/fit-band | none | yes | yes |
+  | LC_rho | `no_familiarity` [sealed] | no: no_misconceptions | OFF -> ON staged | live no-effect hazy/report-only | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): none; test-capable and on-age (live or staged): **none**.
 - **Tuned targets moved**: none.
@@ -339,19 +339,19 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | D1_interactivity | `no_forgetting` -10.1 | no: no_familiarity, no_growth_coupling, space_off, space_v7f | ON | live dir hazy/report-only, size hazy/report-only | high | no | yes |
-  | G4_skip | `no_forgetting` -3.3 | no: no_attribution, no_belonging, no_goals, space_off, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
-  | H1_top_1101b | `no_forgetting` -4.0 | no: no_parents, no_peers, space_v7f | OFF | live size hazy/report-only | none | no | yes |
-  | KPg_gap | `no_forgetting` -7.4 | no: no_growth_coupling, no_misconceptions, no_teacher_refute, space_off, space_v7f | PART | live size hazy/report-only | none | no | yes |
-  | LA_diff | `no_forgetting` -6.0 | no: no_familiarity, space_off, space_v7f | PART | live dir soft/fit-band, size soft/fit-band | none | yes | yes |
-  | LF_rt | `no_forgetting` -3.1 | no: no_growth_coupling, space_v7f | PART -> ON staged | staged dir contested, size hazy | none | no | yes |
-  | NWa_r | `no_forgetting` -3.4 | no: no_growth_coupling, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
-  | P4_expert | `no_forgetting` -4.7 | no: no_growth_coupling, space_off, space_v7f | PART -> ON staged | staged dir hazy, size hazy | none | no | yes |
+  | D1_interactivity | `no_forgetting` [sealed] | no: no_familiarity, no_growth_coupling, space_off, space_v7f | ON | live dir hazy/report-only, size hazy/report-only | high | no | yes |
+  | G4_skip | `no_forgetting` [sealed] | no: no_attribution, no_belonging, no_goals, space_off, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
+  | H1_top_1101b | `no_forgetting` [sealed] | no: no_parents, no_peers, space_v7f | OFF | live size hazy/report-only | none | no | yes |
+  | KPg_gap | `no_forgetting` [sealed] | no: no_growth_coupling, no_misconceptions, no_teacher_refute, space_off, space_v7f | PART | live size hazy/report-only | none | no | yes |
+  | LA_diff | `no_forgetting` [sealed] | no: no_familiarity, space_off, space_v7f | PART | live dir soft/fit-band, size soft/fit-band | none | yes | yes |
+  | LF_rt | `no_forgetting` [sealed] | no: no_growth_coupling, space_v7f | PART -> ON staged | staged dir contested, size hazy | none | no | yes |
+  | NWa_r | `no_forgetting` [sealed] | no: no_growth_coupling, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
+  | P4_expert | `no_forgetting` [sealed] | no: no_growth_coupling, space_off, space_v7f | PART -> ON staged | staged dir hazy, size hazy | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): none; test-capable and on-age (live or staged): **none**.
 - **Tuned targets moved** (cannot validate it; fitted constants from targets.yaml `fitted_by` via target_registry.tuned_by): G1R_map (`no_forgetting` +3.5; fitted by GOAL_SCALE).
   Calibrated against them: no; none of these rows was fitted with one of its constants (`certainty.support.constant_names`).
-- **Diagnostic targets moved**: 16 (G1_pav, KPbT_strong, KPbT_weak_e, KPbT_weak_n, KPb_strong, KPb_weak_e, KPb_weak_n, LB_ratio, LB_ratio_k, M1_asymmetry, M1_switch_rw, M2_ratio, M3_pairs, M3_right_hub, M3_wrong_hub, P5_rich_pt). Unregistered statistics moved: 46.
+- **Diagnostic targets moved**: 16 (G1_pav, KPbT_strong, KPbT_weak_e, KPbT_weak_n, KPb_strong, KPb_weak_e, KPb_weak_n, LB_ratio, LB_ratio_k, M1_asymmetry, M1_switch_rw, M2_ratio, M3_pairs, M3_right_hub, M3_wrong_hub, P5_rich_pt). Unregistered statistics moved: [sealed]
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): P13_summer_loss (KC_HALF).
 - **Rivals tested and verdicts**: Four rivals with proposed switches (power-no-floor MEM_FLOOR/MEM_C, storage-retrieval MEM_SAV, interference MEM_INTF, forgetting-trait MEM_TRAIT; `rivals[].switch`); PROCESS 27 prune step kept R1-R3 (`prune_check`, traces/memory_ensemble.md s3); screen arms floor0/floor25/spfail1/mem25sp1 in `out/audit/c2-ablations.txt` (screen, not a verdict). The discriminators A/B/C1 need designed or unavailable data (data/ATLAS.md C26). Flight 2 (retention on KDD half B, rivals R1-R11 in `flight2_rivals.py`) is held at gate G7 (a working note not in this repository); it tests a forgetting term on real logs, not this mechanism's rivals inside the simulator.
 - **On-age data we hold** (section 0 caveat): Partly. `xes3g5m` (primary maths, ms timestamps, ordered) can give same-KC retention by gap at primary age, with no record of feedback shown (ATLAS C29 item 1, C1 'Cannot'); `eedi-neurips2020` summer vs term at construct level, ages 8-11, positivity not done (C26 item 8), but the corpus is spent for misconceptions. The rival discriminators (A, B, C1) have no on-age source (ATLAS s4 gaps 1-2).
@@ -366,16 +366,16 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | D1_interactivity | `no_growth_coupling` -3.8 | no: no_familiarity, no_forgetting, space_off, space_v7f | ON | live dir hazy/report-only, size hazy/report-only | high | no | yes |
-  | KPg_gap | `no_growth_coupling` -6.4 | no: no_forgetting, no_misconceptions, no_teacher_refute, space_off, space_v7f | PART | live size hazy/report-only | none | no | yes |
-  | LF_rt | `no_growth_coupling` +4.5 | no: no_forgetting, space_v7f | PART -> ON staged | staged dir contested, size hazy | none | no | yes |
-  | NWa_r | `no_growth_coupling` -5.9 | no: no_forgetting, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
-  | P4_expert | `no_growth_coupling` -3.7 | no: no_forgetting, space_off, space_v7f | PART -> ON staged | staged dir hazy, size hazy | none | no | yes |
+  | D1_interactivity | `no_growth_coupling` [sealed] | no: no_familiarity, no_forgetting, space_off, space_v7f | ON | live dir hazy/report-only, size hazy/report-only | high | no | yes |
+  | KPg_gap | `no_growth_coupling` [sealed] | no: no_forgetting, no_misconceptions, no_teacher_refute, space_off, space_v7f | PART | live size hazy/report-only | none | no | yes |
+  | LF_rt | `no_growth_coupling` [sealed] | no: no_forgetting, space_v7f | PART -> ON staged | staged dir contested, size hazy | none | no | yes |
+  | NWa_r | `no_growth_coupling` [sealed] | no: no_forgetting, space_v7f | PART -> ON staged | staged dir firm, size hazy | none | no | yes |
+  | P4_expert | `no_growth_coupling` [sealed] | no: no_forgetting, space_off, space_v7f | PART -> ON staged | staged dir hazy, size hazy | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): none; test-capable and on-age (live or staged): **none**.
 - **Tuned targets moved** (cannot validate it; fitted constants from targets.yaml `fitted_by` via target_registry.tuned_by): P13_summer_loss (`no_growth_coupling` +11.2; fitted by KC_HALF, US_G, US_RATE).
   Calibrated against them: no; none of these rows was fitted with one of its constants (`certainty.support.constant_names`).
-- **Diagnostic targets moved**: 12 (C4S_top, C4_gap (alone), KPb_weak_e, KPb_weak_n, LB_ratio_k, M1_asymmetry, M1_switch_rw, M2_ratio, M3_pairs, P5_rich_pt, P6_support, T1_pass_share). Unregistered statistics moved: 27.
+- **Diagnostic targets moved**: 12 (C4S_top, C4_gap (alone), KPb_weak_e, KPb_weak_n, LB_ratio_k, M1_asymmetry, M1_switch_rw, M2_ratio, M3_pairs, P5_rich_pt, P6_support, T1_pass_share). Unregistered statistics moved: [sealed]
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: Common cause (growth coupling off, anchor encoding kept): `rival_coupling_cc.py` factorial stopped by its own rule, growth coupling produces no near transfer to an untaught neighbour; `rival_coupling_fadeout.py` **RIVAL-NOT-FITTABLE** (`out/rival-coupling-fadeout/RESULT.json` `verdict`); `rival_coupling_widebox.py` **GO NOT FOUND (screen coverage failed)** (`out/rival-coupling-widebox/RESULT.json` `verdict`). Both are bounded searches on tuned rows, not exclusions (a working note not in this repository s1a). Older common-cause evidence (`traces/intervention_response.py` common_cause_only, `traces/c2_ablations.py` coup0, `out/audit/c2-ablations.txt`) comes from exact-zero arms that also switch off anchor encoding, so it is confounded (a working note not in this repository s1b). Directed, signed, conjunctive, shared-opportunity, overlap, motivation and measurement-overlap rivals have proposed switches only (mechanisms.yaml coupling `rivals[].switch`); data tests in `a separate study` bear on directed/conjunctive (`rivals[].repo_evidence`), and Eedi forward reinforcement read NOT LINK-SPECIFIC (`tests_run`). Refitted-rival separation is the open condition (out/audit/core-candidates-2026-11-10.md, revisions).
 - **On-age data we hold** (section 0 caveat): Partly. `timss2023-longitudinal-g45` (G4->G5, ages ~9.5-11, maths and science PVs, registered, used) gives a two-wave cross-domain lag at the target age; two waves cannot carry an RI-CLPM, and rival_coupling_cc found observed-score cross-lags uninformative (a working note not in this repository s1a). `xes3g5m` (primary) already used for conjunctive/antisymmetry (ATLAS C21). The decisive statistics (fade-out persistence, size of a direct tutoring effect) need trial pre/post data at 8-11 we do not hold (ATLAS C12: ECLS-K:2011 candidate).
@@ -390,11 +390,11 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | KPa_intuitive | `no_elimination` -20.9 | no: no_familiarity, no_misconceptions, no_teacher_refute, space_off, space_v7f | OFF | live size hazy/report-only | none | no | yes |
+  | KPa_intuitive | `no_elimination` [sealed] | no: no_familiarity, no_misconceptions, no_teacher_refute, space_off, space_v7f | OFF | live size hazy/report-only | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): none; test-capable and on-age (live or staged): **none**.
 - **Tuned targets moved**: none.
-- **Diagnostic targets moved**: 7 (C4S_bottom, C4S_gap, C4S_top, KPbT_weak_n, KPb_before, KPb_weak_n, KPc_l1). Unregistered statistics moved: 11.
+- **Diagnostic targets moved**: 7 (C4S_bottom, C4S_gap, C4S_top, KPbT_weak_n, KPb_before, KPb_weak_n, KPc_l1). Unregistered statistics moved: [sealed]
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: misconception-only: "none found: not separable from misconceptions" (`rivals[0]`, out/PARSIMONY.md); format (K51) named.
 - **On-age data we hold** (section 0 caveat): Yes, likely. TIMSS 2019 G4 ASA MC responses with keys (age ~10; ATLAS C24 item 1): option dispersion by attainment, the format rival's prediction.
@@ -409,7 +409,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 
   | key | z (own ablation) | alone? (other movers) | age live -> staged | dir/size grades | construct unc. | test-capable | disc. staged |
   |---|---|---|---|---|---|---|---|
-  | H1_top_1101b | `no_parents` -6.2 | no: no_forgetting, no_peers, space_v7f | OFF | live size hazy/report-only | none | no | yes |
+  | H1_top_1101b | `no_parents` [sealed] | no: no_forgetting, no_peers, space_v7f | OFF | live size hazy/report-only | none | no | yes |
 
 - **Fingerprint** (moved by this mechanism's arm(s) and no other): none; test-capable and on-age (live or staged): **none**.
 - **Tuned targets moved** (cannot validate it; fitted constants from targets.yaml `fitted_by` via target_registry.tuned_by): H1_top (`no_parents` -8.0; fitted by GOAL_SCALE).

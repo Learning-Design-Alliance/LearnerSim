@@ -117,7 +117,7 @@ for rr in (0.85, 0.87, 0.89):
     ks = np.linspace(0.7, 1.6, 9001)
     rg = (rr * ks - 1) / np.sqrt(1 + ks ** 2 - 2 * rr * ks)
     ok = ks[(rg >= -0.25) & (rg <= 0.10)]
-    print(f"  identity: at r(pre,post) = {rr}, P8_pre_gain in [-.25, .10] needs SD ratio {ok.min():.3f}-{ok.max():.3f}")
+    print(f"  identity: at r(pre,post) = {rr}, P8_pre_gain in [N, N] needs SD ratio {ok.min():.3f}-{ok.max():.3f}")
 
 zc = lambda x: np.concatenate([(x[cls == q] - x[cls == q].mean()) / (x[cls == q].std() + 1e-9) for q in np.unique(cls)])
 order = np.concatenate([np.flatnonzero(cls == q) for q in np.unique(cls)])

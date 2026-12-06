@@ -16,6 +16,7 @@ import consolidate as C
 import score as SC
 import targets as T
 from score import CalibRow
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 SEEDS = [42, 43, 44, 45, 46]
 DC_ROWS = ("DC1_near", "DC2_far", "DC2_gap", "DC3_near_ratio", "DC3_far_ratio", "DC4_near_minus_far")
@@ -30,7 +31,7 @@ def check_pins():
     assert set(SC.NOT_CREDITED) == PINNED_NOT_CREDITED, f"veto set changed since registration: {sorted(SC.NOT_CREDITED)}"
     assert all(C.nwh_check(st) == v for st, v in _NWH_CASES), "NW-h rule changed since registration"
     assert not C.nwh_check_old(_NWH_CASES[0][0]), "old NW-h rule changed"  # the counterfactual still uses it
-    assert T.current()["AT4_r"] == (0.0, float("inf")), "AT4 must be the sign check r7 registers"
+    assert T.current()["AT4_r"] == (_SB.lit("model/score_v8f_r7.py@34-1"), float("inf")), "AT4 must be the sign check r7 registers"
     assert SPEC.match_rule == "shift-gated" and SPEC.match_k == 2.0, "r7 registers the shift-gated H match at 2 SDs"
     assert set(SC_KEPT) == {"DV1_r_maths_verbal", "BF1_context", "BF2_ratio"}, f"self-concept rows changed: {sorted(SC_KEPT)}"
 
@@ -88,7 +89,7 @@ def at4_report():
     """AT4_r per seed and arm against the sign check, the old band and the mindset-off arm (registration §2)."""
     arms = {"base": "base-r7h", "v8f-r7": "v8f-r7", "h30": "v8f-r7-h30", "h78": "v8f-r7-h78", "mindset off": "v8f-r7-msoff"}
     lines = ["", "## AT4 against both rules (report-only)", "",
-             "| Arm | AT4_r per seed | > 0 | in old band .05-.20 |", "|---|---|---|---|"]
+             _SB.lit("model/score_v8f_r7.py@91-1"), "|---|---|---|---|"]
     for name, tag in arms.items():
         v = [json.loads(C.out_path(tag, s).read_text())["stats"]["AT4_r"] for s in SEEDS]
         lines.append(f"| {name} | {' '.join(f'{x:+.3f}' for x in v)} | {sum(x > 0 for x in v)}/5 | {sum(.05 <= x <= .20 for x in v)}/5 |")

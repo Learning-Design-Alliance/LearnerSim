@@ -326,7 +326,7 @@ These are `flight.yaml` `retention-weeks.fly_flagged`: four, plus the estimator 
 
 - **The four untested mechanisms (revision 4's rule: DEPENDS where |z| > 2).**
   - **What exists:** `traces/untested_spread/<mechanism>.json` covers **flight 1's** proxies only (LF_rt, LC_rho,
-    P5_item_repeat, IL1_d1; seeds 0-1, n 1,500; 5 Nov). `untested-coupling` already reads DEPENDS on LF_rt (+.054,
+    P5_item_repeat, IL1_d1; seeds 0-1, n 1,500; 5 Nov). `untested-coupling` already reads DEPENDS on LF_rt ([sealed],
     z 3.3).
   - **What is owed:** flight 2's proxies are IL1_d1, P9_testing, LF_rt and KPg_gap. P9_testing and KPg_gap have no
     spread run, and the existing runs predate the bundle's simulator parts 2-3.
@@ -1034,7 +1034,7 @@ scratch unseen.
   `retention-weeks` instead, by copying (marked) or by an added argument with the default unchanged.
 - **Self-tests:**
   - on the existing flight-1 null and base runs it reproduces `traces/untested_spread/<mechanism>.json` row for row
-    (coupling's LF_rt +.054, z 3.3);
+    (coupling's LF_rt [sealed], z [sealed]);
   - KPg_gap's row carries ` (hazy clause, report only)` beside a DEPENDS;
   - a missing or NaN value counts as DEPENDS, as in revision 4's rule.
 
@@ -1157,7 +1157,7 @@ never changes a verdict; KPg_gap's row carries ` (hazy clause, report only)` bes
     draws, seed 0).
   - Code: `flight2_answerability.h1_parts` and `h1_stat`, copied unchanged (marked) into the pinned file
     `flight2_secondary.py` (`sh1`), before G2.
-- **Prediction (the model).** D < 0. The base harness reads H1_bottom_1101b .16 above H1_top_1101b .122.
+- **Prediction (the model).** D < [sealed] The base harness reads H1_bottom_1101b [sealed] above H1_top_1101b [sealed].
   - Before RUN-OPEN, H1_1101b is recomputed at the bundle's simulator setting and committed. If that recomputation's
     sign differs, the recomputed sign is the prediction.
   - **NEW (how the recomputation reaches the scorer):** it is committed as `out/flight2-sh1-model-sign.json` with a
@@ -1222,7 +1222,7 @@ record on half B, and none enters a verdict. Each is computed after the retentio
   - **Positivity (NEW, report only):** at least 200 learners and 10,000 rows in each arm, else
     `T-A: NOT READ (positivity)`; without a valid E3, `T-A: NOT READ (E3)`.
   - **Reading:** `T-A: FEWER SLIPS AFTER A HINT | MORE SLIPS AFTER A HINT | NOT SEPARATED, OR <v> [<lo>, <hi>]`,
-    by the CI's side of 1. The attention-slips account expects fewer; the model's slip term (SL1_err, constant noise)
+    by the CI's side of [sealed] The attention-slips account expects fewer; the model's slip term (SL1_err, constant noise)
     makes no signed prediction, so **this is not a test of either**.
   - **The limit, stated:** a hint after an error on a mastered step is chosen by the learner, so H rows select for
     not knowing; matching on E3's P removes only what E3 sees. Neither direction is a finding about attention. The

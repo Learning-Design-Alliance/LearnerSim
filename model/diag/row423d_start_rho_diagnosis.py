@@ -12,11 +12,11 @@ THE PROBLEM (diag/ROW423-START-RHO.md, diag/out/row423/report.json). In the mode
 the same k_tilde as their limit L (world.py build(); START_RHO 1, r(theta0, L) +.92), so learners who start ahead also
 gain more: rNG (pretest against normalized gain, Simonsmeier et al. 2022's statistic in row 414's paper-style form) reads
 +.190 on the release base against the source's -.059 [-.150, .034]. START_RHO <= .279 puts rNG inside the CI, but every
-such cell failed row 408's guard at P8_pre_post (r(pre, post), a held-out row read only as a guard; START_RHO 0: +4.57
-REL seed SDs) and P5_rich_pt (+1.92). And P8_pre_post already misses its band on the release base: .792 against
+such cell failed row 408's guard at P8_pre_post (r(pre, post), a held-out row read only as a guard; START_RHO 0: [sealed]
+REL seed SDs) and P5_rich_pt ([sealed]). And P8_pre_post already misses its band on the release base: [sealed] against
 [.85, .89]; row 408 joint read .876 on the base before D0027 (the motivation stack R5 joined the base and world.py's
 defaults on 24 Nov). THREE QUESTIONS, in order:
-  Q1  Why did P8_pre_post fall from about .876 to .792 with D0027? Which of R5's components move it, through what, and is
+  Q1  Why did P8_pre_post fall from about [sealed] to [sealed] with D0027? Which of R5's components move it, through what, and is
       the model's statistic mapped to its source correctly?
   Q2  Why does lowering START_RHO lower P8_pre_post and raise P5_rich_pt? r(pre, post) split into stable individual
       differences (theta0 and L), other stable traits, learning between the sittings, and measurement, per START_RHO.
@@ -145,8 +145,8 @@ THE RULES AND VERDICT STRINGS (fixed here; numbers signed, 3 decimals; [I3 lo, h
       "ROW 423D Q2 R5: START_RHO 0 MOVES P8_pre_post <d> ON R5 OFF AGAINST <d> ON REL (S4; <DEPENDS | DOES NOT DEPEND> ON
        R5)": DEPENDS when the two shifts differ by more than 3 SE of their paired difference.
   Q3  per cell c in {REL, SR0p25, SR0, SR0_H0p5, SR0p25_H0p5}: "ROW 423D Q3 <cell>: rNG <r> [I3 ..] <FITS | ABOVE |
-       BELOW> SIMONSMEIER'S CI; P8_pre_post <r> [I3 ..] <IN | BELOW | ABOVE> [0.85, 0.89]; LATENT <r_T> <INSIDE | ..>
-       [0.867, 0.937]; P5_rich_pt <r> <IN | OUT OF> [0.45, 0.85]" (rNG of SR0p25 and SR0 from row 423's committed report,
+       BELOW> SIMONSMEIER'S CI; P8_pre_post <r> [I3 ..] <IN | BELOW | ABOVE> [[sealed], [sealed]]; LATENT <r_T> <INSIDE | ..>
+       [[sealed], [sealed]]; P5_rich_pt <r> <IN | OUT OF> [[sealed], [sealed]]" (rNG of SR0p25 and SR0 from row 423's committed report,
        the same code and seeds, said so; of REL, SR0_H0p5, SR0p25_H0p5 from this run's W423; IN when the I3 overlaps).
       "ROW 423D Q3: ON THE OBSERVED STATISTIC <cells | NO CELL RUN> MEET(S) BOTH; ON THE LATENT (MAP-MATCHED) STATISTIC
        <cells | NO CELL RUN> MEET(S) BOTH"
@@ -169,7 +169,7 @@ THE FLOOR (nothing past it is read unless it passes; "ROW 423D FLOOR: FAIL: NOT 
       P8_rel_pre, P8_rel_post, P8_pre_post_dis.
   FL2 INERT: CAP on INERT equals CAP on REL at seed 0 (output digest and every kept array).
   FL3 IDENTIFICATION: every CAP record has its unique captured pair (asserted in the job), the pre sitting's pool is
-      maths 0-4 (q_hi 4) and the post's 0-7, and the split's parts sum to the output's P8_pre_post within 1e-5 (float32
+      maths 0-4 (q_hi 4) and the post's 0-7, and the split's parts sum to the output's P8_pre_post within [sealed] (float32
       arrays).
   FL4 TRUE-SCORE ESTIMATOR: r(T, T2), r(A, A2) and r(TS, TS2) >= .97 at every sitting of every record.
   FL5 SWITCH ACTS AND TOOK: every non-REL cell's output digest differs from REL's at every seed; every record's took
@@ -179,7 +179,7 @@ THE FLOOR (nothing past it is read unless it passes; "ROW 423D FLOOR: FAIL: NOT 
       Z1(der) <= Z1(obs) / 3 on REL's seed mean (the learner-level stable part cannot survive a re-pairing within class).
       SIZE (an assertion): |r_obs - r_der| on REL must be at least the largest |paired shift| of any Q1 or Q2 cell;
       DIRECTION beside: r_der < r_obs on every seed.
-  FL7 RESOLUTION: 3 SE of the paired shift of P8_pre_post <= .02 for every Q1 and Q2 cell.
+  FL7 RESOLUTION: 3 SE of the paired shift of P8_pre_post <= [sealed] for every Q1 and Q2 cell.
   FL8 W423 (Q3's rNG): row 423's floor checks per cell, imported (row411_prior_gain.cell_floor's FS1-FS3, FS6-FS8 and
       the deranged control |der + P / 19| <= .02), on REL, SR0_H0p5, SR0p25_H0p5 at S20; failing cells give "FLOOR FAIL:
       NOT READ" on their Q3 line only.
@@ -237,7 +237,7 @@ AMENDMENT 4 (26 Nov 2026, UTC; committed alone, after the full report under Amen
 result of the readout it introduces existed). WHAT HAD BEEN SEEN: every line of that report (floor PASS; Q1: R5 moves
 P8 -.087, R5 OFF .878, REL .790, channel MEASUREMENT +.96, the whole step at L1 (V8E2); mapping: latent r(pre, post)
 .95-.97 in every cell, test reliability .75-.92; Q2: START_RHO 0 moves P8 -.039, Z1 the main part, same pool -.037;
-P5_rich_pt +.022; Q3: no cell meets both) and, after it, the variances of X, T, A and OL in six cells. THE DEFECT, in
+P5_rich_pt [sealed]; Q3: no cell meets both) and, after it, the variances of X, T, A and OL in six cells. THE DEFECT, in
 this readout: T, T2, A, A2, TS, TS2 and OL were single 400-item calls of test_score, but test_score's STAMINA term
 (world.py default .2) lowers effort by .2 x (item position - mean position) / 10 within a sitting, so a 400-item sitting
 spans +-4 in effort, sends its late items to the guessing floor and is not the 40-item sitting's instrument (seed 0:
@@ -1172,7 +1172,7 @@ def report():
         p5s = "IN" if overlap(p5, P5_BAND) else "OUT OF"
         lines.append(f"ROW 423D Q3 {c}: rNG {f3(a['mean'])} {i3(a)} {pl} SIMONSMEIER'S CI ({src}); P8_pre_post "
                      f"{p8['mean']:.3f} {i3(p8)} {p8s} [0.85, 0.89]; LATENT {o['r_T']['mean']:.3f} {lat} [0.867, 0.937]; "
-                     f"P5_rich_pt {p5['mean']:.3f} {p5s} [0.45, 0.85]")
+                     f"P5_rich_pt {p5['mean']:.3f} {p5s} [N, N]")
         if pl == "FITS" and p8s == "IN":
             both_obs.append(c)
         if pl == "FITS" and lat == "INSIDE":

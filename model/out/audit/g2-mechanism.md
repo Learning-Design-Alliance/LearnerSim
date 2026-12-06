@@ -10,7 +10,7 @@ variance with prior achievement, and V8E2 and V8F move G2_partial through that c
 
 | stat | base | +V8E5 | c2 |
 |---|---|---|---|
-| G2_partial (patterns.py; re-computed identical) | -0.131 | -0.120 | -0.107 |
+| G2_partial (patterns.py; re-computed identical) | [sealed] | [sealed] | [sealed] |
 | r(gaming, value) | -0.345 | -0.221 | -0.262 |
 | r(gaming, pre) | -0.302 | -0.220 | -0.220 |
 | r(value, pre) | +0.807 | +0.379 | +0.363 |
@@ -18,15 +18,15 @@ variance with prior achievement, and V8E2 and V8F move G2_partial through that c
 | r(pre, post) | +0.907 | +0.801 | +0.836 |
 | r(gaming, self-concept end) | -0.357 | -0.154 | -0.201 |
 | r(resid value, resid post), both on pre | +0.441 | +0.215 | +0.234 |
-| G2_partial, value partialled (both sides) | -0.059 | -0.090 | -0.063 |
-| G2_partial part via resid value | -0.079 | -0.033 | -0.047 |
-| G2_partial part not via value | -0.052 | -0.087 | -0.060 |
+| G2_partial, value partialled (both sides) | [sealed] | [sealed] | [sealed] |
+| G2_partial part via resid value | [sealed] | [sealed] | [sealed] |
+| G2_partial part not via value | [sealed] | [sealed] | [sealed] |
 
-Per-seed G2_partial: base -.171/-.137/-.087, +V8E5 -.164/-.106/-.092, c2 -.112/-.119/-.090 (ladder means on seeds 0-4:
+Per-seed G2_partial: base -.171/-.137/[sealed], +V8E5 -.164/-.106/[sealed], c2 -.112/-.119/[sealed] (ladder means on seeds 0-4:
 -.132, -.120, -.104).
 
 Change in r(gaming, pre) through the exact formula, other inputs held at base: base->+V8E5 -0.178 alone, r(gaming, post)
-alone +0.199, net +0.011; base->c2 -0.177, +0.213, net +0.025. The fall in r(gaming, pre) would make G2_partial more
+alone +0.199, net +0.011; base->c2 [sealed], [sealed], net [sealed]. The fall in r(gaming, pre) would make G2_partial more
 negative; it accounts for none of the observed rise, which comes from r(gaming, post) falling with it.
 
 c2, value components (year-2 means): gaming vs achievement share z(f_bach) -0.402 (r with pre .801, resid-post .552);
@@ -34,9 +34,9 @@ trait -0.131 (.111, .096); support -0.116 (.132, .084); state -0.044; self-conce
 
 ## Verdict
 The hypothesis does not hold. Value's shared variance with pre is not absorbed to G2_partial's cost: the arm with the
-most shared variance (base, r(value, pre) .81) has the most negative G2_partial, and partialling value moves every arm
+most shared variance (base, r(value, pre) [sealed]) has the most negative G2_partial, and partialling value moves every arm
 toward 0 (base -.131 -> -.059), so it does not restore base's value. Value acts as a common cause of gaming and of the
-post residual: about 60% of base G2_partial (-.079) runs through the part of value pre does not explain. V8E2 halves
+post residual: about [sealed] of base G2_partial ([sealed]) runs through the part of value pre does not explain. V8E2 halves
 that part's post association (.44 -> .22), cutting the via-value share to -.033, partly offset by a larger
 non-value part (-.087; prior_z, frustration, the no-learning cost of gamed attempts). Under c2 the via-value part rides
 on the achievement share c_A z(f_bach), a running accuracy summary.

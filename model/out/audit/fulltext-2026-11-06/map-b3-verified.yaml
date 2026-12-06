@@ -85,21 +85,21 @@ N2_bottom:
   still_open: {verdict: confirmed, note: 'Consistent with the above.'}
 
 N2_overall:
-  source.locator: {verdict: confirmed, note: 'Table I column (1): Post-system change dummy -0.6266*** [0.117]; mean before change 2.57; 95,342 observations; R-squared 0.185. Text: "answer 0.63 fewer questions correctly per day ... a 24 percent decline from the baseline of 2.6". All exact.'}
+  source.locator: {verdict: confirmed, note: 'Table I column (1): Post-system change dummy sealed*** [sealed]; mean before change sealed; 95,342 observations; R-squared sealed. Text: "answer sealed fewer questions correctly per day ... a 24 percent decline from the baseline of sealed". All exact.'}
   source.read_level: {verdict: confirmed, note: 'Online Appendix not read, as the map says (it is a separate PDF).'}
-  estimand.unit: {verdict: confirmed, note: 'Zero recoding only if at least two other students in the class attempted a question that day (exact). -0.6266/2.57 = -0.2438, so -24.4% (ours) is right. Appendix Table A.IV (not read) is the source for the performance at home responding like in school.'}
+  estimand.unit: {verdict: confirmed, note: 'Zero recoding only if at least two other students in the class attempted a question that day (exact). -0.6266/sealed = sealed, so sealed (ours) is right. Appendix Table A.IV (not read) is the source for the performance at home responding like in school.'}
   estimand.reliability: {verdict: confirmed}
   estimand.timing_lag: {verdict: confirmed, note: 'Change date 20 September 2011; post period trimmed to one month; one- or two-week windows robust (Online Appendix Tables A.I and A.II); first-day drop for quartile 4 stated.'}
   estimand.contrast: {verdict: confirmed, note: 'Top three scorers in class, school and among all users, plus a tab showing own rank, for the past week, month and all time. Introduced without notice.'}
   estimand.controls: {verdict: confirmed, note: 'Student fixed effects, SEs clustered by classroom (Table I note), robust to time trends and differential trends (Appendix Table A.III), 218 placebo dates for quartile 4, classrooms with fewer than five students or not using the system before excluded. All exact.'}
   estimand.estimator: {verdict: confirmed}
   estimand.observed_or_latent: {verdict: confirmed}
-  harness.statistic: {verdict: confirmed, note: 'patterns.py:956-969 n2_board; call at day == 300 (patterns.py:2295); two branches, 20 school days each (28 calendar days, world.py:684-685); grp = hide above median; world.py:1937-1939 board term exp(-VIS_COST x hide x on_board + VIS_PAP x GOAL_SCALE x g_PAP x (1 - on_board)); opt_correct incremented at world.py:1957 for slots beyond own items; hide ~ Beta(2,2) per class (1019); BOARD_TOP 5, VIS_COST 1.0, VIS_PAP 0.3 (563); board_chance 2414-2424. Age at day 300 = 10.17. All as stated.'}
+  harness.statistic: {verdict: confirmed, note: 'patterns.py:956-969 n2_board; call at day == 300 (patterns.py:2295); two branches, 20 school days each (28 calendar days, world.py:684-685); grp = hide above median; world.py:1937-1939 board term exp(-VIS_COST x hide x on_board + VIS_PAP x GOAL_SCALE x g_PAP x (1 - on_board)); opt_correct incremented at world.py:1957 for slots beyond own items; hide ~ Beta(2,2) per class (1019); BOARD_TOP 5, VIS_COST sealed, VIS_PAP sealed (563); board_chance 2414-sealed Age at day 300 = sealed. All as stated.'}
   harness.mismatches:
     verdict: corrected
     corrected_value: 'population_age source: tenth- and eleventh-grade students in remedial English and maths courses (the most widely used courses, used in preparation for the statewide high school exit exam), over 5,000 students in more than 100 schools; age not stated. Delete "required of low scorers".'
     locator: 'PMC4698889 Section II.A (courses, exit exam) and II.B (sample size); not in the text: any statement that the courses are required of low scorers.'
-    note: 'The other rows (contrast, unit conversion -0.244, estimator, timing_lag) agree.'
+    note: 'The other rows (contrast, unit conversion sealed, estimator, timing_lag) agree.'
 
 P13_summer_loss:
   note: {verdict: confirmed, note: 'Cooper 1996 is readable; the record claims are offered updates only.'}

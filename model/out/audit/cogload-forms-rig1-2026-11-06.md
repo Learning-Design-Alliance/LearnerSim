@@ -1,7 +1,7 @@
 # Cognitive-load candidate forms F1 and F2: rig 0, then a rig-1 rerun (6 Nov 2026)
 
 Item `cognitive-load-rig1` (EXPLAINED, level form). found a form miss: with its inputs held, cognitive-load gives
-P4_expert **+.059** against the band [-.8, -.1]. It sent two candidate forms to rig 0 and then to a rig-1 rerun.
+P4_expert **[sealed]** against the band [[sealed], [sealed]]. It sent two candidate forms to rig 0 and then to a rig-1 rerun.
 - **F1**: a graded cost of assistance on learning.
 - **F2**: the support carries its own load.
 
@@ -96,7 +96,7 @@ stronger than the current form at every draw).
 
 **Rival.** The rival is "extraneous load as task design (paid by experts too)". Encoded as one more extraneous element
 in both arms, it **raises** the top third's E[R] by **+.174**, which is the wrong direction for a reversal. That fits
-the level-5 grid, where the heavy extraneous mix raised P4_expert (mean .156 against .108). As a task-design term the
+the level-5 grid, where the heavy extraneous mix raised P4_expert (mean [sealed] against [sealed]). As a task-design term the
 rival cannot produce the reversal. It produces F2's direction only when the extraneous load is attached to the
 support, and then it is F2. So no P4 target separates "the support's own extraneous load" from F2.
 
@@ -107,7 +107,7 @@ point for the weekly retro (PLAYBOOK §5e).
 
 ## Rig 1 (spent seeds 0-9, N = 1,500; 10-seed mean, between-seed SD in brackets)
 
-Bands: P4_novice [.2, .9], P4_expert [-.8, -.1].
+Bands: P4_novice [[sealed], [sealed]], P4_expert [[sealed], [sealed]].
 
 Shared worlds:
 - N0 (current form): .857 (.075) / +.059 (.081).
@@ -118,14 +118,14 @@ Shared worlds:
 
 | RHO | P4_novice | P4_expert | Null with the form on | Setting reading | Novice rule |
 |---|---|---|---|---|---|
-| .25 | .773 (.080) | +.024 (.083) | -.106 / -.114 | P4_expert above band | NOVICE HOLDS (clean) |
-| .5 | .677 (.076) | -.029 (.079) | -.181 / -.155 | P4_expert above band | NOVICE HOLDS (clean) |
-| .75 | .574 (.069) | -.098 (.074) | -.256 / -.206 | P4_expert above band (.002 short) | NOVICE HOLDS (clean) |
+| [sealed] | [sealed] ([sealed]) | [sealed] ([sealed]) | [sealed] / [sealed] | P4_expert above band | NOVICE HOLDS (clean) |
+| [sealed] | [sealed] ([sealed]) | [sealed] ([sealed]) | [sealed] / [sealed] | P4_expert above band | NOVICE HOLDS (clean) |
+| [sealed] | [sealed] ([sealed]) | [sealed] ([sealed]) | [sealed] / [sealed] | P4_expert above band ([sealed] short) | NOVICE HOLDS (clean) |
 | **1.0** | **.463 (.074)** | **-.207 (.079)** | -.348 / -.272 | **IN BOTH BANDS (clean)** | NOVICE HOLDS (clean) |
 
 **Verdict: `F1 SUPPORTED: CANDIDATE FOR STAGING (at RHO=1.0)`.**
-- P4_expert sits .107 inside the band's top edge, against an SD of .079.
-- P4_novice sits .263 inside the lower edge, against an SD of .074.
+- P4_expert sits [sealed] inside the band's top edge, against an SD of [sealed].
+- P4_novice sits [sealed] inside the lower edge, against an SD of [sealed].
 - Both null arms are outside the novice band.
 - Assisted minus unassisted gain is -.090 for the top third and +.123 for the bottom third.
 
@@ -133,9 +133,9 @@ Shared worlds:
 
 | RHO | P4_novice | P4_expert | Reading |
 |---|---|---|---|
-| .25 | .780 (.080) | +.088 (.079) | P4_expert above band |
-| .5 | .681 (.077) | +.023 (.074) | P4_expert above band |
-| .75 | .575 (.069) | -.056 (.075) | P4_expert above band |
+| [sealed] | [sealed] ([sealed]) | [sealed] ([sealed]) | P4_expert above band |
+| [sealed] | [sealed] ([sealed]) | [sealed] ([sealed]) | P4_expert above band |
+| [sealed] | [sealed] ([sealed]) | [sealed] ([sealed]) | P4_expert above band |
 | 1.0 | .464 (.074) | -.185 (.081) | IN BOTH BANDS (clean) |
 
 The verdict is in the same class as F1's: `F1r SUPPORTED ... (at RHO=1.0)`. The .5 step on automated components adds
@@ -147,7 +147,7 @@ about -.02 to -.06 to the expert key, depending on RHO.
 |---|---|---|---|---|---|---|
 | .5 | **1.592 (.120)** | +.060 (.082) | .076 / .038 | 1.177 / +.078 | -.022 / -.055 | both keys out (novice above, expert above) |
 | 1 | **1.487 (.099)** | +.052 (.081) | .280 / .200 | 1.143 / +.068 | -.022 / -.055 | both keys out (novice above, expert above) |
-| 2 | .821 (.077) | -.070 (.077) | .905 / 1.395 | .775 / -.035 | -.022 / -.055 | P4_expert above band; NOVICE HOLDS (clean) |
+| 2 | [sealed] ([sealed]) | [sealed] ([sealed]) | [sealed] / [sealed] | [sealed] / [sealed] | [sealed] / [sealed] | P4_expert above band; NOVICE HOLDS (clean) |
 
 **Verdict: `F2 NOT SUPPORTED: assisted overload reaches the top third but no KAPPA puts both keys in band`.**
 - The refutation rule did not fire: at KAPPA 2, 90% of the top third's assisted practice cells carry overload.
@@ -206,12 +206,12 @@ about -.02 to -.06 to the expert key, depending on RHO.
 priors in out/ledger/prior-cogload-forms-1106.json, committed in an earlier commit before any run; spent seeds 0-9, in-memory
 patched world.py, world.py unchanged; identity at each zero value exact):*
 - *F1 (assisted composite gain x (1 - RHO frac), on top of the redundancy step) is SUPPORTED at RHO = 1 only:
-  P4_novice .463 (SD .074), P4_expert -.207 (SD .079), nulls outside. It is a candidate for staging, not adopted.
+  P4_novice [sealed] (SD [sealed]), P4_expert [sealed] (SD [sealed]), nulls outside. It is a candidate for staging, not adopted.
   Cautions: the pass is at the grid end, which is the form's natural bound (RHO .75 gives -.098). The cost acts without
   any load term (null with the form on: -.35/-.27), so where it lives and its null are staging decisions. The
   short-item, hint and chunk branches are undecided.*
 - *F2 (support carries KAPPA elements per covered component) is NOT SUPPORTED. At KAPPA ≤ 1 it removes novices'
-  intrinsic load (P4_novice 1.5-1.6); at KAPPA 2, P4_expert reads -.070 with the top third overloaded on 90% of
+  intrinsic load (P4_novice [sealed]-[sealed]); at KAPPA 2, P4_expert reads [sealed] with the top third overloaded on [sealed] of
   assisted cells.*
 - *Rig 0: balsa cannot represent P4 (heterogeneity), so the forms skip its graph screen. The one-step gain arithmetic
   passed all 11 settings and rig 1 two, so it is a sign screen only on this contrast (retro calibration point). The

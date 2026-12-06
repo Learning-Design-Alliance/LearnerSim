@@ -607,7 +607,7 @@ minutes, and 40%, 56% and 61% at 1 week.
 - The on-age estimate (primary, .64, k 10) is close to the delay-matched figures (Rowland .69, Adesope .69). It
   supports B1's current size and leaves the widening of .25 as a judgement about materials and population, not age.
 
-### Pan & Rickard 2018 (LE_d, d .40)
+### Pan & Rickard 2018 (LE_d, d [sealed])
 
 *Psychological Bulletin* 144(7), 710-756, doi:10.1037/bul0000151, read in the online-first PDF (pages 1-48).
 - **Model** (p. 25): random effects, 192 transfer effects from 122 experiments in 67 studies. The control is
@@ -625,13 +625,13 @@ minutes, and 40%, 56% and 61% at 1 week.
 - **Publication bias:** PEESE indicates at least moderate bias. With none of the transfer-enhancing moderators present,
   the predicted transfer is null or negative (p. 38).
 
-**Verdict:** LE_d's .40 is verified as the pooled estimate. For a report-only target, three qualifications belong in its
+**Verdict:** LE_d's [sealed] is verified as the pooled estimate. For a report-only target, three qualifications belong in its
 basis:
 - the problem-solving category is .29 with a wide SE;
 - the sample is almost all adults;
 - the bias-adjusted prediction without enhancing moderators is about zero.
 
-LE_d's own source record moves under row 177.
+LE_d's own source record moves under row [sealed]
 
 ### Sinha & Kapur 2021 (B8: productive failure reverses at ages 8-11)
 
@@ -698,7 +698,7 @@ This is a narrative review, so it gives directions but no effect sizes.
 - **Where a size would come from.** The primary study with sizes is Kalyuga, Chandler, Tuovinen & Sweller 2001,
   *Journal of Educational Psychology* 93(3), 579-588. It should be read before B6_reversal is given a size.
 
-This bears on row 188. The world shows no expertise reversal: P4_expert reads +.30 against the band [-.80, -.10]. The
+This bears on row [sealed] The world shows no expertise reversal: P4_expert reads [sealed] against the band [[sealed], [sealed]]. The
 direction of that miss is now confirmed against a checked source.
 
 ## B6 sizes: Kalyuga, Chandler, Tuovinen & Sweller 2001 (17 Nov)
@@ -745,7 +745,7 @@ Interaction: F(1, 22) = 4.52, p < .05. Problem solving was superior at stage 2.
 
 The widening should be wide: the simulator's ages are 8-11 and its check reads at 7 days.
 
-**Bearing on row 188.** P4_expert is a statistic in this reversal family, so its band now has a checked direction
+**Bearing on row [sealed]** P4_expert is a statistic in this reversal family, so its band now has a checked direction
 and a checked rough size behind it.
 
 ## Interleaving, two further sources for rows 190 and 230 (18 Nov)

@@ -53,7 +53,7 @@ N2_bottom:
     clause: dir
     grade: hazy
     band_adequacy: admits-null
-    basis: "QUAL, N, ID. The clause is from the leaderboard natural experiment. The NBER paper holds only a one-paragraph summary of that study, which reports a large decline for students near the top and says nothing printed about low performers improving; the QJE text could not be reached. No number, interval or table was read for low performers. The band [-0.05, inf] admits no effect."
+    basis: "QUAL, N, ID. The clause is from the leaderboard natural experiment. The NBER paper holds only a one-paragraph summary of that study, which reports a large decline for students near the top and says nothing printed about low performers improving; the QJE text could not be reached. No number, interval or table was read for low performers. The band [sealed, inf] admits no effect."
     read_level: PARTIAL
     source_locator: "Bursztyn & Jensen NBER WP 20714, introduction paragraph on the leaderboard study (about p. 7); abstract-level claim in QJE not verified"
     blind: true
@@ -62,7 +62,7 @@ N2_overall:
     clause: dir
     grade: firm
     band_adequacy: adequate
-    basis: "Randomised within classroom (signup sheets differ by public/private), 560 non-honors students, non-honors signup 72% private vs 61% public, p = .007; the regression gives -0.108 (SE .040), -0.119 and -0.123 with covariates and classroom fixed effects. The students are 11th graders in four Los Angeles schools, which is a population mismatch to some settings but the clause names high-school students."
+    basis: "Randomised within classroom (signup sheets differ by public/private), 560 non-honors students, non-honors signup sealed private vs sealed public, p = sealed; the regression gives sealed (SE sealed), sealed and sealed with covariates and classroom fixed effects. The students are 11th graders in four Los Angeles schools, which is a population mismatch to some settings but the clause names high-school students."
     read_level: FULL
     source_locator: "Bursztyn & Jensen NBER WP 20714, Section III.B and Table 2 (column 1 to 3)"
     blind: true
@@ -70,7 +70,7 @@ N2_overall:
     clause: size
     grade: soft
     band_adequacy: adequate
-    basis: "The point estimate is -0.108 (SE .040, so the 95% interval is about -0.19 to -0.03); this lies at the upper edge of the band [-0.4, -0.1] and the interval runs past it toward zero. One study, one district. Direction secure, size loose. The band excludes 0."
+    basis: "The point estimate is sealed (SE sealed, so the sealed interval is about sealed to sealed); this lies at the upper edge of the band [sealed, sealed] and the interval runs past it toward zero. One study, one district. Direction secure, size loose. The band excludes sealed"
     read_level: FULL
     source_locator: "Bursztyn & Jensen NBER WP 20714, Table 2 col. 1-3; text 'significant 11-12 percentage points'"
     blind: true
@@ -78,7 +78,7 @@ N2_overall:
     clause: interaction
     grade: hazy
     band_adequacy: no-band
-    basis: "QUAL, N. The 'about -40% among prior top performers while weaker students improve' belongs to the leaderboard study. The NBER paper says only that the leaderboard led to a large decline for students performing near the top; no -40% or improvement for weaker students is printed there, and the QJE text was not reachable. The SAT experiment's own contrast is honors vs non-honors classes, not prior performance."
+    basis: "QUAL, N. The 'about sealed among prior top performers while weaker students improve' belongs to the leaderboard study. The NBER paper says only that the leaderboard led to a large decline for students performing near the top; no sealed or improvement for weaker students is printed there, and the QJE text was not reachable. The SAT experiment's own contrast is honors vs non-honors classes, not prior performance."
     read_level: PARTIAL
     source_locator: "Bursztyn & Jensen NBER WP 20714, paragraph on the 'other study' (leaderboard); Table 2 for the honors interaction"
     blind: true

@@ -455,7 +455,7 @@ subsystems:
     graph_basis: >-
       observation-measurement is a prerequisite of every performance claim (PLAYBOOK 5b) and has its own isolation
       test; option-elimination has no static out-edge (the parser gap, item subsystem-parser-gap) but its ablation
-      moves the test statistics KPa, TF_ratio, C4S and N1 by up to |z| 46. familiarity-recognition ties most to
+      moves the test statistics KPa, TF_ratio, C4S and N1 by up to |z| sealed familiarity-recognition ties most to
       memory-forgetting and lesson-attachment (4.0 each); it is placed here for its multiple-choice recognition role,
       a call made on function where the graph is flat.
 
@@ -626,7 +626,7 @@ computed:
       - answering
       - effort
       - structure
-    - action: 'AT4_r v8h miss (.061 vs re-derived [.16, .23]): fresh-eyes level 1-4 audit: move on from TRIAGED'
+    - action: 'AT4_r v8h miss (sealed vs re-derived [sealed, sealed]): fresh-eyes level 1-4 audit: move on from TRIAGED'
       class: flagged gap
       criterion: a
       horizon: now
@@ -874,7 +874,7 @@ computed:
       state: BUILT
       subsystems:
       - memory
-    - action: 'P8_pre_gain miss: base +.24 to +.37, far from either band: move on from NOTICED'
+    - action: 'P8_pre_gain miss: base sealed to sealed, far from either band: move on from NOTICED'
       class: flagged gap
       criterion: a
       horizon: weeks
@@ -1333,7 +1333,7 @@ computed:
       - answering
       - effort
       - structure
-    - action: 'AT4_r v8h miss (.061 vs re-derived [.16, .23]): fresh-eyes level 1-4 audit: move on from TRIAGED'
+    - action: 'AT4_r v8h miss (sealed vs re-derived [sealed, sealed]): fresh-eyes level 1-4 audit: move on from TRIAGED'
       class: flagged gap
       criterion: a
       horizon: now
@@ -1596,7 +1596,7 @@ computed:
       state: BUILT
       subsystems:
       - memory
-    - action: 'P8_pre_gain miss: base +.24 to +.37, far from either band: move on from NOTICED'
+    - action: 'P8_pre_gain miss: base sealed to sealed, far from either band: move on from NOTICED'
       class: flagged gap
       criterion: a
       horizon: weeks
@@ -2211,7 +2211,7 @@ computed:
       subsystems:
       - effort
       - motivation
-    - action: 'AT4_r v8h miss (.061 vs re-derived [.16, .23]): fresh-eyes level 1-4 audit: move on from TRIAGED'
+    - action: 'AT4_r v8h miss (sealed vs re-derived [sealed, sealed]): fresh-eyes level 1-4 audit: move on from TRIAGED'
       class: blocking item
       criterion: a
       horizon: now
@@ -2504,7 +2504,7 @@ computed:
       state: BUILT
       subsystems:
       - memory
-    - action: 'P8_pre_gain miss: base +.24 to +.37, far from either band: move on from NOTICED'
+    - action: 'P8_pre_gain miss: base sealed to sealed, far from either band: move on from NOTICED'
       class: blocking item
       criterion: a
       horizon: weeks
@@ -3375,7 +3375,7 @@ computed:
       subsystems:
       - observation
       - structure
-    - action: 'AT4_r v8h miss (.061 vs re-derived [.16, .23]): fresh-eyes level 1-4 audit: move on from TRIAGED'
+    - action: 'AT4_r v8h miss (sealed vs re-derived [sealed, sealed]): fresh-eyes level 1-4 audit: move on from TRIAGED'
       class: blocking item
       criterion: a
       horizon: now
@@ -3715,7 +3715,7 @@ computed:
       state: BUILT
       subsystems:
       - memory
-    - action: 'P8_pre_gain miss: base +.24 to +.37, far from either band: move on from NOTICED'
+    - action: 'P8_pre_gain miss: base sealed to sealed, far from either band: move on from NOTICED'
       class: blocking item
       criterion: a
       horizon: weeks
@@ -4810,7 +4810,7 @@ computed:
     state: NOTICED
     subsystems:
     - effort
-    title: 'AT4_r counted seeds 148-157 (.064) vs spent seeds 0-4 (.098): settle the seed-set difference, keep per-seed
+    title: 'AT4_r counted seeds 148-157 (sealed) vs spent seeds 0-4 (sealed): settle the seed-set difference, keep per-seed
       values'
   - item: bench-amend5
     run: 'Withheld until the study it comes from is published; the setting stands as set.'
@@ -5325,7 +5325,7 @@ computed:
     subsystems:
     - observation
     - structure
-  - action: 'AT4_r v8h miss (.061 vs re-derived [.16, .23]): fresh-eyes level 1-4 audit: move on from TRIAGED'
+  - action: 'AT4_r v8h miss (sealed vs re-derived [sealed, sealed]): fresh-eyes level 1-4 audit: move on from TRIAGED'
     criterion: a
     horizon: now
     kind: item
@@ -5623,7 +5623,7 @@ computed:
     state: BUILT
     subsystems:
     - memory
-  - action: 'P8_pre_gain miss: base +.24 to +.37, far from either band: move on from NOTICED'
+  - action: 'P8_pre_gain miss: base sealed to sealed, far from either band: move on from NOTICED'
     criterion: a
     horizon: weeks
     kind: item
@@ -6903,7 +6903,7 @@ computed:
       - memory-forgetting
       ref: finding-gap-term-simulator
       state: BUILT
-    - action: 'P8_pre_gain miss: base +.24 to +.37, far from either band: move on from NOTICED'
+    - action: 'P8_pre_gain miss: base sealed to sealed, far from either band: move on from NOTICED'
       criterion: a
       horizon: weeks
       kind: item
@@ -7607,7 +7607,7 @@ computed:
       effort-state: none
       peer-help-networks: C1
     blockers:
-    - action: 'AT4_r v8h miss (.061 vs re-derived [.16, .23]): fresh-eyes level 1-4 audit: move on from TRIAGED'
+    - action: 'AT4_r v8h miss (sealed vs re-derived [sealed, sealed]): fresh-eyes level 1-4 audit: move on from TRIAGED'
       criterion: a
       horizon: now
       kind: item
@@ -7799,7 +7799,7 @@ computed:
     - peer-help-networks
     met: 1
     name: Effort, persistence and peers
-    next_action: 'AT4_r v8h miss (.061 vs re-derived [.16, .23]): fresh-eyes level 1-4 audit: move on from TRIAGED'
+    next_action: 'AT4_r v8h miss (sealed vs re-derived [sealed, sealed]): fresh-eyes level 1-4 audit: move on from TRIAGED'
     open_items:
     - at4-r-miss
     - at4-reverse-causation-rival

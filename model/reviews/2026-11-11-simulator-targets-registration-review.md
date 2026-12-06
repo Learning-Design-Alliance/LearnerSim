@@ -59,10 +59,10 @@ smoke; `--check` asserts the full override string per cycle.
 
 **B2. The band each age-run verdict reads is not fixed** (C, D blocking; G major). Section 6 reads "the source's live
 band", section 3 "the source's own band", and section 6's last line applies the adopted view at the run for items not
-held. Three age-run targets carry staged evidence that changes their band in the adopted view: B1_test [0.05, 0.30] ->
-[0.20, 0.43] (Seol & Jung 2013, Korean grade 5), TG_routine [-0.08, 0.08] -> [-0.33, -0.08] (Ashman et al. 2020, Year
-5, about age 10), AT5_d [-0.02, 0.15] -> re-derived [0.02, 0.14] (the same Yeager source, a dose mapping). The two
-readings give opposite verdicts on one value (TG_routine at -0.20 is OUT of the live band and IN the adopted one). For
+held. Three age-run targets carry staged evidence that changes their band in the adopted view: B1_test [[sealed], [sealed]] ->
+[[sealed], [sealed]] (Seol & Jung 2013, Korean grade 5), TG_routine [[sealed], [sealed]] -> [[sealed], [sealed]] (Ashman et al. 2020, Year
+5, about age 10), AT5_d [[sealed], [sealed]] -> re-derived [[sealed], [sealed]] (the same Yeager source, a dose mapping). The two
+readings give opposite verdicts on one value (TG_routine at [sealed] is OUT of the live band and IN the adopted one). For
 B1_test and TG_routine the adopted bands are on-age evidence at about age 10, the model's default age, not at the age
 the run reads, so the age run should read the original source's band; for AT5_d either choice is defensible but must
 be made. Fix: a per-target column in section 6 naming the band (value and view) each of the 12 verdicts and their
@@ -91,10 +91,10 @@ correct section 2's sentence and either zero the three arrays in `age_precycles`
 identity check) or mark those statistics cumulative under AGE_CYCLES.
 
 **C3. The age rule against the model's own clock** (C, G, D; D blocking). The rule's arithmetic is right as coded
-(centres 12, 14, 16; TK_trap's 13.5 override; ties younger). But `world.age()` puts grade g at ages g + 5.5 to g + 6.5,
+(centres 12, 14, 16; TK_trap's [sealed] override; ties younger). But `world.age()` puts grade g at ages g + [sealed] to g + 6.5,
 and a harness reads only the second year of a cycle, so the model's grades 5, 7 and 9 are never in a read window. So:
 IL1_d1 (grade 7) is read at the model's grade 6; AT5_d (grade 9) and H1 (UK Year 10, ages 14-15) at grade 8; G2_partial
-and G3_pap (12-14) at 11.5-12.5, the youngest half-year of their range; and B1_test (grades 6/7-12) goes to cycle 2 by
+and G3_pap (12-14) at [sealed]-[sealed], the youngest half-year of their range; and B1_test (grades 6/7-12) goes to cycle 2 by
 the ages in AGE_SPEC (midpoint 14.75) but to cycle 3 by the model's grade clock (grades 6.5-12, ages 12.0-18.5,
 midpoint 15.25). The stated rule is followed, so this does not break a stated property; it limits what "at the source's
 age" means. Fix: say in section 3 that each reading is a partial-age match and name the overlap per target; read
@@ -102,7 +102,7 @@ B1_test at both cycles 2 and 3 (one counted, one descriptive, said which before 
 uses.
 
 **C4. School-change timing, flagged per target** (C, G, D). The cohort moves at the start of model grade 7 (cycle 2,
-age 12.5), and AGE_MS is not read at AGE_CYCLES 1: the cycle-1 targets (G2_partial, G3_pap and IL1_d1, all from middle
+age [sealed]), and AGE_MS is not read at AGE_CYCLES 1: the cycle-1 targets (G2_partial, G3_pap and IL1_d1, all from middle
 schools) are read in an elementary setting. H1 is read 1-2 years after the move where its UK pupils are about 3 years
 past theirs; M4_density's Dutch years 1-2 match roughly; AT5_d's ninth graders have just entered high school, which the
 model does not have, and nor does N2_bottom's (grades 10-11). Fix: one flag per target in section 3, reported beside each
@@ -130,13 +130,13 @@ view and the variance input per key, call direction-only readouts that, and stat
 judges reported it absent). It is a Spearman-Brown projection of off-age undergraduate KR-20s (Oosterhof & Coats 1984)
 to the length of Schwartz et al.'s grade-8 six-item test: defensible as a projection for that instrument, flagged as
 ours. But in the staged view `target_uncertainty.record` applies it to Ashman et al.'s age-10 band, another
-instrument: [-0.33, -0.08] -> [-0.4296, -0.08]. And `adopt()` keeps TG_routine's `no-effect` clause on that band, which
+instrument: [[sealed], [sealed]] -> [[sealed], [sealed]]. And `adopt()` keeps TG_routine's `no-effect` clause on that band, which
 excludes 0 (G); the restated clause is only a note. Both are report-only and descriptive, so nothing is scored on them.
 Fix: the adopted TG_routine entry takes Ashman's reliability (unspecified, or a class default) and the restated clause;
 the [.59, .73] range stays with the live band the age run reads.
 
 **C8. P1's widened band rule does not cover its own corpora** (G, D blocking; C condition). The arithmetic is right:
-P1_gain_1101b 0.0625 +- max(0.00285, 0.01198) = [0.0505, 0.0745] -> [0.05, 0.075]; P1_share_1101b 1.000 +- max(0.011,
+P1_gain_1101b [sealed] +- max([sealed], [sealed]) = [[sealed], [sealed]] -> [[sealed], [sealed]]; P1_share_1101b [sealed] +- max([sealed],
 0.03555) = [0.9645, 1.0355] -> [0.96, 1.04]. But a +- 1 SD rule over three corpora leaves out corpora it was computed
 from: for P1_share, XES3G5M; for P1_gain, XES3G5M and ASSISTments (two of three). P1_gain's
 acceptance clause is dir (gain > 0), which any width leaves intact; its size clause is a fit band. P1_share's size
@@ -146,7 +146,7 @@ P1_share size stays a fit band until a prediction-interval form (for example t(2
 
 **C9. Seeds and checks** (C, G, D). Reserve 102-106 in holdout.yaml in the commit that makes the registration final,
 before any job is queued (the review's search found no use on any branch); `--smoke` on the counted run requires all
-five seeds per cycle; `--check` per B1. Also MINOR (D): P1_share's `printed` [0.989, 1.010] vs `bands_as_printed`
+five seeds per cycle; `--check` per B1. Also MINOR (D): P1_share's `printed` [[sealed], [sealed]] vs `bands_as_printed`
 [0.988, 1.01] (outward rounding; reconcile the record).
 
 ### Notes
@@ -158,7 +158,7 @@ five seeds per cycle; `--check` per B1. Also MINOR (D): P1_share's `printed` [0.
 - **N2** (G, D). NWa_r's on-age match rests on the age-match rule's fallback (sample range 6-10, mean 8.0; covers
   8.5-10.5 only if "10" runs to 10;11). The rule was applied as registered; whether the fallback should admit an
   acceptance clause is for David, outside this review.
-- **N3** (G). IL1_d1's re-derived dir band [0.07, 0.77] is not applied because its age-match block takes precedence in
+- **N3** (G). IL1_d1's re-derived dir band [[sealed], [sealed]] is not applied because its age-match block takes precedence in
   `_staged_band` although that block has no band. Documented in the draft, and IL1_d1 is held; settle it with C1.
 - **N4** (C). The registration's identity hash skipped every Generator but `w.rng`, the tuples in `weekly_ae` and numpy
   integer scalars. The review's hash covers them, and identity holds.
@@ -221,7 +221,7 @@ Prompt: `reviews/tgreg-review-calc/A_age_machinery.prompt.txt`.
 
 - **BLOCKING — Registered model stack.** Draft §§2, 3 and 10 call the model the last-counted preflight2 stack, say part 3 is unfinished, and report that this stack refuses adolescence. But `age_runs.override` runs `MODEL_SWITCHES + ",V8_ADOL=1"` for every counted “model” job. That invokes the subsequently built, unvalidated value-adolescence path described in `world.py:614–643` and the value-adolescence record; it is not the stack whose refusal §10 reports. **Fix:** amend and review the registration as the pf2-plus-V8_ADOL model, including a current smoke result, or do not run it as registered.
 
-- **MAJOR — Source-age rule.** `AGE_SPEC`/`rule_cycle()` implement the stated centre arithmetic, but the rule does not make several readings representative of their sources. G2_partial and G3_pap have midpoint 13: the tie selects cycle 1, which reads **11.5–12.5**, overlapping only the youngest half-year of their **12–14** range. IL1_d1, a grade-7 source, is likewise read in cycle 1’s grade 6; grade 7 begins in cycle 2. B1_test spans grades 6/7–12, whereas cycle 2’s read year is grade 8. `world.age()` confirms these grades and ages: `8.5 + 2*cycle + day/180`. **Fix:** specify a source-stratum or overlap rule and mark these readings as partial-age/grade matches rather than readings at the source’s age as a whole.
+- **MAJOR — Source-age rule.** `AGE_SPEC`/`rule_cycle()` implement the stated centre arithmetic, but the rule does not make several readings representative of their sources. G2_partial and G3_pap have midpoint 13: the tie selects cycle 1, which reads **[sealed]–[sealed]**, overlapping only the youngest half-year of their **12–14** range. IL1_d1, a grade-7 source, is likewise read in cycle 1’s grade 6; grade 7 begins in cycle [sealed] B1_test spans grades 6/7–12, whereas cycle 2’s read year is grade [sealed] `world.age()` confirms these grades and ages: `8.5 + 2*cycle + day/180`. **Fix:** specify a source-stratum or overlap rule and mark these readings as partial-age/grade matches rather than readings at the source’s age as a whole.
 
 - **MAJOR — School-change timing.** `age_precycles()` calls `to_middle_school()` only on entering cycle 2, at age 12.5/grade 7. Thus cycle-1 G2/G3 and grade-7 IL1 readings are not in a middle school at all. Cycle-2 H1 pupils are observed roughly 1–2 years after the model’s change, rather than roughly 2–4 years after the UK change at 11–12; M4’s Dutch change is later in the model too. A US grade-6 transition would occur during cycle 1, not at cycle 2’s start. **Fix:** register source-specific transition timing or explicitly flag these school-context and time-since-transition mismatches.
 
@@ -233,7 +233,7 @@ Prompt: `reviews/tgreg-review-calc/A_age_machinery.prompt.txt`.
 
 **Checks that hold, and limits of checks**
 
-- **Age arithmetic holds as coded:** centres are 12, 14 and 16 for cycles 1–3; the listed assignments follow midpoint distance with a younger tie (including TK_trap’s explicit 13.5 override). Correct arithmetic does not resolve the coverage objections above.
+- **Age arithmetic holds as coded:** centres are 12, 14 and 16 for cycles 1–3; the listed assignments follow midpoint distance with a younger tie (including TK_trap’s explicit [sealed] override). Correct arithmetic does not resolve the coverage objections above.
 - **Switch-off paths shown hold:** at `AGE_CYCLES=0, V8_ADOL=0`, `build()` skips `age_precycles()`, and the excerpted value/weekly updates take their old paths. No default-changing path is visible in the excerpts.
 - **Self-checks can pass while their broader claims fail.** `age_runs.py --check` compares pf2 strings but does not reject the extra `V8_ADOL=1` in `override()` or validate source-age representativeness. An identity hash of off-state runs cannot establish reset completeness in pre-cycles. `smoke()` accepts any existing matching files and checks finiteness, not that all five required seeds ran, that counts describe one year, or that the intended model stack produced the files. **Fix:** give each check an explicit, narrow claim and add separate stack, seed-completeness and read-year-reset checks.
 
@@ -247,7 +247,7 @@ Reviewed as code and text, not model output.
 
 Property 1. The midpoint arithmetic itself is internally consistent, but it uses the **reading-window centre** `centre(c) = 10 + 2*c` (`age_runs.py`, `centre`/`rule_cycle`). The model’s own grade clock is `world.age() = 8.5 + 2*w.cycle + w.day/180`; cycle 1 days 180-360 are ages 11.5-12.5, which is **grade 6**, not grade 7. So:
 
-- `IL1_d1` is `((12.0,13.0), 1, ...)` in `AGE_SPEC`, but source grade 7 belongs to cycle 2 first half (age 12.5-13.5). The registered run reads it in the second half of cycle 1 = grade 6.
+- `IL1_d1` is `(([sealed],[sealed]), 1, ...)` in `AGE_SPEC`, but source grade 7 belongs to cycle 2 first half (age 12.5-13.5). The registered run reads it in the second half of cycle 1 = grade 6.
 - `AT5_d` grade 9 is assigned cycle 2 (`AGE_SPEC`, cycle 2), whose reading window is grade 8.
 - `H1_bottom_1101b`/`H1_top_1101b` age 14-15 is assigned cycle 2; UK Year 10 age 14-15 corresponds to the model’s grade 9/cycle 3 first half, not the cycle 2 grade 8 window.
 - `G2_partial`/`G3_pap` (12-14) tie and go to cycle 1; cycle 1’s read window is grade 6, before the modelled middle-school move. This is harder to defend than the draft states.
@@ -329,7 +329,7 @@ Prompt: `reviews/tgreg-review-calc/B_adoption_rules.prompt.txt`.
 
 - **BLOCKING — The registered counted run must be executable.** Draft §10 reports that the specified pf2 stack executes **0 of 12** age runs: every configuration stops in `world.value_update`. Draft §§2 and 6 still prescribe that stack for seeds 102–106. **Fix:** do not start a counted run until the value-stack repair or a different stack has its own reviewed registration.
 
-- **BLOCKING — A band used for acceptance must be adequate for its stated use.** Draft §4 adds acceptance clauses for `P1_gain_1101b` and `P1_share_1101b`, using the widened bands in `targets-extract.yaml`. For gain, `0.0625 ± max((.0655−.0598)/2, .01198)` is approximately `[.05052, .07448]`, consistent with the outward-rounded `[.05, .075]`; but the contributing XES3G5M estimate **is outside**. For share, `1.000 ± max((1.010−.988)/2, .03555)` is approximately `[.96445, 1.03555]`, consistent with `[.96, 1.04]`; its contributing XES3G5M estimate **is outside**. The arithmetic follows the declared rule; the rule does not cover the corpora used to set it. **Fix:** replace or explicitly narrow the cross-corpus band rule before either clause is an acceptance clause or `P1_share_1101b` becomes a firm on-age key.
+- **BLOCKING — A band used for acceptance must be adequate for its stated use.** Draft §4 adds acceptance clauses for `P1_gain_1101b` and `P1_share_1101b`, using the widened bands in `targets-extract.yaml`. For gain, `[sealed] ± max(([sealed]−.0598)/2, .01198)` is approximately `[.05052, .07448]`, consistent with the outward-rounded `[.05, .075]`; but the contributing XES3G5M estimate **is outside**. For share, `1.000 ± max((1.010−.988)/2, .03555)` is approximately `[.96445, 1.03555]`, consistent with `[.96, 1.04]`; its contributing XES3G5M estimate **is outside**. The arithmetic follows the declared rule; the rule does not cover the corpora used to set it. **Fix:** replace or explicitly narrow the cross-corpus band rule before either clause is an acceptance clause or `P1_share_1101b` becomes a firm on-age key.
 
 - **MAJOR — Staged records must be applied as recorded.** `target_adoption.py`, `adopt()`, only copies `TG_routine`’s `clause_restatement` into an item note; it does not create or replace the staged `dir (age 8–11)` clause. Its old `no-effect` clause remains, although the extract records David’s decision to restate that clause to a negative direction band. **Fix:** apply the restated clause, text and band in the adopted entry, and check them against the staged record.
 
@@ -341,11 +341,11 @@ Prompt: `reviews/tgreg-review-calc/B_adoption_rules.prompt.txt`.
 
 - **MAJOR — Counted outputs need a tuning firewall.** Draft §4 says the descriptive tier informs calibration; draft §6 calls age-run rows report-only but does not bar their **future** use in tuning. The same `patterns.py` jobs produce held-out age readings alongside tuned and diagnostic descriptive reads (§3). A worker inspecting those outputs can tune on a held-out source-age value, including after this run. **Fix:** specify output separation, access and subsequent-calibration prohibitions before running.
 
-- **MAJOR — Each age-run verdict needs one authoritative band.** Draft §6 says “source’s live band,” but also says the adopted view applies at that run; §§3 and 6 say “source’s own band.” These give different verdicts: `TG_routine` at **−.20** is outside live `[−.08, .08]` but inside its staged `[−.33, −.08]`; `B1_test` at **.35** is outside live `[.05, .30]` but inside staged `[.20, .43]`. **Fix:** list the exact band and view for all 12 verdicts and for their uncertainty readouts.
+- **MAJOR — Each age-run verdict needs one authoritative band.** Draft §6 says “source’s live band,” but also says the adopted view applies at that run; §§3 and 6 say “source’s own band.” These give different verdicts: `TG_routine` at **−[sealed]** is outside live `[−[sealed], [sealed]]` but inside its staged `[−[sealed], −[sealed]]`; `B1_test` at **[sealed]** is outside live `[[sealed], [sealed]]` but inside staged `[[sealed], [sealed]]`. **Fix:** list the exact band and view for all 12 verdicts and for their uncertainty readouts.
 
 - **MAJOR — The uncertainty readout is not the stated computation for every key.** Draft §6 promises a 95% source-band interval widened for reliability, using `target_uncertainty.implausibility`. But `target_uncertainty.record(..., staged=False)` makes an off-age held-out finite band such as `G2_partial` **direction-only**, and `implausibility()` then returns `0` or infinity, not interval distance. Section 6 also does not fix whether its per-seed SD enters `model_var`. **Fix:** specify the record view and variance input per key, and describe direction-only readouts as such.
 
-- **MAJOR — The reliability range needs a traceable application.** Draft §4 calls `TG_routine`’s `[.59, .73]` a Spearman–Brown projection from off-age undergraduate KR-20s; the supplied extract lists `uncertainty_reliability_range: null`, and the stated source does not print that projection. The adopted age-match band is the *different* `[−.33, −.08]`, while the draft calls the range “live.” The supplied records therefore do not establish either a defensible age transport or whether widening applies to the live or staged band. **Fix:** record the inputs, projection and chosen band explicitly, or omit the projected widening.
+- **MAJOR — The reliability range needs a traceable application.** Draft §4 calls `TG_routine`’s `[[sealed], [sealed]]` a Spearman–Brown projection from off-age undergraduate KR-20s; the supplied extract lists `uncertainty_reliability_range: null`, and the stated source does not print that projection. The adopted age-match band is the *different* `[−.33, −.08]`, while the draft calls the range “live.” The supplied records therefore do not establish either a defensible age transport or whether widening applies to the live or staged band. **Fix:** record the inputs, projection and chosen band explicitly, or omit the projected widening.
 
 - **MAJOR — Naming free seeds is not reserving unread seeds.** Draft §5 defers reservation of 102–106; `holdout.yaml` still marks 102 onward free, and its search basis expressly excludes sealed outputs and worker branches. Another job could claim them before review passes. **Fix:** reserve 102–106 now, verify unread status across the relevant branches and outputs, and cancel the reservation if review fails.
 
@@ -363,16 +363,16 @@ Findings, in severity order.
 Property 6. Draft section 6 says the band verdict reads “the source’s **live band**”, but the same section ends: “The **adopted view applies at that run** only for items not held”. For several age-run targets those two bands differ.
 
 Evidence:
-- `B1_test`: live `[0.05, 0.30]`; staged age-match `[0.20, 0.43]` in `targets-extract.yaml`.
-- `AT5_d`: live `[-0.02, 0.15]`; re-derived `[0.02, 0.14]`.
-- `TG_routine`: live `[-0.08, 0.08]`; staged/restated `[-0.33, -0.08]`.
+- `B1_test`: live `[[sealed], [sealed]]`; staged age-match `[[sealed], [sealed]]` in `targets-extract.yaml`.
+- `AT5_d`: live `[[sealed], [sealed]]`; re-derived `[[sealed], [sealed]]`.
+- `TG_routine`: live `[[sealed], [sealed]]`; staged/restated `[[sealed], [sealed]]`.
 
-Case: a `B1_test` pooled mean of `0.18` is IN BAND under the live band, but OUT under the adopted band. The verdict string is not deterministic as written.
+Case: a `B1_test` pooled mean of `[sealed]` is IN BAND under the live band, but OUT under the adopted band. The verdict string is not deterministic as written.
 
 Fix one line: “Age-run band verdicts always read the live band in `targets.yaml`; adopted bands are used only for the adoption view, not age-run verdicts” (or state the opposite explicitly).
 
 ### 2. Age-run outputs can reach held-item decisions
-Property 7. `IL1_d1` and `N2_bottom` are both HELD in section 4, and both are age-run targets in `age_runs.py` `AGE_SPEC`. The counted run produces their age-run values. Nothing freezes the held decisions before those values exist, and nothing forbids David or the review from reading them when deciding whether to accept the held items.
+Property [sealed] `IL1_d1` and `N2_bottom` are both HELD in section 4, and both are age-run targets in `age_runs.py` `AGE_SPEC`. The counted run produces their age-run values. Nothing freezes the held decisions before those values exist, and nothing forbids David or the review from reading them when deciding whether to accept the held items.
 
 Evidence: draft section 6 says no calibration or tuning is re-read, but does not quarantine age-run values from the HELD decisions. A decision such as “accept IL1_d1’s on-age study” could be made after cycle 1 prints its fit row.
 
@@ -395,8 +395,8 @@ Fix one line: add `clauses: [{id: size, band: [0, 0.11]}]` under `respecificatio
 ### 4. P1 widened bands do not cover the corpora they were computed from
 Property 4. Arithmetic is correct, but coverage is not.
 
-- `P1_gain_1101b`: estimate `0.0625`; stratum half-width `(0.0655 - 0.0598)/2 = 0.00285`; between-corpus SD `0.01198`; max is `0.01198`; interval `[0.05052, 0.07448]`, rounded outward to `[0.05, 0.075]`. The extract says the XES3G5M primary estimate lies outside.
-- `P1_share_1101b`: estimate `1.000`; SD `0.03555`; interval `[0.96445, 1.03555]`, rounded outward to `[0.96, 1.04]`. The extract says XES3G5M primary `0.947` lies outside.
+- `P1_gain_1101b`: estimate `[sealed]`; stratum half-width `([sealed] - [sealed])/2 = [sealed]`; between-corpus SD `0.01198`; max is `0.01198`; interval `[0.05052, 0.07448]`, rounded outward to `[0.05, 0.075]`. The extract says the XES3G5M primary estimate lies outside.
+- `P1_share_1101b`: estimate `[sealed]`; SD `[sealed]`; interval `[[sealed], [sealed]]`, rounded outward to `[0.96, 1.04]`. The extract says XES3G5M primary `0.947` lies outside.
 
 The rule is labelled a between-setting spread but excludes one of the three settings it was computed from.
 
@@ -404,8 +404,8 @@ Fix one line: use at least the observed max deviation or two SDs across corpora 
 
 ## MAJOR
 
-### 5. TG_routine reliability range is unsupported and applied to the staged band
-Property 5. Draft section 4 says TG_routine’s live reliability range is `[.59, .73]`, a Spearman-Brown projection from off-age undergraduate KR-20s. But the source-side extract for `TG_routine` shows `uncertainty_reliability_range: null`. No derivation or printed source coefficient appears. `target_uncertainty.record` widens whatever band it selects with `R.widened_band`; in staged mode it would apply any such range to the staged band `[-0.33, -0.08]`. That is not defensible as written.
+### [sealed] TG_routine reliability range is unsupported and applied to the staged band
+Property [sealed] Draft section 4 says TG_routine’s live reliability range is `[[sealed], [sealed]]`, a Spearman-Brown projection from off-age undergraduate KR-20s. But the source-side extract for `TG_routine` shows `uncertainty_reliability_range: null`. No derivation or printed source coefficient appears. `target_uncertainty.record` widens whatever band it selects with `R.widened_band`; in staged mode it would apply any such range to the staged band `[-0.33, -0.08]`. That is not defensible as written.
 
 Fix one line: put the reliability range and its derivation in the source record, or set it to `null` for TG_routine.
 
@@ -416,8 +416,8 @@ Fix one line: make the counted age-run output directory read-only for calibratio
 
 ## MINOR
 
-### 7. P1_share printed interval mismatch
-Property 4. `P1_share_1101b` `printed:` says `[0.989, 1.010]`, but `bands_as_printed.size` says `[0.988, 1.01]`. The half-width is unaffected because the between-corpus SD dominates, but the record is inconsistent.
+### [sealed] P1_share printed interval mismatch
+Property [sealed] `P1_share_1101b` `printed:` says `[[sealed], [sealed]]`, but `bands_as_printed.size` says `[[sealed], [sealed]]`. The half-width is unaffected because the between-corpus SD dominates, but the record is inconsistent.
 
 Fix one line: make `bands_as_printed` lower equal `0.989`.
 

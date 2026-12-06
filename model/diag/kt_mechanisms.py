@@ -57,8 +57,8 @@ READOUTS (each through clone_lab; measured costs from diag/README run-time notes
        EXPRESSIBLE (the fact engine has no categories; row 100) and is reported so, with its row, in every table.
   EVA  the design comparisons E1-E10 (rival_screen.readout_eva, about 54 s a job): advice spread.
   SIG  patterns.main signatures with HARNESS_IAFM 1 (missing_switches.readout_sig, N 500, about 140 s a job): the
-       banded signatures outside the 33 that these components move: SL1_err [.03, .12], IAFM_theta [.158, .924],
-       IAFM_delta [.033, .22], IAFM_delta_positive, P5_item_repeat [.02, .12], SS3_item_stability_r, P10_spurt (report-
+       banded signatures outside the 33 that these components move: SL1_err [[sealed], [sealed]], IAFM_theta [[sealed], [sealed]],
+       IAFM_delta [[sealed], [sealed]], IAFM_delta_positive, P5_item_repeat [[sealed], [sealed]], SS3_item_stability_r, P10_spurt (report-
        only, hazy), LB_ratio_k, TG_ratio; X_master_err_diff_r and X_item_rest_sd.
   KTS  a custom readout built here (row 139), computed from the SIG run's own log, no extra draws: X_post_mastery_slope
        (K1), X_pfa_gap and X_after_fail (K3; a PFA and a BKT fit to the log), X_iafm_sd_ratio (K4), X_gap_slope (K5a),
@@ -75,7 +75,7 @@ Each switch, at a planted setting chosen to make its own effect plain, must move
 direction at 3 paired SE (seeds 0-3, widened once to 0-7 if only power fails), and within 3 z of a printed size where
 the source prints one. Plants (written here, before any run):
   K1  KT_BKT_STATE 1, KT_PT .3                    -> X_post_mastery_slope toward 0 (size: none printed)
-  K2  SLIP .15                                    -> SL1_err +; X_master_err_diff_r toward 0
+  K2  SLIP [sealed]                                    -> SL1_err +; X_master_err_diff_r toward 0
   K3  KT_FAIL_CREDIT 0 against 1 (RE_C 0)         -> X_pfa_gap + ; X_after_fail + under 1 (Pavlik et al. 2009 2.1, sign only)
   K4  KT_LOGIT_LINEAR 1 with RATE_COMMON 1 and SLOPE_HET 1 -> X_iafm_sd_ratio - ; size: the ratio .015 / .102 = .15
       (Koedinger et al. 2023, Results; a ratio of two medians across 27 datasets, judgement), spread .10 (judgement:

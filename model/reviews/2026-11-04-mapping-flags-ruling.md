@@ -50,7 +50,7 @@ registration, not a later one.
 |---|---|---|---|---|---|
 | 1 | D1_trap (counted) | CONFIRMED | REMOVE-AS-TARGET | must; report now that it does not count | yes: held-out → diagnostic; D1's "trap ≥ 2 × interactivity" rule falls with it |
 | 2 | D1_interactivity (counted) | CONFIRMED (both parts) | REMOVE-AS-TARGET | must | yes: held-out → diagnostic |
-| 3 | P7_level_ratio (counted) | CONFIRMED | REPORT-ONLY; compute a level-only target from data (§4.2) | must | yes: held-out → diagnostic |
+| 3 | P7_level_ratio (counted) | CONFIRMED | REPORT-ONLY; compute a level-only target from data (§[sealed]) | must | yes: held-out → diagnostic |
 | 4 | Z3_increase (counted) | CONFIRMED, and the source prints the matching model | RE-STATE | must | band changes; role stays held-out |
 | 5 | P8_pre_gain (counted) | CONFIRMED | HARNESS-FIX (normalised gain) | must | statistic changes; band and role stay |
 | 6 | G4_map | CONFIRMED (point estimate outside; interval overlaps) | RE-STATE | yes | band changes; role stays |
@@ -67,13 +67,13 @@ registration, not a later one.
 | 17 | KPg_gap | CONFIRMED | SIGN-ONLY | yes | band → (0, ∞); role stays |
 | 18 | LF_rt | CONFIRMED | SIGN-ONLY | yes | band → (−∞, 0); role stays |
 | 19 | G4_wa (counted) | CONFIRMED (minor) | SIGN-ONLY | yes | band → (0, ∞); role stays |
-| 20 | KPa_intuitive | CONFIRMED in part (not "lenient") | RE-STATE floor | yes | floor .60 → .50; role stays |
+| 20 | KPa_intuitive | CONFIRMED in part (not "lenient") | RE-STATE floor | yes | floor [sealed] → [sealed]; role stays |
 | 21 | LC_rho (flag 1) | CONFIRMED, already corrected in the LC/Z1 review | none further | — | no |
 | 22 | TF_ratio | CONFIRMED, already staged (sign-only) | none further | — | no (already staged) |
 
 ## Evidence per flag
 
-### 1-2. D1_trap, D1_interactivity: REMOVE-AS-TARGET
+### 1-[sealed] D1_trap, D1_interactivity: REMOVE-AS-TARGET
 - `xes_sources.py` l.117: `RATERS = ["google/gemini-3.8-flash", "deepseek/deepseek-v4.1-flash"]`. Both
   "misconception" and "interactivity" are 1-5 model ratings (family Spearman .63 and .81). The difficulty-sources
   README has no human reference sample for any rated dimension (l.322, l.350: "a human reference sample is still owed
@@ -92,7 +92,7 @@ registration, not a later one.
 - Route back: a human-coded reference sample (one coder blind to the models) on the misconception and interactivity
   ratings, with agreement stated; then re-derive. Until then, diagnostic.
 
-### 3. P7_level_ratio: REPORT-ONLY, then a computed target
+### [sealed] P7_level_ratio: REPORT-ONLY, then a computed target
 - The band [.55, .85] comes from M3's coupled state and grey-box's frozen full state. The harness's only feature is a
   windowed level against an item-offset baseline (targets.yaml mapping; patterns.py l.302-345).
 - What the sources say about the level alone, checked in the READMEs: grey-box "M1 (g) over M0" gains H1 → H3
@@ -105,7 +105,7 @@ registration, not a later one.
   (the harness's ratio, computed on XES3G5M and Eedi with the same item-offset baseline, windows and lags) for a later
   registration. P7(a) is unaffected.
 
-### 4. Z3_increase: RE-STATE
+### [sealed] Z3_increase: RE-STATE
 - Feng et al. 2009 print the matching model. Besides lean (IRT proficiency) and mixed, they fit a **help model**: IRT
   proficiency plus hint metrics (Hint_Request_Count, Avg_Hint_Request, Bottom_Out_Hint_Count, Avg_Bottom_Hint
   entered stepwise). Table 2 (2004-05, n 391): lean .733, help .765; Table 6 (2005-06, n 616): lean .784, help .818.
@@ -120,7 +120,7 @@ registration, not a later one.
   to "hint rate and bottom-out rate". Residual mismatches to declare: the source's baseline is difficulty-adjusted IRT
   proficiency, not raw share correct; in-sample OLS vs leave-one-out (small at N 1,500 with 3 predictors).
 
-### 5. P8_pre_gain: HARNESS-FIX
+### [sealed] P8_pre_gain: HARNESS-FIX
 - Harness: `corr(pre, post − pre)` = absolute gain (AG). Registered value −.06 and band (−.25, .10) are the
   normalised-gain mean rNG −.059 [−.150, .034] (abstract confirms rNG −.059 and PI [−.688, .621]). Batch D reports
   rAG −.263 [−.370, −.149] from Table 2 (I could not re-reach the manuscript; SECONDARY for me). The registration's
@@ -130,7 +130,7 @@ registration, not a later one.
   kept: re-state to the rAG interval (−.37, −.15); I prefer the fix because the band's source and the pattern's claim
   are about NG. Declared either way: pre and post forms draw from different content pools.
 
-### 6. G4_map: RE-STATE
+### [sealed] G4_map: RE-STATE
 - Fritz et al. 2023 Table 5 (p. 24): primary r −.019 [−.158, .121], n = 2 effect sizes, from one study
   (Mendoza-Nápoles 2022; Discussion), significantly different from secondary (−.213) but not from tertiary (−.128) (moderator
   text). That study's dishonesty items are PALS items whose authors report low internal consistency below Grade 4. The authors themselves say mastery-goal associations "might not hold true for all ages".
@@ -138,28 +138,28 @@ registration, not a later one.
 - Proposed: band (−.16, .12), the Table 5 primary 95% CI, rounded once from the printed values; type constant
   (a null-centred band); disclosed as one study, two effect sizes. The present band reproduces the older strata.
 
-### 7. AT5_d: DOSE-FIX
+### [sealed] AT5_d: DOSE-FIX
 - Yeager et al. 2019 Results: among lower achievers the intervention moved self-reported fixed-mindset beliefs by
   B −0.38, "standardized mean difference effect size of 0.33" (n 5,650), measured at the end of the second session;
   GPA effects .11 (lower achievers) and .01 (higher). The harness adds 1.0 latent SD to everyone (patterns.py l.1162).
 - Fix: `b.mindset[treat] += 0.33`. 0.33 is an observed-scale change; the latent change is 0.33/√(reliability), and the
   mindset measure's reliability is not in the main text, so 0.33 is a lower bound; declare. Band unchanged.
 
-### 8. AT3_quit: HARNESS-FIX
+### [sealed] AT3_quit: HARNESS-FIX
 - Registration l.217 says year 2. `quit_days`/`prac_days` are zeroed once (world.py l.968-969) and accumulate every
   day (l.1810, 1813), so patterns.py l.1146 pools both years.
 - Fix: quit_rate = (quit_days[:, MATHS] − quit_y1) / max(prac_days[:, MATHS] − prac_y1, 1), using the day-180
   snapshot already stored at patterns.py l.2190 and already used this way at l.2016; pass the snapshot to v6b_end.
 - Not confirmed for AT1: the AT1 registration row names no period, so cumulative attributions are not a mismatch.
 
-### 9. LC_rho (flag 2): HARNESS-FIX, already approved
+### [sealed] LC_rho (flag 2): HARNESS-FIX, already approved
 - l.2329 reads LC_rho unless HARNESS_1104; LC_rho's level 0 is the MC format (lc_levels comment l.983), so it measures
   format as well as level. The next registration sets HARNESS_1104 = 1 (LC_rho_cr_mid) with the staged sign band.
   Note for that registration: Kibble's own ρ is not significant (abstract: ρ −0.09, P 0.14, 300 items); in the
   harness direction about +.09 with a 95% interval of about −.02 to +.20 (derived, SE ≈ 1/√297). The sign therefore
   rests on Ilhan et al. 2020 (Grade 4; not read here), not on Kibble.
 
-### 10. P3_d10: RE-STATE
+### [sealed] P3_d10: RE-STATE
 - Sala & Gobet 2017 (PMC5724589): "the chess interventions included only one study with an active control group (with
   minimal effects: 0.10 SD)"; active-control music 0.03 [−0.07, 0.12] k 54 and WM 0.05 [−0.05, 0.15] k 40; chess
   overall 0.34 [0.24, 0.44] mostly passive. The 0.03-0.05 cited in the registration are music and WM.
@@ -167,7 +167,7 @@ registration, not a later one.
   declared as a transfer across training families; the single active-control chess study (.10) lies inside. The
   10-week duration is the harness's design, not a source quantity; declare.
 
-### 11-12. P10_spurt, P10_var_ratio: REPORT-ONLY
+### 11-[sealed] P10_spurt, P10_var_ratio: REPORT-ONLY
 - p. 401 (page image): anomalous variance is "large increases in the variance of behavioral variables near a
   catastrophe"; "Another important distinction is that between a sudden jump and a developmental acceleration ...
   It may be hard to differentiate between these two kinds of developmental changes on the basis of noisy data." No
@@ -178,7 +178,7 @@ registration, not a later one.
   a test. Diagnostic; a real test would need a flag the paper names (bimodality, or variance in excess of binomial
   expectation), which is a design item, not a fix.
 
-### 13. N2_bottom: REPORT-ONLY
+### [sealed] N2_bottom: REPORT-ONLY
 - Abstract: "poor performing students improved slightly"; no SE; the outcome and the definition of poor performers are
   in tables nobody has read. The −.05 floor is not a source number; a sign test is not supported either, because
   "slightly" may not differ from zero.
@@ -188,7 +188,7 @@ registration, not a later one.
   orchestrator. Cheapest unblock: read the QJE leaderboard table; if the low-performer gain is significant, stage
   SIGN-ONLY (> 0) computed over all classes.
 
-### 14. IL1_d1: SIGN-ONLY
+### [sealed] IL1_d1: SIGN-ONLY
 - Rohrer 2015 abstract: Grade 7, 3 months of practice, then a review, ds 0.42 (1 day) and 0.79 (30 days). Taylor &
   Rohrer 2010 abstract: children, four kinds of maths problem, spacing fixed, interleaving "doubled scores on a test
   given one day later" (the d 1.21 and its interval are from K49, not read here). The harness runs one session of
@@ -196,7 +196,7 @@ registration, not a later one.
   including the on-age one. Band (0, ∞); IL1's other two parts unchanged. Minor harness note: the d denominator
   is the SD over both arms, which shrinks d by about √(1 + d²/4) relative to a pooled within-arm SD; use the latter.
 
-### 15. M4_density: REPORT-ONLY
+### [sealed] M4_density: REPORT-ONLY
 - PLOS ONE 2018 Results and Table 1: "The density in classrooms ranged from .03 to .29, with an average of .12
   (SD = .04)", 54 classrooms. The band is the min-max of single classrooms; the harness's statistic is the mean over
   classes (patterns.py l.778-781), whose source uncertainty is about ±.01 (.04/√54, derived).
@@ -206,38 +206,38 @@ registration, not a later one.
   example a helper named by repeated help); then re-state as a distribution target (mean .12, between-class SD .04).
   This conflicts with "stands"; the orchestrator decides.
 
-### 16. LA_r: RE-STATE from the printed table
+### [sealed] LA_r: RE-STATE from the printed table
 - Abstract only says the stem-equivalent mean correlation "approaches unity"; no number. I could not reach the full
   text. Re-state from Rodriguez's printed stem-equivalent estimate and interval once read; the row is provisional
   meanwhile and moves under 0 of 19 ablations, so nothing counts on it.
 
-### 17. KPg_gap: SIGN-ONLY
+### [sealed] KPg_gap: SIGN-ONLY
 - diSessa et al. 2004 abstract: subjects "changed answers systematically based on these features"; "Students' ideas
   are not random and chaotic; but neither are they ... strongly systematic." Direction (within-framing agreement
   above across-framing) is supported; the .15 is judgement (registration l.244 says so). Band (0, ∞).
 
-### 18. LF_rt: SIGN-ONLY
+### [sealed] LF_rt: SIGN-ONLY
 - The only source named is KLI's statement that fluency-building continues after accuracy is reached (SECONDARY via
   K3 §5.1); no quantity. Band (−∞, 0). If a size is wanted later, it needs a cited speed-up study, not KLI.
 
-### 19. G4_wa: SIGN-ONLY (minor)
+### [sealed] G4_wa: SIGN-ONLY (minor)
 - Fritz Table 4: work-avoidance r .190 [.015, .354], PI [−.246, .562], 6 effect sizes, 3 studies, levels not given in
   the main text. The band .08-.30 is narrower than the source's own CI, and a latent predictor would read above an
   uncorrected r. The CI excludes zero; nothing else about the size transfers. Band (0, ∞).
 
-### 20. KPa_intuitive: RE-STATE floor (minor)
+### [sealed] KPa_intuitive: RE-STATE floor (minor)
 - Bao & Redish pp. 5-6 confirmed: 54% correct, 36% the intuitive elevator answer, so 36/46 = .78 of errors (derived).
 - The flag's "lenient" does not hold: with N 28 (Redish 2003 via K16) about 13 errors, the Wilson 95% interval for
   about 10 of 13 is roughly [.50, .92] (derived), so .60 sits inside the source's own uncertainty. Proposed floor
   .50 ("most everyday errors are the intuitive answer"), the derived lower bound; the pooling-over-items mismatch
   stays declared (staged disclosed transfer).
 
-### 21. LC_rho (flag 1): no further action
+### [sealed] LC_rho (flag 1): no further action
 - Kibble abstract: ρ −0.09 between cognitive level and actual student **scores**; harness ρ is with difficulty
   (−logit p). The flag is right, and the LC/Z1 review already carries a dated correction (its §"Correction, 4 Nov
   2026"). Carry the corrected disclosure, not (b) as first written.
 
-### 22. TF_ratio: no further action
+### [sealed] TF_ratio: no further action
 - Gentner et al. 2003 Exp. 2: 48% vs 19% of participants transferred, χ²(1, N = 128) = 11.85, a binary per-person
   outcome in one session; the harness ratio is of mean item accuracy after 5 days. Already staged sign-only.
 

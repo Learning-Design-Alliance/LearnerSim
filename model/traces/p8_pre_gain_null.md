@@ -1,6 +1,6 @@
 # P8_pre_gain: the null check requires (4 Nov 2026)
 
-staged P8_pre_gain (raw-gain CI [-.370, -.149], Simonsmeier et al. via K21 1.1) as an acceptance test **after a
+staged P8_pre_gain (raw-gain CI [[sealed], [sealed]], Simonsmeier et al. via K21 [sealed]) as an acceptance test **after a
 null check**: a world with pre-test noise and no learning relation must fail it. The cross-model adversary's point
 (`reviews/2026-11-04-adversary-estimand-audit-reconciled.md` §3): `Cov(pre, post - pre) = Cov(pre, post) - Var(pre)`, so
 pre-test error alone makes the statistic negative.
@@ -27,5 +27,5 @@ cannot tell the source's learning relation from test noise. Under P8_pre_gain is
 `targets.STAGED_ESTIMAND_1` (amended). It would become an acceptance test only on a harness that disattenuates the gain
 for pre-test error (or reads gain on a second, independent pre-test), with the null re-run there.
 
-For the record, not used above: the base reads P8_pre_gain +.24 to +.37 on base-s2 seeds 0-4 (a strong positive
+For the record, not used above: the base reads P8_pre_gain [sealed] to [sealed] on base-s2 seeds 0-4 (a strong positive
 learning relation), far from either band; that miss is a separate question.

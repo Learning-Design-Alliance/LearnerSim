@@ -16,14 +16,14 @@ STAGED-CHECK.md (`staged_check.py`) found both items registration-ready on two s
 
 | Item | Key | At this registration (STAGED-CHECK's last column) |
 |---|---|---|
-| estimand-audit | AT3_quit, AT5_d | report-only: harness change not built; staged gates (-.293, -.182) and (.02, .14) printed as counterfactuals |
-| estimand-audit | G4_map, KPa_intuitive, LA_r, P3_d10 | report-only (G4_map). LA is judged by LA_diff alone in this scorer's I3 replica only (`score_overlay1._rules_on`); `score.passes`, which the harm rule reads, still requires LA_r ≥ .90, so code gap stays open there (harmless here: LA is neither carried nor counted; corrected per review condition 7) |
-| estimand-audit | P8_pre_gain (-.37, -.149), Z3_increase (.013, .054) | source-description bands: fit bands, printed, never decide |
+| estimand-audit | AT3_quit, AT5_d | report-only: harness change not built; staged gates ([sealed], [sealed]) and ([sealed], .14) printed as counterfactuals |
+| estimand-audit | G4_map, KPa_intuitive, LA_r, P3_d10 | report-only (G4_map). LA is judged by LA_diff alone in this scorer's I3 replica only (`score_overlay1._rules_on`); `score.passes`, which the harm rule reads, still requires LA_r ≥ [sealed], so code gap stays open there (harmless here: LA is neither carried nor counted; corrected per review condition 7) |
+| estimand-audit | P8_pre_gain ([sealed], [sealed]), Z3_increase ([sealed], [sealed]) | source-description bands: fit bands, printed, never decide |
 | estimand-audit, value-harness | V8E_r_value_pre (.168, .271) read on `V8E_r_value_pre_gc4` (STAGED_PATH_1); V8E_ach_to_value (.035, .094) | source-description bands: fit bands, printed, never decide |
 | LF_rt, IL1_d1, LC_rho (ride with it, as in STAGED-CHECK) | LF_rt (-∞, 0); IL1_d1 (0, ∞) with IL1's d30 > d1 clause report-only; LC_rho (0, ∞) on `LC_rho_cr_mid` (HARNESS_1104) | the three held-out keys STAGED-CHECK marks "counts at registration: yes" |
 
 Not in this overlay (later or separate staged items, named so a reader does not assume them): IL1_d1's re-derived band
-[.07, .77] (STAGED_GRADES_1; printed beside IL1_d1), `targets.py`'s later value-row staging
+[[sealed], [sealed]] (STAGED_GRADES_1; printed beside IL1_d1), `targets.py`'s later value-row staging
 (V8E_ach_to_value_lat, the contested flag on _gc4), AT4_r, C1/C2 (adopted with flight 1), anything from the value
 re-fit.
 

@@ -216,10 +216,10 @@ longer uses.
   `diag/row108_advice.py` (pre-registration).
 - Fix-queue rows 12 and 210 (`a working note not in this repository`); decisions.
 
-## 10. No expertise reversal: P4_expert misses its band (row 188; 20 Nov 2026)
+## [sealed] No expertise reversal: P4_expert misses its band (row 188; 20 Nov 2026)
 
 **Superseded in part by section 22 (22-23 Nov 2026).** The release base now carries H2-KS, under which
-P4_expert reads -.341, inside its band, and P4_novice reads +.110, below its band. The text below is the record of the base before
+P4_expert reads [sealed], inside its band, and P4_novice reads [sealed], below its band. The text below is the record of the base before
 that change.
 
 **Statement.** The simulator gives no expertise reversal. In the published pattern, assistance that helps novices hurts
@@ -233,8 +233,8 @@ fix it.
   seeds 0-3), and every committed registration run reads above the band (c2 .244, v8h .273, base-v8h .305).
 - What would fix it: a sourced reversal mechanism, in which redundant study of a solution the learner already knows costs
   the expert (Kalyuga et al. 2001, 2003), tested on P4 and B6 together. The one measured candidate, row 55's level-1 code
-  fix, moves P4_expert from +.30 to +.21, still outside the band.
-- P4_novice reads +.290, inside its band [.20, .90]. Its target is held for David's decision, so it is reported,
+  fix, moves P4_expert from [sealed] to [sealed], still outside the band.
+- P4_novice reads [sealed], inside its band [[sealed], [sealed]]. Its target is held for David's decision, so it is reported,
   not judged.
 
 **Records.**
@@ -295,7 +295,7 @@ discloses this and does not re-tune it.
 
 **FIXED IN V1 (row 263;-, adopted by David 20 Nov 2026).** world.py OCC_PT_SD 4.79 adds a draw per learner,
 task setting and day to the rich-task score, sized by formula to the source's .508; the world now reads .472 (days
-170/205, seeds 0-2). Only P5_rich_pt (.583 -> .820, in its band), P5_rich_p, P5_rich_t and P6_support move; no target,
+170/205, seeds 0-2). Only P5_rich_pt ([sealed] -> [sealed], in its band), P5_rich_p, P5_rich_t and P6_support move; no target,
 band check or known answer changes (out/row263-occ-task-fit/result.json). Both later sources were then read in full:
 Shavelson, Ruiz-Primo & Wiley 1999 Table 2 gives .65 / (.79 + .47) = .52 on a second design, and Ruiz-Primo, Baxter &
 Shavelson 1993 Table 4 shows procedures agreeing across occasions only 24-60%. The article states this as a fix made
@@ -347,9 +347,9 @@ any does, the choice goes to David before the freeze.
   either setting).
 - No statistic moved by 3 or more base-run standard deviations.
 - The setting does reach the statistics that read familiarity: on seed 0, the standardised gap between multiple-choice
-  and constructed-response scores on the same items (LA_diff) is .806 at 3 and .767 at 1.
+  and constructed-response scores on the same items (LA_diff) is [sealed] at 3 and [sealed] at [sealed]
 - Three of the statistics the setting drives miss their bands under both values, so changing it does not repair them:
-  LA_diff (held-out; band .27 to .77; .833 at 3, .814 at 1), P8_pre_post (held-out; band .85 to .89; .899 at 3, .900 at
+  LA_diff (held-out; band [sealed] to [sealed]; [sealed] at 3, [sealed] at 1), P8_pre_post (held-out; band [sealed] to [sealed]; [sealed] at 3, [sealed] at
   1) and H1_bottom (tuned; band .05 to .20; .2002 at 3, .2000 at 1, both within one standard error of the band's upper
   edge).
 
@@ -570,12 +570,12 @@ built from the five worked-example articles. The most probable family became the
 | H3-GAIN (the programme's earlier graded gain cost) | G1 | .03 [.02, .05] |
 | H0-HALF (the base before 22 Nov), H4-MOT (motivational account), H0-NOCOST, H0-L1 | | about .001 each |
 
-- **It misses P4 for novices.** At KS32, P4_novice reads +.110, below its band [.20, .90] (z -2.50). P4_expert reads
-  -.341, inside its band [-.80, -.10] (z +0.62). Every load family misses P4_novice. The no-cost families and H4-MOT miss
+- **It misses P4 for novices.** At KS32, P4_novice reads [sealed], below its band [[sealed], [sealed]] (z [sealed]). P4_expert reads
+  [sealed], inside its band [[sealed], [sealed]] (z [sealed]). Every load family misses P4_novice. The no-cost families and H4-MOT miss
   P4_expert. No family is adequate on both.
 - **The charge is set inside its grid.** KS32 was the top of the first grid (8, 16, 32), so 64, 128 and 256 were
   screened on the same base and seeds. KS32 stays best (p .48 [.39, .57], top in 95% of resamples), against
-  KS64 .34, KS128 .12 and KS256 .06. A higher charge moves P4_novice further below its band (KS256 -.056, z -3.44).
+  KS64 [sealed], KS128 [sealed] and KS256 [sealed]. A higher charge moves P4_novice further below its band (KS256 [sealed], z [sealed]).
 - **The leader depends on how P4's band is read.** Read as measured, or as the on-age replication (Leahy & Sweller
   2005, preferred by), H2-KS leads. Under the primary-stratum reading of Tetzlaff et al. (2025) (novices -.29
   [-.84, .27]), H0-M1A leads (p .31). In the edge screen, the same reading puts KS256 on top (p .33).
@@ -597,16 +597,16 @@ follow-up"; `release_base.py` REL; decisions.
 ## 23. Help-seeking has no fingerprint of its own (row 221; 21 Nov 2026)
 
 **Statement.** V1 makes no single-mechanism claim for help-seeking. The certainty board's help-seeking row cites the
-goals arm's fingerprint (`no_goals`, G4_map +3.6 base SDs), which it shares with goals. Its own arm, `no_help_seeking`
-(no hint, friend or teacher requests; gaming kept), moves G4_map by +.56 base SDs, well short of the |z| >= 3 a
+goals arm's fingerprint (`no_goals`, G4_map [sealed] base SDs), which it shares with goals. Its own arm, `no_help_seeking`
+(no hint, friend or teacher requests; gaming kept), moves G4_map by [sealed] base SDs, well short of the |z| >= 3 a
 fingerprint needs. So the row has no fingerprint of its own. This is reported, not re-chosen.
 
-**Records.** `out/discrimination-v2/result-v3.json` (`z`: `no_goals|G4_map` 3.6002, `no_help_seeking|G4_map` .557);
+**Records.** `out/discrimination-v2/result-v3.json` (`z`: `no_goals|G4_map` [sealed], `no_help_seeking|G4_map` [sealed]);
 a file not in this repository `mech-help-seeking-gaming`; decision.
 
 **Update on the V1 base (27 Nov 2026).** On the V1 base, `no_help_seeking` moves six held-out keys at |z| >= 3:
-`H1_bottom_1101b` -20.13, `H1_top_1101b` -11.15, `M4_density` -39.45, `D1_interactivity` +4.58, `IAFM_delta` and
-`IAFM_delta_positive` +4.01. Every one is also moved by another arm (`M4_density` by `no_peers` exactly as much), so V1
+`H1_bottom_1101b` [sealed], `H1_top_1101b` [sealed], `M4_density` [sealed], `D1_interactivity` [sealed], `IAFM_delta` and
+`IAFM_delta_positive` [sealed]. Every one is also moved by another arm (`M4_density` by `no_peers` exactly as much), so V1
 still makes no claim that help-seeking alone moves a target; the statement above is the record of the base before.
 Records: `out/discrimination-v2/result-v4.json` (`moved.no_help_seeking`, `held_out.<key>.moved_by`).
 
@@ -795,7 +795,7 @@ result; this section says what the sources gave. Reads of the advice are on 31 s
   row 407 (main session).
 - **G_LESSON (.35) and the starting level (START_SCALE, START_H): bounded together, not checked.** Koedinger, Carvalho,
   Liu & McLaughlin 2023 (Results, Table 2): a median of 65% correct at the first practice opportunity after
-  instruction (55% and 75% at the quartiles of initial knowledge). The check reads the held-out target IAFM_theta and is
+  instruction (55% and [sealed] at the quartiles of initial knowledge). The check reads the held-out target IAFM_theta and is
   left to a reader allowed to read it. G_LESSON at half and double (row 109's ends) moves E3 by +.120 and -.180 without
   changing its recommendation.
 - **E_INNER (3) and SC_MAX (1.6): structural choices.** Both are in units the model defines (elements an unmastered
@@ -990,7 +990,7 @@ switch is built, default unchanged (D0017). Row 407 is built and off (D0018), ke
 - **The fix was tested and not adopted** (`diag/chunk1104_test.py`, pre-registered; `diag/out/chunk1104/report.md`).
   `CHUNK_1104` 1 fixes it exactly (14,108 of 14,108 discovered learner-edges match the design's rule) and changes the
   chunk state as expected: mean pK at year end .893 -> .578, formed edges .107 -> .064, discovery unchanged (.119 ->
-  .118). Of 36 banded tuned and diagnostic targets read, one in band now leaves its band: `P1_share` 1.034 -> 1.074
+  .118). Of 36 banded tuned and diagnostic targets read, one in band now leaves its band: `P1_share` [sealed] -> [sealed]
   against [.85, 1.05] (d +.040, paired SE .046; per seed 1.070, 1.098, 1.004, .962 against 1.044, 1.052, 1.093, 1.108).
   The move is within one paired SE, but the registered rule counts every exit, so the switch is not adopted. No other
   target moves by 3 paired SE except `P5_item_repeat` (.0601 -> .0596, in band). None out of band is brought in.
@@ -998,9 +998,9 @@ switch is built, default unchanged (D0017). Row 407 is built and off (D0018), ke
 - **Re-tested with 38 seeds on the new base, and still not adopted** (`diag/chunk1104_retest.py`, pre-registered
   before its run; `diag/out/chunk1104-retest/report.md`). On the release base with R5 in it (D0027) + H, N 1500, spent
   seeds 0-11 and 13-38, the floor passes and the fix is again exact (135,351 of 135,351 discovered learner-edges; 99.0%
-  overgrown at BASE; mean pK .892 -> .574, formed .107 -> .064, discovery .119 -> .119). `P1_share` reads 1.045 -> 1.075
+  overgrown at BASE; mean pK [sealed] -> [sealed], formed [sealed] -> [sealed], discovery [sealed] -> [sealed]). `P1_share` reads [sealed] -> [sealed]
   against [.85, 1.05] (d +.030, paired SE .012, so the exit is 2.0 paired SE beyond the edge: no longer within noise).
-  `KPbT_weak_n` also leaves its band, .4009 -> .3998 against [.40, .60] (d -.0012, SE .0006; 0.4 paired SE beyond the
+  `KPbT_weak_n` also leaves its band, [sealed] -> [sealed] against [[sealed], [sealed]] (d [sealed], SE [sealed]; [sealed] paired SE beyond the
   edge, flagged near edge, counted as an exit as registered). `P2_achievement` is brought into band (.801 -> .799),
   which decides nothing. Of 36 banded tuned and diagnostic targets, 23 are in band at BASE. The switch stays off; V1
   ships with the disagreement.
@@ -1066,7 +1066,7 @@ switch is built, default unchanged (D0017). Row 407 is built and off (D0018), ke
 - **Kept because the alternatives were inadmissible, not because they lost.** Row 408's constants and PK0 kept their
   defaults because every alternative failed the guard; with every cell admitted, PK .32 leads PK0's default. The
   all-cells scores are in the summary beside the verdicts.
-- **Kept but inadequate.** Worked-example load is inadequate at P4_novice (z -2.33) and the sleep form at TXS
+- **Kept but inadequate.** Worked-example load is inadequate at P4_novice (z [sealed]) and the sleep form at TXS
   (z +3.42): the defaults stay because no sourced alternative does better, and the misses stand.
 - **E3's forgetting law.** Its registered floor failed (NOT READ); it was kept under a later amendment, read without
   the four unresolved targets (p .999). Read that verdict as amended, not as registered.
@@ -1082,7 +1082,7 @@ the source's about .21); the 8-week engagement episode is unsourced; and the ski
 targets. The skip change alters why learners skip more than how much: the skip share now correlates +.25 with
 performance avoidance (goal-only form +.55).
 
-## 39. P8_pre_post is read on the reliability-matched form (D0030; 26 Nov 2026)
+## [sealed] P8_pre_post is read on the reliability-matched form (D0030; 26 Nov 2026)
 
 The target's band (.85-.89) is the observed pre-post correlation of tests with reliability .95-.98 (NWEA MAP Growth
 Technical Report 2024-2025, Tables 7.7 and 7.10); the harness's 40-item sitting reaches about .86-.89, so the observed
@@ -1118,7 +1118,7 @@ Two independent reviews (one of the code merged on 25-26 Nov, one of the public 
 
 - **The outcome.** V1's release base is the settled base of D0029-D0031 (B1); no further setting was adopted and there
   is no D0032 (`diag/final_calibration.py` and its amendments; `diag/out/final-calibration/`). Stage C kept B1: the joint
-  fit's point failed the guard at P1_share (1.15 against [.85, 1.05]), moved DV1_r_maths_verbal out of band and failed
+  fit's point failed the guard at P1_share ([sealed] against [[sealed], [sealed]]), moved DV1_r_maths_verbal out of band and failed
   known-answer B2. A constrained refit (stage R) was registered after stage C had been read, so it is post hoc; its
   point (START_RHO 0, GAME_BASE -6.3, GOAL_SCALE .54, V8E2_PHI .44, V8E2_A .44, V8F_CA .23) also failed its
   confirmation, with DV1_r_maths_verbal at .3996 against [.15, .35]: KEEP B1.
@@ -1131,7 +1131,7 @@ Two independent reviews (one of the code merged on 25-26 Nov, one of the public 
   target, which any point with START_RHO at or below .28 fixes; DV1_r_maths_verbal's scored centre (.367, from a band
   widened over its reliability range) lies outside its own live band, so the fit pushes it to the edge; two of the
   refit's three constraints rest on emulators with no skill (leave-one-out R2 .11 and -.08); and the guard tolerates a
-  key outside its band (P1_share read 1.073 at the refit point and passed). These would matter for any later refit under
+  key outside its band (P1_share read [sealed] at the refit point and passed). These would matter for any later refit under
   the same rule, and are recorded for the next calibration.
 - **The release fingerprints** (26-27 Nov; `discrimination_v2.py` Amendment 4; `out/discrimination-v2/result-v4.json`,
   `heldout-v4.md`), run once on B1: all 28 ablation arms, ablations on seeds 0-4 and the base on seeds 0-9 (spent).
@@ -1140,7 +1140,7 @@ Two independent reviews (one of the code merged on 25-26 Nov, one of the public 
   previous base, IL1_d1, P1_gain_1101b and P4_expert lost their mover and P4_novice gained one; G2_heavy_ts and
   PS1_spin are new held-out keys. The held-out read on B1: 25 of the 38 keys with a band in it (8 have no band).
   Out of band: AT1_d, D1_interactivity, IL1_d1, LA_diff, LC_rho, NWa_r, P10_spurt, P10_var_ratio, P4_novice,
-  P7_level_ratio, PS1_spin, RF1_d and Z3_increase (by 1.5 SE, the nearest). G2_heavy_ts passes its held-out read
+  P7_level_ratio, PS1_spin, RF1_d and Z3_increase (by [sealed] SE, the nearest). G2_heavy_ts passes its held-out read
   (.111 against [.059, .210]); PS1_spin fails its own (.138 against [.005, .120]).
 - **Four clauses graded blind after the read** (D0033, 27 Nov): G2_heavy_ts's size clause and P8_pre_post_dis's are
   hazy (report-only), IAFM_delta_positive's direction soft (a fit band) and IAFM_theta_below_mastery's contested. None
@@ -1262,5 +1262,5 @@ and the re-run of the placement screen on it, are open.
 | SA1's reference size in the code (245) | OPEN | `diag/known_answers.py` SA1 block and the row 245/196 readouts moved from .78 to .46, with their own run |
 | the eight arms with no fingerprint (223) | CHECK | re-read against the rebuilt fingerprints before the text is final |
 | the summer break's independent test (C0) | DISCLOSED for V1 (section 34) | David: register an untuned summer target (a later-grade summer with dated fall and spring waves, or SU1 held out of row 243's dials), then a C1 specification |
-| the chunk takeover's disagreement (CHUNK_1104) | DISCLOSED for V1 (section 35) | David: the 38-seed re-test puts P1_share 2.0 paired SE out (1.075); a corrected takeover needs P1_share's band reviewed or a compensating form, as a new registration |
+| the chunk takeover's disagreement (CHUNK_1104) | DISCLOSED for V1 (section 35) | David: the 38-seed re-test puts P1_share [sealed] paired SE out ([sealed]); a corrected takeover needs P1_share's band reviewed or a compensating form, as a new registration |
 | the three rivals that resize the advice (400, 416, 417) | DISCLOSED for V1 (section 36) | row 425 done (v7f and m1f NOT SETTLED, disclosed as a range); coupling/no-intrinsic-growth (class (c), E3 -.065) to a discriminating-design search; a designed experiment for the others only if the targets stop disfavouring one |

@@ -29,6 +29,9 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 HERE = Path(__file__).resolve().parent
 MODEL = HERE.parent.parent
@@ -130,8 +133,8 @@ def grid(pool):
         out["screen"].append({"point": p, **{k: s[k] for k in ("P4_novice", "P4_expert", "pre_mean",
                                                                 "gain_assisted_minus_not_expert")}})
         print(json.dumps(p), round(s["P4_novice"]["mean"], 3), round(s["P4_expert"]["mean"], 3), flush=True)
-    cand = [r for r in out["screen"] if r["P4_expert"]["mean"] <= -0.05
-            and 0.15 <= r["P4_novice"]["mean"] <= 0.95]
+    cand = [r for r in out["screen"] if r["P4_expert"]["mean"] <= _SB.lit("model/traces/cogload_rig1/cogload_triage.py@133-3")
+            and _SB.lit("model/traces/cogload_rig1/cogload_triage.py@134-1") <= r["P4_novice"]["mean"] <= _SB.lit("model/traces/cogload_rig1/cogload_triage.py@134-2")]
     cand = sorted(cand, key=lambda r: r["P4_expert"]["mean"])[:5]
     for r in cand:
         p = r["point"]

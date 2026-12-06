@@ -81,6 +81,11 @@ jobs:
           python3 checks/sealed_keys.py --self-test
           python3 tools/check_sealed_values.py --self-test
           python3 tools/check_sealed_values.py
+      - name: No held-out band or registry record in the repository; they are read from a private file (tools/seal_bands.py; D0068)
+        if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+        run: |
+          python3 tools/seal_bands.py --self-test
+          python3 tools/seal_bands.py --check
       - name: Pre-registration committed before any result (tools/check_prereg.py; D0028)
         if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
         run: python3 tools/check_prereg.py

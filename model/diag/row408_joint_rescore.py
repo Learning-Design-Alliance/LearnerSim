@@ -11,7 +11,7 @@ WHY. Row 408 (private repository, frozen copy; David, 23 Nov) scored each consta
 known-answer battery, SA1 and P13, and guarded with A3 on the targets job's 33 tuned rows only. It proposed Q_RUN .81,
 NOTICE_K 3, SKIP_PAV .53 (David, 23 Nov). It never read patterns.py's own statistics, so it missed: NOTICE_K 3 takes TG_ratio
 2.57 -> 1.13 (N 1500, seeds 0-3; band >= 1.8; David held NOTICE_K, 24 Nov), and with SKIP_PAV .53 and Q_RUN .81 the fast tier read
-P8_pre_post .8917 against [.85, .89], each alone AT5_d -.057 and -.044 (N 500, seed 0). David held all three (24 Nov, THE HOLD) at
+P8_pre_post [sealed] against [[sealed], [sealed]], each alone AT5_d [sealed] and [sealed] (N 500, seed 0). David held all three (24 Nov, THE HOLD) at
 world.py's 8, .6, .5. Row 409 (31 seeds) found Q_RUN .74 admissible and tied with .81 (p .494 v .495; .5 p .012);
 that tie is an input here (David, 24 Nov), not a result to reproduce.
 
@@ -142,8 +142,8 @@ amendment committed before the read it affects):
   F2 REPRODUCTION: PAT500 on REL at seed 0 equals checks/reference/release-base-n500-seed0.json (the fast tier's
      reference, made on this base: checks/reference/base.json digest = release_base's) by checks/fast_tier.py's own
      comparison (exact or relative 1e-9). Beside, deciding nothing (the hold's trigger, made before D0025): PAT500 at seed 0
-     on the pre-D0025 base (REL with R401_SD 0) with (SKIP_PAV .53, Q_RUN .81), (SKIP_PAV .53) and (Q_RUN .81): P8_pre_post
-     and AT5_d set beside the hold's .8917, -.057 and -.044.
+     on the pre-D0025 base (REL with R401_SD 0) with (SKIP_PAV [sealed], Q_RUN [sealed]), (SKIP_PAV [sealed]) and (Q_RUN [sealed]): P8_pre_post
+     and AT5_d set beside the hold's [sealed], [sealed] and [sealed].
   F3 TOOK: every PAT record's took has NOTICE_K, SKIP_PAV, Q_RUN at the cell's values and every REL key at REL's; every
      W26B record's SKIP_PAV likewise; W26E and the lab-run readouts assert their sets in the job.
   F4 INSTRUMENTS: row 408's F4 (a) HALFORD's composite identity and REL's drop in (0, GAMMA_R); (b) PKMIX's pK at the
@@ -159,9 +159,9 @@ amendment committed before the read it affects):
      change). AF3 every advice record has base_kind "rel", rel_took = REL and gamma_took .5.
 
 PRIORS (before any run; from rows 408, 409 and the two holds' readings). NOTICE_K 3 cells are excluded at stage 1 on
-TG_ratio (2.57 -> 1.13 against >= 1.8, tau about .1); NOTICE_K 5 lies between and may sit near the edge. AT5_d's seed SD is
-.119 at N 500 (checks/fast-targets-sd.json), so the hold's one-seed AT5_d readings (-.057, -.044 against REL's -.003 at
-seed 0) are within seed noise; P8_pre_post's is .014 there (.8917 against REL's .8756 is 1.2 SD): neither is expected to
+TG_ratio (2.57 -> 1.13 against >= [sealed], tau about [sealed]); NOTICE_K 5 lies between and may sit near the edge. AT5_d's seed SD is
+[sealed] at N 500 (checks/fast-targets-sd.json), so the hold's one-seed AT5_d readings ([sealed], [sealed] against REL's [sealed] at
+seed 0) are within seed noise; P8_pre_post's is [sealed] there ([sealed] against REL's [sealed] is [sealed] SD): neither is expected to
 exclude at N 1500. Q_RUN .74 and .81 stay tied (QRUN is their only separating target); SKIP_PAV .53 leads on SCHW. So:
 (NOTICE_K 8, SKIP_PAV .53, Q_RUN .74 or .81) leads, NOT CLEAR at the cell level (the Q_RUN tie), SKIP_PAV .53 CLEAR in
 its marginal, INADEQUATE at SCHW (r about .56 against .27).
@@ -213,6 +213,9 @@ HERE = Path(__file__).resolve().parent
 WM = HERE.parent
 sys.path.insert(0, str(HERE))
 import row408_constant_rivals as R408  # noqa: E402  (targets, readouts, value helpers, advice; unchanged)
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 sys.path.remove(str(HERE))
 RS, R108, R26C, R403B, CL, Lab, Readout, SPENT = R408.RS, R408.R108, R408.R26C, R408.R403B, R408.CL, R408.Lab, \
     R408.Readout, R408.SPENT
@@ -244,7 +247,7 @@ SP_ABOVE = round(R408.SKIP_POINT, 4)  # .7047, stage 1b only
 assert abs(SP_ABOVE - 0.7047) < 1e-9
 INERT = {"R188_RHO": 0.75}
 OLD_BASE = {**REL, "R401_SD": 0}  # the base the hold's fast-tier readings were made on (before D0025); F2 beside only
-TRIGGER = {"OSQ": ("P8_pre_post", 0.8917), "OS": ("AT5_d", -0.057), "OQ": ("AT5_d", -0.044)}
+TRIGGER = {"OSQ": ("P8_pre_post", _SB.lit("model/diag/row408_joint_rescore.py@247-1")), "OS": ("AT5_d", _SB.lit("model/diag/row408_joint_rescore.py@247-2")), "OQ": ("AT5_d", _SB.lit("model/diag/row408_joint_rescore.py@247-3"))}
 
 
 def cell_name(v: dict) -> str:

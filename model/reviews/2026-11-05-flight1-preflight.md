@@ -19,12 +19,12 @@ GAME_HARD=2.0,GAME_BASE=-6.25,OBS_2PL=1,HARV_MAP=0.0,HARV_PAP=0.0`.
 |---|---|---|
 | Estimand-audit staged fixes (`STAGED_ESTIMAND_1`, as amended) | | yes, via `staged_check.overlay` (as v8h) |
 | HARNESS_1104 (LC on `LC_rho_cr_mid`, sign band) |, STAGED_PATH_1 | yes, every patterns run |
-| HARNESS_P8REL = 1; P8 counted on `P8_pre_post_dis` against the blind band **[.872, .922]** |; `reviews/2026-11-05-blind-band-P8.yaml` | yes. The observed `P8_pre_post` [.85, .89] is printed with its counterfactual and still feeds P8's harm rule |
+| HARNESS_P8REL = 1; P8 counted on `P8_pre_post_dis` against the blind band **[[sealed], [sealed]]** |; `reviews/2026-11-05-blind-band-P8.yaml` | yes. The observed `P8_pre_post` [[sealed], [sealed]] is printed with its counterfactual and still feeds P8's harm rule |
 | W1_INDEP_SITTING = 1 | | the estimator harness's setting (`estimator_recovery.py`, default 1). No simulator run reads it; it governs the estimator flag quoted in §6 |
 | C1 and C2 iAFM held-out tests, HARNESS_IAFM = 1 (`targets.STAGED_HELDOUT_1`) | | yes, every patterns run (base and arms). Floor met (`out/audit/iafm-floor.json`) |
-| IL1_d1's re-derived band [.07, .77] (`STAGED_GRADES_1`) | | yes (band task applied, role recomputed). IL1_d1's mapping is provisional, so the registry reports it, not counts it |
+| IL1_d1's re-derived band [[sealed], [sealed]] (`STAGED_GRADES_1`) | | yes (band task applied, role recomputed). IL1_d1's mapping is provisional, so the registry reports it, not counts it |
 | graded scoring and the target registry | (David) | yes, `graded_scoring=True`, `target_registry=True`; old and new harmed sets printed side by side |
-| AT4_r's sign band, fit-only, not counted | | yes: the re-derived [.16, .23] that v8h applied is **not** applied |
+| AT4_r's sign band, fit-only, not counted | | yes: the re-derived [[sealed], [sealed]] that v8h applied is **not** applied |
 | V8E5_effort_on_value_given_sc report-only | | yes |
 
 Not applied (reasons in `apply_staged`): AT5_d (harness change not built); the report-only and
@@ -70,8 +70,8 @@ scorer recomputes the set at scoring time and refuses to score if the cone or th
 
 - **Counted tests:** every gated held-out row with a band under the overlay, rule "band", 4 of 5 seeds and the pooled
   mean in band, null first. The registry and grading keep only acceptance-graded keys; at the time of writing
-  that leaves **three**: C1 dir `IAFM_theta_below_mastery` (−∞, .718), C2 dir `IAFM_delta_positive` (.08, ∞), and
-  `P8_pre_post_dis` [.872, .922]. Every other gated held-out row prints its counterfactual (30 moved: provisional
+  that leaves **three**: C1 dir `IAFM_theta_below_mastery` (−∞, [sealed]), C2 dir `IAFM_delta_positive` ([sealed], ∞), and
+  `P8_pre_post_dis` [[sealed], [sealed]]. Every other gated held-out row prints its counterfactual (30 moved: provisional
   mapping or a fit-band / report-only grade).
 - **Gated calibration:** the five effort rows above, pooled, each in its band.
 - **Harm:** gated (k 1.5) against a harm reference rebuilt under this overlay from the same pooled base
@@ -92,7 +92,7 @@ scorer recomputes the set at scoring time and refuses to score if the cone or th
 
 Every flight prediction is computed under each carried rival, and the flight states only the ones on which the rivals
 agree. Predictions: flight 1's proxies (LF_rt on its sign band, LC_rho_cr_mid on its sign band, P5_item_repeat
-(.02, .12), IL1_d1 [.07, .77]) and the three counted tests. Rivals: the memory ensemble's r1 (power law, no floor),
+([sealed], [sealed]), IL1_d1 [[sealed], [sealed]]) and the three counted tests. Rivals: the memory ensemble's r1 (power law, no floor),
 r2 (savings), r3 (interference clock), each as a full arm on the counted seeds. A prediction is **rival-independent**
 when the candidate and all three rivals agree on in band (pooled mean); otherwise **RIVAL-DEPENDENT**, and the flight
 may not state it. The estimator flag (`traces/estimator_flag.json`, W1_INDEP_SITTING = 1, posterior variance × 1.5) is
@@ -117,7 +117,7 @@ arms the same (the scorer's adoption rule). A FAIL on a held-out real test goes 
 ## 7. Prior (recorded before any run; `out/ledger/prior-flight1-go.json`)
 
 P(GO) = .07; P(GO advisory) = .05; P(NO-GO) = .88. Why: read in the decision ledger while assembling this file,
-records that reliability-matched the v8h stack read P8_pre_post_dis .954–.966, above even the looser envelope
+records that reliability-matched the v8h stack read P8_pre_post_dis [sealed]–[sealed], above even the looser envelope
 [.867, .937]; the blind band [.872, .922] is narrower. No iAFM value on this stack has been read. v8h's stage A had no
 gated harm and its effort rows inside their bands. Disclosure: that P8 read is a spent-seed value of a counted key,
 seen before this rule was written; the band itself was derived blind.
@@ -134,8 +134,8 @@ registry overlay for `P8_pre_post_dis`), the harm-reference rebuild, `a working 
 Stage A, seeds 0–4 (`out/flight1-go-stageA.md`, `.json`; scorer log `out/consolidate/flight1-go-stageA.log`; harm
 reference sha256 …85dd; no traceback in any run's own log): **NO-GO.**
 
-- **Counted real tests: 1 of 3 pass.** C1 dir `IAFM_theta_below_mastery` −0.609 (5/5 in (−∞, .718)): pass. **C2 dir
-  `IAFM_delta_positive` .047 (0/5 in [.08, ∞); SD .002, −19.3 SD from the edge): fail.** **`P8_pre_post_dis` .959
+- **Counted real tests: 1 of 3 pass.** C1 dir `IAFM_theta_below_mastery` −[sealed] (5/5 in (−∞, [sealed])): pass. **C2 dir
+  `IAFM_delta_positive` [sealed] (0/5 in [[sealed], ∞); SD [sealed], −[sealed] SD from the edge): fail.** **`P8_pre_post_dis` [sealed]
   (0/5 in [.872, .922]; SD .009, −4.0 SD): fail.** Both misses are the base's too (base-f1: .043 and .973), so neither
   comes from the value stack: they sit in the answering/learning and memory/observation subsystems flight 1 needs.
 - **Gated calibration held** (all five effort rows in band): V8E_r_effort_pre .299, V8F_TE1 .111, V8F_TE3 .110,
@@ -172,8 +172,8 @@ streams; no run's draws move). `CANDIDATE_SWITCHES` and `CANDIDATE_FIXES` (P8_pr
 scorer for the precheck. **P8 is scored once, at 0.32: no re-tuning.** If it fails, that is the finding.
 
 **A2. Bands.** C1 and C2 read the re-derived direction bands now in `targets.STAGED_HELDOUT_1` (`reviews/2026-11-05-blind-bands-C1C2.yaml`, `reviews/2026-11-05-blind2-iafm.yaml`): C1 dir `IAFM_theta_below_mastery`
-(−∞, 1.109], C2 dir `IAFM_delta_positive` [0.005, ∞). The size keys `IAFM_theta` [0.158, 0.924] and `IAFM_delta`
-[0.033, 0.220] are fit bands: printed with their counterfactuals, never counted. P8 stays on `P8_pre_post_dis` [.872, .922].
+(−∞, [sealed]], C2 dir `IAFM_delta_positive` [[sealed], ∞). The size keys `IAFM_theta` [[sealed], [sealed]] and `IAFM_delta`
+[0.033, 0.220] are fit bands: printed with their counterfactuals, never counted. P8 stays on `P8_pre_post_dis` [[sealed], [sealed]].
 The gated set is recomputed and unchanged (`out/flight1-gated-rows.json`, 49 gated, 23 report-only).
 
 **A3. Harness check first (stage H).** Before the precheck and any GO run: candidate (`f1occ-hc500`) at N 500 on
@@ -205,7 +205,7 @@ review brief (§8), and then this worker stops: the main session launches the re
 
 **A6. Prior** (recorded before any attempt-2 run): harness check PASS .70. Given PASS: P(GO) .35, P(GO advisory) .30,
 P(NO-GO) .35. Basis and disclosure: attempt 1's stage A (C1 −0.61 and C2 .047 both clear the re-derived bands;
-P8_pre_post_dis .959); records K1 at OCC_SD 0.3 reading P8 in band at rig 2, and a grep of
+P8_pre_post_dis [sealed]); records K1 at OCC_SD [sealed] reading P8 in band at rig 2, and a grep of
 `traces/p8_form_triage.md` while assembling this amendment showed that rig-2 line (.902, SD .014), which would sit about
 1.4 SD inside the upper edge; OCC_SD adds test noise, so test-read rows (IL1, effort-score rows) carry harm risk.
 
@@ -219,7 +219,7 @@ P8_pre_post_dis .959); records K1 at OCC_SD 0.3 reading P8 in band at rig 2, and
   stack's fit rows). Given a run reason (logged in the process ledger and `out/consolidate/flight1-a2-go-precheck.json`),
   then PASS. P8_pre_post_dis carried its declared fix (OCC_SD).
 - **Stage A (seeds 0–4, seed by seed, no sequential stop): GO** (`out/flight1-a2-go-stageA.md`). Counted: C1 dir
-  −0.609 (5/5), C2 dir .047 (5/5), **P8_pre_post_dis .903 (5/5 in [.872, .922])**, all pass; gated calibration held; no
+  −[sealed] (5/5), C2 dir [sealed] (5/5), **P8_pre_post_dis [sealed] (5/5 in [[sealed], [sealed]])**, all pass; gated calibration held; no
   harm; no row at the edge.
 - **Stage B and `--go`: GO** (`out/flight1-a2-go.md`, `.json`; `out/consolidate/flight1-a2-go-fixed.log`): ψ .05 and
   h30/h78 give the same verdict, harmed sets empty, no calibration flips.
@@ -240,7 +240,7 @@ pass/fail rule, a band, a constant or a seed. Met in `score_flight1.py` before a
 - **(a) PROCESS §10 counterfactual.** The counted result prints C1 and C2 under attempt 1's direction bands, C1
   (−∞, .718] and C2 [.08, ∞), beside the registered (−∞, 1.109] and [.005, ∞), together with the verdict string with
   those two tests substituted (`attempt1_counterfactual`, report-only). is the decision David should see (PROCESS 30).
-  The size keys `IAFM_theta` [0.158, 0.924] and `IAFM_delta` [0.033, 0.220] are printed beside the direction tests, as fit
+  The size keys `IAFM_theta` [[sealed], [sealed]] and `IAFM_delta` [[sealed], [sealed]] are printed beside the direction tests, as fit
   bands (review finding 4).
 - **(b) Shared source.** OCC_SD's sourced range and P8's band share a source, the NWEA MAP Growth Technical Report
   2024–25 (Tables 7.7 and 7.10). The OCC_SD note uses it as the ceiling of f; the P8 band comes from its fall–spring
@@ -266,17 +266,17 @@ in flight were re-run whole. Scored once, as registered:
 > IAFM_theta_below_mastery pass, P8_pre_post_dis pass); gated calibration held; vetoing harm none; near-null and matched
 > arms same; cross-rival: 6 of 7 flight predictions rival-independent.**
 
-- Counted: C2 dir .047 (5/5), C1 dir −0.633 (5/5), P8_pre_post_dis .899 (5/5 in [.872, .922]; base .971).
+- Counted: C2 dir [sealed] (5/5), C1 dir −[sealed] (5/5), P8_pre_post_dis [sealed] (5/5 in [[sealed], [sealed]]; base [sealed]).
 - Cross-rival: LF_rt, LC_rho_cr_mid, P5_item_repeat, IL1_d1, C1 and C2 are rival-independent passes. **P8_pre_post_dis is
   RIVAL-DEPENDENT** (r1 power law .845, out; r2 .915, r3 .888), so the flight may not state P8 as rival-independent.
   "Rival-independent" is judged on pooled means in band, not on the 4/5 counted rule (review condition 3). on
   flying the memory rivals flagged is for the main session to reconcile.
 - Counterfactual under attempt 1's bands (condition (a)): C1 passes, **C2 fails [.08, ∞) (0/5)**, so the verdict would
   be FAIL, 2/3. is the decision David should see.
-- Size beside direction (condition 4): IAFM_theta −0.633 is outside its fit band [0.158, 0.924], and IAFM_delta .047 is
+- Size beside direction (condition 4): IAFM_theta −[sealed] is outside its fit band [[sealed], [sealed]], and IAFM_delta [sealed] is
   inside [0.033, 0.220]. The direction pass does not match the source's intercept size.
 - Report-only margin line: V8E_r_effort_pre .267 is +0.45 SD inside its band edge. The margin is a GO-pass rule
   and does not enter the counted verdict.
-- Observed P8_pre_post .786 against [.85, .89] (counterfactual, not counted). Shared MAP source disclosed (condition (b)).
+- Observed P8_pre_post [sealed] against [[sealed], [sealed]] (counterfactual, not counted). Shared MAP source disclosed (condition (b)).
 - Seeds 62–66 are now spent (a working note not in this repository). Nothing was re-scored or adjusted after the verdict.
 

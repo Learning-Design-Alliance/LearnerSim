@@ -33,7 +33,7 @@ WM = `model/`; mech = `WM/mechanisms.yaml`. Method: every study folder was grepp
 - `out/audit/{beliefs,chunking,coupling,memory}-interactions.md`. These reached the work only through `out/AUDIT-INTERACTIONS.md` and QUEUE:443.
 - SC10, the self-concept comparison structure (`out/audit/beliefs.md:226`). It has no trace in mech or the ledger. mech:751 records only "FAMILY unsupported at age 10".
 - `memory-interactions.md`: "DF1, SU5, P13r never computed". I did not check whether this is tracked elsewhere.
-- `traces/p8_pre_gain_null.md`: "the base reads P8_pre_gain +.24 to +.37 … far from either band; that miss is a separate question". records the null check; I did not find whether the miss itself is tracked.
+- `traces/p8_pre_gain_null.md`: "the base reads P8_pre_gain [sealed] to [sealed] … far from either band; that miss is a separate question". records the null check; I did not find whether the miss itself is tracked.
 
 The memory half-life gap (19.6 days against H2's 6.5 months) did reach mech:1230-1242.
 

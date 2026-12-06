@@ -56,7 +56,7 @@ sources' own bands set (K1-a, K1-g). A reviewer should still treat this file as 
 
 - **Observable.** The same learners on isomorphic trap items, school-framed vs everyday-framed. (a) The accuracy
   difference, school minus everyday (`KPa_diff`). (b) Among everyday-item errors, the share that are the intuitive
-  answer (`KPa_intuitive`, band ≥ .6).
+  answer (`KPa_intuitive`, band ≥ [sealed]).
 - **Source.** Steinberg & Sabella 1997 via Bao & Redish (SECONDARY): 90% vs 54% correct, a difference of .36. 36 of
   the 46 lost points went to the intuitive answer (.78, derived). K1-a's bands are .20-.45 and ≥ .6.
 - **The form predicts** a positive difference and an intuitive share well above what elimination gives. **The null**
@@ -71,7 +71,7 @@ sources' own bands set (K1-a, K1-g). A reviewer should still treat this file as 
 ### S2. Against coherent-theory: answers switch with framing, not at random (existing target KP-g)
 
 - **Observable.** Per misconception component: agreement of the intuitive/not indicator between two items of the same
-  framing, minus agreement between items of different framings (`KPg_gap`, band ≥ .15).
+  framing, minus agreement between items of different framings (`KPg_gap`, band ≥ [sealed]).
 - **The form predicts** a clearly positive gap. There is a separate u per framing, the cue differs by framing, and
   answers are stable within a framing. **Coherent-theory** (and a single misconception plus response noise) predicts a
   gap of about 0: the presupposition applies wherever the content is relevant, and noise is the same within and across.
@@ -208,7 +208,7 @@ signature. Its untestability is stated, with the data lead. S5 is written, with 
 procedural maths, the cited literature favours the rule-like coherent rival.
 
 **Notes, not blocking:**
-1. The draft says it is **not blind** to six model values (KPa_*, KPg_gap, TK_trap, RF1_d, D1_trap). Its thresholds all
+[sealed] The draft says it is **not blind** to six model values (KPa_*, KPg_gap, TK_trap, RF1_d, D1_trap). Its thresholds all
    trace to source bands set before this draft (K1-a, K1-g) or to the draft's own derivations, so the signatures
    stand. A reviewer applying this to the record should keep that disclosure with it.
 2. The proposed `coherent-rule` rival has predictions on S2 and S3 but no sink condition of its own. Before it enters

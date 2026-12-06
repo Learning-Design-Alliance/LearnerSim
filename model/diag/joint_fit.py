@@ -48,9 +48,9 @@ The same S (from the base's seed SD) is used for base and rival, so DQ is a fixe
   EXTENDED SET (the coordinator's message, 16 Nov, received before this was committed; pre-registered as a second,
        separately reported set): each rival's own signature statistic (amend3 expressibility, readout SIG) where
        targets.yaml (read, never written) gives it a band and it is not one of the 33: as the data-expert listed,
-       M1_asymmetry [5, inf), C4S_gap [.15, inf), G4_wa [.08, .30], TG_ratio [1.8, inf), P8_pre_gain [-.25, .10],
-       IAFM_theta [.158, .924], M4_reciprocity [.30, .60]; and by the same rule any other signature with a band
-       (M4_density, LB_ratio_k, P5_item_repeat, AT3_quit, B1_test). Two-sided bands as the 33. One-sided bands
+       M1_asymmetry [5, inf), C4S_gap [[sealed], inf), G4_wa [[sealed], [sealed]], TG_ratio [[sealed], inf), P8_pre_gain [[sealed], [sealed]],
+       IAFM_theta [[sealed], [sealed]], M4_reciprocity [[sealed], [sealed]]; and by the same rule any other signature with a band
+       (M4_density, LB_ratio_k, P5_item_repeat, AT3_quit, B1_test). Two-sided bands as the [sealed] One-sided bands
        [a, inf) or (-inf, a]: numerator the distance outside (0 inside), variance (.25 |a|)^2 + s^2/n (run 4's
        discrepancy fraction on the edge's size, a judgement). Each term exists only for the rival whose signature it
        is. FLAG "BASE OUTSIDE" where the base mean is itself outside the band: that target cannot separate base from

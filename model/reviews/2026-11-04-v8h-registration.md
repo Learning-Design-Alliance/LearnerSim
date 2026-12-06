@@ -15,7 +15,7 @@ unless this file changes it.
 | Estimand-audit staged fixes (STAGED_ESTIMAND_1 as amended by) | | `staged_check.py` READY (`out/staged-check/STAGED-CHECK.md`) | yes, applied by `score_v8h.apply_staged` from `staged_check.overlay` |
 | HARNESS_1104 for LC_rho (LC on LC_rho_cr_mid, sign band) |, STAGED_PATH_1 | staged check READY | yes (HARNESS_1104 = 1 on every run, as in c3) |
 | Value-harness keys: V8E_r_value_pre read from V8E_r_value_pre_gc4 |, STAGED_PATH_1 | staged check READY (keys reproduce byte-identically) | yes: calibration row V8E_r_value_pre reads `_gc4` on (.168, .271) |
-| Re-derived bands AT4_r [.16, .23], AT5_d [.02, .14], IL1_d1 [.07, .77] | (band tasks, targets.yaml) | the yaml named `targets.STAGED_GRADES_1`, which did not exist in code: **added by this draft**, copied unchanged | AT4_r and IL1_d1 applied (AT4_r's dir clause becomes an acceptance clause on its re-derived band). **AT5_d deferred**: its harness change is not built, so it stays report-only |
+| Re-derived bands AT4_r [[sealed], [sealed]], AT5_d [[sealed], [sealed]], IL1_d1 [[sealed], [sealed]] | (band tasks, targets.yaml) | the yaml named `targets.STAGED_GRADES_1`, which did not exist in code: **added by this draft**, copied unchanged | AT4_r and IL1_d1 applied (AT4_r's dir clause becomes an acceptance clause on its re-derived band). **AT5_d deferred**: its harness change is not built, so it stays report-only |
 | graded scoring ON, old and new headlines side by side | (David) | `score.Spec.graded_scoring` wired, selftest mutants caught | yes (`graded_scoring=True`, `target_registry=True`) |
 | (IL1) and (IL3) safeguards | (David), | IL1: coded in `score.passes` (credited by the reduced rule only on unspent seeds; d30 − d1 printed). IL3: **not coded** (traces/il1_reduced_null.md: its null check is open, item `il3-null`) | IL1 yes. IL3: printed full beside "no null check" and **not credited** on any seed until its null exists (second branch) |
 | C1 and C2 iAFM held-out tests (STAGED_HELDOUT_1, HARNESS_IAFM) | | **not ready**: the iAFM agent is still running (`iafm.py --floor` in flight, no `out/audit/iafm-floor.json`, nothing committed since an earlier commit) | **deferred** to the following registration |
@@ -62,7 +62,7 @@ after this one.
 
 P(GO) = .05; P(GO advisory) = .10; P(NO-GO) = .85. Why: the nearest existing spent arm (`c2-gb625-obs2pl`, OBS_2PL
 without the cut) already read V8E_ach_to_value .099 (staged band ≤ .094) and V8E_r_value_pre .298 on the old
-readout (the `_gc4` readout read .016–.027 lower on the vpre base, so ≈ .27–.28 against ≤ .271); AT4_r has read
+readout (the `_gc4` readout read [sealed]–[sealed] lower on the vpre base, so ≈ [sealed]–[sealed] against ≤ [sealed]); AT4_r has read
 .04–.09 on every recent arm against the re-derived [.16, .23]. Those reads are of spent seeds and were made while
 assembling this draft (calibration rows only, and AT4_r from PREREGISTRATION's printed values).
 
@@ -74,8 +74,8 @@ so the reviewer's brief is `reviews/2026-11-04-v8h-review-brief.md`.
 
 ## 6. Result of the spent-seed pass (stage A, seeds 0–4; `out/v8h-go-stageA.md`): **NO-GO**
 
-- **Out of band:** V8E_r_value_pre on the `_gc4` readout .285 (band .168–.271; −0.57 SD); counted AT4_r .061 (re-derived
-  [.16, .23]; base .098; −4.8 SD); counted P8_pre_post .830 (band .85–.89; base .905). P8_pre_post's drop comes from the
+- **Out of band:** V8E_r_value_pre on the `_gc4` readout [sealed] (band [sealed]–[sealed]; −[sealed] SD); counted AT4_r [sealed] (re-derived
+  [[sealed], [sealed]]; base [sealed]; −[sealed] SD); counted P8_pre_post [sealed] (band [sealed]–[sealed]; base [sealed]). P8_pre_post's drop comes from the
   vpre value stack (c2-gh2-gb-6.25 reads .831 on the same seeds), not from OBS_2PL (.832) or the cut (.830).
 - **At the edge (inside, under 1 SD):** V8E_ach_to_value .086 (+0.40 SD of .094), V8E5_effort_on_value_given_sc (+0.69),
   P2-SC (+0.61), V8E_r_P_value_within_a70 (+0.96).
@@ -89,5 +89,5 @@ so the reviewer's brief is `reviews/2026-11-04-v8h-review-brief.md`.
 What the pass says for the next attempt (for the main session to decide, none of it done here): the staged value bands
  need a value re-fit (c_A / value stack) on spent seeds before any GO; AT4_r on its re-derived band needs
 either the dose/disattenuation mapping decision named in its band task or a mechanism change (every recent arm reads
-.04–.10); P8_pre_post needs a look at why the value stack lowers pre–post stability by .07; and OBS_2PL's G1R_pap re-fit
+[sealed]–[sealed]); P8_pre_post needs a look at why the value stack lowers pre–post stability by [sealed]; and OBS_2PL's G1R_pap re-fit
  is still owed.

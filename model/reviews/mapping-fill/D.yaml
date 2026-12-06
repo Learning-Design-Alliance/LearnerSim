@@ -20,14 +20,14 @@
 entries:
   P7_level_ratio:
     source:
-      citation: 'This programme''s own studies, not a publication: a separate study (M3, the "65-77%" in the
+      citation: 'This programme''s own studies, not a publication: a separate study (M3, the "65-sealed" in the
                   registration) and a separate study (frozen 30-day pass, ratio derived in a literature note §1d-1e);
                   re-stated as such by reviews/2026-11-04-target-review-P7-RG1-G2-AT2.md. The registration''s attribution
                   to state-timescales is wrong (PREREGISTRATION.md, "Corrections", P7).'
       locator: >-
-        graph-state README, "M3: the predictability horizon" table (C2 rows: XES3G5M .131 -> .092, Eedi .164 -> .126,
-        ASSISTments .051 -> .033, < 1 day -> >= 30 days); grey-box README "Headline numbers" and H1 §1d derived
-        frozen-30-day / next-answer ratios (XES3G5M .59, Eedi .63, ASSISTments .06)
+        graph-state README, "M3: the predictability horizon" table (C2 rows: XES3G5M sealed -> sealed, Eedi sealed -> sealed,
+        ASSISTments sealed -> sealed, < 1 day -> >= 30 days); grey-box README "Headline numbers" and H1 §1d derived
+        frozen-30-day / next-answer ratios (XES3G5M sealed, Eedi sealed, ASSISTments sealed)
       read_level: FULL
       licence: internal programme study (no publication licence); corpora XES3G5M, Eedi, ASSISTments under their own terms
     estimand:
@@ -45,7 +45,7 @@ entries:
         Year 2, maths, first exposures to an item from day 200: the 2-fold (by learner parity) cross-validated log-loss
         gain over an item-offset logistic of adding one feature, the learner's item-adjusted mean maths correctness
         over a 20-school-day window ending L school days before the attempt; P7_level_ratio = gain at L = 21 / gain at
-        L = 1.
+        L = sealed
       function: patterns.p7_memory (patterns.py l.302-345; ratio at l.344)
       mismatches:
         - field: "estimator"
@@ -79,20 +79,20 @@ entries:
         The band's ratios measure how a full (level + skill) state goes stale; the harness measures how a level-only
         feature goes stale. A grain match, not an identity (blind review 2026-11-04). See flags.
     basis: 'PREREGISTRATION.md l.21 and l.40-58; graph-state README M3 table (l.163-190); grey-box README headline table
-             (l.97-110); H1 §1d-1e; target review P7 (l.30-90); patterns.py l.302-345.'
+             (l.97-110); H1 §1d-1e; target review P7 (l.30-90); patterns.py l.302-sealed'
   P8_pre_post:
     source:
       citation: >-
-        NWEA (2026, April 2). MAP Growth Technical Report for 2024-2025. HMH Education Company / NWEA.
+        NWEA (2026, April 2). MAP Growth Technical Report for 2024-sealed HMH Education Company / NWEA.
         https://www.nwea.org/uploads/MAP-Growth-Technical-Report-2025.pdf (no DOI)
-      locator: Section 7.6 (pp. 75-76) and Table 7.10, Math rows, Fall/Spring column (grades 3-8 .85-.89; grade 4 .87); Table 7.7 for marginal reliability
+      locator: Section sealed (pp. 75-76) and Table sealed, Math rows, Fall/Spring column (grades 3-8 sealed-sealed; grade 4 sealed); Table sealed for marginal reliability
       read_level: FULL
       licence: technical report, "(c) 2026 HMH Education Company ... All rights reserved"; cited
     estimand:
-      population_age: US students taking MAP Growth in 2024-25, grades 3-8 (grade 3 .85, 4 .87, 5 .89, 6 .87, 7 .88, 8 .85); N 600,893-813,405 per grade
+      population_age: US students taking MAP Growth in 2024-25, grades 3-8 (grade 3 sealed, 4 sealed, 5 sealed, 6 sealed, 7 sealed, 8 sealed); N 600,893-813,405 per grade
       unit: Pearson r
       instrument: MAP Growth Math, adaptive, RIT vertical scale; second sitting an alternate adaptive form ("differing only in the difficulty level of its items")
-      reliability: marginal reliability, Math grades 3-8, .95-.98 by term (Table 7.7)
+      reliability: marginal reliability, Math grades 3-8, sealed-sealed by term (Table sealed)
       timing_lag: fall to spring testing windows of one school year (exact dates not given)
       contrast: same students, two consecutive terms
       controls: none (raw correlation within grade)
@@ -111,7 +111,7 @@ entries:
           handling: "declared"
         - field: "reliability"
           harness: "unspecified (40 random items; not computed)"
-          source: "marginal reliability .95-.98"
+          source: "marginal reliability sealed-sealed"
           handling: "declared"
         - field: "unit"
           harness: "r of proportion correct (bounded, ceiling possible)"
@@ -130,24 +130,24 @@ entries:
           source: "grades 3-8 (ON in target-ages)"
           handling: "declared"
     uncertainty:
-      source_se: unspecified (no SE or interval printed; N per grade is 600,893-813,405, so sampling error is negligible next to the grade-to-grade spread .85-.89)
-      reference_reliability: MAP Growth Math marginal reliability .95-.98, grades 3-8 (Table 7.7)
+      source_se: unspecified (no SE or interval printed; N per grade is 600,893-813,405, so sampling error is negligible next to the grade-to-grade spread sealed-sealed)
+      reference_reliability: MAP Growth Math marginal reliability sealed-sealed, grades 3-8 (Table sealed)
       declared_mismatch: >-
         Adaptive vertically scaled test against a 40-item random-form proportion-correct test whose content pool grows
         between waves; both stabilities include true growth.
-    basis: 'NWEA report pp. 75-76 (Section 7.6, Table 7.10) and Table 7.7, read online; K16 §3.1; PREREGISTRATION.md l.307-317;
-             targets.py CORRECTED (l.27); patterns.py l.2188, 2232, 2242; world.py l.2347-2400.'
+    basis: 'NWEA report pp. 75-76 (Section sealed, Table sealed) and Table sealed, read online; K16 §sealed; PREREGISTRATION.md l.307-317;
+             targets.py CORRECTED (l.27); patterns.py l.2188, 2232, 2242; world.py l.2347-sealed'
   P8_pre_gain:
     source:
       citation: >-
         Simonsmeier, B. A., Flaig, M., Deiglmayr, A., Schalk, L., & Schneider, M. (2022). Domain-specific prior
-        knowledge and learning: A meta-analysis. Educational Psychologist, 57(1), 31-54.
+        knowledge and learning: A meta-analysis. Educational Psychologist, 57(1), 31-sealed
         https://doi.org/10.1080/00461520.2021.1939700
-      locator: Table 2 and Results, research questions 2-3 (rNG -.059, 95% CI [-.150, .034], 69 studies, 697 effects; rAG -.263, 95% CI [-.370, -.149], 50 studies, 307 effects)
+      locator: Table 2 and Results, research questions 2-3 (rNG sealed, sealed CI [sealed, sealed], 69 studies, 697 effects; rAG sealed, sealed CI [sealed, sealed], 50 studies, 307 effects)
       read_level: FULL
       licence: journal article (Taylor & Francis), read as the authors' accepted manuscript; cited
     estimand:
-      population_age: pooled across studies; no moderation of rNG by age or educational level (K21 1.1)
+      population_age: pooled across studies; no moderation of rNG by age or educational level (K21 sealed)
       unit: correlation r (random-effects mean)
       instrument: knowledge tests of the studies, mostly researcher-made with a fixed scale maximum (NG requires one)
       reliability: corrected for unreliability "only when the original studies reported the reliabilities"; pooled reliability unspecified
@@ -162,7 +162,7 @@ entries:
       mismatches:
         - field: "estimator"
           harness: "absolute gain post - pre"
-          source: "normalised gain (post - pre)/(max - pre) for the registered -.06; the source's absolute-gain value is -.263"
+          source: "normalised gain (post - pre)/(max - pre) for the registered sealed; the source's absolute-gain value is sealed"
           handling: "declared"
         - field: "instrument"
           harness: "40-item random CR forms, content pool grows between waves"
@@ -174,34 +174,34 @@ entries:
           handling: "declared"
         - field: "timing_lag"
           harness: "one simulated school half-year (180 school days)"
-          source: "unspecified; mostly short learning phases (K21 1.1)"
+          source: "unspecified; mostly short learning phases (K21 sealed)"
           handling: "declared"
         - field: "population_age"
           harness: "simulated cohort"
           source: "pooled (PART)"
           handling: "declared"
     uncertainty:
-      source_se: rNG 95% CI [-.150, .034]; I2 96.9; 95% prediction interval [-.688, .621] (K21 1.1); rAG 95% CI [-.370, -.149]
+      source_se: rNG sealed CI [sealed, sealed]; I2 sealed; sealed prediction interval [sealed, sealed] (K21 sealed); rAG sealed CI [sealed, sealed]
       reference_reliability: unspecified (only partly corrected; reliabilities not pooled)
       declared_mismatch: >-
         Harness reads a raw gain on proportion-correct forms; the registered value is the normalised-gain mean. See flags.
-    basis: 'Simonsmeier et al. accepted manuscript (Trier), Results RQ1-3 and Table 2, read online; K21 §1.1; PREREGISTRATION.md
+    basis: 'Simonsmeier et al. accepted manuscript (Trier), Results RQ1-3 and Table 2, read online; K21 §sealed; PREREGISTRATION.md
              l.22 and l.307-317; patterns.py l.2243.'
   RF1_d:
     source:
       citation: >-
         Schroeder, N. L., & Kucera, A. C. (2022). Refutation text facilitates learning: A meta-analysis of
-        between-subjects experiments. Educational Psychology Review, 34(2), 957-987.
+        between-subjects experiments. Educational Psychology Review, 34(2), 957-sealed
         https://doi.org/10.1007/s10648-021-09656-z
-      locator: Results, overall effect and Fig. 2 (g .41, 95% CI [.30, .51], k 44, n 3,869); Table 2 (domain, maths g .32, SE .15, k 5); Table 3 (comparison, learner age, timing of test)
+      locator: Results, overall effect and Fig. 2 (g sealed, sealed CI [sealed, sealed], k 44, n 3,869); Table 2 (domain, maths g sealed, SE sealed, k 5); Table 3 (comparison, learner age, timing of test)
       read_level: FULL
       licence: journal article (Springer), PMC Open Access Subset (PMC8784251), "under exclusive licence to Springer"; cited
     estimand:
-      population_age: pooled; 30 of 44 comparisons post-secondary (g .33); primary K-5 2 (.57), middle 6-8 4 (.71), secondary 4 (.49); Q_between 6.60 n.s.
+      population_age: pooled; 30 of 44 comparisons post-secondary (g sealed); primary K-5 2 (sealed), middle 6-8 4 (sealed), secondary 4 (sealed); Q_between sealed n.s.
       unit: Hedges g
       instrument: learning tests of the studies (mixed item types, MC, open-ended, true-false, Likert); most delayed test coded
-      reliability: unspecified (instrument reliabilities not pooled; coder kappa .89 is coding agreement)
-      timing_lag: most delayed test per study, same day to > 1 month; timing did not moderate (Q_between 0.48; 2 days-1 week g .38)
+      reliability: unspecified (instrument reliabilities not pooled; coder kappa sealed is coding agreement)
+      timing_lag: most delayed test per study, same day to > 1 month; timing did not moderate (Q_between sealed; 2 days-1 week g sealed)
       contrast: refutation text vs non-refutation conditions (expository text 30, non-specified text 10, problem solving 3, mixed 1)
       controls: between-subjects experiments; random assignment in 39 of 44
       estimator: random-effects mean of Hedges g (CMA)
@@ -228,31 +228,31 @@ entries:
           handling: "declared"
         - field: "instrument"
           harness: "trap items of one maths component, simulated"
-          source: "mostly science texts (maths k 5, g .32)"
+          source: "mostly science texts (maths k 5, g sealed)"
           handling: "declared"
         - field: "timing_lag"
           harness: "5 school days (about 7 calendar days)"
           source: "most delayed test, pooled across lags"
           handling: "declared"
     uncertainty:
-      source_se: overall 95% CI [.30, .51]; trim-and-fill adjusted g .28 [.16, .39]; I2 60.8
+      source_se: overall sealed CI [sealed, sealed]; trim-and-fill adjusted g sealed [sealed, sealed]; I2 sealed
       reference_reliability: unspecified
-      declared_mismatch: lesson vs text; total-SD d vs Hedges g; maths subgroup smaller (.32) than the pooled .41.
+      declared_mismatch: lesson vs text; total-SD d vs Hedges g; maths subgroup smaller (sealed) than the pooled sealed.
     basis: 'Europe PMC full text (PMC8784251): Results, Fig. 2, publication bias, Tables 2-3, read online; target-ages-verified.md
              row RF1_d; PREREGISTRATION.md l.379; patterns.py l.1333-1352; world.py l.1223.'
   TF_ratio:
     source:
       citation: >-
         Gentner, D., Loewenstein, J., & Thompson, L. (2003). Learning and transfer: A general role for analogical
-        encoding. Journal of Educational Psychology, 95(2), 393-408. https://doi.org/10.1037/0022-0663.95.2.393
-      locator: Experiment 2, Results ("48% ... 19%", chi2(1, N = 128) = 11.85) and Table 3
+        encoding. Journal of Educational Psychology, 95(2), 393-sealed https://doi.org/10.1037/0022-0663.95.2.393
+      locator: Experiment 2, Results ("sealed ... sealed", chi2(1, N = 128) = sealed) and Table 3
       read_level: FULL
       licence: journal article (APA), read from the Gentner lab PDF; cited
     estimand:
       population_age: 128 undergraduates (course requirement)
       unit: proportion of participants who used the trained principle in one test negotiation; ratio 48/19 is derived, not printed
       instrument: written lease-negotiation test case, solutions rated by two judges
-      reliability: judges' agreement .90 (solutions, linking, statements of the principle)
+      reliability: judges' agreement sealed (solutions, linking, statements of the principle)
       timing_lag: same session (test materials given after training in one packet)
       contrast: comparing two cases on one page vs studying the same two cases separately
       controls: random assignment, 2 x 2 (training x principle type)
@@ -261,7 +261,7 @@ entries:
     harness:
       statistic: >-
         Maths component 7, half of learners at random (seed 6107): a 'compare' vs a 'separate' case lesson, 5 school
-        days, then a fixed-form far-transfer test (dist 0.9) on that component; TF_ratio = mean score, compare /
+        days, then a fixed-form far-transfer test (dist sealed) on that component; TF_ratio = mean score, compare /
         separate.
       function: patterns.tf_tg (patterns.py l.1059-1069); world.case_lesson
       mismatches:
@@ -286,18 +286,18 @@ entries:
           source: "difference in proportions with chi-square"
           handling: "declared"
     uncertainty:
-      source_se: unspecified (no interval on the ratio or proportions; chi2(1, N = 128) = 11.85, p < .01)
-      reference_reliability: judges' agreement .90
-      declared_mismatch: a ratio moves with the separate arm's base rate (19%), which nothing ties to the harness's age or items (adversary batch 2).
-    basis: 'Gentner et al. 2003 Experiment 2 Method, Scoring and Results, Table 3, read online; K3 §8.1; off-age review
+      source_se: unspecified (no interval on the ratio or proportions; chi2(1, N = 128) = sealed, p < sealed)
+      reference_reliability: judges' agreement sealed
+      declared_mismatch: a ratio moves with the separate arm's base rate (sealed), which nothing ties to the harness's age or items (adversary batch 2).
+    basis: 'Gentner et al. 2003 Experiment 2 Method, Scoring and Results, Table 3, read online; K3 §sealed; off-age review
              batch 2 row 8; PREREGISTRATION.md l.186; patterns.py l.1059-1069; world.py l.2403.'
   TG_routine:
     source:
       citation: >-
         Schwartz, D. L., Chase, C. C., Oppezzo, M. A., & Chin, D. B. (2011). Practicing versus inventing with
         contrasting cases: The effects of telling first on learning and transfer. Journal of Educational Psychology,
-        103(4), 759-775. https://doi.org/10.1037/a0025140
-      locator: results tables, Experiments 1 and 2, word problems (Exp. 1 ICC 70.1% vs T&P 75.2%; Exp. 2 64.8% vs 66.4%), as quoted in K3 §8.2
+        103(4), 759-sealed https://doi.org/10.1037/a0025140
+      locator: results tables, Experiments 1 and 2, word problems (Exp. 1 ICC sealed vs T&P sealed; Exp. 2 sealed vs sealed), as quoted in K3 §sealed
       read_level: SECONDARY (K3 read the authors' final version in full; the Stanford copy failed TLS here)
       licence: journal article (APA); cited
     estimand:
@@ -335,17 +335,17 @@ entries:
           source: "unspecified"
           handling: "declared"
     uncertainty:
-      source_se: unspecified (SE not quoted; differences -5.1 and -1.6 points, both "no reliable difference")
+      source_se: unspecified (SE not quoted; differences sealed and sealed points, both "no reliable difference")
       reference_reliability: unspecified
       declared_mismatch: a null band set by one Grade 8 study; the harness's practice dose (4 vs 6) is the harness's own choice.
-    basis: 'K3 §8.2 (FULL read by that strand); target-ages-verified.md row TG; off-age review batch 2 row 3; PREREGISTRATION.md
-             l.187; patterns.py l.1071-1084.'
+    basis: 'K3 §sealed (FULL read by that strand); target-ages-verified.md row TG; off-age review batch 2 row 3; PREREGISTRATION.md
+             l.187; patterns.py l.1071-sealed'
   TK_trap:
     source:
       citation: >-
         Sadler, P. M., Sonnert, G., Coyle, H. P., Cook-Smith, N., & Miller, J. L. (2013). The influence of teachers'
         knowledge on student learning in middle school physical science classrooms. American Educational Research
-        Journal, 50(5), 1020-1049. https://doi.org/10.3102/0002831213477680
+        Journal, 50(5), 1020-sealed https://doi.org/10.3102/0002831213477680
       locator: abstract only (no table or page read)
       read_level: ABSTRACT
       licence: journal article (SAGE / AERA); cited
@@ -363,7 +363,7 @@ entries:
       statistic: >-
         End of year 2, for each misconception component: mean accuracy on its trap items for learners whose class
         teacher knows the misconception minus learners whose teacher does not, averaged over components (MC5 under
-        INSTR_2C); band > 0.
+        INSTR_2C); band > sealed
       function: patterns.tk_teacher (patterns.py l.786-803)
       mismatches:
         - field: "contrast"
@@ -386,15 +386,15 @@ entries:
       source_se: unspecified (abstract only)
       reference_reliability: unspecified
       declared_mismatch: sign check transferred from middle-school science gains to a simulated maths level difference.
-    basis: 'Crossref abstract of 10.3102/0002831213477680; J2 §3.1; off-age review batch 2 row 9; PREREGISTRATION.md l.124;
-             patterns.py l.786-803.'
+    basis: 'Crossref abstract of 10.3102/0002831213477680; J2 §sealed; off-age review batch 2 row 9; PREREGISTRATION.md l.124;
+             patterns.py l.786-sealed'
   Z3_increase:
     source:
       citation: >-
         Feng, M., Heffernan, N., & Koedinger, K. (2009). Addressing the assessment challenge with an online system that
-        tutors as it assesses. User Modeling and User-Adapted Interaction, 19(3), 243-266.
+        tutors as it assesses. User Modeling and User-Adapted Interaction, 19(3), 243-sealed
         https://doi.org/10.1007/s11257-009-9063-7
-      locator: Table 2 (2004-05 lean IRT-only r .733, assistance .821, mixed .841; 2005-06 lean .784, mixed .853); Table 1 learner-level correlations, as quoted in J3 §7.3
+      locator: Table 2 (2004-05 lean IRT-only r sealed, assistance sealed, mixed sealed; 2005-06 lean sealed, mixed sealed); Table 1 learner-level correlations, as quoted in J3 §sealed
       read_level: SECONDARY (J3 read the authors' preprint in full; not re-read here)
       licence: journal article (Springer); cited
     estimand:
@@ -405,7 +405,7 @@ entries:
       timing_lag: a school year of ASSISTments use to the spring MCAS (dates not quoted)
       contrast: lean model (IRT proficiency estimate) vs mixed model (IRT proficiency + scaffold % correct + question time + attempts + hint requests)
       controls: none beyond the predictors
-      estimator: linear regression r; held-out years .827 and .824
+      estimator: linear regression r; held-out years sealed and sealed
       observed_or_latent: observed outcome; IRT-estimated proficiency as predictor
     harness:
       statistic: >-
@@ -434,8 +434,8 @@ entries:
       source_se: unspecified (no SE or interval on the increase quoted)
       reference_reliability: unspecified
       declared_mismatch: the harness's predictor set is narrower than the mixed model the band is set from (DATASETS.md already says so). See flags.
-    basis: 'J3 §7.3; DATASETS.md l.110-116, 204-209; off-age review batch 2 rows 10-11; PREREGISTRATION.md l.86; patterns.py
-             l.508-519.'
+    basis: 'J3 §sealed; DATASETS.md l.110-116, 204-209; off-age review batch 2 rows 10-11; PREREGISTRATION.md l.86; patterns.py
+             l.508-sealed'
 flags:
   - key: P7_level_ratio
     problem: harness computes a materially different estimand (level-only staleness) from the band's sources (full-state staleness)
@@ -444,31 +444,31 @@ flags:
       grey-box's frozen {u_lk, g}. The harness's only feature is a level. For the level alone, the sources say there
       is no loss over 30 days: grey-box "g dynamics NOT JUSTIFIED", dynamic-level H3 "STATIC LEVEL ADEQUATE", and
       PREREGISTRATION's own correction says "its real analogue is probably a ratio near 1". Grey-box's level-only
-      contrast M1 (g) over M0 gains more at H3 than at H1 on every corpus: XES3G5M +.0396 vs +.0354, Eedi +.0663 vs
-      +.0380, ASSISTments +.0381 vs +.0201. The derived ratios are about 1.1, 1.7 and 1.9, on different attempt sets.
-      The blind review kept [.55, .85] as "a grain match, not an identity". This reading says the match does not hold
+      contrast M1 (g) over M0 gains more at H3 than at H1 on every corpus: XES3G5M sealed vs sealed, Eedi sealed vs
+      sealed, ASSISTments sealed vs sealed. The derived ratios are about sealed, sealed and sealed, on different attempt sets.
+      The blind review kept [sealed, sealed] as "a grain match, not an identity". This reading says the match does not hold
       for a level-only statistic.
   - key: P8_pre_gain
     problem: band set from the normalised-gain mean; harness computes an absolute gain
     evidence: >-
-      patterns.py l.2243 computes corr(pre, post - pre), which is Simonsmeier's AG. The band -.25 to .10 is built
-      around rNG -.059. The source's own AG value is rAG -.263, 95% CI [-.370, -.149] (Table 2), and its point estimate
+      patterns.py l.2243 computes corr(pre, post - pre), which is Simonsmeier's AG. The band sealed to sealed is built
+      around rNG sealed. The source's own AG value is rAG sealed, sealed CI [sealed, sealed] (Table 2), and its point estimate
       falls outside the band's lower edge. The authors note that rAG is "more distorted by ceiling effects". The
       harness reads proportion correct, which has a ceiling. Its pre and post forms also cover different component
-      pools. K21 §1.2 gives MAP observed r(fall, raw gain) of -.13 to +.03, which would support a raw-gain band near
+      pools. K21 §sealed gives MAP observed r(fall, raw gain) of sealed to sealed, which would support a raw-gain band near
       this one, but that is a different source from the one cited.
   - key: Z3_increase
     problem: band from a richer predictor set than the harness uses; registration text and harness also differ
     evidence: >-
-      .733 -> .841 is lean IRT proficiency vs mixed (IRT + scaffold % correct + question time + attempts + hints)
-      (J3 §7.3). The harness's baseline is unaided share correct and it adds only hint rate and bottom-out rate.
+      sealed -> sealed is lean IRT proficiency vs mixed (IRT + scaffold % correct + question time + attempts + hints)
+      (J3 §sealed). The harness's baseline is unaided share correct and it adds only hint rate and bottom-out rate.
       PREREGISTRATION l.86 says "hint rate and attempts per item", but the harness has no attempts term. DATASETS.md
       l.115 already records "Differs in computation". It is not established whether the increment from hints alone
-      falls in .03-.15.
+      falls in sealed-sealed.
   - key: TF_ratio
     problem: 'ratio of per-participant binary use vs ratio of item-accuracy means (already staged as sign-only)'
     evidence: >-
-      Gentner Exp. 2 counts the participants who used the principle once in one same-session negotiation: 48% vs 19%.
+      Gentner Exp. 2 counts the participants who used the principle once in one same-session negotiation: sealed vs sealed.
       The harness takes a ratio of mean far-item accuracy after 5 school days. A ratio depends on the denominator's
       base rate (adversary batch 2). Recorded for completeness; STAGED_OFF_AGE_2 already handles it.
 

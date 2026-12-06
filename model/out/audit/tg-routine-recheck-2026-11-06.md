@@ -37,7 +37,7 @@ the code and did not check it against [PREREGISTRATION.md](../../PREREGISTRATION
 prints a line that is not a citation. Proposed fix: split on `(?<!\\)\|` in `_cells()`, and add a selftest row containing
 `\|`.
 
-## 2. TG_routine grades and the faulty excerpt
+## [sealed] TG_routine grades and the faulty excerpt
 
 The 06c excerpt was committed at 2026-11-06 19:12:57Z and has not changed since. TG_routine has one clause,
 `no-effect` ("invent-first vs tell-first makes no difference on routine problems (|diff| <= .08)").

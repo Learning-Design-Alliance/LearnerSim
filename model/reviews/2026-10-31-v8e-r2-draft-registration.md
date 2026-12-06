@@ -110,11 +110,11 @@ P2 veto: Adoption. tsup back door: A3. Port order, adolescence, EXT-only arm, ba
 - **Adopt** iff calibration succeeds, **C1 and C2 each pass on ≥ 3 of 4 seeds**, and no carried pattern is harmed.
 - **Carried** (base passes ≥ 3 of seeds 0–4): AT3, AT4, AT5, B2r, C4, EE1, EE3, G2, IL3, KP-c, KP-g, LA, LF, N1, N2,
   NW-h, P1, P3, P11, P13, PS4, S1, SL1, TF, TG, TK. **Harm:** ≤ 2 of 5 seeds, or an edge-sitting statistic of a carried
-  pattern shifted > 2 base SDs toward its edge: **G2_share** (.059, SD .001), **G2_partial** (−.146, SD .015), **AT5_d**
+  pattern shifted > 2 base SDs toward its edge: **G2_share** ([sealed], SD [sealed]), **G2_partial** (−[sealed], SD [sealed]), **AT5_d**
   (.012, SD .045). G2_share is predicted to fall (value's mean −.46 → 0 lowers the gaming logit): away from its edge.
 - **Failing patterns are reported, never vetoes:** P2 (achievement predicted +.02 to +.05 from .797; self-concept half
-  −.19 → into band, a calibration half), G1R and G4_skip (unchanged ±2 SD: goals keep GOAL_FAIL), P8 (P8b falls .08–.15,
-  stays > .10), B1, W1, H1 (not carried), G4_wa and G4_map (G4 fails). Paired shifts in base SDs, and total passes.
+  −[sealed] → into band, a calibration half), G1R and G4_skip (unchanged ±2 SD: goals keep GOAL_FAIL), P8 (P8b falls [sealed]–[sealed],
+  stays > [sealed]), B1, W1, H1 (not carried), G4_wa and G4_map (G4 fails). Paired shifts in base SDs, and total passes.
 - **Level panel** (value mean +.46: effort ≈ +.23, rate ≈ +15%): post mean, P13, C4S, KP-b/c, T1, LB_ratio_k, with the
   EXT-only arm separating the level shift from the decoupling. Excluded as before: M1–M3, EE2, SP1, LD, LE, P6, P9, C4m;
   KPa_diff, T1_pass_share, M4_downhill, M4_reciprocity, PS1, PS2.
@@ -138,7 +138,7 @@ P2 veto: Adoption. tsup back door: A3. Port order, adolescence, EXT-only arm, ba
 v8e claims value copies attainment because it lacks other sources, and that an interest state, perceived learning support
 and a small attainment term give K25's coupling and K22's class-level support effect. Falsified if: (1) the first failure
 rule fires at full size; (2) C2 fails (class support does not move class value at the source's size); (3) r(β, pre), true
-score, falls by more than .10 paired (seed 0 shows ≈ .04 through value → effort → beta); (4) G1R, G4_skip or B1_test move
+score, falls by more than [sealed] paired (seed 0 shows ≈ [sealed] through value → effort → beta); (4) G1R, G4_skip or B1_test move
 more than two base SDs (an undisclosed reach of value into goals or belonging). If C2 passes and P2_achievement rises, the
 maths–verbal separation rested on value copying each domain's attainment: queued for system diagnosis with P2's sources.
 

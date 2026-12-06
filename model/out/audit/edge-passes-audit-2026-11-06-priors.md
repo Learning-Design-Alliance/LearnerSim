@@ -12,8 +12,8 @@ Probability each level is clear (conditional on the earlier levels clear), and j
 
 | mechanism | statistic vs band | L1 | L2 | L3 | L4 | joint (stands) |
 |---|---|---|---|---|---|---|
-| attribution-persistence | AT3_quit -.107 (SD .018) vs [-.40, -.10] | .85 | .70 | .60 | .75 | .27 |
-| belonging-identity | B1_test .287 vs [.05, .30] | .85 | .70 | .55 | .85 | .28 |
+| attribution-persistence | AT3_quit [sealed] (SD [sealed]) vs [[sealed], [sealed]] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
+| belonging-identity | B1_test [sealed] vs [[sealed], [sealed]] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
 
 Reasons for the priors:
 - Both sit within one seed-SD of a band edge, so seed-level spread will put a sizeable share of seeds outside

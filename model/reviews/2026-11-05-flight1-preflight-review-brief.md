@@ -42,7 +42,7 @@ source itself. A wiki page is an index, never evidence. Record "Wiki: <queries>;
 1. **Scope.** Is the gated set computed as stated (owners of a row in flight 1's cone, `score_flight1.gated_rows`)?
    Is "owners, not reach" defensible, and is any row put in or left out wrongly (V8E4_PF2_value_direct is gated by its
    effort-owned constant; the value rows are report-only but still checked for harm)?
-2. **The three counted tests.** C1 dir (−∞, 1.109], C2 dir [0.005, ∞), P8_pre_post_dis [.872, .922]: design match,
+[sealed] **The three counted tests.** C1 dir (−∞, [sealed]], C2 dir [[sealed], ∞), P8_pre_post_dis [[sealed], [sealed]]: design match,
    estimand, and whether each band excludes its null. Redo the C1/C2 band arithmetic from the floor's null worlds and the
    P8 disattenuation from the source.
 3. **The C1/C2 null rule (`FloorNullBand`, §2).** The base re-run carries the same learning mechanism, so the registration

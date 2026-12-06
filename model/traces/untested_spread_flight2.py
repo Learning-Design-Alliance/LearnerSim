@@ -72,6 +72,9 @@ REUSED_ARMS = {"effort-state": "STATE_SD=0.0,ENGAGE_SD=0.0", "familiarity-recogn
 NEW_ARMS = {"memory-forgetting": "FLOOR_FRAC=1.0", "spacing": "SP_G2=0.0,SP_FAIL=1.0", "summer-break": "SUMMER_DAYS=0"}
 ARMS = {**REUSED_ARMS, **NEW_ARMS}
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import layout; sys.path.pop(0)  # noqa: E402  (model/layout.py)
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 REV4_ARMS = Path(str(layout.scratch('nulls/arms.txt')))
 TAG_PREFIX = "f2utn-"                 # patterns.py writes out/patterns-<VERSION>-<TAG>-seed<s>.json (gitignored)
 FLIGHT = "retention-weeks"
@@ -321,7 +324,7 @@ def launch_selftest(scratch):
 
 def selftest(null_dir, base_dir):
     """On the existing flight-1 null and base runs: reproduces traces/untested_spread/<mechanism>.json row for row
-    (coupling's LF_rt +.054, z 3.3); KPg_gap's hazy mark beside a DEPENDS; a missing or NaN value counts as DEPENDS."""
+    (coupling's LF_rt [sealed], z [sealed]); KPg_gap's hazy mark beside a DEPENDS; a missing or NaN value counts as DEPENDS."""
     import tempfile
     chk = {}
     reps, _ = score(null_dir, base_dir, mechanisms=MECHANISMS, flight_id="next-answers", write=False)
@@ -333,17 +336,17 @@ def selftest(null_dir, base_dir):
             for a, b in zip(ref["rows"], reps[m]["rows"])) and ref["depends"] == reps[m]["depends"]
         chk[f"reproduces flight-1 {m}.json row for row"] = bool(same)
     lf = next(r for r in reps["coupling"]["rows"] if r["key"] == "LF_rt")
-    chk["coupling LF_rt +.054, z 3.3"] = round(lf["delta"], 3) == 0.054 and round(lf["z"], 1) == 3.3
+    chk[_SB.lit("model/traces/untested_spread_flight2.py@336-1")] = round(lf["delta"], 3) == _SB.lit("model/traces/untested_spread_flight2.py@336-2") and round(lf["z"], 1) == _SB.lit("model/traces/untested_spread_flight2.py@336-3")
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         for s in US.SEEDS:
             b = json.loads((Path(base_dir) / f"wtb-s{s}.patterns.json").read_text())
             st = dict(b["stats"])
             st["P9_testing"] = st.get("P9_testing") if st.get("P9_testing") is not None else 0.5
-            st["KPg_gap"] = st.get("KPg_gap") if st.get("KPg_gap") is not None else 0.1
+            st["KPg_gap"] = st.get("KPg_gap") if st.get("KPg_gap") is not None else _SB.lit("model/traces/untested_spread_flight2.py@343-4")
             (td / f"wtb-s{s}.patterns.json").write_text(json.dumps({"stats": st}))
             nul = dict(st)
-            nul["KPg_gap"] = (st.get("KPg_gap") or 0.0) + 1.0          # a large move: DEPENDS
+            nul["KPg_gap"] = (st.get("KPg_gap") or 0.0) + _SB.lit("model/traces/untested_spread_flight2.py@346-5")          # a large move: DEPENDS
             nul["IL1_d1"] = float("nan")                                # NaN: DEPENDS
             nul.pop("LF_rt", None)                                      # missing: DEPENDS
             (td / f"effort-state-s{s}.json").write_text(json.dumps({"stats": nul}))

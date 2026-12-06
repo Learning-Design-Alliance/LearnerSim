@@ -77,8 +77,8 @@
 
 | Pattern | Base | Edge-sitting (base) | pstate | pstate shift (SD) | pstate verdict |
 |---|---|---|---|---|---|
-| AT3 | 5/5 | — | 5/5 | AT3_quit +0.0 | ok |
-| AT4 | 5/5 | — | 5/5 | AT4_r -0.0 | ok |
+| AT3 | 5/5 | — | 5/5 | AT3_quit [sealed] | ok |
+| AT4 | 5/5 | — | 5/5 | AT4_r [sealed] | ok |
 | B2r | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | C4 | 5/5 | — | 5/5 | C4S_bottom +0.0 | ok |
 | EE1 | 5/5 | — | 5/5 | EE1_top_over_bottom -0.4 | ok |
@@ -87,20 +87,20 @@
 | IL3 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | KP-b | 5/5 | — | 5/5 | KPbT_weak_e +0.2 | ok |
 | KP-c | 5/5 | — | 0/5 | KPc_l1 +17.8 (large move: reviewer looks; report only) | **harmed (count+other statistic)** |
-| KP-g | 5/5 | — | 5/5 | KPg_gap -0.0 | ok |
-| LF | 5/5 | — | 5/5 | LF_rt +0.0 | ok |
+| KP-g | 5/5 | — | 5/5 | KPg_gap [sealed] | ok |
+| LF | 5/5 | — | 5/5 | LF_rt [sealed] | ok |
 | N1 | 5/5 | — | 5/5 | N1_low +0.0 | ok |
-| N2 | 4/5 | N2_bottom@-0.05 | 4/5 | N2_bottom -0.0 (edge) | ok |
+| N2 | 4/5 | N2_bottom@[sealed] | 4/5 | N2_bottom [sealed] (edge) | ok |
 | NW-h | 3/5 | — | 3/5 | — (no banded statistic) | ok |
-| P1 | 5/5 | — | 5/5 | P1_share_1101b +0.0 | ok |
+| P1 | 5/5 | — | 5/5 | P1_share_1101b [sealed] | ok |
 | P11 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | P13 | 5/5 | — | 5/5 | P13_summer_loss -0.0 | ok |
-| P3 | 5/5 | — | 5/5 | P3_d10 -0.0 | ok |
+| P3 | 5/5 | — | 5/5 | P3_d10 [sealed] | ok |
 | PS4 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | S1 | 5/5 | — | 5/5 | S1_harvesters -0.0 | ok |
-| TF | 5/5 | — | 5/5 | TF_ratio -0.0 | ok |
-| TG | 5/5 | — | 5/5 | TG_routine -0.0 | ok |
-| TK | 5/5 | — | 5/5 | TK_trap +0.1 | ok |
+| TF | 5/5 | — | 5/5 | TF_ratio [sealed] | ok |
+| TG | 5/5 | — | 5/5 | TG_routine [sealed] | ok |
+| TK | 5/5 | — | 5/5 | TK_trap [sealed] | ok |
 
 Harmed: ['KP-c']
 
@@ -117,11 +117,11 @@ Harmed: ['KP-c']
 - KPb_before: base 0.760 → pstate 0.760 (per seed 0.749, 0.752, 0.769, 0.774, 0.758)
 - KPbT_strong: base 0.617 → pstate 0.615 (per seed 0.623, 0.631, 0.599, 0.598, 0.624)
 - KPbT_weak_e: base 0.536 → pstate 0.537 (per seed 0.546, 0.536, 0.522, 0.541, 0.542)
-- KPbT_weak_n: base 0.440 → pstate 0.440 (per seed 0.434, 0.441, 0.453, 0.434, 0.438)
-- KPg_gap: base 0.373 → pstate 0.373 (per seed 0.370, 0.363, 0.377, 0.386, 0.369)
+- KPbT_weak_n: base [sealed] → pstate [sealed] (per seed [sealed], [sealed], [sealed], [sealed], [sealed])
+- KPg_gap: base [sealed] → pstate [sealed] (per seed [sealed], [sealed], [sealed], [sealed], [sealed])
 - EE1_top_over_bottom: base 0.183 → pstate 0.175 (per seed 0.170, 0.144, 0.183, 0.218, 0.159)
 - EE1_peak_decile: base 1.000 → pstate 1.000 (per seed 1.000, 1.000, 1.000, 1.000, 1.000)
-- RF1_d: base 0.085 → pstate 0.056 (per seed -0.011, 0.059, 0.081, 0.076, 0.074)
+- RF1_d: base [sealed] → pstate [sealed] (per seed [sealed], [sealed], [sealed], [sealed], [sealed])
 - HC1_high: base 0.070 → pstate 0.069 (per seed 0.069, 0.074, 0.074, 0.055, 0.075)
 - HC1_low: base 0.001 → pstate 0.001 (per seed 0.001, 0.000, 0.001, 0.001, 0.000)
 - KPa_diff: base -0.076 → pstate -0.076 (per seed -0.064, -0.082, -0.082, -0.068, -0.084)
@@ -144,14 +144,14 @@ Harmed: ['KP-c']
 | HC1_high | 0.06979 | 0.06927 |
 | HC1_low | 0.0005857 | 0.000633 |
 | KPa_diff | -0.07573 | -0.07593 |
-| KPa_intuitive | 0.7883 | 0.7894 |
+| KPa_intuitive | [sealed] | [sealed] |
 | KPbT_strong | 0.6169 | 0.6151 |
 | KPbT_weak_e | 0.5364 | 0.5374 |
-| KPbT_weak_n | 0.4401 | 0.44 |
+| KPbT_weak_n | [sealed] | [sealed] |
 | KPb_before | 0.7598 | 0.7604 |
 | KPb_strong | 0.4969 | 0.4989 |
 | KPb_weak_e | 0.386 | 0.385 |
-| KPb_weak_n | 0.5773 | 0.5787 |
+| KPb_weak_n | [sealed] | [sealed] |
 | KPc_l1 | 0.7437 | 0.6405 |
 | KPc_ratio | 3.422 | 1.99 |
 | M1_asymmetry | 2.333 | 2.343 |
@@ -161,7 +161,7 @@ Harmed: ['KP-c']
 | M1_n_high | 25 | 29.8 |
 | M1_n_low | 238 | 240.4 |
 | M1_n_mid | 739 | 731.8 |
-| M1_neither_gain | 0.01392 | 0.01277 |
+| M1_neither_gain | [sealed] | [sealed] |
 | M1_switch_rw | 0.07515 | 0.07488 |
 | M1_switch_wr | 0.1752 | 0.1754 |
 | M2_ratio | 0.6237 | 0.6045 |
@@ -169,14 +169,14 @@ Harmed: ['KP-c']
 | M2_wr | 3090 | 3123 |
 | M3_pairs | -0.1754 | -0.1736 |
 | M3_right_hub | -0.7615 | -0.7617 |
-| M3_wrong_hub | 0.1542 | 0.1517 |
+| M3_wrong_hub | [sealed] | [sealed] |
 | PS4_helpless | -0.01307 | -0.005094 |
 | PS4_other | 0.01121 | 0.006613 |
 | PSTATE_repeat | 0.1984 | 0.01956 |
-| RF1_d | 0.085 | 0.05569 |
+| RF1_d | [sealed] | [sealed] |
 | RF1_d_cr | 0.05742 | 0.04069 |
 | RF1_d_mc4 | 0.09991 | 0.07885 |
 | TK_other | 0.001858 | 0.0008117 |
-| TK_trap | 0.1054 | 0.1045 |
+| TK_trap | [sealed] | [sealed] |
 
 **Check ES1_HA in .062-.158 pooled: 0.089 → PASS**

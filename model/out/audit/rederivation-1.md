@@ -71,7 +71,7 @@ motivation-to-behaviour link, "calibrated on G1". The only committed points are 
 v5b2 (0.3) (`out/run-v5b*.txt`, `out/patterns-v5b*.json`; the factor was introduced in versions/world_v5b2.py). There
 is **no grid, no selection rule and no centre**.
 
-**Result at 0.3 (out/run-v5b2-seed0.txt).** G1_map .355, G1_pap .018, G1_pav −.279. The real values are .13, .10 and
+**Result at [sealed] (out/run-v5b2-seed0.txt).** G1_map [sealed], G1_pap [sealed], G1_pav −[sealed]. The real values are [sealed], [sealed] and
 −.14, and the bands (target-ages G1R) are .05–.21, .02–.18 and −.22 to −.06. G1 *fails* at 0.3 ("V5B: 0 OF 6"). The
 README's own reading is that the factor "brought the amounts of gaming and harvesting near their real rates and
 restored self-concepts, but not the relations' sizes". So 0.3 was chosen on G2_share (.026; Baker et al. 2004, a

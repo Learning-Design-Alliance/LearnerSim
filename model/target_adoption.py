@@ -24,7 +24,7 @@ The REGISTERED view is the one the final registration adopts (section 11 there):
                status stay, the blind reconciled grades are adopted on their own; keys are not age-supported
   still held   KPa_diff (harness owed; its reason in the registration): its live state stays
   ROLE_CAP     NWa_r dir (review N2) and P1_share_1101b size (C8) stay fit bands, flagged, until David rules
-  TG_routine   the restated clause and no reliability range (C7); [.59, .73] stays with the live band
+  TG_routine   the restated clause and no reliability range (C7); [[sealed], [sealed]] stays with the live band
 
     python3 target_adoption.py            write out/registration/targets-2026-11-11-adoption.json and print the funnel
     python3 target_adoption.py --check    the manifest is current with targets.yaml, and the adopted view is consistent
@@ -62,7 +62,7 @@ DECIDED = {
 ROLE_CAP = {
     ("NWa_r", "dir"): "review N2: the on-age match rests on the age-match rule's fallback (sample 6-10, M 8.0); not an "
                       "acceptance clause on the fallback alone until David rules",
-    ("P1_share_1101b", "size"): "C8: the widened +-1 SD rule leaves out XES3G5M's 0.947; a fit band until David "
+    ("P1_share_1101b", "size"): "C8: the widened +-1 SD rule leaves out XES3G5M's [sealed]; a fit band until David "
                                 "confirms the rule knowing the coverage, or a prediction-interval form is adopted",
 }
 

@@ -57,7 +57,7 @@ git at that commit). Nothing here touches E3, flight 2's primary verdict, `fligh
 
 A harness reads its statistic in the second half of the patterns year (days 180-360): ages 9.5 + 2c to 10.5 + 2c,
 centre 10 + 2c. A target goes to the cycle whose centre is nearest its source's age midpoint; a tie goes to the
-younger cycle (nearer the ages the model was calibrated at). TK_trap's midpoint is weighted to grade 8 (78% of its
+younger cycle (nearer the ages the model was calibrated at). TK_trap's midpoint is weighted to grade 8 ([sealed] of its
 students). Three configurations cover all twelve.
 
 **The clock and partial-age matches (amended, C3, C4).** The rule's clock is the source's ages as recorded in
@@ -68,30 +68,30 @@ two flags, reported beside its reading and never making it NOT READ (`age_runs.F
 
 | Target | Partial-age flag | School-timing flag |
 |---|---|---|
-| G2_partial, G3_pap | reads 11.5-12.5 (grade 6), the youngest half-year of the source's 12-14 | middle-school pupils read in an elementary setting (AGE_MS is not read at AGE_CYCLES 1) |
-| IL1_d1 | source grade 7, read at model grade 6 (ages overlap 12.0-12.5 only) | middle-school pupils read in an elementary setting |
-| AT5_d | source grade 9, read at model grade 8 (overlap 14.0-14.5 only) | ninth graders who have just entered high school, which the model does not have |
-| B1_test | grades 6/7-12 read at grade 8 only; by AGE_SPEC's ages (midpoint 14.75) cycle 2, by the model's grade clock (grades 6.5-12, ages 12.0-18.5, midpoint 15.25) it would be cycle 3; the rule's clock is the ages, so cycle 2 | secondary-school sources read in the model's second middle-school year |
-| H1_bottom_1101b, H1_top_1101b | UK Year 10, 14-15, read at 13.5-14.5 (overlap 14.0-14.5) | read 1-2 years after the model's school move; the UK pupils are about 3 years past theirs |
-| M4_density | 12.45-13.77 read at 13.5-14.5 (overlap 13.5-13.77) | Dutch secondary years 1-2: the model's first two middle-school years match roughly |
-| TG_routine, Z3_increase | grade 8 (13-14) read at grade 8, 13.5-14.5 (overlap 13.5-14.0) | US grade 8, middle school: the model's second middle-school year |
-| TK_trap | grades 7-8 (78% grade 8) read at grade 8 (overlap 13.5-14.0) | middle school: the model's second middle-school year |
-| N2_bottom | grades 10-11 (15-17) read at grade 10, 15.5-16.5 | high-school pupils; the model has no high school (its cohort is in its third and fourth middle-school years) |
+| G2_partial, G3_pap | reads [sealed]-[sealed] (grade 6), the youngest half-year of the source's 12-14 | middle-school pupils read in an elementary setting (AGE_MS is not read at AGE_CYCLES 1) |
+| IL1_d1 | source grade 7, read at model grade 6 (ages overlap [sealed]-[sealed] only) | middle-school pupils read in an elementary setting |
+| AT5_d | source grade 9, read at model grade 8 (overlap [sealed]-[sealed] only) | ninth graders who have just entered high school, which the model does not have |
+| B1_test | grades 6/7-12 read at grade 8 only; by AGE_SPEC's ages (midpoint [sealed]) cycle 2, by the model's grade clock (grades 6.5-12, ages 12.0-18.5, midpoint 15.25) it would be cycle 3; the rule's clock is the ages, so cycle 2 | secondary-school sources read in the model's second middle-school year |
+| H1_bottom_1101b, H1_top_1101b | UK Year 10, 14-15, read at [sealed]-[sealed] (overlap [sealed]-[sealed]) | read 1-2 years after the model's school move; the UK pupils are about 3 years past theirs |
+| M4_density | [sealed]-[sealed] read at [sealed]-[sealed] (overlap [sealed]-[sealed]) | Dutch secondary years 1-2: the model's first two middle-school years match roughly |
+| TG_routine, Z3_increase | grade 8 (13-14) read at grade 8, [sealed]-[sealed] (overlap [sealed]-[sealed]) | US grade 8, middle school: the model's second middle-school year |
+| TK_trap | grades 7-8 ([sealed] grade 8) read at grade 8 (overlap [sealed]-[sealed]) | middle school: the model's second middle-school year |
+| N2_bottom | grades 10-11 (15-17) read at grade 10, [sealed]-[sealed] | high-school pupils; the model has no high school (its cohort is in its third and fourth middle-school years) |
 
 | Target | Source age | Cycle (reading ages) | Key role (live) | Discriminating (2 Nov base, default age) |
 |---|---|---|---|---|
-| G2_partial | 12-14 (Baker 2004) | 1 (11.5-12.5) | report-only | yes |
+| G2_partial | 12-14 (Baker 2004) | 1 ([sealed]-[sealed]) | report-only | yes |
 | G3_pap | 12-14 | 1 | report-only | no |
 | IL1_d1 | grade 7 (Rohrer 2015) | 1 | fit-band | yes |
-| AT5_d | grade 9 (Yeager) | 2 (13.5-14.5) | fit-band | no |
+| AT5_d | grade 9 (Yeager) | 2 ([sealed]-[sealed]) | fit-band | no |
 | B1_test | grades 6/7-12 | 2 | fit-band | yes |
 | H1_bottom_1101b | 14-15 (Wood & Wood 1999) | 2 | report-only | yes |
 | H1_top_1101b | 14-15 | 2 | report-only | yes |
-| M4_density | M 13.11 | 2 | report-only | yes |
+| M4_density | M [sealed] | 2 | report-only | yes |
 | TG_routine | grade 8 | 2 | report-only | no |
 | TK_trap | grades 7-8 | 2 | report-only | yes |
 | Z3_increase | grade 8 | 2 | report-only | yes |
-| N2_bottom | grades 10-11 | 3 (15.5-16.5) | report-only | no |
+| N2_bottom | grades 10-11 | 3 ([sealed]-[sealed]) | report-only | no |
 
 Same-run descriptive reads (tuned or diagnostic targets whose source age the same runs reach; reported, never scored;
 amended, C5): cycle 1 G2_share, G3_value; cycle 2 H1_bottom, H1_top, M4_isolates, TG_ratio,
@@ -106,7 +106,7 @@ V8F_TE3_effort_given_sc, carry a **value-stack gap** flag: V8_ADOL does not carr
 deviation, and under V8F a cohort-wide age trend reaches value only through f_adol. A flag is not NOT READ.
 
 **No age run** (`age_runs.NO_AGE_RUN`): adult sources KPa_intuitive, LC_rho, TF_ratio (no adult mode); P10_spurt and
-P10_var_ratio (data ages 4-8, below the model's 8.5 start); KPg_gap (one interview sample, ages 5-16); pooled or
+P10_var_ratio (data ages 4-8, below the model's [sealed] start); KPg_gap (one interview sample, ages 5-16); pooled or
 unrecorded sources AT3_quit, LA_r, LA_diff, P8_pre_gain, RF1_d, G4_wa and the four IAFM keys. These keep their pooled
 evidence; `age_runs.py --check` fails if an off-age held-out target is in none of AGE_SPEC, NO_AGE_RUN or a staged on-age
 match.
@@ -137,7 +137,7 @@ Notes the review reads (not held): LF_rt's dir band task was not derivable (its 
 staged age matches restate a clause (G4_map, LC_rho, P4_expert, TG_routine: the reconciled grades stay on the old clause
 ids, all hazy, so no role changes); IL1_d1's re-derived dir band is not applied because a staged age match takes
 precedence in `target_uncertainty._staged_band`; BF1_context's `grades_reconciled` writes the rule in `reconciled` and
-the grade in `grade`; TG_routine's live reliability range [.59, .73] is a Spearman-Brown projection from off-age
+the grade in `grade`; TG_routine's live reliability range [[sealed], [sealed]] is a Spearman-Brown projection from off-age
 undergraduate data, not a printed value (work queue-2026-11-10-targets section 3).
 
 **New acceptance clauses from the adopted grades** (firm on an adequate band): AT1_d dir, G4_skip dir, NWa_r dir,
@@ -222,22 +222,22 @@ Per age-run target (12), on its cycle's runs over seeds 102-106:
   three value descriptive reads the value-stack gap flag; flags never make a reading NOT READ.
 
 **The band each verdict reads (amended, B2).** The original source's band at the source's age, never a band
-adopted from on-age evidence at another age; the [.59, .73] reliability range stays with TG_routine's live band (C7).
+adopted from on-age evidence at another age; the [[sealed], [sealed]] reliability range stays with TG_routine's live band (C7).
 
 | Target | Band read | View | Source of the band | Clause |
 |---|---|---|---|---|
-| G2_partial | [-0.55, -0.09] | live | Baker, Corbett, Koedinger & Wagner 2004 (95% CI of the partial r) | size |
-| G3_pap | [-0.10, 0.10] | live | Baker et al. 2008 | no-effect |
-| IL1_d1 | [0.20, 0.70] | live | Rohrer, Dedrick & Stershic 2015, with Brunmair & Richter 2019 | size |
-| AT5_d | [0.02, 0.14] | re-derived | Sisk et al. 2018 MA2, d .08 [.02, .14]: the same source as the live [-0.02, 0.15], re-read (band task re-derived 5 Nov, applies from this registration) | size (one band serves dir and size) |
-| B1_test | [0.05, 0.30] | live | Korpershoek et al. 2020, secondary education (not Seol & Jung 2013's [0.20, 0.43], Korean grade 5, about age 10) | size |
-| H1_bottom_1101b | [0.05, 0.20] | live | Wood & Wood 1999 | size (and the ordering rule) |
-| H1_top_1101b | [0.18, 0.40] | live | Wood & Wood 1999 | size (and the ordering rule) |
-| M4_density | [0.03, 0.29] | live | van Rijsewijk et al. 2018 | size |
-| TG_routine | [-0.08, 0.08] | live | Schwartz, Chase, Oppezzo & Chin 2011, grade 8 (not Ashman et al. 2020's [-0.33, -0.08], Year 5, about age 10) | no-effect |
+| G2_partial | [[sealed], [sealed]] | live | Baker, Corbett, Koedinger & Wagner 2004 ([sealed] CI of the partial r) | size |
+| G3_pap | [[sealed], [sealed]] | live | Baker et al. 2008 | no-effect |
+| IL1_d1 | [[sealed], [sealed]] | live | Rohrer, Dedrick & Stershic 2015, with Brunmair & Richter 2019 | size |
+| AT5_d | [[sealed], [sealed]] | re-derived | Sisk et al. 2018 MA2, d [sealed] [[sealed], [sealed]]: the same source as the live [-0.02, 0.15], re-read (band task re-derived 5 Nov, applies from this registration) | size (one band serves dir and size) |
+| B1_test | [[sealed], [sealed]] | live | Korpershoek et al. 2020, secondary education (not Seol & Jung 2013's [0.20, 0.43], Korean grade 5, about age 10) | size |
+| H1_bottom_1101b | [[sealed], [sealed]] | live | Wood & Wood 1999 | size (and the ordering rule) |
+| H1_top_1101b | [[sealed], [sealed]] | live | Wood & Wood 1999 | size (and the ordering rule) |
+| M4_density | [[sealed], [sealed]] | live | van Rijsewijk et al. 2018 | size |
+| TG_routine | [[sealed], [sealed]] | live | Schwartz, Chase, Oppezzo & Chin 2011, grade 8 (not Ashman et al. 2020's [-0.33, -0.08], Year 5, about age 10) | no-effect |
 | TK_trap | (0, inf) | live | Sadler et al. 2013 | dir (the sign rule) |
-| Z3_increase | [0.03, 0.15] | live | Feng, Heffernan & Koedinger 2009 | size |
-| N2_bottom | [-0.05, inf) | live | Bursztyn & Jensen 2015 (the pooled band, kept by) | dir |
+| Z3_increase | [[sealed], [sealed]] | live | Feng, Heffernan & Koedinger 2009 | size |
+| N2_bottom | [[sealed], inf) | live | Bursztyn & Jensen 2015 (the pooled band, kept by) | dir |
 
 `age_runs.py --check` holds each band against targets.yaml (live: the entry's band; re-derived: the clause's band
 task) and each clause against the entry's clauses.
@@ -271,8 +271,8 @@ off or a registry check fails. With 4 items held, this run's best outcome is WIT
    descriptive reads should be NOT READ until it is. (Amended, B1: part 3 is built as V8_ADOL, and
    is the registered model; the review's answer, C5, is flags, not NOT READ: section 3.)
 5. The decision not to count age-run readings as age-matched (section 3).
-6. The four held items (section 4) and the five new acceptance clauses; P1_share_1101b's move to a firm on-age key.
-7. P1_gain_1101b's widened band rule (estimate +- max(stratum half-width, between-corpus SD)), and TG_routine's
+[sealed] The four held items (section 4) and the five new acceptance clauses; P1_share_1101b's move to a firm on-age key.
+[sealed] P1_gain_1101b's widened band rule (estimate +- max(stratum half-width, between-corpus SD)), and TG_routine's
    projected reliability range.
 8. That `target_adoption.py` reads only the source side and its adopted view matches `targets.yaml`'s staged blocks
    (`--check`), and that the funnel lines equal `target_registry.py --summary`'s staged line.
@@ -330,7 +330,7 @@ addendum):
   and RE4 keys dropped from `DESCRIPTIVE`; section 10's count corrected to 11 of 19.
 - C6: the uncertainty readout per key named (record view, model_var), direction-only readouts called that; a
   failed-seed rule.
-- C7: the adopted TG_routine entry takes the restated clause and no reliability range; [.59, .73] stays with the live
+- C7: the adopted TG_routine entry takes the restated clause and no reliability range; [[sealed], [sealed]] stays with the live
   band the age run reads.
 - C8: P1_share_1101b's size stays a fit band unless David confirms the widened rule before this amendment is committed.
 - C9: 102-106 reserved in holdout.yaml in the final commit; `--smoke` requires all five seeds per cycle.
@@ -349,7 +349,7 @@ addendum):
   to the pf2 string alone gives seven problems.
 - **B2** ("a per-target column in section 6 naming the band (value and view) each of the 12 verdicts and their
   uncertainty readouts read"). Section 6's table and `age_runs.AGE_BAND`: B1_test and TG_routine read their original
-  source band ([0.05, 0.30], Korpershoek 2020; [-0.08, 0.08], Schwartz 2011), not the adopted age-10 bands; AT5_d reads
+  source band ([0.05, 0.30], Korpershoek 2020; [[sealed], [sealed]], Schwartz 2011), not the adopted age-10 bands; AT5_d reads
   its re-derived band [0.02, 0.14] (Sisk MA2: the same source as its live band, re-read, so it is the source's band at
   the source's age; the choice the review left open). `--check` holds each band and clause against targets.yaml.
 - **C1** ("decide IL1_d1 and KPa_diff before any counted job (or exclude them from the counted outputs until decided),
@@ -399,7 +399,7 @@ addendum):
   0, the per-seed SD reported as Monte Carlo error; the failed-seed rule (one rerun on the same seed, then AGE RUNS NOT
   READ).
 - **C7** ("the adopted TG_routine entry takes Ashman's reliability (unspecified, or a class default) and the restated
-  clause; the [.59, .73] range stays with the live band the age run reads"). In the registered view TG_routine's
+  clause; the [.59, [sealed]] range stays with the live band the age run reads"). In the registered view TG_routine's
   no-effect clause is restated (not in force) and the restated clause (dir, age 8-11, Ashman et al. 2020, [-0.33,
   -0.08], hazy, report-only) is in force, with Ashman's reliability unspecified, so no widening: its uncertainty
   record is the interval [-0.33, -0.08] unwidened (it was [-0.4296, -0.08]). The age run reads the live band with its
@@ -432,7 +432,7 @@ admitted.
 **Headline funnel (and these choices; PLAYBOOK 4.3).** 44 held-out -> 40 counted -> 40 credited -> **18
 age-matched -> 14 discriminating** (AT3_beta, AT4_r, B1_test, D1_interactivity, D1_trap, G4_map, G4_skip, LC_rho, LF_rt,
 NWa_r, P1_gain_1101b, P4_expert, P7_level_ratio, P8_pre_post); test-capable 3 (AT4_r, P1_gain_1101b, P8_pre_post);
-ladder held-out T4 3/3, T5 1/1, T6 1/1. This equals the review's 18 -> 14 (IL1_d1 rejected ON and KPa_diff held do not
+ladder held-out T4 3/3, T5 1/1, T6 1/[sealed] This equals the review's 18 -> 14 (IL1_d1 rejected ON and KPa_diff held do not
 move it); T4 / T5 are one lower than the review's 4/4, 2/2 because C8 keeps P1_share_1101b's size a fit band. Read at
 the source's age by run (separate line, not counted as age-matched): 12, of which 8 discriminate at the default age.
 

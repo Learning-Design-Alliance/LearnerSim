@@ -29,7 +29,7 @@ DOIs were checked on api.crossref.org on 2026-11-04. Each title and first author
 
 ## P7: item memory and domain-level memory
 
-**Band.** `P7_item_ratio` must be ≤ 0.20. `P7_level_ratio` must fall in [0.55, 0.85].
+**Band.** `P7_item_ratio` must be ≤ [sealed]. `P7_level_ratio` must fall in [[sealed], [sealed]].
 
 **Statistic.**
 - (a) `P7_item_ratio` is the item advantage at a calendar lag of exactly 3 days divided by the advantage at
@@ -129,7 +129,7 @@ K41 ES13 and K49 RG1 rest on three samples, all read at abstract level and all s
 **Bands.**
 - `G2_share`: [0.01, 0.06]
 - `G2_heavy`: [0.05, 0.20]
-- `G2_partial`: [−0.50, −0.15]
+- `G2_partial`: [−[sealed], −[sealed]]
 
 **Statistic** (year 2, maths attempts):
 - `G2_share`: the share of attempts that are gaming.
@@ -173,7 +173,7 @@ K41 ES13 and K49 RG1 rest on three samples, all read at abstract level and all s
 **Verdict: RE-STATE.**
 - `G2_share` keeps [0.01, 0.06], computed time-weighted (or labelled as an attempt share, and report-only).
 - `G2_heavy` is REPORT-ONLY.
-- `G2_partial` becomes [−0.55, −0.09]: the Fisher 95% interval of Baker et al. 2004, consistent with the sign and
+- `G2_partial` becomes [−[sealed], −[sealed]]: the Fisher [sealed] interval of Baker et al. 2004, consistent with the sign and
   size in Pardos et al. 2014.
 
 ---

@@ -38,8 +38,10 @@
   "age_provenance": "verified (out/audit/target-ages-verified.md)"
  },
  "P4_novice": {
-  "source_age": "pooled (Tetzlaff 2025: 2 of 60 studies primary; that stratum's novice d -0.29, against the band)",
-  "age_provenance": "verified (out/audit/target-ages-verified.md)"
+  "age_provenance": "verified (out/audit/target-ages-verified.md)",
+  "sealed_fields": [
+   "source_age"
+  ]
  },
  "P3_d10": {
   "age_provenance": "verified (out/audit/target-ages-verified.md)"

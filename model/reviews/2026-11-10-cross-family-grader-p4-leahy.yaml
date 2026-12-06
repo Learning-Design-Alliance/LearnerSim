@@ -9,8 +9,8 @@ grades:
   - CI0
   - ID
   band_adequacy: adequate
-  basis: Tetzlaff et al., Table 1, estimate the novice effect in primary education at −0.29, 95% CI [−0.84, 0.27], rather than the pooled positive
-    effect of 0.505 reported in §7.2. The new item calculates a positive novice contrast from two primary-school experiments, but identifying
+  basis: Tetzlaff et al., Table 1, estimate the novice effect in primary education at −sealed, sealed CI [−sealed, sealed], rather than the pooled positive
+    effect of sealed reported in §sealed. The new item calculates a positive novice contrast from two primary-school experiments, but identifying
     study versus imagination as high versus low assistance is an uncertain mapping; its calculated interval does not resolve that estimand concern.
   numbers_checked: agree
   lifts: N,AGE
@@ -31,7 +31,7 @@ grades:
   - CI0
   - ID
   band_adequacy: no-band
-  basis: 'Tetzlaff et al., Table 1, report primary-education estimates of −0.29 [−0.84, 0.27] for novices and −0.26 [−0.71, 0.20] for knowledgeable
+  basis: 'Tetzlaff et al., Table 1, report primary-education estimates of −sealed [−sealed, sealed] for novices and −sealed [−sealed, sealed] for knowledgeable
     learners: neither establishes the claimed reversal at the target age. Leahy and Sweller’s abstract describes a reversal after experience,
     but the new item calculates only Phase 1 novice contrasts, not an on-age interaction estimate, and its assistance mapping remains uncertain.'
   numbers_checked: agree

@@ -22,7 +22,7 @@ two primary texts: the Bao & Redish preprint (arXiv physics/0207069) and Conway,
 7. **Disclosure error (must fix).** ".32 → about .26" includes the ρ_ach .80 factor the draft does not apply. The
    stored G1R_map is .293 / .291 (seeds 3, 4) and G1R_pav −.336 / −.355. Also disclose that G1R_pap falls to about
    .00 (.004 / .003), below its .02 floor: the restatement can cost a pass, which is evidence against tuning.
-8. **Optional.** Restate G4_map (same self-reported mastery goal) with G1, or say why it is deferred.
+[sealed] **Optional.** Restate G4_map (same self-reported mastery goal) with G1, or say why it is deferred.
 
 ## KP-b: timing of the post statistics
 1. **The mismatch is real, but the draft over-states the source.** K1 3.2 says only "FCI pre/post from 14

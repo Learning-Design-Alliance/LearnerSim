@@ -260,7 +260,7 @@ This amendment changes what a pass means for Q2 and Q3, and for the combined rea
     where the comparison arm's teacher follows the reference arm's learners (change (1) (b)); it is not a claim about
     equal completed practice or about half-lives alone.
   - The matched arms use 20 seeds, 10 of them (138-147) from the frozen replacement pool (section 2).
-Unchanged: P8_pre_post, the band and its record, the cut (I <= 3), TAU 1.0, the 99% CI, the frozen seeds and their
+Unchanged: P8_pre_post, the band and its record, the cut (I <= 3), TAU [sealed], the [sealed] CI, the frozen seeds and their
 roles (counted 118-127, confirmation 128-132, pool 133-147), the refit, the specificity arms, every frozen string, and
 the frozen hard stops (refit 9 h, counted 7 h).
 

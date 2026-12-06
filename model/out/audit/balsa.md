@@ -47,7 +47,7 @@ qualitative algebra cannot settle. A theory whose behaviour lies there skips to 
 ## 1. Acceptance test: results (rule in section 0)
 
 - **a1 sign agreement: FAIL.** 10 of 10 moved cells with a determinate prediction agree (1.00; rule >= .75 on >= 15). Weighted predictions (secondary): 17 of 17.
-- **a2 structural zeros: PASS.** 11 of 221 cells predicted 0 moved (0.05; rule <= .20). Missing edges: space_v7f -> D1_interactivity (z -10.0); space_v7f -> H1_bottom_1101b (z -3.3); space_v7f -> H1_top_1101b (z -6.4); space_v7f -> LF_rt (z -6.5); space_off -> D1_interactivity (z -6.8); space_off -> H1_top_1101b (z -3.4); no_coupling -> D1_interactivity (z -3.5); no_coupling -> LF_rt (z +5.4); no_forgetting -> D1_interactivity (z -10.2); no_forgetting -> LF_rt (z -4.1); no_elimination -> TF_ratio (z -3.2).
+- **a2 structural zeros: PASS.** 11 of 221 cells predicted 0 moved ([sealed]; rule <= [sealed]). Missing edges: space_v7f -> D1_interactivity (z [sealed]); space_v7f -> H1_bottom_1101b (z [sealed]); space_v7f -> H1_top_1101b (z [sealed]); space_v7f -> LF_rt (z [sealed]); space_off -> D1_interactivity (z [sealed]); space_off -> H1_top_1101b (z [sealed]); no_coupling -> D1_interactivity (z [sealed]); no_coupling -> LF_rt (z [sealed]); no_forgetting -> D1_interactivity (z [sealed]); no_forgetting -> LF_rt (z [sealed]); no_elimination -> TF_ratio (z [sealed]).
 - **a3 coverage:** 10 of 57 moved cells got a determinate prediction.
 - **(b) P3: PASS.** storage-retrieval: indistinguishable on first-return retention (identical paths from exposure; the rival's edit lies off them); interference: indistinguishable on first-return retention (identical paths; its moderator's mean is held fixed, so no magnitude difference at the mean); power-no-floor (negative control): differs: no path from exposure to first-return accuracy (the contrast is 0).
 - **(c) c_A: FAIL.** V8F_CA channels to (r_value_pre, ach_to_value): ['value: c_A z(f_bach)', 'value: rest z(S)']; V8F_WT (negative control): ['T: sqrt(1 - w_T^2 - w_C^2) e', 'T: w_T z(beta_bar)'].
@@ -69,125 +69,125 @@ Every moved cell, and every cell predicted non-zero that did not move, with the 
 
 | ablation | target | observed | sign | predicted | weighted | failure |
 |---|---|---|---|---|---|---|
-| space_v7f | AT4_r | z +3.2 | + | ? | ? |  |
-| space_v7f | D1_interactivity | z -10.0 | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (L, careless, confused, fam_f); the sign algebra does not carry level changes through products |
-| space_v7f | G4_skip | z -9.2 | - | ? | ? |  |
-| space_v7f | H1_bottom_1101b | z -3.3 | - | 0 | 0 | graph error: no path or trek through the ablated edges, and no moderator reached (a missing edge) |
-| space_v7f | H1_top_1101b | z -6.4 | - | 0 | 0 | graph error: no path or trek through the ablated edges, and no moderator reached (a missing edge) |
-| space_v7f | KPa_intuitive | z +6.8 | + | ? | ? |  |
-| space_v7f | LA_diff | z -12.7 | - | ? | ? |  |
-| space_v7f | LF_rt | z -6.5 | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (nun, volume); the sign algebra does not carry level changes through products |
-| space_v7f | P8_pre_post | z -9.7 | - | ? | ? |  |
-| space_off | AT4_r | z +3.5 | + | ? | ? |  |
-| space_off | D1_interactivity | z -6.8 | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (L, careless, confused, fam_f); the sign algebra does not carry level changes through products |
-| space_off | G4_skip | z -5.8 | - | ? | ? |  |
-| space_off | H1_top_1101b | z -3.4 | - | 0 | 0 | graph error: no path or trek through the ablated edges, and no moderator reached (a missing edge) |
-| space_off | KPa_intuitive | z +3.8 | + | ? | ? |  |
-| space_off | LA_diff | z -6.1 | - | ? | ? |  |
-| space_off | P8_pre_post | z -8.7 | - | ? | ? |  |
-| no_coupling | AT3_beta | z -1.0 | 0 | + | + |  |
-| no_coupling | AT3_quit | z -0.1 | 0 | - | - |  |
-| no_coupling | AT4_r | z -1.3 | 0 | + | + |  |
-| no_coupling | D1_interactivity | z -3.5 | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (L, careless, confused, fam_f); the sign algebra does not carry level changes through products |
-| no_coupling | H1_bottom_1101b | z +0.7 | 0 | - | - |  |
-| no_coupling | H1_top_1101b | z -1.5 | 0 | - | - |  |
-| no_coupling | LF_rt | z +5.4 | + | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (nun, volume); the sign algebra does not carry level changes through products |
-| no_coupling | M4_density | z -0.7 | 0 | - | - |  |
-| no_coupling | P8_pre_gain | z +1.9 | 0 | - | - |  |
-| no_coupling | P8_pre_post | z -3.5 | - | ? | - |  |
-| no_coupling | TG_routine | z -0.7 | 0 | + | + |  |
-| no_forgetting | D1_interactivity | z -10.2 | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (L, careless, confused, fam_f); the sign algebra does not carry level changes through products |
-| no_forgetting | G4_skip | z -4.4 | - | ? | ? |  |
-| no_forgetting | H1_top_1101b | z -4.9 | - | ? | - |  |
-| no_forgetting | LA_diff | z -8.8 | - | ? | ? |  |
-| no_forgetting | LF_rt | z -4.1 | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (nun, volume); the sign algebra does not carry level changes through products |
-| no_misconceptions | AT3_beta | z -0.2 | 0 | + | + |  |
-| no_misconceptions | AT3_quit | z -0.5 | 0 | - | - |  |
-| no_misconceptions | AT4_r | z +0.7 | 0 | + | + |  |
-| no_misconceptions | D1_trap | z -9.0 | - | ? | ? |  |
-| no_misconceptions | G4_wa | z +0.0 | 0 | + | + |  |
-| no_misconceptions | KPa_intuitive | z -11.5 | - | ? | ? |  |
-| no_misconceptions | M4_density | z -0.2 | 0 | + | + |  |
-| no_misconceptions | P8_pre_post | z -2.1 | 0 | - | - |  |
-| no_misconceptions | TK_trap | z -5.6 | - | ? | ? |  |
-| no_discrimination | AT3_beta | z -0.7 | 0 | + | + |  |
-| no_discrimination | AT3_quit | z +0.3 | 0 | - | - |  |
-| no_discrimination | AT4_r | z -1.7 | 0 | - | - |  |
-| no_discrimination | IL1_d1 | z -3.6 | - | ? | ? |  |
-| no_discrimination | TG_routine | z -0.5 | 0 | + | + |  |
-| no_span | IL1_d1 | z +0.0 | 0 | + | + |  |
-| no_span | TF_ratio | z -24.6 | - | - | - |  |
-| no_familiarity | AT3_beta | z +0.6 | 0 | + | + |  |
-| no_familiarity | AT3_quit | z -0.1 | 0 | - | - |  |
-| no_familiarity | AT4_r | z +0.8 | 0 | + | + |  |
-| no_familiarity | G4_skip | z +0.3 | 0 | + | + |  |
-| no_familiarity | H1_bottom_1101b | z +3.3 | + | ? | ? |  |
-| no_familiarity | KPa_intuitive | z -3.3 | - | ? | ? |  |
-| no_familiarity | LA_diff | z -9.8 | - | ? | ? |  |
-| no_known | AT3_beta | z +0.4 | 0 | + | + |  |
-| no_known | AT3_quit | z -0.8 | 0 | - | - |  |
-| no_known | AT4_r | z +0.1 | 0 | - | - |  |
-| no_known | G4_wa | z +0.1 | 0 | + | + |  |
-| no_known | LA_diff | z +3.1 | + | ? | ? |  |
-| no_known | M4_density | z +0.3 | 0 | - | - |  |
-| no_elimination | AT3_beta | z -0.1 | 0 | + | + |  |
-| no_elimination | AT3_quit | z +0.1 | 0 | - | - |  |
-| no_elimination | AT4_r | z -0.6 | 0 | + | + |  |
-| no_elimination | G4_skip | z -0.3 | 0 | - | - |  |
-| no_elimination | G4_wa | z +0.0 | 0 | + | + |  |
-| no_elimination | KPa_intuitive | z -16.9 | - | ? | ? |  |
-| no_elimination | M4_density | z -0.0 | 0 | + | + |  |
-| no_elimination | P8_pre_post | z -2.5 | 0 | + | + |  |
-| no_elimination | RF1_d | z +0.4 | 0 | + | + |  |
-| no_elimination | TF_ratio | z -3.2 | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (discrim, theta_post, value, y); the sign algebra does not carry level changes through products |
-| no_elimination | TK_trap | z +1.0 | 0 | + | + |  |
-| no_goals | AT3_beta | z +0.4 | 0 | + | + |  |
-| no_goals | AT3_quit | z +0.3 | 0 | - | - |  |
-| no_goals | AT4_r | z +0.9 | 0 | - | - |  |
-| no_goals | G2_partial | z +3.4 | + | ? | ? |  |
-| no_goals | G4_map | z +4.4 | + | ? | + |  |
-| no_goals | G4_skip | z +14.6 | + | ? | + |  |
-| no_goals | G4_wa | z -2.7 | 0 | - | - |  |
-| no_attribution | AT3_beta | z -6.1 | - | - | - |  |
-| no_attribution | AT3_quit | z +10.6 | + | + | + |  |
-| no_attribution | AT4_r | z -14.5 | - | - | - |  |
-| no_attribution | AT5_d | z -0.7 | 0 | - | - |  |
-| no_attribution | G3_pap | z +1.1 | 0 | - | - |  |
-| no_attribution | IL1_d1 | z +0.4 | 0 | + | + |  |
-| no_attribution | P8_pre_post | z -5.4 | - | ? | - |  |
-| no_belonging | AT3_beta | z +0.7 | 0 | + | + |  |
-| no_belonging | AT3_quit | z -1.2 | 0 | - | - |  |
-| no_belonging | AT4_r | z +0.9 | 0 | + | + |  |
-| no_belonging | B1_test | z -7.9 | - | ? | ? |  |
-| no_belonging | G4_skip | z +6.0 | + | ? | + |  |
-| no_belonging | G4_wa | z -0.0 | 0 | + | + |  |
-| no_peers | AT3_beta | z -0.5 | 0 | + | + |  |
-| no_peers | AT3_quit | z +0.4 | 0 | - | - |  |
-| no_peers | AT4_r | z -1.8 | 0 | + | + |  |
-| no_peers | H1_bottom_1101b | z +5.2 | + | ? | ? |  |
-| no_peers | H1_top_1101b | z +3.1 | + | ? | ? |  |
-| no_peers | IL1_d1 | z +0.1 | 0 | + | + |  |
-| no_peers | M4_density | z -31.8 | - | ? | ? |  |
-| no_peers | TG_routine | z +0.7 | 0 | + | + |  |
-| no_parents | AT3_beta | z +0.2 | 0 | + | + |  |
-| no_parents | AT3_quit | z -0.8 | 0 | - | - |  |
-| no_parents | AT4_r | z +0.3 | 0 | + | + |  |
-| no_parents | G4_wa | z -0.0 | 0 | + | + |  |
-| no_parents | H1_top_1101b | z -7.2 | - | ? | - |  |
-| no_parents | M4_density | z +0.1 | 0 | - | - |  |
-| no_teacher_refute | AT3_beta | z -0.2 | 0 | + | + |  |
-| no_teacher_refute | AT3_quit | z +0.1 | 0 | - | - |  |
-| no_teacher_refute | AT4_r | z -0.7 | 0 | + | + |  |
-| no_teacher_refute | KPa_intuitive | z +9.0 | + | ? | ? |  |
-| no_teacher_refute | TK_trap | z -10.1 | - | ? | ? |  |
-| no_state | AT4_r | z -0.2 | 0 | + | + |  |
-| fan:rate | P8_pre_gain | delta -0.223 | - | - | - |  |
-| fan:prep | P8_pre_gain | delta -0.026 | - | - | - |  |
-| fan:anchor | P8_pre_gain | delta +0.027 | + | ? | ? |  |
-| fan:limit | P8_pre_gain | delta -0.048 | - | - | - |  |
-| fan:curric | P8_pre_gain | delta -0.027 | - | - | - |  |
-| fan:curric+rate | P8_pre_gain | delta -0.350 | - | - | - |  |
-| fan:all | P8_pre_gain | delta -0.392 | - | - | - |  |
+| space_v7f | AT4_r | z [sealed] | + | ? | ? |  |
+| space_v7f | D1_interactivity | z [sealed] | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (L, careless, confused, fam_f); the sign algebra does not carry level changes through products |
+| space_v7f | G4_skip | z [sealed] | - | ? | ? |  |
+| space_v7f | H1_bottom_1101b | z [sealed] | - | 0 | 0 | graph error: no path or trek through the ablated edges, and no moderator reached (a missing edge) |
+| space_v7f | H1_top_1101b | z [sealed] | - | 0 | 0 | graph error: no path or trek through the ablated edges, and no moderator reached (a missing edge) |
+| space_v7f | KPa_intuitive | z [sealed] | + | ? | ? |  |
+| space_v7f | LA_diff | z [sealed] | - | ? | ? |  |
+| space_v7f | LF_rt | z [sealed] | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (nun, volume); the sign algebra does not carry level changes through products |
+| space_v7f | P8_pre_post | z [sealed] | - | ? | ? |  |
+| space_off | AT4_r | z [sealed] | + | ? | ? |  |
+| space_off | D1_interactivity | z [sealed] | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (L, careless, confused, fam_f); the sign algebra does not carry level changes through products |
+| space_off | G4_skip | z [sealed] | - | ? | ? |  |
+| space_off | H1_top_1101b | z [sealed] | - | 0 | 0 | graph error: no path or trek through the ablated edges, and no moderator reached (a missing edge) |
+| space_off | KPa_intuitive | z [sealed] | + | ? | ? |  |
+| space_off | LA_diff | z [sealed] | - | ? | ? |  |
+| space_off | P8_pre_post | z [sealed] | - | ? | ? |  |
+| no_coupling | AT3_beta | z [sealed] | 0 | + | + |  |
+| no_coupling | AT3_quit | z [sealed] | 0 | - | - |  |
+| no_coupling | AT4_r | z [sealed] | 0 | + | + |  |
+| no_coupling | D1_interactivity | z [sealed] | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (L, careless, confused, fam_f); the sign algebra does not carry level changes through products |
+| no_coupling | H1_bottom_1101b | z [sealed] | 0 | - | - |  |
+| no_coupling | H1_top_1101b | z [sealed] | 0 | - | - |  |
+| no_coupling | LF_rt | z [sealed] | + | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (nun, volume); the sign algebra does not carry level changes through products |
+| no_coupling | M4_density | z [sealed] | 0 | - | - |  |
+| no_coupling | P8_pre_gain | z [sealed] | 0 | - | - |  |
+| no_coupling | P8_pre_post | z [sealed] | - | ? | - |  |
+| no_coupling | TG_routine | z [sealed] | 0 | + | + |  |
+| no_forgetting | D1_interactivity | z [sealed] | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (L, careless, confused, fam_f); the sign algebra does not carry level changes through products |
+| no_forgetting | G4_skip | z [sealed] | - | ? | ? |  |
+| no_forgetting | H1_top_1101b | z [sealed] | - | ? | - |  |
+| no_forgetting | LA_diff | z [sealed] | - | ? | ? |  |
+| no_forgetting | LF_rt | z [sealed] | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (nun, volume); the sign algebra does not carry level changes through products |
+| no_misconceptions | AT3_beta | z [sealed] | 0 | + | + |  |
+| no_misconceptions | AT3_quit | z [sealed] | 0 | - | - |  |
+| no_misconceptions | AT4_r | z [sealed] | 0 | + | + |  |
+| no_misconceptions | D1_trap | z [sealed] | - | ? | ? |  |
+| no_misconceptions | G4_wa | z [sealed] | 0 | + | + |  |
+| no_misconceptions | KPa_intuitive | z [sealed] | - | ? | ? |  |
+| no_misconceptions | M4_density | z [sealed] | 0 | + | + |  |
+| no_misconceptions | P8_pre_post | z [sealed] | 0 | - | - |  |
+| no_misconceptions | TK_trap | z [sealed] | - | ? | ? |  |
+| no_discrimination | AT3_beta | z [sealed] | 0 | + | + |  |
+| no_discrimination | AT3_quit | z [sealed] | 0 | - | - |  |
+| no_discrimination | AT4_r | z [sealed] | 0 | - | - |  |
+| no_discrimination | IL1_d1 | z [sealed] | - | ? | ? |  |
+| no_discrimination | TG_routine | z [sealed] | 0 | + | + |  |
+| no_span | IL1_d1 | z [sealed] | 0 | + | + |  |
+| no_span | TF_ratio | z [sealed] | - | - | - |  |
+| no_familiarity | AT3_beta | z [sealed] | 0 | + | + |  |
+| no_familiarity | AT3_quit | z [sealed] | 0 | - | - |  |
+| no_familiarity | AT4_r | z [sealed] | 0 | + | + |  |
+| no_familiarity | G4_skip | z [sealed] | 0 | + | + |  |
+| no_familiarity | H1_bottom_1101b | z [sealed] | + | ? | ? |  |
+| no_familiarity | KPa_intuitive | z [sealed] | - | ? | ? |  |
+| no_familiarity | LA_diff | z [sealed] | - | ? | ? |  |
+| no_known | AT3_beta | z [sealed] | 0 | + | + |  |
+| no_known | AT3_quit | z [sealed] | 0 | - | - |  |
+| no_known | AT4_r | z [sealed] | 0 | - | - |  |
+| no_known | G4_wa | z [sealed] | 0 | + | + |  |
+| no_known | LA_diff | z [sealed] | + | ? | ? |  |
+| no_known | M4_density | z [sealed] | 0 | - | - |  |
+| no_elimination | AT3_beta | z [sealed] | 0 | + | + |  |
+| no_elimination | AT3_quit | z [sealed] | 0 | - | - |  |
+| no_elimination | AT4_r | z [sealed] | 0 | + | + |  |
+| no_elimination | G4_skip | z [sealed] | 0 | - | - |  |
+| no_elimination | G4_wa | z [sealed] | 0 | + | + |  |
+| no_elimination | KPa_intuitive | z [sealed] | - | ? | ? |  |
+| no_elimination | M4_density | z [sealed] | 0 | + | + |  |
+| no_elimination | P8_pre_post | z [sealed] | 0 | + | + |  |
+| no_elimination | RF1_d | z [sealed] | 0 | + | + |  |
+| no_elimination | TF_ratio | z [sealed] | - | 0 | 0 | operating point: no path through the ablated edges, but the ablation moves a moderator of the statistic's paths (discrim, theta_post, value, y); the sign algebra does not carry level changes through products |
+| no_elimination | TK_trap | z [sealed] | 0 | + | + |  |
+| no_goals | AT3_beta | z [sealed] | 0 | + | + |  |
+| no_goals | AT3_quit | z [sealed] | 0 | - | - |  |
+| no_goals | AT4_r | z [sealed] | 0 | - | - |  |
+| no_goals | G2_partial | z [sealed] | + | ? | ? |  |
+| no_goals | G4_map | z [sealed] | + | ? | + |  |
+| no_goals | G4_skip | z [sealed] | + | ? | + |  |
+| no_goals | G4_wa | z [sealed] | 0 | - | - |  |
+| no_attribution | AT3_beta | z [sealed] | - | - | - |  |
+| no_attribution | AT3_quit | z [sealed] | + | + | + |  |
+| no_attribution | AT4_r | z [sealed] | - | - | - |  |
+| no_attribution | AT5_d | z [sealed] | 0 | - | - |  |
+| no_attribution | G3_pap | z [sealed] | 0 | - | - |  |
+| no_attribution | IL1_d1 | z [sealed] | 0 | + | + |  |
+| no_attribution | P8_pre_post | z [sealed] | - | ? | - |  |
+| no_belonging | AT3_beta | z [sealed] | 0 | + | + |  |
+| no_belonging | AT3_quit | z [sealed] | 0 | - | - |  |
+| no_belonging | AT4_r | z [sealed] | 0 | + | + |  |
+| no_belonging | B1_test | z [sealed] | - | ? | ? |  |
+| no_belonging | G4_skip | z [sealed] | + | ? | + |  |
+| no_belonging | G4_wa | z [sealed] | 0 | + | + |  |
+| no_peers | AT3_beta | z [sealed] | 0 | + | + |  |
+| no_peers | AT3_quit | z [sealed] | 0 | - | - |  |
+| no_peers | AT4_r | z [sealed] | 0 | + | + |  |
+| no_peers | H1_bottom_1101b | z [sealed] | + | ? | ? |  |
+| no_peers | H1_top_1101b | z [sealed] | + | ? | ? |  |
+| no_peers | IL1_d1 | z [sealed] | 0 | + | + |  |
+| no_peers | M4_density | z [sealed] | - | ? | ? |  |
+| no_peers | TG_routine | z [sealed] | 0 | + | + |  |
+| no_parents | AT3_beta | z [sealed] | 0 | + | + |  |
+| no_parents | AT3_quit | z [sealed] | 0 | - | - |  |
+| no_parents | AT4_r | z [sealed] | 0 | + | + |  |
+| no_parents | G4_wa | z [sealed] | 0 | + | + |  |
+| no_parents | H1_top_1101b | z [sealed] | - | ? | - |  |
+| no_parents | M4_density | z [sealed] | 0 | - | - |  |
+| no_teacher_refute | AT3_beta | z [sealed] | 0 | + | + |  |
+| no_teacher_refute | AT3_quit | z [sealed] | 0 | - | - |  |
+| no_teacher_refute | AT4_r | z [sealed] | 0 | + | + |  |
+| no_teacher_refute | KPa_intuitive | z [sealed] | + | ? | ? |  |
+| no_teacher_refute | TK_trap | z [sealed] | - | ? | ? |  |
+| no_state | AT4_r | z [sealed] | 0 | + | + |  |
+| fan:rate | P8_pre_gain | delta [sealed] | - | - | - |  |
+| fan:prep | P8_pre_gain | delta [sealed] | - | - | - |  |
+| fan:anchor | P8_pre_gain | delta [sealed] | + | ? | ? |  |
+| fan:limit | P8_pre_gain | delta [sealed] | - | - | - |  |
+| fan:curric | P8_pre_gain | delta [sealed] | - | - | - |  |
+| fan:curric+rate | P8_pre_gain | delta [sealed] | - | - | - |  |
+| fan:all | P8_pre_gain | delta [sealed] | - | - | - |  |
 
 Failure classes: operating point 8; graph error 3.
 
@@ -205,33 +205,33 @@ Held-out targets represented: 27; not represented: 13 (KPg_gap, LC_rho, N2_botto
 
 | target | role | band | base sign | weighted | feasible | moved by removing (pure sign) |
 |---|---|---|---|---|---|---|
-| AT1_d | held-out | [0.6, 1.3] | + | +1.00 | True | attribution-persistence:- |
-| AT3_beta | held-out | [0.05, 0.3] | + | +1.00 | True | coupling:+, self-concept-comparison:+, effort-state:+, cognitive-load:+, memory-forgetting:+, response-and-within-task-learning:+, value-achievement:+, item-memory:+, lesson-attachment:+, transfer-span:+, discrimination:+, misconceptions:+, known-state:+, familiarity-recognition:+, option-elimination:+, goals-behaviour:+, help-seeking-gaming:+, attribution-persistence:-, belonging-identity:+, peer-help-networks:+, parental-help:+ |
-| AT3_quit | held-out | [-0.4, -0.1] | - | -1.00 | True | coupling:-, self-concept-comparison:-, effort-state:-, cognitive-load:-, memory-forgetting:-, response-and-within-task-learning:-, value-achievement:-, item-memory:-, lesson-attachment:-, transfer-span:-, discrimination:-, misconceptions:-, known-state:-, familiarity-recognition:-, option-elimination:-, goals-behaviour:-, help-seeking-gaming:-, attribution-persistence:+, belonging-identity:-, peer-help-networks:-, parental-help:- |
-| AT4_r | held-out | [0.0, inf] | + | +1.00 | True | coupling:+, self-concept-comparison:+, effort-state:-, cognitive-load:+, memory-forgetting:+, response-and-within-task-learning:-, observation-measurement:-, value-achievement:-, spacing:+, item-memory:+, lesson-attachment:+, transfer-span:+, discrimination:-, misconceptions:+, known-state:-, familiarity-recognition:+, option-elimination:+, goals-behaviour:-, help-seeking-gaming:+, attribution-persistence:-, belonging-identity:+, peer-help-networks:+, parental-help:+ |
-| AT5_d | held-out | [-0.02, 0.15] | + | +1.00 | True | value-achievement:-, attribution-persistence:- |
-| B1_test | held-out | [0.05, 0.3] | ? | +0.44 | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
-| D1_interactivity | held-out | [0.0, 0.15] | + | +1.00 | True | cognitive-load:-, response-and-within-task-learning:-, observation-measurement:- |
-| D1_trap | held-out | [0.1, 0.4] | ? | +0.33 | None | observation-measurement:?, misconceptions:?, option-elimination:? |
-| G2_partial | held-out | [-0.55, -0.09] | ? | -0.49 | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
-| G3_pap | held-out | [-0.1, 0.1] | ? | +0.90 | None | coupling:?, self-concept-comparison:?, effort-state:+, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, value-achievement:?, spacing:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:-, belonging-identity:?, peer-help-networks:?, parental-help:? |
-| G4_map | held-out | [-0.28, -0.06] | ? | -0.52 | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, value-achievement:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
-| G4_skip | held-out | [-0.35, -0.1] | ? | -0.55 | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:+, option-elimination:-, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
-| G4_wa | held-out | [0.08, 0.3] | + | +1.00 | True | self-concept-comparison:+, effort-state:+, response-and-within-task-learning:+, transfer-span:+, discrimination:+, misconceptions:+, known-state:+, familiarity-recognition:+, option-elimination:+, goals-behaviour:-, help-seeking-gaming:+, belonging-identity:+, parental-help:+ |
-| H1_bottom_1101b | held-out | [0.05, 0.2] | + | +1.00 | True | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, value-achievement:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
-| H1_top_1101b | held-out | [0.18, 0.4] | + | +1.00 | True | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, value-achievement:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
-| IL1_d1 | held-out | [0.2, 0.7] | ? | -0.23 | None | memory-forgetting:?, response-and-within-task-learning:+, observation-measurement:?, value-achievement:+, spacing:?, lesson-attachment:-, transfer-span:+, discrimination:?, known-state:?, attribution-persistence:+, peer-help-networks:+ |
-| KPa_intuitive | held-out | [0.6, inf] | + | +1.00 | True | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
-| LA_diff | held-out | [0.27, 0.77] | ? | +0.00 | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
-| LA_r | held-out | [0.9, inf] | ? | +0.35 | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
-| LF_rt | held-out | [-inf, -0.1] | - | -1.00 | True | response-and-within-task-learning:+ |
-| M4_density | held-out | [0.03, 0.29] | + | +1.00 | True | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, value-achievement:?, item-memory:+, lesson-attachment:?, transfer-span:-, discrimination:+, misconceptions:?, known-state:-, familiarity-recognition:-, option-elimination:+, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:- |
-| P8_pre_gain | held-out | [-0.25, 0.1] | ? | +0.77 | None | coupling:-, self-concept-comparison:?, effort-state:?, cognitive-load:-, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:-, item-memory:?, lesson-attachment:?, transfer-span:-, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
-| P8_pre_post | held-out | [0.85, 0.89] | ? | +0.70 | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:+, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
-| RF1_d | held-out | [0.2, 0.6] | ? | +0.00 | None | misconceptions:?, option-elimination:+ |
-| TF_ratio | held-out | [1.8, 3.0] | + | +1.00 | True | transfer-span:- |
-| TG_routine | held-out | [-0.08, 0.08] | ? | -0.39 | None | coupling:+, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, spacing:?, lesson-attachment:?, transfer-span:?, discrimination:+, known-state:?, goals-behaviour:?, help-seeking-gaming:-, peer-help-networks:+, parental-help:? |
-| TK_trap | held-out | [1e-09, inf] | ? | +0.00 | None | misconceptions:?, option-elimination:+ |
+| AT1_d | held-out | [[sealed], [sealed]] | + | [sealed] | True | attribution-persistence:- |
+| AT3_beta | held-out | [[sealed], [sealed]] | + | [sealed] | True | coupling:+, self-concept-comparison:+, effort-state:+, cognitive-load:+, memory-forgetting:+, response-and-within-task-learning:+, value-achievement:+, item-memory:+, lesson-attachment:+, transfer-span:+, discrimination:+, misconceptions:+, known-state:+, familiarity-recognition:+, option-elimination:+, goals-behaviour:+, help-seeking-gaming:+, attribution-persistence:-, belonging-identity:+, peer-help-networks:+, parental-help:+ |
+| AT3_quit | held-out | [[sealed], [sealed]] | - | [sealed] | True | coupling:-, self-concept-comparison:-, effort-state:-, cognitive-load:-, memory-forgetting:-, response-and-within-task-learning:-, value-achievement:-, item-memory:-, lesson-attachment:-, transfer-span:-, discrimination:-, misconceptions:-, known-state:-, familiarity-recognition:-, option-elimination:-, goals-behaviour:-, help-seeking-gaming:-, attribution-persistence:+, belonging-identity:-, peer-help-networks:-, parental-help:- |
+| AT4_r | held-out | [[sealed], inf] | + | [sealed] | True | coupling:+, self-concept-comparison:+, effort-state:-, cognitive-load:+, memory-forgetting:+, response-and-within-task-learning:-, observation-measurement:-, value-achievement:-, spacing:+, item-memory:+, lesson-attachment:+, transfer-span:+, discrimination:-, misconceptions:+, known-state:-, familiarity-recognition:+, option-elimination:+, goals-behaviour:-, help-seeking-gaming:+, attribution-persistence:-, belonging-identity:+, peer-help-networks:+, parental-help:+ |
+| AT5_d | held-out | [[sealed], [sealed]] | + | [sealed] | True | value-achievement:-, attribution-persistence:- |
+| B1_test | held-out | [[sealed], [sealed]] | ? | [sealed] | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
+| D1_interactivity | held-out | [[sealed], [sealed]] | + | [sealed] | True | cognitive-load:-, response-and-within-task-learning:-, observation-measurement:- |
+| D1_trap | held-out | [[sealed], [sealed]] | ? | [sealed] | None | observation-measurement:?, misconceptions:?, option-elimination:? |
+| G2_partial | held-out | [[sealed], [sealed]] | ? | [sealed] | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
+| G3_pap | held-out | [[sealed], [sealed]] | ? | [sealed] | None | coupling:?, self-concept-comparison:?, effort-state:+, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, value-achievement:?, spacing:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:-, belonging-identity:?, peer-help-networks:?, parental-help:? |
+| G4_map | held-out | [[sealed], [sealed]] | ? | [sealed] | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, value-achievement:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
+| G4_skip | held-out | [[sealed], [sealed]] | ? | [sealed] | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:+, option-elimination:-, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
+| G4_wa | held-out | [[sealed], [sealed]] | + | [sealed] | True | self-concept-comparison:+, effort-state:+, response-and-within-task-learning:+, transfer-span:+, discrimination:+, misconceptions:+, known-state:+, familiarity-recognition:+, option-elimination:+, goals-behaviour:-, help-seeking-gaming:+, belonging-identity:+, parental-help:+ |
+| H1_bottom_1101b | held-out | [[sealed], [sealed]] | + | [sealed] | True | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, value-achievement:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
+| H1_top_1101b | held-out | [[sealed], [sealed]] | + | [sealed] | True | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, value-achievement:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
+| IL1_d1 | held-out | [[sealed], [sealed]] | ? | [sealed] | None | memory-forgetting:?, response-and-within-task-learning:+, observation-measurement:?, value-achievement:+, spacing:?, lesson-attachment:-, transfer-span:+, discrimination:?, known-state:?, attribution-persistence:+, peer-help-networks:+ |
+| KPa_intuitive | held-out | [[sealed], inf] | + | [sealed] | True | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
+| LA_diff | held-out | [[sealed], [sealed]] | ? | [sealed] | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
+| LA_r | held-out | [[sealed], inf] | ? | [sealed] | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
+| LF_rt | held-out | [-inf, [sealed]] | - | [sealed] | True | response-and-within-task-learning:+ |
+| M4_density | held-out | [[sealed], [sealed]] | + | [sealed] | True | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, value-achievement:?, item-memory:+, lesson-attachment:?, transfer-span:-, discrimination:+, misconceptions:?, known-state:-, familiarity-recognition:-, option-elimination:+, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:- |
+| P8_pre_gain | held-out | [[sealed], [sealed]] | ? | [sealed] | None | coupling:-, self-concept-comparison:?, effort-state:?, cognitive-load:-, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:-, item-memory:?, lesson-attachment:?, transfer-span:-, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:?, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
+| P8_pre_post | held-out | [[sealed], [sealed]] | ? | [sealed] | None | coupling:?, self-concept-comparison:?, effort-state:?, cognitive-load:?, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, value-achievement:?, spacing:?, item-memory:?, lesson-attachment:?, transfer-span:?, discrimination:?, misconceptions:?, known-state:?, familiarity-recognition:?, option-elimination:+, goals-behaviour:?, help-seeking-gaming:?, attribution-persistence:?, belonging-identity:?, peer-help-networks:?, parental-help:? |
+| RF1_d | held-out | [[sealed], [sealed]] | ? | [sealed] | None | misconceptions:?, option-elimination:+ |
+| TF_ratio | held-out | [[sealed], [sealed]] | + | [sealed] | True | transfer-span:- |
+| TG_routine | held-out | [[sealed], [sealed]] | ? | [sealed] | None | coupling:+, memory-forgetting:?, response-and-within-task-learning:?, observation-measurement:?, spacing:?, lesson-attachment:?, transfer-span:?, discrimination:+, known-state:?, goals-behaviour:?, help-seeking-gaming:-, peer-help-networks:+, parental-help:? |
+| TK_trap | held-out | [[sealed], inf] | ? | [sealed] | None | misconceptions:?, option-elimination:+ |
 | V8E_r_value_pre | tuned | [0.12, 0.3] | ? | +0.39 | None |  |
 | V8E_ach_to_value | tuned | [0.09, 0.14] | ? | +0.48 | None |  |
 | P3_first_return | None | None | + | +1.00 | None |  |

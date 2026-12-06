@@ -439,7 +439,7 @@ entries:
   - out/EQUATION-AUDIT.md section 1 and addenda
   - out/PARSIMONY.md
   notes: 'Form plausible-unsourced; known-wrong for near transfer (K55-a: model .002 vs .25-.80 of direct teaching). Parsimony:
-    no_coupling moves P13_summer_loss +12.9 z, NWa_r -5.5, LF_rt +5.0, P8_pre_post into band. The simplified equation''s
+    no_coupling moves P13_summer_loss sealed z, NWa_r sealed, LF_rt sealed, P8_pre_post into band. The simplified equation''s
     amplification 1/(1 - .8) = 5x does not appear in the full simulator (EQUATION-AUDIT section 1 addendum 3).'
 - name: M0
   value: 0.08
@@ -7661,8 +7661,8 @@ entries:
         (r = 0.36, n = 3, k = 2 without Seremet et al. 2018)
       read_level: PARTIAL
     verdict: 'WIDENS (downward, adopted): source [0.07, 1.78] centre .89 against current [0.5, 2] value 1. The lower bound is
-      adopted (a widening); the lower top and the centre .89 would narrow or shift, and Fritz et al. 2023 sources G4_wa (and
-      G4_map), so those are RIVAL (double use) and not adopted. Carried [0.07, 2.0], centre 1.0.'
+      adopted (a widening); the lower top and the centre sealed would narrow or shift, and Fritz et al. 2023 sources G4_wa (and
+      G4_map), so those are RIVAL (double use) and not adopted. Carried [sealed, sealed], centre 1.0.'
     replaces:
       low: 0.5
       high: 2
@@ -7673,7 +7673,7 @@ entries:
       high: 1.78
       scale: log
       centre: 0.89
-      reason: The lower top and the centre .89 would narrow or shift the range; Fritz et al. 2023 also sources G4_wa and G4_map.
+      reason: The lower top and the centre sealed would narrow or shift the range; Fritz et al. 2023 also sources G4_wa and G4_map.
       sources:
       - citation: 'Fritz, T., González Cruz, H., Janke, S., & Daumiller, M. (2023). Elucidating the Associations Between Achievement
           Goals and Academic Dishonesty: a Meta-analysis. Educational Psychology Review, 35(1), 33. https://doi.org/10.1007/s10648-023-09753-1'
@@ -7724,7 +7724,7 @@ entries:
         0.373])'); Table 5, p. 24 (Behavioral n 5, beta .237, r .233 [.083, .373])
       read_level: PARTIAL
     verdict: 'WIDENS (upward, adopted): sourced [0.3, 1.9] against current [0.3, 1.2], the current value .6 kept. The behavioural-measure
-      centre (1.1) would SHIFT the centre up; Fritz et al. 2023 sources G4_map and G4_wa, so that shift is RIVAL (double use)
+      centre (sealed) would SHIFT the centre up; Fritz et al. 2023 sources G4_map and G4_wa, so that shift is RIVAL (double use)
       and not adopted.'
     replaces:
       low: 0.3
@@ -7736,7 +7736,7 @@ entries:
       high: 1.88
       scale: log
       centre: 1.1
-      reason: The behavioural-measure centre (1.1) would shift the centre up; Fritz et al. 2023 also sources G4_map and G4_wa.
+      reason: The behavioural-measure centre (sealed) would shift the centre up; Fritz et al. 2023 also sources G4_map and G4_wa.
       sources:
       - citation: 'Fritz, T., González Cruz, H., Janke, S., & Daumiller, M. (2023). Elucidating the Associations Between Achievement
           Goals and Academic Dishonesty: a Meta-analysis. Educational Psychology Review, 35(1), 33. https://doi.org/10.1007/s10648-023-09753-1'
@@ -7779,7 +7779,7 @@ entries:
       not a logit weight.
     confirmed_by:
     - result: 'CONFIRMS (value .8 reproduced: converted .79, range .6-1.2). The narrowing to [.6, 1.2] is RIVAL (double use:
-        G4_map), so the range is kept [0.4, 1.6].'
+        G4_map), so the range is kept [sealed, sealed].'
       sources:
       - citation: 'Fritz, T., González Cruz, H., Janke, S., & Daumiller, M. (2023). Elucidating the Associations Between Achievement
           Goals and Academic Dishonesty: a Meta-analysis. Educational Psychology Review, 35(1), 33. https://doi.org/10.1007/s10648-023-09753-1'
@@ -7792,7 +7792,7 @@ entries:
       high: 1.2
       scale: log
       centre: 0.79
-      reason: The narrowing to [0.6, 1.2] uses Fritz et al. 2023, which also sources G4_map.
+      reason: The narrowing to [sealed, sealed] uses Fritz et al. 2023, which also sources G4_map.
       sources:
       - citation: 'Fritz, T., González Cruz, H., Janke, S., & Daumiller, M. (2023). Elucidating the Associations Between Achievement
           Goals and Academic Dishonesty: a Meta-analysis. Educational Psychology Review, 35(1), 33. https://doi.org/10.1007/s10648-023-09753-1'
@@ -11122,7 +11122,7 @@ entries:
   - traces/audit_C2_P8.md
   - reviews/2026-11-05-occ-sd-source.md
   notes: 'Graded soft. Own stream [seed, 9971, calendar day, domain], so parallel_rel''s two forms in one sitting share it
-    and the main stream is unchanged. Not tuned: if P8_pre_post_dis fails at 0.32, that is the finding. The earlier screen
+    and the main stream is unchanged. Not tuned: if P8_pre_post_dis fails at sealed, that is the finding. The earlier screen
     size 0.3 was a judgement with P8 in view and is not adopted. World default set to the release base''s value by row 404
     (D0026); it was 0.0.'
 - name: CURRIC_LESSON

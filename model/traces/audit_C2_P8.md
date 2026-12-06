@@ -13,10 +13,10 @@ changed.
 Script `traces/audit_C2_P8.py`: `--planted` (level 3) and `--world <tag>` (a light run of the main world, as
 `patterns.main` changes `w`, with `W.attempt` instrumented to record each logged short-item answer's theta/L before and
 after the attempt). Outputs `traces/audit_C2_P8/{base,gprac3x}-seed0.json`, `planted.json`. The light run reproduces the
-scored base on seed 0 (its own draws differ from the full run's harness calls): IAFM_delta .044 (scored .043),
-P8_pre_post_dis .966 (scored .972).
+scored base on seed 0 (its own draws differ from the full run's harness calls): IAFM_delta [sealed] (scored [sealed]),
+P8_pre_post_dis [sealed] (scored [sealed]).
 
-The misses (stage A, pooled seeds 0-4): C2 dir .047 (f1; base .043), SD .002, against [.08, inf). P8_pre_post_dis .959
+The misses (stage A, pooled seeds 0-4): C2 dir [sealed] (f1; base [sealed]), SD [sealed], against [[sealed], inf). P8_pre_post_dis [sealed]
 (f1; base .973) against [.872, .922].
 
 ## Level 1: target
@@ -59,7 +59,7 @@ tests. Any difference is converted by a stated rule or declared, and its directi
   that is the size clause, a fit band, and levels 2-4 below are clean for it. A diagnostic arm (not a candidate) with
   G_PRACTICE tripled (.04 to .12) reads .079: the gap is the attempt's own gain, which is level 5/6.
 
-**P8_pre_post_dis: clean at level 1.** NWEA MAP fall-spring alternate-form r, grades 3-8, disattenuated per grade by the
+**P8_pre_post_dis: clean at level [sealed]** NWEA MAP fall-spring alternate-form r, grades 3-8, disattenuated per grade by the
 blind re-deriver.
 - Interval: the model's pre and post are 180 school days apart (day 180 after the summer, end of year 2); MAP's
   fall and spring windows are closer (about seven months, typically fewer school days). A longer interval should lower
@@ -110,14 +110,14 @@ between-seed SD (.002), which only makes the GO margin (-19.3 SD) look sharper, 
 
 **Clean for both.** HARNESS_1101/1101B/1104 act on other keys or on branches; HARNESS_P8REL and HARNESS_IAFM read
 branches with their own streams or the finished log, so neither changes a draw. `apply_staged()` changes bands, not
-keys. The value stack moves C2 only from .043 to .047 and P8_pre_post_dis from .973 to .959. Both misses are the base
+keys. The value stack moves C2 only from [sealed] to [sealed] and P8_pre_post_dis from [sealed] to [sealed]. Both misses are the base
 model's.
 
 ## Shared cause? Tested, mostly not
 
 If learners gained too little per opportunity and so changed too little across a year, raising the per-attempt gain
 would bring both into band. The G_PRACTICE x3 diagnostic arm (seed 0, not a candidate) raises C2 to .079 but lowers
-P8_pre_post_dis only from .966 to .944, still above .922. The year's change is not small (gain SD .67 of the pre SD in
+P8_pre_post_dis only from [sealed] to [sealed], still above [sealed]. The year's change is not small (gain SD .67 of the pre SD in
 base, 1.15 in the arm); what keeps r high is that gains are nearly proportional to level: latent r(pre, gain) is +.81
 (base) and +.84 (arm). P8's driver is the fan spread (gains scale with a stable rate and prior level), not the size of
 the per-opportunity gain. The two misses share the gain mechanism only weakly.

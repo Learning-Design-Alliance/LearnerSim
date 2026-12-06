@@ -47,8 +47,8 @@
 | TK | 9 | 9 |  |
 
 Continuous shifts (paired mean change / base between-seed SD) for disclosed statistics:
-- LA_diff: base 0.831, v7w4 0.912, shift +2.8 SD
-- AT3_beta: base 0.144, v7w4 0.111, shift -1.7 SD
+- LA_diff: base [sealed], v7w4 [sealed], shift [sealed] SD
+- AT3_beta: base [sealed], v7w4 [sealed], shift [sealed] SD
 - P13_summer_loss: base 0.184, v7w4 0.200, shift +1.0 SD
 
 Total passes over the 58 counted patterns: base 208, v7w4 211. Changed: AT5 3→4, G2 5→4, G3 0→9, G4 0→4, H1 6→1, IL1 1→0, LA 9→4, N2 6→8, NW-i 4→2, P1 5→8, P5 0→3, P9 6→7, PH 0→1, RG1 6→1, SL1 6→2, SP1 3→5, TF 0→2, TG 8→9.

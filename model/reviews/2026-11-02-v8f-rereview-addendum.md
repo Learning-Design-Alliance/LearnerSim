@@ -24,7 +24,7 @@ except where marked **proposed**.
   harms the same two; v8f vs the v8e5 configuration harms nothing.
 - NW-h: old rule base 3/5, v8f 2/5 (would be harm); corrected rule 5/5 and 5/5. **Under the rules as registered
   (before the three changes) the screen would be NO-GO (C4, KP-b, NW-h); under the current rules it is GO.**
-- Large moves (> 5 base SDs, report only): P13_summer_loss −13.6, C4S_gap +9.2, P1_gain_1101b +8.4, AT4_r +6.9 (AT4
+- Large moves (> 5 base SDs, report only): P13_summer_loss −[sealed], C4S_gap [sealed], P1_gain_1101b [sealed], AT4_r [sealed] (AT4
   4/5), G3_value −6.3 (edge-sitting; 5/5).
 - Patterns calibration rows pooled over 0–4 (part of the registered calibration pool): all 14 in band (closest to
   edges: VS6 .191 [.17, .76], EY4 .360 [.33], effort on value | SC .265 [.25], r(value, pre) .286 [≤ .32]).

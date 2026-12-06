@@ -5,7 +5,7 @@ result"). Everything in the r5 registration stands unless this file changes it: 
 report-only DC rows, the disclosures, the harness and the arms. Dates are Denver (PROCESS §17).
 
 ## 1. What changes from r5, and only this
-- **AT4_r is judged by a sign check (r > 0)**, not the band .05–.20 (`targets.CORRECTED`; decision log;
+- **AT4_r is judged by a sign check (r > 0)**, not the band [sealed]–[sealed] (`targets.CORRECTED`; decision log;
   David, 3 Nov, option b). The blind target review (reviews/2026-11-04-at4-blind-target-review.md) found the band
   unsourced for this harness: Sisk et al. 2018 give r .19 for children (≈ .22 latent), above the band; .05 was a
   judgement; an independent mindset trait run one year cannot produce a cross-sectional r.
@@ -35,9 +35,9 @@ report-only DC rows, the disclosures, the harness and the arms. Dates are Denver
 | TE1 (calibration) | ≥ .05 | pooled .081 | P(pooled < .05) ≈ .15 (spent-seed SD .04) |
 | AT4 (carried) | > 0 (sign check) | .021–.086; h78 .007–.100 | low, **and the check is weak**: the mindset-off null is ≈ .02 (spent seeds 0–4), so with no mindset effect each seed passes with probability ≈ .78 at the measured null (≈ .5 only if the true null is 0; per-seed SE ≈ .026), and the harm rule (≤ 2 of 5) would then fire with probability ≈ .07; r5's AT4 sits ≈ .04 above the null. Reported beside it: AT4 against a mindset-off arm per seed (`v8f-r6-msoff`, report-only). A stricter rule would be a new target change for David |
 | N2 (edge-sitting) | ≥ −.05 | 1/5, edge shift +1.1 SD | moderate: the edge rule (> 2 SD) decides |
-| AT5 (edge-sitting) | AT5_d ≥ −.02 | 2/5, edge shift +0.2 SD | moderate |
+| AT5 (edge-sitting) | AT5_d ≥ −[sealed] | 2/5, edge shift [sealed] SD | moderate |
 | KP-b (not credited) | — | 3/5 | reported only |
-| G2 | — | 4/5, G2_partial +2.1 SD | low–moderate |
+| G2 | — | 4/5, G2_partial [sealed] SD | low–moderate |
 | h30 / h78 match | same no-harm outcome | h30 same; h78 differed only on AT4 | lower than r5 now AT4 is a sign check |
 | H-sensitive rows | — | h30 flips effort on value given SC; h78 flips EY4 and VS6 | named in the label, never blocking |
 

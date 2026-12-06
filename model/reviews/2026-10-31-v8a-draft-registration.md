@@ -13,7 +13,7 @@ The reviewer is asked to block this framing if any statistic below is in fact op
   - `weekly_teaching()` (`:1413`) refutes known misconceptions for the whole class.
   - `tsup` follows agentic engagement, not achievement. Its within-class r with achievement is **+.34** (null, seed 0, N = 500); K18's TL7 is < −.15.
 - **Goals are too stable** (`reviews/structural/G1_reporting.md`). Year-2 r(start, end) is .99 / 1.00 / .98 / 1.00 (MAP / PAP / PAV / WA), and year 1 is .96 / .98 / .88 / 1.00, against .55–.65 (K18 3.2).
-  - G1 is "absent, out of reach": base 9-seed means are G1_map .324 (band .05–.21) and G1_pav −.452 (band −.22 to −.06).
+  - G1 is "absent, out of reach": base 9-seed means are G1_map [sealed] (band [sealed]–[sealed]) and G1_pav −[sealed] (band −[sealed] to −[sealed]).
   - Reporting noise closes about half of that gap.
 - **The spread grows over the school year.** P8 is "absent, out of reach" (0/9).
   - P8a .898 (SD .005; band .85–.89). P8b, r(pre, gain), is .335 (SD .047; band −.25 to .10).
@@ -91,9 +91,9 @@ The reviewer is asked to block this framing if any statistic below is in fact op
 - **Disclosed:** the null script's in-process run matched the wt500 base on every statistic except P11_within and P11_ratio, a near-zero regression (.0017). BLAS-thread nondeterminism is to be ruled out before the regression is written.
 
 ## C. Harness correction for G1, separate item (correction rule: prompted by G1's failure, applies from now on, earlier verdicts stand)
-- **What changes.** G1, G4_wa and G4_map read goal scores with reporting noise N(0, SD·√((1 − ρ)/ρ)), with ρ = .85 / .89 / .74 (PALS revised, verified in G1_reporting). Stream seed + 7760.
+- **What changes.** G1, G4_wa and G4_map read goal scores with reporting noise N(0, SD·√((1 − ρ)/ρ)), with ρ = [sealed] / [sealed] / .74 (PALS revised, verified in G1_reporting). Stream seed + 7760.
 - **Not changed:** WA gets no noise (no verified reliability; G4_wa reported both ways); the reading lag stays end-of-year until a literature note checks the source studies' lag.
-- **Effect on the base**, by the √ρ algebra on the 9-seed means: G1_map .324 → .299, G1_pav −.452 → −.389. G1 still fails.
+- **Effect on the base**, by the √ρ algebra on the 9-seed means: G1_map [sealed] → [sealed], G1_pav −[sealed] → −[sealed]. G1 still fails.
 - **Scope.** It applies to base and both arms alike, is reviewed on its own, and the verdict below is reported under both harness versions.
 
 ## New harness statistics (every run, base included)
@@ -139,7 +139,7 @@ The reviewer is asked to block this framing if any statistic below is in fact op
 - Standing is too stable to move goals without tying them to achievement. Hence the unit-level emphasis (context that the task changes), and `GOAL_FAIL` left as it is.
 
 **A4. G1 is implied by TL4 for any achievement-independent source.**
-- Drift calibrated to r = .60 gives G1_map +.240 (+.221 at PALS ρ) and G1_pav −.321 (−.276).
+- Drift calibrated to r = [sealed] gives G1_map [sealed] ([sealed] at PALS ρ) and G1_pav −[sealed] (−[sealed]).
 - The unit arm dilutes in the same way.
 - **Prediction: G1 stays just out** (map ≈ .22–.24 vs ≤ .21; pav ≈ −.28 to −.30 vs ≥ −.22). This does not test either arm.
 
@@ -177,7 +177,7 @@ The reviewer is asked to block this framing if any statistic below is in fact op
 
 **Registered predictions (not counted; each holds if its seeds 1–4 mean is in range).**
 - Teacher: (a) `TL1_obs` .55–.66; (b) within-class r(re-teach gain, prior level) > +.25; (c) between classes, r(class mean pre, re-teach weeks) < −.30; (h) P8b paired shift within ±2 base SDs (the within-class Matthew shape dominates).
-- Goals: (d) under C, G1_map .20–.26 and G1_pav −.33 to −.26 in both arms; (e) G4_wa and G4_map shrink by ×.75–.90 against base under C; (f) `TL_icc` ≥ .10 in the unit arm and < .03 in drift; (g) `TL4_wa` ≥ .95.
+- Goals: (d) under C, G1_map [sealed]–[sealed] and G1_pav −[sealed] to −[sealed] in both arms; (e) G4_wa and G4_map shrink by ×[sealed]–[sealed] against base under C; (f) `TL_icc` ≥ [sealed] in the unit arm and < .03 in drift; (g) `TL4_wa` ≥ .95.
 - A miss on (b) or (h) falsifies A2; a miss on (d) or (e) falsifies A4.
 
 **Verdict string.**
@@ -190,7 +190,7 @@ The reviewer is asked to block this framing if any statistic below is in fact op
 - **Carried IDs:** H1, P13, TF, AT3, AT4, EE1, IL3, KP-g, TG, TK, B2r, LF, N1, P3, S1; also P1 and C4 (C4S, passes 5/5).
 - **Harm:** a pattern passing on ≤ 2 of 5 seeds. An edge-sitting pattern is harmed by a paired shift of more than two base SDs toward its edge:
   - **P2_achievement** .786 (SD .015; edge .80). Pacing per class × domain shares class effects across subjects, so the predicted shift is up.
-  - **P1_share** 1.018 (SD .032; edge 1.05).
+  - **P1_share** [sealed] (SD [sealed]; edge [sealed]).
 - **Routes to watch.**
   - P13 .172 (≤ .35): a re-teach just before day 180 resets `last_prac`, so summer loss is predicted to rise.
   - TK and EE1: refutation follows `current_comp`.

@@ -5,7 +5,7 @@ Recorded 24 Nov 2026. Decided by the maintainer (David), who approved the change
 change.
 
 **Why.** The fast tier reads its 41 fast targets on one seed of a 500-learner world. Three times on 24 Nov a target
-fell outside its band by a hair (`P8_pre_post` .8917 against an upper edge of .89; `AT5_d` -.022 against a lower edge
+fell outside its band by a hair (`P8_pre_post` [sealed] against an upper edge of [sealed]; `AT5_d` [sealed] against a lower edge
 of -.02), and each time it could not be told whether the change had moved the statistic or the seed had. One seed
 cannot answer that, so the check needs the size of the seed noise beside each target.
 
@@ -34,10 +34,10 @@ cannot answer that, so the check needs the size of the seed noise beside each ta
 BASE, IDENTITY and PLANTS are unchanged. No band, target or plant is removed or widened.
 
 **What the SDs showed.** On the release base (digest 86d19a688bb91113) the seed SDs are large beside some bands. Over
-the 16 seeds, `AT5_d` (band [-.02, .15]) has mean .025 and SD .119 and lies outside its band on 6 of 16 seeds;
-`P8_pre_post` (band [.85, .89]) has SD .014 and is outside on 3 of 16; `C4S_bottom` 3 of 16; 11 other targets on one
+the 16 seeds, `AT5_d` (band [[sealed], [sealed]]) has mean [sealed] and SD [sealed] and lies outside its band on 6 of 16 seeds;
+`P8_pre_post` (band [[sealed], [sealed]]) has SD [sealed] and is outside on 3 of 16; `C4S_bottom` 3 of 16; 11 other targets on one
 or two seeds. Seed 0, the check's own seed, happens to pass all 41. So a hair's miss on these targets is expected from
-the seed alone, and for `AT5_d` in particular the fast tier now fails only a value below about -.26: on that target
+the seed alone, and for `AT5_d` in particular the fast tier now fails only a value below about [sealed]: on that target
 the fast world can say little, and the full-size reading is what decides.
 
 **Checks.** On the release base the fast tier passes with no near miss (RULE 366 of 366, IDENTITY 376 of 376 exact,

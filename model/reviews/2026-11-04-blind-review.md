@@ -20,7 +20,7 @@ or ledger row was changed.
 **On the evidence.** PROCESS 24 tells a study to state an assumption when a source does not establish a fact, to
 label its result conditional, and to report how sensitive the result is. The `assumptions:` field puts that into the
 records: an entry needs a field, an assumption and a sensitivity; `conditional_keys()` lists the rows that rest on
-assumptions; and only estimand fields qualify. That is a careful reading of PROCESS 24. The IL1_d1 reliability
+assumptions; and only estimand fields qualify. That is a careful reading of PROCESS [sealed] The IL1_d1 reliability
 assumption is harmless. Test error shrinks an expected d toward zero but cannot flip its sign, and the band is now
 sign-only. The LF_rt record has two defects:
 
@@ -29,7 +29,7 @@ sign-only. The LF_rt record has two defects:
    plateau in children means a model that keeps speeding up is the wrong one, and that model passes `LF_rt < 0`. That
    is a false pass. The live risk is the false pass, because the base reads -.16 to -.19 on every spent seed. The
    adversary review makes the same point about strategy change and speed-accuracy trade-offs.
-2. **PROCESS 24's two preconditions do not hold for LF_rt's population.**
+[sealed] **PROCESS 24's two preconditions do not hold for LF_rt's population.**
    - PROCESS 24 applies when a fact "is not in the report". Here the fact was not *read*: the record cites only the
      abstracts of Logan 1988 and Rickard 1997. Their full texts very probably state their samples. I expect adults,
      usually undergraduates, but I did not verify this. If they do, the field is established: it is an OFF-age
@@ -142,7 +142,7 @@ is not:
 **The honest treatment.** Keep the clause out of the verdict, as the blind K49 ruling would have, but on these terms:
 - route it to David as a pattern-definition change, and re-log it as a role event without `parameter_only`;
 - at the next registration, print the counterfactual: IL1 fails 0/5 on spent seeds under the registered clause;
-- report `IL1_d30 - IL1_d1` every run, with its sign against the source's .42 and .79;
+- report `IL1_d30 - IL1_d1` every run, with its sign against the source's [sealed] and [sealed];
 - credit IL1, and let it act as a carried pattern, only after it passes on unspent seeds;
 - run a null check of the reduced rule before it counts.
 

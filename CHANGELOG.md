@@ -132,6 +132,13 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Changed
 
+- Held-out bands, target values and registry records are read from a private file (D0068;
+  `model/reviews/2026-12-06-band-review-sealed-bands.md`): `model/sealed_bands.py` reads the file named by
+  `LEARNERSIM_SEALED_BANDS`; without it a held-out band is absent and a check on it reads `SEALED` (no verdict), counted
+  apart in each verdict line. 1,044 Python entries, 110 registry records and 123 code literals left 52 files; other
+  files' held-out values are masked in place. `tools/seal_bands.py --check` joins the contributor checks; the
+  `check_sealed_values.py` baseline shrinks from 8,920 hits to 1,323. The fast tier's reference changes only its
+  verdict lines. Every held-out band was public here from 29 Nov 2026 until this change (disclosed, not replaced).
 - Bands re-derived as prediction intervals for fourteen rows (D0067;
   `model/reviews/2026-12-06-band-review-prediction-intervals.md`): BF1_context, G1R_map, G1R_pap, G1R_pav, G1_pap,
   G1_pav, LD_low, RE1, RE2, PH_intrusive, PH_supportive, P2_achievement and V8E_r_effort_pre take the source's

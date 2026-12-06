@@ -18,9 +18,9 @@ computed here from source numbers. Nothing about the simulator was sent outside.
 
 | # | Row(s) | Band now | Verdict | Age-appropriate basis |
 |---|---|---|---|---|
-| 1 | `LC_rho` | −.20 to .20 | **RE-STATE to +.21 to +.47** | İlhan et al. 2020, TIMSS 2015 Grade 4 (FULL); TIMSS 2007 report (FULL) |
-| 2 | `N2_overall`, `N2_bottom` | −.40 to −.10; ≥ −.05 | **REPORT-ONLY** | Juvonen & Murdock 1995, Grades 4, 6 and 8 (SECONDARY): the norm the band relies on is reversed at Grade 4 |
-| 3 | `M4_density` | .03 to .29 | **STANDS** | Shin 2023, Grades 5–6 academic help network, density .07 / .06 (FULL) |
+| 1 | `LC_rho` | −[sealed] to [sealed] | **RE-STATE to [sealed] to [sealed]** | İlhan et al. 2020, TIMSS 2015 Grade 4 (FULL); TIMSS 2007 report (FULL) |
+| 2 | `N2_overall`, `N2_bottom` | −[sealed] to −[sealed]; ≥ −[sealed] | **REPORT-ONLY** | Juvonen & Murdock 1995, Grades 4, 6 and 8 (SECONDARY): the norm the band relies on is reversed at Grade 4 |
+| 3 | `M4_density` | [sealed] to [sealed] | **STANDS** | Shin 2023, Grades 5–6 academic help network, density .07 / .06 (FULL) |
 | 4 | `KPb_before`, `KPbT_*`, `KPc_l1`, `KPc_ratio` | Bao & Redish model densities | **REPORT-ONLY** | no FCI model analysis below university; diSessa et al. 2004 (REPO, FULL in audit) |
 | 5 | `H1_bottom/top` and `_1101b` | .05–.20; .18–.40 | **RE-STATE to the sign only (top > bottom); levels report-only** | Puustinen 1998, Grades 2 and 4 (ABS); Marchand & Skinner 2007, Grades 3–6 (REPO, ABS) |
 | 6 | `RE4_r` | .55 to .80 (latent) | **STANDS** (lower half expected) | Niemivirta et al. 2024, Grades 1–3 (FULL); Trzesniewski et al. 2003 (ABS); Wigfield et al. 1997 (ABS) |
@@ -28,13 +28,13 @@ computed here from source numbers. Nothing about the simulator was sent outside.
 | 8 | `V8F_TE3_effort_given_sc` | .015 to .21 | **REPORT-ONLY** | no source below 14; at age 10 self-concept and value are more collinear (K42 citing K39 EY1), which shrinks a given-self-concept slope by an amount no source sizes |
 | 9 | `RE4_coef` | .35 to .65 | **REPORT-ONLY** | one derived figure at ages 11–12 (K14); the floor is a judgement (K14 l. 330) |
 | 10 | `M4_isolates` | .02 to .10 | **REPORT-ONLY** | no age source reports isolates; the harness counts any help event, not nominations |
-| 11 | `G3_pap` | −.10 to .10 | **STANDS** (weak) | null band; no age source either way |
+| 11 | `G3_pap` | −[sealed] to [sealed] | **STANDS** (weak) | null band; no age source either way |
 | 12 | `G3_value` | −.35 to −.12 | **REPORT-ONLY** | no gaming study below 12 found; restricted range of liking at ages 7–9 points to a weaker r |
-| 13 | `Z1_answer_test`, `Z1_hint_test` | −.10 to −.02; −.03 to .03 | **REPORT-ONLY** | no generative-AI or answer-tool trial at ages 8–11 found; forces of opposite sign (K36) |
+| 13 | `Z1_answer_test`, `Z1_hint_test` | −[sealed] to −[sealed]; −[sealed] to [sealed] | **REPORT-ONLY** | no generative-AI or answer-tool trial at ages 8–11 found; forces of opposite sign (K36) |
 
 ## Row by row
 
-### 1. LC_rho: RE-STATE from (−.20, .20) to (+.21, +.47)
+### [sealed] LC_rho: RE-STATE from (−[sealed], [sealed]) to ([sealed], [sealed])
 
 **Harness.** `lc_levels`: each item's first-attempt logit difficulty, −log((c + .5)/(n − c + .5)), over items with
 n ≥ 30 attempts. The statistic is the Spearman correlation with `item_level`, so a positive value means
@@ -82,7 +82,7 @@ is reversed in the only age-graded source found. A leaderboard at Grade 4 then h
 gain is as plausible as the −.10 to −.40 drop. No leaderboard experiment at ages 8–11 was found. Keep the
 values as report-only. A band would need a primary-school leaderboard or public-effort experiment.
 
-### 3. M4_density: STANDS
+### [sealed] M4_density: STANDS
 
 **Harness.** `m4_help_network`: year-2 help edges (helper, asker), deduplicated. Density per class is
 ties / (n(n − 1)), averaged over classes. Any help event counts as a tie.
@@ -176,7 +176,7 @@ slope therefore shrinks by an unsized amount, possibly below .015. Report it onl
 
 ## Where age moves the band most
 
-1. **LC_rho**: from a null to a clearly positive band (+.21 to +.47) at Grade 4.
+[sealed] **LC_rho**: from a null to a clearly positive band ([sealed] to [sealed]) at Grade [sealed]
 2. **N2**: the band's negative sign rests on an adolescent norm that the Grade 4 evidence reverses.
 3. **H1**: the levels probably rise at 9–10 (help seeking declines from Grade 3 to 6). Only the gradient
    carries over.

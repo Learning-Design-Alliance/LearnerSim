@@ -82,8 +82,8 @@
      "arm": 0.10360999462853544
     },
     "AT3_quit": {
-     "base": -0.14763557908141345,
-     "arm": -0.15016625502350658
+     "base": null,
+     "arm": null
     },
     "V8E2_EVC3_value_quit": {
      "base": -0.18467331461899666,
@@ -96,14 +96,14 @@
    "AT1_d": {
     "role": "held-out",
     "band": [
-     0.6,
-     1.3
+     null,
+     null
     ],
-    "base": 1.669318059965806,
-    "base_se": 0.012039003727040164,
-    "arm": 1.6601238424322164,
-    "arm_se": 0.010796326277464203,
-    "change": -0.00919421753358951,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -116,14 +116,14 @@
    "AT3_beta": {
     "role": "held-out",
     "band": [
-     0.05,
-     0.3
+     null,
+     null
     ],
-    "base": 0.1308056897905634,
-    "base_se": 0.007332144660179947,
-    "arm": 0.1505602053917775,
-    "arm_se": 0.0068123873839803905,
-    "change": 0.019754515601214107,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -136,14 +136,14 @@
    "AT3_quit": {
     "role": "held-out",
     "band": [
-     -0.4,
-     -0.1
+     null,
+     null
     ],
-    "base": -0.1584832901664696,
-    "base_se": 0.005653168766663257,
-    "arm": -0.14913452332666774,
-    "arm_se": 0.004951819904339198,
-    "change": 0.009348766839801848,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -156,14 +156,14 @@
    "AT4_r": {
     "role": "held-out",
     "band": [
-     0.0,
-     Infinity
+     null,
+     null
     ],
-    "base": 0.08216023645326127,
-    "base_se": 0.005759369404086052,
-    "arm": 0.09411929844229687,
-    "arm_se": 0.005473724568614108,
-    "change": 0.011959061989035596,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -176,14 +176,14 @@
    "AT5_d": {
     "role": "held-out",
     "band": [
-     -0.02,
-     0.15
+     null,
+     null
     ],
-    "base": 0.01478211581103477,
-    "base_se": 0.022231529430312907,
-    "arm": 0.029927667182146973,
-    "arm_se": 0.022152322788616483,
-    "change": 0.015145551371112202,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -196,14 +196,14 @@
    "B1_test": {
     "role": "held-out",
     "band": [
-     0.05,
-     0.3
+     null,
+     null
     ],
-    "base": 0.3524229424262924,
-    "base_se": 0.009970760873150223,
-    "arm": 0.35544735273569583,
-    "arm_se": 0.007861740019409357,
-    "change": 0.0030244103094034247,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -228,14 +228,14 @@
    "D1_interactivity": {
     "role": "held-out",
     "band": [
-     0.0,
-     0.15
+     null,
+     null
     ],
-    "base": 0.4209921426591297,
-    "base_se": 0.004554203182042744,
-    "arm": 0.42167297218420136,
-    "arm_se": 0.004227163291835502,
-    "change": 0.0006808295250716467,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -248,14 +248,14 @@
    "D1_trap": {
     "role": "held-out",
     "band": [
-     0.1,
-     0.4
+     null,
+     null
     ],
-    "base": 0.15473399035105448,
-    "base_se": 0.003955154602258351,
-    "arm": 0.15142092068859653,
-    "arm_se": 0.003931519489262128,
-    "change": -0.0033130696624579514,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -370,14 +370,14 @@
    "G2_partial": {
     "role": "held-out",
     "band": [
-     -0.55,
-     -0.09
+     null,
+     null
     ],
-    "base": -0.14023879383888463,
-    "base_se": 0.008220052057354611,
-    "arm": -0.13469914960747278,
-    "arm_se": 0.006521514828554064,
-    "change": 0.005539644231411844,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -410,14 +410,14 @@
    "G3_pap": {
     "role": "held-out",
     "band": [
-     -0.1,
-     0.1
+     null,
+     null
     ],
-    "base": -0.007734351045939622,
-    "base_se": 0.009916682429041038,
-    "arm": -0.006014462247440878,
-    "arm_se": 0.010865792676087336,
-    "change": 0.0017198887984987447,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -430,14 +430,14 @@
    "G4_map": {
     "role": "held-out",
     "band": [
-     -0.28,
-     -0.06
+     null,
+     null
     ],
-    "base": -0.11470887770740978,
-    "base_se": 0.008994062465469799,
-    "arm": -0.11534824417883105,
-    "arm_se": 0.008832339954570854,
-    "change": -0.0006393664714212655,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -450,14 +450,14 @@
    "G4_skip": {
     "role": "held-out",
     "band": [
-     -0.35,
-     -0.1
+     null,
+     null
     ],
-    "base": -0.3825627911146324,
-    "base_se": 0.005033170806082127,
-    "arm": -0.39981608497174653,
-    "arm_se": 0.005686061227886921,
-    "change": -0.01725329385711416,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -470,14 +470,14 @@
    "G4_wa": {
     "role": "held-out",
     "band": [
-     0.08,
-     0.3
+     null,
+     null
     ],
-    "base": 0.11933678503044609,
-    "base_se": 0.010141138132819734,
-    "arm": 0.11898674681682504,
-    "arm_se": 0.009727808000372058,
-    "change": -0.00035003821362104837,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -510,14 +510,14 @@
    "H1_bottom_1101b": {
     "role": "held-out",
     "band": [
-     0.05,
-     0.2
+     null,
+     null
     ],
-    "base": 0.15913183013510224,
-    "base_se": 0.00240752517365842,
-    "arm": 0.1546150026537479,
-    "arm_se": 0.001521506869329636,
-    "change": -0.004516827481354346,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -550,14 +550,14 @@
    "H1_top_1101b": {
     "role": "held-out",
     "band": [
-     0.18,
-     0.4
+     null,
+     null
     ],
-    "base": 0.12340266810749767,
-    "base_se": 0.0013971814732008686,
-    "arm": 0.12318733671251555,
-    "arm_se": 0.0018789820026052862,
-    "change": -0.00021533139498211562,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -570,14 +570,14 @@
    "IL1_d1": {
     "role": "held-out",
     "band": [
-     0.51,
-     1.91
+     null,
+     null
     ],
-    "base": 0.23639179358443935,
-    "base_se": 0.022321447185928118,
-    "arm": 0.23146999678670963,
-    "arm_se": 0.024980924697178233,
-    "change": -0.004921796797729722,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -590,14 +590,14 @@
    "KPa_intuitive": {
     "role": "held-out",
     "band": [
-     0.6,
-     Infinity
+     null,
+     null
     ],
-    "base": 0.7906723028616988,
-    "base_se": 0.0026058369755083844,
-    "arm": 0.790305451000376,
-    "arm_se": 0.0021788765696481244,
-    "change": -0.00036685186132279224,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -610,14 +610,14 @@
    "KPg_gap": {
     "role": "held-out",
     "band": [
-     0.15,
-     Infinity
+     null,
+     null
     ],
-    "base": 0.3689957407407407,
-    "base_se": 0.001769131840518321,
-    "arm": 0.3710281313131313,
-    "arm_se": 0.002294898102681793,
-    "change": 0.0020323905723905744,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -630,14 +630,14 @@
    "LA_diff": {
     "role": "held-out",
     "band": [
-     0.27,
-     0.77
+     null,
+     null
     ],
-    "base": 0.8362060137875401,
-    "base_se": 0.008567755138179443,
-    "arm": 0.8225005320901074,
-    "arm_se": 0.014217582129060024,
-    "change": -0.013705481697432687,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -650,14 +650,14 @@
    "LA_r": {
     "role": "held-out",
     "band": [
-     0.9,
-     Infinity
+     null,
+     null
     ],
-    "base": 1.0094459696721443,
-    "base_se": 0.002169067038815706,
-    "arm": 1.0074996039219557,
-    "arm_se": 0.0018164566487314034,
-    "change": -0.0019463657501885834,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -670,14 +670,14 @@
    "LC_rho": {
     "role": "held-out",
     "band": [
-     -0.2,
-     0.2
+     null,
+     null
     ],
-    "base": 0.6482355577434242,
-    "base_se": 0.0034788299240823485,
-    "arm": 0.6528983530405492,
-    "arm_se": 0.0035791201824308294,
-    "change": 0.004662795297124989,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -690,14 +690,14 @@
    "LF_rt": {
     "role": "held-out",
     "band": [
-     -Infinity,
-     -0.1
+     null,
+     null
     ],
-    "base": -0.17422435581684112,
-    "base_se": 0.003573470722231783,
-    "arm": -0.17582687139511108,
-    "arm_se": 0.003696671862450824,
-    "change": -0.0016025155782699585,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -710,14 +710,14 @@
    "M4_density": {
     "role": "held-out",
     "band": [
-     0.03,
-     0.29
+     null,
+     null
     ],
-    "base": 0.1497361111111111,
-    "base_se": 0.0012171629998383887,
-    "arm": 0.1498972222222222,
-    "arm_se": 0.0012456512143749518,
-    "change": 0.00016111111111111187,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -730,14 +730,14 @@
    "N2_bottom": {
     "role": "held-out",
     "band": [
-     -0.05,
-     Infinity
+     null,
+     null
     ],
-    "base": -0.025925732773730014,
-    "base_se": 0.01393239753580817,
-    "arm": -0.015398360053248416,
-    "arm_se": 0.015679145194280684,
-    "change": 0.010527372720481598,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -750,14 +750,14 @@
    "NWa_r": {
     "role": "held-out",
     "band": [
-     0.15,
-     0.35
+     null,
+     null
     ],
-    "base": 0.6019265387260881,
-    "base_se": 0.00546262810687327,
-    "arm": 0.6055334490792511,
-    "arm_se": 0.010474414285283638,
-    "change": 0.003606910353162962,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -770,14 +770,14 @@
    "P10_spurt": {
     "role": "held-out",
     "band": [
-     0.05,
-     Infinity
+     null,
+     null
     ],
-    "base": 0.010224131373183594,
-    "base_se": 0.0020132361796775964,
-    "arm": 0.008312153215133835,
-    "arm_se": 0.0009859503420548683,
-    "change": -0.001911978158049759,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -790,14 +790,14 @@
    "P10_var_ratio": {
     "role": "held-out",
     "band": [
-     1.15,
-     Infinity
+     null,
+     null
     ],
-    "base": 1.0150682339324972,
-    "base_se": 0.004968812773285392,
-    "arm": 1.0176309707034779,
-    "arm_se": 0.005130543698704018,
-    "change": 0.0025627367709806226,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -830,14 +830,14 @@
    "P1_gain_1101b": {
     "role": "held-out",
     "band": [
-     0.02,
-     0.1
+     null,
+     null
     ],
-    "base": 0.043090587818467405,
-    "base_se": 0.0014271053701495836,
-    "arm": 0.04767816960879027,
-    "arm_se": 0.0017700656651518734,
-    "change": 0.004587581790322863,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -850,14 +850,14 @@
    "P1_share_1101b": {
     "role": "held-out",
     "band": [
-     0.85,
-     1.05
+     null,
+     null
     ],
-    "base": 0.9946993394726483,
-    "base_se": 0.003993451200297619,
-    "arm": 0.9787033136920542,
-    "arm_se": 0.00718951130033445,
-    "change": -0.015996025780594114,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -896,14 +896,14 @@
    "P3_d10": {
     "role": "held-out",
     "band": [
-     -0.1,
-     0.1
+     null,
+     null
     ],
-    "base": 0.00030365586366569994,
-    "base_se": 0.0071202523140186085,
-    "arm": -0.0006523918950180148,
-    "arm_se": 0.008940281721476562,
-    "change": -0.0009560477586837147,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -916,14 +916,14 @@
    "P4_expert": {
     "role": "held-out",
     "band": [
-     -0.8,
-     -0.1
+     null,
+     null
     ],
-    "base": -0.3859862971343583,
-    "base_se": 0.03576439110437868,
-    "arm": -0.3730326298006616,
-    "arm_se": 0.03408042107865061,
-    "change": 0.012953667333696683,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -936,14 +936,14 @@
    "P4_novice": {
     "role": "held-out",
     "band": [
-     0.2,
-     0.9
+     null,
+     null
     ],
-    "base": 0.05980850558573177,
-    "base_se": 0.024972531608941376,
-    "arm": 0.0701272014813459,
-    "arm_se": 0.019120321639169817,
-    "change": 0.010318695895614127,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -956,14 +956,14 @@
    "P7_level_ratio": {
     "role": "held-out",
     "band": [
-     0.55,
-     0.85
+     null,
+     null
     ],
-    "base": 0.957009068751789,
-    "base_se": 0.0022109056920704847,
-    "arm": 0.9592499186942881,
-    "arm_se": 0.00331722097553395,
-    "change": 0.002240849942499068,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -976,14 +976,14 @@
    "P8_pre_gain": {
     "role": "held-out",
     "band": [
-     -0.25,
-     0.1
+     null,
+     null
     ],
-    "base": 0.21249131131445168,
-    "base_se": 0.02072325225698879,
-    "arm": 0.23378729979709306,
-    "arm_se": 0.016461711143118493,
-    "change": 0.021295988482641387,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -996,14 +996,14 @@
    "P8_pre_post": {
     "role": "held-out",
     "band": [
-     0.85,
-     0.89
+     null,
+     null
     ],
-    "base": 0.8740214579501154,
-    "base_se": 0.0025890845519488045,
-    "arm": 0.877465718966319,
-    "arm_se": 0.0019174322729561028,
-    "change": 0.0034442610162035425,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -1040,14 +1040,14 @@
    "RF1_d": {
     "role": "held-out",
     "band": [
-     0.2,
-     0.6
+     null,
+     null
     ],
-    "base": 0.06263187924798116,
-    "base_se": 0.019262231713802105,
-    "arm": 0.06128324590766915,
-    "arm_se": 0.01841164698148859,
-    "change": -0.0013486333403120165,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -1080,14 +1080,14 @@
    "TF_ratio": {
     "role": "held-out",
     "band": [
-     1.8,
-     3.0
+     null,
+     null
     ],
-    "base": 2.0583925752858803,
-    "base_se": 0.053914944963051076,
-    "arm": 2.04265400550379,
-    "arm_se": 0.04148647740719562,
-    "change": -0.015738569782090206,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -1100,14 +1100,14 @@
    "TG_routine": {
     "role": "held-out",
     "band": [
-     -0.08,
-     0.08
+     null,
+     null
     ],
-    "base": -0.00890144230769232,
-    "base_se": 0.0035312041989455497,
-    "arm": -0.00861324786324788,
-    "arm_se": 0.004239330430905888,
-    "change": 0.0002881944444444399,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -1120,14 +1120,14 @@
    "TK_trap": {
     "role": "held-out",
     "band": [
-     1e-09,
-     Infinity
+     null,
+     null
     ],
-    "base": 0.1113826837538032,
-    "base_se": 0.0031626928126973776,
-    "arm": 0.11146630824551881,
-    "arm_se": 0.0029955608589912037,
-    "change": 8.362449171561703e-05,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -1420,14 +1420,14 @@
    "Z3_increase": {
     "role": "held-out",
     "band": [
-     0.03,
-     0.15
+     null,
+     null
     ],
-    "base": 0.014831312195157686,
-    "base_se": 0.000900156665081924,
-    "arm": 0.014108099773893901,
-    "arm_se": 0.0006679035041370787,
-    "change": -0.0007232124212637851,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -1440,14 +1440,14 @@
    "IAFM_theta_below_mastery": {
     "role": "held-out",
     "band": [
-     -Infinity,
-     1.109
+     null,
+     null
     ],
-    "base": -0.6222327725747661,
-    "base_se": 0.010162825075604693,
-    "arm": -0.6310870717975533,
-    "arm_se": 0.009647477911173114,
-    "change": -0.008854299222787243,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -1460,14 +1460,14 @@
    "IAFM_theta": {
     "role": "held-out",
     "band": [
-     0.158,
-     0.924
+     null,
+     null
     ],
-    "base": -0.6222327725747661,
-    "base_se": 0.010162825075604693,
-    "arm": -0.6310870717975533,
-    "arm_se": 0.009647477911173114,
-    "change": -0.008854299222787243,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -1480,14 +1480,14 @@
    "IAFM_delta_positive": {
     "role": "held-out",
     "band": [
-     0.005,
-     Infinity
+     null,
+     null
     ],
-    "base": 0.04466739660090149,
-    "base_se": 0.00033443348165887275,
-    "arm": 0.044287893629523,
-    "arm_se": 0.0005537882905857599,
-    "change": -0.0003795029713784953,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -1500,14 +1500,14 @@
    "IAFM_delta": {
     "role": "held-out",
     "band": [
-     0.033,
-     0.22
+     null,
+     null
     ],
-    "base": 0.04466739660090149,
-    "base_se": 0.00033443348165887275,
-    "arm": 0.044287893629523,
-    "arm_se": 0.0005537882905857599,
-    "change": -0.0003795029713784953,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -2029,8 +2029,8 @@
   "P0": {
    "named": {
     "LA_diff": {
-     "base": 0.786362352115391,
-     "arm": 0.7761716236699772
+     "base": null,
+     "arm": null
     },
     "LB_ratio": {
      "base": 1.8126372698090893,
@@ -2041,8 +2041,8 @@
      "arm": 0.19078087720042092
     },
     "P8_pre_post": {
-     "base": 0.8724865004165563,
-     "arm": 0.870148795359484
+     "base": null,
+     "arm": null
     },
     "G3_value": {
      "base": -0.387828425917695,
@@ -2055,14 +2055,14 @@
    "AT1_d": {
     "role": "held-out",
     "band": [
-     0.6,
-     1.3
+     null,
+     null
     ],
-    "base": 1.6601238424322164,
-    "base_se": 0.010796326277464203,
-    "arm": 1.6535860078889908,
-    "arm_se": 0.010624523025134523,
-    "change": -0.006537834543225651,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -2075,14 +2075,14 @@
    "AT3_beta": {
     "role": "held-out",
     "band": [
-     0.05,
-     0.3
+     null,
+     null
     ],
-    "base": 0.1505602053917775,
-    "base_se": 0.0068123873839803905,
-    "arm": 0.1605130743505307,
-    "arm_se": 0.008135208306061414,
-    "change": 0.009952868958753192,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -2095,14 +2095,14 @@
    "AT3_quit": {
     "role": "held-out",
     "band": [
-     -0.4,
-     -0.1
+     null,
+     null
     ],
-    "base": -0.14913452332666774,
-    "base_se": 0.004951819904339198,
-    "arm": -0.1552337028489369,
-    "arm_se": 0.007018685627254398,
-    "change": -0.006099179522269155,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -2115,14 +2115,14 @@
    "AT4_r": {
     "role": "held-out",
     "band": [
-     0.0,
-     Infinity
+     null,
+     null
     ],
-    "base": 0.09411929844229687,
-    "base_se": 0.005473724568614108,
-    "arm": 0.09627876536827995,
-    "arm_se": 0.00639916176121284,
-    "change": 0.0021594669259830807,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -2135,14 +2135,14 @@
    "AT5_d": {
     "role": "held-out",
     "band": [
-     -0.02,
-     0.15
+     null,
+     null
     ],
-    "base": 0.029927667182146973,
-    "base_se": 0.022152322788616483,
-    "arm": 0.02419894028732069,
-    "arm_se": 0.017949926675220374,
-    "change": -0.0057287268948262825,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -2155,14 +2155,14 @@
    "B1_test": {
     "role": "held-out",
     "band": [
-     0.05,
-     0.3
+     null,
+     null
     ],
-    "base": 0.35544735273569583,
-    "base_se": 0.007861740019409357,
-    "arm": 0.3569194449164181,
-    "arm_se": 0.009083759178082042,
-    "change": 0.001472092180722251,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -2187,14 +2187,14 @@
    "D1_interactivity": {
     "role": "held-out",
     "band": [
-     0.0,
-     0.15
+     null,
+     null
     ],
-    "base": 0.42167297218420136,
-    "base_se": 0.004227163291835502,
-    "arm": 0.4206313350557707,
-    "arm_se": 0.004677096629980136,
-    "change": -0.0010416371284306392,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -2207,14 +2207,14 @@
    "D1_trap": {
     "role": "held-out",
     "band": [
-     0.1,
-     0.4
+     null,
+     null
     ],
-    "base": 0.15142092068859653,
-    "base_se": 0.003931519489262128,
-    "arm": 0.1507819722880725,
-    "arm_se": 0.003980105448432791,
-    "change": -0.0006389484005240309,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -2329,14 +2329,14 @@
    "G2_partial": {
     "role": "held-out",
     "band": [
-     -0.55,
-     -0.09
+     null,
+     null
     ],
-    "base": -0.13469914960747278,
-    "base_se": 0.006521514828554064,
-    "arm": -0.1377321867354214,
-    "arm_se": 0.0052039785484324416,
-    "change": -0.0030330371279486124,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -2369,14 +2369,14 @@
    "G3_pap": {
     "role": "held-out",
     "band": [
-     -0.1,
-     0.1
+     null,
+     null
     ],
-    "base": -0.006014462247440878,
-    "base_se": 0.010865792676087336,
-    "arm": -0.011931184273268983,
-    "arm_se": 0.010323664980405692,
-    "change": -0.005916722025828105,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -2389,14 +2389,14 @@
    "G4_map": {
     "role": "held-out",
     "band": [
-     -0.28,
-     -0.06
+     null,
+     null
     ],
-    "base": -0.11534824417883105,
-    "base_se": 0.008832339954570854,
-    "arm": -0.11694014596683977,
-    "arm_se": 0.00874416021457062,
-    "change": -0.0015919017880087205,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -2409,14 +2409,14 @@
    "G4_skip": {
     "role": "held-out",
     "band": [
-     -0.35,
-     -0.1
+     null,
+     null
     ],
-    "base": -0.39981608497174653,
-    "base_se": 0.005686061227886921,
-    "arm": -0.3918798726282545,
-    "arm_se": 0.006604905348565041,
-    "change": 0.00793621234349201,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -2429,14 +2429,14 @@
    "G4_wa": {
     "role": "held-out",
     "band": [
-     0.08,
-     0.3
+     null,
+     null
     ],
-    "base": 0.11898674681682504,
-    "base_se": 0.009727808000372058,
-    "arm": 0.12310633733333516,
-    "arm_se": 0.008746131168713507,
-    "change": 0.004119590516510119,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -2469,14 +2469,14 @@
    "H1_bottom_1101b": {
     "role": "held-out",
     "band": [
-     0.05,
-     0.2
+     null,
+     null
     ],
-    "base": 0.1546150026537479,
-    "base_se": 0.001521506869329636,
-    "arm": 0.15710235553807114,
-    "arm_se": 0.002291669487417361,
-    "change": 0.0024873528843232517,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -2509,14 +2509,14 @@
    "H1_top_1101b": {
     "role": "held-out",
     "band": [
-     0.18,
-     0.4
+     null,
+     null
     ],
-    "base": 0.12318733671251555,
-    "base_se": 0.0018789820026052862,
-    "arm": 0.12189942615018809,
-    "arm_se": 0.0015194615524716476,
-    "change": -0.0012879105623274656,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -2529,14 +2529,14 @@
    "IL1_d1": {
     "role": "held-out",
     "band": [
-     0.51,
-     1.91
+     null,
+     null
     ],
-    "base": 0.23146999678670963,
-    "base_se": 0.024980924697178233,
-    "arm": 0.2454186142421802,
-    "arm_se": 0.023819838551164756,
-    "change": 0.013948617455470574,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -2549,14 +2549,14 @@
    "KPa_intuitive": {
     "role": "held-out",
     "band": [
-     0.6,
-     Infinity
+     null,
+     null
     ],
-    "base": 0.790305451000376,
-    "base_se": 0.0021788765696481244,
-    "arm": 0.7870039182814261,
-    "arm_se": 0.0017979534879942844,
-    "change": -0.00330153271894984,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -2569,14 +2569,14 @@
    "KPg_gap": {
     "role": "held-out",
     "band": [
-     0.15,
-     Infinity
+     null,
+     null
     ],
-    "base": 0.3710281313131313,
-    "base_se": 0.002294898102681793,
-    "arm": 0.369616531986532,
-    "arm_se": 0.001985940595929728,
-    "change": -0.0014115993265992888,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -2589,14 +2589,14 @@
    "LA_diff": {
     "role": "held-out",
     "band": [
-     0.27,
-     0.77
+     null,
+     null
     ],
-    "base": 0.8225005320901074,
-    "base_se": 0.014217582129060024,
-    "arm": 0.8027771339647393,
-    "arm_se": 0.010513714087535793,
-    "change": -0.019723398125368163,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -2609,14 +2609,14 @@
    "LA_r": {
     "role": "held-out",
     "band": [
-     0.9,
-     Infinity
+     null,
+     null
     ],
-    "base": 1.0074996039219557,
-    "base_se": 0.0018164566487314034,
-    "arm": 1.0041817038977179,
-    "arm_se": 0.0027794771647739057,
-    "change": -0.0033179000242378187,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -2629,14 +2629,14 @@
    "LC_rho": {
     "role": "held-out",
     "band": [
-     -0.2,
-     0.2
+     null,
+     null
     ],
-    "base": 0.6528983530405492,
-    "base_se": 0.0035791201824308294,
-    "arm": 0.6525242544851757,
-    "arm_se": 0.003577634312192519,
-    "change": -0.00037409855537351433,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -2649,14 +2649,14 @@
    "LF_rt": {
     "role": "held-out",
     "band": [
-     -Infinity,
-     -0.1
+     null,
+     null
     ],
-    "base": -0.17582687139511108,
-    "base_se": 0.003696671862450824,
-    "arm": -0.17577094137668609,
-    "arm_se": 0.0034499220971334434,
-    "change": 5.5930018424993344e-05,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -2669,14 +2669,14 @@
    "M4_density": {
     "role": "held-out",
     "band": [
-     0.03,
-     0.29
+     null,
+     null
     ],
-    "base": 0.1498972222222222,
-    "base_se": 0.0012456512143749518,
-    "arm": 0.14985833333333334,
-    "arm_se": 0.0012730013383368507,
-    "change": -3.88888888888661e-05,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -2689,14 +2689,14 @@
    "N2_bottom": {
     "role": "held-out",
     "band": [
-     -0.05,
-     Infinity
+     null,
+     null
     ],
-    "base": -0.015398360053248416,
-    "base_se": 0.015679145194280684,
-    "arm": -0.010080433024999835,
-    "arm_se": 0.019375733411016418,
-    "change": 0.005317927028248581,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -2709,14 +2709,14 @@
    "NWa_r": {
     "role": "held-out",
     "band": [
-     0.15,
-     0.35
+     null,
+     null
     ],
-    "base": 0.6055334490792511,
-    "base_se": 0.010474414285283638,
-    "arm": 0.5989352499850289,
-    "arm_se": 0.007414153515841368,
-    "change": -0.006598199094222212,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -2729,14 +2729,14 @@
    "P10_spurt": {
     "role": "held-out",
     "band": [
-     0.05,
-     Infinity
+     null,
+     null
     ],
-    "base": 0.008312153215133835,
-    "base_se": 0.0009859503420548683,
-    "arm": 0.007306866491562226,
-    "arm_se": 0.0022338202257925627,
-    "change": -0.001005286723571609,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -2749,14 +2749,14 @@
    "P10_var_ratio": {
     "role": "held-out",
     "band": [
-     1.15,
-     Infinity
+     null,
+     null
     ],
-    "base": 1.0176309707034779,
-    "base_se": 0.005130543698704018,
-    "arm": 1.0132625046692407,
-    "arm_se": 0.005339516652268466,
-    "change": -0.004368466034237128,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -2789,14 +2789,14 @@
    "P1_gain_1101b": {
     "role": "held-out",
     "band": [
-     0.02,
-     0.1
+     null,
+     null
     ],
-    "base": 0.04767816960879027,
-    "base_se": 0.0017700656651518734,
-    "arm": 0.04979794607816481,
-    "arm_se": 0.002641090970455232,
-    "change": 0.002119776469374543,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -2809,14 +2809,14 @@
    "P1_share_1101b": {
     "role": "held-out",
     "band": [
-     0.85,
-     1.05
+     null,
+     null
     ],
-    "base": 0.9787033136920542,
-    "base_se": 0.00718951130033445,
-    "arm": 0.9899372741302077,
-    "arm_se": 0.002945401284862347,
-    "change": 0.0112339604381535,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -2855,14 +2855,14 @@
    "P3_d10": {
     "role": "held-out",
     "band": [
-     -0.1,
-     0.1
+     null,
+     null
     ],
-    "base": -0.0006523918950180148,
-    "base_se": 0.008940281721476562,
-    "arm": -0.002249551453846722,
-    "arm_se": 0.005582501418938326,
-    "change": -0.0015971595588287074,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -2875,14 +2875,14 @@
    "P4_expert": {
     "role": "held-out",
     "band": [
-     -0.8,
-     -0.1
+     null,
+     null
     ],
-    "base": -0.3730326298006616,
-    "base_se": 0.03408042107865061,
-    "arm": -0.35538230678467475,
-    "arm_se": 0.032090607792591236,
-    "change": 0.017650323015986846,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -2895,14 +2895,14 @@
    "P4_novice": {
     "role": "held-out",
     "band": [
-     0.2,
-     0.9
+     null,
+     null
     ],
-    "base": 0.0701272014813459,
-    "base_se": 0.019120321639169817,
-    "arm": 0.0905024819763188,
-    "arm_se": 0.026642526617884715,
-    "change": 0.020375280494972905,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -2915,14 +2915,14 @@
    "P7_level_ratio": {
     "role": "held-out",
     "band": [
-     0.55,
-     0.85
+     null,
+     null
     ],
-    "base": 0.9592499186942881,
-    "base_se": 0.00331722097553395,
-    "arm": 0.9622069889879322,
-    "arm_se": 0.002286330735760564,
-    "change": 0.002957070293644115,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -2935,14 +2935,14 @@
    "P8_pre_gain": {
     "role": "held-out",
     "band": [
-     -0.25,
-     0.1
+     null,
+     null
     ],
-    "base": 0.23378729979709306,
-    "base_se": 0.016461711143118493,
-    "arm": 0.23469025613013034,
-    "arm_se": 0.020428239679303607,
-    "change": 0.0009029563330372747,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": false,
     "arm_in": false,
@@ -2955,14 +2955,14 @@
    "P8_pre_post": {
     "role": "held-out",
     "band": [
-     0.85,
-     0.89
+     null,
+     null
     ],
-    "base": 0.877465718966319,
-    "base_se": 0.0019174322729561028,
-    "arm": 0.8774086521747885,
-    "arm_se": 0.0017956098533551223,
-    "change": -5.7066791530502314e-05,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -2999,14 +2999,14 @@
    "RF1_d": {
     "role": "held-out",
     "band": [
-     0.2,
-     0.6
+     null,
+     null
     ],
-    "base": 0.06128324590766915,
-    "base_se": 0.01841164698148859,
-    "arm": 0.05411817383162224,
-    "arm_se": 0.012019524453012086,
-    "change": -0.007165072076046906,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -3039,14 +3039,14 @@
    "TF_ratio": {
     "role": "held-out",
     "band": [
-     1.8,
-     3.0
+     null,
+     null
     ],
-    "base": 2.04265400550379,
-    "base_se": 0.04148647740719562,
-    "arm": 2.0381604908772664,
-    "arm_se": 0.043848778373509256,
-    "change": -0.004493514626523698,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -3059,14 +3059,14 @@
    "TG_routine": {
     "role": "held-out",
     "band": [
-     -0.08,
-     0.08
+     null,
+     null
     ],
-    "base": -0.00861324786324788,
-    "base_se": 0.004239330430905888,
-    "arm": -0.00834642094017094,
-    "arm_se": 0.0018457560325146902,
-    "change": 0.0002668269230769408,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -3079,14 +3079,14 @@
    "TK_trap": {
     "role": "held-out",
     "band": [
-     1e-09,
-     Infinity
+     null,
+     null
     ],
-    "base": 0.11146630824551881,
-    "base_se": 0.0029955608589912037,
-    "arm": 0.11227212613562872,
-    "arm_se": 0.0036250776388202432,
-    "change": 0.0008058178901099028,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "+",
     "base_in": true,
     "arm_in": true,
@@ -3379,14 +3379,14 @@
    "Z3_increase": {
     "role": "held-out",
     "band": [
-     0.03,
-     0.15
+     null,
+     null
     ],
-    "base": 0.014108099773893901,
-    "base_se": 0.0006679035041370787,
-    "arm": 0.01340536640085208,
-    "arm_se": 0.0005391088999932533,
-    "change": -0.0007027333730418202,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -3399,14 +3399,14 @@
    "IAFM_theta_below_mastery": {
     "role": "held-out",
     "band": [
-     -Infinity,
-     1.109
+     null,
+     null
     ],
-    "base": -0.6310870717975533,
-    "base_se": 0.009647477911173114,
-    "arm": -0.6321890037629763,
-    "arm_se": 0.009058838616005593,
-    "change": -0.0011019319654229642,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -3419,14 +3419,14 @@
    "IAFM_theta": {
     "role": "held-out",
     "band": [
-     0.158,
-     0.924
+     null,
+     null
     ],
-    "base": -0.6310870717975533,
-    "base_se": 0.009647477911173114,
-    "arm": -0.6321890037629763,
-    "arm_se": 0.009058838616005593,
-    "change": -0.0011019319654229642,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": false,
     "arm_in": false,
@@ -3439,14 +3439,14 @@
    "IAFM_delta_positive": {
     "role": "held-out",
     "band": [
-     0.005,
-     Infinity
+     null,
+     null
     ],
-    "base": 0.044287893629523,
-    "base_se": 0.0005537882905857599,
-    "arm": 0.04393076747019085,
-    "arm_se": 0.0006898331898600997,
-    "change": -0.0003571261593321509,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,
@@ -3459,14 +3459,14 @@
    "IAFM_delta": {
     "role": "held-out",
     "band": [
-     0.033,
-     0.22
+     null,
+     null
     ],
-    "base": 0.044287893629523,
-    "base_se": 0.0005537882905857599,
-    "arm": 0.04393076747019085,
-    "arm_se": 0.0006898331898600997,
-    "change": -0.0003571261593321509,
+    "base": null,
+    "base_se": null,
+    "arm": null,
+    "arm_se": null,
+    "change": null,
     "sign": "-",
     "base_in": true,
     "arm_in": true,

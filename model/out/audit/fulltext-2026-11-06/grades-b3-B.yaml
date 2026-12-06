@@ -51,7 +51,7 @@ N2_bottom:
     clause: low performers improve slightly when a leaderboard is introduced
     grade: hazy
     band_adequacy: admits-null
-    basis: "CI0/QUAL for what I could read: the NBER paper gives the leaderboard study one paragraph and reports only the decline of near-top students; the bottom-group improvement, its size and its interval sit in the QJE text I could not reach, and the abstract says only 'improved slightly'. Band [-0.05, inf] admits the no-effect value."
+    basis: "CI0/QUAL for what I could read: the NBER paper gives the leaderboard study one paragraph and reports only the decline of near-top students; the bottom-group improvement, its size and its interval sit in the QJE text I could not reach, and the abstract says only 'improved slightly'. Band [sealed, inf] admits the no-effect value."
     read_level: ABSTRACT
     source_locator: "NBER w20714 p. 7 (summary of leaderboard natural experiment); QJE leaderboard section and tables not read"
     blind: true
@@ -60,23 +60,23 @@ N2_overall:
     clause: Making an SAT-prep sign-up decision public to classmates lowers sign-up among non-honors high-school students.
     grade: firm
     band_adequacy: adequate
-    basis: "Randomised field experiment, 560 non-honors 11th graders; private 72% vs public 61% (p = .007); regression -0.108 (SE .040), -0.119, -0.123 with controls/FE. Interval implied excludes zero; age-appropriate; behavioural outcome."
+    basis: "Randomised field experiment, 560 non-honors 11th graders; private sealed vs public sealed (p = sealed); regression sealed (SE sealed), sealed, sealed with controls/FE. Interval implied excludes zero; age-appropriate; behavioural outcome."
     read_level: FULL
     source_locator: "NBER w20714 Section III.B, Figure 1 and Table 2 (columns 1-3); QJE not read, same experiment"
     blind: true
   size:
-    clause: The public-vs-private sign-up effect is between -0.4 and -0.1 (observed -0.11 absolute, about -15% relative).
+    clause: The public-vs-private sign-up effect is between sealed and sealed (observed sealed absolute, about sealed relative).
     grade: soft
     band_adequacy: adequate
-    basis: "Estimate -0.108 to -0.123, SE .04, so the 95% interval (about -.19 to -.03) runs past the band's -0.1 edge; direction secure, size known to about +/- .08. Single experiment, no replication (N). Band [-0.4, -0.1] excludes zero (adequate)."
+    basis: "Estimate sealed to sealed, SE sealed, so the sealed interval (about sealed to sealed) runs past the band's sealed edge; direction secure, size known to about +/- sealed. Single experiment, no replication (N). Band [sealed, sealed] excludes zero (adequate)."
     read_level: FULL
-    source_locator: "NBER w20714 Table 2 'Public treatment' -0.1083*** [0.040]; -0.1194; -0.1229; mean private sign-up 0.717"
+    source_locator: "NBER w20714 Table 2 'Public treatment' sealed*** [sealed]; sealed; sealed; mean private sign-up sealed"
     blind: true
   interaction:
-    clause: The decline is concentrated among prior top performers (about -40%) while weaker students improve.
+    clause: The decline is concentrated among prior top performers (about sealed) while weaker students improve.
     grade: hazy
     band_adequacy: no-band
-    basis: "Not the SAT experiment: this is the leaderboard natural experiment. I could read only a one-sentence summary ('large decline for students near the top'); the -40% figure, the improvement of weaker students and any interval are in the QJE text I could not read. Also the clause joins two studies' outcomes (sign-up decline vs platform performance)."
+    basis: "Not the SAT experiment: this is the leaderboard natural experiment. I could read only a one-sentence summary ('large decline for students near the top'); the sealed figure, the improvement of weaker students and any interval are in the QJE text I could not read. Also the clause joins two studies' outcomes (sign-up decline vs platform performance)."
     read_level: ABSTRACT
     source_locator: "NBER w20714 p. 7; the SAT result also has an honors split (non-honors -11 pp, honors none) which is not the top-vs-weaker split"
     blind: true

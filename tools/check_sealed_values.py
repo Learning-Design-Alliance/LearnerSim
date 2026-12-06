@@ -5,8 +5,10 @@ held-out name as a mapping key whose value holds a number. A number is a decimal
 exponent, a percentage, or an integer written as the key's value (KEY: 3, KEY=3); version strings, identifiers (D0047,
 R5) and dates are not. The check prints the path, the lines and the name; never the line or the value.
 
-Files that held such hits before this check (the band registry, which the model reads and has always been public;
-earlier reviews, pre-registrations and model outputs) are counted per (path, name) in checks/sealed-baseline.json. A
+Files that held such hits before this check are counted per (path, name) in checks/sealed-baseline.json. Since D0068
+the band registry's held-out entries are read from a private file (model/sealed_bands.py; tools/seal_bands.py --check)
+and the earlier reviews, records and outputs are masked; the hits left are the ablation z map the mechanism registry
+reads (model/out/discrimination-v2/result-fixed.json) and numbers the window reaches that are not values. A
 hit within its baseline count passes; one beyond it fails. A pull request that removes hits shrinks the baseline with
 --update (the baseline only shrinks: --update refuses to raise a count or add a row unless --allow-growth is given).
 
@@ -34,10 +36,26 @@ INTV = re.compile(r"[:=]\s*[-+]?\d+\b")
 TEXT = (".py", ".md", ".json", ".yaml", ".yml", ".txt", ".csv", ".tsv", ".ndjson", ".toml", ".cfg", ".html", ".ipynb")
 
 
+def _holds_number(v) -> bool:
+    """A number in a value: a numeric leaf, or a number in a string leaf. Mapping keys are names (an arm called C4_off),
+    not values, so they are not read (D0068: before, a digit anywhere in the dump counted, keys included)."""
+    if isinstance(v, bool) or v is None:
+        return False
+    if isinstance(v, (int, float)):
+        return True
+    if isinstance(v, str):
+        return bool(NUM.search(v))
+    if isinstance(v, dict):
+        return any(_holds_number(x) for x in v.values())
+    if isinstance(v, (list, tuple)):
+        return any(_holds_number(x) for x in v)
+    return bool(re.search(r"\d", str(v)))
+
+
 def _struct(obj, sealed_file, out: set):
     if isinstance(obj, dict):
         for k, v in obj.items():
-            if SK.is_sealed(k, sealed_file) and re.search(r"\d", json.dumps(v, default=str)):
+            if SK.is_sealed(k, sealed_file) and _holds_number(v):
                 out.add(k)
             else:
                 _struct(v, sealed_file, out)

@@ -214,7 +214,10 @@ KHB_EQ = {"Exp2 p.992": (0.32, 0.32), "Exp4 p.994": (0.67, 0.55), "Exp5 p.995": 
 POT_A83 = sum(a / b for a, b in RKK5.values()) / len(RKK5) - 1  # 0.317
 _EQ = [a / b for a, b in list(RKK5.values()) + list(KHB_EQ.values())]
 POT_A83_RANGE = (min(_EQ) - 1, max(_EQ) - 1)  # (0.0, 0.429): the equal-time range across both papers
-P4_BANDS = {"P4_novice": (0.20, 0.90), "P4_expert": (-0.80, -0.10)}  # patterns.py BANDS
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+P4_BANDS = _SB.restore("model/diag/vbc_55_57.py:P4_BANDS", {})  # patterns.py BANDS
 
 # ------------------------------------------------------------------------------------------------ the clone edits
 EDITS_57 = [

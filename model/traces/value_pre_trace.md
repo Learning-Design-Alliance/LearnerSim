@@ -36,7 +36,7 @@ value's reverse effect on learning through e (~8%), engagement-driven support (~
 
 ## Screen (gb-6.25 arm + one knob; seeds 0-4; gated harm rule against the reference c2 and against gb-6.25)
 
-| arm | r_value_pre | ach_to_value (.09-.14) | G2_partial | G2_share | G2 pass | calibration out | harmed |
+| arm | r_value_pre | ach_to_value ([sealed]-[sealed]) | G2_partial | G2_share | G2 pass | calibration out | harmed |
 |---|---|---|---|---|---|---|---|
 | reference c2 | .304 | .104 | -.104 | .053 | 5/5 | r_value_pre | — |
 | c2 gb-6.25 | .309 | .098 | -.125 | .037 | 5/5 | r_value_pre | none |
@@ -53,7 +53,7 @@ Per-seed SD of r_value_pre is about .03, so the standard error of a 5-seed mean 
 - w_T barely moves the statistic (-.009) and breaks r_value_beta. It is not a lever.
 - Recommendation: **c_A .27** is the only single knob tried that puts every calibration row in band with no harm. It is
   an edge fit on both sides: r is about 1 SE under its ceiling and ach_to_value about 1 SE over its floor (§20 rule 2
-  `edge-fit`). G2 drops to 4/5 and G2_partial moves -.125 -> -.113. To adopt it, write a re-fit rule first (§19b) and
+  `edge-fit`). G2 drops to 4/5 and G2_partial moves [sealed] -> [sealed]. To adopt it, write a re-fit rule first (§19b) and
   aim at the joint distance from both centres.
 - The durable fix is one of form, not of setting: for example, value reading a slower or lagged accuracy summary so
   that the cross-lagged effect (ach_to_value) can stay while the concurrent overlap falls.

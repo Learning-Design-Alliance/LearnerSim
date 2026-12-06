@@ -71,6 +71,9 @@ import sys
 import time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import layout; sys.path.pop(0)  # noqa: E402  (model/layout.py)
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
@@ -144,13 +147,13 @@ FLOOR = {
     "familiarity/none": ("LB_ratio_k", "SIG", "-", None, "PARSIMONY: no recognition route, so recognition's advantage over recall falls"),
     "options/misconception-only": ("C4S_gap", "SIG", "-", None,
                                    "PARSIMONY: the misconception alone sets the option, so the option-share gap by attainment falls"),
-    "goals/no-harvest-link": ("G4_wa", "SIG", ("toward", 0.0), None, "Baker, Walonoski et al. 2008 (audit): G4_wa falls to about 0"),
+    "goals/no-harvest-link": ("G4_wa", "SIG", ("toward", _SB.lit("model/diag/missing_switches.py@147-1")), None, "Baker, Walonoski et al. 2008 (audit): G4_wa falls to about 0"),
     "gaming/hard-item": ("X_game_item_r", "SIG", "-", None,
                          "Cocea et al. 2009; Vanacore et al. 2024: gaming concentrates on hard items, r(share gamed, item accuracy) < 0"),
-    "attribution/error-run-quitting": ("AT3_quit", "SIG", ("toward", 0.0), None,
+    "attribution/error-run-quitting": ("AT3_quit", "SIG", ("toward", _SB.lit("model/diag/missing_switches.py@150-2")), None,
                                        "K50, stopping-hazard: quitting set by error runs, not attributions, so the attribution-quitting link goes to 0"),
     "belonging/standing-only": ("B1_test", "SIG", "+", None, "belonging is standing in class, so r(belonging, test) rises"),
-    "belonging/none": ("G4_skip", "SIG", ("toward", 0.0), None, "PARSIMONY: no belonging effects, so belonging's link to skipping goes to 0"),
+    "belonging/none": ("G4_skip", "SIG", ("toward", _SB.lit("model/diag/missing_switches.py@153-3")), None, "PARSIMONY: no belonging effects, so belonging's link to skipping goes to 0"),
     "peers/teacher-only": ("M4_density", "SIG", "-", None, "help comes from the teacher, so the peer help network thins"),
     "discussion/confidence-only": ("M1_asymmetry", "SIG", "-", None,
                                    "Tullis & Goldstone 2020 (as the rival reads it): reasons carry no weight, so the right-over-wrong switching asymmetry falls"),
@@ -1025,7 +1028,7 @@ NEXT_ACTION = {
                             "Richter 2019) separates it from spacing-only", [93]),
     "options/misconception-only": ("C4S_gap is banded (>= .15) but the base fails it: fix the base, then score the "
                                    "rival on it", [94]),
-    "goals/no-harvest-link": ("construct check done (row 95: G4_wa .141 -> .027 at 16 seeds, inside Fritz et al. "
+    "goals/no-harvest-link": ("construct check done (row 95: G4_wa [sealed] -> [sealed] at 16 seeds, inside Fritz et al. "
                               "2023's prediction interval, L_w 0); a band on gaming or hint abuse against goals "
                               "(articles requested, data-expert)", [95, 193]),
     "discussion/confidence-only": ("M1_asymmetry is banded (>= 5) and the base fails it: fix the base; school-age "

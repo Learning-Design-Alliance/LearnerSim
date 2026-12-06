@@ -29,7 +29,7 @@ score file.
 - The record carries model-derived fields: `performance` (1 of 7 held-out targets passing), `influence`, and the
   next step's "calibrated 2, G2 5/5,".
 - The `discriminating` fields in `targets.yaml` give how many ablations moved each target.
-- K59 quotes `g2-mechanism.md`, which is model output: "about 60% of base G2_partial ... runs through the part of value
+- K59 quotes `g2-mechanism.md`, which is model output: "about [sealed] of base G2_partial ... runs through the part of value
   the pre-test does not explain".
 
 No signature, direction or threshold below comes from any of these. In particular, GAME_HARD's calibrated value is

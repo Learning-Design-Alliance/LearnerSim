@@ -40,7 +40,7 @@ READOUTS.
   TGT   the 33 C2 targets (Readout.targets, N 1500), seeds 0-3: on head base, on BASE, and on every point the search
         accepts or tries to accept. Lab.side_effects_preflight is saved for every T-spec before its first TGT run.
   MAIN  patterns.main at C2 (main_reads_103_104.main_readout, N 1500), seeds 0-3, on BASE and the chosen point only:
-        IL1_d1 (the interleaving target, band [.20, .70]) and the other banded main keys, read beside; decides nothing.
+        IL1_d1 (the interleaving target, band [[sealed], [sealed]]) and the other banded main keys, read beside; decides nothing.
   B5 practice accuracy (a reading): interleaved minus blocked practice accuracy in g units (per seed, pooled SD), beside
         Taylor & Rohrer's practice d -2.02 (68% vs 99%; claims.yaml, used by nothing). Decides nothing.
 
@@ -125,13 +125,13 @@ VERDICTS (PLAYBOOK 12.0: each settles with its evidence or names its next action
     python3 diag/row101_disc_fit.py report                   # out/row101-discfit/report.json
 AMENDMENT 1 (17 Nov 2026, written after the search and MAIN were read, before any run it governs; committed alone with
 the outputs it responds to). The search stopped at its first point: B5 REACHED at (SIM_MAX 2.0, DISC_G 1.28), z -2.22
--> -.67, C1-C3 met. The held-out reads at that point move two things away: IL1_d1 (patterns.main's interleaving
+-> [sealed], C1-C3 met. The held-out reads at that point move two things away: IL1_d1 (patterns.main's interleaving
 statistic, band [.20, .70]) .382 -> 1.568 (change +1.186, SE .033), and B6_novice PASS -> FAIL (no effect; g +.097 ->
 +.054). MAIN was read only at BASE and the chosen point, so the surface cannot yet say whether any setting buys part of
 B5 without that cost. Added (nothing above is changed; the row 101 verdict stands as the search's):
   A1  MAIN (seeds 0-3) and TGT (seeds 0-3, C3) at the other four admissible Pareto points of the S1 surface:
       s140_g1280, s200_g0080, s100_g0320, s140_g0080.
-  A2  A point is RECOMMENDABLE if it meets C1-C3, keeps IL1_d1 inside [.20, .70] (or, outside, not moved away at 3
+  A2  A point is RECOMMENDABLE if it meets C1-C3, keeps IL1_d1 inside [[sealed], [sealed]] (or, outside, not moved away at 3
       paired SE against BASE), moves no other MAIN banded key away at 3 SE, and keeps B6 (both parts) PASS. These are
       held-out reads used as constraints after one look at them: any recommendation is disclosed as chosen after the
       held-out IL1_d1 and B6 were seen at the chosen point.
@@ -198,8 +198,11 @@ DF = {"evaluate.R58_DESIGN_FIX": True}
 BASE_SET = {"G9": 1, "G9_F1_SESS": 4, "G9_F1_RTRACE": True, "G9_R102": 1}
 SIZED = ["B1", "B2", "B3", "B4", "B5"]
 JUDGED = SIZED + ["B6_novice", "B6_reversal", "B7", "B8"]
-MAIN_BANDS = {"LE_d": (0.25, 0.55), "TF_ratio": (1.8, 3.0), "TG_routine": (-0.08, 0.08), "TG_ratio": (1.8, float("inf")),
-              "IL1_d1": (0.20, 0.70), "RF1_d": (0.20, 0.60)}  # h1_memory.MAIN_BANDS (main_reads_103_104's banded keys)
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+MAIN_BANDS = _SB.restore("model/diag/row101_disc_fit.py:MAIN_BANDS", {"TG_ratio": (1.8, float("inf")),
+})  # h1_memory.MAIN_BANDS (main_reads_103_104's banded keys)
 TR_PRACTICE_D = -2.02  # Taylor & Rohrer 2010 practice accuracy 68% vs 99% (claims.yaml, unused by any readout)
 
 

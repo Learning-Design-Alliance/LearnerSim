@@ -46,7 +46,7 @@ floor (`decay_to`); and recognition on multiple choice, `P = c + (1 - c)(q + (1 
 - Statistic: `patterns.la_formats`'s: LA_diff = (mean MC - mean CR) / sqrt(mean of the two score variances) over learners,
   the same 40 form-6101 maths items in both formats; LA_r (split-half disattenuated) is report-only. N = 1,500 per seed.
 
-**Target: LA_diff** (targets.yaml; held-out; Breuer et al. 2023): band **[0.27, 0.77]**, MC easier than CR; both clauses
+**Target: LA_diff** (targets.yaml; held-out; Breuer et al. 2023): band **[[sealed], [sealed]]**, MC easier than CR; both clauses
 **soft** under blind grades (fit-band role). Soft: direction and rough size only. LA_r and LB_ratio_k are
 **hazy** (report-only) and are read descriptively, never as a verdict. LC_rho, KPa_intuitive and H1_bottom are not
 judgeable on this block (they need misconceptions, transfer or ability routes the schedule holds).
@@ -66,12 +66,12 @@ A smoke run (seed 31, mechanics only: 1.6 s a run, held-state check passed) prin
    if any is missing, `INSTRUMENT FAILED (mirror)`.
 2. **Detection floor (planted effect).** World P_r: the null (FAM_REC = 0) through the whole schedule, then at the
    sitting every maths familiarity set to 1 and FAM_REC to r, so a learner who fails to recall recognises the keyed
-   answer with a planted chance r (1 - lure); r in {0, .05, .1, .2, .4, .8}. Truth per r: LA_diff on the pooled sample of
+   answer with a planted chance r (1 - lure); r in {0, [sealed], [sealed], [sealed], [sealed], [sealed]}. Truth per r: LA_diff on the pooled sample of
    seeds 20-31 (18,000 learners). Reading: the 10-seed mean over seeds 10-19. **Floor passes** if (a) for every r the
    reading is within max(2 SE, .02) of its truth; (b) **direction**: the truth rises strictly with r (a planted
    recognition share must raise LA_diff; a fall is `INSTRUMENT FAILED (direction)`); (c) the smallest planted shift
    truth_r - truth_0 that the reading separates from P_0 at z >= +3 (signed) is at most **.10** (a fifth of the band's
-   width; per-seed SD of LA_diff is about .03, so a 3-SE separation of two 10-seed means needs about .04).
+   width; per-seed SD of LA_diff is about [sealed], so a 3-SE separation of two 10-seed means needs about [sealed]).
    Priors: floor passes **.80**; (b) holds **.95**.
 
 ### Rig 1 (`--rig1`, out `rig1.json`), only if the floor passed (the driver refuses otherwise)
@@ -87,11 +87,11 @@ familiarity forgetting on): LA_diff_gap, fam_mean_gap and known_over_recall_gap 
 LB_ratio_k is hazy, so this decides nothing). This is the retention-over-weeks view flight 2 asks about.
 
 **Pass rule (soft grading), applied in this order.**
-1. `INSTRUMENT FAILED (sign: familiarity does not raise LA_diff)` if N0's 10-seed mean LA_diff is not above N1's.
+[sealed] `INSTRUMENT FAILED (sign: familiarity does not raise LA_diff)` if N0's 10-seed mean LA_diff is not above N1's.
 2. `NULL PASSES: NOT DISCRIMINATING` if N1's mean lies inside [.27, .77] (whatever N0 does): the target cannot tell the
    mechanism from its absence at rig 1.
 3. `PASSES RIG 1` if N0's mean lies inside the band (and N1 is outside).
-4. Otherwise `FAILS RIG 1 (LA_diff above|below band)`.
+[sealed] Otherwise `FAILS RIG 1 (LA_diff above|below band)`.
 A world within one between-seed SD of a band edge is reported as `EDGE` beside the verdict and does not change it. No
 constant is fitted here.
 - What a pass may decide (5e): the block reproduces its own soft target with the null failing, so the isolated rung may
@@ -106,7 +106,7 @@ constant is fitted here.
 Priors: N0 above N1 (sign) **.97**; N1 inside the band (NOT DISCRIMINATING) **.60** (at q about .5 the guessing floor adds
 about .125 to the MC mean against a between-learner SD of about .2-.25, d about .5-.6); N0 inside the band **.35** (the
 whole model reads .833, above); verdict PASSES **.15**, FAILS **.25**, NOT DISCRIMINATING **.60**; N2's LA_diff_gap
-below N0's LA_diff_gap **.85**; N3 LA_diff within .05 of N0's **.30** (fam starts at frac, so exposure adds only on
+below N0's LA_diff_gap **[sealed]**; N3 LA_diff within [sealed] of N0's **[sealed]** (fam starts at frac, so exposure adds only on
 learners whose fam is below 1).
 
 ### Results
@@ -125,7 +125,7 @@ Two defects, both of the floor's design rather than the instrument (harness leve
   estimates: pooling adds the between-seed spread of the world's build (item, ability and observation draws differ by
   seed) to the denominator, so the pooled d is smaller by a constant. The offset is the same in every world (.085-.087),
   which is the signature of a truth definition, not of a biased reading.
-- (c)'s limit was sized on the whole model's per-seed SD of LA_diff (.032, targets.yaml mc_se); in this harness the
+- (c)'s limit was sized on the whole model's per-seed SD of LA_diff ([sealed], targets.yaml mc_se); in this harness the
   per-seed SD is .100-.105, so three SE of a difference of two 10-seed means is about .135 and .10 could not be met.
 
 Seen before this amendment, and disclosed: P_0 is the null world (FAM_REC = 0; familiarity forced to 1 does nothing
@@ -137,7 +137,7 @@ per-seed SD. The rig-1 rule is not changed by it.
   is within when |read - truth| <= max(2 SE of the difference, .02).
 - (c) The limit is **.15**, sized on the null's per-seed SD (.10, off-candidate, PROCESS 19b): three SE of a difference of
   two 10-seed means is .135, and .15 leaves the grid's r .4 point (planted shift about .14) as the test. The instrument's
-  resolution is about .14 in LA_diff, and the verdict text reports it.
+  resolution is about [sealed] in LA_diff, and the verdict text reports it.
 - Pooled truths are kept in the output beside the seed-mean truths, for the record.
 Priors, restated after seeing P_0: floor run 2 passes **.85**. Rig 1: N1 inside the band **.25** (it read .845 on seeds
 10-19; seeds 0-9 could land inside, at one SD of .10); N0 inside **.05**; verdict FAILS (above band) **.70**, NOT

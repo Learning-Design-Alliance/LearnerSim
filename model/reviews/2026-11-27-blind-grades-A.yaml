@@ -8,66 +8,66 @@ G2_heavy_ts:
   size:
     grade: hazy
     basis: >-
-      The source prints a point share only: "Only 11% of the students ... were observed gaming the system more than
-      10% of the time" (8 high-gaming of 17 who ever gamed, N = 70; 24% ever gamed), from 563 observations, mean 8.0
+      The source prints a point share only: "Only sealed of the students ... were observed gaming the system more than
+      sealed of the time" (8 high-gaming of 17 who ever gamed, N = 70; sealed ever gamed), from 563 observations, mean sealed
       twenty-second windows a student over a 2-class-period unit in 5 middle-school classrooms at 2 schools (ages ~12-14).
-      No interval is printed, so "the source's 95% interval" is derived (binomial on 8/70, roughly 5-21%), not read.
+      No interval is printed, so "the source's sealed interval" is derived (binomial on 8/70, roughly 5-sealed), not read.
       Codes N (one study, n = 70, one 2-day unit, 8 gamers define the share), ID (observer-coded construct; the two
       observers never coded the same time slice, so no per-window interrater reliability, only proportion-level
-      agreement r = .79 per student), FORK (the 10% cut is the median gaming frequency among the 17 gamers, a data-chosen
-      split; with ~8 windows a student any single gaming window already exceeds 10%, so the cut effectively means two
+      agreement r = sealed per student), FORK (the sealed cut is the median gaming frequency among the 17 gamers, a data-chosen
+      split; with ~8 windows a student any single gaming window already exceeds sealed, so the cut effectively means two
       or more windows and depends on each student's window count). AGE applies if the target population is not middle school.
     read_level: FULL
     source_locator: >-
       Method, "The Cognitive Tutor Classroom" and observation protocol (pp. 384-385: 5 classrooms, 70 students, 2 class
-      periods, 563 observations, 8.0 per student, 20-s windows, observer agreement); Results (p. 386: 82% on task,
-      gaming 3%, 24% ever gamed); "Which Students Game The System?" (pp. 386-387: 11% > 10%, median split 8 vs 9).
+      periods, 563 observations, sealed per student, 20-s windows, observer agreement); Results (p. 386: sealed on task,
+      gaming sealed, sealed ever gamed); "Which Students Game The System?" (pp. 386-387: sealed > sealed, median split 8 vs 9).
 P8_pre_post_dis:
   size:
     grade: soft
     basis: >-
       Printed inputs are sound and very large-N, but the corrected correlation is derived, not printed, and its value is
-      strongly grade-dependent. Table 7.10 Math Fall/Spring r: K .70, G1 .79, G2 .82, G3 .85, G4 .87, G5 .89, G6 .87,
-      G7 .88, G8 .85, G9 .76, G10-11 .74, G12 .72 (N 33k-816k per grade); Table 7.7 Math marginal reliability fall/spring
-      .92/.94 (K) to .98/.98 (G10-12). Disattenuating r/sqrt(rel_fall*rel_spring) gives about .87-.92 for grades 3-8
-      (G3 .890, G4 .906, G5 .922, G6 .902, G7 .907, G8 .872) but .75 (K), .84 (G1), .86 (G2) and .73-.78 (G9-12), so
-      the band [0.867, 0.937] holds only for grades ~3-8 (AGE, conditional on the simulated population). No interval
+      strongly grade-dependent. Table sealed Math Fall/Spring r: K sealed, G1 sealed, G2 sealed, G3 sealed, G4 sealed, G5 sealed, G6 sealed,
+      G7 sealed, G8 sealed, G9 sealed, G10-11 sealed, G12 sealed (N 33k-816k per grade); Table sealed Math marginal reliability fall/spring
+      .92/sealed (K) to .98/sealed (G10-12). Disattenuating r/sqrt(rel_fall*rel_spring) gives about sealed-sealed for grades 3-8
+      (G3 sealed, G4 sealed, G5 sealed, G6 sealed, G7 sealed, G8 sealed) but sealed (K), sealed (G1), sealed (G2) and sealed-sealed (G9-12), so
+      the band [sealed, sealed] holds only for grades ~3-8 (AGE, conditional on the simulated population). No interval
       is printed (sampling error is negligible at these N; the band's width is grade spread plus 2-dp rounding, about
-      +/-.01 on the derived value). The reliability used is IRT marginal (internal-consistency) reliability, which does
+      +/sealed on the derived value). The reliability used is IRT marginal (internal-consistency) reliability, which does
       not remove occasion-specific error, and the fall-spring r also carries true differential growth (the report says
       so), so the correction is approximate. The source is the test publisher reporting on its own instrument.
     read_level: PARTIAL
     source_locator: >-
-      Section 7.6 Score Reliability, 7.6.1 Marginal Reliability Results and Table 7.7 (pp. 69-71); 7.6.2 Test-Retest
-      Reliability Results and Table 7.10 (pp. 75-76); Table 7.11 glanced (pooled-grade subgroups, math fall/spring .91-.95).
+      Section sealed Score Reliability, 7.6.1 Marginal Reliability Results and Table sealed (pp. 69-71); 7.6.2 Test-Retest
+      Reliability Results and Table sealed (pp. 75-76); Table sealed glanced (pooled-grade subgroups, math fall/spring sealed-sealed).
 IAFM_delta_positive:
   dir:
     grade: firm
     basis: >-
-      Printed: "The median overall learning rate (delta) across datasets is 0.09 log odds (M = 0.15, 95% CI =
-      [0.08, 0.22]) per opportunity", i.e. 2.5 percentage points from 65%, over 27 DataShop datasets, 1.3 million
+      Printed: "The median overall learning rate (delta) across datasets is sealed log odds (M = sealed, sealed CI =
+      [sealed, sealed]) per opportunity", i.e. sealed percentage points from sealed, over 27 DataShop datasets, sealed million
       observations, 6,946 learners in 12 courses; the interval excludes zero by a wide margin, and the abstract states
-      "about 0.1 log odds". The clause is descriptive of the fitted iAFM population parameter, which is the paper's own
+      "about sealed log odds". The clause is descriptive of the fitted iAFM population parameter, which is the paper's own
       estimand (fixed effect delta in Fig. 1), so ID does not apply. Caveats: datasets pool late elementary to college
       in math, science and language (AGE only if the target population is narrower); per-dataset delta values (SI
       Table S1) were not read, so whether any single dataset's delta is non-positive is unchecked.
     read_level: PARTIAL
     source_locator: >-
       PMC10068755 main text: model description and Fig. 1 (delta = overall learning rate); Results, "Students Start at
-      About 65% Correctness and Need about 7 Practice Repetitions", second paragraph; abstract/significance. SI Table S1
+      About sealed Correctness and Need about 7 Practice Repetitions", second paragraph; abstract/significance. SI Table S1
       not reached (PMC served a challenge page for the SI PDF; pnas.org refused).
 IAFM_theta_below_mastery:
   dir:
     grade: firm
     basis: >-
-      Printed: "The median population intercept (theta) across the 27 datasets is 0.638 log odds (M = 0.501, 95% CI =
-      [0.285, 0.718]), which converts to 65.42% correct (M = 61.79%, 95% CI = [56.77%, 66.82%])"; the paper defines
-      mastery as 80% correct (it uses 1.4 log odds), and the CI upper bound .718 is far below 1.386. The intercept is
+      Printed: "The median population intercept (theta) across the 27 datasets is sealed log odds (M = sealed, sealed CI =
+      [sealed, sealed]), which converts to sealed correct (M = sealed, sealed CI = [sealed, sealed])"; the paper defines
+      mastery as sealed correct (it uses sealed log odds), and the CI upper bound sealed is far below sealed. The intercept is
       the iAFM population initial-knowledge parameter at the start of practice after up-front verbal instruction, as
-      the clause words it, and first-attempt correctness without hints is the scored outcome. Median 7.24 opportunities
-      to mastery (M 12.27, CI [7.09, 17.45]) agrees. Caveats as for delta: pooled late-elementary-to-college datasets;
+      the clause words it, and first-attempt correctness without hints is the scored outcome. Median sealed opportunities
+      to mastery (M sealed, CI [sealed, sealed]) agrees. Caveats as for delta: pooled late-elementary-to-college datasets;
       SI Table S1 per-dataset intercepts not read, so a dataset above mastery cannot be excluded from what was read.
     read_level: PARTIAL
     source_locator: >-
-      PMC10068755 main text: Results, "Students Start at About 65% Correctness and Need about 7 Practice Repetitions",
+      PMC10068755 main text: Results, "Students Start at About sealed Correctness and Need about 7 Practice Repetitions",
       first and second paragraphs; Fig. 1 model definition; Methods (first-attempt scoring, 27 datasets). SI Table S1 not reached.

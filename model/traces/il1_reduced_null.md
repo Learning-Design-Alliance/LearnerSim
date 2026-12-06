@@ -6,8 +6,8 @@ David's makes IL1's "d30 > d1" clause report-only, with safeguards; this file ho
 **Rule.** The null world is the `no_discrimination` ablation (`pars-no_discrimination`, seeds 0-4): every pair of
 components is equally similar, so interleaving has nothing to act on. The reduced rule passes the check if the null
 fails it on at least 4 of 5 seeds and is not carried (fewer than 3 of 5) both:
-- under today's band, IL1_d1 in (.20, .70);
-- under the staged sign band, IL1_d1 > 0.
+- under today's band, IL1_d1 in ([sealed], [sealed]);
+- under the staged sign band, IL1_d1 > [sealed]
 
 **Disclosure.** This rule was written after the null's IL1 statistics had been printed while the ablation was being
 located. The figures were seen first; they did not shape the threshold.

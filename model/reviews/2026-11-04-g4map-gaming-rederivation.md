@@ -1,6 +1,6 @@
 # G4_map: blind re-derivation as gaming the system
 
-4 Nov 2026. Blind: read only `targets.yaml` (G4_map, G3, G2 entries), `patterns.py` (`v5b_patterns`), `world.py`
+4 Nov [sealed] Blind: read only `targets.yaml` (G4_map, G3, G2 entries), `patterns.py` (`v5b_patterns`), `world.py`
 behaviour-code lines, `out/audit/target-ages*.md`, and the sources below. No out/, traces, status, queue, result,
 preregistration, ledger or simulator-quoting review was opened. Nothing is committed.
 

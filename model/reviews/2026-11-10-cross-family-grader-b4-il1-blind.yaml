@@ -8,8 +8,8 @@ grades:
   codes:
   - AGE
   band_adequacy: adequate
-  basis: The target record reports a positive 1-day effect for Rohrer et al. (2015), d = .42, 95% CI [.07, .77]. Its participants were nearly
-    all 12 years old, outside the target ages 8.5–10.5; the new item finds no printed on-age estimate in Brunmair and Richter (2019).
+  basis: The target record reports a positive 1-day effect for Rohrer et al. (2015), d = sealed, sealed CI [sealed, sealed]. Its participants were nearly
+    all 12 years old, outside the target ages sealed–sealed; the new item finds no printed on-age estimate in Brunmair and Richter (2019).
   numbers_checked: agree
   lifts: AGE
   read_level: PARTIAL
@@ -29,8 +29,8 @@ grades:
   - AGE
   - N
   band_adequacy: adequate
-  basis: The record’s 1-day estimate is d = .42, 95% CI [.07, .77], from one Grade 7 study of 126 pupils (Rohrer et al., 2015); its interval extends
-    outside the scored band [0.2, 0.7]. The cited mathematics meta-analytic estimate, g = .34, 95% CI [.11, .57], is not a printed on-age, 1-day
+  basis: The record’s 1-day estimate is d = sealed, sealed CI [sealed, sealed], from one Grade 7 study of 126 pupils (Rohrer et al., 2015); its interval extends
+    outside the scored band [sealed, sealed]. The cited mathematics meta-analytic estimate, g = sealed, sealed CI [sealed, sealed], is not a printed on-age, 1-day
     estimate.
   numbers_checked: agree
   lifts: N,AGE

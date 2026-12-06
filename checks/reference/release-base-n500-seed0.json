@@ -1,130 +1,130 @@
 {
  "seed": 0,
- "verdict": "REPRODUCES 4 OF 10 EMERGENT PATTERNS",
+ "verdict": "REPRODUCES 1 OF 4 EMERGENT PATTERNS (6 SEALED)",
  "summer": "SUMMER LOSS REPRODUCED",
- "v5a": "V5A: 0 OF 5 | failed: T1, C4, D1, Z1, Z3",
+ "v5a": "V5A: 0 OF 2 | failed: T1, C4 | sealed: D1, Z1, Z3",
  "v5a_checks": {
   "T1": false,
   "C4": false,
-  "D1": false,
-  "Z1": false,
-  "Z3": false
+  "D1": "sealed",
+  "Z1": "sealed",
+  "Z3": "sealed"
  },
- "v5b": "V5B: 3 OF 6 | failed: G1, G4, H1",
+ "v5b": "V5B: 1 OF 3 | failed: G1, H1 | sealed: G2, G3, G4",
  "v5b_checks": {
   "G1": false,
-  "G2": true,
-  "G3": true,
-  "G4": false,
+  "G2": "sealed",
+  "G3": "sealed",
+  "G4": "sealed",
   "H1": false,
   "S1": true
  },
- "v5c": "V5C: 2 OF 6 | failed: M1, M2, M3, M4 | re-reported: G2 pass, H1 fail, S1 pass",
+ "v5c": "V5C: 1 OF 3 | failed: M1, M2 | sealed: M3, M4, TK | re-reported: G2 sealed, H1 fail, S1 pass",
  "v5c_checks": {
   "M1": false,
   "M2": false,
-  "M3": false,
-  "M4": false,
-  "TK": true,
+  "M3": "sealed",
+  "M4": "sealed",
+  "TK": "sealed",
   "PH": true
  },
- "v5d": "V5D: 2 OF 5 | failed: B2, W1, N2 | A1 plumbing OK",
+ "v5d": "V5D: 1 OF 3 | failed: B2, W1 | sealed: B1, N2 | A1 plumbing OK",
  "v5d_checks": {
-  "B1": true,
+  "B1": "sealed",
   "B2": false,
   "W1": false,
   "N1": true,
-  "N2": false
+  "N2": "sealed"
  },
- "v6a": "V6A: 4 OF 10 | failed: LA, LB, LC, LE, TF, IL1",
+ "v6a": "V6A: 2 OF 3 | failed: LB | sealed: LA, LC, LE, LF, TF, TG, IL1",
  "v6a_checks": {
-  "LA": false,
+  "LA": "sealed",
   "LB": false,
-  "LC": false,
+  "LC": "sealed",
   "LD": true,
-  "LE": false,
-  "LF": true,
-  "TF": false,
-  "TG": true,
-  "IL1": false,
+  "LE": "sealed",
+  "LF": "sealed",
+  "TF": "sealed",
+  "TG": "sealed",
+  "IL1": "sealed",
   "IL3": true
  },
- "v6b": "V6B: 5 OF 7 | failed: AT3, PS2 | AT1 plumbing FAILED",
+ "v6b": "V6B: 3 OF 4 | failed: PS2 | sealed: AT3, AT4, AT5 | AT1 plumbing SEALED",
  "v6b_checks": {
   "AT2": true,
-  "AT3": false,
-  "AT4": true,
-  "AT5": true,
+  "AT3": "sealed",
+  "AT4": "sealed",
+  "AT5": "sealed",
   "PS1": true,
   "PS2": false,
   "PS4": true
  },
- "v6c": "V6C: 4 OF 4",
+ "v6c": "V6C: 1 OF 1 | sealed: KP-a, KP-b, KP-g",
  "v6c_checks": {
-  "KP-a": true,
-  "KP-b": true,
+  "KP-a": "sealed",
+  "KP-b": "sealed",
   "KP-c": true,
-  "KP-g": true
+  "KP-g": "sealed"
  },
- "v6d": "V6D: 2 OF 4 | failed: NW-a, NW-c",
+ "v6d": "V6D: 2 OF 3 | failed: NW-c | sealed: NW-a",
  "v6d_checks": {
-  "NW-a": false,
+  "NW-a": "sealed",
   "NW-c": false,
   "NW-h": true,
   "NW-i": true
  },
- "v7c": "V7C: 2 OF 4 | failed: RF1, C4 | HC1 plumbing OK",
+ "v7c": "V7C: 0 OF 1 | failed: C4 | sealed: RF1, KP-a, KP-b | HC1 plumbing OK",
  "v7c_checks": {
-  "RF1": false,
-  "KP-a": true,
-  "KP-b": true,
+  "RF1": "sealed",
+  "KP-a": "sealed",
+  "KP-b": "sealed",
   "C4": false
  },
- "v7d": "V7D: 2 OF 4 | failed: C4t, RF1",
+ "v7d": "V7D: 0 OF 1 | failed: C4t | sealed: SL1, RF1, KP-a",
  "v7d_checks": {
-  "SL1": true,
+  "SL1": "sealed",
   "C4t": false,
-  "RF1": false,
-  "KP-a": true
+  "RF1": "sealed",
+  "KP-a": "sealed"
  },
- "v7e": "V7E: 1 OF 3 | failed: C4m, RF1",
+ "v7e": "V7E: 0 OF 1 | failed: C4m | sealed: RF1, SL1",
  "v7e_checks": {
   "C4m": false,
-  "RF1": false,
-  "SL1": true
+  "RF1": "sealed",
+  "SL1": "sealed"
  },
- "v7f": "V7F: 2 OF 3 | failed: IL1",
+ "v7f": "V7F: 2 OF 2 | sealed: IL1",
  "v7f_checks": {
   "SP1": true,
   "P13": true,
-  "IL1": false
+  "IL1": "sealed"
  },
- "v7g": "V7G: 1 OF 2 | failed: NW-a",
+ "v7g": "V7G: 1 OF 1 | sealed: NW-a",
  "v7g_checks": {
   "B2r": true,
-  "NW-a": false
+  "NW-a": "sealed"
  },
- "v7h": "V7H: 3 OF 5 | failed: IL1, C4m",
+ "v7h": "V7H: 3 OF 4 | failed: C4m | sealed: IL1",
  "v7h_checks": {
   "SP1": true,
-  "IL1": false,
+  "IL1": "sealed",
   "C4m": false,
   "P13": true,
   "RG1": true
  },
- "v7i": "V7I: 3 OF 5 | failed: LE, IL1",
+ "v7i": "V7I: 3 OF 3 | sealed: LE, IL1",
  "v7i_checks": {
   "LD": true,
-  "LE": false,
+  "LE": "sealed",
   "SP1": true,
-  "IL1": false,
+  "IL1": "sealed",
   "P13": true
  },
- "v7j": "V7J: 2 OF 3 | failed: AT3",
+ "v7j": "V7J: 1 OF 1 | sealed: AT3, AT4",
  "v7j_checks": {
   "AT2": true,
-  "AT3": false,
-  "AT4": true
+  "AT3": "sealed",
+  "AT4": "sealed"
  },
  "ee": "EE: 2 OF 3 | failed: EE2",
  "ee_checks": {
@@ -134,25 +134,22 @@
  },
  "note_P7b": "target in doubt: see the Corrections section of the pre-registration (not yet published)",
  "failed": [
-  "P4",
   "P7",
-  "P8",
-  "P10",
   "P11",
   "P12"
  ],
  "plumbing": "PLUMBING OK",
  "checks": {
-  "P1": true,
+  "P1": "sealed",
   "P2": true,
-  "P3": true,
-  "P4": false,
-  "P5": true,
+  "P3": "sealed",
+  "P4": "sealed",
+  "P5": "sealed",
   "P6": true,
   "P7": false,
-  "P8": false,
+  "P8": "sealed",
   "P9": true,
-  "P10": false,
+  "P10": "sealed",
   "P11": false,
   "P12": false
  },

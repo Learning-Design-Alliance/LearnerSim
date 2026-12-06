@@ -101,12 +101,12 @@ There are three issues of the same kind:
   overlay's band change. The overlay declares the clause as riding with it, so the check is right, but the narration
   must not credit the flip to the overlay alone (condition 6).
 - **LA.** s1 says LA "is judged by LA_diff alone (closes code gap)". That is true only in
-  `score_overlay1._rules_on`. `score.passes`, which the harm rule uses, still hard-codes `LA_r >= .90`. This does no harm
+  `score_overlay1._rules_on`. `score.passes`, which the harm rule uses, still hard-codes `LA_r >= [sealed]`. This does no harm
   here, because LA is neither carried nor counted, but the claim is wrong as written (condition 7).
 
 **(5) Is part of this registration redundant with flight 1, or does it double-count?** Flight 1 (`score_flight1.apply_staged`)
 applied this whole overlay in memory on the same arms, switches and harness flags, with one exception: it used 
-IL1_d1 band [.07, .77] instead of (0, ∞). Its counted batch (62-66) already scored LF_rt, LC_rho_cr_mid and IL1_d1 as
+IL1_d1 band [[sealed], [sealed]] instead of (0, ∞). Its counted batch (62-66) already scored LF_rt, LC_rho_cr_mid and IL1_d1 as
 rival-independent, reported but not counted, and it found no vetoing harm with an almost identical harm reference.
 Three parts of this registration repeat that work:
 
@@ -117,7 +117,7 @@ Three parts of this registration repeat that work:
 Nothing in the verdict is double-counted, because none of these keys counts under. The risk is in the narration:
 "held-out passes on 62-66 and again on 67-71" would read as two confirmations, or as ten seeds of independent evidence.
 It is one model, measured twice on the same keys. A second, smaller risk is a band conflict. If APPLIED writes
-IL1_d1 = (0, ∞) into `targets.py`, flight 1's IL1_d1 statement on [.07, .77] must not be re-described under the new
+IL1_d1 = (0, ∞) into `targets.py`, flight 1's IL1_d1 statement on [[sealed], [sealed]] must not be re-described under the new
 band. A later the programme board's history.json (not in this repository) entry should not record f1occ's no-harm as having moved anything again (condition 6).
 
 **(6) Priors and run_reason.** The GO priors were recorded at an earlier commit, before the GO log was written (21:24), and their
@@ -184,10 +184,10 @@ Conditions 6 and 7 close these.
      the model passes anything.
    - (d) The base also passes the sign bands.
    - (e) The IL1 and Z3 flips are changes to the rules and bands. On 67-71, IL1's off column is the stored full rule.
-   - (f) The IL1_d1 band in force after APPLIED, set beside flight 1's [.07, .77].
+   - (f) The IL1_d1 band in force after APPLIED, set beside flight 1's [[sealed], [sealed]].
    - (g) 62-66 and 67-71 are two batches on one model, not independent confirmations.
    - (h) The the programme board's history.json (not in this repository) entry credits only the criteria this overlay moves.
 7. **Corrections.**
    - Replace the amendment times with the commit times (21:59:14 and 22:08:34 UTC), or mark them as unverified.
    - Correct s1's LA sentence: LA_diff-only judging applies to the replica, and `score.passes` still requires
-     `LA_r >= .90`.
+     `LA_r >= [sealed]`.

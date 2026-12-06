@@ -23,49 +23,46 @@ import response as RSP
 import world as W
 
 VERSION = "v7k-ee" + ("-" + __import__("os").environ["TAG"] if __import__("os").environ.get("TAG") else "")
-BANDS = {  # copied from PREREGISTRATION.md
-    "P1_share": (0.85, 1.05), "P1_gain": (0.02, 0.10),
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+BANDS = _SB.restore("model/patterns.py:BANDS", {  # copied from PREREGISTRATION.md
+"P1_gain": (0.02, 0.10),
     "P2_achievement": (0.55, 0.80), "P2_self_concept": (-0.05, 0.25),
-    "P3_d10": (-0.10, 0.10),
-    "P4_novice": (0.20, 0.90), "P4_expert": (-0.80, -0.10),
-    "P5_rich_pt": (0.45, 0.85), "P5_item_repeat": (0.02, 0.12),
+
+"P5_item_repeat": (0.02, 0.12),
     "P6_support": (0.20, 1.20),
-    "P7_item_ratio": (-np.inf, 0.20), "P7_level_ratio": (0.55, 0.85),
-    "P8_pre_post": (0.40, 0.70), "P8_pre_gain": (-0.25, 0.10),
+    "P7_item_ratio": (-np.inf, 0.20), 
+
     "P9_testing": (0.20, 0.90),
-    "P10_spurt": (0.05, np.inf), "P10_var_ratio": (1.15, np.inf),
+
     "P13_summer_loss": (0.05, 0.35),  # corrected after review K15 (PREREGISTRATION.md)
-    "T1_dip_share": (0.60, 0.90), "T1_pass_share": (0.70, np.inf),
+    "T1_dip_share": (0.60, 0.90), 
     "C4_bottom": (0.20, 0.40), "C4_top": (0.50, 0.75), "C4_gap": (0.15, np.inf),
-    "D1_trap": (0.10, 0.40), "D1_interactivity": (0.00, 0.15),
-    "Z1_answer_test": (-0.10, -0.02), "Z1_hint_test": (-0.03, 0.03),
-    "Z3_increase": (0.03, 0.15),
-    "G1_map": (0.05, 0.21), "G1_pap": (0.02, 0.18), "G1_pav": (-0.22, -0.06),
-    "G2_share": (0.01, 0.06), "G2_heavy": (0.05, 0.20), "G2_partial": (-0.50, -0.15),
-    "G3_pap": (-0.10, 0.10), "G3_value": (-0.35, -0.12),
-    "G4_skip": (-0.35, -0.10), "G4_wa": (0.08, 0.30), "G4_map": (-0.28, -0.06),
+
+"Z1_hint_test": (-0.03, 0.03),
+"G1_pap": (0.02, 0.18), "G1_pav": (-0.22, -0.06),
+    "G2_share": (0.01, 0.06), "G2_heavy": (0.05, 0.20), 
+"G3_value": (-0.35, -0.12),
+
     "H1_bottom": (0.05, 0.20), "H1_top": (0.18, 0.40),
     "S1_harvesters": (0.01, 0.06),
-    "M1_switch_rw": (0.02, 0.12), "M1_asymmetry": (5, np.inf), "M1_neither_gain": (1e-9, np.inf),
+    "M1_switch_rw": (0.02, 0.12), "M1_asymmetry": (5, np.inf), 
     "M2_ratio": (0.6, 1.6),
-    "M3_pairs": (-0.30, -0.03), "M3_wrong_hub": (0.10, 0.60), "M3_right_hub": (-np.inf, -1e-9),
-    "M4_density": (0.03, 0.29), "M4_isolates": (0.02, 0.10), "M4_reciprocity": (0.30, 0.60), "M4_downhill": (0.60, np.inf),
-    "TK_trap": (1e-9, np.inf),
+    "M3_pairs": (-0.30, -0.03), "M3_right_hub": (-np.inf, -1e-9),
+"M4_isolates": (0.02, 0.10), "M4_reciprocity": (0.30, 0.60), 
     "PH_intrusive": (-np.inf, -1e-9), "PH_supportive": (1e-9, np.inf),
-    "B1_test": (0.05, 0.30),
     "N1_low": (-np.inf, 0.20), "N1_high": (0.60, np.inf),
-    "N2_overall": (-0.40, -0.10), "N2_bottom": (-0.05, np.inf),
-    "LA_diff": (0.4, 0.9), "LA_r": (0.90, np.inf), "LB_ratio": (2.0, np.inf), "LC_rho": (-0.20, 0.20),
-    "LD_low": (-0.10, 0.10), "LD_high": (1e-9, np.inf), "LE_d": (0.25, 0.55), "LF_rt": (-np.inf, -0.10),
-    "AT1_d": (0.6, 1.3), "AT2_r": (-np.inf, 0.35), "AT3_quit": (-0.40, -0.10), "AT3_beta": (0.05, 0.30),
-    "AT4_r": (0.05, 0.20), "AT5_d": (-0.02, 0.15), "PS1_spin": (0.005, 0.12), "PS2_quit": (0.04, 0.20),
+
+"LB_ratio": (2.0, np.inf), 
+    "LD_low": (-0.10, 0.10), "LD_high": (1e-9, np.inf), 
+"AT2_r": (-np.inf, 0.35), 
+"PS1_spin": (0.005, 0.12), "PS2_quit": (0.04, 0.20),
     "PS2_share": (0.30, 0.60),
-    "RF1_d": (0.20, 0.60), "SL1_err": (0.03, 0.12),
-    "NWa_r": (0.15, 0.35), "NWc_gap_sd": (2, 4), "NWi_wicked": (2, 4),
-    "KPa_diff": (0.20, 0.45), "KPa_intuitive": (0.60, np.inf), "KPb_before": (0.60, 0.80), "KPb_strong": (0.55, 0.75),
-    "KPb_weak_e": (0.40, 0.60), "KPb_weak_n": (0.40, 0.60), "KPc_l1": (0.70, 0.85), "KPc_ratio": (3, 5), "KPg_gap": (0.15, np.inf),
-    "TF_ratio": (1.8, 3.0), "TG_routine": (-0.08, 0.08), "TG_ratio": (1.8, np.inf), "IL1_d1": (0.20, 0.70),
-}
+
+"NWc_gap_sd": (2, 4), "NWi_wicked": (2, 4),
+    "KPa_diff": (0.20, 0.45), "KPb_before": (0.60, 0.80), "KPb_strong": (0.55, 0.75),
+    "KPb_weak_e": (0.40, 0.60), "KPc_l1": (0.70, 0.85), "KPc_ratio": (3, 5), 
+"TG_ratio": (1.8, np.inf), 
+})
 BUILT_IN = {"P6", "P9"}
 
 # Instrument per harness (QUEUE 2c; PREREGISTRATION, "Instrument per harness (2c)"): the format, options, keyed and
@@ -2632,10 +2629,36 @@ def p12_design(w):
     return {"P12_quiz_learner": quiz[0], "P12_quiz_item": quiz[1], "P12_self_learner": selfpaced[0], "P12_self_item": selfpaced[1]}
 
 
+SEALED = _SB.SEALED  # a check on a held-out band this checkout does not hold: no verdict (D0068)
+
+
 def inside(key, val):
     import targets as T  # imported here: targets reads BANDS from this module
-    lo, hi = T.current()[key]
+    cur = T.current()
+    if key not in cur and not _SB.available() and _SB.held_out(key):
+        return SEALED
+    lo, hi = cur[key]
     return bool(lo <= val <= hi)
+
+
+def _vstr(label, d, n):
+    """A verdict line, "LABEL: passed OF n | failed: ...", with SEALED checks counted apart (none: the line as before)."""
+    sealed = [k for k, v in d.items() if v is SEALED]
+    live = {k: v for k, v in d.items() if v is not SEALED}
+    out = f"{label}: {sum(bool(v) for v in live.values())} OF {n - len(sealed)}"
+    if not all(live.values()):
+        out += " | failed: " + ", ".join(k for k, v in live.items() if not v)
+    return out + (" | sealed: " + ", ".join(sealed) if sealed else "")
+
+
+def _all(vs):
+    """all() over checks, SEALED if any is (a held-out band absent, D0068)."""
+    vs = list(vs)
+    return SEALED if any(v is SEALED for v in vs) else all(vs)
+
+
+def _pf(v, yes="pass", no="fail", sealed="sealed"):
+    return sealed if v is SEALED else yes if v else no
 
 
 def v8e4_stats(w, v8, pre, post, post_verbal, seed):
@@ -2874,9 +2897,10 @@ def score(r):
         "P11": (np.sign(r["P11_between"]) != np.sign(r["P11_within"])) or abs(r["P11_ratio"]) >= 3,
         "P12": (r["P12_quiz_learner"] > r["P12_quiz_item"]) and (r["P12_self_item"] > r["P12_self_learner"]),
     }
-    emergent = [p for p in checks if p not in BUILT_IN]
+    sealed = [p for p in checks if checks[p] is SEALED]  # held-out bands absent: no verdict (D0068)
+    emergent = [p for p in checks if p not in BUILT_IN and p not in sealed]
     passed = [p for p in emergent if checks[p]]
-    verdict = f"REPRODUCES {len(passed)} OF {len(emergent)} EMERGENT PATTERNS"
+    verdict = f"REPRODUCES {len(passed)} OF {len(emergent)} EMERGENT PATTERNS" + (f" ({len(sealed)} SEALED)" if sealed else "")
     failed = [p for p in emergent if not checks[p]]
     plumbing = "PLUMBING OK" if all(checks[p] for p in BUILT_IN) else "PLUMBING FAILED"
     return checks, verdict, failed, plumbing
@@ -3150,25 +3174,25 @@ def main():
         "Z3": inside("Z3_increase", r["Z3_increase"]),
     }
     v5b = {
-        "G1": all(inside(k, r[k]) for k in ("G1R_map", "G1R_pap", "G1R_pav")),  # restated 2026-10-31 (G1_* reported)
-        "G2": all(inside(k, r[k]) for k in ("G2_share", "G2_heavy", "G2_partial")),
-        "G3": all(inside(k, r[k]) for k in ("G3_pap", "G3_value")),
-        "G4": all(inside(k, r[k]) for k in ("G4_skip", "G4_wa", "G4_map")),
+        "G1": _all(inside(k, r[k]) for k in ("G1R_map", "G1R_pap", "G1R_pav")),  # restated 2026-10-31 (G1_* reported)
+        "G2": _all(inside(k, r[k]) for k in ("G2_share", "G2_heavy", "G2_partial")),
+        "G3": _all(inside(k, r[k]) for k in ("G3_pap", "G3_value")),
+        "G4": _all(inside(k, r[k]) for k in ("G4_skip", "G4_wa", "G4_map")),
         "H1": inside("H1_bottom", r["H1_bottom"]) and inside("H1_top", r["H1_top"]) and r["H1_top"] > r["H1_bottom"],
         "S1": inside("S1_harvesters", r["S1_harvesters"]),
     }
     v5c = {
         "M1": r["M1_gain_mid"] > max(r["M1_gain_low"], r["M1_gain_high"])
-              and all(inside(k, r[k]) for k in ("M1_switch_rw", "M1_asymmetry", "M1_neither_gain")),
+              and _all(inside(k, r[k]) for k in ("M1_switch_rw", "M1_asymmetry", "M1_neither_gain")),
         "M2": inside("M2_ratio", r["M2_ratio"]),
-        "M3": all(inside(k, r[k]) for k in ("M3_pairs", "M3_wrong_hub", "M3_right_hub")),
-        "M4": all(inside(k, r[k]) for k in ("M4_density", "M4_isolates", "M4_reciprocity", "M4_downhill")),
+        "M3": _all(inside(k, r[k]) for k in ("M3_pairs", "M3_wrong_hub", "M3_right_hub")),
+        "M4": _all(inside(k, r[k]) for k in ("M4_density", "M4_isolates", "M4_reciprocity", "M4_downhill")),
         "TK": inside("TK_trap", r["TK_trap"]) and r["TK_other"] < r["TK_trap"],
         "PH": (r["PH_style_intrusive_r"] < 0 if HARNESS_1104 else  # PH style review 2026-11-04 (a calibration check)
                inside("PH_intrusive", r["PH_intrusive"]) and inside("PH_supportive", r["PH_supportive"])),
     }
-    v5c_verdict = f"V5C: {sum(v5c.values())} OF 6" + (" | failed: " + ", ".join(k for k, v in v5c.items() if not v) if not all(v5c.values()) else "")
-    v5c_verdict += " | re-reported: " + ", ".join(f"{k} {'pass' if v5b[k] else 'fail'}" for k in ("G2", "H1", "S1"))
+    v5c_verdict = _vstr("V5C", v5c, 6)
+    v5c_verdict += " | re-reported: " + ", ".join(f"{k} {_pf(v5b[k])}" for k in ("G2", "H1", "S1"))
     v5d = {
         "B1": inside("B1_test", r["B1_test"]) and r["B1_map"] > r["B1_test"],
         "B2": r["B2_teacher"] > 0 and r["B2_peer"] > 0 and r["B2_teacher"] >= r["B2_peer"],
@@ -3176,7 +3200,7 @@ def main():
         "N1": inside("N1_low", r["N1_low"]) and inside("N1_high", r["N1_high"]),
         "N2": inside("N2_overall", r["N2_overall"]) and r["N2_top"] < r["N2_overall"] and inside("N2_bottom", r["N2_bottom"]),
     }
-    v5d_verdict = f"V5D: {sum(v5d.values())} OF 5" + (" | failed: " + ", ".join(k for k, v in v5d.items() if not v) if not all(v5d.values()) else "")
+    v5d_verdict = _vstr("V5D", v5d, 5)
     v5d_verdict += " | A1 plumbing " + ("OK" if r["A1_partial"] > 0 else "FAILED")
     v6a = {
         "LA": inside("LA_diff", r["LA_diff"]) and inside("LA_r", r["LA_r"]),
@@ -3190,7 +3214,7 @@ def main():
         "IL1": r["IL1_prac_blocked"] > r["IL1_prac_interleaved"] and inside("IL1_d1", r["IL1_d1"]) and r["IL1_d30"] > r["IL1_d1"],
         "IL3": r["IL3_high"] > r["IL3_low"],
     }
-    v6a_verdict = f"V6A: {sum(v6a.values())} OF 10" + (" | failed: " + ", ".join(k for k, v in v6a.items() if not v) if not all(v6a.values()) else "")
+    v6a_verdict = _vstr("V6A", v6a, 10)
     v6b = {
         "AT2": inside("AT2_r", r["AT2_r"]),
         "AT3": inside("AT3_quit", r["AT3_quit"]) and inside("AT3_beta", r["AT3_beta"]),
@@ -3200,8 +3224,8 @@ def main():
         "PS2": inside("PS2_quit", r["PS2_quit"]) and inside("PS2_share", r["PS2_share"]),
         "PS4": r["PS4_helpless"] < 0 and r["PS4_helpless"] < r["PS4_other"],
     }
-    v6b_verdict = f"V6B: {sum(v6b.values())} OF 7" + (" | failed: " + ", ".join(k for k, v in v6b.items() if not v) if not all(v6b.values()) else "")
-    v6b_verdict += " | AT1 plumbing " + ("OK" if inside("AT1_d", r["AT1_d"]) else "FAILED")
+    v6b_verdict = _vstr("V6B", v6b, 7)
+    v6b_verdict += " | AT1 plumbing " + _pf(inside("AT1_d", r["AT1_d"]), "OK", "FAILED", "SEALED")
     v6c = {
         "KP-a": inside("KPa_diff", r["KPa_diff"]) and inside("KPa_intuitive", r["KPa_intuitive"]),
         "KP-b": inside("KPb_before", r["KPb_before"]) and inside("KPbT_strong", r["KPbT_strong"])  # restated 2026-10-31
@@ -3209,41 +3233,41 @@ def main():
         "KP-c": inside("KPc_l1", r["KPc_l1"]) and inside("KPc_ratio", r["KPc_ratio"]),
         "KP-g": inside("KPg_gap", r["KPg_gap"]),
     }
-    v6c_verdict = f"V6C: {sum(v6c.values())} OF 4" + (" | failed: " + ", ".join(k for k, v in v6c.items() if not v) if not all(v6c.values()) else "")
+    v6c_verdict = _vstr("V6C", v6c, 4)
     v6d = {
         "NW-a": inside("NWa_r", r["NWa_r"]),
         "NW-c": inside("NWc_gap_sd", r["NWc_gap_sd"]) and abs(r["NWc_ratio_top"] - 1) < abs(r["NWc_ratio_all"] - 1),
         "NW-h": __import__("consolidate").nwh_check(r),  # corrected rule, one place (PREREGISTRATION "NW-h harness correction")
         "NW-i": inside("NWi_wicked", r["NWi_wicked"]) and r["NWi_structured"] < r["NWi_wicked"],
     }
-    v6d_verdict = f"V6D: {sum(v6d.values())} OF 4" + (" | failed: " + ", ".join(k for k, v in v6d.items() if not v) if not all(v6d.values()) else "")
+    v6d_verdict = _vstr("V6D", v6d, 4)
     v7c = {"RF1": inside("RF1_d", r["RF1_d"]), "KP-a": v6c["KP-a"], "KP-b": v6c["KP-b"], "C4": v5a["C4"]}
-    v7c_verdict = f"V7C: {sum(v7c.values())} OF 4" + (" | failed: " + ", ".join(c for c, v in v7c.items() if not v) if not all(v7c.values()) else "")
+    v7c_verdict = _vstr("V7C", v7c, 4)
     v7c_verdict += " | HC1 plumbing " + ("OK" if r["HC1_high"] > r["HC1_low"] else "FAILED")
     v7d = {"SL1": inside("SL1_err", r["SL1_err"]),
            "C4t": inside("C4_bottom", r["C4t_bottom"]) and inside("C4_top", r["C4t_top"]) and inside("C4_gap", r["C4t_gap"]),
            "RF1": inside("RF1_d", r["RF1_d"]), "KP-a": v6c["KP-a"]}
-    v7d_verdict = f"V7D: {sum(v7d.values())} OF 4" + (" | failed: " + ", ".join(c for c, v in v7d.items() if not v) if not all(v7d.values()) else "")
+    v7d_verdict = _vstr("V7D", v7d, 4)
     v7e = {"C4m": inside("C4_bottom", r["C4m_bottom"]) and inside("C4_top", r["C4m_top"]) and inside("C4_gap", r["C4m_gap"]),
            "RF1": inside("RF1_d", r["RF1_d"]), "SL1": inside("SL1_err", r["SL1_err"])}
-    v7e_verdict = f"V7E: {sum(v7e.values())} OF 3" + (" | failed: " + ", ".join(c for c, v in v7e.items() if not v) if not all(v7e.values()) else "")
+    v7e_verdict = _vstr("V7E", v7e, 3)
     v7f = {"SP1": r["SP1_best_gap"] in (5, 10), "P13": inside("P13_summer_loss", r["P13_summer_loss"]), "IL1": v6a["IL1"]}
-    v7f_verdict = f"V7F: {sum(v7f.values())} OF 3" + (" | failed: " + ", ".join(c for c, v in v7f.items() if not v) if not all(v7f.values()) else "")
+    v7f_verdict = _vstr("V7F", v7f, 3)
     v7g = {"B2r": r["B2r_teacher"] > 0 and r["B2r_peer"] > 0 and r["B2r_teacher"] >= r["B2r_peer"],
            "NW-a": inside("NWa_r", r["NWa_r"])}
-    v7g_verdict = f"V7G: {sum(v7g.values())} OF 2" + (" | failed: " + ", ".join(c for c, v in v7g.items() if not v) if not all(v7g.values()) else "")
+    v7g_verdict = _vstr("V7G", v7g, 2)
     v7h = {"SP1": v7f["SP1"], "IL1": v6a["IL1"], "C4m": v7e["C4m"], "P13": v7f["P13"], "RG1": r["RG1_bottom_share"] >= 0.5}
-    v7h_verdict = f"V7H: {sum(v7h.values())} OF 5" + (" | failed: " + ", ".join(c for c, v in v7h.items() if not v) if not all(v7h.values()) else "")
+    v7h_verdict = _vstr("V7H", v7h, 5)
     v7i = {"LD": v6a["LD"], "LE": v6a["LE"], "SP1": v7f["SP1"], "IL1": v6a["IL1"], "P13": v7f["P13"]}
-    v7i_verdict = f"V7I: {sum(v7i.values())} OF 5" + (" | failed: " + ", ".join(c for c, v in v7i.items() if not v) if not all(v7i.values()) else "")
+    v7i_verdict = _vstr("V7I", v7i, 5)
     v7j = {"AT2": v6b["AT2"], "AT3": v6b["AT3"], "AT4": v6b["AT4"]}
-    v7j_verdict = f"V7J: {sum(v7j.values())} OF 3" + (" | failed: " + ", ".join(c for c, v in v7j.items() if not v) if not all(v7j.values()) else "")
+    v7j_verdict = _vstr("V7J", v7j, 3)
     ee = {"EE1": r["EE1_peak_decile"] <= 2 and r["EE1_top_over_bottom"] <= 1 / 3,
           "EE2": 0.38 <= r["EE2_S_by_third"][1] <= 0.58,
           "EE3": r["EE3_correct"] > r["EE3_popular"] > r["EE3_other"]}
-    ee_verdict = f"EE: {sum(ee.values())} OF 3" + (" | failed: " + ", ".join(c for c, v in ee.items() if not v) if not all(ee.values()) else "")
-    v5b_verdict = f"V5B: {sum(v5b.values())} OF 6" + (" | failed: " + ", ".join(k for k, v in v5b.items() if not v) if not all(v5b.values()) else "")
-    v5a_verdict = f"V5A: {sum(v5a.values())} OF 5" + (" | failed: " + ", ".join(k for k, v in v5a.items() if not v) if not all(v5a.values()) else "")
+    ee_verdict = _vstr("EE", ee, 3)
+    v5b_verdict = _vstr("V5B", v5b, 6)
+    v5a_verdict = _vstr("V5A", v5a, 5)
     out = {"version": VERSION, "seed": args.seed, "seconds": round(time.time() - t0), "verdict": verdict, "summer": summer,
            "v5a": v5a_verdict, "v5a_checks": v5a, "v5b": v5b_verdict, "v5b_checks": v5b, "v5c": v5c_verdict, "v5c_checks": v5c, "v5d": v5d_verdict, "v5d_checks": v5d, "v6a": v6a_verdict, "v6a_checks": v6a, "v6b": v6b_verdict, "v6b_checks": v6b, "v6c": v6c_verdict, "v6c_checks": v6c, "v6d": v6d_verdict, "v6d_checks": v6d, "v7c": v7c_verdict, "v7c_checks": v7c, "v7d": v7d_verdict, "v7d_checks": v7d, "v7e": v7e_verdict, "v7e_checks": v7e, "v7f": v7f_verdict, "v7f_checks": v7f, "v7g": v7g_verdict, "v7g_checks": v7g, "v7h": v7h_verdict, "v7h_checks": v7h, "v7i": v7i_verdict, "v7i_checks": v7i, "v7j": v7j_verdict, "v7j_checks": v7j, "ee": ee_verdict, "ee_checks": ee,
            "note_P7b": "target in doubt: see the Corrections section of the pre-registration (not yet published)",
@@ -3263,7 +3287,7 @@ def main():
                                                               **({"COPY_NO_RETRIEVAL": W.COPY_NO_RETRIEVAL}
                                                                  if W.COPY_NO_RETRIEVAL else {})}}
     Path(__file__).with_name("out").mkdir(exist_ok=True)
-    Path(__file__).with_name("out").joinpath(f"patterns-{VERSION}-seed{args.seed}.json").write_text(json.dumps(out, indent=1, default=float))
+    Path(__file__).with_name("out").joinpath(f"patterns-{VERSION}-seed{args.seed}.json").write_text(json.dumps(out, indent=1, default=_SB.jsonable))
     print(verdict, "| failed:", ", ".join(failed) or "none", "|", plumbing, "|", summer, "|", v5a_verdict, "|", v5b_verdict, "|", v5c_verdict, "|", v5d_verdict, "|", v6a_verdict, "|", v6b_verdict, "|", v6c_verdict, "|", v6d_verdict, "|", v7c_verdict, "|", v7d_verdict, "|", v7e_verdict, "|", v7f_verdict, "|", v7g_verdict, "|", v7h_verdict, "|", v7i_verdict, "|", v7j_verdict, "|", ee_verdict)
     for k, v in r.items():
         print(f"  {k:22s} {v:.4f}" if isinstance(v, float) else f"  {k:22s} {v}")

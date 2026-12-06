@@ -25,7 +25,7 @@ MEASURE_ERR = ("the source estimate is on observed scores of instruments whose r
                "error pulls a correlation toward 0 without changing its sign, so the size the band should hold is "
                "uncertain: a harness value read without that error can sit further from 0 than the source's")
 CLASS_ACH = ("SaupeEimers2013 pp. 17-19 (one/two-semester GPA .66-.84); MCAS1999 Table 16-1 p. 99 and MCAS2016 Table "
-             "3-34 p. 71 (state tests .85-.93) (reviews/2026-11-10-reliability-ranges.yaml, AT5_d)")
+             "3-34 p. 71 (state tests [sealed]-[sealed]) (reviews/2026-11-10-reliability-ranges.yaml, AT5_d)")
 SC_CLASS = ("TIMSS 2015 Methods Appendix 15A, Students Confident in Mathematics, grade 4: Cronbach alpha .69-.89 over 53 "
             "country/benchmarking rows (England .87); PIRLS 2016 Methods Appendix 14A, Students Confident in Reading: alpha "
             ".53-.85 over 57 rows (England .82). Range = product of the two sides, .69 x .53 = .366 to .89 x .85 = .757, "

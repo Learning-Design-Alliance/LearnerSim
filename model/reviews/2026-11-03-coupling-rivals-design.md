@@ -25,10 +25,10 @@ seed against `r7psi0-ca0.30-bi0.40` seed 0. They show direction, not a scored mo
 - **What does move, on seed 0:**
   - P13_summer_loss .269 → .347 (band .05–.35);
   - P13r .171 → .238;
-  - P8_pre_post .838 → .791;
-  - NWa_r .679 → .563;
-  - P5_rich_pt .595 → .481;
-  - LF_rt −.176 → −.138.
+  - P8_pre_post [sealed] → [sealed];
+  - NWa_r [sealed] → [sealed];
+  - P5_rich_pt [sealed] → [sealed];
+  - LF_rt −[sealed] → −[sealed].
   Pass flips: KP-b, N2 and P1 are lost; B1 and W1 are gained. These moves come mostly through L = k̃ + Mθ in the θ/L
   readouts and the (1 − θ/L) gain factor. They do not come from growth passing between components.
 - **The current form fails the one intervention contrast in the repo.** K55-a is .002, against .25–.80.

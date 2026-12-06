@@ -17,7 +17,7 @@ stands now.
 WHY. Row 55 (release base): with R55_WE level 1 (the 0.5 halving only on automated components) novices gain from worked
 examples (B6_novice g +.186, P 1.00) but the top third gains as much (t3 +.135), so B6_reversal fails with sign "+"; on
 the base (halving every assisted short attempt) B6 passes only because the halving harms the top third (EXPERTS
-HARMED). Row 188: P4_expert reads +.296 (seed SE .021) against its band [-.80, -.10]: the world has no expertise
+HARMED). Row 188: P4_expert reads [sealed] (seed SE [sealed]) against its band [[sealed], [sealed]]: the world has no expertise
 reversal, because assistance only ever removes load. Kalyuga, Chandler, Tuovinen & Sweller 2001 (J Educ Psychol 93,
 579-588, doi:10.1037/0022-0663.93.3.579; Tables 1-2, pp. 583, 586) and Kalyuga, Ayres, Chandler & Sweller 2003 (Educ
 Psychol 38, 23-31, doi:10.1207/S15326985EP3801_4; pp. 24, 27) put the expert's cost in processing: worked steps the
@@ -123,7 +123,7 @@ THE READOUTS (one clone lab, frozen at the build commit; HARNESS on every KA, B6
          (default off), as rows 267 and 55 did.
   P4     patterns.p4_assistance at day 270 on the main trajectory, config C2 (emulator_v2 R5 + H), N 1500 (the body of
          vbc_55_57.p4_readout, written here so the clone needs none of that script's imports), seeds 0-9: P4_novice
-         (band [.20, .90]) and P4_expert (band [-.80, -.10]; patterns.BANDS).
+         (band [[sealed], [sealed]]) and P4_expert (band [[sealed], [sealed]]; patterns.BANDS).
   TGT    clone_lab Readout.targets() (the 33 C2 targets, N 1500), seed 0 for every cell, seeds 0-3 for rel_0: P13 mean,
          seed SE and band [.05, .35]. RULE (row 55's): a cell whose seed-0 digest equals rel_0's has rel_0's targets
          (the school world never assists a short item); otherwise its seeds 1-3 are run too and P13 is read from them.
@@ -147,7 +147,7 @@ amendment committed before results are read):
       source design at immediate changes "-" at 3 SE and by at least 2 x M0's seed SE of that g
       (clone_lab.plant_visible); and P4_expert changes "-" at 3 SE and by at least 2 x M0's seed SE of P4_expert.
   RES 3 x rel_0's seed SE of g is at most .15 for B6_novice (7-day design) and for B6SRC_novice (source design), and at
-      most .10 for B1 and SA1 (SA_C 6); rel_0's seed SE of P4_expert at most .03; of P13 at most .03.
+      most [sealed] for B1 and SA1 (SA_C 6); rel_0's seed SE of P4_expert at most [sealed]; of P13 at most [sealed].
 
 THE CLASSES (per cell, from seed means, fixed here):
   SOURCE (row 55's, per design): from the per-seed g of worked - problem in t1 and t3, each signed at 3 SE:
@@ -202,7 +202,7 @@ PRIORS (written before any run). Form A: little or no change at RED_C 4 (absorbe
 RED_C 1-2 (top third frac about 1.7 times the novices'), novices still "+" at .5-1 and shrinking at 2; on the source
 design the novice gain is about half the all-examples design's (half the attempts assisted), so B6SRC_novice may be
 "0" at 2 SE. P4_expert falls at every form-B point (its experts know both components well: known up to 2) and toward its
-band; whether it reaches -.10 is open. P4_novice falls too (its novices also know part of each component). SA1 moves (it
+band; whether it reaches [sealed] is open. P4_novice falls too (its novices also know part of each component). SA1 moves (it
 runs assisted attempts; row 55's level 1 moved it toward by +.07); its direction under M1 is open. B1, B2, B3, B7, B8
 and P13: "=" everywhere. M3 at the base: the halving still harms the top third, so EXPERTS HARMED as in row 55.
 
@@ -270,7 +270,10 @@ CELLS = {"rel_0": {}, "rel_1": {"R55_WE": 1}, "M0": {"R188_RED": 1, "R188_RED_C"
 M1_CELLS = tuple(FORM_A) + tuple(FORM_B)
 FLOOR_SPECS = {"off": {"R188_RED": 0, "R188_RED_C": 4.0}, "PLB": {"R188_RED": 2, "R188_RED_C": 12.0}}
 R55_SPECS = {"r55_0": {}, "r55_1": {"R55_WE": 1}}
-P4_BANDS = {"P4_novice": (0.20, 0.90), "P4_expert": (-0.80, -0.10)}  # patterns.BANDS (read only)
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+P4_BANDS = _SB.restore("model/diag/row188_redundancy_load.py:P4_BANDS", {})  # patterns.BANDS (read only)
 GUARD_DESIGNS = {"B1": ("B1",), "B2": ("B2SRC_M", "B2SRC_S"), "B3": ("B2SRC_M", "B2SRC_S"), "B7": ("B7",),
                  "B8": ("B8",)}
 RES_B6, RES_MAX, RES_P4, RES13 = 0.15, 0.10, 0.03, 0.03

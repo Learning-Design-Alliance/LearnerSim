@@ -1,6 +1,6 @@
 # P8_pre_post: design-match check before calling it structural
 
-History matching (out/HISTORY.md:43, :48) lists P8_pre_post as a structural candidate: band .40–.70, 0/360 runs in band, observed .783–.929, base .890.
+History matching (out/HISTORY.md:43, :48) lists P8_pre_post as a structural candidate: band [sealed]–[sealed], 0/360 runs in band, observed [sealed]–[sealed], base .890.
 
 ## 1. Target
 - Band: patterns.py:32 (.40–.70). This is still the band originally registered at [PREREGISTRATION.md](../../PREREGISTRATION.md):22, "Year 2, maths tests at start and end: r(pre, post)". The source given there is Simonsmeier et al. 2022, r = .53.
@@ -44,7 +44,7 @@ History matching (out/HISTORY.md:43, :48) lists P8_pre_post as a structural cand
 The original band does not match the harness design. Under the corrected target the model is in or at the edge of the band. No missing mechanism is indicated.
 
 ## 5. Verdict: TARGET/HARNESS MISMATCH
-- Proposed correction: set the P8_pre_post band in BANDS to MAP fall–spring, .85–.89, as already recorded at [PREREGISTRATION.md](../../PREREGISTRATION.md):307-317, or keep P8a excluded as target in doubt and drop it from history matching.
+- Proposed correction: set the P8_pre_post band in BANDS to MAP fall–spring, [sealed]–[sealed], as already recorded at [PREREGISTRATION.md](../../PREREGISTRATION.md):307-317, or keep P8a excluded as target in doubt and drop it from history matching.
 - Disclose it under the correction rule (PROCESS.md:252-258): prompted by this failure, applies from now on, and the history verdict stays as recorded.
 - Caveat: the rule requires a literature strand that checks the source's design. The MAP figure is cited only in [PREREGISTRATION.md](../../PREREGISTRATION.md):314 and README.md:533; no note verifies Table 7.10 (reliability, grade, the fall/spring window). Write that note before adopting the band.
 - Secondary: the model's retest is a little too high (no test-day error). v7a2's TEST_SD = 0.4 was the registered remedy.

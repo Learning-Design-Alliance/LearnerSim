@@ -10,7 +10,7 @@ Compute: 505 jobs, 19.5 core-hours, local, nothing rented.
 ## Floor
 
 All seven checks pass (F0-F6). F2 reproduces the fast tier's reference exactly, and the hold's three readings
-(P8_pre_post .8917, AT5_d -.057 and -.044) are reproduced on the pre-D0025 base.
+(P8_pre_post [sealed], AT5_d [sealed] and [sealed]) are reproduced on the pre-D0025 base.
 
 The amendment: F4(d) asked that QRUN and NOTICE rise strictly with their constants "over the stage-2 cells". Stage 1
 kept only NOTICE_K 8, so for NOTICE there was one level and the check could not be evaluated. Both readouts are analytic
@@ -29,9 +29,9 @@ pre-registered rule, and it is not evidence that the current setting fits best.*
   - (8, .6, .74), (8, .6, .81) and (8, .53, .74) pass the guard on every key on the real data. They are UNRESOLVED
     because the G3 plant check fails at 31 seeds: on P10_spurt, T1_dip_share, P10_var_ratio or P4_novice the interval
     is about +-.5 to .6 SD wide, so a planted +.5 SD move and a planted +1.5 SD move both read UNRESOLVED. For
-    (8, .53, .74) the only such key is P4_novice, at exactly the edge (planted +.5 reads [-.00, 1.00]); its real move
+    (8, [sealed], [sealed]) the only such key is P4_novice, at exactly the edge (planted [sealed] reads [[sealed], [sealed]]); its real move
     is +.16 SD [-.34, +.66].
-  - (8, .53, .81) is UNRESOLVED on the data: P10_var_ratio moved +.77 SD [+.37, +1.17], an interval containing the
+  - (8, [sealed], [sealed]) is UNRESOLVED on the data: P10_var_ratio moved [sealed] SD [[sealed], [sealed]], an interval containing the
     1 SD limit.
   - (8, .53, .5) has the NWc_gap_sd defect below and fails the plant check on nine keys at 16 seeds.
   Only an ADMISSIBLE cell enters the likelihood, so REL is scored alone and takes posterior 1.
@@ -40,7 +40,7 @@ pre-registered rule, and it is not evidence that the current setting fits best.*
   REL misses QRUN by -2.71 SD; every Q_RUN .74/.81 cell removes that miss. SKIP_PAV .53 improves SCHW (+2.83/+2.86
   against +3.14/+3.19).
 - Q_RUN .74 v .81 remains a tie (.370 v .354 at SKIP_PAV .53).
-- The guard-only targets do not separate the cells: TG_ratio 2.48-2.56, AT5_d .029-.038, P8_pre_post .876-.877, all
+- The guard-only targets do not separate the cells: TG_ratio [sealed]-[sealed], AT5_d [sealed]-[sealed], P8_pre_post [sealed]-[sealed], all
   in band on every NOTICE_K 8 cell. S6 (AT5_d and P8_pre_post in the likelihood) changes nothing.
 
 ## For row 412
@@ -62,7 +62,7 @@ David asked for, not the re-score's rule). REL and (8, .53, .74) on 17 more spen
 v8f and not used), the same lab, base and guard. Outputs: `diag/out/row408-joint/confirm/`.
 
 - ROW 408 CONFIRM (8, .53, .74): ADMISSIBLE AT 48 SEEDS. Every one of 26 guard keys admissible; G3's plants all read
-  as expected. P4_novice +.23 SD [-.17, +.64].
+  as expected. P4_novice [sealed] SD [[sealed], [sealed]].
 - Likelihood with REL and (8, .53, .74) the admissible set: (8, .53, .74) .991, REL .009.
 - Advice (E19 on 31 seeds): floor AF1-AF3 pass; NO RECOMMENDATION CHANGES ON E1-E9. E10 (held out of the advice)
   settled, arm ahead, shift +.000.

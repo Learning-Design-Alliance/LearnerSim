@@ -234,7 +234,7 @@ PRIORS (before any run; from rows 411 and 414's reports and the code; nothing of
 .1-.3 at 0 (L keeps its growth coupling to theta). FIT: r* .55 [.3, .8], P .85 that some START_RHO in [0, 1] reaches
 the CI. Rivals (shifts from REL like row 411's): K1 -.09, K3 -.10, K4 -.05 [-.12, 0], K8 -.05, KC -.22 [-.35, -.10];
 none of K1-K8 fits (P .9), KC fits P .3. Guard: SR fit ADMISSIBLE P .55 (a start decoupled from L changes who is a
-novice: P4_novice and the H1 keys may move). Rival test: SR fit top P .75 (SIMON at z about 0 against +4 to +5 for the
+novice: P4_novice and the H1 keys may move). Rival test: SR fit top P [sealed] (SIMON at z about 0 against +4 to +5 for the
 rivals), CLEAR P .6; REL p < .01. Advice: no label changes P .7.
 
 COMPUTE AND PLACEMENT (the research repository's rented-compute lessons note, section 11). Local: 4 cores, 15 GB host,

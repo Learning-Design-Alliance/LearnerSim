@@ -100,7 +100,7 @@ OPTION_ELIMINATION_NOTE = (
     "miserr[pick] = ...`). subsystems.py loses that flow twice: a subscript slice is treated as index use, not value "
     "flow, and resolve().up() skips a glue statement's control dependence (`stmt` reads), so the guarded store does "
     "not carry the guard's producer. The mechanism therefore has no static out-edge, while its ablation moves KPa, "
-    "TF_ratio, C4S and N1 by up to |z| 46. A static-graph gap (masked stores and guards through glue), not a hidden "
+    "TF_ratio, C4S and N1 by up to |z| [sealed] A static-graph gap (masked stores and guards through glue), not a hidden "
     "pathway in the model; the same gap can hide other mask-shaped flows.")
 
 

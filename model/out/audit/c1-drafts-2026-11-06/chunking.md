@@ -88,7 +88,7 @@ either**: school-maths logs neither reverse an order nor vary groupings by desig
 **Observable.** Per learner and multi-KC composite, the residual of composite success (and response time, where logged)
 after a parts model, tested for a single step change (one changepoint) against a smooth trend.
 **Targets.** `P10_spurt` (held-out; van der Maas & Molenaar 1992: "spurts", "increased variability ... during
-transitional periods") and `P10_var_ratio`; T1 (Donner & Hardy 2015, FULL: a post-transition drop in 78% of
+transitional periods") and `P10_var_ratio`; T1 (Donner & Hardy 2015, FULL: a post-transition drop in [sealed] of
 transitions, recovery above the old trajectory within 50 exercises in > 80%; diagnostic). Literature for the route
 switch: Rickard 1997 (~60 exposures per item to complete retrieval), Tenison & Anderson 2016 (abrupt RT changes).
 **Direction.** The in-world form predicts, after discovery, a rise in composite success relative to the parts model on

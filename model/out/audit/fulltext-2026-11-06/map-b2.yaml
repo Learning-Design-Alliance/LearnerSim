@@ -45,19 +45,19 @@ IL1_d1:
     ABSTRACT/SECONDARY for the 1-day d and its interval. No field value is changed in this batch; updates are offered.'
   updates_offered:
     source.locator (Rohrer part):
-      value: 'Results, p. 905: 1-day test, interleaved 80% (SD 33%) vs blocked 64% (SD 42%), t(62) = 2.39, p = .02,
-        d = 0.42, 95% CI [0.07, 0.77]; 30-day 74% (SD 39%) vs 42% (SD 43%), t(62) = 4.54, d = 0.79 [0.43, 1.15].
+      value: 'Results, p. 905: 1-day test, interleaved sealed (SD sealed) vs blocked sealed (SD sealed), t(62) = sealed, p = sealed,
+        d = sealed, sealed CI [sealed, sealed]; 30-day sealed (SD sealed) vs sealed (SD sealed), t(62) = sealed, d = sealed [sealed, sealed].
         n = 63 per delay group (Design, p. 904).'
       read_level: FULL
     estimand.population_age:
       value: '126 seventh graders, nine classes, one large public middle school in Tampa, Florida, 2013-2014; only
         students with a passing Grade 6 FCAT score; "Nearly every student was 12 years old at the beginning of the
-        study"; 48% girls; 38% free or reduced-price lunch'
+        study"; sealed girls; sealed free or reduced-price lunch'
       locator: Rohrer et al. 2015 p. 903 (Participants)
       read_level: FULL
     estimand.estimator / harness.mismatches (d denominator), source side:
       value: 'not reported in source: the article does not say which SD forms d. Derived check (ours, from the printed
-        rounded values): (80 - 64) / sqrt((33^2 + 42^2)/2) = 0.42, so the printed d is consistent with the root mean
+        rounded values): (80 - 64) / sqrt((33^2 + 42^2)/2) = sealed, so the printed d is consistent with the root mean
         square of the two within-student condition SDs, not with the SD of the paired difference (t(62) is a paired
         test on 63 students). The derivation is ours and is not a source statement.'
       locator: Rohrer et al. 2015 p. 905 (Results); whole text searched for "pooled" (only the Welch note on the
@@ -756,8 +756,8 @@ M3_wrong_hub:
     locator: Becker et al. 2017 Results, Materials and Methods
     read_level: FULL
   estimand.unit:
-    value: 'percent change in average group error, centralized networks, "center away from truth": mean +19%, median
-      +32% (n = 13 trials, P < 0.01 for both); the SD values behind these two percentages are not printed in the text'
+    value: 'percent change in average group error, centralized networks, "center away from truth": mean sealed, median
+      sealed (n = 13 trials, P < sealed for both); the SD values behind these two percentages are not printed in the text'
     locator: Becker et al. 2017 Results, "Centralized Networks"; Fig. 1B/1C
     read_level: FULL
   estimand.instrument:
@@ -791,7 +791,7 @@ M3_wrong_hub:
     read_level: FULL
   harness.statistic:
     value: 'patterns.m3_central(w)["M3_wrong_hub"] = (w1 - w0) / w0: as M3_right_hub with the hub''s bare answer wrong
-      (other_y all False) at confidence 0.85'
+      (other_y all False) at confidence sealed'
     locator: patterns.py:741-762, 2308; world.py:2095-2105
     read_level: CODE
   harness.function:
@@ -800,13 +800,13 @@ M3_wrong_hub:
     read_level: CODE
   harness.mismatches:
     - field: unit (construct)
-      source: numeric group-mean error (+19%) and median error (+32%)
+      source: numeric group-mean error (sealed) and median error (sealed)
       harness: share of individuals wrong on a trap item
       handling: declared
       read_level: CODE
     - field: instrument (hub)
       source: participant hub through neighbour averages, two rounds
-      harness: direct bare answer, once, confidence 0.85
+      harness: direct bare answer, once, confidence sealed
       handling: declared
       read_level: CODE
     - field: contrast (category)

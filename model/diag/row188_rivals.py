@@ -9,7 +9,7 @@ this script. The run it extends is (diag/row188_redundancy_load.py, diag/README.
 
 THE QUESTION. M1 (a redundancy load on assisted attempts, sum over a composite's components of
 clip(theta / L)) gives the expert route on B6 (B1, B2 and A8 pass B6 on the 7-day design), but every grid point that
-brings P4_expert into [-.80, -.10] takes P4_novice out of [.20, .90]: P4's bottom third knows part of both components
+brings P4_expert into [[sealed], [sealed]] takes P4_novice out of [[sealed], [sealed]]: P4's bottom third knows part of both components
 (probe below), and the load is summed over both. On B6's source design (M3: half the attempts assisted, same-session
 check) the novice effect is at most +.06 against the published +.79. David: "it feels like we're making a decision
 without testing the merits of both."
@@ -46,7 +46,7 @@ is the cell with the setting at 0, which for every M1-type family is M0 (the cos
                 sourced form beyond theta / L; Tetzlaff et al. 2025 s8.1 offer interactivity as one reason the primary
                 stratum is small, which is carried in H1 below. Disclosed, not scored.
   H3  a graded gain-side cost (the programme's own earlier rival, found by the prior-study search;       traces/cogload_rig1/cogload_forms.py: "F1, assisted composite gain x (1 - RHO x frac)", SUPPORTED at RHO 1 on the
-      6 Nov base with P4_novice .463 and P4_expert -.207, not staged): on an assisted attempt each component's gain
+      6 Nov base with P4_novice [sealed] and P4_expert [sealed], not staged): on an assisted attempt each component's gain
       is multiplied by max(0, 1 - RHO x clip(theta/L, 0, 1)), no load, and the 0.5 halving removed (short and composite
       branches; left the short branch undecided, it is applied here so B6 can see it). Cells RHO .5, .75, 1.0:
       G05, G075, G1. Grounding: Kalyuga et al. 2001 p. 587 (redundant processing costs learning) and 2003 p. 24;
@@ -60,8 +60,8 @@ is the cell with the setting at 0, which for every M1-type family is M0 (the cos
       splitting along the median" or assumed from grade level, field of study, an intervention or self-evaluation
       (s1 p. 2; s6.4 p. 5; Table 3: 32 of 60 studies measured). So they are partial knowers relative to their sample,
       as P4's bottom third is. Three readings of P4 (estimate, sigma):
-        POOLED    the bands as they stand (P4_novice [.20, .90], P4_expert [-.80, -.10]; read as +-2 sigma: .55, .175
-                  and -.45, .175). David kept the pooled band for P4_novice and marked it not age-supported (                  11 Nov). THE VERDICT IS READ HERE.
+        POOLED    the bands as they stand (P4_novice [[sealed], [sealed]], P4_expert [[sealed], [sealed]]; read as +-2 sigma: [sealed], [sealed]
+                  and [sealed], [sealed]). David kept the pooled band for P4_novice and marked it not age-supported (                  11 Nov). THE VERDICT IS READ HERE.
         AGE       Table 1, Primary Education (2 studies, 4 effects, the reference category): novices -0.29 [-0.84, 0.27],
                   experts -0.26 [-0.71, 0.20] (sigma = CI half width / 1.96). The reading declined.
         MEASURED  Table 3, Measurement (32 studies): the table prints the reference row (grade level: novices .19
@@ -122,7 +122,7 @@ dated amendment committed before results are read):
       the real families has the top posterior, a posterior >= .5 and P(top) >= .8.
   FPD THE DOSE READOUT SEES A PLANTED COST: PLB against M0 on DOSE, paired: the top third's g (worked - problem) at
       immediate changes "-" at 3 SE and by at least 2 x M0's seed SE of that g (clone_lab.plant_visible).
-  RES rel_0's 3 x seed SE of g at most .15 for B6_novice, B6SRC_novice and B6DOSE_novice; P4_expert's seed SE at most .03.
+  RES rel_0's 3 x seed SE of g at most [sealed] for B6_novice, B6SRC_novice and B6DOSE_novice; P4_expert's seed SE at most [sealed].
 
 THE SCORE (diag/rival_score.py, as committed with this docstring): families as listed (H0-HALF, H0-L1, H0-NOCOST,
 H0-M1A, H0-M1B, H2-THR, H2-MAX, H2-MEAN, H3-GAIN), equal priors (1/9), a family's evidence the mean of its cells'
@@ -191,9 +191,9 @@ prior-study search had missed the programme's own on-age ladder record for P4_no
 Leahy & Sweller 2005, J Exp Psychol Appl 11(4), 266-276, doi:10.1037/1076-898X.11.4.266, Grade 4 and Grade 5 pupils in
 Sydney, Phase 1 (novices), study minus imagination, pooled g .724 (SE .268) [.20, 1.25]; not a Tetzlaff included study.
 The same record shows the primary stratum's identifiable members are null or positive (Leslie et al. 2012 factual
-outcomes -.17 and .06; Kalyuga et al. 2013 immediate .24). So the on-age evidence on P4_novice is split, not low.
+outcomes [sealed] and [sealed]; Kalyuga et al. 2013 immediate [sealed]). So the on-age evidence on P4_novice is split, not low.
 A fourth reading is added, as a sensitivity on the main set only (the verdict stays on POOLED):
-  ONAGE-REP  P4_novice Target(.724, .268) (Leahy & Sweller 2005, the record's pooled value); P4_expert as AGE
+  ONAGE-REP  P4_novice Target([sealed], [sealed]) (Leahy & Sweller 2005, the record's pooled value); P4_expert as AGE
              (Tetzlaff Table 1 primary, -.26 [-.71, .20]), since no on-age replication for experts is recorded.
 The H1 string gains "; UNDER ONAGE-REP: top <family> (p ...)" before "THE PROPOSAL", and HOLDS requires the same top
 family under AGE, MEASURED and ONAGE-REP. Nothing else changes.
@@ -226,6 +226,9 @@ import row188_redundancy_load as R188  # noqa: E402
 OUT = HERE / "out" / "row188-rivals"
 OLD = HERE / "out" / "row188-redundancy" / "records"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import layout; sys.path.pop(0)  # noqa: E402  (model/layout.py)
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 WMREL = layout.MODEL_REL
 SEEDS = tuple(range(10))
 TSEEDS = (0, 1, 2, 3)
@@ -250,14 +253,14 @@ FAMILIES = {"H0-HALF": ["rel_0"], "H0-L1": ["rel_1"], "H0-NOCOST": ["M0"], "H0-M
 assert sorted(c for v in FAMILIES.values() for c in v) == sorted(list(REUSED) + list(NEW))
 NR_CELLS = ("rel_0", "rel_1", "M0", "A8", "B2")
 GUARD_DESIGNS = ("B1", "B2SRC_M", "B2SRC_S", "B7", "B8")
-READINGS = {"POOLED": {"P4_novice": RS.band_target(0.20, 0.90, "patterns.BANDS P4_novice, +-2 sigma"),
-                       "P4_expert": RS.band_target(-0.80, -0.10, "patterns.BANDS P4_expert, +-2 sigma")},
-            "AGE": {"P4_novice": RS.ci_target(-0.29, -0.84, 0.27, "Tetzlaff 2025 Table 1, Primary, novices"),
-                    "P4_expert": RS.ci_target(-0.26, -0.71, 0.20, "Tetzlaff 2025 Table 1, Primary, experts")},
-            "MEASURED": {"P4_novice": RS.Target(0.19 + 0.22, 0.175, "Tetzlaff 2025 Table 3, .19 + .22 (derived)"),
-                         "P4_expert": RS.Target(-0.95 + 0.74, 0.175, "Tetzlaff 2025 Table 3, -.95 + .74 (derived)")},
-            "ONAGE-REP": {"P4_novice": RS.Target(0.724, 0.268, "Leahy & Sweller 2005 Phase 1, pooled (amendment 1)"),
-                          "P4_expert": RS.ci_target(-0.26, -0.71, 0.20, "Tetzlaff 2025 Table 1, Primary, experts")}}
+READINGS = {"POOLED": {"P4_novice": RS.band_target(_SB.lit("model/diag/row188_rivals.py@253-1"), _SB.lit("model/diag/row188_rivals.py@253-2"), "patterns.BANDS P4_novice, +-2 sigma"),
+                       "P4_expert": RS.band_target(_SB.lit("model/diag/row188_rivals.py@254-12"), _SB.lit("model/diag/row188_rivals.py@254-13"), "patterns.BANDS P4_expert, +-2 sigma")},
+            "AGE": {"P4_novice": RS.ci_target(_SB.lit("model/diag/row188_rivals.py@255-14"), _SB.lit("model/diag/row188_rivals.py@255-15"), _SB.lit("model/diag/row188_rivals.py@255-3"), "Tetzlaff 2025 Table 1, Primary, novices"),
+                    "P4_expert": RS.ci_target(_SB.lit("model/diag/row188_rivals.py@256-16"), _SB.lit("model/diag/row188_rivals.py@256-17"), _SB.lit("model/diag/row188_rivals.py@256-4"), "Tetzlaff 2025 Table 1, Primary, experts")},
+            "MEASURED": {"P4_novice": RS.Target(_SB.lit("model/diag/row188_rivals.py@257-18") + _SB.lit("model/diag/row188_rivals.py@257-19"), _SB.lit("model/diag/row188_rivals.py@257-5"), _SB.lit("model/diag/row188_rivals.py@257-6")),
+                         "P4_expert": RS.Target(_SB.lit("model/diag/row188_rivals.py@258-23") + _SB.lit("model/diag/row188_rivals.py@258-20"), _SB.lit("model/diag/row188_rivals.py@258-7"), _SB.lit("model/diag/row188_rivals.py@258-8"))},
+            "ONAGE-REP": {"P4_novice": RS.Target(_SB.lit("model/diag/row188_rivals.py@259-9"), _SB.lit("model/diag/row188_rivals.py@259-10"), "Leahy & Sweller 2005 Phase 1, pooled (amendment 1)"),
+                          "P4_expert": RS.ci_target(_SB.lit("model/diag/row188_rivals.py@260-21"), _SB.lit("model/diag/row188_rivals.py@260-22"), _SB.lit("model/diag/row188_rivals.py@260-11"), "Tetzlaff 2025 Table 1, Primary, experts")}}
 RES_B6, RES_P4 = 0.15, 0.03
 CAVEAT = ("development evidence on spent seeds 0-9 (targets 0-3); every grid (RED_C, TAU, RHO) and every new weighting "
           "is judgement, not fitted or sourced; B6's sizes are adult apprentices tested in the same session (Kalyuga et "

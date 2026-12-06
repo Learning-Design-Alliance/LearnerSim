@@ -4,7 +4,7 @@ seeds, on the new release base. DEVELOPMENT EVIDENCE ON SPENT SEEDS. This docstr
 amendment (David's decision, 24 Nov): the file is committed alone, before any run of it.
 
 WHY. The first test fixed the code/design disagreement exactly (14108 of 14108 discovered learner-edges) and pushed
-nothing out except P1_share, whose 4-seed mean read 1.074 against its band [.85, 1.05] (current form 1.034; paired
+nothing out except P1_share, whose 4-seed mean read [sealed] against its band [[sealed], [sealed]] (current form [sealed]; paired
 d +.040, SE .046, so 0.5 paired SE beyond the edge). Four seeds cannot tell that apart from noise, so the test is
 re-read with enough seeds to size P1_share's paired difference.
 
@@ -15,7 +15,7 @@ WHAT CHANGES FROM THE REGISTERED TEST, AND NOTHING ELSE:
      jobs go through clone_lab.readout_targets, which still passes V2.R5 + V2.H itself; the job asserts that V2.R5
      parses to exactly release_base.REL's values, so that override sets each R5 switch to the value it already has
      (applied once in effect, never off). The fast tier's R5_OFF configuration is not used here.
-  2. THE SEEDS. The paired SD of P1_share's CH - BASE difference on seeds 0-3 was .0918 (SE .0459 x 2). For a paired
+  [sealed] THE SEEDS. The paired SD of P1_share's CH - BASE difference on seeds 0-3 was [sealed] (SE [sealed] x 2). For a paired
      SE of at most about .015, n >= (.0918 / .015)^2 = 37.5, so n = 38, fixed now and not changed by what the run
      shows: seeds 0-3 re-read on the new base, and the fresh spent seeds 4-11 and 13-38 (seed 12 is excluded, as in
      clone_lab.SPENT; seeds 32-38 are outside clone_lab.SPENT's 0-31 but spent, with output on disk from earlier
@@ -33,7 +33,7 @@ paired SEs (SE = SD / sqrt(38)); IN BAND NOW, PUSHED OUT and MOVE as defined the
 
 THE ADOPTION RULE (judged on the new base, 38-seed means):
   ADOPT CHUNK_1104=1 only if (a) the floor passes, (b) the disagreement is FIXED (CH exact on every discovered
-  learner-edge, every seed), (c) CH's P1_share mean lies inside [.85, 1.05], and (d) no other target that is IN BAND
+  learner-edge, every seed), (c) CH's P1_share mean lies inside [[sealed], [sealed]], and (d) no other target that is IN BAND
   NOW (BASE's mean inside its band) is PUSHED OUT (CH's mean outside it). Otherwise NOT ADOPTED, naming the failed
   conditions; the disagreement is then disclosed (disclosures-draft section 35).
   A MEAN WITHIN ONE PAIRED SE OF AN EDGE is judged by its mean alone, as registered: inside (edges inclusive) is in,
@@ -43,7 +43,7 @@ THE ADOPTION RULE (judged on the new base, 38-seed means):
 VERDICT STRINGS:
   "CHUNK_1104 RETEST: FLOOR PASS (F1-F4)" or "CHUNK_1104 RETEST: FLOOR FAIL: NOT READ (<checks>)"
   "CHUNK_1104 RETEST: DISAGREEMENT <FIXED | NOT FIXED>: ..." and "CHUNK_1104 RETEST: MEAN pK ...", as registered
-  "CHUNK_1104 RETEST P1_share: <base> -> <ch> (d <d>, SE <s>; band [.85, 1.05]; <IN|OUT> -> <IN|OUT>)"
+  "CHUNK_1104 RETEST P1_share: <base> -> <ch> (d <d>, SE <s>; band [[sealed], [sealed]]; <IN|OUT> -> <IN|OUT>)"
   "CHUNK_1104 RETEST MOVE <key>: ..." per moved or pushed-out target, as registered
   "CHUNK_1104 RETEST: ADOPT CHUNK_1104=1 INTO THE RELEASE BASE" or
   "CHUNK_1104 RETEST: NOT ADOPTED (<reasons>); DISCLOSE THE DISAGREEMENT"

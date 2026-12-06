@@ -6,7 +6,7 @@ through a new file, `rival_spacing_p8_amend1.py`, which imports the frozen modul
 not written, because the amendment's own precondition, change (3) below, failed on spent seeds. Prior, committed
 alone before any run: `out/ledger/prior-p8-amend.json`.
 
-**Status: NOT REGISTERED. STOPPED at change (3).** Nothing ran on seeds 118-147. No model value of P8_pre_post,
+**Status: NOT REGISTERED. STOPPED at change (3).** Nothing ran on seeds 118-[sealed] No model value of P8_pre_post,
 P8_pre_post_dis or P8_pre_gain was computed or read. No review was run, because an amendment that fails its own
 precondition is not one anyone is asked to adopt (brief: "if the new pair still fails it, STOP").
 

@@ -46,13 +46,13 @@ lists it, applied in memory by `score_overlay1b.apply_overlay()` (never written 
 
 | Item | Key | At this registration |
 |---|---|---|
-| estimand-audit | AT3_quit, AT5_d | report-only: harness change not built; staged gates (-.293, -.182) and (.02, .14) printed as counterfactuals |
-| estimand-audit | G4_map, KPa_intuitive, LA_r, P3_d10 | report-only (G4_map). LA is judged by LA_diff alone in this scorer's I3 replica only (`_rules_on`); `score.passes`, which the harm rule reads, still requires LA_r >= .90 (harmless here: LA is neither carried nor counted) |
-| estimand-audit | P8_pre_gain (-.37, -.149), Z3_increase (.013, .054) | source-description bands: fit bands, printed, never decide |
+| estimand-audit | AT3_quit, AT5_d | report-only: harness change not built; staged gates ([sealed], [sealed]) and ([sealed], .14) printed as counterfactuals |
+| estimand-audit | G4_map, KPa_intuitive, LA_r, P3_d10 | report-only (G4_map). LA is judged by LA_diff alone in this scorer's I3 replica only (`_rules_on`); `score.passes`, which the harm rule reads, still requires LA_r >= [sealed] (harmless here: LA is neither carried nor counted) |
+| estimand-audit | P8_pre_gain ([sealed], [sealed]), Z3_increase ([sealed], [sealed]) | source-description bands: fit bands, printed, never decide |
 | estimand-audit, value-harness | V8E_r_value_pre (.168, .271) read on `V8E_r_value_pre_gc4`; V8E_ach_to_value (.035, .094) | source-description bands: fit bands, printed, never decide |
 | LF_rt, IL1_d1, LC_rho (ride with it) | LF_rt (-inf, 0); IL1_d1 (0, inf) with IL1's d30 > d1 clause report-only; LC_rho (0, inf) on `LC_rho_cr_mid` | the three held-out keys STAGED-CHECK marks "counts at registration: yes" |
 
-Not in this overlay: IL1_d1's re-derived band [.07, .77] (printed beside IL1_d1), the later value-row staging,
+Not in this overlay: IL1_d1's re-derived band [[sealed], [sealed]] (printed beside IL1_d1), the later value-row staging,
 AT4_r, C1/C2, anything from the value re-fit.
 
 ## 2. The model, arms and seeds
@@ -181,9 +181,9 @@ no sequential stop.
   0.2-35% (35% on ov1b seed 2), the other `IAFM_*` keys less: disclosure that the stored C1/C2 SDs come from an
   unconverged fit is confirmed and is larger on f1occ seed 2 than ~6-10%.
 - headline: 0 real tests among the overlay's keys. Pre-held-out (not counted): LC_rho_cr_mid, LF_rt, IL1_d1
-  pass on both arms; advisory margins (pooled mean over between-seed SD from the finite edge): LC_rho 1.8 (candidate),
-  3.7 (base); LF_rt 44, 18; IL1_d1 4.2, 3.2. Fit bands on the candidate: Z3_increase and V8E_ach_to_value in,
-  P8_pre_gain and V8E_r_value_pre (_gc4 .286 against [.168, .271]) out; never decide.
+  pass on both arms; advisory margins (pooled mean over between-seed SD from the finite edge): LC_rho [sealed] (candidate),
+  [sealed] (base); LF_rt 44, 18; IL1_d1 [sealed], [sealed]. Fit bands on the candidate: Z3_increase and V8E_ach_to_value in,
+  P8_pre_gain and V8E_r_value_pre (_gc4 [sealed] against [[sealed], [sealed]]) out; never decide.
 - **Scorer bug found and fixed in this pass, for the reviewer.** The first scoring read I2 BROKEN only because
   `provenance()` (carried unchanged from `score_overlay1.py`) listed the branch's outputs with `git ls-tree` on a
   repository-root path while git resolves the path against the scorer's folder, so it found no runs on any branch
@@ -198,7 +198,7 @@ scorer refuses them (exit 3) until the review reads APPROVED and an Amendment re
 (main session): the independent review (s7), then `rent.py reap` once both branches say complete.
 
 **I5 and flight 1's stored iAFM values (review condition 3): ** corrects. On spent seeds 0-4 the exact fit
-moves `IAFM_sd_delta_i` from the stored old fit by 0.2-35% (per domain up to 40%); `IAFM_theta` and `IAFM_delta`
+moves `IAFM_sd_delta_i` from the stored old fit by [sealed]-[sealed] (per domain up to [sealed]); `IAFM_theta` and `IAFM_delta`
 (which decide C1, C2) move by at most about 1e-4 and `IAFM_sd_theta_i` by about 0.1%; no verdict, target or band
 reads `IAFM_sd_*`, so no C1/C2 verdict changes; every stored flight-1 `IAFM_*` value, the counted 62-66 included,
 comes from an unconverged fit, and its between-learner SDs are not to be quoted. The APPLIED string in

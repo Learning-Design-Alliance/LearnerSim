@@ -5,15 +5,15 @@ items:
   kind: re-sourced size clause
   clauses:
   - id: size
-    text: d in [0.51, 1.91] at 1 day
+    text: d in [sealed, sealed] at 1 day
   new_evidence:
-    source: Taylor, K., & Rohrer, D. (2010). The effects of interleaved practice. Applied Cognitive Psychology, 24(6), 837-848.
+    source: Taylor, K., & Rohrer, D. (2010). The effects of interleaved practice. Applied Cognitive Psychology, 24(6), 837-sealed
       doi:10.1002/acp.1598
-    locator: Results, Tests, p. 842 (Test 1, 77% vs 38%, t(22) = 2.96, p < .01, Cohen's d = 1.21); Participants p. 840
-    band_rule: 'band = 1.21 -+ sqrt(se^2 + w^2 + tau^2): se .44404 = the SE of d computed from d 1.21 and 12 a group
-      (sqrt(2/12 + 1.21^2/48)); w .25, a judgement for materials and dose (the band is applied to other materials than
-      prism formulas, at 6 practice attempts per kind against 8 + 3); tau .47958 = sqrt(.23), Brunmair & Richter 2019''s
-      mathematics between-study variance (p. 1041; doi:10.1037/bul0000209). Half-width .69977: [0.5102, 1.9098], printed
-      [0.51, 1.91]. Please check the arithmetic and whether the printed numbers are as the paper prints them.'
+    locator: Results, Tests, p. 842 (Test 1, sealed vs sealed, t(22) = sealed, p < sealed, Cohen's d = sealed); Participants p. 840
+    band_rule: 'band = sealed -+ sqrt(se^2 + w^2 + tau^2): se sealed = the SE of d computed from d sealed and 12 a group
+      (sqrt(2/12 + sealed^2/48)); w sealed, a judgement for materials and dose (the band is applied to other materials than
+      prism formulas, at 6 practice attempts per kind against 8 + 3); tau sealed = sqrt(sealed), Brunmair & Richter 2019''s
+      mathematics between-study variance (p. 1041; doi:10.1037/bul0000209). Half-width sealed: [sealed, sealed], printed
+      [sealed, sealed]. Please check the arithmetic and whether the printed numbers are as the paper prints them.'
     question: grade the evidence for the size clause (firm | soft | hazy | contested, with codes) and the band's adequacy
       (does it exclude d = 0)

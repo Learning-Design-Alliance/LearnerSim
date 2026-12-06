@@ -3,7 +3,7 @@
 - FLOOR: FL0 hooks inert PASS; FL1 base PASS; FL2_a PASS; FL2_c PASS; FL3_game PASS; FL3_harv PASS; FL3_any PASS; FL4_a PASS; FL4_c PASS
 - ROW 204 (a): G4_pap INSIDE [-0.100, 0.150] (mean 0.052 [0.007, 0.096])
 - ROW 204 (a): HARV_PAP .6 CONSISTENT WITH BAKER 2008 AT THIS WIDTH (the band does not separate it from 0)
-  - beside (a): HARV_PAP 0 G4_pap INSIDE [-0.100, 0.150] (mean -0.025 [-0.065, 0.015]); D -0.076 (SE 0.007, sign -); G4_pap_any -0.003; G4_pap_game -0.015; G4_pap_rep 0.049; G4_wa INSIDE [0.080, 0.300] (mean 0.141 [0.110, 0.172]); G3_pap INSIDE [-0.100, 0.100] (mean -0.015 [-0.052, 0.022])
+  - beside (a): HARV_PAP 0 G4_pap INSIDE [-0.100, 0.150] (mean -0.025 [-0.065, 0.015]); D -0.076 (SE [sealed], sign -); G4_pap_any [sealed]; G4_pap_game [sealed]; G4_pap_rep [sealed]; G4_wa INSIDE [[sealed], [sealed]] (mean [sealed] [[sealed], [sealed]]); G3_pap INSIDE [[sealed], [sealed]] (mean [sealed] [[sealed], [sealed]])
 - ROW 204 (b) game: SPLIT-HALF AT 120 A HALF STRADDLES 0.943 [0.943, 0.987] (mean 0.940 [0.933, 0.946]); 500 learners (fewest on a seed)
 - ROW 204 (b): GAME_DISP_SD UNDECIDED (base straddles the 0.943 edge)
   - beside (b) game: game_disp0 BELOW [0.943, 0.987] (mean 0.651 [0.637, 0.664]); D -0.289 (SE 0.004, sign -); game_disp2x STRADDLES 0.987 [0.943, 0.987] (mean 0.988 [0.987, 0.989])

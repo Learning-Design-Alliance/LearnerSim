@@ -3,7 +3,7 @@ Belonging-identity rig-1 miss, triage levels 5 (parameter) and 6 (form): item be
 Rules, grid, verdict strings and priors: out/ledger/prior-belonging-triage-1107.json, committed before any
 run. Write-up: out/audit/belonging-triage-2026-11-07.md.
 
-The miss: the block alone reads B1_test .287 (seeds 0-2; .289 over spent seeds 0-9) against the blind band [.05, .25].
+The miss: the block alone reads B1_test [sealed] (seeds 0-2; [sealed] over spent seeds 0-9) against the blind band [[sealed], [sealed]].
 
 Uses the committed rig-1 harness's machinery unchanged (belonging_rig1.compile_block compiles world.py's own
 weekly_belonging() source into a namespace holding the tunnel's constants; belonging_rig1.Shim gives the block the
@@ -40,6 +40,9 @@ import time
 from pathlib import Path
 
 import numpy as np
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 HERE = Path(__file__).resolve().parent
 RIG = HERE.parent
@@ -58,7 +61,7 @@ SIDE = {"RHO_APP": (0.05, 0.10, 0.30, 0.60), "BS_TEACH": (0.0, 0.25, 1.0), "RHO_
 SIDE_INTERIOR = {"RHO_APP": (0.10, 0.30), "BS_TEACH": (0.25,), "RHO_TS": (0.10,), "TS_AE": (0.25,)}
 BUILD = ("APP_SD", "APP_MEAN", "AFF_SD", "AFF_MEAN")
 # Fed statistics other than B1_test: (name, combination, band). Orderings and sign thresholds (score.py).
-FED = [("B1_map-B1_test", {"B1_map": 1, "B1_test": -1}, (0.0, np.inf)),
+FED = [("B1_map-B1_test", {"B1_map": 1, "B1_test": -1}, (_SB.lit("model/traces/belonging_rig1/triage/belonging_triage.py@62-1"), np.inf)),
        ("B2r_teacher", {"B2r_teacher": 1}, (0.0, np.inf)), ("B2r_peer", {"B2r_peer": 1}, (0.0, np.inf)),
        ("B2r_teacher-B2r_peer", {"B2r_teacher": 1, "B2r_peer": -1}, (0.0, np.inf)),
        ("B2_teacher", {"B2_teacher": 1}, (0.0, np.inf)), ("B2_peer", {"B2_peer": 1}, (0.0, np.inf)),
@@ -314,7 +317,7 @@ def report(paths):
                       "null": nul, "fed_left": left, "grid_end": end, "qualifies": q, "clean": clean,
                       "seeds_outside": int(sum(not inside(x, BAND) for x in a["B1_test"]["by_seed"])),
                       "fed": {fn: a[fn]["mean"] for fn, _, _ in FED}})
-    clean = sorted([t for t in table if t["clean"]], key=lambda t: (t["changed"], t["change"], abs(t["B1_test"] - .15)))
+    clean = sorted([t for t in table if t["clean"]], key=lambda t: (t["changed"], t["change"], abs(t["B1_test"] - _SB.lit("model/traces/belonging_rig1/triage/belonging_triage.py@317-1"))))
     qual = [t for t in table if t["qualifies"]]
     out.update({"base": {k: agg["base"][k] for k in agg["base"]}, "base_fed_inside": base_fed,
                 "null_base": agg["RHO_APP=0"]["B1_test"], "n_points": len(table), "n_qualify": len(qual),

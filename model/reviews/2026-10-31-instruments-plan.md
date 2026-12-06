@@ -35,7 +35,7 @@ read by each harness; KP-g on its own branch; P4's probe `fmt="cr"`; `lb_known` 
 reproduce today's `observed`, `floor` and elimination bit for bit; (b) `answer_kind(inst=MC4)` on a drawn-MC
 item equals the default; (c) a harness's p does not depend on the item's drawn `item_mc` once `inst` is set.
 
-**What moves.** KPb_before, KPbT_*, KPc_l1/ratio (guesses go naive .52, expert .28), KPa_intuitive
+**What moves.** KPb_before, KPbT_*, KPc_l1/ratio (guesses go naive [sealed], expert [sealed]), KPa_intuitive
 (and KPa_diff), KPg_gap, TK_trap/TK_other, RF1_d, P4_novice/expert; unbanded: EE1–EE3, HC1, M1–M3, PS4,
 LDf. **Nothing** for practice-log harnesses (C4S included), the CR tests (P2, P3, P8, P13, Z1, Z3, G1R,
 G2, G4, B1, PH, AT4, AT5, TF, TG, IL1, LD, LE, SP1, SP1f) or LA/LB. Exactness check: with every `inst`
@@ -72,7 +72,7 @@ Open before registering: HC1, PS4 and M1/M2 methods to read (formats marked I); 
 - checks.py `Instrument2C` (12 tests) plus the extended guard: 30 tests run, OK. Each new test was mutation-checked.
 - Seed 0, N = 500. Switches off reproduces the step-3 file exactly (only `seconds`, `version` and the new
   `switches` differ). INSTR_2C moves 48 statistics, all on the predicted list: KPb_before .629 → .748,
-  KPbT .541/.484/.365 → .610/.545/.430, KPc .665/2.79 → .754/3.61, KPa_diff .017 → −.082, P4_novice .089 → .526,
-  RF1_d .042 → −.073, HC1_high .194 → .062. V6C goes 1 → 3 of 4; the emergent verdict stays 2 of 10. COMPOSITE_CR
+  KPbT .541/.484/[sealed] → .610/.545/[sealed], KPc .665/[sealed] → .754/[sealed], KPa_diff [sealed] → −[sealed], P4_novice [sealed] → [sealed],
+  RF1_d [sealed] → −[sealed], HC1_high [sealed] → [sealed]. V6C goes 1 → 3 of 4; the emergent verdict stays 2 of 10. COMPOSITE_CR
   moves 245 statistics (the whole trajectory) and fails plumbing at seed 0 (P9 .226 → .180). The full lists are
   in the registration.

@@ -64,15 +64,15 @@ SL1_err:
   estimand.population_age: {verdict: confirmed, note: "Exp. 2 'Twenty college students' p. 10; Exp. 3 twenty students p. 13; Exp. 4 twenty-five plus a comparison group of twenty-one p. 14"}
   estimand.unit: {verdict: confirmed, note: "Fig. 4 p. 6 definition of p(S); Eq. 2 p. 7; Eq. 4 odds-form weights p. 12"}
   estimand.instrument: {verdict: confirmed, note: "p. 7: tutor accepts no incorrect action; remedial exercises excluded from accuracy"}
-  estimand.reliability: {verdict: confirmed, note: "r = 0.85 with rule-varying parameters, p. 8; no reliability of codes or parameters"}
+  estimand.reliability: {verdict: confirmed, note: "r = sealed with rule-varying parameters, p. 8; no reliability of codes or parameters"}
   estimand.timing_lag: {verdict: confirmed}
   estimand.contrast: {verdict: confirmed}
   estimand.controls: {verdict: confirmed}
   estimand.estimator: {verdict: confirmed, note: "p. 8 Exp. 1: four parameters held constant, estimated from an earlier group; p. 12 weights; no slip estimate printed on pp. 6-17"}
   estimand.observed_or_latent: {verdict: confirmed}
-  record_locator_not_in_version: {verdict: confirmed, note: "no 'slip < .10' bound or any numeric slip in the pages re-read"}
-  caveat_p15: {verdict: corrected, note: "report p. 15 prints, in the discussion of slips: some students 'will make almost 40% errors on the quiz problems'; model p(L) 0.95 to 1.00; knowledge-only predicted accuracy 0.99 vs actual 0.86 on test 3; r(ln slip weight, test accuracy) = -0.72. None is a slip value and none should be offered as one; a record should say so to stop a later reader taking the 0.14 gap as a printed slip."}
-  harness.statistic: {verdict: confirmed, note: "patterns.py:1456-1463; mask comp >= 0, day >= 300, behav == 0, help == 0; know = theta / L >= W.AUTOMATED (0.75, world.py:406) and not trap; called at patterns.py:2359"}
+  record_locator_not_in_version: {verdict: confirmed, note: "no 'slip < sealed' bound or any numeric slip in the pages re-read"}
+  caveat_p15: {verdict: corrected, note: "report p. 15 prints, in the discussion of slips: some students 'will make almost sealed errors on the quiz problems'; model p(L) sealed to sealed; knowledge-only predicted accuracy sealed vs actual sealed on test 3; r(ln slip weight, test accuracy) = sealed. None is a slip value and none should be offered as one; a record should say so to stop a later reader taking the sealed gap as a printed slip."}
+  harness.statistic: {verdict: confirmed, note: "patterns.py:1456-1463; mask comp >= 0, day >= 300, behav == 0, help == 0; know = theta / L >= W.AUTOMATED (sealed, world.py:406) and not trap; called at patterns.py:2359"}
   harness.mismatches: {verdict: confirmed}
 
 TG_ratio:
@@ -94,7 +94,7 @@ TG_ratio:
 TG_routine:
   harness.mismatches[3].source: {verdict: confirmed, note: "p. 15 'word problem test given on Day 11' and worksheet on Day 8; Exp. 2 p. 22 combined posttest one week after instruction"}
   source.read_level: {verdict: confirmed}
-  source.locator: {verdict: confirmed, note: "Table 1 Word Problems 70.1% (23.1) vs 75.2% (20.3), F(1,124) = 1.7, p = .20; 64.8% (19.6) vs 66.4% (19.5), F(1,111) = 0.21, MSE = 0.03, p = .65, d = .04 (p. 24). The Exp. 1 F(1,124) = 1.7 text was not re-located by me beyond the mapper's p. 19; the table values are verified"}
+  source.locator: {verdict: confirmed, note: "Table 1 Word Problems sealed (sealed) vs sealed (sealed), F(1,124) = sealed, p = sealed; sealed (sealed) vs sealed (sealed), F(1,111) = sealed, MSE = sealed, p = sealed, d = sealed (p. 24). The Exp. 1 F(1,124) = sealed text was not re-located by me beyond the mapper's p. 19; the table values are verified"}
   estimand.instrument: {verdict: confirmed, note: "p. 15: three density and three speed problems, marshmallows and soda cans"}
   estimand.reliability: {verdict: confirmed}
   estimand.timing_lag: {verdict: confirmed}

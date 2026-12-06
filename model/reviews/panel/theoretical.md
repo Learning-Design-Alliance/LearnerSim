@@ -63,7 +63,7 @@ come before the RT knee, with a lag that varies. The same point for both rejects
 **5. Correlations from true scores against observed-score targets (attenuation).** G1 and G4 correlate
 latent goals with a model test; Van Yperen correlates self-reports (reliability ~.75–.85) with noisy
 grades. Shrinking a correlation is a direction no constant supplies, which fits MANIFOLD's finding that
-G1_map/G1_pav load on the unreachable part. *Breaks:* part of G1/G4 against KPb (×0.8 fixes G1_map at
+G1_map/G1_pav load on the unreachable part. *Breaks:* part of G1/G4 against KPb (×[sealed] fixes G1_map at
 most; G1_pav needs ×0.5, so this is not enough alone). *Switch (1 param):* GOAL_REL, measurement
 noise on reported goals. *Falsifiable now.*
 

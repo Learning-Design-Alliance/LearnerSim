@@ -46,7 +46,7 @@ clauses:
     band_adequacy: null
     excerpt_only_note:
       counts: false
-      reading: "excerpt prints delta mean 0.15, 95% CI [0.08, 0.22] over 27 datasets (median 0.09); the CI excludes 0, so dir would read firm unless the paper shows datasets with delta <= 0 or the pooled-age caveat bears on direction; band [0.005, inf] excludes the no-effect value 0 (would read adequate)"
+      reading: "excerpt prints delta mean sealed, sealed CI [sealed, sealed] over 27 datasets (median sealed); the CI excludes 0, so dir would read firm unless the paper shows datasets with delta <= 0 or the pooled-age caveat bears on direction; band [sealed, inf] excludes the no-effect value 0 (would read adequate)"
       primary_must_confirm: "the CI and its locator; per-dataset deltas in SI Table S1 (any non-positive?); the two excluded datasets"
     graded_by: 'agent:blind re-grader (session a working branch)'
     graded_at: "2026-11-09T19:50:07Z"
@@ -64,7 +64,7 @@ clauses:
     band_adequacy: null
     excerpt_only_note:
       counts: false
-      reading: "excerpt prints theta mean 0.501, 95% CI [0.285, 0.718] (median 0.638); the upper limit sits far below mastery logit 1.386, so dir would read firm; band [-inf, 1.109] excludes the mastery value (would read adequate). Note theta is fitted after excluding the two datasets with initial success above 80%, a selection that pushes toward this clause (possible FORK/ID to check)"
+      reading: "excerpt prints theta mean sealed, sealed CI [sealed, sealed] (median sealed); the upper limit sits far below mastery logit sealed, so dir would read firm; band [-inf, sealed] excludes the mastery value (would read adequate). Note theta is fitted after excluding the two datasets with initial success above sealed, a selection that pushes toward this clause (possible FORK/ID to check)"
       primary_must_confirm: "the CI and its locator; the exclusion rule and whether it was set before fitting"
     graded_by: 'agent:blind re-grader (session a working branch)'
     graded_at: "2026-11-09T19:50:07Z"
@@ -133,20 +133,20 @@ clauses:
     codes: [N, AGE, ID]
     basis: >-
       "Ten of the thirteen students who answered the FCI question incorrectly selected choice A, stating that
-      the force directed up from the cable was greater than the downward force of gravity" (ch. 4 p. 40): .77,
-      exact 95% CI [.46, .95] (Wilson [.50, .92]), derived; the interval reaches below .6 and P(>= 10 of 13 |
-      share .6) = .17, so the n of 13 does not establish >= .6 (N). Supporting but unquantified: UMd PERG
-      "consistently" sees about 50% correct after instruction and "approximately 40%" choosing the
-      cable-greater answer (p. 40), about .8 of errors, with no N, years or interval. AGE: university
+      the force directed up from the cable was greater than the downward force of gravity" (ch. 4 p. 40): sealed,
+      exact sealed CI [sealed, sealed] (Wilson [sealed, sealed]), derived; the interval reaches below sealed and P(>= 10 of 13 |
+      share sealed) = sealed, so the n of 13 does not establish >= sealed (N). Supporting but unquantified: UMd PERG
+      "consistently" sees about sealed correct after instruction and "approximately sealed" choosing the
+      cable-greater answer (p. 40), about sealed of errors, with no N, years or interval. AGE: university
       engineering students. ID: the share is of a multiple-choice item whose distractors are built from known
       misconceptions; the source notes they "may have triggered responses ... that would not have been produced
       by the students on their own" (p. 48), so the share is partly the instrument's. Direction (most errors are
-      the intuitive answer) is secure; the >= .6 threshold is not.
+      the intuitive answer) is secure; the >= sealed threshold is not.
     read_level: PARTIAL
     read_level_note: "the dissertation chapter read in full; Bao & Redish (2006) and the 1997 article not read"
     source_locator: "Sabella (1999) ch. 4, p. 40 (FCI Q18, N = 28, 13 wrong) and p. 48 (distractors)"
     band_adequacy: adequate
-    band_note: "the band [0.6, inf] excludes the no-preference share (about .25 over four wrong options), so a null world fails it; the source's own interval on the anchor item straddles the .6 edge"
+    band_note: "the band [sealed, inf] excludes the no-preference share (about sealed over four wrong options), so a null world fails it; the source's own interval on the anchor item straddles the sealed edge"
     graded_by: 'agent:blind re-grader (session a working branch)'
     graded_at: "2026-11-09T20:06:21Z"
     blind: true

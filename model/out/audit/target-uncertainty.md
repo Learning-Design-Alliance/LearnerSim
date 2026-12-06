@@ -48,7 +48,7 @@ Section 7 of UNCERTAINTY-DESIGN.md. Interval targets carry a centre and SD (the 
 | P4_novice | held-out | descriptive | direction | live | | | off-age (PART) with no adopted age match: direction only (7.2) |
 | P7_level_ratio | held-out | descriptive | direction | live | | | off-age (PART) with no adopted age match: direction only (7.2) |
 | P8_pre_gain | held-out | descriptive | direction | live | | | off-age (PART) with no adopted age match: direction only (7.2) |
-| P8_pre_post | held-out | core-candidate | interval | live | 0.87 | 0.0102 |  |
+| P8_pre_post | held-out | core-candidate | interval | live | [sealed] | [sealed] |  |
 | RF1_d | held-out | descriptive | direction | live | | | off-age (PART) with no adopted age match: direction only (7.2) |
 | TF_ratio | held-out | descriptive | direction | live | | | off-age (OFF) with no adopted age match: direction only (7.2) |
 | TG_routine | held-out | descriptive | direction | live | | | off-age (OFF) with no adopted age match: direction only (7.2) |
@@ -98,7 +98,7 @@ Section 7 of UNCERTAINTY-DESIGN.md. Interval targets carry a centre and SD (the 
 | C4_bottom | diagnostic | descriptive | interval | live | 0.3 | 0.05102 |  |
 | C4_gap | diagnostic | descriptive | direction | live | | |  |
 | C4_top | diagnostic | descriptive | interval | live | 0.625 | 0.06378 |  |
-| G1_map | diagnostic | descriptive | interval | live | 0.13 | 0.04082 |  |
+| G1_map | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | G1_pap | diagnostic | descriptive | interval | live | 0.1 | 0.04082 |  |
 | G1_pav | diagnostic | descriptive | interval | live | -0.14 | 0.04082 |  |
 | G2_heavy | diagnostic | descriptive | interval | live | 0.125 | 0.03827 |  |
@@ -108,38 +108,38 @@ Section 7 of UNCERTAINTY-DESIGN.md. Interval targets carry a centre and SD (the 
 | KPa_diff | diagnostic | descriptive | interval | live | 0.325 | 0.06378 |  |
 | KPbT_strong | diagnostic | descriptive | interval | live | 0.65 | 0.05102 |  |
 | KPbT_weak_e | diagnostic | descriptive | interval | live | 0.5 | 0.05102 |  |
-| KPbT_weak_n | diagnostic | descriptive | interval | live | 0.5 | 0.05102 |  |
+| KPbT_weak_n | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | KPb_before | diagnostic | descriptive | interval | live | 0.7 | 0.05102 |  |
 | KPb_strong | diagnostic | descriptive | interval | live | 0.65 | 0.05102 |  |
 | KPb_weak_e | diagnostic | descriptive | interval | live | 0.5 | 0.05102 |  |
-| KPb_weak_n | diagnostic | descriptive | interval | live | 0.5 | 0.05102 |  |
+| KPb_weak_n | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | KPc_l1 | diagnostic | descriptive | interval | live | 0.775 | 0.03827 |  |
 | KPc_ratio | diagnostic | descriptive | interval | live | 4 | 0.5102 |  |
 | LB_ratio | diagnostic | descriptive | direction | live | | |  |
 | LB_ratio_k | diagnostic | descriptive | direction | live | | |  |
 | LD_high | diagnostic | descriptive | direction | live | | |  |
 | LD_low | diagnostic | descriptive | interval | live | 0 | 0.05102 |  |
-| LE_d | diagnostic | descriptive | interval | live | 0.4 | 0.07653 |  |
+| LE_d | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | M1_asymmetry | diagnostic | descriptive | direction | live | | |  |
 | M1_neither_gain | diagnostic | descriptive | direction | live | | |  |
 | M1_switch_rw | diagnostic | descriptive | interval | live | 0.07 | 0.02551 |  |
 | M2_ratio | diagnostic | descriptive | interval | live | 1.1 | 0.2551 |  |
 | M3_pairs | diagnostic | descriptive | interval | live | -0.165 | 0.06888 |  |
 | M3_right_hub | diagnostic | descriptive | direction | live | | |  |
-| M3_wrong_hub | diagnostic | descriptive | interval | live | 0.35 | 0.1276 |  |
+| M3_wrong_hub | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | M4_downhill | diagnostic | descriptive | direction | live | | |  |
 | M4_isolates | diagnostic | descriptive | interval | live | 0.06 | 0.02041 |  |
 | M4_reciprocity | diagnostic | descriptive | interval | live | 0.45 | 0.07653 |  |
 | N1_high | diagnostic | descriptive | direction | live | | |  |
 | N1_low | diagnostic | descriptive | direction | live | | |  |
-| N2_overall | diagnostic | descriptive | interval | live | -0.25 | 0.07653 |  |
+| N2_overall | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | NWc_gap_sd | diagnostic | descriptive | interval | live | 3 | 0.5102 |  |
 | NWi_wicked | diagnostic | descriptive | interval | live | 2 | 0.5102 |  |
 | P1_gain | diagnostic | descriptive | interval | live | 0.06 | 0.02041 |  |
-| P1_share | diagnostic | descriptive | interval | live | 0.95 | 0.05102 |  |
+| P1_share | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | P2_achievement | diagnostic | descriptive | interval | live | 0.675 | 0.06378 |  |
 | P5_item_repeat | diagnostic | descriptive | interval | live | 0.07 | 0.02551 |  |
-| P5_rich_pt | diagnostic | descriptive | interval | live | 0.65 | 0.102 |  |
+| P5_rich_pt | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | P6_support | diagnostic | descriptive | interval | live | 0.7 | 0.2551 |  |
 | P7_item_ratio | diagnostic | descriptive | direction | live | | |  |
 | P9_testing | diagnostic | descriptive | interval | live | 0.55 | 0.1786 |  |
@@ -148,7 +148,7 @@ Section 7 of UNCERTAINTY-DESIGN.md. Interval targets carry a centre and SD (the 
 | PS1_spin | diagnostic | descriptive | interval | live | 0.0625 | 0.02934 |  |
 | PS2_quit | diagnostic | descriptive | interval | live | 0.12 | 0.04082 |  |
 | PS2_share | diagnostic | descriptive | interval | live | 0.45 | 0.07653 |  |
-| SL1_err | diagnostic | descriptive | interval | live | 0.075 | 0.02296 |  |
+| SL1_err | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | SS1_session_carry_r | diagnostic | descriptive | interval | live | 0.03655 | 0.004413 |  |
 | SS2_momentary_lag1_r | diagnostic | descriptive | interval | live | 0.04455 | 0.002168 |  |
 | SS3_item_stability_r | diagnostic | descriptive | interval | live | 0.0277 | 0.008827 |  |
@@ -156,5 +156,5 @@ Section 7 of UNCERTAINTY-DESIGN.md. Interval targets carry a centre and SD (the 
 | T1_dip_share | diagnostic | descriptive | interval | live | 0.75 | 0.07653 |  |
 | T1_pass_share | diagnostic | descriptive | direction | live | | |  |
 | TG_ratio | diagnostic | descriptive | direction | live | | |  |
-| Z1_answer_test | diagnostic | descriptive | interval | live | -0.06 | 0.02041 |  |
+| Z1_answer_test | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | Z1_hint_test | diagnostic | descriptive | interval | live | 0 | 0.01531 |  |
