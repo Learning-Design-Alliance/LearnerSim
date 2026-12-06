@@ -892,12 +892,15 @@ entries:
     citation: 'Tatel, C. E., & Ackerman, P. L. (2025). Procedural skill retention and decay: A meta-analytic review. Psychological
       Bulletin, 151(6), 696-736'
     doi: 10.1037/bul0000481
-    locator: 'abstract: ''half of initial skill acquisition performance gains were lost after approximately 6.5 months
-               for accuracy'' (a literature note 3.2)'
-    read_level: ABSTRACT
+    locator: 'authors'' manuscript (not the copy of record; the pages listed read; its Tables 2-7 and Figures 2-8 are absent from the file): abstract and p. 36, "half of initial skill
+      acquisition gains to be lost after about 6.5 months of intermittent or non-use" (accuracy); p. 34, slope -0.08 SD per
+      month [-0.10, -0.05] from a linear random-effects meta-regression on months 0-24 (60- and 120-month outliers dropped,
+      pp. 31-32); p. 36, acquisition d 1.49 [1.39, 1.58]; p. 18, adults 17 and up, tasks with a non-verbal motor component;
+      pp. 48-49, residual skill d 1.12 after a year (the true curve flattens); p. 54, form beyond 24 months open'
+    read_level: FULL
   quantity_measured: 'time for half of a procedural skill''s initial acquisition gain to be lost under non-use, accuracy
     measures; meta-analysis of 457 reports (1,344 effect sizes) of trained skills (memory.md section 14: ''lab skills'');
-    the ages of the samples are not recorded in the repo'
+    the samples are adults 17 and up (manuscript p. 18); 30% laboratory tasks, 40% medical and dental (p. 32)'
   quantity_used: the starting half-life (calendar days) of every component at build and new_cycle, and the base of the lesson-time
     half-life KC_HALF*exp(BETA_LAMBDA*(A - ENC_MID)), which spacing (x(1 + SP_G2(1 - R))) and failure (x SP_FAIL) then rescale;
     also M1S's reference scale
@@ -918,12 +921,21 @@ entries:
   - G3_value
   flags:
   - wrong-quantity
-  - abstract-only
   - off-population
   - load-bearing
   - off-age
   - form-mismatch
   - should-be-fitted
+  range:
+    low: 60.0
+    high: 400.0
+    scale: log
+    kind: judgement
+    basis: 'Widened 6 Dec 2026 (context-forgetting-durable-form): the source measures a different quantity (the time a
+      linear SD-unit loss reaches half the acquisition gain, adult motor skills), so it fixes no base half-life of a
+      hyperbolic curve. 60 d is a judgement lower edge (about a third of the source number), so a fit to the in-stream
+      band can reach shorter half-lives than the evaluator''s kc_half_short; 400 d is about twice the source number (the evaluator''s kc_half_long). Fitted value
+      to come from the age-matched retention rows and the in-stream band together.'
   verified_by: rederived:agent 2026-11-03 (out/audit/rederivation-1.md)
   audit:
   - out/audit/memory.md sections 2, 6, 13, 14
