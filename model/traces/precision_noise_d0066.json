@@ -1,0 +1,32 @@
+{
+ "BF1 N500": {
+  "seeds": 12,
+  "var_over_seeds": 0.01184186720227134,
+  "var_within_world": 0.0035547127883233704
+ },
+ "LD N500": {
+  "seeds": 12,
+  "var_over_seeds": 4.68224633500989e-06,
+  "var_within_world": 3.476417278904132e-05
+ },
+ "BF1 N1500": {
+  "seeds": 12,
+  "var_over_seeds": 0.003074037491312338,
+  "var_within_world": 0.0010369533779388221
+ },
+ "LD N1500": {
+  "seeds": 12,
+  "var_over_seeds": 3.0306006817476655e-05,
+  "var_within_world": 2.2577446275107066e-05
+ },
+ "BF1 N3000": {
+  "seeds": 8,
+  "var_over_seeds": 0.0014662023641005366,
+  "var_within_world": 0.00037844243118879007
+ },
+ "LD N3000": {
+  "seeds": 8,
+  "var_over_seeds": 1.1147709758443346e-05,
+  "var_within_world": 1.619656905130426e-05
+ }
+}

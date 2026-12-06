@@ -7,6 +7,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Added
 
+- `N1_low_takeovers` and a precision sub-run for BF1_context (D0066; `model/reviews/2026-12-06-band-review-w5-statistic-changes.md`):
+  the number of the 27 low-C tipping games in which the minority's practice took over (final share above .5), beside
+  N1_low_mean; and `model/precision_subrun.py`, one world of 4,500 learners run to the summer wave that reads
+  BF1_context, BF_ind and BF2_angle through the registered functions (`*_sub` keys), for a per-run noise ceiling of
+  about .87 at 18% more time per run. `patterns.ld_paired` takes an optional `stream` (default unchanged). Report-only;
+  the fast tier's reference gains one key and changes none. Bands are requested from a fitting-blind reader.
 - Practice-observation switches, off by default (D0064; `model/reviews/2026-12-05-band-review-practice-observation-fit.md`):
   `ATT_ETA0` (an intercept on the attempt logit), `ATT_ETA0_OBS` (screen only), `C4S_DIAG` and `C4_ETA0` (C4S read on a
   draw-free diagnostic outcome, its source's instrument; reports `C4S_diag_acc`) and `ASK_DT` (the help-ask threshold).
