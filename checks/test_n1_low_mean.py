@@ -1,4 +1,5 @@
-"""N1_low_mean (D0054): the mean of the low-C game shares over more games, beside N1_low.
+"""N1_low_mean (D0054): the mean of the low-C game shares over more games, beside N1_low; and N1_low_takeovers
+(D0066): the number of those games in which the minority's practice took over.
 
     python3 checks/test_n1_low_mean.py
 
@@ -51,6 +52,12 @@ check("N1_low_mean is the mean of the three games and the further ones, on their
 check("the readout writes nothing to the world (arrays and main stream unchanged)",
       all(np.array_equal(before[k], after[k]) for k in before) and w.rng.bit_generator.state == state)
 check("N1_low itself unchanged: the max of the three low-C games", out["N1_low"] == max(low))
+check("N1_low_takeovers counts the same games whose share is above N1_TAKEOVER (.5), as an int",
+      P.N1_TAKEOVER == 0.5 and isinstance(out["N1_low_takeovers"], int)
+      and out["N1_low_takeovers"] == sum(v > P.N1_TAKEOVER for v in low + extra)
+      and 0 <= out["N1_low_takeovers"] <= out["N1_low_games"])
+fake = P.n1_low_mean(w, {0.10: 0.9, 0.15: 0.5, 0.20: 0.51}, reps=0)
+check("takeover is strictly above one half (.9 and .51 count, .5 does not)", fake["N1_low_takeovers"] == 2)
 
 
 def one(seed):

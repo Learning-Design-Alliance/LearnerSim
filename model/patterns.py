@@ -797,6 +797,92 @@ def g2_time_share(lg, m):
     return {"G2_share_time": float(rt[lg["behav"][m] == 1].sum() / tot) if tot > 0 else float("nan")}
 
 
+def _zc(x, cls):
+    """Within-class z-scores (each class's mean and SD, ddof 1)."""
+    n = np.bincount(cls)
+    m = np.bincount(cls, x) / n
+    sd = np.sqrt(np.bincount(cls, (x - m[cls]) ** 2) / np.maximum(n - 1, 1))
+    return (x - m[cls]) / np.where(sd > 0, sd, np.nan)[cls]
+
+
+def r422_belonging(cls, bz, bel1, bel2, ach1, ach2):
+    """#422, report-only diagnostics (D0065): belonging year to year, maths domain.
+
+    bel_next_ach_beta: standardised partial coefficient of belonging at the end of year 1 (the last school day before
+    the break) on maths at the end of year 2, controlling for year-1 maths (the spring sitting). Each variable is
+    z-scored within class, and one OLS is fitted pooled over classes, so the coefficient is in within-class SD units.
+    bel_resid_stability_1y: r of year-1 and year-2 belonging (end of each year), each class-demeaned and residualised
+    (linear, pooled) on that year's class-relative maths standing, the mean weekly z over the year's second half (the
+    within-year diagnostic diag/c1_belonging_pp.py's standing). bel_raw_stability_1y is the same r without the
+    residualisation, beside it. Classes are the same in both years of the standard run."""
+    days = np.array([d for d, _ in bz])
+    Z = np.array([z for _, z in bz])
+    h1, h2 = W.SUMMER_AT // 2, W.SUMMER_AT + (W.SCHOOL_DAYS - W.SUMMER_AT) // 2
+    s1 = Z[(days >= h1) & (days < W.SUMMER_AT)].mean(0)
+    s2 = Z[days >= h2].mean(0)
+    y, b, a = _zc(ach2, cls), _zc(bel1, cls), _zc(ach1, cls)
+    ok = np.isfinite(y) & np.isfinite(b) & np.isfinite(a)
+    X = np.column_stack([np.ones(ok.sum()), b[ok], a[ok]])
+    beta = np.linalg.lstsq(X, y[ok], rcond=None)[0][1]
+
+    def cdm(x):
+        return x - (np.bincount(cls, x) / np.bincount(cls))[cls]
+
+    def res(x, s):
+        return x - np.polyval(np.polyfit(s, x, 1), s)
+    e1, e2 = cdm(bel1), cdm(bel2)
+    return {"bel_next_ach_beta": float(beta), "bel_resid_stability_1y": corr(res(e1, s1), res(e2, s2)),
+            "bel_raw_stability_1y": corr(e1, e2)}
+
+
+R422_MIN_ITEMS = 5  # a sitting counts with at least this many maths attempts
+
+
+def r422_rapid(lg, rules=(("", 0.10), ("_nt30", 0.30)), cap=10.0):
+    """#422, report-only diagnostics (D0065): effort within a sitting, maths.
+
+    A sitting is one learner's maths attempts on one day (as PS's). An attempt is rapid when its response time is under
+    the item's normative threshold (Wise & Ma 2012): a share of the item's mean response time over all logged attempts,
+    capped at 10 s. NT10 (10%, the convention) is the primary rule; NT30 is reported beside it because the model's rapid
+    guesses take 2 s or more while its item means are a few seconds, so NT10 flags almost nothing (D0065).
+    sitting_rapid_acc_coupling: within-learner r across sittings between the sitting's rapid share and its accuracy on
+    unrushed attempts, each centred on the learner's mean over their eligible sittings, pooled over learners. A sitting is
+    eligible with at least R422_MIN_ITEMS attempts and one unrushed; a learner needs two eligible sittings. Undefined
+    (NaN) when no centred rapid share varies. Positivity beside it: the rapid share of attempts and the number of eligible
+    sittings whose centred rapid share is not zero."""
+    out = {}
+    m = lg["domain"] == W.MATHS
+    item, rt, cor = lg["item"][m].astype(int), lg["rt"][m].astype(float), lg["correct"][m].astype(float)
+    lrn, day = lg["learner"][m].astype(int), lg["day"][m].astype(int)
+    imean = np.bincount(item, rt) / np.maximum(np.bincount(item), 1)
+    key = lrn.astype(np.int64) * (int(day.max()) + 1) + day
+    _, sit = np.unique(key, return_inverse=True)
+    sit_l = np.zeros(sit.max() + 1, int)
+    sit_l[sit] = lrn
+    n = np.bincount(sit)
+    for tag, frac in rules:
+        rapid = rt < np.minimum(frac * imean[item], cap)
+        nr = np.bincount(sit, rapid, minlength=len(n))
+        un = n - nr
+        acc = np.bincount(sit, cor * ~rapid, minlength=len(n)) / np.where(un > 0, un, 1)
+        ok = (n >= R422_MIN_ITEMS) & (un > 0)
+        k = np.bincount(sit_l[ok], minlength=sit_l.max() + 1)
+        ok &= k[sit_l] >= 2
+        share = nr / n
+        li = sit_l[ok]
+        cnt = np.bincount(li)
+
+        def cen(x):
+            return x - (np.bincount(li, x) / np.where(cnt > 0, cnt, 1))[li]
+        cs, ca = cen(share[ok]), cen(acc[ok])
+        vary = np.abs(cs) > 1e-12
+        out["sitting_rapid_acc_coupling" + tag] = corr(cs, ca) if vary.any() and ca.std() > 0 else float("nan")
+        out["sitting_rapid_share" + tag] = float(rapid.mean())
+        out["sitting_rapid_n_varying" + tag] = int(vary.sum())
+        out["sitting_rapid_n_eligible" + tag] = int(ok.sum())
+    return out
+
+
 def v5b_patterns(lg, w, pre, post):
     m = (lg["domain"] == W.MATHS) & (lg["day"] >= W.SUMMER_AT)
     i = lg["learner"][m].astype(int)
@@ -1222,6 +1308,9 @@ def w1_belonging_intervention(w):
 
 
 N1_REPS = 8  # further games per low C for N1_low_mean (D0054), each on its own stream [5403, C x 100, rep]
+# N1_low_takeovers (D0066): a game counts as a takeover when the final share of uncommitted learners using the
+# minority's practice is above one half, the source's success line (Centola et al. 2018; target_grades.NULL_VALUE N1_low)
+N1_TAKEOVER = 0.5
 
 
 def n1_tipping(w):
@@ -1240,12 +1329,17 @@ def n1_low_mean(w, shares, reps=None):
     shares over the same three games and N1_REPS further games per C, each on its own stream (practice_game reads the
     world and writes nothing, so nothing else moves): the same question, whether a committed minority at or below 20%
     leaves the convention standing, over 3 (1 + N1_REPS) games instead of a maximum over 3. N1_low_mean_1game is the
-    mean over the three original games alone (the definition's change without the replication)."""
+    mean over the three original games alone (the definition's change without the replication).
+    N1_low_takeovers (D0066) is the number of those games (N1_low_games of them) in which the minority's practice took
+    over: its final share among the uncommitted above N1_TAKEOVER. The share sits at or near 0 in most games, so a mean
+    of shares is pinned at its floor; the count is a binomial statistic that asks the band's question directly."""
     reps = N1_REPS if reps is None else reps
     low = [C for C in shares if C <= 0.20]
     extra = [W.practice_game(w, C, rng=np.random.default_rng([5403, int(round(C * 100)), r])) for C in low for r in range(reps)]
-    return {"N1_low_mean": float(np.mean([shares[C] for C in low] + extra)),
-            "N1_low_mean_1game": float(np.mean([shares[C] for C in low])), "N1_low_games": len(low) * (1 + reps)}
+    games = [shares[C] for C in low] + extra
+    return {"N1_low_mean": float(np.mean(games)),
+            "N1_low_mean_1game": float(np.mean([shares[C] for C in low])), "N1_low_games": len(low) * (1 + reps),
+            "N1_low_takeovers": int(sum(v > N1_TAKEOVER for v in games))}
 
 
 def n2_board(w, pre):
@@ -1380,16 +1474,20 @@ def arms(b, seed):
     return rng.random(W.N_LEARNERS) < 0.5
 
 
-def ld_paired(w):
+def ld_paired(w, stream=None):
     """LD_high on a paired design (D0041): every learner practises the high-success component in recall ('cr') on one
     branch and recognition ('mc') on an identical copy, then both run the same five days and sit form 6104. The copies
     share their state (common random numbers), so the per-learner difference carries little of the between-learner
-    variance: SE about .011 against LD_high's .052. Scaled by the pooled SD of the two copies' scores."""
+    variance: SE about .011 against LD_high's .052. Scaled by the pooled SD of the two copies' scores.
+    stream: None (the default) copies the world's own stream into both branches; a seed sequence gives both branches
+    that fresh stream instead (still common to the two), so the readout can be repeated on one world (D0066)."""
     hi = W.comp(W.MATHS, 2)
     every = np.arange(W.N_LEARNERS)
     t = {}
     for fmt in ("cr", "mc"):
         b = W.branch(w)
+        if stream is not None:
+            b.rng = np.random.default_rng(stream)
         for _ in range(6):
             W.attempt(b, every, W.MATHS, np.full(len(every), hi), np.full(len(every), -1), **_no_help(),
                       cued=np.ones(len(every), bool), fmt=fmt, log=False)
@@ -2793,6 +2891,7 @@ def main():
     # ae-* rivals: each weekly update of the main world records its engagement beside the states it is set
     # from (ae_week_stats). A wrapper that reads only, on the main world only; restored after the year.
     ae_rec, _wb = [], W.weekly_belonging
+    bz_rec = []  # #422: (day, class-relative maths standing z) at each weekly update of the main world
 
     def _wb_rec(world, *a, **kw):
         if world is not w:
@@ -2801,6 +2900,7 @@ def main():
         g = world.goal_trait + world.goal_state
         pre = {"gm": g[:, T, W.MAP].mean(1), "gp": g[:, T, W.PAP].mean(1), "val": world.value[:, T].mean(1),
                "be": world.beta[:, T].mean(1), "bel": W.bel_logit(world)[:, T].mean(1), "ts": world.tsup.copy()}
+        bz_rec.append((world.day, np.asarray(a[0] if a else kw["z"])[:, W.MATHS].copy()))  # #422
         res = _wb(world, *a, **kw)
         pre["ae"] = world.ae.copy()
         ae_rec.append(pre)
@@ -2854,12 +2954,14 @@ def main():
                 W.school_day(b)
             sig["SIG_retest_r"] = corr(first, W.test_score(b, W.MATHS, form=7102))
         if day == W.SUMMER_AT:
+            bel_y1 = W.belonging(w)[:, W.MATHS].copy()  # #422: end of year 1, before the break
             # The same test form before and after the break: a change of form moves the mean by itself
             # (von Hippel & Hamrock 2019), which v4's first run showed (harness fix, see README).
             v8.update(value_y1=w.value[:, W.MATHS].copy(), P_y1=W.perceived_support(w).copy())
             # The spring sitting is the last school day before the break, so its occasion draw is that day's
             # (with OCC_SD on, the two sittings are different occasions, as in the sources).
             before = W.test_score(w, W.MATHS, form=1301, occ_cal=W.calendar(day - 1))
+            ach_y1 = before  # #422: year-1 maths, the spring sitting
             th_b, floor_b = w.theta[:, mcomp].copy(), np.maximum(w.theta0, W.FLOOR_FRAC * w.peak)[:, mcomp]
             e1 = escore(w)
             if HARNESS_A3:
@@ -2987,6 +3089,8 @@ def main():
         r["P8_pre_post_dis"] = r["P8_pre_post"] / np.sqrt(r["P8_rel_pre"] * r["P8_rel_post"])
     r.update(p5_p6_rich(w))
     lg = W.logs(w)
+    r.update(r422_belonging(w.cls, bz_rec, bel_y1, W.belonging(w)[:, W.MATHS], ach_y1, post_maths))
+    r.update(r422_rapid(lg))
     r.update(p1_cold_nodes(lg))
     r.update(p5_item_repeat(lg))
     r.update(p7_memory(lg))
