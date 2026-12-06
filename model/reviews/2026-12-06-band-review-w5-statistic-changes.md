@@ -98,12 +98,12 @@ P2_achievement and the bands, not values, of three held-out keys. None concerns 
 final adoption shares among the non-committed of 0, .056, .165, 0 and .078 (Fig. 3 of the accepted manuscript), every
 one below the .5 line; p. 1118 gives their mean, 6%. So the source's count is 0 takeovers in 5 trials.
 
-**Derivation.** The band is on the count, a prediction for 27 new games from 0 of 5. With a Jeffreys prior on the
+**Derivation.** The band is on the count, a prediction for 27 new games from 0 of 5. With the Beta(1/2, 1/2) prior on the
 per-game takeover probability, the posterior is Beta(.5, 5.5) and the predictive for 27 games is beta-binomial; its 97.5%
 quantile is 11, so the band is [0, 11] (a share of games at most .41). Sensitivity: the 95% quantile is 9; a uniform
 prior gives 13 (97.5%) and 11 (95%); Kerman's prior gives 10 and 7; the Clopper-Pearson upper bound on 0 of 5 (.52)
 gives 14. The games share a world and are not fully independent, which widens the true predictive somewhat; the
-Jeffreys band is kept as the stance's default and the uniform prior's 13 is its rival.
+Beta(1/2, 1/2) band is kept, and the uniform prior's 13 is its rival.
 
 **Transport.** The harness's committed shares are .08, .16 and .20 (2, 4 and 5 of 25). Two of the three sit below the
 source's 17-21% and one inside it, so the per-game takeover probability can be no higher than in the source's trials
