@@ -152,9 +152,9 @@ DEFAULT_FILES = [f"{WMREL}/{f}" for f in (
     "evaluator/designs/a-spaced-retrieval.yaml", "evaluator/designs/b-worked-examples-fading.yaml",
     "evaluator/designs/c-third-grade-leaderboard.yaml", "evaluator/designs/d-catalogue-adult-italian.yaml",
     "evaluator/designs/e-single-pack-retrieval.yaml", "emulator/emulator.py", "emulator/emulator_v2.py",
-    "emulator/fit-config.json")]
+    "emulator/fit-config.json", "sealed_bands.py")]  # sealed_bands: targets.py imports it (D0068)
 TREE_MODULES = ("world", "patterns", "evaluate", "workarounds", "compile", "clean_switches", "explore_selfconcept",
-                "emulator", "emulator_v2", "response", "open_tasks", "consolidate", "iafm", "targets")
+                "emulator", "emulator_v2", "response", "open_tasks", "consolidate", "iafm", "targets", "sealed_bands")
 SPEC_KEYS = {"set", "switch", "harness", "override", "plan"}
 KEEP_ROOT = HERE / "records"  # the default kept directory's parent (KEEP in the docstring)
 TARGET_SEEDS = (0, 1, 2, 3)

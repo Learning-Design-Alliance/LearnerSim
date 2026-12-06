@@ -1041,9 +1041,11 @@ G9_GFIX = 1  # release base (D0063); 0 = the double count, as from D0005 to D006
 # G9 5, M1 multiplicative stability (D0062; the release form since D0063; F1 is G9 1): m, the stability gain of a success at
 # R = e^-1 (judgement, from B2's closed form), and S1, the stability in days set by the first success (FITTED to
 # P13_summer_loss on spent seeds with G9_GFIX 1; 20, 30, 45 and 90 tried, D0062; refitted jointly with the practice
-# constants to 33.6053, D0064; 30.0 from D0063 to D0064).
-G9_M1_M, G9_M1_S1 = 5.0, 33.6053
-# G9_TT, a durable trace beside M1's labile one (two-trace memory; 0 = off = the release; built on G9 5 only; no draws).
+# constants to 33.6053, D0064; 30.0 from D0063 to D0064; refitted with G9_TT 1 to 7.0 on a registered grid of 7, 10, 15
+# and 33.6, D0069; 33.6053 from D0064 to D0069).
+G9_M1_M, G9_M1_S1 = 5.0, 7.0
+# G9_TT, a durable trace beside M1's labile one (two-trace memory; built on G9 5 only; no draws). Release base (D0069):
+#   1 (CHAIN) with G9_TT_MU .03 per day (FITTED on a registered grid of .01 and .03); 0 = M1 alone, as from D0063 to D0069.
 # Under M1 every gain enters the labile trace G and decays as exp(-t / S), so nothing taught is durable once S has passed.
 # 1 CHAIN (consolidation; Murre, Chessa & Meeter 2013's memory chain, store 1 to store 2): store 1 drains at 1 / S in
 #   all, of which G9_TT_MU per day is transfer, so of the labile part M1's decay removes a share c = min(1, G9_TT_MU x S)
@@ -1051,7 +1053,7 @@ G9_M1_M, G9_M1_S1 = 5.0, 33.6053
 #   follows the component decay above (half, floor), as it always has.
 # 2 SPLIT (two rates at the gain; Smith, Ghazizadeh & Shadmehr 2006): a share G9_TT_RHO of every gain is durable from the
 #   start (it never enters G); the rest is M1's labile trace.
-G9_TT, G9_TT_MU, G9_TT_RHO = 0, 0.0, 0.0
+G9_TT, G9_TT_MU, G9_TT_RHO = 1, 0.03, 0.0
 # G9_DL, a degree-of-learning floor (C6; permastore: Bahrick 1984 pp. 1, 23; Bahrick et al. 1993 pp. 316, 320; 0 = off =
 #   the release; built on G9 5 only; no draws; combinable with G9_TT). Per learner and component, a session is a day with a
 #   G9 event at least G9_DL_GAP days after the last counted session (the first event counts). After n sessions a share

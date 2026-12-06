@@ -43,7 +43,7 @@ REL = {"G9": 5, "G9_F1_SESS": 4, "G9_F1_RTRACE": True, "G9_R102": 1, "OCC_SD": 0
        "V8F_CA": 0.30,
        "R401_SDF": 2, "NOTICE_K": 8.0, "SKIP_PAV": 0.53, "Q_RUN": 0.74, "SKIP_FORM": 1, "SKIP_K": 2.0, "SKIP_BASE": -5.36,
        "EFF_HALF": 0.44414069820090835, "ENG_EPISODE": 1,
-       "G9_GFIX": 1, "G9_M1_M": 5.0, "G9_M1_S1": 33.6053,
+       "G9_GFIX": 1, "G9_M1_M": 5.0, "G9_M1_S1": 7.0, "G9_TT": 1, "G9_TT_MU": 0.03,
        "IL_D1": 1, "D1_C0": 0.0, "D1_SIM_MAX": 1.0, "D1_G": 0.092, "IL_D2": 1, "D2_G": 0.1, "D2_B": 0.5,
        "ATT_ETA0": 3.40044, "ATT_ETA0_OBS": 0, "C4S_DIAG": 1, "C4_ETA0": 1.34405, "ASK_DT": 0.220698,
        "G_LESSON": 0.159941, "G_PRACTICE": 0.0416837}
@@ -60,7 +60,7 @@ SOURCES = {"G9": "D0063", "G9_F1_SESS": "D0005", "G9_F1_RTRACE": "D0005", "G9_R1
                                    "ENG_EPISODE")},
            **{k: "D0063" for k in ("G9_GFIX", "G9_M1_M", "IL_D1", "D1_C0", "D1_SIM_MAX", "D1_G", "IL_D2",
                                    "D2_G", "D2_B")},
-           "G9_M1_S1": "D0064",
+           "G9_M1_S1": "D0069", "G9_TT": "D0069", "G9_TT_MU": "D0069",
            **{k: "D0064" for k in ("ATT_ETA0", "ATT_ETA0_OBS", "C4S_DIAG", "C4_ETA0", "ASK_DT", "G_LESSON", "G_PRACTICE")},
            "evaluate.R58_DESIGN_FIX": "D0002"}
 REL_OVERRIDE = [f"{k}={int(v) if isinstance(v, bool) else v}" for k, v in REL.items()]
