@@ -120,6 +120,11 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Changed
 
+- The state estimator's claim is restated (`model/mechanisms.yaml`, `model/page/theory.md`, `theory-head.md`): it
+  claims the domain score, the expected probability of a correct answer on the competency's item population, unaided,
+  with no item memory, at a stated horizon. Next-answer correctness is a required check, and the recovery test is on the
+  same scale. P(s^ > c | y) on the reference success logit is no longer the claim. Wording only; no code, output or
+  reference changed.
 - **The practice-observation fit adopted into the 1.1.0 base (D0064).** Seven defaults change on top of D0063, and every
   model output with them: an intercept on the attempt logit (`ATT_ETA0` 3.40), C4S read on its source's diagnostic
   instrument (`C4S_DIAG` 1, `C4_ETA0` 1.34), the help-ask shift (`ASK_DT` .22), and the learning constants refitted
