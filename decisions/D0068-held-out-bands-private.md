@@ -43,7 +43,7 @@ public band is a target any fitting session can read.
 - `model/out/discrimination-v2/result-fixed.json` keeps its `z` map (1,265 entries name a held-out statistic): the
   ablation z of each statistic, not its value. `subsystems.py --export` builds the empirical coupling graph from it and
   `mechanisms_registry.py --check` compares the mechanisms' isolation blocks with that graph; without the held-out z
-  seven mechanisms change block. Removing them is a change to the mechanism registry, left to the maintainer.
+  seven mechanisms change block. Removing them is a change to the mechanism registry, left to the maintainer. (Sealed since by D0069.)
   `model/out/NOCHUNKS-R5.txt` keeps the same for its four held-out rows (the z and its direction; the values masked).
 - 58 hits are numbers the check's window reaches that are not held-out values (DOIs, a tolerance `1e-9`, a multiple of
   an SD, a default of 0.0, counts in `site/explorer.html`).

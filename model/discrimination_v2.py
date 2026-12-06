@@ -638,6 +638,8 @@ def report_fixed(landed_runs=None):
            "z": {f"{a}|{k}": round(v, 4) for (a, k), v in z.items()},
            "moved": {a: sorted(k for k in comp if abs(z[(a, k)]) >= Z) for a in abl},
            "pinned": pinned}
+    # The held-out statistics' z are written here and must leave for the private file before a commit (D0069):
+    # tools/seal_bands.py --extract --private PATH updates its z site and writes them null; --check fails until then.
     RESULT_FIXED.write_text(json.dumps(res, indent=1, default=float) + "\n")
     print(json.dumps({k: [v["verdict"], v["fixed_arm_z"], v["t95"]] for k, v in prov.items()}))
     print(json.dumps(res["changed_vs_landed"]))

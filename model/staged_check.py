@@ -62,7 +62,7 @@ def overlay():
         put("estimand-audit", k, None, "report-only: " + why)
     M = T.STAGED_MAPPING_1["sign_only"]
     put("LF_rt", "LF_rt", (-INF, _SB.lit("model/staged_check.py@60-1")) if _SB.available() else SEALED, "sign only: " + M["LF_rt"])
-    put("IL1_d1", "IL1_d1", (_SB.lit("model/staged_check.py@61-2"), INF) if _SB.available() else SEALED, "sign only: " + M["IL1_d1"])
+    put("IL1_d1", "IL1_d1", (0.0, INF), "sign only: " + M["IL1_d1"])
     put("LC_rho", "LC_rho", T.STAGED_OFF_AGE_1["corrected"].get("LC_rho", SEALED), "sign on LC_rho_cr_mid (HARNESS_1104)")
     return band, ro, item, note
 

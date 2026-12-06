@@ -54,6 +54,7 @@ BANDS = _SB.restore("model/versions/patterns_v6a2.py:BANDS", {  # copied from PR
 "LB_ratio": (2.0, np.inf), 
     "LD_low": (-0.10, 0.10), "LD_high": (1e-9, np.inf), 
 "TG_ratio": (1.8, np.inf), 
+"IL1_d1": (0.20, 0.70),
 })
 BUILT_IN = {"P6", "P9"}
 

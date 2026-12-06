@@ -831,7 +831,7 @@ def report():
     f4 = {}
     for f in ("b", "r"):
         ref = REF[f]
-        so = ((float(B5[f][ref]["A0"].mean()), _SB.lit("model/diag/row230_il_b5_decomp.py@831-1"), _SB.lit("model/diag/row230_il_b5_decomp.py@831-2")), (float(ILg[f][ref]["IL1_d1"].mean()), _SB.lit("model/diag/row230_il_b5_decomp.py@831-3"), _SB.lit("model/diag/row230_il_b5_decomp.py@831-4")))
+        so = ((float(B5[f][ref]["A0"].mean()), _SB.lit("model/diag/row230_il_b5_decomp.py@831-1"), _SB.lit("model/diag/row230_il_b5_decomp.py@831-2")), (float(ILg[f][ref]["IL1_d1"].mean()), 0.179, 0.25))
         g0 = gamma(frozenset("2") if f == "r" else frozenset(), "b", B5, ILg, points=[ref], src_override=so)["gamma"]
         f4[f] = {"gamma_ref_at_own_values": g0, "pass": abs(g0) < 1e-12}
     for var in ("b", "b'"):

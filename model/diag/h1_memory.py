@@ -1229,6 +1229,7 @@ import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, where
 _sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
 import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 MAIN_BANDS = _SB.restore("model/diag/h1_memory.py:MAIN_BANDS", {"TG_ratio": (1.8, float("inf")),
+                                                                "IL1_d1": (0.20, 0.70),
 })  # main_reads_103_104's banded keys (its docstring)
 NEXT = {"18": "re-tune the moved targets (the goals rows) before adoption",
         "55": "F1's A_S for a studied solution, and a known-answer size for worked examples at a delay",

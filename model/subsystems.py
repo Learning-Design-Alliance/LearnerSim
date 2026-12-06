@@ -28,6 +28,8 @@ Four layers, all from files already in the repo; nothing is run and no corpus is
    (its ablations, from `certainty.inputs.ablations`) moves statistic s by z (paired shift in base seed SDs). The
    weight A -> B aggregates |z| over B's statistics: the targets.yaml keys its harness reads (`inputs.reads`), or,
    with none, its held-out targets. What the files can and cannot say is written into the export (`empirical.reads`).
+   The held-out statistics' z are read from the private band file (D0069); without it the blocks are built from the
+   other statistics, and each node also carries `block_without_held_out`, the block a checkout without the file gives.
 3. **Decomposition.** Fan-in and fan-out (mechanisms, and attributes), strongly connected components of the base
    graph, then a modularity split (greedy agglomeration, Clauset-Newman-Moore) of the undirected graph weighted by
    static attribute count plus empirical |z|. Blocks are named; leaves and the dense core are listed.
@@ -88,6 +90,15 @@ CONSTANTS = HERE / "constants.yaml"
 TARGETS = HERE / "targets.yaml"
 DISCRIM = HERE / "out" / "discrimination-v2" / "result-fixed.json"  # the landed and fixed arms (was out/discrimination-v2/result-fixed.json, 2 Nov)
 OUT = HERE / "out" / "ledger" / "subsystems.json"
+sys.path.insert(0, str(HERE))
+import sealed_bands as _SB  # noqa: E402  held-out statistics' ablation z are read from a private file (D0069)
+
+# The held-out statistics' z (how far each ablation moves them) are computed from their simulated values, so they live
+# in the private file with the held-out bands (D0069): DISCRIM's z map holds null for them, a trace's rows "[sealed]".
+# With LEARNERSIM_SEALED_BANDS set they are read back and the graph is as before; without it they are absent, the
+# empirical graph is built from the other statistics, and the blocks are those every mechanism's
+# isolation.block_without_held_out records (mechanisms_registry.py --check reads the true block as SEALED).
+Z_SITE = "model/out/discrimination-v2/result-fixed.json:z"
 
 SMALL_FN = 60
 # The harnesses whose calls into world.py are its entry points (liveness in Analyzer.run): patterns.py, whose statistics
@@ -703,12 +714,18 @@ def static_graph(stmts, mech_ids, active_only, params=frozenset()):
 # ----------------------------------------------------------------------------------------------- empirical graph
 
 
-def nochunks_z(path):
-    """z per statistic from a trace file ('key a -> b (x SD)'), signed by the direction of the move."""
+def nochunks_z(path, public=False):
+    """z per statistic from a trace file ('key a -> b (x SD)'), signed by the direction of the move. A held-out row's z
+    is '[sealed]' (D0069): read from the private file when set, else (and with public) absent (None)."""
     out = {}
-    for line in path.read_text().splitlines():
-        m = re.match(r"\s+(\S+)\s+(\S+) -> (\S+) \(([\d.]+) SD\)(?: (up|down))?", line)
-        if m and m.group(5):  # a held-out row: its values withheld, its move kept with its direction (D0068)
+    text = path.read_text()
+    priv = {} if public or "[sealed] SD)" not in text else \
+        _SB.restore(str(Path(path).resolve().relative_to(HERE.parent)), {})
+    for line in text.splitlines():
+        m = re.match(r"\s+(\S+)\s+(\S+) -> (\S+) \(([\d.]+|\[sealed\]) SD\)(?: (up|down))?", line)
+        if m and m.group(4) == "[sealed]":
+            out[m.group(1)] = priv.get(m.group(1))
+        elif m and m.group(5):  # values withheld, the move kept with its direction
             out[m.group(1)] = float(m.group(4)) * (1 if m.group(5) == "up" else -1)
         elif m:
             a, b, z = float(m.group(2)), float(m.group(3)), float(m.group(4))
@@ -716,17 +733,25 @@ def nochunks_z(path):
     return out
 
 
-def empirical(mechs, T):
+def held_out_z():
+    """'restored' when the held-out statistics' z are read from the private file, else 'sealed' (D0069)."""
+    return "restored" if _SB.available() else "sealed"
+
+
+def empirical(mechs, T, public=False):
+    """public: as without the private file, every held-out statistic's z absent (the blocks a checkout without it
+    gives, D0069)."""
     D = json.load(DISCRIM.open())
+    z = D["z"] if public else _SB.restore(Z_SITE, D["z"])
     zs = defaultdict(dict)
-    for k, v in D["z"].items():
+    for k, v in z.items():
         a, s = k.split("|", 1)
-        zs[a][s] = v
+        zs[a][s] = None if public and _SB.held_out(s) else v
     abl_of = {}
     for m in mechs:
         for a in (m["certainty"].get("inputs") or {}).get("ablations", []):
             if a.endswith((".txt", ".md")):
-                zs[a] = nochunks_z(HERE / a)
+                zs[a] = nochunks_z(HERE / a, public)
             abl_of.setdefault(m["id"], []).append(a)
     stats_of = {}
     for m in mechs:
@@ -743,7 +768,7 @@ def empirical(mechs, T):
                 continue
             per = {}
             for s in S:
-                vals = [zs[x][s] for x in abls if zs[x].get(s) is not None]  # None: a held-out statistic's z (D0068)
+                vals = [zs[x][s] for x in abls if zs[x].get(s) is not None]  # None: a held-out statistic's z (D0069)
                 if vals:
                     per[s] = max(vals, key=abs)
             if not per:
@@ -1036,20 +1061,29 @@ def build():
     sccs = tarjan(ids, adj_res)
 
     # modularity on the residual graph plus the empirical graph
-    W = defaultdict(float)
-    for (a, b), vs in resid.items():
-        w_ = sum(1.0 if v.startswith("w.") else 0.5 for v in vs)
-        W[(a, b)] += w_
-        W[(b, a)] += w_
-    for (a, b), e in emp.items():
-        if a == b:
-            continue
-        w_ = max(0.0, e["mean_abs_z"] - 1.0)  # below 1 SD is seed noise
-        W[(a, b)] += w_
-        W[(b, a)] += w_
-    linked = {x for (x, y) in W if W[(x, y)] > 0} | {y for (x, y) in W if W[(x, y)] > 0}
-    blocks, Q = modularity_split([i for i in ids if i in linked], W)
-    blocks += [[i] for i in ids if i not in linked]
+    def split(emp_):
+        W = defaultdict(float)
+        for (a, b), vs in resid.items():
+            w_ = sum(1.0 if v.startswith("w.") else 0.5 for v in vs)
+            W[(a, b)] += w_
+            W[(b, a)] += w_
+        for (a, b), e in emp_.items():
+            if a == b:
+                continue
+            w_ = max(0.0, e["mean_abs_z"] - 1.0)  # below 1 SD is seed noise
+            W[(a, b)] += w_
+            W[(b, a)] += w_
+        linked = {x for (x, y) in W if W[(x, y)] > 0} | {y for (x, y) in W if W[(x, y)] > 0}
+        blocks, Q = modularity_split([i for i in ids if i in linked], W)
+        return blocks + [[i] for i in ids if i not in linked], Q, linked
+    blocks, Q, linked = split(emp)
+    # the blocks without the held-out statistics' z: what a checkout without the private file gives (D0069)
+    if _SB.available():
+        blocks_pub = split(empirical(mechs, T, public=True)[0])[0]
+        names_pub = name_blocks(blocks_pub)
+        block_pub_of = {i: names_pub[k] for k, b in enumerate(blocks_pub) for i in b}
+    else:
+        block_pub_of = None
     # robustness: the same split on the static private graph alone, and the share of pairs placed alike
     Ws = defaultdict(float)
     for (a, b), vs in resid.items():
@@ -1063,6 +1097,7 @@ def build():
     agree = sum((bo[x] == bo[y]) == (bs_[x] == bs_[y]) for x, y in pairs) / max(1, len(pairs))
     block_names = name_blocks(blocks)
     block_of = {i: block_names[k] for k, b in enumerate(blocks) for i in b}
+    block_pub_of = block_pub_of or block_of
 
     # agreement between the two graphs, where both can speak
     strong = [(a, b) for (a, b), e in emp.items() if a != b and e["moved_ge3"] > 0]
@@ -1107,7 +1142,7 @@ def build():
             for x in s.tag_src[i]:
                 srcs[x] += 1
         nodes.append({
-            "id": i, "rung": c["rung"], "block": block_of[i],
+            "id": i, "rung": c["rung"], "block": block_of[i], "block_without_held_out": block_pub_of[i],
             "statements": len([s for s in st if s.active]), "statements_switched_off": len([s for s in st if not s.active]),
             "tagged_by": dict(srcs), "functions": sorted({s.fn for s in st}),
             "reads": sorted(reads.get(i, ())), "writes": sorted(writes.get(i, ())),
@@ -1222,6 +1257,7 @@ def build():
 
     out = {
         "generated_by": "subsystems.py --export",
+        "held_out_z": held_out_z(),
         "inputs": ["world.py", "mechanisms.yaml", "constants.yaml", "targets.yaml", "out/discrimination-v2/result-fixed.json",
                    "out/NOCHUNKS-R5.txt", "out/fan-ablation-*.json"],
         "method": {
@@ -1633,6 +1669,9 @@ def yaml_blocks(S, mechs):
         if i in REPORTED:  # (rung, note) at the isolated level, or (rung, note, level) for a block run (rig 1)
             vl[REPORTED[i][2] if len(REPORTED[i]) > 2 else "isolated"] = REPORTED[i][0]
         iso = {"block": n["block"], "boundary_inputs": bi, "harness": harness}
+        if n.get("block_without_held_out", n["block"]) != n["block"]:  # the block rests on held-out z (D0069)
+            iso = {"block": n["block"], "block_without_held_out": n["block_without_held_out"], "boundary_inputs": bi,
+                   "harness": harness}
         if i in IN_PROGRESS:
             iso["harness_note"] = IN_PROGRESS[i]
         elif i in REPORTED:

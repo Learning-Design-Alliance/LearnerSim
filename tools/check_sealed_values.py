@@ -7,8 +7,9 @@ R5) and dates are not. The check prints the path, the lines and the name; never 
 
 Files that held such hits before this check are counted per (path, name) in checks/sealed-baseline.json. Since D0068
 the band registry's held-out entries are read from a private file (model/sealed_bands.py; tools/seal_bands.py --check)
-and the earlier reviews, records and outputs are masked; the hits left are the ablation z map the mechanism registry
-reads (model/out/discrimination-v2/result-fixed.json) and numbers the window reaches that are not values. A
+and the earlier reviews, records and outputs are masked; since D0069 the held-out statistics' ablation z are read from
+the same file too (tools/seal_bands.py --check refuses one), and the hits left are numbers the window reaches that are
+not values. A
 hit within its baseline count passes; one beyond it fails. A pull request that removes hits shrinks the baseline with
 --update (the baseline only shrinks: --update refuses to raise a count or add a row unless --allow-growth is given).
 

@@ -132,6 +132,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Changed
 
+- Held-out ablation z sealed, and IL1_d1 a calibration target (D0069; `model/reviews/2026-12-06-band-review-held-out-z-il1.md`):
+  the 1,265 held-out entries of `model/out/discrimination-v2/result-fixed.json`'s `z` map and the four held-out rows of
+  `model/out/NOCHUNKS-R5.txt` are read from the private file; `mechanisms_registry.py --check` checks each isolation
+  block's `block_without_held_out` and reads seven blocks `SEALED` without the file; `seal_bands.py --check` refuses a
+  held-out z. IL1_d1 leaves `checks/sealed-keys.json` by the maintainer's decision of 4 Dec 2026 (`role: tuned`); its
+  band is back in the code (`seal_bands.py --unseal`) and the fast tier's reference reads its checks.
 - Held-out bands, target values and registry records are read from a private file (D0068;
   `model/reviews/2026-12-06-band-review-sealed-bands.md`): `model/sealed_bands.py` reads the file named by
   `LEARNERSIM_SEALED_BANDS`; without it a held-out band is absent and a check on it reads `SEALED` (no verdict), counted

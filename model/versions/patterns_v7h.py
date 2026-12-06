@@ -62,6 +62,7 @@ BANDS = _SB.restore("model/versions/patterns_v7h.py:BANDS", {  # copied from PRE
     "KPa_diff": (0.20, 0.45), "KPb_before": (0.60, 0.80), "KPb_strong": (0.55, 0.75),
     "KPb_weak_e": (0.40, 0.60), "KPc_l1": (0.70, 0.85), "KPc_ratio": (3, 5), 
 "TG_ratio": (1.8, np.inf), 
+"IL1_d1": (0.20, 0.70),
 })
 BUILT_IN = {"P6", "P9"}
 
