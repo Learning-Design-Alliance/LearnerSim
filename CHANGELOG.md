@@ -120,6 +120,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Changed
 
+- Bands re-derived as prediction intervals for fourteen rows (D0067;
+  `model/reviews/2026-12-06-band-review-prediction-intervals.md`): BF1_context, G1R_map, G1R_pap, G1R_pav, G1_pap,
+  G1_pav, LD_low, RE1, RE2, PH_intrusive, PH_supportive, P2_achievement and V8E_r_effort_pre take the source's
+  prediction interval, centred on its printed estimate; LD_high becomes report-only; PH_intrusive, PH_supportive and
+  LD_high change from sign to scalar bands. Direction clauses whose band now admits zero move from acceptance to fit
+  band. The fast-tier reference is regenerated: two stored pattern verdicts move, no statistic.
 - **The practice-observation fit adopted into the 1.1.0 base (D0064).** Seven defaults change on top of D0063, and every
   model output with them: an intercept on the attempt logit (`ATT_ETA0` 3.40), C4S read on its source's diagnostic
   instrument (`C4S_DIAG` 1, `C4_ETA0` 1.34), the help-ask shift (`ASK_DT` .22), and the learning constants refitted
