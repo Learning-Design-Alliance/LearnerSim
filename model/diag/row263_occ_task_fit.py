@@ -39,7 +39,7 @@ PASS RULE (fixed here, before any run):
   P2 EXPRESSES AND IS SIZED. On, seeds 0-2: the mean OCC ratio lies in [.30, .85] (the source's .51 has no SE and 26
      students; the cascade interacts with the term, so the formula is not exact). Below .30 or above .85: FAIL (size).
      Equal to the base on seed 0: FAIL, IS THE BASE.
-  P3 KEEPS P5's SIZE. On MAIN, the mean P5_rich_pt over seeds 0-3 with the switch on lies in its fit band [.45, .85]
+  P3 KEEPS P5's SIZE. On MAIN, the mean P5_rich_pt over seeds 0-3 with the switch on lies in its fit band [[sealed], [sealed]]
      (targets.yaml P5_rich_pt clause size). A single-occasion design cannot tell p x t from p x t x o, so the new
      variance lands in P5_rich_pt; outside the band, the mechanism as sized costs a fit target: NOT A CANDIDATE AS SIZED.
   A valid candidate if P1, P2 and P3 pass. Whether it is adopted is a separate decision (David's): every TGT band

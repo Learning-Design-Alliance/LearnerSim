@@ -91,7 +91,7 @@ Adoption. Minor: the error split is in variance terms, K18's clip, A4, P2 (Adopt
 - **Goal half, dropped.** It returns only as its own registration, with a source for within-year change in
   perceived goal structure. It would then need TL5 measured the same way in both arms, X < .20, a grid and
   per-goal TL4 (B3, M6). A3 and B3 go in the log.
-- **Item C** goes in its own correction record: WA without noise, G4_map ×√.85 (M5).
+- **Item C** goes in its own correction record: WA without noise, G4_map ×√[sealed] (M5).
 
 ## Change: `TEACH_LOOP` (default 0) and `RT_SHAPE` (λ_C, default 1)
 1. **One rule in one place.**

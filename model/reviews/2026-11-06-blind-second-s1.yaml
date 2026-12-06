@@ -1,4 +1,4 @@
-# Second grader, batch s1, 2026-11-06. Read: the seven blind excerpts (DC1_near, H1_top, LD_high, LE_d, N1_low, N2_overall, P6_support), PLAYBOOK 4.4, and the primary papers via web (Pan & Rickard PDF full text; Smith & Karpicke PDF full text; Wood & Wood PDF full text; Bursztyn & Jensen PMC page, first 100k chars; Centola et al. supplement PDF; abstracts/snippets only for Moller 2020, Marsh 2015, Kitchener 1993, Jansen 2015). No model or simulator output seen.
+# Second grader, batch s1, 2026-11-sealed Read: the seven blind excerpts (DC1_near, H1_top, LD_high, LE_d, N1_low, N2_overall, P6_support), PLAYBOOK sealed, and the primary papers via web (Pan & Rickard PDF full text; Smith & Karpicke PDF full text; Wood & Wood PDF full text; Bursztyn & Jensen PMC page, first 100k chars; Centola et al. supplement PDF; abstracts/snippets only for Moller 2020, Marsh 2015, Kitchener 1993, Jansen 2015). No model or simulator output seen.
 grader: second-grader-s1
 graded_at: 2026-11-06
 DC1_near:
@@ -73,15 +73,15 @@ LE_d:
     clause: "Retrieval practice, compared with re-exposure, improves performance on transfer items."
     grade: firm
     band_adequacy: adequate
-    basis: "Pan & Rickard abstract: random-effects d = 0.40, 95% CI [0.31, 0.50], 192 effects, 122 experiments, 67 articles, N = 10,382, against a nontesting re-exposure control. Some categories show no transfer (untested material d .16 [-.10, .43]) but the pooled direction is secure. Band [.25,.55] excludes 0."
+    basis: "Pan & Rickard abstract: random-effects d = sealed, sealed CI [sealed, sealed], 192 effects, 122 experiments, 67 articles, N = 10,382, against a nontesting re-exposure control. Some categories show no transfer (untested material d sealed [sealed, sealed]) but the pooled direction is secure. Band [sealed,sealed] excludes sealed"
     read_level: FULL
     source_locator: "Pan & Rickard 2018, Psychological Bulletin 144(7), abstract; category analyses"
     blind: true
   size:
-    clause: "The transfer benefit of retrieval practice over re-exposure at about a week is d .25-.55."
+    clause: "The transfer benefit of retrieval practice over re-exposure at about a week is d sealed-sealed."
     grade: soft
     band_adequacy: adequate
-    basis: "ID. The interval [.31,.50] is for all retention intervals pooled and all transfer categories; no estimate at 'about a week' was found. Retention interval is a significant moderator only in some categories (small per-hour increments), and heterogeneity between papers is substantial. Pooled d lies inside the band."
+    basis: "ID. The interval [sealed,sealed] is for all retention intervals pooled and all transfer categories; no estimate at 'about a week' was found. Retention interval is a significant moderator only in some categories (small per-hour increments), and heterogeneity between papers is substantial. Pooled d lies inside the band."
     read_level: FULL
     source_locator: "Pan & Rickard 2018 abstract; moderator sections (retention interval)"
     blind: true
@@ -89,7 +89,7 @@ LE_d:
     clause: "Transfer is larger with response congruency, elaborated retrieval and higher initial test performance."
     grade: soft
     band_adequacy: no-band
-    basis: "ID FORK. Abstract: response congruency, elaborated retrieval and initial test performance 'strongly influence the likelihood of positive transfer'. Moderator fits are within categories on few papers (elaborated retrieval d +.37 in one category, CI [.04,.70]; others marginal or df-limited); the three are not shown jointly in one model. Direction secure, size unsettled."
+    basis: "ID FORK. Abstract: response congruency, elaborated retrieval and initial test performance 'strongly influence the likelihood of positive transfer'. Moderator fits are within categories on few papers (elaborated retrieval d sealed in one category, CI [sealed,sealed]; others marginal or df-limited); the three are not shown jointly in one model. Direction secure, size unsettled."
     read_level: FULL
     source_locator: "Pan & Rickard 2018 abstract; moderator sections per category"
     blind: true
@@ -123,23 +123,23 @@ N2_overall:
     clause: "Making an SAT-prep sign-up decision public to classmates lowers sign-up among non-honors high-school students."
     grade: soft
     band_adequacy: adequate
-    basis: "N. Randomised within-classroom field experiment, 560 non-honors students (825 total, 26 classes, 4 schools): sign-up 72% private vs 61% public, -11 pp (abstract). One study, one disadvantaged urban district, not replicated; interval not extracted."
+    basis: "N. Randomised within-classroom field experiment, 560 non-honors students (825 total, 26 classes, 4 schools): sign-up sealed private vs sealed public, -11 pp (abstract). One study, one disadvantaged urban district, not replicated; interval not extracted."
     read_level: FULL
     source_locator: "Bursztyn & Jensen 2015, QJE 130(3), abstract and field experiment results"
     blind: true
   size:
-    clause: "The public-vs-private sign-up effect is between -0.4 and -0.1 (observed -0.11 absolute, about -15% relative)."
+    clause: "The public-vs-private sign-up effect is between sealed and sealed (observed sealed absolute, about sealed relative)."
     grade: soft
     band_adequacy: adequate
-    basis: "N CI0. Observed -0.11 sits 0.01 inside the band edge; no interval read, so the true effect could fall above -0.1. Band excludes 0. Relative -15% is the excerpt's own arithmetic (11/72)."
+    basis: "N CI0. Observed sealed sits sealed inside the band edge; no interval read, so the true effect could fall above sealed. Band excludes sealed Relative sealed is the excerpt's own arithmetic (11/72)."
     read_level: FULL
     source_locator: "Bursztyn & Jensen 2015 abstract; PMC4698889"
     blind: true
   interaction:
-    clause: "The decline is concentrated among prior top performers (about -40%) while weaker students improve."
+    clause: "The decline is concentrated among prior top performers (about sealed) while weaker students improve."
     grade: hazy
     band_adequacy: no-band
-    basis: "ID FORK. The -40% for top performers and slight gains for weak students come from a separate natural experiment (a leaderboard in a remedial computer course, >5,000 students, performance outcome), not from the SAT sign-up experiment; the sign-up heterogeneity splits by popularity and honors status. Different outcome, setting and age mix."
+    basis: "ID FORK. The sealed for top performers and slight gains for weak students come from a separate natural experiment (a leaderboard in a remedial computer course, >5,000 students, performance outcome), not from the SAT sign-up experiment; the sign-up heterogeneity splits by popularity and honors status. Different outcome, setting and age mix."
     read_level: FULL
     source_locator: "Bursztyn & Jensen 2015 abstract; leaderboard natural experiment, Table I"
     blind: true

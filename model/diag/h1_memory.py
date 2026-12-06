@@ -71,7 +71,7 @@ READOUTS.
   EVA   E1-E13 (quit_curve.evals_readout, imported unchanged; this file's evals_readout sets the evaluator harness flags
         a spec names, then calls it with the world constants), seeds 0-7.
   MAIN  patterns.main at C2, N 1500 (main_reads_103_104.main_readout, imported unchanged): the report-only callers of
-        row 104 (LE_d, TF_*, TG_*, IL1_*, RF1_d, SP1_*) and P4, seeds 0-3.
+        row 104 (LE_d, TF_*, TG_*, IL1_*, RF1_d, SP1_*) and P4, seeds 0-[sealed]
   UNIT  custom (unit_readout below), edit tree, seed 0, N 300: the row 10, 11 and 50 floors and effect checks, each by
         setting and restoring module constants in one process (listed under FLOOR and EFFECTS).
   Lab.side_effects_preflight is run for every spec before its first target run and saved (preflight-<spec>.json).
@@ -1225,8 +1225,11 @@ def _summary(name, rep, bands_main):
             "verdict": f"{name} ON VBC: RECOMMEND ON" if not away else f"{name} ON VBC: CARRY OFF ({', '.join(away)})"}
 
 
-MAIN_BANDS = {"LE_d": (0.25, 0.55), "TF_ratio": (1.8, 3.0), "TG_routine": (-0.08, 0.08), "TG_ratio": (1.8, float("inf")),
-              "IL1_d1": (0.20, 0.70), "RF1_d": (0.20, 0.60)}  # main_reads_103_104's banded keys (its docstring)
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+MAIN_BANDS = _SB.restore("model/diag/h1_memory.py:MAIN_BANDS", {"TG_ratio": (1.8, float("inf")),
+})  # main_reads_103_104's banded keys (its docstring)
 NEXT = {"18": "re-tune the moved targets (the goals rows) before adoption",
         "55": "F1's A_S for a studied solution, and a known-answer size for worked examples at a delay",
         "56": "an age or task moderator of potentiation with a source (B8)",

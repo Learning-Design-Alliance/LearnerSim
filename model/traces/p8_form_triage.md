@@ -1,6 +1,6 @@
 # P8_pre_post_dis form triage (5 Nov 2026, PLAYBOOK 5e and PROCESS 34; audit on record: traces/audit_C2_P8.md)
 
-The miss: flight 1 candidate f1 reads P8_pre_post_dis .959 (base .973), pooled spent seeds 0-4, against the blind
+The miss: flight 1 candidate f1 reads P8_pre_post_dis [sealed] (base [sealed]), pooled spent seeds 0-4, against the blind
 reliability-matched band [.872, .922] (grades 3-5 rows [.890, .922]; reviews/2026-11-05-blind-band-P8.yaml). The audit
 (PROCESS 28) found levels 1-4 clean and named a lead: latent r(pre, gain) +.81, so gains rise with prior level. Its
 second suspect: the model has no occasion error.
@@ -40,20 +40,20 @@ test possible" and the candidates fly flagged.
   an occasion share of about .05 against the simulator's ability SD 1.28 (OBS_ABILITY_SD): 1.28 sqrt(.05/.95) = .29.
   The .05 is the upper end MAP itself allows: fall-winter alternate-form r .90-.91 over marginal reliability .96 is
   .94-.95 (K48 1.7), and that ratio also holds three months of true change, so occasion share <= ~.05-.06.
-  Prior P(f1 + K1 reads P8_pre_post_dis inside [.872, .922], seeds 0-1 pooled, N = 500): **.55**.
+  Prior P(f1 + K1 reads P8_pre_post_dis inside [[sealed], [sealed]], seeds 0-1 pooled, N = 500): **[sealed]**.
 - **K2 CURRIC_LESSON + RATE_COMMON** (gain form; K21 stage 1): a lesson teaches toward the component's curriculum
   target T (its population-mean limit), gain = G_LESSON mean(rate) max(0, 1 - theta/T) (prep and the learner's own rate
   leave the lesson); RATE_COMMON sets rate() to its population mean everywhere (K21 3.1: per-opportunity rates barely
-  differ). Prior P(in band): **.35** (the older-world fan ablation's curric+rate arm took observed P8_pre_post .905 to
+  differ). Prior P(in band): **[sealed]** (the older-world fan ablation's curric+rate arm took observed P8_pre_post [sealed] to
   .863, about -.04; the rig-0 arithmetic predicts that only a fan-close or wide-gain world reaches the band).
 
 **Rig 2 (scale model, N = 500, spent seeds 0 and 1, at most 3 cores).** Light run of the main world (as
 traces/audit_C2_P8.py: school days, the summer decay, P8's instruments and parallel_rel as patterns.main calls them,
 the iAFM fit on the main log) under f1's switches plus HARNESS_P8REL, for arms f1, f1+K1, f1+K2. Reported per arm:
 P8_pre_post_dis, rel_pre, rel_post; latent r(pre, gain) and gain SD / pre SD on components 0-4 on both the theta scale
-and the response scale A(theta) = 1.6 log(theta/.6); C2's IAFM_delta and C1's IAFM_theta (reach check).
-- A candidate **passes rig 2** if its pooled P8_pre_post_dis is inside [.872, .922] (the one-SD margin rule needs more than
-  two seeds, so it is applied at rig 3; the two-seed SD is reported), AND it does not take C2's IAFM_delta further from its band by more than .005 or C1's IAFM_theta above .718.
+and the response scale A(theta) = [sealed] log(theta/[sealed]); C2's IAFM_delta and C1's IAFM_theta (reach check).
+- A candidate **passes rig 2** if its pooled P8_pre_post_dis is inside [[sealed], [sealed]] (the one-SD margin rule needs more than
+  two seeds, so it is applied at rig 3; the two-seed SD is reported), AND it does not take C2's IAFM_delta further from its band by more than [sealed] or C1's IAFM_theta above [sealed].
 - **Right-reason check (K2 only):** its latent r(pre, gain) on the A scale must lie in K48's latent range [-.46, +.50];
   outside it, K2 is recorded as reaching the band for the wrong reason.
 - A candidate **retires at rig 2** if it moves P8_pre_post_dis by less than a third of the gap to the band centre

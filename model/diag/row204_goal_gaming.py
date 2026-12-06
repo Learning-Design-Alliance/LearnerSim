@@ -73,7 +73,7 @@ Rows: year-2 maths (domain MATHS, day >= SUMMER_AT), as v5b_patterns. Per learne
 1, harvest = behav 3, any = behav 1 or 3 (the form nearest Muldner's and Baker's "all gaming forms"); n_i = rows.
 g = W.goals(w, all, MATHS) at that moment (v5b's own g).
   (a) G4_pap = corr(g[:, PAP], harvest), G4_wa's form exactly. Beside it, deciding nothing: G4_pap_any =
-      corr(g[:, PAP], any); G3_pap (gaming, patterns' own); G4_pap_rep = corr(PAP read at PALS reliability .89
+      corr(g[:, PAP], any); G3_pap (gaming, patterns' own); G4_pap_rep = corr(PAP read at PALS reliability [sealed]
       (patterns.readout, own stream), harvest).
   (b) SH_<rate>_m<m>: for each learner with at least 2m rows, 2m of their rows drawn at random without replacement,
       the first m to half A and the next m to half B; the half's rate = its share of flagged rows; Pearson r across the
@@ -172,7 +172,7 @@ VERDICT STRINGS (fixed here; <pos> is the position word with I3 and the mean).
         BELOW, any           "ROW 204 (c): GAME_FRUST 2.0 TOO WEAK FOR BAKER 2008 (base below the band)"
         STRADDLES, any       "ROW 204 (c): GAME_FRUST UNDECIDED (base straddles the <edge> edge)"
   pf2 (secondary): "ROW 204 pf2 (reported, deciding nothing): <key> <pos> <band>" for G4_pap, SH_*_m120, FR_game.
-  G4_wa is printed beside (a) with its targets.yaml band [.08, .30]; no gate.
+  G4_wa is printed beside (a) with its targets.yaml band [[sealed], [sealed]]; no gate.
 
 PRIORS (before any run). (a): HARV_PAP .6 under GOAL_SCALE .3 is a small logit term; PAP correlates .3 with MAP and
 HARV_MAP .8 pulls the other way, so G4_pap may sit near the band; harv_pap0 should lower it. (b): with burst gaming and
@@ -247,9 +247,12 @@ def fisher_band(r, n, wl, wu):
     return (math.tanh(z - h - wl), math.tanh(z + h + wu))
 
 
-BANDS = {"G4_pap": (-0.10, 0.15), "SH_m120": fisher_band(0.973, 53, 0.10, 0.10),
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+BANDS = _SB.restore("model/diag/row204_goal_gaming.py:BANDS", {"G4_pap": (-0.10, 0.15), "SH_m120": fisher_band(0.973, 53, 0.10, 0.10),
          "SH_m38": fisher_band(0.963, 286, 0.10, 0.10), "FR_game": fisher_band(0.228, 323, 0.05, 0.10),
-         "G4_wa": (0.08, 0.30), "G3_pap": (-0.10, 0.10)}
+})
 
 
 # ================================================================================================ pure functions

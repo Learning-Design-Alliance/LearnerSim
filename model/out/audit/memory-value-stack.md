@@ -8,10 +8,10 @@ what in V8E2/V8E4/VALUE_UNITS/V8E5 moves G2_partial and r(value, pre), on spent 
 Queued around it (QUEUE l.105-112, l.22-25): David's harm-rule foundation question; age-as-input step 1 (age-indexed
 bands, bookkeeping); constants re-derivation worklist; memory trio; coupling rivals. No diagnosis output exists yet.
 
-## 1. G2 / G2_partial
+## [sealed] G2 / G2_partial
 - Statistic (patterns.py l.545-561, v5b_patterns): year-2 maths attempts; G2_share = share of attempts gaming; G2_heavy
-  = share of learners gaming >10% of attempts; G2_partial = corr(resid(gaming rate), resid(post)), residualised on pre only.
-  Pass: all three in band (l.2299). Bands patterns.py l.44; G2_partial corrected to (-0.55, -0.09) (targets.py CORRECTED,
+  = share of learners gaming >[sealed] of attempts; G2_partial = corr(resid(gaming rate), resid(post)), residualised on pre only.
+  Pass: all three in band (l.2299). Bands patterns.py l.44; G2_partial corrected to ([sealed], [sealed]) (targets.py CORRECTED,
   l.31-32; prompted by triage, effective next registration).
 - Source: Baker, Corbett, Koedinger & Wagner 2004, N 70 middle-school, one Cognitive Tutor lesson, time-sampled (8.0
   obs/student), partial .34 (unsigned) controlling pre AND general achievement, F(1,59); band = its Fisher 95% CI. Pardos
@@ -19,10 +19,10 @@ bands, bookkeeping); constants re-derivation worklist; memory trio; coupling riv
   (reviews/2026-11-04-target-review-P7-RG1-G2-AT2.md l.127-178).
 - G2_heavy in doubt, report-only (targets.py STAT_IN_DOUBT). G2_share time-weighting recorded "with the next
   harness flag": not implemented (no key in patterns.py).
-- Age: OFF (target-ages.json G2_partial; out/audit/target-ages.md l.39). Model is ages 8.5-10.5 (target-ages.md l.3).
-- Earlier moves: v8e harmed G2 (PREREG l.2562); v8e2 G2 2/5, G2_partial edge-sitting +0.6 SD (l.2787, 2803); v8e4
+- Age: OFF (target-ages.json G2_partial; out/audit/target-ages.md l.39). Model is ages [sealed]-[sealed] (target-ages.md l.3).
+- Earlier moves: v8e harmed G2 (PREREG l.2562); v8e2 G2 2/5, G2_partial edge-sitting [sealed] SD (l.2787, 2803); v8e4
   "harms AT4, G2, N2" (QUEUE l.696); VALUE_UNITS diagnosed v8e4's G2/G3 move (raw-value consumers: GAME_VALUE, world.py
-  l.522, 1572) and partly restored G2_share .050 -> .056 (PREREG l.3106-3115); W1b GUESS_NO_RETRIEVAL moved G2_partial
+  l.522, 1572) and partly restored G2_share [sealed] -> [sealed] (PREREG l.3106-3115); W1b GUESS_NO_RETRIEVAL moved G2_partial
   -.163 -> -.122 (+2.0 SD; "rested partly on the defect", l.3157; STATUS l.44); r6 h30 harmed G2 (QUEUE l.131); GOAL_SCALE
   .15/.50 harm G2 (PREREG GOAL_SCALE re-fit); c3: base -.144, v8e5 config without V8F -.115, candidate -.098, psi .30 -.086.
   Base under the old band (-.50 to -.15) would itself fail. STATUS l.91: G2 fragile, base 2/5.

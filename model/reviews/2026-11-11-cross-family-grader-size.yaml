@@ -9,10 +9,10 @@ grades:
   - AGE
   - N
   band_adequacy: adequate
-  basis: Kim (2005, Table 8) reports r = .086 for elementary pupils, below the proposed band, but that group spans kindergarten through fifth
-    grade and has no printed confidence interval for ages 8.5–10.5. Gerwig (2021, §§4.1, 4.3.11) reports r = .25 [.21, .30] across ages and an
-    age trend, not an estimate for the target ages; Giancola (2024, Table 1) reports r = .31 in one study of 101 children aged 6–10, with a derived
-    interval of approximately [.122, .477]. The band excludes zero, but these sources do not establish its size bounds for ages 8.5–10.5.
+  basis: Kim (2005, Table 8) reports r = sealed for elementary pupils, below the proposed band, but that group spans kindergarten through fifth
+    grade and has no printed confidence interval for ages sealed–sealed. Gerwig (2021, §§sealed, 4.3.11) reports r = sealed [sealed, sealed] across ages and an
+    age trend, not an estimate for the target ages; Giancola (2024, Table 1) reports r = sealed in one study of 101 children aged 6–10, with a derived
+    interval of approximately [sealed, sealed]. The band excludes zero, but these sources do not establish its size bounds for ages sealed–sealed.
   numbers_checked: agree
   lifts: N,AGE
   read_level: FULL
@@ -31,8 +31,8 @@ grades:
   codes:
   - AGE
   band_adequacy: adequate
-  basis: Burnette et al. (2013), Table 2, reports an expectations correlation of r = .157, 95% CI [.126, .188], but pools ages 5–42 and provides
-    no interval for learners aged 8.5–10.5. Lee, Kim, and Bong (2025), Table 1, reports r = −.39 between fixed mindset and math self-efficacy
+  basis: Burnette et al. (2013), Table 2, reports an expectations correlation of r = sealed, sealed CI [sealed, sealed], but pools ages 5–42 and provides
+    no interval for learners aged sealed–sealed. Lee, Kim, and Bong (2025), Table 1, reports r = −sealed between fixed mindset and math self-efficacy
     in third- and fourth-graders; self-efficacy is not the specified expectations measure, so that age-matched result does not establish this
     clause's size or directly contest the Burnette estimate. The scored band excludes zero.
   numbers_checked: agree
@@ -53,10 +53,10 @@ grades:
   codes:
   - N
   band_adequacy: adequate
-  basis: Korpershoek et al. report academic achievement r = .18, 95% CI [.15, .21] across 54 studies (Table 2), but their sample is secondary-school
-    students rather than the target ages. The age-relevant fifth-grade study reports r = .32, p < .001, N = 250 (Seol & Jung, Table 1, p. 48);
-    it is one school with no replication, prints no confidence interval, and its point estimate exceeds the band's .30 upper bound.
-  numbers_checked: agree; the item's [.204, .427] interval is derived, not printed in the paper
+  basis: Korpershoek et al. report academic achievement r = sealed, sealed CI [sealed, sealed] across 54 studies (Table 2), but their sample is secondary-school
+    students rather than the target ages. The age-relevant fifth-grade study reports r = sealed, p < sealed, N = 250 (Seol & Jung, Table 1, p. 48);
+    it is one school with no replication, prints no confidence interval, and its point estimate exceeds the band's sealed upper bound.
+  numbers_checked: agree; the item's [sealed, sealed] interval is derived, not printed in the paper
   lifts: AGE
   read_level: PARTIAL
   read_note: 1 of 2 papers
@@ -74,10 +74,10 @@ grades:
   codes:
   - AGE
   band_adequacy: adequate
-  basis: The new evidence reports Table 3's elementary-stratum estimate as r = −.29, SE = .03, 95% CI [−.35, −.23], across six samples; the interval
+  basis: The new evidence reports Table 3's elementary-stratum estimate as r = −sealed, SE = sealed, sealed CI [−sealed, −sealed], across six samples; the interval
     excludes zero. But the grade information identifies fifth- and sixth-grade samples, while grades are unreported for two others. The stratum
-    therefore does not establish this size specifically for ages 8.5–10.5. The live band [−.35, −.10] also excludes zero.
-  numbers_checked: 'agree: the reported Table 3 interval matches the clause. The item''s separate reconstruction, r = −.247 with CI [−.314, −.177],
+    therefore does not establish this size specifically for ages sealed–sealed. The live band [−sealed, −sealed] also excludes zero.
+  numbers_checked: 'agree: the reported Table 3 interval matches the clause. The item''s separate reconstruction, r = −sealed with CI [−sealed, −sealed],
     differs from the reported Table 3 estimate; the supplied paper passage does not include Table 3 to resolve that difference.'
   lifts: N
   read_level: PARTIAL

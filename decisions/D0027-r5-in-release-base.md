@@ -39,7 +39,7 @@ tier gives exactly the statistics it gave before: RULE, BASE, IDENTITY (376 of 3
 Not chosen: (a) rewriting `base.json`'s digest, REL and SOURCES and `fast-targets-sd.json`'s `base_digest` would have
 made two stored references claim a base their statistics were not made on; (c) regenerating the reference and the seed
 SDs on the new base (R5 on) changes the fast tier's statistics, and it does not pass as things stand: one run (N 500,
-seed 0) moved 423 statistics and failed TARGETS, `P8_pre_post` .775 against [.85, .89], 8.55 seed SDs (measured
+seed 0) moved 423 statistics and failed TARGETS, `P8_pre_post` [sealed] against [[sealed], [sealed]], [sealed] seed SDs (measured
 without R5) outside, with five near misses (`P1_gain`, `H1_bottom`, `C4S_gap`, `KPbT_weak_e`, `KPbT_weak_n`).
 
 `diag/c4s_gap_diagnosis.py`'s `PH` and `N0` configurations, read on world defaults without R5, now set `R5_OFF`, so

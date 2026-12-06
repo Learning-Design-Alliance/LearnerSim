@@ -14,9 +14,9 @@ applied. S holds when the run reads its adopted label with no vetoing harm (`sco
 
 What is already known, all on spent seeds:
 - V8E4_PF2_value_direct is a value row, report-only in flight 1's scope. It cannot fail S except through harm.
-- With STATE_HL_SHORT 0.001, on seeds 0-9: IAFM_delta_positive 10/10, IAFM_theta_below_mastery 10/10,
-  P8_pre_post_dis 9/10. At a per-seed pass rate of .9, P(fewer than 4 of 5) is about .08.
-- The drift rows move as the day state predicts: P7_level_ratio further out (z 5.8), P1_share into its band.
+- With STATE_HL_SHORT [sealed], on seeds 0-9: IAFM_delta_positive 10/10, IAFM_theta_below_mastery 10/10,
+  P8_pre_post_dis 9/[sealed] At a per-seed pass rate of [sealed], P(fewer than 4 of 5) is about [sealed].
+- The drift rows move as the day state predicts: P7_level_ratio further out (z [sealed]), P1_share into its band.
 - pf2 has never been scored against `ov1b-base` on any seed. The A1.11 rehearsal scored ov1b against ov1b-base.
 
 ## Expected failure modes (pre-stated, read off the scorer's S block)

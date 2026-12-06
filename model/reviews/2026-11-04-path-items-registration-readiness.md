@@ -24,7 +24,7 @@ and no data question arose. The cross-model adversary read this note (`reviews/2
 
 - **P8_pre_gain null check, run** (`traces/p8_pre_gain_null.md`, rule written first; closed form, no simulation). A
   pre-test-noise-only world reads r(pre, gain) **-.269** at the model pre-test's reliability .855 (-.22 to -.32 over
-  .80-.90), inside the printed CI [-.370, -.149]: **the null passes, so P8_pre_gain cannot be an acceptance test**
+  [sealed]-[sealed]), inside the printed CI [[sealed], [sealed]]: **the null passes, so P8_pre_gain cannot be an acceptance test**
 . It moves to source-description (tuned use only). P8 stays judged on P8_pre_post.
 - **AT3_quit, AT5_d: their harness changes are not built.** At the next registration they go report-only
   unless the harness (mindset through a readout, year-2 window, non-practisers dropped; dose +0.33 SD observed,
@@ -35,10 +35,10 @@ and no data question arose. The cross-model adversary read this note (`reviews/2
 - On spent seeds: Z3 flips to pass on 3/5 (base-s2) and 5/5 (vpre) under the source-description band. **That flip
   counts for nothing**: a source-description row is reported, not counted, and the registry must carry Z3_increase
   as diagnostic or tuned at that registration. Code gap for the registration to close: `score.passes` hard-codes
-  `LA_r >= .90`, so LA_r's report-only status does not reach LA's stored verdict; the registration must read LA by
+  `LA_r >= [sealed]`, so LA_r's report-only status does not reach LA's stored verdict; the registration must read LA by
   LA_diff alone.
 
-## 2. LF_rt (held-out, mapping provisional): mapping settled, conditional
+## [sealed] LF_rt (held-out, mapping provisional): mapping settled, conditional
 
 The source K3-i names is a framework (KLI, direction only). The estimand is settled from the empirical sources K3-i
 cites (I3 §8.2-8.3, read at abstract level): Logan 1988 (power-function speed-up) and Rickard 1997 (retrieval
@@ -52,9 +52,9 @@ pass) and reliability (noise that does not trend with practice cannot change a s
 lists it so. Labelled a **conditional sign check** (adversary): it cannot tell a power law from a strategy
 transition or a small imposed decline. LF passes 5/5 on both bases, on and off.
 
-## 3. LC_rho (harness-level miss): fixed by the staged harness, ready
+## [sealed] LC_rho (harness-level miss): fixed by the staged harness, ready
 
-The miss is the default harness: `item_level = 0 where item_mc`, so LC_rho (.65) measures format, not level. The fix
+The miss is the default harness: `item_level = 0 where item_mc`, so LC_rho ([sealed]) measures format, not level. The fix
 is staged and approved (HARNESS_1104 = 1; LC on LC_rho_cr_mid, midranks within constructed response) with the
 sign band of (rho > 0, Ilhan et al. 2020 at Grade 4). On spent seeds LC_rho_cr_mid reads .04-.14 (vpre base,
 5/5 pass on and off: that base already runs HARNESS_1104) and .087 on base-s2 seed 0 (pass; the other base-s2 runs
@@ -63,10 +63,10 @@ arithmetic (midrank shrinkage of the jittered key, .79 at two levels, removed by
 (old keys byte-identical with the switch on, out/HARNESS-1104-RESULT.txt). The miss clears when the registration adopts
 the base with HARNESS_1104 = 1.
 
-## 4. IL1_d1 (harness-level miss, mapping provisional): explained at the target level, staged
+## [sealed] IL1_d1 (harness-level miss, mapping provisional): explained at the target level, staged
 
-IL1_d1 itself is in band on every seed of both bases (.16-.51). **IL1 fails on its pass rule's ordering clause
-`IL1_d30 > IL1_d1`**: the model's 30-day d is .01-.035 below its 1-day d on every seed. Ladder: level 1 (target) holds
+IL1_d1 itself is in band on every seed of both bases ([sealed]-[sealed]). **IL1 fails on its pass rule's ordering clause
+`IL1_d30 > IL1_d1`**: the model's 30-day d is [sealed]-[sealed] below its 1-day d on every seed. Ladder: level 1 (target) holds
 it. Rohrer et al. 2015 (read FULL, K49): schedule x delay F(1, 124) = 2.84, p = .09, so the source does not establish
 growth with delay, and the growth it shows mixes interleaving with spacing (the authors' own caveat; K49 DI6 already
 ruled "the growth with delay is report-only" on 2 Nov). The harness runs one session with no spacing contrast, so it
@@ -110,10 +110,10 @@ targets, not a held-out verdict, and are disclosed here before any fit uses them
 
 1. *P8 demotion justified; the null does not characterise every reason for a negative r(pre, gain).* Agreed; the null
    is used only to reject the band as an acceptance test, which needs one passing null.
-2. *"Conditional full tests" overstates LF_rt and IL1_d1.* Accepted: both are labelled conditional sign checks, here and
+[sealed] *"Conditional full tests" overstates LF_rt and IL1_d1.* Accepted: both are labelled conditional sign checks, here and
    in targets.yaml.
 3. *Reliability does change the chance of passing a finite noisy estimate.* Accepted; the sensitivity statements now
-   bound it by each row's Monte Carlo SD (LF_rt about ten SD below zero; IL1_d1 1.7 SD or more above).
+   bound it by each row's Monte Carlo SD (LF_rt about ten SD below zero; IL1_d1 [sealed] SD or more above).
 4. *IL1's 5/5 after removing the only failing clause is weak evidence; p = .09 does not show no interaction.*
    Accepted: the clause is report-only because the source does not establish it and the harness cannot test it, not
    because it is false; IL1 counts only on unspent seeds, and the post-removal pass is not reported as confirmation.

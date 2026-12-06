@@ -119,7 +119,7 @@ rig 2e: it screens and never decides. These clarifications are fixed before any 
    **plus every other calibration row of `score_v8h.SPEC`** (V8E_r_value_beta, V8E_stab_value, V8E_C2_class_support,
    V8F_EY4_within_r, V8E6_VS6_within_ar, V8E2_r_sc_pre, V8F_TE1, V8F_TE3, V8E4_PF2 and the self-concept rows), the
    report-only rows (V8E5_effort_on_value_given_sc, P2-SC) left out, and r(value, pre) on the union band
-   (.098, .271). AT4_r and P8_pre_post are deleted from every loaded file before anything else reads it.
+   ([sealed], [sealed]). AT4_r and P8_pre_post are deleted from every loaded file before anything else reads it.
    The G rows (G1R_*, G2_share, H1_*, S1) are emulated and reported but, having no calibration band, enter no screen.
 2. **Emulator.** `sobol_gp.Emulator` (hm_gp.py's ridge-quadratic mean plus ARD GP) on the unit cube of the box, the
    nugget fixed at the pooled within-point seed variance of the pilot's fit points (GP_NOISE=replicates). The re-fit's
@@ -230,7 +230,7 @@ next is fit32 at +0.72. Prior written before the run: `out/ledger/prior-value-lh
 **Rig 3 (`vlhsc-pick`, full size, spent seeds 0-4, `a working note not in this repository`): FAILS.** 13 of the 14 gated rows are
 at least 1 SD inside. **r_P_value_within_a70 is .268 in (.18, .29), +0.72 SD.** r(value, pre) is .236 (+1.30 SD).
 VS6 (not gated) is .187 (+0.83 SD): inside its band, but under the margin. ach -> value (not gated) is .085
-(+0.39 SD). Harm was not judged (amendment 3 (5)). AT4_r and P8_pre_post were not read.
+([sealed] SD). Harm was not judged (amendment 3 (5)). AT4_r and P8_pre_post were not read.
 
 **Under the conflict is recorded as structural on the pilot's box.** Holding r(value, pre) and VS6 together
 pushes another value row (here the P-value link) to its edge, and VS6 itself stays within 1 SD of its floor.

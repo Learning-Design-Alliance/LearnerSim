@@ -31,9 +31,9 @@ G3_pap:
   still_open: {verdict: confirmed}
 
 IL1_d1:
-  updates_offered.source.locator: {verdict: confirmed, note: "p. 905: 80% (SD 33) vs 64% (SD 42), t(62) = 2.39, p = .02, d = 0.42 [0.07, 0.77]; 74% (39) vs 42% (43), t(62) = 4.54, d = 0.79 [0.43, 1.15]; n = 63 per delay group, p. 904"}
-  updates_offered.estimand.population_age: {verdict: confirmed, note: "p. 903: 126 students, nine classes, Tampa, 2013-14, passing FCAT, 'Nearly every student was 12 years old', 61 girls (48%), 38% free or reduced lunch"}
-  updates_offered.estimand.estimator: {verdict: confirmed, note: "recomputed: (80-64)/sqrt((33^2+42^2)/2) = 0.4236 -> 0.42; the 30-day analogue gives 0.78 against the printed 0.79 (rounded inputs), so the printed d is consistent with the RMS of the two condition SDs. Source states no denominator."}
+  updates_offered.source.locator: {verdict: confirmed, note: "p. 905: sealed (SD 33) vs sealed (SD 42), t(62) = sealed, p = sealed, d = sealed [sealed, sealed]; sealed (39) vs sealed (43), t(62) = sealed, d = sealed [sealed, sealed]; n = 63 per delay group, p. 904"}
+  updates_offered.estimand.population_age: {verdict: confirmed, note: "p. 903: 126 students, nine classes, Tampa, 2013-14, passing FCAT, 'Nearly every student was 12 years old', 61 girls (sealed), sealed free or reduced lunch"}
+  updates_offered.estimand.estimator: {verdict: confirmed, note: "recomputed: (80-64)/sqrt((33^2+42^2)/2) = sealed -> sealed; the 30-day analogue gives sealed against the printed sealed (rounded inputs), so the printed d is consistent with the RMS of the two condition SDs. Source states no denominator."}
   updates_offered.estimand.contrast: {verdict: confirmed, note: "p. 904: Group 1 n = 59 four classes, Group 2 n = 67 five classes; classes randomly assigned with honors classes split and teacher balance; delay randomised per student within class"}
 
 LB_ratio:
@@ -174,7 +174,7 @@ M3_right_hub:
 
 M3_wrong_hub:
   estimand.population_age: {verdict: confirmed}
-  estimand.unit: {verdict: confirmed, note: "+19% mean, +32% median, n = 13, P < 0.01 both; SDs not printed"}
+  estimand.unit: {verdict: confirmed, note: "sealed mean, sealed median, n = 13, P < sealed both; SDs not printed"}
   estimand.instrument: {verdict: confirmed}
   estimand.reliability: {verdict: confirmed}
   estimand.timing_lag: {verdict: confirmed}
@@ -188,7 +188,7 @@ M3_wrong_hub:
     locator: "Becker et al. 2017 'Centralized Networks'"
   estimand.estimator: {verdict: confirmed}
   estimand.observed_or_latent: {verdict: confirmed}
-  harness.statistic: {verdict: corrected, note: "hub all False (name == 'right_hub' is False), confidence 0.85, confirmed; INSTR_2C caveat"}
+  harness.statistic: {verdict: corrected, note: "hub all False (name == 'right_hub' is False), confidence sealed, confirmed; INSTR_2C caveat"}
   harness.function: {verdict: confirmed}
   harness.mismatches: {verdict: corrected, rows: 4, note: "same 'post hoc' wording fix as M3_right_hub"}
 

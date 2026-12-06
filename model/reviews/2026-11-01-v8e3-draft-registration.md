@@ -102,7 +102,7 @@ K25 5.1 ≈ 0 to ≤ .05), a known failure.
 1. ach → value > .14 with w_B = 0 (a w_B = 0 arm runs this time, seeds 14–17).
 2. In the a_S = 0 arm (a_V held at .10), K14 RE2 from `explore_selfconcept.py` is not below the full model's on ≥ 3 of 4 paired
    seeds (14–17).
-3. G1R, G4_skip or B1_test move more than two base SDs **away from** their bands (prospective change prompted by v8e2's falsifier
+[sealed] G1R, G4_skip or B1_test move more than two base SDs **away from** their bands (prospective change prompted by v8e2's falsifier
    3 firing on G1R_pav moving toward its band; a failing pattern moving toward its band is no evidence against the mechanism).
 4. k_β's conditioned partial is outside .32–.52 pooled over 14–18 (the identification fails out of seed).
 Falsifiers 1, 3 and 4 have power; 2 is near-constructed (the route is written in).

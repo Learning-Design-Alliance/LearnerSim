@@ -19,7 +19,7 @@ Verified against the code.
   their own terms.
 
 **So the clash is a contradiction in attainment.** The bands need disjoint levels of the one quantity:
-KPb_strong in band only when SIG_routine ≥ .55; D1 ≥ .37; G4 ≤ .35; P5 ≤ .30; LB ≤ .28; G1_map ≤ .23;
+KPb_strong in band only when SIG_routine ≥ [sealed]; D1 ≥ [sealed]; G4 ≤ [sealed]; P5 ≤ [sealed]; LB ≤ [sealed]; G1_map ≤ [sealed];
 G1_pav ≤ .16 (base .34). No tuning reaches all of them while knowledge is one number.
 
 ## Two readings, both testable

@@ -404,127 +404,11 @@ entries:
       invent lesson; no separate Day-2/Day-8 lecture event is modelled'
 - key: TG_routine
   pattern: TG
-  clauses:
-  - id: no-effect
-    text: invent-first vs tell-first makes no difference on routine problems (|diff| <= .08)
-    grade: hazy
-    reconciled: agree
-    band_adequacy: null-clause
-    band_adequacy_graders:
-      reading: null-clause
-      how: agree
-    role: report-only
-    grades:
-    - grader: A
-      graded_by: agent:full-text blind grader A, batch 4 (out/audit/fulltext-2026-11-06/grades-b4-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
-        PLAYBOOK §4.4, the full papers)
-      graded_at: '2026-11-06T19:46:40Z'
-      blind: true
-      regrade: true
-      grade: hazy
-      basis: 'Word problems (computation): Exp 1 ICC 70.1% (SD 23.1) vs T&P 75.2% (SD 20.3), F(1,124)=1.7, p=.20; Exp 2 64.8
-        (19.6) vs 66.4 (19.5), F(1,111)=0.21, p=.65, d=.04. T&P is numerically higher in both. Non-significance is not equivalence:
-        with about 64 and 60 per cell the derived 95% intervals for the difference are about [-12.6, +2.4] (Exp 1) and [-8.6,
-        +5.4] (Exp 2) points, so a gap of -8 or worse is not excluded. No equivalence test, one lab, researcher-made test,
-        grade 8 (record: age OFF). Codes: CI0 (cannot exclude +-.08), N, ID.'
-      read_level: FULL
-      source_locator: 'Schwartz et al. 2011 Table 1, Word Problem Test: Computation (Exp 1), Exp 2 ANCOVA'
-      band_adequacy_read: null-clause
-      clause_text: invent-first vs tell-first makes no difference on routine problems (|diff| <= .08)
-    - grader: B
-      graded_by: agent:full-text blind grader B, batch 4 (out/audit/fulltext-2026-11-06/grades-b4-B.yaml; clean excerpt blind_excerpts/2026-11-06c/,
-        PLAYBOOK §4.4, the full papers)
-      graded_at: '2026-11-06T19:49:57Z'
-      blind: true
-      regrade: true
-      grade: hazy
-      basis: 'Word-problem means: Exp1 ICC 70.1 vs T&P 75.2 % (F(1,124)=1.7, p=.20), Exp2 64.8 vs 66.4 % (F(1,111)=.21, p=.65,
-        d=.04). Both non-significant, but both favour T&P, and with about 60 students per arm the interval on the difference
-        (about -5.1 +/- 7.7 in Exp1, -1.6 +/- 7 in Exp2) runs past the +/-.08 margin. A non-significant test is not an equivalence
-        test. Researcher-made density/speed word problems, grade 8. Codes: CI0, N, AGE.'
-      read_level: FULL
-      source_locator: Schwartz et al. 2011 Table 1; Word Problem Test results of Exp 1 and Exp 2
-      band_adequacy_read: null-clause
-      clause_text: no-effect
-    status: in-force
-    decision: 'proposed, not in the decision log: the 2026-11-06 full-text blind grades reconciled under rules (out/audit/fulltext-2026-11-06/APPLIED.md);
-                supersedes the grades in force (and the re-grades of 2026-11-06)'
-    counterfactual_print: true
-    superseded:
-    - grade: hazy
-      basis: 'NULL: a null band; secondary read, no test statistic; AGE: OFF (grade 8)'
-      graded_by: claude/unspecified (pilot grader, a sub-agent of the main session; one grader, no second could be launched)
-      graded_at: '2026-11-05'
-      blind: true
-      superseded_by: '(blind grades A and B)'
-    - grader: A
-      graded_by: agent:blind grader A (reviews/2026-11-05-blind-grades-A.yaml; grade-free list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: hazy
-      basis: 'ID/N: the abstract says ''Both groups exhibited equal proficiency at using the formulas on word problems'',
-        but no test statistic or interval was read. The list''s Exp. 1 shows 70.1% vs 75.2% (a 5-point gap near the |diff|
-        <= .08 edge); the word problems are researcher-made, Grade 8.'
-      read_level: ABSTRACT
-      source_locator: Schwartz et al. 2011, abstract; percentages per list
-      superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
-      superseded_because: full-text pass 6 Nov
-      prior_state:
-        grade: hazy
-        reconciled: agree
-        status: in-force
-        role: report-only
-        band_adequacy: null-clause
-        decision: 'an earlier decision'
-        counterfactual_print: true
-    - grader: B
-      graded_by: agent:blind grader B (reviews/2026-11-05-blind-grades-B.yaml; grade-free list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: hazy
-      basis: 'CI0/N: ''Both groups exhibited equal proficiency'' on word problems is a non-significant test, not an equivalence
-        test; Exp. 1 70.1% vs 75.2% (diff -5.1 pts, N 128) has an approximate 95% CI near [-12, +2] pts that cannot exclude
-        -.08; Exp. 2 64.8 vs 66.4 (N 120) agrees in sign. Two small experiments, students clustered in classes.'
-      read_level: ABSTRACT
-      source_locator: abstract (OpenAlex); percent-correct values from grading-list locator (Exps 1-2 results tables); full
-        text unreachable (HTTP 503)
-      superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
-      superseded_because: full-text pass 6 Nov
-  band:
-  - -0.08
-  - 0.08
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
-  source:
-    citation: 'Schwartz, D. L., Chase, C. C., Oppezzo, M. A., & Chin, D. B. (2011). Practicing versus inventing with contrasting
-      cases: The effects of telling first on learning and transfer. Journal of Educational Psychology, 103(4), 759-775. https://doi.org/10.1037/a0025140'
-    locator: 'Table 1 (manuscript p. 53) Word Problems: Exp. 1 ICC 70.1% (SD 23.1) vs T&P 75.2% (20.3), F(1,124) = 1.7, p
-      = .20 (p. 19); Exp. 2 ICC 64.8% (19.6) vs T&P 66.4% (19.5), ANCOVA F(1,111) = 0.21, MSE = 0.03, p = .65, d = .04 (p.
-      24)'
-    read_level: FULL
-    licence: journal article (APA); cited
-    catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
-    read_level_note: FULL (author manuscript, in press version)
-  wiki: {pending: ingest}
-  estimand:
-    population_age: adolescents, Grade 8 (ERIC); Exp. 1 N 128, Exp. 2 N 120
-    unit: percent correct on word problems
-    instrument: word-problem test of 3 density and 3 speed problems (e.g. marshmallows packed into soda cans), scored percent
-      correct
-    reliability: 'unspecified: not reported in source as test reliability; coder agreement > 98% on a 25% blind second coding
-      (as TG_ratio)'
-    timing_lag: 'Exp. 1: word-problem test on Day 11, three days after the last instruction (word-problem worksheet and the
-      ICC ratio lecture on Day 8); Exp. 2: word problems in a combined posttest "given one week after instruction"'
-    contrast: invent-with-contrasting-cases then told vs tell-and-practice
-    controls: 'as TG_ratio: design: stratified random assignment of students within each of four classes on cumulative science
-      class scores; separate rooms, instructors rotated across conditions (Exp. 2 instructors blind to hypotheses); students
-      worked in self-elected, changing pairs, tested individually. Exp. 1: F tests with no covariate stated. Exp. 2: ANCOVA
-      with cumulative science grade as covariate plus treatment x covariate term (two T&P students omitted). No adjustment
-      for pairs or classes reported.'
-    estimator: Exp. 1 F test (model not stated); Exp. 2 ANCOVA on cumulative science grade, d = .04; the record's "test statistic
-      not quoted" is now supplied
-    observed_or_latent: observed
+  wiki:
+    pending: ingest
   harness:
     statistic: 'Maths component 7, half of learners at random (seed 6109): an ''invent'' lesson plus 4 CR practice attempts
       vs a ''tell'' lesson plus 6, 5 school days, then a fixed-form routine test on that component; TG_routine = mean invent
@@ -550,205 +434,16 @@ entries:
         ICC ratio lecture on Day 8); Exp. 2: word problems in a combined posttest "given one week after instruction"'
       handling: declared
       verified: confirmed
-  uncertainty:
-    source_se: no SE printed; SDs 23.1 / 20.3 (Exp. 1), 19.6 / 19.5 (Exp. 2); Exp. 2 MSE 0.03
-    mc_se:
-      per_seed_sd: 0.0117
-      seeds: 25
-      basis: 'out/harm-reference.json, pooled base re-runs'
-    reference_reliability: unspecified
-    declared_mismatch: a null band set by one Grade 8 study; the harness's practice dose (4 vs 6) is the harness's own choice.
   age_status: 'OFF'
   age_note: grade 8
   discriminating:
     value: 'no'
     basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  discriminating_staged:
-    value: 'no'
-    basis: 'moved (|z| >= 3) by 0 of 28 ablations, discrimination_v2.py Amendment 3 (all arms on current code; ablations on seeds 0-4, base SD on seeds 0-9)'
-    moved_by: 'none'
-    floor: 'passes; planted shift detected (80%, both signs) from 4.0 base SDs; false positives at 0: 0.000'
-    previous: 'no'
-    source: out/discrimination-v2/result-v3.json (discrimination_v2.py Amendment 3, all 28 arms on current code; exploration, spent seeds)
-    status: staged evidence; replaces `discriminating` only when a registration adopts it
   role: held-out
   role_basis: banded statistic of live pattern TG, used in no fit record
   staged: 'STAGED_OFF_AGE_2 stands_disclosed_transfer: near-zero routine band; nothing at this age contradicts it'
-  mapping_basis: 'K3 §8.2 (FULL read by that strand); target-ages-verified.md row TG; off-age review batch 2 row 3; PREREGISTRATION.md
-                   l.187; patterns.py l.1071-1084.'
   mapping_record: reviews/mapping-fill/D.yaml
-  unreported:
-  - field: estimand.reliability
-    checked_in: 'K3 §8.2 (FULL read by that strand); target-ages-verified.md row TG; off-age review batch 2 row 3; PREREGISTRATION.md
-                  l.187; patterns.py l.1071-1084.; the field records: unspecified: not reported in source as test reliability;
-                  coder agreement > 98% on a 25% blind second coding (as TG_ratio)'
-    consequence: 'the source estimate is on observed scores of an instrument whose reliability it does not report; measurement
-      error pulls a correlation or standardised difference toward 0 without changing its sign, so the size the band should
-      hold is uncertain: a harness value read without that error can sit further from 0 than the source''s'
-    uncertainty: medium
-    widening:
-      kind: reliability
-      range:
-      - 0.59
-      - 0.73
-      range_source: 'SHARPENED (class source, closest measure): Oosterhof & Coats 1984, Applied Psychological Measurement
-        8(3), Table 4 p. 293: KR-20 of 3-item triads of quantitative word problems, averaged across four forms, completion
-        .572, 5-Values .465, N of Above .432, Ranges .423 (232 undergraduates); projected to the target''s 6-item test by
-        Spearman-Brown (the source''s own adjustment, there to 40 items): .595-.728, rounded outward to [0.59, 0.73] (reviews/2026-11-10-reliability-ranges.yaml,
-        updates; supersedes the Taber2018 class default [0.39, 0.91])'
-      note: Undergraduate business-finance examinees, not grade 8; the projection assumes the target's six items behave like
-        the source's triads. Coder agreement on the target's test suggests constructed responses, i.e. the completion end
-        (.73); the range keeps all four formats because the format is not stated.
-    written_by: 'claude/main session of branch a working branch (read no model value for this key; from the record''s
-                  own full-text notes)'
-    recorded: '2026-11-09T21:48:22Z'
-    blind: true
   provisional: false
-  mapping_locators:
-  - field: harness.mismatches[3].source
-    locator: Schwartz et al. manuscript p. 15 ("The second measure was a word problem test given on Day 11"), p. 15 (worksheet
-      "given on Day 8"), p. 22 (Exp. 2 change 3)
-    read_level: FULL
-    verified: confirmed
-    record: out/audit/fulltext-2026-11-06/map-b4-verified.yaml
-    mode: set
-    pass: full-text pass 6 Nov
-    verifier_note: p. 15 'word problem test given on Day 11' and worksheet on Day 8; Exp. 2 p. 22 combined posttest one week
-      after instruction
-  - field: source.locator
-    locator: manuscript pp. 19, 24, 53
-    read_level: FULL
-    verified: confirmed
-    record: out/audit/fulltext-2026-11-06/map-b4-verified.yaml
-    mode: set
-    pass: full-text pass 6 Nov
-    verifier_note: Table 1 Word Problems 70.1% (23.1) vs 75.2% (20.3), F(1,124) = 1.7, p = .20; 64.8% (19.6) vs 66.4% (19.5),
-      F(1,111) = 0.21, MSE = 0.03, p = .65, d = .04 (p. 24). The Exp. 1 F(1,124) = 1.7 text was not re-located by me beyond
-      the mapper's p. 19; the table values are verified
-    replaced: results tables, Experiments 1 and 2, word problems (Exp. 1 ICC 70.1% vs T&P 75.2%; Exp. 2 64.8% vs 66.4%), as
-      quoted in K3 §8.2
-  - field: source.read_level
-    locator: papers/f62c3571
-    read_level: FULL
-    verified: confirmed
-    record: out/audit/fulltext-2026-11-06/map-b4-verified.yaml
-    mode: set
-    pass: full-text pass 6 Nov
-    replaced: SECONDARY
-  - field: estimand.controls
-    locator: manuscript pp. 11
-    read_level: FULL
-    verified: confirmed
-    record: out/audit/fulltext-2026-11-06/map-b4-verified.yaml
-    mode: set
-    pass: full-text pass 6 Nov
-    replaced: unspecified (assignment unit not quoted in K3)
-  - field: estimand.estimator
-    locator: manuscript pp. 19, 24
-    read_level: FULL
-    verified: confirmed
-    record: out/audit/fulltext-2026-11-06/map-b4-verified.yaml
-    mode: set
-    pass: full-text pass 6 Nov
-    replaced: difference in means; "no reliable difference" (test statistic not quoted)
-  - field: estimand.instrument
-    locator: manuscript p. 15
-    read_level: FULL
-    verified: confirmed
-    record: out/audit/fulltext-2026-11-06/map-b4-verified.yaml
-    mode: set
-    pass: full-text pass 6 Nov
-    verifier_note: 'p. 15: three density and three speed problems, marshmallows and soda cans'
-    replaced: researcher-made word problems using density and speed formulas
-  - field: estimand.reliability
-    locator: manuscript p. 13
-    read_level: FULL
-    verified: confirmed
-    record: out/audit/fulltext-2026-11-06/map-b4-verified.yaml
-    mode: set
-    pass: full-text pass 6 Nov
-    replaced: unspecified (not quoted in K3)
-  - field: estimand.timing_lag
-    locator: manuscript pp. 15
-    read_level: FULL
-    verified: confirmed
-    record: out/audit/fulltext-2026-11-06/map-b4-verified.yaml
-    mode: set
-    pass: full-text pass 6 Nov
-    replaced: unspecified (not quoted in K3)
-  - field: uncertainty.source_se
-    locator: manuscript pp. 24, 53
-    read_level: FULL
-    verified: confirmed
-    record: out/audit/fulltext-2026-11-06/map-b4-verified.yaml
-    mode: set
-    pass: full-text pass 6 Nov
-    replaced: unspecified (SE not quoted; differences -5.1 and -1.6 points, both "no reliable difference")
-  - field: harness.function
-    locator: patterns.py:1118-1146
-    read_level: CODE
-    verified: confirmed
-    record: out/audit/fulltext-2026-11-06/map-b4-verified.yaml
-    mode: set
-    pass: full-text pass 6 Nov
-    verifier_note: tf_tg at patterns.py:1118-1146, TG_routine at 1143; the record's l.1071-1084 is stale
-    replaced: patterns.tf_tg (patterns.py l.1071-1084)
-  age_match_staged:
-    verdict: ON-AGE-REPLICATION
-    chosen: 'Ashman, Kalyuga & Sweller (2020), Experiments 1 and 2 pooled. Why: the only qualifying on-age study, single year
-      group (Year 5, about age 10). The two experiments tie on age width and both give SDs and Ns, so they are pooled by inverse
-      variance (rule step 1''s tie rule, applied to two strata of one study).'
-    citation: 'Ashman, G., Kalyuga, S., & Sweller, J. (2020). Problem-solving or explicit instruction: Which should go first
-      when element interactivity is high? Educational Psychology Review, 32(1), 229-247.'
-    doi: 10.1007/s10648-019-09500-5
-    sample_age: Year 5, independent school in Victoria, Australia, 'approximately 10 years old'; Exp. 1 N 64 (30 PS-first,
-      34 EI-first), Exp. 2 N 71 (35, 36), different cohorts, randomly assigned (Participants, pp. 237 and 240)
-    printed: 'Similar-question post-test, mean (SD): Exp. 1 problem-solving-lecture 17.57 (12.39) vs lecture-problem-solving
-      24.68 (12.78), out of 35, t(62) = 2.25, p = .03, d = 0.56. Exp. 2 21.40 (15.90) vs 31.06 (17.79), out of 48, t(69) =
-      2.41, p = .02, d = 0.57.'
-    locator: Table 4 (p. 238) and Table 6 (p. 241); Results and Discussion of each experiment
-    band: 'invent-first minus tell-first, proportion of available marks: Exp. 1 -0.203 (SE 0.090), Exp. 2 -0.201 (SE 0.083);
-      pooled -0.202 (SE 0.061), 95% [-0.33, -0.08] (unrounded -0.322 to -0.082)'
-    instrument_match: 'partial. Same contrast class (problem-solving before instruction vs instruction before problem-solving)
-      and an outcome on problems like those practised (the source''s ''routine'' word problems). Differences: no contrasting
-      cases in the invent phase; science content (light-globe energy efficiency) rather than density and speed; scored as
-      marks for calculations plus the answer (Cronbach alpha .94 and .96), not percent of problems correct; one scorer blind
-      to condition.'
-    proposed_grade_with_both: 'no-effect (|diff| <= .08): contested. Source: grade 8, Exp. 1 p = .20, Exp. 2 d = .04, no interval.
-      On-age replication: problem-solving first scores 0.20 of the marks lower, [-0.33, -0.08], outside the clause (the upper
-      bound sits on its edge).'
-    codes: contested; ID (contrast and scoring differ from the source)
-    n_lifts: no (the replication disagrees); AGE is lifted only in the sense that an on-age estimate now exists, and it contradicts
-      the clause
-    record: reviews/2026-11-10-ladder-search.yaml (blind; rule out/audit/age-match-rule-2026-11-09.md step 2; PDFs from David)
-    blind: true
-    written_at: '2026-11-10T04:52:00Z'
-    age_status_when_adopted: 'ON'
-    grade_status: 'proposed: needs the second blind grades (one per model family, PROCESS 48)'
-    effective: next-registration
-    grades_reconciled:
-    - clause: no-effect
-      first_round: contested
-      second_claude: contested
-      second_cross_family: hazy
-      reconciled: hazy
-      rule: 'over all blind grades (PROCESS 48.5)'
-      cross_family_model: openai/gpt-6-sol via Azure
-      cross_family_read_level: PARTIAL
-      records: reviews/2026-11-10-second-grader-b2.yaml; reviews/2026-11-10-cross-family-grader-b2.yaml
-    decision_taken:
-      decision: restate the clause to the on-age finding; report-only until a second independent on-age study agrees (DeCaro
-        & Rittle-Johnson 2012, ages 7-10, reads about 0, so the evidence is contested)
-      by: David, 10 Nov 2026 ('go with your recommendations')
-    decision_flag_resolved: 'the on-age replication (Ashman et al. 2020, Year 5, two experiments pooled: [-0.33, -0.08]) contradicts
-      the no-effect clause: at the model''s age, problem-solving first does worse than instruction first. Decision for David'
-    clause_restatement:
-      id: dir (age 8-11)
-      text: At about age 10, problem-solving before instruction scores lower than instruction first on similar questions (Ashman
-        et al. 2020, pooled -0.20 [-0.33, -0.08] of marks).
-      band:
-      - -0.33
-      - -0.08
   ladder_notes:
   - verdict: ON-AGE-REPLICATION
     note: 'Ashman, Kalyuga & Sweller (2020), Experiments 1 and 2 pooled. Why: the only qualifying on-age study, single year
@@ -756,168 +451,32 @@ entries:
       variance (rule step 1''s tie rule, applied to two strata of one study).'
     record: reviews/2026-11-10-ladder-search.yaml (blind; rule out/audit/age-match-rule-2026-11-09.md step 2)
     at: '2026-11-10'
+  sealed_fields:
+  - clauses
+  - band
+  - source
+  - estimand
+  - uncertainty
+  - discriminating_staged
+  - mapping_basis
+  - unreported
+  - mapping_locators
+  - age_match_staged
 - key: TK_trap
   pattern: TK
-  clauses:
-  - id: dir
-    text: students of teachers who know the misconception do better on its items
-    grade: hazy
-    reconciled: agree
-    band_adequacy: admits-null
-    role: report-only
-    grades:
-    - grader: A
-      graded_by: agent:blind grader A (reviews/2026-11-05-blind-grades-A.yaml; grade-free list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: hazy
-      basis: 'QUAL/NULL/ID: the abstract says teachers who identify the misconception had ''larger classroom gains, much larger'',
-        but no metric or interval was read. Teacher knowledge is observed, not assigned (181 teachers). The band floor of
-        1e-9 lets a null world pass about half the time.'
-      read_level: ABSTRACT
-      source_locator: Sadler et al. 2013, abstract
-    - grader: B
-      graded_by: agent:blind grader B (reviews/2026-11-05-blind-grades-B.yaml; grade-free list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: hazy
-      basis: 'NULL+ID: abstract says teachers who identify the misconception had ''much larger'' gains (9,556 students, 181
-        teachers, grades 7-8) but prints no effect metric or interval; teacher knowledge is observed, not assigned (confounded
-        with subject knowledge: medium gains only with both high SMK and KOSM, AFT 2016 summary); a direction-only band at
-        >0 is passed by half of null draws.'
-      read_level: ABSTRACT
-      source_locator: abstract (OpenAlex) + Sadler & Sonnert 2016 American Educator summary, 'Student Achievement' section
-    status: in-force
-    decision: 'an earlier decision'
-    counterfactual_print: true
-    superseded:
-    - grade: hazy
-      basis: 'ID: teacher knowledge observed, not assigned (correlational standing in for a causal clause); abstract only,
-        metric unknown (QUAL); AGE: OFF'
-      graded_by: claude/unspecified (pilot grader, a sub-agent of the main session; one grader, no second could be launched)
-      graded_at: '2026-11-05'
-      blind: true
-      superseded_by: '(blind grades A and B)'
-  band:
-  - 1.0e-09
-  - .inf
   band_from: targets.current
   type: sign
   type_basis: 'band shape: one-sided at zero'
-  source:
-    citation: Sadler, P. M., Sonnert, G., Coyle, H. P., Cook-Smith, N., & Miller, J. L. (2013). The influence of teachers'
-      knowledge on student learning in middle school physical science classrooms. American Educational Research Journal, 50(5),
-      1020-1049. https://doi.org/10.3102/0002831213477680
-    locator: 'Table 2 (p. 1034): misconception items pre .376, post .417, gain .042, ES .278; non-misconception items gain
-      .071, ES .380. Teacher categories on misconception items (p. 1036). Table 3 (p. 1037): item-level hierarchical logistic
-      regression, pseudo-R2 .244; teacher SMK and KOSM by item .047 (SE .051), p .358 as a main effect; its interaction with
-      reading and maths score .140 (SE .055), p .011. Text p. 1038 and Figure 2 (p. 1039): for high-nonscience students only
-      SMK with KOSM gave significantly larger gains; low-nonscience students showed no significant gain on misconception
-      items in any teacher-knowledge category. Correlational (Discussion, p. 1042)'
-    read_level: FULL
-    read_level_basis: 'D0031: read in full from the published article (the maintainer''s copy, 24 Nov 2026); was ABSTRACT'
-    licence: journal article (SAGE / AERA); cited
-    catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
-  wiki: {pending: ingest}
-  estimand:
-    population_age: Students of 181 grade 7-8 physical science teachers; 78% grade 8, 22% grade 7; N = 9,556 with two or three
-      tests and demographics
-    unit: gain from pretest to posttest in SD units of the 20-item pretest, from the model's predicted probabilities
-    instrument: assessments based on the National Science Education Standards, 20 items in common, multiple-choice, given
-      to students and teachers
-    reliability: 'KR-20 for the 20 common items: 0.53 at pretest, 0.64 at midyear, 0.71 at posttest'
-    timing_lag: Pretest at the start of the school year, then a midyear test and/or a year-end test. The posttest is the year-end
-      score, or the midyear score when that is the only one; timing is a control variable (half or full year).
-    contrast: 'Misconception items (12 of 20, where more than half of incorrect students chose one wrong answer): teachers
-      with SMK and KOSM against teachers with SMK only. The SMK-plus-KOSM advantage is reported as significant for high-nonscience
-      students; low-nonscience students show no significant gain on misconception items in any teacher-knowledge category.
-      So the advantage the sign band encodes is conditional on students'' reading and maths level; the source prints no
-      pooled difference for all students (a disclosure; the band is unchanged, D0031).'
-    controls: Student grade, gender, highest parental education, race, half or full year between pre- and posttest, the student's
-      math and reading items, and the student's pretest score on the item as baseline. Item difficulty (overall proportion
-      correct) is a covariate in place of a random item factor. Table 3 adds the interactions pretest-by-item x teacher knowledge
-      (SMK and KOSM), reading and math score x teacher knowledge (SMK and KOSM) by item, pretest x reading and math, and item
-      difficulty x pretest by item.
-    estimator: 'Item-level hierarchical logistic regression (SAS 9.2 PROC GLIMMIX): item scores within students within classrooms.
-      Teacher SMK and KOSM are 0/1 dummies per item. Coefficients are converted to probabilities of a correct posttest response,
-      then to a gain in SD units of the 20-item pretest. A random item factor failed to compute.'
-    observed_or_latent: 'observed: binary item scores (0/1) are the dependent variable. The authors chose item level over
-      a test-level latent or total score.'
-  harness:
-    statistic: 'End of year 2, for each misconception component: mean accuracy on its trap items for learners whose class
-      teacher knows the misconception minus learners whose teacher does not, averaged over components (MC5 under INSTR_2C);
-      band > 0.'
-    function: patterns.tk_teacher (patterns.py l.786-803)
-    mismatches:
-    - field: contrast
-      harness: teacher knows the misconception vs does not (no condition on knowing the correct answer)
-      source: identifies the misconception vs knows only the correct answer
-      handling: declared
-    - field: unit
-      harness: end-of-year accuracy difference (a level, not a gain)
-      source: classroom gains
-      handling: declared
-    - field: population_age
-      harness: simulated cohort
-      source: middle school physical science (OFF)
-      handling: declared
-    - field: instrument
-      harness: simulated maths trap items
-      source: physical science MC items
-      handling: declared
-    - field: controls
-      harness: No covariates. Teacher knowledge is drawn at random per class x component (w.teacher_knows = rng.random((n_cls,
-        K)) < TEACHER_KNOWS), so the contrast is unconfounded by construction.
-      source: Observational. Pretest, demographics, math/reading, timing and item difficulty are adjusted for (p. 1032).
-      handling: declared
-      locator: patterns.py tk_teacher l.845-862; world.py l.997 and l.2410
-      read_level: CODE
-    - field: estimator
-      harness: Mean accuracy difference (proportion correct) on trap items, knows minus not, averaged over misconception components;
-        no model
-      source: Item-level hierarchical logistic regression converted to a gain effect size in pretest SD units
-      handling: declared
-      locator: patterns.py tk_teacher l.845-862; Sadler 2013 pp. 1032-1033
-      read_level: CODE
-    - field: contrast (moderation)
-      harness: all simulated learners pooled
-      source: KOSM advantage reported for high-nonscience students; none significant for low-nonscience students on misconception
-        items
-      handling: declared
-      locator: Sadler 2013 p. 1038, Figure 2
-      read_level: FULL
-    - field: reliability
-      harness: harness instrument instrument('TK') (patterns.py l.148-150); its reliability is not computed in tk_teacher
-      source: KR-20 .53 / .64 / .71
-      handling: declared
-      locator: patterns.py l.148-150, l.845-862; Sadler 2013 p. 1031
-      read_level: CODE
-  uncertainty:
-    source_se: 'unspecified: abstract only'
-    mc_se:
-      per_seed_sd: 0.0099
-      seeds: 25
-      basis: 'out/harm-reference.json, pooled base re-runs'
-    reference_reliability: unspecified
-    declared_mismatch: sign check transferred from middle-school science gains to a simulated maths level difference.
+  wiki:
+    pending: ingest
   age_status: 'OFF'
   age_note: middle-school physical science
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 2 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  discriminating_staged:
-    value: 'yes'
-    basis: 'moved (|z| >= 3) by 2 of 28 ablations, discrimination_v2.py Amendment 3 (all arms on current code; ablations on seeds 0-4, base SD on seeds 0-9)'
-    moved_by: 'no_misconceptions -12.6, no_teacher_refute -12.0'
-    floor: 'passes; planted shift detected (80%, both signs) from 4.0 base SDs; false positives at 0: 0.000'
-    previous: 'yes'
-    source: out/discrimination-v2/result-v3.json (discrimination_v2.py Amendment 3, all 28 arms on current code; exploration, spent seeds)
-    status: staged evidence; replaces `discriminating` only when a registration adopts it
   role: held-out
   role_basis: banded statistic of live pattern TK, used in no fit record
   staged: 'STAGED_OFF_AGE_2 stands_disclosed_transfer: source sample''s grade unread'
-  mapping_basis: 'Crossref abstract of 10.3102/0002831213477680; J2 §3.1; off-age review batch 2 row 9; PREREGISTRATION.md
-                   l.124; patterns.py l.786-803.'
   mapping_record: reviews/mapping-fill/D.yaml
   provisional: false
   mapping_locators:
@@ -992,53 +551,22 @@ entries:
     replaced: unspecified (abstract only)
     pass: respelling of unspecified values, 6 Nov (traces/registry_fix_1106b.py)
     note: same reason, canonical spelling
-  age_match_checked:
-    verdict: NO-ON-AGE-ESTIMATE
-    stratum_or_source: 'none: Sadler et al. 2013, grades 7-8 (78% grade 8); no on-age stratum; no rule-2 terms were pre-stated'
-    note: ''
-    record: reviews/2026-11-09-age-match-b.yaml (blind; rule out/audit/age-match-rule-2026-11-09.md)
-  replication_staged:
-    verdict: REPLICATION-OFF-AGE
-    chosen: Chen et al. (2020)
-    citation: Chen, C., Sonnert, G., Sadler, P. M., & Sunbury, S. (2020). The impact of high school life science teachers'
-      subject matter knowledge and knowledge of student misconceptions on students' learning. CBE-Life Sciences Education,
-      19(1), ar9.
-    doi: 10.1187/cbe.19-08-0164
-    sample_age: US high school life science students, 78 teachers in 78 schools, 2,749 students
-    printed: 'multilevel logistic model M1, posttest item correctness controlling pretest: SMK&KOSM vs no-SMK 0.261 (SE 0.033);
-      SMK-only vs no-SMK 0.178 (SE 0.032); SMK&KOSM vs SMK-only post hoc chi2(1) = 53.40, p < .001. Aggregate gain model:
-      SMK+KOSM vs no-SMK 0.048 (SE 0.011).'
-    locator: Table 3 (M1) and Results text; Table 2 (PMC8697650)
-    band: 'KOSM increment (SMK&KOSM minus SMK-only) in log-odds: 0.083, SE derived from the chi2 = 0.0114, [0.06, 0.11]'
-    instrument_match: 'close: the source''s own item-level design (teacher answers the item, and names the most popular wrong
-      answer), on life science misconception items. Same research group as the source (Sadler, Sonnert); independent sample.
-      Note Table 3''s odds-ratio column does not match its coefficients (exp(0.261) = 1.30 but the OR printed is 1.195; the
-      two rows'' ORs look swapped) and one SE is printed negative.'
-    proposed_grade_with_both: 'dir: hazy (AGE: grades 7-8 and high school only). Direction agrees in both; the replication''s
-      KOSM increment excludes 0.'
-    codes: AGE; source read at ABSTRACT level
-    n_lifts: 'True'
-    record: 'reviews/2026-11-10-ladder-search.yaml (blind; rule out/audit/age-match-rule-2026-11-09.md step 2; terms committed
-              first)'
-    blind: true
-    written_at: '2026-11-10T00:36:00Z'
-    grade_status: 'proposed: a second blind grade by a different grader is needed before any grade changes (PLAYBOOK 4.4)'
-    effective: next-registration
-    grades_reconciled:
-    - clause: dir
-      first_round: hazy
-      second_claude: hazy
-      second_cross_family: hazy
-      reconciled: hazy
-      rule: 'over all blind grades (PROCESS 48.5)'
-      cross_family_model: openai/gpt-6-sol via Azure
-      cross_family_read_level: PARTIAL
-      records: reviews/2026-11-10-second-grader.yaml; reviews/2026-11-10-cross-family-grader.yaml
   ladder_notes:
   - verdict: REPLICATION-OFF-AGE
     note: Chen et al. (2020)
     record: reviews/2026-11-10-ladder-search.yaml (blind; rule out/audit/age-match-rule-2026-11-09.md step 2)
     at: '2026-11-10'
+  sealed_fields:
+  - clauses
+  - band
+  - source
+  - estimand
+  - harness
+  - uncertainty
+  - discriminating_staged
+  - mapping_basis
+  - age_match_checked
+  - replication_staged
 - key: V8E2_r_sc_pre
   pattern: V8F calibration
   clauses:
@@ -3509,13 +3037,11 @@ entries:
       how: agree
     role: fit-band
     band_task:
-      status: not-derivable
-      needs: an on-context source (ages 8-11, achievement measured before effort) whose printed interval is clear of zero
-      finding: 'the one on-context source, Putwain et al. 2019 Table 3, gives .14 and .06 at the readout; their 95% sampling
-        intervals at n 586 reach -.02, so no on-context band clear of zero can be derived (D0046). The clause is a fit band,
-        not an acceptance test, until such a source is read; its grade does not move'
-      written_by: claude/unspecified, from the band-context review (model/reviews/2026-12-04-band-review-context-rows.md)
-      written_at: '2026-12-04'
+      status: reviewed
+      band: [-0.13, 0.32]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:blind re-grader A, re-grade batch 4 (reviews/2026-11-06-blind-regrade-r4-A.yaml; clean excerpt blind_excerpts/2026-11-06/,
@@ -3595,8 +3121,7 @@ entries:
       superseded_because: 'graded with model values seen: literature notes quote simulator constants, derived model values
         or model output (K25 scope, K40, K42, K41, K18, K22 scope lines)'
   - id: size
-    text: 'The correlation of self-reported effort with prior achievement is -.02 to .22 (Putwain et al. 2019, achievement measured
-      before engagement; a skewed engagement scale caps r, so if anything the band is low).'
+    text: The correlation of self-reported effort with prior achievement lies in [-.13, .32], the union of two prediction intervals (Putwain et al. 2019, achievement measured before engagement; D0067; graded on the earlier band [-.02, .22]).
     grade: hazy
     reconciled: agree
     band_adequacy: admits-null
@@ -3707,8 +3232,8 @@ entries:
              under '
       at: '2026-11-10'
   band:
-  - -0.02
-  - 0.22
+  - -0.13
+  - 0.32
   band_from: targets.V8F_CALIB
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -3727,6 +3252,10 @@ entries:
       citation: 'Putwain, Nicholson, Pekrun, Becker & Symes 2019, https://doi.org/10.1016/j.learninstruc.2018.11.005, Table 3'
       review: model/reviews/2026-12-04-band-review-context-rows.md
       note: 'The simulator''s pre-test precedes effort; restricted to Putwain (teacher-assessed level before engagement, lagged): .14 (T2-T1) and .06 (T4-T1) at the readout, each with its 95% sampling interval at n 586 (clustering ignored), centre .10. Furrer & Skinner 2003''s .34 uses marks concurrent with engagement, which partly reward effort and confound the direction the statistic reads; dropped. Rival: D0044''s [.05, .45], centre .24, refused. Second rival: a split into a lagged target (Putwain) and a concurrent target (Furrer), which needs a new key. The band now holds zero.'
+    band_review_2026_12_06:
+      citation: "Putwain, Nicholson, Pekrun, Becker & Symes 2019, Table 3 (latent r T1 achievement with T2 engagement .16, n 586; with T4 engagement .07, n 433), section 2.1 (36 classes), section 3.1 (ICCs)"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Union of two prediction intervals at the readout (x sqrt(.80)): each on its own n, with the classroom design effect 1.08, and the field tau^2 .01 (one study). Centre .10. Without tau^2 (sampling only, the rival): [-.025, .215]."
   wiki: {pending: ingest}
   estimand:
     population_age: pooled
@@ -5960,77 +5489,6 @@ entries:
     record: out/audit/mapping-2026-11-06/batch8-verified.yaml
 - key: Z1_answer_test
   pattern: Z1
-  clauses:
-  - id: dir
-    text: Unrestricted GPT-4 access during practice lowers later unassisted exam performance.
-    grade: hazy
-    reconciled: agree
-    band_adequacy: adequate
-    role: report-only
-    grades:
-    - grader: A
-      graded_by: agent:blind grader A, batch 4 (reviews/2026-11-06-blind-grades-b4-A.yaml; 6 Nov workflow)
-      graded_at: '2026-11-06'
-      blind: true
-      grade: hazy
-      basis: 'Field RCT, ~1,000 Turkish high-school students, grades 9-11, class-clustered: GPT Base on exam -0.054 (SE 0.022,
-        p < .05) on a 0-1 score, 95% CI about [-0.097, -0.011]; -17% of the control mean; about -0.19 control SD (SD 0.277).
-        Interval excludes zero, but N (one study, unreplicated) and AGE (age_status OFF). Read the SSRN preprint; the PNAS
-        2025 version was not read.'
-      read_level: FULL
-      source_locator: Bastani et al. (preprint of PNAS 2025, 122(26)), Table 1 column (2), GPT Base row
-      band_adequacy_read: adequate
-      clause_text: Unrestricted GPT-4 access during practice lowers later unassisted exam performance.
-    - grader: B
-      graded_by: agent:blind grader B, batch 4 (reviews/2026-11-06-blind-grades-b4-B.yaml; 6 Nov workflow)
-      graded_at: '2026-11-06'
-      blind: true
-      grade: hazy
-      basis: 'Bastani et al. 2025: GPT Base exam -0.054 (SE 0.022, class-clustered; 95% CI about -0.097 to -0.011), p < .05,
-        2,848 obs, classes randomised; control mean 0.321. One study. Codes: N (single trial, no replication), AGE (Turkish
-        high school grades 9-11, OFF per record).'
-      read_level: FULL
-      source_locator: 'Bastani et al. 2025 PNAS (preprint PDF), Table 1 col 2'
-      band_adequacy_read: adequate
-      clause_text: Answer-giving AI during practice lowers later unassisted test performance against no AI.
-    status: in-force
-    decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
-    counterfactual_print: true
-  - id: size
-    text: The exam effect of unrestricted access is between -0.10 and -0.02 (score proportion).
-    grade: hazy
-    reconciled: agree
-    band_adequacy: adequate
-    role: report-only
-    grades:
-    - grader: A
-      graded_by: agent:blind grader A, batch 4 (reviews/2026-11-06-blind-grades-b4-A.yaml; 6 Nov workflow)
-      graded_at: '2026-11-06'
-      blind: true
-      grade: hazy
-      basis: -0.054 [-0.097, -0.011] in raw score proportion; the interval runs past the band's upper edge (-0.02). If the
-        band's unit is control SD, -0.19 [-0.35, -0.04] would fall mostly outside it; the worklist does not state the unit.
-        N, AGE.
-      read_level: FULL
-      source_locator: Bastani et al. preprint, Table 1 col (2) and the text after it
-      band_adequacy_read: adequate
-      clause_text: The exam effect of unrestricted access is between -0.10 and -0.02 (score proportion).
-    - grader: B
-      graded_by: agent:blind grader B, batch 4 (reviews/2026-11-06-blind-grades-b4-B.yaml; 6 Nov workflow)
-      graded_at: '2026-11-06'
-      blind: true
-      grade: hazy
-      basis: '-0.054, CI about [-0.097, -0.011]: lower CI edge inside band, upper edge just past -.02. Codes: N, AGE.'
-      read_level: FULL
-      source_locator: Bastani et al. 2025, Table 1
-      band_adequacy_read: adequate
-      clause_text: The unassisted test change lies in -.10 to -.02 on a 0-1 scale.
-    status: in-force
-    decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
-    counterfactual_print: true
-  band:
-  - -0.1
-  - -0.02
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -6040,7 +5498,8 @@ entries:
     read_level: unspecified
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
-  wiki: {pending: ingest}
+  wiki:
+    pending: ingest
   estimand:
     population_age: Turkish high school, grades 9–11
     unit: unspecified
@@ -6052,17 +5511,10 @@ entries:
     estimator: unspecified
     observed_or_latent: unspecified
   harness:
-    statistic: 'Z1_answer_test_unit under HARNESS_1104 (on by default since D0038; Z1_answer_test with it off): unit test on the practised components, answer arm minus control'
+    statistic: 'Z1_answer_test_unit under HARNESS_1104 (on by default since D0038; Z1_answer_test with it off): unit test
+      on the practised components, answer arm minus control'
     function: patterns.z1_ai_arms (patterns.py:547-583)
     mismatches: unspecified
-  uncertainty:
-    source_se: unspecified
-    mc_se:
-      per_seed_sd: 0.0229
-      seeds: 25
-      basis: 'out/harm-reference.json, pooled base re-runs'
-    reference_reliability: unspecified
-    declared_mismatch: unspecified
   age_status: 'OFF'
   age_note: Turkish high school, grades 9–11
   discriminating:
@@ -6072,6 +5524,10 @@ entries:
   role_basis: 'STAGED_OFF_AGE_1 report_only: no answer-tool or AI-help trial at ages 8-11'
   staged: 'STAGED_OFF_AGE_1 report_only: no answer-tool or AI-help trial at ages 8-11'
   provisional: true
+  sealed_fields:
+  - clauses
+  - band
+  - uncertainty
 - key: Z1_hint_test
   pattern: Z1
   clauses:
@@ -6087,7 +5543,7 @@ entries:
       graded_at: '2026-11-06'
       blind: true
       grade: hazy
-      basis: GPT Tutor exam -0.004 (SE 0.013), 95% CI about [-0.029, 0.021]; practice +0.361. N, AGE as Z1_answer_test. The
+      basis: GPT Tutor exam sealed (SE sealed), sealed CI about [sealed, sealed]; practice sealed. N, AGE as Z1_answer_test. The
         band contains zero by design.
       read_level: FULL
       source_locator: Bastani et al. preprint, Table 1 column (2), GPT Tutor row
@@ -6196,123 +5652,11 @@ entries:
   provisional: true
 - key: Z3_increase
   pattern: Z3
-  clauses:
-  - id: dir
-    text: assistance features add predictive validity over proficiency alone
-    grade: soft
-    reconciled: 'one step apart: the weaker'
-    band_adequacy: adequate
-    role: fit-band
-    grades:
-    - grader: A
-      graded_by: agent:blind grader A (reviews/2026-11-05-blind-grades-A.yaml; grade-free list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: firm
-      basis: 'MCAS correlation, lean vs mixed: .733 -> .841 (2004-05, n 391) and .784 -> .853 (2005-06, n 616). The assistance
-        and mixed models are ''reliably better than the lean model (p < .001)''. Two cohorts, grade 8.'
-      read_level: FULL
-      source_locator: Feng et al. 2009, Tables 2 and 6 and text (figshare preprint)
-    - grader: B
-      graded_by: agent:blind grader B (reviews/2026-11-05-blind-grades-B.yaml; grade-free list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: soft
-      basis: 'r with MCAS rises from lean .733 to mixed .841 (2004-05) and .784 to .853 (2005-06), held-out .827/.824; grade
-        8, two cohorts on one platform. No test of the r difference read; in-sample gain partly from added predictors (2006
-        precursor: adj R2 .566 -> .659 with online measures, N 417). Direction secure, interval missing.'
-      read_level: SECONDARY
-      source_locator: 2009 UMUAI text not reached; Feng, Heffernan & Koedinger 2006 WWW precursor Table 2 read in full (same
-        2004-05 data); 2009 values from grading-list locator Table 2
-    status: in-force
-    decision: 'an earlier decision'
-    superseded:
-    - grade: soft
-      basis: 'two cohorts agree (+.108, +.069); no interval (NOINT); AGE: OFF (grade 8); secondary read'
-      graded_by: claude/unspecified (pilot grader, a sub-agent of the main session; one grader, no second could be launched)
-      graded_at: '2026-11-05'
-      blind: true
-      superseded_by: '(blind grades A and B)'
-  - id: size
-    text: r increase in [0.03, 0.15]
-    grade: hazy
-    reconciled: agree
-    band_adequacy: adequate
-    role: report-only
-    grades:
-    - grader: A
-      graded_by: agent:blind grader A (reviews/2026-11-05-blind-grades-A.yaml; grade-free list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: soft
-      basis: 'The increases are .108 and .069, inside [0.03, 0.15], but in-sample: the mixed model has 5-6 predictors against
-        1, and no interval is printed on the increase.'
-      read_level: FULL
-      source_locator: Feng et al. 2009, Tables 2 and 6
-    - grader: B
-      graded_by: agent:blind grader B (reviews/2026-11-05-blind-grades-B.yaml; grade-free list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: hazy
-      basis: 'Increases .108 and .069 fall inside [.03,.15]; no interval on the difference, overfitting not corrected in the
-        in-sample r (held-out lean r not given). N: one platform.'
-      read_level: SECONDARY
-      source_locator: as above
-      corrected_from:
-        grade: soft
-        reason: 'PLAYBOOK 4.4 as written: evidence is hazy when any code holds; this grade named N (David, 10 Nov 2026: enforce
-          the rule as written)'
-        corrected_at: '2026-11-10'
-    status: in-force
-    decision: 'an earlier decision'
-    superseded:
-    - grade: hazy
-      basis: 'NOINT; in-sample fit of a multi-feature model (FORK); AGE: OFF'
-      graded_by: claude/unspecified (pilot grader, a sub-agent of the main session; one grader, no second could be launched)
-      graded_at: '2026-11-05'
-      blind: true
-      superseded_by: '(blind grades A and B)'
-    counterfactual_print: true
-    grade_corrections:
-    - from:
-        grade: soft
-        role: fit-band
-      to:
-        grade: hazy
-        role: report-only
-      why: 'PLAYBOOK 4.4 as written (David, 10 Nov 2026): a blind grade that named a haze code is hazy; the clause re-reconciled
-             under '
-      at: '2026-11-10'
-  band:
-  - 0.03
-  - 0.15
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
-  source:
-    citation: Feng, M., Heffernan, N., & Koedinger, K. (2009). Addressing the assessment challenge with an online system that
-      tutors as it assesses. User Modeling and User-Adapted Interaction, 19(3), 243-266. https://doi.org/10.1007/s11257-009-9063-7
-    locator: Table 2 (2004-05 lean IRT-only r .733, assistance .821, mixed .841; 2005-06 lean .784, mixed .853); Table 1 learner-level
-      correlations, as quoted in J3 §7.3
-    read_level: FULL
-    licence: journal article (Springer); cited
-    catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
-    read_level_note: SECONDARY (J3 read the authors' preprint in full; not re-read here)
-    read_note: in-press manuscript read in full 9 Nov 2026 (reviews/2026-11-09-mapping-fill-at1-lfrt-z3.yaml); internal contradictions
-      noted there (Table 8 vs text MAD; footnote 15 vs Table 8 r)
-  wiki: {pending: ingest}
-  estimand:
-    population_age: ASSISTments users, 391 (2004-05) and 616 (2005-06) students; grade 8 per target-ages (DATASETS.md says
-      grade not stated)
-    unit: increase in Pearson r with the MCAS state test
-    instrument: ASSISTments logs (original items, scaffolds, hints, attempts, time) predicting MCAS maths
-    reliability: 'unspecified: MCAS reliability not quoted'
-    timing_lag: a school year of ASSISTments use to the spring MCAS (dates not quoted)
-    contrast: lean model (IRT proficiency estimate) vs mixed model (IRT proficiency + scaffold % correct + question time +
-      attempts + hint requests)
-    controls: none beyond the predictors
-    estimator: linear regression r; held-out years .827 and .824
-    observed_or_latent: observed outcome; IRT-estimated proficiency as predictor
+  wiki:
+    pending: ingest
   harness:
     statistic: 'Year 2 (day >= 180) maths attempts per learner: unaided-correct share, hint share (help > 0) and bottom-out
       share (help == 2); r(end-of-year-2 maths test, unaided share) vs r(test, in-sample OLS fit on all three); Z3_increase
@@ -6335,33 +5679,14 @@ entries:
       harness: simulated cohort
       source: ASSISTments middle school, grade 8 (OFF)
       handling: declared
-  uncertainty:
-    source_se: 'unspecified: no SE or interval on the increase quoted'
-    mc_se:
-      per_seed_sd: 0.0027
-      seeds: 25
-      basis: 'out/harm-reference.json, pooled base re-runs'
-    reference_reliability: unspecified
-    declared_mismatch: the harness's predictor set is narrower than the mixed model the band is set from (DATASETS.md already
-      says so). See flags.
   age_status: 'OFF'
   age_note: ASSISTments vs MCAS; grade 8
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 3 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  discriminating_staged:
-    value: 'no'
-    basis: 'moved (|z| >= 3) by 0 of 28 ablations, discrimination_v2.py Amendment 3 (all arms on current code; ablations on seeds 0-4, base SD on seeds 0-9)'
-    moved_by: 'none'
-    floor: 'passes; planted shift detected (80%, both signs) from 4.0 base SDs; false positives at 0: 0.000'
-    previous: 'yes'
-    source: out/discrimination-v2/result-v3.json (discrimination_v2.py Amendment 3, all 28 arms on current code; exploration, spent seeds)
-    status: staged evidence; replaces `discriminating` only when a registration adopts it
   role: held-out
   role_basis: banded statistic of live pattern Z3, used in no fit record
   staged: 'STAGED_OFF_AGE_2 stands_disclosed_transfer: no study below Grade 8'
-  mapping_basis: 'J3 §7.3; DATASETS.md l.110-116, 204-209; off-age review batch 2 rows 10-11; PREREGISTRATION.md l.86;
-                   patterns.py l.508-519.'
   mapping_record: reviews/mapping-fill/D.yaml
   provisional: false
   mapping_locators:
@@ -6375,29 +5700,6 @@ entries:
     replaced: unspecified (no SE or interval on the increase quoted)
     pass: respelling of unspecified values, 6 Nov (traces/registry_fix_1106b.py)
     note: same reason, canonical spelling
-  unreported:
-  - field: estimand.reliability
-    checked_in: checked section 4.1 (data and MCAS scaling, pp. 7-8, which cites the MCAS technical report 2001 p. 41 only
-      for the raw-to-scaled transformation), sections 4.3-4.4 (pp. 10-18) and the Conclusion (pp. 18-20). No MCAS reliability
-      (alpha, SEM) is quoted or cited, and none for the ASSISTment metrics (reviews/2026-11-09-mapping-fill-at1-lfrt-z3.yaml)
-    consequence: the source estimate is on observed scores of an instrument whose reliability it does not report; measurement
-      error pulls a correlation or standardised difference toward 0 without changing its sign, so the size the band should
-      hold is uncertain; the R-squared increments are in-sample from stepwise regression
-    uncertainty: medium
-    written_by: agent:blind mapping filler (reviews/2026-11-09-mapping-fill-*.yaml; read no model value)
-    recorded: '2026-11-09T21:39:10Z'
-    blind: true
-    widening:
-      kind: reliability
-      range:
-      - 0.91
-      - 0.93
-      range_source: 'RANGE-CITED: MCAS1999 Table 16-1 (p. 99) and MCAS2016 Table 3-34 (p. 71); same test programme, grade
-        and subject, administrations bracketing 2005-2006 (reviews/2026-11-10-reliability-ranges.yaml; blind reader)'
-      note: 'The 2005 and 2006 technical reports themselves are not on the open web: DESE''s technical-report page (https://www.doe.mass.edu/mcas/tech/?section=techreports)
-        lists 2021-2025 only and says "Previous MCAS Technical Reports are available upon request by contacting Student Assessment
-        Services via email at mcas@mass.gov". The range is the two nearest open administrations (1999, 2016); the 2005-2006
-        va'
   age_match_checked:
     verdict: NO-ON-AGE-ESTIMATE
     stratum_or_source: 'none: Feng et al. 2009, ASSISTments vs MCAS (grade 8 per catalogue); no stratum; no rule-2 terms were
@@ -6407,727 +5709,195 @@ entries:
   ladder_search_checked:
     verdict: NONE-FOUND
     note: none
-    record: 'reviews/2026-11-10-ladder-search.yaml (blind; rule out/audit/age-match-rule-2026-11-09.md step 2; terms committed
-              first)'
+    record: reviews/2026-11-10-ladder-search.yaml (blind; rule out/audit/age-match-rule-2026-11-09.md step 2; terms committed
+      first)
+  sealed_fields:
+  - clauses
+  - band
+  - source
+  - estimand
+  - uncertainty
+  - discriminating_staged
+  - mapping_basis
+  - unreported
 - key: IAFM_theta_below_mastery
   pattern: IAFM
-  clauses:
-  - id: dir
-    text: the iAFM population intercept (log odds of a correct first attempt per KC, after instruction) is below mastery (logit
-      .8 = 1.386)
-    grade: contested
-    reconciled: 'two steps apart, or contested vs firm/soft: contested'
-    band_adequacy: adequate
-    role: carry-both
-    counterfactual_print: true
-    grades:
-    - grader: C
-      graded_by: agent:blind grader A, 27 Nov (reviews/2026-11-27-blind-grades-A.yaml; blind list and PLAYBOOK 4.4 only, no model output)
-      graded_at: '2026-11-27'
-      blind: true
-      regrade: true
-      grade: firm
-      basis: 'Printed: "The median population intercept (theta) across the 27 datasets is 0.638 log odds (M = 0.501, 95% CI = [0.285, 0.718]), which converts to 65.42% correct (M = 61.79%, 95% CI = [56.77%, 66.82%])"; the paper defines mastery as 80% correct (it uses 1.4 log odds), and the CI upper bound .718 is far below 1.386. The intercept is the iAFM population initial-knowledge parameter at the start of practice after up-front verbal instruction, as the clause words it, and first-attempt correctness without hints is the scored outcome. Median 7.24 opportunities to mastery (M 12.27, CI [7.09, 17.45]) agrees. Caveats as for delta: pooled late-elementary-to-college datasets; SI Table S1 per-dataset intercepts not read, so a dataset above mastery cannot be excluded from what was read.'
-      source_locator: 'PMC10068755 main text: Results, "Students Start at About 65% Correctness and Need about 7 Practice Repetitions", first and second paragraphs; Fig. 1 model definition; Methods (first-attempt scoring, 27 datasets). SI Table S1 not reached.'
-      read_level: PARTIAL
-    - grader: E
-      graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
-      model_family: openai
-      served_model: openai/gpt-6-sol
-      graded_at: '2026-11-27T01:51:51Z'
-      blind: true
-      regrade: true
-      grade: hazy
-      codes: ['AGE']
-      basis: "The Results report a mean iAFM population intercept of 0.501 log odds (95% CI [0.285, 0.718]), wholly below the 80% mastery threshold of 1.386. SI Table S1 also lists initial accuracy below 80% in all eight upper-elementary datasets, but those datasets span approximate grades 4\u20136 rather than precisely ages 8.5\u201310.5, and no interval is printed for that subset; the age-relevant evidence therefore secures the direction, not a firm age-specific estimate."
-      read_level: FULL
-      corrected_from:
-        grade: soft
-        reason: 'PLAYBOOK 4.4 as written: evidence is hazy when any code holds; this grade named AGE (grades 4-6 against ages 8.5-10.5, not pooled)'
-        corrected_at: '2026-11-27'
-      source_locator: reviews/2026-11-27-cross-family-grader-v1-freeze.yaml
-    - grader: D
-      graded_by: agent:blind grader B, 27 Nov (reviews/2026-11-27-blind-grades-B.yaml; blind list and PLAYBOOK 4.4 only, no model output)
-      graded_at: '2026-11-27'
-      blind: true
-      regrade: true
-      grade: firm
-      basis: 'Printed directly: "The median population intercept (theta) across the 27 datasets is 0.638 log odds (M = 0.501, 95% CI = [0.285, 0.718]), which converts to 65.42% correct", the authors defining mastery as 80% correctness; the whole interval lies below logit(.8) = 1.386, and SI Table S1 shows initial knowledge below 80% in every one of the 27 datasets (26.3% to 78.5%). The intercept is the iAFM model estimate after verbal instruction (readings/lectures), first-attempt correctness without hints, as the clause states. Same pooled upper-elementary-to-college population caveat as delta; the direction holds in every dataset.'
-      source_locator: 'Results, "Students Start at About 65% Correctness and Need about 7 Practice Repetitions"; Fig. 1 caption; Methods text on first-attempt coding; SI Appendix Table S1.'
-      read_level: FULL
-    - grader: A
-      graded_by: agent:blind grader A (reviews/2026-11-05-candidate-grades-A.yaml; grade-free candidate list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: firm
-      basis: CI upper 0.718 vs mastery logit(0.80) = 1.386; adding back the two excluded >80% datasets cannot plausibly lift
-        a 27-dataset mean of 0.501 to 1.386. Paper states 'well below mastery'.
-      read_level: FULL
-      graders_clause: C1.dir
-      band_excludes_null_as_graded: 'yes'
-      superseded_by: the blind re-grades after the first model read, 27 Nov 2026 (C, D and E; D0033)
-      superseded_because: a grade written before the first model read counts only with a blind pair after it (PLAYBOOK 4.4); this repository's history cannot show the registration exception
-    - grader: B
-      graded_by: agent:blind grader B (reviews/2026-11-05-candidate-grades-B.yaml; grade-free candidate list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: firm
-      basis: 'CI upper bound 0.718 log odds (66.82%) < log odds(0.80) = 1.386; median 65.42% correct; paper: ''the typical
-        student is starting practice well below mastery''. Band excludes 1.386 (adequate).'
-      read_level: FULL
-      graders_clause: C1.dir_below_mastery
-      band_excludes_null_as_graded: true
-      superseded_by: the blind re-grades after the first model read, 27 Nov 2026 (C, D and E; D0033)
-      superseded_because: a grade written before the first model read counts only with a blind pair after it (PLAYBOOK 4.4); this repository's history cannot show the registration exception
-    status: in-force
-    decision: 'an earlier decision'
-    band_note: 'the graders judged the band proposed in reviews/2026-11-05-firm-target-candidates.md (the printed interval);
-      this key''s band is one-sided at the interval''s upper edge, (-inf, 0.718]: a key is only as firm as its weakest band
-      clause, so the direction gets its own key; a band ending at mastery itself would admit the null (target_grades.EDGE_EPS);
-      mastery, logit .8 = 1.386, is this key''s no-effect value (target_grades.NULL_VALUE)'
-  band:
-  - -.inf
-  - 1.109
   band_from: targets.STAGED_HELDOUT_1
-  band_derivations:
-  - by: 'claude/unspecified (re-deriver, an earlier session)'
-    record: reviews/2026-11-05-blind-bands-C1C2.yaml
-    blind: true
-    blindness: read no model value for IAFM_theta or IAFM_theta_below_mastery
-    band:
-    - -.inf
-    - 1.109
-    at: '2026-11-05T12:03:55+00:00'
-  band_rederived: '(-inf, 1.109] from the mastery null world; replaces (-inf, 0.718], the size clause''s pooled upper
-                    CI edge'
   type: sign
   type_basis: 'direction only: one-sided band at the printed interval''s upper edge'
-  source:
-    citation: 'Koedinger, K. R., Carvalho, P. F., Liu, R., & McLaughlin, E. A. (2023). An astonishing regularity in student
-                learning rate. Proceedings of the National Academy of Sciences, 120(13). https://doi.org/10.1073/pnas.2221311120'
-    locator: 'Results, ''Students Start at About 65% Correctness and Need about 7 Practice Repetitions'' (theta: median 0.638,
-      M = 0.501, 95% CI [0.285, 0.718]); Fig. 1; SI Table S1'
-    read_level: FULL
-    licence: open access, CC BY-NC-ND 4.0 (PNAS); cited
-    read_note: main text from Europe PMC PMC10068755 (XML) and the SI Appendix PDF (Europe PMC supplementary files), read
-      5 Nov 2026 by the sub-agent that built the harness, which read no model value; both blind graders read the main text
-      in full
-  wiki: {pending: ingest}
-  estimand:
-    population_age: '27 DataShop datasets from 12 courses, 6,946 learners, 1.3 M first attempts: 8 upper elementary (grades
-      4-6), 5 middle, 3 high school and 11 college datasets (SI Table S1); two datasets with initial success above 80% excluded'
-    unit: 'log odds of a correct first attempt at a KC: the iAFM population intercept theta, at zero prior opportunities'
-    instrument: online practice systems (intelligent tutors, games, online courses); a task step is a success when answered
-      correctly on the first attempt without a hint, scored automatically
-    reliability: 'unspecified: the source prints no reliability for first-attempt scoring or for the fitted parameter; its
-      precision is the across-dataset 95% CI, and SI Table S1 gives no per-dataset SE'
-    timing_lag: the first practice opportunity after up-front verbal instruction (readings, lectures)
-    contrast: none (a level); judged against chance (0) and mastery, 80% correct (logit 1.386)
-    controls: iAFM's correlated student (theta_i, delta_i) and KC (beta_k, gamma_k) random intercepts and slopes; the KC model
-      chosen per dataset (better than an item model and a single-KC model in threefold item-blocked cross-validation); a KC
-      kept only with at least 10 students having at least two opportunities
-    estimator: per dataset glmer(success ~ opportunity + (opportunity | individual) + (opportunity | KC), family = binomial)
-      (lme4; SI 'Model notation in R'); then the mean and 95% CI over the 27 datasets
-    observed_or_latent: 'latent: a fitted model parameter, from observed first attempts'
-  harness:
-    statistic: 'mean over the four taught domains (maths, science, verbal, history) of the iAFM population intercept theta
-      fitted per domain to the attempt log (W.logs): rows are short-item answers (comp >= 0); success = correct and help ==
-      0; T = the learner''s earlier logged answers at the component, from 0, the first 9 kept per learner and component; KC
-      = the simulator''s component; a component kept with >= 10 learners at >= 2 opportunities; iAFM with correlated 2 x 2
-      learner and component random effects, Laplace-approximate ML (iafm.fit_iafm). Off until the next registration (patterns.HARNESS_IAFM)'
-    function: 'patterns.iafm_stats (fit: iafm.stats_from_log, iafm.fit_iafm; on from the next registration, patterns.HARNESS_IAFM
-      = 1)'
-    mismatches: &id005
-    - field: population_age
-      harness: one simulated cohort, ages 8.5-10.5, over two school years
-      source: 27 datasets pooled from upper elementary (grades 4-6) to college; 8 of 27 upper elementary
-      handling: declared
-      conversion: none
-    - field: unit (the dataset)
-      harness: a taught domain is a dataset; the key is the mean over 4 domains that share one set of learners (not independent
-        replications)
-      source: the mean over 27 independent datasets (courses)
-      handling: declared
-      conversion: none
-    - field: instrument (KC model)
-      harness: the simulator's components, 8 per domain, one per short item, known by construction
-      source: a KC model chosen per dataset by cross-validation; 4 to 243 KCs after exclusions (SI Table S1)
-      handling: declared
-      conversion: none
-    - field: timing_lag (instruction)
-      harness: 'one lesson per component when it is introduced (every 45 school days), then practice: 70% on the newest component,
-        30% review of earlier ones'
-      source: readings and lectures before the practice system; their timing relative to practice is not given
-      handling: declared
-      conversion: none
-    - field: contrast (opportunities kept)
-      harness: the first 9 opportunities per learner and component (the nearest integer to the source's 8.84 mean observations
-        per student-KC pair); IAFM_theta_cap20 and IAFM_delta_cap20 print the 20-opportunity fit
-      source: every opportunity; per-dataset means 0.43 to 25.83 observations per student-KC pair (SI Table S1)
-      handling: declared
-      conversion: none
-    - field: estimator (opportunity origin)
-      harness: T counts earlier attempts, from 0, so theta is the fitted log odds at the first opportunity
-      source: '''opportunities ... student i has experienced'' (main text); the SI''s R variable is not defined; if it were
-        DataShop''s 1-based count, theta would sit one opportunity earlier, about delta (0.15 log odds) lower'
-      handling: declared
-      conversion: none
-    - field: estimator (fitting)
-      harness: Laplace-approximate ML as lme4's nAGQ = 0, covariances by L-BFGS-B (iafm.fit_iafm), checked on planted worlds
-        (out/audit/iafm-floor.json)
-      source: lme4 glmer, default Laplace
-      handling: declared
-      conversion: none
-    - field: instrument (rows)
-      harness: short items only; composite items (several components) are neither rows nor opportunities; rapid guesses and
-        gamed answers stay in
-      source: every step the KC model tags, multi-KC steps included
-      handling: declared
-      conversion: none
-    - field: controls (exclusions)
-      harness: no domain is dropped
-      source: two datasets with initial success above 80% dropped
-      handling: declared
-      conversion: none
-  uncertainty:
-    source_se: 95% CI [0.285, 0.718] on the 27-dataset mean 0.501 (median 0.638); no per-dataset SE printed
-    mc_se: 'unspecified: no model run has computed the key (held out; the harness is off until the next registration)'
-    reference_reliability: 'unspecified: not printed'
-    declared_mismatch: The interval is on a mean over 27 heterogeneous datasets, of ages from grade 4 to college; the harness's
-      value is one simulated cohort's mean over four domains, so a single course's own theta (which varies across datasets
-      far more than the mean does) is scored against an interval for the mean. KC model, instruction timing, opportunity window
-      and estimator differ as listed.
+  wiki:
+    pending: ingest
   age_status: PART
   age_note: 8 of 27 datasets upper elementary (grades 4-6); the rest middle school to college (SI Table S1)
   discriminating:
     value: unspecified
     basis: 'not in out/discrimination.json: no run has computed the key'
-  discriminating_staged:
-    value: 'yes'
-    basis: 'moved (|z| >= 3) by 5 of 28 ablations, discrimination_v2.py Amendment 3 (all arms on current code; ablations on seeds 0-4, base SD on seeds 0-9)'
-    moved_by: 'no_peers -11.0, no_lesson_attachment +10.0, no_familiarity -4.5, no_misconceptions +3.6, no_help_seeking -3.2'
-    floor: 'passes; planted shift detected (80%, both signs) from 4.0 base SDs; false positives at 0: 0.000'
-    previous: 'unspecified'
-    source: out/discrimination-v2/result-v3.json (discrimination_v2.py Amendment 3, all 28 arms on current code; exploration, spent seeds)
-    status: staged evidence; replaces `discriminating` only when a registration adopts it
   role: held-out
-  role_basis: 'a firm-target candidate adopted as a held-out real test from the next registration; never used to choose
-                anything; registered and graded before any model value for it was read'
+  role_basis: a firm-target candidate adopted as a held-out real test from the next registration; never used to choose anything;
+    registered and graded before any model value for it was read
   effective: next-registration
   staged: 'targets.STAGED_HELDOUT_1: the registration that adopts it moves the band into targets.CORRECTED and sets patterns.HARNESS_IAFM
-            = 1'
+    = 1'
   floor: 'out/audit/iafm-floor.json (iafm.py --floor; criteria F1-F6 pre-registered in iafm.py): synthetic logs in the simulator''s
     shape from a planted iAFM, no model output'
   mapping_basis: Koedinger et al. 2023 main text (Fig. 1; Results; Materials and Methods, 'Datasets', 'Dataset Selection Criteria')
     and SI ('Model notation in R'; Tables S1, S2); reviews/2026-11-05-firm-target-candidates.md C1, C2; iafm.py; patterns.iafm_stats;
     world.attempt's log (world.py, 'help' and 'correct' columns)
-  mapping_record: 'iafm.py docstring (5 Nov 2026)'
-  assumptions:
-  - field: estimand.reliability
-    assumption: 'the estimand is an iAFM parameter fitted to item-level first attempts, not a test score, so the source
-                  prints no test reliability; measurement error in single responses is the Bernoulli residual and the
-                  learner and KC random effects of the mixed model, so attenuation is handled inside the model rather
-                  than corrected afterwards (PROCESS 24)'
-    sensitivity: the parameter's precision is the source's across-dataset 95% CI, which the band is; the harness fits the
-      same mixed model, so the same handling applies on both sides. Recovery of planted values through that model is checked
-      (out/audit/iafm-floor.json, F1-F6 met). If the source's KC models carried more scoring noise than the simulator's, theta
-      would be pulled toward 0 there and not here; that is a declared difference, not a reliability correction
-    recorded: '2026-11-05T03:20:08+00:00'
-    full_text_checked: 'Koedinger et al. 2023 main text (Europe PMC PMC10068755 XML: Fig. 1, Results, Materials and Methods)
-      and SI Appendix (Model notation in R; Tables S1, S2), read in full 5 Nov 2026; neither states a reliability'
+  mapping_record: iafm.py docstring (5 Nov 2026)
   first_outcome_read:
     at: '2026-11-05T10:38:33+00:00'
-    basis: 'git''s earliest committed simulator output carrying the key (an auto-commit of out/patterns-v7k-ee-base-f1-seed0.json
-             and -f1-seed0.json, written by the flight 1 pre-flight spent-seed GO pass with patterns.HARNESS_IAFM = 1);
-             an upper bound. Until then no outcome had been read or computed (harness off). The reliability assumption
-             was recorded earlier (03:20 UTC), so condition 1 holds'
+    basis: git's earliest committed simulator output carrying the key (an auto-commit of out/patterns-v7k-ee-base-f1-seed0.json
+      and -f1-seed0.json, written by the flight 1 pre-flight spent-seed GO pass with patterns.HARNESS_IAFM = 1); an upper
+      bound. Until then no outcome had been read or computed (harness off). The reliability assumption was recorded earlier
+      (03:20 UTC), so condition 1 holds
   active_in: flight 1 pre-flight registration (reviews/2026-11-05-flight1-preflight.md; score_flight1.py, HARNESS_IAFM = 1
     on every run from the spent-seed GO pass on); the band stays in targets.STAGED_HELDOUT_1 until that registration adopts
     it
   provisional: false
+  sealed_fields:
+  - clauses
+  - band
+  - band_derivations
+  - band_rederived
+  - source
+  - estimand
+  - harness
+  - uncertainty
+  - discriminating_staged
+  - assumptions
 - key: IAFM_theta
   pattern: IAFM
-  clauses:
-  - id: size
-    text: the iAFM population intercept is in [0.285, 0.718] log odds (27-dataset mean 0.501)
-    grade: soft
-    reconciled: agree
-    band_adequacy: adequate
-    role: fit-band
-    grades:
-    - grader: A
-      graded_by: agent:blind grader A (reviews/2026-11-05-candidate-grades-A.yaml; grade-free candidate list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: soft
-      basis: 'Koedinger 2023 Results: theta median 0.638 log odds, M = 0.501, 95% CI [0.285, 0.718] across 27 datasets; AGE:
-        pools 8 elementary, 8 middle/high, 11 college; two datasets with initial success > 80% were excluded, which shifts
-        the level down; band is on the mean, median 0.638 sits near its top. Band excludes 0 and 1.386.'
-      read_level: FULL
-      graders_clause: C1.size
-      band_excludes_null_as_graded: 'yes'
-    - grader: B
-      graded_by: agent:blind grader B (reviews/2026-11-05-candidate-grades-B.yaml; grade-free candidate list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: soft
-      basis: 'Population intercept theta across 27 datasets: median 0.638 log odds, M = 0.501, 95% CI [0.285, 0.718] (61.79%
-        [56.77, 66.82]); interval printed, but on the mean of heterogeneous datasets (median outside-centre), ages pooled
-        elementary-college, intercept depends on each dataset''s KC model. Band [0.285, 0.718] = printed CI; excludes 0 (chance)
-        and 1.386 (80% mastery).'
-      read_level: FULL (Europe PMC PMC10068755)
-      graders_clause: C1.size
-      band_excludes_null_as_graded: true
-    - grader: blind2
-      graded_by: agent:blind second deriver (reviews/2026-11-05-blind2-iafm.yaml; read the floor, iafm.py, PLAYBOOK 4.4 and
-        the source; no model value)
-      graded_at: '2026-11-05T12:10:44+00:00'
-      blind: true
-      regrade: true
-      grade: soft
-      basis: 'Printed 95% CI [0.285, 0.718] on the mean of 27 per-dataset iAFM intercepts, estimand identified; AGE: ages
-        pooled (grades 4-6 to college), intercept depends on each course''s items and KC model, so only the below-mastery
-        direction is secure across settings.'
-      read_level: FULL (Europe PMC PMC10068755, with SI Appendix)
-      graders_clause: theta_size
-    status: in-force
-    decision: 'an earlier decision'
-    band_note: the graders judged the band proposed in reviews/2026-11-05-firm-target-candidates.md (the printed interval);
-      this key's band is that interval, [0.285, 0.718]
-    counterfactual_print: true
-  band:
-  - 0.158
-  - 0.924
   band_from: targets.STAGED_HELDOUT_1
-  band_rederived: '0.158-0.924 is the 95% t interval over SI Table S1''s eight upper-elementary (grades 4-6) datasets
-                    (reviews/2026-11-05-blind-bands-C1C2.yaml); a fit band, soft; replaces the 27-dataset pooled CI'
   type: constant
-  type_basis: 'band shape: a scalar band (the printed 95% CI)'
-  source:
-    citation: 'Koedinger, K. R., Carvalho, P. F., Liu, R., & McLaughlin, E. A. (2023). An astonishing regularity in student
-                learning rate. Proceedings of the National Academy of Sciences, 120(13). https://doi.org/10.1073/pnas.2221311120'
-    locator: 'Results, ''Students Start at About 65% Correctness and Need about 7 Practice Repetitions'' (theta: median 0.638,
-      M = 0.501, 95% CI [0.285, 0.718]); Fig. 1; SI Table S1'
-    read_level: FULL
-    licence: open access, CC BY-NC-ND 4.0 (PNAS); cited
-    read_note: main text from Europe PMC PMC10068755 (XML) and the SI Appendix PDF (Europe PMC supplementary files), read
-      5 Nov 2026 by the sub-agent that built the harness, which read no model value; both blind graders read the main text
-      in full
-  wiki: {pending: ingest}
-  estimand:
-    population_age: '27 DataShop datasets from 12 courses, 6,946 learners, 1.3 M first attempts: 8 upper elementary (grades
-      4-6), 5 middle, 3 high school and 11 college datasets (SI Table S1); two datasets with initial success above 80% excluded'
-    unit: 'log odds of a correct first attempt at a KC: the iAFM population intercept theta, at zero prior opportunities'
-    instrument: online practice systems (intelligent tutors, games, online courses); a task step is a success when answered
-      correctly on the first attempt without a hint, scored automatically
-    reliability: 'unspecified: the source prints no reliability for first-attempt scoring or for the fitted parameter; its
-      precision is the across-dataset 95% CI, and SI Table S1 gives no per-dataset SE'
-    timing_lag: the first practice opportunity after up-front verbal instruction (readings, lectures)
-    contrast: none (a level); judged against chance (0) and mastery, 80% correct (logit 1.386)
-    controls: iAFM's correlated student (theta_i, delta_i) and KC (beta_k, gamma_k) random intercepts and slopes; the KC model
-      chosen per dataset (better than an item model and a single-KC model in threefold item-blocked cross-validation); a KC
-      kept only with at least 10 students having at least two opportunities
-    estimator: per dataset glmer(success ~ opportunity + (opportunity | individual) + (opportunity | KC), family = binomial)
-      (lme4; SI 'Model notation in R'); then the mean and 95% CI over the 27 datasets
-    observed_or_latent: 'latent: a fitted model parameter, from observed first attempts'
-  harness:
-    statistic: 'mean over the four taught domains (maths, science, verbal, history) of the iAFM population intercept theta
-      fitted per domain to the attempt log (W.logs): rows are short-item answers (comp >= 0); success = correct and help ==
-      0; T = the learner''s earlier logged answers at the component, from 0, the first 9 kept per learner and component; KC
-      = the simulator''s component; a component kept with >= 10 learners at >= 2 opportunities; iAFM with correlated 2 x 2
-      learner and component random effects, Laplace-approximate ML (iafm.fit_iafm). Off until the next registration (patterns.HARNESS_IAFM)'
-    function: 'patterns.iafm_stats (fit: iafm.stats_from_log, iafm.fit_iafm; on from the next registration, patterns.HARNESS_IAFM
-      = 1)'
-    mismatches: *id005
-  uncertainty:
-    source_se: 95% CI [0.285, 0.718] on the 27-dataset mean 0.501 (median 0.638); no per-dataset SE printed
-    mc_se: 'unspecified: no model run has computed the key (held out; the harness is off until the next registration)'
-    reference_reliability: 'unspecified: not printed'
-    declared_mismatch: The interval is on a mean over 27 heterogeneous datasets, of ages from grade 4 to college; the harness's
-      value is one simulated cohort's mean over four domains, so a single course's own theta (which varies across datasets
-      far more than the mean does) is scored against an interval for the mean. KC model, instruction timing, opportunity window
-      and estimator differ as listed.
+  wiki:
+    pending: ingest
   age_status: PART
   age_note: 8 of 27 datasets upper elementary (grades 4-6); the rest middle school to college (SI Table S1)
   discriminating:
     value: unspecified
     basis: 'not in out/discrimination.json: no run has computed the key'
-  discriminating_staged:
-    value: 'yes'
-    basis: 'moved (|z| >= 3) by 5 of 28 ablations, discrimination_v2.py Amendment 3 (all arms on current code; ablations on seeds 0-4, base SD on seeds 0-9)'
-    moved_by: 'no_peers -11.0, no_lesson_attachment +10.0, no_familiarity -4.5, no_misconceptions +3.6, no_help_seeking -3.2'
-    floor: 'passes; planted shift detected (80%, both signs) from 4.0 base SDs; false positives at 0: 0.000'
-    previous: 'unspecified'
-    source: out/discrimination-v2/result-v3.json (discrimination_v2.py Amendment 3, all 28 arms on current code; exploration, spent seeds)
-    status: staged evidence; replaces `discriminating` only when a registration adopts it
   role: held-out
-  role_basis: 'a firm-target candidate adopted as a held-out real test from the next registration; never used to choose
-                anything; registered and graded before any model value for it was read'
+  role_basis: a firm-target candidate adopted as a held-out real test from the next registration; never used to choose anything;
+    registered and graded before any model value for it was read
   effective: next-registration
   staged: 'targets.STAGED_HELDOUT_1: the registration that adopts it moves the band into targets.CORRECTED and sets patterns.HARNESS_IAFM
-            = 1'
+    = 1'
   floor: 'out/audit/iafm-floor.json (iafm.py --floor; criteria F1-F6 pre-registered in iafm.py): synthetic logs in the simulator''s
     shape from a planted iAFM, no model output'
   mapping_basis: Koedinger et al. 2023 main text (Fig. 1; Results; Materials and Methods, 'Datasets', 'Dataset Selection Criteria')
     and SI ('Model notation in R'; Tables S1, S2); reviews/2026-11-05-firm-target-candidates.md C1, C2; iafm.py; patterns.iafm_stats;
     world.attempt's log (world.py, 'help' and 'correct' columns)
-  mapping_record: 'iafm.py docstring (5 Nov 2026)'
-  assumptions:
-  - field: estimand.reliability
-    assumption: 'the estimand is an iAFM parameter fitted to item-level first attempts, not a test score, so the source
-                  prints no test reliability; measurement error in single responses is the Bernoulli residual and the
-                  learner and KC random effects of the mixed model, so attenuation is handled inside the model rather
-                  than corrected afterwards (PROCESS 24)'
-    sensitivity: the parameter's precision is the source's across-dataset 95% CI, which the band is; the harness fits the
-      same mixed model, so the same handling applies on both sides. Recovery of planted values through that model is checked
-      (out/audit/iafm-floor.json, F1-F6 met). If the source's KC models carried more scoring noise than the simulator's, theta
-      would be pulled toward 0 there and not here; that is a declared difference, not a reliability correction
-    recorded: '2026-11-05T03:20:08+00:00'
-    full_text_checked: 'Koedinger et al. 2023 main text (Europe PMC PMC10068755 XML: Fig. 1, Results, Materials and Methods)
-      and SI Appendix (Model notation in R; Tables S1, S2), read in full 5 Nov 2026; neither states a reliability'
+  mapping_record: iafm.py docstring (5 Nov 2026)
   first_outcome_read:
     at: '2026-11-05T10:38:33+00:00'
-    basis: 'git''s earliest committed simulator output carrying the key (an auto-commit of out/patterns-v7k-ee-base-f1-seed0.json
-             and -f1-seed0.json, written by the flight 1 pre-flight spent-seed GO pass with patterns.HARNESS_IAFM = 1);
-             an upper bound. Until then no outcome had been read or computed (harness off). The reliability assumption
-             was recorded earlier (03:20 UTC), so condition 1 holds'
+    basis: git's earliest committed simulator output carrying the key (an auto-commit of out/patterns-v7k-ee-base-f1-seed0.json
+      and -f1-seed0.json, written by the flight 1 pre-flight spent-seed GO pass with patterns.HARNESS_IAFM = 1); an upper
+      bound. Until then no outcome had been read or computed (harness off). The reliability assumption was recorded earlier
+      (03:20 UTC), so condition 1 holds
   active_in: flight 1 pre-flight registration (reviews/2026-11-05-flight1-preflight.md; score_flight1.py, HARNESS_IAFM = 1
     on every run from the spent-seed GO pass on); the band stays in targets.STAGED_HELDOUT_1 until that registration adopts
     it
   provisional: false
+  sealed_fields:
+  - clauses
+  - band
+  - band_rederived
+  - type_basis
+  - source
+  - estimand
+  - harness
+  - uncertainty
+  - discriminating_staged
+  - assumptions
 - key: IAFM_delta_positive
   pattern: IAFM
-  clauses:
-  - id: dir
-    text: the iAFM population learning rate per practice opportunity is positive
-    grade: soft
-    reconciled: 'one step apart: the weaker'
-    band_adequacy: adequate
-    role: fit-band
-    grades:
-    - grader: C
-      graded_by: agent:blind grader A, 27 Nov (reviews/2026-11-27-blind-grades-A.yaml; blind list and PLAYBOOK 4.4 only, no model output)
-      graded_at: '2026-11-27'
-      blind: true
-      regrade: true
-      grade: firm
-      basis: 'Printed: "The median overall learning rate (delta) across datasets is 0.09 log odds (M = 0.15, 95% CI = [0.08, 0.22]) per opportunity", i.e. 2.5 percentage points from 65%, over 27 DataShop datasets, 1.3 million observations, 6,946 learners in 12 courses; the interval excludes zero by a wide margin, and the abstract states "about 0.1 log odds". The clause is descriptive of the fitted iAFM population parameter, which is the paper''s own estimand (fixed effect delta in Fig. 1), so ID does not apply. Caveats: datasets pool late elementary to college in math, science and language (AGE only if the target population is narrower); per-dataset delta values (SI Table S1) were not read, so whether any single dataset''s delta is non-positive is unchecked.'
-      source_locator: 'PMC10068755 main text: model description and Fig. 1 (delta = overall learning rate); Results, "Students Start at About 65% Correctness and Need about 7 Practice Repetitions", second paragraph; abstract/significance. SI Table S1 not reached (PMC served a challenge page for the SI PDF; pnas.org refused).'
-      read_level: PARTIAL
-    - grader: E
-      graded_by: openrouter:openai/gpt-6-sol (cross_family_grade.py; PROCESS §47)
-      model_family: openai
-      served_model: openai/gpt-6-sol
-      graded_at: '2026-11-27T01:51:51Z'
-      blind: true
-      regrade: true
-      grade: soft
-      codes: []
-      basis: 'The Results report a positive mean iAFM population slope of 0.15 log odds per opportunity (95% CI [0.08, 0.22]) across 27 datasets. SI Table S1 reports positive first-opportunity gains in every upper-elementary dataset, but prints no interval for that age-relevant subset, leaving its direction better supported than a firm age-specific estimate. No scored band was supplied, so its adequacy cannot be assessed.'
-      read_level: FULL
-      source_locator: reviews/2026-11-27-cross-family-grader-v1-freeze.yaml
-    - grader: D
-      graded_by: agent:blind grader B, 27 Nov (reviews/2026-11-27-blind-grades-B.yaml; blind list and PLAYBOOK 4.4 only, no model output)
-      graded_at: '2026-11-27'
-      blind: true
-      regrade: true
-      grade: firm
-      basis: 'Printed directly: "The median overall learning rate (delta) across datasets is 0.09 log odds (M = 0.15, 95% CI = [0.08, 0.22]) per opportunity" across 27 datasets, 1.3 million observations; SI Table S1 shows the learning rate positive in all 27 datasets (0.3% to 19.9% gain for the first opportunity). Interval excludes zero, the estimand (iAFM overall delta) is the clause''s own. Population is pooled upper elementary to college (math, science, language; Table S1/S2); if the target population is narrower than that pool this would be soft (ages pooled), but the direction holds in every dataset at every grade band.'
-      source_locator: 'Results, "Students Start at About 65% Correctness and Need about 7 Practice Repetitions"; Fig. 1 caption (model); SI Appendix Table S1 (per-dataset initial knowledge and learning rate) and Table S2.'
-      read_level: FULL
-    - grader: A
-      graded_by: agent:blind grader A (reviews/2026-11-05-candidate-grades-A.yaml; grade-free candidate list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: firm
-      basis: 'Koedinger 2023: delta median 0.09 log odds per opportunity, M = 0.15, 95% CI [0.08, 0.22]; lower bound well
-        above 0.'
-      read_level: FULL
-      graders_clause: C2.dir
-      band_excludes_null_as_graded: 'yes'
-      superseded_by: the blind re-grades after the first model read, 27 Nov 2026 (C, D and E; D0033)
-      superseded_because: a grade written before the first model read counts only with a blind pair after it (PLAYBOOK 4.4); this repository's history cannot show the registration exception
-    - grader: B
-      graded_by: agent:blind grader B (reviews/2026-11-05-candidate-grades-B.yaml; grade-free candidate list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: firm
-      basis: 'Overall learning rate delta across 27 datasets: median 0.09, M = 0.15, 95% CI [0.08, 0.22] log odds per opportunity;
-        CI excludes 0. Band [0.08, 0.22] excludes 0 (adequate).'
-      read_level: FULL (Europe PMC PMC10068755)
-      graders_clause: C2.dir
-      band_excludes_null_as_graded: true
-      superseded_by: the blind re-grades after the first model read, 27 Nov 2026 (C, D and E; D0033)
-      superseded_because: a grade written before the first model read counts only with a blind pair after it (PLAYBOOK 4.4); this repository's history cannot show the registration exception
-    status: in-force
-    decision: 'an earlier decision'
-    band_note: 'the graders judged the band proposed in reviews/2026-11-05-firm-target-candidates.md (the printed interval);
-      this key''s band is one-sided at the interval''s lower edge, [0.08, inf): the direction gets its own key, and a band
-      ending at 0 would admit the null (target_grades.EDGE_EPS)'
-  band:
-  - 0.005
-  - .inf
   band_from: targets.STAGED_HELDOUT_1
-  band_derivations:
-  - by: 'claude/unspecified (re-deriver, an earlier session)'
-    record: reviews/2026-11-05-blind-bands-C1C2.yaml
-    blind: false
-    blindness: 'not fully blind; read decision row, which quotes C2 model values'
-    band:
-    - 0.005
-    - .inf
-    at: '2026-11-05T12:03:55+00:00'
-  - by: claude/unspecified (blind second deriver)
-    record: reviews/2026-11-05-blind2-iafm.yaml
-    blind: true
-    blindness: read no simulator model value for any iAFM key
-    band:
-    - 0.005
-    - .inf
-    at: '2026-11-05T12:10:44+00:00'
-  band_rederived: '[0.005, inf) from two derivations that agree (one not fully blind, one blind); replaces [0.08, inf),
-                    the soft size clause''s pooled lower CI edge'
   type: sign
   type_basis: 'direction only: one-sided band at the printed interval''s lower edge'
-  source:
-    citation: 'Koedinger, K. R., Carvalho, P. F., Liu, R., & McLaughlin, E. A. (2023). An astonishing regularity in student
-                learning rate. Proceedings of the National Academy of Sciences, 120(13). https://doi.org/10.1073/pnas.2221311120'
-    locator: 'Results, same section (delta: median 0.09, M = 0.15, 95% CI [0.08, 0.22] per opportunity); Fig. 1; SI Table
-      S1'
-    read_level: FULL
-    licence: open access, CC BY-NC-ND 4.0 (PNAS); cited
-    read_note: main text from Europe PMC PMC10068755 (XML) and the SI Appendix PDF (Europe PMC supplementary files), read
-      5 Nov 2026 by the sub-agent that built the harness, which read no model value; both blind graders read the main text
-      in full
-  wiki: {pending: ingest}
-  estimand:
-    population_age: '27 DataShop datasets from 12 courses, 6,946 learners, 1.3 M first attempts: 8 upper elementary (grades
-      4-6), 5 middle, 3 high school and 11 college datasets (SI Table S1); two datasets with initial success above 80% excluded'
-    unit: 'log odds per practice opportunity on a KC: the iAFM population learning rate delta'
-    instrument: online practice systems (intelligent tutors, games, online courses); a task step is a success when answered
-      correctly on the first attempt without a hint, scored automatically
-    reliability: 'unspecified: the source prints no reliability for first-attempt scoring or for the fitted parameter; its
-      precision is the across-dataset 95% CI, and SI Table S1 gives no per-dataset SE'
-    timing_lag: per opportunity within a practice system, over each learner-KC sequence
-    contrast: within learners, successive opportunities on the same KC (practice with feedback after errors)
-    controls: iAFM's correlated student (theta_i, delta_i) and KC (beta_k, gamma_k) random intercepts and slopes; the KC model
-      chosen per dataset (better than an item model and a single-KC model in threefold item-blocked cross-validation); a KC
-      kept only with at least 10 students having at least two opportunities
-    estimator: per dataset glmer(success ~ opportunity + (opportunity | individual) + (opportunity | KC), family = binomial)
-      (lme4; SI 'Model notation in R'); then the mean and 95% CI over the 27 datasets
-    observed_or_latent: 'latent: a fitted model parameter, from observed first attempts'
-  harness:
-    statistic: 'mean over the four taught domains (maths, science, verbal, history) of the iAFM population learning rate delta
-      fitted per domain to the attempt log (W.logs): rows are short-item answers (comp >= 0); success = correct and help ==
-      0; T = the learner''s earlier logged answers at the component, from 0, the first 9 kept per learner and component; KC
-      = the simulator''s component; a component kept with >= 10 learners at >= 2 opportunities; iAFM with correlated 2 x 2
-      learner and component random effects, Laplace-approximate ML (iafm.fit_iafm). Off until the next registration (patterns.HARNESS_IAFM)'
-    function: 'patterns.iafm_stats (fit: iafm.stats_from_log, iafm.fit_iafm; on from the next registration, patterns.HARNESS_IAFM
-      = 1)'
-    mismatches: *id005
-  uncertainty:
-    source_se: 95% CI [0.08, 0.22] on the 27-dataset mean 0.15 (median 0.09, skewed); no per-dataset SE printed
-    mc_se: 'unspecified: no model run has computed the key (held out; the harness is off until the next registration)'
-    reference_reliability: 'unspecified: not printed'
-    declared_mismatch: The interval is on a mean over 27 heterogeneous datasets, of ages from grade 4 to college; the harness's
-      value is one simulated cohort's mean over four domains, so a single course's own delta (which varies across datasets
-      far more than the mean does) is scored against an interval for the mean. KC model, instruction timing, opportunity window
-      and estimator differ as listed.
+  wiki:
+    pending: ingest
   age_status: PART
   age_note: 8 of 27 datasets upper elementary (grades 4-6); the rest middle school to college (SI Table S1)
   discriminating:
     value: unspecified
     basis: 'not in out/discrimination.json: no run has computed the key'
-  discriminating_staged:
-    value: 'yes'
-    basis: 'moved (|z| >= 3) by 7 of 28 ablations, discrimination_v2.py Amendment 3 (all arms on current code; ablations on seeds 0-4, base SD on seeds 0-9)'
-    moved_by: 'no_peers +14.2, no_familiarity -10.4, no_help_seeking +5.5, no_item_memory -4.9, no_lesson_attachment -3.4, no_attribution +3.4, no_gaming +3.1'
-    floor: 'passes; planted shift detected (80%, both signs) from 4.0 base SDs; false positives at 0: 0.000'
-    previous: 'unspecified'
-    source: out/discrimination-v2/result-v3.json (discrimination_v2.py Amendment 3, all 28 arms on current code; exploration, spent seeds)
-    status: staged evidence; replaces `discriminating` only when a registration adopts it
   role: held-out
-  role_basis: 'a firm-target candidate adopted as a held-out real test from the next registration; never used to choose
-                anything; registered and graded before any model value for it was read'
+  role_basis: a firm-target candidate adopted as a held-out real test from the next registration; never used to choose anything;
+    registered and graded before any model value for it was read
   effective: next-registration
   staged: 'targets.STAGED_HELDOUT_1: the registration that adopts it moves the band into targets.CORRECTED and sets patterns.HARNESS_IAFM
-            = 1'
+    = 1'
   floor: 'out/audit/iafm-floor.json (iafm.py --floor; criteria F1-F6 pre-registered in iafm.py): synthetic logs in the simulator''s
     shape from a planted iAFM, no model output'
   mapping_basis: Koedinger et al. 2023 main text (Fig. 1; Results; Materials and Methods, 'Datasets', 'Dataset Selection Criteria')
     and SI ('Model notation in R'; Tables S1, S2); reviews/2026-11-05-firm-target-candidates.md C1, C2; iafm.py; patterns.iafm_stats;
     world.attempt's log (world.py, 'help' and 'correct' columns)
-  mapping_record: 'iafm.py docstring (5 Nov 2026)'
-  assumptions:
-  - field: estimand.reliability
-    assumption: 'the estimand is an iAFM parameter fitted to item-level first attempts, not a test score, so the source
-                  prints no test reliability; measurement error in single responses is the Bernoulli residual and the
-                  learner and KC random effects of the mixed model, so attenuation is handled inside the model rather
-                  than corrected afterwards (PROCESS 24)'
-    sensitivity: the parameter's precision is the source's across-dataset 95% CI, which the band is; the harness fits the
-      same mixed model, so the same handling applies on both sides. Recovery of planted values through that model is checked
-      (out/audit/iafm-floor.json, F1-F6 met). If the source's KC models carried more scoring noise than the simulator's, theta
-      would be pulled toward 0 there and not here; that is a declared difference, not a reliability correction
-    recorded: '2026-11-05T03:20:08+00:00'
-    full_text_checked: 'Koedinger et al. 2023 main text (Europe PMC PMC10068755 XML: Fig. 1, Results, Materials and Methods)
-      and SI Appendix (Model notation in R; Tables S1, S2), read in full 5 Nov 2026; neither states a reliability'
+  mapping_record: iafm.py docstring (5 Nov 2026)
   first_outcome_read:
     at: '2026-11-05T10:38:33+00:00'
-    basis: 'git''s earliest committed simulator output carrying the key (an auto-commit of out/patterns-v7k-ee-base-f1-seed0.json
-             and -f1-seed0.json, written by the flight 1 pre-flight spent-seed GO pass with patterns.HARNESS_IAFM = 1);
-             an upper bound. Until then no outcome had been read or computed (harness off). The reliability assumption
-             was recorded earlier (03:20 UTC), so condition 1 holds'
+    basis: git's earliest committed simulator output carrying the key (an auto-commit of out/patterns-v7k-ee-base-f1-seed0.json
+      and -f1-seed0.json, written by the flight 1 pre-flight spent-seed GO pass with patterns.HARNESS_IAFM = 1); an upper
+      bound. Until then no outcome had been read or computed (harness off). The reliability assumption was recorded earlier
+      (03:20 UTC), so condition 1 holds
   active_in: flight 1 pre-flight registration (reviews/2026-11-05-flight1-preflight.md; score_flight1.py, HARNESS_IAFM = 1
     on every run from the spent-seed GO pass on); the band stays in targets.STAGED_HELDOUT_1 until that registration adopts
     it
   provisional: false
+  sealed_fields:
+  - clauses
+  - band
+  - band_derivations
+  - band_rederived
+  - source
+  - estimand
+  - harness
+  - uncertainty
+  - discriminating_staged
+  - assumptions
 - key: IAFM_delta
   pattern: IAFM
-  clauses:
-  - id: size
-    text: the iAFM population learning rate is in [0.08, 0.22] log odds per opportunity (27-dataset mean 0.15)
-    grade: soft
-    reconciled: agree
-    band_adequacy: adequate
-    role: fit-band
-    grades:
-    - grader: A
-      graded_by: agent:blind grader A (reviews/2026-11-05-candidate-grades-A.yaml; grade-free candidate list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: soft
-      basis: 'Same CI [0.08, 0.22] on the across-dataset mean; AGE: elementary to college pooled; distribution skewed (median
-        0.09 near the lower bound), so the mean band is a level for a mixed population.'
-      read_level: FULL
-      graders_clause: C2.size
-      band_excludes_null_as_graded: 'yes'
-    - grader: B
-      graded_by: agent:blind grader B (reviews/2026-11-05-candidate-grades-B.yaml; grade-free candidate list, no model output)
-      graded_at: '2026-11-05'
-      blind: true
-      grade: soft
-      basis: CI [0.08, 0.22] is on the across-dataset mean (0.15) while the median is 0.09 (skewed); datasets pooled elementary,
-        middle/high and college (AGE pooled with the model's band inside, so soft not hazy). Band [0.08, 0.22] = printed CI,
-        excludes 0.
-      read_level: FULL
-      graders_clause: C2.size
-      band_excludes_null_as_graded: true
-    - grader: blind2
-      graded_by: agent:blind second deriver (reviews/2026-11-05-blind2-iafm.yaml; read the floor, iafm.py, PLAYBOOK 4.4 and
-        the source; no model value)
-      graded_at: '2026-11-05T12:10:44+00:00'
-      blind: true
-      regrade: true
-      grade: soft
-      basis: 'Printed 95% CI [0.08, 0.22] on the mean of 27 per-dataset rates, estimand identified, 27 datasets; AGE: ages
-        pooled from grade 4 to college with no interval per age band; skewed (median 0.09 vs mean 0.15), so the direction
-        is secure and the size only for the pooled population.'
-      read_level: FULL (Europe PMC PMC10068755, with SI Appendix)
-      graders_clause: delta_size
-    status: in-force
-    decision: 'an earlier decision'
-    band_note: the graders judged the band proposed in reviews/2026-11-05-firm-target-candidates.md (the printed interval);
-      this key's band is that interval, [0.08, 0.22]
-  band:
-  - 0.033
-  - 0.22
   band_from: targets.STAGED_HELDOUT_1
-  band_rederived: '0.033-0.22 is the 95% t interval over SI Table S1''s eight upper-elementary (grades 4-6) datasets (reviews/2026-11-05-blind-bands-C1C2.yaml);
-                    a fit band, soft; replaces the 27-dataset pooled CI'
   type: constant
-  type_basis: 'band shape: a scalar band (the printed 95% CI)'
-  source:
-    citation: 'Koedinger, K. R., Carvalho, P. F., Liu, R., & McLaughlin, E. A. (2023). An astonishing regularity in student
-                learning rate. Proceedings of the National Academy of Sciences, 120(13). https://doi.org/10.1073/pnas.2221311120'
-    locator: 'Results, same section (delta: median 0.09, M = 0.15, 95% CI [0.08, 0.22] per opportunity); Fig. 1; SI Table
-      S1'
-    read_level: FULL
-    licence: open access, CC BY-NC-ND 4.0 (PNAS); cited
-    read_note: main text from Europe PMC PMC10068755 (XML) and the SI Appendix PDF (Europe PMC supplementary files), read
-      5 Nov 2026 by the sub-agent that built the harness, which read no model value; both blind graders read the main text
-      in full
-  wiki: {pending: ingest}
-  estimand:
-    population_age: '27 DataShop datasets from 12 courses, 6,946 learners, 1.3 M first attempts: 8 upper elementary (grades
-      4-6), 5 middle, 3 high school and 11 college datasets (SI Table S1); two datasets with initial success above 80% excluded'
-    unit: 'log odds per practice opportunity on a KC: the iAFM population learning rate delta'
-    instrument: online practice systems (intelligent tutors, games, online courses); a task step is a success when answered
-      correctly on the first attempt without a hint, scored automatically
-    reliability: 'unspecified: the source prints no reliability for first-attempt scoring or for the fitted parameter; its
-      precision is the across-dataset 95% CI, and SI Table S1 gives no per-dataset SE'
-    timing_lag: per opportunity within a practice system, over each learner-KC sequence
-    contrast: within learners, successive opportunities on the same KC (practice with feedback after errors)
-    controls: iAFM's correlated student (theta_i, delta_i) and KC (beta_k, gamma_k) random intercepts and slopes; the KC model
-      chosen per dataset (better than an item model and a single-KC model in threefold item-blocked cross-validation); a KC
-      kept only with at least 10 students having at least two opportunities
-    estimator: per dataset glmer(success ~ opportunity + (opportunity | individual) + (opportunity | KC), family = binomial)
-      (lme4; SI 'Model notation in R'); then the mean and 95% CI over the 27 datasets
-    observed_or_latent: 'latent: a fitted model parameter, from observed first attempts'
-  harness:
-    statistic: 'mean over the four taught domains (maths, science, verbal, history) of the iAFM population learning rate delta
-      fitted per domain to the attempt log (W.logs): rows are short-item answers (comp >= 0); success = correct and help ==
-      0; T = the learner''s earlier logged answers at the component, from 0, the first 9 kept per learner and component; KC
-      = the simulator''s component; a component kept with >= 10 learners at >= 2 opportunities; iAFM with correlated 2 x 2
-      learner and component random effects, Laplace-approximate ML (iafm.fit_iafm). Off until the next registration (patterns.HARNESS_IAFM)'
-    function: 'patterns.iafm_stats (fit: iafm.stats_from_log, iafm.fit_iafm; on from the next registration, patterns.HARNESS_IAFM
-      = 1)'
-    mismatches: *id005
-  uncertainty:
-    source_se: 95% CI [0.08, 0.22] on the 27-dataset mean 0.15 (median 0.09, skewed); no per-dataset SE printed
-    mc_se: 'unspecified: no model run has computed the key (held out; the harness is off until the next registration)'
-    reference_reliability: 'unspecified: not printed'
-    declared_mismatch: The interval is on a mean over 27 heterogeneous datasets, of ages from grade 4 to college; the harness's
-      value is one simulated cohort's mean over four domains, so a single course's own delta (which varies across datasets
-      far more than the mean does) is scored against an interval for the mean. KC model, instruction timing, opportunity window
-      and estimator differ as listed.
+  wiki:
+    pending: ingest
   age_status: PART
   age_note: 8 of 27 datasets upper elementary (grades 4-6); the rest middle school to college (SI Table S1)
   discriminating:
     value: unspecified
     basis: 'not in out/discrimination.json: no run has computed the key'
-  discriminating_staged:
-    value: 'yes'
-    basis: 'moved (|z| >= 3) by 7 of 28 ablations, discrimination_v2.py Amendment 3 (all arms on current code; ablations on seeds 0-4, base SD on seeds 0-9)'
-    moved_by: 'no_peers +14.2, no_familiarity -10.4, no_help_seeking +5.5, no_item_memory -4.9, no_lesson_attachment -3.4, no_attribution +3.4, no_gaming +3.1'
-    floor: 'passes; planted shift detected (80%, both signs) from 4.0 base SDs; false positives at 0: 0.000'
-    previous: 'unspecified'
-    source: out/discrimination-v2/result-v3.json (discrimination_v2.py Amendment 3, all 28 arms on current code; exploration, spent seeds)
-    status: staged evidence; replaces `discriminating` only when a registration adopts it
   role: held-out
-  role_basis: 'a firm-target candidate adopted as a held-out real test from the next registration; never used to choose
-                anything; registered and graded before any model value for it was read'
+  role_basis: a firm-target candidate adopted as a held-out real test from the next registration; never used to choose anything;
+    registered and graded before any model value for it was read
   effective: next-registration
   staged: 'targets.STAGED_HELDOUT_1: the registration that adopts it moves the band into targets.CORRECTED and sets patterns.HARNESS_IAFM
-            = 1'
+    = 1'
   floor: 'out/audit/iafm-floor.json (iafm.py --floor; criteria F1-F6 pre-registered in iafm.py): synthetic logs in the simulator''s
     shape from a planted iAFM, no model output'
   mapping_basis: Koedinger et al. 2023 main text (Fig. 1; Results; Materials and Methods, 'Datasets', 'Dataset Selection Criteria')
     and SI ('Model notation in R'; Tables S1, S2); reviews/2026-11-05-firm-target-candidates.md C1, C2; iafm.py; patterns.iafm_stats;
     world.attempt's log (world.py, 'help' and 'correct' columns)
-  mapping_record: 'iafm.py docstring (5 Nov 2026)'
-  assumptions:
-  - field: estimand.reliability
-    assumption: 'the estimand is an iAFM parameter fitted to item-level first attempts, not a test score, so the source
-                  prints no test reliability; measurement error in single responses is the Bernoulli residual and the
-                  learner and KC random effects of the mixed model, so attenuation is handled inside the model rather
-                  than corrected afterwards (PROCESS 24)'
-    sensitivity: the parameter's precision is the source's across-dataset 95% CI, which the band is; the harness fits the
-      same mixed model, so the same handling applies on both sides. Recovery of planted values through that model is checked
-      (out/audit/iafm-floor.json, F1-F6 met). If the source's KC models carried more scoring noise than the simulator's, theta
-      would be pulled toward 0 there and not here; that is a declared difference, not a reliability correction
-    recorded: '2026-11-05T03:20:08+00:00'
-    full_text_checked: 'Koedinger et al. 2023 main text (Europe PMC PMC10068755 XML: Fig. 1, Results, Materials and Methods)
-      and SI Appendix (Model notation in R; Tables S1, S2), read in full 5 Nov 2026; neither states a reliability'
+  mapping_record: iafm.py docstring (5 Nov 2026)
   first_outcome_read:
     at: '2026-11-05T10:38:33+00:00'
-    basis: 'git''s earliest committed simulator output carrying the key (an auto-commit of out/patterns-v7k-ee-base-f1-seed0.json
-             and -f1-seed0.json, written by the flight 1 pre-flight spent-seed GO pass with patterns.HARNESS_IAFM = 1);
-             an upper bound. Until then no outcome had been read or computed (harness off). The reliability assumption
-             was recorded earlier (03:20 UTC), so condition 1 holds'
+    basis: git's earliest committed simulator output carrying the key (an auto-commit of out/patterns-v7k-ee-base-f1-seed0.json
+      and -f1-seed0.json, written by the flight 1 pre-flight spent-seed GO pass with patterns.HARNESS_IAFM = 1); an upper
+      bound. Until then no outcome had been read or computed (harness off). The reliability assumption was recorded earlier
+      (03:20 UTC), so condition 1 holds
   active_in: flight 1 pre-flight registration (reviews/2026-11-05-flight1-preflight.md; score_flight1.py, HARNESS_IAFM = 1
     on every run from the spent-seed GO pass on); the band stays in targets.STAGED_HELDOUT_1 until that registration adopts
     it
   provisional: false
+  sealed_fields:
+  - clauses
+  - band
+  - band_rederived
+  - type_basis
+  - source
+  - estimand
+  - harness
+  - uncertainty
+  - discriminating_staged
+  - assumptions
 - key: K55a_near_d
   pattern: K55-a
   band:

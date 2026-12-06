@@ -38,15 +38,15 @@ KPbT_weak_n:
     clause: After a weak (traditional) course the class ends in a near 50/50 mixed state, so the intuitive (naive) weight is near one half.
     grade: hazy
     band_adequacy: adequate
-    basis: 'Traditional post density: expert 0.46, naive 0.50, primary eigenvalue 0.74; text: ''nearly a perfect mix (half to half)''; one dataset (UMd, Saul), recitation type not randomised; no SE or interval printed for any density entry or eigenvalue; university engineering majors on the FCI (record age OFF); the source contrast is Tutorial vs traditional recitations, not whether the teacher knows the misconception; Smith & Wittmann 2008 argue the mixed-context 5-item cluster primes mixed states. Codes N, ID, AGE. Band [.40,.60] excludes a no-change world (pre intuitive (naive) weight 0.68).'
+    basis: 'Traditional post density: expert sealed, naive sealed, primary eigenvalue sealed; text: ''nearly a perfect mix (half to half)''; one dataset (UMd, Saul), recitation type not randomised; no SE or interval printed for any density entry or eigenvalue; university engineering majors on the FCI (record age OFF); the source contrast is Tutorial vs traditional recitations, not whether the teacher knows the misconception; Smith & Wittmann 2008 argue the mixed-context 5-item cluster primes mixed states. Codes N, ID, AGE. Band [sealed,sealed] excludes a no-change world (pre intuitive (naive) weight sealed).'
     read_level: FULL
     source_locator: Bao & Redish 2006, arXiv preprint physics/0207069 sec. V and Table 2 (UMd FCI, 14 classes, 778 students, 5 force-motion items), Traditional Post column and text after Fig. 6
     blind: true
   size:
-    clause: The intuitive (naive) weight at year end in weak-course classes lies in .40-.60.
+    clause: The intuitive (naive) weight at year end in weak-course classes lies in sealed-sealed.
     grade: hazy
     band_adequacy: adequate
-    basis: Point value 0.50 only, no interval; one dataset (UMd, Saul), recitation type not randomised; no SE or interval printed for any density entry or eigenvalue; university engineering majors on the FCI (record age OFF); the source contrast is Tutorial vs traditional recitations, not whether the teacher knows the misconception; Smith & Wittmann 2008 argue the mixed-context 5-item cluster primes mixed states. Codes N, ID, AGE.
+    basis: Point value sealed only, no interval; one dataset (UMd, Saul), recitation type not randomised; no SE or interval printed for any density entry or eigenvalue; university engineering majors on the FCI (record age OFF); the source contrast is Tutorial vs traditional recitations, not whether the teacher knows the misconception; Smith & Wittmann 2008 argue the mixed-context 5-item cluster primes mixed states. Codes N, ID, AGE.
     read_level: FULL
     source_locator: Bao & Redish 2006, arXiv preprint physics/0207069 sec. V and Table 2 (UMd FCI, 14 classes, 778 students, 5 force-motion items), Traditional Post density matrix
     blind: true
@@ -106,15 +106,15 @@ KPb_weak_n:
     clause: After a weak (traditional) course the class ends in a near 50/50 mixed state, so the intuitive (naive) weight is near one half.
     grade: hazy
     band_adequacy: adequate
-    basis: 'Traditional post density: expert 0.46, naive 0.50, primary eigenvalue 0.74; text: ''nearly a perfect mix (half to half)''; one dataset (UMd, Saul), recitation type not randomised; no SE or interval printed for any density entry or eigenvalue; university engineering majors on the FCI (record age OFF); the source contrast is Tutorial vs traditional recitations, not whether the teacher knows the misconception; Smith & Wittmann 2008 argue the mixed-context 5-item cluster primes mixed states. Codes N, ID, AGE. Band [.40,.60] excludes a no-change world (pre intuitive (naive) weight 0.68). (list gives no citation for this key; graded against the KP-b pattern source)'
+    basis: 'Traditional post density: expert sealed, naive sealed, primary eigenvalue sealed; text: ''nearly a perfect mix (half to half)''; one dataset (UMd, Saul), recitation type not randomised; no SE or interval printed for any density entry or eigenvalue; university engineering majors on the FCI (record age OFF); the source contrast is Tutorial vs traditional recitations, not whether the teacher knows the misconception; Smith & Wittmann 2008 argue the mixed-context 5-item cluster primes mixed states. Codes N, ID, AGE. Band [sealed,sealed] excludes a no-change world (pre intuitive (naive) weight sealed). (list gives no citation for this key; graded against the KP-b pattern source)'
     read_level: FULL
     source_locator: Bao & Redish 2006, arXiv preprint physics/0207069 sec. V and Table 2 (UMd FCI, 14 classes, 778 students, 5 force-motion items), Traditional Post column and text after Fig. 6
     blind: true
   size:
-    clause: The intuitive (naive) weight at year end in weak-course classes lies in .40-.60.
+    clause: The intuitive (naive) weight at year end in weak-course classes lies in sealed-sealed.
     grade: hazy
     band_adequacy: adequate
-    basis: Point value 0.50 only, no interval; one dataset (UMd, Saul), recitation type not randomised; no SE or interval printed for any density entry or eigenvalue; university engineering majors on the FCI (record age OFF); the source contrast is Tutorial vs traditional recitations, not whether the teacher knows the misconception; Smith & Wittmann 2008 argue the mixed-context 5-item cluster primes mixed states. Codes N, ID, AGE. (list gives no citation for this key; graded against the KP-b pattern source)
+    basis: Point value sealed only, no interval; one dataset (UMd, Saul), recitation type not randomised; no SE or interval printed for any density entry or eigenvalue; university engineering majors on the FCI (record age OFF); the source contrast is Tutorial vs traditional recitations, not whether the teacher knows the misconception; Smith & Wittmann 2008 argue the mixed-context 5-item cluster primes mixed states. Codes N, ID, AGE. (list gives no citation for this key; graded against the KP-b pattern source)
     read_level: FULL
     source_locator: Bao & Redish 2006, arXiv preprint physics/0207069 sec. V and Table 2 (UMd FCI, 14 classes, 778 students, 5 force-motion items), Traditional Post density matrix
     blind: true
@@ -225,15 +225,15 @@ LE_d:
     clause: Retrieval practice yields transfer relative to re-exposure.
     grade: soft
     band_adequacy: adequate
-    basis: Random-effects d = 0.40, 95% CI [0.31, 0.50], 192 effects, 122 experiments, N = 10,382; but PET-PEESE and selection-model intercepts 'substantially reduced, often indicating no positive transfer when none of the moderators are present'; samples mostly adults/undergraduates, ages pooled; delays pooled (target is 7 days). Codes AGE (pooled). Band excludes 0. List gives no citation; graded against the LE pattern source.
+    basis: Random-effects d = sealed, sealed CI [sealed, sealed], 192 effects, 122 experiments, N = 10,382; but PET-PEESE and selection-model intercepts 'substantially reduced, often indicating no positive transfer when none of the moderators are present'; samples mostly adults/undergraduates, ages pooled; delays pooled (target is 7 days). Codes AGE (pooled). Band excludes sealed List gives no citation; graded against the LE pattern source.
     read_level: ABSTRACT
     source_locator: Pan & Rickard 2018, Psychol Bull 144(7):710-756, PubMed abstract PMID 29733621
     blind: true
   size:
-    clause: Transfer effect of retrieval practice vs re-exposure is d .25-.55.
+    clause: Transfer effect of retrieval practice vs re-exposure is d sealed-sealed.
     grade: soft
     band_adequacy: adequate
-    basis: Printed interval [0.31, 0.50] lies inside the band, but it is the uncorrected mean; bias-corrected intercepts are substantially lower and no corrected overall mean is in the abstract; ages and delays pooled. Codes AGE; magnitude less secure than direction.
+    basis: Printed interval [sealed, sealed] lies inside the band, but it is the uncorrected mean; bias-corrected intercepts are substantially lower and no corrected overall mean is in the abstract; ages and delays pooled. Codes AGE; magnitude less secure than direction.
     read_level: ABSTRACT
     source_locator: Pan & Rickard 2018, Psychol Bull 144(7):710-756, PubMed abstract PMID 29733621
     blind: true
@@ -267,10 +267,10 @@ M1_neither_gain:
     clause: Pairs where neither member was initially right gain on an isomorphic item answered alone after discussion.
     grade: hazy
     band_adequacy: admits-null
-    basis: 'Abstract: ''peer discussion enhances understanding, even when none of the students in a discussion group originally knows the correct answer''; the numbers (52% -> 68% -> 73% isomorphic; hard 16% -> 32% -> 54%) are secondary (blog summary); no group-level statistic for no-knower groups in what was read; the comparison is within students (Q1 vs isomorphic Q2), with no no-discussion control classes as the target statistic uses; one university genetics course. Codes ID, N, AGE. Band (1e-9, inf) admits a null world. List gives no citation; graded against the M1 pattern source.'
+    basis: 'Abstract: ''peer discussion enhances understanding, even when none of the students in a discussion group originally knows the correct answer''; the numbers (sealed -> sealed -> sealed isomorphic; hard sealed -> sealed -> sealed) are secondary (blog summary); no group-level statistic for no-knower groups in what was read; the comparison is within students (Q1 vs isomorphic Q2), with no no-discussion control classes as the target statistic uses; one university genetics course. Codes ID, N, AGE. Band (sealed, inf) admits a null world. List gives no citation; graded against the M1 pattern source.'
     read_level: SECONDARY
-    source_locator: 'Smith et al. 2009 Science 323:122-124, abstract as quoted in a literature note 2.2 (lines 156-161)
-                      and J1-multiagent-models.md 4.5 (lines 290-300)'
+    source_locator: 'Smith et al. 2009 Science 323:122-124, abstract as quoted in a literature note sealed (lines 156-161)
+                      and J1-multiagent-models.md sealed (lines 290-300)'
     blind: true
 M1_switch_rw:
   dir:
@@ -337,15 +337,15 @@ M3_wrong_hub:
     clause: A central source on the wrong side raises group error.
     grade: hazy
     band_adequacy: adequate
-    basis: 'Centralized, hub opposite truth: mean and median became less accurate, n = 13 trials, P < 0.01 for both. 1,360 online adults making numeric estimates in 40-person networks; the target is a class''s share wrong on a trap item, a different estimand (continuous estimation error vs share wrong) and population. Codes AGE, ID. List gives no citation; graded against the M3 pattern source.'
+    basis: 'Centralized, hub opposite truth: mean and median became less accurate, n = 13 trials, P < sealed for both. 1,360 online adults making numeric estimates in 40-person networks; the target is a class''s share wrong on a trap item, a different estimand (continuous estimation error vs share wrong) and population. Codes AGE, ID. List gives no citation; graded against the M3 pattern source.'
     read_level: FULL
     source_locator: Becker, Brackbill & Centola 2017 PNAS 114(26), PMC5495222 full text, Results (decentralized and centralized networks) and Fig. 1
     blind: true
   size:
-    clause: Increase in share wrong with a wrong central source is +.10 to +.60.
+    clause: Increase in share wrong with a wrong central source is sealed to sealed.
     grade: hazy
     band_adequacy: adequate
-    basis: Mean error +19%, median +32%; no printed interval on the percentage. 1,360 online adults making numeric estimates in 40-person networks; the target is a class's share wrong on a trap item, a different estimand (continuous estimation error vs share wrong) and population. Codes AGE, ID.
+    basis: Mean error sealed, median sealed; no printed interval on the percentage. 1,360 online adults making numeric estimates in 40-person networks; the target is a class's share wrong on a trap item, a different estimand (continuous estimation error vs share wrong) and population. Codes AGE, ID.
     read_level: FULL
     source_locator: Becker, Brackbill & Centola 2017 PNAS 114(26), PMC5495222 full text, Results (decentralized and centralized networks) and Fig. 1
     blind: true
@@ -354,12 +354,12 @@ M4_downhill:
     clause: Help flows from higher to lower achievers.
     grade: hazy
     band_adequacy: adequate
-    basis: '2016 abstract: ''lower academic achievers indicated that they received help from their higher achieving peers'' (SAOM effect, N = 840, 40 classes, 3 waves); no share of ties printed; Dutch early adolescents. Codes QUAL, AGE. A no-direction world (.50) is excluded by the band. List gives no citation; graded against the M4 pattern source.'
+    basis: '2016 abstract: ''lower academic achievers indicated that they received help from their higher achieving peers'' (SAOM effect, N = 840, 40 classes, 3 waves); no share of ties printed; Dutch early adolescents. Codes QUAL, AGE. A no-direction world (sealed) is excluded by the band. List gives no citation; graded against the M4 pattern source.'
     read_level: SECONDARY
-    source_locator: van Rijsewijk et al. 2016 Dev Psych 52(6):894-908 abstract via J1-multiagent-models.md 4.7 (lines 314-323)
+    source_locator: van Rijsewijk et al. 2016 Dev Psych 52(6):894-908 abstract via J1-multiagent-models.md sealed (lines 314-323)
     blind: true
   size:
-    clause: Share of help flowing from higher to lower achievers is at least .60.
+    clause: Share of help flowing from higher to lower achievers is at least sealed.
     grade: hazy
     band_adequacy: adequate
     basis: No quantity printed in what was read. Codes QUAL, AGE.

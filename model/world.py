@@ -1072,9 +1072,9 @@ G9_R102 = 1  # release base (D0006); world default since row 404 (D0026); 0 = of
 G9_R102_AR, G9_R102_AS = 159.62183336038407, 0.0625  # G9_R102_AS: release base (D0006, D0026); was 0.5
 # Row 101 (diag/row101_disc_fit.py; NOT REGISTERED; 0 = off = SIM_MAX and DISC_G above). On (1): similarity U(0,
 # R101_SIM_MAX), discrimination growth R101_DISC_G per uncued choice: a CALIBRATION on spent seeds to B5 (Taylor & Rohrer
-# 2010, d 1.21) on the H1 + row 102 base: B5 g +.156 -> +.887 (z -2.22 -> -.67), no target away, BUT IL1_d1
-# .382 -> 1.568 (band .20-.70) and B6_novice PASS -> FAIL. LEAVE OFF: B5 and IL1_d1 conflict on these constants (every
-# setting read that raises B5 puts IL1_d1 above its band; fix-queue row 227). SIM_MAX 2.0 is the top of its range.
+# 2010, d 1.21) on the H1 + row 102 base: B5 g [sealed] -> [sealed] (z [sealed] -> [sealed]), no target away, BUT IL1_d1
+# [sealed] -> [sealed] (band [sealed]-[sealed]) and B6_novice PASS -> FAIL. LEAVE OFF: B5 and IL1_d1 conflict on these constants (every
+# setting read that raises B5 puts IL1_d1 above its band; fix-queue row 227). SIM_MAX [sealed] is the top of its range.
 R101 = 0
 R101_SIM_MAX, R101_DISC_G = 2.0, 1.28
 # Rows 55 (diag/vbc_55_57.py; NOT REGISTERED, 0 = off = HEAD): a worked example. 1: an assisted short attempt's gain

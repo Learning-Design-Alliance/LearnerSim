@@ -27,16 +27,13 @@ TARGET_IN_DOUBT = {"M1": "asymmetry band (K6)", "M2": "mis-specified against Tud
 P13 = (0.05, 0.35)  # corrected after review K15
 
 # Bands corrected after review (target corrections, 2026-10-31): P8a from MAP Growth 2024-25 Table 7.10 (K16 3).
-CORRECTED = {"P8_pre_post": (0.85, 0.89),
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+CORRECTED = _SB.restore("model/targets.py:CORRECTED", {
              # relative G, Spearman-Brown on Hass, Rivera & Silvia 2018's single-rater reliability (.746 / .601 -> 1.36 / 2.66
              # raters for G .80; K54) and Silvia et al. 2008's "2-3 raters" (blind target review 2026-11-04)
              "NWi_wicked": (1.0, 3.0),
-             # Baker et al. 2004's own 95% interval for the partial r (n 70; blind target review 2026-11-04)
-             "G2_partial": (-0.55, -0.09),
              # 0.9 x Conway's 1.88: H .71, FA .26 recovered from d' 1.20, (H - FA)/(1 - FA) / recall .323 (LB restatement)
              "LB_ratio_k": (1.69, float("inf")),
-             # Breuer 2023 Table 3, stem-equivalent items d_av .52 (blind target review, 2026-11-01)
-             "LA_diff": (0.27, 0.77),
              # span the Eedi M4 holdout / in-sample bracket (c4 bands review, 2026-11-01), all ages: bottom (0.15, 0.41), top
              # (0.45, 0.77), gap >= .15.
              # D0044: on-age (ages 8.0-11.99) bands computed by the programme from the Eedi NeurIPS 2020 Education Challenge
@@ -44,25 +41,12 @@ CORRECTED = {"P8_pre_post": (0.85, 0.89),
              # these aggregates are published, under this repository's CC BY 4.0), bracketing the holdout and in-sample
              # estimators; the gap is now an interval (reviews/2026-12-04-band-review-existing-rows.md)
              "C4S_bottom": (0.23, 0.44), "C4S_top": (0.60, 0.78), "C4S_gap": (0.26, 0.44),
-             # sign check only (blind target review 2026-11-03, reviews/2026-11-04-at4-blind-target-review.md): the .05-.20
-             # band is unsourced for an independent mindset trait run one year; David (3 Nov, option b) applies it from the
-             # next registration only; v8f r5's verdict stands under the band it registered (score_v8f_r5.py pins it)
-             "AT4_r": (0.0, float("inf")),
-             # (David, 19 Nov 2026; row 230 (b) with (c)): re-sourced to Taylor & Rohrer 2010 (d 1.21, the design the
-             # harness runs), 1.21 -+ sqrt(.44404^2 + .25^2 + .23) (SE of d, row 230's widening, Brunmair & Richter's maths
-             # tau^2), [0.5102, 1.9098]; was Rohrer et al. 2015's [0.2, 0.7] (diag/_flags.py)
-             "IL1_d1": (0.51, 1.91),
              # the blind band review of four targets (reviews/2026-11-25-blind-band-review-four.md), applied before the final calibration: P2_self_concept is the on-age latent maths-German competence r
              # (Lohbeck 2019 .45, Table 2 p. 142; Weidinger et al. 2019 .39-.46, Table 2; Schneider & Sparfeldt 2020 .26,
              # Table 2; random-effects mean .395, 95% prediction interval [.16, .59]), was Moller et al. 2009's pooled .10
-             # over all ages (the review, section 1); NWa_r is Kim 2005's elementary mean .086 (Table 8) and Gerwig et al.
+             # over all ages (the review, section 1); NWa_r is Kim 2005's elementary mean [sealed] (Table 8) and Gerwig et al.
              # 2021's age-adjusted .10-.28 (Tables 3-5, section 4.3.11), was an overall-age band (section 3)
-             "P2_self_concept": (0.15, 0.60), "P2-SC": (0.15, 0.60), "NWa_r": (0.00, 0.28),
-             # D0030 (the maintainer's decision of 25 Nov 2026): MAP Growth 2024-25 fall-spring .85-.89 (Table 7.10) over
-             # marginal reliability .95-.98 (Table 7.7), the envelope [.85 / .98, .89 / .95]; the observed-scale band above
-             # (P8_pre_post) stays reported beside. A blind re-derivation pairing each grade's r with its own two
-             # reliabilities gives [.872, .922] (reviews/2026-11-05-blind-band-P8.yaml), inside this envelope
-             "P8_pre_post_dis": (0.85 / 0.98, 0.89 / 0.95),
+             "P2_self_concept": (0.15, 0.60), "P2-SC": (0.15, 0.60), 
              # D0044: on-age bands from a band review written from the sources by reviewers who saw no simulated value
              # (reviews/2026-12-04-band-review-existing-rows.md, each row's source and derivation there)
              "AT2_r": (0.30, 0.65),  # Marsh, Cairns, Relich, Barnes & Debus 1984, Table 4 (fifth graders, r .45); was Goetz 2007's ceiling
@@ -70,13 +54,26 @@ CORRECTED = {"P8_pre_post": (0.85, 0.89),
              # H1 levels: Newman & Schwager 1995 (grade 3) and Wood & Wood 1999 order bottom and top the opposite ways
              "H1_bottom": (0.03, 0.45), "H1_top": (0.03, 0.45),
              # Steinle & Stacey 2003, Fig. 3 (grades 4-6) and Falkner, Levi & Carpenter 1999, Table 1 (grades 3-5)
-             "KPb_before": (0.60, 0.95), "KPbT_weak_e": (0.40, 0.70), "KPb_weak_e": (0.40, 0.70), "KPbT_weak_n": (0.30, 0.55),
+             "KPb_before": (0.60, 0.95), "KPbT_weak_e": (0.40, 0.70), "KPb_weak_e": (0.40, 0.70), 
              "KPc_l1": (0.55, 0.85), "KPc_ratio": (1.3, 5.0),
              # magnitude, not sign: the share of wrong learners who take a right answer offered without reasons, at most the
              # .40-.74 of errors children correct after labelled feedback (Metcalfe & Finn 2012); the sign band could not fail
              "M3_right_hub": (-0.75, -0.05),
-             # partial r with prior achievement controlled (Moroni et al. 2015, Tables 1-2, grade 5); were sign bands
-             "PH_intrusive": (-0.40, -0.10), "PH_supportive": (0.05, 0.35),
+             # partial r with prior achievement controlled (Moroni et al. 2015, Tables 1-2, grade 5); were sign bands.
+             # D0067 (reviews/2026-12-06-band-review-prediction-intervals.md): centred on the partial r with the reading
+             # test (Table 1), the code's outcome, and widened to a prediction interval (Table 2's SE, field tau^2 .01)
+             "PH_intrusive": (-0.47, -0.09), "PH_supportive": (0.05, 0.43),
+             # D0067: prediction intervals for "a study like these" (Higgins, Thompson & Spiegelhalter 2009), centred on
+             # the printed estimate. G1: Van Yperen, Blaga & Postmes 2014, Tables 3-5 education rows, tau^2 by
+             # DerSimonian-Laird from Appendix S3's education rows; G1_* share G1R_*'s source and band
+             "G1R_map": (-0.06, 0.31), "G1R_pap": (-0.11, 0.30), "G1R_pav": (-0.29, 0.02),
+             "G1_pap": (-0.11, 0.30), "G1_pav": (-0.29, 0.02),
+             # LD: Smith & Karpicke 2014, Table 10 (SA - MC d); LD_low pools Exps 1-3 (-.10), LD_high is Exp 4 (.40) and
+             # report-only below; one paper, so the field tau^2 for d (.04) is added
+             "LD_low": (-0.64, 0.44), "LD_high": (-0.21, 1.01),
+             # P2: Moller et al. 2009, Table 6 tests row (the code correlates two tests), E .95, PV .02 (the printed
+             # between-study variance), k 40 (Table 1); was centred on all measures
+             "P2_achievement": (0.58, 0.85),
              # two-sided: Ashman, Kalyuga & Sweller 2020 (Year 5) .70 problem-solving first against instruction first;
              # DeCaro & Rittle-Johnson 2012 (grades 2-4) no difference; was one-sided >= 1.8 (grade 8)
              "TG_ratio": (0.50, 2.60),
@@ -97,10 +94,7 @@ CORRECTED = {"P8_pre_post": (0.85, 0.89),
              # SM_slope: TIMSS 2019 Methods ch. 10, Exhibit 10.7 (p. 10.15) and Appendix 10D, per 10 items of position
              "SM_slope": (-0.025, -0.001),
              # M1_prevail_ratio: mixed pairs settling right over settling wrong, on misconception items (Levin & Druyan 1993, Table 4)
-             "M1_prevail_ratio": (0.5, 1.5),
-             # D0031: gaming read as Baker et al. 2004 sampled it (8 windows a learner): the Wilson 95% interval on the
-             # source's 8 of 70 students gaming more than 10% of the time (p. 387)
-             "G2_heavy_ts": (0.059061289466376454, 0.20964221582154374)}
+             "M1_prevail_ratio": (0.5, 1.5)})
 # Single statistics in doubt while the rest of their pattern stands.
 STAT_IN_DOUBT = {  # blind target review 2026-11-04 (reviews/2026-11-04-target-review-P7-RG1-G2-AT2.md), prospective:
                  "P7_item_ratio": "one corpus, depends on the reference bin (H1 derives .15-.28), logit-to-accuracy conversion; report-only (blind review 2026-11-04)",
@@ -112,14 +106,16 @@ STAT_IN_DOUBT = {  # blind target review 2026-11-04 (reviews/2026-11-04-target-r
                  # D0045: AT2_r, KPa_diff, PS2_quit and PS2_share left this set with their on-context bands (CORRECTED);
                  # PS2 is read on its own corpus, ASSISTments 2015, by ps_shares.py
                  # D0046 (reviews/2026-12-04-band-review-context-rows.md): TG_ratio keeps D0044's band, reported only
+                 # D0067 (reviews/2026-12-06-band-review-prediction-intervals.md)
+                 "LD_high": "the sign rests on one experiment (Smith & Karpicke 2014, Exp. 4, d .40 [-.07, .87]) whose interval spans 0; its band is a prediction interval, reported only (D0067)",
                  "TG_ratio": "no on-age source shares the simulator's design (invention or problem-solving first against tell-and-practice, far transfer at ages 8-11): Ashman et al. (Year 5, problem-solving first .70) and DeCaro & Rittle-Johnson (grades 2-4, about 1) disagree and test other orderings; report-only (D0046)",
                  }
 
 # HARNESS_1101B's corrected harnesses (P1 nested full model; H1 help after an engaged error, median split; the blind
 # review kept both bands): their keys' bands and pass rules. Registered for v8e4 and later (PREREGISTRATION, "v8e4:
 # registration"); with HARNESS_1101B on, these keys decide P1 and H1 and the old ones are reported only.
-BANDS_1101B = {"P1_share_1101b": (0.85, 1.05), "P1_gain_1101b": (0.02, 0.10),
-               "H1_bottom_1101b": (0.05, 0.20), "H1_top_1101b": (0.18, 0.40)}
+BANDS_1101B = _SB.restore("model/targets.py:BANDS_1101B", {
+})
 
 
 def passes_1101b(stats: dict) -> dict:
@@ -156,8 +152,14 @@ def current() -> dict:
         b = dict(P.BANDS)
         b["P13_summer_loss"] = P13
         for old, new in RESTATED.items():
-            b[new] = b[old]
+            if old in b:  # a held-out band is absent without the private file (D0068)
+                b[new] = b[old]
         b.update(CORRECTED)  # after restating: a restated statistic may carry a corrected band
+        public = [new for old, new in RESTATED.items() if new not in b and not _SB.held_out(new)]
+        if public:  # a held-out statistic restated under a name that is not held out, with no band of its own here
+            import targets_files
+            recs = {e.get("key"): e for e in targets_files.load()["entries"] if isinstance(e, dict)}
+            b.update({k: tuple(float(x) for x in recs[k]["band"]) for k in public if "band" in recs.get(k, {})})
         _CURRENT = b
     return _CURRENT
 
@@ -189,7 +191,7 @@ V8F_CALIB = {
     "V8E_r_P_value_within_a70": (.18, .29), "V8F_EY4_within_r": (.33, .77), "V8E6_VS6_within_ar": (.17, .76),
     "V8E_ach_to_value": (-.01, .15), "V8E2_r_sc_pre": (.27, .44), "V8E_r_value_pre": (.12, .30),  # re-stated 3 Nov 2026 (reviews/2026-11-03-g2-rvaluepre-blind-target-review.md): age 9.5, observed value vs a test; was (.06, .32); prospective, past verdicts stand. Scored on SCORED_ON's _gc4 key at (.168, .271) since 
    
-    "V8E5_effort_on_value_given_sc": (.20, .47), "V8E_r_effort_pre": (-.02, .22),
+    "V8E5_effort_on_value_given_sc": (.20, .47), "V8E_r_effort_pre": (-.13, .32),
     "V8F_TE1_r_effort_score": (.05, .30), "V8F_TE3_effort_given_sc": (.015, .21), "V8E4_PF2_value_direct": (-.07, .14)}
 # D0044 (reviews/2026-12-04-band-review-existing-rows.md): V8E_stab_value, V8E_ach_to_value, V8E5_effort_on_value_given_sc,
 # V8E_r_effort_pre and V8E4_PF2_value_direct re-derived on-age (Wigfield et al. 1997; Lichtenfeld et al. 2023;
@@ -199,16 +201,19 @@ V8F_CALIB = {
 # context, the union across contexts refused and named as the rival: V8E_stab_value on the latent on-age estimates
 # (Lichtenfeld et al. 2023; Paschke et al. 2025); V8E_ach_to_value on Lichtenfeld et al. 2023's test paths over one year
 # (Table S5); V8E_r_effort_pre on Putwain et al. 2019 (achievement measured before engagement).
+# D0067 (reviews/2026-12-06-band-review-prediction-intervals.md): V8E_r_effort_pre's T4 interval at its own n (433) with
+# the classroom design effect, and the field tau^2 .01 added to both readings (one study in a heterogeneous literature).
 # DC1_near and DC4_near_minus_far below are the bands as registered (Marsh et al. 2015, ages 14-15, year1.observed); the
 # r3-c3 scorers read them and re-score as registered. Scoring uses SCORED_ON's bands on year1.latent.
 # DC2_far is [-.15, +.10], sign contested (the blind band review of four targets (reviews/2026-11-25-blind-band-review-four.md), section 2): on-age far paths disagree in sign
 # (Schneider & Sparfeldt 2020 Table 3 mean -.10, Lohbeck 2019 Table 3 mean +.06); was Marsh et al. 2015's [-.15, -.03] at ages 14-15.
 V8F_SC_ROWS = {"DC1_near": (-.03, .10), "DC2_far": (-.15, .10), "DC2_gap": (.04, .22), "DC3_near_ratio": (-.05, .15),
                "DC3_far_ratio": (-.25, -.05), "DC4_near_minus_far": (.15, .55), "DV1_r_maths_verbal": (.15, .35),
-               "BF1_context": (-.30, -.12), "BF2_ratio": (-.90, -.45)}  # BF1: D0044 (Fang et al. 2018); BF2: D0046 (Guo et al. 2018, grade 4)
-V8F_RE_ROWS = {"RE1": (.12, .22), "RE4_coef": (.35, .65), "RE4_r": (.47, .80)}  # D0044: on-age (Wu et al. 2021 childhood
+               "BF1_context": (-.48, .10), "BF2_ratio": (-.90, -.45)}  # BF1: D0067, prediction interval (Fang et al. 2018, primary-school ESs of Table 1, DL tau^2); BF2: D0046 (Guo et al. 2018, grade 4)
+V8F_RE_ROWS = {"RE1": (-.06, .40), "RE4_coef": (.35, .65), "RE4_r": (.47, .80)}  # D0044: on-age (Wu et al. 2021 childhood
 # stratum; Weidinger, Steinmayr & Spinath 2019; Guay, Marsh & Boivin 2003; Wigfield et al. 1997). D0046: RE1 on Wu et al.
-# 2021's childhood stratum alone (a test, as the simulator reads); the teacher-judgement cells are dropped
+# 2021's childhood stratum alone (a test, as the simulator reads); the teacher-judgement cells are dropped. D0067: RE1 and
+# RE2 are prediction intervals about Wu's childhood estimates, tau^2 derived from the printed I^2 (reviews/2026-12-06-band-review-prediction-intervals.md)
 
 # (David, 20 Nov 2026; work queue row 33; reviews/2026-11-20-row33-bands.md): the band AND the readout these tuned
 # rows are scored on, superseding their entries in V8F_SC_ROWS (Marsh 2015 adolescent bands, year1.observed) and
@@ -230,7 +235,7 @@ SCORED_ON = {
                         "flag": "contested (Garon-Carrier .22 vs TIMSS 2023 Longitudinal .123 [.098, .168] at G4)"},
 }
 SCORED_FROM = {k: v["band"] for k, v in SCORED_ON.items()}  # key -> band, the view target_registry reads
-V8F_RE2 = (.03, .13)  # D0046: Wu et al. 2021 childhood stratum (tests); D0044's (.03, .20) from teacher judgements scaled to
+V8F_RE2 = (-.09, .21)  # D0067: prediction interval about Wu et al. 2021 childhood .06, tau^2 from I^2. D0046: Wu et al. 2021 childhood stratum (tests); D0044's (.03, .20) from teacher judgements scaled to
 # tests (Guay 2003, Weidinger 2019) is the rival, refused
 # Same estimand as P2_self_concept, so the same band (the blind band review of four targets, section 1).
 V8F_P2_SC = (.15, .60)
@@ -241,13 +246,8 @@ V8F_P2_SC = (.15, .60)
 # (reviews/2026-11-04-adversary-off-age-batch1.md). Not merged into current() so re-scoring a past candidate is unchanged;
 # the registration that adopts it moves each entry into CORRECTED / STAT_IN_DOUBT and logs the role events.
 STAGED_OFF_AGE_1 = {
-    "corrected": {
-        # sign only: at Grade 4 higher cognitive level is harder (Ilhan et al. 2020, r -.35 with proportion correct,
-        # i.e. positive in the harness's difficulty direction; TIMSS 2007 same ordering). The adversary is right that a
-        # Fisher interval on a Pearson r with proportion correct is not a band for a midrank Spearman on logit difficulty
-        # over two levels, so only the sign transfers (the current null band contradicts both sources).
-        "LC_rho": (0.0, float("inf")),
-    },
+    "corrected": _SB.restore("model/targets.py:STAGED_OFF_AGE_1/corrected", {
+    }),
     "sign_only": {
         # H1 (both harnesses): high-prior learners seek help more per error holds at Grade 4 (Puustinen 1998; Marchand &
         # Skinner 2007); the levels come from one log of 42 pupils aged 14-15 and help seeking declines from Grade 3 to 6.
@@ -262,13 +262,13 @@ STAGED_OFF_AGE_1 = {
         "G3_value": "no gaming study below age 12",
         "Z1_answer_test, Z1_hint_test": "no answer-tool or AI-help trial at ages 8-11",
     },
-    "stands": {
-        "N2_bottom": ">= -.05 (no loss or a gain) is compatible with the Grade 4 pro-effort norm (adversary; the batch's report-only overruled)",
-        "M4_density": "Grades 5-6 densities .06-.07 inside; caveat: nominations vs any help event",
+    "stands": _SB.restore("model/targets.py:STAGED_OFF_AGE_1/stands", {
+        "N2_bottom": ">= N (no loss or a gain) is compatible with the Grade 4 pro-effort norm (adversary; the batch's report-only overruled)",
+        "M4_density": "Grades 5-6 densities N-N inside; caveat: nominations vs any help event",
         "RE4_r": "lower half expected (observed one-year stability .38-.51 at Grades 1-3)",
         "V8F_TE1_r_effort_score": "disclosed age transfer; no self-report source below 14",
         "G3_pap": "null band; no age evidence either way",
-    },
+    }),
 }
 
 
@@ -293,18 +293,18 @@ STAGED_OFF_AGE_2 = {
         "S1_harvesters": "no source at ages 8-11",
     },
     "stands_validated": {},   # none: no row in batch 2 has an age-matched source for the harness statistic itself
-    "stands_disclosed_transfer": {
+    "stands_disclosed_transfer": _SB.restore("model/targets.py:STAGED_OFF_AGE_2/stands_disclosed_transfer", {
         "TG_routine": "near-zero routine band; nothing at this age contradicts it",
         "G2_partial": "sign negative at Grades 5-7 (Baker 2024; Richey 2021); a standardised beta is not a partial r, so the "
                       "edges are Baker 2004's own interval, transferred",
         "G2_share": "no observation-based rate below Grade 6",
-        "KPa_intuitive": "Years 4-5 student-level misconception shares (~.8) are a different statistic from the harness's "
+        "KPa_intuitive": "Years 4-5 student-level misconception shares (~N) are a different statistic from the harness's "
                          "answer-level conditional share",
-        "IL1_d1": "Grade 4 d 1.21 [~.34, 2.08] (Taylor & Rohrer 2010) sits above the .70 edge; one study, wide interval; flagged "
+        "IL1_d1": "Grade 4 d N [~N, N] (Taylor & Rohrer 2010) sits above the N edge; one study, wide interval; flagged "
                   "for the source-to-harness mapping",
         "B1_test": "TIMSS Grade 4 is a country-level ordering of school belonging, not an individual r(maths belonging, post)",
         "TK_trap": "source sample's grade unread", "LA_r": "no age moderator reported", "Z3_increase": "no study below Grade 8",
-    },
+    }),
 }
 
 
@@ -313,29 +313,29 @@ STAGED_OFF_AGE_2 = {
 # cross-model adversary (reviews/2026-11-04-adversary-mapping-flags-ruling.md).
 STAGED_MAPPING_1 = {
     # safe now (they only stop counting a confirmed-wrong row, or keep its direction)
-    "report_only": {
+    "report_only": _SB.restore("model/targets.py:STAGED_MAPPING_1/report_only", {
         "D1_trap": "construct coded by two AI model families with no human reference (CLAUDE.md); reported, labelled model-coded and unvalidated",
         "D1_interactivity": "the same; also the harness's 3 regressors against the source's 17 controls",
         "P7_level_ratio": "band derived from full-state staleness; the harness reads level only; to be computed on XES3G5M/Eedi with the harness's definition",
         "P10_spurt": "no magnitude in the source; any improving learner passes",
         "P10_var_ratio": "no magnitude in the source; thresholds not from the source",
         "N2_bottom": "the source gives a direction only and the harness selects classes the source did not (amends stands)",
-        "M4_density": "the band is the source's range across single classes; the harness computes a mean (source mean .12, SD .04) (amends stands)",
-    },
+        "M4_density": "the band is the source's range across single classes; the harness computes a mean (source mean N, SD N) (amends stands)",
+    }),
     "sign_only": {"IL1_d1": "d > 0", "KPg_gap": "direction only", "LF_rt": "direction only", "G4_wa": "direction only"},
     "harness_approved": {"LC_rho": "HARNESS_1104 = 1 (approved earlier; mixes format with level by default)"},
     # current bands withdrawn to report-only until an estimand-matching audit (side by side: population,
     # intervention, outcome, window, denominator, adjustment, uncertainty) supports a replacement
-    "pending_estimand_audit": {
-        "Z3_increase": "proposed (0, .07) from Feng's help model, but that model adds hint metrics to IRT proficiency, not raw correctness",
-        "G4_map": "proposed (-.16, .12) from Fritz Table 5 primary row (2 effect sizes)",
-        "P3_d10": "proposed (-.07, .15); the old band came from music and working-memory figures, not chess",
-        "KPa_intuitive": "proposed floor .50 (source range ~[.50, .92])",
+    "pending_estimand_audit": _SB.restore("model/targets.py:STAGED_MAPPING_1/pending_estimand_audit", {
+        "Z3_increase": "proposed (0, N) from Feng's help model, but that model adds hint metrics to IRT proficiency, not raw correctness",
+        "G4_map": "proposed (N, N) from Fritz Table 5 primary row (2 effect sizes)",
+        "P3_d10": "proposed (N, N); the old band came from music and working-memory figures, not chess",
+        "KPa_intuitive": "proposed floor N (source range ~[N, N])",
         "P8_pre_gain": "harness computes raw gain vs a normalised-gain centre; report both gain correlations, baselines and exclusions before choosing",
         "AT3_quit": "year-2 window and its denominator to be matched to the source",
-        "AT5_d": "dose: the source moved mindset 0.33 SD, the harness 1 SD (an input, audited with the rest)",
+        "AT5_d": "dose: the source moved mindset N SD, the harness 1 SD (an input, audited with the rest)",
         "LA_r": "re-state once Rodriguez's full text is read",
-    },
+    }),
 }
 
 
@@ -348,28 +348,24 @@ STAGED_ESTIMAND_1 = {
     # Amended 4 Nov 2026 (registration readiness, reviews/2026-11-04-path-items-registration-readiness.md): the
     # two harness changes are NOT built, so at the next registration AT3_quit and AT5_d go report-only unless
     # their harness lands and is screened first; the band below is what they gate on once it does.
-    "acceptance_pending_harness_change": {
-        "AT3_quit": ((-0.293, -0.182), "printed CI (mean-matching); mindset via readout, year-2 window, drop non-practisers"),
-        "AT5_d": ((0.02, 0.14), "Sisk printed CI (mean-matching); dose +0.33 SD observed, converted by reliability; halves reported"),
-    },
+    "acceptance_pending_harness_change": _SB.restore("model/targets.py:STAGED_ESTIMAND_1/acceptance_pending_harness_change", {
+    }),
     # the null check ran (traces/p8_pre_gain_null.md) and the null PASSES: a pre-test-noise-only world reads
     # r(pre, gain) -.269 at the model pre-test's reliability .855 (-.22 to -.32 over .80-.90), inside [-.370, -.149];
     # so P8_pre_gain cannot be an acceptance test and moves to source_description below.
     "acceptance_pending_null_check": {},
-    "source_description": {  # tuned use allowed; never an acceptance test until reproduced on data
-        "Z3_increase": ((0.013, 0.054), "derived from printed predictive correlations; estimator not identified from them"),
+    "source_description": _SB.restore("model/targets.py:STAGED_ESTIMAND_1/source_description", {  # tuned use allowed; never an acceptance test until reproduced on data
         "V8E_r_value_pre": ((0.168, 0.271), "Garon-Carrier Grade 4, derived Fisher CI; age offset 0.64 y; cohort choice not in the rule"),
         # (supersedes the (0.059, 0.158) staged by): TIMSS 2023 Longitudinal random-effects mean .065
         # [.035, .094] is the fit target; the pre-stated band's one-system PI includes zero, so never an acceptance test
         "V8E_ach_to_value": ((0.035, 0.094), ": TIMSS 2023 Longitudinal controlled cross-lag, random-effects mean CI; fit target only"),
-        "P8_pre_gain": ((-0.370, -0.149), "printed raw-gain CI; fails the null check (a noise-only world passes it)"),
-    },
-    "report_only": {
-        "G4_map": "printed PI [-.354, .030] includes zero (a null passes); construct question to David (harvesting vs dishonesty)",
+    }),
+    "report_only": _SB.restore("model/targets.py:STAGED_ESTIMAND_1/report_only", {
+        "G4_map": "printed PI [N, N] includes zero (a null passes); construct question to David (harvesting vs dishonesty)",
         "P3_d10": "no chess source with an active control and an interval",
         "KPa_intuitive": "no matchable source",
         "LA_r": "abstract prints no number",
-    },
+    }),
 }
 
 
@@ -407,12 +403,8 @@ STAGED_PATH_1 = {
 # floor's null worlds (one-sided 99% prediction bound for one run; reviews/2026-11-05-blind-bands-C1C2.yaml, and for C2
 # also the blind second derivation reviews/2026-11-05-blind2-iafm.yaml, which agrees). The size bands are fit bands
 # (soft), re-derived on SI Table S1's eight upper-elementary (grades 4-6) datasets.
-STAGED_HELDOUT_1 = {
-    "IAFM_theta_below_mastery": (float("-inf"), 1.109),  # C1 dir: below mastery (null world F5, theta 1.386)
-    "IAFM_theta": (0.158, 0.924),                        # C1 size, fit band: grades 4-6 datasets, 95% t interval
-    "IAFM_delta_positive": (0.005, float("inf")),        # C2 dir: learning per opportunity > 0 (null world F4)
-    "IAFM_delta": (0.033, 0.220),                        # C2 size, fit band: grades 4-6 datasets, 95% t interval
-}
+STAGED_HELDOUT_1 = _SB.restore("model/targets.py:STAGED_HELDOUT_1", {
+})
 
 
 # DRAFT target rows, NOT adopted and NOT staged for any registration (6 Nov 2026): coupling's near-transfer
@@ -468,54 +460,48 @@ STAGED_DRAFT_1 = {
 # reviews/2026-11-05-blind-bands-IL1-LF.yaml). targets.yaml's band_task entries name this dict; it was referenced there
 # but missing from the code until the v8h registration draft (reviews/2026-11-04-v8h-registration.md) added it, copied
 # from those entries unchanged. Each band applies from the next registration, never to a past verdict.
-# - AT4_r: Sisk et al. 2018 MA1 children r .19, 95% CI [.16, .23], unconverted (disattenuation is a mapping decision).
-# - AT5_d: Sisk et al. 2018 MA2 d .08 [.02, .14] (both clauses soft: a fit band). The harness change it gates on
+# - AT4_r: Sisk et al. 2018 MA1 children r [sealed], [sealed] CI [[sealed], [sealed]], unconverted (disattenuation is a mapping decision).
+# - AT5_d: Sisk et al. 2018 MA2 d [sealed] [[sealed], [sealed]] (both clauses soft: a fit band). The harness change it gates on
 #   (STAGED_ESTIMAND_1 acceptance_pending_harness_change) is not built, so AT5_d stays report-only.
-# - IL1_d1: Rohrer, Dedrick & Stershic 2015, 1-day d 0.42, 95% CI [0.07, 0.77], in place of STAGED_MAPPING_1's d > 0.
-STAGED_GRADES_1 = {
-    "AT4_r": (0.16, 0.23),
-    "AT5_d": (0.02, 0.14),
-    "IL1_d1": (0.07, 0.77),
-}
+# - IL1_d1: Rohrer, Dedrick & Stershic 2015, 1-day d [sealed], [sealed] CI [[sealed], [sealed]], in place of STAGED_MAPPING_1's d > 0.
+STAGED_GRADES_1 = _SB.restore("model/targets.py:STAGED_GRADES_1", {
+})
 
 
 # Staged, NOT applied (fresh-eyes level 1-4 audit of the v8h stage-A misses, traces/audit_AT4_P8.md, PROCESS 28; for the
 # maintainer to decide, roles are not changed here). Nothing reads this dict.
-# - AT4_r (level 1, target estimand): STAGED_GRADES_1's [.16, .23] is Sisk's cross-sectional children r, which carries
+# - AT4_r (level 1, target estimand): STAGED_GRADES_1's [[sealed], [sealed]] is Sisk's cross-sectional children r, which carries
 #   years of accumulation and the reverse path; the harness reads r after 360 school days from a mindset drawn
 #   independent of attainment (r ~ 0 at day 0). No source read sizes that estimand (the 4 Nov blind review and the
-#   record's own declared_mismatch say so). Proposed: keep AT4_r out of the counted tests on [.16, .23]; carry the sign
+#   record's own declared_mismatch say so). Proposed: keep AT4_r out of the counted tests on [[sealed], [sealed]]; carry the sign
 #   band as a fit band until a design-matched source (prospective, prior-controlled, children) or a harness that seeds
 #   mindset correlated with prior attainment exists.
-# - P8_pre_post (level 2, reliability): the band is MAP's observed r at marginal reliability .95-.98; the harness's own
-#   instrument reads .83-.92 (parallel forms). Proposed: patterns.HARNESS_P8REL = 1 and P8_pre_post_dis on the source's
+# - P8_pre_post (level 2, reliability): the band is MAP's observed r at marginal reliability [sealed]-.98; the harness's own
+#   instrument reads [sealed]-[sealed] (parallel forms). Proposed: patterns.HARNESS_P8REL = 1 and P8_pre_post_dis on the source's
 #   latent band .85/.98-.89/.95. The converted band is a mapping decision: a blind agent confirms it before it applies.
-STAGED_AUDIT_AT4P8 = {
-    "AT4_r": {"band": (0.0, float("inf")), "role": "fit-band", "key": "AT4_r"},
-    "P8_pre_post": {"band": (0.85 / 0.98, 0.89 / 0.95), "role": "acceptance", "key": "P8_pre_post_dis",
-                    "harness_switch": {"patterns.HARNESS_P8REL": 1}},
-}
+STAGED_AUDIT_AT4P8 = _SB.restore("model/targets.py:STAGED_AUDIT_AT4P8", {
+})
 
 
 # Staged, NOT applied (fresh-eyes level 1-4 audit of flight 1's stage-A misses, traces/audit_C2_P8.md, PROCESS 28; for
-# the maintainer to decide). Nothing reads this dict. C2 fails at level 1: IAFM_delta_positive's band [.08, inf) is
+# the maintainer to decide). Nothing reads this dict. C2 fails at level 1: IAFM_delta_positive's band [[sealed], inf) is
 # the soft size clause's pooled-age lower CI edge, not a direction test; both iAFM dir bands (C1 too, for symmetry) go
 # to a BLIND re-deriver (the auditor has read model values), edge set from the floor's null worlds. The size clause
 # stays a fit band and gets an age task (SI Table S1, upper-elementary datasets). P8_pre_post_dis: levels 1-4 clean.
-STAGED_AUDIT_C2P8 = {  # band tasks done: the bands are now in STAGED_HELDOUT_1
-    "IAFM_delta_positive": {"band_task": "done: [0.005, inf) from null world F4",
+STAGED_AUDIT_C2P8 = _SB.restore("model/targets.py:STAGED_AUDIT_C2P8", {  # band tasks done: the bands are now in STAGED_HELDOUT_1
+    "IAFM_delta_positive": {"band_task": "done: [N, inf) from null world F4",
                             "derivations": [{"record": "reviews/2026-11-05-blind-bands-C1C2.yaml", "blind": False,
                                              "why": "read, which quotes C2 model values"},
                                             {"record": "reviews/2026-11-05-blind2-iafm.yaml", "blind": True}],
-                            "report_as": "fails a size floor (.08), not 'rate not positive'"},
-    "IAFM_theta_below_mastery": {"band_task": "done: (-inf, 1.109] from null world F5 (mastery 1.386)",
+                            "report_as": "fails a size floor (N), not 'rate not positive'"},
+    "IAFM_theta_below_mastery": {"band_task": "done: (-inf, N] from null world F5 (mastery N)",
                                  "derivations": [{"record": "reviews/2026-11-05-blind-bands-C1C2.yaml", "blind": True}]},
-    "IAFM_theta": {"role": "fit-band", "band_task": "done: [0.158, 0.924], SI Table S1 grades 4-6",
+    "IAFM_theta": {"role": "fit-band", "band_task": "done: [N, N], SI Table S1 grades 4-6",
                    "regrade": "reviews/2026-11-05-blind2-iafm.yaml (soft, blind)"},
-    "IAFM_delta": {"role": "fit-band", "band_task": "done: [0.033, 0.220], SI Table S1 grades 4-6",
+    "IAFM_delta": {"role": "fit-band", "band_task": "done: [N, N], SI Table S1 grades 4-6",
                    "regrade": "reviews/2026-11-05-blind2-iafm.yaml (soft, blind)"},
     "P8_pre_post_dis": {"audit": "levels 1-4 clean; form triage authorised"},
-}
+})
 
 # Staged, NOT applied (fresh-eyes level 1-4 audit of the value rows the v8h re-fit reads, traces/audit_value_rows.md,
 # PROCESS 28; for the maintainer to decide). Nothing reads this dict, and no key named here is built yet.

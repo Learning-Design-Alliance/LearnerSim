@@ -142,7 +142,7 @@ Triage of every open row of [a working note not in this repository](a working no
 | 183 | Context schema framed by the model | PARK | Ontology design work V1 does not need. Unpark: the ontology and design-spec mapping after V1. | either |
 | 184 | H2 application decisions (slots, product_safe) | FIX | 0.1 h. Close-out: (a, b) IMPLEMENTED 19 Nov, (c, d) settled by; confirm QC_GAMMA/QC_KSTEP are not adopted (QUIT_CURVE 0) and mark done. | this session |
 | 185 | Quit rule stops only after a failure | DISCLOSE (moved 23 Nov: disclosures-draft section 24) | The quit rule stops learners only after a failure, while the stopping-hazard study finds stopping after a correct answer rises with sitting length about as much, so advice carried by quitting rests on half the measured process. | either |
-| 186 | HELP_SPLIT decision for five patterns statistics | FIX | 0.2 h. Close-out: IMPLEMENTED 19 Nov ('no hints' only); confirm the IL1_d1 re-read is recorded and mark done. | this session |
+| 186 | HELP_SPLIT decision for five patterns statistics | FIX | [sealed] h. Close-out: IMPLEMENTED 19 Nov ('no hints' only); confirm the IL1_d1 re-read is recorded and mark done. | this session |
 | 187 | Stopping position targets SH1, SH2 (disclosure kept) | DISCLOSE | Already disclosed: disclosures-draft section 9 ('disclosure kept'; settled rule). | either |
 | 191 | Categorical kernel for three-form rivals | PARK |: low priority, V1 needs no three-level switch. Unpark: a three-form rival entering the ensemble. | either |
 | 192 | Drift rival not expressible at its value | PARK | Rival not testable at v7a's SD. Rival programme after V1 (U1 covers it). | either |

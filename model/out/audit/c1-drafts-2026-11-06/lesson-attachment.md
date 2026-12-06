@@ -79,7 +79,7 @@ one. Literature target only.
 ### 3.3 Learning rate spread per opportunity (vs rate-only)
 
 **Observable.** iAFM on practice logs: SD across learners of the learning rate ÷ SD of initial knowledge (logits).
-**Target.** Existing held-out targets `IAFM_delta`, `IAFM_theta` (Koedinger et al. 2023); K21 PG1: ≈ .023 (.015/.651),
+**Target.** Existing held-out targets `IAFM_delta`, `IAFM_theta` (Koedinger et al. 2023); K21 PG1: ≈ [sealed] (.015/[sealed]),
 band .01–.10 (Lee et al. 2026: perhaps several times larger). Held data: ASSISTments learning-rate study, rate SD 0.005
 vs level SD 1.01–1.64 (H1 §1b, floor passes ASSISTments only).
 **Direction and size.** Rate-only can carry prior-level effects on gain only if per-opportunity rates differ across
@@ -147,7 +147,7 @@ literature targets, two at abstract level with direction only, and need a lesson
 Checked 2026-11-06 by claude/unspecified, an independent checker with no part in drafting. Read: PLAYBOOK.md 314–360,
 the `lesson-attachment` record, world.py (`rate()` l.1461, `lessons()` l.1471–1496 including the `CURRIC_LESSON`
 branch, `anchor_strength()` l.1499–1507, `World.limit()` l.869–870, constants l.376, 511, 536), I3 §§1.2, 3.5, 4.2 and
-pattern P2, K21 §§1.1–1.2, 2.1–2.2, 3.1–3.2 and the PG table, and the `targets.yaml` entries for IAFM_delta, IAFM_theta
+pattern P2, K21 §§[sealed]–[sealed], [sealed]–[sealed], [sealed]–[sealed] and the PG table, and the `targets.yaml` entries for IAFM_delta, IAFM_theta
 and P8_pre_gain (key, band and role only). No model output was opened and the simulator was not run.
 
 **Verified.** gain = G_LESSON·rate·(L − θ)/L̄ matches the code. So do ENC_FLOOR 0.3, ENC_K 8, ENC_MID 0.3,
@@ -166,7 +166,7 @@ record's next step ("signatures on P8b") by showing that P8b alone cannot carry 
    null, and from rate-only only if rate-only is defined without the gate. The record does not define it either way.
    Write rate-only's equation (does it keep the gate and the anchor half-life?) before §3.1 is counted against it.
 2. **§3.3 cites the wrong targets and does not separate.**
-   - In targets.yaml, `IAFM_delta` is the population learning rate (band [0.08, 0.22] log odds per opportunity) and
+   - In targets.yaml, `IAFM_delta` is the population learning rate (band [[sealed], [sealed]] log odds per opportunity) and
      `IAFM_theta` is mean initial knowledge, both `role: fit-band`. Neither is the SD ratio, and neither is held-out.
      The .023 ratio is K21's PG1, a calibration target.
    - The signature also cannot sink rate-only on the data cited. Observed school-year prior–gain correlations are

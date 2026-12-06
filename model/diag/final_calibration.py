@@ -108,7 +108,7 @@ STAGE C: CONFIRMATION AND ADOPTION (direct runs; no emulator).
   Scored on the direct seed means, with V_seed / n added to every row's variance (n the seeds read) and no emulator term:
   S_B1, S_THETA (the sums), max I (with its row) for each.
   ADOPT theta_hat (into D0032) when all hold: (a) max_k I_k(THETA) < 3 on the direct runs over every scored row and SIMON;
-  (b) S_THETA < S_B1; (c) P8_pre_post_dis (PAT, seeds 0-3) in [.867, .937], or outside by no more than 2 of B1's seed SDs
+  (b) S_THETA < S_B1; (c) P8_pre_post_dis (PAT, seeds 0-3) in [[sealed], [sealed]], or outside by no more than 2 of B1's seed SDs
   (a near miss, printed); (d) THE GUARD: no key of targets.bands() (other than G2_heavy_ts and PS1_spin, which are not
   read here, and the scored rows) whose B1 mean over seeds 0-3 is in its band has a THETA mean outside it by more than
   2 B1 seed SDs (seeds 0-7). Otherwise KEEP B1 (the first failing clause named).
@@ -143,7 +143,7 @@ read stopped with a KeyError: the PAT readout's record holds patterns.main's out
 entered only where no TGT key existed, and none was scored). Nothing else changes.
 
 AMENDMENT 3 (26 Nov 2026): STAGE R, A CONSTRAINED REFIT. POST HOC: written after stage C's result was read (KEEP B1:
-the guard failed at P1_share, theta_hat 1.148 against [.85, 1.05]; DV1_r_maths_verbal moved out of its band, .431
+the guard failed at P1_share, theta_hat [sealed] against [[sealed], [sealed]]; DV1_r_maths_verbal moved out of its band, .431
 against [.15, .35]; known answer B2 failed at theta_hat, g .024, "FAIL (no effect)"), on the maintainer's instruction
 of 26 Nov 2026 ("Go with the recommended constrained refit"). Every result of stage R is post hoc and is disclosed as
 such; stage C's registered verdict (KEEP B1) stands beside it. No band, threshold or check is edited.
@@ -152,7 +152,7 @@ such; stage C's registered verdict (KEEP B1) stands beside it. No band, threshol
   NROY cut, objective S and rounding.
   What is added: KA (the known-answer battery, N 400) at every design point on its point's seed (i mod 8), so B2 can be
   emulated, and three CONSTRAINTS on the search, by rejection: a point is admissible only when (i) the emulated mean of
-  P1_share (PAT) lies inside [.85, 1.05]; (ii) the emulated mean of DV1_r_maths_verbal (TGT) lies inside [.15, .35];
+  P1_share (PAT) lies inside [[sealed], [sealed]]; (ii) the emulated mean of DV1_r_maths_verbal (TGT) lies inside [.15, .35];
   (iii) the emulated mean of B2's per-seed difference D (spaced minus heavy-massed, delayed 7 days, all learners:
   known_answers' own contrast) is at least 2 x B1's standard error of D over its 10 seeds, i.e. the point is expected to
   read PASS at 10 seeds with B1's noise. theta_R = the argmin of the emulated S over NROY and the admissible set (the
@@ -1182,7 +1182,7 @@ def rc_report():
              f"({mT[0]}); P8_pre_post_dis {p8:.4f} {p8v}; GUARD {'PASS' if not gfail else 'FAIL AT ' + ', '.join(gfail)}; "
              f"DV1_r_maths_verbal {dv:.4f} {dvv}; B2 {b2.get('verdict')} (g {b2.get('g', float('nan')):.3f}); SIMON P "
              f"{simon:+.4f} {sv}", "  theta_r: " + ", ".join(f"{k} {v:g}" for k, v in th.items()),
-             f"  P1_share B1 {np.mean(pB['P1_share']):.4f} -> THETAR {np.mean(pT['P1_share']):.4f} [.85, 1.05]"]
+             f"  P1_share B1 {np.mean(pB['P1_share']):.4f} -> THETAR {np.mean(pT['P1_share']):.4f} [N, N]"]
     from targets_files import load as _tl
     band = {e["key"]: e.get("band") for e in _tl()["entries"]}
     for k in terms:

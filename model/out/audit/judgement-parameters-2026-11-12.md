@@ -84,53 +84,53 @@ moved by at least 3 base SDs (names only), basis, literature agreement and grade
 
 | rank | constant | owner | value | I | T | Tmax | E | C | levels | moved (abs z >= 3) | basis | literature | grade |
 |---:|---|---|---|---:|---:|---:|---:|---:|---|---|---|---|---|
-| 1 | `G_STAB` | item-memory | 3.0 | 9.62 | 1.04 | 4.03 | 31.09 | 0.86 | hi/lo | P7_level_ratio, E10 | judgement | outside range | C |
+| 1 | `G_STAB` | item-memory | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | P7_level_ratio, E10 | judgement | outside range | C |
 | 2 | `S0` | item-memory | 1.0 | 4.42 | 0.91 | 2.38 | 14.30 | 0.91 | hi/lo | E10 | judgement | agree | C |
-| 3 | `E_INNER` | cognitive-load | 3.0 | 2.35 | 4.13 | 16.96 | 4.08 | 2.30 | hi/lo | D1_interactivity, G4_skip, H1_bottom_1101b, E1, E7 | judgement | no direct estimate | D |
-| 4 | `G_PRACTICE` | shared | 0.04 | 1.81 | 3.18 | 9.83 | 3.37 | 1.22 | hi/lo | D1_interactivity, H1_top_1101b, IAFM_delta, E3 | judgement | different construct | C |
-| 5 | `NOTICE_K` | transfer-span | 8.0 | 1.74 | 3.06 | 19.68 | 2.52 | 0.76 | hi/lo | TF_ratio | judgement | no direct estimate | D |
+| 3 | `E_INNER` | cognitive-load | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | D1_interactivity, G4_skip, H1_bottom_1101b, E1, E7 | judgement | no direct estimate | D |
+| 4 | `G_PRACTICE` | shared | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | D1_interactivity, H1_top_1101b, IAFM_delta, E3 | judgement | different construct | C |
+| 5 | `NOTICE_K` | transfer-span | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | TF_ratio | judgement | no direct estimate | D |
 | 6 | `Q_RUN` | attribution-persistence | 0.5 | 1.37 | 0.91 | 2.62 | 4.44 | 4.44 | hi/lo | E4, E5 | judgement | no direct estimate | D |
 | 7 | `REFUTE` | shared | 0.2 | 1.37 | 1.02 | 2.83 | 4.42 | 0.46 | hi/lo | E7 | judgement | different construct | C |
-| 8 | `SKIP_PAV` | goals-behaviour | 0.6 | 1.30 | 1.15 | 3.61 | 4.22 | 1.29 | hi/lo | LA_r, P7_level_ratio, E1 | judgement | no direct estimate | D |
+| 8 | `SKIP_PAV` | goals-behaviour | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | LA_r, P7_level_ratio, E1 | judgement | no direct estimate | D |
 | 9 | `IDIO_SD` | observation-measurement | 0.35 | 1.30 | 1.02 | 2.86 | 4.20 | 1.42 | hi/lo | E1 | judgement | different construct | C |
-| 10 | `SSB` | attribution-persistence | 0.5 | 1.28 | 2.25 | 13.06 | 1.72 | 1.72 | hi/lo | AT1_d, LA_r | judgement | different construct | C |
-| 11 | `Q0` | attribution-persistence | -4.0 | 1.25 | 0.98 | 3.03 | 4.05 | 4.05 | hi/lo | NWa_r, P4_expert, E1, E13, E4 | judgement | different construct | C |
-| 12 | `RATE_B` | response-and-within-task-learning | 0.3 | 1.24 | 1.36 | 4.07 | 4.01 | 1.17 | hi/lo | D1_interactivity, NWa_r, P8_pre_post, E7 | judgement | different construct | C |
-| 13 | `MIS_K` | misconceptions | 4.0 | 1.23 | 2.16 | 10.62 | 1.48 | 0.81 | hi/lo | KPa_intuitive, KPg_gap, LA_r | judgement | no direct estimate | D |
-| 14 | `PK0` | chunking | 0.1 | 1.23 | 1.00 | 3.07 | 3.98 | 1.10 | hi/lo | P10_var_ratio, E7 | judgement | no direct estimate | D |
-| 15 | `SC_MAX` | misconceptions | 1.6 | 1.22 | 2.14 | 8.95 | 2.40 | 1.22 | hi/lo | D1_trap, KPa_intuitive, KPg_gap | judgement | no direct estimate | D |
+| 10 | `SSB` | attribution-persistence | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | AT1_d, LA_r | judgement | different construct | C |
+| 11 | `Q0` | attribution-persistence | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | NWa_r, P4_expert, E1, E13, E4 | judgement | different construct | C |
+| 12 | `RATE_B` | response-and-within-task-learning | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | D1_interactivity, NWa_r, P8_pre_post, E7 | judgement | different construct | C |
+| 13 | `MIS_K` | misconceptions | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | KPa_intuitive, KPg_gap, LA_r | judgement | no direct estimate | D |
+| 14 | `PK0` | chunking | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | P10_var_ratio, E7 | judgement | no direct estimate | D |
+| 15 | `SC_MAX` | misconceptions | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | D1_trap, KPa_intuitive, KPg_gap | judgement | no direct estimate | D |
 | 16 | `ANSWER_AI_P` | help-seeking-gaming | 0.95 | 1.21 | 1.03 | 2.46 | 3.91 | 1.01 | hi/lo | E7 | judgement | no direct estimate | D |
-| 17 | `G_UNANCHORED` | lesson-attachment | 1 / 8 | 1.20 | 1.06 | 3.29 | 3.88 | 1.03 | hi/lo | P1_share_1101b, P7_level_ratio, E1, E7 | judgement | no direct estimate | D |
-| 18 | `G_LESSON` | lesson-attachment | 0.35 | 1.18 | 2.07 | 8.05 | 1.79 | 1.52 | hi/lo | IAFM_theta, IAFM_theta_below_mastery, P7_level_ratio | judgement | no direct estimate | D |
-| 19 | `HELP_PROP` | help-seeking-gaming | 0.5 | 1.18 | 1.40 | 6.16 | 3.80 | 1.42 | hi/lo | H1_bottom_1101b, P1_share_1101b, E7 | judgement | different construct | C |
-| 20 | `PROF_RATE` | chunking | 0.05 | 1.01 | 0.84 | 3.59 | 3.26 | 1.52 | hi/lo | NWa_r, E1 | judgement | no direct estimate | D |
+| 17 | `G_UNANCHORED` | lesson-attachment | 1 / 8 | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | P1_share_1101b, P7_level_ratio, E1, E7 | judgement | no direct estimate | D |
+| 18 | `G_LESSON` | lesson-attachment | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | IAFM_theta, IAFM_theta_below_mastery, P7_level_ratio | judgement | no direct estimate | D |
+| 19 | `HELP_PROP` | help-seeking-gaming | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | H1_bottom_1101b, P1_share_1101b, E7 | judgement | different construct | C |
+| 20 | `PROF_RATE` | chunking | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | NWa_r, E1 | judgement | no direct estimate | D |
 | 21 | `SKIP_MAP` | goals-behaviour | 0.5 | 1.00 | 0.86 | 2.96 | 3.23 | 0.81 | hi/lo | E1 | judgement | no direct estimate | D |
-| 22 | `FAIL_FRAC` | item-memory | 0.5 | 1.00 | 0.94 | 3.01 | 3.22 | 0.61 | hi/lo | LA_r, E10, E7 | judgement | outside range | C |
+| 22 | `FAIL_FRAC` | item-memory | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | LA_r, E10, E7 | judgement | outside range | C |
 | 23 | `EXT_VAL` | attribution-persistence | 0.01 | 0.99 | 0.85 | 2.24 | 3.19 | 1.17 | hi/lo | E1 | judgement | no direct estimate | D |
-| 24 | `GAMMA_R` | cognitive-load | 0.5 | 0.97 | 1.59 | 7.49 | 3.13 | 1.52 | hi/lo | D1_interactivity, P4_expert, TG_routine, E1 | judgement | no direct estimate | D |
-| 25 | `TAKEOVER` | chunking | 0.12 | 0.95 | 0.92 | 3.10 | 3.08 | 1.01 | hi/lo | LA_r, E2, E6 | judgement | no direct estimate | D |
-| 26 | `PEER_SHARE` | peer-help-networks | 0.4 | 0.95 | 1.66 | 4.78 | 2.58 | 1.22 | hi/lo | H1_bottom_1101b, IAFM_theta, IAFM_theta_below_mastery | judgement | no direct estimate | D |
-| 27 | `GAME_BASE` | help-seeking-gaming | -5.5 | 0.94 | 1.64 | 5.22 | 1.94 | 1.11 | hi/lo | H1_bottom_1101b, IAFM_theta, IAFM_theta_below_mastery | fitted-to-targets | agree | B |
-| 28 | `FAM_LESSON` | familiarity-recognition | 0.3 | 0.94 | 1.64 | 4.09 | 2.89 | 0.71 | hi/lo | IAFM_delta, IAFM_delta_positive, IAFM_theta | judgement | no direct estimate | D |
+| 24 | `GAMMA_R` | cognitive-load | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | D1_interactivity, P4_expert, TG_routine, E1 | judgement | no direct estimate | D |
+| 25 | `TAKEOVER` | chunking | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | LA_r, E2, E6 | judgement | no direct estimate | D |
+| 26 | `PEER_SHARE` | peer-help-networks | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | H1_bottom_1101b, IAFM_theta, IAFM_theta_below_mastery | judgement | no direct estimate | D |
+| 27 | `GAME_BASE` | help-seeking-gaming | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | H1_bottom_1101b, IAFM_theta, IAFM_theta_below_mastery | fitted-to-targets | agree | B |
+| 28 | `FAM_LESSON` | familiarity-recognition | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi/lo | IAFM_delta, IAFM_delta_positive, IAFM_theta | judgement | no direct estimate | D |
 | 29 | `ACT_DAYS` | lesson-attachment | 10.0 | 0.92 | 0.97 | 2.63 | 2.96 | 1.01 | hi/lo | - | judgement | no direct estimate | D |
 | 30 | `CARELESS` | goals-behaviour | 0.03 | 0.91 | 1.01 | 2.29 | 2.93 | 0.96 | hi/lo | - | judgement | different construct | D |
 | 31 | `SKIP_BASE` | goals-behaviour | -3.5 | 0.91 | 0.89 | 2.11 | 2.93 | 0.71 | hi | - | judgement | no direct estimate | D |
 | 32 | `HARV_BASE` | goals-behaviour | -6.0 | 0.90 | 0.86 | 2.04 | 2.91 | 0.52 | hi | - | judgement | no direct estimate | D |
 | 33 | `AUTOMATED` | shared | 0.75 | 0.89 | 0.92 | 2.58 | 2.88 | 0.45 | hi | - | judgement | no direct estimate | D |
 | 34 | `RG_K` | effort-state | 4.0 | 0.89 | 0.91 | 2.15 | 2.88 | 1.06 | hi | - | judgement | no direct estimate | D |
-| 35 | `FLOOR_FRAC` | memory-forgetting | 0.5 | 0.88 | 1.54 | 5.03 | 1.85 | 0.53 | hi | D1_interactivity, KPg_gap | judgement | different construct | B |
-| 36 | `EX0` | attribution-persistence | -0.5 | 0.88 | 1.31 | 4.47 | 2.84 | 1.42 | hi | AT1_d | judgement | no direct estimate | D |
+| 35 | `FLOOR_FRAC` | memory-forgetting | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi | D1_interactivity, KPg_gap | judgement | different construct | B |
+| 36 | `EX0` | attribution-persistence | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi | AT1_d | judgement | no direct estimate | D |
 | 37 | `AB_BETA` | attribution-persistence | 0.02 | 0.87 | 0.75 | 2.01 | 2.81 | 0.78 | hi | - | judgement | no direct estimate | D |
 | 38 | `HELP_DECAY` | attribution-persistence | 0.7 | 0.87 | 0.88 | 2.61 | 2.80 | 0.84 | hi | - | judgement | no direct estimate | D |
-| 39 | `HARV_WA` | goals-behaviour | 1.0 | 0.86 | 1.14 | 4.05 | 2.78 | 0.76 | hi | P4_expert | judgement | no direct estimate | D |
-| 40 | `Q_PI` | attribution-persistence | 0.5 | 0.86 | 1.09 | 3.89 | 2.78 | 1.88 | hi | P7_level_ratio | judgement | no direct estimate | D |
+| 39 | `HARV_WA` | goals-behaviour | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi | P4_expert | judgement | no direct estimate | D |
+| 40 | `Q_PI` | attribution-persistence | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | hi | P7_level_ratio | judgement | no direct estimate | D |
 
 Reading the top of the ranking:
 - `G_STAB` and `S0` act through design (d), the catalogue game for adult Italian vocabulary, which runs the fact
   paradigm (item memory only) and is out of range by age and domain. On the in-range outputs `G_STAB` moves one
-  held-out key (P7_level_ratio, 4.0 base SDs at the lower level). Their influence is real but sits in the extrapolation.
+  held-out key (P7_level_ratio, [sealed] base SDs at the lower level). Their influence is real but sits in the extrapolation.
 - `E_INNER`, `G_PRACTICE`, `NOTICE_K`, `SSB`, `MIS_K`, `SC_MAX`, `G_LESSON` and `GAMMA_R` move held-out statistics by
-  7.5-20 base SDs on a single key (N 500 SDs) (D1_interactivity, TF_ratio, AT1_d, KPa_intuitive, KPg_gap, IAFM_theta): these are the
+  [sealed]-20 base SDs on a single key (N 500 SDs) (D1_interactivity, TF_ratio, AT1_d, KPa_intuitive, KPg_gap, IAFM_theta): these are the
   constants the held-out tests are most exposed to.
 - `Q_RUN` and `Q0` are the only constants that move completion beyond the threshold (C 4.4 and 4.1). The evaluator's
   design (a) result is already known to be carried by quitting (fix queue row 12); these two are its levers.

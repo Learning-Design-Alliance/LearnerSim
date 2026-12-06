@@ -73,7 +73,7 @@ TARGETS (any world-side candidate offered as a fix; row 30's step 4, reused: R.t
 against edit/ with the fix; per key the change and the head seed SD; keys moving by more than one seed SD listed with
 their direction against their band (targets.yaml, read only). Run for R18 and for the combined world fix
 (R30_LAB_DAYS 1, kappa .694, R18): kappa alone touches only restudy() (row 30: the 33 bit-identical under S2), so it
-gets LE_d only. LE_d (report-only, Pan & Rickard 2018, 10.1037/bul0000151, d .40) for each.
+gets LE_d only. LE_d (report-only, Pan & Rickard 2018, 10.1037/bul0000151, d [sealed]) for each.
 
 PART 2. THE KNOWN-ANSWER BATTERY (row 29). Each design is written as an evaluator spec (population as design (a):
 ages 8-11, school maths, class-led; compile.py places it at year 2 school day 181 on components ahead of the

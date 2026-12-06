@@ -22,7 +22,7 @@ Rule written 4 Nov 2026 (claude/unspecified, wind-tunnel agent) **before the cou
 
 ## Target, pass rule, null world
 
-Target: **IL1_d1** (held-out; band 0.2-0.7; mapping provisional, staged disclosed transfer). Under a pass on
+Target: **IL1_d1** (held-out; band [sealed]-[sealed]; mapping provisional, staged disclosed transfer). Under a pass on
 a provisional row validates nothing toward criterion (d); here it decides only the rig-1 question: can the block alone
 produce its target when everything around it is held fixed.
 
@@ -37,7 +37,7 @@ PASS when all hold:
    replayed) reproduces the live `discrim` and every local the slice assigns, at every call (float tolerance 1e-12
    relative);
 2. the planted perturbation (DISC_G x 1.01 in the tunnel only) is detected (the identity check is not blind);
-3. block-alone IL1_d1, mean over seeds 0-2 at N = 1,500, inside [0.2, 0.7];
+[sealed] block-alone IL1_d1, mean over seeds 0-2 at N = 1,500, inside [[sealed], [sealed]];
 4. the null world (DISC_G = 0 in the tunnel: discrimination never trains) gives a seed-mean IL1_d1 outside the band.
 
 FAIL otherwise; "FAIL (null passes)" when 4 fails (the target cannot see the block).
@@ -48,11 +48,11 @@ reproduced alone, its null fails; not C3, since no constant was fitted by a pre-
 ## Prior and what was known in advance
 
 A smoke run of the driver (N = 500, seed 0) was read before this rule was written: identity held, the perturbation was
-detected, block-alone IL1_d1 .241, null .034, integrated .231. N = 500 is not screening-safe for IL1_d1
+detected, block-alone IL1_d1 [sealed], null [sealed], integrated [sealed]. N = 500 is not screening-safe for IL1_d1
 (out/WINDTUNNEL.md), and .241 sits near the band's lower edge. **Prior P(PASS) = .55.**
 
 ## Result
 
 Runs: `windtunnel_block.py --run --seed {0,1,2}` at N = 1,500 (about 10 minutes each, 2 cores), aggregate out/windtunnel-rig1.json (`--report`). Byte identity held on every seed for all three blocks (B08 about 72,000 calls a year, B07 37,000, B48 26,000; 0 store or output mismatches); the planted 1.01 perturbation was detected on every seed for every block. Outside writes replayed: 48,000 cells a run into B08's `half` and B07's stores (1,500 learners x 32 cells, one reset event), none into B48's `discrim`.
 
-**PASS.** Block-alone IL1_d1 .381, .179, .331 (seeds 0-2; mean .297, inside 0.2-0.7); null (DISC_G 0) -.013, -.097, .036 (mean -.024, outside). The integrated harness on the same worlds read .399, .161, .308: the block alone, with nothing else learning, reproduces the integrated effect (seed 1 is below the band in both). Interleaving moves discrimination by .15-.16 per neighbour pair, blocked practice by 0 (a cued item trains no discrimination). Recorded: discrimination `validation_levels.isolated` C2. The row is provisional: this counts toward no criterion (d) pass. Prior .55, so surprise about 0.9 bits.
+**PASS.** Block-alone IL1_d1 [sealed], [sealed], [sealed] (seeds 0-2; mean [sealed], inside [sealed]-[sealed]); null (DISC_G 0) [sealed], -.097, .036 (mean -.024, outside). The integrated harness on the same worlds read .399, .161, .308: the block alone, with nothing else learning, reproduces the integrated effect (seed 1 is below the band in both). Interleaving moves discrimination by .15-.16 per neighbour pair, blocked practice by 0 (a cued item trains no discrimination). Recorded: discrimination `validation_levels.isolated` C2. The row is provisional: this counts toward no criterion (d) pass. Prior .55, so surprise about 0.9 bits.

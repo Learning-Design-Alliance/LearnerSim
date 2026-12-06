@@ -24,12 +24,12 @@ Auditor: a fresh-eyes agent with no part in the work (PROCESS 28). The audit was
    - `P8_rel_pre` and `P8_rel_post` (`patterns.py:204-212`, `2270`, `2329`) and `P8_pre_post_dis` (`2330`) are reliability rows.
 2. **Problem: LC is read on the wrong key and against the wrong band.**
    - These arms run with `patterns.HARNESS_1104=1`. Under that switch the LC verdict reads `LC_rho_cr_mid` with STAGED_OFF_AGE_1's sign band (0, inf) (`targets.yaml:7576`, `targets.py:148`, `targets.py:291`, `score_flight1.py:207`, `score_flight1.py:306`).
-   - The reader reads `LC_rho` against its superseded targets.yaml band [-.20, .20].
+   - The reader reads `LC_rho` against its superseded targets.yaml band [[sealed], [sealed]].
    - `LC_rho_cr_mid` is not in targets.yaml, so the reader never reads it at all.
-3. **Problem: `P8_pre_post_dis` is named but has no band in the reader.**
-   - Flight 1 counts P8 on `P8_pre_post_dis` against the blind band [.872, .922] (`score_flight1.py:70`, `score_flight1.py:208-211`).
+[sealed] **Problem: `P8_pre_post_dis` is named but has no band in the reader.**
+   - Flight 1 counts P8 on `P8_pre_post_dis` against the blind band [[sealed], [sealed]] (`score_flight1.py:70`, `score_flight1.py:208-211`).
    - The reader looks up bands only in targets.yaml (`traces/obs_bratio_cf.py:105`), and `P8_pre_post_dis` is not there. So it is treated as report-only and its in-band reading can never produce `B_RATIO DEPENDS`.
-   - `P8_pre_post`'s own band [.40, .70] is the not-counted counterfactual (`score_flight1.py:287`).
+   - `P8_pre_post`'s own band [[sealed], [sealed]] is the not-counted counterfactual (`score_flight1.py:287`).
    - The consequence: the counted row that depends most directly on reliability is outside the verdict. The verdict could read ROBUST while the flight-1 P8 reading flips.
 4. **Other rows that read difficulty or reliability are never seen**, because they are neither named nor in targets.yaml:
    - `OCC_rt_same`, `OCC_rt_week` and `OCC_retest_drop` (random-form reliability; `patterns.py:215-226`)
@@ -93,11 +93,11 @@ Auditor: a fresh-eyes agent with no part in the work (PROCESS 28). The audit was
 
 This is a change to the reading rule only. No arm needs to rerun, because every statistic involved is already in the outputs under these switches. It has to be written as an addendum before any arm is read:
 
-1. Band `P8_pre_post_dis` on [.872, .922].
-2. Read LC on `LC_rho_cr_mid` with the band (0, inf), keeping `LC_rho` as report-only.
+[sealed] Band `P8_pre_post_dis` on [[sealed], [sealed]].
+[sealed] Read LC on `LC_rho_cr_mid` with the band (0, inf), keeping `LC_rho` as report-only.
 3. Add `IAFM_*` with their STAGED_HELDOUT_1 bands, and `OCC_rt_*` as report-only.
 4. State whether the in-band reading is the 5-seed mean or flight 1's 4-of-5 rule.
 5. Report a NaN in any arm instead of counting it as a flip.
 
-AUDIT VERDICT: BLOCKING - reading rule only (no arm reruns): the verdict omits flight 1's counted difficulty/reliability rows — P8_pre_post_dis has no band (needs [.872, .922]) and LC is read on LC_rho_cr_mid with band (0, inf) instead of LC_rho's superseded band; also add IAFM_* (STAGED_HELDOUT_1 bands), say whether in-band means the 5-seed mean or flight 1's 4-of-5 rule, and treat NaN as not read; register all of this as an addendum before any arm is read
+AUDIT VERDICT: BLOCKING - reading rule only (no arm reruns): the verdict omits flight 1's counted difficulty/reliability rows — P8_pre_post_dis has no band (needs [[sealed], [sealed]]) and LC is read on LC_rho_cr_mid with band (0, inf) instead of LC_rho's superseded band; also add IAFM_* (STAGED_HELDOUT_1 bands), say whether in-band means the 5-seed mean or flight 1's 4-of-5 rule, and treat NaN as not read; register all of this as an addendum before any arm is read
 Bears on: observation-model;

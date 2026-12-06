@@ -13,7 +13,7 @@ to 8 Nov. Both directions went wrong:
 - **False problems.** IAFM_delta_positive and IAFM_theta_below_mastery were reported as "re-grade blind before it
   counts": with the registration file dated late, the adopting-registration exception failed. On the full
   history the exception holds and neither problem exists.
-- **Hidden problems.** IL1_d1 and LF_rt recorded `first_outcome_read.at` 2026-11-01T13:42:35. The full
+- **Hidden problems.** IL1_d1 and LF_rt recorded `first_outcome_read.at` 2026-11-01T13:42:[sealed] The full
   history has an earlier outcome for both, 2026-10-30T06:28:54 (out/patterns-v6a-seed0.json). In the shallow
   clone the check could not see it.
 
@@ -69,7 +69,7 @@ Recommendation: 3 where an instrument document exists, and 2 for the rest. Not a
   All three clauses stay hazy, agreeing with the grades in force (recorded as grader C; no role change). The source
   changes format (multiple choice vs open-ended), framing, stakes and direction of motion together (ch. 4 p. 37), so
   KPa_diff's framing estimand is not identified. Its band reads wrong-estimand, and its own anchor pair's interval,
-  [.15, .56] (derived), is wider than the band. KPa_intuitive: .77 of errors, exact 95% CI [.46, .95]. choice
+  [[sealed], [sealed]] (derived), is wider than the band. KPa_intuitive: [sealed] of errors, exact [sealed] CI [[sealed], [sealed]]. choice
   (re-source the framing band, or re-specify the statistic as a format contrast) is now ready for a decision.
 - **Band re-derivations** (reviews/2026-11-09-blind-rederive-8.yaml): 3 of 8 derived from the primary sources.
   LD_low.dir [-0.47, 0.28] (Cohen's d, Smith & Karpicke 2014 Table 10, low-success Exps 1-3 pooled); N1_low.dir
@@ -152,11 +152,11 @@ with its claim type. Applied as band_task re-derived, effective at the next regi
   for its instrument, and the record names which.
 - Full texts (reviews/2026-11-09-mapping-fill-*.yaml) filled AT1_d, G4_skip (now complete outright), LA_r, LF_rt, Z3,
   AT5_d and H1_bottom/top_1101b. Errors and corrections found in the sources:
-  - AT1_d: "Western 0.70" is the non-U.S. Western subgroup (U.S. 1.05). By age, 8-11 y: d 1.27 [1.13, 1.41], k 111.
+  - AT1_d: "Western [sealed]" is the non-U.S. Western subgroup (U.S. [sealed]). By age, 8-11 y: d 1.27 [1.13, 1.41], k 111.
   - LA_r: Rodriguez prints two different CIs for the same r (Table 6 vs the Results text).
   - Z3: Feng's in-press text contradicts its own Table 8, twice.
   - H1: the Low-High help contrast drops 11 High-group learners.
-  - AT5_d: Sisk's .80 reliability is assumed, and only for the mind-set measure.
+  - AT5_d: Sisk's [sealed] reliability is assumed, and only for the mind-set measure.
 - N2_bottom: the uploaded NBER w20714 is the SAT sign-up experiment. The leaderboard study the target uses is separate
   work, so the target needs the QJE 2015 article or the leaderboard paper.
 - KP-a: Stewart 2007, read in full, does not add a second framing estimate (one weak framing change, about 0, no

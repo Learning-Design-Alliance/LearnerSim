@@ -19,7 +19,7 @@ Disclosures (before anything else).
     they harmed AT4. The current base therefore carries a selection on AT4 (under its old band). A Q1 pass is
     consistency with a target that has influenced which model was kept, not an untouched prediction.
   - AT5_d independence (the mechanism dossier's open item, out/audit/mechanism-dossier-2026-11-11.md). AT5_d cites the
-    same paper (Sisk et al. 2018, its meta-analysis 2, with Yeager et al. 2019); AT4_r cites meta-analysis 1. Checked:
+    same paper (Sisk et al. 2018, its meta-analysis 2, with Yeager et al. 2019); AT4_r cites meta-analysis [sealed] Checked:
     AT5_d is role held-out, "used in no fit record" (targets.yaml), and all 22 attribution constants are judgement
     constants with no fit record (constants.yaml; mechanisms.yaml support: sourced 0, fitted 0). So no constant was
     fitted to the shared paper and AT4_r stays held-out evidence. Two limits: AT5_d has also served as a harm gate
@@ -85,7 +85,7 @@ prospective correlation is not clean (FL2 result).
 
 3. The band and its grade
 -------------------------
-Record: target_uncertainty.py --staged (UNCERTAINTY-DESIGN.md 7, approved): AT4_r is an INTERVAL target, centre .195,
+Record: target_uncertainty.py --staged (UNCERTAINTY-DESIGN.md 7, approved): AT4_r is an INTERVAL target, centre [sealed],
 sd .01786 (the re-derived band [.16, .23], Sisk MA1 children r .19 [.16, .23], read as a 95% interval; the band_task
 was written blind). The dir clause is graded FIRM (both blind graders; override recorded); band adequacy on the
 LIVE band [0, inf) is admits-null, which is why the live record is direction-only. Tier: core-candidate. Age: ON.
@@ -226,7 +226,7 @@ FL1 Can the design see an effect of the target's size, and fail to see one when 
     (gamma .15 and .30, seeds 20-21) so that corr(u, post) is about .195; then seeds 22-27 at gamma*. The decision
     rule is applied at the counted size by resampling 10 of the 6 seeds (4,000 times).
     WHY NOT PLANT THROUGH ATTRIBUTIONS: a planted trait entering the attribution softmax with mindset's form is MS_W by
-    another name, and calibrating it to r .195 would read off the full model's AT4_r, which this study must not read
+    another name, and calibrating it to r [sealed] would read off the full model's AT4_r, which this study must not read
     before its counted run. The instrument question (does r on this test at N 1,500 and 10 seeds land in the band when
     the true effect is band-sized, and fall below it when there is none) does not depend on the channel.
     Pass: planted mean within one target sd of .195; P(I <= 3) >= .80 for the planted trait; P(I > 3 and below) >= .95
@@ -259,7 +259,7 @@ FL2 (decides nothing; FL2 did not fail):
       either: max .100. So in this model a static formation from entry attainment or from home is too weakly related
       to the day-360 test to mimic r .195; only a mindset that keeps tracking success can.
     - R1 with updating reaches it: H 180 at rho .23 (paired difference from the forward plant +.014, z +0.9), H 60 at
-      rho .20 (+.004, z +0.2), H 20 at rho .20 (-.001, z -0.1). At a matched loading the AT4_r-shaped statistic does not
+      rho [sealed] ([sealed], z [sealed]), H 20 at rho [sealed] ([sealed], z [sealed]). At a matched loading the AT4_r-shaped statistic does not
       tell forward from reverse: confirmed, as section 1 states.
     - Direction diagnostics at the matched loadings: D1 (entry association) .14 / .11 / .11 for H 180 / 60 / 20 against
       about 0 forward; but the forward model's 0 is its own assumption (fact (a)). D2 (achievement -> later mindset
@@ -436,6 +436,7 @@ from pathlib import Path  # noqa: E402
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
 import numpy as np  # noqa: E402
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -1288,7 +1289,7 @@ def selftest():
     syn = [{"R1": {"inf": {str(r): {"r": 0.5 * r + 0.005 * g.standard_normal()} for r in RHO}},
             "R2": {str(r): {"r": 0.1 * r} for r in RHO}} for _ in range(10)]
     v, ok = q3_verdict(rec, syn, "R1", "yes")
-    assert v.startswith("RIVAL REPRODUCES AT4_r EQUALLY WELL AT SOME LOADING") and "H inf, rho 0.4" in ok, (v, ok)
+    assert v.startswith("RIVAL REPRODUCES AT4_r EQUALLY WELL AT SOME LOADING") and _SB.lit("model/rival_attribution_rc.py@1291-1") in ok, (v, ok)
     assert q3_verdict(rec, syn, "R2", "yes")[0].startswith("RIVAL DOES NOT REPRODUCE")
     assert q3_verdict(rec, syn, "R1", "not-found", ["H1_top"])[0].startswith("GO NOT FOUND UNDER THIS SEARCH")
     assert study_verdict("REPRODUCED: x", {"R1": "RIVAL REPRODUCES x"}).startswith("AT4_r DOES NOT SEPARATE")

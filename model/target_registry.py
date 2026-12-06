@@ -97,6 +97,7 @@ from pathlib import Path
 
 import yaml
 
+import sealed_bands as SB  # noqa: E402  (held-out records read back from the private file, D0068)
 import targets_files  # noqa: E402  (the registry's parts read as one)
 
 HERE = Path(__file__).resolve().parent
@@ -398,7 +399,7 @@ def mc_table() -> dict:
 
 
 def context() -> dict:
-    ages = json.loads(AGES.read_text())
+    ages = SB.restore_record_map("model/target-ages.json", json.loads(AGES.read_text()))
     disc = json.loads(DISCRIM.read_text()) if DISCRIM.exists() else None
     return {"ages": ages, "fns": harness_functions(), "disc": disc, "fits": fit_records(), "staged": _staged(),
             "mc": mc_table()}
@@ -884,11 +885,13 @@ def check(reg: dict) -> list:
     seen = collections.Counter(e.get("key") for e in raw if isinstance(e, dict))
     P += [f"{k}: registered {n} times" for k, n in seen.items() if n > 1]
     P += [f"{k}: banded in {keys[k][1]} but has no entry in targets.yaml" for k in sorted(keys) if k not in ents]
-    P += [f"{k}: entry for a statistic no code holds a band for" for k in sorted(ents) if k not in keys]
-    ages = json.loads(AGES.read_text())
+    # a held-out record still a stub (no private band file, D0068): its band and fields are withheld, so it is not checked here
+    sealed = {k for k, e in ents.items() if SB.STUB in e}
+    P += [f"{k}: entry for a statistic no code holds a band for" for k in sorted(ents) if k not in keys and k not in sealed]
+    ages = SB.restore_record_map("model/target-ages.json", json.loads(AGES.read_text()))
     fits = fit_records()
     for k, e in sorted(ents.items()):
-        if k not in keys:
+        if k not in keys or k in sealed:
             continue
         band, where = keys[k]
         if [float(x) for x in e.get("band", [])] != [float(x) for x in band]:
@@ -1011,6 +1014,9 @@ def _bad_unspecified_value(e, path):
     return str(x)[:60]
 
 
+SEALED_SCORERS: list = []  # registered scorers this checkout cannot build without the private band file (D0068)
+
+
 def scorer_problems(reg: dict) -> list:
     """Registered scorers (Spec.target_registry True): no counted test on a row tuned by a constant the change fitted."""
     import importlib
@@ -1020,7 +1026,13 @@ def scorer_problems(reg: dict) -> list:
         src = p.read_text()
         if "target_registry=True" not in src:
             continue  # registered before (prospective): past verdicts stand
-        mod = importlib.import_module(p.stem)
+        try:
+            mod = importlib.import_module(p.stem)
+        except (SB.SealedValue, KeyError):
+            if SB.available():
+                raise
+            SEALED_SCORERS.append(p.name)  # builds its spec from held-out bands: checked where the private file is set
+            continue
         spec = getattr(mod, "SPEC", None)
         if spec is None:
             P.append(f"{p.name}: sets target_registry but exposes no SPEC")
@@ -1363,6 +1375,9 @@ def main(argv=None) -> int:
         if moves:  # a note, not a problem: a working note not in this repository's next rebuild records it
             print(f"note: the target ladder moved since its last record ({'; '.join(moves[:5])}"
                   f"{'; ...' if len(moves) > 5 else ''}); `--ladder --record` or a working note not in this repository rebuild records it")
+        if SEALED_SCORERS:
+            print(f"note: {len(SEALED_SCORERS)} registered scorer(s) build on held-out bands and were not checked here "
+                  f"(set {SB.ENV}, D0068): {', '.join(SEALED_SCORERS)}")
         print(f"target registry: {len(entries(reg))} entries, {len(provisional_keys(reg))} provisional, {len(P)} problem(s)")
         return 1 if P else 0
     if a.add_missing:

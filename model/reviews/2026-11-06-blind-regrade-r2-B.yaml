@@ -35,19 +35,19 @@ G1_map:
     band_adequacy: adequate
     basis: >-
       Van Yperen, Blaga & Postmes 2014 meta-analysis of self-reported achievement goals vs NON-self-report performance (grades, exam scores,
-      supervisor ratings): MAp overall r = .14, Z = 11.78, p < .001, k = 103 effect sizes, 112 samples, 33,983 participants total. Education r = .13
-      (domain moderation Qb(2)=9.60, p=.008; work .27, sports .17). Implied SE ~ .012, so CI ~ [.12,.16] (derived from Z, not printed in text I read).
-      Egger p = .62. Uncorrected r from random effects, heterogeneity significant. Correlational, but the clause is a statistic. Band [.05,.21] excludes 0.
+      supervisor ratings): MAp overall r = sealed, Z = sealed, p < sealed, k = 103 effect sizes, 112 samples, 33,983 participants total. Education r = sealed
+      (domain moderation Qb(2)=sealed, p=sealed; work sealed, sports sealed). Implied SE ~ sealed, so CI ~ [sealed,sealed] (derived from Z, not printed in text I read).
+      Egger p = sealed. Uncorrected r from random effects, heterogeneity significant. Correlational, but the clause is a statistic. Band [sealed,sealed] excludes sealed
     read_level: FULL
     source_locator: "Van Yperen et al. 2014, Results (overall and Domain moderation); Tables 2-7 are images, not read"
     blind: true
   size:
-    clause: "The statistic is .05 to .21."
+    clause: "The statistic is sealed to sealed."
     grade: soft
     band_adequacy: adequate
     basis: >-
-      Overall r .14 and education r .13 lie inside the band; derived CI [.12,.16] inside and excluding 0. Soft because the printed CIs per domain were not read
-      (tables unavailable), the record names no domain/age, domain estimates vary .13-.27 and heterogeneity is significant. Codes: none hazy; derived-CI.
+      Overall r sealed and education r sealed lie inside the band; derived CI [sealed,sealed] inside and excluding sealed Soft because the printed CIs per domain were not read
+      (tables unavailable), the record names no domain/age, domain estimates vary sealed-sealed and heterogeneity is significant. Codes: none hazy; derived-CI.
     read_level: FULL
     source_locator: "Van Yperen et al. 2014, Results text; Table 2/domain tables unread"
     blind: true
@@ -166,16 +166,16 @@ KPb_weak_n:
     grade: hazy
     band_adequacy: adequate
     basis: >-
-      Traditional classes: naive .68 -> .50 (substantial, lower). Direction supported for traditional-format classes but the teacher-knowledge condition is not in the source.
+      Traditional classes: naive sealed -> sealed (substantial, lower). Direction supported for traditional-format classes but the teacher-knowledge condition is not in the source.
       Codes: ID, AGE, N.
     read_level: FULL
     source_locator: "Bao & Redish 2006, Table 2"
     blind: true
   size:
-    clause: "Year-end intuitive weight in classes whose teacher does not know the misconception is .40-.60."
+    clause: "Year-end intuitive weight in classes whose teacher does not know the misconception is sealed-sealed."
     grade: hazy
     band_adequacy: adequate
-    basis: "Printed .50 inside band; no interval; condition mismatch (ID); single dataset (N); university (AGE)."
+    basis: "Printed sealed inside band; no interval; condition mismatch (ID); single dataset (N); university (AGE)."
     read_level: FULL
     source_locator: "Bao & Redish 2006, Table 2"
     blind: true
@@ -226,15 +226,15 @@ KPbT_weak_n:
     clause: "In a weak course, a substantial intuitive weight remains at the post-test, lower than before instruction."
     grade: soft
     band_adequacy: adequate
-    basis: "Traditional classes: naive .68 -> .50 (post), expert .46. Direction clear, descriptive, no interval. Codes: AGE, N, CI-none."
+    basis: "Traditional classes: naive sealed -> sealed (post), expert sealed. Direction clear, descriptive, no interval. Codes: AGE, N, CI-none."
     read_level: FULL
     source_locator: "Bao & Redish 2006, Table 2"
     blind: true
   size:
-    clause: "Intuitive weight at the weak-course post-test is .40-.60."
+    clause: "Intuitive weight at the weak-course post-test is sealed-sealed."
     grade: hazy
     band_adequacy: adequate
-    basis: "Printed .50 inside band; no interval; single dataset (N); university (AGE)."
+    basis: "Printed sealed inside band; no interval; single dataset (N); university (AGE)."
     read_level: FULL
     source_locator: "Bao & Redish 2006, Table 2"
     blind: true

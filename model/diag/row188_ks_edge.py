@@ -43,17 +43,17 @@ amendment committed before results are read):
          P(top) >= .8.
   RV     A PLANTED CELL IS RECOVERED: for each cell, targets set to its per-target seed means with the POOLED sigmas; its
          point posterior must be within .05 of the highest (a tie names the cells it cannot be told from, reported).
-  RES    REF's 3 x seed SE of g at most .15 for B6_novice and B6SRC_novice; REF's P4_expert seed SE at most .03.
+  RES    REF's 3 x seed SE of g at most [sealed] for B6_novice and B6SRC_novice; REF's P4_expert seed SE at most [sealed].
 
 THE SCORE: row188_followup.scored on its MAIN target set under the POOLED reading (the follow-up's verdict set and
 reading: B6_novice, B6_reversal, B6SRC_novice, B6SRC_reversal, P4_novice, P4_expert, B1, B2, B3, B7, B8, P13, SA1), the
 four singleton families, 2000 paired bootstrap replicates, rng seed 0. Reported per cell: p (point posterior) with its
-bootstrap 2.5-97.5% interval, P(top), and z at P4_novice and P4_expert (rival_score's z) with the seed means. Reported,
+bootstrap [sealed]-[sealed] interval, P(top), and z at P4_novice and P4_expert (rival_score's z) with the seed means. Reported,
 not the verdict: the same score under the AGE, MEASURED and ONAGE-REP readings of P4 (top cell and its p each).
 
 THE READ RULE (written before any run). Let BEST be the cell with the highest point posterior under POOLED.
   MOVE TO <BEST> only if BEST is not KS32 and BEST's P(top) is at least .8; anything else keeps KS32.
-  P4 BANDS (patterns.BANDS): P4_novice [.20, .90], P4_expert [-.80, -.10]. A cell is IN BAND on a target when
+  P4 BANDS (patterns.BANDS): P4_novice [[sealed], [sealed]], P4_expert [[sealed], [sealed]]. A cell is IN BAND on a target when
   its seed mean lies inside the band. A target CROSSES when some new cell's band status differs from KS32's (the cells
   that cross are named).
 THE VERDICT (string fixed here):
@@ -67,10 +67,10 @@ known state; every cell is far above Rey & Buchwald 2011's RED_C anchor (1.46 el
 the B6 sizes, the B6/B6SRC double count and P4's bands are as the follow-up's caveat states.
 
 PRIORS (written before any run). In the follow-up KS32 led its family over KS16 and KS8 and missed only P4_novice (z
--2.50, mean about .11 against a band starting at .20); P4_expert sat inside its band (z +0.62). A larger RED_C charges
+[sealed], mean about [sealed] against a band starting at [sealed]); P4_expert sat inside its band (z [sealed]). A larger RED_C charges
 known steps more: P4_expert and B6's reversal should strengthen (both moving toward their targets' centres), while
 P4_novice, already short of its band, should fall further, since the known state is not exactly 0 in P4's top novice
-third. Expected: KS64 near KS32 (LEADING among the four, not 0.8), KS128 and KS256 losing on P4_novice; KS32 STAYS;
+third. Expected: KS64 near KS32 (LEADING among the four, not [sealed]), KS128 and KS256 losing on P4_novice; KS32 STAYS;
 P4_novice does not cross (out of band in every cell), P4_expert crosses out of band, if at all, only at KS256.
 
 PLACEMENT (s11; this container: 4 cores, 15 GB, no cgroup memory limit found at
@@ -118,7 +118,10 @@ FAMILIES = {c: [c] for c in CELLS}
 NEW = [c for c in CELLS if c != REF]
 SEEDS, P4SEEDS, TSEEDS = F.SEEDS, F.P4SEEDS, F.TSEEDS
 MAIN = F.MAIN
-BANDS = {"P4_novice": (0.20, 0.90), "P4_expert": (-0.80, -0.10)}
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+BANDS = _SB.restore("model/diag/row188_ks_edge.py:BANDS", {})
 MOVE_P_TOP = 0.8
 CAVEAT = ("development evidence on spent seeds 0-9 (P4 0-20 without 12; targets 0-3); the RED_C grid is judgement "
           "(doubling, as the follow-up's), H2-KS's form is read from Kalyuga & Sweller 2004 and mapped onto the model's "

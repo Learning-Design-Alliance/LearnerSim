@@ -1,7 +1,7 @@
 # OFF-age blind target review, batch 2 (2026-11-04, Denver)
 
 Rows: every statistic below is coded `match: OFF` in `target-ages.json`, or has a source whose age is not known
-(N1, NWc, NWi, and LA_r, coded PART with ages unconfirmed). The simulator's ages are 8.5 to 10.5, and the
+(N1, NWc, NWi, and LA_r, coded PART with ages unconfirmed). The simulator's ages are [sealed] to [sealed], and the
 harnesses read year 2 (about 9.5 to 10.5) unless stated. For each row the question is: at ages 8 to 11, on this
 instrument, what band does the evidence support? Batch 1's rows are not repeated here.
 
@@ -20,23 +20,23 @@ source numbers. Nothing about the simulator was sent outside.
 
 | # | Row(s) | Band now | Verdict | Age-appropriate basis |
 |---|---|---|---|---|
-| 1 | `KPa_intuitive` | ≥ .60 | **STANDS** (age makes it easier to meet) | Steinle & Stacey 2004, Years 4–10 decimals (REPO, FULL); Resnick et al. 1989, Grades 4–6 (REPO, FULL) |
-| 2 | `IL1_d1` | .20 to .70 | **STANDS** (on-age point sits above it) | Taylor & Rohrer 2010, Grade 4, ages 10–11 (REPO, FULL); Brunmair & Richter 2019 (REPO, FULL) |
-| 3 | `TG_ratio`, `TG_routine` | ≥ 1.8; −.08 to .08 | **REPORT-ONLY** (the sign reverses at Grades 2–5) | Sinha & Kapur 2021 meta-analysis (ABS) |
-| 4 | `G2_partial` | −.55 to −.09 | **STANDS** | Baker et al. 2024, Grades 5–7 (REPO, FULL); Richey et al. 2021, Grades 5–6 (REPO, FULL) |
+| 1 | `KPa_intuitive` | ≥ [sealed] | **STANDS** (age makes it easier to meet) | Steinle & Stacey 2004, Years 4–10 decimals (REPO, FULL); Resnick et al. 1989, Grades 4–6 (REPO, FULL) |
+| 2 | `IL1_d1` | [sealed] to [sealed] | **STANDS** (on-age point sits above it) | Taylor & Rohrer 2010, Grade 4, ages 10–11 (REPO, FULL); Brunmair & Richter 2019 (REPO, FULL) |
+| 3 | `TG_ratio`, `TG_routine` | ≥ [sealed]; −[sealed] to [sealed] | **REPORT-ONLY** (the sign reverses at Grades 2–5) | Sinha & Kapur 2021 meta-analysis (ABS) |
+| 4 | `G2_partial` | −[sealed] to −[sealed] | **STANDS** | Baker et al. 2024, Grades 5–7 (REPO, FULL); Richey et al. 2021, Grades 5–6 (REPO, FULL) |
 | 5 | `G2_share` | .01 to .06 | **STANDS** (age transfer, disclosed) | no observation-based rate below Grade 6 found; the Grade 5–6 rates are detector shares on another scale |
-| 6 | `B1_test` | .05 to .30 | **STANDS** (sign and smallness) | TIMSS 2019 Grade 4 international results (FULL, web report) |
+| 6 | `B1_test` | [sealed] to [sealed] | **STANDS** (sign and smallness) | TIMSS 2019 Grade 4 international results (FULL, web report) |
 | 7 | `T1_dip_share` | .60 to .90 | **REPORT-ONLY** (the age source points below the band) | Schlagmüller & Schneider 2002, ages 8–12 (ABS); Bjorklund et al. 1997 (ABS) |
-| 8 | `TF_ratio` | 1.8 to 3.0 | **RE-STATE to the sign only (ratio > 1); level report-only** | Star & Rittle-Johnson 2009, Grades 5–6 (ABS); Alfieri et al. 2013 (ABS) |
+| 8 | `TF_ratio` | [sealed] to [sealed] | **RE-STATE to the sign only (ratio > 1); level report-only** | Star & Rittle-Johnson 2009, Grades 5–6 (ABS); Alfieri et al. 2013 (ABS) |
 | 9 | `TK_trap` | > 0 | **STANDS** (weak; sign only already) | Hill & Chin 2018 (ABS; grade not read); Sadler et al. 2013 is middle school |
-| 10 | `LA_r` | ≥ .90 | **STANDS** (weak; no age moderator reported) | Breuer et al. 2023, quantitative r .85 uncorrected (FULL) |
-| 11 | `Z3_increase` | .03 to .15 | **STANDS** (age transfer, disclosed) | no assistance-metric study below Grade 8 found |
+| 10 | `LA_r` | ≥ [sealed] | **STANDS** (weak; no age moderator reported) | Breuer et al. 2023, quantitative r .85 uncorrected (FULL) |
+| 11 | `Z3_increase` | [sealed] to [sealed] | **STANDS** (age transfer, disclosed) | no assistance-metric study below Grade 8 found |
 | 12 | `V8E5_effort_on_value_given_sc` | .25 to .45 | **REPORT-ONLY** | Guo et al. 2016 is Grade 9; no given-self-concept effort slope below 14 found |
 | 13 | `LB_ratio_k`, `N1_low/high`, `NWc_gap_sd`, `NWi_wicked`, `S1_harvesters` | various | **REPORT-ONLY** | no source at ages 8–11 for any of them, and N1, NWc and NWi have no source age at all |
 
 ## Row by row
 
-### 1. KPa_intuitive: STANDS
+### [sealed] KPa_intuitive: STANDS
 
 **Harness.** `kp_end`: on each misconception component's everyday-context trap items, the share of wrong answers
 whose kind is the intuitive one, `(ke == 1).sum() / (ke != 0).sum()`, pooled over components. Higher is more
@@ -57,7 +57,7 @@ unclassified .11. Rule users among non-experts: .86 (derived).
 is right and the band is easier to meet at age 10. The fit is not exact: Steinle codes students, not answers, and
 the items are school decimals, not everyday framings.
 
-### 2. IL1_d1: STANDS
+### [sealed] IL1_d1: STANDS
 
 **Harness.** `il_interleaving`: chess and typing components, blocked (cued) against interleaved (uncued) practice.
 The statistic is the test composite one day later, (interleaved − blocked) / SD. A positive value favours
@@ -112,7 +112,7 @@ observed-time share that Baker 2004 (3%) and the band use, so it is not evidence
 rate below Grade 6 was found. The share stands as a disclosed transfer, with the earlier review's attempt-share
 caveat unchanged.
 
-### 6. B1_test: STANDS
+### [sealed] B1_test: STANDS
 
 **Harness.** `v5d_end`: r(maths belonging, post). The pattern also needs `B1_map > B1_test`.
 
@@ -143,7 +143,7 @@ spontaneous discovery points to an immediate gain, so the dip share would be bel
 scores that include speed, and the harness reads accuracy only. Report only. A band would need a microgenetic
 arithmetic study at ages 8–11 that reports accuracy around discovery.
 
-### 8. TF_ratio: RE-STATE to the sign (ratio > 1)
+### [sealed] TF_ratio: RE-STATE to the sign (ratio > 1)
 
 **Harness.** `tf_tg`, first branch: a comparison lesson against two separate case lessons on one component. The
 statistic is the far-transfer test mean, compare / separate.
@@ -159,7 +159,7 @@ principle given, content, test lag) do not include age (SECONDARY: a search summ
 holds at Grades 5–6. The ratio is not sized at any age below university, and it depends on the separate arm's
 base rate (19%), which nothing ties to age 10. Count the sign; report the ratio.
 
-### 9. TK_trap: STANDS (weak)
+### [sealed] TK_trap: STANDS (weak)
 
 **Harness.** `tk_teacher`: end-of-year accuracy on trap items, learners whose teacher knows the misconception minus
 those whose teacher does not, averaged over components. It must be > 0, and above the same contrast on non-trap
@@ -171,7 +171,7 @@ difficult to measure, yet still predicted student outcomes in one model". The gr
 it is not established as on-age. Nothing found reverses the sign at younger ages. The band is only a sign, so it
 stands, weakly.
 
-### 10–11. LA_r and Z3: STANDS, weakly
+### 10–[sealed] LA_r and Z3: STANDS, weakly
 
 - **LA_r** (`la_formats`: r(MC, CR) on the same items, disattenuated by split halves). Breuer et al. 2023,
   10.1098/rsos.220456 (FULL, PMC10154931): quantitative knowledge, uncorrected r .85 [.67, 1.00], k 24.
@@ -217,6 +217,6 @@ gives them. Report only.
    wrong sign at age 10.
 2. **T1**: spontaneous strategy discovery at 8–12 is followed by immediate gain (Schlagmüller & Schneider 2002),
    so the dip share should fall below .60.
-3. **KPa_intuitive and IL1_d1** move the other way: at Years 4–5 the systematic share of non-expert answers is
+[sealed] **KPa_intuitive and IL1_d1** move the other way: at Years 4–5 the systematic share of non-expert answers is
    about .8 or more, and the Grade 4 interleaving effect (d 1.21) sits above the band's upper edge. Both bands
    stand.

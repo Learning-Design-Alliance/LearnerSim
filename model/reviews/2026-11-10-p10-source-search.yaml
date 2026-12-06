@@ -1,4 +1,4 @@
-# Empirical-source search for P10_spurt and P10_var_ratio, 2026-11-10.
+# Empirical-source search for P10_spurt and P10_var_ratio, 2026-11-sealed
 # Problem: both targets cite van der Maas & Molenaar (1992), Psychological Review 99(3), 395-417, a catastrophe-theory
 #   paper with no sample of its own. Unit, reliability, controls and estimator (and timing_lag for P10_spurt) are
 #   unspecified because a theory paper reports none.
@@ -44,7 +44,7 @@ meta:
   update_1:
     written_at: '2026-11-10T22:55:00Z'
     what: 'Jansen & van der Maas 2001 and the 1996 chapter read in full. P10_spurt: NEEDS-PDF -> EMPIRICAL-SOURCE-FOUND (chapter
-      Experiment 2, ages 6.2-10.6, which contains 8.5-10.5 within 6-12); band NOT-DERIVABLE (only t and F printed). P10_var_ratio:
+      Experiment 2, ages 6.2-10.6, which contains sealed-sealed within 6-12); band NOT-DERIVABLE (only t and F printed). P10_var_ratio:
       NEEDS-PDF -> EMPIRICAL-SOURCE-FOUND with a partial estimand match (Hosenfeld 1997 inconsistency trend; the chapter does
       not present its inconsistency results and Jansen 2001 did not study the flag); band NOT-DERIVABLE.'
     verdict_counts:
@@ -66,7 +66,7 @@ targets:
 - key: P10_spurt
   verdict: EMPIRICAL-SOURCE-FOUND
   verdict_basis: The 1996 chapter's Experiment 2 measures the estimand (a within-child accuracy jump aligned on the transition,
-    over 11 sessions, on the 1992 paper's own task class) in a stratum (6.2-10.6) that contains 8.5-10.5 within 6-12. It prints
+    over 11 sessions, on the 1992 paper's own task class) in a stratum (sealed-sealed) that contains sealed-sealed within 6-sealed It prints
     only F and t statistics for the jump, no coefficient or SE, so the band is NOT-DERIVABLE (rule step 3) and the target
     stays PART.
   candidates:
@@ -76,10 +76,10 @@ targets:
     doi: 10.1016/B978-012724965-0/50007-9
     read_level: FULL (UvA-DARE author manuscript supplied by David, 46 pp; repository dates it 1995; Figure 4's plot is not
       in the copy, only its caption)
-    ages: 'Experiment 2: 101 children from 4 parallel classes of one school, ages 6.2 to 10.6 at the start (''age groups 6,
+    ages: 'Experiment 2: 101 children from 4 parallel classes of one school, ages sealed to sealed at the start (''age groups 6,
       7, and 8'') (section V.D, PDF p. 24). Experiment 1 (reliability): 94 children aged 6-11, cross-sectional (V.C, PDF p.
       24)'
-    age_status_if_chosen: '6.2-10.6 contains 8.5-10.5 and lies within 6-12: the rule''s fallback stratum, not inside 8-11;
+    age_status_if_chosen: 'sealed-sealed contains sealed-sealed and lies within 6-12: the rule''s fallback stratum, not inside 8-11;
       the target would stay PART with the stratum noted'
     n: 101; 31 transitional (used both conserver and non-conserver strategies over the series), 42 non-conservers, 20 conservers,
       8 residual (V.D.2, PDF p. 27); 24 of the 31 show the sharp increase and enter the jump regression
@@ -89,13 +89,13 @@ targets:
     qualifies_estimand: 'yes: within-learner conservation score aligned on each child''s transition, before vs after, over
       repeated sessions; the instrument class (conservation task) is the 1992 paper''s own'
     measured_statistic: 'OLS of conservation score on session (linear) and a binary jump template (0 for aligned sessions
-      1-10, 1 for 11-19), 24 transitional children: R2 = .88, F(2, 183) = 666.6, p = .0001; t = 1.565 (p = .12) for the linear
-      term and t = 20.25 (p = .0001) for the jump indicator; the jump indicator explains more variance than a sixth-order
+      1-10, 1 for 11-19), 24 transitional children: R2 = sealed, F(2, 183) = sealed, p = sealed; t = sealed (p = sealed) for the linear
+      term and t = sealed (p = sealed) for the jump indicator; the jump indicator explains more variance than a sixth-order
       polynomial in session. No coefficient, SE or interval is printed, so the jump size is not recoverable. Non-transitional
-      children (70): session 1 vs 11 means do not differ, F(1, 114) = .008, p = .92 (V.D.1, PDF p. 25).'
+      children (70): session 1 vs 11 means do not differ, F(1, 114) = sealed, p = sealed (V.D.1, PDF p. 25).'
     unit: 'raw conservation score per session: number correct on 6 standard conservation-of-liquid items (3 equality, 3 inequality;
       2 guess items used to screen guessers) (V.B, PDF pp. 20-23; Figure 4 caption, PDF p. 43)'
-    reliability: '''reliability of the conservation items of the computer test turned out to be .88'' in Experiment 1 (94
+    reliability: '''reliability of the conservation items of the computer test turned out to be sealed'' in Experiment 1 (94
       children aged 6-11, a 12-item version; coefficient type not named); classifications agree with the clinical Goldschmid
       & Bentler test for 79 of 94 children (V.C, PDF p. 24). No reliability is given for the 8-item longitudinal version.'
     controls: 'the linear session term in the same regression (the jump is tested over and above a linear trend); non-transitional
@@ -108,14 +108,14 @@ targets:
       of the sudden jump and anomalous variance'' and V.D.1 ''Sudden Jump'' (PDF pp. 24-25), Figure 4 caption (PDF p. 43)'
   - &id001
     citation: Jansen, B. R. J., & van der Maas, H. L. J. (2001). Evidence for the phase transition from Rule I to Rule II
-      on the balance scale task. Developmental Review, 21(4), 450-494.
+      on the balance scale task. Developmental Review, 21(4), 450-sealed
     doi: 10.1006/drev.2001.0530
     read_level: FULL (PDF supplied by David, 45 pp)
     ages: 'Exp. 1: 314 children, 45 aged 6, 115 aged 7, 96 aged 8, 51 aged 9, 3 aged 10, 4 unknown; mean 8;0, SD 11 months
-      (p. 464). Exp. 2: 302 children aged 5-10, mean 7;11.5, SD 11.6 months (p. 481)'
+      (p. 464). Exp. 2: 302 children aged 5-10, mean 7;sealed, SD sealed months (p. 481)'
     measured_statistic: 'The sudden jump is a within-test response pattern: items of increasing distance difference (the normal
-      variable) in one session, a pattern such as 00011. Latent class analysis of the hysteresis test; among Rule-I users
-      on the pretest, .132 show the sudden-jump pattern (Table 8, N 286, p. 480); 14 of 82 Rule-I children given the hysteresis
+      variable) in one session, a pattern such as sealed Latent class analysis of the hysteresis test; among Rule-I users
+      on the pretest, sealed show the sudden-jump pattern (Table 8, N 286, p. 480); 14 of 82 Rule-I children given the hysteresis
       test first jumped upward (p. 480). The number of jumps on the hysteresis test was greater than on the control test (p.
       489). Anomalous variance ''was not studied because we do not know which children are in the neighborhood of a catastrophe
       point'' (p. 464).'
@@ -130,27 +130,27 @@ targets:
     qualifies_estimand: 'no for both targets. P10_spurt: the contrast is a stimulus manipulation within one session, not accuracy
       before vs after a transition over time, and the unit is a class proportion, not an accuracy change. P10_var_ratio: the
       flag was not studied.'
-    age_note: 5/6-10 would contain 8.5-10.5 within 6-12, but few children over 9 (3 and 4 ten-year-olds); moot since the estimand
+    age_note: 5/6-10 would contain sealed-sealed within 6-12, but few children over 9 (3 and 4 ten-year-olds); moot since the estimand
       does not match
   - citation: Hosenfeld, B., van der Maas, H. L. J., & van den Boom, D. C. (1997). Indicators of discontinuous change in the
-      development of analogical reasoning. Journal of Experimental Child Psychology, 64(3), 367-395.
+      development of analogical reasoning. Journal of Experimental Child Psychology, 64(3), 367-sealed
     doi: 10.1006/jecp.1996.2351
     read_level: FULL (UvA-DARE final published version, pure.uva.nl/ws/files/49600046/2158_bettinajecp.pdf, 30 pp. incl. appendix)
     qualifies_estimand: 'yes, closest: within-learner test score aligned on each transitional child''s transition session,
       before vs after'
     ages: Grades 1-2, Dutch, 6;2 to 8;1, M 86 months, SD 7 (p. 377); four cohorts of mean 77, 82, 90, 95 months
-    age_status_if_chosen: 'off-age: does not contain 8.5-10.5; the target would stay PART'
+    age_status_if_chosen: 'off-age: does not contain sealed-sealed; the target would stay PART'
     n: 80 children; 45 transitional (passed 10 of 20 correct during testing); analyses on six transition classes (one class
       of 1 child dropped); 11 analogical reasoners and 15 non-analogical reasoners as comparison classes (Table 6, p. 387)
     measured_statistic: 'Two separate OLS regressions of test score (number correct of 20 open-ended geometric analogies)
-      on aligned session (13-point scale), before and after the transition: slopes b = .53 (t 6.31) and b = .41 (t 7.36);
-      intercepts a = 1.03 and a = 7.77; together R2 = .72 (pp. 387-389, Fig. 5A). No SE or interval for the level difference;
-      the anchor point of the intercepts on the 13-point scale is not stated, so 7.77 - 1.03 is not a printed jump size.'
+      on aligned session (13-point scale), before and after the transition: slopes b = sealed (t sealed) and b = sealed (t sealed);
+      intercepts a = sealed and a = sealed; together R2 = sealed (pp. 387-389, Fig. 5A). No SE or interval for the level difference;
+      the anchor point of the intercepts on the 13-point scale is not stated, so sealed - sealed is not a printed jump size.'
     unit: number correct of 20 open-ended geometric analogies per session (0-20)
-    reliability: 'Cronbach''s alpha .87-.91 across the eight sessions (Table 1 and text, pp. 373-374); interrater Cohen''s
-      kappa .90 on 10% of items (1600), intra-rater kappa .85 two months later (p. 375); Mokken scale: monotone homogeneity
+    reliability: 'Cronbach''s alpha sealed-sealed across the eight sessions (Table 1 and text, pp. 373-374); interrater Cohen''s
+      kappa sealed on sealed of items (1600), intra-rater kappa sealed two months later (p. 375); Mokken scale: monotone homogeneity
       and double monotonicity (p. 373)'
-    timing: eight sessions over 140-161 days (M 153, SD 7.32); interval between sessions 13-35 days (M 21.9, SD 4.78); 'once
+    timing: eight sessions over 140-161 days (M 153, SD sealed); interval between sessions 13-35 days (M sealed, SD sealed); 'once
       every three weeks' (pp. 373-375). Transition = first session with 10 or more correct; sessions with 9 or fewer labelled
       before, the rest after (p. 386)
     controls: 'comparison classes (stable analogical and non-analogical reasoners) for inconsistency and solution time; practice
@@ -165,50 +165,50 @@ targets:
       That is not a printed interval or SE (rule step 3), and the criterion-crossing alignment would bias it upward, so it
       is listed here for David rather than computed.
   - citation: Jansen, B. R. J., & van der Maas, H. L. J. (2002). The development of children's rule use on the balance scale
-      task. Journal of Experimental Child Psychology, 81(4), 383-416.
+      task. Journal of Experimental Child Psychology, 81(4), 383-sealed
     doi: 10.1006/jecp.2002.2664
     read_level: ABSTRACT (Europe PMC)
     qualifies_estimand: 'no: cross-sectional, 805 participants aged 5-19, latent class analysis of rule use; no transition-aligned
       within-learner contrast'
   - citation: van der Maas, H. L. J., & Jansen, B. R. J. (2003). What response times tell of children's behavior on the balance
-      scale task. Journal of Experimental Child Psychology, 85(2), 141-177.
+      scale task. Journal of Experimental Child Psychology, 85(2), 141-sealed
     doi: 10.1016/S0022-0965(03)00058-4
     read_level: ABSTRACT (Europe PMC)
     qualifies_estimand: 'no: cross-sectional, 191 participants aged 6-22, response times by rule; no accuracy jump'
   - citation: Andrich, D., & Styles, I. (1994). Psychometric evidence of intellectual growth spurts in early adolescence.
-      Journal of Early Adolescence, 14(3), 328-344.
+      Journal of Early Adolescence, 14(3), 328-sealed
     doi: 10.1177/0272431694014003002
     read_level: TITLE (ERIC record; no open copy)
     qualifies_estimand: 'no: a spurt in mean ability across ages (Epstein''s brain-growth hypothesis), not a within-learner
       jump at a detected transition'
   chosen: van der Maas & Molenaar (1996), Experiment 2 (longitudinal conservation)
-  chosen_basis: 'Ordering: no candidate is inside 8-11. Among candidates measuring the estimand, the chapter (6.2-10.6) is
-    the only one whose stratum contains 8.5-10.5 within 6-12; Hosenfeld 1997 (6;2-8;1) does not. Jansen 2001 does not measure
+  chosen_basis: 'Ordering: no candidate is inside 8-sealed Among candidates measuring the estimand, the chapter (sealed-sealed) is
+    the only one whose stratum contains sealed-sealed within 6-12; Hosenfeld 1997 (6;2-8;1) does not. Jansen 2001 does not measure
     the estimand. Not chosen by value: neither the chapter nor Hosenfeld prints a jump size.'
   staged_fills:
     status: staged, not applied; source.citation stays van der Maas & Molenaar 1992 (the theory and the flag definitions);
       the chapter is added as the empirical source for the estimand fields (rule step 2, by David's adoption)
-    estimand.population_age: 'empirical source: 101 Dutch primary children aged 6.2-10.6 at the start (4 parallel classes,
+    estimand.population_age: 'empirical source: 101 Dutch primary children aged sealed-sealed at the start (4 parallel classes,
       one school), 24 aligned transitional series (van der Maas & Molenaar 1996, V.D)'
     estimand.unit: number correct of 6 standard conservation-of-liquid items per session (computer test); the jump is tested
       as a step template in a regression, and its size is not printed (van der Maas & Molenaar 1996, V.B, V.D.1, Figure 4
       caption)
-    estimand.reliability: .88 for the 12 conservation items of the computer test in a cross-sectional sample of 94 aged 6-11
+    estimand.reliability: sealed for the 12 conservation items of the computer test in a cross-sectional sample of 94 aged 6-11
       (coefficient type not named); none for the 8-item longitudinal version (van der Maas & Molenaar 1996, V.C)
     estimand.timing_lag: 11 sessions over 7 months (about 3 weeks apart); series aligned on each child's transition point;
       the increase falls between two sessions, within 3 weeks, for 24 of 31 transitional children (van der Maas & Molenaar
       1996, V.D, V.D.1)
     estimand.controls: linear session term in the same regression; non-transitional children as a no-change comparison (session
-      1 vs 11, F(1, 114) = .008); acceleration not excluded, by the authors' account; no control for selection in the alignment
+      1 vs 11, F(1, 114) = sealed); acceleration not excluded, by the authors' account; no control for selection in the alignment
       (van der Maas & Molenaar 1996, V.D.1)
-    estimand.estimator: 'OLS of score on linear session plus a step template at the aligned transition, 24 series: R2 .88,
-      t(jump) 20.25, t(linear) 1.565 (van der Maas & Molenaar 1996, V.D.1)'
+    estimand.estimator: 'OLS of score on linear session plus a step template at the aligned transition, 24 series: R2 sealed,
+      t(jump) sealed, t(linear) sealed (van der Maas & Molenaar 1996, V.D.1)'
     harness_mismatches_to_declare:
     - 'timing_lag: the harness aligns on the latent formation day, known to it; the source aligns on a transition detected
       from the same observed series'
     - 'unit: the harness takes a 10-day after-minus-before difference in proportion correct; the source tests a step indicator
       in sessions about 3 weeks apart and prints no size'
-    - 'population_age: the source''s stratum 6.2-10.6 contains the harness''s ages but extends below; conservation, not school
+    - 'population_age: the source''s stratum sealed-sealed contains the harness''s ages but extends below; conservation, not school
       maths composites'
   staged_band: 'none (NOT-DERIVABLE under rule step 3: no coefficient, SE or interval for the jump)'
   staged_unreported:
@@ -217,7 +217,7 @@ targets:
     - field: estimand.unit
       checked_in: 'van der Maas & Molenaar 1992, Table 1 p. 400, p. 401, pp. 404-405 (''Sudden Jumps: Spurts in Longitudinal
         Data''): a sudden jump is defined qualitatively; no size or unit (mapping_locators, out/audit/mapping-2026-11-06/batch3-verified.yaml)'
-      consequence: the band's 0.05 floor has no source magnitude behind it; any positive after-minus-before difference of
+      consequence: the band's sealed floor has no source magnitude behind it; any positive after-minus-before difference of
         that size passes, including a smooth acceleration
       uncertainty: high
     - field: estimand.reliability
@@ -225,7 +225,7 @@ targets:
       consequence: no attenuation correction possible; the instrument the flag needs is unspecified
       uncertainty: high
       widening:
-        owed: a reliability for a repeated developmental test; Hosenfeld et al. 1997 Table 1 gives alpha .87-.91 for one such
+        owed: a reliability for a repeated developmental test; Hosenfeld et al. 1997 Table 1 gives alpha sealed-sealed for one such
           test, if David accepts it as range_source
     - field: estimand.timing_lag
       checked_in: 'p. 405: ''longitudinal design'', age as the clock; no interval, window or lag'
@@ -244,15 +244,15 @@ targets:
     written_by: agent:P10 source-search agent (this file; read no model value)
     recorded: '2026-11-10T21:55:00Z'
     blind: true
-  age_status_staged: 'stays PART, with the stratum noted: 6.2-10.6 (contains 8.5-10.5, within 6-12)'
+  age_status_staged: 'stays PART, with the stratum noted: sealed-sealed (contains sealed-sealed, within 6-12)'
   blind: true
   written_at: '2026-11-10T22:55:00Z'
   superseded:
   - verdict: NEEDS-PDF
     verdict_basis: One empirical test of the sudden-jump flag was read in full (Hosenfeld et al. 1997). It is off-age (6;2-8;1,
-      does not contain 8.5-10.5) and prints the jump only as two regression intercepts with no SE or interval for their difference.
+      does not contain sealed-sealed) and prints the jump only as two regression intercepts with no SE or interval for their difference.
       The candidate the ordering would rank first if it measures the same estimand, Jansen & van der Maas (2001; ages 6-10,
-      which contains 8.5-10.5 within 6-12), is paywalled with no open copy; its abstract reports a sudden jump 'clearly observed'.
+      which contains sealed-sealed within 6-12), is paywalled with no open copy; its abstract reports a sudden jump 'clearly observed'.
       The van der Maas & Molenaar (1996) chapter reporting van der Maas's longitudinal conservation experiment is a book chapter
       with no reachable copy.
     chosen: none
@@ -263,11 +263,11 @@ targets:
       status: provisional, conditional on David replacing the source (rule step 2) by Hosenfeld et al. 1997, or keeping 1992
         as the theory source and Hosenfeld as the empirical one; supersede if Jansen & van der Maas 2001 qualifies
       estimand.unit: number correct of 20 open-ended geometric analogies per session; jump shown as the level difference between
-        before- and after-transition regression lines (intercepts 1.03 and 7.77 points), no size statistic defined (Hosenfeld
+        before- and after-transition regression lines (intercepts sealed and sealed points), no size statistic defined (Hosenfeld
         et al. 1997, pp. 387-389)
-      estimand.reliability: Cronbach's alpha .87-.91 per session; interrater kappa .90, intra-rater kappa .85 (Hosenfeld et
+      estimand.reliability: Cronbach's alpha sealed-sealed per session; interrater kappa sealed, intra-rater kappa sealed (Hosenfeld et
         al. 1997, Table 1 and pp. 373-374, p. 375)
-      estimand.timing_lag: eight sessions about every three weeks (interval M 21.9 days, SD 4.78) over about 153 days; aligned
+      estimand.timing_lag: eight sessions about every three weeks (interval M sealed days, SD sealed) over about 153 days; aligned
         on the first session at or above 10 of 20 correct (Hosenfeld et al. 1997, pp. 373-375, 386)
       estimand.controls: stable analogical and non-analogical reasoner classes as comparison; practice effect checked across
         cohorts controlling age; no control for the criterion-crossing alignment (Hosenfeld et al. 1997, pp. 383, 386-389)
@@ -276,7 +276,7 @@ targets:
         al. 1997, p. 389)
       estimand.population_age: Dutch Grades 1-2, 6;2-8;1, N 80 (45 transitional)
     staged_band: 'none (NOT-DERIVABLE under rule step 3: no printed interval or SE for the jump)'
-    age_status_staged: stays PART (Hosenfeld 6-8 does not contain 8.5-10.5)
+    age_status_staged: stays PART (Hosenfeld 6-8 does not contain sealed-sealed)
     written_at: '2026-11-10T21:55:00Z'
     update: first pass, 2026-11-10T21:55Z, before the two PDFs were supplied
     candidates_then: as listed below; the Jansen 2001 and 1996-chapter entries then read NEEDS-PDF
@@ -285,11 +285,11 @@ targets:
   verdict_basis: 'Partial: the only empirical source that reports a within-learner variability measure aligned on the transition
     is Hosenfeld et al. 1997 (inconsistency count, quadratic trend peaking just before the jump; ages 6;2-8;1). It does not
     measure a variance ratio (different unit), so it does not qualify as a replacement for a band under rule step 2, and the
-    band is NOT-DERIVABLE. The 1996 chapter (6.2-10.6) withholds its inconsistency results and reports a strategy-frequency
+    band is NOT-DERIVABLE. The 1996 chapter (sealed-sealed) withholds its inconsistency results and reports a strategy-frequency
     test instead; Jansen 2001 did not study the flag.'
   candidates:
   - citation: Hosenfeld, B., van der Maas, H. L. J., & van den Boom, D. C. (1997). Indicators of discontinuous change in the
-      development of analogical reasoning. Journal of Experimental Child Psychology, 64(3), 367-395.
+      development of analogical reasoning. Journal of Experimental Child Psychology, 64(3), 367-sealed
     doi: 10.1006/jecp.1996.2351
     read_level: FULL (UvA-DARE final published version)
     qualifies_estimand: 'partial: within-learner variability near the transition, aligned on each child''s transition session;
@@ -298,16 +298,16 @@ targets:
     ages: 6;2 to 8;1 (off-age)
     n: 80; 45 transitional; regression df 347 on the aligned scale
     measured_statistic: 'polynomial regression of inconsistency on aligned session (13 points): significant quadratic term
-      F(1, 347) = 9.04, p < .01, maximum shortly before the jump (p. 389, Fig. 5B). Class means: transitional M 1.48 (SD 1.10),
-      non-analogical M 1.14 (SD 1.03), analogical M 1.15 (SD .98). No ratio of variability near vs away from the transition,
+      F(1, 347) = sealed, p < sealed, maximum shortly before the jump (p. 389, Fig. 5B). Class means: transitional M sealed (SD sealed),
+      non-analogical M sealed (SD sealed), analogical M sealed (SD sealed). No ratio of variability near vs away from the transition,
       and no interval.'
     unit: 'inconsistency score: number of the 4 twice-presented items solved in different categories (correct / incomplete
       / associative), 0-4 per session'
-    reliability: solution categories coded with interrater kappa .90 and intra-rater kappa .85 (p. 375); no reliability for
+    reliability: solution categories coded with interrater kappa sealed and intra-rater kappa sealed (p. 375); no reliability for
       the inconsistency score itself
     timing: 'as for P10_spurt: sessions about every 3 weeks; aligned on the first session at or above 10 correct'
     controls: stable analogical and non-analogical classes give the baseline inconsistency level; no control for the dependence
-      of inconsistency on the proportion correct (a child near 50% correct has more room to be inconsistent)
+      of inconsistency on the proportion correct (a child near sealed correct has more room to be inconsistent)
     estimator: quadratic polynomial OLS on aligned session over transitional children
     locator: p. 374 (four repeated items), p. 375 (kappa), p. 389 'Anomalous variance', Fig. 5B
   - citation: 'van der Maas, H. L. J., & Molenaar, P. C. M. (1996). Catastrophe analysis of discontinuous development. In
@@ -316,10 +316,10 @@ targets:
     doi: 10.1016/B978-012724965-0/50007-9
     read_level: FULL (UvA-DARE author manuscript supplied by David, 46 pp; repository dates it 1995; Figure 4's plot is not
       in the copy, only its caption)
-    ages: 'Experiment 2: 101 children from 4 parallel classes of one school, ages 6.2 to 10.6 at the start (''age groups 6,
+    ages: 'Experiment 2: 101 children from 4 parallel classes of one school, ages sealed to sealed at the start (''age groups 6,
       7, and 8'') (section V.D, PDF p. 24). Experiment 1 (reliability): 94 children aged 6-11, cross-sectional (V.C, PDF p.
       24)'
-    age_status_if_chosen: '6.2-10.6 contains 8.5-10.5 and lies within 6-12: the rule''s fallback stratum, not inside 8-11;
+    age_status_if_chosen: 'sealed-sealed contains sealed-sealed and lies within 6-12: the rule''s fallback stratum, not inside 8-11;
       the target would stay PART with the stratum noted'
     n: 101; 31 transitional (used both conserver and non-conserver strategies over the series), 42 non-conservers, 20 conservers,
       8 residual (V.D.2, PDF p. 27); 24 of the 31 show the sharp increase and enter the jump regression
@@ -332,29 +332,29 @@ targets:
       a transitional characteristic''. The reported statistic is the distribution of an intermediate strategy (NC.=), not
       a variance.'
     measured_statistic: NC.= strategy used in 27 cases, 15 by transitional children; even distribution over the four groups
-      rejected, chi-square = 11.3, df = 3, p = .01; 7 transitional children use NC.= just before starting the conserver strategy.
+      rejected, chi-square = sealed, df = 3, p = sealed; 7 transitional children use NC.= just before starting the conserver strategy.
       The authors say it is 'not entirely clear' whether this can be ascribed to anomalous variance, and that ordinary variance
       is not useful for a binomial test score (V.D.2, PDF pp. 26-28).
     unit: count of uses of an intermediate strategy (NC.=) across groups
-    reliability: as for P10_spurt (.88 in Experiment 1); none for the inconsistency measure or the strategy classification
+    reliability: as for P10_spurt (sealed in Experiment 1); none for the inconsistency measure or the strategy classification
     controls: comparison across the four series classes (TR, NC, C, R)
     estimator: chi-square test of the strategy's distribution over classes
     locator: section V.D.2 'Anomalous variance' (PDF pp. 26-28), Tables 4-5 (not reproduced in this copy's text)
   - *id001
   - citation: 'Alibali, M. W., & Goldin-Meadow, S. (1993). Gesture-speech mismatch and mechanisms of learning: What the hands
-      reveal about a child''s state of mind. Cognitive Psychology, 25(4), 468-523.'
+      reveal about a child''s state of mind. Cognitive Psychology, 25(4), 468-sealed'
     doi: 10.1006/cogp.1993.1012
     read_level: CITATION (Crossref-verified; not read)
     qualifies_estimand: 'no: on-age (ages 9-10, mathematical equivalence), but the unit is gesture-speech discordance, a coded
       construct of a different instrument class, not variance in accuracy; the 1992 paper cites gesture-speech discrepancies
       only as an operationalisation'
   - citation: Perry, M., Church, R. B., & Goldin-Meadow, S. (1988). Transitional knowledge in the acquisition of concepts.
-      Cognitive Development, 3(4), 359-400.
+      Cognitive Development, 3(4), 359-sealed
     doi: 10.1016/0885-2014(88)90021-4
     read_level: CITATION (Crossref-verified; not read)
     qualifies_estimand: 'no: same reason as Alibali & Goldin-Meadow 1993'
   - citation: van der Maas, H. L. J., & Jansen, B. R. J. (2003). What response times tell of children's behavior on the balance
-      scale task. Journal of Experimental Child Psychology, 85(2), 141-177.
+      scale task. Journal of Experimental Child Psychology, 85(2), 141-sealed
     doi: 10.1016/S0022-0965(03)00058-4
     read_level: ABSTRACT
     qualifies_estimand: 'no: cross-sectional (6-22); relates rule inconsistency to longer RT, not variability near a transition'
@@ -366,18 +366,18 @@ targets:
       mismatch is declared, and the 1992 paper stays the cited source'
     estimand.unit: inconsistency count over 4 twice-presented items (0-4 per session); rise near the transition shown by a
       quadratic trend, no ratio (Hosenfeld et al. 1997, p. 389)
-    estimand.reliability: solution coding kappa .90 (interrater), .85 (intra-rater); none for the inconsistency score (Hosenfeld
+    estimand.reliability: solution coding kappa sealed (interrater), sealed (intra-rater); none for the inconsistency score (Hosenfeld
       et al. 1997, p. 375)
     estimand.timing_lag: sessions about every three weeks over about 153 days; inconsistency maximal 'shortly before the sudden
       jump' on the session scale aligned to the first session at or above 10 of 20 correct (Hosenfeld et al. 1997, pp. 373-375,
       386, 389)
     estimand.controls: stable-class means as baseline; no adjustment for the dependence of inconsistency on accuracy level
       (Hosenfeld et al. 1997, p. 389)
-    estimand.estimator: quadratic polynomial OLS of inconsistency on aligned session, F(1, 347) = 9.04 (Hosenfeld et al. 1997,
+    estimand.estimator: quadratic polynomial OLS of inconsistency on aligned session, F(1, 347) = sealed (Hosenfeld et al. 1997,
       p. 389)
     harness_mismatch_to_declare: 'unit: the harness takes a ratio of between-day variances of daily accuracy; the empirical
       source counts inconsistent solutions within a session and tests a quadratic trend'
-    note_update_1: 'the 1996 chapter (6.2-10.6) names the same inconsistency measure (4 repeated items) but does not present
+    note_update_1: 'the 1996 chapter (sealed-sealed) names the same inconsistency measure (4 repeated items) but does not present
       its results (V.D.2): an on-age stratum for this estimand exists in the authors'' data and is unpublished there; van
       der Maas, Walma van der Molen & Molenaar (''submitted'', cited in V.D.2) may report it and was not found'
   staged_band: 'none (NOT-DERIVABLE: no ratio and no interval printed in any candidate)'
@@ -387,7 +387,7 @@ targets:
     - field: estimand.unit
       checked_in: 'van der Maas & Molenaar 1992, Table 1 p. 400, p. 401, p. 406 ''Anomalous Variance'', Fig. 11: ''the variance
         may become large in the neighborhood of a catastrophe''; no ratio, unit or size'
-      consequence: the band's 1.15 floor has no source magnitude behind it
+      consequence: the band's sealed floor has no source magnitude behind it
       uncertainty: high
     - field: estimand.reliability
       checked_in: pp. 401, 406; whole text searched for reliab
@@ -398,7 +398,7 @@ targets:
         owed: a reliability for the repeated measure whose variance is taken
     - field: estimand.controls
       checked_in: p. 406 'Anomalous Variance'
-      consequence: no control for the dependence of variance on mean accuracy, which peaks near 50% correct, i.e. near a transition,
+      consequence: no control for the dependence of variance on mean accuracy, which peaks near sealed correct, i.e. near a transition,
         for any process
       uncertainty: medium
     - field: estimand.estimator
@@ -409,7 +409,7 @@ targets:
     written_by: agent:P10 source-search agent (this file; read no model value)
     recorded: '2026-11-10T21:55:00Z'
     blind: true
-  age_status_staged: stays PART (Hosenfeld 6;2-8;1 does not contain 8.5-10.5)
+  age_status_staged: stays PART (Hosenfeld 6;2-8;1 does not contain sealed-sealed)
   blind: true
   written_at: '2026-11-10T22:55:00Z'
   superseded:

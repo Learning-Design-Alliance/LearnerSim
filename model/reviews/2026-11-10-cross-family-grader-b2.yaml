@@ -7,7 +7,7 @@ grades:
   grade: soft
   codes: []
   band_adequacy: adequate
-  basis: Seol and Jung report a positive belonging–grades correlation, r = .32, p < .001, N = 250 (Table 1, p. 48), independently supporting the
+  basis: Seol and Jung report a positive belonging–grades correlation, r = sealed, p < sealed, N = 250 (Table 1, p. 48), independently supporting the
     positive association reported for secondary students in the target record. The on-age paper prints no confidence interval for this correlation,
     so the direction is secure but does not meet the printed-interval criterion for firm evidence.
   numbers_checked: agree
@@ -28,9 +28,9 @@ grades:
   codes:
   - AGE
   band_adequacy: adequate
-  basis: The target record reports r = .18 [.15, .21] for secondary students (Korpershoek et al., Table 2), but its age range does not establish
-    the size for the target children. In fifth graders, Seol and Jung report r = .32 (Table 1, p. 48), above the proposed .30 upper bound; the
-    item's calculated [.20, .43] interval crosses that bound and is not printed in the paper.
+  basis: The target record reports r = sealed [sealed, sealed] for secondary students (Korpershoek et al., Table 2), but its age range does not establish
+    the size for the target children. In fifth graders, Seol and Jung report r = sealed (Table 1, p. 48), above the proposed sealed upper bound; the
+    item's calculated [sealed, sealed] interval crosses that bound and is not printed in the paper.
   numbers_checked: agree
   lifts: none
   read_level: PARTIAL
@@ -50,12 +50,12 @@ grades:
   - CI0
   - ID
   band_adequacy: null-clause
-  basis: The record reports nonsignificant routine word-problem differences in Schwartz et al. (2011), Exp. 1 (p = .20) and Exp. 2 (p = .65);
-    those tests do not establish that the difference lies within ±.08. In the on-age Ashman et al. (2020) experiments, tell-first outperformed
-    problem-solving-first on similar questions (Tables 4 and 6; p = .03 and .02), but problem-solving-first is not specifically inventing with
+  basis: The record reports nonsignificant routine word-problem differences in Schwartz et al. (2011), Exp. 1 (p = sealed) and Exp. 2 (p = sealed);
+    those tests do not establish that the difference lies within ±sealed. In the on-age Ashman et al. (2020) experiments, tell-first outperformed
+    problem-solving-first on similar questions (Tables 4 and 6; p = sealed and sealed), but problem-solving-first is not specifically inventing with
     contrasting cases, so these results do not identify the stated contrast.
   numbers_checked: 'differ: Ashman et al.''s printed group means, SDs, Ns and tests agree with the item, but the pooled interval is not printed
-    in the paper; the item''s stated unrounded bounds [-0.322, -0.082] would round to [-0.32, -0.08], not [-0.33, -0.08].'
+    in the paper; the item''s stated unrounded bounds [sealed, sealed] would round to [sealed, sealed], not [sealed, sealed].'
   lifts: AGE
   read_level: PARTIAL
   read_note: 1 of 2 papers

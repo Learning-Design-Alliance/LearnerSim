@@ -2,7 +2,7 @@
 
 WHY (David, 25 Nov: "Yes run the confirmation."). The joint re-score (diag/row408_joint_rescore.py, its report in
 diag/out/row408-joint/) left (8, .53, .74) UNRESOLVED at 31 seeds. On the real data it passed the guard on every key
-(P4_novice moved +.16 SD [-.34, +.66]); it was UNRESOLVED only because G3's plant check on P4_novice sat at the edge
+(P4_novice moved [sealed] SD [[sealed], [sealed]]); it was UNRESOLVED only because G3's plant check on P4_novice sat at the edge
 (a planted +.5 SD move read [-.00, 1.00]). With the unresolved cells admitted (S7) it had posterior .354 against REL's
 .003. This adds seeds so the guard can decide.
 

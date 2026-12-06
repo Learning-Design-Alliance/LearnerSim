@@ -7,7 +7,7 @@ the pre-registration; it was committed before any job of this script ran.
 ASKED. The rival screen found two rivals that the 33 targets cannot separate from the base but that a banded statistic
 outside the 33 does (diag/out/rival-screen/signature-data-2026-11-16.md):
   transfer/no-span       (NOTICE_0 50: no transfer barrier)      TG_ratio  base 2.50 inside [1.8, inf), rival 0.94 out
-  goals/no-harvest-link  (HARV_WA, HARV_PAP, HARV_MAP 0)         G4_wa     base .167 inside [.08, .30], rival .035 out
+  goals/no-harvest-link  (HARV_WA, HARV_PAP, HARV_MAP 0)         G4_wa     base [sealed] inside [[sealed], [sealed]], rival [sealed] out
 Both readings are 4-seed means from the screen's SIG readout, whose per-seed records were deleted; the joint fit
 (row 180, Amendment 5) carried them as "4-seed parametric" extended terms and read both as LEAN TO BASE. Row 91 and row
 95 ask two things: score each at the joint fit's 16 seeds, and check the band's construct before reading it against the
@@ -136,14 +136,15 @@ RIVALS = {  # rival id -> (spec name, its signature, expected direction of rival
     "transfer/no-span": ("transfer__no-span", "TG_ratio", "-"),
     "goals/no-harvest-link": ("goals__no-harvest-link", "G4_wa", "-"),
 }
-BANDS = {"TG_ratio": (1.8, math.inf), "G4_wa": (0.08, 0.30)}  # targets.yaml (read): checked in report()
-WIDENED = {  # the construct check, fixed in the docstring before any run
-    "G4_wa": {"class": "PROXY", "band": (-0.246, 0.562), "sd_w": 0.0,
-              "basis": "Fritz et al. 2023 Table 4: the 95% prediction interval of work-avoidance with dishonesty"},
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+BANDS = _SB.restore("model/diag/construct_check.py:BANDS", {"TG_ratio": (1.8, math.inf)})  # targets.yaml (read): checked in report()
+WIDENED = _SB.restore("model/diag/construct_check.py:WIDENED", {  # the construct check, fixed in the docstring before any run
     "TG_ratio": {"class": "PARTIAL", "band": (1.6, math.inf), "sd_w": DISC * 1.6,
                  "basis": "Schwartz et al. 2011 Table 1: the graders' derived pooled lower bound 1.6, run 4's one-sided "
                           "discrepancy .25 x 1.6 for the outcome and age mismatch"},
-}
+})
 REPORT_KEYS = ("TG_ratio", "TG_invent_far", "TG_tell_far", "TG_routine", "TF_ratio", "G4_wa", "G4_map", "G4_skip",
                "harvest_share", "S1_harvesters")
 

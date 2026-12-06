@@ -27,7 +27,7 @@ All nine rounds: 3,270 runs, 119 core-hours (median 118-129 s a run). **Round 2 
 study**: pc's accepted region grew from 0.82% to 7.23% of the box and pd's moved from 3.16% to 2.50%, while the gate
 lost a trusted row in pc and failed in pd. The passing rows alone rule out only half the box at any noise level (with
 zero noise, the oracle row of section 3, 32-37% would still be kept): the decisions come from five failing rows
-(G1R_pav, LC_rho, AT1_d, P2_self_concept, D1_interactivity bind at 85-90% of round-2 points).
+(G1R_pav, LC_rho, AT1_d, P2_self_concept, D1_interactivity bind at 85-[sealed] of round-2 points).
 
 ## 2. Per statistic: emulator R², and how much of its error is seed noise
 
@@ -44,38 +44,38 @@ the box average for that row).
 
 | statistic | R² r1 pc | R² r1 pd | R² r2 pc | R² r2 pd | seed SD, base | seed share r1 pc | r1 pd | r2 pc | r2 pd | common share pc | pd |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| AT1_d | 0.95 | 0.96 | 0.83 | 0.86 | 0.0642 | 0.68 | 0.16 | 0.46 | 0.20 | 0.27 | 0.35 |
-| AT3_beta | 0.30 | 0.22 | 0.43 | -0.16 | 0.0647 | 0.79 | 0.59 | 0.49 | 0.24 | 0.00 | 0.02 |
-| AT3_quit | 0.51 | 0.25 | 0.65 | 0.31 | 0.0419 | 0.53 | 0.38 | 0.69 | 0.23 | 0.05 | 0.00 |
-| B1_test | 0.44 | 0.68 | 0.57 | 0.87 | 0.0290 | 0.65 | 0.56 | 0.89 | >1 | 0.03 | 0.08 |
+| AT1_d | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
+| AT3_beta | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
+| AT3_quit | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
+| B1_test | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | >1 | [sealed] | [sealed] |
 | C4S_bottom | 0.72 | 0.68 | 0.82 | 0.73 | 0.0259 | 0.11 | 0.12 | 0.17 | 0.17 | 0.74 | 0.46 |
 | C4S_gap | 0.54 | 0.46 | 0.83 | 0.68 | 0.0365 | 0.12 | 0.18 | 0.16 | 0.13 | 0.79 | 0.51 |
-| D1_interactivity | 0.98 | 0.92 | 0.96 | 0.53 | 0.0192 | 0.52 | 0.05 | 0.38 | 0.03 | 0.85 | 0.80 |
-| D1_trap | 0.92 | 0.87 | 0.94 | 0.91 | 0.0061 | >1 | >1 | 0.93 | 0.54 | 0.48 | 0.06 |
+| D1_interactivity | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
+| D1_trap | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | >1 | >1 | [sealed] | [sealed] | [sealed] | [sealed] |
 | G1R_map | 0.79 | 0.66 | 0.84 | 0.72 | 0.0388 | 0.80 | 0.29 | >1 | 0.41 | 0.52 | 0.29 |
 | G1R_pav | 0.89 | 0.73 | 0.66 | 0.43 | 0.0297 | 0.91 | 0.30 | 0.90 | 0.34 | 0.80 | 0.52 |
 | G2_share | 0.99 | 1.00 | 0.97 | 0.96 | 0.0026 | 0.07 | 0.12 | 0.10 | 0.09 | 0.66 | 0.65 |
 | G3_value | 0.86 | 0.83 | 0.90 | 0.69 | 0.0268 | 0.52 | 0.55 | >1 | 0.66 | 0.24 | 0.22 |
 | H1_top | 0.88 | 0.73 | 0.97 | 0.89 | 0.0248 | 0.45 | 0.35 | 0.45 | 0.58 | 0.31 | 0.31 |
-| KPa_intuitive | 0.89 | 0.87 | 0.88 | 0.25 | 0.0053 | 0.69 | >1 | 0.88 | >1 | 0.25 | 0.12 |
+| KPa_intuitive | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | >1 | [sealed] | >1 | [sealed] | [sealed] |
 | KPbT_strong | 0.98 | 0.93 | 0.95 | 0.83 | 0.0266 | 0.92 | 0.15 | 0.58 | 0.10 | 0.75 | 0.65 |
 | KPbT_weak_e | 0.97 | 0.94 | 0.95 | 0.85 | 0.0370 | 0.75 | 0.23 | 0.43 | 0.14 | 0.78 | 0.67 |
-| KPbT_weak_n | 0.97 | 0.94 | 0.94 | 0.85 | 0.0335 | 0.80 | 0.24 | 0.45 | 0.15 | 0.77 | 0.68 |
+| KPbT_weak_n | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
 | KPb_before | 0.60 | 0.72 | 0.48 | 0.68 | 0.0096 | 0.86 | 0.57 | 0.22 | 0.56 | 0.86 | 0.67 |
-| KPg_gap | 0.98 | 0.94 | 0.97 | 0.92 | 0.0102 | >1 | 0.30 | 0.85 | 0.27 | 0.48 | 0.21 |
-| LC_rho | 0.95 | 0.78 | 0.69 | 0.81 | 0.0256 | >1 | 0.62 | 0.99 | 0.44 | 0.51 | 0.19 |
-| LF_rt | 0.76 | 0.40 | 0.79 | 0.54 | 0.0103 | 0.23 | 0.11 | 0.21 | 0.08 | 0.20 | 0.08 |
-| M4_density | 0.86 | 0.82 | 0.66 | 0.82 | 0.0072 | >1 | 0.17 | 0.77 | 0.08 | 0.80 | 0.82 |
-| N2_overall | 0.34 | 0.33 | 0.04 | 0.57 | 0.0280 | >1 | 0.56 | 0.68 | 0.70 | 0.10 | 0.03 |
+| KPg_gap | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | >1 | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
+| LC_rho | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | >1 | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
+| LF_rt | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
+| M4_density | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | >1 | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
+| N2_overall | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | >1 | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
 | P13_summer_loss | 0.79 | 0.74 | 0.92 | 0.86 | 0.0294 | 0.40 | 0.17 | 0.73 | 0.14 | 0.10 | 0.07 |
 | P1_gain | 0.48 | 0.55 | 0.54 | 0.76 | 0.0138 | 0.65 | 0.53 | 1.00 | 0.58 | 0.07 | 0.08 |
 | P2_achievement | 0.81 | 0.77 | 0.73 | 0.77 | 0.0298 | 0.15 | 0.11 | 0.33 | 0.13 | 0.37 | 0.32 |
 | P2_self_concept | 0.88 | 0.89 | 0.95 | 0.91 | 0.0732 | 0.33 | 0.15 | 0.63 | 0.16 | 0.54 | 0.43 |
 | P5_item_repeat | 0.76 | 0.55 | 0.88 | 0.74 | 0.0034 | 0.04 | 0.04 | 0.12 | 0.04 | 0.41 | 0.14 |
-| P5_rich_pt | 0.95 | 0.87 | 0.96 | 0.67 | 0.0227 | 0.21 | 0.06 | 0.34 | 0.06 | 0.81 | 0.62 |
-| TG_routine | 0.01 | 0.11 | -0.71 | 0.09 | 0.0142 | 0.81 | 0.63 | 0.53 | 0.66 | 0.46 | 0.40 |
-| TK_trap | 0.62 | 0.70 | 0.84 | 0.73 | 0.0067 | 0.76 | 0.87 | 0.84 | 0.43 | 0.09 | 0.05 |
-| Z3_increase | 0.82 | 0.71 | 0.49 | -0.18 | 0.0048 | 0.44 | 0.12 | 0.52 | 0.24 | 0.37 | 0.11 |
+| P5_rich_pt | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
+| TG_routine | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
+| TK_trap | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
+| Z3_increase | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
 
 Medians: R² .84 (pc) and .73 (pd) in both rounds; trusted (≥ .7) 23 and 21 of 32 in round 1, 21 and 19 in round 2.
 **Seed noise is about two-thirds of the error in pc (median .66 r1, .56 r2) and a quarter in pd (.27, .23).** pd's
@@ -98,7 +98,7 @@ wider box is misfit-limited, pc's narrower one noise-limited. Four facts sit beh
    prediction's noise variance comes from round 1's single-seed runs (Σw² from round 1 .24 of .28; .66 of .73).
 4. **Refocusing shrinks the signal, not the noise.** The held-out variance of round 2 is 35% (pc) and 54% (pd) of
    round 1's, with seed SD in the region 1.06 and 1.13 times base (median). So the noise share rises from round to
-   round and R² falls (G1R_pav .89 → .66, LC_rho .95 → .69 in pc), which is why round 2 failed to shrink the region.
+   round and R² falls (G1R_pav [sealed] → [sealed], LC_rho [sealed] → [sealed] in pc), which is why round 2 failed to shrink the region.
    The noise is close to constant across the box for most rows (σ_rep/σ_base .57-1.90 in pc), with one outlier
    (KPa_intuitive in pd, 30×: a ratio with a small denominator).
 
@@ -123,7 +123,7 @@ taking .88 as reachable: idiosyncratic variance goes from (1 − .47)σ² to .12
 .12σ² in pd (× .17), equivalent to 4.4× and 5.8× the seeds *for the emulator's training noise*; the seed term of the
 implausibility is not reduced (a common shock is still a bias at a single seed). Held-out R², misfit held fixed: median
 .84 → .91 (pc), .73 → .83 (pd); trusted rows 23 → 29 (pc), 21 → 25 (pd) in round 1, 21 → 27 and 16 → 21 under round 2's
-gate (P1_gain .48 → .78, B1_test .44 → .76, AT3_beta .30 → .78, TK_trap .62 → .87, N2_overall .34 → .87 in pc). pd kept
+gate (P1_gain [sealed] → [sealed], B1_test [sealed] → [sealed], AT3_beta [sealed] → [sealed], TK_trap [sealed] → [sealed], N2_overall [sealed] → [sealed] in pc). pd kept
 share with B: 2.12% (r1), 1.37% (r1+r2), which the current formula reaches with **about 2× (r1) and 4× (r2) the seeds**
 (1.4× and 1.9× over B alone). Uncertain: whether .88 holds when 18 constants move at once; phase 2 measures it.
 
@@ -132,13 +132,13 @@ mean difference of answers on a probe branch (TG_routine, TK_trap, KPb_before, K
 an OLS coefficient on logged answers (D1_*), counts of errors (H1_*). Correlations, SDs and ratios (P2_achievement,
 G1R_*, LC_rho, AT1_d, AT3_*, B1_test, N2) change their estimand when the 0/1 answers are replaced by probabilities
 (measurement error is part of the observed statistic), and latent-state rows (AT3_beta, P2_self_concept) have no
-answer noise at all. Binomial bounds (p(1−p) ≤ .25, N = 500, the items each row reads): TG_routine Var ≤
+answer noise at all. Binomial bounds (p(1−p) ≤ [sealed], N = 500, the items each row reads): TG_routine Var ≤
 .25/40·(2/250) = 5.0e-5, SD ≤ .0071 against seed SD .016-.017 in region, α (answer share of seed variance) ≤ .19;
-TK_trap (≈ 8 trap items × 12 components, 250 v 250) SD ≤ .0046 against .012-.013, α ≤ .14; KPb_before (5 items × 500 ×
+TK_trap (≈ 8 trap items × 12 components, 250 v 250) SD ≤ [sealed] against [sealed]-[sealed], α ≤ [sealed]; KPb_before (5 items × 500 ×
 4 domains) SD ≤ .0044 against .014-.016, α ≤ .10; KPbT_* (5 items × 250 × 12) SD ≤ .004 against .021-.026, α ≤ .03.
 P13, D1 and H1 need the probabilities to bound (D1's item logits on ≥ 30 first attempts suggest α could be .5).
 With those α (and .5 on D1, P13, .3 on H1), pd's kept share moves 2.56% → 2.50% (r1), i.e. **1.0-1.04×**; R² rises for
-the rows themselves (TG_routine .01 → .21 in pc) but none of the binding rows is RB-eligible except D1_interactivity.
+the rows themselves (TG_routine [sealed] → [sealed] in pc) but none of the binding rows is RB-eligible except D1_interactivity.
 Cheap and exact, low yield for these targets; larger for rate targets (accuracy by condition, retention by gap).
 
 **(c) Replicates, heteroscedastic emulators, a GP with active variables.** Replicates are already run in refocus rounds

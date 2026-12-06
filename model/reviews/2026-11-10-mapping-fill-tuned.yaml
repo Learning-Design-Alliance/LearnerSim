@@ -48,7 +48,7 @@ targets:
       how: unreported record (field stays 'unspecified: not reported in source')
       checked_in: "Van Yperen et al. 2014 full text (VanYperen2014 check above); 6 Nov verifications out/audit/mapping-2026-11-06/batch5-verified.yaml and out/audit/fulltext-2026-11-06/map-b1-verified.yaml"
       widening: {kind: reliability, range: [0.56, 0.80]}
-      range_derivation: "goal side PALS2000 Mastery (Revised) .85; performance side class default [0.66, 0.93] (SaupeEimers2013 one/two-semester GPA .66-.84; MCAS1999/MCAS2016 state tests .85-.93; reviews/2026-11-10-reliability-ranges.yaml, AT5_d). .85 x .66 = .561 -> .56; .85 x .93 = .7905 -> .80 (outward)"
+      range_derivation: "goal side PALS2000 Mastery (Revised) .85; performance side class default [0.66, 0.93] (SaupeEimers2013 one/two-semester GPA .66-.84; MCAS1999/MCAS2016 state tests sealed-sealed; reviews/2026-11-10-reliability-ranges.yaml, AT5_d). sealed x sealed = sealed -> sealed; sealed x sealed = sealed -> sealed (outward)"
     - field: estimand.timing_lag
       how: unreported record, no widening (only reliability takes one)
       checked_in: "Van Yperen et al. 2014 pp. 3-4 (Study Objectives; Moderators), Table 7 p. 12; coded moderators are domain, AG measure, age, sex, nationality and publication status; no time-order coding"
@@ -71,7 +71,7 @@ targets:
 - key: H1_bottom
   fills:
     - field: estimand.reliability
-      how: "unreported record carried from H1_bottom_1101b (same source, Wood & Wood 1999, same grouping pre-test); widening [0.93, 0.95] RANGE-CITED from reviews/2026-11-10-reliability-ranges.yaml (Hodgen2024 p. 98; CelikGunes2013 p. 1170)"
+      how: "unreported record carried from H1_bottom_1101b (same source, Wood & Wood 1999, same grouping pre-test); widening [sealed, sealed] RANGE-CITED from reviews/2026-11-10-reliability-ranges.yaml (Hodgen2024 p. 98; CelikGunes2013 p. 1170)"
       pattern_check: "unreported_status(): estimand.reliability unset ('unspecified: not reported in source'), source.read_level FULL, blind writer: declared"
 - key: H1_top
   fills:
@@ -154,7 +154,7 @@ targets:
     - field: estimand.reliability
       how: unreported record (Lei et al. 2018, FULL, no reliability coded or corrected; batch-8 verified)
       widening: {kind: reliability, range: [0.66, 0.93]}
-      range_derivation: "achievement side only: class default grades/state tests [0.66, 0.93] (reviews/2026-11-10-reliability-ranges.yaml, AT5_d). The engagement side has no cited range here, so the widening understates"
+      range_derivation: "achievement side only: class default grades/state tests [sealed, sealed] (reviews/2026-11-10-reliability-ranges.yaml, AT5_d). The engagement side has no cited range here, so the widening understates"
     - field: estimand.timing_lag
       how: unreported record
       checked_in: "Lei et al. 2018 p. 522 (Data Analysis): where a study reported correlations at several time periods, one effect size (their average) was kept; no lag coded"

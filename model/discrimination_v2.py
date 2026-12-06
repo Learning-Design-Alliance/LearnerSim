@@ -141,7 +141,7 @@ since D0031 includes G2_heavy_ts and PS1_spin, so their detection floors are thi
 THE HELD-OUT READ (registered here; read once, on the final base, never tuned to): `heldout` reads each held-out key's
 mean over the 10 base runs (seed SE beside) against targets.current()'s band for it (P8_pre_post through its scored form
 P8_pre_post_dis, D0030); verdict per key "IN" (the mean inside the band, closed) or "OUT (<z> SE outside)"; the two keys
-added by D0031 carry their registered verdicts "G2_heavy_ts: <PASS | FAIL> (<mean> [SE <se>] against [.059, .210];
+added by D0031 carry their registered verdicts "G2_heavy_ts: <PASS | FAIL> (<mean> [SE <se>] against [[sealed], [sealed]];
 FLOOR <PASS | FAIL>)" and the same for PS1_spin against [.005, .12], a key whose floor fails reading "BELOW DETECTION
 FLOOR" beside its value; reported with the count IN of every held-out key read. Writes
 out/discrimination-v2/heldout-v4.json and .md. Placement: out/discrimination-v2/placement-v4.md.

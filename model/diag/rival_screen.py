@@ -198,7 +198,7 @@ A3.4 THE 8 SWITCHES (each a discovery; what was missing, then the switch):
       alpha .93 against the harness's .80.
   peers/nominations-not-help: switch = the M4 rows read on nominations (patterns.m4_nominations, the source's question)
       instead of any help event. Floor: nominations' reciprocity minus help events' < 0 at 3 SE (SIG base). Readout:
-      M4_reciprocity [.30, .60] and M4_density [.03, .29] (not among the 33): inside its band CANDIDATE FIX (reading),
+      M4_reciprocity [[sealed], [sealed]] and M4_density [[sealed], [sealed]] (not among the 33): inside its band CANDIDATE FIX (reading),
       toward it PARK, away TESTED: DISFAVOURED.
   summer/measurement-artefact: switch = P13 read test-dated: form 1301 30 school days before the break against form
       1301 30 school days after it (form 1302 after it reported), over the spring SD. Floor: dated minus immediate > 0

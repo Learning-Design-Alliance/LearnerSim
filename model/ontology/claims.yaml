@@ -328,7 +328,7 @@ claims:
   location: "Results (ERIC ED557355 online-first copy, p. 6; print p. 905)"
   primary_check: {by: claude/unspecified (row 227 session), at: 2026-11-17, location: "Results, ERIC ED557355 p. 6", tier: machine-confirmed}
   used_by:
-    - {kind: context, ref: IL1_d1, note: "the band [.20, .70] of targets.yaml IL1_d1 rests on this estimate (with Brunmair & Richter's maths .34); the printed d equals the RMS-of-SDs form, not the paired-difference form (targets.yaml mapping)"}
+    - {kind: context, ref: IL1_d1, note: "the band [sealed, sealed] of targets.yaml IL1_d1 rests on this estimate (with Brunmair & Richter's maths sealed); the printed d equals the RMS-of-SDs form, not the paired-difference form (targets.yaml mapping)"}
     - {kind: row, ref: "227"}
   note: "Interleaving here is the package interleaving plus spacing: blocked problems sat in one assignment, interleaved ones across assignments; the Discussion says the large effect 'probably reflects the spacing effect'. The IL1 harness (one session, test next day) has no day-scale spacing contrast."
 
@@ -624,7 +624,7 @@ claims:
   primary_check: {by: claude/unspecified (row 193 source check), at: 2026-11-17, location: "pp. 210, 214, 215", tier: machine-confirmed}
   used_by:
     - {kind: rival, ref: goals/no-harvest-link}
-    - {kind: row, ref: G4_wa, note: "construct-adjacent proposal (row 193): centre .14, spread .07, widening .10; the predictor is effort items, not a work-avoidance goal"}
+    - {kind: row, ref: G4_wa, note: "construct-adjacent proposal (row 193): centre sealed, spread sealed, widening .10; the predictor is effort items, not a work-avoidance goal"}
   note: No work-avoidance goal was measured. The sign of 'work hard at math' is printed both ways with one F; the text reads it as less effort with more gaming.
 
 - id: frustration-vs-gaming-baker-2008
@@ -890,7 +890,7 @@ claims:
   location: online-first PDF p. 25 (Overall Meta-Analyses); Table 2, p. 26; sample p. 7; PEESE p. 38
   primary_check: {by: claude/unspecified (row 176 source check), at: 2026-11-17, location: "online-first PDF p. 25; Table 2, p. 26", tier: machine-confirmed}
   used_by:
-    - {kind: row, ref: LE_d, note: "report-only target LE_d (targets.yaml) d .40 matches; PEESE finds at least moderate publication bias, and with no enhancing moderator present the predicted transfer is null or negative"}
+    - {kind: row, ref: LE_d, note: "report-only target LE_d (targets.yaml) d sealed matches; PEESE finds at least moderate publication bias, and with no enhancing moderator present the predicted transfer is null or negative"}
 
 - id: productive-failure-young-learners-sinha-kapur-2021
   status: checked

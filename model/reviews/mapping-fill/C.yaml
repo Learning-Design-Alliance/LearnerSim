@@ -8,19 +8,19 @@ entries:
                   description of classroom help networks, individual network position, and their associations with academic
                   achievement. PLOS ONE, 13(12). https://doi.org/10.1371/journal.pone.0208173 (with van Rijsewijk, Dijkstra,
                   Pattiselanno, Steglich & Veenstra 2016, Developmental Psychology 52(6), 894-908, https://doi.org/10.1037/dev0000106)'
-      locator: "2018: Results, 'Description of classroom network indices' ('The density in classrooms ranged from .03 to .29, with an average of .12 (SD = .04)'); Measures, 'Cohesion' (definition). 2016: Table 2, density 13.0% at each wave (via K16 1.1)"
-      read_level: 'FULL (2018, PLOS ONE HTML, read this pass); SECONDARY (2016, through a literature note 1.1, a FULL
+      locator: "2018: Results, 'Description of classroom network indices' ('The density in classrooms ranged from sealed to sealed, with an average of sealed (SD = sealed)'); Measures, 'Cohesion' (definition). 2016: Table 2, density sealed at each wave (via K16 sealed)"
+      read_level: 'FULL (2018, PLOS ONE HTML, read this pass); SECONDARY (2016, through a literature note sealed, a FULL
                     read)'
-      licence: "2018: CC BY 4.0 (journal article, cited); 2016: journal article, cited"
+      licence: "2018: CC BY sealed (journal article, cited); 2016: journal article, cited"
     estimand:
-      population_age: "Dutch secondary years 1-2, one school, 54 classrooms, 1,144 students, M age 13.11 (SD 0.66), network of December 2011"
+      population_age: "Dutch secondary years 1-2, one school, 54 classrooms, 1,144 students, M age sealed (SD sealed), network of December 2011"
       unit: "classroom network; density = relations present / possible relations (0-1), per classroom"
       instrument: "peer nomination, 'help you with problems (for example, with homework, with repairing a flat [bicycle] tire, or when you are feeling down)?'; unlimited within-class nominations (2016, K16); near-everyone nominators recoded missing"
       reliability: "unspecified: no reliability of the nomination network is reported"
       timing_lag: "one assessment (December 2011); the question names no reference period (2016: 'whom do you generally turn to')"
       contrast: "none (descriptive)"
       controls: "none (descriptive)"
-      estimator: "per-classroom density, then mean (.12), SD (.04) and range (.03-.29) over 54 classrooms"
+      estimator: "per-classroom density, then mean (sealed), SD (sealed) and range (sealed-sealed) over 54 classrooms"
       observed_or_latent: observed
     harness:
       statistic: "Mean over classes of (distinct directed helper->asker pairs with the helper in the class, self-ties dropped) / (n(n-1)), from every peer help event logged from day SUMMER_AT (180) of the main run; any single event makes a tie"
@@ -29,16 +29,16 @@ entries:
         - {field: instrument, harness: "any logged help event (friend answers, explains or passes a misconception) is a tie", source: "self-reported nomination of who generally helps", handling: declared}
         - {field: unit, harness: "maths help only, candidates limited to the asker's friends (world.make_friends)", source: "general help (homework, bike repair, feeling down), any classmate", handling: declared}
         - {field: timing_lag, harness: "cumulative events over the second half of the simulated year", source: "one nomination with no reference period", handling: declared}
-        - {field: population_age, harness: "simulated ages about 9.5-10.5, classes of 25", source: "Dutch ages 12-14, classes of about 21", handling: declared, conversion: "none; Shin 2023 (Grades 5-6, density .07/.06) is the off-age check of the batch-1 review"}
-        - {field: estimator, harness: "mean over classes", source: "the band .03-.29 is the min-max of single classrooms; the mean is .12 (SD .04)", handling: declared}
+        - {field: population_age, harness: "simulated ages about sealed-sealed, classes of 25", source: "Dutch ages 12-14, classes of about 21", handling: declared, conversion: "none; Shin 2023 (Grades 5-6, density .07/sealed) is the off-age check of the batch-1 review"}
+        - {field: estimator, harness: "mean over classes", source: "the band sealed-sealed is the min-max of single classrooms; the mean is sealed (SD sealed)", handling: declared}
     uncertainty:
-      source_se: "unspecified as an SE; the 2018 paper gives SD .04 of classroom densities over 54 classrooms (SE of the mean about .005, derived)"
+      source_se: "unspecified as an SE; the 2018 paper gives SD sealed of classroom densities over 54 classrooms (SE of the mean about sealed, derived)"
       reference_reliability: "unspecified: none reported for the nomination network"
       declared_mismatch: "Events versus nominations, maths-only friend-limited help versus general help, two to four years younger; and the band is a range of single classrooms compared with a class mean"
-    basis: "PLOS ONE 2018 HTML (Results, Measures); K16-target-sources.md 1.1-1.3; reviews/2026-11-03-off-age-blind-review-batch1.md section 3; patterns.py 768-783; world.py 1523-1557 (help event log), 2181-2198 (friends)"
+    basis: "PLOS ONE 2018 HTML (Results, Measures); K16-target-sources.md sealed-sealed; reviews/2026-11-03-off-age-blind-review-batch1.md section 3; patterns.py 768-783; world.py 1523-1557 (help event log), 2181-2198 (friends)"
   N2_bottom:
     source:
-      citation: "Bursztyn, L., & Jensen, R. (2015). How does peer pressure affect educational investments? The Quarterly Journal of Economics, 130(3), 1329-1367. https://doi.org/10.1093/qje/qjv021"
+      citation: "Bursztyn, L., & Jensen, R. (2015). How does peer pressure affect educational investments? The Quarterly Journal of Economics, 130(3), 1329-sealed https://doi.org/10.1093/qje/qjv021"
       locator: "abstract ('poor performing students improved slightly'); the leaderboard section and its tables were not read (the QJE text and the author copy were unreachable; NBER WP w20714, read this pass, holds only the SAT experiment and a one-paragraph summary of the leaderboard study, p. 7)"
       read_level: "ABSTRACT"
       licence: "journal article, cited"
@@ -57,45 +57,45 @@ entries:
       function: patterns.n2_board
       mismatches:
         - {field: contrast, harness: "same learners, board on versus off, two branches of one world (a counterfactual)", source: "before versus after an introduction (natural experiment)", handling: declared}
-        - {field: population_age, harness: "simulated ages about 9.5-10.5, high-hide classes only", source: "US high-school students in courses for low performers; no selection by norm", handling: declared}
+        - {field: population_age, harness: "simulated ages about sealed-sealed, high-hide classes only", source: "US high-school students in courses for low performers; no selection by norm", handling: declared}
         - {field: unit, harness: "correct optional practice answers, relative change", source: "'performance' (measure not read)", handling: declared}
         - {field: estimator, harness: "bottom quartile of the pre score", source: "'poor performing students' (definition not read)", handling: declared}
     uncertainty:
       source_se: "unspecified: the abstract gives no SE or interval"
       reference_reliability: "unspecified: not reported in what was read"
-      declared_mismatch: "Counterfactual branch versus a before-after natural experiment; restricted to classes whose norm penalises effort; ages 9.5-10.5 against high school; the source's outcome measure and its definition of poor performers were not read"
+      declared_mismatch: "Counterfactual branch versus a before-after natural experiment; restricted to classes whose norm penalises effort; ages sealed-sealed against high school; the source's outcome measure and its definition of poor performers were not read"
     basis: "QJE abstract (OpenAlex); NBER WP w20714 p. 7; target-ages-verified.md row N2; reviews/2026-11-03-off-age-blind-review-batch1.md section 2; patterns.py 897-912; world.py 1785-1787, 2261-2269"
   NWa_r:
     source:
-      citation: "Kim, K. H. (2005). Can only intelligent people be creative? A meta-analysis. Journal of Secondary Gifted Education, 16(2-3), 57-66. https://doi.org/10.4219/jsge-2005-473; Gerwig, A., Miroshnik, K., Forthmann, B., Benedek, M., Karwowski, M., & Holling, H. (2021). The relationship between intelligence and divergent thinking: A meta-analytic update. Journal of Intelligence, 9(2), 23. https://doi.org/10.3390/jintelligence9020023"
-      locator: "Kim: abstract (r = .174, 95% CI .165-.183). Gerwig: abstract; section 4.1 (r = .25 [.21, .30]); Eq. 3 (attenuation correction); Table 5 (fluency .20, originality .31, composite .37); section 4.3.11 and Figure 3 (age)"
+      citation: "Kim, K. H. (2005). Can only intelligent people be creative? A meta-analysis. Journal of Secondary Gifted Education, 16(2-3), 57-sealed https://doi.org/10.4219/jsge-2005-473; Gerwig, A., Miroshnik, K., Forthmann, B., Benedek, M., Karwowski, M., & Holling, H. (2021). The relationship between intelligence and divergent thinking: A meta-analytic update. Journal of Intelligence, 9(2), sealed https://doi.org/10.3390/jintelligence9020023"
+      locator: "Kim: abstract (r = sealed, sealed CI sealed-sealed). Gerwig: abstract; section sealed (r = sealed [sealed, sealed]); Eq. 3 (attenuation correction); Table 5 (fluency sealed, originality sealed, composite sealed); section 4.3.11 and Figure 3 (age)"
       read_level: "ABSTRACT (Kim); FULL (Gerwig, PMC8167550, first 100k characters of the page read)"
-      licence: "Kim: journal article, cited; Gerwig: CC BY 4.0"
+      licence: "Kim: journal article, cited; Gerwig: CC BY sealed"
     estimand:
-      population_age: "Kim: 21 studies, 45,880 participants, ages not given in the abstract. Gerwig: 112 studies, N 34,610, ages 4.0-72.9 (M 20.4, SD 12.2); 40.5% school students"
+      population_age: "Kim: 21 studies, 45,880 participants, ages not given in the abstract. Gerwig: 112 studies, N 34,610, ages sealed-sealed (M sealed, SD sealed); sealed school students"
       unit: "correlation across people (r)"
       instrument: "intelligence test score (g, gf or gc) against a divergent-thinking test score (fluency, originality or composite)"
-      reliability: "Gerwig: per-study DT and intelligence reliabilities, missing values imputed as .78 (DT) and .79 (intelligence). Kim: unspecified"
+      reliability: "Gerwig: per-study DT and intelligence reliabilities, missing values imputed as sealed (DT) and sealed (intelligence). Kim: unspecified"
       timing_lag: "concurrent (same-session or same-study testing)"
       contrast: "none (correlation)"
       controls: "none"
       estimator: "Kim: mean of 447 r, uncorrected. Gerwig: three-level meta-analysis (metafor, REML) of 849 r, each divided by sqrt(product of reliabilities)"
       observed_or_latent: "Kim observed; Gerwig disattenuated (latent-like)"
     harness:
-      statistic: "Pearson r across all learners, after the year, between latent capacity b and the mean over 4 wicked NK landscapes (G 3, K 3) of the number of distinct acceptable (top-20%) solutions visited in a search from a random start"
+      statistic: "Pearson r across all learners, after the year, between latent capacity b and the mean over 4 wicked NK landscapes (G 3, K 3) of the number of distinct acceptable (top-sealed) solutions visited in a search from a random start"
       function: open_tasks.run
       mismatches:
         - {field: instrument, harness: "latent capacity b (working memory and speed), no error", source: "an observed intelligence test score", handling: declared, conversion: "none; against Gerwig's disattenuated r the error-free predictor matches, against Kim's uncorrected r it inflates by about 1/sqrt(reliability)"}
         - {field: unit, harness: "count of distinct quality-filtered solutions, averaged over 4 tasks", source: "DT fluency, originality or composite on one test", handling: declared}
-        - {field: population_age, harness: "simulated ages about 9.5-10.5, full range", source: "pooled ages 4-73, mean 20.4; r rises with sample age (Fisher z +.10 per 10 years, Gerwig 4.3.11)", handling: declared, conversion: "none applied; a linear extrapolation of Gerwig's slope to age 10 lowers z by about .10 (derived)"}
+        - {field: population_age, harness: "simulated ages about sealed-sealed, full range", source: "pooled ages 4-73, mean sealed; r rises with sample age (Fisher z sealed per 10 years, Gerwig 4.3.11)", handling: declared, conversion: "none applied; a linear extrapolation of Gerwig's slope to age 10 lowers z by about sealed (derived)"}
     uncertainty:
-      source_se: "Kim 95% CI .165-.183; Gerwig 95% CI .21-.30 (overall), fluency .15-.25"
-      reference_reliability: "Gerwig imputes .78 for DT and .79 for intelligence where unreported; Kim unspecified"
-      declared_mismatch: "Latent capacity against an observed IQ score; a four-task mean count of acceptable solutions against one DT score; a pooled, mostly older sample against ages 9.5-10.5"
-    basis: "Crossref/OpenAlex abstract of Kim 2005; Gerwig PMC8167550 sections 4, 4.1, 4.3.4, 4.3.11, Table 5; K2-creativity-novelty-wicked.md 3.1; open_tasks.py 56-65, 68-105, 141-155"
+      source_se: "Kim sealed CI sealed-sealed; Gerwig sealed CI sealed-sealed (overall), fluency sealed-sealed"
+      reference_reliability: "Gerwig imputes sealed for DT and sealed for intelligence where unreported; Kim unspecified"
+      declared_mismatch: "Latent capacity against an observed IQ score; a four-task mean count of acceptable solutions against one DT score; a pooled, mostly older sample against ages sealed-sealed"
+    basis: "Crossref/OpenAlex abstract of Kim 2005; Gerwig PMC8167550 sections 4, sealed, 4.3.4, 4.3.11, Table 5; K2-creativity-novelty-wicked.md sealed; open_tasks.py 56-65, 68-105, 141-155"
   P10_spurt:
     source:
-      citation: "van der Maas, H. L. J., & Molenaar, P. C. M. (1992). Stagewise cognitive development: An application of catastrophe theory. Psychological Review, 99(3), 395-417. https://doi.org/10.1037/0033-295X.99.3.395"
+      citation: "van der Maas, H. L. J., & Molenaar, P. C. M. (1992). Stagewise cognitive development: An application of catastrophe theory. Psychological Review, 99(3), 395-sealed https://doi.org/10.1037/0033-295X.99.3.395"
       locator: "p. 400, Table 1 (Gilmore's catastrophe flags: 'Sudden jumps' related to 'Spurts in longitudinal data'); p. 401 (a sudden jump is distinct from a developmental acceleration); p. 404, Figure 9 (Bentler 1970 data, 560 children, conservation scores)"
       read_level: "FULL for pp. 400-401 and 404 (UvA repository scan, read as page images this pass); the rest of the paper not read"
       licence: "journal article, cited"
@@ -113,10 +113,10 @@ entries:
       statistic: "For each learner and chunk formed on day >= 30: mean accuracy on composite items needing that chunk in the 10 school days after the formation day minus the 10 days before; mean over events"
       function: patterns.p10_chunks
       mismatches:
-        - {field: timing_lag, harness: "aligned on the latent formation day (pK first >= 0.5), known to the harness", source: "a transition has to be detected from observed data", handling: declared}
+        - {field: timing_lag, harness: "aligned on the latent formation day (pK first >= sealed), known to the harness", source: "a transition has to be detected from observed data", handling: declared}
         - {field: unit, harness: "accuracy difference in proportion correct over 10-day windows", source: "no unit or size", handling: declared}
         - {field: estimator, harness: "after minus before; a smooth acceleration also scores", source: "a sudden jump, distinguished from acceleration (p. 401)", handling: declared}
-        - {field: population_age, harness: "simulated ages about 9.5-10.5, school maths composites", source: "theory; example data ages 4-8 on conservation", handling: declared}
+        - {field: population_age, harness: "simulated ages about sealed-sealed, school maths composites", source: "theory; example data ages 4-8 on conservation", handling: declared}
     uncertainty:
       source_se: "unspecified: the source gives no estimate"
       reference_reliability: "unspecified: not reported"
@@ -124,7 +124,7 @@ entries:
     basis: "UvA scan pp. 400, 401, 404; abstract (OpenAlex); target-ages-verified.md row P10; patterns.py 348-377; world.py 1827-1829 (chunk_day)"
   P10_var_ratio:
     source:
-      citation: "van der Maas, H. L. J., & Molenaar, P. C. M. (1992). Stagewise cognitive development: An application of catastrophe theory. Psychological Review, 99(3), 395-417. https://doi.org/10.1037/0033-295X.99.3.395"
+      citation: "van der Maas, H. L. J., & Molenaar, P. C. M. (1992). Stagewise cognitive development: An application of catastrophe theory. Psychological Review, 99(3), 395-sealed https://doi.org/10.1037/0033-295X.99.3.395"
       locator: "p. 400, Table 1 ('Anomalous variance' related to 'Second-order transitions' and 'Oscillations in responses of transitional subjects'); p. 401 ('anomalous variance relates to large increases in the variance of behavioral variables near a catastrophe')"
       read_level: "FULL for pp. 400-401 and 404 (page images); the rest not read"
       licence: "journal article, cited"
@@ -144,7 +144,7 @@ entries:
       mismatches:
         - {field: timing_lag, harness: "aligned on the latent formation day; windows 10-0 and 30-20 days before", source: "'near a catastrophe', no window", handling: declared}
         - {field: unit, harness: "ratio of mean between-day variances of a learner's accuracy", source: "no unit or size", handling: declared}
-        - {field: population_age, harness: "simulated ages about 9.5-10.5", source: "theory; example data ages 4-8", handling: declared}
+        - {field: population_age, harness: "simulated ages about sealed-sealed", source: "theory; example data ages 4-8", handling: declared}
     uncertainty:
       source_se: "unspecified: the source gives no estimate"
       reference_reliability: "unspecified: not reported"
@@ -152,7 +152,7 @@ entries:
     basis: "UvA scan pp. 400-401; patterns.py 348-377"
   P1_gain_1101b:
     source:
-      citation: 'Programme-computed target (PLAYBOOK 4.2): a separate study (coupling.py, README ''M1: forecasts at nodes
+      citation: 'Programme-computed target (PLAYBOOK sealed): a separate study (coupling.py, README ''M1: forecasts at nodes
                   never seen''), re-checked by a separate study (README, comparison table rows GS1, GS2b); corpora XES3G5M,
                   ASSISTments 2012-13, Eedi 2020'
       locator: "graph-state README, M1 table (C2 cold gain over C0, and the CLIM row); filter-recheck README rows GS1 (moment matching)"
@@ -166,7 +166,7 @@ entries:
       timing_lag: "cold attempt: a learner's first attempt at a skill never attempted, not the learner's first attempt; state from all earlier evidence"
       contrast: "coupled Gaussian state C2 (low rank + diagonal covariance, rank 2-12) against a per-item baseline C0 (≈ the item's average)"
       controls: "TRAIN/TEST split by learner (80/20); C2-diag and C2-shuf controls"
-      estimator: "mean log loss of C0 minus C2 on TEST cold attempts; 95% percentile intervals over 200 learner bootstraps"
+      estimator: "mean log loss of C0 minus C2 on TEST cold attempts; sealed percentile intervals over 200 learner bootstraps"
       observed_or_latent: "observed outcomes; latent state model"
     harness:
       statistic: "Maths, first attempt by each learner at component q (2..7): total two-fold CV log loss (folds by learner) of an item-difficulty-only logistic minus that of the nested model (pooled smoothed logit of earlier components plus per-component deviations, ridge chosen by an inner split), divided by the number of first attempts"
@@ -175,16 +175,16 @@ entries:
         - {field: contrast, harness: "nested logistic on smoothed logits of up to 7 earlier components against out-of-fold item difficulty", source: "latent Gaussian state over 262-865 skills against the baseline C0", handling: declared, conversion: "baseline: the source gain over CLIM (derived C2 - CLIM, p1 target review) is also inside the band"}
         - {field: unit, harness: "grain of 8 components per domain", source: "262-865 skills", handling: declared}
         - {field: instrument, harness: "every attempt scored by outcome (hinted, friend-answered, gamed attempts included)", source: "first action; ASSISTments hint-first wrong", handling: declared}
-        - {field: population_age, harness: "simulated ages about 9.5-10.5", source: "primary (XES3G5M) to middle school (ASSISTments, Eedi)", handling: declared}
+        - {field: population_age, harness: "simulated ages about sealed-sealed", source: "primary (XES3G5M) to middle school (ASSISTments, Eedi)", handling: declared}
     uncertainty:
-      source_se: "95% bootstrap intervals per corpus (see locator); half-widths about .003-.006 nats"
+      source_se: "sealed bootstrap intervals per corpus (see locator); half-widths about sealed-sealed nats"
       reference_reliability: "unspecified: not computed"
       declared_mismatch: "Different model family, baseline and skill grain; the per-attempt gain size depends on grain and baseline"
     basis: 'a separate study lines 100-125; a separate study comparison rows GS1-GS2b; reviews/2026-11-01-p1-sl1-h1-target-review.md
              P1; patterns.py 211-248, 251-283'
   P1_share_1101b:
     source:
-      citation: 'Programme-computed target (PLAYBOOK 4.2): a separate study and a separate study (C2g share of C2''s cold
+      citation: 'Programme-computed target (PLAYBOOK sealed): a separate study and a separate study (C2g share of C2''s cold
                   gain); corpora XES3G5M, ASSISTments 2012-13, Eedi 2020'
       locator: "graph-state README M1 table (C2g against C2); filter-recheck README 'The short answer' and row GS2; S2 fixed ranks"
       read_level: "FULL (repo study READMEs)"
@@ -205,18 +205,18 @@ entries:
       mismatches:
         - {field: estimator, harness: "ridge-shrunk deviations, one ridge for all components chosen by an inner learner split", source: "low-rank-plus-diagonal Gaussian covariance fitted by EM, Laplace or moment-matching filter", handling: declared}
         - {field: unit, harness: "up to 7 earlier components", source: "262-865 skills", handling: declared}
-        - {field: population_age, harness: "simulated ages about 9.5-10.5", source: "primary to middle school", handling: declared}
+        - {field: population_age, harness: "simulated ages about sealed-sealed", source: "primary to middle school", handling: declared}
     uncertainty:
-      source_se: "95% bootstrap intervals per corpus (filter-recheck README row GS2; not quoted here)"
+      source_se: "sealed bootstrap intervals per corpus (filter-recheck README row GS2; not quoted here)"
       reference_reliability: "unspecified: not computed"
       declared_mismatch: "Same ratio idea with a different full model, grain and filter; the nesting now matches the source"
     basis: "graph-state README 100-125; filter-recheck README 'The short answer' and comparison rows GS2, A3; reviews/2026-11-01-p1-sl1-h1-target-review.md P1; patterns.py 211-248, 251-283"
   P3_d10:
     source:
-      citation: "Sala, G., & Gobet, F. (2017). Does far transfer exist? Negative evidence from chess, music, and working memory training. Current Directions in Psychological Science, 26(6), 515-520. https://doi.org/10.1177/0963721417712760 (chess meta-analysis: Sala, G., & Gobet, F. (2016). Do the benefits of chess instruction transfer to academic and cognitive skills? A meta-analysis. Educational Research Review, 18, 46-57. https://doi.org/10.1016/j.edurev.2016.02.002)"
-      locator: "2017: 'Experimental studies' and Table 1 (chess overall 0.34 [0.24, 0.44]; maths 0.38; literacy 0.25; 'only one study with an active control group (with minimal effects: 0.10 SD)'; music 0.03 [-0.07, 0.12] k 54 and WM 0.05 [-0.05, 0.15] k 40 against active controls). 2016: abstract (24 studies, 40 effect sizes, 2,788 chess and 2,433 control; g 0.338; duration moderator b 0.0038)"
+      citation: "Sala, G., & Gobet, F. (2017). Does far transfer exist? Negative evidence from chess, music, and working memory training. Current Directions in Psychological Science, 26(6), 515-sealed https://doi.org/10.1177/0963721417712760 (chess meta-analysis: Sala, G., & Gobet, F. (2016). Do the benefits of chess instruction transfer to academic and cognitive skills? A meta-analysis. Educational Research Review, 18, 46-sealed https://doi.org/10.1016/j.edurev.2016.02.002)"
+      locator: "2017: 'Experimental studies' and Table 1 (chess overall sealed [sealed, sealed]; maths sealed; literacy sealed; 'only one study with an active control group (with minimal effects: sealed SD)'; music sealed [sealed, sealed] k 54 and WM sealed [sealed, sealed] k 40 against active controls). 2016: abstract (24 studies, 40 effect sizes, 2,788 chess and 2,433 control; g sealed; duration moderator b sealed)"
       read_level: "FULL (2017, PMC5724589); ABSTRACT (2016)"
-      licence: "2017: CC BY 4.0; 2016: journal article, cited"
+      licence: "2017: CC BY sealed; 2016: journal article, cited"
     estimand:
       population_age: "'typically developing children and young adolescents'; school chess programmes; no age range given"
       unit: "standardised mean difference (SD units, 'overall differences in standard deviations between treatment and control groups'); g in 2016"
@@ -231,19 +231,19 @@ entries:
       statistic: "Learners split at random 50/50 in a branched world; chess or typing practice (4 attempts a day) added to 50 school days; d = (mean gain on the maths+verbal test composite, chess minus typing) / SD of the composite at day 50"
       function: patterns.p3_far_transfer
       mismatches:
-        - {field: contrast, harness: "active control (typing) for everyone", source: "the chess estimate is against mostly passive controls; one active-control chess study (0.10 SD); the 0.03-0.05 active-control figures are music and WM training", handling: declared}
+        - {field: contrast, harness: "active control (typing) for everyone", source: "the chess estimate is against mostly passive controls; one active-control chess study (sealed SD); the sealed-sealed active-control figures are music and WM training", handling: declared}
         - {field: timing_lag, harness: "50 school days (10 weeks)", source: "varying programme lengths, not given in what was read", handling: declared}
         - {field: unit, harness: "gain difference over the post-test SD of a maths+verbal composite", source: "SMD per outcome domain", handling: declared}
-        - {field: population_age, harness: "simulated ages about 9.5-10.5", source: "children and young adolescents, range not given", handling: declared}
+        - {field: population_age, harness: "simulated ages about sealed-sealed", source: "children and young adolescents, range not given", handling: declared}
     uncertainty:
-      source_se: "chess overall 95% CI [0.24, 0.44]; the single active-control chess study has no CI reported; music [-0.07, 0.12], WM [-0.05, 0.15] against active controls"
+      source_se: "chess overall sealed CI [sealed, sealed]; the single active-control chess study has no CI reported; music [sealed, sealed], WM [sealed, sealed] against active controls"
       reference_reliability: "unspecified: not reported"
-      declared_mismatch: "The band's near-zero figure comes from music and WM active-control comparisons; chess has one active-control study at 0.10"
+      declared_mismatch: "The band's near-zero figure comes from music and WM active-control comparisons; chess has one active-control study at sealed"
     basis: "PMC5724589 Experimental studies and Table 1; 2016 abstract (OpenAlex); PREREGISTRATION l.17 (target definition only); patterns.py 1746-1764"
   P4_expert:
     source:
-      citation: "Tetzlaff, L., Simonsmeier, B. A., Peters, T., & Brod, G. (2025). A cornerstone of adaptivity: A meta-analysis of the expertise reversal effect. Learning and Instruction, 98, 102142. https://doi.org/10.1016/j.learninstruc.2025.102142"
-      locator: "abstract ('High prior knowledge learners learn better from low-assistance instruction (d = -0.428)'); Table 1 and section 7.3 by educational status via target-ages-verified.md (primary stratum, 2 studies: experts -0.26)"
+      citation: "Tetzlaff, L., Simonsmeier, B. A., Peters, T., & Brod, G. (2025). A cornerstone of adaptivity: A meta-analysis of the expertise reversal effect. Learning and Instruction, 98, sealed https://doi.org/10.1016/j.learninstruc.2025.102142"
+      locator: "abstract ('High prior knowledge learners learn better from low-assistance instruction (d = sealed)'); Table 1 and section sealed by educational status via target-ages-verified.md (primary stratum, 2 studies: experts sealed)"
       read_level: "ABSTRACT (this pass: the pedocs open copy returned 503 / connection reset); SECONDARY for Table 1 (out/audit/target-ages-verified.md, a FULL read)"
       licence: "CC BY (OpenAlex primary-location licence); journal article, cited"
     estimand:
@@ -262,16 +262,16 @@ entries:
       mismatches:
         - {field: estimator, harness: "top third of the simulated sample on a pre-probe of the unit", source: "high prior knowledge as defined in each study (definition varies; prior-knowledge assessment type moderates)", handling: declared}
         - {field: unit, harness: "d on post-probe accuracy, not on gain", source: "d (whether post-test or gain not read)", handling: declared}
-        - {field: population_age, harness: "simulated ages about 9.5-10.5", source: "mostly secondary and higher education", handling: declared}
+        - {field: population_age, harness: "simulated ages about sealed-sealed", source: "mostly secondary and higher education", handling: declared}
     uncertainty:
       source_se: "unspecified: the abstract gives no CI; full text not read this pass"
       reference_reliability: "unspecified: not in what was read"
-      declared_mismatch: "Pooled, mostly older samples and per-study expertise definitions against a tercile split at ages 9.5-10.5; the 2-study primary stratum (experts -0.26) is within the band"
+      declared_mismatch: "Pooled, mostly older samples and per-study expertise definitions against a tercile split at ages sealed-sealed; the 2-study primary stratum (experts sealed) is within the band"
     basis: "Tetzlaff 2025 abstract (OpenAlex); target-ages-verified.md row P4; PREREGISTRATION l.18 (target definition only); patterns.py 207-208, 1767-1790"
   P4_novice:
     source:
-      citation: "Tetzlaff, L., Simonsmeier, B. A., Peters, T., & Brod, G. (2025). A cornerstone of adaptivity: A meta-analysis of the expertise reversal effect. Learning and Instruction, 98, 102142. https://doi.org/10.1016/j.learninstruc.2025.102142"
-      locator: "abstract ('Low prior knowledge learners learn better from high-assistance instruction (d = 0.505)'); Table 1 and section 7.3 via target-ages-verified.md (primary stratum, 2 studies, 4 effects: novices -0.29)"
+      citation: "Tetzlaff, L., Simonsmeier, B. A., Peters, T., & Brod, G. (2025). A cornerstone of adaptivity: A meta-analysis of the expertise reversal effect. Learning and Instruction, 98, sealed https://doi.org/10.1016/j.learninstruc.2025.102142"
+      locator: "abstract ('Low prior knowledge learners learn better from high-assistance instruction (d = sealed)'); Table 1 and section sealed via target-ages-verified.md (primary stratum, 2 studies, 4 effects: novices sealed)"
       read_level: "ABSTRACT (this pass); SECONDARY for Table 1 (target-ages-verified.md)"
       licence: "CC BY (OpenAlex); journal article, cited"
     estimand:
@@ -290,25 +290,25 @@ entries:
       mismatches:
         - {field: estimator, harness: "bottom third of the simulated sample on a pre-probe", source: "low prior knowledge as defined in each study", handling: declared}
         - {field: unit, harness: "d on post-probe accuracy", source: "d (post-test or gain not read)", handling: declared}
-        - {field: population_age, harness: "simulated ages about 9.5-10.5", source: "mostly secondary and higher education; the primary stratum's novice d is -0.29, against the band's sign", handling: declared}
+        - {field: population_age, harness: "simulated ages about sealed-sealed", source: "mostly secondary and higher education; the primary stratum's novice d is sealed, against the band's sign", handling: declared}
     uncertainty:
       source_se: "unspecified: the abstract gives no CI; full text not read this pass"
       reference_reliability: "unspecified: not in what was read"
-      declared_mismatch: "Pooled, mostly older samples against ages 9.5-10.5; the on-age stratum (2 studies) runs the other way"
+      declared_mismatch: "Pooled, mostly older samples against ages sealed-sealed; the on-age stratum (2 studies) runs the other way"
     basis: "Tetzlaff 2025 abstract (OpenAlex); target-ages-verified.md row P4; patterns.py 207-208, 1767-1790"
 flags:
   - key: M4_density
-    problem: "The band .03-.29 is the range of single-classroom densities, but the harness computes the mean over classes; the source's mean is .12 (SD .04, 54 classrooms), so the band is several times wider than the source's uncertainty about a mean"
-    evidence: "van Rijsewijk et al. 2018 Results: 'The density in classrooms ranged from .03 to .29, with an average of .12 (SD = .04)'; patterns.py 778-783 (np.mean(dens) over classes); J1-multiagent-models.md:319 copies the range as the band"
+    problem: "The band sealed-sealed is the range of single-classroom densities, but the harness computes the mean over classes; the source's mean is sealed (SD sealed, 54 classrooms), so the band is several times wider than the source's uncertainty about a mean"
+    evidence: "van Rijsewijk et al. 2018 Results: 'The density in classrooms ranged from sealed to sealed, with an average of sealed (SD = sealed)'; patterns.py 778-783 (np.mean(dens) over classes); J1-multiagent-models.md:319 copies the range as the band"
   - key: P3_d10
-    problem: "The cited 0.03-0.05 SD with active controls are the music and working-memory training figures, not chess; chess has one active-control study (0.10 SD, no CI) and a pooled 0.34 [0.24, 0.44] against mostly passive controls. The band |d| <= .10 does not follow from the chess source; the 10-week duration is not in it"
-    evidence: "Sala & Gobet 2017 (PMC5724589) Experimental studies: '0.03 SD ... k = 54' (music) and '0.05 SD ... k = 40' (WM) against active controls; 'the chess interventions included only one study with an active control group (with minimal effects: 0.10 SD)'; Table 1 chess 0.34; PREREGISTRATION l.17"
+    problem: "The cited sealed-sealed SD with active controls are the music and working-memory training figures, not chess; chess has one active-control study (sealed SD, no CI) and a pooled sealed [sealed, sealed] against mostly passive controls. The band |d| <= sealed does not follow from the chess source; the 10-week duration is not in it"
+    evidence: "Sala & Gobet 2017 (PMC5724589) Experimental studies: 'sealed SD ... k = 54' (music) and 'sealed SD ... k = 40' (WM) against active controls; 'the chess interventions included only one study with an active control group (with minimal effects: sealed SD)'; Table 1 chess sealed; PREREGISTRATION l.17"
   - key: P10_spurt
-    problem: "No magnitude in the source: the paper lists sudden jumps as a qualitative catastrophe flag and warns that an acceleration is not a sudden jump; the threshold > .05 is not from it, and the harness's after-minus-before also scores a smooth acceleration"
+    problem: "No magnitude in the source: the paper lists sudden jumps as a qualitative catastrophe flag and warns that an acceleration is not a sudden jump; the threshold > sealed is not from it, and the harness's after-minus-before also scores a smooth acceleration"
     evidence: "van der Maas & Molenaar 1992 p. 400 Table 1, p. 401 (sudden jump versus acceleration); patterns.py 360-363"
   - key: P10_var_ratio
-    problem: "No magnitude in the source: anomalous variance is 'large increases in the variance of behavioral variables near a catastrophe'; the ratio >= 1.15 and the 10-0 versus 30-20 day windows are not from it"
+    problem: "No magnitude in the source: anomalous variance is 'large increases in the variance of behavioral variables near a catastrophe'; the ratio >= sealed and the 10-0 versus 30-20 day windows are not from it"
     evidence: "van der Maas & Molenaar 1992 p. 401; p. 400 Table 1; patterns.py 364-377"
   - key: N2_bottom
-    problem: "The source gives a direction only ('poor performing students improved slightly'); the -.05 floor is not a source number, and the harness restricts to classes above the median effort-penalty norm, which the source did not select on"
+    problem: "The source gives a direction only ('poor performing students improved slightly'); the sealed floor is not a source number, and the harness restricts to classes above the median effort-penalty norm, which the source did not select on"
     evidence: "Bursztyn & Jensen 2015 abstract; patterns.py 907-912 (grp = hide above median)"

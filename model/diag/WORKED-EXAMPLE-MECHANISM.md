@@ -124,7 +124,7 @@ The performance sizes (+.79 novice mean, -.94 expert, same session) are targets,
 **Readings.**
 - B6_novice: about level 1's +.19 (novices know few steps), clear "+" at 3 SE.
 - B6_reversal: "-" at 3 SE, from the top third gaining less, not from novices gaining more.
-- P4_expert: toward [-.80, -.10] (Tetzlaff 2025 d -.43).
+- P4_expert: toward [[sealed], [sealed]] (Tetzlaff 2025 d [sealed]).
 - P4_novice: not away.
 - B1, B2, B3, B7, B8, P13: bit-identical (no assisted attempts).
 - SA1: not away from level 1's +.07 toward; its learners know little on day 0.

@@ -107,7 +107,7 @@ components:
          what: 'with KT_BKT_STATE on, the unlearned state answers KT_PG instead of q (the BKT emission)'}
     signature:
       statistic: SL1_err and X_master_err_diff_r
-      definition: SL1_err = error rate of masters (targets.yaml band [.03, .12], diagnostic); X_master_err_diff_r =
+      definition: SL1_err = error rate of masters (targets.yaml band [sealed, sealed], diagnostic); X_master_err_diff_r =
         r(item difficulty, error) among masters (diag/missing_switches.py)
       direction: X_master_err_diff_r toward 0 (slips are blind to difficulty)
       size: none printed
@@ -162,7 +162,7 @@ components:
       statistic: X_iafm_sd_ratio, IAFM_delta, IAFM_theta
       definition: >-
         SD(delta_i) / SD(gamma_k) from iAFM fitted to the world log (patterns.HARNESS_IAFM, iafm.fit_iafm);
-        IAFM_delta band [.033, .22] and IAFM_theta band [.158, .924] (targets.yaml, held-out)
+        IAFM_delta band [sealed, sealed] and IAFM_theta band [sealed, sealed] (targets.yaml, held-out)
       direction: "X_iafm_sd_ratio '-' under RATE_COMMON"
       size: >-
         Koedinger et al. 2023 Results: median SD of student rate .015 log odds per opportunity (M .022), of KC rate

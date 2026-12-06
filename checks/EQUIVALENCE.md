@@ -375,10 +375,10 @@ reference (`checks/reference/release-base-n500-seed0.json`, `base.json`) was reg
 
 What moved. Against the earlier reference, 345 of the 375 scalars differ (the fast world, seed 0), 40 of them fast
 targets. The largest is the testing effect, `P9_testing` .754 -> .376 (band [.2, .9]); the only fast target outside its
-band on seed 0 is `AT5_d`, -.003 -> -.022 against a lower edge of -.02, a near miss (.02 seed SDs). Over the 16 SD
+band on seed 0 is `AT5_d`, [sealed] -> [sealed] against a lower edge of [sealed], a near miss ([sealed] seed SDs). Over the 16 SD
 seeds, only `P9_testing`'s mean moves by more than 3 standard errors (.753 -> .367; SD .046 -> .044); every other
 target's 16-seed mean moves by less. The SDs that changed by more than a quarter: `P2_achievement` .024 -> .015,
-`P8_pre_post` .014 -> .009, `P13_summer_loss` .026 -> .016, `PH_supportive` .044 -> .057, `AT5_d` .119 -> .088,
+`P8_pre_post` [sealed] -> [sealed], `P13_summer_loss` [sealed] -> [sealed], `PH_supportive` [sealed] -> [sealed], `AT5_d` [sealed] -> [sealed],
 `TG_ratio` .215 -> .135, `C4S_top` .032 -> .023, `C4S_gap` .034 -> .045.
 
 The RULE self-test's in-band case used the reference's own value, which assumed the reference passes every target.
@@ -386,7 +386,7 @@ On this base the reference is itself a near miss on `AT5_d`, so that one case no
 edge (an in-band value must still pass); every other case is unchanged, and TARGETS still reads the run's own value.
 With the rule broken as in D0023 (a 3-SD threshold; no near misses; everything passing) the self-test reports 75, 75
 and 343 wrong cases. The fast tier passes: RULE, BASE, IDENTITY (376 of 376 exact), PLANTS, TARGETS 42 of 43 with one
-near miss, `AT5_d`, read in band at full size (D0024: .016 over seeds 0-3 at N 1500).
+near miss, `AT5_d`, read in band at full size (D0024: [sealed] over seeds 0-3 at N 1500).
 
 E3's smoke check (`checks/e3_smoke.py`) also runs on the release base, so its reference
 (`checks/reference/e3-smoke-actr-seed0-obs0.json`) was regenerated with `--update-reference` in the same commit; at

@@ -106,7 +106,7 @@ ADOPTED** on CH1 (predicted OR below 1.17), with PE2 borderline; conditional on 
 
 ## Falsifiers
 1. ach → value > .14 with w_B = 0 (zero arm, 14–17); little power.
-2. **Two-sided specificity check (as v8e registered it):** G1R (map, pap, pav), G4_skip or B1_test move more than two base SDs in
+[sealed] **Two-sided specificity check (as v8e registered it):** G1R (map, pap, pav), G4_skip or B1_test move more than two base SDs in
    either direction, **except G1R_pav's predicted shift**: its route (traced in the v8e3-r2 draft, seed 0) runs through value and
    self-concept tracking class standing; v8e4 keeps both decoupled as v8e2, so the predicted shift over the base is +.04 to +.10
    (v8e2: +.047, +2.2 SD); outside that interval it fires. Any other move > 2 SD fires. **This is the falsifier with power.**

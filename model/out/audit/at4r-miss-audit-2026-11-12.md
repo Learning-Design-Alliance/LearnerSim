@@ -5,7 +5,7 @@ attribution-persistence mechanism (PROCESS 28; PLAYBOOK §1). Prior committed al
 `out/ledger/prior-at4r-miss-audit.json` (in an earlier commit). Half B, sealed data, a private research file of the programme, reserved seeds: not opened
 or used. Diagnostics ran on spent seeds 0-4 only, one core, nice 19. $0 LLM spend.
 
-The miss: full model AT4_r .064 [.044, .083] on counted seeds 148-157 against the staged band [.16, .23] (I 6.61;
+The miss: full model AT4_r [sealed] [[sealed], [sealed]] on counted seeds 148-157 against the staged band [[sealed], [sealed]] (I 6.61;
 `out/rival-attribution-rc/RESULT.json`, `intervals.json`). v8h read .061.
 
 **Verdict: AUDIT DONE (lowest level: 1 target; the staged band [.16, .23] is a cross-sectional children's level r that
@@ -23,7 +23,7 @@ attainment and whose end test is almost all in-run learning; this was found and 
   at level 1, for the same reason. AT4_r was to return to its sign band, fit-only and not counted, "until a source with
   the matching temporal scope (or a harness that initialises the cross-sectional association) exists". It was staged in
   `targets.STAGED_AUDIT_AT4P8` ("Nothing reads this dict"). The procedure fix it called for was a temporal-scope check
-  in PLAYBOOK 4.4. Flight 1 honoured it (`score_flight1.py` l. 153: "AT4_r not applied").
+  in PLAYBOOK [sealed]. Flight 1 honoured it (`score_flight1.py` l. 153: "AT4_r not applied").
 - **How the decision was lost.** `target_uncertainty.py --staged` (`_staged_band`, l. 167) takes any clause
   `band_task` with status re-derived as the staged band. It reads neither `STAGED_AUDIT_AT4P8` nor the record's own
   `harness.mismatches` entry for contrast/timing (`handling: declared`), nor `uncertainty.declared_mismatch` ("no source
@@ -166,13 +166,13 @@ explain. A level-4 defect found .15, yes.
 
 ## Proposed next steps
 
-1. Restore in the staged view. AT4_r becomes direction only (sign, fit-band or diagnostic) and leaves the core
+[sealed] Restore in the staged view. AT4_r becomes direction only (sign, fit-band or diagnostic) and leaves the core
    candidates. The fix should be made where the loss happened: `target_uncertainty._staged_band` should not take a
    `band_task` band on a record whose `harness.mismatches` declares contrast or timing (`handling: declared`), or that
    a decision has returned to a sign band (`STAGED_AUDIT_AT4P8`). Add the temporal-scope check asked for to
    PLAYBOOK 4.4.
-2. Do not start parameter, form or theory triage on AT4_r's magnitude. No band exists for it.
-3. AT4_r becomes a magnitude test only by routes: (a) a design-matched source, prospective and prior-controlled
+[sealed] Do not start parameter, form or theory triage on AT4_r's magnitude. No band exists for it.
+[sealed] AT4_r becomes a magnitude test only by routes: (a) a design-matched source, prospective and prior-controlled
    in children, with its interval mapped blind; or (b) a harness that runs mindset over a pre-history (or seeds it
    correlated with attainment) and declares the missing reverse path. stands: direction needs an AT5-type
    statistic.
@@ -188,11 +188,11 @@ explain. A level-4 defect found .15, yes.
 ```yaml
 # attribution-persistence
 current_form: attribute world.py 2725-2758; quit_chance 2760-2771; helplessness decay (school_day, w.helpless *= HELP_DECAY)
-# performance.passing_targets: drop AT4_r (passed only under the retired band [.05, .20]); misses: add
-#   {target: AT4_r, level: target, note: "staged band [.16,.23] is a cross-sectional level r; harness is a 2-year,
+# performance.passing_targets: drop AT4_r (passed only under the retired band [[sealed], [sealed]]); misses: add
+#   {target: AT4_r, level: target, note: "staged band [[sealed],[sealed]] is a cross-sectional level r; harness is a 2-year,
 #    prior-independent forward accumulation (out/audit/at4r-miss-audit-2026-11-12.md); comparison voided"}
 # open item: "Q_AB reads a per-learner last_attr that is stale or cross-domain on ~30% of ability reads (audit 12 Nov);
-#   inside the model AT4_r runs through self-concept/avoidance/effort (path_sc), not quitting (path_quit +.003)"
+#   inside the model AT4_r runs through self-concept/avoidance/effort (path_sc), not quitting (path_quit [sealed])"
 ```
 
 And `code_anchors.yaml`: remove the `value_units` anchor from attribution-persistence.

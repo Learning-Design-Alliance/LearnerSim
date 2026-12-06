@@ -17,13 +17,13 @@ N 1500, spent seeds 0-3, setting 3 against the switch off:
 - KA-C08 (Cepeda et al. 2008's spacing design on the fact engine, recall at gap 11 over gap 0 at a 35-day test; band
   [1.2, 2.5], source 1.59) moves into its band: 1.541, against 1.057 off (below the band).
 - The known-answer battery: no verdict changes (B1 g .554 -> .537).
-- Every fast target's 4-seed mean is inside its band under setting 3. `AT5_d`, a near miss in the fast world, reads
+- Every fast target's 4-seed mean is inside its band under setting [sealed] `AT5_d`, a near miss in the fast world, reads
   .016 at full size (per seed .031, -.082, .093, .020), inside [-.02, .15].
 
 **The fast tier on the new base** (`python3 checks/fast_tier.py`; reference and seed SDs regenerated with
 `--update-reference` and `--measure-sd` in this commit; `checks/EQUIVALENCE.md` section 10). The base digest moves
 from 86d19a688bb91113 to 7d366b40e642d4f8. RULE, BASE, IDENTITY (376 of 376 exact) and PLANTS pass; TARGETS 42 of 43
-in band with one near miss, `AT5_d` -.022 against [-.02, .15] (.02 seed SDs), which the full-size reading above puts in
+in band with one near miss, `AT5_d` [sealed] against [[sealed], [sealed]] ([sealed] seed SDs), which the full-size reading above puts in
 band (.016), as D0023 requires before a base is adopted. Over the 16 SD seeds only `P9_testing`'s mean moves by more
 than 3 standard errors (.753 -> .367). The RULE self-test assumed the reference is in band on every target; on this
 base it is a near miss on `AT5_d`, so that one case now checks that value moved to its band edge passes (section 10).

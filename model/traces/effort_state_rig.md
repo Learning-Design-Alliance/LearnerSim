@@ -105,7 +105,7 @@ where the day state enters (practice attempts: effort(); rich tasks; test sittin
   every carried pattern; nothing is adopted here and no default changes.
 - Held-out rows are read, never targeted: no constant is changed in response to them.
 - Priors: P(no gated row leaves its band) **.60**; P(retires at rig 2) **.15**; P(at least one held-out statistic moves
-  by |z| >= 3) **.60**; P(P8_pre_post_dis moves by |z| >= 3) **.30**.
+  by |z| >= 3) **[sealed]**; P(P8_pre_post_dis moves by |z| >= 3) **[sealed]**.
 
 ## Results
 
@@ -172,16 +172,16 @@ f1 seed-0 re-run equals the 5 Nov run on all 437 shared statistics.
 
 - **No flight-1 gated row leaves its band.** Of 37 gated rows read from patterns.py (score_flight1's calibration rows and
   counted held-out rows, with its bands), none that is in band for f1 is out for the candidate. Two enter their bands,
-  both unsafe at N = 500 and with small shifts: V8E_r_effort_pre (.235 to .258, z 0.4) and N2_bottom (-.063 to -.009,
+  both unsafe at N = 500 and with small shifts: V8E_r_effort_pre ([sealed] to [sealed], z [sealed]) and N2_bottom ([sealed] to [sealed],
   z 0.9). The 19 rows already out of band or inside margin for f1 at N = 500 stay where they were. These are N = 500
   readings of rows that passed at full size at rig 3b (for example AT1_d, D1_interactivity, LA_diff, NWa_r); the scale
   model does not decide them.
-- **Rows that move.** Statistics that shift by |z| >= 3 out of 437: **G2_partial** (held-out, unsafe at N = 500): -.142 to
+- **Rows that move.** Statistics that shift by |z| >= 3 out of 437: **G2_partial** (held-out, unsafe at N = 500): [sealed] to
   -.101, z 4.1 on the gated pooled SD, toward its band's upper edge (-.09). It stays in band and outside margin
   (1.6 SDs inside). Also DF1_share_r (no target role; -.216 to -.255) and T1_dip_share (diagnostic; .323 to .346). Rows
-  that come near an edge without crossing it: B1_test (.255 to .288, band top .30, now inside the margin), V8E4_PF2 (now
-  inside the margin) and AT4_r (.083 to .048, sign band, still positive). Unchanged: P8_pre_post_dis (.906 to .896,
-  z -0.4), IAFM_delta and IAFM_theta (C1/C2), and the flight-1 proxies LF_rt (-.170 to -.154), LC_rho, P5 and IL1_d1 (z
+  that come near an edge without crossing it: B1_test ([sealed] to [sealed], band top [sealed], now inside the margin), V8E4_PF2 (now
+  inside the margin) and AT4_r ([sealed] to [sealed], sign band, still positive). Unchanged: P8_pre_post_dis ([sealed] to [sealed],
+  z [sealed]), IAFM_delta and IAFM_theta (C1/C2), and the flight-1 proxies LF_rt ([sealed] to [sealed]), LC_rho, P5 and IL1_d1 (z
   within ±1.1).
 - **Where the day state enters (strata).** G2_partial (gaming share against achievement), T1 and DF1 are practice-path
   readings: effort() feeds attempt behaviour and gaming. The test-sitting readings (P8, OCC retest drop .067 to .071, the
@@ -190,7 +190,7 @@ f1 seed-0 re-run equals the 5 Nov run on all 437 shared statistics.
 - **Verdict (pre-stated rule): passes rig 2 to rig 3.** No safe, in-band gated row is out for the candidate by more than
   one SD. Named for rig 3: G2_partial, B1_test, V8E4_PF2 and AT4_r, read at full size with harm on every carried pattern.
 - Against the priors: no gated row leaves its band (.60: held); retires at rig 2 (.15: no); a held-out statistic moves by
-  |z| >= 3 (.60: yes, G2_partial); P8_pre_post_dis moves by |z| >= 3 (.30: no).
+  |z| >= 3 ([sealed]: yes, G2_partial); P8_pre_post_dis moves by |z| >= 3 ([sealed]: no).
 
 ## Funnel (PLAYBOOK 5d: each candidate's furthest rig)
 
@@ -198,7 +198,7 @@ f1 seed-0 re-run equals the 5 Nov run on all 437 shared statistics.
 |---|---|---|
 | smaller STATE_SD (rival) | rig 0, retired | unreachable band: engagement alone reads about .36 (rig 1's S1 at STATE_SD .1: .606) |
 | STATE_HL_SHORT 1 ("about 1 day") | rig 1, failed | reads .529, above [.153, .265] |
-| **STATE_HL_SHORT 0.3** | **rig 2, passed** | rig 1 .205 (soft pass); rig 2: no gated row leaves its band; G2_partial moves toward its edge |
+| **STATE_HL_SHORT 0.3** | **rig 2, passed** | rig 1 [sealed] (soft pass); rig 2: no gated row leaves its band; G2_partial moves toward its edge |
 
 ## Proposal (for the main session; the decision log is not written here)
 
@@ -210,10 +210,10 @@ needs (PLAYBOOK 5e: rig 3 GO with margin, then 3b). Proposed order:
 2. **A weekday-only real reading** in a separate study, registered first as an addendum: lag-1 pairs of
    two weekdays (26,581 of 29,424 pairs). That reading removes the weekend rule, the one harness choice the model cannot
    make. C2 reads .199 on those pairs. It is a new real statistic, so it needs its own rule before it is computed.
-3. **Rig 3**: f1occ + STATE_HL_SHORT 0.3 at full size on spent seeds 0-4, all patterns. Watch G2_partial, B1_test,
+3. **Rig 3**: f1occ + STATE_HL_SHORT [sealed] at full size on spent seeds 0-4, all patterns. Watch G2_partial, B1_test,
    V8E4_PF2, AT4_r, the P7b/P8 drift rows the state was first added for (README v2), and the summer and test-read rows.
    The base f1occ runs at full size already exist (out/patterns-v7k-ee-f1occ-seed0-4), so 5 runs are needed, local.
-   Prior P(GO with margin on the gated rows) about .5, since G2_partial's edge margin is small.
+   Prior P(GO with margin on the gated rows) about [sealed], since G2_partial's edge margin is small.
 4. Only after a clean rig-3 GO does it join the **bundle for the next registration** (PROCESS 39 (3)), with the value
    graded **soft**: the target sets the direction (much shorter persistence) and the rough size (phi about .1, a
    half-life of a third of a school day). 0.3 is not a fitted constant. The timing index bounds effort carry-over from
@@ -241,7 +241,7 @@ band and at least one between-seed SD inside every finite edge, and gated harm o
 score_flight1 defines it. **NO-GO** on any GO row out of band; **GO-advisory** (a row in band but inside the margin) goes
 back to triage, not on. Reported beside the verdict: G2_partial, B1_test, V8E4_PF2, AT4_r (named at rig 2), the P7b/P8
 drift rows, the flight-1 proxies, and every statistic moving by |z| >= 3 against f1occ, by role.
-- Prior: P(GO with margin) **.45**; P(G2_partial leaves its band) **.25**; P(NO-GO on a row that f1occ also fails)
+- Prior: P(GO with margin) **[sealed]**; P(G2_partial leaves its band) **[sealed]**; P(NO-GO on a row that f1occ also fails)
   **.20**.
 
 ## Corrections after the fresh-eyes audit (traces/audit_effort_state_rig.md). The results above stay as written.
@@ -253,7 +253,7 @@ drift rows, the flight-1 proxies, and every statistic moving by |z| >= 3 against
 - **The target is one-sided.** Timing bounds effort carry from above, so only the band's top (.265) constrains the
   model. N1 failing below the band rejects nothing, and the licensed region is phi below about .18, phi 0 included.
 - Rig 0: engagement alone reads about **.49** (measured, 3 seeds), not .36. The STATE_SD rival's retirement stands.
-- Rig 2: G2_partial's z by the pre-stated formula is **5.0**, not 4.1 (DF1 -5.9, T1 7.0). **18** rows, not 19, stay out
+- Rig 2: G2_partial's z by the pre-stated formula is **[sealed]**, not [sealed] (DF1 [sealed], T1 [sealed]). **18** rows, not 19, stay out
   of band or in the margin for f1 (TF_ratio leaves the margin list).
 - Code: world.py now refuses STATE_HL_SHORT < 0 (after the overrides). Off is still byte-identical (same hash). The
   guard went in while rig 3's seed 4 was queued; it changes no value.
@@ -306,14 +306,14 @@ real data. Priors: 0.3 ABOVE .75 (yes); phi ~0 ABOVE .65 (no); base ABOVE .99 (y
 `f1occ-stateshort`, spent screen), `effort_state_rig/rig3-score.log`, against the same scoring of f1occ itself
 (`rig3-score-f1occ-ref.log`). Deviation from the rule: the self-concept calibration rows were not read, because no
 explore_selfconcept run was made for the candidate. Only the patterns.py calibration rows and the counted rows count.
-- **Verdict: GO** (harm and margin only). Counted rows in band 5/5 (IAFM_delta_positive .047, IAFM_theta_below_mastery
-  -.607, P8_pre_post_dis .899). no row at the edge. Vetoing harm: none, as for f1occ. C4 and KP-b are "harmed"
+- **Verdict: GO** (harm and margin only). Counted rows in band 5/5 (IAFM_delta_positive [sealed], IAFM_theta_below_mastery
+  [sealed], P8_pre_post_dis [sealed]). no row at the edge. Vetoing harm: none, as for f1occ. C4 and KP-b are "harmed"
   in both arms; they are not credited and cannot veto.
 - Against f1occ: pass counts fall by one on IL3 (5 to 4), KP-b (5 to 4), N2 (3 to 2) and NW-i (5 to 4). None vetoes.
-  G2_partial moves the other way at full size (-.105 to -.138, z -2.2), away from its edge. B1_test, V8E4_PF2 and AT4_r
-  are unchanged (|z| <= 0.4). So are P8, P13 summer loss, LF_rt, LC_rho, P5 and IL1_d1 (|z| <= 0.6). The rig-2 move on
+  G2_partial moves the other way at full size ([sealed] to [sealed], z [sealed]), away from its edge. B1_test, V8E4_PF2 and AT4_r
+  are unchanged (|z| <= [sealed]). So are P8, P13 summer loss, LF_rt, LC_rho, P5 and IL1_d1 (|z| <= [sealed]). The rig-2 move on
   G2_partial did not hold at full size.
-- Priors: GO with margin .45 (yes); G2_partial leaves its band .25 (no); a NO-GO on a row f1occ also fails .20 (no).
+- Priors: GO with margin [sealed] (yes); G2_partial leaves its band [sealed] (no); a NO-GO on a row f1occ also fails [sealed] (no).
 
 ## No day-state carry: harm check, rules and priors written before any run (03:55 UTC)
 
@@ -340,9 +340,9 @@ Compute: one local core. `rent.py status` returns HTTP 401 (the token is being r
 
 ### No-carry rig 2 results (`effort_state_rig/rig2-nocarry.json`; 3 runs, N 500, spent seeds 0-2, 0 tracebacks)
 
-- **No gated row leaves its band**: none of the 37. Two enter theirs: V8E_r_effort_pre and P4_novice, both unsafe at
-  N = 500. G2_partial moves -.142 to -.108 (1.8 pooled SDs) and comes inside margin, but stays in band.
-  AT4_r drops .083 to .046 and stays positive. N2_bottom (-.063 to -.112) and P8_pre_gain (-.138 to -.090) were out of
+- **No gated row leaves its band**: none of the [sealed] Two enter theirs: V8E_r_effort_pre and P4_novice, both unsafe at
+  N = [sealed] G2_partial moves [sealed] to [sealed] ([sealed] pooled SDs) and comes inside margin, but stays in band.
+  AT4_r drops [sealed] to [sealed] and stays positive. N2_bottom ([sealed] to [sealed]) and P8_pre_gain ([sealed] to [sealed]) were out of
   band for f1 already. No statistic with a target role moves by |z| >= 3. Six unregistered ones do: Z1_answer_practice
   (gptbase, z 7.8), P7_item_adv_0_1 (safe, 3.9), P9_recall_tested (-3.7), Z1_answer_practice (3.5), P4_n_expert (3.0)
   and Z1_answer_test_unit_gptbase (3.0).
@@ -353,15 +353,15 @@ Compute: one local core. `rent.py status` returns HTTP 401 (the token is being r
 
 ### No-carry rig 3 results, harm only (`effort_state_rig/rig3-nocarry-score.log`; 5 runs, full size, spent seeds 0-4, one core, 0 tracebacks; unsealed after rig 2 was read)
 
-- **Verdict: GO-advisory.** The counted rows are in band on 5/5 seeds (IAFM_delta_positive .047, IAFM_theta_below_mastery
-  -.610, P8_pre_post_dis .902), and nothing that can veto is harmed (C4 and KP-b show as harmed, as in f1occ, but are not
+- **Verdict: GO-advisory.** The counted rows are in band on 5/5 seeds (IAFM_delta_positive [sealed], IAFM_theta_below_mastery
+  [sealed], P8_pre_post_dis [sealed]), and nothing that can veto is harmed (C4 and KP-b show as harmed, as in f1occ, but are not
   credited). One calibration row sits inside margin: **V8E4_PF2_value_direct**, .041 in [-.10, .06] with seed
   SD .030, 0.66 SDs from the edge. Its mean barely moves (f1occ .038, SD .016). The SD doubles, mostly from seed 3 (.086).
   By the rule, a GO-advisory goes back to triage, not on.
 - Against f1occ: pass counts fall on KP-b (5 to 4; not credited) and N2 (3 to 2), and rise on NW-i (5 to 5 here, against
-  0.3's 4). IL3 holds at 5. Statistics moving by |z| >= 3: P7_level_ratio .912 to .944 (z 4.9; already out of its band
-  [.55, .85] in f1occ, so further out), NWh_flat_early .015 to .019 (3.9) and P1_share 1.123 to 1.016 (-3.6).
-  Unchanged (|z| <= 1.2): G2_partial (-.105 to -.122, away from its edge, so rig 2's move again did not hold), B1_test,
+  [sealed]'s 4). IL3 holds at [sealed] Statistics moving by |z| >= 3: P7_level_ratio [sealed] to [sealed] (z [sealed]; already out of its band
+  [[sealed], [sealed]] in f1occ, so further out), NWh_flat_early [sealed] to [sealed] ([sealed]) and P1_share [sealed] to [sealed] ([sealed]).
+  Unchanged (|z| <= [sealed]): G2_partial ([sealed] to [sealed], away from its edge, so rig 2's move again did not hold), B1_test,
   AT4_r, P8_pre_post_dis, P13 summer loss, the flight-1 proxies and P9.
 - Strata: P7_level_ratio (level stability) and P1_share are the drift readings the day state was first added for (README
   v2: "with independent days nobody's standing drifted"). Removing the carry moves them, as the README predicted. The
@@ -392,15 +392,15 @@ differ; largest relative difference 1.4e-14). All 10 runs completed and were pus
 droplet was reaped and `status` lists none of ours; it ran about 30 minutes, about $0.10. One deviation from the rule:
 flight 1's spec takes base-f1 as its base and null, and no base-f1 runs exist for seeds 5-9, so f1occ (seeds 0-9) is the
 base and null here. That is the comparison the rule asks for.
-- **Verdict: still GO-advisory.** The counted rows pass: IAFM_delta_positive .047 (10/10), IAFM_theta_below_mastery
-  -.618 (10/10), P8_pre_post_dis .906 (9/10). Nothing that can veto is harmed. **V8E4_PF2_value_direct** reads **.043**
+- **Verdict: still GO-advisory.** The counted rows pass: IAFM_delta_positive [sealed] (10/10), IAFM_theta_below_mastery
+  [sealed] (10/10), P8_pre_post_dis [sealed] (9/10). Nothing that can veto is harmed. **V8E4_PF2_value_direct** reads **.043**
   (SD .022), 0.77 SDs from its edge of .06. **f1occ itself** reads **.045** (SD .015), exactly 1.0 SD from the edge.
   So the row's mean does not move (-.002). Only its spread is larger (variance ratio 2.2, about p .25 on 9 and 9 df).
   The advisory comes from a row that f1occ sits on the margin line of; it is not a harm the switch causes.
 - Against f1occ, passing seeds out of 10: KP-b 9 to 7 (not credited), N2 5 to 3, G2 7 to 9, P1 9 to 10; every other
-  pattern unchanged. Statistics moving by |z| >= 3 (z on 10 seeds): **P7_level_ratio** .910 to .941 (z 5.8; held-out, out of
-  [.55, .85] in both arms) and NWh_flat_early .015 to .018 (3.6). Near: P1_share 1.105 to 1.044 (-2.7, into its
-  diagnostic band) and P9_recall_tested .111 to .102 (-2.3). Unchanged: G2_partial, B1_test, AT4_r, P13, LF_rt, LC_rho,
-  P5, IL1_d1 (|z| <= 1.5).
+  pattern unchanged. Statistics moving by |z| >= 3 (z on 10 seeds): **P7_level_ratio** [sealed] to [sealed] (z [sealed]; held-out, out of
+  [[sealed], [sealed]] in both arms) and NWh_flat_early [sealed] to [sealed] ([sealed]). Near: P1_share [sealed] to [sealed] ([sealed], into its
+  diagnostic band) and P9_recall_tested [sealed] to [sealed] ([sealed]). Unchanged: G2_partial, B1_test, AT4_r, P13, LF_rt, LC_rho,
+  P5, IL1_d1 (|z| <= [sealed]).
 - Strata (PROCESS 40): the drift rows (P7 level ratio, P1 share) move; practice-path and test-sitting rows do not.
 - Priors: GO with margin .65 (no: advisory); V8E4_PF2 margin >= 1 SD .65 (no: .77).

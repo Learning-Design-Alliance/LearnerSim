@@ -81,14 +81,14 @@
    "landed": "yes",
    "new": "yes",
    "verdict": "confirmed",
-   "fixed_arm_z": -5.5,
+   "fixed_arm_z": null,
    "t95": [
-    -6.59,
-    -4.41
+    null,
+    null
    ],
-   "landed_z": -6.05,
+   "landed_z": null,
    "moved_by": {
-    "no_attribution": -5.5
+    "no_attribution": null
    },
    "rests_on_fixed_arm_only": true
   },
@@ -97,14 +97,14 @@
    "landed": "yes",
    "new": "yes",
    "verdict": "confirmed",
-   "fixed_arm_z": 7.89,
+   "fixed_arm_z": null,
    "t95": [
-    7.13,
-    8.64
+    null,
+    null
    ],
-   "landed_z": 8.41,
+   "landed_z": null,
    "moved_by": {
-    "no_attribution": 7.89
+    "no_attribution": null
    },
    "rests_on_fixed_arm_only": true
   },
@@ -113,14 +113,14 @@
    "landed": "yes",
    "new": "yes",
    "verdict": "confirmed",
-   "fixed_arm_z": -4.9,
+   "fixed_arm_z": null,
    "t95": [
-    -5.47,
-    -4.33
+    null,
+    null
    ],
-   "landed_z": -5.3,
+   "landed_z": null,
    "moved_by": {
-    "no_attribution": -4.9
+    "no_attribution": null
    },
    "rests_on_fixed_arm_only": true
   },
@@ -129,15 +129,15 @@
    "landed": "yes",
    "new": "yes",
    "verdict": "confirmed",
-   "fixed_arm_z": 4.3,
+   "fixed_arm_z": null,
    "t95": [
-    2.75,
-    5.85
+    null,
+    null
    ],
-   "landed_z": 4.71,
+   "landed_z": null,
    "moved_by": {
-    "no_attribution": 4.3,
-    "no_peers": -3.13
+    "no_attribution": null,
+    "no_peers": null
    },
    "rests_on_fixed_arm_only": false
   },
@@ -146,14 +146,14 @@
    "landed": "yes",
    "new": "yes",
    "verdict": "confirmed",
-   "fixed_arm_z": -14.83,
+   "fixed_arm_z": null,
    "t95": [
-    -15.72,
-    -13.93
+    null,
+    null
    ],
-   "landed_z": -8.55,
+   "landed_z": null,
    "moved_by": {
-    "no_misconceptions": -14.83
+    "no_misconceptions": null
    },
    "rests_on_fixed_arm_only": true
   },
@@ -162,14 +162,14 @@
    "landed": "yes",
    "new": "yes",
    "verdict": "confirmed",
-   "fixed_arm_z": -38.94,
+   "fixed_arm_z": null,
    "t95": [
-    -40.46,
-    -37.42
+    null,
+    null
    ],
-   "landed_z": -38.94,
+   "landed_z": null,
    "moved_by": {
-    "no_peers": -38.94
+    "no_peers": null
    },
    "rests_on_fixed_arm_only": true
   },
@@ -178,14 +178,14 @@
    "landed": "yes",
    "new": "yes",
    "verdict": "confirmed",
-   "fixed_arm_z": -12.55,
+   "fixed_arm_z": null,
    "t95": [
-    -13.42,
-    -11.69
+    null,
+    null
    ],
-   "landed_z": -8.12,
+   "landed_z": null,
    "moved_by": {
-    "no_belonging": -12.55
+    "no_belonging": null
    },
    "rests_on_fixed_arm_only": true
   },
@@ -194,14 +194,14 @@
    "landed": "yes",
    "new": "yes",
    "verdict": "confirmed",
-   "fixed_arm_z": 4.22,
+   "fixed_arm_z": null,
    "t95": [
-    3.91,
-    4.54
+    null,
+    null
    ],
-   "landed_z": 4.16,
+   "landed_z": null,
    "moved_by": {
-    "no_goals": 4.22
+    "no_goals": null
    },
    "rests_on_fixed_arm_only": true
   },
@@ -210,14 +210,14 @@
    "landed": "yes",
    "new": "yes",
    "verdict": "confirmed",
-   "fixed_arm_z": -3.72,
+   "fixed_arm_z": null,
    "t95": [
-    -3.97,
-    -3.46
+    null,
+    null
    ],
-   "landed_z": -3.62,
+   "landed_z": null,
    "moved_by": {
-    "no_goals": -3.72
+    "no_goals": null
    },
    "rests_on_fixed_arm_only": true
   }
@@ -230,76 +230,76 @@
    "basis": "moved (|z| >= 3) by 0 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {},
    "near_misses": {
-    "no_attribution": 2.42
+    "no_attribution": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.31,
+     "z": null,
      "t95": [
-      -0.03,
-      0.65
+      null,
+      null
      ],
-     "landed_z": 0.21,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 2.42,
+     "z": null,
      "t95": [
-      2.13,
-      2.7
+      null,
+      null
      ],
-     "landed_z": 2.04,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_belonging": {
-     "z": -0.28,
+     "z": null,
      "t95": [
-      -0.88,
-      0.31
+      null,
+      null
      ],
-     "landed_z": -0.14,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -0.45,
+     "z": null,
      "t95": [
-      -0.8,
-      -0.1
+      null,
+      null
      ],
-     "landed_z": -0.67,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.1,
+     "z": null,
      "t95": [
-      -0.27,
-      0.07
+      null,
+      null
      ],
-     "landed_z": -0.19,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 2.42,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7698412698412699,
-     "+0": 0.0,
-     "+3.5": 0.7698412698412699,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -308,77 +308,77 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 1 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_attribution": -5.5
+    "no_attribution": null
    },
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.18,
+     "z": null,
      "t95": [
-      -0.63,
-      0.26
+      null,
+      null
      ],
-     "landed_z": -0.23,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -5.5,
+     "z": null,
      "t95": [
-      -6.59,
-      -4.41
+      null,
+      null
      ],
-     "landed_z": -6.05,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_belonging": {
-     "z": 0.81,
+     "z": null,
      "t95": [
-      -1.4,
-      3.01
+      null,
+      null
      ],
-     "landed_z": -0.01,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -0.43,
+     "z": null,
      "t95": [
-      -1.02,
-      0.16
+      null,
+      null
      ],
-     "landed_z": -0.35,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": 0.02,
+     "z": null,
      "t95": [
-      -1.38,
-      1.42
+      null,
+      null
      ],
-     "landed_z": -0.25,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 5.5,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9444444444444444,
-     "-3.5": 0.7698412698412699,
-     "+0": 0.0,
-     "+3.5": 0.7698412698412699,
-     "+4": 0.9444444444444444,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -387,77 +387,77 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 1 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_attribution": 7.89
+    "no_attribution": null
    },
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.13,
+     "z": null,
      "t95": [
-      -0.6,
-      0.35
+      null,
+      null
      ],
-     "landed_z": -0.16,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": -0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 7.89,
+     "z": null,
      "t95": [
-      7.13,
-      8.64
+      null,
+      null
      ],
-     "landed_z": 8.41,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_belonging": {
-     "z": -0.46,
+     "z": null,
      "t95": [
-      -0.63,
-      -0.29
+      null,
+      null
      ],
-     "landed_z": -0.22,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_peers": {
-     "z": 0.2,
+     "z": null,
      "t95": [
-      -0.71,
-      1.11
+      null,
+      null
      ],
-     "landed_z": 0.27,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.19,
+     "z": null,
      "t95": [
-      -0.69,
-      0.31
+      null,
+      null
      ],
-     "landed_z": 0.03,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 7.89,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.75,
-     "+0": 0.0,
-     "+3.5": 0.75,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -466,77 +466,77 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 1 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_attribution": -4.9
+    "no_attribution": null
    },
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.51,
+     "z": null,
      "t95": [
-      -0.22,
-      1.23
+      null,
+      null
      ],
-     "landed_z": 0.1,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -4.9,
+     "z": null,
      "t95": [
-      -5.47,
-      -4.33
+      null,
+      null
      ],
-     "landed_z": -5.3,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_belonging": {
-     "z": 0.37,
+     "z": null,
      "t95": [
-      -0.73,
-      1.48
+      null,
+      null
      ],
-     "landed_z": -0.01,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 0.05,
+     "z": null,
      "t95": [
-      -0.5,
-      0.6
+      null,
+      null
      ],
-     "landed_z": -0.13,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.09,
+     "z": null,
      "t95": [
-      -0.69,
-      0.52
+      null,
+      null
      ],
-     "landed_z": -0.42,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 4.9,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9365079365079365,
-     "-3.5": 0.7817460317460317,
-     "+0": 0.0,
-     "+3.5": 0.7817460317460317,
-     "+4": 0.9365079365079365,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -548,72 +548,72 @@
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.44,
+     "z": null,
      "t95": [
-      -0.25,
-      1.13
+      null,
+      null
      ],
-     "landed_z": 0.52,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -0.13,
+     "z": null,
      "t95": [
-      -0.9,
-      0.63
+      null,
+      null
      ],
-     "landed_z": -0.48,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -0.0,
+     "z": null,
      "t95": [
-      -1.05,
-      1.04
+      null,
+      null
      ],
-     "landed_z": 0.53,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 0.51,
+     "z": null,
      "t95": [
-      -0.51,
-      1.53
+      null,
+      null
      ],
-     "landed_z": -0.04,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": 0.08,
+     "z": null,
      "t95": [
-      -0.99,
-      1.14
+      null,
+      null
      ],
-     "landed_z": 0.06,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 0.56,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9325396825396826,
-     "-3.5": 0.7777777777777778,
-     "+0": 0.0,
-     "+3.5": 0.7777777777777778,
-     "+4": 0.9325396825396826,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -622,80 +622,80 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 1 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_belonging": -12.55
+    "no_belonging": null
    },
    "near_misses": {
-    "no_forgetting": 2.66,
-    "space_v7f": 2.66
+    "no_forgetting": null,
+    "space_v7f": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.13,
+     "z": null,
      "t95": [
-      -0.55,
-      0.8
+      null,
+      null
      ],
-     "landed_z": -0.01,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": -0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -0.13,
+     "z": null,
      "t95": [
-      -0.71,
-      0.44
+      null,
+      null
      ],
-     "landed_z": -0.22,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -12.55,
+     "z": null,
      "t95": [
-      -13.42,
-      -11.69
+      null,
+      null
      ],
-     "landed_z": -8.12,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_peers": {
-     "z": -0.27,
+     "z": null,
      "t95": [
-      -0.5,
-      -0.03
+      null,
+      null
      ],
-     "landed_z": -0.12,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -1.01,
+     "z": null,
      "t95": [
-      -1.32,
-      -0.69
+      null,
+      null
      ],
-     "landed_z": -0.28,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     }
    },
-   "max_abs_z": 12.55,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9444444444444444,
-     "-3.5": 0.7579365079365079,
-     "+0": 0.0,
-     "+3.5": 0.7579365079365079,
-     "+4": 0.9444444444444444,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -704,83 +704,83 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 5 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_forgetting": -13.22,
-    "space_v7f": -10.05,
-    "space_off": -6.74,
-    "no_growth_coupling": -3.82,
-    "no_familiarity": -3.19
+    "no_forgetting": null,
+    "space_v7f": null,
+    "space_off": null,
+    "no_growth_coupling": null,
+    "no_familiarity": null
    },
    "near_misses": {
-    "no_peers": -2.52
+    "no_peers": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.8,
+     "z": null,
      "t95": [
-      -1.18,
-      -0.41
+      null,
+      null
      ],
-     "landed_z": -0.54,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -0.41,
+     "z": null,
      "t95": [
-      -0.69,
-      -0.13
+      null,
+      null
      ],
-     "landed_z": -0.58,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_belonging": {
-     "z": 0.88,
+     "z": null,
      "t95": [
-      0.62,
-      1.13
+      null,
+      null
      ],
-     "landed_z": -0.07,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_peers": {
-     "z": -2.52,
+     "z": null,
      "t95": [
-      -2.93,
-      -2.11
+      null,
+      null
      ],
-     "landed_z": -2.51,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_goals": {
-     "z": 0.4,
+     "z": null,
      "t95": [
-      0.03,
-      0.76
+      null,
+      null
      ],
-     "landed_z": 0.18,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 13.22,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7698412698412699,
-     "+0": 0.0,
-     "+3.5": 0.7698412698412699,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -789,79 +789,79 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 1 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_misconceptions": -14.83
+    "no_misconceptions": null
    },
    "near_misses": {
-    "no_growth_coupling": -2.26
+    "no_growth_coupling": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -14.83,
+     "z": null,
      "t95": [
-      -15.72,
-      -13.93
+      null,
+      null
      ],
-     "landed_z": -8.55,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 0.73,
+     "z": null,
      "t95": [
-      0.39,
-      1.07
+      null,
+      null
      ],
-     "landed_z": 0.54,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_belonging": {
-     "z": 0.28,
+     "z": null,
      "t95": [
-      0.09,
-      0.47
+      null,
+      null
      ],
-     "landed_z": 0.05,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -0.14,
+     "z": null,
      "t95": [
-      -0.59,
-      0.31
+      null,
+      null
      ],
-     "landed_z": -0.13,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": 0.19,
+     "z": null,
      "t95": [
-      0.05,
-      0.33
+      null,
+      null
      ],
-     "landed_z": 0.16,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 14.83,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7698412698412699,
-     "+0": 0.0,
-     "+3.5": 0.7698412698412699,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -871,77 +871,77 @@
    "basis": "moved (|z| >= 3) by 0 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {},
    "near_misses": {
-    "space_v7f": -2.2,
-    "no_forgetting": -2.1
+    "space_v7f": null,
+    "no_forgetting": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.69,
+     "z": null,
      "t95": [
-      -2.19,
-      0.81
+      null,
+      null
      ],
-     "landed_z": 0.11,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": -0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -0.24,
+     "z": null,
      "t95": [
-      -1.87,
-      1.39
+      null,
+      null
      ],
-     "landed_z": -0.47,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -0.26,
+     "z": null,
      "t95": [
-      -1.81,
-      1.3
+      null,
+      null
      ],
-     "landed_z": -0.3,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 0.15,
+     "z": null,
      "t95": [
-      -1.08,
-      1.39
+      null,
+      null
      ],
-     "landed_z": 0.22,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": 0.33,
+     "z": null,
      "t95": [
-      -0.67,
-      1.33
+      null,
+      null
      ],
-     "landed_z": -0.09,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 2.2,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7658730158730159,
-     "+0": 0.0,
-     "+3.5": 0.7658730158730159,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -953,72 +953,72 @@
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.12,
+     "z": null,
      "t95": [
-      -0.2,
-      0.44
+      null,
+      null
      ],
-     "landed_z": -0.01,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": -0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 0.21,
+     "z": null,
      "t95": [
-      -0.15,
-      0.57
+      null,
+      null
      ],
-     "landed_z": 0.4,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.12,
+     "z": null,
      "t95": [
-      -0.22,
-      0.47
+      null,
+      null
      ],
-     "landed_z": 0.07,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 0.06,
+     "z": null,
      "t95": [
-      -0.65,
-      0.77
+      null,
+      null
      ],
-     "landed_z": 0.09,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": 0.42,
+     "z": null,
      "t95": [
-      -0.39,
-      1.23
+      null,
+      null
      ],
-     "landed_z": 0.39,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 0.48,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9484126984126984,
-     "-3.5": 0.7658730158730159,
-     "+0": 0.0,
-     "+3.5": 0.7658730158730159,
-     "+4": 0.9484126984126984,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -1027,77 +1027,77 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 1 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_goals": 4.22
+    "no_goals": null
    },
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.04,
+     "z": null,
      "t95": [
-      -0.41,
-      0.49
+      null,
+      null
      ],
-     "landed_z": 0.29,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": -0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 0.04,
+     "z": null,
      "t95": [
-      -0.21,
-      0.28
+      null,
+      null
      ],
-     "landed_z": -0.17,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 1.03,
+     "z": null,
      "t95": [
-      0.45,
-      1.61
+      null,
+      null
      ],
-     "landed_z": 0.42,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_peers": {
-     "z": 0.22,
+     "z": null,
      "t95": [
-      -0.04,
-      0.48
+      null,
+      null
      ],
-     "landed_z": 0.13,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": 4.22,
+     "z": null,
      "t95": [
-      3.91,
-      4.54
+      null,
+      null
      ],
-     "landed_z": 4.16,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     }
    },
-   "max_abs_z": 4.22,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9365079365079365,
-     "-3.5": 0.7896825396825397,
-     "+0": 0.0,
-     "+3.5": 0.7896825396825397,
-     "+4": 0.9365079365079365,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -1106,82 +1106,82 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 6 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_goals": 13.13,
-    "no_forgetting": -8.16,
-    "space_v7f": -8.02,
-    "no_belonging": 6.75,
-    "space_off": -5.35,
-    "no_attribution": 3.22
+    "no_goals": null,
+    "no_forgetting": null,
+    "space_v7f": null,
+    "no_belonging": null,
+    "space_off": null,
+    "no_attribution": null
    },
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.35,
+     "z": null,
      "t95": [
-      -2.5,
-      1.8
+      null,
+      null
      ],
-     "landed_z": 0.24,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 3.22,
+     "z": null,
      "t95": [
-      1.95,
-      4.49
+      null,
+      null
      ],
-     "landed_z": 3.1,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_belonging": {
-     "z": 6.75,
+     "z": null,
      "t95": [
-      5.45,
-      8.04
+      null,
+      null
      ],
-     "landed_z": 4.11,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_peers": {
-     "z": 0.31,
+     "z": null,
      "t95": [
-      -0.96,
-      1.57
+      null,
+      null
      ],
-     "landed_z": -0.1,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": 13.13,
+     "z": null,
      "t95": [
-      11.51,
-      14.74
+      null,
+      null
      ],
-     "landed_z": 13.56,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     }
    },
-   "max_abs_z": 13.13,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9325396825396826,
-     "-3.5": 0.7817460317460317,
-     "+0": 0.0,
-     "+3.5": 0.7817460317460317,
-     "+4": 0.9325396825396826,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -1190,77 +1190,77 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 1 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_goals": -3.72
+    "no_goals": null
    },
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.19,
+     "z": null,
      "t95": [
-      -0.1,
-      0.49
+      null,
+      null
      ],
-     "landed_z": 0.16,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 0.25,
+     "z": null,
      "t95": [
-      0.02,
-      0.49
+      null,
+      null
      ],
-     "landed_z": 0.28,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -0.08,
+     "z": null,
      "t95": [
-      -0.45,
-      0.3
+      null,
+      null
      ],
-     "landed_z": 0.16,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 0.1,
+     "z": null,
      "t95": [
-      -0.03,
-      0.23
+      null,
+      null
      ],
-     "landed_z": 0.08,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -3.72,
+     "z": null,
      "t95": [
-      -3.97,
-      -3.46
+      null,
+      null
      ],
-     "landed_z": -3.62,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     }
    },
-   "max_abs_z": 3.72,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7698412698412699,
-     "+0": 0.0,
-     "+3.5": 0.7698412698412699,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -1269,82 +1269,82 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 4 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_peers": 6.2,
-    "no_forgetting": -5.83,
-    "space_v7f": -4.75,
-    "no_familiarity": 3.07
+    "no_peers": null,
+    "no_forgetting": null,
+    "space_v7f": null,
+    "no_familiarity": null
    },
    "near_misses": {
-    "space_off": -2.65
+    "space_off": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.31,
+     "z": null,
      "t95": [
-      -0.85,
-      0.24
+      null,
+      null
      ],
-     "landed_z": 0.11,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 0.08,
+     "z": null,
      "t95": [
-      -0.59,
-      0.75
+      null,
+      null
      ],
-     "landed_z": -0.4,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.62,
+     "z": null,
      "t95": [
-      -0.09,
-      1.34
+      null,
+      null
      ],
-     "landed_z": 0.28,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 6.2,
+     "z": null,
      "t95": [
-      5.11,
-      7.29
+      null,
+      null
      ],
-     "landed_z": 6.13,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_goals": {
-     "z": 0.2,
+     "z": null,
      "t95": [
-      -0.77,
-      1.18
+      null,
+      null
      ],
-     "landed_z": 0.13,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 6.2,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9444444444444444,
-     "-3.5": 0.7738095238095238,
-     "+0": 0.0,
-     "+3.5": 0.7738095238095238,
-     "+4": 0.9444444444444444,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -1353,83 +1353,83 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 4 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_parents": -6.17,
-    "no_forgetting": -5.06,
-    "space_v7f": -4.71,
-    "no_peers": 3.36
+    "no_parents": null,
+    "no_forgetting": null,
+    "space_v7f": null,
+    "no_peers": null
    },
    "near_misses": {
-    "space_off": -2.89,
-    "no_lesson_attachment": -2.48
+    "space_off": null,
+    "no_lesson_attachment": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.04,
+     "z": null,
      "t95": [
-      -0.75,
-      0.68
+      null,
+      null
      ],
-     "landed_z": -0.13,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -0.34,
+     "z": null,
      "t95": [
-      -1.51,
-      0.83
+      null,
+      null
      ],
-     "landed_z": -0.59,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.78,
+     "z": null,
      "t95": [
-      -0.32,
-      1.87
+      null,
+      null
      ],
-     "landed_z": 0.2,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 3.36,
+     "z": null,
      "t95": [
-      2.15,
-      4.57
+      null,
+      null
      ],
-     "landed_z": 3.15,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_goals": {
-     "z": 0.03,
+     "z": null,
      "t95": [
-      -0.52,
-      0.58
+      null,
+      null
      ],
-     "landed_z": 0.08,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 6.17,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9444444444444444,
-     "-3.5": 0.7857142857142857,
-     "+0": 0.0,
-     "+3.5": 0.7857142857142857,
-     "+4": 0.9444444444444444,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -1438,77 +1438,77 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 1 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_discrimination": -3.37
+    "no_discrimination": null
    },
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.09,
+     "z": null,
      "t95": [
-      -0.36,
-      0.18
+      null,
+      null
      ],
-     "landed_z": -0.17,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 0.31,
+     "z": null,
      "t95": [
-      -0.21,
-      0.84
+      null,
+      null
      ],
-     "landed_z": 0.19,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -0.12,
+     "z": null,
      "t95": [
-      -0.67,
-      0.42
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -0.15,
+     "z": null,
      "t95": [
-      -0.57,
-      0.27
+      null,
+      null
      ],
-     "landed_z": -0.02,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.0,
+     "z": null,
      "t95": [
-      -0.42,
-      0.41
+      null,
+      null
      ],
-     "landed_z": -0.13,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 3.37,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9444444444444444,
-     "-3.5": 0.7817460317460317,
-     "+0": 0.0,
-     "+3.5": 0.7817460317460317,
-     "+4": 0.9444444444444444,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -1517,83 +1517,83 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 7 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_misconceptions": -49.52,
-    "no_elimination": -20.94,
-    "no_teacher_refute": 11.26,
-    "no_forgetting": 9.42,
-    "space_v7f": 7.51,
-    "space_off": 4.51,
-    "no_familiarity": -3.81
+    "no_misconceptions": null,
+    "no_elimination": null,
+    "no_teacher_refute": null,
+    "no_forgetting": null,
+    "space_v7f": null,
+    "space_off": null,
+    "no_familiarity": null
    },
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -49.52,
+     "z": null,
      "t95": [
-      -51.57,
-      -47.47
+      null,
+      null
      ],
-     "landed_z": -13.13,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 0.27,
+     "z": null,
      "t95": [
-      0.04,
-      0.5
+      null,
+      null
      ],
-     "landed_z": 0.32,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -0.08,
+     "z": null,
      "t95": [
-      -0.31,
-      0.16
+      null,
+      null
      ],
-     "landed_z": 0.1,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -0.34,
+     "z": null,
      "t95": [
-      -0.8,
-      0.12
+      null,
+      null
      ],
-     "landed_z": -0.48,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.03,
+     "z": null,
      "t95": [
-      -0.65,
-      0.59
+      null,
+      null
      ],
-     "landed_z": 0.05,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 49.52,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7738095238095238,
-     "+0": 0.0,
-     "+3.5": 0.7738095238095238,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -1602,84 +1602,84 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 6 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_misconceptions": -51.73,
-    "no_forgetting": -24.05,
-    "space_v7f": -20.66,
-    "space_off": -10.85,
-    "no_teacher_refute": 6.52,
-    "no_growth_coupling": -6.44
+    "no_misconceptions": null,
+    "no_forgetting": null,
+    "space_v7f": null,
+    "space_off": null,
+    "no_teacher_refute": null,
+    "no_growth_coupling": null
    },
    "near_misses": {
-    "no_lesson_attachment": -2.16
+    "no_lesson_attachment": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -51.73,
+     "z": null,
      "t95": [
-      -53.23,
-      -50.24
+      null,
+      null
      ],
-     "landed_z": -7.57,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -1.12,
+     "z": null,
      "t95": [
-      -1.93,
-      -0.32
+      null,
+      null
      ],
-     "landed_z": -1.25,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.14,
+     "z": null,
      "t95": [
-      -0.57,
-      0.85
+      null,
+      null
      ],
-     "landed_z": 0.07,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -0.3,
+     "z": null,
      "t95": [
-      -1.72,
-      1.13
+      null,
+      null
      ],
-     "landed_z": -0.28,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.1,
+     "z": null,
      "t95": [
-      -0.71,
-      0.5
+      null,
+      null
      ],
-     "landed_z": 0.06,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 51.73,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9444444444444444,
-     "-3.5": 0.753968253968254,
-     "+0": 0.0,
-     "+3.5": 0.753968253968254,
-     "+4": 0.9444444444444444,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -1688,83 +1688,83 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 4 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_forgetting": -9.92,
-    "space_v7f": -8.85,
-    "no_familiarity": -6.39,
-    "space_off": -3.91
+    "no_forgetting": null,
+    "space_v7f": null,
+    "no_familiarity": null,
+    "space_off": null
    },
    "near_misses": {
-    "no_known": 2.25,
-    "no_discrimination": -2.1
+    "no_known": null,
+    "no_discrimination": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.41,
+     "z": null,
      "t95": [
-      -0.82,
-      0.0
+      null,
+      null
      ],
-     "landed_z": -0.58,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -0.48,
+     "z": null,
      "t95": [
-      -1.35,
-      0.38
+      null,
+      null
      ],
-     "landed_z": -0.72,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -0.08,
+     "z": null,
      "t95": [
-      -0.57,
-      0.41
+      null,
+      null
      ],
-     "landed_z": -0.25,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -0.47,
+     "z": null,
      "t95": [
-      -0.95,
-      0.01
+      null,
+      null
      ],
-     "landed_z": -0.18,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.41,
+     "z": null,
      "t95": [
-      -1.3,
-      0.49
+      null,
+      null
      ],
-     "landed_z": 0.04,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 9.92,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9484126984126984,
-     "-3.5": 0.7698412698412699,
-     "+0": 0.0,
-     "+3.5": 0.7698412698412699,
-     "+4": 0.9484126984126984,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -1776,72 +1776,72 @@
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.34,
+     "z": null,
      "t95": [
-      -1.03,
-      1.71
+      null,
+      null
      ],
-     "landed_z": -0.57,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": -0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -0.09,
+     "z": null,
      "t95": [
-      -2.64,
-      2.46
+      null,
+      null
      ],
-     "landed_z": -0.45,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.39,
+     "z": null,
      "t95": [
-      -2.0,
-      2.78
+      null,
+      null
      ],
-     "landed_z": 0.47,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 1.23,
+     "z": null,
      "t95": [
-      0.46,
-      2.0
+      null,
+      null
      ],
-     "landed_z": -0.49,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": 0.09,
+     "z": null,
      "t95": [
-      -2.35,
-      2.52
+      null,
+      null
      ],
-     "landed_z": 0.3,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 1.23,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7658730158730159,
-     "+0": 0.0,
-     "+3.5": 0.7658730158730159,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -1850,81 +1850,81 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 2 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_familiarity": -7.94,
-    "no_misconceptions": 6.14
+    "no_familiarity": null,
+    "no_misconceptions": null
    },
    "near_misses": {
-    "no_span": -2.6,
-    "no_lesson_attachment": -2.23
+    "no_span": null,
+    "no_lesson_attachment": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 6.14,
+     "z": null,
      "t95": [
-      5.55,
-      6.73
+      null,
+      null
      ],
-     "landed_z": 5.41,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -1.71,
+     "z": null,
      "t95": [
-      -2.68,
-      -0.73
+      null,
+      null
      ],
-     "landed_z": -1.7,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_belonging": {
-     "z": -0.39,
+     "z": null,
      "t95": [
-      -0.65,
-      -0.13
+      null,
+      null
      ],
-     "landed_z": 0.1,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_peers": {
-     "z": 1.61,
+     "z": null,
      "t95": [
-      1.05,
-      2.17
+      null,
+      null
      ],
-     "landed_z": 1.61,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_goals": {
-     "z": -0.12,
+     "z": null,
      "t95": [
-      -0.51,
-      0.26
+      null,
+      null
      ],
-     "landed_z": -0.05,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 7.94,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9444444444444444,
-     "-3.5": 0.7777777777777778,
-     "+0": 0.0,
-     "+3.5": 0.7777777777777778,
-     "+4": 0.9444444444444444,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -1933,81 +1933,81 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 3 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_forgetting": -7.09,
-    "space_v7f": -5.82,
-    "no_growth_coupling": 4.5
+    "no_forgetting": null,
+    "space_v7f": null,
+    "no_growth_coupling": null
    },
    "near_misses": {
-    "no_familiarity": 2.24
+    "no_familiarity": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.2,
+     "z": null,
      "t95": [
-      -0.59,
-      0.99
+      null,
+      null
      ],
-     "landed_z": 0.28,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 0.57,
+     "z": null,
      "t95": [
-      -0.05,
-      1.19
+      null,
+      null
      ],
-     "landed_z": 0.62,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.42,
+     "z": null,
      "t95": [
-      -0.86,
-      1.71
+      null,
+      null
      ],
-     "landed_z": -0.01,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 0.27,
+     "z": null,
      "t95": [
-      -0.66,
-      1.21
+      null,
+      null
      ],
-     "landed_z": 0.09,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": 0.44,
+     "z": null,
      "t95": [
-      -0.63,
-      1.52
+      null,
+      null
      ],
-     "landed_z": 0.52,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 7.09,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7698412698412699,
-     "+0": 0.0,
-     "+3.5": 0.7698412698412699,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -2016,79 +2016,79 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 1 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_peers": -38.94
+    "no_peers": null
    },
    "near_misses": {
-    "no_lesson_attachment": -2.62
+    "no_lesson_attachment": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.18,
+     "z": null,
      "t95": [
-      -0.54,
-      0.18
+      null,
+      null
      ],
-     "landed_z": -0.09,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -0.15,
+     "z": null,
      "t95": [
-      -0.54,
-      0.25
+      null,
+      null
      ],
-     "landed_z": -0.25,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.22,
+     "z": null,
      "t95": [
-      -0.01,
-      0.45
+      null,
+      null
      ],
-     "landed_z": 0.14,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -38.94,
+     "z": null,
      "t95": [
-      -40.46,
-      -37.42
+      null,
+      null
      ],
-     "landed_z": -38.94,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_goals": {
-     "z": 0.08,
+     "z": null,
      "t95": [
-      -0.21,
-      0.36
+      null,
+      null
      ],
-     "landed_z": 0.01,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 38.94,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9365079365079365,
-     "-3.5": 0.7857142857142857,
-     "+0": 0.0,
-     "+3.5": 0.7857142857142857,
-     "+4": 0.9365079365079365,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -2100,72 +2100,72 @@
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.83,
+     "z": null,
      "t95": [
-      -1.79,
-      0.14
+      null,
+      null
      ],
-     "landed_z": -0.96,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 0.5,
+     "z": null,
      "t95": [
-      -1.02,
-      2.02
+      null,
+      null
      ],
-     "landed_z": 0.25,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -1.52,
+     "z": null,
      "t95": [
-      -3.31,
-      0.27
+      null,
+      null
      ],
-     "landed_z": -0.42,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 0.2,
+     "z": null,
      "t95": [
-      -1.0,
-      1.41
+      null,
+      null
      ],
-     "landed_z": 0.48,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": 1.27,
+     "z": null,
      "t95": [
-      -1.53,
-      4.07
+      null,
+      null
      ],
-     "landed_z": 0.32,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 1.91,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9325396825396826,
-     "-3.5": 0.7777777777777778,
-     "+0": 0.0,
-     "+3.5": 0.7777777777777778,
-     "+4": 0.9325396825396826,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -2174,79 +2174,79 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 3 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_forgetting": -7.91,
-    "no_growth_coupling": -5.92,
-    "space_v7f": -5.52
+    "no_forgetting": null,
+    "no_growth_coupling": null,
+    "space_v7f": null
    },
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.18,
+     "z": null,
      "t95": [
-      -0.6,
-      0.97
+      null,
+      null
      ],
-     "landed_z": -0.42,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -0.92,
+     "z": null,
      "t95": [
-      -2.55,
-      0.71
+      null,
+      null
      ],
-     "landed_z": -1.78,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.28,
+     "z": null,
      "t95": [
-      -1.56,
-      2.11
+      null,
+      null
      ],
-     "landed_z": 0.73,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -0.71,
+     "z": null,
      "t95": [
-      -1.36,
-      -0.06
+      null,
+      null
      ],
-     "landed_z": -0.05,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.32,
+     "z": null,
      "t95": [
-      -2.54,
-      1.89
+      null,
+      null
      ],
-     "landed_z": 0.45,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 7.91,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9523809523809523,
-     "-3.5": 0.7698412698412699,
-     "+0": 0.0,
-     "+3.5": 0.7698412698412699,
-     "+4": 0.9523809523809523,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -2265,77 +2265,77 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 1 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_lesson_attachment": 3.49
+    "no_lesson_attachment": null
    },
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 1.08,
+     "z": null,
      "t95": [
-      0.33,
-      1.82
+      null,
+      null
      ],
-     "landed_z": 0.25,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -1.53,
+     "z": null,
      "t95": [
-      -2.54,
-      -0.52
+      null,
+      null
      ],
-     "landed_z": -1.77,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -1.0,
+     "z": null,
      "t95": [
-      -1.41,
-      -0.58
+      null,
+      null
      ],
-     "landed_z": -0.16,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_peers": {
-     "z": 1.66,
+     "z": null,
      "t95": [
-      0.54,
-      2.78
+      null,
+      null
      ],
-     "landed_z": 1.79,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.3,
+     "z": null,
      "t95": [
-      -0.89,
-      0.28
+      null,
+      null
      ],
-     "landed_z": -0.28,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 3.49,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7857142857142857,
-     "+0": 0.0,
-     "+3.5": 0.7857142857142857,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -2347,72 +2347,72 @@
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.0,
+     "z": null,
      "t95": [
-      -1.27,
-      1.27
+      null,
+      null
      ],
-     "landed_z": -0.47,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -0.2,
+     "z": null,
      "t95": [
-      -0.94,
-      0.53
+      null,
+      null
      ],
-     "landed_z": 0.63,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -0.07,
+     "z": null,
      "t95": [
-      -1.7,
-      1.56
+      null,
+      null
      ],
-     "landed_z": 0.12,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -1.02,
+     "z": null,
      "t95": [
-      -2.16,
-      0.12
+      null,
+      null
      ],
-     "landed_z": -1.69,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.39,
+     "z": null,
      "t95": [
-      -1.26,
-      0.48
+      null,
+      null
      ],
-     "landed_z": 0.25,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 1.19,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9444444444444444,
-     "-3.5": 0.7698412698412699,
-     "+0": 0.0,
-     "+3.5": 0.7698412698412699,
-     "+4": 0.9444444444444444,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -2424,72 +2424,72 @@
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.06,
+     "z": null,
      "t95": [
-      -1.59,
-      1.71
+      null,
+      null
      ],
-     "landed_z": 0.44,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -0.37,
+     "z": null,
      "t95": [
-      -1.72,
-      0.98
+      null,
+      null
      ],
-     "landed_z": -0.02,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.55,
+     "z": null,
      "t95": [
-      -1.1,
-      2.2
+      null,
+      null
      ],
-     "landed_z": 0.41,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 0.21,
+     "z": null,
      "t95": [
-      -1.05,
-      1.48
+      null,
+      null
      ],
-     "landed_z": 0.14,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": 0.21,
+     "z": null,
      "t95": [
-      -1.99,
-      2.41
+      null,
+      null
      ],
-     "landed_z": 0.26,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 1.26,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9444444444444444,
-     "-3.5": 0.7738095238095238,
-     "+0": 0.0,
-     "+3.5": 0.7738095238095238,
-     "+4": 0.9444444444444444,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -2498,85 +2498,85 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 6 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "space_v7f": -6.22,
-    "space_off": -5.85,
-    "no_forgetting": -5.37,
-    "no_growth_coupling": -3.73,
-    "no_lesson_attachment": -3.6,
-    "no_misconceptions": -3.16
+    "space_v7f": null,
+    "space_off": null,
+    "no_forgetting": null,
+    "no_growth_coupling": null,
+    "no_lesson_attachment": null,
+    "no_misconceptions": null
    },
    "near_misses": {
-    "no_item_memory": -2.73,
-    "no_anchor_encoding": -2.29
+    "no_item_memory": null,
+    "no_anchor_encoding": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -3.16,
+     "z": null,
      "t95": [
-      -4.85,
-      -1.47
+      null,
+      null
      ],
-     "landed_z": -1.16,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -1.51,
+     "z": null,
      "t95": [
-      -3.9,
-      0.88
+      null,
+      null
      ],
-     "landed_z": -2.16,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -1.18,
+     "z": null,
      "t95": [
-      -4.06,
-      1.7
+      null,
+      null
      ],
-     "landed_z": -1.77,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -1.99,
+     "z": null,
      "t95": [
-      -5.2,
-      1.22
+      null,
+      null
      ],
-     "landed_z": -1.67,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -1.26,
+     "z": null,
      "t95": [
-      -3.7,
-      1.18
+      null,
+      null
      ],
-     "landed_z": -0.57,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 6.22,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9246031746031746,
-     "-3.5": 0.7976190476190477,
-     "+0": 0.0,
-     "+3.5": 0.7976190476190477,
-     "+4": 0.9246031746031746,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -2588,72 +2588,72 @@
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.09,
+     "z": null,
      "t95": [
-      -1.17,
-      1.0
+      null,
+      null
      ],
-     "landed_z": -0.15,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 1.65,
+     "z": null,
      "t95": [
-      0.16,
-      3.13
+      null,
+      null
      ],
-     "landed_z": 1.09,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.48,
+     "z": null,
      "t95": [
-      -0.19,
-      1.15
+      null,
+      null
      ],
-     "landed_z": 0.05,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -0.02,
+     "z": null,
      "t95": [
-      -0.42,
-      0.37
+      null,
+      null
      ],
-     "landed_z": 0.37,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": 0.46,
+     "z": null,
      "t95": [
-      -0.42,
-      1.34
+      null,
+      null
      ],
-     "landed_z": 0.3,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 1.65,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7777777777777778,
-     "+0": 0.0,
-     "+3.5": 0.7777777777777778,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -2662,77 +2662,77 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 1 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_state": 3.92
+    "no_state": null
    },
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.15,
+     "z": null,
      "t95": [
-      -0.87,
-      1.18
+      null,
+      null
      ],
-     "landed_z": -0.58,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": -0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 0.09,
+     "z": null,
      "t95": [
-      -1.69,
-      1.88
+      null,
+      null
      ],
-     "landed_z": -0.22,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -0.74,
+     "z": null,
      "t95": [
-      -4.1,
-      2.62
+      null,
+      null
      ],
-     "landed_z": -0.73,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -0.15,
+     "z": null,
      "t95": [
-      -2.12,
-      1.81
+      null,
+      null
      ],
-     "landed_z": 0.72,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.22,
+     "z": null,
      "t95": [
-      -1.22,
-      0.78
+      null,
+      null
      ],
-     "landed_z": -0.47,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 3.92,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9325396825396826,
-     "-3.5": 0.7698412698412699,
-     "+0": 0.0,
-     "+3.5": 0.7698412698412699,
-     "+4": 0.9325396825396826,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -2742,76 +2742,76 @@
    "basis": "moved (|z| >= 3) by 0 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {},
    "near_misses": {
-    "no_forgetting": -2.0
+    "no_forgetting": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.29,
+     "z": null,
      "t95": [
-      -2.09,
-      1.5
+      null,
+      null
      ],
-     "landed_z": -0.38,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -1.89,
+     "z": null,
      "t95": [
-      -3.29,
-      -0.5
+      null,
+      null
      ],
-     "landed_z": -1.3,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -0.44,
+     "z": null,
      "t95": [
-      -1.37,
-      0.49
+      null,
+      null
      ],
-     "landed_z": 0.26,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -0.52,
+     "z": null,
      "t95": [
-      -2.14,
-      1.1
+      null,
+      null
      ],
-     "landed_z": -0.42,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.39,
+     "z": null,
      "t95": [
-      -2.08,
-      1.31
+      null,
+      null
      ],
-     "landed_z": -0.25,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 2.0,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9484126984126984,
-     "-3.5": 0.7619047619047619,
-     "+0": 0.0,
-     "+3.5": 0.7619047619047619,
-     "+4": 0.9484126984126984,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -2820,82 +2820,82 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 3 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_forgetting": -8.45,
-    "space_v7f": -6.15,
-    "space_off": -5.64
+    "no_forgetting": null,
+    "space_v7f": null,
+    "space_off": null
    },
    "near_misses": {
-    "no_attribution": -2.83,
-    "no_growth_coupling": -2.73
+    "no_attribution": null,
+    "no_growth_coupling": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.89,
+     "z": null,
      "t95": [
-      -1.37,
-      -0.41
+      null,
+      null
      ],
-     "landed_z": -1.01,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -2.83,
+     "z": null,
      "t95": [
-      -4.02,
-      -1.64
+      null,
+      null
      ],
-     "landed_z": -2.73,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_belonging": {
-     "z": -1.05,
+     "z": null,
      "t95": [
-      -3.17,
-      1.07
+      null,
+      null
      ],
-     "landed_z": -0.36,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -1.34,
+     "z": null,
      "t95": [
-      -2.16,
-      -0.51
+      null,
+      null
      ],
-     "landed_z": -1.49,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_goals": {
-     "z": -0.96,
+     "z": null,
      "t95": [
-      -1.94,
-      0.02
+      null,
+      null
      ],
-     "landed_z": -1.29,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 8.45,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7738095238095238,
-     "+0": 0.0,
-     "+3.5": 0.7738095238095238,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -2907,72 +2907,72 @@
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -1.54,
+     "z": null,
      "t95": [
-      -2.36,
-      -0.72
+      null,
+      null
      ],
-     "landed_z": -0.65,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 0.12,
+     "z": null,
      "t95": [
-      -0.43,
-      0.67
+      null,
+      null
      ],
-     "landed_z": 0.23,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -0.14,
+     "z": null,
      "t95": [
-      -0.66,
-      0.38
+      null,
+      null
      ],
-     "landed_z": -0.2,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 0.31,
+     "z": null,
      "t95": [
-      -0.3,
-      0.91
+      null,
+      null
      ],
-     "landed_z": 0.29,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.02,
+     "z": null,
      "t95": [
-      -0.64,
-      0.6
+      null,
+      null
      ],
-     "landed_z": 0.38,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 1.73,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9087301587301587,
-     "-3.5": 0.7896825396825397,
-     "+0": 0.0,
-     "+3.5": 0.7896825396825397,
-     "+4": 0.9087301587301587,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -2981,77 +2981,77 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 1 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_span": -12.9
+    "no_span": null
    },
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.79,
+     "z": null,
      "t95": [
-      -0.8,
-      2.38
+      null,
+      null
      ],
-     "landed_z": -0.29,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 0.16,
+     "z": null,
      "t95": [
-      -1.16,
-      1.48
+      null,
+      null
      ],
-     "landed_z": 0.34,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": -0.33,
+     "z": null,
      "t95": [
-      -2.39,
-      1.73
+      null,
+      null
      ],
-     "landed_z": 0.55,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -0.24,
+     "z": null,
      "t95": [
-      -1.9,
-      1.43
+      null,
+      null
      ],
-     "landed_z": -0.27,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.23,
+     "z": null,
      "t95": [
-      -0.93,
-      0.47
+      null,
+      null
      ],
-     "landed_z": -0.23,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 12.9,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7579365079365079,
-     "+0": 0.0,
-     "+3.5": 0.7579365079365079,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -3063,72 +3063,72 @@
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 0.22,
+     "z": null,
      "t95": [
-      -0.67,
-      1.11
+      null,
+      null
      ],
-     "landed_z": -0.33,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": -0.22,
+     "z": null,
      "t95": [
-      -0.61,
-      0.18
+      null,
+      null
      ],
-     "landed_z": 0.26,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.07,
+     "z": null,
      "t95": [
-      -0.68,
-      0.81
+      null,
+      null
      ],
-     "landed_z": 0.2,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 0.14,
+     "z": null,
      "t95": [
-      -0.73,
-      1.01
+      null,
+      null
      ],
-     "landed_z": -0.26,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.04,
+     "z": null,
      "t95": [
-      -0.94,
-      0.85
+      null,
+      null
      ],
-     "landed_z": 0.05,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 0.77,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7777777777777778,
-     "+0": 0.0,
-     "+3.5": 0.7777777777777778,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -3137,78 +3137,78 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 2 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_misconceptions": -9.38,
-    "no_teacher_refute": -9.12
+    "no_misconceptions": null,
+    "no_teacher_refute": null
    },
    "near_misses": {},
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -9.38,
+     "z": null,
      "t95": [
-      -10.63,
-      -8.13
+      null,
+      null
      ],
-     "landed_z": -4.86,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 0.27,
+     "z": null,
      "t95": [
-      0.08,
-      0.47
+      null,
+      null
      ],
-     "landed_z": 0.13,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.03,
+     "z": null,
      "t95": [
-      -0.38,
-      0.44
+      null,
+      null
      ],
-     "landed_z": -0.09,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -0.26,
+     "z": null,
      "t95": [
-      -0.85,
-      0.33
+      null,
+      null
      ],
-     "landed_z": -0.13,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_goals": {
-     "z": -0.02,
+     "z": null,
      "t95": [
-      -0.39,
-      0.34
+      null,
+      null
      ],
-     "landed_z": -0.18,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 9.38,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9365079365079365,
-     "-3.5": 0.7698412698412699,
-     "+0": 0.0,
-     "+3.5": 0.7698412698412699,
-     "+4": 0.9365079365079365,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -3217,82 +3217,82 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 2 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_attribution": 4.3,
-    "no_peers": -3.13
+    "no_attribution": null,
+    "no_peers": null
    },
    "near_misses": {
-    "no_forgetting": 2.55,
-    "space_v7f": 2.12,
-    "space_off": 2.11
+    "no_forgetting": null,
+    "space_v7f": null,
+    "space_off": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.18,
+     "z": null,
      "t95": [
-      -1.24,
-      0.88
+      null,
+      null
      ],
-     "landed_z": 0.55,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": -0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 4.3,
+     "z": null,
      "t95": [
-      2.75,
-      5.85
+      null,
+      null
      ],
-     "landed_z": 4.71,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_belonging": {
-     "z": 1.79,
+     "z": null,
      "t95": [
-      0.67,
-      2.9
+      null,
+      null
      ],
-     "landed_z": 0.3,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_peers": {
-     "z": -3.13,
+     "z": null,
      "t95": [
-      -3.65,
-      -2.61
+      null,
+      null
      ],
-     "landed_z": -2.92,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_goals": {
-     "z": 0.69,
+     "z": null,
      "t95": [
-      -0.67,
-      2.04
+      null,
+      null
      ],
-     "landed_z": 0.59,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 4.3,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9365079365079365,
-     "-3.5": 0.7777777777777778,
-     "+0": 0.0,
-     "+3.5": 0.7777777777777778,
-     "+4": 0.9365079365079365,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -3301,82 +3301,82 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 4 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_peers": -10.21,
-    "no_lesson_attachment": 9.0,
-    "no_familiarity": -4.2,
-    "no_misconceptions": 3.23
+    "no_peers": null,
+    "no_lesson_attachment": null,
+    "no_familiarity": null,
+    "no_misconceptions": null
    },
    "near_misses": {
-    "no_attribution": 2.13
+    "no_attribution": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 3.23,
+     "z": null,
      "t95": [
-      2.72,
-      3.74
+      null,
+      null
      ],
-     "landed_z": 2.06,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 2.13,
+     "z": null,
      "t95": [
-      1.63,
-      2.64
+      null,
+      null
      ],
-     "landed_z": 2.2,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_belonging": {
-     "z": 0.3,
+     "z": null,
      "t95": [
-      -0.23,
-      0.83
+      null,
+      null
      ],
-     "landed_z": -0.13,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -10.21,
+     "z": null,
      "t95": [
-      -10.9,
-      -9.53
+      null,
+      null
      ],
-     "landed_z": -10.15,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_goals": {
-     "z": 0.01,
+     "z": null,
      "t95": [
-      -0.29,
-      0.32
+      null,
+      null
      ],
-     "landed_z": 0.09,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 10.21,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7738095238095238,
-     "+0": 0.0,
-     "+3.5": 0.7738095238095238,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -3385,82 +3385,82 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 4 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_peers": -10.21,
-    "no_lesson_attachment": 9.0,
-    "no_familiarity": -4.2,
-    "no_misconceptions": 3.23
+    "no_peers": null,
+    "no_lesson_attachment": null,
+    "no_familiarity": null,
+    "no_misconceptions": null
    },
    "near_misses": {
-    "no_attribution": 2.13
+    "no_attribution": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": 3.23,
+     "z": null,
      "t95": [
-      2.72,
-      3.74
+      null,
+      null
      ],
-     "landed_z": 2.06,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 2.13,
+     "z": null,
      "t95": [
-      1.63,
-      2.64
+      null,
+      null
      ],
-     "landed_z": 2.2,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_belonging": {
-     "z": 0.3,
+     "z": null,
      "t95": [
-      -0.23,
-      0.83
+      null,
+      null
      ],
-     "landed_z": -0.13,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": -10.21,
+     "z": null,
      "t95": [
-      -10.9,
-      -9.53
+      null,
+      null
      ],
-     "landed_z": -10.15,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_goals": {
-     "z": 0.01,
+     "z": null,
      "t95": [
-      -0.29,
-      0.32
+      null,
+      null
      ],
-     "landed_z": 0.09,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 10.21,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7738095238095238,
-     "+0": 0.0,
-     "+3.5": 0.7738095238095238,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -3469,82 +3469,82 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 2 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_peers": 8.58,
-    "no_familiarity": -6.53
+    "no_peers": null,
+    "no_familiarity": null
    },
    "near_misses": {
-    "no_item_memory": -2.53,
-    "no_lesson_attachment": -2.12,
-    "no_attribution": 2.04
+    "no_item_memory": null,
+    "no_lesson_attachment": null,
+    "no_attribution": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.1,
+     "z": null,
      "t95": [
-      -1.33,
-      1.13
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": -0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 2.04,
+     "z": null,
      "t95": [
-      0.77,
-      3.31
+      null,
+      null
      ],
-     "landed_z": 1.71,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.33,
+     "z": null,
      "t95": [
-      -0.43,
-      1.09
+      null,
+      null
      ],
-     "landed_z": 0.36,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 8.58,
+     "z": null,
      "t95": [
-      7.83,
-      9.33
+      null,
+      null
      ],
-     "landed_z": 8.07,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_goals": {
-     "z": 0.69,
+     "z": null,
      "t95": [
-      -0.4,
-      1.79
+      null,
+      null
      ],
-     "landed_z": 0.28,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 8.58,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7777777777777778,
-     "+0": 0.0,
-     "+3.5": 0.7777777777777778,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   },
@@ -3553,82 +3553,82 @@
    "new": "yes",
    "basis": "moved (|z| >= 3) by 2 of 23 ablations, discrimination_v2.py Amendment 2 (the six arms fixed and re-run; the other 17 from Amendment 1; ablations on seeds 0-4, base SD on seeds 0-9)",
    "moved_by": {
-    "no_peers": 8.58,
-    "no_familiarity": -6.53
+    "no_peers": null,
+    "no_familiarity": null
    },
    "near_misses": {
-    "no_item_memory": -2.53,
-    "no_lesson_attachment": -2.12,
-    "no_attribution": 2.04
+    "no_item_memory": null,
+    "no_lesson_attachment": null,
+    "no_attribution": null
    },
    "fixed_arms": {
     "no_misconceptions": {
-     "z": -0.1,
+     "z": null,
      "t95": [
-      -1.33,
-      1.13
+      null,
+      null
      ],
-     "landed_z": 0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_task_class": {
-     "z": 0.0,
+     "z": null,
      "t95": [
-      0.0,
-      0.0
+      null,
+      null
      ],
-     "landed_z": -0.0,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_attribution": {
-     "z": 2.04,
+     "z": null,
      "t95": [
-      0.77,
-      3.31
+      null,
+      null
      ],
-     "landed_z": 1.71,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_belonging": {
-     "z": 0.33,
+     "z": null,
      "t95": [
-      -0.43,
-      1.09
+      null,
+      null
      ],
-     "landed_z": 0.36,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     },
     "no_peers": {
-     "z": 8.58,
+     "z": null,
      "t95": [
-      7.83,
-      9.33
+      null,
+      null
      ],
-     "landed_z": 8.07,
+     "landed_z": null,
      "reliably_moved_holm_6": true
     },
     "no_goals": {
-     "z": 0.69,
+     "z": null,
      "t95": [
-      -0.4,
-      1.79
+      null,
+      null
      ],
-     "landed_z": 0.28,
+     "landed_z": null,
      "reliably_moved_holm_6": false
     }
    },
-   "max_abs_z": 8.58,
+   "max_abs_z": null,
    "floor": {
     "pass": true,
-    "detectable_shift_sd": 4.0,
+    "detectable_shift_sd": null,
     "rates": {
-     "-5": 1.0,
-     "-4": 0.9404761904761905,
-     "-3.5": 0.7777777777777778,
-     "+0": 0.0,
-     "+3.5": 0.7777777777777778,
-     "+4": 0.9404761904761905,
-     "+5": 1.0
+     "-5": null,
+     "-4": null,
+     "-3.5": null,
+     "+0": null,
+     "+3.5": null,
+     "+4": null,
+     "+5": null
     }
    }
   }

@@ -32,7 +32,7 @@ rig1.json). My scratch scripts are in a working copy and are not committed. Thei
 ## Cognitive-load (P4_expert above band): LEVELS 1-4 CLEAR: triage may move to level 5+
 
 **1. Plumbing: clear.**
-- I re-ran the committed `run_world` on seeds 0-9 with world.py's constants. P4_expert came out at **.0588** (SD .081),
+- I re-ran the committed `run_world` on seeds 0-9 with world.py's constants. P4_expert came out at **[sealed]** (SD [sealed]),
   the same as `rig1.json` and the README's +.059.
 - The assistance arm is drawn from the schedule stream `[seed, 7301]` after the planted state. I rebuilt it
   independently and it matched exactly. Terciles are taken within seed on the pre-probe, over both arms. The probes
@@ -167,7 +167,7 @@ rig1.json). My scratch scripts are in a working copy and are not committed. Thei
 
 *"Fresh-eyes level 1-4 audit of two isolation failures (out/audit/flight2-isolation-failures-audit-2026-11-06.md,
 spent seeds 0-9, about 20 core-seconds):*
-- *cognitive-load: P4_expert +.059 above [-.8, -.1] survives levels 1-4. The value reproduces exactly and the sign
+- *cognitive-load: P4_expert [sealed] above [[sealed], [sealed]] survives levels 1-[sealed] The value reproduces exactly and the sign
   agrees with the source. Expert misclassification is tested: latent top third -.034, pre-probe reliability .84. The
   target holds at the model's ages (primary stratum -.26), and the floor resolves .082. The miss may be triaged at level
   5+ (items.py move with `audit:` this file).*

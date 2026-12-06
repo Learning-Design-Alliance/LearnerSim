@@ -69,8 +69,8 @@ edited here):
 | B08 | NO ISOLATED TEST POSSIBLE (byte identity holds) | spacing, memory-forgetting: harness exists, none (flagged: memory-rivals) |
 | B01 | NO ISOLATED TEST POSSIBLE (only a diagnostic, unsourced target) | not run |
 | B02 | no isolated test for its in-cone members (partial phases) | not run |
-| B07 | FAIL (P10_spurt .007, P10_var_ratio 1.01; identity holds) | chunking: subsystem none; transfer-span partial |
-| B48 | PASS (IL1_d1 .297 alone, null -.024) | discrimination: isolated C2 |
+| B07 | FAIL (P10_spurt [sealed], P10_var_ratio [sealed]; identity holds) | chunking: subsystem none; transfer-span partial |
+| B48 | PASS (IL1_d1 [sealed] alone, null [sealed]) | discrimination: isolated C2 |
 
 Of the 15: 1 passes (discrimination), 1 fails (chunking), 13 have no isolated test. Aggregate: out/windtunnel-rig1.json.
 A side finding, for the owner of subsystems.py: the phase ledger tags statements partly by `equation lines`, line
@@ -134,6 +134,6 @@ change.
 traces/untested_spread/<mechanism>.json; table traces/untested_spread/SUMMARY.md. 7 DEPENDS cells across 6 mechanisms:
 P5_item_repeat (diagnostic) depends on attribution-persistence, item-memory, misconceptions, peer-help-networks and
 response-and-within-task-learning; LF_rt on coupling; IL1_d1 on response-and-within-task-learning (rate heterogeneity,
-+.24). LC_rho depends on none. task-class-rich-tasks' null moves no proxy at all (its growth acts only in rich-task
+[sealed]). LC_rho depends on none. task-class-rich-tasks' null moves no proxy at all (its growth acts only in rich-task
 harnesses). Every one of the 13 spreads is reported, so flight 1 carries them flagged. Prior was ~.5 per mechanism;
 6 of 13 moved.

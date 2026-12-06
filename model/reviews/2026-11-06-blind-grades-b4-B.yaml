@@ -21,23 +21,23 @@ N2_overall:
     clause: "Making top performers visible lowers practice performance where peers penalise effort."
     grade: hazy
     band_adequacy: adequate
-    basis: "Bursztyn & Jensen 2015 (QJE) leaderboard natural experiment in LAUSD computer-based courses for low-performing students: performance fell 24% (Jan-2015 draft 23%); SE not read. SAT-prep field experiment (NBER w20714, FULL): public sign-up 11 pp lower in non-honors classes. Codes: ID (before/after natural experiment; the peer norm is inferred, not measured), AGE (US high school, mismatch per record), N (one leaderboard study)."
+    basis: "Bursztyn & Jensen 2015 (QJE) leaderboard natural experiment in LAUSD computer-based courses for low-performing students: performance fell sealed (Jan-2015 draft sealed); SE not read. SAT-prep field experiment (NBER w20714, FULL): public sign-up 11 pp lower in non-honors classes. Codes: ID (before/after natural experiment; the peer norm is inferred, not measured), AGE (US high school, mismatch per record), N (one leaderboard study)."
     read_level: SECONDARY
     source_locator: "Bursztyn & Jensen 2015 QJE 130(3):1329, Section on the leaderboard natural experiment (via search summaries); NBER w20714 p.7 summary"
     blind: true
   size:
-    clause: "Overall relative change in performance under the board lies in -.40 to -.10."
+    clause: "Overall relative change in performance under the board lies in sealed to sealed."
     grade: hazy
     band_adequacy: adequate
-    basis: "-24% overall printed (secondary); no CI read. Codes: ID, AGE, N, CI0 not checkable (no interval read)."
+    basis: "sealed overall printed (secondary); no CI read. Codes: ID, AGE, N, CI0 not checkable (no interval read)."
     read_level: SECONDARY
-    source_locator: "Bursztyn & Jensen 2015 QJE, leaderboard results (abstract-level figure 24%)"
+    source_locator: "Bursztyn & Jensen 2015 QJE, leaderboard results (abstract-level figure sealed)"
     blind: true
   interaction:
-    clause: "The decline is concentrated among prior top performers (about -40%) while weaker students improve."
+    clause: "The decline is concentrated among prior top performers (about sealed) while weaker students improve."
     grade: hazy
     band_adequacy: no-band
-    basis: "Top prior performers -40%; weaker students improved (secondary). Codes: ID, AGE, N."
+    basis: "Top prior performers sealed; weaker students improved (secondary). Codes: ID, AGE, N."
     read_level: SECONDARY
     source_locator: "Bursztyn & Jensen 2015 QJE, leaderboard heterogeneity by prior performance"
     blind: true
@@ -110,7 +110,7 @@ P1_share:
     source_locator: "filter-recheck README, the general-factor verdict; graph-state README C2g row"
     blind: true
   size:
-    clause: "General-level gain divided by full-coupling gain lies in 0.85-1.05."
+    clause: "General-level gain divided by full-coupling gain lies in sealed-sealed."
     grade: soft
     band_adequacy: adequate
     basis: "Inside the band, with intervals inside it; moved under the filter change on XES3G5M, so estimator-sensitive. Codes: AGE (PART)."
@@ -156,15 +156,15 @@ P5_rich_pt:
     clause: "Person x task is the major variance source in rich performance tasks."
     grade: soft
     band_adequacy: adequate
-    basis: "Shavelson, Baxter & Gao 1993: p x t = 82% (Science), 49% (Math), 48% (CAP) of total variance; 32% (with p x t x o 59%) when occasion is a facet; school-level (p:s)t 41%. No SEs. Codes: AGE (PART, grades 5-6); task variance partly occasion-confounded (authors' later note), so the 'with error' share is the right reading."
+    basis: "Shavelson, Baxter & Gao 1993: p x t = sealed (Science), sealed (Math), sealed (CAP) of total variance; sealed (with p x t x o sealed) when occasion is a facet; school-level (p:s)t sealed. No SEs. Codes: AGE (PART, grades 5-6); task variance partly occasion-confounded (authors' later note), so the 'with error' share is the right reading."
     read_level: FULL
     source_locator: "Shavelson et al. 1993 CRESST TR 361, 'Person x rater x task G studies' and Table 3"
     blind: true
   size:
-    clause: "The person x task (with error) share in rich tasks lies in .45-.85."
+    clause: "The person x task (with error) share in rich tasks lies in sealed-sealed."
     grade: soft
     band_adequacy: adequate
-    basis: "48-82% across three data sets (n = 186, 105, CAP 15 schools x 8 students); no intervals; values span almost the whole band. Codes: AGE (PART)."
+    basis: "48-sealed across three data sets (n = 186, 105, CAP 15 schools x 8 students); no intervals; values span almost the whole band. Codes: AGE (PART)."
     read_level: FULL
     source_locator: "Shavelson et al. 1993, p.14 text and footnote 4; Table 4"
     blind: true
@@ -302,7 +302,7 @@ SL1_err:
     source_locator: "PREREGISTRATION.md SL1 row (source column only)"
     blind: true
   size:
-    clause: "That error rate lies in .03-.12."
+    clause: "That error rate lies in sealed-sealed."
     grade: hazy
     band_adequacy: adequate
     basis: "Judgement band; no printed estimate. Codes: QUAL."
@@ -331,15 +331,15 @@ T1_pass_share:
     clause: "After a transition, the new route's performance overtakes the old within 50 exercises in most cases."
     grade: hazy
     band_adequacy: adequate
-    basis: "Batch gives no source; PR cites Donner & Hardy 2015: 'the posttransition PL exceeded the pretransition PL in over 80% of the transitions' within 50 exercises. Compares fitted curves, not raw accuracy windows; no CI. Codes: AGE (adults), ID (fitted-curve comparison)."
+    basis: "Batch gives no source; PR cites Donner & Hardy 2015: 'the posttransition PL exceeded the pretransition PL in over sealed of the transitions' within 50 exercises. Compares fitted curves, not raw accuracy windows; no CI. Codes: AGE (adults), ID (fitted-curve comparison)."
     read_level: FULL
     source_locator: "Donner & Hardy 2015, Results 'Properties of transitions'"
     blind: true
   size:
-    clause: "The pass share is >= .70."
+    clause: "The pass share is >= sealed."
     grade: hazy
     band_adequacy: adequate
-    basis: "'over 80%', no interval. Codes: AGE, ID, QUAL (bound only)."
+    basis: "'over sealed', no interval. Codes: AGE, ID, QUAL (bound only)."
     read_level: FULL
     source_locator: "Donner & Hardy 2015, Results"
     blind: true
@@ -365,15 +365,15 @@ Z1_answer_test:
     clause: "Answer-giving AI during practice lowers later unassisted test performance against no AI."
     grade: hazy
     band_adequacy: adequate
-    basis: "Bastani et al. 2025: GPT Base exam -0.054 (SE 0.022, class-clustered; 95% CI about -0.097 to -0.011), p < .05, 2,848 obs, classes randomised; control mean 0.321. One study. Codes: N (single trial, no replication), AGE (Turkish high school grades 9-11, OFF per record)."
+    basis: "Bastani et al. 2025: GPT Base exam sealed (SE sealed, class-clustered; sealed CI about sealed to sealed), p < sealed, 2,848 obs, classes randomised; control mean sealed. One study. Codes: N (single trial, no replication), AGE (Turkish high school grades 9-11, OFF per record)."
     read_level: FULL
     source_locator: 'Bastani et al. 2025 PNAS (preprint PDF), Table 1 col 2'
     blind: true
   size:
-    clause: "The unassisted test change lies in -.10 to -.02 on a 0-1 scale."
+    clause: "The unassisted test change lies in sealed to sealed on a 0-1 scale."
     grade: hazy
     band_adequacy: adequate
-    basis: "-0.054, CI about [-0.097, -0.011]: lower CI edge inside band, upper edge just past -.02. Codes: N, AGE."
+    basis: "sealed, CI about [sealed, sealed]: lower CI edge inside band, upper edge just past sealed. Codes: N, AGE."
     read_level: FULL
     source_locator: "Bastani et al. 2025, Table 1"
     blind: true

@@ -19,7 +19,7 @@ unless this file changes it. Dates are Denver.
 - **Prompted by the candidate:** the harm rule change follows c2's AT5 failure; decided by the project lead with an
   off-candidate null and two independent reviews. The label says so. c2 stands NOT ADOPTED.
 - **Known on c2's own seeds, information only:** scored with the gated rule at k 1.5 on 52–56, c2 would harm G2 on
-  **G2_partial** (shift 1.83 SD toward −.09, against k 1.5, ending 0.49 SD inside the edge, within the 1-SD proximity),
+  **G2_partial** (shift [sealed] SD toward −[sealed], against k [sealed], ending [sealed] SD inside the edge, within the 1-SD proximity),
   and its ψ .05 near-null arm would not match (one event: G2 harmed in the candidate, not in ψ .05). c2 reads NOT
   ADOPTED under the gated rule too, so the gated rule is not more lenient on this candidate. The margin is thin.
 - **Counterfactual printed:** the verdict under the old rule (section10 counts and edges).
@@ -30,7 +30,7 @@ by the gated rule for the candidate and the matched arms.
 
 ## 4. Risks on 57–61
 Calibration ≈ .6 (c2 24/24; r(value, pre) .291–.305, ach → value .104 across c1/c2). Gated harm and the ψ .05 match are
-one event on c2's seeds (G2_partial at 1.83 SD against 1.5), so they are not multiplied: P(no gated harm and ψ .05
+one event on c2's seeds (G2_partial at [sealed] SD against [sealed]), so they are not multiplied: P(no gated harm and ψ [sealed]
 matches) ≈ .4 (diff review's .4–.5, taking its low end). H arms ≈ .9. **P(ADOPTED) ≈ .6 × .4 × .9 ≈ .2**, recorded
 before the run; derivation stated after the diff review (finding 3).
 
@@ -46,13 +46,13 @@ Independent, 3 Nov 2026. score.py..HEAD; c3 against c2. Checked: `--selftest` OK
 
 1. **a working note not in this repository:19, score_v8g_c3.py:41.** The verdict depends on `out/harm-reference.json`'s SDs and carried list, but the guard omits it and `load_harm_reference` checks structure, not values. *Fix:* add `out/harm-reference.json` to the `git diff --quiet` list and pin its sha256 in `check_pins()`.
 2. **Registration §1 ("count fallback for P11 only"); score.py:420.** (David) reads "count fallback for NW-h, P11, B2r, PS4". Gating B2r, PS4, NW-h, EE3 follows the review's *recommendation*; no decision records it, and does not mention it. Under this is rule structure. *Fix:* a ledger entry by David (or one the registration cites), and a disclosure.
-3. **Registration:22 and §4.** On c2's seeds, G2 fires on **G2_partial** (shift 1.83 SD toward −0.09, ending 0.49 SD inside the edge), not G2_share. *Fix:* correct this and print the margin (1.83 against k 1.5). The prior of .2 is defensible. But G2 harm and the ψ .05 mismatch are one event on c2's seeds (the mismatch is the candidate harmed on G2 and ψ .05 not), so the components are not independent. G2's thin margin argues for P(no gated harm) nearer .4–.5 than .6. State how .2 is derived.
+[sealed] **Registration:22 and §[sealed]** On c2's seeds, G2 fires on **G2_partial** (shift [sealed] SD toward −[sealed], ending [sealed] SD inside the edge), not G2_share. *Fix:* correct this and print the margin (1.83 against k 1.5). The prior of .2 is defensible. But G2 harm and the ψ .05 mismatch are one event on c2's seeds (the mismatch is the candidate harmed on G2 and ψ .05 not), so the components are not independent. G2's thin margin argues for P(no gated harm) nearer .4–.5 than .6. State how .2 is derived.
 4. **score_v8g_c3.py:70** label "c2 redrafted under the gated harm rule" misdescribes c3. *Fix:* "c2's candidate re-run on fresh seeds and judged by the gated harm rule, prompted by c2's AT5 failure". **a working note not in this repository:2** names `2026-11-04-v8g-c3-registration.md`; the file is dated 11-03.
 5. (Minor) **score.py:653** builds `now_live` from the reference's stored `universe`, so a pattern added to patterns.py later is never seen. **score.py:1087** silently drops a carried pattern missing from the batch. **score.py:739** treats a non-finite batch value as no-fire. *Fix:* compare against the batch's pattern set, raise on a missing carried pattern, and raise on non-finite values.
 
 ## Addendum: diff review findings addressed (3 Nov)
 1. The harm reference is in the clean-tree guard and its sha256 (…) is pinned in check_pins. 2. records
-the P11-only fallback (agent, parameter of principle) and §1 discloses it. 3. §2 names G2_partial with its
+the P11-only fallback (agent, parameter of principle) and §1 discloses it. [sealed] §2 names G2_partial with its
 margin; §4 derives the prior without multiplying the joint event. 4. The adoption label and the job's path corrected.
 5. score.py: a carried pattern absent from the batch raises; a statistic the arm cannot compute while the base can
 counts as firing; selftest passes. (The "pattern added after the reference" gap stays: the reference names its live

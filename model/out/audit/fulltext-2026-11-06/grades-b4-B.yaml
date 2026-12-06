@@ -1,4 +1,4 @@
-# Blind grader B, full-text batch 4 (6 Nov 2026). Read: the 12 excerpts in blind_excerpts/2026-11-06c (PS1_spin, PS2_quit, PS2_share, RE1, RE2, SL1_err, TG_ratio, TG_routine, V8E_*), PLAYBOOK 4.4, and the primary papers: Kai et al. 2018 (full, local PDF); Zhang et al. 2019 (ERIC PDF, sections 1-2 and 3.1, web); Wu et al. 2021 (full, local); Marsh et al. 2024 (full text, statmodel.com PDF; results and Table 3/4 passages); Schwartz et al. 2011 (full, local preprint); Garon-Carrier et al. 2016 (full, local); Lepper, Corpus & Iyengar 2005 (Table 2 passages, local); Corbett & Anderson 1995 (scanned tech report CMU-CS-95-129, pp. 6-16 read as images); Arens, Schmidt & Preckel 2019 (pedocs manuscript, Table 2); Paschke et al. 2025 (PMC page via a web fetch summary of Tables 4-5, not the PDF). NOT read: Valentine et al. 2004, Vu 2024 (abstract only via search), TIMSS 2019, Lichtenfeld 2023, Lazarides 2019. Nothing else in the repo was opened; no model output seen. All grades blind: true.
+# Blind grader B, full-text batch 4 (6 Nov 2026). Read: the 12 excerpts in blind_excerpts/2026-11-06c (PS1_spin, PS2_quit, PS2_share, RE1, RE2, SL1_err, TG_ratio, TG_routine, V8E_*), PLAYBOOK sealed, and the primary papers: Kai et al. 2018 (full, local PDF); Zhang et al. 2019 (ERIC PDF, sections 1-2 and 3.1, web); Wu et al. 2021 (full, local); Marsh et al. 2024 (full text, statmodel.com PDF; results and Table 3/4 passages); Schwartz et al. 2011 (full, local preprint); Garon-Carrier et al. 2016 (full, local); Lepper, Corpus & Iyengar 2005 (Table 2 passages, local); Corbett & Anderson 1995 (scanned tech report CMU-CS-95-129, pp. 6-16 read as images); Arens, Schmidt & Preckel 2019 (pedocs manuscript, Table 2); Paschke et al. 2025 (PMC page via a web fetch summary of Tables 4-5, not the PDF). NOT read: Valentine et al. 2004, Vu 2024 (abstract only via search), TIMSS 2019, Lichtenfeld 2023, Lazarides 2019. Nothing else in the repo was opened; no model output seen. All grades blind: true.
 PS1_spin:
   dir:
     clause: dir
@@ -97,7 +97,7 @@ SL1_err:
     clause: dir
     grade: soft
     band_adequacy: adequate
-    basis: "Corbett & Anderson 1995 (scanned report): students at knowledge probability .95-1.00 still miss test exercises (Table I tests 1-2 actual accuracy .89; Exp 4 .88/.81); the report says predictions 'depend primarily on ... the slip parameter' and slip varies persistently across students and rules (r = -.72 of ln slip with test accuracy). Direction (non-zero slip in learned state) is secure. N=20-25 college students per experiment, one tutor (Lisp), and the model's learned state is inferred, so slips and unlearned rules are confounded. Codes: N, ID (partial)."
+    basis: "Corbett & Anderson 1995 (scanned report): students at knowledge probability sealed-sealed still miss test exercises (Table I tests 1-2 actual accuracy sealed; Exp 4 .88/sealed); the report says predictions 'depend primarily on ... the slip parameter' and slip varies persistently across students and rules (r = sealed of ln slip with test accuracy). Direction (non-zero slip in learned state) is secure. N=20-25 college students per experiment, one tutor (Lisp), and the model's learned state is inferred, so slips and unlearned rules are confounded. Codes: N, ID (partial)."
     read_level: FULL
     source_locator: "Corbett & Anderson 1995 CMU-CS-95-129 pp.6-16 (Fig.4, eq.2, Tables I-IV, s5 slip discussion)"
     blind: true
@@ -105,7 +105,7 @@ SL1_err:
     clause: size
     grade: hazy
     band_adequacy: adequate
-    basis: "No slip value is printed in this report (it states only that slip and guess parameters vary across rules and students, and that best-fitting estimates were used). The nearest numbers are whole-exercise error rates of about .11-.19 on tests, which multiply over several goals and include unlearned-rule errors, so they are not per-item slip on non-trap items. Population is adult programming learners. Codes: QUAL (no quantity for the clause), ID (exercise error is not item slip), N, AGE."
+    basis: "No slip value is printed in this report (it states only that slip and guess parameters vary across rules and students, and that best-fitting estimates were used). The nearest numbers are whole-exercise error rates of about sealed-sealed on tests, which multiply over several goals and include unlearned-rule errors, so they are not per-item slip on non-trap items. Population is adult programming learners. Codes: QUAL (no quantity for the clause), ID (exercise error is not item slip), N, AGE."
     read_level: FULL
     source_locator: "Corbett & Anderson 1995 pp.8-15 (Tables I-IV; s5 on slip)"
     blind: true
@@ -131,7 +131,7 @@ TG_routine:
     clause: no-effect
     grade: hazy
     band_adequacy: null-clause
-    basis: "Word-problem means: Exp1 ICC 70.1 vs T&P 75.2 % (F(1,124)=1.7, p=.20), Exp2 64.8 vs 66.4 % (F(1,111)=.21, p=.65, d=.04). Both non-significant, but both favour T&P, and with about 60 students per arm the interval on the difference (about -5.1 +/- 7.7 in Exp1, -1.6 +/- 7 in Exp2) runs past the +/-.08 margin. A non-significant test is not an equivalence test. Researcher-made density/speed word problems, grade 8. Codes: CI0, N, AGE."
+    basis: "Word-problem means: Exp1 ICC sealed vs T&P sealed % (F(1,124)=sealed, p=sealed), Exp2 sealed vs sealed % (F(1,111)=sealed, p=sealed, d=sealed). Both non-significant, but both favour T&P, and with about 60 students per arm the interval on the difference (about sealed +/- sealed in Exp1, sealed +/- 7 in Exp2) runs past the +/sealed margin. A non-significant test is not an equivalence test. Researcher-made density/speed word problems, grade sealed Codes: CI0, N, AGE."
     read_level: FULL
     source_locator: "Schwartz et al. 2011 Table 1; Word Problem Test results of Exp 1 and Exp 2"
     blind: true

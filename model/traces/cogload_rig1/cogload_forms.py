@@ -191,9 +191,9 @@ def gain_form_verdict(name, grid, settings):
     iE = next((i for i, v in enumerate(ex) if v <= BAND_EXP[1]), None)
     iN = next((i for i, v in enumerate(nv) if v < BAND_NOV[0]), None)
     if iN is not None and (iE is None or iN <= iE):
-        return f"{name} REFUTED: P4_novice falls below .2 at or before the first setting where P4_expert reaches -.1"
+        return f"{name} REFUTED: P4_novice falls below N at or before the first setting where P4_expert reaches N"
     if iE is None and iN is None:
-        return f"{name} TOO WEAK ON GRID: P4_expert never reaches -.1 and P4_novice never drops below .2"
+        return f"{name} TOO WEAK ON GRID: P4_expert never reaches N and P4_novice never drops below N"
     return f"{name} NOT SUPPORTED: no setting in both bands"
 
 

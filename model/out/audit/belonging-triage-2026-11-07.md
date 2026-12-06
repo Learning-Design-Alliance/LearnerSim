@@ -6,7 +6,7 @@ Triage agent (claude/unspecified, sub-agent of an earlier session). I had no par
 decision log. Nothing under the programme's private research folder and no corpus was read.
 
 **Verdict: PARAMETER FIX: BS_REC = 0.15 (screen only)**: the standing weight in the weekly appraisal, halved from 0.30.
-Block alone at that setting: B1_test **.196** (between-seed SD .027, seeds 0-9), 2.0 SD inside the blind band
+Block alone at that setting: B1_test **[sealed]** (between-seed SD [sealed], seeds 0-9), [sealed] SD inside the blind band
 [.05, .25]. Its null reads .017, outside the band. No other statistic the block feeds leaves its band.
 
 ## Order of work
@@ -64,7 +64,7 @@ Two constants were not gridded:
 - RHO_ID and ID_REC: identity feeds nothing B1_test reads in isolation.
 - STEREO_SHARE: its draws cannot be rebuilt in a tunnel; BS_STEREO spans its effect.
 
-### What moves B1_test (single-constant changes, 10-seed means; world.py .289)
+### What moves B1_test (single-constant changes, 10-seed means; world.py [sealed])
 
 | constant | values -> B1_test |
 |---|---|
@@ -78,14 +78,14 @@ Two constants were not gridded:
 | RHO_APP | .05 .279, .10 .288, .30 .289, .60 .290 (flat: the state is at equilibrium within weeks) |
 | RHO_TS / TS_AE | RHO_TS 0 .265; TS_AE 0 .265, .25 .277, 1.0 .310 |
 
-The excess runs through the standing weight. B1_test moves almost linearly with BS_REC, about +.065 per +.1 in the
+The excess runs through the standing weight. B1_test moves almost linearly with BS_REC, about [sealed] per [sealed] in the
 interior, so the knob is far from the "barely moves the row" form sign. The peer and teacher weights and the appraisal
 rate hardly matter. A trait with more variance, or a class affordance that varies more, dilutes the link. Those are the
 alternative levers, but no single-constant change of theirs is clean.
 
 ### Rule outcomes
 
-- 403 settings (nulls excluded) were scored. 287 qualify (B1_test inside [.05, .25], null outside, no fed statistic
+- 403 settings (nulls excluded) were scored. 287 qualify (B1_test inside [[sealed], [sealed]], null outside, no fed statistic
   leaving its band). **24 are clean** (at least 1 between-seed SD inside both edges, no constant at a grid end).
 - Every clean setting has BS_REC at .10-.20, except two with APP_SD 1.2 and BS_STEREO .25 at BS_REC .30.
 - Single-constant clean qualifiers: **BS_REC .10** (.162, 3.2 SD) and **BS_REC .15** (.196, 2.0 SD). BS_REC .20 qualifies
@@ -99,7 +99,7 @@ alternative levers, but no single-constant change of theirs is clean.
 
 | statistic (band) | world.py | BS_REC .15 |
 |---|---|---|
-| B1_map - B1_test (> 0, score.ORDERINGS) | **-.057** (outside) | +.007 (inside, at its edge) |
+| B1_map - B1_test (> 0, score.ORDERINGS) | **[sealed]** (outside) | [sealed] (inside, at its edge) |
 | B2r_teacher (> 0) | .462 | .451 |
 | B2r_peer (> 0) | .202 | .191 |
 | B2r_teacher - B2r_peer (> 0) | .260 | .260 |
@@ -120,7 +120,7 @@ outside at world.py's constants in isolation, so by the rule they report and do 
 
 - **Screen only.** Adopting BS_REC .15 needs the next gate: the full model on spent seeds (rig 3), with an
   independent reviewer under PROCESS 19b (3), and a constants.yaml fit record in the same commit as any change.
-- **Integrated B1_test is not settled by this.** At world.py's constants the whole model reads .357 against the block's
+- **Integrated B1_test is not settled by this.** At world.py's constants the whole model reads [sealed] against the block's
   .289. About .07 comes from belonging's consumers outside the block (skipping, protest, identity-congruent effort, the
   goal pull, teacher support -> value). Halving BS_REC also weakens what those consumers carry, so the integrated value
   should fall by at least the block's .09. Whether it lands inside [.05, .25] is not known. If it sits near .26-.27, the
@@ -167,11 +167,11 @@ seed 0-2 runs carried the grid too). About 2.5 core-hours locally at nice 19, $0
 ## Proposed decision line (for the main session; not written to the decision log)
 
 *"belonging-identity rig-1 miss, triage levels 5-6 (out/audit/belonging-triage-2026-11-07.md; prior and rules committed
-first): PARAMETER FIX (screen only): BS_REC 0.30 -> 0.15. Block alone B1_test .196 (SD .027, spent seeds 0-9)
+first): PARAMETER FIX (screen only): BS_REC [sealed] -> [sealed]. Block alone B1_test [sealed] (SD [sealed], spent seeds 0-9)
 against the blind band [.05, .25], 2.0 SD inside, null .017, no fed statistic leaving its band; 24 of 403 grid settings
 clean, all but two with BS_REC .10-.20; BS_PEER, BS_TEACH and RHO_APP barely move B1. Not adopted: it goes to rig 3
-(full model, spent seeds) with an independent check (PROCESS 19b), where the integrated B1_test (.357 at world.py's
+(full model, spent seeds) with an independent check (PROCESS 19b), where the integrated B1_test ([sealed] at world.py's
 constants, about .07 above the block) decides. Report only: in isolation B2_peer (-.164) and the B1 ordering
-(B1_map - B1_test, -.057) are already outside at world.py's constants."*
+(B1_map - B1_test, [sealed]) are already outside at world.py's constants."*
 
 Bears on: belonging-identity-rig1.

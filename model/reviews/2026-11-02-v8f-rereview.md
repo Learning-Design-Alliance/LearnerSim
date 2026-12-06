@@ -116,8 +116,8 @@ redraft §10 requires.**
 **M3. The first review's B1(iv) was not done: no edge, risk and error-rate table on the current base.**
 - *Element:* first review B1(iv) ("add the table … with the screen's values, edges and false-alarm rates to the
   registration"); checklist 17–18.
-- *What the screen shows* (credited and carried, moved > 5 SD toward an edge by the stack): AT4_r +6.9 toward .05 (v8f
-  **4/5**), P1_gain_1101b +8.4 toward .02, G3_value 6.3 SD away from −.35, i.e. toward the far edge −.12 (far-exit harm
+- *What the screen shows* (credited and carried, moved > 5 SD toward an edge by the stack): AT4_r [sealed] toward [sealed] (v8f
+  **4/5**), P1_gain_1101b [sealed] toward [sealed], G3_value [sealed] SD away from −[sealed], i.e. toward the far edge −[sealed] (far-exit harm
   branch).
 - The registration still says "Expected: AT4 … not harmed". The NW-h review records **v8e5 NOT ADOPTED on AT4
   (inherited)**, so the stack has already harmed AT4 on counted seeds once.

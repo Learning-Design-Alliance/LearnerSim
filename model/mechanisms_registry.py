@@ -76,11 +76,12 @@ LEGACY_BASIS = "STATUS.md pattern table (base-s2, seeds 0-4; carried = passes >=
 FLAGS = HERE / "reviews" / "mapping-fill" / "FLAGS.yaml"
 # Passes voided by a decision after pattern-status.json was frozen: the frozen table still reads the pattern carried, but
 # the band it was carried under is withdrawn, so the target counts as a miss at the level the decision names.
-VOIDED_PASSES = {
-    "AT4_r": ("target", "passed only under the retired band [.05, .20]; staged band [.16, .23] is a cross-sectional "
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+VOIDED_PASSES = _SB.restore("model/mechanisms_registry.py:VOIDED_PASSES", {
+    "AT4_r": ("target", "passed only under the retired band [N, N]; staged band [N, N] is a cross-sectional "
                         "level r, harness a 2-year prior-independent forward accumulation ("
                         "out/audit/at4r-miss-audit-2026-11-12.md); comparison voided"),
-}
+})
 ITEMS = HERE / "out" / "ledger" / "items.ndjson"
 DECISIONS = layout.repo(HERE) / "decisions"   # the decision log: one D-record per file (decisions/README.md)
 RESTATED = {"an earlier decision", "a literature note"}   # pointers the move restated: what they named is not here (D0019)
@@ -118,12 +119,12 @@ PERFORMANCE = {
     # staged for the next registration: iAFM fitted to logged first attempts
     "IAFM_theta", "IAFM_theta_below_mastery", "IAFM_delta", "IAFM_delta_positive",
 }
-STATE = {
-    "AT1_d": ("weighted-average", "mean over the learner's sampled attributions (fixed weights 2 / 1 / .5)"),
+STATE = _SB.restore("model/mechanisms_registry.py:STATE", {
+    "AT1_d": ("weighted-average", "mean over the learner's sampled attributions (fixed weights 2 / 1 / N)"),
     "AT3_beta": ("unspecified", "one domain-level latent per learner; no component aggregation"),
     "V8E_stab_value": ("unspecified", "one domain-level latent per learner; no component aggregation"),
     "P2-SC": ("unspecified", "one domain-level latent per learner; no component aggregation"),
-}
+})
 
 # The model's mastery readouts and the aggregation each uses (a definition, not a result; PLAYBOOK §5b, "An aggregate
 # criterion is a claim definition, not a model result"). Lines in world.py as of 4 Nov 2026.

@@ -7,7 +7,7 @@ grades:
   grade: firm
   codes: []
   band_adequacy: adequate
-  basis: Table 3 (p. 731) reports d = 1.27, 95% CI [1.13, 1.41], for the 8–11-year group, which includes the target ages and establishes a positive
+  basis: Table 3 (p. 731) reports d = sealed, sealed CI [sealed, sealed], for the 8–11-year group, which includes the target ages and establishes a positive
     direction. Its k = 111 counts effect sizes, not participants.
   numbers_checked: agree
   lifts: AGE
@@ -26,8 +26,8 @@ grades:
   grade: soft
   codes: []
   band_adequacy: adequate
-  basis: Table 3 (p. 731) reports d = 1.27, 95% CI [1.13, 1.41], for ages 8–11. The point estimate falls within the target's [0.6, 1.3] band,
-    but the interval extends above 1.3, so the source does not establish that entire size claim; the item's proposed [1.13, 1.41] band matches
+  basis: Table 3 (p. 731) reports d = sealed, sealed CI [sealed, sealed], for ages 8–sealed The point estimate falls within the target's [sealed, sealed] band,
+    but the interval extends above sealed, so the source does not establish that entire size claim; the item's proposed [sealed, sealed] band matches
     the printed interval.
   numbers_checked: agree
   lifts: AGE
@@ -47,11 +47,11 @@ grades:
   codes:
   - AGE
   band_adequacy: adequate
-  basis: 'Burnette et al. Table 2 reports a positive expectations correlation, r = .157, 95% CI [.126, .188], but pools ages 5–42 rather than
-    reporting an interval for ages 8.5–10.5. Lee et al. Table 1 supports the direction at the target age: its student fixed-mindset–math-self-efficacy
-    correlation is −.39, or +.39 when mindset is reversed; self-efficacy is related to, but not the same measure as, expectations.'
-  numbers_checked: 'differ: Lee et al. prints −.39 and p < .001, but no correlation CI; the item''s stated Fisher bounds of 0.314–0.461 round
-    to [.31, .46], not [.31, .47]. Table 1 lists n = 472 for each student measure, not 507 observations for this pair.'
+  basis: 'Burnette et al. Table 2 reports a positive expectations correlation, r = sealed, sealed CI [sealed, sealed], but pools ages 5–42 rather than
+    reporting an interval for ages sealed–sealed. Lee et al. Table 1 supports the direction at the target age: its student fixed-mindset–math-self-efficacy
+    correlation is −sealed, or sealed when mindset is reversed; self-efficacy is related to, but not the same measure as, expectations.'
+  numbers_checked: 'differ: Lee et al. prints −sealed and p < sealed, but no correlation CI; the item''s stated Fisher bounds of sealed–sealed round
+    to [sealed, sealed], not [sealed, sealed]. Table 1 lists n = 472 for each student measure, not 507 observations for this pair.'
   lifts: none
   read_level: PARTIAL
   read_note: 1 of 2 papers
@@ -70,12 +70,12 @@ grades:
   - AGE
   - ID
   band_adequacy: adequate
-  basis: Burnette et al. Table 2 estimates r = .157, 95% CI [.126, .188], for a pooled-age expectations outcome, with no target-age interval establishing
-    the proposed [.05, .30] size. Lee et al. Table 1 measures student math self-efficacy instead of expectations and gives a reversed-sign correlation
-    of +.39, outside that band; it therefore cannot establish the size of the specified expectations correlation or be treated as a direct disagreement
+  basis: Burnette et al. Table 2 estimates r = sealed, sealed CI [sealed, sealed], for a pooled-age expectations outcome, with no target-age interval establishing
+    the proposed [sealed, sealed] size. Lee et al. Table 1 measures student math self-efficacy instead of expectations and gives a reversed-sign correlation
+    of sealed, outside that band; it therefore cannot establish the size of the specified expectations correlation or be treated as a direct disagreement
     about that estimand.
-  numbers_checked: 'differ: Lee et al. prints −.39 and p < .001, but no correlation CI; the item''s stated Fisher bounds of 0.314–0.461 round
-    to [.31, .46], not [.31, .47]. Table 1 lists n = 472 for each student measure, not 507 observations for this pair.'
+  numbers_checked: 'differ: Lee et al. prints −sealed and p < sealed, but no correlation CI; the item''s stated Fisher bounds of sealed–sealed round
+    to [sealed, sealed], not [sealed, sealed]. Table 1 lists n = 472 for each student measure, not 507 observations for this pair.'
   lifts: none
   read_level: PARTIAL
   read_note: 1 of 2 papers
@@ -94,11 +94,11 @@ grades:
   - ID
   - N
   band_adequacy: adequate
-  basis: The README’s XES3G5M difficulty section reports a positive misconception-trap coefficient, +0.22 [+0.18, +0.25] logits of error per SD,
+  basis: The README’s XES3G5M difficulty section reports a positive misconception-trap coefficient, sealed [sealed, sealed] logits of error per SD,
     for 5,264 third-grade items. The direction is supported for this model-rated feature, but the record says the ratings have no human reference,
-    and the supplied text gives no independent replication; the target band [0.10, 0.40] excludes zero.
-  numbers_checked: 'differ: the new item gives interval [0.18, 0.26], versus the README’s [+0.18, +0.25]; its direction-band lower bound 0.19
-    is not the paper’s interval lower bound 0.18. The item’s >18,000-student count is not stated in the supplied paper text.'
+    and the supplied text gives no independent replication; the target band [sealed, sealed] excludes zero.
+  numbers_checked: 'differ: the new item gives interval [sealed, sealed], versus the README’s [sealed, sealed]; its direction-band lower bound sealed
+    is not the paper’s interval lower bound sealed. The item’s >18,000-student count is not stated in the supplied paper text.'
   lifts: AGE
   read_level: FULL
   read_note: 1 of 1 papers
@@ -117,11 +117,11 @@ grades:
   - ID
   - N
   band_adequacy: adequate
-  basis: The README’s XES3G5M difficulty section reports +0.22 [+0.18, +0.25], within the proposed coefficient band [0.10, 0.40]. Although that
+  basis: The README’s XES3G5M difficulty section reports sealed [sealed, sealed], within the proposed coefficient band [sealed, sealed]. Although that
     interval supports the proposed size for the measured rating, the record identifies a model-rated misconception feature with no human reference,
     and the supplied text provides no independent replication.
-  numbers_checked: 'differ: the new item’s upper interval endpoint is 0.26, versus 0.25 in the README (the record gives the more precise bootstrap
-    interval [0.183, 0.254]). Its >18,000-student count cannot be checked against the supplied paper text.'
+  numbers_checked: 'differ: the new item’s upper interval endpoint is sealed, versus sealed in the README (the record gives the more precise bootstrap
+    interval [sealed, sealed]). Its >18,000-student count cannot be checked against the supplied paper text.'
   lifts: AGE
   read_level: FULL
   read_note: 1 of 1 papers
@@ -139,8 +139,8 @@ grades:
   codes:
   - AGE
   band_adequacy: adequate
-  basis: Mogessie et al. (2020, Results) report a negative gaming coefficient controlling for pretest (β = −.31, p < .001), supporting the direction
-    alongside the Baker 2004 partial correlation in the excerpt. Both samples are middle-school learners, not the target ages 8.5–10.5; the additional
+  basis: Mogessie et al. (2020, Results) report a negative gaming coefficient controlling for pretest (β = −sealed, p < sealed), supporting the direction
+    alongside the Baker 2004 partial correlation in the excerpt. Both samples are middle-school learners, not the target ages sealed–sealed; the additional
     study addresses the single-study concern but not the age mismatch.
   numbers_checked: agree
   lifts: N
@@ -160,8 +160,8 @@ grades:
   codes:
   - AGE
   band_adequacy: adequate
-  basis: The excerpt gives a Baker-derived partial r of −.32 with a 95% interval of [−.52, −.09]. Mogessie et al. (2020, Results) print the correlations
-    and regression coefficients from which the item derives a partial r of about −.41 and interval of approximately [−.53, −.28], but that partial
+  basis: The excerpt gives a Baker-derived partial r of −sealed with a sealed interval of [−sealed, −sealed]. Mogessie et al. (2020, Results) print the correlations
+    and regression coefficients from which the item derives a partial r of about −sealed and interval of approximately [−sealed, −sealed], but that partial
     and interval are not printed in the paper; both studies remain off-age.
   numbers_checked: agree
   lifts: N
@@ -183,12 +183,12 @@ grades:
   - AGE
   - ID
   band_adequacy: null-clause
-  basis: Dang and Koediger (2019), Table 1.2, reports an observed-gaming partial correlation of −0.01, but the item's calculated interval [−0.16,
-    0.14] extends beyond the claimed |r| ≤ 0.1; nonsignificance does not establish that bound. The paper describes a middle-school sample, outside
-    the target age range of 8.5–10.5, and says its performance-approach question has an unclear mapping to achievement goals. Baker (2008), pp.
+  basis: Dang and Koediger (2019), Table sealed, reports an observed-gaming partial correlation of −sealed, but the item's calculated interval [−sealed,
+    sealed] extends beyond the claimed |r| ≤ sealed; nonsignificance does not establish that bound. The paper describes a middle-school sample, outside
+    the target age range of sealed–sealed, and says its performance-approach question has an unclear mapping to achievement goals. Baker (2008), pp.
     207–208, likewise supplies nonsignificant item-level results from older students, not an equivalence interval.
-  numbers_checked: 'differ: Table 1.2 agrees with the item''s four correlations (−0.01, −0.10, −0.08, −0.14), but the paper calls the sample middle-school
-    students, not junior-high and high-school students; [−0.16, 0.14] is calculated in the item, not printed in the paper.'
+  numbers_checked: 'differ: Table sealed agrees with the item''s four correlations (−sealed, −sealed, −sealed, −sealed), but the paper calls the sample middle-school
+    students, not junior-high and high-school students; [−sealed, sealed] is calculated in the item, not printed in the paper.'
   lifts: N
   read_level: FULL
   read_note: 1 of 1 papers
@@ -207,10 +207,10 @@ grades:
   - CI0
   - N
   band_adequacy: adequate
-  basis: 'Fritz et al., Table 5 (p. 24), reports r = −.019, 95% CI [−.158, .121] for the primary-school stratum: its interval includes zero. That
+  basis: 'Fritz et al., Table 5 (p. 24), reports r = −sealed, sealed CI [−sealed, sealed] for the primary-school stratum: its interval includes zero. That
     age-matched stratum has only two effect sizes from one elementary-school study; the negative overall estimate in Table 4 pools predominantly
     older students.'
-  numbers_checked: 'differ: the item''s primary-stratum interval [−.16, .13] differs from the paper''s [−.158, .121].'
+  numbers_checked: 'differ: the item''s primary-stratum interval [−sealed, sealed] differs from the paper''s [−sealed, sealed].'
   lifts: AGE
   read_level: PARTIAL
   read_note: 1 of 2 papers
@@ -229,10 +229,10 @@ grades:
   - CI0
   - N
   band_adequacy: adequate
-  basis: The target band [−.28, −.06] excludes zero, but the primary-school estimate is r = −.019, 95% CI [−.158, .121] (Fritz et al., Table 5,
+  basis: The target band [−sealed, −sealed] excludes zero, but the primary-school estimate is r = −sealed, sealed CI [−sealed, sealed] (Fritz et al., Table 5,
     p. 24). This interval does not establish a correlation in the proposed negative range, and the stratum comprises two effect sizes from just
     one study.
-  numbers_checked: 'differ: the item''s primary-stratum interval [−.16, .13] differs from the paper''s [−.158, .121].'
+  numbers_checked: 'differ: the item''s primary-stratum interval [−sealed, sealed] differs from the paper''s [−sealed, sealed].'
   lifts: AGE
   read_level: PARTIAL
   read_note: 1 of 2 papers
@@ -249,7 +249,7 @@ grades:
   grade: firm
   codes: []
   band_adequacy: adequate
-  basis: The paper’s Results section (p. 9) reports an elementary-school correlation of r = −.29, 95% CI [−.35, −.23], wholly below zero. This
+  basis: The paper’s Results section (p. 9) reports an elementary-school correlation of r = −sealed, sealed CI [−sealed, −sealed], wholly below zero. This
     age-matched stratum supports the negative direction; the direction band excludes zero.
   numbers_checked: agree
   lifts: AGE
@@ -268,9 +268,9 @@ grades:
   grade: firm
   codes: []
   band_adequacy: adequate
-  basis: The elementary-school estimate and 95% CI, r = −.29 [−.35, −.23] (Results, p. 9), fall within the target band [−.35, −.10] and the staged
-    size band [−.35, −.23]. Both bands exclude zero. The supplied paper excerpt confirms the estimate and interval, but does not display the item’s
-    SE = .03 or k = 6; its cited prose is on p. 9, not p. 8.
+  basis: The elementary-school estimate and sealed CI, r = −sealed [−sealed, −sealed] (Results, p. 9), fall within the target band [−sealed, −sealed] and the staged
+    size band [−sealed, −sealed]. Both bands exclude zero. The supplied paper excerpt confirms the estimate and interval, but does not display the item’s
+    SE = sealed or k = 6; its cited prose is on p. 9, not p. sealed
   numbers_checked: agree
   lifts: AGE
   read_level: FULL
@@ -336,9 +336,9 @@ grades:
   - N
   - ID
   band_adequacy: adequate
-  basis: 'The record derives .78 from 36% choosing the intuitive answer among 46% wrong on one university item, with N = 28 and no printed interval.
-    Kirya et al. (2025), Table 2, p. 86, reports item 17 as A 28%, B 16%, C 18%, D 24%, E 14%: A is 28/84 = .33 of errors, below .6, while A +
-    D is 52/84 = .62. Neither sample covers ages 8.5–10.5, and the supplied paper does not identify which option expresses the stated intuitive
+  basis: 'The record derives sealed from sealed choosing the intuitive answer among sealed wrong on one university item, with N = 28 and no printed interval.
+    Kirya et al. (2025), Table 2, p. 86, reports item 17 as A sealed, B sealed, C sealed, D sealed, E sealed: A is 28/84 = sealed of errors, below sealed, while A +
+    D is 52/84 = sealed. Neither sample covers ages sealed–sealed, and the supplied paper does not identify which option expresses the stated intuitive
     answer, so the option mapping cannot be verified here.'
   numbers_checked: agree
   lifts: none
@@ -359,11 +359,11 @@ grades:
   - CI0
   - AGE
   band_adequacy: null-clause
-  basis: The target record reports an undergraduate item-level Spearman rho of −0.09 (p = .14), which does not establish that the correlation
-    lies within ±0.2 and is from an age-mismatched population. In contrast, İlhan et al., Table 3 (p. 51), reports a fourth-grade correlation
-    of −.35 (p < .001) across 178 mathematics items—age-appropriate evidence against the proposed no-effect clause. The stated Fisher interval
+  basis: The target record reports an undergraduate item-level Spearman rho of −sealed (p = sealed), which does not establish that the correlation
+    lies within ±sealed and is from an age-mismatched population. In contrast, İlhan et al., Table 3 (p. 51), reports a fourth-grade correlation
+    of −sealed (p < sealed) across 178 mathematics items—age-appropriate evidence against the proposed no-effect clause. The stated Fisher interval
     is calculated from the paper’s figures, not printed in it.
-  numbers_checked: 'agree: Table 3 gives −.35 and p < .001; the paper states 178 fourth-grade mathematics items and 6,456 fourth-grade students.
+  numbers_checked: 'agree: Table 3 gives −sealed and p < sealed; the paper states 178 fourth-grade mathematics items and 6,456 fourth-grade students.
     The stated Fisher interval is not printed in the paper.'
   lifts: AGE
   read_level: PARTIAL
@@ -384,7 +384,7 @@ grades:
   band_adequacy: adequate
   basis: Marinelli et al. (2021, abstract) report power-function acquisition curves in fifth graders, supporting a general fall in latency with
     practice. The supplied paper text does not establish that latency continued falling specifically after accuracy was high; the stated interval
-    [-0.69, -0.64] is not visible in that text. The target band [-inf, -0.1] excludes zero.
+    [sealed, sealed] is not visible in that text. The target band [-inf, sealed] excludes zero.
   numbers_checked: agree
   lifts: AGE
   read_level: PARTIAL
@@ -403,7 +403,7 @@ grades:
   codes:
   - ID
   band_adequacy: adequate
-  basis: The target specifies a latency ratio of at most -0.1 over a particular stretch, whereas the new item supplies [-0.69, -0.64] for a power-fit
+  basis: The target specifies a latency ratio of at most sealed over a particular stretch, whereas the new item supplies [sealed, sealed] for a power-fit
     parameter, not that ratio. Neither a ratio for the high-accuracy stretch nor the item's interval is verifiable in the supplied paper text
     (Marinelli et al., 2021, abstract). The target band excludes zero, but that does not establish its claimed size.
   numbers_checked: agree
@@ -426,11 +426,11 @@ grades:
   - N
   - ID
   band_adequacy: admits-null
-  basis: Bursztyn and Jensen report a bottom-quartile increase of 0.1717 correct answers per day (SE 0.079; Table I, p. 1340), but classify that
-    quartile by pre-change performance and have no unchanged control group. Hermes et al. study children of mean age 8.61 in a randomized trial,
-    but their improvement-based ranking and voluntary-task outcome are not a direct replication; the low-achiever estimate is 0.209 SD (SE 0.199;
-    Table 1, p. 13), with an interval including zero. The scored band [-0.05, inf] also includes zero.
-  numbers_checked: agree; the item’s [-0.19, 0.60] band rounds outward from its calculated interval [-0.181, 0.599]
+  basis: Bursztyn and Jensen report a bottom-quartile increase of sealed correct answers per day (SE sealed; Table I, p. 1340), but classify that
+    quartile by pre-change performance and have no unchanged control group. Hermes et al. study children of mean age sealed in a randomized trial,
+    but their improvement-based ranking and voluntary-task outcome are not a direct replication; the low-achiever estimate is sealed SD (SE sealed;
+    Table 1, p. 13), with an interval including zero. The scored band [sealed, inf] also includes zero.
+  numbers_checked: agree; the item’s [sealed, sealed] band rounds outward from its calculated interval [sealed, sealed]
   lifts: AGE
   read_level: PARTIAL
   read_note: 2 of 3 papers
@@ -447,10 +447,10 @@ grades:
   grade: firm
   codes: []
   band_adequacy: adequate
-  basis: Gerwig §4.1 reports a positive intelligence–divergent-thinking correlation of r = .25, 95% CI [.21, .30], across 112 studies. Giancola
-    Results §3.1 and Table 1 independently report r = .31, p < .01, in 101 children aged 6–10; its Fisher-z interval of approximately [.12, .48]
-    also excludes zero. The scored band [.15, .35] excludes zero.
-  numbers_checked: agree; the new item's [.12, .48] is a calculated, rounded interval, not one printed in Giancola
+  basis: Gerwig §sealed reports a positive intelligence–divergent-thinking correlation of r = sealed, sealed CI [sealed, sealed], across 112 studies. Giancola
+    Results §sealed and Table 1 independently report r = sealed, p < sealed, in 101 children aged 6–10; its Fisher-z interval of approximately [sealed, sealed]
+    also excludes zero. The scored band [sealed, sealed] excludes zero.
+  numbers_checked: agree; the new item's [sealed, sealed] is a calculated, rounded interval, not one printed in Giancola
   lifts: AGE
   read_level: PARTIAL
   read_note: 2 of 3 papers
@@ -467,11 +467,11 @@ grades:
   grade: soft
   codes: []
   band_adequacy: adequate
-  basis: Gerwig §4.1 reports r = .25 [.21, .30], within the scored band [.15, .35], but its estimate pools a wide age range. Giancola Results
-    §3.1 and Table 1 report r = .31 for ages 6–10; the item's calculated interval [.12, .48] extends beyond both band limits, and no correlation
-    is reported separately for ages 8.5–10.5. The child study strengthens age relevance without securing the narrower size claim.
-  numbers_checked: agree; [.12, .48] is a calculated, rounded interval rather than a printed paper interval, and the reported range of 6–10 does
-    not establish inclusion of age 10.5
+  basis: Gerwig §sealed reports r = sealed [sealed, sealed], within the scored band [sealed, sealed], but its estimate pools a wide age range. Giancola Results
+    §sealed and Table 1 report r = sealed for ages 6–10; the item's calculated interval [sealed, sealed] extends beyond both band limits, and no correlation
+    is reported separately for ages sealed–sealed. The child study strengthens age relevance without securing the narrower size claim.
+  numbers_checked: agree; [sealed, sealed] is a calculated, rounded interval rather than a printed paper interval, and the reported range of 6–10 does
+    not establish inclusion of age sealed
   lifts: AGE
   read_level: PARTIAL
   read_note: 2 of 3 papers
@@ -488,10 +488,10 @@ grades:
   grade: firm
   codes: []
   band_adequacy: adequate
-  basis: The graph-state README’s “Ages 8-11” table reports a positive Eedi cold-attempt gain of +0.0625 nats, with a 95% interval of [+0.0598,
-    +0.0655]. The record also reports positive gains in three corpora, and the measured contrast is predictive rather than causal.
-  numbers_checked: 'differ: the item says the full-path reproduction differed by 1.7e-6; the README’s two displayed values of the full Eedi gain
-    differ by 2e-6 (possibly due to rounding).'
+  basis: The graph-state README’s “Ages 8-11” table reports a positive Eedi cold-attempt gain of sealed nats, with a sealed interval of [sealed,
+    sealed]. The record also reports positive gains in three corpora, and the measured contrast is predictive rather than causal.
+  numbers_checked: 'differ: the item says the full-path reproduction differed by sealed; the README’s two displayed values of the full Eedi gain
+    differ by sealed (possibly due to rounding).'
   lifts: AGE
   read_level: FULL
   read_note: 1 of 1 papers
@@ -508,10 +508,10 @@ grades:
   grade: soft
   codes: []
   band_adequacy: adequate
-  basis: The graph-state README’s “Ages 8-11” table reports +0.0625 [+0.0598, +0.0655] nats, wholly within the target band [0.02, 0.10], which
-    excludes zero. The estimate pools ages 8.0 to under 12.0 rather than isolating the target ages 8.5–10.5, leaving the precise gain for those
+  basis: The graph-state README’s “Ages 8-11” table reports sealed [sealed, sealed] nats, wholly within the target band [sealed, sealed], which
+    excludes zero. The estimate pools ages sealed to under sealed rather than isolating the target ages sealed–sealed, leaving the precise gain for those
     ages less secure than its direction.
-  numbers_checked: 'differ: the item says the full-path reproduction differed by 1.7e-6; the README’s displayed values differ by 2e-6 (possibly
+  numbers_checked: 'differ: the item says the full-path reproduction differed by sealed; the README’s displayed values differ by sealed (possibly
     due to rounding). The age-stratum gain, interval and counts agree.'
   lifts: AGE
   read_level: FULL
@@ -529,11 +529,11 @@ grades:
   grade: firm
   codes: []
   band_adequacy: adequate
-  basis: The graph-state README’s “Ages 8-11” P1_share row reports 1.000 with a 95% interval of [0.989, 1.010] from 3,767 TEST learners and 95,786
-    cold attempts. The age-stratified, learner-held-out comparison directly estimates the general factor’s share of the coupled gain; its [0.988,
-    1.010] band excludes a zero share.
-  numbers_checked: 'differ: the item says the published path was reproduced to 1.7e-6, while the README’s two rounded full Eedi gains
-    differ by 2e-6; the item’s share, interval, band and counts agree.'
+  basis: The graph-state README’s “Ages 8-11” P1_share row reports sealed with a sealed interval of [sealed, sealed] from 3,767 TEST learners and 95,786
+    cold attempts. The age-stratified, learner-held-out comparison directly estimates the general factor’s share of the coupled gain; its [sealed,
+    sealed] band excludes a zero share.
+  numbers_checked: 'differ: the item says the published path was reproduced to sealed, while the README’s two rounded full Eedi gains
+    differ by sealed; the item’s share, interval, band and counts agree.'
   lifts: AGE
   read_level: FULL
   read_note: 1 of 1 papers
@@ -551,9 +551,9 @@ grades:
   codes:
   - CI0
   band_adequacy: null-clause
-  basis: The on-age, school-randomised trial reports a maths effect of 0.01 (95% CI −0.15 to 0.16; p = 0.93) in 3,865 pupils (Jerrim et al., Table
-    8), and a reading effect of −0.06 (−0.21 to 0.09; Table 11). These intervals extend beyond the claimed ±0.1 range, so the trial does not establish
-    that transfer is within it; the earlier chess meta-analysis reports a positive maths effect of 0.38 [0.23, 0.53], but mostly uses passive
+  basis: The on-age, school-randomised trial reports a maths effect of sealed (sealed CI −sealed to sealed; p = sealed) in 3,865 pupils (Jerrim et al., Table
+    8), and a reading effect of −sealed (−sealed to sealed; Table 11). These intervals extend beyond the claimed ±sealed range, so the trial does not establish
+    that transfer is within it; the earlier chess meta-analysis reports a positive maths effect of sealed [sealed, sealed], but mostly uses passive
     controls (Sala & Gobet 2017, Table 1 and ‘Experimental studies’).
   numbers_checked: agree
   lifts: N,AGE
@@ -574,8 +574,8 @@ grades:
   - CI0
   - N
   band_adequacy: adequate
-  basis: Table 1 reports d = −0.26, 95% CI [−0.71, 0.20], for high-prior-knowledge learners in primary education (2 studies, 4 effect sizes).
-    The interval includes zero, and the age-matched stratum rests on only two studies; the target band [−0.8, −0.1] excludes zero.
+  basis: Table 1 reports d = −sealed, sealed CI [−sealed, sealed], for high-prior-knowledge learners in primary education (2 studies, 4 effect sizes).
+    The interval includes zero, and the age-matched stratum rests on only two studies; the target band [−sealed, −sealed] excludes zero.
   numbers_checked: agree
   lifts: AGE
   read_level: FULL
@@ -595,8 +595,8 @@ grades:
   - CI0
   - N
   band_adequacy: adequate
-  basis: The primary-education estimate in Table 1 is d = −0.26, 95% CI [−0.71, 0.20], from 2 studies and 4 effect sizes. Although the estimate
-    falls in the target band [−0.8, −0.1], its interval includes zero and extends beyond the band; the stratum is small.
+  basis: The primary-education estimate in Table 1 is d = −sealed, sealed CI [−sealed, sealed], from 2 studies and 4 effect sizes. Although the estimate
+    falls in the target band [−sealed, −sealed], its interval includes zero and extends beyond the band; the stratum is small.
   numbers_checked: agree
   lifts: AGE
   read_level: FULL
@@ -616,9 +616,9 @@ grades:
   - CI0
   - N
   band_adequacy: adequate
-  basis: 'Table 1 reports a primary-education novice effect of d = −0.29, 95% CI [−0.84, 0.27], from 2 studies and 4 effects: its point estimate
-    opposes the clause and its interval includes zero. The recorded scoring band [0.2, 0.9] excludes zero, although the new item''s proposed size
-    band [−0.84, 0.27] admits it.'
+  basis: 'Table 1 reports a primary-education novice effect of d = −sealed, sealed CI [−sealed, sealed], from 2 studies and 4 effects: its point estimate
+    opposes the clause and its interval includes zero. The recorded scoring band [sealed, sealed] excludes zero, although the new item''s proposed size
+    band [−sealed, sealed] admits it.'
   numbers_checked: agree
   lifts: AGE
   read_level: FULL
@@ -638,7 +638,7 @@ grades:
   - CI0
   - N
   band_adequacy: no-band
-  basis: Table 1 reports primary-education effects of −0.29 [−0.84, 0.27] for novices and −0.26 [−0.71, 0.20] for experts, each based on 2 studies
+  basis: Table 1 reports primary-education effects of −sealed [−sealed, sealed] for novices and −sealed [−sealed, sealed] for experts, each based on 2 studies
     and 4 effects; both point estimates have the same sign, not a reversal. Both intervals include zero, and the paper does not print a primary-education
     interval for the difference between these effects.
   numbers_checked: agree
@@ -658,9 +658,9 @@ grades:
   grade: soft
   codes: []
   band_adequacy: adequate
-  basis: The README’s “Ages 8-11” table reports a P7_ratio of 0.810 with a 95% bootstrap interval of [0.744, 0.881], based on observed platform
-    answers; the registered band [0.743, 0.881] excludes the no-effect ratio of 1. The 8.0-to-under-12.0 stratum contains, but pools ages beyond,
-    the target’s 8.5–10.5 range, leaving the direction better supported than an age-specific size. The README defines the numerator by time since
+  basis: The README’s “Ages 8-11” table reports a P7_ratio of sealed with a sealed bootstrap interval of [sealed, sealed], based on observed platform
+    answers; the registered band [sealed, sealed] excludes the no-effect ratio of sealed The sealed-to-under-sealed stratum contains, but pools ages beyond,
+    the target’s sealed–sealed range, leaving the direction better supported than an age-specific size. The README defines the numerator by time since
     last skill evidence (at least 30 days), not a frozen-state forecast exactly 30 days ahead.
   numbers_checked: agree
   lifts: N,AGE
@@ -680,9 +680,9 @@ grades:
   codes:
   - AGE
   band_adequacy: adequate
-  basis: 'Chen et al. (2020), Table 3 (M1) and Results, reports a positive SMK&KOSM-versus-SMK-only contrast: 0.261 − 0.178 = 0.083 log-odds,
-    with a post hoc χ²(1) = 53.40, p < .001. It corroborates the direction in the Sadler et al. record, but Sadler studied grades 7–8 and Chen
-    studied high school; neither population matches learners aged 8.5–10.5. The scored band [1e-09, inf] excludes zero.'
+  basis: 'Chen et al. (2020), Table 3 (M1) and Results, reports a positive SMK&KOSM-versus-SMK-only contrast: sealed − sealed = sealed log-odds,
+    with a post hoc χ²(1) = sealed, p < sealed. It corroborates the direction in the Sadler et al. record, but Sadler studied grades 7–8 and Chen
+    studied high school; neither population matches learners aged sealed–sealed. The scored band [sealed, inf] excludes zero.'
   numbers_checked: 'differ: the new item says 78 teachers, whereas Chen et al.''s abstract says 79 teachers; the reported coefficients, test statistic,
     aggregate-gain coefficient, and derived interval agree with the supplied paper text.'
   lifts: N

@@ -7,7 +7,7 @@ harvesting cut, with the staged target corrections applied in memory by `apply_s
 targets.py, so every past scorer re-scores unchanged):
 - staged_check.overlay: STAGED_ESTIMAND_1, STAGED_MAPPING_1's sign bands for LF_rt and IL1_d1,
   STAGED_OFF_AGE_1's LC_rho sign band (on LC_rho_cr_mid, HARNESS_1104), report-only keys;
-- targets.STAGED_GRADES_1 (re-derived bands): AT4_r [.16, .23] and IL1_d1 [.07, .77]; AT5_d stays report-only
+- targets.STAGED_GRADES_1 (re-derived bands): AT4_r [[sealed], [sealed]] and IL1_d1 [[sealed], [sealed]]; AT5_d stays report-only
   (its harness change is not built);
 - the value-harness key: calibration row V8E_r_value_pre reads V8E_r_value_pre_gc4 on (.168, .271) (STAGED_PATH_1);
 - the registry overlay: a clause whose band was re-derived (band_task) has its adequacy and role recomputed on the
@@ -34,6 +34,7 @@ import target_grades as TG
 import target_registry as TR
 import targets as T
 from score import CalibRow, Counted
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 COUNTED_SEEDS = [62, 63, 64, 65, 66]  # the next unspent five (every seed 0-61 has output on disk)
 DC_ROWS_RESTATED = {"DC1_near": (-.06, .08), "DC4_near_minus_far": (-.05, .15)}  # latent readout
@@ -66,7 +67,7 @@ def apply_staged():
         T.STAT_IN_DOUBT[k] = "staged report-only (v8h): " + note.get(k, "")
     T._CURRENT = None
     _APPLIED.update({"corrected": corrected, "calibration": calib, "report_only": sorted(ro),
-                     "deferred": {"AT5_d": "STAGED_GRADES_1 band (.02, .14) not applied: harness change not built",
+                     "deferred": {"AT5_d": _SB.lit("model/score_v8h.py@69-1"),
                                   "IAFM_*": ": harness floor not finished; HARNESS_IAFM off",
                                   "rows": "no staged check on spent seeds; sign-only pass rules need code"}})
     return _APPLIED

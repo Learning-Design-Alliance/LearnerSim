@@ -1745,8 +1745,8 @@ seed-shopping (B1). Fixed as follows.
   - **Harm rule.** A carried pattern is harmed if it passes on ≤ 4 of 9.
   - **Edge-sitting** (base mean over 0–8 within one between-seed SD of a band edge): harm is a paired
     mean shift toward that edge of more than two base SDs.
-  - **Reported:** LA_diff, which moved +2.5 base SDs to .899 against an edge at .90 on seeds 0–4, and
-    AT3_beta (−2.5 SD).
+  - **Reported:** LA_diff, which moved [sealed] base SDs to [sealed] against an edge at [sealed] on seeds 0–4, and
+    AT3_beta (−[sealed] SD).
 - **P13 (M3).** The corrected band (.05–.35) is now in `patterns.py`. The correction was **prompted by
   v7w3's failure**. It rests on review K15, and no band consistent with K15 makes v7w3's shift a harm.
   The analysis recomputes P13's pass from its statistic under the corrected band for every run, old and
@@ -1760,9 +1760,9 @@ seed-shopping (B1). Fixed as follows.
 - **Replication (mean over seeds 1–8):** 10 of 11 rows hold. DC3's near ratio is .154 (limit .150). It sits
   at its upper edge on every seed set, so this is the setting's bias, not chance.
 - **No-harm (seeds 0–8):**
-  - **LA is harmed:** 4 of 9, against 9 of 9. LA_diff (multiple choice against constructed response)
+  - **LA is harmed:** 4 of 9, against 9 of [sealed] LA_diff (multiple choice against constructed response)
     rises from .831 to .912, +2.8 base SDs, away from the real value.
-  - AT3_beta −1.7 SD; P13 +1.0 SD, in band.
+  - AT3_beta −[sealed] SD; P13 [sealed] SD, in band.
 - **Panel:** value SD −3% and −10%; P2's achievement r +.03.
 - **Predictions:** 9 of 9 inside their intervals.
 - **Other pattern changes:**
@@ -1912,7 +1912,7 @@ change applies from now on, through `targets.py` (one source of targets for ever
    scored speed-inclusive game sessions (`reviews/structural/T1_pass_share.md`). The dip half is unchanged
    and still fails. Because response-time constants make a newly discovered route faster, T1's pass share is
    reported as a check, not as an emergent result.
-6. **NWa_r: no target change.** Its driver, `open_tasks.GEN_B`, was outside the history-matching box and
+[sealed] **NWa_r: no target change.** Its driver, `open_tasks.GEN_B`, was outside the history-matching box and
    could not be overridden; it can now (`open_tasks.GEN_B=…`) and joins the next round.
 
 **Not changed here:** M1 stays in doubt until the listener-relative re-specification (K6) is registered.
@@ -1928,7 +1928,7 @@ the rest accepted with changes. Applied in `targets.py` and the verdicts (`patte
 2. **Withdrawn.** A band of .00–.20 would turn 0 of 360 runs in band into about 360, and a model with no
    framing effect would pass. KP-a's statistic `KPa_diff` goes to "target in doubt" (per statistic);
    `KPa_intuitive` stays live. A level-matched KP-a statistic is still to be registered.
-3. **Accepted with changes.** P8a's band is .85–.89. P8b (`P8_pre_gain`) is restored as a live target, as
+[sealed] **Accepted with changes.** P8a's band is [sealed]–[sealed]. P8b (`P8_pre_gain`) is restored as a live target, as
    registered on 2026-10-30; doubt is now per statistic, not per pattern. Disclosed: P8a sits at or above the
    band's upper edge (.881–.896 at base) and the simulated test has no test-day error.
 4. **Accepted with changes, not yet applied.** Before the nomination harness replaces M4's statistic, its
@@ -1937,7 +1937,7 @@ the rest accepted with changes. Applied in `targets.py` and the verdicts (`patte
    becomes a check, not a test. Density is declared implied by the calibration; q is frozen; outdegree SD and
    the share naming no one are reported against the source (2.73; about 20%); the friends-only candidate
    set is listed as a bias; tests on seeds 1–4 only. `M4_downhill` is in doubt (no source figure).
-5. **Accepted with changes.** `T1_pass_share` is built in (the new route takes 3 s against at least 10), so it
+[sealed] **Accepted with changes.** `T1_pass_share` is built in (the new route takes 3 s against at least 10), so it
    leaves the live targets like P6 and P9; T1 counts on its dip half alone. Restating the dip on the
    correct-per-second score, and the T1 ID collision with v7q's T1, are still to do.
 6. **Accepted.** GEN_B is overridable and joins the next history round.
@@ -1949,7 +1949,7 @@ A disengaged guess (`tau < -1.8`) scored 0.25 on every item, in tests (`test_sco
 response. The floor belongs to multiple choice only. Fixed behind `FIX_GUESS_FLOOR` (off by default until a
 re-baseline). It is adopted on code grounds, not on results; its effects at N = 500, seed 0 (panel,
 `reviews/panel/computational.md`) are disclosed: LB_ratio 1.76 → 1.87, P2_achievement .830 → .788 (into its
-band), TF_ratio 1.55 → 1.75, TG_ratio 2.20 → 2.72, G1 and G4 slightly worse; it does not resolve the
+band), TF_ratio [sealed] → [sealed], TG_ratio [sealed] → [sealed], G1 and G4 slightly worse; it does not resolve the
 attainment clash. The re-baseline turns it on, makes a new reference run, and re-runs the wind-tunnel base
 on seeds 0–4 and the full base on seeds 0–8 before any further test.
 
@@ -1959,8 +1959,8 @@ FIX_GUESS_FLOOR = 1 is the default from now on. Base seeds 0–8 (N = 1,500) and
 re-run; the pre-fix runs are kept as `base-prefix` and `wt500-base-prefix`, and the new reference
 (`out/reference-n500-seed0.json`) is the new wind-tunnel seed 0. Committed code with the fix forced on, the
 current code and the reference agree exactly. Means over seeds, before → after (full size): P2_achievement
-.828 → .786 (into its band), LB_ratio 1.70 → 1.80, TF_ratio 1.70 → 2.00 (into its band), TG_ratio 1.99 → 2.57,
-G1_map .305 → .324, G1_pav −.431 → −.452, G4_skip −.371 → −.396, KPb_strong unchanged. The emergent-pattern
+[sealed] → [sealed] (into its band), LB_ratio [sealed] → [sealed], TF_ratio [sealed] → [sealed] (into its band), TG_ratio [sealed] → [sealed],
+G1_map [sealed] → [sealed], G1_pav −[sealed] → −[sealed], G4_skip −[sealed] → −[sealed], KPb_strong unchanged. The emergent-pattern
 verdict on the base seeds shown is 3 of 10 (was 2). Consolidation ablations are pre-fix until re-run.
 
 ## Identity test (2026-10-31; exploration on seed 0, N = 500; no test)
@@ -1993,16 +1993,16 @@ Under it: reciprocity .676; the count-matched null (each asker names the same nu
 
 **Negative for the role split.** On the emulators of the identity study, the share of the box where every
 passing statistic and all seven of KP-b's clash set (KPb_strong, KPb_weak_e, LB_ratio, G1_map, G4_skip,
-P5_rich_pt, D1_interactivity) are not implausible is 0.58% with every ROLE_* multiplier fixed at 1, and 0.29%
+P5_rich_pt, D1_interactivity) are not implausible is [sealed] with every ROLE_* multiplier fixed at 1, and [sealed]
 with them free; no single role freed raises it (0.39–0.58%). Fixing also SC_MAX, SC_REF and GEN_B leaves 0.61%.
 So the compatibility comes from the 20 original constants on the re-baselined model (FIX_GUESS_FLOOR) scored
 against the corrected targets, not from splitting any constant by role. `roles_attribution.py` reproduces it.
 - The earlier clash was in large part the guess-floor bug (it held constructed-response scores up and so held
   LB down; the computational lens had flagged LB's arithmetic tie through that floor) and stale targets.
 - **Caution.** "Not implausible" includes emulator error. The strict best compromise (summed squared distance)
-  still leaves G1_pav 5.8, G1_map 3.6, KPb_strong 3.2 and P5_rich_pt 3.2 seed SDs out. Net of attainment, the
+  still leaves G1_pav [sealed], G1_map [sealed], KPb_strong [sealed] and P5_rich_pt [sealed] seed SDs out. Net of attainment, the
   KP-b clashes stay gone (cosines −0.95 → −0.1 to −0.3); new clashes that attainment does not explain:
-  PS1_spin against G1_pav, G1_map and G4_skip (−0.67 to −0.82), and PS2_quit against PS2_share (−0.91, two
+  PS1_spin against G1_pav, G1_map and G4_skip (−[sealed] to −[sealed]), and PS2_quit against PS2_share (−[sealed], two
   statistics from the same counts: a measurement check first).
 - Earlier verdicts stand. The ROLE_* multipliers stay in the code at 1.0 (they reproduce the model exactly)
   and out of further rounds unless a clash points to one.
@@ -2033,8 +2033,8 @@ No random draws are added, so nothing outside those harnesses can move.
 Adopted on code grounds, as the guessing floor was, not on results (v6a's spec applies recognition to every
 multiple-choice answer; `answer_short` kept its v5d form). What it does at N = 500, seed 0
 (exploration, disclosed before adoption; base → step 2): M1_asymmetry 2.86 → 2.68 (band ≥ 5; M1 in doubt),
-M1_switch_rw .062 → .066, M1_neither_gain .021 → .027, M2_ratio .52 → .55 (band .6–1.6; M2 in doubt),
-M3_wrong_hub .23 → .26, M3_right_hub −.71 → −.69 (M3 in doubt), TK_trap .064 → .069 (live, in band either way),
+M1_switch_rw [sealed] → [sealed], M1_neither_gain [sealed] → [sealed], M2_ratio [sealed] → [sealed] (band [sealed]–[sealed]; M2 in doubt),
+M3_wrong_hub [sealed] → [sealed], M3_right_hub −[sealed] → −[sealed] (M3 in doubt), TK_trap [sealed] → [sealed] (live, in band either way),
 PS4_helpless .010 → .005, PS4_other .032 → .026 (live; PS4's verdict is a sign test and unchanged); also
 M1_gain low/mid/high .101/.117/.080 → .103/.110/.074 (mid still largest), M1_n 123/222/5 → 99/244/7,
 M1_switch_wr, M2_rw/wr 530/1014 → 558/1023, M3_pairs and TK_other. Confidence moves too: `judged(p)` now sees
@@ -2071,7 +2071,7 @@ does not code the lag), with no correction for unreliability. New reported stati
 revised reliability (.85 / .89 / .74, Midgley et al. 2000, grades 3–9) from its own stream (seed 6161), against
 the same end test. The achievement side is left alone (its reliability in the source is unknown).
 Proposed under the correction rule: restate G1_map, G1_pap, G1_pav as G1R_* (same bands), applying from now on;
-earlier verdicts stand. Disclosed before review: the structural check's seed-0 estimate is G1_map .32 → about .26
+earlier verdicts stand. Disclosed before review: the structural check's seed-0 estimate is G1_map [sealed] → about [sealed]
 (band ≤ .21) and G1_pav −.43 → about −.34 (band ≥ −.22), so the restatement is not expected to make G1 pass.
 The rest of the gap is the model's (goals barely move: start-to-end rank r .97–1.00 against .43–.74 in
 learners), which is queue 4b's goal-drift mechanism. Not changed: G4's statistics (G4_skip has no goal score;
@@ -2184,9 +2184,9 @@ answer is not right. No random draws are added. Two refactors with it, numerical
 switch off, wind-tunnel seed 0 reproduces the reference exactly): `_retrieve`'s multiple-choice formula and the
 EE confidence formula in patterns.py now call `RSP.observed`; checks.py's guard now covers patterns.py.
 To be adopted on code grounds if review agrees, as steps 1–2 were. **Disclosed, seed 0, N = 500 (reference → step 3):**
-KPbT_strong .455 → .541, KPbT_weak_e .416 → .484, KPbT_weak_n .406 → .365 (bands .55–.75 / .40–.60 / .40–.60; the
+KPbT_strong [sealed] → [sealed], KPbT_weak_e [sealed] → [sealed], KPbT_weak_n [sealed] → [sealed] (bands [sealed]–[sealed] / [sealed]–[sealed] / [sealed]–[sealed]; the
 strong arm moves toward its band, weak_n toward its floor); KPb_before .654 → .629 (in band); KPa_diff .038 → .017;
-KPa_intuitive .678 → .711; KPc_l1 .658 → .665, KPc_ratio 2.98 → 2.79; KPg_gap .265 → .297; RF1_d −.014 → +.042;
+KPa_intuitive [sealed] → [sealed]; KPc_l1 [sealed] → [sealed], KPc_ratio [sealed] → [sealed]; KPg_gap [sealed] → [sealed]; RF1_d −[sealed] → [sealed];
 HC1_high .215 → .194, HC1_low .010 → .038; EE1, EE2 (in doubt), EE3_correct 2.69 → 1.36. Emergent verdict 2 of 10
 both. **Tuning risk:** KP-b was restated today and step 3 moves its failing statistic toward the band. The argument
 for step 3 is independent of that: the source's instrument (the FCI) is multiple choice, so its learners guess
@@ -2196,7 +2196,7 @@ argument, before any seed 1–4 run with step 3 on.
 ### Review outcome and what was applied (2026-10-31; `reviews/2026-10-31-step3-review.md`)
 
 Adopted on the code argument (one rule on every answer path); the review found the instrument argument partly
-wrong and the disclosure one-sided. Corrections to the disclosure: KPbT_weak_n .406 → .365 leaves its band (floor
+wrong and the disclosure one-sided. Corrections to the disclosure: KPbT_weak_n [sealed] → [sealed] leaves its band (floor
 .40) and KPbT_strong .541 stays below .55, so step 3 does not bring KP-b into band on seed 0; EE1–EE3 also move
 (EE1_top_over_bottom .263 → .228; EE2_S_by_third rises by .05–.10 per third; EE3_correct 2.69 → 1.36). The two
 refactors are bit-identical but not on the full rule: `_retrieve` recognises from FAM_REC alone, the EE
@@ -2325,17 +2325,17 @@ inverted, EE keeping its `item_mc` filter under 2c, `attempt` back on the litera
 
 **(a) `INSTR_2C = 1`** (`out/patterns-v7k-ee-wt500-2c-seed0.json`). 48 statistics move, all inside the predicted moved
 list. Every other statistic is identical. Old → new: KPb_before .629 → .748; KPbT_strong .541 → .610, KPbT_weak_e
-.484 → .545, KPbT_weak_n .365 → .430; KPb_strong .424 → .503, KPb_weak_e .362 → .420, KPb_weak_n .455 → .545; KPc_l1
-.665 → .754, KPc_ratio 2.792 → 3.612; KPa_diff .017 → −.082, KPa_intuitive .711 → .778; KPg_gap .297 → .365; TK_trap
-.069 → .076, TK_other −.004 → −.003; RF1_d .042 → −.073 (new diagnostics: RF1_d_cr −.077, RF1_d_mc4 .058); P4_novice
-.089 → .526, P4_expert .319 → .290, P4_n_novice 235 → 218, P4_n_expert 199 → 190; EE1_attraction_by_decile [.677,
+[sealed] → [sealed], KPbT_weak_n [sealed] → [sealed]; KPb_strong [sealed] → [sealed], KPb_weak_e [sealed] → [sealed], KPb_weak_n [sealed] → [sealed]; KPc_l1
+[sealed] → [sealed], KPc_ratio [sealed] → [sealed]; KPa_diff [sealed] → −[sealed], KPa_intuitive [sealed] → [sealed]; KPg_gap [sealed] → [sealed]; TK_trap
+[sealed] → [sealed], TK_other −[sealed] → −[sealed]; RF1_d [sealed] → −[sealed] (new diagnostics: RF1_d_cr −[sealed], RF1_d_mc4 [sealed]); P4_novice
+[sealed] → [sealed], P4_expert [sealed] → [sealed], P4_n_novice 235 → 218, P4_n_expert 199 → 190; EE1_attraction_by_decile [.677,
 .624, .586, .536, .502, .421, .362, .322, .256, .154] → [.678, .628, .602, .537, .485, .430, .341, .316, .244, .145],
 EE1_least_by_decile [.070, .066, .071, .069, .061, .051, .042, .034, .018, .006] → [.067, .076, .062, .069, .061, .052,
 .040, .033, .015, .006], EE1_top_over_bottom .228 → .214, EE2_S_by_third [.732, .717, .777] → [.732, .718, .788],
 EE3_correct 1.362 → 1.972, EE3_popular −1.048 → −1.513, EE3_other −1.294 → −2.060; HC1_high .194 → .062, HC1_low .038
-→ .000; M1_asymmetry 2.680 → 2.373, M1_switch_rw .066 → .074, M1_switch_wr .178 → .176, M1_neither_gain .027 → .035,
+→ .000; M1_asymmetry [sealed] → [sealed], M1_switch_rw [sealed] → [sealed], M1_switch_wr [sealed] → [sealed], M1_neither_gain [sealed] → [sealed],
 M1_gain low/mid/high .103/.110/.074 → .087/.102/.050, M1_n low/mid/high 99/244/7 → 63/275/12; M2_ratio .545 → .616,
-M2_rw 558 → 661, M2_wr 1023 → 1073; M3_pairs −.167 → −.178, M3_wrong_hub .256 → .172, M3_right_hub −.688 → −.755;
+M2_rw 558 → 661, M2_wr 1023 → 1073; M3_pairs −[sealed] → −[sealed], M3_wrong_hub [sealed] → [sealed], M3_right_hub −[sealed] → −[sealed];
 PS4_helpless .005 → .022, PS4_other .026 → −.007.
 Verdicts: the emergent verdict is unchanged (2 of 10, same failures; P4 still fails on P4_expert). PLUMBING OK, EE 2 of 3
 (EE2 fails), unchanged. **Changed:** V6C 1 → 3 of 4: KP-b passes (KPb_before and all three KPbT_* in band) and so does KP-c
@@ -2349,12 +2349,12 @@ of the batched re-baseline, whichever way it falls.
 and through them every later random draw of the main world, so 245 of 257 statistics move. On one seed, the bug's
 effect and a re-drawn trajectory cannot be told apart. Unchanged: N1_C10/C15/C30/C35, N1_high, P1_first_attempts,
 D1_items, M4_isolates, PH_share_*, KP_comps_used, EE1_peak_decile. Verdicts: emergent unchanged (2 of 10, same
-failures; P4_novice .089 → .094, P4_expert .319 → .152). **PLUMBING OK → FAILED** (P9_testing .226 → .180, band
+failures; P4_novice [sealed] → [sealed], P4_expert [sealed] → [sealed]). **PLUMBING OK → FAILED** (P9_testing [sealed] → [sealed], band
 ≥ .20). V5B 3 → 2 (G2 and H1 fail, G3 passes); V5D W1 fails, N2 passes (2 of 5 both); V6A 4 → 5 (LD, TF pass; LA
 fails); V6B 2 → 5 (AT4, AT5, PS4 pass); V6D 2 → 0 (NW-h, NW-i fail); V7I 2 → 3 (LD); V7J 2 → 3 (AT4); V5C 2 → 3 (M2,
 in doubt). The fix is adopted on code grounds, as registered, not on these moves. Before adoption, the P9 plumbing
 failure goes to review: at seed 0 it may be noise or real. Every statistic, old → new:
-P13_summer_loss 0.191 → 0.140; P3_d10 -0.009 → 0.034; P3_d26 -0.000 → 0.016; P3_chess_gain_true 0.122 → 0.127; W1_high_aff 0.013 → 0.006; W1_low_aff -0.093 → -0.049; W1_doubters 0.057 → 0.060; W1_confident -0.017 → 0.109; W1_done_high_aff 0.142 → 0.158; W1_done_low_aff 0.247 → 0.093; AT5_d -0.016 → 0.018; AT5_bottom -0.018 → -0.015; AT5_top 0.033 → -0.133; KPb_before 0.629 → 0.631; P4_novice 0.089 → 0.094; P4_expert 0.319 → 0.152; P4_n_novice 235 → 227; P4_n_expert 199 → 169; Z1_answer_practice 0.212 → 0.185; Z1_answer_test -0.041 → -0.042; Z1_hint_practice 0.005 → -0.016; Z1_hint_test -0.029 → -0.023; N2_overall -0.270 → -0.249; N2_top -0.392 → -0.414; N2_bottom -0.137 → -0.045; N2_other_classes -0.111 → -0.081; LD_low -0.088 → -0.092; LD_low_success 0.197 → 0.185; LD_high -0.037 → 0.023; LD_high_success 0.345 → 0.329; LE_d -0.077 → 0.024; TF_ratio 1.639 → 1.993; TF_compare 0.067 → 0.072; TF_separate 0.041 → 0.036; TG_routine -0.023 → -0.017; TG_ratio 2.187 → 2.630; TG_invent_far 0.076 → 0.082; TG_tell_far 0.035 → 0.031; IL1_prac_blocked 0.457 → 0.470; IL1_prac_interleaved 0.408 → 0.406; IL1_d1 0.237 → 0.182; IL3_high 0.361 → 0.336; IL3_low 0.183 → 0.155; IL1_d30 0.221 → 0.181; PS1_spin 0.182 → 0.188; PS2_quit 0.214 → 0.212; PS2_share 0.266 → 0.266; PS_mastered 0.604 → 0.600; PS4_helpless 0.005 → -0.008; PS4_other 0.026 → 0.017; PS4_share_helpless 0.430 → 0.448; RF1_d 0.042 → 0.122; HC1_high 0.194 → 0.173; HC1_low 0.038 → 0.035; SP1_best_gap 5 → 10; SP1_means [0.402, 0.381, 0.404, 0.399, 0.378] → [0.407, 0.394, 0.407, 0.419, 0.366]; N1_C20 0.018 → 0.013; N1_low 0.018 → 0.013; M1_gain_low 0.103 → 0.101; M1_gain_mid 0.110 → 0.110; M1_gain_high 0.074 → 0.095; M1_n_low 99 → 124; M1_n_mid 244 → 218; M1_n_high 7 → 8; M1_switch_rw 0.066 → 0.065; M1_switch_wr 0.178 → 0.176; M1_asymmetry 2.680 → 2.706; M1_neither_gain 0.027 → 0.014; M2_ratio 0.545 → 0.611; M2_rw 558 → 590; M2_wr 1023 → 966; M3_pairs -0.167 → -0.156; M3_wrong_hub 0.256 → 0.246; M3_right_hub -0.688 → -0.708; P9_testing 0.226 → 0.180; P9_recall_tested 0.094 → 0.087; P9_recall_restudied 0.074 → 0.072; P12_quiz_learner 0.410 → 0.396; P12_quiz_item 0.012 → 0.019; P12_self_learner 0.386 → 0.371; P12_self_item 0.045 → 0.050; P2_achievement 0.810 → 0.759; P2_self_concept -0.208 → -0.265; P8_pre_post 0.905 → 0.900; P8_pre_gain 0.362 → 0.325; P5_rich_pt 0.406 → 0.431; P5_rich_p 0.584 → 0.559; P5_rich_t 0.010 → 0.010; P6_support 0.429 → 0.444; P1_share 1.241 → 1.444; P1_gain 0.033 → 0.025; P5_item_repeat 0.063 → 0.068; P5_item_pairs 858933 → 876407; P7_item_adv_0_1 0.078 → 0.077; P7_item_adv_3 0.019 → 0.015; P7_item_ratio 0.247 → 0.194; P7_level_gain_1 0.088 → 0.077; P7_level_gain_21 0.082 → 0.074; P7_level_ratio 0.933 → 0.958; P10_spurt 0.023 → 0.024; P10_events 873 → 781; P10_var_ratio 1.055 → 1.005; P10_var_events 701 → 655; P11_between -0.004 → -0.002; P11_within 0.002 → -0.000; P11_ratio -2.160 → 8.493; T1_dip_share 0.323 → 0.304; T1_pass_share 0.463 → 0.494; T1_events 721 → 664; C4_bottom 0.158 → 0.162; C4_top 0.167 → 0.169; C4_gap 0.010 → 0.007; D1_trap 0.163 → 0.143; D1_interactivity 0.187 → 0.443; D1_mc -0.445 → -0.296; Z3_r_correct 0.934 → 0.917; Z3_r_with_help 0.951 → 0.929; Z3_increase 0.016 → 0.012; Z3_r_hint_rate -0.552 → -0.536; G1_map 0.316 → 0.282; G1_pap 0.033 → 0.020; G1_pav -0.428 → -0.421; G2_share 0.059 → 0.059; G2_heavy 0.194 → 0.178; G2_partial -0.181 → -0.104; G3_pap -0.073 → -0.047; G3_value -0.380 → -0.336; G4_skip -0.414 → -0.384; G4_wa 0.160 → 0.170; G4_map -0.087 → -0.084; H1_bottom 0.188 → 0.206; H1_top 0.250 → 0.287; S1_harvesters 0.028 → 0.030; careless_share 0.001 → 0.001; harvest_share 0.007 → 0.008; G1R_map 0.309 → 0.273; G1R_pap 0.029 → 0.002; G1R_pav -0.342 → -0.338; KPbT_strong 0.541 → 0.521; KPbT_weak_e 0.484 → 0.468; KPbT_weak_n 0.365 → 0.382; M4_density 0.138 → 0.138; M4_reciprocity 0.945 → 0.946; M4_downhill 0.526 → 0.523; M4_ties 1655 → 1661; M4N_named_mean 2.308 → 2.446; M4N_named_sd 1.811 → 1.863; M4N_named_none 0.196 → 0.168; M4N_reciprocity 0.583 → 0.638; M4N_null_reciprocity 0.698 → 0.718; M4N_named_max 8 → 12; M4N_skew_mean 0.447 → 0.444; M4N_skew_pos 1.000 → 0.900; M4N_in_sd 1.747 → 1.813; M4N_never_named 0.132 → 0.122; M4N_share_q 0.125 → 0.120; M4N_share_named_mean 2.436 → 2.470; M4N_share_named_sd 1.187 → 1.195; M4N_share_named_none 0.056 → 0.050; M4N_share_reciprocity 0.676 → 0.687; M4N_share_null_reciprocity 0.696 → 0.708; TK_trap 0.069 → 0.075; TK_other -0.004 → -0.004; PH_intrusive 0.100 → 0.020; PH_supportive 0.131 → 0.079; B2r_teacher 0.549 → 0.544; B2r_peer 0.130 → 0.124; B1_test 0.356 → 0.375; B1_map 0.301 → 0.285; B2_teacher 0.549 → 0.544; B2_peer -0.223 → -0.198; bel_mean 0.539 → 0.539; ident_sd 1.037 → 1.036; A1_partial 0.716 → 0.721; R1_low_share 0.721 → 0.711; R1_protest_share 0.001 → 0.000; R1_protesters 0.006 → 0.002; R1_misfit_d -0.807 → nan; LA_diff 0.885 → 0.919; LA_r 0.993 → 1.002; LA_r_raw 0.917 → 0.911; LB_recognition 0.528 → 0.520; LB_recall 0.288 → 0.277; LB_ratio 1.832 → 1.881; LB_known 0.359 → 0.351; LB_recall_conway 0.279 → 0.270; LB_ratio_k 1.284 → 1.300; LC_rho 0.623 → 0.629; LC_diff_level0 -0.299 → -0.283; LC_diff_level1 0.515 → 0.539; LC_diff_level2 0.609 → 0.655; LF_rt -0.174 → -0.182; LF_n 790 → 815; AT1_d 1.803 → 1.799; AT2_r 0.315 → 0.326; AT3_quit -0.150 → -0.198; AT3_beta 0.087 → 0.136; AT4_r 0.040 → 0.086; quit_day_share 0.179 → 0.195; fail_ability_share 0.217 → 0.217; KPa_diff 0.017 → 0.008; KPa_intuitive 0.711 → 0.715; KPb_strong 0.424 → 0.392; KPb_weak_e 0.362 → 0.328; KPb_weak_n 0.455 → 0.482; KPc_l1 0.665 → 0.665; KPc_ratio 2.792 → 2.798; KPg_gap 0.297 → 0.304; SL1_err 0.110 → 0.118; SL1_n 25194 → 28331; C4t_bottom 0.424 → 0.437; C4t_top 0.428 → 0.437; C4t_gap 0.004 → -0.001; C4m_bottom 0.551 → 0.564; C4m_top 0.689 → 0.672; C4m_gap 0.138 → 0.108; C4S_bottom 0.327 → 0.346; C4S_top 0.534 → 0.508; C4S_gap 0.207 → 0.162; EE1_attraction_by_decile [0.677, 0.624, 0.586, 0.536, 0.502, 0.421, 0.362, 0.322, 0.256, 0.154] → [0.670, 0.597, 0.592, 0.584, 0.517, 0.512, 0.422, 0.353, 0.278, 0.181]; EE1_least_by_decile [0.070, 0.066, 0.071, 0.069, 0.061, 0.051, 0.042, 0.034, 0.018, 0.006] → [0.073, 0.081, 0.077, 0.071, 0.062, 0.050, 0.045, 0.038, 0.022, 0.011]; EE1_top_over_bottom 0.228 → 0.270; EE2_S_by_third [0.732, 0.717, 0.777] → [0.708, 0.738, 0.767]; EE3_correct 1.362 → 1.642; EE3_popular -1.048 → -1.114; EE3_other -1.294 → -1.264; RG1_bottom_share 0.510 → 0.520; RG_rate 0.035 → 0.049; NWa_r 0.589 → 0.625; NWa_hits 5.573 → 5.768; NWi_wicked 2.427 → 1.776; NWi_structured 1.016 → 0.409; NWc_gap_sd 0.170 → -0.011; NWc_find_present 0.282 → 0.053; NWc_find_absent 0.285 → 0.054; NWc_ratio_all 0.991 → 0.987; NWc_ratio_top 1.091 → 1.010; NWh_wicked_early 0.014 → 0.013; NWh_wicked_late -0.007 → -0.006; NWh_flat_early 0.018 → 0.022; NWh_flat_late 0.000 → -0.002; SIG_retest_r 0.956 → 0.957; SIG_slope_start_r 0.235 → 0.246; SIG_routine 0.331 → 0.305; SIG_far 0.038 → 0.035.
+P13_summer_loss [sealed] → [sealed]; P3_d10 [sealed] → [sealed]; P3_d26 [sealed] → [sealed]; P3_chess_gain_true [sealed] → [sealed]; W1_high_aff 0.013 → 0.006; W1_low_aff -0.093 → -0.049; W1_doubters 0.057 → 0.060; W1_confident [sealed] → [sealed]; W1_done_high_aff [sealed] → [sealed]; W1_done_low_aff [sealed] → [sealed]; AT5_d [sealed] → [sealed]; AT5_bottom [sealed] → [sealed]; AT5_top [sealed] → [sealed]; KPb_before [sealed] → [sealed]; P4_novice [sealed] → [sealed]; P4_expert [sealed] → [sealed]; P4_n_novice 235 → 227; P4_n_expert 199 → 169; Z1_answer_practice [sealed] → [sealed]; Z1_answer_test [sealed] → [sealed]; Z1_hint_practice [sealed] → [sealed]; Z1_hint_test [sealed] → [sealed]; N2_overall [sealed] → [sealed]; N2_top [sealed] → [sealed]; N2_bottom [sealed] → [sealed]; N2_other_classes [sealed] → [sealed]; LD_low [sealed] → [sealed]; LD_low_success [sealed] → [sealed]; LD_high [sealed] → [sealed]; LD_high_success [sealed] → [sealed]; LE_d [sealed] → [sealed]; TF_ratio [sealed] → [sealed]; TF_compare [sealed] → [sealed]; TF_separate [sealed] → [sealed]; TG_routine [sealed] → [sealed]; TG_ratio [sealed] → [sealed]; TG_invent_far [sealed] → [sealed]; TG_tell_far 0.035 → [sealed]; IL1_prac_blocked [sealed] → [sealed]; IL1_prac_interleaved [sealed] → [sealed]; IL1_d1 [sealed] → [sealed]; IL3_high [sealed] → [sealed]; IL3_low [sealed] → [sealed]; IL1_d30 [sealed] → [sealed]; PS1_spin 0.182 → 0.188; PS2_quit 0.214 → 0.212; PS2_share 0.266 → 0.266; PS_mastered 0.604 → 0.600; PS4_helpless [sealed] → [sealed]; PS4_other [sealed] → [sealed]; PS4_share_helpless [sealed] → [sealed]; RF1_d [sealed] → [sealed]; HC1_high [sealed] → [sealed]; HC1_low [sealed] → [sealed]; SP1_best_gap 5 → 10; SP1_means [0.402, 0.381, 0.404, 0.399, 0.378] → [0.407, 0.394, 0.407, 0.419, 0.366]; N1_C20 0.018 → 0.013; N1_low 0.018 → 0.013; M1_gain_low 0.103 → 0.101; M1_gain_mid 0.110 → 0.110; M1_gain_high 0.074 → 0.095; M1_n_low 99 → 124; M1_n_mid 244 → 218; M1_n_high 7 → 8; M1_switch_rw [sealed] → [sealed]; M1_switch_wr [sealed] → [sealed]; M1_asymmetry [sealed] → [sealed]; M1_neither_gain [sealed] → [sealed]; M2_ratio [sealed] → [sealed]; M2_rw 558 → 590; M2_wr 1023 → 966; M3_pairs [sealed] → [sealed]; M3_wrong_hub [sealed] → [sealed]; M3_right_hub [sealed] → [sealed]; P9_testing [sealed] → [sealed]; P9_recall_tested 0.094 → 0.087; P9_recall_restudied 0.074 → 0.072; P12_quiz_learner 0.410 → 0.396; P12_quiz_item 0.012 → 0.019; P12_self_learner 0.386 → 0.371; P12_self_item [sealed] → [sealed]; P2_achievement [sealed] → [sealed]; P2_self_concept [sealed] → [sealed]; P8_pre_post [sealed] → [sealed]; P8_pre_gain [sealed] → [sealed]; P5_rich_pt [sealed] → [sealed]; P5_rich_p [sealed] → [sealed]; P5_rich_t [sealed] → [sealed]; P6_support [sealed] → [sealed]; P1_share [sealed] → [sealed]; P1_gain [sealed] → [sealed]; P5_item_repeat [sealed] → [sealed]; P5_item_pairs 858933 → 876407; P7_item_adv_0_1 0.078 → 0.077; P7_item_adv_3 0.019 → 0.015; P7_item_ratio [sealed] → [sealed]; P7_level_gain_1 [sealed] → [sealed]; P7_level_gain_21 [sealed] → [sealed]; P7_level_ratio [sealed] → [sealed]; P10_spurt [sealed] → [sealed]; P10_events 873 → 781; P10_var_ratio [sealed] → [sealed]; P10_var_events 701 → 655; P11_between [sealed] → [sealed]; P11_within [sealed] → [sealed]; P11_ratio [sealed] → [sealed]; T1_dip_share [sealed] → [sealed]; T1_pass_share [sealed] → [sealed]; T1_events 721 → 664; C4_bottom [sealed] → [sealed]; C4_top [sealed] → [sealed]; C4_gap [sealed] → [sealed]; D1_trap [sealed] → [sealed]; D1_interactivity [sealed] → [sealed]; D1_mc [sealed] → [sealed]; Z3_r_correct [sealed] → [sealed]; Z3_r_with_help [sealed] → [sealed]; Z3_increase [sealed] → [sealed]; Z3_r_hint_rate [sealed] → [sealed]; G1_map [sealed] → [sealed]; G1_pap [sealed] → [sealed]; G1_pav [sealed] → [sealed]; G2_share [sealed] → [sealed]; G2_heavy [sealed] → [sealed]; G2_partial [sealed] → [sealed]; G3_pap [sealed] → [sealed]; G3_value [sealed] → [sealed]; G4_skip [sealed] → [sealed]; G4_wa [sealed] → [sealed]; G4_map [sealed] → [sealed]; H1_bottom [sealed] → [sealed]; H1_top [sealed] → [sealed]; S1_harvesters [sealed] → 0.030; careless_share 0.001 → 0.001; harvest_share 0.007 → 0.008; G1R_map 0.309 → 0.273; G1R_pap 0.029 → 0.002; G1R_pav [sealed] → [sealed]; KPbT_strong [sealed] → [sealed]; KPbT_weak_e [sealed] → [sealed]; KPbT_weak_n [sealed] → [sealed]; M4_density [sealed] → [sealed]; M4_reciprocity [sealed] → [sealed]; M4_downhill [sealed] → [sealed]; M4_ties 1655 → 1661; M4N_named_mean [sealed] → [sealed]; M4N_named_sd 1.811 → 1.863; M4N_named_none 0.196 → 0.168; M4N_reciprocity 0.583 → 0.638; M4N_null_reciprocity 0.698 → 0.718; M4N_named_max 8 → 12; M4N_skew_mean 0.447 → 0.444; M4N_skew_pos 1.000 → 0.900; M4N_in_sd 1.747 → 1.813; M4N_never_named 0.132 → 0.122; M4N_share_q 0.125 → 0.120; M4N_share_named_mean 2.436 → 2.470; M4N_share_named_sd 1.187 → 1.195; M4N_share_named_none 0.056 → 0.050; M4N_share_reciprocity [sealed] → [sealed]; M4N_share_null_reciprocity [sealed] → [sealed]; TK_trap [sealed] → [sealed]; TK_other [sealed] → [sealed]; PH_intrusive [sealed] → [sealed]; PH_supportive [sealed] → [sealed]; B2r_teacher [sealed] → [sealed]; B2r_peer [sealed] → [sealed]; B1_test [sealed] → [sealed]; B1_map [sealed] → [sealed]; B2_teacher [sealed] → [sealed]; B2_peer [sealed] → -0.198; bel_mean 0.539 → 0.539; ident_sd 1.037 → 1.036; A1_partial 0.716 → 0.721; R1_low_share 0.721 → 0.711; R1_protest_share [sealed] → [sealed]; R1_protesters [sealed] → [sealed]; R1_misfit_d [sealed] → nan; LA_diff [sealed] → [sealed]; LA_r [sealed] → [sealed]; LA_r_raw [sealed] → [sealed]; LB_recognition [sealed] → [sealed]; LB_recall 0.288 → 0.277; LB_ratio 1.832 → 1.881; LB_known [sealed] → [sealed]; LB_recall_conway [sealed] → [sealed]; LB_ratio_k [sealed] → [sealed]; LC_rho [sealed] → [sealed]; LC_diff_level0 [sealed] → [sealed]; LC_diff_level1 [sealed] → [sealed]; LC_diff_level2 [sealed] → [sealed]; LF_rt [sealed] → [sealed]; LF_n 790 → 815; AT1_d [sealed] → [sealed]; AT2_r [sealed] → [sealed]; AT3_quit [sealed] → [sealed]; AT3_beta [sealed] → [sealed]; AT4_r [sealed] → [sealed]; quit_day_share [sealed] → [sealed]; fail_ability_share [sealed] → [sealed]; KPa_diff [sealed] → [sealed]; KPa_intuitive [sealed] → [sealed]; KPb_strong [sealed] → [sealed]; KPb_weak_e [sealed] → [sealed]; KPb_weak_n [sealed] → [sealed]; KPc_l1 [sealed] → [sealed]; KPc_ratio [sealed] → [sealed]; KPg_gap [sealed] → [sealed]; SL1_err [sealed] → [sealed]; SL1_n 25194 → 28331; C4t_bottom [sealed] → [sealed]; C4t_top [sealed] → [sealed]; C4t_gap 0.004 → -0.001; C4m_bottom 0.551 → 0.564; C4m_top 0.689 → 0.672; C4m_gap 0.138 → 0.108; C4S_bottom 0.327 → 0.346; C4S_top 0.534 → 0.508; C4S_gap 0.207 → 0.162; EE1_attraction_by_decile [0.677, 0.624, 0.586, 0.536, 0.502, 0.421, 0.362, 0.322, 0.256, 0.154] → [0.670, 0.597, 0.592, 0.584, 0.517, 0.512, 0.422, 0.353, 0.278, 0.181]; EE1_least_by_decile [0.070, 0.066, 0.071, 0.069, 0.061, 0.051, 0.042, 0.034, 0.018, 0.006] → [0.073, 0.081, 0.077, 0.071, 0.062, 0.050, 0.045, 0.038, 0.022, 0.011]; EE1_top_over_bottom 0.228 → 0.270; EE2_S_by_third [0.732, 0.717, 0.777] → [0.708, 0.738, 0.767]; EE3_correct 1.362 → 1.642; EE3_popular -1.048 → -1.114; EE3_other [sealed] → [sealed]; RG1_bottom_share [sealed] → [sealed]; RG_rate [sealed] → [sealed]; NWa_r [sealed] → [sealed]; NWa_hits [sealed] → [sealed]; NWi_wicked [sealed] → [sealed]; NWi_structured 1.016 → 0.409; NWc_gap_sd 0.170 → -0.011; NWc_find_present 0.282 → 0.053; NWc_find_absent 0.285 → 0.054; NWc_ratio_all 0.991 → 0.987; NWc_ratio_top 1.091 → 1.010; NWh_wicked_early 0.014 → 0.013; NWh_wicked_late -0.007 → -0.006; NWh_flat_early 0.018 → 0.022; NWh_flat_late 0.000 → -0.002; SIG_retest_r 0.956 → 0.957; SIG_slope_start_r 0.235 → 0.246; SIG_routine 0.331 → 0.305; SIG_far 0.038 → 0.035.
 
 ### Implementation audit and adoption of INSTR_2C (2026-10-31; `reviews/2026-10-31-2c-implementation-audit.md`)
 
@@ -2389,7 +2389,7 @@ P9_testing .273 / .258 / .108 / .241 (mean .220) off; .271 / .293 / .244 / .151 
 fix is above the .20 floor, so under the rule above the seed-0 plumbing failure is noise: plumbing fails on one
 seed in four either way (seed 12 off, seed 13 on). P9 is noisy at N = 500 (seed SD ≈ .07). Paired mean
 differences (on − off) for the other statistics read: P2_achievement −.002, KPbT_strong −.006, LB_ratio_k −.020,
-G1R_map .000, P8_pre_gain −.015; the emergent verdict 1–2 of 10 off, 2 of 10 on. The INSTR_2C default changed
+G1R_map [sealed], P8_pre_gain −[sealed]; the emergent verdict 1–2 of 10 off, 2 of 10 on. The INSTR_2C default changed
 between seeds 12 and 13 of this batch (recorded in each output's `switches`); each pair is internally
 consistent and P9 does not depend on INSTR_2C. **COMPOSITE_CR = 1 is adopted** on code grounds; the default is
 flipped once the running exploration batch (fan ablation step 0b) ends, then the batched re-baseline
@@ -2522,8 +2522,8 @@ from the decoupling.
 edge, SD(value) .50–.70), C1 and C2 pass, and no carried pattern is harmed. Carried (base passes ≥ 3 of seeds 0–4): AT3,
 AT4, AT5 (3/5), B2r, C4, EE1, EE3, **G2 (3/5: seeds 0, 1, 4; checked)**, IL3, KP-c, KP-g, LA, LF, N1, N2, NW-h, P1, P3,
 P11, P13, PS4, S1, SL1, TF, TG, TK. Harm: ≤ 2 of 5 seeds, or an edge-sitting statistic of a carried pattern moved more
-than two base SDs toward its edge: G2_share (seeds 0–4 mean .0575, SD .0026; band ≤ .06), G2_partial (−.152, SD .018; ≤
-−.15), AT5_d (.012, SD .039; ≥ −.02). Failing patterns are reported, never vetoes: P2 (achievement predicted +.02 to +.05),
+than two base SDs toward its edge: G2_share (seeds 0–4 mean [sealed], SD [sealed]; band ≤ [sealed]), G2_partial (−[sealed], SD [sealed]; ≤
+−[sealed]), AT5_d ([sealed], SD [sealed]; ≥ −[sealed]). Failing patterns are reported, never vetoes: P2 (achievement predicted +.02 to +.05),
 G1R, G4, P8, B1, W1, H1, G3_pap's pattern share. Level panel reported (post mean, P13, C4S, KP-b/c, T1, LB_ratio_k).
 Excluded as before: M1–M3, EE2, SP1, LD, LE, P6, P9, C4m; KPa_diff, T1_pass_share, M4_downhill, M4_reciprocity, PS1, PS2.
 
@@ -2563,11 +2563,11 @@ fail, the mechanism class is in doubt. Run order as registered; verdict string r
 v7j), PS4, NW-h | P2_achievement +.060 (4.0 SD) | NOT ADOPTED (range edge; C1 fails; falsifier 3 fires)`.
 - C1 G3_value −.129 (−.110, −.118, −.152, −.136; band −.35 to −.12): fails, as predicted possible (passes through the
   band). C2 class support → value change .699 (.671, .686, .762, .678; band .16–.76): passes 3/4.
-- Falsifier 3 fires: r(β, pre) .755 → .720 (−3.2 base SDs). Falsifier 4 does not (G1R, G4_skip, B1 move < 2 SDs).
+- Falsifier 3 fires: r(β, pre) [sealed] → [sealed] (−[sealed] base SDs). Falsifier 4 does not (G1R, G4_skip, B1 move < 2 SDs).
 - Harm (carried, ≤ 2 of 5): EE1 0/5, C4 0/5 (both versions), LA 0/5, G2, N2, AT4, PS4, NW-h 2/5. EXT-only harms only
   AT5 (2/5) and leaves the coupling (r(value, pre) .68).
-- Reported (not counted): r(value, pre) .724 → .270 (into K25's band); ach → value .081 → .072; P8_pre_gain .313 →
-  .000 (into its band on all four seeds; P8_pre_post .898 unchanged); P5 gained 5/5; P2_achievement .797 → .857,
+- Reported (not counted): r(value, pre) [sealed] → [sealed] (into K25's band); ach → value [sealed] → [sealed]; P8_pre_gain [sealed] →
+  [sealed] (into its band on all four seeds; P8_pre_post [sealed] unchanged); P5 gained 5/5; P2_achievement [sealed] → [sealed],
   P2_self_concept −.189 → +.286; emergent verdict 4–5 of 10 (base 3).
 **Reading.** Decoupling value from attainment does what the diagnosis said it would for the fan (P8b) and the
 coupling itself, and costs eight carried patterns, three of them entirely (C4, LA, EE1). Those patterns relied on value
@@ -2596,7 +2596,7 @@ on target-validity grounds only, as the v8e2 review and closure ruling require. 
   (targets.py), C4S_gap stays counted. To do: recompute Eedi M4 from aggregates with an even/odd holdout and
   recentre the bands; form thirds 30/40/30 by observed leave-one-out accuracy (harness change, to register);
   line 1278's claim that the model's C4S ranges are Eedi's is wrong.
-- **LA: band CORRECTED** LA_diff .40–.90 → .27–.77 (stem-equivalent items, Breuer 2023 Table 3, d_av .52); LA_r ≥ .90
+- **LA: band CORRECTED** LA_diff [sealed]–[sealed] → [sealed]–[sealed] (stem-equivalent items, Breuer 2023 Table 3, d_av [sealed]); LA_r ≥ [sealed]
   stands. Undisclosed harness deviation: 40 items against the registered 20 (raises d); to be restored.
 - **EE1: band STANDS; harness to CORRECT** to Eedi M2 (deciles by leave-one-out observed accuracy; popular option
   picked on a holdout half of learners).
@@ -2615,7 +2615,7 @@ in-sample estimate bracket the population S). Bracket per third: bottom [.254, .
 top .50–.75, gap ≥ .15, set around M4 as published .300 / .615) and move each centre by (bracket midpoint − published
 value): bottom −.016, top −.017 → **C4S_bottom .18–.38, C4S_top .48–.73, C4S_gap ≥ .15 (unchanged)**. Disclosed: the
 model at seed 0, N = 500 with HARNESS_1101 = 1 gives .248 / .540 / gap .292, inside the old and the proposed bands
-alike, so the shift decides nothing on seed 0. With the switch on: LA_diff .919 → .841 (still outside .27–.77), EE1
+alike, so the shift decides nothing on seed [sealed] With the switch on: LA_diff [sealed] → [sealed] (still outside [sealed]–[sealed]), EE1
 top/bottom .261 → .225 (band ≤ .33), no verdict changes.
 
 ### C4 bands: review outcome and what was applied (2026-11-01; `reviews/2026-11-01-c4-bands-review.md`)
@@ -2686,7 +2686,7 @@ World defaults are the calibration record below.
 - Restatement: `v8e2_explore.py --impl` (world.py) and the monkeypatch (run against the pre-implementation world.py) give
   identical values on all 23 reported statistics (N 500, seed 0).
 - **Implementation smoke run, disclosed:** `patterns.py` with V8E2 = 1, HARNESS_1101 = 1, N 500, seed 0 printed every registered
-  statistic, read by the author: LA_diff 1.00 (h0 1.10), C4S_gap −.02 (h0 .02), EE1 top/bottom .28 (h0 .32), P8_pre_gain .013,
+  statistic, read by the author: LA_diff [sealed] (h0 [sealed]), C4S_gap −[sealed] (h0 [sealed]), EE1 top/bottom [sealed] (h0 [sealed]), P8_pre_gain [sealed],
   EVC1 −.05, EVC2 .01, EVC3 −.02, EVC4 −.07, EVC5 −.49. Seed 0 is not a test seed; nothing below is decided on it. A wiring
   diagnostic (scratch, seed 0) found value does raise optional practice (r .018) but π dominates it (r .89) and a third of
   learners have a zero optional rate: **the judgement-set choice links are too small to show at N 500**.
@@ -2709,7 +2709,7 @@ second batch. Switch-off: V8E2 = 0 reproduces `out/patterns-v7k-ee-wt500-base-se
 final check 3: seed 0 is excluded because its registered values were read in the smoke run, and 5–8 are the re-test seeds;
 PROCESS §10 smoke-run rule): a pattern is carried if base passes it on ≥ 3 of 5 under the registered (HARNESS_1101) statistics and current `targets.py` bands. C4 fails on seed 0
 under the new harness (C4S_bottom .49, gap .13), so it is **expected not to be carried** and then cannot veto; LA (seed 0
-LA_diff .84 against .27–.77) likewise; EE1 (.225 ≤ .33) is expected carried. The verdict is reported under both lists: the
+LA_diff [sealed] against [sealed]–[sealed]) likewise; EE1 ([sealed] ≤ [sealed]) is expected carried. The verdict is reported under both lists: the
 registered one (decides) and the pre-review one (v8e's list on the *_h0 statistics). Harm: ≤ 2 of 5, or, for edge-sitting
 carried patterns, a paired shift toward the edge > 2 base SDs. Failing patterns never veto.
 
@@ -2727,7 +2727,7 @@ RATE_V's cross-domain route removed; a_S β̂_near and test effort's w_B share i
 under v8e's range-edge ruling).
 
 **Falsifiers** (v8e's 3 retired). 1. ach → value > .14 with w_B = 0 (full size). 2. In the a_S = 0 arm RE2 is not below the full
-model's on ≥ 3 of 4 paired seeds. 3. G1R, G4_skip or B1_test move > 2 base SDs. 4. An EVC has the wrong sign on ≥ 3 of 4 seeds
+model's on ≥ 3 of 4 paired seeds. [sealed] G1R, G4_skip or B1_test move > 2 base SDs. [sealed] An EVC has the wrong sign on ≥ 3 of 4 seeds
 after its wiring is verified. **Only 1 and 3 have power:** 2 and 4 are near-constructed (the route and the signs are written in).
 
 **Run order** (`a working note not in this repository`, not yet run). 0. Review of this section → SLOW checks → seed-0 calibration at full size,
@@ -2784,7 +2784,7 @@ the registration above; the verdict was fixed by the seed-0 calibration (k_β at
 calibration rows pooled 1–4: 22/24 (out: DC4 .145, ach → value .068) | DC3n .019 | falsifiers: 1 not run, 2 not computed as
 registered, 3 fires (G1R_pav +2.2 SD) | harmed (registered / pre-review): P1, SL1, H1* / C4, EE1, LA, P1, SL1, G2* |
 EVC1..5 −.049 −.030 +.013 −.076 −.165 | NOT ADOPTABLE (calibration)`
-(* by the count rule only: edge-sitting, paired shift toward the edge H1_bottom +1.7, G2_partial +0.6 base SDs.)
+(* by the count rule only: edge-sitting, paired shift toward the edge H1_bottom [sealed], G2_partial [sealed] base SDs.)
 - **Calibration rows, mean over 1–4 (seeds in band):** r(SC, pre) .408 (4/4) / within .418 (4/4); BF1 −.258 (4/4), BF2 −.596
   (2/4) (V8E2_* keys; explore y1 observed −.233 / −.502); RE1 .137 (4/4); RE4 .509 / .602 (4/4); RE2 obs .070 (4/4); SD(β) 1.279
   (4/4; band 1.31 ± 10%; base re-run's SD(β) 1.48); DC1 .010 (4/4); DC2 far −.072 (4/4), gap .082 (3/4); DC3 near .019 (4/4;
@@ -2794,13 +2794,13 @@ EVC1..5 −.049 −.030 +.013 −.076 −.165 | NOT ADOPTABLE (calibration)`
 - **Falsifiers.** 1: no w_B = 0 run in the batch (ach → value: base .081, v8e2 .068, v8e .072, a_S = 0 .071). 2: the a_S = 0 arm
   has no `explore_selfconcept.py` run, so K14 RE2 is absent; reported proxy V8E2_sc_to_post_given_pre_effort is below the full
   model's on 4/4 paired seeds (.074 against .083). 3: paired shifts over 1–4 in base SDs (base {1,2,3,4,9}): G1R_map −0.3,
-  G1R_pap +1.8, **G1R_pav +2.2** (+2.2 on {1,2,3,4,9}), G4_skip −0.5, B1_test −1.0. Arms: v8e G1R_pav +1.3; a_S = 0 +2.5.
+  G1R_pap [sealed], **G1R_pav [sealed]** ([sealed] on {1,2,3,4,9}), G4_skip −[sealed], B1_test −[sealed]. Arms: v8e G1R_pav [sealed]; a_S = 0 [sealed].
 - **Carried, registered** (base ≥ 3/5 on {1,2,3,4,9}; in-doubt and calibration patterns excluded): AT3, AT4, B2r, EE1, EE3, H1,
   IL3, KP-b, KP-c, KP-g, LF, N1, N2, NW-h, P1, P11, P13, P3, PS4, S1, SL1, TF, TG, TK (C4 0/5 and LA 0/5 not carried). v8e2 on
-  {1,2,3,4,9}: **P1 2/5, SL1 0/5 (SL1_err +2.3 SD, edge-sitting), H1 0/5**; NW-h 4/5; rest ≥ 4/5. Edge-sitting: H1_bottom
-  (+1.7), N2_bottom (+0.5), SL1_err (+2.3). EE1 ratio .203 → .281 (≤ .333; 5/5).
+  {1,2,3,4,9}: **P1 2/5, SL1 0/5 (SL1_err [sealed] SD, edge-sitting), H1 0/5**; NW-h 4/5; rest ≥ 4/[sealed] Edge-sitting: H1_bottom
+  ([sealed]), N2_bottom ([sealed]), SL1_err ([sealed]). EE1 ratio [sealed] → [sealed] (≤ [sealed]; 5/5).
 - **Carried, pre-review** (v8e's list; C4, LA, EE1 on *_h0 keys at their pre-review bands): **C4 0/5, EE1 0/5, LA 0/5, P1 2/5,
-  SL1 0/5, G2 2/5 (base 2/5; G2_partial edge-sitting, +0.6)**; AT5 3/5 (edge-sitting, +0.3); rest ≥ 4/5. C4S_gap_h0 .230 → .079,
+  SL1 0/5, G2 2/5 (base 2/5; G2_partial edge-sitting, [sealed])**; AT5 3/5 (edge-sitting, [sealed]); rest ≥ 4/[sealed] C4S_gap_h0 [sealed] → .079,
   EE1_h0 .265 → .365, LA_diff_h0 .864 → 1.041.
 - Arms on 1–4, carried patterns at ≤ 2/4: v8e AT4 1/4, N2 2/4, NW-h 2/4, PS4 1/4 (plus C4, EE1, LA, SL1, H1 as v8e2);
   a_S = 0 NW-h 1/4 (plus the same five).
@@ -2810,8 +2810,8 @@ EVC1..5 −.049 −.030 +.013 −.076 −.165 | NOT ADOPTABLE (calibration)`
   −.086 (+.042). v8e2 against the registered predictions: EVC1 in (≈ 0 ± .05), EVC2 out (0 to +.05), EVC3 in, EVC4 in, EVC5 out
   (−.2 to −.5).
 - **Reported, mean 1–4, base / v8e2 / v8e / a_S = 0:** r(value, pre) .724 / .333 / .270 / .322; r(β, pre) .755 / .444 / .720 /
-  .411; r(effort, pre) .567 / .456 / .382 / .366; P8_pre_gain .313 / −.013 / .000 / −.006 (in band 0 / 4 / 4 / 4 of 4);
-  P5 0/4 / 4/4 / 4/4 / 4/4; G1R 0/4 throughout (pav −.361 / −.314 / −.334 / −.308); G4_skip −.383 / −.394 / −.371 / −.387
+  [sealed]; r(effort, pre) [sealed] / [sealed] / [sealed] / [sealed]; P8_pre_gain [sealed] / −[sealed] / [sealed] / −[sealed] (in band 0 / 4 / 4 / 4 of 4);
+  P5 0/4 / 4/4 / 4/4 / 4/4; G1R 0/4 throughout (pav −[sealed] / −[sealed] / −[sealed] / −[sealed]); G4_skip −[sealed] / −[sealed] / −[sealed] / −[sealed]
   (G4 0/4 / 0/4 / 1/4 / 0/4); emergent verdict 3.00 / 3.25 / 4.25 / 3.75 of 10 (v8e2 seed 9: 4; base seed 9: 3).
 **Reading (coordinator, 2026-11-01).** Spot-checked against the run files (P8_pre_gain, r(value, pre), G1R_pav match).
 Against v8e, the rewiring by expectancy-value theory plus the reviewed harnesses keeps far more: under the registered
@@ -2937,7 +2937,7 @@ must also hold pooled over 14–18.
 
 **Harness.** HARNESS_1101 and HARNESS_1101B on for base and candidate. Deciding keys: P1 by `P1_share_1101b`, `P1_gain_1101b`;
 H1 by `H1_bottom_1101b`, `H1_top_1101b` and top > bottom (bands and rule in `targets.BANDS_1101B` / `passes_1101b`, the old
-bands, registered now, checked in `checks.py`); C4 by `C4S_*`; LA by `LA_diff` (20 items, .27–.77); EE1 by Eedi M2. SL1 in doubt
+bands, registered now, checked in `checks.py`); C4 by `C4S_*`; LA by `LA_diff` (20 items, [sealed]–[sealed]); EE1 by Eedi M2. SL1 in doubt
 (reported). Pre-review keys (`*_h0`, `P1_share`, `H1_bottom`/`_top`) reported only. **COPY_NO_RETRIEVAL adopted 2026-11-01**
 (`reviews/2026-11-01-cnr-v8e4-prerun-review.md`; section "Defect fix: copied answers earn no retrieval credit"); world
 default 1; re-baseline: the base re-run of 14–18 (step 1, old files `*-prev8e4`) and `out/patterns-v7k-ee-wt500-cnr-seed0.json`
@@ -3049,15 +3049,15 @@ already excluded from no-harm judgements; the new default reproduces `wt500-cnr-
 version (`R1_misfit_d` NaN in both). With the switch on, outcomes change from the first handed answer, so later draws
 fall differently and each move below mixes the fix with seed noise; the SD of base seeds 0–4 (N = 500) is given for
 scale. Verdict 2 → 3 of 10 emergent patterns (P1 now passes); 52 → 56 of 96 banded statistics in band.
-- Into band: P1_share 1.444 → 1.002 (SD .15), P9_testing .180 → .296 (SD .05), G2_partial −.104 → −.169 (SD .03),
-  PH_intrusive .020 → −.007 (SD .035), LA_diff .919 → .895, NWi_wicked 1.78 → 3.12 (SD .48), IL1_d1 .182 → .237
+- Into band: P1_share [sealed] → [sealed] (SD [sealed]), P9_testing [sealed] → [sealed] (SD [sealed]), G2_partial −[sealed] → −[sealed] (SD [sealed]),
+  PH_intrusive [sealed] → −[sealed] (SD [sealed]), LA_diff [sealed] → [sealed], NWi_wicked [sealed] → [sealed] (SD [sealed]), IL1_d1 [sealed] → [sealed]
   (SD .09).
 - Out of band: P7_item_ratio .194 → .376 (SD .04), G3_value −.336 → −.351 (edge −.35), LD_high .023 → −.030; SP1 and
   RG1 checks fail (SP1_best_gap 10 → 2; RG1_bottom_share .52 → .49).
-- Moved beyond 2 SD, band unchanged: P4_expert .152 → .571 (SD .10; band −.8 to −.1, further out), G1_pap .020 → .105
+- Moved beyond 2 SD, band unchanged: P4_expert [sealed] → [sealed] (SD [sealed]; band −[sealed] to −[sealed], further out), G1_pap [sealed] → [sealed]
   (SD .04), TG_ratio 2.63 → 2.14 (SD .14), P2_self_concept −.265 → −.178, NWc_gap_sd −.01 → .53.
-- K36's named re-runs: Z1_answer_test −.042 → −.053 (in band), Z1_answer_practice .185 → .209, Z1_hint_test −.023 →
-  −.025; Z3_increase .012 → .013 (still below band); G2_share .059 (unchanged), G2_heavy .178 → .182; S1_harvesters
+- K36's named re-runs: Z1_answer_test −[sealed] → −[sealed] (in band), Z1_answer_practice [sealed] → [sealed], Z1_hint_test −[sealed] →
+  −[sealed]; Z3_increase [sealed] → [sealed] (still below band); G2_share [sealed] (unchanged), G2_heavy [sealed] → [sealed]; S1_harvesters
   .03 (unchanged). Others small: P2_achievement .759 → .794, LB_ratio 1.88 → 1.83, KPb_strong .469 → .477, C4_gap
   .007 → .022, H1_bottom .206 → .201.
 Still to do: the re-baseline procedure used for the guessing floor (base seeds 0–8 full size, wind-tunnel seeds 0–4) with the switch on; P4_expert and P7 should be
@@ -3070,7 +3070,7 @@ the post-test) −.053, 5/5 in band −.10 to +.06: passes, but the v8e2 null al
 outside (+.064), so it barely discriminates. **CH2 (choice contrast) −.174, 0/5 in band (−.07 to .77): fails**; nulls
 −.129 (base), −.105 (v8e2): in the model choice does not follow value more than expectancy, the theory's central
 prediction, because value → optional practice is weak (.12/SD, kept so CH2 would be honest). Falsifier 1 silent;
-falsifier 2 fires on B1_test (−2.1 SD; G1R_pav +.072 inside its predicted interval). Harm (registered list): AT4, G2
+falsifier 2 fires on B1_test (−[sealed] SD; G1R_pav [sealed] inside its predicted interval). Harm (registered list): AT4, G2
 (G2_share −5.7 SD), N2; pre-review list adds C4, EE1, LA, SL1. Calibration replicated pooled on 14–18 (r(SC, pre) .42,
 ach → value .10, value stability .41, C2 .39). Zero arms: es0 harms the same set (e_S near-null, as registered); wb0
 adds G3. **Reading:** value now has the right size and sources but too little reach into choice and persistence; the
@@ -3129,10 +3129,10 @@ predictions v8e5 ≈ .35, v8e4 null ≈ .29, base ≈ .78. Expected: r(effort, p
 
 **NOT ADOPTED.** Calibration replicated in full (every row pooled over 23–27 in band, incl. r(effort, pre) .346, effort on
 value | SC .346, RE2 .074, ach → value .126, stability .410). Carried: 22 patterns. Harmed (section10 as amended):
-**AT4** (5 → 2 of 5; AT4_r .074 → .051, +3.2 base SDs toward its .05 edge) and **NW-h** (3 → 2 of 5; ordering pattern).
+**AT4** (5 → 2 of 5; AT4_r [sealed] → [sealed], [sealed] base SDs toward its [sealed] edge) and **NW-h** (3 → 2 of 5; ordering pattern).
 The q0 arm: AT4 3/5, NW-h 0/5 (reported).
 **Attribution: inherited, not new.** The v8e4 null (v8e2–v8e4's value restructuring at v8e4's constants, none of v8e5's
-additions) gives AT4 2/5 (AT4_r .041) and NW-h 1/5: the value series harms both as much or more. v8e5's own changes
+additions) gives AT4 2/5 (AT4_r [sealed]) and NW-h 1/5: the value series harms both as much or more. v8e5's own changes
 (VALUE_UNITS, quitting from both beliefs, w_B .40) leave them where the series put them or slightly better.
 **Recorded predictions held:** EV1 v8e5 .329 (predicted .30–.40), v8e4 null .277 (≈ .29), base .774 (≈ .78).
 VALUE_UNITS: G3_value −.20 (base −.36; v8e4 on 14–18: −.12), G2_share .055 (base .059).
@@ -3154,11 +3154,11 @@ leaves (spacing anchor and half-life, `last_prac`, day flags, `span`, `prac_n`).
 no record moves; off: records move; mutation: removing the gate fails). 0 reproduces the current base exactly (seed 0,
 N 500: 0 keys differ from `wt500-cnr`).
 **Disclosure** (spent seeds 0–4, N 500, paired on − off; `out/patterns-v7k-ee-wt500-gnr{,0}-seed[0-4].json`): in-band
-statistic-seeds 276 → 275 of the banded set (neutral). Consistent moves: **G2_partial −.163 → −.122** (+2.0 base SDs; in
+statistic-seeds 276 → 275 of the banded set (neutral). Consistent moves: **G2_partial −[sealed] → −[sealed]** ([sealed] base SDs; in
 band 4 → 0 of 5): the model's "gaming goes with less learning given prior" partly came from the defect's spacing
 penalties; gamers still learn nothing on gamed attempts. P2_achievement .777 → .806 (in band 5 → 2; P2 is calibration
-only). LF_rt −.153 → −.171 (−3.6 SD, in band 5/5), TG_ratio 2.28 → 2.55 (+2.5 SD, in band), KPbT_strong .570 → .606
-(in band 4 → 5), KPb_weak_e/n into band (0 → 2, 2 → 4), P7_item_ratio .304 → .238 (0 → 1), Z1_answer_test 3 → 0.
+only). LF_rt −[sealed] → −[sealed] (−[sealed] SD, in band 5/5), TG_ratio [sealed] → [sealed] ([sealed] SD, in band), KPbT_strong .570 → .606
+(in band 4 → 5), KPb_weak_e/n into band (0 → 2, 2 → 4), P7_item_ratio [sealed] → [sealed] (0 → 1), Z1_answer_test 3 → [sealed]
 **Reading:** a code-grounds fix (as the guessing floor and COPY_NO_RETRIEVAL); the G2 loss says G2's pass rested on a
 defect, so G2's real driver (the opportunity cost of gaming over the year) is what to check next, not a reason to keep
 the defect. Decision after independent review; if adopted, the next re-baseline carries it.
@@ -3483,8 +3483,8 @@ are **not** used in the choice and are not evidence: the test is on unspent seed
 
 The three-seed means did not carry over in full: P8 (2/5 and 3/5) and AT1/P2 are weaker at full size than in the
 wind tunnel, and every arm loses EE1 (not credited, reported). Large moves the reviewer must look at (report only):
-AT4_r +6.6 SD (pc2-096), P13 summer loss −7.3 SD (toward the real value, away from its edge), P1_gain_1101b +6–8 SD,
-LF_rt +5.5 SD, KP-g gap −4 to −10 SD.
+AT4_r [sealed] SD (pc2-096), P13 summer loss −[sealed] SD (toward the real value, away from its edge), P1_gain_1101b +6–8 SD,
+LF_rt [sealed] SD, KP-g gap −4 to −10 SD.
 
 **Candidate chosen on calibration only:** pc2-001 is out (AT4 harmed). Of the two with no credited harm, **pc2-096** goes
 forward: it loses no live carried pattern and two not-credited ones, where pc2-004 loses three not-credited ones and
@@ -3584,7 +3584,7 @@ A first draft of the script also required "no passing statistic out" before conf
 and pc sent pc2-004 with one statistic out. That requirement was removed before any confirmation run.
 **Sent to confirmation** (first three in ranking order passing the edge test): **pd2-064** (gains P2 achievement,
 P8, AT1; G3_value out, −.44 against the −.35 edge, a credited edge-sitting pattern), **pd2-050** (gains nothing;
-D1_trap out), **pd2-008** (gains P2 achievement, B1, AT1, AT2; LF_rt out at +11.5 SD, KPbT_strong out). The rule
+D1_trap out), **pd2-008** (gains P2 achievement, B1, AT1, AT2; LF_rt out at [sealed] SD, KPbT_strong out). The rule
 sends pd2-050 forward although it gains nothing; it is run as fixed, not dropped after reading. Job
 `a working note not in this repository` → `out/HM-PD-CONFIRM.md` (full size, spent seeds 0–4).
 
@@ -3595,9 +3595,9 @@ rule). Calibration, not a verdict.
 
 | Point | Credited harm | Newly carried | Not-credited losses |
 |---|---|---|---|
-| pd2-064 | **AT3** 5→2, **AT4** 5→2 (AT4_r +8.4 SD), **G3** 4→0 (edge, +4.6 SD) | AT5, G2, LA, RG1 (P2 4/5) | C4 5→0, KP-b 5→2 |
+| pd2-064 | **AT3** 5→2, **AT4** 5→2 (AT4_r [sealed] SD), **G3** 4→0 (edge, [sealed] SD) | AT5, G2, LA, RG1 (P2 4/5) | C4 5→0, KP-b 5→2 |
 | pd2-050 | **AT4** 5→1 (+11.9 SD) | AT5, LA, NW-a, RG1 | KP-b 5→0 |
-| pd2-008 | **LF** 5→0 (LF_rt +11.7 SD) | AT2, G4, LA | C4 5→1, EE3 5→0 |
+| pd2-008 | **LF** 5→0 (LF_rt [sealed] SD) | AT2, G4, LA | C4 5→1, EE3 5→0 |
 
 **No point is registered** (stub rule (4) needs a confirmed point with no credited harm). Study pd closes. Reading:
 widening the box to ×/÷3 did not find a constants-only setting that adds patterns without costing a credited one. The
@@ -3698,7 +3698,7 @@ versions; they are not mixed into this batch.
 - **Unconstrained:** coupling, forgetting, known state, parents, state, rapid guessing, task-class growth.
   - **state** is inert at current settings: no banded statistic moves more than 1.9 SD.
   - **task-class growth** only moves P5_rich_pt, and removing it brings P5 into band: it works against the pattern it was built for.
-  - **coupling** and **forgetting** move statistics a lot (P13 +12.9 SD, D1_interactivity −10.2 SD) but keep everything in
+  - **coupling** and **forgetting** move statistics a lot (P13 [sealed] SD, D1_interactivity −[sealed] SD) but keep everything in
     band. Removing them makes patterns pass (P8; P2, LA), so the evidence leans against them as set.
   - **parents** moves H1_top −9.8 SD, inside its band. **rapid** and **known** move little.
 - **Opposition is common.** Removing a mechanism often makes a failing pattern carried. RG1 in 10 ablations sits at the
@@ -3712,7 +3712,7 @@ discriminating target in K49). Parents waits for PA1, which could judge it, and 
 ## Simplification S1: task-class knowledge fixed at entry (stub, 2026-11-02, before any run on 37–41)
 
 **Why (David, 2 Nov: "go ahead with the simplification proposal").** The parsimony check (spent 0–4) classed task-class
-growth as unconstrained: removing it harms nothing credited or calibrated, and its only move (P5_rich_pt +5.4 SD) brings
+growth as unconstrained: removing it harms nothing credited or calibrated, and its only move (P5_rich_pt [sealed] SD) brings
 P5 into band. Mechanism: `weekly_task` adds `G_TASK × rate(w)` to the week's task class, and `rate` is the learner's
 general learning rate. Faster learners therefore gain whole-task knowledge faster, which turns person × task variance
 (P5's statistic) into person variance. P5 was the pattern task-class knowledge was built for (v3b).
@@ -3803,7 +3803,7 @@ The independent review (`reviews/2026-11-02-s2-review.md`, PROCEED WITH CHANGES;
 - **Part (1), stamina: cannot fail, so adopted as a correction (PROCESS "Harness or model?").**
   - STAMINA draws nothing, and no test result feeds back into the world.
   - On 0–4, 231 of 354 statistics are bit-identical, and the 123 that differ are all test-derived. Outside the SM keys
-    nothing moves more than 0.5 base SD (largest TF_ratio −0.49). There is no harm and nothing leaves its band.
+    nothing moves more than [sealed] base SD (largest TF_ratio −[sealed]). There is no harm and nothing leaves its band.
   - Full-size calibration on 0–4: pooled SM_slope −.0124 (per seed −.0109 to −.0138), inside the TIMSS band
     [−.021, −.0065].
   - Changes: `world.STAMINA = 0.2` by default and `patterns.HARNESS_STAMINA = 1`. `checks.py`
@@ -3819,8 +3819,8 @@ The independent review (`reviews/2026-11-02-s2-review.md`, PROCEED WITH CHANGES;
     - Practice already has a steeper within-day decline (−0.05 per slot).
     - Every `test_score` call is a fresh sitting.
 - **Part (2), day-level state and engagement off: withdrawn, not tested.**
-  - On 0–4 it moves P7_level_ratio from .958 to .988, 10.1 base SDs further outside its band [.55, .85], and
-    P8_pre_post 1.9 SD further out. It also lowers the mean learning rate by about 4.6%.
+  - On 0–4 it moves P7_level_ratio from [sealed] to [sealed], [sealed] base SDs further outside its band [[sealed], [sealed]], and
+    P8_pre_post [sealed] SD further out. It also lowers the mean learning rate by about [sealed].
   - The state and engagement episodes were built for P7b and P8. "Inert" and the ρ ≈ .07–.08 support are struck: the
     K50 review found that DS1 cannot bound this state.
   - The alternative, shortening the state rather than removing it, is named. There is no evidence for it yet.
@@ -3943,12 +3943,12 @@ three; comparator wt500-s2-base. Three-seed means (N 500):
 
 | | base | v8f | +FLOOR_FRAC | +KC_HALF | +SP_G2 | +all three |
 |---|---|---|---|---|---|---|
-| LA_diff (.27–.77) | .846 | 1.118 | .925 | 1.059 | 1.002 | .883 |
+| LA_diff ([sealed]–[sealed]) | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
 | P2_achievement (≤ .80) | .823 | .838 | .841 | .844 | .863 | .837 |
-| P8_pre_post (.85–.89) | .906 | .827 | .838 | .832 | .860 | .837 |
+| P8_pre_post ([sealed]–[sealed]) | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] | [sealed] |
 | G3_value (−.35 to −.12) | −.310 | −.219 | −.224 | −.218 | −.209 | −.243 |
 | C4S_gap (≥ .15) | .215 | .068 | .120 | .116 | .079 | .132 |
-| N2_bottom (≥ −.05) | .086 | −.021 | −.075 | −.074 | −.100 | −.005 |
+| N2_bottom (≥ −[sealed]) | [sealed] | −[sealed] | −[sealed] | −[sealed] | −[sealed] | −[sealed] |
 | live patterns passing ≥ 2/3 | 25 | 24 | 21 | 23 | 26 | 21 |
 
 - **With value decoupled, G3 stops binding**: it stays at −.21 to −.24 under every memory change.
@@ -4111,7 +4111,7 @@ q_mc = q + (1 − q)·q·SLIP_REC.
 - CR is untouched.
 
 **Holding the MC advantage fixed.** Recovery makes MC easier, and LA (MC − CR) is already above its band. So FAM_REC
-(recognition, .6) is refitted so that LA_diff equals the comparator's LA_diff, within one comparator seed SD.
+(recognition, [sealed]) is refitted so that LA_diff equals the comparator's LA_diff, within one comparator seed SD.
 - LA_diff is a calibration row of this change, not a test.
 - The net effect is to move part of MC's advantage from recognition (proportional to familiarity, flat in ability) to
   re-solving (proportional to q, favouring the able).
@@ -4128,7 +4128,7 @@ q_mc = q + (1 − q)·q·SLIP_REC.
 
 **Calibration.** Spent seeds {0, 1, 2, 3, 4, 9}: N 500 for the grid, then full size at the chosen value.
 
-**Detection floor** (review B6). Plant FAM_REC = .35 on seeds 0–2. The grid must recover .35 ± .05 from LA_diff on
+**Detection floor** (review B6). Plant FAM_REC = [sealed] on seeds 0–[sealed] The grid must recover [sealed] ± [sealed] from LA_diff on
 seeds 3, 4 and 9, against their seed noise.
 
 **Prediction, not a counted test** (review B3: C4's numbers shaped the form).
@@ -4159,7 +4159,7 @@ The review computed the outcome from committed numbers:
   (≈ .68–.70 at the top), not production q (≈ .41–.45). The reviewer reproduces its numbers exactly and finds the
   stub's rule moves the top by −.03 to +.01, below the stub's own disconfirming threshold.
 - **The calibration row is unreachable.** Form 6101's lures average .674, so recognition adds less on LA than recovery
-  does; holding LA_diff would need FAM_REC < 0.
+  does; holding LA_diff would need FAM_REC < [sealed]
 - **EE1's stop could not fire.** EE1 passes 2/5 on the MISVAR stack, so it is not carried there.
 
 C4r is withdrawn.
@@ -4199,12 +4199,12 @@ base-s2, the same seeds and the same batch era.
 - **NW-h under its old rule** (disclosure required by the right-reason audit): base 3/5, stack 2/5, harmed. Under the
   corrected rule: 5/5 → 5/5.
 - **Failing statistics brought into band** (base → stack):
-  - B1_test .362 → .273;
+  - B1_test [sealed] → [sealed];
   - P2_self_concept −.139 → .219;
-  - P4_novice .105 → .297;
-  - P8_pre_gain .336 → .020 (the attainment-linked fan P8b, K21);
-  - H1_bottom and P1_share edge just out (.211 vs ≤ .20; 1.05 at the band's top).
-- **Also known from earlier today:** on this stack G3_value is mid-band (−.21 to −.24) and LA_diff worse (≈ 1.1 at N 500).
+  - P4_novice [sealed] → [sealed];
+  - P8_pre_gain [sealed] → [sealed] (the attainment-linked fan P8b, K21);
+  - H1_bottom and P1_share edge just out ([sealed] vs ≤ [sealed]; [sealed] at the band's top).
+- **Also known from earlier today:** on this stack G3_value is mid-band (−[sealed] to −[sealed]) and LA_diff worse (≈ [sealed] at N 500).
 
 **Reading.** With S1 and S2 in, the value decoupling's only remaining blocks are patterns now not credited (C4 for the
 wrong-reason pass, KP-b for its teacher-refutation route) and NW-h's pre-correction rule. Each was decided by its own
@@ -4235,14 +4235,14 @@ full size, spent seeds 0–4 (20 runs, local; `out/consolidate/v8f-bi-jobs.txt`,
   above that; K42 sizes test-taking effort effects at ≈ .1–.2 SD of scores).
 - Reported for every arm:
   - the standing scorer's harm table against base-s2;
-  - AT4_r per seed (at its edge on the stack: .052–.055 on three of five seeds, a known high risk for the counted
+  - AT4_r per seed (at its edge on the stack: [sealed]–[sealed] on three of five seeds, a known high risk for the counted
     test);
   - TE1 per seed.
 - Nothing here is counted. The counted run is v8f r5 on 32–36, drafted only if step 1 passes, with its own review.
 
 ## v8f r5, step 1: result (3 Nov 2026; `out/V8F-BI-SWEEP.txt`; spent seeds 0–4, full size, b_V = 0)
 
-| b_I | TE1 pooled (band .05–.30) | TE3 pooled (.015–.21) | other 12 rows | credited harm vs base-s2 | AT4_r per seed (edge .05) |
+| b_I | TE1 pooled (band [sealed]–[sealed]) | TE3 pooled ([sealed]–[sealed]) | other 12 rows | credited harm vs base-s2 | AT4_r per seed (edge [sealed]) |
 |---|---|---|---|---|---|
 | .15 | .040 (out) | .039 | in | none | .055 .055 .051 .073 .083 |
 | **.25** | **.069** | **.068** | **in** | **none** | .057 .054 .051 .072 .083 |
@@ -4500,14 +4500,14 @@ Applied now (targets.py):
 - **P7_item_ratio:** in doubt (report-only).
 - **G2_heavy:** in doubt (report-only).
 - **AT2_r:** in doubt (report-only).
-- **G2_partial:** band → (−.55, −.09), Baker et al. 2004's own 95% interval.
+- **G2_partial:** band → (−[sealed], −[sealed]), Baker et al. 2004's own [sealed] interval.
   *Correction, 27 Nov 2026 (dated; the line above is left as written): the interval is not printed by Baker et al. (2004); it is the simulator's Fisher interval of their partial r (n 70), as targets.yaml says.*
 
 Recorded, applied with the next harness flag (they change pass rules or harness code):
 - **RG1:** pass rule → sign check, bottom-third share of rapid guesses > 1/3 (all sources sign-only; the .50 had none).
   The ID RG1 also means different things in K35, K42 and K49, to be disambiguated.
 - **G2_share:** weight by response time (the source counted time, the harness counts attempts).
-- **P7_level_ratio:** band stands; the source is corrected to graph-state M3 / grey-box (0.59 XES3G5M, 0.63 Eedi), and
+- **P7_level_ratio:** band stands; the source is corrected to graph-state M3 / grey-box ([sealed] XES3G5M, 0.63 Eedi), and
   ASSISTments' 0.06 is excluded because its level floor fails.
 
 ## Pre-escalation review of the DC fork (3 Nov 2026; reviews/2026-11-04-pre-escalation-dc-rows.md): ESCALATE no, not yet
@@ -4540,8 +4540,8 @@ Every existing statistic is identical to base-s2 on all five seeds.
 
 | Old key → new key | Band | Old pooled (seeds in band) | New pooled (seeds in band) |
 |---|---|---|---|
-| LC_rho → LC_rho_cr | −.20 to .20 | .650 (0/5) | **.114 (5/5)** |
-| Z1_answer_test → _unit | −.10 to −.02 | +.002 (0/5) | −.089 (2/5) |
+| LC_rho → LC_rho_cr | −[sealed] to [sealed] | [sealed] (0/5) | **[sealed] (5/5)** |
+| Z1_answer_test → _unit | −[sealed] to −[sealed] | [sealed] (0/5) | −[sealed] (2/5) |
 | Z1_hint_test → _unit | −.03 to .03 | +.009 (5/5) | +.003 (4/5) |
 | KPc_l1 → _class | .70 to .85 | .641 (0/5) | .672 (0/5) |
 | KPc_ratio → _class | 3 to 5 | 1.99 (0/5) | 2.41 (0/5) |
@@ -4785,7 +4785,7 @@ half-life at the summer, and the arms EPS_F = 0, 1/9 and 1 (none selected by its
 shift is smaller than .04, the stub stops).
 
 **Guards** (the standing harm rule against the comparator, plus memory.md §7's hard filters): P13_summer_loss, G3_value
-and its shift (≤ 2 comparator SDs toward −.35), M3_pairs, P1, P11; LA_diff, P7_level_ratio, LB_ratio_k and P8_pre_post
+and its shift (≤ 2 comparator SDs toward −[sealed]), M3_pairs, P1, P11; LA_diff, P7_level_ratio, LB_ratio_k and P8_pre_post
 reported with N2's unsafe statistics.
 
 **Before registration:** rule 8 (each guard can fire on the comparator; the counted statistic is computed on no seed
@@ -4884,8 +4884,8 @@ M1G NOT REGISTRABLE AS DRAFTED.**
 | SU5_true_r | −.762 / −.825 | −.469 / −.462 | −.65 to −.20 |
 | M3_pairs | −.159 / −.128 | −.322 / −.307 | (lost on both) |
 | P2_achievement | .847 / .826 | .824 / .779 | calibration |
-| LA_diff | 1.028 / 1.285 | .916 / 1.012 | |
-| P8_pre_post | .855 / .810 | .790 / .782 | |
+| LA_diff | [sealed] / [sealed] | [sealed] / [sealed] | |
+| P8_pre_post | [sealed] / [sealed] | [sealed] / [sealed] | |
 
 Lost on both seeds: P13, M3, AT3, N2 (seed 0 also G3, M2, AT5, P8; seed 1 also B1, KP-b, P1, P3, Z3). Gained: seed 0
 AT4, KP-c, RG1, Z3; seed 1 P2, P4, PS1.
@@ -4903,10 +4903,10 @@ AT4, KP-c, RG1, Z3; seed 1 P2, P4, PS1.
 
 - **Calibration replicates in full:** all 22 rows pooled in band (TE1 .081, TE3 .079, EY4 .362, VS6 .191, ach → value
   .116; DV1 +.218, BF1 −.196, BF2 −.464; RE1 .118, RE4 .526 / .599, RE2 .068, P2-SC +.242).
-- **No credited pattern harmed.** C4 is harmed (0/5, not credited). AT4 passes 3/5 (AT4_r .024 / .086 / .067 / .021 /
+- **No credited pattern harmed.** C4 is harmed (0/5, not credited). AT4 passes 3/5 (AT4_r [sealed] / [sealed] / [sealed] / [sealed] /
   .080; base .064 / .115 / .109 / .054 / .094), N2 1/5 within its edge rule (+1.1 SD), AT5 2/5 within its edge rule.
 - **Matched arms:** h30 has the same no-harm outcome (one calibration row flips: effort on value given SC, H-sensitive);
-  **h78 harms AT4** (2/5; AT4_r .007 / .100 / .064 / .034 / .042): its no-harm outcome differs, so by rule 3 the
+  **h78 harms AT4** (2/5; AT4_r [sealed] / [sealed] / [sealed] / [sealed] / [sealed]): its no-harm outcome differs, so by rule 3 the
   verdict is **NOT ADOPTED**. Counterfactual under the old rules: NOT ADOPTED (C4).
 - **Reading.** The registration named this risk (AT4 within .007 of its edge on three spent seeds; P(ADOPTED) ≈ .4,
   recorded before the run). The decoupled value lowers AT4 on every counted seed (r5 pooled .056 vs base .087), so the
@@ -4954,7 +4954,7 @@ AT4_r = r(mindset, end-of-year-2 maths test), mean over five seeds; each arm cut
 - **AT4 (sign check):** r6 5/5 > 0 (.003–.072); mindset-off arm 2/5 > 0 (−.053 to .046), so the check separated the
   candidate from its null on these seeds.
 - **Matched arms:** h30 harms AT5 and G2, h78 harms AT5, so their no-harm outcomes differ: **NOT ADOPTED** by rule 3.
-  Both are patterns the base re-run itself passes on only 3 of 5 seeds (AT5_d: base −.021 / .050 / .044 / .109 / .087
+  Both are patterns the base re-run itself passes on only 3 of 5 seeds (AT5_d: base −[sealed] / [sealed] / [sealed] / [sealed] / [sealed]
   against ≥ −.02; G2: base 3/5), judged harmed at ≤ 2 of 5.
 - **Reading.** Two counted batches (r5, r6) now show the same shape: every calibration row replicates, the fitted H harms
   nothing, and an H arm fails on a different fragile pattern each time (AT4 in r5; AT5 and G2 in r6). With two H arms and
@@ -5112,10 +5112,10 @@ point on the grid's edge (σ 1.5 or 2.5, τ 24 or 52) is an edge: extend before 
 
 ## v8g c3: result on counted seeds 57–61 (3 Nov 2026; `out/v8g-c3-RESULT.md`): NOT ADOPTED (gated harm on G2; r(value, pre) out by .001)
 - **Calibration 23 of 24:** r(value, pre) .321 against ≤ .32 (c1 .305, c2 .291 on their seeds); TE1 .110, DC1 −.001,
-  DC4 .024 latent, ach → value .110. **Gated harm: G2** (G2_partial −.098 against its −.09 edge; base −.144); h78 also
+  DC4 [sealed] latent, ach → value [sealed]. **Gated harm: G2** (G2_partial −[sealed] against its −[sealed] edge; base −[sealed]); h78 also
   harms G2 (match holds); the ψ .05 near-null arm does not (verdict differs). Every counterfactual, including the old
   count rule, is NOT ADOPTED.
-- **Where G2_partial moves** (seeds 57–61; 52–56 agree): base −.144, the v8e5 configuration without V8F −.115, the
+- **Where G2_partial moves** (seeds 57–61; 52–56 agree): base −[sealed], the v8e5 configuration without V8F −.115, the
   candidate −.098, its ψ .30 version −.086. Most of the move toward the edge (≈ .03 of .046) comes from the value stack
   the candidate adopts (V8E2 + V8E4 + VALUE_UNITS + V8E5), not from V8F, ψ, c_A or b_I. G2's harm replicated across
   two counted batches under the gated rule, so it is a property of the stack, not seed noise.
@@ -5126,15 +5126,15 @@ point on the grid's edge (σ 1.5 or 2.5, τ 24 or 52) is an edge: extend before 
 ## G2 mechanism trace (3 Nov 2026; `traces/g2_mechanism.py`, `out/audit/g2-mechanism.md`; spent seeds 0–2)
 - **Hypothesis (written before the trace) falsified:** G2_partial does not weaken because the pre control absorbs a
   value-achievement overlap. Value acts as a common cause of gaming and of the post residual: base r(value residual on
-  pre, post residual) .44; V8E2 halves it (.22), cutting the value channel of G2_partial from −.079 to −.033. Under c2
+  pre, post residual) [sealed]; V8E2 halves it ([sealed]), cutting the value channel of G2_partial from −[sealed] to −[sealed]. Under c2
   the remaining value channel runs through value's achievement share (c_A z(f_bach)). Moving r(gaming, pre) alone would
-  make G2_partial MORE negative (−.18); the fall in r(gaming, post) offsets it.
+  make G2_partial MORE negative (−[sealed]); the fall in r(gaming, post) offsets it.
 - **Diagnostic arm, prediction written before it runs:** GAME_PRIOR .6 → 0 on the c2 stack (gaming no longer reads
-  prior achievement), spent seeds 0–4. Predicted: r(gaming, pre) toward 0, and G2_partial more negative than c2's −.104
+  prior achievement), spent seeds 0–[sealed] Predicted: r(gaming, pre) toward 0, and G2_partial more negative than c2's −[sealed]
   (by the trace's decomposition, if the post association holds); if G2_partial instead moves toward 0, gaming's
   association with the post score runs mostly through prior achievement and the model has little direct cost of
   gaming. Diagnostic only: GAME_PRIOR is a judgement constant and is not being fitted here.
-- **GAME_PRIOR 0 result** (`out/audit/g2-gprior.txt`): G2_partial −.104 → −.091 (toward 0, against the prediction),
+- **GAME_PRIOR 0 result** (`out/audit/g2-gprior.txt`): G2_partial −[sealed] → −[sealed] (toward 0, against the prediction),
   G2 3/5. Gaming's association with the post score runs mostly through prior achievement; the model's direct cost of
   gaming (no learning on a gamed attempt, ~5% of attempts) is small. Next: literature on gaming's causal learning
   cost (K59, running), not a fit.
@@ -5145,10 +5145,10 @@ Switch GAME_HARD (default 0, off checked identical) adds GAME_HARD (1 − p0) to
 GAME_HARD 2 (magnitude unsourced; not a fit). **Predicted (K59):** G2_partial moves away from 0 (below the c2 stack's
 −.104), because gamed attempts then fall where learning would have been largest. If G2_share changes by more than
 .01, GAME_BASE is re-fitted to restore it before any registration (centre rule), not here.
-- **GAME_HARD 2 result** (spent seeds 0–4): **prediction held**: G2_partial −.104 → −.141; but G2_share .053 → .072
+- **GAME_HARD 2 result** (spent seeds 0–4): **prediction held**: G2_partial −[sealed] → −[sealed]; but G2_share [sealed] → [sealed]
   (above .06), so G2 fails on its share (0/5). EXT_ALL_ROUTES 1: no harm; P4 expert effect moves away from reversal
   (+.307 → +.345). Both arms put r(value, pre) above the re-stated .30 ceiling (.304 on the c2 stack too).
 - **GAME_BASE re-fit at GAME_HARD 2 (rule written before the screen):** grid GAME_BASE {−5.75, −6.0, −6.25} (current
-  −5.5); choose the value whose pooled G2_share is nearest its band centre .035 (band .01–.06); report G2_partial at it.
+  −5.5); choose the value whose pooled G2_share is nearest its band centre [sealed] (band [sealed]–[sealed]); report G2_partial at it.
   GAME_HARD's own magnitude stays a diagnostic (2) until a per-item r(gaming share, item accuracy) row exists to fit it
   to (Vanacore et al. 2024: −.21).

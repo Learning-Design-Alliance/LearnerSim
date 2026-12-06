@@ -125,7 +125,7 @@ components; year 1 teaches 5 and form 1301 tests those 5. r5, spent seeds 0–1,
   M1F's rule-8 verdict ("out of reach") rested on the wrong measure and is re-run on the corrected harness.
 - **SU1 passes** on the expected score.
 - **SU3 still fails (.82–.93),** because the school-year gain is spread ≈ 2× too widely (.92–.95 of the level SD against
-  NWEA's .39–.46: K15 §1.5, K21 §1.2, repo-memory 4 Nov). That is the known P8b fan (STATUS: P8_pre_gain .336 against
+  NWEA's .39–[sealed]: K15 §[sealed], K21 §[sealed], repo-memory 4 Nov). That is the known P8b fan (STATUS: P8_pre_gain [sealed] against
   −.25 to .10, "out of reach"; out/FAN-ABLATION.md), not a summer mechanism.
 - **Also corrected:** `SU5_obs_r`'s day-0 sitting tested only the components taught by day 0; it now tests the summer's.
 - **Harness correction (prospective, report-only keys):** patterns.py SU keys now use the expected score (SU_R = 10

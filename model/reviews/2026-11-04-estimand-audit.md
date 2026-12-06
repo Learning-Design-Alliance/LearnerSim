@@ -49,7 +49,7 @@ A reader who wants this audit fully blind should have a second reader re-derive 
 
 ---
 
-## 1. Z3_increase
+## [sealed] Z3_increase
 
 | Field | Source (Feng 2009, help model) | Harness (z3_assistance) |
 |---|---|---|
@@ -79,7 +79,7 @@ is .73-.78). **Band (.01, .05)**: the union of the two derived per-year CIs, low
 once; point .033. This replaces the proposed (0, .07), whose upper edge was judgement. The derived SE rests on an
 in-sample R2 ratio applied to LOO correlations: declared. Stays OFF-age.
 
-## 2. G4_map
+## [sealed] G4_map
 
 | Field | Source (Fritz 2023, mastery-approach) | Harness (v5b_patterns) |
 |---|---|---|
@@ -101,7 +101,7 @@ proposed (-.16, .12) is a meta-regression CI for one study's subgroup mean, not 
 Level-1 question for the maintainer, not an estimand fix: harvesting is gaming a tutor; whether it is "breaking
 academic rules" in Fritz's definition is not settled by the source.
 
-## 3. P3_d10
+## [sealed] P3_d10
 
 | Field | Source (Sala & Gobet 2017; 2016 abstract) | Harness (p3_far_transfer) |
 |---|---|---|
@@ -122,7 +122,7 @@ with an active control at ages 8-11, a maths outcome and a stated duration. ATLA
 trial). Jerrim et al. 2017, J. Human Resources (10.3368/jhr.53.4.0516.7952r), a chess RCT in England, is the
 candidate to read; I could not reach its abstract and state nothing about it.
 
-## 4. KPa_intuitive
+## [sealed] KPa_intuitive
 
 | Field | Source (Steinberg & Sabella 1997 via Bao & Redish pp. 5-6) | Harness (kp_end) |
 |---|---|---|
@@ -142,7 +142,7 @@ intuitive-lure label per item, computed per item as a distribution. ATLAS C9: `e
 the option chosen; the labels would come from the Eedi Misconceptions Graph (licence UNVERIFIED in the atlas), and
 any coding of "intuitive" needs a validated coder per CLAUDE.md before it is a target.
 
-## 5. P8_pre_gain
+## [sealed] P8_pre_gain
 
 | Field | Source (Simonsmeier 2022) | Harness (patterns.py, P8 lines) |
 |---|---|---|
@@ -173,7 +173,7 @@ mean-matching, which an I2 of 96.9% argues against. If the AG statistic is kept,
 (-.37, -.15), SECONDARY. Data: ATLAS C12 lists ECLS-K:2011 (IRT thetas, no fixed maximum, so AG only) and
 `clements-sarama-lt` (preK-K).
 
-## 6. AT3_quit
+## [sealed] AT3_quit
 
 | Field | Source (Burnette 2013, Table 2 "Helpless") | Harness (v6b_end) |
 |---|---|---|
@@ -195,7 +195,7 @@ given failure), because a per-day share counts exposure to failure as well as th
 -.323 (no interval printed). The year-2 window is the registration's choice, not a source quantity; the main
 residual mismatch is behavioural quitting against self-reported strategies.
 
-## 7. AT5_d (a dose)
+## [sealed] AT5_d (a dose)
 
 | Field | Source (Yeager 2019; Sisk 2018) | Harness (at5_mindset) |
 |---|---|---|
@@ -213,13 +213,13 @@ residual mismatch is behavioural quitting against self-reported strategies.
 reliability, not in the main text, so 0.33 is the lower bound (an observed-scale SMD understates a latent shift);
 applied to all treated learners, declared, since only the lower achievers' change is printed. Harness: control-group
 SD; median split on the prior test; the effect in the lower half compared with Yeager's lower achievers.
-**Band for the lower half (.04, .18)** (derived: B's CI times .11/.10); upper half (-.03, .06). AT5_d overall has no
+**Band for the lower half ([sealed], [sealed])** (derived: B's CI times .11/[sealed]); upper half ([sealed], [sealed]). AT5_d overall has no
 Yeager overall estimate in the main text; against Sisk (.02, .14) it is mean-matching with no dose behind it.
 Declared: GPA is not a test (grades also reflect work completed), grade 9 is OFF-age, and the dose is applied
 mid-year, not at the year's start. Data: ATLAS C15 lists the National Study of Learning Mindsets (candidate;
 Yeager's trial).
 
-## 8. LA_r
+## [sealed] LA_r
 
 | Field | Source (Rodriguez 2003, abstract) | Harness (la_formats) |
 |---|---|---|
@@ -293,12 +293,12 @@ interest) for a cross-lag at the model's age.
 | Row | Verdict | Band that follows |
 |---|---|---|
 | Z3_increase | MATCH-AFTER-HARNESS-CHANGE (Rasch baseline, Feng's hint metrics, LOO r, volume matched) | (.01, .05), derived per-year CIs |
-| G4_map | MATCH-AFTER-HARNESS-CHANGE (goal readout .80) | (-.35, .03), Table 4 PI; primary (-.16, .12) reported |
+| G4_map | MATCH-AFTER-HARNESS-CHANGE (goal readout [sealed]) | ([sealed], [sealed]), Table 4 PI; primary (-.16, .12) reported |
 | P3_d10 | NO-MATCHABLE-SOURCE | report-only |
 | KPa_intuitive | NO-MATCHABLE-SOURCE | report-only (ordering above chance at most) |
 | P8_pre_gain | MATCH-AFTER-HARNESS-CHANGE (same form, rNG, exclusions and ceiling reported) | (-.69, .62) PI: diagnostic in practice |
 | AT3_quit | MATCH-AFTER-HARNESS-CHANGE (readout, year 2, drop zero-practice, per-failure hazard beside) | (-.29, -.18), mean-matching |
-| AT5_d | MATCH-AFTER-HARNESS-CHANGE (dose 0.33/sqrt(rho), control SD, median split) | lower half (.04, .18); AT5_d overall mean-matching (.02, .14) |
+| AT5_d | MATCH-AFTER-HARNESS-CHANGE (dose 0.33/sqrt(rho), control SD, median split) | lower half ([sealed], [sealed]); AT5_d overall mean-matching ([sealed], [sealed]) |
 | LA_r | NO-MATCHABLE-SOURCE until full text | report-only |
 | V8E_r_value_pre | MATCH-AFTER-HARNESS-CHANGE (test read at about .8) | (.15, .22) |
 | V8E_ach_to_value | MATCH-AFTER-HARNESS-CHANGE (observed route) | (.02, .16) |

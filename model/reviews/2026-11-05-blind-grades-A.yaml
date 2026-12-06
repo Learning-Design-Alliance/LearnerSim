@@ -3,102 +3,102 @@
 AT1_d:
   dir:
     grade: soft
-    basis: Overall d = 0.96 from 266 studies, 503 effect sizes; 'present in nearly all samples', so the direction is secure.
+    basis: Overall d = sealed from 266 studies, 503 effect sizes; 'present in nearly all samples', so the direction is secure.
       No interval was printed in what was read, and ages are pooled ('children and older adults displaying the largest biases').
     read_level: ABSTRACT
     source_locator: Mezulis et al. 2004, abstract
   size:
     grade: soft
-    basis: d = 0.96, with no CI read. Subgroups range from Asian 0.30 to non-psychopathology 1.28 (Western 0.70, U.S. 1.05),
-      so the band [0.6, 1.3] is culture-dependent. Children's value is not printed in the abstract, only 'largest'.
+    basis: d = sealed, with no CI read. Subgroups range from Asian sealed to non-psychopathology sealed (Western sealed, U.S. sealed),
+      so the band [sealed, sealed] is culture-dependent. Children's value is not printed in the abstract, only 'largest'.
     read_level: ABSTRACT
     source_locator: Mezulis et al. 2004, abstract
 AT3_beta:
   dir:
     grade: soft
-    basis: r = .157 (abstract). The list's Table 2 gives a 95% CI of [.126, .188] (k 43, n 13,709); the CI excludes 0. Ages
+    basis: r = sealed (abstract). The list's Table 2 gives a sealed CI of [sealed, sealed] (k 43, n 13,709); the CI excludes sealed Ages
       are pooled 5-42 and the correlation is cross-sectional, so the direction is secure but ages are not matched.
     read_level: ABSTRACT
     source_locator: Burnette et al. 2013, abstract; Table 2 values from the grading list
   size:
     grade: soft
-    basis: r = .157 [.126, .188] (rc .196) lies inside [0.05, 0.30]. I2 is 65%, ages are pooled 5-42, and expectations include
+    basis: r = sealed [sealed, sealed] (rc sealed) lies inside [sealed, sealed]. I2 is sealed, ages are pooled 5-42, and expectations include
       non-academic tasks (golf putting).
     read_level: ABSTRACT
     source_locator: Burnette et al. 2013, abstract; Table 2 per list
 AT3_quit:
   dir:
     grade: soft
-    basis: r = -.238 for helpless-oriented strategies (abstract), CI [-.293, -.182] per list. The CI excludes 0, but ages
-      are pooled 5-42 and 32% of studies are non-academic (e.g. weight management).
+    basis: r = sealed for helpless-oriented strategies (abstract), CI [sealed, sealed] per list. The CI excludes 0, but ages
+      are pooled 5-42 and sealed of studies are non-academic (e.g. weight management).
     read_level: ABSTRACT
     source_locator: Burnette et al. 2013, abstract; Table 2 per list
   size:
     grade: soft
-    basis: r = -.238 [-.293, -.182], rc -.323, both inside [-0.40, -0.10]. I2 is 85%, ages are pooled, and the domains are
+    basis: r = sealed [sealed, sealed], rc sealed, both inside [sealed, sealed]. I2 is sealed, ages are pooled, and the domains are
       mixed.
     read_level: ABSTRACT
     source_locator: Burnette et al. 2013, abstract; Table 2 per list
 AT4_r:
   dir:
     grade: hazy
-    basis: 'NULL: the band [0, inf) contains the no-effect value r = 0. The source itself is strong for children: r = .19,
-      95% CI [.16, .23], k 50, N 8,118 (adults .02 [-.005, .05]). Counterfactual: counting the clause would leave its verdict
-      decided by noise around 0 for a null model. Fix: put the band''s floor above 0.'
+    basis: 'NULL: the band [0, inf) contains the no-effect value r = sealed The source itself is strong for children: r = sealed,
+      sealed CI [sealed, sealed], k 50, N 8,118 (adults sealed [sealed, sealed]). Counterfactual: counting the clause would leave its verdict
+      decided by noise around 0 for a null model. Fix: put the band''s floor above sealed'
     read_level: FULL
     source_locator: Sisk et al. 2018, Meta-analysis 1 Results (age moderator, p. 555)
 AT5_d:
   dir:
     grade: soft
-    basis: 'Sisk MA2: d = 0.08, 95% CI [0.02, 0.14], p = .010, k 43; 37 of 43 effects are not individually significant. Yeager''s
-      pre-registered RCT: lower achievers B = 0.10 [0.04, 0.16]. The direction is positive, but the effect is small and sensitive
-      (the manipulation-check subset gives d 0.04 [-0.03, 0.10]).'
+    basis: 'Sisk MA2: d = sealed, sealed CI [sealed, sealed], p = sealed, k 43; 37 of 43 effects are not individually significant. Yeager''s
+      pre-registered RCT: lower achievers B = sealed [sealed, sealed]. The direction is positive, but the effect is small and sensitive
+      (the manipulation-check subset gives d sealed [sealed, sealed]).'
     read_level: FULL
     source_locator: Sisk et al. 2018 MA2 Results; Yeager et al. 2019 (PMC6786290) main text
   size:
     grade: hazy
-    basis: 'NULL: the band [-0.02, 0.15] contains 0, so a null-effect world passes. The source values (d 0.08 [0.02, 0.14];
-      Yeager standardised 0.11 lower, 0.01 higher) would sit inside if counted.'
+    basis: 'NULL: the band [sealed, sealed] contains 0, so a null-effect world passes. The source values (d sealed [sealed, sealed];
+      Yeager standardised sealed lower, sealed higher) would sit inside if counted.'
     read_level: FULL
     source_locator: Sisk et al. 2018 MA2; Yeager et al. 2019
   interaction:
     grade: soft
-    basis: Yeager's pre-registered interaction is B = 0.09 [0.01, 0.17], p = .034, n 12,490 (lower 0.10 vs higher 0.01 grade
-      points). Sisk's academic-risk moderator is not significant, Q(2) = 2.18, p = .335 (high-risk d .19 [.02, .36]), though
-      SES moderates (low SES d .34 [.07, .62]). The direction is consistent; the evidence is one strong trial.
+    basis: Yeager's pre-registered interaction is B = sealed [sealed, sealed], p = sealed, n 12,490 (lower sealed vs higher sealed grade
+      points). Sisk's academic-risk moderator is not significant, Q(2) = sealed, p = sealed (high-risk d sealed [sealed, sealed]), though
+      SES moderates (low SES d sealed [sealed, sealed]). The direction is consistent; the evidence is one strong trial.
     read_level: FULL
     source_locator: Yeager et al. 2019 main text; Sisk et al. 2018 MA2 moderators
 B1_test:
   dir:
     grade: firm
     basis: '82 correlational studies of secondary students; the abstract reports ''a small positive correlation with academic
-      achievement'', similar across grade levels. Per the list''s Table 2: r = .18 [.15, .21], 54 studies; middle school .19.'
+      achievement'', similar across grade levels. Per the list''s Table 2: r = sealed [sealed, sealed], 54 studies; middle school sealed.'
     read_level: ABSTRACT
     source_locator: Korpershoek et al. 2020, abstract (full text blocked); Table 2/6 values per list
   size:
     grade: firm
-    basis: r = .18 [.15, .21] (grades .18 [.16, .20]; standardised tests .12 [.06, .19]; trim-and-fill .215) lies inside [0.05,
-      0.30], and a null world (r 0) fails. Ages are secondary, grades 6/7-12.
+    basis: r = sealed [sealed, sealed] (grades sealed [sealed, sealed]; standardised tests sealed [sealed, sealed]; trim-and-fill sealed) lies inside [sealed,
+      sealed], and a null world (r 0) fails. Ages are secondary, grades 6/7-sealed
     read_level: ABSTRACT
     source_locator: Korpershoek et al. 2020, abstract; Tables 2-3 per list
 D1_interactivity:
   dir:
     grade: hazy
-    basis: 'ID: interactivity was rated by two LLM families with no human reference (rater Spearman .81). CI0/NULL: coefficient
-      +0.077 [0.006, 0.145], with its lower bound near 0, and the band [0, 0.15] contains 0.'
+    basis: 'ID: interactivity was rated by two LLM families with no human reference (rater Spearman sealed). CI0/NULL: coefficient
+      sealed [sealed, sealed], with its lower bound near 0, and the band [0, sealed] contains sealed'
     read_level: SECONDARY
     source_locator: Programme study xes_sources result, as quoted in the grading list (repo not opened, by rule)
   size:
     grade: hazy
-    basis: 'ID: a model-coded construct with no human reference. NULL: the band [0, 0.15] includes the no-effect value. Single
+    basis: 'ID: a model-coded construct with no human reference. NULL: the band [0, sealed] includes the no-effect value. Single
       in-sample ridge fit.'
     read_level: SECONDARY
-    source_locator: xes-sources-result.json interactivity +0.077 [0.006, 0.145], per list
+    source_locator: xes-sources-result.json interactivity sealed [sealed, sealed], per list
 D1_trap:
   dir:
     grade: hazy
-    basis: 'ID: the misconception rating is model-coded (two LLM families, Spearman .63), with no human reference. The coefficient
-      +0.218 [0.183, 0.254] is precise, but the construct is unvalidated.'
+    basis: 'ID: the misconception rating is model-coded (two LLM families, Spearman sealed), with no human reference. The coefficient
+      sealed [sealed, sealed] is precise, but the construct is unvalidated.'
     read_level: SECONDARY
     source_locator: xes-sources-result.json misconception, per list
   size:
@@ -106,134 +106,134 @@ D1_trap:
     basis: 'ID as for dir: the size is in logits per SD of an unvalidated model rating. One corpus, an in-sample ridge, and
       17 correlated controls.'
     read_level: SECONDARY
-    source_locator: xes-sources-result.json misconception +0.218 [0.183, 0.254], per list
+    source_locator: xes-sources-result.json misconception sealed [sealed, sealed], per list
 G2_partial:
   dir:
     grade: soft
-    basis: 'Baker 2004: gaming with post-test r = -0.38, F(1,68) = 11.82; controlling pre-test and general achievement, partial
-      = -0.34, F(1,59) = 7.73, p < .01, n 70, ages ~12-14. Pardos 2014 replicates the zero-order sign (r = -0.25, t(760) =
-      -8.71), but gaming was dropped from the regression with performance in the last step (Table 9 note), so the controlled
+    basis: 'Baker 2004: gaming with post-test r = sealed, F(1,68) = sealed; controlling pre-test and general achievement, partial
+      = sealed, F(1,59) = sealed, p < sealed, n 70, ages ~12-sealed Pardos 2014 replicates the zero-order sign (r = sealed, t(760) =
+      sealed), but gaming was dropped from the regression with performance in the last step (Table 9 note), so the controlled
       replication is weak.'
     read_level: FULL
     source_locator: Baker et al. 2004, Results p. 3; Pardos et al. 2014, Results and Table 9 note
   size:
     grade: hazy
-    basis: 'N: the band [-0.55, -0.09] is essentially one study''s Fisher CI around a partial of -0.34 (n 70; 5 classrooms;
+    basis: 'N: the band [sealed, sealed] is essentially one study''s Fisher CI around a partial of sealed (n 70; 5 classrooms;
       gaming from ~8 observations per student). Pardos gives no comparable controlled partial.'
     read_level: FULL
     source_locator: Baker et al. 2004 p. 3; Pardos et al. 2014 Table 9
 G3_pap:
   no-effect:
     grade: hazy
-    basis: 'ID/N: single questionnaire items, not goal scales; gaming is from detectors. Cognitive Tutor r = -0.03 and -0.06
-      (n ~102), whose 95% CI (about +/-.19) is wider than the band |r| <= .1. In ASSISTments one item has r = .10 (p = .09)
+    basis: 'ID/N: single questionnaire items, not goal scales; gaming is from detectors. Cognitive Tutor r = sealed and sealed
+      (n ~102), whose sealed CI (about +/sealed) is wider than the band |r| <= sealed. In ASSISTments one item has r = sealed (p = sealed)
       and four are unprinted. Equivalence is not shown.'
     read_level: SECONDARY
     source_locator: Baker et al. 2008 pp. 207-208, as quoted in the grading list (not fetched)
 G4_map:
   dir:
     grade: firm
-    basis: 'r = -.169, 95% CI [-.204, -.133], 50 effect sizes from 24 studies, 47 of 50 negative; secondary -.213 [-.253,
-      -.172] (21 ES). The mostly self-report dishonesty matches the construct. Primary stratum: only 2 ES (-.019).'
+    basis: 'r = sealed, sealed CI [sealed, sealed], 50 effect sizes from 24 studies, 47 of 50 negative; secondary sealed [sealed,
+      sealed] (21 ES). The mostly self-report dishonesty matches the construct. Primary stratum: only 2 ES (sealed).'
     read_level: FULL
     source_locator: Fritz et al. 2023, Table 4 (p. 18) and Table 5 (p. 24)
   size:
     grade: soft
-    basis: The pooled -.169 and the secondary -.213 are both inside [-0.28, -0.06]. The 95% PI is [-.354, .030], and the primary-school
-      value (-.019, 2 ES) falls outside, so the size holds for secondary and tertiary students only.
+    basis: The pooled sealed and the secondary sealed are both inside [sealed, sealed]. The sealed PI is [sealed, sealed], and the primary-school
+      value (sealed, 2 ES) falls outside, so the size holds for secondary and tertiary students only.
     read_level: FULL
     source_locator: Fritz et al. 2023, Tables 4-5
 G4_skip:
   dir:
     grade: soft
-    basis: Random-effects r = -.23, p < .001, 36 field studies, 49 ES, N 25,550; range -.46 to .02. No CI was read, and ages
+    basis: Random-effects r = sealed, p < sealed, 36 field studies, 49 ES, N 25,550; range sealed to sealed. No CI was read, and ages
       are pooled elementary to university (school type moderates).
     read_level: ABSTRACT
     source_locator: Schwinger et al. 2014, abstract (OpenAlex)
   size:
     grade: soft
-    basis: r = -.23 lies inside [-0.35, -0.10], but the per-level values were not read and the scale type and reliability
+    basis: r = sealed lies inside [sealed, sealed], but the per-level values were not read and the scale type and reliability
       moderate considerably. Whether the correlations were disattenuated is unknown.
     read_level: ABSTRACT
     source_locator: Schwinger et al. 2014, abstract
 G4_wa:
   dir:
     grade: hazy
-    basis: 'N: r = .190, 95% CI [.015, .354], from only 6 effect sizes in 3 studies; the PI is [-.246, .562] and I2 is 87.7%.
+    basis: 'N: r = sealed, sealed CI [sealed, sealed], from only 6 effect sizes in 3 studies; the PI is [sealed, sealed] and I2 is sealed.
       The authors call findings ''tentative ... (e.g., on mastery-avoidance and work-avoidance goals stemming from three studies
       each)''.'
     read_level: FULL
     source_locator: Fritz et al. 2023, Table 4 p. 18; Limitations
   size:
     grade: hazy
-    basis: 'N: the CI [.015, .354] is wider than the band [0.08, 0.30], from 3 studies, and the educational level of those
+    basis: 'N: the CI [sealed, sealed] is wider than the band [sealed, sealed], from 3 studies, and the educational level of those
       studies is not given in the main text.'
     read_level: FULL
     source_locator: Fritz et al. 2023, Table 4
 H1_bottom_1101b:
   ordering:
     grade: hazy
-    basis: 'N/FORK: 42 pupils (Low 20, High 22), one study, P < .02. Eleven High learners with no or self-corrected errors
+    basis: 'N/FORK: 42 pupils (Low 20, High 22), one study, P < sealed. Eleven High learners with no or self-corrected errors
       were excluded from the rate. No open copy was found, and the values are only as quoted in the list.'
     read_level: SECONDARY
-    source_locator: Wood & Wood 1999 §2.2, §3.6 per grading list (Elsevier, not open)
+    source_locator: Wood & Wood 1999 §sealed, §sealed per grading list (Elsevier, not open)
   size:
     grade: hazy
-    basis: 'N: the Low-group mean rate is .11 from 20 pupils in one study, with no SE printed. The band [0.05, 0.20] is set
+    basis: 'N: the Low-group mean rate is sealed from 20 pupils in one study, with no SE printed. The band [sealed, sealed] is set
       around a single small-sample mean.'
     read_level: SECONDARY
     source_locator: Wood & Wood 1999 per list
 H1_top_1101b:
   size:
     grade: hazy
-    basis: 'N/FORK: the High-group rate .27 comes from about 11 analysable pupils (11 of 22 excluded), one study, with no
+    basis: 'N/FORK: the High-group rate sealed comes from about 11 analysable pupils (11 of 22 excluded), one study, with no
       SE.'
     read_level: SECONDARY
     source_locator: Wood & Wood 1999 per list
 IL1_d1:
   dir:
     grade: firm
-    basis: 'Grade 7, n 126, three months of classroom practice. Interleaved beats blocked: F(1,124) = 24.43, p < .001, partial
-      eta2 .165. At 1 day d = 0.42, 95% CI [0.07, 0.77]; at 30 days d = 0.79 [0.43, 1.15]. Consistent with the math-task meta-analytic
-      g .34 [.11, .57] (list).'
+    basis: 'Grade 7, n 126, three months of classroom practice. Interleaved beats blocked: F(1,124) = sealed, p < sealed, partial
+      eta2 sealed. At 1 day d = sealed, sealed CI [sealed, sealed]; at 30 days d = sealed [sealed, sealed]. Consistent with the math-task meta-analytic
+      g sealed [sealed, sealed] (list).'
     read_level: FULL
     source_locator: Rohrer et al. 2015, Results (ERIC copy)
   size:
     grade: soft
-    basis: At 1 day d = 0.42 with CI [0.07, 0.77], wider than the band [0.2, 0.7]. One school; the SD denominator in the within-student
+    basis: At 1 day d = sealed with CI [sealed, sealed], wider than the band [sealed, sealed]. One school; the SD denominator in the within-student
       contrast is not stated. The direction is secure; the magnitude is imprecise.
     read_level: FULL
     source_locator: Rohrer et al. 2015, Results
   interaction:
     grade: hazy
     basis: 'CI0: ''the interaction between practice schedule and test delay was not statistically significant, F(1, 124) =
-      2.84, p = .09''. A d of 0.42 vs 0.79 alone does not establish growth with delay.'
+      sealed, p = sealed''. A d of sealed vs sealed alone does not establish growth with delay.'
     read_level: FULL
     source_locator: Rohrer et al. 2015, Results
 KPa_intuitive:
   size:
     grade: hazy
-    basis: 'N/AGE: one item in one university class (N ~28 per list). 54% correct and 36% chose ''cable force greater than
-      gravity'', so .78 of errors (derived, not printed) are intuitive. Single item, first-semester engineering students.'
+    basis: 'N/AGE: one item in one university class (N ~28 per list). sealed correct and sealed chose ''cable force greater than
+      gravity'', so sealed of errors (derived, not printed) are intuitive. Single item, first-semester engineering students.'
     read_level: SECONDARY
     source_locator: Bao & Redish preprint arXiv physics/0207069 pp. 5-6 (reporting Steinberg & Sabella 1997)
 KPg_gap:
   size:
     grade: hazy
     basis: 'QUAL: the source reports that subjects ''changed answers systematically based on these features'' from qualitative
-      interview coding (30 interviewees). It prints no agreement quantity, so the >= .15 gap is not in the source.'
+      interview coding (30 interviewees). It prints no agreement quantity, so the >= sealed gap is not in the source.'
     read_level: ABSTRACT
     source_locator: diSessa et al. 2004, abstract
 LA_diff:
   dir:
     grade: soft
-    basis: 'CE is easier: overall d_av = -0.65 [-0.78, -0.53], 81 studies, 303 ES. Stem-equivalent d = -0.52 (k 242), with
-      no interval read for that subset. G_q is negative in every age group (11-14: -0.45, k 72).'
+    basis: 'CE is easier: overall d_av = sealed [sealed, sealed], 81 studies, 303 ES. Stem-equivalent d = sealed (k 242), with
+      no interval read for that subset. G_q is negative in every age group (11-14: sealed, k 72).'
     read_level: FULL
     source_locator: Breuer et al. 2023, Table 2, Table 3 (stem-equivalency), Table 6 (PMC10154931)
   size:
     grade: soft
-    basis: Stem-equivalent -0.52 sits in [0.27, 0.77] in magnitude; ages 6-10 -0.46 and 11-14 -0.45. No CI was read for the
+    basis: Stem-equivalent sealed sits in [sealed, sealed] in magnitude; ages 6-10 sealed and 11-14 sealed. No CI was read for the
       subset, and ages and domains are pooled.
     read_level: FULL
     source_locator: Breuer et al. 2023, Tables 3 and 6
@@ -247,8 +247,8 @@ LA_r:
 LC_rho:
   no-effect:
     grade: hazy
-    basis: 'AGE/N: one upper-level undergraduate physiology course, 300 items. rho = -0.09, P = 0.14; an approximate 95% CI
-      of [-.20, .02] reaches the band edge, so equivalence within |rho| <= .2 is borderline. The cognitive-level labels are
+    basis: 'AGE/N: one upper-level undergraduate physiology course, 300 items. rho = sealed, P = sealed; an approximate sealed CI
+      of [sealed, sealed] reaches the band edge, so equivalence within |rho| <= sealed is borderline. The cognitive-level labels are
       faculty-assigned and have no reliability.'
     read_level: ABSTRACT
     source_locator: Kibble & Johnson 2011, abstract
@@ -269,8 +269,8 @@ LF_rt:
 M4_density:
   size:
     grade: hazy
-    basis: 'N: ''The density in classrooms ranged from .03 to .29, with an average of .12 (SD = .04)'', from 54 classrooms
-      in one Dutch school (1,144 students, M age 13.1). One school and one wave; density depends on the unlimited-nomination
+    basis: 'N: ''The density in classrooms ranged from sealed to sealed, with an average of sealed (SD = sealed)'', from 54 classrooms
+      in one Dutch school (1,144 students, M age sealed). One school and one wave; density depends on the unlimited-nomination
       question. The 2016 paper is the same sample.'
     read_level: FULL
     source_locator: van Rijsewijk et al. 2018, Results and Table 1
@@ -278,24 +278,24 @@ N2_bottom:
   dir:
     grade: hazy
     basis: 'QUAL/NULL: the abstract says only that ''poor performing students improved slightly''; no quantity or interval
-      was read. The band [-0.05, inf) contains 0 and small declines. Natural experiment in one setting.'
+      was read. The band [sealed, inf) contains 0 and small declines. Natural experiment in one setting.'
     read_level: ABSTRACT
     source_locator: Bursztyn & Jensen 2015, abstract
 NWa_r:
   dir:
     grade: soft
-    basis: Kim r = .174, 95% CI [.165, .183] (21 studies, 45,880 participants). Gerwig r = .25 [.21, .30] corrected (112 studies).
+    basis: Kim r = sealed, sealed CI [sealed, sealed] (21 studies, 45,880 participants). Gerwig r = sealed [sealed, sealed] corrected (112 studies).
       The direction is secure, but ages are pooled (Gerwig 4-73, mean 20) and the age moderator is positive, so children are
       weaker.
     read_level: FULL
-    source_locator: Gerwig et al. 2021 (PMC8167550) §4.1 and age moderator; Kim 2005 abstract
+    source_locator: Gerwig et al. 2021 (PMC8167550) §sealed and age moderator; Kim 2005 abstract
   size:
     grade: soft
-    basis: The band [0.15, 0.35] spans Kim's observed .174 and Gerwig's disattenuated .25, mixing observed and latent metrics.
-      Gerwig's age slope (Fisher z +.10 per 10 years) puts school-age samples near the band floor. Pre-2005 uncorrected r
-      = .19 [.14, .23].
+    basis: The band [sealed, sealed] spans Kim's observed sealed and Gerwig's disattenuated sealed, mixing observed and latent metrics.
+      Gerwig's age slope (Fisher z sealed per 10 years) puts school-age samples near the band floor. Pre-2005 uncorrected r
+      = sealed [sealed, sealed].
     read_level: FULL
-    source_locator: Gerwig et al. 2021 §4.1, §4.3.11; Kim 2005 abstract
+    source_locator: Gerwig et al. 2021 §sealed, §4.3.11; Kim 2005 abstract
 P10_spurt:
   dir:
     grade: hazy
@@ -307,7 +307,7 @@ P10_var_ratio:
   dir:
     grade: hazy
     basis: 'QUAL: ''increased variability of responses during transitional periods'' is a qualitative criterion with no ratio
-      defined. The band floor of 1.15 is not in the source.'
+      defined. The band floor of sealed is not in the source.'
     read_level: ABSTRACT
     source_locator: van der Maas & Molenaar 1992, abstract
 P1_gain_1101b:
@@ -318,55 +318,55 @@ P1_gain_1101b:
     source_locator: graph-state README M1 table; filter-recheck GS1, as quoted in the grading list (repo not opened, by rule)
   size:
     grade: firm
-    basis: All three CIs lie within [0.02, 0.10], and a no-gain world (0) fails the band.
+    basis: All three CIs lie within [sealed, sealed], and a no-gain world (0) fails the band.
     read_level: SECONDARY
     source_locator: graph-state README M1 per list
 P1_share_1101b:
   size:
     grade: firm
-    basis: 'C2g share of the C2 gain, three corpora and fixed ranks, inside [0.85, 1.05] (figures of the learner-state analysis, not quoted here). Internal.'
+    basis: 'C2g share of the C2 gain, three corpora and fixed ranks, inside [sealed, sealed] (figures of the learner-state analysis, not quoted here). Internal.'
     read_level: SECONDARY
     source_locator: filter-recheck README row GS2, per list
 P7_level_ratio:
   size:
     grade: hazy
-    basis: 'FORK: ASSISTments was dropped from the band (grey-box ratio .06; M3 .65). No interval is printed on any ratio.
-      M3 ratios .70 (XES), .77 (Eedi) and grey-box .59, .63 come from different estimators, and the staleness bins mix who
+    basis: 'FORK: ASSISTments was dropped from the band (grey-box ratio sealed; M3 sealed). No interval is printed on any ratio.
+      M3 ratios sealed (XES), sealed (Eedi) and grey-box sealed, sealed come from different estimators, and the staleness bins mix who
       returns.'
     read_level: SECONDARY
     source_locator: graph-state README M3; grey-box H1 §1d, per list
 P3_d10:
   no-effect:
     grade: contested
-    basis: 'The sources disagree. Pooled chess transfer is 0.34 [0.24, 0.44] (2017 Table 1; 2016 g = 0.338, maths 0.382),
-      which excludes the band |d| <= .1. The near-zero reading rests on ''only one study with an active control group (with
-      minimal effects: 0.10 SD)'' and on the observation that effects fall as design quality rises.'
+    basis: 'The sources disagree. Pooled chess transfer is sealed [sealed, sealed] (2017 Table 1; 2016 g = sealed, maths sealed),
+      which excludes the band |d| <= sealed. The near-zero reading rests on ''only one study with an active control group (with
+      minimal effects: sealed SD)'' and on the observation that effects fall as design quality rises.'
     read_level: FULL
     source_locator: Sala & Gobet 2017 (PMC5724589) Table 1 and text; Sala & Gobet 2016 abstract
 P4_expert:
   dir:
     grade: soft
-    basis: '''High prior knowledge learners learn better from low-assistance instruction (d = -0.428)'', from 60 experiments
+    basis: '''High prior knowledge learners learn better from low-assistance instruction (d = sealed)'', from 60 experiments
       and 176 ES. No CI was read. Educational status moderates: ''for younger students ... the evidence for effectiveness
       is less clear''.'
     read_level: ABSTRACT
     source_locator: Tetzlaff et al. 2025, abstract
   size:
     grade: soft
-    basis: d = -0.428 lies inside [-0.8, -0.1], but no CI was read. Ages are pooled, mostly secondary and higher education;
-      the list gives the primary stratum (2 studies) as -0.26.
+    basis: d = sealed lies inside [sealed, sealed], but no CI was read. Ages are pooled, mostly secondary and higher education;
+      the list gives the primary stratum (2 studies) as sealed.
     read_level: ABSTRACT
     source_locator: Tetzlaff et al. 2025, abstract
 P4_novice:
   dir:
     grade: soft
-    basis: '''Low prior knowledge learners learn better from high-assistance instruction (d = 0.505)''. No CI was read; ages
-      are pooled, and younger students'' evidence is ''less clear'' (primary stratum -0.29 per list, the opposite sign).'
+    basis: '''Low prior knowledge learners learn better from high-assistance instruction (d = sealed)''. No CI was read; ages
+      are pooled, and younger students'' evidence is ''less clear'' (primary stratum sealed per list, the opposite sign).'
     read_level: ABSTRACT
     source_locator: Tetzlaff et al. 2025, abstract
   interaction:
     grade: soft
-    basis: The reversal (+0.505 novices vs -0.428 experts) is the meta-analysis's estimand across 60 ATI experiments; the
+    basis: The reversal (sealed novices vs sealed experts) is the meta-analysis's estimand across 60 ATI experiments; the
       authors call it 'robust across a wide variety of contexts' but 'not symmetrical'. It is not secure for primary-age learners.
     read_level: ABSTRACT
     source_locator: Tetzlaff et al. 2025, abstract
@@ -374,74 +374,74 @@ P8_pre_gain:
   dir:
     grade: hazy
     basis: 'NULL: a negative pretest-absolute-gain correlation is produced by regression to the mean and test error alone.
-      The source''s rAG is -.263 [-.370, -.149] (list); its registered rNG is -.059 [-.150, .034], whose CI includes 0.'
+      The source''s rAG is sealed [sealed, sealed] (list); its registered rNG is sealed [sealed, sealed], whose CI includes sealed'
     read_level: ABSTRACT
     source_locator: Simonsmeier et al. 2022, abstract (rNG); rAG per list
   size:
     grade: hazy
-    basis: 'NULL/ID: the band [-0.25, 0.10] contains 0. It matches rNG (-.059) rather than the clause''s absolute gain: rAG
-      -.263 lies outside the band. The PI for rNG is [-.688, .621].'
+    basis: 'NULL/ID: the band [sealed, sealed] contains sealed It matches rNG (sealed) rather than the clause''s absolute gain: rAG
+      sealed lies outside the band. The PI for rNG is [sealed, sealed].'
     read_level: ABSTRACT
     source_locator: Simonsmeier et al. 2022, abstract; Table 2 per list
 P8_pre_post:
   size:
     grade: firm
-    basis: 'Fall-spring Math test-retest r, grades 3-8: .85, .87, .89, .87, .88, .85 (N 600,893-813,405 per grade); exactly
-      the band [0.85, 0.89]. The estimand is specific to an adaptive RIT scale with marginal reliability .95+.'
+    basis: 'Fall-spring Math test-retest r, grades 3-8: sealed, sealed, sealed, sealed, sealed, sealed (N 600,893-813,405 per grade); exactly
+      the band [sealed, sealed]. The estimand is specific to an adaptive RIT scale with marginal reliability sealed+.'
     read_level: FULL
-    source_locator: NWEA MAP Growth Technical Report 2025, §7.6, Table 7.10 p. 76
+    source_locator: NWEA MAP Growth Technical Report 2025, §sealed, Table sealed p. 76
 RF1_d:
   dir:
     grade: firm
-    basis: 'g = 0.41, 95% CI [0.30, 0.51], k 44, n 3,869; random assignment in 39 (g .37 [.26, .48]); trim-and-fill .28 [.16,
-      .39]. The school-age strata are positive: middle .71 [.39, 1.04] and secondary .49 [.10, .88].'
+    basis: 'g = sealed, sealed CI [sealed, sealed], k 44, n 3,869; random assignment in 39 (g sealed [sealed, sealed]); trim-and-fill sealed [sealed,
+      sealed]. The school-age strata are positive: middle sealed [sealed, sealed] and secondary sealed [sealed, sealed].'
     read_level: FULL
     source_locator: Schroeder & Kucera 2022 (PMC8784251), Results and Table 3
   size:
     grade: soft
-    basis: 'Pooled .41 lies inside [0.2, 0.6], but 30 of 44 comparisons are post-secondary. The school strata are larger and
-      small-k: K-5 .57 (k 2), 6-8 .71 (k 4), outside the band ceiling. Age Q_between 6.60, p = .25.'
+    basis: 'Pooled sealed lies inside [sealed, sealed], but 30 of 44 comparisons are post-secondary. The school strata are larger and
+      small-k: K-5 sealed (k 2), 6-8 sealed (k 4), outside the band ceiling. Age Q_between sealed, p = sealed.'
     read_level: FULL
     source_locator: Schroeder & Kucera 2022, Table 3
 TF_ratio:
   dir:
     grade: hazy
-    basis: 'AGE/N: 128 undergraduates in one experiment with a researcher-made negotiation case. 48% vs 19% transfer, chi2(1,
-      N = 128) = 11.85, p < .01; the effect also holds in Exp. 3.'
+    basis: 'AGE/N: 128 undergraduates in one experiment with a researcher-made negotiation case. sealed vs sealed transfer, chi2(1,
+      N = 128) = sealed, p < sealed; the effect also holds in Exp. sealed'
     read_level: FULL
     source_locator: Gentner et al. 2003, Exp. 2 Results and Table 3
   size:
     grade: hazy
-    basis: 'N/AGE: the ratio 31/64 vs 12/64 = 2.58 is derived; its approximate 95% CI of [1.5, 4.6] is wider than the band
-      [1.8, 3.0]. One undergraduate sample.'
+    basis: 'N/AGE: the ratio 31/64 vs 12/64 = sealed is derived; its approximate sealed CI of [sealed, sealed] is wider than the band
+      [sealed, sealed]. One undergraduate sample.'
     read_level: FULL
     source_locator: Gentner et al. 2003, Table 3 counts
 TG_routine:
   no-effect:
     grade: hazy
     basis: 'ID/N: the abstract says ''Both groups exhibited equal proficiency at using the formulas on word problems'', but
-      no test statistic or interval was read. The list''s Exp. 1 shows 70.1% vs 75.2% (a 5-point gap near the |diff| <= .08
-      edge); the word problems are researcher-made, Grade 8.'
+      no test statistic or interval was read. The list''s Exp. 1 shows sealed vs sealed (a 5-point gap near the |diff| <= sealed
+      edge); the word problems are researcher-made, Grade sealed'
     read_level: ABSTRACT
     source_locator: Schwartz et al. 2011, abstract; percentages per list
 TK_trap:
   dir:
     grade: hazy
     basis: 'QUAL/NULL/ID: the abstract says teachers who identify the misconception had ''larger classroom gains, much larger'',
-      but no metric or interval was read. Teacher knowledge is observed, not assigned (181 teachers). The band floor of 1e-9
+      but no metric or interval was read. Teacher knowledge is observed, not assigned (181 teachers). The band floor of sealed
       lets a null world pass about half the time.'
     read_level: ABSTRACT
     source_locator: Sadler et al. 2013, abstract
 Z3_increase:
   dir:
     grade: firm
-    basis: 'MCAS correlation, lean vs mixed: .733 -> .841 (2004-05, n 391) and .784 -> .853 (2005-06, n 616). The assistance
-      and mixed models are ''reliably better than the lean model (p < .001)''. Two cohorts, grade 8.'
+    basis: 'MCAS correlation, lean vs mixed: sealed -> sealed (2004-05, n 391) and sealed -> sealed (2005-06, n 616). The assistance
+      and mixed models are ''reliably better than the lean model (p < sealed)''. Two cohorts, grade sealed'
     read_level: FULL
     source_locator: Feng et al. 2009, Tables 2 and 6 and text (figshare preprint)
   size:
     grade: soft
-    basis: 'The increases are .108 and .069, inside [0.03, 0.15], but in-sample: the mixed model has 5-6 predictors against
+    basis: 'The increases are sealed and sealed, inside [sealed, sealed], but in-sample: the mixed model has 5-6 predictors against
       1, and no interval is printed on the increase.'
     read_level: FULL
     source_locator: Feng et al. 2009, Tables 2 and 6

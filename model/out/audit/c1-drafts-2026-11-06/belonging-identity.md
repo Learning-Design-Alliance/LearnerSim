@@ -18,7 +18,7 @@ could be re-registered.
   l.1781; `weekly_belonging()` l.2280–2301; constants l.559–562); `targets.yaml` entries B1_test and G4_skip (band,
   source, estimand, harness statistic and declared mismatches only); `DATASETS.md` (what is on hand).
 - **Model output seen incidentally, not used:** the record's `harness_note` and `rung_evidence` carry the rig-1 values
-  for B1_test (isolated .287, null .020, integrated .357) and the record's `performance` block says which patterns fail.
+  for B1_test (isolated [sealed], null [sealed], integrated [sealed]) and the record's `performance` block says which patterns fail.
   These were on the screen when the record was read. No threshold below was set from them; every threshold comes from a
   source or is labelled a judgement.
 
@@ -56,7 +56,7 @@ derived here (that would need the prior-predictive check of PLAYBOOK §5 step 3,
 
 **Observable.** r(self-reported belonging, achievement) across learners, and r(belonging, class-relative standing)
 where the data allow class standing to be computed.
-**Targets and data.** Existing: `B1_test` (Korpershoek et al. 2020, read FULL: achievement r = .18 [.15, .21], 54
+**Targets and data.** Existing: `B1_test` (Korpershoek et al. 2020, read FULL: achievement r = [sealed] [[sealed], [sealed]], 54
 studies; tests alone .12 [.06, .19]; middle school .19, high school .17; grades 6/7–12, OFF age). On hand: PISA 2022
 BELONG with maths plausible values (age 15). Registrable on-age: ECLS-K:2011 grade 5 school belonging with the spring
 grade-5 and grade-4 maths thetas (free public-use file, not on hand; `DATASETS.md`); TIMSS 2019 grade 4 sense of school

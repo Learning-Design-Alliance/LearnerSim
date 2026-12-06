@@ -66,13 +66,13 @@ Target registry (this change fitted nothing): counted none; reported, not counte
 | KP-g | 5 | 5 |  |
 | LF | 5 | 5 |  |
 | N1 | 5 | 5 |  |
-| N2 | 2 | 3 |  | N2_bottom edge-sitting, shift toward edge -0.1 SD;
+| N2 | 2 | 3 |  | N2_bottom edge-sitting, shift toward edge [sealed] SD;
 | NW-h | 5 | 5 |  |
 | NW-i | 2 | 4 |  | NWi_wicked edge-sitting, shift toward edge +0.3 SD;
 | P1 | 5 | 5 |  |
 | P11 | 5 | 5 |  |
 | P13 | 5 | 5 |  |
-| P5 | 2 | 5 |  | P5_rich_pt edge-sitting, shift toward edge -5.9 SD;
+| P5 | 2 | 5 |  | P5_rich_pt edge-sitting, shift toward edge [sealed] SD;
 | PH | 5 | 5 |  | PH_style_intrusive_r edge-sitting, shift toward edge -1.9 SD;
 | PS4 | 5 | 5 |  |
 | S1 | 5 | 5 |  |
@@ -81,8 +81,8 @@ Target registry (this change fitted nothing): counted none; reported, not counte
 | TK | 5 | 5 |  |
 
 graded scoring: harmed (vetoing) none; under the old rule none. Not counted (harm reported only): AT1 (fit-band), AT3 (fit-band), AT4 (fit-band), B1 (fit-band), D1 (report-only), G2 (report-only), G3 (report-only), G4 (report-only), H1 (report-only), IL1 (fit-band), KP-g (report-only), LA (fit-band), LC (report-only), LF (report-only), M4 (report-only), N2 (report-only), NW-a (fit-band), P1 (fit-band), P10 (report-only), P4 (fit-band), P7 (report-only), P8 (acceptance-reduced), RF1 (fit-band), TF (report-only), TG (report-only), TK (report-only), Z3 (fit-band).
-- counterfactual (not counted; provisional mapping: estimand.population_age, estimand.reliability): LF_rt LF_rt: ov1b -0.171 (5/5 in band -inf–0.0); null -0.179 (null passes: paired shift up on 5/5): **pass**
-- counterfactual (not counted; provisional mapping: estimand.reliability): IL1_d1 IL1_d1: ov1b +0.481 (5/5 in band 0.0–inf); null +0.359 (null passes: paired shift up on 5/5): **pass**
+- counterfactual (not counted; provisional mapping: estimand.population_age, estimand.reliability): LF_rt LF_rt: ov1b [sealed] (5/5 in band -inf–[sealed]); null [sealed] (null passes: paired shift up on 5/5): **pass**
+- counterfactual (not counted; provisional mapping: estimand.reliability): IL1_d1 IL1_d1: ov1b [sealed] (5/5 in band [sealed]–inf); null [sealed] (null passes: paired shift up on 5/5): **pass**
 
 GO margin (every counted row's pooled mean >= 1 between-seed SD inside its band): no row at the edge.
 
@@ -95,8 +95,8 @@ Seeds 72–76. Gated rule: harmed if, on any statistic its pass rule reads (band
 
 | Pattern | Base | Edge-sitting (base) | ov1b | ov1b shift (SD) | ov1b verdict |
 |---|---|---|---|---|---|
-| AT3 | 5/5 | — | 5/5 | AT3_beta +0.7 | ok |
-| AT4 | 5/5 | — | 5/5 | AT4_r +1.2 | ok |
+| AT3 | 5/5 | — | 5/5 | AT3_beta [sealed] | ok |
+| AT4 | 5/5 | — | 5/5 | AT4_r [sealed] | ok |
 | B2r | 5/5 | — | 5/5 | B2r_peer +0.6 | ok |
 | C4 | 5/5 | — | 0/5 | C4S_bottom +9.2 (large move: reviewer looks; report only) | harmed (gate); not credited: no veto |
 | EE1 | 5/5 | — | 5/5 | EE1_top_over_bottom +5.0 (large move: reviewer looks; report only) | ok |
@@ -105,22 +105,22 @@ Seeds 72–76. Gated rule: harmed if, on any statistic its pass rule reads (band
 | G3 | 3/5 | G3_value@-0.35 | 5/5 | G3_value -4.4 (edge) | ok |
 | IL3 | 3/5 | — | 5/5 | IL3_high-IL3_low -0.5 | ok |
 | KP-b | 5/5 | — | 3/5 | KPbT_strong +2.6 | ok |
-| KP-g | 5/5 | — | 5/5 | KPg_gap -0.8 | ok |
-| LF | 5/5 | — | 5/5 | LF_rt +0.5 | ok |
+| KP-g | 5/5 | — | 5/5 | KPg_gap [sealed] | ok |
+| LF | 5/5 | — | 5/5 | LF_rt [sealed] | ok |
 | N1 | 5/5 | — | 5/5 | N1_low -0.1 | ok |
-| N2 | 2/5 | N2_bottom@-0.05 | 3/5 | N2_bottom -0.1 (edge) | ok |
+| N2 | 2/5 | N2_bottom@[sealed] | 3/5 | N2_bottom [sealed] (edge) | ok |
 | NW-h | 5/5 | — | 5/5 | NWh_wicked_late +0.2 | ok |
 | NW-i | 2/5 | NWi_wicked@1 | 4/5 | NWi_wicked +0.3 (edge) | ok |
-| P1 | 5/5 | — | 5/5 | P1_gain_1101b +5.9 (large move: reviewer looks; report only) | ok |
+| P1 | 5/5 | — | 5/5 | P1_gain_1101b [sealed] (large move: reviewer looks; report only) | ok |
 | P11 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | P13 | 5/5 | — | 5/5 | P13_summer_loss +4.1 | ok |
-| P5 | 2/5 | P5_rich_pt@0.45 | 5/5 | P5_rich_pt -5.9 (edge) | ok |
+| P5 | 2/5 | P5_rich_pt@[sealed] | 5/5 | P5_rich_pt [sealed] (edge) | ok |
 | PH | 5/5 | PH_style_intrusive_r@0 | 5/5 | PH_style_intrusive_r -1.9 (edge) | ok |
 | PS4 | 5/5 | — | 5/5 | PS4_other-PS4_helpless -0.8 | ok |
 | S1 | 5/5 | — | 5/5 | S1_harvesters +1.0 | ok |
-| TF | 5/5 | — | 5/5 | TF_ratio +0.0 | ok |
-| TG | 5/5 | — | 5/5 | TG_routine +0.5 | ok |
-| TK | 5/5 | — | 5/5 | TK_trap-TK_other -0.5 | ok |
+| TF | 5/5 | — | 5/5 | TF_ratio [sealed] | ok |
+| TG | 5/5 | — | 5/5 | TG_routine [sealed] | ok |
+| TK | 5/5 | — | 5/5 | TK_trap-TK_other [sealed] | ok |
 
 Near-null zero arms (PROCESS §10): none; compared by verdict.
 
@@ -129,20 +129,20 @@ Report-only (pooled means; not counted):
 | Statistic | ov1b-base | ov1b |
 |---|---|---|
 | LC_rho_cr_mid | +0.181 | +0.143 |
-| LF_rt | -0.179 | -0.171 |
-| IL1_d1 | +0.359 | +0.481 |
+| LF_rt | [sealed] | [sealed] |
+| IL1_d1 | [sealed] | [sealed] |
 | IL1_d30 | +0.348 | +0.459 |
-| P8_pre_gain | +0.279 | -0.131 |
-| Z3_increase | +0.014 | +0.021 |
+| P8_pre_gain | [sealed] | [sealed] |
+| Z3_increase | [sealed] | [sealed] |
 | V8E_r_value_pre_gc4 | +0.686 | +0.288 |
 | V8E_r_value_pre_exp | +0.714 | +0.299 |
 | V8E_ach_to_value | +0.101 | +0.103 |
-| AT3_quit | -0.168 | -0.153 |
-| AT5_d | +0.039 | +0.024 |
-| G4_map | -0.120 | -0.035 |
-| KPa_intuitive | +0.786 | +0.787 |
-| LA_r | +1.008 | +1.015 |
-| P3_d10 | -0.000 | +0.004 |
+| AT3_quit | [sealed] | [sealed] |
+| AT5_d | [sealed] | [sealed] |
+| G4_map | [sealed] | [sealed] |
+| KPa_intuitive | [sealed] | [sealed] |
+| LA_r | [sealed] | [sealed] |
+| P3_d10 | [sealed] | [sealed] |
 
 ## The overlay's keys on the simulator (registration s4b)
 
@@ -152,40 +152,40 @@ Report-only (pooled means; not counted):
 
 | key | read on | band | arm | per seed | in band | pooled | pass |
 |---|---|---|---|---|---|---|---|
-| LC_rho | LC_rho_cr_mid | [0, inf] | ov1b | +0.197 +0.052 +0.212 +0.089 +0.163 | 5/5 | +0.143 | pass |
-| LC_rho | LC_rho_cr_mid | [0, inf] | ov1b-base | +0.222 +0.125 +0.260 +0.109 +0.191 | 5/5 | +0.181 | pass |
-| LF_rt | LF_rt | [-inf, 0] | ov1b | -0.167 -0.170 -0.169 -0.175 -0.173 | 5/5 | -0.171 | pass |
-| LF_rt | LF_rt | [-inf, 0] | ov1b-base | -0.174 -0.174 -0.178 -0.183 -0.186 | 5/5 | -0.179 | pass |
-| IL1_d1 | IL1_d1 | [0, inf] | ov1b | +0.545 +0.483 +0.482 +0.447 +0.448 | 5/5 | +0.481 | pass |
-| IL1_d1 | IL1_d1 | [0.07, 0.77] (re-derived band (flight 1 applied it; not this overlay)) | ov1b | | 5/5 | +0.481 | (beside) |
-| IL1_d1 | IL1_d1 | [0, inf] | ov1b-base | +0.398 +0.346 +0.376 +0.348 +0.329 | 5/5 | +0.359 | pass |
-| IL1_d1 | IL1_d1 | [0.07, 0.77] (re-derived band (flight 1 applied it; not this overlay)) | ov1b-base | | 5/5 | +0.359 | (beside) |
+| LC_rho | LC_rho_cr_mid | [0, inf] | ov1b | [sealed] [sealed] [sealed] [sealed] [sealed] | 5/5 | +0.143 | pass |
+| LC_rho | LC_rho_cr_mid | [0, inf] | ov1b-base | [sealed] [sealed] [sealed] [sealed] [sealed] | 5/5 | +0.181 | pass |
+| LF_rt | LF_rt | [-inf, 0] | ov1b | [sealed] [sealed] [sealed] [sealed] [sealed] | 5/5 | [sealed] | pass |
+| LF_rt | LF_rt | [-inf, 0] | ov1b-base | [sealed] [sealed] [sealed] [sealed] [sealed] | 5/5 | [sealed] | pass |
+| IL1_d1 | IL1_d1 | [0, inf] | ov1b | [sealed] [sealed] [sealed] [sealed] [sealed] | 5/5 | [sealed] | pass |
+| IL1_d1 | IL1_d1 | [[sealed], [sealed]] (re-derived band (flight 1 applied it; not this overlay)) | ov1b | | 5/5 | +0.481 | (beside) |
+| IL1_d1 | IL1_d1 | [0, inf] | ov1b-base | [sealed] [sealed] [sealed] [sealed] [sealed] | 5/5 | [sealed] | pass |
+| IL1_d1 | IL1_d1 | [[sealed], [sealed]] (re-derived band (flight 1 applied it; not this overlay)) | ov1b-base | | 5/5 | +0.359 | (beside) |
 
 The base re-run is no null world for these clauses (it carries the same memory, latency and item-level mechanisms), so the pre-line reads each arm on its band; it is not a null-first test.
 
 **Fit bands (source-description, tuned use only: printed, never decide, PLAYBOOK 4.4):**
 
-- P8_pre_gain (read on P8_pre_gain) ov1b: pooled -0.131 in [-0.37, -0.149]: out (2/5 seeds)
-- P8_pre_gain (read on P8_pre_gain) ov1b-base: pooled +0.279 in [-0.37, -0.149]: out (0/5 seeds)
-- Z3_increase (read on Z3_increase) ov1b: pooled +0.021 in [0.013, 0.054]: in (5/5 seeds)
-- Z3_increase (read on Z3_increase) ov1b-base: pooled +0.014 in [0.013, 0.054]: in (2/5 seeds)
+- P8_pre_gain (read on P8_pre_gain) ov1b: pooled [sealed] in [[sealed], [sealed]]: out (2/5 seeds)
+- P8_pre_gain (read on P8_pre_gain) ov1b-base: pooled [sealed] in [[sealed], [sealed]]: out (0/5 seeds)
+- Z3_increase (read on Z3_increase) ov1b: pooled [sealed] in [[sealed], [sealed]]: in (5/5 seeds)
+- Z3_increase (read on Z3_increase) ov1b-base: pooled [sealed] in [[sealed], [sealed]]: in (2/5 seeds)
 - V8E_r_value_pre (read on V8E_r_value_pre_gc4) ov1b: pooled +0.288 in [0.168, 0.271]: out (2/5 seeds); off the overlay it read V8E_r_value_pre against [0.12, 0.3]: +0.292
 - V8E_ach_to_value (read on V8E_ach_to_value) ov1b: pooled +0.103 in [0.035, 0.094]: out (1/5 seeds); off the overlay it read V8E_ach_to_value against [0.09, 0.14]: +0.103
 
 **Report-only (printed, never decide):**
 
-- AT3_quit ov1b: pooled -0.153; counterfactual on its staged gate [-0.293, -0.182] once the harness is built: out
-- AT3_quit ov1b-base: pooled -0.168; counterfactual on its staged gate [-0.293, -0.182] once the harness is built: out
-- AT5_d ov1b: pooled +0.024; counterfactual on its staged gate [0.02, 0.14] once the harness is built: in
-- AT5_d ov1b-base: pooled +0.039; counterfactual on its staged gate [0.02, 0.14] once the harness is built: in
-- G4_map ov1b: pooled -0.035
-- G4_map ov1b-base: pooled -0.120
-- KPa_intuitive ov1b: pooled +0.787
-- KPa_intuitive ov1b-base: pooled +0.786
-- LA_r ov1b: pooled +1.015
-- LA_r ov1b-base: pooled +1.008
-- P3_d10 ov1b: pooled +0.004
-- P3_d10 ov1b-base: pooled -0.000
+- AT3_quit ov1b: pooled [sealed]; counterfactual on its staged gate [[sealed], [sealed]] once the harness is built: out
+- AT3_quit ov1b-base: pooled [sealed]; counterfactual on its staged gate [[sealed], [sealed]] once the harness is built: out
+- AT5_d ov1b: pooled [sealed]; counterfactual on its staged gate [[sealed], [sealed]] once the harness is built: in
+- AT5_d ov1b-base: pooled [sealed]; counterfactual on its staged gate [[sealed], [sealed]] once the harness is built: in
+- G4_map ov1b: pooled [sealed]
+- G4_map ov1b-base: pooled [sealed]
+- KPa_intuitive ov1b: pooled [sealed]
+- KPa_intuitive ov1b-base: pooled [sealed]
+- LA_r ov1b: pooled [sealed]
+- LA_r ov1b-base: pooled [sealed]
+- P3_d10 ov1b: pooled [sealed]
+- P3_d10 ov1b-base: pooled [sealed]
 
 **STAGED OVERLAY 1B (rig 3b; estimand-audit, value-harness; exact iAFM): APPLIED: integrity held; vetoing harm none; counted real tests under 0 of the overlay's keys; pre-held-out 3/3 pass on the candidate (LC_rho, LF_rt, IL1_d1; not counted); fit bands 1/4 in band on the candidate (not counted); report-only 6 printed.**
 

@@ -1,5 +1,5 @@
 # M1 stage-2 diagnosis (spent seeds, N 500; exploration, no counted statistic): why do memory-core changes that move
-# LA_diff / P2_achievement toward their bands push G3_value (corr(gaming, value), band -.35..-.12) toward -.35?
+# LA_diff / P2_achievement toward their bands push G3_value (corr(gaming, value), band [sealed]..-.12) toward -.35?
 # Gaming's start logit = base + disposition + GOAL_SCALE*(-GAME_VALUE*value + GAME_FRUST*(1 - yesterday's accuracy)
 # - GAME_PRIOR*prior_z). Per learner (maths, year 2, as G3 reads it): gaming rate, accuracy on non-gaming attempts,
 # value, end-of-year prior_z; their correlations, SDs and a joint OLS of gaming on the three drivers.

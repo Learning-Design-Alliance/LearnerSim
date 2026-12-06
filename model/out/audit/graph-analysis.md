@@ -69,12 +69,12 @@ Target statistics moved by an ablation whose mechanism is outside the statistic'
 - C4S_bottom (diagnostic) moved by option-elimination z -6.12; harness patterns.v7d_end
 - C4S_gap (diagnostic) moved by option-elimination z -12.96; harness patterns.v7d_end
 - C4S_top (diagnostic) moved by option-elimination z -36.96; harness patterns.v7d_end
-- P7_level_ratio (held-out) moved by effort-state z 3.92; harness patterns.p7_memory (patterns.py l.302-345; ratio at l.344)
-- TK_trap (held-out) moved by misconceptions z -9.38; harness patterns.tk_teacher (patterns.py l.786-803)
-- Z3_increase (held-out) moved by attribution-persistence z 4.3; harness patterns.z3_assistance (patterns.py l.508-519)
-- Z3_increase (held-out) moved by peer-help-networks z -3.13; harness patterns.z3_assistance (patterns.py l.508-519)
+- P7_level_ratio (held-out) moved by effort-state z [sealed]; harness patterns.p7_memory (patterns.py l.302-345; ratio at l.344)
+- TK_trap (held-out) moved by misconceptions z [sealed]; harness patterns.tk_teacher (patterns.py l.786-803)
+- Z3_increase (held-out) moved by attribution-persistence z [sealed]; harness patterns.z3_assistance (patterns.py l.508-519)
+- Z3_increase (held-out) moved by peer-help-networks z [sealed]; harness patterns.z3_assistance (patterns.py l.508-519)
 
-Checked: option-elimination's three statements (world.py 1639, 1643 in attempt(); 1961 in answer_kind()) write only the masks `pick` and `land`, which then select which entries of `miserr` are redrawn (`if pick.any(): miserr[pick] = ...`). subsystems.py loses that flow twice: a subscript slice is treated as index use, not value flow, and resolve().up() skips a glue statement's control dependence (`stmt` reads), so the guarded store does not carry the guard's producer. The mechanism therefore has no static out-edge, while its ablation moves KPa, TF_ratio, C4S and N1 by up to |z| 46. A static-graph gap (masked stores and guards through glue), not a hidden pathway in the model; the same gap can hide other mask-shaped flows.
+Checked: option-elimination's three statements (world.py 1639, 1643 in attempt(); 1961 in answer_kind()) write only the masks `pick` and `land`, which then select which entries of `miserr` are redrawn (`if pick.any(): miserr[pick] = ...`). subsystems.py loses that flow twice: a subscript slice is treated as index use, not value flow, and resolve().up() skips a glue statement's control dependence (`stmt` reads), so the guarded store does not carry the guard's producer. The mechanism therefore has no static out-edge, while its ablation moves KPa, TF_ratio, C4S and N1 by up to |z| [sealed] A static-graph gap (masked stores and guards through glue), not a hidden pathway in the model; the same gap can hide other mask-shaped flows.
 
 ## 5. Weakest-supported chains
 
@@ -82,47 +82,47 @@ Least supported direct input per held-out target: effort-state (28); age-develop
 
 | target | passing | chain | strength | weakest (support) | score |
 |---|---|---|---|---|---|
-| AT5_d | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| D1_interactivity | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| D1_trap | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| H1_bottom_1101b | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| H1_top_1101b | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| IAFM_delta | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| IAFM_delta_positive | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| IAFM_theta | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| IAFM_theta_below_mastery | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| IL1_d1 | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| LC_rho | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| LF_rt | yes | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| N2_bottom | yes | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| P10_spurt | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| P10_var_ratio | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| P1_gain_1101b | yes | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| P1_share_1101b | yes | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| P4_expert | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| P4_novice | no | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| TG_routine | yes | age-development > belonging-identity | 0.9565 | age-development (0.0179) | 0.9394 |
-| P8_pre_gain | no | goals-behaviour > attribution-persistence | 1.0 | attribution-persistence (0.0714) | 0.9286 |
-| KPa_intuitive | no | goals-behaviour > effort-state | 0.8696 | effort-state (0.0179) | 0.854 |
-| KPg_gap | yes | goals-behaviour > effort-state | 0.8696 | effort-state (0.0179) | 0.854 |
-| LA_diff | no | goals-behaviour > effort-state | 0.8696 | effort-state (0.0179) | 0.854 |
-| LA_r | no | goals-behaviour > effort-state | 0.8696 | effort-state (0.0179) | 0.854 |
-| M4_density | no | goals-behaviour > effort-state | 0.8696 | effort-state (0.0179) | 0.854 |
-| NWa_r | no | goals-behaviour > effort-state | 0.8696 | effort-state (0.0179) | 0.854 |
-| G2_partial | no | peer-help-networks > misconceptions | 0.7826 | peer-help-networks (0.0714) | 0.7267 |
-| G3_pap | yes | peer-help-networks > misconceptions | 0.7826 | peer-help-networks (0.0714) | 0.7267 |
-| G4_map | no | peer-help-networks > misconceptions | 0.7826 | peer-help-networks (0.0714) | 0.7267 |
-| G4_skip | no | peer-help-networks > misconceptions | 0.7826 | peer-help-networks (0.0714) | 0.7267 |
-| G4_wa | no | peer-help-networks > misconceptions | 0.7826 | peer-help-networks (0.0714) | 0.7267 |
-| RF1_d | no | peer-help-networks > misconceptions | 0.7826 | peer-help-networks (0.0714) | 0.7267 |
-| AT1_d | no | age-development > effort-state | 0.6522 | age-development (0.0179) | 0.6405 |
-| AT3_beta | yes | age-development > effort-state | 0.6522 | age-development (0.0179) | 0.6405 |
-| AT3_quit | yes | age-development > effort-state | 0.6522 | age-development (0.0179) | 0.6405 |
-| AT4_r | no | age-development > effort-state | 0.6522 | age-development (0.0179) | 0.6405 |
-| B1_test | no | task-class-rich-tasks > observation-measurement | 0.6522 | task-class-rich-tasks (0.0714) | 0.6056 |
-| P3_d10 | yes | task-class-rich-tasks > observation-measurement | 0.6522 | task-class-rich-tasks (0.0714) | 0.6056 |
-| P8_pre_post | no | task-class-rich-tasks > observation-measurement | 0.6522 | task-class-rich-tasks (0.0714) | 0.6056 |
-| TF_ratio | yes | help-seeking-gaming > transfer-span | 0.5652 | transfer-span (0.0714) | 0.5249 |
+| AT5_d | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| D1_interactivity | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| D1_trap | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| H1_bottom_1101b | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| H1_top_1101b | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| IAFM_delta | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| IAFM_delta_positive | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| IAFM_theta | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| IAFM_theta_below_mastery | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| IL1_d1 | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| LC_rho | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| LF_rt | yes | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| N2_bottom | yes | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| P10_spurt | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| P10_var_ratio | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| P1_gain_1101b | yes | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| P1_share_1101b | yes | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| P4_expert | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| P4_novice | no | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| TG_routine | yes | age-development > belonging-identity | [sealed] | age-development ([sealed]) | 0.9394 |
+| P8_pre_gain | no | goals-behaviour > attribution-persistence | [sealed] | attribution-persistence (0.0714) | 0.9286 |
+| KPa_intuitive | no | goals-behaviour > effort-state | [sealed] | effort-state ([sealed]) | [sealed] |
+| KPg_gap | yes | goals-behaviour > effort-state | [sealed] | effort-state ([sealed]) | [sealed] |
+| LA_diff | no | goals-behaviour > effort-state | [sealed] | effort-state ([sealed]) | [sealed] |
+| LA_r | no | goals-behaviour > effort-state | [sealed] | effort-state ([sealed]) | [sealed] |
+| M4_density | no | goals-behaviour > effort-state | [sealed] | effort-state ([sealed]) | [sealed] |
+| NWa_r | no | goals-behaviour > effort-state | [sealed] | effort-state ([sealed]) | [sealed] |
+| G2_partial | no | peer-help-networks > misconceptions | [sealed] | peer-help-networks ([sealed]) | 0.7267 |
+| G3_pap | yes | peer-help-networks > misconceptions | [sealed] | peer-help-networks ([sealed]) | 0.7267 |
+| G4_map | no | peer-help-networks > misconceptions | [sealed] | peer-help-networks ([sealed]) | 0.7267 |
+| G4_skip | no | peer-help-networks > misconceptions | [sealed] | peer-help-networks ([sealed]) | 0.7267 |
+| G4_wa | no | peer-help-networks > misconceptions | [sealed] | peer-help-networks ([sealed]) | 0.7267 |
+| RF1_d | no | peer-help-networks > misconceptions | [sealed] | peer-help-networks ([sealed]) | 0.7267 |
+| AT1_d | no | age-development > effort-state | [sealed] | age-development ([sealed]) | [sealed] |
+| AT3_beta | yes | age-development > effort-state | [sealed] | age-development ([sealed]) | [sealed] |
+| AT3_quit | yes | age-development > effort-state | [sealed] | age-development ([sealed]) | [sealed] |
+| AT4_r | no | age-development > effort-state | [sealed] | age-development ([sealed]) | [sealed] |
+| B1_test | no | task-class-rich-tasks > observation-measurement | [sealed] | task-class-rich-tasks (0.0714) | 0.6056 |
+| P3_d10 | yes | task-class-rich-tasks > observation-measurement | [sealed] | task-class-rich-tasks (0.0714) | 0.6056 |
+| P8_pre_post | no | task-class-rich-tasks > observation-measurement | [sealed] | task-class-rich-tasks (0.0714) | 0.6056 |
+| TF_ratio | yes | help-seeking-gaming > transfer-span | [sealed] | transfer-span ([sealed]) | 0.5249 |
 
 ## 6. Community stability
 

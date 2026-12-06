@@ -22,6 +22,7 @@ import numpy as np
 import facts as F
 import inspect
 import world as W
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 HERE = Path(__file__).parent
 SLOW = os.environ.get("SLOW") == "1"
@@ -716,8 +717,8 @@ class Harness1101B(unittest.TestCase):
         for k in old:
             self.assertEqual(new[k], old[k], k)
         # no specific coupling: the per-component model under-fits out of sample; the nested one returns the general
-        self.assertGreater(old["P1_share"], 1.1)
-        self.assertLess(new["P1_share_1101b"], 1.01)
+        self.assertGreater(old["P1_share"], _SB.lit("model/checks.py@719-1"))
+        self.assertLess(new["P1_share_1101b"], _SB.lit("model/checks.py@720-2"))
         self.assertEqual(len(new["P1_ridge_1101b"]), 2)  # one ridge per outer fold
 
     def test_h1_help_after_error(self):
@@ -751,7 +752,7 @@ class Harness1101B(unittest.TestCase):
               for c, f in enumerate(("learner", "day", "comp", "hyper", "domain", "correct", "help", "behav", "guess"))}
         pre = np.array([0.2, 0.4, 0.6, 0.8])
         out = self.P.h1_help_after_error(lg, pre)
-        self.assertEqual(out["H1_bottom_1101b"], (1 + 0.5) / 2)
+        self.assertEqual(out["H1_bottom_1101b"], (1 + _SB.lit("model/checks.py@754-11")) / 2)
         self.assertEqual(out["H1_top_1101b"], 0.0)
         self.assertEqual((out["H1_n_bottom_1101b"], out["H1_n_top_1101b"]), (2, 1))
         self.assertAlmostEqual(out["H1_unfollowed_1101b"], 1 / 5)  # 5 engaged errors in maths year 2, one unfollowed
@@ -1216,9 +1217,9 @@ class V8E4(unittest.TestCase):
         self.assertEqual(T.BANDS_1101B["P1_gain_1101b"], P.BANDS["P1_gain"])
         self.assertEqual(T.BANDS_1101B["H1_bottom_1101b"], P.BANDS["H1_bottom"])
         self.assertEqual(T.BANDS_1101B["H1_top_1101b"], P.BANDS["H1_top"])
-        ok = {"P1_share_1101b": 1.0, "P1_gain_1101b": 0.05, "H1_bottom_1101b": 0.11, "H1_top_1101b": 0.27}
+        ok = {"P1_share_1101b": _SB.lit("model/checks.py@1219-3"), "P1_gain_1101b": _SB.lit("model/checks.py@1219-4"), "H1_bottom_1101b": _SB.lit("model/checks.py@1219-5"), "H1_top_1101b": _SB.lit("model/checks.py@1219-6")}
         self.assertEqual(T.passes_1101b(ok), {"P1": True, "H1": True})
-        self.assertFalse(T.passes_1101b(dict(ok, H1_bottom_1101b=0.19, H1_top_1101b=0.185))["H1"])  # top > bottom
+        self.assertFalse(T.passes_1101b(dict(ok, H1_bottom_1101b=_SB.lit("model/checks.py@1221-12"), H1_top_1101b=_SB.lit("model/checks.py@1221-13")))["H1"])  # top > bottom
 
     def test_job_runs_every_zero_arm(self):
         """The job runs v8e4 and its zero arms on every counted seed (PROCESS near-null rule), then the scorer."""
@@ -1235,7 +1236,7 @@ class V8E4(unittest.TestCase):
         import targets as T
         import score_v8e4 as S
         d = json.loads((HERE / "out" / "patterns-v7k-ee-wt500-cnr-seed0.json").read_text())
-        d["stats"].update({"P1_share_1101b": 1.0, "P1_gain_1101b": 0.05, "H1_bottom_1101b": 0.11, "H1_top_1101b": 0.27})
+        d["stats"].update({"P1_share_1101b": _SB.lit("model/checks.py@1238-7"), "P1_gain_1101b": _SB.lit("model/checks.py@1238-8"), "H1_bottom_1101b": _SB.lit("model/checks.py@1238-9"), "H1_top_1101b": _SB.lit("model/checks.py@1238-10")})
         calls, real = [], T.passes_1101b
         T.passes_1101b = lambda st: calls.append(st) or {"P1": "sentinel-P1", "H1": "sentinel-H1"}
         try:

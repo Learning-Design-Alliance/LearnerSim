@@ -13,7 +13,7 @@ APPLIED.md "Registry flaw").
    fact about the harness, so they are reworded "not computed ..." with the old text kept as `replaced`. `provisional`
    is set true on every entry missing() now finds incomplete (recomputed, never cleared here).
 
-2. SL1_err's source. Its class was `none` (a modelling assumption) while Corbett & Anderson 1995 has now been read in
+[sealed] SL1_err's source. Its class was `none` (a modelling assumption) while Corbett & Anderson 1995 has now been read in
    full in its technical-report version (CMU-CS-95-129). The source becomes that citation, class external-judgement
    (the registry's vocabulary for an external source that sets the direction while the band is chosen: the report
    prints no slip value), internal false; the old citation, locator and class are kept in `mapping_locators` as
@@ -41,20 +41,23 @@ PASS = "respelling of unspecified values, 6 Nov (traces/registry_fix_1106b.py)"
 REL = f"out/audit/fulltext-{DATE}"
 
 # key -> field path -> new value (the old value is read from the file and must start with "unspecified")
-RESPELL = {
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+RESPELL = _SB.restore("model/traces/registry_fix_1106b.py:RESPELL", {
     "AT1_d": {"harness.mismatches[2].source": "unspecified: within- or between-subject d not stated (abstract)"},
     "IL1_d1": {"harness.mismatches[2].source": "unspecified: not stated in what was read"},
     "LA_diff": {"uncertainty.source_se": "unspecified: not given for the stem-equivalent subset; Table 3 gives k, d and "
-                                         "the moderator p only; overall d_av CI [-0.78, -0.53] (Table 2)"},
-    "M4_density": {"uncertainty.source_se": "unspecified: not given as an SE; the 2018 paper gives SD .04 of classroom "
-                                            "densities over 54 classrooms (SE of the mean about .005, derived)"},
+                                         "the moderator p only; overall d_av CI [N, N] (Table 2)"},
+    "M4_density": {"uncertainty.source_se": "unspecified: not given as an SE; the 2018 paper gives SD N of classroom "
+                                            "densities over 54 classrooms (SE of the mean about N, derived)"},
     "P4_expert": {"estimand.controls": "unspecified: moderators only (type of prior knowledge assessment, educational "
                                        "status, domain)"},
     "P4_novice": {"estimand.controls": "unspecified: moderators only, as P4_expert"},
     "P7_level_ratio": {"estimand.reliability": None, "uncertainty.source_se": None,
                        "uncertainty.reference_reliability": None},
     "P8_pre_gain": {"estimand.timing_lag": None,
-                    "harness.mismatches[3].source": "unspecified: mostly short learning phases (K21 1.1)",
+                    "harness.mismatches[3].source": "unspecified: mostly short learning phases (K21 N)",
                     "uncertainty.reference_reliability": None,
                     "harness.mismatches[2].harness": "not computed; uncorrected"},
     "P8_pre_post": {"uncertainty.source_se": None, "harness.mismatches[1].harness": "not computed (40 random items)"},
@@ -62,7 +65,7 @@ RESPELL = {
     "TF_ratio": {"uncertainty.source_se": None},
     "TK_trap": {"uncertainty.source_se": None},
     "Z3_increase": {"estimand.reliability": None, "uncertainty.source_se": None},
-}
+})
 
 SL1_SOURCE = {
     "citation": "Corbett, A. T., & Anderson, J. R. (1995). Knowledge tracing: Modeling the acquisition of procedural "

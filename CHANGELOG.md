@@ -7,6 +7,18 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Added
 
+- `N1_low_takeovers` and a precision sub-run for BF1_context (D0066; `model/reviews/2026-12-06-band-review-w5-statistic-changes.md`):
+  the number of the 27 low-C tipping games in which the minority's practice took over (final share above .5), beside
+  N1_low_mean; and `model/precision_subrun.py`, one world of 4,500 learners run to the summer wave that reads
+  BF1_context, BF_ind and BF2_angle through the registered functions (`*_sub` keys), for a per-run noise ceiling of
+  about .87 at 18% more time per run. `patterns.ld_paired` takes an optional `stream` (default unchanged). Report-only;
+  the fast tier's reference gains one key and changes none. Bands are requested from a fitting-blind reader.
+- Report-only diagnostics for two subsystem tests (#422, D0065): `bel_next_ach_beta` (belonging at the end of year 1
+  on maths at the end of year 2, controlling for year-1 maths; within-class z-scores, pooled), `bel_resid_stability_1y`
+  and `bel_raw_stability_1y` (year-apart stability of belonging, residualised on each year's class-relative standing),
+  and `sitting_rapid_acc_coupling` (within-learner r across sittings of rapid share and unrushed accuracy) under NT10,
+  with an NT30 variant and positivity counts. Nothing is drawn and no existing statistic moved; the fast tier's
+  reference gains 11 keys (`checks/test_r422_diagnostics.py`).
 - Practice-observation switches, off by default (D0064; `model/reviews/2026-12-05-band-review-practice-observation-fit.md`):
   `ATT_ETA0` (an intercept on the attempt logit), `ATT_ETA0_OBS` (screen only), `C4S_DIAG` and `C4_ETA0` (C4S read on a
   draw-free diagnostic outcome, its source's instrument; reports `C4S_diag_acc`) and `ASK_DT` (the help-ask threshold).
@@ -120,6 +132,24 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Changed
 
+- Held-out bands, target values and registry records are read from a private file (D0068;
+  `model/reviews/2026-12-06-band-review-sealed-bands.md`): `model/sealed_bands.py` reads the file named by
+  `LEARNERSIM_SEALED_BANDS`; without it a held-out band is absent and a check on it reads `SEALED` (no verdict), counted
+  apart in each verdict line. 1,044 Python entries, 110 registry records and 123 code literals left 52 files; other
+  files' held-out values are masked in place. `tools/seal_bands.py --check` joins the contributor checks; the
+  `check_sealed_values.py` baseline shrinks from 8,920 hits to 1,323. The fast tier's reference changes only its
+  verdict lines. Every held-out band was public here from 29 Nov 2026 until this change (disclosed, not replaced).
+- Bands re-derived as prediction intervals for fourteen rows (D0067;
+  `model/reviews/2026-12-06-band-review-prediction-intervals.md`): BF1_context, G1R_map, G1R_pap, G1R_pav, G1_pap,
+  G1_pav, LD_low, RE1, RE2, PH_intrusive, PH_supportive, P2_achievement and V8E_r_effort_pre take the source's
+  prediction interval, centred on its printed estimate; LD_high becomes report-only; PH_intrusive, PH_supportive and
+  LD_high change from sign to scalar bands. Direction clauses whose band now admits zero move from acceptance to fit
+  band. The fast-tier reference is regenerated: two stored pattern verdicts move, no statistic.
+- The state estimator's claim is restated (`model/mechanisms.yaml`, `model/page/theory.md`, `theory-head.md`): it
+  claims the domain score, the expected probability of a correct answer on the competency's item population, unaided,
+  with no item memory, at a stated horizon. Next-answer correctness is a required check, and the recovery test is on the
+  same scale. P(s^ > c | y) on the reference success logit is no longer the claim. Wording only; no code, output or
+  reference changed.
 - **The practice-observation fit adopted into the 1.1.0 base (D0064).** Seven defaults change on top of D0063, and every
   model output with them: an intercept on the attempt logit (`ATT_ETA0` 3.40), C4S read on its source's diagnostic
   instrument (`C4S_DIAG` 1, `C4_ETA0` 1.34), the help-ask shift (`ASK_DT` .22), and the learning constants refitted

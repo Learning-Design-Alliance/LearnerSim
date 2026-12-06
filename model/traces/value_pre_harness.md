@@ -83,7 +83,7 @@ harness leaves room on both sides that the scored harness does not.
 | V8E_value_to_ach (report-only) | .077 | .055 | source ~0 (-.01, .02 ns) |
 | V8E5_effort_on_value_given_sc | .289 | **.029** | .25-.45 |
 | V8E_r_effort_pre | .295 | **.211** | .25-.35 |
-| G2_partial | -.125 | -.105 | -.55 to -.09 |
+| G2_partial | [sealed] | [sealed] | [sealed] to [sealed] |
 
 - value -> practice effort -> learning carries about **.05 of the latent .338 (15%)**, twice the trace's "e" share
   (.026), because every part of value drives effort, not only the fixed interest e.

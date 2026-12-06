@@ -143,12 +143,12 @@ G1R_pav:
 G1_map:
   estimand.population_age:
     verdict: confirmed
-    note: '78 of 98 papers education (79.6%) p. 6; 112 samples, 33,983 participants pp. 4 and 7; age approximated where unreported (p. 4, Durik example); age not a significant moderator, ps > .10 (p. 7, Table 7 p. 12), and no age-by-domain interaction (ps > .10, p. 7, but that two-way test was run only for the approach goals MAp and PAp); nationality 59.0% US/Canada p. 6; "primary school children to undergraduates" p. 2 describes the literature.'
+    note: '78 of 98 papers education (sealed) p. 6; 112 samples, 33,983 participants pp. 4 and 7; age approximated where unreported (p. 4, Durik example); age not a significant moderator, ps > sealed (p. 7, Table 7 p. 12), and no age-by-domain interaction (ps > sealed, p. 7, but that two-way test was run only for the approach goals MAp and PAp); nationality sealed US/Canada p. 6; "primary school children to undergraduates" p. 2 describes the literature.'
   estimand.unit: {verdict: confirmed, note: 'Table 3 p. 8 r_w; Fisher z back-transform p. 4'}
   estimand.instrument: {verdict: confirmed, note: 'Eligibility 1 (established measures, situationally induced goals excluded) and 4 (nonself-report performance) p. 3; GPA, mid-term, subject exams, teacher-rated class performance p. 4; Appendices not needed'}
   estimand.reliability: {verdict: confirmed, note: 'as G1R_map'}
   estimand.timing_lag: {verdict: confirmed, note: 'as G1R_map'}
-  estimand.contrast: {verdict: confirmed, note: 'Table 3 p. 8: education r_w .13, 95% CI .10-.15, k = 72. Exact.'}
+  estimand.contrast: {verdict: confirmed, note: 'Table 3 p. 8: education r_w sealed, sealed CI sealed-sealed, k = sealed Exact.'}
   estimand.controls: {verdict: confirmed, note: 'Eligibility 5, zero-order correlations, p. 3'}
   estimand.estimator: {verdict: confirmed, note: 'Wilson [60] SPSS macros; Fisher z; one data set per goal type for effect-size independence p. 4; metafor for outliers pp. 6; domain Q_b. Exact.'}
   estimand.observed_or_latent: {verdict: confirmed, note: 'zero-order r as reported; no disattenuation; latent coding not described'}
@@ -158,7 +158,7 @@ G1_map:
     note: 'All six rows checked against code and source. G1R conversion: goals g_start = goals_y2 captured at l.2273 (start of year 2), noise at GOAL_REL (l.586-597, called l.2343). Handling "declared" is consistent.'
   note:
     verdict: confirmed
-    note: 'world.py docstring l.150-151 says GOAL_SCALE 0.3 "calibrated on G1 (v5b2) ... G1 is a calibration target from v5b2". Present as stated; a question for the main session, not a mapping field.'
+    note: 'world.py docstring l.150-151 says GOAL_SCALE sealed "calibrated on G1 (v5b2) ... G1 is a calibration target from v5b2". Present as stated; a question for the main session, not a mapping field.'
 
 G1_pap:
   estimand.population_age: {verdict: confirmed, note: 'as G1_map'}
@@ -180,7 +180,7 @@ G1_pap:
 G1_pav:
   estimand.population_age:
     verdict: corrected
-    corrected_value: 'Age n.s. (Table 7, ps > .10) is confirmed for all four goals. The map says "as G1_map", which includes "no age x domain interaction"; that interaction was tested ONLY for the approach goals (p. 7: "only on the relationship between approach goals (MAp and PAp) and performance attainment"). For performance-avoidance no interaction test is reported.'
+    corrected_value: 'Age n.s. (Table 7, ps > sealed) is confirmed for all four goals. The map says "as G1_map", which includes "no age x domain interaction"; that interaction was tested ONLY for the approach goals (p. 7: "only on the relationship between approach goals (MAp and PAp) and performance attainment"). For performance-avoidance no interaction test is reported.'
     locator: 'Van Yperen p. 7 (Multivariate Analyses), Table 7 p. 12'
   estimand.unit: {verdict: confirmed, note: 'Table 5 p. 10'}
   estimand.instrument: {verdict: confirmed, note: 'as G1_map'}
@@ -222,4 +222,4 @@ G2_heavy:
 G2_partial:
   note:
     verdict: confirmed
-    note: 'Baker 2004 Table 1 p. 386 (PDF p. 4): gaming vs post-test -0.38, pre-test vs post-test 0.32; Table 2 p. 387: gaming vs pre-test r = -0.27 (F(1,68) = 5.31, p = 0.02); partial controlling pre-test and general academic achievement -0.34, F(1,59) = 7.73, p < 0.01; ages 12-14; 563 observations at 8.0 per student. Exact. A second partial of -0.25, F(1,59) = 3.88, p = 0.05 appears on the next page (a different analysis, not G2_partial).'
+    note: 'Baker 2004 Table 1 p. 386 (PDF p. 4): gaming vs post-test sealed, pre-test vs post-test sealed; Table 2 p. 387: gaming vs pre-test r = sealed (F(1,68) = sealed, p = sealed); partial controlling pre-test and general academic achievement sealed, F(1,59) = sealed, p < sealed; ages 12-14; 563 observations at sealed per student. Exact. A second partial of sealed, F(1,59) = sealed, p = sealed appears on the next page (a different analysis, not G2_partial).'

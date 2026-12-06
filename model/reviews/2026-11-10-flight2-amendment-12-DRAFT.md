@@ -397,7 +397,7 @@ and half A's structure (DESIGN §11). The primary verdict stays as registered.
 | | PROCESS 47, diagnose first | applies to every non-PASS in A12.2 and A12.5 |
 | -| north star, findings register, grey-box rulings, graded observations, intervention claims out of scope, close the loop, significance | no; holds already: no flight-2 string or wording claims what an intervention causes |
 | | half B sealed until David lifts the hold; the seal stays after | no; restated in A12.0 |
-| | G8 written, report only; DEPENDS on P9_testing for every mechanism and memory-forgetting on LF_rt and KPg_gap (-.172, z -31.8) | no: a DEPENDS never blocks (A1.6 Q6); A12 changes no spread-runner file, so G8 stands |
+| | G8 written, report only; DEPENDS on P9_testing for every mechanism and memory-forgetting on LF_rt and KPg_gap ([sealed], z [sealed]) | no: a DEPENDS never blocks (A1.6 Q6); A12 changes no spread-runner file, so G8 stands |
 | -| cleanup: a working note not in this repository archived, the held-out budget moved to `holdout.yaml`, STATUS.md retired | **yes, in text:** s6's "work queue's held-out table records half B as spent" and RESULT.md's same sentence become "`holdout.yaml` (algebra0607, part B) records half B as spent by flight 2", written by the main session. The diff fixes the RESULT.md line |
 | | E3 recovery, fix trial, simulator misses | yes: A12.3 |
 | | grey-box removal candidates on the simulator | no |

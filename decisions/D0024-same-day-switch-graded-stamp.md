@@ -63,7 +63,7 @@ only the report step's key lookup).
   - The known-answer battery: no verdict changes under either setting (B1 g .554 -> .537).
   - Every fast target, `P6_support` included: setting 3 equals setting 1 on every statistic of the run except
     `P9_testing` and `P9_recall_tested` (all four seeds), so the correction reaches only same-day graded reviews that
-    follow a same-day study. Every 4-seed mean is inside its band under setting 3. `AT5_d`, a near miss in the fast
+    follow a same-day study. Every 4-seed mean is inside its band under setting [sealed] `AT5_d`, a near miss in the fast
     world (-.022 against -.02), reads .016 at full size (per seed .031, -.082, .093, .020), inside [-.02, .15]: the
     full-size confirmation D0023 requires.
 - The fast tier on the release base passes (RULE, BASE, IDENTITY, PLANTS; TARGETS 43 of 43). `--with R401_SD=1` now

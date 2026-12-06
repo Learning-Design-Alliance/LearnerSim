@@ -1,7 +1,7 @@
 # D0032 D0030's diagnosis is corrected: the drop is partly rank instability, not reliability alone
 
 Recorded 27 Nov 2026. Decided by the maintainer (David) on 26 Nov 2026. Corrects the reasoning in D0030; D0030's
-decision itself stands unchanged (P8_pre_post is read as P8_pre_post_dis against [.867, .937]). No setting, band,
+decision itself stands unchanged (P8_pre_post is read as P8_pre_post_dis against [[sealed], [sealed]]). No setting, band,
 default or check changes.
 
 **What D0030 said.** That since the motivation stack joined the base, the observed fall-spring correlation fell because

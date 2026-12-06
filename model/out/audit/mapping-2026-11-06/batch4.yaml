@@ -20,22 +20,22 @@
 
 P4_novice:
   estimand.reliability:
-    value: "not reported in source. Only the coders' agreement is given (inter-rater reliability 94.63% for coding; Cohen's kappa .85 for the inclusion decision). No reliability of the outcome tests is coded or reported."
-    locator: "Tetzlaff et al. 2025, section 6.3 Study selection (p. 5); sections 6.2 and 6.4 code no reliability field"
+    value: "not reported in source. Only the coders' agreement is given (inter-rater reliability sealed for coding; Cohen's kappa sealed for the inclusion decision). No reliability of the outcome tests is coded or reported."
+    locator: "Tetzlaff et al. 2025, section sealed Study selection (p. 5); sections sealed and sealed code no reliability field"
     read_level: FULL
   estimand.timing_lag:
     value: "not reported in source. Inclusion criterion 3 needs only 'some form of quantitative learning outcome that was measured after learners received instruction'. Test timing (immediate or delayed) is neither coded nor a moderator. The moderators are educational status, content domain and how prior knowledge was assessed."
-    locator: "Tetzlaff et al. 2025, section 6.2 criterion 3 (p. 4); section 6.4 moderator list (p. 5)"
+    locator: "Tetzlaff et al. 2025, section sealed criterion 3 (p. 4); section sealed moderator list (p. 5)"
     read_level: FULL
   harness.mismatches (to add):
     - field: timing_lag
       harness: "post-probe straight after 15 school days, with 4 assisted or unassisted attempts on the unit each day; probe of 10 repetitions with learn=False"
       source: "not reported in source (any outcome measured after instruction)"
       handling: declared
-      locator: "patterns.py p4_assistance (l.1838-1862); Tetzlaff 2025 section 6.2 criterion 3"
+      locator: "patterns.py p4_assistance (l.1838-1862); Tetzlaff 2025 section sealed criterion 3"
       read_level: CODE
   notes:
-    - "Also seen in the full text (fields already filled; given so the record can be raised from ABSTRACT): low prior knowledge d = 0.505, 95% CI [0.260, 0.750], k = 88, j = 60, I2 = 90.87% (section 7.2, p. 6). The SMD comes from the post-instruction means, SDs and ns of the four Prior Knowledge x Assistance cells. No gain score or pretest adjustment is described (section 6.4). The estimator is metafor 4.60 in R 4.3.3 with clubSandwich cluster-robust SEs for effect sizes nested in studies (section 6.4). Table 1: primary education j(k) = 2(4), low prior knowledge estimate -0.29 [-0.84, 0.27] (p. 6). Prior knowledge was measured, experimentally induced, or assumed from demographic group such as grade level or field of study (section 6.2 criterion 2; section 6.4)."
+    - "Also seen in the full text (fields already filled; given so the record can be raised from ABSTRACT): low prior knowledge d = sealed, sealed CI [sealed, sealed], k = 88, j = 60, I2 = sealed (section sealed, p. 6). The SMD comes from the post-instruction means, SDs and ns of the four Prior Knowledge x Assistance cells. No gain score or pretest adjustment is described (section sealed). The estimator is metafor sealed in R 4.3.3 with clubSandwich cluster-robust SEs for effect sizes nested in studies (section sealed). Table 1: primary education j(k) = 2(4), low prior knowledge estimate sealed [sealed, sealed] (p. 6). Prior knowledge was measured, experimentally induced, or assumed from demographic group such as grade level or field of study (section sealed criterion 2; section sealed)."
     - "Harness d (patterns.py d_between, l.257-258): difference in post-probe means over the square root of the mean of the two arms' variances (ddof 1), among learners at or below the pre-probe's 1/3 quantile."
 
 TG_routine:
@@ -50,7 +50,7 @@ TG_routine:
 
 TK_trap:
   estimand.reliability:
-    value: "KR-20 for the 20 common items: 0.53 at pretest, 0.64 at midyear, 0.71 at posttest"
+    value: "KR-20 for the 20 common items: sealed at pretest, sealed at midyear, sealed at posttest"
     locator: "Sadler et al. 2013, Instrument, p. 1031"
     read_level: FULL
   estimand.controls:
@@ -58,7 +58,7 @@ TK_trap:
     locator: "Sadler et al. 2013, Inferential Modeling, p. 1032 and p. 1033; Table 3 (Item-Level Hierarchical Logistic Regression Model Results)"
     read_level: FULL
   estimand.estimator:
-    value: "Item-level hierarchical logistic regression (SAS 9.2 PROC GLIMMIX): item scores within students within classrooms. Teacher SMK and KOSM are 0/1 dummies per item. Coefficients are converted to probabilities of a correct posttest response, then to a gain in SD units of the 20-item pretest. A random item factor failed to compute."
+    value: "Item-level hierarchical logistic regression (SAS sealed PROC GLIMMIX): item scores within students within classrooms. Teacher SMK and KOSM are 0/1 dummies per item. Coefficients are converted to probabilities of a correct posttest response, then to a gain in SD units of the 20-item pretest. A random item factor failed to compute."
     locator: "Sadler et al. 2013, Inferential Modeling, pp. 1032-1033; Results, p. 1038 (conversion to gain ES)"
     read_level: FULL
   estimand.observed_or_latent:
@@ -67,7 +67,7 @@ TK_trap:
     read_level: FULL
   corrections to filled fields (source now read in full; targets.yaml has abstract-only values):
     population_age:
-      value: "Students of 181 grade 7-8 physical science teachers; 78% grade 8, 22% grade 7; N = 9,556 with two or three tests and demographics"
+      value: "Students of 181 grade 7-8 physical science teachers; sealed grade 8, sealed grade 7; N = 9,556 with two or three tests and demographics"
       locator: "Sadler et al. 2013, Sample, pp. 1026-1027"
       read_level: FULL
     timing_lag:
@@ -103,7 +103,7 @@ TK_trap:
       read_level: FULL
     - field: reliability
       harness: "harness instrument instrument('TK') (patterns.py l.148-150); its reliability is not computed in tk_teacher"
-      source: "KR-20 .53 / .64 / .71"
+      source: "KR-20 sealed / sealed / sealed"
       handling: declared
       locator: "patterns.py l.148-150, l.845-862; Sadler 2013 p. 1031"
       read_level: CODE

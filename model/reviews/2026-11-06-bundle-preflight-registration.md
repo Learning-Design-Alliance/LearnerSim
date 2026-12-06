@@ -177,7 +177,7 @@ for the bundle with flight 1's own functions (`next_answer_verdict`, `retention_
   The claim reads the **knowledge state** (`E3_mast`: P(s^ > logit .80) from the filter's state before the gap offset),
   because the claim is about mastery; with the gap term included, the same F1/F2 on the gap-offset predictive
   (`E3_mast_h`) are reported beside, not judged (change C3, s11).
-- **Watch rows (simulator):** V8E4_PF2_value_direct (band [-.10, .06]) and P7_level_ratio (band [.55, .85],
+- **Watch rows (simulator):** V8E4_PF2_value_direct (band [[sealed], [sealed]]) and P7_level_ratio (band [[sealed], [sealed]],
   report-only, hazy): each printed per seed with its mean, between-seed SD and distance from the edge in SDs, for `pf2`
   beside `ov1b`.
 
@@ -282,7 +282,7 @@ world design (s2.2) and the H worlds' metadata-only basis; the split rule (s7). 
    half A (learners, rows, items per learner; no outcome) acceptable as a pre-flight input before its outcomes are
    opened, or does PROCESS 39 count a structure read as a read of the file (semisynth's default)?
 5. **Counted seeds 77-81** are proposed, not yet reserved in a working note not in this repository (reserve them with the review). *Answered: C5.*
-6. **Watch rows:** P7_level_ratio is report-only and already out of band (z 5.8): reported only, never gating.
+[sealed] **Watch rows:** P7_level_ratio is report-only and already out of band (z [sealed]): reported only, never gating.
 
 ## 11. Changes to this draft before review (dated; the draft is unreviewed, so edited in place)
 

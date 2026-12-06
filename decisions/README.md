@@ -38,7 +38,7 @@ line saying which record replaces it.
 | [D0027](D0027-r5-in-release-base.md) | The motivation stack R5 joins the release base |
 | [D0028](D0028-contributor-kit.md) | The contributor kit: no approval to start, a plan committed before its results, band edits labelled, checks named by role |
 | [D0029](D0029-final-calibration-settled-changes.md) | The final calibration pass adopts its settled changes into the release base (R401_SDF 2, SKIP_PAV .53, Q_RUN .74, the skip form at SKIP_K 2 with SKIP_BASE -5.36, EFF_HALF .44414) |
-| [D0030](D0030-p8-reliability-matched.md) | P8_pre_post is read on the reliability-matched form (HARNESS_P8REL 1, P8_pre_post_dis against [.867, .937]) |
+| [D0030](D0030-p8-reliability-matched.md) | P8_pre_post is read on the reliability-matched form (HARNESS_P8REL 1, P8_pre_post_dis against [[sealed], [sealed]]) |
 | [D0031](D0031-heldout-additions.md) | Held-out additions: a time-sampled gaming statistic (G2_heavy_ts), PS1_spin read alone and held out, TK_trap's source read in full |
 | [D0032](D0032-d0030-diagnosis-corrected.md) | D0030's diagnosis is corrected: P8's drop is partly rank instability (about 40-45%), not reliability alone; D0030's decision stands |
 | [D0033](D0033-v1-registry-fixes.md) | The V1 registries made whole: pinned-file fixes, the wiki-reference field on every sourced entry, four clauses graded blind (none now an acceptance test) |
@@ -73,3 +73,7 @@ line saying which record replaces it.
 | [D0062](D0062-g9-m1-form.md) | G9 form 5, M1 multiplicative stability: the review-gap effect on G9_GFIX, S1 fitted to P13; off |
 | [D0063](D0063-release-base-1-1-0.md) | The 1.1.0 release base: IL_D1 and IL_D2 (interleaving), G9_GFIX and G9 5 (M1) on by default, confirmed together on fresh seeds; fast-tier reference remade |
 | [D0064](D0064-practice-observation-fit.md) | Practice accuracy: observation intercept (ATT_ETA0), C4S on its source's instrument (C4S_DIAG, C4_ETA0) and the help-ask shift (ASK_DT), fitted jointly with G_LESSON, G_PRACTICE and S1; confirmed on fresh seeds; adopted as the 1.1.0 default, fast-tier reference remade |
+| [D0065](D0065-r422-diagnostics.md) | Report-only diagnostics for #422: belonging year to year (`bel_next_ach_beta`, `bel_resid_stability_1y`) and effort within a sitting (`sitting_rapid_acc_coupling`, NT10 with an NT30 variant and positivity counts) |
+| [D0066](D0066-w5-statistic-precision.md) | N1_low_takeovers (the low-C games as a count) and a 4,500-learner sub-run for BF1_context; LD_high_paired and G1R_pap stay report-only; P7_item_excess band width requested; reference gains one key |
+| [D0067](D0067-prediction-interval-bands.md) | Prediction intervals for fourteen rows (BF1_context, the G1 rows, LD, RE1, RE2, PH, P2_achievement, V8E_r_effort_pre): re-centred on their sources, LD_high report-only, PH from sign to scalar bands; direction clauses whose band admits zero become fit bands; fast-tier reference remade (two verdicts) |
+| [D0068](D0068-held-out-bands-private.md) | Held-out bands, target values and registry records read from a private file (`LEARNERSIM_SEALED_BANDS`); without it a held-out check reads `sealed`; outputs masked; the bands' public period (29 Nov to 6 Dec 2026) disclosed |

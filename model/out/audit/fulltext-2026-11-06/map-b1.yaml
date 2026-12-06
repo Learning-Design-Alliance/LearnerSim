@@ -197,10 +197,10 @@ G1_map:
   estimand.population_age:
     value: 'education-domain studies pooled (78 of 98 papers are education; 112 samples, 33,983 participants over all
       domains). Age is a continuous moderator, approximated where a study did not report it, and not significant
-      (Table 7, ps > .10; no age x domain interaction). The age range or mean age of the education studies is not
+      (Table 7, ps > sealed; no age x domain interaction). The age range or mean age of the education studies is not
       reported in the main text (per-study data in Appendix S3, not available). The "primary school children to
       undergraduates" sentence (p. 2) describes the literature, not the coded sample. Nationality over all domains:
-      59.0% US/Canada, 23.0% Europe, 10.8% Asia.'
+      sealed US/Canada, sealed Europe, sealed Asia.'
     locator: Van Yperen et al. 2014 p. 2 (The Present Study), p. 4 (age coding; Final Sample), p. 6 (Descriptive
       Statistics), p. 7 and Table 7 p. 12
     read_level: FULL
@@ -225,7 +225,7 @@ G1_map:
     read_level: FULL
   estimand.contrast:
     value: 'association across individuals between self-reported mastery-approach goal score and nonself-report
-      performance; education row of the domain moderator (r_w = .13, k = 72, Table 3)'
+      performance; education row of the domain moderator (r_w = sealed, k = 72, Table 3)'
     locator: Van Yperen et al. 2014 Table 3 p. 8; Moderation by Achievement Domain p. 6
     read_level: FULL
   estimand.controls:
@@ -257,7 +257,7 @@ G1_map:
       source: self-report on established scales pooled over AGQ-3, AGQ-4, PALS, VandeWalle and adapted measures
       harness: the true goal (goal_trait + goal_state), no reporting error
       handling: declared
-      handling_note: 'conversion exists as G1R_map (noise at the PALS reliability .85, goals read at the start of year 2)'
+      handling_note: 'conversion exists as G1R_map (noise at the PALS reliability sealed, goals read at the start of year 2)'
       locator: patterns.py:586-597, 618; Van Yperen p. 4
       read_level: CODE
     - field: observed_or_latent
@@ -281,7 +281,7 @@ G1_map:
       read_level: CODE
     - field: population_age
       source: pooled ages; education age range not stated in the main text (Appendix S3 not available); age n.s. (Table 7)
-      harness: simulated school year 2 (about 9.5-10.5, as on the G1R rows)
+      harness: simulated school year 2 (about sealed-sealed, as on the G1R rows)
       handling: declared
       locator: Van Yperen pp. 4, 12
       read_level: FULL
@@ -525,7 +525,7 @@ G2_heavy:
       read_level: CODE
     - field: population_age
       source: middle school, ages about 12-14
-      harness: simulated school year 2 (about 9.5-10.5, as on G2_partial)
+      harness: simulated school year 2 (about sealed-sealed, as on G2_partial)
       handling: declared
       read_level: FULL
     - field: estimator
@@ -537,6 +537,6 @@ G2_heavy:
 
 G2_partial:
   note: 'Not provisional: no missing field. Checked against the Baker 2004 full text in passing: r(gaming, post) =
-    -.38 and r(pre, post) = .32 (Table 1), r(gaming, pre) = -.27 (Table 2), partial controlling pre-test and general achievement
-    -.34, F(1,59) = 7.73 (pp. 386-387), ages about 12-14, 563 observations (8.0 per student) all match the record.
+    sealed and r(pre, post) = sealed (Table 1), r(gaming, pre) = sealed (Table 2), partial controlling pre-test and general achievement
+    sealed, F(1,59) = sealed (pp. 386-387), ages about 12-14, 563 observations (sealed per student) all match the record.
     No change proposed.'
