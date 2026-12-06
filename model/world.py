@@ -1043,6 +1043,22 @@ G9_GFIX = 1  # release base (D0063); 0 = the double count, as from D0005 to D006
 # P13_summer_loss on spent seeds with G9_GFIX 1; 20, 30, 45 and 90 tried, D0062; refitted jointly with the practice
 # constants to 33.6053, D0064; 30.0 from D0063 to D0064).
 G9_M1_M, G9_M1_S1 = 5.0, 33.6053
+# G9_TT, a durable trace beside M1's labile one (two-trace memory; 0 = off = the release; built on G9 5 only; no draws).
+# Under M1 every gain enters the labile trace G and decays as exp(-t / S), so nothing taught is durable once S has passed.
+# 1 CHAIN (consolidation; Murre, Chessa & Meeter 2013's memory chain, store 1 to store 2): store 1 drains at 1 / S in
+#   all, of which G9_TT_MU per day is transfer, so of the labile part M1's decay removes a share c = min(1, G9_TT_MU x S)
+#   stays in theta as durable gain (S the trace's stability at the decay). The durable part, theta - G x ret, then
+#   follows the component decay above (half, floor), as it always has.
+# 2 SPLIT (two rates at the gain; Smith, Ghazizadeh & Shadmehr 2006): a share G9_TT_RHO of every gain is durable from the
+#   start (it never enters G); the rest is M1's labile trace.
+G9_TT, G9_TT_MU, G9_TT_RHO = 0, 0.0, 0.0
+# G9_DL, a degree-of-learning floor (C6; permastore: Bahrick 1984 pp. 1, 23; Bahrick et al. 1993 pp. 316, 320; 0 = off =
+#   the release; built on G9 5 only; no draws; combinable with G9_TT). Per learner and component, a session is a day with a
+#   G9 event at least G9_DL_GAP days after the last counted session (the first event counts). After n sessions a share
+#   phi = 1 - (1 - G9_DL_PHI)^(n - 1) of the gain (top - theta0, top the highest theta reached at a G9 gain or event) is
+#   permanent: neither the labile fall nor the component decay takes theta below theta0 + phi (top - theta0). One
+#   session (massed practice, however long) keeps nothing; each further distributed session adds G9_DL_PHI of the rest.
+G9_DL, G9_DL_PHI, G9_DL_GAP = 0, 0.0, 14.0
 # G9 F1 time scale and reading (diag/g9_f1_timescale.py, row 58; NOT REGISTERED, 0/False = off = F1 as committed)
 G9_F1_BLOCK = 0  # (a) events per R&K 5-minute period for an attempt or restudy pass (0: one event is one period)
 G9_F1_SESS = 4  # release base (D0005, D0026). (b) events per learner, component and day that add storage (0: no cap)
@@ -2342,6 +2358,8 @@ def decay_to(w: World, cal: int):
             floor = w.theta0 + FLOOR_FRAC * np.maximum(w.peak - w.theta0, 0)
         else:
             floor = np.maximum(w.theta0, FLOOR_FRAC * w.peak)
+        if G9_DL and getattr(w, 'dl_n', None) is not None:
+            floor = np.maximum(floor, _g9_dl_floor(w))  # G9_DL: the component decay stops at the permanent level too
         above = used & (w.theta > floor)
         if G9 and G9_GFIX and getattr(w, 'g9_G', None) is not None:
             w.g9_G = np.where(above, w.g9_G * factor, w.g9_G)  # G9_GFIX: the labile part decays once (D0060)
@@ -4407,11 +4425,35 @@ def _g9_init(w: World):
         return
     if TWO_STORE or MEM_FLOOR or MEM_INTF or MEM_SAV:
         raise NotImplementedError('G9 is built on the one-store decay without the memory rivals')
+    if G9_TT and (G9 != 5 or G9_TT not in (1, 2)):
+        raise NotImplementedError(f'G9_TT {G9_TT}: 1 (CHAIN) and 2 (SPLIT) are built, on G9 5 (M1) only')
+    if G9_DL and (G9 != 5 or G9_DL != 1 or R30_FLOOR_GAIN or SUMMER_USE):
+        raise NotImplementedError(f'G9_DL {G9_DL}: 1 is built, on G9 5 (M1), without R30_FLOOR_GAIN or SUMMER_USE')
     n, kk = w.theta.shape
     w.g9_G, w.g9_ret = np.zeros((n, kk)), np.ones((n, kk))
     w.g9_clk, w.g9_cday = np.zeros(n), np.full(n, -1)
     w.g9_dbar = w.delta_item[:K * ITEMS_PER_COMP].reshape(K, ITEMS_PER_COMP).mean(1)
+    if G9_DL:
+        w.dl_n, w.dl_last, w.dl_top = np.zeros((n, kk)), np.full((n, kk), -np.inf), w.theta.copy()
     _G9_FORMS[G9]['init'](w)
+
+
+def _g9_dl_floor(w: World, i=None, k=None):
+    """G9_DL: the permanent level theta0 + phi (top - theta0) (all learners and components, or the pairs i, k)."""
+    if i is None:
+        n, top, t0 = w.dl_n, w.dl_top, w.theta0
+    else:
+        n, top, t0 = w.dl_n[i, k], w.dl_top[i, k], w.theta0[i, k]
+    phi = 1.0 - (1.0 - G9_DL_PHI) ** np.maximum(n - 1.0, 0.0)
+    return t0 + phi * np.maximum(top - t0, 0.0)
+
+
+def _g9_dl_mark(w: World, i, k, cal):
+    """G9_DL: count a session where this event is at least G9_DL_GAP days after the last counted one; keep the top."""
+    new = cal >= w.dl_last[i, k] + G9_DL_GAP
+    w.dl_n[i[new], k[new]] += 1.0  # (learner, component) pairs repeated in one call are one session (assignment)
+    w.dl_last[i[new], k[new]] = cal
+    w.dl_top[i, k] = np.maximum(w.dl_top[i, k], w.theta[i, k])
 
 
 def _g9_tick(w: World, i, cal):
@@ -4427,8 +4469,9 @@ def _g9_set_ret(w: World, i, k, new):
     """Move ret to new, moving theta by G x the change (a rise is capped at the limit; a fall stops at theta0)."""
     d = w.g9_G[i, k] * (new - w.g9_ret[i, k])
     th = w.theta[i, k]
+    lo = w.theta0[i, k] if not G9_DL else np.maximum(w.theta0[i, k], _g9_dl_floor(w, i, k))
     w.theta[i, k] = np.where(d >= 0, th + np.minimum(d, np.maximum(w.limit()[i, k] - th, 0)),
-                             np.maximum(th + d, np.minimum(th, w.theta0[i, k])))
+                             np.maximum(th + d, np.minimum(th, lo)))
     w.g9_ret[i, k] = new
 
 
@@ -4438,6 +4481,8 @@ def _g9_event(w: World, i, k, kind, R, cal):
         return
     _g9_init(w)
     _g9_set_ret(w, i, k, _G9_FORMS[G9]['event'](w, i, k, np.asarray(kind), np.asarray(R, float), cal))
+    if G9_DL:
+        _g9_dl_mark(w, i, k, cal)
 
 
 def _g9_add(w: World, i, k, dg):
@@ -4445,15 +4490,34 @@ def _g9_add(w: World, i, k, dg):
     if up.any():
         _g9_init(w)
         i, k = i[up], k[up]
-        w.g9_G[i, k] += dg[up] / np.maximum(w.g9_ret[i, k], 1e-6)
+        share = 1.0 - G9_TT_RHO if G9_TT == 2 else 1.0  # G9_TT 2: the durable share never enters the labile trace
+        w.g9_G[i, k] += share * dg[up] / np.maximum(w.g9_ret[i, k], 1e-6)
+        if G9_DL:
+            w.dl_top[i, k] = np.maximum(w.dl_top[i, k], w.theta[i, k])
 
 
 def _g9_decay(w: World, cal):
     if getattr(w, 'g9_G', None) is None:
         return
     i, k = np.nonzero(w.g9_G > 0)
-    if len(i):
-        _g9_set_ret(w, i, k, np.minimum(w.g9_ret[i, k], _G9_FORMS[G9]['ret'](w, i, k, cal)))
+    if not len(i):
+        return
+    new = np.minimum(w.g9_ret[i, k], _G9_FORMS[G9]['ret'](w, i, k, cal))
+    if G9_TT == 1:
+        _g9_tt_chain(w, i, k, new)
+    else:
+        _g9_set_ret(w, i, k, new)
+
+
+def _g9_tt_chain(w: World, i, k, new):
+    """G9_TT 1: ret falls to new, and theta falls by (1 - c) of G x the fall, c = min(1, G9_TT_MU x S); the share c stays
+    as durable gain (theta - G x ret rises by it). The fall stops at theta0, as in _g9_set_ret."""
+    c = np.minimum(1.0, G9_TT_MU * w.g9_S[i, k])
+    d = (1.0 - c) * w.g9_G[i, k] * (new - w.g9_ret[i, k])
+    th = w.theta[i, k]
+    lo = w.theta0[i, k] if not G9_DL else np.maximum(w.theta0[i, k], _g9_dl_floor(w, i, k))
+    w.theta[i, k] = np.maximum(th + d, np.minimum(th, lo))
+    w.g9_ret[i, k] = new
 
 
 def _g9_study(w: World, th0, g9_kind=2):
