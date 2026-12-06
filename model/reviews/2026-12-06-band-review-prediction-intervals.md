@@ -186,6 +186,5 @@ and a prediction interval would not be clear of zero even if one did.
 
 Fast tier, contributor checks, target registry (`--check`: the 51 problems that predate this change, none new), name
 check on the changed files. The band edits change the fast tier's reference: two stored version-summary verdicts move
-(LD in each), and nothing else (no statistic). The reference is regenerated with `--update-reference` in the same commit;
-its SHA-256 moves from ba9c6ede…a7d164 to e43164a5…31f4f. P2_achievement and PH_supportive are fast targets; both are
+(LD in each), and nothing else (no statistic). The reference is regenerated with `--update-reference` in the same commit. P2_achievement and PH_supportive are fast targets; both are
 still gated, on the new bands.
