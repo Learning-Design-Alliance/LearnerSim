@@ -132,7 +132,7 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Changed
 
-- Proposed, not adopted (draft pull request; D0069; `model/reviews/2026-12-06-band-review-memory-chain.md`): the release
+- Proposed, not adopted (draft pull request; D0070; `model/reviews/2026-12-06-band-review-memory-chain.md`): the release
   base with G9 M1's memory chain (`G9_TT` 1, `G9_TT_MU` .03) and `G9_M1_S1` 7, both fitted, chosen by a two-trace memory
   study's rule registered before its fresh seeds. The fast tier's reference and seed SDs are remade (base digest
   `9505e3bc618af096`); the fast tier fails on KPbT_strong (.785 against [.55, .75]). `checks/test_g9_tt.py` checks the

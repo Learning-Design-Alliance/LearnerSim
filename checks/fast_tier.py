@@ -99,7 +99,7 @@ R5_OFF = ["V8E2=0", "V8E4=0", "VALUE_UNITS=0", "V8E5=0", "V8F=0", "V8F_BV=0.05",
 # smoke, whose reference was made before D0063 (checks/estimator_smoke.py), and for scripts that reproduce 1.0 reads.
 # The practice-observation constants off (D0064): the attempt intercept, C4S's diagnostic readout and the help-ask shift
 # off, and the three learning constants D0064 refitted back at their D0063 values. Gives the 1.1.0 base as D0063 left it.
-# The memory chain off (D0069): G9_TT 0 and S1 at its D0064 value, the base as D0064 left it. PRACTICE_OFF and
+# The memory chain off (D0070): G9_TT 0 and S1 at its D0064 value, the base as D0064 left it. PRACTICE_OFF and
 # FORMS_OFF include it (G9_TT is built on G9 5 only, so FORMS_OFF's G9 1 needs it off).
 TT_OFF = ["G9_TT=0", "G9_TT_MU=0.0", "G9_M1_S1=33.6053"]
 PRACTICE_OFF = TT_OFF + ["ATT_ETA0=0.0", "C4S_DIAG=0", "C4_ETA0=0.0", "ASK_DT=0.0", "G_LESSON=0.35",

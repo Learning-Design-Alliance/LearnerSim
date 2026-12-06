@@ -1042,10 +1042,10 @@ G9_GFIX = 1  # release base (D0063); 0 = the double count, as from D0005 to D006
 # R = e^-1 (judgement, from B2's closed form), and S1, the stability in days set by the first success (FITTED to
 # P13_summer_loss on spent seeds with G9_GFIX 1; 20, 30, 45 and 90 tried, D0062; refitted jointly with the practice
 # constants to 33.6053, D0064; 30.0 from D0063 to D0064; refitted with G9_TT 1 to 7.0 on a registered grid of 7, 10, 15
-# and 33.6, D0069; 33.6053 from D0064 to D0069).
+# and 33.6, D0070; 33.6053 from D0064 to D0070).
 G9_M1_M, G9_M1_S1 = 5.0, 7.0
-# G9_TT, a durable trace beside M1's labile one (two-trace memory; built on G9 5 only; no draws). Release base (D0069):
-#   1 (CHAIN) with G9_TT_MU .03 per day (FITTED on a registered grid of .01 and .03); 0 = M1 alone, as from D0063 to D0069.
+# G9_TT, a durable trace beside M1's labile one (two-trace memory; built on G9 5 only; no draws). Release base (D0070):
+#   1 (CHAIN) with G9_TT_MU .03 per day (FITTED on a registered grid of .01 and .03); 0 = M1 alone, as from D0063 to D0070.
 # Under M1 every gain enters the labile trace G and decays as exp(-t / S), so nothing taught is durable once S has passed.
 # 1 CHAIN (consolidation; Murre, Chessa & Meeter 2013's memory chain, store 1 to store 2): store 1 drains at 1 / S in
 #   all, of which G9_TT_MU per day is transfer, so of the labile part M1's decay removes a share c = min(1, G9_TT_MU x S)

@@ -1,6 +1,6 @@
-# Band review: the memory chain as the release base (D0069, proposed)
+# Band review: the memory chain as the release base (D0070, proposed)
 
-Written 6 Dec 2026 for the draft pull request that records D0069. It changes the release base (`model/world.py`
+Written 6 Dec 2026 for the draft pull request that records D0070. It changes the release base (`model/world.py`
 defaults, `model/release_base.py`: `G9_TT` 1, `G9_TT_MU` .03, `G9_M1_S1` 7) and so regenerates guarded files;
 `tools/check_band_review.py` asks for a band review.
 
@@ -103,11 +103,11 @@ stage C scores. A diagnostic on spent seeds, not a registration.
 
 ## The shared retention check
 
-The four memory arms (the D0064 base, the proposed arm and the two rivals of D0069) were read against a pooled
+The four memory arms (the D0064 base, the proposed arm and the two rivals of D0070) were read against a pooled
 retention band referenced at one day. **Every arm fails at 7 and 14 days, the D0064 base included**, and the arms are
 within .008 of one another in every bin: the simulator's curve drops almost all the way between 3 and 7 days and is
 then flat, where the real curves fall gradually through 60 days. The failure is shared, not the memory form's; its
-cause is being diagnosed. D0069 is not adopted before that diagnosis and the maintainer's decision.
+cause is being diagnosed. D0070 is not adopted before that diagnosis and the maintainer's decision.
 
 **Nothing moved to pass.** The arm was selected by a rule registered before its fresh seeds were read; no band edge was
 looked at to choose it, and no band, role or fast-target list is changed here.

@@ -16195,7 +16195,7 @@ entries:
     locator: NONE
     read_level: NONE
   quantity_measured: none (fitted to the simulator)
-  quantity_used: 'M1''s stability in days set by the first successful retrieval (G9 5): fitted with G9_TT 1 (the memory chain) on a registered grid of 7, 10, 15 and 33.6 days (D0069); before that fitted to P13_summer_loss without the chain (D0062, D0064)'
+  quantity_used: 'M1''s stability in days set by the first successful retrieval (G9 5): fitted with G9_TT 1 (the memory chain) on a registered grid of 7, 10, 15 and 33.6 days (D0070); before that fitted to P13_summer_loss without the chain (D0062, D0064)'
   match:
     verdict: n/a
     reason: fitted, not sourced
@@ -16207,17 +16207,17 @@ entries:
     high: 33.6053
     scale: log
     kind: judgement
-    basis: 'the registered grid of D0069 (7, 10, 15, 33.6 days); 7 is its lower edge, where B2 comes into band'
+    basis: 'the registered grid of D0070 (7, 10, 15, 33.6 days); 7 is its lower edge, where B2 comes into band'
   fit:
-    grid: '7, 10, 15, 33.6 days, crossed with G9_TT_MU .01 and .03 (and the rival forms of D0069), on fresh seeds'
-    record: decisions/D0069-memory-chain.md
+    grid: '7, 10, 15, 33.6 days, crossed with G9_TT_MU .01 and .03 (and the rival forms of D0070), on fresh seeds'
+    record: decisions/D0070-memory-chain.md
     selection_rule: 'registered before any fresh seed: B2 in band, no battery row worse than the release, the short-gap and course-retention readouts in their bands; ties by summed squared band-normalised distance of the five retention readouts from their band midpoints, then B2 nearest .62'
     target_rows:
     - B2
     - P13_summer_loss
   verified_by: unverified
   audit: []
-  notes: 'G9 form 5 (D0062), read only when G9 = 5 (added 4 Dec 2026); 30.0 (D0062, D0063); 33.6053 (D0064); 7.0 with the memory chain G9_TT 1 (D0069): a two-trace memory study registered before its fresh seeds; evidence in the PR'
+  notes: 'G9 form 5 (D0062), read only when G9 = 5 (added 4 Dec 2026); 30.0 (D0062, D0063); 33.6053 (D0064); 7.0 with the memory chain G9_TT 1 (D0070): a two-trace memory study registered before its fresh seeds; evidence in the PR'
 - name: G9_TT
   value: 1
   role: structural
@@ -16229,7 +16229,7 @@ entries:
     locator: NONE
     read_level: NONE
   quantity_measured: none (a switch)
-  quantity_used: '0: M1 alone (the release from D0063 to D0069); 1 CHAIN (the release since D0069): of the labile fall M1 removes, a share min(1, G9_TT_MU x S) is kept as durable (memory chain, Murre & Dros 2015); 2 SPLIT: a share G9_TT_RHO of every gain is durable at the gain (two-rate, Smith, Ghazizadeh & Shadmehr 2006). G9 5 only'
+  quantity_used: '0: M1 alone (the release from D0063 to D0070); 1 CHAIN (the release since D0070): of the labile fall M1 removes, a share min(1, G9_TT_MU x S) is kept as durable (memory chain, Murre & Dros 2015); 2 SPLIT: a share G9_TT_RHO of every gain is durable at the gain (two-rate, Smith, Ghazizadeh & Shadmehr 2006). G9 5 only'
   match:
     verdict: n/a
     reason: a switch, scale or unit, not a sourced number
@@ -16238,7 +16238,7 @@ entries:
   - unregistered-switch
   verified_by: unverified
   audit: []
-  notes: 'two-trace rivals, added off (6 Dec 2026); 1 (CHAIN) in the release base (D0069): a two-trace memory study registered before its fresh seeds; evidence in the PR'
+  notes: 'two-trace rivals, added off (6 Dec 2026); 1 (CHAIN) in the release base (D0070): a two-trace memory study registered before its fresh seeds; evidence in the PR'
 - name: G9_TT_MU
   value: 0.03
   role: fitted
@@ -16262,16 +16262,16 @@ entries:
     high: 0.1
     scale: log
     kind: judgement
-    basis: 'the registered grid (.01, .03) and the design probe (.1 reaches the component decay''s own curve), D0069'
+    basis: 'the registered grid (.01, .03) and the design probe (.1 reaches the component decay''s own curve), D0070'
   fit:
     grid: '.01 and .03 per day, crossed with G9_M1_S1 7, 10, 15 and 33.6 days, on fresh seeds'
-    record: decisions/D0069-memory-chain.md
-    selection_rule: 'as G9_M1_S1 (D0069)'
+    record: decisions/D0070-memory-chain.md
+    selection_rule: 'as G9_M1_S1 (D0070)'
     target_rows:
     - B2
   verified_by: unverified
   audit: []
-  notes: 'added off (6 Dec 2026); .03 in the release base (D0069): a two-trace memory study registered before its fresh seeds; evidence in the PR'
+  notes: 'added off (6 Dec 2026); .03 in the release base (D0070): a two-trace memory study registered before its fresh seeds; evidence in the PR'
 - name: G9_TT_RHO
   value: 0.0
   role: judgement
@@ -16312,7 +16312,7 @@ entries:
   - unregistered-switch
   verified_by: unverified
   audit: []
-  notes: 'degree-of-learning floor rival, added off (6 Dec 2026); a disclosed rival of D0069 (phi .3 at G9_M1_S1 15), not in the base: a two-trace memory study registered before its fresh seeds; evidence in the PR'
+  notes: 'degree-of-learning floor rival, added off (6 Dec 2026); a disclosed rival of D0070 (phi .3 at G9_M1_S1 15), not in the base: a two-trace memory study registered before its fresh seeds; evidence in the PR'
 - name: G9_DL_PHI
   value: 0.0
   role: judgement

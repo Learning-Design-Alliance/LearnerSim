@@ -1,4 +1,4 @@
-"""G9_TT 1, the memory chain on M1 (D0069): of each labile fall a share c = min(1, G9_TT_MU x S) stays as durable gain;
+"""G9_TT 1, the memory chain on M1 (D0070): of each labile fall a share c = min(1, G9_TT_MU x S) stays as durable gain;
 off (G9_TT 0) the whole fall leaves theta, as M1 alone.
 
     python3 checks/test_g9_tt.py
@@ -46,7 +46,7 @@ def fall(tt, mu, S, G=0.4, ret0=1.0, new=0.6, theta=1.5, theta0=0.0):
 
 
 def main():
-    check("the release default is the chain (G9_TT 1, G9_TT_MU .03, G9_M1_S1 7; D0069)",
+    check("the release default is the chain (G9_TT 1, G9_TT_MU .03, G9_M1_S1 7; D0070)",
           W.G9_TT == 1 and W.G9_TT_MU == 0.03 and W.G9_M1_S1 == 7.0 and W.G9 == 5)
     old = (W.G9_TT, W.G9_TT_MU)
     try:

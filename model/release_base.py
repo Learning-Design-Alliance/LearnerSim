@@ -60,7 +60,7 @@ SOURCES = {"G9": "D0063", "G9_F1_SESS": "D0005", "G9_F1_RTRACE": "D0005", "G9_R1
                                    "ENG_EPISODE")},
            **{k: "D0063" for k in ("G9_GFIX", "G9_M1_M", "IL_D1", "D1_C0", "D1_SIM_MAX", "D1_G", "IL_D2",
                                    "D2_G", "D2_B")},
-           "G9_M1_S1": "D0069", "G9_TT": "D0069", "G9_TT_MU": "D0069",
+           "G9_M1_S1": "D0070", "G9_TT": "D0070", "G9_TT_MU": "D0070",
            **{k: "D0064" for k in ("ATT_ETA0", "ATT_ETA0_OBS", "C4S_DIAG", "C4_ETA0", "ASK_DT", "G_LESSON", "G_PRACTICE")},
            "evaluate.R58_DESIGN_FIX": "D0002"}
 REL_OVERRIDE = [f"{k}={int(v) if isinstance(v, bool) else v}" for k, v in REL.items()]

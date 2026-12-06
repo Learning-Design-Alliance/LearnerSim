@@ -1,4 +1,4 @@
-# D0069 G9 M1 gains a memory chain (G9_TT 1, G9_TT_MU .03) and G9_M1_S1 moves to 7 days (proposed for the release base)
+# D0070 G9 M1 gains a memory chain (G9_TT 1, G9_TT_MU .03) and G9_M1_S1 moves to 7 days (proposed for the release base)
 
 Recorded 6 Dec 2026. Proposed and tested by an agent for the maintainer. **Proposed, not adopted**: the pull request that
 records it is a draft, and it waits on a shared retention check (below). Three constants change their defaults in
