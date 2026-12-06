@@ -393,6 +393,15 @@ R30_FLOOR_GAIN, R30_LAB_DAYS, R30_RET_HALF = 0, 0.0, 0.0
 # R18_FB: attempt() passes feedback=True to update_stability (a failed retrieval followed by the answer is
 #   restudied, v7k's rule: stability at least FB_S x S0).
 R30_KAPPA, R18_FB = 0.0, False
+# Durable-form rivals (context-dependent forgetting, 6 Dec 2026; 0 = off = the hyperbolic form above). Each replaces the
+# share of the above-floor gain kept t calendar days after last practice, k(t) = 1 / (1 + t / h) with h the component's
+# half-life, by a form that falls faster in the first weeks and flattens later (Wixted & Ebbesen 1991; Radvansky et al.
+# 2022). decay_to applies k(t_now) / k(t_prev), so a component's loss telescopes to k(t) whatever the call pattern.
+# DUR_FORM 1 power law: k(t) = (1 + t / (DUR_PW_C h)) ** -DUR_PW_A.
+# DUR_FORM 2 two-rate:  k(t) = DUR_TR_PHI exp(-t / DUR_TR_TAU) + (1 - DUR_TR_PHI) / (1 + t / (DUR_TR_HX h)).
+DUR_FORM = 0
+DUR_PW_C, DUR_PW_A = 0.05, 0.29
+DUR_TR_PHI, DUR_TR_TAU, DUR_TR_HX = 0.3, 10.0, 2.0
 IDIO_SD = 0.35
 # Response noise structure (switch, off by default): most of an answer's noise is a persistent
 # learner-by-item state drifting over days, with fresh logistic noise of scale S_RESP per attempt; the
@@ -2313,6 +2322,15 @@ def summer_use(w: World, c0: int, c1: int):
         w.last_prac[i, k] = d
 
 
+def dur_kept(t, half):
+    """Share of the above-floor gain kept t calendar days after last practice under DUR_FORM (1 or 2)."""
+    if DUR_FORM == 1:
+        return (1 + t / (DUR_PW_C * half)) ** -DUR_PW_A
+    if DUR_FORM == 2:
+        return DUR_TR_PHI * np.exp(-t / DUR_TR_TAU) + (1 - DUR_TR_PHI) / (1 + t / (DUR_TR_HX * half))
+    return 1 / (1 + t / half)
+
+
 def decay_to(w: World, cal: int):
     """Forgetting of each component's learned gain while unused, from the last call up to calendar day cal."""
     if cal <= w.decay_cal:
@@ -2337,7 +2355,8 @@ def decay_to(w: World, cal: int):
             kept = w.r30_lab * np.exp(-(cal - w.decay_cal) / R30_LAB_DAYS)
             w.theta = w.theta - (w.r30_lab - kept)
             w.r30_lab = kept
-        factor = (1 + t_prev / w.half) / (1 + t_now / w.half)
+        factor = dur_kept(t_now, w.half) / dur_kept(t_prev, w.half) if DUR_FORM else \
+            (1 + t_prev / w.half) / (1 + t_now / w.half)
         if R30_FLOOR_GAIN:
             floor = w.theta0 + FLOOR_FRAC * np.maximum(w.peak - w.theta0, 0)
         else:
