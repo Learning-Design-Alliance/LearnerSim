@@ -7,6 +7,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Added
 
+- `N1_low_takeovers` and a precision sub-run for BF1_context (D0066; `model/reviews/2026-12-06-band-review-w5-statistic-changes.md`):
+  the number of the 27 low-C tipping games in which the minority's practice took over (final share above .5), beside
+  N1_low_mean; and `model/precision_subrun.py`, one world of 4,500 learners run to the summer wave that reads
+  BF1_context, BF_ind and BF2_angle through the registered functions (`*_sub` keys), for a per-run noise ceiling of
+  about .87 at 18% more time per run. `patterns.ld_paired` takes an optional `stream` (default unchanged). Report-only;
+  the fast tier's reference gains one key and changes none. Bands are requested from a fitting-blind reader.
 - Report-only diagnostics for two subsystem tests (#422, D0065): `bel_next_ach_beta` (belonging at the end of year 1
   on maths at the end of year 2, controlling for year-1 maths; within-class z-scores, pooled), `bel_resid_stability_1y`
   and `bel_raw_stability_1y` (year-apart stability of belonging, residualised on each year's class-relative standing),

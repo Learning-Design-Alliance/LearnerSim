@@ -1308,6 +1308,9 @@ def w1_belonging_intervention(w):
 
 
 N1_REPS = 8  # further games per low C for N1_low_mean (D0054), each on its own stream [5403, C x 100, rep]
+# N1_low_takeovers (D0066): a game counts as a takeover when the final share of uncommitted learners using the
+# minority's practice is above one half, the source's success line (Centola et al. 2018; target_grades.NULL_VALUE N1_low)
+N1_TAKEOVER = 0.5
 
 
 def n1_tipping(w):
@@ -1326,12 +1329,17 @@ def n1_low_mean(w, shares, reps=None):
     shares over the same three games and N1_REPS further games per C, each on its own stream (practice_game reads the
     world and writes nothing, so nothing else moves): the same question, whether a committed minority at or below 20%
     leaves the convention standing, over 3 (1 + N1_REPS) games instead of a maximum over 3. N1_low_mean_1game is the
-    mean over the three original games alone (the definition's change without the replication)."""
+    mean over the three original games alone (the definition's change without the replication).
+    N1_low_takeovers (D0066) is the number of those games (N1_low_games of them) in which the minority's practice took
+    over: its final share among the uncommitted above N1_TAKEOVER. The share sits at or near 0 in most games, so a mean
+    of shares is pinned at its floor; the count is a binomial statistic that asks the band's question directly."""
     reps = N1_REPS if reps is None else reps
     low = [C for C in shares if C <= 0.20]
     extra = [W.practice_game(w, C, rng=np.random.default_rng([5403, int(round(C * 100)), r])) for C in low for r in range(reps)]
-    return {"N1_low_mean": float(np.mean([shares[C] for C in low] + extra)),
-            "N1_low_mean_1game": float(np.mean([shares[C] for C in low])), "N1_low_games": len(low) * (1 + reps)}
+    games = [shares[C] for C in low] + extra
+    return {"N1_low_mean": float(np.mean(games)),
+            "N1_low_mean_1game": float(np.mean([shares[C] for C in low])), "N1_low_games": len(low) * (1 + reps),
+            "N1_low_takeovers": int(sum(v > N1_TAKEOVER for v in games))}
 
 
 def n2_board(w, pre):
@@ -1466,16 +1474,20 @@ def arms(b, seed):
     return rng.random(W.N_LEARNERS) < 0.5
 
 
-def ld_paired(w):
+def ld_paired(w, stream=None):
     """LD_high on a paired design (D0041): every learner practises the high-success component in recall ('cr') on one
     branch and recognition ('mc') on an identical copy, then both run the same five days and sit form 6104. The copies
     share their state (common random numbers), so the per-learner difference carries little of the between-learner
-    variance: SE about .011 against LD_high's .052. Scaled by the pooled SD of the two copies' scores."""
+    variance: SE about .011 against LD_high's .052. Scaled by the pooled SD of the two copies' scores.
+    stream: None (the default) copies the world's own stream into both branches; a seed sequence gives both branches
+    that fresh stream instead (still common to the two), so the readout can be repeated on one world (D0066)."""
     hi = W.comp(W.MATHS, 2)
     every = np.arange(W.N_LEARNERS)
     t = {}
     for fmt in ("cr", "mc"):
         b = W.branch(w)
+        if stream is not None:
+            b.rng = np.random.default_rng(stream)
         for _ in range(6):
             W.attempt(b, every, W.MATHS, np.full(len(every), hi), np.full(len(every), -1), **_no_help(),
                       cued=np.ones(len(every), bool), fmt=fmt, log=False)
