@@ -2364,7 +2364,7 @@ mechanisms:
       equation: 'estimator.py (not in world.py; reads answers only): s_lk = mu_k + lambda_k g_l + u_lk + beta log(1 + earlier
         attempts on k), g ~ N(0,1), u ~ N(0, D_k); P(y=1) = c_i + (d_i - c_i) sigmoid(a_i (s - b_i)); each answer a Gaussian
         site by moment matching (fstep.run_gauss, adf), evidence decayed by (1 + 0.1 days)^-0.5 at the next update; items
-        and prior by EM on a separate calibration cohort; claims P(s^ > c | y) on the reference success logit s^'
+        and prior by EM on a separate calibration cohort; claims the domain score: expected P(correct) on the competency''s item population, unaided, with no item memory, at a stated horizon; next-answer correctness is a required check, and the recovery test is on the same scale (P(s^ > c | y) on the reference success logit s^ is retired as the claim)'
       sources:
       - term: higher-order state (general level plus skill-local u)
         source: 'de la Torre & Douglas 2004, Psychometrika, doi:10.1007/bf02295640 (citation checked on Crossref); grey-box
