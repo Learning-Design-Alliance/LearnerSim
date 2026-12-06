@@ -7,6 +7,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Added
 
+- Report-only diagnostics for two subsystem tests (#422, D0065): `bel_next_ach_beta` (belonging at the end of year 1
+  on maths at the end of year 2, controlling for year-1 maths; within-class z-scores, pooled), `bel_resid_stability_1y`
+  and `bel_raw_stability_1y` (year-apart stability of belonging, residualised on each year's class-relative standing),
+  and `sitting_rapid_acc_coupling` (within-learner r across sittings of rapid share and unrushed accuracy) under NT10,
+  with an NT30 variant and positivity counts. Nothing is drawn and no existing statistic moved; the fast tier's
+  reference gains 11 keys (`checks/test_r422_diagnostics.py`).
 - Practice-observation switches, off by default (D0064; `model/reviews/2026-12-05-band-review-practice-observation-fit.md`):
   `ATT_ETA0` (an intercept on the attempt logit), `ATT_ETA0_OBS` (screen only), `C4S_DIAG` and `C4_ETA0` (C4S read on a
   draw-free diagnostic outcome, its source's instrument; reports `C4S_diag_acc`) and `ASK_DT` (the help-ask threshold).
