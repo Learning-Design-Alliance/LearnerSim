@@ -51,24 +51,34 @@ The tie-break between S7-CH0.03 and S15-DL0.3 is close (0.216 against 0.221). On
 B2 g sit nearer the published .62: a reviewer who weighs B2's level over the retention midpoints would take S15-CH0.01 or
 S15-DL0.3. The registered rule takes S7-CH0.03, and this record follows it. The degree-of-learning floor's long gap is
 flat past 180 days, because its floor is reached (the shape of Bahrick's permastore); the course sources at 70 and 108
-weeks (Johnson: .25, .23) lie below it, but no registered band reaches that far. On the tuned targets at full size the
-floor arm put RE2 out of its band (+.035, se .005) and the μ .01 arm put G1R_pap out; the proposed arm moved no tuned row
-out beyond 2 paired SE (*Full tier* below). `G9_DL` stays off and available.
+weeks (Johnson: .25, .23) lie below it, but no registered band reaches that far. On the tuned targets at full size (the
+study's reading, on the registry before D0067's prediction-interval bands) the floor arm put RE2 out of its band (+.035,
+se .005) and the μ .01 arm put G1R_pap out; the proposed arm moved no tuned row out beyond 2 paired SE (*Full tier*
+below). `G9_DL` stays off and available.
 
 **Not tested (deferred rivals).** MCM (Mozer et al. 2009); ACT-R decay (Pavlik & Anderson 2005); PPE (Walsh et al.
 2018); single-trace fragility (Wickelgren 1974; Wixted 2004); cascades (Fusi et al. 2005; Benna & Fusi 2016); Körding et
 al. 2007; SAM (Raaijmakers 2003); this repository's TWO_STORE, MEM_FLOOR, INTF, SAV, R30_LAB and G9 form 6; the
 combinations CHAIN + floor and SPLIT + floor.
 
-**Fast tier.** FULLTIER_FAST
+**Fast tier.** **It fails on the proposed base.** RULE, BASE, IDENTITY and PLANTS pass; TARGETS fails on
+KPbT_strong: .785 at seed 0 against [.55, .75], 2.95 seed SDs above; in band on 0 of 16 spent seeds (15 of 16 on the
+D0064 base; mean .722 to .772). KPbT_weak_e is a near miss (.709 against [.40, .70]; mean .642 to .692, in band on 12 of
+16). Both rise because the chain keeps more of what the course taught; KPb_before, read before the course, does not
+move. P13_summer_loss falls (mean .340 to .255) and stays in band. No band is touched (band review below).
 
-**Full tier.** FULLTIER_FULL
+**Full tier.** Four spent seeds at N 1500 (the tuned targets' readout), paired against the D0064 base on this tree.
+Tuned rows in band: 33 of 34 under the D0064 base, 32 under the proposed base. V8E_r_value_pre leaves (.269 to .276
+against [.168, .271]; +.007, se .007, not beyond 2 paired SE); no tuned row leaves on a real move. The largest real moves
+on tuned rows are P13_summer_loss -.082 (se .012) and H1_top -.035 (se .002), both staying in band. At full size
+KPbT_strong rises from .725 to .776 (+.050, se .002), out of its band, as in the fast tier.
 
-**Waits on.** A shared retention check, owned by another study and not yet run: the four memory arms (the release and
-the three above) read against a pooled retention band referenced at one day. Its one-hour reference bin is empty in the
-simulator, so it waits for the one-day-referenced band. This record is not adopted, and the pull request does not
-merge, before that check passes. A change to the base is then the release session's (CONTRIBUTING.md, *Monthly
-validation*).
+**Waits on.** A shared retention check, owned by another study: the four memory arms (the D0064 base, the proposed
+arm and the two rivals) read against a pooled retention band referenced at one day. It has run, and **every arm fails at
+7 and 14 days, the D0064 base included**; the arms are within .008 of one another, so the failure is shared and not the
+memory form's. Its cause is being diagnosed. This record is not adopted, and the pull request does not merge, before that
+diagnosis and the maintainer's decision, which also has KPbT_strong to settle (above). A change to the base is then the
+release session's (CONTRIBUTING.md, *Monthly validation*).
 
 **Unsourced and fitted values, disclosed.** `G9_TT_MU` and `G9_M1_S1` are fitted, not sourced. 7 days is the lower edge
 of the registered S1 grid. `G9_M1_S1` was fitted to P13_summer_loss without the chain (D0062, D0064); with it, P13 is

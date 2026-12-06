@@ -132,6 +132,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Changed
 
+- Proposed, not adopted (draft pull request; D0069; `model/reviews/2026-12-06-band-review-memory-chain.md`): the release
+  base with G9 M1's memory chain (`G9_TT` 1, `G9_TT_MU` .03) and `G9_M1_S1` 7, both fitted, chosen by a two-trace memory
+  study's rule registered before its fresh seeds. The fast tier's reference and seed SDs are remade (base digest
+  `9505e3bc618af096`); the fast tier fails on KPbT_strong (.785 against [.55, .75]). `checks/test_g9_tt.py` checks the
+  chain's closed form; `fast_tier.TT_OFF` keeps the D0064 base reachable. Waits on the shared retention check (every arm
+  fails it, the D0064 base included) and the maintainer.
 - Held-out bands, target values and registry records are read from a private file (D0068;
   `model/reviews/2026-12-06-band-review-sealed-bands.md`): `model/sealed_bands.py` reads the file named by
   `LEARNERSIM_SEALED_BANDS`; without it a held-out band is absent and a check on it reads `SEALED` (no verdict), counted
@@ -225,6 +231,9 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Fixed
 
+- `model/lab/clone_lab.py`'s default files gain `model/sealed_bands.py`, `checks/sealed_keys.py` and
+  `checks/sealed-keys.json`: since D0068 `targets.py` imports `sealed_bands`, which reads `sealed_keys`, so every lab job
+  (the final-calibration readouts among them) failed with ModuleNotFoundError.
 - Two statistics no longer crash the run. `kp_before` skips a component on which the world drew no trap item, as
   `kp_end` does (NaN only when no domain has one; issue #373). `z3_assistance` leaves out learners with no year-2
   maths attempt (NaN when fewer than ten remain). Only runs that crashed change: the fast tier is byte-identical
