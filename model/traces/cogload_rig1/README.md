@@ -16,8 +16,8 @@ units with a target of its own, so carries it as `untested-cognitive-load`; its 
 phase ledger (`out/ledger/subsystems-phase.json`) puts its units in **B01** (P3 attempt: response, with effort-state,
 known-state, observation-measurement and response; its only target SL1_err is diagnostic), **B48** (P4 attempt:
 learning, alone) and **B57** (P6 weekly, alone); B48 and B57 list no target. mechanisms.yaml maps four held-out targets
-to it (D1_interactivity, P4_expert, P4_novice, Z3_increase); the whole model fails all four (STATUS.md: P4_novice .105
-vs [.2, .9], P4_expert **+.305** vs [-.8, -.1]). No earlier cognitive-load harness exists (`traces/`, a working note not in this repository, items
+to it (D1_interactivity, P4_expert, P4_novice, Z3_increase); the whole model fails all four (STATUS.md: P4_novice [sealed]
+vs [[sealed], [sealed]], P4_expert **[sealed]** vs [[sealed], [sealed]]). No earlier cognitive-load harness exists (`traces/`, a working note not in this repository, items
 ledger). The shape copied is `traces/attribution_rig.md` (schedule mode, a merged block, rules and priors committed
 before any run).
 
@@ -47,8 +47,8 @@ with their inputs held, so a pass moves cognitive-load's rung only.
   unassisted, in the bottom (P4_novice) and top (P4_expert) thirds of the pre-probe. N = 1,500 per seed.
 
 **Targets: P4_novice and P4_expert** (targets.yaml; held-out; Tetzlaff et al. 2025; every clause **soft**, fit-band,
-under blind grades): P4_novice band **[0.2, 0.9]** (low-prior learners learn better with high assistance),
-P4_expert band **[-0.8, -0.1]** (high-prior learners learn better with low assistance). Soft: direction and rough size
+under blind grades): P4_novice band **[[sealed], [sealed]]** (low-prior learners learn better with high assistance),
+P4_expert band **[[sealed], [sealed]]** (high-prior learners learn better with low assistance). Soft: direction and rough size
 only. D1_interactivity (model-coded target) and Z3_increase (band from a richer predictor set than any harness) are not
 read here.
 
@@ -91,9 +91,9 @@ band edge is reported as `EDGE` beside the verdict and does not change it. No co
   the side of the miss goes to triage (PLAYBOOK 1, a fresh-eyes audit of levels 1-4 first), and the mechanism keeps
   flying flagged (`untested-cognitive-load`).
 
-Priors: N0 P4_novice inside **.55** (assistance removes two elements, so an overloaded novice's gain rises by up to
-exp(1.2) = 3.3); N0 P4_expert inside **.30** (the redundancy cost halves gain only on automated components, whose
-remaining gain (1 - theta/L) is small); N0 both inside (PASSES) **.25**; N1 outside at least one **.90**; N2 P4_novice
+Priors: N0 P4_novice inside **[sealed]** (assistance removes two elements, so an overloaded novice's gain rises by up to
+exp([sealed]) = [sealed]); N0 P4_expert inside **[sealed]** (the redundancy cost halves gain only on automated components, whose
+remaining gain (1 - theta/L) is small); N0 both inside (PASSES) **[sealed]**; N1 outside at least one **[sealed]**; N2 P4_novice
 within .05 of N0's **.70** (the learning route carries the novice effect; the probes are unassisted); N3 P4_novice within
 .05 of N1's **.75**.
 
@@ -119,8 +119,8 @@ near the limit at k .25, z -2.8).
 **Floor run 2 (18:03 UTC, after amendment 1 was committed in an earlier commit at 17:59 UTC): `INSTRUMENT FAILED`, by criterion
 (b) on P4_novice only.** Mirror anchors found; every reading within 2 SE of its truth (readings sit .02-.03 above their
 truths on seeds 10-19, about one SE, on both keys and in P_0); the plant now has the right sign on both keys (novice
-truths .069 to .236, rising then saturating above k 1; expert truths -.111 to -1.953). P4_expert passes (b): smallest
-separated shift .082. P4_novice fails it on the grid: k .25 plants a shift of .120 and reads z 2.9 against P_0 (just
+truths [sealed] to [sealed], rising then saturating above k 1; expert truths [sealed] to [sealed]). P4_expert passes (b): smallest
+separated shift [sealed]. P4_novice fails it on the grid: k [sealed] plants a shift of [sealed] and reads z [sealed] against P_0 (just
 under 3), and the next point, k .5, plants .192, above the .15 limit. The instrument resolves about .12-.125 (3 x the SE
 of a difference of two 10-seed means, .040), so the failure is again the grid's spacing, not the instrument, but the
 rule as written fails and is recorded (`floor-run2.json`).
@@ -150,7 +150,7 @@ against P_0; smallest separated shift novice .136, expert .082 (limit .15). Outp
 | N3 GAMMA_L = 0 (response route alone) | -.022 (.074) | -.055 (.068) | -.023 / -.033 | .256 |
 | S1 more experts (loc +.5) | .739 (.091) | -.029 (.072) | +.185 / -.027 | .367 |
 
-Bands: P4_novice [.2, .9], P4_expert [-.8, -.1]. (Gain: mean change in frac over the unit, in the pre-probe terciles.)
+Bands: P4_novice [[sealed], [sealed]], P4_expert [[sealed], [sealed]]. (Gain: mean change in frac over the unit, in the pre-probe terciles.)
 
 - **Verdict by the rule:** N1 is outside both bands, so the null fails; N0 is inside the novice band (.857, .043 below its
   top edge, under one SD: `EDGE`) and **above** the expert band (+.059 against a top edge of -.10): `FAILS RIG 1
@@ -163,7 +163,7 @@ Bands: P4_novice [.2, .9], P4_expert [-.8, -.1]. (Gain: mean change in frac over
   against -.033 in the null, because overload relief offsets the halving even for the top third (pre-probe accuracy
   on the composite is low, .26, so most of the top third still carries overload on the composite). With more experts
   (S1) the expert d falls to -.029, still above the band. The null's own -.079 is the redundancy cost alone.
-- **What it locates.** The whole model's P4_expert miss (+.305, the wrong sign; STATUS.md) is not only a whole-model
+- **What it locates.** The whole model's P4_expert miss ([sealed], the wrong sign; STATUS.md) is not only a whole-model
   route: the mechanism's own form gives no expertise reversal when its inputs are held (+.059). Outside the block the
   whole model adds about +.25 more (memory, help and practice routes the schedule holds; the +.5 eta assisted answers
   get in practice feeds item memory there, which this harness freezes). The novice key passes alone at the band's top
@@ -179,7 +179,7 @@ rented machine (the queue never held an hour of work, SETUP section 4), $0 of sp
 ### Proposal (for the main session; no decision-log entry written here)
 
 One line: *"cognitive-load fails rig 1 on its own block (B01 unit + B48 + B57, schedule mode, soft P4; floor passes):
-P4_novice .857 inside [.2, .9] at EDGE, P4_expert +.059 above [-.8, -.1], null -.055/-.079 outside both, so its
+P4_novice [sealed] inside [[sealed], [sealed]] at EDGE, P4_expert [sealed] above [[sealed], [sealed]], null -.055/[sealed] outside both, so its
 isolated rung stays none and flight 2's 'validate cognitive-load alone' blocker is resolved as a fail: the mechanism keeps
 flying flagged (untested-cognitive-load narrows to 'tested alone: no expertise reversal'), and P4_expert goes to triage
 with a fresh-eyes level 1-4 audit (PROCESS 28) before any form work (the rival 'extraneous load as task design' or a
@@ -192,7 +192,7 @@ form is blamed.
 `cogload_triage.py` (this folder; outputs `triage/grid.json`, `triage/saturation.json`; rules and priors in
 `out/ledger/prior-cogload-triage-1106.json`, committed before any run). Write-up: `out/audit/cogload-triage-2026-11-06.md`.
 Level 5: of 74 settings of cognitive-load's own constants, one qualifies only at the band edge and two grid ends
-(P4_expert -.106, SD .084): a form sign. Level 6: the composite response tops out near .68, but zeroing assisted gain
+(P4_expert [sealed], SD [sealed]): a form sign. Level 6: the composite response tops out near [sealed], but zeroing assisted gain
 reaches -.626 while zeroing the redundancy multiplier reaches only -.086, so the redundancy cost's reach (a step on
 automated components only, relief free), not saturation, prevents a reversal. Two form proposals (F1 graded assistance
 cost on gain, F2 support carrying its own load) are written there for rig 0 and a rig-1 rerun; nothing was changed.
@@ -206,10 +206,10 @@ killed the first rig-1 run; its log is `rig1-killed-run.log`, and the run was re
 
 The harness is unchanged and world.py is untouched: each form is an in-memory patched copy of world.py. Each patch is
 exactly a no-op at its zero value (N0 .8572 / .0588).
-- **F1** (assisted composite gain x (1 - RHO frac), on top of the step) is **SUPPORTED at RHO = 1 only**: P4_novice .463
-  (.074), P4_expert -.207 (.079). RHO = 1 is the grid end and the form's natural bound, and RHO .75 gives -.098. The cost
+- **F1** (assisted composite gain x (1 - RHO frac), on top of the step) is **SUPPORTED at RHO = 1 only**: P4_novice [sealed]
+  ([sealed]), P4_expert [sealed] ([sealed]). RHO = 1 is the grid end and the form's natural bound, and RHO [sealed] gives -.098. The cost
   acts without any load term: the null with the form on reads -.35 / -.27.
 - **F2** (support carries KAPPA elements per covered component) is **NOT SUPPORTED**. At KAPPA ≤ 1, P4_novice reads
-  1.5-1.6. At KAPPA 2, P4_expert reads -.070.
+  [sealed]-[sealed]. At KAPPA 2, P4_expert reads [sealed].
 
 A pass makes F1 a candidate for staging only. Nothing is adopted.

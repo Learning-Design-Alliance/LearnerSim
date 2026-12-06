@@ -11,10 +11,10 @@ I am the fresh-eyes auditor who wrote `reviews/2026-11-06-obs-bratio-audit.md`, 
 
 Four of the five required changes, and both of the gate notes, were met:
 
-1. **P8_pre_post_dis is now banded.** It is read on [.872, .922] (`obs_bratio_cf.py:35`), which is `score_flight1.P8_BLIND_BAND`.
+[sealed] **P8_pre_post_dis is now banded.** It is read on [[sealed], [sealed]] (`obs_bratio_cf.py:35`), which is `score_flight1.P8_BLIND_BAND`.
 2. **LC is read on the right key.** The reader uses `LC_rho_cr_mid` with band (0, inf) (`:36`). `LC_rho` is now report-only (`:41`) and is skipped in the targets.yaml sweep (`:173`).
 3. **The iAFM rows are in.**
-   - `IAFM_theta_below_mastery` (-inf, 1.109] and `IAFM_delta_positive` [.005, inf) are counted (`:37-38`).
+   - `IAFM_theta_below_mastery` (-inf, [sealed]] and `IAFM_delta_positive` [[sealed], inf) are counted (`:37-38`).
    - `IAFM_theta` and `IAFM_delta` are shown against their fit bands (`:39`).
    - All four bands match `targets.STAGED_HELDOUT_1`.
    - `OCC_rt_*` are report-only (`:42`).

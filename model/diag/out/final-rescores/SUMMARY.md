@@ -10,7 +10,7 @@ Q1: the default is REJECTED when its posterior against the admissible sourced al
 
     ROW 408 CONSTANTS Q1: DEFAULT B0 NOT REJECTED (p 1.000 [1.000, 1.000], P(top) 1.000; ALTERNATIVES' TOTAL 0.000)
     ROW 408 CONSTANTS Q2: NO ADMISSIBLE ALTERNATIVE
-    ROW 408 CONSTANTS: RECOMMENDED DEFAULT B0 (DEFAULT KEPT: NOT REJECTED); ADEQUATE (MISSES ON TARGETS NOTHING HERE MOVES: NOTICE (+2.60)); DRIVEN BY n/a; MOVES: QRUN, SCHW; INADMISSIBLE: Q81 (A3 UNRESOLVED P10_var_ratio,P4_novice,PH_intrusive,Z1_answer_test), OLD408 (A3 UNRESOLVED P10_spurt,P10_var_ratio); UNRESOLVED (ADMITTED): none
+    ROW 408 CONSTANTS: RECOMMENDED DEFAULT B0 (DEFAULT KEPT: NOT REJECTED); ADEQUATE (MISSES ON TARGETS NOTHING HERE MOVES: NOTICE ([sealed])); DRIVEN BY n/a; MOVES: QRUN, SCHW; INADMISSIBLE: Q81 (A3 UNRESOLVED P10_var_ratio,P4_novice,PH_intrusive,Z1_answer_test), OLD408 (A3 UNRESOLVED P10_spurt,P10_var_ratio); UNRESOLVED (ADMITTED): none
 
 - Default B0: p 1.000 [1.000, 1.000], P(top) 1.000: NOT REJECTED.
 - No admissible alternative.
@@ -40,11 +40,11 @@ Q1: the default is REJECTED when its posterior against the admissible sourced al
 
     WORKED-EXAMPLE LOAD Q1: DEFAULT KS32 NOT REJECTED (p 0.405 [0.301, 0.510], P(top) 0.893; ALTERNATIVES' TOTAL 0.595)
     WORKED-EXAMPLE LOAD Q2: LEADING ALTERNATIVE KS16 (p 0.468 [0.346, 0.587] AMONG THE ALTERNATIVES, P(top) 0.667; NOT CLEAR); RUNNERS-UP: KS64 0.409 [0.275, 0.547], H2-THR 0.065 [0.043, 0.097], H2-EI 0.043 [0.031, 0.060], H2-MAX 0.015 [0.010, 0.024]
-    WORKED-EXAMPLE LOAD: RECOMMENDED DEFAULT KS32 (DEFAULT KEPT: NOT REJECTED); INADEQUATE AT P4_novice (-2.33); DRIVEN BY P4_expert +0.89, P4_novice -0.39, SA1 -0.06; MOVES: B6SRC_novice, B6SRC_reversal, B6_novice, B6_reversal, P4_expert, P4_novice, SA1; INADMISSIBLE: none; UNRESOLVED (ADMITTED): none
+    WORKED-EXAMPLE LOAD: RECOMMENDED DEFAULT KS32 (DEFAULT KEPT: NOT REJECTED); INADEQUATE AT P4_novice ([sealed]); DRIVEN BY P4_expert [sealed], P4_novice [sealed], SA1 [sealed]; MOVES: B6SRC_novice, B6SRC_reversal, B6_novice, B6_reversal, P4_expert, P4_novice, SA1; INADMISSIBLE: none; UNRESOLVED (ADMITTED): none
 
 - Default KS32: p 0.405 [0.301, 0.510], P(top) 0.893: NOT REJECTED.
 - Leader among the alternatives: KS16 p 0.468 [0.346, 0.587], P(top) 0.667.
-- Top of Q1: KS32 against KS16; deciding targets (log-lik of the best cells): P4_expert +0.89, P4_novice -0.39, SA1 -0.06.
+- Top of Q1: KS32 against KS16; deciding targets (log-lik of the best cells): P4_expert [sealed], P4_novice [sealed], SA1 [sealed].
 - Recommended default: KS32.
 
 ## SLEEP FORM (sleep-form)
@@ -92,7 +92,7 @@ Amendment 4: read without W2_bias_16plus_o0, W2_ece_minus_oracle_o0, W2_bias_16p
 ## Beside, deciding nothing
 
 - ROW 408 CONSTANTS, every cell admitted (the guard's UNRESOLVED and INADMISSIBLE cells included): B0 0.520 [0.474, 0.569]; Q81 0.465 [0.418, 0.511]; OLD408 0.014 [0.012, 0.017].
-- The guard's named keys on PAT (N 1500, 16 seeds, motivation settings on), per cell: B0: TG_ratio 2.513 (in), AT5_d 0.023 (in), P8_pre_post 0.796 (OUT); Q81: TG_ratio 2.542 (in), AT5_d 0.013 (in), P8_pre_post 0.793 (OUT); OLD408: TG_ratio 2.526 (in), AT5_d 0.009 (in), P8_pre_post 0.795 (OUT).
+- The guard's named keys on PAT (N 1500, 16 seeds, motivation settings on), per cell: B0: TG_ratio [sealed] (in), AT5_d [sealed] (in), P8_pre_post [sealed] (OUT); Q81: TG_ratio [sealed] (in), AT5_d [sealed] (in), P8_pre_post [sealed] (OUT); OLD408: TG_ratio [sealed] (in), AT5_d [sealed] (in), P8_pre_post [sealed] (OUT).
 - PK0, every cell admitted (the guard's UNRESOLVED and INADMISSIBLE cells included): PK32 0.410 [0.361, 0.457]; PK22 0.349 [0.303, 0.395]; PK42 0.150 [0.122, 0.187]; B0 0.090 [0.077, 0.104].
 - R407_NEW, every cell admitted (the guard's UNRESOLVED and INADMISSIBLE cells included): B0 0.553 [0.508, 0.599]; R407 0.447 [0.401, 0.492].
 

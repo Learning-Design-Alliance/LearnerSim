@@ -2,8 +2,8 @@
 
 5 Nov 2026, claude/unspecified (worker; no part in the B07 rule or run, the chunking equation audit or CHUNK_1104).
 Flight-1 readiness lists "rerun chunking's isolation test until it passes at C2" (criterion b, subsystem `structure`).
-The B07 rule and result are in traces/windtunnel_B07.md (FAIL on 4 Nov: P10_spurt mean .0072 against >= .05,
-P10_var_ratio 1.014 against >= 1.15; byte identity held; null no events). PROCESS 28: no parameter, form or theory
+The B07 rule and result are in traces/windtunnel_B07.md (FAIL on 4 Nov: P10_spurt mean [sealed] against >= [sealed],
+P10_var_ratio [sealed] against >= [sealed]; byte identity held; null no events). PROCESS 28: no parameter, form or theory
 triage of this miss before levels 1-4 are audited by a fresh reader. Nothing here is tuned, and no held-out value is a
 target of any change.
 
@@ -36,7 +36,7 @@ Prior, before the checks: P(at least one level of 1-4 alone explains why the tes
 - world.py since the B07 run (4 Nov 23:33 UTC): one commit (5 Nov) adds three switches, OCC_SD,
   CURRIC_LESSON and RATE_COMMON, each default 0 and byte-identical off; none touches the B07 slice.
 - `windtunnel_block.py --check` (5 Nov): B07 still resolves to attempt() 1832-1833 and 1853-1866, the same stores.
-- The current flight-1 base (`base-f1`, run 5 Nov) reads P10_spurt .012537, .005245, .003853 and P10_var_ratio
+- The current flight-1 base (`base-f1`, run 5 Nov) reads P10_spurt [sealed], [sealed], [sealed] and P10_var_ratio
   1.052123, 1.004633, .983983 on seeds 0-2: equal to B07's block values to every printed digit (out/windtunnel-rig1.json).
 
 So the re-run is **skipped**: its outcome is the 4 Nov FAIL with identical numbers (prior .01, no reason to spend
@@ -69,7 +69,7 @@ three full-size runs on it). Reading the existing runs instead cost no core-time
 4. **Code: not clear.** out/audit/chunking.md §2(a) confirmed a code/design disagreement: after discovery pK grows on
    every composite attempt, used or not (spec: "takes over logistically with use"); 22% of pK growth came from attempts
    that never used the route. The fix exists as `CHUNK_1104` (default 0, not registered). mechanisms.yaml already names
-   it as chunking's C2 blocker. It does not rescue P10 (seed-0 N 500 trace: P10_spurt -.001 -> .017, var ratio .986 ->
+   it as chunking's C2 blocker. It does not rescue P10 (seed-0 N 500 trace: P10_spurt [sealed] -> [sealed], var ratio [sealed] ->
    1.029), but chunking cannot reach C2 at any rig while it stands.
 
 **Conclusion.** Levels 1 and 4 each alone stop chunking reaching C2 through B07, and level 2 limits what a B07 pass

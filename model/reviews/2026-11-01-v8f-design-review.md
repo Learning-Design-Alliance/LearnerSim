@@ -183,7 +183,7 @@ now reaches effort, test effort, choice, quitting and gaming.
   - Path 1 raises r(v, pre) from ≈ .15 to ≈ .24 (toy), which raises r(effort, pre) and pushes a_V down. As written
     (.26–.37) this is worse.
   - List r(effort, pre) as an edge row.
-- **AT4** (AT4_r .098, lower edge .05). The route is mindset → ability attributions → AB_BETA → β → value → effort →
+- **AT4** (AT4_r [sealed], lower edge [sealed]). The route is mindset → ability attributions → AB_BETA → β → value → effort →
   post. Path 1 keeps it only through β_sv's attribution hits; reading sc_resid alone would cut it.
 - **NW-h.** Its ablations implicate coupling and attribution: the same route. It is an ordering pattern, so it is harmed
   only by count.

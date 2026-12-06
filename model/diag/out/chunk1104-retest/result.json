@@ -800,13 +800,13 @@
    "near_edge": false
   },
   "KPbT_weak_n": {
-   "base": 0.4009353839967938,
-   "ch": 0.3997622222394442,
-   "d": -0.0011731617573495924,
-   "se": 0.0005809122616495857,
+   "base": null,
+   "ch": null,
+   "d": null,
+   "se": null,
    "band": [
-    0.4,
-    0.6
+    null,
+    null
    ],
    "verdict": "IN -> OUT",
    "near_edge": true
@@ -896,13 +896,13 @@
    "near_edge": false
   },
   "N2_overall": {
-   "base": -0.2058302632618745,
-   "ch": -0.20647794906448555,
-   "d": -0.0006476858026109837,
-   "se": 0.0027054997036930505,
+   "base": null,
+   "ch": null,
+   "d": null,
+   "se": null,
    "band": [
-    -0.4,
-    -0.1
+    null,
+    null
    ],
    "verdict": "IN -> IN",
    "near_edge": false
@@ -944,13 +944,13 @@
    "near_edge": false
   },
   "P1_share": {
-   "base": 1.0448304683326728,
-   "ch": 1.0746293317432942,
-   "d": 0.029798863410621095,
-   "se": 0.012017559045041183,
+   "base": null,
+   "ch": null,
+   "d": null,
+   "se": null,
    "band": [
-    0.85,
-    1.05
+    null,
+    null
    ],
    "verdict": "IN -> OUT",
    "near_edge": false
@@ -992,13 +992,13 @@
    "near_edge": false
   },
   "P5_rich_pt": {
-   "base": 0.8324648454384537,
-   "ch": 0.832698936142972,
-   "d": 0.00023409070451814524,
-   "se": 0.0011574320166569492,
+   "base": null,
+   "ch": null,
+   "d": null,
+   "se": null,
    "band": [
-    0.45,
-    0.85
+    null,
+    null
    ],
    "verdict": "IN -> IN",
    "near_edge": false
@@ -1064,13 +1064,13 @@
    "near_edge": false
   },
   "Z1_answer_test": {
-   "base": -0.015307925505546134,
-   "ch": -0.01194426823539314,
-   "d": 0.00336365727015299,
-   "se": 0.0027141273648209376,
+   "base": null,
+   "ch": null,
+   "d": null,
+   "se": null,
    "band": [
-    -0.1,
-    -0.02
+    null,
+    null
    ],
    "verdict": "OUT -> OUT",
    "near_edge": false

@@ -89,22 +89,22 @@ Beside: under row 408's adopted SKIP_PAV .53 and Q_RUN .74, REL reads +.195 and 
 ## Side effects, guard and rival test (row 408's readouts and guard)
 
     ROW 423 RIVAL TEST: NO ADMISSIBLE CELL BUT REL; INADMISSIBLE: SR0p25 (EXCLUDED AT B1); K1 (EXCLUDED AT B1); K3
-    (EXCLUDED AT B1); K8 (EXCLUDED AT B1); KC (EXCLUDED AT B1); SR0 (INADMISSIBLE AT P5_rich_pt +1.92 SD [+1.57, +2.28],
-    P8_pre_post +4.57 SD [+3.76, +5.38] (16 seeds)); K4 (INADMISSIBLE AT P1_gain +2.00 SD [+1.46, +2.53], P5_rich_pt
-    +1.58 SD [+1.21, +1.95], P8_pre_post +2.15 SD [+1.47, +2.83] (16 seeds))
+    (EXCLUDED AT B1); K8 (EXCLUDED AT B1); KC (EXCLUDED AT B1); SR0 (INADMISSIBLE AT P5_rich_pt [sealed] SD [[sealed], [sealed]],
+    P8_pre_post [sealed] SD [[sealed], [sealed]] (16 seeds)); K4 (INADMISSIBLE AT P1_gain [sealed] SD [[sealed], [sealed]], P5_rich_pt
+    [sealed] SD [[sealed], [sealed]], P8_pre_post [sealed] SD [[sealed], [sealed]] (16 seeds))
     ROW 423 FOR DAVID: START_RHO 0 (THE BOUNDARY; START_RHO <= 0.279 FITS THE CI) (THE RIVAL TEST KEEPS THE RELEASE
     BASE); NOTHING ADOPTED
 
 - **Every cell that brings rNG into the CI fails the guard.** The binding key is P8_pre_post, r(pre, post) on
   patterns.py's own tests, a held-out row used only as a guard.
   - On the 4-seed screen, START_RHO .5 and .25 move it about +3.2 SD away from its band.
-  - START_RHO 0 moves it +4.6 SD at 16 seeds, with P5_rich_pt +1.9 SD.
-  - The rate ties K1 and K3 also fit rNG, but they are far out on the screen: P8_pre_post +14 SD, P5_rich_pt +7.5 SD,
-    LA_diff +5 SD, D1_interactivity +3.5 SD.
+  - START_RHO 0 moves it [sealed] SD at 16 seeds, with P5_rich_pt [sealed] SD.
+  - The rate ties K1 and K3 also fit rNG, but they are far out on the screen: P8_pre_post +14 SD, P5_rich_pt [sealed] SD,
+    LA_diff +5 SD, D1_interactivity [sealed] SD.
   - K8 and KC move KPbT_* +5 to +7 SD; KC also moves P2_achievement +24 SD.
   - K4 is out at 16 seeds.
 - **START_RHO .75** is UNRESOLVED on the screen. It does not reach the CI, so it was not carried further.
-- **P8_pre_post is already out of its band on this base.** REL reads .792 against [.85, .89]. Row 408 joint read
+- **P8_pre_post is already out of its band on this base.** REL reads [sealed] against [[sealed], [sealed]]. Row 408 joint read
   .876-.877 on the base before D0027. Lowering START_RHO lowers it further: START_RHO 0 reads .753 and K4 .774.
   - A start less tied to the limit makes pre and post scores less rank-stable, which is why the source's rNG and this
     held-out row pull against each other in the model.
@@ -115,7 +115,7 @@ Beside: under row 408's adopted SKIP_PAV .53 and Q_RUN .74, REL reads +.195 and 
   - P13 +.013, away;
   - SIMON -.228, toward.
 - **Side effects of K4:** SIMON -.047, toward.
-- **The named guard targets for START_RHO 0:** TG_ratio 2.60 and AT5_d .018 are in band; P8_pre_post .753 is out.
+- **The named guard targets for START_RHO 0:** TG_ratio [sealed] and AT5_d [sealed] are in band; P8_pre_post [sealed] is out.
 - **Beside, deciding nothing:** the unconstrained likelihood over REL, START_RHO 0 and K4 is START_RHO 0 .9998, K4
   .0002, REL < .001. SIMON drives it: z +5.29 at REL, +.44 at START_RHO 0 and +4.28 at K4. START_RHO 0 has no other
   |z| > 2, apart from QRUN, NOTICE and SCHW, which no cell moves.
@@ -131,11 +131,11 @@ Beside: under row 408's adopted SKIP_PAV .53 and Q_RUN .74, REL reads +.195 and 
      START_RHO 1 stays.
 2. **Form for the calibration pass.** Carry START_RHO as a free setting on [0, 1] with prior mass on [0, .28]. Score
    SIMON with the paper-style statistic (configuration P, sigma .0469), not the error-free value: the error-free value
-   overstates the gap by about .1. Fit it jointly with whatever sets P8_pre_post and P5_rich_pt, because those two
+   overstates the gap by about [sealed]. Fit it jointly with whatever sets P8_pre_post and P5_rich_pt, because those two
    rows bind.
    - P8_pre_post is already out of band at the current base. That should be diagnosed before or within the pass (it
      moved with D0027). Otherwise START_RHO is judged against a guard the base itself fails.
-   - If the joint pass cannot keep P8_pre_post admissible with START_RHO at or below .28, START_RHO stays 1. SIMON is
+   - If the joint pass cannot keep P8_pre_post admissible with START_RHO at or below [sealed], START_RHO stays [sealed] SIMON is
      then disclosed as a miss: z +5.3, rNG +.19 against -.059.
 3. **Rivals.** Do not carry K1, K3, K8 or KC as rivals into the pass in their off forms. Each is inadmissible by
    several SD on keys START_RHO does not touch. K4 (LESSON_PREP 0) is inadmissible and moves rNG only -.047.

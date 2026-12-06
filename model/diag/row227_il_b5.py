@@ -25,7 +25,7 @@ ontology/claims.yaml carries each estimate with its location):
   design (two sessions a week apart, 4 per skill each, check the next day) does not match its own source's dose.
 
 THE QUESTION (row 227 (b), as row 101's author put it). On the release base every SIM_MAX x DISC_G setting that raises
-B5 raises IL1_d1 about 2.5 times as fast. Row 101's records show both arms of B5 near floor (BASE: blocked test .19,
+B5 raises IL1_d1 about [sealed] times as fast. Row 101's records show both arms of B5 near floor (BASE: blocked test .19,
 blocked PRACTICE .27, against the source's 38% and 99%). Is the rate gap B5's floor compressing g? Read B5's design
 at a mid-range blocked accuracy, at the dial settings row 101 read IL1_d1 on, and see whether the IL1/B5 rate changes.
 

@@ -57,7 +57,7 @@ G2_share away from its edge and break G2 through G2_heavy undetected.
 ## 4. Other problems
 
 - **The carried list and edge-sitting status are themselves seed noise.** LC is carried in 2 of 5 batches and AT5 in 4.
-  On the pooled base AT5_d sits 0.64 SD from its edge, so it is edge-sitting; on c2's own base (SD .036) it was not,
+  On the pooled base AT5_d sits [sealed] SD from its edge, so it is edge-sitting; on c2's own base (SD [sealed]) it was not,
   so the count decided. Pooled, c2's AT5 (+1.6 < 2) would not
   have vetoed. Fix list, classification and base SD (4 df) from the pooled base re-runs.
 - **Multiple comparisons.** About 20–22 carried patterns are judged, not 40, but only the seven above can fire. Size k on the family rate, as above.

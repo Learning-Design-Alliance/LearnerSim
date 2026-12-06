@@ -10,17 +10,17 @@ seeds 148-157 (10 worlds, N 1,500, paired across arms). The refit used spent see
 
 | question | verdict (registered string) |
 |---|---|
-| Q1 | NOT REPRODUCED: AT4_r below band (full model; I = 6.61) |
+| Q1 | NOT REPRODUCED: AT4_r below band (full model; I = [sealed]) |
 | Q2 path_quit (primary) | OUT OF BAND WITHOUT A SIGNED SHIFT (shift +0.003, paired z +0.8, I 6.85) |
 | Q2 path_sc | MOVED, FULL MODEL NOT REPRODUCED (shift +0.077, paired z +21.1, I 10.32) |
 | Q2 path_val | OUT OF BAND WITHOUT A SIGNED SHIFT (shift -0.001, paired z -0.3, I 6.37) |
 | Q2 bundle | MOVED, FULL MODEL NOT REPRODUCED (+0.079, z +20.3; seven constants, not specific; wiring check) |
 | Q2 msw0 | MOVED, FULL MODEL NOT REPRODUCED (+0.078, z +16.1; wiring check) |
 | Q3 R1 | RIVAL REPRODUCES AT4_r EQUALLY WELL AT SOME LOADING (7 of 84 grid points; a reproduction set, not a prediction) |
-| Q3 R2 | RIVAL DOES NOT REPRODUCE AT4_r (min I 3.94 at rho 1.0, below band) |
+| Q3 R2 | RIVAL DOES NOT REPRODUCE AT4_r (min I [sealed] at rho [sealed], below band) |
 
 Means with 95% t intervals over the 10 counted seeds:
-- **The full model.** AT4_r .064 [.044, .083] against the staged band [.16, .23]. The cut I <= 3 accepts about
+- **The full model.** AT4_r [sealed] [[sealed], [sealed]] against the staged band [[sealed], [sealed]]. The cut I <= 3 accepts about
   [.14, .25]. The live sign check reads positive. The attenuated readings, sqrt(.70) and sqrt(.80), are further below
   the band (I 7.35 and 7.08).
 - **The paths.** The ability-attribution-to-quitting path (path_quit, the mechanism's named persistence path) carries

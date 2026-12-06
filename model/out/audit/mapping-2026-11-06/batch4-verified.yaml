@@ -5,24 +5,24 @@
 # Page numbers inside Tetzlaff and Marsh manuscripts were not individually re-derived (section numbers and text were); Sadler and Fang pages were.
 
 P4_novice:
-  estimand.reliability: {status: confirmed, value: as proposed, note: "Tetzlaff: inter-rater 94.63 % and kappa 0.85 present; no reliability of outcome tests coded or mentioned anywhere in the text (searched)."}
-  estimand.timing_lag: {status: confirmed, value: as proposed, note: "Criterion 3 reads 'measured after learners received instruction'; moderators are educational status, content domain, prior-knowledge assessment (section 6.4). No immediate/delayed text anywhere."}
+  estimand.reliability: {status: confirmed, value: as proposed, note: "Tetzlaff: inter-rater sealed % and kappa sealed present; no reliability of outcome tests coded or mentioned anywhere in the text (searched)."}
+  estimand.timing_lag: {status: confirmed, value: as proposed, note: "Criterion 3 reads 'measured after learners received instruction'; moderators are educational status, content domain, prior-knowledge assessment (section sealed). No immediate/delayed text anywhere."}
   harness.mismatches[timing_lag]: {status: confirmed, value: as proposed, note: "patterns.py p4_assistance l.1838-1862: 15 school days with a 4-attempt unit, post-probe 10 reps learn=False."}
   notes[0] (d 0.505 etc.): {status: confirmed, value: as proposed, note: "d 0.505 [0.260, 0.750], k 88, j 60, I2 90.87 %, Table 1 primary 2(4) -0.29 [-0.84, 0.27], metafor 4.60 / R 4.3.3 / clubSandwich, four-cell SMD: all verified."}
   notes[1] (harness d): {status: confirmed, value: as proposed, note: "d_between l.257-258 is as described."}
 
 TG_routine:
   harness.mismatches[3].source: {status: rejected, note: "Proposal is itself 'UNRESOLVED'. Schwartz et al. 2011 is closed access (OpenAlex: no OA copy; Stanford copies fail TLS). Verifier also could not read it. The source side stays missing; do not write 'not reported in source'."}
-  harness side: {status: confirmed, value: as proposed, note: "tf_tg l.1118-1146: invent 4 / tell 6 cued CR attempts, 5 school days, form 6110, dist default 0.0 (world.test_score l.2500-2501), TG_routine = r[a].mean()-r[~a].mean() at l.1143."}
+  harness side: {status: confirmed, value: as proposed, note: "tf_tg l.1118-1146: invent 4 / tell 6 cued CR attempts, 5 school days, form 6110, dist default sealed (world.test_score l.2500-2501), TG_routine = r[a].mean()-r[~a].mean() at l.1143."}
 
 TK_trap:
-  estimand.reliability: {status: confirmed, value: as proposed, note: "Sadler p.1031: KR-20 0.53, 0.64, 0.71 for the 20 common items."}
+  estimand.reliability: {status: confirmed, value: as proposed, note: "Sadler p.1031: KR-20 sealed, sealed, sealed for the 20 common items."}
   estimand.controls:
     status: corrected
     corrected_value: "As proposed, plus Table 3 also carries the interaction 'reading and math score x SMK&KOSM by item' (omitted from the proposal's list). Interactions: pretest-by-item x teacher knowledge; reading and math x teacher knowledge; pretest x reading and math; item difficulty x pretest by item."
     corrected_locator: "Sadler 2013 pp. 1032-1033, Table 3 (p. 1036-1037)"
     note: "Core list (grade, gender, parental education, race, half/full year, reading and math score, pretest by item, item difficulty in place of random item factor) verified. Minor omission only."
-  estimand.estimator: {status: confirmed, value: as proposed, note: "p.1033: PROC GLIMMIX 9.2, item scores in students in classrooms, 0/1 SMK and KOSM dummies, random item factor failed to compute; conversion to gain in pretest-SD units p.1038."}
+  estimand.estimator: {status: confirmed, value: as proposed, note: "p.1033: PROC GLIMMIX sealed, item scores in students in classrooms, 0/1 SMK and KOSM dummies, random item factor failed to compute; conversion to gain in pretest-SD units p.1038."}
   estimand.observed_or_latent: {status: confirmed, value: as proposed, note: "p.1032: binary item score is the DV; quote verified."}
   corrections.population_age: {status: confirmed, value: as proposed, note: "pp.1026-1027: 620 teachers of 7th and 8th grade physical science; 78 % 8th, 22 % 7th; 9,556 with two or three tests and demographics; 181 teachers."}
   corrections.timing_lag: {status: confirmed, value: as proposed, note: "p.1028 pretests at start of year, midyear and/or year-end; p.1032 year-end score else midyear, timing a control."}

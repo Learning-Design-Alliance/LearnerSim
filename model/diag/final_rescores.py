@@ -41,7 +41,7 @@ the calibration pass's settled changes as overrides, not adopted (PEND below):
   about .035 to .116 at this cell, disclosed with every result); EFF_HALF ln .5 / ln .21 = .44414 school days (the
   short-lag effort state, rounded .4441 in its record) with ENG_EPISODE 1 (the engagement episode kept).
   The bands are targets.bands() at this file's commit, which carry the five bands of the 25 Nov reviews (P2_self_concept
-  .15-.60, DC2_far -.15 to +.10, NWa_r .00-.28, M2_ratio not scored; P2-SC aligned).
+  [sealed]-[sealed], DC2_far [sealed] to [sealed], NWa_r [sealed]-[sealed], M2_ratio not scored; P2-SC aligned).
   Call this B0. In every re-score the current default is B0 itself (each rival's default is in the base).
 
 THE TWO QUESTIONS (the maintainer's rule of 25 Nov 2026; registered separately for every re-score):
@@ -109,7 +109,7 @@ between re-scores wherever the spec and readout are identical, so B0's records s
   Every job here runs with PORTABLE set (the PAT readout requires it; the others are indifferent to it).
 
 R1 ROW 408'S CONSTANTS WITH THE MOTIVATION SETTINGS ON. Why: row 408's joint re-score read its guard (TG_ratio, AT5_d,
-  P8_pre_post and every live band) on patterns.main at world defaults with R5 off; R5 moves P8_pre_post by 8.55 seed SDs.
+  P8_pre_post and every live band) on patterns.main at world defaults with R5 off; R5 moves P8_pre_post by [sealed] seed SDs.
   Arms (single-cell families, equal priors): B0 = (8, .53, .74) THE DEFAULT; Q81 = (8, .53, .81); OLD408 = (8, .6, .5)
   (the values before the adoption). The NOTICE_K 3 and 5 cells stay excluded (their TG_ratio exclusion is analytic in
   NOTICE_K and unaffected by R5: +5 to +10 SD). Targets: row 408's 15 (row408_constant_rivals.targets(): HALFORD, PKMIX,

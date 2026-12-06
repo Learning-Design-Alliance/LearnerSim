@@ -29,8 +29,8 @@
 
 | Pattern | Base | Edge-sitting (base) | c4m-misvar | c4m-misvar shift (SD) | c4m-misvar verdict |
 |---|---|---|---|---|---|
-| AT3 | 5/5 | — | 5/5 | AT3_quit +0.0 | ok |
-| AT4 | 5/5 | — | 5/5 | AT4_r -0.0 | ok |
+| AT3 | 5/5 | — | 5/5 | AT3_quit [sealed] | ok |
+| AT4 | 5/5 | — | 5/5 | AT4_r [sealed] | ok |
 | B2r | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | C4 | 5/5 | — | 0/5 | C4S_gap -3.9 | **harmed (count+other statistic)** |
 | EE1 | 5/5 | — | 5/5 | EE1_top_over_bottom +2.7 | ok |
@@ -38,20 +38,20 @@
 | G3 | 4/5 | G3_value@-0.35 | 4/5 | G3_value -0.0 (edge) | ok |
 | IL3 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | KP-b | 5/5 | — | 5/5 | KPb_before +0.0 | ok |
-| KP-g | 5/5 | — | 5/5 | KPg_gap -0.0 | ok |
-| LF | 5/5 | — | 5/5 | LF_rt +0.0 | ok |
+| KP-g | 5/5 | — | 5/5 | KPg_gap [sealed] | ok |
+| LF | 5/5 | — | 5/5 | LF_rt [sealed] | ok |
 | N1 | 5/5 | — | 5/5 | N1_low +0.0 | ok |
-| N2 | 4/5 | N2_bottom@-0.05 | 4/5 | N2_bottom -0.0 (edge) | ok |
+| N2 | 4/5 | N2_bottom@[sealed] | 4/5 | N2_bottom [sealed] (edge) | ok |
 | NW-h | 3/5 | — | 3/5 | — (no banded statistic) | ok |
-| P1 | 5/5 | — | 5/5 | P1_share_1101b +0.0 | ok |
+| P1 | 5/5 | — | 5/5 | P1_share_1101b [sealed] | ok |
 | P11 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | P13 | 5/5 | — | 5/5 | P13_summer_loss -0.0 | ok |
-| P3 | 5/5 | — | 5/5 | P3_d10 -0.0 | ok |
+| P3 | 5/5 | — | 5/5 | P3_d10 [sealed] | ok |
 | PS4 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | S1 | 5/5 | — | 5/5 | S1_harvesters -0.0 | ok |
-| TF | 5/5 | — | 5/5 | TF_ratio -0.0 | ok |
-| TG | 5/5 | — | 5/5 | TG_routine -0.0 | ok |
-| TK | 5/5 | — | 5/5 | TK_trap -0.0 | ok |
+| TF | 5/5 | — | 5/5 | TF_ratio [sealed] | ok |
+| TG | 5/5 | — | 5/5 | TG_routine [sealed] | ok |
+| TK | 5/5 | — | 5/5 | TK_trap [sealed] | ok |
 
 Harmed: ['C4']
 
@@ -59,28 +59,28 @@ Harmed: ['C4']
 
 | Pattern | Base | Edge-sitting (base) | c4m-stack-misvar | c4m-stack-misvar shift (SD) | c4m-stack-misvar verdict |
 |---|---|---|---|---|---|
-| AT3 | 5/5 | — | 5/5 | AT3_quit +0.0 | ok |
-| AT4 | 5/5 | — | 5/5 | AT4_r -0.0 | ok |
+| AT3 | 5/5 | — | 5/5 | AT3_quit [sealed] | ok |
+| AT4 | 5/5 | — | 5/5 | AT4_r [sealed] | ok |
 | B2r | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | EE1 | 5/5 | — | 2/5 | EE1_top_over_bottom +4.7 | **harmed (count+other statistic)** |
 | EE3 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
-| G3 | 5/5 | — | 5/5 | G3_pap -0.0 | ok |
+| G3 | 5/5 | — | 5/5 | G3_pap [sealed] | ok |
 | IL3 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
-| KP-g | 5/5 | — | 5/5 | KPg_gap -0.0 | ok |
-| LF | 5/5 | — | 5/5 | LF_rt +0.0 | ok |
+| KP-g | 5/5 | — | 5/5 | KPg_gap [sealed] | ok |
+| LF | 5/5 | — | 5/5 | LF_rt [sealed] | ok |
 | N1 | 5/5 | — | 5/5 | N1_low +0.0 | ok |
-| N2 | 3/5 | N2_bottom@-0.05 | 3/5 | N2_bottom -0.0 (edge) | ok |
+| N2 | 3/5 | N2_bottom@[sealed] | 3/5 | N2_bottom [sealed] (edge) | ok |
 | NW-h | 3/5 | — | 3/5 | — (no banded statistic) | ok |
-| P1 | 5/5 | — | 5/5 | P1_share_1101b +0.0 | ok |
+| P1 | 5/5 | — | 5/5 | P1_share_1101b [sealed] | ok |
 | P11 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | P13 | 5/5 | — | 5/5 | P13_summer_loss +0.0 | ok |
-| P3 | 5/5 | — | 5/5 | P3_d10 +0.0 | ok |
-| P5 | 5/5 | — | 5/5 | P5_rich_pt -0.0 | ok |
+| P3 | 5/5 | — | 5/5 | P3_d10 [sealed] | ok |
+| P5 | 5/5 | — | 5/5 | P5_rich_pt [sealed] | ok |
 | PS4 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | S1 | 5/5 | — | 5/5 | S1_harvesters -0.0 | ok |
-| TF | 5/5 | — | 5/5 | TF_ratio -0.0 | ok |
-| TG | 5/5 | — | 5/5 | TG_routine -0.0 | ok |
-| TK | 5/5 | — | 5/5 | TK_trap -0.0 | ok |
+| TF | 5/5 | — | 5/5 | TF_ratio [sealed] | ok |
+| TG | 5/5 | — | 5/5 | TG_routine [sealed] | ok |
+| TK | 5/5 | — | 5/5 | TK_trap [sealed] | ok |
 
 Harmed: ['EE1']
 

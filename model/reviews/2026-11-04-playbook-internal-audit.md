@@ -277,7 +277,7 @@ not built. The off-age blind reviews are staged, not applied, so the current ver
 off-age bands. In batch 2 no row was validated; nine are "disclosed transfers".
 
 **Classified.** Shape is implicit in tuple bounds: two-sided 80, lower-only 19, upper-only 6, sign-only (0, ∞) 1
-(AT4_r), plus several one-sided ±1e-9 bands that act as sign checks (TK_trap, PH_*, LD_high, M3_right_hub), and 9
+(AT4_r), plus several one-sided ±[sealed] bands that act as sign checks (TK_trap, PH_*, LD_high, M3_right_hub), and 9
 ordering checks in `score.ORDERINGS`. Roles are recorded by role events and code sets: counted, calibration (V8F_*,
 P2 self-concept), report-only, in-doubt, corrected-band, not-credited, staged. **There is no target type for a
 distribution or a function.** The §13 "collapsed heterogeneity" class and rule 7 ("ask whether it should be one

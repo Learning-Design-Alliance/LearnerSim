@@ -8,8 +8,8 @@ why: The widening rule scales a band by 1/sqrt(r) for an attenuated correlation 
   report, 11 Nov).
 superseded_records:
   KPa_intuitive:
-    reliability: 'unspecified: not established. The secondary source (Bao & Redish) gives only the item shares (90% correct
-      on the physics-worded sphere item; 54% correct and 36% choosing "the upward force on the elevator by the cables is greater
+    reliability: 'unspecified: not established. The secondary source (Bao & Redish) gives only the item shares (sealed correct
+      on the physics-worded sphere item; sealed correct and sealed choosing "the upward force on the elevator by the cables is greater
       than the downward force due to gravity" on the everyday elevator item) and no reliability. The primary paper (Steinberg
       & Sabella 1997, Phys Teach 35, 150-155) full text was not obtained, so whether it reports one is unknown.'
     unreported:
@@ -17,7 +17,7 @@ superseded_records:
       checked_in: 'Sabella 1999 ch. 4, pp. 37-49 (Table 4-2, p. 41): no reliability for the single FCI item or the share of
         errors'
       consequence: the share is one multiple-choice item's error distribution in one class (N about 28); its sampling error
-        is binomial (10 of 13 errors, exact 95% [.46, .95]), and an item's own reliability is not defined
+        is binomial (10 of 13 errors, exact sealed [sealed, sealed]), and an item's own reliability is not defined
       uncertainty: high
       widening:
         owed: no instrument reliability applies to one item's error share; its uncertainty is the binomial interval, to be
@@ -31,7 +31,7 @@ superseded_records:
       sizes. The existing record value stands.'
     unreported:
     - field: estimand.reliability
-      checked_in: checked Sec. II.A-II.D (pp. 1335-1345), Table I note (p. 1340), Figure I-II notes and footnotes 7-13. No
+      checked_in: checked Sec. II.A-II.D (pp. 1335-1345), Table I note (p. 1340), Figure I-II notes and footnotes 7-sealed No
         reliability of the daily correct-answer count or of the pre-change quartile assignment is given; the paper argues
         against mean reversion because the quartile is based on 'over a month of performance' (p. 1344)
       consequence: count noise in daily correct answers and quartile misassignment (regression to the mean for a bottom quartile

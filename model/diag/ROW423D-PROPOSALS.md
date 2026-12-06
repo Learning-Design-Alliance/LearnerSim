@@ -6,7 +6,7 @@ proposal is post hoc and exploratory. Each one says which files it would touch.
 ## P1. Read P8_pre_post on the reliability-matched form before START_RHO is judged against it
 
 - **What.** Adopt the form targets.py already stages (`STAGED_AUDIT_AT4P8`): patterns.HARNESS_P8REL = 1, and score
-  P8_pre_post_dis = P8_pre_post / sqrt(rel_pre rel_post) against MAP's latent band, [.85/.98, .89/.95] =
+  P8_pre_post_dis = P8_pre_post / sqrt(rel_pre rel_post) against MAP's latent band, [.85/[sealed], .89/[sealed]] =
   [.867, .937]. Then re-read row 423's guard on it.
 - **Files.** patterns.py (the harness default) and the target registry. Both are pinned, so this needs a D-numbered
   decision and the registry's blind confirmation of the converted band, as targets.py requires. **No world.py change.**
@@ -16,7 +16,7 @@ proposal is post hoc and exploratory. Each one says which files it would touch.
 
   On the staged form:
 
-  | cell | P8_pre_post_dis [I3] | against [.867, .937] |
+  | cell | P8_pre_post_dis [I3] | against [[sealed], [sealed]] |
   |---|---|---|
   | REL | .901 [.892, .911] | inside |
   | START_RHO .25 | .887 [.875, .899] | inside |
@@ -44,7 +44,7 @@ proposal is post hoc and exploratory. Each one says which files it would touch.
   - That shrinks the score's true spread, which lowers the observed P8 (attenuation) and raises P5_rich_pt.
   - The emulation with the existing START_H (h also loads L, and START_H moves the start's mean) restored the
     cross-component correlation to .67 and kept rNG inside Simonsmeier's CI (-.070 at START_RHO 0).
-  - But it raised P8 only +.008 (observed) and +.004 (staged), and lowered P5_rich_pt by .008.
+  - But it raised P8 only [sealed] (observed) and [sealed] (staged), and lowered P5_rich_pt by [sealed].
   - So P2 is second to P1. It removes the confound in the switch, so that START_RHO can be read as what it is meant to be:
     "the start's tie to L".
 - **Source status.** Simonsmeier et al. (2022), Table 2 and Table S1, report rNG -.059 alongside a pre-post correlation
@@ -56,7 +56,7 @@ proposal is post hoc and exploratory. Each one says which files it would touch.
 
 - START_RHO on [0, .28] (row 423), with P8 read through P1.
 - If P1 is adopted, row 423's rival test should be re-run with P8_pre_post_dis in place of P8_pre_post in the guard. On
-  this study's numbers START_RHO 0 would then pass P8 (P5_rich_pt's mean sits .005 above its band edge, with its
+  this study's numbers START_RHO 0 would then pass P8 (P5_rich_pt's mean sits [sealed] above its band edge, with its
   interval overlapping).
 - If P1 is not adopted, P8_pre_post cannot separate START_RHO's levels for the reason it misses at REL. It should then be
   disclosed as instrument-bound rather than used to keep START_RHO at 1.
@@ -70,5 +70,5 @@ proposal is post hoc and exploratory. Each one says which files it would touch.
 
 **Correction, 26 Nov (independent review).** The mechanism behind P1 is partly reliability and partly rank instability
 (about 42-45% of the drop on the staged form is the latter); P1 and P3 stand because on the staged form the base and
-START_RHO .25 and 0 read inside the band, but the P5_rich_pt means at START_RHO .25 and 0 (.853, .855) sit just above
+START_RHO [sealed] and 0 read inside the band, but the P5_rich_pt means at START_RHO [sealed] and 0 ([sealed], [sealed]) sit just above
 its edge (.85), so P5 binds in the calibration pass as well as P8.

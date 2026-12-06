@@ -136,17 +136,17 @@ G1_map:
     clause: "The G1 'map' statistic (mastery-approach goals) is positive; source and estimand not named in the record."
     grade: firm
     band_adequacy: adequate
-    basis: "As G1R_map: education MAp r=.13 [.10,.15] k=72. The record names no estimand (a record gap, not an evidence gap); graded as the same source."
+    basis: "As G1R_map: education MAp r=sealed [sealed,sealed] k=sealed The record names no estimand (a record gap, not an evidence gap); graded as the same source."
     read_level: FULL
     source_locator: "Van Yperen 2014 Table 3 Education row."
     blind: true
   size:
-    clause: "The statistic is .05 to .21."
+    clause: "The statistic is sealed to sealed."
     grade: soft
     band_adequacy: adequate
-    basis: "As G1R_map size; .13 [.10,.15] inside band. Unspecified estimand and age/outcome in the record lowers it to soft."
+    basis: "As G1R_map size; sealed [sealed,sealed] inside band. Unspecified estimand and age/outcome in the record lowers it to soft."
     read_level: FULL
-    source_locator: "Van Yperen 2014 Table 3."
+    source_locator: "Van Yperen 2014 Table sealed"
     blind: true
 G1_pap:
   dir:
@@ -204,15 +204,15 @@ G2_partial:
     clause: "Gaming correlates negatively with post-test, controlling prior."
     grade: soft
     band_adequacy: adequate
-    basis: "Baker 2004: gaming vs post-test r=-.38, F(1,68)=11.82 p<.01; controlling pre-test and general achievement F(1,59)=7.73 p<.01, partial correlation printed as 0.34 (sign unsigned in text; negative implied by the raw r). Direction secure but single study of about 62 complete cases, gaming measured by about 8 sightings; Pardos 2014 replication not available to me."
+    basis: "Baker 2004: gaming vs post-test r=sealed, F(1,68)=sealed p<sealed; controlling pre-test and general achievement F(1,59)=sealed p<sealed, partial correlation printed as sealed (sign unsigned in text; negative implied by the raw r). Direction secure but single study of about 62 complete cases, gaming measured by about 8 sightings; Pardos 2014 replication not available to me."
     read_level: PARTIAL
-    source_locator: "Baker et al. 2004, Results 'Gaming the System and Other Off-Task Behavior' and Table 1. Pardos 2014 not read."
+    source_locator: "Baker et al. 2004, Results 'Gaming the System and Other Off-Task Behavior' and Table sealed Pardos 2014 not read."
     blind: true
   size:
-    clause: "Partial r in [-0.55, -0.09]."
+    clause: "Partial r in [sealed, sealed]."
     grade: hazy
     band_adequacy: adequate
-    basis: "N: partial r about -.34 on df 59 (n about 62); Fisher interval computed from printed F is roughly [-.56,-.11], close to the whole band; one study unreplicated in what I read; low-reliability gaming measure attenuates; the derived -.32 [-.52,-.09] pre-test-only partial is not printed in Baker. Sign printed positive in the text."
+    basis: "N: partial r about sealed on df 59 (n about 62); Fisher interval computed from printed F is roughly [sealed,sealed], close to the whole band; one study unreplicated in what I read; low-reliability gaming measure attenuates; the derived sealed [sealed,sealed] pre-test-only partial is not printed in Baker. Sign printed positive in the text."
     read_level: PARTIAL
-    source_locator: "Baker et al. 2004 Results (F(1,59)=7.73, partial 0.34). Pardos 2014 Table 9 not read."
+    source_locator: "Baker et al. 2004 Results (F(1,59)=sealed, partial sealed). Pardos 2014 Table 9 not read."
     blind: true

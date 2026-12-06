@@ -38,7 +38,7 @@ an OTL channel). No study, strand or target sizes OTL's effect on an asymptote. 
 
 **Already settled for coupling:**
 - QUEUE 0d: LE does not test an unpractised component, and no pattern covers near transfer.
-- Parsimony: `no_coupling` is **unconstrained**. It moves P13_summer_loss +12.9 z, NWa_r −5.5 and LF_rt +5.0;
+- Parsimony: `no_coupling` is **unconstrained**. It moves P13_summer_loss [sealed] z, NWa_r −[sealed] and LF_rt [sealed];
   P8_pre_post moves into band; G2 and RG1 become newly carried (`out/PARSIMONY.md` l.11).
 
 ## 1. Audit section: M = scale·(ΩΩᵀ + M0), L = K + Mθ, growth r·θ·(1 − θ/L), K fixed
@@ -259,8 +259,8 @@ cascade). r5 + CHUNK_1104, day-100 branch, 48 sessions over 16 weeks (the source
 
 **Harness screen (r5 + CHUNK_1104 vs + XFER; spent seeds 0 / 1, N 500; out/patterns-v7k-ee-{ch1104,xfer}-seed*.json):**
 lost AT3, P8, P9, W1 / AT3, AT4, G4, KP-b, M2; gained AT5, N2, PH, PS1, RG1, Z3 / AT5, G2, LD, N2, NW-i, P1, P9, PS1, SL1,
-W1. Only AT3 is lost on both. On r5 AT3_beta sits at its edge (.056–.066 against ≥ .05; STATUS's .146 is the base
+W1. Only AT3 is lost on both. On r5 AT3_beta sits at its edge ([sealed]–[sealed] against ≥ [sealed]; STATUS's [sealed] is the base
 stack), and XFER lowers it to .043 / .042, presumably by adding attainment variance that self-concept reads. P13 rises
-.212 → .275 and .232 → .303 (inside .05–.35); P13r unchanged (.158 → .154, .162 → .164); LA_diff falls 1.05 → .91 and
-1.22 → .98; LE_d turns positive (−.079 → +.091, −.205 → +.031; LE is in doubt). At registration AT3 is an edge-sitting
+.212 → .275 and [sealed] → [sealed] (inside [sealed]–[sealed]); P13r unchanged ([sealed] → [sealed], [sealed] → [sealed]); LA_diff falls [sealed] → [sealed] and
+[sealed] → [sealed]; LE_d turns positive (−[sealed] → [sealed], −[sealed] → [sealed]; LE is in doubt). At registration AT3 is an edge-sitting
 carried pattern under the harm rule's shift test, which the five counted seeds decide.

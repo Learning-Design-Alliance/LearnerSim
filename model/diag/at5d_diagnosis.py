@@ -3,10 +3,10 @@
 
 AT5_d is the growth-mindset branch effect: at day 200 a branch of the world gives half of each class +1 SD of latent
 mindset (patterns.at5_mindset), runs to the end of the school year, and reads the standardised maths post-test
-difference treated minus control. Band [-0.02, 0.15] (model/targets.py; a floor, "AT5_d >= -.02", report-only
+difference treated minus control. Band [[sealed], [sealed]] (model/targets.py; a floor, "AT5_d >= [sealed]", report-only
 pattern AT5; the Sisk 2018 MA2 band [.02, .14] is staged, not applied).
 
-Context: the fast tier reports AT5_d as a near miss (-0.0221, 0.02 seed SDs). Question: is the base's mean below -0.02, or is seed 0 (-0.0221) within noise of the edge?
+Context: the fast tier reports AT5_d as a near miss ([sealed], [sealed] seed SDs). Question: is the base's mean below [sealed], or is seed 0 (-0.0221) within noise of the edge?
 Design: R5 off = the fast tier's own run (R5_OFF over the release base; values read from checks/fast-targets-sd.json,
 16 spent seeds 0-16 except 12, N 500; seed 0 re-run here as a reproduction check). R5 on = the release base as it is
 (no R5_OFF), the same 16 seeds, run here. Spent seeds only. Paired by seed. Nothing is tuned.

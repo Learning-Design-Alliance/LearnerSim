@@ -126,7 +126,7 @@ THE VERDICT (strings fixed here):
 CAVEAT on every string: development evidence on spent seeds 0-9 (targets 0-3); SA1 at SA_C 6 is row 245's grid point,
 not an adopted constant; G9_R102_AS is row 102's fit on spent seeds and S0, T2, K2 are unsourced settings from row
 267's screen; R55's form has no fitted constant but B6's sizes are adult and same-session (Kalyuga et al. 2001; widenings
-.50 and .75 by judgement, work queue row 213) while B6 checks ages 8-11 at 7 days; P4_novice and P4_expert not read here;
+.50 and [sealed] by judgement, work queue row 213) while B6 checks ages 8-11 at 7 days; P4_novice and P4_expert not read here;
 Sweller & Cooper 1985 and Kalyuga et al. 2001 not re-read in this session.
 
 UNSOURCED VALUES (named): FAIL_LEARN .5 (judgement, v6a) as a studied worked example's gain; the halving factor 0.5 on
@@ -197,7 +197,7 @@ RES_B6, RES_MAX, RES13_MAX = 0.15, 0.10, 0.03
 CAVEAT = ("development evidence on spent seeds 0-9 (targets 0-3); SA1 at SA_C 6 is row 245's grid point, not an adopted "
           "constant; G9_R102_AS is row 102's fit on spent seeds and S0, T2, K2 are unsourced settings from row 267's "
           "screen; R55's form has no fitted constant but B6's sizes are adult and same-session (Kalyuga et al. 2001; "
-          "widenings .50 and .75 by judgement) while B6 checks ages 8-11 at 7 days; P4_novice and P4_expert not read "
+          "widenings [sealed] and [sealed] by judgement) while B6 checks ages 8-11 at 7 days; P4_novice and P4_expert not read "
           "here; Sweller & Cooper 1985 and Kalyuga et al. 2001 not re-read in this session")
 
 

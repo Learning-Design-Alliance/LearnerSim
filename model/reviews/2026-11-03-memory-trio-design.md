@@ -192,7 +192,7 @@ with every draw replaced by its expected value.
 - Age-matched rows serve as guards and tests:
   - P13_summer_loss: ON, ages 9–10. Report-only on the first summer (blind review).
   - P13r and SU5_true on the second summer: K15, grades 3–5.
-  - P8_pre_post: ON, grade 4.
+  - P8_pre_post: ON, grade [sealed]
   - V8E_r_value_pre: ON, ages 6–14.
 - Off-age guard rows: KP-b and KP-c (university physics, OFF); V8E_r_effort_pre and V8E_ach_to_value (PART). M2 and
   M3 have no entry in the file; their age is unrecorded.

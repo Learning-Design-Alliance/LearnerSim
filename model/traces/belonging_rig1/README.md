@@ -80,8 +80,8 @@ PASS when all hold:
    the tunnel's store, and the set-up identity equals the block's `bel_logit` of the set-up stores; on every source
    seed `identity_source` reproduces the frozen block;
 2. the planted perturbation (RHO_APP x 1.01 on base, RHO_ID 0.01 on source) is detected on every seed;
-3. block-alone B1_test, mean over seeds 0-2, inside [0.05, 0.30];
-4. the null world (RHO_APP = 0) gives a seed-mean B1_test outside [0.05, 0.30].
+[sealed] block-alone B1_test, mean over seeds 0-2, inside [[sealed], [sealed]];
+[sealed] the null world (RHO_APP = 0) gives a seed-mean B1_test outside [[sealed], [sealed]].
 
 Verdict strings (exactly these): **PASS**; **FAIL** (3 fails, 4 holds); **FAIL (null passes)** (4 fails: the target
 cannot see the block); **HARNESS FAIL (identity)** (1 fails: no verdict on the mechanism; the harness is fixed and
@@ -140,12 +140,12 @@ r(planted_zero) = +.238 (SE .012, 20 SE). Prior .85.
    the harness's own read); the set-up identity equalled the block's `bel_logit` of the set-up stores; `identity_source`
    reproduced the frozen block on every source seed. No outside writes to any store.
 2. Perturbation detected on every seed (RHO_APP x 1.01 on base; RHO_ID .01 on source), from the first call.
-3. Block-alone B1_test .287, .290, .283 (mean **.287**), inside [.05, .30].
+[sealed] Block-alone B1_test [sealed], [sealed], [sealed] (mean **[sealed]**), inside [[sealed], [sealed]].
 4. Null (RHO_APP = 0) .013, .033, .013 (mean **.020**), outside.
 
 Report only: standing_only (the rival "belonging is standing in class") .232; planted_up .441; planted_zero .045; the
 source run's integrated B1_test equals the null tunnel's exactly (as it must: the frozen live block is the null).
-**Integrated B1_test on base: .372, .350, .347 (mean .357), above the band's top (.30).** The block alone sits inside
+**Integrated B1_test on base: [sealed], [sealed], [sealed] (mean [sealed]), above the band's top ([sealed]).** The block alone sits inside
 the band and the whole model sits above it, so the excess (about .07) comes from outside the block: belonging's
 consumers (skipping, protest, identity-congruent effort, the goal pull, teacher support -> value) feeding belonging
 back into achievement. This is a finding for triage (a level 1-4 audit first: the row is provisional and off-age, and
@@ -163,10 +163,10 @@ Recorded: belonging-identity `validation_levels.isolated` **C2** (subsystems.py 
 
 ## Triage after (7 Nov 2026)
 
-The blind band re-derivation put B1_test at [.05, .25], so the block's .287 misses. Levels 5-6 were triaged in
+The blind band re-derivation put B1_test at [[sealed], [sealed]], so the block's [sealed] misses. Levels 5-6 were triaged in
 `triage/` (`belonging_triage.py`; rules and prior `out/ledger/prior-belonging-triage-1107.json`, committed before any
 run; write-up `out/audit/belonging-triage-2026-11-07.md`). The grid has 403 settings of the block's own constants. All
 of them ride one source run per spent seed (0-9), and the identity check reproduces this rig to 1e-17. **PARAMETER FIX
-(screen only): BS_REC .30 -> .15**, giving block-alone B1_test .196 (SD .027), null .017, with no fed statistic leaving
+(screen only): BS_REC [sealed] -> [sealed]**, giving block-alone B1_test [sealed] (SD [sealed]), null [sealed], with no fed statistic leaving
 its band. 24 settings are clean, all but two at BS_REC .10-.20. Not adopted: the full model (rig 3) decides, with an
 independent check.

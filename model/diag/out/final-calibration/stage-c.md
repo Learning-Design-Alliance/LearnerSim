@@ -1,6 +1,6 @@
 # Stage C: confirmation
 
-STAGE C: KEEP B1 ((d) GUARD); S 9.02 AGAINST B1'S 41.51; MAX I 1.48 (V8F_EY4_within_r) AGAINST B1'S 5.26 (SIMON); P8_pre_post_dis 0.8841 IN; GUARD FAIL AT P1_share; SIMON P -0.0384 FITS
+STAGE C: KEEP B1 ((d) GUARD); S 9.02 AGAINST B1'S [sealed]; MAX I [sealed] (V8F_EY4_within_r) AGAINST B1'S [sealed] (SIMON); P8_pre_post_dis [sealed] IN; GUARD FAIL AT P1_share; SIMON P [sealed] FITS
   theta_hat: START_RHO 0, GAME_BASE -6.35, GOAL_SCALE 0.43, V8E2_PHI 0.52, V8E2_A 0.6, V8F_CA 0.23
   BF1_context B1 -0.1830 -> THETA -0.1669 [-0.35, -0.1]: STAYS IN ITS BAND (I +0.42 -> +0.60)
   BF2_ratio B1 -0.4395 -> THETA -0.4027 [-0.7, -0.25]: STAYS IN ITS BAND (I +0.06 -> +0.11)

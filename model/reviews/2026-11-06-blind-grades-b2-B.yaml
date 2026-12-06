@@ -356,7 +356,7 @@ G1_map:
     source_locator: unspecified
     blind: true
   size:
-    clause: The correlation lies in .05 to .21.
+    clause: The correlation lies in sealed to sealed.
     grade: hazy
     band_adequacy: adequate
     basis: 'No source read. Codes: QUAL.'

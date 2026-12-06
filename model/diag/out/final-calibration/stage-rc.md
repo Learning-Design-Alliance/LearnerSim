@@ -1,8 +1,8 @@
 # Stage R confirmation (post hoc)
 
-STAGE R CONFIRMATION (POST HOC): KEEP B1 ((e) DV1_r_maths_verbal OUT); S 9.35 AGAINST B1'S 41.51; MAX I 1.54 (V8F_EY4_within_r); P8_pre_post_dis 0.8767 IN; GUARD PASS; DV1_r_maths_verbal 0.3996 OUT; B2 PASS (g 0.030); SIMON P -0.0375 FITS
+STAGE R CONFIRMATION (POST HOC): KEEP B1 ((e) DV1_r_maths_verbal OUT); S [sealed] AGAINST B1'S [sealed]; MAX I [sealed] (V8F_EY4_within_r); P8_pre_post_dis [sealed] IN; GUARD PASS; DV1_r_maths_verbal [sealed] OUT; B2 PASS (g [sealed]); SIMON P -0.0375 FITS
   theta_r: START_RHO 0, GAME_BASE -6.3, GOAL_SCALE 0.54, V8E2_PHI 0.44, V8E2_A 0.44, V8F_CA 0.23
-  P1_share B1 1.0375 -> THETAR 1.0728 [.85, 1.05]
+  P1_share B1 [sealed] -> THETAR [sealed] [[sealed], [sealed]]
   BF1_context B1 -0.1830 -> THETAR -0.1737 [-0.35, -0.1]: STAYS IN ITS BAND (I +0.42 -> +0.53)
   BF2_ratio B1 -0.4395 -> THETAR -0.4225 [-0.7, -0.25]: STAYS IN ITS BAND (I +0.06 -> +0.08)
   DC4_near_minus_far B1 0.0261 -> THETAR 0.0281 [-0.05, 0.15]: STAYS IN ITS BAND (I -0.16 -> -0.15)

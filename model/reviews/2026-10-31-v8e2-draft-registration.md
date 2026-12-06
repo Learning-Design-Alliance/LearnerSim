@@ -62,7 +62,7 @@ Notation: ṽ = value / SIG0 and β̃ = β / SIG0 (SIG0 = .583, day-0 SD), so ev
   contrast between near pairs (K14 1.3: verbal–verbal still contrast). C at an edge → not adoptable.
 - **LA harm.** V8E-TRACE located it: LA_diff rises when the pooled SD falls (practice-effort fan and test-τ spread; MC − CR
   unchanged). Acting equations: practice τ's a_S β̃ (r(β, pre) ≈ .4, half the shadow's .79) brings back part of the fan;
-  test τ's .257 β̃ share keeps less attainment-linked spread than base's .5·value. Direction vs base: up. Expected LA_diff
+  test τ's .257 β̃ share keeps less attainment-linked spread than base's [sealed]·value. Direction vs base: up. Expected LA_diff
   ≈ .93–1.03 (between v7w3 .912, effprac+test .843 and v8e 1.08): **LA expected harmed**; not chased (V8E-TRACE §4.6).
 
 ## Sources for the counted tests (searched and read before exploring)
@@ -150,7 +150,7 @@ year-2 shadows of every calibration row, RE2, RE3, r(value, pre), r(effort, pre)
   EV tests and the range-edge resolution decide whether the EVT wiring is right, separate from the carried-pattern clash,
   which goes to system diagnosis (LA's fan-free spread; EE1's knowledge-side correction) as prospective target strands.
 - **P8b not computed in exploration.** Expectation from V8E-TRACE: re-coupling practice effort to attainment returns the fan
-  in proportion (effprac at r .79: P8_pre_gain .238 against .076); a_S β̃ at r(β, pre) ≈ .4 with a_S sized to SC → ach
+  in proportion (effprac at r [sealed]: P8_pre_gain [sealed] against [sealed]); a_S β̃ at r(β, pre) ≈ [sealed] with a_S sized to SC → ach
   .08–.16 should leave it ≈ .08–.15, near the band's edge (.10). P8 fails in base, so it is reported, never a veto.
 
 ## Falsifiers (v8e's falsifier 3 is retired: v8e2 lowers r(β, pre) on purpose)
@@ -159,7 +159,7 @@ year-2 shadows of every calibration row, RE2, RE3, r(value, pre), r(effort, pre)
    CLPM path (pooled seeds 1–4) is outside .05–.20, or the a_S = 0 arm's path is not below it (paired sign test, ≥ 3 of 4).
    K14 RE5's stricter form (fall ≥ 50%, interval reaching 0) is reported: the pre-check keeps .053 of .081 with a_S = 0,
    a non-causal CLPM share (Sorjonen 2024) that RE5 would flag, decided on the model's known path, not on the CLPM.
-3. G1R, G4_skip or B1_test move more than two base SDs (kept).
+[sealed] G1R, G4_skip or B1_test move more than two base SDs (kept).
 4. EV1 and EV3 both pass while EV2 fails: value then acts as general motivation, not as EVT's choice term.
 
 ## Scope (ruling §3; PROCESS scope rule)

@@ -37,17 +37,17 @@ it out of the band, or the target is shared rather than spacing's own.
 
 2. Disclosures (what the author had seen before writing this)
 -------------------------------------------------------------
-- The staged z of P8_pre_post under the two spacing ablations, printed in targets.yaml: space_v7f -6.2, space_off -5.6
+- The staged z of P8_pre_post under the two spacing ablations, printed in targets.yaml: space_v7f [sealed], space_off -5.6
   (base between-seed SDs; sign: spacing off LOWERS r). So the direction in Q2 is not a blind prediction: it is the
   mechanism's prediction (section 5) and it agrees with a published exploration on spent seeds.
-- The registry's Monte Carlo SD of P8_pre_post, .0059 per seed (targets.yaml uncertainty.mc_se).
+- The registry's Monte Carlo SD of P8_pre_post, [sealed] per seed (targets.yaml uncertainty.mc_se).
 - From those two numbers one can infer a lesion shift of roughly -.033, about 3.2 target SDs. Whether that leaves the
   band depends on where the full model sits, which no one in this study has seen.
 - The z of the TUNED rows under the spacing ablations, from out/discrimination-v2/result.json (read to choose which
   rival constants are free): space_off moves P13_summer_loss +11.6, G1R_map +4.4, H1_bottom -3.8; space_v7f moves
   P13_summer_loss -15.8. No tuned-row level was read.
 - From out/audit/mechanism-dossier-2026-11-11.md (via the coordinator): no_growth_coupling and no_attribution
-  each move P8_pre_post by about -2.73 base SDs (hence the specificity arms, section 5), and memory-forgetting and
+  each move P8_pre_post by about [sealed] base SDs (hence the specificity arms, section 5), and memory-forgetting and
   spacing share 8 held-out targets with P8_pre_post the only one separating them (hence rival A is primary).
 - Not seen: any model value of P8_pre_post, of P8_pre_post_dis or of P8_pre_gain, on any seed, in any arm. The floor
   (section 10) reads per-seed P8 values inside code and writes only dispersions and rates; its output was checked to

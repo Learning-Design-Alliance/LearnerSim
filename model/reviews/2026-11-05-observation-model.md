@@ -63,7 +63,7 @@ vertical scale. So SD b is in scale units, **not** a ratio to SD theta.
    the two. The likely reasons are design. NAEP spans its framework with many items far from the population centre,
    including low-a items with extreme b. TIMSS's theta is the pooled international scale (SD 1.03), against which any
    one country's spread is narrower. Proposed reading: **record SD b / SD theta as a range, .61 (TIMSS) to about 1.3
-   (NAEP), graded contested; keep .61 as the registered point; and print each row that reads item difficulty (D1_trap,
+   (NAEP), graded contested; keep [sealed] as the registered point; and print each row that reads item difficulty (D1_trap,
    D1_interactivity, LC_rho, and any test-reliability row such as P8_rel) with its counterfactual at the NAEP ratio.** The
    simulator's total delta SD would go from .78 logits (.61 x 1.28) to about 1.4-1.8. That lowers the reliability of a
    40-item test, so P8_rel and P8_pre_post_dis would move. This is exactly why the choice must be made before any such

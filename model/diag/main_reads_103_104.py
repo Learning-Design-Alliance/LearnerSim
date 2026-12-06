@@ -43,12 +43,12 @@ patterns.main). Seeds 0-3, paired by seed.
   fix's stage-2 side-effect list (rows 46 and 58, and diag/README), which is the question row 104 asks.
   Also reported, not judged here: P4_novice and P4_expert under F1 and Vbc (their own readout is row 103's).
 
-ROW 103: P4_expert reads +.30 at HEAD on vbc_55_57's P4 readout (patterns.p4_assistance at day 270 on a trajectory
+ROW 103: P4_expert reads [sealed] at HEAD on vbc_55_57's P4 readout (patterns.p4_assistance at day 270 on a trajectory
 that copies emulator_v2.narrow's calls), outside its band [-.80, -.10]. Is the readout faithful to patterns.main, and
 is the failure the base's?
   (a) Same tree, same config, same seeds: patterns.main's P4 keys (the MAIN readout above, head/base, seeds 0-3) against
       vbc_55_57.p4_readout run here on head/base, seeds 0-3, N 1500 (imported from diag/, unchanged). IDENTICAL if every
-      per-seed P4_novice and P4_expert agrees to 1e-12.
+      per-seed P4_novice and P4_expert agrees to [sealed].
   (b) The registrations' own patterns.main runs, read from committed files (no simulation; no sealed or reserved data):
       out/patterns-v7k-ee-v8g-c2-seed52..56.json (the c2 registration's counted seeds, N 1500, its configuration) and
       out/patterns-v7k-ee-v8h-seed0..4.json and -base-v8h- (v8h's spent-seed GO pass). Per file P4_expert, and the mean
@@ -110,7 +110,10 @@ K = 3.0
 PYPATH = [str(HERE), str(WM / "lab")]
 FUNCS = ("le_transfer", "tf_tg", "il_interleaving", "rf1_refutation", "sp1_spacing")
 GAPS = (1, 2, 5, 10, 20)  # patterns.sp1_spacing's gaps, in its order
-P4_BANDS = {"P4_novice": (0.20, 0.90), "P4_expert": (-0.80, -0.10)}  # patterns.BANDS (read only)
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+P4_BANDS = _SB.restore("model/diag/main_reads_103_104.py:P4_BANDS", {})  # patterns.BANDS (read only)
 VBC = {"G9": 1, **T.VARS["Vbc"]}
 SPECS = {"F1": {"set": {"G9": 1}}, "Vbc": {"set": dict(VBC)}}
 CFGS = ["F1", "Vbc"]

@@ -16,7 +16,7 @@ JSON files with the step-3 file. Re-read Bao & Redish Table 1 independently (arX
 - KP-a (choice 3): school CR and everyday MC5 with lures = 1 (option (a) only) follow K16 §2.1 and the review. KPa_diff moves out of its band (.017 → −.082),
   against the hypothesis. That move is informative, not an artefact in KP-a's favour.
 - P4 (`fmt="cr"`, .089 → .526): the grounds are the composite bug, as the review asked. This change is a no-op when `COMPOSITE_CR = 1`, because `fmt=None` then
-  already gives CR. In the adopted state, P4's move belongs to the composite fix. P4_novice under COMPOSITE_CR alone is .094. The 2c-alone value is therefore a hybrid
+  already gives CR. In the adopted state, P4's move belongs to the composite fix. P4_novice under COMPOSITE_CR alone is [sealed]. The 2c-alone value is therefore a hybrid
   state: the probe is fixed but P4's own unit practice still has the bug. Do not quote .526 as the adopted value.
 - RF1 (choice 4) deviates from the review: parity is by position in the trap list, not by global item index. The argument for it, a guaranteed half-and-half split, is sound, and RF1
   moves away from its band. M1/M2/M3/PS4/EE/HC1/TK/`_retrieve` follow review §4 exactly. In `_retrieve` the factor order is FAM_REC, fam, 1 − lure, as in `answer_short`.

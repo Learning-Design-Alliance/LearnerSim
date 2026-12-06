@@ -1,6 +1,6 @@
 # AT4 blind target review (2026-11-04)
 
-Pattern: `AT4_r` = r(mindset, post_maths), band .05–.20 (`patterns.py` l. 61), registered v6b
+Pattern: `AT4_r` = r(mindset, post_maths), band [sealed]–[sealed] (`patterns.py` l. 61), registered v6b
 ([PREREGISTRATION.md](../PREREGISTRATION.md) l. 218: "K4 A5 (Sisk et al. 2018: .10)"). Reviewer stayed blind: no `out/`, STATUS, traces or
 model values in PREREGISTRATION/README were read. Read: K4 §4.1–4.5 and table A4/A5, A-learner §6, K18/K22 AT
 tables, `patterns.py` (band, AT4 computation), `world.py` l. 942 (mindset draw), and the learning-wiki claim pages

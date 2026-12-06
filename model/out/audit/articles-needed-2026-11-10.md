@@ -24,9 +24,9 @@ Also listed open, already supplied by David (in `data/articles.json`; nothing ow
 David tried these and could not get them. None is needed for V1; each is kept so that it is not asked for twice. The reason given for each group is this session's reading of the group's role, not a recorded decision; any item becomes needed again if David or a study says so. `find_open_copy.py` found no open copy for any of them on 23 Nov except where noted.
 
 **On-age evidence for a target (old priority 1).** Optional for V1: each target keeps its current band, and its source's age match is recorded in the target registry and disclosed (article Section 4.3). Reading one could tighten or move a band in a later version.
-- Mason, L., & Tornatora, M. C. (2016). Analogical encoding with and without instructions for case comparison of scientific phenomena. *Educational Psychology*, 36(2), 391-412. https://doi.org/10.1080/01443410.2014.953038 (TF_ratio)
-- Lim, H., Kim, C., et al. (2018). Measurement and analysis of longitudinal networks in elementary students' friendship networks and help networks. *Journal of Educational Evaluation*, 31(1), 281-308. https://doi.org/10.31158/jeev.2018.31.1.281 (M4_density; in Korean)
-- Mendoza-Nápoles, C. A. (2022). Validation of learning adaptation patterns (PALS) scales in elementary Mexican school students. *Current Psychology*, 41(9), 5872-5882. https://doi.org/10.1007/s12144-020-01082-8 (G4_map)
+- Mason, L., & Tornatora, M. C. (2016). Analogical encoding with and without instructions for case comparison of scientific phenomena. *Educational Psychology*, 36(2), 391-[sealed] https://doi.org/10.1080/01443410.2014.953038 (TF_ratio)
+- Lim, H., Kim, C., et al. (2018). Measurement and analysis of longitudinal networks in elementary students' friendship networks and help networks. *Journal of Educational Evaluation*, 31(1), 281-[sealed] https://doi.org/10.31158/jeev.2018.31.1.281 (M4_density; in Korean)
+- Mendoza-Nápoles, C. A. (2022). Validation of learning adaptation patterns (PALS) scales in elementary Mexican school students. *Current Psychology*, 41(9), 5872-[sealed] https://doi.org/10.1007/s12144-020-01082-8 (G4_map)
 
 **Follow-up designs (old priority 2).** Optional for V1: they would add follow-up designs, not change a band V1 scores against.
 - Wolff, U. (2011). *Dyslexia*, 17. https://doi.org/10.1002/dys.438

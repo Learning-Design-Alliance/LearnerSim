@@ -46,7 +46,7 @@ below is a source's number or derived from one.
 ### S1. Against the null: equal routine performance, unequal far transfer (existing targets)
 
 - **Observable.** After two lesson kinds with the same knowledge gain: the difference on routine items, and the ratio on
-  far items. Targets: `TG_routine` (band -0.08 to 0.08, held-out) with `TG_ratio` (diagnostic) and `TF_ratio`
+  far items. Targets: `TG_routine` (band [sealed] to [sealed], held-out) with `TG_ratio` (diagnostic) and `TF_ratio`
   (held-out; staged sign-only).
 - **Sources' values.** Schwartz et al. 2011 (FULL): routine 70.1 vs 75.2% (Exp. 1) and 64.8 vs 66.4% (Exp. 2), so the
   differences are -5.1 and -1.6 points. Far-transfer ratios 2.33 (spring, Exp. 1), 2.18 (Exp. 2) and 2.55 (surface
@@ -158,7 +158,7 @@ notice lines (1496, 1647, 1837, 2532-2571). No model output was opened.
 **Sources: supported.** Schwartz et al. 2011 values, Exp. 1 and 2, match K3 §8.2 and the TG registry entries (grade
 8, d .27-.33, coder agreement > 98%, delayed transfer at 21 days). The ratios recompute from the unrounded table
 values: 53.5/23.0 = 2.33, 50.9/23.3 = 2.18, 35.2/13.8 = 2.55, 48/19 = 2.53. Gentner et al. 2003 is SECONDARY in K3 and
-FULL in the TF_ratio grades, with judges' agreement .90, as the draft says. The Schwartz & Martin 2004 quotation matches
+FULL in the TF_ratio grades, with judges' agreement [sealed], as the draft says. The Schwartz & Martin 2004 quotation matches
 F4 §3.1 (ABSTRACT, 9th-grade statistics). The in-world form matches `world.py` (SPAN0 .3, NOTICE_K 8, NOTICE_0 2,
 separate = 2 x SPAN_CASE, gate sigmoid(4.4) at d = 0, about .99).
 

@@ -18,6 +18,8 @@ from pathlib import Path
 
 import yaml
 
+import sealed_bands as SB
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -32,6 +34,8 @@ def load(folder: Path = HERE) -> dict:
     out = None
     for p in parts(folder):
         d = yaml.safe_load(p.read_text(encoding="utf-8"))
+        # held-out records are stubs here; their withheld fields come back only from the private file (D0068)
+        d["entries"] = SB.restore_records_any("model/targets", d["entries"])
         if out is None:
             out = {k: v for k, v in d.items()}
             out["entries"] = list(d["entries"])
@@ -40,6 +44,15 @@ def load(folder: Path = HERE) -> dict:
                 raise ValueError(f"{p.name}: version {d.get('version')} differs from targets.yaml's")
             out["entries"] += d["entries"]
     return out
+
+
+def _is_sealed(name) -> bool:
+    import sys
+    checks = str(HERE.parent / "checks")
+    if checks not in sys.path:
+        sys.path.insert(0, checks)
+    import sealed_keys
+    return sealed_keys.is_sealed(name)
 
 
 def load_path(path) -> dict:
@@ -65,6 +78,17 @@ def dump(reg: dict, folder: Path = HERE) -> list[Path]:
                 break
             head += ln + "\n"
     meta = {k: v for k, v in reg.items() if k != "entries"}
+    # a held-out record restored from the private file is written back as its stub (D0068); a change to its withheld
+    # fields belongs in the private file, so it is named here rather than lost silently
+    entries = reg.get("entries", [])
+    sealed = SB.seal_records(entries, _is_sealed)
+    if SB.available():
+        full = {e.get("key"): e for e in SB.restore_records_any("model/targets", sealed)}
+        for e in entries:
+            if isinstance(e, dict) and _is_sealed(e.get("key")) and full.get(e.get("key")) != e:
+                print(f"targets_files.dump: held-out record {e.get('key')} differs from the private file; its withheld "
+                      "fields are not written here (update the private file)")
+    reg = {**reg, "entries": sealed}
 
     def text(ents, lead):
         return lead + yaml.safe_dump({**meta, "entries": ents}, sort_keys=False, allow_unicode=True, width=120)

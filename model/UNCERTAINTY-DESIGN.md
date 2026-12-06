@@ -31,8 +31,8 @@ committed before it is applied:
   test .85-.95, multi-item self-report scale .70-.90, single item .40-.70, log statistic: none).
 - **V_transport (age):** zero when the source is on-age (ON). Otherwise the variance of the estimate across age strata,
   where the source or a sibling source prints strata. Where none does, a default calibrated empirically from this
-  week's pairs of a pooled estimate and its on-age stratum (AT1_d 0.96 against 1.27; G4_skip -.23 against -.29; P2
-  .10 against .27; P4_novice .505 against -.29; G4_map and others), computed once, blind to model values, and fixed.
+  week's pairs of a pooled estimate and its on-age stratum (AT1_d [sealed] against [sealed]; G4_skip [sealed] against [sealed]; P2
+  [sealed] against [sealed]; P4_novice [sealed] against [sealed]; G4_map and others), computed once, blind to model values, and fixed.
 - **V_hetero (single study, N):** the between-study variance tau^2: the source's own tau^2 or I^2 where it is a
   meta-analysis; else a field default for the estimate's metric (education meta-analyses' typical tau), pre-stated.
 - **V_construct (ID, model-coded):** a multiplier on the other terms for a construct the source does not identify, or a

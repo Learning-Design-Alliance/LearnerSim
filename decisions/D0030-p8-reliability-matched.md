@@ -6,7 +6,7 @@ Recorded 26 Nov 2026. Decided by the maintainer (David) on 25 Nov 2026 ("the rec
 diagnosis in `model/diag/ROW423D-START-RHO-DIAGNOSIS.md` and `model/diag/ROW423D-PROPOSALS.md` (its results are
 exploratory: its floor failed as amended). The release base is unchanged (ee7be3200aeb46cd).
 
-**Why.** P8_pre_post's band, .85-.89, is the observed fall-spring correlation of MAP Growth maths tests (NWEA, MAP
+**Why.** P8_pre_post's band, [sealed]-[sealed], is the observed fall-spring correlation of MAP Growth maths tests (NWEA, MAP
 Growth Technical Report for 2024-2025, section 7.6.2 and Table 7.10), whose marginal reliability is .95-.98 (Table
 7.7). The harness reads the correlation on its own 40-item sitting, whose parallel-forms reliability is about .86-.89, so
 the observed band is out of reach whatever the simulated learners do. Since the motivation stack joined the base (D0027)
@@ -20,7 +20,7 @@ instrument, not the learners.
   moves) and `P8_pre_post_dis` = P8_pre_post / sqrt(rel_pre rel_post).
 - `targets.py`: `P8_pre_post` is restated as `P8_pre_post_dis` (RESTATED), whose band is the source's converted to the
   latent scale, [.85 / .98, .89 / .95] = [.867, .937] (CORRECTED). `targets.bands()` therefore scores
-  `P8_pre_post_dis` and no longer `P8_pre_post`; `targets.current()` keeps `P8_pre_post`'s observed band [.85, .89],
+  `P8_pre_post_dis` and no longer `P8_pre_post`; `targets.current()` keeps `P8_pre_post`'s observed band [[sealed], [sealed]],
   which stays reported beside as a property of the instrument. Its role (held-out) is unchanged.
 - `targets-2.yaml`: P8_pre_post's entry gains a `scored_as` block (key, band, harness, decision). Its own band field
   stays the source's observed band.
@@ -33,6 +33,6 @@ instrument, not the learners.
 **Checks.** Fast tier, reference regenerated (`--update-reference`; this pass's approval): the reference gains exactly
 three statistics (`P8_rel_pre`, `P8_rel_post`, `P8_pre_post_dis`) and no other of its 376 changes; RULE, BASE,
 IDENTITY (379 of 379 exact), PLANTS and TARGETS 43 of 43 pass. The fast tier's own target list still reads the observed
-`P8_pre_post` against `targets.current()`'s [.85, .89] on its R5-off world, as before (no fast target was edited). The
+`P8_pre_post` against `targets.current()`'s [[sealed], [sealed]] on its R5-off world, as before (no fast target was edited). The
 state-estimator smoke passes unchanged. Readings recorded before this record stay as they were. The final calibration
 (`model/diag/final_calibration.py`, stage C) reads P8_pre_post_dis on the final base as its guard.

@@ -20,24 +20,25 @@ import numpy as np
 import world as W
 
 VERSION = "v5a"
-BANDS = {  # copied from PREREGISTRATION.md
-    "P1_share": (0.85, 1.05), "P1_gain": (0.02, 0.10),
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+BANDS = _SB.restore("model/versions/patterns_v5a.py:BANDS", {  # copied from PREREGISTRATION.md
+"P1_gain": (0.02, 0.10),
     "P2_achievement": (0.55, 0.80), "P2_self_concept": (-0.05, 0.25),
-    "P3_d10": (-0.10, 0.10),
-    "P4_novice": (0.20, 0.90), "P4_expert": (-0.80, -0.10),
-    "P5_rich_pt": (0.45, 0.85), "P5_item_repeat": (0.02, 0.12),
+
+"P5_item_repeat": (0.02, 0.12),
     "P6_support": (0.20, 1.20),
-    "P7_item_ratio": (-np.inf, 0.20), "P7_level_ratio": (0.55, 0.85),
-    "P8_pre_post": (0.40, 0.70), "P8_pre_gain": (-0.25, 0.10),
+    "P7_item_ratio": (-np.inf, 0.20), 
+
     "P9_testing": (0.20, 0.90),
-    "P10_spurt": (0.05, np.inf), "P10_var_ratio": (1.15, np.inf),
+
     "P13_summer_loss": (0.03, 0.20),
-    "T1_dip_share": (0.60, 0.90), "T1_pass_share": (0.70, np.inf),
+    "T1_dip_share": (0.60, 0.90), 
     "C4_bottom": (0.20, 0.40), "C4_top": (0.50, 0.75), "C4_gap": (0.15, np.inf),
-    "D1_trap": (0.10, 0.40), "D1_interactivity": (0.00, 0.15),
-    "Z1_answer_test": (-0.10, -0.02), "Z1_hint_test": (-0.03, 0.03),
-    "Z3_increase": (0.03, 0.15),
-}
+
+"Z1_hint_test": (-0.03, 0.03),
+})
 BUILT_IN = {"P6", "P9"}
 
 

@@ -840,7 +840,7 @@ def report(ents, before, after, rows, held, log):
           "timing_lag. `target_registry._unset()` reads a value as unspecified only when it is the bare word or starts "
           "`unspecified:` (colon), so those three counted as established and the entry was missing only "
           "harness.mismatches[3].source. The verified text fills controls and timing_lag, and writes reliability as "
-          "`unspecified: not reported in source as test reliability; coder agreement > 98% ...`, so TG_routine is now "
+          "`unspecified: not reported in source as test reliability; coder agreement > [sealed] ...`, so TG_routine is now "
           "missing estimand.reliability. Whether coder agreement on a coded score is the instrument's reliability is a "
           "mapping question for the next pass, not settled here.",
           "- Nine other values in the registry start `unspecified` without the colon and so count as established: "

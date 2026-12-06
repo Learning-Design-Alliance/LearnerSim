@@ -7,7 +7,7 @@
 - **Two properties per clause.** The **evidence grade** says how well the source establishes the clause. The
   **band adequacy** says whether the band the code scores excludes the no-effect value (`adequate`, `admits-null`,
   `null-clause` for a no-effect clause, `no-band` for an interaction or ordering). They are separate: a strong source
-  scored on a band a null world passes (AT4_r: children r .19 [.16, .23] on a band [0, inf)) has firm evidence and an
+  scored on a band a null world passes (AT4_r: children r [sealed] [[sealed], [sealed]] on a band [0, inf)) has firm evidence and an
   inadequate band, and is not hazy. Round 1 conflated the two; both blind graders flagged it.
 - **Grader and timing.** Two graders, each grading from the source alone and from a grade-free list
   (`target_registry.py --grade-worklist --blind`: ids and clause text only), having seen no model output for the target

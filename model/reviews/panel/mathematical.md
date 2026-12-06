@@ -11,8 +11,8 @@ i.e. the single index
 
     s = log G_PRACTICE + log FLOOR_FRAC − log AUTOMATED   ("headroom above the automation threshold").
 
-Share of each statistic's 3-constant gradient that lies on s: G1_map, G1_pav, G4_skip 1.00; KPb_strong, KPb_weak_e,
-D1_interactivity .99; LB_ratio .98; KPa_diff .96; P5_rich_pt .91. Over all 32 statistics, s carries ≥ .9 for 22.
+Share of each statistic's 3-constant gradient that lies on s: G1_map, G1_pav, G4_skip [sealed]; KPb_strong, KPb_weak_e,
+D1_interactivity [sealed]; LB_ratio [sealed]; KPa_diff [sealed]; P5_rich_pt [sealed]. Over all 32 statistics, s carries ≥ [sealed] for [sealed]
 The three constants are one parameter to these statistics, so the "clash" is two statistics asking for opposite
 signs of ds. At the least-bad point: KPb_weak_e, LB_ratio, G1_map, G1_pav, G4_skip, P5_rich_pt want s down;
 KPa_diff wants s up; region-averaged, KPb wants s up (base .32 vs .55–.75) and LB_ratio wants it down.
@@ -39,7 +39,7 @@ smallest singular value 1.2–1.3 > the cut of 1), so 12 of 32 dimensions are un
 20.3 SD "outside" is the projection on that left null space. (ii) The "reachable" 28.1 SD is not reachable in
 the box: its minimum-norm log move at the least-bad point is 5.6 log units (ARG +4.6 ≈ ×100, SOC_SD −2.2), the box
 is ±0.4. Report a box-constrained residual (bounded least squares on the linearised move) beside the span split.
-D1_interactivity's tiny seed SD (.004) gives it a 39-SD-per-log-unit row; it dominates cosines and norms.
+D1_interactivity's tiny seed SD ([sealed]) gives it a 39-SD-per-log-unit row; it dominates cosines and norms.
 
 ## 2. Structures that add the missing direction (one switch each)
 
@@ -56,17 +56,17 @@ part shrinks and KPb–LB cosine moves from −.97 toward 0.
 **S2. Split the threshold by role.** AUTOMATED → AUTO_KNOW (known-state) and AUTO_LOAD (element counts in
 elements() and rich_score(), carelessness). One parameter. Decouples P5_rich_pt and D1_interactivity from
 KPb/LB/G1: P5 wants a higher load threshold (its row loads +9.9 on AUTOMATED vs −4.8/−6.0 on F/G — the second
-singular value, 4.4, is mostly this), while KPb wants a lower response threshold. Evidence: P5_rich_pt's
+singular value, [sealed], is mostly this), while KPb wants a lower response threshold. Evidence: P5_rich_pt's
 perpendicular part (+3.4) and the KPb–P5 cosine (−.86) shrink; the sub-Jacobian's second singular value grows.
 
 **S3. Free the slope of the known-state link (heterogeneous thresholds).** Reparametrise
 `known = σ((frac/AUTO_ik − 1)/T)` with AUTO_ik = AUTOMATED·exp(AUTO_SD·z_ik), z_ik ~ N(0,1) drawn once
 (a continuous latent-class mixture over learners × components). Params: T (replaces KN_K·AUTOMATED), AUTO_SD.
 The mean of s fixes the share known (KPb level); AUTO_SD and T set d(known)/d(frac), the gain from practice
-volume to post, which is what G1_map, G1_pav and G4_skip measure (all too strong: .48, −.59, −.55). A wider
+volume to post, which is what G1_map, G1_pav and G4_skip measure (all too strong: [sealed], −[sealed], −[sealed]). A wider
 mixture weakens them with the share known unchanged. It also raises within-person, between-component
 variance (P5_rich_pt up). Cheapest first check: add KN_K to the history-match constants; it is fixed at 12 now.
-Evidence: G1/G4 gradients acquire a component orthogonal to s; G1_map–KPb cosine (−.96) moves toward 0.
+Evidence: G1/G4 gradients acquire a component orthogonal to s; G1_map–KPb cosine (−[sealed]) moves toward [sealed]
 
 **S4. Framing-specific known state (classical context variable).** In answer_kind/attempt on trap items,
 `known(frac·c_ctx)` with c_school = 1, c_every = KN_EVERY < 1 (transfer distance acts on the known state, not only

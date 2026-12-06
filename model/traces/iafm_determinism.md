@@ -77,8 +77,8 @@ code path bit for bit (checked on f1occ seed 0: all 19 keys identical).
   AVX2 env; largest relative difference 3.7e-10 (`IAFM_sd_delta_i`; theta and delta ~1e-11). The old fit fails R1 on
   every run (15-17 of 19 keys; up to 5.4e-02), so the check can see the fragility.
 - **R2 stop rule FIRED: this is a finding, not a fix.** The converged estimates move from the stored ones by more than
-  the old between-machine spread on every run: C1 `IAFM_theta` by 3.2e-06 to 4.3e-05 (2 to 13 times the spread), C2
-  `IAFM_delta` by 1.6e-06 to 1.0e-05 (8 to 24 times); `IAFM_sd_delta_i` by up to 1.2e-03 (up to 440 times; 6% of its
+  the old between-machine spread on every run: C1 `IAFM_theta` by [sealed] to [sealed] (2 to 13 times the spread), C2
+  `IAFM_delta` by [sealed] to [sealed] (8 to 24 times); `IAFM_sd_delta_i` by up to [sealed] (up to 440 times; 6% of its
   value); `IAFM_sd_theta_i` by up to 4.7e-04. The between-machine spread understated the old fit's error because both
   machines share the same biased gradient and stopping rule; its real precision was ~1e-5 on theta and delta and ~10%
   on sd_delta_i. Per the rule, the fix is not adopted: `HARNESS_IAFM_EXACT` stays 0 and nothing stored is regenerated.

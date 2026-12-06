@@ -197,7 +197,7 @@ and learning rise slightly. LOO thirds by observed accuracy re-sort a little. (c
 | KP-b | day 220, untaught: h ≈ H | KPb_before ↓ ≈ 0.2·H (.76 → ≈ .69–.74); weak_e ↓ | moderate; carried, not credited |
 | KP-c | within-learner mixing makes the u vectors alike | direction uncertain (l1 may rise) | **edge-sitting: l1 .744 vs .70**; flagged |
 | KP-g | per-attempt mixing lowers within-framing consistency more than across | gap ↓ from .373 | low–moderate (edge .15) |
-| TK | FRAG dilutes the teacher's cue effect on fires | TK_trap ↓ by ≈ the mean h (.105 → ≈ .08–.10); TK_other < TK_trap holds | low |
+| TK | FRAG dilutes the teacher's cue effect on fires | TK_trap ↓ by ≈ the mean h ([sealed] → ≈ [sealed]–[sealed]); TK_other < TK_trap holds | low |
 | LA | no trap logic in `test_score` | ≈ 0 (learning only) | none (failing; cannot veto) |
 | P1 | first attempts at q = 3, 5 traps get noise unrelated to predictors | P1_gain ↓ slightly | low |
 | H1 | help is decided before answering; bottom trap errors fall a little | ≈ 0 | none (failing) |

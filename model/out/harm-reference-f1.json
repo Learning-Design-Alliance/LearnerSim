@@ -258,15 +258,15 @@
    "stats": {
     "AT3_beta": {
      "band": [
-      0.05,
-      0.3
+      null,
+      null
      ],
-     "mean": 0.11970504550236731,
-     "sd": 0.027377361037382725,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.05": 2.5460834375960406,
-      "0.3": 6.585549069227195
+      "0.05": null,
+      "0.3": null
      }
     }
    }
@@ -285,14 +285,14 @@
    "stats": {
     "AT4_r": {
      "band": [
-      0.0,
+      null,
       null
      ],
-     "mean": 0.07718856409614118,
-     "sd": 0.025264004164981674,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.0": 3.0552783158234242
+      "0.0": null
      }
     }
    }
@@ -312,27 +312,27 @@
    "stats": {
     "B1_test": {
      "band": [
-      0.05,
-      0.3
+      null,
+      null
      ],
-     "mean": 0.3438511185884401,
-     "sd": 0.02418623028791755,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.05": 12.149521239580526,
-      "0.3": 1.8130613190409552
+      "0.05": null,
+      "0.3": null
      }
     },
     "B1_map-B1_test": {
      "band": [
-      0.0,
+      null,
       null
      ],
-     "mean": -0.05654732178571261,
-     "sd": 0.036629293392101955,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.0": 1.5437732085190974
+      "0.0": null
      }
     }
    }
@@ -459,40 +459,40 @@
    "stats": {
     "D1_trap": {
      "band": [
-      0.1,
-      0.4
+      null,
+      null
      ],
-     "mean": 0.156698751081603,
-     "sd": 0.018342599500268546,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.1": 3.0910968252222313,
-      "0.4": 13.26427308816479
+      "0.1": null,
+      "0.4": null
      }
     },
     "D1_interactivity": {
      "band": [
-      0.0,
-      0.15
+      null,
+      null
      ],
-     "mean": 0.4214168755240838,
-     "sd": 0.018123696066606666,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.0": 23.252259030129856,
-      "0.15": 14.975801543272166
+      "0.0": null,
+      "0.15": null
      }
     },
     "D1_trap-2*D1_interactivity": {
      "band": [
-      0.0,
+      null,
       null
      ],
-     "mean": -0.6861349999665646,
-     "sd": 0.039935314955543616,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.0": 17.181159100169282
+      "0.0": null
      }
     }
    }
@@ -664,15 +664,15 @@
     },
     "G2_partial": {
      "band": [
-      -0.55,
-      -0.09
+      null,
+      null
      ],
-     "mean": -0.13799005167254086,
-     "sd": 0.02299075455399038,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "-0.55": 17.920679695827943,
-      "-0.09": 2.0873630554335803
+      "-0.55": null,
+      "-0.09": null
      }
     },
     "G2_heavy": {
@@ -705,15 +705,15 @@
    "stats": {
     "G3_pap": {
      "band": [
-      -0.1,
-      0.1
+      null,
+      null
      ],
-     "mean": -0.015984090019080303,
-     "sd": 0.031032175931254905,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "-0.1": 2.7073805641937208,
-      "0.1": 3.7375429385299324
+      "-0.1": null,
+      "0.1": null
      }
     },
     "G3_value": {
@@ -748,30 +748,30 @@
    "stats": {
     "G4_skip": {
      "band": [
-      -0.35,
-      -0.1
+      null,
+      null
      ],
-     "mean": -0.36695043729525295,
-     "sd": 0.019586486353431274,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [
-      -0.35
+      null
      ],
      "edge_distance_sd": {
-      "-0.35": 0.8654149084929416,
-      "-0.1": 13.629317299602693
+      "-0.35": null,
+      "-0.1": null
      }
     },
     "G4_wa": {
      "band": [
-      0.08,
-      0.3
+      null,
+      null
      ],
-     "mean": 0.11812903036892575,
-     "sd": 0.03139126565052246,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.08": 1.214638198835769,
-      "0.3": 5.793680689903859
+      "0.08": null,
+      "0.3": null
      }
     }
    }
@@ -792,40 +792,40 @@
    "stats": {
     "H1_bottom_1101b": {
      "band": [
-      0.05,
-      0.2
+      null,
+      null
      ],
-     "mean": 0.16228203986125692,
-     "sd": 0.005072847513545927,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.05": 22.133927653341114,
-      "0.2": 7.435263929780178
+      "0.05": null,
+      "0.2": null
      }
     },
     "H1_top_1101b": {
      "band": [
-      0.18,
-      0.4
+      null,
+      null
      ],
-     "mean": 0.12491994966625793,
-     "sd": 0.004859602241425273,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.18": 11.33427132455755,
-      "0.4": 56.60546618174739
+      "0.18": null,
+      "0.4": null
      }
     },
     "H1_top_1101b-H1_bottom_1101b": {
      "band": [
-      0.0,
+      null,
       null
      ],
-     "mean": -0.037362090194998976,
-     "sd": 0.006040740500715839,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.0": 6.185018242477309
+      "0.0": null
      }
     }
    }
@@ -846,15 +846,15 @@
    "stats": {
     "IL1_d1": {
      "band": [
-      0.07,
-      0.77
+      null,
+      null
      ],
-     "mean": 0.3246990228572845,
-     "sd": 0.09432394962634301,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.07": 2.700258246884857,
-      "0.77": 4.7209746719337
+      "0.07": null,
+      "0.77": null
      }
     },
     "IL1_prac_blocked-IL1_prac_interleaved": {
@@ -871,14 +871,14 @@
     },
     "IL1_d30-IL1_d1": {
      "band": [
-      0.0,
+      null,
       null
      ],
-     "mean": -0.014123765438504859,
-     "sd": 0.007813514964363704,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.0": 1.8076071400542884
+      "0.0": null
      }
     }
    }
@@ -965,15 +965,15 @@
     },
     "KPbT_weak_n": {
      "band": [
-      0.4,
-      0.6
+      null,
+      null
      ],
-     "mean": 0.4424793214071071,
-     "sd": 0.01263005101958061,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.4": 3.363353112449869,
-      "0.6": 12.4718956676173
+      "0.4": null,
+      "0.6": null
      }
     }
    }
@@ -1033,14 +1033,14 @@
    "stats": {
     "KPg_gap": {
      "band": [
-      0.15,
+      null,
       null
      ],
-     "mean": 0.3683349831649832,
-     "sd": 0.005410017378319864,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.15": 40.35753822897873
+      "0.15": null
      }
     }
    }
@@ -1059,15 +1059,15 @@
    "stats": {
     "LA_diff": {
      "band": [
-      0.27,
-      0.77
+      null,
+      null
      ],
-     "mean": 0.8563228583319145,
-     "sd": 0.032021375459234586,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.27": 18.310358312944544,
-      "0.77": 2.6957885816556937
+      "0.27": null,
+      "0.77": null
      }
     }
    }
@@ -1112,14 +1112,14 @@
    "stats": {
     "LC_rho": {
      "band": [
-      0.0,
+      null,
       null
      ],
-     "mean": 0.18461882614304578,
-     "sd": 0.06187388141205111,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.0": 2.9837925458978525
+      "0.0": null
      }
     }
    }
@@ -1139,13 +1139,13 @@
     "LF_rt": {
      "band": [
       null,
-      0.0
+      null
      ],
-     "mean": -0.16811688899993896,
-     "sd": 0.016359509365822207,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.0": 10.27640164754352
+      "0.0": null
      }
     }
    }
@@ -1167,15 +1167,15 @@
    "stats": {
     "M4_density": {
      "band": [
-      0.03,
-      0.29
+      null,
+      null
      ],
-     "mean": 0.14928666666666668,
-     "sd": 0.0034965234791617286,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.03": 34.115791693543834,
-      "0.29": 40.24378333849155
+      "0.03": null,
+      "0.29": null
      }
     },
     "M4_isolates": {
@@ -1193,14 +1193,14 @@
     },
     "M4_downhill": {
      "band": [
-      0.6,
+      null,
       null
      ],
-     "mean": 0.5261513836671271,
-     "sd": 0.004923995898404208,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.6": 14.99770061888274
+      "0.6": null
      }
     },
     "M4_reciprocity": {
@@ -1273,41 +1273,41 @@
    "stats": {
     "N2_overall": {
      "band": [
-      -0.4,
-      -0.1
+      null,
+      null
      ],
-     "mean": -0.23387661791248068,
-     "sd": 0.015096754402303517,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "-0.4": 11.003913666514416,
-      "-0.1": 8.867907256413558
+      "-0.4": null,
+      "-0.1": null
      }
     },
     "N2_bottom": {
      "band": [
-      -0.05,
+      null,
       null
      ],
-     "mean": -0.03269495577908646,
-     "sd": 0.04749941242332542,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [
-      -0.05
+      null
      ],
      "edge_distance_sd": {
-      "-0.05": 0.36432122710670833
+      "-0.05": null
      }
     },
     "N2_overall-N2_top": {
      "band": [
-      0.0,
+      null,
       null
      ],
-     "mean": 0.10275875648444771,
-     "sd": 0.016454313370875523,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.0": 6.245095384310162
+      "0.0": null
      }
     }
    }
@@ -1326,15 +1326,15 @@
    "stats": {
     "NWa_r": {
      "band": [
-      0.0,
-      0.28
+      null,
+      null
      ],
-     "mean": 0.5878034857243507,
-     "sd": 0.02314776882905114,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.0": 25.393526696475377,
-      "0.28": 13.297328481095255
+      "0.0": null,
+      "0.28": null
      }
     }
    }
@@ -1479,28 +1479,28 @@
    "stats": {
     "P1_share_1101b": {
      "band": [
-      0.85,
-      1.05
+      null,
+      null
      ],
-     "mean": 0.9894491665821373,
-     "sd": 0.019159882050231156,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.85": 7.2781850230886445,
-      "1.05": 3.160292597789358
+      "0.85": null,
+      "1.05": null
      }
     },
     "P1_gain_1101b": {
      "band": [
-      0.02,
-      0.1
+      null,
+      null
      ],
-     "mean": 0.046079397389657537,
-     "sd": 0.0032941744712864057,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.02": 7.916823354979522,
-      "0.1": 16.368472004242683
+      "0.02": null,
+      "0.1": null
      }
     }
    }
@@ -1520,26 +1520,26 @@
    "stats": {
     "P10_spurt": {
      "band": [
-      0.05,
+      null,
       null
      ],
-     "mean": 0.010936069029685224,
-     "sd": 0.007195323680875022,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.05": 5.429072089438542
+      "0.05": null
      }
     },
     "P10_var_ratio": {
      "band": [
-      1.15,
+      null,
       null
      ],
-     "mean": 1.0127583670339377,
-     "sd": 0.01733182452318328,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "1.15": 7.918475794771977
+      "1.15": null
      }
     }
    }
@@ -1636,30 +1636,30 @@
    "stats": {
     "P4_novice": {
      "band": [
-      0.2,
-      0.9
+      null,
+      null
      ],
-     "mean": 0.16465484877236633,
-     "sd": 0.08630188595478454,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [
-      0.2
+      null
      ],
      "edge_distance_sd": {
-      "0.2": 0.409552477754099,
-      "0.9": 8.520615083810535
+      "0.2": null,
+      "0.9": null
      }
     },
     "P4_expert": {
      "band": [
-      -0.8,
-      -0.1
+      null,
+      null
      ],
-     "mean": 0.17728526423651367,
-     "sd": 0.09472203984256009,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "-0.8": 10.317400954000616,
-      "-0.1": 2.927357399580885
+      "-0.8": null,
+      "-0.1": null
      }
     }
    }
@@ -1679,17 +1679,17 @@
    "stats": {
     "P5_rich_pt": {
      "band": [
-      0.45,
-      0.85
+      null,
+      null
      ],
-     "mean": 0.46484281756841106,
-     "sd": 0.021223159100145585,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [
-      0.45
+      null
      ],
      "edge_distance_sd": {
-      "0.45": 0.6993689063146697,
-      "0.85": 18.147966596968445
+      "0.45": null,
+      "0.85": null
      }
     },
     "P5_item_repeat": {
@@ -1722,15 +1722,15 @@
    "stats": {
     "P7_level_ratio": {
      "band": [
-      0.55,
-      0.85
+      null,
+      null
      ],
-     "mean": 0.9553791218700889,
-     "sd": 0.00849233830213264,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.55": 47.7346883093774,
-      "0.85": 12.408728682373093
+      "0.55": null,
+      "0.85": null
      }
     },
     "P7_item_ratio": {
@@ -1764,15 +1764,15 @@
    "stats": {
     "P8_pre_gain": {
      "band": [
-      -0.37,
-      -0.149
+      null,
+      null
      ],
-     "mean": 0.31801701068197735,
-     "sd": 0.05386925913196783,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "-0.37": 12.771978337338687,
-      "-0.149": 8.669453009143647
+      "-0.37": null,
+      "-0.149": null
      }
     }
    }
@@ -1885,15 +1885,15 @@
    "stats": {
     "RF1_d": {
      "band": [
-      0.2,
-      0.6
+      null,
+      null
      ],
-     "mean": 0.06226914715805137,
-     "sd": 0.0506339773991489,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.2": 2.7201270750708146,
-      "0.6": 10.619960754870252
+      "0.2": null,
+      "0.6": null
      }
     }
    }
@@ -1994,15 +1994,15 @@
    "stats": {
     "TF_ratio": {
      "band": [
-      1.8,
-      3.0
+      null,
+      null
      ],
-     "mean": 2.0174792871248037,
-     "sd": 0.09575335475086644,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "1.8": 2.2712445709150026,
-      "3.0": 10.26095341966393
+      "1.8": null,
+      "3.0": null
      }
     }
    }
@@ -2022,15 +2022,15 @@
    "stats": {
     "TG_routine": {
      "band": [
-      -0.08,
-      0.08
+      null,
+      null
      ],
-     "mean": -0.006253418803418809,
-     "sd": 0.011724077416670161,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "-0.08": 6.290182039545631,
-      "0.08": 7.356947223904998
+      "-0.08": null,
+      "0.08": null
      }
     },
     "TG_ratio": {
@@ -2062,26 +2062,26 @@
    "stats": {
     "TK_trap": {
      "band": [
-      1e-09,
+      null,
       null
      ],
-     "mean": 0.10209570753273703,
-     "sd": 0.00986692657257705,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "1e-09": 10.347265258514193
+      "1e-09": null
      }
     },
     "TK_trap-TK_other": {
      "band": [
-      0.0,
+      null,
       null
      ],
-     "mean": 0.10102601619587824,
-     "sd": 0.008409339914337947,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [],
      "edge_distance_sd": {
-      "0.0": 12.013548890279559
+      "0.0": null
      }
     }
    }
@@ -2161,17 +2161,17 @@
    "stats": {
     "Z1_answer_test": {
      "band": [
-      -0.1,
-      -0.02
+      null,
+      null
      ],
-     "mean": -0.10587667942917861,
-     "sd": 0.02293979540851554,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [
-      -0.1
+      null
      ],
      "edge_distance_sd": {
-      "-0.1": 0.2561783714512601,
-      "-0.02": 3.743567799968264
+      "-0.1": null,
+      "-0.02": null
      }
     },
     "Z1_hint_test": {
@@ -2227,17 +2227,17 @@
    "stats": {
     "Z3_increase": {
      "band": [
-      0.013,
-      0.054
+      null,
+      null
      ],
-     "mean": 0.013962355493344108,
-     "sd": 0.002660475370908865,
+     "mean": null,
+     "sd": null,
      "edge_sitting": [
-      0.013
+      null
      ],
      "edge_distance_sd": {
-      "0.013": 0.36172313559713615,
-      "0.054": 15.049056625161816
+      "0.013": null,
+      "0.054": null
      }
     }
    }

@@ -27,7 +27,7 @@ THE CHANGES (each off by default, or scoring only; every simulator output with e
         - to B5's spread (ontology/claims.yaml, the B5 known-answer entry gains tau2 .23; ontology/check.py's ka_entry
           returns spread = sqrt(spread^2 + tau2), so known_answers.PUBLISHED["B5"] becomes (1.21, sqrt(.45^2 + .23) =
           .65758, .15)): SOURCE AMENDMENT 4 in diag/known_answers.py;
-        - to IL1_d1's band: the key band = 1.21 -+ sqrt(se^2 + w^2 + tau^2) with se .44404, w .25 (row 230's (b)
+        - to IL1_d1's band: the key band = [sealed] -+ sqrt(se^2 + w^2 + tau^2) with se [sealed], w [sealed] (row 230's (b)
           widening, judgement: chess and typing at 4 x 6 attempts against fourth-grade maths at 4 x 11) and tau .47958:
           half-width .69977, band [0.5102, 1.9098], printed [0.51, 1.91]. One combined SD, the band under which row
           230 read "met" (|z| <= 1). Printed once, rounded from the unrounded value.
@@ -77,13 +77,13 @@ READS, PRIORS AND VERDICTS (verdicts report; thresholds do not discard).
   A. ROW 230 CONFIRMATION, on S230 (decides) and V230 (reported), edit/ only.
      zB5 = (gbar - 1.21) / sqrt(.65758^2 + .15^2 + se_g^2): known_answers.PUBLISHED["B5"] after AMENDMENT 4 (read from the
        module, not typed), g per seed by row 230's rule on b5tr-n400 seeds 0-5.
-     zIL = (Ibar - 1.21) / sqrt(.69977^2 + se_I^2): IL1_d1 on ilr seeds 0-3 against targets.yaml's new band (read from
+     zIL = (Ibar - [sealed]) / sqrt([sealed]^2 + se_I^2): IL1_d1 on ilr seeds 0-3 against targets.yaml's new band (read from
        the file); and whether Ibar lies inside the band.
-     PRIOR (row 230, on its clone with spread .45 for IL1): zB5 about -.55, zIL about +.5 to +.6; IL1_d1 about 1.5-1.6.
-     Verdict on S230: "B5 AND IL1_d1 MEET THEIR BANDS AT SIM_MAX 2.0, DISC_G 1.28" if |zB5| <= 1 and |zIL| <= 1 and Ibar
+     PRIOR (row 230, on its clone with spread [sealed] for IL1): zB5 about [sealed], zIL about [sealed] to [sealed]; IL1_d1 about [sealed]-[sealed].
+     Verdict on S230: "B5 AND IL1_d1 MEET THEIR BANDS AT SIM_MAX [sealed], DISC_G [sealed]" if |zB5| <= 1 and |zIL| <= 1 and Ibar
        is inside the band; else "NOT MET ON MAIN: <zB5, zIL, which binds>" (next: a fix-queue row; nothing is changed).
-     Beside it, reported: the same on TRBQ at the base dials (SIM_MAX .6, DISC_G .08) for IL1_d1 (ilr seeds 0-3) and
-       B5 (seeds 0-5) (PRIOR: IL1_d1 about .3-.4, below the new band: the new band is met only with the dials moved).
+     Beside it, reported: the same on TRBQ at the base dials (SIM_MAX [sealed], DISC_G [sealed]) for IL1_d1 (ilr seeds 0-3) and
+       B5 (seeds 0-5) (PRIOR: IL1_d1 about [sealed]-[sealed], below the new band: the new band is met only with the dials moved).
   B. ROW 184, on TRBQ (main-c2-n1500, seeds 0-3) and RBQ (evals-e1-e13-h1, seeds 0-3), head/ against edit/, paired by
      seed. Per key: the change, its paired SE, "MOVES + AT 3 SE" / "MOVES - AT 3 SE" / "NO CLEAR MOVE"; and against
      targets.yaml's band, inside or outside before and after, toward or away (|distance to the band| falls or rises).
@@ -97,11 +97,11 @@ READS, PRIORS AND VERDICTS (verdicts report; thresholds do not discard).
      (ilr). Keys: IL1_d1 (against the new band), IL1_d30, IL1_prac_blocked, IL1_prac_interleaved, LD_low, LD_high,
      LD_low_success, LD_high_success, LE_d, TF_ratio, TF_compare, TG_ratio, TG_invent_far, SP1_best_gap; per key the
      change, paired SE and the 3 SE label, and band reads before and after where the key has a band.
-     PRIOR (H2's read on HEAD, diag/README 'Row 8'): LD_low about -.03 and LD_*_success about -.02 at 3 SE; IL1_d1 no
-       clear move (H2: -.002, SE .017); the rest no clear move. The IL1_d1 verdict: "IL1_d1 UNMOVED BY THE HINTS-ONLY
+     PRIOR (H2's read on HEAD, diag/README 'Row 8'): LD_low about [sealed] and LD_*_success about [sealed] at 3 SE; IL1_d1 no
+       clear move (H2: [sealed], SE [sealed]); the rest no clear move. The IL1_d1 verdict: "IL1_d1 UNMOVED BY THE HINTS-ONLY
        READING" if no clear move on both worlds, else "IL1_d1 MOVES UNDER THE HINTS-ONLY READING: <change, SE, band>".
 
-GRADING (PLAYBOOK 4.4; targets graded blind from the source). Before any IL1_d1 value is read against the new band, its
+GRADING (PLAYBOOK [sealed]; targets graded blind from the source). Before any IL1_d1 value is read against the new band, its
 size clause ("d in [0.51, 1.91] at 1 day") is graded by two blind graders of different model families, from the clean
 excerpt (blind_excerpts.py --keys IL1_d1, built after the source side is re-written) and Taylor & Rohrer's text only:
 openai/gpt-6-sol and anthropic/claude-opus-5 through cross_family_grade.py (one prompt, PLAYBOOK 4.4's rules), neither
@@ -148,6 +148,9 @@ import clone_lab as CL  # noqa: E402
 sys.path.remove(str(WM / "lab"))
 sys.path.insert(0, str(REPO / "shared"))
 import paths as _paths  # noqa: E402
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 sys.path.remove(str(REPO / "shared"))
 
 SCR = _paths.scratch_root() / "model-flags"
@@ -475,7 +478,7 @@ def part_a(L):
         if w in ("S230", "V230"):
             met = abs(zb) <= 1 and abs(zi) <= 1 and inside
             binds = "B5" if abs(zb) > abs(zi) else "IL1_d1"
-            rec["verdict"] = ("B5 AND IL1_d1 MEET THEIR BANDS AT SIM_MAX 2.0, DISC_G 1.28" if met
+            rec["verdict"] = (_SB.lit("model/diag/model_flags.py@478-1") if met
                               else f"NOT MET ON MAIN: zB5 {zb:+.2f}, zIL {zi:+.2f}, {binds} binds")
         out[w] = rec
     out["decides"] = "S230"

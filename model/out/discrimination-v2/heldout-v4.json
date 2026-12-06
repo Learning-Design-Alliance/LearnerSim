@@ -3,154 +3,154 @@
   "AT1_d": {
    "read": true,
    "key": "AT1_d",
-   "mean": 1.6644124837124177,
-   "se": 0.010427553623831144,
+   "mean": null,
+   "se": null,
    "band": [
-    0.6,
-    1.3
+    null,
+    null
    ],
-   "verdict": "OUT (34.9 SE outside)"
+   "verdict": "OUT ([sealed] SE outside)"
   },
   "AT3_beta": {
    "read": true,
    "key": "AT3_beta",
-   "mean": 0.09092599091054573,
-   "se": 0.0050301829980794344,
+   "mean": null,
+   "se": null,
    "band": [
-    0.05,
-    0.3
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "AT3_quit": {
    "read": true,
    "key": "AT3_quit",
-   "mean": -0.15149526948921102,
-   "se": 0.004929605131176275,
+   "mean": null,
+   "se": null,
    "band": [
-    -0.4,
-    -0.1
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "AT4_r": {
    "read": true,
    "key": "AT4_r",
-   "mean": 0.04857526433012595,
-   "se": 0.0044390071488321445,
+   "mean": null,
+   "se": null,
    "band": [
-    0.0,
-    Infinity
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "AT5_d": {
    "read": true,
    "key": "AT5_d",
-   "mean": 0.01983047275916976,
-   "se": 0.012987090509973404,
+   "mean": null,
+   "se": null,
    "band": [
-    -0.02,
-    0.15
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "B1_test": {
    "read": true,
    "key": "B1_test",
-   "mean": 0.25687195439638855,
-   "se": 0.010453008673787576,
+   "mean": null,
+   "se": null,
    "band": [
-    0.05,
-    0.3
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "D1_interactivity": {
    "read": true,
    "key": "D1_interactivity",
-   "mean": 0.4661272773567092,
-   "se": 0.004902909007126535,
+   "mean": null,
+   "se": null,
    "band": [
-    0.0,
-    0.15
+    null,
+    null
    ],
-   "verdict": "OUT (64.5 SE outside)"
+   "verdict": "OUT ([sealed] SE outside)"
   },
   "D1_trap": {
    "read": true,
    "key": "D1_trap",
-   "mean": 0.16344365344409897,
-   "se": 0.004335219981637612,
+   "mean": null,
+   "se": null,
    "band": [
-    0.1,
-    0.4
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "G2_heavy_ts": {
    "read": true,
    "key": "G2_heavy_ts",
-   "mean": 0.11086666666666667,
-   "se": 0.0019348652934257989,
+   "mean": null,
+   "se": null,
    "band": [
-    0.059061289466376454,
-    0.20964221582154374
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "G2_partial": {
    "read": true,
    "key": "G2_partial",
-   "mean": -0.10444052831267477,
-   "se": 0.0075225175912576716,
+   "mean": null,
+   "se": null,
    "band": [
-    -0.55,
-    -0.09
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "G3_pap": {
    "read": true,
    "key": "G3_pap",
-   "mean": -0.006798904138903156,
-   "se": 0.010015798581259023,
+   "mean": null,
+   "se": null,
    "band": [
-    -0.1,
-    0.1
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "G4_map": {
    "read": true,
    "key": "G4_map",
-   "mean": -0.12198948196371329,
-   "se": 0.009219755654192913,
+   "mean": null,
+   "se": null,
    "band": [
-    -0.28,
-    -0.06
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "G4_skip": {
    "read": true,
    "key": "G4_skip",
-   "mean": -0.3369212951903323,
-   "se": 0.007028972081887237,
+   "mean": null,
+   "se": null,
    "band": [
-    -0.35,
-    -0.1
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "G4_wa": {
    "read": true,
    "key": "G4_wa",
-   "mean": 0.12013069617548373,
-   "se": 0.00891515880676429,
+   "mean": null,
+   "se": null,
    "band": [
-    0.08,
-    0.3
+    null,
+    null
    ],
    "verdict": "IN"
   },
@@ -165,134 +165,134 @@
   "IL1_d1": {
    "read": true,
    "key": "IL1_d1",
-   "mean": 0.2909882943824059,
-   "se": 0.038777461956536544,
+   "mean": null,
+   "se": null,
    "band": [
-    0.51,
-    1.91
+    null,
+    null
    ],
-   "verdict": "OUT (5.6 SE outside)"
+   "verdict": "OUT ([sealed] SE outside)"
   },
   "KPa_intuitive": {
    "read": true,
    "key": "KPa_intuitive",
-   "mean": 0.7889058183276585,
-   "se": 0.002581204198984284,
+   "mean": null,
+   "se": null,
    "band": [
-    0.6,
-    Infinity
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "KPg_gap": {
    "read": true,
    "key": "KPg_gap",
-   "mean": 0.37415234006734005,
-   "se": 0.002344667346971608,
+   "mean": null,
+   "se": null,
    "band": [
-    0.15,
-    Infinity
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "LA_diff": {
    "read": true,
    "key": "LA_diff",
-   "mean": 1.0443163059555942,
-   "se": 0.011818038210609248,
+   "mean": null,
+   "se": null,
    "band": [
-    0.27,
-    0.77
+    null,
+    null
    ],
-   "verdict": "OUT (23.2 SE outside)"
+   "verdict": "OUT ([sealed] SE outside)"
   },
   "LA_r": {
    "read": true,
    "key": "LA_r",
-   "mean": 1.0261840400076332,
-   "se": 0.004275360808046643,
+   "mean": null,
+   "se": null,
    "band": [
-    0.9,
-    Infinity
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "LC_rho": {
    "read": true,
    "key": "LC_rho",
-   "mean": 0.6311733029427355,
-   "se": 0.003956840252621146,
+   "mean": null,
+   "se": null,
    "band": [
-    -0.2,
-    0.2
+    null,
+    null
    ],
-   "verdict": "OUT (109.0 SE outside)"
+   "verdict": "OUT ([sealed] SE outside)"
   },
   "LF_rt": {
    "read": true,
    "key": "LF_rt",
-   "mean": -0.16897019743919373,
-   "se": 0.00218719999794589,
+   "mean": null,
+   "se": null,
    "band": [
-    -Infinity,
-    -0.1
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "M4_density": {
    "read": true,
    "key": "M4_density",
-   "mean": 0.15448055555555557,
-   "se": 0.001232010816339492,
+   "mean": null,
+   "se": null,
    "band": [
-    0.03,
-    0.29
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "N2_bottom": {
    "read": true,
    "key": "N2_bottom",
-   "mean": -0.032215731491629096,
-   "se": 0.008730758816575252,
+   "mean": null,
+   "se": null,
    "band": [
-    -0.05,
-    Infinity
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "NWa_r": {
    "read": true,
    "key": "NWa_r",
-   "mean": 0.6424595588140241,
-   "se": 0.006132000911282342,
+   "mean": null,
+   "se": null,
    "band": [
-    0.0,
-    0.28
+    null,
+    null
    ],
-   "verdict": "OUT (59.1 SE outside)"
+   "verdict": "OUT ([sealed] SE outside)"
   },
   "P10_spurt": {
    "read": true,
    "key": "P10_spurt",
-   "mean": 0.010518775864954569,
-   "se": 0.001723847845745469,
+   "mean": null,
+   "se": null,
    "band": [
-    0.05,
-    Infinity
+    null,
+    null
    ],
-   "verdict": "OUT (22.9 SE outside)"
+   "verdict": "OUT ([sealed] SE outside)"
   },
   "P10_var_ratio": {
    "read": true,
    "key": "P10_var_ratio",
-   "mean": 1.0155569687257806,
-   "se": 0.0042333953365771984,
+   "mean": null,
+   "se": null,
    "band": [
-    1.15,
-    Infinity
+    null,
+    null
    ],
-   "verdict": "OUT (31.8 SE outside)"
+   "verdict": "OUT ([sealed] SE outside)"
   },
   "P1_gain_1101b": {
    "read": false,
@@ -305,66 +305,66 @@
   "P3_d10": {
    "read": true,
    "key": "P3_d10",
-   "mean": 0.005779580876058375,
-   "se": 0.009217080027194263,
+   "mean": null,
+   "se": null,
    "band": [
-    -0.1,
-    0.1
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "P4_expert": {
    "read": true,
    "key": "P4_expert",
-   "mean": -0.26616794612591926,
-   "se": 0.03369010972897997,
+   "mean": null,
+   "se": null,
    "band": [
-    -0.8,
-    -0.1
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "P4_novice": {
    "read": true,
    "key": "P4_novice",
-   "mean": 0.12827448693972757,
-   "se": 0.02258002090121786,
+   "mean": null,
+   "se": null,
    "band": [
-    0.2,
-    0.9
+    null,
+    null
    ],
-   "verdict": "OUT (3.2 SE outside)"
+   "verdict": "OUT ([sealed] SE outside)"
   },
   "P7_level_ratio": {
    "read": true,
    "key": "P7_level_ratio",
-   "mean": 0.9295091327390461,
-   "se": 0.005709974599465628,
+   "mean": null,
+   "se": null,
    "band": [
-    0.55,
-    0.85
+    null,
+    null
    ],
-   "verdict": "OUT (13.9 SE outside)"
+   "verdict": "OUT ([sealed] SE outside)"
   },
   "P8_pre_gain": {
    "read": true,
    "key": "P8_pre_gain",
-   "mean": -0.07856546310437804,
-   "se": 0.02516743378123913,
+   "mean": null,
+   "se": null,
    "band": [
-    -0.25,
-    0.1
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "P8_pre_post": {
    "read": true,
    "key": "P8_pre_post_dis",
-   "mean": 0.9053557789254603,
-   "se": 0.0027107057585828735,
+   "mean": null,
+   "se": null,
    "band": [
-    0.8673469387755102,
-    0.9368421052631579
+    null,
+    null
    ],
    "verdict": "IN"
   },
@@ -382,57 +382,57 @@
   "RF1_d": {
    "read": true,
    "key": "RF1_d",
-   "mean": 0.07628383513575346,
-   "se": 0.01821735563734796,
+   "mean": null,
+   "se": null,
    "band": [
-    0.2,
-    0.6
+    null,
+    null
    ],
-   "verdict": "OUT (6.8 SE outside)"
+   "verdict": "OUT ([sealed] SE outside)"
   },
   "TF_ratio": {
    "read": true,
    "key": "TF_ratio",
-   "mean": 2.0362805445713317,
-   "se": 0.031716347333976436,
+   "mean": null,
+   "se": null,
    "band": [
-    1.8,
-    3.0
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "TG_routine": {
    "read": true,
    "key": "TG_routine",
-   "mean": -0.010896100427350397,
-   "se": 0.0025039302140986764,
+   "mean": null,
+   "se": null,
    "band": [
-    -0.08,
-    0.08
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "TK_trap": {
    "read": true,
    "key": "TK_trap",
-   "mean": 0.11769611699158537,
-   "se": 0.0029752062783246066,
+   "mean": null,
+   "se": null,
    "band": [
-    1e-09,
-    Infinity
+    null,
+    null
    ],
    "verdict": "IN"
   },
   "Z3_increase": {
    "read": true,
    "key": "Z3_increase",
-   "mean": 0.027968983166772533,
-   "se": 0.0013439916448267776,
+   "mean": null,
+   "se": null,
    "band": [
-    0.03,
-    0.15
+    null,
+    null
    ],
-   "verdict": "OUT (1.5 SE outside)"
+   "verdict": "OUT ([sealed] SE outside)"
   },
   "IAFM_theta_below_mastery": {
    "read": false,
@@ -455,11 +455,11 @@
   "G2_heavy_ts": {
    "read": true,
    "key": "G2_heavy_ts",
-   "mean": 0.11086666666666667,
-   "se": 0.0019348652934257989,
+   "mean": null,
+   "se": null,
    "band": [
-    0.059061289466376454,
-    0.20964221582154374
+    null,
+    null
    ],
    "verdict": "IN",
    "floor": "PASS"

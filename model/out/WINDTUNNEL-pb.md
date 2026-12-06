@@ -5,16 +5,16 @@
 | Statistic | r of condition means | Noise ratio | Signs kept | |
 |---|---|---|---|---|
 | A1_partial | -0.80 | 1.2 | yes |  |
-| AT1_d | +0.95 | 1.7 | yes | **safe** |
+| AT1_d | [sealed] | [sealed] | yes | **safe** |
 | AT2_r | +0.94 | 1.7 | yes | **safe** |
-| AT3_beta | +0.97 | 3.1 | yes | **safe** |
-| AT3_quit | +0.96 | 2.8 | yes | **safe** |
-| AT4_r | +0.96 | 14.2 | no |  |
+| AT3_beta | [sealed] | [sealed] | yes | **safe** |
+| AT3_quit | [sealed] | [sealed] | yes | **safe** |
+| AT4_r | [sealed] | [sealed] | no |  |
 | AT5_bottom | +0.30 | 1.6 | yes |  |
-| AT5_d | -0.19 | 2.5 | yes |  |
+| AT5_d | [sealed] | [sealed] | yes |  |
 | AT5_top | +0.68 | 3.8 | yes |  |
 | B1_map | +0.98 | 1.4 | yes | **safe** |
-| B1_test | +0.92 | 0.8 | yes | **safe** |
+| B1_test | [sealed] | [sealed] | yes | **safe** |
 | B2_peer | +0.75 | 2.2 | yes |  |
 | B2_teacher | -0.91 | 0.9 | yes |  |
 | B2r_peer | +0.81 | 5.4 | yes | **safe** |
@@ -35,10 +35,10 @@
 | C4t_bottom | +0.97 | 2.1 | yes | **safe** |
 | C4t_gap | +0.98 | 1.2 | yes | **safe** |
 | C4t_top | +0.76 | 1.5 | yes |  |
-| D1_interactivity | +0.99 | 1.4 | yes | **safe** |
+| D1_interactivity | [sealed] | [sealed] | yes | **safe** |
 | D1_items | +1.00 | 2.7 | yes | **safe** |
 | D1_mc | +0.96 | 1.9 | yes | **safe** |
-| D1_trap | +0.99 | 0.5 | yes | **safe** |
+| D1_trap | [sealed] | [sealed] | yes | **safe** |
 | EE1_peak_decile | +nan | nan | yes |  |
 | EE1_peak_decile_h0 | +nan | nan | yes |  |
 | EE1_top_over_bottom | +0.97 | 0.8 | yes | **safe** |
@@ -58,27 +58,27 @@
 | G1R_map | +0.97 | 2.8 | yes | **safe** |
 | G1R_pap | -0.34 | 1.4 | yes |  |
 | G1R_pav | +0.99 | 1.8 | yes | **safe** |
-| G1_map | +1.00 | 2.6 | yes | **safe** |
+| G1_map | [sealed] | [sealed] | yes | **safe** |
 | G1_pap | -0.40 | 1.3 | yes |  |
 | G1_pav | +1.00 | 4.7 | yes | **safe** |
 | G2_heavy | +0.82 | 1.1 | yes | **safe** |
-| G2_partial | +0.62 | 1.7 | no |  |
+| G2_partial | [sealed] | [sealed] | no |  |
 | G2_share | +0.81 | 1.0 | yes | **safe** |
-| G3_pap | +0.41 | 2.0 | yes |  |
+| G3_pap | [sealed] | [sealed] | yes |  |
 | G3_value | +0.90 | 1.2 | yes | **safe** |
-| G4_map | -0.22 | 1.9 | yes |  |
-| G4_skip | +1.00 | 3.7 | yes | **safe** |
-| G4_wa | -0.81 | 0.6 | yes |  |
+| G4_map | [sealed] | [sealed] | yes |  |
+| G4_skip | [sealed] | [sealed] | yes | **safe** |
+| G4_wa | [sealed] | [sealed] | yes |  |
 | H1_bottom | +0.99 | 0.7 | yes | **safe** |
-| H1_bottom_1101b | +0.96 | 1.0 | yes | **safe** |
+| H1_bottom_1101b | [sealed] | [sealed] | yes | **safe** |
 | H1_n_bottom_1101b | +0.88 | 0.5 | yes | **safe** |
 | H1_n_top_1101b | +0.75 | 0.6 | yes |  |
 | H1_top | +0.97 | 2.6 | yes | **safe** |
-| H1_top_1101b | +0.93 | 2.3 | yes | **safe** |
+| H1_top_1101b | [sealed] | [sealed] | yes | **safe** |
 | H1_unfollowed_1101b | +0.99 | 1.0 | yes | **safe** |
 | HC1_high | +1.00 | 1.9 | yes | **safe** |
 | HC1_low | +0.30 | 3.0 | no |  |
-| IL1_d1 | +0.39 | 0.7 | yes |  |
+| IL1_d1 | [sealed] | [sealed] | yes |  |
 | IL1_d30 | +0.43 | 0.7 | yes |  |
 | IL1_prac_blocked | +0.97 | 1.2 | yes | **safe** |
 | IL1_prac_interleaved | +0.98 | 1.0 | yes | **safe** |
@@ -86,20 +86,20 @@
 | IL3_low | -0.51 | 0.7 | yes |  |
 | KP_comps_used | +1.00 | 0.4 | yes | **safe** |
 | KPa_diff | +0.99 | 1.2 | yes | **safe** |
-| KPa_intuitive | +0.99 | 0.6 | yes | **safe** |
+| KPa_intuitive | [sealed] | [sealed] | yes | **safe** |
 | KPbT_strong | +0.99 | 1.7 | yes | **safe** |
 | KPbT_weak_e | +0.99 | 4.1 | yes | **safe** |
-| KPbT_weak_n | +0.99 | 4.3 | yes | **safe** |
+| KPbT_weak_n | [sealed] | [sealed] | yes | **safe** |
 | KPb_before | +0.98 | 0.9 | yes | **safe** |
 | KPb_strong | +1.00 | 1.3 | yes | **safe** |
 | KPb_weak_e | +1.00 | 3.7 | yes | **safe** |
-| KPb_weak_n | +1.00 | 3.7 | yes | **safe** |
+| KPb_weak_n | [sealed] | [sealed] | yes | **safe** |
 | KPc_l1 | +1.00 | 1.5 | yes | **safe** |
 | KPc_ratio | +1.00 | 1.4 | yes | **safe** |
-| KPg_gap | +1.00 | 1.2 | yes | **safe** |
-| LA_diff | +0.96 | 2.0 | no |  |
+| KPg_gap | [sealed] | [sealed] | yes | **safe** |
+| LA_diff | [sealed] | [sealed] | no |  |
 | LA_diff_h0 | +0.99 | 1.9 | yes | **safe** |
-| LA_r | -0.61 | 1.8 | yes |  |
+| LA_r | [sealed] | [sealed] | yes |  |
 | LA_r_h0 | +0.19 | 0.9 | yes |  |
 | LA_r_raw | +0.74 | 1.7 | no |  |
 | LA_r_raw_h0 | +0.90 | 1.1 | yes | **safe** |
@@ -112,14 +112,14 @@
 | LC_diff_level0 | +1.00 | 1.0 | yes | **safe** |
 | LC_diff_level1 | +0.98 | 1.9 | yes | **safe** |
 | LC_diff_level2 | +0.99 | 2.1 | yes | **safe** |
-| LC_rho | +0.98 | 2.7 | yes | **safe** |
+| LC_rho | [sealed] | [sealed] | yes | **safe** |
 | LD_high | +0.19 | 0.7 | yes |  |
 | LD_high_success | +0.93 | 1.5 | yes | **safe** |
 | LD_low | -0.25 | 0.8 | yes |  |
 | LD_low_success | +0.57 | 3.5 | yes |  |
-| LE_d | +0.81 | 0.7 | yes | **safe** |
+| LE_d | [sealed] | [sealed] | yes | **safe** |
 | LF_n | +0.89 | 0.7 | yes | **safe** |
-| LF_rt | +0.99 | 1.0 | yes | **safe** |
+| LF_rt | [sealed] | [sealed] | yes | **safe** |
 | M1_asymmetry | +0.99 | 2.0 | yes | **safe** |
 | M1_gain_high | +0.53 | 1.4 | yes |  |
 | M1_gain_low | +0.80 | 4.1 | no |  |
@@ -127,7 +127,7 @@
 | M1_n_high | +1.00 | 0.2 | yes | **safe** |
 | M1_n_low | +1.00 | 0.9 | yes | **safe** |
 | M1_n_mid | +0.99 | 0.7 | yes | **safe** |
-| M1_neither_gain | -0.05 | 2.5 | yes |  |
+| M1_neither_gain | [sealed] | [sealed] | yes |  |
 | M1_switch_rw | +0.99 | 1.3 | yes | **safe** |
 | M1_switch_wr | +0.99 | 2.1 | yes | **safe** |
 | M2_ratio | +1.00 | 1.4 | yes | **safe** |
@@ -135,7 +135,7 @@
 | M2_wr | +0.72 | 0.2 | yes |  |
 | M3_pairs | +1.00 | 2.7 | yes | **safe** |
 | M3_right_hub | +1.00 | 2.0 | yes | **safe** |
-| M3_wrong_hub | +0.99 | 2.6 | yes | **safe** |
+| M3_wrong_hub | [sealed] | [sealed] | yes | **safe** |
 | M4N_in_sd | +0.95 | 4.8 | yes | **safe** |
 | M4N_named_max | +0.40 | 1.1 | yes |  |
 | M4N_named_mean | +0.96 | 2.9 | no |  |
@@ -152,8 +152,8 @@
 | M4N_share_reciprocity | +0.29 | 2.6 | yes |  |
 | M4N_skew_mean | +0.88 | 3.0 | no |  |
 | M4N_skew_pos | +0.86 | 2.2 | yes | **safe** |
-| M4_density | +0.91 | 1.5 | yes | **safe** |
-| M4_downhill | +0.76 | 1.2 | yes |  |
+| M4_density | [sealed] | [sealed] | yes | **safe** |
+| M4_downhill | [sealed] | [sealed] | yes |  |
 | M4_isolates | -1.00 | 3.6 | yes |  |
 | M4_reciprocity | +0.89 | 1.3 | yes | **safe** |
 | M4_ties | +0.91 | 0.5 | yes | **safe** |
@@ -164,12 +164,12 @@
 | N1_C35 | +nan | 0.0 | no |  |
 | N1_high | -0.01 | 0.4 | yes |  |
 | N1_low | +0.11 | 2.0 | yes |  |
-| N2_bottom | -0.10 | 2.1 | yes |  |
+| N2_bottom | [sealed] | [sealed] | yes |  |
 | N2_other_classes | +0.11 | 2.1 | yes |  |
-| N2_overall | +0.96 | 2.0 | yes | **safe** |
+| N2_overall | [sealed] | [sealed] | yes | **safe** |
 | N2_top | +0.96 | 2.7 | yes | **safe** |
 | NWa_hits | +0.94 | 1.9 | yes | **safe** |
-| NWa_r | +0.96 | 1.2 | yes | **safe** |
+| NWa_r | [sealed] | [sealed] | yes | **safe** |
 | NWc_find_absent | -0.38 | 1.2 | yes |  |
 | NWc_find_present | -0.44 | 1.2 | yes |  |
 | NWc_ratio_all | -0.61 | 1.3 | yes |  |
@@ -180,10 +180,10 @@
 | NWh_wicked_late | +0.31 | 1.4 | yes |  |
 | NWi_structured | +0.93 | 1.5 | yes | **safe** |
 | NWi_wicked | -0.35 | 1.7 | yes |  |
-| P10_events | +1.00 | 1.0 | yes | **safe** |
-| P10_spurt | +0.52 | 1.2 | yes |  |
-| P10_var_events | +1.00 | 1.2 | yes | **safe** |
-| P10_var_ratio | -0.28 | 0.5 | yes |  |
+| P10_events | [sealed] | [sealed] | yes | **safe** |
+| P10_spurt | [sealed] | [sealed] | yes |  |
+| P10_var_events | [sealed] | [sealed] | yes | **safe** |
+| P10_var_ratio | [sealed] | [sealed] | yes |  |
 | P11_between | +1.00 | 1.8 | yes | **safe** |
 | P11_ratio | -0.88 | 0.1 | yes |  |
 | P11_within | +1.00 | 1.5 | yes | **safe** |
@@ -194,22 +194,22 @@
 | P13_summer_loss | +1.00 | 5.4 | yes | **safe** |
 | P1_first_attempts | +nan | nan | yes |  |
 | P1_gain | +0.91 | 7.5 | yes | **safe** |
-| P1_gain_1101b | +0.77 | 5.6 | yes |  |
-| P1_share | -0.10 | 3.6 | yes |  |
-| P1_share_1101b | +0.33 | 0.8 | yes |  |
+| P1_gain_1101b | [sealed] | [sealed] | yes |  |
+| P1_share | [sealed] | [sealed] | yes |  |
+| P1_share_1101b | [sealed] | [sealed] | yes |  |
 | P2_achievement | +1.00 | 2.4 | yes | **safe** |
 | P2_self_concept | +0.99 | 1.6 | yes | **safe** |
 | P3_chess_gain_true | +1.00 | 1.4 | yes | **safe** |
-| P3_d10 | -0.16 | 3.0 | yes |  |
+| P3_d10 | [sealed] | [sealed] | yes |  |
 | P3_d26 | -0.79 | 0.7 | yes |  |
-| P4_expert | +0.77 | 3.4 | no |  |
+| P4_expert | [sealed] | [sealed] | no |  |
 | P4_n_expert | +0.82 | 0.4 | yes | **safe** |
 | P4_n_novice | +0.99 | 0.4 | yes | **safe** |
-| P4_novice | +0.76 | 1.6 | yes |  |
+| P4_novice | [sealed] | [sealed] | yes |  |
 | P5_item_pairs | +1.00 | 0.4 | yes | **safe** |
 | P5_item_repeat | +0.98 | 1.1 | yes | **safe** |
 | P5_rich_p | +0.96 | 1.8 | yes | **safe** |
-| P5_rich_pt | +0.96 | 1.8 | yes | **safe** |
+| P5_rich_pt | [sealed] | [sealed] | yes | **safe** |
 | P5_rich_t | +0.98 | 1.0 | yes | **safe** |
 | P6_support | +0.93 | 1.1 | yes | **safe** |
 | P7_item_adv_0_1 | +0.84 | 3.0 | yes | **safe** |
@@ -217,9 +217,9 @@
 | P7_item_ratio | +0.83 | 0.8 | yes | **safe** |
 | P7_level_gain_1 | +0.88 | 2.1 | yes | **safe** |
 | P7_level_gain_21 | +0.86 | 2.2 | yes | **safe** |
-| P7_level_ratio | +0.13 | 2.7 | no |  |
-| P8_pre_gain | +0.67 | 1.0 | yes |  |
-| P8_pre_post | +0.93 | 1.8 | yes | **safe** |
+| P7_level_ratio | [sealed] | [sealed] | no |  |
+| P8_pre_gain | [sealed] | [sealed] | yes |  |
+| P8_pre_post | [sealed] | [sealed] | yes | **safe** |
 | P9_recall_restudied | +0.75 | 1.3 | yes |  |
 | P9_recall_tested | +0.35 | 1.1 | yes |  |
 | P9_testing | -0.34 | 2.1 | yes |  |
@@ -238,7 +238,7 @@
 | R1_low_share | -0.75 | 0.7 | yes |  |
 | R1_protest_share | +0.56 | 0.8 | yes |  |
 | R1_protesters | -0.15 | 0.9 | no |  |
-| RF1_d | +0.85 | 2.1 | yes | **safe** |
+| RF1_d | [sealed] | [sealed] | yes | **safe** |
 | RF1_d_cr | +0.83 | 1.9 | yes | **safe** |
 | RF1_d_mc4 | +0.59 | 3.5 | yes |  |
 | RG1_bottom_share | +0.91 | 1.2 | yes | **safe** |
@@ -248,21 +248,21 @@
 | SIG_retest_r | +0.90 | 1.6 | yes | **safe** |
 | SIG_routine | +1.00 | 2.4 | yes | **safe** |
 | SIG_slope_start_r | +0.99 | 0.7 | yes | **safe** |
-| SL1_err | +0.94 | 0.6 | yes | **safe** |
+| SL1_err | [sealed] | [sealed] | yes | **safe** |
 | SL1_n | +1.00 | 0.3 | yes | **safe** |
 | SP1_best_gap | +0.77 | 1.4 | yes |  |
 | T1_dip_share | +0.32 | 2.5 | yes |  |
 | T1_events | +1.00 | 1.2 | yes | **safe** |
-| T1_pass_share | +0.99 | 1.0 | yes | **safe** |
+| T1_pass_share | [sealed] | [sealed] | yes | **safe** |
 | TF_compare | +0.95 | 0.8 | yes | **safe** |
-| TF_ratio | -0.44 | 4.1 | yes |  |
+| TF_ratio | [sealed] | [sealed] | yes |  |
 | TF_separate | +0.82 | 6.3 | no |  |
 | TG_invent_far | +0.72 | 1.5 | no |  |
 | TG_ratio | +0.47 | 1.7 | yes |  |
-| TG_routine | +0.90 | 1.9 | yes | **safe** |
+| TG_routine | [sealed] | [sealed] | yes | **safe** |
 | TG_tell_far | +0.99 | 0.5 | yes | **safe** |
 | TK_other | +0.54 | 1.0 | yes |  |
-| TK_trap | +0.97 | 0.7 | yes | **safe** |
+| TK_trap | [sealed] | [sealed] | yes | **safe** |
 | V8E2_EVC1_value_optional | +0.92 | 1.1 | yes | **safe** |
 | V8E2_EVC2_choice_contrast | +0.96 | 1.4 | yes | **safe** |
 | V8E2_EVC3_value_quit | +0.72 | 5.7 | no |  |
@@ -337,10 +337,10 @@
 | W1_high_aff | -0.45 | 1.1 | yes |  |
 | W1_low_aff | -0.77 | 0.8 | yes |  |
 | Z1_answer_practice | +0.90 | 0.8 | yes | **safe** |
-| Z1_answer_test | -0.95 | 1.3 | yes |  |
+| Z1_answer_test | [sealed] | [sealed] | yes |  |
 | Z1_hint_practice | -0.63 | 3.7 | yes |  |
 | Z1_hint_test | -0.60 | 2.2 | yes |  |
-| Z3_increase | +0.89 | 3.4 | yes | **safe** |
+| Z3_increase | [sealed] | [sealed] | yes | **safe** |
 | Z3_r_correct | +0.83 | 3.0 | no |  |
 | Z3_r_hint_rate | -0.17 | 3.8 | yes |  |
 | Z3_r_with_help | +0.87 | 3.0 | yes | **safe** |

@@ -8,8 +8,8 @@ entries:
     source:
       citation: "Mezulis, A. H., Abramson, L. Y., Hyde, J. S., & Hankin, B. L. (2004). Is there a universal positivity
         bias in attributions? A meta-analytic review of individual, developmental, and cultural differences in the
-        self-serving attributional bias. Psychological Bulletin, 130(5), 711-747. https://doi.org/10.1037/0033-2909.130.5.711"
-      locator: "abstract (overall d = 0.96; Western 0.70, U.S. 1.05, Asian 0.30). No table or page read."
+        self-serving attributional bias. Psychological Bulletin, 130(5), 711-sealed https://doi.org/10.1037/0033-2909.130.5.711"
+      locator: "abstract (overall d = sealed; Western sealed, U.S. sealed, Asian sealed). No table or page read."
       read_level: ABSTRACT
       licence: "journal article (APA), cited"
     estimand:
@@ -24,14 +24,14 @@ entries:
       estimator: "meta-analytic average of 503 effect sizes from 266 studies; weighting and model unspecified (abstract)"
       observed_or_latent: "unspecified: abstract does not say whether d is corrected for unreliability"
     harness:
-      statistic: "d of a per-learner composite of maths attributions (ability 2, effort/strategy 1, external 0.5, mean
+      statistic: "d of a per-learner composite of maths attributions (ability 2, effort/strategy 1, external sealed, mean
         over the learner's attributions) for successes vs failures, among learners with > 5 of each; difference of the
         two means over the root mean of the two variances (treated as two groups, not paired); cumulative over the run"
       function: patterns.v6b_end
       mismatches:
         - {field: instrument, harness: "one sampled categorical cause per outcome (ability / effort / external), scored by fixed weights",
            source: "rated dimensions internality, stability, globality", handling: declared}
-        - {field: unit, harness: "composite omits globality; weights 2/1/0.5 are the harness's, not a source scale",
+        - {field: unit, harness: "composite omits globality; weights 2/1/sealed are the harness's, not a source scale",
            source: "internality, stability and globality composite", handling: declared}
         - {field: estimator, harness: "unpaired d with pooled SD of success and failure composites",
            source: "unspecified (abstract): within- or between-subject d not stated", handling: declared}
@@ -42,28 +42,28 @@ entries:
       reference_reliability: "unspecified: not in the abstract"
       declared_mismatch: "Harness composite is a weighted cause category without globality, scored as an unpaired d;
         source is a meta-analytic d on rated dimensions, method not read. Age pooled."
-    basis: 'Mezulis 2004 abstract (OpenAlex record, Crossref-verified); a literature note 1.5; patterns.py 1139-1147 (v6b_end);
+    basis: 'Mezulis 2004 abstract (OpenAlex record, Crossref-verified); a literature note sealed; patterns.py 1139-1147 (v6b_end);
              world.py 2272-2282 (attribute, attr_counts)'
   AT3_quit:
     source:
       citation: "Burnette, J. L., O'Boyle, E. H., VanEpps, E. M., Pollack, J. M., & Finkel, E. J. (2013). Mind-sets
         matter: A meta-analytic review of implicit theories and self-regulation. Psychological Bulletin, 139(3),
-        655-701. https://doi.org/10.1037/a0029531"
-      locator: "Table 2 (author's in-press copy p. 97), row 'Helpless': k = 19, n = 10,093, r = -.238, 95% CI [-.293,
-        -.182], rc = -.323, I2 85.0%; Table 1 (p. 96) for the construct"
+        655-sealed https://doi.org/10.1037/a0029531"
+      locator: "Table 2 (author's in-press copy p. 97), row 'Helpless': k = 19, n = 10,093, r = sealed, sealed CI [sealed,
+        sealed], rc = sealed, I2 sealed; Table 1 (p. 96) for the construct"
       read_level: FULL
       licence: "journal article (APA), cited; read from the author-posted in-press copy (Northwestern faculty page)"
     estimand:
-      population_age: "pooled, age range 5-42; 68% academic domains (abstract)"
+      population_age: "pooled, age range 5-42; sealed academic domains (abstract)"
       unit: "Pearson r (incremental theory with helpless-oriented strategies)"
-      instrument: "implicit-theory self-report (Dweck 2000 items; mean alpha .80) and helpless-oriented strategy measures,
-        e.g. 'I will try easier weight management programs' (Table 1; mean outcome alpha .79)"
-      reliability: "mean Cronbach alpha .80 (predictor), .79 (outcomes), studies reporting it (p. 35)"
+      instrument: "implicit-theory self-report (Dweck 2000 items; mean alpha sealed) and helpless-oriented strategy measures,
+        e.g. 'I will try easier weight management programs' (Table 1; mean outcome alpha sealed)"
+      reliability: "mean Cronbach alpha sealed (predictor), sealed (outcomes), studies reporting it (p. 35)"
       timing_lag: "unspecified: not reported per estimate"
       contrast: "correlation across persons; mindset assessed or manipulated"
       controls: none
       estimator: "random-effects mean r (Lipsey & Wilson); Hunter & Schmidt correction gives rc"
-      observed_or_latent: "both: r observed (-.238), rc corrected for unreliability (-.323)"
+      observed_or_latent: "both: r observed (sealed), rc corrected for unreliability (sealed)"
     harness:
       statistic: "r(latent mindset, share of maths practice days ended by quitting after an error), cumulative quit_days /
         prac_days over the whole run"
@@ -71,22 +71,22 @@ entries:
       mismatches:
         - {field: instrument, harness: "behavioural count: practice days ended by quitting after a failed attempt",
            source: "self-reported helpless-oriented strategies (avoid goal-directed behaviour)", handling: declared}
-        - {field: observed_or_latent, harness: "latent mindset (no error) against a counted rate", source: "observed r -.238; latent rc -.323", handling: declared}
+        - {field: observed_or_latent, harness: "latent mindset (no error) against a counted rate", source: "observed r sealed; latent rc sealed", handling: declared}
         - {field: population_age, harness: "simulated school learners (catalogue 8-11)", source: "ages 5-42 pooled", handling: declared}
         - {field: timing_lag, harness: "cumulative over years 1 and 2 (registration says year 2)", source: "unspecified", handling: declared}
     uncertainty:
-      source_se: "95% CI [-.293, -.182] (Table 2); SE not printed"
-      reference_reliability: "mean alpha .80 (implicit theories), .79 (self-regulation outcomes)"
+      source_se: "sealed CI [sealed, sealed] (Table 2); SE not printed"
+      reference_reliability: "mean alpha sealed (implicit theories), sealed (self-regulation outcomes)"
       declared_mismatch: "Behavioural quit rate against latent mindset vs self-reported helpless strategies; the band
-        (-.40, -.10) holds both the observed r and rc. Quit counted over both years, not year 2."
+        (sealed, sealed) holds both the observed r and rc. Quit counted over both years, not year sealed"
     basis: "Burnette 2013 in-press copy pp. 35, 41-42, 96-97 (Tables 1-2); patterns.py 1146-1149; world.py 1795-1810 (quit_days)"
   AT3_beta:
     source:
       citation: "Burnette, J. L., O'Boyle, E. H., VanEpps, E. M., Pollack, J. M., & Finkel, E. J. (2013). Mind-sets
         matter: A meta-analytic review of implicit theories and self-regulation. Psychological Bulletin, 139(3),
-        655-701. https://doi.org/10.1037/a0029531"
-      locator: "Table 2 (in-press copy p. 97), row 'Expectations': k = 43, n = 13,709, r = .157, 95% CI [.126, .188],
-        rc = .196, I2 65.4%"
+        655-sealed https://doi.org/10.1037/a0029531"
+      locator: "Table 2 (in-press copy p. 97), row 'Expectations': k = 43, n = 13,709, r = sealed, sealed CI [sealed, sealed],
+        rc = sealed, I2 sealed"
       read_level: FULL
       licence: "journal article (APA), cited; read from the author-posted in-press copy"
     estimand:
@@ -94,41 +94,41 @@ entries:
       unit: "Pearson r (incremental theory with expectations)"
       instrument: "implicit-theory self-report; expectations = expected future success, e.g. 'I expect myself to do well
         in the golf putting test today' (Table 1)"
-      reliability: "mean Cronbach alpha .80 (predictor), .79 (outcomes) (p. 35)"
+      reliability: "mean Cronbach alpha sealed (predictor), sealed (outcomes) (p. 35)"
       timing_lag: "unspecified: not reported per estimate"
       contrast: "correlation across persons"
       controls: none
       estimator: "random-effects mean r; Hunter & Schmidt rc"
-      observed_or_latent: "both: r observed .157, rc .196"
+      observed_or_latent: "both: r observed sealed, rc sealed"
     harness:
       statistic: "r(latent mindset, latent maths self-concept beta) at the end of the run"
       function: patterns.v6b_end
       mismatches:
         - {field: instrument, harness: "domain self-concept (beta, maths)", source: "expectations of future goal success, any domain", handling: declared}
-        - {field: observed_or_latent, harness: "latent on both sides", source: "observed .157; corrected .196", handling: declared}
+        - {field: observed_or_latent, harness: "latent on both sides", source: "observed sealed; corrected sealed", handling: declared}
         - {field: population_age, harness: "simulated school learners (catalogue 8-11)", source: "ages 5-42 pooled", handling: declared}
     uncertainty:
-      source_se: "95% CI [.126, .188] (Table 2); SE not printed"
-      reference_reliability: "mean alpha .80 / .79"
-      declared_mismatch: "Self-concept is read as the source's expectations construct; latent vs observed (rc .196 is
+      source_se: "sealed CI [sealed, sealed] (Table 2); SE not printed"
+      reference_reliability: "mean alpha sealed / sealed"
+      declared_mismatch: "Self-concept is read as the source's expectations construct; latent vs observed (rc sealed is
         the latent comparator, inside the band)."
     basis: "Burnette 2013 in-press copy pp. 35, 42, 96-97; patterns.py 1149; world.py 2285 (beta lowered by ability attributions)"
   AT5_d:
     source:
       citation: "Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L., & Macnamara, B. N. (2018). To what extent and
         under which circumstances are growth mind-sets important to academic achievement? Two meta-analyses.
-        Psychological Science, 29(4), 549-571. https://doi.org/10.1177/0956797617739704; with Yeager, D. S.,
+        Psychological Science, 29(4), 549-sealed https://doi.org/10.1177/0956797617739704; with Yeager, D. S.,
         Hanselman, P., Walton, G. M., et al. (2019). A national experiment reveals where a growth mindset improves
-        achievement. Nature, 573(7774), 364-369. https://doi.org/10.1038/s41586-019-1466-y"
-      locator: "Sisk Meta-analysis 2: d = 0.08, 95% CI [0.02, 0.14], k = 43, N = 57,155 (via K4 4.1). Yeager main text
-        (PMC6786290): lower achievers B = 0.10 grade points [0.04, 0.16], s.e. 0.03, standardised 0.11, n = 6,320;
-        higher achievers B = 0.01 [-0.03, 0.06], standardised 0.01, n = 6,170; mindset change standardised 0.33"
-      read_level: "SECONDARY (Sisk, via K4 4.1, which read the full results); FULL (Yeager, Europe PMC full text)"
-      licence: "Sisk: journal article (SAGE), cited. Yeager: CC BY 4.0"
+        achievement. Nature, 573(7774), 364-sealed https://doi.org/10.1038/s41586-019-1466-y"
+      locator: "Sisk Meta-analysis 2: d = sealed, sealed CI [sealed, sealed], k = 43, N = 57,155 (via K4 sealed). Yeager main text
+        (PMC6786290): lower achievers B = sealed grade points [sealed, sealed], s.e. sealed, standardised sealed, n = 6,320;
+        higher achievers B = sealed [sealed, sealed], standardised sealed, n = 6,170; mindset change standardised sealed"
+      read_level: "SECONDARY (Sisk, via K4 sealed, which read the full results); FULL (Yeager, Europe PMC full text)"
+      licence: "Sisk: journal article (SAGE), cited. Yeager: CC BY sealed"
     estimand:
       population_age: "Sisk pooled (ages not read); Yeager US ninth graders"
       unit: "standardised mean difference; Yeager divides by the control group's raw SD"
-      instrument: "academic achievement (Sisk: as coded by the meta-analysis, not read); Yeager: core-course GPA, 0-4.3"
+      instrument: "academic achievement (Sisk: as coded by the meta-analysis, not read); Yeager: core-course GPA, 0-sealed"
       reliability: "unspecified: GPA reliability not reported"
       timing_lag: "Yeager: intervention Aug-Nov 2015, GPA at the end of ninth grade; Sisk unspecified"
       contrast: "randomised growth-mindset intervention vs control (Yeager: individually randomised within 65 schools)"
@@ -141,30 +141,30 @@ entries:
         prior test (form 6202)"
       function: patterns.at5_mindset
       mismatches:
-        - {field: contrast, harness: "latent mindset +1.0 SD by fiat", source: "an intervention that moved self-reported
-            mindset by 0.33 SD (Yeager)", handling: declared}
+        - {field: contrast, harness: "latent mindset sealed SD by fiat", source: "an intervention that moved self-reported
+            mindset by sealed SD (Yeager)", handling: declared}
         - {field: instrument, harness: "40-item maths test", source: "GPA (Yeager); mixed achievement (Sisk)", handling: declared}
         - {field: unit, harness: "SD of both arms", source: "control-group SD (Yeager)", handling: declared}
         - {field: timing_lag, harness: "160 school days (day 200 to 360)", source: "about one school year (Yeager)", handling: declared}
         - {field: population_age, harness: "simulated learners (catalogue 8-11)", source: "grade 9 (Yeager); pooled (Sisk)", handling: declared}
     uncertainty:
-      source_se: "Sisk 95% CI [0.02, 0.14]; Yeager lower-achiever s.e. 0.03 grade points"
+      source_se: "Sisk sealed CI [sealed, sealed]; Yeager lower-achiever s.e. sealed grade points"
       reference_reliability: "unspecified: GPA and test reliabilities not reported in what was read"
-      declared_mismatch: "Harness doses a 1 SD latent belief change, about three times Yeager's 0.33 SD measured change;
+      declared_mismatch: "Harness doses a 1 SD latent belief change, about three times Yeager's sealed SD measured change;
         outcome is a test, not GPA; SD of both arms."
-    basis: "K4 4.1-4.3; Yeager 2019 Europe PMC full text (Results, Analysis methods); patterns.py 1154-1170"
+    basis: "K4 sealed-sealed; Yeager 2019 Europe PMC full text (Results, Analysis methods); patterns.py 1154-1170"
   B1_test:
     source:
       citation: "Korpershoek, H., Canrinus, E. T., Fokkens-Bruinsma, M., & de Boer, H. (2020). The relationships between
         school belonging and students' motivational, social-emotional, behavioural, and academic outcomes in secondary
-        education: A meta-analytic review. Research Papers in Education, 35(6), 641-680.
+        education: A meta-analytic review. Research Papers in Education, 35(6), 641-sealed
         https://doi.org/10.1080/02671522.2019.1615116"
-      locator: "Table 2 (repository copy p. 19): academic achievement r = .18 [.15, .21], 54 studies, Q 1628.0 (53);
-        Table 3: school grades .18 [.16, .20] (67 tests), standardised test scores .12 [.06, .19] (19 tests), mastery
-        approach goals .34 [.23, .44] (8 tests); Table 6: middle school .19 (n = 21), high school .17 (n = 32);
-        trim-and-fill adjusted academic r = .215"
+      locator: "Table 2 (repository copy p. 19): academic achievement r = sealed [sealed, sealed], 54 studies, Q sealed (53);
+        Table 3: school grades sealed [sealed, sealed] (67 tests), standardised test scores sealed [sealed, sealed] (19 tests), mastery
+        approach goals sealed [sealed, sealed] (8 tests); Table 6: middle school sealed (n = 21), high school sealed (n = 32);
+        trim-and-fill adjusted academic r = sealed"
       read_level: FULL
-      licence: "CC BY-NC-ND 4.0 (read from the NVA repository copy)"
+      licence: "CC BY-NC-ND sealed (read from the NVA repository copy)"
     estimand:
       population_age: "secondary education, grades 6/7-12 (inclusion criterion 2)"
       unit: "Pearson r (Fisher z mean back-transformed)"
@@ -180,14 +180,14 @@ entries:
       function: patterns.v5d_end
       mismatches:
         - {field: instrument, harness: "maths (domain) belonging", source: "school belonging", handling: declared}
-        - {field: instrument, harness: "40-item maths test", source: "pooled grades and tests (tests alone .12)", handling: declared}
+        - {field: instrument, harness: "40-item maths test", source: "pooled grades and tests (tests alone sealed)", handling: declared}
         - {field: observed_or_latent, harness: "latent belonging", source: "observed, uncorrected", handling: declared}
         - {field: population_age, harness: "simulated learners (catalogue 8-11)", source: "grades 6/7-12", handling: declared}
     uncertainty:
-      source_se: "95% CI [.15, .21] (Table 2); tests [.06, .19] (Table 3); SE not printed"
+      source_se: "sealed CI [sealed, sealed] (Table 2); tests [sealed, sealed] (Table 3); SE not printed"
       reference_reliability: "unspecified: not reported"
       declared_mismatch: "Latent maths belonging vs observed school belonging; harness outcome is a test, for which the
-        source gives .12; secondary-school sample."
+        source gives sealed; secondary-school sample."
     basis: "Korpershoek 2020 repository copy pp. 9-11 (inclusion, analyses), 19 (Tables 2-3), Table 6, Discussion;
       patterns.py 829-834; world.py 1239-1241 (belonging)"
   D1_interactivity:
@@ -195,7 +195,7 @@ entries:
       citation: 'This programme: the difficulty-sources study (pre-registered at an earlier commit; ratings frozen at
                   an earlier commit), result out/xes-sources-result.json, README ''XES3G5M: what explains difficulty''.
                   Data: XES3G5M (TAL Education), https://github.com/ai4ed/XES3G5M. Not Eedi, as the catalogue says.'
-      locator: "xes-sources-result.json A.difficulty_coefficients_logit_error_per_sd.interactivity: +0.077 [0.006, 0.145]"
+      locator: "xes-sources-result.json A.difficulty_coefficients_logit_error_per_sd.interactivity: sealed [sealed, sealed]"
       read_level: FULL
       licence: "internal study (this repository); XES3G5M data licence unstated, treated as research use,
         non-redistributable (data/data-sources.json)"
@@ -203,30 +203,30 @@ entries:
       population_age: "third grade, about 8-9, Chinese online after-school platform (e2e.py SCOPE, written by the programme)"
       unit: "logits of error per SD of the feature"
       instrument: "item difficulty from TRAIN attempts (all attempts, items with >= 60); interactivity rated 1-5 from text
-        by two model families (gemini-3.8-flash, deepseek-v4.1-flash), mean of the two; no human coder"
-      reliability: "difficulty split-half ceiling .97; rater-family Spearman .81 for interactivity; no human reference"
+        by two model families (gemini-sealed-flash, deepseek-v4.1-flash), mean of the two; no human coder"
+      reliability: "difficulty split-half ceiling sealed; rater-family Spearman sealed for interactivity; no human reference"
       timing_lag: "not applicable (item-level cross-section)"
       contrast: "partial effect across 5,264 items"
       controls: "17 other z-scored features: surface (length, numbers, magnitude, figure, choice, fraction), solution
         (length, equations, cases, intermediates, operations), six other rated dimensions incl. misconception; no skill tags"
-      estimator: "ridge, lambda 1, in-sample; 500 item-bootstrap percentile 95% interval"
+      estimator: "ridge, lambda 1, in-sample; 500 item-bootstrap percentile sealed interval"
       observed_or_latent: "observed (rated feature, shrunk observed difficulty)"
     harness:
       statistic: "coefficient on standardised (component count + extraneous elements) in an OLS of item difficulty
-        (logit of error, first attempts, +0.5 continuity, items with >= 30 first attempts) on z(trap), z(size + ext), z(MC)"
+        (logit of error, first attempts, sealed continuity, items with >= 30 first attempts) on z(trap), z(size + ext), z(MC)"
       function: patterns.d1_item_difficulty
       mismatches:
         - {field: instrument, harness: "true generative size (1 or hyper-component count) plus item_ext (extraneous
             elements 0-2)", source: "model-rated simultaneous element interactivity (intrinsic)", handling: declared}
-        - {field: controls, harness: "trap and MC only", source: "17 correlated features (interactivity r .81 with
+        - {field: controls, harness: "trap and MC only", source: "17 correlated features (interactivity r sealed with
             conceptual and novelty)", handling: declared}
         - {field: estimator, harness: "OLS", source: "ridge lambda 1", handling: declared}
-        - {field: unit, harness: "first attempts, +0.5 continuity, n >= 30", source: "all TRAIN attempts, shrunk with 5
+        - {field: unit, harness: "first attempts, sealed continuity, n >= 30", source: "all TRAIN attempts, shrunk with 5
             pseudo-counts to the global rate, n >= 60", handling: declared}
-        - {field: observed_or_latent, harness: "true item properties", source: "rated, family agreement .81", handling: declared}
+        - {field: observed_or_latent, harness: "true item properties", source: "rated, family agreement sealed", handling: declared}
     uncertainty:
-      source_se: "bootstrap 95% interval [0.006, 0.145]; SE not printed"
-      reference_reliability: "difficulty ceiling .97; interactivity family Spearman .81 (model raters only)"
+      source_se: "bootstrap sealed interval [sealed, sealed]; SE not printed"
+      reference_reliability: "difficulty ceiling sealed; interactivity family Spearman sealed (model raters only)"
       declared_mismatch: "Harness regressor mixes intrinsic size and extraneous elements and is error-free; source is a
         model rating with 17 controls. A partial coefficient under different controls is a different number."
     basis: "xes_sources.py docstring and lines 410-452; e2e.py 283-287, 869-874; difficulty.py 58-63; patterns.py 429-443; world.py 886-889"
@@ -234,7 +234,7 @@ entries:
     source:
       citation: 'This programme: the difficulty-sources study, out/xes-sources-result.json (XES3G5M, TAL Education). Not
                   Eedi.'
-      locator: "xes-sources-result.json A.difficulty_coefficients_logit_error_per_sd.misconception: +0.218 [0.183, 0.254]"
+      locator: "xes-sources-result.json A.difficulty_coefficients_logit_error_per_sd.misconception: sealed [sealed, sealed]"
       read_level: FULL
       licence: "internal study (this repository); XES3G5M data licence unstated (data/data-sources.json)"
     estimand:
@@ -242,7 +242,7 @@ entries:
       unit: "logits of error per SD of the feature"
       instrument: "rated 'how likely is a common wrong intuition or buggy procedure to lead a learner of this age to a
         specific wrong answer', 1-5, two model families, mean"
-      reliability: "rater-family Spearman .63 for misconception; difficulty ceiling .97; no human reference"
+      reliability: "rater-family Spearman sealed for misconception; difficulty ceiling sealed; no human reference"
       timing_lag: "not applicable (item-level cross-section)"
       contrast: "partial effect across 5,264 items"
       controls: "17 other z-scored features (as D1_interactivity)"
@@ -256,20 +256,20 @@ entries:
         - {field: instrument, harness: "binary true trap flag", source: "1-5 model-rated likelihood of a specific wrong answer", handling: declared}
         - {field: controls, harness: "interactivity and MC only", source: "17 features", handling: declared}
         - {field: estimator, harness: OLS, source: "ridge lambda 1", handling: declared}
-        - {field: unit, harness: "first attempts, +0.5 continuity, n >= 30", source: "all TRAIN attempts, shrunk, n >= 60", handling: declared}
-        - {field: observed_or_latent, harness: "true flag", source: "rated, agreement .63", handling: declared}
+        - {field: unit, harness: "first attempts, sealed continuity, n >= 30", source: "all TRAIN attempts, shrunk, n >= 60", handling: declared}
+        - {field: observed_or_latent, harness: "true flag", source: "rated, agreement sealed", handling: declared}
     uncertainty:
-      source_se: "bootstrap 95% interval [0.183, 0.254]; SE not printed"
-      reference_reliability: "misconception family Spearman .63 (model raters only)"
+      source_se: "bootstrap sealed interval [sealed, sealed]; SE not printed"
+      reference_reliability: "misconception family Spearman sealed (model raters only)"
       declared_mismatch: "Error-free binary trap vs a model-rated 1-5 scale with modest agreement; different control set."
     basis: "xes_sources.py DIMS and lines 410-452; README lines 36-45; patterns.py 429-443; world.py 889"
   G3_pap:
     source:
       citation: "Baker, R. S., Walonoski, J., Heffernan, N., Roll, I., Corbett, A., & Koedinger, K. (2008). Why students
         engage in 'gaming the system' behavior in interactive learning environments. Journal of Interactive Learning
-        Research, 19(2), 185-224. No DOI."
-      locator: "pp. 207-208, 'H1: Performance goals': Cognitive Tutor Study One r = -0.03 (F(1,100) = 0.09) and r = -0.06
-        (F(1,100) = 0.41); ASSISTments: one of five items r = 0.10 (F(1,323) = 2.97, p = .09), the other four not significant (values not printed)"
+        Research, 19(2), 185-sealed No DOI."
+      locator: "pp. 207-208, 'H1: Performance goals': Cognitive Tutor Study One r = sealed (F(1,100) = sealed) and r = sealed
+        (F(1,100) = sealed); ASSISTments: one of five items r = sealed (F(1,323) = sealed, p = sealed), the other four not significant (values not printed)"
       read_level: FULL
       licence: "journal article (AACE), cited; read from the author-hosted PDF"
     estimand:
@@ -294,25 +294,25 @@ entries:
       source_se: "unspecified: only r and F printed (df 100 and 323)"
       reference_reliability: "unspecified: single items, not reported"
       declared_mismatch: "Latent goal and true gaming rate vs single items and detector frequencies; the source's r are all
-        within (-.10, .10). Age 12-14."
+        within (sealed, sealed). Age 12-sealed"
     basis: "Baker 2008 author PDF pp. 198-199, 207-208; target-ages-verified.md G3 row; patterns.py 545-562; world.py 1620-1626"
   G4_map:
     source:
       citation: "Fritz, T., González Cruz, H., Janke, S., & Daumiller, M. (2023). Elucidating the associations between
-        achievement goals and academic dishonesty: A meta-analysis. Educational Psychology Review, 35(1), 33.
+        achievement goals and academic dishonesty: A meta-analysis. Educational Psychology Review, 35(1), sealed
         https://doi.org/10.1007/s10648-023-09753-1"
-      locator: "Table 4 (p. 18): mastery-approach n = 50 effect sizes, k = 24 studies, r = -.169, 95% CI [-.204, -.133],
-        95% PI [-.354, .030]; Table 5 (p. 24): primary r = -.019 [-.158, .121] (2), secondary -.213 [-.253, -.172] (21),
-        tertiary -.128 [-.166, -.090] (27)"
+      locator: "Table 4 (p. 18): mastery-approach n = 50 effect sizes, k = 24 studies, r = sealed, sealed CI [sealed, sealed],
+        sealed PI [sealed, sealed]; Table 5 (p. 24): primary r = sealed [sealed, sealed] (2), secondary sealed [sealed, sealed] (21),
+        tertiary sealed [sealed, sealed] (27)"
       read_level: FULL
-      licence: "CC BY 4.0 (read from the Augsburg repository copy)"
+      licence: "CC BY sealed (read from the Augsburg repository copy)"
     estimand:
-      population_age: "51.5% university, 45.5% secondary, one elementary study (p. 17)"
+      population_age: "sealed university, sealed secondary, one elementary study (p. 17)"
       unit: "Pearson r, z-to-r back-transformed average true effect"
-      instrument: "self-reported personal goals (84.7%); academic dishonesty mostly self-reported engagement (90.2%),
-        intentions 5.5%, behavioural 4.3% (p. 17)"
-      reliability: "mean alpha .80-.81 (goal measures), .82 (dishonesty measures) (p. 28)"
-      timing_lag: "unspecified: not reported per estimate (87.9% survey studies)"
+      instrument: "self-reported personal goals (sealed); academic dishonesty mostly self-reported engagement (sealed),
+        intentions sealed, behavioural sealed (p. 17)"
+      reliability: "mean alpha sealed-sealed (goal measures), sealed (dishonesty measures) (p. 28)"
+      timing_lag: "unspecified: not reported per estimate (sealed survey studies)"
       contrast: "correlation across students"
       controls: none
       estimator: "three-level random-effects meta-analysis"
@@ -324,17 +324,17 @@ entries:
         - {field: instrument, harness: "answer harvesting (answering wrong on purpose to be shown the answer), logged",
            source: "academic dishonesty, mostly self-reported cheating", handling: declared}
         - {field: observed_or_latent, harness: latent goal, source: "observed, uncorrected", handling: declared}
-        - {field: population_age, harness: "simulated learners (catalogue 8-11)", source: "secondary and tertiary; primary r -.019 (2 ES)", handling: declared}
+        - {field: population_age, harness: "simulated learners (catalogue 8-11)", source: "secondary and tertiary; primary r sealed (2 ES)", handling: declared}
     uncertainty:
-      source_se: "95% CI [-.204, -.133]; PI [-.354, .030] (Table 4); SE not printed for the summary"
-      reference_reliability: "mean alpha .80-.81 goals, .82 dishonesty"
+      source_se: "sealed CI [sealed, sealed]; PI [sealed, sealed] (Table 4); SE not printed for the summary"
+      reference_reliability: "mean alpha sealed-sealed goals, sealed dishonesty"
       declared_mismatch: "Harvesting stands in for dishonesty; latent goal vs observed self-report; the age-matched stratum is two effect sizes near zero."
-    basis: "Fritz 2023 repository copy pp. 10-11, 17-19, 24, 28 (Tables 4-5); I2 2.6; patterns.py 545-565; world.py 1627-1628"
+    basis: "Fritz 2023 repository copy pp. 10-11, 17-19, 24, 28 (Tables 4-5); I2 sealed; patterns.py 545-565; world.py 1627-1628"
   G4_skip:
     source:
       citation: "Schwinger, M., Wirthwein, L., Lemmer, G., & Steinmayr, R. (2014). Academic self-handicapping and
-        achievement: A meta-analysis. Journal of Educational Psychology, 106(3), 744-761. https://doi.org/10.1037/a0035832"
-      locator: "abstract: 36 field studies, 49 effect sizes, N = 25,550, random-effects r = -.23 (p < .001, range -.46 to .02)"
+        achievement: A meta-analysis. Journal of Educational Psychology, 106(3), 744-sealed https://doi.org/10.1037/a0035832"
+      locator: "abstract: 36 field studies, 49 effect sizes, N = 25,550, random-effects r = sealed (p < sealed, range sealed to sealed)"
       read_level: ABSTRACT
       licence: "journal article (APA), cited; no open copy (K54)"
     estimand:
@@ -356,32 +356,32 @@ entries:
         - {field: population_age, harness: "simulated learners (catalogue 8-11)", source: "elementary to university pooled", handling: declared}
         - {field: observed_or_latent, harness: "counted share, no measurement error on skips", source: "unspecified", handling: declared}
     uncertainty:
-      source_se: "unspecified: abstract gives p < .001 and the range only"
-      reference_reliability: "unspecified: not in the abstract (K54 gives alpha about .84 from other studies, not this meta-analysis)"
+      source_se: "unspecified: abstract gives p < sealed and the range only"
+      reference_reliability: "unspecified: not in the abstract (K54 gives alpha about sealed from other studies, not this meta-analysis)"
       declared_mismatch: "Skipped work is read as self-handicapping; source is a self-report scale; correction status unknown."
-    basis: "Schwinger 2014 abstract (OpenAlex record, Crossref-verified); K54 and I2 2.5; patterns.py 554, 565; world.py 1766-1775"
+    basis: "Schwinger 2014 abstract (OpenAlex record, Crossref-verified); K54 and I2 sealed; patterns.py 554, 565; world.py 1766-1775"
 flags:
   - key: D1_trap
     problem: "The target construct was coded by models only, and the catalogue names the wrong source."
-    evidence: "xes_sources.py RATERS = gemini-3.8-flash and deepseek-v4.1-flash: misconception is rated by two model families
-      (Spearman .63) with no human reference sample. CLAUDE.md: a model-coded construct with no independent reference
-      'may not be used as a predictor, target or gate in a later study'. The numbers (+0.22, +0.08, MC -0.15) come from
+    evidence: "xes_sources.py RATERS = gemini-sealed-flash and deepseek-v4.1-flash: misconception is rated by two model families
+      (Spearman sealed) with no human reference sample. CLAUDE.md: a model-coded construct with no independent reference
+      'may not be used as a predictor, target or gate in a later study'. The numbers (sealed, sealed, MC sealed) come from
       XES3G5M (difficulty-sources README l.38-43), not Eedi as target-ages.md and targets.yaml say."
   - key: D1_interactivity
     problem: "Model-coded target. The harness also estimates a different partial coefficient."
-    evidence: "Same RATERS, no human reference (family Spearman .81). The source coefficient controls for 17 features,
-      among them conceptual and novelty (r .81 with interactivity) and misconception (.54). The harness controls for
+    evidence: "Same RATERS, no human reference (family Spearman sealed). The source coefficient controls for 17 features,
+      among them conceptual and novelty (r sealed with interactivity) and misconception (sealed). The harness controls for
       trap and MC only, and its regressor adds extraneous elements (item_ext) to intrinsic size. So the harness's
       3-regressor OLS slope and the source's 18-feature ridge partial are different estimands."
   - key: AT5_d
     problem: "The harness's dose is about three times the dose that produced the source effects."
-    evidence: "patterns.py 1162: b.mindset[treat] += 1.0 (1 SD latent). Yeager 2019 reports the intervention's effect on
-      mindset as a standardised 0.33, with GPA d 0.11 for lower achievers and 0.01 for higher achievers. Sisk's d = 0.08
-      pools interventions whose belief change was not read. A band from a 0.33 SD belief change is read against a 1 SD change."
+    evidence: "patterns.py 1162: b.mindset[treat] += sealed (1 SD latent). Yeager 2019 reports the intervention's effect on
+      mindset as a standardised sealed, with GPA d sealed for lower achievers and sealed for higher achievers. Sisk's d = sealed
+      pools interventions whose belief change was not read. A band from a sealed SD belief change is read against a 1 SD change."
   - key: G4_map
     problem: "At the harness's age the source puts the effect outside the band."
-    evidence: "Fritz 2023 Table 5: primary r = -.019 [-.158, .121] (2 effect sizes), significantly different from
-      secondary (-.213). The band (-.28, -.06) follows the pooled -.169 and the secondary/tertiary strata."
+    evidence: "Fritz 2023 Table 5: primary r = sealed [sealed, sealed] (2 effect sizes), significantly different from
+      secondary (sealed). The band (sealed, sealed) follows the pooled sealed and the secondary/tertiary strata."
   - key: AT3_quit
     problem: "The harness period differs from the registration."
     evidence: "PREREGISTRATION l.217 says 'year 2'. patterns.py 1146 uses cumulative quit_days / prac_days, which world.py

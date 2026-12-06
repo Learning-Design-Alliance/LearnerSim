@@ -223,8 +223,8 @@ N2_bottom:
 N2_overall:
   source.locator:
     value: 'Bursztyn & Jensen 2015 (PMC4698889), Section II.B and Table I column (1) "Full": Post-system change dummy
-      -0.6266 [SE 0.117], p < .01; mean before the change 2.57; 95,342 observations; R2 0.185. Text: "on average students
-      answer 0.63 fewer questions correctly per day ... a 24 percent decline from the baseline of 2.6".'
+      sealed [SE sealed], p < sealed; mean before the change sealed; 95,342 observations; R2 sealed. Text: "on average students
+      answer sealed fewer questions correctly per day ... a 24 percent decline from the baseline of sealed".'
     read_level: FULL
   source.read_level:
     value: FULL
@@ -232,8 +232,8 @@ N2_overall:
     read_level: FULL
   estimand.unit:
     value: 'number of questions answered correctly per student per day (days with no attempt recoded 0 when at least
-      two classmates attempted a question that day); change -0.6266 correct answers/day on a pre-change mean of 2.57
-      (relative -24.4%, ours: -0.6266/2.57; the text rounds to 24% of 2.6)'
+      two classmates attempted a question that day); change sealed correct answers/day on a pre-change mean of sealed
+      (relative sealed, ours: -0.6266/sealed; the text rounds to sealed of sealed)'
     locator: PMC4698889 Section II.B (Y_it and zero recoding), Table I column (1)
     read_level: FULL
   estimand.reliability:
@@ -258,7 +258,7 @@ N2_overall:
     locator: PMC4698889 Section II.B (equation, Table I notes, placebo paragraph, Figure II)
     read_level: FULL
   estimand.estimator:
-    value: 'OLS Y_it = b0 + b1 Post_t + a_i + e_it on the full sample; b1 = -0.6266 [0.117]'
+    value: 'OLS Y_it = b0 + b1 Post_t + a_i + e_it on the full sample; b1 = sealed [sealed]'
     locator: PMC4698889 Section II.B (equation), Table I column (1)
     read_level: FULL
   estimand.observed_or_latent:
@@ -266,13 +266,13 @@ N2_overall:
     locator: PMC4698889 Section II.B
     read_level: FULL
   harness.statistic:
-    value: 'patterns.n2_board at school day 300 (age about 10.2): two branches of the same world, board off and board
+    value: 'patterns.n2_board at school day 300 (age about sealed): two branches of the same world, board off and board
       on, each run 20 school days (about 28 calendar days); opt_correct counts correct answers on optional practice
       items (slots beyond the learner''s own assigned items). With the board on, the optional-practice rate is
       multiplied by exp(-VIS_COST x hide[class] x board_chance + VIS_PAP x GOAL_SCALE x g_PAP x (1 - board_chance)).
       N2_overall = sum(on) / max(sum(off), 1) - 1 over learners in classes whose hide norm is above the median.'
     locator: patterns.py:956-969 (n2_board), 2295 (call at day 300); world.py:1937-1939 (board term), 1957 (opt_correct),
-      1019 (hide ~ Beta(2,2) per class), 563 (VIS_COST 1.0, VIS_PAP 0.3, BOARD_TOP 5), 2414-2424 (board_chance)
+      1019 (hide ~ Beta(2,2) per class), 563 (VIS_COST sealed, VIS_PAP sealed, BOARD_TOP 5), 2414-2424 (board_chance)
     read_level: CODE
   harness.mismatches:
     - field: contrast
@@ -283,7 +283,7 @@ N2_overall:
     - field: population_age
       source: tenth- and eleventh-grade students in remedial English and maths courses required of low scorers; over
         5,000 students, more than 100 schools; age not stated
-      harness: simulated pupils, age about 10.2, classes above the median hide norm only
+      harness: simulated pupils, age about sealed, classes above the median hide norm only
       handling: declared
       locator: PMC4698889 Sections II.A-II.B; patterns.py:966
       read_level: CODE
@@ -291,7 +291,7 @@ N2_overall:
       source: all questions answered correctly per day (in class and at home)
       harness: correct answers on optional practice only, summed over 20 days, relative change
       handling: conversion
-      conversion: 'relative change: source -0.6266/2.57 = -0.244 (ours); harness sum(on)/sum(off) - 1'
+      conversion: 'relative change: source -0.6266/sealed = sealed (ours); harness sum(on)/sum(off) - 1'
       read_level: CODE
     - field: estimator
       source: OLS with student fixed effects, all students

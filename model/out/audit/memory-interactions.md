@@ -17,9 +17,9 @@ Measured (scratch trace, r5 stack, N 500, spent seeds 0–1; `memory.md` §6) or
 | DF1 (forgetting by ability), SU5, P13r | never computed anywhere (grep) | DF1 toward 0; SU5 more negative | counted tests (not read) |
 | M3_pairs, P1, P11 | SP_FAIL = 1, seed 0 (31 Oct): M3 −.372 (out), P1 and P11 lost | harm risk | guards (standing harm rule) |
 | H1, KP-c, NW-i, P9, RG1 | SP_FAIL = 1, seed 0: 0 → 1 | may gain; RG1 is noise (review §1) | report only (read) |
-| LA_diff | forgetting ×1.5 moves LA toward band (M1V-EXPLORATION, review §3); no_forgetting −8.6 SD | down; could undershoot .40 | guard / report |
-| P7_level_ratio, LB_ratio_k, G4_skip | no_forgetting pushes them further out (+4.0, +5.5, +3.5 SD; PARSIMONY row 12) | risk of moving further out, since M1F moves toward the no-forgetting regime | report; possible harm |
-| P8_pre_post | memory ×1.5 drops it below band on v8f (M1V) | down | guard |
+| LA_diff | forgetting ×[sealed] moves LA toward band (M1V-EXPLORATION, review §3); no_forgetting −8.6 SD | down; could undershoot .40 | guard / report |
+| P7_level_ratio, LB_ratio_k, G4_skip | no_forgetting pushes them further out ([sealed], [sealed], [sealed] SD; PARSIMONY row 12) | risk of moving further out, since M1F moves toward the no-forgetting regime | report; possible harm |
+| P8_pre_post | memory ×[sealed] drops it below band on v8f (M1V) | down | guard |
 | G3_value | on the base it binds through value copying attainment (m1_g3 trace); on the v8f stack −.21 to −.24 under memory changes | small on r5; harmful on base-s2 | hard guard (review B2) |
 | N2_bottom, G3_pap, P1_share | unsafe in wind tunnels, moved by memory (review N2) | unknown | report |
 

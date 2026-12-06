@@ -8,14 +8,14 @@ grades:
   codes:
   - N
   band_adequacy: adequate
-  basis: Taylor and Rohrer (2010, Results, Tests, p. 842) report a one-day Test 1 effect of d = 1.21 (77% versus 38%) in 24 children aged 10 or
+  basis: Taylor and Rohrer (2010, Results, Tests, p. 842) report a one-day Test 1 effect of d = sealed (sealed versus sealed) in 24 children aged 10 or
     11 (Participants, p. 840). This identifies an age-overlapping, randomized contrast, but the precise size rests on one small study; the paper
     does not print the proposed interval, and the supplied papers do not include Brunmair and Richter (2019) to verify its variance. The source
     measures performance one day after one practice session, so its temporal scope matches the stated one-day clause; no simulator run duration
     or starting state is supplied for a further timing comparison.
-  numbers_checked: 'agree: d = 1.21, 77% versus 38%, t(22) = 2.96, and p < .01 match the paper; the stated SE formula gives approximately 0.44404,
-    and the stated inputs give half-width 0.69977 and [0.5102, 1.9098], rounding to [0.51, 1.91]. The paper reports eight partial plus three full
-    practice problems per kind, not six; the claimed tau² = .23 cannot be checked against the supplied papers.'
+  numbers_checked: 'agree: d = sealed, sealed versus sealed, t(22) = sealed, and p < sealed match the paper; the stated SE formula gives approximately sealed,
+    and the stated inputs give half-width sealed and [sealed, sealed], rounding to [sealed, sealed]. The paper reports eight partial plus three full
+    practice problems per kind, not six; the claimed tau² = sealed cannot be checked against the supplied papers.'
   lifts: N
   read_level: PARTIAL
   read_note: 2 of 3 papers

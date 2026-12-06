@@ -13,7 +13,7 @@ than the stated noise, not a verdict.
 | route share, formed chunks, formation day | pK update l.1590–1592 | .121 → .050; .100 → .055; day 117 → 233 | internal states |
 | composite practice accuracy | the chunked route is .66 accurate, the worked route .23 | route share halves | feeds week_correct, so beliefs (§2.3) |
 | component gains from composite practice | gain ∝ exp(−GAMMA_L · overload) (l.1543); the chunked route's overload ≈ 0 | not measured directly | feeds θ, so every test statistic and the general factor |
-| LF_rt | short items only; θ is lower or later under the fix | −.180 → −.164 (band ≤ −.10) | still passes; .06 from its edge |
+| LF_rt | short items only; θ is lower or later under the fix | −[sealed] → −[sealed] (band ≤ −.10) | still passes; .06 from its edge |
 | P10, T1 | event lists keyed on chunk_day and disc_n | inside noise | readouts in doubt (FAILING-TRIAGE) |
 | D1 | item size regressor, unchanged by chunking | .424 → .418 | does not move |
 | P5, P6 | rich_score only (change 2) | P5 .474 → .466; P6 .488 → .476 | nearly inert today |

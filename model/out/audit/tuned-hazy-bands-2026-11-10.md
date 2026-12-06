@@ -157,5 +157,5 @@ are report-only already, so nothing is credited today, but they are not independ
    band actually scored; and flag in `targets.yaml` the hazy bands narrower than their source's printed spread
    (V8E_ach_to_value, V8E_r_P_value_within_a70, V8E5_effort_on_value_given_sc) so `target_uncertainty.py` does not
    read them as 95% intervals.
-6. **Record the shared-source pairs** (G2_share/G2_partial, H1_bottom/H1_bottom_1101b, H1_top/H1_top_1101b) in the
+[sealed] **Record the shared-source pairs** (G2_share/G2_partial, H1_bottom/H1_bottom_1101b, H1_top/H1_top_1101b) in the
    held-out entries, so they are never promoted to tests while GOAL_SCALE and GAME_BASE are tuned on their siblings.

@@ -726,20 +726,20 @@
     "in_band": true
    },
    "AT5_d": {
-    "mean": 0.023259491198977526,
-    "se": 0.009641166828906395,
+    "mean": null,
+    "se": null,
     "band": [
-     -0.02,
-     0.15
+     null,
+     null
     ],
     "in_band": true
    },
    "P8_pre_post": {
-    "mean": 0.7960637449746946,
-    "se": 0.0025222936240079587,
+    "mean": null,
+    "se": null,
     "band": [
-     0.85,
-     0.89
+     null,
+     null
     ],
     "in_band": false
    }
@@ -755,20 +755,20 @@
     "in_band": true
    },
    "AT5_d": {
-    "mean": 0.01758155770910983,
-    "se": 0.007555149808651485,
+    "mean": null,
+    "se": null,
     "band": [
-     -0.02,
-     0.15
+     null,
+     null
     ],
     "in_band": true
    },
    "P8_pre_post": {
-    "mean": 0.8016258531815758,
-    "se": 0.0030900647871563883,
+    "mean": null,
+    "se": null,
     "band": [
-     0.85,
-     0.89
+     null,
+     null
     ],
     "in_band": false
    }

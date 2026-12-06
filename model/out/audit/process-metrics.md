@@ -115,7 +115,7 @@ Rework (a move backward on its track, or into REJECTED/PRUNED): 6: value-form BU
 | Rig | Uses | Useful | Runs | Predicts | Agree / decided | Of | Note |
 |---|---|---|---|---|---|---|---|
 | rig0-balsa | 1 | 0 | 0 | rig3-full | 10 / 10 | 57 | every sign it decided agreed (10/10) but it decided only 10 of the 57 ablation moves (acceptance a1 failed on coverage); 210 of 221 structural zeros held; P3 rivals called indistinguishable, later confirmed by the simulated separability check |
-| rig1-windtunnel | 1 | 1 | 0 | rig3-full | 1 / 1 | 3 | B48 discrimination alone IL1_d1 .297 vs integrated .29 (agree); B07 failed P10 alone, integrated not compared; B08 had no judgeable target; 13 of 15 in-cone mechanisms have no isolated test |
+| rig1-windtunnel | 1 | 1 | 0 | rig3-full | 1 / 1 | 3 | B48 discrimination alone IL1_d1 [sealed] vs integrated [sealed] (agree); B07 failed P10 alone, integrated not compared; B08 had no judgeable target; 13 of 15 in-cone mechanisms have no isolated test |
 | rig2-scale | 6 | 5 | 2626 | rig3-full | 132 / 225 | 225 | 132 of 225 statistics safe for screening (r of condition means >= .8, ablation signs kept); study pb's N = 500 pass harmed S1 at full size in every arm (0 of 1 held) |
 | rig2e-emulator | 1 | 0 | 196 | — | — | — |  |
 | rig3-full | 44 | 42 | 348 | rig3b-preflight | 1 / 7 | 7 | v7w3, v8f r5, r6, r7, v8g c1, c2, c3 each passed calibration on spent seeds; only r7 was (provisionally) adopted on counted seeds; the others failed on one fragile row each (AT4, AT5, G2, TE1 .045 vs .05) |
@@ -169,12 +169,12 @@ Scored run outcomes:
 | 2026-11-03 | diagnostic-trace | unrecorded | 0.50 | 1.00 | 1.02 | runs x median full-size run (244 s) | GOAL_SCALE re-fit: only .30 qualifies (others harm G2/G3 or break ach->value), so it stays, now with a grid and rule; G1 |
 | 2026-11-03 | diagnostic-trace | unrecorded | 0.50 | 1.00 | 3.05 | runs x median full-size run (244 s) | sigma x tau joint centre re-fit on the c2 stack: (2.0, 36) is the closest qualifying point (interior); sigma 1.5 breaks  |
 | 2026-11-03 | ablation-consolidation | unrecorded | 0.50 | 1.00 | 0.34 | runs x median full-size run (244 s) | memory joint screen (floor .25 + no failure shrink, c2 stack, spent 0-4): no harm; summer loss .25 -> .31 with the loss/ |
-| 2026-11-03 | candidate-run | unrecorded | 0.20 | 2.32 | 3.73 | runs x median full-size run (244 s) | v8g c3 NOT ADOPTED on 57-61: gated harm on G2 (replicated from c2 seeds) and r(value, pre) out by .001; G2_partial moves |
-| 2026-11-03 | diagnostic-trace | unrecorded | 0.50 | 1.00 | 1.02 | runs x median full-size run (244 s) | value-stack ladder (spent 0-4): V8E2 alone moves G2_partial -.132 -> -.084 (past its -.09 edge) and r(value, pre) .72 -> |
+| 2026-11-03 | candidate-run | unrecorded | 0.20 | 2.32 | 3.73 | runs x median full-size run (244 s) | v8g c3 NOT ADOPTED on 57-61: gated harm on G2 (replicated from c2 seeds) and r(value, pre) out by [sealed]; G2_partial moves |
+| 2026-11-03 | diagnostic-trace | unrecorded | 0.50 | 1.00 | 1.02 | runs x median full-size run (244 s) | value-stack ladder (spent 0-4): V8E2 alone moves G2_partial [sealed] -> [sealed] (past its [sealed] edge) and r(value, pre) [sealed] -> |
 | 2026-11-03 | diagnostic-trace | unrecorded | 0.50 | 1.00 | 0.61 | runs x median full-size run (244 s) | G2 mechanism: hypothesis falsified. Value is a common cause of gaming and the post score (base r(value residual, post re |
-| 2026-11-03 | diagnostic-trace | unrecorded | 0.40 | 1.32 | 0.34 | runs x median full-size run (244 s) | GAME_PRIOR 0 on the c2 stack moves G2_partial toward 0 (-.104 -> -.091), against the prediction: the model gaming-post a |
+| 2026-11-03 | diagnostic-trace | unrecorded | 0.40 | 1.32 | [sealed] | runs x median full-size run (244 s) | GAME_PRIOR 0 on the c2 stack moves G2_partial toward 0 ([sealed] -> [sealed]), against the prediction: the model gaming-post a |
 | 2026-11-03 | measurement-check | unrecorded | 0.90 | 0.15 | 0.07 | runs x median full-size run (244 s) | EXT_ALL_ROUTES switch added (default off): off reproduces the c2 stack exactly (421 of 421 statistics, seed 0); screen w |
-| 2026-11-03 | diagnostic-trace | unrecorded | 0.60 | 0.74 | 0.75 | runs x median full-size run (244 s) | GAME_HARD 2 (gaming concentrates on hard items, K59): prediction held, G2_partial -.104 -> -.141 (back near base -.13),  |
+| 2026-11-03 | diagnostic-trace | unrecorded | 0.60 | 0.74 | 0.75 | runs x median full-size run (244 s) | GAME_HARD 2 (gaming concentrates on hard items, K59): prediction held, G2_partial [sealed] -> [sealed] (back near base [sealed]),  |
 | 2026-11-04 | diagnostic-trace | unrecorded | 0.50 | 1.00 | 1.02 | runs x median full-size run (244 s) | GAME_HARD 2 with GAME_BASE -6.25 recovers G2 (5/5, share .037, partial -.125) with no harm under the gated rule; the val |
 | 2026-11-04 | diagnostic-trace | unrecorded | 0.50 | 1.00 | 1.02 | runs x median full-size run (244 s) | r(value, pre) is carried by the direct achievement term c_A z(f_bach) built from accumulated accuracy (~.23 of .34); rev |
 | 2026-11-04 | measurement-check | unrecorded | 0.50 | 1.00 | 0.68 | runs x median full-size run (244 s) | r(value, pre) at the source instruments reads .290 (in band) and at reliability .90 .310: harness effect .01-.03, the si |
@@ -189,7 +189,7 @@ Scored run outcomes:
 | 2026-11-04 | measurement-check | unrecorded | 0.50 | 1.00 | 0.68 | runs x median full-size run (244 s) | OBS_2PL (sourced item constants) screened: byte-identical off, no gated harm, calibration held, r(value, pre) into band, |
 | 2026-11-04 | diagnostic-trace | unrecorded | 0.50 | 1.00 | 0.54 | runs x median full-size run (244 s) | state estimator built (E3 moment-matching filter, rivals BKT, Elo, Laplace): recovers planted states only on its own mod |
 | 2026-11-04 | diagnostic-trace | unrecorded | 0.30 | 1.74 | 0.20 | runs x median full-size run (244 s) | P3 cannot separate the memory trio from its rivals with any data (storage/retrieval and interference predict identical f |
-| 2026-11-04 | diagnostic-trace | unrecorded | 0.50 | 1.00 | 2.03 | runs x median full-size run (244 s) | goal -> harvesting ablation: removing the term harms no pattern; it carries only G4_map (withdrawn) and G4_wa, and ~10%  |
+| 2026-11-04 | diagnostic-trace | unrecorded | 0.50 | 1.00 | 2.03 | runs x median full-size run (244 s) | goal -> harvesting ablation: removing the term harms no pattern; it carries only G4_map (withdrawn) and G4_wa, and ~[sealed]  |
 | 2026-11-04 | diagnostic-trace | unrecorded | 0.40 | 1.32 | 0.20 | runs x median full-size run (244 s) | memory discriminators: no single prediction separates all four memory models; savings separates storage/retrieval on EDM |
 | 2026-11-04 | wind-tunnel | rig2-scale | 0.55 | 0.86 | 0.10 | runs x 2 min (N = 500) | rig 1 B48: discrimination alone (rest of the model held fixed, its store driven by IL1 own schedule) reproduces IL1_d1 . |
 | 2026-11-04 | wind-tunnel | rig2-scale | 0.50 | 1.00 | 0.87 | runs x 2 min (N = 500) | untested-in-isolation spreads: of 13 untestable in-cone mechanisms, 6 move a flight-1 proxy beyond 2 SE under th |
@@ -198,7 +198,7 @@ Scored run outcomes:
 | 2026-11-05 | rig2e-emulator | rig2e-emulator | 0.50 | 1.00 | 6.53 | runs x 2 min (N = 500) | Value LHS pilot (40 maximin + 10 held-out, spent 0-1): VS6 emulator fails its gate (coverage .70, z-SD 2.1), so the pilo |
 | 2026-11-05 | rig3-full | rig3-full | 0.88 | 0.18 | 0.68 | runs x median full-size run (244 s) | Value pilot direct-run pick fit15 (c_A .21, a_V .35, c_P .32, GOAL_SCALE .27) fails at rig 3 on spent 0-4: r_P_va |
 | 2026-11-05 | rig3-full | rig3-full | 0.88 | 0.18 | 2.04 | job logs (flight1-go-A) | Flight 1 pre-flight (rig 3b) spent-seed GO pass on 0-4 is NO-GO: of three counted real tests C1 dir passes (iAFM  |
-| 2026-11-05 | rig2-scale | rig2-scale | 0.55 | 0.86 | 0.30 | recorded | P8 form screen (N500, spent seeds 0-1): K1 OCC_SD .3 (sitting occasion state) takes f1 P8_pre_post_dis .953 to .902 (in  |
+| 2026-11-05 | rig2-scale | rig2-scale | 0.55 | 0.86 | 0.30 | recorded | P8 form screen (N500, spent seeds 0-1): K1 OCC_SD [sealed] (sitting occasion state) takes f1 P8_pre_post_dis [sealed] to [sealed] (in  |
 | 2026-11-05 | rig3-full | rig3-full | 0.35 | 1.51 | 2.30 | runs x median full-size run (244 s) | Flight 1 pre-flight attempt 2 (OCC_SD 0.32 sourced, re-derived C1/C2 direction bands) is a clean GO on spent 0-4: |
 
 ## 3. The miss ladder

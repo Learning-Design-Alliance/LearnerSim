@@ -62,18 +62,18 @@ targets:
   - key: Z3_increase
     instrument: "MCAS grade-8 mathematics (Massachusetts state test), 2005-2006 administrations"
     verdict: RANGE-CITED
-    range: [0.91, 0.93]
+    range: [sealed, sealed]
     range_source: "MCAS1999 Table 16-1 (p. 99) and MCAS2016 Table 3-34 (p. 71); same test programme, grade and subject, administrations bracketing 2005-2006"
     printed:
-      - {value: 0.91, statistic: "Cronbach alpha (Rel.)", locator: "MCAS1999, Table 16-1, p. 99 (PDF p. 103): grade 8 Mathematics, n = 71,238"}
-      - {value: 0.93, statistic: "Cronbach alpha", locator: "MCAS2016, Table 3-34, p. 71: grade 8 Mathematics, n = 20,030"}
+      - {value: sealed, statistic: "Cronbach alpha (Rel.)", locator: "MCAS1999, Table 16-1, p. 99 (PDF p. 103): grade 8 Mathematics, n = 71,238"}
+      - {value: sealed, statistic: "Cronbach alpha", locator: "MCAS2016, Table 3-34, p. 71: grade 8 Mathematics, n = 20,030"}
     note: >-
       The 2005 and 2006 technical reports themselves are not on the open web: DESE's technical-report page
       (https://www.doe.mass.edu/mcas/tech/?section=techreports) lists 2021-2025 only and says "Previous MCAS
       Technical Reports are available upon request by contacting Student Assessment Services via email at
       mcas@mass.gov". The range is the two nearest open administrations (1999, 2016); the 2005-2006 value
-      is expected inside it but was not seen. Other grade/subject alphas in the same tables run .85-.93.
-      Widening at this reliability is small (1/sqrt(.91) = 1.048).
+      is expected inside it but was not seen. Other grade/subject alphas in the same tables run sealed-sealed.
+      Widening at this reliability is small (1/sqrt(sealed) = sealed).
     written_by: 'agent:blind reliability reader (branch a working branch)'
     written_at: "2026-11-10T06:05:00Z"
     blind: true
@@ -81,11 +81,11 @@ targets:
   - key: H1_bottom_1101b
     instrument: "Chelsea diagnostic algebra test (CSMS Algebra; Brown, Hart & Küchemann 1984; Hart 1981)"
     verdict: RANGE-CITED
-    range: [0.93, 0.95]
+    range: [sealed, sealed]
     range_source: "Hodgen2024 p. 98 (ICCAMS 2008-09 English administration of the CSMS Algebra test); CelikGunes2013 p. 1170 (Turkish adaptation, KR-20)"
     printed:
-      - {value: 0.95, statistic: "Cronbach alpha", locator: "Hodgen2024, section 4.8, p. 98: 'Cronbach's alpha values: Algebra 0.95; Decimals 0.96; Ratio: 0.94' (2008-2009 sample, Years 8-9, England)"}
-      - {value: 0.93, statistic: "KR-20", locator: "CelikGunes2013, p. 1170: Turkish adaptation of the Chelsea Diagnostic Algebra Test (Çıkla 2004), 'KR-20 coefficient was found to be 0,93'"}
+      - {value: sealed, statistic: "Cronbach alpha", locator: "Hodgen2024, section sealed, p. 98: 'Cronbach's alpha values: Algebra sealed; Decimals sealed; Ratio: sealed' (2008-2009 sample, Years 8-9, England)"}
+      - {value: sealed, statistic: "KR-20", locator: "CelikGunes2013, p. 1170: Turkish adaptation of the Chelsea Diagnostic Algebra Test (Çıkla 2004), 'KR-20 coefficient was found to be 0,93'"}
     note: >-
       Neither value is from the 1976-77 CSMS standardisation; the original reliability is in the Chelsea
       Diagnostic Mathematics Tests Teacher's Guide (Hart, Brown, Kerslake, Küchemann & Ruddock 1985,
@@ -99,11 +99,11 @@ targets:
   - key: H1_top_1101b
     instrument: "Chelsea diagnostic algebra test (CSMS Algebra; Brown, Hart & Küchemann 1984; Hart 1981)"
     verdict: RANGE-CITED
-    range: [0.93, 0.95]
+    range: [sealed, sealed]
     range_source: "as H1_bottom_1101b: Hodgen2024 p. 98; CelikGunes2013 p. 1170"
     printed:
-      - {value: 0.95, statistic: "Cronbach alpha", locator: "Hodgen2024, p. 98"}
-      - {value: 0.93, statistic: "KR-20", locator: "CelikGunes2013, p. 1170"}
+      - {value: sealed, statistic: "Cronbach alpha", locator: "Hodgen2024, p. 98"}
+      - {value: sealed, statistic: "KR-20", locator: "CelikGunes2013, p. 1170"}
     note: "As H1_bottom_1101b. A top-tail subgroup faces the same restricted-range caveat (and a possible ceiling)."
     written_by: 'agent:blind reliability reader (branch a working branch)'
     written_at: "2026-11-10T06:05:00Z"
@@ -112,25 +112,25 @@ targets:
   - key: B1_test
     instrument: "PSSM (Goodenow 1993) belonging scale; outcome school grades / standardised tests"
     verdict: CLASS-DEFAULT-CITED
-    range: [0.66, 0.93]
+    range: [sealed, sealed]
     range_source: >-
       Outcome side: grades, SaupeEimers2013 pp. 17-19 (one- and two-semester GPA reliabilities from the
-      literature, .66-.84); standardised tests, MCAS1999 Table 16-1 p. 99 and MCAS2016 Table 3-34 p. 71
-      (all grades and subjects, .85-.93) as an exemplar of a state standardised achievement test.
-      PSSM side (if the registry also wants the predictor): Hagborg 1994 as printed in CheungHui2003, p. 68 (.71-.94).
+      literature, sealed-sealed); standardised tests, MCAS1999 Table 16-1 p. 99 and MCAS2016 Table 3-34 p. 71
+      (all grades and subjects, sealed-sealed) as an exemplar of a state standardised achievement test.
+      PSSM side (if the registry also wants the predictor): Hagborg 1994 as printed in CheungHui2003, p. 68 (sealed-sealed).
     printed:
-      - {value: "0.66-0.84", statistic: "one-semester GPA reliabilities from five studies", locator: "SaupeEimers2013, p. 19 (Discussion): 'For the five one-semester GPAs, the range is from .66 to .84'"}
-      - {value: "0.69-0.84", statistic: "two-semester GPA reliabilities from seven studies", locator: "SaupeEimers2013, p. 19"}
-      - {value: "0.72 / 0.84 / 0.86 / 0.91", statistic: "this study: 1-, 2-, 4-, 8-semester GPA", locator: "SaupeEimers2013, Table 3, p. 17"}
-      - {value: "0.85-0.92", statistic: "Cronbach alpha, all subjects grades 4/8/10", locator: "MCAS1999, Table 16-1, p. 99"}
-      - {value: "0.89-0.93", statistic: "Cronbach alpha, all subjects and grades", locator: "MCAS2016, Table 3-34, p. 71"}
-      - {value: "0.71-0.94", statistic: "PSSM alpha, English version, grades 5-12 (Hagborg 1994, secondary report)", locator: "CheungHui2003, p. 68"}
-      - {value: 0.77, statistic: "PSSM alpha, Spanish version, grade 5 Hispanic students (Goodenow 1993, secondary report)", locator: "CheungHui2003, p. 68"}
-      - {value: "0.89-0.90", statistic: "PSSM alpha, Chinese version, primary 4-6", locator: "CheungHui2003, p. 69"}
-      - {value: "0.83-0.87", statistic: "alpha, modified 9-item PSSM, primary school, US/China/UK", locator: "Wagle2018 (accepted manuscript), Additional Psychometric Analyses"}
+      - {value: "sealed-sealed", statistic: "one-semester GPA reliabilities from five studies", locator: "SaupeEimers2013, p. 19 (Discussion): 'For the five one-semester GPAs, the range is from sealed to sealed'"}
+      - {value: "sealed-sealed", statistic: "two-semester GPA reliabilities from seven studies", locator: "SaupeEimers2013, p. 19"}
+      - {value: "sealed / sealed / sealed / sealed", statistic: "this study: 1-, 2-, 4-, 8-semester GPA", locator: "SaupeEimers2013, Table 3, p. 17"}
+      - {value: "sealed-sealed", statistic: "Cronbach alpha, all subjects grades 4/8/10", locator: "MCAS1999, Table 16-1, p. 99"}
+      - {value: "sealed-sealed", statistic: "Cronbach alpha, all subjects and grades", locator: "MCAS2016, Table 3-34, p. 71"}
+      - {value: "sealed-sealed", statistic: "PSSM alpha, English version, grades 5-12 (Hagborg 1994, secondary report)", locator: "CheungHui2003, p. 68"}
+      - {value: sealed, statistic: "PSSM alpha, Spanish version, grade 5 Hispanic students (Goodenow 1993, secondary report)", locator: "CheungHui2003, p. 68"}
+      - {value: "sealed-sealed", statistic: "PSSM alpha, Chinese version, primary 4-6", locator: "CheungHui2003, p. 69"}
+      - {value: "sealed-sealed", statistic: "alpha, modified 9-item PSSM, primary school, US/China/UK", locator: "Wagle2018 (accepted manuscript), Additional Psychometric Analyses"}
     note: >-
-      Range is the outcome side only: min of the grade values (.66) to max of the standardised-test values
-      (.93); use [0.85, 0.93] if the target's outcome is a standardised test only, [0.66, 0.84] if grades
+      Range is the outcome side only: min of the grade values (sealed) to max of the standardised-test values
+      (sealed); use [sealed, sealed] if the target's outcome is a standardised test only, [sealed, sealed] if grades
       only. Grade reliabilities are college GPAs (no open school-level GPA reliability found); MCAS is one
       testing programme, not a review, hence CLASS-DEFAULT-CITED. The PSSM numbers are secondary reports
       of Goodenow (1993) and Hagborg (1994); Goodenow 1993 is closed (OpenAlex: oa_status closed).
@@ -141,16 +141,16 @@ targets:
   - key: AT5_d
     instrument: "achievement outcomes in growth-mindset studies (grades, tests)"
     verdict: CLASS-DEFAULT-CITED
-    range: [0.66, 0.93]
-    range_source: "SaupeEimers2013 pp. 17-19 (GPA, .66-.84 one/two-semester); MCAS1999 Table 16-1 p. 99 and MCAS2016 Table 3-34 p. 71 (state test, .85-.93)"
+    range: [sealed, sealed]
+    range_source: "SaupeEimers2013 pp. 17-19 (GPA, sealed-sealed one/two-semester); MCAS1999 Table 16-1 p. 99 and MCAS2016 Table 3-34 p. 71 (state test, sealed-sealed)"
     printed:
-      - {value: "0.66-0.84", statistic: "one-semester GPA reliabilities", locator: "SaupeEimers2013, p. 19"}
-      - {value: "0.69-0.84", statistic: "two-semester GPA reliabilities", locator: "SaupeEimers2013, p. 19"}
-      - {value: "0.85-0.92", statistic: "state test alpha, all subjects", locator: "MCAS1999, Table 16-1, p. 99"}
-      - {value: "0.89-0.93", statistic: "state test alpha, all subjects", locator: "MCAS2016, Table 3-34, p. 71"}
+      - {value: "sealed-sealed", statistic: "one-semester GPA reliabilities", locator: "SaupeEimers2013, p. 19"}
+      - {value: "sealed-sealed", statistic: "two-semester GPA reliabilities", locator: "SaupeEimers2013, p. 19"}
+      - {value: "sealed-sealed", statistic: "state test alpha, all subjects", locator: "MCAS1999, Table 16-1, p. 99"}
+      - {value: "sealed-sealed", statistic: "state test alpha, all subjects", locator: "MCAS2016, Table 3-34, p. 71"}
     note: >-
       Growth-mindset trials mostly use term GPA (often one semester) and state tests; one-semester grades
-      sit at the low end (.66-.84). The GPA values are for college students; a school-level GPA
+      sit at the low end (sealed-sealed). The GPA values are for college students; a school-level GPA
       reliability source was not found in open copies.
     written_by: 'agent:blind reliability reader (branch a working branch)'
     written_at: "2026-11-10T06:05:00Z"
@@ -159,12 +159,12 @@ targets:
   - key: LA_diff
     instrument: "achievement and aptitude tests in Breuer, Scherndl & Ortner 2023 (response-format meta-analysis)"
     verdict: CLASS-DEFAULT-CITED
-    range: [0.51, 0.93]
-    range_source: "Robison2026 Table 6 (test-retest ICC of 24 cognitive/aptitude measures, .51-.89); MCAS1999 Table 16-1 p. 99 and MCAS2016 Table 3-34 p. 71 (achievement test alpha, .85-.93)"
+    range: [sealed, sealed]
+    range_source: "Robison2026 Table 6 (test-retest ICC of 24 cognitive/aptitude measures, sealed-sealed); MCAS1999 Table 16-1 p. 99 and MCAS2016 Table 3-34 p. 71 (achievement test alpha, sealed-sealed)"
     printed:
-      - {value: "0.51-0.89", statistic: "two-week test-retest ICC, 24 cognitive ability measures, young adults", locator: "Robison2026, Table 6"}
-      - {value: "0.34-0.80", statistic: "same, Pearson r", locator: "Robison2026, Table 6"}
-      - {value: "0.85-0.93", statistic: "state achievement test alpha", locator: "MCAS1999 Table 16-1 p. 99; MCAS2016 Table 3-34 p. 71"}
+      - {value: "sealed-sealed", statistic: "two-week test-retest ICC, 24 cognitive ability measures, young adults", locator: "Robison2026, Table 6"}
+      - {value: "sealed-sealed", statistic: "same, Pearson r", locator: "Robison2026, Table 6"}
+      - {value: "sealed-sealed", statistic: "state achievement test alpha", locator: "MCAS1999 Table 16-1 p. 99; MCAS2016 Table 3-34 p. 71"}
     note: >-
       Breuer et al. 2023 report no reliabilities of the included tests (checked in full text; only
       screening ICCs are reported). Range uses the ICC column, not r. The specific class source would be
@@ -178,11 +178,11 @@ targets:
   - key: P3_d10
     instrument: "academic and cognitive tests in chess-instruction studies"
     verdict: CLASS-DEFAULT-CITED
-    range: [0.51, 0.93]
-    range_source: "Robison2026 Table 6 (cognitive measures, ICC .51-.89); MCAS1999/MCAS2016 tables (achievement, .85-.93)"
+    range: [sealed, sealed]
+    range_source: "Robison2026 Table 6 (cognitive measures, ICC sealed-sealed); MCAS1999/MCAS2016 tables (achievement, sealed-sealed)"
     printed:
-      - {value: "0.51-0.89", statistic: "test-retest ICC, cognitive measures (Raven .83, number series .81, paper folding .88)", locator: "Robison2026, Table 6"}
-      - {value: "0.85-0.93", statistic: "state achievement test alpha", locator: "MCAS1999 Table 16-1 p. 99; MCAS2016 Table 3-34 p. 71"}
+      - {value: "sealed-sealed", statistic: "test-retest ICC, cognitive measures (Raven sealed, number series sealed, paper folding sealed)", locator: "Robison2026, Table 6"}
+      - {value: "sealed-sealed", statistic: "state achievement test alpha", locator: "MCAS1999 Table 16-1 p. 99; MCAS2016 Table 3-34 p. 71"}
     note: "Cognitive values are from young adults, not children; no open review of reliabilities in chess-instruction studies was found."
     written_by: 'agent:blind reliability reader (branch a working branch)'
     written_at: "2026-11-10T06:05:00Z"
@@ -191,21 +191,21 @@ targets:
   - key: RF1_d
     instrument: "learning tests in refutation-text studies (researcher-made conceptual tests, mixed item types)"
     verdict: CLASS-DEFAULT-CITED
-    range: [0.39, 0.91]
+    range: [sealed, sealed]
     range_source: "Taber2018 pp. 1276, 1281, 1283: Cronbach alpha values printed for researcher-made science knowledge/conceptual tests in the 2015 volumes of four science-education journals"
     printed:
-      - {value: 0.78, statistic: alpha, locator: "Taber2018 p. 1276 (21-item knowledge test, Bathgate et al. 2015)"}
-      - {value: 0.70, statistic: alpha, locator: "Taber2018 p. 1276 (4-item post-test, Shemwell et al. 2015)"}
-      - {value: 0.721, statistic: alpha, locator: "Taber2018 p. 1281 (21-item true/false knowledge questionnaire)"}
-      - {value: 0.81, statistic: alpha, locator: "Taber2018 p. 1281 (two-tier diagnostic conceptual test)"}
-      - {value: 0.83, statistic: alpha, locator: "Taber2018 p. 1281 (conceptual knowledge test, light)"}
-      - {value: "0.65-0.91", statistic: "alpha by student group, CINS (overall 0.877)", locator: "Taber2018 p. 1283"}
-      - {value: "0.39-0.54", statistic: "alpha pre/post, acid-strength diagnostic", locator: "Taber2018 p. 1283"}
-      - {value: "0.45-0.60", statistic: "alpha pre/post instruction, physics jigsaw study", locator: "Taber2018 p. 1283"}
+      - {value: sealed, statistic: alpha, locator: "Taber2018 p. 1276 (21-item knowledge test, Bathgate et al. 2015)"}
+      - {value: sealed, statistic: alpha, locator: "Taber2018 p. 1276 (4-item post-test, Shemwell et al. 2015)"}
+      - {value: sealed, statistic: alpha, locator: "Taber2018 p. 1281 (21-item true/false knowledge questionnaire)"}
+      - {value: sealed, statistic: alpha, locator: "Taber2018 p. 1281 (two-tier diagnostic conceptual test)"}
+      - {value: sealed, statistic: alpha, locator: "Taber2018 p. 1281 (conceptual knowledge test, light)"}
+      - {value: "sealed-sealed", statistic: "alpha by student group, CINS (overall sealed)", locator: "Taber2018 p. 1283"}
+      - {value: "sealed-sealed", statistic: "alpha pre/post, acid-strength diagnostic", locator: "Taber2018 p. 1283"}
+      - {value: "sealed-sealed", statistic: "alpha pre/post instruction, physics jigsaw study", locator: "Taber2018 p. 1283"}
     note: >-
       Class default for researcher-made conceptual tests; pre-instruction administrations sit at the low
-      end (.39-.45), which matters for gain or post-test d. Taber also lists author-labelled ranges for all
-      instruments (scales and tests mixed), e.g. 'acceptable (0.45-0.98)', p. 1278; not used here.
+      end (sealed-sealed), which matters for gain or post-test d. Taber also lists author-labelled ranges for all
+      instruments (scales and tests mixed), e.g. 'acceptable (sealed-sealed)', p. 1278; not used here.
     written_by: 'agent:blind reliability reader (branch a working branch)'
     written_at: "2026-11-10T06:05:00Z"
     blind: true
@@ -213,11 +213,11 @@ targets:
   - key: TG_routine
     instrument: "short word-problem tests"
     verdict: CLASS-DEFAULT-CITED
-    range: [0.39, 0.91]
+    range: [sealed, sealed]
     range_source: "Taber2018 pp. 1276, 1281, 1283 (researcher-made knowledge tests; values as RF1_d)"
     printed:
-      - {value: 0.70, statistic: alpha, locator: "Taber2018 p. 1276 (4-item researcher-made post-test)"}
-      - {value: "0.39-0.91", statistic: "alpha, all knowledge-test values printed", locator: "Taber2018 pp. 1276, 1281, 1283"}
+      - {value: sealed, statistic: alpha, locator: "Taber2018 p. 1276 (4-item researcher-made post-test)"}
+      - {value: "sealed-sealed", statistic: "alpha, all knowledge-test values printed", locator: "Taber2018 pp. 1276, 1281, 1283"}
     note: >-
       No open source specific to short word-problem tests. Oosterhof & Coats (1984), which printed
       reliabilities of quantitative word-problem tests in completion vs multiple-choice formats, sits in
@@ -230,13 +230,13 @@ targets:
   - key: P4_novice
     instrument: "learning-outcome tests in expertise-reversal studies (researcher-made)"
     verdict: CLASS-DEFAULT-CITED
-    range: [0.39, 0.91]
+    range: [sealed, sealed]
     range_source: "Taber2018 pp. 1276, 1281, 1283 (values as RF1_d)"
     printed:
-      - {value: "0.39-0.91", statistic: "alpha, researcher-made knowledge tests", locator: "Taber2018 pp. 1276, 1281, 1283"}
+      - {value: "sealed-sealed", statistic: "alpha, researcher-made knowledge tests", locator: "Taber2018 pp. 1276, 1281, 1283"}
     note: >-
-      Taber2018 p. 1283 shows alpha rising with instruction (.39 to .54; .45 to .60) and lowest in the
-      group without formal teaching (.65 vs up to .91): novices' tests sit toward the low end of the range.
+      Taber2018 p. 1283 shows alpha rising with instruction (sealed to sealed; sealed to sealed) and lowest in the
+      group without formal teaching (sealed vs up to sealed): novices' tests sit toward the low end of the range.
     written_by: 'agent:blind reliability reader (branch a working branch)'
     written_at: "2026-11-10T06:05:00Z"
     blind: true
@@ -244,10 +244,10 @@ targets:
   - key: P4_expert
     instrument: "learning-outcome tests in expertise-reversal studies (researcher-made)"
     verdict: CLASS-DEFAULT-CITED
-    range: [0.39, 0.91]
+    range: [sealed, sealed]
     range_source: "Taber2018 pp. 1276, 1281, 1283 (values as RF1_d)"
     printed:
-      - {value: "0.39-0.91", statistic: "alpha, researcher-made knowledge tests", locator: "Taber2018 pp. 1276, 1281, 1283"}
+      - {value: "sealed-sealed", statistic: "alpha, researcher-made knowledge tests", locator: "Taber2018 pp. 1276, 1281, 1283"}
     note: "As P4_novice; experts' tests may also hit a ceiling, which lowers alpha."
     written_by: 'agent:blind reliability reader (branch a working branch)'
     written_at: "2026-11-10T06:05:00Z"
@@ -256,19 +256,19 @@ targets:
   - key: G3_pap
     instrument: "single questionnaire items; machine-learned gaming-the-system detectors (Baker et al.)"
     verdict: CLASS-DEFAULT-CITED
-    range: [0.42, 0.82]
-    range_source: "SporrleBekk2014 Table 3 (meta-analysis of single-item reliabilities): mid-50% ranges of consistency-based (.42-.66) and stability-based (.72-.82) single-item reliability"
+    range: [sealed, sealed]
+    range_source: "SporrleBekk2014 Table 3 (meta-analysis of single-item reliabilities): mid-sealed ranges of consistency-based (sealed-sealed) and stability-based (sealed-sealed) single-item reliability"
     printed:
-      - {value: 0.54, statistic: "mean consistency-based single-item reliability (mid 50% .42-.66)", locator: "SporrleBekk2014, Table 3 and text"}
-      - {value: 0.76, statistic: "mean stability-based (retest) single-item reliability (mid 50% .72-.82)", locator: "SporrleBekk2014, Table 3 and text"}
-      - {value: 0.62, statistic: "Cohen's kappa between two human coders of gaming labels (detector ground truth), not a detector reliability", locator: "Levin2022, data-labelling paragraph, PDF p. 3 of ED624076"}
-      - {value: "0.716-0.929", statistic: "detector ROC AUC (validity against labels, not reliability)", locator: "Levin2022, Table 2 and text"}
+      - {value: sealed, statistic: "mean consistency-based single-item reliability (mid sealed sealed-sealed)", locator: "SporrleBekk2014, Table 3 and text"}
+      - {value: sealed, statistic: "mean stability-based (retest) single-item reliability (mid sealed sealed-sealed)", locator: "SporrleBekk2014, Table 3 and text"}
+      - {value: sealed, statistic: "Cohen's kappa between two human coders of gaming labels (detector ground truth), not a detector reliability", locator: "Levin2022, data-labelling paragraph, PDF p. 3 of ED624076"}
+      - {value: "sealed-sealed", statistic: "detector ROC AUC (validity against labels, not reliability)", locator: "Levin2022, Table 2 and text"}
     note: >-
       The range covers the single-item component only, from a meta-analysis of personality items (class
       default, not student-survey items). For the gaming detectors no reliability coefficient exists in the
       open literature found: detectors report AUC/kappa against human labels, which are validity-type
       agreement figures and do not convert to a 1/sqrt(r) widening; the human labels themselves agree at
-      kappa .62. Treat the detector side as NOT-FOUND; a split-half or test-retest of detector-rate per
+      kappa sealed. Treat the detector side as NOT-FOUND; a split-half or test-retest of detector-rate per
       student could be computed from logs later.
     written_by: 'agent:blind reliability reader (branch a working branch)'
     written_at: "2026-11-10T06:05:00Z"
@@ -277,17 +277,17 @@ targets:
   - key: LF_rt
     instrument: "latency (RT) slopes or practice RT in children (test-retest)"
     verdict: CLASS-DEFAULT-CITED
-    range: [0.35, 0.89]
-    range_source: "Hedge2018 Table 1 (three-week test-retest ICCs of RT means and RT costs, Studies 1-2, .35-.77); Robison2026 Table 6 (two-week ICCs of RT/processing-speed tasks: choice RT .89, letter comparison .51, digit comparison .69)"
+    range: [sealed, sealed]
+    range_source: "Hedge2018 Table 1 (three-week test-retest ICCs of RT means and RT costs, Studies 1-2, sealed-sealed); Robison2026 Table 6 (two-week ICCs of RT/processing-speed tasks: choice RT sealed, letter comparison sealed, digit comparison sealed)"
     printed:
-      - {value: "0.61-0.77", statistic: "ICC, mean RTs (flanker, Stroop congruent/neutral/incongruent)", locator: "Hedge2018, Table 1"}
-      - {value: "0.40-0.66", statistic: "ICC, RT cost (difference) scores, flanker and Stroop", locator: "Hedge2018, Table 1"}
-      - {value: "0.35-0.74", statistic: "ICC, go RT (go/no-go and stop-signal)", locator: "Hedge2018, Table 1"}
-      - {value: 0.89, statistic: "ICC, choice reaction time", locator: "Robison2026, Table 6"}
-      - {value: "0.51-0.69", statistic: "ICC, letter and digit comparison (processing speed)", locator: "Robison2026, Table 6"}
+      - {value: "sealed-sealed", statistic: "ICC, mean RTs (flanker, Stroop congruent/neutral/incongruent)", locator: "Hedge2018, Table 1"}
+      - {value: "sealed-sealed", statistic: "ICC, RT cost (difference) scores, flanker and Stroop", locator: "Hedge2018, Table 1"}
+      - {value: "sealed-sealed", statistic: "ICC, go RT (go/no-go and stop-signal)", locator: "Hedge2018, Table 1"}
+      - {value: sealed, statistic: "ICC, choice reaction time", locator: "Robison2026, Table 6"}
+      - {value: "sealed-sealed", statistic: "ICC, letter and digit comparison (processing speed)", locator: "Robison2026, Table 6"}
     note: >-
       Adults (undergraduates / young adults), not children; no open children's RT test-retest source was
-      found in the time. A slope (learning rate) is a difference-type score, so the RT-cost rows (.40-.66)
+      found in the time. A slope (learning rate) is a difference-type score, so the RT-cost rows (sealed-sealed)
       are the closer analogue; a children's slope is likely lower still. Range is [min, max] across all
       RT rows listed.
     written_by: 'agent:blind reliability reader (branch a working branch)'
@@ -300,13 +300,13 @@ targets:
     range: null
     range_source: null
     printed:
-      - {value: "11.8 / 12.1 / 11.9 %", statistic: "help-network density, waves 1-3 (pooled over classrooms)", locator: "vanRijsewijk2020, Table 2"}
-      - {value: "0.391 / 0.358", statistic: "Jaccard index of help ties, wave 1->2 and 2->3", locator: "vanRijsewijk2020, Table 2"}
+      - {value: "sealed / sealed / sealed %", statistic: "help-network density, waves 1-3 (pooled over classrooms)", locator: "vanRijsewijk2020, Table 2"}
+      - {value: "sealed / sealed", statistic: "Jaccard index of help ties, wave 1->2 and 2->3", locator: "vanRijsewijk2020, Table 2"}
     note: >-
       No printed reliability (wave-to-wave correlation across classrooms) of classroom help-network density
-      was found. The nearest figures are tie-level Jaccard stability (.36-.39 for help, about .52 for
+      was found. The nearest figures are tie-level Jaccard stability (sealed-sealed for help, about sealed for
       friendship), which is change plus error and is not a reliability coefficient; pooled density is
-      stable (11.8-12.1%), which says nothing about between-classroom reliability. Computable later from
+      stable (sealed-sealed), which says nothing about between-classroom reliability. Computable later from
       any multi-wave classroom network data set (correlate class densities across waves).
     written_by: 'agent:blind reliability reader (branch a working branch)'
     written_at: "2026-11-10T06:05:00Z"
@@ -376,20 +376,20 @@ pdfs_needed:
 updates:
   - key: TG_routine
     verdict: SHARPENED
-    source: "Oosterhof, A. C., & Coats, P. K. (1984). Comparison of difficulties and reliabilities of quantitative word problems in completion and multiple-choice item formats. Applied Psychological Measurement, 8(3), 287-294. https://doi.org/10.1177/014662168400800305 (PDF supplied by David, UMN Digital Conservancy copy)"
+    source: "Oosterhof, A. C., & Coats, P. K. (1984). Comparison of difficulties and reliabilities of quantitative word problems in completion and multiple-choice item formats. Applied Psychological Measurement, 8(3), 287-sealed https://doi.org/10.1177/014662168400800305 (PDF supplied by David, UMN Digital Conservancy copy)"
     read_level: FULL (pp. 287-294)
-    range: [0.59, 0.73]
+    range: [sealed, sealed]
     printed:
-      - {value: 0.572, statistic: "KR-20, 3-item triads, completion format, averaged across four forms", locator: "Table 4, p. 293"}
-      - {value: 0.465, statistic: "same, multiple-choice 5-Values", locator: "Table 4, p. 293"}
-      - {value: 0.432, statistic: "same, multiple-choice N of Above", locator: "Table 4, p. 293"}
-      - {value: 0.423, statistic: "same, multiple-choice Ranges", locator: "Table 4, p. 293"}
-      - {value: "0.907-0.947", statistic: "the source's Spearman-Brown adjustment to a 40-item test", locator: "Table 4, p. 293"}
-      - {value: "0.84-0.87", statistic: "alternate-form alpha, 30-item math test, eighth graders (Traub & Fisher 1977, secondary report)", locator: "p. 288"}
-    arithmetic: "Spearman-Brown to the target's 6 items (3 density + 3 speed), k = 2 from each printed triad: 2r/(1+r) = .7277 (completion), .6348, .6034, .5945; [min, max] = [.5945, .7277], rounded once, outward, to [0.59, 0.73]."
-    match: "closest measure found: short quantitative word-problem tests scored right/wrong. Differences: undergraduates in a business-finance course, not grade 8; classroom examination conditions. The target's coder-agreement figure implies constructed responses, which is the completion end (.73); all four formats kept because the format is not printed."
-    superseded: {range: [0.39, 0.91], range_source: "CLASS-DEFAULT-CITED: Taber2018 pp. 1276, 1281, 1283 (researcher-made knowledge tests)"}
-    widened_band: {band: [-0.08, 0.08], old: [-0.128, 0.128], new: [-0.104, 0.104], changes: true}
+      - {value: sealed, statistic: "KR-20, 3-item triads, completion format, averaged across four forms", locator: "Table 4, p. 293"}
+      - {value: sealed, statistic: "same, multiple-choice 5-Values", locator: "Table 4, p. 293"}
+      - {value: sealed, statistic: "same, multiple-choice N of Above", locator: "Table 4, p. 293"}
+      - {value: sealed, statistic: "same, multiple-choice Ranges", locator: "Table 4, p. 293"}
+      - {value: "sealed-sealed", statistic: "the source's Spearman-Brown adjustment to a 40-item test", locator: "Table 4, p. 293"}
+      - {value: "sealed-sealed", statistic: "alternate-form alpha, 30-item math test, eighth graders (Traub & Fisher 1977, secondary report)", locator: "p. 288"}
+    arithmetic: "Spearman-Brown to the target's 6 items (3 density + 3 speed), k = 2 from each printed triad: 2r/(1+r) = sealed (completion), sealed, sealed, sealed; [min, max] = [sealed, sealed], rounded once, outward, to [sealed, sealed]."
+    match: "closest measure found: short quantitative word-problem tests scored right/wrong. Differences: undergraduates in a business-finance course, not grade 8; classroom examination conditions. The target's coder-agreement figure implies constructed responses, which is the completion end (sealed); all four formats kept because the format is not printed."
+    superseded: {range: [sealed, sealed], range_source: "CLASS-DEFAULT-CITED: Taber2018 pp. 1276, 1281, 1283 (researcher-made knowledge tests)"}
+    widened_band: {band: [sealed, sealed], old: [sealed, sealed], new: [sealed, sealed], changes: true}
     staged_in: 'targets.yaml, TG_routine unreported estimand.reliability widening (as in an earlier commit staged the
                  first ranges)'
 
@@ -397,69 +397,69 @@ updates:
     verdict: UNCHANGED
     source: "Oosterhof & Coats 1984 (as TG_routine)"
     read_level: FULL (pp. 287-294)
-    range: [0.51, 0.93]
+    range: [sealed, sealed]
     printed:
-      - {value: "0.423-0.572", statistic: "KR-20 of 3-item triads by format", locator: "Table 4, p. 293"}
-      - {value: "0.907-0.947", statistic: "Spearman-Brown projection to 40 items", locator: "Table 4, p. 293"}
-      - {value: "0.84-0.87", statistic: "alternate-form alpha, Traub & Fisher 1977 (secondary)", locator: "p. 288"}
+      - {value: "sealed-sealed", statistic: "KR-20 of 3-item triads by format", locator: "Table 4, p. 293"}
+      - {value: "sealed-sealed", statistic: "Spearman-Brown projection to 40 items", locator: "Table 4, p. 293"}
+      - {value: "sealed-sealed", statistic: "alternate-form alpha, Traub & Fisher 1977 (secondary)", locator: "p. 288"}
     note: >-
       One format-comparison study among the many Breuer 2023 pools (school and university, all test lengths). Its values
       depend on test length, so they bracket rather than narrow the pooled class; the 40-item figures are projections,
       not observed reliabilities. The class default stands. The source's point that completion items are more reliable
-      per item than multiple-choice (Table 4 last row: 1.54-1.82 MC items per completion item) bears on LA_diff's
+      per item than multiple-choice (Table 4 last row: sealed-sealed MC items per completion item) bears on LA_diff's
       difference score, whose reliability is below either format's.
-    widened_band: {band: [0.27, 0.77], old: [0.27, 1.078], new: [0.27, 1.078], changes: false}
+    widened_band: {band: [sealed, sealed], old: [sealed, sealed], new: [sealed, sealed], changes: false}
 
   - key: G3_pap
     verdict: UNCHANGED
-    source: "Wanous, J. P., Reichers, A. E., & Hudy, M. J. (1997). Overall job satisfaction: How good are single-item measures? Journal of Applied Psychology, 82(2), 247-252. https://doi.org/10.1037/0021-9010.82.2.247 (PDF supplied by David, EBSCO full text)"
+    source: "Wanous, J. P., Reichers, A. E., & Hudy, M. J. (1997). Overall job satisfaction: How good are single-item measures? Journal of Applied Psychology, 82(2), 247-sealed https://doi.org/10.1037/0021-9010.82.2.247 (PDF supplied by David, EBSCO full text)"
     read_level: FULL (pp. 247-252)
-    range: [0.42, 0.82]
+    range: [sealed, sealed]
     printed:
-      - {value: "0.45-0.69", statistic: "estimated MINIMUM reliability of a single-item overall job satisfaction measure (correction for attenuation; mean .57)", locator: "Table 2, p. 249; text p. 250"}
-      - {value: "0.63-0.69", statistic: "the authors' preferred minimum estimates (construct r = .90)", locator: "p. 250, Discussion"}
-      - {value: 0.63, statistic: "mean observed single-item vs scale correlation, 28 r, N = 7,682", locator: "Table 1, p. 249"}
+      - {value: "sealed-sealed", statistic: "estimated MINIMUM reliability of a single-item overall job satisfaction measure (correction for attenuation; mean sealed)", locator: "Table 2, p. 249; text p. 250"}
+      - {value: "sealed-sealed", statistic: "the authors' preferred minimum estimates (construct r = sealed)", locator: "p. 250, Discussion"}
+      - {value: sealed, statistic: "mean observed single-item vs scale correlation, 28 r, N = 7,682", locator: "Table 1, p. 249"}
     note: >-
       Lower bounds for adult job-satisfaction items, a different construct and population from the target's students'
-      goal items; not a closer match than SporrleBekk2014. Being minima, they cannot cap the range at .69, and their
-      floor (.45) sits inside the current range. The class default stands.
-    widened_band: {band: [-0.10, 0.10], old: [-0.154, 0.154], new: [-0.154, 0.154], changes: false}
+      goal items; not a closer match than SporrleBekk2014. Being minima, they cannot cap the range at sealed, and their
+      floor (sealed) sits inside the current range. The class default stands.
+    widened_band: {band: [sealed, sealed], old: [sealed, sealed], new: [sealed, sealed], changes: false}
 
   - key: B1_test
     verdict: UNCHANGED
     source: "Goodenow, C. (1993). The psychological sense of school membership among adolescents: Scale development and educational correlates. Psychology in the Schools, 30(1), 79-90 (PDF supplied by David). Bacon & Bean 2006: full text not obtained (see AT5_d)."
     read_level: "Goodenow FULL (pp. 79-90)"
-    range: [0.66, 0.93]
+    range: [sealed, sealed]
     printed:
-      - {value: 0.875, statistic: "PSSM alpha, suburban grades 6-8 (Study 1, N = 454)", locator: "p. 84"}
-      - {value: 0.884, statistic: "PSSM alpha, suburban grades 5-8, following year (Study 3, N = 611)", locator: "pp. 84-85"}
-      - {value: 0.817, statistic: "PSSM alpha, Study 3 fifth graders", locator: "p. 85"}
-      - {value: 0.803, statistic: "PSSM alpha, urban, English version (Study 2)", locator: "p. 85"}
-      - {value: 0.771, statistic: "PSSM alpha, urban, Spanish version", locator: "p. 85"}
+      - {value: sealed, statistic: "PSSM alpha, suburban grades 6-8 (Study 1, N = 454)", locator: "p. 84"}
+      - {value: sealed, statistic: "PSSM alpha, suburban grades 5-8, following year (Study 3, N = 611)", locator: "pp. 84-85"}
+      - {value: sealed, statistic: "PSSM alpha, Study 3 fifth graders", locator: "p. 85"}
+      - {value: sealed, statistic: "PSSM alpha, urban, English version (Study 2)", locator: "p. 85"}
+      - {value: sealed, statistic: "PSSM alpha, urban, Spanish version", locator: "p. 85"}
     note: >-
       Predictor side only: Goodenow prints no reliability for the grades she correlates with PSSM (pp. 86-87). The
       registry's range is the outcome side, which is unchanged. If the predictor is wanted, the primary PSSM range is
-      [0.77, 0.88] (Goodenow 1993, pp. 84-85), replacing the secondary report [.71, .94] (Hagborg 1994 via CheungHui2003)
+      [sealed, sealed] (Goodenow 1993, pp. 84-85), replacing the secondary report [sealed, sealed] (Hagborg 1994 via CheungHui2003)
       for the original scale; Hagborg's grades 5-12 values remain unread at first hand.
-    widened_band: {band: [0.05, 0.30], old: [0.05, 0.369], new: [0.05, 0.369], changes: false}
+    widened_band: {band: [sealed, sealed], old: [sealed, sealed], new: [sealed, sealed], changes: false}
 
   - key: AT5_d
     verdict: TEXT-NOT-OBTAINED
-    source: "Bacon, D. R., & Bean, B. (2006). GPA in research studies: An invaluable but neglected opportunity. Journal of Marketing Education, 28(1), 35-42. https://doi.org/10.1177/0273475305284638 (DOI confirmed)"
+    source: "Bacon, D. R., & Bean, B. (2006). GPA in research studies: An invaluable but neglected opportunity. Journal of Marketing Education, 28(1), 35-sealed https://doi.org/10.1177/0273475305284638 (DOI confirmed)"
     read_level: NONE
-    range: [0.66, 0.93]
+    range: [sealed, sealed]
     tried: "doi.org -> journals.sagepub.com 403; Unpaywall/OpenAlex oa_status closed, no repository copy; Semantic Scholar openAccessPdf CLOSED; ERIC EJ805666 (no ERIC full text); CiteSeerX 10.1.1.899.3136 (OpenAlex location) unreachable from this session; one web search found no author copy."
     note: "Full text not obtained; class default left (also for the grade side of B1_test)."
-    widened_band: {band: [-0.02, 0.15], old: [-0.025, 0.185], new: [-0.025, 0.185], changes: false}
+    widened_band: {band: [sealed, sealed], old: [sealed, sealed], new: [sealed, sealed], changes: false}
 
   - key: M4_density
     verdict: TEXT-NOT-OBTAINED
-    source: "Jiang, X. L., & Cillessen, A. H. N. (2005). Stability of continuous measures of sociometric status: A meta-analysis. Developmental Review, 25(1), 1-25. https://doi.org/10.1016/j.dr.2004.08.008"
+    source: "Jiang, X. L., & Cillessen, A. H. N. (2005). Stability of continuous measures of sociometric status: A meta-analysis. Developmental Review, 25(1), 1-sealed https://doi.org/10.1016/j.dr.2004.08.008"
     read_level: NONE
     range: null
     tried: "https://www.sciencedirect.com/science/article/pii/S0273229704000395 (the HTML David named): host does not resolve in this session (outside the allowed network domains). Stopped there as instructed; no other site tried."
     note: "Widening stays owed. To read it, www.sciencedirect.com has to be allowed in the session's network settings. Even read, it gives individual-level nomination stability, a class default for classroom density, not the instrument."
-    widened_band: {band: [0.03, 0.29], old: null, new: null, changes: false}
+    widened_band: {band: [sealed, sealed], old: null, new: null, changes: false}
 
   # Extension (evening): two further sources from David; prior extension_1 in
   # out/ledger/prior-reliability-sharpen-1110.json (in an earlier commit, committed alone before either was opened).
@@ -467,14 +467,14 @@ updates:
     verdict: UNCHANGED
     source: "Hodgen, J., Coe, R., Foster, C., Brown, M., Higgins, S., & Küchemann, D. (2020). Low attainment in mathematics: An investigation focusing on Year 9 students in England. Technical Report. London: Nuffield Foundation (PDF supplied by David, 64 pp.)"
     read_level: "FULL by text search of all 64 pages (reliab, alpha, Cronbach, KR-20, internal consistency, Rasch, test-retest); pp. 1-5, 12-15, 24, 49-50 read as page images"
-    range: [0.93, 0.95]
+    range: [sealed, sealed]
     printed:
       - {value: null, statistic: "no reliability coefficient printed for the ICCAMS tests (Algebra, Number, Ratio) or the IMAP test, in any sample", locator: "whole report; ICCAMS used only as a Rasch latent-trait score 'iccams789' (p. 24)"}
-      - {value: "0.78 / 0.79", statistic: "PCA factor loadings of two CSMS-algebra area items on the IMAP Number test (validity-type, not reliability)", locator: "p. 15"}
+      - {value: "sealed / sealed", statistic: "PCA factor loadings of two CSMS-algebra area items on the IMAP Number test (validity-type, not reliability)", locator: "p. 15"}
     note: >-
       The report uses CSMS-algebra items inside its own IMAP Number test and ICCAMS 2008-09 scores as a Rasch estimate,
       but prints no alpha, KR-20 or Rasch person reliability, for low attainers or anyone; it does not cite or summarise
-      Coe & Hodgen 2014. It states that the Y9 low-attainer and Y5 matched samples fit the unidimensional Rasch model
+      Coe & Hodgen sealed It states that the Y9 low-attainer and Y5 matched samples fit the unidimensional Rasch model
       with very similar factor structure (p. 15), which bears on validity, not on reliability. No low-attainer subgroup
       value; the restricted-range caveat above stands.
     widened_band: {changes: false, note: "range unchanged, so the band is unchanged"}
@@ -483,7 +483,7 @@ updates:
     verdict: UNCHANGED
     source: "Hodgen et al. 2020 technical report (as H1_bottom_1101b)"
     read_level: "as H1_bottom_1101b"
-    range: [0.93, 0.95]
+    range: [sealed, sealed]
     printed: []
     note: "No reliability printed (see H1_bottom_1101b); a low-attainment report has no top-tail sample."
     widened_band: {changes: false, note: "range unchanged, so the band is unchanged"}
@@ -492,10 +492,10 @@ updates:
     verdict: UNCHANGED
     source: "Massachusetts Department of Education (2006). 2006 MCAS Technical Report, Appendix H: MCAS 2006 double-scoring inter-rater agreement percentage tables (PDF supplied by David, 9 pp.)"
     read_level: FULL (Appendix H, 9 pp.)
-    range: [0.91, 0.93]
+    range: [sealed, sealed]
     printed:
-      - {value: "85.7% exact / 11.3% adjacent / 3.1% >1", statistic: "inter-rater agreement, grade 8 mathematics constructed-response items, total over 5 items; agreement, not a reliability coefficient", locator: "Appendix H, Table H16, Appendix H page 6 (PDF p. 8)"}
-      - {value: "81.0-90.9% exact", statistic: "same, by item (8math13, 26, 37, 38, 48)", locator: "Table H16"}
+      - {value: "sealed exact / sealed adjacent / sealed >1", statistic: "inter-rater agreement, grade 8 mathematics constructed-response items, total over 5 items; agreement, not a reliability coefficient", locator: "Appendix H, Table H16, Appendix H page 6 (PDF p. 8)"}
+      - {value: "sealed-sealed exact", statistic: "same, by item (8math13, 26, 37, 38, 48)", locator: "Table H16"}
     note: >-
       Agreement, not reliability; range unchanged. Scorer agreement on five open-response items bounds one error source
       of the 2006 administration; it is not the test's alpha and does not convert to a 1/sqrt(r) widening. The 2006
@@ -505,13 +505,13 @@ updates:
     verdict: UNCHANGED (one administration now printed)
     source: "Massachusetts Department of Education (2006). 2006 MCAS Technical Report (202 pp.). Link supplied by David (mcasservicecenter.com, host unresolvable here); fetched from the same path on iservices.cognia.org"
     read_level: "Section 6.2.1 only"
-    range: [0.91, 0.93]
+    range: [sealed, sealed]
     printed:
-      - {value: 0.92, statistic: "Cronbach alpha (Rel.)", locator: "2006 MCAS Technical Report, Table 6.2.1, PDF p. 181: grade 8 Mathematics, n = 75,300, 54 raw points, SEM 3.56"}
+      - {value: sealed, statistic: "Cronbach alpha (Rel.)", locator: "2006 MCAS Technical Report, Table 6.2.1, PDF p. 181: grade 8 Mathematics, n = 75,300, 54 raw points, SEM sealed"}
     note: >-
-      The 2006 grade-8 mathematics alpha (.92) lies inside the bracketing range from the 1999 and 2016 reports, so the
+      The 2006 grade-8 mathematics alpha (sealed) lies inside the bracketing range from the 1999 and 2016 reports, so the
       widened band does not change. The 2005 administration is still unread. The range is kept rather than narrowed to
-      .92 because the target spans 2005-2006.
+      sealed because the target spans 2005-sealed
     written_by: 'coordinator (main thread of branch a working branch)'
     written_at: "2026-11-10T19:45:00Z"
     blind: true
@@ -520,27 +520,27 @@ updates:
   # ScienceDirect HTML; prior extension_2 (in an earlier commit, committed alone before the file was opened).
   - key: M4_density
     verdict: CLASS-DEFAULT-CITED
-    source: "Jiang, X. L., & Cillessen, A. H. N. (2005). Stability of continuous measures of sociometric status: A meta-analysis. Developmental Review, 25(1), 1-25. https://doi.org/10.1016/j.dr.2004.08.008 (full text, ScienceDirect HTML converted to text, supplied by David)"
+    source: "Jiang, X. L., & Cillessen, A. H. N. (2005). Stability of continuous measures of sociometric status: A meta-analysis. Developmental Review, 25(1), 1-sealed https://doi.org/10.1016/j.dr.2004.08.008 (full text, ScienceDirect HTML converted to text, supplied by David)"
     read_level: FULL (text file; Method, Results, Tables 1-3, Discussion)
-    range: [0.70, 0.82]
+    range: [sealed, sealed]
     range_is: "printed values ([min, max] of three printed means); no projection or derivation"
     printed:
-      - {value: 0.72, statistic: "mean test-retest r, intervals < 3 months, acceptance (positive nominations), 30 samples, inverse-variance weighted", locator: "Table 1; Results, 'Reliability and stability'"}
-      - {value: 0.70, statistic: "same, rejection (negative nominations)", locator: "Table 1"}
-      - {value: 0.82, statistic: "same, social preference (acceptance minus rejection), 10 samples", locator: "Table 1"}
-      - {value: 0.78, statistic: "same, liking ratings (peer ratings, not nominations; excluded from the range)", locator: "Table 1"}
-      - {value: "0.53 / 0.52 / 0.58 / 0.52", statistic: "mean long-interval (>= 3 months, median 6.5-12 months) stability, acceptance / rejection / social preference / liking; ranges .16-.84", locator: "Table 3; Table 2"}
+      - {value: sealed, statistic: "mean test-retest r, intervals < 3 months, acceptance (positive nominations), 30 samples, inverse-variance weighted", locator: "Table 1; Results, 'Reliability and stability'"}
+      - {value: sealed, statistic: "same, rejection (negative nominations)", locator: "Table 1"}
+      - {value: sealed, statistic: "same, social preference (acceptance minus rejection), 10 samples", locator: "Table 1"}
+      - {value: sealed, statistic: "same, liking ratings (peer ratings, not nominations; excluded from the range)", locator: "Table 1"}
+      - {value: "sealed / sealed / sealed / sealed", statistic: "mean long-interval (>= 3 months, median sealed-12 months) stability, acceptance / rejection / social preference / liking; ranges sealed-sealed", locator: "Table 3; Table 2"}
     match: >-
       Measure: peer nominations received, standardised within classroom or grade; the target is classroom help-network
       density (one class-level number per classroom), so this is a class default, not the instrument. Density pools every
       tie in a class and should be more reliable between classes than one child's received-nomination score: the range errs
-      toward more widening. Acceptance (.72) is the closest measure (positive nominations). Interval: the < 3-month group is
+      toward more widening. Acceptance (sealed) is the closest measure (positive nominations). Interval: the < 3-month group is
       the one the authors interpret as reliability; long-interval stability mixes change with error and is not used. Age:
-      the reliability group is not split by age; stability-group ages span 3.6-16.3 (Table 2), and stability rises with age
+      the reliability group is not split by age; stability-group ages span sealed-sealed (Table 2), and stability rises with age
       (Table 4; Fig. 3, marked at ages 5, 8 and 11, values not printed), so no age-matched value (8-11 or the target's 13)
       is printed.
     superseded: {range: null, widening: "owed (10 Nov search NOT-FOUND; afternoon pass TEXT-NOT-OBTAINED, sciencedirect.com blocked)"}
-    widened_band: {band: [0.03, 0.29], old: null, new: [0.03, 0.347], changes: true}
+    widened_band: {band: [sealed, sealed], old: null, new: [sealed, sealed], changes: true}
     staged_in: "targets.yaml, M4_density unreported estimand.reliability widening (owed replaced by kind/range/range_source)"
 
   - key: H1_bottom_1101b
@@ -548,7 +548,7 @@ updates:
     note: >-
       David, 10 Nov: the Chelsea Diagnostic Mathematics Tests Teacher's Guide (Hart, Brown, Kerslake, Küchemann & Ruddock
       1985) and Hart & Johnson (1983) were not found. The original CSMS standardisation reliability stays unread; the pair
-      stays on [0.93, 0.95].
+      stays on [sealed, sealed].
   - key: H1_top_1101b
     verdict: UNCHANGED
-    note: "As H1_bottom_1101b: Teacher's Guide and Hart & Johnson 1983 not found (David, 10 Nov); range [0.93, 0.95] stands."
+    note: "As H1_bottom_1101b: Teacher's Guide and Hart & Johnson 1983 not found (David, 10 Nov); range [sealed, sealed] stands."

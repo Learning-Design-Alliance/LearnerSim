@@ -127,18 +127,18 @@ GAME_VALUE ≈ .24 logit per unit value against game_disp SD 1.2), so V6 may pas
 | Statistic | Band | Base | Predicted under v8e | Role |
 |---|---|---|---|---|
 | G1R_map / pap / pav | .05–.21 / .02–.18 / −.22 to −.06 | .266 / .002 / −.361, 0/4 | each within ±2 SD (GOAL_FAIL untouched) | reported; known from trace |
-| G4_skip | −.35 to −.10 | −.383 (.026), 0/4 | within ±.03 | reported; known from trace |
-| G4_wa, G4_map | .08–.30; −.28 to −.06 | .112 (.044) 3/4 edge; −.136 4/4 | unchanged | carried |
-| P8_pre_gain | −.25 to .10 | .313 (.048), 0/4 | falls .08–.15, stays > .10 | reported; trace trait arms .17–.20 |
-| P8_pre_post | .85–.89 | .898 (.007), 0/4 | falls ≤ .02 | reported (P8 counted once, fails) |
+| G4_skip | −[sealed] to −[sealed] | −[sealed] ([sealed]), 0/4 | within ±[sealed] | reported; known from trace |
+| G4_wa, G4_map | [sealed]–[sealed]; −[sealed] to −[sealed] | [sealed] ([sealed]) 3/4 edge; −[sealed] 4/4 | unchanged | carried |
+| P8_pre_gain | −[sealed] to [sealed] | [sealed] ([sealed]), 0/4 | falls [sealed]–[sealed], stays > [sealed] | reported; trace trait arms .17–.20 |
+| P8_pre_post | [sealed]–[sealed] | [sealed] ([sealed]), 0/4 | falls ≤ [sealed] | reported (P8 counted once, fails) |
 | P2_achievement | .55–.80 | .797 (.010), 2/4, edge | **rises .02–.05 (harm)** | no-harm, blocks |
 | P2_self_concept | −.05 to .25 | −.189 (.043), 0/4 | rises .3–.5 (trace −.26 → +.14 to +.33) | reported (calibration half) |
-| G3_pap | −.10 to .10 | −.015, 4/4 | unchanged | carried |
+| G3_pap | −[sealed] to [sealed] | −[sealed], 4/4 | unchanged | carried |
 | G2_share; G2_heavy | .01–.06; .05–.20 | .059 (.001) edge; .178 | both fall (value mean −.46 → 0) | carried |
-| G2_partial | ≤ −.15 | −.146 (.015), edge | sign unknown | watch |
+| G2_partial | ≤ −[sealed] | −[sealed] ([sealed]), edge | sign unknown | watch |
 | AT3, AT4 | as registered | 4/4 | unchanged | carried |
-| AT5_d; AT2_r | −.02 to .15; ≤ .35 | .012 (.045) edge; .381 1/4 | unchanged | carried; watch |
-| B1_test | .05–.30 | .360 (.042), 0/4 | within ±.03 (belonging untouched) | reported |
+| AT5_d; AT2_r | −[sealed] to [sealed]; ≤ [sealed] | [sealed] ([sealed]) edge; [sealed] 1/4 | unchanged | carried; watch |
+| B1_test | [sealed]–[sealed] | [sealed] ([sealed]), 0/4 | within ±[sealed] (belonging untouched) | reported |
 | W1; PS1, PS2 | signs; in doubt | fail; excluded | unchanged; small fall with mean effort | reported; excluded (PS4 carried) |
 | H1_bottom | .05–.20 | .202 (.006), edge | unchanged | watch |
 
@@ -160,7 +160,7 @@ stable-but-drifting interest, perceived support and a small attainment term. It 
 1. the calibration's first failure rule fires at full size (attainment reaches value by another route);
 2. V1 or V2 fails on seeds 1–4, or r(beta, pre) moves by more than .05 (v8e must not touch self-concept);
 3. G3_value does not move toward zero on all four seeds;
-4. a statistic predicted unchanged (G1R, G4_skip, B1_test) moves more than two base SDs: value would then have a
+[sealed] a statistic predicted unchanged (G1R, G4_skip, B1_test) moves more than two base SDs: value would then have a
    reach into goals or belonging that the trace did not find.
 If V1–V2 pass and P2_achievement is harmed, the model's maths–verbal separation rests on value copying each
 domain's attainment (the I/E loop through beta, value, effort): a constraint for system diagnosis, queued with

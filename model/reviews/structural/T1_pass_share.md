@@ -1,4 +1,4 @@
-# T1_pass_share: target and harness check (PROCESS.md 5.4)
+# T1_pass_share: target and harness check (PROCESS.md [sealed])
 
 History matching: 0 of 360 runs in band; observed .29 to .63, base .445 (`out/HISTORY.md:40`, `:48`).
 

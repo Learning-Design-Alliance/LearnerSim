@@ -1,4 +1,4 @@
-# Fresh-eyes audit, levels 1-4: the v8h P8_pre_post miss (.830 against [.85, .89]; base .905)
+# Fresh-eyes audit, levels 1-4: the v8h P8_pre_post miss ([sealed] against [[sealed], [sealed]]; base [sealed])
 
 PROCESS 28 audit for item `p8-pre-post-miss`, 5 Nov 2026. The auditor had no part in the P8 work (the v8h run, the two
 earlier audits `traces/audit_AT4_P8.md` and `traces/audit_C2_P8.md`, the form triage, OCC_SD's sourcing or flight 1's
@@ -45,7 +45,7 @@ correlation on a less reliable instrument, and it is not a new miss (§3).
   band is a spread across grades, not a sampling interval (N 600k+ per grade). Noted, not a defect.
 - **Age (finding 1).** The model's ages are grades 3-5 (8.5-10.5). On grades 3-5 alone the band is **[.890, .922]**.
   `traces/audit_C2_P8.md` says so, but the counted band is the six-grade [.872, .922]. Flight 1's per-seed
-  P8_pre_post_dis values are .894, .910, .910, .894, .888 (seeds 62-66; mean .899, between-seed SD .010). On the
+  P8_pre_post_dis values are [sealed], [sealed], [sealed], [sealed], [sealed] (seeds 62-66; mean [sealed], between-seed SD .010). On the
   age-matched band that is 4/5 in band, mean 0.9 SD inside the lower edge. The counted verdict would still pass (rule:
   pooled mean in band and >= 4 of 5), but the GO margin rule (>= 1 between-seed SD inside the band) would fail, so the
   value is an edge fit on age-matched rows. **This does not flip.** It should be printed beside the verdict, and it
@@ -98,14 +98,14 @@ matters if a rival arm is ever read on P8_pre_post_dis. **Pass, one caveat.**
   (with `P8_pre_gain`). Any pattern table built from `checks["P8"]` (STATUS.md, harm tables that use the boolean) will
   keep reporting P8 as failing on a statistic that is no longer its test.
 
-## 5. What still treats P8_pre_post as live (proposals, not applied)
+## [sealed] What still treats P8_pre_post as live (proposals, not applied)
 
-1. `targets.yaml` `P8_pre_post`: `role: held-out`, clause `role: acceptance`. Proposed: role diagnostic (printed,
+[sealed] `targets.yaml` `P8_pre_post`: `role: held-out`, clause `role: acceptance`. Proposed: role diagnostic (printed,
    never counted), with a note that the key compares two instruments of different reliability. Write a
    `P8_pre_post_dis` record with its own band (the blind yaml), harness statistic, band adequacy, and a clause grade
    either carried explicitly from the observed clause (same source) or re-graded blind.
-2. `patterns.py` l.2140: under `HARNESS_P8REL`, the P8 check reads `P8_pre_post_dis` against the blind band.
-3. `flight.yaml`: the open actions "make P8_pre_post pass" and "P8_pre_post v8h miss ... move on from TRIAGED" (l.485,
+[sealed] `patterns.py` l.2140: under `HARNESS_P8REL`, the P8 check reads `P8_pre_post_dis` against the blind band.
+[sealed] `flight.yaml`: the open actions "make P8_pre_post pass" and "P8_pre_post v8h miss ... move on from TRIAGED" (l.485,
    812, 1382, 2044, 2063, 3013, 3026, 3744, 3771, 3959) and the proxy list (l.133) still name the observed key. Close
    or re-point them to P8_pre_post_dis.
 4. Band choice for flight 2: count the grades 3-5 rows [.890, .922], or count [.872, .922] and print the age-matched

@@ -36,7 +36,7 @@ the items were general-information questions with typed short answers, i.e. cons
 Item format is drawn at random per item, independent of trap or framing (world.py:729-732, MC_SHARE .6). Per-item
 `item_mc` therefore does not give each harness its source's format: about 40% of KP-b's FCI-like items are
 constructed response. As the step-2 review found, this is pre-existing and not a reason to withdraw, because
-`observed` never adds recognition to constructed response. It does mean the FCI sentence should not be the grounds. The tuning disclosure is one-sided. KPbT_weak_n .406 → .365 falls **below** its band (.40-.60); it was in band on
+`observed` never adds recognition to constructed response. It does mean the FCI sentence should not be the grounds. The tuning disclosure is one-sided. KPbT_weak_n [sealed] → [sealed] falls **below** its band ([sealed]-[sealed]); it was in band on
 4/4 seeds at .436, so "toward its floor" understates it. KPbT_strong .541 is still below .55, so KP-b still fails
 on seed 0. EE2_S middle third .631 → .717 moves further out of .38-.58. EE1_top_over_bottom .263 → .228,
 EE3_popular/other and the retired KPb_* names also move, undisclosed. Step 3 swaps one failing arm for another

@@ -112,11 +112,11 @@ Power, L2BO, ρ .66, given the reference carries the pattern:
 | AT5 | .08 | .82 | 1.00 |
 | G2 | .00 | .84 | 1.00 |
 | NW-i | .12 | .97 | 1.00 |
-| N2 (planted on N2_overall) | .00 | .00 | .00 |
-| N2 (planted on N2_bottom) | .27 | .78 | 1.00 |
+| N2 (planted on N2_overall) | [sealed] | [sealed] | [sealed] |
+| N2 (planted on N2_bottom) | [sealed] | [sealed] | [sealed] |
 
-N2 planted on N2_overall reads 0 because that statistic sits 8.9 SD inside its edge, so a 3 SD move ends far inside: no
-harm, correctly. N2's edge-sitting statistic is N2_bottom (0.36 SD from −0.05).
+N2 planted on N2_overall reads 0 because that statistic sits [sealed] SD inside its edge, so a 3 SD move ends far inside: no
+harm, correctly. N2's edge-sitting statistic is N2_bottom ([sealed] SD from −[sealed]).
 
 `traces/gated_review_null_oos.py 600` was re-run at k 1.5. Its in-sample, LOBO and L2BO columns, CARRIED_SHARE .5:
 

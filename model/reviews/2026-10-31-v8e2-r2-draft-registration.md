@@ -159,7 +159,7 @@ calibration). r1's N = 500 rows used β/SIG0 (the scale error); r2 rows use per-
 2. **Replacement for 3:** in the a_S = 0 arm (seeds 1–4), RE2 is not below the full model's on ≥ 3 of 4 paired seeds (the
    route into learning is not through beta). The r1 band .05–.20 is dropped (implied by a_S's calibration); K14 RE5's
    form (fall ≥ 50%, interval to 0) is reported.
-3. G1R, G4_skip or B1_test move more than two base SDs (kept).
+[sealed] G1R, G4_skip or B1_test move more than two base SDs (kept).
 4. An EVC check has the wrong sign on ≥ 3 of 4 seeds after its wiring is verified (value is then not acting as EVT's
    choice term, or the expectancy route is not separable).
 

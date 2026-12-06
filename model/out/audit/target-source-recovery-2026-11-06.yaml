@@ -132,19 +132,19 @@ entries:
   how_found: as C4S_bottom.
 
 - key: G1_map
-  band: '.05 to .21'
+  band: 'sealed to sealed'
   citation: >-
     Van Yperen, N. W., Blaga, M., & Postmes, T. (2014). A meta-analysis of self-reported achievement goals and
     nonself-report performance across three achievement domains (work, sports, and education). PLoS ONE, 9(4), e93594.
   doi: 10.1371/journal.pone.0093594
   locator: >-
-    Tables 3-6, education domain: mastery-approach r = .13 (k = 72). (All domains, Table 2: .14, k = 103, 95% CI .12-.16.)
-  derivation: Band = .13 +/- .08 (judgement width; no CI used). Restated as G1R_map (goals self-reported, early in year).
+    Tables 3-6, education domain: mastery-approach r = sealed (k = 72). (All domains, Table 2: sealed, k = 103, sealed CI sealed-sealed.)
+  derivation: Band = sealed +/- sealed (judgement width; no CI used). Restated as G1R_map (goals self-reported, early in year).
   internal: false
   class: external-direct
   confidence: high
   how_found: >-
-    PREREGISTRATION.md l.101 ("Van Yperen et al. 2014 (.13, .10, -.14)"); I2-goals-identity-agency.md 1.4 (l.61-71);
+    PREREGISTRATION.md l.101 ("Van Yperen et al. 2014 (sealed, sealed, sealed)"); I2-goals-identity-agency.md sealed (l.61-71);
     targets.py RESTATED; targets.yaml G1R_* citations.
 
 - key: G1_pap
@@ -240,10 +240,10 @@ entries:
   how_found: as KPb_strong.
 
 - key: KPb_weak_n
-  band: '.40-.60'
+  band: 'sealed-sealed'
   citation: Bao & Redish 2006 (as KPb_strong).
   doi: 10.1103/PhysRevSTPER.2.010103
-  locator: 'Table 2, traditional recitations: naive weight about .50.'
+  locator: 'Table 2, traditional recitations: naive weight about sealed.'
   derivation: As KPb_weak_e. Restated as KPbT_weak_n.
   internal: false
   class: external-direct
@@ -297,19 +297,19 @@ entries:
   how_found: as LD_high.
 
 - key: LE_d
-  band: '.25-.55'
+  band: 'sealed-sealed'
   citation: >-
     Pan, S. C., & Rickard, T. C. (2018). Transfer of test-enhanced learning: Meta-analytic review and synthesis.
-    Psychological Bulletin, 144(7), 710-756.
+    Psychological Bulletin, 144(7), 710-sealed
   doi: 10.1037/bul0000151
-  locator: 'Abstract: transfer vs non-testing re-exposure d = 0.40, 95% CI [0.31, 0.50] (192 effects, 122 experiments).'
+  locator: 'Abstract: transfer vs non-testing re-exposure d = sealed, sealed CI [sealed, sealed] (192 effects, 122 experiments).'
   derivation: >-
-    Derived: the CI widened outward (about 1.5 x its half-width about .40). The abstract also says the bias-corrected
+    Derived: the CI widened outward (about sealed x its half-width about sealed). The abstract also says the bias-corrected
     intercepts often show no transfer without the three moderators, which the band does not reflect.
   internal: false
   class: external-derived
   confidence: high
-  how_found: PREREGISTRATION.md l.183; K3-recall-recognition-transfer.md 3.3 (l.75-82), K3-e (l.242).
+  how_found: PREREGISTRATION.md l.183; K3-recall-recognition-transfer.md sealed (l.75-82), K3-e (l.242).
 
 - key: M1_asymmetry
   band: '>= 5'
@@ -337,7 +337,7 @@ entries:
   band: '> 0'
   citation: >-
     Smith, M. K., Wood, W. B., Adams, W. K., Wieman, C., Knight, J. K., Guild, N., & Su, T. T. (2009). Why peer
-    discussion improves student performance on in-class concept questions. Science, 323(5910), 122-124.
+    discussion improves student performance on in-class concept questions. Science, 323(5910), 122-sealed
   doi: 10.1126/science.1165919
   locator: >-
     Abstract: isomorphic question answered alone shows "peer discussion enhances understanding, even when none of the
@@ -346,7 +346,7 @@ entries:
   internal: false
   class: external-direct
   confidence: high
-  how_found: PREREGISTRATION.md l.122; J2-peers-teachers-help.md 2.2 (l.155-161); J1-multiagent-models.md l.490.
+  how_found: PREREGISTRATION.md l.122; J2-peers-teachers-help.md sealed (l.155-161); J1-multiagent-models.md l.490.
 
 - key: M1_switch_rw
   band: '.02-.12'
@@ -396,11 +396,11 @@ entries:
   how_found: PREREGISTRATION.md l.124, l.1859-1862; J1-multiagent-models.md 3.2 (l.213-221), l.492; targets.py TARGET_IN_DOUBT.
 
 - key: M3_wrong_hub
-  band: '+.10 to +.60'
+  band: 'sealed to sealed'
   citation: Becker, Brackbill & Centola 2017 (as M3_pairs).
   doi: 10.1073/pnas.1615978114
-  locator: 'Results, centralized networks with the hub on the wrong side: mean error +19%, median +32%.'
-  derivation: Judgement band spanning +19% and +32% with width. Same construct mismatch as M3_pairs.
+  locator: 'Results, centralized networks with the hub on the wrong side: mean error sealed, median sealed.'
+  derivation: Judgement band spanning sealed and sealed with width. Same construct mismatch as M3_pairs.
   internal: false
   class: external-judgement
   confidence: high
@@ -418,20 +418,20 @@ entries:
   how_found: as M3_pairs.
 
 - key: M4_downhill
-  band: '>= .60'
+  band: '>= sealed'
   citation: 'None for the size. Registered against van Rijsewijk, L., Dijkstra, J. K., Pattiselanno, K., Steglich, C.,
               & Veenstra, R. (2016). Who helps whom? Investigating the development of adolescent prosocial relationships.
               Developmental Psychology, 52(6), 894-908; and van Rijsewijk et al. (2018), PLOS ONE, 13(12).'
   doi: 10.1037/dev0000106; 10.1371/journal.pone.0208173
   locator: >-
-    No share of help ties from higher to lower achievers is reported in either paper (K16 1.1, 1.3, read FULL). The
+    No share of help ties from higher to lower achievers is reported in either paper (K16 sealed, sealed, read FULL). The
     only quantitative statement is 2016 Table 6 (selection: low-achieving askers prefer high-achieving helpers;
     achievement does not predict being named as a helper), on self-rated achievement.
-  derivation: No source figure; the >= .60 is a modelling assumption. Direction at most from 2016 Table 6.
+  derivation: No source figure; the >= sealed is a modelling assumption. Direction at most from 2016 Table sealed
   internal: true
   class: none
   confidence: high
-  how_found: PREREGISTRATION.md l.125; K16-target-sources.md 1.1-1.3 and "What 1.1-1.3 fix for M4"; targets.py STAT_IN_DOUBT['M4_downhill'].
+  how_found: PREREGISTRATION.md l.125; K16-target-sources.md sealed-sealed and "What sealed-sealed fix for M4"; targets.py STAT_IN_DOUBT['M4_downhill'].
 
 - key: M4_reciprocity
   band: '.30-.60'
@@ -456,10 +456,10 @@ entries:
     reviews/2026-10-31-target-corrections-review.md M1.
 
 - key: P1_share
-  band: '.85-1.05'
+  band: 'sealed-sealed'
   citation: 'Internal: a separate study (gstate.py) and a separate study (filter_recheck.py), on XES3G5M (TAL Education,
               https://github.com/ai4ed/XES3G5M), ASSISTments 2012-13 skill builders (cited as Feng, Heffernan & Koedinger
-              2009, User Modeling and User-Adapted Interaction 19(3), 243-266) and Eedi NeurIPS 2020.'
+              2009, User Modeling and User-Adapted Interaction 19(3), 243-266) and Eedi NeurIPS sealed'
   doi: 10.1007/s11257-009-9063-7 (ASSISTments citation); 10.48550/arXiv.2007.12061 (Eedi, DataCite); XES3G5M none
   locator: >-
     filter-recheck README row GS2 (C2g share of C2's cold-attempt gain); graph-state README "The short answer".
@@ -585,37 +585,37 @@ entries:
   how_found: as PS2_quit.
 
 - key: SL1_err
-  band: '.03-.12'
+  band: 'sealed-sealed'
   citation: 'None measured. Registered as "band by judgement around the convention; no empirical estimate in this programme"
               (BKT slip convention; a separate study). The convention: Corbett, A. T., & Anderson, J. R. (1995). Knowledge
               tracing: Modeling the acquisition of procedural knowledge. User Modeling and User-Adapted Interaction, 4(4),
-              253-278.'
+              253-sealed'
   doi: 10.1007/BF01099821
   locator: >-
-    Corbett & Anderson 1995: a parameter bound (slip < .10), LISP tutor, university students; not a measured rate.
-    Programme identifiability simulators chose slip values .05-.15.
+    Corbett & Anderson 1995: a parameter bound (slip < sealed), LISP tutor, university students; not a measured rate.
+    Programme identifiability simulators chose slip values sealed-sealed.
   derivation: No measurement; a modelling assumption (a bound is not a rate). Not a test.
   internal: true
   class: none
   confidence: high
-  how_found: PREREGISTRATION.md l.410; reviews/2026-11-01-p1-sl1-h1-target-review.md SL1; C-task.md 2.1; targets.py STAT_IN_DOUBT['SL1_err'].
+  how_found: PREREGISTRATION.md l.410; reviews/2026-11-01-p1-sl1-h1-target-review.md SL1; C-task.md sealed; targets.py STAT_IN_DOUBT['SL1_err'].
 
 - key: T1_pass_share
-  band: '>= .70'
+  band: '>= sealed'
   citation: >-
     Donner, Y., & Hardy, J. L. (2015). Piecewise power laws in individual learning curves. Psychonomic Bulletin &
-    Review, 22(5), 1308-1319.
+    Review, 22(5), 1308-sealed
   doi: 10.3758/s13423-015-0811-x
   locator: >-
-    Results: "within 50 exercises, the posttransition PL exceeded the pretransition PL in over 80% of the transitions"
+    Results: "within 50 exercises, the posttransition PL exceeded the pretransition PL in over sealed of the transitions"
     (25,280 curves, speeded online training tasks; scores include speed). Read FULL (PMC4577530).
   derivation: >-
-    One-sided below "over 80%" (judgement margin). Design note: the source's scores are speed-inclusive.
+    One-sided below "over sealed" (judgement margin). Design note: the source's scores are speed-inclusive.
   internal: false
   class: external-direct
   confidence: high
   how_found: >-
-    PREREGISTRATION.md l.82; I3-attachment-transitions.md 9.1 (l.294-302), P4 row (l.531);
+    PREREGISTRATION.md l.82; I3-attachment-transitions.md sealed (l.294-302), P4 row (l.531);
     reviews/2026-10-31-target-corrections-review.md M2; targets.py STAT_IN_DOUBT['T1_pass_share'].
 
 - key: P13_summer_loss

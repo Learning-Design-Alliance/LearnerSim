@@ -99,7 +99,7 @@ proportion for the same learners.
 recall. The in-world form predicts that it exceeds CR, and by less when the lures are attractive. Single-process with
 a lower threshold also predicts an excess, so **S3 does not separate the in-world form from single-process.**
 **Size.** This sinks no-familiarity if the corrected gap is ≥ .05. It sinks the in-world form, and single-process with
-it, if the gap is ≤ .01. **Target:** Breuer et al. 2023 reports d uncorrected for guessing (LA_diff), so it cannot be
+it, if the gap is ≤ [sealed]. **Target:** Breuer et al. 2023 reports d uncorrected for guessing (LA_diff), so it cannot be
 used as it stands. A per-study reanalysis, or a source that reports raw proportions, is needed. Birenbaum &
 Tatsuoka 1987 (K51 3.1, FULL), with options built from common errors, found MC 16.20 against OE 17.73, with the
 corrected gap ≤ 0. That is one between-groups sample with attractive lures, and it is consistent with the
@@ -131,7 +131,7 @@ corrected gap ≤ 0. That is one between-groups sample with attractive lures, an
 
 Checked 2026-11-06 by claude/unspecified, an independent checker with no part in drafting. Read: PLAYBOOK.md
 314–360; the `familiarity-recognition` record; K3 §1.1, §2.1, the synthesis, the proposed mechanism and the K3-a and
-K3-b rows; K51 §3.1; `targets.yaml` `LA_diff` (the Breuer basis lines); `world.py` (the constants at 565, familiarity
+K3-b rows; K51 §[sealed]; `targets.yaml` `LA_diff` (the Breuer basis lines); `world.py` (the constants at 565, familiarity
 init at 1024 and 2374, the answer-shown gain at 1834, FAM_HALF_X at 1353 and 1383); `response.py` `observed()`. No
 model output was opened and the simulator was not run.
 
@@ -166,7 +166,7 @@ derived. Four gaps remain:
 
 Checked and supported: Rodriguez 2003 "approaches unity" (K3 2.1, an abstract quote); Conway et al. 1991 (71% vs 32%
 via H2, K3-b); Yonelinas 2001 as the account and 2002 as a record only (K3 line 251); Breuer et al. 2023 (54% school,
-G_q at ages 6–10 −.46 and 11–14 −.45; `LA_diff` source basis); Birenbaum & Tatsuoka's totals; the coded form (MC
+G_q at ages 6–10 −[sealed] and 11–14 −[sealed]; `LA_diff` source basis); Birenbaum & Tatsuoka's totals; the coded form (MC
 P = c + (1 − c)(q + (1 − q)·FAM_REC·f·(1 − lure)); f initialised at θ/limit; FAM_G on an answer shown; FAM_HALF_X
 3.0). The ASSISTments `answer_type` and `bottom_hint` fields are stated as unchecked, and they remain so.
 

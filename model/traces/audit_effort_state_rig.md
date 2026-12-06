@@ -107,8 +107,8 @@ About 20 core-minutes. Real response time entered only through the cleaning mask
 - Rig 1: every cell of the trace's table matches rig1.json to the printed precision (means, seed SDs, mean CIs,
   strata, curve, lag 21).
 - Rig 2, recomputed from the six patterns JSONs (f1occ-hc500 and esr2-f1occ500-hl03, seeds 0-2; drift against the
-  seed-0 re-run 0.0 on 437 keys): 3 keys with |z| >= 3 (G2_partial, DF1_share_r, T1_dip_share); G2_partial -.142 to
-  -.101, 1.56 cand SDs inside -.09. Nit 1: the trace's "z 4.1" for G2_partial is shift / pooled SD. The pre-stated z
+  seed-0 re-run [sealed] on 437 keys): 3 keys with |z| >= 3 (G2_partial, DF1_share_r, T1_dip_share); G2_partial [sealed] to
+  [sealed], [sealed] cand SDs inside [sealed]. Nit 1: the trace's "z [sealed]" for G2_partial is shift / pooled SD. The pre-stated z
   (x sqrt(2/3)) is **5.0**, and DF1 is -5.9 and T1 7.0 on that scale. No verdict changes. Nit 2: "the 19 rows already
   out or in the margin for f1 stay where they were": TF_ratio leaves the margin list for cand, so 18 stay.
 
@@ -141,5 +141,5 @@ effort-persistence target:
 2. Rig 3's sealed runs may still be read for harm on the carried patterns. They cannot license adoption on this
    target until (1) has been done.
 3. Record corrections to and the trace: the target is one-sided (phi <= ~.18, phi 0 included); N1 failing below
-   the band is not a rejection; engagement alone reads about .49 (measured), not .36; G2_partial z is 5.0 by the
+   the band is not a rejection; engagement alone reads about [sealed] (measured), not [sealed]; G2_partial z is [sealed] by the
    rule's formula; 18, not 19, rows stay in the margin.

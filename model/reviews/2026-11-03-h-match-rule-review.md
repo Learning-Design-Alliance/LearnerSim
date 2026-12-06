@@ -28,7 +28,7 @@ Across ρ 0–.38 the last column runs .60–.86. Observed: 3 of 6 arm compariso
 - Miss, for a real shift toward the edge on the most fragile statistic: .31–.51 at 2 SD; ≈ 0 at 3 SD. A 1-SD shift is flagged ≤ .05 of the time.
 - Rule 3 on the same model cannot separate a 1-SD shift from the null (r6: .59 against .24).
 
-**Report only.** None of the four observed differences passes (b). The largest shifts are AT4_r −0.2, AT5 ordering ≤ 0.1 and G2_partial +1.2. r5's AT4 difference also came from the old .05–.20 band: h78's AT4_r is positive on all 5 seeds, so it passes r6's sign check.
+**Report only.** None of the four observed differences passes (b). The largest shifts are AT4_r −[sealed], AT5 ordering ≤ [sealed] and G2_partial [sealed]. r5's AT4 difference also came from the old [sealed]–[sealed] band: h78's AT4_r is positive on all 5 seeds, so it passes r6's sign check.
 
 **Rejected: excluding patterns the base passes on ≤ 3 of 5.** This removes r6's AT5 and G2 but not r5's AT4 (base 5/5, candidate .53). The fragility belongs to the candidate, not the base.
 

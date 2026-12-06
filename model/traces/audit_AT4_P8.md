@@ -10,10 +10,10 @@ run of the main world on seeds 0 and 1, one core). Nothing was tuned, and no sco
 Script: `traces/audit_AT4_P8.py` (`--planted`, `--spent`, `--world <arm> --seed <s>`); light-run outputs
 `traces/audit_AT4_P8/{base,v8h}-seed{0,1}.json`. The light run steps the main world the way `patterns.main` changes `w`
 (school days, the summer decay) and measures the instruments on branches with their own streams. It is not a scored
-run. Its P8_pre_post (base .895/.900, v8h .824/.836 on seeds 0/1) matches the scored runs (.900/.908, .831/.830).
+run. Its P8_pre_post (base .895/[sealed], v8h .824/[sealed] on seeds 0/1) matches the scored runs (.900/[sealed], .831/.830).
 
-The misses (stage A, pooled seeds 0-4): AT4_r .061 (per seed .062 .029 .058 .084 .072; base .098) against the
-re-derived [.16, .23]. P8_pre_post .830 (.831 .830 .829 .829 .830; base .905, also out of band, high) against [.85, .89].
+The misses (stage A, pooled seeds 0-4): AT4_r [sealed] (per seed [sealed] [sealed] [sealed] [sealed] [sealed]; base [sealed]) against the
+re-derived [[sealed], [sealed]]. P8_pre_post [sealed] ([sealed] [sealed] [sealed] [sealed] [sealed]; base [sealed], also out of band, high) against [[sealed], .89].
 
 ## Level 1: target
 
@@ -22,7 +22,7 @@ constructs, age and instrument type, the same contrast and time structure, and t
 Any difference must be converted by a stated rule, or declared and kept out of the counted tests. A band copied from
 a source interval is only as good as that match.
 
-**AT4_r: a miss at level 1.** The band does not size the harness estimand.
+**AT4_r: a miss at level [sealed]** The band does not size the harness estimand.
 - Constructs and age match. Sisk et al. 2018, MA1, children stratum: r .19 [.16, .23], self-reported mindset with
   achievement (mixed measures: grades, exams, standardised tests). The harness is r(mindset, maths test), ages 8.5-10.5.
 - **The contrast and time structure do not match.** Sisk's r is a mostly concurrent, cross-sectional level r. It
@@ -47,7 +47,7 @@ a source interval is only as good as that match.
   estimand; sign check only". The band task (`band_task.note`) addressed only disattenuation and copied the
   interval. **The band re-derivation transplanted an interval onto an estimand its source does not measure.**
 - **Fix (staged in `targets.STAGED_AUDIT_AT4P8`, not applied; the decision is the main session's, because and
-  set roles).** AT4_r leaves the counted tests on [.16, .23] and returns to its sign band (0, inf) as a fit band.
+  set roles).** AT4_r leaves the counted tests on [[sealed], [sealed]] and returns to its sign band (0, inf) as a fit band.
   It can become a test only through one of these:
   - (a) a design-matched source: a prospective, prior-controlled mindset-to-achievement association in children, with
     its interval mapped by a blind agent;
@@ -107,7 +107,7 @@ noted at level 1.
 - **Fix (staged, not applied).** `patterns.HARNESS_P8REL` (default 0; byte-identical off) adds `P8_rel_pre`,
   `P8_rel_post` (`patterns.parallel_rel`: two fresh forms in one sitting on a branch with its own stream
   [seed, 9960/9961, at], so the run's draws are unchanged) and `P8_pre_post_dis`. In
-  `targets.STAGED_AUDIT_AT4P8`, P8 reads `P8_pre_post_dis` on [.85/.98, .89/.95]. That band is a conversion of a firm
+  `targets.STAGED_AUDIT_AT4P8`, P8 reads `P8_pre_post_dis` on [.85/[sealed], .89/[sealed]]. That band is a conversion of a firm
   band (a mapping decision). Under PLAYBOOK §4.4 a blind agent confirms it before it applies. It is not chosen to
   rescue the candidate, because under it both arms fail, high.
 
@@ -123,8 +123,8 @@ the scorer's printed margin from unrounded values.
   read .910 and .910. The disattenuated value reads .901.
 
 The scorer's margins reproduce:
-- AT4_r: (.061 − .16)/.021 ≈ −4.7 SD (printed −4.79).
-- P8_pre_post: (.830 − .85)/SD .00074 ≈ −27 SD (printed −27.15). The 0.001 SD across seeds is the reason a .02 miss
+- AT4_r: ([sealed] − [sealed])/[sealed] ≈ −[sealed] SD (printed −[sealed]).
+- P8_pre_post: ([sealed] − [sealed])/SD [sealed] ≈ −27 SD (printed −[sealed]). The [sealed] SD across seeds is the reason a .02 miss
   reads as −27 SD.
 
 The band [.16, .23] is the printed CI, unconverted and copied faithfully. Its problem is the estimand (level 1),

@@ -11,7 +11,7 @@ The memory pass followed the session's repo-memory settings (not in this reposit
 "EQUATION AUDIT", "Chunking, repo-memory input"). Additions:
 - **No chunk ablation exists.** `consolidate.py` ABLATIONS (l.27–48) has none, and no file outside world.py and the
   versions mentions `no_chunks`. The only runs that move a chunk constant are the sensitivity map (out/SENSITIVITY.md):
-  CHUNK_LEVEL×0.5 → T1_pass_share .445 → .580 (l.13); PROF0×0.5 → P10_var_ratio 1.02 → 1.10 (l.21);
+  CHUNK_LEVEL×[sealed] → T1_pass_share [sealed] → [sealed] (l.13); PROF0×[sealed] → P10_var_ratio [sealed] → [sealed] (l.21);
   PROF_RATE×0.5 → P2_achievement .829 → .799 (l.9), so chunking reaches the general factor; and
   out/NWH-CORRECTION.md l.161–162 (DISC_H0 ×0.5 / ×1.5 move one NW row).
 - **Every pattern that tests chunking is already triaged as a target or readout problem, not a model miss**
@@ -84,21 +84,21 @@ Pattern statistics, base → `use` (bands from patterns.py):
 
 | | base | `use` | band |
 |---|---:|---:|---|
-| P4_novice | .189 | .449 | .20–.90 |
-| P4_expert | −.013 | +.094 | −.80 to −.10 |
-| P10_spurt | −.001 | .017 | > .05 |
-| P10_var_ratio | .986 | 1.029 | ≥ 1.15 |
+| P4_novice | [sealed] | [sealed] | [sealed]–[sealed] |
+| P4_expert | −[sealed] | [sealed] | −[sealed] to −[sealed] |
+| P10_spurt | −[sealed] | [sealed] | > [sealed] |
+| P10_var_ratio | [sealed] | [sealed] | ≥ [sealed] |
 | T1_dip_share | .329 | .360 | .60–.90 |
-| T1_pass_share | .445 | .354 | ≥ .70 |
-| D1_trap / D1_interactivity | .149 / .424 | .152 / .418 | .10–.40 / 0–.15 |
-| LF_rt | −.180 | −.164 | ≤ −.10 |
+| T1_pass_share | [sealed] | [sealed] | ≥ [sealed] |
+| D1_trap / D1_interactivity | [sealed] / [sealed] | [sealed] / [sealed] | [sealed]–[sealed] / 0–[sealed] |
+| LF_rt | −[sealed] | −[sealed] | ≤ −[sealed] |
 
 The defect matters most for **P4**: novices' benefit from assistance rises and experts' harm disappears (the
 expert-reversal arm moves the wrong way). The mechanism is visible in the code: an expert on the chunked route has no
 unautomated elements for assistance to remove (l.1385) and loses half the practice on automated components (l.1573),
 so P4's expert harm runs largely through the chunk route; fewer formed chunks by day 270 means less expert harm. Each
 P4 tercile × arm cell holds about 100 learners (SE of d ≈ .14), so the novice shift (+.26) is about 1.8 SE and the
-expert shift (+.11) under 1 SE on one seed; P4_novice is not even monotone across arms (`no_chunks` gives .091), so
+expert shift ([sealed]) under 1 SE on one seed; P4_novice is not even monotone across arms (`no_chunks` gives [sealed]), so
 only the expert direction is read from these runs. P10 and T1 move inside noise and stay far outside their bands, as
 FAILING-TRIAGE predicts for readouts that cannot see the mechanism. D1 does not move (its regressor is item size).
 LF moves slightly through θ (short items only) and still passes.
@@ -118,7 +118,7 @@ paths model the same claim differently. Further:
 
 Effect: rich_score is read only by `p5_p6_rich` (patterns.py l.1800–1809): P5 and P6, not P10, T1, P4, D1 or LF.
 Measured on seed 0's year-end world (two branches of one world, so identical draws apart from the contraction):
-P5_rich_pt .474 → .466 (band .45–.85), P6_support .488 → .476 (built in). Rich tasks draw three components from one
+P5_rich_pt [sealed] → [sealed] (band [sealed]–[sealed]), P6_support [sealed] → [sealed] (built in). Rich tasks draw three components from one
 domain and two from another, so a whole chunked hyperedge is rarely inside a task and only 10% of learner-edges are
 formed; the defect is real and nearly inert today. It becomes material if rich tasks are redesigned around hyperedges
 or formed chunks become common.
@@ -176,12 +176,12 @@ for the takeover's length (~50–60 opportunities) is not matched by the code's 
 **Patterns that depend on it.** P10 (spurt, 0/5), T1 (dip, 0/5), D1 (interactivity, 0/5), P4 (expertise reversal on
 the science (3,4) edge, 0/5), P5 and P6 (rich tasks); LF reads short items only and touches chunking only through θ.
 P2_achievement moves with PROF_RATE (SENSITIVITY.md l.9), so chunking feeds the general factor through practice gains.
-Under `no_chunks` (seed 0, §5): P4_expert −.013 → **+.364** (assistance helps experts) and P4_novice .189 → .091;
+Under `no_chunks` (seed 0, §5): P4_expert −[sealed] → **[sealed]** (assistance helps experts) and P4_novice [sealed] → [sealed];
 P10 and T1 have no events; D1 .424 → .421; LF −.180 → −.158; P5 .474 → .476. So the model's expertise-reversal
 direction in P4 is carried entirely by the chunked route, and nothing else registered depends on chunking.
 
 **P4 is a guard, not evidence.** The route is defined with no unautomated elements and assistance removes only
-unautomated ones, so P4's expert reversal is built by that definition (`no_chunks`: P4_expert +.364). It is cognitive
+unautomated ones, so P4's expert reversal is built by that definition (`no_chunks`: P4_expert [sealed]). It is cognitive
 load theory's redundancy account in kind, but its size is set by unsourced constants; a P4 pass may never be cited as
 evidence that chunks form.
 
@@ -321,8 +321,8 @@ ablation. P10 and T1 then return NaN (no events) and must be read as "not comput
 consolidate's report should list them as such. A second arm, `chunks_instant` (`PK0=1.0,PROF0=1.0`), isolates the
 transition from the contraction: chunks still form, but there is no mixture and no accuracy dip.
 Seed 0 (real world.py, `OVERRIDE=DISC_H0=0.0`): no learner-edge discovered; worked-route composite accuracy .273
-(base .233); P4_novice .091, P4_expert +.364; P10 and T1 NaN (0 events); D1_interactivity .421; LF_rt −.158;
-P5_rich_pt .476, P6 .489. P4 is the one pattern chunking carries.
+(base [sealed]); P4_novice [sealed], P4_expert [sealed]; P10 and T1 NaN (0 events); D1_interactivity [sealed]; LF_rt −[sealed];
+P5_rich_pt [sealed], P6 [sealed]. P4 is the one pattern chunking carries.
 
 ## 6. Cross-model adversary on these drafts
 
@@ -331,7 +331,7 @@ and what changed:
 
 1. **P4's dependence on chunks is bookkeeping, not evidence of chunk formation.** Accepted. The chunked route is
    *defined* with no unautomated elements (l.1328–29), and assistance only removes unautomated elements (l.1385) and
-   halves practice on automated ones (l.1573), so `no_chunks` flipping P4_expert to +.364 shows the reversal is built
+   halves practice on automated ones (l.1573), so `no_chunks` flipping P4_expert to [sealed] shows the reversal is built
    by that definition. Cognitive load theory's account of expertise reversal (redundancy for learners who hold a schema)
    is the same mechanism in kind, so the design is not arbitrary, but its size is set by unsourced constants. Added to
    §3: P4 is a guard on this mechanism, never evidence that chunks form. The ablation's trajectories diverge after the
@@ -368,7 +368,7 @@ evidence list in §4.ii.
   (noise-level patterns).
 - **Largest moves:**
   - P10 and T1 lose all their events (they become "not computable");
-  - P1_gain_1101b .029 → .024 (−4.5 SD; P1 still passes);
+  - P1_gain_1101b [sealed] → [sealed] (−[sealed] SD; P1 still passes);
   - small moves in RG_rate, EE1 and P8_pre_gain.
 - **P4 on the r5 stack has no expertise reversal even with chunks:** novice .297, expert .340; without chunks .258 and
   .274. The lead's finding that "the reversal comes entirely from chunks" came from a base-model trace (N 500, seed 0).

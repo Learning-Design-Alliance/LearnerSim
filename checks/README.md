@@ -25,7 +25,9 @@ RULE and TARGETS skip any listed as a fast target and print how many they skippe
 verdict alone. `tools/check_sealed_values.py` (CI) refuses any new held-out name within 80 characters of a number, and
 any held-out key holding a number in JSON or YAML, against the hits that predate it (`sealed-baseline.json`); it
 prints the path, the lines and the name, never the value. A new held-out set replaces `sealed-keys.json`; then
-`python3 tools/seal_reference.py` drops its keys from the fast tier's files.
+`python3 tools/seal_reference.py` drops its keys from the fast tier's files. Held-out bands, target values and registry records are not stored here
+(D0068): `model/sealed_bands.py` reads them from the private file named by `LEARNERSIM_SEALED_BANDS`, and without it
+a check on a held-out band reads `sealed`. `tools/seal_bands.py --check` (CI) refuses any that comes back.
 
 Everything the fast tier reads is development evidence: the fast world is small, one seed, and its targets are the
 ones it passes on the reference. A nightly full run and sealed validation are separate (not built yet).

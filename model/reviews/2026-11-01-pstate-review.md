@@ -27,7 +27,7 @@ anything for seeds ≥ 32. No model was run, so checks.py was read but not re-ru
   - The base arm reproduces the W1b carried list (24 rows) and KP-c's base values (.744, 3.42) quoted in the c4f review.
 - **Symmetry.** I compared all 357 numeric keys across arms. 48 moved, all of them harness reads, and no main-world key
   moved. Every registered direction held:
-  - KP-b unchanged (lemma); KP-c falls; EE1_top_over_bottom −.008; RF1_d .085 → .056.
+  - KP-b unchanged (lemma); KP-c falls; EE1_top_over_bottom −[sealed]; RF1_d [sealed] → [sealed].
   - HC1, KP-g, TK, KPa_diff and EE2 within noise.
   - The largest unlisted move is PS4_other (−1.7 base SD, a report key).
   - M2's 4 → 3 is seed noise: the paired difference has SD .023, seeds flip both ways (1 and 3 lose, 2 gains), and M2

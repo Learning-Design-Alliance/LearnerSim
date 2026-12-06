@@ -30,7 +30,7 @@ AT1_d:
     locator: "Mezulis et al. 2004 abstract (PubMed 15367078)"
     read_level: ABSTRACT
   estimand.observed_or_latent:
-    value: "not established: the abstract does not say whether the mean d (0.96) is corrected for unreliability. Full text not read."
+    value: "not established: the abstract does not say whether the mean d (sealed) is corrected for unreliability. Full text not read."
     locator: "Mezulis et al. 2004 abstract (PubMed 15367078)"
     read_level: ABSTRACT
   harness.mismatches[4].source:
@@ -38,15 +38,15 @@ AT1_d:
     locator: "Mezulis et al. 2004 abstract (PubMed 15367078)"
     read_level: ABSTRACT
     code_check:
-      value: "Harness side confirmed. AT1_d is computed from w.attr_counts (counted attribution categories, no measurement error), weights [2.0, 1.0, 0.5] for ability/effort/external, among learners with more than 5 failures and more than 5 successes, as (mean success composite - mean failure composite) / sqrt((var_s + var_f)/2), ddof=1, i.e. an unpaired d. Cumulative over the run."
+      value: "Harness side confirmed. AT1_d is computed from w.attr_counts (counted attribution categories, no measurement error), weights [sealed, sealed, sealed] for ability/effort/external, among learners with more than 5 failures and more than 5 successes, as (mean success composite - mean failure composite) / sqrt((var_s + var_f)/2), ddof=1, i.e. an unpaired d. Cumulative over the run."
       locator: "patterns.py v6b_end, lines 1210-1218"
       read_level: CODE
   still_open: "All five fields need the Mezulis 2004 full text (Method, coding of effect sizes; whether d was corrected). Needed article: Mezulis, Abramson, Hyde & Hankin (2004), Psychol Bull 130(5) 711-747, doi:10.1037/0033-2909.130.5.711."
 
 AT3_beta:
   estimand.timing_lag:
-    value: "not reported in source. The meta-analysis codes no time lag between the implicit-theory measure and the expectations measure. The only design coding is 'method of assessment: 0 = naturally occurring, 1 = experimental induced'. 73% of studies assessed implicit theories as an individual difference. Appendix A gives no timing column (Author, Year, Published, Sample, N, Nationality, Independent variable, Dependent variable, r)."
-    locator: "Burnette et al. 2013 (version of record): p. 666 (moderators: domain; naturally assessed vs experimentally induced); p. 667 ('Most (73%) of the included studies assessed implicit theories as an individual difference variable'); p. 672 'Study Characteristic Moderation Analyses'; Appendices A-B column headers"
+    value: "not reported in source. The meta-analysis codes no time lag between the implicit-theory measure and the expectations measure. The only design coding is 'method of assessment: 0 = naturally occurring, 1 = experimental induced'. sealed of studies assessed implicit theories as an individual difference. Appendix A gives no timing column (Author, Year, Published, Sample, N, Nationality, Independent variable, Dependent variable, r)."
+    locator: "Burnette et al. 2013 (version of record): p. 666 (moderators: domain; naturally assessed vs experimentally induced); p. 667 ('Most (sealed) of the included studies assessed implicit theories as an individual difference variable'); p. 672 'Study Characteristic Moderation Analyses'; Appendices A-B column headers"
     read_level: FULL
 
 AT3_quit:
@@ -65,10 +65,10 @@ AT3_quit:
 
 AT5_d:
   estimand.reliability:
-    value: "not reported in source. Sisk: no reliability is reported or used for the achievement outcomes (GPA, course grades, exams, standardised tests). The only reliability discussed is for the mind-set measure (assumed .80 for a Meta-analysis 1 correction; effect sizes not corrected because 'very few studies ... reported a reliability estimate for mind-set'). Yeager main text: GPA is core-course GPA 'obtained from administrative data'. No reliability is given, and course-to-subject coding was done independently by MDRC (SI section 12, not read)."
+    value: "not reported in source. Sisk: no reliability is reported or used for the achievement outcomes (GPA, course grades, exams, standardised tests). The only reliability discussed is for the mind-set measure (assumed sealed for a Meta-analysis 1 correction; effect sizes not corrected because 'very few studies ... reported a reliability estimate for mind-set'). Yeager main text: GPA is core-course GPA 'obtained from administrative data'. No reliability is given, and course-to-subject coding was done independently by MDRC (SI section 12, not read)."
     locator: "Sisk et al. 2018 p. 554 (Meta-analysis 1 results, reliability passage); no other reliability mention in the article (full-text search). Yeager et al. 2019 main text (PMC6786290), 'Defining the primary outcome and student subgroup'. Supplementary Information not read."
     read_level: FULL
-    note: "Sisk read FULL here (previously SECONDARY via K4 4.1). Yeager main text FULL; SI unread, so Yeager is 'not reported in main text'."
+    note: "Sisk read FULL here (previously SECONDARY via K4 sealed). Yeager main text FULL; SI unread, so Yeager is 'not reported in main text'."
 
 B1_test:
   estimand.reliability:
@@ -78,7 +78,7 @@ B1_test:
 
 G3_pap:
   estimand.reliability:
-    value: "not reported in source. No reliability is given for the questionnaire items. H1 uses two single multiple-choice items (Cognitive Tutor Study One, adapted from Mueller & Dweck 1998) and five single Likert items (ASSISTments), correlated item by item. No reliability number is given for the gaming detectors either. The Cognitive Tutor detector (Latent Response Model) is described only as 'significantly better than chance' at telling gamers from non-gamers, citing Baker 2005 and Baker et al. 2004/2006. The ASSISTments model is a knowledge-engineered hint-abuse and guess-and-check rule set (Walonoski & Heffernan 2006b), with no validity figure."
+    value: "not reported in source. No reliability is given for the questionnaire items. H1 uses two single multiple-choice items (Cognitive Tutor Study One, adapted from Mueller & Dweck 1998) and five single Likert items (ASSISTments), correlated item by item. No reliability number is given for the gaming detectors either. The Cognitive Tutor detector (Latent Response Model) is described only as 'significantly better than chance' at telling gamers from non-gamers, citing Baker 2005 and Baker et al. 2004/sealed The ASSISTments model is a knowledge-engineered hint-abuse and guess-and-check rule set (Walonoski & Heffernan 2006b), with no validity figure."
     locator: "Baker et al. 2008 pp. 200-201 (CT detector; questionnaire), p. 206 (ASSISTments model; 22 Likert items, 1-5), pp. 207-208 (H1 results)"
     read_level: FULL
   estimand.timing_lag:
@@ -93,10 +93,10 @@ G3_pap:
 G4_map:
   estimand.timing_lag:
     value: "Concurrent (cross-sectional) for every effect size. 29 of 33 studies were correlational cross-sectional and 3 experimental cross-sectional. The one longitudinal study (Anderman & Midgley 2004) contributed only its cross-sectional correlations at its three time points, treated as dependent. No lagged estimate enters the summary r."
-    locator: "Fritz et al. 2023 p. 14 ('With the exception of one study (Anderman & Midgley, 2004; study ID 3), all studies used cross-sectional study designs ... we extracted the cross-sectional correlations'); Table 3 p. 17 (Study design: correlational cross-sectional 29 / 87.88%, experimental cross-sectional 3 / 9.09%, correlational longitudinal 1 / 3.03%); Table 2 note p. 9"
+    locator: "Fritz et al. 2023 p. 14 ('With the exception of one study (Anderman & Midgley, 2004; study ID 3), all studies used cross-sectional study designs ... we extracted the cross-sectional correlations'); Table 3 p. 17 (Study design: correlational cross-sectional 29 / sealed, experimental cross-sectional 3 / sealed, correlational longitudinal 1 / sealed); Table 2 note p. 9"
     read_level: FULL
     code_check:
-      value: "Harness side: harvest is the year-2 maths share of attempts with behav == 3. The MAP goal is read at end of run. The goal is a state at the end of the window and harvesting is accumulated over year 2, which is not a single-occasion cross-sectional measure. Proposed timing mismatch, not written to targets.yaml."
+      value: "Harness side: harvest is the year-2 maths share of attempts with behav == sealed The MAP goal is read at end of run. The goal is a state at the end of the window and harvesting is accumulated over year 2, which is not a single-occasion cross-sectional measure. Proposed timing mismatch, not written to targets.yaml."
       locator: "patterns.py v5b_patterns lines 605-611, 624"
       read_level: CODE
 
@@ -110,7 +110,7 @@ G4_skip:
     locator: "Schwinger et al. 2014 abstract"
     read_level: ABSTRACT
   estimand.observed_or_latent:
-    value: "not established: the abstract does not say whether r = -.23 is corrected for unreliability. (Scale reliability is tested as a moderator, which does not by itself settle correction.) Full text not read."
+    value: "not established: the abstract does not say whether r = sealed is corrected for unreliability. (Scale reliability is tested as a moderator, which does not by itself settle correction.) Full text not read."
     locator: "Schwinger et al. 2014 abstract"
     read_level: ABSTRACT
   harness.mismatches[2].source:

@@ -3,7 +3,7 @@
 History matching never put it in band: band .15–.35, base .612, observed .423–.759 over 360 runs (out/HISTORY.md:39). Compatibility analysis set it aside against LB_ratio (:52).
 
 ## 1. Target
-- Band: patterns.py:62 (`NWa_r` .15–.35).
+- Band: patterns.py:62 (`NWa_r` [sealed]–[sealed]).
 - Registered: [PREREGISTRATION.md](../../PREREGISTRATION.md):271 (v6d), "r(capacity, number of distinct acceptable solutions found on open wicked tasks)". Re-registered unchanged with v7g (:464).
 - Sources: K2-creativity-novelty-wicked.md:105-112, :333.
   - Kim 2005: 447 r from 21 studies, N = 45,880. r = .174 between an intelligence test score and creativity/divergent-thinking (DT) measures, uncorrected.
@@ -46,7 +46,7 @@ The design matches closely enough. **The gap is not in the target or the harness
 - README.md:1151 already flags "generation rate is not a learner property".
 
 ## 5. Bearing on the clashes
-- Across the runs, NWa_r correlates −.67 with M1_asymmetry and +.65 with M4_reciprocity. Those links run through shared knowledge constants, not design.
+- Across the runs, NWa_r correlates −[sealed] with M1_asymmetry and [sealed] with M4_reciprocity. Those links run through shared knowledge constants, not design.
 - The LB_ratio clash (out/HISTORY.md:52) was assessed without GEN_B free. It should be re-assessed with GEN_B in the box.
 
 ## Verdict: UNCLEAR, leaning not structural

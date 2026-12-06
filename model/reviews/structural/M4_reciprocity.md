@@ -26,7 +26,7 @@ Checked on a small world (N = 500, seed 0, one year with the summer decay; stdou
 
 Sensitivity agrees: the only moves that lower reciprocity cut the volume of help events (HELP_PROP×0.5 → .890, PEER_SHARE×0.5 → .888; out/SENSITIVITY.md:25). HELP_PROP is in the history box (out/HISTORY.md:3); PEER_SHARE is not.
 
-## 4. Bearing on M4_downhill and the M1_asymmetry clash
+## [sealed] Bearing on M4_downhill and the M1_asymmetry clash
 - At the tie level, downhill can be at most 1 − r/2, because a mutual pair contributes one downhill arc and one uphill arc. Over the 360 runs, M4_downhill sits exactly on that ceiling (max excess 0), and corr(reciprocity, downhill) = −.98. At r = .94 the ceiling is .53.
 - Help events do flow downhill: event-weighted, the share is .712. Under the nomination-like re-tyings, downhill is .64 (top 2) and .70 (≥ 10 events), with density .07–.08 and isolates .044–.066. That puts **all four M4 statistics in band at base constants.**
 - So "M4_downhill vs M1_asymmetry" (out/HISTORY.md:52) is the reciprocity ceiling showing through another statistic. Pushing constants to escape that ceiling is what clashed with M1. Over the runs, downhill and asymmetry correlate +.48. Under a corrected harness, downhill needs no constant moved, and the clash should be re-assessed; it likely dissolves.

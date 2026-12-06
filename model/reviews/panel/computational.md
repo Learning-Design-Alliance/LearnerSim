@@ -7,18 +7,18 @@ G1_pav, G4_skip, D1_interactivity and P5_rich_pt produced by code or arithmetic 
 
 Across the 360 history-matching runs (`history.load`), all eight correlate |r| = .72–.99 with each other and
 |r| = .84–.98 with SIG_routine (mean routine test score at year end). A quadratic in LB_recall alone explains
-R² = .95 (KPb_strong), .96 (KPb_weak_e), .94 (LB_ratio), .83 (G1_map), .73 (G4_skip), .75 (D1), .69 (G1_pav),
+R² = [sealed] (KPb_strong), [sealed] (KPb_weak_e), [sealed] (LB_ratio), [sealed] (G1_map), [sealed] (G4_skip), [sealed] (D1), [sealed] (G1_pav),
 .66 (P5). Mapping each band through a quadratic fit on SIG_routine (base .344; runs span .12–.70):
 
 | Statistic | In band only when SIG_routine is | Residual SD around the curve |
 |---|---|---|
 | KPb_strong | ≥ .55 | .030 |
 | KPb_weak_e | .47–.67 | .025 |
-| D1_interactivity | ≥ .37 | .030 |
-| G4_skip | ≤ .35 | .038 |
-| P5_rich_pt | ≤ .30 | .053 |
+| D1_interactivity | ≥ [sealed] | [sealed] |
+| G4_skip | ≤ [sealed] | [sealed] |
+| P5_rich_pt | ≤ [sealed] | [sealed] |
 | LB_ratio | ≤ .28 | .087 |
-| G1_map | ≤ .23 | .027 |
+| G1_map | ≤ [sealed] | [sealed] |
 | G1_pav | ≤ .16 | .051 |
 
 The intervals are disjoint. The scatter around the curve is too small to bridge the gap, so the clash is a
@@ -42,7 +42,7 @@ guess-uncorrected recognition is a question for the target lens (I could not che
 - history.py:385–388: the share of ‖need‖² outside the span is .34. A random vector would give 12/32 = .375 (or
   .47 ± .14 with the same 16-statistic support). So "outside the span" is chance-level: it reflects 32 > 20.
 - `need` pins passing statistics at exactly 0 (history.py:385) when they may move anywhere inside their band
-  (18% of perp² is on them, e.g. H1_top, P13, LF_rt). I re-solved with interval targets on the same J0. Without
+  ([sealed] of perp² is on them, e.g. H1_top, P13, LF_rt). I re-solved with interval targets on the same J0. Without
   limits on the constants, the residual drops from 20.3 to **5.3 SD**, but only with log-moves of ~10. Confined to
   the 0.5–1.5× box it is **22.5 SD**. Read correctly: the move is mostly in the span but needs constants far outside
   the box, which is section 1's attainment gap again.
@@ -50,7 +50,7 @@ guess-uncorrected recognition is a question for the target lens (I could not che
   this always returns that direction's largest loadings. The failing gradients' first singular value is 53, next
   19.9, and the first direction loads AUTOMATED .51, G_PRACTICE .45, MC_SHARE .38, FLOOR_FRAC .36. That is why the
   same three constants appear for every pair. With that direction removed, the clashes remain for KPb–LB (−.87),
-  G1_map–KPb (−.81) and G4–KPb (−.72), but weaken for D1–G1_map (−.45) and KPb–P5 (−.41).
+  G1_map–KPb (−[sealed]) and G4–KPb (−[sealed]), but weaken for D1–G1_map (−[sealed]) and KPb–P5 (−[sealed]).
 
 The conclusion "not jointly reachable in this box" survives. The stated reason ("a direction the constants
 lack") does not; the reason is the disjoint attainment requirements.
@@ -63,10 +63,10 @@ confusion branch does distinguish formats (world.py:1818, `0.25 if fmt == "mc" e
 (`0.25 if fmt == "mc" else 0.0`); the patch consumes no random numbers. Seed 0 at N = 500, unpatched, matched the
 stored wt500-base exactly. The patched run's shifts, in seed SDs:
 LB_ratio 1.762 → 1.867 (+1.8; LB_recall .304 → .287), G1_pav −.403 → −.426 (−0.7, worse),
-G4_skip −.375 → −.387 (−0.4, worse), G1_map +0.3 (worse). KPb, D1 and P5 are unchanged (their harnesses don't
+G4_skip −[sealed] → −[sealed] (−[sealed], worse), G1_map [sealed] (worse). KPb, D1 and P5 are unchanged (their harnesses don't
 use test_score). Elsewhere: **P2_achievement .830 → .788, now inside .55–.80** (−3.3 SD: the floor put a shared
-disengagement factor into both the maths and verbal post tests), TF_ratio 1.55 → 1.75, TG_ratio 2.20 → 2.72,
-LA_diff +0.7. The practice floor at world.py:1177 has the same issue for CR practice items; I did not test it.
+disengagement factor into both the maths and verbal post tests), TF_ratio [sealed] → [sealed], TG_ratio [sealed] → [sealed],
+LA_diff [sealed]. The practice floor at world.py:1177 has the same issue for CR practice items; I did not test it.
 The fix helps LB and P2 but does not resolve the clash: LB stays < 2 and the G1/G4 statistics move slightly away.
 
 ## Also checked, nothing found
