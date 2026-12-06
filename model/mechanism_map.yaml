@@ -3248,17 +3248,17 @@ constants:
     - choose
   PRAC_SEL:
     owner: infra:curriculum
-    reason: 'the teacher's targeting of each practice item to a predicted success (D0057); 0 off, byte-identical (checks/test_prac_sel.py)'
+    reason: 'the teacher''s targeting of each practice item to a predicted success (D0057); 0 off, byte-identical (checks/test_prac_sel.py)'
     read_in:
     - short_item
   PRAC_P:
     owner: infra:curriculum
-    reason: 'PRAC_SEL's target predicted success (checks/test_prac_sel.py)'
+    reason: 'PRAC_SEL''s target predicted success (checks/test_prac_sel.py)'
     read_in:
     - short_item
   PRAC_NOISE:
     owner: infra:curriculum
-    reason: 'PRAC_SEL's noise on the teacher's estimate of ability (logit SD, own stream) (checks/test_prac_sel.py)'
+    reason: 'PRAC_SEL''s noise on the teacher''s estimate of ability (logit SD, own stream) (checks/test_prac_sel.py)'
     read_in:
     - short_item
   PRAC_M:
