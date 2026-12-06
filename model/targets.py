@@ -75,8 +75,21 @@ CORRECTED = {"P8_pre_post": (0.85, 0.89),
              # magnitude, not sign: the share of wrong learners who take a right answer offered without reasons, at most the
              # .40-.74 of errors children correct after labelled feedback (Metcalfe & Finn 2012); the sign band could not fail
              "M3_right_hub": (-0.75, -0.05),
-             # partial r with prior achievement controlled (Moroni et al. 2015, Tables 1-2, grade 5); were sign bands
-             "PH_intrusive": (-0.40, -0.10), "PH_supportive": (0.05, 0.35),
+             # partial r with prior achievement controlled (Moroni et al. 2015, Tables 1-2, grade 5); were sign bands.
+             # D0067 (reviews/2026-12-06-band-review-prediction-intervals.md): centred on the partial r with the reading
+             # test (Table 1), the code's outcome, and widened to a prediction interval (Table 2's SE, field tau^2 .01)
+             "PH_intrusive": (-0.47, -0.09), "PH_supportive": (0.05, 0.43),
+             # D0067: prediction intervals for "a study like these" (Higgins, Thompson & Spiegelhalter 2009), centred on
+             # the printed estimate. G1: Van Yperen, Blaga & Postmes 2014, Tables 3-5 education rows, tau^2 by
+             # DerSimonian-Laird from Appendix S3's education rows; G1_* share G1R_*'s source and band
+             "G1R_map": (-0.06, 0.31), "G1R_pap": (-0.11, 0.30), "G1R_pav": (-0.29, 0.02),
+             "G1_pap": (-0.11, 0.30), "G1_pav": (-0.29, 0.02),
+             # LD: Smith & Karpicke 2014, Table 10 (SA - MC d); LD_low pools Exps 1-3 (-.10), LD_high is Exp 4 (.40) and
+             # report-only below; one paper, so the field tau^2 for d (.04) is added
+             "LD_low": (-0.64, 0.44), "LD_high": (-0.21, 1.01),
+             # P2: Moller et al. 2009, Table 6 tests row (the code correlates two tests), E .95, PV .02 (the printed
+             # between-study variance), k 40 (Table 1); was centred on all measures
+             "P2_achievement": (0.58, 0.85),
              # two-sided: Ashman, Kalyuga & Sweller 2020 (Year 5) .70 problem-solving first against instruction first;
              # DeCaro & Rittle-Johnson 2012 (grades 2-4) no difference; was one-sided >= 1.8 (grade 8)
              "TG_ratio": (0.50, 2.60),
@@ -112,6 +125,8 @@ STAT_IN_DOUBT = {  # blind target review 2026-11-04 (reviews/2026-11-04-target-r
                  # D0045: AT2_r, KPa_diff, PS2_quit and PS2_share left this set with their on-context bands (CORRECTED);
                  # PS2 is read on its own corpus, ASSISTments 2015, by ps_shares.py
                  # D0046 (reviews/2026-12-04-band-review-context-rows.md): TG_ratio keeps D0044's band, reported only
+                 # D0067 (reviews/2026-12-06-band-review-prediction-intervals.md)
+                 "LD_high": "the sign rests on one experiment (Smith & Karpicke 2014, Exp. 4, d .40 [-.07, .87]) whose interval spans 0; its band is a prediction interval, reported only (D0067)",
                  "TG_ratio": "no on-age source shares the simulator's design (invention or problem-solving first against tell-and-practice, far transfer at ages 8-11): Ashman et al. (Year 5, problem-solving first .70) and DeCaro & Rittle-Johnson (grades 2-4, about 1) disagree and test other orderings; report-only (D0046)",
                  }
 
@@ -189,7 +204,7 @@ V8F_CALIB = {
     "V8E_r_P_value_within_a70": (.18, .29), "V8F_EY4_within_r": (.33, .77), "V8E6_VS6_within_ar": (.17, .76),
     "V8E_ach_to_value": (-.01, .15), "V8E2_r_sc_pre": (.27, .44), "V8E_r_value_pre": (.12, .30),  # re-stated 3 Nov 2026 (reviews/2026-11-03-g2-rvaluepre-blind-target-review.md): age 9.5, observed value vs a test; was (.06, .32); prospective, past verdicts stand. Scored on SCORED_ON's _gc4 key at (.168, .271) since 
    
-    "V8E5_effort_on_value_given_sc": (.20, .47), "V8E_r_effort_pre": (-.02, .22),
+    "V8E5_effort_on_value_given_sc": (.20, .47), "V8E_r_effort_pre": (-.13, .32),
     "V8F_TE1_r_effort_score": (.05, .30), "V8F_TE3_effort_given_sc": (.015, .21), "V8E4_PF2_value_direct": (-.07, .14)}
 # D0044 (reviews/2026-12-04-band-review-existing-rows.md): V8E_stab_value, V8E_ach_to_value, V8E5_effort_on_value_given_sc,
 # V8E_r_effort_pre and V8E4_PF2_value_direct re-derived on-age (Wigfield et al. 1997; Lichtenfeld et al. 2023;
@@ -199,16 +214,19 @@ V8F_CALIB = {
 # context, the union across contexts refused and named as the rival: V8E_stab_value on the latent on-age estimates
 # (Lichtenfeld et al. 2023; Paschke et al. 2025); V8E_ach_to_value on Lichtenfeld et al. 2023's test paths over one year
 # (Table S5); V8E_r_effort_pre on Putwain et al. 2019 (achievement measured before engagement).
+# D0067 (reviews/2026-12-06-band-review-prediction-intervals.md): V8E_r_effort_pre's T4 interval at its own n (433) with
+# the classroom design effect, and the field tau^2 .01 added to both readings (one study in a heterogeneous literature).
 # DC1_near and DC4_near_minus_far below are the bands as registered (Marsh et al. 2015, ages 14-15, year1.observed); the
 # r3-c3 scorers read them and re-score as registered. Scoring uses SCORED_ON's bands on year1.latent.
 # DC2_far is [-.15, +.10], sign contested (the blind band review of four targets (reviews/2026-11-25-blind-band-review-four.md), section 2): on-age far paths disagree in sign
 # (Schneider & Sparfeldt 2020 Table 3 mean -.10, Lohbeck 2019 Table 3 mean +.06); was Marsh et al. 2015's [-.15, -.03] at ages 14-15.
 V8F_SC_ROWS = {"DC1_near": (-.03, .10), "DC2_far": (-.15, .10), "DC2_gap": (.04, .22), "DC3_near_ratio": (-.05, .15),
                "DC3_far_ratio": (-.25, -.05), "DC4_near_minus_far": (.15, .55), "DV1_r_maths_verbal": (.15, .35),
-               "BF1_context": (-.30, -.12), "BF2_ratio": (-.90, -.45)}  # BF1: D0044 (Fang et al. 2018); BF2: D0046 (Guo et al. 2018, grade 4)
-V8F_RE_ROWS = {"RE1": (.12, .22), "RE4_coef": (.35, .65), "RE4_r": (.47, .80)}  # D0044: on-age (Wu et al. 2021 childhood
+               "BF1_context": (-.48, .10), "BF2_ratio": (-.90, -.45)}  # BF1: D0067, prediction interval (Fang et al. 2018, primary-school ESs of Table 1, DL tau^2); BF2: D0046 (Guo et al. 2018, grade 4)
+V8F_RE_ROWS = {"RE1": (-.06, .40), "RE4_coef": (.35, .65), "RE4_r": (.47, .80)}  # D0044: on-age (Wu et al. 2021 childhood
 # stratum; Weidinger, Steinmayr & Spinath 2019; Guay, Marsh & Boivin 2003; Wigfield et al. 1997). D0046: RE1 on Wu et al.
-# 2021's childhood stratum alone (a test, as the simulator reads); the teacher-judgement cells are dropped
+# 2021's childhood stratum alone (a test, as the simulator reads); the teacher-judgement cells are dropped. D0067: RE1 and
+# RE2 are prediction intervals about Wu's childhood estimates, tau^2 derived from the printed I^2 (reviews/2026-12-06-band-review-prediction-intervals.md)
 
 # (David, 20 Nov 2026; work queue row 33; reviews/2026-11-20-row33-bands.md): the band AND the readout these tuned
 # rows are scored on, superseding their entries in V8F_SC_ROWS (Marsh 2015 adolescent bands, year1.observed) and
@@ -230,7 +248,7 @@ SCORED_ON = {
                         "flag": "contested (Garon-Carrier .22 vs TIMSS 2023 Longitudinal .123 [.098, .168] at G4)"},
 }
 SCORED_FROM = {k: v["band"] for k, v in SCORED_ON.items()}  # key -> band, the view target_registry reads
-V8F_RE2 = (.03, .13)  # D0046: Wu et al. 2021 childhood stratum (tests); D0044's (.03, .20) from teacher judgements scaled to
+V8F_RE2 = (-.09, .21)  # D0067: prediction interval about Wu et al. 2021 childhood .06, tau^2 from I^2. D0046: Wu et al. 2021 childhood stratum (tests); D0044's (.03, .20) from teacher judgements scaled to
 # tests (Guay 2003, Weidinger 2019) is the rival, refused
 # Same estimand as P2_self_concept, so the same band (the blind band review of four targets, section 1).
 V8F_P2_SC = (.15, .60)

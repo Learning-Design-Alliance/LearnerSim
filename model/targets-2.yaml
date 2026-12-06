@@ -202,11 +202,11 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b2-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - 1.0e-09
-  - .inf
+  - -0.21
+  - 1.01
   band_from: targets.current
-  type: sign
-  type_basis: 'band shape: one-sided at zero'
+  type: constant
+  type_basis: 'band shape: a scalar band (D0067; was a sign band)'
   source:
     citation: Smith, M. A., & Karpicke, J. D. (2014). Retrieval practice with short-answer, multiple-choice, and hybrid tests.
       Memory, 22(7), 784-802.
@@ -226,6 +226,10 @@ entries:
       how_found: 'PREREGISTRATION.md l.182; K3-recall-recognition-transfer.md 3.1 (l.60-65), K3-d (l.241), Unverified
                    (last bullet).'
     citation_pointer_before: unspecified
+    band_review_2026_12_06:
+      citation: "Smith & Karpicke 2014, Table 10 (SA - MC, Experiment 4, d .40 [-.07, .87])"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "The sign rests on one experiment whose interval spans 0: no sign band. Prediction interval with the field tau^2 for d (.04), reported only (targets.STAT_IN_DOUBT)."
   wiki: {pending: ingest}
   estimand:
     population_age: 'Experiment 4: 144 Purdue University undergraduates (36 per condition; none in Experiments 1-3); age not
@@ -559,8 +563,8 @@ entries:
              under '
       at: '2026-11-10'
   band:
-  - -0.1
-  - 0.1
+  - -0.64
+  - 0.44
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -582,6 +586,10 @@ entries:
       confidence: high
       how_found: as LD_high.
     citation_pointer_before: unspecified
+    band_review_2026_12_06:
+      citation: "Smith & Karpicke 2014, Table 10 (SA - MC, Experiments 1-3)"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Pooled d of Exps 1-3 -.10 [-.47, .27] (Q .85 on 2 df); prediction interval with the field tau^2 for d (.04), one paper. Centred on the pooled estimate; was [-.10, .10] about 0, narrower than the source's own interval."
   wiki: {pending: ingest}
   estimand:
     population_age: 'Experiments 1-3: Purdue University undergraduates, native English speakers, N = 80 (16 per condition),
@@ -8442,7 +8450,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b3-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: r(maths test, verbal test) lies between .55 and .80.
+    text: r(maths test, verbal test) of one study lies in the prediction interval [.58, .85] (centre .74, tests; D0067; graded on the earlier band [.55, .80]).
     grade: hazy
     reconciled: 'two steps apart, or contested vs firm/soft: contested'
     band_adequacy: adequate
@@ -8537,8 +8545,8 @@ entries:
              under '
       at: '2026-11-10'
   band:
-  - 0.55
-  - 0.8
+  - 0.58
+  - 0.85
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -8555,6 +8563,10 @@ entries:
       citation: Moller et al. 2009, Tables 5-6
       review: model/reviews/2026-12-04-band-review-existing-rows.md
       note: band unchanged; the self-concept path belongs to P2_self_concept
+    band_review_2026_12_06:
+      citation: "Moller, Pohlmann, Koller & Marsh 2009, Table 6 (tests: E .95, PV .02, r .74 [.72, .76]) and Table 1 (tests k 40)"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Prediction interval on the tests stratum (the code correlates two tests): PV read as the between-study variance (checked: (PV + v)/k reproduces the printed CI), t on 38 df, centre .74. Was centred on all measures (.67)."
   wiki: {pending: ingest}
   estimand:
     population_age: pooled across ages
@@ -11983,8 +11995,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b3-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The partial r of intrusive parental involvement with achievement, prior achievement controlled, lies between -.40
-      and -.10.
+    text: The partial r of intrusive parental involvement with a reading test, prior achievement controlled, lies in the prediction interval [-.47, -.09] (centre -.30; D0067; graded on the earlier band [-.40, -.10]).
     grade: hazy
     band_adequacy: adequate
     role: report-only
@@ -11998,11 +12009,11 @@ entries:
       basis: "Moroni et al. 2015, Tables 1-2 (grade 5): partial r of intrusive homework help with achievement, prior achievement controlled, computed from Table 1; the two styles are nearly uncorrelated (r -.04)"
     pending: a second blind grade by a grader of another model family (PROCESS §47)
   band:
-  - -0.4
-  - -0.1
+  - -0.47
+  - -0.09
   band_from: targets.current
-  type: sign
-  type_basis: 'band shape: one-sided at zero'
+  type: constant
+  type_basis: 'band shape: a scalar band (D0067; was a sign band)'
   source:
     citation: Patall et al. 2008; Pomerantz et al. 2007 (PR l.125)
     locator: 'Pomerantz et al. 2007 pp. 381-384 ("Controlling Versus Autonomy-Supportive Involvement", Table 1 p. 382), p.
@@ -12026,6 +12037,10 @@ entries:
     band_review_2026_12_03:
       citation: Moroni et al. 2015, Tables 1-2 (partials computed from Table 1)
       review: model/reviews/2026-12-04-band-review-existing-rows.md
+    band_review_2026_12_06:
+      citation: "Moroni, Dumont, Trautwein, Niggli & Baeriswyl 2015, Table 1 (p. 423) and Table 2 (Model 3a)"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Centre -.30: partial r of intrusive help with the grade-6 reading test, grade-5 ELFE controlled (Table 1). Prediction interval: SE .04 (Table 2, Model 3a, clustered) and the field tau^2 .01 (one study). Was centred on -.27 (the grades column mixed in) and typed sign."
   wiki: {pending: ingest}
   estimand:
     population_age: pooled; grades 1–6 stratum +.06, middle school negative
@@ -12285,8 +12300,7 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b3-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The partial r of supportive parental involvement with achievement, prior achievement controlled, lies between +.05
-      and +.35.
+    text: The partial r of supportive parental involvement with a reading test, prior achievement controlled, lies in the prediction interval [.05, .43] (centre .25; D0067; graded on the earlier band [.05, .35]).
     grade: hazy
     band_adequacy: adequate
     role: report-only
@@ -12301,10 +12315,10 @@ entries:
     pending: a second blind grade by a grader of another model family (PROCESS §47)
   band:
   - 0.05
-  - 0.35
+  - 0.43
   band_from: targets.current
-  type: sign
-  type_basis: 'band shape: one-sided at zero'
+  type: constant
+  type_basis: 'band shape: a scalar band (D0067; was a sign band)'
   source:
     citation: Patall et al. 2008; Pomerantz et al. 2007 (PR l.125)
     locator: 'Pomerantz et al. 2007 pp. 381-384: "a fairly large body of research ... consistent with the idea that parents''
@@ -12325,6 +12339,10 @@ entries:
     band_review_2026_12_03:
       citation: Moroni et al. 2015, Tables 1-2 (partials computed from Table 1)
       review: model/reviews/2026-12-04-band-review-existing-rows.md
+    band_review_2026_12_06:
+      citation: "Moroni et al. 2015, Table 1 (p. 423) and Table 2 (Model 3a)"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Centre .25: partial r of supportive help with the reading test, ELFE controlled (Table 1). Prediction interval: SE .03 (Table 2, Model 3a) and the field tau^2 .01. Was centred on .22 and typed sign."
   wiki: {pending: ingest}
   estimand:
     population_age: pooled; grades 1–6 stratum +.06, middle school negative
@@ -13691,11 +13709,17 @@ entries:
     text: Prior achievement positively predicts later same-domain self-concept, controlling prior self-concept (CLPM).
     grade: firm
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
-    role: acceptance
+    role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.06, 0.4]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 4 (out/audit/fulltext-2026-11-06/grades-b4-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -13821,14 +13845,20 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The achievement-to-self-concept cross-lagged coefficient lies between .12 and .22.
+    text: The achievement-to-self-concept cross-lagged coefficient of one childhood study lies in the prediction interval [-.06, .40] (centre .18; D0067; graded on the earlier band [.12, .22]).
     grade: soft
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
     role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.06, 0.4]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 4 (out/audit/fulltext-2026-11-06/grades-b4-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -13947,8 +13977,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - 0.12
-  - 0.22
+  - -0.06
+  - 0.4
   band_from: targets.V8F_RE_ROWS
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -13976,6 +14006,10 @@ entries:
       citation: 'Wu, Guo, Yang, Zhao & Guo 2021, https://doi.org/10.1007/s10648-021-09600-1, Tables 3-4, p. 1767 (childhood stratum)'
       review: model/reviews/2026-12-04-band-review-context-rows.md
       note: 'Restricted to Wu''s childhood stratum, whose achievement measures are mostly tests (the simulator reads a test): .18 [.15, .22]. High edge Wu''s CI upper; low edge .12 kept, because Wu''s test-based estimate (.14, all ages) sits below the childhood CI. The teacher-judgement and teacher-grade cells (Guay, Marsh & Boivin 2003; Weidinger, Steinmayr & Spinath 2019) are dropped: judgements include the teacher''s view of the child and inflate the path (Wu''s measure moderator). Rival: D0044''s [.12, .30], centre .20, the union across measures, refused.'
+    band_review_2026_12_06:
+      citation: "Wu, Guo, Yang, Zhao & Guo 2021, Tables 2-3 and p. 1767 (childhood beta .18 [.15, .22]; Q(60) 874.78, I^2 92.21%)"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Prediction interval about .18, two variances (lower SD .12, upper SD .11): tau^2 .013 derived from the printed I^2 (tau^2 = I^2 x N x SE^2, N 61 studies; Wu prints no tau^2, RVE). Admits 0. Was half CI, half judgement."
   wiki: {pending: ingest}
   estimand:
     population_age: 'Marsh 2024: PALMA, N = 3370 Bavarian secondary students (50% girls), mean age 11.7 (SD 0.7) at Year 5,
@@ -14231,11 +14265,17 @@ entries:
     text: Prior self-concept positively predicts later same-domain achievement, controlling prior achievement (CLPM statistic).
     grade: firm
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
-    role: acceptance
+    role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.09, 0.21]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 4 (out/audit/fulltext-2026-11-06/grades-b4-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -14357,14 +14397,20 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b4-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The self-concept-to-achievement cross-lagged coefficient lies between .03 and .13.
+    text: The self-concept-to-achievement cross-lagged coefficient of one childhood study lies in the prediction interval [-.09, .21] (centre .06; D0067; graded on the earlier band [.03, .13]).
     grade: soft
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
     role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.09, 0.21]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 4 (out/audit/fulltext-2026-11-06/grades-b4-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -14620,8 +14666,8 @@ entries:
              under '
       at: '2026-11-10'
   band:
-  - 0.03
-  - 0.13
+  - -0.09
+  - 0.21
   band_from: targets.V8F_RE2
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -14648,6 +14694,10 @@ entries:
       citation: 'Wu et al. 2021, https://doi.org/10.1007/s10648-021-09600-1, Tables 3-4, p. 1767 (childhood stratum)'
       review: model/reviews/2026-12-04-band-review-context-rows.md
       note: 'Restricted to Wu''s childhood stratum: .06 [.04, .08]; the band is the one registered before D0044, centre .06. The test-based conversions of the judgement cells (about .10 and .07) fall inside. Rival: D0044''s [.03, .20], centre .09, teacher judgements scaled to tests, refused. The ordering clause RE2 <= RE1 + .03 holds on Wu (by .12) and stays hazy.'
+    band_review_2026_12_06:
+      citation: "Wu, Guo, Yang, Zhao & Guo 2021, Tables 2 and 4 and p. 1767 (childhood beta .06 [.04, .08]; Q(61) 372.51, I^2 85.2%)"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Prediction interval about .06, two variances (SD .078 / .076): tau^2 .0054 derived from the printed I^2 (N 62). Admits 0. Was [.03, .13] about a stated centre .06."
   wiki: {pending: ingest}
   estimand:
     population_age: 'pooled; Valentine age < 11 stratum .09–.11 Full-text update (2026-11-06, Wu et al. 2021, full text, in

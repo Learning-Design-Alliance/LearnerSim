@@ -132,6 +132,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Changed
 
+- Bands re-derived as prediction intervals for fourteen rows (D0067;
+  `model/reviews/2026-12-06-band-review-prediction-intervals.md`): BF1_context, G1R_map, G1R_pap, G1R_pav, G1_pap,
+  G1_pav, LD_low, RE1, RE2, PH_intrusive, PH_supportive, P2_achievement and V8E_r_effort_pre take the source's
+  prediction interval, centred on its printed estimate; LD_high becomes report-only; PH_intrusive, PH_supportive and
+  LD_high change from sign to scalar bands. Direction clauses whose band now admits zero move from acceptance to fit
+  band. The fast-tier reference is regenerated: two stored pattern verdicts move, no statistic.
 - The state estimator's claim is restated (`model/mechanisms.yaml`, `model/page/theory.md`, `theory-head.md`): it
   claims the domain score, the expected probability of a correct answer on the competency's item population, unaided,
   with no item memory, at a stated horizon. Next-answer correctness is a required check, and the recovery test is on the

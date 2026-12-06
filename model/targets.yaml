@@ -1672,11 +1672,17 @@ entries:
     text: Given own achievement, a higher class-mean achievement lowers domain self-concept (BFLPE coefficient negative).
     grade: firm
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
-    role: acceptance
+    role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.48, 0.1]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 1 (out/audit/fulltext-2026-11-06/grades-b1-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -1797,14 +1803,20 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The BFLPE coefficient lies between -.12 and -.30 (on-age re-pool, centre about -.21).
+    text: "The BFLPE coefficient of one study like Fang et al.'s primary-school studies lies in the prediction interval [-.48, .10] (centre -.21; D0067; graded on the earlier interval [-.30, -.12])."
     grade: soft
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
     role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.48, 0.1]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 1 (out/audit/fulltext-2026-11-06/grades-b1-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -1927,8 +1939,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - -0.3
-  - -0.12
+  - -0.48
+  - 0.1
   band_from: targets.V8F_SC_ROWS
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -1945,6 +1957,10 @@ entries:
     band_review_2026_12_03:
       citation: Fang et al. 2018, Table 1 (re-pooled); Guo et al. 2018
       review: model/reviews/2026-12-04-band-review-existing-rows.md
+    band_review_2026_12_06:
+      citation: "Fang et al. 2018, Table 1 (the nine primary-school effect sizes) and Table 3 (primary school beta -0.21, Z -4.98)"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Prediction interval for one study like these: centre -.21 (Table 3), SE from its Z, tau^2 .016 (DerSimonian-Laird on the nine Fisher-z effect sizes, Q 349 on 8 df), t on 7 df. Asymmetric about -.21 on r. Admits 0. Was the CI of the stratum mean."
   wiki: {pending: ingest}
   estimand:
     population_age: pooled; Marsh & Hau age 15; "at primary age about 0.2"
@@ -6965,11 +6981,17 @@ entries:
     text: Mastery-approach goal scores correlate positively with achievement.
     grade: firm
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
-    role: acceptance
+    role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.06, 0.31]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 1 (out/audit/fulltext-2026-11-06/grades-b1-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -7040,14 +7062,20 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: r(mastery-approach, end test) lies between .05 and .21.
+    text: r(mastery-approach, end test) of one education study lies in the prediction interval [-.06, .31] (centre .13; D0067; graded on the earlier band [.05, .21]).
     grade: soft
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
     role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.06, 0.31]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 1 (out/audit/fulltext-2026-11-06/grades-b1-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -7115,8 +7143,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - 0.05
-  - 0.21
+  - -0.06
+  - 0.31
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -7129,6 +7157,10 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL (Europe PMC full text, PMC3974764; Appendices S1-S3 with per-study data not read)
+    band_review_2026_12_06:
+      citation: "Van Yperen, Blaga & Postmes 2014, Table 3 education row (r .13, k 72, Z 9.57); Appendix S3 (education rows)"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Prediction interval: tau^2 .0088 (DerSimonian-Laird on Appendix S3 education MAp rows, k 83; one row printed as r .90, outside Table 2's range, left out), t on 70 df. Admits 0. Was the mean +/- .08 (judgement)."
   wiki: {pending: ingest}
   estimand:
     population_age: pooled; reporting noise from PALS reliabilities, grades 3–9
@@ -7342,11 +7374,17 @@ entries:
     text: Performance-approach goal scores correlate positively with achievement.
     grade: firm
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
-    role: acceptance
+    role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.11, 0.3]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 1 (out/audit/fulltext-2026-11-06/grades-b1-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -7417,14 +7455,20 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: r(performance-approach, end test) lies between .02 and .18.
+    text: r(performance-approach, end test) of one education study lies in the prediction interval [-.11, .30] (centre .10; D0067; graded on the earlier band [.02, .18]).
     grade: soft
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
     role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.11, 0.3]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 1 (out/audit/fulltext-2026-11-06/grades-b1-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -7489,8 +7533,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - 0.02
-  - 0.18
+  - -0.11
+  - 0.3
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -7502,6 +7546,10 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL (Europe PMC full text, PMC3974764; Appendices S1-S3 not read)
+    band_review_2026_12_06:
+      citation: "Van Yperen, Blaga & Postmes 2014, Table 4 education row (r .10, k 75, Z 7.28); Appendix S3 (education rows)"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Prediction interval: tau^2 .011 (DerSimonian-Laird on Appendix S3 education PAp rows, k 86), t on 73 df. Admits 0. Was the mean +/- .08."
   wiki: {pending: ingest}
   estimand:
     population_age: pooled; reporting noise from PALS reliabilities, grades 3–9
@@ -7701,11 +7749,17 @@ entries:
     text: Performance-avoidance goal scores correlate negatively with achievement.
     grade: firm
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
-    role: acceptance
+    role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.29, 0.02]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 1 (out/audit/fulltext-2026-11-06/grades-b1-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -7775,14 +7829,20 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: r(performance-avoidance, end test) lies between -.22 and -.06.
+    text: r(performance-avoidance, end test) of one education study lies in the prediction interval [-.29, .02] (centre -.14; D0067; graded on the earlier band [-.22, -.06]).
     grade: soft
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
     role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.29, 0.02]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 1 (out/audit/fulltext-2026-11-06/grades-b1-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -7847,8 +7907,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - -0.22
-  - -0.06
+  - -0.29
+  - 0.02
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -7861,6 +7921,10 @@ entries:
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     read_level_note: FULL (Europe PMC full text, PMC3974764; Appendices S1-S3 not read)
+    band_review_2026_12_06:
+      citation: "Van Yperen, Blaga & Postmes 2014, Table 5 education row (r -.14, k 55, Z -10.10); Appendix S3 (education rows)"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Prediction interval: tau^2 .0062 (DerSimonian-Laird on Appendix S3 education PAv rows, k 55, the printed k), t on 53 df. Admits 0. Was the mean +/- .08."
   wiki: {pending: ingest}
   estimand:
     population_age: pooled; reporting noise from PALS reliabilities, grades 3–9
@@ -8519,11 +8583,17 @@ entries:
       record.
     grade: firm
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
-    role: acceptance
+    role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.11, 0.3]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 1 (out/audit/fulltext-2026-11-06/grades-b1-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -8637,14 +8707,20 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The statistic is .02 to .18.
+    text: "The statistic lies in [-.11, .30] (G1R_pap's prediction interval; D0067; graded on the earlier band [.02, .18])."
     grade: soft
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
     role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.11, 0.3]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 1 (out/audit/fulltext-2026-11-06/grades-b1-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -8754,8 +8830,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - 0.02
-  - 0.18
+  - -0.11
+  - 0.3
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -8777,6 +8853,10 @@ entries:
       confidence: high
       how_found: as G1_map.
     citation_pointer_before: unspecified
+    band_review_2026_12_06:
+      citation: "as G1R_pap"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Shares G1R_pap's band, as before (D0067)."
   wiki: {pending: ingest}
   estimand:
     population_age: as G1_map (education-domain studies pooled; age n.s., Table 7; education age range not in main text)
@@ -8946,11 +9026,17 @@ entries:
       the record.
     grade: firm
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
-    role: acceptance
+    role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.29, 0.02]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 1 (out/audit/fulltext-2026-11-06/grades-b1-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -9064,14 +9150,20 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   - id: size
-    text: The statistic is -.22 to -.06.
+    text: "The statistic lies in [-.29, .02] (G1R_pav's prediction interval; D0067; graded on the earlier band [-.22, -.06])."
     grade: soft
     reconciled: agree
-    band_adequacy: adequate
+    band_adequacy: admits-null
     band_adequacy_graders:
       reading: adequate
       how: agree
     role: fit-band
+    band_task:
+      status: reviewed
+      band: [-0.29, 0.02]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:full-text blind grader A, batch 1 (out/audit/fulltext-2026-11-06/grades-b1-A.yaml; clean excerpt blind_excerpts/2026-11-06c/,
@@ -9181,8 +9273,8 @@ entries:
       superseded_by: full-text blind grades 2026-11-06 (out/audit/fulltext-2026-11-06/grades-b1-{A,B}.yaml)
       superseded_because: full-text pass 6 Nov
   band:
-  - -0.22
-  - -0.06
+  - -0.29
+  - 0.02
   band_from: targets.current
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -9204,6 +9296,10 @@ entries:
       confidence: high
       how_found: as G1_map.
     citation_pointer_before: unspecified
+    band_review_2026_12_06:
+      citation: "as G1R_pav"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Shares G1R_pav's band, as before (D0067)."
   wiki: {pending: ingest}
   estimand:
     population_age: 'as G1_map: education-domain studies pooled (78 of 98 papers are education; 112 samples, 33,983 participants

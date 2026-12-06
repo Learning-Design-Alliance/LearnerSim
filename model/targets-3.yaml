@@ -3509,13 +3509,11 @@ entries:
       how: agree
     role: fit-band
     band_task:
-      status: not-derivable
-      needs: an on-context source (ages 8-11, achievement measured before effort) whose printed interval is clear of zero
-      finding: 'the one on-context source, Putwain et al. 2019 Table 3, gives .14 and .06 at the readout; their 95% sampling
-        intervals at n 586 reach -.02, so no on-context band clear of zero can be derived (D0046). The clause is a fit band,
-        not an acceptance test, until such a source is read; its grade does not move'
-      written_by: claude/unspecified, from the band-context review (model/reviews/2026-12-04-band-review-context-rows.md)
-      written_at: '2026-12-04'
+      status: reviewed
+      band: [-0.13, 0.32]
+      from: 'model/reviews/2026-12-06-band-review-prediction-intervals.md: the band is a prediction interval for one study like the source''s (D0067, inference stance rule i): it carries the between-study variance, so it admits the null although the pooled estimate does not. Re-deriving from the printed interval gives this band; a narrower one would be the confidence interval of the mean, which is not this target. The clause is a fit band; its grade does not move'
+      blind: true
+      written_at: '2026-12-06'
     grades:
     - grader: A
       graded_by: agent:blind re-grader A, re-grade batch 4 (reviews/2026-11-06-blind-regrade-r4-A.yaml; clean excerpt blind_excerpts/2026-11-06/,
@@ -3595,8 +3593,7 @@ entries:
       superseded_because: 'graded with model values seen: literature notes quote simulator constants, derived model values
         or model output (K25 scope, K40, K42, K41, K18, K22 scope lines)'
   - id: size
-    text: 'The correlation of self-reported effort with prior achievement is -.02 to .22 (Putwain et al. 2019, achievement measured
-      before engagement; a skewed engagement scale caps r, so if anything the band is low).'
+    text: The correlation of self-reported effort with prior achievement lies in [-.13, .32], the union of two prediction intervals (Putwain et al. 2019, achievement measured before engagement; D0067; graded on the earlier band [-.02, .22]).
     grade: hazy
     reconciled: agree
     band_adequacy: admits-null
@@ -3707,8 +3704,8 @@ entries:
              under '
       at: '2026-11-10'
   band:
-  - -0.02
-  - 0.22
+  - -0.13
+  - 0.32
   band_from: targets.V8F_CALIB
   type: constant
   type_basis: 'band shape: a scalar band'
@@ -3727,6 +3724,10 @@ entries:
       citation: 'Putwain, Nicholson, Pekrun, Becker & Symes 2019, https://doi.org/10.1016/j.learninstruc.2018.11.005, Table 3'
       review: model/reviews/2026-12-04-band-review-context-rows.md
       note: 'The simulator''s pre-test precedes effort; restricted to Putwain (teacher-assessed level before engagement, lagged): .14 (T2-T1) and .06 (T4-T1) at the readout, each with its 95% sampling interval at n 586 (clustering ignored), centre .10. Furrer & Skinner 2003''s .34 uses marks concurrent with engagement, which partly reward effort and confound the direction the statistic reads; dropped. Rival: D0044''s [.05, .45], centre .24, refused. Second rival: a split into a lagged target (Putwain) and a concurrent target (Furrer), which needs a new key. The band now holds zero.'
+    band_review_2026_12_06:
+      citation: "Putwain, Nicholson, Pekrun, Becker & Symes 2019, Table 3 (latent r T1 achievement with T2 engagement .16, n 586; with T4 engagement .07, n 433), section 2.1 (36 classes), section 3.1 (ICCs)"
+      review: model/reviews/2026-12-06-band-review-prediction-intervals.md
+      note: "Union of two prediction intervals at the readout (x sqrt(.80)): each on its own n, with the classroom design effect 1.08, and the field tau^2 .01 (one study). Centre .10. Without tau^2 (sampling only, the rival): [-.025, .215]."
   wiki: {pending: ingest}
   estimand:
     population_age: pooled

@@ -36,12 +36,12 @@
   "N1": true,
   "N2": false
  },
- "v6a": "V6A: 3 OF 10 | failed: LA, LB, LC, LD, LE, TF, IL1",
+ "v6a": "V6A: 4 OF 10 | failed: LA, LB, LC, LE, TF, IL1",
  "v6a_checks": {
   "LA": false,
   "LB": false,
   "LC": false,
-  "LD": false,
+  "LD": true,
   "LE": false,
   "LF": true,
   "TF": false,
@@ -112,9 +112,9 @@
   "P13": true,
   "RG1": true
  },
- "v7i": "V7I: 2 OF 5 | failed: LD, LE, IL1",
+ "v7i": "V7I: 3 OF 5 | failed: LE, IL1",
  "v7i_checks": {
-  "LD": false,
+  "LD": true,
   "LE": false,
   "SP1": true,
   "IL1": false,
