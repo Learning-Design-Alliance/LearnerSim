@@ -13607,7 +13607,7 @@ entries:
            component has three misconceptions, all keyed on every trap MC item...); not yet audited'
 - name: GOAL_SCALE
   value: 0.3
-  line: 1125
+  line: 1126
   role: judgement  # was fitted; re-derivation 3 Nov (out/audit/rederivation-1.md)
   configs:
   - base
@@ -13657,7 +13657,7 @@ entries:
            stays out (in band only at >= .50, which harms G2 and G3). the re-fit is done; G1 is a goal-mechanism miss.'
 - name: ABL_GROWTH_COUP
   value: 0
-  line: 1145
+  line: 1146
   role: structural
   configs:
   - harness
@@ -13679,7 +13679,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: ABL_ANCHOR
   value: 0
-  line: 1146
+  line: 1147
   role: structural
   configs:
   - harness
@@ -13701,7 +13701,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: GOAL_SCALE_GB
   value: 1.0
-  line: 1147
+  line: 1148
   role: structural
   configs:
   - harness
@@ -13723,7 +13723,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: GOAL_SCALE_HSG
   value: 1.0
-  line: 1147
+  line: 1148
   role: structural
   configs:
   - harness
@@ -13745,7 +13745,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: GOAL_SCALE_Q
   value: 1.0
-  line: 1147
+  line: 1148
   role: structural
   configs:
   - harness
@@ -13767,7 +13767,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: GOAL_SCALE_VIS
   value: 1.0
-  line: 1147
+  line: 1148
   role: structural
   configs:
   - harness
@@ -13789,7 +13789,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: REFUTE_TEACH
   value: 1.0
-  line: 1148
+  line: 1149
   role: structural
   configs:
   - harness
@@ -13811,7 +13811,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: REFUTE_DISC
   value: 1.0
-  line: 1148
+  line: 1149
   role: structural
   configs:
   - harness
@@ -13833,7 +13833,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: NO_DECAY
   value: 0
-  line: 1149
+  line: 1150
   role: structural
   configs:
   - harness
@@ -13855,7 +13855,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: ABL_MIS
   value: 0
-  line: 1168
+  line: 1169
   role: structural
   configs:
   - harness
@@ -13877,7 +13877,7 @@ entries:
            result is byte-identical to the code before it (traces/ablation_defect_tests.py)'
 - name: ABL_TASK_CLASS
   value: 0
-  line: 1169
+  line: 1170
   role: structural
   configs:
   - harness
@@ -13899,7 +13899,7 @@ entries:
            result is byte-identical to the code before it (traces/ablation_defect_tests.py)'
 - name: ABL_BELONGING
   value: 0
-  line: 1170
+  line: 1171
   role: structural
   configs:
   - harness
@@ -13921,7 +13921,7 @@ entries:
            result is byte-identical to the code before it (traces/ablation_defect_tests.py)'
 - name: ABL_PEERS
   value: 0
-  line: 1171
+  line: 1172
   role: structural
   configs:
   - harness
@@ -13943,7 +13943,7 @@ entries:
            result is byte-identical to the code before it (traces/ablation_defect_tests.py)'
 - name: ABL_GOALS
   value: 0
-  line: 1172
+  line: 1173
   role: structural
   configs:
   - harness
@@ -14840,7 +14840,7 @@ entries:
   notes: "Added 12 Nov 2026 (realism fix 1 Amendment 2, after the SIT_LEN_MED fit saturated under quitting)."
 - name: HELP_OK_SPLIT
   value: 0
-  line: 1224
+  line: 1225
   role: structural
   configs:
   - harness
@@ -14862,7 +14862,7 @@ entries:
            at 0 every result is byte-identical to the code before it (traces/ablation_switch_tests.py, traces/defect_fix_tests.py)'
 - name: LESSON_ONE_PATH
   value: 0
-  line: 1225
+  line: 1226
   role: structural
   configs:
   - harness
@@ -16351,7 +16351,7 @@ entries:
     locator: NONE
     read_level: NONE
   quantity_measured: none (a switch)
-  quantity_used: '0: off (the release); consolidation, a labile-to-durable transfer rule on M1 that moves latent labile strength out of G into the durable part: 1 SLEEP (a share G9_CONS_K of G per calendar night), 2 RETR (G9_CONS_K of G at the first successful retrieval of a learner and component on a calendar day), 3 DOL (of each labile fall, a share min(1, G9_CONS_K x theta / limit)), 4 CHAINC (of each labile fall, a share min(1, G9_CONS_K x S)). G9 5 only; not with G9_TT or G9_DL'
+  quantity_used: '0: off (the release); consolidation, a labile-to-durable transfer rule on M1 that moves latent labile strength out of G into the durable part: 1 SLEEP (a share G9_CONS_K of the still-retrievable labile trace G x ret per calendar night), 2 RETR (G9_CONS_K of G at the first successful retrieval of a learner and component on a calendar day), 3 DOL (of each labile fall, a share min(1, G9_CONS_K x theta / limit)), 4 CHAINC (of each labile fall, a share min(1, G9_CONS_K x S)). G9 5 only; not with G9_TT or G9_DL'
   match:
     verdict: n/a
     reason: a switch, scale or unit, not a sourced number
@@ -16726,7 +16726,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_F1_BLOCK
   value: 0
-  line: 1074
+  line: 1075
   role: structural
   configs:
   - harness
@@ -16750,7 +16750,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_F1_SESS
   value: 4
-  line: 1075
+  line: 1076
   role: structural
   configs:
   - harness
@@ -16775,7 +16775,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.
 - name: G9_F1_RTRACE
   value: true
-  line: 1076
+  line: 1077
   role: structural
   configs:
   - harness
@@ -16799,7 +16799,7 @@ entries:
     release base's value by row 404 (D0026); it was False.
 - name: G9_F1_RBAR
   value: 0.75
-  line: 1077
+  line: 1078
   role: sourced
   configs:
   - harness
@@ -16825,7 +16825,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_R102
   value: 1
-  line: 1082
+  line: 1083
   role: structural
   configs:
   - harness
@@ -16849,7 +16849,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.
 - name: G9_R102_AR
   value: 159.62183336038407
-  line: 1083
+  line: 1084
   role: fitted
   configs:
   - harness
@@ -16881,7 +16881,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_R102_AS
   value: 0.0625
-  line: 1083
+  line: 1084
   role: fitted
   configs:
   - harness
@@ -16914,7 +16914,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.5.
 - name: R101
   value: 0
-  line: 1089
+  line: 1090
   role: structural
   configs:
   - harness
@@ -16938,7 +16938,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R101_SIM_MAX
   value: 2.0
-  line: 1090
+  line: 1091
   role: fitted
   configs:
   - harness
@@ -16969,7 +16969,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R101_DISC_G
   value: 1.28
-  line: 1090
+  line: 1091
   role: fitted
   configs:
   - harness
@@ -16999,7 +16999,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R55_WE
   value: 0
-  line: 1094
+  line: 1095
   role: structural
   configs:
   - harness
@@ -17023,7 +17023,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R55_GAIN
   value: 1.0
-  line: 1095
+  line: 1096
   role: structural
   configs:
   - harness
@@ -17046,7 +17046,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R188_RED
   value: 2
-  line: 1100
+  line: 1101
   role: structural
   configs:
   - harness
@@ -17070,7 +17070,7 @@ entries:
     base's value by row 404 (D0026); it was 0.
 - name: R188_RED_C
   value: 32.0
-  line: 1101
+  line: 1102
   role: judgement
   configs:
   - harness
@@ -17094,7 +17094,7 @@ entries:
     to the release base's value by row 404 (D0026); it was 0.0.
 - name: R188_NOHALF
   value: 1
-  line: 1105
+  line: 1106
   role: structural
   configs:
   - harness
@@ -17118,7 +17118,7 @@ entries:
   notes: Registered 24 Nov 2026 with the build (D0017). The default keeps D0011.
 - name: R188_KNOWN
   value: 4
-  line: 1110
+  line: 1111
   role: structural
   configs:
   - harness
@@ -17141,7 +17141,7 @@ entries:
     value by row 404 (D0026); it was 0.
 - name: R188_TAU
   value: 0.0
-  line: 1111
+  line: 1112
   role: judgement
   configs:
   - harness
@@ -17163,7 +17163,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_rivals.py). Not adopted.'
 - name: R188_GAIN
   value: 0
-  line: 1112
+  line: 1113
   role: structural
   configs:
   - harness
@@ -17186,7 +17186,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_rivals.py). Not adopted.'
 - name: R188_RHO
   value: 0.0
-  line: 1113
+  line: 1114
   role: judgement
   configs:
   - harness
@@ -17208,7 +17208,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_rivals.py). Not adopted.'
 - name: R188_EI
   value: 0
-  line: 1120
+  line: 1121
   role: structural
   configs:
   - harness
@@ -17230,7 +17230,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_followup.py, follow-up to). Not adopted.'
 - name: R188_EI_W
   value: 1.0
-  line: 1121
+  line: 1122
   role: judgement
   configs:
   - harness
@@ -17252,7 +17252,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_followup.py, follow-up to). Not adopted.'
 - name: R188_MOT
   value: 0
-  line: 1122
+  line: 1123
   role: structural
   configs:
   - harness
@@ -17274,7 +17274,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_followup.py, follow-up to). Not adopted.'
 - name: R188_MOT_C
   value: 0.0
-  line: 1123
+  line: 1124
   role: judgement
   configs:
   - harness
@@ -17296,7 +17296,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_followup.py, follow-up to). Not adopted.'
 - name: R188_MOT_M
   value: 0.5
-  line: 1124
+  line: 1125
   role: judgement
   configs:
   - harness
@@ -18357,7 +18357,7 @@ entries:
   notes: Registered 24 Nov 2026 with the build (D0021). Read by the release base since 24 Nov 2026 (R401_SD 3, D0025).
 - name: R56_POT
   value: 0.11248
-  line: 4613
+  line: 4618
   role: sourced
   configs:
   - harness
@@ -18386,7 +18386,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.0.
 - name: _G9_FORMS
   value: {}
-  line: 4652
+  line: 4657
   role: structural
   configs:
   - harness

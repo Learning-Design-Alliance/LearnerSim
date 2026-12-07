@@ -1064,7 +1064,8 @@ G9_DL, G9_DL_PHI, G9_DL_GAP = 0, 0.0, 14.0
 #   G x ret), so theta rises by T x (1 - ret) at the transfer and a later retrieval (ret back to 1) restores G - T, not G:
 #   strength is conserved at full retrievability (G9_TT 1, CHAIN, keeps G whole, so a reactivation after a fall
 #   restores the consolidated share a second time). G9_CONS_K is the rule's rate.
-# 1 SLEEP: each calendar night, T = (1 - (1 - K)^nights) x G (a share of the labile trace per night).
+# 1 SLEEP: each calendar night j, T = K x G x ret_j (a share of the still-retrievable labile trace per night; a trace
+#   already forgotten is not reactivated, so a lesson's kept share never rises without practice).
 # 2 RETR (testing-effect consolidation): at the first successful retrieval of a (learner, component) on a calendar day,
 #   T = K x G after the event.
 # 3 DOL (degree of learning): of each labile fall F = G x (ret before - ret after), T = min(1, K x theta / limit) x F.
@@ -4531,7 +4532,11 @@ def _g9_decay(w: World, cal):
     if G9_CONS == 1:
         nights = 0 if w.cons_cal is None else max(cal - w.cons_cal, 0)
         if nights:
-            _g9_cons_move(w, i, k, (1.0 - (1.0 - G9_CONS_K) ** nights) * w.g9_G[i, k])
+            G = w.g9_G[i, k].copy()
+            for j in range(1, nights + 1):
+                rj = np.minimum(1.0, _G9_FORMS[G9]['ret'](w, i, k, w.cons_cal + j))
+                G -= G9_CONS_K * G * rj
+            _g9_cons_move(w, i, k, w.g9_G[i, k] - G)
     if G9_CONS:
         w.cons_cal = cal if w.cons_cal is None else max(w.cons_cal, cal)
 
