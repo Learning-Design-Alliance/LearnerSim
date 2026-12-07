@@ -1048,7 +1048,9 @@ G9_M1_M, G9_M1_S1 = 5.0, 33.6053
 # 1 CHAIN (consolidation; Murre, Chessa & Meeter 2013's memory chain, store 1 to store 2): store 1 drains at 1 / S in
 #   all, of which G9_TT_MU per day is transfer, so of the labile part M1's decay removes a share c = min(1, G9_TT_MU x S)
 #   stays in theta as durable gain (S the trace's stability at the decay). The durable part, theta - G x ret, then
-#   follows the component decay above (half, floor), as it always has.
+#   follows the component decay above (half, floor), as it always has. CHAIN leaves G whole, so a retrieval after a fall
+#   restores the kept share a second time: it creates strength. G9_CONS 4 (CHAINC) is the same share with conserving
+#   bookkeeping, and is the form to use; CHAIN is kept as a named rival, not for adoption.
 # 2 SPLIT (two rates at the gain; Smith, Ghazizadeh & Shadmehr 2006): a share G9_TT_RHO of every gain is durable from the
 #   start (it never enters G); the rest is M1's labile trace.
 G9_TT, G9_TT_MU, G9_TT_RHO = 0, 0.0, 0.0
@@ -1065,11 +1067,15 @@ G9_DL, G9_DL_PHI, G9_DL_GAP = 0, 0.0, 14.0
 #   strength is conserved at full retrievability (G9_TT 1, CHAIN, keeps G whole, so a reactivation after a fall
 #   restores the consolidated share a second time). G9_CONS_K is the rule's rate.
 # 1 SLEEP: each calendar night j, T = K x G x ret_j (a share of the still-retrievable labile trace per night; a trace
-#   already forgotten is not reactivated, so a lesson's kept share never rises without practice).
+#   already forgotten is not reactivated), capped so that the night's rise T x (1 - ret_j) is no more than the night's
+#   labile fall G x (ret_j-1 - ret_j): consolidation can hold a fading trace, never raise it, so a lesson's kept share
+#   never rises without practice (uncapped, it rose wherever K x S x (1 - ret) > 1).
 # 2 RETR (testing-effect consolidation): at the first successful retrieval of a (learner, component) on a calendar day,
 #   T = K x G after the event.
-# 3 DOL (degree of learning): of each labile fall F = G x (ret before - ret after), T = min(1, K x theta / limit) x F.
-# 4 CHAINC: of each labile fall, T = min(1, K x S) x F (CHAIN's share, with the conserving bookkeeping above).
+# 3 DOL (degree of learning): a share c = min(1, K x theta / limit) of the labile fall moves as ret falls (dG = c G dret,
+#   so a step moves T = G (1 - exp(-c x (ret before - ret after)))).
+# 4 CHAINC: the same with c = min(1, K x S) (CHAIN's share, with the conserving bookkeeping above). The conserving form
+#   is the one to use; CHAIN (G9_TT 1) keeps G whole after transferring, so it counts the share twice.
 G9_CONS, G9_CONS_K = 0, 0.0
 # G9 F1 time scale and reading (diag/g9_f1_timescale.py, row 58; NOT REGISTERED, 0/False = off = F1 as committed)
 G9_F1_BLOCK = 0  # (a) events per R&K 5-minute period for an attempt or restudy pass (0: one event is one period)
@@ -4550,9 +4556,14 @@ def _g9_decay(w: World, cal):
         nights = 0 if w.cons_cal is None else max(_cons_night(cal) - w.cons_cal, 0)
         if nights:
             G = w.g9_G[i, k].copy()
+            rp = np.minimum(1.0, _G9_FORMS[G9]['ret'](w, i, k, w.cons_cal))
             for j in range(1, nights + 1):
                 rj = np.minimum(1.0, _G9_FORMS[G9]['ret'](w, i, k, w.cons_cal + j))
-                G -= G9_CONS_K * G * rj
+                # the night's transfer raises theta by T (1 - rj); at most the night's labile fall G (rp - rj), so
+                # consolidation can hold a fading trace but never make it more retrievable than the night before
+                cap = np.where(rj < 1.0, (rp - rj) / np.maximum(1.0 - rj, 1e-12), np.inf)
+                G -= G * np.minimum(G9_CONS_K * rj, cap)
+                rp = rj
             _g9_cons_move(w, i, k, w.g9_G[i, k] - G)
     if G9_CONS:
         w.cons_cal = _cons_night(cal) if w.cons_cal is None else max(w.cons_cal, _cons_night(cal))
@@ -4572,15 +4583,20 @@ def _g9_cons_move(w: World, i, k, T):
 
 
 def _g9_cons_fall(w: World, i, k, new):
-    """G9_CONS 3, 4: ret falls to new as M1's; a share of the fall's latent amount F = G x (ret - new) moves to the durable
-    part first (DOL: min(1, K x theta / limit); CHAINC: min(1, K x S))."""
-    F = w.g9_G[i, k] * np.maximum(w.g9_ret[i, k] - new, 0.0)
+    """G9_CONS 3, 4: ret falls to new as M1's; a share c of the fall moves to the durable part as it falls (DOL:
+    c = min(1, K x theta / limit), theta at the step's start; CHAINC: c = min(1, K x S)). Over the step dG = c G dret, so
+    the latent amount moved is T = G (1 - exp(-c (ret - new))), the exact solution: the result does not depend on how
+    often decay_to is called (CHAINC exactly, S being fixed between events), and with c <= 1 theta never rises as ret
+    falls. (T = c x G x (ret - new), as first built, moved the whole step's fall at the step's final ret, so a readout
+    calling decay_to once per gap kept more than one calling it daily, and the kept share could rise with the gap.)"""
+    fall = np.maximum(w.g9_ret[i, k] - new, 0.0)
     if G9_CONS == 3:
         c = np.minimum(1.0, G9_CONS_K * w.theta[i, k] / np.maximum(w.limit()[i, k], 1e-9))
     else:
         c = np.minimum(1.0, G9_CONS_K * w.g9_S[i, k])
-    _g9_cons_move(w, i, k, c * F)
-    _g9_set_ret(w, i, k, new)
+    T = w.g9_G[i, k] * -np.expm1(-c * fall)
+    _g9_set_ret(w, i, k, new)  # the fall first, then the move at the new ret (the same sum, clipped at the limit less)
+    _g9_cons_move(w, i, k, T)
 
 
 def _g9_cons_retr(w: World, i, k, kind, cal):
