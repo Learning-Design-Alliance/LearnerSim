@@ -4,7 +4,7 @@ Recorded 7 Dec 2026, on the maintainer's decision of 7 Dec 2026 (option A of the
 study). Made and merged by an agent, under the programme's rule for an agent's own pull request.
 
 **The question.** Five statistics had a corrected key that measures what the source measured (two harness switches and
-three key replacements). A study at `948b067` (three arms, spent seeds 20-31, 1,500 learners) found that no correction
+three key replacements). A study on main of 7 Dec 2026 (three arms, spent seeds 20-31, 1,500 learners) found that no correction
 brings its statistic closer to the band, and that none moves any other scored statistic: each changes only how its
 statistic is read. The current statistics agreed with their bands partly by measuring something else. The maintainer
 chose to score the source-faithful statistics anyway and to read the remaining distance as a misfit of the model, to be

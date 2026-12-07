@@ -22,7 +22,7 @@ averaged over classes. M4_isolates counted a learner as tied after a single help
 as a nomination. The two blind grades of the clauses (6 Nov 2026) and the blind estimand audit (1 Dec 2026) are of
 the source, not the harness, so they carry over with it. The band admits neither 0 nor the model's reading.
 
-**What the reading shows.** At full size on the release base (`948b067`, spent seeds 20-31, 1,500 learners) M4N_isolates
+**What the reading shows.** At full size on the release base (main of 7 Dec 2026, spent seeds 20-31, 1,500 learners) M4N_isolates
 reads .197, 0 of 12 seeds in band; M4_isolates read .037, 12 of 12 in band. The fast tier lists M4N_isolates as
 confirmed out (D0061's rule): a band is not moved to make the model pass, and the misfit (the help network's density)
 is for the model to fix.
