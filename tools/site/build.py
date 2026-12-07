@@ -40,6 +40,7 @@ SRC = pathlib.Path(__file__).parent / "src"
 OUT = pathlib.Path(__file__).resolve().parent.parent.parent / "site"
 REPO = "https://github.com/Learning-Design-Alliance/LearnerSim"
 REPORT = "https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"
+NOT_IN_NAV = {"all-components.html"}  # briefs are linked from the page that introduces them
 PAGES = [
     ("index.html", "LearnerSim", "LearnerSim: an open simulator of learning",
      "LearnerSim is an open simulator of learning, aiming to cover learners of every age in every setting and discipline: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. Version 1, its first slice, covers school mathematics at ages 8 to 11."),
@@ -54,13 +55,15 @@ PAGES = [
     ("glossary.html", "Glossary", "LearnerSim glossary",
      "Plain-language definitions of the terms used on the LearnerSim site, with technical notes."),
     ("explorer.html", "Model explorer", None, None),
+    ("all-components.html", "When every part must be passed", "When every part must be passed: a brief",
+     "Why requiring a learner to pass every part of a competency is usually a poor rule, what the proofs and the research show, and what to use instead."),
     ("take-part.html", "Take part", "Take part in LearnerSim",
      "How to question LearnerSim's theory, propose a rival explanation, bring a source, a target or a dataset, or report a correction."),
 ]
 def nav(cur):
     items = []
     for f, label, *_ in PAGES:
-        if f == "index.html":
+        if f == "index.html" or f in NOT_IN_NAV:
             continue
         a = ' aria-current="page"' if f == cur else ""
         items.append(f'  <a href="{f}"{a}>{label}</a>')
@@ -74,7 +77,8 @@ FOOT = f'''<footer class="site">
     are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
   <p>Version 1 is reported in the research release <a href="{REPORT}"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
     (Porcaro, 2026). Every number on these pages is copied from that release, except on the
-    <a href="progress.html">Progress</a> page, whose figures are dated and move on between releases. Where this site
+    <a href="progress.html">Progress</a> page, whose figures are dated and move on between releases, and on the
+    brief <a href="all-components.html">When every part must be passed</a>, which names its own sources. Where this site
     and the release differ, the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
 </footer>'''
 def page(f, title, desc, body):
