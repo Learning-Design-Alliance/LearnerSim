@@ -1059,6 +1059,17 @@ G9_TT, G9_TT_MU, G9_TT_RHO = 0, 0.0, 0.0
 #   permanent: neither the labile fall nor the component decay takes theta below theta0 + phi (top - theta0). One
 #   session (massed practice, however long) keeps nothing; each further distributed session adds G9_DL_PHI of the rest.
 G9_DL, G9_DL_PHI, G9_DL_GAP = 0, 0.0, 14.0
+# G9_CONS, consolidation: a labile-to-durable transfer rule on M1 (0 = off = the release; built on G9 5 only, without G9_TT
+#   or G9_DL; no draws). Transfer moves an amount T of latent labile strength out of G into the durable part (theta -
+#   G x ret), so theta rises by T x (1 - ret) at the transfer and a later retrieval (ret back to 1) restores G - T, not G:
+#   strength is conserved at full retrievability (G9_TT 1, CHAIN, keeps G whole, so a reactivation after a fall
+#   restores the consolidated share a second time). G9_CONS_K is the rule's rate.
+# 1 SLEEP: each calendar night, T = (1 - (1 - K)^nights) x G (a share of the labile trace per night).
+# 2 RETR (testing-effect consolidation): at the first successful retrieval of a (learner, component) on a calendar day,
+#   T = K x G after the event.
+# 3 DOL (degree of learning): of each labile fall F = G x (ret before - ret after), T = min(1, K x theta / limit) x F.
+# 4 CHAINC: of each labile fall, T = min(1, K x S) x F (CHAIN's share, with the conserving bookkeeping above).
+G9_CONS, G9_CONS_K = 0, 0.0
 # G9 F1 time scale and reading (diag/g9_f1_timescale.py, row 58; NOT REGISTERED, 0/False = off = F1 as committed)
 G9_F1_BLOCK = 0  # (a) events per R&K 5-minute period for an attempt or restudy pass (0: one event is one period)
 G9_F1_SESS = 4  # release base (D0005, D0026). (b) events per learner, component and day that add storage (0: no cap)
@@ -4429,12 +4440,16 @@ def _g9_init(w: World):
         raise NotImplementedError(f'G9_TT {G9_TT}: 1 (CHAIN) and 2 (SPLIT) are built, on G9 5 (M1) only')
     if G9_DL and (G9 != 5 or G9_DL != 1 or R30_FLOOR_GAIN or SUMMER_USE):
         raise NotImplementedError(f'G9_DL {G9_DL}: 1 is built, on G9 5 (M1), without R30_FLOOR_GAIN or SUMMER_USE')
+    if G9_CONS and (G9 != 5 or G9_CONS not in (1, 2, 3, 4) or G9_TT or G9_DL):
+        raise NotImplementedError(f'G9_CONS {G9_CONS}: 1-4 are built, on G9 5 (M1), without G9_TT or G9_DL')
     n, kk = w.theta.shape
     w.g9_G, w.g9_ret = np.zeros((n, kk)), np.ones((n, kk))
     w.g9_clk, w.g9_cday = np.zeros(n), np.full(n, -1)
     w.g9_dbar = w.delta_item[:K * ITEMS_PER_COMP].reshape(K, ITEMS_PER_COMP).mean(1)
     if G9_DL:
         w.dl_n, w.dl_last, w.dl_top = np.zeros((n, kk)), np.full((n, kk), -np.inf), w.theta.copy()
+    if G9_CONS:
+        w.cons_day, w.cons_cal = np.full((n, kk), -1), None
     _G9_FORMS[G9]['init'](w)
 
 
@@ -4483,6 +4498,8 @@ def _g9_event(w: World, i, k, kind, R, cal):
     _g9_set_ret(w, i, k, _G9_FORMS[G9]['event'](w, i, k, np.asarray(kind), np.asarray(R, float), cal))
     if G9_DL:
         _g9_dl_mark(w, i, k, cal)
+    if G9_CONS == 2:
+        _g9_cons_retr(w, i, k, np.asarray(kind), cal)
 
 
 def _g9_add(w: World, i, k, dg):
@@ -4501,12 +4518,57 @@ def _g9_decay(w: World, cal):
         return
     i, k = np.nonzero(w.g9_G > 0)
     if not len(i):
+        if G9_CONS:
+            w.cons_cal = cal if w.cons_cal is None else max(w.cons_cal, cal)
         return
     new = np.minimum(w.g9_ret[i, k], _G9_FORMS[G9]['ret'](w, i, k, cal))
     if G9_TT == 1:
         _g9_tt_chain(w, i, k, new)
+    elif G9_CONS in (3, 4):
+        _g9_cons_fall(w, i, k, new)
     else:
         _g9_set_ret(w, i, k, new)
+    if G9_CONS == 1:
+        nights = 0 if w.cons_cal is None else max(cal - w.cons_cal, 0)
+        if nights:
+            _g9_cons_move(w, i, k, (1.0 - (1.0 - G9_CONS_K) ** nights) * w.g9_G[i, k])
+    if G9_CONS:
+        w.cons_cal = cal if w.cons_cal is None else max(w.cons_cal, cal)
+
+
+def _g9_cons_move(w: World, i, k, T):
+    """G9_CONS: move T of latent labile strength into the durable part (theta rises by T x (1 - ret))."""
+    T = np.clip(T, 0.0, w.g9_G[i, k])
+    th = w.theta[i, k]
+    w.theta[i, k] = th + np.minimum(T * (1.0 - w.g9_ret[i, k]), np.maximum(w.limit()[i, k] - th, 0.0))
+    w.g9_G[i, k] = w.g9_G[i, k] - T
+
+
+def _g9_cons_fall(w: World, i, k, new):
+    """G9_CONS 3, 4: ret falls to new as M1's; a share of the fall's latent amount F = G x (ret - new) moves to the durable
+    part first (DOL: min(1, K x theta / limit); CHAINC: min(1, K x S))."""
+    F = w.g9_G[i, k] * np.maximum(w.g9_ret[i, k] - new, 0.0)
+    if G9_CONS == 3:
+        c = np.minimum(1.0, G9_CONS_K * w.theta[i, k] / np.maximum(w.limit()[i, k], 1e-9))
+    else:
+        c = np.minimum(1.0, G9_CONS_K * w.g9_S[i, k])
+    _g9_cons_move(w, i, k, c * F)
+    _g9_set_ret(w, i, k, new)
+
+
+def _g9_cons_retr(w: World, i, k, kind, cal):
+    """G9_CONS 2: the first successful retrieval of a (learner, component) on a calendar day moves K x G (ret is 1 after
+    the event, so theta does not move; the moved part no longer decays with ret)."""
+    s_ = kind == 1
+    i, k = i[s_], k[s_]
+    if not len(i):
+        return
+    ik = np.unique(np.stack([i, k]), axis=1)
+    i, k = ik[0], ik[1]
+    new = w.cons_day[i, k] != cal
+    i, k = i[new], k[new]
+    w.cons_day[i, k] = cal
+    _g9_cons_move(w, i, k, G9_CONS_K * w.g9_G[i, k])
 
 
 def _g9_tt_chain(w: World, i, k, new):
