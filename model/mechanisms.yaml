@@ -1575,7 +1575,9 @@ mechanisms:
               K57 1.1, 1.5: plateaus after 3-6 years (Bahrick 1984, cross-sectional) and at 27-39 months (Conway);
               H2 1.7 Averell & Heathcote: above-chance asymptotes (fragments only).
           none: No repo corpus spans years per component.
-        switch: MEM_FLOOR 2 (f = 0) with MEM_C (decay exponent, default 1, the current hyperbola).
+        switch: >-
+          MEM_FLOOR 2 (f = 0) with MEM_C (decay exponent, default 1, the current hyperbola). Built on the one-store
+          decay, not under G9: run it with G9=0 (build() refuses it with G9 on, world._check_memory_config).
         status_2026_11_04: 'built (default off); carried in the memory band; prune check KEPT (0 held-out failures; traces/memory_ensemble.md
                              section 3)'
         known_in_advance: >-
@@ -1608,7 +1610,8 @@ mechanisms:
         switch: >-
           MEM_SAV (0 off): a per-component storage term S (sum of past gains, never decays) multiplies the practice and
           lesson gain while theta < peak by 1 + SAV_K S / L. SAV_K has no source: the switch is a rival arm, never a
-          calibrated part of the target form.
+          calibrated part of the target form. Built on the one-store decay, not under G9: run it with G9=0 (build()
+          refuses it with G9 on, world._check_memory_config).
         known_in_advance: >-
           K15 1.2/2.2's fall-to-winter faster growth is already read and does not discriminate (deceleration fits it
           too). SP10 has never been computed on the component layer.
@@ -1641,7 +1644,8 @@ mechanisms:
           none: No repo data separates time from interference at school scale.
         switch: >-
           MEM_INTF (0 off): the decay clock advances by days x (1 + INTF_W x new gain that day across the learner's
-          components) / mean, holding the yearly mean loss fixed; INTF_W 0 recovers time decay.
+          components) / mean, holding the yearly mean loss fixed; INTF_W 0 recovers time decay. Built on the one-store
+          decay, not under G9: run it with G9=0 (build() refuses it with G9 on, world._check_memory_config).
         known_in_advance: >-
           RIF at day grain is about 0 by the sources (K57); the time-vs-interference contrast is not readable on any
           committed target, so a screen can only show the arms differ, not which is right.

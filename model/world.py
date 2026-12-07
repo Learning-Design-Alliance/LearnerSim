@@ -1459,8 +1459,32 @@ def _check_effort_state():
         raise ValueError("set the day state's half-life with EFF_HALF or STATE_HL_SHORT, not both")
 
 
+class ConfigError(ValueError):
+    """A combination of switches the model does not build, refused when the world is built."""
+
+
+def _check_memory_config():
+    """The memory switches' combinations that are built. The memory rivals (MEM_FLOOR 2, MEM_SAV, MEM_INTF, TWO_STORE)
+    are built on the one-store decay, not under G9's two-trace world: with G9 on they raised NotImplementedError at the
+    first lesson or attempt, so the rival cards (mechanisms.yaml) say to run them with G9=0, and this refuses them at
+    build. G9_TT, G9_DL and G9_CONS are built on G9 5 (M1) only and are not combined with one another."""
+    if G9:
+        on = [s for s, v in (("MEM_FLOOR", MEM_FLOOR), ("MEM_SAV", MEM_SAV), ("MEM_INTF", MEM_INTF),
+                              ("TWO_STORE", TWO_STORE)) if v]
+        if on:
+            raise ConfigError(f"{', '.join(on)} (memory rival) is built on the one-store decay, not under G9 {G9}: "
+                              f"set G9=0 with it")
+    if G9_TT and (G9 != 5 or G9_TT not in (1, 2)):
+        raise ConfigError(f'G9_TT {G9_TT}: 1 (CHAIN) and 2 (SPLIT) are built, on G9 5 (M1) only (G9 is {G9})')
+    if G9_DL and (G9 != 5 or G9_DL != 1 or R30_FLOOR_GAIN or SUMMER_USE):
+        raise ConfigError(f'G9_DL {G9_DL}: 1 is built, on G9 5 (M1), without R30_FLOOR_GAIN or SUMMER_USE')
+    if G9_CONS and (G9 != 5 or G9_CONS not in (1, 2, 3, 4) or G9_TT or G9_DL):
+        raise ConfigError(f'G9_CONS {G9_CONS}: 1-4 are built, on G9 5 (M1), without G9_TT or G9_DL')
+
+
 def build(seed: int = 0) -> World:
     _check_effort_state()
+    _check_memory_config()
     rng = np.random.default_rng(seed)
     n = N_LEARNERS
     b, pi, h = rng.normal(size=n), rng.normal(size=n), rng.normal(size=n)
@@ -4435,14 +4459,7 @@ attempt, lessons, case_lesson, restudy = (_mem_wrap(attempt), _mem_wrap(lessons)
 def _g9_init(w: World):
     if getattr(w, 'g9_G', None) is not None:
         return
-    if TWO_STORE or MEM_FLOOR or MEM_INTF or MEM_SAV:
-        raise NotImplementedError('G9 is built on the one-store decay without the memory rivals')
-    if G9_TT and (G9 != 5 or G9_TT not in (1, 2)):
-        raise NotImplementedError(f'G9_TT {G9_TT}: 1 (CHAIN) and 2 (SPLIT) are built, on G9 5 (M1) only')
-    if G9_DL and (G9 != 5 or G9_DL != 1 or R30_FLOOR_GAIN or SUMMER_USE):
-        raise NotImplementedError(f'G9_DL {G9_DL}: 1 is built, on G9 5 (M1), without R30_FLOOR_GAIN or SUMMER_USE')
-    if G9_CONS and (G9 != 5 or G9_CONS not in (1, 2, 3, 4) or G9_TT or G9_DL):
-        raise NotImplementedError(f'G9_CONS {G9_CONS}: 1-4 are built, on G9 5 (M1), without G9_TT or G9_DL')
+    _check_memory_config()  # build() checks it too; here again for a switch set after the build
     n, kk = w.theta.shape
     w.g9_G, w.g9_ret = np.zeros((n, kk)), np.ones((n, kk))
     w.g9_clk, w.g9_cday = np.zeros(n), np.full(n, -1)
