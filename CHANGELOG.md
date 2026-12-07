@@ -148,6 +148,11 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Changed
 
+- `T2b_item_value_lrr` gains a third source (D0073): one learner half of KDD Cup 2010 Bridge to Algebra 2008-09,
+  already read by another analysis, so development evidence, never confirmatory; +.2289 [+.2073, +.2506]. It lies
+  inside the hull of the first two corpora's intervals, so the band [.087, .323] does not move. The source is read at
+  about 140 follow-ups per item a half against the conversion's 65 (declared; projected +.12, also inside). Registry
+  record only (`model/targets-3.yaml`); no band, role, code or reference change.
 - M4_isolates restated as M4N_isolates (D0071; `model/reviews/2026-12-07-band-review-d0071-m4n-isolates.md`), on the
   maintainer's decision to score the statistics that compute what their sources measured: the M4 verdict and
   `targets.bands()` read the nomination-like isolate share on M4_isolates's band [.02, .10], unchanged; the registry
