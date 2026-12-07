@@ -4,12 +4,21 @@ A separate Lake package (toolchain `leanprover/lean4:v4.19.0`; Mathlib pinned to
 `lakefile.toml` and `lake-manifest.json`). The base project in `formal/` stays dependency-free; nothing there
 imports this package.
 
-The top-level theorem in `formal/` is conditional: a scoped mastery claim issued by the pipeline is true for at
-least τ − ε of the learners it is issued to, given five premises — P1, evidence strictly before the claim time;
-P2, a strictly increasing domain curve; P3, the reader decides as the posterior-mass rule does; P4, the
-estimator is calibrated within ε; P5, the claim's scope matches. The results here give sufficient conditions
-for some of those premises, or say how far they carry. None of them shows that LearnerSim's code, a fitted
-model or a real population meets its hypotheses.
+The top-level theorem, `ScopedMasteryClaim.scoped_mastery_claim` in `formal/`, is conditional: a scoped mastery
+claim is true for at least τ − ε of the learners it is issued to, given six premises (`formal/README.md` gives
+each one's status):
+
+- P0 `P0_draws`: each posterior is D ≥ 1 equally weighted draws, the same D for every learner;
+- P1 `P1_preClaimEvidence`: the evidence read for a claim is the log strictly before the claim time;
+- P2 `P2_domainIsLatentCut`: the domain event (domain score ≥ c) is the event "latent state ≥ r" for one
+  crossing r (a compensatory domain score only);
+- P3 `P3_readerIsMassRule`: the reader issues exactly when the posterior mass of that event is at least τ;
+- P4 `P4_calibrated`: among the learners issued claims, the share whose claim is true is at least their mean
+  posterior mass less ε;
+- P5 `P5_scopeMatches`: the receiving requirement's scope equals the claim's scope.
+
+The results here give sufficient conditions for some of those premises, or say how far they carry. None of them
+shows that LearnerSim's code, a fitted model or a real population meets its hypotheses.
 
     cd formal/supports
     lake exe cache get                                       # Mathlib's prebuilt .olean files
@@ -20,7 +29,7 @@ model or a real population meets its hypotheses.
 CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 52 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
-## 1. The domain curve is strictly increasing (backs P2) — `DomainMonotone.lean`
+## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
 
 **Statement.** An item curve is `θ ↦ c + (d − c) · link(a (θ − b))`. If the link is strictly increasing, the
 item set is nonempty, and every item in it has weight `w > 0`, discrimination `a > 0` and asymptotes `c < d`,
@@ -123,7 +132,9 @@ predicted mass there — precision on the issued types is at least τ (`tail_cal
 division-free form `tail_calibrated_true_mass`).
 
 **Consequence for P4.** P4 must be stated as calibration on the issuing tail `{mass ≥ τ}` (one-sided: true
-rate there at least the mean predicted mass there), not as calibration overall.
+rate there at least the mean predicted mass there), not as calibration overall. `P4_calibrated` in
+`scoped_mastery_claim` is already stated that way, on the learners the claim is issued to; this result shows
+why it has to be.
 
 **Does not establish** that any estimator is calibrated on its tail, or how much data would show it; it
 says nothing about re-reading the posterior over time (that is #7).
@@ -148,6 +159,9 @@ needed.
 precision ½ = τ), but issuing at the first crossing reaches all three types, with precision ⅓
 (`misspecified_first_crossing`). The posterior is not the exact conditional probability of any history
 structure, so (b) does not apply.
+
+**For P4.** (b) shows that P4 survives a first-crossing issuing rule when the posterior is exact; (a) shows that
+it can fail under that rule when the posterior is misspecified, even though every single read meets it.
 
 **Does not establish** that LearnerSim's posterior is the exact conditional probability under the true model
 (it is not, whenever the model is misspecified); it gives no bound for an approximately exact posterior, and

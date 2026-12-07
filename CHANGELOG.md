@@ -28,7 +28,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   decision, each with a Lean counterexample or small lemma (two of them trivial, and labelled so) and, where public
   code reaches it, a synthetic replay on LearnerSim's own functions (`formal/replay/`). These smaller results are not
   a proof of the model. The audit files were drafted with OpenAI's ChatGPT and ported and checked by Claude Code; the
-  top-level theorem was written by Claude Code. No model output changed.
+  top-level theorem was written by Claude Code. Supporting results, in a separate Mathlib package `formal/supports/`
+  (built and axiom-audited in CI), give sufficient conditions for P2 and P3, show why P4 is stated on the issuing tail
+  and that it survives a first-crossing rule for an exact posterior but can fail for a misspecified one, bound how far
+  precision carries to another population (by δ over the claimed share, not δ), and bound the chance that every claim
+  on a credential holds.
+  No model output changed.
 - Three fitting rows from KDD Cup 2010 Bridge to Algebra 2008-09, one learner half already read by another analysis,
   so development targets, never confirmatory (D0072; `model/reviews/2026-12-07-band-review-gap-carry-rows.md`):
   `MF_longgap_drop` [-0.17, -0.072] and `MF_longgap_vs_short` [-0.12, -0.049] (accuracy change over gaps of 60+
