@@ -498,11 +498,23 @@
 <p>For a credential that holds several claims, the chance that all of them are right can be as low as one minus the
   sum of their individual chances of being wrong. Independent claims do better, and claims that tend to be right
   together do better still.</p>
+<p><strong>Later and elsewhere.</strong> A claim about a learner's mastery later, or in another setting, is covered
+  when the claim itself names that time and that setting, and the estimator's chances are checked there. A claim
+  about now says nothing about next term, or about a different setting. If forgetting only lowers performance between
+  practice sessions, a claim true at a later time is also true at every earlier time with no practice in between, but
+  not the other way round. Carrying a claim to another setting also needs a tested link between the two settings,
+  which the proof assumes rather than provides.</p>
+<p><strong>When every part must be passed.</strong> If a competency needs every one of its parts to be passed, rather
+  than a good enough average, the main result does not apply, because "passed every part" is not one cut on one scale.
+  What can be shown instead is this. A learner who has truly mastered every part, but is checked once on each, fails
+  somewhere more often as parts are added; when the checks are independent this gets strictly worse with each part.
+  Judging each part by the majority of several attempts reduces those false fails, provided each attempt is more
+  likely than not to succeed.</p>
 <p>The proofs and their conditions are in <a href="https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/formal/README.md">formal/README.md</a>, and the audit of how each
   part of the model hands its result to the next is in <a href="https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/formal/AUDIT.md">formal/AUDIT.md</a>.</p>
 </div>
 </div></details>
-<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Definitions</summary><div class="inner"><p>The top-level result is <code>ScopedMasteryClaim.scoped_mastery_claim</code>, over a finite population and finite posterior draws, in a Lean 4 project with no dependencies. The supporting results are in a separate Lean package that uses Mathlib, <code>formal/supports/</code>: <code>DomainMonotone</code> (P2), <code>ReviewBand</code> (P3), <code>TailCalibration</code>, <code>SequentialIssuance</code> and <code>NoisyProbe</code> (P4), <code>CalibrationTransfer</code> (P5), <code>scoped_mastery_claim_transfer</code> (P6, the top-level result carried to a population within total variation δ) and <code>MultipleClaims</code>; <code>first_crossing_approx</code> gives precision ≥ τ &minus; η for a first-crossing rule whose posterior is within η of the exact one at every read. Every result is built in continuous integration with warnings as errors, and an axiom audit admits only Lean's standard axioms. The precision bound under a population shift is precision<sub>B</sub> ≥ q &minus; δ / mass<sub>B</sub>(claimed), where q is the precision on the tested population and δ the total variation distance; the union bound for k claims is 1 &minus; k(1 &minus; τ).</p></div></details>
+<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Definitions</summary><div class="inner"><p>The top-level result is <code>ScopedMasteryClaim.scoped_mastery_claim</code>, over a finite population and finite posterior draws, in a Lean 4 project with no dependencies. The supporting results are in a separate Lean package that uses Mathlib, <code>formal/supports/</code>: <code>DomainMonotone</code> (P2), <code>ReviewBand</code> (P3), <code>TailCalibration</code>, <code>SequentialIssuance</code> and <code>NoisyProbe</code> (P4), <code>CalibrationTransfer</code> (P5), <code>scoped_mastery_claim_transfer</code> (P6, the top-level result carried to a population within total variation δ) <code>MultipleClaims</code> and <code>ConjunctiveCompetency</code> (a competency that needs every part passed); <code>first_crossing_approx</code> gives precision ≥ τ &minus; η for a first-crossing rule whose posterior is within η of the exact one at every read. Every result is built in continuous integration with warnings as errors, and an axiom audit admits only Lean's standard axioms. The precision bound under a population shift is precision<sub>B</sub> ≥ q &minus; δ / mass<sub>B</sub>(claimed), where q is the precision on the tested population and δ the total variation distance; the union bound for k claims is 1 &minus; k(1 &minus; τ).</p></div></details>
 </section>
 
 <section aria-labelledby="limits">
