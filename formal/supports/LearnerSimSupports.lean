@@ -7,3 +7,4 @@ import LearnerSimSupports.TailCalibration
 import LearnerSimSupports.SequentialIssuance
 import LearnerSimSupports.MultipleClaims
 import LearnerSimSupports.MasteryClaimTransfer
+import LearnerSimSupports.ConjunctiveCompetency

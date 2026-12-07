@@ -29,7 +29,7 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 69 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 88 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
@@ -219,10 +219,43 @@ concrete setting meets P0 to P5, and simulated precision is 1. The real populati
 learners can be described by the simulator's learner types at all; that is the content of P6, which no result
 here supports.
 
+## 10. A competency that needs every component to pass — `ConjunctiveCompetency.lean`
+
+The core theorem does not apply here: the event "every component passed" is not a single cut on one latent
+quantity, so P2 fails. These results say what can be said instead, for `k` components.
+
+**(1) Claim precision.** On the learners the conjunctive claim is issued to, if component `i`'s claim is true for a
+share at least `τ i`, the conjunctive claim is true for a share at least `1 − Σ (1 − τ i)`, under any dependence
+between components (`conj_precision`; on a whole population, `all_pass_lower`). Attained: two components each true
+for ⅔ of the claimed learners, with disjoint failures, are both true for ⅓ (`conj_precision_attained`). Independent
+components (a product space) give `∏ P(E i) ≥ ∏ τ i` (`independent_conj`).
+
+**(2) False fails of true masters.** A learner who meets every component, observed once on each and passing
+component `i` with probability `p i`:
+- under independence passes all with probability `∏ p i` (`independent_conj`), at most every `p j`
+  (`prod_le_each`); with every `p i = p ∈ (0, 1)` this is `p ^ k`, strictly decreasing in `k`
+  (`equal_pass_strictAnti`) and tending to 0 (`equal_pass_tendsto_zero`);
+- under any dependence passes all with probability at least `1 − Σ (1 − p i)` (`all_pass_lower`);
+- requiring more components never raises the all-pass probability (`more_components_never_help`), and under
+  independence a further component with `p j < 1` strictly lowers it when it is positive
+  (`independent_more_components_hurt`).
+
+**(3) Pooling.** Judging a component by the majority of `2m + 1` independent attempts, each passing with probability
+`p` (`atLeast`, `exactly`: the count of passes, by conditioning on the last attempt; `exactly_closed` gives the
+binomial form): the step from `2m + 1` to `2m + 3` attempts adds `C(2m+1, m) (p(1 − p))^(m+1) (2p − 1)`
+(`majority_succ`). So for `p ∈ [½, 1]` the majority pass probability is at least the single-attempt `p` and does
+not fall as attempts are added (`majority_ge_single`, `majority_mono`), and for `½ < p < 1` it rises strictly with
+`m` (`majority_strict`): each component's false-fail falls. Pooled per component and independent across components,
+a true master's all-pass probability is at least the single-attempt `∏ p i` (`pooled_conj_ge`).
+
+**Does not establish** the per-component pass probabilities or precisions of any test, that attempts are
+independent (practice and fatigue make them not), or anything for `p < ½`, where majority voting lowers the pass
+probability. "At least `j` of `n`" for other `j` is defined (`atLeast`) but only majority is analysed.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the nine files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 69 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSupports/*.lean` | the ten files above |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 88 theorems, and its checker (the base project's, reading this `Audit.lean`) |
