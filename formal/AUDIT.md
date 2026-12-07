@@ -30,8 +30,9 @@ byte-identical output.
 
 **Exact limit.** A logged score that sums durable knowledge, item memory and help can read 90 for two states whose
 fresh, independent score is 90 and 60; no function of the log recovers both
-(`LearnerModelStress.log_only_cannot_recover_durable`). An answer logged at or after the claim time is not evidence
-for the claim (`claim_time_answer_is_excluded`).
+(`LearnerModelStress.log_only_cannot_recover_durable`). If evidence for a claim is defined as the log strictly before the claim
+time, an answer logged at or after that time does not change it (`claim_time_answer_is_excluded`, a check of that
+definition).
 
 **Replay.** Two retention worlds, one where durable skill persists and one where only the item trace does, have
 exactly equal laws over all 16 four-occasion repeated-item histories (enumerated in fractions; repeat success
@@ -54,7 +55,8 @@ or evidence there.
 **Replay.** A 40-learner world (`world.build(seed=41027)`), restored from the same snapshot for each of 40 matched
 seeds (1,600 outcomes per condition), with no item trace, no help and no cue. The fresh, unaided, uncued success
 rate was .5019 now and .4475 on items 0.3 farther away. On a planted higher-strength state it was .6644 now and
-.6538 after 30 idle days (`world.decay_to`). The snapshot was unchanged by the replays.
+.6538 after 30 idle days (`world.decay_to`); at the generated cohort's own state it was unchanged (.5019) after 30
+idle days. The snapshot was unchanged by the replays.
 
 **Consequence.** A claim states its context and horizon. Evidence at one does not carry to the other without a
 stated model of the change.
@@ -62,8 +64,8 @@ stated model of the change.
 ## 3. Knowledge structure → the target task set
 
 **Exact limit.** With task scores 95 and 65, moving the first task's weight from 75% to 25% moves the domain score
-from 87.5 to 72.5, across an 80 cut (`task_mix_can_reverse_verdict`); and a strong weighted mean can hide a
-critical task scored 0 (`mean_cut_can_hide_critical_failure`).
+from 87.5 to 72.5, across an 80 cut (`task_mix_can_reverse_verdict`); and, as an arithmetic example, a 90/10
+weighted mean reaches an 80 cut with the second task scored 0 (`mean_cut_can_hide_critical_failure`).
 
 **Replay.** The practice sampler (`world.short_item`), on one learner and component over 2,400 draws, drew all 20
 items in the pool at the default `PRAC_SEL = 0` (largest share 5.8%) and 4 items with the adaptive switch on
@@ -80,10 +82,12 @@ competency only with an explicit alignment assumption or a validation for that s
 **Exact limit.** Two posteriors with the same task-wise predictive means (95% and 95%) give domain mastery masses of
 95% and 90% at an 80% cut, and opposite decisions at a 95% threshold; no rule reading only the means reproduces both
 (`MasteryDomainJointAudit`). When the domain event and a latent-cut event agree state by state, the latent cut gives
-the same posterior mass over any finite set of draws (`domain_tail_via_cut`). Replacing a crossing below a grid by
-the grid's end drops eligible states (`clamping_low_cut_loses_eligible_states`). With a monotone domain curve and
-survival function, checking the domain curve at the lower credible quantile is the same decision as checking the
-mass at the crossing (`ClaimQuantile.claim_via_lower_quantile`), so no tabulated inversion is needed.
+the same posterior mass over any finite set of draws (`domain_tail_via_cut`). As a definition check, a state between a
+crossing below a grid and the grid's lower end meets the true cut and not the clamped one
+(`clamping_low_cut_loses_eligible_states`). With a strictly increasing domain curve and a strictly decreasing
+survival function, and given a state where the curve equals the score cut and one where the survival function equals
+the mass cut, checking the domain curve at that lower credible quantile is the same decision as checking the mass at
+the crossing (`ClaimQuantile.claim_via_lower_quantile`), so no tabulated inversion is needed.
 
 **Replay.** `estimator.conjunctive` kept the shared learner factor: with marginal masses of .96 on each of two
 components, the joint mass was .9596 with a fully shared factor (exact .96) and .9213 with independent components
@@ -98,7 +102,7 @@ case rather than a withheld one where the numerics cannot decide.
 ## 5. A mastery claim → a receiving readiness decision
 
 **Exact limit.** The example scope check passes only if the claim covers every required task, the same context and
-the same horizon (`readiness_requires_scope`); a valid two-task claim is refused for an extra task, a changed
+the same horizon (`readiness_requires_scope`); a two-task claim that passes its own check is refused for an extra task, a changed
 context and a changed horizon (`valid_narrow_claim_cannot_license_broader_readiness`). Exact matching is a
 conservative example; anything broader needs a stated transport or evidence-mapping rule.
 

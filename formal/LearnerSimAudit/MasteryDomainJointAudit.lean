@@ -30,7 +30,7 @@ Only the both state has score at least 80%. -/
 def masteryMass (p : Posterior) : Nat := p.both
 def issue (p : Posterior) : Bool := decide (95 ≤ masteryMass p)
 
-/-- The sharp general lower and upper bounds for two events with given
+/-- The general (Fréchet) lower and upper bounds for two events with given
 marginals, expressed without subtraction on natural numbers. -/
 theorem marginal_bounds (p : Posterior) :
     taskA p + taskB p ≤ 100 + masteryMass p ∧

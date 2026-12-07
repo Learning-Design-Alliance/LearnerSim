@@ -12,7 +12,7 @@ only (`propext`, `Classical.choice`, `Quot.sound`; no `sorry`, no added axiom).
 
 CI runs both on every push and pull request that touches `formal/` (`.github/workflows/formal.yml`).
 
-**Provenance.** The four Lean files and the replay fixtures were drafted with OpenAI's ChatGPT. Claude Code
+**Provenance.** The three Lean files and the replay fixtures were drafted with OpenAI's ChatGPT. Claude Code
 ported them to this project (module layout, a Mathlib-free statement of `ClaimQuantile`, the axiom audit), reran
 the fixtures against this repository's public functions, and checked them. The results are exact statements about
 the small models in their hypotheses. They are not proofs that the simulator's mechanisms, E3 or any estimator is
@@ -29,9 +29,9 @@ Nine results, one or two per connection (`AUDIT.md` gives the connection each on
 | `log_only_cannot_recover_durable` | no function of a logged score recovers durable skill | a toy log that sums durable skill, item memory and help; two states log 90, one has durable 90 and the other 60 |
 | `baseline_does_not_identify_delay_or_transfer` | two worlds agree at the observed context and time and differ after a delay and in another context | two Boolean worlds; scores 90 and 60 |
 | `task_mix_can_reverse_verdict` | with task scores 95 and 65, moving the first task's weight from 75% to 25% moves the domain score from 87.5 across an 80 cut to 72.5 | natural-number weights out of 100 |
-| `mean_cut_can_hide_critical_failure` | a 90/10 weighting passes an 80 cut while the second task scores 0 | as above |
+| `mean_cut_can_hide_critical_failure` | an arithmetic example: a 90/10 weighting reaches an 80 cut with the second task scored 0 (no per-task check is modelled) | as above |
 | `domain_tail_via_cut` | if `threshold ≤ domain s ↔ cut ≤ s` for every state, the posterior draws passing the domain cut are exactly those passing the latent cut | any finite list of draws, repeats allowed; the pointwise equivalence is the hypothesis |
-| `clamping_low_cut_loses_eligible_states` | replacing a crossing below a grid by the grid's lower end drops a state between the two | natural-number states with `crossing ≤ state < gridLow` |
+| `clamping_low_cut_loses_eligible_states` | a definition check: a state with `crossing ≤ state < gridLow` meets the true cut and not the clamped one (no grid or draws are modelled) | natural-number states with `crossing ≤ state < gridLow` |
 | `claim_time_answer_is_excluded` | evidence for a claim at time t is the log strictly before t, so an answer logged at t or later does not change it | the evidence prefix is defined as the strict filter `time < claimTime` |
 | `readiness_requires_scope` | the example scope check passes only if the claim covers every required task, the same context and the same horizon | exact matching; a broader rule needs its own transport or evidence-mapping assumption |
 | `valid_narrow_claim_cannot_license_broader_readiness` | a two-task claim is refused for an extra task, a changed context and a changed horizon | the exact-match rule above |

@@ -64,15 +64,14 @@ theorem domain_tail_via_cut {α : Type} (draws : List α)
     simp only [bridge (state w)]
   rw [same]
 
-/-- Replacing a crossing below the grid by the grid's lower endpoint
-removes all posterior draws between the real crossing and that endpoint. -/
+/-- Definition check: a state between a crossing below the grid and the
+grid's lower endpoint meets the true cut but not the clamped one. -/
 theorem clamping_low_cut_loses_eligible_states {crossing firstState gridLow : Nat}
     (inBand : crossing ≤ firstState) (belowGrid : firstState < gridLow) :
     decide (crossing ≤ firstState) = true ∧ decide (gridLow ≤ firstState) = false := by
   simp [inBand, Nat.not_le.mpr belowGrid]
 
-/-- Qualifying evidence has a strict cutoff even when it is reweighted
-for a date after the claim. -/
+/-- Qualifying evidence is the log strictly before the claim time. -/
 def evidencePrefix (claimTime : Nat) (log : List (Nat × Bool)) : List (Nat × Bool) :=
   log.filter fun event => decide (event.1 < claimTime)
 
