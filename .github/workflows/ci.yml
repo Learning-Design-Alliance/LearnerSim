@@ -40,6 +40,10 @@ jobs:
         run: python3 checks/fast_tier.py
       - name: The long-gap and day-carry statistics against constructed logs (checks/test_gap_carry.py; D0072)
         run: python3 checks/test_gap_carry.py
+      - name: E3's learner and day random-effect option, off byte-identical and on reproducing its reference (checks/test_e3_re.py)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_re.py
       - name: The mechanism registry's provisional-rung rule (D0019; model/test_mechanisms_registry.py)
         working-directory: model
         run: python3 test_mechanisms_registry.py
