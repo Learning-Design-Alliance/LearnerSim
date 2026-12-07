@@ -3187,7 +3187,7 @@ def main():
               and _all(inside(k, r[k]) for k in ("M1_switch_rw", "M1_asymmetry", "M1_neither_gain")),
         "M2": inside("M2_ratio", r["M2_ratio"]),
         "M3": _all(inside(k, r[k]) for k in ("M3_pairs", "M3_wrong_hub", "M3_right_hub")),
-        "M4": _all(inside(k, r[k]) for k in ("M4_density", "M4N_isolates", "M4_reciprocity", "M4_downhill")),  # restated D0070 (M4_isolates reported)
+        "M4": _all(inside(k, r[k]) for k in ("M4_density", "M4N_isolates", "M4_reciprocity", "M4_downhill")),  # restated D0071 (M4_isolates reported)
         "TK": inside("TK_trap", r["TK_trap"]) and r["TK_other"] < r["TK_trap"],
         "PH": (r["PH_style_intrusive_r"] < 0 if HARNESS_1104 else  # PH style review 2026-11-04 (a calibration check)
                inside("PH_intrusive", r["PH_intrusive"]) and inside("PH_supportive", r["PH_supportive"])),

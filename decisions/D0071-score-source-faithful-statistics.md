@@ -1,4 +1,4 @@
-# D0070 Score the source-faithful statistics: M4_isolates restated as M4N_isolates
+# D0071 Score the source-faithful statistics: M4_isolates restated as M4N_isolates
 
 Recorded 7 Dec 2026, on the maintainer's decision of 7 Dec 2026 (option A of the research programme's mismatch-fix
 study). Made and merged by an agent, under the programme's rule for an agent's own pull request.
@@ -49,4 +49,4 @@ gap between ability thirds. Both are recorded as confirmed out, not hidden by ke
 measuring something else, so it says nothing about the source's estimand. *Re-derive M4N_isolates's band*: the source
 reports the classroom isolate share directly (M .06, SD .09), which is what M4N computes; the band stands.
 
-Band review: `model/reviews/2026-12-07-band-review-d0070-m4n-isolates.md`.
+Band review: `model/reviews/2026-12-07-band-review-d0071-m4n-isolates.md`.

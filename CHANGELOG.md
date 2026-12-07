@@ -132,7 +132,7 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Changed
 
-- M4_isolates restated as M4N_isolates (D0070; `model/reviews/2026-12-07-band-review-d0070-m4n-isolates.md`), on the
+- M4_isolates restated as M4N_isolates (D0071; `model/reviews/2026-12-07-band-review-d0071-m4n-isolates.md`), on the
   maintainer's decision to score the statistics that compute what their sources measured: the M4 verdict and
   `targets.bands()` read the nomination-like isolate share on M4_isolates's band [.02, .10], unchanged; the registry
   gains its entry (diagnostic, provisional) and M4_isolates reads retired. M4N_isolates reads .197 at full size (0 of

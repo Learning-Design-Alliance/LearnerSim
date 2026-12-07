@@ -1,6 +1,6 @@
-# Band review: M4_isolates restated as M4N_isolates (D0070)
+# Band review: M4_isolates restated as M4N_isolates (D0071)
 
-Written 7 Dec 2026 for the pull request that records D0070. **No band edge changed.** M4N_isolates is scored on
+Written 7 Dec 2026 for the pull request that records D0071. **No band edge changed.** M4N_isolates is scored on
 M4_isolates's band, [.02, .10], unchanged, from the same source record; the band is carried by `targets.RESTATED`
 (`current()` copies a restated statistic's band to its new name), not written anew.
 

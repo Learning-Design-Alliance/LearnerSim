@@ -2681,7 +2681,7 @@ entries:
     value: 'yes'
     basis: moved (|z| >= 3) by 1 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: diagnostic
-  role_basis: 'retired: restated as M4N_isolates (targets.RESTATED, D0070)'
+  role_basis: 'retired: restated as M4N_isolates (targets.RESTATED, D0071)'
   staged: 'STAGED_OFF_AGE_1 report_only: no age source reports isolates; the harness counts any help event'
   provisional: true
 - key: M4N_isolates
@@ -2814,7 +2814,7 @@ entries:
     value: unspecified
     basis: not in out/discrimination.json (a D0042 key, computed after that run)
   role: diagnostic
-  role_basis: 'restates M4_isolates (D0070) and keeps its report-only staging: STAGED_OFF_AGE_1 report_only (no age source
+  role_basis: 'restates M4_isolates (D0071) and keeps its report-only staging: STAGED_OFF_AGE_1 report_only (no age source
     reports isolates)'
   provisional: true
 - key: M4_reciprocity
