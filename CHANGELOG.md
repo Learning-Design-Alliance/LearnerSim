@@ -132,6 +132,13 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Changed
 
+- M4_isolates restated as M4N_isolates (D0070; `model/reviews/2026-12-07-band-review-d0070-m4n-isolates.md`), on the
+  maintainer's decision to score the statistics that compute what their sources measured: the M4 verdict and
+  `targets.bands()` read the nomination-like isolate share on M4_isolates's band [.02, .10], unchanged; the registry
+  gains its entry (diagnostic, provisional) and M4_isolates reads retired. M4N_isolates reads .197 at full size (0 of
+  12 spent seeds in band) and is confirmed out in the fast tier, not gated; M4_isolates leaves the gated fast targets
+  and the seed SDs. The C4 (C4S_*), KP-b (KPbT_*) and HARNESS_1101/1104 parts of the decision were already in effect.
+  No simulator output changed; the reference is unchanged.
 - Held-out ablation z sealed, and IL1_d1 a calibration target (D0069; `model/reviews/2026-12-06-band-review-held-out-z-il1.md`):
   the 1,265 held-out entries of `model/out/discrimination-v2/result-fixed.json`'s `z` map and the four held-out rows of
   `model/out/NOCHUNKS-R5.txt` are read from the private file; `mechanisms_registry.py --check` checks each isolation

@@ -8,6 +8,8 @@
 # TG_ratio left the list with D0046: it went report-only (targets.STAT_IN_DOUBT), so it is no longer a live band.
 # The 21 held-out statistics among them left the list with D0047 (checks/sealed-keys.json): a public gate on every
 # push would select each change to keep them in band, and print their values and bands in public CI logs.
+# M4_isolates left the list with D0070: it is restated as M4N_isolates, the source's nomination-like isolate, which
+# is confirmed out below.
 # D0061: the fast tier reads the release base as it ships (R5 on). A fast target confirmed outside its band at full size
 # on that base moves to confirmed_out with its reading: printed on every run, not gated, its band not moved.
 targets:
@@ -20,7 +22,6 @@ targets:
 - H1_bottom
 - H1_top
 - S1_harvesters
-- M4_isolates
 - PH_supportive
 - N1_low
 - N1_high
@@ -38,3 +39,6 @@ confirmed_out:
   C4S_top: 'D0064: on the diagnostic instrument the thirds move together and the gap stays closed (C4S_gap): .546 in the
     fast world, inside [.60, .78] on 1 of 16 spent seeds, .537 on eight fresh seeds; the same finding as C4S_gap; C4 not
     credited'
+  M4N_isolates: 'D0070 (restates M4_isolates): full size on the release base (1,500 learners, spent seeds 20-31, at
+    948b067) .197, above [.02, .10] on 12 of 12, where M4_isolates read .037 (12 of 12 inside); a misfit of the help
+    network, to fix in the model, not in the statistic'

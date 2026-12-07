@@ -2681,8 +2681,141 @@ entries:
     value: 'yes'
     basis: moved (|z| >= 3) by 1 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: diagnostic
-  role_basis: 'STAGED_OFF_AGE_1 report_only: no age source reports isolates; the harness counts any help event'
+  role_basis: 'retired: restated as M4N_isolates (targets.RESTATED, D0070)'
   staged: 'STAGED_OFF_AGE_1 report_only: no age source reports isolates; the harness counts any help event'
+  provisional: true
+- key: M4N_isolates
+  pattern: M4
+  clauses:
+  - id: dir
+    text: A few learners in a class are isolates in the help network, and many classes have none.
+    grade: hazy
+    reconciled: agree
+    band_adequacy: adequate
+    role: report-only
+    grades:
+    - grader: A
+      graded_by: agent:blind grader A, batch 3 (reviews/2026-11-06-blind-grades-b3-A.yaml; 6 Nov workflow)
+      graded_at: '2026-11-06'
+      blind: true
+      grade: hazy
+      basis: 'van Rijsewijk et al. 2018: 54 classrooms, 1,144 first- and second-year students at one Dutch school, mean age
+        13.1. Proportion of isolates M = .06, SD = .09, range 0-.50; 61 students (5.4%) in 32 classrooms; 22 of 54 classrooms
+        had none. No CI printed; from SD/sqrt(54) about [.035, .085]. N: one school, one wave. ID: help of any kind, and nominations
+        from 30 students who named almost everyone were recoded as missing. AGE: the record flags OFF.'
+      read_level: FULL
+      source_locator: van Rijsewijk et al. 2018, PLOS ONE (PMC6300215), Results, Table 1
+      band_adequacy_read: adequate
+      clause_text: A few learners in a class are isolates in the help network, and many classes have none.
+    - grader: B
+      graded_by: agent:blind grader B, batch 3 (reviews/2026-11-06-blind-grades-b3-B.yaml; 6 Nov workflow)
+      graded_at: '2026-11-06'
+      blind: true
+      grade: hazy
+      basis: 61 of 1,144 students (5.4%) in 54 Dutch classrooms; classroom proportion of isolates M .06, SD .09, range .00-.50
+        (Table 1); one cross-sectional nomination study ('Who helps you with problems?'), descriptive, no interval printed
+        (SE of the classroom mean ~.012 computed here); M age 13.1 (record age OFF). Codes AGE, N. Band excludes 0.
+      read_level: FULL
+      source_locator: van Rijsewijk et al. 2018 PLOS ONE 13(12):, full text, Method (sample) and Table 1 / Results
+      band_adequacy_read: adequate
+      clause_text: A small share of students in classroom help networks are isolates (neither give nor receive help nominations).
+    status: in-force
+    decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
+    counterfactual_print: true
+  - id: size
+    text: The share of isolates per class is .02-.10.
+    grade: hazy
+    reconciled: agree
+    band_adequacy: adequate
+    role: report-only
+    grades:
+    - grader: A
+      graded_by: agent:blind grader A, batch 3 (reviews/2026-11-06-blind-grades-b3-A.yaml; 6 Nov workflow)
+      graded_at: '2026-11-06'
+      blind: true
+      grade: hazy
+      basis: M .06 (SD .09; skewed, range 0-.50); the computed interval [.035, .085] lies inside the band, but no interval
+        is printed. N (one school), ID (help defined broadly; recoding), AGE (record OFF). Band excludes 0.
+      read_level: FULL
+      source_locator: van Rijsewijk et al. 2018, Table 1 and text on isolates
+      band_adequacy_read: adequate
+      clause_text: The share of isolates per class is .02-.10.
+    - grader: B
+      graded_by: agent:blind grader B, batch 3 (reviews/2026-11-06-blind-grades-b3-B.yaml; 6 Nov workflow)
+      graded_at: '2026-11-06'
+      blind: true
+      grade: hazy
+      basis: 5.4% (student level), .06 (classroom mean); classroom range reaches .50; no printed interval. Codes AGE, N.
+      read_level: FULL
+      source_locator: van Rijsewijk et al. 2018 PLOS ONE 13(12):, full text, Method (sample) and Table 1 / Results
+      band_adequacy_read: adequate
+      clause_text: Share of isolates is .02-.10.
+    status: in-force
+    decision: 'proposed, not in the decision log: the 2026-11-06 blind-grade reconciliation under rules (out/audit/blind-grades-2026-11-06-reconciled.md)'
+    counterfactual_print: true
+  band:
+  - 0.02
+  - 0.1
+  band_from: targets.current
+  type: constant
+  type_basis: 'band shape: a scalar band'
+  source:
+    citation: van Rijsewijk et al. 2016, 2018 (PR l.123)
+    locator: unspecified
+    read_level: unspecified
+    licence: unspecified
+    catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
+  wiki:
+    pending: ingest
+  estimand:
+    population_age: Dutch 12–14-year-olds
+    unit: 'Classroom: proportion of isolates per classroom, 54 classrooms, mean size 21.27 (SD 4.69), 1,144 students (2018,
+      p. 6; Table 1, p. 8).'
+    instrument: self-report (catalogue code SR (nominations))
+    reliability: 'not reported in the source: not reported (searched: 2018 Measures, Results). Data handling: 30 students
+      who named (almost) everyone had their outgoing nominations recoded as missing; 35 students absent at the December assessment
+      (2018, p. 6).'
+    timing_lag: Network measured December 2011 (2018, p. 6), one time point; no lag for the isolate count.
+    contrast: Distribution across classrooms; no contrast.
+    controls: none for the descriptive statistic.
+    estimator: 'Proportion of isolates = isolates / classroom size. Across 54 classrooms: "ranged from 0 to .50 (M = .06,
+      SD = .09), where .50 was an outlier (it was followed by value .31)"; "In many networks (22 of the 54 classrooms), however,
+      no one was excluded from help relations" (2018, Results, p. 9; Table 1, p. 8). Students: "61 isolates in the sample
+      (5.4%), spread out over 32 classrooms" (p. 11). Cluster means .05, .02, .27 (p. 12-13).'
+    observed_or_latent: observed (from nominations).
+  estimand_audit:
+    by: blind source audit, 1 Dec 2026 (four readers who did not see the registry's estimand, harness or any model output;
+      compared with the registry afterwards)
+    coder: model (agent readers); reference none (no human check), so read at lowered confidence
+    read_level: FULL
+    filled:
+    - unit
+    - reliability
+    - timing_lag
+    - contrast
+    - controls
+    - estimator
+    - observed_or_latent
+    corrected: []
+  harness:
+    statistic: 'patterns.m4_nominations(w)[''M4N_isolates'']: the year-1 help events give a nomination network by the registered
+      count rule (j is named by an asker after at least M4_C of the asker''s help events from j; D0042); a learner who names
+      nobody and is named by nobody is an isolate; the isolate share per class, averaged over classes. One value per seed.'
+    function: patterns.m4_nominations
+    mismatches: unspecified
+  uncertainty:
+    source_se: unspecified
+    mc_se: 'unspecified: not in out/harm-reference.json (M4_isolates''s per-seed SD there is the old statistic''s)'
+    reference_reliability: unspecified
+    declared_mismatch: unspecified
+  age_status: 'OFF'
+  age_note: Dutch 12–14-year-olds
+  discriminating:
+    value: unspecified
+    basis: not in out/discrimination.json (a D0042 key, computed after that run)
+  role: diagnostic
+  role_basis: 'restates M4_isolates (D0070) and keeps its report-only staging: STAGED_OFF_AGE_1 report_only (no age source
+    reports isolates)'
   provisional: true
 - key: M4_reciprocity
   pattern: M4
