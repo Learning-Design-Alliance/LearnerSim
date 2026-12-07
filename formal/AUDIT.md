@@ -1,0 +1,124 @@
+# Whole-model connection audit: from learner state to a mastery claim
+
+This audit follows one path through the model and checks the five places where one part hands its result to the
+next:
+
+1. learner state → observed performance;
+2. context and time → future target performance;
+3. knowledge structure → the target task set;
+4. state uncertainty → the mastery decision;
+5. a mastery claim → a receiving readiness decision.
+
+At each connection it gives an **exact limit**, a Lean result in `formal/LearnerSimAudit/` (`README.md` lists their
+hypotheses), and where one exists a **replay**, a synthetic fixture run through LearnerSim's public functions
+(`replay/replay_public.py`; output in `replay/results.json`). The limits are exact statements about small models.
+The replays show what the current code does on constructed inputs; their numbers are fixture outputs, not estimates
+about learners. Neither is a proof that the simulator, E3 or any estimator is right.
+
+**Provenance.** The audit, the Lean files and the fixtures were drafted with OpenAI's ChatGPT. Claude Code ported
+them to this repository, kept only the parts that run on public code, reran every replay and checked the Lean
+build and axiom audit (CI: `.github/workflows/formal.yml`).
+
+**Run on** LearnerSim `main` at `531a4733a497a3ea9b4bdb58ea2c7e884c29c994` with Python 3.13 and the pinned
+versions in `model/requirements.txt` (the hashes of the modules read are in `results.json`). Two runs gave
+byte-identical output.
+
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 formal/replay/replay_public.py --learnersim . \
+        --output formal/replay/results.json
+
+## 1. Learner state → observed performance
+
+**Exact limit.** A logged score that sums durable knowledge, item memory and help can read 90 for two states whose
+fresh, independent score is 90 and 60; no function of the log recovers both
+(`LearnerModelStress.log_only_cannot_recover_durable`). An answer logged at or after the claim time is not evidence
+for the claim (`claim_time_answer_is_excluded`).
+
+**Replay.** Two retention worlds, one where durable skill persists and one where only the item trace does, have
+exactly equal laws over all 16 four-occasion repeated-item histories (enumerated in fractions; repeat success
+probabilities 1/2, 1/4, 5/32, 7/64 in both). Sampled with common random numbers, E3-A12 and BKT, calibrated on 2,048
+learners, gave byte-identical forecasts for the 4,096 paired histories of the two worlds. So repeated-item
+prediction, however good (E3-A12's log loss .5126 against .5126 for the exact oracle), cannot tell the worlds apart:
+the durable quantity is not identified by that channel. On a second fixture (41 learners, 36 answers each, one at
+the claim time), flipping every answer logged at the claim's timestamp left the filter's forecasts at that
+timestamp and `estimator.sites_at` unchanged, and each learner's evidence count was 35.
+
+**Consequence.** Keep timestamps, and keep fresh independent evidence, familiar-item performance and assisted
+performance apart. A good fit on the observed channel does not make the durable quantity identifiable.
+
+## 2. Context and time → future target performance
+
+**Exact limit.** Two worlds that agree at the observed context and time can differ after a delay and in another
+context (`baseline_does_not_identify_delay_or_transfer`). A claim at another context or horizon needs an assumption
+or evidence there.
+
+**Replay.** A 40-learner world (`world.build(seed=41027)`), restored from the same snapshot for each of 40 matched
+seeds (1,600 outcomes per condition), with no item trace, no help and no cue. The fresh, unaided, uncued success
+rate was .5019 now and .4475 on items 0.3 farther away. On a planted higher-strength state it was .6644 now and
+.6538 after 30 idle days (`world.decay_to`). The snapshot was unchanged by the replays.
+
+**Consequence.** A claim states its context and horizon. Evidence at one does not carry to the other without a
+stated model of the change.
+
+## 3. Knowledge structure → the target task set
+
+**Exact limit.** With task scores 95 and 65, moving the first task's weight from 75% to 25% moves the domain score
+from 87.5 to 72.5, across an 80 cut (`task_mix_can_reverse_verdict`); and a strong weighted mean can hide a
+critical task scored 0 (`mean_cut_can_hide_critical_failure`).
+
+**Replay.** The practice sampler (`world.short_item`), on one learner and component over 2,400 draws, drew all 20
+items in the pool at the default `PRAC_SEL = 0` (largest share 5.8%) and 4 items with the adaptive switch on
+(`PRAC_SEL = 1`; largest share 26.5%). And on a state with one strong and one failed component (latent means 3 and
+−1), `estimator.compensatory` at weights .9/.1 gave a mass of 1.00 while `estimator.conjunctive` gave 0.00 for all
+components passing: the two functions implement different events.
+
+**Consequence.** Version the task pool and its weights. Say whether a competency is compensatory or needs every
+critical component, and which function implements it. A practice pool supports a claim about an external
+competency only with an explicit alignment assumption or a validation for that scope.
+
+## 4. State uncertainty → the mastery decision
+
+**Exact limit.** Two posteriors with the same task-wise predictive means (95% and 95%) give domain mastery masses of
+95% and 90% at an 80% cut, and opposite decisions at a 95% threshold; no rule reading only the means reproduces both
+(`MasteryDomainJointAudit`). When the domain event and a latent-cut event agree state by state, the latent cut gives
+the same posterior mass over any finite set of draws (`domain_tail_via_cut`). Replacing a crossing below a grid by
+the grid's end drops eligible states (`clamping_low_cut_loses_eligible_states`). With a monotone domain curve and
+survival function, checking the domain curve at the lower credible quantile is the same decision as checking the
+mass at the crossing (`ClaimQuantile.claim_via_lower_quantile`), so no tabulated inversion is needed.
+
+**Replay.** `estimator.conjunctive` kept the shared learner factor: with marginal masses of .96 on each of two
+components, the joint mass was .9596 with a fully shared factor (exact .96) and .9213 with independent components
+(exact .9216), on opposite sides of a 95% threshold.
+
+**Consequence.** Keep estimation, task response, domain aggregation, numerical inversion and the threshold as
+separate, visible steps. A decision needs the joint posterior over the domain, not the task-wise means. LearnerSim's
+own reference-curve inversion (`estimator.ref_cut`) is closed form and returns ±∞ outside the asymptotes; a reader
+that inverts a fixed grid should solve the continuous curve or evaluate it at the quantile, and report an unresolved
+case rather than a withheld one where the numerics cannot decide.
+
+## 5. A mastery claim → a receiving readiness decision
+
+**Exact limit.** The example scope check passes only if the claim covers every required task, the same context and
+the same horizon (`readiness_requires_scope`); a valid two-task claim is refused for an extra task, a changed
+context and a changed horizon (`valid_narrow_claim_cannot_license_broader_readiness`). Exact matching is a
+conservative example; anything broader needs a stated transport or evidence-mapping rule.
+
+**Replay.** None. LearnerSim has no receiving readiness function; this connection is a Lean fixture only.
+
+**Consequence.** A receiver can check its own narrower task and context requirement against an attested mastery
+record without changing the claim. A readiness prediction needs validation against the receiver's own criterion.
+
+## Claim model update (proposed)
+
+The audit motivates keeping three decisions apart: course completion, mastery within a defined task domain, and a
+retention or transfer forecast that needs validation for its outcome, context, population and horizon.
+`CLAIM-POLICY.md` sets this out and `ClaimPolicy.lean` checks it. It is a proposed policy; the estimator is unchanged.
+
+## What is not replayed
+
+- **The held-out mastery reader is not part of LearnerSim.** The original audit also traced a synthetic log through a
+  held-out mastery reader that lives outside this repository. That reader and the replays that need it are not here;
+  only the Lean results that bear on any claim reader (`clamping_low_cut_loses_eligible_states`,
+  `claim_via_lower_quantile`) are.
+- A zero-evidence control and a harder-task control that needed that reader.
+- Qualifier self-checks and a design-verifier run that needed code not in this repository.
+- Any reading of real learner data or of earlier study results. Everything above is synthetic.

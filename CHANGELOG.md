@@ -15,6 +15,15 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   added variance of a claim-time state. Off, every E3 output is unchanged (byte-identical locally; the smoke test's
   reference unchanged); `checks/test_e3_re.py` (in CI) checks that and the option's parity with the implementation it
   was ported from on a fixed constructed world.
+- `formal/`, a Lean 4 project (Lean 4.19.0, no dependencies) built in CI with warnings as errors and an axiom
+  audit that allows only Lean's standard axioms (`.github/workflows/formal.yml`). It holds the whole-model connection
+  audit (`formal/AUDIT.md`): the five connections from learner state to observation, context and time, the task domain,
+  the mastery decision and a receiving readiness decision, each with an exact Lean limit and, where public code
+  reaches it, a synthetic replay on LearnerSim's own functions (`formal/replay/`). Also a proposed claim policy that
+  keeps course completion, scoped mastery and validated retention or transfer forecasts as three decisions
+  (`formal/CLAIM-POLICY.md`, `ClaimPolicy.lean`; the estimator is unchanged), and the result that a claim can be read
+  at the lower credible quantile with no grid inversion (`ClaimQuantile.lean`). Drafted with OpenAI's ChatGPT; ported
+  and checked by Claude Code. No model output changed.
 - Three fitting rows from KDD Cup 2010 Bridge to Algebra 2008-09, one learner half already read by another analysis,
   so development targets, never confirmatory (D0072; `model/reviews/2026-12-07-band-review-gap-carry-rows.md`):
   `MF_longgap_drop` [-0.17, -0.072] and `MF_longgap_vs_short` [-0.12, -0.049] (accuracy change over gaps of 60+

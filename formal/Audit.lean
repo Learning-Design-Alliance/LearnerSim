@@ -1,0 +1,24 @@
+import LearnerSimAudit
+
+/-! The axiom audit: every theorem in the library, checked by `check_axioms.py` in CI. -/
+
+#print axioms ClaimPolicy.completion_and_mastery_independent_of_forecast
+#print axioms ClaimPolicy.forecast_requires_matching_validation
+#print axioms ClaimPolicy.forecast_without_validation_withheld
+#print axioms ClaimPolicy.completion_can_issue_without_either_additional_statement
+#print axioms ClaimPolicy.scoped_mastery_can_issue_without_forecast
+#print axioms ClaimPolicy.eligible_retention_does_not_license_transfer
+#print axioms ClaimPolicy.new_estimator_cannot_reuse_old_validation_by_default
+#print axioms ClaimQuantile.claim_via_lower_quantile
+#print axioms LearnerModelStress.log_only_cannot_recover_durable
+#print axioms LearnerModelStress.baseline_does_not_identify_delay_or_transfer
+#print axioms LearnerModelStress.task_mix_can_reverse_verdict
+#print axioms LearnerModelStress.mean_cut_can_hide_critical_failure
+#print axioms LearnerModelStress.domain_tail_via_cut
+#print axioms LearnerModelStress.clamping_low_cut_loses_eligible_states
+#print axioms LearnerModelStress.claim_time_answer_is_excluded
+#print axioms LearnerModelStress.readiness_requires_scope
+#print axioms LearnerModelStress.valid_narrow_claim_cannot_license_broader_readiness
+#print axioms MasteryDomainJointAudit.marginal_bounds
+#print axioms MasteryDomainJointAudit.identical_task_means_different_claim
+#print axioms MasteryDomainJointAudit.marginals_cannot_determine_issuance
