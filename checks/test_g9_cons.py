@@ -5,7 +5,7 @@ before); RETR counts one transfer per learner, component and calendar day.
 
 The property check (monotone): for every rule, at the consolidation study's arms and at stress settings (K up to 1,
 G9_M1_S1 7, 15 and 33.6), after one lesson, three massed lessons or seven weekly ones, the kept share at 1, 7, 14, 30,
-60, 90, 180, 270 and 365 days never rises with the gap, read both ways a readout reads it: one decay_to call per gap
+60, 90, 180, 270 and 365 days (each lesson gaining half the room below the limit) never rises with the gap, read both ways a readout reads it: one decay_to call per gap
 from the end of practice, and one call per day. CHAINC is also read for path independence (the two ways agree), since
 its share of a fall must not depend on how often a readout calls decay_to. A time within a day counts as its calendar
 day under every rule.
@@ -57,12 +57,16 @@ def setup(rule, k, s1=None):
     return w
 
 
-def lesson(w, d, kind=1):
+def lesson(w, d, kind=1, gain=None):
+    """A lesson on day d: theta gains .5, or (gain given) that share of the room left below the limit. As in
+    world._g9_study, the event follows the gain and only the lesson's own gain enters G (not the event's restoring
+    rise, which an earlier version of this helper added to G too, so G outgrew theta's gain)."""
     W.decay_to(w, d)
     th0 = w.theta[0, 0]
-    w.theta[0, 0] += 0.5
+    w.theta[0, 0] += 0.5 if gain is None else gain * max(w.limit()[0, 0] - th0, 0.0)
+    dg = w.theta[0, 0] - th0
     W._g9_event(w, I, K, np.array([kind]), np.array([0.5]), d)
-    W._g9_add(w, I, K, np.array([w.theta[0, 0] - th0]))
+    W._g9_add(w, I, K, np.array([dg]))
     w.last_prac[0, 0] = d
     return th0
 
@@ -81,9 +85,9 @@ def kept_path(rule, k, s1, days, per_day):
     """Kept shares at GAPS after the lessons on days: one decay_to per gap from the end of practice, or one per day."""
     def start():
         w = setup(rule, k, s1)
-        pre = lesson(w, days[0])
+        pre = lesson(w, days[0], gain=0.5)
         for d in days[1:]:
-            lesson(w, d)
+            lesson(w, d, gain=0.5)
         return w, pre, w.theta[0, 0]
     out = []
     if per_day:
