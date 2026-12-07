@@ -33,15 +33,17 @@ month's candidates.
 `model/reviews/2026-12-05-band-review-practice-observation-fit.md`), where the full-size readings of the fast targets
 are recorded. The fast tier passes on `c6e49e9e1f3fa037`.
 
-**Known limitations of the 1.1.0 base, stated rather than repaired.** Three were found after the base was set. Each is
+**Known limitations of the 1.1.0 base, stated rather than repaired.** Four were found after the base was set. Each is
 stated, with its size, in the research release, and is open work here:
-- Forgetting over gaps of six months or more is too fast: a simulated course keeps less of its taught gain after six
-  months and a year than published studies of course retention find. The long-gap rows of D0072 point the same way.
+- The shape of forgetting over long gaps is not right, in two directions. A simulated course keeps less of its taught
+  gain after six months and a year than published studies of course retention find.
+- In the other direction, accuracy on a skill in review falls too little after a gap of 60 days or more: the tuned
+  target MF_longgap_drop is outside its band on every seed (D0072). The calibration's readout does not compute it, so
+  the research release's count of scored tuned targets leaves it out and names it as a known miss.
 - The known-answer battery's B2 (spacing at equal dose) no longer shows its direction, and B8 (productive failure)
   turns into a small benefit. 1.0.0's base passed both.
-- Accuracy falls more from a one-day to a seven- or fourteen-day gap than four public tutor corpora show, under every
-  form of memory tried, the base's included.
+- Accuracy falls more from a one-day to a seven- or fourteen-day gap than four public tutor corpora show.
 
-**Off by default, and used by no 1.1.0 result.** `G9_CONS` (#445), a candidate repair of the first two limitations,
-is under test; a first study of it was read before #445's fixes and is to be run again. E3-A12+RE (#443), a learner
+**Off by default, and used by no 1.1.0 result.** `G9_CONS` (#445, #446), a candidate repair of the first
+limitation and of B2 and B8, is under test; a first study of it was read before those fixes and is to be run again. E3-A12+RE (#443), a learner
 level and a day effect in E3's state filter, is an option for the state estimator.

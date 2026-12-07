@@ -22,7 +22,8 @@ its tuned targets and known-answer battery are read on the 1.1.0 release base (D
   b72c183a550f14570a9a6b77a5a5460793d1edf074ea9df8dc2ab532ca78a731, as the release file records it.
 - Research release: learning-model-2026 1.1.0; its DOI is reserved when the release is published.
 - Known limitations of the 1.1.0 base, stated in the research release and in D0074 rather than repaired: forgetting
-  over gaps of six months or more is too fast; the known-answer battery's B2 (spacing at equal dose) and B8 (productive
+  over gaps of six months or more is too fast for a taught course, while on a skill in review it is too slow after 60
+  days or more (MF_longgap_drop, outside its band; D0072); the known-answer battery's B2 (spacing at equal dose) and B8 (productive
   failure) fail; and accuracy falls more from a one-day to a seven- or fourteen-day gap than four tutor corpora show.
   The candidate repair `G9_CONS` and E3's learner level and day effect (E3-A12+RE) are off by default.
 
