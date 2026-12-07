@@ -4520,7 +4520,7 @@ def _g9_decay(w: World, cal):
     i, k = np.nonzero(w.g9_G > 0)
     if not len(i):
         if G9_CONS:
-            w.cons_cal = cal if w.cons_cal is None else max(w.cons_cal, cal)
+            w.cons_cal = _cons_night(cal) if w.cons_cal is None else max(w.cons_cal, _cons_night(cal))
         return
     new = np.minimum(w.g9_ret[i, k], _G9_FORMS[G9]['ret'](w, i, k, cal))
     if G9_TT == 1:
@@ -4530,7 +4530,7 @@ def _g9_decay(w: World, cal):
     else:
         _g9_set_ret(w, i, k, new)
     if G9_CONS == 1:
-        nights = 0 if w.cons_cal is None else max(cal - w.cons_cal, 0)
+        nights = 0 if w.cons_cal is None else max(_cons_night(cal) - w.cons_cal, 0)
         if nights:
             G = w.g9_G[i, k].copy()
             for j in range(1, nights + 1):
@@ -4538,7 +4538,12 @@ def _g9_decay(w: World, cal):
                 G -= G9_CONS_K * G * rj
             _g9_cons_move(w, i, k, w.g9_G[i, k] - G)
     if G9_CONS:
-        w.cons_cal = cal if w.cons_cal is None else max(w.cons_cal, cal)
+        w.cons_cal = _cons_night(cal) if w.cons_cal is None else max(w.cons_cal, _cons_night(cal))
+
+
+def _cons_night(cal):
+    """G9_CONS's calendar day: the whole day of cal (some readouts pass a time within the day)."""
+    return int(np.floor(cal))
 
 
 def _g9_cons_move(w: World, i, k, T):
@@ -4570,6 +4575,7 @@ def _g9_cons_retr(w: World, i, k, kind, cal):
         return
     ik = np.unique(np.stack([i, k]), axis=1)
     i, k = ik[0], ik[1]
+    cal = _cons_night(cal)
     new = w.cons_day[i, k] != cal
     i, k = i[new], k[new]
     w.cons_day[i, k] = cal
