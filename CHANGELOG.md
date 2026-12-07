@@ -19,9 +19,7 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   audit that allows only Lean's standard axioms (`.github/workflows/formal.yml`). It holds the whole-model connection
   audit (`formal/AUDIT.md`): the five connections from learner state to observation, context and time, the task domain,
   the mastery decision and a receiving readiness decision, each with an exact Lean limit and, where public code
-  reaches it, a synthetic replay on LearnerSim's own functions (`formal/replay/`). Also a proposed claim policy that
-  keeps course completion, scoped mastery and validated retention or transfer forecasts as three decisions
-  (`formal/CLAIM-POLICY.md`, `ClaimPolicy.lean`; the estimator is unchanged), and the result that a claim can be read
+  reaches it, a synthetic replay on LearnerSim's own functions (`formal/replay/`). Also the result that a claim can be read
   at the lower credible quantile with no grid inversion (`ClaimQuantile.lean`). Drafted with OpenAI's ChatGPT; ported
   and checked by Claude Code. No model output changed.
 - Three fitting rows from KDD Cup 2010 Bridge to Algebra 2008-09, one learner half already read by another analysis,

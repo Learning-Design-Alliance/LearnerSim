@@ -107,12 +107,6 @@ conservative example; anything broader needs a stated transport or evidence-mapp
 **Consequence.** A receiver can check its own narrower task and context requirement against an attested mastery
 record without changing the claim. A readiness prediction needs validation against the receiver's own criterion.
 
-## Claim model update (proposed)
-
-The audit motivates keeping three decisions apart: course completion, mastery within a defined task domain, and a
-retention or transfer forecast that needs validation for its outcome, context, population and horizon.
-`CLAIM-POLICY.md` sets this out and `ClaimPolicy.lean` checks it. It is a proposed policy; the estimator is unchanged.
-
 ## What is not replayed
 
 - **The held-out mastery reader is not part of LearnerSim.** The original audit also traced a synthetic log through a

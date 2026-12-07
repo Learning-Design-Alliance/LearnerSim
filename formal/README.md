@@ -1,8 +1,8 @@
 # formal/: Lean checks for the path from learner state to a mastery claim
 
 A small Lean 4 project (toolchain `leanprover/lean4:v4.19.0`, in `lean-toolchain`; no dependencies, no Mathlib).
-It holds the exact limits behind the whole-model connection audit (`AUDIT.md`) and the proposed claim policy
-(`CLAIM-POLICY.md`). Every file builds with warnings as errors, and every theorem depends on Lean's standard axioms
+It holds the exact limits behind the whole-model connection audit (`AUDIT.md`).
+Every file builds with warnings as errors, and every theorem depends on Lean's standard axioms
 only (`propext`, `Classical.choice`, `Quot.sound`; no `sorry`, no added axiom).
 
     cd formal
@@ -49,18 +49,6 @@ An exact posterior over four latent states (both tasks, only A, only B, neither)
 Hypotheses: two equally weighted tasks, success probabilities 0 or 1 conditional on the state, a domain cut at 80%
 (met only by the "both" state).
 
-### `LearnerSimAudit/ClaimPolicy.lean` (a proposed policy)
-
-Three independently scoped decisions: course completion, mastery within a defined task domain, and a retention or
-transfer forecast (`CLAIM-POLICY.md`). Seven results: completion and mastery are unchanged by any forecast input
-(`completion_and_mastery_independent_of_forecast`, by `rfl`); a forecast is eligible exactly when its validation
-record has the same key (source scope, target scope, model version, outcome version) and both review flags pass
-(`forecast_requires_matching_validation`); a forecast with no validation is withheld; completion can issue alone;
-scoped mastery can issue with the forecast withheld; and a validated same-domain 30-day retention forecast does not
-license a workplace context, a new task domain, a 60-day horizon or a new estimator version. The validation and
-review flags are inputs. Nothing here infers them from learner records or proves an assessment or forecast valid.
-The example record is `examples/claim-policy-record.json` (synthetic, unsigned).
-
 ### `LearnerSimAudit/ClaimQuantile.lean`
 
 `claim_via_lower_quantile`: if the domain curve is order-preserving and order-reflecting, the survival function
@@ -85,9 +73,7 @@ ceiling region.
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the pinned toolchain and an empty dependency manifest; the library `LearnerSimAudit`, built with `-DwarningAsError=true` |
 | `LearnerSimAudit.lean` | the library root |
-| `LearnerSimAudit/*.lean` | the four files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 20 theorems, and its checker |
+| `LearnerSimAudit/*.lean` | the three files above |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 13 theorems, and its checker |
 | `AUDIT.md` | the whole-model connection audit: five connections, each with its exact limit and its replay |
-| `CLAIM-POLICY.md` | the proposed three-decision claim policy |
-| `examples/claim-policy-record.json` | a synthetic record of the three decisions |
 | `replay/replay_public.py`, `replay/results.json` | the replays on public functions, and their output |

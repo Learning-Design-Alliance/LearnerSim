@@ -2,13 +2,6 @@ import LearnerSimAudit
 
 /-! The axiom audit: every theorem in the library, checked by `check_axioms.py` in CI. -/
 
-#print axioms ClaimPolicy.completion_and_mastery_independent_of_forecast
-#print axioms ClaimPolicy.forecast_requires_matching_validation
-#print axioms ClaimPolicy.forecast_without_validation_withheld
-#print axioms ClaimPolicy.completion_can_issue_without_either_additional_statement
-#print axioms ClaimPolicy.scoped_mastery_can_issue_without_forecast
-#print axioms ClaimPolicy.eligible_retention_does_not_license_transfer
-#print axioms ClaimPolicy.new_estimator_cannot_reuse_old_validation_by_default
 #print axioms ClaimQuantile.claim_via_lower_quantile
 #print axioms LearnerModelStress.log_only_cannot_recover_durable
 #print axioms LearnerModelStress.baseline_does_not_identify_delay_or_transfer
