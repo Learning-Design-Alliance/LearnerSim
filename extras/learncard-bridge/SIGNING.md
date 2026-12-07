@@ -39,7 +39,7 @@ assessments, which cut scores) and can withdraw the registration.
 
 **Seen on the first send.** The response is `{issuanceId, status, recipient, claimUrl}`. The claim
 link points at `learncard.app`, the production app, even though the issuance is on staging. The docs
-say staging credentials appear only in `staging.learncard.ai`; check which one works (open question 7).
+say staging credentials appear only in `staging.learncard.ai`; check which one works (open question 5).
 
 ## Open questions
 
@@ -53,12 +53,11 @@ For LearnCard (not stated in their docs as of 7 Dec 2026):
    `issuer.id` kept or overwritten?
 4. Can the university's organization let Lazuli register or rotate the signer itself (a scoped
    token), or does the university register it once?
-
-7. An inbox issue on staging returns a `claimUrl` on `learncard.app`. Is that intended, or should
+5. An inbox issue on staging returns a `claimUrl` on `learncard.app`. Is that intended, or should
    it be `staging.learncard.ai`?
 
 For Lazuli:
-5. Does Lazuli already sign anything (its completion certificates are described as publicly
+6. Does Lazuli already sign anything (its completion certificates are described as publicly
    verifiable)? If so, with which key and DID method, and can that service sign on a partner's behalf?
-6. Before signing, Lazuli checks the credential against its own evidence: which credential field
+7. Before signing, Lazuli checks the credential against its own evidence: which credential field
    identifies the learner's attempt (an evidence id in `evidence[].id`, as `bridge.py` writes today)?
