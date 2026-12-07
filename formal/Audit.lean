@@ -1,6 +1,6 @@
 import LearnerSimAudit
 
-/-! The axiom audit: every theorem in the library, checked by `check_axioms.py` in CI. -/
+/-! The axiom audit: every theorem in the library (23), checked by `check_axioms.py` in CI. -/
 
 #print axioms ScopedMasteryClaim.scoped_mastery_claim
 #print axioms ScopedMasteryClaim.reader_is_claim_rule

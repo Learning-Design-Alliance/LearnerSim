@@ -243,38 +243,69 @@ def noP5 : Setting Nat := cex (fun _ => []) (fun _ => [10]) (latentReader 10) 10
 theorem needs_P0 :
     (∀ l ∈ noP0.population, (noP0.post (preClaim noP0 l)).length = noP0.draws) ∧ P1_preClaimEvidence noP0 ∧
     P2_domainIsLatentCut noP0 ∧ P3_readerIsMassRule noP0 ∧ P4_calibrated noP0 ∧ P5_scopeMatches noP0 scopeA ∧
-    ¬ Conclusion noP0 scopeA :=
-  ⟨by decide, by unfold P1_preClaimEvidence; decide, by intro s; exact Iff.rfl, by intro ds; rfl,
-    by unfold P4_calibrated; decide, by unfold P5_scopeMatches; rfl, by unfold Conclusion; decide⟩
+    ¬ Conclusion noP0 scopeA := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · decide
+  · unfold P1_preClaimEvidence; decide
+  · unfold P2_domainIsLatentCut; intro s; exact Iff.rfl
+  · unfold P3_readerIsMassRule; intro ds; rfl
+  · unfold P4_calibrated; decide
+  · unfold P5_scopeMatches; rfl
+  · unfold Conclusion; decide
 
 theorem needs_P1 :
     P0_draws noP1 ∧ P2_domainIsLatentCut noP1 ∧ P3_readerIsMassRule noP1 ∧ P4_calibrated noP1 ∧
-    P5_scopeMatches noP1 scopeA ∧ ¬ Conclusion noP1 scopeA :=
-  ⟨by unfold P0_draws; decide, by intro s; exact Iff.rfl, by intro ds; rfl, by unfold P4_calibrated; decide,
-    by unfold P5_scopeMatches; rfl, by unfold Conclusion; decide⟩
+    P5_scopeMatches noP1 scopeA ∧ ¬ Conclusion noP1 scopeA := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold P0_draws; decide
+  · unfold P2_domainIsLatentCut; intro s; exact Iff.rfl
+  · unfold P3_readerIsMassRule; intro ds; rfl
+  · unfold P4_calibrated; decide
+  · unfold P5_scopeMatches; rfl
+  · unfold Conclusion; decide
 
 theorem needs_P2 :
     P0_draws noP2 ∧ P1_preClaimEvidence noP2 ∧ P3_readerIsMassRule noP2 ∧ P4_calibrated noP2 ∧
-    P5_scopeMatches noP2 scopeA ∧ ¬ Conclusion noP2 scopeA :=
-  ⟨by unfold P0_draws; decide, by unfold P1_preClaimEvidence; decide, by intro ds; rfl,
-    by unfold P4_calibrated; decide, by unfold P5_scopeMatches; rfl, by unfold Conclusion; decide⟩
+    P5_scopeMatches noP2 scopeA ∧ ¬ Conclusion noP2 scopeA := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold P0_draws; decide
+  · unfold P1_preClaimEvidence; decide
+  · unfold P3_readerIsMassRule; intro ds; rfl
+  · unfold P4_calibrated; decide
+  · unfold P5_scopeMatches; rfl
+  · unfold Conclusion; decide
 
 theorem needs_P3 :
     P0_draws noP3 ∧ P1_preClaimEvidence noP3 ∧ P2_domainIsLatentCut noP3 ∧ P4_calibrated noP3 ∧
-    P5_scopeMatches noP3 scopeA ∧ ¬ Conclusion noP3 scopeA :=
-  ⟨by unfold P0_draws; decide, by unfold P1_preClaimEvidence; decide, by intro s; exact Iff.rfl,
-    by unfold P4_calibrated; decide, by unfold P5_scopeMatches; rfl, by unfold Conclusion; decide⟩
+    P5_scopeMatches noP3 scopeA ∧ ¬ Conclusion noP3 scopeA := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold P0_draws; decide
+  · unfold P1_preClaimEvidence; decide
+  · unfold P2_domainIsLatentCut; intro s; exact Iff.rfl
+  · unfold P4_calibrated; decide
+  · unfold P5_scopeMatches; rfl
+  · unfold Conclusion; decide
 
 theorem needs_P4 :
     P0_draws noP4 ∧ P1_preClaimEvidence noP4 ∧ P2_domainIsLatentCut noP4 ∧ P3_readerIsMassRule noP4 ∧
-    P5_scopeMatches noP4 scopeA ∧ ¬ Conclusion noP4 scopeA :=
-  ⟨by unfold P0_draws; decide, by unfold P1_preClaimEvidence; decide, by intro s; exact Iff.rfl,
-    by intro ds; rfl, by unfold P5_scopeMatches; rfl, by unfold Conclusion; decide⟩
+    P5_scopeMatches noP4 scopeA ∧ ¬ Conclusion noP4 scopeA := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold P0_draws; decide
+  · unfold P1_preClaimEvidence; decide
+  · unfold P2_domainIsLatentCut; intro s; exact Iff.rfl
+  · unfold P3_readerIsMassRule; intro ds; rfl
+  · unfold P5_scopeMatches; rfl
+  · unfold Conclusion; decide
 
 theorem needs_P5 :
     P0_draws noP5 ∧ P1_preClaimEvidence noP5 ∧ P2_domainIsLatentCut noP5 ∧ P3_readerIsMassRule noP5 ∧
-    P4_calibrated noP5 ∧ ¬ Conclusion noP5 scopeB :=
-  ⟨by unfold P0_draws; decide, by unfold P1_preClaimEvidence; decide, by intro s; exact Iff.rfl,
-    by intro ds; rfl, by unfold P4_calibrated; decide, by unfold Conclusion; decide⟩
+    P4_calibrated noP5 ∧ ¬ Conclusion noP5 scopeB := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · unfold P0_draws; decide
+  · unfold P1_preClaimEvidence; decide
+  · unfold P2_domainIsLatentCut; intro s; exact Iff.rfl
+  · unfold P3_readerIsMassRule; intro ds; rfl
+  · unfold P4_calibrated; decide
+  · unfold Conclusion; decide
 
 end ScopedMasteryClaim
