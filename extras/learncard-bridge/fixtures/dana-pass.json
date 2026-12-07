@@ -1,0 +1,112 @@
+{
+  "spec": "hcp-demo/claim-packet/0.1",
+  "synthetic": true,
+  "generatedAt": "2026-12-07T20:00:00.000Z",
+  "source": {
+    "platform": "lazuli",
+    "courseId": "4d228750-7842-4595-9cc2-ea38efd97e67",
+    "assessmentId": "iam-check-v1"
+  },
+  "competency": {
+    "id": "https://osn.example/rsd/identity-and-access-management",
+    "name": "Identity and access management",
+    "goalId": "iam"
+  },
+  "assessment": {
+    "id": "iam-check-v1",
+    "itemIds": [
+      "iam-least-privilege",
+      "iam-authn-vs-authz",
+      "iam-workload-identity",
+      "iam-groups-roles",
+      "iam-offboarding",
+      "iam-explicit-deny"
+    ],
+    "cutScore": 0.75,
+    "maxAttempts": 1,
+    "outcome": "passed"
+  },
+  "evidence": [
+    {
+      "itemId": "iam-least-privilege",
+      "goalId": "iam",
+      "correct": true,
+      "answeredAt": "2026-12-07T19:54:00.000Z"
+    },
+    {
+      "itemId": "iam-authn-vs-authz",
+      "goalId": "iam",
+      "correct": true,
+      "answeredAt": "2026-12-07T19:55:00.000Z"
+    },
+    {
+      "itemId": "iam-workload-identity",
+      "goalId": "iam",
+      "correct": true,
+      "answeredAt": "2026-12-07T19:56:00.000Z"
+    },
+    {
+      "itemId": "iam-groups-roles",
+      "goalId": "iam",
+      "correct": true,
+      "answeredAt": "2026-12-07T19:57:00.000Z"
+    },
+    {
+      "itemId": "iam-offboarding",
+      "goalId": "iam",
+      "correct": true,
+      "answeredAt": "2026-12-07T19:58:00.000Z"
+    },
+    {
+      "itemId": "iam-explicit-deny",
+      "goalId": "iam",
+      "correct": false,
+      "answeredAt": "2026-12-07T19:59:00.000Z"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-demonstrated",
+      "kind": "demonstrated",
+      "declarationType": "issuer-attested",
+      "competency": "https://osn.example/rsd/identity-and-access-management",
+      "result": {
+        "correct": 5,
+        "total": 6,
+        "score": 0.83,
+        "cutScore": 0.75
+      },
+      "statement": "Answered 5 of 6 items correctly (score 0.83; cut score 0.75).",
+      "cites": [
+        "iam-least-privilege",
+        "iam-authn-vs-authz",
+        "iam-workload-identity",
+        "iam-groups-roles",
+        "iam-offboarding",
+        "iam-explicit-deny"
+      ]
+    },
+    {
+      "id": "claim-estimate",
+      "kind": "estimate",
+      "declarationType": "model-inferred",
+      "competency": "https://osn.example/rsd/identity-and-access-management",
+      "model": "lazuli-goal-mastery (Beta-Bernoulli)",
+      "validUntil": "2027-03-07T20:00:00.000Z",
+      "result": {
+        "pKnown": 0.83,
+        "confidence": 0.71,
+        "evidenceCount": 6
+      },
+      "statement": "Model estimate of mastery 0.83 from 6 observations.",
+      "cites": [
+        "iam-least-privilege",
+        "iam-authn-vs-authz",
+        "iam-workload-identity",
+        "iam-groups-roles",
+        "iam-offboarding",
+        "iam-explicit-deny"
+      ]
+    }
+  ]
+}

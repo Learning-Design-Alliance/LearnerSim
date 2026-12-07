@@ -1,0 +1,184 @@
+.ci {
+  margin: 1.75rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--background, transparent);
+}
+.ci__set {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.ci__q {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  padding: 0;
+}
+.ci__n {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+.ci__opt {
+  margin: 0.4rem 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-interactive);
+}
+.ci__opt label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.ci__opt input {
+  margin-top: 0.2rem;
+  flex: none;
+}
+.ci__opt.is-correct {
+  border-color: var(--success-accent);
+  background: var(--success);
+}
+.ci__opt.is-wrong {
+  border-color: var(--warning-accent);
+  background: var(--warning);
+}
+.ci__opt.is-idle {
+  opacity: 0.85;
+}
+.ci__mark {
+  margin-left: auto;
+  flex: none;
+}
+.ci__fb {
+  margin: 0.4rem 0 0 1.6rem;
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+}
+.ci__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.75rem;
+}
+.ci__submit {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: 0;
+  border-radius: var(--radius-btn);
+  padding: 0.55rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ci__submit:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+.ci__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ci__submit:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+.ci__note {
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+.ci__verdict {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border-left: 4px solid var(--border-strong);
+}
+.ci__verdict.is-correct {
+  border-left-color: var(--success-accent);
+}
+.ci__verdict.is-wrong {
+  border-left-color: var(--warning-accent);
+}
+
+/* The claim packet lesson */
+.cp-claims {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.cp-claim {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 1rem 1.1rem;
+}
+.cp-claim__tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  margin-bottom: 0.4rem;
+}
+.cp-claim--proven {
+  border-color: var(--success-accent);
+}
+.cp-claim--proven .cp-claim__tag {
+  border-color: var(--success-accent);
+  color: var(--success-foreground);
+  background: var(--success);
+}
+.cp-claim--likely .cp-claim__tag {
+  border-color: var(--warning-border);
+  color: var(--warning-foreground);
+  background: var(--warning);
+}
+.cp-claim h3 {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 1.05rem;
+}
+.cp-claim p {
+  margin: 0.3rem 0;
+}
+.cp-route {
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+}
+.cp-consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 1.25rem 0 0.75rem;
+}
+.cp-consent input {
+  margin-top: 0.25rem;
+}
+.cp-json {
+  width: 100%;
+  min-height: 18rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 0.75rem;
+  background: var(--muted);
+  color: inherit;
+}
+.cp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+.cp-actions a,
+.cp-actions button {
+  font: inherit;
+}
