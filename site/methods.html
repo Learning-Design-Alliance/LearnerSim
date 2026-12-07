@@ -476,6 +476,7 @@
     <tr><td>P3</td><td>The claim is issued exactly when the posterior mass is at least τ</td><td>Tested in LearnerSim's own code, by the same check</td><td>Proved: a reader that computes the cut point only approximately decides correctly away from τ, and should say "review" near it</td></tr>
     <tr><td>P4</td><td>Among the learners the claim is issued to, the share for whom it is true is at least their average posterior mass, less ε</td><td>An empirical question, tested on held-out data; the research release reports the result</td><td>Proved: this must hold among the learners issued claims, not on average over all learners; reading again after every answer can inflate claims when the model is wrong; a noisy check of mastery tells nothing when its miss rate and false-pass rate add to one</td></tr>
     <tr><td>P5</td><td>The requirement a claim is read against names the same tasks, weights, context and horizon</td><td>Not yet supported: LearnerSim has no function that reads claims against a requirement</td><td>Proved: in a population that differs from the tested one, the share of correct claims can fall by more than the difference itself</td></tr>
+    <tr><td>P6</td><td>Simulator to reality: real learners differ from the simulated ones by at most δ</td><td>A transfer premise, outside the core theorem; no estimate of δ yet</td><td>Proved: if the core theorem holds for the simulated learners, the share of correct claims among real learners is at least the simulated share less δ divided by the real share claimed; the bound is reached in a worked example</td></tr>
   </tbody>
 </table></div>
 <div class="prose">
@@ -487,7 +488,8 @@
   <li><strong>Repeated reads can inflate claims.</strong> A pipeline that re-reads the estimate after every answer and
     issues the claim the first time it crosses τ keeps its promise if the estimator's probabilities are exact for the
     true process. With an imperfect model, every single read can be calibrated and the first-crossing rule can still
-    issue too many claims.</li>
+    issue too many claims. If the model's probabilities are always within η of the exact ones, the share of correct
+    claims is at least τ &minus; η, and a worked example reaches that bound.</li>
   <li><strong>A new population can cost more than it seems.</strong> If a second population differs from the tested
     one by δ (in total variation, the largest difference in the share of learners in any group), the
     <a class="term" href="glossary.html#claim-precision">precision</a> of the claims can fall by δ divided by the share of that population that is
@@ -500,7 +502,7 @@
   part of the model hands its result to the next is in <a href="https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/formal/AUDIT.md">formal/AUDIT.md</a>.</p>
 </div>
 </div></details>
-<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Definitions</summary><div class="inner"><p>The top-level result is <code>ScopedMasteryClaim.scoped_mastery_claim</code>, over a finite population and finite posterior draws, in a Lean 4 project with no dependencies. The supporting results are in a separate Lean package that uses Mathlib, <code>formal/supports/</code>: <code>DomainMonotone</code> (P2), <code>ReviewBand</code> (P3), <code>TailCalibration</code>, <code>SequentialIssuance</code> and <code>NoisyProbe</code> (P4), <code>CalibrationTransfer</code> (P5) and <code>MultipleClaims</code>. Every result is built in continuous integration with warnings as errors, and an axiom audit admits only Lean's standard axioms. The precision bound under a population shift is precision<sub>B</sub> ≥ q &minus; δ / mass<sub>B</sub>(claimed), where q is the precision on the tested population and δ the total variation distance; the union bound for k claims is 1 &minus; k(1 &minus; τ).</p></div></details>
+<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Definitions</summary><div class="inner"><p>The top-level result is <code>ScopedMasteryClaim.scoped_mastery_claim</code>, over a finite population and finite posterior draws, in a Lean 4 project with no dependencies. The supporting results are in a separate Lean package that uses Mathlib, <code>formal/supports/</code>: <code>DomainMonotone</code> (P2), <code>ReviewBand</code> (P3), <code>TailCalibration</code>, <code>SequentialIssuance</code> and <code>NoisyProbe</code> (P4), <code>CalibrationTransfer</code> (P5), <code>MasteryClaimTransfer.scoped_mastery_claim_transfer</code> (P6, the top-level result carried to a population within total variation δ) and <code>MultipleClaims</code>; <code>SequentialIssuance.first_crossing_approx</code> gives precision ≥ τ &minus; η for a first-crossing rule whose posterior is within η of the exact one at every read. Every result is built in continuous integration with warnings as errors, and an axiom audit admits only Lean's standard axioms. The precision bound under a population shift is precision<sub>B</sub> ≥ q &minus; δ / mass<sub>B</sub>(claimed), where q is the precision on the tested population and δ the total variation distance; the union bound for k claims is 1 &minus; k(1 &minus; τ).</p></div></details>
 </section>
 
 <section aria-labelledby="limits">
