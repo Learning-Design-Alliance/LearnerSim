@@ -95,6 +95,9 @@ jobs:
       - name: The wiki-reference check's own tests, on a synthetic learning-wiki (checks/test_check_wiki_refs.py)
         if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
         run: python3 checks/test_check_wiki_refs.py
+      - name: The long-gap and day-carry statistics against constructed logs (checks/test_gap_carry.py; D0072)
+        if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+        run: python3 checks/test_gap_carry.py
       - name: Steward kit rehearsal on its synthetic file (steward/run.py)
         if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
         run: |

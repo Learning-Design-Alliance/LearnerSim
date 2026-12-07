@@ -118,6 +118,9 @@ CALIBRATION_BY_DECISION = {
     "IL1_d1": "the maintainer's decision of 4 Dec 2026: no longer held out (its band was seen during the programme's "
               "fitting work, and a review could not establish that a battery reading from the same source is a "
               "different statistic, so the two are compared openly); a calibration target (D0069)",
+    **{k: "the maintainer's decision of 7 Dec 2026: a development target from one learner half of KDD Cup 2010 "
+          "Bridge to Algebra 2008-09 that another analysis had already read, so a fitting row, never held out or "
+          "confirmatory (D0072)" for k in ("MF_longgap_drop", "MF_longgap_vs_short", "ES_day_carry_r")},
 }
 AGE = {"ON", "PART", "OFF", U}
 HANDLING = {"conversion", "declared"}

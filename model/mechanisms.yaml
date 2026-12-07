@@ -1025,6 +1025,7 @@ mechanisms:
         - V8F_TE1_r_effort_score
         - V8F_TE3_effort_given_sc
         - V8E_r_effort_pre
+        - ES_day_carry_r
     status: proposed
     claim: "One scalar per attempt (tau) carries effort and focus and drives accuracy, rapid guessing, response time and learning (world.effort; attempt; test sittings with stamina)."
     current_form: "tau = value or self-concept motive + .4 conscientiousness + class incentive + day state + engagement episode + goals + identity x difficulty - helplessness + daily noise; tests add item noise and a stamina slope"
@@ -1487,6 +1488,8 @@ mechanisms:
         - no_forgetting
         reads:
         - P13_summer_loss
+        - MF_longgap_drop
+        - MF_longgap_vs_short
     status: proposed
     design_note: reviews/2026-11-03-memory-trio-design.md
     claim: >-

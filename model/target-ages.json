@@ -1072,5 +1072,26 @@
   "instrument": "T",
   "match": "PART",
   "age_provenance": "band review 2026-12-04 (D0045; reviews/2026-12-04-band-review-further-rows.md)"
+ },
+ "MF_longgap_drop": {
+  "source": "KDD Cup 2010 Bridge to Algebra 2008-09 (Stamper et al. 2010, PSLC DataShop), one learner half",
+  "source_age": "not recorded; a Cognitive Tutor pre-algebra course in US middle and high schools",
+  "instrument": "Obs (logs)",
+  "match": "OFF",
+  "age_provenance": "band review 2026-12-07 (D0072; reviews/2026-12-07-band-review-gap-carry-rows.md)"
+ },
+ "MF_longgap_vs_short": {
+  "source": "KDD Cup 2010 Bridge to Algebra 2008-09 (Stamper et al. 2010, PSLC DataShop), one learner half",
+  "source_age": "not recorded; a Cognitive Tutor pre-algebra course in US middle and high schools",
+  "instrument": "Obs (logs)",
+  "match": "OFF",
+  "age_provenance": "band review 2026-12-07 (D0072; reviews/2026-12-07-band-review-gap-carry-rows.md)"
+ },
+ "ES_day_carry_r": {
+  "source": "KDD Cup 2010 Bridge to Algebra 2008-09 (Stamper et al. 2010, PSLC DataShop), one learner half",
+  "source_age": "not recorded; a Cognitive Tutor pre-algebra course in US middle and high schools",
+  "instrument": "Obs (logs)",
+  "match": "OFF",
+  "age_provenance": "band review 2026-12-07 (D0072; reviews/2026-12-07-band-review-gap-carry-rows.md)"
  }
 }
