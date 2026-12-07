@@ -7268,22 +7268,39 @@ entries:
     - 0.323
     at: '2026-11-20'
     how: hull of bridge06 +.203 [.151, .255] and half A +.205 [.087, .323] (LR-recent residual), as section 15 prints them
+  - by: claude/unspecified (D0073, 7 Dec 2026)
+    record: 'D0073; a separate study of one learner half of KDD Cup 2010 Bridge to Algebra 2008-09 (half A)'
+    blind: false
+    blindness: 'NOT blind: the band was known before the estimate was read, and the half had already been read by
+      another analysis. No choice was made: the third interval lies inside the hull, so the hull is unchanged'
+    band:
+    - 0.087
+    - 0.323
+    at: '2026-12-07'
+    how: 'hull of the three corpora''s intervals: bridge06 +.203 [.151, .255], algebra0607 half A +.205 [.087, .323] and
+      bridge0809 half A +.2289 [+.2073, +.2506] (95%, learner jackknife; LR-recent residual, 19,819 items, r_lag1
+      -.005). The third lies inside the hull of the first two, so the band does not move (D0073). Development
+      evidence from a spent half, never confirmatory'
   band_basis: 'Item teaching value (check 2b of a separate study, follow-up verdict ITEM EFFECT CANDIDATE): split-half
                 correlation over items of the mean centred LR-recent residual of the learner''s next first try on the
                 same component after a first try on the item. Spent corpora; dataset-derived from separate programme work: like
                 row 16 it cannot reach the product until published. SIGN: positive.'
   type: constant
-  type_basis: two estimates with jackknife intervals for one statistic, hull taken (PLAYBOOK 4.1)
+  type_basis: three estimates with jackknife intervals for one statistic, hull taken (PLAYBOOK 4.1; the third added by D0073)
   source:
     citation: 'Internal: a separate study (PREREG.md check 2 follow-up; followup.py; in an earlier commit
-                to), on kddcup2010-bridge06 and kddcup2010-algebra0607 half A'
+                to), on kddcup2010-bridge06 and kddcup2010-algebra0607 half A; a third, by D0073: one learner half
+                (half A) of KDD Cup 2010 Bridge to Algebra 2008-09 (Stamper, Niculescu-Mizil, Ritter, Gordon &
+                Koedinger, 2010; PSLC DataShop), a half another analysis had already read, so development evidence,
+                never confirmatory'
     locator: 'out/followup/readout-*-real.json T2b_lrr; a working note not in this repository section 15'
     read_level: FULL
     licence: 'DataShop terms: research use, no redistribution (data/data-sources.json); only aggregates committed'
     read_note: read from the study's outputs and section 15
     class: internal
     internal: true
-    corpus: 'both spent; unpublished; cannot reach the product until published (row 35)'
+    corpus: 'all three spent (bridge0809 half A was read by another analysis before this use); unpublished; cannot
+      reach the product until published (row 35)'
     test_status: not a test of the model; a fit band at most
   wiki: {pending: unpublished}
   estimand:
@@ -7320,9 +7337,17 @@ entries:
       handling: conversion
       conversion: subsample each item's follow-ups to 65 per half, mean over 40 draws (diag/row35_subsample.py); without
         it the simulator reads +0.213, with it +0.039 (seed 0, SD over draws .062)
+    - field: reliability (follow-ups per item), the third source
+      harness: cut to 65 per half (the conversion above, set on bridge06)
+      source: 'about 140 per half on bridge0809 half A (5,549,393 pairs on 19,819 items, counted as the bridge06 figure
+        is)'
+      handling: declared
+      conversion: 'none applied. The statistic grows with follow-ups per item, so this source is read at about twice the
+        bridge06 count; projected to 65 per half by Spearman-Brown it would be about +.12 (+.11 to +.13 from its
+        interval), a projection, not a reading. It is also inside the band (D0073)'
     - field: controls (residual model qualification)
       harness: 'LR-recent r_lag1 on the simulator -0.035 (seed 0), outside the corpora''s qualification |r_lag1| <= .010'
-      source: r_lag1 -.008 and -.006
+      source: r_lag1 -.008 and -.006 (bridge0809 half A -.005)
       handling: declared
       conversion: none
     - field: population_age
@@ -7331,7 +7356,7 @@ entries:
       handling: declared
       conversion: none
   uncertainty:
-    source_se: jackknife intervals [.151, .255] and [.087, .323]
+    source_se: jackknife intervals [.151, .255], [.087, .323] and [.2073, .2506] (the third, D0073)
     mc_se: '0.0255 (SE over release-base seeds 0-5, unconverted); per-seed jackknife SE 0.093'
     reference_reliability: 'unspecified'
     declared_mismatch: follow-up counts (converted); residual model does not qualify on the simulator; unpublished source
