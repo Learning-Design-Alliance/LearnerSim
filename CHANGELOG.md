@@ -23,7 +23,9 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   it does not check that any premise holds for LearnerSim's code or data. `formal/README.md` lists each premise with
   its status (a modelling choice, proved in Lean, tested numerically in LearnerSim's code, an empirical premise checked by studies with
   the result reported with the research release, or not yet supported), and gives for each a counterexample in which
-  dropping it breaks the conclusion. Retention and transfer forecasts are out of its scope. The folder also holds the
+  dropping it breaks the conclusion. Retention and transfer forecasts are covered when the claim's scope names the
+  horizon and context and P4 is checked there; a competency that needs every component to pass is not covered (P2
+  fails), and `ConjunctiveCompetency` bounds it instead. The folder also holds the
   whole-model connection audit (`formal/AUDIT.md`): five connections from learner state to a receiving readiness
   decision, each with a Lean counterexample or small lemma (two of them trivial, and labelled so) and, where public
   code reaches it, a synthetic replay on LearnerSim's own functions (`formal/replay/`). These smaller results are not
