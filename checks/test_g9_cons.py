@@ -1,4 +1,5 @@
 """G9_CONS (consolidation rules on M1): off it is absent; each rule keeps more of a taught gain a year on than M1 alone;
+without practice the kept share never rises (30, 90, 180, 365 d);
 latent strength is conserved at full retrievability (a retrieval after the transfer restores theta to no more than
 before); RETR counts one transfer per learner, component and calendar day.
 
@@ -68,6 +69,9 @@ def main():
         kk, w = kept(rule, k)
         check(f"rule {rule} keeps more than M1 a year on", kk > base + 0.01, f"{kk:.3f} > {base:.3f}")
         check(f"rule {rule}: G stays non-negative", (w.g9_G >= 0).all())
+        ks = [kept(rule, k, later=t)[0] for t in (30, 90, 180, 365)]
+        check(f"rule {rule}: the kept share never rises without practice",
+              all(b <= a + 1e-9 for a, b in zip(ks, ks[1:])), "/".join(f"{x:.3f}" for x in ks))
     # conservation: after a fall and transfer, a successful retrieval restores theta to no more than M1 would
     for rule, k in ((1, 0.05), (3, 0.1), (4, 0.05)):
         out = {}
