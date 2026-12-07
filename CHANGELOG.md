@@ -7,6 +7,14 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Added
 
+- E3-A12+RE, a learner level and a day effect in E3's state filter, off by default (`estimator.run_filter(re=...)`,
+  `set_re`, `re_claim`, `fit_re`, `RE_ARMS`). Each answer's linear predictor gains a static learner level u and an AR(1)
+  day effect w; `"EB"` (mode `parallel`, empirical Bayes on E3's innovations, no feedback into E3; the arm E3-A12+RE
+  names) and `"RE-J"` (mode `joint`, u and w filtered jointly with E3's component states) carry variance components
+  fitted from the answers alone on simulated release-base worlds (lower bounds). `re_claim` gives the shift and the
+  added variance of a claim-time state. Off, every E3 output is unchanged (byte-identical locally; the smoke test's
+  reference unchanged); `checks/test_e3_re.py` (in CI) checks that and the option's parity with the implementation it
+  was ported from on a fixed constructed world.
 - Three fitting rows from KDD Cup 2010 Bridge to Algebra 2008-09, one learner half already read by another analysis,
   so development targets, never confirmatory (D0072; `model/reviews/2026-12-07-band-review-gap-carry-rows.md`):
   `MF_longgap_drop` [-0.17, -0.072] and `MF_longgap_vs_short` [-0.12, -0.049] (accuracy change over gaps of 60+
