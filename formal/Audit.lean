@@ -2,6 +2,16 @@ import LearnerSimAudit
 
 /-! The axiom audit: every theorem in the library, checked by `check_axioms.py` in CI. -/
 
+#print axioms ScopedMasteryClaim.scoped_mastery_claim
+#print axioms ScopedMasteryClaim.reader_is_claim_rule
+#print axioms ScopedMasteryClaim.latent_eq_domain
+#print axioms ScopedMasteryClaim.decision_ignores_late_answer
+#print axioms ScopedMasteryClaim.needs_P0
+#print axioms ScopedMasteryClaim.needs_P1
+#print axioms ScopedMasteryClaim.needs_P2
+#print axioms ScopedMasteryClaim.needs_P3
+#print axioms ScopedMasteryClaim.needs_P4
+#print axioms ScopedMasteryClaim.needs_P5
 #print axioms ClaimQuantile.claim_via_lower_quantile
 #print axioms LearnerModelStress.log_only_cannot_recover_durable
 #print axioms LearnerModelStress.baseline_does_not_identify_delay_or_transfer
