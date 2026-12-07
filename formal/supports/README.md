@@ -2,7 +2,7 @@
 
 A separate Lake package (toolchain `leanprover/lean4:v4.19.0`; Mathlib pinned to its `v4.19.0` tag in
 `lakefile.toml` and `lake-manifest.json`). The base project in `formal/` stays dependency-free; nothing there
-imports this package.
+imports this package; this package imports the base project (`formal/`, a path dependency) for §9.
 
 The top-level theorem, `ScopedMasteryClaim.scoped_mastery_claim` in `formal/`, is conditional: a scoped mastery
 claim is true for at least τ − ε of the learners it is issued to, given six premises (`formal/README.md` gives
@@ -17,6 +17,9 @@ each one's status):
   posterior mass less ε;
 - P5 `P5_scopeMatches`: the receiving requirement's scope equals the claim's scope.
 
+P6, a transfer premise outside the core theorem, is that the real population differs from the simulated one by at
+most δ in total variation (§9).
+
 The results here give sufficient conditions for some of those premises, or say how far they carry. None of them
 shows that LearnerSim's code, a fitted model or a real population meets its hypotheses.
 
@@ -26,7 +29,7 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 56 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 69 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
@@ -193,10 +196,33 @@ with probability at least τ.
 **Does not establish** the dependence structure of any real credential's claims, or that the claims' events
 are as stated; independence is modelled only as a product space, and positive dependence only by one example.
 
+## 9. From the simulator to real learners (P6, a transfer premise) — `MasteryClaimTransfer.lean`
+
+**Setting.** The simulated population `S.population` of `scoped_mastery_claim`, read as weights on a finite set of
+learner types (each type's share of the list), and a real population: other weights on the same types, total 1. A
+type fixes everything the pipeline and the world see, so a learner of a given type gets the same evidence, the same
+issuing decision and the same truth in both populations.
+
+**Statement (`scoped_mastery_claim_transfer`).** If P0 to P5 hold on the simulated population, someone is issued the
+claim there, the two populations differ by at most δ in total variation, and the real population gives the claimed
+types positive mass, then:
+- the simulated precision `q_sim` is at least τ − ε (the core theorem, read as a precision);
+- real precision is at least `q_sim − δ / mass_real(claimed)`, hence at least `τ − ε − δ / mass_real(claimed)`;
+- over the whole population, the real mass of false claims is at most the simulated one plus δ.
+
+**Attained (`scoped_mastery_claim_transfer_attained`).** Three types (right answer and claim true; right answer and
+claim false; wrong answer). The simulated population is one learner of the first type and one of the third; a
+concrete setting meets P0 to P5, and simulated precision is 1. The real population (¼, ¼, ½) is at total variation
+¼, gives the claimed types mass ½, and has precision exactly 1 − ¼/½ = ½.
+
+**Does not establish** a value of δ between LearnerSim's simulated learners and any real population, or that real
+learners can be described by the simulator's learner types at all; that is the content of P6, which no result
+here supports.
+
 ## Files
 
 | file | holds |
 |---|---|
-| `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the eight files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 56 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
+| `LearnerSimSupports/*.lean` | the nine files above |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 69 theorems, and its checker (the base project's, reading this `Audit.lean`) |

@@ -58,3 +58,16 @@ import LearnerSimSupports
 #print axioms MultipleClaims.union_bound_attained
 #print axioms MultipleClaims.independent_all_true
 #print axioms MultipleClaims.positive_dependence_beats_independence
+#print axioms MasteryClaimTransfer.sum_count_filter
+#print axioms MasteryClaimTransfer.mass_sim_filter
+#print axioms MasteryClaimTransfer.claimed_inter_true
+#print axioms MasteryClaimTransfer.issued_eq
+#print axioms MasteryClaimTransfer.issued_true_eq
+#print axioms MasteryClaimTransfer.sim_precision_eq
+#print axioms MasteryClaimTransfer.sim_total
+#print axioms MasteryClaimTransfer.scoped_mastery_claim_transfer
+#print axioms MasteryClaimTransfer.ex_claimed
+#print axioms MasteryClaimTransfer.ex_true
+#print axioms MasteryClaimTransfer.ex_inter
+#print axioms MasteryClaimTransfer.ex_sim
+#print axioms MasteryClaimTransfer.scoped_mastery_claim_transfer_attained

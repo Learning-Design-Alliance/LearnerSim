@@ -56,6 +56,11 @@ fails for it; `MasteryDomainJointAudit`).
 | P4 `P4_calibrated` | on the learners the claim rule issues to, the share whose claim is true is at least their mean posterior mass less ε, for this population, context and horizon | an empirical premise checked by studies: a held-out check compares the share realised with the mass expected; its result is reported with the research release. The observed log alone cannot settle it (`log_only_cannot_recover_durable`) | `TailCalibration` (calibration overall does not give precision on the issued learners; calibration on them does, which is why P4 is stated on the issuing tail); `SequentialIssuance` (P4 survives a first-crossing issuing rule when the posterior is the exact conditional probability, and can fail when it is misspecified); `NoisyProbe` (how P4's evidence is read: a probe with miss rate m and false-pass rate f recovers the true rate only when m + f ≠ 1) |
 | P5 `P5_scopeMatches` | the receiving requirement names the claim's own task pool and weights, context and horizon | not yet supported: LearnerSim has no receiving readiness function. `readiness_requires_scope` shows what an exact-match check enforces; a broader rule needs its own transport premise | `CalibrationTransfer.precision_transfer`: moving to a population at total variation δ can lower precision by δ divided by the share of that population that is claimed, not by δ; the bound is attained |
 
+**From the simulator to real learners (P6).** `scoped_mastery_claim` is about the simulated population.
+`MasteryClaimTransfer.scoped_mastery_claim_transfer` (in `formal/supports/`) carries it to a real population that
+differs by at most δ in total variation: real precision is at least the simulated precision less δ divided by the real
+share claimed. That closeness is a transfer premise, P6, outside the core theorem (`AUDIT.md`).
+
 **Credentials with several claims.** `MultipleClaims` (in `formal/supports/`): if each of k claims is true with
 probability at least τ, all are true with probability at least 1 − k(1 − τ), and that bound is attained; independent
 claims give τ^k, and positively dependent claims can do better.
