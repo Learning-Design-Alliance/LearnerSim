@@ -83,7 +83,7 @@ ceiling region.
 
 | file | holds |
 |---|---|
-| `lean-toolchain`, `lakefile.toml` | the pinned toolchain; the library `LearnerSimAudit`, built with `-DwarningAsError=true` |
+| `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the pinned toolchain and an empty dependency manifest; the library `LearnerSimAudit`, built with `-DwarningAsError=true` |
 | `LearnerSimAudit.lean` | the library root |
 | `LearnerSimAudit/*.lean` | the four files above |
 | `Audit.lean`, `check_axioms.py` | the axiom audit over all 20 theorems, and its checker |
