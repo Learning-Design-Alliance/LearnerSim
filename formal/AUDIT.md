@@ -1,5 +1,29 @@
 # Whole-model connection audit: from learner state to a mastery claim
 
+**What is proved, and what is not.** The top-level mastery claim is proved in Lean **conditional on named premises**
+(`ScopedMasteryClaim.scoped_mastery_claim`, `README.md`): if P0 to P5 hold, a scoped mastery claim (a versioned task
+pool with weights, a context, a horizon, a cut c and a threshold τ) is true for at least τ − ε of the learners it is
+issued to. Lean does not check whether any premise holds for LearnerSim's code or data. This audit's five
+connections are where the premises come from; the Lean results cited below are counterexamples and small lemmas about
+small models, not a proof of the model. Retention and transfer forecasts are outside the top-level claim.
+
+| connection | premise it bears on |
+|---|---|
+| 1. learner state → observed performance | P1 (pre-claim evidence), P4 (the observed log does not settle calibration) |
+| 2. context and time → future target performance | P5 (context and horizon are part of the scope) |
+| 3. knowledge structure → the target task set | P2 (a compensatory domain score), P5 (a versioned pool and weights) |
+| 4. state uncertainty → the mastery decision | P2, P3, P4 |
+| 5. a mastery claim → a receiving readiness decision | P5 |
+
+| premise | in plain words | status |
+|---|---|---|
+| P0 `P0_draws` | each posterior is D ≥ 1 equally weighted draws, the same D for every learner | a modelling choice of the Lean statement: E3's posterior is Gaussian, and the theorem reads its mass as a count over draws (as `estimator.conjunctive` does); Monte Carlo error is not modelled |
+| P1 `P1_preClaimEvidence` | the evidence read for a claim is the learner's log strictly before the claim time | tested numerically in LearnerSim's own code: `estimator.sites_at` reads answers strictly before the claim time, and `formal/replay/replay_public.py` (`claim_time_cutoff`; output in `replay/results.json`) flips every answer logged at the claim time and finds the evidence and forecasts unchanged. In Lean, a late answer then changes no decision (`decision_ignores_late_answer`) |
+| P2 `P2_domainIsLatentCut` | the domain event (domain score ≥ c) is the event "latent state ≥ r" for one crossing r: the domain curve is strictly increasing in one latent quantity | tested numerically in LearnerSim's own code: E3's claim curve `estimator.to_ref` is a four-parameter logistic map, strictly increasing when its slope is positive and its upper asymptote exceeds its lower one, and `estimator.ref_cut` inverts it in closed form; `model/checks.py` `StateEstimator.test_reference_logit_claims_match_draws` checks the claim mass against Monte Carlo draws of the curve (run by hand, not in CI). It holds for a compensatory domain score, not a conjunctive one |
+| P3 `P3_readerIsMassRule` | the reader issues exactly when the posterior mass of that event is at least τ | tested numerically in LearnerSim's own code: `estimator.gauss_summary` computes the mass itself, checked by the same test. A reader that evaluates the curve at the lower credible quantile instead meets P3 under the hypotheses of `ClaimQuantile.claim_via_lower_quantile`; a reader of task-wise means cannot (`marginals_cannot_determine_issuance`) |
+| P4 `P4_calibrated` | on the learners the claim rule issues to, the share whose claim is true is at least their mean posterior mass less ε, for this population, context and horizon | an empirical premise checked by studies: a held-out check compares the share realised with the mass expected; its result is reported with the research release. The observed log alone cannot settle it (`log_only_cannot_recover_durable`) |
+| P5 `P5_scopeMatches` | the receiving requirement names the claim's own task pool and weights, context and horizon | not yet supported: LearnerSim has no receiving readiness function. `readiness_requires_scope` shows what an exact-match check enforces; a broader rule needs its own transport premise |
+
 This audit follows one path through the model and checks the five places where one part hands its result to the
 next:
 
