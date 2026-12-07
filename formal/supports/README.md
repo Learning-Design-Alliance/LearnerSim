@@ -29,7 +29,7 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 88 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 123 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
@@ -252,10 +252,58 @@ a true master's all-pass probability is at least the single-attempt `∏ p i` (`
 independent (practice and fatigue make them not), or anything for `p < ½`, where majority voting lowers the pass
 probability. "At least `j` of `n`" for other `j` is defined (`atLeast`) but only majority is analysed.
 
+## 11. Memory under M1: one loss path, the gap drop, the boundaries — `MemoryM1.lean`
+
+A transcription, for one learner and one component, of `model/world.py` at 650ff54 (release base: G9 5, M1, G9_GFIX 1):
+`_g9_m1_ret` (`m1Ret`), `_g9_set_ret` (`setRet`), `decay_to`'s component step (`compDecay`, `decayTo`), G9_CONS 4's
+`_g9_cons_move` and `_g9_cons_fall`, `_g9_m1_event`'s stability (`m1S`), `space`'s half-life (`spaceHalf`),
+R30_RET_HALF (`r30Half`), the lesson half-life (`lessonHalf`) and GAP_DROP's drop (`gapDrop`). The limit is read as a
+number at each step.
+
+**1. One loss path.** After an event (ret 1) and a gap of `t` days with no event, away from the theta0 clip and above
+the floor `F`, theta after the gap is `F + (theta - G (1 - exp(-t / S)) - F) / (1 + t / half)` (`decayTo_closed`,
+proved on the transcription). It rises, at every gap length, with S (G9_M1_S1, G9_M1_M: `after_mono_S`,
+`m1S_mono_S1`, `m1S_mono_m`), with the half-life (KC_HALF, SP_FAIL, R30_RET_HALF: `after_mono_half`,
+`lessonHalf_mono_kc`, `spaceHalf_mono_spFail`, `r30Half_mono`), with the floor (FLOOR_FRAC: `after_mono_floor`,
+`floor_mono_FF`) and with the CHAINC rate (`consKept_mono_K`). `one_loss_path`: when a change lowers theta after the
+gap for every learner at every gap the readouts use, the long-gap drop deepens and summer loss grows. Two limits:
+- BETA_LAMBDA lengthens the half-life for learners with `A > ENC_MID` and shortens it below
+  (`lessonHalf_betaLambda_sign`), so the premise of `one_loss_path` can fail for it: readouts weighting learners
+  differently can move apart.
+- A joint change can move the two readouts apart, because they read different gap lengths (gaps of 60 days or more;
+  the summer's 87, `summer_gap`): raising the floor while shortening the half-life lowers theta after 60 days and
+  raises it after 87 (`joint_change_opposite_signs`).
+The monotonicity is for the gap itself, from the state at its start; a parameter change also changes that state.
+Re-exposures inside the gap are not covered.
+
+**1b. GAP_DROP.** `drop` enters only the answer's eta, so only what that answer's probabilities decide: the help
+request, the correctness (read by `space`, the G9 event and the gains) and, with R30_RET_HALF > 0, `p` itself. With
+those decisions the same, the state and every readout of it are the same (`gapDrop_invariant_given_decisions`). Over a
+run they are not: a draw between the two probabilities is a success without the drop and a failure with it
+(`drop_flips_outcome`); the stability left is then `S1` against `T1 (1 + AS)` (`m1S_first_answer`), and theta after
+the summer is strictly lower with the drop (`gapDrop_moves_summer`). **P13 is not invariant to GAP_DROP, GAP_STEP or
+GAP_DOSE over a run**; it is invariant given the answer outcomes and help requests.
+
+**2. Identifiability.** World (a) forgetting, theta falls by `Δ t`; world (b) warm-up, eta falls by `d t` on the day's
+first answer. First answers tie exactly when `d t = a Δ t` (`first_answers_tie`). The test form separates them (it
+reads theta: `test_form_separates`), and so do later answers in the same session (`later_answers_separate`).
+
+**3. Boundaries.** As restated here (the pilot's own definitions were not available to this package):
+- T1: a fall of ret never takes theta below `min(theta, theta0)` (`setRet_fall_ge`); it can take theta below the
+  component floor (`setRet_below_floor`), by at most the labile fall `G (ret - new)` (`setRet_floor_slack`).
+- The ceiling: a rise of ret and a consolidation move never take theta above the limit (`setRet_le_limit`,
+  `consMove_le_limit`); where the cap binds the total `theta + G (1 - ret)` falls (`setRet_cap_binds`).
+- I1: away from both clips the total is conserved (`total_conserved`); where the theta0 clip binds it rises by exactly
+  the clip, at most `G (ret - new)` (`total_rise_at_clip`, `total_rise_witness`).
+
+**Does not establish** anything about the full simulator's run beyond these rules: the help, learning and spacing
+rules are read only through the decisions they take; the limit's coupling to theta is held fixed within a step; no
+readout is computed.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the ten files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 88 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSupports/*.lean` | the eleven files above |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 123 theorems, and its checker (the base project's, reading this `Audit.lean`) |
