@@ -98,7 +98,14 @@ CORRECTED = _SB.restore("model/targets.py:CORRECTED", {
              # SM_slope: TIMSS 2019 Methods ch. 10, Exhibit 10.7 (p. 10.15) and Appendix 10D, per 10 items of position
              "SM_slope": (-0.025, -0.001),
              # M1_prevail_ratio: mixed pairs settling right over settling wrong, on misconception items (Levin & Druyan 1993, Table 4)
-             "M1_prevail_ratio": (0.5, 1.5)})
+             "M1_prevail_ratio": (0.5, 1.5),
+             # D0072 (reviews/2026-12-07-band-review-gap-carry-rows.md): KDD Cup 2010 Bridge to Algebra 2008-09, one
+             # learner half already read by another analysis (development estimates, never confirmatory); the PS2 rule
+             # (D0045): the 95% interval united with the point / 1.5 to x 1.5, rounded outward to two significant figures.
+             # Tuned by decision (target_registry.CALIBRATION_BY_DECISION); computed by gap_carry.py.
+             "MF_longgap_drop": (-0.17, -0.072),       # -0.1089 [-0.1166, -0.1007], gaps of 60 days or more
+             "MF_longgap_vs_short": (-0.12, -0.049),   # -0.0736 [-0.0817, -0.0652], minus gaps of 1-6 days
+             "ES_day_carry_r": (0.17, 0.40)})          # +0.2605 [+0.2439, +0.2768], net of the permutation baseline
 # Single statistics in doubt while the rest of their pattern stands.
 STAT_IN_DOUBT = {  # blind target review 2026-11-04 (reviews/2026-11-04-target-review-P7-RG1-G2-AT2.md), prospective:
                  "P7_item_ratio": "one corpus, depends on the reference bin (H1 derives .15-.28), logit-to-accuracy conversion; report-only (blind review 2026-11-04)",

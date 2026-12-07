@@ -18,6 +18,7 @@ from types import MappingProxyType
 
 import numpy as np
 
+import gap_carry as GC
 import open_tasks as O
 import response as RSP
 import world as W
@@ -3119,6 +3120,7 @@ def main():
     r.update(p1_cold_nodes(lg))
     r.update(p5_item_repeat(lg))
     r.update(p7_memory(lg))
+    r.update(GC.gap_carry_stats(lg, w, W))  # long-gap accuracy and day-to-day carry (D0072; no draw)
     r.update(p10_chunks(lg, w))
     r.update(p11_between_within(lg))
     r.update(h_ask_route(lg, goals_y2))  # where help requests go (teacher-only), and help by goal
