@@ -17,7 +17,7 @@ model or a real population meets its hypotheses.
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 32 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 52 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## 1. The domain curve is strictly increasing (backs P2) — `DomainMonotone.lean`
@@ -109,10 +109,71 @@ horizon `h` (retention ≥ cut) is true at every `h' ≤ h` with no practice eve
 about horizons with practice in between; (a) says nothing about a conjunctive (all-components) rule beyond the
 one direction.
 
+## 6. Calibration on the issuing tail, not overall (sharpens P4) — `TailCalibration.lean`
+
+**Setting.** Finitely many learner types with weights `μ ≥ 0`, a predicted mass `post` and a true rate `rate`
+per type; the claim is issued to the types with `post ≥ τ`.
+
+**Counterexample.** Two types of equal weight, predicted at 0.9 and 0.1, both true at rate ½: the posterior is
+calibrated in the large (mean predicted ½ = mean true ½), yet at τ = 4/5 the issued type is true at rate ½
+(`calibrated_overall_not_enough`).
+
+**Statement.** If the posterior is calibrated on the issued region — the true mass there is at least the
+predicted mass there — precision on the issued types is at least τ (`tail_calibrated_precision`;
+division-free form `tail_calibrated_true_mass`).
+
+**Consequence for P4.** P4 must be stated as calibration on the issuing tail `{mass ≥ τ}` (one-sided: true
+rate there at least the mean predicted mass there), not as calibration overall.
+
+**Does not establish** that any estimator is calibrated on its tail, or how much data would show it; it
+says nothing about re-reading the posterior over time (that is #7).
+
+## 7. Issuing at the first crossing of repeated reads (backs P4 under repeated reads) — `SequentialIssuance.lean`
+
+**Setting.** A finite population (weights `μ ≥ 0`, claim true on `T`); after `t` answers the learner's history is
+`hist t ω` and the posterior is `post t ω`. The claim is issued at the first read `t < N` with
+`post t ω ≥ θ t`, for any thresholds `θ t ≥ τ`.
+
+**(b) Statement — proved, not assumed.** If histories refine over time (equal histories at `t` are equal at every
+earlier read), the posterior is a function of the history, and it is the exact conditional probability of the
+claim given the history under the true finite model (written `post t ω · mass(cell) = trueMass(cell)`, so
+cells of mass zero impose nothing), then the first-crossing rule has precision at least τ
+(`first_crossing_precision`; division-free `first_crossing_true_mass`). This is finite optional stopping,
+proved directly: each set "first crossing at `t`" is a union of history cells (`cells_true_mass`), and those
+sets are disjoint (`stoppedAt_disjoint`). The fallback hypothesis "calibrated at the stopping time" was not
+needed.
+
+**(a) Counterexample.** Three types of weight ⅓, the claim true for type 0 only; read 0 puts types 0 and 1 at
+½, read 1 puts types 0 and 2 at ½. Each read alone is calibrated on its tail (predicted mass = true mass = ⅓,
+precision ½ = τ), but issuing at the first crossing reaches all three types, with precision ⅓
+(`misspecified_first_crossing`). The posterior is not the exact conditional probability of any history
+structure, so (b) does not apply.
+
+**Does not establish** that LearnerSim's posterior is the exact conditional probability under the true model
+(it is not, whenever the model is misspecified); it gives no bound for an approximately exact posterior, and
+it covers a finite horizon `N` only.
+
+## 8. Credentials that hold many claims — `MultipleClaims.lean`
+
+**Setting.** A finite probability space (weights `μ ≥ 0`, total 1) and `k` claims, claim `i` true on `E i`
+with probability at least τ.
+
+**Statement.**
+- Union bound: all `k` are true with probability at least `1 − k(1 − τ)` (`all_true_union_bound`).
+- Attained: `k = 2`, τ = ⅔, three outcomes of weight ⅓ and disjoint failures give probability ⅓ = 1 − 2·⅓
+  (`union_bound_attained`).
+- Independence: on a product of finite spaces with product weights, claim `i` depending on coordinate `i`
+  alone, all are true with probability `∏ P(E i) ≥ τ^k` (`independent_all_true`).
+- Positive dependence: two claims true on the same event of probability ½ are both true with probability ½,
+  more than the ¼ of independent claims (`positive_dependence_beats_independence`).
+
+**Does not establish** the dependence structure of any real credential's claims, or that the claims' events
+are as stated; independence is modelled only as a product space, and positive dependence only by one example.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the five files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 32 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSupports/*.lean` | the eight files above |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 52 theorems, and its checker (the base project's, reading this `Audit.lean`) |
