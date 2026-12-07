@@ -1,6 +1,6 @@
 # The Lean project in formal/: build it with warnings as errors (lakefile.toml), then the axiom audit, which fails
 # unless every theorem named in formal/Audit.lean depends on Lean's standard axioms only (formal/check_axioms.py).
-# Runs when formal/ or this workflow changes.
+# The supports job does the same for formal/supports/ (with Mathlib). Runs when formal/ or this workflow changes.
 name: formal
 on:
   push:
@@ -27,6 +27,27 @@ jobs:
       - name: Axiom audit (formal/Audit.lean, formal/check_axioms.py)
         working-directory: formal
         shell: bash  # -eo pipefail: a failed lean run fails the step
+        run: |
+          lake env lean -DwarningAsError=true Audit.lean | tee axioms.txt
+          python3 check_axioms.py axioms.txt
+  supports:
+    # formal/supports/: a separate package that depends on Mathlib (v4.19.0, prebuilt .olean files from its cache).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+      - name: Install the pinned toolchain, fetch the Mathlib cache and build formal/supports/
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee  # v1.7.1
+        with:
+          lake-package-directory: formal/supports
+          auto-config: false
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Axiom audit (formal/supports/Audit.lean, formal/supports/check_axioms.py)
+        working-directory: formal/supports
+        shell: bash
         run: |
           lake env lean -DwarningAsError=true Audit.lean | tee axioms.txt
           python3 check_axioms.py axioms.txt
