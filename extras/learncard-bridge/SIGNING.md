@@ -51,8 +51,13 @@ assessments, which cut scores) and can withdraw the registration.
 - **"Unknown Issuer"** in the wallet: the signature is not in question. The issuer is not on any
   list the wallet trusts. For the university, a verified profile (or a trust registry LearnCard reads)
   is needed (open question 8).
-- Still to inspect: the signed credential's `proof.verificationMethod`, showing which key signed.
-  It needs the JSON exported from the wallet, because the issuer's side keeps only the unsigned original.
+- **The signed credential (exported from the wallet):** `proof` is a `DataIntegrityProof`,
+  `eddsa-rdfc-2022`, with `verificationMethod` set to
+  `did:web:staging.network.learncard.com:users:hcp-demo-university#hcp-demo-signer`. The delegated
+  key signed for the university. LearnCard added revocation and suspension status lists. `issuer`
+  came back as a bare DID string (the name we sent was dropped). `credentialSubject.id` is the
+  claimant's did:web. The criteria sentence we sent said "on every item", which was wrong: it is fixed
+  in `bridge.py` (overall score across all items).
 
 ## Open questions
 

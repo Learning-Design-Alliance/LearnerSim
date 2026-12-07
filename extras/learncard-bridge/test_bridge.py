@@ -104,6 +104,8 @@ class Credential(unittest.TestCase):
         self.assertEqual(ach["achievementType"], "Competency")
         self.assertEqual(vc["credentialSubject"]["result"][0]["value"], "0.83")
         self.assertNotIn("proof", vc)  # unsigned: LearnCard's signing authority signs it
+        self.assertEqual(ach["criteria"]["narrative"],
+                         "Overall score at or above 0.75 across all 6 items of iam-check-v1, one attempt per item.")
 
     def test_estimate_never_becomes_a_credential(self):
         p = load("dana-pass")

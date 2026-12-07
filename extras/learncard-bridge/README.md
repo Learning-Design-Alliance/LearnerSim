@@ -63,6 +63,8 @@ to email the claim link (`delivery.suppress`) unless `--no-suppress` is given. A
 `LEARNCARD_API_TOKEN` (scope `inbox:write`, made in the staging app's Developer Tools; production
 tokens fail on staging).
 
+**Evidence and evaluations** (`EVIDENCE.md`): how submitted work and AI or human grading could connect to a credential, and who decides what.
+
 **Who signs** (`SIGNING.md`): the university is the issuer and **Lazuli signs on its behalf**, as a
 signing authority registered on the university's LearnCard profile. The bridge sets `issuer` to the
 profile's did:web and names the signer per request (`--signer NAME=URL`). Until Lazuli's endpoint
