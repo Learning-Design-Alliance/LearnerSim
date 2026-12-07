@@ -22,6 +22,7 @@ import numpy as np
 import facts as F
 import inspect
 import world as W
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 HERE = Path(__file__).parent
 SLOW = os.environ.get("SLOW") == "1"
@@ -716,8 +717,8 @@ class Harness1101B(unittest.TestCase):
         for k in old:
             self.assertEqual(new[k], old[k], k)
         # no specific coupling: the per-component model under-fits out of sample; the nested one returns the general
-        self.assertGreater(old["P1_share"], 1.1)
-        self.assertLess(new["P1_share_1101b"], 1.01)
+        self.assertGreater(old["P1_share"], _SB.lit("model/checks.py@719-1"))
+        self.assertLess(new["P1_share_1101b"], _SB.lit("model/checks.py@720-2"))
         self.assertEqual(len(new["P1_ridge_1101b"]), 2)  # one ridge per outer fold
 
     def test_h1_help_after_error(self):
@@ -751,7 +752,7 @@ class Harness1101B(unittest.TestCase):
               for c, f in enumerate(("learner", "day", "comp", "hyper", "domain", "correct", "help", "behav", "guess"))}
         pre = np.array([0.2, 0.4, 0.6, 0.8])
         out = self.P.h1_help_after_error(lg, pre)
-        self.assertEqual(out["H1_bottom_1101b"], (1 + 0.5) / 2)
+        self.assertEqual(out["H1_bottom_1101b"], (1 + _SB.lit("model/checks.py@754-11")) / 2)
         self.assertEqual(out["H1_top_1101b"], 0.0)
         self.assertEqual((out["H1_n_bottom_1101b"], out["H1_n_top_1101b"]), (2, 1))
         self.assertAlmostEqual(out["H1_unfollowed_1101b"], 1 / 5)  # 5 engaged errors in maths year 2, one unfollowed
@@ -1216,9 +1217,9 @@ class V8E4(unittest.TestCase):
         self.assertEqual(T.BANDS_1101B["P1_gain_1101b"], P.BANDS["P1_gain"])
         self.assertEqual(T.BANDS_1101B["H1_bottom_1101b"], P.BANDS["H1_bottom"])
         self.assertEqual(T.BANDS_1101B["H1_top_1101b"], P.BANDS["H1_top"])
-        ok = {"P1_share_1101b": 1.0, "P1_gain_1101b": 0.05, "H1_bottom_1101b": 0.11, "H1_top_1101b": 0.27}
+        ok = {"P1_share_1101b": _SB.lit("model/checks.py@1219-3"), "P1_gain_1101b": _SB.lit("model/checks.py@1219-4"), "H1_bottom_1101b": _SB.lit("model/checks.py@1219-5"), "H1_top_1101b": _SB.lit("model/checks.py@1219-6")}
         self.assertEqual(T.passes_1101b(ok), {"P1": True, "H1": True})
-        self.assertFalse(T.passes_1101b(dict(ok, H1_bottom_1101b=0.19, H1_top_1101b=0.185))["H1"])  # top > bottom
+        self.assertFalse(T.passes_1101b(dict(ok, H1_bottom_1101b=_SB.lit("model/checks.py@1221-12"), H1_top_1101b=_SB.lit("model/checks.py@1221-13")))["H1"])  # top > bottom
 
     def test_job_runs_every_zero_arm(self):
         """The job runs v8e4 and its zero arms on every counted seed (PROCESS near-null rule), then the scorer."""
@@ -1235,7 +1236,7 @@ class V8E4(unittest.TestCase):
         import targets as T
         import score_v8e4 as S
         d = json.loads((HERE / "out" / "patterns-v7k-ee-wt500-cnr-seed0.json").read_text())
-        d["stats"].update({"P1_share_1101b": 1.0, "P1_gain_1101b": 0.05, "H1_bottom_1101b": 0.11, "H1_top_1101b": 0.27})
+        d["stats"].update({"P1_share_1101b": _SB.lit("model/checks.py@1238-7"), "P1_gain_1101b": _SB.lit("model/checks.py@1238-8"), "H1_bottom_1101b": _SB.lit("model/checks.py@1238-9"), "H1_top_1101b": _SB.lit("model/checks.py@1238-10")})
         calls, real = [], T.passes_1101b
         T.passes_1101b = lambda st: calls.append(st) or {"P1": "sentinel-P1", "H1": "sentinel-H1"}
         try:
@@ -2743,7 +2744,7 @@ class ScoredOn(unittest.TestCase):
         import yaml
         for mod in (F1, H):
             for k, b in mod.DC_ROWS_RESTATED.items():
-                self.assertEqual(tuple(b), T.SCORED_ON[k]["band"], (mod.__name__, k))
+                self.assertEqual(tuple(b), T.SCORED_ON[k].get("registered", T.SCORED_ON[k]["band"]), (mod.__name__, k))
                 self.assertEqual(T.SCORED_ON[k]["readout"], f"year1.latent.{k}")
         self.assertEqual(T.SCORED_ON["V8E_r_value_pre"]["readout"], T.STAGED_PATH_1["deciding_key"]["V8E_r_value_pre"])
         self.assertEqual(T.SCORED_ON["V8E_r_value_pre"]["band"], tuple(T.STAGED_AUDIT_VALUE["V8E_r_value_pre"]["band"]))
@@ -2754,7 +2755,7 @@ class ScoredOn(unittest.TestCase):
         # the emulator's band for each row is SCORED_ON's, keyed by the readout it is read on
         fc = json.loads((Path(__file__).parent / "emulator" / "fit-config.json").read_text())["rows"]
         for k, v in T.SCORED_ON.items():
-            self.assertEqual(tuple(fc[k]["band_last_registration"]), v["band"], k)
+            self.assertEqual(tuple(fc[k]["band_last_registration"]), v.get("registered", v["band"]), k)
             key = v["readout"].rsplit(".", 1)[-1] if v["source"] == "selfconcept" else v["readout"]
             self.assertEqual(fc[k].get("readout_key", k), key, k)
 
@@ -3656,6 +3657,273 @@ class KnownRespondClosedForm(unittest.TestCase):
                 check(M)
         for check in (kr_check_known, kr_check_respond, kr_check_sites):  # an unmutated copy passes all three
             check(source_variant("world", (), "krbase"))
+
+
+SP_SAVED = ("SPACE_RULE", "SP_G2", "SP_FAIL", "HALF_MAX", "M1F", "M1S")
+SP_MUTANTS = {
+    "success-reads-R": ("np.where(ok, 1 + SP_G2 * sat * (1 - R), fail)", "np.where(ok, 1 + SP_G2 * sat * R, fail)"),
+    "no-fail-shrink": ("            else:\n                fail = SP_FAIL\n", "            else:\n                fail = 1.0\n"),
+    "same-day-counts": ("new = (last >= 0) & (gap >= 1)", "new = (last >= 0) & (gap >= 0)"),
+}
+
+
+def sp_case(M, h, gap, ok, cal=400):
+    """space() on one planted component per learner: half-life h, last practised gap days before cal, outcome ok.
+    A learner never practised (gap None) has last_prac -1. Returns the half-lives after the call."""
+    n = len(h)
+    w = M.World.__new__(M.World)
+    w.half = np.full((n, 2), 999.0)
+    w.last_prac = np.full((n, 2), -1, np.int64)
+    w.half[:, 0] = h
+    w.last_prac[:, 0] = [-1 if g is None else cal - g for g in gap]
+    i, k = np.arange(n), np.zeros(n, int)
+    M.space(w, i, k, cal, np.asarray(ok, bool))
+    assert np.all(w.half[:, 1] == 999.0)  # the other component is untouched
+    return w.half[:, 0]
+
+
+def sp_check(M, anchors=True):
+    """space() equals the specified form at planted h and gap (out/audit/c1-drafts-2026-11-24/spacing.md section 1):
+    success h (1 + SP_G2 gap/(gap + h)) capped at HALF_MAX, failure SP_FAIL h, no change within a day or before a first
+    practice; with S1-S3's in-world values by hand."""
+    h = np.array([50.0, 200.0, 50.0, 40.0, 200.0, 5.0, 120.0, 1900.0])
+    gap = [20, 20, 20, 10, 50, 1, 60, 400]
+    ok = [True, True, False, True, True, True, False, True]
+    g = np.array(gap, float)
+    want = np.where(ok, np.minimum(M.HALF_MAX, h * (1 + M.SP_G2 * g / (g + h))), M.SP_FAIL * h)
+    np.testing.assert_allclose(sp_case(M, h, gap, ok), want, rtol=1e-13, atol=0)
+    R = 1 / (1 + g / h)  # the same success multiplier written as 1 + SP_G2 (1 - R), R the retrievability at review
+    np.testing.assert_allclose(np.where(ok, 1 + M.SP_G2 * (1 - R), M.SP_FAIL), np.where(ok, 1 + M.SP_G2 * g / (g + h),
+                                                                                         M.SP_FAIL), rtol=1e-14, atol=0)
+    if anchors:  # at the coded SP_G2 2 and SP_FAIL .85
+        got = sp_case(M, h[:5], gap[:5], ok[:5]) / h[:5]
+        np.testing.assert_allclose(got, [11 / 7, 13 / 11, 0.85, 1.4, 1.4], rtol=1e-14, atol=0)  # S1, S2, S1's equal-R pair
+    assert sp_case(M, np.array([1900.0]), [400], [True])[0] == M.HALF_MAX  # 1900 x 1.348 capped
+    same = sp_case(M, np.array([50.0, 50.0, 80.0, 80.0]), [0, 0, None, None], [True, False, True, False])
+    np.testing.assert_array_equal(same, [50.0, 50.0, 80.0, 80.0])  # within a day, or never practised: no change
+
+
+class SpacingClosedForm(unittest.TestCase):
+    """C2 evidence for `spacing` (mechanisms.yaml; open-issues "Help a mechanism climb a rung"): space() computes the
+    specified form exactly at planted half-lives and gaps. A new day's first retrieval multiplies the half-life by
+    1 + SP_G2 gap/(gap + h) = 1 + SP_G2 (1 - R), R = 1/(1 + gap/h), on success (capped at HALF_MAX) and by SP_FAIL on
+    failure; a repetition the same day, or a first-ever practice, changes nothing. Hand anchors are the specification's
+    in-world values: 11/7 at h 50, gap 20; 13/11 at h 200, gap 20; .85 after a failure; 1.4 at R .8 whatever the gap.
+    The call sites in attempt read the outcome before last_prac is set (code-token match). Each check also runs on
+    mutants of world.py and must fail. No world behaviour is changed."""
+
+    def setUp(self):
+        self.saved = {k: getattr(W, k) for k in SP_SAVED}
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            setattr(W, k, v)
+
+    def test_defaults(self):
+        self.assertEqual((W.SPACE_RULE, W.SP_G2, W.SP_FAIL, W.HALF_MAX, W.M1F, W.M1S), ("v7h", 2.0, 0.85, 2000.0, 0, 0))
+
+    def test_closed_form(self):
+        sp_check(W)
+
+    def test_planted_constants(self):
+        for g2, fail in ((1.0, 0.7), (3.5, 0.95)):
+            W.SP_G2, W.SP_FAIL = g2, fail
+            sp_check(W, anchors=False)
+
+    def test_call_site_before_last_prac(self):
+        src = " ".join(code_tokens(inspect.getsource(_unwrapped(W.attempt))).split())
+        a, b = src.index("space ( w , ir , kr , cal , yr , g [ r ] )"), src.index("w . last_prac [ ir , kr ] = cal")
+        self.assertLess(a, b)
+
+    def test_mutants_caught(self):
+        for name, edit in SP_MUTANTS.items():
+            with self.assertRaises(AssertionError, msg=name):
+                sp_check(source_variant("world", (edit,), "spmut"))
+        sp_check(source_variant("world", (), "spbase"))
+
+
+FR_SAVED = ("N_LEARNERS", "USE_KNOWN", "FAM_REC", "FAM_G", "logistic_resp")
+FR_MUTANTS = {
+    "no-lure": ("    fam_f = FAM_REC * w.fam[idx, k_c] * (1 - w.lure[item])\n", "    fam_f = FAM_REC * w.fam[idx, k_c]\n"),
+    "fam-half-x1": ("    hf = FAM_HALF_X * w.half\n", "    hf = w.half\n"),
+    "no-fam-floor": ("    w.fam = np.where(used & (w.fam > floor_f), floor_f + (w.fam - floor_f) * factor_f, w.fam)",
+                     "    w.fam = np.where(used, w.fam * factor_f, w.fam)"),
+    "flat-gain": ("            w.fam[i, k] += FAM_G * (1 - w.fam[i, k])  # seeing", "            w.fam[i, k] += FAM_G  # seeing"),
+}
+
+
+def fr_observed(q, f, lure, fam_rec, mc, c=0.25):
+    """The specified response: on MC c + (1 - c)(q + (1 - q) FAM_REC f (1 - lure)); on CR q."""
+    return np.where(mc, c + (1 - c) * (q + (1 - q) * fam_rec * f * (1 - lure)), q)
+
+
+def fr_check_observed(R, fam_rec):
+    """response.observed with the recognition factors in world's order, at planted q, f, lure; hand anchors."""
+    q, f, lure = np.meshgrid(np.linspace(0, 1, 6), np.linspace(0, 1, 5), np.linspace(0, 0.9, 4))
+    for mc in (True, False):
+        np.testing.assert_allclose(R.observed(q, mc, fam_rec, f, 1 - lure), fr_observed(q, f, lure, fam_rec, mc),
+                                   rtol=1e-14, atol=1e-15)
+    assert abs(R.observed(0.4, True, 0.6, 0.5, 0.8) - 0.658) < 1e-15  # .25 + .75 (.4 + .6 x .6 x .5 x .8)
+    assert R.observed(0.4, False, 0.6, 0.5, 0.8) == 0.4  # constructed response: no recognition, no guessing
+    assert R.observed(0.0, True, 0.6, 0.0, 0.8) == 0.25  # no familiarity: the guessing floor
+    assert abs(R.observed(0.0, True, 0.6, 1.0, 1.0) - 0.7) < 1e-15  # full familiarity, no lure: .25 + .75 x .6
+    np.testing.assert_allclose(R.observed(q, True, fam_rec, f, 1 - lure), R.observed(q, True, fam_rec * f * (1 - lure)),
+                               rtol=1e-14, atol=1e-15)  # one product or its factors: attempt passes the product
+
+
+def fr_check_sites(M, n=60):
+    """answer_kind and answer_short (non-trap item) give observed(q) with the learner's familiarity and the item's lure,
+    MC and CR, at planted q (logistic_resp replaced, known state off), planted f and planted lure."""
+    import response as R
+    M.N_LEARNERS = n
+    w = M.build(0)
+    k = M.comp(M.MATHS, 0)
+    its = np.arange(k * M.ITEMS_PER_COMP, (k + 1) * M.ITEMS_PER_COMP)
+    item = int(its[~w.item_trap[its]][0])
+    q = np.linspace(0.05, 0.95, n)
+    f = np.linspace(0.9, 0.1, n)
+    w.fam[:, k] = f
+    w.lure[item] = 0.3
+    M.USE_KNOWN = 0
+    M.logistic_resp = lambda eta: q.copy()
+    idx = np.arange(n)
+    for inst in (R.MC4, R.CR):
+        want = fr_observed(q, f, 0.3, M.FAM_REC, inst.mc)
+        np.testing.assert_allclose(M.answer_kind(w, idx, M.MATHS, item, inst)[1], want, rtol=1e-12, atol=0)
+        got, orig = [], M.judged
+        M.judged = lambda w_, i_, d_, p: got.append(np.array(p)) or orig(w_, i_, d_, p)
+        try:
+            M.answer_short(w, idx, M.MATHS, item, inst)
+        finally:
+            M.judged = orig
+        np.testing.assert_allclose(got[-1], want, rtol=1e-12, atol=0)
+
+
+def fr_world(M):
+    """A built world three school days in (the G9 level and the other state an attempt reads are set up)."""
+    w = M.build(0)
+    for _ in range(3):
+        M.school_day(w)
+    w.day += 1
+    return w
+
+
+def fr_check_gain(M, w):
+    """One attempt with a copied answer (support ANSWER_AI, gen 0) raises the attempted component's familiarity by
+    FAM_G (1 - f) and its peak to match, and moves no theta and no other familiarity."""
+    w = M.branch(w)
+    n = 200
+    idx, k = np.arange(n), M.comp(M.MATHS, 2)
+    w.fam[idx, k] = np.linspace(0.0, 0.95, n)
+    w.fam_peak[idx, k] = w.fam[idx, k]
+    f0, th0 = w.fam.copy(), w.theta.copy()
+    M.attempt(w, idx, M.MATHS, np.full(n, k), np.full(n, -1), support=np.full(n, M.ANSWER_AI), help_ok=False)
+    want = f0[idx, k] + M.FAM_G * (1 - f0[idx, k])
+    np.testing.assert_allclose(w.fam[idx, k], want, rtol=1e-14, atol=0)
+    np.testing.assert_array_equal(w.fam_peak[idx, k], w.fam[idx, k])
+    np.testing.assert_array_equal(w.theta, th0)  # gen 0: no knowledge gain
+    rest = np.ones(w.fam.shape, bool)
+    rest[idx, k] = False
+    np.testing.assert_array_equal(w.fam[rest], f0[rest])
+    assert abs(want[0] - M.FAM_G) < 1e-15 and abs(want[-1] - (0.95 + 0.05 * M.FAM_G)) < 1e-15
+
+
+def fr_check_decay(M, w):
+    """decay_to: familiarity forgets above its floor FLOOR_FRAC ROLE_FLOOR_FAM peak (.5 peak) on the hyperbolic curve
+    with FAM_HALF_X (3x) the component's half-life: f' = F + (f - F)(1 + t0/3h)/(1 + t1/3h), F = .5 peak. By hand at
+    h 10, from day 0 to 30 with f .8 and peak .9: .45 + .35 / 2 = .625, where recall's own factor would be 1/4."""
+    w = M.branch(w)
+    k, n = M.comp(M.MATHS, 3), 6
+    i = np.arange(n)
+    w.last_prac[:] = -1
+    w.last_prac[i, k] = 0
+    w.half[i, k] = [10.0, 10.0, 30.0, 10.0, 200.0, 10.0]
+    w.fam[i, k] = [0.8, 0.8, 0.8, 0.45, 0.6, 0.3]
+    w.fam_peak[i, k] = [0.9, 0.9, 0.9, 0.9, 0.6, 0.9]
+    w.decay_cal = 0
+    f0, p0 = w.fam.copy(), w.fam_peak.copy()
+    M.decay_to(w, 12)
+    M.decay_to(w, 30)  # two steps compose into one: (1 + 12/3h)/(1 + 30/3h) x 1/(1 + 12/3h)
+    hf, F = 3.0 * w.half[i, k], 0.5 * p0[i, k]
+    want = np.where(f0[i, k] > F, F + (f0[i, k] - F) / (1 + 30 / hf), f0[i, k])
+    np.testing.assert_allclose(w.fam[i, k], want, rtol=1e-13, atol=0)
+    np.testing.assert_allclose(w.fam[i[:5], k], [0.625, 0.625, 0.7125, 0.45, 0.3 + 0.3 / 1.05], rtol=1e-13, atol=0)
+    assert w.fam[5, k] == 0.3  # below the floor: unchanged
+    np.testing.assert_array_equal(w.fam_peak, p0)  # forgetting never moves the peak
+    rest = np.ones(w.fam.shape, bool)
+    rest[i, k] = False
+    np.testing.assert_array_equal(w.fam[rest], f0[rest])  # never practised: no forgetting
+
+
+class FamiliarityClosedForm(unittest.TestCase):
+    """C2 evidence for `familiarity-recognition` (mechanisms.yaml; open-issues "Help a mechanism climb a rung"; the
+    specification is out/audit/c1-drafts-2026-11-06/familiarity-recognition.md). response.observed gives
+    c + (1 - c)(q + (1 - q) FAM_REC f (1 - lure)) on MC and q on CR at planted q, f and lure, and answer_kind and
+    answer_short wire the learner's familiarity and the item's lure into it (the attempt and test_score lines by a
+    code-token match). One attempt with a copied answer (gen 0) raises f by FAM_G (1 - f) and leaves theta; forgetting
+    keeps a floor of .5 x peak and runs on 3x the component's half-life. Each check also runs on mutants of world.py and
+    must fail on the one it targets. No world behaviour is changed."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.w = fr_world(W)
+
+    def setUp(self):
+        self.saved = {k: getattr(W, k) for k in FR_SAVED}
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            setattr(W, k, v)
+
+    def test_defaults(self):
+        import response as R
+        self.assertEqual((W.FAM_G, W.FAM_REC, W.FAM_HALF_X, W.FLOOR_FRAC, W.ROLE_FLOOR_FAM), (0.15, 0.6, 3.0, 0.5, 1.0))
+        self.assertEqual((W.RESP_RECOG_KIND, W.RESP_RECOG_SHORT, W.COPY_NO_RETRIEVAL, R.GUESS), (1, 1, 1, {}))
+
+    def test_observed_closed_form(self):
+        import response as R
+        for fam_rec in (0.6, 0.3, 1.0):
+            fr_check_observed(R, fam_rec)
+
+    def test_answer_sites_end_to_end(self):
+        fr_check_sites(W)
+
+    def test_attempt_and_test_lines(self):
+        src = " ".join(code_tokens((HERE / "world.py").read_text()).split())
+        self.assertIn("fam_f = FAM_REC * w . fam [ idx , k_c ] * ( 1 - w . lure [ item ] )", src)
+        self.assertIn("return RSP . observed ( q , mc , fam_f ) , over , q", src)
+        self.assertIn("p = RSP . observed ( q , fmt == , FAM_REC , np . take_along_axis ( w . fam , k , 1 ) , ( 1 - lure ) , "
+                      "options = options )", src)
+
+    def test_copied_answer_gain(self):
+        fr_check_gain(W, self.w)
+        W.FAM_G = 0.4
+        fr_check_gain(W, self.w)
+
+    def test_floor_and_slower_forgetting(self):
+        fr_check_decay(W, self.w)
+
+    def test_mutants_caught(self):
+        import response as R
+        bad = source_variant("response", (("            rec = rec * f\n", "            rec = rec + f\n"),), "frmut")
+        with self.assertRaises(AssertionError, msg="observed-sum"):
+            fr_check_observed(bad, 0.6)
+        txt = (HERE / "world.py").read_text()
+        self.assertEqual(txt.count(FR_MUTANTS["no-lure"][0]), 1)
+        src = " ".join(code_tokens(txt.replace(*FR_MUTANTS["no-lure"])).split())
+        self.assertNotIn("fam_f = FAM_REC * w . fam [ idx , k_c ] * ( 1 - w . lure [ item ] )", src)
+        for name in ("fam-half-x1", "no-fam-floor"):
+            M = source_variant("world", (FR_MUTANTS[name],), "frmut")
+            with self.assertRaises(AssertionError, msg=name):
+                fr_check_decay(M, fr_world(M))
+        M = source_variant("world", (FR_MUTANTS["flat-gain"],), "frmut")
+        with self.assertRaises(AssertionError, msg="flat-gain"):
+            fr_check_gain(M, fr_world(M))
+        base = source_variant("world", (), "frbase")
+        wb = fr_world(base)
+        fr_check_decay(base, wb)
+        fr_check_gain(base, wb)
+        fr_check_observed(R, 0.6)
 
 
 if __name__ == "__main__":

@@ -89,11 +89,12 @@ SCHEDULE_BLOCKS = {
 }
 
 # Pre-stated rules (traces/windtunnel_<block>.md, committed before the runs). "none" = no target of its own.
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 RULES = {
     "B08": {"targets": [], "verdict_if_no_target": "NO ISOLATED TEST POSSIBLE"},
-    "B07": {"targets": {"P10_spurt": [0.05, float("inf")], "P10_var_ratio": [1.15, float("inf")]},
+    "B07": {"targets": _SB.restore("model/windtunnel_block.py:RULES/B07/targets", {}),
             "report_only": ["T1_dip_share"]},
-    "B48": {"targets": {"IL1_d1": [0.2, 0.7]}},
+    "B48": {"targets": _SB.restore("model/windtunnel_block.py:RULES/B48/targets", {"IL1_d1": [0.2, 0.7]})},
 }
 
 

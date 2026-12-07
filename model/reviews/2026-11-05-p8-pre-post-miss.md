@@ -4,7 +4,7 @@ Item `p8-pre-post-miss` (TRIAGED, form). Full audit: `traces/audit_P8_pre_post_v
 part in the P8 work but had read P8's model values, so nothing here is blind).
 
 **Asked.** Does the v8h miss (observed r(pre, post) .830 against [.85, .89]; base .905) still need triage above level 4,
-or did flight 1's pre-flight pass on `P8_pre_post_dis` (.899 in [.872, .922]) supersede it?
+or did flight 1's pre-flight pass on `P8_pre_post_dis` ([sealed] in [[sealed], [sealed]]) supersede it?
 
 **Answer: superseded.**
 - The estimand is different. The v8h key is an *observed* r on an instrument whose reliability is .83-.89, read against

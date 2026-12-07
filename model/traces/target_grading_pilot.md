@@ -41,10 +41,10 @@ entry in `targets.yaml`.
 | clauses | 9 | 15 | 39 | 2 |
 | targets (weakest clause) | 2 | 7 | 30 | 1 |
 
-- **Firm targets (2):** AT4_r (sign; children r .19 [.16, .23]), P8_pre_post (.85-.89, grades 3-8, N 600k+).
+- **Firm targets (2):** AT4_r (sign; children r [sealed] [[sealed], [sealed]]), P8_pre_post ([sealed]-[sealed], grades 3-8, N 600k+).
 - **Soft (7):** AT3_beta, AT3_quit, LA_diff, NWa_r, P1_gain_1101b, P1_share_1101b, RF1_d. In each the direction is
   firm (P1_share has only a size clause) and the size is a fit band.
-- **Contested (1):** P4_novice. The pooled meta-analysis gives d +.505 for high assistance among novices, and its
+- **Contested (1):** P4_novice. The pooled meta-analysis gives d [sealed] for high assistance among novices, and its
   primary-school stratum (2 studies) gives -.29: the sources disagree in sign at the model's ages, and the expertise
   reversal (the crossover) does not appear in that stratum.
 - **Hazy (30):** AT1_d, AT5_d, B1_test, D1_interactivity, D1_trap, G2_partial, G3_pap, G4_map, G4_skip, G4_wa,
@@ -67,7 +67,7 @@ clause view is the one that counts; the target view is the headline.
 - **ID:** D1_interactivity and D1_trap rest on features coded by two model families with no human reference; under
   CLAUDE.md's coded-construct rule they cannot gate anything until validated. TK_trap is correlational (teacher
   knowledge observed, not assigned) standing in for a causal clause.
-- **CI0 at the model's ages:** G4_map (primary stratum -.019 [-.158, .121]; PI includes zero), G4_wa (k 3, PI
+- **CI0 at the model's ages:** G4_map (primary stratum [sealed] [[sealed], [sealed]]; PI includes zero), G4_wa (k 3, PI
   includes zero), IL1's delay interaction (p = .09).
 
 ## Agreement with earlier rulings (not used to grade)
@@ -83,7 +83,7 @@ contested clause; the scorer does not yet print it (open: wire `counterfactual_p
 
 1. A second blind grader for all 65 clauses (`--grade-worklist` lists them), given only each target's record and its
    source papers. Where the two differ, the clause becomes contested.
-2. IL1_d1: a blind grader for its direction and size clauses; a second blind grade for the delay clause.
+[sealed] IL1_d1: a blind grader for its direction and size clauses; a second blind grade for the delay clause.
 3. Then the 98 ungraded tuned and diagnostic targets.
 
 ## Round 1: two blind graders, reconciled (5 Nov)
@@ -124,15 +124,15 @@ All 65 clauses are in force (two blind grades each).
 Written from the source's printed interval by the agent applying, which had read no model value for these
 targets; staged in each clause's `band_task`, applied from the next registration, not to past verdicts:
 
-- **AT4_r.dir:** [.16, .23], Sisk et al. 2018 children r .19 (both graders quote it). Unconverted: the harness's latent
+- **AT4_r.dir:** [[sealed], [sealed]], Sisk et al. 2018 children r [sealed] (both graders quote it). Unconverted: the harness's latent
   mindset would disattenuate it to about [.18, .27] at scale reliability .70-.80; that is a mapping decision.
   Once applied, AT4_r is an acceptance test (firm evidence on an adequate band).
-- **AT5_d.dir and .size:** [.02, .14], Sisk MA2 d .08 (both graders quote it), the band targets.STAGED_ESTIMAND_1
+- **AT5_d.dir and .size:** [[sealed], [sealed]], Sisk MA2 d [sealed] (both graders quote it), the band targets.STAGED_ESTIMAND_1
   already holds. Soft evidence: a fit band either way.
 
 Listed for a blind re-deriver (`--grade-worklist` shows them), because the agent applying had read these targets'
 model values: **IL1_d1.dir** (STAGED_MAPPING_1 makes the key sign-only, which admits the null; intervals Rohrer 2015
-[.07, .77], Brunmair & Richter maths [.11, .57]) and **LF_rt.dir** (likewise direction-only; the sources print no
+[[sealed], [sealed]], Brunmair & Richter maths [[sealed], [sealed]]) and **LF_rt.dir** (likewise direction-only; the sources print no
 interval for the stretch, so a band may not be derivable).
 
 ### Wiring
@@ -155,8 +155,8 @@ interval for the stretch, so a band may not be derivable).
 - **IL1_d1.dir band** re-derived blind (`reviews/2026-11-05-blind-bands-IL1-LF.yaml`; a sub-agent that read no model
   value): d [0.07, 0.77], Rohrer et al. 2015's printed 1-day CI (FULL, ERIC). The d form, because
   `patterns.il_interleaving` computes Cohen's d (arm difference over the SD of all learners); the percentage-point form
-  [2.6, 29.4] is not used. Staged with AT4_r and AT5_d for the next registration, in place of STAGED_MAPPING_1's
-  sign-only d > 0. IL1_d1 stays a fit band (its size clause is soft), so the band is a fit band too.
+  [[sealed], [sealed]] is not used. Staged with AT4_r and AT5_d for the next registration, in place of STAGED_MAPPING_1's
+  sign-only d > [sealed] IL1_d1 stays a fit band (its size clause is soft), so the band is a fit band too.
 - **LF_rt.dir:** no band derivable (abstract only, no printed quantity); stays as it is, a fit band.
 - **wired, gated:** `score.Spec.graded_scoring` (no-harm: patterns not counted under the rule are harmed in the
   report but never veto; the old harmed set prints beside the new) and `status.py --graded` (both headlines).

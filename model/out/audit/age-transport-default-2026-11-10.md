@@ -8,8 +8,8 @@ the V_transport bullet) before it is computed, then records the computation once
 Blindness: written from the source side only (UNCERTAINTY-DESIGN.md, target_uncertainty.py, the source fields of
 targets.yaml, the age-match records of 9-10 Nov, out/audit/tuned-hazy-bands-2026-11-10.md, PROCESS 46). No model value,
 no ledger model map, no discrimination file, no [PREREGISTRATION.md](../../PREREGISTRATION.md), no `traces/` output, no run output, nothing under
-a private research file of the programme was opened. Disclosure: several candidate pairs' source values (AT1_d 0.96 / 1.27, G4_skip -.23 / -.29, P2
-.10 / .27, P4_novice .505 / -.29) are printed in UNCERTAINTY-DESIGN.md and in the age-match records, so they were seen
+a private research file of the programme was opened. Disclosure: several candidate pairs' source values (AT1_d [sealed] / [sealed], G4_skip [sealed] / [sealed], P2
+[sealed] / [sealed], P4_novice [sealed] / [sealed]) are printed in UNCERTAINTY-DESIGN.md and in the age-match records, so they were seen
 before this rule was written. They are source values, not model values; the rule below does not choose among pairs by
 their values.
 
@@ -146,12 +146,12 @@ Qualifying pairs (gap = stratum - pooled; signed shift s = gap x sign(pooled)):
 
 | source (independent unit) | record key | family | pooled | on-age stratum | gap | s | locator |
 |---|---|---|---|---|---|---|---|
-| Mezulis et al. 2004 | AT1_d | d | 0.96 | 1.27 (8-11 years) | +0.31 | +0.31 | pooled p. 721, k 503; Table 3 p. 731, k 111 (age-match-a) |
-| Tetzlaff et al. 2025 | P4_novice | d | 0.505 | -0.29 (primary education) | -0.795 | -0.795 | abstract; Table 1, low prior, j 2 k 4 (ladder-search) |
-| Tetzlaff et al. 2025 | P4_expert | d | -0.428 | -0.26 (primary education) | +0.168 | -0.168 | abstract / Table 1, k 88; Table 1, high prior, j 2 k 4 (age-match-b) |
-| Schwinger et al. 2014 | G4_skip | r | -0.23 | -0.29 (elementary school) | -0.06 | +0.06 | abstract, k 49; Table 3, k 6 (age-match-a) |
-| Fritz et al. 2023 | G4_map | r | -0.169 | -0.019 (primary) | +0.150 | -0.150 | Table 4, 24 studies; Table 5, 2 effects (age-match-b) |
-| Simonsmeier et al. 2022 (+ supplement, sibling) | P8_pre_gain | r | -0.059 (rNG) | +0.091 (primary education, rNG) | +0.150 | -0.150 | Table 2, 69 studies; Supplementary Table S1, j 19 (ladder-search, step-1 block) |
+| Mezulis et al. 2004 | AT1_d | d | [sealed] | [sealed] (8-11 years) | [sealed] | [sealed] | pooled p. 721, k 503; Table 3 p. 731, k 111 (age-match-a) |
+| Tetzlaff et al. 2025 | P4_novice | d | [sealed] | [sealed] (primary education) | [sealed] | [sealed] | abstract; Table 1, low prior, j 2 k 4 (ladder-search) |
+| Tetzlaff et al. 2025 | P4_expert | d | [sealed] | [sealed] (primary education) | [sealed] | [sealed] | abstract / Table 1, k 88; Table 1, high prior, j 2 k 4 (age-match-b) |
+| Schwinger et al. 2014 | G4_skip | r | [sealed] | [sealed] (elementary school) | [sealed] | [sealed] | abstract, k 49; Table 3, k 6 (age-match-a) |
+| Fritz et al. 2023 | G4_map | r | [sealed] | [sealed] (primary) | [sealed] | [sealed] | Table 4, 24 studies; Table 5, 2 effects (age-match-b) |
+| Simonsmeier et al. 2022 (+ supplement, sibling) | P8_pre_gain | r | [sealed] (rNG) | [sealed] (primary education, rNG) | [sealed] | [sealed] | Table 2, 69 studies; Supplementary Table S1, j 19 (ladder-search, step-1 block) |
 | Fang et al. 2018 | BF1_context | r | -0.28 | -0.21 (primary school) | +0.07 | -0.07 | Results, k 56; age moderator, k 9 (tuned-age-match) |
 | Moller et al. 2009 | P2_self_concept (= P2-SC) | r | 0.10 | 0.27 (before Year 7) | +0.17 | +0.17 | Table 3 p. 1148, k 69; p. 1152 (tuned-age-match) |
 
@@ -160,13 +160,13 @@ Screened and not qualifying:
   (the step-1 stratum is Table 6's 6-10 'total' row, whose value is not in the records; the G_q rows in the locator are a
   domain subset whose pooled counterpart is the stem-equivalent subset, so not one metric), KPg_gap.
 - *Stratum eligibility not established:* RE1 and RE2 (Wu et al. 2021 'childhood' prints values, but whether it lies
-  within ages 6-12 and contains 8.5-10.5 is unread), NWa_r (Kim 2005 'elementary' is K-5, beyond the span rule).
+  within ages 6-12 and contains [sealed]-[sealed] is unread), NWa_r (Kim 2005 'elementary' is K-5, beyond the span rule).
 - *A slope, not a stratum:* IL1_d1 (Brunmair & Richter), G1R_map/pap/pav (Van Yperen, continuous age), P8_pre_gain's
   age slope (the educational-level stratum above is used instead).
 - *No pooled estimate to pair:* the source's own sample is on-age or single-study (D1_interactivity, D1_trap,
   V8E4_PF2_value_direct Putwain Year 6, V8E_ach_to_value Garon-Carrier, P8_pre_gain's absolute gain rAG, which has no
   stratum).
-- *An independent study, not a stratum (1.1):* every ladder-search replication (P3_d10, NWa_r, AT3_beta, LC_rho,
+- *An independent study, not a stratum ([sealed]):* every ladder-search replication (P3_d10, NWa_r, AT3_beta, LC_rho,
   N2_bottom, G2_partial, G3_pap, KPa_intuitive, TK_trap, B1_test, TG_routine, RF1_d, P4_novice's Leahy & Sweller),
   LF_rt (AGE-MATCHED-SOURCE).
 - *No on-age stratum:* the NO-ON-AGE-ESTIMATE and remaining NOT-DERIVABLE / NEEDS-PDF records.

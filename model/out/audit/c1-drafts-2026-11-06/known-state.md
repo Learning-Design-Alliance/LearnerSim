@@ -6,7 +6,7 @@ Drafted 2026-11-06 by claude/unspecified (workflow step "C1 drafts for C0 mechan
 **Verdict: C1-READY DRAFT.** Signatures are written against both of the record's rivals and against the null. None
 can run on a target that exists today. Each names a target that can be registered on data we hold or on a public
 package, and each needs a positivity check first. The blocker "no discriminating target (PARSIMONY: slip range only)"
-holds for the **existing** targets. `SL1_err` (band .03–.12, Corbett & Anderson 1995) sizes the slip, but it does
+holds for the **existing** targets. `SL1_err` (band [sealed]–[sealed], Corbett & Anderson 1995) sizes the slip, but it does
 not test the form. This draft supplies the discriminating targets to register (S1–S3).
 
 ## 0. Blindness record

@@ -30,11 +30,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import consolidate as C  # noqa: E402
 import targets as T  # noqa: E402
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 OUT = HERE / "out" / "staged-check"
 BASES = ("base-s2", "c2-gh2-gb-6.25")
 SEEDS = range(5)
 INF = float("inf")
+SEALED = object()  # a held-out band this checkout does not hold (sealed_bands, D0068)
 
 
 def overlay():
@@ -43,6 +45,9 @@ def overlay():
 
     def put(it, k, b=None, why=""):
         item.setdefault(it, set()).add(k)
+        if b is SEALED:  # a held-out band, absent without the private file (D0068): declared, neither banded nor report-only
+            note[k] = "sealed: " + why
+            return
         if b is None:
             ro.add(k)
         else:
@@ -56,9 +61,9 @@ def overlay():
     for k, why in E["report_only"].items():
         put("estimand-audit", k, None, "report-only: " + why)
     M = T.STAGED_MAPPING_1["sign_only"]
-    put("LF_rt", "LF_rt", (-INF, 0.0), "sign only: " + M["LF_rt"])
+    put("LF_rt", "LF_rt", (-INF, _SB.lit("model/staged_check.py@60-1")) if _SB.available() else SEALED, "sign only: " + M["LF_rt"])
     put("IL1_d1", "IL1_d1", (0.0, INF), "sign only: " + M["IL1_d1"])
-    put("LC_rho", "LC_rho", T.STAGED_OFF_AGE_1["corrected"]["LC_rho"], "sign on LC_rho_cr_mid (HARNESS_1104)")
+    put("LC_rho", "LC_rho", T.STAGED_OFF_AGE_1["corrected"].get("LC_rho", SEALED), "sign on LC_rho_cr_mid (HARNESS_1104)")
     return band, ro, item, note
 
 
@@ -85,7 +90,7 @@ def rules(st, cur, on):
         "G4": all(ins(k) for k in ("G4_skip", "G4_wa", "G4_map")),
         "P3": ins("P3_d10"),
         "KP-a": ins("KPa_diff") and ins("KPa_intuitive"),
-        "LA": ins("LA_diff") and st["LA_r"] >= .90,  # score.passes hard-codes LA_r >= .90 (not through the band)
+        "LA": ins("LA_diff") and st["LA_r"] >= _SB.lit("model/staged_check.py@88-1"),  # score.passes hard-codes LA_r >= [sealed] (not through the band)
     }
 
 

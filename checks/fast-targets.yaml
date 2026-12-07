@@ -5,47 +5,40 @@
 # P9_testing and P6_support (added 24 Nov 2026, D0024) are the model's two built-in plumbing checks (patterns.BUILT_IN,
 # P9 and P6): targets.bands() leaves them out as "plumbing check", so they were not among the 41, and row 401's
 # same-day switch reversed P9 without the fast tier seeing it. Their bands are targets.current()'s.
+# TG_ratio left the list with D0046: it went report-only (targets.STAT_IN_DOUBT), so it is no longer a live band.
+# The 21 held-out statistics among them left the list with D0047 (checks/sealed-keys.json): a public gate on every
+# push would select each change to keep them in band, and print their values and bands in public CI logs.
+# M4_isolates left the list with D0071: it is restated as M4N_isolates, the source's nomination-like isolate, which
+# is confirmed out below.
+# D0061: the fast tier reads the release base as it ships (R5 on). A fast target confirmed outside its band at full size
+# on that base moves to confirmed_out with its reading: printed on every run, not gated, its band not moved.
 targets:
 - P9_testing
 - P6_support
 - P1_gain
 - P2_achievement
-- P3_d10
-- P4_expert
-- P5_rich_pt
 - P5_item_repeat
-- P8_pre_post
 - P13_summer_loss
-- D1_trap
-- G2_partial
-- G3_pap
-- G4_wa
-- G4_map
 - H1_bottom
 - H1_top
 - S1_harvesters
-- M4_density
-- M4_isolates
-- TK_trap
 - PH_supportive
 - N1_low
 - N1_high
-- N2_overall
-- LA_r
-- LF_rt
-- AT3_quit
-- AT3_beta
-- AT4_r
-- AT5_d
 - NWi_wicked
-- KPa_intuitive
 - KPb_before
-- KPg_gap
-- TG_routine
-- TG_ratio
-- C4S_bottom
-- C4S_top
-- C4S_gap
 - KPbT_strong
 - KPbT_weak_e
-- KPbT_weak_n
+confirmed_out:
+  C4S_gap: 'D0061: full size on the shipped base (1,500 learners, 16 spent seeds) .106, below [.26, .44] on 16 of 16; R5
+    raises the bottom third''s systematic share; C4 is carried, not credited (score.NOT_CREDITED)'
+  C4S_bottom: 'D0061: full size on the shipped base (16 spent seeds) .514, above [.23, .44] on 16 of 16 (C4S_top minus
+    C4S_gap per seed, patterns.py computes C4S_gap as top minus bottom); the same finding as C4S_gap; C4 not credited.
+    D0064 (C4S on the diagnostic instrument): .424 in the fast world, inside on 12 of 16 spent seeds, .417 on eight fresh
+    seeds; kept out while C4S_gap is'
+  C4S_top: 'D0064: on the diagnostic instrument the thirds move together and the gap stays closed (C4S_gap): .546 in the
+    fast world, inside [.60, .78] on 1 of 16 spent seeds, .537 on eight fresh seeds; the same finding as C4S_gap; C4 not
+    credited'
+  M4N_isolates: 'D0071 (restates M4_isolates): full size on the release base (1,500 learners, spent seeds 20-31, main
+    of 7 Dec 2026) .197, above [.02, .10] on 12 of 12, where M4_isolates read .037 (12 of 12 inside); a misfit of the help
+    network, to fix in the model, not in the statistic'

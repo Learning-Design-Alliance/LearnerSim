@@ -29,7 +29,7 @@ carried by this base under flight 1's staged overlay.
 
 ## Deciding rows: mean ± between-seed SD, paired shift with 95% t interval (df 4)
 
-| Arm | IAFM_delta_positive (band > .005) | IAFM_theta_below_mastery (band < 1.109) | Verdict |
+| Arm | IAFM_delta_positive (band > [sealed]) | IAFM_theta_below_mastery (band < [sealed]) | Verdict |
 |---|---|---|---|
 | base | .0427 ± .0021 | −.589 ± .036 | |
 | R_INTRINSIC 0 | .0428 ± .0008; shift +.0001 [−.0029, +.0030] | −.666 ± .036; shift −.077 [−.091, −.062] | SURPLUS |
@@ -47,9 +47,9 @@ term. It does not mean the term does nothing.
 
 - **Wide set: 19 held-out rows of any grade that the base carries.**
   - R_INTRINSIC 0: no row left its band.
-  - RATE_COMMON 1: N2_bottom fell from −.009 ± .034 to −.040 ± .051, in band on 2 of 5 seeds (harmed by count). The
+  - RATE_COMMON 1: N2_bottom fell from −[sealed] ± [sealed] to −[sealed] ± [sealed], in band on 2 of 5 seeds (harmed by count). The
     shift interval [−.114, +.051] includes 0, and the base itself sits near the −.05 edge.
-  - Item memory off: Z3_increase fell from .0138 ± .0016 to .0126 ± .0014 [−.0019, −.0004]. That is out of band, in
+  - Item memory off: Z3_increase fell from [sealed] ± [sealed] to [sealed] ± [sealed] [−[sealed], −[sealed]]. That is out of band, in
     band on 2 of 5 seeds. The base sits on the .013 edge, in band on 3 of 5.
   - Both rows are report-only grades, and both were edge-sitting in the base.
 - **Standing gated harm on every carried pattern (harm-reference-f1).**
@@ -57,7 +57,7 @@ term. It does not mean the term does nothing.
   - RATE_COMMON 1 harms three patterns, none of which can veto:
     - EE1 (EE1_top_over_bottom +5.9 SD, passes 2 of 5);
     - G3 (G3_value +1.6 SD, passes 0 of 5);
-    - KP-b (KPbT_weak_n +2.3 SD).
+    - KP-b (KPbT_weak_n [sealed] SD).
   - All three are in the no-veto set: EE1 and KP-b are not credited, and G3 is graded report-only. So the common
     rate does show on the attainment-spread patterns. That is what a per-learner rate exists to produce, but no
     graded test reads it.
@@ -71,7 +71,7 @@ term. It does not mean the term does nothing.
 | ITEM_MEMORY SURPLUS | .70 | SURPLUS. C2 fell most here, as predicted |
 | DRIFT_SD NOT RUN; quick check unchanged | 1.0; .97 | NOT RUN; 0 of 448 statistics changed |
 | batch string as observed | .50 | observed |
-| wide row harmed: R_INTRINSIC / RATE_COMMON / ITEM_MEMORY | .55 / .45 / .75 | none / N2_bottom / Z3_increase |
+| wide row harmed: R_INTRINSIC / RATE_COMMON / ITEM_MEMORY | [sealed] / [sealed] / [sealed] | none / N2_bottom / Z3_increase |
 | base re-run identical to base-f1 | .75 | identical |
 
 ## What it decides, and what it does not

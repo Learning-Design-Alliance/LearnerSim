@@ -7,10 +7,10 @@
 # Smith et al. 2009 sign convention: Table 10 of Smith & Karpicke lost its minus signs in text extraction; signs of d are inferred from the printed prose.
 G3_pap:
   no-effect:
-    clause: "performance-approach goals unrelated to gaming (|r| <= .1)"
+    clause: "performance-approach goals unrelated to gaming (|r| <= sealed)"
     grade: hazy
     band_adequacy: null-clause
-    basis: "CI0, ID, N, AGE. Excerpt only (Baker 2008 not obtainable). Study One r -.03 and -.06 at df 100: an interval of about +/-.2 around each, so |r| <= .1 is not established, only not rejected; ASSISTments one item r .10 (p .09), other four n.s. and unprinted. Single-item questionnaire measures with no reliability, gaming from a detector with only 'better than chance' validity (a model-coded construct, no human reference printed), no controls, one study, ages about 12-14 and ASSISTments grade unstated, goals measured after gaming in ASSISTments. The pattern's source line also carries -.21 to -.26, so the source is not uniformly null. Band [-.1,.1] is narrower than the source's own interval can resolve."
+    basis: "CI0, ID, N, AGE. Excerpt only (Baker 2008 not obtainable). Study One r sealed and sealed at df 100: an interval of about +/sealed around each, so |r| <= sealed is not established, only not rejected; ASSISTments one item r sealed (p sealed), other four n.s. and unprinted. Single-item questionnaire measures with no reliability, gaming from a detector with only 'better than chance' validity (a model-coded construct, no human reference printed), no controls, one study, ages about 12-14 and ASSISTments grade unstated, goals measured after gaming in ASSISTments. The pattern's source line also carries sealed to sealed, so the source is not uniformly null. Band [sealed,sealed] is narrower than the source's own interval can resolve."
     read_level: EXCERPT_ONLY
     source_locator: "excerpt record: pp. 207-208 H1; not checked against the paper"
     blind: true
@@ -19,15 +19,15 @@ IL1_d1:
     clause: "interleaved practice beats blocked practice on a later test"
     grade: firm
     band_adequacy: adequate
-    basis: "Rohrer 2015 read in full: d .42 95% CI [.07,.77] at 1 day and d .79 [.43,1.15] at 30 days, both CIs above zero; counterbalanced within student, two raters blind to condition (6 discrepancies in 756), alpha .89/.77, unannounced test. Single study of 126-150 grade-7 students in one school, but the excerpt adds Brunmair & Richter 2019 maths g .34 [.11,.57], k 45 (not read; EXCERPT_ONLY), which replicates the direction. Interleaving is confounded with extra spacing, which the authors state; the clause is about the package, so not an ID failure."
+    basis: "Rohrer 2015 read in full: d sealed sealed CI [sealed,sealed] at 1 day and d sealed [sealed,sealed] at 30 days, both CIs above zero; counterbalanced within student, two raters blind to condition (6 discrepancies in 756), alpha .89/sealed, unannounced test. Single study of 126-150 grade-7 students in one school, but the excerpt adds Brunmair & Richter 2019 maths g sealed [sealed,sealed], k 45 (not read; EXCERPT_ONLY), which replicates the direction. Interleaving is confounded with extra spacing, which the authors state; the clause is about the package, so not an ID failure."
     read_level: FULL
     source_locator: "Rohrer 2015 Results (1-day and 30-day t tests, Figure 4); Brunmair & Richter from excerpt"
     blind: true
   size:
-    clause: "d in [0.2, 0.7] at 1 day"
+    clause: "d in [sealed, sealed] at 1 day"
     grade: soft
     band_adequacy: adequate
-    basis: "Printed 1-day d .42 [.07,.77]: the point sits inside the band but the interval spans both band edges and the lower end is near zero, so only the direction and rough size are secure. Per-outcome 1-day ds are .54 (graph, p .029) and .43 (slope, p .10, n.s.). One school, one grade (7), 63 per delay group; the denominator of d in a within-student contrast is not stated. Brunmair maths g .34 [.11,.57] (excerpt only) is inside the band and supports it. Band lower edge .2 excludes the null."
+    basis: "Printed 1-day d sealed [sealed,sealed]: the point sits inside the band but the interval spans both band edges and the lower end is near zero, so only the direction and rough size are secure. Per-outcome 1-day ds are sealed (graph, p sealed) and sealed (slope, p sealed, n.s.). One school, one grade (7), 63 per delay group; the denominator of d in a within-student contrast is not stated. Brunmair maths g sealed [sealed,sealed] (excerpt only) is inside the band and supports it. Band lower edge sealed excludes the null."
     read_level: FULL
     source_locator: "Rohrer 2015 Results paragraph 1 and graph/slope breakdown"
     blind: true
@@ -35,7 +35,7 @@ IL1_d1:
     clause: "the benefit grows with delay (30 days > 1 day)"
     grade: hazy
     band_adequacy: no-band
-    basis: "CI0, N. The schedule x delay interaction F(1,124) = 2.84, p = .09 is not significant; d rises .42 -> .79 but the two intervals overlap heavily ([.07,.77] vs [.43,1.15]). Delay was randomised between students within class, so identification is good, but one study and the printed test does not support a growing benefit. Practice-to-test delay was equated by the review session only for the shorter side."
+    basis: "CI0, N. The schedule x delay interaction F(1,124) = sealed, p = sealed is not significant; d rises sealed -> sealed but the two intervals overlap heavily ([sealed,sealed] vs [sealed,sealed]). Delay was randomised between students within class, so identification is good, but one study and the printed test does not support a growing benefit. Practice-to-test delay was equated by the review session only for the shorter side."
     read_level: FULL
     source_locator: "Rohrer 2015 Results, two-way ANOVA sentence"
     blind: true
@@ -112,12 +112,12 @@ LF_rt:
     clause: "latency keeps falling with practice after accuracy is high"
     grade: soft
     band_adequacy: adequate
-    basis: "Excerpt only (Logan 1988, Rickard 1997 and Koedinger et al. 2012 not obtainable). The power-law speed-up with practice and its holding within the retrieval strategy (Rickard) are decades-replicated, and KLI states fluency building continues after accuracy. The direction is secure; nothing printed addresses the post-accuracy stretch quantitatively, and the tasks are speeded adult laboratory tasks, so only the direction carries. Band (-inf,-0.1] excludes zero."
+    basis: "Excerpt only (Logan 1988, Rickard 1997 and Koedinger et al. 2012 not obtainable). The power-law speed-up with practice and its holding within the retrieval strategy (Rickard) are decades-replicated, and KLI states fluency building continues after accuracy. The direction is secure; nothing printed addresses the post-accuracy stretch quantitatively, and the tasks are speeded adult laboratory tasks, so only the direction carries. Band (-inf,sealed] excludes zero."
     read_level: EXCERPT_ONLY
     source_locator: "excerpt: KLI quote, Logan and Rickard abstract passages"
     blind: true
   size:
-    clause: "ratio <= -0.1 over the stretch read"
+    clause: "ratio <= sealed over the stretch read"
     grade: hazy
     band_adequacy: adequate
     basis: "QUAL, ID. The excerpt records that no magnitude is printed for the stretch after accuracy is high, and the 'ratio' statistic is not defined in the sources; power-law fits give per-exposure rates, not this ratio. No interval, no reliability of the latency measure. Cannot be established from the source as stated."
@@ -189,15 +189,15 @@ M3_wrong_hub:
     clause: "When the central source is wrong, revision raises group error."
     grade: soft
     band_adequacy: adequate
-    basis: "N, AGE. Abstract: in centralised networks 'group estimates become more likely to increase in error'; excerpt gives +19% mean and +32% median error. Direction secure from a randomised design, but the abstract says 'more likely', not always, the centralised arm is small, and I could not see an interval or the n. Band [.1,.6] excludes the null."
+    basis: "N, AGE. Abstract: in centralised networks 'group estimates become more likely to increase in error'; excerpt gives sealed mean and sealed median error. Direction secure from a randomised design, but the abstract says 'more likely', not always, the centralised arm is small, and I could not see an interval or the n. Band [sealed,sealed] excludes the null."
     read_level: ABSTRACT
-    source_locator: "abstract; excerpt locator 'hub on the wrong side: +19% mean, +32% median'"
+    source_locator: "abstract; excerpt locator 'hub on the wrong side: sealed mean, sealed median'"
     blind: true
   size:
-    clause: "The rise in the class's share wrong with a wrong central source is +.10 to +.60."
+    clause: "The rise in the class's share wrong with a wrong central source is sealed to sealed."
     grade: hazy
     band_adequacy: adequate
-    basis: "ID, AGE, N. The printed quantity is a relative rise in mean or median numeric error (+19%, +32%), not a rise in a share of answers wrong; mean and median differ by 13 points, which shows the spread. No interval seen; small centralised arm; adults, numeric estimation. Reading the percentages as shares is the translation task, not the source's claim."
+    basis: "ID, AGE, N. The printed quantity is a relative rise in mean or median numeric error (sealed, sealed), not a rise in a share of answers wrong; mean and median differ by 13 points, which shows the spread. No interval seen; small centralised arm; adults, numeric estimation. Reading the percentages as shares is the translation task, not the source's claim."
     read_level: ABSTRACT
-    source_locator: "excerpt locator: +19% mean, +32% median; abstract"
+    source_locator: "excerpt locator: sealed mean, sealed median; abstract"
     blind: true

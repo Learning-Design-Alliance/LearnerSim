@@ -5,7 +5,7 @@ the audit of the eight ablation arms that had no fingerprint (25 Nov 2026) and d
 decision of 25 Nov 2026. No model setting, no existing band and no fast target changes; the release base is unchanged
 (ee7be3200aeb46cd).
 
-**1. A time-sampled gaming statistic, held out (`G2_heavy_ts`).** The model's `G2_heavy` counts every attempt over a
+**[sealed] A time-sampled gaming statistic, held out (`G2_heavy_ts`).** The model's `G2_heavy` counts every attempt over a
 year; its source, Baker, Corbett, Koedinger & Wagner (2004, CHI 2004, pp. 383-390, doi 10.1145/985692.985741), observed
 each student about 8 times (563 observations, 8.0 a student; 20-second windows over two class periods; p. 385) and
 counted 8 of 70 students (11%) gaming "more than 10% of the time" (p. 387). `patterns.g2_time_sampled` reads the model
@@ -32,7 +32,7 @@ figures), role held-out (nothing was fitted to it; it is the only sourced statis
 alone), read level FULL; `PS2_quit` and `PS2_share` stay in doubt, now for Kai's printed inconsistency. Both new held-out
 keys get their detection floor from the fingerprint run (`model/discrimination_v2.py`'s floor on the base runs).
 
-**3. TK_trap's source raised to the full read.** Sadler, Sonnert, Coyle, Cook-Smith & Miller (2013, AERJ 50(5),
+**[sealed] TK_trap's source raised to the full read.** Sadler, Sonnert, Coyle, Cook-Smith & Miller (2013, AERJ 50(5),
 1020-1049), read in full: Table 2 (p. 1034), Table 3 (p. 1037; teacher subject-matter knowledge with knowledge of
 misconceptions, main effect .047, SE .051; its interaction with reading and maths score .140, SE .055, p .011), text p.
 1038 and Figure 2: the advantage is significant for students with high reading and maths scores only. The sign band

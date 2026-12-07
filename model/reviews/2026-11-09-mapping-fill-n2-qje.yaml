@@ -12,7 +12,7 @@ blocks:
   field: source.citation
   value: >-
     Bursztyn, L., & Jensen, R. (2015). How does peer pressure affect educational investments? Quarterly Journal
-    of Economics, 130(3), 1329-1367. Section II, 'Leaderboard Natural Experiment' (pp. 1335-1345)
+    of Economics, 130(3), 1329-sealed Section II, 'Leaderboard Natural Experiment' (pp. 1335-1345)
   locator: p. 1329; Sec. II
   read_level: FULL
   written_by: 'agent:blind mapping filler (branch a working branch)'
@@ -48,7 +48,7 @@ blocks:
   field: estimand.reliability (click-log outcome)
   value: >-
     unspecified: not reported in source: checked Sec. II.A-II.D (pp. 1335-1345), Table I note (p. 1340), Figure
-    I-II notes and footnotes 7-13. No reliability of the daily correct-answer count or of the pre-change quartile
+    I-II notes and footnotes 7-sealed No reliability of the daily correct-answer count or of the pre-change quartile
     assignment is given; the paper argues against mean reversion because the quartile is based on 'over a month
     of performance' (p. 1344)
   locator: pp. 1335-1345
@@ -70,12 +70,12 @@ blocks:
 - key: N2_bottom
   field: printed_result_bottom_group
   value: >-
-    Table I col. (2), quartile 1: Post-system-change coefficient +0.1717** (robust SE clustered by classroom 0.079),
-    on a pre-change mean of 1.27 correct answers per day; 37,171 student-day observations; R2 0.161; student fixed
-    effects; window one month before to one month after 20 Sept 2011. Derived 95% CI from printed b and SE: 0.1717
-    +/- 1.96 x 0.079 = [0.0169, 0.3265] (unrounded); rounded once outward to 2 dp: [0.01, 0.33]. Relative change
-    +13.5% (derived, 0.1717 / 1.27). Comparators: full sample -0.6266*** (0.117), -24% of 2.57; Q2 -0.5391*** (0.117);
-    Q3 -1.2486*** (0.183); Q4 -1.9340*** (0.254), -40% of 4.81. Caveat printed in footnote 9: 'If we include time
+    Table I col. (2), quartile 1: Post-system-change coefficient sealed** (robust SE clustered by classroom sealed),
+    on a pre-change mean of sealed correct answers per day; 37,171 student-day observations; R2 sealed; student fixed
+    effects; window one month before to one month after 20 Sept sealed Derived sealed CI from printed b and SE: sealed
+    +/- sealed x sealed = [sealed, sealed] (unrounded); rounded once outward to 2 dp: [sealed, sealed]. Relative change
+    sealed (derived, sealed / sealed). Comparators: full sample sealed*** (sealed), sealed of sealed; Q2 sealed*** (sealed);
+    Q3 sealed*** (sealed); Q4 sealed*** (sealed), sealed of sealed. Caveat printed in footnote 9: 'If we include time
     trends ... the point estimates are negative for all quartiles, though essentially zero for quartile 1' (Online
     Appendix Table A.III, not read)
   locator: Table I p. 1340 (signs checked on the page image); text pp. 1340-1341; footnote 9 p. 1341
@@ -118,7 +118,7 @@ blocks:
 notes:
   N2_bottom: >-
     The bottom group is quartile 1 of within-classroom prechange performance among remedial 10th-11th graders; its
-    effect is a small INCREASE, +0.17 correct answers per day (SE 0.079, p < .05), +13.5% of a 1.27 baseline. The
+    effect is a small INCREASE, sealed correct answers per day (SE sealed, p < sealed), sealed of a sealed baseline. The
     paper itself says the quartile-1 estimate is essentially zero once time trends are included (footnote 9), so
     the sign of the bottom-group effect is not robust to specification; the paper's identification is a before-after
     contrast with no untreated group. Outcome reliability is not reported. Harness mismatch, source side: ages about

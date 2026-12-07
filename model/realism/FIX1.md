@@ -204,19 +204,19 @@ interval of the shift lies wholly beyond the width:
 
 | key | band | base | fix1 | shift [95% CI] |
 |---|---|---|---|---|
-| B1_test | [.20, .43] | .349 | .076 | -.27 [-.31, -.24] |
-| D1_interactivity | [0, .15] | .418 | .594 | +.18 [+.15, +.20] |
-| G4_skip | [-.35, -.10] | -.376 | -.067 | +.31 [+.28, +.34] |
-| P1_gain_1101b | [.05, .075] | .050 | .002 | -.048 [-.064, -.032] |
-| P8_pre_gain | [-.25, .10] | .369 | -.155 | -.52 [-.66, -.39] |
-| P8_pre_post | [.85, .89] | .905 | .798 | -.11 [-.12, -.09] |
+| B1_test | [[sealed], [sealed]] | [sealed] | [sealed] | [sealed] [[sealed], [sealed]] |
+| D1_interactivity | [0, [sealed]] | [sealed] | [sealed] | [sealed] [[sealed], [sealed]] |
+| G4_skip | [[sealed], [sealed]] | [sealed] | [sealed] | [sealed] [[sealed], [sealed]] |
+| P1_gain_1101b | [[sealed], [sealed]] | [sealed] | [sealed] | [sealed] [[sealed], [sealed]] |
+| P8_pre_gain | [[sealed], [sealed]] | [sealed] | [sealed] | [sealed] [[sealed], [sealed]] |
+| P8_pre_post | [[sealed], [sealed]] | [sealed] | [sealed] | [sealed] [[sealed], [sealed]] |
 
 The other three move beyond their width on the mean only:
-- LA_diff: +.52 [+.44, +.60] against a width of .50.
-- N2_bottom: +.88 [-3.3, +5.0].
-- P1_share_1101b: -.21 [-1.56, +1.15].
+- LA_diff: [sealed] [[sealed], [sealed]] against a width of [sealed].
+- N2_bottom: [sealed] [[sealed], [sealed]].
+- P1_share_1101b: [sealed] [[sealed], [sealed]].
 
-N2_bottom and P1_share_1101b are noisy at N 500. P10_spurt crosses its sign edge (.012 to .066 against >= .05).
+N2_bottom and P1_share_1101b are noisy at N [sealed] P10_spurt crosses its sign edge ([sealed] to [sealed] against >= [sealed]).
 P10_var_ratio is not computable.
 
 The likely cause is dose and its timing, not a learning rule (the rules are unchanged; tests T3):

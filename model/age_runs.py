@@ -71,22 +71,12 @@ VERSION = "v7k-ee"  # patterns.VERSION's stem; the output file is patterns-<VERS
 # The twelve held-out targets whose source names an age the machinery can reach (target_registry.py --summary:
 # held-out, age_status OFF or PART). (source age range low, high, as read from estimand.population_age), cycle by the rule,
 # the statistic key the run reads (patterns.py), and a note on the age reading.
-AGE_SPEC = {
-    "G2_partial": ((12.0, 14.0), 1, "G2_partial", "Baker et al. 2004: ages about 12-14 (the band is Baker's own 95% CI)"),
-    "G3_pap": ((12.0, 14.0), 1, "G3_pap", "Cognitive Tutor studies ages about 12-14"),
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+AGE_SPEC = _SB.restore("model/age_runs.py:AGE_SPEC", {
     "IL1_d1": ((12.0, 13.0), 1, "IL1_d1", "Rohrer et al. 2015 grade 7 (the band's on-age stratum is still being decided)"),
-    "AT5_d": ((14.0, 15.0), 2, "AT5_d", "Yeager US ninth graders (Sisk's pooled half has no age)"),
-    "B1_test": ((11.5, 18.0), 2, "B1_test", "secondary education, grades 6/7-12"),
-    "H1_bottom_1101b": ((14.0, 15.0), 2, "H1_bottom_1101b", "Wood & Wood 1999: 42 UK pupils aged 14-15"),
-    "H1_top_1101b": ((14.0, 15.0), 2, "H1_top_1101b", "as H1_bottom_1101b"),
-    "M4_density": ((12.45, 13.77), 2, "M4_density", "Dutch secondary years 1-2, M age 13.11 (SD 0.66): M +/- 1 SD"),
-    "TG_routine": ((13.0, 14.0), 2, "TG_routine", "Schwartz et al. 2011: grade 8"),
-    "TK_trap": ((12.0, 14.0), 2, "TK_trap", "Sadler et al. 2013: grades 7-8, 78% grade 8 (midpoint taken as 13.5)"),
-    "Z3_increase": ((13.0, 14.0), 2, "Z3_increase", "ASSISTments grade 8"),
-    "N2_bottom": ((15.0, 17.0), 3, "N2_bottom", "grades 10-11, remedial high-school courses"),
-}
-# TK_trap: the midpoint is weighted to grade 8 (78%): 13.5 rather than 13.0, which would tie and go to cycle 1.
-MIDPOINT_OVERRIDE = {"TK_trap": 13.5}
+})
+# TK_trap: the midpoint is weighted to grade 8 ([sealed]): [sealed] rather than [sealed], which would tie and go to cycle 1.
+MIDPOINT_OVERRIDE = _SB.restore("model/age_runs.py:MIDPOINT_OVERRIDE", {})
 # Same-run reads (descriptive: tuned or diagnostic targets whose source age the same three runs reach; they are
 # reported, never scored, by the registration). The six DC keys and RE4_coef / RE4_r were dropped (C5): they are
 # explore_selfconcept.py statistics, which these patterns.py jobs do not produce.
@@ -106,60 +96,46 @@ VALUE_NOTE_12 = ("value enters through skipping and optional work (world.py scho
 # The band each age-run verdict reads (B2): (band, view, source of the band, the clause whose band it is). The
 # original source's band at the source's age; never a band adopted from evidence at another age. --check holds each
 # against targets.yaml (live: the entry's `band`; re-derived: its clause's band_task band).
-AGE_BAND = {
-    "G2_partial": ((-0.55, -0.09), "live", "Baker, Corbett, Koedinger & Wagner 2004 (95% CI of the partial r)", "size"),
-    "G3_pap": ((-0.10, 0.10), "live", "Baker et al. 2008", "no-effect"),
+AGE_BAND = _SB.restore("model/age_runs.py:AGE_BAND", {
     "IL1_d1": ((0.20, 0.70), "live", "Rohrer, Dedrick & Stershic 2015, with Brunmair & Richter 2019", "size"),
-    "AT5_d": ((0.02, 0.14), "re-derived", "Sisk et al. 2018 MA2, d .08 [.02, .14] (band task re-derived 5 Nov; applies "
-              "from this registration; the same source as the live band [-0.02, 0.15])", "size"),
-    "B1_test": ((0.05, 0.30), "live", "Korpershoek et al. 2020 (secondary education); not Seol & Jung 2013's "
-                "[0.20, 0.43], which is on-age evidence at about age 10, not at the age the run reads", "size"),
-    "H1_bottom_1101b": ((0.05, 0.20), "live", "Wood & Wood 1999", "size"),
-    "H1_top_1101b": ((0.18, 0.40), "live", "Wood & Wood 1999", "size"),
-    "M4_density": ((0.03, 0.29), "live", "van Rijsewijk et al. 2018", "size"),
-    "TG_routine": ((-0.08, 0.08), "live", "Schwartz, Chase, Oppezzo & Chin 2011 (grade 8); not Ashman et al. 2020's "
-                   "[-0.33, -0.08], which is Year 5 (about age 10)", "no-effect"),
-    "TK_trap": ((1e-09, math.inf), "live", "Sadler et al. 2013 (sign: the sign rule, section 6)", "dir"),
-    "Z3_increase": ((0.03, 0.15), "live", "Feng, Heffernan & Koedinger 2009", "size"),
-    "N2_bottom": ((-0.05, math.inf), "live", "Bursztyn & Jensen 2015 (the pooled band, kept by)", "dir"),
-}
+})
 
 # Per-target flags (C3, C4), reported beside each reading, never NOT READ. The rule's clock is the source's ages
 # in AGE_SPEC (not the model's grades); the model's world.age() puts grade g at ages g + 5.5 to g + 6.5 and a harness
 # reads only the second year of a cycle, so the read year is grade 6 (cycle 1), 8 (cycle 2), 10 (cycle 3). The cohort
 # moves to a middle school at the start of model grade 7 (cycle 2, age 12.5); AGE_MS is not read at AGE_CYCLES 1, and
 # the model has no move to a high school.
-FLAGS = {
-    "G2_partial": ("partial age: reads 11.5-12.5 (model grade 6), the youngest half-year of the source's 12-14",
+FLAGS = _SB.restore("model/age_runs.py:FLAGS", {
+    "G2_partial": ("partial age: reads N-N (model grade 6), the youngest half-year of the source's 12-14",
                    "school timing: the source's pupils are in middle school; cycle 1 reads an elementary setting"),
-    "G3_pap": ("partial age: reads 11.5-12.5 (model grade 6), the youngest half-year of the source's 12-14",
+    "G3_pap": ("partial age: reads N-N (model grade 6), the youngest half-year of the source's 12-14",
                "school timing: the source's pupils are in middle school; cycle 1 reads an elementary setting"),
     "IL1_d1": ("partial age: the source is grade 7; the read year is model grade 6 (ages overlap 12.0-12.5 only)",
                "school timing: the source's pupils are in middle school; cycle 1 reads an elementary setting"),
-    "AT5_d": ("partial age: the source is grade 9; the read year is model grade 8 (ages overlap 14.0-14.5 only)",
+    "AT5_d": ("partial age: the source is grade 9; the read year is model grade 8 (ages overlap N-N only)",
               "school timing: the source's ninth graders have just entered high school, which the model does not have"),
-    "B1_test": ("partial age: grades 6/7-12 read at model grade 8 only (13.5-14.5); by the ages in AGE_SPEC (midpoint "
-                "14.75) the rule gives cycle 2, by the model's grade clock (grades 6.5-12, ages 12.0-18.5, midpoint "
-                "15.25) it would give cycle 3; the rule's clock is the ages",
+    "B1_test": ("partial age: grades 6/7-12 read at model grade 8 only (N-N); by the ages in AGE_SPEC (midpoint "
+                "N) the rule gives cycle 2, by the model's grade clock (grades N-12, ages N-N, midpoint "
+                "N) it would give cycle 3; the rule's clock is the ages",
                 "school timing: secondary-school sources read in the model's second middle-school year"),
-    "H1_bottom_1101b": ("partial age: UK Year 10, ages 14-15, read at 13.5-14.5 (overlap 14.0-14.5)",
+    "H1_bottom_1101b": ("partial age: UK Year 10, ages 14-15, read at N-N (overlap N-N)",
                         "school timing: read 1-2 years after the model's school move; the UK pupils are about 3 "
                         "years past theirs (at 11)"),
-    "H1_top_1101b": ("partial age: UK Year 10, ages 14-15, read at 13.5-14.5 (overlap 14.0-14.5)",
+    "H1_top_1101b": ("partial age: UK Year 10, ages 14-15, read at N-N (overlap N-N)",
                      "school timing: read 1-2 years after the model's school move; the UK pupils are about 3 years "
                      "past theirs (at 11)"),
-    "M4_density": ("partial age: M 13.11 (SD 0.66), 12.45-13.77, read at 13.5-14.5 (overlap 13.5-13.77)",
+    "M4_density": ("partial age: M N (SD N), N-N, read at N-N (overlap N-N)",
                    "school timing: Dutch secondary years 1-2; the model's first two middle-school years match roughly"),
-    "TG_routine": ("partial age: grade 8 (13-14) read at 13.5-14.5 (model grade 8; overlap 13.5-14.0)",
+    "TG_routine": ("partial age: grade 8 (13-14) read at N-N (model grade 8; overlap N-N)",
                    "school timing: US grade 8, middle school; the model's second middle-school year"),
-    "TK_trap": ("partial age: grades 7-8 (78% grade 8) read at 13.5-14.5 (model grade 8; overlap 13.5-14.0)",
+    "TK_trap": ("partial age: grades 7-8 (N grade 8) read at N-N (model grade 8; overlap N-N)",
                 "school timing: middle school; the model's second middle-school year"),
-    "Z3_increase": ("partial age: grade 8 (13-14) read at 13.5-14.5 (model grade 8; overlap 13.5-14.0)",
+    "Z3_increase": ("partial age: grade 8 (13-14) read at N-N (model grade 8; overlap N-N)",
                     "school timing: US grade 8, middle school; the model's second middle-school year"),
-    "N2_bottom": ("partial age: grades 10-11 (15-17) read at 15.5-16.5 (model grade 10)",
+    "N2_bottom": ("partial age: grades 10-11 (15-17) read at N-N (model grade 10)",
                   "school timing: the source's pupils are in high school, which the model does not have (its "
                   "cohort is in its third and fourth middle-school years)"),
-}
+})
 
 # The uncertainty readout (C6): target_uncertainty.record on the entry carrying the AGE_BAND band (the live
 # record; AT5_d's band replaced by its re-derived one). For these twelve, off-age held-out keys, every record is
@@ -172,15 +148,15 @@ MODEL_VAR = 0.0
 # HARNESS_1104 reads Z1 on the unit test).
 STAT_KEY = {"Z1_answer_test": "Z1_answer_test_unit", "Z1_hint_test": "Z1_hint_test_unit"}
 # Off-age held-out targets with no age run, and why (the registration lists them).
-NO_AGE_RUN = {
+NO_AGE_RUN = _SB.restore("model/age_runs.py:NO_AGE_RUN", {
     "KPa_intuitive": "university (no adult mode)", "LC_rho": "upper-level undergraduates (no adult mode)",
-    "TF_ratio": "undergraduates (no adult mode)", "P10_spurt": "data ages 4-8 (below the model's 8.5 start)",
-    "P10_var_ratio": "data ages 4-8 (below the model's 8.5 start)", "KPg_gap": "ages 5-16, one interview sample (no single age)",
+    "TF_ratio": "undergraduates (no adult mode)", "P10_spurt": "data ages 4-8 (below the model's N start)",
+    "P10_var_ratio": "data ages 4-8 (below the model's N start)", "KPg_gap": "ages 5-16, one interview sample (no single age)",
     "AT3_quit": "pooled, ages 5-42", "LA_r": "pooled across education levels", "LA_diff": "pooled (its band contains the age stratum)",
     "P8_pre_gain": "pooled", "RF1_d": "pooled", "G4_wa": "not recorded",
     "IAFM_delta": "27 datasets, 8 upper elementary, the rest middle school to college",
     "IAFM_delta_positive": "as IAFM_delta", "IAFM_theta": "as IAFM_delta", "IAFM_theta_below_mastery": "as IAFM_delta",
-}
+})
 
 
 def centre(c: int) -> float:

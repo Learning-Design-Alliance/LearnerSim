@@ -1977,9 +1977,6 @@ constants:
     owner: transfer-span
     read_in:
     - attempt
-  TR_COST:
-    owner: transfer-span
-    read_in: []
   SPAN_CASE:
     owner: transfer-span
     read_in:
@@ -2918,6 +2915,14 @@ constants:
     reason: '(row 222, 19 Nov 2026): diagnostic log of explain events; draws nothing; byte-identical at its default (diag/_row222.py)'
     read_in:
     - attempt
+  QUIT_LOG:
+    owner: infra:harness
+    reason: '(D0049, 4 Dec 2026): log column quit, a failed attempt whose quit ended the sitting; draws nothing; byte-identical
+      at its default (checks/test_quit_log.py)'
+    read_in:
+    - build
+    - attempt
+    - school_day
   ABL_GOALS:
     owner: goals-behaviour
     reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
@@ -3241,6 +3246,31 @@ constants:
     reason: 'row 113: choose()''s practice mix, a curriculum policy (world.py''s comment)'
     read_in:
     - choose
+  PRAC_SEL:
+    owner: infra:curriculum
+    reason: 'the teacher''s targeting of each practice item to a predicted success (D0057); 0 off, byte-identical (checks/test_prac_sel.py)'
+    read_in:
+    - short_item
+  PRAC_P:
+    owner: infra:curriculum
+    reason: 'PRAC_SEL''s target predicted success (checks/test_prac_sel.py)'
+    read_in:
+    - short_item
+  PRAC_NOISE:
+    owner: infra:curriculum
+    reason: 'PRAC_SEL''s noise on the teacher''s estimate of ability (logit SD, own stream) (checks/test_prac_sel.py)'
+    read_in:
+    - short_item
+  PRAC_M:
+    owner: infra:curriculum
+    reason: 'PRAC_SEL: items nearest the target among which one is drawn (checks/test_prac_sel.py)'
+    read_in:
+    - short_item
+  COMP_READY:
+    owner: infra:curriculum
+    reason: 'composite items only on components the class has finished (D0057); 0 off, byte-identical (checks/test_prac_sel.py)'
+    read_in:
+    - choose
   PG_DAYS:
     owner: peer-help-networks
     reason: 'row 113: days the class practice game runs (practice_game, where practices spread)'
@@ -3285,42 +3315,27 @@ constants:
       time-scale variants; off at default
     read_in:
     - _g9_f1_event
-  G9_A:
+  G9_GFIX:
     owner: memory-forgetting
-    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
-      time-scale variants; off at default
-    read_in: []
-  G9_C:
+    reason: 'G9''s labile part decays once: the component decay also shrinks G (D0060); 0 off, byte-identical (checks/test_g9_gfix.py)'
+    read_in:
+    - decay_to
+  G9_M1_M:
     owner: memory-forgetting
-    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
-      time-scale variants; off at default
-    read_in: []
-  G9_TAU:
+    reason: 'G9 form 5, M1 multiplicative stability (D0062; checks/test_g9_m1.py)'
+    read_in:
+    - _g9_m1_event
+  G9_M1_S1:
     owner: memory-forgetting
-    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
-      time-scale variants; off at default
-    read_in: []
-  G9_S:
-    owner: memory-forgetting
-    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
-      time-scale variants; off at default
-    read_in: []
-  G9_H:
-    owner: memory-forgetting
-    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
-      time-scale variants; off at default
-    read_in: []
+    reason: 'G9 form 5, M1: stability set by the first success (D0062; checks/test_g9_m1.py)'
+    read_in:
+    - _g9_m1_event
   G9_EV_S:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
       time-scale variants; off at default
     read_in:
     - _g9_tick (dead)
-  G9_NMAX:
-    owner: memory-forgetting
-    reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
-      time-scale variants; off at default
-    read_in: []
   G9_F1_BLOCK:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1

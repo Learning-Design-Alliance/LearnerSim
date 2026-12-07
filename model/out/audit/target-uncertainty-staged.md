@@ -10,18 +10,18 @@ Section 7 of UNCERTAINTY-DESIGN.md. Interval targets carry a centre and SD (the 
 
 | target | role | tier | form | band used | centre | sd | notes |
 |---|---|---|---|---|---|---|---|
-| AT1_d | held-out | descriptive | interval | staged | 1.27 | 0.07143 |  |
-| AT3_beta | held-out | descriptive | interval | staged | 0.39 | 0.04082 |  |
+| AT1_d | held-out | descriptive | interval | staged | [sealed] | [sealed] |  |
+| AT3_beta | held-out | descriptive | interval | staged | [sealed] | [sealed] |  |
 | AT3_quit | held-out | descriptive | direction | live | | | off-age (PART) with no adopted age match: direction only (7.2) |
 | AT4_r | held-out | descriptive | direction | live | | | staged band not taken, live sign band kept: a decision returns it to a sign band: (4 Nov; targets.STAGED_AUDIT_AT4P8, sign band (0, inf), fit-only, not counted) restored by (12 Nov): Sisk 2018's children [.16, .23] is a cross-sectional level r; the simulator accumulates forward for two years from a mindset independent of attainment |
 | AT5_d | held-out | descriptive | direction | staged | | | off-age (PART) with no adopted age match: direction only (7.2) |
-| B1_test | held-out | descriptive | interval | staged | 0.3646 | 0.084 | widened over the cited reliability range: [0.2, 0.43] -> [0.2, 0.5293] |
+| B1_test | held-out | descriptive | interval | staged | [sealed] | [sealed] | widened over the cited reliability range: [0.2, 0.43] -> [0.2, 0.5293] |
 | D1_interactivity | held-out | descriptive | not-scored | live | | | model-coded construct without a human reference |
 | D1_trap | held-out | descriptive | not-scored | live | | | model-coded construct without a human reference |
 | G2_partial | held-out | descriptive | direction | live | | | off-age (OFF) with no adopted age match: direction only (7.2) |
 | G3_pap | held-out | descriptive | direction | live | | | off-age (OFF) with no adopted age match: direction only (7.2) |
-| G4_map | held-out | descriptive | interval | staged | -0.015 | 0.07398 |  |
-| G4_skip | held-out | core-candidate | interval | staged | -0.225 | 0.06378 |  |
+| G4_map | held-out | descriptive | interval | staged | [sealed] | [sealed] |  |
+| G4_skip | held-out | core-candidate | interval | staged | [sealed] | [sealed] |  |
 | G4_wa | held-out | descriptive | direction | live | | | off-age (PART) with no adopted age match: direction only (7.2) |
 | H1_bottom_1101b | held-out | descriptive | direction | live | | | off-age (OFF) with no adopted age match: direction only (7.2) |
 | H1_top_1101b | held-out | descriptive | direction | live | | | off-age (OFF) with no adopted age match: direction only (7.2) |
@@ -29,29 +29,29 @@ Section 7 of UNCERTAINTY-DESIGN.md. Interval targets carry a centre and SD (the 
 | IAFM_delta_positive | held-out | descriptive | direction | live | | |  |
 | IAFM_theta | held-out | descriptive | direction | live | | | off-age (PART) with no adopted age match: direction only (7.2) |
 | IAFM_theta_below_mastery | held-out | descriptive | direction | live | | |  |
-| IL1_d1 | held-out | descriptive | interval | live | 0.45 | 0.1276 |  |
+| IL1_d1 | held-out | descriptive | interval | live | [sealed] | [sealed] |  |
 | KPa_intuitive | held-out | descriptive | direction | live | | |  |
 | KPg_gap | held-out | descriptive | direction | live | | |  |
 | LA_diff | held-out | descriptive | direction | live | | | off-age (PART) with no adopted age match: direction only (7.2) |
 | LA_r | held-out | descriptive | direction | live | | |  |
-| LC_rho | held-out | descriptive | interval | staged | -0.345 | 0.06888 |  |
+| LC_rho | held-out | descriptive | interval | staged | [sealed] | [sealed] |  |
 | LF_rt | held-out | descriptive | contested | live | | | conflicting evidence: reported, low-information, not scored |
 | M4_density | held-out | descriptive | direction | live | | | off-age (OFF) with no adopted age match: direction only (7.2) |
-| N2_bottom | held-out | descriptive | interval | staged | 0.205 | 0.2015 |  |
-| NWa_r | held-out | core-candidate | interval | staged | 0.3 | 0.09184 |  |
+| N2_bottom | held-out | descriptive | interval | staged | [sealed] | [sealed] |  |
+| NWa_r | held-out | core-candidate | interval | staged | [sealed] | [sealed] |  |
 | P10_spurt | held-out | descriptive | direction | live | | |  |
 | P10_var_ratio | held-out | descriptive | direction | live | | |  |
-| P1_gain_1101b | held-out | core-candidate | interval | staged | 0.0625 | 0.006378 |  |
-| P1_share_1101b | held-out | descriptive | interval | staged | 1 | 0.02041 |  |
-| P3_d10 | held-out | descriptive | interval | staged | 0.007001 | 0.1107 | widened over the cited reliability range: [-0.15, 0.16] -> [-0.21, 0.224] |
-| P4_expert | held-out | descriptive | interval | staged | -0.4083 | 0.3717 | widened over the cited reliability range: [-0.71, 0.2] -> [-1.137, 0.3203] |
-| P4_novice | held-out | descriptive | interval | staged | -0.4564 | 0.4534 | widened over the cited reliability range: [-0.84, 0.27] -> [-1.345, 0.4323] |
-| P7_level_ratio | held-out | descriptive | interval | staged | 0.812 | 0.0352 |  |
+| P1_gain_1101b | held-out | core-candidate | interval | staged | [sealed] | [sealed] |  |
+| P1_share_1101b | held-out | descriptive | interval | staged | 1 | [sealed] |  |
+| P3_d10 | held-out | descriptive | interval | staged | [sealed] | [sealed] | widened over the cited reliability range: [-0.15, 0.16] -> [-0.21, 0.224] |
+| P4_expert | held-out | descriptive | interval | staged | [sealed] | [sealed] | widened over the cited reliability range: [-0.71, 0.2] -> [-1.137, 0.3203] |
+| P4_novice | held-out | descriptive | interval | staged | [sealed] | [sealed] | widened over the cited reliability range: [-0.84, 0.27] -> [-1.345, 0.4323] |
+| P7_level_ratio | held-out | descriptive | interval | staged | [sealed] | [sealed] |  |
 | P8_pre_gain | held-out | descriptive | direction | live | | | off-age (PART) with no adopted age match: direction only (7.2) |
-| P8_pre_post | held-out | core-candidate | interval | live | 0.87 | 0.0102 |  |
+| P8_pre_post | held-out | core-candidate | interval | live | [sealed] | [sealed] |  |
 | RF1_d | held-out | descriptive | direction | live | | | off-age (PART) with no adopted age match: direction only (7.2) |
 | TF_ratio | held-out | descriptive | direction | live | | | off-age (OFF) with no adopted age match: direction only (7.2) |
-| TG_routine | held-out | descriptive | interval | staged | -0.2548 | 0.08919 | widened over the cited reliability range: [-0.33, -0.08] -> [-0.4296, -0.08] |
+| TG_routine | held-out | descriptive | interval | staged | [sealed] | [sealed] | widened over the cited reliability range: [-0.33, -0.08] -> [-0.4296, -0.08] |
 | TK_trap | held-out | descriptive | direction | live | | |  |
 | Z3_increase | held-out | descriptive | direction | live | | | off-age (OFF) with no adopted age match: direction only (7.2) |
 | BF1_context | tuned | descriptive | interval | staged | -0.21 | 0.04592 |  |
@@ -98,7 +98,7 @@ Section 7 of UNCERTAINTY-DESIGN.md. Interval targets carry a centre and SD (the 
 | C4_bottom | diagnostic | descriptive | interval | live | 0.3 | 0.05102 |  |
 | C4_gap | diagnostic | descriptive | direction | live | | |  |
 | C4_top | diagnostic | descriptive | interval | live | 0.625 | 0.06378 |  |
-| G1_map | diagnostic | descriptive | interval | live | 0.13 | 0.04082 |  |
+| G1_map | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | G1_pap | diagnostic | descriptive | interval | live | 0.1 | 0.04082 |  |
 | G1_pav | diagnostic | descriptive | interval | live | -0.14 | 0.04082 |  |
 | G2_heavy | diagnostic | descriptive | interval | live | 0.125 | 0.03827 |  |
@@ -108,38 +108,38 @@ Section 7 of UNCERTAINTY-DESIGN.md. Interval targets carry a centre and SD (the 
 | KPa_diff | diagnostic | descriptive | interval | live | 0.325 | 0.06378 |  |
 | KPbT_strong | diagnostic | descriptive | interval | live | 0.65 | 0.05102 |  |
 | KPbT_weak_e | diagnostic | descriptive | interval | live | 0.5 | 0.05102 |  |
-| KPbT_weak_n | diagnostic | descriptive | interval | live | 0.5 | 0.05102 |  |
+| KPbT_weak_n | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | KPb_before | diagnostic | descriptive | interval | live | 0.7 | 0.05102 |  |
 | KPb_strong | diagnostic | descriptive | interval | live | 0.65 | 0.05102 |  |
 | KPb_weak_e | diagnostic | descriptive | interval | live | 0.5 | 0.05102 |  |
-| KPb_weak_n | diagnostic | descriptive | interval | live | 0.5 | 0.05102 |  |
+| KPb_weak_n | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | KPc_l1 | diagnostic | descriptive | interval | live | 0.775 | 0.03827 |  |
 | KPc_ratio | diagnostic | descriptive | interval | live | 4 | 0.5102 |  |
 | LB_ratio | diagnostic | descriptive | direction | live | | |  |
 | LB_ratio_k | diagnostic | descriptive | direction | live | | |  |
 | LD_high | diagnostic | descriptive | direction | live | | |  |
 | LD_low | diagnostic | descriptive | interval | live | 0 | 0.05102 |  |
-| LE_d | diagnostic | descriptive | interval | live | 0.4 | 0.07653 |  |
+| LE_d | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | M1_asymmetry | diagnostic | descriptive | direction | live | | |  |
 | M1_neither_gain | diagnostic | descriptive | direction | live | | |  |
 | M1_switch_rw | diagnostic | descriptive | interval | live | 0.07 | 0.02551 |  |
 | M2_ratio | diagnostic | descriptive | interval | live | 1.1 | 0.2551 |  |
 | M3_pairs | diagnostic | descriptive | interval | live | -0.165 | 0.06888 |  |
 | M3_right_hub | diagnostic | descriptive | interval | staged | -0.24 | 0.06123 |  |
-| M3_wrong_hub | diagnostic | descriptive | interval | live | 0.35 | 0.1276 |  |
+| M3_wrong_hub | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | M4_downhill | diagnostic | descriptive | direction | live | | |  |
 | M4_isolates | diagnostic | descriptive | interval | live | 0.06 | 0.02041 |  |
 | M4_reciprocity | diagnostic | descriptive | interval | live | 0.45 | 0.07653 |  |
 | N1_high | diagnostic | descriptive | direction | live | | |  |
 | N1_low | diagnostic | descriptive | interval | staged | 0.045 | 0.02296 |  |
-| N2_overall | diagnostic | descriptive | interval | live | -0.25 | 0.07653 |  |
+| N2_overall | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | NWc_gap_sd | diagnostic | descriptive | interval | live | 3 | 0.5102 |  |
 | NWi_wicked | diagnostic | descriptive | interval | live | 2 | 0.5102 |  |
 | P1_gain | diagnostic | descriptive | interval | live | 0.06 | 0.02041 |  |
-| P1_share | diagnostic | descriptive | interval | live | 0.95 | 0.05102 |  |
+| P1_share | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | P2_achievement | diagnostic | descriptive | interval | live | 0.675 | 0.06378 |  |
 | P5_item_repeat | diagnostic | descriptive | interval | live | 0.07 | 0.02551 |  |
-| P5_rich_pt | diagnostic | descriptive | interval | live | 0.65 | 0.102 |  |
+| P5_rich_pt | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | P6_support | diagnostic | descriptive | interval | live | 0.7 | 0.2551 |  |
 | P7_item_ratio | diagnostic | descriptive | direction | live | | |  |
 | P9_testing | diagnostic | descriptive | interval | live | 0.55 | 0.1786 |  |
@@ -148,7 +148,7 @@ Section 7 of UNCERTAINTY-DESIGN.md. Interval targets carry a centre and SD (the 
 | PS1_spin | diagnostic | descriptive | interval | live | 0.0625 | 0.02934 |  |
 | PS2_quit | diagnostic | descriptive | interval | live | 0.12 | 0.04082 |  |
 | PS2_share | diagnostic | descriptive | interval | live | 0.45 | 0.07653 |  |
-| SL1_err | diagnostic | descriptive | interval | live | 0.075 | 0.02296 |  |
+| SL1_err | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | SS1_session_carry_r | diagnostic | descriptive | interval | live | 0.03655 | 0.004413 |  |
 | SS2_momentary_lag1_r | diagnostic | descriptive | interval | live | 0.04455 | 0.002168 |  |
 | SS3_item_stability_r | diagnostic | descriptive | interval | live | 0.0277 | 0.008827 |  |
@@ -156,5 +156,5 @@ Section 7 of UNCERTAINTY-DESIGN.md. Interval targets carry a centre and SD (the 
 | T1_dip_share | diagnostic | descriptive | interval | live | 0.75 | 0.07653 |  |
 | T1_pass_share | diagnostic | descriptive | direction | live | | |  |
 | TG_ratio | diagnostic | descriptive | direction | live | | |  |
-| Z1_answer_test | diagnostic | descriptive | interval | live | -0.06 | 0.02041 |  |
+| Z1_answer_test | diagnostic | descriptive | interval | live | [sealed] | [sealed] |  |
 | Z1_hint_test | diagnostic | descriptive | interval | live | 0 | 0.01531 |  |

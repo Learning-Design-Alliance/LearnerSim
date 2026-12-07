@@ -321,10 +321,10 @@
  "constraint_emulators": {
   "P1_share": {
    "status": "UNTRUSTED",
-   "loo_r2": 0.10816123070236072,
-   "cov2": 0.953125,
-   "n": 64,
-   "nugget_share": 1.0274149426754381e-06
+   "loo_r2": null,
+   "cov2": null,
+   "n": null,
+   "nugget_share": null
   },
   "DV1_r_maths_verbal": {
    "status": "TRUSTED",

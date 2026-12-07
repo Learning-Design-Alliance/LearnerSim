@@ -53,7 +53,7 @@ friends (HELP_SEL is large: a friend at full share of limit is e^4 ≈ 55 times 
 
 **Observable.** Within-class density of the help network (relations present / possible), and the share of help
 requests that go to classmates rather than the teacher.
-**Targets.** Existing: `M4_density` (van Rijsewijk et al. 2018, FULL: mean .12, SD .04, range .03–.29 over 54 classes,
+**Targets.** Existing: `M4_density` (van Rijsewijk et al. 2018, FULL: mean [sealed], SD [sealed], range [sealed]–[sealed] over 54 classes,
 ages 12–14, general help). Literature closer to the task and age: Shin 2023 (FULL; Korea grades 5–6, academic help)
 density .07 / .06 and 1.69 helpers named on average; Araya & Gormaz 2021 (ABS; Chile grade 4, maths online) classmates
 asked about 3 times as often as the teacher when both are offered (≈ 75% of requests, derived).

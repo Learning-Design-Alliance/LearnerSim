@@ -29,10 +29,10 @@ targets:
       8-11 bin by sample gender (males k = 27, females k = 14); those are partitions of the age stratum by a non-age
       variable, not narrower age strata, and together they drop the 70 mixed-gender effect sizes, so Table 3's 8-11 is
       the stratum. No value comparison involved.
-    printed: "d = 1.27, 95% CI [1.13, 1.41], k = 111 effect sizes (Table 3)"
+    printed: "d = sealed, sealed CI [sealed, sealed], k = 111 effect sizes (Table 3)"
     band:
-      size: "[1.13, 1.41]: printed to 2 dp; rounding once outward at 2 dp leaves it unchanged (no further rounding)"
-      dir: "[1.13, inf): lower edge as printed, away from the null 0"
+      size: "[sealed, sealed]: printed to 2 dp; rounding once outward at 2 dp leaves it unchanged (no further rounding)"
+      dir: "[sealed, inf): lower edge as printed, away from the null 0"
     k_or_N: "k = 111 effect sizes (participants in the stratum not printed)"
     grades:
       - clause: dir
@@ -50,7 +50,7 @@ targets:
           random-effects; the categorical moderator tests follow Hedges & Becker (1986), and the full set was
           heterogeneous (H = 7,040 fixed, H = 773 random; p. 717), so the stratum interval may be too narrow. The
           stratum also pools hypothetical, experimental and naturalistic events, within- and between-subject designs and
-          cultures (mostly U.S.), and measures of mixed reliability (d = 0.41 where alpha < .50; p. 733). Direction
+          cultures (mostly U.S.), and measures of mixed reliability (d = sealed where alpha < sealed; p. 733). Direction
           secure, size less so: soft.
     band_adequacy: adequate
 
@@ -61,14 +61,14 @@ targets:
     stratum: "elementary school"
     why_the_rule_picks_it: >-
       Step 1 finds no stratum inside ages 8-11 (no ages or grade ranges are printed). Step 1's fallback: the narrowest
-      printed stratum that contains ages 8.5-10.5 and spans no more than ages 6-12; the rule names "elementary" as such
-      a stratum, and it is the only one of the four that contains 8.5-10.5 (middle school starts at about 11-12). The
+      printed stratum that contains ages sealed-sealed and spans no more than ages 6-12; the rule names "elementary" as such
+      a stratum, and it is the only one of the four that contains sealed-sealed (middle school starts at about 11-12). The
       source does not define elementary's grade span, so it could include kindergarten (age 5) or grade 6 (age 12);
       recorded as a caveat, not a reason to choose otherwise.
-    printed: "r = -.29, SE .03, 95% CI [-.35, -.23], k = 6 (Table 3); text p. 8"
+    printed: "r = sealed, SE sealed, sealed CI [sealed, sealed], k = 6 (Table 3); text p. 8"
     band:
-      size: "[-.35, -.23]: printed to 2 dp; unchanged by rounding once outward"
-      dir: "(-inf, -.23]: upper edge as printed, away from the null 0"
+      size: "[sealed, sealed]: printed to 2 dp; unchanged by rounding once outward"
+      dir: "(-inf, sealed]: upper edge as printed, away from the null 0"
     k_or_N: "k = 6 independent samples; N for the stratum not printed (total N = 25,550 across k = 49)"
     grades:
       - clause: dir
@@ -82,8 +82,8 @@ targets:
         codes: [N]
         basis: >-
           Interval printed on the stratum, but k = 6 with stratum N not printed; school-type coding had the lowest
-          inter-coder agreement of all moderators (kappa = .68, pp. 6-7); the stratum pools concurrent and prospective
-          designs and several scales whose reliability moved r (b = -0.67, p. 9); observed, uncorrected. Soft rather
+          inter-coder agreement of all moderators (kappa = sealed, pp. 6-7); the stratum pools concurrent and prospective
+          designs and several scales whose reliability moved r (b = sealed, p. 9); observed, uncorrected. Soft rather
           than hazy because six samples replicate and the CI is narrow; N noted.
     band_adequacy: adequate
 
@@ -93,13 +93,13 @@ targets:
     printed_strata: "developmental stage: children (primary school), adolescents (middle, junior high, high school), adults"
     stratum: "children (primary school students)"
     why_the_rule_picks_it: >-
-      Step 1 fallback: "children (primary school students)" is the eligible stratum (primary contains 8.5-10.5 and
-      spans no more than 6-12; adolescents and adults do not contain 8.5-10.5). It has k = 2 (N = 181, Table 2), and the
+      Step 1 fallback: "children (primary school students)" is the eligible stratum (primary contains sealed-sealed and
+      spans no more than 6-12; adolescents and adults do not contain sealed-sealed). It has k = 2 (N = 181, Table 2), and the
       paper excluded it from the moderator analysis ("Only two effect sizes associated with children were available",
       p. 565), so no estimate or interval is printed for it. Rule 3: no interval, NOT-DERIVABLE; the target stays
-      PART/OFF. (Meta-Analysis 1's children r = .19 [.16, .23] is a different estimand, mind-set-achievement
+      PART/OFF. (Meta-Analysis 1's children r = sealed [sealed, sealed] is a different estimand, mind-set-achievement
       correlation, not an intervention d, so it does not qualify.)
-    printed: "none for children in MA2; adolescents d = 0.08 [-0.01, 0.17], adults d = 0.08 [-0.02, 0.17] (not eligible)"
+    printed: "none for children in MA2; adolescents d = sealed [sealed, sealed], adults d = sealed [sealed, sealed] (not eligible)"
     band: null
     k_or_N: "k = 2, N = 181 (Table 2)"
     grades:
@@ -119,11 +119,11 @@ targets:
     printed_strata: "age level of subjects: primary education (11 correlations), secondary (25), post-secondary (18), adult or professional (2)"
     stratum: "primary education"
     why_the_rule_picks_it: >-
-      Step 1 fallback: primary education is the only age level that contains 8.5-10.5 within ages 6-12. The source
+      Step 1 fallback: primary education is the only age level that contains sealed-sealed within ages 6-sealed The source
       prints only its count (11 correlations), not a mean correlation or interval; age enters only as a continuous
-      predictor in the random-effects regression (B = 0.191, SE 0.116, p = .105, Table 7), and the text says "the
+      predictor in the random-effects regression (B = sealed, SE sealed, p = sealed, Table 7), and the text says "the
       magnitude of the correlation is similar for primary education level, secondary education level, and
-      post-secondary/adult level examinees" (p. 178) without numbers. The stem-equivalent subset (0.948) is not split
+      post-secondary/adult level examinees" (p. 178) without numbers. The stem-equivalent subset (sealed) is not split
       by age. Rule 3: no interval, NOT-DERIVABLE.
     printed: "count only: 11 correlations; all primary-level correlations were language arts and stem-equivalent or essay-type (p. 171)"
     band: null
@@ -140,36 +140,36 @@ targets:
     band_adequacy: no-band
 
   - key: H1_bottom_1101b
-    source: "Wood & Wood (1999), Computers & Education 33(2-3), section 2.1 p. 158, section 3.6 p. 162"
+    source: "Wood & Wood (1999), Computers & Education 33(2-3), section sealed p. 158, section sealed p. 162"
     verdict: NO-ON-AGE-ESTIMATE
     printed_strata: "one sample, ages 14 and 15; strata are by algebra pre-test (High n = 22, Low n = 20), not by age"
     stratum: none
-    why_the_rule_picks_it: "no printed stratum lies inside ages 8-11 or contains 8.5-10.5; rule 2 (another source) not attempted in this task"
-    printed: "Low group P(help after error) 0.11 (vs High 0.27, P < 0.02); ages 14-15 only"
+    why_the_rule_picks_it: "no printed stratum lies inside ages 8-11 or contains sealed-sealed; rule 2 (another source) not attempted in this task"
+    printed: "Low group P(help after error) sealed (vs High sealed, P < sealed); ages 14-15 only"
     band: null
     k_or_N: "n = 20 (Low group)"
     grades: "not re-graded: no on-age stratum exists to grade"
     band_adequacy: no-band
 
   - key: H1_top_1101b
-    source: "Wood & Wood (1999), Computers & Education 33(2-3), section 2.1 p. 158, section 3.6 p. 162"
+    source: "Wood & Wood (1999), Computers & Education 33(2-3), section sealed p. 158, section sealed p. 162"
     verdict: NO-ON-AGE-ESTIMATE
     printed_strata: "as for H1_bottom_1101b"
     stratum: none
-    why_the_rule_picks_it: "no printed stratum lies inside ages 8-11 or contains 8.5-10.5; rule 2 not attempted"
-    printed: "High group P(help after error) 0.27 (about 11 of 22 High learners contribute); ages 14-15 only"
+    why_the_rule_picks_it: "no printed stratum lies inside ages 8-11 or contains sealed-sealed; rule 2 not attempted"
+    printed: "High group P(help after error) sealed (about 11 of 22 High learners contribute); ages 14-15 only"
     band: null
     k_or_N: "n = 22 (High group; about 11 in the help-after-error comparison)"
     grades: "not re-graded: no on-age stratum exists to grade"
     band_adequacy: no-band
 
   - key: Z3_increase
-    source: "Feng, Heffernan & Koedinger (2009), UMUAI 19(3), in-press manuscript section 4.1 p. 7"
+    source: "Feng, Heffernan & Koedinger (2009), UMUAI 19(3), in-press manuscript section sealed p. 7"
     verdict: NO-ON-AGE-ESTIMATE
     printed_strata: "none by age; both samples are 8th grade (2004-05 n = 391; 2005-06 n = 616)"
     stratum: none
-    why_the_rule_picks_it: "grade 8 (about ages 13-14) lies outside 8-11 and does not contain 8.5-10.5; no other stratum is printed; rule 2 not attempted"
-    printed: "R2 lean -> mixed +.170 (2004-05) and +.113 (2005-06), grade 8 only"
+    why_the_rule_picks_it: "grade 8 (about ages 13-14) lies outside 8-11 and does not contain sealed-sealed; no other stratum is printed; rule 2 not attempted"
+    printed: "R2 lean -> mixed sealed (2004-05) and sealed (2005-06), grade 8 only"
     band: null
     k_or_N: "n = 391 and 616 (grade 8)"
     grades: "not re-graded: no on-age stratum exists to grade"
@@ -180,8 +180,8 @@ targets:
     verdict: NO-ON-AGE-ESTIMATE
     printed_strata: "none by age; the sample is 10th- and 11th-grade remedial English and math students; strata are prechange-performance quartiles"
     stratum: none
-    why_the_rule_picks_it: "grades 10-11 (about ages 15-17) lie outside 8-11 and do not contain 8.5-10.5; rule 2 not attempted"
-    printed: "bottom quartile +0.1717 (SE 0.079) correct answers per day; derived 95% CI [0.0169, 0.3265], [0.01, 0.33] rounded once outward (not an age-matched band)"
+    why_the_rule_picks_it: "grades 10-11 (about ages 15-17) lie outside 8-11 and do not contain sealed-sealed; rule 2 not attempted"
+    printed: "bottom quartile sealed (SE sealed) correct answers per day; derived sealed CI [sealed, sealed], [sealed, sealed] rounded once outward (not an age-matched band)"
     band: null
     k_or_N: "37,171 student-days in quartile 1; students in the quartile not printed (full sample over 5,000 students, 100+ schools)"
     grades: "not re-graded for age: no on-age stratum exists. Source-side note: the quartile-1 sign is not robust (essentially zero with time trends, footnote 9)"

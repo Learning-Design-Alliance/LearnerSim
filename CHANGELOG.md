@@ -7,6 +7,54 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Added
 
+- E3-A12+RE, a learner level and a day effect in E3's state filter, off by default (`estimator.run_filter(re=...)`,
+  `set_re`, `re_claim`, `fit_re`, `RE_ARMS`). Each answer's linear predictor gains a static learner level u and an AR(1)
+  day effect w; `"EB"` (mode `parallel`, empirical Bayes on E3's innovations, no feedback into E3; the arm E3-A12+RE
+  names) and `"RE-J"` (mode `joint`, u and w filtered jointly with E3's component states) carry variance components
+  fitted from the answers alone on simulated release-base worlds (lower bounds). `re_claim` gives the shift and the
+  added variance of a claim-time state. Off, every E3 output is unchanged (byte-identical locally; the smoke test's
+  reference unchanged); `checks/test_e3_re.py` (in CI) checks that and the option's parity with the implementation it
+  was ported from on a fixed constructed world.
+- Three fitting rows from KDD Cup 2010 Bridge to Algebra 2008-09, one learner half already read by another analysis,
+  so development targets, never confirmatory (D0072; `model/reviews/2026-12-07-band-review-gap-carry-rows.md`):
+  `MF_longgap_drop` [-0.17, -0.072] and `MF_longgap_vs_short` [-0.12, -0.049] (accuracy change over gaps of 60+
+  calendar days, and its difference from 1-6 days, on maths attempts) and `ES_day_carry_r` [0.17, 0.40] (item-centred
+  day accuracy carried to the next practice day, net of a permutation baseline; a statistic, not a measure of effort).
+  New `model/gap_carry.py`, reported by `patterns.main` with positivity counts; no draw. Role tuned, age OFF. On spent
+  seeds the simulator's long-gap drop is about half the tutor's. The fast tier's reference gains 10 keys and changes
+  none (`checks/test_gap_carry.py`, in CI).
+- `N1_low_takeovers` and a precision sub-run for BF1_context (D0066; `model/reviews/2026-12-06-band-review-w5-statistic-changes.md`):
+  the number of the 27 low-C tipping games in which the minority's practice took over (final share above .5), beside
+  N1_low_mean; and `model/precision_subrun.py`, one world of 4,500 learners run to the summer wave that reads
+  BF1_context, BF_ind and BF2_angle through the registered functions (`*_sub` keys), for a per-run noise ceiling of
+  about .87 at 18% more time per run. `patterns.ld_paired` takes an optional `stream` (default unchanged). Report-only;
+  the fast tier's reference gains one key and changes none. Bands are requested from a fitting-blind reader.
+- Report-only diagnostics for two subsystem tests (#422, D0065): `bel_next_ach_beta` (belonging at the end of year 1
+  on maths at the end of year 2, controlling for year-1 maths; within-class z-scores, pooled), `bel_resid_stability_1y`
+  and `bel_raw_stability_1y` (year-apart stability of belonging, residualised on each year's class-relative standing),
+  and `sitting_rapid_acc_coupling` (within-learner r across sittings of rapid share and unrushed accuracy) under NT10,
+  with an NT30 variant and positivity counts. Nothing is drawn and no existing statistic moved; the fast tier's
+  reference gains 11 keys (`checks/test_r422_diagnostics.py`).
+- Practice-observation switches, off by default (D0064; `model/reviews/2026-12-05-band-review-practice-observation-fit.md`):
+  `ATT_ETA0` (an intercept on the attempt logit), `ATT_ETA0_OBS` (screen only), `C4S_DIAG` and `C4_ETA0` (C4S read on a
+  draw-free diagnostic outcome, its source's instrument; reports `C4S_diag_acc`) and `ASK_DT` (the help-ask threshold).
+  A jointly fitted candidate, confirmed on fresh seeds, is recorded for the release session (since adopted: see
+  Changed). `checks/test_practice_switches.py` checks the defaults and that `C4S_DIAG` is draw-free.
+- Band records for six report-only rows (D0059; `model/reviews/2026-12-04-band-review-w5-blind-bands.md`): M3_qw,
+  the three DC4 pair readings, V8_lag_Q_angle, N1_low_mean, the PS_rel rows (kept as set) and KPbT_strong as a proxy
+  with a transport variance, each with its source location, interval type and variance components, set by a reader who
+  had seen no simulated value of them. No registry entry, band edge, role or reference changed.
+- Closed-form checks for spacing and familiarity-recognition (`model/checks.py` `SpacingClosedForm`,
+  `FamiliarityClosedForm`): the half-life update 1 + SP_G2 gap/(gap + h) on success, SP_FAIL on failure and no change
+  within a day; observed() on multiple choice and constructed response at planted q, f and lure; one attempt's
+  familiarity gain FAM_G (1 - f) with theta unchanged on a copied answer; the floor at half the peak and the threefold
+  half-life. Each check fails on a mutant of the code. Both mechanisms move from C1 to C2 in `model/mechanisms.yaml`.
+  No model output changed.
+- Estimands filled for three targets on the T1 backlog: the reliability field of `G2_heavy_ts` (read from the
+  source's Method) and of `T2b_item_value_lrr`, and every open field of `P1_share` (read from the two internal studies'
+  READMEs), each with an `estimand_audit` block naming its reader and locator. No band, value or harness changed;
+  `G2_heavy_ts` and `T2b_item_value_lrr` now have complete mappings, so their provisional flags are cleared, as the
+  registry check requires. `P5_item_repeat` is left open: its registered source does not report the estimand.
 - The contributor kit (D0028): `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and pull request templates per kind and
   per rung (`.github/`), `CODEOWNERS`, the open issue list generated from the registries (`tools/issue_list.py`,
   `contributing/open-issues.md`), the study template (`experiments/`), the test-tier and compute guide and its runner
@@ -47,7 +95,113 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   (`model/checks.py`, `KnownRespondClosedForm`); each check fails on a mutant of the line it guards. No model output
   changed.
 
+- A new G9 form, M1 multiplicative stability (`G9 = 5`, D0062; the release keeps `G9 = 1`): a success stores in
+  proportion to how far its trace has fallen, which gives the review-gap effect on `G9_GFIX` 1. Closed form in
+  `checks/test_g9_m1.py`. No model output changed.
+
+- A defect fix under a switch, off by default and byte-identical when off (D0060): `G9_GFIX` makes the component
+  decay shrink G9's stored labile gain by the factor it applies to theta, so the labile part is lost once, not twice
+  (`checks/test_g9_gfix.py`). No model output changed.
+
+- Two switches for practice accuracy, off by default and byte-identical when off (D0057): `PRAC_SEL` targets each
+  short practice item to a predicted success of `PRAC_P` (.80) and `COMP_READY` assigns composites only on finished
+  components (`checks/test_prac_sel.py`). No model output changed.
+
+- A draw-free log column `quit` under a new switch `QUIT_LOG`, off by default and byte-identical when off (D0049):
+  True on a failed attempt whose quit draw ended the domain's sitting while planned slots remained, so a reader can
+  tell a quit from a forced end (the school-day budget). No model output changed (`checks/test_quit_log.py`).
+
+- Report-only keys `M3_qw`, `M3_qw_settled`, `M3_p_mixed`, `M3_coconstruct` and `M3_n_mixed` beside M3_pairs (D0050):
+  the share of mixed pairs settling on the wrong answer, read from the pairs' answers with no draw (the matched readout
+  of M3_pairs' source). No existing output changed (`checks/test_m3_qw.py`); the reference gains the five keys.
+
+- Report-only keys `DC4_vh_near`, `DC4_vh_far`, `DC4_vh_out`, `SC_r_ms` and `SC_r_vh` in every block of
+  `explore_selfconcept.stats` (D0051): DC4 once per reading of whether verbal-history is a near pair, on the domains'
+  names. No existing output changed (`checks/test_dc4_readings.py`).
+
+- Report-only keys `M1_prevail_share` (right / (right + wrong)) and `M1_prevail_logratio` (log((right + .5) /
+  (wrong + .5))) beside M1_prevail_ratio, the same comparison without its pole (D0052). No existing output changed
+  (`checks/test_m1_prevail_bounded.py`); the reference gains the two keys.
+
+- Report-only keys `V8_lag_Q_angle` (atan2(r1, r0), no pole), `V8_lag_r1` and `V8_lag_r0` beside V8_lag_Q (D0053).
+  No existing output changed (`checks/test_v8_lag_angle.py`); the reference gains the three keys.
+
+- Report-only keys `N1_low_mean`, `N1_low_mean_1game` and `N1_low_games` beside N1_low (D0054): the low-C game shares
+  averaged over 27 games on their own streams, in place of a maximum over three. No existing output changed
+  (`checks/test_n1_low_mean.py`); the reference gains the three keys.
+
+- Report-only PS_rel keys (D0055): error-run quitting at the model-relative cut (item p's 80th and 20th percentiles),
+  mathematics only, with forced ends out when the log carries `quit` (QUIT_LOG 1); the literal and all-domain readings
+  beside. No existing output changed (`checks/test_ps_rel.py`); the reference gains the keys present at QUIT_LOG 0.
+
+- Design contrasts at a run's own constants (D0056; `model/evaluator/design_contrast.py`): paired arms on branches of
+  one warm world (practice spacing, retrieval against restudy, mastery-gated correctives, worked examples), each beside
+  its ablation worlds, run after a unit's main run in processes of their own at the unit's OVERRIDE and seed, with the
+  paired standardised difference as keys. The interleaving contrast is refused (a held-out statistic's estimand).
+  Nothing in the main run, the fast tier's reference or any band changes (`checks/test_design_contrast.py`).
+
+- The target registry's optional `proxy:` block (D0058; `model/target_registry.py`): a target kept as the closest
+  measure of a construct that no source measures directly states its construct, what the source measured, the search
+  that found nothing closer (with its date and reader), how the simulator produces the analogue, why the contrast
+  should transport and the study wanted. `--check` refuses a block with any field unfilled; `--ladder` labels proxies.
+  KPb_strong (read as KPbT_strong) is the first. No output, band or role changes (`checks/test_proxy_block.py`).
+
 ### Changed
+
+- `T2b_item_value_lrr` gains a third source (D0073): one learner half of KDD Cup 2010 Bridge to Algebra 2008-09,
+  already read by another analysis, so development evidence, never confirmatory; +.2289 [+.2073, +.2506]. It lies
+  inside the hull of the first two corpora's intervals, so the band [.087, .323] does not move. The source is read at
+  about 140 follow-ups per item a half against the conversion's 65 (declared; projected +.12, also inside). Registry
+  record only (`model/targets-3.yaml`); no band, role, code or reference change.
+- M4_isolates restated as M4N_isolates (D0071; `model/reviews/2026-12-07-band-review-d0071-m4n-isolates.md`), on the
+  maintainer's decision to score the statistics that compute what their sources measured: the M4 verdict and
+  `targets.bands()` read the nomination-like isolate share on M4_isolates's band [.02, .10], unchanged; the registry
+  gains its entry (diagnostic, provisional) and M4_isolates reads retired. M4N_isolates reads .197 at full size (0 of
+  12 spent seeds in band) and is confirmed out in the fast tier, not gated; M4_isolates leaves the gated fast targets
+  and the seed SDs. The C4 (C4S_*), KP-b (KPbT_*) and HARNESS_1101/1104 parts of the decision were already in effect.
+  No simulator output changed; the reference is unchanged.
+- Held-out ablation z sealed, and IL1_d1 a calibration target (D0069; `model/reviews/2026-12-06-band-review-held-out-z-il1.md`):
+  the 1,265 held-out entries of `model/out/discrimination-v2/result-fixed.json`'s `z` map and the four held-out rows of
+  `model/out/NOCHUNKS-R5.txt` are read from the private file; `mechanisms_registry.py --check` checks each isolation
+  block's `block_without_held_out` and reads seven blocks `SEALED` without the file; `seal_bands.py --check` refuses a
+  held-out z. IL1_d1 leaves `checks/sealed-keys.json` by the maintainer's decision of 4 Dec 2026 (`role: tuned`); its
+  band is back in the code (`seal_bands.py --unseal`) and the fast tier's reference reads its checks.
+- Held-out bands, target values and registry records are read from a private file (D0068;
+  `model/reviews/2026-12-06-band-review-sealed-bands.md`): `model/sealed_bands.py` reads the file named by
+  `LEARNERSIM_SEALED_BANDS`; without it a held-out band is absent and a check on it reads `SEALED` (no verdict), counted
+  apart in each verdict line. 1,044 Python entries, 110 registry records and 123 code literals left 52 files; other
+  files' held-out values are masked in place. `tools/seal_bands.py --check` joins the contributor checks; the
+  `check_sealed_values.py` baseline shrinks from 8,920 hits to 1,323. The fast tier's reference changes only its
+  verdict lines. Every held-out band was public here from 29 Nov 2026 until this change (disclosed, not replaced).
+- Bands re-derived as prediction intervals for fourteen rows (D0067;
+  `model/reviews/2026-12-06-band-review-prediction-intervals.md`): BF1_context, G1R_map, G1R_pap, G1R_pav, G1_pap,
+  G1_pav, LD_low, RE1, RE2, PH_intrusive, PH_supportive, P2_achievement and V8E_r_effort_pre take the source's
+  prediction interval, centred on its printed estimate; LD_high becomes report-only; PH_intrusive, PH_supportive and
+  LD_high change from sign to scalar bands. Direction clauses whose band now admits zero move from acceptance to fit
+  band. The fast-tier reference is regenerated: two stored pattern verdicts move, no statistic.
+- The state estimator's claim is restated (`model/mechanisms.yaml`, `model/page/theory.md`, `theory-head.md`): it
+  claims the domain score, the expected probability of a correct answer on the competency's item population, unaided,
+  with no item memory, at a stated horizon. Next-answer correctness is a required check, and the recovery test is on the
+  same scale. P(s^ > c | y) on the reference success logit is no longer the claim. Wording only; no code, output or
+  reference changed.
+- **The practice-observation fit adopted into the 1.1.0 base (D0064).** Seven defaults change on top of D0063, and every
+  model output with them: an intercept on the attempt logit (`ATT_ETA0` 3.40), C4S read on its source's diagnostic
+  instrument (`C4S_DIAG` 1, `C4_ETA0` 1.34), the help-ask shift (`ASK_DT` .22), and the learning constants refitted
+  with them (`G_LESSON` .160 from .35, flagged below its registered range; `G_PRACTICE` .0417 from .04; `G9_M1_S1` 33.6
+  from 30). Practice accuracy .789 (was .504) on fresh seeds. Disclosed in D0064: first-attempt accuracy .576 stays
+  below its band, C4S_gap is the binding target, C4S_top leaves its band while C4S_bottom and P1_gain enter, and help
+  asked after an error roughly doubles. The fast tier's reference and seed SDs are remade on the new base (band review
+  `model/reviews/2026-12-05-band-review-practice-observation-fit.md`); the base before D0064 stays reachable as
+  `PRACTICE_OFF` in `checks/fast_tier.py`, and `FORMS_OFF` includes it.
+
+- **The 1.1.0 release base (D0063).** Four defaults change, and every model output with them: interleaving's strategy
+  choice separated from execution (`IL_D1` 1) with sequential attention (`IL_D2` 1); G9's labile part decays once
+  (`G9_GFIX` 1, D0060); and G9 form 5, M1 multiplicative stability (`G9` 5, `G9_M1_S1` 30, `G9_M1_M` 5, D0062). Each
+  form was confirmed alone on fresh seeds, and the combination on fresh seeds with every component's pattern held and
+  no guard worse than under each form alone. `G9_R102_AS`, `G9_T1` and `KC_HALF` are carried from fits made under F1;
+  `G9_R102_AR` is inert under M1. `D2_G` and `D2_B` are unsourced and flagged. The fast tier's reference and seed SDs
+  are remade on the new base (band review `model/reviews/2026-12-04-band-review-release-base-1-1-0.md`); the 1.0 forms
+  stay reachable as `FORMS_OFF` in `checks/fast_tier.py`.
 
 - The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
   `NAMECHECK_PATTERNS` (CI writes the repository secret of that name to a temporary file); CI fails without rules, a
@@ -60,6 +214,48 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   (`LICENSE-CC-BY-4.0`); code stays MIT.
 - The E3 smoke check is named by its role: `checks/estimator_smoke.py`, reading the current estimator from
   `checks/state-estimator.yaml`. `checks/e3_smoke.py` still runs it, with the same output. No model output changed.
+- On-age bands for 39 existing target rows (D0044; band review `model/reviews/2026-12-04-band-review-existing-rows.md`,
+  written from the sources by reviewers who saw no model value): bands move on 29 rows and `age_status` on 17, in the
+  registry and in `targets.py`; M3_right_hub's sign band, which could not fail, becomes a magnitude band; clause texts
+  that described a quantity the code does not compute are corrected; grades stay as reconciled. The C4S bands are
+  aggregates of the Eedi NeurIPS 2020 data (Wang et al., 2020; CC BY-NC-ND 4.0, not redistributed). No statistic
+  changed; the reference's stored pattern verdicts against these bands do (D0044). Shipped under the maintainer's
+  waiver of 4 Dec 2026, as D0038.
+- Further bands, new targets and roles (D0045; band review `model/reviews/2026-12-04-band-review-further-rows.md`,
+  written from the sources by reviewers who saw no model value of the rows): KPa_diff, PS2_quit, PS2_share,
+  M1_switch_rw and M3_pairs get bands from sources in the simulator's context; G2_share_time, SM_slope and
+  M1_prevail_ratio become targets, persistence_1y a draft; KPa_diff, PS2_* and AT2_r leave STAT_IN_DOUBT; P2-SC is
+  recorded as a duplicate of P2_self_concept (#251). `model/ps_shares.py` computes the PS2 bands from the ASSISTments
+  2015 skill-builder data (we acknowledge the ASSISTments TestBed; Heffernan & Heffernan, 2014; research use only, no
+  commercial use, data not redistributed). No statistic changed; the reference's stored KP-a verdicts against the new
+  band do (D0045). Shipped under the maintainer's waiver of 4 Dec 2026, as D0038.
+- Bands restricted to the simulator's context (D0046; band review `model/reviews/2026-12-04-band-review-context-rows.md`,
+  written from the sources by a reviewer who saw no model value of the rows): RE1 [.12, .22], RE2 [.03, .13],
+  V8E_ach_to_value [−.01, .15], V8E_stab_value [.43, .80], V8E_r_effort_pre [−.02, .22] and BF2_ratio [−.90, −.45] come
+  from the sources that share the simulator's age, measure and time order; D0044's unions across contexts are the
+  rivals. TG_ratio goes report-only (no on-age source shares the simulator's design) and leaves the fast targets. No
+  statistic changed. Shipped under the maintainer's waiver of 4 Dec 2026, as D0038.
+- Held-out statistics out of the fast tier (D0047; band review
+  `model/reviews/2026-12-04-band-review-held-out-fast-targets.md`). The held-out set is listed in plaintext
+  (`checks/sealed-keys.json`, `checks/sealed_keys.py`). The fast tier's reference drops 101 held-out entries, and
+  `checks/fast-targets.yaml` and `checks/fast-targets-sd.json` drop 21 held-out statistics each
+  (`tools/seal_reference.py`); IDENTITY, RULE and TARGETS skip held-out keys and print only how many; the plant moves
+  to `SIG_retest_r`, a fitting statistic with the same mechanism. A new CI check refuses any new held-out value
+  (`tools/check_sealed_values.py`, baseline `checks/sealed-baseline.json`). No model output, statistic or band
+  changed; the band registry is unchanged; the removed values remain in git history.
+- KPbT_weak_n joins the held-out set (D0048; band review
+  `model/reviews/2026-12-04-band-review-kpbt-weak-n-held-out.md`): it restates the held-out KPb_weak_n, so it is held
+  out with it. `checks/sealed-keys.json` is re-exported (98 names, three prefixes); `tools/seal_reference.py` drops it
+  from the fast tier's reference, seed SDs and fast targets (20 remain); `checks/sealed-baseline.json` gains its 53
+  pre-existing rows. No model output, statistic or band changed.
+- The fast tier reads the release base as it ships, the motivation stack R5 on (D0061; band review
+  `model/reviews/2026-12-04-band-review-fast-tier-r5-on.md`): its reference and seed SDs are remade on the shipped base
+  (digest `ee7be3200aeb46cd`); from D0027 it had set R5 off. P6_support's reviewed band [0.45, 1.50] (Lamborn, Fischer &
+  Pipp 1994), held back by D0044, is applied. C4S_gap and C4S_bottom are outside their bands on the shipped base on
+  every spent seed at full size (.106 and .514): a finding about the model, recorded under the fast tier's new
+  `confirmed_out` (printed on every run, not gated); their bands do not move, and C4 stays not credited. `--measure-sd`
+  is restart-safe. No world setting or model output changed. Shipped under the maintainer's waiver of 4 Dec 2026, as
+  D0038.
 
 ### Fixed
 

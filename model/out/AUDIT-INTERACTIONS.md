@@ -63,9 +63,9 @@ Measured (scratch trace, r5 stack, N 500, spent seeds 0–1; `memory.md` §6) or
 | DF1 (forgetting by ability), SU5, P13r | never computed anywhere (grep) | DF1 toward 0; SU5 more negative | counted tests (not read) |
 | M3_pairs, P1, P11 | SP_FAIL = 1, seed 0 (31 Oct): M3 −.372 (out), P1 and P11 lost | harm risk | guards (standing harm rule) |
 | H1, KP-c, NW-i, P9, RG1 | SP_FAIL = 1, seed 0: 0 → 1 | may gain; RG1 is noise (review §1) | report only (read) |
-| LA_diff | forgetting ×1.5 moves LA toward band (M1V-EXPLORATION, review §3); no_forgetting −8.6 SD | down; could undershoot .40 | guard / report |
-| P7_level_ratio, LB_ratio_k, G4_skip | no_forgetting pushes them further out (+4.0, +5.5, +3.5 SD; PARSIMONY row 12) | risk of moving further out, since M1F moves toward the no-forgetting regime | report; possible harm |
-| P8_pre_post | memory ×1.5 drops it below band on v8f (M1V) | down | guard |
+| LA_diff | forgetting ×[sealed] moves LA toward band (M1V-EXPLORATION, review §3); no_forgetting −8.6 SD | down; could undershoot .40 | guard / report |
+| P7_level_ratio, LB_ratio_k, G4_skip | no_forgetting pushes them further out ([sealed], [sealed], [sealed] SD; PARSIMONY row 12) | risk of moving further out, since M1F moves toward the no-forgetting regime | report; possible harm |
+| P8_pre_post | memory ×[sealed] drops it below band on v8f (M1V) | down | guard |
 | G3_value | on the base it binds through value copying attainment (m1_g3 trace); on the v8f stack −.21 to −.24 under memory changes | small on r5; harmful on base-s2 | hard guard (review B2) |
 | N2_bottom, G3_pap, P1_share | unsafe in wind tunnels, moved by memory (review N2) | unknown | report |
 
@@ -116,7 +116,7 @@ than the stated noise, not a verdict.
 | route share, formed chunks, formation day | pK update l.1590–1592 | .121 → .050; .100 → .055; day 117 → 233 | internal states |
 | composite practice accuracy | the chunked route is .66 accurate, the worked route .23 | route share halves | feeds week_correct, so beliefs (§2.3) |
 | component gains from composite practice | gain ∝ exp(−GAMMA_L · overload) (l.1543); the chunked route's overload ≈ 0 | not measured directly | feeds θ, so every test statistic and the general factor |
-| LF_rt | short items only; θ is lower or later under the fix | −.180 → −.164 (band ≤ −.10) | still passes; .06 from its edge |
+| LF_rt | short items only; θ is lower or later under the fix | −[sealed] → −[sealed] (band ≤ −.10) | still passes; .06 from its edge |
 | P10, T1 | event lists keyed on chunk_day and disc_n | inside noise | readouts in doubt (FAILING-TRIAGE) |
 | D1 | item size regressor, unchanged by chunking | .424 → .418 | does not move |
 | P5, P6 | rich_score only (change 2) | P5 .474 → .466; P6 .488 → .476 | nearly inert today |
@@ -190,7 +190,7 @@ not scored values.
 | Statistic | Expected move | Why (trace or code) | Also moved by |
 |---|---|---|---|
 | **K55-a / K55-b / K55-b′** (new) | .002 → .395 / ≈ 0 / ≈ 0 | the counted test and its guards | — |
-| **P8_pre_post** | up (taught levels +31% by day 100: .631 → .824) | co-taught partners pass gains to one another: (0,1), (1,2,3) | memory (failure shrink, forgetting floor), beliefs (effort through value) |
+| **P8_pre_post** | up (taught levels [sealed] by day 100: [sealed] → [sealed]) | co-taught partners pass gains to one another: (0,1), (1,2,3) | memory (failure shrink, forgetting floor), beliefs (effort through value) |
 | **P13_summer_loss** | likely down. Higher peaks raise the floor .5·peak, and transferred gains on components never practised never decay (`decay_to`: used = last_prac ≥ 0) | world.py 1174–1189; parsimony: coupling moves P13 by 12.9 z | **memory**: decay_to, FLOOR_FRAC, half-life. Its lead must decide whether a transferred gain stamps last_prac |
 | **P2_achievement** (cross-subject r) | small. S is within domain; cross-domain routes (M0, the science/maths and history/verbal Ω overlaps) are unchanged | — | general factor (k̃), beliefs (value tracking attainment, COUPLING-TRACE), test τ (measurement share) |
 | **P2_self_concept, DC rows** | indirect. Weekly practice accuracy rises, so class-referenced z changes only through spread; cohort z shifts | weekly_beliefs reads practice accuracy | **beliefs** (β update, the DC rows blocking v8f r5). They share the input |

@@ -1,6 +1,6 @@
 # G1_reporting: true goals against self-reported goals
 
-Question: is G1 out (MANIFOLD-identity: G1_pav 5.8 and G1_map 3.6 seed SDs out at the best compromise) because the harness correlates true goals where the source correlated questionnaire scores? Panel item 5 (theoretical.md:63-67) and a working note not in this repository item 5 raise it.
+Question: is G1 out (MANIFOLD-identity: G1_pav [sealed] and G1_map [sealed] seed SDs out at the best compromise) because the harness correlates true goals where the source correlated questionnaire scores? Panel item 5 (theoretical.md:63-67) and a working note not in this repository item 5 raise it.
 
 ## 1. Target (source design)
 - Band ([PREREGISTRATION.md](../../PREREGISTRATION.md):101; patterns.py:41): r of maths goal score with the end test, .05–.21 / .02–.18 / −.22 to −.06. Source: Van Yperen, Blaga & Postmes 2014, PLoS ONE 9(4) e93594, https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0093594 (full text read through the methods and results).
@@ -22,9 +22,9 @@ Question: is G1 out (MANIFOLD-identity: G1_pav 5.8 and G1_map 3.6 seed SDs out a
 - G4_wa and G4_map put a goal score against the behavioural harvest rate. G4_skip has no goal score in it.
 
 ## 3. Algebra
-Observed r = true r × √(ρ_goal) × √(ρ_ach,src / ρ_ach,model). The model's test already carries its own error (.955), so only the gap to the source's achievement reliability counts. The lag factor is the model's own start-of-year-2 goals against post (§4: G1_map .306, G1_pav −.405), because the model's goals are almost static (r(start, end) = .99 / .97).
+Observed r = true r × √(ρ_goal) × √(ρ_ach,src / ρ_ach,model). The model's test already carries its own error (.955), so only the gap to the source's achievement reliability counts. The lag factor is the model's own start-of-year-2 goals against post (§4: G1_map [sealed], G1_pav −[sealed]), because the model's goals are almost static (r(start, end) = .99 / .97).
 
-| Seed 0, N = 500 | G1_map (.05–.21) | G1_pap (.02–.18) | G1_pav (−.22 to −.06) |
+| Seed 0, N = 500 | G1_map ([sealed]–[sealed]) | G1_pap ([sealed]–[sealed]) | G1_pav (−[sealed] to −[sealed]) |
 |---|---|---|---|
 | Harness (true goals, concurrent) | +.316 | +.033 | −.428 |
 | PALS ρ (.85/.89/.74), ρ_ach .80 | +.267 | +.028 | −.337 |
@@ -50,13 +50,13 @@ Script: `reviews/g1-calc/g1_noise.py`.
 - G4_skip cannot move, because no goal score enters it. Read as a self-report at PALS self-handicapping ρ = .84 with ρ_ach .80, it would shrink by .84 to −.35 at seed 0 and −.31 on the 5-seed mean. That puts it at the band edge or inside, but it is the construct question in conceptual.md:86, not this one.
 
 ## 5. Verdict: NOT EXPLAINED (the gap shrinks by about half)
-- At source measurement, the observed-score shrinkage takes G1_map from .316 to about .26 and G1_pav from −.428 to about −.32. That closes 50–55% of each gap.
-- What remains on seed 0, central case: G1_map +.05 above .21, about 1.7 seed SDs (seed SD .028). G1_pav −.10 beyond −.22, about 4 seed SDs (seed SD .025).
+- At source measurement, the observed-score shrinkage takes G1_map from [sealed] to about [sealed] and G1_pav from −[sealed] to about −[sealed]. That closes 50–[sealed] of each gap.
+- What remains on seed 0, central case: G1_map [sealed] above [sealed], about [sealed] seed SDs (seed SD [sealed]). G1_pav −[sealed] beyond −[sealed], about 4 seed SDs (seed SD .025).
 - No defensible reliability gets there. G1_pav needs √(ρ_goal·ρ_ach ratio) ≈ .51, i.e. ρ_goal ≈ .31 at ρ_ach .80.
 - G1_pap is in band before and after.
 
 Harness change implied, to register under the correction rule (PROCESS.md:334-339): prompted by the G1 failure, applies from then on, and the earlier verdicts stand.
-1. Read the goal scores for G1 and G4_wa/map at the start of year 2. This needs a literature note that checks the source studies' typical lag.
+[sealed] Read the goal scores for G1 and G4_wa/map at the start of year [sealed] This needs a literature note that checks the source studies' typical lag.
 2. Add reporting noise per scale: GOAL_REL = .85 / .89 / .74 (PALS revised; WA from its own source), drawn from a separate stream.
 3. Leave the achievement side alone, because its reliability is unknown. Report the achievement factor only as a sensitivity.
 

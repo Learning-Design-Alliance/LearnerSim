@@ -22,7 +22,7 @@ matched.
 
 patterns.py changed since the freezes only in the empty-ES1 case (not-computable instead of a raise),
 which leaves non-empty outputs byte-identical. targets.yaml and target_uncertainty.py: the P8 selftest's staged-record
-check passes (P8_pre_post still centre .87, sd .010204); AT4_r's staged record was not re-read beyond the selftest.
+check passes (P8_pre_post still centre [sealed], sd [sealed]); AT4_r's staged record was not re-read beyond the selftest.
 
 ## 2. The blocker: the frozen helper's bytes changed on main
 
@@ -83,7 +83,7 @@ consequence should be stated in the amendment. Also to note there, unchanged: ri
 no_forgetting (which did not stop forgetting); NO_DECAY now exists and stops it; the frozen rival is not
 changed by this note.
 
-## 4. What AT4_r would conclude when it runs
+## [sealed] What AT4_r would conclude when it runs
 
 AT4_r is one concurrent correlation: the test can show the forward and reverse accounts are indistinguishable on it,
 not which way causation runs. AT4_r and AT5_d share a source (Sisk et al. 2018) and count as one source in any core.

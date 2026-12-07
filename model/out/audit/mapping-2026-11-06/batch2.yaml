@@ -13,16 +13,16 @@ H1_bottom_1101b:
       not reported in source. The paper gives no reliability for the algebra pre-test (based on the Chelsea
       diagnostic mathematics tests: Algebra, Brown, Hart & Kuchmann 1984) that forms the groups, and none for the
       per-learner P(help | error) measure. The nearest figure is a consistency correlation for help-seeking
-      FREQUENCY, a different statistic: quadratics vs cubics r .58 (n 38), quadratics vs negatives r .48 (n 19),
-      first vs second day r .51 (n 42).
+      FREQUENCY, a different statistic: quadratics vs cubics r sealed (n 38), quadratics vs negatives r sealed (n 19),
+      first vs second day r sealed (n 42).
     locator: >-
-      Wood & Wood (1999), Computers & Education 33, section 2.2 Procedure (p. 159), which describes the pre-test
-      with no reliability; section 3.4 and Table 3 (p. 163), the consistency correlations; section 3.6 (p. 164),
-      the .27 vs .11 statistic, with no reliability attached
+      Wood & Wood (1999), Computers & Education 33, section sealed Procedure (p. 159), which describes the pre-test
+      with no reliability; section sealed and Table 3 (p. 163), the consistency correlations; section sealed (p. 164),
+      the sealed vs sealed statistic, with no reliability attached
     read_level: FULL
     note: >-
       Read from the tlu.ee copy (tlu.ee/~kpata/haridustehnoloogiaTLU/tutoring.pdf). The record's locator cites
-      "section 2.2 and section 3.6", which matches this copy. Section 3.6 also says the 11 High-group exclusions
+      "section sealed and section sealed", which matches this copy. Section sealed also says the 11 High-group exclusions
       were learners "who made no errors or who self-corrected all but the odd one (11 in total)".
 
 H1_top_1101b:
@@ -30,27 +30,27 @@ H1_top_1101b:
   estimand.reliability:
     value: >-
       not reported in source. As H1_bottom_1101b: no reliability is given for the pre-test or for P(help | error).
-      Table 3's help-frequency consistency correlations (.58, .48, .51) concern a different statistic.
-    locator: Wood & Wood (1999), section 2.2 (p. 159), section 3.4 and Table 3 (p. 163), section 3.6 (p. 164)
+      Table 3's help-frequency consistency correlations (sealed, sealed, sealed) concern a different statistic.
+    locator: Wood & Wood (1999), section sealed (p. 159), section sealed and Table 3 (p. 163), section sealed (p. 164)
     read_level: FULL
 
 IL1_d1:
   missing: [estimand.reliability]
   estimand.reliability:
     value: >-
-      Internal consistency: Cronbach's alpha .89 for the slope problems and .77 for the graph problems, reported
+      Internal consistency: Cronbach's alpha sealed for the slope problems and sealed for the graph problems, reported
       separately for the two problem kinds. Scoring: two raters blind to condition independently scored each
-      answer correct or not, and resolved "the few discrepancies (six in 756)", which is 99.2% agreement (derived).
+      answer correct or not, and resolved "the few discrepancies (six in 756)", which is sealed agreement (derived).
     locator: >-
       Rohrer, Dedrick & Stershic, Journal of Educational Psychology, Online First version of 20 Oct 2014
       (doi 10.1037/edu0000001; copy at gwern.net/doc/psychology/spaced-repetition/2014-rohrer-2.pdf). Method,
       Procedure, the final paragraph describing the test, immediately before "Results". That version has no page
-      numbers; the printed article is 107(3), 900-908.
+      numbers; the printed article is 107(3), 900-sealed
     read_level: FULL
     note: >-
       The same page settles the estimator, which is a related field, though not one of this key's missing fields.
       The paper says the independent t tests did not use the pooled error term (Welch-Satterthwaite). For the
-      1-day test it prints 80% (SD 33%) vs 64% (SD 42%), t(62) = 2.39, d = 0.42, 95% CI [0.07, 0.77] (Results,
+      1-day test it prints sealed (SD sealed) vs sealed (SD sealed), t(62) = sealed, d = sealed, sealed CI [sealed, sealed] (Results,
       first paragraph). These alphas are for the two problem kinds; the harness reads a composite of chess and
       typing, so the alphas do not carry over to the harness instrument.
 
@@ -58,8 +58,8 @@ KPa_intuitive:
   missing: [estimand.reliability]
   estimand.reliability:
     value: >-
-      not reported in the secondary source read (Bao & Redish), which gives only the item shares (54% correct,
-      36% choosing "the upward force on the elevator by the cables is greater than the downward force due to
+      not reported in the secondary source read (Bao & Redish), which gives only the item shares (sealed correct,
+      sealed choosing "the upward force on the elevator by the cables is greater than the downward force due to
       gravity"). The primary paper (Steinberg & Sabella 1997) was not obtained, so whether it reports a
       reliability is not established.
     locator: >-
@@ -77,47 +77,47 @@ KPg_gap:
     value: >-
       Per subject: a categorical coded answer to each question set. The context-dependence results are counts
       of subjects by answer pattern across isomorphic context pairs. Example, Table 2: of 18 responding subjects,
-      6 said the forces in the string and tube situations were the same and 12 said they were different ("67% of
+      6 said the forces in the string and tube situations were the same and 12 said they were different ("sealed of
       subjects said forces were different in isomorphic tube and string situations"). In the quasi-replication
       the unit is a per-subject "meaning deviation score": the number of the 10 question sets on which the
       subject's answers fell outside a meaning's allowed responses.
     locator: >-
       diSessa, Gillespie & Esterly (2004), Cognitive Science 28, section 6.1.1 and Table 2 (pp. 873-874);
-      section 5.1 (p. 868)
+      section sealed (p. 868)
     read_level: FULL
   estimand.reliability:
     value: >-
       Intercoder agreement, with two coders independently coding a representative 6 subjects (two each from
-      elementary, middle and high school) on the first 10 question sets: 99.4% on existence and comparison codes
-      (158/159), 98% on the codes used in mapping to I&V models (265/270), and 94% on all codes (286/293). No
+      elementary, middle and high school) on the first 10 question sets: sealed on existence and comparison codes
+      (158/159), sealed on the codes used in mapping to I&V models (265/270), and sealed on all codes (286/293). No
       kappa is reported. The check covers only the quasi-replication sets, not the extension-study sets (such as
       string vs tube) on which the context-dependence results rest, and no preschool subjects were in the
       reliability sample.
-    locator: diSessa et al. (2004), section 4.3 Coding (p. 868)
+    locator: diSessa et al. (2004), section sealed Coding (p. 868)
     read_level: FULL
   estimand.controls:
     value: >-
       No statistical controls; the analysis is descriptive. Coding rules: the final response was coded when a
       subject changed their mind, and earlier coding could be carried into adjacent sets when the subject said so
-      (section 4.3). The analysis concentrates on the EMH subjects (elementary, middle and high school), leaving
-      preschool aside because their coding was judged unreliable (section 5.1, pp. 869-870). Not every subject
+      (section sealed). The analysis concentrates on the EMH subjects (elementary, middle and high school), leaving
+      preschool aside because their coding was judged unreliable (section sealed, pp. 869-870). Not every subject
       was asked every extension question ("fewer data points than subjects implicates subjects who were not
       asked the question", section 6.1.1).
-    locator: diSessa et al. (2004), sections 4.3 (pp. 867-868), 5.1 (pp. 869-870), 6.1.1 (p. 873)
+    locator: diSessa et al. (2004), sections sealed (pp. 867-868), sealed (pp. 869-870), 6.1.1 (p. 873)
     read_level: FULL
   estimand.estimator:
     value: >-
       Counts and proportions of subjects per response category, broken down by age group and by the Gravity and
       Other group (Table 2). The only inferential test is in the quasi-replication: a two-tailed z-test of the
-      difference of two proportions (subjects matching any I&V meaning within a 20% error allowance, here vs
-      I&V), p < 1e-7, or p < 1e-5 without the preschool subjects. The authors call these "very crude statistics".
+      difference of two proportions (subjects matching any I&V meaning within a sealed error allowance, here vs
+      I&V), p < sealed, or p < sealed without the preschool subjects. The authors call these "very crude statistics".
       The context-dependence results carry no agreement index or test statistic.
-    locator: diSessa et al. (2004), section 5.1 (p. 870); section 6.1.1 and Table 2 (p. 874)
+    locator: diSessa et al. (2004), section sealed (p. 870); section 6.1.1 and Table 2 (p. 874)
     read_level: FULL
     note: >-
       Read from the copy on the moodle2.units.it course site (disessa-2004.pdf). The record names the source DOI
       as 10.1207/s15516709cog2806_1, but this PDF prints doi:10.1016/j.cogsci.2004.05.003; both are registered
-      for this article. Sections 4.2 to 6.1.2 and the abstract were read; later sections were not.
+      for this article. Sections sealed to 6.1.2 and the abstract were read; later sections were not.
 
 LA_diff:
   missing: [estimand.reliability]
@@ -152,7 +152,7 @@ LA_r:
   harness.mismatches[2].source:
     value: >-
       not established (population_age mismatch). The source's ages are not given in the abstract and the full
-      text was not obtained, so the mismatch against the harness's 8.5-10.5 stays declared, with the source side
+      text was not obtained, so the mismatch against the harness's sealed-sealed stays declared, with the source side
       unknown.
     locator: Rodriguez (2003), abstract (OpenAlex)
     read_level: ABSTRACT

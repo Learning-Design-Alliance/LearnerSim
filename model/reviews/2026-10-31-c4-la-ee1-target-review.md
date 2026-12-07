@@ -38,10 +38,10 @@ K3 §2.1, DIFFICULTY-SOURCES §15a, `eedi_errors.py` + aggregate result, Breuer 
    split halves. **40 items** (`test_score` default), against the registered 20.
 3. **Mismatches.** Test length (undisclosed): observed-score SDs shrink with items, so 40 raises d over 20.
    RMS vs mean SD: negligible. LA_r matches Rodriguez's design.
-4. **Band.** LA_r ≥ .90 follows. LA_diff 0.4–0.9 centres on Breuer's all-items .65; the registered statistic is
+[sealed] **Band.** LA_r ≥ [sealed] follows. LA_diff [sealed]–[sealed] centres on Breuer's all-items [sealed]; the registered statistic is
    stem-equivalent (.52), and the upper edge .9 is the non-stem-equivalent value.
-5. **Verdict: CORRECT LA_diff → 0.27–0.77** (registered half-width ±.25 around Breuer Table 3's stem-equivalent
-   .52; contains the school-age quantitative values). LA_r STANDS. Harness: give 20 items as registered (or register
+[sealed] **Verdict: CORRECT LA_diff → [sealed]–[sealed]** (registered half-width ±[sealed] around Breuer Table 3's stem-equivalent
+   [sealed]; contains the school-age quantitative values). LA_r STANDS. Harness: give 20 items as registered (or register
    40 with this disclosure) — a harness fix to the registration, independent of the band.
 
 ## EE1 (peak decile, top/bottom)

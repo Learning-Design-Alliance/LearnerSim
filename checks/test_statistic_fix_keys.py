@@ -21,6 +21,9 @@ sys.path.insert(0, str(MODEL))
 os.chdir(MODEL)
 import patterns as P  # noqa: E402
 import world as W  # noqa: E402
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 RESULTS = []
 
@@ -156,7 +159,7 @@ def test_z3():
         cv.append(P.z3_cv(post, X)["Z3_increase_cv"])
     cv = np.array(cv)
     check("null world: in-sample increase > 0 in all 40 (cannot fail)", min(ins) > 0, f"min {min(ins):.5f}")
-    check("null world: Z3_increase_cv < 0 on average and in most worlds", cv.mean() < 0 and np.mean(cv < 0) > 0.6,
+    check("null world: Z3_increase_cv < 0 on average and in most worlds", cv.mean() < 0 and np.mean(cv < 0) > _SB.lit("checks/test_statistic_fix_keys.py@159-10"),
           f"mean {cv.mean():+.5f}, share < 0 {np.mean(cv < 0):.2f}")
     # a world with the simulator's log shape where the hint rate carries information about the test
     lg, post = z3_lg(1500, rng, 0.5)
@@ -165,7 +168,7 @@ def test_z3():
     lgb, postb = z3_lg(200_000, np.random.default_rng(4), 0.5)
     pop = P.z3_assistance(lgb, postb)["Z3_increase"]  # in-sample at N 200,000: optimism negligible
     W.N_LEARNERS = old
-    check("informative world: Z3_increase_cv near the population increase", abs(cvv - pop) < 0.03 and cvv > 0,
+    check("informative world: Z3_increase_cv near the population increase", abs(cvv - pop) < _SB.lit("checks/test_statistic_fix_keys.py@168-11") and cvv > 0,
           f"cv {cvv:.4f}, population {pop:.4f}")
 
 
@@ -228,16 +231,16 @@ def test_p10():
     P.HARNESS_P10FIX = 1
     lg, w = p10_world(1500, rng, "linear")
     o = P.p10_chunks(lg, w)
-    check("linear growth: P10_spurt > 0 (smooth growth passes the registered key)", o["P10_spurt"] > 0.05, f"{o['P10_spurt']:.3f}")
-    check("linear growth: P10_jump = 0 (|jump| < .015, about 3 SE)", abs(o["P10_jump"]) < 0.015, f"{o['P10_jump']:+.4f}")
+    check("linear growth: P10_spurt > 0 (smooth growth passes the registered key)", o["P10_spurt"] > _SB.lit("checks/test_statistic_fix_keys.py@231-5"), f"{o['P10_spurt']:.3f}")
+    check(_SB.lit("checks/test_statistic_fix_keys.py@232-1"), abs(o["P10_jump"]) < _SB.lit("checks/test_statistic_fix_keys.py@232-6"), f"{o['P10_jump']:+.4f}")
     lg, w = p10_world(1500, rng, "step")
     o = P.p10_chunks(lg, w)
-    check("step of .20 at formation: P10_jump = .20", abs(o["P10_jump"] - 0.2) < 0.02, f"{o['P10_jump']:.4f}")
+    check(_SB.lit("checks/test_statistic_fix_keys.py@235-2"), abs(o["P10_jump"] - _SB.lit("checks/test_statistic_fix_keys.py@235-12")) < _SB.lit("checks/test_statistic_fix_keys.py@235-7"), f"{o['P10_jump']:.4f}")
     lg, w = p10_world(1500, rng, "var")
     o = P.p10_chunks(lg, w)
-    check("same daily variance, fewer attempts before: P10_var_ratio > 1.15 (binomial noise)", o["P10_var_ratio"] > 1.15,
+    check(_SB.lit("checks/test_statistic_fix_keys.py@238-3"), o["P10_var_ratio"] > _SB.lit("checks/test_statistic_fix_keys.py@238-8"),
           f"{o['P10_var_ratio']:.3f}")
-    check("same: P10_excess_var_ratio = 1 (within .10)", abs(o["P10_excess_var_ratio"] - 1) < 0.10, f"{o['P10_excess_var_ratio']:.3f}")
+    check(_SB.lit("checks/test_statistic_fix_keys.py@240-4"), abs(o["P10_excess_var_ratio"] - 1) < _SB.lit("checks/test_statistic_fix_keys.py@240-9"), f"{o['P10_excess_var_ratio']:.3f}")
     W.N_LEARNERS = old
 
 

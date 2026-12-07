@@ -229,8 +229,8 @@ L1; patterns registered first):
 - Levels. A share APPLY_SHARE of constructed short items are new instances away from the taught context
   (distance U(0.1, 0.5)); recall items sit at distance 0.
 - Span. Each learner and component has a span (start SPAN0): how far from the taught context the
-  learner sees that the component applies. An item at distance beyond the span costs TR_COST logits
-  per unit of excess. A success at distance widens the span (SPAN_G x distance); a lesson case adds
+  learner sees that the component applies. An item is noticed with chance sigmoid(NOTICE_K (span -
+  distance) + NOTICE_0). A success at distance widens the span (SPAN_G x distance); a lesson case adds
   SPAN_CASE; comparing cases adds SPAN_CMP; inventing with contrasting cases adds SPAN_INV.
 - Discrimination. Neighbouring components in a domain have a similarity in [0, SIM_MAX]. When an item
   does not announce its component (review practice, tests), the learner picks the neighbour instead
@@ -372,7 +372,7 @@ SCHOOL_DAYS = 360
 C_COUPLING = 0.80
 M0 = 0.08
 R_INTRINSIC = 0.002
-G_PRACTICE = 0.04
+G_PRACTICE = 0.0416837  # release base: fitted jointly (D0064); 0.04 before D0064 (v0 judgement)
 MEM_DUR = 0.3
 FSRS_C, FSRS_F = 0.5, 19 / 81
 S0, G_STAB, S_EXP, R_EFF, FAIL_FRAC, STUDY_FRAC = 1.0, 3.0, 0.17, 0.8, 0.5, 0.2
@@ -670,7 +670,7 @@ HYPER = ((0, 1), (1, 2, 3), (3, 4), (4, 5, 6), (5, 6, 7))
 COMPOSITE_ITEMS = 10
 RHO_SELF, KAPPA_SELF, RHO_VALUE = 0.10, 0.15, 0.05
 SUPPORT = 0.8
-G_LESSON = 0.35
+G_LESSON = 0.159941  # release base: fitted jointly (D0064); 0.35 before D0064 (v0 judgement)
 RATE_B, RATE_V = 0.3, 0.3
 E_INNER = 3.0
 KAPPA_NEAR = 0.05
@@ -757,12 +757,28 @@ FAM_G, FAM_LESSON, FAM_REC, FAM_HALF_X, FAIL_LEARN = 0.15, 0.3, 0.6, 3.0, 0.5
 # short attempt's gain factor (the PFA rival's failure credit, kt_mechanisms.yaml K3); REC_LEARN: a success through
 # recognition alone; RESTUDY_LEARN: restudy()'s gain and a studied worked example's (R55_WE 2). Judgement.
 KT_FAIL_CREDIT, REC_LEARN, RESTUDY_LEARN = -1.0, -1.0, -1.0
-APPLY_SHARE, SPAN0, SPAN_G, TR_COST = 0.3, 0.3, 0.05, 4.0
+APPLY_SHARE, SPAN0, SPAN_G = 0.3, 0.3, 0.05
 SPAN_CASE, SPAN_CMP, SPAN_INV = 0.05, 0.25, 0.25
 SIM_MAX, DISC_G, DISC_ERR = 0.6, 0.08, 2.0
 # Row 231's rival form, 'learned choice' (default off; diag/row230_il_b5_decomp.py): the choice of an uncued item's
 # component is that component's own learned skill, gained only on a correct choice, by the known state.
 R231, R231_G, R231_C0 = 0, 0.08, 0.0
+# IL_D1, strategy choice separated from execution with discrimination learned from juxtaposition (on in the release
+# base, D0063; 0 = the 1.0 form; the strategy-choice account, Taylor & Rohrer 2010, Rohrer 2012, Birnbaum et al. 2013). On:
+# the similarity draw is rescaled to U(0, D1_SIM_MAX) (the same draw), an uncued item calls up a neighbour's procedure
+# with chance sim x sigmoid(D1_C0 - discrimination) per side (ceiling .5 for the most similar kinds at D1_C0 0), and
+# discrimination grows only on an uncued choice whose previous attempt that day was on a different component
+# (juxtaposition, Birnbaum et al. 2013), by D1_G (1 + DISC_ERR confused). Execution is unchanged: blocked practice
+# trains it under the cue. D1_G .092 is set by formula from Taylor & Rohrer (2010) Fig. 2B (discrimination errors 46%
+# blocked, 10% interleaved): one session of 11 interleaved problems on each of three kinds at similarity 1 takes the mean
+# confusion chance to 10/46 of its start (expected over random orders, Monte Carlo of this rule alone, 4,000 orders);
+# no simulator reading set it.
+IL_D1, D1_C0, D1_SIM_MAX, D1_G = 1, 0.0, 1.0, 0.092  # IL_D1: release base (D0063); 0 = the 1.0 form
+# IL_D2, sequential attention (Carvalho & Goldstone 2014, 2017; D2): commonality per learner and component grows by
+# D2_G (1 - r) on each attempt whose previous attempt that day was on the same component, and adds D2_B r (1 - s) logits
+# to the component's execution, s its larger neighbour similarity on [0, 1] (blocking helps most for dissimilar kinds).
+# On in the release base (D0063). D2_G and D2_B are not sourced (no source gives them); the values are stated, not fitted.
+IL_D2, D2_G, D2_B = 1, 0.1, 0.5  # IL_D2: release base (D0063); 0 = off
 NOTICE_K, NOTICE_0, RE_C = 8.0, 2.0, 1.0  # v6a2
 # v6b: attribution and persistence (set before any v6b run)
 STYLE_GEN, STYLE_DOM, AB0, EF0, EX0, SSB = 0.3, 0.8, -1.0, 0.0, -0.5, 0.5
@@ -847,6 +863,22 @@ WARM_DROP, CLIM_SHIFT, CARRY = 0.6, 0.5, 0.4
 # v7c: conceptual change by prevalence (set before any v7c run)
 SC_MAX, SC_REF, SC_ERR, RF_SC, RF_PRIM = 1.6, 0.04, 0.10, 0.3, 0.4
 SLIP, KN_K = 0.05, 12.0  # v7d
+# ATT_ETA0 (practice observation intercept, D0064; 0.0 = the base before D0064): a constant added to attempt()'s
+# response logit, i.e. every item's difficulty as attempt() sees it shifted by -ATT_ETA0 (1PL). test_score's checks do
+# not read it. Release base: fitted jointly with C4_ETA0, ASK_DT and the learning rates (D0064).
+ATT_ETA0 = 3.40044
+# ATT_ETA0_OBS (screen only; 0 = ATT_ETA0 as above): 1 applies ATT_ETA0 to the recorded outcome only (the log's
+# `correct`, and w.att_y_obs for a harness), drawn on the same uniform as the outcome. Everything the world does with an
+# attempt (help decisions, learning, stability, G9 events, the returned y its callers learn from) sees the release p.
+ATT_ETA0_OBS = 0
+# C4S_DIAG (on in the release base, D0064; 0 = the practice-log readout before D0064): C4S's source answered Eedi's diagnostic multiple-choice questions, a different instrument
+# from tutored practice (Eedi M4: the thirds' questions ran at error rates .386 / .366 / .352). 1 logs a second outcome,
+# `correct_diag`, drawn on the same uniform at C4_ETA0 in place of ATT_ETA0 (the instrument's own intercept), and
+# patterns.v7d_end reads C4S from it. Everything else, learning included, is unchanged. Draw-free.
+C4S_DIAG, C4_ETA0 = 1, 1.34405  # release base (D0064); 0, 0.0 before it
+# ASK_DT (release base .220698, fitted jointly, D0064; 0.0 before D0064): shifts the help-ask rule's judged-success threshold and its cut-off (.5 and .6) together.
+# A behavioural constant: refitted with ATT_ETA0, which raises judged success and so lowers asking (M4_isolates).
+ASK_DT = 0.220698
 SP_G, SP_T, HALF_MAX = 0.15, 10.0, 2000.0  # v7f
 RELATIONAL = os.environ.get("RELATIONAL", "1") == "1"  # v7g
 SP_G2, SP_FAIL, RG0, RG_K = 2.0, 0.85, -3.0, 4.0  # v7h
@@ -902,6 +934,13 @@ OMEGA_SCI_MATHS, OMEGA_HIST_VERB, OMEGA_SCI_HIST, OMEGA_HIST_SCI = 0.5, 0.6, 0.3
 CEIL_B, CEIL_H = 0.25, 0.15
 # choose(): share of practice on the newest component, and of composite items (a curriculum policy).
 CHOOSE_NEWEST, CHOOSE_COMPOSITE = 0.7, 0.3
+# Practice accuracy (D0057; off by default). PRAC_SEL 1: the teacher picks each learner's
+# practice item among the PRAC_M school items whose predicted success, from a noisy estimate of the learner's ability
+# (SD PRAC_NOISE logit, own stream), is nearest PRAC_P (Rosenshine 2012, p. 17: about 80% success); 2: the same from
+# the class mean ability. The w.rng draw count is unchanged. COMP_READY 1: composite items only on components the class
+# has finished (all below the component taught now).
+PRAC_SEL, PRAC_P, PRAC_NOISE, PRAC_M = 0, 0.8, 0.5, 4
+COMP_READY = 0
 # practice_game(): days the class practice game runs (patterns n1_tipping).
 PG_DAYS = 40
 # FAMILY_FORM: the pairing of the four taught domains the world uses (sc_group and the self-concept update's near and
@@ -988,11 +1027,22 @@ MISVAR = 0
 # G9 (diag/g9_memory.py; default 0 = off; the release base sets 1, D0005): a memory level below the component. Per learner and
 # component a labile trace, G (stored labile gain) and ret (its retrievability); theta holds G x ret, so every reader
 # of theta (the check included) reads it. 1 F1 storage vs retrieval strength (Bjork & Bjork 1992), 2 F2 ACT-R
-# activation (Pavlik & Anderson 2005), 3 F3 FSRS stability (the item-memory rule, at the component). No draws.
-G9 = 1  # release base (D0005); world default since row 404 (D0026); 0 = off
+# activation (Pavlik & Anderson 2005), 3 F3 FSRS stability (2 and 3 since removed), 5 M1 multiplicative
+# stability (D0062). No draws.
+G9 = 5  # release base: M1 (D0063); F1 (1) from D0005 to D0063; world default since row 404 (D0026); 0 = off
 G9_T1, G9_AS, G9_AR = 1.7435547991921907, 1.0, 19.95272917004801  # F1: Roediger & Karpicke 2006 Exp 2; G9_T1 the base's (D0006, D0026), rule's 3.4871
-G9_A, G9_C, G9_TAU, G9_S, G9_H = 0.177, 0.217, -0.704, 0.255, 0.025  # F2: Pavlik & Anderson 2005
-G9_EV_S, G9_NMAX = 15.0, 24  # F2: seconds per event (judgement); presentations kept (approximation)
+# F2's own constants (a, c, tau, s, h, presentations kept) went with F2's code; diag/g9_memory.py holds them
+G9_EV_S = 15.0  # seconds of psychological time per event (judgement); read by _g9_tick
+# G9_GFIX (D0060; on in the release base, D0063): the component decay above multiplies theta, which holds G x ret, while the
+# level's own loss already lowers ret, so the labile part decays twice (g9_memory.py's 'small double count'; on the
+# release base G x ret reached .59 against a theta gain of .26 by day 180). 1: the decay also multiplies G by the factor
+# it applies to theta, so theta - G x ret (the durable part) and G x ret stay consistent. No draws.
+G9_GFIX = 1  # release base (D0063); 0 = the double count, as from D0005 to D0063
+# G9 5, M1 multiplicative stability (D0062; the release form since D0063; F1 is G9 1): m, the stability gain of a success at
+# R = e^-1 (judgement, from B2's closed form), and S1, the stability in days set by the first success (FITTED to
+# P13_summer_loss on spent seeds with G9_GFIX 1; 20, 30, 45 and 90 tried, D0062; refitted jointly with the practice
+# constants to 33.6053, D0064; 30.0 from D0063 to D0064).
+G9_M1_M, G9_M1_S1 = 5.0, 33.6053
 # G9 F1 time scale and reading (diag/g9_f1_timescale.py, row 58; NOT REGISTERED, 0/False = off = F1 as committed)
 G9_F1_BLOCK = 0  # (a) events per R&K 5-minute period for an attempt or restudy pass (0: one event is one period)
 G9_F1_SESS = 4  # release base (D0005, D0026). (b) events per learner, component and day that add storage (0: no cap)
@@ -1006,9 +1056,9 @@ G9_R102 = 1  # release base (D0006); world default since row 404 (D0026); 0 = of
 G9_R102_AR, G9_R102_AS = 159.62183336038407, 0.0625  # G9_R102_AS: release base (D0006, D0026); was 0.5
 # Row 101 (diag/row101_disc_fit.py; NOT REGISTERED; 0 = off = SIM_MAX and DISC_G above). On (1): similarity U(0,
 # R101_SIM_MAX), discrimination growth R101_DISC_G per uncued choice: a CALIBRATION on spent seeds to B5 (Taylor & Rohrer
-# 2010, d 1.21) on the H1 + row 102 base: B5 g +.156 -> +.887 (z -2.22 -> -.67), no target away, BUT IL1_d1
-# .382 -> 1.568 (band .20-.70) and B6_novice PASS -> FAIL. LEAVE OFF: B5 and IL1_d1 conflict on these constants (every
-# setting read that raises B5 puts IL1_d1 above its band; fix-queue row 227). SIM_MAX 2.0 is the top of its range.
+# 2010, d 1.21) on the H1 + row 102 base: B5 g [sealed] -> [sealed] (z [sealed] -> [sealed]), no target away, BUT IL1_d1
+# [sealed] -> [sealed] (band [sealed]-[sealed]) and B6_novice PASS -> FAIL. LEAVE OFF: B5 and IL1_d1 conflict on these constants (every
+# setting read that raises B5 puts IL1_d1 above its band; fix-queue row 227). SIM_MAX [sealed] is the top of its range.
 R101 = 0
 R101_SIM_MAX, R101_DISC_G = 2.0, 1.28
 # Rows 55 (diag/vbc_55_57.py; NOT REGISTERED, 0 = off = HEAD): a worked example. 1: an assisted short attempt's gain
@@ -1118,6 +1168,12 @@ AE_AUT, AE_AUT_W, AE_AUT_SCALE = 0, 0.12, 1.0
 AE_SD_REF = 0.79
 EXPLAIN_GOAL_SCALE, EXPLAIN_PROB, EXPLAIN_RATE, EXPLAIN_PAP_W = 1.0, 0, 0.516, 0.438
 EXPLAIN_LOG = 0
+# QUIT_LOG 1 (diagnostics; draws nothing): the log gains a boolean column `quit`, True on a failed attempt whose quit
+#   draw (quit_chance) ended the domain's sitting while planned slots remained. A sitting's last attempt that is not a
+#   quit ended because the day's planned slots ran out (a forced end, the school-day budget), including a failed last
+#   slot whose quit draw fired: the sitting was ending anyway. Every attempt logged outside school_day's sitting loop is
+#   False. Off, the log has no such column.
+QUIT_LOG = 0
 # Defect fixes (12 Nov 2026; a working note not in this repository fix-queue rows 8-11; evaluator/HOLES.md and
 # evaluator/workarounds.py, whose tests are their acceptance tests). Each is off by default (a module switch at 0, or a
 # keyword at its default) and every result is then byte-identical to the code before (traces/ablation_switch_tests.py;
@@ -1440,7 +1496,7 @@ def build(seed: int = 0) -> World:
                  week_correct=np.zeros((n, N_DOMAINS)), week_n=np.zeros((n, N_DOMAINS)),
                  log={k: [] for k in ("learner", "day", "item", "comp", "hyper", "domain", "correct", "assist",
                                       "rt", "help", "route", "miserr", "miserr_elim", "behav", "guess", "ask")
-                      + (("frag",) if FRAG else ()) + (("opt",) if MISVAR else ())})
+                      + (("frag",) if FRAG else ()) + (("opt",) if MISVAR else ()) + (("quit",) if QUIT_LOG else ())})
     w.psi = psi
     w.last_prac = np.full((n, K), -1, np.int32)
     w.peak = theta.copy()
@@ -1544,6 +1600,13 @@ def build(seed: int = 0) -> World:
     w.r231_choice = np.zeros((n, K))  # row 231: each component's learned choice (read only under R231)
     w.sim = rng.uniform(0, R101_SIM_MAX if R101 else SIM_MAX, size=K)
     w.sim[PER_DOMAIN - 1::PER_DOMAIN] = 0.0
+    if IL_D1:  # the same draw, rescaled (R101 and IL_D1 are not combined)
+        assert not R101, "IL_D1 and R101 both rescale similarity"
+        if SIM_MAX > 0:  # SIM_MAX 0 (the no-discrimination rival) draws every similarity at 0: nothing to rescale
+            w.sim = w.sim * (D1_SIM_MAX / SIM_MAX)
+    w.il_prev_k = np.full(n, -1, np.int64)  # IL_D1 / IL_D2: each learner's last attempted component and its day
+    w.il_prev_cal = np.full(n, -999, np.int64)
+    w.d2_r = np.zeros((n, K))  # IL_D2: commonality per learner and component (read only under IL_D2)
     applied = ~w.item_mc & (item_comp >= 0) & (rng.random(n_items) < APPLY_SHARE)
     w.item_dist = np.where(applied, rng.uniform(0.1, 0.5, size=n_items), 0.0)
     w.item_level = np.where(item_comp < 0, -1, np.where(w.item_mc, 0, np.where(applied, 2, 1)))
@@ -2280,6 +2343,8 @@ def decay_to(w: World, cal: int):
         else:
             floor = np.maximum(w.theta0, FLOOR_FRAC * w.peak)
         above = used & (w.theta > floor)
+        if G9 and G9_GFIX and getattr(w, 'g9_G', None) is not None:
+            w.g9_G = np.where(above, w.g9_G * factor, w.g9_G)  # G9_GFIX: the labile part decays once (D0060)
         w.theta = np.where(above, floor + (w.theta - floor) * factor, w.theta)
     hf = FAM_HALF_X * w.half
     factor_f = (1 + t_prev / hf) / (1 + t_now / hf)
@@ -2489,9 +2554,26 @@ def ability(theta):
     return 1.6 * np.log(np.maximum(theta, 1e-3) / 0.6)
 
 
-def short_item(w: World, k: np.ndarray) -> np.ndarray:
-    """A practice item on each component in k: school-framed items only (v6c2)."""
-    return w.practice_items[k, (w.rng.random(len(k)) * w.practice_n[k]).astype(int)]
+def short_item(w: World, k: np.ndarray, idx=None) -> np.ndarray:
+    """A practice item on each component in k: school-framed items only (v6c2). With PRAC_SEL and the learners idx,
+    targeted to predicted success PRAC_P (see PRAC_SEL)."""
+    u = w.rng.random(len(k))
+    if not PRAC_SEL or idx is None:
+        return w.practice_items[k, (u * w.practice_n[k]).astype(int)]
+    if getattr(w, "prac_rng", None) is None:
+        w.prac_rng = np.random.default_rng([int(w.seed), 4121])
+    idx = np.asarray(idx)
+    a = ability(w.theta[idx, k])
+    if PRAC_SEL == 2:
+        cl = w.cls[idx]
+        a = (np.bincount(cl, weights=a) / np.maximum(np.bincount(cl), 1))[cl]
+    a = a + PRAC_NOISE * w.prac_rng.normal(size=len(k))
+    items = w.practice_items[k]
+    ok = np.arange(items.shape[1])[None, :] < w.practice_n[k][:, None]
+    dist = np.where(ok, np.abs(1 / (1 + np.exp(-(a[:, None] - w.delta_item[items]))) - PRAC_P), np.inf)
+    m = np.minimum(PRAC_M, w.practice_n[k])
+    near = np.argsort(dist, axis=1, kind="stable")
+    return items[np.arange(len(k)), near[np.arange(len(k)), (u * m).astype(int)]]
 
 
 def fires(w: World, i, k, item, frac):
@@ -2769,7 +2851,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         assist = np.zeros(n, bool)
     L = w.limit()
     is_short = k_short >= 0
-    item = np.where(is_short, short_item(w, np.maximum(k_short, 0)), composite_item(w, np.maximum(e_comp, 0)))
+    item = np.where(is_short, short_item(w, np.maximum(k_short, 0), idx), composite_item(w, np.maximum(e_comp, 0)))
     var = None
     if SPARSE_ITEMS:  # the logged variant (own stream); its base item carries format, memory, lure and noise
         var = np.where(is_short, sparse_variant(w, np.maximum(k_short, 0)), -1)
@@ -2830,7 +2912,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         if red is not None and R188_RED == 2:
             over = over + red
         eta = (item_eta_v(w, ability(level), item, var) - drop + mem + w.idio[idx, item] + ZETA * tau + v8e4_es(w, idx, d) - GAMMA_R * over
-               + 0.5 * assist + boost)
+               + 0.5 * assist + boost + (0.0 if ATT_ETA0_OBS else ATT_ETA0))
+        if IL_D2:
+            eta = eta + np.where(is_short, d2_eta(w, idx, k_c), 0.0)
         q = notice * respond(logistic_resp(eta), kn)
         return RSP.observed(q, mc, fam_f), over, q
 
@@ -2846,7 +2930,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         prop = HELP_PROP * np.exp(GOAL_SCALE * GOAL_SCALE_HSG * (HELP_MAP * g0[:, MAP] - HELP_PAV * g0[:, PAV]))
         if not hints:  # row 8: nobody asks (as HELP_PROP 0); the ask and peer draws are still made
             prop = np.zeros_like(prop)
-        ask = self_help & (w.rng.random(n) < np.minimum(1, prop / (1 + np.exp(-3 * (0.5 - ph))))) & (ph < 0.6)
+        ask = self_help & (w.rng.random(n) < np.minimum(1, prop / (1 + np.exp(-3 * (0.5 + ASK_DT - ph))))) & (ph < 0.6 + ASK_DT)
         to_peer = ask & is_short & (w.rng.random(n) < PEER_SHARE)
         support[ask & ~to_peer] = HINT
         if to_peer.any():
@@ -2891,6 +2975,12 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                     w.help_edges.append(np.column_stack([best, ai]))
     hinted = (support == HINT) | (support == HINT_AI)
     p, overload, q_rec = p_of(np.where(hinted, np.maximum(0, n_un - HINT_REMOVES), n_un), HINT_BOOST * hinted)
+    p_obs = (p_of(np.where(hinted, np.maximum(0, n_un - HINT_REMOVES), n_un), HINT_BOOST * hinted + ATT_ETA0)[0]
+             if ATT_ETA0_OBS else None)  # draw-free
+    p_diag = (p_of(np.where(hinted, np.maximum(0, n_un - HINT_REMOVES), n_un),
+                   HINT_BOOST * hinted + C4_ETA0 - (0.0 if ATT_ETA0_OBS else ATT_ETA0))[0]
+              if C4S_DIAG else None)  # draw-free
+    p_pre = p
     guess = ((v8e2_floor_tau(w, idx, d, tau) if V8E2 else tau) < -1.8) & (support != ANSWER_AI)
     if help_ok and d in TAUGHT:
         e_rg = v8e2_expectancy(w, idx, d, p0) if V8E2 else judged(w, idx, d, p0)  # no draws: the draw order is kept
@@ -2926,12 +3016,26 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         ch_c = 1 / (1 + np.exp(w.r231_choice[idx, k_c] - R231_C0))
         p_l = np.where(has_l, w.sim[kl] * ch_c, 0.0)
         p_r = np.where(has_r, w.sim[k_c] * ch_c, 0.0)
+    elif IL_D1:
+        p_l = np.where(has_l, w.sim[kl] / (1 + np.exp(w.discrim[idx, kl] - D1_C0)), 0.0)
+        p_r = np.where(has_r, w.sim[k_c] / (1 + np.exp(w.discrim[idx, k_c] - D1_C0)), 0.0)
     else:
         p_l = np.where(has_l, w.sim[kl] / (1 + np.exp(w.discrim[idx, kl])), 0.0)
         p_r = np.where(has_r, w.sim[k_c] / (1 + np.exp(w.discrim[idx, k_c])), 0.0)
     confused = w.rng.random(n) < 1 - (1 - p_l) * (1 - p_r)
     p = np.where(confused, RSP.floor(mc), p)
     inc = (R101_DISC_G if R101 else DISC_G) * (1 + DISC_ERR * confused)
+    if IL_D1 or IL_D2:  # draw-free: the learner's previous attempt today, then this one becomes it
+        prev_k, prev_today = w.il_prev_k[idx], w.il_prev_cal[idx] == cal
+        if IL_D1:  # juxtaposition: only a choice that follows a different component today trains discrimination
+            inc = D1_G * (1 + DISC_ERR * confused) * (prev_today & (prev_k >= 0) & (prev_k != k_c))
+        if IL_D2 and learn:  # a same-kind run builds the component's commonality
+            run_ = is_short & prev_today & (prev_k == k_c)
+            r0 = w.d2_r[idx[run_], k_c[run_]]
+            w.d2_r[idx[run_], k_c[run_]] = r0 + D2_G * (1 - r0)
+        if learn:
+            w.il_prev_k[idx] = np.where(is_short, k_c, -1)
+            w.il_prev_cal[idx] = cal
     if R231:  # learned only from a correct choice, by the known state before the attempt (no gain from a confusion)
         inc = np.where(confused, 0.0, R231_G * kn)
     if learn and not GUESS_NO_RETRIEVAL:  # with the switch the increments wait until gaming etc. are known (below)
@@ -2965,6 +3069,11 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         elif log:
             w.gap_obs_stats[0] += is_short.sum()
     y = (u_y < p_y) & ~miserr
+    if ATT_ETA0_OBS:  # where p was replaced (guess floor, answers given, confusion) the recorded p is that p
+        p_o = np.where(p != p_pre, p, p_obs)
+        y_obs = (u_y < p_o) & ~miserr
+    if C4S_DIAG:
+        y_diag = (u_y < np.where(p != p_pre, p, p_diag)) & ~miserr
     # row 226 (20 Nov 2026): miserr so far is the fragment's readout alone; option elimination (USE_ELIM: `pick`, and
     # FRAG's `land`) sets entries below, never on one the readout set, so miserr & ~mis_read is the elimination share
     # (logged as `miserr_elim`; the misconception count is miserr & ~miserr_elim). A copy: draw-free, read only by the log.
@@ -3002,6 +3111,10 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         on, careless, harvest, protest = on & free, careless & free, harvest & free, protest & free
         behav = np.select([on, careless, harvest, protest], [1, 2, 3, 4], 0).astype(np.int8)
         y = y & (behav == 0)
+        if ATT_ETA0_OBS:
+            y_obs = y_obs & (behav == 0)
+        if C4S_DIAG:
+            y_diag = y_diag & (behav == 0)
         guess = guess | on | harvest | protest  # no learning, no memory update from these
         frag = frag & ~(on | harvest | protest)  # not effortful: not fragmentary (c4e)
         if learn:
@@ -3155,17 +3268,24 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             keep = keep & ~assist
             update_stability(w, idx[st_], item[st_], None, np.zeros(int(st_.sum())), cal, study=True)
         update_stability(w, idx[keep], item[keep], y[keep], p[keep], cal, feedback=bool(R18_FB))
+    if ATT_ETA0_OBS:
+        y_obs = y_obs & ~miserr
+        w.att_y_obs = y_obs
+    if C4S_DIAG:
+        y_diag = y_diag & ~miserr
     if log:
         logged, it_dt = item, np.int16
         if SPARSE_ITEMS:  # variant ids, then composites shifted after them (logged_items)
             logged, it_dt = np.where(is_short, var, item + K * (SPARSE_V - ITEMS_PER_COMP)), np.int32
         for key, val, dt in (("learner", idx, np.int16), ("day", np.full(n, w.day), np.int16), ("item", logged, it_dt),
                              ("comp", k_short, np.int8), ("hyper", e_comp, np.int8), ("domain", np.full(n, d), np.int8),
-                             ("correct", y, np.bool_), ("assist", assist, np.bool_), ("rt", rt, np.float32),
+                             ("correct", y_obs if ATT_ETA0_OBS else y, np.bool_), ("assist", assist, np.bool_), ("rt", rt, np.float32),
                              ("help", help_code, np.int8), ("route", route, np.bool_), ("miserr", miserr, np.bool_),
                              ("miserr_elim", miserr & ~mis_read, np.bool_), ("behav", behav, np.int8), ("guess", guess, np.bool_),
                              ("ask", ask_to, np.int8)):
             w.log[key].append(np.asarray(val).astype(dt))
+        if C4S_DIAG:
+            w.log.setdefault("correct_diag", []).append(np.asarray(y_diag, dtype=np.bool_))
         if WD_CLOCK:  # row 401: the attempt's start on the clock
             w.log["sec"].append(np.asarray(w.wd_t[idx], dtype=np.float64).copy())
         if "frag" in w.log:  # c4e: FRAG worlds only
@@ -3174,6 +3294,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             w.log["sit"].append(w.sit_now[idx].copy())
         if "opt" in w.log:  # c4m: MISVAR worlds only; 0 for every answer but a misconception error on a trap MC item
             w.log["opt"].append(np.where(miserr & is_short & mc & w.item_trap[item], land_on, 0).astype(np.int8))
+        if "quit" in w.log:  # QUIT_LOG worlds only; school_day's sitting loop sets a quit on this chunk
+            w.log["quit"].append(np.zeros(n, np.bool_))
     if WD_CLOCK:  # row 401: the attempt took rt (drawn above: no new draw), then WD_GAP_S to the next
         w.wd_t[idx] = np.minimum(w.wd_t[idx] + rt + WD_GAP_S, WD_DAY_MAX)
     w.week_correct[idx, d] += y
@@ -3190,7 +3312,7 @@ def choose(w: World, idx, d, newest_share=None, composite_share=None):
     newest = w.rng.random(n) < newest_share
     q = np.where(newest, q_cur, w.rng.integers(0, q_cur + 1, size=n))
     k_short = comp(d, 0) + q
-    avail = [e for e, (dd, comps) in enumerate(w.hyper) if dd == d and max(comps) <= comp(d, q_cur)]
+    avail = [e for e, (dd, comps) in enumerate(w.hyper) if dd == d and max(comps) < comp(d, q_cur) + (not COMP_READY)]
     e_comp = np.full(n, -1)
     if avail:
         use = w.rng.random(n) < composite_share
@@ -3315,11 +3437,15 @@ def school_day(w: World, extra=None):
                 tau_s = tau[idx] - STAMINA / 10.0 * (slot - np.where(second, n0[idx], 0))
             else:
                 tau_s = tau[idx] - 0.05 * slot
+            q_at = len(w.log["quit"]) if "quit" in w.log else -1
             y = attempt(w, idx, d, k_short, e_comp, tau=tau_s, support=sup)
             np.add.at(w.opt_correct, idx[(slot >= own[idx]) & y], 1)
             failed = idx[~y]
-            stopped[failed[w.rng.random(len(failed)) < (quit_chance(w, failed, d, slot=slot) if QUIT_CURVE
-                                                        else quit_chance(w, failed, d))]] = True
+            quits = w.rng.random(len(failed)) < (quit_chance(w, failed, d, slot=slot) if QUIT_CURVE
+                                                 else quit_chance(w, failed, d))
+            stopped[failed[quits]] = True
+            if q_at >= 0 and len(w.log["quit"]) == q_at + 1:  # QUIT_LOG: a quit with planned slots left (no draw)
+                w.log["quit"][q_at][np.flatnonzero(~y)[quits & (count[failed] > slot + 1)]] = True
             acc_today[idx, d] += y
             n_today[idx, d] += 1
         if SIT_SCHED:
@@ -4006,6 +4132,8 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     if OBS_2PL:
         core = a_it * core
     eta = core + ZETA * tau + noise
+    if IL_D2:
+        eta = eta + d2_eta_grid(w, k)
     if OCC_SD:  # the sitting's occasion state: own stream per learner, day and domain
         oc = calendar(w.day) if occ_cal is None else occ_cal
         eta = eta + OCC_SD * np.random.default_rng([int(w.seed), 9971, int(oc), int(d)]).standard_normal(n)[:, None]
@@ -4025,6 +4153,11 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
             ch_k = 1 / (1 + np.exp(np.take_along_axis(w.r231_choice, k, 1) - R231_C0))
             p_l = np.where((pos > 0) & in_pool[kl], w.sim[kl] * ch_k, 0.0)
             p_r = np.where((pos < PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)], w.sim[k] * ch_k, 0.0)
+        elif IL_D1:
+            p_l = np.where((pos > 0) & in_pool[kl],
+                           w.sim[kl] / (1 + np.exp(np.take_along_axis(w.discrim, kl, 1) - D1_C0)), 0.0)
+            p_r = np.where((pos < PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)],
+                           w.sim[k] / (1 + np.exp(np.take_along_axis(w.discrim, k, 1) - D1_C0)), 0.0)
         else:
             p_l = np.where((pos > 0) & in_pool[kl], w.sim[kl] / (1 + np.exp(np.take_along_axis(w.discrim, kl, 1))), 0.0)
             p_r = np.where((pos < PER_DOMAIN - 1) & in_pool[np.minimum(k + 1, K)],
@@ -4033,6 +4166,26 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
         p = np.where(confused, RSP.floor(fmt == "mc", options), p)
     y = w.rng.random((n, n_items)) < p
     return (y, k) if raw else y.mean(1)
+
+
+def d2_dissim(w: World, k):
+    """IL_D2: 1 - the component's larger neighbour similarity, on [0, 1]."""
+    k = np.asarray(k)
+    pos = k % PER_DOMAIN
+    top = D1_SIM_MAX if IL_D1 else (R101_SIM_MAX if R101 else SIM_MAX)
+    s_l = np.where(pos > 0, w.sim[np.maximum(k - 1, 0)], 0.0)
+    s_r = np.where(pos < PER_DOMAIN - 1, w.sim[np.minimum(k, K - 1)], 0.0)
+    return 1 - np.maximum(s_l, s_r) / top
+
+
+def d2_eta(w: World, idx, k):
+    """IL_D2: commonality's execution term for learners idx on components k (same length)."""
+    return D2_B * w.d2_r[idx, k] * d2_dissim(w, k)
+
+
+def d2_eta_grid(w: World, k):
+    """IL_D2 on a test grid k (n x items)."""
+    return D2_B * np.take_along_axis(w.d2_r, k, 1) * d2_dissim(w, k)
 
 
 def case_lesson(w: World, idx, k: int, kind: str):
@@ -4413,6 +4566,40 @@ def _g9_f1_scale(w, i, k, kind, R, cal):
 
 
 _G9_FORMS[1] = {'init': _g9_f1_init, 'ret': _g9_f1_ret, 'event': _g9_f1_event}
+
+
+# M1: multiplicative stability (G9 5; D0062). Per learner and component, ret(t) = exp(-(t - t_ev) / S). The first
+# successful retrieval sets S = max(S, G9_M1_S1); a later success multiplies S by 1 + (m - 1)(1 - R) / (1 - e^-1), R the
+# trace's ret at the event, so a review at full retrievability adds nothing and one at R = e^-1 multiplies S by m; a
+# failure followed by the answer, a lesson or a restudy pass (kinds 0, 2, 3) adds F1's study storage,
+# S = S0 + G9_T1 x G9_R102_AS x (1 - R), S0 = S once the trace has an event, else G9_T1. Every event sets ret to 1.
+# Repeated (learner, component) pairs inside one call take the last assignment (attempt()'s np.add.at case).
+def _g9_m1_init(w):
+    sh = w.theta.shape
+    w.g9_S, w.g9_tev = np.full(sh, G9_T1), np.zeros(sh)
+    w.g9_seen, w.g9_succ = np.zeros(sh, bool), np.zeros(sh, bool)
+
+
+def _g9_m1_ret(w, i, k, cal):
+    return np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(w.g9_S[i, k], 1e-9))
+
+
+def _g9_m1_event(w, i, k, kind, R, cal):
+    kind = np.broadcast_to(np.asarray(kind), (len(i),))
+    seen, S = w.g9_seen[i, k], w.g9_S[i, k]
+    Rt = np.where(seen, np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(S, 1e-9)), 0.0)
+    sinc = 1 + (G9_M1_M - 1) * (1 - Rt) / (1 - np.exp(-1.0))
+    succ = kind == 1
+    first = succ & ~w.g9_succ[i, k]
+    study = np.where(seen, S, G9_T1) + G9_T1 * G9_R102_AS * (1 - Rt)
+    w.g9_S[i, k] = np.where(first, np.maximum(S, G9_M1_S1), np.where(succ, S * sinc, study))
+    w.g9_succ[i, k] = w.g9_succ[i, k] | succ
+    w.g9_seen[i, k] = True
+    w.g9_tev[i, k] = cal
+    return np.ones(len(i))
+
+
+_G9_FORMS[5] = {'init': _g9_m1_init, 'ret': _g9_m1_ret, 'event': _g9_m1_event}
 
 
 

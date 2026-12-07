@@ -47,7 +47,7 @@ ARM 1, QUIT_CURVE 2. The pass rule is diag/v1_quit_curve.py's, with REL in place
      with its direction.
 
 ARM 2, FAM_HALF_X 1. The pass rule is diag/row262_fam_half.py's, with REL in place of world defaults:
-  P0 EXPRESSES. FAM_HALF_X == 1.0 asserted per job; on seed 0 at least one of LA_diff, LB_ratio, H1_bottom,
+  P0 EXPRESSES. FAM_HALF_X == [sealed] asserted per job; on seed 0 at least one of LA_diff, LB_ratio, H1_bottom,
      P8_pre_post, G3_value differs from base. Else INERT, stop.
   VERDICT. As arm 1's VERDICTS (same bands, same seeds, EDGE labelled and counting). A flip either way is a flip; an
      IN -> OUT flip is reported as a HARM and OUT -> IN as a GAIN, with direction.

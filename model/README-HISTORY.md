@@ -103,15 +103,15 @@ P5_item_repeat, IL1_d1): delta = mean over seeds of (null - base); SE = per_seed
 **DEPENDS** when |delta| > 2 SE, else **holds**; a failed run or NaN is DEPENDS. Output
 traces/untested_spread/chunking.json (traces/untested_spread.py, chunking added to its null list). Then flight.yaml
 carries `untested-chunking` (fly_flagged on flight 1, a flagged_uncertainties entry, decision) and the item
-moves TRIAGED -> APPLIED. Priors: P(DEPENDS) LF_rt .35 (the chunked route answers at RT_CHUNK), LC_rho .10,
-P5_item_repeat .20, IL1_d1 .10; P(at least one DEPENDS) .50.
+moves TRIAGED -> APPLIED. Priors: P(DEPENDS) LF_rt [sealed] (the chunked route answers at RT_CHUNK), LC_rho [sealed],
+P5_item_repeat [sealed], IL1_d1 [sealed]; P(at least one DEPENDS) [sealed].
 
 **2. Spurt-size trace (the audit's open level-3 check).** traces/chunk_spurt_trace.py, seed 0, N = 1,500, base
 defaults: on P10's own events and windows it measures n (composite attempts per 10-day window), the route share before
 and after (dr = mean r_a - r_b), the chunked-minus-worked accuracy gap g (pooled over both windows), and the remainder
 spurt - dr g. Verdict strings (several may apply): **G SMALLER THAN ASSUMED** if g <= .25; **ROUTE SHARE MOVES LESS
 THAN CLOSED FORM** if dr < .5 x .03(n_bar + 1); **NEITHER: SIZE UNEXPLAINED** if neither (a level-3 finding to report);
-**ROUTE TERM DOES NOT CARRY THE SPURT** if |spurt - dr g| > .005. The trace's P10_spurt is compared with the base run's
+**ROUTE TERM DOES NOT CARRY THE SPURT** if |spurt - dr g| > [sealed]. The trace's P10_spurt is compared with the base run's
 seed 0 value; if they differ, the trace's world is not patterns.py's and the result is labelled NOT COMPARABLE. Priors:
 G SMALLER .60 (a new route starts at PROF0 = .60 of the components' level); ROUTE SHARE SHORT .40; NEITHER .15;
 ROUTE TERM DOES NOT CARRY .30. Whatever it reads, it changes no verdict on P10 (hazy, report-only) and licenses no
@@ -120,11 +120,11 @@ tuning; it closes or reopens the audit's level-3 note.
 Compute: one local core (four runs of about 10-13 min plus the trace); no rented machine.
 
 **Result (6 Nov, 14:58 UTC; code at an earlier commit).** Runs took about 4 min each (0.3 core-hours in all).
-1. *Spread:* every proxy **holds**. LF_rt +.006 (z +.4), LC_rho +.000 (z .0), P5_item_repeat +.000 (z +.2), IL1_d1
+[sealed] *Spread:* every proxy **holds**. LF_rt [sealed] (z [sealed]), LC_rho [sealed] (z [sealed]), P5_item_repeat [sealed] (z [sealed]), IL1_d1
    +.027 (z +.3); the null has no formation events (P10 NaN), and the base reproduces base-f1's seed-0 P10_spurt
    .012537 exactly. Prior P(any DEPENDS) was .50. flight.yaml revision 7 carries `untested-chunking`; item
    chunking-isolation -> APPLIED; flight 1's blockers 11 -> 9 (`flight_readiness.py`).
-2. *Trace:* **NOT COMPARABLE** by the rule (the trace's P10_spurt .0153 against the base's .0125: its loop draws
+[sealed] *Trace:* **NOT COMPARABLE** by the rule (the trace's P10_spurt [sealed] against the base's [sealed]: its loop draws
    differently from patterns.py's), so it is read only as a description of the mechanism. Verdict strings **G
    SMALLER THAN ASSUMED; ROUTE TERM DOES NOT CARRY THE SPURT**. Over 2,889 events (n_bar 7.5 attempts per window) the
    route share rises .353 -> .600 (dr .247), as the closed form says (.255): takeover arithmetic is right. But the
@@ -1546,21 +1546,21 @@ so the main gain from more seeds is a stable base SD (9 df against 4).
 
 **Came back** (out/discrimination-v2/result.json; staged as `discriminating_staged` in targets.yaml, and
 `target_registry.py --summary` prints the funnel with it). 7 of 44 held-out values change:
-- **yes -> no:** G2_partial and P1_gain_1101b. G2_partial's largest move is no_goals +2.7, down from 1 ablation
-  on 2 Nov. P1_gain_1101b's largest move is 1.9. On 2 Nov it was moved by no_goals, no_attribution and no_peers;
+- **yes -> no:** G2_partial and P1_gain_1101b. G2_partial's largest move is no_goals [sealed], down from 1 ablation
+  on 2 Nov. P1_gain_1101b's largest move is [sealed]. On 2 Nov it was moved by no_goals, no_attribution and no_peers;
   today all three read about 1.8-2.0 SD, which is reliable by paired t but under 3 SD.
-- **no -> yes:** G4_wa. no_goals moves it by -3.4, a borderline result.
+- **no -> yes:** G4_wa. no_goals moves it by [sealed], a borderline result.
 - **unspecified -> yes:** the four IAFM keys. They are moved by no_peers (theta -10.2, delta +8.1) and no_familiarity
   (theta -4.2, delta -6.5). The _below_mastery and _positive keys are the same numbers as theta and delta.
-- The 13 other "no" keys stay "no" at adequate power: none comes near. The largest |z| is 2.0 (AT1_d), and most
+- The 13 other "no" keys stay "no" at adequate power: none comes near. The largest |z| is [sealed] (AT1_d), and most
   are below 1.7.
-- Coupling split: `no_anchor_encoding` moves no held-out key (its largest move is P4_expert -2.3).
-  `no_growth_coupling` moves D1_interactivity, KPg_gap, LF_rt, NWa_r and P4_expert, the same keys as the old .05 arm.
-  The exception is P8_pre_post, which drops to -2.7. No value changes because of the split.
-- Borderline moves (|z| 3-3.6), where a single ablation decides "yes": G4_map, G4_wa and IL1_d1.
+- Coupling split: `no_anchor_encoding` moves no held-out key (its largest move is P4_expert [sealed]).
+  `no_growth_coupling` moves D1_interactivity, KPg_gap, LF_rt, NWa_r and P4_expert, the same keys as the old [sealed] arm.
+  The exception is P8_pre_post, which drops to [sealed]. No value changes because of the split.
+- Borderline moves (|z| 3-[sealed]), where a single ablation decides "yes": G4_map, G4_wa and IL1_d1.
 
 **Funnel.** The live headline is unchanged at 4 age-matched -> 4 discriminating. Counted and credited at any age:
-26 -> 25. With the staged age matches also adopted: 21 -> 14 discriminating (was 15; P1_gain_1101b drops out), and the
+26 -> [sealed] With the staged age matches also adopted: 21 -> 14 discriminating (was 15; P1_gain_1101b drops out), and the
 test-capable set loses P1_gain_1101b.
 
 ## AT4_r single-mechanism test with a reverse-causation rival (rival_attribution_rc.py, 11 Nov 2026; FROZEN, not run)
@@ -1581,7 +1581,7 @@ rows only, reproduce AT4_r as well?
 **Came back (floor and checks only; spent seeds 20-27; out/rival-attribution-rc/floor.json).** Identity checks pass
 (mindset inert under MS_W 0 and the bundle; hooks read-only). FL1 passes: a planted trait at r .180 lands in band at
 10 seeds every time, a null trait (r -.024) falls below it every time. FL2: static formations (R1 H inf, R2) cannot
-reach r .195 (max .100); updating formations reach it at loading about .2, where the AT4_r statistic matches the
+reach r [sealed] (max [sealed]); updating formations reach it at loading about [sealed], where the AT4_r statistic matches the
 forward plant (paired z -0.1 to +0.9). Entry association, achievement-predicted mindset change and the prior-controlled
 prospective correlation are none of them clean direction signatures; an intervention on mindset is.
 Cross-family review (reviews/2026-11-11-adversary-rival-attribution-rc.md) and five freeze passes

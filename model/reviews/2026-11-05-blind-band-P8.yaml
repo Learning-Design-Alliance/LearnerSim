@@ -1,5 +1,5 @@
-# Blind band re-derivation for P8_pre_post (PLAYBOOK 4.4: band from the source, by an agent who has read no model value).
-# Read: PLAYBOOK 4.4; P8_pre_post's clause text, source and band lines in targets.yaml; HARNESS_P8REL in patterns.py
+# Blind band re-derivation for P8_pre_post (PLAYBOOK sealed: band from the source, by an agent who has read no model value).
+# Read: PLAYBOOK sealed; P8_pre_post's clause text, source and band lines in targets.yaml; HARNESS_P8REL in patterns.py
 # (code and comment only); the source PDF. Not read: traces/, out/, reviews/ (other files), STATUS.md, any scorer.
 # Note: P8_pre_post is graded, so `--grade-worklist --blind` (98 ungraded keys) does not list it; its clause text
 # ("fall-spring maths correlation in [0.85, 0.89]") was read from its `text:` line in targets.yaml.
@@ -9,7 +9,7 @@ graded_by: claude/unspecified (blind subagent, an earlier session)
 graded_at: 2026-11-05
 blind: true
 band: [0.872, 0.922]
-scale: disattenuated (latent; for P8_pre_post_dis under HARNESS_P8REL=1). The observed-scale band stays [0.85, 0.89],
+scale: disattenuated (latent; for P8_pre_post_dis under HARNESS_P8REL=1). The observed-scale band stays [sealed, sealed],
   for the uncorrected P8_pre_post.
 basis: >-
   Source: Math fall-spring "test-retest with alternate forms" Pearson r of RIT scores, grades 3-8, 2024-25:

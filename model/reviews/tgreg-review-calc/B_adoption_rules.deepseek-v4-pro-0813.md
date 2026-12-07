@@ -6,16 +6,16 @@ Findings, in severity order.
 Property 6. Draft section 6 says the band verdict reads “the source’s **live band**”, but the same section ends: “The **adopted view applies at that run** only for items not held”. For several age-run targets those two bands differ.
 
 Evidence:
-- `B1_test`: live `[0.05, 0.30]`; staged age-match `[0.20, 0.43]` in `targets-extract.yaml`.
-- `AT5_d`: live `[-0.02, 0.15]`; re-derived `[0.02, 0.14]`.
-- `TG_routine`: live `[-0.08, 0.08]`; staged/restated `[-0.33, -0.08]`.
+- `B1_test`: live `[[sealed], [sealed]]`; staged age-match `[[sealed], [sealed]]` in `targets-extract.yaml`.
+- `AT5_d`: live `[[sealed], [sealed]]`; re-derived `[[sealed], [sealed]]`.
+- `TG_routine`: live `[[sealed], [sealed]]`; staged/restated `[[sealed], [sealed]]`.
 
-Case: a `B1_test` pooled mean of `0.18` is IN BAND under the live band, but OUT under the adopted band. The verdict string is not deterministic as written.
+Case: a `B1_test` pooled mean of `[sealed]` is IN BAND under the live band, but OUT under the adopted band. The verdict string is not deterministic as written.
 
 Fix one line: “Age-run band verdicts always read the live band in `targets.yaml`; adopted bands are used only for the adoption view, not age-run verdicts” (or state the opposite explicitly).
 
 ### 2. Age-run outputs can reach held-item decisions
-Property 7. `IL1_d1` and `N2_bottom` are both HELD in section 4, and both are age-run targets in `age_runs.py` `AGE_SPEC`. The counted run produces their age-run values. Nothing freezes the held decisions before those values exist, and nothing forbids David or the review from reading them when deciding whether to accept the held items.
+Property [sealed] `IL1_d1` and `N2_bottom` are both HELD in section 4, and both are age-run targets in `age_runs.py` `AGE_SPEC`. The counted run produces their age-run values. Nothing freezes the held decisions before those values exist, and nothing forbids David or the review from reading them when deciding whether to accept the held items.
 
 Evidence: draft section 6 says no calibration or tuning is re-read, but does not quarantine age-run values from the HELD decisions. A decision such as “accept IL1_d1’s on-age study” could be made after cycle 1 prints its fit row.
 
@@ -38,8 +38,8 @@ Fix one line: add `clauses: [{id: size, band: [0, 0.11]}]` under `respecificatio
 ### 4. P1 widened bands do not cover the corpora they were computed from
 Property 4. Arithmetic is correct, but coverage is not.
 
-- `P1_gain_1101b`: estimate `0.0625`; stratum half-width `(0.0655 - 0.0598)/2 = 0.00285`; between-corpus SD `0.01198`; max is `0.01198`; interval `[0.05052, 0.07448]`, rounded outward to `[0.05, 0.075]`. The extract says the XES3G5M primary estimate lies outside.
-- `P1_share_1101b`: estimate `1.000`; SD `0.03555`; interval `[0.96445, 1.03555]`, rounded outward to `[0.96, 1.04]`. The extract says XES3G5M primary `0.947` lies outside.
+- `P1_gain_1101b`: estimate `[sealed]`; stratum half-width `([sealed] - [sealed])/2 = [sealed]`; between-corpus SD `0.01198`; max is `0.01198`; interval `[0.05052, 0.07448]`, rounded outward to `[0.05, 0.075]`. The extract says the XES3G5M primary estimate lies outside.
+- `P1_share_1101b`: estimate `[sealed]`; SD `[sealed]`; interval `[[sealed], [sealed]]`, rounded outward to `[0.96, 1.04]`. The extract says XES3G5M primary `0.947` lies outside.
 
 The rule is labelled a between-setting spread but excludes one of the three settings it was computed from.
 
@@ -47,8 +47,8 @@ Fix one line: use at least the observed max deviation or two SDs across corpora 
 
 ## MAJOR
 
-### 5. TG_routine reliability range is unsupported and applied to the staged band
-Property 5. Draft section 4 says TG_routine’s live reliability range is `[.59, .73]`, a Spearman-Brown projection from off-age undergraduate KR-20s. But the source-side extract for `TG_routine` shows `uncertainty_reliability_range: null`. No derivation or printed source coefficient appears. `target_uncertainty.record` widens whatever band it selects with `R.widened_band`; in staged mode it would apply any such range to the staged band `[-0.33, -0.08]`. That is not defensible as written.
+### [sealed] TG_routine reliability range is unsupported and applied to the staged band
+Property [sealed] Draft section 4 says TG_routine’s live reliability range is `[[sealed], [sealed]]`, a Spearman-Brown projection from off-age undergraduate KR-20s. But the source-side extract for `TG_routine` shows `uncertainty_reliability_range: null`. No derivation or printed source coefficient appears. `target_uncertainty.record` widens whatever band it selects with `R.widened_band`; in staged mode it would apply any such range to the staged band `[-0.33, -0.08]`. That is not defensible as written.
 
 Fix one line: put the reliability range and its derivation in the source record, or set it to `null` for TG_routine.
 
@@ -59,8 +59,8 @@ Fix one line: make the counted age-run output directory read-only for calibratio
 
 ## MINOR
 
-### 7. P1_share printed interval mismatch
-Property 4. `P1_share_1101b` `printed:` says `[0.989, 1.010]`, but `bands_as_printed.size` says `[0.988, 1.01]`. The half-width is unaffected because the between-corpus SD dominates, but the record is inconsistent.
+### [sealed] P1_share printed interval mismatch
+Property [sealed] `P1_share_1101b` `printed:` says `[[sealed], [sealed]]`, but `bands_as_printed.size` says `[[sealed], [sealed]]`. The half-width is unaffected because the between-corpus SD dominates, but the record is inconsistent.
 
 Fix one line: make `bands_as_printed` lower equal `0.989`.
 

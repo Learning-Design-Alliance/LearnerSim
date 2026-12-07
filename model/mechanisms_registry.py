@@ -30,7 +30,10 @@ Each mechanism entry carries `certainty:` with
                                                not the certainty rung, an isolated or subsystem rung above none without
                                                isolation.harness exists, a harness outside exists | planned | none, or
                                                an isolation block or bus inputs that differ from out/ledger/subsystems.json
-                                               (python3 subsystems.py --export, then --write-yaml); an
+                                               (python3 subsystems.py --export, then --write-yaml; without
+                                               the private band file a block resting on held-out statistics'
+                                               ablation z is SEALED and its block_without_held_out is checked,
+                                               D0069); an
                                                isolation.rung_evidence entry whose rung, evidence or target_row differ
                                                from the record, or a rung judged against a provisional or
                                                diagnostic row and not marked provisional: true, or marked so when the
@@ -76,11 +79,12 @@ LEGACY_BASIS = "STATUS.md pattern table (base-s2, seeds 0-4; carried = passes >=
 FLAGS = HERE / "reviews" / "mapping-fill" / "FLAGS.yaml"
 # Passes voided by a decision after pattern-status.json was frozen: the frozen table still reads the pattern carried, but
 # the band it was carried under is withdrawn, so the target counts as a miss at the level the decision names.
-VOIDED_PASSES = {
-    "AT4_r": ("target", "passed only under the retired band [.05, .20]; staged band [.16, .23] is a cross-sectional "
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+VOIDED_PASSES = _SB.restore("model/mechanisms_registry.py:VOIDED_PASSES", {
+    "AT4_r": ("target", "passed only under the retired band [N, N]; staged band [N, N] is a cross-sectional "
                         "level r, harness a 2-year prior-independent forward accumulation ("
                         "out/audit/at4r-miss-audit-2026-11-12.md); comparison voided"),
-}
+})
 ITEMS = HERE / "out" / "ledger" / "items.ndjson"
 DECISIONS = layout.repo(HERE) / "decisions"   # the decision log: one D-record per file (decisions/README.md)
 RESTATED = {"an earlier decision", "a literature note"}   # pointers the move restated: what they named is not here (D0019)
@@ -118,12 +122,12 @@ PERFORMANCE = {
     # staged for the next registration: iAFM fitted to logged first attempts
     "IAFM_theta", "IAFM_theta_below_mastery", "IAFM_delta", "IAFM_delta_positive",
 }
-STATE = {
-    "AT1_d": ("weighted-average", "mean over the learner's sampled attributions (fixed weights 2 / 1 / .5)"),
+STATE = _SB.restore("model/mechanisms_registry.py:STATE", {
+    "AT1_d": ("weighted-average", "mean over the learner's sampled attributions (fixed weights 2 / 1 / N)"),
     "AT3_beta": ("unspecified", "one domain-level latent per learner; no component aggregation"),
     "V8E_stab_value": ("unspecified", "one domain-level latent per learner; no component aggregation"),
     "P2-SC": ("unspecified", "one domain-level latent per learner; no component aggregation"),
-}
+})
 
 # The model's mastery readouts and the aggregation each uses (a definition, not a result; PLAYBOOK §5b, "An aggregate
 # criterion is a claim definition, not a model result"). Lines in world.py as of 4 Nov 2026.
@@ -221,8 +225,9 @@ def moved_by(ablation, T):
         p = HERE / ablation
         keys = set()
         for line in p.read_text().splitlines():
-            m = re.match(r"\s+(\S+)\s+\S+ -> \S+ \(([\d.]+) SD\)", line)
-            if m and float(m.group(2)) >= 3:
+            m = re.match(r"\s+(\S+)\s+\S+ -> \S+ \(([\d.]+|\[sealed\]) SD\)( moved)?", line)
+            # a held-out row's z is sealed (D0069); whether it moved stays written, as in the z map's `moved` lists
+            if m and (m.group(3) if m.group(2) == "[sealed]" else float(m.group(2)) >= 3):
                 keys.add(m.group(1))
         return sorted(k for k in keys if k in T)
     return sorted(k for k in json.load(DISCRIM.open())["moved"][ablation] if k in T)
@@ -518,6 +523,9 @@ def check_level_evidence(i, vl, iso, T, decisions):
     return out
 
 
+SEALED_BLOCKS: list = []  # mechanisms whose isolation.block rests on held-out z, not checkable without the private file
+
+
 def check_levels(m, S, T=None, decisions=None):
     """validation_levels and isolation (PLAYBOOK 5b, "Validation hierarchy") against out/ledger/subsystems.json."""
     i, c = m["id"], m["certainty"]
@@ -547,8 +555,22 @@ def check_levels(m, S, T=None, decisions=None):
     node = {n["id"]: n for n in S["nodes"]}.get(i)
     if node is None:
         return out + [f"{i}: not a node of out/ledger/subsystems.json (re-run subsystems.py --export)"]
-    if iso.get("block") != node["block"]:
-        out.append(f"{i}: isolation.block {iso.get('block')!r} differs from subsystems.json {node['block']!r}")
+    # A block can rest on held-out statistics' ablation z (D0069). Without the private file (subsystems.json
+    # held_out_z "sealed") the export gives the block without them, so block_without_held_out is checked and the block
+    # itself is SEALED (no verdict); with it both are checked.
+    pub = iso.get("block_without_held_out", iso.get("block"))
+    if S.get("held_out_z") == "sealed":
+        if pub != node["block"]:
+            out.append(f"{i}: isolation.block_without_held_out {pub!r} differs from subsystems.json {node['block']!r}"
+                       " (built without the held-out z)")
+        elif "block_without_held_out" in iso:
+            SEALED_BLOCKS.append(i)
+    else:
+        if iso.get("block") != node["block"]:
+            out.append(f"{i}: isolation.block {iso.get('block')!r} differs from subsystems.json {node['block']!r}")
+        if pub != node.get("block_without_held_out", node["block"]):
+            out.append(f"{i}: isolation.block_without_held_out {pub!r} differs from subsystems.json "
+                       f"{node.get('block_without_held_out')!r}")
     bi = iso.get("boundary_inputs") or []
     want = {f"bus: {g}" for g in node["reads_buses"]}
     if not want <= set(bi):
@@ -647,6 +669,10 @@ def main():
         p = check()
         for x in p:
             print(x)
+        if SEALED_BLOCKS:
+            print(f"isolation.block SEALED for {len(SEALED_BLOCKS)} mechanism(s) whose block rests on held-out "
+                  f"statistics' ablation z ({', '.join(SEALED_BLOCKS)}): their block_without_held_out was checked; "
+                  "the block itself needs LEARNERSIM_SEALED_BANDS (D0069)")
         print(f"{len(p)} problem(s)")
         if p:
             sys.exit(1)

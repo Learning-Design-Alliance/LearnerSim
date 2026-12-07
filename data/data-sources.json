@@ -1,5 +1,5 @@
 {
- "about": "Where every external input came from and how to get it back. Raw data never enters this repository; this file is what makes deleting it safe. Only openly licensed corpora are listed. $SCRATCH is the data root, shared.paths.scratch_root(): LDA_SCRATCH_DIR if set, else ./external. Analyses find each corpus through shared.paths.data_path(<env var>): the variable if set, else its `env` default here.",
+ "about": "Where every external input came from and how to get it back. Raw data never enters this repository; this file is what makes deleting it safe. Listed: openly licensed corpora, and corpora whose terms allow published aggregates and code (ASSISTments 2015: non-commercial research use; the data are not redistributed). $SCRATCH is the data root, shared.paths.scratch_root(): LDA_SCRATCH_DIR if set, else ./external. Analyses find each corpus through shared.paths.data_path(<env var>): the variable if set, else its `env` default here.",
  "kinds": {
   "url": "direct download, no login -- `data/data_sources.py --fetch <id>` does it",
   "upload": "a person exported it from a web UI and attached it to a session; the steps are in `manual`"
@@ -806,6 +806,67 @@
     "label_provenance": "self-report indices scaled by the OECD (WLE, OECD mean 0, SD 1); plausible values from the PISA conditioning model",
     "notes": "ROTATED QUESTIONNAIRE: each student answered the common part plus two of three rotated question sets (TR: 'a rotation with constructs being asked in two of the three forms'). Form A: ST29 (INTMAT, INSTMOT), ST37 (MATHEFF), ST55, ST57 (OUTHOURS); Form B: ST42 (SCMAT), ST29, ST37; Form C: ST57, ST42, ST55 (TR Figure 3.9). So no student carries OUTHOURS, INTMAT/INSTMOT, MATHEFF and SCMAT together: OUTHOURS x INTMAT/INSTMOT/MATHEFF exists only on Form A, OUTHOURS x SCMAT only on Form C, SCMAT x INTMAT/MATHEFF only on Form B. pisa_targets.py's 2012 branch drops every student missing any of them, which (INFERRED from the design, not counted) leaves no student in any country. Analyses must be per pair, on the form that carries it, using QUESTID. FIXED 4 Nov: pisa_targets.py amendment 1 does exactly that (FORMS_2012); it also reads ST57Q01-Q06 (codebook entries not yet quoted here, UNVERIFIED) only to test whether OUTHOURS double counts ST57Q02.",
     "invariants": []
+   }
+  },
+  {
+   "id": "assist2015-skillbuilder",
+   "name": "ASSISTments 2015 skill builder data (100 skill builders, main problems)",
+   "kind": "upload",
+   "licence": "ASSISTments data terms of use (https://sites.google.com/site/assistmentsdata/termsofuseforusingdata, read 4 Dec 2026): no redistribution ('I agree to not give this data to anyone else'), no re-identification, acknowledge the ASSISTments TestBed in any publication, and make data and algorithms public ('My data and algorithms will be made public in my papers I publish'). The E-TRIALS terms (https://www.etrialstestbed.org/resources/terms-of-use, read 4 Dec 2026) add free and open access to outcomes, citation of ASSISTments and the dataset, and 'You will not use or reference ASSISTments data for any commercial purpose'; whether they govern this 2015 file is not stated, so the stricter reading applies. Cite: Heffernan, N. T., & Heffernan, C. L. (2014). The ASSISTments ecosystem. International Journal of Artificial Intelligence in Education, 24(4), 470-497. https://doi.org/10.1007/s40593-014-0024-x. This repository holds aggregates and code only (model/ps_shares.py, model/out/ps-shares/result.json); LearnerSim's CC BY 4.0 covers those aggregates, not the data, and gives no right to commercial use of them.",
+   "landing": "https://sites.google.com/site/assistmentsdata/datasets/2015-assistments-skill-builder-data",
+   "manual": "A person downloads 2015_100_skill_builders_main_problems.csv from the dataset page's download link (no sign-in) and places it in $SCRATCH/assist2015-skillbuilder/ (or sets ASSIST2015_SB to it). Check md5 6b2693018b53c2d896493c809b0d8396 and 18,334,729 bytes. If the link dies, the dataset page names its contact.",
+   "notes": "Dataset page (read 3 Dec 2026): 'This is the ASSISTment data gathered in the year of 2015. This data set only contains student responses on 100 skill builders with the highest number of student responses.' Columns user_id, log_id, sequence_id, correct only: no time, attempt count, hint, skill or class column. 708,631 rows, 19,917 learners, 100 sets, no duplicate (user_id, log_id); 24,830 rows (3.5%) carry a non-0/1 correct, mostly 0.6667 and 0.3333, in 87 of the 100 sets (read 3 Dec 2026). Grades 6-8 (ASSISTments' population; not stated on the page). First read by model/ps_shares.py (the PS2 bands, D0045).",
+   "env": {
+    "ASSIST2015_SB": "$SCRATCH/assist2015-skillbuilder/2015_100_skill_builders_main_problems.csv"
+   },
+   "retrieved": "2026-12-03",
+   "md5": "6b2693018b53c2d896493c809b0d8396",
+   "bytes": 18334729,
+   "codebook": {
+    "status": "partial",
+    "official_source": "The provider's general column descriptions, 'An Explanation on How to Interpret our Data Sets' (https://sites.google.com/site/assistmentsdata/an-explanation-on-how-to-interpret-our-data-sets); the 2015 dataset page has no column list of its own. Our copy is the provider's Drive file linked from the dataset page.",
+    "fields": [
+     {
+      "name": "user_id",
+      "meaning": "student",
+      "quote": "The ID of the student doing the problem.",
+      "quote_source": "https://sites.google.com/site/assistmentsdata/an-explanation-on-how-to-interpret-our-data-sets Column Headings: user_id",
+      "direction_or_units": "integer id",
+      "verified": "2026-12-03",
+      "read_at": [
+       "model/ps_shares.py"
+      ]
+     },
+     {
+      "name": "sequence_id",
+      "meaning": "problem set (skill builder)",
+      "quote": "ASSISTments is very confusing in how they use \"Problem Set\" and \"Sequence\". The same object that is called a \"Sequence\" in the database is exposed to teachers as a \"Problem Set\".",
+      "quote_source": "https://sites.google.com/site/assistmentsdata/an-explanation-on-how-to-interpret-our-data-sets Column Headings: class_assignments_sequence_id (sequence_id: 'same as class_assignments_sequence_id')",
+      "direction_or_units": "integer id; 100 values",
+      "verified": "2026-12-03",
+      "read_at": [
+       "model/ps_shares.py"
+      ]
+     },
+     {
+      "name": "correct",
+      "meaning": "right on first attempt",
+      "quote": "1 = Correct on first attempt 0 = Incorrect on first attempt, or asked for help This column is often the target for prediction. (Minor note: Neil Heffernan notes that while this is true most of the time, we also have Essay questions that teachers can grade. Neil thinks that if this value is say .25 that means the teacher gave it a 1 our of 4.)",
+      "quote_source": "https://sites.google.com/site/assistmentsdata/an-explanation-on-how-to-interpret-our-data-sets Column Headings: correct",
+      "direction_or_units": "0/1, and a fraction on 3.5% of rows (0.6667, 0.3333 mostly, across 87 sets: more than the page's essay note explains); model/ps_shares.py scores any non-1 as wrong, with a drop-the-pair sensitivity",
+      "verified": "2026-12-03",
+      "read_at": [
+       "model/ps_shares.py"
+      ]
+     }
+    ],
+    "label_provenance": "correct is the system's automatic first-attempt score; the fractional values are of unknown origin (see correct).",
+    "invariants": [],
+    "unverified": [
+     "log_id: not described; read as the problem-log id, and chronological by analogy with order_id ('These id's are chronological, and refer to the id of the original problem log', same page). INFERRED, not documented for this file",
+     "school year: the page says 'gathered in the year of 2015', not which school year",
+     "grades: not stated on the page"
+    ]
    }
   }
  ]

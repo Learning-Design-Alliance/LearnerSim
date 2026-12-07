@@ -26,6 +26,10 @@ The arms (note §4; A5's rivals are not built in this round):
   E2    Elo with g (Pelanek 2016 uncertainty function K_n = c / (5 + n), on g and on each u), 4PL items; variance
         Glicko-style: prior precision plus the direct answers' Fisher information.
 
+Option, off by default: E3-A12+RE, a learner level and an AR(1) day effect on each answer's linear predictor, filtered
+beside E3 ("EB", empirical Bayes; the arm the name means) or jointly with it ("RE-J"): run_filter(re=...) or set_re,
+the claim-time shift by re_claim, the variance components by fit_re (RE_ARMS; checks/test_e3_re.py).
+
 Calibration (all arms share the items): stage 1 a JML 4PL (e3_core.static_items) with per-format asymptotes c, d
 chosen by a profile likelihood on a grid; stage 2 the population prior by EM (e3_core.cells, e3_core.fit_dense r = 1;
 anchors g ~ N(0, 1), lambda positive in median, the location from stage 1's standardised ability); stage 3 a, b and
@@ -468,7 +472,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
 
 # ---------------------------------------------------------------- E3 family: the filter and its sites
 
-def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine="own"):
+def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine="own", re=None):
     """The coupled filter (dense prior, one factor) on the attempts: per attempt the predictive P, m, v; the history
     of every (learner, component) evidence after each update (for claim-time posteriors); the clipped-site count.
 
@@ -476,7 +480,11 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     decayed to the answer's time first when decay_read (the design note's "decays before it is read"), forms the
     closed-form posterior, takes e3_core.step at the predictive, and adds the site to the decayed evidence. With
     decay_read False the evidence decays only at the component's next update (lazy). The forgetting term is FORGET
-    (set_forgetting). "own" is the only engine here."""
+    (set_forgetting). "own" is the only engine here.
+
+    re: the learner and day random effects (E3-A12+RE; see RE_ARMS and re_claim), a dict {mode, su2, sw2, rho, qu}, or
+    None to read m.meta.get("re"). None there too (the default) runs E3 unchanged: no line of the default path reads
+    it. With it, out["re"] carries the random effects' state after each answer and the answers' log predictive."""
     pr = m.prior if prior is None else prior
     decay_read = m.meta.get("decay_read", False) if decay_read is None else decay_read
     a, b, c, d, beta = m.items()
@@ -494,6 +502,12 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     fst = law.init(nl, K) if law.stateful else None
     hf = {f: np.zeros((at.n, smax)) for f in law.hist_fields} if fst is not None else {}
     gp = m.meta.get("gap")                                  # the gap term's parameters (None: no term)
+    rec = m.meta.get("re") if re is None else re
+    if rec is not None:
+        rec = _re_par(rec)
+        if m.item_var is not None:
+            raise NotImplementedError("the random-effect option is built for item modes only (item_var None)")
+        re_st = _re_init(nl, rec, at)
     if gp is not None:
         assert engine == "own"
         gap_o = getattr(at.ob, "gap", None)
@@ -542,15 +556,21 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
             Ppt[idx] = Pout[idx]
             Pout[idx] = GS._probit_P(a[it], b[it], c[it], d[it], sx, _item_veff(unc, it, sx - b[it], v))
         mout[idx], vout[idx] = mm, v
-        g, J = F.step(a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
+        if rec is None:
+            g, J = F.step(a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
+            Js, gs = J, g
+        else:
+            g, J, Js, gs, P_re = _re_step(re_st, rec, idx, l, a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
+            if rec["mode"] == "joint":
+                Pout[idx] = P_re
         Jout[idx] = J
         if decay_read:
             qb, sb = qk, sk                                   # already decayed to t
         else:
             rr = rr_all[rows, Sc]
             qb, sb = qk * rr, sk * rr                         # lazy: decayed at the update
-        qn = (qb + (J / nS)[:, None]) * Mf
-        sn = (sb + ((J[:, None] * mk + g[:, None]) / nS[:, None])) * Mf
+        qn = (qb + (Js / nS)[:, None]) * Mf
+        sn = (sb + ((Js[:, None] * mk + gs[:, None]) / nS[:, None])) * Mf
         r_, c_ = np.nonzero(M)
         q[l[r_], Sc[r_, c_]] = qn[r_, c_]
         sv[l[r_], Sc[r_, c_]] = sn[r_, c_]
@@ -574,10 +594,162 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
            "decay_read": bool(decay_read)}
     if gp is not None:
         out["h"], out["gap_days"] = hout, gout
+    if rec is not None:
+        out["re"] = {"par": rec, "hu": re_st["hu"], "day": re_st["dayi"], "P": re_st["P"], "lp": re_st["lp"]}
     if unc is not None:
         out["P_point"] = Ppt                               # the same run's prediction at the item's mode
         out["P_b"] = _P_item_b(at, m, mout, vout)          # difficulty-only widening, reported (Addendum 2, 3)
     return out
+
+
+# ---------------------------------------------------------------- E3-A12+RE: learner and day random effects (option)
+# E3's error is partly shared by every component of a learner (a lasting level) and by every component on one day. The
+# option adds both to each answer's linear predictor,
+#     eta = s_lk + beta log(1 + n) - h(gap) + u_l + w_{l,d},
+# u_l ~ N(0, su2) a learner level (a random walk with variance qu a day when qu > 0) and w_{l,d} a day effect, AR(1)
+# over the learner's calendar days (stationary variance sw2, carry rho a day). Each answer's moment-matched site on eta
+# (e3_core.step) updates u and w by their one-step Gaussian marginals, cross-covariances dropped. Two modes:
+#   "parallel" (EB, empirical Bayes; the adopted arm): E3 runs unchanged (its predictive, sites and outputs are E3's);
+#        u and w are filtered beside it on its innovations (the pseudo-observation g / J of u + w, noise v + 1 / J)
+#        and shrunk by the variance components. No feedback into E3.
+#   "joint" (RE-J, the rival): the answer's predictive is N(E3's mean + E[u] + E[w], E3's v + Var u + Var w); the site
+#        at that predictive is shared by s, u and w (gain var_x / (v_tot + 1 / J)), and E3's component site becomes
+#        precision 1 / (1 / J + Var u + Var w) at E3's value, so E3's evidence is the answer net of u and w.
+# The claim (re_claim) adds mu_u + r mu_w to the claim-time state, with variance P_u + r^2 P_w + sw2 (1 - r^2)
+# (+ qu x days for the random walk), r = rho^(calendar days from the learner's last answer day to the claim's).
+# Off by default (m.meta has no "re"): run_filter and every claim are E3's, byte for byte (checks/test_e3_re.py).
+# The variance components are fitted from the answers alone (fit_re: maximum one-step predictive likelihood). RE_ARMS
+# holds the values fitted on simulated release-base worlds (E3-A12: pow forgetting u 10 b 0.5, the gap term, CAL_KW_A12);
+# they are lower bounds (on a planted world the fit recovered each planted variance only in part).
+RE_ARMS = {
+    "EB": {"mode": "parallel", "su2": 0.524, "sw2": 0.443, "rho": 0.651, "qu": 0.0},
+    "RE-J": {"mode": "joint", "su2": 1.053, "sw2": 0.592, "rho": 0.750, "qu": 0.0},
+}
+RE_DEFAULT_ARM = "EB"                                       # the arm E3-A12+RE names
+
+
+def _re_par(rec):
+    """A random-effect setting from an arm's name (RE_ARMS) or a dict; mode 'parallel' or 'joint'."""
+    if isinstance(rec, str):
+        rec = RE_ARMS[rec]
+    out = {"mode": rec.get("mode", "parallel"), "su2": float(rec["su2"]), "sw2": float(rec["sw2"]),
+           "rho": float(rec["rho"]), "qu": float(rec.get("qu", 0.0))}
+    if out["mode"] not in ("parallel", "joint"):
+        raise ValueError(f"random-effect mode {out['mode']!r}: 'parallel' (EB) or 'joint' (RE-J)")
+    if min(out["su2"], out["sw2"], out["qu"]) < 0 or not 0.0 <= out["rho"] <= 1.0:
+        raise ValueError(f"random-effect setting out of range: {out}")
+    return out
+
+
+def set_re(m: Model, rec="EB"):
+    """Turn the option on for model m (an arm's name, a dict, or None to turn it off)."""
+    if rec is None:
+        m.meta.pop("re", None)
+    else:
+        m.meta["re"] = _re_par(rec)
+    return m
+
+
+def _re_init(nl, rec, at):
+    n = at.n
+    return {"mu_u": np.zeros(nl), "P_u": np.full(nl, rec["su2"]), "mu_w": np.zeros(nl), "P_w": np.full(nl, rec["sw2"]),
+            "wday": np.full(nl, -10 ** 6, np.int64), "uday": np.full(nl, -10 ** 6, np.int64),
+            "hu": np.zeros((n, 4)), "dayi": np.floor(at.t / DAY).astype(np.int64), "P": np.empty(n),
+            "lp": np.empty(n)}
+
+
+def _re_step(st, rec, idx, l, ai, bi, ci, di, sx, v, y, adf):
+    """One step's random effects for the answers idx (one per learner): carry w to the answer's day (and u's walk),
+    the predictive under the random effects, the site, and the updates. Returns E3's (g, J), the component site
+    (Js, gs) E3's evidence takes, and the random-effect predictive P."""
+    su2, sw2, rho, qu = rec["su2"], rec["sw2"], rec["rho"], rec["qu"]
+    dd = st["dayi"][idx]
+    new = dd != st["wday"][l]
+    gapd = np.maximum(dd - st["wday"][l], 0)
+    r = np.where(new, rho ** np.minimum(gapd, 400), 1.0)
+    st["mu_w"][l] = np.where(new, r * st["mu_w"][l], st["mu_w"][l])
+    st["P_w"][l] = np.where(new, r * r * st["P_w"][l] + sw2 * (1 - r * r), st["P_w"][l])
+    st["wday"][l] = dd
+    if qu > 0:
+        du = np.where(st["uday"][l] < -10 ** 5, 0, dd - st["uday"][l])
+        st["P_u"][l] = st["P_u"][l] + qu * du
+        st["uday"][l] = dd
+    mu_, pu_, mw_, pw_ = st["mu_u"][l], st["P_u"][l], st["mu_w"][l], st["P_w"][l]
+    m_re, v_re = sx + mu_ + mw_, v + pu_ + pw_
+    P_re = GS._probit_P(ai, bi, ci, di, m_re, v_re)
+    if rec["mode"] == "joint":
+        g, J = F.step(ai, bi, ci, di, m_re, v_re, y, adf)
+        S = v_re + 1.0 / J
+        e = g / J
+        Js = 1.0 / (1.0 / J + pu_ + pw_)
+        gs = Js * e
+    else:
+        g, J = F.step(ai, bi, ci, di, sx, v, y, adf)
+        S = v + 1.0 / J + pu_ + pw_
+        e = g / J - mu_ - mw_
+        Js, gs = J, g
+    st["mu_u"][l] = mu_ + pu_ / S * e
+    st["P_u"][l] = pu_ - pu_ * pu_ / S
+    st["mu_w"][l] = mw_ + pw_ / S * e
+    st["P_w"][l] = pw_ - pw_ * pw_ / S
+    st["hu"][idx] = np.c_[st["mu_u"][l], st["P_u"][l], st["mu_w"][l], st["P_w"][l]]
+    Pc = np.clip(P_re, 1e-9, 1 - 1e-9)
+    st["P"][idx] = P_re
+    st["lp"][idx] = np.where(y == 1, np.log(Pc), np.log1p(-Pc))
+    return g, J, Js, gs, P_re
+
+
+def re_claim(o, at: Att, l_idx, T):
+    """(add_m, add_v) per row of l_idx (at.l indices) at claim times T: what the random effects add to every
+    component's claim-time state (posterior()'s m, before the practice and gap terms) and to its variance. Read from the
+    learner's last answer strictly before T; a learner with none takes the prior (su2 + sw2, no shift). Zeros when o
+    ran without the option."""
+    l_idx = np.asarray(l_idx, np.int64)
+    T = np.broadcast_to(np.asarray(T, float), l_idx.shape)
+    if "re" not in o:
+        return np.zeros(len(l_idx)), np.zeros(len(l_idx))
+    rr = o["re"]
+    par = rr["par"]
+    st = np.searchsorted(at.l, l_idx, side="left")
+    en = np.searchsorted(at.l, l_idx, side="right")
+    j = np.array([st[r] + np.searchsorted(at.t[st[r]:en[r]], T[r], side="left") - 1 for r in range(len(l_idx))],
+                 np.int64).reshape(-1)
+    has = j >= st
+    hu = rr["hu"][np.maximum(j, 0)].copy()
+    hu[~has] = [0.0, par["su2"], 0.0, par["sw2"]]
+    cday = np.floor(T / DAY)
+    lday = np.where(has, rr["day"][np.maximum(j, 0)], -10 ** 6)
+    gapd = np.where(has, cday - lday, 400)
+    r = par["rho"] ** np.clip(gapd, 0, 400)
+    add_m = hu[:, 0] + r * hu[:, 2]
+    add_v = hu[:, 1] + r * r * hu[:, 3] + par["sw2"] * (1 - r * r)
+    if par["qu"] > 0:
+        add_v = add_v + par["qu"] * np.where(has, np.maximum(cday - lday, 0), 0)
+    return add_m, add_v
+
+
+def fit_re(ats, models, mode="parallel", x0=None, maxfev=60, log=print):
+    """The variance components by maximum one-step predictive log likelihood of the answers (no truth): Nelder-Mead
+    on (log su2, log sw2, logit rho) over the worlds (ats, models), as RE_ARMS were fitted. Returns the setting, the
+    log likelihood and its gain over E3 (all components 0)."""
+    from scipy.optimize import minimize
+
+    def par(x):
+        return {"mode": mode, "su2": math.exp(x[0]), "sw2": math.exp(x[1]), "rho": 1 / (1 + math.exp(-x[2])), "qu": 0.0}
+
+    def ll(p):
+        return sum(float(run_filter(at, m, adf=True, re=p)["re"]["lp"].sum()) for at, m in zip(ats, models))
+
+    def f(x):
+        v = ll(par(x))
+        log(f"fit_re {mode}: {par(x)} ll {v:.1f}")
+        return -v
+    x0 = [math.log(0.2), math.log(0.2), 0.0] if x0 is None else list(x0)
+    simplex = [x0] + [list(np.add(x0, np.eye(3)[j] * 0.8)) for j in range(3)]
+    r = minimize(f, x0, method="Nelder-Mead", options={"initial_simplex": simplex, "xatol": 0.05, "fatol": 2.0,
+                                                        "maxfev": maxfev})
+    base = ll({"mode": mode, "su2": 0.0, "sw2": 0.0, "rho": 0.0, "qu": 0.0})
+    return {"par": par(r.x), "ll": -float(r.fun), "ll_e3": base, "gain": -float(r.fun) - base, "nfev": int(r.nfev)}
 
 
 # ---------------------------------------------------------------- the gap term (a separate study)

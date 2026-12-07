@@ -9,7 +9,7 @@ registered ones equal the stored wt500 base seed-0 run). Base after step 2; thes
 |---|---|---|---|---|
 | KPb_strong / weak_e / weak_n | .327 / .288 / .494 | end of own teaching block: .455 / .416 / .406 | .55–.75 / .40–.60 / .40–.60 | yes (timing): weak arms pass, strong still fails |
 | LB_ratio | 1.83 (12 mo) | mean 3–120 mo 1.86; guess-corrected 1.28; facts 1.16–3.28 | ≥ 2 | interval yes but immaterial; scoring, content inconclusive |
-| G4_skip | −.414 | self-report proxy −.440 (start of year 2: −.428) | −.35 to −.10 | construct yes; the proxy moves it further out |
+| G4_skip | −[sealed] | self-report proxy −[sealed] (start of year 2: −[sealed]) | −[sealed] to −[sealed] | construct yes; the proxy moves it further out |
 
 ## KP-b
 **Source** (K1 §3.2; Bao & Redish 2006, Table 2; arXiv preprint read in full): 14 introductory mechanics classes,
@@ -72,7 +72,7 @@ of p_skip in `school_day` (work avoidance, performance-avoidance, mastery, belon
 noise at α .84 (own stream, mean of 200 draws), at year end or the start of year 2.
 r with end test: −.479 true, −.440 at α .84, −.403 also with achievement ρ .80 (assumed); start of year 2 −.465 /
 −.428 / −.391. r(disposition, skip share) = .91: the behaviour is already a noisy reading of the same quantity, so
-its self-report correlates more strongly with achievement, not less. G4_wa .160 → .141 (α .80 assumed), G4_map
+its self-report correlates more strongly with achievement, not less. G4_wa [sealed] → [sealed] (α [sealed] assumed), G4_map
 −.087 → −.082 (−.092 at year-2 start): in band either way.
 **Mismatch: construct yes, no harness correction to make.** The proxy moves G4_skip away from the band. If
 self-handicapping is a distinct threat-driven quantity only partly expressed in skipped work, the model lacks it

@@ -49,13 +49,13 @@ ADEQUACY = ("adequate", "admits-null", "null-clause", "no-band")
 ROLES = ("acceptance", "fit-band", "report-only", "carry-both")
 STATUSES = {"in-force", "pending-second-grade"}
 BAND_CLAUSES = ("dir", "size", "no-effect")
-NULL_VALUE = {"TF_ratio": 1.0, "P10_var_ratio": 1.0,  # ratio statistics: no effect is 1; everything else 0
-              # C1's direction is "below mastery": its no-effect value is the source's 80% criterion, logit .8
-              "IAFM_theta_below_mastery": math.log(4.0),
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+NULL_VALUE = _SB.restore("model/target_grades.py:NULL_VALUE", {
+              "M1_prevail_ratio": 1.0,  # mixed pairs settling right / settling wrong: parity is 1 (D0045)
               # N1_low claims the committed minority FAILS to overturn the convention: the null it rules out is the
               # source's 50% success line (Centola et al. 2018), not 0 (claim type from the blind re-derivation, 9 Nov)
-              "N1_low": 0.5}
-EDGE_EPS = 1e-6  # a one-sided band whose edge sits at the null (TK_trap's 1e-9) admits it: a null passes half the time
+              "N1_low": 0.5})
+EDGE_EPS = 1e-6  # a one-sided band whose edge sits at the null (TK_trap's [sealed]) admits it: a null passes half the time
 HAZE = ("NOINT", "CI0", "N", "ID", "AGE", "FORK", "QUAL", "NULL")
 
 

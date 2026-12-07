@@ -100,7 +100,7 @@ OPTION_ELIMINATION_NOTE = (
     "miserr[pick] = ...`). subsystems.py loses that flow twice: a subscript slice is treated as index use, not value "
     "flow, and resolve().up() skips a glue statement's control dependence (`stmt` reads), so the guarded store does "
     "not carry the guard's producer. The mechanism therefore has no static out-edge, while its ablation moves KPa, "
-    "TF_ratio, C4S and N1 by up to |z| 46. A static-graph gap (masked stores and guards through glue), not a hidden "
+    "TF_ratio, C4S and N1 by up to |z| [sealed] A static-graph gap (masked stores and guards through glue), not a hidden "
     "pathway in the model; the same gap can hide other mask-shaped flows.")
 
 
@@ -473,16 +473,17 @@ def analyse():
     all_adj = adj(allcode)
 
     # ---- empirical: per ablation z, per mechanism
-    zs = defaultdict(dict)
-    for k, v in D["z"].items():
-        a, s = k.split("|", 1)
-        zs[a][s] = v
     import subsystems as SS
+    zs = defaultdict(dict)
+    for k, v in SS._SB.restore(SS.Z_SITE, D["z"]).items():  # a held-out statistic's z: private (D0069)
+        a, s = k.split("|", 1)
+        if v is not None:
+            zs[a][s] = v
     abl_of = {}
     for m in mechs:
         for a in (m["certainty"].get("inputs") or {}).get("ablations", []):
             if a.endswith((".txt", ".md")):
-                zs[a] = SS.nochunks_z(HERE / a)
+                zs[a] = {k: v for k, v in SS.nochunks_z(HERE / a).items() if v is not None}
             abl_of.setdefault(m["id"], []).append(a)
 
     def zmech(mid, stat):

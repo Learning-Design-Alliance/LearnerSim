@@ -33,11 +33,13 @@ REPORT = os.path.join(OUT, "audit", "obs-bratio-cf.txt")
 INF = float("inf")
 # Addendum 1b: flight 1's counted difficulty/reliability rows, on flight 1's bands and its rule (k = 4 of 5 seeds in band;
 # score_flight1.held_out_counted). Plain bands: the FloorNullBand null-first step of flight 1 is not repeated here.
-COUNTED = {"P8_pre_post_dis": (0.872, 0.922),            # score_flight1.P8_BLIND_BAND
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+COUNTED = _SB.restore("model/traces/obs_bratio_cf.py:COUNTED", {
            "LC_rho_cr_mid": (0.0, INF),                  # HARNESS_1104 sign band (STAGED_OFF_AGE_1); a flight-1 proxy
-           "IAFM_theta_below_mastery": (-INF, 1.109),    # targets.STAGED_HELDOUT_1, C1 direction
-           "IAFM_delta_positive": (0.005, INF)}          # targets.STAGED_HELDOUT_1, C2 direction
-FIT_BANDS = {"IAFM_theta": (0.158, 0.924), "IAFM_delta": (0.033, 0.220)}  # STAGED_HELDOUT_1 fit bands: report
+})          # targets.STAGED_HELDOUT_1, C2 direction
+FIT_BANDS = _SB.restore("model/traces/obs_bratio_cf.py:FIT_BANDS", {})  # STAGED_HELDOUT_1 fit bands: report
 K = 4
 REPORT_ONLY = ["D1_trap", "D1_interactivity", "LC_rho", "P8_pre_post", "P8_rel_pre", "P8_rel_post",
                "OCC_rt_same", "OCC_rt_week", "OCC_retest_drop"]

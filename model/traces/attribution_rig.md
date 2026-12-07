@@ -72,7 +72,7 @@ Worlds, seeds 0-9 (N = 1,500, 360 school days, the schedule above):
   which quit term carries the mindset link here).
 - **S1 sensitivity**: p_i = sigmoid(1.2 + 0.8 z_i) (an easier stream, fewer errors), base constants; descriptive.
 
-**Pass rule (soft grading).** `PASSES RIG 1` if N0's 10-seed mean AT3_quit lies inside [-0.40, -0.10] and N1's lies
+**Pass rule (soft grading).** `PASSES RIG 1` if N0's 10-seed mean AT3_quit lies inside [[sealed], [sealed]] and N1's lies
 outside it. `FAILS RIG 1 (above band: too weak alone)` if N0's mean is above -0.10 with N1 outside;
 `FAILS RIG 1 (below band)` if below -0.40; `NULL PASSES: NOT DISCRIMINATING` if N1 is inside the band (whatever N0
 does). An N0 mean within one between-seed SE of an edge is reported as `EDGE` beside the verdict and does not change it.
@@ -131,7 +131,7 @@ Output `attribution_rig/floor.json` (run 1 kept as `floor-run1.json`).
   outcomes are held. So inside the block the two rivals are separable (R1 reads zero, N0 does not); outside it, with
   outcomes endogenous, they are not yet tested.
 - S1: an easier stream (fewer errors, quit share .064) leaves the correlation where it is (-.111).
-- AT1_d (report-only, hazy size clause): .70 in the block; the null raises it to 1.40 (with the consequences off, beta is
+- AT1_d (report-only, hazy size clause): [sealed] in the block; the null raises it to [sealed] (with the consequences off, beta is
   not lowered by ability attributions, so confidence and the stable-cause term grow). Not a verdict.
 - Priors against outcomes: floor passes .85 (run 1 failed on the grid, run 2 passed); N0 inside .45 (inside, at the
   edge); N1 outside .95 (yes); N2 and R1 near zero .80/.85 (yes).
@@ -141,7 +141,7 @@ an hour of work, SETUP section 4), $0 of spend.
 
 ### Proposal (for the main session; no decision-log entry written here)
 
-One line: *"attribution-persistence passes rig 1 on block B02+B06 (schedule mode, soft AT3_quit, -.107 vs top edge
+One line: *"attribution-persistence passes rig 1 on block B02+B06 (schedule mode, soft AT3_quit, [sealed] vs top edge
 -.10, EDGE; null -.006): its isolated rung may move C0 -> C2 soft-at-edge and flight 2's 'validate attribution-
 persistence alone' blocker is met with the edge disclosed; untested-attribution-persistence's flag can narrow to the
 outside-block routes (P8_pre_post, AT4, AT5)."* Before mechanisms.yaml's `isolated` field moves, a fresh-eyes audit of

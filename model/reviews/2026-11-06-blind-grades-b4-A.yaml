@@ -25,15 +25,15 @@ N2_overall:
     clause: Making an SAT-prep sign-up decision public to classmates lowers sign-up among non-honors high-school students.
     grade: hazy
     band_adequacy: adequate
-    basis: "Field RCT, 825 11th graders, 4 low-income LA high schools: public decision -11 pp in non-honors classes (abstract; 61% vs 72% per J-PAL summary); honors classes unaffected overall, and the sign flips with peer composition (-15 pp with non-honors peers, +8 pp with honors peers). Direction replicated by Bursztyn, Egorov & Jensen (non-honors peers lower take-up). SE not read (abstract only). AGE (US high-school, age_status OFF). Note: 'overall' pooled over honors and non-honors would be smaller than -11 pp; the band rests on the non-honors subset."
+    basis: "Field RCT, 825 11th graders, 4 low-income LA high schools: public decision -11 pp in non-honors classes (abstract; sealed vs sealed per J-PAL summary); honors classes unaffected overall, and the sign flips with peer composition (-15 pp with non-honors peers, +8 pp with honors peers). Direction replicated by Bursztyn, Egorov & Jensen (non-honors peers lower take-up). SE not read (abstract only). AGE (US high-school, age_status OFF). Note: 'overall' pooled over honors and non-honors would be smaller than -11 pp; the band rests on the non-honors subset."
     read_level: ABSTRACT
     source_locator: Bursztyn & Jensen 2015, QJE 130(3):1329-1367, abstract; Bursztyn, Egorov & Jensen (NBER draft) introduction l.62
     blind: true
   size:
-    clause: The public-vs-private sign-up effect is between -0.4 and -0.1 (observed -0.11 absolute, about -15% relative).
+    clause: The public-vs-private sign-up effect is between sealed and sealed (observed sealed absolute, about sealed relative).
     grade: hazy
     band_adequacy: adequate
-    basis: "-11 pp sits just inside the band's upper edge (-0.10); no interval read, so whether the interval crosses -0.10 is unknown. AGE; FORK-ish: the honors subgroup (+8 pp) and the pooled estimate are not in the band's number."
+    basis: "-11 pp sits just inside the band's upper edge (sealed); no interval read, so whether the interval crosses sealed is unknown. AGE; FORK-ish: the honors subgroup (+8 pp) and the pooled estimate are not in the band's number."
     read_level: ABSTRACT
     source_locator: Bursztyn & Jensen 2015, abstract
     blind: true
@@ -111,10 +111,10 @@ P1_share:
     source_locator: filter-recheck README, rows GS2 and A1/A3; graph-state README 'The short answer'
     blind: true
   size:
-    clause: The general-factor share of the coupling gain is 0.85-1.05.
+    clause: The general-factor share of the coupling gain is sealed-sealed.
     grade: soft
     band_adequacy: adequate
-    basis: "All re-computed intervals inside [0.85, 1.05]; the null (no general factor, share 0) is excluded. PART, in-house."
+    basis: "All re-computed intervals inside [sealed, sealed]; the null (no general factor, share 0) is excluded. PART, in-house."
     read_level: FULL
     source_locator: filter-recheck README, row GS2 C2g share of C2's M1 gain
     blind: true
@@ -160,17 +160,17 @@ P5_rich_pt:
     clause: In rich performance assessments the person x task interaction is the largest source of measurement error.
     grade: soft
     band_adequacy: adequate
-    basis: "Five person x rater x task G studies: person x task 82% (Science), 49% (Math), 48% (CAP) of total variance; Navy and Marine job-performance data 60% and 55%; rater facets small. Variance components, no SEs; grades 5-6 (PART). Replicated across data sets within the report."
+    basis: "Five person x rater x task G studies: person x task sealed (Science), sealed (Math), sealed (CAP) of total variance; Navy and Marine job-performance data sealed and sealed; rater facets small. Variance components, no SEs; grades 5-6 (PART). Replicated across data sets within the report."
     read_level: FULL
     source_locator: Shavelson, Gao & Baxter 1993, CSE Technical Report 361, 'Person x rater x task G studies' (p. 14) and footnote 4
     blind: true
   size:
-    clause: The person x task share of total variance is 0.45-0.85.
+    clause: The person x task share of total variance is sealed-sealed.
     grade: soft
     band_adequacy: adequate
-    basis: "The three school p x r x t estimates (0.48-0.82) are inside the band; no intervals. In the same report the p x r x t x o design gives person x task 32% (with p x t x o 59%) and the p x t x m design 16%; those are different designs, so I do not count them as a dropped outcome, but a reader should know the band is the p x r x t figure only. PART."
+    basis: "The three school p x r x t estimates (sealed-sealed) are inside the band; no intervals. In the same report the p x r x t x o design gives person x task sealed (with p x t x o sealed) and the p x t x m design sealed; those are different designs, so I do not count them as a dropped outcome, but a reader should know the band is the p x r x t figure only. PART."
     read_level: FULL
-    source_locator: Shavelson et al. 1993, TR 361, p. 14 (82/49/48%), Table 3 text (32%), p x t x m G study (16%)
+    source_locator: Shavelson et al. 1993, TR 361, p. 14 (82/49/sealed), Table 3 text (sealed), p x t x m G study (sealed)
     blind: true
 
 PH_intrusive:
@@ -234,15 +234,15 @@ Z1_answer_test:
     clause: Unrestricted GPT-4 access during practice lowers later unassisted exam performance.
     grade: hazy
     band_adequacy: adequate
-    basis: "Field RCT, ~1,000 Turkish high-school students, grades 9-11, class-clustered: GPT Base on exam -0.054 (SE 0.022, p < .05) on a 0-1 score, 95% CI about [-0.097, -0.011]; -17% of the control mean; about -0.19 control SD (SD 0.277). Interval excludes zero, but N (one study, unreplicated) and AGE (age_status OFF). Read the SSRN preprint; the PNAS 2025 version was not read."
+    basis: "Field RCT, ~1,000 Turkish high-school students, grades 9-11, class-clustered: GPT Base on exam sealed (SE sealed, p < sealed) on a 0-1 score, sealed CI about [sealed, sealed]; sealed of the control mean; about sealed control SD (SD sealed). Interval excludes zero, but N (one study, unreplicated) and AGE (age_status OFF). Read the SSRN preprint; the PNAS 2025 version was not read."
     read_level: FULL
     source_locator: Bastani et al. (preprint of PNAS 2025, 122(26)), Table 1 column (2), GPT Base row
     blind: true
   size:
-    clause: The exam effect of unrestricted access is between -0.10 and -0.02 (score proportion).
+    clause: The exam effect of unrestricted access is between sealed and sealed (score proportion).
     grade: hazy
     band_adequacy: adequate
-    basis: "-0.054 [-0.097, -0.011] in raw score proportion; the interval runs past the band's upper edge (-0.02). If the band's unit is control SD, -0.19 [-0.35, -0.04] would fall mostly outside it; the worklist does not state the unit. N, AGE."
+    basis: "sealed [sealed, sealed] in raw score proportion; the interval runs past the band's upper edge (sealed). If the band's unit is control SD, sealed [sealed, sealed] would fall mostly outside it; the worklist does not state the unit. N, AGE."
     read_level: FULL
     source_locator: Bastani et al. preprint, Table 1 col (2) and the text after it
     blind: true
@@ -252,7 +252,7 @@ Z1_hint_test:
     clause: Access to a guarded GPT tutor (teacher hints, no direct answers) does not lower later unassisted exam performance.
     grade: hazy
     band_adequacy: admits-null
-    basis: "GPT Tutor exam -0.004 (SE 0.013), 95% CI about [-0.029, 0.021]; practice +0.361. N, AGE as Z1_answer_test. The band contains zero by design."
+    basis: "GPT Tutor exam sealed (SE sealed), sealed CI about [sealed, sealed]; practice sealed. N, AGE as Z1_answer_test. The band contains zero by design."
     read_level: FULL
     source_locator: Bastani et al. preprint, Table 1 column (2), GPT Tutor row
     blind: true
@@ -281,4 +281,4 @@ PS2_share:
 SL1_err:
   dir: {clause: "unspecified in worklist", grade: ungraded, band_adequacy: unknown, basis: "no source cited", read_level: RECORD-ONLY, source_locator: none, blind: true}
 T1_pass_share:
-  dir: {clause: "unspecified in worklist", grade: ungraded, band_adequacy: unknown, basis: "no source cited. Donner & Hardy 2015 reports the post-transition piece exceeding the pre-transition piece within 50 exercises in >80% of transitions, which may be what this key means, but the worklist does not say so and I did not assume it.", read_level: RECORD-ONLY, source_locator: none, blind: true}
+  dir: {clause: "unspecified in worklist", grade: ungraded, band_adequacy: unknown, basis: "no source cited. Donner & Hardy 2015 reports the post-transition piece exceeding the pre-transition piece within 50 exercises in >sealed of transitions, which may be what this key means, but the worklist does not say so and I did not assume it.", read_level: RECORD-ONLY, source_locator: none, blind: true}

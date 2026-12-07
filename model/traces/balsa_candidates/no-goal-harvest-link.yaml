@@ -3,8 +3,8 @@
 # Screen: python3 balsa.py --screen traces/balsa_candidates/no-goal-harvest-link.yaml
 #
 # Known outcome (traces/goal_harvest_ablation.md; out/audit/goal-harvest-ablation.txt, 4 Nov): with HARV_WA,
-# HARV_PAP, HARV_MAP = 0, G4_map went -.13 -> -.02 and G4_wa +.11 -> +.01 (both out of their bands), harvest share
-# fell 10%, and no other held-out row moved beyond 2 SE. So the screen must find G4_map and G4_wa structurally zero
+# HARV_PAP, HARV_MAP = 0, G4_map went sealed -> sealed and G4_wa sealed -> sealed (both out of their bands), harvest share
+# fell sealed, and no other held-out row moved beyond 2 SE. So the screen must find G4_map and G4_wa structurally zero
 # under the candidate (bands [-.28, -.06] and [.08, .30] exclude 0, so unreachable) and leave every other held-out
 # target's sign as it was: RETIRE while those two bands stand (the term carries only the rows that restate its own
 # correlation).
@@ -12,7 +12,7 @@
 # Screen result (4 Nov 2026, after the known outcome above was written): RETIRE on G4_wa (structurally 0 under the
 # candidate: no path from WA to harvesting remains). G4_map is NOT structurally 0: harvesting makes the answer wrong,
 # failure lowers MAP each week (GOAL_FAIL), so the trek harvest -> y -> accz -> MAP keeps a negative sign. That
-# differs from the expectation written above and agrees with the run: G4_map fell to -.02, not to 0. The rig rules
+# differs from the expectation written above and agrees with the run: G4_map fell to sealed, not to sealed The rig rules
 # out the sign; the band's size ([-.28, -.06]) is for rig 1+.
 id: no-goal-harvest-link
 describes: rival of goals-behaviour (mechanisms.yaml rivals[no-goal-harvest-link])

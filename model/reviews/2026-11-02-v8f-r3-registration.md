@@ -61,10 +61,10 @@ patterns.py, response.py and targets.py are not edited until it ends (re-review 
 
 | Pattern (credited, carried) | Statistic | Edge | Base mean ± SD | v8f screen mean (seeds) | Harm branch | Risk on 32–36 |
 |---|---|---|---|---|---|---|
-| **AT4** | AT4_r | ≥ .05 | .098 ± .005 | .062 (.052, .052, .050, .072, .085); 4/5 | count (≤ 2 of 5) | **high**: three seeds sit on the edge; at a per-seed failure rate .3–.5, P(harm) ≈ .16–.50 |
-| P1 | P1_gain_1101b | ≥ .02 | .046 ± .002 | .029 (all .027–.029); 5/5 | count | low (all seeds .007–.009 above the edge) |
+| **AT4** | AT4_r | ≥ [sealed] | [sealed] ± [sealed] | [sealed] ([sealed], [sealed], [sealed], [sealed], [sealed]); 4/5 | count (≤ 2 of 5) | **high**: three seeds sit on the edge; at a per-seed failure rate .3–.5, P(harm) ≈ .16–.50 |
+| P1 | P1_gain_1101b | ≥ [sealed] | [sealed] ± [sealed] | [sealed] (all [sealed]–[sealed]); 5/5 | count | low (all seeds [sealed]–.009 above the edge) |
 | G3 (edge-sitting) | G3_value | −.35 (sits), −.12 far | −.341 ± .022 | −.205; 5/5 | edge shift > 2 SD toward −.35, or far exit past −.12 | low (moves away from −.35; .085 inside −.12) |
-| N2 (edge-sitting) | N2_bottom | ≥ −.05 | −.014 ± .055 | −.037; 3/5 | edge shift > 2 SD toward −.05 (+0.4 SD on the screen) | moderate by count (3/5), low by the edge rule that decides |
+| N2 (edge-sitting) | N2_bottom | ≥ −[sealed] | −[sealed] ± [sealed] | −[sealed]; 3/5 | edge shift > 2 SD toward −[sealed] ([sealed] SD on the screen) | moderate by count (3/5), low by the edge rule that decides |
 
 No-harm error rates at 5 seeds for a count-judged pattern: false alarm (a truly unmoved pattern passing ≥ .9 per seed
 judged harmed) ≈ .01; miss (a truly moved pattern failing .5 per seed judged unharmed) ≈ .50. **The registration's
@@ -84,8 +84,8 @@ Pre-stated with direction and screen size; none is a falsifier (not attributable
 so as tests they would be decided in advance):
 - **P13 summer loss rises** .18 → .25 (base already about twice the real value): a known **worsening** away from the
   source, inside the band.
-- P1_gain_1101b falls .046 → .029 (toward its .02 edge); AT4_r falls toward .05 (risk table); C4S_gap +9 SD (C4 not
-  credited); KPbT_weak_n up (KP-b not credited); G3_value −.34 → −.21.
+- P1_gain_1101b falls [sealed] → [sealed] (toward its [sealed] edge); AT4_r falls toward [sealed] (risk table); C4S_gap +9 SD (C4 not
+  credited); KPbT_weak_n up (KP-b not credited); G3_value −[sealed] → −[sealed].
 - KP-c (failing since PSTATE) is reported (KPc_l1, KPc_ratio), so the carried-list change hides no move (m3).
 - NW-h keys reported raw; the old-rule verdict is in the counterfactual.
 

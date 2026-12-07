@@ -9,7 +9,7 @@ not scored values.
 | Statistic | Expected move | Why (trace or code) | Also moved by |
 |---|---|---|---|
 | **K55-a / K55-b / K55-b′** (new) | .002 → .395 / ≈ 0 / ≈ 0 | the counted test and its guards | — |
-| **P8_pre_post** | up (taught levels +31% by day 100: .631 → .824) | co-taught partners pass gains to one another: (0,1), (1,2,3) | memory (failure shrink, forgetting floor), beliefs (effort through value) |
+| **P8_pre_post** | up (taught levels [sealed] by day 100: [sealed] → [sealed]) | co-taught partners pass gains to one another: (0,1), (1,2,3) | memory (failure shrink, forgetting floor), beliefs (effort through value) |
 | **P13_summer_loss** | likely down. Higher peaks raise the floor .5·peak, and transferred gains on components never practised never decay (`decay_to`: used = last_prac ≥ 0) | world.py 1174–1189; parsimony: coupling moves P13 by 12.9 z | **memory**: decay_to, FLOOR_FRAC, half-life. Its lead must decide whether a transferred gain stamps last_prac |
 | **P2_achievement** (cross-subject r) | small. S is within domain; cross-domain routes (M0, the science/maths and history/verbal Ω overlaps) are unchanged | — | general factor (k̃), beliefs (value tracking attainment, COUPLING-TRACE), test τ (measurement share) |
 | **P2_self_concept, DC rows** | indirect. Weekly practice accuracy rises, so class-referenced z changes only through spread; cohort z shifts | weekly_beliefs reads practice accuracy | **beliefs** (β update, the DC rows blocking v8f r5). They share the input |

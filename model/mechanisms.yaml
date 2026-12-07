@@ -42,10 +42,12 @@ mechanisms:
     isolation:
       block: knowledge growth and retention
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - locals of _lesson_targeted()
       - locals of anchor_strength()
       - locals of lessons()
@@ -211,7 +213,7 @@ mechanisms:
       grow with development (van der Maas 2006; no counted target), (4) a boost persists longer as coupling rises
       (EQUATION-AUDIT section 1 addendum 2; not borne out: the re-derived intervention trace keeps .46 with
       coupling and .55 without, the rival_coupling_cc factorial's year-2 tutoring .51 and .47). In the
-      simulator it also carries P13_summer_loss (+12.9 z when removed, out/PARSIMONY.md), NWa_r, LF_rt, P8_pre_post
+      simulator it also carries P13_summer_loss (sealed z when removed, out/PARSIMONY.md), NWa_r, LF_rt, P8_pre_post
       and the lesson-encoding anchors (anchor_strength reuses M), and every theta/L proficiency readout.
     sources:
       - 'van der Maas, Dolan, Grasman, Wicherts, Huizenga & Raijmakers (2006). A dynamical model of general intelligence:
@@ -816,15 +818,17 @@ mechanisms:
   # added 3 Nov 2026 after an outside review of the state-that-day equation
   - id: effort-state
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "none"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C0"}
     isolation:
       block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - 'bus: state value'
       - 'bus: v8f_value locals'
@@ -848,8 +852,9 @@ mechanisms:
       harness: none
     certainty:  # model map record, PLAYBOOK 5b (4 Nov 2026); checked by mechanisms_registry.py
       equation: tau = motive + .4 pi + class incentive + state + engagement + GOAL_SCALE goals + IDC identity x difficulty - helplessness
-        + N(0, DAILY_SD) (effort(), world.py 1380-1391); state AR(1), half-life 10 days (1822-1823); engagement AR(1), 8 weeks
-        (1834-1835); rapid guess when tau < -1.8 or sigmoid(RG0 + RG_K (.4 - judged)) (1558-1569); test effort with stamina (2364-2376).
+        + N(0, DAILY_SD) (effort(), world.py 2523-2534); state AR(1), carry-over .21 a school day (EFF_HALF .444 = ln .5 / ln .21,
+        D0029; 3357-3358); engagement AR(1), half-life 8 weeks (3369-3370); rapid guess when tau < -1.8 or sigmoid(RG0 + RG_K
+        (.4 - judged)) (2900-2903); test effort with stamina (test_score()).
       sources:
       - term: value motive
         source: Eccles expectancy-value (K25, K35)
@@ -866,9 +871,61 @@ mechanisms:
       - term: test stamina
         source: TIMSS 2019, Debeer et al. 2014 (K50)
         read_level: unspecified
-      - term: persistent day state, engagement episodes
-        source: none; K50 reports weak carry-over of reported effort (rho .07-.08), against a 10-day half-life
-        read_level: NONE
+      - term: day state, AR(1) with a carry-over of .21 a school day (EFF_HALF .444; D0029)
+        source: 'Vasalampi, Muotka, Malmberg, Aunola & Lerkkanen 2021, Br. J. Educ. Psychol. 91(3), 997-1014: lesson-to-lesson
+          autoregression .21 [.10, .32] behavioural and cognitive engagement, .22 [.12, .33] emotional (Table 4 of the accepted
+          manuscript); a day-to-day carry-over of a behavioural timing index on ASSISTments 2012-13, grades 6-8, .212 [.153,
+          .265] (D0029); Malmberg & Martin 2019, Contemp. Educ. Psychol. 58, 299-309: next lesson .07, same subject next day
+          .08 (manuscript pp. 11-12), lower. All three are lag-1: none shows the AR(1) form beyond one day, a lesson lag is
+          not a school day, and two are self-report (reviews/2026-12-04-c0-sources-four-mechanisms.md)'
+        read_level: 'Vasalampi et al. 2021 Table 4 and Malmberg & Martin 2019 pp. 11-12, read 25-26 Nov (not re-read 4 Dec);
+          the ASSISTments carry-over is the programme''s own analysis'
+      - term: engagement episode, weekly AR(1) with a half-life of ENGAGE_HALF_LIFE 8 weeks
+        source: 'Jang, Kim & Reeve 2012, J. Educ. Psychol. 104(4), 1175-1188, doi 10.1037/a0028089: latent classroom
+          engagement of 500 Korean 8th-graders at weeks 2, about 9 and 16 of a 17-week semester correlates .69 (T1-T2), .71
+          (T2-T3) and .52 (T1-T3) (Table 2, p. 1182; design p. 1179). A stable share plus a weekly AR(1) solved on the three
+          (derived, not reported by the paper) gives a half-life of 6.2-9.5 weeks, 9.5 at the best-fitting placement of T2.
+          Jang, Kim & Reeve 2016, Learning and Instruction 43, 27-38, doi 10.1016/j.learninstruc.2016.01.002: latent engagement
+          at weeks 1, 9 and 17 correlates .77, .68 and .67 (Table 5); the same fit gives a half-life of 3.5 weeks with a
+          stable share of .66 (disengagement 2.5 weeks). Sourced range 3.5-9.5 weeks: the model''s 8 sits at the top of the
+          2012 range and outside the 2016 value; the number is unchanged until it is tested. Three waves only solve the model;
+          the 2012 autoregressions were not stationary (p. 1183); self-reported engagement, Korean secondary students
+          (reviews/2026-12-04-c0-sources-four-mechanisms.md)'
+        read_level: 'PART (2012: Method and Procedure p. 1179, Table 2 p. 1182, p. 1183; 2016: Table 5)'
+      - term: class incentive, a per-class intercept on tau, N(0, .3) drawn once per class
+        source: 'ANALOGUE. Blazar & Kraft 2017, Educ. Eval. Policy Anal. 39(1), 146-170, doi 10.3102/0162373716670260:
+          teacher-level random effects, SD of the teacher-level variance .14 Self-Efficacy in Math, .15 Behavior in Class,
+          .31 Happiness in Class, against .17-.18 on maths tests (Table 4, p. 156); upper-elementary maths classrooms. The
+          source''s intercept is on self-reported attitudes and teacher-rated behaviour, not effort, and belongs to a
+          teacher, not an incentive; the model''s .3 is in tau units and is compared at C3 (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (ERIC copy EJ1128763: Table 4 p. 156 and the text beside it)'
+      - term: goal weights on effort, GOAL_SCALE x GOAL_SCALE_GB x (.2 MAP + .1 PAP - .15 WA - .05 PAV)
+        source: 'SOURCED for the sign of MAP, WA and PAV; the weights are judgement. Putwain, Symes, Nicholson & Becker 2018,
+          Learn. Individ. Differ. 68, 12-19, doi 10.1016/j.lindif.2018.09.006: mastery-approach predicts later behavioural
+          engagement beta .38, performance-approach beta .03 (p .79) (Results, manuscript p. 14), latent correlations .57
+          and .43 (Table 3), 1,057 English pupils aged 9-11; Mendoza & King 2022, Eur. J. Psychol. Educ. 37(2), 325-340,
+          doi 10.1007/s10212-020-00521-1: work avoidance predicts behavioural disengagement beta .398 (Results), 1,524
+          students in 50 classes; Senko, Hulleman & Harackiewicz 2011, Educ. Psychol. 46(1), 26-47: performance-avoidance
+          with disorganised study, self-handicapping and help avoidance, performance-approach with effort and persistence.
+          DISAGREEMENT, not resolved: the model''s +.1 on PAP against a unique effect of about 0 in Putwain et al. (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (Putwain et al. accepted manuscript, Results and Table 3; Mendoza & King, PubMed Central copy,
+          Method and Results); FULL (Senko et al. 2011)'
+      - term: daily noise N(0, DAILY_SD), drawn fresh each call of effort(), once per attempt
+        source: 'ANALOGUE. Martin, Mansour & Malmberg 2020, Educ. Psychol. 40(9), 1113-1135, doi 10.1080/01443410.2018.1545997:
+          experience sampling, persistence variance lesson (within day) .34 (32%), day .01 (1%), week .01 (1%), student .69
+          (66%); disengagement lesson .40 (37%) (Table 2); the lesson level holds 17-41% across measures (Results). It
+          sources a large occasion-level share with almost none at the day level; the source''s occasion is a lesson and
+          its measure self-report, the model''s an attempt (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (Table 2 and Results)'
+      - term: rapid-guess rule, chance-level response when tau < -1.8 or with probability sigmoid(RG0 + RG_K (.4 - judged))
+        source: 'ANALOGUE. Wise & DeMars 2006, J. Educ. Meas. 43(1), 19-38, doi 10.1111/j.1745-3984.2006.00002.x (read in its
+          AERA 2005 version, ERIC ED490201): solution behaviour a dichotomy set by a response-time threshold (Eq. 1, p. 6),
+          P = 1/d under rapid guessing whatever the ability (Eqs. 3-4, pp. 7-8). Lindner, Ludtke & Nagy 2019, Front.
+          Psychol. 10, 1533, doi 10.3389/fpsyg.2019.01533: a logit model of rapid guessing (Eq. 1, p. 5), low expectancy
+          when items are too hard (p. 2), lower working memory and ability with more and earlier rapid guessing (Table 3,
+          p. 9). The sources switch on response time; the model on latent effort or judged chance; -1.8, RG0 and RG_K
+          are not sourced (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (Wise, DeMars & Kong 2005 pp. 5-8; Lindner et al. 2019 pp. 2, 5, 9)'
       null_model: effort = daily noise only (no_state)
       conditions:
         assessment_support: test-taking effort (K42), rapid guessing in low-stakes tests (K49 Lindner 2019), TIMSS/PISA position
@@ -917,10 +974,17 @@ mechanisms:
           judgement: 13
           structural: 0
         tier: insufficient
-        basis: 'below C0: a term of the main claim has no source, so no rung rests on data'
-      rung: none
-      rung_evidence: []
-      rung_blockers: 'C0: the persistent state and engagement terms have no source, and K50 argues against their persistence'
+        basis: 'C0 (every term names a source, four of them analogues); no rung rests on data'
+      rung: C0
+      rung_evidence:
+      - rung: C0
+        evidence:
+        - reviews/2026-12-04-c0-sources-four-mechanisms.md
+        - reviews/2026-12-04-c0-sources-three-mechanisms.md
+      rung_blockers: 'C1: a falsification signature is not written. Carried to C3: four terms rest on analogues (class
+        incentive, daily noise, rapid-guess rule; the goal weights'' sizes are judgement); the model''s +.1 on
+        performance-approach against a unique effect of about 0 (Putwain et al. 2018); five terms (value motive,
+        conscientiousness, identity x difficulty, helplessness, stamina) name sources whose read level is unspecified'
       performance:
         held_out_targets:
         - P7_level_ratio
@@ -942,15 +1006,16 @@ mechanisms:
         level: harness
         rival: level-only staleness harness (FLAGS.yaml)
       next_step:
-        action: 'source or remove the persistent state term: size day-level carry-over on a held corpus (ASSISTments 2012-13 response
-          times, K58) after a planted-effect floor'
-        rung_it_reaches: C0
-        horizon: weeks
+        action: 'write the falsification signature (a lesson-level share of effort variance outside the sourced 17-41%, or
+          rapid guesses above chance accuracy, counts against the form); read the five unspecified sources; a test of the
+          engagement half-life against the sourced 3.5-9.5 weeks (the model''s 8 is outside the 2016 value)'
+        rung_it_reaches: C1
+        horizon: now
         needs_people: none
-      focus_score: 18
+      focus_score: 15
       focus_inputs:
         influence: 3
-        distance_to_C5: 6
+        distance_to_C5: 5
         open_misses: 1
       inputs:
         ablations:
@@ -960,6 +1025,7 @@ mechanisms:
         - V8F_TE1_r_effort_score
         - V8F_TE3_effort_given_sc
         - V8E_r_effort_pre
+        - ES_day_carry_r
     status: proposed
     claim: "One scalar per attempt (tau) carries effort and focus and drives accuracy, rapid guessing, response time and learning (world.effort; attempt; test sittings with stamina)."
     current_form: "tau = value or self-concept motive + .4 conscientiousness + class incentive + day state + engagement episode + goals + identity x difficulty - helplessness + daily noise; tests add item noise and a stamina slope"
@@ -968,11 +1034,10 @@ mechanisms:
         mechanism: "the learning rate does not drift: DRIFT_SD 0 (removal test)"
         discriminating_prediction: 'grey-box S3 found learner-level dynamics NOT JUSTIFIED; held-out targets in band with
                                      DRIFT_SD 0 make the drift surplus (findings.yaml F-greybox)'
-      - name: "short day state"
-        mechanism: "the day state carries little from one day to the next: STATE_HL_SHORT on"
-        discriminating_prediction: 'effort-persistence measured day-to-day carry .21 [.15, .27] against the model''s .86;
-                                     the flight bundle already sets it; a registration decides the simulator default (findings.yaml
-                                     F-effort-persistence)'
+      - name: "ten-day day state"
+        mechanism: "the earlier form: the day state keeps a half-life of 10 school days (EFF_HALF 10, the default before D0029)"
+        discriminating_prediction: 'day-to-day carry-over of about .93 against the sources'' .21 (Vasalampi et al. 2021) and
+                                     .07-.08 (Malmberg & Martin 2019); the short-lag form replaced it in the release base (D0029)'
       - name: "state matters more on harder items"
         mechanism: 'Withheld until the study it comes from is published; the setting stands as set.'
         discriminating_prediction: "PISA: anxiety costs more on harder items (-0.022), self-efficacy helps more (+0.036); an additive term cannot produce a difficulty slope (findings.yaml F-pisa-affect; archived MODEL-OF-LEARNING.md P8)"
@@ -999,6 +1064,8 @@ mechanisms:
       - '10 Nov 2026, grey-box removal batch: DRIFT_SD 0 NOT RUN. The rate drift is not in the base (world.py draws it
           only with RIVAL containing C, never adopted, v7a); the quick check changed 0 of 448 statistics. This rival removes
           nothing; recorded as an unadopted rival, corrected'
+      - 'D0029 (final calibration): the short-lag day state, a carry-over of .21 a school day (EFF_HALF .44414), entered
+          the release base in place of the ten-day state, which is now a rival; the engagement episode kept (ENG_EPISODE 1)'
 
   # added 3 Nov 2026 after an outside review of the load equation
   - id: cognitive-load
@@ -1007,11 +1074,13 @@ mechanisms:
     isolation:
       block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - 'bus: state value'
       - 'bus: v8f_value locals'
@@ -1419,6 +1488,8 @@ mechanisms:
         - no_forgetting
         reads:
         - P13_summer_loss
+        - MF_longgap_drop
+        - MF_longgap_vs_short
     status: proposed
     design_note: reviews/2026-11-03-memory-trio-design.md
     claim: >-
@@ -1662,7 +1733,7 @@ mechanisms:
                         traces/memory_ensemble.md and .json (rule written before the run; seeds 0-2, N 500): 37 of 129
                         outputs DEPEND on the choice. Almost all of it is R1, the missing floor: retention of a gain after
                         1/4/12 weeks unused .91/.80/.68 under the current form against .69/.51/.33 under R1, and across
-                        the summer .72 against .17 (R3 .76). Even without R1 these depend: RET_12w, RET_SUMMER, LB, KPg_gap,
+                        the summer .72 against sealed (R3 sealed). Even without R1 these depend: RET_12w, RET_SUMMER, LB, KPg_gap,
                         LF_rt, M1_asymmetry, M4_downhill, NWa_r, D1, LD_high, P2_self_concept, P8_pre_gain and P8_pre_post.
                         They do not depend: P13 summer loss (.14-.24, all in band), the spaced-over-massed gain (SP1,
                         about 0 in every arm), and every C4, G2-G4, H1, P1, P4, P7, PS, Z and v8f row. A claim resting
@@ -1671,20 +1742,22 @@ mechanisms:
       PROCESS 27 prune step (traces/memory_ensemble.md section 3; rule written before the computation, no new runs): a
       rival is pruned if it fails at least 2 held-out targets by more than 2.8 seed-SEs while CURRENT passes them (tuned
       rows supporting only). R1, R2 and R3 are all KEPT, with 0 held-out failures each. The only such failure is on a
-      diagnostic row: R1 KPb_weak_n, 6.7 SE out. R1 is inside the band where CURRENT is not on P8_pre_post, KPc_l1,
+      diagnostic row: R1 KPb_weak_n, sealed SE out. R1 is inside the band where CURRENT is not on P8_pre_post, KPc_l1,
       KPc_ratio and LB_ratio(_k). The band stays at four arms, and the flagged targets are those of section 3a.
   # added 3 Nov 2026 after an outside review of the response equation
   - id: response-and-within-task-learning
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "none"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C0"}
     isolation:
       block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - 'bus: state value'
       - 'bus: v8f_value locals'
@@ -1716,9 +1789,49 @@ mechanisms:
                   rules compared in KT (strand2). The blend''s form is sourced; its weight .5, one fixed for every item,
                   is a judgement (XES3G5M: 21.6% of triples conjunctive, a separate study)'
         read_level: 'FULL (Almond et al. 2001); SECONDARY (Spray et al. 1990, via sirt documentation)'
-      - term: log ability scale
-        source: 'none (world.py docstring: chosen because levels sit above K)'
-        read_level: NONE
+      - term: log ability scale, A = 1.6 log(theta/.6)
+        source: 'Rasch 1961, Proc. Fourth Berkeley Symposium on Mathematical Statistics and Probability, vol. 4, 321-333: the
+          multiplicative model P = theta sigma / (1 + theta sigma), ability and easiness on ratio scales, so the logit is linear
+          in log ability (eq. 3.1-3.2, pp. 323-324). A = 1.6 log(theta/.6) is that form with two constants, neither sourced:
+          .6 the origin (the level at which A = 0; it trades exactly against item difficulty: structural) and 1.6 the unit
+          (judgement). With level growing about linearly with practice, the implied count curve is log(1 + x), the feature
+          logistic knowledge tracing keeps (Pavlik & Eglington 2023, JEDM 15(3), 58-86, p. 60, Table 8 p. 74); AFM fits a
+          linear gain per opportunity (Koedinger et al. 2023), so the log form is not tested here on step data in maths
+          (reviews/2026-12-04-c0-sources-four-mechanisms.md)'
+        read_level: 'PART (Rasch 1961 sections 1-3, eq. 3.1-3.11; Pavlik & Eglington 2023 p. 60 and Table 8)'
+      - term: gain form, a constant rate relative to what is left, level += gain x max(0, 1 - theta/L)
+        source: 'ANALOGUE. Heathcote, Brown & Mewhort 2000, Psychon. Bull. Rev. 7(2), 185-207, doi 10.3758/BF03212979: "an
+          exponential function implies a constant learning rate relative to the amount left to be learned" (authors''
+          final manuscript p. 4); the relative learning rate, constant under the exponential (Eqs. 2 and 4, pp. 6-7). The
+          source fits response-time practice curves; the model''s level is latent (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (authors'' final manuscript pp. 1-7)'
+      - term: gain per opportunity, G_PRACTICE x rate
+        source: 'SOURCED. Koedinger, Carvalho, Liu & McLaughlin 2023, PNAS 120(13), doi 10.1073/pnas.2221311120: median .09 log odds per
+          opportunity, little variation in rate across students (Results; the G_PRACTICE range in constants.yaml);
+          rate as aptitude, Carroll 1963, Teach. Coll. Rec. 64(8), 723-733, section Time allowed for learning. G_PRACTICE
+          is on the level scale, not log odds: the comparison through A is C3 (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'FULL (Koedinger et al. 2023, as in constants.yaml); FULL (Carroll 1963)'
+      - term: effort factor sigmoid(1.5 + tau) and no gain on a rapid guess
+        source: 'ANALOGUE. Carroll 1963, sections Perseverance (only time actively engaged counts; learning falls in
+          proportion) and The complete model (degree of learning = f(time spent / time needed)); a rapid guess is not
+          engagement with the item (Wise & DeMars 2006, as in effort-state). Carroll''s factor is a ratio of engaged
+          time, the model''s a logistic in effort per attempt; the centre 1.5 is judgement (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: FULL (Carroll 1963; no page numbers in the copy read, sections named)
+      - term: failure weight, FAIL_LEARN after a failed recall
+        source: 'form SOURCED. Performance Factors Analysis, Pavlik, Cen & Koedinger 2009, doi 10.3233/978-1-60750-028-5-531:
+          separate success and failure weights (Eq. 3, p. 532). DISAGREEMENT on the value, not resolved: the sourced
+          range is .5-1.3, centre .9 (Kornell, Hays & Bjork 2009 Exp. 5, constants.yaml); the model''s .5 is at its lower
+          edge (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (Pavlik et al. 2009 section 1, p. 532); FULL (Kornell et al. 2009)'
+      - term: retrieval-effort bonus (1 + RE_C (1 - p)) / (1 + RE_C/2) after a successful recall
+        source: 'direction SOURCED. Pyc & Rawson 2009, J. Mem. Lang. 60(4), 437-447, doi 10.1016/j.jml.2009.01.004:
+          difficult but successful retrievals are better for memory (abstract p. 437); Exp. 2 final test .87 after long
+          lags against .62 after short (p. 443). Difficulty there is set by the lag, here by the predicted p; the linear
+          form and RE_C are judgement (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (abstract; Exp. 2 results)'
+      - term: overload, exp(-GAMMA_L over)
+        source: 'the cognitive-load record (its sources and the GAMMA_L range in constants.yaml)'
+        read_level: as in the cognitive-load record
       null_model: a constant per-learner accuracy (no component structure)
       conditions:
         assessment_support: unspecified
@@ -1754,18 +1867,20 @@ mechanisms:
         - RT_SD
         constants:
           sourced: 0
-          fitted: 0
-          judgement: 9
+          fitted: 1
+          judgement: 8
           structural: 1
         tier: insufficient
-        basis: 'below C0: a term of the main claim has no source, so no rung rests on data'
-      rung: none
-      rung_evidence: []
-      rung_blockers: 'C0: the log ability scale A = 1.6 log(theta/.6) has no source (the world.py docstring says it was
-                       chosen because levels sit above K); the logistic response and the min-mean blend are sourced (20
-                       Nov). AFM and PFA put learning linear in opportunities on the logit (row 133), so the log mapping
-                       of level is a structural assumption that needs a source or a data comparison of log against linear
-                       level on step data'
+        basis: 'C0 (every term names a source, two of the gain''s terms analogues); no rung rests on data'
+      rung: C0
+      rung_evidence:
+      - rung: C0
+        evidence:
+        - reviews/2026-12-04-c0-sources-four-mechanisms.md
+        - reviews/2026-12-04-c0-sources-three-mechanisms.md
+      rung_blockers: 'C1: a falsification signature is not written. Carried to C3: FAIL_LEARN .5 sits at the lower edge
+        of its sourced range (centre .9); the relative-rate form and the effort factor rest on analogues; the blend weight
+        .5 and the log unit 1.6 are judgement'
       performance:
         held_out_targets:
         - LC_rho
@@ -1799,15 +1914,16 @@ mechanisms:
         level: harness
         rival: format confound in the registered key (FLAGS.yaml)
       next_step:
-        action: 'source the log ability scale, or compare log against linear level in the logit on spent step data
-          (development only); the blend weight per task type (XES3G5M triples already read) is a C3 matter'
-        rung_it_reaches: C0
+        action: 'write the falsification signature (a gain per opportunity outside the sourced .02-.12 log odds, or
+          failed recalls learning more than successes, counts against the form); the blend weight per task type, the
+          log curve''s scale and FAIL_LEARN against its range are C3 matters'
+        rung_it_reaches: C1
         horizon: weeks
         needs_people: none
-      focus_score: 60
+      focus_score: 50
       focus_inputs:
         influence: 5
-        distance_to_C5: 6
+        distance_to_C5: 5
         open_misses: 2
       inputs:
         ablations: []
@@ -1849,7 +1965,7 @@ mechanisms:
       - '9 Nov 2026, grey-box S3 (a separate study): learner-level dynamics (M5) NOT JUSTIFIED, against per-learner rates
           RATE_B, RATE_V; applied to E3 only (findings.yaml F-greybox)'
       - '10 Nov 2026, grey-box removal batch: RATE_COMMON 1 SURPLUS on the held-out graded rows (C2 .0427 -> .0418, C1
-          -.589 -> -.630). Report-only: gated harm on EE1 (+5.9 SD), G3 and KP-b (no-veto set) and N2_bottom out of band
+          -.589 -> sealed). Report-only: gated harm on EE1 (sealed SD), G3 and KP-b (no-veto set) and N2_bottom out of band
           by count (edge-sitting in base). Removal candidate with that spread harm noted (out/audit/greybox-removal-2026-11-10.md)'
   # added 3 Nov 2026 after an outside review of the observation equation
   - id: observation-measurement
@@ -1858,12 +1974,14 @@ mechanisms:
     isolation:
       block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - 'bus: state value'
       - 'bus: v8f_value locals'
@@ -1993,7 +2111,6 @@ mechanisms:
         - G4_wa
         - H1_bottom_1101b
         - H1_top_1101b
-        - IL1_d1
         - KPa_intuitive
         - KPg_gap
         - LA_diff
@@ -2033,7 +2150,7 @@ mechanisms:
         misses:
         - target: AT4_r
           level: target
-          note: pattern AT4 carried, every seed, pass voided; passed only under the retired band [.05, .20]; staged band [.16, .23]
+          note: pattern AT4 carried, every seed, pass voided; passed only under the retired band [N, N]; staged band [N, N]
             is a cross-sectional level r, harness a 2-year prior-independent forward accumulation (out/audit/at4r-miss-audit-2026-11-12.md);
             comparison voided
         - target: AT5_d
@@ -2060,17 +2177,13 @@ mechanisms:
           note: pattern G4 failing
         - target: G4_wa
           level: harness
-          note: 'pattern G4 failing; Minor: band '
+          note: 'pattern G4 failing; Minor: band sealed-sealed is narrower than the source''s own sealed CI [sealed, sealed] (k = 3; PI sealed to sealed), and the harness''s latent predictor would re'
         - target: H1_bottom_1101b
           level: unspecified
           note: pattern H1 failing
         - target: H1_top_1101b
           level: unspecified
           note: pattern H1 failing
-        - target: IL1_d1
-          level: harness
-          note: 'pattern IL1 failing, out of reach; Harness estimand differs from the band''s sources in materials and design: chess
-            and typing components in one between-learner session against within-student Grad'
         - target: KPa_intuitive
           level: harness
           note: pattern KP-a failing, out of reach; Band rests on one item in one section (36 of 46 error points, N 28 per Redish);
@@ -2080,13 +2193,13 @@ mechanisms:
           note: pattern LA failing
         - target: LA_r
           level: target
-          note: 'pattern LA failing; The ''>= '
+          note: 'pattern LA failing; The ''>= sealed'' edge has no printed value behind it in what was read: Rodriguez 2003''s abstract says only ''approaches unity''; the nearest printed figure (Breuer'
         - target: LC_rho
           level: harness
           note: pattern LC failing, out of reach; Direction error in the LC/Z1 harness review's disclosure, not in the band
         - target: M4_density
           level: harness
-          note: 'pattern M4 failing, out of reach; The band '
+          note: pattern M4 failing, out of reach; The band sealed-sealed is the range of single-classroom densities, but the harness computes the mean over classes; the source's mean is sealed (SD sealed, 54 cl
         - target: NWa_r
           level: unspecified
           note: pattern NW-a failing, out of reach
@@ -2096,8 +2209,7 @@ mechanisms:
             flag and warns that an acceleration is not a sudden jump; the threshold > '
         - target: P10_var_ratio
           level: target
-          note: 'pattern P10 failing, out of reach; No magnitude in the source: anomalous variance is ''large increases in the variance
-            of behavioral variables near a catastrophe''; the ratio >= 1'
+          note: "pattern P10 failing, out of reach; No magnitude in the source: anomalous variance is 'large increases in the variance of behavioral variables near a catastrophe'; the ratio >= sealed and the 10-0"
         - target: P4_expert
           level: unspecified
           note: pattern P4 failing
@@ -2201,11 +2313,11 @@ mechanisms:
         rung_it_reaches: C3
         horizon: weeks
         needs_people: none
-      focus_score: 3198
+      focus_score: 3075
       focus_inputs:
         influence: 41
         distance_to_C5: 3
-        open_misses: 26
+        open_misses: 25
       inputs:
         ablations: []
         reads: []
@@ -2249,7 +2361,7 @@ mechanisms:
       equation: 'estimator.py (not in world.py; reads answers only): s_lk = mu_k + lambda_k g_l + u_lk + beta log(1 + earlier
         attempts on k), g ~ N(0,1), u ~ N(0, D_k); P(y=1) = c_i + (d_i - c_i) sigmoid(a_i (s - b_i)); each answer a Gaussian
         site by moment matching (fstep.run_gauss, adf), evidence decayed by (1 + 0.1 days)^-0.5 at the next update; items
-        and prior by EM on a separate calibration cohort; claims P(s^ > c | y) on the reference success logit s^'
+        and prior by EM on a separate calibration cohort; claims the domain score: expected P(correct) on the competency''s item population, unaided, with no item memory, at a stated horizon; next-answer correctness is a required check, and the recovery test is on the same scale (P(s^ > c | y) on the reference success logit s^ is retired as the claim)'
       sources:
       - term: higher-order state (general level plus skill-local u)
         source: 'de la Torre & Douglas 2004, Psychometrika, doi:10.1007/bf02295640 (citation checked on Crossref); grey-box
@@ -2335,7 +2447,6 @@ mechanisms:
         - G4_wa
         - H1_bottom_1101b
         - H1_top_1101b
-        - IL1_d1
         - KPa_intuitive
         - KPg_gap
         - LA_diff
@@ -2375,7 +2486,7 @@ mechanisms:
         misses:
         - target: AT4_r
           level: target
-          note: pattern AT4 carried, every seed, pass voided; passed only under the retired band [.05, .20]; staged band [.16, .23]
+          note: pattern AT4 carried, every seed, pass voided; passed only under the retired band [N, N]; staged band [N, N]
             is a cross-sectional level r, harness a 2-year prior-independent forward accumulation (out/audit/at4r-miss-audit-2026-11-12.md);
             comparison voided
         - target: AT5_d
@@ -2402,17 +2513,13 @@ mechanisms:
           note: pattern G4 failing
         - target: G4_wa
           level: harness
-          note: 'pattern G4 failing; Minor: band '
+          note: 'pattern G4 failing; Minor: band sealed-sealed is narrower than the source''s own sealed CI [sealed, sealed] (k = 3; PI sealed to sealed), and the harness''s latent predictor would re'
         - target: H1_bottom_1101b
           level: unspecified
           note: pattern H1 failing
         - target: H1_top_1101b
           level: unspecified
           note: pattern H1 failing
-        - target: IL1_d1
-          level: harness
-          note: 'pattern IL1 failing, out of reach; Harness estimand differs from the band''s sources in materials and design: chess
-            and typing components in one between-learner session against within-student Grad'
         - target: KPa_intuitive
           level: harness
           note: pattern KP-a failing, out of reach; Band rests on one item in one section (36 of 46 error points, N 28 per Redish);
@@ -2422,13 +2529,13 @@ mechanisms:
           note: pattern LA failing
         - target: LA_r
           level: target
-          note: 'pattern LA failing; The ''>= '
+          note: 'pattern LA failing; The ''>= sealed'' edge has no printed value behind it in what was read: Rodriguez 2003''s abstract says only ''approaches unity''; the nearest printed figure (Breuer'
         - target: LC_rho
           level: harness
           note: pattern LC failing, out of reach; Direction error in the LC/Z1 harness review's disclosure, not in the band
         - target: M4_density
           level: harness
-          note: 'pattern M4 failing, out of reach; The band '
+          note: pattern M4 failing, out of reach; The band sealed-sealed is the range of single-classroom densities, but the harness computes the mean over classes; the source's mean is sealed (SD sealed, 54 cl
         - target: NWa_r
           level: unspecified
           note: pattern NW-a failing, out of reach
@@ -2438,8 +2545,7 @@ mechanisms:
             flag and warns that an acceleration is not a sudden jump; the threshold > '
         - target: P10_var_ratio
           level: target
-          note: 'pattern P10 failing, out of reach; No magnitude in the source: anomalous variance is ''large increases in the variance
-            of behavioral variables near a catastrophe''; the ratio >= 1'
+          note: "pattern P10 failing, out of reach; No magnitude in the source: anomalous variance is 'large increases in the variance of behavioral variables near a catastrophe'; the ratio >= sealed and the 10-0"
         - target: P4_expert
           level: unspecified
           note: pattern P4 failing
@@ -2541,11 +2647,11 @@ mechanisms:
         rung_it_reaches: C2
         horizon: weeks
         needs_people: none
-      focus_score: 4264
+      focus_score: 4100
       focus_inputs:
         influence: 41
         distance_to_C5: 4
-        open_misses: 26
+        open_misses: 25
       inputs:
         ablations: []
         reads: []
@@ -2824,7 +2930,7 @@ mechanisms:
 
   - id: spacing
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: knowledge growth and retention
       boundary_inputs:
@@ -2912,7 +3018,7 @@ mechanisms:
         basis: 'C0 on literature (FSRS and SuperMemo stability rules, Cepeda 2008); 1 of 10 constants sourced, the rest judgement
           or structural; no data test or held-out mapped target supports it. SP_FAIL''s direction is sourced (FSRS lapse), its
           size is not, and it remains a suspected compensating constant (suspected_causes)'
-      rung: C1
+      rung: C2
       rung_evidence:
       - rung: C0
         evidence:
@@ -2922,10 +3028,15 @@ mechanisms:
       - rung: C1
         evidence:
         - 'out/audit/c1-drafts-2026-11-24/spacing.md'
-      rung_blockers: 'C2: no checks.py closed-form case for space() (the success and failure multipliers and R at review at
-                       planted h and gap). C3: 1 of 10 constants sourced; SP_G2 and SP_FAIL are judgement and SP_FAIL a
-                       suspected compensating constant. C4: S1-S3 (out/audit/c1-drafts-2026-11-24/spacing.md) need a
-                       review design with two post-review delays; no such school-maths data are held'
+      - rung: C2
+        evidence:
+        - checks.py
+        - 'out/audit/c1-drafts-2026-11-24/spacing.md'
+      rung_blockers: 'C3: 1 of 10 constants sourced; SP_G2 and SP_FAIL are judgement and SP_FAIL a suspected compensating
+                       constant. C4: S1-S3 (out/audit/c1-drafts-2026-11-24/spacing.md) need a review design with two
+                       post-review delays; no such school-maths data are held. C2 residual: the closed-form cases are in
+                       checks.py SpacingClosedForm (4 Dec 2026); the null space_off is an ablation, with no byte-identity
+                       run of its own'
       performance:
         held_out_targets:
         - D1_interactivity
@@ -2979,16 +3090,18 @@ mechanisms:
         level: parameter
         rival: SP_FAIL compensates another error (M1F loses AT3, M3, N2)
       next_step:
-        action: 'a checks.py closed-form case for space(): the success multiplier 1 + SP_G2 gap/(gap + h), the failure
-                  multiplier SP_FAIL and no change within a day, at planted h and gap (S1-S3''s in-world values); spacing
-                  still rides with the memory rivals'' flagged band'
-        rung_it_reaches: C2
-        horizon: now
+        action: 'C3: a pre-stated fitting rule for SP_G2 and SP_FAIL on spent data (development only), or a source for
+                  their sizes; spacing still rides with the memory rivals'' flagged band. Done 4 Dec: checks.py
+                  SpacingClosedForm (the success multiplier 1 + SP_G2 gap/(gap + h), capped at HALF_MAX, the failure
+                  multiplier SP_FAIL, no change within a day or before a first practice, at planted h and gap and at
+                  S1-S3''s in-world values, with mutants of world.py caught)'
+        rung_it_reaches: C3
+        horizon: weeks
         needs_people: none
-      focus_score: 1408
+      focus_score: 1056
       focus_inputs:
         influence: 44
-        distance_to_C5: 4
+        distance_to_C5: 3
         open_misses: 8
       inputs:
         ablations:
@@ -3204,19 +3317,22 @@ mechanisms:
         - P5_item_repeat
     tests_run:
       - '10 Nov 2026, grey-box removal batch: MEM_FAST = MEM_DUR = 0 SURPLUS on the held-out graded rows (C2 .0427 ->
-          .0372, -13%, still 15 SD inside its edge). Report-only: Z3_increase out of band (.0138 -> .0126; edge-sitting
+          sealed, sealed, still 15 SD inside its edge). Report-only: Z3_increase out of band (sealed -> sealed; edge-sitting
           in base). Removal candidate on a thin deciding set (out/audit/greybox-removal-2026-11-10.md)'
 
   - id: lesson-attachment
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
     isolation:
-      block: misconceptions and transfer
+      block: attempt and response
+      block_without_held_out: misconceptions and transfer
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - locals of anchor_strength()
       - locals of lessons()
@@ -3299,8 +3415,8 @@ mechanisms:
         - DAYS_PER_COMP
         constants:
           sourced: 0
-          fitted: 0
-          judgement: 6
+          fitted: 1
+          judgement: 5
           structural: 1
         tier: inferred
         basis: rests on literature at the strand level and 7 of 7 judgement or structural constants; no data test or held-out
@@ -3383,14 +3499,16 @@ mechanisms:
     isolation:
       block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - w.last_fail
       harness: exists
       harness_note: 'rig 1 wind tunnel, block B07 (windtunnel_block.py; traces/windtunnel_B07.md; out/windtunnel-rig1.json):
-        FAIL, byte identity holds, P10_spurt .007 (>= .05) and P10_var_ratio 1.01 (>= 1.15) at the block''s own formation
+        FAIL, byte identity holds, P10_spurt sealed (>= sealed) and P10_var_ratio sealed (>= sealed) at the block''s own formation
         events, seeds 0-2'
     title: 'Chunks: hyperedges become one element'
     status: adopted
@@ -3473,8 +3591,8 @@ mechanisms:
                        C2: confirmed code/design disagreement (takeover grows without use; CHUNK_1104 off); the fix was
                        tested on the release base + R5 + H (diag/out/chunk1104/report.md, 24 Nov): exact, but P1_share
                        leaves its band (1.034 -> 1.074, d +.040, paired SE .046), so not adopted; re-tested on 38 seeds
-                       on the base with R5 (diag/out/chunk1104-retest/report.md): exact again, P1_share 1.045 -> 1.075
-                       (d +.030, paired SE .012) and KPbT_weak_n .401 -> .400 leave their bands, not adopted; disclosed
+                       on the base with R5 (diag/out/chunk1104-retest/report.md): exact again, P1_share sealed -> sealed
+                       (d sealed, paired SE sealed) and KPbT_weak_n sealed -> sealed leave their bands, not adopted; disclosed
                        (out/release/disclosures-draft.md section 35)'
       performance:
         held_out_targets:
@@ -3491,8 +3609,7 @@ mechanisms:
             catastrophe flag and warns that an acceleration is not a sudden jump; the threshold > '
         - target: P10_var_ratio
           level: target
-          note: 'pattern P10 failing, out of reach; No magnitude in the source: anomalous variance is ''large increases in
-            the variance of behavioral variables near a catastrophe''; the ratio >= 1'
+          note: "pattern P10 failing, out of reach; No magnitude in the source: anomalous variance is 'large increases in the variance of behavioral variables near a catastrophe'; the ratio >= sealed and the 10-0"
         basis: 'out/ledger/pattern-status.json (base-s2 pattern table frozen from a working note not in this repository,
                  seeds 0-4; carried = passes >= 3 of 5)'
       influence:
@@ -3530,13 +3647,16 @@ mechanisms:
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
-      block: misconceptions and transfer
+      block: attempt and response
+      block_without_held_out: misconceptions and transfer
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - locals of test_score()
       - ret:logistic_resp
@@ -3630,7 +3750,6 @@ mechanisms:
         - APPLY_SHARE
         - SPAN0
         - SPAN_G
-        - TR_COST
         - SPAN_CASE
         - SPAN_CMP
         - SPAN_INV
@@ -3640,10 +3759,10 @@ mechanisms:
         constants:
           sourced: 0
           fitted: 0
-          judgement: 10
+          judgement: 9
           structural: 0
         tier: inferred
-        basis: rests on literature at the strand level and 10 of 10 judgement or structural constants; no data test or held-out
+        basis: rests on literature at the strand level and 9 of 9 judgement or structural constants; no data test or held-out
           mapped target supports it
       rung: C2
       rung_evidence:
@@ -3709,6 +3828,7 @@ mechanisms:
       block: attempt and response
       boundary_inputs:
       - 'bus: attempt outcome'
+      - 'bus: calendar locals'
       - 'bus: practice volume and selection'
       - 'bus: state beta'
       - 'bus: state gaming'
@@ -3716,7 +3836,7 @@ mechanisms:
       - 'bus: v8f_value locals'
       harness: exists
       harness_note: 'rig 1 wind tunnel, block B48 alone (windtunnel_block.py; rule and result traces/windtunnel_B48.md;
-        out/windtunnel-rig1.json): PASS, byte identity over the year, IL1_d1 alone .297 (seeds 0-2, N 1,500; band .2-.7,
+        out/windtunnel-rig1.json): PASS, byte identity over the year, IL1_d1 alone sealed (seeds 0-2, N 1,500; band sealed-sealed,
         row provisional), null DISC_G 0 -.024'
     title: Discrimination between neighbouring components
     status: adopted
@@ -3815,15 +3935,10 @@ mechanisms:
         test sittings); C4: S1 needs the on-age harness and the confusion flag logged; S4 and S5 lean against the form on held
         data, weakly'
       performance:
-        held_out_targets:
-        - IL1_d1
+        held_out_targets: []
         passing: 0
         passing_targets: []
-        misses:
-        - target: IL1_d1
-          level: harness
-          note: 'pattern IL1 failing, out of reach; Harness estimand differs from the band''s sources in materials and design:
-            chess and typing components in one between-learner session against within-student Grad'
+        misses: []
         basis: 'out/ledger/pattern-status.json (base-s2 pattern table frozen from a working note not in this repository,
                  seeds 0-4; carried = passes >= 3 of 5)'
       influence:
@@ -3839,11 +3954,11 @@ mechanisms:
         rung_it_reaches: C2
         horizon: now
         needs_people: none
-      focus_score: 4
+      focus_score: 0
       focus_inputs:
         influence: 1
         distance_to_C5: 4
-        open_misses: 1
+        open_misses: 0
       inputs:
         ablations:
         - no_discrimination
@@ -3854,11 +3969,14 @@ mechanisms:
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
     isolation:
-      block: misconceptions + option-elimination
+      block: knowledge growth and retention
+      block_without_held_out: misconceptions and transfer
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - locals of _discussion_learning()
       - locals of _lesson_targeted()
       - locals of answer_kind()
@@ -3891,7 +4009,7 @@ mechanisms:
         KP-g); strong cross-fragment association within a domain (the form predicts about 0 given attainment); change
         spreads domain-wide (C1 draft S2, S3, S5)
       falsification_signature: 'C1 draft S2, S3, S5 (out/audit/c1-drafts-2026-11-06/misconceptions.md). S2 (existing target
-                                 KPg_gap): sinks the form if the gap is <= .05 with its interval excluding .15 (.15 is
+                                 KPg_gap): sinks the form if the gap is <= sealed with its interval excluding sealed (sealed is
                                  judgement, K1-g; diSessa, Gillespie & Esterly 2004 ABSTRACT, FULL section 4.2 via target-ages-verified:
                                  12 of 18 gave different answers for isomorphic situations; Smith & Wittmann 2008 FULL;
                                  KP-g supports the sign, not the size). S3, the sharpest: sinks the form if the cross-fragment
@@ -3920,7 +4038,7 @@ mechanisms:
         limit (C1 draft S1)
       falsification_signature: 'C1 draft S1 (out/audit/c1-drafts-2026-11-06/misconceptions.md), on existing targets: sinks the form in favour of the null if the
         school-minus-everyday accuracy difference (KPa_diff) has an interval including 0 (Steinberg & Sabella 1997 via Bao &
-        Redish, SECONDARY: 90% vs 54%, .36; K1-a band .20-.45). The intuitive share (KPa_intuitive, band >= .6; 36 of 46 lost
+        Redish, SECONDARY: sealed vs sealed, sealed; K1-a band sealed-sealed). The intuitive share (KPa_intuitive, band >= sealed; 36 of 46 lost
         points, .78, derived) does not separate them alone, since elimination imitates part of it (K49 section 1, EL1).
         Compute the item-level statistic (one isomorphic pair per component) beside the pooled one before reading it'
     certainty:
@@ -4120,13 +4238,16 @@ mechanisms:
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
     isolation:
-      block: misconceptions and transfer
+      block: attempt and response
+      block_without_held_out: misconceptions and transfer
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - locals of _r188_known()
       - locals of answer_kind()
       - locals of answer_short()
@@ -4251,12 +4372,14 @@ mechanisms:
 
   - id: familiarity-recognition
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: knowledge growth and retention
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - locals of answer_kind()
       - locals of answer_short()
       - locals of test_score()
@@ -4347,7 +4470,7 @@ mechanisms:
         tier: inferred
         basis: rests on literature at the strand level and 3 of 3 judgement or structural constants; no data test or held-out
           mapped target supports it
-      rung: C1
+      rung: C2
       rung_evidence:
       - rung: C0
         evidence:
@@ -4357,10 +4480,15 @@ mechanisms:
         - out/audit/c1-drafts-2026-11-06/familiarity-recognition.md
         - 'an earlier decision'
         - 'an earlier decision'
-      rung_blockers: 'C2: no checks.py closed-form case for response.observed on MC (c + (1 - c)(q + (1 - q) FAM_REC f
-        (1 - lure))), the familiarity gains (FAM_G on every attempt, FAM_LESSON) and its slower forgetting (FAM_HALF_X); C4:
+      - rung: C2
+        evidence:
+        - checks.py
+        - response.py
+      rung_blockers: 'C3: FAM_G, FAM_LESSON and FAM_REC are judgement, with no pre-stated fitting rule on spent data; C4:
         S2-exp needs an experiment, S3 stem-equivalent pairs at school age (none held); a strand must read state-trace
-        analysis (Dunn 2008) before S1 is registered'
+        analysis (Dunn 2008) before S1 is registered. C2 residual: the closed-form cases are in checks.py
+        FamiliarityClosedForm (4 Dec 2026); the lesson gain FAM_LESSON (1 - f) has no closed-form case, and the null
+        no_familiarity is an ablation, with no byte-identity run of its own'
       performance:
         held_out_targets:
         - D1_interactivity
@@ -4403,7 +4531,7 @@ mechanisms:
           note: pattern LA failing
         - target: LA_r
           level: target
-          note: 'pattern LA failing; The ''>= '
+          note: 'pattern LA failing; The ''>= sealed'' edge has no printed value behind it in what was read: Rodriguez 2003''s abstract says only ''approaches unity''; the nearest printed figure (Breuer'
         - target: LC_rho
           level: harness
           note: pattern LC failing, out of reach; Direction error in the LC/Z1 harness review's disclosure, not in the band
@@ -4417,16 +4545,18 @@ mechanisms:
         level: unspecified
         rival: observation-measurement
       next_step:
-        action: 'checks.py closed-form cases: observed() on MC and CR at planted q, f, lure; one attempt''s familiarity
-          gain FAM_G (1 - f) with gen 0 leaving theta; the familiarity floor .5 x peak and the 3x half-life; then the
-          S2-exp world computation of D'
-        rung_it_reaches: C2
-        horizon: now
+        action: 'the S2-exp world computation of D (the C1 signature''s size, computed before any registration); C3
+          needs a pre-stated fitting rule for FAM_REC, FAM_G and FAM_LESSON on spent data. Done 4 Dec: checks.py
+          FamiliarityClosedForm (observed() on MC and CR at planted q, f, lure; one attempt''s familiarity gain FAM_G (1 -
+          f) with gen 0 leaving theta; the familiarity floor .5 x peak and the 3x half-life; mutants of world.py and
+          response.py caught)'
+        rung_it_reaches: C3
+        horizon: weeks
         needs_people: none
-      focus_score: 720
+      focus_score: 540
       focus_inputs:
         influence: 18
-        distance_to_C5: 4
+        distance_to_C5: 3
         open_misses: 10
       inputs:
         ablations:
@@ -4440,7 +4570,8 @@ mechanisms:
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C1"}
     isolation:
-      block: misconceptions + option-elimination
+      block: knowledge growth and retention
+      block_without_held_out: option-elimination (alone)
       boundary_inputs:
       - 'bus: attempt outcome'
       - 'bus: state gaming'
@@ -4598,10 +4729,10 @@ mechanisms:
     - id: no-goals
       mechanism: no goal effects
       discriminating_prediction: 'G3 harmed (PARSIMONY: needed)'
-      falsification_signature: 'C1 revision item 2, restated 20 Nov (row 257; out/audit/c1-drafts-2026-11-06/goals-behaviour.md): G4_map (form latent r -.19) and G4_wa (+.253) against 0; a
+      falsification_signature: 'C1 revision item 2, restated 20 Nov (row 257; out/audit/c1-drafts-2026-11-06/goals-behaviour.md): G4_map (form latent r sealed) and G4_wa (sealed) against 0; a
         registered value whose interval includes 0 and lies wholly above half the form''s computed value of the same
-        statistic (G4_map) or wholly below half of it (G4_wa) sinks the form in favour of the null (-.133 and +.112 on the
-        4 Nov C2 base, cut points -.067 and +.056; computed again at the base in force at registration). G3_pap and G4_skip do not separate (gaming has no goal term; skipping keeps its
+        statistic (G4_map) or wholly below half of it (G4_wa) sinks the form in favour of the null (sealed and sealed on the
+        4 Nov C2 base, cut points sealed and sealed; computed again at the base in force at registration). G3_pap and G4_skip do not separate (gaming has no goal term; skipping keeps its
         belonging driver under no_goals)'
     - id: no-goal-harvest-link
       mechanism: 'harvesting propensity does not depend on goals (HARV_WA, HARV_PAP, HARV_MAP = 0; the base rate and the
@@ -4613,7 +4744,7 @@ mechanisms:
                 goalharv)'
       test: traces/goal_harvest_ablation.md (rule written first; spent seeds 0-4, vpre base with OBS_2PL off and on)
       repo_evidence: 'for (4 Nov 2026, out/audit/goal-harvest-ablation.txt): no gated harm on either base; G4_map
-        -.13 -> -.02, G4_wa +.11 -> +.01 (the work-avoidance part alone keeps G4_wa at +.10); harvest share -10%;
+        sealed -> sealed, G4_wa sealed -> sealed (the work-avoidance part alone keeps G4_wa at sealed); harvest share sealed;
         H1, help, other G and achievement rows within 2 SE; calibration held off-2PL, V8E_r_value_pre crosses .300
         by .009 on the 2PL base within noise. The term carries only the rows that restate its own correlation.'
       falsification_signature: 'C1 draft S2 (out/audit/c1-drafts-2026-11-06/goals-behaviour.md): r(mastery goal, answer-revealing gaming) on a statistic matched to
@@ -4650,7 +4781,7 @@ mechanisms:
       null_signature: 'C1 revision item 2, restated 20 Nov (row 257; out/audit/c1-drafts-2026-11-06/goals-behaviour.md):
                         G4_map interval including 0 and wholly above m_map / 2, or G4_wa interval including 0 and wholly
                         below m_wa / 2, sinks the form, m being the form''s computed value of the statistic at the base
-                        in force at registration (-.133 and +.112 on the 4 Nov C2 base). No band edge is used: G4_map''s
+                        in force at registration (sealed and sealed on the 4 Nov C2 base). No band edge is used: G4_map''s
                         source band is withdrawn and G4_wa''s shares its source. S3a literature directions support'
       falsification_signature: 'C1 specification out/audit/c1-drafts-2026-11-06/goals-behaviour.md (6 Nov draft, 7 Nov check REVISE, revised 20 Nov, cross-family check
         PASS 20 Nov): S1 against value-common-cause, S2 against no-goal-harvest-link, S3b against goals-as-readout, G4_map
@@ -4753,7 +4884,7 @@ mechanisms:
           note: pattern G4 failing
         - target: G4_wa
           level: harness
-          note: 'pattern G4 failing; Minor: band '
+          note: 'pattern G4 failing; Minor: band sealed-sealed is narrower than the source''s own sealed CI [sealed, sealed] (k = 3; PI sealed to sealed), and the harness''s latent predictor would re'
         basis: 'out/ledger/pattern-status.json (base-s2 pattern table frozen from a working note not in this repository,
                  seeds 0-4; carried = passes >= 3 of 5)'
       influence:
@@ -4796,11 +4927,13 @@ mechanisms:
     isolation:
       block: motivation, beliefs and behaviour
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state value'
       - 'bus: v8f_value locals'
       - ret:elements
@@ -5210,8 +5343,8 @@ mechanisms:
           note: pattern AT1 unspecified
         - target: AT4_r
           level: target
-          note: 'pattern AT4 carried, every seed, pass voided; passed only under the retired band [.05, .20]; staged band
-                  [.16, .23] is a cross-sectional level r, harness a 2-year prior-independent forward accumulation (out/audit/at4r-miss-audit-2026-11-12.md);
+          note: 'pattern AT4 carried, every seed, pass voided; passed only under the retired band [N, N]; staged band
+                  [N, N] is a cross-sectional level r, harness a 2-year prior-independent forward accumulation (out/audit/at4r-miss-audit-2026-11-12.md);
                   comparison voided'
         - target: AT5_d
           level: harness
@@ -5261,10 +5394,12 @@ mechanisms:
     isolation:
       block: motivation, beliefs and behaviour
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - locals of weekly_belonging()
       - w.help_given
@@ -5528,11 +5663,13 @@ mechanisms:
     isolation:
       block: motivation, beliefs and behaviour
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
       - 'bus: state beta'
+      - 'bus: state g9_G'
       - 'bus: state value'
       - 'bus: v8f_value locals'
       - locals of _discussion_learning()
@@ -5711,7 +5848,7 @@ mechanisms:
           note: pattern IAFM unspecified
         - target: M4_density
           level: harness
-          note: 'pattern M4 failing, out of reach; The band '
+          note: pattern M4 failing, out of reach; The band sealed-sealed is the range of single-classroom densities, but the harness computes the mean over classes; the source's mean is sealed (SD sealed, 54 cl
         - target: Z3_increase
           level: harness
           note: pattern Z3 failing, out of reach; band from a richer predictor set than the harness uses; registration text
@@ -5742,6 +5879,7 @@ mechanisms:
         reads:
         - M4_density
         - M4_isolates
+        - M4N_isolates
         - M4_reciprocity
         - M4_downhill
         - H1_bottom_1101b
@@ -5752,8 +5890,10 @@ mechanisms:
     isolation:
       block: knowledge growth and retention
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - locals of _discussion_learning()
       - locals of discuss_pairs()
       - locals of reason()
@@ -5897,6 +6037,7 @@ mechanisms:
     validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C2"}
     isolation:
       block: motivation, beliefs and behaviour
+      block_without_held_out: parental-help (alone)
       boundary_inputs:
       - 'bus: practice volume and selection'
       - 'bus: state beta'
@@ -6056,10 +6197,12 @@ mechanisms:
     isolation:
       block: attempt and response
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: practice volume and selection'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - 'bus: state value'
       - 'bus: v8f_value locals'
       - locals of value_units()
@@ -6311,8 +6454,10 @@ mechanisms:
     isolation:
       block: motivation, beliefs and behaviour
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - 'bus: state value'
       - 'bus: v8f_value locals'
       - locals of new_cycle()
@@ -6447,7 +6592,7 @@ mechanisms:
   # added 28 Nov 2026 with the V1 default-off switch batch (D0036, D0037); both switches are off in V1
   - id: carry-over
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "none"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C0"}
     isolation:
       block: attempt and response
       boundary_inputs: []
@@ -6457,17 +6602,42 @@ mechanisms:
         each school day; rate x exp(RATE_B eff) (rate()), capacity + 0.8 eff (World.capacity()); applied only when
         COND_LEVEL or CARRY_KAPPA is not 0 (D0036)'
       sources:
-      - term: persistence of a one-year difference in learning conditions
-        source: 'Chetty, Friedman & Rockoff 2014b (a one-year teacher effect keeps about half on the next year); sets the
-          screen''s band .20-.60, no constant'
-        read_level: SECONDARY
+      - term: persistence of a one-year classroom (teacher) difference on next-year to four-year scores, through the slow
+          history (CARRY_KAPPA, CARRY_TAU)
+        source: 'Chetty, Friedman & Rockoff 2014b, Am. Econ. Rev. 104(9), 2633-2679 (NBER w19424): impact of teacher
+          value-added on test scores t .993 (.006), t+1 .533 (.007), t+2 .362 (.007), t+3 .255 (.008), t+4 .221 (.012)
+          (Appendix Table 10); impacts "appear to stabilize at approximately 25% of the initial impact after 3-4 years"
+          (p. 20, note 28). It sources the profile at four lags, not CARRY_KAPPA or CARRY_TAU, which are to be fitted to t+1
+          to t+4 (C3). Persistence is gross of tracking (Appendix Table 12, p. 28)
+          (reviews/2026-12-04-c0-sources-four-mechanisms.md)'
+        read_level: 'PART, primary (NBER w19424: section III pp. 20-21 and note 28, Appendix Tables 10 and 12)'
+      - term: the event that changes the conditions level
+        source: 'a one-year classroom (teacher) difference, as in Chetty, Friedman & Rockoff 2014b; COND_LEVEL is set from it
+          in score-SD units converted through the model''s response. Other events (a school change, a programme) are outside
+          the source: extrapolation'
+        read_level: 'PART, primary (as above)'
+      - term: how the effective level acts on the rate, rate x exp(RATE_B eff) (D0036)
+        source: 'ANALOGUE. Carroll 1963, Teach. Coll. Rec. 64(8), 723-733, sections Quality of instruction and The complete
+          model: the time a learner needs depends on aptitude and, below optimal instruction, on its quality, so conditions
+          act on the rate where aptitude does, as eff shares the exponent with b. DISAGREEMENT, not resolved: Carroll''s
+          model has an interaction (poor instruction costs most for learners low in ability to understand instruction);
+          the model''s effect is the same for every learner. RATE_B shared with b is judgement (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: FULL (Carroll 1963; sections named)
+      - term: how the effective level acts on capacity, capacity + 0.8 eff (D0036)
+        source: 'ANALOGUE. Ritchie & Tucker-Drob 2018, Psychol. Sci. 29(8), 1358-1369, doi 10.1177/0956797618774253: a year of
+          education raises intelligence scores by 1.197 IQ points (controlling prior intelligence), 2.056 (policy change),
+          5.229 (school-age cutoff), 3.394 (SE .503) overall (preprint p. 9), lasting across the lifespan (abstract). The
+          source varies the quantity of schooling, not the quality of conditions, and measures general ability, not
+          working capacity; 0.8 shared with b is judgement (reviews/2026-12-04-c0-sources-three-mechanisms.md)'
+        read_level: 'PART (PsyArXiv preprint, abstract and Results p. 9)'
       null_model: learning follows current conditions only (CARRY_KAPPA 0)
       conditions:
-        assessment_support: state maths tests, value-added persistence (one year on)
+        assessment_support: state maths tests, value-added persistence (one to four years on)
         performance_regime: typical schooling
-        measurement_assumptions: test-score standing in true-score SD units
-        temporal_scope: one school year after a change of conditions
-        population_context: US Grades 3-8
+        measurement_assumptions: test-score standing in true-score SD units; persistence gross of tracking (a 1 SD better
+          teacher raises later teachers' value-added by about .03-.06 SD in elementary and .2-.4 in middle school)
+        temporal_scope: one to four school years after a one-year difference in conditions
+        population_context: US Grades 3-8, one large urban district
         claim_support: performance claims (next-year test standing after a change of conditions)
       construct_coverage:
         facets: unspecified
@@ -6482,11 +6652,18 @@ mechanisms:
           judgement: 0
           structural: 3
         tier: insufficient
-        basis: 'below C0: both of its constants are unsourced, set by a screen and a registered one-year run; the time
-          constant is not identified by a one-year test'
-      rung: none
-      rung_evidence: []
-      rung_blockers: 'C0: no source for its constants; which events change the learning-conditions level is not decided'
+        basis: 'C0 (every term names a source, the two routes analogues); CARRY_KAPPA and CARRY_TAU, set by a screen and a
+          registered one-year run, are to be fitted to the four-lag persistence profile (C3); a one-year test does not
+          identify the time constant'
+      rung: C0
+      rung_evidence:
+      - rung: C0
+        evidence:
+        - reviews/2026-12-04-c0-sources-four-mechanisms.md
+        - reviews/2026-12-04-c0-sources-three-mechanisms.md
+      rung_blockers: 'C1: a falsification signature is not written. Carried to C3: both routes rest on analogues; Carroll''s
+        interaction (poor conditions cost most for learners low in ability to understand instruction) is not modelled;
+        CARRY_KAPPA and CARRY_TAU are to be fitted to Chetty, Friedman & Rockoff 2014b Appendix Table 10 t+1 to t+4'
       performance:
         held_out_targets: []
         passing: 0
@@ -6498,15 +6675,16 @@ mechanisms:
         from: harness reads (no ablation)
       suspected_causes: []
       next_step:
-        action: 'a multi-year design for CARRY_TAU (two- and three-year persistence), the design of what changes the
-          level, and a fresh held-out check; then switched on and validated in the next release'
-        rung_it_reaches: C0
+        action: 'write the falsification signature (a persistence profile at t+1 to t+4 outside Appendix Table 10''s, or no
+          fade toward about 25%, counts against the form); fit CARRY_KAPPA and CARRY_TAU to it (C3); a fresh held-out
+          check; then switched on and validated in the next release'
+        rung_it_reaches: C1
         horizon: months
         needs_people: none
       focus_score: 0
       focus_inputs:
         influence: 0
-        distance_to_C5: 6
+        distance_to_C5: 5
         open_misses: 0
       inputs:
         ablations: []
@@ -6534,14 +6712,17 @@ mechanisms:
 
   - id: attendance
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
-    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "none"}
+    validation_levels: {"isolated": "none", "subsystem": "none", "integrated": "C0"}
     isolation:
-      block: misconceptions and transfer
+      block: attempt and response
+      block_without_held_out: misconceptions and transfer
       boundary_inputs:
+      - 'bus: _g9_set_ret locals'
       - 'bus: attempt outcome'
       - 'bus: calendar locals'
       - 'bus: knowledge state'
       - 'bus: restudy locals'
+      - 'bus: state g9_G'
       - 'bus: state gaming'
       - locals of lessons()
       - ret:anchor_strength
@@ -6555,10 +6736,28 @@ mechanisms:
         day''s lesson withheld and given on the next present day through _lesson_targeted() (lessons(),
         _lesson_present(); D0037)'
       sources:
+      - term: days missed a learner a school year (ABSENT_DAYS)
+        source: 'about 6-9 days a year in grades 3-8 from student records: Aucejo & Romano 2016, Econ. Educ. Rev. 55, 70-87,
+          North Carolina grades 3-5, 6.28 (SD 5.66) before the spring test (Table 1, p. 11 of the accepted manuscript);
+          Gershenson, Jacknowitz & Brannegan 2017, Educ. Finance Policy 12(2), 137-165, NC grades 4-5 6.22 (5.66), ECLS-K
+          K-1 7.98 (9.54) (Table 1, IZA DP 9558 p. 37); Goodman 2014, NBER WP 20221, Massachusetts grades 3-8 and 10, 8.01
+          (Table 1, p. 30), about 7.0-8.9 by grade in grades 3-8 (Figure A.2, p. 38, read off the figure); Snyder & Dillow
+          2015, Digest of Education Statistics 2013 Table 203.90, about 9.1 (elementary) and 14.9 (secondary) days from
+          average daily attendance, an upper bound. The fixed count per learner contradicts the sources'' spread (SD about
+          the mean, CV .9-1.2, a chronic tail of 4-8%) (reviews/2026-12-04-c0-sources-four-mechanisms.md)'
+        read_level: 'FULL (Aucejo & Romano accepted manuscript; Gershenson et al. working paper; Goodman 2014); the Digest
+          table'
+      - term: what an absent day does (no practice; the lesson given on the next present day)
+        source: 'the authors'' interpretation, not a measured quantity: Goodman 2014 pp. 17-18 (the teacher catches the absent
+          student up, at classmates'' cost, or does not and the student loses the time); Gershenson et al. 2017 p. 28 (an
+          absence costs a tenth of a snow day, "perhaps because the average student is able to catch up"). The make-up rule
+          is the first branch, the lost-lesson rival the second'
+        read_level: FULL (the passages named)
       - term: cost of a missed school day
         source: 'fixed-effects and natural-experiment studies of individual students, about .006 SD of a maths test a day
-          (.004-.010); the cost target only, no constant'
-        read_level: SECONDARY
+          (.004-.010): Aucejo & Romano 2016 -.0055 (.0002), Table 3 col. 5; Gershenson et al. 2017 NC -.007 (.0002), ECLS-K
+          -.002 (.001), Table 4; Goodman 2014 student fixed effects -.008, Table 2 panel B. The cost target only, no constant'
+        read_level: FULL
       null_model: no learner misses a day (ABSENT_DAYS 0)
       conditions:
         assessment_support: state maths tests
@@ -6578,12 +6777,17 @@ mechanisms:
           judgement: 0
           structural: 1
         tier: insufficient
-        basis: 'below C0: the model''s day cost (.0035 SD) sits at the sourced band''s lower edge (UNRESOLVED); no
-          distribution of absence across learners'
-      rung: none
-      rung_evidence: []
-      rung_blockers: 'C0: the per-day cost check is UNRESOLVED; chronic absence concentrated in some learners and
-        classmates'' absences are not modelled'
+        basis: 'C0 (every term names a source); no rung rests on data: the model''s day cost (.0035 SD) sits at the sourced
+          band''s lower edge (UNRESOLVED); no distribution of absence across learners'
+      rung: C0
+      rung_evidence:
+      - rung: C0
+        evidence:
+        - reviews/2026-12-04-c0-sources-four-mechanisms.md
+      rung_blockers: 'C1: a falsification signature is not written. Carried from C0 to C3: the per-day cost check is
+        UNRESOLVED (a calibration item); the fixed count per learner contradicts the sources'' spread; chronic absence
+        concentrated in some learners and classmates'' absences are not modelled; the cost rises about fourfold from grade
+        3 to grade 5 in North Carolina (Aucejo & Romano Table 10), where the model has no grade term'
       performance:
         held_out_targets: []
         passing: 0
@@ -6595,15 +6799,16 @@ mechanisms:
         from: harness reads (no ablation)
       suspected_causes: []
       next_step:
-        action: 'a per-learner distribution of absence and, if needed, a per-day dose to reach the sourced cost; a
-          registered check against the same band'
-        rung_it_reaches: C0
-        horizon: months
+        action: 'write the falsification signature (a within-student cost a day outside .004-.010 SD, or one not linear in
+          days missed, counts against the make-up form); then a per-learner distribution of absence and a registered check
+          against the same band (C3)'
+        rung_it_reaches: C1
+        horizon: now
         needs_people: none
       focus_score: 0
       focus_inputs:
         influence: 0
-        distance_to_C5: 6
+        distance_to_C5: 5
         open_misses: 0
       inputs:
         ablations: []

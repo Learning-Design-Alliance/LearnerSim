@@ -77,8 +77,8 @@ patch from this repository's own files, each with a test.
   No design runs `no_chunks`: the evaluator practises single components, and chunking acts on composite items.
 - **Discrimination for the three new arms** (`../discrimination_clean.py`; discrimination v2's machinery by import,
   its base runs on spent seeds 0-9, the arms on 0-4; aggregate `../out/discrimination-v2/clean-switches.json`): one
-  held-out staged value changes, P1_gain_1101b no to yes (no_lesson_attachment z +3.49, just above the |z| 3 line);
-  P4_expert, IAFM_theta and IAFM_theta_below_mastery stay yes with a new mover (no_lesson_attachment −3.6, +9.0,
+  held-out staged value changes, P1_gain_1101b no to yes (no_lesson_attachment z [sealed], just above the |z| 3 line);
+  P4_expert, IAFM_theta and IAFM_theta_below_mastery stay yes with a new mover (no_lesson_attachment −[sealed], [sealed],
   +9.0). no_item_memory and no_chunks move no held-out key. Staged as `clean_switches` notes inside each entry's
   `discriminating_staged` block; no live `targets.yaml` field was edited. v2's own z values reproduce to 5e-5.
 - **Workarounds** (`workarounds.py`, `test_workarounds.py`, 9 tests): (a) hints off is `attempt(hints=False)`, an
@@ -106,7 +106,8 @@ patch from this repository's own files, each with a test.
   design x world x seed; constants set before build, never edited; arms on branches of one warm world), aggregates,
   runs `../principles/check_alignment.py` on each arm, and adds the holes the runs themselves reveal (a comparison
   that survives switching its mechanism off; a lever null that changes nothing; a comparison carried by quitting).
-  `report.py`: renders `out/` and `HOLES.md`. Every hole carries a scope: pack, pattern, population, output, world or
+  `report.py`: renders `out/` and `HOLES.md`. `design_contrast.py` (D0056) runs four paired-arm design contrasts at a
+  search unit's own constants and seed, beside their ablation worlds, and writes their keys. Every hole carries a scope: pack, pattern, population, output, world or
   code, so pattern-level gaps (order, gaps and progression between packs) are kept apart from pack-level ones.
 
 ```

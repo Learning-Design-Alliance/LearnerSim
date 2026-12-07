@@ -18,54 +18,53 @@ from types import MappingProxyType
 
 import numpy as np
 
+import gap_carry as GC
 import open_tasks as O
 import response as RSP
 import world as W
 
 VERSION = "v7k-ee" + ("-" + __import__("os").environ["TAG"] if __import__("os").environ.get("TAG") else "")
-BANDS = {  # copied from PREREGISTRATION.md
-    "P1_share": (0.85, 1.05), "P1_gain": (0.02, 0.10),
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+BANDS = _SB.restore("model/patterns.py:BANDS", {  # copied from PREREGISTRATION.md
+"P1_gain": (0.02, 0.10),
     "P2_achievement": (0.55, 0.80), "P2_self_concept": (-0.05, 0.25),
-    "P3_d10": (-0.10, 0.10),
-    "P4_novice": (0.20, 0.90), "P4_expert": (-0.80, -0.10),
-    "P5_rich_pt": (0.45, 0.85), "P5_item_repeat": (0.02, 0.12),
+
+"P5_item_repeat": (0.02, 0.12),
     "P6_support": (0.20, 1.20),
-    "P7_item_ratio": (-np.inf, 0.20), "P7_level_ratio": (0.55, 0.85),
-    "P8_pre_post": (0.40, 0.70), "P8_pre_gain": (-0.25, 0.10),
+    "P7_item_ratio": (-np.inf, 0.20), 
+
     "P9_testing": (0.20, 0.90),
-    "P10_spurt": (0.05, np.inf), "P10_var_ratio": (1.15, np.inf),
+
     "P13_summer_loss": (0.05, 0.35),  # corrected after review K15 (PREREGISTRATION.md)
-    "T1_dip_share": (0.60, 0.90), "T1_pass_share": (0.70, np.inf),
+    "T1_dip_share": (0.60, 0.90), 
     "C4_bottom": (0.20, 0.40), "C4_top": (0.50, 0.75), "C4_gap": (0.15, np.inf),
-    "D1_trap": (0.10, 0.40), "D1_interactivity": (0.00, 0.15),
-    "Z1_answer_test": (-0.10, -0.02), "Z1_hint_test": (-0.03, 0.03),
-    "Z3_increase": (0.03, 0.15),
-    "G1_map": (0.05, 0.21), "G1_pap": (0.02, 0.18), "G1_pav": (-0.22, -0.06),
-    "G2_share": (0.01, 0.06), "G2_heavy": (0.05, 0.20), "G2_partial": (-0.50, -0.15),
-    "G3_pap": (-0.10, 0.10), "G3_value": (-0.35, -0.12),
-    "G4_skip": (-0.35, -0.10), "G4_wa": (0.08, 0.30), "G4_map": (-0.28, -0.06),
+
+"Z1_hint_test": (-0.03, 0.03),
+"G1_pap": (0.02, 0.18), "G1_pav": (-0.22, -0.06),
+    "G2_share": (0.01, 0.06), "G2_heavy": (0.05, 0.20), 
+"G3_value": (-0.35, -0.12),
+
     "H1_bottom": (0.05, 0.20), "H1_top": (0.18, 0.40),
     "S1_harvesters": (0.01, 0.06),
-    "M1_switch_rw": (0.02, 0.12), "M1_asymmetry": (5, np.inf), "M1_neither_gain": (1e-9, np.inf),
+    "M1_switch_rw": (0.02, 0.12), "M1_asymmetry": (5, np.inf), 
     "M2_ratio": (0.6, 1.6),
-    "M3_pairs": (-0.30, -0.03), "M3_wrong_hub": (0.10, 0.60), "M3_right_hub": (-np.inf, -1e-9),
-    "M4_density": (0.03, 0.29), "M4_isolates": (0.02, 0.10), "M4_reciprocity": (0.30, 0.60), "M4_downhill": (0.60, np.inf),
-    "TK_trap": (1e-9, np.inf),
+    "M3_pairs": (-0.30, -0.03), "M3_right_hub": (-np.inf, -1e-9),
+"M4_isolates": (0.02, 0.10), "M4_reciprocity": (0.30, 0.60), 
     "PH_intrusive": (-np.inf, -1e-9), "PH_supportive": (1e-9, np.inf),
-    "B1_test": (0.05, 0.30),
     "N1_low": (-np.inf, 0.20), "N1_high": (0.60, np.inf),
-    "N2_overall": (-0.40, -0.10), "N2_bottom": (-0.05, np.inf),
-    "LA_diff": (0.4, 0.9), "LA_r": (0.90, np.inf), "LB_ratio": (2.0, np.inf), "LC_rho": (-0.20, 0.20),
-    "LD_low": (-0.10, 0.10), "LD_high": (1e-9, np.inf), "LE_d": (0.25, 0.55), "LF_rt": (-np.inf, -0.10),
-    "AT1_d": (0.6, 1.3), "AT2_r": (-np.inf, 0.35), "AT3_quit": (-0.40, -0.10), "AT3_beta": (0.05, 0.30),
-    "AT4_r": (0.05, 0.20), "AT5_d": (-0.02, 0.15), "PS1_spin": (0.005, 0.12), "PS2_quit": (0.04, 0.20),
+
+"LB_ratio": (2.0, np.inf), 
+    "LD_low": (-0.10, 0.10), "LD_high": (1e-9, np.inf), 
+"AT2_r": (-np.inf, 0.35), 
+"PS1_spin": (0.005, 0.12), "PS2_quit": (0.04, 0.20),
     "PS2_share": (0.30, 0.60),
-    "RF1_d": (0.20, 0.60), "SL1_err": (0.03, 0.12),
-    "NWa_r": (0.15, 0.35), "NWc_gap_sd": (2, 4), "NWi_wicked": (2, 4),
-    "KPa_diff": (0.20, 0.45), "KPa_intuitive": (0.60, np.inf), "KPb_before": (0.60, 0.80), "KPb_strong": (0.55, 0.75),
-    "KPb_weak_e": (0.40, 0.60), "KPb_weak_n": (0.40, 0.60), "KPc_l1": (0.70, 0.85), "KPc_ratio": (3, 5), "KPg_gap": (0.15, np.inf),
-    "TF_ratio": (1.8, 3.0), "TG_routine": (-0.08, 0.08), "TG_ratio": (1.8, np.inf), "IL1_d1": (0.20, 0.70),
-}
+
+"NWc_gap_sd": (2, 4), "NWi_wicked": (2, 4),
+    "KPa_diff": (0.20, 0.45), "KPb_before": (0.60, 0.80), "KPb_strong": (0.55, 0.75),
+    "KPb_weak_e": (0.40, 0.60), "KPc_l1": (0.70, 0.85), "KPc_ratio": (3, 5), 
+"TG_ratio": (1.8, np.inf), 
+"IL1_d1": (0.20, 0.70),
+})
 BUILT_IN = {"P6", "P9"}
 
 # Instrument per harness (QUEUE 2c; PREREGISTRATION, "Instrument per harness (2c)"): the format, options, keyed and
@@ -797,6 +796,92 @@ def g2_time_share(lg, m):
     return {"G2_share_time": float(rt[lg["behav"][m] == 1].sum() / tot) if tot > 0 else float("nan")}
 
 
+def _zc(x, cls):
+    """Within-class z-scores (each class's mean and SD, ddof 1)."""
+    n = np.bincount(cls)
+    m = np.bincount(cls, x) / n
+    sd = np.sqrt(np.bincount(cls, (x - m[cls]) ** 2) / np.maximum(n - 1, 1))
+    return (x - m[cls]) / np.where(sd > 0, sd, np.nan)[cls]
+
+
+def r422_belonging(cls, bz, bel1, bel2, ach1, ach2):
+    """#422, report-only diagnostics (D0065): belonging year to year, maths domain.
+
+    bel_next_ach_beta: standardised partial coefficient of belonging at the end of year 1 (the last school day before
+    the break) on maths at the end of year 2, controlling for year-1 maths (the spring sitting). Each variable is
+    z-scored within class, and one OLS is fitted pooled over classes, so the coefficient is in within-class SD units.
+    bel_resid_stability_1y: r of year-1 and year-2 belonging (end of each year), each class-demeaned and residualised
+    (linear, pooled) on that year's class-relative maths standing, the mean weekly z over the year's second half (the
+    within-year diagnostic diag/c1_belonging_pp.py's standing). bel_raw_stability_1y is the same r without the
+    residualisation, beside it. Classes are the same in both years of the standard run."""
+    days = np.array([d for d, _ in bz])
+    Z = np.array([z for _, z in bz])
+    h1, h2 = W.SUMMER_AT // 2, W.SUMMER_AT + (W.SCHOOL_DAYS - W.SUMMER_AT) // 2
+    s1 = Z[(days >= h1) & (days < W.SUMMER_AT)].mean(0)
+    s2 = Z[days >= h2].mean(0)
+    y, b, a = _zc(ach2, cls), _zc(bel1, cls), _zc(ach1, cls)
+    ok = np.isfinite(y) & np.isfinite(b) & np.isfinite(a)
+    X = np.column_stack([np.ones(ok.sum()), b[ok], a[ok]])
+    beta = np.linalg.lstsq(X, y[ok], rcond=None)[0][1]
+
+    def cdm(x):
+        return x - (np.bincount(cls, x) / np.bincount(cls))[cls]
+
+    def res(x, s):
+        return x - np.polyval(np.polyfit(s, x, 1), s)
+    e1, e2 = cdm(bel1), cdm(bel2)
+    return {"bel_next_ach_beta": float(beta), "bel_resid_stability_1y": corr(res(e1, s1), res(e2, s2)),
+            "bel_raw_stability_1y": corr(e1, e2)}
+
+
+R422_MIN_ITEMS = 5  # a sitting counts with at least this many maths attempts
+
+
+def r422_rapid(lg, rules=(("", 0.10), ("_nt30", 0.30)), cap=10.0):
+    """#422, report-only diagnostics (D0065): effort within a sitting, maths.
+
+    A sitting is one learner's maths attempts on one day (as PS's). An attempt is rapid when its response time is under
+    the item's normative threshold (Wise & Ma 2012): a share of the item's mean response time over all logged attempts,
+    capped at 10 s. NT10 (10%, the convention) is the primary rule; NT30 is reported beside it because the model's rapid
+    guesses take 2 s or more while its item means are a few seconds, so NT10 flags almost nothing (D0065).
+    sitting_rapid_acc_coupling: within-learner r across sittings between the sitting's rapid share and its accuracy on
+    unrushed attempts, each centred on the learner's mean over their eligible sittings, pooled over learners. A sitting is
+    eligible with at least R422_MIN_ITEMS attempts and one unrushed; a learner needs two eligible sittings. Undefined
+    (NaN) when no centred rapid share varies. Positivity beside it: the rapid share of attempts and the number of eligible
+    sittings whose centred rapid share is not zero."""
+    out = {}
+    m = lg["domain"] == W.MATHS
+    item, rt, cor = lg["item"][m].astype(int), lg["rt"][m].astype(float), lg["correct"][m].astype(float)
+    lrn, day = lg["learner"][m].astype(int), lg["day"][m].astype(int)
+    imean = np.bincount(item, rt) / np.maximum(np.bincount(item), 1)
+    key = lrn.astype(np.int64) * (int(day.max()) + 1) + day
+    _, sit = np.unique(key, return_inverse=True)
+    sit_l = np.zeros(sit.max() + 1, int)
+    sit_l[sit] = lrn
+    n = np.bincount(sit)
+    for tag, frac in rules:
+        rapid = rt < np.minimum(frac * imean[item], cap)
+        nr = np.bincount(sit, rapid, minlength=len(n))
+        un = n - nr
+        acc = np.bincount(sit, cor * ~rapid, minlength=len(n)) / np.where(un > 0, un, 1)
+        ok = (n >= R422_MIN_ITEMS) & (un > 0)
+        k = np.bincount(sit_l[ok], minlength=sit_l.max() + 1)
+        ok &= k[sit_l] >= 2
+        share = nr / n
+        li = sit_l[ok]
+        cnt = np.bincount(li)
+
+        def cen(x):
+            return x - (np.bincount(li, x) / np.where(cnt > 0, cnt, 1))[li]
+        cs, ca = cen(share[ok]), cen(acc[ok])
+        vary = np.abs(cs) > 1e-12
+        out["sitting_rapid_acc_coupling" + tag] = corr(cs, ca) if vary.any() and ca.std() > 0 else float("nan")
+        out["sitting_rapid_share" + tag] = float(rapid.mean())
+        out["sitting_rapid_n_varying" + tag] = int(vary.sum())
+        out["sitting_rapid_n_eligible" + tag] = int(ok.sum())
+    return out
+
+
 def v5b_patterns(lg, w, pre, post):
     m = (lg["domain"] == W.MATHS) & (lg["day"] >= W.SUMMER_AT)
     i = lg["learner"][m].astype(int)
@@ -892,6 +977,19 @@ def first_answers(w, item, inst=None):
     return W.answer_short(w, every, d, item, inst)
 
 
+def m1_prevail_bounded(right, wrong):
+    """M1_prevail_ratio = right / max(wrong, 1) has a pole: with few mixed pairs settling wrong it jumps by whole units
+    from one seed to the next, so its distribution over runs is heavy-tailed and no emulator fits it (D0052). Two forms
+    of the same comparison without the pole, beside it:
+      M1_prevail_share     right / (right + wrong), the share of settled mixed pairs that settle right, in [0, 1]
+                           (NaN with no settled mixed pair); ratio = share / (1 - share) wherever wrong > 0;
+      M1_prevail_logratio  log((right + .5) / (wrong + .5)), the continuity-corrected log ratio (a rival form).
+    Draws nothing."""
+    n = right + wrong
+    return {"M1_prevail_share": right / n if n else float("nan"),
+            "M1_prevail_logratio": float(np.log((right + 0.5) / (wrong + 0.5)))}
+
+
 def m1_m2_discussion(w):
     """Half the classes discuss concept questions in random pairs; the rest answer alone. Then an
     isomorphic item alone. M2: discussion classes again, from the same day, in pairs of similar level."""
@@ -944,6 +1042,7 @@ def m1_m2_discussion(w):
     right, wrong, co = int((mixed & na & nb).sum()), int((mixed & ~na & ~nb).sum()), int((bw & na & nb).sum())
     out.update({"M1_prevail_right": right, "M1_prevail_wrong": wrong, "M1_prevail_ratio": right / max(wrong, 1),
                 "M1_p0": float(np.r_[ya, yb].mean()), "M1_coconstruct": co / max(int(bw.sum()), 1)})
+    out.update(m1_prevail_bounded(right, wrong))
     # M2: pairs of similar level, no feedback
     b2 = W.branch(w)
     level = b2.theta[:, list(w.mis_comps)].mean(1)
@@ -959,11 +1058,38 @@ def m1_m2_discussion(w):
     return out
 
 
+def m3_pair_counts(ya, yb, na, nb):
+    """Counts behind M3_qw from pairs' answers before (ya, yb) and after (na, nb) discussion (booleans, True = right):
+    mixed pairs (one right, one wrong), mixed pairs ending both wrong and both right, both-wrong pairs and those ending
+    both right. Draws nothing."""
+    mixed, bw = ya != yb, ~ya & ~yb
+    return {"mixed": int(mixed.sum()), "mixed_wrong": int((mixed & ~na & ~nb).sum()),
+            "mixed_right": int((mixed & na & nb).sum()), "pairs": int(len(ya)),
+            "both_wrong": int(bw.sum()), "both_wrong_right": int((bw & na & nb).sum())}
+
+
+def m3_qw_keys(n):
+    """The matched readout of M3_pairs (D0050). The source (Levin & Druyan 1993, as the band derivation reads it)
+    reports which answer prevails in mixed groups: q_w, the share of mixed pairs that settle on the wrong answer. M3_pairs'
+    band is derived through M3 = p (2 q_w - 1) - (1 - p) c, with p (share of mixed pairs) and c (both-wrong pairs reaching
+    right) taken as ranges; these keys read q_w, p and c directly. The simulator's mixed pairs always settle
+    (world.discuss_pairs), so M3_qw_settled equals M3_qw; it is kept as the source's settled-groups reading."""
+    nan = float("nan")
+    settled = n["mixed_wrong"] + n["mixed_right"]
+    return {"M3_qw": n["mixed_wrong"] / n["mixed"] if n["mixed"] else nan,
+            "M3_qw_settled": n["mixed_wrong"] / settled if settled else nan,
+            "M3_p_mixed": n["mixed"] / n["pairs"] if n["pairs"] else nan,
+            "M3_coconstruct": n["both_wrong_right"] / n["both_wrong"] if n["both_wrong"] else nan,
+            "M3_n_mixed": n["mixed"]}
+
+
 def m3_central(w):
     """Revision on trap items: in random pairs, or after seeing a central source (confidence 0.85) whose
-    answer is wrong or right. Relative change in the share answering wrong, pooled over classes and items."""
+    answer is wrong or right. Relative change in the share answering wrong, pooled over classes and items.
+    The pairs arm also gives M3_qw and its companions (m3_qw_keys), read from the answers with no draw."""
     W.new_sitting(w)
     out = {}
+    counts = dict.fromkeys(("mixed", "mixed_wrong", "mixed_right", "pairs", "both_wrong", "both_wrong_right"), 0)
     for name in ("pairs", "wrong_hub", "right_hub"):
         b = W.branch(w)
         rng = np.random.default_rng(5304)
@@ -974,12 +1100,15 @@ def m3_central(w):
                 a_, b_ = class_pairs(b, rng, np.unique(b.cls))
                 after = y.copy()
                 after[a_], after[b_] = W.discuss_pairs(b, a_, b_, item, y, c)
+                for k, v in m3_pair_counts(y[a_], y[b_], after[a_], after[b_]).items():
+                    counts[k] += v
             else:
                 every = np.arange(W.N_LEARNERS)
                 hub = np.full(W.N_LEARNERS, name == "right_hub")
                 after = W.revise(b, every, item, y, c, hub, np.full(W.N_LEARNERS, 0.85))
             w0 += int((~y).sum()); w1 += int((~after).sum())
         out[f"M3_{name}"] = (w1 - w0) / w0
+    out.update(m3_qw_keys(counts))
     return out
 
 
@@ -1177,13 +1306,39 @@ def w1_belonging_intervention(w):
             "W1_done_high_aff": eff(hi_aff, done, done.std()), "W1_done_low_aff": eff(~hi_aff, done, done.std())}
 
 
+N1_REPS = 8  # further games per low C for N1_low_mean (D0054), each on its own stream [5403, C x 100, rep]
+# N1_low_takeovers (D0066): a game counts as a takeover when the final share of uncommitted learners using the
+# minority's practice is above one half, the source's success line (Centola et al. 2018; target_grades.NULL_VALUE N1_low)
+N1_TAKEOVER = 0.5
+
+
 def n1_tipping(w):
     rng = np.random.default_rng(5403)
     shares = {C: W.practice_game(w, C, rng=rng) for C in (0.10, 0.15, 0.20, 0.30, 0.35)}
     out = {f"N1_C{int(C * 100)}": v for C, v in shares.items()}
     out["N1_low"] = max(v for C, v in shares.items() if C <= 0.20)
     out["N1_high"] = min(v for C, v in shares.items() if C >= 0.30)
+    out.update(n1_low_mean(w, shares))
     return out
+
+
+def n1_low_mean(w, shares, reps=None):
+    """N1_low is the largest of three games' final shares (C .10, .15, .20), one game each: a maximum of single noisy
+    games, so about half its variance over spent seeds is the seed's (D0054). N1_low_mean is the mean of the low-C final
+    shares over the same three games and N1_REPS further games per C, each on its own stream (practice_game reads the
+    world and writes nothing, so nothing else moves): the same question, whether a committed minority at or below 20%
+    leaves the convention standing, over 3 (1 + N1_REPS) games instead of a maximum over 3. N1_low_mean_1game is the
+    mean over the three original games alone (the definition's change without the replication).
+    N1_low_takeovers (D0066) is the number of those games (N1_low_games of them) in which the minority's practice took
+    over: its final share among the uncommitted above N1_TAKEOVER. The share sits at or near 0 in most games, so a mean
+    of shares is pinned at its floor; the count is a binomial statistic that asks the band's question directly."""
+    reps = N1_REPS if reps is None else reps
+    low = [C for C in shares if C <= 0.20]
+    extra = [W.practice_game(w, C, rng=np.random.default_rng([5403, int(round(C * 100)), r])) for C in low for r in range(reps)]
+    games = [shares[C] for C in low] + extra
+    return {"N1_low_mean": float(np.mean(games)),
+            "N1_low_mean_1game": float(np.mean([shares[C] for C in low])), "N1_low_games": len(low) * (1 + reps),
+            "N1_low_takeovers": int(sum(v > N1_TAKEOVER for v in games))}
 
 
 def n2_board(w, pre):
@@ -1318,16 +1473,20 @@ def arms(b, seed):
     return rng.random(W.N_LEARNERS) < 0.5
 
 
-def ld_paired(w):
+def ld_paired(w, stream=None):
     """LD_high on a paired design (D0041): every learner practises the high-success component in recall ('cr') on one
     branch and recognition ('mc') on an identical copy, then both run the same five days and sit form 6104. The copies
     share their state (common random numbers), so the per-learner difference carries little of the between-learner
-    variance: SE about .011 against LD_high's .052. Scaled by the pooled SD of the two copies' scores."""
+    variance: SE about .011 against LD_high's .052. Scaled by the pooled SD of the two copies' scores.
+    stream: None (the default) copies the world's own stream into both branches; a seed sequence gives both branches
+    that fresh stream instead (still common to the two), so the readout can be repeated on one world (D0066)."""
     hi = W.comp(W.MATHS, 2)
     every = np.arange(W.N_LEARNERS)
     t = {}
     for fmt in ("cr", "mc"):
         b = W.branch(w)
+        if stream is not None:
+            b.rng = np.random.default_rng(stream)
         for _ in range(6):
             W.attempt(b, every, W.MATHS, np.full(len(every), hi), np.full(len(every), -1), **_no_help(),
                       cued=np.ones(len(every), bool), fmt=fmt, log=False)
@@ -1761,6 +1920,11 @@ def v7d_end(lg, w):
     i, k, it = lg["learner"][m].astype(int), lg["comp"][m].astype(int), lg["item"][m].astype(int)
     know = (w.theta[i, k] / L[i, k] >= W.AUTOMATED) & ~w.item_trap[it]
     out = {"SL1_err": float(1 - lg["correct"][m][know].mean()), "SL1_n": int(know.sum())}
+    if W.C4S_DIAG:  # C4S on its source's instrument: the diagnostic outcome (world.C4S_DIAG), thirds included
+        lg = {**lg, "correct": lg["correct_diag"]}
+        md = np.isin(lg["comp"], w.mis_comps) & (lg["day"] >= W.SUMMER_AT) & w.item_trap[lg["item"].astype(int)]
+        md = md & w.item_mc[lg["item"].astype(int)]
+        out["C4S_diag_acc"] = float(lg["correct"][md].mean())
     m = np.isin(lg["comp"], w.mis_comps) & (lg["day"] >= W.SUMMER_AT) & ~lg["correct"] & w.item_trap[lg["item"].astype(int)]
     # (row 251): C4t and C4m count misconception errors only (miserr & ~miserr_elim: the fragment's readout);
     # every C4S key stays on miserr, Eedi's observed option share, where a lure landing is a choice of the
@@ -2086,6 +2250,96 @@ def ps_stop_easy_hard(lg):
             "PS_n_easy_err": int(easy.sum()), "PS_n_hard_err": int(hard.sum()), "PS_item_p_max": float(p_item.max())}
 
 
+# PS_rel (D0055): error-run quitting at the model-relative cut, with forced ends out. The source cut (item p >= .8 easy,
+# <= .3 hard) is unanswerable in the model (no item reaches p .8: PS_n_easy_err is 0), so the readout cuts at the 80th
+# and 20th percentiles of item p over the items (each item in its domain counted once). Classroom data remove forced
+# ends (an error on a completed assignment's last problem) from the risk set before reading stopping; the log tells a
+# quit from a forced end only with QUIT_LOG=1 (D0049). Every step up to the odds ratio is ps_stop_easy_hard's.
+#   PS_rel_or, PS_rel_stop_easy, PS_rel_stop_hard   mathematics only (the source's platform is a mathematics one),
+#        forced ends out: a forced error leaves the risk set, and a stop is a sitting's last attempt that is not forced;
+#        NaN without the quit column
+#   PS_rel_cut_easy, PS_rel_cut_hard, PS_rel_n_easy_err, PS_rel_n_hard_err, PS_rel_n_forced_err   the cuts and counts
+#   PS_rel_*_literal   mathematics only, every error on a sitting's last attempt a stop (the reading without the column)
+#   PS_rel_*_all       every taught domain, forced ends out (the all-domain pool, a rival reading)
+#   PS_rel_quit_log    1 when the log carried the quit column
+PS_REL_Q = (0.2, 0.8)
+
+
+def ps_prep(lg, domains):
+    """ps_stop_easy_hard's steps up to the cut, on the given domains: sittings, error runs, item p, and (with the quit
+    column) forced ends: a sitting's last attempt that is not a quit."""
+    m = np.isin(lg["domain"], list(domains)) & (lg["day"] < W.SCHOOL_DAYS)
+    who, day, dom = lg["learner"][m].astype(np.int64), lg["day"][m].astype(np.int64), lg["domain"][m].astype(np.int64)
+    item, y = lg["item"][m].astype(np.int64), lg["correct"][m].astype(bool)
+    o = np.lexsort((np.arange(len(who)), dom, day, who))
+    who, day, dom, item, y = who[o], day[o], dom[o], item[o], y[o]
+    quit = np.asarray(lg["quit"])[m].astype(bool)[o] if "quit" in lg and len(lg["quit"]) == len(lg["learner"]) else None
+    if not len(who):
+        return None
+    new = np.r_[True, (who[1:] != who[:-1]) | (day[1:] != day[:-1]) | (dom[1:] != dom[:-1])]
+    last = np.r_[new[1:], True]
+    pos = np.arange(len(y))
+    err = ~y
+    base = np.where(err, np.where(new, pos - 1, -1), pos)
+    run = pos - np.maximum.accumulate(base)
+    key = item * 64 + dom
+    first = np.unique(np.column_stack([who, key]), axis=0, return_index=True)[1]
+    ks, inv = np.unique(key[first], return_inverse=True)
+    p_item = np.bincount(inv, weights=y[first]) / np.bincount(inv)
+    p = p_item[np.searchsorted(ks, key)]
+    forced = None if quit is None else last & ~quit
+    return dict(who=who, err=err, last=last, run=run, p=p, p_item=p_item, forced=forced)
+
+
+def ps_or(d, easy_cut, hard_cut, forced=None):
+    """ps_stop_easy_hard's Mantel-Haenszel odds ratio and pooled stopping shares at the given cuts; with `forced`, forced
+    errors leave the risk set and a stop is a last attempt that is not forced."""
+    nan = float("nan")
+    err, p, who, run, last = d["err"], d["p"], d["who"], d["run"], d["last"]
+    if forced is not None:
+        err, last = err & ~forced, last & ~forced
+    easy, hard = err & (p >= easy_cut), err & (p <= hard_cut)
+    sel = easy | hard
+    stratum = who[sel] * 3 + np.minimum(run[sel], 3) - 1
+    stop, e = last[sel], easy[sel]
+    su, si = np.unique(stratum, return_inverse=True)
+    cnt = lambda mask: np.bincount(si, weights=mask.astype(float), minlength=len(su))
+    a, b, c, dd = cnt(stop & e), cnt(~stop & e), cnt(stop & ~e), cnt(~stop & ~e)
+    n = a + b + c + dd
+    num, den = (a * dd / np.maximum(n, 1)).sum(), (b * c / np.maximum(n, 1)).sum()
+    return {"or": float(num / den) if den > 0 and num > 0 else nan,
+            "stop_easy": float(last[easy].mean()) if easy.any() else nan,
+            "stop_hard": float(last[hard].mean()) if hard.any() else nan,
+            "n_easy": int(easy.sum()), "n_hard": int(hard.sum())}
+
+
+def ps_rel(lg):
+    """The PS_rel keys (D0055; the block comment above)."""
+    nan = float("nan")
+    out = {}
+    for suffix, domains in (("", (W.MATHS,)), ("_all", W.TAUGHT)):
+        d = ps_prep(lg, domains)
+        if d is None:
+            continue
+        lo, hi = np.quantile(d["p_item"], PS_REL_Q)
+        out[f"PS_rel_cut_easy{suffix}"], out[f"PS_rel_cut_hard{suffix}"] = float(hi), float(lo)
+        if d["forced"] is not None:
+            r = ps_or(d, hi, lo, forced=d["forced"])
+            out[f"PS_rel_n_forced_err{suffix}"] = int((d["err"] & d["forced"]).sum())
+        else:
+            r = {"or": nan, "stop_easy": nan, "stop_hard": nan, "n_easy": 0, "n_hard": 0}
+        out.update({f"PS_rel_or{suffix}": r["or"], f"PS_rel_stop_easy{suffix}": r["stop_easy"],
+                    f"PS_rel_stop_hard{suffix}": r["stop_hard"], f"PS_rel_n_easy_err{suffix}": r["n_easy"],
+                    f"PS_rel_n_hard_err{suffix}": r["n_hard"]})
+        if suffix == "":
+            lit = ps_or(d, hi, lo)
+            out.update({"PS_rel_or_literal": lit["or"], "PS_rel_stop_easy_literal": lit["stop_easy"],
+                        "PS_rel_stop_hard_literal": lit["stop_hard"], "PS_rel_n_easy_err_literal": lit["n_easy"],
+                        "PS_rel_n_hard_err_literal": lit["n_hard"]})
+            out["PS_rel_quit_log"] = int(d["forced"] is not None)
+    return out
+
+
 # ---- EE: the model against the programme's Eedi results ----
 
 def ee_check(w):
@@ -2377,10 +2631,36 @@ def p12_design(w):
     return {"P12_quiz_learner": quiz[0], "P12_quiz_item": quiz[1], "P12_self_learner": selfpaced[0], "P12_self_item": selfpaced[1]}
 
 
+SEALED = _SB.SEALED  # a check on a held-out band this checkout does not hold: no verdict (D0068)
+
+
 def inside(key, val):
     import targets as T  # imported here: targets reads BANDS from this module
-    lo, hi = T.current()[key]
+    cur = T.current()
+    if key not in cur and not _SB.available() and _SB.held_out(key):
+        return SEALED
+    lo, hi = cur[key]
     return bool(lo <= val <= hi)
+
+
+def _vstr(label, d, n):
+    """A verdict line, "LABEL: passed OF n | failed: ...", with SEALED checks counted apart (none: the line as before)."""
+    sealed = [k for k, v in d.items() if v is SEALED]
+    live = {k: v for k, v in d.items() if v is not SEALED}
+    out = f"{label}: {sum(bool(v) for v in live.values())} OF {n - len(sealed)}"
+    if not all(live.values()):
+        out += " | failed: " + ", ".join(k for k, v in live.items() if not v)
+    return out + (" | sealed: " + ", ".join(sealed) if sealed else "")
+
+
+def _all(vs):
+    """all() over checks, SEALED if any is (a held-out band absent, D0068)."""
+    vs = list(vs)
+    return SEALED if any(v is SEALED for v in vs) else all(vs)
+
+
+def _pf(v, yes="pass", no="fail", sealed="sealed"):
+    return sealed if v is SEALED else yes if v else no
 
 
 def v8e4_stats(w, v8, pre, post, post_verbal, seed):
@@ -2585,7 +2865,23 @@ def v8_lag_ratios(v8, pre, post):
     nan = float("nan")
     r1, r0, rp = corr(v8["value_end"], pre), corr(v8["value_y2"], pre), corr(v8["value_end"], post)
     return {"V8_lag_Q": float(r1 / r0) if abs(r0) > 1e-12 else nan,
-            "V8_lag_Q_end": float(r1 / rp) if abs(rp) > 1e-12 else nan}
+            "V8_lag_Q_end": float(r1 / rp) if abs(rp) > 1e-12 else nan,
+            **v8_lag_angle(r1, r0)}
+
+
+V8_LAG_CUT = -0.75 * np.pi  # the angle's cut: the ray r1 = r0 < 0, opposite the predicted Q near 1 (angle near pi / 4)
+
+
+def v8_lag_angle(r1, r0):
+    """V8_lag_Q without its pole (D0053). V8_lag_Q = r1 / r0 runs to infinity where r0, value's correlation with the pre-test
+    at the start of year 2, nears 0, as it does where value carries little competence information; over the search's
+    designs that made it the most heavy-tailed statistic and no emulator could fit it. The angle atan2(r1, r0), wrapped to
+    [V8_LAG_CUT, V8_LAG_CUT + 2 pi) as D0041's angles are, is continuous through r0 = 0, and tan of it is r1 / r0 wherever
+    r0 > 0, so a ratio band (q1, q2) on a positive r0 is the band (atan q1, atan q2) on the angle. r1 and r0 are kept as
+    keys. NaN where either is NaN (empty input). Draws nothing."""
+    ok = np.isfinite(r1) and np.isfinite(r0)
+    ang = float((np.arctan2(r1, r0) - V8_LAG_CUT) % (2 * np.pi) + V8_LAG_CUT) if ok else float("nan")
+    return {"V8_lag_Q_angle": ang, "V8_lag_r1": float(r1), "V8_lag_r0": float(r0)}
 
 
 def score(r):
@@ -2603,9 +2899,10 @@ def score(r):
         "P11": (np.sign(r["P11_between"]) != np.sign(r["P11_within"])) or abs(r["P11_ratio"]) >= 3,
         "P12": (r["P12_quiz_learner"] > r["P12_quiz_item"]) and (r["P12_self_item"] > r["P12_self_learner"]),
     }
-    emergent = [p for p in checks if p not in BUILT_IN]
+    sealed = [p for p in checks if checks[p] is SEALED]  # held-out bands absent: no verdict (D0068)
+    emergent = [p for p in checks if p not in BUILT_IN and p not in sealed]
     passed = [p for p in emergent if checks[p]]
-    verdict = f"REPRODUCES {len(passed)} OF {len(emergent)} EMERGENT PATTERNS"
+    verdict = f"REPRODUCES {len(passed)} OF {len(emergent)} EMERGENT PATTERNS" + (f" ({len(sealed)} SEALED)" if sealed else "")
     failed = [p for p in emergent if not checks[p]]
     plumbing = "PLUMBING OK" if all(checks[p] for p in BUILT_IN) else "PLUMBING FAILED"
     return checks, verdict, failed, plumbing
@@ -2620,6 +2917,7 @@ def main():
     # ae-* rivals: each weekly update of the main world records its engagement beside the states it is set
     # from (ae_week_stats). A wrapper that reads only, on the main world only; restored after the year.
     ae_rec, _wb = [], W.weekly_belonging
+    bz_rec = []  # #422: (day, class-relative maths standing z) at each weekly update of the main world
 
     def _wb_rec(world, *a, **kw):
         if world is not w:
@@ -2628,6 +2926,7 @@ def main():
         g = world.goal_trait + world.goal_state
         pre = {"gm": g[:, T, W.MAP].mean(1), "gp": g[:, T, W.PAP].mean(1), "val": world.value[:, T].mean(1),
                "be": world.beta[:, T].mean(1), "bel": W.bel_logit(world)[:, T].mean(1), "ts": world.tsup.copy()}
+        bz_rec.append((world.day, np.asarray(a[0] if a else kw["z"])[:, W.MATHS].copy()))  # #422
         res = _wb(world, *a, **kw)
         pre["ae"] = world.ae.copy()
         ae_rec.append(pre)
@@ -2681,12 +2980,14 @@ def main():
                 W.school_day(b)
             sig["SIG_retest_r"] = corr(first, W.test_score(b, W.MATHS, form=7102))
         if day == W.SUMMER_AT:
+            bel_y1 = W.belonging(w)[:, W.MATHS].copy()  # #422: end of year 1, before the break
             # The same test form before and after the break: a change of form moves the mean by itself
             # (von Hippel & Hamrock 2019), which v4's first run showed (harness fix, see README).
             v8.update(value_y1=w.value[:, W.MATHS].copy(), P_y1=W.perceived_support(w).copy())
             # The spring sitting is the last school day before the break, so its occasion draw is that day's
             # (with OCC_SD on, the two sittings are different occasions, as in the sources).
             before = W.test_score(w, W.MATHS, form=1301, occ_cal=W.calendar(day - 1))
+            ach_y1 = before  # #422: year-1 maths, the spring sitting
             th_b, floor_b = w.theta[:, mcomp].copy(), np.maximum(w.theta0, W.FLOOR_FRAC * w.peak)[:, mcomp]
             e1 = escore(w)
             if HARNESS_A3:
@@ -2814,9 +3115,12 @@ def main():
         r["P8_pre_post_dis"] = r["P8_pre_post"] / np.sqrt(r["P8_rel_pre"] * r["P8_rel_post"])
     r.update(p5_p6_rich(w))
     lg = W.logs(w)
+    r.update(r422_belonging(w.cls, bz_rec, bel_y1, W.belonging(w)[:, W.MATHS], ach_y1, post_maths))
+    r.update(r422_rapid(lg))
     r.update(p1_cold_nodes(lg))
     r.update(p5_item_repeat(lg))
     r.update(p7_memory(lg))
+    r.update(GC.gap_carry_stats(lg, w, W))  # long-gap accuracy and day-to-day carry (D0072; no draw)
     r.update(p10_chunks(lg, w))
     r.update(p11_between_within(lg))
     r.update(h_ask_route(lg, goals_y2))  # where help requests go (teacher-only), and help by goal
@@ -2839,6 +3143,7 @@ def main():
     r.update(lb_known(w))
     r.update(lc_levels(lg, w))
     r.update(ps_stop_easy_hard(lg))  # easy-vs-hard stopping odds (error-run-quitting)
+    r.update(ps_rel(lg))  # the same at the model-relative cut, forced ends out (D0055; no draw)
     r.update(lf_fluency(lg))
     if HARNESS_IAFM:
         r.update(iafm_stats(lg))
@@ -2872,25 +3177,25 @@ def main():
         "Z3": inside("Z3_increase", r["Z3_increase"]),
     }
     v5b = {
-        "G1": all(inside(k, r[k]) for k in ("G1R_map", "G1R_pap", "G1R_pav")),  # restated 2026-10-31 (G1_* reported)
-        "G2": all(inside(k, r[k]) for k in ("G2_share", "G2_heavy", "G2_partial")),
-        "G3": all(inside(k, r[k]) for k in ("G3_pap", "G3_value")),
-        "G4": all(inside(k, r[k]) for k in ("G4_skip", "G4_wa", "G4_map")),
+        "G1": _all(inside(k, r[k]) for k in ("G1R_map", "G1R_pap", "G1R_pav")),  # restated 2026-10-31 (G1_* reported)
+        "G2": _all(inside(k, r[k]) for k in ("G2_share", "G2_heavy", "G2_partial")),
+        "G3": _all(inside(k, r[k]) for k in ("G3_pap", "G3_value")),
+        "G4": _all(inside(k, r[k]) for k in ("G4_skip", "G4_wa", "G4_map")),
         "H1": inside("H1_bottom", r["H1_bottom"]) and inside("H1_top", r["H1_top"]) and r["H1_top"] > r["H1_bottom"],
         "S1": inside("S1_harvesters", r["S1_harvesters"]),
     }
     v5c = {
         "M1": r["M1_gain_mid"] > max(r["M1_gain_low"], r["M1_gain_high"])
-              and all(inside(k, r[k]) for k in ("M1_switch_rw", "M1_asymmetry", "M1_neither_gain")),
+              and _all(inside(k, r[k]) for k in ("M1_switch_rw", "M1_asymmetry", "M1_neither_gain")),
         "M2": inside("M2_ratio", r["M2_ratio"]),
-        "M3": all(inside(k, r[k]) for k in ("M3_pairs", "M3_wrong_hub", "M3_right_hub")),
-        "M4": all(inside(k, r[k]) for k in ("M4_density", "M4_isolates", "M4_reciprocity", "M4_downhill")),
+        "M3": _all(inside(k, r[k]) for k in ("M3_pairs", "M3_wrong_hub", "M3_right_hub")),
+        "M4": _all(inside(k, r[k]) for k in ("M4_density", "M4N_isolates", "M4_reciprocity", "M4_downhill")),  # restated D0071 (M4_isolates reported)
         "TK": inside("TK_trap", r["TK_trap"]) and r["TK_other"] < r["TK_trap"],
         "PH": (r["PH_style_intrusive_r"] < 0 if HARNESS_1104 else  # PH style review 2026-11-04 (a calibration check)
                inside("PH_intrusive", r["PH_intrusive"]) and inside("PH_supportive", r["PH_supportive"])),
     }
-    v5c_verdict = f"V5C: {sum(v5c.values())} OF 6" + (" | failed: " + ", ".join(k for k, v in v5c.items() if not v) if not all(v5c.values()) else "")
-    v5c_verdict += " | re-reported: " + ", ".join(f"{k} {'pass' if v5b[k] else 'fail'}" for k in ("G2", "H1", "S1"))
+    v5c_verdict = _vstr("V5C", v5c, 6)
+    v5c_verdict += " | re-reported: " + ", ".join(f"{k} {_pf(v5b[k])}" for k in ("G2", "H1", "S1"))
     v5d = {
         "B1": inside("B1_test", r["B1_test"]) and r["B1_map"] > r["B1_test"],
         "B2": r["B2_teacher"] > 0 and r["B2_peer"] > 0 and r["B2_teacher"] >= r["B2_peer"],
@@ -2898,7 +3203,7 @@ def main():
         "N1": inside("N1_low", r["N1_low"]) and inside("N1_high", r["N1_high"]),
         "N2": inside("N2_overall", r["N2_overall"]) and r["N2_top"] < r["N2_overall"] and inside("N2_bottom", r["N2_bottom"]),
     }
-    v5d_verdict = f"V5D: {sum(v5d.values())} OF 5" + (" | failed: " + ", ".join(k for k, v in v5d.items() if not v) if not all(v5d.values()) else "")
+    v5d_verdict = _vstr("V5D", v5d, 5)
     v5d_verdict += " | A1 plumbing " + ("OK" if r["A1_partial"] > 0 else "FAILED")
     v6a = {
         "LA": inside("LA_diff", r["LA_diff"]) and inside("LA_r", r["LA_r"]),
@@ -2912,7 +3217,7 @@ def main():
         "IL1": r["IL1_prac_blocked"] > r["IL1_prac_interleaved"] and inside("IL1_d1", r["IL1_d1"]) and r["IL1_d30"] > r["IL1_d1"],
         "IL3": r["IL3_high"] > r["IL3_low"],
     }
-    v6a_verdict = f"V6A: {sum(v6a.values())} OF 10" + (" | failed: " + ", ".join(k for k, v in v6a.items() if not v) if not all(v6a.values()) else "")
+    v6a_verdict = _vstr("V6A", v6a, 10)
     v6b = {
         "AT2": inside("AT2_r", r["AT2_r"]),
         "AT3": inside("AT3_quit", r["AT3_quit"]) and inside("AT3_beta", r["AT3_beta"]),
@@ -2922,8 +3227,8 @@ def main():
         "PS2": inside("PS2_quit", r["PS2_quit"]) and inside("PS2_share", r["PS2_share"]),
         "PS4": r["PS4_helpless"] < 0 and r["PS4_helpless"] < r["PS4_other"],
     }
-    v6b_verdict = f"V6B: {sum(v6b.values())} OF 7" + (" | failed: " + ", ".join(k for k, v in v6b.items() if not v) if not all(v6b.values()) else "")
-    v6b_verdict += " | AT1 plumbing " + ("OK" if inside("AT1_d", r["AT1_d"]) else "FAILED")
+    v6b_verdict = _vstr("V6B", v6b, 7)
+    v6b_verdict += " | AT1 plumbing " + _pf(inside("AT1_d", r["AT1_d"]), "OK", "FAILED", "SEALED")
     v6c = {
         "KP-a": inside("KPa_diff", r["KPa_diff"]) and inside("KPa_intuitive", r["KPa_intuitive"]),
         "KP-b": inside("KPb_before", r["KPb_before"]) and inside("KPbT_strong", r["KPbT_strong"])  # restated 2026-10-31
@@ -2931,41 +3236,41 @@ def main():
         "KP-c": inside("KPc_l1", r["KPc_l1"]) and inside("KPc_ratio", r["KPc_ratio"]),
         "KP-g": inside("KPg_gap", r["KPg_gap"]),
     }
-    v6c_verdict = f"V6C: {sum(v6c.values())} OF 4" + (" | failed: " + ", ".join(k for k, v in v6c.items() if not v) if not all(v6c.values()) else "")
+    v6c_verdict = _vstr("V6C", v6c, 4)
     v6d = {
         "NW-a": inside("NWa_r", r["NWa_r"]),
         "NW-c": inside("NWc_gap_sd", r["NWc_gap_sd"]) and abs(r["NWc_ratio_top"] - 1) < abs(r["NWc_ratio_all"] - 1),
         "NW-h": __import__("consolidate").nwh_check(r),  # corrected rule, one place (PREREGISTRATION "NW-h harness correction")
         "NW-i": inside("NWi_wicked", r["NWi_wicked"]) and r["NWi_structured"] < r["NWi_wicked"],
     }
-    v6d_verdict = f"V6D: {sum(v6d.values())} OF 4" + (" | failed: " + ", ".join(k for k, v in v6d.items() if not v) if not all(v6d.values()) else "")
+    v6d_verdict = _vstr("V6D", v6d, 4)
     v7c = {"RF1": inside("RF1_d", r["RF1_d"]), "KP-a": v6c["KP-a"], "KP-b": v6c["KP-b"], "C4": v5a["C4"]}
-    v7c_verdict = f"V7C: {sum(v7c.values())} OF 4" + (" | failed: " + ", ".join(c for c, v in v7c.items() if not v) if not all(v7c.values()) else "")
+    v7c_verdict = _vstr("V7C", v7c, 4)
     v7c_verdict += " | HC1 plumbing " + ("OK" if r["HC1_high"] > r["HC1_low"] else "FAILED")
     v7d = {"SL1": inside("SL1_err", r["SL1_err"]),
            "C4t": inside("C4_bottom", r["C4t_bottom"]) and inside("C4_top", r["C4t_top"]) and inside("C4_gap", r["C4t_gap"]),
            "RF1": inside("RF1_d", r["RF1_d"]), "KP-a": v6c["KP-a"]}
-    v7d_verdict = f"V7D: {sum(v7d.values())} OF 4" + (" | failed: " + ", ".join(c for c, v in v7d.items() if not v) if not all(v7d.values()) else "")
+    v7d_verdict = _vstr("V7D", v7d, 4)
     v7e = {"C4m": inside("C4_bottom", r["C4m_bottom"]) and inside("C4_top", r["C4m_top"]) and inside("C4_gap", r["C4m_gap"]),
            "RF1": inside("RF1_d", r["RF1_d"]), "SL1": inside("SL1_err", r["SL1_err"])}
-    v7e_verdict = f"V7E: {sum(v7e.values())} OF 3" + (" | failed: " + ", ".join(c for c, v in v7e.items() if not v) if not all(v7e.values()) else "")
+    v7e_verdict = _vstr("V7E", v7e, 3)
     v7f = {"SP1": r["SP1_best_gap"] in (5, 10), "P13": inside("P13_summer_loss", r["P13_summer_loss"]), "IL1": v6a["IL1"]}
-    v7f_verdict = f"V7F: {sum(v7f.values())} OF 3" + (" | failed: " + ", ".join(c for c, v in v7f.items() if not v) if not all(v7f.values()) else "")
+    v7f_verdict = _vstr("V7F", v7f, 3)
     v7g = {"B2r": r["B2r_teacher"] > 0 and r["B2r_peer"] > 0 and r["B2r_teacher"] >= r["B2r_peer"],
            "NW-a": inside("NWa_r", r["NWa_r"])}
-    v7g_verdict = f"V7G: {sum(v7g.values())} OF 2" + (" | failed: " + ", ".join(c for c, v in v7g.items() if not v) if not all(v7g.values()) else "")
+    v7g_verdict = _vstr("V7G", v7g, 2)
     v7h = {"SP1": v7f["SP1"], "IL1": v6a["IL1"], "C4m": v7e["C4m"], "P13": v7f["P13"], "RG1": r["RG1_bottom_share"] >= 0.5}
-    v7h_verdict = f"V7H: {sum(v7h.values())} OF 5" + (" | failed: " + ", ".join(c for c, v in v7h.items() if not v) if not all(v7h.values()) else "")
+    v7h_verdict = _vstr("V7H", v7h, 5)
     v7i = {"LD": v6a["LD"], "LE": v6a["LE"], "SP1": v7f["SP1"], "IL1": v6a["IL1"], "P13": v7f["P13"]}
-    v7i_verdict = f"V7I: {sum(v7i.values())} OF 5" + (" | failed: " + ", ".join(c for c, v in v7i.items() if not v) if not all(v7i.values()) else "")
+    v7i_verdict = _vstr("V7I", v7i, 5)
     v7j = {"AT2": v6b["AT2"], "AT3": v6b["AT3"], "AT4": v6b["AT4"]}
-    v7j_verdict = f"V7J: {sum(v7j.values())} OF 3" + (" | failed: " + ", ".join(c for c, v in v7j.items() if not v) if not all(v7j.values()) else "")
+    v7j_verdict = _vstr("V7J", v7j, 3)
     ee = {"EE1": r["EE1_peak_decile"] <= 2 and r["EE1_top_over_bottom"] <= 1 / 3,
           "EE2": 0.38 <= r["EE2_S_by_third"][1] <= 0.58,
           "EE3": r["EE3_correct"] > r["EE3_popular"] > r["EE3_other"]}
-    ee_verdict = f"EE: {sum(ee.values())} OF 3" + (" | failed: " + ", ".join(c for c, v in ee.items() if not v) if not all(ee.values()) else "")
-    v5b_verdict = f"V5B: {sum(v5b.values())} OF 6" + (" | failed: " + ", ".join(k for k, v in v5b.items() if not v) if not all(v5b.values()) else "")
-    v5a_verdict = f"V5A: {sum(v5a.values())} OF 5" + (" | failed: " + ", ".join(k for k, v in v5a.items() if not v) if not all(v5a.values()) else "")
+    ee_verdict = _vstr("EE", ee, 3)
+    v5b_verdict = _vstr("V5B", v5b, 6)
+    v5a_verdict = _vstr("V5A", v5a, 5)
     out = {"version": VERSION, "seed": args.seed, "seconds": round(time.time() - t0), "verdict": verdict, "summer": summer,
            "v5a": v5a_verdict, "v5a_checks": v5a, "v5b": v5b_verdict, "v5b_checks": v5b, "v5c": v5c_verdict, "v5c_checks": v5c, "v5d": v5d_verdict, "v5d_checks": v5d, "v6a": v6a_verdict, "v6a_checks": v6a, "v6b": v6b_verdict, "v6b_checks": v6b, "v6c": v6c_verdict, "v6c_checks": v6c, "v6d": v6d_verdict, "v6d_checks": v6d, "v7c": v7c_verdict, "v7c_checks": v7c, "v7d": v7d_verdict, "v7d_checks": v7d, "v7e": v7e_verdict, "v7e_checks": v7e, "v7f": v7f_verdict, "v7f_checks": v7f, "v7g": v7g_verdict, "v7g_checks": v7g, "v7h": v7h_verdict, "v7h_checks": v7h, "v7i": v7i_verdict, "v7i_checks": v7i, "v7j": v7j_verdict, "v7j_checks": v7j, "ee": ee_verdict, "ee_checks": ee,
            "note_P7b": "target in doubt: see the Corrections section of the pre-registration (not yet published)",
@@ -2985,7 +3290,7 @@ def main():
                                                               **({"COPY_NO_RETRIEVAL": W.COPY_NO_RETRIEVAL}
                                                                  if W.COPY_NO_RETRIEVAL else {})}}
     Path(__file__).with_name("out").mkdir(exist_ok=True)
-    Path(__file__).with_name("out").joinpath(f"patterns-{VERSION}-seed{args.seed}.json").write_text(json.dumps(out, indent=1, default=float))
+    Path(__file__).with_name("out").joinpath(f"patterns-{VERSION}-seed{args.seed}.json").write_text(json.dumps(out, indent=1, default=_SB.jsonable))
     print(verdict, "| failed:", ", ".join(failed) or "none", "|", plumbing, "|", summer, "|", v5a_verdict, "|", v5b_verdict, "|", v5c_verdict, "|", v5d_verdict, "|", v6a_verdict, "|", v6b_verdict, "|", v6c_verdict, "|", v6d_verdict, "|", v7c_verdict, "|", v7d_verdict, "|", v7e_verdict, "|", v7f_verdict, "|", v7g_verdict, "|", v7h_verdict, "|", v7i_verdict, "|", v7j_verdict, "|", ee_verdict)
     for k, v in r.items():
         print(f"  {k:22s} {v:.4f}" if isinstance(v, float) else f"  {k:22s} {v}")

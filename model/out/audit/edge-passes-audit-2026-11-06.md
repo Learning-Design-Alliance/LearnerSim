@@ -35,7 +35,7 @@ decision-log write and no `mechanisms.yaml` edit: the decision line at the end i
 - **Edge spread** (reported, not a level). Per-seed values of the deciding statistic on the registered seeds and on
   every other spent seed the budget allowed, and how many fall outside the band.
 
-## attribution-persistence: AT3_quit alone -.107 against [-.40, -.10]
+## attribution-persistence: AT3_quit alone [sealed] against [[sealed], [sealed]]
 
 Harness `traces/attribution_rig.py`, rules `traces/attribution_rig.md` (rules, amendment 1),
 outputs `traces/attribution_rig/{floor,floor-run1,rig1}.json`. Reproduction scripts and outputs are in the session
@@ -47,7 +47,7 @@ school days (= SCHOOL_DAYS, both years, as the row's declared timing says). The 
 `school_day` statement for statement (quit draw on the failed attempts, `quit_days`, `prac_days`, `HELP_DECAY` at day
 close). `attribute()` and `quit_chance()` are world.py's own. The schedule stream is independent of mindset. Re-running
 `run_world` from the committed harness (imported, so nothing was written) on seeds 0-9 reproduces every recorded
-per-seed AT3_quit for N0 and N1 exactly (max |diff| 0.0). N0 mean -.1066 (SD .0182), N1 -.0056 (SD .0146), as recorded.
+per-seed AT3_quit for N0 and N1 exactly (max |diff| [sealed]). N0 mean [sealed] (SD [sealed]), N1 [sealed] (SD .0146), as recorded.
 Declared simplification, not a defect: every attempt is attributed, whereas in the live model only own, short,
 non-gamed attempts are.
 
@@ -95,7 +95,7 @@ reads mindset through an instrument of the source's reliability, scored against 
 still be at or above the edge), or triage of the block's weakness above level 4. The audit of levels 1-4 is now on record
 , so that triage may start (PROCESS 28).
 
-## belonging-identity: B1_test alone .287 against [.05, .30]
+## belonging-identity: B1_test alone [sealed] against [[sealed], [sealed]]
 
 Harness `traces/belonging_rig1/belonging_rig1.py`, rules in its `README.md`, outputs `traces/belonging_rig1/out/`.
 

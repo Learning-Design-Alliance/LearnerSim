@@ -15,7 +15,7 @@ full size exactly. Outputs `out/v8e-trace/`. Arms at full size (N 1,500), seed 0
 | EE1 | `ee_check`: popular-wrong attraction by decile, peak in 1–2, top ≤ 1/3 bottom (Eedi M2) | top/bottom .266 → .360; 5 → 0 |
 | G2 | gamed share, heavy share, partial r(gaming, post given pre) ≤ −.15 (Baker 2004) | heavy .178 → .138, partial −.146 → −.139; 3 → 2 |
 | AT4 | r(mindset, post) .05–.20 (Sisk 2018) | .105 → .052; 5 → 2 |
-| N2, PS4, NW-h | board bottom ≥ −.05; helpless < 0 and < others; NW signs | N2_bottom −.006 → −.048 (SD .057); PS4, NW-h Δ ≤ .01; 4 → 2 each |
+| N2, PS4, NW-h | board bottom ≥ −[sealed]; helpless < 0 and < others; NW signs | N2_bottom −[sealed] → −[sealed] (SD [sealed]); PS4, NW-h Δ ≤ [sealed]; 4 → 2 each |
 
 ## 2. Which link carries each (seed 0, full size; base / none; band)
 | arm | C4S gap | LA_diff | EE1 t/b | G2_partial | AT4_r | P8_pre_gain |

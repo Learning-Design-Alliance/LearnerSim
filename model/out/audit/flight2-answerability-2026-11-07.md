@@ -92,7 +92,7 @@ This is the H1_1101b harness's definition, with two substitutions: a 24-hour win
 early-rows accuracy for the start-of-year test.
 
 **What the model predicts.**
-- The base harness reads **H1_bottom_1101b .16 against H1_top_1101b .122**, so D is about **-.04**: bottom above top
+- The base harness reads **H1_bottom_1101b [sealed] against H1_top_1101b [sealed]**, so D is about **[sealed]**: bottom above top
   (`STATUS.md`, base-s2; I read this after the prior was committed).
 - The source predicts the opposite. Wood & Wood 1999 report **top .27 against bottom .11**, so D is about +.16. The
   registered sign-only ordering is top > bottom.
@@ -266,7 +266,7 @@ learners), **r = -.103**.
   - D = mean share in the top half - mean share in the bottom half. Its 95% CI comes from a learner bootstrap (2,000
     draws, seed 0).
   - Code: `flight2_answerability.h1_parts` and `h1_stat`, copied into a pinned file before G2.
-- **Prediction (the model).** D < 0. The base harness reads H1_bottom_1101b .16 above H1_top_1101b .122.
+- **Prediction (the model).** D < [sealed] The base harness reads H1_bottom_1101b [sealed] above H1_top_1101b [sealed].
   - Before RUN-OPEN, H1_1101b is recomputed at the bundle's simulator setting and committed. If that recomputation's
     sign differs, the recomputed sign is the prediction.
   - The levels are report-only, against the bands [.05, .20] and [.18, .40] (sign-only).

@@ -22,15 +22,15 @@ targets:
   stratum_or_source: 'the whole source sample: XES3G5M third-grade students (China), 5,264 items; the programme''s xes_sources.py
                        analysis (the difficulty-sources study)'
   rule_step: "1 (the source's own population is grade 3, inside ages 8-11; no narrower stratum exists)"
-  band: {interval: [0.00, 0.15], direction_band: [0.01, inf]}
-  arithmetic: "printed bootstrap 95% interval [0.006, 0.145] (excerpt; README prints +0.08 [+0.01, +0.15]); outward: 0.006 -> 0.00, 0.145 -> 0.15; direction bound 0.006 rounded away from 0 -> 0.01"
+  band: {interval: [sealed, sealed], direction_band: [sealed, inf]}
+  arithmetic: "printed bootstrap sealed interval [sealed, sealed] (excerpt; README prints sealed [sealed, sealed]); outward: sealed -> sealed, sealed -> sealed; direction bound sealed rounded away from 0 -> sealed"
   k_or_n: "5,264 items; >18,000 third-grade students (dataset README)"
   instrument_match: "same: this IS the target's source and estimand (ridge partial effect, logits of error per SD of rated interactivity)"
   grade: {dir: hazy, size: hazy}
   codes: {dir: [ID], size: [ID]}
-  basis: "CATALOGUE ERROR: age_status PART / age_note 'as C4' treats D1 as Eedi (median age 13). The excerpt's own record and the source study show D1 is fitted on XES3G5M, whose README says 'more than 18,000 third-grade students'; grade 3 in China is about ages 8-9, inside 8-11. Evidence stays hazy for another reason: interactivity is a model-coded construct (two model families, Spearman .81, no human reference), which PLAYBOOK 4.4 codes ID and CLAUDE.md bars as a predictor until validated."
+  basis: "CATALOGUE ERROR: age_status PART / age_note 'as C4' treats D1 as Eedi (median age 13). The excerpt's own record and the source study show D1 is fitted on XES3G5M, whose README says 'more than 18,000 third-grade students'; grade 3 in China is about ages 8-9, inside 8-sealed Evidence stays hazy for another reason: interactivity is a model-coded construct (two model families, Spearman sealed, no human reference), which PLAYBOOK sealed codes ID and CLAUDE.md bars as a predictor until validated."
   read_level: FULL (source study README; dataset README)
-  locator: 'the difficulty-sources study ''XES3G5M: what explains difficulty'' (element interactivity +0.08 [+0.01, +0.15]);
+  locator: 'the difficulty-sources study ''XES3G5M: what explains difficulty'' (element interactivity sealed [sealed, sealed]);
              github.com/ai4ed/XES3G5M README (''third-grade students'')'
   blind: true
   written_at: "2026-11-09T22:38:29Z"
@@ -39,26 +39,26 @@ targets:
   verdict: AGE-MATCHED-STRATUM
   stratum_or_source: "as D1_interactivity: XES3G5M third grade, 5,264 items"
   rule_step: "1"
-  band: {interval: [0.18, 0.26], direction_band: [0.19, inf]}
-  arithmetic: "printed bootstrap 95% interval [0.183, 0.254]; outward: 0.183 -> 0.18, 0.254 -> 0.26; direction bound 0.183 away from 0 -> 0.19"
+  band: {interval: [sealed, sealed], direction_band: [sealed, inf]}
+  arithmetic: "printed bootstrap sealed interval [sealed, sealed]; outward: sealed -> sealed, sealed -> sealed; direction bound sealed away from 0 -> sealed"
   k_or_n: "5,264 items; >18,000 third-grade students"
   instrument_match: "same (the target's own source); the rating prompt already names 'a learner of this age' (third grade)"
   grade: {dir: hazy, size: hazy}
   codes: {dir: [ID], size: [ID]}
-  basis: "Same catalogue error as D1_interactivity: the source is grade 3, so ON, not PART. The misconception-trap rating is model-coded (family Spearman .63, no human reference): ID."
+  basis: "Same catalogue error as D1_interactivity: the source is grade 3, so ON, not PART. The misconception-trap rating is model-coded (family Spearman sealed, no human reference): ID."
   read_level: FULL (source study README; dataset README)
-  locator: 'the difficulty-sources study (misconception trap +0.22 [+0.18, +0.25]); excerpt [0.183, 0.254]'
+  locator: 'the difficulty-sources study (misconception trap sealed [sealed, sealed]); excerpt [sealed, sealed]'
   blind: true
   written_at: "2026-11-09T22:38:29Z"
 
 - key: G4_map
   verdict: AGE-MATCHED-STRATUM
   stratum_or_source: "Fritz et al. 2023, Table 5, mastery-approach goals by educational level: Primary (= elementary school)"
-  rule_step: "1, second clause: no printed stratum lies inside 8-11; 'Primary' is the narrowest stratum that contains 8.5-10.5 and is an elementary level (the rule's own example). Secondary and tertiary do not contain 8.5-10.5."
-  band: {interval: [-0.16, 0.13], direction_band: null}
-  arithmetic: "printed r = -.019, 95% CI [-.158, .121] (Table 5; text p. 23 the same); outward: -.158 -> -0.16, .121 -> 0.13. The interval includes 0, so no direction band can be written."
+  rule_step: "1, second clause: no printed stratum lies inside 8-11; 'Primary' is the narrowest stratum that contains sealed-sealed and is an elementary level (the rule's own example). Secondary and tertiary do not contain sealed-sealed."
+  band: {interval: [sealed, sealed], direction_band: null}
+  arithmetic: "printed r = sealed, sealed CI [sealed, sealed] (Table 5; text p. 23 the same); outward: sealed -> sealed, sealed -> sealed. The interval includes 0, so no direction band can be written."
   k_or_n: "2 effect sizes from 1 study (Mendoza-Napoles 2022, Mexican elementary students); persons not printed in what was read"
-  instrument_match: "same class: self-reported PALS mastery-approach goals against the PALS 3-item self-reported cheating subscale (alpha .76 in that sample, p. 25); the target's estimand is self-reported goals x mostly self-reported dishonesty"
+  instrument_match: "same class: self-reported PALS mastery-approach goals against the PALS 3-item self-reported cheating subscale (alpha sealed in that sample, p. 25); the target's estimand is self-reported goals x mostly self-reported dishonesty"
   grade: {dir: hazy, size: hazy}
   codes: {dir: [CI0, N], size: [N]}
   basis: "One study, two effects; the interval spans zero (the authors call it 'no correlation' and say the PALS cheating items have low internal consistency below grade 4). The stratum label qualifies under rule 1, but the grades of the one elementary sample were not confirmed (Mendoza-Napoles 2022 is paywalled; PDF listed)."
@@ -69,16 +69,16 @@ targets:
 
 - key: LF_rt
   verdict: AGE-MATCHED-SOURCE
-  stratum_or_source: "Marinelli, Angelelli, Martelli, Trenta & Zoccolotti (2021). Ability to consolidate instances as a proxy for the association among reading, spelling, and math learning skill. Frontiers in Psychology 12, 761696. https://doi.org/10.3389/fpsyg.2021.761696 (PMC8564173)"
+  stratum_or_source: "Marinelli, Angelelli, Martelli, Trenta & Zoccolotti (2021). Ability to consolidate instances as a proxy for the association among reading, spelling, and math learning skill. Frontiers in Psychology 12, sealed https://doi.org/10.3389/fpsyg.2021.761696 (PMC8564173)"
   rule_step: "2: first eligible hit, in relevance order, of the first pre-stated term ('children arithmetic practice response time retrieval power law'), Europe PMC result 15 of 25; results 1-14 failed (preschool, adult, non-practice or non-learning studies)"
-  band: {interval: [-0.69, -0.64], direction_band: [-inf, -0.65]}
-  arithmetic: "printed A1 141 s (SD 40), A20 47 s (SD 12), n = 125 (Results). ratio = 47/141 - 1 = -0.667. SE(mean) = SD/sqrt(125): 3.578, 1.073. log-ratio SE (delta method, A1 and A20 treated as independent; conservative, since the within-child correlation is positive and unprinted) = sqrt((3.578/141)^2 + (1.073/47)^2) = 0.0341. 95%: exp(ln(47/141) +/- 1.96 x 0.0341) - 1 = [-0.6882, -0.6436]; outward -> [-0.69, -0.64]; direction bound -0.6436 away from 0 -> -0.65"
-  k_or_n: "1 study, n = 125 Italian fifth graders, mean age 10.34 (SD 0.61); 137 tested, 12 excluded for power-fit R2 < .30"
-  instrument_match: "close: alphabet arithmetic (letter + 2 = letter; the pseudoarithmetic class of Logan/Compton & Logan and Rickard), the same six letters over 20 matrices on two days, later vs earlier exposures within child. Differences: time per 36-item sheet, not per-item latency; paper and pencil. Accuracy is high throughout (errors 2.52% at A1, 1.61% at A20), so the whole A1-A20 stretch is 'after accuracy is high'."
+  band: {interval: [sealed, sealed], direction_band: [-inf, sealed]}
+  arithmetic: "printed A1 141 s (SD 40), A20 47 s (SD 12), n = 125 (Results). ratio = 47/141 - 1 = sealed. SE(mean) = SD/sqrt(125): sealed, sealed. log-ratio SE (delta method, A1 and A20 treated as independent; conservative, since the within-child correlation is positive and unprinted) = sqrt((3.578/141)^2 + (1.073/47)^2) = sealed. sealed: exp(ln(47/141) +/- sealed x sealed) - 1 = [sealed, sealed]; outward -> [sealed, sealed]; direction bound sealed away from 0 -> sealed"
+  k_or_n: "1 study, n = 125 Italian fifth graders, mean age sealed (SD sealed); 137 tested, 12 excluded for power-fit R2 < sealed"
+  instrument_match: "close: alphabet arithmetic (letter + 2 = letter; the pseudoarithmetic class of Logan/Compton & Logan and Rickard), the same six letters over 20 matrices on two days, later vs earlier exposures within child. Differences: time per 36-item sheet, not per-item latency; paper and pencil. Accuracy is high throughout (errors sealed at A1, sealed at A20), so the whole A1-A20 stretch is 'after accuracy is high'."
   grade: {dir: firm, size: hazy}
   codes: {dir: [], size: [N]}
   search_note: "OpenAlex (the prior's first engine) was over budget at the first pass; after the 00:00 UTC reset its pass gave no eligible hit: term 1 results 1-25 (result 3, Imbo & Vandierendonck 2007, adults mean age 19; others adults, priming or not practice), term 2 results on abstract (van der Ven et al. 2012 strategy and accuracy, not latency; an adaptive multiplication app, ages 6-10, not inside 8-11; result 13 has no abstract and was not opened), term 3 (reading fluency, none). So the Europe PMC hit stands under the protocol."
-  basis: "Direction: F(19, 2356) = 361.21, p < .0001, on-age, within-learner, and the direction replicates in the target's own adult sources. Size: a single on-age study, the interval derived from printed SDs under an independence assumption (not printed), sheet time rather than item latency, and an exclusion of 12 children on fit quality."
+  basis: "Direction: F(19, 2356) = sealed, p < sealed, on-age, within-learner, and the direction replicates in the target's own adult sources. Size: a single on-age study, the interval derived from printed SDs under an independence assumption (not printed), sheet time rather than item latency, and an exclusion of 12 children on fit quality."
   read_level: FULL (Europe PMC full text)
   locator: "Methods 'Sample', task description (Figure 2); Results 'Learning Effects in the Experimental Task' (A1, A20, B1 means and SDs; F tests)"
   blind: true
@@ -86,7 +86,7 @@ targets:
 
 - key: IL1_d1
   verdict: NOT-DERIVABLE
-  stratum_or_source: "candidate on-age source reached by the pre-stated search: Taylor, K. (2008). The benefits of interleaving different kinds of mathematics practice problems. Doctoral dissertation, University of South Florida (USF Tampa Graduate Theses and Dissertations; digitalcommons.usf.edu/etd/529). Fifth graders, mixed (interleaved) vs unmixed (blocked) practice of four problem kinds, test one day later, 77% vs 38% (abstract). Rule 1 found nothing: Rohrer et al. 2015 is one grade-7 sample; Brunmair & Richter 2019 (closed) codes age continuously in its OSF data; whether the article prints an age stratum is unread."
+  stratum_or_source: "candidate on-age source reached by the pre-stated search: Taylor, K. (2008). The benefits of interleaving different kinds of mathematics practice problems. Doctoral dissertation, University of South Florida (USF Tampa Graduate Theses and Dissertations; digitalcommons.usf.edu/etd/529). Fifth graders, mixed (interleaved) vs unmixed (blocked) practice of four problem kinds, test one day later, sealed vs sealed (abstract). Rule 1 found nothing: Rohrer et al. 2015 is one grade-7 sample; Brunmair & Richter 2019 (closed) codes age continuously in its OSF data; whether the article prints an age stratum is unread."
   rule_step: "1 (fails), then 2: OpenAlex (budget reset at 00:00 UTC), term 1 'interleaved practice mathematics children elementary', result 3 of 25 is the first hit passing on title/abstract. Results 1-2 failed: Nemeth et al. 2019 (third graders) measures strategy adaptivity, not test score; a 2025 natural-category study is not mathematics. The earlier Europe PMC and Crossref passes (run while OpenAlex was over budget) did not reach it."
   band: null
   arithmetic: "none: the full text (USF Digital Commons) returned a bot challenge, not routed around; the abstract prints the two means only, so no interval or SE could be read. PROVISIONAL: re-run with the PDF; if the thesis prints SDs and n (or t/F with n), the d at 1 day and its interval follow."
@@ -103,17 +103,17 @@ targets:
 
 - key: P4_expert
   verdict: AGE-MATCHED-STRATUM
-  stratum_or_source: "Tetzlaff et al. 2025, Table 1 (Moderation by educational status), High Prior Knowledge Learners, row Primary Education: j(k) = 2(4), estimate -0.26, 95% CI [-0.71; 0.20] (reference category)"
-  rule_step: "1, second clause: no stratum lies inside 8-11; 'Primary Education' (primary school, section 6.4) is the narrowest printed stratum that contains 8.5-10.5 and is a primary level, the rule's own example. Secondary, vocational, higher, other and several do not qualify."
-  band: {interval: [-0.71, 0.20], direction_band: null}
-  arithmetic: "printed to 2 dp: -0.26 [-0.71; 0.20]; already at 2 dp, so the single rounding leaves [-0.71, 0.20]. The interval includes 0, so no direction band can be written. (Pooled, for comparison: d = -0.428 [-0.647, -0.209], k = 88, j = 60.)"
+  stratum_or_source: "Tetzlaff et al. 2025, Table 1 (Moderation by educational status), High Prior Knowledge Learners, row Primary Education: j(k) = 2(4), estimate sealed, sealed CI [sealed; sealed] (reference category)"
+  rule_step: "1, second clause: no stratum lies inside 8-11; 'Primary Education' (primary school, section sealed) is the narrowest printed stratum that contains sealed-sealed and is a primary level, the rule's own example. Secondary, vocational, higher, other and several do not qualify."
+  band: {interval: [sealed, sealed], direction_band: null}
+  arithmetic: "printed to 2 dp: sealed [sealed; sealed]; already at 2 dp, so the single rounding leaves [sealed, sealed]. The interval includes 0, so no direction band can be written. (Pooled, for comparison: d = sealed [sealed, sealed], k = 88, j = sealed)"
   k_or_n: "2 studies, 4 effect sizes; persons not printed per stratum"
-  instrument_match: "same: the stratum is the target's own estimand (high-prior learners, high minus low assistance, d from means/SDs/n of learning-outcome tests, section 6.4) restricted to primary samples; the moderator model is one moderator at a time, with cluster-robust SEs (clubSandwich)"
+  instrument_match: "same: the stratum is the target's own estimand (high-prior learners, high minus low assistance, d from means/SDs/n of learning-outcome tests, section sealed) restricted to primary samples; the moderator model is one moderator at a time, with cluster-robust SEs (clubSandwich)"
   grade: {dir: hazy, size: hazy}
   codes: {dir: [CI0, N], size: [CI0, N]}
-  basis: "Two primary-school studies; the interval spans zero (the authors: 'the number of studies in this context is too low to derive meaningful conclusions', section 7.3); educational status is confounded with domain and prior-knowledge assessment type and partly with age (sections 6.4, 8.1). On-age, but hazy."
+  basis: "Two primary-school studies; the interval spans zero (the authors: 'the number of studies in this context is too low to derive meaningful conclusions', section sealed); educational status is confounded with domain and prior-knowledge assessment type and partly with age (sections sealed, sealed). On-age, but hazy."
   read_level: FULL (publisher PDF supplied by David, read 10 Nov)
-  locator: "Table 1 (p. 6); section 7.3 (p. 6); section 6.4 (p. 5)"
+  locator: "Table 1 (p. 6); section sealed (p. 6); section sealed (p. 5)"
   blind: true
   written_at: "2026-11-10T00:15:17Z"
   superseded: {verdict: NOT-DERIVABLE, reason: "source unreachable on 9 Nov (pedocs.de reset the connection)"}
@@ -121,7 +121,7 @@ targets:
 - key: LA_diff
   verdict: NOT-DERIVABLE
   stratum_or_source: "Breuer et al. 2023, Table 6, age group 'primary school, 6-to-10-year-olds', row 'total' (k = 30)"
-  rule_step: "1, second clause: no stratum lies inside 8-11; 6-10 (integer ages, so to 10.99) contains 8.5-10.5 and spans no more than 6-12. The 'total' row is taken because the target's estimand has no domain restriction (the catalogue's 'quantitative' row is a domain subset; both rows have the same age width)."
+  rule_step: "1, second clause: no stratum lies inside 8-11; 6-10 (integer ages, so to sealed) contains sealed-sealed and spans no more than 6-sealed The 'total' row is taken because the target's estimand has no domain restriction (the catalogue's 'quantitative' row is a domain subset; both rows have the same age width)."
   band: null
   arithmetic: "Table 6 prints k and d only, no SE or CI, for every age stratum; the supplement (figshare rsos220456_si_001.docx) prints per-study CIs (Table S7) and per-study age group (Table S1) but no per-stratum interval. Pooling them would be a re-analysis, not a printed interval."
   k_or_n: "k = 30 effect sizes (6-10, total)"
@@ -145,14 +145,14 @@ targets:
   grade: "n/a (no interval)"
   codes: []
   basis: "Even if the elementary group qualifies, no interval exists. Publisher PDF (Wiley, free) returned a bot challenge; not routed around. Verdict does not depend on it."
-  read_level: "SECONDARY (excerpt; target-ages-verified.md section 4.2 FULL read of 3 Nov)"
-  locator: "section 4.2 'Subjects and procedure'; Table 2"
+  read_level: "SECONDARY (excerpt; target-ages-verified.md section sealed FULL read of 3 Nov)"
+  locator: "section sealed 'Subjects and procedure'; Table 2"
   blind: true
   written_at: "2026-11-09T22:38:29Z"
 
 - key: NWa_r
   verdict: NO-ON-AGE-ESTIMATE
-  stratum_or_source: "none eligible. Kim 2005 Table 8 'Elementary' (251 r, mean r .086) is defined as kindergarten through fifth grade, with 87 kindergarteners included: about ages 5-11, which exceeds 'no more than ages 6-12'. Gerwig et al. 2021 treats age only as a continuous meta-regression (beta .01 per year on Fisher z, Figure 3), with no printed stratum."
+  stratum_or_source: "none eligible. Kim 2005 Table 8 'Elementary' (251 r, mean r sealed) is defined as kindergarten through fifth grade, with 87 kindergarteners included: about ages 5-11, which exceeds 'no more than ages 6-12'. Gerwig et al. 2021 treats age only as a continuous meta-regression (beta sealed per year on Fisher z, Figure 3), with no printed stratum."
   rule_step: "1 (fails); 2 not attempted (no terms were pre-stated for this target)"
   band: null
   arithmetic: "none. Counterfactual: if K-5 were accepted as 'elementary' (the rule's example word), the verdict would be NOT-DERIVABLE: Table 8 prints mean r and homogeneity only, no CI, SE or N of persons."
@@ -168,7 +168,7 @@ targets:
 
 - key: AT3_beta
   verdict: NO-ON-AGE-ESTIMATE
-  stratum_or_source: "none: Burnette et al. 2013 tests only domain (academic vs non-academic) and assessment method as study-level moderators; age is described (5-42; 37% school-aged 5-17), never a stratum with an estimate"
+  stratum_or_source: "none: Burnette et al. 2013 tests only domain (academic vs non-academic) and assessment method as study-level moderators; age is described (5-42; sealed school-aged 5-17), never a stratum with an estimate"
   rule_step: "1 (fails); 2 not attempted (no pre-stated terms)"
   band: null
   arithmetic: "none"
@@ -178,7 +178,7 @@ targets:
   codes: []
   basis: "The school-aged bin (5-17) is descriptive only and would exceed 6-12 anyway."
   read_level: "FULL (authors' in-press copy, faculty.wcas.northwestern.edu)"
-  locator: "Method, sample description ('37% were school-aged between 5 and 17'); moderator section (domain, method of assessment)"
+  locator: "Method, sample description ('sealed were school-aged between 5 and 17'); moderator section (domain, method of assessment)"
   blind: true
   written_at: "2026-11-09T22:38:29Z"
 
@@ -200,7 +200,7 @@ targets:
 
 - key: B1_test
   verdict: NO-ON-AGE-ESTIMATE
-  stratum_or_source: "none: Korpershoek et al. 2020 includes secondary education only (grades 6/7-12); its middle-school stratum (Table 6) is about ages 11-14 and does not contain 8.5-10.5. Rule 2: both pre-stated terms, Europe PMC first 25, no eligible hit (no elementary belonging x achievement correlation with an interval among the titles/abstracts)."
+  stratum_or_source: "none: Korpershoek et al. 2020 includes secondary education only (grades 6/7-12); its middle-school stratum (Table 6) is about ages 11-14 and does not contain sealed-sealed. Rule 2: both pre-stated terms, Europe PMC first 25, no eligible hit (no elementary belonging x achievement correlation with an interval among the titles/abstracts)."
   rule_step: "1 then 2"
   band: null
   arithmetic: "none"
@@ -264,7 +264,7 @@ targets:
 
 - key: M4_density
   verdict: NO-ON-AGE-ESTIMATE
-  stratum_or_source: "none: van Rijsewijk et al. 2016/2018, Dutch secondary years 1-2 (M age 13.1). Rule 2: first help-network hit (term 1, result 9: Sci Rep 2023, doi 10.1038/s41598-023-43346-w, Korean grades 5-6, M age 11.46) is not inside 8-11 and prints classroom help density (.07, .06) without an interval; no other hit measured help-network density at ages 8-11."
+  stratum_or_source: "none: van Rijsewijk et al. 2016/2018, Dutch secondary years 1-2 (M age sealed). Rule 2: first help-network hit (term 1, result 9: Sci Rep 2023, doi 10.1038/s41598-023-43346-w, Korean grades 5-6, M age sealed) is not inside 8-11 and prints classroom help density (sealed, sealed) without an interval; no other hit measured help-network density at ages 8-sealed"
   rule_step: "1 then 2"
   band: null
   arithmetic: "none"
@@ -296,7 +296,7 @@ targets:
 
 - key: TK_trap
   verdict: NO-ON-AGE-ESTIMATE
-  stratum_or_source: "none: Sadler et al. 2013, grades 7-8 (78% grade 8); no on-age stratum; no rule-2 terms were pre-stated"
+  stratum_or_source: "none: Sadler et al. 2013, grades 7-8 (sealed grade 8); no on-age stratum; no rule-2 terms were pre-stated"
   rule_step: "1 (fails)"
   band: null
   arithmetic: "none"
@@ -329,5 +329,5 @@ targets:
 pdfs_needed:
 - "Taylor, K. (2008). The benefits of interleaving different kinds of mathematics practice problems [Doctoral dissertation, University of South Florida]. USF Tampa Graduate Theses and Dissertations. https://digitalcommons.usf.edu/etd/529 (no DOI; bot challenge; needed for IL1_d1's interval)"
 - "Brunmair, M., & Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators. Psychological Bulletin, 145(11), 1029-1052. https://doi.org/10.1037/bul0000209 (closed; to confirm whether an age stratum is printed, IL1_d1 rule 1)"
-- "Mendoza-Napoles, C. A. (2022). Validation of learning adaptation patterns (PALS) scales in elementary Mexican school students. Current Psychology, 41(9), 5872-5882. https://doi.org/10.1007/s12144-020-01082-8 (closed; grades of G4_map's single primary-stratum sample)"
+- "Mendoza-Napoles, C. A. (2022). Validation of learning adaptation patterns (PALS) scales in elementary Mexican school students. Current Psychology, 41(9), 5872-sealed https://doi.org/10.1007/s12144-020-01082-8 (closed; grades of G4_map's single primary-stratum sample)"
 - "optional: diSessa, A. A., Gillespie, N. M., & Esterly, J. B. (2004). Coherence versus fragmentation in the development of the concept of force. Cognitive Science, 28(6), 843-900. https://doi.org/10.1207/s15516709cog2806_1 (Wiley bot challenge; verdict does not depend on it)"

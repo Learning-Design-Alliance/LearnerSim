@@ -70,7 +70,16 @@ NEW = {
  "carry-over": ("Carry-over of learning conditions", "Stated with a source: sources for its settings, and a decision on which events change a learner's learning conditions."),
  "attendance": ("Attendance", "Stated with a source: a check of what one missed day costs; absence concentrated in some learners, and classmates' absences, are not yet modelled."),
 }
-NEXT_NOW = {}   # id -> plain "to move up" text, for a process model whose level differs from 1.0.0
+NEXT_NOW = {     # id -> plain "to move up" text, for a process model whose level differs from 1.0.0
+ "spacing": "Fit the size of the gain from a spaced success and the cost of a failure by a rule written before "
+            "looking, on data already spent, or find a source for their sizes.",
+ "response-and-within-task-learning": "Write the result that would count against it: a gain per attempt outside the "
+                                      "sourced range, or failed answers teaching more than successes.",
+ "effort-state": "Write the result that would count against it, such as a share of effort's variation between "
+                 "lessons outside the sourced 17% to 41%, and read the sources not yet read.",
+ "familiarity-recognition": "Fit how fast familiarity grows and fades by a rule written before looking, on data "
+                            "already spent.",
+}
 NOTE_NOW = {    # a step taken since 1.0.0 that has not yet moved the level
  "known-state": "The checks against cases worked out by hand were added on 3 December 2026; the level moves once they are reviewed.",
 }

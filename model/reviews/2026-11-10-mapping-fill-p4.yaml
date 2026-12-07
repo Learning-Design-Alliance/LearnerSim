@@ -19,23 +19,23 @@ shared_mapping:   # the same source and design apply to both keys
 targets:
 
 - key: P4_expert
-  age_match: "see reviews/2026-11-09-age-match-b.yaml, block P4_expert: AGE-MATCHED-STRATUM, primary stratum -0.26 [-0.71, 0.20], j = 2, k = 4; hazy [CI0, N]"
+  age_match: "see reviews/2026-11-09-age-match-b.yaml, block P4_expert: AGE-MATCHED-STRATUM, primary stratum sealed [sealed, sealed], j = 2, k = 4; hazy [CI0, N]"
   mapping: shared_mapping
   written_at: "2026-11-10T00:16:27Z"
 
 - key: P4_novice
   verdict: AGE-MATCHED-STRATUM
-  stratum_or_source: "Tetzlaff et al. 2025, Table 1, Low Prior Knowledge Learners, row Primary Education: j(k) = 2(4), estimate -0.29, 95% CI [-0.84; 0.27] (reference category)"
-  rule_step: "1, second clause (as P4_expert): Primary Education is the narrowest printed stratum containing 8.5-10.5 and is a primary level"
-  band: {interval: [-0.84, 0.27], direction_band: null}
-  arithmetic: "printed to 2 dp: -0.29 [-0.84; 0.27]; already at 2 dp, so the single rounding leaves [-0.84, 0.27]. The interval includes 0, so no direction band. Sign convention (section 7.2, Table 1): positive = high-assistance instruction better for low-prior learners (pooled d = 0.505 [0.260, 0.750], k = 88, j = 60)."
-  sign_check: "Confirmed at its locator: the primary novice estimate is -0.29, the opposite sign to the pooled +0.505 and to the target clause (novices learn better with high assistance). Its interval spans zero, so it neither confirms nor reverses the direction; it does not support it at this age."
+  stratum_or_source: "Tetzlaff et al. 2025, Table 1, Low Prior Knowledge Learners, row Primary Education: j(k) = 2(4), estimate sealed, sealed CI [sealed; sealed] (reference category)"
+  rule_step: "1, second clause (as P4_expert): Primary Education is the narrowest printed stratum containing sealed-sealed and is a primary level"
+  band: {interval: [sealed, sealed], direction_band: null}
+  arithmetic: "printed to 2 dp: sealed [sealed; sealed]; already at 2 dp, so the single rounding leaves [sealed, sealed]. The interval includes 0, so no direction band. Sign convention (section sealed, Table 1): positive = high-assistance instruction better for low-prior learners (pooled d = sealed [sealed, sealed], k = 88, j = 60)."
+  sign_check: "Confirmed at its locator: the primary novice estimate is sealed, the opposite sign to the pooled sealed and to the target clause (novices learn better with high assistance). Its interval spans zero, so it neither confirms nor reverses the direction; it does not support it at this age."
   k_or_n: "2 studies, 4 effect sizes"
   instrument_match: "same estimand (low-prior learners, high minus low assistance, d), restricted to primary samples"
   grade: {dir: hazy, size: hazy}
   codes: {dir: [CI0, N], size: [CI0, N]}
-  basis: "Two studies; the interval spans zero and its point estimate runs against the clause; the authors say the primary-school number of studies 'is too low to derive meaningful conclusions' (section 7.3). Educational status is confounded with domain, assessment type and age (sections 6.4, 8.1)."
-  locator: "Table 1 (p. 6); sections 7.2-7.3 (p. 6)"
+  basis: "Two studies; the interval spans zero and its point estimate runs against the clause; the authors say the primary-school number of studies 'is too low to derive meaningful conclusions' (section sealed). Educational status is confounded with domain, assessment type and age (sections sealed, sealed)."
+  locator: "Table 1 (p. 6); sections sealed-sealed (p. 6)"
   mapping: shared_mapping
   blind: true
   written_at: "2026-11-10T00:16:27Z"

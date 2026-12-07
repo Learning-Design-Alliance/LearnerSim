@@ -44,9 +44,9 @@ on the amended long-sitting construct are marked [construct]: reliabilities, the
 | 4 | **The whole report under Amendment 3**, then the variances of X, T, A and OL in six cells. | The long sittings had been single 400-item calls. test_score's STAMINA gradient makes those a different instrument. Each long sitting is now ten 40-item sittings (readout cap2); every CAP cell was re-run; FL9 added. |
 | 5 | FL9 on REL seed 0 only (mean gap +.016 on the post). | FL9's mean bar from .01 to .05 (a sitting's own offset draw); the slope bar unchanged. |
 
-## Q1. Why P8_pre_post fell from about .876 to .792 with D0027
+## Q1. Why P8_pre_post fell from about [sealed] to [sealed] with D0027
 
-    ROW 423D Q1: R5 MOVES P8_pre_post -0.087 [I3 -0.092, -0.083] (R5 OFF 0.878, REL 0.790); CHANNELS: MEASUREMENT +0.92,
+    ROW 423D Q1: R5 MOVES P8_pre_post [sealed] [I3 [sealed], [sealed]] (R5 OFF [sealed], REL [sealed]); CHANNELS: MEASUREMENT [sealed],
     EFFORT TRAIT -0.03, ABILITY +0.11; MAIN: MEASUREMENT; CARRIED BY: NO SINGLE COMPONENT (largest LBV +0.02)
     ROW 423D Q1 LADDER: L1 -0.087 (SE 0.003), L2 -0.025 (SE 0.001), L3 +0.001 (SE 0.004), L4 -0.004 (SE 0.005),
     L5 +0.020 (SE 0.007), PARAMETERS +0.011 (SE 0.006)
@@ -85,7 +85,7 @@ R5 OFF - REL:
 - On the log scale, 92% of R5's change in P8 is this attenuation **on the amended construct, whose floor check FL9
   failed**. Ability accounts for 11%; the persistent-effort channel is about zero.
 - **Correction (independent review, 26 Nov).** On the staged reliability-matched form this document prefers,
-  P8_pre_post_dis falls .942 to .901, about 42% of the log drop; and at the V8E2 step alone the latent r is .924
+  P8_pre_post_dis falls [sealed] to [sealed], about [sealed] of the log drop; and at the V8E2 step alone the latent r is .924
   against .965. So reliability carries part of the fall, and rank instability carries the rest; "reliability, not rank
   instability" overstates it.
 
@@ -100,7 +100,7 @@ because of the instrument, not because of the learners.
 On the reliability-matched form that targets.py already stages (HARNESS_P8REL; P8_pre_post_dis against MAP's latent
 band [.85/.98, .89/.95] = [.867, .937]):
 
-| cell | P8_pre_post_dis [I3] | against [.867, .937] |
+| cell | P8_pre_post_dis [I3] | against [[sealed], [sealed]] |
 |---|---|---|
 | REL | .901 [.892, .911] | INSIDE |
 | R5 OFF | .942 [.936, .949] | ABOVE |
@@ -119,13 +119,13 @@ The content pool is not the issue. With the post on the pre's pool, REL reads .8
 
 ## Q2. Why lowering START_RHO lowers P8_pre_post and raises P5_rich_pt
 
-    ROW 423D Q2: START_RHO 1 -> 0 MOVES P8_pre_post -0.039 [I3 -0.056, -0.023]; MAIN PART Z1 (-0.097); THE POST'S NEW
+    ROW 423D Q2: START_RHO 1 -> 0 MOVES P8_pre_post [sealed] [I3 [sealed], [sealed]]; MAIN PART Z1 ([sealed]); THE POST'S NEW
     COMPONENTS DO NOT CARRY IT (SAME POOL -0.037 [I3 -0.052, -0.021]); ON THE LATENT PARTS (beside): Z1 (-0.101)
     ROW 423D Q2 SR0: ... Z1 -0.097, Z2 +0.046, LEARN +0.021, ERR -0.009; LATENT -0.010; CHANNELS: MEASUREMENT +0.79,
     EFFORT TRAIT -0.02, ABILITY +0.23
-    ROW 423D Q2 P5: START_RHO 1 -> 0 MOVES P5_rich_pt +0.022 [I3 +0.012, +0.032], P5_rich_p -0.022, P5_rich_t +0.001;
+    ROW 423D Q2 P5: START_RHO 1 -> 0 MOVES P5_rich_pt [sealed] [I3 [sealed], [sealed]], P5_rich_p [sealed], P5_rich_t [sealed];
     CROSS-COMPONENT r OF log theta0 0.823 -> 0.242, OF theta AT THE END 0.867 -> 0.854
-    ROW 423D Q2 R5: START_RHO 0 MOVES P8_pre_post -0.019 ON R5 OFF AGAINST -0.034 ON REL (S4; DOES NOT DEPEND ON R5)
+    ROW 423D Q2 R5: START_RHO 0 MOVES P8_pre_post [sealed] ON R5 OFF AGAINST [sealed] ON REL (S4; DOES NOT DEPEND ON R5)
 
 At START_RHO .5 and .25, P8 moves -.020 and -.029.
 
@@ -146,7 +146,7 @@ At START_RHO .5 and .25, P8 moves -.020 and -.029.
 **P5.** The same cause raises P5_rich_pt. The learner's level is less general across tasks, so person variance falls
 (P5_rich_p .159 to .137) and the person-by-task share rises.
 
-**On the staged reliability-matched form,** START_RHO 0 moves P8_pre_post_dis -.021 [I3 -.040, -.002]. That moves it
+**On the staged reliability-matched form,** START_RHO 0 moves P8_pre_post_dis [sealed] [I3 [sealed], [sealed]]. That moves it
 toward the band's centre, and it stays inside.
 
 The row 423 guard's "+4.57 SD" was -.039 in r, against one REL seed SD (.0084). About -.010 of that is the change in
@@ -160,7 +160,7 @@ true-score stability.
 The registered Q3 line reads the over-correcting latent described under Q1. On the staged P8_pre_post_dis (post hoc,
 since that line was registered only beside):
 
-| cell | rNG [I3] | P8 observed | P8_pre_post_dis [I3] | P5_rich_pt [I3] (band .45-.85) | r(theta0, L) |
+| cell | rNG [I3] | P8 observed | P8_pre_post_dis [I3] | P5_rich_pt [I3] (band [sealed]-[sealed]) | r(theta0, L) |
 |---|---|---|---|---|---|
 | REL | +.190 [+.179, +.200] ABOVE | .790 | .901 [.892, .911] INSIDE | .833 [.819, .847] | .922 |
 | START_RHO .25 (row 423's rNG) | +.027 [+.019, +.035] FITS | .761 | .887 [.875, .899] INSIDE | .853 [.841, .864] | .412 |
@@ -170,13 +170,13 @@ since that line was registered only beside):
 
 **Answer (post hoc).**
 - On the observed 40-item statistic, no cell can meet the band. The instrument's reliability caps it near .85.
-- On the staged MAP-matched form, every START_RHO at or below .25 meets both rNG's CI and P8's latent band. P5_rich_pt's
+- On the staged MAP-matched form, every START_RHO at or below [sealed] meets both rNG's CI and P8's latent band. P5_rich_pt's
   intervals overlap its band, though START_RHO 0's mean (.855) and START_RHO .25's (.853) both sit above the upper
   edge (.85); the generated lines print them as inside, which is a rounding of the band edge.
 - The START_H emulation brings rNG closest to the source's point. START_RHO 0 with START_H .5 reads -.070, against
   -.059.
 - The emulation restores the start's cross-component correlation (.24 to .67). It barely raises P8 (+.008 observed,
-  +.004 staged) and lowers P5_rich_pt by .008.
+  [sealed] staged) and lowers P5_rich_pt by [sealed].
 - So the binding problem is the P8 instrument, not the start's form.
 
 **From the literature.** Simonsmeier et al. (2022), Table 2 and Table S1 (read for rows 410 and 414,
@@ -191,7 +191,7 @@ hypothesis. No primary source was read for it.
 
 1. **"The paper is not in the research repository's articles register."** Stale: Simonsmeier et al. was registered on
    25 Nov, with the full text not read for that entry. The MAP report, the P8 band's source, is not in the register.
-2. **"P8_pre_post is already out of band on this base ... it moved with D0027."** True as read, but D0027's own record
+[sealed] **"P8_pre_post is already out of band on this base ... it moved with D0027."** True as read, but D0027's own record
    had already measured .775 at N 500. The miss is the harness's 40-item reliability. On the reliability-matched form
    that targets.py stages, REL is inside MAP's band.
 3. **"A start less tied to the limit makes pre and post scores less rank-stable."** Partly (corrected 26 Nov: about

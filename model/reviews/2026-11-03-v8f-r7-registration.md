@@ -38,7 +38,7 @@ result"). Everything in the r6 and r5 registrations stands unless this file chan
 |---|---|
 | TE1 (calibration) | pooled .081 / .076 on 32–36 / 37–41; P(pooled < .05) ≈ .15 |
 | Credited harm at the fitted H | none on either batch; fragile patterns AT5, G2 (base 3/5), N2, IL3, NW-i |
-| H arms (shift-gated) | false alarm ≈ 0–.05 by the review; on r6's counted seeds the paired arm-vs-candidate shifts were at most +0.56 SD (G2_partial; the review's +1.2 SD for G2 is the shift against the base, not the candidate) |
+| H arms (shift-gated) | false alarm ≈ 0–.05 by the review; on r6's counted seeds the paired arm-vs-candidate shifts were at most [sealed] SD (G2_partial; the review's [sealed] SD for G2 is the shift against the base, not the candidate) |
 | AT4 (sign check) | positive on every r5/r6 seed in every arm but h78 seed 39 (−.000); the check is weak against its ≈ .02 null |
 | H-sensitive rows | EY4 (h78 on r5 and r6), VS6, effort on value given SC: named in the label, never blocking |
 

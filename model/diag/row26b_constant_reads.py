@@ -59,7 +59,7 @@ PART B4: r(performance-avoidance, share of assigned work skipped) at SKIP_PAV .5
   HOW SELF-HANDICAPPING IS MAPPED TO SKIPPING (as row 26 did): self-handicapping, mostly self-reported on the Academic
   Self-Handicapping Scale and broader than leaving work undone, stands for the model's skipping of assigned work, the
   behaviour SKIP_PAV weights (world.school_day: skip ~ Binomial(base, sigmoid(SKIP_BASE + GOAL_SCALE GOAL_SCALE_GB
-  (SKIP_WA wa + SKIP_PAV pav - SKIP_MAP map) - BEL_SKIP (belonging - .5) ...))). This is the same mapping as G4_skip's
+  (SKIP_WA wa + SKIP_PAV pav - SKIP_MAP map) - BEL_SKIP (belonging - [sealed]) ...))). This is the same mapping as G4_skip's
   declared mismatch in targets.yaml. THE READOUT: same world runs as B3 (one job gives both). Per taught domain d: pav =
   the mean over the 180 days of world.goals(w, all, d)[:, PAV] read before each day's events (the value that day's skip
   draw uses); share = w.skipped[:, d] / w.assigned[:, d] over the window; r(pav, share) across the 1500 learners; a

@@ -22,13 +22,13 @@ Fix off = the code's current bands and pass rules; fix on = the overlay the next
 
 | pattern | stored verdicts (replica off) | on | live/deciding keys on | flips | the moved key counts at registration |
 |---|---|---|---|---|---|
-| LC | ..... | P???? | LC_rho band (0.0, inf) | 1 | LC_rho: yes (held-out) |
-| LF | PPPPP | PPPPP | LF_rt band (-inf, 0.0) | 0 | LF_rt: yes (held-out) |
-| IL1 | ..... | PPPPP | IL1_d1 band (0.0, inf) | 5 | IL1_d1: yes (held-out) |
-| P8 | ..... | ..... | P8_pre_gain band (-0.37, -0.149) | 0 | P8_pre_gain: no (source-description: reported, not counted) |
+| LC | ..... | P???? | LC_rho band ([sealed], inf) | 1 | LC_rho: yes (held-out) |
+| LF | PPPPP | PPPPP | LF_rt band (-inf, [sealed]) | 0 | LF_rt: yes (held-out) |
+| IL1 | ..... | PPPPP | IL1_d1 band ([sealed], inf) | 5 | IL1_d1: yes (held-out) |
+| P8 | ..... | ..... | P8_pre_gain band ([sealed], [sealed]) | 0 | P8_pre_gain: no (source-description: reported, not counted) |
 | AT3 | PPPPP | PPPPP | AT3_quit report-only | 0 | AT3_quit: no (report-only) |
 | AT5 | ..P.P | ..P.P | AT5_d report-only | 0 | AT5_d: no (report-only) |
-| Z3 | ..... | P.P.P | Z3_increase band (0.013, 0.054) | 3 | Z3_increase: no (source-description: reported, not counted) |
+| Z3 | ..... | P.P.P | Z3_increase band ([sealed], [sealed]) | 3 | Z3_increase: no (source-description: reported, not counted) |
 | G4 | ..... | ..... | G4_map report-only | 0 | G4_map: no (report-only) |
 | P3 | PPPPP | PPPPP | P3_d10 report-only | 0 | P3_d10: no (report-only) |
 | KP-a | ..... | ..... | KPa_intuitive report-only | 0 | KPa_intuitive: no (report-only) |
@@ -40,13 +40,13 @@ Pattern verdicts move only in patterns whose keys the overlay names (every patte
 
 | pattern | stored verdicts (replica off) | on | live/deciding keys on | flips | the moved key counts at registration |
 |---|---|---|---|---|---|
-| LC | PPPPP | PPPPP | LC_rho band (0.0, inf) | 0 | LC_rho: yes (held-out) |
-| LF | PPPPP | PPPPP | LF_rt band (-inf, 0.0) | 0 | LF_rt: yes (held-out) |
-| IL1 | ..... | PPPPP | IL1_d1 band (0.0, inf) | 5 | IL1_d1: yes (held-out) |
-| P8 | ..... | ..... | P8_pre_gain band (-0.37, -0.149) | 0 | P8_pre_gain: no (source-description: reported, not counted) |
+| LC | PPPPP | PPPPP | LC_rho band ([sealed], inf) | 0 | LC_rho: yes (held-out) |
+| LF | PPPPP | PPPPP | LF_rt band (-inf, [sealed]) | 0 | LF_rt: yes (held-out) |
+| IL1 | ..... | PPPPP | IL1_d1 band ([sealed], inf) | 5 | IL1_d1: yes (held-out) |
+| P8 | ..... | ..... | P8_pre_gain band ([sealed], [sealed]) | 0 | P8_pre_gain: no (source-description: reported, not counted) |
 | AT3 | PPPPP | PPPPP | AT3_quit report-only | 0 | AT3_quit: no (report-only) |
 | AT5 | P...P | P...P | AT5_d report-only | 0 | AT5_d: no (report-only) |
-| Z3 | ..... | PPPPP | Z3_increase band (0.013, 0.054) | 5 | Z3_increase: no (source-description: reported, not counted) |
+| Z3 | ..... | PPPPP | Z3_increase band ([sealed], [sealed]) | 5 | Z3_increase: no (source-description: reported, not counted) |
 | G4 | ..... | ..... | G4_map report-only | 0 | G4_map: no (report-only) |
 | P3 | PPPPP | PPPPP | P3_d10 report-only | 0 | P3_d10: no (report-only) |
 | KP-a | ..... | ..... | KPa_intuitive report-only | 0 | KPa_intuitive: no (report-only) |
@@ -63,9 +63,9 @@ Pattern verdicts move only in patterns whose keys the overlay names (every patte
 
 ## Notes per key
 
-- **estimand-audit** AT3_quit: report-only: harness change not built; gates on (-0.293, -0.182) once it is
-- **estimand-audit** AT5_d: report-only: harness change not built; gates on (0.02, 0.14) once it is
-- **estimand-audit** G4_map: report-only: printed PI [-.354, .030] includes zero (a null passes); construct question to David (harvesting vs dishonesty)
+- **estimand-audit** AT3_quit: report-only: harness change not built; gates on ([sealed], [sealed]) once it is
+- **estimand-audit** AT5_d: report-only: harness change not built; gates on ([sealed], [sealed]) once it is
+- **estimand-audit** G4_map: report-only: printed PI [[sealed], [sealed]] includes zero (a null passes); construct question to David (harvesting vs dishonesty)
 - **estimand-audit** KPa_intuitive: report-only: no matchable source
 - **estimand-audit** LA_r: report-only: abstract prints no number
 - **estimand-audit** P3_d10: report-only: no chess source with an active control and an interval

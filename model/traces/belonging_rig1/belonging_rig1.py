@@ -54,6 +54,9 @@ import time
 from pathlib import Path
 
 import numpy as np
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent.parent  # model
@@ -67,7 +70,7 @@ RESET_INPUTS = ["help_recv", "help_given"]  # written by attempt() all week, rea
 BLOCK_CONSTS = ["RHO_APP", "BS_TEACH", "BS_PEER", "BS_REC", "BS_STEREO", "RHO_ID", "ID_REC", "RHO_TS", "TS_AE",
                 "RELATIONAL"]
 SOURCE = {"RHO_APP": 0.0, "RHO_ID": 0.0, "RHO_TS": 0.0, "IDC": 0.0, "BEL_SKIP": 0.0, "PROT_K": 0.0}
-BAND = (0.05, 0.30)  # B1_test (targets.yaml): dir clause acceptance, size clause fit-band
+BAND = (_SB.lit("model/traces/belonging_rig1/belonging_rig1.py@70-1"), _SB.lit("model/traces/belonging_rig1/belonging_rig1.py@70-2"))  # B1_test (targets.yaml): dir clause acceptance, size clause fit-band
 PHASE_OF_CALLER = {"build": "P2 domain set-up", "attempt": "P4 attempt: learning", "school_day": "P4 attempt: learning",
                    "weekly_belonging": "P6 weekly", "weekly_beliefs": "P6 weekly"}
 

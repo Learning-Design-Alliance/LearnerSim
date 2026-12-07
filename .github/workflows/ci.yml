@@ -38,6 +38,12 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/fast_tier.py
+      - name: The long-gap and day-carry statistics against constructed logs (checks/test_gap_carry.py; D0072)
+        run: python3 checks/test_gap_carry.py
+      - name: E3's learner and day random-effect option, off byte-identical and on reproducing its reference (checks/test_e3_re.py)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_re.py
       - name: The mechanism registry's provisional-rung rule (D0019; model/test_mechanisms_registry.py)
         working-directory: model
         run: python3 test_mechanisms_registry.py
@@ -75,6 +81,17 @@ jobs:
         run: python3 -m pip install "$(grep -i '^pyyaml==' model/requirements.txt)"
       - name: Band, target and check edits carry the band-review label (tools/check_band_review.py; D0028)
         run: python3 tools/check_band_review.py
+      - name: No held-out statistic's value enters the repository (tools/check_sealed_values.py; D0047)
+        if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+        run: |
+          python3 checks/sealed_keys.py --self-test
+          python3 tools/check_sealed_values.py --self-test
+          python3 tools/check_sealed_values.py
+      - name: No held-out band or registry record in the repository; they are read from a private file (tools/seal_bands.py; D0068)
+        if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+        run: |
+          python3 tools/seal_bands.py --self-test
+          python3 tools/seal_bands.py --check
       - name: Pre-registration committed before any result (tools/check_prereg.py; D0028)
         if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
         run: python3 tools/check_prereg.py

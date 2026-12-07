@@ -21,7 +21,7 @@ Decisions made after v8f's exploration began that now decide its verdict:
 | C4, KP-b, EE1, EE3, S1 not credited (2026-11-01/02) | David / standing audit | as r3 |
 | NW-h harness corrected | review | as r3 |
 | P5 and PH not credited (PH: 4 Nov, calibration check built in; prospective) | review | removes them from the veto set |
-| NW-i band re-stated (1.0, 3.0); G2_partial corrected | blind target reviews (prospective) | carried-list membership |
+| NW-i band re-stated ([sealed], [sealed]); G2_partial corrected | blind target reviews (prospective) | carried-list membership |
 | HARNESS_1104 on (LC midrank ρ within CR; Z1 on the unit's own test; PH on style) | reviews, "from the next registration" | deciding harnesses for LC, Z1, PH |
 | P7_item_ratio, G2_heavy, AT2_r put in doubt (4 Nov) | blind target reviews | G2 (carried 4/5) is judged on the corrected G2_partial alone, which loosens its harm test; AT2 leaves the live set (it fails anyway) |
 | **The six dimensional-comparison rows report-only** (DC1_near, DC2_far, DC2_gap, DC3_near_ratio, DC3_far_ratio, DC4_near_minus_far) | **David, 4 Nov (option 1)**, prompted by r5's block | removes DC3 (.154 against ≤ .15 on spent seeds) from the verdict |
@@ -72,11 +72,11 @@ corrections; counterfactual printed)", plus any H-sensitive rows.
 | Pattern / row | Statistic | Edge | r5 on spent seeds 0–4 | Risk |
 |---|---|---|---|---|
 | TE1 (calibration) | V8F_TE1_r_effort_score | ≥ .05 | .063 .111 .084 .005 .079 (pooled .069) | P(pooled < .05) ≈ .15 |
-| AT4 (carried) | AT4_r | ≥ .05 | .057 .054 .051 .072 .083 | **high**: three seeds within .007 of the edge; at a per-seed failure rate ≈ .3, P(harm by count) ≈ .16 |
-| AT3 (carried) | AT3_beta | ≥ .05 | .115 .088 .052 .087 .075 (pooled .083) | moderate (one seed at .052); the N 500 screens' .06 overstated it |
+| AT4 (carried) | AT4_r | ≥ [sealed] | [sealed] [sealed] [sealed] [sealed] [sealed] | **high**: three seeds within [sealed] of the edge; at a per-seed failure rate ≈ .3, P(harm by count) ≈ .16 |
+| AT3 (carried) | AT3_beta | ≥ [sealed] | [sealed] [sealed] [sealed] [sealed] [sealed] (pooled [sealed]) | moderate (one seed at [sealed]); the N 500 screens' .06 overstated it |
 | LC (carried under HARNESS_1104) | LC_rho_cr_mid | −.20 to .20 | .083 .113 .066 .117 .127 (pooled .101) | low |
-| N2 (edge-sitting) | N2_bottom | ≥ −.05 | −.076 −.063 .007 .006 −.010 | moderate by count (3/5), decided by the edge rule |
-| P1 (carried) | P1_gain_1101b | ≥ .02 | .027–.029 | low |
+| N2 (edge-sitting) | N2_bottom | ≥ −[sealed] | −[sealed] −[sealed] [sealed] [sealed] −[sealed] | moderate by count (3/5), decided by the edge rule |
+| P1 (carried) | P1_gain_1101b | ≥ [sealed] | [sealed]–[sealed] | low |
 | G3 (edge-sitting) | G3_value | −.35 | −.184 to −.234 | low (moves away) |
 | PH (carried, not credited) | PH_style_intrusive_r | < 0 | −.051 to −.129 | reported only |
 

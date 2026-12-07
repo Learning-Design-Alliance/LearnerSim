@@ -8,7 +8,7 @@ for the main session); mechanisms.yaml, targets.yaml and target_registry.py are 
 (spent seeds only, asserted by clone_lab in every job). Nothing is chosen between the two forms.
 
 THE CONFLICT (rows 101, 227). On the release base B5 (Taylor & Rohrer 2010, d 1.21) reads g about +.16 (z about -2.2),
-and every SIM_MAX x DISC_G setting that raises B5 raises IL1_d1 (band [.20, .70], resting on Rohrer, Dedrick & Stershic
+and every SIM_MAX x DISC_G setting that raises B5 raises IL1_d1 (band [[sealed], [sealed]], resting on Rohrer, Dedrick & Stershic
 2015's d .42) about 2.5 times as fast, so no dial setting meets both. Row 227 found: the IL1 harness has Taylor &
 Rohrer's DESIGN (one session, cued blocked vs uncued interleaved, test next day) and Rohrer 2015's BAND; B5's design (two
 sessions a week apart, 4 per skill) does not match its own source's dose; both rest on single studies inside a maths
@@ -111,7 +111,7 @@ se^2), with tau^2 added under (c)). For a configuration S, a subset of the parts
   - form: rival if 2 is in S, else current; its 20 grid points P.
   - zB5(P) = (gbar - 1.21) / sqrt(.45^2 + .15^2 + tau_S^2 + se_g^2), gbar and se_g over the six seeds, on B5_TR if a is
     in S else B5_A0;
-  - zIL(P) = (Ibar - m) / sqrt(s^2 + .25^2 + tau_S^2 + se_I^2), Ibar and se_I over the IL seeds of IL1_d1, with
+  - zIL(P) = (Ibar - m) / sqrt(s^2 + [sealed]^2 + tau_S^2 + se_I^2), Ibar and se_I over the IL seeds of IL1_d1, with
     (m, s) = (1.21, .45) if b is in S, else (.42, .179);
   - tau_S = .4796 if c is in S, else 0.
   GAP: Gamma(S) = min over P of max(|zB5(P)|, |zIL(P)|), the smallest z at which one setting of the form's dials meets
@@ -122,7 +122,7 @@ se^2), with tau^2 added under (c)). For a configuration S, a subset of the parts
   x (Gamma(S) - Gamma(S + i)), so phi_a + phi_b + phi_c + phi_2 = Gamma(none) - Gamma(all): each part's share of the
   closing with interactions shared out. Beside them: each part ALONE (Gamma(none) - Gamma({i})) and TOGETHER
   (Gamma(none) - Gamma(all)), and the same for the three source parts {a, b, c} together. A second decomposition with
-  (b') in (b)'s place: zIL reads IL1R_d1 against (.42, .179, widening .25) when b' is in S, IL1_d1 against (.42, .179,
+  (b') in (b)'s place: zIL reads IL1R_d1 against ([sealed], [sealed], widening [sealed]) when b' is in S, IL1_d1 against ([sealed], [sealed],
   .25) otherwise. Both decompositions also for Gamma_ref.
   Intervals: a seed bootstrap (4000 draws, numpy default_rng(230); the six B5R seeds and the two grid IL seeds resampled
   independently, the minimum re-taken in every draw) for Gamma(S), each phi_i and each alone/together closure, from the
@@ -223,6 +223,9 @@ from clone_lab import Lab, Readout  # noqa: E402
 sys.path.remove(str(WM / "lab"))
 sys.path.insert(0, str(REPO / "shared"))
 import paths as _paths  # noqa: E402
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 sys.path.remove(str(REPO / "shared"))
 
 SCR = _paths.scratch_root() / "row230-decomp"
@@ -828,7 +831,7 @@ def report():
     f4 = {}
     for f in ("b", "r"):
         ref = REF[f]
-        so = ((float(B5[f][ref]["A0"].mean()), 0.45, 0.15), (float(ILg[f][ref]["IL1_d1"].mean()), 0.179, 0.25))
+        so = ((float(B5[f][ref]["A0"].mean()), _SB.lit("model/diag/row230_il_b5_decomp.py@831-1"), _SB.lit("model/diag/row230_il_b5_decomp.py@831-2")), (float(ILg[f][ref]["IL1_d1"].mean()), 0.179, 0.25))
         g0 = gamma(frozenset("2") if f == "r" else frozenset(), "b", B5, ILg, points=[ref], src_override=so)["gamma"]
         f4[f] = {"gamma_ref_at_own_values": g0, "pass": abs(g0) < 1e-12}
     for var in ("b", "b'"):

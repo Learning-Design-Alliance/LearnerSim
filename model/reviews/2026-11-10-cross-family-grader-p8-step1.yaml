@@ -7,9 +7,9 @@ grades:
   grade: soft
   codes: []
   band_adequacy: admits-null
-  basis: The target record cites the pooled absolute-gain correlation, rAG = −.263, 95% CI [−.370, −.149] (Table 2 and Results), which supports
+  basis: The target record cites the pooled absolute-gain correlation, rAG = −sealed, sealed CI [−sealed, −sealed] (Table 2 and Results), which supports
     a negative direction. It pools ages rather than reporting an absolute-gain estimate for primary pupils; Supplementary Table S1’s primary-education
-    estimate is for normalized gain, not absolute gain. The scored band [−.25, .10] includes zero.
+    estimate is for normalized gain, not absolute gain. The scored band [−sealed, sealed] includes zero.
   numbers_checked: agree
   lifts: AGE
   read_level: PARTIAL
@@ -29,9 +29,9 @@ grades:
   - AGE
   - ID
   band_adequacy: admits-null
-  basis: The cited pooled absolute-gain interval [−.370, −.149] (Table 2 and Results) extends below the scored band [−.25, .10], and no primary-education
-    absolute-gain interval is supplied. Supplementary Table S1 instead prints primary-education normalized gain rNG = .091, 95% CI [−.043, .221];
-    the staged band [−.05, .23] is derived from that different estimand and cannot establish the size of an absolute-gain correlation. The scored
+  basis: The cited pooled absolute-gain interval [−sealed, −sealed] (Table 2 and Results) extends below the scored band [−sealed, sealed], and no primary-education
+    absolute-gain interval is supplied. Supplementary Table S1 instead prints primary-education normalized gain rNG = sealed, sealed CI [−sealed, sealed];
+    the staged band [−sealed, sealed] is derived from that different estimand and cannot establish the size of an absolute-gain correlation. The scored
     band also admits zero.
   numbers_checked: agree
   lifts: AGE

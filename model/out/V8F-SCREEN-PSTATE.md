@@ -4,29 +4,29 @@
 
 | Pattern | Base | Edge-sitting (base) | screen-v8f | screen-v8f shift (SD) | screen-v8f verdict |
 |---|---|---|---|---|---|
-| AT3 | 5/5 | — | 5/5 | AT3_beta +3.0 | ok |
-| AT4 | 5/5 | — | 4/5 | AT4_r +6.9 (large move: reviewer looks; report only) | ok |
+| AT3 | 5/5 | — | 5/5 | AT3_beta [sealed] | ok |
+| AT4 | 5/5 | — | 4/5 | AT4_r [sealed] (large move: reviewer looks; report only) | ok |
 | B2r | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | C4 | 5/5 | — | 0/5 | C4S_gap +9.2 (large move: reviewer looks; report only) | harmed (count+other statistic); not credited: no veto |
 | EE1 | 5/5 | — | 5/5 | EE1_top_over_bottom +2.3 | ok |
 | EE3 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | G3 | 4/5 | G3_value@-0.35 | 5/5 | G3_value -6.3 (edge) | ok |
 | IL3 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
-| KP-b | 5/5 | — | 2/5 | KPbT_weak_n +4.5 | harmed (count+other statistic); not credited: no veto |
-| KP-g | 5/5 | — | 5/5 | KPg_gap -0.5 | ok |
-| LF | 5/5 | — | 5/5 | LF_rt +0.3 | ok |
+| KP-b | 5/5 | — | 2/5 | KPbT_weak_n [sealed] | harmed (count+other statistic); not credited: no veto |
+| KP-g | 5/5 | — | 5/5 | KPg_gap [sealed] | ok |
+| LF | 5/5 | — | 5/5 | LF_rt [sealed] | ok |
 | N1 | 5/5 | — | 5/5 | N1_low +0.1 | ok |
-| N2 | 4/5 | N2_bottom@-0.05 | 3/5 | N2_bottom +0.4 (edge) | ok |
+| N2 | 4/5 | N2_bottom@[sealed] | 3/5 | N2_bottom [sealed] (edge) | ok |
 | NW-h | 5/5 | — | 5/5 | — (no banded statistic) | ok |
-| P1 | 5/5 | — | 5/5 | P1_gain_1101b +8.4 (large move: reviewer looks; report only) | ok |
+| P1 | 5/5 | — | 5/5 | P1_gain_1101b [sealed] (large move: reviewer looks; report only) | ok |
 | P11 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | P13 | 5/5 | — | 5/5 | P13_summer_loss -13.6 (large move: reviewer looks; report only) | ok |
-| P3 | 5/5 | — | 5/5 | P3_d10 -0.3 | ok |
+| P3 | 5/5 | — | 5/5 | P3_d10 [sealed] | ok |
 | PS4 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | S1 | 5/5 | — | 5/5 | S1_harvesters -0.3 | ok |
-| TF | 5/5 | — | 5/5 | TF_ratio +0.5 | ok |
+| TF | 5/5 | — | 5/5 | TF_ratio [sealed] | ok |
 | TG | 5/5 | — | 5/5 | TG_ratio +0.3 | ok |
-| TK | 5/5 | — | 5/5 | TK_trap -0.3 | ok |
+| TK | 5/5 | — | 5/5 | TK_trap [sealed] | ok |
 
 Harmed (credited, veto): none; harmed incl. not credited: ['C4', 'KP-b']
 
@@ -34,29 +34,29 @@ Harmed (credited, veto): none; harmed incl. not credited: ['C4', 'KP-b']
 
 | Pattern | Base | Edge-sitting (base) | screen-v8e5 | screen-v8e5 shift (SD) | screen-v8e5 verdict |
 |---|---|---|---|---|---|
-| AT3 | 5/5 | — | 5/5 | AT3_beta +2.9 | ok |
-| AT4 | 5/5 | — | 5/5 | AT4_r +7.2 (large move: reviewer looks; report only) | ok |
+| AT3 | 5/5 | — | 5/5 | AT3_beta [sealed] | ok |
+| AT4 | 5/5 | — | 5/5 | AT4_r [sealed] (large move: reviewer looks; report only) | ok |
 | B2r | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | C4 | 5/5 | — | 0/5 | C4S_gap +9.0 (large move: reviewer looks; report only) | harmed (count+other statistic); not credited: no veto |
 | EE1 | 5/5 | — | 5/5 | EE1_top_over_bottom +2.7 | ok |
 | EE3 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | G3 | 4/5 | G3_value@-0.35 | 5/5 | G3_value -7.5 (edge) | ok |
 | IL3 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
-| KP-b | 5/5 | — | 2/5 | KPbT_weak_n +4.6 | harmed (count+other statistic); not credited: no veto |
-| KP-g | 5/5 | — | 5/5 | KPg_gap -0.8 | ok |
-| LF | 5/5 | — | 5/5 | LF_rt +0.1 | ok |
+| KP-b | 5/5 | — | 2/5 | KPbT_weak_n [sealed] | harmed (count+other statistic); not credited: no veto |
+| KP-g | 5/5 | — | 5/5 | KPg_gap [sealed] | ok |
+| LF | 5/5 | — | 5/5 | LF_rt [sealed] | ok |
 | N1 | 5/5 | — | 5/5 | N1_low +0.3 | ok |
-| N2 | 4/5 | N2_bottom@-0.05 | 3/5 | N2_bottom +0.3 (edge) | ok |
+| N2 | 4/5 | N2_bottom@[sealed] | 3/5 | N2_bottom [sealed] (edge) | ok |
 | NW-h | 5/5 | — | 5/5 | — (no banded statistic) | ok |
-| P1 | 5/5 | — | 5/5 | P1_gain_1101b +10.0 (large move: reviewer looks; report only) | ok |
+| P1 | 5/5 | — | 5/5 | P1_gain_1101b [sealed] (large move: reviewer looks; report only) | ok |
 | P11 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | P13 | 5/5 | — | 5/5 | P13_summer_loss -9.9 (large move: reviewer looks; report only) | ok |
-| P3 | 5/5 | — | 5/5 | P3_d10 -0.8 | ok |
+| P3 | 5/5 | — | 5/5 | P3_d10 [sealed] | ok |
 | PS4 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | S1 | 5/5 | — | 5/5 | S1_harvesters -0.9 | ok |
-| TF | 5/5 | — | 5/5 | TF_ratio -0.9 | ok |
+| TF | 5/5 | — | 5/5 | TF_ratio [sealed] | ok |
 | TG | 5/5 | — | 5/5 | TG_ratio +0.3 | ok |
-| TK | 5/5 | — | 5/5 | TK_trap -0.1 | ok |
+| TK | 5/5 | — | 5/5 | TK_trap [sealed] | ok |
 
 Harmed (credited, veto): none; harmed incl. not credited: ['C4', 'KP-b']
 
@@ -64,28 +64,28 @@ Harmed (credited, veto): none; harmed incl. not credited: ['C4', 'KP-b']
 
 | Pattern | Base | Edge-sitting (base) | screen-v8f | screen-v8f shift (SD) | screen-v8f verdict |
 |---|---|---|---|---|---|
-| AT3 | 5/5 | — | 5/5 | AT3_beta +0.1 | ok |
-| AT4 | 5/5 | — | 4/5 | AT4_r -0.2 | ok |
+| AT3 | 5/5 | — | 5/5 | AT3_beta [sealed] | ok |
+| AT4 | 5/5 | — | 4/5 | AT4_r [sealed] | ok |
 | B2r | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | EE1 | 5/5 | — | 5/5 | EE1_top_over_bottom -0.5 | ok |
 | EE3 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
-| G3 | 5/5 | — | 5/5 | G3_pap +0.0 | ok |
+| G3 | 5/5 | — | 5/5 | G3_pap [sealed] | ok |
 | IL3 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
-| KP-g | 5/5 | — | 5/5 | KPg_gap +0.3 | ok |
-| LF | 5/5 | — | 5/5 | LF_rt +0.2 | ok |
+| KP-g | 5/5 | — | 5/5 | KPg_gap [sealed] | ok |
+| LF | 5/5 | — | 5/5 | LF_rt [sealed] | ok |
 | N1 | 5/5 | — | 5/5 | N1_high +1.0 | ok |
-| N2 | 3/5 | N2_bottom@-0.05 | 3/5 | N2_bottom +0.2 (edge) | ok |
+| N2 | 3/5 | N2_bottom@[sealed] | 3/5 | N2_bottom [sealed] (edge) | ok |
 | NW-h | 5/5 | — | 5/5 | — (no banded statistic) | ok |
-| P1 | 5/5 | — | 5/5 | P1_share_1101b +1.4 | ok |
+| P1 | 5/5 | — | 5/5 | P1_share_1101b [sealed] | ok |
 | P11 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | P13 | 5/5 | — | 5/5 | P13_summer_loss +0.9 | ok |
-| P3 | 5/5 | — | 5/5 | P3_d10 -0.3 | ok |
-| P5 | 5/5 | — | 5/5 | P5_rich_pt +1.0 | ok |
+| P3 | 5/5 | — | 5/5 | P3_d10 [sealed] | ok |
+| P5 | 5/5 | — | 5/5 | P5_rich_pt [sealed] | ok |
 | PS4 | 5/5 | — | 5/5 | — (no banded statistic) | ok |
 | S1 | 5/5 | — | 5/5 | S1_harvesters +0.3 | ok |
-| TF | 5/5 | — | 5/5 | TF_ratio +1.2 | ok |
+| TF | 5/5 | — | 5/5 | TF_ratio [sealed] | ok |
 | TG | 5/5 | — | 5/5 | TG_ratio -0.1 | ok |
-| TK | 5/5 | — | 5/5 | TK_trap -0.2 | ok |
+| TK | 5/5 | — | 5/5 | TK_trap [sealed] | ok |
 
 Harmed (credited, veto): none; harmed incl. not credited: none
 

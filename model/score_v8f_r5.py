@@ -16,6 +16,7 @@ import consolidate as C
 import score as SC
 import targets as T
 from score import CalibRow
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 SEEDS = [32, 33, 34, 35, 36]
 DC_ROWS = ("DC1_near", "DC2_far", "DC2_gap", "DC3_near_ratio", "DC3_far_ratio", "DC4_near_minus_far")
@@ -30,7 +31,7 @@ def check_pins():
     assert set(SC.NOT_CREDITED) == PINNED_NOT_CREDITED, f"veto set changed since registration: {sorted(SC.NOT_CREDITED)}"
     assert all(C.nwh_check(st) == v for st, v in _NWH_CASES), "NW-h rule changed since registration"
     assert not C.nwh_check_old(_NWH_CASES[0][0]), "old NW-h rule changed"  # the counterfactual still uses it
-    assert T.current()["AT4_r"] == (0.05, 0.20) or T.CORRECTED.get("AT4_r") == (0.0, float("inf")), "AT4 band changed"
+    assert T.current()["AT4_r"] == (_SB.lit("model/score_v8f_r5.py@33-1"), _SB.lit("model/score_v8f_r5.py@33-2")) or T.CORRECTED.get("AT4_r") == (_SB.lit("model/score_v8f_r5.py@34-1"), float("inf")), "AT4 band changed"
     if T.CORRECTED.get("AT4_r") is not None:  # David 3 Nov (option b): r5 is scored under the band it registered
         raise SystemExit("v8f r5 was registered with AT4 at (.05, .20); its result (out/v8f-r5-RESULT.md) stands. "
                          "The sign check applies from the next registration only (decision log).")

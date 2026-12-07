@@ -10,7 +10,7 @@ alone, before any run of this script. No pinned file is edited; nothing is adopt
 WHAT IS ALREADY ON RECORD (read before writing this; nothing below re-runs it).
   ROW 31 (emulator/emulator_v5.py, out/v5/match.json): spacing-only entered as the switch disc_spacing_only (DISC_G 0
     at the base's SIM_MAX .6) beside the varied constants; every configuration with it (c001, c011, c101, c111)
-    SURVIVES on the 33 C2 rows plus LB_ratio_k (best max I 1.90, 2.06, 1.94, 2.10 against c000's 2.03). B5 and IL1_d1
+    SURVIVES on the 33 C2 rows plus LB_ratio_k (best max I [sealed], [sealed], [sealed], [sealed] against c000's [sealed]). B5 and IL1_d1
     are NOT among row 31's targets (keys_read: the 33 and LB_ratio_k), so row 31 is the 33-target half of the joint fit
     and says nothing about B5. discrimination/none was not entered (a fourth switch doubled the configurations past
     the budget); entering it is a new ensemble (row 31's run was 9 h at 3 workers for 8 configurations; 16 would be
@@ -22,9 +22,9 @@ WHAT IS ALREADY ON RECORD (read before writing this; nothing below re-runs it).
     (B5's design and its spread have changed since), so the B5 term there is stale.
   ROW 101 (out/row101-discfit/): at B5's OLD design and spread, spacing-only's best B5 over SIM_MAX .3-2.0 was g +.027
     (z -2.49) and none's g +.018 (z -2.51) whatever DISC_G. Neither is measured on B5's current design (SOURCE
-    AMENDMENT 3, Taylor & Rohrer's dose) and band (AMENDMENT 4, spread .65758), nor on IL1_d1's band since.
+    AMENDMENT 3, Taylor & Rohrer's dose) and band (AMENDMENT 4, spread [sealed]), nor on IL1_d1's band since.
   (out/model-flags/report.json): base at the release dials (RBQ: SIM_MAX .6, DISC_G .08) B5 g +.128, z -1.60,
-    IL1_d1 .371, z -1.20; base at row 230's point (S230: SIM_MAX 2.0, DISC_G 1.28) B5 g +.834, z -.55, IL1_d1 1.572,
+    IL1_d1 [sealed], z [sealed]; base at row 230's point (S230: SIM_MAX [sealed], DISC_G [sealed]) B5 g [sealed], z [sealed], IL1_d1 [sealed],
     z +.52.
 
 WHAT THIS RUN ADDS: B5 (current design and band) and IL1_d1 (current band) for each rival at its own dial, on the same
@@ -45,13 +45,13 @@ READOUTS. b5tr-n400 (row230_il_b5_decomp.b5_readout on known_answers.SPECS["B5"]
   (model_flags.il_readout, mode stub, N 1500: IL1_d1), exactly.
   g per seed by rule (_g_b5: interleaved minus blocked at the immediate check over the pooled SD);
   zB5 = (gbar - 1.21) / sqrt(.65758^2 + .15^2 + se_g^2) (known_answers.PUBLISHED["B5"], read from the module);
-  zIL = (Ibar - 1.21) / sqrt(.69977^2 + se_I^2) (targets.yaml's IL1_d1 band [0.51, 1.91], half-width unrounded as
+  zIL = (Ibar - [sealed]) / sqrt([sealed]^2 + se_I^2) (targets.yaml's IL1_d1 band [[sealed], [sealed]], half-width unrounded as
   part_a computes it); J = zB5^2 + zIL^2.
 
 FLOOR (nothing below F is read unless F1-F4 pass; else "FLOOR FAIL: NOT READ", fixed by a dated amendment).
   F0 DETECTION FLOOR OF THE CUT (analytic, stated here before any run). At the cut |z| >= 3 the B5 term can disfavour
      a form only if its gbar <= 1.21 - 3 x sqrt(.65758^2 + .15^2) = -.813 (se_g ignored, which only lowers it), and the
-     IL1_d1 term only if Ibar <= 1.21 - 3 x .69977 = -.889. A form with no discrimination growth has no mechanism that
+     IL1_d1 term only if Ibar <= [sealed] - 3 x [sealed] = [sealed]. A form with no discrimination growth has no mechanism that
      reverses the interleaving contrast by that much in this world (row 101's rival g were -.03 to +.03), so the PRIOR
      is that NEITHER TERM CAN DISFAVOUR EITHER RIVAL: this instrument cannot see a "spacing-only" or "none" world as
      out of band. That is the floor's statement, and the run's job is to confirm the rivals' values sit above it.
@@ -81,7 +81,7 @@ READS AND VERDICTS (fixed here; thresholds report, they do not discard; PLAYBOOK
     JOINT FIT CANNOT SEPARATE THE RIVALS FROM THE BASE (B5 AND IL1_d1 ARE CALIBRATION CONTRASTS, EVERY FORM WITHIN
     THE CUT); SETTLING WAITS ON A SEPARATING DESIGN: B10 (ROW 229) FOR ROW 92, THE SIMILARITY MODERATOR FOR ROW 93".
   PRIORS: RBQ and S230 as (F1 makes them exact). Spacing-only: gbar about 0 to +.05 at every SIM_MAX (zB5 about
-    -1.7 to -1.8), IL1_d1 below its band (zIL about -1.2 to -1.8); none: gbar about 0, zB5 about -1.8, IL1_d1 about 0
+    [sealed] to [sealed]), IL1_d1 below its band (zIL about [sealed] to [sealed]); none: gbar about 0, zB5 about [sealed], IL1_d1 about 0
     to .3. So "CANNOT DISFAVOUR" for both; L against RBQ small (about -.3 to -1), against S230 about -2.5 to -3.
 
 PLACEMENT: 49 b5tr-n400 jobs (15-42 s each) and 32 ilr-stub jobs (row

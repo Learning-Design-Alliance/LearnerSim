@@ -73,9 +73,10 @@ MAX_OPP_SENS = 20
 MIN_LEARNERS = 10  # a KC needs >= 10 learners with >= 2 opportunities (source, Methods)
 TAUGHT = (0, 1, 2, 3)  # world.MATHS, SCIENCE, VERBAL, HISTORY
 PER_DOMAIN = 8  # world.PER_DOMAIN
-BANDS = {  # targets.STAGED_HELDOUT_1; repeated here only for the floor's pass/fail counts
-    "IAFM_theta": (0.285, 0.718), "IAFM_theta_below_mastery": (float("-inf"), 0.718),
-    "IAFM_delta": (0.08, 0.22), "IAFM_delta_positive": (0.08, float("inf"))}
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+BANDS = _SB.restore("model/iafm.py:BANDS", {  # targets.STAGED_HELDOUT_1; repeated here only for the floor's pass/fail counts
+
+})
 
 
 # ---- the data the fit sees -----------------------------------------------------------------------------------------

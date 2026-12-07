@@ -4,7 +4,7 @@ Reviewed as code and text, not model output.
 
 Property 1. The midpoint arithmetic itself is internally consistent, but it uses the **reading-window centre** `centre(c) = 10 + 2*c` (`age_runs.py`, `centre`/`rule_cycle`). The model’s own grade clock is `world.age() = 8.5 + 2*w.cycle + w.day/180`; cycle 1 days 180-360 are ages 11.5-12.5, which is **grade 6**, not grade 7. So:
 
-- `IL1_d1` is `((12.0,13.0), 1, ...)` in `AGE_SPEC`, but source grade 7 belongs to cycle 2 first half (age 12.5-13.5). The registered run reads it in the second half of cycle 1 = grade 6.
+- `IL1_d1` is `(([sealed],[sealed]), 1, ...)` in `AGE_SPEC`, but source grade 7 belongs to cycle 2 first half (age 12.5-13.5). The registered run reads it in the second half of cycle 1 = grade 6.
 - `AT5_d` grade 9 is assigned cycle 2 (`AGE_SPEC`, cycle 2), whose reading window is grade 8.
 - `H1_bottom_1101b`/`H1_top_1101b` age 14-15 is assigned cycle 2; UK Year 10 age 14-15 corresponds to the model’s grade 9/cycle 3 first half, not the cycle 2 grade 8 window.
 - `G2_partial`/`G3_pap` (12-14) tie and go to cycle 1; cycle 1’s read window is grade 6, before the modelled middle-school move. This is harder to defend than the draft states.

@@ -6,10 +6,10 @@
 # and carry read_level EXCERPT_ONLY. Nothing outside the excerpts, PLAYBOOK 4.4 and the papers was opened.
 G3_pap:
   no-effect:
-    clause: "performance-approach goals unrelated to gaming (|r| <= .1)"
+    clause: "performance-approach goals unrelated to gaming (|r| <= sealed)"
     grade: hazy
     band_adequacy: null-clause
-    basis: "ID, N. Excerpt only. Two single multiple-choice items r -.03 and -.06 (F(1,100), n about 102, so a 95% interval is about +/-.2 and cannot exclude |r| > .1); ASSISTments item r .10 (p .09) sits on the band edge, other four items values not printed; single items with no reliability, detectors with no validity figure. A near-zero estimate with an interval wider than the band does not establish |r| <= .1."
+    basis: "ID, N. Excerpt only. Two single multiple-choice items r sealed and sealed (F(1,100), n about 102, so a sealed interval is about +/sealed and cannot exclude |r| > sealed); ASSISTments item r sealed (p sealed) sits on the band edge, other four items values not printed; single items with no reliability, detectors with no validity figure. A near-zero estimate with an interval wider than the band does not establish |r| <= sealed."
     read_level: EXCERPT_ONLY
     source_locator: "Baker et al. 2008 pp. 207-208 as quoted in the excerpt (paper not read)"
     blind: true
@@ -18,15 +18,15 @@ IL1_d1:
     clause: "interleaved practice beats blocked practice on a later test"
     grade: firm
     band_adequacy: admits-null
-    basis: "Rohrer 2015: 1-day d .42 [.07, .77], 30-day d .79 [.43, 1.15], within-student, grade 7, unannounced test, alpha .89/.77, 99.2% scorer agreement. Rohrer et al. 2019 preregistered cluster RCT, 54 classes, 1-month d .83 [.68, .97]. Taylor & Rohrer 2010 grade 4, 1 day, d 1.21. Brunmair & Richter meta not read. Direction replicated across designs; spacing confound noted by authors. The clause has no size, so no band of its own (key band [.2,.7] is scored under size)."
+    basis: "Rohrer 2015: 1-day d sealed [sealed, sealed], 30-day d sealed [sealed, sealed], within-student, grade 7, unannounced test, alpha .89/sealed, sealed scorer agreement. Rohrer et al. 2019 preregistered cluster RCT, 54 classes, 1-month d sealed [sealed, sealed]. Taylor & Rohrer 2010 grade 4, 1 day, d sealed. Brunmair & Richter meta not read. Direction replicated across designs; spacing confound noted by authors. The clause has no size, so no band of its own (key band [sealed,sealed] is scored under size)."
     read_level: FULL
     source_locator: "Rohrer 2015 Results (p. 904-905) and Discussion; Rohrer 2019 abstract and Results"
     blind: true
   size:
-    clause: "d in [0.2, 0.7] at 1 day"
+    clause: "d in [sealed, sealed] at 1 day"
     grade: soft
     band_adequacy: adequate
-    basis: "One 1-day estimate, d .42 [.07, .77] in one school with 126 students (63 per delay); interval wide, reaches below .2 and above .7; which SD forms the denominator in a within-student contrast is not stated. Other 1-day evidence is a lab-like grade 4 study with d 1.21, outside the band. Sound study, direction secure, magnitude loose. Band lower edge .2 excludes the null."
+    basis: "One 1-day estimate, d sealed [sealed, sealed] in one school with 126 students (63 per delay); interval wide, reaches below sealed and above sealed; which SD forms the denominator in a within-student contrast is not stated. Other 1-day evidence is a lab-like grade 4 study with d sealed, outside the band. Sound study, direction secure, magnitude loose. Band lower edge sealed excludes the null."
     read_level: FULL
     source_locator: "Rohrer 2015 Results p. 904; Taylor & Rohrer 2010 abstract"
     blind: true
@@ -34,7 +34,7 @@ IL1_d1:
     clause: "the benefit grows with delay (30 days > 1 day)"
     grade: hazy
     band_adequacy: no-band
-    basis: "CI0. Rohrer 2015 interaction practice schedule x delay F(1,124)=2.84, p=.09, not significant; the authors write 'perhaps grows larger'. Estimates .42 vs .79 have overlapping intervals. Rohrer 2019 notes the one manipulated-delay study found a smaller effect at the shorter delay but treats it as open; no other randomised delay manipulation in what was read."
+    basis: "CI0. Rohrer 2015 interaction practice schedule x delay F(1,124)=sealed, p=sealed, not significant; the authors write 'perhaps grows larger'. Estimates sealed vs sealed have overlapping intervals. Rohrer 2019 notes the one manipulated-delay study found a smaller effect at the shorter delay but treats it as open; no other randomised delay manipulation in what was read."
     read_level: FULL
     source_locator: "Rohrer 2015 Results p. 904 (ANOVA) and Discussion; Rohrer 2019 General Discussion"
     blind: true
@@ -111,15 +111,15 @@ LF_rt:
     clause: "latency keeps falling with practice after accuracy is high"
     grade: soft
     band_adequacy: admits-null
-    basis: "Excerpt only (Logan 1988, Rickard 1997, KLI not read in full). The power law of practice within each strategy is long established (Logan; Rickard: power law holds within retrieval strategy, transition by about the 60th exposure), and KLI states the direction. No quantity printed after accuracy is high; direction secure. Band [-inf, -.1] on a ratio per the excerpt; sign direction only is what the source gives."
+    basis: "Excerpt only (Logan 1988, Rickard 1997, KLI not read in full). The power law of practice within each strategy is long established (Logan; Rickard: power law holds within retrieval strategy, transition by about the 60th exposure), and KLI states the direction. No quantity printed after accuracy is high; direction secure. Band [-inf, sealed] on a ratio per the excerpt; sign direction only is what the source gives."
     read_level: EXCERPT_ONLY
     source_locator: "Logan 1988 abstract; Rickard 1997 abstract; KLI p. quote, as quoted in the excerpt"
     blind: true
   size:
-    clause: "ratio <= -0.1 over the stretch read"
+    clause: "ratio <= sealed over the stretch read"
     grade: hazy
     band_adequacy: adequate
-    basis: "QUAL, ID. Excerpt only. No magnitude is printed for the stretch after accuracy is high; the sources give a functional form (power function) and a direction, not a rate over the stretch; a -0.1 ratio threshold is the model's unit. Band excludes zero."
+    basis: "QUAL, ID. Excerpt only. No magnitude is printed for the stretch after accuracy is high; the sources give a functional form (power function) and a direction, not a rate over the stretch; a sealed ratio threshold is the model's unit. Band excludes zero."
     read_level: EXCERPT_ONLY
     source_locator: "excerpt estimand lines; Logan/Rickard abstracts as quoted"
     blind: true
@@ -188,15 +188,15 @@ M3_wrong_hub:
     clause: "When the central source is wrong, revision raises group error."
     grade: soft
     band_adequacy: adequate
-    basis: "Becker 2017 'center away from truth': mean error +19%, median +32% (p<.01 both, n=13 trials). Direction secure; adults, numeric estimates, 13 trials, interval only in figure. Band [.1, .6] excludes zero (dir clause scored on it)."
+    basis: "Becker 2017 'center away from truth': mean error sealed, median sealed (p<sealed both, n=13 trials). Direction secure; adults, numeric estimates, 13 trials, interval only in figure. Band [sealed, sealed] excludes zero (dir clause scored on it)."
     read_level: FULL
     source_locator: "Results, Centralized Networks, Fig. 1B,C"
     blind: true
   size:
-    clause: "The rise in the class's share wrong with a wrong central source is +.10 to +.60."
+    clause: "The rise in the class's share wrong with a wrong central source is sealed to sealed."
     grade: hazy
     band_adequacy: adequate
-    basis: "ID, AGE. +19% (mean) and +32% (median) are relative changes in continuous group error (SD units) among adults, n=13 trials, no interval in text; not a change in share wrong. Mean and median differ and the band edge lies between a mapping of either to the model's unit."
+    basis: "ID, AGE. sealed (mean) and sealed (median) are relative changes in continuous group error (SD units) among adults, n=13 trials, no interval in text; not a change in share wrong. Mean and median differ and the band edge lies between a mapping of either to the model's unit."
     read_level: FULL
     source_locator: "Results, Centralized Networks"
     blind: true

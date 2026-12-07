@@ -104,7 +104,7 @@ Two do not hold all the way (1 and 4).
    condition 1 is met.
 7. **Times and LA.** These hold. The registration's time of record is its commit. The run windows in s8 are given as
    run times, and they agree with the commit and log times I read. The LA row of s1 now says correctly that LA_diff-only
-   judging is the replica's, and that `score.passes` still requires LA_r >= .90.
+   judging is the replica's, and that `score.passes` still requires LA_r >= [sealed].
 
 **(3) Does the seal hold?** It holds today and in every failure case I tried. It can open only when every component is
 present. Then the counted branch crashes.
@@ -158,8 +158,8 @@ now (condition 1).
   stored runs. That is the evidence that the exact flag changes no learner. The write-up's item (g) rests on it and
   must say so (condition 4).
 - *What I5 shows about flight 1.* I recomputed it from the spent runs.
-  - The deciding keys of C1 and C2 barely move. `IAFM_theta` moves by at most about 6e-5 relative
-    (-0.65664 to -0.65668, f1occ seed 3) and `IAFM_delta` by at most about 2.5e-4 (0.04447 to 0.044481).
+  - The deciding keys of C1 and C2 barely move. `IAFM_theta` moves by at most about [sealed] relative
+    ([sealed] to [sealed], f1occ seed 3) and `IAFM_delta` by at most about [sealed] ([sealed] to [sealed]).
   - `IAFM_sd_theta_i` moves by at most about 0.1%.
   - `IAFM_sd_delta_i` (the mean over domains) moves by 0.2-35%. The largest move is f1occ seed 2, 0.00919 to 0.00594.
     The per-domain values in `traces/iafm_determinism.md` move by up to 40%.
@@ -235,7 +235,7 @@ the programme board (not in this repository) uses `ls-tree` with a repository-ro
    result. It must state:
    - on spent seeds 0-4 the exact fit moves `IAFM_sd_delta_i` from the stored old fit by 0.2-35% (f1occ seed 2) and
      per-domain values by up to 40%;
-   - `IAFM_theta` and `IAFM_delta`, which decide C1 and C2, move by at most about 1e-4, and `IAFM_sd_theta_i` by at
+   - `IAFM_theta` and `IAFM_delta`, which decide C1 and C2, move by at most about [sealed], and `IAFM_sd_theta_i` by at
      most about 0.1%;
    - no verdict, target or band reads `IAFM_sd_*`, so no C1 or C2 verdict changes;
    - every stored flight-1 `IAFM_*` value, including the counted 62-66 values, which were never refitted, comes from

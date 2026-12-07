@@ -21,48 +21,48 @@ import open_tasks as O
 import world as W
 
 VERSION = "v6d"
-BANDS = {  # copied from PREREGISTRATION.md
-    "P1_share": (0.85, 1.05), "P1_gain": (0.02, 0.10),
+import pathlib as _pl, sys as _sys  # model/ on the path for sealed_bands, wherever this runs from
+_sys.path.append(str(next(p / "model" for p in _pl.Path(__file__).resolve().parents if (p / "model" / "sealed_bands.py").exists())))
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+BANDS = _SB.restore("model/versions/patterns_v6d.py:BANDS", {  # copied from PREREGISTRATION.md
+"P1_gain": (0.02, 0.10),
     "P2_achievement": (0.55, 0.80), "P2_self_concept": (-0.05, 0.25),
-    "P3_d10": (-0.10, 0.10),
-    "P4_novice": (0.20, 0.90), "P4_expert": (-0.80, -0.10),
-    "P5_rich_pt": (0.45, 0.85), "P5_item_repeat": (0.02, 0.12),
+
+"P5_item_repeat": (0.02, 0.12),
     "P6_support": (0.20, 1.20),
-    "P7_item_ratio": (-np.inf, 0.20), "P7_level_ratio": (0.55, 0.85),
-    "P8_pre_post": (0.40, 0.70), "P8_pre_gain": (-0.25, 0.10),
+    "P7_item_ratio": (-np.inf, 0.20), 
+
     "P9_testing": (0.20, 0.90),
-    "P10_spurt": (0.05, np.inf), "P10_var_ratio": (1.15, np.inf),
+
     "P13_summer_loss": (0.03, 0.20),
-    "T1_dip_share": (0.60, 0.90), "T1_pass_share": (0.70, np.inf),
+    "T1_dip_share": (0.60, 0.90), 
     "C4_bottom": (0.20, 0.40), "C4_top": (0.50, 0.75), "C4_gap": (0.15, np.inf),
-    "D1_trap": (0.10, 0.40), "D1_interactivity": (0.00, 0.15),
-    "Z1_answer_test": (-0.10, -0.02), "Z1_hint_test": (-0.03, 0.03),
-    "Z3_increase": (0.03, 0.15),
-    "G1_map": (0.05, 0.21), "G1_pap": (0.02, 0.18), "G1_pav": (-0.22, -0.06),
-    "G2_share": (0.01, 0.06), "G2_heavy": (0.05, 0.20), "G2_partial": (-0.50, -0.15),
-    "G3_pap": (-0.10, 0.10), "G3_value": (-0.35, -0.12),
-    "G4_skip": (-0.35, -0.10), "G4_wa": (0.08, 0.30), "G4_map": (-0.28, -0.06),
+
+"Z1_hint_test": (-0.03, 0.03),
+"G1_pap": (0.02, 0.18), "G1_pav": (-0.22, -0.06),
+    "G2_share": (0.01, 0.06), "G2_heavy": (0.05, 0.20), 
+"G3_value": (-0.35, -0.12),
+
     "H1_bottom": (0.05, 0.20), "H1_top": (0.18, 0.40),
     "S1_harvesters": (0.01, 0.06),
-    "M1_switch_rw": (0.02, 0.12), "M1_asymmetry": (5, np.inf), "M1_neither_gain": (1e-9, np.inf),
+    "M1_switch_rw": (0.02, 0.12), "M1_asymmetry": (5, np.inf), 
     "M2_ratio": (0.6, 1.6),
-    "M3_pairs": (-0.30, -0.03), "M3_wrong_hub": (0.10, 0.60), "M3_right_hub": (-np.inf, -1e-9),
-    "M4_density": (0.03, 0.29), "M4_isolates": (0.02, 0.10), "M4_reciprocity": (0.30, 0.60), "M4_downhill": (0.60, np.inf),
-    "TK_trap": (1e-9, np.inf),
+    "M3_pairs": (-0.30, -0.03), "M3_right_hub": (-np.inf, -1e-9),
+"M4_isolates": (0.02, 0.10), "M4_reciprocity": (0.30, 0.60), 
     "PH_intrusive": (-np.inf, -1e-9), "PH_supportive": (1e-9, np.inf),
-    "B1_test": (0.05, 0.30),
     "N1_low": (-np.inf, 0.20), "N1_high": (0.60, np.inf),
-    "N2_overall": (-0.40, -0.10), "N2_bottom": (-0.05, np.inf),
-    "LA_diff": (0.4, 0.9), "LA_r": (0.90, np.inf), "LB_ratio": (2.0, np.inf), "LC_rho": (-0.20, 0.20),
-    "LD_low": (-0.10, 0.10), "LD_high": (1e-9, np.inf), "LE_d": (0.25, 0.55), "LF_rt": (-np.inf, -0.10),
-    "AT1_d": (0.6, 1.3), "AT2_r": (-np.inf, 0.35), "AT3_quit": (-0.40, -0.10), "AT3_beta": (0.05, 0.30),
-    "AT4_r": (0.05, 0.20), "AT5_d": (-0.02, 0.15), "PS1_spin": (0.005, 0.12), "PS2_quit": (0.04, 0.20),
+
+"LB_ratio": (2.0, np.inf), 
+    "LD_low": (-0.10, 0.10), "LD_high": (1e-9, np.inf), 
+"AT2_r": (-np.inf, 0.35), 
+"PS1_spin": (0.005, 0.12), "PS2_quit": (0.04, 0.20),
     "PS2_share": (0.30, 0.60),
-    "NWa_r": (0.15, 0.35), "NWc_gap_sd": (2, 4), "NWi_wicked": (2, 4),
-    "KPa_diff": (0.20, 0.45), "KPa_intuitive": (0.60, np.inf), "KPb_before": (0.60, 0.80), "KPb_strong": (0.55, 0.75),
-    "KPb_weak_e": (0.40, 0.60), "KPb_weak_n": (0.40, 0.60), "KPc_l1": (0.70, 0.85), "KPc_ratio": (3, 5), "KPg_gap": (0.15, np.inf),
-    "TF_ratio": (1.8, 3.0), "TG_routine": (-0.08, 0.08), "TG_ratio": (1.8, np.inf), "IL1_d1": (0.20, 0.70),
-}
+"NWc_gap_sd": (2, 4), "NWi_wicked": (2, 4),
+    "KPa_diff": (0.20, 0.45), "KPb_before": (0.60, 0.80), "KPb_strong": (0.55, 0.75),
+    "KPb_weak_e": (0.40, 0.60), "KPc_l1": (0.70, 0.85), "KPc_ratio": (3, 5), 
+"TG_ratio": (1.8, np.inf), 
+"IL1_d1": (0.20, 0.70),
+})
 BUILT_IN = {"P6", "P9"}
 
 

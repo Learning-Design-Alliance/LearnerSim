@@ -1,4 +1,4 @@
-# Second blind grader, batch 2 (10 Nov 2026): PLAYBOOK 4.4 re-grade of B1_test and TG_routine after on-age
+# Second blind grader, batch 2 (10 Nov 2026): PLAYBOOK sealed re-grade of B1_test and TG_routine after on-age
 # replications. Graded from the bx-grade3 excerpts, the grade-free worklist and the primary papers. Not read:
 # targets.yaml, reviews/ (except my own files), out/ (except my prior), traces/, PREREGISTRATION.md, any ledger,
 # any simulator output, the branch's commit messages. No first-round grade and no model value was seen.
@@ -17,9 +17,9 @@ grades:
   grade: firm
   codes: []
   band_adequacy: adequate
-  basis: "Korpershoek 2020 (excerpt record): academic achievement r .18 [.15, .21], 54 studies; grades .18 [.16, .20]; standardised tests .12 [.06, .19]; middle school .19, high school .17 (secondary only). On age, Seol & Jung 2013 Table 1 p. 48: school belonging (PSSM, Korean translation, alpha .89) with school grades r .32 (p < .001), N 250 fifth graders in one Seoul school; Fisher [0.20, 0.43]. All positive; correlational clause, correlational evidence."
+  basis: "Korpershoek 2020 (excerpt record): academic achievement r sealed [sealed, sealed], 54 studies; grades sealed [sealed, sealed]; standardised tests sealed [sealed, sealed]; middle school sealed, high school sealed (secondary only). On age, Seol & Jung 2013 Table 1 p. 48: school belonging (PSSM, Korean translation, alpha sealed) with school grades r sealed (p < sealed), N 250 fifth graders in one Seoul school; Fisher [sealed, sealed]. All positive; correlational clause, correlational evidence."
   evidence_used: ["Seol & Jung 2013 pp. 46-48 (uploaded PDF, read in place)", "excerpt record for Korpershoek 2020"]
-  numbers_checked: "agree: r .32***, N 250; 270 invited, 17 dropped (careless answers, transfers, missing grades), 3 outliers at <= -3 SD dropped, 120 boys and 130 girls (pp. 46-47); Fisher [0.204, 0.427] reproduces. The grades are the average of the March 2012 in-school diagnostic in 5 subjects, mean 89.46, SD 7.64 (p. 47): near ceiling, with the low tail trimmed."
+  numbers_checked: "agree: r sealed***, N 250; 270 invited, 17 dropped (careless answers, transfers, missing grades), 3 outliers at <= -3 SD dropped, 120 boys and 130 girls (pp. 46-47); Fisher [sealed, sealed] reproduces. The grades are the average of the March 2012 in-school diagnostic in 5 subjects, mean sealed, SD sealed (p. 47): near ceiling, with the low tail trimmed."
   lifts: ["AGE"]
   graded_by: 'agent:second blind grader (branch a working branch)'
   graded_at: "2026-11-10T05:00:00Z"
@@ -28,10 +28,10 @@ grades:
 - key: B1_test
   clause: size
   grade: hazy
-  superseded: [{grade: soft, codes: ["N"], graded_at: "2026-11-10", reason: "PLAYBOOK 4.4 as enforced 2026-11-10: any haze code makes a clause hazy; soft never names a code. Evidence and basis unchanged."}]
+  superseded: [{grade: soft, codes: ["N"], graded_at: "2026-11-10", reason: "PLAYBOOK sealed as enforced 2026-11-10: any haze code makes a clause hazy; soft never names a code. Evidence and basis unchanged."}]
   codes: ["N"]
   band_adequacy: adequate
-  basis: "The secondary meta (.18 [.15, .21], AGE) and the one on-age study (.32 [.20, .43]) overlap only at .20-.21. The on-age interval runs from inside the band [0.05, 0.30] to above it. The on-age estimate comes from one school and one grade, with a near-ceiling, tail-trimmed outcome (N). The size is located only roughly, between about .18 and .32, though the direction is secure. The sources differ but do not clearly disagree, since the intervals overlap."
+  basis: "The secondary meta (sealed [sealed, sealed], AGE) and the one on-age study (sealed [sealed, sealed]) overlap only at sealed-sealed. The on-age interval runs from inside the band [sealed, sealed] to above it. The on-age estimate comes from one school and one grade, with a near-ceiling, tail-trimmed outcome (N). The size is located only roughly, between about sealed and sealed, though the direction is secure. The sources differ but do not clearly disagree, since the intervals overlap."
   evidence_used: ["Seol & Jung 2013 Table 1 p. 48 and p. 47", "excerpt record for Korpershoek 2020"]
   numbers_checked: agree
   lifts: ["AGE"]
@@ -44,9 +44,9 @@ grades:
   grade: contested
   codes: ["AGE", "N", "ID"]
   band_adequacy: null-clause
-  basis: "Schwartz 2011 (excerpt record, grade 8, AGE). Word problems: Exp. 1 ICC 70.1% (23.1) vs T&P 75.2% (20.3), p .20; Exp. 2 64.8% (19.6) vs 66.4% (19.5), p .65, d .04. Derived invent-minus-tell differences, assuming equal arms: Exp. 1 -0.051 [-0.126, 0.024]; Exp. 2 -0.016 [-0.086, 0.054]. Both point to tell-first, and neither interval lies within +/-0.08, so the null is consistent but not established. On age, Ashman, Kalyuga & Sweller 2020, Year 5 (about age 10), randomised: similar questions, Exp. 1 17.57 (12.39) vs 24.68 (12.78) of 35, t(62) = 2.25, p .03, d 0.56; Exp. 2 21.40 (15.90) vs 31.06 (17.79) of 48, t(69) = 2.41, p .02, d 0.57; pooled invent-minus-tell -0.202 [-0.322, -0.082], wholly outside |diff| <= .08. The on-age study contradicts the clause and the off-age source is consistent with it: contested. On N and ID: Ashman is one school, two small cohorts, by authors advocating explicit instruction (N). Its first phase is unguided everyday problem-solving, not invention with contrasting cases, and the post-test came after 6 days (Exp. 1) or 1 day (Exp. 2) (ID). Both designs give practice after telling only to the tell-first arm."
+  basis: "Schwartz 2011 (excerpt record, grade 8, AGE). Word problems: Exp. 1 ICC sealed (sealed) vs T&P sealed (sealed), p sealed; Exp. 2 sealed (sealed) vs sealed (sealed), p sealed, d sealed. Derived invent-minus-tell differences, assuming equal arms: Exp. 1 sealed [sealed, sealed]; Exp. 2 sealed [sealed, sealed]. Both point to tell-first, and neither interval lies within +/sealed, so the null is consistent but not established. On age, Ashman, Kalyuga & Sweller 2020, Year 5 (about age 10), randomised: similar questions, Exp. 1 sealed (sealed) vs sealed (sealed) of 35, t(62) = sealed, p sealed, d sealed; Exp. 2 sealed (sealed) vs sealed (sealed) of 48, t(69) = sealed, p sealed, d sealed; pooled invent-minus-tell sealed [sealed, sealed], wholly outside |diff| <= sealed. The on-age study contradicts the clause and the off-age source is consistent with it: contested. On N and ID: Ashman is one school, two small cohorts, by authors advocating explicit instruction (N). Its first phase is unguided everyday problem-solving, not invention with contrasting cases, and the post-test came after 6 days (Exp. 1) or 1 day (Exp. 2) (ID). Both designs give practice after telling only to the tell-first arm."
   evidence_used: ["Ashman 2020 Participants, Procedure, Scoring, Results, Tables 4 and 6 (uploaded PDF)", "excerpt record for Schwartz 2011"]
-  numbers_checked: "agree: Table 4 (p. 238) and Table 6 (p. 241) means and SDs, n 30/34 and 35/36, t and d as printed; the pooled band reproduces exactly (-0.2021, SE 0.0612, -0.3220 to -0.0823). Similar-question alpha .94 (Exp. 1) and .96 (Exp. 2)."
+  numbers_checked: "agree: Table 4 (p. 238) and Table 6 (p. 241) means and SDs, n 30/34 and 35/36, t and d as printed; the pooled band reproduces exactly (sealed, SE sealed, sealed to sealed). Similar-question alpha sealed (Exp. 1) and sealed (Exp. 2)."
   lifts: ["AGE"]
   introduces: ["ID"]
   graded_by: 'agent:second blind grader (branch a working branch)'

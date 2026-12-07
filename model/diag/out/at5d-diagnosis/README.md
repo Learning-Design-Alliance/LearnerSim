@@ -31,11 +31,11 @@ practice and learning. That path is weak. R5 (the value and motivation stack, V8
 value-mediated paths, adding +0.034 on average (paired, 2 SE), so the fast tier's R5-off reading sits lower than
 the release base's. Individual R5 keys were not ablated.
 
-**Row 408.** the parent decision records that SKIP_PAV .53 and Q_RUN .81 each alone take AT5_d to -0.057 and -0.044 (N 500, seed 0).
+**Row 408.** the parent decision records that SKIP_PAV [sealed] and Q_RUN [sealed] each alone take AT5_d to [sealed] and [sealed] (N 500, seed 0).
 That is 1.9 to 2.4 SD below this base's mean (0.088 SD), so a combination read at 500 learners would show a miss
 beyond 2 SD; the re-score needs full size and several seeds, as that record already says. Not tested here.
 
 **Options (the decision is the maintainer's).**
 1. Leave it: the near miss is noise and the tier passes it as designed.
-2. Read AT5_d at full size over several seeds as part of row 408's re-score (no change to the tier).
+[sealed] Read AT5_d at full size over several seeds as part of row 408's re-score (no change to the tier).
 3. Remeasure the fast tier's SDs and widen nothing; do not edit the band or the check.

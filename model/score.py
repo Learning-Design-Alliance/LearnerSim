@@ -56,6 +56,7 @@ import numpy as np
 
 import consolidate as C
 import targets as T
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
 
 OUT = Path(__file__).with_name("out")
 CARRIED_MIN = 3  # of 5: carried
@@ -91,6 +92,9 @@ NOT_CREDITED = {
     # PH style review 2026-11-04 (reviews/2026-11-04-ph-style-review.md): intrusive help is ANSWER_AI and supportive HINT_AI
     # by construction, so the style sign is built in; PH is a calibration check (prospective, from HARNESS_1104 on)
     "PH": "the style effect is built in (intrusive = answer help, supportive = hint help); a calibration check, not a test",
+    # D0061: on the shipped base (R5 on) C4S_gap reads .106 at full size (16 spent seeds, 0 of 16 in [.26, .44]) and
+    # C4S_bottom .514 (0 of 16 in [.23, .44]); C4S_top is in band. A confirmed finding, recorded in the fast tier's
+    # confirmed_out (checks/fast-targets.yaml); the bands stand
     "C4": "bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their trap errors on the current base (full size, seeds 0-4; .29-.50 in the first trace), where test sources put guessing at about 1-25% of low attainers' dispersed errors (K41); moderate evidence (platform disengagement unsized); PREREGISTRATION \"C4: carried, not credited\" (rationale amended)",
     # Right-reason audit 2026-11-01 (reviews/2026-11-01-right-reason-audit.md); PREREGISTRATION "Right-reason audit"
     "KP-b": "strong arm runs on teacher knowledge (refutation; fails without it on both seeds), not the source's "
@@ -229,7 +233,7 @@ def passes(d, old=False):
         return c
     c.update(T.passes_1101b(st))  # P1 and H1 on the HARNESS_1101B keys
     c["C4"] = ins("C4S_bottom") and ins("C4S_top") and ins("C4S_gap")
-    c["LA"] = ins("LA_diff") and st["LA_r"] >= .90
+    c["LA"] = ins("LA_diff") and st["LA_r"] >= _SB.lit("model/score.py@235-1")
     if "IL1" in c and "IL1_d30" in st and d.get("seed") is not None and int(d["seed"]) not in IL1_SPENT_SEEDS:
         c["IL1"] = il1_rules(st)["reduced"]  # credited by the reduced rule only on an unspent seed
     return c
@@ -635,7 +639,7 @@ def _gate_stats(pid, full=False):
     if pid == "Z1":
         out.append(("Z1_answer_practice", lambda st: st["Z1_answer_practice"], (0.0, np.inf)))
     if pid == "D1":
-        out.append(("D1_trap-2*D1_interactivity", lambda st: st["D1_trap"] - 2 * st["D1_interactivity"], (0.0, np.inf)))
+        out.append(("D1_trap-2*D1_interactivity", lambda st: st["D1_trap"] - 2 * st["D1_interactivity"], (_SB.lit("model/score.py@642-1"), np.inf)))
     return out
 
 
@@ -1030,9 +1034,9 @@ def _synthetic_reference():
     mid = lambda k: (cur[k][0] + cur[k][1]) / 2
     pool = {}
     for s in range(25):
-        st = {"AT5_d": mid("AT5_d") + rng.normal(0, .01), "AT5_bottom": .60 + rng.normal(0, .02), "AT5_top": .50 + rng.normal(0, .02),
+        st = {"AT5_d": mid("AT5_d") + rng.normal(0, _SB.lit("model/score.py@1036-8")), "AT5_bottom": _SB.lit("model/score.py@1036-5") + rng.normal(0, _SB.lit("model/score.py@1036-9")), "AT5_top": _SB.lit("model/score.py@1036-6") + rng.normal(0, _SB.lit("model/score.py@1036-10")),
               "G2_share": mid("G2_share") + rng.normal(0, .004), "G2_heavy": mid("G2_heavy") + rng.normal(0, .01),
-              "G2_partial": mid("G2_partial") + rng.normal(0, .03), "P11_between": 1.0, "P11_within": -1.0, "P11_ratio": 1.0,
+              "G2_partial": mid("G2_partial") + rng.normal(0, _SB.lit("model/score.py@1038-11")), "P11_between": _SB.lit("model/score.py@1038-2"), "P11_within": _SB.lit("model/score.py@1038-7"), "P11_ratio": _SB.lit("model/score.py@1038-3"),
               "PS4_helpless": -.05 + rng.normal(0, .005), "PS4_other": .05 + rng.normal(0, .005),
               "EE1_peak_decile": 1.0, "EE1_top_over_bottom": .10 + rng.normal(0, .01)}
         pool[s] = (st, {p: True for p in GATED_CASE_PIDS})
@@ -1088,9 +1092,9 @@ def _gated_cases(judge_fn=None, **kw):
          world(p11=2, bpass={"P11": 2}), False),
         ("3 SD toward the low edge, ending past it: harm", "AT5", world({"AT5_d": lo + 2 * s5}, {"AT5_d": -3 * s5}), True),
         ("3 SD toward the low edge, ending 3 SD inside: no harm", "AT5", world({"AT5_d": lo + 6 * s5}, {"AT5_d": -3 * s5}), False),
-        ("3 SD toward, ending 0.5 SD inside: harm", "AT5", world({"AT5_d": lo + 3.5 * s5}, {"AT5_d": -3 * s5}), True),
-        ("1 SD toward the low edge, ending past it: no harm", "AT5", world({"AT5_d": lo + .5 * s5}, {"AT5_d": -1 * s5}), False),
-        ("3 SD away from every edge: no harm", "AT5", world({"AT5_d": lo + .5 * s5}, {"AT5_d": 3 * s5}), False),
+        (_SB.lit("model/score.py@1094-4"), "AT5", world({"AT5_d": lo + _SB.lit("model/score.py@1094-12") * s5}, {"AT5_d": -3 * s5}), True),
+        ("1 SD toward the low edge, ending past it: no harm", "AT5", world({"AT5_d": lo + _SB.lit("model/score.py@1095-13") * s5}, {"AT5_d": -1 * s5}), False),
+        ("3 SD away from every edge: no harm", "AT5", world({"AT5_d": lo + _SB.lit("model/score.py@1096-14") * s5}, {"AT5_d": 3 * s5}), False),
         ("3 SD toward with paired-diff SD 3x the base SD (floor): no harm", "AT5",
          world({"AT5_d": lo + 2 * s5}, {"AT5_d": -3 * s5}, {"AT5_d": flip}), False),
         ("ordering flipped by 3 SD: harm", "AT5", world({"AT5_bottom": .52, "AT5_top": .50}, {"AT5_bottom": -3 * so}), True),

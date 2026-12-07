@@ -28,6 +28,8 @@ Four layers, all from files already in the repo; nothing is run and no corpus is
    (its ablations, from `certainty.inputs.ablations`) moves statistic s by z (paired shift in base seed SDs). The
    weight A -> B aggregates |z| over B's statistics: the targets.yaml keys its harness reads (`inputs.reads`), or,
    with none, its held-out targets. What the files can and cannot say is written into the export (`empirical.reads`).
+   The held-out statistics' z are read from the private band file (D0069); without it the blocks are built from the
+   other statistics, and each node also carries `block_without_held_out`, the block a checkout without the file gives.
 3. **Decomposition.** Fan-in and fan-out (mechanisms, and attributes), strongly connected components of the base
    graph, then a modularity split (greedy agglomeration, Clauset-Newman-Moore) of the undirected graph weighted by
    static attribute count plus empirical |z|. Blocks are named; leaves and the dense core are listed.
@@ -88,6 +90,15 @@ CONSTANTS = HERE / "constants.yaml"
 TARGETS = HERE / "targets.yaml"
 DISCRIM = HERE / "out" / "discrimination-v2" / "result-fixed.json"  # the landed and fixed arms (was out/discrimination-v2/result-fixed.json, 2 Nov)
 OUT = HERE / "out" / "ledger" / "subsystems.json"
+sys.path.insert(0, str(HERE))
+import sealed_bands as _SB  # noqa: E402  held-out statistics' ablation z are read from a private file (D0069)
+
+# The held-out statistics' z (how far each ablation moves them) are computed from their simulated values, so they live
+# in the private file with the held-out bands (D0069): DISCRIM's z map holds null for them, a trace's rows "[sealed]".
+# With LEARNERSIM_SEALED_BANDS set they are read back and the graph is as before; without it they are absent, the
+# empirical graph is built from the other statistics, and the blocks are those every mechanism's
+# isolation.block_without_held_out records (mechanisms_registry.py --check reads the true block as SEALED).
+Z_SITE = "model/out/discrimination-v2/result-fixed.json:z"
 
 SMALL_FN = 60
 # The harnesses whose calls into world.py are its entry points (liveness in Analyzer.run): patterns.py, whose statistics
@@ -142,12 +153,12 @@ REPORTED = {
                                 "both ways); IDIO_SD bounded < .35, not identified. C3 at isolation: constants sourced by "
                                 "pre-stated rules. Not C4: the default (1PL) lost the discrimination to its 2PL rival "
                                 "(switch OBS_2PL), and the many-facet rater rival is untested"),
-    "discrimination": ("C2", "rig 1 wind tunnel, block B48 alone (windtunnel_block.py; rule and result traces/windtunnel_B48.md; out/windtunnel-rig1.json): PASS, byte identity over the year, IL1_d1 alone .297 (seeds 0-2, N 1,500; band .2-.7, row provisional), null DISC_G 0 -.024", "isolated"),
-    "belonging-identity": ("none", "rig 1 wind tunnel, weekly_belonging and every belonging read alone (traces/belonging_rig1/): B1_test alone .287 (seeds 0-2) inside [.05, .30] at its top edge, but the fresh-eyes level 1-4 audit (out/audit/edge-passes-audit-2026-11-06.md) found a level-3 defect: the band rests on Korpershoek's grades-dominated row while the harness reads a test (test row .12 [.06, .19]; band built the same way about [-.01, .24]); seeds 0-9 mean .289, 2 of 10 above .30. Isolated C2 (provisional) reverted; it returns at C2 provisional with no re-run if a blind re-derivation of B1_test's band from the test row contains the reliability-matched value", "isolated"),
-    "attribution-persistence": ("none", "rig 1 isolation harness, blocks B02+B06 merged, schedule mode (traces/attribution_rig.md): AT3_quit alone -.107 at the -.10 edge, but the fresh-eyes level 1-4 audit (out/audit/edge-passes-audit-2026-11-06.md) found a level-3 defect: latent mindset against an observed-scale band (Burnette r -.238, alphas .80/.79); reliability-matched the block reads -.086 to -.095, above the edge; 16 of 32 spent seeds fall outside unmatched. Isolated C2 (provisional) reverted; to triage above level 4 with this audit on record", "isolated"),
+    "discrimination": ("C2", "rig 1 wind tunnel, block B48 alone (windtunnel_block.py; rule and result traces/windtunnel_B48.md; out/windtunnel-rig1.json): PASS, byte identity over the year, IL1_d1 alone [sealed] (seeds 0-2, N 1,500; band [sealed]-[sealed], row provisional), null DISC_G 0 [sealed]", "isolated"),
+    "belonging-identity": ("none", "rig 1 wind tunnel, weekly_belonging and every belonging read alone (traces/belonging_rig1/): B1_test alone [sealed] (seeds 0-2) inside [[sealed], [sealed]] at its top edge, but the fresh-eyes level 1-4 audit (out/audit/edge-passes-audit-2026-11-06.md) found a level-3 defect: the band rests on Korpershoek's grades-dominated row while the harness reads a test (test row [sealed] [[sealed], [sealed]]; band built the same way about [[sealed], [sealed]]); seeds 0-9 mean [sealed], 2 of 10 above [sealed]. Isolated C2 (provisional) reverted; it returns at C2 provisional with no re-run if a blind re-derivation of B1_test's band from the test row contains the reliability-matched value", "isolated"),
+    "attribution-persistence": ("none", "rig 1 isolation harness, blocks B02+B06 merged, schedule mode (traces/attribution_rig.md): AT3_quit alone [sealed] at the [sealed] edge, but the fresh-eyes level 1-4 audit (out/audit/edge-passes-audit-2026-11-06.md) found a level-3 defect: latent mindset against an observed-scale band (Burnette r [sealed], alphas .80/[sealed]); reliability-matched the block reads [sealed] to [sealed], above the edge; 16 of 32 spent seeds fall outside unmatched. Isolated C2 (provisional) reverted; to triage above level 4 with this audit on record", "isolated"),
     "item-memory": ("C2", 'rig 1 isolation harness, merged node B41+B51 (traces/item_memory_rig1/: rules and result README.md, floor.json, rig1.json): identity with patterns.p9_testing bit-exact, floor passes; PASS on P9_testing.dir, d alone .229 [.208, .250] vs null (stability never written) .009 (seeds 0-9, N 1,500); row diagnostic, so the isolated C2 is provisional; the literal null MEM_FAST = MEM_DUR = 0 reads .382 here and is not a null for P9', "isolated", {'rung_evidence': [{'level': 'isolated', 'rung': 'C2', 'provisional': True, 'target': 'P9_testing', 'target_row': {'provisional': False, 'role': 'diagnostic'}, 'pass': "PASS on P9_testing.dir (traces/item_memory_rig1/README.md): d alone .229 [.208, .250], 10 of 10 seeds > 0; null (stability never written) .009 [-.015, .033], 5 of 10, fails. Not a one-sided test in D0019's sense: the null fails the direction rule, and C0 also sits inside the two-sided size band [.20, .90] (report-only at the run) that the null misses", 'ladder': {'C0': 'the equation is stated with a source per term (certainty.rung_evidence C0: a literature note, K11-spacing-models.md)', 'C1': 'the null (N1_null), the component null (N2), the floor plants and the verdict strings were written before any run (traces/item_memory_rig1/README.md, Rules)', 'C2': "patterns.p9_testing on the planted block equals the harness bit for bit (seeds 0-2); simulated d matches the exact 2^3-path enumeration (-.002, SE .012); planted .463 reads .456 and its reverse -.472; the merged node reproduces the target's dir clause and its null does not"}, 'evidence': ['traces/item_memory_rig1/README.md', 'traces/item_memory_rig1/floor.json', 'traces/item_memory_rig1/rig1.json', 'an earlier decision', 'D0019'], 'reverts_if': "P9_testing stops being diagnostic (role_basis TARGET_IN_DOUBT 'plumbing check') or its dir clause's proposed acceptance role (2026-11-06 full-text reconciliation, not in the decision log) is settled otherwise, and the pass, re-judged against the settled row, is no longer PASS. Not covered: MEM_DUR's answer-side weight on skill items and the multiscale rival; mechanisms.yaml's literal null (MEM_FAST = MEM_DUR = 0) reads .382 on P9 and is not a null for this statistic"}]}),
     "coupling": ("none", "rig 1 isolation harness (traces/coupling_rig1/: rules and result README.md, rig1.json, floor.json): S_M, S_LIMIT, S_GROW, S_GAIN from world.py's own text, schedule mode at Fuchs 2009's dose, every other input held; closed-form cases (rho(M) = c, L = k + M theta, rest point (I - M)^-1 k, null exact) and planted floor pass; FAILS (K55-a below band): K55-a -.009 (theta ratio .0002) vs [.25, .80], K55-b -.001 inside |.| <= .20, null 0 (seeds 0-9, N 1,500; K55 targets ungraded)", "isolated"),
-    "chunking": ("none", "rig 1 wind tunnel, block B07 (windtunnel_block.py; traces/windtunnel_B07.md; out/windtunnel-rig1.json): FAIL, byte identity holds, P10_spurt .007 (>= .05) and P10_var_ratio 1.01 (>= 1.15) at the block's own formation events, seeds 0-2", "subsystem"),
+    "chunking": ("none", "rig 1 wind tunnel, block B07 (windtunnel_block.py; traces/windtunnel_B07.md; out/windtunnel-rig1.json): FAIL, byte identity holds, P10_spurt [sealed] (>= [sealed]) and P10_var_ratio [sealed] (>= [sealed]) at the block's own formation events, seeds 0-2", "subsystem"),
     "transfer-span": ("none", "rig 1: block B07 holds only its P4 unit (its P3 unit is B54, no target); B07 FAILED (traces/windtunnel_B07.md); no isolated test of the whole mechanism (traces/windtunnel_rig1.md)", "subsystem"),
     "spacing": ("none", "rig 1: block B08 run alone, byte identity holds, NO ISOLATED TEST POSSIBLE (no target judgeable on B08; traces/windtunnel_B08.md); carried by the memory-rivals flag", "subsystem"),
     "memory-forgetting": ("none", "rig 1: block B08 (its P4 unit only) run alone, byte identity holds, NO ISOLATED TEST POSSIBLE (traces/windtunnel_B08.md); carried by the memory-rivals flag", "subsystem"),
@@ -703,28 +714,44 @@ def static_graph(stmts, mech_ids, active_only, params=frozenset()):
 # ----------------------------------------------------------------------------------------------- empirical graph
 
 
-def nochunks_z(path):
-    """z per statistic from a trace file ('key a -> b (x SD)'), signed by the direction of the move."""
+def nochunks_z(path, public=False):
+    """z per statistic from a trace file ('key a -> b (x SD)'), signed by the direction of the move. A held-out row's z
+    is '[sealed]' (D0069): read from the private file when set, else (and with public) absent (None)."""
     out = {}
-    for line in path.read_text().splitlines():
-        m = re.match(r"\s+(\S+)\s+(\S+) -> (\S+) \(([\d.]+) SD\)", line)
-        if m:
+    text = path.read_text()
+    priv = {} if public or "[sealed] SD)" not in text else \
+        _SB.restore(str(Path(path).resolve().relative_to(HERE.parent)), {})
+    for line in text.splitlines():
+        m = re.match(r"\s+(\S+)\s+(\S+) -> (\S+) \(([\d.]+|\[sealed\]) SD\)(?: (up|down))?", line)
+        if m and m.group(4) == "[sealed]":
+            out[m.group(1)] = priv.get(m.group(1))
+        elif m and m.group(5):  # values withheld, the move kept with its direction
+            out[m.group(1)] = float(m.group(4)) * (1 if m.group(5) == "up" else -1)
+        elif m:
             a, b, z = float(m.group(2)), float(m.group(3)), float(m.group(4))
             out[m.group(1)] = z if b >= a else -z
     return out
 
 
-def empirical(mechs, T):
+def held_out_z():
+    """'restored' when the held-out statistics' z are read from the private file, else 'sealed' (D0069)."""
+    return "restored" if _SB.available() else "sealed"
+
+
+def empirical(mechs, T, public=False):
+    """public: as without the private file, every held-out statistic's z absent (the blocks a checkout without it
+    gives, D0069)."""
     D = json.load(DISCRIM.open())
+    z = D["z"] if public else _SB.restore(Z_SITE, D["z"])
     zs = defaultdict(dict)
-    for k, v in D["z"].items():
+    for k, v in z.items():
         a, s = k.split("|", 1)
-        zs[a][s] = v
+        zs[a][s] = None if public and _SB.held_out(s) else v
     abl_of = {}
     for m in mechs:
         for a in (m["certainty"].get("inputs") or {}).get("ablations", []):
             if a.endswith((".txt", ".md")):
-                zs[a] = nochunks_z(HERE / a)
+                zs[a] = nochunks_z(HERE / a, public)
             abl_of.setdefault(m["id"], []).append(a)
     stats_of = {}
     for m in mechs:
@@ -741,7 +768,7 @@ def empirical(mechs, T):
                 continue
             per = {}
             for s in S:
-                vals = [zs[x][s] for x in abls if s in zs[x]]
+                vals = [zs[x][s] for x in abls if zs[x].get(s) is not None]  # None: a held-out statistic's z (D0069)
                 if vals:
                     per[s] = max(vals, key=abs)
             if not per:
@@ -1034,20 +1061,29 @@ def build():
     sccs = tarjan(ids, adj_res)
 
     # modularity on the residual graph plus the empirical graph
-    W = defaultdict(float)
-    for (a, b), vs in resid.items():
-        w_ = sum(1.0 if v.startswith("w.") else 0.5 for v in vs)
-        W[(a, b)] += w_
-        W[(b, a)] += w_
-    for (a, b), e in emp.items():
-        if a == b:
-            continue
-        w_ = max(0.0, e["mean_abs_z"] - 1.0)  # below 1 SD is seed noise
-        W[(a, b)] += w_
-        W[(b, a)] += w_
-    linked = {x for (x, y) in W if W[(x, y)] > 0} | {y for (x, y) in W if W[(x, y)] > 0}
-    blocks, Q = modularity_split([i for i in ids if i in linked], W)
-    blocks += [[i] for i in ids if i not in linked]
+    def split(emp_):
+        W = defaultdict(float)
+        for (a, b), vs in resid.items():
+            w_ = sum(1.0 if v.startswith("w.") else 0.5 for v in vs)
+            W[(a, b)] += w_
+            W[(b, a)] += w_
+        for (a, b), e in emp_.items():
+            if a == b:
+                continue
+            w_ = max(0.0, e["mean_abs_z"] - 1.0)  # below 1 SD is seed noise
+            W[(a, b)] += w_
+            W[(b, a)] += w_
+        linked = {x for (x, y) in W if W[(x, y)] > 0} | {y for (x, y) in W if W[(x, y)] > 0}
+        blocks, Q = modularity_split([i for i in ids if i in linked], W)
+        return blocks + [[i] for i in ids if i not in linked], Q, linked
+    blocks, Q, linked = split(emp)
+    # the blocks without the held-out statistics' z: what a checkout without the private file gives (D0069)
+    if _SB.available():
+        blocks_pub = split(empirical(mechs, T, public=True)[0])[0]
+        names_pub = name_blocks(blocks_pub)
+        block_pub_of = {i: names_pub[k] for k, b in enumerate(blocks_pub) for i in b}
+    else:
+        block_pub_of = None
     # robustness: the same split on the static private graph alone, and the share of pairs placed alike
     Ws = defaultdict(float)
     for (a, b), vs in resid.items():
@@ -1061,6 +1097,7 @@ def build():
     agree = sum((bo[x] == bo[y]) == (bs_[x] == bs_[y]) for x, y in pairs) / max(1, len(pairs))
     block_names = name_blocks(blocks)
     block_of = {i: block_names[k] for k, b in enumerate(blocks) for i in b}
+    block_pub_of = block_pub_of or block_of
 
     # agreement between the two graphs, where both can speak
     strong = [(a, b) for (a, b), e in emp.items() if a != b and e["moved_ge3"] > 0]
@@ -1105,7 +1142,7 @@ def build():
             for x in s.tag_src[i]:
                 srcs[x] += 1
         nodes.append({
-            "id": i, "rung": c["rung"], "block": block_of[i],
+            "id": i, "rung": c["rung"], "block": block_of[i], "block_without_held_out": block_pub_of[i],
             "statements": len([s for s in st if s.active]), "statements_switched_off": len([s for s in st if not s.active]),
             "tagged_by": dict(srcs), "functions": sorted({s.fn for s in st}),
             "reads": sorted(reads.get(i, ())), "writes": sorted(writes.get(i, ())),
@@ -1220,6 +1257,7 @@ def build():
 
     out = {
         "generated_by": "subsystems.py --export",
+        "held_out_z": held_out_z(),
         "inputs": ["world.py", "mechanisms.yaml", "constants.yaml", "targets.yaml", "out/discrimination-v2/result-fixed.json",
                    "out/NOCHUNKS-R5.txt", "out/fan-ablation-*.json"],
         "method": {
@@ -1631,6 +1669,9 @@ def yaml_blocks(S, mechs):
         if i in REPORTED:  # (rung, note) at the isolated level, or (rung, note, level) for a block run (rig 1)
             vl[REPORTED[i][2] if len(REPORTED[i]) > 2 else "isolated"] = REPORTED[i][0]
         iso = {"block": n["block"], "boundary_inputs": bi, "harness": harness}
+        if n.get("block_without_held_out", n["block"]) != n["block"]:  # the block rests on held-out z (D0069)
+            iso = {"block": n["block"], "block_without_held_out": n["block_without_held_out"], "boundary_inputs": bi,
+                   "harness": harness}
         if i in IN_PROGRESS:
             iso["harness_note"] = IN_PROGRESS[i]
         elif i in REPORTED:

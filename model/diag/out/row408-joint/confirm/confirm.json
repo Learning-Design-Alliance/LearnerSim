@@ -62,49 +62,49 @@
  "keys": {
   "AT1_d": {
    "verdict": "ADMISSIBLE",
-   "away_sd": 0.03673749386562701,
+   "away_sd": null,
    "ci_sd": [
-    -0.024285276898840188,
-    0.09776026463009421
+    null,
+    null
    ],
    "band": [
-    0.6,
-    1.3
+    null,
+    null
    ],
-   "rel_mean": 1.675018028875516,
-   "cell_mean": 1.676517086509741,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
   "B1_test": {
    "verdict": "ADMISSIBLE",
-   "away_sd": 0.0191194656367595,
+   "away_sd": null,
    "ci_sd": [
-    -0.13484153192440454,
-    0.17308046319792353
+    null,
+    null
    ],
    "band": [
-    0.05,
-    0.3
+    null,
+    null
    ],
-   "rel_mean": 0.34803140435574903,
-   "cell_mean": 0.3484796809545004,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
   "D1_interactivity": {
    "verdict": "ADMISSIBLE",
-   "away_sd": -0.02014204491964014,
+   "away_sd": null,
    "ci_sd": [
-    -0.11451359475248644,
-    0.07422950491320617
+    null,
+    null
    ],
    "band": [
-    0.0,
-    0.15
+    null,
+    null
    ],
-   "rel_mean": 0.4217666491834022,
-   "cell_mean": 0.42143169800120445,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
@@ -174,33 +174,33 @@
   },
   "G4_skip": {
    "verdict": "ADMISSIBLE",
-   "away_sd": -0.44080055641381255,
+   "away_sd": null,
    "ci_sd": [
-    -0.6547362237204981,
-    -0.22686488910712702
+    null,
+    null
    ],
    "band": [
-    -0.35,
-    -0.1
+    null,
+    null
    ],
-   "rel_mean": -0.39033576779733403,
-   "cell_mean": -0.3828991977216527,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
   "IL1_d1": {
    "verdict": "ADMISSIBLE",
-   "away_sd": -0.03228503216780822,
+   "away_sd": null,
    "ci_sd": [
-    -0.13408891808000648,
-    0.06951885374439003
+    null,
+    null
    ],
    "band": [
-    0.51,
-    1.91
+    null,
+    null
    ],
-   "rel_mean": 0.26003761809170717,
-   "cell_mean": 0.2633040404017259,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
@@ -238,17 +238,17 @@
   },
   "LA_diff": {
    "verdict": "ADMISSIBLE",
-   "away_sd": -0.024881900503744264,
+   "away_sd": null,
    "ci_sd": [
-    -0.15408730856337802,
-    0.10432350755588951
+    null,
+    null
    ],
    "band": [
-    0.27,
-    0.77
+    null,
+    null
    ],
-   "rel_mean": 0.8577161140428556,
-   "cell_mean": 0.8567742089056644,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
@@ -270,65 +270,65 @@
   },
   "LC_rho": {
    "verdict": "ADMISSIBLE",
-   "away_sd": -0.007041436786075452,
+   "away_sd": null,
    "ci_sd": [
-    -0.060788211151770716,
-    0.04670533757961982
+    null,
+    null
    ],
    "band": [
-    -0.2,
-    0.2
+    null,
+    null
    ],
-   "rel_mean": 0.6540502073011362,
-   "cell_mean": 0.6538822851659719,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
   "NWa_r": {
    "verdict": "ADMISSIBLE",
-   "away_sd": 0.03012368622804842,
+   "away_sd": null,
    "ci_sd": [
-    -0.2868309065709979,
-    0.34707827902709476
+    null,
+    null
    ],
    "band": [
-    0.15,
-    0.35
+    null,
+    null
    ],
-   "rel_mean": 0.5940166153743481,
-   "cell_mean": 0.5948997080007836,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
   "P10_spurt": {
    "verdict": "ADMISSIBLE",
-   "away_sd": -0.09493378146354521,
+   "away_sd": null,
    "ci_sd": [
-    -0.42773106865450805,
-    0.23786350572741757
+    null,
+    null
    ],
    "band": [
-    0.05,
-    Infinity
+    null,
+    null
    ],
-   "rel_mean": 0.00866218310219785,
-   "cell_mean": 0.009178746326912799,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
   "P10_var_ratio": {
    "verdict": "ADMISSIBLE",
-   "away_sd": 0.01726128025149335,
+   "away_sd": null,
    "ci_sd": [
-    -0.3640853310706078,
-    0.39860789157359444
+    null,
+    null
    ],
    "band": [
-    1.15,
-    Infinity
+    null,
+    null
    ],
-   "rel_mean": 1.018452405158807,
-   "cell_mean": 1.0181632979189204,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
@@ -350,49 +350,49 @@
   },
   "P4_novice": {
    "verdict": "ADMISSIBLE",
-   "away_sd": 0.23464474383086398,
+   "away_sd": null,
    "ci_sd": [
-    -0.16662102137256216,
-    0.63591050903429
+    null,
+    null
    ],
    "band": [
-    0.2,
-    0.9
+    null,
+    null
    ],
-   "rel_mean": 0.08445131254837866,
-   "cell_mean": 0.06416775130349371,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
   "P7_level_ratio": {
    "verdict": "ADMISSIBLE",
-   "away_sd": -0.05731365003422985,
+   "away_sd": null,
    "ci_sd": [
-    -0.42121609156067163,
-    0.3065887914922119
+    null,
+    null
    ],
    "band": [
-    0.55,
-    0.85
+    null,
+    null
    ],
-   "rel_mean": 0.9600666437874317,
-   "cell_mean": 0.9595723680586893,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
   "P8_pre_gain": {
    "verdict": "ADMISSIBLE",
-   "away_sd": -0.12244079098233744,
+   "away_sd": null,
    "ci_sd": [
-    -0.407470862724104,
-    0.1625892807594291
+    null,
+    null
    ],
    "band": [
-    -0.25,
-    0.1
+    null,
+    null
    ],
-   "rel_mean": 0.223939383204107,
-   "cell_mean": 0.21805758584338117,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
@@ -414,17 +414,17 @@
   },
   "RF1_d": {
    "verdict": "ADMISSIBLE",
-   "away_sd": 0.07566113856303376,
+   "away_sd": null,
    "ci_sd": [
-    -0.10728028602497992,
-    0.25860256315104746
+    null,
+    null
    ],
    "band": [
-    0.2,
-    0.6
+    null,
+    null
    ],
-   "rel_mean": 0.08220246542089253,
-   "cell_mean": 0.07788653178637324,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
@@ -446,33 +446,33 @@
   },
   "Z1_answer_test": {
    "verdict": "ADMISSIBLE",
-   "away_sd": 0.05107067898555865,
+   "away_sd": null,
    "ci_sd": [
-    -0.38454163038275085,
-    0.4866829883538682
+    null,
+    null
    ],
    "band": [
-    -0.1,
-    -0.02
+    null,
+    null
    ],
-   "rel_mean": -0.009764076416457509,
-   "cell_mean": -0.008802504212033704,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   },
   "Z3_increase": {
    "verdict": "ADMISSIBLE",
-   "away_sd": 0.13276062438275307,
+   "away_sd": null,
    "ci_sd": [
-    -0.024990585483756236,
-    0.2905118342492624
+    null,
+    null
    ],
    "band": [
-    0.03,
-    0.15
+    null,
+    null
    ],
-   "rel_mean": 0.013388227637803412,
-   "cell_mean": 0.012976590553726063,
+   "rel_mean": null,
+   "cell_mean": null,
    "eligible": true,
    "crossed": false
   }
@@ -483,40 +483,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.06102277076446867,
-      0.06102277076446572
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.43897722923553156,
-      0.5610227707644658
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.4389772292355318,
-      1.5610227707644662
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.561022770764469,
-      -1.4389772292355347
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.9389772292355316,
-      1.061022770764466
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -525,40 +525,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.15396099756116438,
-      0.15396099756116366
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.3460390024388359,
-      0.653960997561164
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.3460390024388367,
-      1.6539609975611644
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.653960997561165,
-      -1.3460390024388373
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.846039002438836,
-      1.1539609975611642
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -567,40 +567,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.0943715498328463,
-      0.0943715498328463
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.4056284501671532,
-      0.5943715498328458
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.4056284501671545,
-      1.594371549832847
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.594371549832847,
-      -1.4056284501671545
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.9056284501671527,
-      1.0943715498328452
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -777,40 +777,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.21393566730668664,
-      0.21393566730668442
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.28606433269331283,
-      0.7139356673066839
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.2860643326933132,
-      1.7139356673066841
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.7139356673066866,
-      -1.2860643326933154
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.7860643326933124,
-      1.2139356673066835
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -819,40 +819,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.1018038859121983,
-      0.10180388591219819
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.39819611408780176,
-      0.6018038859121982
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.398196114087802,
-      1.6018038859121986
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.6018038859121986,
-      -1.398196114087802
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.8981961140878018,
-      1.1018038859121984
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -945,40 +945,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.1292054080596348,
-      0.12920540805963274
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.37079459194036385,
-      0.6292054080596314
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.3707945919403641,
-      1.6292054080596317
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.6292054080596334,
-      -1.370794591940366
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.8707945919403655,
-      1.129205408059633
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -1029,40 +1029,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.0537467743656972,
-      0.05374677436569333
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.44625322563430164,
-      0.5537467743656921
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.446253225634304,
-      1.5537467743656943
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.5537467743656985,
-      -1.446253225634308
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.946253225634303,
-      1.0537467743656932
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -1071,40 +1071,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.31695459279904753,
-      0.31695459279904514
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.18304540720095172,
-      0.8169545927990444
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.183045407200954,
-      1.8169545927990465
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.8169545927990487,
-      -1.1830454072009562
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.6830454072009507,
-      1.3169545927990436
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -1113,40 +1113,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.3327972871909628,
-      0.3327972871909628
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.16720271280903728,
-      0.8327972871909629
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.167202712809037,
-      1.8327972871909626
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.8327972871909626,
-      -1.167202712809037
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.6672027128090371,
-      1.3327972871909626
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -1155,40 +1155,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.381346611322104,
-      0.3813466113220974
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.11865338867789525,
-      0.8813466113220971
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.1186533886778938,
-      1.881346611322096
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.881346611322098,
-      -1.1186533886778969
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.6186533886778944,
-      1.3813466113220965
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -1239,40 +1239,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.4012657652034262,
-      0.40126576520342605
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.09873423479657388,
-      0.901265765203426
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.098734234796574,
-      1.901265765203426
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.901265765203426,
-      -1.098734234796574
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.5987342347965738,
-      1.401265765203426
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -1281,40 +1281,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.36390244152644713,
-      0.36390244152643636
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.13609755847355634,
-      0.8639024415264398
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.1360975584735502,
-      1.8639024415264336
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.8639024415264445,
-      -1.136097558473561
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.6360975584735468,
-      1.3639024415264303
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -1323,40 +1323,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.28503007174176664,
-      0.2850300717417664
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.21496992825823338,
-      0.7850300717417665
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.2149699282582338,
-      1.7850300717417669
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.7850300717417666,
-      -1.2149699282582334
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.7149699282582335,
-      1.2850300717417666
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -1407,40 +1407,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.18294142458801374,
-      0.18294142458801363
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.31705857541198623,
-      0.6829414245880137
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.3170585754119861,
-      1.6829414245880134
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.6829414245880134,
-      -1.3170585754119861
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.8170585754119862,
-      1.1829414245880137
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -1491,40 +1491,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.4356123093683094,
-      0.4356123093683096
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.0643876906316904,
-      0.9356123093683095
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.0643876906316905,
-      1.9356123093683097
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.9356123093683097,
-      -1.0643876906316905
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.5643876906316906,
-      1.4356123093683093
+      null,
+      null
      ],
      "expected": "beside"
     }
@@ -1533,40 +1533,40 @@
     "+0.0": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -0.1577512098665093,
-      0.1577512098665093
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+0.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      0.34224879013349085,
-      0.6577512098665095
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.5": {
      "verdict": "INADMISSIBLE",
      "ci_sd": [
-      1.342248790133491,
-      1.6577512098665097
+      null,
+      null
      ],
      "expected": "INADMISSIBLE"
     },
     "-1.5": {
      "verdict": "ADMISSIBLE",
      "ci_sd": [
-      -1.6577512098665097,
-      -1.342248790133491
+      null,
+      null
      ],
      "expected": "ADMISSIBLE"
     },
     "+1.0": {
      "verdict": "UNRESOLVED",
      "ci_sd": [
-      0.8422487901334905,
-      1.1577512098665093
+      null,
+      null
      ],
      "expected": "beside"
     }

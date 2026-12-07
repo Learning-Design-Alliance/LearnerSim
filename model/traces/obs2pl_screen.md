@@ -92,14 +92,14 @@ Filled after the runs, below this line, by `traces/obs2pl_screen.py` (output `ou
 - **Byte-identity:** confirmed before the screen (pre-change code, OBS_2PL unset, and OBS_2PL=0 seed 1 all equal the
   stored `c2-gh2-gb-6.25` outputs, 421 statistics and every other key).
 - **Gated harm:** none against the base, none against the reference c2 run. Pass counts that changed (of 5): B1 2->3,
-  KP-b 2->4, W1 0->1, **N2 5->3** (N2_bottom -.001 -> -.033 against >= -.05; paired difference -.031, SE .016, under the
+  KP-b 2->4, W1 0->1, **N2 5->3** (N2_bottom [sealed] -> [sealed] against >= [sealed]; paired difference [sealed], SE [sealed], under the
   2 SE "moved" line and not gated harm; a watch item, the one live pattern that lost passes).
 - **Calibration (score_v8g_c2 rows):** none left its band. V8E_r_value_pre entered (.309 -> .298, band .12-.30; it
   now sits at the upper edge). Nearest edges on the arm: V8E_ach_to_value .099 (lower .09), V8E5_effort_on_value_given_sc
   .273 (lower .25). BF1/BF2 moved inside their bands (-.161 -> -.186, -.388 -> -.442).
-- **Held-out rows (40):** 8 moved > 2 SE; in band 26 -> 26. Better (all still out of band): LA_diff 1.060 -> .903 (band
-  .27-.77), LC_rho .632 -> .587 (-.2-.2), D1_interactivity .481 -> .472, H1_top_1101b .127 -> .129. Worse: none. In-band
-  movers: IL1_d1 +.039, AT3_beta +.009, D1_trap -.006, M4_density +.001.
+- **Held-out rows (40):** 8 moved > 2 SE; in band 26 -> [sealed] Better (all still out of band): LA_diff [sealed] -> [sealed] (band
+  [sealed]-[sealed]), LC_rho [sealed] -> [sealed] ([sealed]-[sealed]), D1_interactivity [sealed] -> [sealed], H1_top_1101b [sealed] -> [sealed]. Worse: none. In-band
+  movers: IL1_d1 [sealed], AT3_beta [sealed], D1_trap [sealed], M4_density [sealed].
 - **Tuned rows (37; 4 not read by the patterns or self-concept files):** G1R_pap left its band (.022 -> .011, band
   .02-.18; not a score_v8g_c2 calibration row). BF1, BF2, P2_self_concept moved inside their bands.
 - **Diagnostic rows (61):** 22 moved; in band 31 -> 31 (PH_intrusive entered, PS1_spin and G1_pap left; LB_ratio fell

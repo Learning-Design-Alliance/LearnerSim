@@ -18,7 +18,7 @@ DOIs checked at api.crossref.org: 10.1145/985692.985741, 10.18608/jla.2014.11.6,
 
 ---
 
-## Row 1: `G2_partial`, band (−.55, −.09)
+## Row 1: `G2_partial`, band (−[sealed], −[sealed])
 
 **Statistic.** Year-2 maths attempts from the summer onward, so ages about 9.5–10.5. Each learner's gaming rate is
 the share of attempts logged `behav == 1`. That is the simulator's true state, with no detector or observer error.

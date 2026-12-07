@@ -26,7 +26,7 @@ match, off-population.
 
 **Checks.** The fast tier is unchanged with the switch off (identity on all 376 statistics). With it on, in the fast
 world (500 learners, seed 0), 330 of 375 statistics change and every fast target but one stays in its band at setting
-1 (`AT5_d` -.003 -> -.022, band [-.02, .15]; one seed, a small world); all stay in band at setting 2. In the
+1 (`AT5_d` [sealed] -> [sealed], band [[sealed], [sealed]]; one seed, a small world); all stay in band at setting 2. In the
 programme's own repository the switch was checked against the commit before it (the 33 targets, the known-answer
 battery and a replica of Cepeda et al. 2008's spacing design, bit for bit), and an exact check confirmed that each
 same-day success gets FSRS-6's factor and every other review the engine's result. Read there on the release base over

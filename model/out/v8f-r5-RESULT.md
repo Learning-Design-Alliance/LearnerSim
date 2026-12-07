@@ -8,7 +8,7 @@ Carried (base re-run on 32–36, deciding harnesses): AT3, AT4, AT5, B2r, C4, EE
 |---|---|---|---|
 | AT3 | 5 | 5 |  |
 | AT4 | 5 | 3 |  |
-| AT5 | 4 | 2 |  | AT5_d edge-sitting, shift toward edge +0.2 SD;
+| AT5 | 4 | 2 |  | AT5_d edge-sitting, shift toward edge [sealed] SD;
 | B2r | 5 | 5 |  |
 | C4 | 5 | 0 | **yes** |
 | EE1 | 5 | 5 |  |
@@ -19,7 +19,7 @@ Carried (base re-run on 32–36, deciding harnesses): AT3, AT4, AT5, B2r, C4, EE
 | KP-g | 5 | 5 |  |
 | LF | 5 | 5 |  |
 | N1 | 5 | 5 |  |
-| N2 | 4 | 1 |  | N2_bottom edge-sitting, shift toward edge +1.1 SD;
+| N2 | 4 | 1 |  | N2_bottom edge-sitting, shift toward edge [sealed] SD;
 | NW-h | 5 | 5 |  |
 | NW-i | 4 | 5 |  |
 | P1 | 5 | 5 |  |
@@ -47,33 +47,33 @@ Seeds 32–36. Shift: the paired mean shift toward the band edge, in base SDs (p
 
 | Pattern | Base | Edge-sitting (base) | v8f-r5 | v8f-r5 shift (SD) | v8f-r5 verdict | v8e5-null-r5h | v8e5-null-r5h shift (SD) | v8e5-null-r5h verdict |
 |---|---|---|---|---|---|---|---|---|
-| AT3 | 5/5 | — | 5/5 | AT3_beta +0.6 | ok | 5/5 | AT3_quit +0.8 | ok |
-| AT4 | 5/5 | — | 3/5 | AT4_r +1.2 | ok | 2/5 | AT4_r +1.2 | **harmed (count+other statistic)** |
-| AT5 | 4/5 | AT5_d@-0.02 | 2/5 | AT5_d +0.2 (edge) | ok | 4/5 | AT5_d -0.1 (edge) | ok |
+| AT3 | 5/5 | — | 5/5 | AT3_beta [sealed] | ok | 5/5 | AT3_quit [sealed] | ok |
+| AT4 | 5/5 | — | 3/5 | AT4_r [sealed] | ok | 2/5 | AT4_r [sealed] | **harmed (count+other statistic)** |
+| AT5 | 4/5 | AT5_d@[sealed] | 2/5 | AT5_d [sealed] (edge) | ok | 4/5 | AT5_d [sealed] (edge) | ok |
 | B2r | 5/5 | — | 5/5 | — (no banded statistic) | ok | 5/5 | — (no banded statistic) | ok |
 | C4 | 5/5 | — | 0/5 | C4S_gap +14.1 (large move: reviewer looks; report only) | harmed (count+other statistic); not credited: no veto | 0/5 | C4S_gap +13.9 (large move: reviewer looks; report only) | harmed (count+other statistic); not credited: no veto |
 | EE1 | 5/5 | — | 5/5 | EE1_top_over_bottom +6.2 (large move: reviewer looks; report only) | ok | 5/5 | EE1_top_over_bottom +5.2 (large move: reviewer looks; report only) | ok |
 | EE3 | 5/5 | — | 5/5 | — (no banded statistic) | ok | 5/5 | — (no banded statistic) | ok |
-| G2 | 5/5 | — | 4/5 | G2_partial +2.1 | ok | 4/5 | G2_partial +1.2 | ok |
+| G2 | 5/5 | — | 4/5 | G2_partial [sealed] | ok | 4/5 | G2_partial [sealed] | ok |
 | IL3 | 4/5 | — | 4/5 | — (no banded statistic) | ok | 4/5 | — (no banded statistic) | ok |
 | KP-b | 5/5 | — | 3/5 | KPbT_weak_e +2.7 | ok | 2/5 | KPbT_weak_e +2.7 | harmed (count+other statistic); not credited: no veto |
-| KP-g | 5/5 | — | 5/5 | KPg_gap -0.9 | ok | 5/5 | KPg_gap -0.7 | ok |
-| LF | 5/5 | — | 5/5 | LF_rt +0.1 | ok | 5/5 | LF_rt +0.3 | ok |
+| KP-g | 5/5 | — | 5/5 | KPg_gap [sealed] | ok | 5/5 | KPg_gap [sealed] | ok |
+| LF | 5/5 | — | 5/5 | LF_rt [sealed] | ok | 5/5 | LF_rt [sealed] | ok |
 | N1 | 5/5 | — | 5/5 | N1_low +0.3 | ok | 5/5 | N1_high +0.1 | ok |
-| N2 | 4/5 | N2_bottom@-0.05 | 1/5 | N2_bottom +1.1 (edge) | ok | 1/5 | N2_bottom +1.4 (edge) | ok |
+| N2 | 4/5 | N2_bottom@[sealed] | 1/5 | N2_bottom [sealed] (edge) | ok | 1/5 | N2_bottom [sealed] (edge) | ok |
 | NW-h | 5/5 | — | 5/5 | — (no banded statistic) | ok | 5/5 | — (no banded statistic) | ok |
 | NW-i | 4/5 | — | 5/5 | NWi_wicked -0.1 | ok | 5/5 | NWi_wicked -0.4 | ok |
-| P1 | 5/5 | — | 5/5 | P1_gain_1101b +23.5 (large move: reviewer looks; report only) | ok | 5/5 | P1_gain_1101b +25.2 (large move: reviewer looks; report only) | ok |
+| P1 | 5/5 | — | 5/5 | P1_gain_1101b [sealed] (large move: reviewer looks; report only) | ok | 5/5 | P1_gain_1101b [sealed] (large move: reviewer looks; report only) | ok |
 | P11 | 5/5 | — | 5/5 | — (no banded statistic) | ok | 5/5 | — (no banded statistic) | ok |
 | P13 | 5/5 | — | 5/5 | P13_summer_loss -18.5 (large move: reviewer looks; report only) | ok | 5/5 | P13_summer_loss -14.5 (large move: reviewer looks; report only) | ok |
-| P3 | 5/5 | — | 5/5 | P3_d10 +0.4 | ok | 5/5 | P3_d10 +1.4 | ok |
+| P3 | 5/5 | — | 5/5 | P3_d10 [sealed] | ok | 5/5 | P3_d10 [sealed] | ok |
 | P5 | 5/5 | — | 5/5 | P5_item_repeat +3.0 | ok | 5/5 | P5_item_repeat +2.6 | ok |
 | PH | 5/5 | — | 5/5 | PH_supportive -1.1 | ok | 5/5 | PH_supportive -1.7 | ok |
 | PS4 | 5/5 | — | 5/5 | — (no banded statistic) | ok | 5/5 | — (no banded statistic) | ok |
 | S1 | 5/5 | — | 5/5 | S1_harvesters -0.2 | ok | 5/5 | S1_harvesters +0.0 | ok |
-| TF | 5/5 | — | 5/5 | TF_ratio -1.1 | ok | 5/5 | TF_ratio -1.0 | ok |
-| TG | 5/5 | — | 5/5 | TG_ratio +0.3 | ok | 5/5 | TG_routine +0.0 | ok |
-| TK | 5/5 | — | 5/5 | TK_trap -0.2 | ok | 5/5 | TK_trap -0.4 | ok |
+| TF | 5/5 | — | 5/5 | TF_ratio [sealed] | ok | 5/5 | TF_ratio [sealed] | ok |
+| TG | 5/5 | — | 5/5 | TG_ratio [sealed] | ok | 5/5 | TG_routine [sealed] | ok |
+| TK | 5/5 | — | 5/5 | TK_trap [sealed] | ok | 5/5 | TK_trap [sealed] | ok |
 
 Near-null zero arms (PROCESS §10): none; compared by verdict.
 
@@ -83,17 +83,17 @@ Report-only (pooled means; not counted):
 |---|---|---|---|
 | V8E2_r_sc_pre_within | +0.719 | +0.384 | +0.420 |
 | V8E5_EV1_sc_value_r | +0.778 | +0.520 | +0.325 |
-| AT3_beta | +0.121 | +0.097 | +0.093 |
-| AT4_r | +0.087 | +0.056 | +0.054 |
-| G2_partial | -0.144 | -0.107 | -0.123 |
+| AT3_beta | [sealed] | [sealed] | [sealed] |
+| AT4_r | [sealed] | [sealed] | [sealed] |
+| G2_partial | [sealed] | [sealed] | [sealed] |
 | G3_value | -0.344 | -0.199 | -0.189 |
 | C4S_bottom | +0.359 | +0.500 | +0.493 |
 | C4S_gap | +0.260 | +0.112 | +0.115 |
-| P8_pre_gain | +0.348 | +0.009 | -0.036 |
+| P8_pre_gain | [sealed] | [sealed] | [sealed] |
 | P13_summer_loss | +0.172 | +0.237 | +0.223 |
 | P13r_loss_over_gain | +0.155 | +0.170 | +0.165 |
-| P1_gain_1101b | +0.045 | +0.028 | +0.027 |
-| N2_bottom | +0.010 | -0.057 | -0.080 |
+| P1_gain_1101b | [sealed] | [sealed] | [sealed] |
+| N2_bottom | [sealed] | [sealed] | [sealed] |
 | NWh_wicked_early | +0.011 | +0.012 | +0.010 |
 | NWh_wicked_late | -0.007 | -0.009 | -0.010 |
 | NWh_flat_late | +0.001 | +0.001 | +0.001 |

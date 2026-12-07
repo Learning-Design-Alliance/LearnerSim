@@ -20,7 +20,7 @@ The first run started about 22:05. Another session's commit, picked up the file 
 prior, alongside that session's TG_routine files.
 
 **Identity check.** The level-6 bounds need one in-memory substitution on world.py's redundancy line. So the driver
-first reran N0 on seeds 0-9 through the scratch module. It reproduced `rig1.json` exactly: P4_novice .8572, P4_expert
+first reran N0 on seeds 0-9 through the scratch module. It reproduced `rig1.json` exactly: P4_novice [sealed], P4_expert
 .0588.
 
 ## Level 5, parameter: one setting reaches, only at the band edge and at two grid ends (a form sign)
@@ -41,13 +41,13 @@ were not gridded:
 - the harness has no rich tasks.
 
 **Procedure.** The screen ran on seeds 0-4. A point went on to confirmation on seeds 0-9 if, on the screen, its
-P4_expert was at most -.05 and its P4_novice was in [.15, .95].
+P4_expert was at most [sealed] and its P4_novice was in [[sealed], [sealed]].
 
 | Screen result (seeds 0-4) | count |
 |---|---|
-| points with P4_expert <= -.05 | 4 of 74 |
-| of those, with P4_novice also in [.15, .95] | 2 |
-| points with P4_novice in [.2, .9] | 53 of 74 |
+| points with P4_expert <= [sealed] | 4 of 74 |
+| of those, with P4_novice also in [[sealed], [sealed]] | 2 |
+| points with P4_novice in [[sealed], [sealed]] | 53 of 74 |
 
 The confirmation run, on seeds 0-9 (between-seed SD in brackets):
 
@@ -61,9 +61,9 @@ hold:
 - **The only qualifying setting is an edge fit at grid ends.** It sits .006 inside the edge, against a between-seed SD of
   .084, and two of its knobs are at the ends of the grid.
 - **The knob that drives the novice effect moves the expert key the wrong way.** Averaged over the rest of the grid,
-  P4_expert rises with GAMMA_L, from .060 at 0.3 to .108, .161 and .199 at 2.4. Overload relief pays the top third too.
-- **The expert key has a floor near the null's value.** The lowest P4_expert on the whole grid is -.081, at GAMMA_L .3,
-  E_INNER 1 and threshold .6, where P4_novice is .009. That is the null's -.079, the redundancy cost alone: removing load
+  P4_expert rises with GAMMA_L, from [sealed] at [sealed] to [sealed], [sealed] and [sealed] at [sealed]. Overload relief pays the top third too.
+- **The expert key has a floor near the null's value.** The lowest P4_expert on the whole grid is [sealed], at GAMMA_L [sealed],
+  E_INNER 1 and threshold [sealed], where P4_novice is [sealed]. That is the null's [sealed], the redundancy cost alone: removing load
   takes the novice effect away with it. Only ROLE_AUTO_LOAD moves the expert key down. Its means are .003 at 0.8, .138 at
   1.0 and .255 at 1.2: classing more components as automated both removes their load and extends the redundancy
   halving to them.
@@ -102,8 +102,8 @@ maximum.
 
 | Key | value |
 |---|---|
-| P4_expert | **-.626 (.098)**, inside the band |
-| P4_novice | -.568 (.080) |
+| P4_expert | **[sealed] ([sealed])**, inside the band |
+| P4_novice | [sealed] ([sealed]) |
 | top third's gain, assisted minus not | -.172 |
 
 **The room exists.** Despite the ceiling, a gain-side cost can move the expert key well into the band. So saturation
@@ -114,8 +114,8 @@ components gain nothing when assisted.
 
 | Key | value |
 |---|---|
-| P4_expert | **-.086 (.085)**, still above -.10 |
-| P4_novice | .841 |
+| P4_expert | **[sealed] ([sealed])**, still above [sealed] |
+| P4_novice | [sealed] |
 | top third's gain, assisted minus not | -.083 |
 
 The prior "B1 at or below -.10" (.30) came out no.
@@ -154,8 +154,8 @@ target constrains it.
 - *Why it can reach.* B0 (the cost at its maximum: no assisted gain at all) gives -.626, and B1 shows the step version cannot reach.
 - *Rig-1 test.* RHO in {.25, .5, .75, 1.0}, seeds 0-9.
 - *Pre-stated reading.*
-  - Supports the form: some RHO with P4_novice in [.2, .9] and P4_expert in [-.8, -.1], both at least one SD inside.
-  - Refutes it: P4_novice drops below .2 before P4_expert reaches -.1 at every RHO. That would mean the cost is not
+  - Supports the form: some RHO with P4_novice in [[sealed], [sealed]] and P4_expert in [[sealed], [sealed]], both at least one SD inside.
+  - Refutes it: P4_novice drops below [sealed] before P4_expert reaches [sealed] at every RHO. That would mean the cost is not
     selective enough by prior knowledge.
   - Null: RHO = 0 with GAMMA_L = 0 should read near 0 on both keys.
 
@@ -196,7 +196,7 @@ check whether any P4 target can.
 about 450 block runs, about 9 core-minutes; screens only; rules and priors in
 out/ledger/prior-cogload-triage-1106.json, committed before any run):*
 - *Level 5: of 74 settings of cognitive-load's own constants, one qualifies, at the band edge and at two grid ends:
-  GAMMA_L 1.2, E_INNER 1, threshold .6, P4_expert -.106 (SD .084), P4_novice .354. GAMMA_L moves the expert key the
+  GAMMA_L [sealed], E_INNER 1, threshold [sealed], P4_expert [sealed] (SD [sealed]), P4_novice [sealed]. GAMMA_L moves the expert key the
   wrong way. The miss is a form miss, not a constant, and no constant is changed.*
 - *Level 6: the composite response saturates near .68 accuracy, but that is not the cause. Zeroing assisted gain
   reaches -.626, while zeroing the redundancy multiplier reaches only -.086. The binding defect is the form: assistance

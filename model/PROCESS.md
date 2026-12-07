@@ -317,8 +317,8 @@ Start from `reviews/TEMPLATE-registration.md`. The registration states:
   stands in for a GO. The rule lives in `score.py` (`SEQ_STOP_SD`, `seq_state`, `go_cli`); `--replay [--job <name>]`
   applies it to a finished pass, with history taken from base runs written before the job. Replayed on the logged
   stage-A outputs of 4-5 Nov under: both passes still stop after 2 of 5 seeds, now on the exact counted rule
-  (v8h: AT4_r and P8_pre_post out on both seeds, 1.40 of 2.28 core-hours; flight 1: IAFM_delta_positive and
-  P8_pre_post_dis, 0.73 of 2.04); the SD stop alone fires after 3 (1.77 and 1.13 core-hours). The pre-check would have
+  (v8h: AT4_r and P8_pre_post out on both seeds, [sealed] of [sealed] core-hours; flight 1: IAFM_delta_positive and
+  P8_pre_post_dis, [sealed] of [sealed]); the SD stop alone fires after 3 ([sealed] and [sealed] core-hours). The pre-check would have
   skipped neither (every gated row is reachable, and the IAFM rows have no cone yet). Why: on 2 seeds v8h's
   V8E_ach_to_value read 27 own-seed SDs outside its band (SD .001) and ended inside on 5. The thresholds (3 and 5 SDs,
   3 seeds, 10 historical seeds) are calibration (PLAYBOOK §11.3).

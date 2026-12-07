@@ -86,8 +86,8 @@ list, a confirmation means the block cannot move any live statistic of the model
 ### Rule 1: the rig-1 verdict (seeds 0-2, N = 1,500; report-only by PLAYBOOK 4.4)
 
 Deciding rules: patterns.py's own M1, M2 and M3 pattern rules (M1: gain_mid above gain_low and gain_high, and
-M1_switch_rw, M1_asymmetry, M1_neither_gain inside their bands; M2: M2_ratio inside [0.6, 1.6]; M3: M3_pairs,
-M3_wrong_hub, M3_right_hub inside theirs) on seed means over 0-2. Checks: (1) `identity` reproduces the live harness on
+M1_switch_rw, M1_asymmetry, M1_neither_gain inside their bands; M2: M2_ratio inside [[sealed], [sealed]]; M3: M3_pairs,
+M3_wrong_hub, M3_right_hub inside theirs) on seed means over 0-[sealed] Checks: (1) `identity` reproduces the live harness on
 every seed; (2) `perturbed` is detected on every seed; (3) the block alone (`identity`) passes all three patterns; (4)
 the null world fails at least one.
 

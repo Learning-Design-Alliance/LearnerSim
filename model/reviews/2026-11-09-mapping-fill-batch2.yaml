@@ -1,4 +1,4 @@
-header: 'Mapping fill, batch 2 (LF_rt second source, LA_r, G4_skip, AT5_d, H1_bottom_1101b / H1_top_1101b), 2026-11-09.
+header: 'Mapping fill, batch 2 (LF_rt second source, LA_r, G4_skip, AT5_d, H1_bottom_1101b / H1_top_1101b), 2026-11-sealed
 
           Source side only, from the full texts David uploaded (read in place, not copied into the repository). Blind:
           no
@@ -38,8 +38,8 @@ blocks:
   field: estimand.reliability
   value: >-
     unspecified: not reported in source: checked both Method and Results sections (pp. 297-305) and the General
-    Discussion. Only model fit (overall r2 = .94 for the instance-theory fit to Exp. 1 RTs and SDs) and per-participant
-    power-function rate estimates (RT M = -.505, SD M = -.435) are given; no reliability of RTs or of learning-rate
+    Discussion. Only model fit (overall r2 = sealed for the instance-theory fit to Exp. 1 RTs and SDs) and per-participant
+    power-function rate estimates (RT M = sealed, SD M = sealed) are given; no reliability of RTs or of learning-rate
     estimates
   locator: pp. 298-299
   read_level: FULL
@@ -50,11 +50,11 @@ blocks:
   field: latency_after_accuracy_high
   value: >-
     Accuracy was already high and the latency fall continued, but not as one power law. Exp. 1 (pound arithmetic)
-    error rates .109, .065, .055, .029, .019 in sessions 1-5 while RTs kept falling; Exp. 2 (alphabet arithmetic)
-    error rates .042-.099 with no reliable session effect (F(3, 20) = .48, p = .699). The abstract: 'The power law
+    error rates sealed, sealed, sealed, sealed, sealed in sessions 1-5 while RTs kept falling; Exp. 2 (alphabet arithmetic)
+    error rates sealed-sealed with no reliable session effect (F(3, 20) = sealed, p = sealed). The abstract: 'The power law
     of practice did not hold in the overall data for either the mean or the standard deviation of response latency,
     but it did hold within each strategy (algorithm or retrieval).' The bend is a strategy shift: 'By about Block
-    60, retrieval was the reported strategy on nearly all trials'; for 41% of items (90 of 216) the shift was a
+    60, retrieval was the reported strategy on nearly all trials'; for sealed of items (90 of 216) the shift was a
     step function. Instance-theory power fits 'substantially overestimate the actual values (by a full second or
     more)' early in practice
   locator: abstract p. 288; Exp. 1 results p. 298 and Fig. 7; Exp. 2 results p. 303
@@ -88,8 +88,8 @@ blocks:
   value: >-
     56 correlations from 29 studies (1925-1998), N = 16,867 (19 to 3,217 per study): primary education 11, secondary
     25, post-secondary 18, adult or professional 2 (Table 2). All primary-level correlations were language arts
-    and stem-equivalent or essay-type. Age had no significant effect: WLS random-effects regression B = 0.191, SE
-    0.116, t = 1.649, p = .105 (Table 7); per-age-level mean correlations are not printed
+    and stem-equivalent or essay-type. Age had no significant effect: WLS random-effects regression B = sealed, SE
+    sealed, t = sealed, p = sealed (Table 7); per-age-level mean correlations are not printed
   locator: p. 171 and Table 2 p. 172; Table 7 p. 179; text pp. 177-178
   read_level: FULL
   written_by: 'agent:blind mapping filler (branch a working branch)'
@@ -102,7 +102,7 @@ blocks:
     Considerations (pp. 174-175), Results (pp. 177-179). The time between MC and CR administrations was not coded;
     it is listed among characteristics 'that cannot be fixed in this synthesis' ('(f) the length of time between
     testing', p. 175). Narrative review only: forms given the same day gave corrected correlations at unity; Hurlbut
-    (1954) gave stem-equivalent forms 1 week apart (corrected r 0.78 and ...) (p. 167)
+    (1954) gave stem-equivalent forms 1 week apart (corrected r sealed and ...) (p. 167)
   locator: pp. 166-168, 173, 175
   read_level: FULL
   written_by: 'agent:blind mapping filler (branch a working branch)'
@@ -114,8 +114,8 @@ blocks:
     Internal consistency, per study, each format separately: r = r_o / (sqrt(r_xx) sqrt(r_yy)). Reliability types
     across the 56 correlations: coefficient alpha 13, KR-20 23, split-half 7, ANOVA 3, type not reported 2, reliabilities
     not reported 8 (imputed as an average given item format, test size and subject matter). Median MC reliability
-    .82 (M .79), CR .77 (M .76) (Table 4). Corrected values above 1.0 (five, 1.01-1.21, four of them stem-equivalent)
-    were truncated to 0.99
+    sealed (M sealed), CR sealed (M sealed) (Table 4). Corrected values above sealed (five, sealed-sealed, four of them stem-equivalent)
+    were truncated to sealed
   locator: p. 173; Table 2 p. 172; Table 4 p. 173; p. 174
   read_level: FULL
   written_by: 'agent:blind mapping filler (branch a working branch)'
@@ -124,11 +124,11 @@ blocks:
 - key: LA_r
   field: stem_equivalent_disattenuated_r
   value: >-
-    Random effects, stem equivalent (k = 21): M = 0.948, 95% CI [0.907, 0.971] in Table 6 (p. 178) and in the Discussion
-    (p. 179); the Results text on p. 177 prints the same mean with CI (0.913, 0.969), which disagrees with the table.
-    Fixed effects stem equivalent mean 0.92 (p. 177). Comparators (Table 6): not stem equivalent 0.860 [0.815, 0.894],
-    k = 35; overall random effects 0.902 [0.868, 0.928], SE 0.082 (Table 5); uncorrected fixed effects 0.670 [0.661,
-    0.678]
+    Random effects, stem equivalent (k = 21): M = sealed, sealed CI [sealed, sealed] in Table 6 (p. 178) and in the Discussion
+    (p. 179); the Results text on p. 177 prints the same mean with CI (sealed, sealed), which disagrees with the table.
+    Fixed effects stem equivalent mean sealed (p. 177). Comparators (Table 6): not stem equivalent sealed [sealed, sealed],
+    k = 35; overall random effects sealed [sealed, sealed], SE sealed (Table 5); uncorrected fixed effects sealed [sealed,
+    sealed]
   locator: Table 6 p. 178; Table 5 p. 178; text pp. 177, 179
   read_level: FULL
   written_by: 'agent:blind mapping filler (branch a working branch)'
@@ -137,13 +137,13 @@ blocks:
 - key: LA_r
   field: harness_mismatch_reliability (source side)
   value: >-
-    The 0.948 is a true-score (disattenuated) correlation between MC and CR scores of whole tests, corrected with
+    The sealed is a true-score (disattenuated) correlation between MC and CR scores of whole tests, corrected with
     internal-consistency reliabilities that omit occasion error. The source warns that this can overcorrect 'when
     there is a time period of a couple weeks or more between administrations ... so that error of measurement due
     to time and change in test form are not included in the estimated reliability' and that correlated errors in
     stem-equivalent forms violate the correction's assumptions (p. 173). Observed (uncorrected) correlations: median
-    0.69, M 0.66 (Table 4); fixed-effects uncorrected mean 0.670. A harness that compares observed scores should
-    be read against about 0.67, not 0.95
+    sealed, M sealed (Table 4); fixed-effects uncorrected mean sealed. A harness that compares observed scores should
+    be read against about sealed, not sealed
   locator: pp. 173, 177; Tables 4-5
   read_level: FULL
   written_by: 'agent:blind mapping filler (branch a working branch)'
@@ -164,11 +164,11 @@ blocks:
   field: estimand.reliability
   value: >-
     Cronbach's alpha of the self-handicapping scale, used as a continuous moderator in a WLS meta-regression: unstandardized
-    b = -0.67, z = -3.0, p < .01 (higher reliability, more negative r). The range or mean of the alphas is not printed
+    b = sealed, z = sealed, p < sealed (higher reliability, more negative r). The range or mean of the alphas is not printed
     in what was read (Table 1 lists N, school type, gender, questionnaire, achievement indicator only). In the multiple
     meta-regression with school type and questionnaire (k = 36), reliability did not retain significance; school
-    type b = -0.09 and questionnaire b = -0.17 did. No reliability of the achievement measures is given. Coding
-    reliability: kappa .68-1.00 (school type .68)
+    type b = sealed and questionnaire b = sealed did. No reliability of the achievement measures is given. Coding
+    reliability: kappa sealed-sealed (school type sealed)
   locator: >-
     Method p. 5 ('Reliability of the Self-Handicapping Scale'); Results p. 9; multiple regression p. 10; Table 2
   read_level: FULL
@@ -180,7 +180,7 @@ blocks:
   value: >-
     Both cross-sectional and longitudinal: 'Due to the small number of longitudinal studies, however, we had to
     base the present meta-analysis on both longitudinal and cross-sectional studies.' Time moderator (Table 3):
-    concurrent k = 35, r = -.23 [-.26, -.20]; prospective k = 12, r = -.19 [-.25, -.13]; Q_B = 1.91, n.s. Lags of
+    concurrent k = 35, r = sealed [sealed, sealed]; prospective k = 12, r = sealed [sealed, sealed]; Q_B = sealed, n.s. Lags of
     the prospective studies are not printed
   locator: pp. 4-5; Table 3 pp. 10-11
   read_level: FULL
@@ -190,10 +190,10 @@ blocks:
 - key: G4_skip
   field: estimand.observed_or_latent
   value: >-
-    observed: r = -.23 is a random-effects (REML) mean of Fisher-z correlations converted back to r; it is NOT corrected
+    observed: r = sealed is a random-effects (REML) mean of Fisher-z correlations converted back to r; it is NOT corrected
     for attenuation (no correction is described anywhere; reliability enters only as a moderator). Two outliers
-    were winsorized to 2 SD. Overall: r = -.23, 95% CI [-.25, -.20], p < .001, range -.46 to .02, k = 49, N = 25,550;
-    Q = 156.50, I2 = 70.32%
+    were winsorized to 2 SD. Overall: r = sealed, sealed CI [sealed, sealed], p < sealed, range sealed to sealed, k = 49, N = 25,550;
+    Q = sealed, I2 = sealed
   locator: Effect Size Calculation p. 6-7; Results p. 8
   read_level: FULL
   written_by: 'agent:blind mapping filler (branch a working branch)'
@@ -202,9 +202,9 @@ blocks:
 - key: G4_skip
   field: per_school_level
   value: >-
-    Table 3 (k, r, SE, 95% CI): elementary 6, -.29, .03, [-.35, -.23]; middle school 4, -.34, .04, [-.41, -.25];
-    high school 12, -.23, .02, [-.26, -.18]; university 25, -.18, .02, [-.21, -.14]; Q_B = 18.83, p < .01. University
-    students were 51% of participants
+    Table 3 (k, r, SE, sealed CI): elementary 6, sealed, sealed, [sealed, sealed]; middle school 4, sealed, sealed, [sealed, sealed];
+    high school 12, sealed, sealed, [sealed, sealed]; university 25, sealed, sealed, [sealed, sealed]; Q_B = sealed, p < sealed. University
+    students were sealed of participants
   locator: Table 3 pp. 10-11; text p. 8-9
   read_level: FULL
   written_by: 'agent:blind mapping filler (branch a working branch)'
@@ -213,11 +213,11 @@ blocks:
 - key: G4_skip
   field: harness_mismatch_observed_or_latent (source side)
   value: >-
-    The source's -.23 is an observed correlation between a self-report self-handicapping scale and achievement (GPA,
+    The source's sealed is an observed correlation between a self-report self-handicapping scale and achievement (GPA,
     test score, exam grade, report-card grade), uncorrected for the unreliability of either. The source's own moderator
-    shows that less reliable scales give weaker correlations (b = -0.67). A harness that scores a latent (error-free)
-    skip/handicap propensity against latent achievement should expect a larger magnitude than -.23; one that scores
-    observed noisy indicators should match -.23 only if its reliabilities are about those of the field's scales,
+    shows that less reliable scales give weaker correlations (b = sealed). A harness that scores a latent (error-free)
+    skip/handicap propensity against latent achievement should expect a larger magnitude than sealed; one that scores
+    observed noisy indicators should match sealed only if its reliabilities are about those of the field's scales,
     which the source does not print
   locator: pp. 5, 9; Table 3
   read_level: FULL
@@ -240,9 +240,9 @@ blocks:
   value: >-
     Not used for correction: 'We did not correct individual effect sizes for the attenuating effect of measurement
     error ... because very few studies in the meta-analysis reported a reliability estimate for mind-set. However,
-    measures of mind-set have typically been found to have acceptable reliability greater than .80 (see, e.g., Dweck
-    et al., 1995). If we assume reliability of .80, the meta-analytic average correlation ... is r = .12, 95% CI
-    = [.09, .14]' (vs uncorrected r = .10 [.08, .13]). The .80 correction is applied to mind-set only, as a sensitivity
+    measures of mind-set have typically been found to have acceptable reliability greater than sealed (see, e.g., Dweck
+    et al., 1995). If we assume reliability of sealed, the meta-analytic average correlation ... is r = sealed, sealed CI
+    = [sealed, sealed]' (vs uncorrected r = sealed [sealed, sealed]). The sealed correction is applied to mind-set only, as a sensitivity
     figure
   locator: Meta-Analysis 1 results p. 554
   read_level: FULL
@@ -254,7 +254,7 @@ blocks:
   value: >-
     unspecified: not reported in source: checked both Method sections (achievement measures coded as test, exam,
     course grade, GPA; pp. 551, 562) and both Results sections (pp. 554-557, 565-567). No reliability of achievement
-    outcomes is reported or assumed; the .80 assumption covers mind-set only
+    outcomes is reported or assumed; the sealed assumption covers mind-set only
   locator: pp. 551, 554, 562, 565
   read_level: FULL
   written_by: 'agent:blind mapping filler (branch a working branch)'
@@ -263,11 +263,11 @@ blocks:
 - key: AT5_d
   field: age_moderator_MA1 (correlational)
   value: >-
-    Developmental stage: children (primary) r = .19, 95% CI [.16, .23]; adolescents (middle, junior high, high school)
-    r = .15 [.12, .18]; adults (postsecondary etc.) r = .02 [-.005, .05], p = .110; Q(2) = 72.84; 8 mixed-age effect
+    Developmental stage: children (primary) r = sealed, sealed CI [sealed, sealed]; adolescents (middle, junior high, high school)
+    r = sealed [sealed, sealed]; adults (postsecondary etc.) r = sealed [sealed, sealed], p = sealed; Q(2) = sealed; 8 mixed-age effect
     sizes excluded. k (N) per stage, Table 1: children 50 (8,118), adolescents 126 (332,240), adults 89 (21,673).
-    Adults differ from both other groups; children vs adolescents Q(1) = 3.47, p = .063. Overall MA1 r = .10 [.08,
-    .13], k = 273, N = 365,915
+    Adults differ from both other groups; children vs adolescents Q(1) = sealed, p = sealed. Overall MA1 r = sealed [sealed,
+    sealed], k = 273, N = 365,915
   locator: p. 554; Table 1 p. 553
   read_level: FULL
   written_by: 'agent:blind mapping filler (branch a working branch)'
@@ -276,10 +276,10 @@ blocks:
 - key: AT5_d
   field: age_moderator_MA2 (interventions)
   value: >-
-    Developmental stage not significant, Q(1) < 0.01, p = .999: adolescents d = 0.08, 95% CI [-0.01, 0.17], p =
-    .090; adults d = 0.08 [-0.02, 0.17], p = .123; children not analysed (only 2 effect sizes; Table 2: children
-    k = 2, N = 181; adolescents 27, 48,991; adults 13, 7,871). Overall MA2 d = 0.08 [0.02, 0.14], p = .010, k =
-    43
+    Developmental stage not significant, Q(1) < sealed, p = sealed: adolescents d = sealed, sealed CI [sealed, sealed], p =
+    sealed; adults d = sealed [sealed, sealed], p = sealed; children not analysed (only 2 effect sizes; Table 2: children
+    k = 2, N = 181; adolescents 27, 48,991; adults 13, 7,871). Overall MA2 d = sealed [sealed, sealed], p = sealed, k =
+    sealed
   locator: p. 565; Table 2 p. 563
   read_level: FULL
   written_by: 'agent:blind mapping filler (branch a working branch)'
@@ -332,11 +332,11 @@ blocks:
 - key: H1_bottom_1101b
   field: help_rate_low_group
   value: >-
-    P(help after an error), Low group 0.11 vs High 0.27, P < 0.02. The comparison 'excludes those learners in the
+    P(help after an error), Low group sealed vs High sealed, P < sealed. The comparison 'excludes those learners in the
     High group who made no errors or who self-corrected all but the odd one (11 in total)'. Low group made on average
-    16 errors (High 8); self-correction after error 0.33 (High 0.59, P < 0.01); success after help 0.60 (High 0.62,
+    16 errors (High 8); self-correction after error sealed (High sealed, P < sealed); success after help sealed (High sealed,
     n.s.)
-  locator: section 3.6, p. 162 (text; no table)
+  locator: section sealed, p. 162 (text; no table)
   read_level: FULL
   written_by: 'agent:blind mapping filler (branch a working branch)'
   written_at: '2026-11-09T21:42:51Z'
@@ -344,10 +344,10 @@ blocks:
 - key: H1_top_1101b
   field: help_rate_high_group
   value: >-
-    P(help after an error), High group 0.27 vs Low 0.11, P < 0.02, computed after excluding 11 High-group learners
+    P(help after an error), High group sealed vs Low sealed, P < sealed, computed after excluding 11 High-group learners
     with no errors or almost all errors self-corrected (so about 11 of 22 High learners contribute). High group:
-    8 errors on average, self-correction 0.59, success after help 0.62
-  locator: section 3.6, p. 162 (text; no table)
+    8 errors on average, self-correction sealed, success after help sealed
+  locator: section sealed, p. 162 (text; no table)
   read_level: FULL
   written_by: 'agent:blind mapping filler (branch a working branch)'
   written_at: '2026-11-09T21:42:51Z'
@@ -360,21 +360,21 @@ notes:
     show the same kind of discontinuity. A band on a single power-law exponent would therefore be mis-specified
     for tasks with a strategy shift; no child data, no reliability.
   LA_r: >-
-    The printed stem-equivalent CI differs between the Results text (0.913, 0.969) and Table 6 / Discussion (0.907,
-    0.971); the table and the Discussion agree, so [0.907, 0.971] is the better-supported reading. The 0.948 is
+    The printed stem-equivalent CI differs between the Results text (sealed, sealed) and Table 6 / Discussion (sealed,
+    sealed); the table and the Discussion agree, so [sealed, sealed] is the better-supported reading. The sealed is
     disattenuated with internal-consistency reliabilities and may be inflated where formats were given on different
-    occasions; five corrected values exceeded 1 and were truncated. Observed correlations are about 0.67. Age is
+    occasions; five corrected values exceeded 1 and were truncated. Observed correlations are about sealed. Age is
     not a significant moderator, but primary-level evidence is 11 correlations, all language arts.
   G4_skip: >-
-    -.23 is observed and uncorrected, pooled over cross-sectional (k = 35) and prospective (k = 12) designs; the
-    prospective mean is -.19 [-.25, -.13]. The school-level values run elementary -.29, middle -.34, high -.23,
-    university -.18; a band for school-age learners drawn from the pooled -.23 would understate the younger-group
+    sealed is observed and uncorrected, pooled over cross-sectional (k = 35) and prospective (k = 12) designs; the
+    prospective mean is sealed [sealed, sealed]. The school-level values run elementary sealed, middle sealed, high sealed,
+    university sealed; a band for school-age learners drawn from the pooled sealed would understate the younger-group
     magnitude. The file is the Online First version; page numbers differ from the issue.
   AT5_d: >-
-    The .80 reliability is an assumption about mind-set measures, cited to Dweck et al. (1995), not an estimate
-    from the included studies; achievement reliability is never addressed. For children, MA1 gives r = .19 [.16,
-    .23] (k = 50) but MA2 has only 2 child effect sizes and no estimate; the intervention effect for adolescents
-    and adults alike is d = 0.08 with CIs including 0.
+    The sealed reliability is an assumption about mind-set measures, cited to Dweck et al. (1995), not an estimate
+    from the included studies; achievement reliability is never addressed. For children, MA1 gives r = sealed [sealed,
+    sealed] (k = 50) but MA2 has only 2 child effect sizes and no estimate; the intervention effect for adolescents
+    and adults alike is d = sealed with CIs including sealed
   H1_bottom_1101b / H1_top_1101b: >-
     The help-after-error rates (Low .11, High .27) come from one text sentence with no table, no SDs, and an n that
     drops by 11 in the High group; P < 0.02 on two small groups (about 20 vs 11). No reliability for the pre-test

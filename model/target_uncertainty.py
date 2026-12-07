@@ -48,33 +48,34 @@ OUT_JSON = HERE / "out" / "target-uncertainty.json"
 OUT_MD = HERE / "out" / "audit" / "target-uncertainty.md"
 Z95 = 1.959964
 CUT = 3.0  # section 7.3: the largest implausibility, a cut of 3 per target
-# 7.1.1: to investigate, not admitted. AT4_r left on 12 Nov: its band [.16, .23] is withdrawn and sign band
+# 7.1.1: to investigate, not admitted. AT4_r left on 12 Nov: its band [[sealed], [sealed]] is withdrawn and sign band
 # restored, so it has no interval form (out/audit/at4r-miss-audit-2026-11-12.md).
 CORE_CANDIDATES = ("P8_pre_post", "P1_gain_1101b", "G4_skip", "NWa_r")
 # Decisions that return a target to a sign band: no staged band (band_task or age match) replaces the live sign band of
 # these keys (staged_block). Every one-sided entry of targets.STAGED_AUDIT_AT4P8 must be listed here (--check).
-SIGN_BAND_DECISIONS = {
+import sealed_bands as _SB  # held-out bands are read from a private file (D0068)
+SIGN_BAND_DECISIONS = _SB.restore("model/target_uncertainty.py:SIGN_BAND_DECISIONS", {
     "AT4_r": "(4 Nov; targets.STAGED_AUDIT_AT4P8, sign band (0, inf), fit-only, not counted) restored by "
-             "(12 Nov): Sisk 2018's children [.16, .23] is a cross-sectional level r; the simulator accumulates forward "
+             "(12 Nov): Sisk 2018's children [N, N] is a cross-sectional level r; the simulator accumulates forward "
              "for two years from a mindset independent of attainment",
-}
+})
 
 # Age transport (out/audit/age-transport-default-2026-11-10.md, rule 1.1-1.7 and amendment 1A). Each qualifying pair is a
 # pooled estimate and its age-match step-1 stratum, both printed by one source (or a sibling: its supplement), same
 # metric. (source, key the record belongs to, family, pooled, on-age stratum, locator). Fixed once; not refitted.
 TRANSPORT_PAIRS = (
-    ("Mezulis et al. 2004", "AT1_d", "d", 0.96, 1.27,
+    ("Mezulis et al. 2004", "AT1_d", "d", _SB.lit("model/target_uncertainty.py@67-1"), _SB.lit("model/target_uncertainty.py@67-2"),
      "pooled p. 721 (k 503); 8-11 years Table 3 p. 731 (k 111); reviews/2026-11-09-age-match-a.yaml"),
-    ("Tetzlaff et al. 2025", "P4_novice", "d", 0.505, -0.29,
+    ("Tetzlaff et al. 2025", "P4_novice", "d", _SB.lit("model/target_uncertainty.py@69-3"), _SB.lit("model/target_uncertainty.py@69-5"),
      "pooled abstract; Table 1 primary education, low prior knowledge (j 2, k 4); reviews/2026-11-10-ladder-search.yaml"),
-    ("Tetzlaff et al. 2025", "P4_expert", "d", -0.428, -0.26,
+    ("Tetzlaff et al. 2025", "P4_expert", "d", _SB.lit("model/target_uncertainty.py@71-6"), _SB.lit("model/target_uncertainty.py@71-7"),
      "pooled abstract / Table 1 (k 88); Table 1 primary education, high prior knowledge (j 2, k 4); "
      "reviews/2026-11-09-age-match-b.yaml"),
-    ("Schwinger et al. 2014", "G4_skip", "r", -0.23, -0.29,
+    ("Schwinger et al. 2014", "G4_skip", "r", _SB.lit("model/target_uncertainty.py@74-8"), _SB.lit("model/target_uncertainty.py@74-9"),
      "pooled abstract (k 49); Table 3 elementary school (k 6); reviews/2026-11-09-age-match-a.yaml"),
-    ("Fritz et al. 2023", "G4_map", "r", -0.169, -0.019,
+    ("Fritz et al. 2023", "G4_map", "r", _SB.lit("model/target_uncertainty.py@76-10"), _SB.lit("model/target_uncertainty.py@76-11"),
      "Table 4 mastery-approach (k 24 studies); Table 5 primary (2 effects); reviews/2026-11-09-age-match-b.yaml"),
-    ("Simonsmeier et al. 2022", "P8_pre_gain", "r", -0.059, 0.091,
+    ("Simonsmeier et al. 2022", "P8_pre_gain", "r", _SB.lit("model/target_uncertainty.py@78-12"), _SB.lit("model/target_uncertainty.py@78-4"),
      "rNG pooled Table 2 (69 studies); Supplementary Table S1 primary education rNG (j 19); "
      "reviews/2026-11-10-ladder-search.yaml"),
     ("Fang et al. 2018", "BF1_context", "r", -0.28, -0.21,

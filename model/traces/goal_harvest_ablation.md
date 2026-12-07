@@ -81,9 +81,9 @@ base, against the base or the reference c2 run.
 
 What the term carries (A0 / A1, diff, SE):
 
-- **G4_map** -.133 -> -.025 (+.107, .010) / -.138 -> -.021 (+.117, .008): leaves its band (which withdraws).
-  B0 (mastery and performance parts only) takes it to -.046, so the MAP/PAP part carries G4_map.
-- **G4_wa** +.112 -> +.009 (-.103, .004) / +.113 -> +.005 (-.108, .005): leaves its band. In B0 it stays at +.098
+- **G4_map** [sealed] -> [sealed] ([sealed], [sealed]) / [sealed] -> [sealed] ([sealed], [sealed]): leaves its band (which withdraws).
+  B0 (mastery and performance parts only) takes it to [sealed], so the MAP/PAP part carries G4_map.
+- **G4_wa** [sealed] -> [sealed] ([sealed], [sealed]) / [sealed] -> [sealed] ([sealed], [sealed]): leaves its band. In B0 it stays at +.098
   (in band), so the work-avoidance part carries G4_wa. This is the one held-out row the full ablation costs, and it
   is the WA coefficient, not the mastery/performance one is about.
 - **Harvesting** share .0073 -> .0066 (-10%, 2 SE moved) and S1_harvesters .024 -> .020 / .026 -> .019 (in band):
@@ -92,13 +92,13 @@ What the term carries (A0 / A1, diff, SE):
   2 SE in opposite directions on the two bases (out on both); G1R_pap .022 -> .013 crosses its lower edge .02 in A0
   within noise (tuned, not evidence).
 - **H1** (H1_bottom, H1_top, H1_*_1101b): every diff under .002, within 2 SE. **Help rows** (Z3, PS4, M4): within
-  2 SE. **Achievement**: P1_gain_1101b and P1_share_1101b stay in band (A1 moves +.003 and +.013, > 2 SE, in
-  band); V8E_C2_ach_controlled +.009 / +.010 (no band); AT1_d, P2_achievement within noise.
-- **Other held-out rows** that moved: A0 P10_spurt better; LC_rho (+.004) and P10_var_ratio (-.029) worse, out on
-  both; A1 N2_bottom -.033 -> -.085 leaves its band (N2 passes 3 -> 0 of 5, not a gated harm).
+  2 SE. **Achievement**: P1_gain_1101b and P1_share_1101b stay in band (A1 moves [sealed] and [sealed], > 2 SE, in
+  band); V8E_C2_ach_controlled [sealed] / [sealed] (no band); AT1_d, P2_achievement within noise.
+- **Other held-out rows** that moved: A0 P10_spurt better; LC_rho ([sealed]) and P10_var_ratio ([sealed]) worse, out on
+  both; A1 N2_bottom [sealed] -> [sealed] leaves its band (N2 passes 3 -> 0 of 5, not a gated harm).
 
 Reading: the goal -> harvesting term carries G4_map and G4_wa (the two rows that read the term's own correlation)
 and about a tenth of the harvesting rate; nothing else the question names moves outside its noise, and removing it
 harms no pattern. The no-link rival therefore costs exactly the rows that restate the term: G4_map (band withdrawn,
-) and G4_wa (held, by the WA part alone). Prior P(no harm, calibration held on both) .60: held on A0, A1 out
+) and G4_wa (held, by the WA part alone). Prior P(no harm, calibration held on both) [sealed]: held on A0, A1 out
 by an edge crossing.

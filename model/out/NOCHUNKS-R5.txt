@@ -2,9 +2,9 @@ harmed credited: []
 harmed not credited: []
 newly carried: ['AT5', 'G2', 'KP-b', 'NW-i']
   T1_events                    +2565.400 -> +0.000 (56.4 SD)
-  P10_var_events               +2489.800 -> +0.000 (56.3 SD)
-  P10_events                   +2978.600 -> +0.000 (50.2 SD)
-  P1_gain_1101b                +0.029 -> +0.024 (4.5 SD)
+  P10_var_events               [sealed] -> [sealed] ([sealed] SD) moved
+  P10_events                   [sealed] -> [sealed] ([sealed] SD) moved
+  P1_gain_1101b                [sealed] -> [sealed] ([sealed] SD) moved
   SIG_retest_r                 +0.908 -> +0.898 (3.4 SD)
   RG_rate                      +0.044 -> +0.045 (3.2 SD)
   P1_gain                      +0.027 -> +0.023 (3.0 SD)
@@ -12,6 +12,6 @@ newly carried: ['AT5', 'G2', 'KP-b', 'NW-i']
   EE1_top_over_bottom          +0.240 -> +0.268 (2.1 SD)
   RG1_bottom_share             +0.476 -> +0.444 (2.0 SD)
   P7_item_adv_3                +0.024 -> +0.026 (1.7 SD)
-  P8_pre_gain                  +0.022 -> -0.016 (1.5 SD)
+  P8_pre_gain                  [sealed] -> [sealed] ([sealed] SD)
   M4N_skew_pos                 +0.810 -> +0.763 (1.5 SD)
   SM_t                         -9.349 -> -8.461 (1.5 SD)

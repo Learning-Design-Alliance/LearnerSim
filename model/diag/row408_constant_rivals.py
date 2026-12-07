@@ -128,7 +128,7 @@ or instrument stands for the model's ages 8-11 (sensitivity S1 removes every W).
             .2620), W 0 (the band already spans conditions and both definitions, a factor of nine). Adults, cross-domain.
   SCHW      SKIP_PAV's. r(performance-avoidance, share of assigned work skipped) across learners, Fisher-z mean over the
             taught domains (row 26b's B4 readout, the latent goal), against Schwinger et al. 2022 Table 3 .272 [.231,
-            .312] (sigma .0206) with W .10 (self-handicapping, mostly self-reported and broader than skipping; G4_skip's
+            .312] (sigma .0206) with W [sealed] (self-handicapping, mostly self-reported and broader than skipping; G4_skip's
             declared mismatch): sigma .1021. S5 (beside): the goal read at the PALS reliability .74 (row 26b's beside).
   B1, B2, B3, B4, B5, B9, B6_novice, B6_reversal: the known-answer battery (Readout.ka(400), the full battery), per seed g
             by known_answers.contrast's rule (row55_release_base.per_seed_contrast), against known_answers.PUBLISHED with

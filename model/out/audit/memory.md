@@ -51,7 +51,7 @@ under the programme's private research folder was opened.
 - **Sourced?** Form: yes (H2 1.3 power law (1+bt)^−c with c = 1; H2 1.2 hyperbolic among the acceptable shapes; H2 2.1
   floor). FLOOR_FRAC .5: the floor scaling with peak is Bahrick's direction; the number has no source.
 - **Patterns:** P13 (summer loss; K15 3.5 shows the 6.5-month hyperbola gives the NWEA share without a summer
-  parameter), LA, P2, P7_level_ratio (no_forgetting +4.0 SD), LB_ratio_k (+5.5 SD).
+  parameter), LA, P2, P7_level_ratio (no_forgetting [sealed] SD), LB_ratio_k ([sealed] SD).
 - **Can its test fail?** P13 can (v7f moved it −23 SD). Nothing tests the floor's size or relearning.
 - **Class:** form **sourced**; FLOOR_FRAC **plausible-unsourced**.
 
@@ -74,7 +74,7 @@ under the programme's private research folder was opened.
   multiplies the half-life by .85. The model forgets at about a tenth of the sourced 6.5 months; P13 stays in band only
   because the floor (FLOOR_FRAC·peak) caps the loss. This is review B5's question answered: the effective half-life is
   not within H2's range, and the reason is §4.
-- **Patterns:** P8_pre_post (BETA_LAMBDA ×0.5: −.025, the largest memory mover; review §3), P13, LA.
+- **Patterns:** P8_pre_post (BETA_LAMBDA ×[sealed]: −[sealed], the largest memory mover; review §3), P13, LA.
 - **Class:** KC_HALF **sourced but applied to the wrong quantity**; BETA_LAMBDA **plausible-unsourced**.
 
 ## 3. Spacing gain: half ← min(HALF_MAX, half·(1 + SP_G2 (1 − R))), R = 1/(1 + gap/half) (world.py 1089–1091)

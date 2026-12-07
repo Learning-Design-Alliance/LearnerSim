@@ -141,7 +141,7 @@ since D0031 includes G2_heavy_ts and PS1_spin, so their detection floors are thi
 THE HELD-OUT READ (registered here; read once, on the final base, never tuned to): `heldout` reads each held-out key's
 mean over the 10 base runs (seed SE beside) against targets.current()'s band for it (P8_pre_post through its scored form
 P8_pre_post_dis, D0030); verdict per key "IN" (the mean inside the band, closed) or "OUT (<z> SE outside)"; the two keys
-added by D0031 carry their registered verdicts "G2_heavy_ts: <PASS | FAIL> (<mean> [SE <se>] against [.059, .210];
+added by D0031 carry their registered verdicts "G2_heavy_ts: <PASS | FAIL> (<mean> [SE <se>] against [[sealed], [sealed]];
 FLOOR <PASS | FAIL>)" and the same for PS1_spin against [.005, .12], a key whose floor fails reading "BELOW DETECTION
 FLOOR" beside its value; reported with the count IN of every held-out key read. Writes
 out/discrimination-v2/heldout-v4.json and .md. Placement: out/discrimination-v2/placement-v4.md.
@@ -638,6 +638,8 @@ def report_fixed(landed_runs=None):
            "z": {f"{a}|{k}": round(v, 4) for (a, k), v in z.items()},
            "moved": {a: sorted(k for k in comp if abs(z[(a, k)]) >= Z) for a in abl},
            "pinned": pinned}
+    # The held-out statistics' z are written here and must leave for the private file before a commit (D0069):
+    # tools/seal_bands.py --extract --private PATH updates its z site and writes them null; --check fails until then.
     RESULT_FIXED.write_text(json.dumps(res, indent=1, default=float) + "\n")
     print(json.dumps({k: [v["verdict"], v["fixed_arm_z"], v["t95"]] for k, v in prov.items()}))
     print(json.dumps(res["changed_vs_landed"]))

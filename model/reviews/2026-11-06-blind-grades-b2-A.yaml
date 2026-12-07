@@ -360,12 +360,12 @@ G1_map:
     clause: The G1 'map' statistic (by its name, mastery-approach goals) is positive; source and estimand not named in the record.
     grade: hazy
     band_adequacy: adequate
-    basis: "No source in the record (QUAL). Band [.05, .21] excludes zero."
+    basis: "No source in the record (QUAL). Band [sealed, sealed] excludes zero."
     read_level: RECORD-ONLY
     source_locator: none given
     blind: false
   size:
-    clause: The statistic is .05 to .21.
+    clause: The statistic is sealed to sealed.
     grade: hazy
     band_adequacy: adequate
     basis: "No source; no estimand."

@@ -9,7 +9,7 @@ under not_data in data/data-sources.json) before any switch below is built and b
 
 WHY AGAIN. adopted H2-THR's T25_4 (R188_RED 2, R188_KNOWN 1, R188_TAU .25, R188_RED_C 4) from rival run
 (diag/row188_rivals.py, diag/README.md "Rows 55/188 rivals"): LEADING, NOT CLEAR (p .32, P(top) .97), INADEQUATE AT
-P4_novice (z -2.45), its TAU and RED_C grids and the threshold, max and mean forms unsourced. Two rivals were not built
+P4_novice (z [sealed]), its TAU and RED_C grids and the threshold, max and mean forms unsourced. Two rivals were not built
 (element interactivity, the motivational account). Since then the base gained sleep form (WD_CLOCK, R401_CS
 and their constants), so every cell is run again; no record of row188_rivals.py or is reused.
 
@@ -87,7 +87,7 @@ a dated amendment committed before results are read):
   RV  A PLANTED RIVAL IS RECOVERED: for each new family F (H2-EI at EI2, H4-MOT at MOT1, H2-KS at KS16), targets set to
       that cell's per-target seed means with the POOLED sigmas; F's point posterior must be within .05 of the highest
       (a tie names the family F cannot be told from, reported).
-  RES REF's 3 x seed SE of g at most .15 for B6_novice and B6SRC_novice; REF's P4_expert seed SE at most .03.
+  RES REF's 3 x seed SE of g at most [sealed] for B6_novice and B6SRC_novice; REF's P4_expert seed SE at most [sealed].
 
 THE SCORE (diag/rival_score.py, unchanged): equal priors (1/12), paired bootstrap over seeds (2000 replicates, rng seed
 0), CLEAR = point posterior >= .5 and P(top) >= .8, ADEQUATE = no |z| > 2 at the top family's best cell.
@@ -123,11 +123,11 @@ null on motivation is not scored; P4's bands are patterns.BANDS as they stand.
 PRIORS (written before any run). On the new base T25_4 is the base, so H2-THR starts where left it; the sleep
 form changes the 7-day checks, so B6's 7-day numbers may move for every family alike. H2-EI: capacity / EI is about
 .75 for P4's top third and about .45 for its bottom third, so it charges novices relatively less than the sum does (a
-ratio about 3.9 against 2.2): P4_novice may come into band at RED_C 2-4 while P4_expert stays in; a candidate to lead.
-H4-MOT: an effort shift of about .25 at MOT_C 1 moves gains by a few per cent; likely too weak for P4_expert at .5-1,
-possibly enough at 2; it also lowers novices' assisted effort only when kbar > .5, so P4_novice keeps a benefit; middle
-of the field. H2-KS: the known state separates P4's thirds sharply (about .005 against .05), so P4_novice keeps its
-benefit, but B6's top third (frac about .3) is barely charged, so B6's reversal weakens; P4_expert needs RED_C 16-32.
+ratio about [sealed] against [sealed]): P4_novice may come into band at RED_C 2-4 while P4_expert stays in; a candidate to lead.
+H4-MOT: an effort shift of about [sealed] at MOT_C 1 moves gains by a few per cent; likely too weak for P4_expert at [sealed]-1,
+possibly enough at 2; it also lowers novices' assisted effort only when kbar > [sealed], so P4_novice keeps a benefit; middle
+of the field. H2-KS: the known state separates P4's thirds sharply (about [sealed] against [sealed]), so P4_novice keeps its
+benefit, but B6's top third (frac about [sealed]) is barely charged, so B6's reversal weakens; P4_expert needs RED_C 16-[sealed]
 Default proposed: H2-THR or H2-EI, LEADING, NOT CLEAR; INADEQUATE at a P4 part or at B6_reversal.
 
 PLACEMENT (s11; this container: 4 cores, 15 GB, no cgroup memory limit found at

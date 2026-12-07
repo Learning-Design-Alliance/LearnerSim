@@ -1,4 +1,4 @@
-- Staged view before -> after: only AT4_r changes: interval centre .195 sd .0179 (band [.16, .23], core-candidate) ->
+- Staged view before -> after: only AT4_r changes: interval centre [sealed] sd [sealed] (band [[sealed], [sealed]], core-candidate) ->
   direction, sign +1, edge 0 (live band [0, inf), descriptive). Live view: only AT4_r's tier changes (core-candidate ->
   descriptive). No other target's band, form or tier changes in either view (148 targets compared field by field).
 - Keys staged_block() refuses: AT4_r only (by rule 1; rules 2 and 3 would also catch it).
@@ -6,7 +6,7 @@
   also have voided three re-derived bands: M3_right_hub (live (-inf, 0), staged [-.36, -.12]; declared 'contrast
   (category)': the source's 'toward truth' hubs include inaccurate hubs on the far side), N1_low (live (-inf, .2], staged
   [0, .09]; declared 'contrast' (committed share 17-21% vs .08-.20) and 'timing_lag' (25-55 rounds vs 160 pairings)),
-  N2_bottom (live [-.05, inf), staged on-age age match [-.19, .6]; declared 'contrast': counterfactual branch vs
+  N2_bottom (live [[sealed], inf), staged on-age age match [[sealed], [sealed]]; declared 'contrast': counterfactual branch vs
   before-after natural experiment). None of these mismatches is about a level accumulated over a history versus a
   short forward run. A rule over all declared contrast or timing mismatches on all records (any band shape) would have
   touched about 75 of 148 records.
