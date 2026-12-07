@@ -2,7 +2,9 @@
 """Claim packet -> validated claims -> Open Badges 3.0 credential -> LearnCard inbox.
 
 First pass of the HCP learner-continuity demo (OLI grant). A Lazuli course (the identity and access
-management check) gives the learner a claim packet, spec `hcp-demo/claim-packet/0.1`. This script:
+management check) gives the learner a claim packet, spec `hcp-demo/claim-packet/0.1`; the v2 course
+(three skills, an AI-graded written proof, a certificate) gives spec 0.2, handled by packet_v2.py.
+This script:
 
 1. validates the packet against the rules below (claim validation, in the manner of
    model/certainty/certainty.py: every number a claim prints must be one of its own cited values);
@@ -39,6 +41,9 @@ import urllib.error
 import urllib.request
 import uuid
 from datetime import datetime, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import packet_v2  # noqa: E402  spec 0.2: several skills, AI-graded evidence, a certificate
 
 SPEC = "hcp-demo/claim-packet/0.1"
 DECLARATION_TYPES = {"issuer-attested", "model-inferred"}
@@ -83,7 +88,7 @@ def _shown(value, text: str) -> bool:
     return f"{round(float(value), decimals):.{decimals}f}" == text
 
 
-def validate(packet: dict) -> list[str]:
+def _validate_v1(packet: dict) -> list[str]:
     """Every rule broken, as plain sentences. An empty list means the packet is valid."""
     errs: list[str] = []
     if packet.get("spec") != SPEC:
@@ -172,8 +177,17 @@ def validate(packet: dict) -> list[str]:
     return errs
 
 
+def validate(packet: dict) -> list[str]:
+    """Every rule broken, as plain sentences. An empty list means the packet is valid."""
+    if packet.get("spec") == packet_v2.SPEC:
+        return packet_v2.validate(packet)
+    return _validate_v1(packet)
+
+
 def issuable(packet: dict) -> list[dict]:
     """The claims that may become credentials: issuer-attested ones, from a valid packet only."""
+    if packet.get("spec") == packet_v2.SPEC:
+        return packet_v2.issuable(packet)
     if validate(packet):
         return []
     return [c for c in packet.get("claims") or [] if c.get("declarationType") == "issuer-attested"]
@@ -191,6 +205,8 @@ def to_ob3(packet: dict, claim: dict, issuer_did: str = DEFAULT_ISSUER_DID,
     """
     if claim.get("declarationType") != "issuer-attested":
         raise ValueError(f"{claim.get('id')}: only issuer-attested claims become credentials")
+    if packet.get("spec") == packet_v2.SPEC:
+        return packet_v2.to_ob3(packet, claim, issuer_did, issuer_name, now)
     if claim not in issuable(packet):
         raise ValueError(f"{claim.get('id')}: the packet is invalid or the claim is not issuable")
     now = now or datetime.now(timezone.utc)

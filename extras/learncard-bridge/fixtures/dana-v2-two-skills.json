@@ -1,0 +1,272 @@
+{
+  "spec": "hcp-demo/claim-packet/0.2",
+  "synthetic": true,
+  "generatedAt": "2026-12-07T20:00:00.000Z",
+  "source": {
+    "platform": "lazuli",
+    "courseId": "13bdb6e8-e6f0-478b-81fc-e6177d494db4"
+  },
+  "competencies": [
+    {
+      "id": "https://osn.example/rsd/network-security-fundamentals",
+      "name": "Network security fundamentals",
+      "goalId": "netsec"
+    },
+    {
+      "id": "https://osn.example/rsd/cloud-platform-foundations",
+      "name": "Cloud platform foundations",
+      "goalId": "cloud"
+    },
+    {
+      "id": "https://osn.example/rsd/identity-and-access-management",
+      "name": "Identity and access management",
+      "goalId": "iam"
+    }
+  ],
+  "certificate": {
+    "id": "https://hcp.example/certificates/cloud-security-foundations",
+    "name": "Cloud Security Foundations",
+    "description": "Demonstrated network security fundamentals, cloud platform foundations, and identity and access management.",
+    "requires": [
+      "https://osn.example/rsd/network-security-fundamentals",
+      "https://osn.example/rsd/cloud-platform-foundations",
+      "https://osn.example/rsd/identity-and-access-management"
+    ]
+  },
+  "assessments": [
+    {
+      "id": "netsec-proof-v1",
+      "goalId": "netsec",
+      "kind": "items",
+      "itemIds": [
+        "ns-q-stateful",
+        "ns-q-defense-depth",
+        "ns-q-ids-ips",
+        "ns-q-vpn"
+      ],
+      "cutScore": 0.75,
+      "maxAttempts": 1
+    },
+    {
+      "id": "cloud-proof-v1",
+      "goalId": "cloud",
+      "kind": "items",
+      "itemIds": [
+        "cl-q-saas",
+        "cl-q-backups",
+        "cl-q-iac",
+        "cl-q-audit-log"
+      ],
+      "cutScore": 0.75,
+      "maxAttempts": 1
+    },
+    {
+      "id": "iam-access-review-v1",
+      "goalId": "iam",
+      "kind": "written",
+      "rubric": "iam-access-review@1",
+      "criteria": [
+        "offboarding",
+        "workload-identity",
+        "least-privilege"
+      ],
+      "required": [
+        "offboarding",
+        "workload-identity",
+        "least-privilege"
+      ],
+      "maxAttempts": 2
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "item",
+      "itemId": "ns-q-stateful",
+      "goalId": "netsec",
+      "assessmentId": "netsec-proof-v1",
+      "correct": true,
+      "answeredAt": "2026-12-07T19:40:00.000Z",
+      "evaluator": "key"
+    },
+    {
+      "kind": "item",
+      "itemId": "ns-q-defense-depth",
+      "goalId": "netsec",
+      "assessmentId": "netsec-proof-v1",
+      "correct": true,
+      "answeredAt": "2026-12-07T19:41:00.000Z",
+      "evaluator": "key"
+    },
+    {
+      "kind": "item",
+      "itemId": "ns-q-ids-ips",
+      "goalId": "netsec",
+      "assessmentId": "netsec-proof-v1",
+      "correct": true,
+      "answeredAt": "2026-12-07T19:42:00.000Z",
+      "evaluator": "key"
+    },
+    {
+      "kind": "item",
+      "itemId": "ns-q-vpn",
+      "goalId": "netsec",
+      "assessmentId": "netsec-proof-v1",
+      "correct": true,
+      "answeredAt": "2026-12-07T19:43:00.000Z",
+      "evaluator": "key"
+    },
+    {
+      "kind": "item",
+      "itemId": "cl-q-saas",
+      "goalId": "cloud",
+      "assessmentId": "cloud-proof-v1",
+      "correct": true,
+      "answeredAt": "2026-12-07T19:40:00.000Z",
+      "evaluator": "key"
+    },
+    {
+      "kind": "item",
+      "itemId": "cl-q-backups",
+      "goalId": "cloud",
+      "assessmentId": "cloud-proof-v1",
+      "correct": true,
+      "answeredAt": "2026-12-07T19:41:00.000Z",
+      "evaluator": "key"
+    },
+    {
+      "kind": "item",
+      "itemId": "cl-q-iac",
+      "goalId": "cloud",
+      "assessmentId": "cloud-proof-v1",
+      "correct": false,
+      "answeredAt": "2026-12-07T19:42:00.000Z",
+      "evaluator": "key"
+    },
+    {
+      "kind": "item",
+      "itemId": "cl-q-audit-log",
+      "goalId": "cloud",
+      "assessmentId": "cloud-proof-v1",
+      "correct": true,
+      "answeredAt": "2026-12-07T19:43:00.000Z",
+      "evaluator": "key"
+    },
+    {
+      "kind": "submission",
+      "evidenceId": "lazuli:submission:sub-demo-0001",
+      "goalId": "iam",
+      "assessmentId": "iam-access-review-v1",
+      "genre": "written-response",
+      "digest": "sha256:a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3a3",
+      "evaluation": {
+        "evaluator": "ai-rubric",
+        "rubric": "iam-access-review@1",
+        "criteria": [
+          {
+            "criterion": "offboarding",
+            "met": true
+          },
+          {
+            "criterion": "workload-identity",
+            "met": true
+          },
+          {
+            "criterion": "least-privilege",
+            "met": true
+          }
+        ],
+        "passed": true,
+        "replayed": false,
+        "attempt": 1,
+        "gradedAt": "2026-12-07T19:55:00.000Z"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "skill:netsec",
+      "kind": "skill",
+      "declarationType": "issuer-attested",
+      "competency": "https://osn.example/rsd/network-security-fundamentals",
+      "assessment": "netsec-proof-v1",
+      "evaluator": "key",
+      "result": {
+        "correct": 4,
+        "total": 4,
+        "score": 1,
+        "cutScore": 0.75
+      },
+      "statement": "Answered 4 of 4 proof items correctly (score 1.00; cut score 0.75).",
+      "cites": [
+        "ns-q-stateful",
+        "ns-q-defense-depth",
+        "ns-q-ids-ips",
+        "ns-q-vpn"
+      ]
+    },
+    {
+      "id": "estimate:netsec",
+      "kind": "estimate",
+      "declarationType": "model-inferred",
+      "competency": "https://osn.example/rsd/network-security-fundamentals",
+      "model": "lazuli-goal-mastery (Beta-Bernoulli)",
+      "validUntil": "2027-03-07T20:00:00.000Z",
+      "result": {
+        "pKnown": 0.86,
+        "confidence": 0.74,
+        "evidenceCount": 8
+      },
+      "band": "secure",
+      "statement": "Model estimate of mastery 0.86 from 8 observations.",
+      "cites": []
+    },
+    {
+      "id": "estimate:cloud",
+      "kind": "estimate",
+      "declarationType": "model-inferred",
+      "competency": "https://osn.example/rsd/cloud-platform-foundations",
+      "model": "lazuli-goal-mastery (Beta-Bernoulli)",
+      "validUntil": "2027-03-07T20:00:00.000Z",
+      "result": {
+        "pKnown": 0.81,
+        "confidence": 0.74,
+        "evidenceCount": 8
+      },
+      "band": "secure",
+      "statement": "Model estimate of mastery 0.81 from 8 observations.",
+      "cites": []
+    },
+    {
+      "id": "skill:iam",
+      "kind": "skill",
+      "declarationType": "issuer-attested",
+      "competency": "https://osn.example/rsd/identity-and-access-management",
+      "assessment": "iam-access-review-v1",
+      "evaluator": "ai-rubric",
+      "result": {
+        "criteriaMet": 3,
+        "criteriaTotal": 3
+      },
+      "statement": "Met 3 of 3 rubric criteria on a written access review, graded by AI against the rubric.",
+      "cites": [
+        "lazuli:submission:sub-demo-0001"
+      ]
+    },
+    {
+      "id": "estimate:iam",
+      "kind": "estimate",
+      "declarationType": "model-inferred",
+      "competency": "https://osn.example/rsd/identity-and-access-management",
+      "model": "lazuli-goal-mastery (Beta-Bernoulli)",
+      "validUntil": "2027-03-07T20:00:00.000Z",
+      "result": {
+        "pKnown": 0.83,
+        "confidence": 0.74,
+        "evidenceCount": 8
+      },
+      "band": "secure",
+      "statement": "Model estimate of mastery 0.83 from 8 observations.",
+      "cites": []
+    }
+  ]
+}

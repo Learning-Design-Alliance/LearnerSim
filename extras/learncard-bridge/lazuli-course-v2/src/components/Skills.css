@@ -1,0 +1,223 @@
+.btn-primary,
+.btn-secondary {
+  font: inherit;
+  font-weight: 600;
+  border-radius: var(--radius-btn);
+  padding: 0.55rem 1.1rem;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid var(--primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+.btn-secondary {
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--border-strong);
+}
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+.muted-note {
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+}
+.verdict {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border-left: 4px solid var(--border-strong);
+}
+.verdict.is-good {
+  border-left-color: var(--success-accent);
+}
+.verdict.is-bad {
+  border-left-color: var(--warning-accent);
+}
+
+/* Readiness gate and proof */
+.gate,
+.proof {
+  margin: 2rem 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+.proof {
+  border-color: var(--primary);
+}
+.gate h2,
+.proof h2 {
+  margin-top: 0;
+}
+
+/* Proof items */
+.pi {
+  margin: 1.25rem 0;
+}
+.pi__set {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.pi__q {
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  padding: 0;
+}
+.pi__n {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pi__opt {
+  margin: 0.4rem 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-interactive);
+}
+.pi__opt label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.pi__opt input {
+  margin-top: 0.2rem;
+  flex: none;
+}
+.pi__opt.is-correct {
+  border-color: var(--success-accent);
+  background: var(--success);
+}
+.pi__opt.is-wrong {
+  border-color: var(--warning-accent);
+  background: var(--warning);
+}
+.pi__mark {
+  margin-left: auto;
+  flex: none;
+}
+.pi__fb {
+  margin: 0.35rem 0 0 1.6rem;
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+}
+.pi__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+
+/* Written proof */
+.wp__task {
+  font-weight: 600;
+}
+.wp__case {
+  margin: 0.5rem 0 1rem;
+  padding: 0.75rem 1rem 0.75rem 2.25rem;
+  background: var(--muted);
+  border-radius: var(--radius-control);
+}
+.wp__case li {
+  margin: 0.35rem 0;
+}
+.wp__box {
+  width: 100%;
+  font: inherit;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  padding: 0.75rem;
+  background: var(--background, transparent);
+  color: inherit;
+}
+
+/* Add to LearnCard */
+.lc-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  margin: 1.25rem 0;
+}
+.lc-card,
+.lc-cert {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.lc-card h3,
+.lc-cert h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.lc-card p,
+.lc-cert p {
+  margin: 0;
+}
+.lc-card.is-proven,
+.lc-cert.is-proven {
+  border-color: var(--success-accent);
+}
+.lc-cert {
+  margin: 1rem 0 2rem;
+  border-width: 2px;
+}
+.lc-card__tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+}
+.is-proven .lc-card__tag {
+  border-color: var(--success-accent);
+  color: var(--success-foreground);
+  background: var(--success);
+}
+.cp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+.cp-json {
+  width: 100%;
+  min-height: 16rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: 0.75rem;
+  background: var(--muted);
+  color: inherit;
+}
+.path {
+  margin: 1rem 0;
+  padding-left: 1.25rem;
+}
+.path li {
+  margin: 0.4rem 0;
+}

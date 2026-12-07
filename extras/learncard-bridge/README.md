@@ -86,10 +86,45 @@ number reaches the page uncited.
 | R7 every number in a claim's `statement` is one of that claim's result values as printed | "6 of 6" written over 5-of-6 evidence |
 | `to_ob3` builds only from issuer-attested claims in a valid packet | an estimate relabelled, or passed directly, becoming a credential |
 
-`python3 -m unittest test_bridge -v` runs 22 tests: the three course-built fixtures (pass, not yet,
+`python3 -m unittest test_bridge -v` runs 23 tests: the three course-built fixtures (pass, not yet,
 incomplete) nine tampered packets, and the issuer and signer settings. The fixtures are produced by the course's own `buildPacket`
 (`node --experimental-strip-types --no-warnings fixtures/make_fixtures.mts fixtures`), so the course
 and the validator are tested against the same packet.
+
+## Version 2: three skills, an AI-graded proof, a certificate (spec 0.2)
+
+Lazuli course **HCP demo: Cloud Security Foundations (skills to LearnCard)**, course id
+`13bdb6e8-e6f0-478b-81fc-e6177d494db4`; snapshot in `lazuli-course-v2/src/`. For each skill,
+practice (retries allowed) moves Lazuli's mastery estimate. Once the goal reads secure, or all
+practice is currently correct, the proof unlocks. Network security and cloud have four
+one-attempt items each, with a cut score of 0.75. Identity and access is a written access review,
+graded by AI against a three-criterion rubric with every criterion required and two attempts.
+The last lesson lets the learner pick which proven skills to add to LearnCard. Once all three are
+proven, they can also add the **Cloud Security Foundations** certificate. The course then gives
+them the packet.
+
+`packet_v2.py` validates spec 0.2, and `bridge.py` hands 0.2 packets to it. New rules:
+- R8: a written proof needs every required criterion met, and a SHA-256 digest of the answer.
+  The answer itself never leaves the course.
+- R9: the evaluator kind must be one the university's policy allows.
+- R10: a certificate needs every skill it requires, and each of those skill claims must be valid.
+
+Each skill becomes a Competency credential. An AI-graded skill carries per-criterion rubric
+results, plus the submission's id and digest (`relatedResource.digestSRI`). The certificate
+becomes a Certificate credential that lists its skills as evidence.
+
+```
+python3 bridge.py validate fixtures/dana-v2-certificate.json
+python3 bridge.py send fixtures/dana-v2-certificate.json --recipient you@example.org --issuer-profile hcp-demo-university
+```
+
+Fixtures come from the course's own `buildPacket`:
+`node --experimental-strip-types --no-warnings fixtures/make_fixtures_v2.mts fixtures`.
+`python3 -m unittest -v` runs all 44 tests. The 21 tests for 0.2 cover the four fixtures, eleven
+tamperings, the credential shapes and the CLI.
+
+LEARNCARD.md maps LearnCard's features, says what a "pathway" means here, and says which features
+we'd use next.
 
 ## What this first pass does not do (stated plainly)
 
