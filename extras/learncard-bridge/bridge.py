@@ -11,12 +11,20 @@ management check) gives the learner a claim packet, spec `hcp-demo/claim-packet/
 3. sends it to the LearnCard Network's Universal Inbox (POST {base}/inbox/issue), staging by
    default, and only when --send is given. Without --send it prints what it would send.
 
+Who signs. The credential's issuer is the university's LearnCard profile (--issuer-profile, a
+did:web on the network). It is sent unsigned; at claim time the signing authority registered on
+that profile signs it. The intended signer is Lazuli, acting for the university: a VC-API /issue
+endpoint registered on the university's profile and named per request with --signer NAME=URL.
+Until Lazuli's endpoint exists, the profile's LearnCard-hosted signing authority stands in
+(no --signer). See SIGNING.md.
+
 Standard library only. Usage:
 
     python3 bridge.py validate PACKET.json
     python3 bridge.py build PACKET.json [--issuer-did DID] [--issuer-name NAME]
-    python3 bridge.py send PACKET.json --recipient you@example.org [--send] [--production]
-        [--no-suppress] [--webhook-url URL]   (token from env LEARNCARD_API_TOKEN, scope inbox:write)
+    python3 bridge.py send PACKET.json --recipient you@example.org --issuer-profile ID
+        [--signer NAME=URL] [--send] [--production] [--no-suppress] [--webhook-url URL]
+        (token from env LEARNCARD_API_TOKEN, scope inbox:write)
 
 Exit status: 0 ok, 1 packet invalid or nothing issuable, 2 network or usage error.
 """
@@ -35,16 +43,31 @@ from datetime import datetime, timezone
 SPEC = "hcp-demo/claim-packet/0.1"
 DECLARATION_TYPES = {"issuer-attested", "model-inferred"}
 EVIDENCE_KEYS = {"itemId", "goalId", "correct", "answeredAt"}
-BASE_URLS = {
-    "staging": "https://staging.network.learncard.com/api",
-    "production": "https://network.learncard.com/api",
-}
+NETWORK_HOSTS = {"staging": "staging.network.learncard.com", "production": "network.learncard.com"}
+BASE_URLS = {k: f"https://{h}/api" for k, h in NETWORK_HOSTS.items()}
 OB3_CONTEXT = [
     "https://www.w3.org/ns/credentials/v2",
     "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json",
 ]
-# Placeholder until the signing authority's DID is known (GET /api/profile with the token).
+# Placeholder for build/validate; send derives the issuer from --issuer-profile.
 DEFAULT_ISSUER_DID = "did:example:hcp-demo-issuer"
+
+
+def profile_did(profile_id: str, network: str = "staging") -> str:
+    """The did:web LearnCard gives a network profile (bootstrap-an-issuer-org docs)."""
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", profile_id or ""):
+        raise ValueError(f"profile id {profile_id!r}: lower-case letters, digits and hyphens only")
+    return f"did:web:{NETWORK_HOSTS[network]}:users:{profile_id}"
+
+
+def parse_signer(spec: str | None) -> dict | None:
+    """--signer NAME=URL -> the inbox's configuration.signingAuthority; None for the profile's primary."""
+    if not spec:
+        return None
+    name, sep, url = spec.partition("=")
+    if not sep or not name or not url.startswith("https://"):
+        raise ValueError("--signer must be NAME=https://host/path (the registered signer's name and endpoint)")
+    return {"name": name, "endpoint": url}
 DEFAULT_ISSUER_NAME = "HCP demo issuer (synthetic)"
 
 NUM = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?![\w])")
@@ -164,7 +187,7 @@ def to_ob3(packet: dict, claim: dict, issuer_did: str = DEFAULT_ISSUER_DID,
 
     Refuses anything else: an estimate never becomes a credential, whatever the caller asks.
     credentialSubject has no id: the inbox binds the recipient when they claim it (to confirm
-    with LearnCard). LearnCard's signing authority signs it on claim.
+    with LearnCard). The signing authority registered on the issuer's profile signs it on claim.
     """
     if claim.get("declarationType") != "issuer-attested":
         raise ValueError(f"{claim.get('id')}: only issuer-attested claims become credentials")
@@ -202,12 +225,15 @@ def to_ob3(packet: dict, claim: dict, issuer_did: str = DEFAULT_ISSUER_DID,
 
 # ---------------------------------------------------------------------------------------- send
 
-def inbox_request(credential: dict, recipient: str, suppress: bool, webhook_url: str | None) -> dict:
+def inbox_request(credential: dict, recipient: str, suppress: bool, webhook_url: str | None,
+                  signer: dict | None = None) -> dict:
     kind = "email" if "@" in recipient else ("did" if recipient.startswith("did:") else "phone")
     body = {"recipient": {"type": kind, "value": recipient}, "credential": credential,
             "configuration": {"delivery": {"suppress": suppress}}}
     if webhook_url:
         body["configuration"]["webhookUrl"] = webhook_url
+    if signer:
+        body["configuration"]["signingAuthority"] = signer
     return body
 
 
@@ -234,6 +260,10 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--issuer-name", default=DEFAULT_ISSUER_NAME)
         if name == "send":
             p.add_argument("--recipient", required=True, help="email, phone or DID")
+            p.add_argument("--issuer-profile", required=True,
+                           help="the university's LearnCard profile id; the issuer becomes its did:web")
+            p.add_argument("--signer", help="NAME=URL of the signer registered on that profile (Lazuli); "
+                           "omit to use the profile's primary signing authority")
             p.add_argument("--send", action="store_true", help="really send (default: print only)")
             p.add_argument("--production", action="store_true", help="production network (default: staging)")
             p.add_argument("--no-suppress", action="store_true", help="let LearnCard email the claim link")
@@ -261,14 +291,28 @@ def main(argv: list[str] | None = None) -> int:
     if not todo:
         print("nothing to issue: the packet has no issuer-attested claim (assessment not passed)")
         return 1
-    creds = [to_ob3(packet, c, a.issuer_did, a.issuer_name) for c in todo]
+    network = "production" if getattr(a, "production", False) else "staging"
+    issuer_did = a.issuer_did
+    signer = None
+    if a.cmd == "send":
+        try:
+            issuer_did = profile_did(a.issuer_profile, network)
+            signer = parse_signer(a.signer)
+        except ValueError as e:
+            print(e)
+            return 2
+    creds = [to_ob3(packet, c, issuer_did, a.issuer_name) for c in todo]
     if a.cmd == "build":
         print(json.dumps(creds if len(creds) > 1 else creds[0], indent=2))
         return 0
 
-    base = BASE_URLS["production" if a.production else "staging"]
+    base = BASE_URLS[network]
+    who = f"registered signer {signer['name']} ({signer['endpoint']})" if signer else \
+        "the profile's primary signing authority"
+    print(f"issuer: {issuer_did}\nsigned at claim time by: {who}")
     for cred in creds:
-        body = inbox_request(cred, a.recipient, suppress=not a.no_suppress, webhook_url=a.webhook_url)
+        body = inbox_request(cred, a.recipient, suppress=not a.no_suppress, webhook_url=a.webhook_url,
+                             signer=signer)
         if not a.send:
             print(f"DRY RUN: would POST {base}/inbox/issue")
             print(json.dumps(body, indent=2))

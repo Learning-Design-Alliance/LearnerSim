@@ -119,11 +119,50 @@ class Credential(unittest.TestCase):
         self.assertEqual(bridge.inbox_request(vc, "did:key:z6Mk", True, None)["recipient"]["type"], "did")
 
 
+class Signing(unittest.TestCase):
+    """The issuer is the university's profile; the signer is whoever is registered on it."""
+
+    def test_profile_did(self):
+        self.assertEqual(bridge.profile_did("hcp-demo-university"),
+                         "did:web:staging.network.learncard.com:users:hcp-demo-university")
+        self.assertEqual(bridge.profile_did("x1", "production"), "did:web:network.learncard.com:users:x1")
+        with self.assertRaises(ValueError):
+            bridge.profile_did("Bad Name")
+
+    def test_registered_signer_goes_in_the_request(self):
+        p = load("dana-pass")
+        vc = bridge.to_ob3(p, claim(p, "claim-demonstrated"), bridge.profile_did("hcp-demo-university"))
+        signer = bridge.parse_signer("lazuli-for-university=https://signer.lazuli.example/vc-api/issue")
+        body = bridge.inbox_request(vc, "dana@example.org", True, None, signer=signer)
+        self.assertEqual(body["configuration"]["signingAuthority"],
+                         {"name": "lazuli-for-university", "endpoint": "https://signer.lazuli.example/vc-api/issue"})
+        self.assertEqual(body["credential"]["issuer"]["id"],
+                         "did:web:staging.network.learncard.com:users:hcp-demo-university")
+        self.assertNotIn("proof", body["credential"])
+
+    def test_no_signer_means_the_profile_primary(self):
+        self.assertIsNone(bridge.parse_signer(None))
+        p = load("dana-pass")
+        vc = bridge.to_ob3(p, claim(p, "claim-demonstrated"))
+        self.assertNotIn("signingAuthority", bridge.inbox_request(vc, "a@b.org", True, None)["configuration"])
+
+    def test_signer_must_be_https(self):
+        for bad in ("lazuli", "=https://x", "lazuli=http://x"):
+            with self.assertRaises(ValueError):
+                bridge.parse_signer(bad)
+
+
 class Cli(unittest.TestCase):
     def test_send_without_flag_is_a_dry_run(self):
         # No --send and no token: prints the request and returns 0 without touching the network.
-        rc = bridge.main(["send", str(HERE / "fixtures" / "dana-pass.json"), "--recipient", "dana@example.org"])
+        rc = bridge.main(["send", str(HERE / "fixtures" / "dana-pass.json"), "--recipient", "dana@example.org",
+                          "--issuer-profile", "hcp-demo-university"])
         self.assertEqual(rc, 0)
+
+    def test_bad_signer_is_a_usage_error(self):
+        rc = bridge.main(["send", str(HERE / "fixtures" / "dana-pass.json"), "--recipient", "dana@example.org",
+                          "--issuer-profile", "hcp-demo-university", "--signer", "lazuli=http://insecure"])
+        self.assertEqual(rc, 2)
 
     def test_not_yet_refuses_to_build(self):
         self.assertEqual(bridge.main(["build", str(HERE / "fixtures" / "dana-not-yet.json")]), 1)

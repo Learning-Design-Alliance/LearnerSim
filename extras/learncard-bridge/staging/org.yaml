@@ -1,0 +1,30 @@
+# The demo's issuer on the LearnCard STAGING network: a synthetic stand-in for the university.
+# It is named neutrally on purpose: a profile carrying the university's name should be created by
+# (or with the written agreement of) the university, not by this demo.
+#
+# Apply it (run in this folder, on a machine where you are happy to hold the seed):
+#   npx @learncard/cli org apply org.yaml --network staging --dry-run
+#   npx @learncard/cli org apply org.yaml --network staging --secrets-out ./secrets.env
+# The CLI writes the profile's seed to ./.env and the token to ./secrets.env (mode 0600). Never
+# commit either file (.gitignore in this folder excludes them). If the profile id is taken on
+# staging, change it here and pass the same id to bridge.py --issuer-profile.
+
+issuer:
+    profileId: hcp-demo-university
+    displayName: University (synthetic, HCP demo)
+    # Today: LearnCard's hosted signer stands in. Target: Lazuli's VC-API endpoint, registered on
+    # this profile, so Lazuli signs for the university (SIGNING.md). Switch to it like this once the
+    # endpoint and its DID exist:
+    #   signingAuthority:
+    #       type: self-hosted
+    #       name: lazuli-for-university
+    #       endpoint: https://<lazuli signer host>/issue
+    #       did: did:web:<lazuli signer host>
+    signingAuthority:
+        type: learncard-hosted
+        name: hcp-demo-signer
+
+serviceAccounts:
+    - name: hcp-demo-bridge
+      scopes: [inbox:write, inbox:read]
+      expiresAt: 2027-03-31

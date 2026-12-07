@@ -54,7 +54,7 @@ python3 bridge.py build fixtures/dana-pass.json
 ```
 
 ```bash
-python3 bridge.py send fixtures/dana-pass.json --recipient you@example.org
+python3 bridge.py send fixtures/dana-pass.json --recipient you@example.org --issuer-profile hcp-demo-university
 ```
 
 `send` is a dry run unless `--send` is given. It targets **staging**
@@ -62,6 +62,12 @@ python3 bridge.py send fixtures/dana-pass.json --recipient you@example.org
 to email the claim link (`delivery.suppress`) unless `--no-suppress` is given. A real send reads
 `LEARNCARD_API_TOKEN` (scope `inbox:write`, made in the staging app's Developer Tools; production
 tokens fail on staging).
+
+**Who signs** (`SIGNING.md`): the university is the issuer and **Lazuli signs on its behalf**, as a
+signing authority registered on the university's LearnCard profile. The bridge sets `issuer` to the
+profile's did:web and names the signer per request (`--signer NAME=URL`). Until Lazuli's endpoint
+exists, the profile's LearnCard-hosted signer stands in. `staging/org.yaml` defines the synthetic
+staging issuer.
 
 ## Claim validation
 
@@ -78,8 +84,8 @@ number reaches the page uncited.
 | R7 every number in a claim's `statement` is one of that claim's result values as printed | "6 of 6" written over 5-of-6 evidence |
 | `to_ob3` builds only from issuer-attested claims in a valid packet | an estimate relabelled, or passed directly, becoming a credential |
 
-`python3 -m unittest test_bridge -v` runs 17 tests: the three course-built fixtures (pass, not yet,
-incomplete) and nine tampered packets. The fixtures are produced by the course's own `buildPacket`
+`python3 -m unittest test_bridge -v` runs 22 tests: the three course-built fixtures (pass, not yet,
+incomplete) nine tampered packets, and the issuer and signer settings. The fixtures are produced by the course's own `buildPacket`
 (`node --experimental-strip-types --no-warnings fixtures/make_fixtures.mts fixtures`), so the course
 and the validator are tested against the same packet.
 
@@ -87,9 +93,8 @@ and the validator are tested against the same packet.
 
 - **The packet is learner-carried, so the bridge cannot detect a self-consistent forgery.** R5 and
   R7 catch edits that leave the packet inconsistent, but someone who rewrites the evidence and the
-  claims together passes. Before real issuance the bridge must read the evidence from Lazuli
-  itself (a server-side export or webhook) or receive a packet the platform has signed. This is the
-  first thing to fix.
+  claims together passes. The fix is the signing model in `SIGNING.md`: Lazuli signs only after
+  checking the credential against its own evidence, so a forged packet gets no signature.
 - **Not yet run against LearnCard.** The staging host answers (`401` without a token), but nothing
   has been issued. Three things to confirm on the first real send: (1) whether the signing
   authority overwrites `issuer.id` (it is a placeholder, `--issuer-did` sets it); (2) whether
@@ -101,9 +106,10 @@ and the validator are tested against the same packet.
 
 ## Next steps, in order
 
-1. **Real send on staging.** Make a staging profile and token, register a signing authority, then
-   run `send --send --recipient <your email>` and check the credential in `https://staging.learncard.ai`.
-2. **Server-side evidence.** Read the evidence from Lazuli (an export or webhook) instead of the learner's packet.
+1. **Real send on staging.** Apply `staging/org.yaml`, then run
+   `send --send --issuer-profile hcp-demo-university --recipient <your email>` and check the credential in `https://staging.learncard.ai`.
+2. **Lazuli as the signer** (`SIGNING.md`): Lazuli's VC-API `/issue` endpoint, registered on the
+   university's profile, checks its own evidence before it signs.
 3. **Estimates into HCP context**, with no credential: write `claim-estimate` as a
    `model-inferred` context entry (the storyboard's stage 2 entry shape).
 4. **Phase 2, adaptive assessment.** Choose items by the current estimate and stop when the
