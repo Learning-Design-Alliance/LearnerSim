@@ -18357,7 +18357,7 @@ entries:
   notes: Registered 24 Nov 2026 with the build (D0021). Read by the release base since 24 Nov 2026 (R401_SD 3, D0025).
 - name: R56_POT
   value: 0.11248
-  line: 4618
+  line: 4624
   role: sourced
   configs:
   - harness
@@ -18386,7 +18386,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.0.
 - name: _G9_FORMS
   value: {}
-  line: 4657
+  line: 4663
   role: structural
   configs:
   - harness

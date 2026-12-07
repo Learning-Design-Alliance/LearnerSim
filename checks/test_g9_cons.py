@@ -90,6 +90,16 @@ def main():
     check("RETR: repeated successes on one day move nothing more", math.isclose(w.g9_G[0, 0], g0), f"{w.g9_G[0, 0]:.4f}")
     W._g9_event(w, I, K, np.array([1]), np.array([0.5]), 1)
     check("RETR: a success on the next day moves K x G", math.isclose(w.g9_G[0, 0], 0.7 * g0), f"{w.g9_G[0, 0]:.4f}")
+    for rule in (1, 2):   # a time within the day (some readouts pass one) counts as its calendar day
+        w = setup(rule, 0.05)
+        lesson(w, 0)
+        try:
+            W.decay_to(w, 3.5)
+            W._g9_event(w, I, K, np.array([1]), np.array([0.5]), 3.5)
+            W.decay_to(w, 4.25)
+            check(f"rule {rule}: a fractional calendar day is read as its day", w.cons_cal == 4)
+        except TypeError as e:
+            check(f"rule {rule}: a fractional calendar day is read as its day", False, repr(e))
     W.G9_CONS, W.G9_CONS_K = 0, 0.0
     n_fail = sum(not ok for _, ok in RESULTS)
     print(f"{len(RESULTS) - n_fail} passed, {n_fail} failed")
