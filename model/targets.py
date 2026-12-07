@@ -137,6 +137,10 @@ RESTATED = {"C4_bottom": "C4S_bottom", "C4_top": "C4S_top", "C4_gap": "C4S_gap",
             "KPb_strong": "KPbT_strong", "KPb_weak_e": "KPbT_weak_e", "KPb_weak_n": "KPbT_weak_n",
             # recognition as the share known, at the source's test format and intervals (LB restatement, 2026-10-31)
             "LB_ratio": "LB_ratio_k",
+            # the source's isolate, as a nomination survey has it (van Rijsewijk et al. 2018): names no helper
+            # and is named by nobody under the registered count rule (D0042), in place of one help event making
+            # a tie (D0071)
+            "M4_isolates": "M4N_isolates",
             # P8 read on its own instrument's reliability (D0030): MAP's observed .85-.89 is at marginal reliability
             # .95-.98, which the harness's 40-item sitting cannot reach; the latent band is CORRECTED's P8_pre_post_dis
             "P8_pre_post": "P8_pre_post_dis"}

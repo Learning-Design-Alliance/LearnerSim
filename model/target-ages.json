@@ -351,6 +351,14 @@
   "match": "OFF",
   "age_provenance": "repo"
  },
+ "M4N_isolates": {
+  "band": ".03–.29; .02–.10",
+  "source": "van Rijsewijk et al. 2016, 2018 (PR l.123)",
+  "source_age": "Dutch 12–14-year-olds",
+  "instrument": "SR (nominations)",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
  "TK_trap": {
   "band": "> 0",
   "source": "Sadler et al. 2013 (PR l.124)",
