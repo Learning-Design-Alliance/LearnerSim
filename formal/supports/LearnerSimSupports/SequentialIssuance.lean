@@ -169,4 +169,82 @@ theorem misspecified_first_crossing :
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
     simp [trueMass, mass, exμ, exT, exPost, Fin.sum_univ_three] <;> norm_num
 
+/-! ## Approximately exact posterior -/
+
+/-- **Approximately exact posterior.** The model's posterior `postHat` is a function of the history and is within
+`η` of the exact posterior `postStar` at every read (`postStar` is the exact conditional probability under the true
+finite model). Issuing at the first read `t < N` where `postHat t ω ≥ θ t`, with every `θ t ≥ τ`, gives true mass at
+least `(τ − η)` times the issued mass. -/
+theorem first_crossing_approx_true_mass (μ : Ω → ℝ) (hμ : ∀ ω, 0 ≤ μ ω) (T : Finset Ω)
+    (hist : ℕ → Ω → H) (postHat postStar : ℕ → Ω → ℝ)
+    (hrefine : ∀ s t, s ≤ t → ∀ ω ω', hist t ω' = hist t ω → hist s ω' = hist s ω)
+    (hadapted : ∀ t ω ω', hist t ω' = hist t ω → postHat t ω' = postHat t ω)
+    (hexact : ∀ t ω, postStar t ω * mass μ (cell (hist t) ω) = trueMass μ T (cell (hist t) ω))
+    (η : ℝ) (hclose : ∀ t ω, |postHat t ω - postStar t ω| ≤ η)
+    (θ : ℕ → ℝ) (τ : ℝ) (hθ : ∀ t, τ ≤ θ t) (N : ℕ) :
+    (τ - η) * mass μ (issuedBy postHat θ N) ≤ trueMass μ T (issuedBy postHat θ N) := by
+  have hd := stoppedAt_disjoint postHat θ N
+  have e1 : mass μ (issuedBy postHat θ N) = ∑ t ∈ range N, mass μ (stoppedAt postHat θ t) := by
+    unfold mass issuedBy; exact Finset.sum_biUnion hd
+  have e2 : trueMass μ T (issuedBy postHat θ N)
+      = ∑ t ∈ range N, trueMass μ T (stoppedAt postHat θ t) := by
+    unfold trueMass issuedBy; exact Finset.sum_biUnion hd
+  rw [e1, e2, Finset.mul_sum]
+  refine Finset.sum_le_sum fun t _ => ?_
+  refine cells_true_mass μ hμ T (hist t) (postStar t) (hexact t) _ ?_ (τ - η) ?_
+  · intro ω hω ω' hc
+    rw [mem_stoppedAt] at hω ⊢
+    refine ⟨by rw [hadapted t ω ω' hc]; exact hω.1, fun s hs => ?_⟩
+    rw [hadapted s ω ω' (hrefine s t hs.le ω ω' hc)]
+    exact hω.2 s hs
+  · intro ω hω
+    have h1 := (hθ t).trans (mem_stoppedAt.1 hω).1
+    have h2 := (abs_le.1 (hclose t ω)).2
+    linarith
+
+/-- **`first_crossing_approx`.** With a posterior within `η` of the exact one at every read, first-crossing
+precision is at least `τ − η` (when anyone is issued). -/
+theorem first_crossing_approx (μ : Ω → ℝ) (hμ : ∀ ω, 0 ≤ μ ω) (T : Finset Ω)
+    (hist : ℕ → Ω → H) (postHat postStar : ℕ → Ω → ℝ)
+    (hrefine : ∀ s t, s ≤ t → ∀ ω ω', hist t ω' = hist t ω → hist s ω' = hist s ω)
+    (hadapted : ∀ t ω ω', hist t ω' = hist t ω → postHat t ω' = postHat t ω)
+    (hexact : ∀ t ω, postStar t ω * mass μ (cell (hist t) ω) = trueMass μ T (cell (hist t) ω))
+    (η : ℝ) (hclose : ∀ t ω, |postHat t ω - postStar t ω| ≤ η)
+    (θ : ℕ → ℝ) (τ : ℝ) (hθ : ∀ t, τ ≤ θ t) (N : ℕ) (hpos : 0 < mass μ (issuedBy postHat θ N)) :
+    τ - η ≤ trueMass μ T (issuedBy postHat θ N) / mass μ (issuedBy postHat θ N) := by
+  rw [le_div_iff₀ hpos]
+  exact first_crossing_approx_true_mass μ hμ T hist postHat postStar hrefine hadapted hexact η hclose θ τ hθ N
+
+/-! ### The bound `τ − η` is attained -/
+
+/-- Two types of weight 1/2; the claim is true for type 0. -/
+noncomputable def apμ : Fin 2 → ℝ := fun _ => 1/2
+/-- The claim is true for type 0 only. -/
+def apT : Finset (Fin 2) := {0}
+/-- No answer distinguishes the two types: one history for everyone. -/
+def apHist : ℕ → Fin 2 → Unit := fun _ _ => ()
+/-- The exact posterior: 1/2 for everyone. -/
+noncomputable def apStar : ℕ → Fin 2 → ℝ := fun _ _ => 1/2
+/-- The model's posterior: 3/4 for everyone, within `η = 1/4` of the exact one. -/
+noncomputable def apHat : ℕ → Fin 2 → ℝ := fun _ _ => 3/4
+
+theorem ap_issued : issuedBy apHat (fun _ => 3/4) 1 = univ := by
+  ext ω
+  simp only [mem_univ, iff_true, issuedBy, mem_biUnion, mem_range, mem_stoppedAt, firstCross]
+  exact ⟨0, by norm_num, by simp [apHat], fun s hs => absurd hs (Nat.not_lt_zero s)⟩
+
+/-- **Attained.** In this one-read world every hypothesis of `first_crossing_approx` holds with `τ = 3/4`,
+`η = 1/4`, and first-crossing precision is exactly `1/2 = τ − η`. -/
+theorem first_crossing_approx_attained :
+    (∀ t ω, apStar t ω * mass apμ (cell (apHist t) ω) = trueMass apμ apT (cell (apHist t) ω)) ∧
+    (∀ t ω, |apHat t ω - apStar t ω| ≤ 1/4) ∧
+    trueMass apμ apT (issuedBy apHat (fun _ => 3/4) 1) / mass apμ (issuedBy apHat (fun _ => 3/4) 1)
+      = 3/4 - 1/4 := by
+  have hcell : ∀ t (ω : Fin 2), cell (apHist t) ω = univ := by
+    intro t ω; ext ω'; simp [cell, apHist]
+  refine ⟨fun t ω => ?_, fun t ω => ?_, ?_⟩
+  · rw [hcell]; simp [mass, trueMass, apStar, apμ, apT, Fin.sum_univ_two]
+  · simp [apHat, apStar]; norm_num [abs_of_pos]
+  · rw [ap_issued]; simp [mass, trueMass, apμ, apT, Fin.sum_univ_two]; norm_num
+
 end SequentialIssuance

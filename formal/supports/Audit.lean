@@ -48,6 +48,10 @@ import LearnerSimSupports
 #print axioms SequentialIssuance.ex_tail1
 #print axioms SequentialIssuance.ex_issued
 #print axioms SequentialIssuance.misspecified_first_crossing
+#print axioms SequentialIssuance.first_crossing_approx_true_mass
+#print axioms SequentialIssuance.first_crossing_approx
+#print axioms SequentialIssuance.ap_issued
+#print axioms SequentialIssuance.first_crossing_approx_attained
 #print axioms MultipleClaims.mem_allTrue
 #print axioms MultipleClaims.all_true_union_bound
 #print axioms MultipleClaims.ex_allTrue

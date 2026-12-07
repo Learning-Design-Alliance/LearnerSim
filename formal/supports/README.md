@@ -26,7 +26,7 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 52 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 56 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
@@ -160,12 +160,21 @@ precision ½ = τ), but issuing at the first crossing reaches all three types, w
 (`misspecified_first_crossing`). The posterior is not the exact conditional probability of any history
 structure, so (b) does not apply.
 
+**(c) Approximately exact posterior (`first_crossing_approx`).** If the model's posterior is a function of the
+history and is within η of the exact posterior at every read (uniformly, over a finite horizon), first-crossing
+precision is at least τ − η (division-free: `first_crossing_approx_true_mass`). The bound τ − η is correct and is
+attained: in a one-read world where no answer separates two equally weighted types, the exact posterior is ½, the
+model says ¾ = τ, η = ¼, and precision is exactly ½ = τ − η (`first_crossing_approx_attained`). The proof applies
+the cell argument of (b) to the exact posterior on the sets the model's first crossing selects; there, the exact
+posterior is at least τ − η.
+
 **For P4.** (b) shows that P4 survives a first-crossing issuing rule when the posterior is exact; (a) shows that
-it can fail under that rule when the posterior is misspecified, even though every single read meets it.
+it can fail under that rule when the posterior is misspecified, even though every single read meets it; (c) shows
+that a posterior within η of the exact one loses at most η.
 
 **Does not establish** that LearnerSim's posterior is the exact conditional probability under the true model
-(it is not, whenever the model is misspecified); it gives no bound for an approximately exact posterior, and
-it covers a finite horizon `N` only.
+(it is not, whenever the model is misspecified); (c) needs the closeness η to hold uniformly at every read, which no fit
+establishes by itself; all three cover a finite horizon `N` only.
 
 ## 8. Credentials that hold many claims — `MultipleClaims.lean`
 
@@ -190,4 +199,4 @@ are as stated; independence is modelled only as a product space, and positive de
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the library `LearnerSimSupports` built with `-DwarningAsError=true` |
 | `LearnerSimSupports/*.lean` | the eight files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 52 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 56 theorems, and its checker (the base project's, reading this `Audit.lean`) |
