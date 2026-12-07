@@ -1073,7 +1073,8 @@ G9_DL, G9_DL_PHI, G9_DL_GAP = 0, 0.0, 14.0
 # 2 RETR (testing-effect consolidation): at the first successful retrieval of a (learner, component) on a calendar day,
 #   T = K x G after the event.
 # 3 DOL (degree of learning): a share c = min(1, K x theta / limit) of the labile fall moves as ret falls (dG = c G dret,
-#   so a step moves T = G (1 - exp(-c x (ret before - ret after)))).
+#   so a step moves T = G (1 - exp(-c x (ret before - ret after)))), theta and the limit read after the last G9 event or
+#   gain (the degree of learning reached), so c is fixed between events and the share does not depend on the step.
 # 4 CHAINC: the same with c = min(1, K x S) (CHAIN's share, with the conserving bookkeeping above). The conserving form
 #   is the one to use; CHAIN (G9_TT 1) keeps G whole after transferring, so it counts the share twice.
 G9_CONS, G9_CONS_K = 0, 0.0
@@ -4474,6 +4475,7 @@ def _g9_init(w: World):
         w.dl_n, w.dl_last, w.dl_top = np.zeros((n, kk)), np.full((n, kk), -np.inf), w.theta.copy()
     if G9_CONS:
         w.cons_day, w.cons_cal = np.full((n, kk), -1), None
+        w.cons_c = np.zeros((n, kk))  # DOL's c (G9_CONS 3)
     _G9_FORMS[G9]['init'](w)
 
 
@@ -4524,6 +4526,8 @@ def _g9_event(w: World, i, k, kind, R, cal):
         _g9_dl_mark(w, i, k, cal)
     if G9_CONS == 2:
         _g9_cons_retr(w, i, k, np.asarray(kind), cal)
+    if G9_CONS == 3:
+        _g9_cons_dol_mark(w, i, k)
 
 
 def _g9_add(w: World, i, k, dg):
@@ -4535,6 +4539,8 @@ def _g9_add(w: World, i, k, dg):
         w.g9_G[i, k] += share * dg[up] / np.maximum(w.g9_ret[i, k], 1e-6)
         if G9_DL:
             w.dl_top[i, k] = np.maximum(w.dl_top[i, k], w.theta[i, k])
+        if G9_CONS == 3:
+            _g9_cons_dol_mark(w, i, k)
 
 
 def _g9_decay(w: World, cal):
@@ -4582,18 +4588,24 @@ def _g9_cons_move(w: World, i, k, T):
     w.g9_G[i, k] = w.g9_G[i, k] - T
 
 
+def _g9_cons_dol_mark(w: World, i, k):
+    """G9_CONS 3 (DOL): the degree of learning, c = min(1, K x theta / limit), read where learning happens (after each G9
+    event and each gain) and held until the next, so the falls between them share one c."""
+    w.cons_c[i, k] = np.minimum(1.0, G9_CONS_K * w.theta[i, k] / np.maximum(w.limit()[i, k], 1e-9))
+
+
 def _g9_cons_fall(w: World, i, k, new):
-    """G9_CONS 3, 4: ret falls to new as M1's; a share c of the fall moves to the durable part as it falls (DOL:
-    c = min(1, K x theta / limit), theta at the step's start; CHAINC: c = min(1, K x S)). Over the step dG = c G dret, so
-    the latent amount moved is T = G (1 - exp(-c (ret - new))), the exact solution: the result does not depend on how
-    often decay_to is called (CHAINC exactly, S being fixed between events), and with c <= 1 theta never rises as ret
-    falls. (T = c x G x (ret - new), as first built, moved the whole step's fall at the step's final ret, so a readout
-    calling decay_to once per gap kept more than one calling it daily, and the kept share could rise with the gap.)"""
+    """G9_CONS 3, 4: ret falls to new as M1's; a share c of the fall moves to the durable part as it falls, dG = c G dret,
+    with c fixed between events (DOL: c = min(1, K x theta / limit), the degree of learning at the last event or gain,
+    _g9_cons_dol_mark; CHAINC: c = min(1, K x S)). Over the step the latent amount moved is T = G (1 - exp(-c (ret -
+    new))), the exact solution: the result does not depend on how often decay_to is called, and with c <= 1 theta never
+    rises as ret falls. (T = c x G x (ret - new), as first built, moved the whole step's fall at the step's final ret, so a
+    readout calling decay_to once per gap kept more than one calling it daily, and the kept share could rise with the gap.
+    DOL then read theta at each step's start, so its c fell with every step: a readout calling decay_to daily moved less
+    than one calling it once per gap. theta falls with the component decay as well as with ret, and the two together have
+    no closed form, so c is the degree of learning reached, not the level left.)"""
     fall = np.maximum(w.g9_ret[i, k] - new, 0.0)
-    if G9_CONS == 3:
-        c = np.minimum(1.0, G9_CONS_K * w.theta[i, k] / np.maximum(w.limit()[i, k], 1e-9))
-    else:
-        c = np.minimum(1.0, G9_CONS_K * w.g9_S[i, k])
+    c = w.cons_c[i, k] if G9_CONS == 3 else np.minimum(1.0, G9_CONS_K * w.g9_S[i, k])
     T = w.g9_G[i, k] * -np.expm1(-c * fall)
     _g9_set_ret(w, i, k, new)  # the fall first, then the move at the new ret (the same sum, clipped at the limit less)
     _g9_cons_move(w, i, k, T)
