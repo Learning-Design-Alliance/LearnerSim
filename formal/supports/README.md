@@ -254,7 +254,7 @@ probability. "At least `j` of `n`" for other `j` is defined (`atLeast`) but only
 
 ## 11. Memory under M1: one loss path, the gap drop, the boundaries — `MemoryM1.lean`
 
-A transcription, for one learner and one component, of `model/world.py` at 650ff54 (release base: G9 5, M1, G9_GFIX 1):
+A transcription, for one learner and one component, of `model/world.py` at version 1.1.0's simulator commit (D0074; release base: G9 5, M1, G9_GFIX 1):
 `_g9_m1_ret` (`m1Ret`), `_g9_set_ret` (`setRet`), `decay_to`'s component step (`compDecay`, `decayTo`), G9_CONS 4's
 `_g9_cons_move` and `_g9_cons_fall`, `_g9_m1_event`'s stability (`m1S`), `space`'s half-life (`spaceHalf`),
 R30_RET_HALF (`r30Half`), the lesson half-life (`lessonHalf`) and GAP_DROP's drop (`gapDrop`). The limit is read as a

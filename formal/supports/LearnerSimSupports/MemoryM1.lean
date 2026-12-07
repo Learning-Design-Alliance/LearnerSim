@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-!
 # Memory under M1: one loss path, the gap drop, and the boundary conditions
 
-A transcription of the memory rules of LearnerSim's `model/world.py` at commit 650ff54 (release base: G9 5, M1, with
+A transcription of the memory rules of LearnerSim's `model/world.py` at version 1.1.0's simulator commit (`decisions/D0074-version-1-1-0.md`) (release base: G9 5, M1, with
 G9_GFIX 1), for one learner and one component, and three results about them.
 
 Transcribed (function names are the code's):
@@ -292,7 +292,7 @@ theorem summer_gap : (180 + 2 * (180 / 5) + 84) - (179 + 2 * (179 / 5)) = (87 : 
 
 /-! ## 1b. GAP_DROP's separation
 
-In `answer`, `drop` enters only eta (`item_eta_v(...) - drop + mem + ...`, line 2974 at 650ff54), so only the
+In `answer`, `drop` enters only eta (`item_eta_v(...) - drop + mem + ...`, in `p_of`), so only the
 answer's probabilities `p0` and `p`. The state moves after the answer through what those probabilities decide: the
 help request (`judged(w, idx, d, p0)`), the correctness `y = u_y < p_y`, which `space`, the G9 event (kind 1 on a
 success) and the gains read, and, with R30_RET_HALF > 0, `p` itself. -/
