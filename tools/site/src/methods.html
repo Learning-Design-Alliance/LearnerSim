@@ -17,6 +17,7 @@
   <li><a href="#advice">The design advice</a></li>
   <li><a href="#flights">Test flights on real tutor data</a></li>
   <li><a href="#benchmark">Beside published knowledge-tracing models</a></li>
+  <li><a href="#proofs">What is proved about mastery claims</a></li>
   <li><a href="#limits">What the results do not show</a></li>
   <li><a href="#how">How the work was done</a></li>
 </ul>
@@ -407,6 +408,61 @@
   form has not flown, so whether it also leaves no drop after a break unpredicted has not been tested.</p>
 </div>
 </div></details>
+</section>
+
+<section aria-labelledby="proofs">
+<h2 id="proofs">What is proved about mastery claims</h2>
+<p class="plain">When LearnerSim's estimator says a learner has mastered a set of tasks, how often is that right? A
+  machine-checked proof answers part of this question. If six stated conditions hold, a [[mastery-claim|mastery claim]]
+  is right for at least the share of learners it promises, less a stated margin. The proof checks only the reasoning
+  from the conditions to that conclusion. It does not show that the conditions hold. The most important condition, that
+  the estimator's chances are right for the learners it issues claims to, is an empirical question, and the research
+  release reports its test.</p>
+<details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
+<div class="prose">
+<p><strong>The claim.</strong> A mastery claim names a set of tasks with their weights, a context, a time horizon, a
+  cut on the domain score and an issuing threshold, τ. The estimator issues the claim when its
+  [[posterior-mass|posterior mass]] for "domain score at or above the cut" is at least τ. The proof, written in the
+  Lean proof assistant, shows this. If the six conditions below hold, then among the learners the claim is issued to,
+  the share for whom it is true is at least τ less a margin ε. Each condition is needed: for each one, the proof
+  files give a case where every other condition holds and the conclusion fails.</p>
+<p>Lean checks the logic from the conditions to the conclusion. It does not check whether the conditions hold for
+  LearnerSim's code or for any group of learners. The status column says what supports each condition now.</p>
+</div>
+<div class="tablewrap"><table>
+  <thead><tr><th scope="col">Condition</th><th scope="col">In plain words</th><th scope="col">Status</th><th scope="col">Supporting results</th></tr></thead>
+  <tbody>
+    <tr><td>P0</td><td>Each learner's uncertainty is read as the same number of equally weighted draws, at least one</td><td>A modelling choice of the proof; the error from using draws is not modelled</td><td>—</td></tr>
+    <tr><td>P1</td><td>The evidence for a claim is the learner's record strictly before the claim is made</td><td>Tested in LearnerSim's own code: an answer logged at the claim time changes nothing</td><td>—</td></tr>
+    <tr><td>P2</td><td>Reaching the domain cut is the same as the learner's underlying state passing one point: the domain score rises steadily with that state</td><td>Tested in LearnerSim's own code, in continuous integration; it holds for a score that averages tasks, not for one that needs every task passed</td><td>Proved: a positive-weighted sum of item curves, each rising with ability, rises steadily; one item whose curve falls can break it</td></tr>
+    <tr><td>P3</td><td>The claim is issued exactly when the posterior mass is at least τ</td><td>Tested in LearnerSim's own code, by the same check</td><td>Proved: a reader that computes the cut point only approximately decides correctly away from τ, and should say "review" near it</td></tr>
+    <tr><td>P4</td><td>Among the learners the claim is issued to, the share for whom it is true is at least their average posterior mass, less ε</td><td>An empirical question, tested on held-out data; the research release reports the result</td><td>Proved: this must hold among the learners issued claims, not on average over all learners; reading again after every answer can inflate claims when the model is wrong; a noisy check of mastery tells nothing when its miss rate and false-pass rate add to one</td></tr>
+    <tr><td>P5</td><td>The requirement a claim is read against names the same tasks, weights, context and horizon</td><td>Not yet supported: LearnerSim has no function that reads claims against a requirement</td><td>Proved: in a population that differs from the tested one, the share of correct claims can fall by more than the difference itself</td></tr>
+  </tbody>
+</table></div>
+<div class="prose">
+<p><strong>Three findings worth knowing.</strong></p>
+<ul>
+  <li><strong>Calibration must hold where claims are issued.</strong> An estimator can be
+    [[calibration-error|well calibrated]] on average over all learners and still be wrong for most of the learners it
+    issues claims to. The condition that matters is calibration among those learners.</li>
+  <li><strong>Repeated reads can inflate claims.</strong> A pipeline that re-reads the estimate after every answer and
+    issues the claim the first time it crosses τ keeps its promise if the estimator's probabilities are exact for the
+    true process. With an imperfect model, every single read can be calibrated and the first-crossing rule can still
+    issue too many claims.</li>
+  <li><strong>A new population can cost more than it seems.</strong> If a second population differs from the tested
+    one by δ (in total variation, the largest difference in the share of learners in any group), the
+    [[claim-precision|precision]] of the claims can fall by δ divided by the share of that population that is
+    claimed, not just by δ. The bound is reached in a worked example.</li>
+</ul>
+<p>For a credential that holds several claims, the chance that all of them are right can be as low as one minus the
+  sum of their individual chances of being wrong. Independent claims do better, and claims that tend to be right
+  together do better still.</p>
+<p>The proofs and their conditions are in <a href="https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/formal/README.md">formal/README.md</a>, and the audit of how each
+  part of the model hands its result to the next is in <a href="https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/formal/AUDIT.md">formal/AUDIT.md</a>.</p>
+</div>
+</div></details>
+<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Definitions</summary><div class="inner"><p>The top-level result is <code>ScopedMasteryClaim.scoped_mastery_claim</code>, over a finite population and finite posterior draws, in a Lean 4 project with no dependencies. The supporting results are in a separate Lean package that uses Mathlib, <code>formal/supports/</code>: <code>DomainMonotone</code> (P2), <code>ReviewBand</code> (P3), <code>TailCalibration</code>, <code>SequentialIssuance</code> and <code>NoisyProbe</code> (P4), <code>CalibrationTransfer</code> (P5) and <code>MultipleClaims</code>. Every result is built in continuous integration with warnings as errors, and an axiom audit admits only Lean's standard axioms. The precision bound under a population shift is precision<sub>B</sub> ≥ q &minus; δ / mass<sub>B</sub>(claimed), where q is the precision on the tested population and δ the total variation distance; the union bound for k claims is 1 &minus; k(1 &minus; τ).</p></div></details>
 </section>
 
 <section aria-labelledby="limits">

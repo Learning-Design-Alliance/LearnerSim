@@ -148,6 +148,18 @@ GROUPS = [
    "records, never the simulator's hidden state.",
    "A one-factor state per learner and knowledge component, a four-parameter logistic item model, an assumed-density "
    "filter, a discount of old evidence and a term for the drop after a break."),
+  ("mastery-claim", "Mastery claim",
+   "A statement that a learner has mastered a stated set of tasks, in a stated context, over a stated time horizon, "
+   "issued when the estimator is sure enough.",
+   "The claim names the tasks and their weights, the context, the horizon, a cut on the domain score and an issuing "
+   "threshold τ; see <a href=\"methods.html#proofs\">What is proved about mastery claims</a>."),
+  ("posterior-mass", "Posterior mass",
+   "The estimator's probability, after reading a learner's answers, that something is true of them, such as their "
+   "domain score being at or above the cut.",
+   "LearnerSim's estimator keeps a probability distribution over each learner's state; the mass of an event is the "
+   "share of that distribution inside it."),
+  ("claim-precision", "Precision of a claim",
+   "Of the learners a claim was issued to, the share for whom it was true.", None),
   ("flight", "Test flight",
    "A prediction registered in advance and scored once on real data that no part of the model has been tuned to, named "
    "after an aircraft's test flights.",
