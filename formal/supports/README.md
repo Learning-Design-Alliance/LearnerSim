@@ -29,7 +29,7 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 138 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 143 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
@@ -327,6 +327,17 @@ shrunk (`decayTo_below_keeps_G`), and a joint (floor, half) change leaves theta 
 both floors (`below_floor_joint_invariant`). In this region only S, set by G9_M1_S1 and G9_M1_M, moves the readouts
 (`after_mono_S`).
 
+**One labile parameter cannot set both readouts.** Any G9 event sets ret back to 1, and a lesson is one (`_g9_study`).
+Away from the limit, that gives back the whole labile loss (`event_restores`). So a first answer after a long gap
+with lessons in between reads the labile loss since the last lesson, over `t_d` days, while the lesson-free summer
+reads it over all `t_s` days. For every labile part `G ≥ 0` and stability `S > 0`, with `t_d ≤ t_s ≤ n t_d`:
+`ℓ_d ≤ ℓ_s ≤ n ℓ_d` (`labile_cone`, using `one_sub_pow_le`). The labile parameters move both readouts inside this
+cone and cannot leave it. Targets asking for a first-answer loss of at least `a` with a summer loss of at most
+`c < a`, or a first-answer loss of at most `b` with a summer loss of at least `c' > n b`, are met by no (G, S)
+(`one_labile_cannot_set_both`). Synthetic witness: last lesson 9 days before, an 87-day summer (`n = 10`),
+first-answer loss at most 0.02 and summer loss at least 0.3 (`labile_witness`). The readouts themselves are maps of
+these losses (the drop through the answer's probability, P13 through the test form); the cone is in theta units.
+
 **Does not establish** that the runs are in these regions. The ratio `t / half` and where the clip binds come from run
 diagnostics outside this package; the bounds are stated for any `ε`.
 
@@ -336,4 +347,4 @@ diagnostics outside this package; the bounds are stated for any `ε`.
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
 | `LearnerSimSupports/*.lean` | the twelve files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 138 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 143 theorems, and its checker (the base project's, reading this `Audit.lean`) |

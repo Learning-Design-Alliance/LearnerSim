@@ -217,4 +217,76 @@ theorem below_floor_joint_invariant (FF FF' : ℝ) (s : St) (half' t : ℝ) (ht 
   rw [decayTo_below_floor FF s t ht hG hret hS hclip hb,
     decayTo_below_floor FF' { s with half := half' } t ht hG hret hS hclip hb']
 
+/-! ## The two readouts read the labile loss over different intervals
+
+Any G9 event sets ret back to 1 (`_g9_event` calls `_g9_set_ret(..., 1)`; a lesson is a G9 event of kind 2 through
+`_g9_study`), which gives back the whole labile loss `G (1 - ret)` when the rise is not capped at the limit
+(`event_restores`). So a first answer after a long gap with lessons in between reads the labile loss since the last
+lesson, over `t_d` days, while the lesson-free summer reads it over all `t_s` days. -/
+
+/-- **An event gives back the labile loss.** From `ret ≤ 1` with `G ≥ 0`, moving ret to 1 raises theta to the total
+`θ + G (1 - ret)`, when that rise fits under the limit. -/
+theorem event_restores (s : St) (hG : 0 ≤ s.G) (hr : s.ret ≤ 1) (hcap : s.G * (1 - s.ret) ≤ s.L - s.θ) :
+    (setRet s 1).θ = total s := by
+  unfold setRet total
+  have hd : 0 ≤ s.G * (1 - s.ret) := mul_nonneg hG (by linarith)
+  simp only [if_pos hd]
+  rw [min_eq_left (hcap.trans (le_max_left _ _))]
+
+/-- `1 - y^n ≤ n (1 - y)` for `y ∈ [0, 1]`. -/
+theorem one_sub_pow_le (y : ℝ) (h0 : 0 ≤ y) (h1 : y ≤ 1) : ∀ n : ℕ, 1 - y ^ n ≤ n * (1 - y)
+  | 0 => by simp
+  | n + 1 => by
+    have ih := one_sub_pow_le y h0 h1 n
+    have hy : y ^ n ≤ 1 := pow_le_one₀ h0 h1
+    have : y ^ n * (1 - y) ≤ 1 - y := by nlinarith [pow_nonneg h0 n]
+    push_cast
+    rw [pow_succ]
+    nlinarith
+
+/-- **The cone.** For any labile part `G ≥ 0` and stability `S > 0`, the labile loss over the lesson-free `t_s` days
+is at least that over `t_d ≤ t_s` days and at most `n` times it, when `t_s ≤ n t_d`. -/
+theorem labile_cone (G S td ts : ℝ) (n : ℕ) (hG : 0 ≤ G) (hS : 0 < S) (htd : 0 ≤ td) (hts : td ≤ ts)
+    (hn : ts ≤ n * td) :
+    G * (1 - exp (-td / S)) ≤ G * (1 - exp (-ts / S)) ∧ G * (1 - exp (-ts / S)) ≤ n * (G * (1 - exp (-td / S))) := by
+  have e1 : exp (-ts / S) ≤ exp (-td / S) := by
+    apply exp_le_exp.2; rw [neg_div, neg_div, neg_le_neg_iff]; exact div_le_div_of_nonneg_right hts hS.le
+  have e2 : exp (-td / S) ^ n ≤ exp (-ts / S) := by
+    rw [← exp_nat_mul]
+    apply exp_le_exp.2
+    rw [mul_div_assoc', mul_neg]
+    exact div_le_div_of_nonneg_right (by linarith) hS.le
+  have y0 : 0 ≤ exp (-td / S) := (exp_pos _).le
+  have y1 : exp (-td / S) ≤ 1 := by
+    rw [exp_le_one_iff]; exact div_nonpos_of_nonpos_of_nonneg (by linarith) hS.le
+  have hb := one_sub_pow_le _ y0 y1 n
+  constructor
+  · exact mul_le_mul_of_nonneg_left (by linarith) hG
+  · have : 1 - exp (-ts / S) ≤ n * (1 - exp (-td / S)) := by linarith
+    nlinarith
+
+/-- **One labile parameter cannot set both.** Whatever G and S are, the summer's labile loss `ℓ_s` and the
+first-answer pair's `ℓ_d` (lessons between, so `t_d` is the time since the last lesson) satisfy `ℓ_d ≤ ℓ_s ≤ n ℓ_d`.
+So targets that ask for a first-answer loss of at least `a` and a summer loss of at most `c < a`, or a first-answer
+loss of at most `b` and a summer loss of at least `c' > n b`, are met by no (G, S). -/
+theorem one_labile_cannot_set_both (td ts : ℝ) (n : ℕ) (htd : 0 ≤ td) (hts : td ≤ ts) (hn : ts ≤ n * td) :
+    (∀ a c : ℝ, c < a → ¬ ∃ G S : ℝ, 0 ≤ G ∧ 0 < S ∧ a ≤ G * (1 - exp (-td / S)) ∧ G * (1 - exp (-ts / S)) ≤ c) ∧
+    (∀ b c' : ℝ, n * b < c' →
+      ¬ ∃ G S : ℝ, 0 ≤ G ∧ 0 < S ∧ G * (1 - exp (-td / S)) ≤ b ∧ c' ≤ G * (1 - exp (-ts / S))) := by
+  constructor
+  · rintro a c hca ⟨G, S, hG, hS, ha, hc⟩
+    have := (labile_cone G S td ts n hG hS htd hts hn).1
+    linarith
+  · rintro b c' hbc ⟨G, S, hG, hS, hb, hc⟩
+    have := (labile_cone G S td ts n hG hS htd hts hn).2
+    have : (n : ℝ) * (G * (1 - exp (-td / S))) ≤ n * b := mul_le_mul_of_nonneg_left hb (Nat.cast_nonneg n)
+    linarith
+
+/-- **Synthetic witness.** With the last lesson 9 days before the second answer and a lesson-free 87-day summer
+(`n = 10`), a first-answer labile loss at most 0.02 and a summer labile loss at least 0.3 (theta units, synthetic)
+are met by no (G, S). -/
+theorem labile_witness :
+    ¬ ∃ G S : ℝ, 0 ≤ G ∧ 0 < S ∧ G * (1 - exp (-9 / S)) ≤ 0.02 ∧ 0.3 ≤ G * (1 - exp (-87 / S)) :=
+  (one_labile_cannot_set_both 9 87 10 (by norm_num) (by norm_num) (by norm_num)).2 0.02 0.3 (by norm_num)
+
 end MemoryReach

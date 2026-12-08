@@ -140,3 +140,8 @@ import LearnerSimSupports
 #print axioms MemoryReach.decayTo_below_floor
 #print axioms MemoryReach.decayTo_below_keeps_G
 #print axioms MemoryReach.below_floor_joint_invariant
+#print axioms MemoryReach.event_restores
+#print axioms MemoryReach.one_sub_pow_le
+#print axioms MemoryReach.labile_cone
+#print axioms MemoryReach.one_labile_cannot_set_both
+#print axioms MemoryReach.labile_witness
