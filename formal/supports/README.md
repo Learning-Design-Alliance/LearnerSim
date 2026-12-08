@@ -780,11 +780,12 @@ performance-approach and work-avoidance rows keep routes owned by peer-help-netw
 gaming gate (l. 3179) reads no goal at all: `GOAL_SCALE × GOAL_SCALE_HSG` scales its drivers (value, frustration, prior
 standing, hardness). Runs (4 to 6 seeds; paired on base): G1_pap base +.025 (.009); `GOAL_SCALE 0` paired −.026
 (.004); every goal read off (`GOAL_SCALE`, `EXPLAIN_GOAL_SCALE`, `AE_GOAL_SCALE` 0) −.002 (.011), paired −.027 (.010);
-the routes left at `GOAL_SCALE 0` are below this resolution. G4_wa base +.116 (.014); `GOAL_SCALE 0` +.019 (.014);
-`GOAL_SCALE_GB 0` +.040 (.022); every goal read off +.012 (.014). G3_pap base −.018 (.017) is within one SE of its
-null here; every goal read off −.014 (.015); `GOAL_SCALE_HSG 0` −.011 (.017); paired movements are .004 to .016.
-G2_heavy_ts: base +.078 (.001); `GAME_BASE −50` 0 exactly (`any_window_zero`); `GOAL_SCALE_HSG 0` +.055 (.001);
-`V8F_AV 0` paired −.005 (.002) (`any_window_strict`).
+the routes left at `GOAL_SCALE 0` are below this resolution. G4_wa, G3_pap and G2_heavy_ts are held-out
+statistics, so their run values are not written here (D0047); the runs report only what moves them. G4_wa: moved by
+`GOAL_SCALE 0` and by `GOAL_SCALE_GB 0`, and within one SE of its null with every goal read off. G3_pap: within one SE
+of its null in the base itself at this run size, and with every goal read off or `GOAL_SCALE_HSG 0`, so its routes are
+not resolved here. G2_heavy_ts: at its null with gaming off, `GAME_BASE −50` (`any_window_zero`); moved by `GOAL_SCALE_HSG 0` and,
+paired, by `V8F_AV 0` (`any_window_strict`).
 
 **Where the code disagrees with the model, or with an earlier guess.**
 * `no_goals` (`GOAL_SCALE 0`) leaves two mastery-approach reads on (above); "goal effects on behaviour" off needs
