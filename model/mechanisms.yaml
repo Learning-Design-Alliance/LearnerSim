@@ -802,9 +802,15 @@ mechanisms:
       - name: general factor plus noise (no comparison)
         mechanism: "self-concept = achievement + a general self-view + domain noise; low SC correlations from noise and a weak general factor"
         discriminating_prediction: "no negative cross-path conditional on achievement; Arens & Preckel 2018 and Guo 2018 report negative maths<->verbal cross-paths (against this rival)"
+        repo_evidence:
+          against:
+            - 'formal/supports RivalBacklog.lean (noContrast_crossPath_nonneg, noContrast_ratio_nonneg): with own achievement, a general self-view covarying equally with both achievements and classical measurement error, the population cross path and the far/matching ratio are never negative, so this rival cannot reach DC2_far''s or DC3_far_ratio''s negative far bands while they stand (rival backlog screen, 8 Dec 2026; issue #291 closed)'
       - name: suppression artefact
         mechanism: "negative cross-paths arise from regressing on highly correlated achievements (Arens & Preckel 2018 p. 29; Shieh 2006)"
         discriminating_prediction: "cross-paths vanish under experimental manipulation of one domain's feedback; experimental DCT studies (Moller & Koller 2001 type) test it"
+        repo_evidence:
+          against:
+            - 'formal/supports RivalBacklog.lean (noContrast_crossPath_nonneg with no general term): regression on correlated achievements measured with classical error gives a cross path >= 0 when there is no true contrast, so a suppression artefact cannot produce DC2_far''s or DC3_far_ratio''s negative far paths while those bands stand (rival backlog screen, 8 Dec 2026; issue #292 closed)'
       - name: age-dependent comparison
         mechanism: "comparison processes develop through elementary school (Harter; Arens & Preckel 2018 discussion), so A rises with age"
         discriminating_prediction: 'cross-path size increases from grade 2-3 to 5-6 (Ehm et al. 2014: contrast only at
@@ -5214,6 +5220,9 @@ mechanisms:
         through attribute()); the rival signed against is mindset-direct (C1 draft, out/audit/c1-drafts-2026-11-06/attribution-persistence.md)'
       discriminating_prediction: AT4 vanishes given attributions
       falsification_signature: none of its own (it is the form); see mindset-direct
+      repo_evidence:
+        none:
+          - 'not a rival; it restates the current form (world.py reads w.mindset only in attribute(), and only attribute()''s failure branch moves self-concept, goals or helplessness). The rival tested against the form is mindset-direct (rival backlog screen, 8 Dec 2026; issue #330 closed)'
     - id: mindset-direct
       mechanism: 'mindset acts on goals, effort beliefs and strategy directly, in success as in failure (Burnette et al. 2013),
         or on nothing (Li & Bates 2019); not through attributions for failure (proposed in the C1 draft)'
@@ -6252,6 +6261,9 @@ mechanisms:
                                  midpoint; 20 Nov, row 258: .54 and 5.3 before the source''s table was read) sinks the
                                  form in favour of occasion-instability. The published .51 (one study, n 26, no SE) points
                                  strongly against the form, recorded for C4, not counted; disclosed for V1 (row 258)'
+      repo_evidence:
+        for:
+          - 'absorbed into the current form on 20 Nov (row 263: the per-sitting fit term OCC_PT_SD), so it is no longer a rival (rival backlog screen, 8 Dec 2026; issue #339 closed)'
     certainty:
       equation: eta = A(level) - GAMMA_R overload + ZETA tau + CONTEXT_SD x + SUPPORT support + OCC_PT_SD z_(learner,
         setting, day), unautomated x 2 sigmoid(-psi); wrong turn CASCADE (world.py 2457-2488; OCC_PT_SD row 263)
@@ -6704,10 +6716,16 @@ mechanisms:
         (screen candidate A2; A, against the cohort''s own mean, could not carry a cohort''s shared deficit)'
       discriminating_prediction: 'persistence of a grade-3 gap on the grade-4 test inside .20-.60; failed the screen
         (.08-.19)'
+      repo_evidence:
+        against:
+          - 'scored in the 27 Nov carry-over screen (tests_run) against persistence_1y and fell short (.08-.19 against .20-.60); a fixed reference can carry a shared deficit in direction (RivalPairs gainFixed_shift_strict) but not at the size observed (rival backlog screen, 8 Dec 2026; issue #343 closed)'
     - id: ceiling-history
       mechanism: 'a slow history of conditions raises or lowers the intrinsic ceiling (screen candidate B)'
       discriminating_prediction: 'the same persistence band; failed the screen (new content starts near zero, where the
         ceiling barely binds)'
+      repo_evidence:
+        against:
+          - 'scored in the 27 Nov carry-over screen (tests_run) against persistence_1y and fell short; formal/supports RivalBacklog.lean ceiling_sensitivity shows why: a change in the ceiling moves logistic growth only at second order in theta, so new content starting near zero barely feels it (rival backlog screen, 8 Dec 2026; issue #344 closed)'
     tests_run:
     - '27 Nov 2026, carry-over screen and amendment 1 (N 150, seeds 0-1): the slow history on the rate passes
       (persistence .405, both guards hold); readiness and ceiling candidates fail persistence'

@@ -337,13 +337,15 @@ theorem attachment_gain_pos {G r θ L : ℝ} (hGr : 0 < G * r) (hL : 0 < L) (hθ
   have : θ / L < 1 := by rw [div_lt_one hL]; exact hθ
   exact mul_pos hGr (by linarith)
 
-/-- The change in the next answer's logit after an error, against after a success, in the current form: an ability
+/-- The change in a later day's answer logit after an error, against after a success, in the current form: an ability
 attribution (chance `pa`) adds helplessness `HT`, an effort attribution (`pe`) removes `ET`, each worth `k` on the
-logit, and a failed attempt keeps a share `fl` of the gain `g`. -/
+logit, and a failed attempt keeps a share `fl` of the gain `g`. Within a sitting the next answer does not read the
+attribution, since school-day practice fixes effort for the day; there only the `−g (1 − fl)` term acts, so the change
+is `≤ 0` and its sign separates the rival post-error-adjustment (#332). -/
 def postErrorShift (pa pe HT ET k g fl : ℝ) : ℝ := -(k * (pa * HT - pe * ET)) - g * (1 - fl)
 
-/-- **#332: the current form's post-error change is not signed**: it is `≥ 0` exactly when the effort attributions'
-relief outweighs the ability attributions' helplessness and the smaller gain. -/
+/-- **Across days, the current form's post-error change is not signed**: it is `≥ 0` exactly when the effort
+attributions' relief outweighs the ability attributions' helplessness and the smaller gain. -/
 theorem postError_shift_nonneg_iff (pa pe HT ET k g fl : ℝ) :
     0 ≤ postErrorShift pa pe HT ET k g fl ↔ k * pa * HT + g * (1 - fl) ≤ k * pe * ET := by
   unfold postErrorShift
