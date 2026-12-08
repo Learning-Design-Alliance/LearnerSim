@@ -162,6 +162,19 @@ theorem stab_two_owners {p p' q v κ κ' : ℝ} (hv : 0 < v) (hq : 0 < q) :
   · intro h; nlinarith
   · intro h; nlinarith
 
+/-- **DC4 from the six pair correlations** (`explore_selfconcept.stats`: the mean of the two near pairs, each counted
+twice, minus the mean of the four far pairs), near pairs maths-science and verbal-history. -/
+noncomputable def dc4 (rMS rVH rMV rMH rSV rSH : ℝ) : ℝ := (rMS + rVH) / 2 - (rMV + rMH + rSV + rSH) / 4
+
+/-- **When nothing tells near pairs from far pairs, DC4 is 0**: equal pair correlations give 0, and DC4 moves with
+any difference between a near pair and the far pairs. In the code only self-concept's update (`world.py:3757`,
+`family()`) and its residual's broad group (`sc_group`, `V8E2_PSI`) read the pairing, besides two family-aligned parts
+of the world outside self-concept: the coupling matrix's science-maths and history-verbal weights (`OMEGA_SCI_MATHS`,
+`OMEGA_HIST_VERB`, scaled by `C_COUPLING`) and the broad aptitudes (`APT_S`, 0 in the release base). -/
+theorem dc4_equal (r : ℝ) : dc4 r r r r r r = 0 := by unfold dc4; ring
+
+theorem dc4_near_shift (r δ : ℝ) : dc4 (r + δ) r r r r r = δ / 2 := by unfold dc4; ring
+
 /-! ## Value's achievement part (V8E_ach_to_value) -/
 
 /-- **The accuracy terms cancel between self-concept and its accuracy-only shadow.** `world.weekly_beliefs`:

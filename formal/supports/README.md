@@ -689,12 +689,131 @@ taught (`cued` in `world.attempt`).
 **Does not establish** the remaining targets on the list, which this batch did not attempt, nor whether the two
 fingerprints are estimable on a corpus.
 
+## 23. Target fingerprints, fourth batch: the self-concept regressions and the value and goal rows — `TargetFingerprints4.lean`
+
+The issue list's self-concept regressions (BF, DC, RE) and its value and goal rows (V8E, G). A fingerprint is a
+mechanism whose ablation alone puts the statistic at its null whatever every other constant is; mechanisms that only
+change its size are named beside it. Constants stay symbolic; each statistic is judged by its definition. Every claim
+was checked with `fingerprint_runs/sc_value_goal_run.py SPEC SEED` (N 1500, 360 school days, development seeds 0-1
+unless stated; base seeds 0-5). It computes each statistic with its harness's own code and snapshot days and takes
+every test sitting on a branch, so two SPECs differ only by their constants. Run values are means (seed SE); "paired"
+values are the mean per-seed difference from the base on the same seeds.
+
+| target | verdict | mechanism(s) | theorems |
+|---|---|---|---|
+| BF1_context, BF2_ratio | several | self-concept-comparison (`V8E2_LAM`), attribution-persistence (`AB_BETA`), observation-measurement (test error, with differences between classes) | `ols2_decomp`, `eiv_second`, `eiv_classmean`, `eiv_vanishes_iff` |
+| DC1_near, DC2_far, DC2_gap, DC3_near_ratio, DC3_far_ratio | several | self-concept-comparison (`V8E2_A`, `V8E2_SIGMA`), effort-state / value-achievement (`V8F_AV`), observation-measurement (test error) | `ols_decomp`, `ols_direct_iff`, `eiv_matrix` |
+| DC4_near_minus_far | several as defined; almost all self-concept-comparison | `V8E2_A` (and `V8E2_C`, `V8E2_PSI`); the broad aptitudes (`APT_S`) move it slightly | `dc4_equal`, `dc4_near_shift` |
+| RE1, RE2 | several | observation-measurement (test error), self-concept-comparison (`V8E2_SIGMA`), `V8F_AV` | `ols2_decomp`, `re2_without_effect`, `re2_without_effect_pos` |
+| RE4_coef, RE4_r | several | self-concept's carry-over and residual (`V8E2_SIGMA`, `RHO_SELF`, `V8E2_TAU`) and achievement's own persistence | `stab_two_owners` |
+| V8E2_r_sc_pre | several | `V8E2_SIGMA`, `V8F_AV`, test error | §20's `cov_sum_drop`, `noise_attenuates` |
+| V8E5_effort_on_value_given_sc | several | `V8F_AV`, and other effort terms that covary with value | `ols2_decomp` |
+| V8E6_VS6_within_ar | several | each part of value: `V8E_PHI_U`, `V8F_CA`, `V8F_PHI_S`, and self-concept's `V8E2_A`, `V8E2_LAM`, `V8E2_SIGMA` | `phiHat_weighted`, `ar1_part_phi`, `phi_two` |
+| V8E_C2_class_support | fingerprint candidate: value-achievement (`V8F_WC`); not proven | size: `V8F_CA`, `V8F_AV` | `ols2_decomp` |
+| V8E_ach_to_value | several | value-achievement (`V8F_CA`), attribution-persistence (`AB_BETA`), `V8F_AV`, and a fourth route not identified | `shadow_diff`, `ach_coef_zero`, `ach_coef_single`, `ols2_decomp` |
+| G1_pap, G1R_pap | several | goals-behaviour (`GOAL_SCALE`); in the code also peer-help-networks (`EXPLAIN_GOAL_SCALE`) and belonging-identity (`AE_GOAL_SCALE`) through the goal correlation | `papStep_odd`, `papIter_odd`, `scorr_neg_left`, `odd_mean_zero`, `goal_corr_mean_zero` |
+| G3_pap | several | help-seeking-gaming (`GOAL_SCALE_HSG`, the gaming gate's drivers) together with any goal read | as G1 |
+| G4_wa | several | goals-behaviour (`GOAL_SCALE`, `GOAL_SCALE_GB`, `HARV_WA`) and the ungated goal reads | as G1 |
+| G2_heavy_ts | **fingerprint (null): help-seeking-gaming** (gaming off) | size: the gaming gate's drivers under `GOAL_SCALE_HSG` (value, frustration, prior standing, item hardness) | `any_window_strict`, `any_window_zero` |
+
+**The regressions.** A population OLS coefficient is its direct path plus the regressors' share of every other path
+into the outcome (`ols_decomp`; two regressors in closed form, `ols2_decomp`), and the direct path alone survives only
+if every other path is uncorrelated with every regressor (`ols_direct_iff`). Self-concept in `world.weekly_beliefs`
+tracks weekly practice accuracy (`zs = lam * z + (1 - lam) * zc`, l. 3752; `target = own + sigma * resid`, l. 3764;
+the update, l. 3765), not the 40-item test the rows regress it on. So a test-error path is always there: a
+partner-domain, far-domain or class-mean coefficient with no comparison term (`eiv_second`, `eiv_partner`,
+`eiv_matrix`); a class-mean coefficient `a vu B / D`, positive when classes differ, opposite in sign to the
+class-relative term (`eiv_classmean`); and a self-concept coefficient on later achievement with no path from
+self-concept to achievement, `s ρ vt vu / D > 0` (`re2_without_effect`, `re2_without_effect_pos`). Runs (latent `@lat`
+or observed readout `@obs`, as each target is scored):
+
+* BF1_context@obs: base −.085 (.020); `V8E2_LAM 0` −.005 (.012); `AB_BETA 0` −.180 (.003); `V8E2_A`, `V8E2_LAM` and
+  `AB_BETA` all 0 +.024 (.005), the positive phantom effect `eiv_classmean` predicts; the same on 400-item tests −.016
+  (.017). BF2_ratio@obs follows: base −.264 (.066), `V8E2_LAM 0` −.016 (.037), all three 0 +.076 (.015).
+* DC2_far@obs: base −.095 (.011); `V8E2_A 0` −.046 (.017); all three 0 −.054 (.007); `V8F_AV 0` −.016 (.007).
+  DC2_gap@obs: base +.069 (.018); `V8E2_A 0` −.008 (.041); `V8F_AV 0` +.000 (.014); `V8E2_SIGMA 0` +.162 (.013).
+  DC1_near@lat: base −.027 (.012); `V8E2_SIGMA 0` +.090 (.011); `V8F_AV 0` −.011 (.012); 400-item tests −.072 (.001).
+  DC3_far_ratio@lat: base −.189 (.017); `V8E2_A 0` −.130 (.019); `V8F_AV 0` −.038 (.020).
+* DC4_near_minus_far@lat: base +.036 (.005, 6 seeds); `V8E2_A 0` −.002 (.008); with `V8E2_A 0` also `APT_S .5` −.001
+  (.008, paired on `V8E2_A 0` +.002 (.000)) and `C_COUPLING .3` −.006 (.003, paired −.003 (.005)); `V8E2_SIGMA 0`
+  +.135 (.005). Only self-concept's update and its residual's group read the near pairing (`dc4_equal`,
+  `dc4_near_shift`); two parts outside it are aligned with the pairing (the coupling matrix's science-maths and
+  history-verbal weights, and the broad aptitudes) and move it here by less than .004.
+* RE2: base +.110 (.006); 400-item tests +.065 (.003); `V8F_AV 0` +.090 (.007); `V8E2_SIGMA 0` +.307 (.008). RE1:
+  base +.114 (.006); `V8E2_SIGMA 0` +.132 (.009); 400-item tests +.125 (.000); `V8F_AV 0` +.125 (.005). RE4_r: base +.592
+  (.004); `V8E2_SIGMA 0` +.857 (.005); `V8F_AV` and `IDC`, `HELP_TAU`, `EFF_TAU`, `GOAL_SCALE` 0 +.541 (.005)
+  (`stab_two_owners`); RE4_coef moves with them.
+* V8E2_r_sc_pre: base +.294 (.011); `V8E2_SIGMA 0` +.604 (.021); `V8F_AV 0` +.257 (.015); 400-item tests +.353 (.011).
+* V8E5_effort_on_value_given_sc: base +.293 (.009); `V8F_AV 0` +.042 (.016); with `IDC`, `HELP_TAU`, `EFF_TAU` and
+  `GOAL_SCALE` also 0, +.049 (.015). The remainder is not from identity, helplessness or goals; its source is not
+  tested here (class incentive and conduct `pi` are the effort terms left).
+
+**Value's achievement part (V8E_ach_to_value).** The accuracy terms of self-concept's update cancel exactly between
+self-concept and its accuracy-only shadow `f_bach` (l. 3765 and 3768; `shadow_diff`), so with `V8F_CA = 0` and
+`AB_BETA = 0` (`attribute`, l. 4083) value (`v8f_value`, l. 2090-2091) reads no achievement. That is not enough for a
+zero coefficient (`ach_coef_zero`): any path from value to achievement makes the test covary with value's persistent
+part, which the start-of-year wave holds only in part. Runs (base 6 seeds, the rest 4): base +.099 (.007); `V8F_CA 0` +.049 (.007); also
+`AB_BETA 0` +.037 (.003); also `V8F_AV 0` +.029 (.004).
+
+**Within-person carry-over of value (V8E6_VS6_within_ar).** The statistic is the variance-weighted mean of its parts'
+own carry-overs (`phiHat_weighted`); an AR(1) part's own carry-over is its persistence (`ar1_part_phi`); a second part
+moves it whenever the persistences differ (`phi_two`). Value under V8F is a sum of parts with their own dynamics
+(l. 2090-2091: the trait, the self-concept residual, the support deviation `v8_u` at `V8E_PHI_U` (l. 2097), the
+achievement shadow, the state `f_S` at `V8F_PHI_S` (l. 2102)). Runs: base +.206 (.011); `V8E_PHI_U .5` +.121 (.009);
+`V8F_CA 0` +.146 (.011); `V8F_PHI_S .5` +.189 (.001); `V8E2_SIGMA 0` +.167 (.028); `V8E2_A 0` +.192 (.013).
+
+**Class support (V8E_C2_class_support).** Class-mean value reads class-mean support through `V8F_WC z(f_C)` in the
+trait (l. 2107; `P - Pc` has class mean 0). Runs: base +.507 (.050, 6 seeds); `V8F_WC 0` +.066 (.073, 8 seeds; paired
+−.398 (.039)); `V8F_CA`, `AB_BETA` and `V8F_AV` 0 move it by −.048 (.004). With `V8F_WC = 0` the statistic is at its
+null within this run's resolution, but other routes exist in the code (support reaches identity, `BS_TEACH`, and
+effort, `IDC`; class achievement reaches value through self-concept's cohort-relative part), so the fingerprint is a
+candidate, not a result.
+
+**The goal rows.** The goal states' weekly update (l. 3784, 3790) is odd in the goal draws for any pull
+(`papStep_odd`, `papIter_odd`), and negating a variable negates the sample correlation exactly (`scorr_neg_left`). So
+when no code path reads a goal, a goal's correlation with any outcome has mean 0 (`odd_mean_zero`,
+`goal_corr_mean_zero`). **The `no_goals` ablation (`GOAL_SCALE 0`) does not remove every goal read.** The peer-explain
+gate (`explains = ... & (g_best[:, MAP] > 0)`, l. 3038, scaled by `EXPLAIN_GOAL_SCALE × GOAL_SCALE_GB`, l. 3036) and
+agentic engagement (`ae_now = 0.5 * g_map + ...`, l. 3891, scaled by `AE_GOAL_SCALE × GOAL_SCALE_GB`, l. 3884) read the
+mastery-approach goal whatever `GOAL_SCALE` is, and the traits are correlated (`GOAL_CORR`), so the
+performance-approach and work-avoidance rows keep routes owned by peer-help-networks and belonging-identity. The
+gaming gate (l. 3179) reads no goal at all: `GOAL_SCALE × GOAL_SCALE_HSG` scales its drivers (value, frustration, prior
+standing, hardness). Runs (4 to 6 seeds; paired on base): G1_pap base +.025 (.009); `GOAL_SCALE 0` paired −.026
+(.004); every goal read off (`GOAL_SCALE`, `EXPLAIN_GOAL_SCALE`, `AE_GOAL_SCALE` 0) −.002 (.011), paired −.027 (.010);
+the routes left at `GOAL_SCALE 0` are below this resolution. G4_wa base +.116 (.014); `GOAL_SCALE 0` +.019 (.014);
+`GOAL_SCALE_GB 0` +.040 (.022); every goal read off +.012 (.014). G3_pap base −.018 (.017) is within one SE of its
+null here; every goal read off −.014 (.015); `GOAL_SCALE_HSG 0` −.011 (.017); paired movements are .004 to .016.
+G2_heavy_ts: base +.078 (.001); `GAME_BASE −50` 0 exactly (`any_window_zero`); `GOAL_SCALE_HSG 0` +.055 (.001);
+`V8F_AV 0` paired −.005 (.002) (`any_window_strict`).
+
+**Where the code disagrees with the model, or with an earlier guess.**
+* `no_goals` (`GOAL_SCALE 0`) leaves two mastery-approach reads on (above); "goal effects on behaviour" off needs
+  `EXPLAIN_GOAL_SCALE` and `AE_GOAL_SCALE` at 0 as well, or `GOAL_SCALE_GB` 0 together with `GOAL_SCALE`.
+* With every comparison term off, DC2_far stays negative (−.054), not positive as test error alone would make it
+  (`eiv_partner`). A test-only factor shared by the four tests (the test-importance motive `V8F_BI × f_m`, l. 4196) was
+  the first guess; `V8F_BI 0` moves DC2_far by +.004 (.001), so it is not the cause. Practice effort's value weight is:
+  `V8F_AV 0` takes DC2_far to −.016.
+* V8E_ach_to_value keeps +.029 (.004) with `V8F_CA`, `AB_BETA` and `V8F_AV` all 0: a fourth route, not identified (a
+  candidate, untested: perceived support, which value reads through `V8F_CP` and `V8F_WC` and which reaches achievement
+  through identity).
+* V8E5's remainder (+.049 with `V8F_AV` and the identity, helplessness and goal terms off) is not from the terms the
+  model named.
+
+**Proposed `discriminating` changes (for the band review; this section changes no target).** G2_heavy_ts: a null
+fingerprint of help-seeking-gaming; no ablation in `consolidate.ABLATIONS` turns gaming off, so the discrimination run
+could not single it out. V8E_C2_class_support: a candidate fingerprint of value-achievement (`V8F_WC`); the ablation to
+add is `V8F_WC 0`, with more seeds. DC4_near_minus_far: carried almost wholly by self-concept-comparison (`V8E2_A 0`);
+not a strict fingerprint. The rest stay as they are.
+
+**Does not establish** the sizes of any channel beyond these runs, whether a statistic is estimable on a corpus, or
+the source of the two remainders above. G3_pap's departure from its null is not resolved at this run size.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the twenty-one files above |
+| `LearnerSimSupports/*.lean` | the files above |
 | `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
-| `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21) |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 330 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21); `sc_value_goal_run.py SPEC SEED [N]` (§23) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 359 theorems, and its checker (the base project's, reading this `Audit.lean`) |

@@ -359,3 +359,5 @@ import LearnerSimSupports
 #print axioms TargetFingerprints4.goal_corr_mean_zero
 #print axioms TargetFingerprints4.any_window_strict
 #print axioms TargetFingerprints4.any_window_zero
+#print axioms TargetFingerprints4.dc4_equal
+#print axioms TargetFingerprints4.dc4_near_shift
