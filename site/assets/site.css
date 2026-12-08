@@ -228,3 +228,10 @@ dl.glossary dd.tech { color: var(--muted); font-size: .95rem; }
 .ladder span { background: var(--surface-2); border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
 .cards .card h3, .step h3, .pm h3, .status-pm h3 { font-size: 1.35rem; }
 .status-pm h3 a, .pm h3 a { text-decoration: none; }
+/* Progress page: one bar per row, filled to its share of the whole */
+.meter { display: grid; grid-template-columns: minmax(0, 17em) minmax(0, 1fr) auto; gap: 6px 14px; align-items: center; margin: 14px 0; font-size: .95rem; }
+.meter .bar { height: 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.meter .bar i { display: block; height: 100%; background: var(--accent); }
+.meter .bar i.alt { background: var(--s3); }
+.meter .m-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 560px) { .meter { grid-template-columns: minmax(0, 1fr) auto; } .meter .m-label { grid-column: 1 / -1; margin-top: 6px; } .meter .bar { grid-column: 1; } }
