@@ -164,3 +164,6 @@ import LearnerSimSupports
 #print axioms RivalPairs.gainMean_shift
 #print axioms RivalPairs.gainFixed_shift_strict
 #print axioms RivalPairs.one_gap_tie
+#print axioms RivalPairs.noFloor_is_power_one
+#print axioms RivalPairs.floor_effect_small
+#print axioms RivalPairs.failure_separates_spacing

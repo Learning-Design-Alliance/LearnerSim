@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic
 
@@ -26,6 +27,10 @@ memory. Every witness is synthetic.
   artefact of the testing date also ties with loss on the same form, and only a later occasion separates it.
 * A5, carry-over (`gainMean_shift`, `gainFixed_shift_strict`): a gain read against the cohort's own mean cannot carry a
   deficit the whole cohort shares; against a fixed reference it can.
+* A2, the floor and the spacing rules (`noFloor_is_power_one`, `floor_effect_small`, `failure_separates_spacing`):
+  with no floor the current form is the power law at `c = 1`; at `t / half ≤ ε` the floor moves theta by at most
+  `F ε`; after a failure the success-weighted rule (v7h, `f < 1`) shortens the half-life and the gap-only rule (v7f)
+  lengthens it.
 * B, memory constants (`one_gap_tie`): at one gap the labile part and its stability enter only through the loss
   `G (1 − exp(−t / S))`: every stability is matched by some labile part.
 -/
@@ -259,5 +264,60 @@ theorem one_gap_tie (G S : ℝ) {S' t : ℝ} (ht : 0 < t) (hS' : 0 < S') :
     rwa [Real.exp_zero] at this
   have hne : 1 - exp (-(t / S')) ≠ 0 := (sub_pos.mpr hlt).ne'
   exact div_mul_back hne
+
+/-! ## A2 (continued). The floor, and the power law with no floor -/
+
+/-- Theta after a gap of `x` half-lives (`x = t / half`) under the current form, above a floor `F`. -/
+noncomputable def withFloor (F θ x : ℝ) : ℝ := F + (θ - F) / (1 + x)
+
+/-- The power law `θ (1 + x)^(-c)` with no floor. -/
+noncomputable def powerNoFloor (c θ x : ℝ) : ℝ := θ * (1 + x) ^ (-c)
+
+/-- **Nested**: with no floor, the current form is the power law at `c = 1`. -/
+theorem noFloor_is_power_one (θ x : ℝ) : withFloor 0 θ x = powerNoFloor 1 θ x := by
+  unfold withFloor powerNoFloor
+  rw [Real.rpow_neg_one, zero_add, sub_zero, div_eq_mul_inv]
+
+/-- **Where the gap is short next to the half-life, the floor is nearly invisible**: the floor adds
+`F x / (1 + x) ≤ F x` to theta after the gap, so at `x ≤ ε` it moves theta by at most `F ε`. -/
+theorem floor_effect_small {F θ x ε : ℝ} (hF : 0 ≤ F) (hx : 0 ≤ x) (hε : x ≤ ε) :
+    0 ≤ withFloor F θ x - withFloor 0 θ x ∧ withFloor F θ x - withFloor 0 θ x ≤ F * ε := by
+  unfold withFloor
+  have hpos : 0 < 1 + x := by linarith
+  have hy : F / (1 + x) * (1 + x) = F := div_mul_back hpos.ne'
+  have hy0 : 0 ≤ F / (1 + x) := div_nonneg hF hpos.le
+  have hyF : F / (1 + x) ≤ F := by nlinarith [mul_nonneg hy0 hx]
+  rw [sub_div]
+  simp only [zero_add, sub_zero]
+  constructor
+  · nlinarith [mul_nonneg hy0 hx]
+  · nlinarith [mul_le_mul_of_nonneg_right hyF hx, mul_le_mul_of_nonneg_left hε hF]
+
+/-! ## A2 (continued). Two spacing rules -/
+
+/-- Rule v7h: a success multiplies the half-life by `1 + g2 (1 − R)` with `R = 1 / (1 + gap / half)`; a failure
+multiplies it by `f`. -/
+noncomputable def spaceV7h (g2 f half gap : ℝ) (ok : Bool) : ℝ :=
+  if ok then half * (1 + g2 * (1 - 1 / (1 + gap / half))) else half * f
+
+/-- Rule v7f: every retrieval multiplies the half-life by `1 + g (1 − exp(−gap / T))`, whatever its outcome. -/
+noncomputable def spaceV7f (g T half gap : ℝ) : ℝ := half * (1 + g * (1 - exp (-(gap / T))))
+
+/-- **A failure separates the two rules by direction**: with `f < 1`, v7h shortens the half-life after a failure,
+while v7f lengthens it (`g > 0`, `gap > 0`). -/
+theorem failure_separates_spacing {g2 f g T half gap : ℝ} (hf : f < 1) (hg : 0 < g) (hT : 0 < T) (hh : 0 < half)
+    (hgap : 0 < gap) : spaceV7h g2 f half gap false < half ∧ half < spaceV7f g T half gap := by
+  have hlt : exp (-(gap / T)) < 1 := by
+    have h0 : -(gap / T) < 0 := by
+      have : 0 < gap / T := div_pos hgap hT
+      linarith
+    have := Real.exp_lt_exp.mpr h0
+    rwa [Real.exp_zero] at this
+  constructor
+  · show half * f < half
+    nlinarith
+  · unfold spaceV7f
+    have : 0 < g * (1 - exp (-(gap / T))) := mul_pos hg (by linarith)
+    nlinarith
 
 end RivalPairs

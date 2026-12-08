@@ -362,6 +362,12 @@ is additive to first order (`conjProd_local`).
 over a summer with slower new learning, interference gives strictly less loss, for any strictly increasing loss map
 (`interference_less_summer_loss`).
 
+**The floor, the power law and spacing.** With no floor the current form is the power law `(1 + t/h)^(-c)` at
+`c = 1` (`noFloor_is_power_one`). At `t / h ≤ ε` the floor moves theta after the gap by at most `F ε`
+(`floor_effect_small`), so a power law with no floor ties with the floored form wherever gaps are short next to the
+half-life. After a failure the success-weighted rule (v7h, with `SP_FAIL < 1`) shortens the half-life while the
+gap-only rule (v7f) lengthens it (`failure_separates_spacing`).
+
 **Summer loss or a test artefact.** A form artefact ties with loss and the same form at both ends separates them
 (`form_artefact_ties`, `same_form_separates`). An artefact of the testing occasion ties with loss even on the same
 form (`date_artefact_ties_same_form`); only a later occasion separates it (`second_occasion_separates`). This is the
