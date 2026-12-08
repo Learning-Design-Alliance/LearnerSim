@@ -460,6 +460,11 @@ conflict between two communities at quadratic costs, the least-cost belief chang
 (`split_identity`, `split_least_cost`, `split_attained`), and its share rises with the cost of loosening belonging
 (`belief_share_rises`).
 
+**Synthesis.** A new cognition that resolves the conflict at a fixed construction cost `F` costs less than the
+least-cost compromise exactly when `d² > F (c1 + c2) / (c1 c2)` (`synthesis_threshold`), and the compromise coefficient
+rises with each cost (`compromise_rises_in_c2`, `compromise_rises_in_c1`), so the threshold falls as both commitments
+grow.
+
 **Does not establish** that learners defend beliefs, or how large any discount is; those are literature and data
 questions.
 
@@ -469,4 +474,4 @@ questions.
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
 | `LearnerSimSupports/*.lean` | the seventeen files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 208 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 211 theorems, and its checker (the base project's, reading this `Audit.lean`) |

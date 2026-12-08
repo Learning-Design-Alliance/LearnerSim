@@ -93,4 +93,35 @@ theorem belief_share_rises {c1 c2 c2' : ℝ} (h1 : 0 < c1) (h2 : 0 < c2) (h22 : 
   · nlinarith
   · exact mul_pos (by linarith) (by linarith)
 
+/-! Synthesis: a new cognition that resolves the conflict at a fixed construction cost `F`. -/
+
+/-- S1: synthesis costs less than the least-cost compromise exactly when the conflict passes a threshold. -/
+theorem synthesis_threshold {c1 c2 d F : ℝ} (h1 : 0 < c1) (h2 : 0 < c2) :
+    F < c1 * c2 * d ^ 2 / (c1 + c2) ↔ F * (c1 + c2) / (c1 * c2) < d ^ 2 := by
+  have hs : 0 < c1 + c2 := by linarith
+  have hp : 0 < c1 * c2 := mul_pos h1 h2
+  rw [lt_div_iff₀ hs, div_lt_iff₀ hp]
+  have e : c1 * c2 * d ^ 2 = d ^ 2 * (c1 * c2) := by ring
+  constructor <;> intro h <;> linarith
+
+/-- S2: the compromise coefficient rises with the cost of giving up belonging. -/
+theorem compromise_rises_in_c2 {c1 c2 c2' : ℝ} (h1 : 0 < c1) (h2 : 0 < c2) (h22 : c2 < c2') :
+    c1 * c2 / (c1 + c2) < c1 * c2' / (c1 + c2') := by
+  have ha : c1 + c2 ≠ 0 := by linarith
+  have hb : c1 + c2' ≠ 0 := by linarith
+  rw [← sub_pos, div_sub_div _ _ hb ha]
+  apply div_pos
+  · nlinarith [mul_pos (mul_pos h1 h1) (sub_pos.2 h22)]
+  · exact mul_pos (by linarith) (by linarith)
+
+/-- S2: and with the cost of revising the belief. -/
+theorem compromise_rises_in_c1 {c1 c1' c2 : ℝ} (h1 : 0 < c1) (h2 : 0 < c2) (h11 : c1 < c1') :
+    c1 * c2 / (c1 + c2) < c1' * c2 / (c1' + c2) := by
+  have ha : c1 + c2 ≠ 0 := by linarith
+  have hb : c1' + c2 ≠ 0 := by linarith
+  rw [← sub_pos, div_sub_div _ _ hb ha]
+  apply div_pos
+  · nlinarith [mul_pos (mul_pos h2 h2) (sub_pos.2 h11)]
+  · exact mul_pos (by linarith) (by linarith)
+
 end DissonanceBelonging

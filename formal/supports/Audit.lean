@@ -210,3 +210,6 @@ import LearnerSimSupports
 #print axioms DissonanceBelonging.split_least_cost
 #print axioms DissonanceBelonging.split_attained
 #print axioms DissonanceBelonging.belief_share_rises
+#print axioms DissonanceBelonging.synthesis_threshold
+#print axioms DissonanceBelonging.compromise_rises_in_c2
+#print axioms DissonanceBelonging.compromise_rises_in_c1
