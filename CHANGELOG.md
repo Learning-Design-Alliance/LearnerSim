@@ -280,6 +280,13 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Fixed
 
+- The clone lab's frozen file list (`model/lab/clone_lab.py` DEFAULT_FILES) lacked `gap_carry.py`, which
+  `patterns.py` has imported since D0072, so every targets and patterns job failed in a cloned lab
+  (ModuleNotFoundError). It now also holds the other model modules its files import (`layout.py`, `targets_files.py`
+  and the registry's parts, and the three `evaluate.py` imports inside functions), and `freeze()` skips a listed file
+  absent at an older frozen commit, recording it in `lab.json` (`absent_at_commit`). `checks/test_clone_lab_files.py`
+  (in CI) fails if any model module a listed file imports is missing from the list, and plants the missing
+  `gap_carry.py` to show it can fail. No model output changes.
 - Two statistics no longer crash the run. `kp_before` skips a component on which the world drew no trap item, as
   `kp_end` does (NaN only when no domain has one; issue #373). `z3_assistance` leaves out learners with no year-2
   maths attempt (NaN when fewer than ten remain). Only runs that crashed change: the fast tier is byte-identical
