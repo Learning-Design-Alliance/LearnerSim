@@ -152,7 +152,7 @@ GROUPS = [
    "A statement that a learner has mastered a stated set of tasks, in a stated context, over a stated time horizon, "
    "issued when the estimator is sure enough.",
    "The claim names the tasks and their weights, the context, the horizon, a cut on the domain score and an issuing "
-   "threshold τ; see <a href=\"methods.html#proofs\">What is proved about mastery claims</a>."),
+   "threshold τ; see <a href=\"proofs.html\">What is proved</a>."),
   ("posterior-mass", "Posterior mass",
    "The estimator's probability, after reading a learner's answers, that something is true of them, such as their "
    "domain score being at or above the cut.",
