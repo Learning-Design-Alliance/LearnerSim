@@ -33,7 +33,7 @@ memory. Every witness is synthetic.
   lengthens it.
 * B, memory constants (`one_gap_tie`): at one gap the labile part and its stability enter only through the loss
   `G (1 − exp(−t / S))`: every stability is matched by some labile part; two gaps, one twice the other, separate them
-  (`two_gaps_separate`).
+  (`two_gaps_separate`), and so do two gaps in any whole-number ratio (`gaps_ratio_separate`).
 -/
 
 namespace RivalPairs
@@ -291,6 +291,62 @@ theorem two_gaps_separate {G S G' S' t : ℝ} (ht : 0 < t) (hS : 0 < S) (hS' : 0
     rcases mul_eq_zero.mp key with h | h
     · exact absurd h hne
     · exact sub_eq_zero.mp h
+  have hdiv : t / S = t / S' := neg_inj.mp (Real.exp_injective huv)
+  have hSS : S = S' := by
+    rw [div_eq_div_iff hS.ne' hS'.ne'] at hdiv
+    exact (mul_left_cancel₀ ht.ne' hdiv).symm
+  refine ⟨hSS, ?_⟩
+  rw [← huv] at h1
+  exact mul_right_cancel₀ (sub_pos.mpr hlt).ne' h1
+
+/-- The geometric sum `1 + x + ⋯ + x^(n-1)`, the ratio of the losses at gaps `n t` and `t` when `x = exp(−t / S)`. -/
+def geomSum (n : ℕ) (x : ℝ) : ℝ := ∑ i ∈ Finset.range n, x ^ i
+
+theorem one_sub_pow_eq (n : ℕ) (x : ℝ) : 1 - x ^ n = (1 - x) * geomSum n x := by
+  unfold geomSum
+  linear_combination geom_sum_mul x n
+
+/-- With two or more terms the geometric sum is strictly increasing on `[0, ∞)`. -/
+theorem geomSum_strict {n : ℕ} (hn : 2 ≤ n) {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
+    geomSum n a < geomSum n b := by
+  unfold geomSum
+  apply Finset.sum_lt_sum
+  · intro i _
+    gcongr
+  · exact ⟨1, Finset.mem_range.mpr (by omega), by simpa using hab⟩
+
+/-- **Two gaps in any whole-number ratio separate the labile part from its stability**: if `(G, S)` and `(G', S')`
+give the same loss at `t` and at `n t` (`n ≥ 2`), with `G ≠ 0`, then `S = S'` and `G = G'`. The ratio of the two
+losses is the geometric sum `1 + x + ⋯ + x^(n-1)` in `x = exp(−t / S)`, which is strictly increasing in `S`. -/
+theorem gaps_ratio_separate {G S G' S' t : ℝ} {n : ℕ} (hn : 2 ≤ n) (ht : 0 < t) (hS : 0 < S) (hS' : 0 < S')
+    (hG : G ≠ 0) (h1 : labileLoss G S t = labileLoss G' S' t)
+    (h2 : labileLoss G S ((n : ℝ) * t) = labileLoss G' S' ((n : ℝ) * t)) :
+    S = S' ∧ G = G' := by
+  have en : ∀ s : ℝ, exp (-((n : ℝ) * t / s)) = exp (-(t / s)) ^ n := by
+    intro s
+    rw [← Real.exp_nat_mul]
+    congr 1
+    ring
+  have hlt : exp (-(t / S)) < 1 := by
+    have h0 : -(t / S) < 0 := by
+      have : 0 < t / S := div_pos ht hS
+      linarith
+    have := Real.exp_lt_exp.mpr h0
+    rwa [Real.exp_zero] at this
+  unfold labileLoss at h1 h2
+  rw [en S, en S', one_sub_pow_eq n (exp (-(t / S))), one_sub_pow_eq n (exp (-(t / S')))] at h2
+  have key : G * (1 - exp (-(t / S))) * (geomSum n (exp (-(t / S))) - geomSum n (exp (-(t / S')))) = 0 := by
+    linear_combination h2 - geomSum n (exp (-(t / S'))) * h1
+  have hne : G * (1 - exp (-(t / S))) ≠ 0 := mul_ne_zero hG (sub_pos.mpr hlt).ne'
+  have hg : geomSum n (exp (-(t / S))) = geomSum n (exp (-(t / S'))) := by
+    rcases mul_eq_zero.mp key with h | h
+    · exact absurd h hne
+    · exact sub_eq_zero.mp h
+  have huv : exp (-(t / S)) = exp (-(t / S')) := by
+    rcases lt_trichotomy (exp (-(t / S))) (exp (-(t / S'))) with h | h | h
+    · exact absurd hg (geomSum_strict hn (exp_pos _).le h).ne
+    · exact h
+    · exact absurd hg (geomSum_strict hn (exp_pos _).le h).ne'
   have hdiv : t / S = t / S' := neg_inj.mp (Real.exp_injective huv)
   have hSS : S = S' := by
     rw [div_eq_div_iff hS.ne' hS'.ne'] at hdiv

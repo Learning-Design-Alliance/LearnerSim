@@ -168,3 +168,6 @@ import LearnerSimSupports
 #print axioms RivalPairs.floor_effect_small
 #print axioms RivalPairs.failure_separates_spacing
 #print axioms RivalPairs.two_gaps_separate
+#print axioms RivalPairs.one_sub_pow_eq
+#print axioms RivalPairs.geomSum_strict
+#print axioms RivalPairs.gaps_ratio_separate
