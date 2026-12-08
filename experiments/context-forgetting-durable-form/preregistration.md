@@ -54,8 +54,8 @@ half-life (KC_HALF 195 d, rescaled at lessons, by spacing and by failure).
 
 What each arm predicts:
 - **PW and TR** lose about 2.5 times as much of the above-floor gain by 30 d as BASE, and the same share at a year.
-- **KCH** loses more at 30 d too, but also far more at a year. That is the handoff's warning: a shorter KC_HALF alone
-  breaks the long gap.
+- **KCH** loses more at 30 d too, but also far more at a year. That is the known risk of this arm: a shorter KC_HALF
+  alone breaks the long gap.
 
 The rival test's two questions:
 - **Q1: is the default rejected?** Yes, if BASE fails REVIEW (section 7) and some arm passes all three parts.
@@ -67,7 +67,7 @@ The rival test's two questions:
 
 - **Unit.** The simulated world, one per (arm, seed).
 - **Settings.** The release base (`world.py` defaults, release base c6e49e9e1f3fa037) plus each arm's OVERRIDE above.
-  This is branch `context-forgetting-durable-form`, commit 6b1c4fb. `DUR_FORM` is off by default and byte-identical
+  This is branch `context-forgetting-durable-form` at 6b1c4fbbea8e4502fbb387d35566938567c49f44. `DUR_FORM` is off by default and byte-identical
   when off: the fast tier passes, IDENTITY is exact, and `checks/test_dur_form.py` checks it.
 - **Seeds.** All are spent development seeds:
   - stream, seeds 0-3;
@@ -193,3 +193,14 @@ No row-level data.
 
 Simulation only, no participants. The corpus range is an aggregate of public corpora under their own terms, read by the
 programme. No learner row enters this repository.
+
+## Amendment 1 (8 Dec 2026): wording only
+
+Two lines were reworded after the runs so the file passes the repository's name check. Nothing else changed: no
+prediction, threshold, arm, seed, statistic or verdict string.
+- Section 3, the KCH prediction: it pointed to a note readers of this repository cannot open. It now states the risk
+  that note described: a shorter KC_HALF alone breaks the long gap.
+- Section 4, settings: the commit was given as a short hash, which the check refuses. It is now the full hash of the
+  same commit, 6b1c4fbbea8e4502fbb387d35566938567c49f44.
+
+The text as registered before any run is in this file's history at 615646a40be5271bfe3732bd9becbd2457671555.

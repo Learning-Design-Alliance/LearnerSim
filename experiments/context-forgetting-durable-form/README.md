@@ -13,7 +13,7 @@ flattens do three things together?
 So no arm's REVIEW part is read, and no arm is a candidate. The release base keeps its hyperbolic durable form.
 `DUR_FORM` stays in `world.py`, off by default and byte-identical when off. It is a tested switch, not an adoption.
 
-Aggregates: `out/durable-forms.json`. Settings: branch `context-forgetting-durable-form` at 6b1c4fb; spent seeds only.
+Aggregates: `out/durable-forms.json`. Settings: branch `context-forgetting-durable-form` at 6b1c4fbbea8e4502fbb387d35566938567c49f44; spent seeds only.
 
 ## The floor
 
@@ -29,8 +29,8 @@ a value below 0 and beyond 2 seed SDs (.013). The sign is wrong and the size is 
 - Review components in the stream are mostly consolidated, with long half-lives after spacing. Over 30 days their
   durable loss is small under any of the four forms.
 
-So the instrument is not at fault: the simulator puts little of its forgetting where the durable form acts. The
-handoff records this as a question for the labile trace and consolidation, not for `DUR_FORM`.
+So the instrument is not at fault: the simulator puts little of its forgetting where the durable form acts. That is a
+question for the labile trace and consolidation, not for `DUR_FORM`.
 
 ## The readings, reported beside the verdicts (exploratory, since the floor failed)
 
