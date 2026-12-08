@@ -30,6 +30,10 @@ SPECS = {
     "eff_off": "V8F_AV=0.0,IDC=0.0,HELP_TAU=0.0,EFF_TAU=0.0,GOAL_SCALE=0.0",
     "ca0": "V8F_CA=0.0",
     "ca0_ab0": "V8F_CA=0.0,AB_BETA=0.0",
+    "ca0_ab0_av0": "V8F_CA=0.0,AB_BETA=0.0,V8F_AV=0.0",
+    # DC4 with far comparison off: the family-aligned parts of the world outside self-concept
+    "A0_apt": "V8E2_A=0.0,APT_S=0.5",
+    "A0_coup": "V8E2_A=0.0,C_COUPLING=0.3",
     "wc0": "V8F_WC=0.0",
     "phis5": "V8F_PHI_S=0.5",
     "phiu5": "V8E_PHI_U=0.5",

@@ -21,7 +21,10 @@ beside it. Every constant stays symbolic, and each statistic is judged by its de
   persistence as separate owners (`stab_two_owners`).
 * **Value's achievement part (V8E_ach_to_value).** In the code the accuracy terms of self-concept's update cancel
   exactly between self-concept and its accuracy-only shadow (`shadow_diff`), so with `V8F_CA = 0` and `AB_BETA = 0`
-  value reads no achievement and the row's coefficient is 0 (`ach_coef_zero`); either constant alone moves it.
+  value reads no achievement. The coefficient is 0 only if, besides, the test is uncorrelated with both waves of
+  value (`ach_coef_zero`); a path from value to achievement (practice effort's value weight `V8F_AV`) correlates the
+  test with value's persistent part, which the start-of-year wave holds only in part, and `ols2_decomp` then gives a
+  nonzero coefficient. So three constants each move it.
 * **Within-person carry-over of value (V8E6_VS6_within_ar).** The statistic is a variance-weighted mean of its parts'
   own carry-overs (`phiHat_weighted`, `ar1_part_phi`), so each part's persistence and weight moves it (`phi_two`).
 * **Goal correlations (G1_pap, G1R_pap, G3_pap, G4_wa).** The goal states' weekly update is odd in the goal draws
@@ -170,8 +173,9 @@ theorem shadow_diff (b f ρ S own σ r K : ℝ) :
     (b + (ρ * (S * (own + σ * r) - b) - S * K)) - (f + (ρ * (S * own - f) - S * K)) =
       (b - f) + ρ * (S * σ * r - (b - f)) := by ring
 
-/-- **No achievement in either value wave, no coefficient**: when the test is uncorrelated with both waves of value,
-its coefficient is 0. -/
+/-- **No covariance with either value wave, no coefficient**: when the test is uncorrelated with both waves of value,
+its coefficient is 0. Value reading no achievement is not enough for this: a path from value to achievement makes
+the test covary with value. -/
 theorem ach_coef_zero (v₁ v₂ c₁ : ℝ) : (ols2 v₁ v₂ 0 c₁ 0).2 = 0 := by
   unfold ols2; simp
 
