@@ -40,6 +40,8 @@ jobs:
         run: python3 checks/fast_tier.py
       - name: The long-gap and day-carry statistics against constructed logs (checks/test_gap_carry.py; D0072)
         run: python3 checks/test_gap_carry.py
+      - name: The clone lab's frozen file list holds every model module its jobs import (checks/test_clone_lab_files.py)
+        run: python3 checks/test_clone_lab_files.py
       - name: E3's learner and day random-effect option, off byte-identical and on reproducing its reference (checks/test_e3_re.py)
         env:
           OMP_NUM_THREADS: "1"

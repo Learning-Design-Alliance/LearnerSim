@@ -16351,7 +16351,7 @@ entries:
     locator: NONE
     read_level: NONE
   quantity_measured: none (a switch)
-  quantity_used: '0: off (the release); consolidation, a labile-to-durable transfer rule on M1 that moves latent labile strength out of G into the durable part: 1 SLEEP (a share G9_CONS_K of the still-retrievable labile trace G x ret per calendar night, capped so the night never raises theta), 2 RETR (G9_CONS_K of G at the first successful retrieval of a learner and component on a calendar day), 3 DOL (of each labile fall, a share min(1, G9_CONS_K x theta / limit), moved as ret falls), 4 CHAINC (of each labile fall, a share min(1, G9_CONS_K x S), moved as ret falls; the conserving form of G9_TT 1). G9 5 only; not with G9_TT or G9_DL'
+  quantity_used: '0: off (the release); consolidation, a labile-to-durable transfer rule on M1 that moves latent labile strength out of G into the durable part: 1 SLEEP (a share G9_CONS_K of the still-retrievable labile trace G x ret per calendar night, capped so the night never raises theta), 2 RETR (G9_CONS_K of G at the first successful retrieval of a learner and component on a calendar day), 3 DOL (of each labile fall, a share min(1, G9_CONS_K x theta / limit), theta and the limit read at the last G9 event or gain, moved as ret falls), 4 CHAINC (of each labile fall, a share min(1, G9_CONS_K x S), moved as ret falls; the conserving form of G9_TT 1). G9 5 only; not with G9_TT or G9_DL'
   match:
     verdict: n/a
     reason: a switch, scale or unit, not a sourced number
