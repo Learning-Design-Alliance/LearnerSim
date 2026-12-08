@@ -7,13 +7,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 Nothing yet.
 
-## 1.1.0 (to be tagged with research release learning-model-2026 1.1.0)
+## 1.1.0 (tagged v1.1.0, with research release learning-model-2026 1.1.0)
 
 V1.1, the version the research release *An Open, Bottom-Up Simulator of Learning* (learning-model-2026 1.1.0) reads:
 its tuned targets and known-answer battery are read on the 1.1.0 release base (D0063, D0064; record D0074).
 
-- Simulator commit: 650ff54dfa67c250977b18bcda8c8f59339015c1 (the tag goes on the merge of this section, whose model
-  code is the same).
+- Simulator commit: 650ff54dfa67c250977b18bcda8c8f59339015c1, tagged `v1.1.0`.
 - Release base digest: `c6e49e9e1f3fa037` (`checks/reference/base.json`, checked by the fast tier's BASE check).
 - Fast tier reference: `checks/reference/release-base-n500-seed0.json`, SHA-256
   3ece7e15370a2a6cd542460cce43144a8671339ab34f4c6f00a328284f52aea6; `checks/reference/base.json`, SHA-256
