@@ -128,7 +128,7 @@ theorem deriv_neg_iff {s K L c θ k q : ℝ} (hθ : 0 < θ) (hL : L ≠ 0) (hk :
     have h2 : (1 - k) * (c * q * (1 - q) - K * k * (θ / L) * (q - (1 - s))) < 0 :=
       mul_neg_of_pos_of_neg h1k (by linarith)
     rw [← e] at h2
-    exact (pos_and_neg_or_neg_and_pos_of_mul_neg h2).resolve_right (fun h' => absurd h'.1 (not_lt.mpr hθ.le)) |>.2
+    exact neg_of_mul_neg_right h2 hθ.le
 
 /-- Below `1 − SLIP` the criterion never holds: the answer rises with theta (the region of `respond_mono`). -/
 theorem deriv_pos_below_cap {s K c θ L k q : ℝ} (hc : 0 < c) (hK : 0 ≤ K) (hk0 : 0 ≤ k) (hθ : 0 < θ) (hL : 0 < L)
@@ -262,17 +262,21 @@ theorem age_path_two_reads_separate {ρ β0 cc k0 k1 kc : ℝ} (hcc : cc ≠ 0) 
       relax ρ β0 (fun _ => 0) (fun _ => kc) (fun _ => cc) 1)
     (h2 : relax ρ β0 (fun _ => 0) (fun t => if t = 0 then k0 else k1) (fun _ => cc) 2 =
       relax ρ β0 (fun _ => 0) (fun _ => kc) (fun _ => cc) 2) : False := by
-  simp only [relax, if_pos, mul_zero, add_zero] at h1 h2
-  simp only [show (1 : ℕ) = 0 + 1 from rfl, if_neg (Nat.one_ne_zero)] at h2
-  norm_num at h1 h2
-  have e0 : k0 = kc := by
-    rcases h1 with h | h
-    · exact h
-    · exact absurd h hcc
-  subst e0
-  rcases h2 with h | h
-  · linarith
-  · exact hcc h
+  have r1 : ∀ k : ℕ → ℝ, relax ρ β0 (fun _ => 0) k (fun _ => cc) 1 = (1 - ρ) * β0 + ρ * 0 - k 0 * cc :=
+    fun k => rfl
+  have r2 : ∀ k : ℕ → ℝ, relax ρ β0 (fun _ => 0) k (fun _ => cc) 2 =
+      (1 - ρ) * relax ρ β0 (fun _ => 0) k (fun _ => cc) 1 + ρ * 0 - k 1 * cc := fun k => rfl
+  rw [r2, r2, h1] at h2
+  rw [r1, r1] at h1
+  have a0 : (if (0 : ℕ) = 0 then k0 else k1) = k0 := if_pos rfl
+  have a1 : (if (1 : ℕ) = 0 then k0 else k1) = k1 := if_neg Nat.one_ne_zero
+  simp only [if_true] at h1
+  simp only [a1] at h2
+  have e0 : (k0 - kc) * cc = 0 := by linarith
+  have e1 : (k1 - kc) * cc = 0 := by linarith
+  have := (mul_eq_zero.mp e0).resolve_right hcc
+  have := (mul_eq_zero.mp e1).resolve_right hcc
+  linarith
 
 /-- `weekly_adolescence`'s autonomy gap `max(0, AUT_NEED0 + AUT_P p − offer)` at AUT_NEED0 0, AUT_P 1. -/
 noncomputable def autGap (p offer : ℝ) : ℝ := max 0 (p - offer)

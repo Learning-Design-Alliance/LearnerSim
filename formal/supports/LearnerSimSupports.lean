@@ -17,3 +17,7 @@ import LearnerSimSupports.UncertaintyFaith
 import LearnerSimSupports.ParentClaims
 import LearnerSimSupports.DissonanceBelonging
 import LearnerSimSupports.RivalBacklog
+import LearnerSimSupports.OpenProofsSigns
+import LearnerSimSupports.OpenProofsRanges
+import LearnerSimSupports.OpenProofsCL
+import LearnerSimSupports.OpenProofsLD

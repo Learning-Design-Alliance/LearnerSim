@@ -20,8 +20,22 @@ NEED0_BOX, P_BOX, ELEM_BOX, MS_BOX = (F(-1, 2), F(1, 2)), (F(1, 2), F(2)), (F(1,
 RHO_SELF = F(1, 10)
 # measured from the code (test_failure_attribution_shares; two seeds): p_a / p_e for a failure
 R_ATTR = (F(57, 100), F(65, 100))
-# DV1_r_maths_verbal's band (unsealed, model/target-ages.json) and an error ratio up to 1 (reliability 1/2)
-RHO_BAND, SM_MAX = (F(15, 100), F(35, 100)), F(1)
+# DV1_r_maths_verbal's band, read at run time from model/target-ages.json (an unsealed entry), and an error ratio up to
+# 1 (reliability 1/2)
+SM_MAX = F(1)
+
+
+def _dv1_band():
+    import json
+    import re
+    from pathlib import Path
+    e = json.loads((Path(__file__).resolve().parents[3] / "model" / "target-ages.json").read_text())["DV1_r_maths_verbal"]
+    assert "band" in e and "band" not in e.get("sealed_fields", [])
+    lo, hi = re.findall(r"\.\d+", e["band"])[:2]
+    return F(lo), F(hi)
+
+
+RHO_BAND = _dv1_band()
 
 
 def q(x):
@@ -104,6 +118,7 @@ def main(check=False):
         assert he["for every measured ratio"]["HT_max"] == F(30, 100) / R_ATTR[1]
         assert he["defaults admissible for a non-negative change"] is False
         assert co["KAPPA_SELF_box_all_admissible"] and co["V8E2_A_min"] < F(4, 10)
+        assert co["threshold_max"] == RHO_BAND[1] * SM_MAX / (1 + SM_MAX - RHO_BAND[1] ** 2)
         assert au["defaults in region"] and not au["AUT_MS < AUT_ELEM binds in the box"]
     return he, co, au
 

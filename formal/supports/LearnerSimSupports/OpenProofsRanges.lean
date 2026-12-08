@@ -107,9 +107,6 @@ theorem contrast_threshold_le {ρ sm ρmax smax : ℝ} (hρ0 : 0 ≤ ρ) (hρ : 
     mul_nonneg hs0 (sub_nonneg.2 hρ), mul_nonneg (mul_nonneg hsm0 hs0) (sub_nonneg.2 hρ),
     mul_nonneg (mul_nonneg (mul_nonneg hρ0 hρm0) hsm0) (sub_nonneg.2 hρ)]
 
-/-- At the DV1 band's upper end (ρ .35) and an error ratio up to 1 (reliability 1/2), the threshold is below .19. -/
-theorem contrast_threshold_box_value : (0.35 : ℝ) * 1 / (1 + 1 - 0.35 ^ 2) < 0.19 := by norm_num
-
 /-! ## The autonomy constants -/
 
 /-- `weekly_adolescence`'s gap `max(0, AUT_NEED0 + AUT_P p − offer)`. -/
