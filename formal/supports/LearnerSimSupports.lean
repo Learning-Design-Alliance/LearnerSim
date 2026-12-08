@@ -12,3 +12,4 @@ import LearnerSimSupports.MemoryM1
 import LearnerSimSupports.MemoryReach
 import LearnerSimSupports.RivalPairs
 import LearnerSimSupports.TacitPolymotive
+import LearnerSimSupports.UncertaintyFaith

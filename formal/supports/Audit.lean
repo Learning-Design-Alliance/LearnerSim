@@ -181,3 +181,11 @@ import LearnerSimSupports
 #print axioms TacitPolymotive.optimal_scale_invariant
 #print axioms TacitPolymotive.weight_raises_own_time
 #print axioms TacitPolymotive.weight_lowers_other_time
+#print axioms UncertaintyFaith.protected_never_traded
+#print axioms UncertaintyFaith.weighted_sum_trades_protected
+#print axioms UncertaintyFaith.ties_when_protected_equal
+#print axioms UncertaintyFaith.one_observation_tie
+#print axioms UncertaintyFaith.prior_gain_falls
+#print axioms UncertaintyFaith.source_trust_separates
+#print axioms UncertaintyFaith.maxmin_value
+#print axioms UncertaintyFaith.narrowing_raises_maxmin

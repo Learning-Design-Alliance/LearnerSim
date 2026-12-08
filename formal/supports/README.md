@@ -404,10 +404,26 @@ for any increasing outcome, without concavity.
 **Does not establish** strict effects (those need interior optima and smooth outcomes), the sizes of any reversal at a
 real target's noise, or which store or weights hold.
 
+## 15. Uncertainty, ambiguity and faith — `UncertaintyFaith.lean`
+
+**Protected values.** A lexicographic preference that puts one good first is represented by no weighted sum with
+positive weights (`weighted_sum_trades_protected`): under a weighted sum a large enough gain in the other good always
+buys a loss of the protected one, which the protected value never allows (`protected_never_traded`). Where every option
+holds the protected good level, the two choose alike (`ties_when_protected_equal`).
+
+**Faith as a high-precision prior; trust by source.** One update matches some constant learning rate
+(`one_observation_tie`), but the prior's gain falls from the first observation to the second (`prior_gain_falls`).
+Different trust in two sources moves the belief by different amounts on the same evidence (`source_trust_separates`).
+
+**Ambiguity.** The maxmin value over a band of success chances is the value at its lower edge (`maxmin_value`), which
+ties with a risk model holding that belief; narrowing the band at a fixed centre raises it (`narrowing_raises_maxmin`).
+
+**Does not establish** which form learners hold, or the size of any separation at a real target's noise.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the fourteen files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 179 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSupports/*.lean` | the fifteen files above |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 187 theorems, and its checker (the base project's, reading this `Audit.lean`) |
