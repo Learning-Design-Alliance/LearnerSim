@@ -1,6 +1,6 @@
 {
  "spec_version": "1.1.0",
- "about": "The Lean specification of LearnerSim's code at version 1.1.0 (tag v1.1.0, simulator commit 650ff54dfa67c250977b18bcda8c8f59339015c1), checked by tools/check_spec_drift.py. Each definition names the functions it specifies; hashes are SHA-256 of each function's source (all module-level definitions of the name, in file order). The switches are the module defaults the transcribed branches assume. Hashes are of main at the time the spec was written; the functions' release-base behaviour is 1.1.0's (see README.md, 'Since the tag').",
+ "about": "The Lean specification of LearnerSim's code at version 1.1.0 (tag v1.1.0; its simulator_commit below), checked by tools/check_spec_drift.py. Each definition names the functions it specifies; hashes are SHA-256 of each function's source (all module-level definitions of the name, in file order). The switches are the module defaults the transcribed branches assume. Hashes are of main at the time the spec was written; the functions' release-base behaviour is 1.1.0's (see README.md, 'Since the tag').",
  "simulator_commit": "650ff54dfa67c250977b18bcda8c8f59339015c1",
  "lean": {
   "package": "formal/supports",
