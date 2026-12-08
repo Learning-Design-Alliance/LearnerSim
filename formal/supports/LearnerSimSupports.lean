@@ -19,3 +19,4 @@ import LearnerSimSupports.DissonanceBelonging
 import LearnerSimSupports.RivalBacklog
 import LearnerSimSupports.TargetFingerprints
 import LearnerSimSupports.TargetFingerprints2
+import LearnerSimSupports.TargetFingerprints4
