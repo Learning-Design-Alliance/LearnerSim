@@ -2,7 +2,7 @@
 
 Each test calls the real functions or runs the real code path for a short while; none reads a target value or band.
 
-    cd /home/user/LearnerSim && OMP_NUM_THREADS=1 python3 -m pytest formal/supports/tests/test_open_proofs_signs.py -q
+    OMP_NUM_THREADS=1 python3 -m pytest formal/supports/tests/test_open_proofs_signs.py -q
 """
 from __future__ import annotations
 

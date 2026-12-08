@@ -692,7 +692,7 @@ fingerprints are estimable on a corpus.
 
 Each result models the code's call structure and timing, quotes the line each assumption rests on (in the theorem
 docstrings), and is checked against the real code by a Hypothesis test or a short run (`tests/test_open_proofs_*.py`;
-`cd /home/user/LearnerSim && OMP_NUM_THREADS=1 python3 -m pytest formal/supports/tests -q`; Z3 for the box arithmetic in
+`OMP_NUM_THREADS=1 python3 -m pytest formal/supports/tests -q`; Z3 for the box arithmetic in
 `tests/z3_constant_ranges.py`).
 
 **The sign through the answer (C).** `p_of` reads theta in the logit (through `ability`) and in `known(θ / L)`. The
