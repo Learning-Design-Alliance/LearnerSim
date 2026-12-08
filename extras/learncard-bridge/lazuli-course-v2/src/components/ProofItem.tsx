@@ -3,22 +3,23 @@ import { useId, useState } from 'react'
 import { useCheck, useRemoteState } from '@lazuli-ai/sdk/react'
 import { Check, Cross } from './icons'
 import type { Item, ItemResult } from '../content/skills'
-import { itemKey } from './SkillState'
+import { checkId, itemKey } from './SkillState'
 
 /**
- * One proof item: pick, then submit. One attempt only, because a pass can become a credential.
+ * One proof item: pick, then submit. One attempt per run, because a pass can become a credential.
  * The platform records goal evidence through `useCheck`; the same answer is also stored under its
- * own key for the claim packet.
+ * own key for the claim packet. `run` > 0 (a test run) gives the check a fresh id and key.
  */
-export function ProofItem({ item, n, of, goalId }: { item: Item; n: number; of: number; goalId: string }) {
+export function ProofItem({ item, n, of, goalId, run = 0 }: { item: Item; n: number; of: number; goalId: string; run?: number }) {
+  const id = checkId(item.id, run)
   const { current, record, loading } = useCheck<{ chosen: string }>({
-    id: item.id,
+    id,
     kind: 'multiple-choice',
     goals: [goalId],
     title: item.question,
     maxAttempts: 1,
   })
-  const [, setStored] = useRemoteState<ItemResult | null>(itemKey(item.id), null)
+  const [, setStored] = useRemoteState<ItemResult | null>(itemKey(item.id, run), null)
   const [pick, setPick] = useState<string | null>(null)
   const legendId = useId()
   const chosen = current?.chosen ?? null
@@ -37,7 +38,7 @@ export function ProofItem({ item, n, of, goalId }: { item: Item; n: number; of: 
   }
 
   return (
-    <section className="pi" id={item.id}>
+    <section className="pi" id={id}>
       <fieldset className="pi__set" aria-describedby={legendId}>
         <legend className="pi__q" id={legendId}>
           <span className="pi__n">
@@ -59,7 +60,7 @@ export function ProofItem({ item, n, of, goalId }: { item: Item; n: number; of: 
                 <label>
                   <input
                     type="radio"
-                    name={item.id}
+                    name={id}
                     value={o.id}
                     checked={answered ? o.id === chosen : o.id === pick}
                     disabled={answered}

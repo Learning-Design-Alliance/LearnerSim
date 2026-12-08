@@ -1,6 +1,7 @@
 {
   "spec": "hcp-demo/claim-packet/0.2",
   "synthetic": true,
+  "testMode": true,
   "generatedAt": "2026-12-07T20:00:00.000Z",
   "source": {
     "platform": "lazuli",

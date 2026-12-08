@@ -120,9 +120,12 @@ python3 bridge.py send fixtures/dana-v2-certificate.json --recipient you@example
 
 Fixtures come from the course's own `buildPacket`:
 `node --experimental-strip-types --no-warnings fixtures/make_fixtures_v2.mts fixtures`.
-`python3 -m unittest -v` runs all 44 tests. The 21 tests for 0.2 cover the four fixtures, eleven
-tamperings, the credential shapes and the CLI.
+`python3 -m unittest -v` runs all 46 tests. The 23 tests for 0.2 cover the four fixtures, eleven
+tamperings, the credential shapes, test mode and the CLI. Test mode: requests from the course's
+test runs carry `testMode: true`; their credentials are named "(test)" and production sends are refused.
 
+INTEGRATION.md answers the nine questions from the first review: org authorization, test runs,
+webhooks, ConsentFlow, xAPI, a LearnCard app, pathways, refresh, and a Lazuli wallet.
 LEARNCARD.md maps LearnCard's features, says what a "pathway" means here, and says which features
 we'd use next.
 

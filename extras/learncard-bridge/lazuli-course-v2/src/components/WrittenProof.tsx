@@ -4,7 +4,7 @@ import { useRemoteState } from '@lazuli-ai/sdk/react'
 import type { GradeResult } from '@lazuli-ai/sdk'
 import { FreeResponse } from './FreeResponse'
 import type { Skill, WrittenResult } from '../content/skills'
-import { writtenKey } from './SkillState'
+import { checkId, writtenKey } from './SkillState'
 
 /** SHA-256 of the answer as written (trimmed, NFC), as `sha256:<hex>`; null where unavailable. */
 async function digestOf(text: string): Promise<string | null> {
@@ -23,10 +23,10 @@ async function digestOf(text: string): Promise<string | null> {
  * criteria were met, whether it passed, the grading run's submission id, and a digest of the
  * answer. The answer itself stays in Lazuli with the graded submission.
  */
-export function WrittenProof({ skill }: { skill: Skill }) {
+export function WrittenProof({ skill, run = 0 }: { skill: Skill; run?: number }) {
   const proof = skill.proof
   const textRef = useRef('')
-  const [stored, setStored] = useRemoteState<WrittenResult | null>(writtenKey(skill.goalId), null)
+  const [stored, setStored] = useRemoteState<WrittenResult | null>(writtenKey(skill.goalId, run), null)
   if (proof.kind !== 'written') return null
 
   const prompt = [
@@ -67,7 +67,7 @@ export function WrittenProof({ skill }: { skill: Skill }) {
         You have two attempts.
       </p>
       <FreeResponse
-        id={proof.assessmentId}
+        id={checkId(proof.assessmentId, run)}
         title="Access review (written proof)"
         prompt={prompt}
         promptContent={<span className="sr-only">Your access review</span>}

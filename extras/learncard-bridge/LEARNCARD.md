@@ -7,8 +7,10 @@ says so.
 
 ## The short answer on pathways
 
-**LearnCard has no "learning pathway" object.** It stores, signs, sends and shows credentials.
-It also holds consent and a few hooks around them. It does not model a sequence of things to learn.
+**Corrected 8 December:** LearnCard has no pathway *engine*, but it does model a pathway as a
+credential: an OBv3 credential with `achievementType: "LearningProgram"` and a progress result such
+as "6 of 6" (docs, *Building verifiable credentials*, example 6). INTEGRATION.md section 7 has the
+model we propose. What follows still holds: LearnCard does not sequence or gate learning.
 
 So in this design, **the pathway lives in Lazuli**: goals, their order, the readiness gate, and
 which proofs open next. LearnCard only sees the **milestones** of a pathway, as credentials:

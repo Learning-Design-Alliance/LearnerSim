@@ -308,6 +308,9 @@ def main(argv: list[str] | None = None) -> int:
         print("nothing to issue: the packet has no issuer-attested claim (assessment not passed)")
         return 1
     network = "production" if getattr(a, "production", False) else "staging"
+    if network == "production" and packet.get("testMode"):
+        print("refused: this packet was made in test mode (testMode: true); send it to staging only")
+        return 2
     issuer_did = a.issuer_did
     signer = None
     if a.cmd == "send":

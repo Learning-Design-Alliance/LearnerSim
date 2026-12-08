@@ -15,6 +15,12 @@ export const COURSE_ID = '13bdb6e8-e6f0-478b-81fc-e6177d494db4'
 export const SPEC = 'hcp-demo/claim-packet/0.2'
 export const STATE = 'csf-v1'
 export const ESTIMATE_VALID_DAYS = 90
+/**
+ * Test runs, for checking the mechanism: each proof gets a "Start a new test run" button that
+ * gives it fresh checks (see SkillState.ts). Packets are then marked `testMode: true`, and the
+ * bridge refuses to send them to the production network. Set to false for a real cohort.
+ */
+export const TEST_RUNS = true
 
 export interface ItemOption {
   id: string
@@ -557,6 +563,7 @@ export function buildPacket(
   return {
     spec: SPEC,
     synthetic: true,
+    ...(TEST_RUNS ? { testMode: true } : {}),
     generatedAt: now.toISOString(),
     source: { platform: 'lazuli', courseId: COURSE_ID },
     competencies: SKILLS.map((s) => ({ id: s.competency, name: s.name, goalId: s.goalId })),

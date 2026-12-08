@@ -228,7 +228,7 @@ def claim_errors(packet: dict) -> tuple[list[str], dict[str, list[str]]]:
     return perr, {k: v for k, v in cerr.items() if v}
 
 
-TOP_KEYS = {"spec", "synthetic", "generatedAt", "source", "competencies", "certificate", "assessments", "evidence", "claims"}
+TOP_KEYS = {"spec", "synthetic", "testMode", "generatedAt", "source", "competencies", "certificate", "assessments", "evidence", "claims"}
 
 
 def validate(packet: dict) -> list[str]:
@@ -237,6 +237,8 @@ def validate(packet: dict) -> list[str]:
     extra = set(packet) - TOP_KEYS
     if extra:
         return [f"packet has fields outside the allowed set: {sorted(extra)}"]
+    if "testMode" in packet and packet["testMode"] is not True:
+        return ["testMode, when present, must be true"]
     perr, cerr = claim_errors(packet)
     return perr + [m for msgs in cerr.values() for m in msgs]
 
@@ -265,12 +267,13 @@ def to_ob3(packet: dict, claim: dict, issuer_did: str, issuer_name: str, now: da
         "validFrom": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     src = packet.get("source", {})
+    test = " (test)" if packet.get("testMode") else ""
     if claim["kind"] == "certificate":
         cert = packet["certificate"]
         comps = {c["id"]: c for c in packet["competencies"]}
         skills = {c["id"]: c for c in packet["claims"]}
         names = [comps[r]["name"] for r in cert["requires"]]
-        return {**base, "name": cert["name"], "credentialSubject": {
+        return {**base, "name": cert["name"] + test, "credentialSubject": {
             "type": ["AchievementSubject"],
             "achievement": {
                 "id": cert["id"], "type": ["Achievement"], "achievementType": "Certificate",
@@ -288,7 +291,7 @@ def to_ob3(packet: dict, claim: dict, issuer_did: str, issuer_name: str, now: da
     achievement = {"id": comp["id"], "type": ["Achievement"], "achievementType": "Competency",
                    "name": comp["name"], "description": f"Proven on {a['id']}, after practice."}
     subject = {"type": ["AchievementSubject"], "achievement": achievement}
-    cred = {**base, "name": f"{comp['name']}: Proven", "credentialSubject": subject}
+    cred = {**base, "name": f"{comp['name']}: Proven{test}", "credentialSubject": subject}
     if a["kind"] == "items":
         r = claim["result"]
         achievement["criteria"] = {"narrative": f"Overall score at or above {a['cutScore']:.2f} across all {len(a['itemIds'])} proof items of {a['id']}, one attempt per item."}

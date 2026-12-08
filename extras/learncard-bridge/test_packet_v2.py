@@ -134,6 +134,9 @@ class Credentials(unittest.TestCase):
     def test_item_skill_reports_score(self):
         self.assertEqual(self.creds["skill:cloud"]["credentialSubject"]["result"][0]["value"], "0.75")
 
+    def test_test_mode_credentials_labelled(self):
+        self.assertTrue(all(c["name"].endswith("(test)") for c in self.creds.values()))
+
     def test_certificate(self):
         ach = self.creds["certificate"]["credentialSubject"]["achievement"]
         self.assertEqual(ach["achievementType"], "Certificate")
@@ -156,6 +159,14 @@ class Cli(unittest.TestCase):
         rc, out = self.run_cli("send", path, "--recipient", "learner@example.org", "--issuer-profile", "hcp-demo-u")
         self.assertEqual(rc, 0)
         self.assertEqual(out.count("DRY RUN"), 4)
+
+    def test_test_mode_packet_refused_for_production(self):
+        path = os.path.join(HERE, "fixtures", "dana-v2-certificate.json")
+        rc, out = self.run_cli("send", path, "--recipient", "learner@example.org", "--issuer-profile", "hcp-demo-u",
+                               "--production")
+        self.assertEqual(rc, 2)
+        self.assertIn("test mode", out)
+        self.assertNotIn("DRY RUN", out)
 
     def test_tampered_packet_exits_1(self):
         p = load("certificate")

@@ -3,8 +3,16 @@ import { useMemo, useRef, useState } from 'react'
 import { useRemoteState } from '@lazuli-ai/sdk/react'
 import { Lesson } from '../components/Lesson'
 import { Callout } from '../components/Callout'
-import { REQUESTED_KEY, useAllSkillStates } from '../components/SkillState'
+import { REQUESTED_KEY, useAllRuns, useAllSkillStates } from '../components/SkillState'
 import { CERTIFICATE, SKILLS, buildPacket, proofTally } from '../content/skills'
+
+/** Reads each skill's current test run, then mounts the page for those runs. */
+export default function AddToLearnCardPage() {
+  const { runs, loading } = useAllRuns()
+  if (loading) return null
+  const key = SKILLS.map((s) => runs[s.goalId]).join('.')
+  return <AddToLearnCard key={key} runs={runs} />
+}
 
 /**
  * Where proven skills become LearnCard credentials. Each proven skill has an "Add to LearnCard"
@@ -12,8 +20,8 @@ import { CERTIFICATE, SKILLS, buildPacket, proofTally } from '../content/skills'
  * request (the claim packet); in this demo a coordinator runs the bridge on it, and LearnCard sends
  * a claim link. In production, Lazuli sends it on the university's behalf.
  */
-export default function AddToLearnCard() {
-  const { states, loading } = useAllSkillStates()
+function AddToLearnCard({ runs }: { runs: Record<string, number> }) {
+  const { states, loading } = useAllSkillStates(runs)
   const [requested, setRequested] = useRemoteState<string[]>(REQUESTED_KEY, [])
   const [copied, setCopied] = useState<'idle' | 'done' | 'select'>('idle')
   const area = useRef<HTMLTextAreaElement>(null)
