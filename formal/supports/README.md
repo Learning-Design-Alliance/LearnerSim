@@ -377,7 +377,8 @@ same shape as forgetting against a warm-up decrement (§11).
 (`gainMean_shift`); against a fixed reference, a shared deficit lowers every learner's gain (`gainFixed_shift_strict`).
 
 **One gap.** The labile loss `G (1 − exp(−t / S))` at one gap matches any stability `S'` with some labile part
-(`one_gap_tie`): one gap shows the loss, not `G` and `S` apart.
+(`one_gap_tie`): one gap shows the loss, not `G` and `S` apart. Two gaps, one twice the other, do: equal losses at
+`t` and `2 t` force `S = S'` and `G = G'` (`two_gaps_separate`), since the ratio of the two losses is `1 + exp(−t / S)`.
 
 **Does not establish** the sizes: which ties hold to within the noise of a real target, and how large each separating
 observation must be, are run questions. The coupling results are for two components and second moments.

@@ -32,7 +32,8 @@ memory. Every witness is synthetic.
   `F ε`; after a failure the success-weighted rule (v7h, `f < 1`) shortens the half-life and the gap-only rule (v7f)
   lengthens it.
 * B, memory constants (`one_gap_tie`): at one gap the labile part and its stability enter only through the loss
-  `G (1 − exp(−t / S))`: every stability is matched by some labile part.
+  `G (1 − exp(−t / S))`: every stability is matched by some labile part; two gaps, one twice the other, separate them
+  (`two_gaps_separate`).
 -/
 
 namespace RivalPairs
@@ -264,6 +265,39 @@ theorem one_gap_tie (G S : ℝ) {S' t : ℝ} (ht : 0 < t) (hS' : 0 < S') :
     rwa [Real.exp_zero] at this
   have hne : 1 - exp (-(t / S')) ≠ 0 := (sub_pos.mpr hlt).ne'
   exact div_mul_back hne
+
+/-- **Two gaps, one twice the other, show G and S apart**: if `(G, S)` and `(G', S')` give the same labile loss at
+`t` and at `2 t` (with `G ≠ 0`), then `S = S'` and `G = G'`. With `u = exp(−t / S)`, the ratio of the two losses is
+`1 + u`, which fixes `u` and so `S`. -/
+theorem two_gaps_separate {G S G' S' t : ℝ} (ht : 0 < t) (hS : 0 < S) (hS' : 0 < S') (hG : G ≠ 0)
+    (h1 : labileLoss G S t = labileLoss G' S' t) (h2 : labileLoss G S (2 * t) = labileLoss G' S' (2 * t)) :
+    S = S' ∧ G = G' := by
+  have e2 : ∀ s : ℝ, exp (-(2 * t / s)) = exp (-(t / s)) ^ 2 := by
+    intro s
+    have : -(2 * t / s) = -(t / s) + -(t / s) := by ring
+    rw [this, Real.exp_add, sq]
+  have hlt : exp (-(t / S)) < 1 := by
+    have h0 : -(t / S) < 0 := by
+      have : 0 < t / S := div_pos ht hS
+      linarith
+    have := Real.exp_lt_exp.mpr h0
+    rwa [Real.exp_zero] at this
+  unfold labileLoss at h1 h2
+  rw [e2 S, e2 S'] at h2
+  have key : G * (1 - exp (-(t / S))) * (exp (-(t / S)) - exp (-(t / S'))) = 0 := by
+    linear_combination h2 - (1 + exp (-(t / S'))) * h1
+  have hne : G * (1 - exp (-(t / S))) ≠ 0 := mul_ne_zero hG (sub_pos.mpr hlt).ne'
+  have huv : exp (-(t / S)) = exp (-(t / S')) := by
+    rcases mul_eq_zero.mp key with h | h
+    · exact absurd h hne
+    · exact sub_eq_zero.mp h
+  have hdiv : t / S = t / S' := neg_inj.mp (Real.exp_injective huv)
+  have hSS : S = S' := by
+    rw [div_eq_div_iff hS.ne' hS'.ne'] at hdiv
+    exact (mul_left_cancel₀ ht.ne' hdiv).symm
+  refine ⟨hSS, ?_⟩
+  rw [← huv] at h1
+  exact mul_right_cancel₀ (sub_pos.mpr hlt).ne' h1
 
 /-! ## A2 (continued). The floor, and the power law with no floor -/
 

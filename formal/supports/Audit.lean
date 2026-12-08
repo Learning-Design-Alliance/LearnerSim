@@ -167,3 +167,4 @@ import LearnerSimSupports
 #print axioms RivalPairs.noFloor_is_power_one
 #print axioms RivalPairs.floor_effect_small
 #print axioms RivalPairs.failure_separates_spacing
+#print axioms RivalPairs.two_gaps_separate
