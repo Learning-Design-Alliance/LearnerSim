@@ -29,7 +29,7 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 292 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 315 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
@@ -575,10 +575,63 @@ are never negative (`noContrast_crossPath_nonneg`, `noContrast_ratio_nonneg`). A
 a registered target's band can be met, are run questions. The models are the smallest that carry each argument
 (two-point mixtures, second moments, one learner's logit).
 
+## 20. Target fingerprints, a curve pair, and two statements about representations — `TargetFingerprints.lean`
+
+For targets on the issue list whose `discriminating` field is not `yes`: which mechanisms' terms can move the
+target's statistic at all, from the update definitions with every constant symbolic. Only each statistic's definition
+is used, never its band. `fingerprints_check.py` (in this folder) runs the assumptions against `model/world.py`'s own
+functions: retrievability, the never-seen fast trace, the attempt logit seen by `world.logistic_resp`, and
+`school_day`'s effort call.
+
+**Same-day repeats (TREP0, TREP1).** In `world.attempt` the logit is
+`item_eta_v(...) − drop + mem + idio[idx, item] + ZETA·tau + v8e4_es(...) − GAMMA_R·over + 0.5·assist + boost + ATT_ETA0`
+(plus the D2 term), with `mem = MEM_FAST·exp(−lag/MEM_FAST_DAYS) + MEM_DUR·R` (`memTerm`, `retr`). Every term but
+`mem` is either shared by all items of the learner's component in that call or static for the item within a day
+(`idio` drifts only at the start of a school day, under `RESP_PERSIST`; `school_day` computes `tau` once per domain per
+day and lowers it by `0.05` per slot). So the repeat's logit minus the same attempt's logit on a never-seen item is the
+item term (`repeat_logit_gap`), zero for every lag, age, stability and other constant when `MEM_FAST = MEM_DUR = 0`
+(`memTerm_ablated`, `repeat_logit_gap_ablated`), and positive whenever the fast trace is on (`memTerm_pos`). The
+check script confirms on the real code path that the gap is exactly the item term in the release base and exactly 0
+under `no_item_memory`. **But the statistics condition on the first meeting's outcome.** With item memory off the
+repeat succeeds with its first meeting's probability, and selection on that outcome alone gives a repeat advantage
+after a correct first meeting and a disadvantage after an error: `(Σ p)² ≤ n Σ p²` (`after_correct_ge`), strict when
+the learner's items differ (`after_correct_gt`, via `pair_identity`), and `n Σ p(1 − p) ≤ Σ p · Σ (1 − p)`
+(`after_error_le`). The static response residual `IDIO_SD` (owner: observation-measurement) makes the items differ, so
+it moves TREP1 and TREP0 with item memory off: as defined they cannot single out item memory. The pooled stratum, which
+does not condition on the first outcome, has no selection term (`pooled_no_selection`); a repeat statistic that does not
+condition on the first answer is the one only item memory moves.
+
+**Effort against the pre-test (V8E_r_effort_pre).** `world.effort` is a sum of terms owned by different mechanisms
+(motive, `0.4·pi`, class incentive, day state, engagement episode, goals, identity, helplessness, daily noise). Any
+term that covaries with the pre-test moves the covariance (`cov_sum_drop`); any term that does not moves the
+correlation by attenuation (`noise_attenuates`); the reliability readout `patterns.readout(x, .80)` scales it by `√rel`
+and changes nothing else (`readout_scales`, `corr`). So at least two mechanisms move it whenever one term covaries
+with the pre-test: it cannot discriminate as defined.
+
+**The learning-curve pair.** With component gain `g` per practice and an item trace `h` per repeat, a world with half
+the durable gain and an item trace stronger by `g/2` ties with the base world at every point of the repeated-item
+curve (`curve_pair_ties`); a delayed answer on a new item, which carries only the component's gain at share `ρ`,
+separates them by `ρ n g / 2` (`curve_pair_separates`, `curve_pair_separates_ne`), and through any strictly increasing
+link the tie and the separation both survive (`curve_pair_separates_prob`).
+
+**Representations.** Second moments carry no direction: every influence `X₁ → X₂` is an influence `X₂ → X₁` with a
+non-negative residual on the pair's variances and covariance (`similarity_no_direction`, the pattern of
+`RivalPairs.influence_eq_commonCause`), so a similarity read from them is the same both ways
+(`symmetric_similarity_no_direction`). An orthogonal rotation `Q` (`Q Qᵀ = 1`) leaves the Gram matrix `H Hᵀ` unchanged
+(`gram_rotation_invariant`) and every linear probe `w` on `H` has the probe `Qᵀ w` on `H Q` with the same scores
+(`probe_rotation_equivalent`).
+
+**Does not establish** the sizes of any channel, whether a modified statistic is estimable on a corpus, or anything
+about the other targets on the list. The TREP model treats the first meeting and the repeat as having the same static
+terms and compares a repeat with a never-seen item in the same call; terms that change between the two calls (the slot
+step in effort, practice gains within the day) are shared with the matched new items, which is what the statistic's
+same-window control is for, and are not modelled here.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the nineteen files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 292 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSupports/*.lean` | the twenty files above |
+| `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 315 theorems, and its checker (the base project's, reading this `Audit.lean`) |
