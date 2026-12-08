@@ -29,7 +29,7 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 143 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 251 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
@@ -473,10 +473,50 @@ falls as `F` rises (`sustainable_rate_falls`).
 **Does not establish** that learners defend beliefs, or how large any discount is; those are literature and data
 questions.
 
+## 18. Rival mechanisms, round 2: item noise, the minimum form, gaps with an item offset, signs — `RivalsRound2.lean`
+
+**Item noise (A4).** Two tests minutes apart share the carried part of their noise (`model/facts.py` v7p5's
+accessibility `u`; `model/world.py`'s `w.idio`, static by default and drifting under RESP_PERSIST) and draw the rest
+afresh. Making a piece of the fresh noise carried, each test's noise law unchanged, raises P(both wrong) whenever the
+two tests' error chances move the same way with that piece (`carried_raises_both_wrong`, from a weighted Chebyshev
+inequality, `cheb_weighted`), so P(test 2 correct | test 1 wrong) falls (`carried_lowers_second_right`; strictly when
+the piece moves both, `carried_lowers_second_right_strict`). The piece is a finite mixture. For Gaussian noise at a fixed
+total, raising the correlation of the two tests' noise is such a move; that reduction is assumed, not proved here. So
+the persistent form gives the lower conditional exactly when it carries more of the noise; at the defaults
+RESP_PERSIST does (`respPersist_carries_more`).
+
+**The minimum form (A1).** Off the diagonal the minimum is exactly additive near the point, all weight on the smaller
+prerequisite (`conjMin_local_additive`); on the diagonal no additive form matches it to first order
+(`conjMin_diag_not_additive`); no single pair of additive weights matches a population holding both orderings
+(`conjMin_population_separates`).
+
+**Gaps (B).** Any two distinct gaps separate the labile part from its stability (`gaps_real_separate`, through the
+rising secant of `x ↦ x^c`, `secant_rpow_strict`). With an unknown additive item offset (MF's next-item difficulty) two
+gaps tie (`offset_two_gaps_tie`); three gaps `t, 2t, 3t` (`offset_three_gaps_separate`), or a same-day pair and two gaps
+(`sameDay_offset_separates`), separate all three. The cone restated for MF's contrast (`cone_with_offset`); reading MF
+without its offset overstates the pair's loss (`naive_reading_overstates`); a pair past the summer's length reverses
+the cone (`late_pair_reverses`), and a mean over pairs with a share past it obeys both edges with a correction
+(`cone_mean_with_late_pairs`).
+
+**The floor and the half (B).** Above the floor a higher floor gives strictly more theta after any gap
+(`floor_visible`); at one gap the floor and the half tie (`floor_half_one_gap_tie`), two gaps separate them
+(`floor_half_two_gaps_separate`, labile part spent); a half at HALF_MAX hides where it started, KC_HALF included
+(`cap_hides_half`).
+
+**Signs through the answer (C).** `respond`, the known-state mixture of `answer`'s `p_of`, rises with theta wherever the
+answer chance before it is at most `1 − SLIP` (`respond_mono`, `respond_strict`, `answer_follows_theta`). Above that a
+rise in the known state lowers the answer (`known_rise_lowers_answer`; synthetic witness at SLIP .05,
+`respond_witness_falls`), so a memory column's sign on MF and on the second answer can depend on the learner and item.
+GAP_DROP's sign on the first answer is fixed (`drop_lowers_answer`). MF's item offset drops out of a column's change
+(`mf_change_offset_free`).
+
+**Does not establish** the Gaussian reduction of A4, how often answer chances above `1 − SLIP` meet a rising known
+state in the runs, or how large any separation is at a real target's noise; those are run questions.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the seventeen files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 215 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSupports/*.lean` | the eighteen files above |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 251 theorems, and its checker (the base project's, reading this `Audit.lean`) |
