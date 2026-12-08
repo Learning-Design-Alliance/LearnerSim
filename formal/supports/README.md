@@ -384,10 +384,30 @@ same shape as forgetting against a warm-up decrement (§11).
 **Does not establish** the sizes: which ties hold to within the noise of a real target, and how large each separating
 observation must be, are run questions. The coupling results are for two components and second moments.
 
+## 14. A tacit stage, and motives over several activity systems — `TacitPolymotive.lean`
+
+**A tacit stage.** One strength read through strictly increasing links gives no reversal between any two measures
+(`one_strength_no_reversal`), and performance arriving before explanation follows from one strength with a higher
+threshold for explaining (`lag_from_one_strength`), so a lag is not evidence of a stage. A familiarity term that adds
+to recognition alone reverses recall and recognition (`familiarity_reverses_recall_recognition`), so that contrast
+cannot tell a tacit stage from familiarity. On constructed responses familiarity does not enter and the one-strength
+result holds (`constructed_no_reversal`); a store that adds to performance and not to explanation reverses them
+(`tacit_reverses_perform_explain`). The separating observation is a performance-explanation reversal on constructed
+responses.
+
+**Several activity systems.** A best allocation of time under positive weights is on the Pareto frontier of the
+systems' outcomes (`optimal_is_pareto`). Scaling all weights leaves the best allocations unchanged
+(`optimal_scale_invariant`), so choices show only ratios of weights. Raising one system's weight cannot lower the time
+it gets (`weight_raises_own_time`) and, with a fixed budget, cannot raise the other's (`weight_lowers_other_time`),
+for any increasing outcome, without concavity.
+
+**Does not establish** strict effects (those need interior optima and smooth outcomes), the sizes of any reversal at a
+real target's noise, or which store or weights hold.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the twelve files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 143 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSupports/*.lean` | the fourteen files above |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 179 theorems, and its checker (the base project's, reading this `Audit.lean`) |

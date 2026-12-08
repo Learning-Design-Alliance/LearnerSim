@@ -171,3 +171,13 @@ import LearnerSimSupports
 #print axioms RivalPairs.one_sub_pow_eq
 #print axioms RivalPairs.geomSum_strict
 #print axioms RivalPairs.gaps_ratio_separate
+#print axioms TacitPolymotive.one_strength_no_reversal
+#print axioms TacitPolymotive.familiarity_reverses_recall_recognition
+#print axioms TacitPolymotive.constructed_no_reversal
+#print axioms TacitPolymotive.tacit_reverses_perform_explain
+#print axioms TacitPolymotive.lag_from_one_strength
+#print axioms TacitPolymotive.optimal_is_pareto
+#print axioms TacitPolymotive.score_scale
+#print axioms TacitPolymotive.optimal_scale_invariant
+#print axioms TacitPolymotive.weight_raises_own_time
+#print axioms TacitPolymotive.weight_lowers_other_time
