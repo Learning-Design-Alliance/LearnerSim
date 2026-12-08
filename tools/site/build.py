@@ -105,6 +105,9 @@ def page(f, title, desc, body):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script src="assets/site.js"></script>
 </head>
 <body>
@@ -172,6 +175,7 @@ REDIRECT = '''<!doctype html>
 <meta charset="utf-8">
 <title>Moved to Progress</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://sim.learningdesignalliance.org/progress.html">
 <meta http-equiv="refresh" content="0; url=progress.html">
 <script>location.replace("progress.html" + location.hash);</script>
