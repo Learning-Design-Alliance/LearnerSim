@@ -442,10 +442,31 @@ the sum of the gains alone (`pair_supermodular`), and no rule additive in the ch
 **Does not establish** which meaning each edge carries, or how often the two rules disagree on real maps; those are
 recovery-test and data questions.
 
+## 17. Dissonance, belonging, and rational updating — `DissonanceBelonging.lean`
+
+**What rational updating already gives.** A Bayesian unsure of a source's reliability trusts it less after it
+contradicts a belief held above one half (`contradiction_lowers_reliability`), and two learners whose likelihood ratios
+for the same message lie on opposite sides of 1 move apart (`bayes_polarises`). Source discounting and polarisation
+therefore do not separate dissonance from rational updating.
+
+**What separates them.** A variable outside the likelihood (self-affirmation, free choice, security of belonging)
+leaves the rational update unchanged (`bayes_ignores_outside`) and raises the dissonance update strictly
+(`dissonance_rises_with_outside`).
+
+**Belonging.** With the threat growing with belonging to the community that holds a belief, updating falls as
+belonging rises (`update_falls_with_belonging`), but every such update is a rational update under some prior precision
+(`discount_is_a_precision`), so the relation ties with a strong prior unless prior strength is held fixed. Resolving a
+conflict between two communities at quadratic costs, the least-cost belief change is `d c2 / (c1 + c2)`
+(`split_identity`, `split_least_cost`, `split_attained`), and its share rises with the cost of loosening belonging
+(`belief_share_rises`).
+
+**Does not establish** that learners defend beliefs, or how large any discount is; those are literature and data
+questions.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the sixteen files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 198 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSupports/*.lean` | the seventeen files above |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 208 theorems, and its checker (the base project's, reading this `Audit.lean`) |

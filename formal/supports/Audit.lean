@@ -200,3 +200,13 @@ import LearnerSimSupports
 #print axioms ParentClaims.pair_term_zero_alone
 #print axioms ParentClaims.pair_supermodular
 #print axioms ParentClaims.additive_cannot_interact
+#print axioms DissonanceBelonging.contradiction_lowers_reliability
+#print axioms DissonanceBelonging.bayes_polarises
+#print axioms DissonanceBelonging.bayes_ignores_outside
+#print axioms DissonanceBelonging.dissonance_rises_with_outside
+#print axioms DissonanceBelonging.update_falls_with_belonging
+#print axioms DissonanceBelonging.discount_is_a_precision
+#print axioms DissonanceBelonging.split_identity
+#print axioms DissonanceBelonging.split_least_cost
+#print axioms DissonanceBelonging.split_attained
+#print axioms DissonanceBelonging.belief_share_rises
