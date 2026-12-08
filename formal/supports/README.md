@@ -29,7 +29,7 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 385 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 423 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
@@ -575,7 +575,120 @@ are never negative (`noContrast_crossPath_nonneg`, `noContrast_ratio_nonneg`). A
 a registered target's band can be met, are run questions. The models are the smallest that carry each argument
 (two-point mixtures, second moments, one learner's logit).
 
-## 20. Open proofs of 8 December: signs, MF's offset, age windows, four rivals, constant ranges — `OpenProofsSigns.lean`, `OpenProofsCL.lean`, `OpenProofsLD.lean`, `OpenProofsRanges.lean`
+## 20. Target fingerprints, a curve pair, and two statements about representations — `TargetFingerprints.lean`
+
+For targets on the issue list whose `discriminating` field is not `yes`: which mechanisms' terms can move the
+target's statistic at all, from the update definitions with every constant symbolic. Only each statistic's definition
+is used, never its band. `fingerprints_check.py` (in this folder) runs the assumptions against `model/world.py`'s own
+functions: retrievability, the never-seen fast trace, the attempt logit seen by `world.logistic_resp`, and
+`school_day`'s effort call.
+
+**Same-day repeats (TREP0, TREP1).** In `world.attempt` the logit is
+`item_eta_v(...) − drop + mem + idio[idx, item] + ZETA·tau + v8e4_es(...) − GAMMA_R·over + 0.5·assist + boost + ATT_ETA0`
+(plus the D2 term), with `mem = MEM_FAST·exp(−lag/MEM_FAST_DAYS) + MEM_DUR·R` (`memTerm`, `retr`). Every term but
+`mem` is either shared by all items of the learner's component in that call or static for the item within a day
+(`idio` drifts only at the start of a school day, under `RESP_PERSIST`; `school_day` computes `tau` once per domain per
+day and lowers it by `0.05` per slot). So the repeat's logit minus the same attempt's logit on a never-seen item is the
+item term (`repeat_logit_gap`), zero for every lag, age, stability and other constant when `MEM_FAST = MEM_DUR = 0`
+(`memTerm_ablated`, `repeat_logit_gap_ablated`), and positive whenever the fast trace is on (`memTerm_pos`). The
+check script confirms on the real code path that the gap is exactly the item term in the release base and exactly 0
+under `no_item_memory`. **But the statistics condition on the first meeting's outcome.** With item memory off the
+repeat succeeds with its first meeting's probability, and selection on that outcome alone gives a repeat advantage
+after a correct first meeting and a disadvantage after an error: `(Σ p)² ≤ n Σ p²` (`after_correct_ge`), strict when
+the learner's items differ (`after_correct_gt`, via `pair_identity`), and `n Σ p(1 − p) ≤ Σ p · Σ (1 − p)`
+(`after_error_le`). Any static difference between the learner's items makes them differ: the response residual
+`IDIO_SD` (owner: observation-measurement), and item difficulty and discrimination as far as the statistic's
+item-centring leaves them. So with item memory off TREP1 and TREP0 are still moved, and as defined they cannot single
+out item memory. In the Lean model the pooled stratum, which does not condition on the first outcome, has no selection
+term (`pooled_no_selection`).
+
+**What the code does (a short run, not a band reading).** Release base and three variants, N 1500, 541 school days,
+development seeds 0-2, `diag/row28_data.trep` on the maths log (mean over seeds, seed SE): base TREP1 +.091 (.003),
+TREP0 +.023 (.007), pooled +.072 (.001); `MEM_FAST = MEM_DUR = 0` TREP1 +.028 (.002), TREP0 −.043 (.021), pooled +.011
+(.007); `IDIO_SD = 0` TREP1 +.081 (.003), TREP0 −.002 (.011), pooled +.059 (.002); both off TREP1 +.030 (.007), TREP0
+−.011 (.013), pooled +.023 (.003). The selection signs hold (TREP1 > 0 and TREP0 < 0 with item memory off). Two
+assumptions of the model do not hold in the code: removing the response residual does not shrink TREP1 at this size, so
+the selection runs mainly through other static item differences; and the pooled stratum is not zero with item memory
+off, so something besides the item term separates a repeat from its matched new items. A likely source, not tested
+here, is order within the day: a repeat always comes after its first meeting, so it follows more of the day's practice
+gains and effort steps than the average matched first meeting. Until that is settled the pooled stratum is not a
+fingerprint either.
+
+**Effort against the pre-test (V8E_r_effort_pre).** `world.effort` is a sum of terms owned by different mechanisms
+(motive, `0.4·pi`, class incentive, day state, engagement episode, goals, identity, helplessness, daily noise). Any
+term that covaries with the pre-test moves the covariance (`cov_sum_drop`); any term that does not moves the
+correlation by attenuation (`noise_attenuates`); the reliability readout `patterns.readout(x, .80)` scales it by `√rel`
+and changes nothing else (`readout_scales`, `corr`). So at least two mechanisms move it whenever one term covaries
+with the pre-test: it cannot discriminate as defined. In a run (N 1500, seeds 0-2, start of year 2) the effort terms
+other than the day state and the engagement episode correlate with the pre-test at .37 to .40, the day state at −.03
+to .02, and the engagement episode at .08 to .14: the day state acts by attenuation alone, the engagement episode
+through the covariance too, so `no_state` moves both parts.
+
+**The learning-curve pair.** With component gain `g` per practice and an item trace `h` per repeat, a world with half
+the durable gain and an item trace stronger by `g/2` ties with the base world at every point of the repeated-item
+curve (`curve_pair_ties`); a delayed answer on a new item, which carries only the component's gain at share `ρ`,
+separates them by `ρ n g / 2` (`curve_pair_separates`, `curve_pair_separates_ne`), and through any strictly increasing
+link the tie and the separation both survive (`curve_pair_separates_prob`).
+
+**Representations.** Second moments carry no direction: every influence `X₁ → X₂` is an influence `X₂ → X₁` with a
+non-negative residual on the pair's variances and covariance (`similarity_no_direction`, the pattern of
+`RivalPairs.influence_eq_commonCause`), so a similarity read from them is the same both ways
+(`symmetric_similarity_no_direction`). An orthogonal rotation `Q` (`Q Qᵀ = 1`) leaves the Gram matrix `H Hᵀ` unchanged
+(`gram_rotation_invariant`) and every linear probe `w` on `H` has the probe `Qᵀ w` on `H Q` with the same scores
+(`probe_rotation_equivalent`).
+
+**Does not establish** the sizes of any channel, whether a modified statistic is estimable on a corpus, or anything
+about the other targets on the list. The TREP model treats the first meeting and the repeat as having the same static
+terms and compares a repeat with a never-seen item in the same call; terms that change between the two calls (the slot
+step in effort, practice gains within the day) are shared with the matched new items, which is what the statistic's
+same-window control is meant to remove; the run above shows it does not remove all of it.
+
+## 21. Target fingerprints, second batch — `TargetFingerprints2.lean`
+
+The issue list's remaining targets, in order of how few mechanisms could plausibly touch each. Here a fingerprint is a
+mechanism whose ablation alone puts the statistic at its null, whatever every other constant is; mechanisms that only
+change its size are named beside it. Each claim was checked on the code path with a short run in `fingerprint_runs/`
+(development seed 0, or seeds 0 and 1, N 1500 unless stated).
+
+| target | verdict | mechanism(s) | theorems |
+|---|---|---|---|
+| SM_slope | **fingerprint: effort-state** (`STAMINA`) | sign and null: `STAMINA` alone; size: anything that moves the response curve (the known state, for one) | `stamina_slope_zero`, `stamina_slope_nonpos`, `stamina_slope_neg`, `slopeNum_centred`, `term_nonpos`, `floored_monotone`, `floor_step` |
+| P9_testing | **fingerprint: item memory** (the fact engine) | only the item-memory update rules; other mechanisms reach it only through the clock between the rounds and the final test | `arms_tie_of_same_update` |
+| S1_harvesters | several | help-seeking-gaming (the gaming and help gates) and goals-behaviour (the careless gate and the harvest logit) | `gate_product_strict`, `harvest_two_owners` |
+| G2_share_time | several | gaming time (help-seeking-gaming) and every other attempt's response time | `share_strict` |
+| MF_longgap_drop, MF_longgap_vs_short | several | discrimination (confusion once the component is no longer cued), item memory, component forgetting | `retr_antitone`, `memTerm_antitone`, `gap_change`, `confusion_lowers` |
+
+**SM_slope.** `world.test_score` draws each position's component, difficulty, effort noise and response noise
+independently, so the positions are exchangeable but for `tau − STAMINA (pos − mean pos) / 10`. With `STAMINA = 0` the
+expected slope is 0 for every other constant; with `STAMINA > 0` it is never positive, and it is negative when success
+rises strictly with effort. Run (seed 0, day 120, 20 sittings): base −.0110 (SE .0004); `STAMINA 0` +.0002 (.0004),
+and +.0002 to +.0005 with `GOAL_SCALE`, `USE_KNOWN` or `RG0` also set to their ablated values; with `STAMINA` on, `USE_KNOWN 0`
+gives −.0140, and `FAM_REC 0`, `MIS_PREV 0` and `RG0 −50` give −.011 (sizes move, the sign and the null do not). **Code and
+docstring disagree:** `patterns.stamina_stats` says position enters only as `ZETA × STAMINA`, but effort also reaches
+success through the disengaged-guess floor (`tau < −1.8`): with `ZETA 0` the slope is −.0031 (.0004), not 0
+(`floored_monotone`, `floor_step`). Both constants belong to effort-state, so the fingerprint stands.
+
+**P9_testing.** The harness reads only `fact_recall_p` and `fact_update_stability`; typing is not taught
+(`TAUGHT = (0, 1, 2, 3)`), so the five school days between the rounds and the final test touch no fact. Run (seed 0,
+N 300, day 330, each ablation's constants set only for the harness call, with the rng state the harness draws from
+held across its school days): every one of the 19 consolidate ablations gives .503 or .504 (the clock), against
+`no_item_memory` .220, half `FACT_G_STAB` .290 and `R_EFF 0` −.176. Without holding the rng, the ablations spread from
+.35 to .57: the school days consume a different number of draws, and the final test's draws then differ. That spread
+is harness noise, not a mechanism. No ablation in `consolidate.ABLATIONS` touches the fact engine, so the
+discrimination run could not single this target out; `no_item_memory` (or a fact-engine constant) is the ablation to run,
+with the harness's draws held or many seeds.
+
+**MF_longgap_drop.** Run (seeds 0 and 1, 360 school days; seed-to-seed spread about .02): base −.063, −.043; `KC_HALF`
+1e6 (`no_forgetting`) −.063, −.042; item memory off −.057, −.030; `NO_DECAY 1` −.055, −.030; `NO_DECAY` and item memory
+off −.069, −.028; those and `SIM_MAX 0` −.011, −.014. **Two disagreements with the target's tag
+(memory-forgetting):** the consolidate ablation `no_forgetting` sets `KC_HALF` only, and in the release base
+(`G9 = 5`) the labile part decays in `_g9_decay`, which `KC_HALF` does not reach; and with every decay off the drop
+remains, most of it from confusion with neighbouring components once the component is no longer the one being
+taught (`cued` in `world.attempt`).
+
+**Does not establish** the remaining targets on the list, which this batch did not attempt, nor whether the two
+fingerprints are estimable on a corpus.
+## 22. Open proofs of 8 December: signs, MF's offset, age windows, four rivals, constant ranges — `OpenProofsSigns.lean`, `OpenProofsCL.lean`, `OpenProofsLD.lean`, `OpenProofsRanges.lean`
 
 Each result models the code's call structure and timing, quotes the line each assumption rests on (in the theorem
 docstrings), and is checked against the real code by a Hypothesis test or a short run (`tests/test_open_proofs_*.py`;
@@ -629,5 +742,7 @@ these imply are proposed to the calibration search, not written into `constants.
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the twenty-three files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 385 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSupports/*.lean` | the twenty-five files above |
+| `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
+| `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 423 theorems, and its checker (the base project's, reading this `Audit.lean`) |
