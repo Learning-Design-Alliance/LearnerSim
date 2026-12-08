@@ -420,10 +420,25 @@ ties with a risk model holding that belief; narrowing the band at a fixed centre
 
 **Does not establish** which form learners hold, or the size of any separation at a real target's noise.
 
+## 16. Claims on a parent from evidence on its children — `ParentClaims.lean`
+
+**The summing rule** (a child's evidence increment, times the edge weight, added to the parent's Beta). Successes on one
+child alone drive the parent's unmastered share below any `ε` (`sum_rule_share_vanishes`) and its total pseudo-count
+past any bound (`sum_rule_total_unbounded`; a Beta's variance is at most `1 / (4 (α + β + 1))`, from `four_mul_le_sq`).
+One observation that bears on two children, or reaches the parent by two paths, is counted more than once whenever the
+path weights sum past 1 (`shared_observation_overcounts`).
+
+**A derived parent.** A conjunctive parent is no more probable than any required child under any dependence
+(`conj_le_each`; the lower bound `1 − Σ (1 − p i)` is in §10, `ConjunctiveCompetency`), so an unobserved required child
+caps it. A compensatory parent's variance keeps each child's share `w j ^ 2 v j` (`compensatory_variance_floor`).
+
+**Does not establish** which meaning each edge carries, or how often the two rules disagree on real maps; those are
+recovery-test and data questions.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the fifteen files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 187 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSupports/*.lean` | the sixteen files above |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 193 theorems, and its checker (the base project's, reading this `Audit.lean`) |

@@ -189,3 +189,9 @@ import LearnerSimSupports
 #print axioms UncertaintyFaith.source_trust_separates
 #print axioms UncertaintyFaith.maxmin_value
 #print axioms UncertaintyFaith.narrowing_raises_maxmin
+#print axioms ParentClaims.sum_rule_share_vanishes
+#print axioms ParentClaims.sum_rule_total_unbounded
+#print axioms ParentClaims.four_mul_le_sq
+#print axioms ParentClaims.shared_observation_overcounts
+#print axioms ParentClaims.conj_le_each
+#print axioms ParentClaims.compensatory_variance_floor
