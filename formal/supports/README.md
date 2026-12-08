@@ -29,7 +29,7 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 330 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 339 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
@@ -689,12 +689,47 @@ taught (`cued` in `world.attempt`).
 **Does not establish** the remaining targets on the list, which this batch did not attempt, nor whether the two
 fingerprints are estimable on a corpus.
 
+## 22. Target fingerprints, third batch: arm contrasts — `TargetFingerprints3.lean`
+
+Targets read as the difference between two randomised arms that differ in one treatment code path, then share five
+school days and a fixed-form test (`patterns.ld_practice`, `tf_tg`, `le_transfer`, `z1_ai_arms`). `world.test_score`
+reads no item memory, so a contrast reaches the test only through what the treatment leaves in the component level,
+span and familiarity. The sense of fingerprint is §21's: the mechanism whose constants alone can put the contrast at
+its null.
+
+| target | verdict | mechanism(s) | theorems |
+|---|---|---|---|
+| LD_high, LD_low | **fingerprint on the gain path: response-and-within-task-learning** (`RE_C`, `FAIL_LEARN`, with `REC_LEARN`, `KT_FAIL_CREDIT` at their default) | familiarity-recognition and option-elimination change only the size | `gain`, `ld_null_of_flat`, `ld_guess_gap`, `ld_guess_gap_ne`, `effortBonus`, `effortBonus_strictAnti`, `effortBonus_zero` |
+| TG_routine | several | the practice count (4 against 6: practice gain, effort, load), transfer-span (`SPAN_INV` against `SPAN_CASE`), lesson attachment through the ceiling | `two_channel_zero_iff`, `two_channel_needs_both` |
+| LE_d | several | response-and-within-task-learning (`FAIL_LEARN` sets the restudy gain), the attempt-only factors (effort, load), transfer-span (the far test) | `two_channel_zero_iff` |
+| Z1_answer_test | several; no ablation nulls it | `gen = 0` for an answered attempt is written in the code; the control's practice gain sizes the deficit | `attemptGain`, `answered_gain_zero`, `control_gain_strict` |
+
+**LD, on the code path.** `ld_gain_check.py` (seed 0, N 1500, day 300) gives the same learners, on two branches,
+`ld_practice`'s six attempts in recall and in recognition, and compares their gain in the component level. Under
+`RE_C 0, FAIL_LEARN 1` the gap is exactly 0.0 for every learner, on both components, with familiarity and elimination on
+or off. In the release base the mean gap is +.0012 (high) and +.0016 (low); with familiarity and elimination off it is
++.0004 and +.0008, not 0. `RE_C 0` alone flips the sign of the high component's gap (−.0003), so the mechanism has two
+channels of opposite sign. **What the run on the statistic cannot show:** `arm_check.py` (seeds 0 and 1, every
+consolidate ablation applied for the harness call, its draws held) gives LD_high −.017 and +.000 and LD_low −.066 and
++.031. The seed-to-seed spread is many times any ablation's effect, so a run on LD as defined is noise and could not
+single out any mechanism; the paired gain is the readout that can.
+
+**TG_routine and LE_d** are held-out statistics, so their values from the run are not recorded here (D0047). What
+the run shows: TG_routine keeps its sign across both seeds, and the span setting, `G_LESSON 0` (through the ceiling
+factor `1 − θ / L`, although the lesson gain is the same in both arms) and `RE_C 0` each move it while no setting nulls
+it; LE_d changes sign between seeds, and `FAIL_LEARN 0` (which removes the restudy arm's gain) and `no_span` move it by
+more than the seed spread. Several mechanisms in both.
+
+**Does not establish** the draft rows, the targets left to other sessions (the self-concept regressions and the value
+and goal correlations), or the rest of the list. On the gain path, LD's fingerprint holds; what the five school days
+do with differences in success (misconception updates on errors, which the test does not read) is not modelled.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the twenty-one files above |
+| `LearnerSimSupports/*.lean` | the twenty-two files above |
 | `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
-| `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21) |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 330 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21); `arm_check.py`, `ld_gain_check.py` (§22) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 339 theorems, and its checker (the base project's, reading this `Audit.lean`) |
