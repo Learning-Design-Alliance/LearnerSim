@@ -213,3 +213,7 @@ import LearnerSimSupports
 #print axioms DissonanceBelonging.synthesis_threshold
 #print axioms DissonanceBelonging.compromise_rises_in_c2
 #print axioms DissonanceBelonging.compromise_rises_in_c1
+#print axioms DissonanceBelonging.lower_threshold_more_synthesis
+#print axioms DissonanceBelonging.budget_falls
+#print axioms DissonanceBelonging.budget_exhausted
+#print axioms DissonanceBelonging.sustainable_rate_falls

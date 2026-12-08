@@ -1,3 +1,4 @@
+import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.Tactic
 
 /-!
@@ -123,5 +124,40 @@ theorem compromise_rises_in_c1 {c1 c1' c2 : ℝ} (h1 : 0 < c1) (h2 : 0 < c2) (h1
   apply div_pos
   · nlinarith [mul_pos (mul_pos h2 h2) (sub_pos.2 h11)]
   · exact mul_pos (by linarith) (by linarith)
+
+/-! Boundary spanners: more syntheses, and the effort budget they draw on. -/
+
+/-- S4: for conflicts of any distribution of size `D`, a lower synthesis threshold cannot lower the probability that a
+conflict is synthesised. -/
+theorem lower_threshold_more_synthesis {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)
+    (D : Ω → ℝ) {t t' : ℝ} (htt : t' ≤ t) :
+    μ {ω | t < D ω ^ 2} ≤ μ {ω | t' < D ω ^ 2} :=
+  MeasureTheory.measure_mono (fun ω (h : t < D ω ^ 2) => (lt_of_le_of_lt htt h : t' < D ω ^ 2))
+
+/-- S5: with `k` syntheses a period at cost `F` against recovery `ρ`, the budget falls after any number of periods
+once `k F > ρ`. -/
+theorem budget_falls {B0 ρ k F : ℝ} (hk : ρ < k * F) (n : ℕ) (hn : 1 ≤ n) :
+    B0 + n * (ρ - k * F) < B0 := by
+  have h1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  nlinarith
+
+/-- S5: and it is eventually exhausted, from any starting level. -/
+theorem budget_exhausted {B0 ρ k F : ℝ} (hk : ρ < k * F) : ∃ n : ℕ, B0 + n * (ρ - k * F) < 0 := by
+  have hg : 0 < k * F - ρ := by linarith
+  obtain ⟨n, hn⟩ := exists_nat_gt (B0 / (k * F - ρ))
+  refine ⟨n, ?_⟩
+  have key : B0 / (k * F - ρ) * (k * F - ρ) = B0 := by
+    rw [div_mul_eq_mul_div, mul_div_assoc, div_self hg.ne', mul_one]
+  have h1 : B0 < (n : ℝ) * (k * F - ρ) := by
+    calc B0 = B0 / (k * F - ρ) * (k * F - ρ) := key.symm
+      _ < (n : ℝ) * (k * F - ρ) := mul_lt_mul_of_pos_right hn hg
+  linarith
+
+/-- S5: the sustainable synthesis rate `ρ / F` falls as the cost of a synthesis rises. -/
+theorem sustainable_rate_falls {ρ F F' : ℝ} (hρ : 0 < ρ) (hF : 0 < F) (hFF : F < F') : ρ / F' < ρ / F := by
+  rw [← sub_pos, div_sub_div _ _ hF.ne' (by linarith : F' ≠ 0)]
+  apply div_pos
+  · nlinarith
+  · exact mul_pos hF (by linarith)
 
 end DissonanceBelonging
