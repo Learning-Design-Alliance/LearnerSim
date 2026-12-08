@@ -237,7 +237,7 @@ theorem gainMean_shift {n : ℕ} (hn : 0 < n) (h : ℝ → ℝ) (x : Fin n → �
 /-- **Against a fixed reference, a shared deficit lowers every learner's gain** (for a strictly increasing scaling). -/
 theorem gainFixed_shift_strict {n : ℕ} {h : ℝ → ℝ} (hh : StrictMono h) (r : ℝ) (x : Fin n → ℝ) {c : ℝ} (hc : c < 0)
     (i : Fin n) : gainFixed h r (fun j => x j + c) i < gainFixed h r x i := by
-  unfold gainFixed
+  simp only [gainFixed]
   apply hh
   linarith
 
