@@ -42,6 +42,21 @@ structure Moments where
   v2 : ℝ
   c : ℝ
 
+/-- Two moment triples are equal when their fields are. -/
+theorem Moments.eq_of {x y : Moments} (h1 : x.v1 = y.v1) (h2 : x.v2 = y.v2) (h3 : x.c = y.c) : x = y := by
+  obtain ⟨a1, a2, a3⟩ := x
+  obtain ⟨b1, b2, b3⟩ := y
+  simp only at h1 h2 h3
+  subst h1 h2 h3
+  rfl
+
+/-- `C / V * V = C`, and `(C / V)² V + N / V = (C² + N) / V`, for `V ≠ 0`. -/
+theorem div_mul_back {C V : ℝ} (hV : V ≠ 0) : C / V * V = C := by
+  rw [div_mul_eq_mul_div, mul_div_assoc, div_self hV, mul_one]
+
+theorem sq_div_mul_add {C N V : ℝ} (hV : V ≠ 0) : (C / V) ^ 2 * V + N / V = (C ^ 2 + N) / V := by
+  rw [div_pow, div_mul_eq_mul_div, pow_two V, mul_div_mul_right _ _ hV, div_add_div_same]
+
 /-- Influence: `X₂ = a X₁ + e₂`, with `Var X₁ = s1`, `Var e₂ = s2`, independent. -/
 def influence (a s1 s2 : ℝ) : Moments := ⟨s1, a ^ 2 * s1 + s2, a * s1⟩
 
@@ -69,13 +84,13 @@ theorem commonCause_as_influence {b1 b2 w u1 u2 : ℝ} (hw : 0 ≤ w) (hu1 : 0 �
     apply div_nonneg _ hV.le
     exact add_nonneg (add_nonneg (mul_nonneg (mul_nonneg (sq_nonneg b2) hw) hu1)
       (mul_nonneg hu2 (mul_nonneg (sq_nonneg b1) hw))) (mul_nonneg hu2 hu1)
-  · unfold influence commonCause
-    congr 1
-    all_goals first
-      | rfl
-      | exact div_mul_cancel₀ _ hne
-      | (field_simp; ring)
-      | field_simp
+  · apply Moments.eq_of
+    · rfl
+    · show (b1 * b2 * w / (b1 ^ 2 * w + u1)) ^ 2 * (b1 ^ 2 * w + u1) +
+          ((b1 ^ 2 * w + u1) * (b2 ^ 2 * w + u2) - (b1 * b2 * w) ^ 2) / (b1 ^ 2 * w + u1) = b2 ^ 2 * w + u2
+      rw [sq_div_mul_add hne, div_eq_iff hne]
+      ring
+    · exact div_mul_back hne
 
 /-- The change in component 2's mean when training raises component 1 by `δ`: `a δ` under influence, 0 under a
 common cause (the training moves component 1's own term, not the shared factor). -/
@@ -98,13 +113,16 @@ theorem sharedOpp_ties_total {a p q s2 : ℝ} (hp : 0 < p) (hs : a ^ 2 * (p + q)
       sharedOpp (a * (p + q) / p) p q (s2 - a ^ 2 * (p + q) * q / p) = influence a (p + q) s2 := by
   refine ⟨by linarith, ?_⟩
   have hne : p ≠ 0 := hp.ne'
-  unfold sharedOpp influence
-  congr 1
-  all_goals first
-    | rfl
-    | exact div_mul_cancel₀ _ hne
-    | (field_simp; ring)
-    | field_simp
+  apply Moments.eq_of
+  · rfl
+  · show (a * (p + q) / p) ^ 2 * p + (s2 - a ^ 2 * (p + q) * q / p) = a ^ 2 * (p + q) + s2
+    have h1 : (a * (p + q) / p) ^ 2 * p = (a * (p + q)) ^ 2 / p := by
+      rw [div_pow, div_mul_eq_mul_div, pow_two p, mul_div_mul_right _ _ hne]
+    have h2 : (a * (p + q)) ^ 2 / p - a ^ 2 * (p + q) * q / p = a ^ 2 * (p + q) := by
+      rw [div_sub_div_same, div_eq_iff hne]
+      ring
+    linarith [h1, h2]
+  · exact div_mul_back hne
 
 /-- **Variation within a class separates them**: within a class, influence gives covariance `a q`, shared opportunity
 gives 0. -/
@@ -120,7 +138,7 @@ theorem overlap_eq_commonCause (m1 m2 μ x1 x2 : ℝ) : overlap m1 m2 μ x1 x2 =
 the influence world's `a δ` when `ν = a δ / m₂`. -/
 theorem overlap_transfer_ties {a δ m2 : ℝ} (hm : m2 ≠ 0) : m2 * (a * δ / m2) = influenceResponse a δ := by
   unfold influenceResponse
-  field_simp
+  rw [mul_comm, div_mul_back hm]
 
 /-- **A component-pure probe separates them**: the covariance of score 1 with a probe of component 2 alone is
 `a s1` under influence and 0 under measurement overlap. -/
@@ -191,9 +209,9 @@ theorem date_artefact_ties_same_form (L φ : ℝ) :
 loss world still reads `−L`. -/
 theorem second_occasion_separates {L : ℝ} (hL : L ≠ 0) (φ : ℝ) :
     observedChange 0 φ φ 0 0 ≠ observedChange (-L) φ φ 0 0 := by
-  unfold observedChange
   intro h
   apply hL
+  simp only [observedChange] at h
   linarith
 
 /-! ## A5. Carry-over: a gain read against the cohort's mean, or against a fixed reference -/
@@ -209,12 +227,12 @@ def gainFixed {n : ℕ} (h : ℝ → ℝ) (r : ℝ) (x : Fin n → ℝ) (i : Fin
 theorem gainMean_shift {n : ℕ} (hn : 0 < n) (h : ℝ → ℝ) (x : Fin n → ℝ) (c : ℝ) (i : Fin n) :
     gainMean h (fun j => x j + c) i = gainMean h x i := by
   simp only [gainMean]
-  congr 1
   have hn' : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
-  rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-  first
-    | (field_simp; ring)
-    | field_simp
+  have key : (∑ j, (x j + c)) / (n : ℝ) = (∑ j, x j) / n + c := by
+    rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, add_div,
+      mul_div_right_comm, div_self hn', one_mul]
+  have e : x i + c - ((∑ j, x j) / n + c) = x i - (∑ j, x j) / n := by ring
+  rw [key, e]
 
 /-- **Against a fixed reference, a shared deficit lowers every learner's gain** (for a strictly increasing scaling). -/
 theorem gainFixed_shift_strict {n : ℕ} {h : ℝ → ℝ} (hh : StrictMono h) (r : ℝ) (x : Fin n → ℝ) {c : ℝ} (hc : c < 0)
@@ -234,12 +252,12 @@ theorem one_gap_tie (G S : ℝ) {S' t : ℝ} (ht : 0 < t) (hS' : 0 < S') :
     labileLoss (G * (1 - exp (-(t / S))) / (1 - exp (-(t / S')))) S' t = labileLoss G S t := by
   unfold labileLoss
   have hlt : exp (-(t / S')) < 1 := by
-    rw [exp_lt_one]
-    have : 0 < t / S' := div_pos ht hS'
-    linarith
+    have h0 : -(t / S') < 0 := by
+      have : 0 < t / S' := div_pos ht hS'
+      linarith
+    have := Real.exp_lt_exp.mpr h0
+    rwa [Real.exp_zero] at this
   have hne : 1 - exp (-(t / S')) ≠ 0 := (sub_pos.mpr hlt).ne'
-  first
-    | exact div_mul_cancel₀ _ hne
-    | field_simp
+  exact div_mul_back hne
 
 end RivalPairs
