@@ -341,6 +341,41 @@ these losses (the drop through the answer's probability, P13 through the test fo
 **Does not establish** that the runs are in these regions. The ratio `t / half` and where the clip binds come from run
 diagnostics outside this package; the bounds are stated for any `ε`.
 
+## 13. Rival mechanisms: which observations tie them and which separate them — `RivalPairs.lean`
+
+Each result compares a current form with a rival: **tied** (every setting of one is matched by a setting of the
+other on the named channel), **separated** (they differ on a named observation), or **nested**. The models are the
+smallest that carry each argument: second moments for correlations, one learner's state for memory.
+
+**Coupling between two components.** On the pair's two variances and covariance (levels or year-over-year changes),
+influence `X₂ = a X₁ + e₂` is a common-cause world (`influence_eq_commonCause`), and every common-cause world is an
+influence world with a non-negative residual (`commonCause_as_influence`). Training one component and reading the
+other separates them whenever the covariance is non-zero (`training_separates`). Shared opportunity (a class-level
+input) ties with influence when the residual can absorb the within-class share (`sharedOpp_ties_total`); the
+covariance within a class separates them (`within_class_separates`). Shared test content is a common cause on the
+observed scores (`overlap_eq_commonCause`) and ties on apparent transfer too (`overlap_transfer_ties`); a probe of one
+component alone separates it (`probe_separates`). A conjunctive gain (minimum or product of the prerequisites) is
+separated from an additive one by a prerequisite at zero (`conj_separates_at_zero`); away from zero the product form
+is additive to first order (`conjProd_local`).
+
+**Forgetting by time or by interference.** Calibrated on school-term gaps the two tie (`interference_ties_on_term`);
+over a summer with slower new learning, interference gives strictly less loss, for any strictly increasing loss map
+(`interference_less_summer_loss`).
+
+**Summer loss or a test artefact.** A form artefact ties with loss and the same form at both ends separates them
+(`form_artefact_ties`, `same_form_separates`). An artefact of the testing occasion ties with loss even on the same
+form (`date_artefact_ties_same_form`); only a later occasion separates it (`second_occasion_separates`). This is the
+same shape as forgetting against a warm-up decrement (§11).
+
+**Carry-over.** A gain read against the cohort's own mean is unchanged by a deficit the whole cohort shares
+(`gainMean_shift`); against a fixed reference, a shared deficit lowers every learner's gain (`gainFixed_shift_strict`).
+
+**One gap.** The labile loss `G (1 − exp(−t / S))` at one gap matches any stability `S'` with some labile part
+(`one_gap_tie`): one gap shows the loss, not `G` and `S` apart.
+
+**Does not establish** the sizes: which ties hold to within the noise of a real target, and how large each separating
+observation must be, are run questions. The coupling results are for two components and second moments.
+
 ## Files
 
 | file | holds |

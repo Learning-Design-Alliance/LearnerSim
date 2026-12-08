@@ -1,0 +1,245 @@
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic
+
+/-!
+# Rival mechanisms: which observations tie them, and which separate them
+
+Each result compares the current form of a mechanism with a rival and states one of three outcomes:
+* **tied**: for every setting of one there is a setting of the other with the same observation on the named channel,
+  so no target on that channel can tell them apart;
+* **separated**: they differ on a named observation, the smallest one found;
+* **nested**: one is the other at a stated setting.
+
+The models are the smallest that carry each argument: second moments for correlations, one learner's state for
+memory. Every witness is synthetic.
+
+* A1, coupling (`influence_eq_commonCause`, `commonCause_as_influence`, `training_separates`,
+  `sharedOpp_ties_total`, `within_class_separates`, `overlap_eq_commonCause`, `overlap_transfer_ties`,
+  `probe_separates`, `conj_separates_at_zero`, `conjProd_local`): influence between two components ties with a common
+  cause, shared opportunity and shared test content on the pair's variances and covariance; training one component and
+  reading the other, variation within a class, and a component-pure probe separate them.
+* A2, interference (`interference_ties_on_term`, `interference_less_summer_loss`): forgetting driven by new learning in
+  the interval, calibrated to school-term gaps, gives strictly less loss over a summer of the same length.
+* A3, test artefacts (`form_artefact_ties`, `same_form_separates`, `date_artefact_ties_same_form`,
+  `second_occasion_separates`): a form artefact ties with real loss and the same form at both ends separates them; an
+  artefact of the testing date also ties with loss on the same form, and only a later occasion separates it.
+* A5, carry-over (`gainMean_shift`, `gainFixed_shift_strict`): a gain read against the cohort's own mean cannot carry a
+  deficit the whole cohort shares; against a fixed reference it can.
+* B, memory constants (`one_gap_tie`): at one gap the labile part and its stability enter only through the loss
+  `G (1 − exp(−t / S))`: every stability is matched by some labile part.
+-/
+
+namespace RivalPairs
+
+open Real Finset
+
+/-! ## A1. Coupling between two components -/
+
+/-- The second moments of a pair of scores, levels or year-over-year changes alike: two variances and the covariance. -/
+structure Moments where
+  v1 : ℝ
+  v2 : ℝ
+  c : ℝ
+
+/-- Influence: `X₂ = a X₁ + e₂`, with `Var X₁ = s1`, `Var e₂ = s2`, independent. -/
+def influence (a s1 s2 : ℝ) : Moments := ⟨s1, a ^ 2 * s1 + s2, a * s1⟩
+
+/-- Common cause: `Xᵢ = bᵢ F + eᵢ`, with `Var F = w`, `Var eᵢ = uᵢ`, all independent. -/
+def commonCause (b1 b2 w u1 u2 : ℝ) : Moments := ⟨b1 ^ 2 * w + u1, b2 ^ 2 * w + u2, b1 * b2 * w⟩
+
+/-- **Every influence world is a common-cause world on second moments.** -/
+theorem influence_eq_commonCause (a s1 s2 : ℝ) : influence a s1 s2 = commonCause 1 a s1 0 s2 := by
+  unfold influence commonCause
+  congr 1 <;> ring
+
+/-- **Every common-cause world is an influence world on second moments**, with a non-negative residual variance
+(`a = C / V₁`, `s2 = (V₁ V₂ − C²) / V₁`). -/
+theorem commonCause_as_influence {b1 b2 w u1 u2 : ℝ} (hw : 0 ≤ w) (hu1 : 0 ≤ u1) (hu2 : 0 ≤ u2)
+    (hV : 0 < b1 ^ 2 * w + u1) :
+    0 ≤ ((b1 ^ 2 * w + u1) * (b2 ^ 2 * w + u2) - (b1 * b2 * w) ^ 2) / (b1 ^ 2 * w + u1) ∧
+      influence (b1 * b2 * w / (b1 ^ 2 * w + u1)) (b1 ^ 2 * w + u1)
+        (((b1 ^ 2 * w + u1) * (b2 ^ 2 * w + u2) - (b1 * b2 * w) ^ 2) / (b1 ^ 2 * w + u1)) =
+        commonCause b1 b2 w u1 u2 := by
+  have hne : b1 ^ 2 * w + u1 ≠ 0 := hV.ne'
+  have hnum : (b1 ^ 2 * w + u1) * (b2 ^ 2 * w + u2) - (b1 * b2 * w) ^ 2 =
+      b2 ^ 2 * w * u1 + u2 * (b1 ^ 2 * w) + u2 * u1 := by ring
+  refine ⟨?_, ?_⟩
+  · rw [hnum]
+    apply div_nonneg _ hV.le
+    exact add_nonneg (add_nonneg (mul_nonneg (mul_nonneg (sq_nonneg b2) hw) hu1)
+      (mul_nonneg hu2 (mul_nonneg (sq_nonneg b1) hw))) (mul_nonneg hu2 hu1)
+  · unfold influence commonCause
+    congr 1
+    all_goals first
+      | rfl
+      | exact div_mul_cancel₀ _ hne
+      | (field_simp; ring)
+      | field_simp
+
+/-- The change in component 2's mean when training raises component 1 by `δ`: `a δ` under influence, 0 under a
+common cause (the training moves component 1's own term, not the shared factor). -/
+def influenceResponse (a δ : ℝ) : ℝ := a * δ
+
+/-- **Training one component and reading the other separates them.** The influence world matched to a common-cause
+world with a non-zero covariance responds to training; the common-cause world does not. -/
+theorem training_separates {b1 b2 w u1 : ℝ} {δ : ℝ} (hC : b1 * b2 * w ≠ 0) (hV : 0 < b1 ^ 2 * w + u1)
+    (hδ : δ ≠ 0) : influenceResponse (b1 * b2 * w / (b1 ^ 2 * w + u1)) δ ≠ 0 :=
+  mul_ne_zero (div_ne_zero hC hV.ne') hδ
+
+/-- Shared opportunity: `X₁ = O + e₁`, `X₂ = c₂ O + e₂`, with the class-level input `O` (variance `p`) and
+within-class terms `e₁` (variance `q`), `e₂` (variance `u2`). Its covariance within a class is 0. -/
+def sharedOpp (c2 p q u2 : ℝ) : Moments := ⟨p + q, c2 ^ 2 * p + u2, c2 * p⟩
+
+/-- **Shared opportunity ties with influence on the pair's moments**, provided the residual is large enough to absorb
+the within-class share: `s2 ≥ a² (p + q) q / p`. -/
+theorem sharedOpp_ties_total {a p q s2 : ℝ} (hp : 0 < p) (hs : a ^ 2 * (p + q) * q / p ≤ s2) :
+    0 ≤ s2 - a ^ 2 * (p + q) * q / p ∧
+      sharedOpp (a * (p + q) / p) p q (s2 - a ^ 2 * (p + q) * q / p) = influence a (p + q) s2 := by
+  refine ⟨by linarith, ?_⟩
+  have hne : p ≠ 0 := hp.ne'
+  unfold sharedOpp influence
+  congr 1
+  all_goals first
+    | rfl
+    | exact div_mul_cancel₀ _ hne
+    | (field_simp; ring)
+    | field_simp
+
+/-- **Variation within a class separates them**: within a class, influence gives covariance `a q`, shared opportunity
+gives 0. -/
+theorem within_class_separates {a q : ℝ} (ha : a ≠ 0) (hq : q ≠ 0) : a * q ≠ 0 := mul_ne_zero ha hq
+
+/-- Measurement overlap: observed scores `Yᵢ = Xᵢ + mᵢ M`, with independent latent components (variances `x1`, `x2`)
+and a shared test term `M` (variance `μ`). On the observed scores it is a common cause. -/
+def overlap (m1 m2 μ x1 x2 : ℝ) : Moments := ⟨m1 ^ 2 * μ + x1, m2 ^ 2 * μ + x2, m1 * m2 * μ⟩
+
+theorem overlap_eq_commonCause (m1 m2 μ x1 x2 : ℝ) : overlap m1 m2 μ x1 x2 = commonCause m1 m2 μ x1 x2 := rfl
+
+/-- **Apparent transfer ties too**: training that moves the shared test term by `ν` raises the other score by `m₂ ν`,
+the influence world's `a δ` when `ν = a δ / m₂`. -/
+theorem overlap_transfer_ties {a δ m2 : ℝ} (hm : m2 ≠ 0) : m2 * (a * δ / m2) = influenceResponse a δ := by
+  unfold influenceResponse
+  field_simp
+
+/-- **A component-pure probe separates them**: the covariance of score 1 with a probe of component 2 alone is
+`a s1` under influence and 0 under measurement overlap. -/
+theorem probe_separates {a s1 : ℝ} (ha : a ≠ 0) (hs : s1 ≠ 0) : a * s1 ≠ 0 := mul_ne_zero ha hs
+
+/-- A dependant's gain from two prerequisites at levels `p1`, `p2` (theta over the limit): additive, or conjunctive
+(the minimum, or the product). -/
+def additive (w1 w2 p1 p2 : ℝ) : ℝ := w1 * p1 + w2 * p2
+
+def conjMin (k p1 p2 : ℝ) : ℝ := k * min p1 p2
+
+def conjProd (k p1 p2 : ℝ) : ℝ := k * (p1 * p2)
+
+/-- **A prerequisite at zero separates conjunctive from additive**: both conjunctive forms give no gain, the additive
+form gives `w₂ p₂ > 0`. -/
+theorem conj_separates_at_zero {k w1 w2 p2 : ℝ} (hw : 0 < w2) (hp : 0 < p2) :
+    conjMin k 0 p2 = 0 ∧ conjProd k 0 p2 = 0 ∧ 0 < additive w1 w2 0 p2 := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp [conjMin, min_eq_left hp.le]
+  · simp [conjProd]
+  · simp only [additive, mul_zero, zero_add]; exact mul_pos hw hp
+
+/-- **Away from zero the product form is additive to first order**: around `(p1, p2)` it is an additive gain with
+weights `k p2`, `k p1`, plus `k d1 d2`, which is second order. -/
+theorem conjProd_local (k p1 p2 d1 d2 : ℝ) :
+    conjProd k (p1 + d1) (p2 + d2) = conjProd k p1 p2 + additive (k * p2) (k * p1) d1 d2 + k * d1 * d2 := by
+  unfold conjProd additive; ring
+
+/-! ## A2. Forgetting by time, or by interference -/
+
+/-- **Calibrated on school-term gaps, interference ties with time.** Loss is `f(κ t)` by time and `f(ι λ t)` by
+interference, where `λ` is the rate of new learning in the interval. With `ι λ_term = κ` the two agree on every term
+gap. -/
+theorem interference_ties_on_term (f : ℝ → ℝ) {κ ι rt : ℝ} (hcal : ι * rt = κ) (t : ℝ) :
+    f (ι * rt * t) = f (κ * t) := by rw [hcal]
+
+/-- **Over a summer, interference gives strictly less loss** than time when new learning is slower there
+(`λ_summer < λ_term`), for any strictly increasing loss map. -/
+theorem interference_less_summer_loss {f : ℝ → ℝ} (hf : StrictMono f) {κ ι rt rs t : ℝ} (hcal : ι * rt = κ)
+    (hι : 0 < ι) (hr : rs < rt) (ht : 0 < t) : f (ι * rs * t) < f (κ * t) := by
+  apply hf
+  rw [← hcal]
+  exact mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_left hr hι) ht
+
+/-! ## A3. Summer loss, or a test artefact -/
+
+/-- The observed change between a spring and a fall test: the change in the state, the difference of the two forms'
+offsets, and the difference of the two occasions' offsets. -/
+def observedChange (dθ φs φf ωs ωf : ℝ) : ℝ := dθ + (φf - φs) + (ωf - ωs)
+
+/-- A form artefact (the fall form reads `L` lower) ties with a real loss `L` on the usual design. -/
+theorem form_artefact_ties (L φs : ℝ) : observedChange 0 φs (φs - L) 0 0 = observedChange (-L) φs φs 0 0 := by
+  unfold observedChange; ring
+
+/-- **The same form at both ends separates a form artefact from real loss.** -/
+theorem same_form_separates {L : ℝ} (hL : L ≠ 0) (φ : ℝ) :
+    observedChange 0 φ φ 0 0 = 0 ∧ observedChange (-L) φ φ 0 0 ≠ 0 := by
+  unfold observedChange
+  exact ⟨by ring, by simpa using hL⟩
+
+/-- An artefact of the testing occasion (the first fall sitting reads `L` lower) ties with real loss even on the same
+form. -/
+theorem date_artefact_ties_same_form (L φ : ℝ) :
+    observedChange 0 φ φ 0 (-L) = observedChange (-L) φ φ 0 0 := by
+  unfold observedChange; ring
+
+/-- **A later occasion separates it**: once the occasion offset has passed, the artefact world reads no change and the
+loss world still reads `−L`. -/
+theorem second_occasion_separates {L : ℝ} (hL : L ≠ 0) (φ : ℝ) :
+    observedChange 0 φ φ 0 0 ≠ observedChange (-L) φ φ 0 0 := by
+  unfold observedChange
+  intro h
+  apply hL
+  linarith
+
+/-! ## A5. Carry-over: a gain read against the cohort's mean, or against a fixed reference -/
+
+/-- Learner `i`'s gain when it scales with prior knowledge `x i` read against the cohort's own mean. -/
+noncomputable def gainMean {n : ℕ} (h : ℝ → ℝ) (x : Fin n → ℝ) (i : Fin n) : ℝ :=
+  h (x i - (∑ j, x j) / n)
+
+/-- Learner `i`'s gain when prior knowledge is read against a fixed reference `r`. -/
+def gainFixed {n : ℕ} (h : ℝ → ℝ) (r : ℝ) (x : Fin n → ℝ) (i : Fin n) : ℝ := h (x i - r)
+
+/-- **Against the cohort's mean, a deficit the whole cohort shares changes no learner's gain.** -/
+theorem gainMean_shift {n : ℕ} (hn : 0 < n) (h : ℝ → ℝ) (x : Fin n → ℝ) (c : ℝ) (i : Fin n) :
+    gainMean h (fun j => x j + c) i = gainMean h x i := by
+  simp only [gainMean]
+  congr 1
+  have hn' : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
+  rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  first
+    | (field_simp; ring)
+    | field_simp
+
+/-- **Against a fixed reference, a shared deficit lowers every learner's gain** (for a strictly increasing scaling). -/
+theorem gainFixed_shift_strict {n : ℕ} {h : ℝ → ℝ} (hh : StrictMono h) (r : ℝ) (x : Fin n → ℝ) {c : ℝ} (hc : c < 0)
+    (i : Fin n) : gainFixed h r (fun j => x j + c) i < gainFixed h r x i := by
+  unfold gainFixed
+  apply hh
+  linarith
+
+/-! ## B. What one gap shows of the labile store -/
+
+/-- The labile loss over `t` days since the last event: `G (1 − exp(−t / S))`. -/
+noncomputable def labileLoss (G S t : ℝ) : ℝ := G * (1 - exp (-(t / S)))
+
+/-- **At one gap the labile part and its stability are not separately visible**: for any stability `S' > 0` there is a
+labile part giving the same loss as `(G, S)`. -/
+theorem one_gap_tie (G S : ℝ) {S' t : ℝ} (ht : 0 < t) (hS' : 0 < S') :
+    labileLoss (G * (1 - exp (-(t / S))) / (1 - exp (-(t / S')))) S' t = labileLoss G S t := by
+  unfold labileLoss
+  have hlt : exp (-(t / S')) < 1 := by
+    rw [exp_lt_one]
+    have : 0 < t / S' := div_pos ht hS'
+    linarith
+  have hne : 1 - exp (-(t / S')) ≠ 0 := (sub_pos.mpr hlt).ne'
+  first
+    | exact div_mul_cancel₀ _ hne
+    | field_simp
+
+end RivalPairs
