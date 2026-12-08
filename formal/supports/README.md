@@ -596,17 +596,33 @@ under `no_item_memory`. **But the statistics condition on the first meeting's ou
 repeat succeeds with its first meeting's probability, and selection on that outcome alone gives a repeat advantage
 after a correct first meeting and a disadvantage after an error: `(Σ p)² ≤ n Σ p²` (`after_correct_ge`), strict when
 the learner's items differ (`after_correct_gt`, via `pair_identity`), and `n Σ p(1 − p) ≤ Σ p · Σ (1 − p)`
-(`after_error_le`). The static response residual `IDIO_SD` (owner: observation-measurement) makes the items differ, so
-it moves TREP1 and TREP0 with item memory off: as defined they cannot single out item memory. The pooled stratum, which
-does not condition on the first outcome, has no selection term (`pooled_no_selection`); a repeat statistic that does not
-condition on the first answer is the one only item memory moves.
+(`after_error_le`). Any static difference between the learner's items makes them differ: the response residual
+`IDIO_SD` (owner: observation-measurement), and item difficulty and discrimination as far as the statistic's
+item-centring leaves them. So with item memory off TREP1 and TREP0 are still moved, and as defined they cannot single
+out item memory. In the Lean model the pooled stratum, which does not condition on the first outcome, has no selection
+term (`pooled_no_selection`).
+
+**What the code does (a short run, not a band reading).** Release base and three variants, N 1500, 541 school days,
+development seeds 0-2, `diag/row28_data.trep` on the maths log (mean over seeds, seed SE): base TREP1 +.091 (.003),
+TREP0 +.023 (.007), pooled +.072 (.001); `MEM_FAST = MEM_DUR = 0` TREP1 +.028 (.002), TREP0 −.043 (.021), pooled +.011
+(.007); `IDIO_SD = 0` TREP1 +.081 (.003), TREP0 −.002 (.011), pooled +.059 (.002); both off TREP1 +.030 (.007), TREP0
+−.011 (.013), pooled +.023 (.003). The selection signs hold (TREP1 > 0 and TREP0 < 0 with item memory off). Two
+assumptions of the model do not hold in the code: removing the response residual does not shrink TREP1 at this size, so
+the selection runs mainly through other static item differences; and the pooled stratum is not zero with item memory
+off, so something besides the item term separates a repeat from its matched new items. A likely source, not tested
+here, is order within the day: a repeat always comes after its first meeting, so it follows more of the day's practice
+gains and effort steps than the average matched first meeting. Until that is settled the pooled stratum is not a
+fingerprint either.
 
 **Effort against the pre-test (V8E_r_effort_pre).** `world.effort` is a sum of terms owned by different mechanisms
 (motive, `0.4·pi`, class incentive, day state, engagement episode, goals, identity, helplessness, daily noise). Any
 term that covaries with the pre-test moves the covariance (`cov_sum_drop`); any term that does not moves the
 correlation by attenuation (`noise_attenuates`); the reliability readout `patterns.readout(x, .80)` scales it by `√rel`
 and changes nothing else (`readout_scales`, `corr`). So at least two mechanisms move it whenever one term covaries
-with the pre-test: it cannot discriminate as defined.
+with the pre-test: it cannot discriminate as defined. In a run (N 1500, seeds 0-2, start of year 2) the effort terms
+other than the day state and the engagement episode correlate with the pre-test at .37 to .40, the day state at −.03
+to .02, and the engagement episode at .08 to .14: the day state acts by attenuation alone, the engagement episode
+through the covariance too, so `no_state` moves both parts.
 
 **The learning-curve pair.** With component gain `g` per practice and an item trace `h` per repeat, a world with half
 the durable gain and an item trace stronger by `g/2` ties with the base world at every point of the repeated-item
@@ -625,7 +641,7 @@ non-negative residual on the pair's variances and covariance (`similarity_no_dir
 about the other targets on the list. The TREP model treats the first meeting and the repeat as having the same static
 terms and compares a repeat with a never-seen item in the same call; terms that change between the two calls (the slot
 step in effort, practice gains within the day) are shared with the matched new items, which is what the statistic's
-same-window control is for, and are not modelled here.
+same-window control is meant to remove; the run above shows it does not remove all of it.
 
 ## Files
 
@@ -634,4 +650,5 @@ same-window control is for, and are not modelled here.
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
 | `LearnerSimSupports/*.lean` | the twenty files above |
 | `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
+| `fingerprint_runs/` | the two short runs §20 reports: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` |
 | `Audit.lean`, `check_axioms.py` | the axiom audit over all 315 theorems, and its checker (the base project's, reading this `Audit.lean`) |

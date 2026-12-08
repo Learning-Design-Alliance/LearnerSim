@@ -159,8 +159,9 @@ theorem cov_sum_drop {c κ rest : ℝ} (hc : c ≠ 0) (hκ : κ ≠ 0) : rest + 
   exact mul_ne_zero hc hκ this
 
 /-- **A term with no covariance moves the correlation by attenuation**: adding variance `VZ > 0` uncorrelated with both
-the other terms and the pre-test strictly lowers `|r|` when `C ≠ 0`. The day state and the engagement episode
-(`no_state`) and the daily noise (`DAILY_SD`, a fresh `w.rng.normal` in each `effort` call) are such terms. -/
+the other terms and the pre-test strictly lowers `|r|` when `C ≠ 0`. The day state and the daily noise (`DAILY_SD`, a
+`w.rng.normal` draw in each `effort` call) are such terms; the engagement episode is not (it covaries with the
+pre-test in a run), so `no_state` moves both the covariance and the variance. -/
 theorem noise_attenuates {C VX VY VZ : ℝ} (hC : C ≠ 0) (hX : 0 < VX) (hY : 0 < VY) (hZ : 0 < VZ) :
     |corr C (VX + VZ) VY| < |corr C VX VY| := by
   unfold corr
