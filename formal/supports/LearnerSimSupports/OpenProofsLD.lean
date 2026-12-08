@@ -120,7 +120,7 @@ theorem anchor_organiser_ge {n : ℕ} (θ act m : Fin n → ℝ) {D : ℝ} (hD :
 
 /-- `lessons()` (world.py 2602): a learner with misconception strength `μ` takes the hybrid when `μ > A` and its
 uniform `u` is below `σ(6 (μ − A))`. -/
-def hyb (mu A u : ℝ) : Prop := A < mu ∧ u < sig (6 * (mu - A))
+abbrev hyb (mu A u : ℝ) : Prop := A < mu ∧ u < sig (6 * (mu - A))
 
 /-- A higher anchor never makes a hybrid where the lower one did not (same uniform). -/
 theorem hyb_anti {mu A A' u : ℝ} (hA : A ≤ A') (h : hyb mu A' u) : hyb mu A u :=
@@ -236,8 +236,8 @@ theorem decayFactor_mono_half {tp tn h h' : ℝ} (htp : 0 ≤ tp) (ht : tp ≤ t
 /-- `decay_to()` (world.py 2428): above the floor, `floor + (θ − floor) × factor`; at or below it, unchanged. -/
 noncomputable def decayStep (fl f θ : ℝ) : ℝ := if fl < θ then fl + (θ - fl) * f else θ
 
-/-- The decay step keeps the order of `θ` (`0 ≤ factor ≤ 1`). -/
-theorem decayStep_mono {fl f θ θ' : ℝ} (hf0 : 0 ≤ f) (hf1 : f ≤ 1) (hθ : θ ≤ θ') :
+/-- The decay step keeps the order of `θ` (any factor `≥ 0`; the code's is in `[0, 1]`). -/
+theorem decayStep_mono {fl f θ θ' : ℝ} (hf0 : 0 ≤ f) (hθ : θ ≤ θ') :
     decayStep fl f θ ≤ decayStep fl f θ' := by
   unfold decayStep
   by_cases h1 : fl < θ
@@ -269,7 +269,7 @@ noncomputable def conf (sl dl sr dr c : ℝ) : ℝ := 1 - (1 - sl * sig (c - dl)
 
 theorem conf_comm (sl dl sr dr c : ℝ) : conf sl dl sr dr c = conf sr dr sl dl c := by unfold conf; ring
 
-theorem conf_anti_left {sl sr dl dl' dr c : ℝ} (hsl : 0 ≤ sl) (hsr0 : 0 ≤ sr) (hsr1 : sr ≤ 1) (hd : dl ≤ dl') :
+theorem conf_anti_left {sl sr dl dl' dr c : ℝ} (hsl : 0 ≤ sl) (hsr1 : sr ≤ 1) (hd : dl ≤ dl') :
     conf sl dl' sr dr c ≤ conf sl dl sr dr c := by
   have hs : sig (c - dl') ≤ sig (c - dl) := sig_mono (by linarith)
   have hq : 0 < 1 - sr * sig (c - dr) := by
@@ -279,7 +279,7 @@ theorem conf_anti_left {sl sr dl dl' dr c : ℝ} (hsl : 0 ≤ sl) (hsr0 : 0 ≤ 
   nlinarith [mul_nonneg (mul_nonneg hsl (sub_nonneg.mpr hs)) hq.le]
 
 /-- **The confusion chance falls strictly with the discrimination** of a pair with positive similarity. -/
-theorem conf_strictAnti_left {sl sr dl dl' dr c : ℝ} (hsl : 0 < sl) (hsr0 : 0 ≤ sr) (hsr1 : sr ≤ 1)
+theorem conf_strictAnti_left {sl sr dl dl' dr c : ℝ} (hsl : 0 < sl) (hsr1 : sr ≤ 1)
     (hd : dl < dl') : conf sl dl' sr dr c < conf sl dl sr dr c := by
   have hs : sig (c - dl') < sig (c - dl) := sig_strictMono (by linarith)
   have hq : 0 < 1 - sr * sig (c - dr) := by
@@ -288,10 +288,10 @@ theorem conf_strictAnti_left {sl sr dl dl' dr c : ℝ} (hsl : 0 < sl) (hsr0 : 0 
   unfold conf
   nlinarith [mul_pos (mul_pos hsl (sub_pos.mpr hs)) hq]
 
-theorem conf_strictAnti_right {sl sr dl dr dr' c : ℝ} (hsr : 0 < sr) (hsl0 : 0 ≤ sl) (hsl1 : sl ≤ 1)
+theorem conf_strictAnti_right {sl sr dl dr dr' c : ℝ} (hsr : 0 < sr) (hsl1 : sl ≤ 1)
     (hd : dr < dr') : conf sl dl sr dr' c < conf sl dl sr dr c := by
   rw [conf_comm sl dl sr dr', conf_comm sl dl sr dr]
-  exact conf_strictAnti_left hsr hsl0 hsl1 hd
+  exact conf_strictAnti_left hsr hsl1 hd
 
 /-- `confused = rng.random() < conf` (world.py 4245): with a common uniform, a lower chance is confused only where a
 higher one is. -/
@@ -325,9 +325,9 @@ theorem spacingOnly_disc_fixed (d : ℝ) (l : List (ℝ × ℝ × ℝ)) :
 
 /-- **The confusion share separates**: with spacing equated (one calendar day, so `space()` never fires) and the
 interleaved arm's discrimination above the blocked arm's, the blocked-minus-interleaved confusion chance is positive. -/
-theorem confusionShare_separates {sl sr dB dI dr c : ℝ} (hsl : 0 < sl) (hsr0 : 0 ≤ sr) (hsr1 : sr ≤ 1)
+theorem confusionShare_separates {sl sr dB dI dr c : ℝ} (hsl : 0 < sl) (hsr1 : sr ≤ 1)
     (hd : dB < dI) : 0 < conf sl dB sr dr c - conf sl dI sr dr c :=
-  sub_pos.mpr (conf_strictAnti_left hsl hsr0 hsr1 hd)
+  sub_pos.mpr (conf_strictAnti_left hsl hsr1 hd)
 
 /-- **Spacing-only ties on it**: equal discrimination in the two arms gives equal confusion chances. -/
 theorem spacingOnly_confusion_tie {sl sr dB dI dr c : ℝ} (hd : dI = dB) :

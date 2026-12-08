@@ -218,7 +218,7 @@ def test_readout_ages_and_puberty_at_cycle_one():
             shares.append(np.mean(gap > 0))
     finally:
         W.N_LEARNERS = 1500
-    assert 0.2 < shares[0] < shares[1] < 0.9, shares
+    assert 0.2 < shares[0] < shares[1] < 0.8, shares
     assert W.AUT_ELEM == 0.5 and W.AUT_NEED0 == 0.0 and W.AUT_P == 1.0
 
 
