@@ -42,6 +42,27 @@ its tuned targets and known-answer battery are read on the 1.1.0 release base (D
   added variance of a claim-time state. Off, every E3 output is unchanged (byte-identical locally; the smoke test's
   reference unchanged); `checks/test_e3_re.py` (in CI) checks that and the option's parity with the implementation it
   was ported from on a fixed constructed world.
+- `formal/`, a Lean 4 project (Lean 4.19.0, no dependencies) built in CI with warnings as errors and an axiom
+  audit that allows only Lean's standard axioms (`.github/workflows/formal.yml`). Its top-level result,
+  `ScopedMasteryClaim.scoped_mastery_claim`, proves the scoped mastery claim **conditional on six named premises**: if
+  they hold, a claim (a versioned task pool with weights, a context, a horizon, a domain-score cut and an issuance
+  threshold τ) is true for at least τ − ε of the learners it is issued to. Lean checks only that the conclusion follows;
+  it does not check that any premise holds for LearnerSim's code or data. `formal/README.md` lists each premise with
+  its status (a modelling choice, proved in Lean, tested numerically in LearnerSim's code, an empirical premise checked by studies with
+  the result reported with the research release, or not yet supported), and gives for each a counterexample in which
+  dropping it breaks the conclusion. Retention and transfer forecasts are covered when the claim's scope names the
+  horizon and context and P4 is checked there; a competency that needs every component to pass is not covered (P2
+  fails), and `ConjunctiveCompetency` bounds it instead. The folder also holds the
+  whole-model connection audit (`formal/AUDIT.md`): five connections from learner state to a receiving readiness
+  decision, each with a Lean counterexample or small lemma (two of them trivial, and labelled so) and, where public
+  code reaches it, a synthetic replay on LearnerSim's own functions (`formal/replay/`). These smaller results are not
+  a proof of the model. The audit files were drafted with OpenAI's ChatGPT and ported and checked by Claude Code; the
+  top-level theorem was written by Claude Code. Supporting results, in a separate Mathlib package `formal/supports/`
+  (built and axiom-audited in CI), give sufficient conditions for P2 and P3, show why P4 is stated on the issuing tail
+  and that it survives a first-crossing rule for an exact posterior but can fail for a misspecified one, bound how far
+  precision carries to another population (by δ over the claimed share, not δ), and bound the chance that every claim
+  on a credential holds.
+  No model output changed.
 - Three fitting rows from KDD Cup 2010 Bridge to Algebra 2008-09, one learner half already read by another analysis,
   so development targets, never confirmatory (D0072; `model/reviews/2026-12-07-band-review-gap-carry-rows.md`):
   `MF_longgap_drop` [-0.17, -0.072] and `MF_longgap_vs_short` [-0.12, -0.049] (accuracy change over gaps of 60+
