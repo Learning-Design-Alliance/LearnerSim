@@ -1,6 +1,8 @@
 """Build the LearnerSim site's hand-written pages (site/*.html except explorer.html) from the fragments in src/,
 the theory entries (theory_gen.py), the Progress page (progress_gen.py) and the glossary (glossary_data.py), with one
 nav and one footer. [[id|text]] in any fragment becomes a link to that glossary term; an unknown id stops the build.
+{{name}} in the home page is filled from progress_gen.home_figures(), so its dated figures match the Progress page; an
+unknown name stops the build.
 
     python3 tools/site/build.py           fetch the open issues into issues.json, then write the pages into site/
     python3 tools/site/build.py --offline write the pages from the committed issues.json
@@ -35,7 +37,7 @@ if not OFFLINE:
     fetch_issues()
 from glossary_data import GROUPS, IDS
 from theory_gen import theory_html
-from progress_gen import progress_html
+from progress_gen import progress_html, home_figures
 SRC = pathlib.Path(__file__).parent / "src"
 OUT = pathlib.Path(__file__).resolve().parent.parent.parent / "site"
 REPO = "https://github.com/Learning-Design-Alliance/LearnerSim"
@@ -43,7 +45,7 @@ REPORT = "https://github.com/Learning-Design-Alliance/learning-research-reports/
 NOT_IN_NAV = {"all-components.html"}  # briefs are linked from the page that introduces them
 PAGES = [
     ("index.html", "LearnerSim", "LearnerSim: an open simulator of learning",
-     "LearnerSim is an open simulator of learning, aiming to cover learners of every age in every setting and discipline: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. Version 1, its first slice, covers school mathematics at ages 8 to 11."),
+     "LearnerSim is an open simulator of learning, a wind tunnel for learning designs: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. Version 1, its first slice, covers school mathematics at ages 8 to 11."),
     ("how-it-works.html", "How it works", "How LearnerSim works",
      "Follow one simulated learner through a task, a test and an estimate, step by step, with the process models behind each part."),
     ("theory.html", "Theory of learning", "LearnerSim's theory of learning",
@@ -52,6 +54,8 @@ PAGES = [
      "Where LearnerSim stands now, beside version 1.0.0: how far each process model, target and setting has been checked, the search for settings, rivals, datasets used and held out, and what is needed next."),
     ("methods.html", "Methods and results", "How LearnerSim version 1 was built and tested, and what it found",
      "How LearnerSim version 1 was built and tested, and what it found: published targets, calibration, rival explanations, design advice and test flights on real tutor data."),
+    ("proofs.html", "Proofs", "What is proved about LearnerSim's mastery claims",
+     "What machine-checked proofs in Lean show about mastery claims, under which conditions, what each condition needs checked, and what the proofs do not show."),
     ("glossary.html", "Glossary", "LearnerSim glossary",
      "Plain-language definitions of the terms used on the LearnerSim site, with technical notes."),
     ("explorer.html", "Model explorer", None, None),
@@ -76,10 +80,10 @@ FOOT = f'''<footer class="site">
     <a href="{REPO}">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
     are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
   <p>Version 1 is reported in the research release <a href="{REPORT}"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
-    (Porcaro, 2026). Every number on these pages is copied from that release, except on the
-    <a href="progress.html">Progress</a> page, whose figures are dated and move on between releases, and on the
-    brief <a href="all-components.html">When every part must be passed</a>, which names its own sources. Where this site
-    and the release differ, the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
+    (Porcaro, 2026). Every number on these pages is copied from that release, except the figures marked "now", on the
+    home page and the <a href="progress.html">Progress</a> page, which are dated and move on between releases, and on
+    the <a href="proofs.html">Proofs</a> page and the brief <a href="all-components.html">When every part must be
+    passed</a>, which name their own sources. Where this site and the release differ, the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
 </footer>'''
 def page(f, title, desc, body):
     url = "https://sim.learningdesignalliance.org/" + ("" if f == "index.html" else f)
@@ -128,6 +132,14 @@ def terms(html, fname):
         return f'<a class="term" href="{href}">{text}</a>'
     return re.sub(r"\[\[([a-z0-9-]+)\|(.+?)\]\]", rep, html)
 
+def figures(html):
+    figs = home_figures()
+    def rep(m):
+        if m.group(1) not in figs:
+            sys.exit(f"index.html: unknown figure {m.group(1)}")
+        return figs[m.group(1)]
+    return re.sub(r"\{\{([a-z0-9_]+)\}\}", rep, html)
+
 def glossary():
     out = ['<h1>Glossary</h1>',
            '<p class="lede">The terms used on this site, in plain words first. Where a term has a more exact technical '
@@ -156,9 +168,11 @@ for f, label, title, desc in PAGES:
         if not src.exists():
             print("missing", src); continue
         body = src.read_text()
+    if f == "index.html":
+        body = figures(body)
     out = page(f, title, desc, terms(body, f))
-    if "[[" in out:
-        sys.exit(f"{f}: unconverted [[ macro")
+    if "[[" in out or "{{" in out:
+        sys.exit(f"{f}: unconverted [[ or {{{{ macro")
     if CHECK:
         if not (OUT / f).exists() or (OUT / f).read_text() != out:
             stale.append(f)

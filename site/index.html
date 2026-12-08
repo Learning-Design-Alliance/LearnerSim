@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LearnerSim: an open simulator of learning</title>
-<meta name="description" content="LearnerSim is an open simulator of learning, aiming to cover learners of every age in every setting and discipline: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. Version 1, its first slice, covers school mathematics at ages 8 to 11.">
+<meta name="description" content="LearnerSim is an open simulator of learning, a wind tunnel for learning designs: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. Version 1, its first slice, covers school mathematics at ages 8 to 11.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LearnerSim">
 <meta property="og:title" content="LearnerSim: an open simulator of learning">
-<meta property="og:description" content="LearnerSim is an open simulator of learning, aiming to cover learners of every age in every setting and discipline: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. Version 1, its first slice, covers school mathematics at ages 8 to 11.">
+<meta property="og:description" content="LearnerSim is an open simulator of learning, a wind tunnel for learning designs: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. Version 1, its first slice, covers school mathematics at ages 8 to 11.">
 <meta property="og:url" content="https://sim.learningdesignalliance.org/">
 <meta property="og:image" content="https://sim.learningdesignalliance.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -31,6 +31,7 @@
   <a href="theory.html">Theory of learning</a>
   <a href="progress.html">Progress</a>
   <a href="methods.html">Methods and results</a>
+  <a href="proofs.html">Proofs</a>
   <a href="glossary.html">Glossary</a>
   <a href="explorer.html">Model explorer</a>
   <a href="take-part.html">Take part</a>
@@ -39,147 +40,281 @@
 <main id="main">
 <p class="kicker">An open simulator of learning · Version 1</p>
 <h1>LearnerSim</h1>
-<p class="lede">LearnerSim is an open computer model of how people learn. Its aim is to simulate every kind of learner,
-  from young children to adults and professionals, in every setting, from classrooms and workplaces to self-study,
-  online courses and tutoring, and in every discipline. Its simulated learners remember and forget, grow more or less
-  confident, try harder on some days than others, ask for help or give up, and are measured by tests that are never
-  perfect. Each of these processes follows a rule taken from published research.</p>
-<p class="plain">Version 1 is the first version, and the first slice of learning it has been calibrated and tested on:
-  school mathematics, for learners aged about 8 to 11. It is a starting point. Later versions will add ages, subjects
-  and settings, each tested against research and data of its own.</p>
+<p class="lede">An open computer model of how people learn. Its simulated learners remember and forget, grow more or
+  less confident, try harder on some days than others, ask for help, and are measured by tests that are never perfect.
+  Each process follows a rule taken from published research.</p>
+<p class="plain">Version 1 is its first slice: school mathematics, for learners aged about 8 to 11. Later versions are
+  to add ages, subjects and settings, each tested on evidence of its own.</p>
 
 <section aria-labelledby="what">
-<h2 id="what">Why learning engineers use a simulator</h2>
-<div class="plain">
-<p>You already know that someone who practices a little every day remembers more than someone who crams the night
-  before, whether they are learning fractions, a language or a new piece of software, and that a worked example can
-  help a beginner more than a hard problem. Research has confirmed findings like these many times. But in real learning
-  they all act at once on the same person: the practice that builds memory also tires them, and a wrong answer that
-  corrects a mistake can also dent their confidence.</p>
-<p>A <a class="term" href="glossary.html#learning-simulator">learning simulator</a> puts what is known about these processes together in simulated
-  learners. Think of a <em>flight simulator</em>, where pilots can try a maneuver safely before flying it for real, or a
-  <em>weather forecast</em>, which combines what is known about wind, heat and water to predict tomorrow. For people who
-  design and improve learning, a simulator helps in four ways:</p>
-<ul>
-  <li><strong>Try a design first.</strong> A design for teaching or training can be run on many simulated learners
-    before it reaches real ones.</li>
-  <li><strong>See what the evidence still allows.</strong> Where research leaves more than one explanation open, the
-    simulator runs each, and shows whether a recommendation holds under all of them.</li>
-  <li><strong>Find where theory is too vague.</strong> Writing each process down precisely enough to run shows which
-    parts rest on measurement and which on judgment.</li>
-  <li><strong>Choose the next study.</strong> Where advice depends on a process no study has tested, the simulator
-    points to the experiment that would decide it.</li>
-</ul>
+<p class="eyebrow">What it is for</p>
+<h2 id="what">A wind tunnel for learning</h2>
+<p class="plain">Engineers test a wing in a wind tunnel before it flies. A <a class="term" href="glossary.html#learning-simulator">learning simulator</a>
+  lets people who design learning try an idea on simulated learners before it reaches real ones.</p>
+<div class="cards uses">
+  <div class="card"><h3>Test mechanisms</h3><p>Run each learning-science mechanism against its
+    <a class="term" href="glossary.html#rival">rival explanations</a> on the same evidence.</p></div>
+  <div class="card"><h3>Test designs</h3><p>Try design patterns, elements and strategies before they reach
+    learners.</p></div>
+  <div class="card"><h3>Test knowledge maps</h3><p>See how a map of which skills build on which plays out in
+    learning.</p></div>
+  <div class="card"><h3>Test datasets and findings</h3><p>Read each study against a fuller picture of the
+    learner.</p></div>
+  <div class="card"><h3>A more complete theory</h3><p>One model of knowledge, beliefs, the state of the day, context
+    and measurement, drawn from several research traditions.</p></div>
+  <div class="card"><h3>Better adaptive systems</h3><p>Better estimates of what a learner knows, for tutors and
+    recommenders, including AI agents.</p></div>
 </div>
-<div class="example">
-<h3>An example: worked examples or problem solving?</h3>
-<p>A teacher, a trainer or a course designer wonders whether to show learners <a class="term" href="glossary.html#worked-examples">worked examples</a> or
-  have them solve problems on their own. LearnerSim gives the same simulated learners both, in two otherwise identical
-  copies of the same group, and compares what they learned. In version 1's setting, school mathematics, the worked
-  examples helped the beginners, and helped the most knowledgeable learners less, which is what the research has found
-  (the <a class="term" href="glossary.html#expertise-reversal">expertise reversal</a>).
-  That agreement is a check on the model, not new advice: the point is to then try questions research has not yet
-  answered.</p>
-</div>
-<details class="depth"><summary><span class="tag">More detail</span>What makes LearnerSim different</summary><div class="inner">
-<p>Each separate way of learning, such as forgetting, <a class="term" href="glossary.html#spacing">spacing practice out</a>, self-concept or asking for
-  help, is a <a class="term" href="glossary.html#process-model">process model</a>: a rule written as an equation, with the research behind it and the
-  <a class="term" href="glossary.html#rival">rival explanations</a> that could replace it. Version 1 couples 29 of them into whole simulated learners, and
-  judges the result by whether it reproduces published research findings. Because the simulator reads no real data,
-  anyone can rerun it, get the same result, change one rule and see what follows.</p>
-</div></details>
-<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The method in brief</summary><div class="inner">
-<p>LearnerSim is a bottom-up, mechanistic simulator in the tradition of climate models and pattern-oriented ecological
-  modeling: explicit process equations, joint <a class="term" href="glossary.html#calibration">calibration</a> against published findings by
-  <a class="term" href="glossary.html#history-matching">history matching</a> with <a class="term" href="glossary.html#emulator">emulators</a>, validation against
-  <a class="term" href="glossary.html#held-out">held-out findings</a> and <a class="term" href="glossary.html#known-answer">known answers</a>, rival forms carried as <a class="term" href="glossary.html#switch">switches</a> through
-  a <a class="term" href="glossary.html#ensemble">world ensemble</a>, and <a class="term" href="glossary.html#registered">pre-registered</a> <a class="term" href="glossary.html#flight">test flights</a> of its
-  <a class="term" href="glossary.html#knowledge-tracing">knowledge-tracing</a> model on public tutor logs. See <a href="methods.html">methods and
-  results</a>.</p>
-</div></details>
 </section>
 
-<section aria-labelledby="sowhat">
-<h2 id="sowhat">Why it matters, now and later</h2>
-<div class="cards">
+<section aria-labelledby="now">
+<p class="eyebrow">What exists now · 4 December 2026</p>
+<h2 id="now">A whole-learner simulator, running</h2>
+<div class="panels">
   <div class="card">
-    <h3>For learning designers</h3>
-    <p>Whether you design school lessons, online courses, apps or workplace training.</p>
-    <p><strong>Now:</strong> compare two ways of teaching on the same simulated learners, and see whether the answer
-      holds under every explanation the evidence still allows. In version 1's setting, school mathematics at ages 8 to
-      11, that comparison has been checked against research; for other learners and settings it is an extrapolation.</p>
-    <p><strong>Later:</strong> as versions add learners and settings and are tested on more data, rank designs before a
-      trial and pick the ones worth trying.</p>
+    <h3>The model</h3>
+    <ul class="stats">
+      <li><b>31</b><span><a class="term" href="glossary.html#process-model">process models</a>: version 1's 29, and 2 added since
+        behind <a class="term" href="glossary.html#switch">switches</a> that are off by default</span></li>
+      <li><b>11</b><span><a class="term" href="glossary.html#subsystem">subsystems</a> for testing, from knowledge to motivation</span></li>
+      <li><b>611</b><span><a class="term" href="glossary.html#setting">settings</a>, each with a stated role: sourced, fitted, judgment or structural</span></li>
+      <li><b>1,500</b><span>learners in a standard run, followed over two school years</span></li>
+    </ul>
   </div>
   <div class="card">
-    <h3>For teachers and trainers</h3>
-    <p><strong>Now:</strong> read a plain account of how practice, memory, mistakes, motivation and help act together
-      on one learner, with how sure the research is about each part. Much of that research comes from older learners
-      and adults; what version 1 has not done is test the whole account outside school mathematics.</p>
-    <p><strong>Later:</strong> tools built on the model could suggest what a learner needs next, with the reasons
-      visible.</p>
+    <h3>How far each part is checked</h3>
+    <div class="meter compact">
+      <span class="m-label">Stated with a source</span><span class="bar" aria-hidden="true"><i style="width:19.4%"></i></span><span class="m-val">6</span>
+      <span class="m-label">Rivals named</span><span class="bar" aria-hidden="true"><i style="width:54.8%"></i></span><span class="m-val">17</span>
+      <span class="m-label">Code checked</span><span class="bar" aria-hidden="true"><i style="width:25.8%"></i></span><span class="m-val">8</span>
+      <span class="m-label">Fitted, then tested</span><span class="bar" aria-hidden="true"><i style="width:0.0%"></i></span><span class="m-val">0</span>
+    </div>
+    <p class="small muted">Each level needs the one below. Above "code checked": settings fitted by a stated rule, told
+      apart from rivals, passed on new data, passed again on a second dataset.
+      <a href="progress.html#process-models">The ladder</a></p>
+    <h3>Grounded in research</h3>
+    <ul class="stats">
+      <li><b>203</b><span>sources named in the simulator's own records</span></li>
+      <li><b>635</b><span>articles in the programme's register</span></li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section aria-labelledby="chain">
+<p class="eyebrow">How it fits together</p>
+<h2 id="chain">From a learner's state to a claim about them</h2>
+<p class="small muted">The number in a box is how many of version 1's 29 process models sit there.</p>
+<ol class="chain">
+  <li class="who"><b>25</b><h3>Learner state</h3><p>Traits, beliefs, effort, actions and knowledge.</p></li>
+  <li class="set"><h3>Knowledge model</h3><p>Which skills exist, and which build on which.</p></li>
+  <li class="set"><h3>Assessment task</h3><p>What a task measures, and how strongly.</p></li>
+  <li class="how"><b>3</b><h3>Observation</h3><p>Scoring errors, guessing, help.</p></li>
+  <li class="how"><b>1</b><h3>Estimation</h3><p><a class="term" href="glossary.html#e3">E3</a> infers the state from the answers.</p></li>
+  <li class="who"><h3>Claim</h3><p>"Has mastered fractions", with its scope.</p></li>
+</ol>
+<div class="key small muted"><span><i class="who"></i>the learner, and what is claimed about them</span>
+  <span><i class="set"></i>structure the simulator is set up with</span>
+  <span><i class="how"></i>how evidence is produced and read</span></div>
+<div class="twocol">
+  <p class="note">Each link adds its own uncertainty. In the simulator the truth at every link is known, so that
+    uncertainty can be measured.</p>
+  <p class="note caution">Still open: the estimate does not yet choose the next task, and classes, teachers and
+    schools are settings, not process models.</p>
+</div>
+<p class="note"><strong>Proved in Lean:</strong> if each stated premise holds, a <a class="term" href="glossary.html#mastery-claim">mastery claim</a> is
+  right at least as often as its threshold, less a stated margin. Three premises are checked in the code; the
+  estimator's calibration is an empirical question; matching a claim's scope to its use, and the step to real
+  learners, are not yet supported. <a href="proofs.html">What is proved</a></p>
+</section>
+
+<section aria-labelledby="run">
+<p class="eyebrow">How it is run</p>
+<h2 id="run">Ways to run it, cheapest first</h2>
+<div class="cards tiers">
+  <div class="card"><p class="tier">Without running learners · explore only</p>
+    <h3>The map</h3><p>The code read as a graph: 31 process models joined by 185 links.</p>
+    <h3>Proofs</h3><p>What must be true for a claim to hold, checked in Lean.</p>
+    <h3><a class="term" href="glossary.html#emulator">Emulator</a></h3><p>A stand-in fitted to many runs; seconds a query. Never evidence on its
+      own.</p></div>
+  <div class="card"><p class="tier">Running the simulator · explore and screen</p>
+    <h3>Fast tier</h3><p>500 learners, minutes. Checks every code change.</p>
+    <h3>Wind tunnel</h3><p>One block alone, its inputs held fixed.</p>
+    <h3>Subsystem run</h3><p>A group of process models against their targets. About an hour.</p>
+    <h3>Full run</h3><p>The whole model, 1,500 learners, several <a class="term" href="glossary.html#seed">seeds</a>: calibration and rivals.</p></div>
+  <div class="card"><p class="tier">Runs that count · can change or test the model</p>
+    <h3>Validation</h3><p>Counted runs on fresh seeds, judged by a rule written in advance.</p>
+    <h3><a class="term" href="glossary.html#flight">Flight</a></h3><p>A prediction on held-out real data, registered first and scored once: the test
+      against real learners.</p></div>
+</div>
+<p class="small muted">The cheap ways let a contributor work on one part without running the whole model.
+  <a href="https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/contributing/TEST-TIERS.md">The test
+  tiers</a></p>
+</section>
+
+<section aria-labelledby="rests">
+<p class="eyebrow">What it rests on · now</p>
+<h2 id="rests">Settings, targets and sources</h2>
+<div class="card">
+  <h3>Where the 611 settings come from</h3>
+  <div class="stack" aria-hidden="true"><i class="k1" style="width:7.2%"></i><i class="k2" style="width:11.3%"></i><i class="k3" style="width:50.7%"></i><i class="k4" style="width:30.8%"></i></div>
+  <p class="key small"><span><i class="k1"></i>44 from a published source</span>
+    <span><i class="k2"></i>69 fitted to findings</span>
+    <span><i class="k3"></i>310 judgment</span>
+    <span><i class="k4"></i>188 structural</span></p>
+</div>
+<div class="panels">
+  <div class="card">
+    <h3>Version 1's 153 <a class="term" href="glossary.html#target">targets</a></h3>
+    <div class="stack" aria-hidden="true"><i class="k1" style="width:24.2%"></i><i class="k2" style="width:30.1%"></i><i class="k4" style="width:45.8%"></i></div>
+    <p class="key small"><span><i class="k1"></i>37 <a class="term" href="glossary.html#tuned-target">tuned</a></span>
+      <span><i class="k2"></i>46 <a class="term" href="glossary.html#held-out">held out</a></span><span><i class="k4"></i>70 reported only</span></p>
+    <p class="small muted">A target is a published finding the model must reproduce, with a range taken from the
+      study before the model is read.</p>
   </div>
   <div class="card">
-    <h3>For researchers</h3>
-    <p><strong>Now:</strong> each process is a stated hypothesis with its sources, its rivals and the test that would
-      show it wrong. Each gap is a study someone could run, and data from other learners and settings can extend it.</p>
-    <p><strong>Later:</strong> a shared, testable account of learning that each new study can correct.</p>
+    <h3>How far each of the 161 targets is trusted now</h3>
+    <div class="meter compact">
+      <span class="m-label">Source recorded</span><span class="bar" aria-hidden="true"><i style="width:67.1%"></i></span><span class="m-val">108</span>
+      <span class="m-label">What it measures, written down</span><span class="bar" aria-hidden="true"><i style="width:36.0%"></i></span><span class="m-val">58</span>
+      <span class="m-label">Graded blind</span><span class="bar" aria-hidden="true"><i style="width:33.5%"></i></span><span class="m-val">54</span>
+      <span class="m-label">Same statistic in the model</span><span class="bar" aria-hidden="true"><i style="width:21.1%"></i></span><span class="m-val">34</span>
+      <span class="m-label">Tells process models apart</span><span class="bar" aria-hidden="true"><i style="width:8.1%"></i></span><span class="m-val">13</span>
+    </div>
+    <p class="small muted">Each level needs the one below. <a href="progress.html#targets">Targets</a> ·
+      <a href="progress.html#settings">settings</a></p>
   </div>
 </div>
 </section>
 
 <section aria-labelledby="found">
-<h2 id="found">What version 1 found</h2>
-<ol class="prose">
-  <li><strong>Run together, the processes reproduce most of the research they were tuned to.</strong> Of 27 published
-    findings used to tune the model and scored, it reproduces 22.</li>
-  <li><strong>It gets the direction of teaching advice right.</strong> On all eight comparisons of teaching designs for
-    which research has a settled answer and the model could run, it gives the research's answer: the same design ahead,
-    or no real difference where the research found none.</li>
-  <li><strong>It does not yet reproduce how much spacing and interleaving help.</strong> The research on
-    <a class="term" href="glossary.html#spacing">spacing practice out</a> and <a class="term" href="glossary.html#interleaving">mixing problem types</a> is well established; the simulator
-    predicts benefits far smaller than the research shows. That points to the part of the model that most needs work:
-    its account of memory.</li>
-  <li><strong>Its estimate of what a learner knows passed a test on real learners.</strong> On real tutoring records of
-    algebra students it had never seen, it was the only one of 12 models that did not overestimate how well students would do
-    after a break of a day or more.</li>
-</ol>
-<details class="depth"><summary><span class="tag">More detail</span>The same results, with their numbers</summary><div class="inner">
-<ul>
-  <li>22 of the 27 scored <a class="term" href="glossary.html#tuned-target">tuned findings</a> lie inside their <a class="term" href="glossary.html#band">bands</a> (the range taken from each
-    study). Of 38 <a class="term" href="glossary.html#held-out">findings the model never saw while it was being tuned</a> that have a band, 13 lie outside
-    it.</li>
-  <li>Spaced practice beats massed practice in the simulator, but by an <a class="term" href="glossary.html#effect-size">effect size</a> of g = 0.040, far
-    below the published range of 0.4 to 1.5. Interleaving reads g = 0.145, against 0.4 to 2.0.</li>
-  <li>None of the 39 <a class="term" href="glossary.html#rival">rival explanations</a> tried against the advice reversed which design comes out ahead,
-    though some changed by how much.</li>
-  <li>The estimator's <a class="term" href="glossary.html#retention-t">unpredicted drop after a break</a> was +0.003 [&minus;0.003, +0.008], meaning none
-    detected, against &minus;0.063 [&minus;0.068, &minus;0.058] for <a class="term" href="glossary.html#best-lr">Best-LR</a>, a standard model.</li>
+<p class="eyebrow">How well it fits</p>
+<h2 id="found">Calibration and rival explanations</h2>
+<ul class="stats wide">
+  <li><b>22 <small>/ 27</small></b><span>scored <a class="term" href="glossary.html#tuned-target">tuned findings</a> reproduced within their ranges, at
+    version 1</span></li>
+  <li><b>25 <small>/ 38</small></b><span><a class="term" href="glossary.html#held-out">findings it never saw</a> reproduced; these readings describe the
+    model rather than pass or fail it</span></li>
+  <li><b>60 <small>/ 87</small></b><span><a class="term" href="glossary.html#emulator">emulators</a> trusted in the latest search
+    wave, now</span></li>
 </ul>
-<p><a href="methods.html#results">All the results, and what they do not show</a></p>
-</div></details>
+<div class="card">
+  <h3>115 rival explanations, now</h3>
+  <div class="meter compact">
+    <span class="m-label">Written down</span><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="m-val">115</span>
+    <span class="m-label">Built or settable</span><span class="bar" aria-hidden="true"><i style="width:34.8%"></i></span><span class="m-val">40</span>
+    <span class="m-label">Varied in the search</span><span class="bar" aria-hidden="true"><i style="width:33.9%"></i></span><span class="m-val">39</span>
+  </div>
+  <p class="small muted">The present findings cannot yet tell the rivals apart, so the programme is looking for findings
+    that can. <a href="methods.html#calibration">Calibration</a> · <a href="progress.html#rivals">rivals</a></p>
+</div>
+</section>
+
+<section aria-labelledby="flights">
+<p class="eyebrow">Predicting real learners · version 1</p>
+<h2 id="flights">Flights against held-out data</h2>
+<p class="plain">A <a class="term" href="glossary.html#flight">flight</a> tests the part that estimates what a learner knows, <a class="term" href="glossary.html#e3">E3</a>, on real tutoring
+  records it never saw, registered first and scored once. The first flight missed its bound and was fixed; the
+  re-flight and the second flight passed.</p>
+<div class="panels">
+  <div class="card">
+    <h3>Drop after a break that each model missed</h3>
+    <p class="small muted">After a break of a day or more; zero is best. Second flight, algebra tutor records.</p>
+    <div class="meter compact tbar">
+      <span class="m-label"><strong>E3</strong></span><span class="bar" aria-hidden="true"><i class="alt" style="width:3.3%"></i></span><span class="m-val">+0.003</span>
+      <span class="m-label">AKT</span><span class="bar" aria-hidden="true"><i style="width:34.4%"></i></span><span class="m-val">&minus;0.031</span>
+      <span class="m-label">simpleKT</span><span class="bar" aria-hidden="true"><i style="width:37.8%"></i></span><span class="m-val">&minus;0.034</span>
+      <span class="m-label">LPKT</span><span class="bar" aria-hidden="true"><i style="width:44.4%"></i></span><span class="m-val">&minus;0.040</span>
+      <span class="m-label">IEKT</span><span class="bar" aria-hidden="true"><i style="width:45.6%"></i></span><span class="m-val">&minus;0.041</span>
+      <span class="m-label">DKT</span><span class="bar" aria-hidden="true"><i style="width:46.7%"></i></span><span class="m-val">&minus;0.042</span>
+      <span class="m-label"><a class="term" href="glossary.html#best-lr">Best-LR</a></span><span class="bar" aria-hidden="true"><i style="width:70.0%"></i></span><span class="m-val">&minus;0.063</span>
+      <span class="m-label">Elo</span><span class="bar" aria-hidden="true"><i style="width:76.7%"></i></span><span class="m-val">&minus;0.069</span>
+      <span class="m-label">IRT</span><span class="bar" aria-hidden="true"><i style="width:86.7%"></i></span><span class="m-val">&minus;0.078</span>
+      <span class="m-label">BKT</span><span class="bar" aria-hidden="true"><i style="width:90.0%"></i></span><span class="m-val">&minus;0.081</span>
+      <span class="m-label">PFA</span><span class="bar" aria-hidden="true"><i style="width:92.2%"></i></span><span class="m-val">&minus;0.083</span>
+      <span class="m-label">Running proportion</span><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="m-val">&minus;0.090</span>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Next answers</h3>
+    <p>Level with the best logistic model (<a class="term" href="glossary.html#auc">AUC</a> 0.802 against 0.801). Two attention-based models still rank
+      next answers better.</p>
+    <h3>What it does not show</h3>
+    <p>That the drop is forgetting: other explanations were not ruled out. Both flights used one subject and one
+      tutor.</p>
+    <h3>Next</h3>
+    <p>Flights on motivation over a term, and on outcomes over a year or more.</p>
+    <p><a href="methods.html#flights">The flights in full</a></p>
+  </div>
+</div>
+</section>
+
+<section aria-labelledby="design">
+<p class="eyebrow">What it says about design, and how it is checked</p>
+<h2 id="design">Design comparisons, tested in the open</h2>
+<ul class="stats wide">
+  <li><b>8</b><span>comparisons of teaching designs, run on the same simulated learners</span></li>
+  <li><b>0</b><span>reversed by any of the 39 rival explanations built in at version 1</span></li>
+  <li><b>4</b><span>keep the same clear direction in all eight versions of the <a class="term" href="glossary.html#ensemble">world ensemble</a></span></li>
+</ul>
+<p class="plain">The firmest advice: spaced retrieval practice beats massed practice at a month. The advice is better at
+  ranking designs than at saying how much one helps. <a href="methods.html#advice">The design advice</a></p>
+<div class="panels">
+  <div class="card"><h3>Held-out data stays sealed</h3><p>Findings and datasets set aside for testing are read once,
+    against predictions fixed in advance. <a href="progress.html#testing">How testing works</a></p></div>
+  <div class="card"><h3>Published openly</h3><p>Version 1.0.0 has a DOI. The code is under the MIT License; the text
+    and records under CC BY 4.0. <a href="#cite">The release</a></p></div>
+</div>
 </section>
 
 <section aria-labelledby="left">
-<h2 id="left">What is left to do</h2>
-<p class="prose">Every part of the model still has checks to pass, and version 1 covers only its first slice. The
-  <a href="progress.html">Progress page</a> shows where each part stands now, what would move it up, and
-  <a href="progress.html#left">what is left to do</a>.</p>
+<p class="eyebrow">Where it is weak</p>
+<h2 id="left">The gaps we know about</h2>
+<ul class="stats wide">
+  <li><b>15 <small>/ 153</small></b><span>version 1 targets from learners of the simulated ages (48 more in
+    part)</span></li>
+  <li><b>0</b><span>targets graded by a person; two families of AI model graded them</span></li>
+  <li><b>10</b><span>datasets held out for later tests, now; most practice records are mathematics
+    tutoring</span></li>
+  <li><b>310 <small>/ 611</small></b><span>settings still set by judgment, not by a source or a
+    fit, now</span></li>
+  <li><b>363</b><span>open tasks anyone can take on, now</span></li>
+</ul>
+<p class="note caution"><strong>Memory is the weakest part.</strong> The simulator predicts much smaller benefits from
+  <a class="term" href="glossary.html#spacing">spacing</a> and <a class="term" href="glossary.html#interleaving">interleaving</a> than research shows, and its forgetting over long gaps is off.
+  Proofs in review show why one memory setting cannot fix both a long gap and the summer break.
+  <a href="proofs.html#memory">The memory proofs</a> · <a href="progress.html#left">what is left to do</a></p>
+</section>
+
+<section aria-labelledby="help">
+<p class="eyebrow">Where you could help</p>
+<h2 id="help">What would move it fastest</h2>
+<div class="cards uses">
+  <div class="card"><h3>Expert checking</h3><p>Grade the sources, and check other work so far done only by AI
+    models.</p></div>
+  <div class="card"><h3>Methods review</h3><p>Methodologists and theorists to review the models, the mathematics and
+    the validation.</p></div>
+  <div class="card"><h3>Code review</h3><p>Check that the code does what it says, and help it scale.</p></div>
+  <div class="card"><h3>New data</h3><p>Datasets beyond mathematics tutoring: other subjects, ages, classrooms,
+    motivation.</p></div>
+  <div class="card"><h3>Runs</h3><p>Computing time, and people to run the search for settings.</p></div>
+  <div class="card"><h3>The open tasks and designs</h3><p>Take on open tasks, build rivals, and test designs against the
+    simulator.</p></div>
+</div>
+<p><a href="take-part.html">How to take part</a></p>
 </section>
 
 <section aria-labelledby="onward">
 <h2 id="onward">Where to go next</h2>
-<div class="cards">
-  <a class="card" href="how-it-works.html"><h3>How it works</h3><p>Follow one simulated learner through a week of
-    practice, step by step.</p><p class="go">Step through it</p></a>
-  <a class="card" href="theory.html"><h3>The theory of learning</h3><p>What each of the 29 process models says, and
-    the research behind it.</p><p class="go">Read the theory</p></a>
-  <a class="card" href="progress.html"><h3>Progress</h3><p>How far each part has been checked, what its numbers rest
-    on, and what it still needs.</p><p class="go">See the progress</p></a>
+<div class="cards onward">
+  <a class="card" href="how-it-works.html"><h3>How it works</h3><p>Follow one simulated learner through a week.</p></a>
+  <a class="card" href="theory.html"><h3>The theory of learning</h3><p>What each process model says, and the research
+    behind it.</p></a>
+  <a class="card" href="progress.html"><h3>Progress</h3><p>Where each part stands now, and what it needs.</p></a>
   <a class="card" href="methods.html"><h3>Methods and results</h3><p>How version 1 was built and tested, and
-    everything it found.</p><p class="go">Read the methods</p></a>
-  <a class="card" href="take-part.html"><h3>Take part</h3><p>Question the theory, propose a rival explanation, or
-    bring a source or a dataset.</p><p class="go">See how</p></a>
+    everything it found.</p></a>
+  <a class="card" href="proofs.html"><h3>Proofs</h3><p>What is proved about mastery claims, and what each condition
+    needs.</p></a>
 </div>
 </section>
 
@@ -200,10 +335,10 @@
     <a href="https://github.com/Learning-Design-Alliance/LearnerSim">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
     are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
   <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
-    (Porcaro, 2026). Every number on these pages is copied from that release, except on the
-    <a href="progress.html">Progress</a> page, whose figures are dated and move on between releases, and on the
-    brief <a href="all-components.html">When every part must be passed</a>, which names its own sources. Where this site
-    and the release differ, the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
+    (Porcaro, 2026). Every number on these pages is copied from that release, except the figures marked "now", on the
+    home page and the <a href="progress.html">Progress</a> page, which are dated and move on between releases, and on
+    the <a href="proofs.html">Proofs</a> page and the brief <a href="all-components.html">When every part must be
+    passed</a>, which name their own sources. Where this site and the release differ, the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
 </footer>
 </div>
 </body>

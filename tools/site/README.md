@@ -1,7 +1,7 @@
 # The website's page builder
 
 `build.py` writes the hand-written pages of the website in `site/`: `index.html`, `how-it-works.html`, `theory.html`,
-`progress.html`, `methods.html`, `glossary.html`, `take-part.html` and the brief `all-components.html` (linked from `methods.html`, not in the navigation) (`status.html` is a redirect to `progress.html`). The model explorer, `site/explorer.html`, is built
+`progress.html`, `methods.html`, `proofs.html`, `glossary.html`, `take-part.html` and the brief `all-components.html` (linked from `methods.html`, not in the navigation) (`status.html` is a redirect to `progress.html`). The model explorer, `site/explorer.html`, is built
 separately by `tools/build_explorer.py`. The shared style and theme toggle are `site/assets/site.css` and
 `site/assets/site.js`, edited directly.
 
@@ -17,7 +17,7 @@ are taken from the script's location.
 | file | holds |
 |---|---|
 | `build.py` | the page list, the navigation, the footer and the glossary page; turns `[[term-id|text]]` into a link to the glossary and stops on an unknown term |
-| `src/*.html` | the body of each page written as prose: `index`, `how-it-works`, `methods`, `take-part`, `all-components`, and the opening and closing of `theory` (`theory_intro.html`, `theory_outro.html`) |
+| `src/*.html` | the body of each page written as prose: `index` (its `{{name}}` figures filled from `progress_gen.home_figures()`), `how-it-works`, `methods`, `proofs`, `take-part`, `all-components`, and the opening and closing of `theory` (`theory_intro.html`, `theory_outro.html`) |
 | `theory_gen.py` | one entry per process model for `theory.html`: its claim, sources, rivals and what is open, grouped by layer |
 | `theory_plain.py` | the plain-language summary that opens each theory entry |
 | `progress_gen.py` | `progress.html`: each process model's level at 1.0.0 (version 1's Table 2, asserted) and now (read from `model/mechanisms.yaml`), the target ladder (`model/target_registry.py --ladder`), settings by role (`model/constants.yaml`), the test flights (`model/flight.yaml`), and the figures in `progress_data.json` and `issues.json` |

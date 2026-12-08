@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What is proved about LearnerSim's mastery claims</title>
+<meta name="description" content="What machine-checked proofs in Lean show about mastery claims, under which conditions, what each condition needs checked, and what the proofs do not show.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearnerSim">
+<meta property="og:title" content="What is proved about LearnerSim's mastery claims">
+<meta property="og:description" content="What machine-checked proofs in Lean show about mastery claims, under which conditions, what each condition needs checked, and what the proofs do not show.">
+<meta property="og:url" content="https://sim.learningdesignalliance.org/proofs.html">
+<meta property="og:image" content="https://sim.learningdesignalliance.org/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LearnerSim: an open simulator of learning. How people learn, written as explicit, testable processes, each with its evidence and its rivals.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sim.learningdesignalliance.org/proofs.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+<nav class="sitenav" aria-label="LearnerSim site">
+  <a class="home" href="index.html">LearnerSim</a>
+  <a href="how-it-works.html">How it works</a>
+  <a href="theory.html">Theory of learning</a>
+  <a href="progress.html">Progress</a>
+  <a href="methods.html">Methods and results</a>
+  <a href="proofs.html" aria-current="page">Proofs</a>
+  <a href="glossary.html">Glossary</a>
+  <a href="explorer.html">Model explorer</a>
+  <a href="take-part.html">Take part</a>
+  <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>
+</nav>
+<main id="main">
+<p class="kicker">Proofs · checked by machine in Lean</p>
+<h1>What is proved</h1>
+<p class="lede">A platform that says a learner "has mastered fractions" is making a promise. How often is it right?
+  LearnerSim's proofs do not answer that with a number. They say exactly what has to be true for the promise to hold,
+  so that each condition can be checked on its own.</p>
+<p class="plain">The proofs are written in Lean, a proof assistant: a program that checks every step of an argument
+  and accepts nothing on trust. Lean checks that the conclusion follows from the conditions. It does not check that the
+  conditions hold for LearnerSim's code, for its data, or for any group of real learners. That is the work the
+  conditions point to.</p>
+
+<ul class="toc">
+  <li><a href="#theorem">The mastery-claim theorem</a></li>
+  <li><a href="#premises">Its conditions, and what each needs</a></li>
+  <li><a href="#supporting">What the supporting results add</a></li>
+  <li><a href="#conjunctive">When every part must be passed</a></li>
+  <li><a href="#audit">Where each condition comes from</a></li>
+  <li><a href="#memory">The memory proofs (in review)</a></li>
+  <li><a href="#limits">What the proofs do not show</a></li>
+  <li><a href="#lean">For researchers: the Lean names</a></li>
+</ul>
+
+<section aria-labelledby="theorem">
+<p class="eyebrow">The main result</p>
+<h2 id="theorem">The mastery-claim theorem</h2>
+<p class="plain">A <a class="term" href="glossary.html#mastery-claim">mastery claim</a> names its scope: a set of tasks with their weights, a context, a
+  time horizon, a cut on the score, and a threshold, such as 95%. The estimator issues the claim when it is at least
+  that sure the learner's score is above the cut.</p>
+<div class="note"><p><strong>The theorem.</strong> If the conditions below hold, then among the learners the claim is
+  issued to, it is true for at least the threshold's share, less a stated margin.</p></div>
+<p class="plain">Every condition is needed. For each one, the proof files contain a small case where all the other
+  conditions hold, this one fails, and the promise breaks.</p>
+</section>
+
+<section aria-labelledby="premises">
+<p class="eyebrow">What has to be true</p>
+<h2 id="premises">Its conditions, and what each needs</h2>
+<p class="plain">P0 to P5 are the theorem's own conditions. P6 carries its conclusion from simulated learners to real
+  ones.</p>
+<ol class="premises">
+  <li><b>P0</b><span class="chip choice">A modeling choice</span>
+    <p>The estimator's uncertainty about a learner is read as a set of equally weighted samples, the same number for
+      every learner.</p>
+    <p class="check">Needs: nothing further. The small error from using samples is not modeled.</p></li>
+  <li><b>P1</b><span class="chip ok">Checked in the code</span>
+    <p>The evidence for a claim is the learner's record from strictly before the claim is made.</p>
+    <p class="check">Checked: an answer logged at the moment of the claim changes nothing.</p></li>
+  <li><b>P2</b><span class="chip ok">Checked in the code</span>
+    <p>Reaching the cut means the learner's underlying level has passed one point: the score rises steadily with that
+      level.</p>
+    <p class="check">Checked by a test in continuous integration. It holds for a score that averages tasks, not for one
+      that needs every task passed (<a href="#conjunctive">see below</a>).</p></li>
+  <li><b>P3</b><span class="chip ok">Checked in the code</span>
+    <p>The claim is issued exactly when the estimator is at least as sure as the threshold.</p>
+    <p class="check">Checked by the same test.</p></li>
+  <li><b>P4</b><span class="chip">Needs studies</span>
+    <p>Among the learners a claim is issued to, the estimator's confidence is right: it is not more sure than the
+      results bear out.</p>
+    <p class="check">Needs: a test on data held out from the estimator, in the population, context and time horizon the
+      claim names. A learner's record alone cannot settle it.</p></li>
+  <li><b>P5</b><span class="chip open">Not yet supported</span>
+    <p>The use a claim is put to names the same tasks, weights, context and horizon as the claim itself.</p>
+    <p class="check">Needs: a function that reads a claim against a requirement. LearnerSim has none yet.</p></li>
+  <li><b>P6</b><span class="chip open">Not yet supported</span>
+    <p>Real learners differ from the simulated ones by no more than a stated amount.</p>
+    <p class="check">Needs: an estimate of that amount for some real population. None exists yet.</p></li>
+</ol>
+<p class="plain">So the proof says exactly what has to be true. The work now is to make each condition true, and to
+  measure it.</p>
+</section>
+
+<section aria-labelledby="supporting">
+<p class="eyebrow">Supporting results</p>
+<h2 id="supporting">What the supporting results add</h2>
+<p class="plain">Smaller theorems say when a condition holds, or what goes wrong without it. Several of the bounds are
+  reached exactly in a worked example, so they cannot be tightened.</p>
+<div class="cards uses">
+  <div class="card"><h3>Calibration where claims are issued</h3><p>An estimator can be right on average over all
+    learners and still be wrong for most of the learners it issues claims to. P4 has to hold among those learners,
+    which is how the theorem states it.</p></div>
+  <div class="card"><h3>Issuing at the first crossing</h3><p>A system that rereads its estimate after every answer and
+    issues the claim the first time it crosses the threshold keeps its promise if the estimator is exactly right. If
+    the estimator is off by a little everywhere, the promise falls by at most that much; if it is wrong, every single
+    reading can look fine and the claims still inflate.</p></div>
+  <div class="card"><h3>A noisy check</h3><p>To test P4, mastery is checked with a probe that sometimes misses masters
+    and sometimes passes non-masters. When those two error rates add up to one, the probe tells nothing at all.</p></div>
+  <div class="card"><h3>A new population</h3><p>If a second group of learners differs from the tested one by a
+    given amount, the share of correct claims can fall by that amount divided by the share of the group that is
+    claimed: more than the difference itself. The same bound carries the theorem from simulated learners to real
+    ones (P6).</p></div>
+  <div class="card"><h3>Several claims on one credential</h3><p>If each of several claims is right at least a given
+    share of the time, all of them are right at least one minus the sum of their chances of being wrong. Independent
+    claims do better.</p></div>
+  <div class="card"><h3>Later, and elsewhere</h3><p>A claim about now says nothing about next term or another
+    setting. A claim covers those only when it names them and P4 is checked there. Where nothing is practiced, a claim
+    true later is also true earlier, not the other way round.</p></div>
+  <div class="card"><h3>Close to the threshold</h3><p>A reader that computes the cut only approximately decides
+    correctly away from the threshold, and should say "review" near it.</p></div>
+  <div class="card"><h3>A score that rises steadily</h3><p>A weighted sum of task scores, each rising with ability,
+    rises steadily, as P2 needs. One task whose score falls with ability can break it.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="conjunctive">
+<p class="eyebrow">A case the theorem does not cover</p>
+<h2 id="conjunctive">When every part must be passed</h2>
+<p class="plain">If a competency needs every one of its parts passed, rather than a good enough average, the theorem
+  does not apply, because "passed every part" is not one cut on one scale. The proofs show instead that a learner who
+  has truly mastered every part, checked once on each, fails somewhere more often as parts are added. Judging each part
+  by the majority of several attempts reduces those false fails, when each attempt is more likely than not to
+  succeed.</p>
+<p><a href="all-components.html">The brief: what this means for grading and certification</a></p>
+</section>
+
+<section aria-labelledby="audit">
+<p class="eyebrow">The connection audit</p>
+<h2 id="audit">Where each condition comes from</h2>
+<p class="plain">An audit follows one path through the model and checks the five places where one part hands its
+  result to the next. Each comes with a small proof of where it can go wrong and, where public code reaches it, a run
+  of LearnerSim's own functions on made-up inputs.</p>
+<ol class="chain five">
+  <li class="who"><h3>1. State to performance</h3><p>A score alone cannot recover lasting skill (P1, P4).</p></li>
+  <li class="set"><h3>2. Context and time</h3><p>Two learners can match now and differ later or elsewhere (P5).</p></li>
+  <li class="set"><h3>3. Skills to tasks</h3><p>Changing the weights of tasks can reverse a verdict (P2, P5).</p></li>
+  <li class="how"><h3>4. Uncertainty to decision</h3><p>Averages per task cannot decide a claim (P2, P3, P4).</p></li>
+  <li class="who"><h3>5. Claim to its use</h3><p>A narrow claim cannot vouch for a broader requirement (P5).</p></li>
+</ol>
+<p class="small muted">These are exact statements about small models, not a proof that the simulator or its estimator
+  is right. <a href="https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/formal/AUDIT.md">The audit</a></p>
+</section>
+
+<section aria-labelledby="memory">
+<p class="eyebrow">In review</p>
+<h2 id="memory">The memory proofs</h2>
+<p class="plain">Memory is the weakest part of the model: it predicts much smaller benefits from
+  <a class="term" href="glossary.html#spacing">spacing</a> than research shows, and its forgetting over long gaps is off. A further set of proofs, about
+  the model's forgetting, is in review in
+  <a href="https://github.com/Learning-Design-Alliance/LearnerSim/pull/450">pull request #450</a> and not yet part of
+  the main code. In plain words, it shows three things.</p>
+<div class="cards uses">
+  <div class="card"><h3>One loss path</h3><p>Any single memory setting that makes learners forget more over a long
+    gap also makes them lose more over the summer. Only a change of two settings together can pull the two apart, and
+    where the simulator's memory lasts long, such a change does little.</p></div>
+  <div class="card"><h3>Forgetting or warming up?</h3><p>A learner's first answers after a break cannot tell
+    forgetting from a slow start that day. A test, or later answers in the same session, can.</p></div>
+  <div class="card"><h3>One setting cannot fix both</h3><p>A lesson restores the short-lived part of memory. So the
+    loss over a summer without lessons is tied to the loss since the last lesson: at least as large, and at most as
+    many times larger as the summer is longer. No setting of that part can fit a large drop after a gap with lessons
+    and a small summer loss at once.</p></div>
+</div>
+<p class="small muted">The examples in these proofs are made up; no study number is in them. Where the simulator's runs
+  actually sit comes from its run records, not from the proofs.</p>
+</section>
+
+<section aria-labelledby="limits">
+<p class="eyebrow">Limits</p>
+<h2 id="limits">What the proofs do not show</h2>
+<div class="prose">
+<ul>
+  <li>That any condition holds for LearnerSim's code, a fitted model or real learners.</li>
+  <li>That LearnerSim's estimator is right, or how right it is.</li>
+  <li>Anything about floating-point error, or how many samples are enough.</li>
+  <li>That a claim about now holds later or in another setting, unless the claim names them and P4 is checked
+    there.</li>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="lean">
+<h2 id="lean">For researchers: the Lean names</h2>
+<details class="depth tech" open><summary><span class="tag">For researchers and engineers</span>Files, theorems and
+  checks</summary><div class="inner">
+<p>The theorem is <code>ScopedMasteryClaim.scoped_mastery_claim</code> in
+  <a href="https://github.com/Learning-Design-Alliance/LearnerSim/tree/main/formal">formal/</a>, a Lean 4 project
+  (4.19.0) with no dependencies, over a finite population and finite posterior draws. Its conditions are
+  <code>P0_draws</code>, <code>P1_preClaimEvidence</code>, <code>P2_domainIsLatentCut</code>,
+  <code>P3_readerIsMassRule</code>, <code>P4_calibrated</code> and <code>P5_scopeMatches</code>; its conclusion is
+  τ·n ≤ k + ε·n over the n learners issued the claim. <code>needs_P0</code> to <code>needs_P5</code> give a
+  counterexample for each. The audit files are <code>LearnerModelStress</code>,
+  <code>MasteryDomainJointAudit</code> and <code>ClaimQuantile</code>.</p>
+<p>The supporting results are in a separate package that uses Mathlib,
+  <a href="https://github.com/Learning-Design-Alliance/LearnerSim/tree/main/formal/supports">formal/supports/</a>:
+  <code>TailCalibration</code> (P4 on the issuing tail), <code>SequentialIssuance</code> (first-crossing issuance;
+  <code>first_crossing_approx</code> gives precision ≥ τ − η), <code>NoisyProbe</code> (recovery needs m + f ≠ 1),
+  <code>CalibrationTransfer</code> (precision ≥ q − δ / mass<sub>B</sub>(claimed)),
+  <code>MasteryClaimTransfer.scoped_mastery_claim_transfer</code> (P6), <code>MultipleClaims</code> (all true with
+  probability ≥ 1 − k(1 − τ)), <code>ClaimImplication</code>, <code>ReviewBand</code> (P3),
+  <code>DomainMonotone</code> (P2) and <code>ConjunctiveCompetency</code> (<code>conj_precision</code>,
+  <code>independent_more_components_hurt</code>, <code>majority_strict</code>). The memory proofs in review are
+  <code>MemoryM1</code> (<code>one_loss_path</code>) and <code>MemoryReach</code> (<code>labile_cone</code>,
+  <code>one_labile_cannot_set_both</code>).</p>
+<p>Both packages build in continuous integration with warnings as errors, and an axiom audit admits only Lean's
+  standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>); there is no
+  <code>sorry</code>. The audit files were drafted with OpenAI's ChatGPT and ported and checked with Claude Code; the
+  top-level theorem was written with Claude Code. Each condition's status and its sources are in
+  <a href="https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/formal/README.md">formal/README.md</a> and
+  <a href="https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/formal/supports/README.md">formal/supports/README.md</a>.</p>
+</div></details>
+</section>
+</main>
+<footer class="site">
+  <p>LearnerSim is an open simulator of learning, developed in the public repository
+    <a href="https://github.com/Learning-Design-Alliance/LearnerSim">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
+    are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
+  <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
+    (Porcaro, 2026). Every number on these pages is copied from that release, except the figures marked "now", on the
+    home page and the <a href="progress.html">Progress</a> page, which are dated and move on between releases, and on
+    the <a href="proofs.html">Proofs</a> page and the brief <a href="all-components.html">When every part must be
+    passed</a>, which name their own sources. Where this site and the release differ, the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
+</footer>
+</div>
+</body>
+</html>

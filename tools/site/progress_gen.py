@@ -166,6 +166,19 @@ def settings():
     return dict(total=len(cs), role=role, jk=jk, outside=outside, ranged=sum(1 for e in cs if e.get("range")))
 
 
+V1_SETTINGS = {"total": 605, "sourced": 44, "fitted": 69, "judgement": 304, "structural": 188}  # 1.0.0, by role
+
+
+def since_v1(st):
+    """A sentence comparing the settings now with 1.0.0's, by role."""
+    if st["total"] == V1_SETTINGS["total"] and all(st["role"][k] == v for k, v in V1_SETTINGS.items() if k != "total"):
+        return f"These are the same {n(st['total'])} as at 1.0.0, with the same roles."
+    moved = [f'{st["role"][k] - v:+d} {k.replace("judgement", "judgment")}' for k, v in V1_SETTINGS.items()
+             if k != "total" and st["role"][k] != v]
+    return (f"At 1.0.0 there were {n(V1_SETTINGS['total'])}; the change since, by role, is " + ", ".join(moved) +
+            ", all for switches that are off by default.")
+
+
 def flights():
     fs = yaml.safe_load((ROOT / "model/flight.yaml").read_text())["flights"]
     return [(f["name"], f["status"], f.get("horizon", "")) for f in fs]
@@ -349,9 +362,9 @@ def section_settings(st):
 <h2 id="settings">Settings: what the numbers rest on</h2>
 <p class="plain">Every [[setting|setting]] of the simulator has one of four roles: sourced (a published value), fitted (set
   so the model matches findings), judgment (the modelers' best estimate), or structural (it fixes the model's form or
-  units, such as a count of knowledge components). The simulator has {n(st["total"])} settings, the same {n(st["total"])}
-  as at 1.0.0, with the same roles: {r["sourced"]} sourced, {r["fitted"]} fitted, {r["judgement"]} judgment and
-  {r["structural"]} structural. About half rest on judgment.</p>
+  units, such as a count of knowledge components). The simulator has {n(st["total"])} settings: {r["sourced"]} sourced,
+  {r["fitted"]} fitted, {r["judgement"]} judgment and {r["structural"]} structural. {since_v1(st)} About half rest on
+  judgment.</p>
 <p class="plain">What has changed is what the judgment settings are checked against. A search of the research for each
   one records a plausible range, and where it found none, says so.</p>
 {meters(rows, st["total"], alt=True)}
@@ -718,3 +731,44 @@ def progress_html():
 {section_questions()}
 {section_left()}
 '''
+
+
+def home_figures():
+    """The dated "now" figures the home page shows, as {name: text}; build.py fills {{name}} in src/index.html from
+    these, so the home page and this page always agree."""
+    pm, tg, st = process_models(), targets(), settings()
+    cnow = collections.Counter(p["rnow"] for p in pm)
+    r, ds = st["role"], FIG["datasets"]["value"]["counts"]
+    v1 = collections.Counter(p[2] for p in PM)
+    learner = sum(v1[k] for k in ("Knowledge", "Beliefs and value", "State that day", "Traits, home and growth", "Action"))
+    rm, w3 = FIG["rivals_modelled"]["value"], FIG["w3_trust"]["value"]
+    y, m, d = (int(x) for x in DATA["as_of"].split("-"))
+    months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+              "November", "December"]
+    out = {
+        "as_of": f"{d} {months[m - 1]} {y}",
+        "pm_now": len(pm), "pm_v1": len(PM), "pm_off": len(pm) - len(PM),
+        "pm_learner": learner, "pm_obs": v1["Observation"], "pm_est": v1["Estimation"],
+        "lad_none": cnow.get(0, 0), "lad_stated": cnow.get(1, 0), "lad_rivals": cnow.get(2, 0),
+        "lad_code": cnow.get(3, 0), "lad_fitted": sum(v for k, v in cnow.items() if k >= 4),
+        "subsystems": len(FIG["subsystems"]["value"]["per_subsystem"]),
+        "links": FIG["nodes_edges"]["value"]["edges"],
+        "set_total": n(st["total"]), "set_sourced": r["sourced"], "set_fitted": r["fitted"],
+        "set_judgement": r["judgement"], "set_structural": r["structural"],
+        "tg_total": tg["total"], **{f"tg_{k.lower()}": v for k, v, _ in tg["reach"]},
+        "rivals": rm["rivals"], "rivals_built": rm["by_status"].get("built", 0) + rm["by_status"].get("settable now", 0),
+        "rivals_search": FIG["rivals_in_search"]["value"]["categorical_inputs"],
+        "emu_trusted": w3["trusted"], "emu_rows": w3["rows"],
+        "ds_used": ds["used"], "ds_held": ds["held out"],
+        "src_named": FIG["sources_explorer"]["value"]["sources"], "articles": n(FIG["articles_registered"]["value"]),
+        "issues_open": len(ISSUES["issues"]),
+    }
+    for k in ("sourced", "fitted", "judgement", "structural"):  # bar widths, in percent of all settings
+        out[f"set_{k}_w"] = f'{100 * r[k] / st["total"]:.1f}'
+    for k, v, _ in tg["reach"]:
+        out[f"tg_{k.lower()}_w"] = f'{100 * v / tg["total"]:.1f}'
+    for k in ("stated", "rivals", "code", "fitted"):
+        out[f"lad_{k}_w"] = f'{100 * out["lad_" + k] / len(pm):.1f}'
+    for k in ("rivals_built", "rivals_search"):
+        out[f"{k}_w"] = f'{100 * out[k] / rm["rivals"]:.1f}'
+    return {k: str(v) for k, v in out.items()}
