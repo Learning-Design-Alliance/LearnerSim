@@ -29,7 +29,7 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 143 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 256 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
@@ -473,10 +473,71 @@ falls as `F` rises (`sustainable_rate_falls`).
 **Does not establish** that learners defend beliefs, or how large any discount is; those are literature and data
 questions.
 
+## 18. The rival backlog: which observation can tell each unbuilt rival from its current form — `RivalBacklog.lean`
+
+A screen of the open `kind:rival` issues, in the manner of §13: each result compares a current form with a rival at
+the smallest model that carries the argument and says whether they tie on a channel or which observation separates
+them. Rivals that share an argument share a theorem.
+
+**A per-unit parameter** (per learner, item, skill or task, its mean the current form's constant). One observation per
+unit ties: the current form with the mean chance has the same one-observation law, and with a per-unit slope the
+covariance is unchanged and the variance is matched once the current form's noise absorbs `v Var x`
+(`slopeVar_absorbed`). Two observations on the same unit separate: both succeed with chance `E[p²]`, which exceeds
+`(E p)²` by `w (1 − w) (p₁ − p₂)²` (`mixture_pair_gap`, `mixture_pair_separates`); a per-unit slope makes the spread of
+`y` grow with `x²` where the current form's is flat (`condVar_heteroscedastic`, `condVar_incumbent_const`).
+
+**Self-concept with no contrast.** Self-concept built from own achievement, a general self-view with equal covariance
+with both achievements, and classical measurement error, regressed on the two observed achievements: the coefficients
+solve the normal equations (`crossPath_normal_eqs`), and with `0 ≤ ρ < 1` the cross path and the far/matching ratio
+are never negative (`noContrast_crossPath_nonneg`, `noContrast_ratio_nonneg`). A contrast term gives a negative one
+(`contrast_solves`). So neither a suppression artefact nor a general factor plus noise reaches a negative far path.
+
+**Common cause.** In the linear model `G = α V + e`, `B = β V + c G + e'`, the covariance of `G` and `B` given `V` is
+`c Var(e)` (`partialCov_eq`), zero exactly when there is no direct path (`partialCov_zero_iff`).
+
+**A trait against an autoregressive state.** Two waves tie: every lag-1 correlation is a pure AR(1)'s
+(`trait_ar_two_wave_tie`). Three waves separate: an AR(1) has `r₁₃ = r₁₂²` (`ar_three_wave`), a trait share `τ` adds
+`τ (1 − τ) (1 − φ)²` (`trait_gap`, `trait_three_wave_separates`).
+
+**The shape of a conditional law.**
+- An additive logit term moves accuracy by at most `exp(−η)` on an item at logit `η` (`additive_effect_le`). A state in
+  the asymptote costs at least half its size on any item with `η ≥ 0` (`asymptote_effect_ge`), so easy items separate
+  them (`state_on_easy_items_separates`).
+- A product `affordance × sigmoid(appraisal)` has a site-by-intervention interaction equal to the product of the two
+  differences, and a sum has none (`product_interaction`, `product_interaction_pos`, `additive_no_interaction`).
+- The known state floors the error at `kn · SLIP` (`known_error_floor`), while a logistic response's error falls below
+  any such floor at high level (`logisticOnly_separates`).
+- Two (CR, MC) points always lie on some logit line (`two_points_fit`); a third need not (`three_points_no_line`).
+- Two strictly monotone readouts of one scalar state are tied (`one_scalar_readouts`); two states decouple them
+  (`two_states_decouple`).
+- `response.lure_pick` with one lure among three wrong options gives the lure at least the share of each other wrong
+  option, for any learner and any band of learners (`lure_modal`, `lure_modal_band`), so no band's modal wrong answer is
+  a non-target option.
+- `.5 min + .5 mean` differs from both `min` and `mean` when the components differ (`halfMinMean_between`).
+- A curriculum-ceiling gain `G r max(0, 1 − θ/T)` is zero at `θ ≥ T` (`curriculumCeiling_zero`) where the attachment
+  factor `1 − θ/L` keeps a positive gain below `L` (`attachment_gain_pos`).
+- The current form's change in the next logit after an error is not signed: it is `≥ 0` exactly when effort
+  attributions' relief outweighs ability attributions' helplessness and the smaller gain
+  (`postError_shift_nonneg_iff`, `postError_either_sign`).
+
+**A design variable the current form does not read** ties at equal values of the current form's own inputs
+(`incumbent_ignores_design`).
+
+**Spacing.** After a failure followed by the answer, M1F multiplies the half-life by at least 1 and v7h by
+`SP_FAIL < 1` (`m1f_separates`); retention at any later gap is strictly increasing in the half-life
+(`retention_strictMono_half`).
+
+**Carry-over.** Logistic growth `r θ (1 − θ/L)` at two ceilings differs by `r θ² (1/L₂ − 1/L₁)`
+(`ceiling_sensitivity`): second order in θ, so a slow history of the ceiling barely moves new content.
+
+**Does not establish** the sizes: whether a separating observation is large next to a real target's noise, or whether
+a registered target's band can be met, are run questions. The models are the smallest that carry each argument
+(two-point mixtures, second moments, one learner's logit).
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the seventeen files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 215 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSupports/*.lean` | the eighteen files above |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 256 theorems, and its checker (the base project's, reading this `Audit.lean`) |
