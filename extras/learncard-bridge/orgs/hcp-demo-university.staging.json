@@ -1,0 +1,29 @@
+{
+  "spec": "hcp-demo/org-signing/0.1",
+  "org": {
+    "name": "University (synthetic, HCP demo)",
+    "note": "A stand-in for the university on LearnCard staging. A profile in the real university's name is created by or with the university."
+  },
+  "learncard": {
+    "network": "staging",
+    "profileId": "hcp-demo-university",
+    "tokenRef": "env:LEARNCARD_API_TOKEN"
+  },
+  "signer": {
+    "name": "hcp-demo-signer",
+    "endpoint": null,
+    "publicKeyMultibase": "z6MkrdhyYEDuQzgVZqAMGQNDEF3K1wccg2wg42ptqo3Go1gT",
+    "note": "Today LearnCard's hosted signer stands in for Lazuli. When Lazuli's VC-API endpoint exists, set endpoint and Lazuli's key here and register them on the profile."
+  },
+  "policy": {
+    "version": 1,
+    "courses": ["13bdb6e8-e6f0-478b-81fc-e6177d494db4", "4d228750-7842-4595-9cc2-ea38efd97e67"],
+    "claimKinds": ["skill", "certificate"],
+    "evaluators": {
+      "skill": ["key", "ai-rubric", "ai-with-human-review", "human"],
+      "certificate": ["key", "ai-rubric", "ai-with-human-review", "human"]
+    },
+    "networks": ["staging"],
+    "allowTestMode": true
+  }
+}

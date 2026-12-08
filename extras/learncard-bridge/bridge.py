@@ -24,6 +24,7 @@ Standard library only. Usage:
 
     python3 bridge.py validate PACKET.json
     python3 bridge.py build PACKET.json [--issuer-did DID] [--issuer-name NAME]
+    python3 bridge.py send PACKET.json --recipient you@example.org --org-settings orgs/X.json
     python3 bridge.py send PACKET.json --recipient you@example.org --issuer-profile ID
         [--signer NAME=URL] [--send] [--production] [--no-suppress] [--webhook-url URL]
         (token from env LEARNCARD_API_TOKEN, scope inbox:write)
@@ -44,6 +45,9 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import packet_v2  # noqa: E402  spec 0.2: several skills, AI-graded evidence, a certificate
+import org_signing  # noqa: E402  the university's signing settings (ADMIN-SIGNING.md)
+
+RESOLVER = org_signing.resolve  # tests replace this to avoid the network
 
 SPEC = "hcp-demo/claim-packet/0.1"
 DECLARATION_TYPES = {"issuer-attested", "model-inferred"}
@@ -276,8 +280,11 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--issuer-name", default=DEFAULT_ISSUER_NAME)
         if name == "send":
             p.add_argument("--recipient", required=True, help="email, phone or DID")
-            p.add_argument("--issuer-profile", required=True,
-                           help="the university's LearnCard profile id; the issuer becomes its did:web")
+            p.add_argument("--org-settings", help="the university's signing settings (orgs/*.json, see ADMIN-SIGNING.md): "
+                           "sets the profile, signer, network and policy, and checks the signer live before sending")
+            p.add_argument("--issuer-profile",
+                           help="the university's LearnCard profile id; the issuer becomes its did:web "
+                           "(without --org-settings)")
             p.add_argument("--signer", help="NAME=URL of the signer registered on that profile (Lazuli); "
                            "omit to use the profile's primary signing authority")
             p.add_argument("--send", action="store_true", help="really send (default: print only)")
@@ -313,7 +320,34 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     issuer_did = a.issuer_did
     signer = None
-    if a.cmd == "send":
+    settings = None
+    if a.cmd == "send" and a.org_settings:
+        try:
+            settings = org_signing.load(a.org_settings)
+        except (ValueError, OSError, json.JSONDecodeError) as e:
+            print(e)
+            return 2
+        if settings["learncard"]["network"] != network:
+            print(f"refused: the settings are for {settings['learncard']['network']}, this send is for {network}")
+            return 2
+        refusals = org_signing.policy_errors(settings, packet, todo, network)
+        if refusals:
+            print("refused by the university's policy:")
+            for r in refusals:
+                print("  - " + r)
+            return 1
+        check = org_signing.verify_signer(settings, RESOLVER)
+        print(f"signer check: {check['status']} ({check.get('verificationMethod') or check.get('detail')})")
+        if check["status"] != "verified":
+            print("refused: the university has not authorized this signer (see ADMIN-SIGNING.md)")
+            return 2 if check["status"] == "error" else 1
+        issuer_did = check["issuerDid"]
+        a.issuer_name = settings.get("org", {}).get("name") or a.issuer_name
+        signer = org_signing.signing_authority(settings)
+    elif a.cmd == "send":
+        if not a.issuer_profile:
+            print("send needs --org-settings, or --issuer-profile")
+            return 2
         try:
             issuer_did = profile_did(a.issuer_profile, network)
             signer = parse_signer(a.signer)
@@ -327,7 +361,7 @@ def main(argv: list[str] | None = None) -> int:
 
     base = BASE_URLS[network]
     who = f"registered signer {signer['name']} ({signer['endpoint']})" if signer else \
-        "the profile's primary signing authority"
+        "the profile's primary signing authority" + (f" ({settings['signer']['name']})" if settings else "")
     print(f"issuer: {issuer_did}\nsigned at claim time by: {who}")
     for cred in creds:
         body = inbox_request(cred, a.recipient, suppress=not a.no_suppress, webhook_url=a.webhook_url,

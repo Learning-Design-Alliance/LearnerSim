@@ -120,9 +120,17 @@ python3 bridge.py send fixtures/dana-v2-certificate.json --recipient you@example
 
 Fixtures come from the course's own `buildPacket`:
 `node --experimental-strip-types --no-warnings fixtures/make_fixtures_v2.mts fixtures`.
-`python3 -m unittest -v` runs all 46 tests. The 23 tests for 0.2 cover the four fixtures, eleven
+`python3 -m unittest -v` runs all 71 tests (25 of them for the signing settings). The 23 tests for 0.2 cover the four fixtures, eleven
 tamperings, the credential shapes, test mode and the CLI. Test mode: requests from the course's
 test runs carry `testMode: true`; their credentials are named "(test)" and production sends are refused.
+
+ADMIN-SIGNING.md specifies the admin panel where a university authorizes Lazuli to sign for it
+(question 1). `org_signing.py` implements its checks: the university's signing settings
+(`orgs/*.json`, no secrets), a live check that the signer's key is allowed to sign in the
+university's DID document, a check of a signed credential, and the university's policy.
+`bridge.py send --org-settings orgs/hcp-demo-university.staging.json` applies the policy, checks
+the signer live, and only then sends. A clickable prototype of the panel:
+https://claude.ai/artifact/WtLGtHUGaHons7sExvNLNv (private until shared).
 
 INTEGRATION.md answers the nine questions from the first review: org authorization, test runs,
 webhooks, ConsentFlow, xAPI, a LearnCard app, pathways, refresh, and a Lazuli wallet.

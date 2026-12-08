@@ -1,0 +1,71 @@
+{
+    "@context": [
+        "https://www.w3.org/ns/did/v1",
+        {
+            "Ed25519VerificationKey2020": "https://w3id.org/security#Ed25519VerificationKey2020",
+            "publicKeyJwk": {
+                "@id": "https://w3id.org/security#publicKeyJwk",
+                "@type": "@json"
+            },
+            "publicKeyMultibase": "https://w3id.org/security#publicKeyMultibase"
+        }
+    ],
+    "id": "did:web:staging.network.learncard.com:users:hcp-demo-university",
+    "verificationMethod": [
+        {
+            "id": "did:web:staging.network.learncard.com:users:hcp-demo-university#owner",
+            "type": "Ed25519VerificationKey2020",
+            "controller": "did:web:staging.network.learncard.com:users:hcp-demo-university",
+            "publicKeyMultibase": "z6MkvcaszbSxXaX6ba4ScF9Yi8HSvCPLM8JJw9s8CJ7TWD9A"
+        },
+        {
+            "id": "did:web:staging.network.learncard.com:users:hcp-demo-university#hcp-demo-signer",
+            "type": "Ed25519VerificationKey2020",
+            "controller": "did:web:staging.network.learncard.com:users:hcp-demo-university",
+            "publicKeyMultibase": "z6MkrdhyYEDuQzgVZqAMGQNDEF3K1wccg2wg42ptqo3Go1gT"
+        },
+        {
+            "id": "did:key:z6Mker5jsuRmgYDuxMUuM3L69x2pHpBHh6gfF1GJevEnPp9m#z6Mker5jsuRmgYDuxMUuM3L69x2pHpBHh6gfF1GJevEnPp9m",
+            "type": "Ed25519VerificationKey2020",
+            "controller": "did:key:z6Mker5jsuRmgYDuxMUuM3L69x2pHpBHh6gfF1GJevEnPp9m",
+            "publicKeyMultibase": "z6Mker5jsuRmgYDuxMUuM3L69x2pHpBHh6gfF1GJevEnPp9m"
+        }
+    ],
+    "authentication": [
+        "did:web:staging.network.learncard.com:users:hcp-demo-university#owner",
+        "did:web:staging.network.learncard.com:users:hcp-demo-university#hcp-demo-signer"
+    ],
+    "assertionMethod": [
+        "did:web:staging.network.learncard.com:users:hcp-demo-university#owner",
+        "did:web:staging.network.learncard.com:users:hcp-demo-university#hcp-demo-signer"
+    ],
+    "keyAgreement": [
+        {
+            "id": "did:web:staging.network.learncard.com:users:hcp-demo-university#z6LSjqJLQAL2yo9MdC9emCreqVp62YUYdwkGrF4Rn9eshTo5",
+            "type": "X25519KeyAgreementKey2019",
+            "controller": "did:web:staging.network.learncard.com:users:hcp-demo-university",
+            "publicKeyBase58": "9A8AsrXAtLRcXomtEZLhWubcBPwRwLa7yGLkHh1Lz62K"
+        },
+        {
+            "id": "did:web:staging.network.learncard.com:users:hcp-demo-university#z6LSfLFjGcWzN7Kn9qZxDwvTKWNE2CYx8Vh9eoiVfXk7ffhB",
+            "type": "X25519KeyAgreementKey2020",
+            "controller": "did:web:staging.network.learncard.com:users:hcp-demo-university",
+            "publicKeyMultibase": "z6LSfLFjGcWzN7Kn9qZxDwvTKWNE2CYx8Vh9eoiVfXk7ffhB"
+        },
+        {
+            "type": "X25519KeyAgreementKey2020",
+            "controller": "did:key:z6Mker5jsuRmgYDuxMUuM3L69x2pHpBHh6gfF1GJevEnPp9m",
+            "publicKeyMultibase": "z6LSkjTuZtxFpo2KMuZDtm79nfLL7k8m35aKcGoF2v9u51SL",
+            "id": "did:key:z6Mker5jsuRmgYDuxMUuM3L69x2pHpBHh6gfF1GJevEnPp9m#z6LSkjTuZtxFpo2KMuZDtm79nfLL7k8m35aKcGoF2v9u51SL"
+        }
+    ],
+    "controller": "did:key:z6MkvcaszbSxXaX6ba4ScF9Yi8HSvCPLM8JJw9s8CJ7TWD9A",
+    "service": [
+        {
+            "id": "did:web:staging.network.learncard.com:users:hcp-demo-university#universal-inbox",
+            "type": "UniversalInboxService",
+            "serviceEndpoint": "https://staging.network.learncard.com/api/inbox/receive",
+            "serviceDid": "did:web:staging.network.learncard.com"
+        }
+    ]
+}
