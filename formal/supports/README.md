@@ -29,7 +29,7 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 123 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 138 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
@@ -300,10 +300,40 @@ reads theta: `test_form_separates`), and so do later answers in the same session
 rules are read only through the decisions they take; the limit's coupling to theta is held fixed within a step; no
 readout is computed.
 
+## 12. Memory where the simulator runs: a long half-life and the theta0 clip — `MemoryReach.lean`
+
+`joint_change_opposite_signs` (§11) needs a gap comparable to the half-life and theta, after the labile fall, above
+both theta0 and the floor. This file covers the regions the runs are in.
+
+**R1. The half-life's growth** (`space`, rule v7h, transcribed as `spaceHalf`). It never exceeds HALF_MAX
+(`spaceHalf_le_max`). A success multiplies it by a factor in `[1, 1 + SP_G2]` (`success_factor_bounds`), so from below
+HALF_MAX it never shortens it (`spaceHalf_success_ge`) and lengthens it by at most `1 + SP_G2`
+(`spaceHalf_success_le`). A failure multiplies it by SP_FAIL (`spaceHalf_failure`). After `n` successes from `h0` it
+is at most `min(HALF_MAX, h0 (1 + SP_G2)^n)` (`half_after_successes`).
+
+**R2. The joint (floor, half) trade for short gaps.** With `t / half ≤ ε`, theta after the gap lies within
+`ε (θ₁ − F)` below `θ₁`, theta after the labile fall (`after_near_labile`). So when `t / h ≤ ε` and `t / h' ≤ ε`, a
+joint change of (floor, half) moves theta after the gap by at most `ε (θ₁ − min F F')` (`joint_trade_small`). The
+witness of `joint_change_opposite_signs` has `t / h` of 60/25 and 87/25. At `t / h ≤ 1/10` the same floor change
+moves theta by at most 1/10 of its distance to the floor (`witness_outside_region`).
+
+**R3. Where the clip binds.** When the labile fall would pass theta0, theta after the gap is theta0, whatever the floor
+and the half-life (`decayTo_clip`). Both drop out, so a joint change of them changes no readout of theta after the gap,
+and the premise of `one_loss_path` holds with equality (`clip_joint_invariant`).
+
+**R4. Below the floor, above the clip.** When the labile fall leaves theta at or below the floor, the component step
+does nothing (`decayTo_below`). Theta after the gap is `θ − G (1 − exp(−t / S))` (`decayTo_below_floor`), G is not
+shrunk (`decayTo_below_keeps_G`), and a joint (floor, half) change leaves theta unchanged while the fall stays below
+both floors (`below_floor_joint_invariant`). In this region only S, set by G9_M1_S1 and G9_M1_M, moves the readouts
+(`after_mono_S`).
+
+**Does not establish** that the runs are in these regions. The ratio `t / half` and where the clip binds come from run
+diagnostics outside this package; the bounds are stated for any `ε`.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the eleven files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 123 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSupports/*.lean` | the twelve files above |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 138 theorems, and its checker (the base project's, reading this `Audit.lean`) |

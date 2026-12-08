@@ -9,3 +9,4 @@ import LearnerSimSupports.MultipleClaims
 import LearnerSimSupports.MasteryClaimTransfer
 import LearnerSimSupports.ConjunctiveCompetency
 import LearnerSimSupports.MemoryM1
+import LearnerSimSupports.MemoryReach
