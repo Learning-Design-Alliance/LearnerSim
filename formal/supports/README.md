@@ -556,9 +556,10 @@ are never negative (`noContrast_crossPath_nonneg`, `noContrast_ratio_nonneg`). A
 - `.5 min + .5 mean` differs from both `min` and `mean` when the components differ (`halfMinMean_between`).
 - A curriculum-ceiling gain `G r max(0, 1 − θ/T)` is zero at `θ ≥ T` (`curriculumCeiling_zero`) where the attachment
   factor `1 − θ/L` keeps a positive gain below `L` (`attachment_gain_pos`).
-- The current form's change in the next logit after an error is not signed: it is `≥ 0` exactly when effort
-  attributions' relief outweighs ability attributions' helplessness and the smaller gain
-  (`postError_shift_nonneg_iff`, `postError_either_sign`).
+- Across days, the current form's change in the answer logit after an error is not signed: it is `≥ 0` exactly when
+  effort attributions' relief outweighs ability attributions' helplessness and the smaller gain
+  (`postError_shift_nonneg_iff`, `postError_either_sign`). Within a sitting effort is fixed for the day, so the next
+  answer reads only the smaller gain and the change is `≤ 0`: there its sign separates post-error-adjustment.
 
 **A design variable the current form does not read** ties at equal values of the current form's own inputs
 (`incumbent_ignores_design`).

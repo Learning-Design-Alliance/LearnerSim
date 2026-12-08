@@ -286,3 +286,13 @@ extra:
   note: Both are fitting targets with a band but no code that computes them from a run, so no calibration can use them. Each
     readout passes an identity check (other statistics unchanged) and a sensitivity check (a planted change moves it beyond
     seed noise).
+- id: target-new/attribution-persistence/post-error-accuracy
+  labels:
+  - kind:target
+  title: 'Target: post-error minus post-correct accuracy at matched difficulty, within learner and sitting'
+  note: The statistic that separates the rival post-error-adjustment (errors bring control; the gap is >= 0) from the current
+    form, which fixes effort for the day, so the next answer after an error in the same sitting differs only by the smaller
+    gain on a failure (the gap is <= 0). Within a learner and a sitting, compare accuracy on the next item of the same
+    difficulty band after an error and after a correct answer, with no hint. assist2012 holds such sequences. Across days
+    the gap also reads HELP_TAU and EFF_TAU (formal/supports RivalBacklog.lean, postError_shift_nonneg_iff). Post-error
+    slowing (response time) was not screened.
