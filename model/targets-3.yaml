@@ -1,4 +1,4 @@
-# Continuation of targets.yaml: entries 121 to 157. Fields: see targets.yaml.
+# Continuation of targets.yaml: entries 121 to 160. Fields: see targets.yaml.
 version: 1
 entries:
 - key: TG_ratio
@@ -7268,22 +7268,39 @@ entries:
     - 0.323
     at: '2026-11-20'
     how: hull of bridge06 +.203 [.151, .255] and half A +.205 [.087, .323] (LR-recent residual), as section 15 prints them
+  - by: claude/unspecified (D0073, 7 Dec 2026)
+    record: 'D0073; a separate study of one learner half of KDD Cup 2010 Bridge to Algebra 2008-09 (half A)'
+    blind: false
+    blindness: 'NOT blind: the band was known before the estimate was read, and the half had already been read by
+      another analysis. No choice was made: the third interval lies inside the hull, so the hull is unchanged'
+    band:
+    - 0.087
+    - 0.323
+    at: '2026-12-07'
+    how: 'hull of the three corpora''s intervals: bridge06 +.203 [.151, .255], algebra0607 half A +.205 [.087, .323] and
+      bridge0809 half A +.2289 [+.2073, +.2506] (95%, learner jackknife; LR-recent residual, 19,819 items, r_lag1
+      -.005). The third lies inside the hull of the first two, so the band does not move (D0073). Development
+      evidence from a spent half, never confirmatory'
   band_basis: 'Item teaching value (check 2b of a separate study, follow-up verdict ITEM EFFECT CANDIDATE): split-half
                 correlation over items of the mean centred LR-recent residual of the learner''s next first try on the
                 same component after a first try on the item. Spent corpora; dataset-derived from separate programme work: like
                 row 16 it cannot reach the product until published. SIGN: positive.'
   type: constant
-  type_basis: two estimates with jackknife intervals for one statistic, hull taken (PLAYBOOK 4.1)
+  type_basis: three estimates with jackknife intervals for one statistic, hull taken (PLAYBOOK 4.1; the third added by D0073)
   source:
     citation: 'Internal: a separate study (PREREG.md check 2 follow-up; followup.py; in an earlier commit
-                to), on kddcup2010-bridge06 and kddcup2010-algebra0607 half A'
+                to), on kddcup2010-bridge06 and kddcup2010-algebra0607 half A; a third, by D0073: one learner half
+                (half A) of KDD Cup 2010 Bridge to Algebra 2008-09 (Stamper, Niculescu-Mizil, Ritter, Gordon &
+                Koedinger, 2010; PSLC DataShop), a half another analysis had already read, so development evidence,
+                never confirmatory'
     locator: 'out/followup/readout-*-real.json T2b_lrr; a working note not in this repository section 15'
     read_level: FULL
     licence: 'DataShop terms: research use, no redistribution (data/data-sources.json); only aggregates committed'
     read_note: read from the study's outputs and section 15
     class: internal
     internal: true
-    corpus: 'both spent; unpublished; cannot reach the product until published (row 35)'
+    corpus: 'all three spent (bridge0809 half A was read by another analysis before this use); unpublished; cannot
+      reach the product until published (row 35)'
     test_status: not a test of the model; a fit band at most
   wiki: {pending: unpublished}
   estimand:
@@ -7320,9 +7337,17 @@ entries:
       handling: conversion
       conversion: subsample each item's follow-ups to 65 per half, mean over 40 draws (diag/row35_subsample.py); without
         it the simulator reads +0.213, with it +0.039 (seed 0, SD over draws .062)
+    - field: reliability (follow-ups per item), the third source
+      harness: cut to 65 per half (the conversion above, set on bridge06)
+      source: 'about 140 per half on bridge0809 half A (5,549,393 pairs on 19,819 items, counted as the bridge06 figure
+        is)'
+      handling: declared
+      conversion: 'none applied. The statistic grows with follow-ups per item, so this source is read at about twice the
+        bridge06 count; projected to 65 per half by Spearman-Brown it would be about +.12 (+.11 to +.13 from its
+        interval), a projection, not a reading. It is also inside the band (D0073)'
     - field: controls (residual model qualification)
       harness: 'LR-recent r_lag1 on the simulator -0.035 (seed 0), outside the corpora''s qualification |r_lag1| <= .010'
-      source: r_lag1 -.008 and -.006
+      source: r_lag1 -.008 and -.006 (bridge0809 half A -.005)
       handling: declared
       conversion: none
     - field: population_age
@@ -7331,7 +7356,7 @@ entries:
       handling: declared
       conversion: none
   uncertainty:
-    source_se: jackknife intervals [.151, .255] and [.087, .323]
+    source_se: jackknife intervals [.151, .255], [.087, .323] and [.2073, .2506] (the third, D0073)
     mc_se: '0.0255 (SE over release-base seeds 0-5, unconverted); per-seed jackknife SE 0.093'
     reference_reliability: 'unspecified'
     declared_mismatch: follow-up counts (converted); residual model does not qualify on the simulator; unpublished source
@@ -7702,3 +7727,268 @@ entries:
   role_basis: 'Draft (D0045): no readout; report-only until an unexposed check and a readout exist'
   provisional: true
   grading: 'ungraded (no `clauses:` block). Proposed: size soft, [.20, .55], centre .38.'
+- key: MF_longgap_drop
+  pattern: MF
+  band:
+  - -0.17
+  - -0.072
+  band_from: targets.current
+  type: constant
+  type_basis: one estimate with a learner-bootstrap interval; band by the PS2 rule (D0045)
+  band_derivations:
+  - by: claude/unspecified (D0072, 7 Dec 2026)
+    record: model/reviews/2026-12-07-band-review-gap-carry-rows.md
+    blind: false
+    blindness: 'NOT blind for MF_longgap_drop: the writer had read three single-seed values of its earlier all-subject form
+      in a separate screen of rival pairs; blind for the other two. No choice was made: the registry''s PS2 rule applied to the
+      printed estimate and interval'
+    band:
+    - -0.17
+    - -0.072
+    at: '2026-12-07'
+    how: '-0.1089 [-0.1166, -0.1007]: the interval united with the point / 1.5 to x 1.5, rounded outward to two significant
+      figures from the unrounded estimate'
+  band_basis: 'Accuracy falls across a long gap on the same component: memory-forgetting''s floorless decay (a screen of rival
+    pairs found it specific to power-no-floor in its all-subject form). SIGN: negative.'
+  source:
+    citation: Stamper, J., Niculescu-Mizil, A., Ritter, S., Gordon, G. J., & Koedinger, K. R. (2010). Bridge to Algebra 2008-2009
+      [Challenge data set, KDD Cup 2010 Educational Data Mining Challenge]. PSLC DataShop. Estimates from one learner half
+      (learners split by a hash of their id, half A), computed by a separate study of the programme
+    locator: the study's result file, estimates MF_longgap_drop
+    read_level: FULL
+    licence: 'DataShop terms: research use, no redistribution; only aggregates published'
+    class: internal
+    internal: true
+    corpus: 'one learner half of the training file, which another analysis had already read: a development estimate from a
+      spent half, never independent or confirmatory evidence and no test of the model; the other half and Algebra 2008-09
+      were not read'
+    test_status: not a test of the model; a fitting row
+    band_review_2026_12_07:
+      review: model/reviews/2026-12-07-band-review-gap-carry-rows.md
+      note: new fitting row (D0072)
+  wiki:
+    pending: unpublished
+  estimand:
+    population_age: US middle and high school learners in a Cognitive Tutor pre-algebra course; ages not recorded
+    unit: mean change in first-attempt correctness (proportion), y after minus y before
+    instrument: 'Obs (tutor log): Correct First Attempt on a tutor step'
+    reliability: not reported for step-level first-attempt correctness (one observed answer per step); the estimate's interval
+      is a learner bootstrap of the statistic itself
+    timing_lag: 60 calendar days or more
+    contrast: successive attempts on one KC combination at least 60 calendar days apart (no comparison group)
+    controls: none beyond the definition
+    estimator: mean of y_after - y_before pooled over events (22,787 events, 978 learners)
+    observed_or_latent: observed
+  harness:
+    statistic: 'gap_carry.mf_gap_stats: successive maths attempts by one learner on one component at least 60 calendar days
+      apart (world.calendar), mean(y_after - y_before) pooled over events, the main world''s school days'
+    function: gap_carry.mf_gap_stats
+    mismatches:
+    - &id001
+      field: contrast (selection)
+      source: the tutor picks the next step by mastery, so a return to a KC combination is a selected event
+      harness: the simulator's curriculum picks reviews by its own rule
+      handling: declared
+    - &id002
+      field: unit (component)
+      source: the KC combination of a tutor step
+      harness: the simulator's component (one taught unit)
+      handling: declared
+    - &id003
+      field: instrument (feedback)
+      source: hints and feedback inside a step; y is the first attempt, before them
+      harness: an attempt with no within-step help
+      handling: declared
+    - &id004
+      field: population_age
+      source: US middle and high school learners in a Cognitive Tutor pre-algebra course; ages not recorded
+      harness: the standard run's two-grade year (about ages 9-10), maths attempts only
+      handling: declared
+  uncertainty:
+    source_se: 'learner bootstrap: 95% interval [-0.1166, -0.1007]'
+    mc_se: seed SD in D0072 (spent seeds 0-3, 1,500 learners)
+    reference_reliability: unspecified
+    declared_mismatch: selection, component, within-step feedback, age and subject; one spent corpus half
+  age_status: 'OFF'
+  age_note: ages not recorded; US middle and high school, older than the simulated two-grade year
+  discriminating:
+    value: unspecified
+    basis: no ablation or rival test recorded here for this row
+  role: tuned
+  role_basis: 'a calibration target by the maintainer''s decision of 7 Dec 2026 (D0072): a development target from a spent
+    corpus half, a fitting row, never held out or confirmatory'
+  mechanism:
+  - memory-forgetting
+  sign: negative
+  mapping_basis: the source study's definitions, ported line for line to gap_carry.py (D0072)
+  mapping_record: this entry (D0072)
+  provisional: false
+  grading: 'ungraded (no `clauses:` block). Proposed: dir (negative), size [-0.17, -0.072], centre -0.109.'
+- key: MF_longgap_vs_short
+  pattern: MF
+  band:
+  - -0.12
+  - -0.049
+  band_from: targets.current
+  type: constant
+  type_basis: one estimate with a learner-bootstrap interval; band by the PS2 rule (D0045)
+  band_derivations:
+  - by: claude/unspecified (D0072, 7 Dec 2026)
+    record: model/reviews/2026-12-07-band-review-gap-carry-rows.md
+    blind: false
+    blindness: 'NOT blind for MF_longgap_drop: the writer had read three single-seed values of its earlier all-subject form
+      in a separate screen of rival pairs; blind for the other two. No choice was made: the registry''s PS2 rule applied to the
+      printed estimate and interval'
+    band:
+    - -0.12
+    - -0.049
+    at: '2026-12-07'
+    how: '-0.0736 [-0.0817, -0.0652]: the interval united with the point / 1.5 to x 1.5, rounded outward to two significant
+      figures from the unrounded estimate'
+  band_basis: 'The long-gap loss net of the short-gap loss, which removes what any return shares (a component''s next attempt
+    after any gap). SIGN: negative.'
+  source:
+    citation: Stamper, J., Niculescu-Mizil, A., Ritter, S., Gordon, G. J., & Koedinger, K. R. (2010). Bridge to Algebra 2008-2009
+      [Challenge data set, KDD Cup 2010 Educational Data Mining Challenge]. PSLC DataShop. Estimates from one learner half
+      (learners split by a hash of their id, half A), computed by a separate study of the programme
+    locator: the study's result file, estimates MF_longgap_vs_short
+    read_level: FULL
+    licence: 'DataShop terms: research use, no redistribution; only aggregates published'
+    class: internal
+    internal: true
+    corpus: 'one learner half of the training file, which another analysis had already read: a development estimate from a
+      spent half, never independent or confirmatory evidence and no test of the model; the other half and Algebra 2008-09
+      were not read'
+    test_status: not a test of the model; a fitting row
+    band_review_2026_12_07:
+      review: model/reviews/2026-12-07-band-review-gap-carry-rows.md
+      note: new fitting row (D0072)
+  wiki:
+    pending: unpublished
+  estimand:
+    population_age: US middle and high school learners in a Cognitive Tutor pre-algebra course; ages not recorded
+    unit: difference of two mean changes in first-attempt correctness (proportion)
+    instrument: 'Obs (tutor log): Correct First Attempt on a tutor step'
+    reliability: not reported for step-level first-attempt correctness (one observed answer per step); the estimate's interval
+      is a learner bootstrap of the statistic itself
+    timing_lag: 60 days or more against 1-6 days
+    contrast: events at least 60 days apart against events 1-6 days apart, same learners' successive attempts
+    controls: none beyond the definition
+    estimator: mean over long-gap events minus mean over 1-6-day events (22,787 and 299,469 events), resampled together
+    observed_or_latent: observed
+  harness:
+    statistic: 'gap_carry.mf_gap_stats: MF_longgap_drop minus the same mean over events 1-6 calendar days apart (MF_short_drop)'
+    function: gap_carry.mf_gap_stats
+    mismatches:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+  uncertainty:
+    source_se: 'learner bootstrap: 95% interval [-0.0817, -0.0652]'
+    mc_se: seed SD in D0072 (spent seeds 0-3, 1,500 learners)
+    reference_reliability: unspecified
+    declared_mismatch: selection, component, within-step feedback, age and subject; one spent corpus half
+  age_status: 'OFF'
+  age_note: ages not recorded; US middle and high school, older than the simulated two-grade year
+  discriminating:
+    value: unspecified
+    basis: no ablation or rival test recorded here for this row
+  role: tuned
+  role_basis: 'a calibration target by the maintainer''s decision of 7 Dec 2026 (D0072): a development target from a spent
+    corpus half, a fitting row, never held out or confirmatory'
+  mechanism:
+  - memory-forgetting
+  sign: negative
+  mapping_basis: the source study's definitions, ported line for line to gap_carry.py (D0072)
+  mapping_record: this entry (D0072)
+  provisional: false
+  grading: 'ungraded (no `clauses:` block). Proposed: dir (negative), size [-0.12, -0.049], centre -0.074.'
+- key: ES_day_carry_r
+  pattern: ES
+  band:
+  - 0.17
+  - 0.4
+  band_from: targets.current
+  type: constant
+  type_basis: one estimate with a learner-bootstrap interval; band by the PS2 rule (D0045)
+  band_derivations:
+  - by: claude/unspecified (D0072, 7 Dec 2026)
+    record: model/reviews/2026-12-07-band-review-gap-carry-rows.md
+    blind: false
+    blindness: 'NOT blind for MF_longgap_drop: the writer had read three single-seed values of its earlier all-subject form
+      in a separate screen of rival pairs; blind for the other two. No choice was made: the registry''s PS2 rule applied to the
+      printed estimate and interval'
+    band:
+    - 0.17
+    - 0.4
+    at: '2026-12-07'
+    how: '+0.2605 [+0.2439, +0.2768]: the interval united with the point / 1.5 to x 1.5, rounded outward to two significant
+      figures from the unrounded estimate'
+  band_basis: 'Day-to-day carry of item-centred accuracy. A statistic to fit, not a measure of effort: it reads the effort-state
+    day state together with every cross-day level shift, learning trends included. SIGN: positive.'
+  source:
+    citation: Stamper, J., Niculescu-Mizil, A., Ritter, S., Gordon, G. J., & Koedinger, K. R. (2010). Bridge to Algebra 2008-2009
+      [Challenge data set, KDD Cup 2010 Educational Data Mining Challenge]. PSLC DataShop. Estimates from one learner half
+      (learners split by a hash of their id, half A), computed by a separate study of the programme
+    locator: the study's result file, estimates ES_day_carry_r
+    read_level: FULL
+    licence: 'DataShop terms: research use, no redistribution; only aggregates published'
+    class: internal
+    internal: true
+    corpus: 'one learner half of the training file, which another analysis had already read: a development estimate from a
+      spent half, never independent or confirmatory evidence and no test of the model; the other half and Algebra 2008-09
+      were not read'
+    test_status: not a test of the model; a fitting row
+    band_review_2026_12_07:
+      review: model/reviews/2026-12-07-band-review-gap-carry-rows.md
+      note: new fitting row (D0072)
+  wiki:
+    pending: unpublished
+  estimand:
+    population_age: US middle and high school learners in a Cognitive Tutor pre-algebra course; ages not recorded
+    unit: Pearson r between successive practice days' centred day means, net of a permutation baseline
+    instrument: 'Obs (tutor log): Correct First Attempt on a tutor step'
+    reliability: not reported for step-level first-attempt correctness (one observed answer per step); the estimate's interval
+      is a learner bootstrap of the statistic itself
+    timing_lag: successive practice days at most 7 calendar days apart
+    contrast: a practice day against the learner's next practice day at most 7 calendar days later
+    controls: item difficulty (other-half item centring); the learner's own mean (within-learner centring); the centring's
+      bias (permutation baseline)
+    estimator: pooled r over 49,041 day pairs (2,436 learners), observed .225, minus the mean of 100 within-learner permutations
+      (-.035)
+    observed_or_latent: observed
+  harness:
+    statistic: 'gap_carry.es_day_carry: c = y minus the item''s other-half mean (the component''s where none); days with 5
+      maths attempts or more; centred within the learner; pooled r over successive practice days at most 7 calendar days apart,
+      minus the mean of 100 within-learner permutations of day order (fixed stream)'
+    function: gap_carry.es_day_carry
+    mismatches:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - field: estimand (what moves it)
+      source: any carry of a learner's level from one practice day to the next
+      harness: the effort-state day state together with learning and forgetting trends and the curriculum's order
+      handling: declared
+  uncertainty:
+    source_se: 'learner bootstrap: 95% interval [+0.2439, +0.2768]'
+    mc_se: seed SD in D0072 (spent seeds 0-3, 1,500 learners)
+    reference_reliability: unspecified
+    declared_mismatch: selection, component, within-step feedback, age and subject; one spent corpus half
+  age_status: 'OFF'
+  age_note: ages not recorded; US middle and high school, older than the simulated two-grade year
+  discriminating:
+    value: unspecified
+    basis: no ablation or rival test recorded here for this row
+  role: tuned
+  role_basis: 'a calibration target by the maintainer''s decision of 7 Dec 2026 (D0072): a development target from a spent
+    corpus half, a fitting row, never held out or confirmatory'
+  mechanism:
+  - effort-state
+  sign: positive
+  mapping_basis: the source study's definitions, ported line for line to gap_carry.py (D0072)
+  mapping_record: this entry (D0072)
+  provisional: false
+  grading: 'ungraded (no `clauses:` block). Proposed: dir (positive), size [0.17, 0.4], centre 0.26.'

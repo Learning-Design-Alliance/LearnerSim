@@ -13619,7 +13619,7 @@ entries:
            component has three misconceptions, all keyed on every trap MC item...); not yet audited'
 - name: GOAL_SCALE
   value: 0.3
-  line: 1107
+  line: 1142
   role: judgement  # was fitted; re-derivation 3 Nov (out/audit/rederivation-1.md)
   configs:
   - base
@@ -13669,7 +13669,7 @@ entries:
            stays out (in band only at >= .50, which harms G2 and G3). the re-fit is done; G1 is a goal-mechanism miss.'
 - name: ABL_GROWTH_COUP
   value: 0
-  line: 1127
+  line: 1162
   role: structural
   configs:
   - harness
@@ -13691,7 +13691,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: ABL_ANCHOR
   value: 0
-  line: 1128
+  line: 1163
   role: structural
   configs:
   - harness
@@ -13713,7 +13713,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: GOAL_SCALE_GB
   value: 1.0
-  line: 1129
+  line: 1164
   role: structural
   configs:
   - harness
@@ -13735,7 +13735,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: GOAL_SCALE_HSG
   value: 1.0
-  line: 1129
+  line: 1164
   role: structural
   configs:
   - harness
@@ -13757,7 +13757,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: GOAL_SCALE_Q
   value: 1.0
-  line: 1129
+  line: 1164
   role: structural
   configs:
   - harness
@@ -13779,7 +13779,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: GOAL_SCALE_VIS
   value: 1.0
-  line: 1129
+  line: 1164
   role: structural
   configs:
   - harness
@@ -13801,7 +13801,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: REFUTE_TEACH
   value: 1.0
-  line: 1130
+  line: 1165
   role: structural
   configs:
   - harness
@@ -13823,7 +13823,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: REFUTE_DISC
   value: 1.0
-  line: 1130
+  line: 1165
   role: structural
   configs:
   - harness
@@ -13845,7 +13845,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: NO_DECAY
   value: 0
-  line: 1131
+  line: 1166
   role: structural
   configs:
   - harness
@@ -13867,7 +13867,7 @@ entries:
            every result is byte-identical to the code before it (traces/ablation_switch_tests.py)'
 - name: ABL_MIS
   value: 0
-  line: 1150
+  line: 1185
   role: structural
   configs:
   - harness
@@ -13889,7 +13889,7 @@ entries:
            result is byte-identical to the code before it (traces/ablation_defect_tests.py)'
 - name: ABL_TASK_CLASS
   value: 0
-  line: 1151
+  line: 1186
   role: structural
   configs:
   - harness
@@ -13911,7 +13911,7 @@ entries:
            result is byte-identical to the code before it (traces/ablation_defect_tests.py)'
 - name: ABL_BELONGING
   value: 0
-  line: 1152
+  line: 1187
   role: structural
   configs:
   - harness
@@ -13933,7 +13933,7 @@ entries:
            result is byte-identical to the code before it (traces/ablation_defect_tests.py)'
 - name: ABL_PEERS
   value: 0
-  line: 1153
+  line: 1188
   role: structural
   configs:
   - harness
@@ -13955,7 +13955,7 @@ entries:
            result is byte-identical to the code before it (traces/ablation_defect_tests.py)'
 - name: ABL_GOALS
   value: 0
-  line: 1154
+  line: 1189
   role: structural
   configs:
   - harness
@@ -14852,7 +14852,7 @@ entries:
   notes: "Added 12 Nov 2026 (realism fix 1 Amendment 2, after the SIT_LEN_MED fit saturated under quitting)."
 - name: HELP_OK_SPLIT
   value: 0
-  line: 1206
+  line: 1241
   role: structural
   configs:
   - harness
@@ -14874,7 +14874,7 @@ entries:
            at 0 every result is byte-identical to the code before it (traces/ablation_switch_tests.py, traces/defect_fix_tests.py)'
 - name: LESSON_ONE_PATH
   value: 0
-  line: 1207
+  line: 1242
   role: structural
   configs:
   - harness
@@ -16405,6 +16405,169 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'G9 form 5 (D0062), read only when G9 = 5 (added 4 Dec 2026); 30.0 (D0062, D0063); refitted jointly with the practice-observation constants to 33.6053 (D0064), inside the range that held every guard'
+- name: G9_TT
+  value: 0
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: '0: M1 alone (the release); 1 CHAIN: of the labile fall M1 removes, a share min(1, G9_TT_MU x S) is kept as durable (memory chain, Murre & Dros 2015), with G left whole, so a later retrieval restores the kept share a second time (it double-counts; G9_CONS 4, CHAINC, is the conserving form); 2 SPLIT: a share G9_TT_RHO of every gain is durable at the gain (two-rate, Smith, Ghazizadeh & Shadmehr 2006). G9 5 only'
+  match:
+    verdict: n/a
+    reason: a switch, scale or unit, not a sourced number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'two-trace rivals, added off on branch two-trace-memory (6 Dec 2026), not proposed for the base here; the two-trace memory study'
+- name: G9_TT_MU
+  value: 0.0
+  role: judgement
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a rival''s setting, swept in the two-trace study'
+  quantity_used: 'G9_TT 1: transfer rate per day to the durable store; the consolidated share of a fall is min(1, G9_TT_MU x S)'
+  match:
+    verdict: n/a
+    reason: off by default; swept, not sourced
+  drives: []
+  flags:
+  - not-registered
+  verified_by: unverified
+  audit: []
+- name: G9_TT_RHO
+  value: 0.0
+  role: judgement
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a rival''s setting, swept in the two-trace study'
+  quantity_used: 'G9_TT 2: the share of every gain that is durable at the gain'
+  match:
+    verdict: n/a
+    reason: off by default; swept, not sourced
+  drives: []
+  flags:
+  - not-registered
+  verified_by: unverified
+  audit: []
+- name: G9_DL
+  value: 0
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: '0: off (the release); 1: a degree-of-learning floor (C6, permastore): after n distributed sessions a share 1 - (1 - G9_DL_PHI)^(n - 1) of the gain is permanent against the labile fall and the component decay. G9 5 only; combinable with G9_TT'
+  match:
+    verdict: n/a
+    reason: a switch, scale or unit, not a sourced number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'degree-of-learning floor rival, added off on branch two-trace-memory (6 Dec 2026), not proposed for the base here; the two-trace memory study (Part B)'
+- name: G9_DL_PHI
+  value: 0.0
+  role: judgement
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a rival''s setting, swept in the two-trace study'
+  quantity_used: 'G9_DL 1: the share of the remaining gain each further distributed session makes permanent'
+  match:
+    verdict: n/a
+    reason: off by default; swept, not sourced
+  drives: []
+  flags:
+  - not-registered
+  verified_by: unverified
+  audit: []
+- name: G9_DL_GAP
+  value: 14.0
+  role: judgement
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'the shortest intersession interval of Bahrick et al. 1993 (14 days, p. 316), at which spaced relearning sessions gave lasting retention'
+  quantity_used: 'G9_DL 1: days after the last counted session before a G9 event counts as a new session'
+  match:
+    verdict: n/a
+    reason: off by default (read only under G9_DL 1)
+  drives: []
+  flags:
+  - not-registered
+  verified_by: unverified
+  audit: []
+- name: G9_CONS
+  value: 0
+  role: structural
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: '0: off (the release); consolidation, a labile-to-durable transfer rule on M1 that moves latent labile strength out of G into the durable part: 1 SLEEP (a share G9_CONS_K of the still-retrievable labile trace G x ret per calendar night, capped so the night never raises theta), 2 RETR (G9_CONS_K of G at the first successful retrieval of a learner and component on a calendar day), 3 DOL (of each labile fall, a share min(1, G9_CONS_K x theta / limit), theta and the limit read at the last G9 event or gain, moved as ret falls), 4 CHAINC (of each labile fall, a share min(1, G9_CONS_K x S), moved as ret falls; the conserving form of G9_TT 1). G9 5 only; not with G9_TT or G9_DL'
+  match:
+    verdict: n/a
+    reason: a switch, scale or unit, not a sourced number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'consolidation rivals, added off on branch consolidation (7 Dec 2026); the consolidation study'
+- name: G9_CONS_K
+  value: 0.0
+  role: judgement
+  configs:
+  - harness
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a rival''s setting, swept in the consolidation study'
+  quantity_used: 'G9_CONS 1-4: the transfer rate (per night, per retrieval day, or the scale of the share of a labile fall)'
+  match:
+    verdict: n/a
+    reason: off by default; swept, not sourced
+  drives: []
+  flags:
+  - not-registered
+  verified_by: unverified
+  audit: []
 - name: ATT_ETA0
   value: 3.40044
   role: fitted
@@ -16750,7 +16913,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_F1_BLOCK
   value: 0
-  line: 1056
+  line: 1091
   role: structural
   configs:
   - harness
@@ -16774,7 +16937,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_F1_SESS
   value: 4
-  line: 1057
+  line: 1092
   role: structural
   configs:
   - harness
@@ -16799,7 +16962,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.
 - name: G9_F1_RTRACE
   value: true
-  line: 1058
+  line: 1093
   role: structural
   configs:
   - harness
@@ -16823,7 +16986,7 @@ entries:
     release base's value by row 404 (D0026); it was False.
 - name: G9_F1_RBAR
   value: 0.75
-  line: 1059
+  line: 1094
   role: sourced
   configs:
   - harness
@@ -16849,7 +17012,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_R102
   value: 1
-  line: 1064
+  line: 1099
   role: structural
   configs:
   - harness
@@ -16873,7 +17036,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.
 - name: G9_R102_AR
   value: 159.62183336038407
-  line: 1065
+  line: 1100
   role: fitted
   configs:
   - harness
@@ -16905,7 +17068,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: G9_R102_AS
   value: 0.0625
-  line: 1065
+  line: 1100
   role: fitted
   configs:
   - harness
@@ -16938,7 +17101,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.5.
 - name: R101
   value: 0
-  line: 1071
+  line: 1106
   role: structural
   configs:
   - harness
@@ -16962,7 +17125,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R101_SIM_MAX
   value: 2.0
-  line: 1072
+  line: 1107
   role: fitted
   configs:
   - harness
@@ -16993,7 +17156,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R101_DISC_G
   value: 1.28
-  line: 1072
+  line: 1107
   role: fitted
   configs:
   - harness
@@ -17023,7 +17186,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R55_WE
   value: 0
-  line: 1076
+  line: 1111
   role: structural
   configs:
   - harness
@@ -17047,7 +17210,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R55_GAIN
   value: 1.0
-  line: 1077
+  line: 1112
   role: structural
   configs:
   - harness
@@ -17070,7 +17233,7 @@ entries:
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
 - name: R188_RED
   value: 2
-  line: 1082
+  line: 1117
   role: structural
   configs:
   - harness
@@ -17094,7 +17257,7 @@ entries:
     base's value by row 404 (D0026); it was 0.
 - name: R188_RED_C
   value: 32.0
-  line: 1083
+  line: 1118
   role: judgement
   configs:
   - harness
@@ -17118,7 +17281,7 @@ entries:
     to the release base's value by row 404 (D0026); it was 0.0.
 - name: R188_NOHALF
   value: 1
-  line: 1087
+  line: 1122
   role: structural
   configs:
   - harness
@@ -17142,7 +17305,7 @@ entries:
   notes: Registered 24 Nov 2026 with the build (D0017). The default keeps D0011.
 - name: R188_KNOWN
   value: 4
-  line: 1092
+  line: 1127
   role: structural
   configs:
   - harness
@@ -17165,7 +17328,7 @@ entries:
     value by row 404 (D0026); it was 0.
 - name: R188_TAU
   value: 0.0
-  line: 1093
+  line: 1128
   role: judgement
   configs:
   - harness
@@ -17187,7 +17350,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_rivals.py). Not adopted.'
 - name: R188_GAIN
   value: 0
-  line: 1094
+  line: 1129
   role: structural
   configs:
   - harness
@@ -17210,7 +17373,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_rivals.py). Not adopted.'
 - name: R188_RHO
   value: 0.0
-  line: 1095
+  line: 1130
   role: judgement
   configs:
   - harness
@@ -17232,7 +17395,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_rivals.py). Not adopted.'
 - name: R188_EI
   value: 0
-  line: 1102
+  line: 1137
   role: structural
   configs:
   - harness
@@ -17254,7 +17417,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_followup.py, follow-up to). Not adopted.'
 - name: R188_EI_W
   value: 1.0
-  line: 1103
+  line: 1138
   role: judgement
   configs:
   - harness
@@ -17276,7 +17439,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_followup.py, follow-up to). Not adopted.'
 - name: R188_MOT
   value: 0
-  line: 1104
+  line: 1139
   role: structural
   configs:
   - harness
@@ -17298,7 +17461,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_followup.py, follow-up to). Not adopted.'
 - name: R188_MOT_C
   value: 0.0
-  line: 1105
+  line: 1140
   role: judgement
   configs:
   - harness
@@ -17320,7 +17483,7 @@ entries:
   notes: 'Registered 23 Nov 2026 with the build (diag/row188_followup.py, follow-up to). Not adopted.'
 - name: R188_MOT_M
   value: 0.5
-  line: 1106
+  line: 1141
   role: judgement
   configs:
   - harness
@@ -18381,7 +18544,7 @@ entries:
   notes: Registered 24 Nov 2026 with the build (D0021). Read by the release base since 24 Nov 2026 (R401_SD 3, D0025).
 - name: R56_POT
   value: 0.11248
-  line: 4506
+  line: 4688
   role: sourced
   configs:
   - harness
@@ -18410,7 +18573,7 @@ entries:
     release base's value by row 404 (D0026); it was 0.0.
 - name: _G9_FORMS
   value: {}
-  line: 4545
+  line: 4727
   role: structural
   configs:
   - harness

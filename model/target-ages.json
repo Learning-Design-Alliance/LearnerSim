@@ -351,6 +351,14 @@
   "match": "OFF",
   "age_provenance": "repo"
  },
+ "M4N_isolates": {
+  "band": ".03–.29; .02–.10",
+  "source": "van Rijsewijk et al. 2016, 2018 (PR l.123)",
+  "source_age": "Dutch 12–14-year-olds",
+  "instrument": "SR (nominations)",
+  "match": "OFF",
+  "age_provenance": "repo"
+ },
  "TK_trap": {
   "band": "> 0",
   "source": "Sadler et al. 2013 (PR l.124)",
@@ -1064,5 +1072,26 @@
   "instrument": "T",
   "match": "PART",
   "age_provenance": "band review 2026-12-04 (D0045; reviews/2026-12-04-band-review-further-rows.md)"
+ },
+ "MF_longgap_drop": {
+  "source": "KDD Cup 2010 Bridge to Algebra 2008-09 (Stamper et al. 2010, PSLC DataShop), one learner half",
+  "source_age": "not recorded; a Cognitive Tutor pre-algebra course in US middle and high schools",
+  "instrument": "Obs (logs)",
+  "match": "OFF",
+  "age_provenance": "band review 2026-12-07 (D0072; reviews/2026-12-07-band-review-gap-carry-rows.md)"
+ },
+ "MF_longgap_vs_short": {
+  "source": "KDD Cup 2010 Bridge to Algebra 2008-09 (Stamper et al. 2010, PSLC DataShop), one learner half",
+  "source_age": "not recorded; a Cognitive Tutor pre-algebra course in US middle and high schools",
+  "instrument": "Obs (logs)",
+  "match": "OFF",
+  "age_provenance": "band review 2026-12-07 (D0072; reviews/2026-12-07-band-review-gap-carry-rows.md)"
+ },
+ "ES_day_carry_r": {
+  "source": "KDD Cup 2010 Bridge to Algebra 2008-09 (Stamper et al. 2010, PSLC DataShop), one learner half",
+  "source_age": "not recorded; a Cognitive Tutor pre-algebra course in US middle and high schools",
+  "instrument": "Obs (logs)",
+  "match": "OFF",
+  "age_provenance": "band review 2026-12-07 (D0072; reviews/2026-12-07-band-review-gap-carry-rows.md)"
  }
 }

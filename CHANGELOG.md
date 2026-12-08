@@ -7,6 +7,22 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Added
 
+- E3-A12+RE, a learner level and a day effect in E3's state filter, off by default (`estimator.run_filter(re=...)`,
+  `set_re`, `re_claim`, `fit_re`, `RE_ARMS`). Each answer's linear predictor gains a static learner level u and an AR(1)
+  day effect w; `"EB"` (mode `parallel`, empirical Bayes on E3's innovations, no feedback into E3; the arm E3-A12+RE
+  names) and `"RE-J"` (mode `joint`, u and w filtered jointly with E3's component states) carry variance components
+  fitted from the answers alone on simulated release-base worlds (lower bounds). `re_claim` gives the shift and the
+  added variance of a claim-time state. Off, every E3 output is unchanged (byte-identical locally; the smoke test's
+  reference unchanged); `checks/test_e3_re.py` (in CI) checks that and the option's parity with the implementation it
+  was ported from on a fixed constructed world.
+- Three fitting rows from KDD Cup 2010 Bridge to Algebra 2008-09, one learner half already read by another analysis,
+  so development targets, never confirmatory (D0072; `model/reviews/2026-12-07-band-review-gap-carry-rows.md`):
+  `MF_longgap_drop` [-0.17, -0.072] and `MF_longgap_vs_short` [-0.12, -0.049] (accuracy change over gaps of 60+
+  calendar days, and its difference from 1-6 days, on maths attempts) and `ES_day_carry_r` [0.17, 0.40] (item-centred
+  day accuracy carried to the next practice day, net of a permutation baseline; a statistic, not a measure of effort).
+  New `model/gap_carry.py`, reported by `patterns.main` with positivity counts; no draw. Role tuned, age OFF. On spent
+  seeds the simulator's long-gap drop is about half the tutor's. The fast tier's reference gains 10 keys and changes
+  none (`checks/test_gap_carry.py`, in CI).
 - `N1_low_takeovers` and a precision sub-run for BF1_context (D0066; `model/reviews/2026-12-06-band-review-w5-statistic-changes.md`):
   the number of the 27 low-C tipping games in which the minority's practice took over (final share above .5), beside
   N1_low_mean; and `model/precision_subrun.py`, one world of 4,500 learners run to the summer wave that reads
@@ -132,6 +148,18 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Changed
 
+- `T2b_item_value_lrr` gains a third source (D0073): one learner half of KDD Cup 2010 Bridge to Algebra 2008-09,
+  already read by another analysis, so development evidence, never confirmatory; +.2289 [+.2073, +.2506]. It lies
+  inside the hull of the first two corpora's intervals, so the band [.087, .323] does not move. The source is read at
+  about 140 follow-ups per item a half against the conversion's 65 (declared; projected +.12, also inside). Registry
+  record only (`model/targets-3.yaml`); no band, role, code or reference change.
+- M4_isolates restated as M4N_isolates (D0071; `model/reviews/2026-12-07-band-review-d0071-m4n-isolates.md`), on the
+  maintainer's decision to score the statistics that compute what their sources measured: the M4 verdict and
+  `targets.bands()` read the nomination-like isolate share on M4_isolates's band [.02, .10], unchanged; the registry
+  gains its entry (diagnostic, provisional) and M4_isolates reads retired. M4N_isolates reads .197 at full size (0 of
+  12 spent seeds in band) and is confirmed out in the fast tier, not gated; M4_isolates leaves the gated fast targets
+  and the seed SDs. The C4 (C4S_*), KP-b (KPbT_*) and HARNESS_1101/1104 parts of the decision were already in effect.
+  No simulator output changed; the reference is unchanged.
 - Held-out ablation z sealed, and IL1_d1 a calibration target (D0069; `model/reviews/2026-12-06-band-review-held-out-z-il1.md`):
   the 1,265 held-out entries of `model/out/discrimination-v2/result-fixed.json`'s `z` map and the four held-out rows of
   `model/out/NOCHUNKS-R5.txt` are read from the private file; `mechanisms_registry.py --check` checks each isolation
@@ -231,6 +259,13 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Fixed
 
+- The clone lab's frozen file list (`model/lab/clone_lab.py` DEFAULT_FILES) lacked `gap_carry.py`, which
+  `patterns.py` has imported since D0072, so every targets and patterns job failed in a cloned lab
+  (ModuleNotFoundError). It now also holds the other model modules its files import (`layout.py`, `targets_files.py`
+  and the registry's parts, and the three `evaluate.py` imports inside functions), and `freeze()` skips a listed file
+  absent at an older frozen commit, recording it in `lab.json` (`absent_at_commit`). `checks/test_clone_lab_files.py`
+  (in CI) fails if any model module a listed file imports is missing from the list, and plants the missing
+  `gap_carry.py` to show it can fail. No model output changes.
 - Two statistics no longer crash the run. `kp_before` skips a component on which the world drew no trap item, as
   `kp_end` does (NaN only when no domain has one; issue #373). `z3_assistance` leaves out learners with no year-2
   maths attempt (NaN when fewer than ten remain). Only runs that crashed change: the fast tier is byte-identical
