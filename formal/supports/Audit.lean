@@ -318,6 +318,21 @@ import LearnerSimSpec
 #print axioms TargetFingerprints.symmetric_similarity_no_direction
 #print axioms TargetFingerprints.gram_rotation_invariant
 #print axioms TargetFingerprints.probe_rotation_equivalent
+#print axioms TargetFingerprints2.stamina_slope_zero
+#print axioms TargetFingerprints2.slopeNum_centred
+#print axioms TargetFingerprints2.term_nonpos
+#print axioms TargetFingerprints2.stamina_slope_nonpos
+#print axioms TargetFingerprints2.stamina_slope_neg
+#print axioms TargetFingerprints2.floored_monotone
+#print axioms TargetFingerprints2.floor_step
+#print axioms TargetFingerprints2.gate_product_strict
+#print axioms TargetFingerprints2.harvest_two_owners
+#print axioms TargetFingerprints2.share_strict
+#print axioms TargetFingerprints2.retr_antitone
+#print axioms TargetFingerprints2.memTerm_antitone
+#print axioms TargetFingerprints2.gap_change
+#print axioms TargetFingerprints2.confusion_lowers
+#print axioms TargetFingerprints2.arms_tie_of_same_update
 
 -- LearnerSimSpec: the per-mechanism specification of the 1.1.0 code (LearnerSimSpec/README.md)
 #print axioms LearnerSimSpec.Memory.ret_pos

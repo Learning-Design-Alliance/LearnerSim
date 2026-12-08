@@ -29,12 +29,12 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 315 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 330 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 The package also builds `LearnerSimSpec`, the spec of the simulator's code at version 1.1.0 (its definitions name
 the code they specify and are tied to it by hash and by property tests; `LearnerSimSpec/README.md`). `Audit.lean`
-audits its 90 theorems too, 405 in all.
+audits its 90 theorems too, 420 in all.
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
 
@@ -652,13 +652,59 @@ terms and compares a repeat with a never-seen item in the same call; terms that 
 step in effort, practice gains within the day) are shared with the matched new items, which is what the statistic's
 same-window control is meant to remove; the run above shows it does not remove all of it.
 
+## 21. Target fingerprints, second batch — `TargetFingerprints2.lean`
+
+The issue list's remaining targets, in order of how few mechanisms could plausibly touch each. Here a fingerprint is a
+mechanism whose ablation alone puts the statistic at its null, whatever every other constant is; mechanisms that only
+change its size are named beside it. Each claim was checked on the code path with a short run in `fingerprint_runs/`
+(development seed 0, or seeds 0 and 1, N 1500 unless stated).
+
+| target | verdict | mechanism(s) | theorems |
+|---|---|---|---|
+| SM_slope | **fingerprint: effort-state** (`STAMINA`) | sign and null: `STAMINA` alone; size: anything that moves the response curve (the known state, for one) | `stamina_slope_zero`, `stamina_slope_nonpos`, `stamina_slope_neg`, `slopeNum_centred`, `term_nonpos`, `floored_monotone`, `floor_step` |
+| P9_testing | **fingerprint: item memory** (the fact engine) | only the item-memory update rules; other mechanisms reach it only through the clock between the rounds and the final test | `arms_tie_of_same_update` |
+| S1_harvesters | several | help-seeking-gaming (the gaming and help gates) and goals-behaviour (the careless gate and the harvest logit) | `gate_product_strict`, `harvest_two_owners` |
+| G2_share_time | several | gaming time (help-seeking-gaming) and every other attempt's response time | `share_strict` |
+| MF_longgap_drop, MF_longgap_vs_short | several | discrimination (confusion once the component is no longer cued), item memory, component forgetting | `retr_antitone`, `memTerm_antitone`, `gap_change`, `confusion_lowers` |
+
+**SM_slope.** `world.test_score` draws each position's component, difficulty, effort noise and response noise
+independently, so the positions are exchangeable but for `tau − STAMINA (pos − mean pos) / 10`. With `STAMINA = 0` the
+expected slope is 0 for every other constant; with `STAMINA > 0` it is never positive, and it is negative when success
+rises strictly with effort. Run (seed 0, day 120, 20 sittings): base −.0110 (SE .0004); `STAMINA 0` +.0002 (.0004),
+and +.0002 to +.0005 with `GOAL_SCALE`, `USE_KNOWN` or `RG0` also set to their ablated values; with `STAMINA` on, `USE_KNOWN 0`
+gives −.0140, and `FAM_REC 0`, `MIS_PREV 0` and `RG0 −50` give −.011 (sizes move, the sign and the null do not). **Code and
+docstring disagree:** `patterns.stamina_stats` says position enters only as `ZETA × STAMINA`, but effort also reaches
+success through the disengaged-guess floor (`tau < −1.8`): with `ZETA 0` the slope is −.0031 (.0004), not 0
+(`floored_monotone`, `floor_step`). Both constants belong to effort-state, so the fingerprint stands.
+
+**P9_testing.** The harness reads only `fact_recall_p` and `fact_update_stability`; typing is not taught
+(`TAUGHT = (0, 1, 2, 3)`), so the five school days between the rounds and the final test touch no fact. Run (seed 0,
+N 300, day 330, each ablation's constants set only for the harness call, with the rng state the harness draws from
+held across its school days): every one of the 19 consolidate ablations gives .503 or .504 (the clock), against
+`no_item_memory` .220, half `FACT_G_STAB` .290 and `R_EFF 0` −.176. Without holding the rng, the ablations spread from
+.35 to .57: the school days consume a different number of draws, and the final test's draws then differ. That spread
+is harness noise, not a mechanism. No ablation in `consolidate.ABLATIONS` touches the fact engine, so the
+discrimination run could not single this target out; `no_item_memory` (or a fact-engine constant) is the ablation to run,
+with the harness's draws held or many seeds.
+
+**MF_longgap_drop.** Run (seeds 0 and 1, 360 school days; seed-to-seed spread about .02): base −.063, −.043; `KC_HALF`
+1e6 (`no_forgetting`) −.063, −.042; item memory off −.057, −.030; `NO_DECAY 1` −.055, −.030; `NO_DECAY` and item memory
+off −.069, −.028; those and `SIM_MAX 0` −.011, −.014. **Two disagreements with the target's tag
+(memory-forgetting):** the consolidate ablation `no_forgetting` sets `KC_HALF` only, and in the release base
+(`G9 = 5`) the labile part decays in `_g9_decay`, which `KC_HALF` does not reach; and with every decay off the drop
+remains, most of it from confusion with neighbouring components once the component is no longer the one being
+taught (`cued` in `world.attempt`).
+
+**Does not establish** the remaining targets on the list, which this batch did not attempt, nor whether the two
+fingerprints are estimable on a corpus.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the twenty files above |
+| `LearnerSimSupports/*.lean` | the twenty-one files above |
 | `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
-| `fingerprint_runs/` | the two short runs §20 reports: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 315 theorems and the spec's 90, and its checker (the base project's, reading this `Audit.lean`) |
+| `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 330 theorems and the spec's 90, and its checker (the base project's, reading this `Audit.lean`) |
 | `LearnerSimSpec.lean`, `LearnerSimSpec/*.lean`, `LearnerSimSpec/SPEC.json`, `LearnerSimSpec/README.md` | the spec of the code at version 1.1.0: five files, the manifest the drift guard reads (`tools/check_spec_drift.py`), and what it covers |
