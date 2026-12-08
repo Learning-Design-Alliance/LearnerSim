@@ -5,8 +5,35 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+Nothing yet.
+
+## 1.1.0 (to be tagged with research release learning-model-2026 1.1.0)
+
+V1.1, the version the research release *An Open, Bottom-Up Simulator of Learning* (learning-model-2026 1.1.0) reads:
+its tuned targets and known-answer battery are read on the 1.1.0 release base (D0063, D0064; record D0074).
+
+- Simulator commit: 650ff54dfa67c250977b18bcda8c8f59339015c1 (the tag goes on the merge of this section, whose model
+  code is the same).
+- Release base digest: `c6e49e9e1f3fa037` (`checks/reference/base.json`, checked by the fast tier's BASE check).
+- Fast tier reference: `checks/reference/release-base-n500-seed0.json`, SHA-256
+  3ece7e15370a2a6cd542460cce43144a8671339ab34f4c6f00a328284f52aea6; `checks/reference/base.json`, SHA-256
+  30a10f88dc7e0e9e9a659e438b418e9a7b66286a3eef9d8cdd591e36f705f323.
+- Target registry (`model/targets.yaml` and its parts): SHA-256 of the file listing
+  b72c183a550f14570a9a6b77a5a5460793d1edf074ea9df8dc2ab532ca78a731, as the release file records it.
+- Research release: learning-model-2026 1.1.0; its DOI is reserved when the release is published.
+- Known limitations of the 1.1.0 base, stated in the research release and in D0074 rather than repaired: forgetting
+  over gaps of six months or more is too fast for a taught course, while on a skill in review it is too slow after 60
+  days or more (MF_longgap_drop, outside its band; D0072); the known-answer battery's B2 (spacing at equal dose) and B8 (productive
+  failure) fail; and accuracy falls more from a one-day to a seven- or fourteen-day gap than four tutor corpora show.
+  The candidate repair `G9_CONS` and E3's learner level and day effect (E3-A12+RE) are off by default.
+
 ### Added
 
+- Consolidation rules for G9's memory (`G9_CONS`) and the two-trace switches they build on (`G9_TT`, `G9_DL`), all
+  off by default (#445). `G9_CONS` moves a share of each fall of the labile trace into the durable part with the
+  strength conserved; it is a candidate repair for the 1.1.0 base's long-gap forgetting and is under test. The default
+  path is byte-identical (the fast tier's IDENTITY exact); checks `checks/test_g9_cons.py`, `test_g9_config.py`,
+  `test_g9_dl.py`.
 - E3-A12+RE, a learner level and a day effect in E3's state filter, off by default (`estimator.run_filter(re=...)`,
   `set_re`, `re_claim`, `fit_re`, `RE_ARMS`). Each answer's linear predictor gains a static learner level u and an AR(1)
   day effect w; `"EB"` (mode `parallel`, empirical Bayes on E3's innovations, no feedback into E3; the arm E3-A12+RE
@@ -76,25 +103,7 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   READMEs), each with an `estimand_audit` block naming its reader and locator. No band, value or harness changed;
   `G2_heavy_ts` and `T2b_item_value_lrr` now have complete mappings, so their provisional flags are cleared, as the
   registry check requires. `P5_item_repeat` is left open: its registered source does not report the estimand.
-- The contributor kit (D0028): `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and pull request templates per kind and
-  per rung (`.github/`), `CODEOWNERS`, the open issue list generated from the registries (`tools/issue_list.py`,
-  `contributing/open-issues.md`), the study template (`experiments/`), the test-tier and compute guide and its runner
-  (`contributing/`), the steward kit (`steward/`), and this file and `VERSIONING.md`.
-- Three CI checks: a study's pre-registration is committed before its results (`tools/check_prereg.py`); a band,
-  target, fast target, plant or reference edit needs the `band-review` label (`tools/check_band_review.py`); the
-  figures the parameter files cite are reported against learning-wiki (`tools/check_wiki_refs.py`, report-only until
-  the reference field lands).
 
-- Two switches, off by default and byte-identical when off (`checks/test_v1_switches_identity.py`): carry-over of
-  past learning conditions (`COND_LEVEL`, `CARRY_KAPPA`, `CARRY_TAU`; D0036) and missed school days (`ABSENT_DAYS`;
-  D0037), each checked against the wrapper it was screened as (`checks/v1_switch_equivalence.py`). No model output
-  changed.
-- The test flights' scripts (`model/flights/`): flight 1's run and analysis, the re-flight's driver and scorer, the
-  floor rule version 3 that flight 2's scorer calls, and the scoring of flight 2's secondary rivals, copied from the
-  scripts that flew, with E3 read from `model/estimator.py` with the
-  forgetting term that flew (`flown_forgetting.py`). Flight 1 and the re-flight can be rerun from the KDD Cup 2010
-  files; `compare_aggregate.py` checks a rerun against the published aggregates. Flight 2's driver and scorer now find
-  these files (`layout.need`), and its pinned file lists name them. No model output changed.
 - Corrected and new statistic keys beside fourteen statistics that did not compute what their source measured (D0042):
   five behind switches that are off by default (`HARNESS_SUFIX`, `HARNESS_SU4R`, `HARNESS_A3`, `HARNESS_Z3CV`,
   `HARNESS_P10FIX`), and 18 report-only keys, among them `G2_share_time` (issue #374), `M1_prevail_ratio` and the C4G
@@ -224,17 +233,6 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   are remade on the new base (band review `model/reviews/2026-12-04-band-review-release-base-1-1-0.md`); the 1.0 forms
   stay reachable as `FORMS_OFF` in `checks/fast_tier.py`.
 
-- The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
-  `NAMECHECK_PATTERNS` (CI writes the repository secret of that name to a temporary file); CI fails without rules, a
-  local run without them checks the size limit only. The rules are unchanged.
-- The flights' E0, the prior-only arm of E3's model, is computed again as it flew in flight 1, the re-flight and flight
-  2's primary reading (`flight1_bridge06.run_e3`, `dry_flight.job_est`, `preflight2.run_e3` and the scorers' fill
-  lists). On synthetic answer logs the restored E0 equals the flown one bit for bit. Flight 2's secondaries leave out
-  the two rivals the release does not publish (`model/flights/README.md`).
-- Licences: text (the component records, documentation and the rest of the non-code files) is under CC BY 4.0
-  (`LICENSE-CC-BY-4.0`); code stays MIT.
-- The E3 smoke check is named by its role: `checks/estimator_smoke.py`, reading the current estimator from
-  `checks/state-estimator.yaml`. `checks/e3_smoke.py` still runs it, with the same output. No model output changed.
 - On-age bands for 39 existing target rows (D0044; band review `model/reviews/2026-12-04-band-review-existing-rows.md`,
   written from the sources by reviewers who saw no model value): bands move on 29 rows and `age_status` on 17, in the
   registry and in `targets.py`; M3_right_hub's sign band, which could not fail, becomes a magnitude band; clause texts
@@ -280,6 +278,10 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Fixed
 
+- Memory code under G9 (#445): a memory rival built on the one-store decay is refused at build with G9 on (it raised
+  at its first lesson); the two-trace chain's double count is recorded, with the conserving form to use; the
+  consolidation rules' kept share no longer rises with the gap or depends on how often a readout reads memory; and a
+  calendar day is always whole. Off-by-default paths only: the release base is unchanged.
 - The clone lab's frozen file list (`model/lab/clone_lab.py` DEFAULT_FILES) lacked `gap_carry.py`, which
   `patterns.py` has imported since D0072, so every targets and patterns job failed in a cloned lab
   (ModuleNotFoundError). It now also holds the other model modules its files import (`layout.py`, `targets_files.py`
@@ -304,3 +306,40 @@ V1, the version the research release *An Open, Bottom-Up Simulator of Learning* 
 - Target registry (`model/targets.yaml` and its parts): SHA-256 of the file listing
   3d59b6e963f07d8743049039f78cf24642566bc9c216309d4a6fde3bbc0c52cc, as the release file records it.
 - Research release: learning-model-2026 1.0.0, DOI [10.5281/zenodo.24693808](https://doi.org/10.5281/zenodo.24693808).
+
+### Included in 1.0.0 (listed under Unreleased when it was tagged)
+
+#### Added
+
+- The contributor kit (D0028): `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and pull request templates per kind and
+  per rung (`.github/`), `CODEOWNERS`, the open issue list generated from the registries (`tools/issue_list.py`,
+  `contributing/open-issues.md`), the study template (`experiments/`), the test-tier and compute guide and its runner
+  (`contributing/`), the steward kit (`steward/`), and this file and `VERSIONING.md`.
+- Three CI checks: a study's pre-registration is committed before its results (`tools/check_prereg.py`); a band,
+  target, fast target, plant or reference edit needs the `band-review` label (`tools/check_band_review.py`); the
+  figures the parameter files cite are reported against learning-wiki (`tools/check_wiki_refs.py`, report-only until
+  the reference field lands).
+- Two switches, off by default and byte-identical when off (`checks/test_v1_switches_identity.py`): carry-over of
+  past learning conditions (`COND_LEVEL`, `CARRY_KAPPA`, `CARRY_TAU`; D0036) and missed school days (`ABSENT_DAYS`;
+  D0037), each checked against the wrapper it was screened as (`checks/v1_switch_equivalence.py`). No model output
+  changed.
+- The test flights' scripts (`model/flights/`): flight 1's run and analysis, the re-flight's driver and scorer, the
+  floor rule version 3 that flight 2's scorer calls, and the scoring of flight 2's secondary rivals, copied from the
+  scripts that flew, with E3 read from `model/estimator.py` with the
+  forgetting term that flew (`flown_forgetting.py`). Flight 1 and the re-flight can be rerun from the KDD Cup 2010
+  files; `compare_aggregate.py` checks a rerun against the published aggregates. Flight 2's driver and scorer now find
+  these files (`layout.need`), and its pinned file lists name them. No model output changed.
+
+#### Changed
+
+- The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
+  `NAMECHECK_PATTERNS` (CI writes the repository secret of that name to a temporary file); CI fails without rules, a
+  local run without them checks the size limit only. The rules are unchanged.
+- The flights' E0, the prior-only arm of E3's model, is computed again as it flew in flight 1, the re-flight and flight
+  2's primary reading (`flight1_bridge06.run_e3`, `dry_flight.job_est`, `preflight2.run_e3` and the scorers' fill
+  lists). On synthetic answer logs the restored E0 equals the flown one bit for bit. Flight 2's secondaries leave out
+  the two rivals the release does not publish (`model/flights/README.md`).
+- Licences: text (the component records, documentation and the rest of the non-code files) is under CC BY 4.0
+  (`LICENSE-CC-BY-4.0`); code stays MIT.
+- The E3 smoke check is named by its role: `checks/estimator_smoke.py`, reading the current estimator from
+  `checks/state-estimator.yaml`. `checks/e3_smoke.py` still runs it, with the same output. No model output changed.

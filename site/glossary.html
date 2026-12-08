@@ -29,7 +29,7 @@
   <a class="home" href="index.html">LearnerSim</a>
   <a href="how-it-works.html">How it works</a>
   <a href="theory.html">Theory of learning</a>
-  <a href="status.html">Status</a>
+  <a href="progress.html">Progress</a>
   <a href="methods.html">Methods and results</a>
   <a href="glossary.html" aria-current="page">Glossary</a>
   <a href="explorer.html">Model explorer</a>
@@ -46,7 +46,7 @@
 <dt id="knowledge-component">Knowledge component</dt><dd>A unit of what is learned, such as one skill or a set of facts. Each simulated learner has a level on 48 of them, in six domains (subjects) of eight.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Four domains are taught (mathematics, science, verbal, history); two are used only to test transfer. Components in different domains overlap through shared membership, and their growth is coupled.</dd>
 <dt id="layer">Layer</dt><dd>The part of the learner a process model describes: what they know; what they believe and value; their state that day; their traits, home and growth; how they act; how they are observed; and the estimate of what they know.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Layers are a way of sorting the process models for readers; the model itself does not record them.</dd>
 <dt id="subsystem">Subsystem</dt><dd>A group of process models that work together to produce one kind of behavior and are tested together. Version 1 has ten.</dd>
-<dt id="setting">Setting</dt><dd>A number in the model, such as how fast memory fades. Some come from published research, some are fitted to findings, and some are the modelers' best judgment.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Each setting has one of four roles: sourced (a published value), fitted (calibrated to targets), judgment, or structural (it fixes the model's form or units). Version 1 has 583: 48 sourced, 63 fitted, 295 judgment and 177 structural.</dd>
+<dt id="setting">Setting</dt><dd>A number in the model, such as how fast memory fades. Some come from published research, some are fitted to findings, and some are the modelers' best judgment.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Each setting has one of four roles: sourced (a published value), fitted (calibrated to targets), judgment, or structural (it fixes the model's form or units). The <a href="progress.html#settings">Progress page</a> counts them by role.</dd>
 <dt id="base">Version 1 base</dt><dd>The model as version 1 releases it: its default settings and forms, the way it runs when nothing is changed.</dd>
 </dl></section>
 <section aria-labelledby="g-1"><h2 id="g-1">Judging the model</h2><dl class="glossary">
@@ -86,6 +86,9 @@
 <section aria-labelledby="g-4"><h2 id="g-4">Knowing what a learner knows</h2><dl class="glossary">
 <dt id="knowledge-tracing">Knowledge tracing</dt><dd>Estimating what a learner knows from their record of right and wrong answers, updating the estimate after each one.</dd>
 <dt id="e3">E3</dt><dd>LearnerSim's estimator of what a learner knows: its knowledge-tracing model. It reads only what a practice platform records, never the simulator's hidden state.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> A one-factor state per learner and knowledge component, a four-parameter logistic item model, an assumed-density filter, a discount of old evidence and a term for the drop after a break.</dd>
+<dt id="mastery-claim">Mastery claim</dt><dd>A statement that a learner has mastered a stated set of tasks, in a stated context, over a stated time horizon, issued when the estimator is sure enough.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> The claim names the tasks and their weights, the context, the horizon, a cut on the domain score and an issuing threshold τ; see <a href="methods.html#proofs">What is proved about mastery claims</a>.</dd>
+<dt id="posterior-mass">Posterior mass</dt><dd>The estimator's probability, after reading a learner's answers, that something is true of them, such as their domain score being at or above the cut.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> LearnerSim's estimator keeps a probability distribution over each learner's state; the mass of an event is the share of that distribution inside it.</dd>
+<dt id="claim-precision">Precision of a claim</dt><dd>Of the learners a claim was issued to, the share for whom it was true.</dd>
 <dt id="flight">Test flight</dt><dd>A prediction registered in advance and scored once on real data that no part of the model has been tuned to, named after an aircraft's test flights.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Its pipeline is rehearsed on spent data, its detection floors run, its code checksummed by an independent agent, and its outputs sealed until the scorer opens them once.</dd>
 <dt id="auc">AUC</dt><dd>A score for how well a model ranks answers: the chance that it gives a randomly chosen right answer a higher predicted chance than a randomly chosen wrong one. 0.5 is guessing; 1 is perfect.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> The area under the receiver operating characteristic curve (Hanley &amp; McNeil, 1982).</dd>
 <dt id="retention-t">T, the unpredicted drop after a break</dt><dd>How much worse learners did on their first answers after a break of a day or more than a model expected, compared with their answers within the same sitting. Zero means the model expected the drop correctly.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Below zero means the model expected learners to do better after the break than they did. Intervals resample learners.</dd>
@@ -94,7 +97,7 @@
 <dt id="irt">IRT (item response theory)</dt><dd>A standard testing model that predicts each answer from a learner's fixed ability and the item's difficulty.</dd>
 </dl></section>
 <section aria-labelledby="g-5"><h2 id="g-5">How certain a part is</h2><dl class="glossary">
-<dt id="certainty-level">Certainty level</dt><dd>How far a process model has been checked, on a ladder from stated with a source, through rivals named, code checked, settings fitted and told apart from rivals, to tested on new data and on a second dataset. Each level needs the ones below it.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Version 1 calls the levels rungs: none, C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, C5 tested, C6 robust. See the <a href="status.html">status page</a>.</dd>
+<dt id="certainty-level">Certainty level</dt><dd>How far a process model has been checked, on a ladder from stated with a source, through rivals named, code checked, settings fitted and told apart from rivals, to tested on new data and on a second dataset. Each level needs the ones below it.</dd><dd class="tech"><span class="tag">For researchers and engineers</span> Version 1 calls the levels rungs: none, C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, C5 tested, C6 robust. See the <a href="progress.html#process-models">Progress page</a>.</dd>
 </dl></section>
 </main>
 <footer class="site">
@@ -102,8 +105,10 @@
     <a href="https://github.com/Learning-Design-Alliance/LearnerSim">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
     are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
   <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
-    (Porcaro, 2026). Every number on these pages is copied from that release. Where this site and the release differ,
-    the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
+    (Porcaro, 2026). Every number on these pages is copied from that release, except on the
+    <a href="progress.html">Progress</a> page, whose figures are dated and move on between releases, and on the
+    brief <a href="all-components.html">When every part must be passed</a>, which names its own sources. Where this site
+    and the release differ, the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
 </footer>
 </div>
 </body>
