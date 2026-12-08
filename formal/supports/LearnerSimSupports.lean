@@ -8,3 +8,11 @@ import LearnerSimSupports.SequentialIssuance
 import LearnerSimSupports.MultipleClaims
 import LearnerSimSupports.MasteryClaimTransfer
 import LearnerSimSupports.ConjunctiveCompetency
+import LearnerSimSupports.MemoryM1
+import LearnerSimSupports.MemoryReach
+import LearnerSimSupports.RivalPairs
+import LearnerSimSupports.RivalsRound2
+import LearnerSimSupports.TacitPolymotive
+import LearnerSimSupports.UncertaintyFaith
+import LearnerSimSupports.ParentClaims
+import LearnerSimSupports.DissonanceBelonging

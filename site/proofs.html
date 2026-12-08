@@ -20,6 +20,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script src="assets/site.js"></script>
 </head>
 <body>
@@ -54,7 +57,7 @@
   <li><a href="#supporting">What the supporting results add</a></li>
   <li><a href="#conjunctive">When every part must be passed</a></li>
   <li><a href="#audit">Where each condition comes from</a></li>
-  <li><a href="#memory">The memory proofs (in review)</a></li>
+  <li><a href="#memory">The memory proofs</a></li>
   <li><a href="#limits">What the proofs do not show</a></li>
   <li><a href="#lean">For researchers: the Lean names</a></li>
 </ul>
@@ -169,13 +172,11 @@
 </section>
 
 <section aria-labelledby="memory">
-<p class="eyebrow">In review</p>
+<p class="eyebrow">Memory</p>
 <h2 id="memory">The memory proofs</h2>
 <p class="plain">Memory is the weakest part of the model: it predicts much smaller benefits from
-  <a class="term" href="glossary.html#spacing">spacing</a> than research shows, and its forgetting over long gaps is off. A further set of proofs, about
-  the model's forgetting, is in review in
-  <a href="https://github.com/Learning-Design-Alliance/LearnerSim/pull/450">pull request #450</a> and not yet part of
-  the main code. In plain words, it shows three things.</p>
+  <a class="term" href="glossary.html#spacing">spacing</a> than research shows, and its forgetting over long gaps is off. A set of proofs about the
+  model's forgetting shows three things, in plain words.</p>
 <div class="cards uses">
   <div class="card"><h3>One loss path</h3><p>Any single memory setting that makes learners forget more over a long
     gap also makes them lose more over the summer. Only a change of two settings together can pull the two apart, and
@@ -225,7 +226,7 @@
   <code>MasteryClaimTransfer.scoped_mastery_claim_transfer</code> (P6), <code>MultipleClaims</code> (all true with
   probability ≥ 1 − k(1 − τ)), <code>ClaimImplication</code>, <code>ReviewBand</code> (P3),
   <code>DomainMonotone</code> (P2) and <code>ConjunctiveCompetency</code> (<code>conj_precision</code>,
-  <code>independent_more_components_hurt</code>, <code>majority_strict</code>). The memory proofs in review are
+  <code>independent_more_components_hurt</code>, <code>majority_strict</code>). The memory proofs are
   <code>MemoryM1</code> (<code>one_loss_path</code>) and <code>MemoryReach</code> (<code>labile_cone</code>,
   <code>one_labile_cannot_set_both</code>).</p>
 <p>Both packages build in continuous integration with warnings as errors, and an axiom audit admits only Lean's
