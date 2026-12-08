@@ -195,3 +195,8 @@ import LearnerSimSupports
 #print axioms ParentClaims.shared_observation_overcounts
 #print axioms ParentClaims.conj_le_each
 #print axioms ParentClaims.compensatory_variance_floor
+#print axioms ParentClaims.integration_caps
+#print axioms ParentClaims.integration_floor
+#print axioms ParentClaims.pair_term_zero_alone
+#print axioms ParentClaims.pair_supermodular
+#print axioms ParentClaims.additive_cannot_interact

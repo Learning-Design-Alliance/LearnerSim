@@ -75,4 +75,42 @@ theorem compensatory_variance_floor {ι : Type*} [Fintype ι] (w v : ι → ℝ)
     w j ^ 2 * v j ≤ ∑ i, w i ^ 2 * v i :=
   Finset.single_le_sum (fun i _ => mul_nonneg (sq_nonneg (w i)) (hv i)) (Finset.mem_univ j)
 
+/-! The parent's own whole-task (integration) component and pair interactions. -/
+
+/-- C5: a conjunctive parent that also requires an integration component `I` (measured only by whole tasks)
+is at most `I`'s probability, whatever the children's evidence. -/
+theorem integration_caps {Ω ι : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (I : Set Ω) (A : ι → Set Ω) :
+    μ (I ∩ ⋂ i, A i) ≤ μ I :=
+  measure_mono Set.inter_subset_left
+
+/-- C5: a compensatory parent keeps the integration component's share `w₀² v₀` of variance. -/
+theorem integration_floor {ι : Type*} [Fintype ι] (w v : Option ι → ℝ) (hv : ∀ i, 0 ≤ v i) :
+    w none ^ 2 * v none ≤ ∑ i, w i ^ 2 * v i :=
+  compensatory_variance_floor w v hv none
+
+/-- C6: a pair interaction term gives nothing while one child is at zero. -/
+theorem pair_term_zero_alone {I x : ℝ} (hx : 0 ≤ x) : I * min x 0 = 0 := by
+  rw [min_eq_right hx, mul_zero]
+
+/-- C6: with a positive pair interaction, the joint gain exceeds the sum of the gains alone. -/
+theorem pair_supermodular {w1 w2 I x y : ℝ} (hI : 0 < I) (hx : 0 < x) (hy : 0 < y) :
+    (w1 * x + w2 * 0 + I * min x 0) + (w1 * 0 + w2 * y + I * min 0 y)
+      < (w1 * x + w2 * y + I * min x y) + (w1 * 0 + w2 * 0 + I * min 0 0) := by
+  rw [min_eq_right hx.le, min_eq_left hy.le, min_self]
+  have := mul_pos hI (lt_min hx hy)
+  linarith
+
+/-- C6: no rule additive in the children (as the summing rule is) reproduces a positive pair interaction. -/
+theorem additive_cannot_interact {w1 w2 I : ℝ} (hI : 0 < I) :
+    ¬ ∃ a b c : ℝ, ∀ x y : ℝ, a * x + b * y + c = w1 * x + w2 * y + I * min x y := by
+  rintro ⟨a, b, c, h⟩
+  have h11 := h 1 1
+  have h10 := h 1 0
+  have h01 := h 0 1
+  have h00 := h 0 0
+  rw [min_self] at h11 h00
+  rw [min_eq_right (zero_le_one : (0:ℝ) ≤ 1)] at h10
+  rw [min_eq_left (zero_le_one : (0:ℝ) ≤ 1)] at h01
+  linarith
+
 end ParentClaims

@@ -432,6 +432,13 @@ path weights sum past 1 (`shared_observation_overcounts`).
 (`conj_le_each`; the lower bound `1 − Σ (1 − p i)` is in §10, `ConjunctiveCompetency`), so an unobserved required child
 caps it. A compensatory parent's variance keeps each child's share `w j ^ 2 v j` (`compensatory_variance_floor`).
 
+**The parent's own whole-task component and pair interactions.** A conjunctive parent that also requires an
+integration component, measured only by whole tasks, is at most that component's probability whatever the children's
+evidence (`integration_caps`), and a compensatory parent keeps its share of variance (`integration_floor`). A pair
+interaction `I · min (x, y)` gives nothing while either child is at zero (`pair_term_zero_alone`), its joint gain exceeds
+the sum of the gains alone (`pair_supermodular`), and no rule additive in the children reproduces it
+(`additive_cannot_interact`).
+
 **Does not establish** which meaning each edge carries, or how often the two rules disagree on real maps; those are
 recovery-test and data questions.
 
@@ -441,4 +448,4 @@ recovery-test and data questions.
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
 | `LearnerSimSupports/*.lean` | the sixteen files above |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 193 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 198 theorems, and its checker (the base project's, reading this `Audit.lean`) |
