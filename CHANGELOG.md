@@ -5,6 +5,11 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- E3's `decay_read` (decaying the evidence to the answer's time before the forecast) stated and tested, no model output
+  change: with one component the decayed predictive mean equals the lazy one at zero gap and is never above it when the
+  evidence sits at or above the prior mean (`E3.predictive_mean_decay_one`, `predictive_mean_decay_le`, `mk_one`;
+  property test `test_e3_decay_read_forecast`). Held-out answers did not decide between the reads (better on KDD Cup
+  Bridge to Algebra 2006-07, worse on ASSISTments 2017), so the default stays lazy.
 - `formal/supports/LearnerSimSpec/`, the Lean spec of the code at version 1.1.0 (no model output changes). Memory and
   forgetting, the practice gain, the observation model, the school day's call structure and E3's state update are
   Lean definitions with symbolic constants, 90 theorems proved of them (bounds, signs, fixed points, the call

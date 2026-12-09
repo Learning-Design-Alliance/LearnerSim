@@ -434,11 +434,62 @@ def test_e3_filter_lazy_read(row, shift_days):
     assert p1 != p2
 
 
+def _one_learner(m, items, ys, gap_days, law):
+    """One learner, one component: answers `items` at one time, then a last answer `gap_days` later. Returns the last
+    answer's (m, v, P) under the lazy read and under decay_read, and the evidence (q, s) the earlier answers left."""
+    E.set_forgetting(law)
+    n = len(items)
+    t = np.r_[np.full(n - 1, 40 * E.DAY), 40 * E.DAY + gap_days * E.DAY]
+    ob = E.Obs(np.zeros(n, np.int64), np.asarray(items, np.int64), np.zeros(n, np.int64), np.asarray(ys, float), t,
+               np.zeros(n, bool), np.zeros(n, np.int8))
+    at = E.Att(ob)
+    out = {}
+    for arm, dr in (("lazy", False), ("read", True)):
+        o = E.run_filter(at, m, adf=True, decay_read=dr)
+        out[arm] = (float(o["m"][-1]), float(o["v"][-1]), float(o["P"][-1]))
+    h = E.run_filter(E.Att(ob.subset(np.arange(n - 1))), m, adf=True, decay_read=False)["hist"]
+    out["q"], out["s"] = float(h["q"][-1]), float(h["s"][-1])
+    E.set_forgetting(None)
+    return out
+
+
+@settings(SET, max_examples=80)
+@given(mu=st.floats(-1.5, 0.5), w=st.floats(0.3, 1.5), d=st.floats(0.1, 1.0),
+       its=st.lists(st.tuples(st.floats(0.3, 2.5), st.floats(-2.5, 2.5), st.floats(0, 0.3), st.floats(0.85, 1.0)),
+                    min_size=2, max_size=2),
+       pre=st.lists(st.tuples(st.integers(0, 1), st.sampled_from((0, 1, 1))), min_size=1, max_size=6),
+       gap=st.floats(0.0, 200.0), law=st.sampled_from(("actr", "pow", "exp")))
+def test_e3_decay_read_forecast(mu, w, d, its, pre, gap, law):
+    """E3.predictive_mean_decay_one and predictive_mean_decay_le on `run_filter`, one component: decaying the evidence
+    to the answer's time before the read (decay_read) leaves the forecast unchanged at a zero gap, and after a gap
+    never raises it when the evidence lies at or above the prior (e = s - mu q >= 0): the predictive mean does not
+    rise, and P does not rise while the decayed mean plus the practice term is at or above the item's difficulty
+    (below it the wider variance can lift P). With e < 0 the decayed forecast rises toward the prior; not asserted."""
+    its = [(a, b, c, max(dd, c + 0.05)) for a, b, c, dd in its]
+    prior = GS.Prior("dense", np.array([mu]), np.array([d]), W=np.array([[w]]), name="test")
+    m = E.Model(K=1, a=np.array([x[0] for x in its]), b=np.array([x[1] for x in its]),
+                c=np.array([x[2] for x in its]), d=np.array([x[3] for x in its]), beta=0.15, prior=prior,
+                a_ref=np.ones(1), b_ref=np.zeros(1), c_cr=0.02, d_cr=0.97)
+    m.meta.pop("gap", None)
+    m.meta.pop("re", None)
+    items, ys = [p[0] for p in pre] + [1], [p[1] for p in pre] + [1]
+    o0 = _one_learner(m, items, ys, 0.0, law)
+    assert o0["lazy"] == o0["read"]
+    o = _one_learner(m, items, ys, gap, law)
+    if o["s"] - mu * o["q"] < 0:
+        return
+    (ml, _, pl), (mr, _, pr) = o["lazy"], o["read"]
+    assert mr <= ml + 1e-12
+    if mr + m.beta * math.log(1 + len(pre)) >= m.b[1]:
+        assert pr <= pl + 1e-12
+
+
 TESTS = [test_decay_split_above_floor, test_decay_bounds, test_ret_bounds_and_antitone,
          test_space_first_retrieval_only, test_practice_memory_path, test_practice_gain_bounds,
          test_observation_functions, test_answer_chance_bounds, test_correction_never_switches_on,
          test_school_day_effort_once, test_helplessness_reaches_effort_next_day, test_e3_step,
-         test_e3_filter_lazy_read]
+         test_e3_filter_lazy_read,
+         test_e3_decay_read_forecast]
 
 
 def main() -> int:

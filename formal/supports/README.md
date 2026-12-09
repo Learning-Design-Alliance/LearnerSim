@@ -34,7 +34,7 @@ CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 461 th
 
 The package also builds `LearnerSimSpec`, the spec of the simulator's code at version 1.1.0 (its definitions name
 the code they specify and are tied to it by hash and by property tests; `LearnerSimSpec/README.md`). `Audit.lean`
-audits its 90 theorems too, 420 in all.
+audits its 93 theorems too, 554 in all.
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
 
