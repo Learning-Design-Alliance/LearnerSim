@@ -5,6 +5,11 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- The post-error target (#458) is registered as two targets before any value is read
+  (`experiments/post-error-split`): misconception-trap items, where the current form allows a positive gap
+  (`correct_error`), and other items in cued practice, where it allows at most zero. Uncued items are left out: a
+  confusion trains discrimination more than a correct choice, so the gap there has no fixed sign. Neither target is
+  answerable on data held or open (no corpus tags misconception-trap items). No model output changes.
 - E3's `decay_read` (decaying the evidence to the answer's time before the forecast) stated and tested, no model output
   change: with one component the decayed predictive mean equals the lazy one at zero gap and is never above it when the
   evidence sits at or above the prior mean (`E3.predictive_mean_decay_one`, `predictive_mean_decay_le`, `mk_one`;
