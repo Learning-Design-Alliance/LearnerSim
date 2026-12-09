@@ -5,7 +5,16 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
-Nothing yet.
+- `formal/supports/LearnerSimSpec/`, the Lean spec of the code at version 1.1.0 (no model output changes). Memory and
+  forgetting, the practice gain, the observation model, the school day's call structure and E3's state update are
+  Lean definitions with symbolic constants, 90 theorems proved of them (bounds, signs, fixed points, the call
+  structure), existing `formal/supports` results restated against them. Each definition names the functions it
+  specifies with their source hashes (`SPEC.json`); `tools/check_spec_drift.py` fails when one changes and its spec is
+  neither updated nor marked unchanged with a reason, and `checks/test_spec_properties.py` tests the invariants on the
+  real code path (both in CI's `spec` job). Findings: the post-error change within a sitting is not signed (a
+  misconception correction can switch the fragment off), which corrects the within-sitting reading of
+  `RivalBacklog.postErrorShift`; splitting a gap into several `decay_to` calls keeps more where the labile fall crosses
+  the floor; E3 predicts an answer from evidence not decayed to its time.
 
 ## 1.1.0 (tagged v1.1.0, with research release learning-model-2026 1.1.0)
 

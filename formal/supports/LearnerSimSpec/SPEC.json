@@ -1,0 +1,624 @@
+{
+ "spec_version": "1.1.0",
+ "about": "The Lean specification of LearnerSim's code at version 1.1.0 (tag v1.1.0; its simulator_commit below), checked by tools/check_spec_drift.py. Each definition names the functions it specifies; hashes are SHA-256 of each function's source (all module-level definitions of the name, in file order). The switches are the module defaults the transcribed branches assume. Hashes are of main at the time the spec was written; the functions' release-base behaviour is 1.1.0's (see README.md, 'Since the tag').",
+ "simulator_commit": "650ff54dfa67c250977b18bcda8c8f59339015c1",
+ "lean": {
+  "package": "formal/supports",
+  "library": "LearnerSimSpec"
+ },
+ "definitions": [
+  {
+   "lean": "LearnerSimSpec.Memory.ret",
+   "file": "model/world.py",
+   "functions": [
+    "_g9_m1_ret"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_ret_bounds_and_antitone"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.setRet",
+   "file": "model/world.py",
+   "functions": [
+    "_g9_set_ret"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_decay_bounds"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.g9Decay",
+   "file": "model/world.py",
+   "functions": [
+    "_g9_decay"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_decay_split_above_floor",
+    "checks/test_spec_properties.py::test_decay_bounds"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.factor",
+   "file": "model/world.py",
+   "functions": [
+    "dur_kept",
+    "decay_to"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_decay_split_above_floor"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.floorOf",
+   "file": "model/world.py",
+   "functions": [
+    "decay_to"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_decay_split_above_floor"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.compStep",
+   "file": "model/world.py",
+   "functions": [
+    "decay_to"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_decay_split_above_floor",
+    "checks/test_spec_properties.py::test_decay_bounds"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.famStep",
+   "file": "model/world.py",
+   "functions": [
+    "decay_to"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_decay_split_above_floor"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.decayTo",
+   "file": "model/world.py",
+   "functions": [
+    "decay_to",
+    "_g9_decay",
+    "school_day"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_decay_split_above_floor",
+    "checks/test_spec_properties.py::test_decay_bounds",
+    "checks/test_spec_properties.py::test_school_day_calls"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.newS",
+   "file": "model/world.py",
+   "functions": [
+    "_g9_m1_event"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_practice_memory_path"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.event",
+   "file": "model/world.py",
+   "functions": [
+    "_g9_event",
+    "_g9_m1_event",
+    "_g9_set_ret"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_practice_memory_path"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.g9Add",
+   "file": "model/world.py",
+   "functions": [
+    "_g9_add"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_practice_memory_path"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.spaceMult",
+   "file": "model/world.py",
+   "functions": [
+    "space"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_space_first_retrieval_only"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.space",
+   "file": "model/world.py",
+   "functions": [
+    "space"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_space_first_retrieval_only"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.practice",
+   "file": "model/world.py",
+   "functions": [
+    "attempt",
+    "_mem_wrap",
+    "space",
+    "_g9_event",
+    "_g9_add",
+    "_g9_tick"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_practice_memory_path",
+    "checks/test_spec_properties.py::test_space_first_retrieval_only"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Practice.effortBonus",
+   "file": "model/world.py",
+   "functions": [
+    "attempt"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_practice_gain_bounds"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Practice.retrieved",
+   "file": "model/world.py",
+   "functions": [
+    "attempt"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_practice_gain_bounds"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Practice.gen",
+   "file": "model/world.py",
+   "functions": [
+    "attempt"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_practice_gain_bounds"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Practice.gain",
+   "file": "model/world.py",
+   "functions": [
+    "attempt",
+    "_r188_no_halving",
+    "rate"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_practice_gain_bounds"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Practice.step",
+   "file": "model/world.py",
+   "functions": [
+    "attempt"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_practice_gain_bounds"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Observation.ability",
+   "file": "model/world.py",
+   "functions": [
+    "ability"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_observation_functions"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Observation.known",
+   "file": "model/world.py",
+   "functions": [
+    "known",
+    "auto_at"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_observation_functions"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Observation.respond",
+   "file": "model/world.py",
+   "functions": [
+    "respond"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_observation_functions"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Observation.eta",
+   "file": "model/world.py",
+   "functions": [
+    "attempt",
+    "item_eta",
+    "item_eta_v",
+    "d2_eta",
+    "v8e4_es"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_answer_chance_bounds"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Observation.q",
+   "file": "model/world.py",
+   "functions": [
+    "attempt",
+    "logistic_resp"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_answer_chance_bounds"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Observation.observed",
+   "file": "model/response.py",
+   "functions": [
+    "observed",
+    "chance"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_observation_functions"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Observation.fires",
+   "file": "model/world.py",
+   "functions": [
+    "fires",
+    "readout"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_correction_never_switches_on"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Observation.correctChance",
+   "file": "model/world.py",
+   "functions": [
+    "attempt",
+    "readout"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_correction_never_switches_on"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Observation.misAfter",
+   "file": "model/world.py",
+   "functions": [
+    "correct_error",
+    "mis_set"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_correction_never_switches_on"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Observation.scAfter",
+   "file": "model/world.py",
+   "functions": [
+    "correct_error"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_correction_never_switches_on"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.SchoolDay.slots",
+   "file": "model/world.py",
+   "functions": [
+    "school_day",
+    "attempt",
+    "quit_chance"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_school_day_effort_once"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.SchoolDay.domainDay",
+   "file": "model/world.py",
+   "functions": [
+    "school_day",
+    "effort"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_school_day_effort_once"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.SchoolDay.helpless",
+   "file": "model/world.py",
+   "functions": [
+    "school_day",
+    "attribute",
+    "effort"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_helplessness_reaches_effort_next_day"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.kappa",
+   "file": "model/e3_core.py",
+   "functions": [
+    "step"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_step"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.Lg",
+   "file": "model/e3_core.py",
+   "functions": [
+    "step"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_step"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.P",
+   "file": "model/e3_core.py",
+   "functions": [
+    "step"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_step"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.dPdS",
+   "file": "model/e3_core.py",
+   "functions": [
+    "step"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_step"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.d2P",
+   "file": "model/e3_core.py",
+   "functions": [
+    "step"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_step"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.gO",
+   "file": "model/e3_core.py",
+   "functions": [
+    "step"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_step"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.JoRaw",
+   "file": "model/e3_core.py",
+   "functions": [
+    "step"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_step"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.vv",
+   "file": "model/e3_core.py",
+   "functions": [
+    "step"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_step"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.Jo",
+   "file": "model/e3_core.py",
+   "functions": [
+    "step"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_step"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.J",
+   "file": "model/e3_core.py",
+   "functions": [
+    "step"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_step"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.g",
+   "file": "model/e3_core.py",
+   "functions": [
+    "step"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_step"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.mk",
+   "file": "model/estimator.py",
+   "functions": [
+    "run_filter"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_filter_lazy_read"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.vk",
+   "file": "model/estimator.py",
+   "functions": [
+    "run_filter"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_filter_lazy_read"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.vg",
+   "file": "model/estimator.py",
+   "functions": [
+    "run_filter"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_filter_lazy_read"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.update",
+   "file": "model/estimator.py",
+   "functions": [
+    "run_filter"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_filter_lazy_read"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.E3.filterStep",
+   "file": "model/estimator.py",
+   "functions": [
+    "run_filter"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_filter_lazy_read"
+   ]
+  }
+ ],
+ "hashes": {
+  "model/world.py": {
+   "_g9_m1_ret": "dc83f05e5ff670acd2f349df11d134e9cbb7a67dd845217c8aa75b0baee0b6f1",
+   "_g9_set_ret": "de55b0776145d6185c1a45fd9d307219d3ab44eae2ed08371ffd5a847fa6a116",
+   "_g9_decay": "0f98f4e7dded6bb149ee03a6a92699ed9ef8656e4e7aed636e102bf37d5df684",
+   "dur_kept": "6b3ad62157f160197a2aa7cb835c2743fabf0f9debcf06b83fd0738c7d5dd95a",
+   "decay_to": "11aa7b1035e880ebd05fa7ad3fa72fc18eca948a61562a52e1310655515c8378",
+   "school_day": "68c3aaf4120f2a78a20e0d15b79f8ae5d518f498790a6b0b28228f11fef13f16",
+   "_g9_m1_event": "6c9a414f1b67e0b1d662e8b305136a969bfc96ebb56afcd0371ee826746e7a29",
+   "_g9_event": "b5138729463de29b547f9e5b32eda018642604c6b2c2d72f4e92a06dcd3d0ba8",
+   "_g9_add": "6a6dd89132b3eff1fc89176333871625ee6f9a32dbaf8cfcfa2d72ab85f04c1f",
+   "space": "f169cf98ce7f8b6e8d86e74913d2de6c55df1240c9ce3ff758d967a7b0bf0417",
+   "attempt": "c28cc7f2794fa500442f0881d0b81c29b542ec3f9a9617c15b902b9c555678bf",
+   "_mem_wrap": "b31f0c0cb4d41390d1ce83728da01ca20181017887273b567ff5affa91c86a08",
+   "_g9_tick": "21772e6cff1688984de374c61e90e41484036e4fa56413664ff181e98664908a",
+   "_r188_no_halving": "822ea49cf7c71912660295984c854cdce34e811012aaebb81d087d8391617797",
+   "rate": "2d86894897f1df24e4dffa99ba64c69523d2b2d0ba1ff81e0e5658ee32286209",
+   "ability": "7aa2c564bb1b86ab6d0d246b01705ea9fd18e6e9831c685bbdc38c5d72b1bbfa",
+   "known": "9de5c1f95258810ef174371a5234a47621bfe127fc186ab42f6e855fd5908e3b",
+   "auto_at": "a04025054b39e3dd9bc25d006a628fab5954384c40402356f06275bce343c40e",
+   "respond": "a3fa260b4e452fd702a758974c44d201d51e21b7f8d9666c76ea09146fb19676",
+   "item_eta": "6a9ebb2fc7a729c26455b89fac34261240d2b91baf1fd103d0abdac1cef6a151",
+   "item_eta_v": "efe1bdc6ef2fa2a85a5c2f6b2d9d71c3bd7fe5a56c76c1694b80631e15e7459d",
+   "d2_eta": "0c737189c894c484a68527d593ae88fe719ef2debc1390cbd86b41b3f490eee8",
+   "v8e4_es": "3fd3e210ccae002cf88b01abaee8b56ee05acb4c92ee59a46ba44a3381cadd2c",
+   "logistic_resp": "009868c018f89a5373977ded8cbcd2423a2277f90536a396e0e5f46e0ec8fac2",
+   "fires": "62891ab456d3e0e1d8444ced8c24b5233028509e51fbc011ae4f081263896c3d",
+   "readout": "875c12604a69dc1f668505c2c31960a5517a1358b067bfe808fe981616fef11e",
+   "correct_error": "d0dd0dccb164da434d96fddbfcb704da020fcd65d16114c6abdb296cdb8a3ec9",
+   "mis_set": "a1208f7e4c6207f26e12e82dce6e00616b7a2abbf6ff51df0defa510970dec42",
+   "quit_chance": "02d750a6069ebe74e4374af33284a1aeaa901fb7054df028f158b1abd1e51db2",
+   "effort": "7a45091f4c0f120d8d7b4f7651fa65e9b4136e87dc5afac4759c90b693034e83",
+   "attribute": "9d47054ccdb594a3193bce2b3879b52435bcb81e3828ff953dd267dd8f0088a4"
+  },
+  "model/response.py": {
+   "observed": "35cbf3cdc221fb775b2b4a1ac1fa350d67f59e3b02a1faf85629fde4b6ea403b",
+   "chance": "50e92c6820a567b35141c62efe9aab68719f22a78b330ddae415a727f09c0d2c"
+  },
+  "model/e3_core.py": {
+   "step": "818d00d0c629d94d1c293d1f1947cef9410f8977220eaee4e11ce66a527d9032"
+  },
+  "model/estimator.py": {
+   "run_filter": "4812d49bf61de49b889d1a400f97a510b49d3aa1b69123f6947c95cb3ab8d45e"
+  }
+ },
+ "switches": {
+  "model/world.py": {
+   "G9": 5,
+   "G9_GFIX": 1,
+   "G9_TT": 0,
+   "G9_DL": 0,
+   "G9_CONS": 0,
+   "DUR_FORM": 0,
+   "R30_LAB_DAYS": 0.0,
+   "R30_FLOOR_GAIN": 0,
+   "R30_RET_HALF": 0.0,
+   "NO_DECAY": 0,
+   "SUMMER_USE": 0,
+   "SPACE_RULE": "v7h",
+   "M1S": 0,
+   "M1F": 0,
+   "XFER": 0,
+   "R188_RED": 2,
+   "R188_NOHALF": 1,
+   "R188_GAIN": 0,
+   "R188_MOT": 0,
+   "R55_WE": 0,
+   "SLOPE_HET": 0,
+   "KT_FAIL_CREDIT": -1.0,
+   "REC_LEARN": -1.0,
+   "GUESS_NO_RETRIEVAL": 1,
+   "COPY_NO_RETRIEVAL": 1,
+   "RESP_PERSIST": 0,
+   "OBS_2PL": 0,
+   "ATT_ETA0_OBS": 0,
+   "IL_D2": 1,
+   "GAP_DROP": 0,
+   "GAP_DROP_OBS": 0,
+   "WD_SHORT": 0,
+   "FRAG": 0,
+   "ELIM_NO_CORRECT": 1,
+   "ABL_MIS": 0,
+   "SIT_SCHED": 0,
+   "SIT_MASS": 0,
+   "ABSENT_DAYS": 0,
+   "SPARSE_ITEMS": 0,
+   "R18_FB": false,
+   "STATE_HL_SHORT": 0.0,
+   "HELP_OK_SPLIT": 0,
+   "R231": 0
+  },
+  "model/e3_core.py": {
+   "GRADE_EPS0": 0.0,
+   "GRADE_EPS1": 0.0,
+   "GRADE_VAR": 0.0,
+   "GRADE_FLOOR": 0.0,
+   "GRADE_CEIL": 1.0,
+   "GRADE_LIK": "off"
+  }
+ },
+ "unchanged": []
+}
