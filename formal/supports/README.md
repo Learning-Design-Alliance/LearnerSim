@@ -29,8 +29,12 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 339 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 432 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+
+The package also builds `LearnerSimSpec`, the spec of the simulator's code at version 1.1.0 (its definitions name
+the code they specify and are tied to it by hash and by property tests; `LearnerSimSpec/README.md`). `Audit.lean`
+audits its 90 theorems too, 420 in all.
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
 
@@ -560,6 +564,11 @@ are never negative (`noContrast_crossPath_nonneg`, `noContrast_ratio_nonneg`). A
   effort attributions' relief outweighs ability attributions' helplessness and the smaller gain
   (`postError_shift_nonneg_iff`, `postError_either_sign`). Within a sitting effort is fixed for the day, so the next
   answer reads only the smaller gain and the change is `≤ 0`: there its sign separates post-error-adjustment.
+  **Correction (the spec of 1.1.0, `LearnerSimSpec/README.md`):** that within-sitting reading misses a channel. The
+  `attempt` that records a misconception error on a trap item also calls `correct_error`, which can switch the
+  fragment off for the rest of the sitting, so the next trap answer can be more likely right after the error than
+  after a success (`LearnerSimSpec.SchoolDay.postError_within_sitting_positive`). Within a sitting the change is not
+  signed either; only the effort part of the reading stands (`LearnerSimSpec.SchoolDay.taus_fixed`).
 
 **A design variable the current form does not read** ties at equal values of the current form's own inputs
 (`incumbent_ignores_design`).
@@ -688,8 +697,56 @@ taught (`cued` in `world.attempt`).
 
 **Does not establish** the remaining targets on the list, which this batch did not attempt, nor whether the two
 fingerprints are estimable on a corpus.
+## 22. Open proofs of 8 December: signs, MF's offset, age windows, four rivals, constant ranges — `OpenProofsSigns.lean`, `OpenProofsCL.lean`, `OpenProofsLD.lean`, `OpenProofsRanges.lean`
 
-## 22. Target fingerprints, third batch: arm contrasts — `TargetFingerprints3.lean`
+Each result models the code's call structure and timing, quotes the line each assumption rests on (in the theorem
+docstrings), and is checked against the real code by a Hypothesis test or a short run (`tests/test_open_proofs_*.py`;
+`OMP_NUM_THREADS=1 python3 -m pytest formal/supports/tests -q`; Z3 for the box arithmetic in
+`tests/z3_constant_ranges.py`).
+
+**The sign through the answer (C).** `p_of` reads theta in the logit (through `ability`) and in `known(θ / L)`. The
+answer chance's derivative in theta is `kn' (1 − SLIP − q) + (1 − kn) q'` (`answer_hasDerivAt`), negative exactly where
+`1.6 q (1 − q) < KN_K kn f (q − (1 − SLIP))` (`deriv_neg_iff`); a rise in theta can lower the answer by at most
+`SLIP Δkn` (`respond_fall_le`). In a year of the real code, most of MF's after-gap answers sit above `1 − SLIP` and a
+large share of them (and of the second answers after a gap) have a negative derivative, but the pooled rate for a
+proportional or an additive rise in theta is positive (`pooled_hasDerivAt`; `test_after_gap_sign_is_mixed_but_mean_positive`).
+So a memory column's sign on MF is the sign of a weighted sum, not of each term: a column that raises theta only near
+automation can lower MF.
+
+**MF's offset (B).** `short_item` draws each practice item uniformly from the component's pool, whatever the learner's
+state, so the difficulty offset of a pair averages to zero over the pool (`pool_offset_sum_zero`) and a pooled mean of
+contrasts reads the mean labile loss with no offset (`pooled_mean_offset_free`); in the run the offset's mean over MF's
+long-gap events is sampling noise. A bounded offset widens the cone by its bound (`cone_with_bounded_offset`).
+
+**Age windows (Ag).** At AGE_CYCLES 0 `w.adol` is False and age enters only as the year's starting age and through
+capacity's growth: a run with the adolescence functions made to fail and another within-year age path is
+byte-identical (`test_cycle0_run_reads_no_age_beyond_capacity`). So `no-age-input` and `grade-not-puberty` tie with the
+current form on every target read in a cycle-0 run, and can differ only on the age runs' targets, read at ages
+9.5 + 2c to 10.5 + 2c (`age_runs.py`). At cycle 1, before the middle-school move, puberty's autonomy gap is positive
+exactly past onset (`autonomy_gap_pos_iff`) and a school-change trigger gives none (`school_trigger_gap_zero`). A
+contrast loading that rises with age ties with a constant one at one read time (`relax_closed_form`,
+`age_path_one_read_tie`) and is separated by two (`age_path_two_reads_separate`).
+
+**Four rivals.** #300 (extraneous load as task design) is separated on the chunked route and under capacity
+(`chunk_route_ignores_ext`, `rival_chunk_route_strict`, `presentation_contrast_vanishes`, `rivalB_separates`). #301
+(context-dependent chunk retrieval) ties on every `attempt()` target, since every composite item has one context and is
+cued (`riv_eq_cur`), and is separated on the rich tasks (`rival_mean_differs`, `cascade_mean_strictMono`). #316
+(rate-only) is separated by an organiser against none; the rival predicts no organiser effect only if its hybrid gate
+is also cut from the anchor (`rateOnly_organiser_zero`, `rateOnly_hybrid_separates`), and under G9 the effect shrinks
+with delay without changing sign (`g9_excess_shrinks`). #319 (spacing-only, `D1_G = 0`) is separated by the
+blocked-minus-interleaved confusion share at an uncued test with spacing equated (`confusionShare_separates`,
+`spacingOnly_confusion_tie`); IL3's ordering does not separate it, through IL_D2's commonality term
+(`d2_effect_grows_with_similarity`).
+
+**Constant ranges.** A non-negative post-error change across days needs `p_e EFF_TAU ≥ p_a HELP_TAU`, whatever ZETA,
+HELP_DECAY and the lag (`postError_lagged_nonneg_iff`, `postError_nonneg_needs`); the defaults sit on the negative side
+when `p_a > p_e / 2` (`default_on_negative_side`), as the code's failure attributions give. A negative far path needs
+the contrast loading above `ρ sm / (1 + sm − ρ²)` of the own loading (`contrast_crossPath_neg_iff`,
+`contrast_threshold_le`); at world defaults that loading is V8E2_A, and KAPPA_SELF is not read. The autonomy constants'
+region for the form's own claim is `AUT_ELEM − AUT_P < AUT_NEED0 ≤ AUT_ELEM − AUT_P / 2` (`aut_region`). The ranges
+these imply are proposed to the calibration search, not written into `constants.yaml`.
+
+## 23. Target fingerprints, third batch: arm contrasts — `TargetFingerprints3.lean`
 
 Targets read as the difference between two randomised arms that differ in one treatment code path, then share five
 school days and a fixed-form test (`patterns.ld_practice`, `tf_tg`, `le_transfer`, `z1_ai_arms`). `world.test_score`
@@ -729,7 +786,8 @@ do with differences in success (misconception updates on errors, which the test 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the twenty-two files above |
+| `LearnerSimSupports/*.lean` | the twenty-six files above |
 | `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
-| `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21); `arm_check.py`, `ld_gain_check.py` (§22) |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 339 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21); `arm_check.py`, `ld_gain_check.py` (§23) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 432 theorems and the spec's 90, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSpec.lean`, `LearnerSimSpec/*.lean`, `LearnerSimSpec/SPEC.json`, `LearnerSimSpec/README.md` | the spec of the code at version 1.1.0: five files, the manifest the drift guard reads (`tools/check_spec_drift.py`), and what it covers |

@@ -1,5 +1,5 @@
 name = "learnersim_supports"
-defaultTargets = ["LearnerSimSupports"]
+defaultTargets = ["LearnerSimSupports", "LearnerSimSpec"]
 
 [[require]]
 name = "mathlib"
@@ -13,4 +13,9 @@ path = ".."
 
 [[lean_lib]]
 name = "LearnerSimSupports"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+# The per-mechanism specification of the simulator's code, frozen per release (LearnerSimSpec/README.md).
+[[lean_lib]]
+name = "LearnerSimSpec"
 moreLeanArgs = ["-DwarningAsError=true"]
