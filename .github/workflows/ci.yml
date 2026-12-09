@@ -74,6 +74,27 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/estimator_smoke.py
+  spec:
+    # The Lean spec of the code (formal/supports/LearnerSimSpec/README.md): its drift guard, which fails when specified
+    # code changes and its spec is neither updated nor marked unchanged, and its property tests on the real code path.
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Spec drift guard (tools/check_spec_drift.py; standard library only)
+        run: python3 tools/check_spec_drift.py
+      - name: The drift guard's own tests, on a synthetic module (checks/test_check_spec_drift.py)
+        run: python3 checks/test_check_spec_drift.py
+      - name: Install the pinned versions and hypothesis
+        run: python3 -m pip install -r model/requirements.txt -r checks/requirements-spec.txt
+      - name: The spec's invariants as property tests on the Python (checks/test_spec_properties.py)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_spec_properties.py
   contributor-checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

@@ -32,6 +32,10 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
 CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 330 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
+The package also builds `LearnerSimSpec`, the spec of the simulator's code at version 1.1.0 (its definitions name
+the code they specify and are tied to it by hash and by property tests; `LearnerSimSpec/README.md`). `Audit.lean`
+audits its 90 theorems too, 420 in all.
+
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
 
 **Statement.** An item curve is `θ ↦ c + (d − c) · link(a (θ − b))`. If the link is strictly increasing, the
@@ -560,6 +564,11 @@ are never negative (`noContrast_crossPath_nonneg`, `noContrast_ratio_nonneg`). A
   effort attributions' relief outweighs ability attributions' helplessness and the smaller gain
   (`postError_shift_nonneg_iff`, `postError_either_sign`). Within a sitting effort is fixed for the day, so the next
   answer reads only the smaller gain and the change is `≤ 0`: there its sign separates post-error-adjustment.
+  **Correction (the spec of 1.1.0, `LearnerSimSpec/README.md`):** that within-sitting reading misses a channel. The
+  `attempt` that records a misconception error on a trap item also calls `correct_error`, which can switch the
+  fragment off for the rest of the sitting, so the next trap answer can be more likely right after the error than
+  after a success (`LearnerSimSpec.SchoolDay.postError_within_sitting_positive`). Within a sitting the change is not
+  signed either; only the effort part of the reading stands (`LearnerSimSpec.SchoolDay.taus_fixed`).
 
 **A design variable the current form does not read** ties at equal values of the current form's own inputs
 (`incumbent_ignores_design`).
@@ -697,4 +706,5 @@ fingerprints are estimable on a corpus.
 | `LearnerSimSupports/*.lean` | the twenty-one files above |
 | `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
 | `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21) |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 330 theorems, and its checker (the base project's, reading this `Audit.lean`) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 330 theorems and the spec's 90, and its checker (the base project's, reading this `Audit.lean`) |
+| `LearnerSimSpec.lean`, `LearnerSimSpec/*.lean`, `LearnerSimSpec/SPEC.json`, `LearnerSimSpec/README.md` | the spec of the code at version 1.1.0: five files, the manifest the drift guard reads (`tools/check_spec_drift.py`), and what it covers |

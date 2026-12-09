@@ -141,7 +141,8 @@ the asymptotes), so this result is a formal note for readers that do.
 
 ## Boundary conditions
 
-None of these files states an invariant of the simulator's growth or memory update. The results are about logs,
+None of these files states an invariant of the simulator's growth or memory update (those are in the spec of the code,
+`formal/supports/LearnerSimSpec/`, which proves them of Lean definitions tied to the code by hash and by property tests). The results are about logs,
 scopes, posteriors and claim rules, and hold for every input their hypotheses allow; none has an excluded floor or
 ceiling region.
 
