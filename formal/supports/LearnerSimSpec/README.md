@@ -107,6 +107,10 @@ than on code (`MemoryM1.after_*`, `MemoryReach`'s regions, the rival files), and
    (`postError_within_sitting_positive`; its hypothesis is met for any theta the success leaves,
    `postError_hyp_met`). A second within-sitting channel, not proved here: an ability attribution raises
    `goal_state[., d, PAV]` at once, and `goals` feeds the help request's propensity on the next attempt.
+   A third, also not proved here (found 9 Dec 2026 for `experiments/post-error-split`): on an uncued item, a confusion
+   trains discrimination by `1 + DISC_ERR` times a correct choice's increment (`attempt`, `IL_D1` on at the release
+   base), so the gap is not signed on uncued items either. The post-error target is split accordingly: misconception-trap
+   items (either sign) and other items in cued practice (at most zero, the one cell that separates the rival).
 2. **The memory closed forms assume one `decay_to` call per gap.** `MemoryM1.decayTo_closed`, `after` and
    `MemoryReach`'s region results (`decayTo_below_floor`, `labile_cone`) state theta after a gap crossed by one call.
    `school_day` calls `decay_to` every school day and readouts call it at their own times. Above the floor this changes

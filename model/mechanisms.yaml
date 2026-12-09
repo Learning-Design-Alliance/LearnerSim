@@ -5235,11 +5235,17 @@ mechanisms:
     - id: post-error-adjustment
       mechanism: 'after an error children slow and the next answer is, at matched difficulty, more accurate (K50 RS1, RS2):
         errors bring control, not helplessness (proposed in the C1 draft)'
-      discriminating_prediction: post-error minus post-correct accuracy >= 0 at matched difficulty
-      falsification_signature: 'C1 draft S3 (out/audit/c1-drafts-2026-11-06/attribution-persistence.md): the form fixes effort for the day, so post-error minus post-correct
-        accuracy on the next same-band item is <= 0; a positive gap in an on-age sample under the same harness (no-hint
+      discriminating_prediction: post-error minus post-correct accuracy >= 0 at matched difficulty, on other items in cued
+        practice (target PE_gap_other, experiments/post-error-split); on misconception-trap items the form also allows a
+        positive gap (PE_gap_trap), so only the other-items sign separates them
+      falsification_signature: 'experiments/post-error-split (registered 9 Dec 2026, replacing the pooled target of #458): on
+        items that are not misconception traps, in cued practice, the form gives post-error minus post-correct accuracy on
+        the next same-band item <= 0 (effort fixed for the day; on trap items correct_error can make it positive, on uncued
+        items a confusion trains discrimination more than a correct choice); C1 draft S3 (out/audit/c1-drafts-2026-11-06/attribution-persistence.md)
+        read the pooled gap as <= 0; a positive gap on those items in an on-age sample under the same harness (no-hint
         attempts), with the world giving <= 0, sinks the form''s account of the next attempt in favour of
-        post-error-adjustment (Jacobs 2024: +3.3 and +3.7 points, d .28 and .34, Grades 2-3; one sample)'
+        post-error-adjustment (Jacobs 2024: +3.3 and +3.7 points, d .28 and .34, Grades 2-3; one sample). UNANSWERABLE on
+        data held or open: no corpus tags misconception-trap items'
     - id: error-run-quitting
       mechanism: quitting set by error runs, not attributions (K50)
       discriminating_prediction: quitting by error run without attribution terms

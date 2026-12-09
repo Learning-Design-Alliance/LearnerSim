@@ -286,13 +286,22 @@ extra:
   note: Both are fitting targets with a band but no code that computes them from a run, so no calibration can use them. Each
     readout passes an identity check (other statistics unchanged) and a sensitivity check (a planted change moves it beyond
     seed noise).
-- id: target-new/attribution-persistence/post-error-accuracy
+- id: target-new/attribution-persistence/post-error-accuracy-other
   labels:
   - kind:target
-  title: 'Target: post-error minus post-correct accuracy at matched difficulty, within learner and sitting'
-  note: The statistic that separates the rival post-error-adjustment (errors bring control; the gap is >= 0) from the current
-    form, which fixes effort for the day, so the next answer after an error in the same sitting differs only by the smaller
-    gain on a failure (the gap is <= 0). Within a learner and a sitting, compare accuracy on the next item of the same
-    difficulty band after an error and after a correct answer, with no hint. assist2012 holds such sequences. Across days
-    the gap also reads HELP_TAU and EFF_TAU (formal/supports RivalBacklog.lean, postError_shift_nonneg_iff). Post-error
-    slowing (response time) was not screened.
+  title: 'Target PE_gap_other: post-error minus post-correct accuracy on non-trap items in cued practice'
+  note: Registered in experiments/post-error-split (replaces the pooled target of issue 458). Within a learner and a sitting,
+    first-attempt accuracy on the next same-band item after an error minus after a correct answer, no hint on either, on
+    items that are not misconception traps, where the item's component is announced (blocked practice). The current form
+    gives at most zero there (effort fixed for the day; smaller gain on a failure); post-error-adjustment gives at least
+    zero, so this is the cell whose sign separates them. UNANSWERABLE today, because no corpus held or open marks items as
+    non-trap. Done looks like a corpus or a checked trap coder that makes the cell selectable, then the floor in the plan.
+- id: target-new/attribution-persistence/post-error-accuracy-trap
+  labels:
+  - kind:target
+  title: 'Target PE_gap_trap: post-error minus post-correct accuracy on misconception-trap items'
+  note: Registered in experiments/post-error-split (replaces the pooled target of issue 458). The same statistic on
+    misconception-trap items. The current form allows a positive gap there (correct_error can switch the fragment off for
+    the rest of the sitting; formal/supports/LearnerSimSpec SchoolDay.postError_within_sitting_positive), so its sign
+    cannot sink the form; it is report-only until a size band is sourced. UNANSWERABLE today, because no corpus held or open
+    tags misconception-trap items within learner sequences (Eedi's distractor labels are question-level only).
