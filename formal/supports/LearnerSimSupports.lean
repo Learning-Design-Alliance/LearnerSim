@@ -19,3 +19,7 @@ import LearnerSimSupports.DissonanceBelonging
 import LearnerSimSupports.RivalBacklog
 import LearnerSimSupports.TargetFingerprints
 import LearnerSimSupports.TargetFingerprints2
+import LearnerSimSupports.OpenProofsSigns
+import LearnerSimSupports.OpenProofsRanges
+import LearnerSimSupports.OpenProofsCL
+import LearnerSimSupports.OpenProofsLD
