@@ -260,4 +260,55 @@ would be offset; both are off in the defaults this file specifies. -/
 theorem predictive_ignores_gap {K : ℕ} (k : C) (mu W D q s : Fin K → ℝ) (j : Fin K) (a b c d beta x y r r' : ℝ) :
     (filterStep k mu W D q s j a b c d beta x y r).1 = (filterStep k mu W D q s j a b c d beta x y r').1 := rfl
 
+/-! ## Decaying before the read (studies/models/e3-decay-read in Learning-engineering-research)
+
+With one component the predictive is the Gaussian posterior of the component state under its prior `N(mu, S)`,
+`S = W^2 + D`, given evidence `(q, s)`: mean `mu + S (s - mu q) / (1 + S q)` (`mk_one`). Decaying the evidence by
+`r` in `[0, 1]` before the read (`decay_read`) replaces `(q, s)` by `(r q, r s)`; when the evidence's value is at or
+above the prior mean (`mu q <= s`) the decayed mean is never above the lazy one (`predictive_mean_decay_le`), and at
+zero gap (`r = 1`) the two agree (`predictive_mean_decay_one`). -/
+
+/-- The one-component predictive mean, closed form. -/
+noncomputable def pmean (mu S q s : ℝ) : ℝ := mu + S * (s - mu * q) / (1 + S * q)
+
+/-- `run_filter`'s predictive mean for one component (`vg` and `mg` at `K = 1`) is the closed form. -/
+theorem mk_one (mu W D q s : ℝ) (hD : 0 ≤ D) (hq : 0 ≤ q) :
+    mk mu W D ((1 / (1 + q / (1 + D * q) * W * W)) * (W * (s - mu * q) / (1 + D * q))) q s =
+      pmean mu (W ^ 2 + D) q s := by
+  have h1 : 0 < 1 + D * q := by nlinarith
+  have h2 : 0 < 1 + q / (1 + D * q) * W * W := by
+    have : 0 ≤ q / (1 + D * q) * W * W := by
+      have := div_nonneg hq h1.le
+      have := mul_self_nonneg W
+      nlinarith
+    linarith
+  have h3 : 0 < 1 + (W ^ 2 + D) * q := by nlinarith [sq_nonneg W]
+  have e1 : 1 + q / (1 + D * q) * W * W = (1 + D * q + q * W * W) / (1 + D * q) := by
+    field_simp
+  have h4 : 0 < 1 + D * q + q * W * W := by nlinarith [mul_nonneg hq (mul_self_nonneg W)]
+  rw [e1]
+  unfold mk pmean
+  have e2 : 1 + (W ^ 2 + D) * q = 1 + D * q + q * W * W := by ring
+  rw [e2]
+  field_simp
+  ring
+
+theorem predictive_mean_decay_one (mu S q s : ℝ) : pmean mu S (1 * q) (1 * s) = pmean mu S q s := by
+  simp
+
+/-- **The decayed forecast's mean is never above the lazy one when the evidence sits at or above the prior mean.** -/
+theorem predictive_mean_decay_le (mu S q s r : ℝ) (hS : 0 < S) (hq : 0 ≤ q) (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
+    (he : mu * q ≤ s) : pmean mu S (r * q) (r * s) ≤ pmean mu S q s := by
+  unfold pmean
+  have hA : 0 < 1 + S * (r * q) := by have := mul_nonneg hr0 hq; nlinarith
+  have hB : 0 < 1 + S * q := by nlinarith
+  have e0 : 0 ≤ s - mu * q := by linarith
+  have key : S * (r * s - mu * (r * q)) * (1 + S * q) ≤ S * (s - mu * q) * (1 + S * (r * q)) := by
+    have h := mul_nonneg hS.le e0
+    have : S * (r * s - mu * (r * q)) * (1 + S * q) - S * (s - mu * q) * (1 + S * (r * q))
+        = (S * (s - mu * q)) * (r - 1) := by ring
+    nlinarith
+  have := (div_le_div_iff₀ hA hB).2 key
+  linarith
+
 end LearnerSimSpec.E3

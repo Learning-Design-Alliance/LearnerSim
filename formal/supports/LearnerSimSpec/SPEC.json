@@ -510,6 +510,16 @@
    ]
   },
   {
+   "lean": "LearnerSimSpec.E3.pmean",
+   "file": "model/estimator.py",
+   "functions": [
+    "run_filter"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_e3_decay_read_forecast"
+   ]
+  },
+  {
    "lean": "LearnerSimSpec.E3.filterStep",
    "file": "model/estimator.py",
    "functions": [
