@@ -518,3 +518,12 @@ import LearnerSimSpec
 #print axioms LearnerSimSpec.E3.vg_mem
 #print axioms LearnerSimSpec.E3.update_prec
 #print axioms LearnerSimSpec.E3.predictive_ignores_gap
+#print axioms TargetFingerprints3.ld_null_of_flat
+#print axioms TargetFingerprints3.ld_guess_gap
+#print axioms TargetFingerprints3.ld_guess_gap_ne
+#print axioms TargetFingerprints3.effortBonus_strictAnti
+#print axioms TargetFingerprints3.effortBonus_zero
+#print axioms TargetFingerprints3.two_channel_zero_iff
+#print axioms TargetFingerprints3.two_channel_needs_both
+#print axioms TargetFingerprints3.answered_gain_zero
+#print axioms TargetFingerprints3.control_gain_strict

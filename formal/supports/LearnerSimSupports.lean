@@ -23,3 +23,4 @@ import LearnerSimSupports.OpenProofsSigns
 import LearnerSimSupports.OpenProofsRanges
 import LearnerSimSupports.OpenProofsCL
 import LearnerSimSupports.OpenProofsLD
+import LearnerSimSupports.TargetFingerprints3
