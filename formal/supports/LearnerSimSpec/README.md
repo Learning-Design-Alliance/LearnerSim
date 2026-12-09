@@ -40,7 +40,7 @@ sitting (`SchoolDay.taus_fixed`, `effort_ignores_outcomes`), helplessness reachi
 one HELP_DECAY (`SchoolDay.helpless_ignores_today`, `helpless_next`), and E3's prediction of an answer read from the
 evidence its previous answer left (`E3.predictive_ignores_gap`).
 
-## What is proved (90 theorems, standard axioms only)
+## What is proved (93 theorems, standard axioms only)
 
 - **Memory.** Ret lies in (0, 1] and never rises with time (`ret_pos`, `ret_le_one`, `ret_antitone`); a fall of ret
   never raises theta and never takes it below `min(theta, theta0)`, and away from the clip moves it by exactly
@@ -71,7 +71,10 @@ evidence its previous answer left (`E3.predictive_ignores_gap`).
   the evidence's value and a wrong one never raises it (`g_sign`); the predictive mean is a precision-weighted mean of
   prior and evidence (`mk_weighted`, `rho_mem`), its variance is positive and its residual part falls with evidence
   (`vk_pos`, `resid_anti`, `vg_mem`); an update loses no precision beyond the decay (`update_prec`); an answer's
-  prediction ignores the time since the component's last answer (`predictive_ignores_gap`).
+  prediction ignores the time since the component's last answer (`predictive_ignores_gap`). With one component the
+  predictive mean is the Gaussian posterior's (`mk_one`); decaying the evidence before the read (`decay_read`) leaves it
+  unchanged at zero gap (`predictive_mean_decay_one`) and never raises it when the evidence sits at or above the prior
+  mean (`predictive_mean_decay_le`).
 
 ## The existing `formal/supports` theorems, restated
 
@@ -116,6 +119,10 @@ than on code (`MemoryM1.after_*`, `MemoryReach`'s regions, the rival files), and
    (`predictive_ignores_gap`; tested by moving later answers later). The forgetting law reaches the evidence only after
    the answer. `model/estimator.py`'s docstring records this as the lazy decay; the design note it cites says the
    evidence "decays before it is read". Claims read at a claim time are not affected (`sites_at` decays to the claim).
+   With `decay_read` on, one component, the decayed forecast's mean is never above the lazy one when the evidence sits
+   at or above the prior mean, and equal at zero gap (`predictive_mean_decay_le`, `predictive_mean_decay_one`; property
+   test `test_e3_decay_read_forecast`). Held-out answers did not decide between the two reads (9 Dec 2026): decaying
+   first scored better on KDD Cup Bridge to Algebra 2006-07 and worse on ASSISTments 2017, so the default stays lazy.
 
 One more property of the code, not a disagreement with an existing theorem: effort's effect on a recalled answer's
 gain is not signed. `gain` rises with `sigmoid(1.5 + tau)`, but `retrieved`'s effort bonus falls with `p`, and `p`

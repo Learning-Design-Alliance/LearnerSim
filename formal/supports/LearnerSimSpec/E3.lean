@@ -260,7 +260,7 @@ would be offset; both are off in the defaults this file specifies. -/
 theorem predictive_ignores_gap {K : ℕ} (k : C) (mu W D q s : Fin K → ℝ) (j : Fin K) (a b c d beta x y r r' : ℝ) :
     (filterStep k mu W D q s j a b c d beta x y r).1 = (filterStep k mu W D q s j a b c d beta x y r').1 := rfl
 
-/-! ## Decaying before the read (studies/models/e3-decay-read in Learning-engineering-research)
+/-! ## Decaying before the read (`decay_read`)
 
 With one component the predictive is the Gaussian posterior of the component state under its prior `N(mu, S)`,
 `S = W^2 + D`, given evidence `(q, s)`: mean `mu + S (s - mu q) / (1 + S q)` (`mk_one`). Decaying the evidence by
