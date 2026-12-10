@@ -30,6 +30,47 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   misconception correction can switch the fragment off), which corrects the within-sitting reading of
   `RivalBacklog.postErrorShift`; splitting a gap into several `decay_to` calls keeps more where the labile fall crosses
   the floor; E3 predicts an answer from evidence not decayed to its time.
+- `DUR_FORM` (default 0, no model output changes; #440): rival forms of durable forgetting behind a switch (1 a power
+  law, 2 two-rate; 0 the hyperbolic form of the release base), byte-identical when off (`checks/test_dur_form.py`), and
+  the pre-registered study `experiments/context-forgetting-durable-form/`. Every arm returned `FLOOR FAIL: REVIEW30
+  CANNOT SEE A HALVED HALF-LIFE` (after a lesson the taught gain sits almost wholly in G9's labile trace, which the
+  durable form never acts on), so the release base keeps the hyperbolic form. `KC_HALF`'s registry entry records a
+  full-text read of Tatel & Ackerman (2025); its value and role are unchanged and its judgement range is [60, 400] days.
+- `G9_CONS` 3 (DOL), off by default (#446): its share is now the degree of learning reached at the last G9 event or
+  gain, held until the next, rather than theta at the start of each decay step, so what moves to the durable part no
+  longer depends on how often `decay_to` is called (per gap and per day agree to 1e-6 in `checks/test_g9_cons.py`).
+  The default path is unchanged.
+- A `no_board` arm in `clean_switches.SWITCHES` (#476): peer-help-networks with `VIS_COST` and `VIS_PAP` at 0, so the
+  discrimination run has an arm that removes the leaderboard. Off at the defaults (`checks/test_no_board_arm.py`).
+- Three literals named as module constants at their values (#477): `AB_SUCC` 0.5 in `attribute`, `ASSIST_STEPS` 2 and
+  `ASSIST_ETA` 0.5 in `attempt`. Runs are byte-identical (`checks/test_named_literals.py`), and the ability
+  attribution's success bias can now be set to its null by a constant. The settings count goes from 611 to 612.
+- discrimination_v2 Amendment 5 (#478, #479, #482): all 29 ablation arms, `no_board` included, re-run on the current
+  base with the statistic, threshold, floor and decision rule unchanged, held-out values sealed at write time. The run
+  is split by machine (each part runs the base seeds and its own arms; `merge` combines the parts), and a part's z map
+  and base values withhold every sealed key, not only the held-out ones (`checks/test_disc_v2_sealing.py`).
+- Each held-out target's `discriminating` {value, basis} rewritten from the Amendment 5 result (#483; band review
+  `model/reviews/2026-12-10-band-review-discriminating-v5.md`); two held-out targets that had no block gain one. Of the
+  45 held-out rows, 29 read yes, 12 no and 4 are not computable, and 17 changed; `no_board` moves no held-out
+  statistic. No band, role, type or clause changes; no model output changes.
+- Rival backlog (#456, #469): six screened rivals recorded as settled in `model/mechanisms.yaml` (`repo_evidence`,
+  each with the theorem or code it rests on) and the age-dependent comparison rival (#293) as pruned; the issue list
+  regenerated. attribution-persistence's post-error-adjustment stays open, and the post-error statistic is added as a
+  target (registered by #468, above).
+- `formal/supports`, no simulator code, band, target or output changes: Lean checks for the rival pairs, memory reach,
+  tacit and polymotive, uncertainty, parent claims and dissonance (#453) and a second round of rival pairs (#454); a
+  screen of the open rival issues (`RivalBacklog.lean`, #455); the open proofs of 8 Dec (`OpenProofs*.lean`, #464);
+  and six batches of target fingerprints (#461, #463, #465, #466, #471, #475; `TargetFingerprints*.lean` and
+  `formal/supports/tests/test_fingerprints5.py`, `test_fingerprints6.py`; README sections 20 to 26). The targets'
+  `discriminating` fields were left to the band-reviewed change above.
+- Mechanism cards (#481): state-estimation's known gaps (E3's state is pairwise, so conjunctive prerequisites among
+  three components are not represented; the lazy read may overstate the state after long gaps) and the tests run on
+  state-estimation and coupling. No model change.
+- Site (#398, #449, #451, #459, #460): a Progress page built from the registries at each site build replaces the
+  status page (`status.html` redirects, keeping its anchors; `tools/site/progress_gen.py`); a favicon on every page; a
+  shorter home page whose dated figures come from the Progress page's generator; a Proofs page on the Lean work. The
+  explorer withholds held-out targets' V1 results and passes record text through `checks/sealed_keys.redact`, and is
+  rebuilt after the rival registry changed.
 
 ## 1.1.0 (tagged v1.1.0, with research release learning-model-2026 1.1.0)
 
