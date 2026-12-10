@@ -148,6 +148,26 @@ out/discrimination-v2/heldout-v4.json and .md. Placement: out/discrimination-v2/
 Amendment 4's base, stated (26 Nov 2026, before any Amendment 4 run): the final calibration's stage C read KEEP B1 (no
 D0032), so the final base is the release base after D0029-D0031 (ee7be3200aeb46cd), and the pinned commit is the one
 that records stage C's result.
+Amendment 5 (10 Dec 2026, LearnerSim #472/#474 and the fingerprint batch; committed before any Amendment 5 run). The
+registry's `discriminating` fields still cite the 2 Nov 19-arm audit (out/discrimination.json); since Amendment 4
+clean_switches gained `no_board` (VIS_COST 0, VIS_PAP 0: the peer-help board's cost and payoff; #476) and world.py named
+three literals with byte-identical outputs (#477). So every arm of arms() as it now stands (29 ablations, `no_board`
+joining through clean_switches.SWITCHES as Amendment 3's five did) is re-run with the base at world.py's defaults at the
+commit that merges this amendment: base seeds 0-9, arms 0-4, 155 runs, from a frozen copy of this directory at that
+commit (Amendment 3's way; `commit` may read empty and the code fingerprint is the pin). Statistic, threshold, floor and
+decision rule unchanged; no floor rerun is declared, so none is allowed. No run file is reused (the code fingerprint
+differs from Amendment 4's). `report` writes out/discrimination-v2/result-v5.json (result-v4.json stays Amendment 4's
+record; `heldout` still reads v4 and is not re-run). Formal screen: not applicable (no new statistic, threshold or
+state update; the new arm's switch is tested in checks/test_no_board_arm.py).
+  Held-out values (D0068/D0069), at write time. `job` writes each run's sealed statistics (checks/sealed-keys.json)
+  to sealed-runs/<arm>-seed<s>.json and the rest to runs/; both are gitignored, the sealed half stays on the machine
+  that ran it, and only runs/ may be copied elsewhere. `report` reads both and writes every number of a held-out row
+  (z, near misses, the Holm set's z, the coupling z, the floor's rates and detectable shift) and every held-out entry
+  of the z map as null: for held-out keys the result carries only arm names, counts, booleans and verdicts, and
+  nothing else is printed. `propose` rewrites each held-out entry's `discriminating` {value, basis} in the target
+  registry from result-v5.json (arm names and counts only); adopting it is the band-reviewed pull request that
+  commits it. Placement: out/discrimination-v2/placement-v5.md.
+    python3 discrimination_v2.py propose   # Amendment 5: `discriminating` {value, basis} from result-v5.json
     python3 discrimination_v2.py heldout   # Amendment 4: the held-out read on the base runs
     python3 discrimination_v2.py run       # every job not yet on disk (2 workers, nice 15); resume-safe
     python3 discrimination_v2.py job <arm> <seed>
@@ -186,7 +206,9 @@ Z = 3.0
 DELTAS = (-5.0, -4.0, -3.5, 0.0, 3.5, 4.0, 5.0)
 SWITCHES = {"no_growth_coupling": {"ABL_GROWTH_COUP": 1}, "no_anchor_encoding": {"ABL_ANCHOR": 1}}  # Amendment 1
 RESULT_LANDED = OUT / "result-landed.json"  # Amendment 1; result.json stays the 11 Nov record (discrimination_clean reads it)
-RESULT = OUT / "result-v4.json"  # Amendment 4 (the final calibration pass); result-v3.json is Amendment 3's record
+RESULT = OUT / "result-v5.json"  # Amendment 5; result-v4.json is Amendment 4's record (heldout reads it)
+RESULT_V4 = OUT / "result-v4.json"
+SEALED_RUNS = OUT / "sealed-runs"  # Amendment 5: each run's sealed statistics; never committed or copied
 DEFECT_ARMS = ("no_misconceptions", "no_task_class", "no_attribution", "no_belonging", "no_peers", "no_goals")  # listed as defective on 12 Nov
 FIXED_ARMS = DEFECT_ARMS  # Amendment 2: the same six, now on clean_switches.SWITCHES
 RESULT_FIXED = OUT / "result-fixed.json"
@@ -276,7 +298,7 @@ def _current(arm, seed) -> bool:
     """A run file on disk that was run with the arm's current override (Amendment 1: 11 Nov runs of a replaced arm are
     not reused)."""
     p = run_path(arm, seed)
-    if not p.exists():
+    if not p.exists() or not sealed_path(arm, seed).exists():
         return False
     d = json.loads(p.read_text())
     if d.get("override") != ",".join(filter(None, [BASE_OV, arms()[arm][1]])) or not d.get("code"):
@@ -286,6 +308,16 @@ def _current(arm, seed) -> bool:
 
 def run_path(arm, seed):
     return RUNS / f"{arm}-seed{seed}.json"
+
+
+def sealed_path(arm, seed):
+    return SEALED_RUNS / f"{arm}-seed{seed}.json"
+
+
+def _SK():
+    sys.path.insert(0, str(HERE.parent / "checks"))
+    import sealed_keys
+    return sealed_keys
 
 
 def jobs():
@@ -312,12 +344,16 @@ def job(arm, seed):
     f = HERE / "out" / f"patterns-{P.VERSION}-seed{seed}.json"
     d = json.loads(f.read_text())
     f.unlink()
-    RUNS.mkdir(parents=True, exist_ok=True)
-    tmp = run_path(arm, seed).with_suffix(".tmp")
-    tmp.write_text(json.dumps({"arm": arm, "seed": seed, "override": os.environ["OVERRIDE"], "switch": sw,
-                               "noop_constants": noop, "code": _code_now(), "commit": _commit(),
-                               "seconds": round(time.time() - t0, 1), "stats": d["stats"]}, default=float))
-    tmp.replace(run_path(arm, seed))
+    sealed = {k: v for k, v in d["stats"].items() if _SK().is_sealed(k)}  # Amendment 5: split at write time
+    public = {k: v for k, v in d["stats"].items() if k not in sealed}
+    for dst, body in ((sealed_path(arm, seed), {"arm": arm, "seed": seed, "stats": sealed}),
+                      (run_path(arm, seed), {"arm": arm, "seed": seed, "override": os.environ["OVERRIDE"], "switch": sw,
+                                             "noop_constants": noop, "code": _code_now(), "commit": _commit(),
+                                             "seconds": round(time.time() - t0, 1), "stats": public})):
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        tmp = dst.with_suffix(".tmp")
+        tmp.write_text(json.dumps(body, default=float))
+        tmp.replace(dst)  # the sealed half first, so a run file on disk always has its sealed half
 
 
 def _switch_check(W, sw, seed):
@@ -363,7 +399,28 @@ def _scalar(v):
 
 
 def _load(arm, seeds):
-    return {s: json.loads(run_path(arm, s).read_text())["stats"] for s in seeds}
+    """Each run's statistics, its sealed half merged back in (Amendment 5; earlier runs have none)."""
+    out = {}
+    for s in seeds:
+        d = json.loads(run_path(arm, s).read_text())["stats"]
+        if sealed_path(arm, s).exists():
+            d = {**d, **json.loads(sealed_path(arm, s).read_text())["stats"]}
+        out[s] = d
+    return out
+
+
+def _seal_row(r: dict) -> dict:
+    """Amendment 5: a held-out row with every number written null (arm names, counts, booleans, verdicts kept)."""
+    out = dict(r)
+    for f in ("moved_by", "near_misses", "reliably_moved_holm", "coupling"):
+        if isinstance(r.get(f), dict):
+            out[f] = {a: None for a in r[f]}
+    if "max_abs_z" in r:
+        out["max_abs_z"] = None
+    if "floor" in r:
+        out["floor"] = {"pass": r["floor"]["pass"], "detectable_shift_sd": None,
+                        "rates": {d: None for d in r["floor"]["rates"]}}
+    return out
 
 
 def floor(base, keys, sd):
@@ -458,7 +515,7 @@ def report():
             new, why = ("yes" if 0 < n < len(abl) else "no"), ""
         o_mv = [a for a in old_abl if k in old["moved"][a]]
         rows[k] = {"old": oldv, "new": new,
-                   "basis": (f"moved (|z| >= 3) by {n} of {len(abl)} ablations, discrimination_v2.py Amendment 4 (all arms on the final base; "
+                   "basis": (f"moved (|z| >= 3) by {n} of {len(abl)} ablations, discrimination_v2.py Amendment 5 (all arms on the current base; "
                              f"ablations on seeds 0-4, base SD on seeds 0-9)" + (f"; {why}" if why else "")),
                    "moved_by": {a: round(v, 2) for a, v in sorted(mv.items(), key=lambda x: -abs(x[1]))},
                    "near_misses": {a: round(v, 2) for a, v in sorted(near.items(), key=lambda x: -abs(x[1]))},
@@ -481,10 +538,10 @@ def report():
                              "detectable_shift_sd_counts": {str(m): det.count(m) for m in sorted(set(det), key=lambda x: (x is None, x or 0))},
                              "false_positive_rate_at_0_max": max(fp0) if fp0 else None,
                              "false_positive_rate_at_0_mean": float(np.mean(fp0)) if fp0 else None},
-           "held_out": rows,
-           "z": {f"{a}|{k}": round(v, 4) for (a, k), v in z.items()},
+           "held_out": {k: _seal_row(r) for k, r in rows.items()},  # Amendment 5: no number of a held-out key
+           "z": {f"{a}|{k}": (None if k in held else round(v, 4)) for (a, k), v in z.items()},
            "moved": {a: sorted(k for k in comp if abs(z[(a, k)]) >= Z) for a in abl}}
-    res["design"] = "discrimination_v2.py docstring, Amendment 3 (all 28 arms on current code)"
+    res["design"] = f"discrimination_v2.py docstring, Amendment 5 (all {len(abl)} arms on current code)"
     res["pinned"] = pinned
     res["defect_arms_listed"] = list(DEFECT_ARMS)
     RESULT.write_text(json.dumps(res, indent=1, default=float) + "\n")
@@ -656,8 +713,8 @@ def stage(fixed=False):
     (Amendment 2)."""
     res = json.loads((RESULT_FIXED if fixed else RESULT).read_text())
     src = ("out/discrimination-v2/result-fixed.json (discrimination_v2.py Amendment 2, the six arms fixed; "
-           "exploration, spent seeds)") if fixed else ("out/discrimination-v2/result-v4.json (discrimination_v2.py "
-                                                       "Amendment 4, all 28 arms on the final base; exploration, spent seeds)")
+           "exploration, spent seeds)") if fixed else ("out/discrimination-v2/result-v5.json (discrimination_v2.py "
+                                                       "Amendment 5, all arms on the current base; exploration, spent seeds)")
     for _part in __import__("targets_files").parts(HERE):  # each part edited entry by entry (targets_files.py)
         lines = _part.read_text().split("\n")
         out, key, i = [], None, 0
@@ -677,19 +734,50 @@ def stage(fixed=False):
                     out.append(lines[i])
                     i += 1
                 r = res["held_out"][key]
-                mv = ", ".join(f"{a} {v:+.1f}" for a, v in (r.get("moved_by") or {}).items()) or "none"
+                mv = ", ".join(a if v is None else f"{a} {v:+.1f}" for a, v in (r.get("moved_by") or {}).items()) or "none"
                 blk = ["  discriminating_staged:", f"    value: {_q(r['new'])}", f"    basis: {_q(r['basis'])}",
                        f"    moved_by: {_q(mv)}"]
                 if "floor" in r:
                     f = r["floor"]
-                    txt = (("passes" if f["pass"] else "fails") + "; planted shift detected (80%, both signs) from "
-                           + f"{f['detectable_shift_sd']} base SDs; false positives at 0: {f['rates']['+0']:.3f}")
+                    txt = ("passes" if f["pass"] else "fails") + ("" if f["detectable_shift_sd"] is None else (
+                        f"; planted shift detected (80%, both signs) from {f['detectable_shift_sd']} base SDs; "
+                        f"false positives at 0: {f['rates']['+0']:.3f}"))
                     blk.append(f"    floor: {_q(txt)}")
                 blk += [f"    previous: {_q(r['landed'] if fixed else r['old'])}",
                         f"    source: {src}",
                         "    status: staged evidence; replaces `discriminating` only when a registration adopts it"]
                 out += blk
         _part.write_text("\n".join(out))
+
+
+def propose():
+    """Amendment 5: rewrite each held-out entry's `discriminating` {value, basis} in the target registry parts from
+    result-v5.json (text edit, entry by entry, as `stage`; nothing else in an entry is touched). The basis names the
+    moving arms; no number of a held-out key is written."""
+    res = json.loads(RESULT.read_text())
+    n_abl = len(res["ablations"])
+    changed = 0
+    for _part in __import__("targets_files").parts(HERE):
+        lines = _part.read_text().split("\n")
+        out, key, i = [], None, 0
+        while i < len(lines):
+            ln = lines[i]
+            if ln.startswith("- key: "):
+                key = ln[7:].strip()
+            out.append(ln)
+            i += 1
+            if ln == "  discriminating:" and key in res["held_out"]:
+                while i < len(lines) and lines[i].startswith("    "):
+                    i += 1
+                r = res["held_out"][key]
+                movers = list(r.get("moved_by") or {})
+                basis = r["basis"].replace("Amendment 5 (", "Amendment 5, out/discrimination-v2/result-v5.json (")
+                if movers:
+                    basis += "; moved by " + ", ".join(movers)
+                out += [f"    value: {_q(r['new'])}", f"    basis: {_q(basis)}"]
+                changed += 1
+        _part.write_text("\n".join(out))
+    print(f"{changed} held-out entries rewritten ({n_abl} ablations)")
 
 
 def heldout():
@@ -699,7 +787,7 @@ def heldout():
     reg = __import__("targets_files").load(HERE)
     held = [e["key"] for e in reg["entries"] if e.get("role") == "held-out"]
     cur = T.current()
-    res = json.loads(RESULT.read_text()) if RESULT.exists() else {}
+    res = json.loads(RESULT_V4.read_text()) if RESULT_V4.exists() else {}
     fl = res.get("held_out", {})
     rows, new = {}, {}
     for k in held:
@@ -749,6 +837,8 @@ if __name__ == "__main__":
         report()
     elif cmd == "stage":
         stage()
+    elif cmd == "propose":
+        propose()
     elif cmd == "jobs-fixed":  # the job list for the pool (one JSON spec per line)
         for a, s in jobs_fixed():
             if not _current(a, s):

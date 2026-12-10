@@ -107,6 +107,8 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_named_literals.py
+      - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
+        run: python3 checks/test_disc_v2_sealing.py
   contributor-checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
