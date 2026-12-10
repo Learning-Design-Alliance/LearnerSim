@@ -47,7 +47,7 @@ jobs:
         run: python3 checks/test_gap_carry.py
       - name: The clone lab's frozen file list holds every model module its jobs import (checks/test_clone_lab_files.py)
         run: python3 checks/test_clone_lab_files.py
-      - name: Crash fixes (#373, #429, #430) leave every other value bitwise unchanged (checks/test_crash_fixes.py)
+      - name: "Crash fixes (#373, #429, #430) leave every other value bitwise unchanged (checks/test_crash_fixes.py)"
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_crash_fixes.py
@@ -110,7 +110,7 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_spec_properties.py
-      - name: The no-age-input rival's switch, off byte-identical and acting only past cycle 0 (checks/test_no_age_input.py; #342)
+      - name: "The no-age-input rival's switch, off byte-identical and acting only past cycle 0 (checks/test_no_age_input.py; #342)"
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_no_age_input.py
