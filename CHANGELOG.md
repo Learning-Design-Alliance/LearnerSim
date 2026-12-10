@@ -5,6 +5,15 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- `model/claim_reader.py`, the mastery-claim readers, behind the switch `CLAIM_READER` (default `"e3"`, no model
+  output changes). `"e3"` is E3's claim as flown, read on the continuous domain curve (the crossing solved on the
+  curve, never on a fixed grid; a decision within 1e-12 of its threshold goes to review) and named as an announced
+  claim. `"lapse-rlc"` is LAPSE-RLC, an unannounced claim: on a cell whose component has a taught neighbour, a
+  logit-normal lapse to a neighbour's procedure with recency, learner, component and practice terms, fitted on
+  simulated worlds of LearnerSim at #426 (research programme study claim-lapse-recency); with no taught neighbour it is
+  E3's decision. Every claim states its condition and target (the domain score on a typical day) and leads with its
+  central credible interval at the level matching tau. `checks/test_claim_reader.py` (in CI): at the default every
+  decision is byte-identical to E3's, and LAPSE-RLC reproduces the implementation it was ported from.
 - `NO_AGE_INPUT` (default 0, no model output changes): the age-development rival "no age dependence beyond capacity"
   (#342) built behind a switch. 1 drops the cycle from `age()`, so puberty, peer weight, the optimism that fades with
   age and the sleep window's age table read the cycle-0 ages at every cycle, while capacity keeps growing. Within
@@ -71,6 +80,13 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   shorter home page whose dated figures come from the Progress page's generator; a Proofs page on the Lean work. The
   explorer withholds held-out targets' V1 results and passes record text through `checks/sealed_keys.redact`, and is
   rebuilt after the rival registry changed.
+- Two crashes fixed (#429, #430); no output of a run that did not crash changes. `patterns.density` returns NaN for a
+  group with no learner, so `kp_end` at `TEACHER_KNOWS` 0 or 1 (where every teacher knows a misconception, or none
+  does) reports the empty group's KP-b keys as NaN instead of stopping the run on `eigvalsh`. `patterns.fit_logistic`
+  takes a least-squares Newton step when its Hessian is singular, which happens when every fitted probability on a
+  fold saturates at 0 or 1 (the unpenalised intercept's weights underflow); the P7 level gain then reads a finite
+  log-loss instead of stopping the run. Both are tested against the functions as they stood, bitwise where nothing is
+  degenerate, in `checks/test_crash_fixes.py`, which now runs in CI with the earlier #373 fix.
 - Checks that failed on a fresh clone now run (no model output changes): `mechanisms_registry.py --check` and
   `graph_analysis.py` export `model/out/ledger/subsystems.json` when it is missing (`subsystems.load()`; it is generated
   and never committed), where the first reported every mechanism as a problem and the second stopped;
