@@ -184,6 +184,7 @@ functions:
   init_absence: attendance
   absent_today: attendance
   _lesson_present: hub
+  _r188_kbar: cognitive-load
   _r188_known: cognitive-load
   _r188_no_halving: cognitive-load
 ablations:
@@ -4224,12 +4225,24 @@ constants:
     read_in:
     - attempt (dead)
   R188_MOT:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): H4-MOT, a motivational account of the expertise reversal (Rey
+      & Buchwald 2011) built and scored as a rival in cognitive load''s row-188 family, like H2, H3 and H2-EI; it acts
+      through effort, not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
     read_in:
     - _r188_no_halving
     - attempt
   R188_MOT_C:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): H4-MOT, a motivational account of the expertise reversal (Rey
+      & Buchwald 2011) built and scored as a rival in cognitive load''s row-188 family, like H2, H3 and H2-EI; it acts
+      through effort, not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
     read_in:
     - attempt (dead)
   R188_MOT_M:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): H4-MOT, a motivational account of the expertise reversal (Rey
+      & Buchwald 2011) built and scored as a rival in cognitive load''s row-188 family, like H2, H3 and H2-EI; it acts
+      through effort, not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
     read_in:
     - attempt (dead)
