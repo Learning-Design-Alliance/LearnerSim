@@ -29,9 +29,8 @@ decisions would need the runs again.
 Measured at launch, three local runs at once took about 634 s each, so the local run would take about 9.1 h. CLAUDE.md
 says such a job goes to a rented machine when that is several times faster for a few dollars. A machine split
 (docstring, "The split by machine") gets around both blockers above. Each machine clones this repository (public) at the
-pinned commit, and computes its own part's report, so sealed halves never leave it. The research programme's launcher
-(`studies/simulation/whole-model/search/dv5/rent_dv5.py` there) creates the machines through its `rent.launch`, which
-applies the budget, the ledger and the `check_restart` gate.
+pinned commit, and computes its own part's report, so sealed halves never leave it. The research programme's own launcher creates the
+machines through its rented-compute library, which applies the budget, the ledger and the restart-safety gate.
 
 | part | runs | device | estimate | limit |
 |---|---|---|---|---|
