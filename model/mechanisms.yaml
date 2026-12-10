@@ -637,6 +637,12 @@ mechanisms:
           2018, 2020), untested (S2 descriptive: latent .218 with coupling, .154 without, observed .390 in both). The
           receiver-level product form against Erbeli (K55 3.2) is a form question and is not triaged here (PROCESS 28
           audit first)'
+      - '10 Dec 2026, g share against early learning speed (a separate study, LearnerSim worlds only, N 1500, 8 worlds per
+          arm, 10 forgetting and consolidation arms; amended reading, the registered one UNANSWERABLE on a pooled positivity
+          check; a second review pending): G SHARE DOES NOT PREDICT EARLY LEARNING SPEED. Mean within-arm Spearman of g''s
+          share 180 days after the year against learning speed in the first 45 days -0.364 [-0.588, -0.140], opposite to
+          the predicted sign: worlds whose learners learn faster show a smaller g share. World level only: within a world a
+          learner''s g score correlates +0.46 to +0.59 with their own early speed (#480)'
   # added 3 Nov 2026 after an outside review of the self-concept equation
   - id: self-concept-comparison
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
@@ -2682,6 +2688,11 @@ mechanisms:
       - "no estimator for self-beliefs, value, chunks or day state from responses"
       - "an end-of-task observation mixes prior competence with within-task learning"
       - "approximation for the full state unchosen (particle filter, variational, factorised, lower-dimensional)"
+      - "pairwise state only: conjunctive (AND) prerequisites among three components, which the generator contains, are
+          not represented (three-way test on simulated worlds, 10 Dec 2026, below); not yet shown in learner data, so a
+          three-way term waits for a learner-data study (#480)"
+      - "the lazy read (decay_read off) predicts from undecayed evidence, so it may overstate the state after long gaps;
+          the long-gap effect points opposite ways on two corpora and stays a caveat until the follow-up reads (#467, #480)"
     rivals:
       - name: lower-dimensional sufficient state
         mechanism: "a few states (domain level, a general factor, an engagement state) carry nearly all forecast information"
@@ -2737,6 +2748,17 @@ mechanisms:
       - id: 'long-term L1 (a separate study)'
         date: 2026-11-09
         result: "the calibrated engine state predicts a later outcome worst of the state models tried (findings.yaml F-long-term)"
+      - id: 'three-way (k3) structure beyond the pairwise model (a separate study)'
+        date: 2026-12-10
+        result: 'simulated worlds only: a latent-conditional three-way test reads "K = 3 STRUCTURE BEYOND K16" (4 of 5 worlds
+          at N 20000; 1 of 5 at N 6000) and "CONJUNCTIVE (AND) EXCESS BEYOND K16", site excess +0.0857 [+0.0637, +0.1077];
+          floor passed at N 6000 and 20000; the raw and tree arms UNANSWERABLE, as declared. A known limit of the pairwise
+          state; no change to E3 (#480)'
+      - id: 'decay before the read (decay_read) on two corpora (#467)'
+        date: 2026-12-09
+        result: 'NO DECISION, the lazy default stays. Log-likelihood gain from decaying first: bridge06 +0.0010 overall,
+          +0.0063 at gaps of 7 days or more; assist17 -0.0008 overall, -0.0058 at 7 days or more. A fixed-forgetting-shape
+          rival and a two-timescale model are queued against it (#480)'
   # added 4 Nov 2026 (design note reviews/2026-11-04-value-form-design-note.md and Amendment 1; adversary
   # reviews/2026-11-04-adversary-value-form-design.md; decision). No value entry existed before.
   - id: value-achievement
