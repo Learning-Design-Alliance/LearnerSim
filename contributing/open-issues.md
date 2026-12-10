@@ -9,12 +9,12 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | [Fill a target's estimand (T1)](#target-estimand) | 30 | `add-source.yml` |
 | [Give a target a fingerprint](#target-fingerprint) | 78 | `rung-c4-data-test.yml` |
 | [Confirm a target's age match](#target-age) | 0 | `add-source.yml` |
-| [Build or score a rival](#rival-unscored) | 54 | `propose-rival.yml` |
+| [Build or score a rival](#rival-unscored) | 53 | `propose-rival.yml` |
 | [Run an experiment that separates a rival](#experiment) | 21 | `experiment.yml` |
 | [Grouped work (several registry entries, one issue)](#group) | 2 | per member's kind |
 | [Maintenance and release work](#maintenance) | 8 | none |
 
-409 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
+408 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
 
 ## Help a mechanism climb a rung
 
@@ -384,7 +384,6 @@ None open.
 | self-concept-comparison/learner-specific perceived similarity | not built | each learner holds their own map of which domains are alike (maths-music-poetry as near for one, art and maths as compatible for another); comparisons contrast across domains the learner sees as unlike and assimilate across those they see as alike (Helm et al. 2016; DCT, Moller & Marsh 2013) | cross-paths vary with each learner's rated similarity of the pair; the current form (one fixed FAMILY map) predicts no such moderation; needs data with similarity ratings or an experiment manipulating perceived similarity |
 | self-concept-comparison/general self-concept anchor (top-down) | not built | a stable general academic self-concept (Marsh/Shavelson hierarchy, top) pulls every domain self-concept toward it, beyond relative performance; current form has only a small random general residual (phi .15, AR over 36 weeks), not a trait anchor with a top-down weight | domain self-concepts share a stable person factor that predicts later domain self-concept beyond achievement (top-down vs bottom-up cross-lagged models); a learner high in general SC keeps domain SC after a poor term |
 | self-concept-comparison/feedback and reflected appraisal | not built | self-concept follows grades and teacher or parent feedback, not the learner's own comparison of accuracies | cross-paths larger on grades than tests at a fixed age (K53 reading 1 already shows this); a grades-fed self-concept reproduces the instrument contrast, the current form does not |
-| self-concept-comparison/age-dependent comparison | not built | comparison processes develop through elementary school (Harter; Arens & Preckel 2018 discussion), so A rises with age | cross-path size increases from grade 2-3 to 5-6 (Ehm et al. 2014: contrast only at grade 3); part of the age-as-input item |
 | effort-state/ten-day day state | not built | the earlier form: the day state keeps a half-life of 10 school days (EFF_HALF 10, the default before D0029) | day-to-day carry-over of about .93 against the sources' .21 (Vasalampi et al. 2021) and .07-.08 (Malmberg & Martin 2019); the short-lag form replaced it in the release base (D0029) |
 | effort-state/state matters more on harder items | not built | Withheld until the study it comes from is published; the setting stands as set. | PISA: anxiety costs more on harder items (-0.022), self-efficacy helps more (+0.036); an additive term cannot produce a difficulty slope (findings.yaml F-pisa-affect; archived MODEL-OF-LEARNING.md P8) |
 | effort-state/effort and attention as two states | not built | effort (intensity, persistence; Brehm motivational intensity) and attention (sustained focus, lapses, mind-wandering; Smallwood & Schooler) vary separately: high effort with lapses, or focus with little effort | lapses widen both RT tails (McVay & Kane 2012: TUT r .304 with the slow tail, -.260 with the fastest responses) and give errors on easy items at normal or slow speed; low effort gives rapid guesses and giving up on hard items; motive moves the lapse rate (Seli 2015; Epstein 2011, children), so the… |

@@ -6506,24 +6506,6 @@
    "prediction": "cross-paths larger on grades than tests at a fixed age (K53 reading 1 already shows this); a grades-fed self-concept reproduces the instrument contrast, the current form does not"
   },
   {
-   "id": "rival-unscored/self-concept-comparison/age-dependent comparison",
-   "kind": "rival-unscored",
-   "title": "self-concept-comparison: build and score the rival 'age-dependent comparison'",
-   "labels": [
-    "kind:rival",
-    "rung:C3"
-   ],
-   "template": "propose-rival.yml",
-   "entry": {
-    "file": "model/mechanisms.yaml",
-    "id": "self-concept-comparison/age-dependent comparison"
-   },
-   "built": false,
-   "switch": "",
-   "mechanism": "comparison processes develop through elementary school (Harter; Arens & Preckel 2018 discussion), so A rises with age",
-   "prediction": "cross-path size increases from grade 2-3 to 5-6 (Ehm et al. 2014: contrast only at grade 3); part of the age-as-input item"
-  },
-  {
    "id": "rival-unscored/effort-state/ten-day day state",
    "kind": "rival-unscored",
    "title": "effort-state: build and score the rival 'ten-day day state'",
