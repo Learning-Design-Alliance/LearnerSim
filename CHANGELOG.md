@@ -5,6 +5,12 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **Minor (1.2.0): LAPSE-RLC is the default claim reader** (D0075). `CLAIM_READER` moves from `"e3"` to
+  `"lapse-rlc"`, so a mastery claim read with no reader named is an unannounced claim: where the component has a taught
+  neighbour it allows for the learner choosing the neighbour's procedure, and elsewhere it is E3's decision unchanged.
+  It changes what a mastery claim says, not the simulated learners, the release base or E3's posterior; no fast-tier
+  statistic, band or target moves. E3's claim as flown stays available as `reader="e3"`, named as an announced claim,
+  byte-identical (`checks/test_claim_reader.py`).
 - `model/claim_reader.py`, the mastery-claim readers, behind the switch `CLAIM_READER` (default `"e3"`, no model
   output changes). `"e3"` is E3's claim as flown, read on the continuous domain curve (the crossing solved on the
   curve, never on a fixed grid; a decision within 1e-12 of its threshold goes to review) and named as an announced
