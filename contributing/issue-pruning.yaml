@@ -286,3 +286,22 @@ extra:
   note: Both are fitting targets with a band but no code that computes them from a run, so no calibration can use them. Each
     readout passes an identity check (other statistics unchanged) and a sensitivity check (a planted change moves it beyond
     seed noise).
+- id: target-new/attribution-persistence/post-error-accuracy-other
+  labels:
+  - kind:target
+  title: 'Target PE_gap_other: post-error minus post-correct accuracy on non-trap items in cued practice'
+  note: Registered in experiments/post-error-split (replaces the pooled target of issue 458). Within a learner and a sitting,
+    first-attempt accuracy on the next same-band item after an error minus after a correct answer, no hint on either, on
+    items that are not misconception traps, where the item's component is announced (blocked practice). The current form
+    gives at most zero there (effort fixed for the day; smaller gain on a failure); post-error-adjustment gives at least
+    zero, so this is the cell whose sign separates them. UNANSWERABLE today, because no corpus held or open marks items as
+    non-trap. Done looks like a corpus or a checked trap coder that makes the cell selectable, then the floor in the plan.
+- id: target-new/attribution-persistence/post-error-accuracy-trap
+  labels:
+  - kind:target
+  title: 'Target PE_gap_trap: post-error minus post-correct accuracy on misconception-trap items'
+  note: Registered in experiments/post-error-split (replaces the pooled target of issue 458). The same statistic on
+    misconception-trap items. The current form allows a positive gap there (correct_error can switch the fragment off for
+    the rest of the sitting; formal/supports/LearnerSimSpec SchoolDay.postError_within_sitting_positive), so its sign
+    cannot sink the form; it is report-only until a size band is sourced. UNANSWERABLE today, because no corpus held or open
+    tags misconception-trap items within learner sequences (Eedi's distractor labels are question-level only).

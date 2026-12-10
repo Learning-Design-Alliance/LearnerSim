@@ -37,13 +37,5 @@
 ["model/versions/patterns_v7f.py", "TF_ratio", 1],
 ["model/versions/patterns_v7g.py", "TF_ratio", 1],
 ["model/versions/patterns_v7h.py", "TF_ratio", 1],
-["model/versions/patterns_v7i.py", "TF_ratio", 1],
-["site/explorer.html", "AT5_d", 1],
-["site/explorer.html", "G4_wa", 1],
-["site/explorer.html", "LE_d", 1],
-["site/explorer.html", "M1_neither_gain", 1],
-["site/explorer.html", "P10_spurt", 1],
-["site/explorer.html", "P10_var_ratio", 1],
-["site/explorer.html", "P8_pre_gain", 1],
-["site/explorer.html", "TF_ratio", 1]
+["model/versions/patterns_v7i.py", "TF_ratio", 1]
 ]}

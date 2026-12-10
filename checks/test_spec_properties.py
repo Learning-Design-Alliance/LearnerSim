@@ -1,0 +1,510 @@
+#!/usr/bin/env python3
+"""Property tests that tie the Lean specification of version 1.1.0 (formal/supports/LearnerSimSpec/) to the Python.
+
+Each test states, on the real code path, an invariant the spec proves of its Lean definition (SPEC.json lists which
+definition each test backs). The simulator runs at world.py's defaults (the release base); tests that need a world
+build one and run real school days (`school_day`), so the call structure is the one the spec models: `decay_to` once
+at the start of each school day, effort read once per (day, domain), attempts at the day's calendar time.
+
+    python3 checks/test_spec_properties.py      # exit 1 if any test fails (Hypothesis, derandomized)
+
+Needs `hypothesis` (checks/requirements-spec.txt). Prints pass or fail, and counts only; never a target's value.
+"""
+from __future__ import annotations
+
+import copy
+import functools
+import math
+import sys
+import traceback
+from pathlib import Path
+
+import numpy as np
+from hypothesis import HealthCheck, given, settings
+from hypothesis import strategies as st
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "model"))
+sys.path.insert(0, str(ROOT / "checks"))
+import world as W  # noqa: E402
+import response as RSP  # noqa: E402
+import e3_core as GS  # noqa: E402
+import estimator as E  # noqa: E402
+
+SET = settings(max_examples=25, deadline=None, derandomize=True, database=None,
+               suppress_health_check=[HealthCheck.too_slow, HealthCheck.data_too_large])
+TOL = 1e-10
+
+
+DAYS = (1, 4, 12, 30, 55)                                     # the school days a test may start from
+
+
+@functools.lru_cache(maxsize=None)
+def _world_after(seed: int, days: int):
+    w = W.build(seed)
+    for _ in range(days):
+        W.school_day(w)
+    for key in w.log:                                         # the answer log is not read here: keep copies small
+        w.log[key] = []
+    return w
+
+
+def world_after(seed: int, days: int):
+    """A fresh copy of the world after `days` real school days from build(seed)."""
+    return copy.deepcopy(_world_after(seed, days))
+
+
+def g9_ret_at(w, cal):
+    i, k = np.indices(w.theta.shape)
+    return W._g9_m1_ret(w, i.ravel(), k.ravel(), cal).reshape(w.theta.shape)
+
+
+# ------------------------------------------------------------------------------------------------ memory: decay_to
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), extra=st.integers(2, 150), cut=st.floats(0.05, 0.95))
+def test_decay_split_above_floor(seed, days, extra, cut):
+    """Memory.decayTo_split and decayTo_split_crossing: decay_to at c1 then c2 equals decay_to at c2 where the labile
+    fall to c2 leaves theta above the floor (theta, G, ret, fam); elsewhere the split never leaves theta lower."""
+    w0 = world_after(seed, days)
+    dc = float(w0.decay_cal)
+    c2 = dc + extra
+    c1 = dc + max(1.0, math.floor(cut * extra))
+    if c1 >= c2:
+        c1 = c2 - 1
+    w1, w2 = copy.deepcopy(w0), copy.deepcopy(w0)
+    W.decay_to(w1, c1)
+    W.decay_to(w1, c2)
+    W.decay_to(w2, c2)
+    lp, G, ret = w0.last_prac, w0.g9_G, w0.g9_ret
+    n2 = np.minimum(ret, g9_ret_at(w0, c2))
+    F = np.maximum(w0.theta0, W.FLOOR_FRAC * w0.peak)
+    above = (lp >= 0) & (lp <= dc) & (G > 0) & (w0.theta + G * (n2 - ret) > F)
+    assert above.any(), "no entry in the above-floor region"
+    for name in ("theta", "g9_G", "g9_ret"):
+        a, b = getattr(w1, name)[above], getattr(w2, name)[above]
+        assert np.allclose(a, b, rtol=1e-12, atol=1e-12), (name, float(np.abs(a - b).max()))
+    assert np.allclose(w1.fam, w2.fam, rtol=1e-12, atol=1e-12)
+    assert (w1.theta >= w2.theta - 1e-12).all(), float((w2.theta - w1.theta).max())
+
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), extra=st.floats(0.25, 200.0))
+def test_decay_bounds(seed, days, extra):
+    """Memory.decayTo_θ_le, decayTo_θ0_le, setRet_fall_ge: decay never raises theta, keeps it at or above theta0 where
+    it was, never raises ret or G, and keeps G non-negative."""
+    w0 = world_after(seed, days)
+    w = copy.deepcopy(w0)
+    W.decay_to(w, float(w0.decay_cal) + extra)
+    assert (w.theta <= w0.theta + TOL).all()
+    was = w0.theta >= w0.theta0
+    assert (w.theta[was] >= w0.theta0[was] - TOL).all()
+    assert (w.g9_ret <= w0.g9_ret + TOL).all() and (w.g9_ret <= 1 + TOL).all() and (w.g9_ret > 0).all()
+    assert (w.g9_G <= w0.g9_G + TOL).all() and (w.g9_G >= 0).all()
+
+
+@SET
+@given(S=st.floats(1e-12, 1e4), tev=st.floats(0, 1000), c1=st.floats(-10, 2000), dt=st.floats(0, 2000))
+def test_ret_bounds_and_antitone(S, tev, c1, dt):
+    """Memory.ret_pos, ret_le_one, ret_antitone on `_g9_m1_ret`."""
+    class Wx:
+        g9_S = np.array([[S]])
+        g9_tev = np.array([[tev]])
+    z = np.array([0])
+    r1, r2 = float(W._g9_m1_ret(Wx, z, z, c1)[0]), float(W._g9_m1_ret(Wx, z, z, c1 + dt)[0])
+    assert 0 <= r2 <= r1 <= 1
+
+
+# ------------------------------------------------------------------------------------------------ memory: practice
+
+def _practised(w, k):
+    """Learners who practised component k on an earlier day."""
+    cal = W.calendar(w.day)
+    return np.flatnonzero((w.last_prac[:, k] >= 0) & (w.last_prac[:, k] < cal))
+
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), k=st.integers(0, 7), ok=st.booleans())
+def test_space_first_retrieval_only(seed, days, k, ok):
+    """Memory.space, space_same_day, practice_then_space: a new day's first retrieval changes the half-life by the v7h
+    rule; a retrieval on the day of the last practice does not; through `attempt`, the second attempt of a day on a
+    component leaves the half-life the first one set."""
+    w = world_after(seed, days)
+    cal = W.calendar(w.day)
+    i = _practised(w, k)
+    if not len(i):
+        return
+    kk = np.full(len(i), k)
+    y = np.full(len(i), ok)
+    h0, gap = w.half[i, k].copy(), cal - w.last_prac[i, k]
+    R = 1 / (1 + gap / h0)
+    want = np.minimum(W.HALF_MAX, h0 * ((1 + W.SP_G2 * (1 - R)) if ok else W.SP_FAIL))
+    w1 = copy.deepcopy(w)
+    W.space(w1, i, kk, cal, y)
+    assert np.allclose(w1.half[i, k], want, rtol=1e-12)
+    w2 = copy.deepcopy(w)
+    w2.last_prac[i, k] = cal
+    W.space(w2, i, kk, cal, y)
+    assert np.array_equal(w2.half[i, k], h0)
+    # the real path: two attempts today on component k
+    d = k // W.PER_DOMAIN
+    at = len(w.log["guess"])
+    W.attempt(w, i, d, kk, np.full(len(i), -1), hints=False)
+    counted = ~np.concatenate(w.log["guess"][at:])   # a guessed or gamed attempt is no retrieval: no spacing
+    h1 = w.half[i, k].copy()
+    W.attempt(w, i, d, kk, np.full(len(i), -1), hints=False)
+    assert counted.any()
+    assert np.array_equal(w.half[i, k][counted], h1[counted])
+
+
+def _attempt_with_record(w, i, k, **kw):
+    d = k // W.PER_DOMAIN
+    before = {n: getattr(w, n)[i, k].copy() for n in ("theta", "g9_G", "g9_ret", "fam", "last_prac")}
+    before["L"] = w.limit()[i, k].copy()
+    at = len(w.log["guess"])
+    y = W.attempt(w, i, d, np.full(len(i), k), np.full(len(i), -1), hints=False, **kw)
+    guess = np.concatenate(w.log["guess"][at:])
+    return before, y, guess
+
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), k=st.integers(0, 7), tau=st.one_of(st.none(),
+       st.floats(-1.5, 3.0)))
+def test_practice_memory_path(seed, days, k, tau):
+    """Memory.practice, event_ret, event_restores, g9Add: after a counted retrieval ret is 1, tev and last_prac are the
+    day, G grows by the theta gain dg, and theta grows by dg plus at most the labile loss G (1 - ret)."""
+    w = world_after(seed, days)
+    cal = W.calendar(w.day)
+    i = np.arange(0, W.N_LEARNERS, 7)
+    b, y, guess = _attempt_with_record(w, i, k, tau=tau)
+    ev = ~guess
+    if not ev.any():
+        return
+    assert (w.g9_ret[i, k][ev] == 1).all() and (w.g9_tev[i, k][ev] == cal).all()
+    assert (w.last_prac[i, k][ev] == cal).all()
+    dG = w.g9_G[i, k] - b["g9_G"]
+    dth = w.theta[i, k] - b["theta"]
+    assert (dG[ev] >= -TOL).all()
+    assert (dth[ev] >= dG[ev] - 1e-9).all()
+    assert (dth[ev] <= dG[ev] + b["g9_G"][ev] * (1 - b["g9_ret"][ev]) + 1e-9).all()
+    famw = b["fam"] + W.FAM_G * (1 - b["fam"])
+    assert np.allclose(w.fam[i, k], famw, rtol=1e-12)
+
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), k=st.integers(0, 7))
+def test_practice_gain_bounds(seed, days, k):
+    """Practice.gain_nonneg, step_ge, step_le_limit, step_fixed: the gain dg = g max(0, 1 - theta / L) with g >= 0;
+    no gain at or above the limit; a gain of at most L keeps theta at or below it."""
+    w = world_after(seed, days)
+    i = np.arange(W.N_LEARNERS)
+    b, y, guess = _attempt_with_record(w, i, k)
+    dG = w.g9_G[i, k] - b["g9_G"]
+    frac = np.maximum(0, 1 - b["theta"] / b["L"])
+    assert (dG >= -TOL).all()
+    assert (dG[frac == 0] == 0).all()
+    pos = frac > 0
+    g = dG[pos] / frac[pos]
+    assert (g >= -TOL).all()
+    small = b["theta"][pos] <= b["L"][pos]
+    small &= g <= b["L"][pos]
+    assert (b["theta"][pos][small] + dG[pos][small] <= b["L"][pos][small] + 1e-9).all()
+
+
+# ------------------------------------------------------------------------------------------------ observation
+
+@SET
+@given(t1=st.floats(-5, 5), t2=st.floats(-5, 5), f1=st.floats(-1, 2), f2=st.floats(-1, 2), q=st.floats(0, 1),
+       q2=st.floats(0, 1), kn=st.floats(0, 1), rec=st.floats(0, 1), mc=st.booleans())
+def test_observation_functions(t1, t2, f1, f2, q, q2, kn, rec, mc):
+    """Observation.ability_mono, known_mono, respond_mem, observed_mem, observed_mono, known_rise_lowers_answer on the
+    real `ability`, `known`, `respond` and `response.observed`."""
+    lo, hi = sorted((math.exp(t1), math.exp(t2)))
+    assert W.ability(lo) <= W.ability(hi) + TOL
+    a, b_ = sorted((f1, f2))
+    ka, kb = float(W.known(a)), float(W.known(b_))
+    assert 0 <= ka <= kb + TOL <= W.USE_KNOWN + 2 * TOL
+    r = float(W.respond(q, kn))
+    assert -TOL <= r <= 1 + TOL
+    if q > 1 - W.SLIP and kn < 1:
+        assert W.respond(q, min(1.0, kn + 0.1)) <= r + TOL
+    o1, o2 = (float(RSP.observed(x, mc, rec)) for x in sorted((q, q2)))
+    assert -TOL <= o1 <= o2 + TOL <= 1 + 2 * TOL
+    if mc:
+        assert o1 >= RSP.chance() - TOL
+
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS))
+def test_answer_chance_bounds(seed, days):
+    """Observation.q_mem, observed_mem through a real school day: every answer chance `attempt` computes is in [0, 1]
+    and, on multiple choice, at least the chance level."""
+    w = world_after(seed, days)
+    seen = []
+    orig = W.RSP.observed
+
+    def rec(q, mc, *r, **kw):
+        out = orig(q, mc, *r, **kw)
+        seen.append((np.asarray(out, float).ravel(), np.broadcast_to(mc, np.shape(out)).ravel()))
+        return out
+    W.RSP.observed = rec
+    try:
+        W.school_day(w)
+    finally:
+        W.RSP.observed = orig
+    assert seen
+    p = np.concatenate([s[0] for s in seen])
+    mc = np.concatenate([s[1] for s in seen]).astype(bool)
+    assert (p >= -TOL).all() and (p <= 1 + TOL).all()
+    assert (p[mc] >= RSP.chance() - TOL).all()
+
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), conf=st.floats(0.01, 0.99))
+def test_correction_never_switches_on(seed, days, conf):
+    """Observation.misAfter_le, fires_after_imp, fires_switched_off: after `correct_error` the fragment answers a trap
+    item only if it answered before; the priority never rises where it was at or above its floor."""
+    w = world_after(seed, days)
+    L = w.limit()
+    ks = [k for k in range(W.K) if w.prim_of[k] >= 0 and k % W.PER_DOMAIN < 8 and k // W.PER_DOMAIN in W.TAUGHT]
+    for k in ks[:6]:
+        items = w.practice_items[k, :w.practice_n[k]]
+        traps = items[w.item_trap[items]]
+        if not len(traps):
+            continue
+        item = int(traps[0])
+        i = np.arange(W.N_LEARNERS)
+        kk = np.full(len(i), k)
+        it = np.full(len(i), item)
+        frac = w.theta[i, k] / L[i, k]
+        before = W.fires(w, i, kk, it, frac)
+        c = w.item_ctx[item]
+        mis0 = W.mis_get(w, i, kk, c).copy()
+        pk = w.prim_peak[i, np.maximum(w.prim_of[k], 0), c]
+        w2 = copy.deepcopy(w)
+        W.correct_error(w2, i, kk, it, np.full(len(i), conf), L)
+        after = W.fires(w2, i, kk, it, frac)
+        assert not (after & ~before).any()
+        ok = mis0 >= W.MIS_FLOOR * pk
+        assert (W.mis_get(w2, i, kk, c)[ok] <= mis0[ok] + TOL).all()
+
+
+# ------------------------------------------------------------------------------------------------ the school day
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS))
+def test_school_day_effort_once(seed, days):
+    """SchoolDay.taus_fixed, effort_ignores_outcomes: in a real school day effort is computed once per taught domain,
+    and slot j's attempt gets that tau less a constant times j, whatever the earlier slots returned."""
+    w = world_after(seed, days)
+    calls, passed = [], []
+    eff, att = W.effort, W.attempt
+
+    def eff_rec(w_, idx, d):
+        out = eff(w_, idx, d)
+        calls.append((d, np.asarray(idx).copy(), out.copy()))
+        return out
+
+    def att_rec(w_, idx, d, *a, **kw):
+        passed.append((d, np.asarray(idx).copy(), np.asarray(kw.get("tau")).copy()))
+        return att(w_, idx, d, *a, **kw)
+    W.effort, W.attempt = eff_rec, att_rec
+    try:
+        W.school_day(w)
+    finally:
+        W.effort, W.attempt = eff, att
+    assert [c[0] for c in calls] == list(W.TAUGHT)
+    dec = None
+    for d, idx, tau in calls:
+        slot = 0
+        for d2, idx2, tau2 in passed:
+            if d2 != d:
+                continue
+            got = tau2 - tau[idx2]
+            if slot == 0:
+                assert np.allclose(got, 0, atol=TOL)
+            else:
+                step = -got / slot
+                assert np.allclose(step, step[0], atol=1e-12)
+                dec = step[0] if dec is None else dec
+                assert abs(step[0] - dec) < 1e-12
+            slot += 1
+
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), delta=st.floats(0.05, 2.0), d_i=st.integers(0, 3))
+def test_helplessness_reaches_effort_next_day(seed, days, delta, d_i):
+    """SchoolDay.helpless_ignores_today, helpless_next: helplessness moved during a day does not reach that day's
+    effort; helplessness at the day's start shifts its effort by exactly its change; at the day's end it is multiplied
+    by HELP_DECAY."""
+    d = W.TAUGHT[d_i]
+    w0 = world_after(seed, days)
+    taus = {}
+    for tag, bump_now, bump_mid in (("base", 0.0, 0.0), ("start", delta, 0.0), ("mid", 0.0, delta)):
+        w = copy.deepcopy(w0)
+        w.helpless[:, d] += bump_now
+        rec = []
+        eff, att = W.effort, W.attempt
+        done = [False]
+
+        def eff_rec(w_, idx, dd):
+            out = eff(w_, idx, dd)
+            rec.append((dd, out.copy()))
+            return out
+
+        def att_mid(w_, idx, dd, *a, **kw):
+            r = att(w_, idx, dd, *a, **kw)
+            if dd == d and not done[0] and bump_mid:
+                w_.helpless[:, d] += bump_mid
+                done[0] = True
+            return r
+        W.effort, W.attempt = eff_rec, att_mid
+        try:
+            h_pre = w.helpless.copy()
+            W.school_day(w)
+        finally:
+            W.effort, W.attempt = eff, att
+        taus[tag] = (dict(rec), h_pre, w.helpless.copy())
+    base = taus["base"][0][d]
+    assert np.allclose(taus["start"][0][d], base - delta, atol=1e-9)
+    assert np.array_equal(taus["mid"][0][d], base)
+    for dd in W.TAUGHT:
+        if dd != d:
+            assert np.array_equal(taus["mid"][0][dd], taus["base"][0][dd])
+    # the end of the day: h(t + 1) = HELP_DECAY (h(t) + the day's attributions); a bump in the day adds HELP_DECAY x bump
+    hb, hm = taus["base"][2][:, d], taus["mid"][2][:, d]
+    gap = hm - hb
+    assert np.allclose(np.median(gap), W.HELP_DECAY * delta, atol=1e-9)
+
+
+# ------------------------------------------------------------------------------------------------ E3
+
+@SET
+@given(a=st.floats(0.05, 4), b=st.floats(-4, 4), c=st.floats(0, 0.4), dd=st.floats(0.5, 1.0), Sm=st.floats(-6, 6),
+       v=st.floats(1e-6, 10), y=st.sampled_from([0.0, 1.0]))
+def test_e3_step(a, b, c, dd, Sm, v, y):
+    """E3.J_pos, g_sign, post_var on `e3_core.step` (moment matching): J > 0, g has the sign of y - P, and the
+    moment-matched variance 1 / (1/v + J) = v - v^2 J_o lies in [(1 - 0.95) v, v]."""
+    d = max(dd, c + 0.05)
+    g, J = GS.step(np.array([a]), np.array([b]), np.array([c]), np.array([d]), np.array([Sm]), np.array([v]),
+                   np.array([y]), True)
+    g, J = float(g[0]), float(J[0])
+    assert J > 0
+    assert (g >= 0) if y == 1 else (g <= 0)
+    post = 1 / (1 / v + J)
+    Jo = J / (1 + v * J)
+    assert math.isclose(post, v - v * v * Jo, rel_tol=1e-9, abs_tol=1e-15)
+    assert (1 - 0.95) * v * (1 - 1e-9) <= post <= v
+
+
+def _e3_world():
+    import test_e3_re as R
+    E.set_forgetting(None)                                   # ACT-R, E3's default law
+    at, m = R.world()
+    m.meta.pop("gap", None)                                  # the defaults: no gap term,
+    m.meta["decay_read"] = False                             # the lazy decay
+    return at, m
+
+
+@SET
+@given(row=st.integers(0, 10_000), shift_days=st.sampled_from(DAYS))
+def test_e3_filter_lazy_read(row, shift_days):
+    """E3.predictive_ignores_gap, update_prec on `run_filter`: moving a learner's later answers later (same order)
+    leaves the moved answer's predictive mean, variance and P exactly as they were; with decay_read on the same move
+    changes them (the test can see a change)."""
+    at, m = _e3_world()
+    ob = at.ob
+    j = row % at.n
+    if at.step[j] == 0:
+        return
+    l = at.l[j]
+    mv = (at.l == l) & (np.arange(at.n) >= j)
+    t2 = ob.t.copy()
+    t2[mv] += shift_days * E.DAY
+    ob2 = E.Obs(ob.l, ob.i, ob.k, ob.y, t2, ob.mc, ob.help)
+    at2 = E.Att(ob2)
+    assert np.array_equal(at2.ob.t, t2) and np.array_equal(at2.l, at.l)
+    o1, o2 = E.run_filter(at, m), E.run_filter(at2, m)
+    for key in ("m", "v", "P"):
+        assert o1[key][j] == o2[key][j], key
+    assert (o1["hist"]["q"] > 0).all()
+    m.meta["decay_read"] = True
+    p1, p2 = E.run_filter(at, m)["P"][j], E.run_filter(at2, m)["P"][j]
+    m.meta["decay_read"] = False
+    assert p1 != p2
+
+
+def _one_learner(m, items, ys, gap_days, law):
+    """One learner, one component: answers `items` at one time, then a last answer `gap_days` later. Returns the last
+    answer's (m, v, P) under the lazy read and under decay_read, and the evidence (q, s) the earlier answers left."""
+    E.set_forgetting(law)
+    n = len(items)
+    t = np.r_[np.full(n - 1, 40 * E.DAY), 40 * E.DAY + gap_days * E.DAY]
+    ob = E.Obs(np.zeros(n, np.int64), np.asarray(items, np.int64), np.zeros(n, np.int64), np.asarray(ys, float), t,
+               np.zeros(n, bool), np.zeros(n, np.int8))
+    at = E.Att(ob)
+    out = {}
+    for arm, dr in (("lazy", False), ("read", True)):
+        o = E.run_filter(at, m, adf=True, decay_read=dr)
+        out[arm] = (float(o["m"][-1]), float(o["v"][-1]), float(o["P"][-1]))
+    h = E.run_filter(E.Att(ob.subset(np.arange(n - 1))), m, adf=True, decay_read=False)["hist"]
+    out["q"], out["s"] = float(h["q"][-1]), float(h["s"][-1])
+    E.set_forgetting(None)
+    return out
+
+
+@settings(SET, max_examples=80)
+@given(mu=st.floats(-1.5, 0.5), w=st.floats(0.3, 1.5), d=st.floats(0.1, 1.0),
+       its=st.lists(st.tuples(st.floats(0.3, 2.5), st.floats(-2.5, 2.5), st.floats(0, 0.3), st.floats(0.85, 1.0)),
+                    min_size=2, max_size=2),
+       pre=st.lists(st.tuples(st.integers(0, 1), st.sampled_from((0, 1, 1))), min_size=1, max_size=6),
+       gap=st.floats(0.0, 200.0), law=st.sampled_from(("actr", "pow", "exp")))
+def test_e3_decay_read_forecast(mu, w, d, its, pre, gap, law):
+    """E3.predictive_mean_decay_one and predictive_mean_decay_le on `run_filter`, one component: decaying the evidence
+    to the answer's time before the read (decay_read) leaves the forecast unchanged at a zero gap, and after a gap
+    never raises it when the evidence lies at or above the prior (e = s - mu q >= 0): the predictive mean does not
+    rise, and P does not rise while the decayed mean plus the practice term is at or above the item's difficulty
+    (below it the wider variance can lift P). With e < 0 the decayed forecast rises toward the prior; not asserted."""
+    its = [(a, b, c, max(dd, c + 0.05)) for a, b, c, dd in its]
+    prior = GS.Prior("dense", np.array([mu]), np.array([d]), W=np.array([[w]]), name="test")
+    m = E.Model(K=1, a=np.array([x[0] for x in its]), b=np.array([x[1] for x in its]),
+                c=np.array([x[2] for x in its]), d=np.array([x[3] for x in its]), beta=0.15, prior=prior,
+                a_ref=np.ones(1), b_ref=np.zeros(1), c_cr=0.02, d_cr=0.97)
+    m.meta.pop("gap", None)
+    m.meta.pop("re", None)
+    items, ys = [p[0] for p in pre] + [1], [p[1] for p in pre] + [1]
+    o0 = _one_learner(m, items, ys, 0.0, law)
+    assert o0["lazy"] == o0["read"]
+    o = _one_learner(m, items, ys, gap, law)
+    if o["s"] - mu * o["q"] < 0:
+        return
+    (ml, _, pl), (mr, _, pr) = o["lazy"], o["read"]
+    assert mr <= ml + 1e-12
+    if mr + m.beta * math.log(1 + len(pre)) >= m.b[1]:
+        assert pr <= pl + 1e-12
+
+
+TESTS = [test_decay_split_above_floor, test_decay_bounds, test_ret_bounds_and_antitone,
+         test_space_first_retrieval_only, test_practice_memory_path, test_practice_gain_bounds,
+         test_observation_functions, test_answer_chance_bounds, test_correction_never_switches_on,
+         test_school_day_effort_once, test_helplessness_reaches_effort_next_day, test_e3_step,
+         test_e3_filter_lazy_read,
+         test_e3_decay_read_forecast]
+
+
+def main() -> int:
+    bad = 0
+    for t in TESTS:
+        try:
+            t()
+            print(f"PASS  {t.__name__}")
+        except Exception:
+            bad += 1
+            print(f"FAIL  {t.__name__}")
+            traceback.print_exc(limit=3)
+    print(f"SPEC PROPERTY TESTS {'PASS' if not bad else 'FAIL'}: {len(TESTS) - bad} of {len(TESTS)}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

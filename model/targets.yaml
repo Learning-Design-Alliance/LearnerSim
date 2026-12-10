@@ -61,8 +61,8 @@ entries:
   age_status: PART
   age_note: all ages pooled (meta reports age differences)
   discriminating:
-    value: 'no'
-    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    value: 'yes'
+    basis: 'moved (|z| >= 3) by 1 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_discrimination'
   role: held-out
   role_basis: banded statistic of live pattern AT1, used in no fit record
   mapping_record: reviews/mapping-fill/A.yaml
@@ -364,8 +364,8 @@ entries:
   age_status: PART
   age_note: pooled
   discriminating:
-    value: 'yes'
-    basis: moved (|z| >= 3) by 1 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    value: 'no'
+    basis: 'moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9)'
   role: held-out
   role_basis: banded statistic of live pattern AT3, used in no fit record
   mapping_basis: Burnette 2013 in-press copy pp. 35, 42, 96-97; patterns.py 1149; world.py 2285 (beta lowered by ability attributions)
@@ -394,7 +394,7 @@ entries:
   age_note: pooled
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 1 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 1 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_attribution'
   role: held-out
   role_basis: banded statistic of live pattern AT3, used in no fit record
   mapping_basis: Burnette 2013 in-press copy pp. 35, 41-42, 96-97 (Tables 1-2); patterns.py 1146-1149; world.py 1795-1810
@@ -449,8 +449,8 @@ entries:
     pending: ingest
   age_status: 'ON'
   discriminating:
-    value: 'yes'
-    basis: moved (|z| >= 3) by 3 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    value: 'no'
+    basis: 'moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9)'
   role: held-out
   role_basis: banded statistic of live pattern AT4, used in no fit record
   provisional: false
@@ -474,7 +474,7 @@ entries:
   age_note: pooled; Yeager grade 9
   discriminating:
     value: 'no'
-    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9)'
   role: held-out
   role_basis: banded statistic of live pattern AT5, used in no fit record
   mapping_record: reviews/mapping-fill/A.yaml
@@ -525,7 +525,7 @@ entries:
   age_note: secondary education
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 1 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 2 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_belonging, belonging_frozen'
   role: held-out
   role_basis: banded statistic of live pattern B1, used in no fit record
   staged: 'STAGED_OFF_AGE_2 stands_disclosed_transfer: TIMSS Grade 4 is a country-level ordering of school belonging, not
@@ -1905,9 +1905,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 5 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: 'score.NOT_CREDITED: bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their
-    trap errors on the current base (full size, seeds 0-4; .29-.50 in the'
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: score.NOT_CREDITED: bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their trap errors on the current base (full size, seeds 0-4; .29-.50 in the'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   route_check:
     key: C4G_bottom
     sources:
@@ -2163,9 +2175,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 6 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: 'score.NOT_CREDITED: bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their
-    trap errors on the current base (full size, seeds 0-4; .29-.50 in the'
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: score.NOT_CREDITED: bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their trap errors on the current base (full size, seeds 0-4; .29-.50 in the'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   provisional: true
 - key: C4S_top
   pattern: C4
@@ -2412,9 +2436,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 5 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: 'score.NOT_CREDITED: bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their
-    trap errors on the current base (full size, seeds 0-4; .29-.50 in the'
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: score.NOT_CREDITED: bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their trap errors on the current base (full size, seeds 0-4; .29-.50 in the'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   provisional: true
 - key: C4_bottom
   pattern: C4
@@ -3122,7 +3158,7 @@ entries:
   age_note: third grade, about 8-9 (XES3G5M); corrected 10 Nov 2026 from PART "as C4", a catalogue copy of the Eedi row (reviews/2026-11-09-age-match-b.yaml)
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 4 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 4 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by space_v7f, no_forgetting, no_growth_coupling, no_gaming'
   role: held-out
   role_basis: banded statistic of live pattern D1, used in no fit record
   mapping_basis: Withheld until the study it comes from is published; the setting stands as set.
@@ -3154,7 +3190,7 @@ entries:
   age_note: third grade, about 8-9 (XES3G5M); corrected 10 Nov 2026 from PART "as C4", a catalogue copy of the Eedi row (reviews/2026-11-09-age-match-b.yaml)
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 1 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 3 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_misconceptions, no_growth_coupling, no_gaming'
   role: held-out
   role_basis: banded statistic of live pattern D1, used in no fit record
   mapping_basis: Withheld until the study it comes from is published; the setting stands as set.
@@ -8028,6 +8064,9 @@ entries:
     corrected: []
   age_status: 'OFF'
   age_note: ages about 12 to 14
+  discriminating:
+    value: 'yes'
+    basis: 'moved (|z| >= 3) by 1 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_gaming'
   role: held-out
   role_basis: 'D0031: a gaming statistic read with the source''s instrument; nothing was fitted to it (GAME_BASE was fitted
     to G2_share, which counts every attempt). Its detection floor is the fingerprint run''s (discrimination_v2.py)'
@@ -8050,8 +8089,8 @@ entries:
   age_status: 'OFF'
   age_note: N 70 middle-school students, one Cognitive Tutor lesson
   discriminating:
-    value: 'yes'
-    basis: moved (|z| >= 3) by 1 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    value: 'unspecified'
+    basis: 'not computable: not a finite scalar on every run, or no between-seed variance in the base'
   discriminating_staged:
     value: unspecified
     basis: 'not computable: not a finite scalar on every run, or no between-seed variance in the base'
@@ -8344,8 +8383,8 @@ entries:
   age_status: 'OFF'
   age_note: ages 12-14
   discriminating:
-    value: 'no'
-    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    value: 'unspecified'
+    basis: 'not computable: not a finite scalar on every run, or no between-seed variance in the base'
   discriminating_staged:
     value: unspecified
     basis: 'not computable: not a finite scalar on every run, or no between-seed variance in the base'
@@ -8533,7 +8572,7 @@ entries:
   age_note: not recorded
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 1 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 1 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_goals'
   role: held-out
   role_basis: banded statistic of live pattern G4, used in no fit record
   mapping_record: reviews/mapping-fill/A.yaml
@@ -8560,7 +8599,7 @@ entries:
   age_note: pooled; the scales behind it are used at ages 9–16
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 5 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 3 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by space_v7f, no_forgetting, no_growth_coupling'
   role: held-out
   role_basis: banded statistic of live pattern G4, used in no fit record
   mapping_record: reviews/mapping-fill/A.yaml
@@ -8606,8 +8645,8 @@ entries:
   age_status: PART
   age_note: not recorded
   discriminating:
-    value: 'no'
-    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    value: 'yes'
+    basis: 'moved (|z| >= 3) by 1 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_goals'
   role: held-out
   role_basis: banded statistic of live pattern G4, used in no fit record
   mapping_record: reviews/mapping-fill/B.yaml
@@ -8928,7 +8967,7 @@ entries:
   age_note: aged 14–15
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 3 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 5 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by space_v7f, no_forgetting, no_peers, no_help_seeking, no_gaming'
   role: held-out
   role_basis: banded statistic of live pattern H1, used in no fit record
   staged: 'STAGED_OFF_AGE_1 sign_only: top > bottom; H1_bottom/H1_top (and _1101b) levels report-only'
@@ -9277,7 +9316,7 @@ entries:
   age_note: aged 14–15
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 5 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 2 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_parents, no_help_seeking'
   role: held-out
   role_basis: banded statistic of live pattern H1, used in no fit record
   staged: 'STAGED_OFF_AGE_1 sign_only: top > bottom; H1_bottom/H1_top (and _1101b) levels report-only'
@@ -10287,7 +10326,7 @@ entries:
   age_note: university
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 6 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 6 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by space_v7f, no_forgetting, no_misconceptions, no_familiarity, no_elimination, no_teacher_refute'
   role: held-out
   role_basis: banded statistic of live pattern KP-a, used in no fit record
   mapping_record: reviews/mapping-fill/B.yaml
@@ -10553,9 +10592,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 7 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: 'score.NOT_CREDITED: strong arm runs on teacher knowledge (refutation; fails without it on both seeds), not
-    the source''s teaching mode (K24)'
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: score.NOT_CREDITED: strong arm runs on teacher knowledge (refutation; fails without it on both seeds), not the source''s teaching mode (K24)'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   staged: 'STAGED_OFF_AGE_1 report_only: no FCI-style model analysis below university; Bao-Redish densities are properties
             of the item set'
   provisional: true
@@ -10794,9 +10845,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 7 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: 'score.NOT_CREDITED: strong arm runs on teacher knowledge (refutation; fails without it on both seeds), not
-    the source''s teaching mode (K24)'
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: score.NOT_CREDITED: strong arm runs on teacher knowledge (refutation; fails without it on both seeds), not the source''s teaching mode (K24)'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   haze_codes_proposed:
     codes:
     - ID
@@ -12020,7 +12083,7 @@ entries:
   age_note: ages ~5-16 (diSessa et al. 2004)
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 6 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 5 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by space_v7f, no_forgetting, no_misconceptions, no_teacher_refute, no_growth_coupling'
   role: held-out
   role_basis: banded statistic of live pattern KP-g, used in no fit record
   mapping_record: reviews/mapping-fill/B.yaml
@@ -12052,7 +12115,7 @@ entries:
   age_status: PART
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 5 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 2 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_discrimination, no_familiarity'
   role: held-out
   role_basis: banded statistic of live pattern LA, used in no fit record
   mapping_basis: 'Breuer et al. 2023 full text (Europe PMC XML): §2 effect sizes (d_av formula), §3.1.3, Tables 2, 3, 6; reviews/2026-10-31-c4-la-ee1-target-review.md
@@ -12086,7 +12149,7 @@ entries:
   age_note: pooled
   discriminating:
     value: 'no'
-    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9)'
   role: held-out
   role_basis: banded statistic of live pattern LA, used in no fit record
   staged: 'STAGED_OFF_AGE_2 stands_disclosed_transfer: no age moderator reported'
@@ -13067,7 +13130,7 @@ entries:
   age_note: upper-level undergraduates
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 2 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 3 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_misconceptions, no_span, no_familiarity'
   role: held-out
   role_basis: banded statistic of live pattern LC, used in no fit record
   mapping_record: reviews/mapping-fill/B.yaml

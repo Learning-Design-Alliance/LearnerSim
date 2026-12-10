@@ -1,0 +1,168 @@
+{
+ "seed": 0,
+ "sittings": 40,
+ "items": 40,
+ "learners": 1500,
+ "arms": {
+  "base (STAMINA only)": {
+   "cross_subject_r": 0.09371901061221316,
+   "reliability": {
+    "maths": 0.2061072343163605,
+    "science": 0.15630424780350283
+   },
+   "cross_subject_r_disattenuated": 0.5221504863828414,
+   "partial_r_given_both_scores": 0.01059718866331492,
+   "partial_reliability": {
+    "maths": 0.019588745876877523,
+    "science": 0.09277243508934795
+   },
+   "partial_r_disattenuated": 0.24858669024326396,
+   "slope_vs_own_score": {
+    "maths": -0.42538371230687533,
+    "science": -0.26045092117147417
+   },
+   "slope_vs_other_score": {
+    "maths": -0.28934123442419113,
+    "science": -0.20932841537719227
+   },
+   "mean_slope": {
+    "maths": -0.005281332082551595,
+    "science": -0.0031612726704190117
+   }
+  },
+  "trait (FAT_SD .6, FAT_RHO .9)": {
+   "cross_subject_r": 0.2545779342235193,
+   "reliability": {
+    "maths": 0.42354204878035445,
+    "science": 0.29978660230468906
+   },
+   "cross_subject_r_disattenuated": 0.7144410195130783,
+   "partial_r_given_both_scores": 0.2173194527445128,
+   "partial_reliability": {
+    "maths": 0.3459064650063377,
+    "science": 0.25646984233903203
+   },
+   "partial_r_disattenuated": 0.7296273595173088,
+   "slope_vs_own_score": {
+    "maths": -0.33667797914020015,
+    "science": -0.24499434434418504
+   },
+   "slope_vs_other_score": {
+    "maths": -0.23139910657136314,
+    "science": -0.18521370115766136
+   },
+   "mean_slope": {
+    "maths": -0.00528156660412758,
+    "science": -0.0032628048780487806
+   }
+  },
+  "unshared (FAT_SD .6, FAT_RHO 0)": {
+   "cross_subject_r": 0.0600457572894639,
+   "reliability": {
+    "maths": 0.39642984899715233,
+    "science": 0.3262606617169666
+   },
+   "cross_subject_r_disattenuated": 0.16696167637413395,
+   "partial_r_given_both_scores": -0.0045548724914559555,
+   "partial_reliability": {
+    "maths": 0.31462704496921373,
+    "science": 0.2831450977434264
+   },
+   "partial_r_disattenuated": -0.015260672587422235,
+   "slope_vs_own_score": {
+    "maths": -0.34105140713285315,
+    "science": -0.24627702336451207
+   },
+   "slope_vs_other_score": {
+    "maths": -0.2563064546855026,
+    "science": -0.18343607893410072
+   },
+   "mean_slope": {
+    "maths": -0.0053607567229518455,
+    "science": -0.003273155096935585
+   }
+  },
+  "expertise (FAT_EXP .6)": {
+   "cross_subject_r": 0.02778087422120513,
+   "reliability": {
+    "maths": 0.05493293732357384,
+    "science": 0.09887047143910424
+   },
+   "cross_subject_r_disattenuated": 0.37696080376170515,
+   "partial_r_given_both_scores": 0.03137403189488348,
+   "partial_reliability": {
+    "maths": 0.013334742820631977,
+    "science": 0.08215642539896838
+   },
+   "partial_r_disattenuated": 0.9478884777959389,
+   "slope_vs_own_score": {
+    "maths": -0.026985611730840374,
+    "science": 0.04986756489565334
+   },
+   "slope_vs_other_score": {
+    "maths": 0.09519387569807293,
+    "science": 0.08190145519221825
+   },
+   "mean_slope": {
+    "maths": -0.0048087554721701065,
+    "science": -0.002898233270794247
+   }
+  },
+  "training, general (FAT_TRAIN .3)": {
+   "cross_subject_r": 0.13753024398360436,
+   "reliability": {
+    "maths": 0.21205155236826093,
+    "science": 0.1489193070768324
+   },
+   "cross_subject_r_disattenuated": 0.7739305352434188,
+   "partial_r_given_both_scores": 0.1165706857187066,
+   "partial_reliability": {
+    "maths": 0.15730450659181114,
+    "science": 0.13340401590714135
+   },
+   "partial_r_disattenuated": 0.8047005849444288,
+   "slope_vs_own_score": {
+    "maths": -0.2506593201965146,
+    "science": -0.14017633021261663
+   },
+   "slope_vs_other_score": {
+    "maths": -0.1635781978055261,
+    "science": -0.11088524300808372
+   },
+   "mean_slope": {
+    "maths": -0.0032881488430268925,
+    "science": -0.0019767667292057535
+   },
+   "science_slope_trained_minus_untrained": 0.0025090900155105202,
+   "maths_slope_trained_minus_untrained": 0.004100890391154293
+  },
+  "training, domain (FAT_TRAIN .3)": {
+   "cross_subject_r": 0.0676200656091237,
+   "reliability": {
+    "maths": 0.21205155236826093,
+    "science": 0.15630424780350283
+   },
+   "cross_subject_r_disattenuated": 0.37142357800904663,
+   "partial_r_given_both_scores": 0.0208204191951223,
+   "partial_reliability": {
+    "maths": 0.15746373399561392,
+    "science": 0.09286976003275552
+   },
+   "partial_r_disattenuated": 0.17217180586386346,
+   "slope_vs_own_score": {
+    "maths": -0.2506593201965146,
+    "science": -0.26045092117147417
+   },
+   "slope_vs_other_score": {
+    "maths": -0.16450367783679146,
+    "science": -0.20849860194137526
+   },
+   "mean_slope": {
+    "maths": -0.0032881488430268925,
+    "science": -0.0031612726704190117
+   },
+   "science_slope_trained_minus_untrained": 0.00025145480354115887,
+   "maths_slope_trained_minus_untrained": 0.004100890391154293
+  }
+ }
+}

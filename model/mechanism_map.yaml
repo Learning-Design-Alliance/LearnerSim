@@ -142,6 +142,54 @@ functions:
   sit_mass: infra:calendar
   v8e_sig0: value-achievement
   family: self-concept-comparison
+  dur_kept: memory-forgetting
+  _g9_cons_dol_mark: memory-forgetting
+  _g9_cons_fall: memory-forgetting
+  _g9_cons_move: memory-forgetting
+  _g9_cons_retr: memory-forgetting
+  _cons_night: memory-forgetting
+  _g9_dl_floor: memory-forgetting
+  _g9_dl_mark: memory-forgetting
+  _g9_tt_chain: memory-forgetting
+  _g9_m1_event: memory-forgetting
+  _g9_m1_init: memory-forgetting
+  _g9_m1_ret: memory-forgetting
+  init_wd: memory-forgetting
+  _wd_now: memory-forgetting
+  _wd_per: memory-forgetting
+  stamp_seen: memory-forgetting
+  item_lag: memory-forgetting
+  item_age: memory-forgetting
+  item_short: memory-forgetting
+  _wd_sleep_age: memory-forgetting
+  init_sleep: memory-forgetting
+  _sleep_window: memory-forgetting
+  r401_parts: item-memory
+  _r401_E: item-memory
+  _r401_same_day: item-memory
+  _r401_sd: item-memory
+  _r401_sdf: item-memory
+  fact_recall_p: item-memory
+  fact_u: item-memory
+  fact_update_stability: item-memory
+  _check_memory_config: infra:harness
+  state_sd: effort-state
+  _check_effort_state: infra:harness
+  _r407_route_time: hub
+  skip_form_terms: goals-behaviour
+  d2_dissim: discrimination
+  d2_eta: discrimination
+  d2_eta_grid: discrimination
+  _cond_eff: carry-over
+  init_absence: attendance
+  absent_today: attendance
+  _lesson_present: hub
+  fatigue_z: effort-state
+  fatigue_slope: effort-state
+  fatigue_position: effort-state
+  _r188_kbar: cognitive-load
+  _r188_known: cognitive-load
+  _r188_no_halving: cognitive-load
 ablations:
   space_v7f:
     names:
@@ -276,6 +324,11 @@ ablations:
     names:
     - effort-state
     note: clean_switches.SWITCHES (H4's arm rebuilt 18 Nov 2026); IDC 0, effort-state's identity channel only
+  no_board:
+    names:
+    - peer-help-networks
+    note: clean_switches.SWITCHES (LearnerSim 472, 10 Dec 2026); VIS_COST and VIS_PAP 0, the leaderboard's effect on optional
+      practice
   path_quit:
     names:
     - attribution-persistence
@@ -292,8 +345,8 @@ ablations:
     names:
     - goals-behaviour
     replaces_landed_arm:
-      note: 'clean_switches.SWITCHES (12 Nov 2026): GOAL_SCALE_GB 0 with ABL_GOALS 1 (the 12 Nov arm; ABL_GOALS stays
-              in world.py, so it reproduces as an override). Since (19 Nov 2026, row 222) the arm is GOAL_SCALE_GB 0 alone'
+      note: 'clean_switches.SWITCHES (12 Nov 2026): GOAL_SCALE_GB 0 with ABL_GOALS 1 (the 12 Nov arm; ABL_GOALS stays in
+        world.py, so it reproduces as an override). Since (19 Nov 2026, row 222) the arm is GOAL_SCALE_GB 0 alone'
       incomplete: []
     boundary:
       code_path: goal state goal_trait + goal_state (goals()) read by effort, skipping, optional practice, careless, harvest
@@ -306,7 +359,7 @@ ablations:
       keeps: 'goal dynamics (weekly_beliefs), help propensity and gaming onset (GOAL_SCALE_HSG: help-seeking-gaming''s),
         quitting''s goal term (GOAL_SCALE_Q: attribution-persistence''s), the board (GOAL_SCALE_VIS: peer-help-networks''),
         every main-stream draw (the explain draw has its own stream)'
-      anchors_at: 'world.py with the switches (built)'
+      anchors_at: world.py with the switches (built)
   no_forgetting:
     names:
     - memory-forgetting
@@ -349,9 +402,9 @@ ablations:
     - 'instrumented (N 200, 50 days): misconception errors 455 against the base''s 893; mean fragment priority .0009 (created
       from 0)'
     superseded_by: no_misconceptions
-    note: 'consolidate.ABLATIONS'' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
-            fixed by the ablation-defects worker); kept so the 2 Nov, 11 Nov and 12 Nov (result-landed.json) results it
-            produced stay explained'
+    note: consolidate.ABLATIONS' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
+      fixed by the ablation-defects worker); kept so the 2 Nov, 11 Nov and 12 Nov (result-landed.json) results it produced
+      stay explained
   no_misconceptions:
     names:
     - misconceptions
@@ -377,9 +430,9 @@ ablations:
     - 'G_TASK is already 0 at the base (S1 adopted): the arm is the base. Task-class knowledge psi (drawn N(0, 1) at build)
       still scales rich-task load (rich_score); no constant sets its spread'
     superseded_by: no_task_class
-    note: 'consolidate.ABLATIONS'' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
-            fixed by the ablation-defects worker); kept so the 2 Nov, 11 Nov and 12 Nov (result-landed.json) results it
-            produced stay explained'
+    note: consolidate.ABLATIONS' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
+      fixed by the ablation-defects worker); kept so the 2 Nov, 11 Nov and 12 Nov (result-landed.json) results it produced
+      stay explained
   no_task_class:
     names:
     - task-class-rich-tasks
@@ -399,9 +452,9 @@ ablations:
     incomplete:
     - 'Q_RUN (quitting after an error run) is not attribution: it fires whatever the attribution'
     superseded_by: no_attribution
-    note: 'consolidate.ABLATIONS'' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
-            fixed by the ablation-defects worker); kept so the 2 Nov, 11 Nov and 12 Nov (result-landed.json) results it
-            produced stay explained'
+    note: consolidate.ABLATIONS' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
+      fixed by the ablation-defects worker); kept so the 2 Nov, 11 Nov and 12 Nov (result-landed.json) results it produced
+      stay explained
   no_attribution:
     names:
     - attribution-persistence
@@ -422,9 +475,9 @@ ablations:
     - 'friendship ties still feed appraisal (weekly_belonging, RELATIONAL: friend count) and adolescence (FRIEND_V, off
       by default); practice_game''s spread is untouched'
     superseded_by: no_peers
-    note: 'consolidate.ABLATIONS'' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
-            fixed by the ablation-defects worker); kept so the 2 Nov, 11 Nov and 12 Nov (result-landed.json) results it
-            produced stay explained'
+    note: consolidate.ABLATIONS' arm (2 Nov audit), superseded 12 Nov 2026 by the isolated arm of the same name (clean_switches.SWITCHES,
+      fixed by the ablation-defects worker); kept so the 2 Nov, 11 Nov and 12 Nov (result-landed.json) results it produced
+      stay explained
   no_peers:
     names:
     - peer-help-networks
@@ -445,6 +498,8 @@ constants:
     - age_precycles (dead)
     - board_chance
     - build
+    - fatigue_slope (dead)
+    - fatigue_z (dead)
     - lessons
     - make_friends
     - new_cycle
@@ -452,12 +507,13 @@ constants:
     - practice_game
     - probe_u
     - puberty
+    - rich_score
     - school_day
     - start_adolescence
     - test_score
     - to_middle_school
     - v8e2_value_update (dead)
-    - v8f_value_update (dead)
+    - v8f_value_update
     - value_update (dead)
     - weekly_adolescence
     - weekly_belonging
@@ -475,10 +531,11 @@ constants:
     read_in:
     - age_precycles (dead)
     - build
+    - fatigue_z (dead)
     - sc_group
     - school_day
     - v8e2_value_update (dead)
-    - v8f_value_update (dead)
+    - v8f_value_update
     - value_update (dead)
     - weekly_beliefs
   PER_DOMAIN:
@@ -490,6 +547,7 @@ constants:
     - build
     - choose
     - comp
+    - d2_dissim
     - lessons
     - new_cycle
     - prior_z
@@ -509,7 +567,7 @@ constants:
     - lessons
     - new_cycle
     - practice_game
-    - rate
+    - rate (dead)
     - school_day
     - weekly_adolescence
     - weekly_beliefs
@@ -557,10 +615,11 @@ constants:
     reason: 'curriculum structure (domains, components, pacing, which components a composite task joins): read as index
       arithmetic or schedule by many mechanisms'
     read_in:
-    - _g9_init (dead)
+    - _g9_init
     - attempt (dead)
     - build
     - composite_item
+    - d2_dissim
     - init_miss_switches (dead)
     - logged_items
     - test_score
@@ -570,7 +629,7 @@ constants:
     owner: infra:items
     reason: 'item-bank layout: item -> component index arithmetic in every answering path'
     read_in:
-    - _g9_init (dead)
+    - _g9_init
     - answer_kind
     - answer_short
     - attempt (dead)
@@ -598,6 +657,7 @@ constants:
     read_in:
     - age_precycles (dead)
     - build
+    - init_absence (dead)
     - school_day
   C_COUPLING:
     owner: coupling
@@ -638,32 +698,39 @@ constants:
   S0:
     owner: item-memory
     read_in:
+    - fact_update_stability (dead)
     - update_stability
   G_STAB:
     owner: item-memory
     read_in:
+    - fact_update_stability
     - update_stability
   S_EXP:
     owner: item-memory
     read_in:
+    - fact_update_stability
     - update_stability
   R_EFF:
     owner: item-memory
     read_in:
+    - fact_update_stability
     - update_stability
   FAIL_FRAC:
     owner: item-memory
     read_in:
+    - fact_update_stability
     - update_stability
   STUDY_FRAC:
     owner: item-memory
     read_in:
+    - fact_update_stability
     - update_stability
   KC_HALF:
     owner: memory-forgetting
     reason: initial and reset half-life of every component (build, new_cycle); lessons set h = KC_HALF exp(BETA_LAMBDA (A
       - ENC_MID)); spacing's M1S saturation reference (off). A huge KC_HALF hits spacing's HALF_MAX cap (see no_forgetting)
     read_in:
+    - _lesson_present (dead)
     - _lesson_targeted
     - build
     - lessons
@@ -693,13 +760,23 @@ constants:
     - build
     - calendar
     - decay_to (dead)
+    - init_absence (dead)
     - school_day
-    - v8f_value_update (dead)
+    - v8f_value_update
     channels:
       _ic_extend: the interference clock's term/summer ratio (MEM_INTF, off)
       decay_to: decay_to locates the break to apply summer uses (SUMMER_USE, off)
       v8f_value_update: v8f's 12-week summer step for the value state (off)
+      init_absence: absences are drawn per half of the school year, split at the summer break (D0037)
   GAMMA_L:
+    owner: cognitive-load
+    read_in:
+    - attempt
+  ASSIST_STEPS:
+    owner: cognitive-load
+    read_in:
+    - attempt
+  ASSIST_ETA:
     owner: cognitive-load
     read_in:
     - attempt
@@ -726,10 +803,13 @@ constants:
     owner: item-memory
     read_in:
     - attempt
+    - fact_recall_p
+    - r401_parts
   MEM_FAST_DAYS:
     owner: item-memory
     read_in:
     - attempt
+    - fact_recall_p
   IDIO_SD:
     owner: observation-measurement
     read_in:
@@ -849,7 +929,10 @@ constants:
   ROLE_AUTO_KNOW:
     owner: known-state
     read_in:
+    - _r188_known
     - known
+    channels:
+      _r188_known: R188_KNOWN 4 counts a known step for M1's load by the known state's curve (row 188 follow-up)
   ROLE_AUTO_LOAD:
     owner: cognitive-load
     read_in:
@@ -968,14 +1051,14 @@ constants:
       value_units) or as value consequences; off at defaults
     read_in:
     - v8e2_value_update (dead)
-    - v8f_value_update (dead)
+    - v8f_value_update
     - value_update (dead)
   V8E_ICC:
     owner: value-achievement
     reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
       value_units) or as value consequences; off at defaults
     read_in:
-    - build (dead)
+    - build
   EXT_RETAIN:
     owner: attribution-persistence
     reason: EXT_TRANSIENT give-back rate; off
@@ -1037,7 +1120,7 @@ constants:
   V8E2_S:
     owner: self-concept-comparison
     read_in:
-    - build (dead)
+    - build
     - weekly_beliefs
   V8E2_A:
     owner: self-concept-comparison
@@ -1082,7 +1165,7 @@ constants:
   V8E2_AS:
     owner: effort-state
     read_in:
-    - v8e2_motive
+    - v8e2_motive (dead)
   V8E2_KB:
     owner: effort-state
     reason: self-concept colouring of the rapid-guess expectancy (v8e2_expectancy); off
@@ -1096,17 +1179,17 @@ constants:
   V8E2_AV:
     owner: effort-state
     read_in:
-    - v8e2_motive
+    - v8e2_motive (dead)
   V8E2_OPT:
     owner: value-achievement
     reason: value's effect on optional practice (school_day); off
     read_in:
-    - school_day (dead)
+    - school_day
   V8E2_SKIP:
     owner: value-achievement
     reason: value's effect on skipping; off
     read_in:
-    - school_day (dead)
+    - school_day
   V8E2_QUIT:
     owner: value-achievement
     reason: value's effect on quitting (quit_chance); off
@@ -1132,12 +1215,12 @@ constants:
   V8E4_AV:
     owner: effort-state
     read_in:
-    - v8e2_motive (dead)
+    - v8e2_motive
   V8E4_ES:
     owner: self-concept-comparison
     reason: expectancy's direct term in the response logit (v8e4_es, test_score); off
     read_in:
-    - test_score (dead)
+    - test_score
     - v8e4_es
   VALUE_UNITS:
     owner: value-achievement
@@ -1150,13 +1233,13 @@ constants:
     reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
       value_units) or as value consequences; off at defaults
     read_in:
-    - value_units (dead)
+    - value_units
   VU_SD:
     owner: value-achievement
     reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
       value_units) or as value consequences; off at defaults
     read_in:
-    - value_units (dead)
+    - value_units
   V8E5:
     owner: shared
     shared:
@@ -1167,32 +1250,32 @@ constants:
     reason: 'model-version switch (v8e5): value and self-concept move optional practice and quitting; off at defaults'
     read_in:
     - build
-    - quit_chance (dead)
+    - quit_chance
     - school_day
   V8E5_OV:
     owner: value-achievement
     reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
       value_units) or as value consequences; off at defaults
     read_in:
-    - school_day (dead)
+    - school_day
   V8E5_OS:
     owner: self-concept-comparison
     reason: self-concept's effect on optional practice; off
     read_in:
-    - school_day (dead)
+    - school_day
   V8E5_QV:
     owner: value-achievement
     reason: value-model constant (v8e family), read in the value code (value_update, v8e2_value_update, v8f_value_update,
       value_units) or as value consequences; off at defaults
     read_in:
-    - quit_chance (dead)
+    - quit_chance
     channels:
       quit_chance: value's effect on quitting (V8E5, off)
   V8E5_QS:
     owner: self-concept-comparison
     reason: self-concept's effect on quitting; off
     read_in:
-    - quit_chance (dead)
+    - quit_chance
     channels:
       quit_chance: self-concept's effect on quitting (V8E5, off)
   V8E5_CPI:
@@ -1218,8 +1301,8 @@ constants:
     - new_cycle
     - start_adolescence
     - test_score
-    - v8e2_motive (dead)
-    - value_update (dead)
+    - v8e2_motive
+    - value_update
     - weekly_adolescence
     - weekly_beliefs
     channels:
@@ -1230,53 +1313,53 @@ constants:
   V8F_H:
     owner: value-achievement
     read_in:
-    - v8f_value_update (dead)
+    - v8f_value_update
   V8F_HS:
     owner: value-achievement
     read_in:
     - build
-    - v8f_value (dead)
+    - v8f_value
   V8F_WT:
     owner: value-achievement
     read_in:
     - build
-    - v8f_value (dead)
+    - v8f_value
   V8F_WC:
     owner: value-achievement
     read_in:
     - build
-    - v8f_value (dead)
+    - v8f_value
   V8F_CS:
     owner: value-achievement
     read_in:
     - build
-    - v8f_value (dead)
+    - v8f_value
   V8F_CP:
     owner: value-achievement
     read_in:
     - build
-    - v8f_value (dead)
+    - v8f_value
   V8F_PHI_S:
     owner: value-achievement
     read_in:
-    - v8f_value_update (dead)
+    - v8f_value_update
   V8F_CA:
     owner: value-achievement
     read_in:
     - build
-    - v8f_ca (dead)
+    - v8f_ca
   V8F_BV:
     owner: effort-state
     read_in:
-    - test_score (dead)
+    - test_score
   V8F_BI:
     owner: effort-state
     read_in:
-    - test_score (dead)
+    - test_score
   V8F_AV:
     owner: effort-state
     read_in:
-    - v8e2_motive (dead)
+    - v8e2_motive
   V8F_AF:
     owner: shared
     shared:
@@ -1286,9 +1369,9 @@ constants:
     read_in:
     - build
     - v8e2_sigma
-    - v8f_ca (dead)
-    - v8f_value (dead)
-    - v8f_value_update (dead)
+    - v8f_ca
+    - v8f_value
+    - v8f_value_update
   V8F_CA95:
     owner: value-achievement
     read_in:
@@ -1350,7 +1433,7 @@ constants:
     - v8e2_value_update (dead)
     - v8e_c (dead)
     - v8f_value_update (dead)
-    - value_update
+    - value_update (dead)
   SUPPORT:
     owner: cognitive-load
     read_in:
@@ -1371,7 +1454,7 @@ constants:
   RATE_V:
     owner: response-and-within-task-learning
     read_in:
-    - rate
+    - rate (dead)
   E_INNER:
     owner: cognitive-load
     read_in:
@@ -1390,8 +1473,7 @@ constants:
     owner: effort-state
     path: day state
     read_in:
-    - build
-    - school_day
+    - state_sd
   DAILY_SD:
     owner: effort-state
     read_in:
@@ -1404,15 +1486,66 @@ constants:
     owner: effort-state
     path: day state
     read_in:
+    - _check_effort_state
     - school_day
   STATE_HL_SHORT:
     owner: effort-state
     reason: switch on the day state's half-life (school_day)
     read_in:
+    - _check_effort_state
     - school_day
+  FATIGUE:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - test_score
+  FAT_SD:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_slope (dead)
+  FAT_RHO:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_z (dead)
+  FAT_EXP:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_slope (dead)
+  FAT_TRAIN:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_slope (dead)
+  FAT_TRAIN_SCOPE:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_slope (dead)
+  FAT_BREAK:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_position (dead)
+  FAT_RECOVER:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_position (dead)
   STAMINA:
     owner: effort-state
     read_in:
+    - fatigue_slope (dead)
     - school_day (dead)
     - test_score
   N_SETTINGS:
@@ -1446,6 +1579,7 @@ constants:
     read_in:
     - build
     - school_day
+    - state_sd
   ENGAGE_HALF_LIFE:
     owner: effort-state
     path: engagement episodes
@@ -1474,6 +1608,7 @@ constants:
   PROF0:
     owner: chunking
     read_in:
+    - _r407_route_time
     - attempt
   PROF_RATE:
     owner: chunking
@@ -1482,14 +1617,17 @@ constants:
   RT_BASE:
     owner: response-and-within-task-learning
     read_in:
+    - _r407_route_time
     - attempt
   RT_PER_ELEM:
     owner: response-and-within-task-learning
     read_in:
+    - _r407_route_time
     - attempt
   RT_CHUNK:
     owner: chunking
     read_in:
+    - _r407_route_time
     - attempt
   RT_SPEED:
     owner: response-and-within-task-learning
@@ -1523,6 +1661,7 @@ constants:
   MIS_GROW:
     owner: misconceptions
     read_in:
+    - _lesson_present (dead)
     - _lesson_targeted
     - lessons
   MIS_CORRECT:
@@ -1547,6 +1686,7 @@ constants:
   ENC_MID:
     owner: lesson-attachment
     read_in:
+    - _lesson_present (dead)
     - _lesson_targeted
     - lessons
   G_UNANCHORED:
@@ -1561,6 +1701,7 @@ constants:
   BETA_LAMBDA:
     owner: lesson-attachment
     read_in:
+    - _lesson_present (dead)
     - _lesson_targeted
     - lessons
     reason: 'read only in lessons(): h = KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), how strongly a lesson''s anchoring sets
@@ -1638,6 +1779,7 @@ constants:
     - attempt
     - effort
     - school_day
+    - skip_form_terms (dead)
     - weekly_beliefs
     - weekly_belonging (dead)
   PAV:
@@ -1648,6 +1790,7 @@ constants:
     - attribute
     - effort
     - school_day
+    - skip_form_terms (dead)
     - weekly_beliefs
   WA:
     owner: infra:codes
@@ -1721,6 +1864,7 @@ constants:
     owner: goals-behaviour
     read_in:
     - school_day
+    - skip_form_terms (dead)
   SKIP_MAP:
     owner: goals-behaviour
     read_in:
@@ -1942,6 +2086,7 @@ constants:
   FAM_LESSON:
     owner: familiarity-recognition
     read_in:
+    - _lesson_present (dead)
     - _lesson_targeted
     - case_lesson
     - lessons
@@ -1980,6 +2125,7 @@ constants:
   SPAN_CASE:
     owner: transfer-span
     read_in:
+    - _lesson_present (dead)
     - _lesson_targeted
     - case_lesson
     - lessons
@@ -1995,6 +2141,7 @@ constants:
     owner: discrimination
     read_in:
     - build
+    - d2_dissim
   DISC_G:
     owner: discrimination
     read_in:
@@ -2047,6 +2194,11 @@ constants:
     path: attribution formation
     read_in:
     - attribute
+  AB_SUCC:
+    owner: attribution-persistence
+    path: attribution formation
+    read_in:
+    - attribute
   MS_W:
     owner: attribution-persistence
     path: attribution formation
@@ -2091,7 +2243,7 @@ constants:
     owner: attribution-persistence
     path: attribution->value
     read_in:
-    - attribute
+    - attribute (dead)
   HELP_DECAY:
     owner: attribution-persistence
     path: attribution->effort
@@ -2295,7 +2447,10 @@ constants:
   KN_K:
     owner: known-state
     read_in:
+    - _r188_known
     - known
+    channels:
+      _r188_known: R188_KNOWN 4 counts a known step for M1's load by the known state's curve (row 188 follow-up)
   SP_G:
     owner: spacing
     read_in:
@@ -2342,6 +2497,7 @@ constants:
   SUMMER_USE:
     owner: summer-break
     read_in:
+    - _check_memory_config
     - _mem_check (dead)
     - decay_to
     channels:
@@ -2400,7 +2556,7 @@ constants:
     owner: memory-forgetting
     reason: memory rival switch or constant (R1-R3); off
     read_in:
-    - _g9_init (dead)
+    - _check_memory_config
     - _mem_check (dead)
     - _mem_decay (dead)
     - _no_decay (dead)
@@ -2414,7 +2570,7 @@ constants:
     owner: memory-forgetting
     reason: memory rival switch or constant (R1-R3); off
     read_in:
-    - _g9_init (dead)
+    - _check_memory_config
     - _mem_check (dead)
     - _mem_gain (dead)
     - _mem_wrap
@@ -2427,7 +2583,7 @@ constants:
     owner: memory-forgetting
     reason: memory rival switch or constant (R1-R3); off
     read_in:
-    - _g9_init (dead)
+    - _check_memory_config
     - _mem_check (dead)
     - _mem_decay (dead)
     - _mem_gain (dead)
@@ -2443,7 +2599,7 @@ constants:
     owner: memory-forgetting
     reason: two-store memory variant (v7i); off since v7j
     read_in:
-    - _g9_init (dead)
+    - _check_memory_config
     - _mem_check (dead)
     - _no_decay (dead)
     - school_day
@@ -2520,15 +2676,16 @@ constants:
     - effort
     - quit_chance
     - school_day
+    - skip_form_terms (dead)
     channels:
       effort: 'goal terms inside effort(): goals-behaviour''s claim (goals move effort), read in effort-state''s equation'
   GAP_DROP:
     owner: infra:e3-misses
     reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
-              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
-              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
-              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
-              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+      in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*: the day-return
+      drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off by default, not registered
+      as learner-model claims; if one is adopted into the model it needs a mechanism owner (GAP_DROP memory-forgetting or
+      a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
     read_in:
     - attempt
     - build
@@ -2536,28 +2693,28 @@ constants:
   GAP_STEP:
     owner: infra:e3-misses
     reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
-              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
-              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
-              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
-              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+      in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*: the day-return
+      drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off by default, not registered
+      as learner-model claims; if one is adopted into the model it needs a mechanism owner (GAP_DROP memory-forgetting or
+      a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
     read_in:
     - attempt (dead)
   GAP_DOSE:
     owner: infra:e3-misses
     reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
-              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
-              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
-              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
-              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+      in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*: the day-return
+      drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off by default, not registered
+      as learner-model claims; if one is adopted into the model it needs a mechanism owner (GAP_DROP memory-forgetting or
+      a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
     read_in:
     - attempt (dead)
   GAP_DROP_OBS:
     owner: infra:e3-misses
     reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
-              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
-              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
-              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
-              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+      in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*: the day-return
+      drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off by default, not registered
+      as learner-model claims; if one is adopted into the model it needs a mechanism owner (GAP_DROP memory-forgetting or
+      a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
     read_in:
     - attempt
     - build
@@ -2565,28 +2722,28 @@ constants:
   GAP_OBS_STEP:
     owner: infra:e3-misses
     reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
-              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
-              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
-              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
-              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+      in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*: the day-return
+      drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off by default, not registered
+      as learner-model claims; if one is adopted into the model it needs a mechanism owner (GAP_DROP memory-forgetting or
+      a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
     read_in:
     - attempt (dead)
   GAP_OBS_DOSE:
     owner: infra:e3-misses
     reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
-              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
-              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
-              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
-              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+      in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*: the day-return
+      drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off by default, not registered
+      as learner-model claims; if one is adopted into the model it needs a mechanism owner (GAP_DROP memory-forgetting or
+      a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
     read_in:
     - attempt (dead)
   SPARSE_ITEMS:
     owner: infra:e3-misses
     reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
-              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
-              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
-              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
-              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+      in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*: the day-return
+      drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off by default, not registered
+      as learner-model claims; if one is adopted into the model it needs a mechanism owner (GAP_DROP memory-forgetting or
+      a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
     read_in:
     - attempt
     - build
@@ -2594,10 +2751,10 @@ constants:
   SPARSE_V:
     owner: infra:e3-misses
     reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
-              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
-              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
-              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
-              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+      in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*: the day-return
+      drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off by default, not registered
+      as learner-model claims; if one is adopted into the model it needs a mechanism owner (GAP_DROP memory-forgetting or
+      a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
     read_in:
     - attempt (dead)
     - init_miss_switches (dead)
@@ -2606,28 +2763,28 @@ constants:
   SPARSE_S:
     owner: infra:e3-misses
     reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
-              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
-              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
-              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
-              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+      in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*: the day-return
+      drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off by default, not registered
+      as learner-model claims; if one is adopted into the model it needs a mechanism owner (GAP_DROP memory-forgetting or
+      a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
     read_in:
     - init_miss_switches (dead)
   SPARSE_GRAD:
     owner: infra:e3-misses
     reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
-              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
-              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
-              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
-              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+      in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*: the day-return
+      drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off by default, not registered
+      as learner-model claims; if one is adopted into the model it needs a mechanism owner (GAP_DROP memory-forgetting or
+      a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
     read_in:
     - init_miss_switches (dead)
   SLOPE_HET:
     owner: infra:e3-misses
     reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
-              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
-              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
-              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
-              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+      in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*: the day-return
+      drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off by default, not registered
+      as learner-model claims; if one is adopted into the model it needs a mechanism owner (GAP_DROP memory-forgetting or
+      a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
     read_in:
     - attempt
     - build
@@ -2635,19 +2792,19 @@ constants:
   SLOPE_SD_C:
     owner: infra:e3-misses
     reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
-              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
-              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
-              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
-              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+      in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*: the day-return
+      drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off by default, not registered
+      as learner-model claims; if one is adopted into the model it needs a mechanism owner (GAP_DROP memory-forgetting or
+      a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
     read_in:
     - init_miss_switches (dead)
   SLOPE_SD_LC:
     owner: infra:e3-misses
     reason: 'E3''s known-miss switches (10 Nov 2026; world.py: ''three switches for E3''s known misses''): features planted
-              in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*:
-              the day-return drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off
-              by default, not registered as learner-model claims; if one is adopted into the model it needs a mechanism
-              owner (GAP_DROP memory-forgetting or a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
+      in simulated worlds to test the state estimator against what real logs show and the model lacks (GAP_*: the day-return
+      drop, F-gap-term; SPARSE_*: Zipf item variants; SLOPE_*: learning-slope heterogeneity). Off by default, not registered
+      as learner-model claims; if one is adopted into the model it needs a mechanism owner (GAP_DROP memory-forgetting or
+      a warm-up mechanism, SLOPE_HET response-and-within-task-learning)'
     read_in:
     - init_miss_switches (dead)
   AGE_CYCLES:
@@ -2665,101 +2822,101 @@ constants:
     shared:
     - age-development
     - value-achievement
-    reason: 'the value stack (V8E, V8E2, V8F) in adolescence mode (part 3): adolescence''s support and increment terms
-              (weekly_adolescence, start_adolescence, new_cycle) and value_update''s refusal of the stack under w.adol;
-              one value moves both'
+    reason: 'the value stack (V8E, V8E2, V8F) in adolescence mode (part 3): adolescence''s support and increment terms (weekly_adolescence,
+      start_adolescence, new_cycle) and value_update''s refusal of the stack under w.adol; one value moves both'
     read_in:
     - age_precycles (dead)
     - new_cycle
     - start_adolescence
-    - v8f_value_update (dead)
-    - value_update (dead)
+    - v8f_value_update
+    - value_update
     - weekly_adolescence
   ABL_GROWTH_COUP:
     owner: coupling
     reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): World.limit
-              returns k_tilde (growth coupling off; M kept for lesson anchors)'
+      returns k_tilde (growth coupling off; M kept for lesson anchors)'
     read_in:
     - World.limit
   ABL_ANCHOR:
     owner: lesson-attachment
     path: anchor dependence
     reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): anchor_strength
-              (lesson-attachment''s function) replaced by its cohort mean (1) or 0 (2). What it removes is coupling''s
-              channel (iii) into encoding (anchors weighted by M), so the arm is a partial lesson-attachment arm; growth
-              coupling has its own switch (ABL_GROWTH_COUP)'
+      (lesson-attachment''s function) replaced by its cohort mean (1) or 0 (2). What it removes is coupling''s channel (iii)
+      into encoding (anchors weighted by M), so the arm is a partial lesson-attachment arm; growth coupling has its own
+      switch (ABL_GROWTH_COUP)'
     read_in:
     - anchor_strength
   GOAL_SCALE_GB:
     owner: goals-behaviour
     reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): goals-behaviour''s
-              share of GOAL_SCALE (effort, skipping, optional practice, careless, harvest)'
+      share of GOAL_SCALE (effort, skipping, optional practice, careless, harvest)'
     channels:
       effort: 'goal terms inside effort(): goals-behaviour''s claim (goals move effort), read in effort-state''s equation
         (as GOAL_SCALE)'
       weekly_belonging: '(row 222): scales agentic engagement''s goal terms (goals-behaviour''s input to belonging-identity''s
-                          engagement), so no_goals needs no ABL_GOALS patch'
+        engagement), so no_goals needs no ABL_GOALS patch'
     read_in:
     - attempt
     - effort
     - school_day
+    - skip_form_terms (dead)
     - weekly_belonging
   GOAL_SCALE_HSG:
     owner: help-seeking-gaming
-    reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): help
-              propensity and gaming onset'
+    reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): help propensity
+      and gaming onset'
     read_in:
     - attempt
   GOAL_SCALE_Q:
     owner: attribution-persistence
     path: quitting base
     reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): Q_MAP''s
-              goal term in quit_chance'
+      goal term in quit_chance'
     read_in:
     - quit_chance
   GOAL_SCALE_VIS:
     owner: peer-help-networks
     reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): VIS_PAP
-              on the board'
+      on the board'
     read_in:
     - school_day
   REFUTE_TEACH:
     owner: misconceptions
     path: teacher refutation
     reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): REFUTE
-              in weekly teaching'
+      in weekly teaching'
     read_in:
     - weekly_teaching
   REFUTE_DISC:
     owner: discussion-persuasion
     reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): REFUTE
-              in discussion learning'
+      in discussion learning'
     read_in:
     - _discussion_learning
   NO_DECAY:
     owner: memory-forgetting
     reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): decay_to
-              leaves recall and familiarity unchanged'
+      leaves recall and familiarity unchanged'
     read_in:
     - decay_to
   HELP_OK_SPLIT:
     owner: infra:harness
     reason: 'defect-fix switch (12 Nov 2026, a working note not in this repository fix-queue row 8); default off, byte-identical
-              when off: what a harness''s help_ok=False means (hints off only, or every help-gated behaviour off); a call
-              convention, not a mechanism''s parameter'
+      when off: what a harness''s help_ok=False means (hints off only, or every help-gated behaviour off); a call convention,
+      not a mechanism''s parameter'
     read_in:
     - attempt
   LESSON_ONE_PATH:
     owner: infra:harness
     reason: 'defect-fix switch (12 Nov 2026, a working note not in this repository fix-queue row 11); default off, byte-identical
-              when off: which code path a harness lesson (case_lesson) runs, the curriculum''s attachment path or its
-              own; a call convention, not a mechanism''s parameter (the path''s constants keep their owners)'
+      when off: which code path a harness lesson (case_lesson) runs, the curriculum''s attachment path or its own; a call
+      convention, not a mechanism''s parameter (the path''s constants keep their owners)'
     read_in:
     - case_lesson
   ABL_MIS:
     owner: misconceptions
     reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
-              misconceptions off (no fragment, none created, none answers)'
+      misconceptions off (no fragment, none created, none answers)'
     read_in:
     - build
     - fires
@@ -2768,13 +2925,13 @@ constants:
   ABL_TASK_CLASS:
     owner: task-class-rich-tasks
     reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
-              rich_score''s task-class scaling off'
+      rich_score''s task-class scaling off'
     read_in:
     - rich_score
   ABL_BELONGING:
     owner: belonging-identity
     reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
-              identity at its cohort mean and never updated; belonging''s term in agentic engagement at its cohort mean'
+      identity at its cohort mean and never updated; belonging''s term in agentic engagement at its cohort mean'
     channels:
       build: sets belonging-identity's own initial state (w.ident) at build
     read_in:
@@ -2783,7 +2940,7 @@ constants:
   ABL_PEERS:
     owner: peer-help-networks
     reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
-              friendship''s and peer help''s input to appraisal set to 0'
+      friendship''s and peer help''s input to appraisal set to 0'
     channels:
       weekly_belonging: the peer source of appraisal is peer-help-networks' output read in belonging-identity's update;
         the switch zeroes that input, not BS_PEER
@@ -2792,15 +2949,15 @@ constants:
   AE_GOAL_SCALE:
     owner: goals-behaviour
     reason: '(row 222, 19 Nov 2026): scale on agentic engagement''s goal terms (1 at the base); default off or 1, byte-identical
-              (diag/_row222.py)'
+      (diag/_row222.py)'
     channels:
       weekly_belonging: goals-behaviour's input to belonging-identity's agentic engagement (row 222)
     read_in:
     - weekly_belonging
   AE_SRC:
     owner: goals-behaviour
-    reason: '(row 222, 19 Nov 2026): switch: engagement''s mastery slope at the sources'' size (rival); default off or
-              1, byte-identical (diag/_row222.py)'
+    reason: '(row 222, 19 Nov 2026): switch: engagement''s mastery slope at the sources'' size (rival); default off or 1,
+      byte-identical (diag/_row222.py)'
     channels:
       weekly_belonging: goals-behaviour's input to belonging-identity's agentic engagement (row 222)
     read_in:
@@ -2808,7 +2965,7 @@ constants:
   AE_MAP_W:
     owner: goals-behaviour
     reason: '(row 222, 19 Nov 2026): prior centre of the goal-link-at-the-sources''-size rival; default off or 1, byte-identical
-              (diag/_row222.py)'
+      (diag/_row222.py)'
     channels:
       weekly_belonging: goals-behaviour's input to belonging-identity's agentic engagement (row 222)
     read_in:
@@ -2816,15 +2973,14 @@ constants:
   AE_PAP:
     owner: goals-behaviour
     reason: '(row 222, 19 Nov 2026): switch: performance-approach term in engagement (rival: not mastery-specific); default
-              off or 1, byte-identical (diag/_row222.py)'
+      off or 1, byte-identical (diag/_row222.py)'
     channels:
       weekly_belonging: goals-behaviour's input to belonging-identity's agentic engagement (row 222)
     read_in:
     - weekly_belonging
   AE_PAP_W:
     owner: goals-behaviour
-    reason: '(row 222, 19 Nov 2026): prior centre of the performance-approach rival; default off or 1, byte-identical
-              (diag/_row222.py)'
+    reason: '(row 222, 19 Nov 2026): prior centre of the performance-approach rival; default off or 1, byte-identical (diag/_row222.py)'
     channels:
       weekly_belonging: goals-behaviour's input to belonging-identity's agentic engagement (row 222)
     read_in:
@@ -2832,7 +2988,7 @@ constants:
   AE_INT:
     owner: belonging-identity
     reason: '(row 222, 19 Nov 2026): switch: interest/value term in agentic engagement (rival); default off or 1, byte-identical
-              (diag/_row222.py)'
+      (diag/_row222.py)'
     read_in:
     - weekly_belonging
   AE_INT_W:
@@ -2848,7 +3004,7 @@ constants:
   AE_EFF:
     owner: belonging-identity
     reason: '(row 222, 19 Nov 2026): switch: efficacy term in agentic engagement (rival); default off or 1, byte-identical
-              (diag/_row222.py)'
+      (diag/_row222.py)'
     read_in:
     - weekly_belonging
   AE_EFF_W:
@@ -2864,7 +3020,7 @@ constants:
   AE_AUT:
     owner: belonging-identity
     reason: '(row 222, 19 Nov 2026): switch: autonomy-support term in agentic engagement (rival); default off or 1, byte-identical
-              (diag/_row222.py)'
+      (diag/_row222.py)'
     read_in:
     - weekly_belonging
   AE_AUT_W:
@@ -2885,7 +3041,7 @@ constants:
   EXPLAIN_GOAL_SCALE:
     owner: goals-behaviour
     reason: '(row 222, 19 Nov 2026): scale on who-explains'' goal term (the goal gate rival; 1 at the base); byte-identical
-              at its default (diag/_row222.py)'
+      at its default (diag/_row222.py)'
     channels:
       _explain_draw: goals-behaviour's input to peer-help-networks' choice of who explains (row 222)
     read_in:
@@ -2893,15 +3049,15 @@ constants:
   EXPLAIN_PAP_W:
     owner: goals-behaviour
     reason: '(row 222, 19 Nov 2026): prior centre of the performance-approach slope in who explains (rival); byte-identical
-              at its default (diag/_row222.py)'
+      at its default (diag/_row222.py)'
     channels:
       _explain_draw: goals-behaviour's input to peer-help-networks' choice of who explains (row 222)
     read_in:
     - _explain_draw (dead)
   EXPLAIN_PROB:
     owner: peer-help-networks
-    reason: '(row 222, 19 Nov 2026): switch: who explains as a probability (rival of the goal gate); byte-identical at
-              its default (diag/_row222.py)'
+    reason: '(row 222, 19 Nov 2026): switch: who explains as a probability (rival of the goal gate); byte-identical at its
+      default (diag/_row222.py)'
     read_in:
     - _explain_draw
     - attempt
@@ -2921,12 +3077,10 @@ constants:
       at its default (checks/test_quit_log.py)'
     read_in:
     - build
-    - attempt
-    - school_day
   ABL_GOALS:
     owner: goals-behaviour
     reason: 'ablation switch (12 Nov 2026, ablation-defects worker); default off, byte-identical when off (traces/ablation_defect_tests.py):
-              the two goal reads no GOAL_SCALE_* scales (explain gate, agentic engagement)'
+      the two goal reads no GOAL_SCALE_* scales (explain gate, agentic engagement)'
     channels:
       attempt: the explain gate reads the friend's mastery goal (goals-behaviour's input to peer help)
       weekly_belonging: agentic engagement's goal term (goals-behaviour's input to belonging-identity's engagement)
@@ -2937,6 +3091,7 @@ constants:
     owner: memory-forgetting
     reason: 'row 30 candidates (off): the decay floor''s base and restudy''s labile, fading gain; parameters of forgetting'
     read_in:
+    - _check_memory_config
     - decay_to
   R30_LAB_DAYS:
     owner: memory-forgetting
@@ -2964,49 +3119,50 @@ constants:
   SIT_TIME:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
+    - build
     - logs
   SIT_GAP_MED:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - sitting_seconds (dead)
   SIT_GAP_LSD:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - sitting_seconds (dead)
   SIT_START_LO:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - sitting_seconds (dead)
   SIT_START_HI:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - sitting_seconds (dead)
   SIT_BREAK_MED:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - sitting_seconds (dead)
   SIT_BREAK_LSD:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - sitting_seconds (dead)
   SIT_SCHED:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - build
     - init_sittings (dead)
@@ -3014,49 +3170,49 @@ constants:
   SIT_P_MED:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - init_sittings (dead)
   SIT_P_LSD:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - init_sittings (dead)
   SIT_P2:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - school_day (dead)
   SIT_LEN_MED:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - init_sittings (dead)
   SIT_LEN_LSD:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - init_sittings (dead)
   SIT_LEN_WSD:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - school_day (dead)
   SIT_LEN_MAX:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - school_day (dead)
   SIT_MASS:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - build
     - init_sittings (dead)
@@ -3064,13 +3220,13 @@ constants:
   SIT_RUN:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - sit_mass (dead)
   SIT_DOMS:
     owner: infra:calendar
     reason: 'realism fix 1: when a learner practises, in what order and at what logged clock time; scheduling scaffolding,
-              never how an attempt is answered or learned from (world.py''s own comment); off at default'
+      never how an attempt is answered or learned from (world.py''s own comment); off at default'
     read_in:
     - init_sittings (dead)
     - school_day (dead)
@@ -3181,19 +3337,19 @@ constants:
     reason: 'row 12 (off): the measured quitting curve in quit_chance, beside Q_RUN'
     path: quitting (error run, no attribution)
     read_in:
-    - quit_chance (dead)
+    - quit_chance
   QC_KSTEP:
     owner: attribution-persistence
     reason: 'row 12 (off): the measured quitting curve in quit_chance, beside Q_RUN'
     path: quitting (error run, no attribution)
     read_in:
-    - quit_chance (dead)
+    - quit_chance
   QC_T0:
     owner: attribution-persistence
     reason: 'row 12 (off): the measured quitting curve in quit_chance, beside Q_RUN'
     path: quitting (error run, no attribution)
     read_in:
-    - quit_chance (dead)
+    - quit_chance
   START_SCALE:
     owner: coupling
     reason: 'row 26: starting level as a share of the carrying capacity k_tilde (theta = START_SCALE k_tilde exp(START_H
@@ -3248,27 +3404,27 @@ constants:
     - choose
   PRAC_SEL:
     owner: infra:curriculum
-    reason: 'the teacher''s targeting of each practice item to a predicted success (D0057); 0 off, byte-identical (checks/test_prac_sel.py)'
+    reason: the teacher's targeting of each practice item to a predicted success (D0057); 0 off, byte-identical (checks/test_prac_sel.py)
     read_in:
     - short_item
   PRAC_P:
     owner: infra:curriculum
-    reason: 'PRAC_SEL''s target predicted success (checks/test_prac_sel.py)'
+    reason: PRAC_SEL's target predicted success (checks/test_prac_sel.py)
     read_in:
-    - short_item
+    - short_item (dead)
   PRAC_NOISE:
     owner: infra:curriculum
-    reason: 'PRAC_SEL''s noise on the teacher''s estimate of ability (logit SD, own stream) (checks/test_prac_sel.py)'
+    reason: PRAC_SEL's noise on the teacher's estimate of ability (logit SD, own stream) (checks/test_prac_sel.py)
     read_in:
-    - short_item
+    - short_item (dead)
   PRAC_M:
     owner: infra:curriculum
     reason: 'PRAC_SEL: items nearest the target among which one is drawn (checks/test_prac_sel.py)'
     read_in:
-    - short_item
+    - short_item (dead)
   COMP_READY:
     owner: infra:curriculum
-    reason: 'composite items only on components the class has finished (D0057); 0 off, byte-identical (checks/test_prac_sel.py)'
+    reason: composite items only on components the class has finished (D0057); 0 off, byte-identical (checks/test_prac_sel.py)
     read_in:
     - choose
   PG_DAYS:
@@ -3291,9 +3447,10 @@ constants:
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
       time-scale variants; off at default
     read_in:
-    - _g9_decay (dead)
-    - _g9_event (dead)
-    - _g9_init (dead)
+    - _check_memory_config
+    - _g9_decay
+    - _g9_event
+    - _g9_init
     - _g9_wrap
     - attempt
     - decay_to
@@ -3303,6 +3460,8 @@ constants:
       time-scale variants; off at default
     read_in:
     - _g9_f1_ret
+    - _g9_m1_event
+    - _g9_m1_init
   G9_AS:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
@@ -3322,7 +3481,7 @@ constants:
     - decay_to
   G9_M1_M:
     owner: memory-forgetting
-    reason: 'G9 form 5, M1 multiplicative stability (D0062; checks/test_g9_m1.py)'
+    reason: G9 form 5, M1 multiplicative stability (D0062; checks/test_g9_m1.py)
     read_in:
     - _g9_m1_event
   G9_M1_S1:
@@ -3335,71 +3494,74 @@ constants:
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
       time-scale variants; off at default
     read_in:
-    - _g9_tick (dead)
+    - _g9_tick
   G9_F1_BLOCK:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
       time-scale variants; off at default
     read_in:
     - _g9_f1_event
-    - _g9_f1_scale (dead)
+    - _g9_f1_scale
   G9_F1_SESS:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
       time-scale variants; off at default
     read_in:
     - _g9_f1_event
-    - _g9_f1_scale (dead)
+    - _g9_f1_scale
   G9_F1_RTRACE:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
       time-scale variants; off at default
     read_in:
     - _g9_f1_event
-    - _g9_f1_scale (dead)
+    - _g9_f1_scale
   G9_F1_RBAR:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
       time-scale variants; off at default
     read_in:
-    - _g9_f1_scale (dead)
+    - _g9_f1_scale
   G9_R102:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
       time-scale variants; off at default
     read_in:
-    - _g9_f1_event (dead)
+    - _g9_f1_event
   G9_R102_AR:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
       time-scale variants; off at default
     read_in:
-    - _g9_f1_event (dead)
+    - _g9_f1_event
   G9_R102_AS:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
       time-scale variants; off at default
     read_in:
-    - _g9_f1_event (dead)
+    - _g9_f1_event
+    - _g9_m1_event
   _G9_FORMS:
     owner: memory-forgetting
     reason: row 58 G9 component memory forms (F1 storage/retrieval strength, F2 ACT-R activation, F3 FSRS) and their F1
       time-scale variants; off at default
     read_in:
-    - _g9_decay (dead)
-    - _g9_event (dead)
-    - _g9_init (dead)
+    - _g9_decay
+    - _g9_event
+    - _g9_init
   R101:
     owner: discrimination
     reason: 'row 101 (off): similarity-scaled discrimination between neighbouring components'
     read_in:
     - attempt
     - build
+    - d2_dissim
   R101_SIM_MAX:
     owner: discrimination
     reason: 'row 101 (off): similarity-scaled discrimination between neighbouring components'
     read_in:
     - build
+    - d2_dissim
   R101_DISC_G:
     owner: discrimination
     reason: 'row 101 (off): similarity-scaled discrimination between neighbouring components'
@@ -3419,6 +3581,723 @@ constants:
     owner: response-and-within-task-learning
     reason: 'row 56 (off): a failed retrieval potentiates the next same-day study''s gain'
     read_in:
-    - _r56_apply (dead)
+    - _r56_apply
     - _r56_wrap
     - attempt
+  DUR_FORM:
+    owner: memory-forgetting
+    reason: 'durable-form rivals (6 Dec 2026, off): the share of a component''s above-floor gain kept t days after practice,
+      k(t), read in decay_to through dur_kept; the component forgetting curve''s form'
+    read_in:
+    - decay_to
+    - dur_kept
+  DUR_PW_C:
+    owner: memory-forgetting
+    reason: 'durable-form rivals (6 Dec 2026, off): the share of a component''s above-floor gain kept t days after practice,
+      k(t), read in decay_to through dur_kept; the component forgetting curve''s form'
+    read_in:
+    - dur_kept (dead)
+  DUR_PW_A:
+    owner: memory-forgetting
+    reason: 'durable-form rivals (6 Dec 2026, off): the share of a component''s above-floor gain kept t days after practice,
+      k(t), read in decay_to through dur_kept; the component forgetting curve''s form'
+    read_in:
+    - dur_kept (dead)
+  DUR_TR_PHI:
+    owner: memory-forgetting
+    reason: 'durable-form rivals (6 Dec 2026, off): the share of a component''s above-floor gain kept t days after practice,
+      k(t), read in decay_to through dur_kept; the component forgetting curve''s form'
+    read_in:
+    - dur_kept (dead)
+  DUR_TR_TAU:
+    owner: memory-forgetting
+    reason: 'durable-form rivals (6 Dec 2026, off): the share of a component''s above-floor gain kept t days after practice,
+      k(t), read in decay_to through dur_kept; the component forgetting curve''s form'
+    read_in:
+    - dur_kept (dead)
+  DUR_TR_HX:
+    owner: memory-forgetting
+    reason: 'durable-form rivals (6 Dec 2026, off): the share of a component''s above-floor gain kept t days after practice,
+      k(t), read in decay_to through dur_kept; the component forgetting curve''s form'
+    read_in:
+    - dur_kept (dead)
+  WD_CLOCK:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it, through item_lag, item_age
+      and stamp_seen; every other rule stays on the calendar day'
+    channels:
+      _r401_same_day: R401_SD's same-day test reads the review stamp on the clock's calendar day (row 401)
+      fact_update_stability: the fact engine's same-day review stamp reads the clock (row 401)
+      update_stability: item memory's same-day review stamp reads the clock (row 401)
+    read_in:
+    - _lesson_present (dead)
+    - _lesson_targeted
+    - _r401_same_day (dead)
+    - attempt
+    - build
+    - fact_update_stability
+    - item_age
+    - item_lag
+    - lessons
+    - new_cycle
+    - restudy
+    - school_day
+    - stamp_seen
+    - update_stability
+  WD_DAY_START:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it: how far an event moves it
+      (judgement, unsourced)'
+    read_in:
+    - init_wd
+    - school_day
+  WD_LESSON_S:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it: how far an event moves it
+      (judgement, unsourced)'
+    read_in:
+    - _lesson_present (dead)
+    - _lesson_targeted
+    - lessons
+  WD_DOMAIN_GAP_S:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it: how far an event moves it
+      (judgement, unsourced)'
+    read_in:
+    - school_day
+  WD_RESTUDY_S:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it: how far an event moves it
+      (judgement, unsourced)'
+    read_in:
+    - restudy
+  WD_GAP_S:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it: how far an event moves it
+      (judgement, unsourced)'
+    read_in:
+    - attempt
+  WD_DAY_MAX:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it: how far an event moves it
+      (judgement, unsourced)'
+    read_in:
+    - _lesson_present (dead)
+    - _lesson_targeted
+    - attempt
+    - lessons
+    - restudy
+    - school_day
+  WD_SHORT:
+    owner: memory-forgetting
+    reason: 'row 401''s short item trace (off), which memory-forgetting''s card lists as its switch (design note 2.4): WD_S_AMP
+      e^(-lag_s / WD_S_TAU) at the item, read through item_short'
+    channels:
+      fact_recall_p: the fact engine's recall adds the short trace (row 401, off)
+    read_in:
+    - attempt
+    - build (dead)
+    - fact_recall_p
+  WD_S_AMP:
+    owner: memory-forgetting
+    reason: 'row 401''s short item trace (off), which memory-forgetting''s card lists as its switch (design note 2.4): WD_S_AMP
+      e^(-lag_s / WD_S_TAU) at the item, read through item_short'
+    channels:
+      fact_recall_p: the fact engine's recall adds the short trace (row 401, off)
+    read_in:
+    - item_short (dead)
+  WD_S_TAU:
+    owner: memory-forgetting
+    reason: 'row 401''s short item trace (off), which memory-forgetting''s card lists as its switch (design note 2.4): WD_S_AMP
+      e^(-lag_s / WD_S_TAU) at the item, read through item_short'
+    channels:
+      fact_recall_p: the fact engine's recall adds the short trace (row 401, off)
+    read_in:
+    - item_short (dead)
+  WD_SLEEP:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep re-split of item memory''s day-scale ages (off), which memory-forgetting''s card lists as
+      its switch: no decay asleep and a slower waking rate after a night (Payne et al. 2012), read through _wd_sleep_age'
+    read_in:
+    - build
+    - item_age
+    - item_lag
+    - new_cycle
+  WD_SL_KAPPA:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep re-split of item memory''s day-scale ages (off), which memory-forgetting''s card lists as
+      its switch: no decay asleep and a slower waking rate after a night (Payne et al. 2012), read through _wd_sleep_age'
+    read_in:
+    - _wd_sleep_age (dead)
+  WD_SL_KEEP:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep re-split of item memory''s day-scale ages (off), which memory-forgetting''s card lists as
+      its switch: no decay asleep and a slower waking rate after a night (Payne et al. 2012), read through _wd_sleep_age'
+    read_in:
+    - _wd_sleep_age (dead)
+  WD_SL_REF_S:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep re-split of item memory''s day-scale ages (off), which memory-forgetting''s card lists as
+      its switch: no decay asleep and a slower waking rate after a night (Payne et al. 2012), read through _wd_sleep_age'
+    read_in:
+    - _wd_sleep_age (dead)
+  WD_SL_WAKE_S:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
+    read_in:
+    - init_sleep
+  WD_SL_WAKE_SD_S:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
+    read_in:
+    - init_sleep
+  WD_SL_BED_AGES:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
+    read_in:
+    - _sleep_window
+  WD_SL_BED_S:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
+    read_in:
+    - _sleep_window
+  WD_SL_BED_SD_S:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
+    read_in:
+    - init_sleep
+  WD_SL_BED_CLIP:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
+    read_in:
+    - _sleep_window
+  WD_SL_WAKE_CLIP:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
+    read_in:
+    - init_sleep
+  R401_CS:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; the switch'
+    read_in:
+    - build
+    - fact_recall_p
+    - fact_update_stability
+    - new_cycle
+  R401_T:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
+    read_in:
+    - r401_parts
+  R401_SIGMA:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
+    read_in:
+    - r401_parts
+  R401_RHO:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
+    read_in:
+    - r401_parts
+  R401_TS:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
+    read_in:
+    - r401_parts
+  R401_IOTA:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
+    read_in:
+    - r401_parts
+  R401_U:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
+    read_in:
+    - r401_parts
+  R401_TAU:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
+    read_in:
+    - _r401_E
+  R401_BRANCH:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
+    read_in:
+    - build
+    - fact_update_stability
+    - r401_parts
+  R401_SIGMA_R:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
+    read_in:
+    - r401_parts (dead)
+  R401_RHO_R:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
+    read_in:
+    - r401_parts (dead)
+  R401_TS_R:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
+    read_in:
+    - r401_parts (dead)
+  R401_SD:
+    owner: item-memory
+    reason: 'row 401''s same-day rule (D0021, D0025): FSRS-6''s same-day stability for a success on an item reviewed that
+      day; item-memory''s card lists them'
+    read_in:
+    - _r401_same_day
+    - build
+    - fact_update_stability
+    - new_cycle
+    - update_stability
+  R401_SD_W17:
+    owner: item-memory
+    reason: 'row 401''s same-day rule (D0021, D0025): FSRS-6''s same-day stability for a success on an item reviewed that
+      day; item-memory''s card lists them'
+    read_in:
+    - _r401_sd
+    - _r401_sdf
+  R401_SD_W18:
+    owner: item-memory
+    reason: 'row 401''s same-day rule (D0021, D0025): FSRS-6''s same-day stability for a success on an item reviewed that
+      day; item-memory''s card lists them'
+    read_in:
+    - _r401_sd
+    - _r401_sdf
+  R401_SD_W19:
+    owner: item-memory
+    reason: 'row 401''s same-day rule (D0021, D0025): FSRS-6''s same-day stability for a success on an item reviewed that
+      day; item-memory''s card lists them'
+    read_in:
+    - _r401_sd
+    - _r401_sdf
+  R401_SDF:
+    owner: item-memory
+    reason: 'row 401''s same-day rule for a failed review (D0029): FSRS-6''s same-day stability after a graded failure;
+      the companion of R401_SD in item memory''s stability'
+    read_in:
+    - _r401_sdf
+    - build
+    - fact_update_stability
+    - update_stability
+  R401_SDF_SMIN:
+    owner: item-memory
+    reason: 'row 401''s same-day rule for a failed review (D0029): FSRS-6''s same-day stability after a graded failure;
+      the companion of R401_SD in item memory''s stability'
+    read_in:
+    - _r401_sdf
+  ENG_EPISODE:
+    owner: effort-state
+    reason: the 8-week engagement episode in effort's tau (effort-state's card); 0 folds its variance into the day state
+    read_in:
+    - _check_effort_state
+    - build
+    - school_day
+    - state_sd
+  R407_NEW:
+    owner: chunking
+    reason: 'row 407 (D0018, off): a newly found shortcut pays in time, not accuracy; chunking''s card lists it'
+    channels:
+      elements: the chunked route's level is floored at the worked route's in elements() (row 407, off)
+    read_in:
+    - attempt
+    - elements
+  SKIP_FORM:
+    owner: goals-behaviour
+    reason: 'row 412 (D0029): the skip logit''s form and its added causes (fatigue, low interest, low conscientiousness,
+      or the expected value of the work), beside SKIP_BASE and SKIP_PAV, which are goals-behaviour''s; read in skip_form_terms'
+    read_in:
+    - school_day
+    - skip_form_terms
+  SKIP_K:
+    owner: goals-behaviour
+    reason: 'row 412 (D0029): the skip logit''s form and its added causes (fatigue, low interest, low conscientiousness,
+      or the expected value of the work), beside SKIP_BASE and SKIP_PAV, which are goals-behaviour''s; read in skip_form_terms'
+    read_in:
+    - skip_form_terms
+  IL_D1:
+    owner: discrimination
+    reason: 'IL_D1 (D0063, release base): strategy choice separated from execution, discrimination learned from juxtaposition
+      (Taylor & Rohrer 2010; Birnbaum et al. 2013); the same claim as SIM_MAX, DISC_G and DISC_ERR'
+    read_in:
+    - attempt
+    - build
+    - d2_dissim
+    - test_score
+  D1_C0:
+    owner: discrimination
+    reason: 'IL_D1 (D0063, release base): strategy choice separated from execution, discrimination learned from juxtaposition
+      (Taylor & Rohrer 2010; Birnbaum et al. 2013); the same claim as SIM_MAX, DISC_G and DISC_ERR'
+    read_in:
+    - attempt
+    - test_score
+  D1_SIM_MAX:
+    owner: discrimination
+    reason: 'IL_D1 (D0063, release base): strategy choice separated from execution, discrimination learned from juxtaposition
+      (Taylor & Rohrer 2010; Birnbaum et al. 2013); the same claim as SIM_MAX, DISC_G and DISC_ERR'
+    read_in:
+    - build
+    - d2_dissim
+  D1_G:
+    owner: discrimination
+    reason: 'IL_D1 (D0063, release base): strategy choice separated from execution, discrimination learned from juxtaposition
+      (Taylor & Rohrer 2010; Birnbaum et al. 2013); the same claim as SIM_MAX, DISC_G and DISC_ERR'
+    read_in:
+    - attempt
+  IL_D2:
+    owner: discrimination
+    reason: 'IL_D2 (D0063, release base): sequential attention''s commonality, learned on blocked attempts and helping most
+      for dissimilar kinds (Carvalho & Goldstone 2014, 2017); discrimination''s card carries commonality-abstraction as
+      the account blocking and interleaving are read against, and d2_dissim reads its neighbour similarity'
+    read_in:
+    - attempt
+    - test_score
+  D2_G:
+    owner: discrimination
+    reason: 'IL_D2 (D0063, release base): sequential attention''s commonality, learned on blocked attempts and helping most
+      for dissimilar kinds (Carvalho & Goldstone 2014, 2017); discrimination''s card carries commonality-abstraction as
+      the account blocking and interleaving are read against, and d2_dissim reads its neighbour similarity'
+    read_in:
+    - attempt
+  D2_B:
+    owner: discrimination
+    reason: 'IL_D2 (D0063, release base): sequential attention''s commonality, learned on blocked attempts and helping most
+      for dissimilar kinds (Carvalho & Goldstone 2014, 2017); discrimination''s card carries commonality-abstraction as
+      the account blocking and interleaving are read against, and d2_dissim reads its neighbour similarity'
+    read_in:
+    - d2_eta
+    - d2_eta_grid
+  COND_LEVEL:
+    owner: carry-over
+    reason: 'D0036 (off): the learning-conditions level and its carried record (carry-over''s card)'
+    channels:
+      rate: the learning rate acts at the effective conditions level, rate x exp(RATE_B eff) (D0036)
+    read_in:
+    - World.capacity
+    - build
+    - rate
+  CARRY_KAPPA:
+    owner: carry-over
+    reason: 'D0036 (off): the learning-conditions level and its carried record (carry-over''s card)'
+    channels:
+      rate: the learning rate acts at the effective conditions level, rate x exp(RATE_B eff) (D0036)
+    read_in:
+    - World.capacity
+    - _cond_eff (dead)
+    - rate
+    - school_day
+  CARRY_TAU:
+    owner: carry-over
+    reason: 'D0036 (off): the learning-conditions level and its carried record (carry-over''s card)'
+    channels:
+      rate: the learning rate acts at the effective conditions level, rate x exp(RATE_B eff) (D0036)
+    read_in:
+    - school_day (dead)
+  ABSENT_DAYS:
+    owner: attendance
+    reason: 'D0037 (off): school days each learner misses a year (attendance''s card)'
+    read_in:
+    - build
+    - init_absence (dead)
+    - lessons
+    - school_day
+  NO_AGE_INPUT:
+    owner: age-development
+    reason: 'LearnerSim #342 (off): the age-development rival with no age dependence beyond capacity (its card lists it)'
+    read_in:
+    - age
+  ATT_ETA0:
+    owner: observation-measurement
+    reason: 'D0064 (release base): the practice observation intercept on attempt()''s response logit (1PL), how the tutor''s
+      items are pitched as attempted; _OBS is a screen applying it to the recorded outcome only'
+    read_in:
+    - attempt
+  ATT_ETA0_OBS:
+    owner: observation-measurement
+    reason: 'D0064 (release base): the practice observation intercept on attempt()''s response logit (1PL), how the tutor''s
+      items are pitched as attempted; _OBS is a screen applying it to the recorded outcome only'
+    read_in:
+    - attempt
+  C4S_DIAG:
+    owner: observation-measurement
+    reason: 'D0064 (release base): C4S read on its source''s instrument, a draw-free second outcome at the diagnostic quiz''s
+      own intercept; measurement, not learning'
+    read_in:
+    - attempt
+  C4_ETA0:
+    owner: observation-measurement
+    reason: 'D0064 (release base): C4S read on its source''s instrument, a draw-free second outcome at the diagnostic quiz''s
+      own intercept; measurement, not learning'
+    read_in:
+    - attempt
+  ASK_DT:
+    owner: help-seeking-gaming
+    reason: 'D0064 (release base): shifts the help-ask rule''s judged-success threshold and cut-off together; a behavioural
+      constant of help seeking'
+    read_in:
+    - attempt
+  START_RHO:
+    owner: coupling
+    reason: 'row 422 (off at 1): the correlation of the starting level with the limit''s draw; the starting level''s other
+      settings (START_SCALE, START_H) are coupling''s'
+    read_in:
+    - build
+  LESSON_PREP:
+    owner: lesson-attachment
+    reason: 'row 422 (off at 1): the power on a lesson''s prep (L / mean L) in lessons() and _lesson_targeted(); how a lesson''s
+      gain scales with the learner''s limit'
+    read_in:
+    - _lesson_targeted
+    - build
+    - lessons
+  FACT_FIX:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
+    read_in:
+    - fact_recall_p
+    - fact_update_stability
+  FACT_S_STUDY:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
+    read_in:
+    - fact_update_stability
+  FACT_SD:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
+    read_in:
+    - fact_u
+  FACT_FIX_GROWTH:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
+    read_in:
+    - fact_update_stability
+  FACT_G_S_STUDY:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
+    read_in:
+    - fact_update_stability
+  FACT_G_STAB:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
+    read_in:
+    - fact_update_stability
+  FACT_G_STUDY_FRAC:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
+    read_in:
+    - fact_update_stability
+  FACT_FIX_SHOWN:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
+    read_in:
+    - fact_update_stability
+  ELIM_NO_CORRECT:
+    owner: misconceptions
+    reason: 'row 250 (on): conceptual change follows only an error the fragment itself produced, not a lure option elimination
+      chose; misconceptions'' card lists it'
+    read_in:
+    - attempt
+  OCC_PT_SD:
+    owner: task-class-rich-tasks
+    reason: 'row 263 (on): a rich task''s fit that varies by sitting (person x task x occasion); task-class-rich-tasks''
+      card lists it'
+    read_in:
+    - rich_score
+  G9_TT:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s two-trace rivals (off): a durable trace beside M1''s labile one (CHAIN, SPLIT); the component
+      memory''s labile-to-durable split, as G9 and G9_M1_* are memory-forgetting''s'
+    read_in:
+    - _check_memory_config
+    - _g9_add
+    - _g9_decay
+  G9_TT_MU:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s two-trace rivals (off): a durable trace beside M1''s labile one (CHAIN, SPLIT); the component
+      memory''s labile-to-durable split, as G9 and G9_M1_* are memory-forgetting''s'
+    read_in:
+    - _g9_tt_chain (dead)
+  G9_TT_RHO:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s two-trace rivals (off): a durable trace beside M1''s labile one (CHAIN, SPLIT); the component
+      memory''s labile-to-durable split, as G9 and G9_M1_* are memory-forgetting''s'
+    read_in:
+    - _g9_add
+  G9_DL:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s degree-of-learning floor (C6, permastore; off): a permanent share of a component''s gain after
+      distributed sessions, read by the G9 functions and decay_to'
+    read_in:
+    - _check_memory_config
+    - _g9_add
+    - _g9_event
+    - _g9_init
+    - _g9_set_ret
+    - _g9_tt_chain (dead)
+    - decay_to
+  G9_DL_PHI:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s degree-of-learning floor (C6, permastore; off): a permanent share of a component''s gain after
+      distributed sessions, read by the G9 functions and decay_to'
+    read_in:
+    - _g9_dl_floor
+  G9_DL_GAP:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s degree-of-learning floor (C6, permastore; off): a permanent share of a component''s gain after
+      distributed sessions, read by the G9 functions and decay_to'
+    read_in:
+    - _g9_dl_mark (dead)
+  G9_CONS:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s consolidation rules (off): labile-to-durable transfer on M1 (sleep, retrieval, degree of learning,
+      CHAINC)'
+    read_in:
+    - _check_memory_config
+    - _g9_add
+    - _g9_cons_fall (dead)
+    - _g9_decay
+    - _g9_event
+    - _g9_init
+  G9_CONS_K:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s consolidation rules (off): labile-to-durable transfer on M1 (sleep, retrieval, degree of learning,
+      CHAINC)'
+    read_in:
+    - _g9_cons_dol_mark (dead)
+    - _g9_cons_fall (dead)
+    - _g9_cons_retr (dead)
+    - _g9_decay (dead)
+  R188_RED:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: the load,
+      its size and the halving switch'
+    read_in:
+    - _r188_no_halving
+    - attempt
+  R188_RED_C:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: the load,
+      its size and the halving switch'
+    read_in:
+    - attempt
+  R188_NOHALF:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: the load,
+      its size and the halving switch'
+    read_in:
+    - _r188_no_halving
+  R188_KNOWN:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: how a known
+      step is counted (H2)'
+    read_in:
+    - _r188_known
+    - attempt
+  R188_TAU:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: how a known
+      step is counted (H2)'
+    read_in:
+    - _r188_known (dead)
+  R188_GAIN:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: H3, the
+      same cost placed on the gain (traces/cogload_rig1)'
+    read_in:
+    - _r188_no_halving
+    - attempt
+  R188_RHO:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: H3, the
+      same cost placed on the gain (traces/cogload_rig1)'
+    read_in:
+    - attempt (dead)
+  R188_EI:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: the element-interactivity
+      weight (H2-EI)'
+    read_in:
+    - attempt
+  R188_EI_W:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: the element-interactivity
+      weight (H2-EI)'
+    read_in:
+    - attempt (dead)
+  R188_MOT:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): H4-MOT, a motivational account of the expertise reversal (Rey & Buchwald
+      2011) built and scored as a rival in cognitive load''s row-188 family, like H2, H3 and H2-EI; it acts through effort,
+      not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
+    read_in:
+    - _r188_no_halving
+    - attempt
+  R188_MOT_C:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): H4-MOT, a motivational account of the expertise reversal (Rey & Buchwald
+      2011) built and scored as a rival in cognitive load''s row-188 family, like H2, H3 and H2-EI; it acts through effort,
+      not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
+    read_in:
+    - attempt (dead)
+  R188_MOT_M:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): H4-MOT, a motivational account of the expertise reversal (Rey & Buchwald
+      2011) built and scored as a rival in cognitive load''s row-188 family, like H2, H3 and H2-EI; it acts through effort,
+      not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
+    read_in:
+    - attempt (dead)

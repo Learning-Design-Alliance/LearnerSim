@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LearnerSim progress</title>
+<meta name="description" content="Where LearnerSim stands now, beside version 1.0.0: how far each process model, target and setting has been checked, the search for settings, rivals, datasets used and held out, and what is needed next.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearnerSim">
+<meta property="og:title" content="LearnerSim progress">
+<meta property="og:description" content="Where LearnerSim stands now, beside version 1.0.0: how far each process model, target and setting has been checked, the search for settings, rivals, datasets used and held out, and what is needed next.">
+<meta property="og:url" content="https://sim.learningdesignalliance.org/progress.html">
+<meta property="og:image" content="https://sim.learningdesignalliance.org/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LearnerSim: an open simulator of learning. How people learn, written as explicit, testable processes, each with its evidence and its rivals.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sim.learningdesignalliance.org/progress.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+<nav class="sitenav" aria-label="LearnerSim site">
+  <a class="home" href="index.html">LearnerSim</a>
+  <a href="how-it-works.html">How it works</a>
+  <a href="theory.html">Theory of learning</a>
+  <a href="progress.html" aria-current="page">Progress</a>
+  <a href="methods.html">Methods and results</a>
+  <a href="proofs.html">Proofs</a>
+  <a href="glossary.html">Glossary</a>
+  <a href="explorer.html">Model explorer</a>
+  <a href="take-part.html">Take part</a>
+  <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>
+</nav>
+<main id="main">
+<p class="kicker">Progress · figures as of 2026-12-04</p>
+<h1>Progress</h1>
+<p class="lede">Where LearnerSim stands now, beside version 1.0.0: how far each part has been checked, what its numbers
+  rest on, how the search for its settings is going, and what it still needs. Version 1.0.0 is reported in its research
+  release; everything here labelled "now" has moved on since, and will be reported in the next one.</p>
+<ul class="toc"><li><a href="#glance">At a glance</a></li><li><a href="#process-models">Process models</a></li><li><a href="#targets">Targets</a></li><li><a href="#settings">Settings</a></li><li><a href="#search">The search for settings</a></li><li><a href="#rivals">Rival explanations</a></li><li><a href="#worlds">Simulated worlds and test flights</a></li><li><a href="#graph">How the parts connect</a></li><li><a href="#sources">Sources</a></li><li><a href="#wiki">Links to the wiki</a></li><li><a href="#datasets">Datasets used and held out</a></li><li><a href="#testing">How testing works from here</a></li><li><a href="#issues">Open tasks</a></li><li><a href="#future">What is needed next</a></li><li><a href="#questions">Questions we are testing</a></li><li><a href="#left">What is left to do</a></li></ul>
+
+<section aria-labelledby="glance">
+<h2 id="glance">At a glance</h2>
+<ul class="results">
+  <li><span class="big">8 of 31</span><span class="what">process models with their code checked or higher
+    (<a href="#process-models">the ladder</a>). None yet has its settings fitted on its own.</span></li>
+  <li><span class="big">13 of 161</span><span class="what">targets that can tell process models
+    apart; 58 have what they measure fully written down (<a href="#targets">targets</a>).</span></li>
+  <li><span class="big">310 of 620</span><span class="what">settings still set by
+    judgment; 262 now carry a range from the research or a stated judgment (<a href="#settings">settings</a>).</span></li>
+  <li><span class="big">60 of 87</span><span class="what">emulators trusted in the latest search
+    wave (<a href="#search">the search</a>).</span></li>
+  <li><span class="big">115</span><span class="what">rival explanations written
+    down, 39 of them in the search (<a href="#rivals">rivals</a>).</span></li>
+  <li><span class="big">12</span><span class="what">datasets used to date, and 10 held out
+    for later tests (<a href="#datasets">datasets</a>).</span></li>
+</ul>
+</section>
+
+<section aria-labelledby="process-models">
+<h2 id="process-models">Process models: the ladder of checks</h2>
+<p class="plain">A new medicine passes through stages before anyone relies on it: an idea, laboratory checks, small
+  trials, then large ones. Each <a class="term" href="glossary.html#process-model">process model</a> in LearnerSim climbs a similar ladder. Each level needs
+  every level below it. The first two are about writing the idea down carefully; the third is about checking the
+  computer code; the last four are about testing the idea against evidence.</p>
+<div class="note"><p>This is a record, not a scoreboard. A process model low on the ladder is not wrong; it has simply not
+  been checked as far yet. The ladder says how much weight a result can bear.</p></div>
+<ol class="levels"><li><b>1.</b> <strong>Stated with a source</strong> <span class="muted small">(version 1 calls it stated)</span><br>The rule is written as an equation, and every part of it names published research.</li><li><b>2.</b> <strong>Rivals named</strong> <span class="muted small">(version 1 calls it specified)</span><br>Its rival explanations, the simplest alternative, the result that would show it wrong, and the conditions its evidence covers are written down, and two independent reviews have been answered.</li><li><b>3.</b> <strong>Code checked</strong> <span class="muted small">(version 1 calls it verified)</span><br>It runs behind an on-off switch, switching it off changes nothing else, and cases worked out by hand show the code does what the equation says.</li><li><b>4.</b> <strong>Settings fitted by a stated rule</strong> <span class="muted small">(version 1 calls it calibrated)</span><br>Its settings were fitted by a rule written before looking, and it matches the findings it is judged on without pushing any other finding out of range.</li><li><b>5.</b> <strong>Told apart from its rivals</strong> <span class="muted small">(version 1 calls it discriminated)</span><br>A pattern only it produces, or a test on public data, separates it from its rival explanations.</li><li><b>6.</b> <strong>Passed a test on new data</strong> <span class="muted small">(version 1 calls it tested)</span><br>A prediction registered in advance passed on fresh simulations or on a public dataset it never saw.</li><li><b>7.</b> <strong>Passed again on a second dataset</strong> <span class="muted small">(version 1 calls it robust)</span><br>The same test passed on a second dataset.</li></ol>
+<div class="tablewrap"><table><thead><tr><th scope="col">Level</th><th scope="col" class="num">1.0.0</th><th scope="col" class="num">Now</th></tr></thead><tbody><tr><td>0. Not yet stated</td><td class="num">2</td><td class="num">0</td></tr><tr><td>1. Stated with a source</td><td class="num">2</td><td class="num">6</td></tr><tr><td>2. Rivals named</td><td class="num">19</td><td class="num">17</td></tr><tr><td>3. Code checked</td><td class="num">6</td><td class="num">8</td></tr><tr><td>4. Settings fitted by a stated rule</td><td class="num">0</td><td class="num">0</td></tr><tr><td>5. Told apart from its rivals</td><td class="num">0</td><td class="num">0</td></tr><tr><td>6. Passed a test on new data</td><td class="num">0</td><td class="num">0</td></tr><tr><td>7. Passed again on a second dataset</td><td class="num">0</td><td class="num">0</td></tr></tbody></table></div>
+<p class="plain">Changed level since 1.0.0: Spacing (rivals named to code checked), Answering, and learning within an attempt (not yet stated to stated with a source), Effort and the state that day (not yet stated to stated with a source), Recognizing a familiar answer (rivals named to code checked). Most of the model is carefully written down, and some of its code has been checked, but
+  none of its parts has yet been fitted or tested on its own. For most process models the next step needs no new data,
+  only a check of the code against a case worked out by hand, or a rule for fitting settings now set by judgment. The
+  rest need data no available dataset provides (see <a href="#future">what is needed next</a>).</p>
+<details class="depth"><summary><span class="tag">More detail</span>Why the whole can be tested when its parts are
+  not</summary><div class="inner">
+<p>A part's level describes checks of that part alone. The model as a whole has still been compared with research
+  findings and, for its estimator, with real tutoring records (see <a href="methods.html#results">the results</a>).
+  Those whole-model results are more informative where the model never saw the findings while it was being tuned,
+  and less where its settings were chosen to reproduce them.</p>
+</div></details>
+<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The rungs as the registry
+  records them</summary><div class="inner">
+<p>Version 1 calls the levels rungs: C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, C5 tested,
+  C6 robust, with "none" below C0. The registry's checker refuses a rung for which no evidence is recorded, for that
+  rung or any below it; it does not check an entry's fields against the rung's definition. A rung judged against a
+  target whose band is not yet settled is recorded as provisional. The 1.0.0 column is version 1's Table 2; the "now"
+  column is read from <code>model/mechanisms.yaml</code> when this page is built, at the integrated level (each
+  process model as it runs inside the simulator).</p>
+</div></details>
+<p class="small muted" style="margin-top:20px">Each bar shows seven levels, filled up to the one reached now; the ringed
+  segment marks the current level. Names link to each process model's entry on the theory page.</p>
+<div class="ladder-key" aria-hidden="true"><span>Stated with a source</span><span>Rivals named</span><span>Code checked</span><span>Settings fitted by a stated rule</span><span>Told apart from its rivals</span><span>Passed a test on new data</span><span>Passed again on a second dataset</span></div>
+<section aria-labelledby="st-knowledge"><h3 id="st-knowledge" style="margin-top:32px">Knowledge</h3>
+<div class="status-pm" id="s-coupling">
+  <h3><a href="theory.html#pm-coupling">Coupling between knowledge components</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 9.</span> <span class="muted small">At 1.0.0: level 3; rival explanations recorded then: 9.</span></p>
+  <p><span class="muted">To move up:</span> Settings fitted by a stated rule: its three settings are judgment, and no statistic on data already used separates coupling from a common cause.</p>
+</div>
+<div class="status-pm" id="s-memory-forgetting">
+  <h3><a href="theory.html#pm-memory-forgetting">Forgetting</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 4.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 4.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: the specified form of the forgetting floor is not yet built.</p>
+</div>
+<div class="status-pm" id="s-spacing">
+  <h3><a href="theory.html#pm-spacing">Spacing</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 2.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 2.</span></p>
+  <p><span class="muted">To move up:</span> Fit the size of the gain from a spaced success and the cost of a failure by a rule written before looking, on data already spent, or find a source for their sizes.</p>
+</div>
+<div class="status-pm" id="s-item-memory">
+  <h3><a href="theory.html#pm-item-memory">Memory for individual items</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 3.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 3.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of how retrievable an item is, and of how its memory strengthens, against cases worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-lesson-attachment">
+  <h3><a href="theory.html#pm-lesson-attachment">Lessons attach to prior knowledge</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 2.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 2.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of the lesson gain and of how it is kept, against cases worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-chunking">
+  <h3><a href="theory.html#pm-chunking">Chunking</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 1 of 7: Stated with a source.</span> <span class="muted small">Rival explanations recorded: 2.</span> <span class="muted small">At 1.0.0: level 1; rival explanations recorded then: 2.</span></p>
+  <p><span class="muted">To move up:</span> Rivals named: its specification did not pass the review by a second model family after three revisions.</p>
+</div>
+<div class="status-pm" id="s-transfer-span">
+  <h3><a href="theory.html#pm-transfer-span">Transfer and noticing</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 3.</span> <span class="muted small">At 1.0.0: level 3; rival explanations recorded then: 3.</span></p>
+  <p><span class="muted">To move up:</span> Settings fitted by a stated rule: seven settings are judgment, and its targets come from other ages and are read for direction only.</p>
+</div>
+<div class="status-pm" id="s-discrimination">
+  <h3><a href="theory.html#pm-discrimination">Telling similar problems apart</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 3.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 3.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of the rule for confusing neighboring knowledge components against a case worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-misconceptions">
+  <h3><a href="theory.html#pm-misconceptions">Misconceptions and conceptual change</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 3.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 3.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of the rule that changes a misconception against a case worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-known-state">
+  <h3><a href="theory.html#pm-known-state">Knowing, but for a slip</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 3.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 3.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of the known state and the slip against cases worked out by hand.</p><p class="small">The checks against cases worked out by hand were added on 3 December 2026; the level moves once they are reviewed.</p>
+</div>
+<div class="status-pm" id="s-response-and-within-task-learning">
+  <h3><a href="theory.html#pm-response-and-within-task-learning">Answering, and learning within an attempt</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 1 of 7: Stated with a source.</span> <span class="muted small">Rival explanations recorded: 3.</span> <span class="muted small">At 1.0.0: level 0; rival explanations recorded then: 3.</span></p>
+  <p><span class="muted">To move up:</span> Write the result that would count against it: a gain per attempt outside the sourced range, or failed answers teaching more than successes.</p>
+</div>
+<div class="status-pm" id="s-task-class-rich-tasks">
+  <h3><a href="theory.html#pm-task-class-rich-tasks">Rich tasks</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 3.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 3.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of the rich-task score against a case worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-summer-break">
+  <h3><a href="theory.html#pm-summer-break">The summer break</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 1 of 7: Stated with a source.</span> <span class="muted small">Rival explanations recorded: 2.</span> <span class="muted small">At 1.0.0: level 1; rival explanations recorded then: 2.</span></p>
+  <p><span class="muted">To move up:</span> Rivals named: a finding it was not tuned to; its only target is the one its settings were fitted to.</p>
+</div></section><section aria-labelledby="st-beliefs-and-value"><h3 id="st-beliefs-and-value" style="margin-top:32px">Beliefs and value</h3>
+<div class="status-pm" id="s-self-concept-comparison">
+  <h3><a href="theory.html#pm-self-concept-comparison">Self-concept by comparison</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 7.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 7.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of the weekly update's resting point.</p>
+</div>
+<div class="status-pm" id="s-value-achievement">
+  <h3><a href="theory.html#pm-value-achievement">Valuing mathematics</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 5.</span> <span class="muted small">At 1.0.0: level 3; rival explanations recorded then: 5.</span></p>
+  <p><span class="muted">To move up:</span> Settings fitted by a stated rule: no setting of the form or its rivals met its targets in three rounds of fitting.</p>
+</div>
+<div class="status-pm" id="s-belonging-identity">
+  <h3><a href="theory.html#pm-belonging-identity">Belonging and identity</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 8.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 8.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of belonging and the weekly updates against cases worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-attribution-persistence">
+  <h3><a href="theory.html#pm-attribution-persistence">Explaining success and failure, and persisting</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 5.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 5.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of attribution and of quitting against cases worked out by hand.</p>
+</div></section><section aria-labelledby="st-state-that-day"><h3 id="st-state-that-day" style="margin-top:32px">State that day</h3>
+<div class="status-pm" id="s-effort-state">
+  <h3><a href="theory.html#pm-effort-state">Effort and the state that day</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 1 of 7: Stated with a source.</span> <span class="muted small">Rival explanations recorded: 8.</span> <span class="muted small">At 1.0.0: level 0; rival explanations recorded then: 7.</span></p>
+  <p><span class="muted">To move up:</span> Write the result that would count against it, such as a share of effort's variation between lessons outside the sourced 17% to 41%, and read the sources not yet read.</p>
+</div>
+<div class="status-pm" id="s-cognitive-load">
+  <h3><a href="theory.html#pm-cognitive-load">Working-memory load</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 4.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 4.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a likely defect in the route a chunked task takes, and a check against a case worked out by hand.</p>
+</div></section><section aria-labelledby="st-traits-home-and-growth"><h3 id="st-traits-home-and-growth" style="margin-top:32px">Traits, home and growth</h3>
+<div class="status-pm" id="s-age-development">
+  <h3><a href="theory.html#pm-age-development">Growing up</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 2.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 2.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of capacity growth and puberty against cases worked out by hand; all 18 of its settings are judgment.</p>
+</div>
+<div class="status-pm" id="s-parental-help">
+  <h3><a href="theory.html#pm-parental-help">Help from parents with homework</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 3.</span> <span class="muted small">At 1.0.0: level 3; rival explanations recorded then: 3.</span></p>
+  <p><span class="muted">To move up:</span> Settings fitted by a stated rule: three settings are judgment, with no fitting rule stated.</p>
+</div></section><section aria-labelledby="st-action"><h3 id="st-action" style="margin-top:32px">Action</h3>
+<div class="status-pm" id="s-goals-behaviour">
+  <h3><a href="theory.html#pm-goals-behaviour">Achievement goals</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 4.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 4.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of the goal terms against a case worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-help-seeking-gaming">
+  <h3><a href="theory.html#pm-help-seeking-gaming">Asking for help, and gaming the system</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 5.</span> <span class="muted small">At 1.0.0: level 3; rival explanations recorded then: 5.</span></p>
+  <p><span class="muted">To move up:</span> Settings fitted by a stated rule: the size of gaming on hard items can only be fitted, and the other settings are judgment.</p>
+</div>
+<div class="status-pm" id="s-peer-help-networks">
+  <h3><a href="theory.html#pm-peer-help-networks">Friends and help between peers</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 5.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 5.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: checks of friendship and of the choice of helper against cases worked out by hand.</p>
+</div>
+<div class="status-pm" id="s-discussion-persuasion">
+  <h3><a href="theory.html#pm-discussion-persuasion">Discussion between partners</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 2.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 2.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of how partners switch answers against a case worked out by hand.</p>
+</div></section><section aria-labelledby="st-observation"><h3 id="st-observation" style="margin-top:32px">Observation</h3>
+<div class="status-pm" id="s-observation-measurement">
+  <h3><a href="theory.html#pm-observation-measurement">Observation and scoring</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 2.</span> <span class="muted small">At 1.0.0: level 3; rival explanations recorded then: 2.</span></p>
+  <p><span class="muted">To move up:</span> Settings fitted by a stated rule: the spreads of items, learners and raters on the default path are judgment.</p>
+</div>
+<div class="status-pm" id="s-familiarity-recognition">
+  <h3><a href="theory.html#pm-familiarity-recognition">Recognizing a familiar answer</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 3 of 7: Code checked.</span> <span class="muted small">Rival explanations recorded: 2.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 2.</span></p>
+  <p><span class="muted">To move up:</span> Fit how fast familiarity grows and fades by a rule written before looking, on data already spent.</p>
+</div>
+<div class="status-pm" id="s-option-elimination">
+  <h3><a href="theory.html#pm-option-elimination">Eliminating options</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 3.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 3.</span></p>
+  <p><span class="muted">To move up:</span> Code checked: a check of how a wrong option is picked against a case worked out by hand.</p>
+</div></section><section aria-labelledby="st-estimation"><h3 id="st-estimation" style="margin-top:32px">Estimation</h3>
+<div class="status-pm" id="s-state-estimation">
+  <h3><a href="theory.html#pm-state-estimation">Estimating what a learner knows (E3)</a></h3>
+  <div class="ladder" aria-hidden="true"><span class="on"></span><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 5.</span> <span class="muted small">At 1.0.0: level 2; rival explanations recorded then: 5.</span></p>
+  <p><span class="muted">To move up:</span> Code checked, inside the simulator: no target reads the estimate there. (Outside the simulator, the estimator has been tested on real tutor logs.)</p>
+</div></section><section aria-labelledby="st-off-by-default"><h3 id="st-off-by-default" style="margin-top:32px">Off by default</h3>
+<p class="small muted">Added since 1.0.0 as switches that are off unless a study turns them on; they have no entry on the theory page yet.</p><div class="status-pm" id="s-carry-over">
+  <h3>Carry-over of learning conditions</h3>
+  <div class="ladder" aria-hidden="true"><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 1 of 7: Stated with a source.</span> <span class="muted small">Rival explanations recorded: 2.</span></p>
+  <p><span class="muted">To move up:</span> Stated with a source: sources for its settings, and a decision on which events change a learner's learning conditions.</p>
+</div>
+<div class="status-pm" id="s-attendance">
+  <h3>Attendance</h3>
+  <div class="ladder" aria-hidden="true"><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+  <p><span class="lvl">Level 1 of 7: Stated with a source.</span> <span class="muted small">Rival explanations recorded: 2.</span></p>
+  <p><span class="muted">To move up:</span> Stated with a source: a check of what one missed day costs; absence concentrated in some learners, and classmates' absences, are not yet modelled.</p>
+</div></section>
+</section>
+
+<section aria-labelledby="targets">
+<h2 id="targets">Targets: the findings the model is judged against</h2>
+<p class="plain">A <a class="term" href="glossary.html#target">target</a> is a published finding the simulator must reproduce, with a range of acceptable
+  values taken from the research before anyone looks at the model's answer. Targets climb their own ladder, from
+  "sourced" to "can tell process models apart". Each rung needs the ones before it.</p>
+<ol class="levels"><li><b>T0</b> <strong>Sourced</strong>: its source is recorded: the citation, the table, and how fully it was read.</li><li><b>T1</b> <strong>What it measures is written down</strong>: all nine parts of what the study measured are established (who and at what ages, the unit, the instrument, its reliability, the timing, what is compared, the controls, the estimator, and whether the score is observed or latent).</li><li><b>T2</b> <strong>Graded</strong>: two graders who had seen no model output graded each part of the finding from the source alone.</li><li><b>T3</b> <strong>Mapped</strong>: the simulator computes the same thing as the study, part by part, or each difference is converted or declared.</li><li><b>T4</b> <strong>Tells process models apart</strong>: switching some process models off moves it and switching others off does not, so it can tell them apart.</li></ol>
+<div class="meter"><span class="m-label">T0 Sourced</span><span class="bar" aria-hidden="true"><i style="width:67.1%"></i></span><span class="m-val">108 of 161 <span class="muted small">(3 held out)</span></span><span class="m-label">T1 What it measures is written down</span><span class="bar" aria-hidden="true"><i style="width:36.0%"></i></span><span class="m-val">58 of 161 <span class="muted small">(0 held out)</span></span><span class="m-label">T2 Graded</span><span class="bar" aria-hidden="true"><i style="width:33.5%"></i></span><span class="m-val">54 of 161 <span class="muted small">(0 held out)</span></span><span class="m-label">T3 Mapped</span><span class="bar" aria-hidden="true"><i style="width:21.1%"></i></span><span class="m-val">34 of 161 <span class="muted small">(0 held out)</span></span><span class="m-label">T4 Tells process models apart</span><span class="bar" aria-hidden="true"><i style="width:8.1%"></i></span><span class="m-val">13 of 161 <span class="muted small">(0 held out)</span></span></div>
+<p class="plain">Of the 13 targets that can tell process models apart, 0 rests on evidence graded
+  firm and 13 on evidence graded soft. A soft grade is carried as added uncertainty, not used to exclude the target.
+  Only held-out targets can test the model; tuned ones have been used to set its settings.</p>
+<details class="depth"><summary><span class="tag">More detail</span>What still stops targets reaching the second
+  rung</summary><div class="inner">
+<p>A target reaches "what it measures is written down" only when all nine parts are established. The parts still missing,
+  with the number of targets missing each: how reliable the measure is (102), the timing and the lag between measures (66), the unit measured (61), what was controlled for (61), the estimator (61), what is compared with what (59), whether the score is observed or latent (59), the population and its ages (52), the instrument (51).</p>
+<p>Age is not a rung: the simulator can be run at a study's own ages, so a finding from older learners is read at their
+  ages rather than excluded. At 1.0.0 the registry held 153 targets: 37 tuned, 46 held out and 70 diagnostic
+  (<a href="methods.html#targets">the methods page</a> has the 1.0.0 account).</p>
+</div></details>
+</section>
+
+<section aria-labelledby="settings">
+<h2 id="settings">Settings: what the numbers rest on</h2>
+<p class="plain">Every <a class="term" href="glossary.html#setting">setting</a> of the simulator has one of four roles: sourced (a published value), fitted (set
+  so the model matches findings), judgment (the modelers' best estimate), or structural (it fixes the model's form or
+  units, such as a count of knowledge components). The simulator has 620 settings: 44 sourced,
+  69 fitted, 310 judgment and 197 structural. At 1.0.0 there were 605; the change since, by role, is +6 judgment, +9 structural, all for switches that are off by default. About half rest on
+  judgment.</p>
+<p class="plain">What has changed is what the judgment settings are checked against. A search of the research for each
+  one records a plausible range, and where it found none, says so.</p>
+<div class="meter"><span class="m-label">Sourced: a published value</span><span class="bar" aria-hidden="true"><i class="alt" style="width:7.1%"></i></span><span class="m-val">44</span><span class="m-label">Fitted to findings</span><span class="bar" aria-hidden="true"><i class="alt" style="width:11.1%"></i></span><span class="m-val">69</span><span class="m-label">Judgment, with a range from the research</span><span class="bar" aria-hidden="true"><i class="alt" style="width:0.6%"></i></span><span class="m-val">4</span><span class="m-label">Judgment, with a range from related research</span><span class="bar" aria-hidden="true"><i class="alt" style="width:8.2%"></i></span><span class="m-val">51</span><span class="m-label">Judgment, with a range set by judgment</span><span class="bar" aria-hidden="true"><i class="alt" style="width:32.7%"></i></span><span class="m-val">203</span><span class="m-label">Judgment, no range recorded yet</span><span class="bar" aria-hidden="true"><i class="alt" style="width:8.4%"></i></span><span class="m-val">52</span><span class="m-label">Structural: fixes the model's form or units</span><span class="bar" aria-hidden="true"><i class="alt" style="width:31.8%"></i></span><span class="m-val">197</span></div>
+<p class="plain">8 settings have a current value outside the range the research now supports. Their values
+  have not been changed: a change to a setting moves the model's results, so it waits for the next monthly validation.</p>
+<details class="depth"><summary><span class="tag">More detail</span>The search of the research for each
+  setting</summary><div class="inner">
+<p>122 of the 253 settings on the worklist (48%) have been examined so far. For
+  57 no source was found. Of the rest, the research confirmed the range for 21,
+  shifted it for 16, widened it for 13, narrowed it for
+  3 and contradicted it for 1; for 3 it suggested a rival
+  form instead of a value.</p>
+</div></details>
+</section>
+
+<section aria-labelledby="search">
+<h2 id="search">The search for settings</h2>
+<p class="plain">To learn which settings are consistent with the research, the programme runs the simulator many
+  times with its uncertain settings varied together, then trains a fast stand-in for each finding, called an
+  <strong>emulator</strong>, that predicts what the simulator would produce at any combination of settings. An emulator
+  is trusted only if it predicts runs it was not trained on well enough. The search runs in waves: each wave adds runs
+  where the previous one left the most doubt.</p>
+<div class="tablewrap"><table><caption>Accuracy is measured on runs the emulator was not trained on. Trusted means accuracy (R²) of at least 0.70 and at least 85% of those runs inside the emulator's 95% interval. Accuracy on the emulators' own training runs cannot be shown beside these: the emulator fits keep their held-out scores only; scores on their own training runs were not stored, so held-in performance needs a refit.</caption><thead><tr><th scope="col">Wave</th><th scope="col" class="num">Findings with an emulator</th><th scope="col" class="num">Trusted</th><th scope="col" class="num">Median accuracy (R²), all</th><th scope="col" class="num">Median, trusted</th><th scope="col" class="num">Median coverage</th></tr></thead><tbody><tr><td>Wave 1</td><td class="num">62</td><td class="num">26</td><td class="num">0.63</td><td class="num">0.88</td><td class="num">90%</td></tr><tr><td>Wave 2</td><td class="num">61</td><td class="num">39</td><td class="num">0.76</td><td class="num">0.85</td><td class="num">93%</td></tr><tr><td>Wave 3</td><td class="num">87</td><td class="num">60</td><td class="num">0.79</td><td class="num">0.85</td><td class="num">93%</td></tr></tbody></table></div>
+<p class="plain">Waves 1 to 3 were designed with 2,310, 3,510 and 3,790 simulator runs. For
+  10 findings held back from the fitting, emulators refitted on the wave-3 runs were trusted for 8.</p>
+
+<h3 id="region">How much of the space is still possible</h3>
+<p class="plain">Each reading draws 200,000 combinations of settings spread over the whole space of
+  plausible values and asks the emulators whether each could still reproduce the findings. The figure reported is the
+  share that could: the <strong>region not ruled out</strong>. <strong>Smaller is better</strong>: a smaller share means
+  the findings pin the settings down more. Because every reading samples the whole space, each share is already a share
+  of the whole.</p>
+<div class="tablewrap"><table><caption>Readings made under different rules are not comparable: wave 2 re-read under the fitting rule kept far more than its first reading. Wave 4 has not been run; its shares are projections on the wave-3 emulators.</caption><thead><tr><th scope="col">Reading</th><th scope="col" class="num">Share not ruled out</th></tr></thead><tbody><tr><td>Wave 1</td><td class="num">3.7%</td></tr><tr><td>Wave 2, as first read</td><td class="num">5.7%</td></tr><tr><td>Wave 2, read again under the fitting rule</td><td class="num">47.4%</td></tr><tr><td>Wave 3, the latest</td><td class="num">39.3%</td></tr><tr><td>Wave 4 as designed, projected: wave-4 bands</td><td class="num">40.8%</td></tr><tr><td>Wave 4 as designed, projected: wave-4 bands, one target group left out</td><td class="num">33.6%</td></tr><tr><td>Wave 4 as designed, projected: wave-4 ranges, before narrowing</td><td class="num">41.0%</td></tr><tr><td>Wave 4 as designed, projected: wave-4 ranges, narrowed</td><td class="num">not computed: a share of a narrowed space, not of the whole</td></tr></tbody></table></div>
+<p class="plain"><strong>Why the latest share is still large.</strong> A share is a fraction, so settings that no finding
+  responds to neither raise nor lower it, but along those settings nothing is ruled out. Of the 201 settings the
+  search varies, 44 affect at least one of the 12 findings that do most of the ruling
+  out; the other 157 affect none of them, so the region spans their full ranges. Over the
+  44 settings the findings can see, 39% of their joint space is kept. Spread evenly, that is
+  about 98% of each setting's range, and no single setting has narrowed much: the
+  narrowest still spans 0.82 of its range where an untouched one spans 0.90.
+  So the findings rule out combinations of settings, not single settings. Settings that moved no finding at all in an
+  earlier screen were left out of the search.</p>
+<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The method</summary><div class="inner">
+<p>The search is history matching with Gaussian-process emulators. A candidate is ruled out when its second-largest
+  implausibility (over tie groups of trusted findings in the fitting set) exceeds 3. The wave-3 reading scored
+  30 findings in 28 tie groups. "Affect" means a measured link between a setting and a
+  finding in the screen. The central 90% of the region's values of a setting would span 0.9 of its range if nothing were
+  ruled out along it. Heat maps of the region over pairs of settings are not available:
+  the readings keep each setting's range within the region, not the 200,000 candidates themselves, so pairs cannot be drawn without rebuilding them. Bands that hold for all findings at once have not been computed.</p>
+</div></details>
+</section>
+
+<section aria-labelledby="rivals">
+<h2 id="rivals">Rival explanations</h2>
+<p class="plain">For each process model, the records name other explanations of the same evidence, called
+  <a class="term" href="glossary.html#rival">rivals</a>. A rival is kept until some finding tells it apart from the current model.</p>
+<ul class="tally">
+  <li><b>115</b> rivals written down across 31 process models</li>
+  <li><b>40</b> built or settable now; 5 partly built; 66 still to build</li>
+  <li><b>39</b> included in the search, as switches varied with the settings</li>
+  <li><b>39</b> run against the design advice at 1.0.0; none reversed it</li>
+</ul>
+<p class="plain">Left out of the search so far: 73 not yet built, 2 merged into
+  another switch, and 1 that is a different way of reading a finding rather than a different process.</p>
+<p class="plain">The present findings cannot yet tell the rivals apart. A check that plants each rival in simulated
+  data and reads it back recovered 0 of 38 in wave 3, and the wave-4 design found
+  none of 38 separable, in 33 cases because no finding responds
+  to the difference. That is why the programme is looking for new findings: of 66 rivals that need one,
+  23 have a candidate published source, 9 a candidate dataset, and 38 neither yet.</p>
+</section>
+
+<section aria-labelledby="worlds">
+<h2 id="worlds">Simulated worlds and test flights</h2>
+<p class="plain">Each run of the simulator is one simulated world: a cohort of learners with its classes, lessons and
+  tests. The search has designed 9,610 worlds in three waves (3,789 of wave 3's
+  3,790 ran cleanly). Before that, a screen that changed one setting at a time completed 1,238 of
+  1,244 runs and found 198 of 310 settings that move some finding.</p>
+<p class="plain">A <strong>test flight</strong> asks the model to predict real learners' records it never saw, with the
+  prediction registered first.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Flight</th><th scope="col">Status</th><th scope="col">Time scale</th></tr></thead><tbody><tr><td>First flight: next answers and short-gap retention</td><td>flown, passed</td><td>days to weeks</td></tr><tr><td>Retention over weeks</td><td>flown, passed</td><td>weeks to a term</td></tr><tr><td>Motivation over a term</td><td>planned</td><td>a term</td></tr><tr><td>Year-scale outcomes</td><td>planned</td><td>a year or more</td></tr></tbody></table></div>
+<p class="small muted">Not counted here: the simulated worlds behind each flight's detection checks are recorded per flight, not in one count; and the studies record their simulator runs in their own formats; no single count exists.</p>
+</section>
+
+<section aria-labelledby="graph">
+<h2 id="graph">How the parts connect</h2>
+<p class="plain">The process models pass values to each other: one writes a value, such as a learner's effort that
+  day, and others read it. As a graph, version 1.0.0 has 31 process models and 185 links:
+  105 within one time step and 80 carried to the next.
+  28 process models form one connected web; 3 stand alone (option-elimination, parental-help, state-estimation).</p>
+<p class="plain">Most of the web is one large feedback loop. Collapsing each loop to a single point leaves 8
+  points in 3 tiers. Within a single time step there are 9 smaller loops, the
+  largest joining 6 process models. The most-read process models are response-and-within-task-learning (13), lesson-attachment (13), spacing (12); the ones read by the most others
+  are age-development (18), response-and-within-task-learning (14), peer-help-networks (13). 135 links cross between layers and 50 stay within one; the busiest
+  crossings: Action to Knowledge 21; State that day to Knowledge 8. For testing, the process models are grouped into 11 subsystems
+  (<a href="explorer.html">the model explorer</a> draws them).</p>
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Sources</h2>
+<ul class="tally">
+  <li><b>235</b> sources behind the settings' values and ranges</li>
+  <li><b>75</b> sources behind the targets' bands</li>
+  <li><b>105</b> sources behind the methods (reviews of how to search, fit and test)</li>
+  <li><b>635</b> articles in the programme's register in all</li>
+</ul>
+<p class="plain">The <a href="explorer.html">model explorer</a> lists the 203 sources the simulator's own
+  records name, 71 of them with a DOI. The register holds more than the simulator cites: sources read and
+  not used, and sources for later versions.</p>
+</section>
+
+<section aria-labelledby="wiki">
+<h2 id="wiki">Links to the learning-design wiki</h2>
+<p class="plain">The <a href="https://github.com/Learning-Design-Alliance/learning-wiki">learning-design wiki</a> records
+  the research claims, principles and patterns that the simulator's sources also feed. The simulator's lookup links
+  69 claim pages and 2 principle pages, through 15
+  shared DOIs; no wiki observation record is linked yet. 7 process models and 35
+  settings have a wiki reference waiting for its page.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Wiki pages</th><th scope="col" class="num">Pages citing a source the simulator cites</th><th scope="col" class="num">Simulator sources cited</th></tr></thead><tbody><tr><td>claims</td><td class="num">299</td><td class="num">55</td></tr><tr><td>strategies</td><td class="num">181</td><td class="num">38</td></tr><tr><td>elements</td><td class="num">40</td><td class="num">15</td></tr><tr><td>principles</td><td class="num">17</td><td class="num">19</td></tr><tr><td>patterns</td><td class="num">6</td><td class="num">9</td></tr><tr><td>designs</td><td class="num">4</td><td class="num">4</td></tr><tr><td>theories</td><td class="num">1</td><td class="num">1</td></tr><tr><td>observations</td><td class="num">0</td><td class="num">0</td></tr></tbody></table></div>
+</section>
+
+<section aria-labelledby="datasets">
+<h2 id="datasets">Datasets used and held out</h2>
+<p class="plain">The model has drawn on 12 datasets so far, and 10 are held out: kept unopened, or
+  opened only in part, so that they can test the model later on learners it has never seen. A dataset split in two
+  appears once in each list. Held-out datasets are named here with what they cover; nothing the model computes on them
+  is shown. No data are redistributed: each dataset is obtained from its provider under its own terms.</p>
+<h3 id="ds-used">Used to date (12)</h3><div class="tablewrap"><table><thead><tr><th scope="col">Dataset and learners</th><th scope="col">Ages</th><th scope="col">Setting</th><th scope="col">Size</th><th scope="col">What it informs</th></tr></thead><tbody><tr><td><strong>KDD Cup 2010 Bridge to Algebra 2006-07</strong><br><span class="small">US school students in a Carnegie Learning Cognitive Tutor pre-algebra course</span></td><td>school ages; not recorded per learner</td><td>intelligent tutor, mathematics</td><td>about 3.7 million step records</td><td>the estimator's first test flight (failed, then fixed)</td></tr><tr><td><strong>KDD Cup 2010 Algebra I 2006-07</strong><br><span class="small">US students in a Cognitive Tutor Algebra I course</span></td><td>school ages; not recorded per learner</td><td>intelligent tutor, mathematics</td><td>1,338 learners in two halves (647 and 691)</td><td>the estimator's re-flight (one half) and its retention flight (the other half)</td></tr><tr><td><strong>ASSISTments Longitudinal</strong><br><span class="small">US middle-school students using the ASSISTments mathematics tutor, followed to later outcomes</span></td><td>about 11 to 14 in the tutor</td><td>online mathematics homework tutor</td><td>one school-year cohort set; size as the provider releases it</td><td>targets on practice behaviour, and estimator development</td></tr><tr><td><strong>EDM Cup 2023 (ASSISTments)</strong><br><span class="small">US students using ASSISTments mathematics assignments</span></td><td>mostly middle school</td><td>online mathematics homework tutor</td><td>the competition's full release</td><td>the estimator's comparison with published knowledge-tracing models</td></tr><tr><td><strong>Eedi NeurIPS 2020 Education Challenge</strong><br><span class="small">learners answering Eedi's diagnostic multiple-choice mathematics questions (UK)</span><br><span class="small muted">Computed by the programme from the Eedi NeurIPS 2020 Education Challenge data (Wang et al., 2020; CC BY-NC-ND 4.0), answers of learners aged 8.0 to 11.99; the data are not redistributed. <a href="https://doi.org/10.48550/arXiv.2007.12061">Wang et al. (2020)</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></span></td><td>8.0 to 11.99 in the subset used</td><td>online diagnostic questions, mathematics</td><td>12,984 learners and 1,026,541 answers in the ages used</td><td>the bands for systematic wrong answers by attainment third (1.1.0)</td></tr><tr><td><strong>ASSISTments 2015 skill builders</strong><br><span class="small">US students working ASSISTments skill-builder problem sets in mathematics</span><br><span class="small muted">Counted by the programme on the ASSISTments 2015 skill-builder data (ASSISTments TestBed, WPI; Heffernan &amp; Heffernan, 2014), all learner-by-set pairs; the data are not redistributed. <a href="https://doi.org/10.1007/s40593-014-0024-x">Heffernan &amp; Heffernan (2014)</a> · <a href="https://sites.google.com/site/assistmentsdata/datasets/2015-assistments-skill-builder-data">the 2015 skill-builder data page</a></span></td><td>mostly middle school</td><td>online mathematics homework tutor</td><td>19,917 learners and 124,936 learner-by-set pairs</td><td>the bands for quitting a problem set against mastering it (1.1.0)</td></tr><tr><td><strong>EdNet KT1</strong><br><span class="small">learners of the Santa English-test preparation app (South Korea)</span></td><td>mostly adults</td><td>mobile test-preparation app, English</td><td>about 780,000 learners</td><td>report-only targets on repeated attempts (adults, so read for direction only)</td></tr><tr><td><strong>DataShop step logs</strong><br><span class="small">students in several tutoring systems archived by LearnSphere's DataShop</span></td><td>school and university</td><td>intelligent tutors, mainly mathematics and science</td><td>17 exports</td><td>targets on learning curves within practice</td></tr><tr><td><strong>HSLS:09</strong><br><span class="small">a national sample of US students followed from grade 9 (2009) to 2016</span></td><td>about 14 to 21</td><td>school and after; survey and tests</td><td>23,503 students</td><td>targets on maths beliefs, later course choice and leaving school</td></tr><tr><td><strong>PISA 2022 and PISA 2012</strong><br><span class="small">15-year-old students in the OECD's international survey</span></td><td>15</td><td>school; survey and tests, many countries</td><td>national samples in each participating country</td><td>targets on valuing maths and expecting success, against study time</td></tr><tr><td><strong>ECLS-K:2011 (development half)</strong><br><span class="small">a national sample of US children followed from kindergarten (2010) to grade 5</span></td><td>about 5 to 11</td><td>school; tests and surveys in nine rounds</td><td>9,119 children</td><td>development of targets on year-to-year growth in mathematics</td></tr><tr><td><strong>Open University Learning Analytics Dataset (development half)</strong><br><span class="small">UK Open University distance-learning students</span></td><td>adults</td><td>online distance courses</td><td>20,555 students in four modules</td><td>development of targets for adult online learners (a later version's setting)</td></tr></tbody></table></div><h3 id="ds-held-out">Held out for later tests (10)</h3><div class="tablewrap"><table><thead><tr><th scope="col">Dataset and learners</th><th scope="col">Ages</th><th scope="col">Setting</th><th scope="col">Size</th><th scope="col">What it informs</th></tr></thead><tbody><tr><td><strong>ECLS-K:2011 (sealed half)</strong><br><span class="small">the other half of the same US children, split by child</span></td><td>about 5 to 11</td><td>school</td><td>9,055 children</td><td>a later test; not opened</td></tr><tr><td><strong>Open University Learning Analytics Dataset (sealed half)</strong><br><span class="small">UK Open University students in three other modules</span></td><td>adults</td><td>online distance courses</td><td>9,083 students in three modules</td><td>a later test; not opened</td></tr><tr><td><strong>KDD Cup 2010 Algebra I 2005-06</strong><br><span class="small">US students in a Cognitive Tutor Algebra I course</span></td><td>school ages</td><td>intelligent tutor, mathematics</td><td>not opened</td><td>a later flight</td></tr><tr><td><strong>KDD Cup 2010 Algebra I 2008-09</strong><br><span class="small">US students in a Cognitive Tutor Algebra I course</span></td><td>school ages</td><td>intelligent tutor, mathematics</td><td>not opened</td><td>a later flight</td></tr><tr><td><strong>KDD Cup 2010 Bridge to Algebra 2008-09</strong><br><span class="small">US students in a Cognitive Tutor pre-algebra course</span></td><td>school ages</td><td>intelligent tutor, mathematics</td><td>not opened</td><td>a later flight</td></tr><tr><td><strong>ASSISTments 2012-13 skill builders</strong><br><span class="small">US students working ASSISTments skill builders in mathematics</span></td><td>mostly middle school</td><td>online mathematics homework tutor</td><td>a full school year</td><td>the sealed test (stage 5); earlier studies read parts of it before it was reserved, so its independence is weaker than an unopened set's</td></tr><tr><td><strong>DataShop ds4845 (MATHia)</strong><br><span class="small">US students in Carnegie Learning's MATHia mathematics software</span></td><td>middle school</td><td>intelligent tutor, mathematics</td><td>not opened</td><td>the sealed test (stage 5)</td></tr><tr><td><strong>CodeWorkout, fall 2019</strong><br><span class="small">university students in an introductory Java programming course (US)</span></td><td>university</td><td>online programming exercises</td><td>not opened</td><td>the sealed test (stage 5): new learners on the same items as a development set</td></tr><tr><td><strong>XES3G5M</strong><br><span class="small">primary-school learners on an online mathematics platform (China)</span></td><td>primary school</td><td>online mathematics practice</td><td>about 18,000 learners</td><td>a later test of the estimator; two targets read its items, and no model was fitted or scored on it</td></tr><tr><td><strong>Slepemapy (adaptive geography practice)</strong><br><span class="small">learners practising place names on a Czech adaptive geography site</span></td><td>mixed; many secondary-school students</td><td>adaptive online practice, geography</td><td>91,331 learners and about 10 million answers</td><td>a later test outside mathematics; its main log was scored once in a generalisation check</td></tr></tbody></table></div><h3 id="ds-set-aside">Set aside (1)</h3><div class="tablewrap"><table><thead><tr><th scope="col">Dataset and learners</th><th scope="col">Ages</th><th scope="col">Setting</th><th scope="col">Size</th><th scope="col">What it informs</th></tr></thead><tbody><tr><td><strong>Junyi Academy 2018-19</strong><br><span class="small">learners on Junyi Academy (Taiwan)</span></td><td>school ages</td><td>online mathematics practice</td><td>not opened</td><td>nothing: counted as used up by an earlier decision, but never read</td></tr></tbody></table></div>
+</section>
+
+<section aria-labelledby="testing">
+<h2 id="testing">How testing works from here</h2>
+<p class="plain">Findings and datasets the model has been tuned on cannot test it. So some are held back. The next stage
+  is one <strong>sealed test</strong>: findings and datasets set aside before anyone looked at the model's answer for
+  them are read once, against predictions fixed in advance. A sealed finding can be used up only once.</p>
+<p class="plain">After the sealed test, testing continues in five ways:</p>
+<ul class="prose">
+  <li><strong>Monthly test flights.</strong> Each month the model predicts records it has not seen, registered first.</li>
+  <li><strong>New sources sealed on arrival.</strong> A new finding or dataset is sealed when it arrives, before anyone
+    compares the model with it, and waits for the next sealed test.</li>
+  <li><strong>Predictions before the evidence.</strong> Where a study is still to be run or published, the model's
+    prediction is registered before its results exist.</li>
+  <li><strong>Limited reuse for regression checks.</strong> A held-out dataset may be reused, within a fixed budget,
+    only to check that a change has not broken what already worked, never as fresh evidence.</li>
+  <li><strong>Spent findings kept as regression checks.</strong> A finding used up in a sealed test stays in the checks
+    that every change must pass, but no longer counts as independent evidence.</li>
+</ul>
+<p class="small muted">The written protocol (how much of each new source is sealed, the reuse budget and the flight
+  schedule) is being drafted for the maintainers' approval before the sealed test is spent.</p>
+</section>
+
+<section aria-labelledby="issues">
+<h2 id="issues">Open tasks</h2>
+<p class="plain">Each next step is an issue on GitHub that anyone can take on. On 2026-12-10 there were
+  356 open, by kind (an issue with several kinds counts once, under the first in this list):</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Kind of task</th><th scope="col" class="num">Open</th></tr></thead><tbody><tr><td>a setting that needs a source</td><td class="num"><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Aunsourced-constant">176</a></td></tr><tr><td>a target that no process model singles out yet</td><td class="num"><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Atarget-fingerprint">70</a></td></tr><tr><td>a target whose measure is not fully written down</td><td class="num"><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Atarget-estimand">2</a></td></tr><tr><td>another target task</td><td class="num"><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Atarget">2</a></td></tr><tr><td>a rival explanation not yet scored</td><td class="num"><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Arival">52</a></td></tr><tr><td>a process model's next level</td><td class="num"><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Amechanism-rung">25</a></td></tr><tr><td>a proposed experiment</td><td class="num"><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Aexperiment">24</a></td></tr><tr><td>other</td><td class="num">5</td></tr></tbody></table></div>
+<p><a href="https://github.com/Learning-Design-Alliance/LearnerSim/issues">All open issues</a> ·
+  <a href="take-part.html">How to take part</a></p>
+</section>
+
+<section aria-labelledby="future">
+<h2 id="future">What is needed next</h2>
+<h3>Studies planned</h3>
+<ul class="prose">
+  <li><strong>The sealed test</strong> of the current model, on the findings and datasets held for it.</li>
+  <li><strong>The next search wave</strong>, with new findings, and settings whose ranges the research has changed.
+    A setting it changes is adopted only once it passes every check a change must pass.</li>
+  <li><strong>Two more test flights</strong>: motivation over a term, and outcomes over a year or more.</li>
+  <li><strong>Checks of code against cases worked out by hand</strong>, the next step for most process models.</li>
+</ul>
+<h3>Data no open dataset provides</h3>
+<p class="plain">The programme's search of open datasets found none for 7 needs. Those needs, with the gaps
+  the process models' next steps name, all at school ages:</p>
+<ul class="prose">
+  <li>answers shown after a failure, ordered in time, with a later return to the same skill;</li>
+  <li>retention of each skill across a summer, against equal gaps in term time;</li>
+  <li>the same item answered twice with no feedback between, and the same question asked as multiple choice and as an
+    open answer after a delay;</li>
+  <li>who asks whom for help within a class, and how answers change after discussion, at ages 8 to 11;</li>
+  <li>gaming the system or effort, recorded beside attitudes to the subject;</li>
+  <li>belonging measured beside standing in class, and parents' style of help with homework.</li>
+</ul>
+<p class="plain">If you hold data like these, <a href="take-part.html">take part</a> says how to offer them.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Questions we are testing</h2>
+<div class="note caution"><p>These are open questions, not findings. Each comes from work still in progress; the next
+  research report will describe the studies behind them.</p></div>
+<ul class="prose"><li>Is most of the fade-out of a one-time boost the dilution of a carried start on the ability scale, rather than forgetting?</li><li>Are the simulated items too uniform in difficulty compared with real tutor items?</li><li>When a published route contradicts the simulator's, does carrying the contradiction as a measured rival change which settings fit?</li><li>Can history matching on the present target rows tell any rival explanation apart from the current model?</li><li>Does the simulator need misconceptions and peer help to reproduce the findings it is matched to?</li><li>Which reliability correction suits year-to-year maths scores at grades 3 to 5?</li><li>Why are the simulator's spacing and interleaving benefits far smaller than the published ranges?</li></ul>
+</section>
+
+<section aria-labelledby="left">
+<h2 id="left">What is left to do</h2>
+<ul class="prose">
+  <li><strong>Check each part on its own.</strong> No process model has yet had its settings fitted by itself, or been
+    told apart from its rival explanations inside the simulator. About half of the model's <a class="term" href="glossary.html#setting">settings</a> rest
+    on the modelers' judgment rather than on measurement.</li>
+  <li><strong>Fix the memory account</strong>, so the model reproduces how much spacing and interleaving help.</li>
+  <li><strong>Grow beyond the first slice.</strong> Version 1 covers school mathematics at ages 8 to 11, and even there
+    most of its evidence comes from studies of other ages; its estimator was tested on one subject from one tutoring
+    program. Later versions are to add other ages, from adolescents to adults and professionals, other disciplines,
+    and other settings, such as workplaces, self-study, online courses and tutoring, each tested on its own
+    evidence.</li>
+  <li><strong>Close the loop.</strong> The model's estimate of what a learner knows does not yet choose what they are
+    offered next, and the design of instruction and the learning context (in version 1, classes, teachers and
+    schools) have no process model of their own.</li>
+</ul>
+<p class="plain">Each of these is broken into tasks anyone can take on: see <a href="#issues">open tasks</a> and
+  <a href="take-part.html">take part</a>.</p>
+</section>
+</main>
+<footer class="site">
+  <p>LearnerSim is an open simulator of learning, developed in the public repository
+    <a href="https://github.com/Learning-Design-Alliance/LearnerSim">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
+    are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
+  <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
+    (Porcaro, 2026). Every number on these pages is copied from that release, except the figures marked "now", on the
+    home page and the <a href="progress.html">Progress</a> page, which are dated and move on between releases, and on
+    the <a href="proofs.html">Proofs</a> page and the brief <a href="all-components.html">When every part must be
+    passed</a>, which name their own sources. Where this site and the release differ, the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
+</footer>
+</div>
+</body>
+</html>

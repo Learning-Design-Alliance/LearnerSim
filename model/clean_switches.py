@@ -119,6 +119,10 @@ SWITCHES = {
                                  "consequences kept"},
     "no_identity_effort": {"mechanism": "effort-state", "set": {"IDC": 0.0},
                            "what": "effort-state's identity x difficulty channel off (IDC 0)"},
+    # LearnerSim #472 (fingerprints, formal/supports/README.md §25): the leaderboard is read only in school_day's
+    # optional-practice factor; with both terms 0 the board-on and board-off arms are identical (N2_overall, N2_bottom)
+    "no_board": {"mechanism": "peer-help-networks", "set": {"VIS_COST": 0.0, "VIS_PAP": 0.0},
+                 "what": "the leaderboard's effect off (VIS_COST, VIS_PAP 0: optional practice ignores the board)"},
 }
 
 
