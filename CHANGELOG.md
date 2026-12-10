@@ -5,6 +5,11 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- `NO_AGE_INPUT` (default 0, no model output changes): the age-development rival "no age dependence beyond capacity"
+  (#342) built behind a switch. 1 drops the cycle from `age()`, so puberty, peer weight, the optimism that fades with
+  age and the sleep window's age table read the cycle-0 ages at every cycle, while capacity keeps growing. Within
+  cycle 0 (every run at `AGE_CYCLES` 0) it changes nothing; property tests in `checks/test_no_age_input.py` (CI's
+  `spec` job). It is scored by a separate study.
 - The post-error target (#458) is registered as two targets before any value is read
   (`experiments/post-error-split`): misconception-trap items, where the current form allows a positive gap
   (`correct_error`), and other items in cued practice, where it allows at most zero. Uncued items are left out: a

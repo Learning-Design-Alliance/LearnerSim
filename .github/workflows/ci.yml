@@ -95,6 +95,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_spec_properties.py
+      - name: The no-age-input rival's switch, off byte-identical and acting only past cycle 0 (checks/test_no_age_input.py; #342)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_no_age_input.py
   contributor-checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

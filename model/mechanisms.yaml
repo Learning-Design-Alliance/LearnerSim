@@ -6508,6 +6508,10 @@ mechanisms:
     - id: no-age-input
       mechanism: no age dependence beyond capacity
       discriminating_prediction: 'age slopes of value and self-concept (TIMSS)'
+      switch: >-
+        NO_AGE_INPUT (0 off): 1 drops the cycle from age(), so puberty, peer weight, the optimism that fades with age,
+        the sleep window's age table and the V8F_AF 4 / 1 age terms read the cycle-0 ages at every cycle; capacity
+        keeps its own clock. Within cycle 0 it changes nothing (checks/test_no_age_input.py).
     certainty:
       equation: capacity = 3 + .8 b + .25 (day + 360 cycle)/180; P = sigmoid((age - onset)/P_WIDTH) (world.py 805-806, 2156-2157)
       sources:
