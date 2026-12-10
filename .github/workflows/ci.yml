@@ -131,6 +131,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_named_literals.py
+      - name: "The prerequisite-order switch (PREREQ_GATE: P1r, P2, P1), off byte-identical, its invariants as property tests (checks/test_prereq_gate.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_prereq_gate.py
       - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
         run: python3 checks/test_disc_v2_sealing.py
   contributor-checks:

@@ -8,6 +8,9 @@ functions:
   age: age-development
   age_precycles: age-development
   anchor_strength: lesson-attachment
+  prereq_anchor: lesson-attachment
+  prereq_graph: lesson-attachment
+  set_prereq_graph: lesson-attachment
   answer_kind: hub
   answer_short: hub
   apply_overrides: infra:harness
@@ -550,6 +553,7 @@ constants:
     - d2_dissim
     - lessons
     - new_cycle
+    - prereq_graph (dead)
     - prior_z
     - rich_score
     - summer_use (dead)
@@ -567,6 +571,7 @@ constants:
     - lessons
     - new_cycle
     - practice_game
+    - prereq_graph (dead)
     - rate (dead)
     - school_day
     - weekly_adolescence
@@ -622,6 +627,8 @@ constants:
     - d2_dissim
     - init_miss_switches (dead)
     - logged_items
+    - prereq_graph (dead)
+    - set_prereq_graph (dead)
     - test_score
     - to_middle_school
     - xfer_matrix (dead)
@@ -4301,3 +4308,46 @@ constants:
       not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
     read_in:
     - attempt (dead)
+  PREREQ_GATE:
+    owner: lesson-attachment
+    path: prerequisite order
+    reason: 'a prerequisite order for the lesson encoding gate (PREREQ_GATE, off; P1r, P2 and P1 against the release P0):
+      which coupled components the anchor reads, directed; judgement, not fitted, no band; byte-identical off (checks/test_prereq_gate.py)'
+    read_in:
+    - anchor_strength
+    - prereq_anchor (dead)
+  PREREQ_GRAPH:
+    owner: lesson-attachment
+    path: prerequisite order
+    reason: 'a prerequisite order for the lesson encoding gate (PREREQ_GATE, off; P1r, P2 and P1 against the release P0):
+      which coupled components the anchor reads, directed; judgement, not fitted, no band; byte-identical off (checks/test_prereq_gate.py)'
+    read_in:
+    - prereq_graph (dead)
+  PREREQ_RHO:
+    owner: lesson-attachment
+    path: prerequisite order
+    reason: 'a prerequisite order for the lesson encoding gate (PREREQ_GATE, off; P1r, P2 and P1 against the release P0):
+      which coupled components the anchor reads, directed; judgement, not fitted, no band; byte-identical off (checks/test_prereq_gate.py)'
+    read_in:
+    - prereq_graph (dead)
+  PREREQ_SOFTMIN_K:
+    owner: lesson-attachment
+    path: prerequisite order
+    reason: 'a prerequisite order for the lesson encoding gate (PREREQ_GATE, off; P1r, P2 and P1 against the release P0):
+      which coupled components the anchor reads, directed; judgement, not fitted, no band; byte-identical off (checks/test_prereq_gate.py)'
+    read_in:
+    - prereq_anchor (dead)
+  PREREQ_P2_MIN:
+    owner: lesson-attachment
+    path: prerequisite order
+    reason: 'a prerequisite order for the lesson encoding gate (PREREQ_GATE, off; P1r, P2 and P1 against the release P0):
+      which coupled components the anchor reads, directed; judgement, not fitted, no band; byte-identical off (checks/test_prereq_gate.py)'
+    read_in:
+    - prereq_anchor (dead)
+  PREREQ_STATUSES:
+    owner: lesson-attachment
+    path: prerequisite order
+    reason: 'a prerequisite order for the lesson encoding gate (PREREQ_GATE, off; P1r, P2 and P1 against the release P0):
+      which coupled components the anchor reads, directed; judgement, not fitted, no band; byte-identical off (checks/test_prereq_gate.py)'
+    read_in:
+    - set_prereq_graph (dead)
