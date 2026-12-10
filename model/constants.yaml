@@ -11280,8 +11280,7 @@ entries:
   verified_by: unverified
   audit:
   - mechanisms.yaml
-  notes: 'Built for the rival age-development/no-age-input; scored by a separate study (Learning-engineering-research,
-           studies/simulation/no-age-input/).'
+  notes: 'Built for the rival age-development/no-age-input; scored by a separate study.'
 - name: ONSET_MEAN
   value: 12.0
   line: 875
