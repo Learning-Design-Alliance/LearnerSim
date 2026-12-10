@@ -864,6 +864,13 @@ AGE_CYCLES, AGE_MS = 0, 1
 # exist without the stack and carry across AGE_CYCLES pre-cycles at world defaults, where patterns.py's v8e2/v8e4/v8e5
 # statistics still read them: an AGE_CYCLES gap on the base diagnostic stack, left to that switch's owner.)
 V8_ADOL = 0
+# NO_AGE_INPUT (switch, default 0; NOT REGISTERED; LearnerSim #342, the age-development rival "no age dependence beyond
+# capacity"): 1 drops the cycle from age(), so every reader of age (puberty, peer weight, the optimism that fades with
+# age in weekly_beliefs, the sleep window's age table, v8e2_sigma and v8f_ca under V8F_AF 4 / 1) sees the cohort's
+# cycle-0 ages, 8.5 + day / 180, at every cycle. Capacity keeps its own clock (World.capacity) and still grows across
+# cycles; the curriculum, carry, school move and every other cycle effect are unchanged. 0: byte-identical. Within
+# cycle 0, so at AGE_CYCLES 0 and in an age run's first cycle, 1 changes nothing.
+NO_AGE_INPUT = 0
 # v7b: adolescence (off unless w.adol; set before any v7b run)
 ONSET_MEAN, ONSET_SD, P_WIDTH, RESIST_SLOPE = 12.0, 1.0, 0.5, 0.15
 AUT_NEED0, AUT_P, AUT_ELEM, AUT_MS, FIT_V, FIT_G = 0.0, 1.0, 0.5, -0.5, 0.004, 0.01
@@ -3906,7 +3913,8 @@ def weekly_belonging(w: World, z):
 
 
 def age(w: World):
-    return 8.5 + 2 * w.cycle + w.day / 180
+    """8.5 + 2 cycle + day / 180; under NO_AGE_INPUT the cycle term is dropped (cycle-0 ages at every cycle)."""
+    return 8.5 + (0 if NO_AGE_INPUT else 2 * w.cycle) + w.day / 180
 
 
 def puberty(w: World):
