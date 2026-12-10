@@ -177,7 +177,8 @@ state update; the new arm's switch is tested in checks/test_no_board_arm.py).
   only if every part computed it; its floor passes only if it passed in every part; moved_by is the union of the
   parts' movers, and the decision rule is applied to that union over all 29 arms. Reported beside it, deciding
   nothing: the Holm set is each part's own (the correction runs over that part's arms, not all 29); the floor's
-  rates and detectable shift stay null. Each part also carries its base runs' public statistics, and `merge` reports
+  rates and detectable shift stay null. Each part also carries its base runs' public statistics (neither held-out
+  nor sealed: a sealed key that is not held out is withheld from the z map and base_public too, 10 Dec), and `merge` reports
   the largest relative difference between parts' base runs per seed (rounding between CPUs; nothing sealed compared).
     python3 discrimination_v2.py propose   # Amendment 5: `discriminating` {value, basis} from result-v5.json
     python3 discrimination_v2.py heldout   # Amendment 4: the held-out read on the base runs
@@ -549,6 +550,7 @@ def report():
                    "defect_movers": sorted(set(mv) & set(DEFECT_ARMS)),
                    "floor": {"pass": fl_pass(k), "detectable_shift_sd": detectable(k), "rates": fl[k]}}
     OUT.mkdir(parents=True, exist_ok=True)
+    hide = set(held) | {k for k in comp if _SK().is_sealed(k)}  # no number of a held-out or sealed key is written
     det = [r["floor"]["detectable_shift_sd"] for r in rows.values() if "floor" in r]
     fp0 = [r["floor"]["rates"]["+0"] for r in rows.values() if "floor" in r]
     res = {"design": "discrimination_v2.py docstring", "base_override": BASE_OV, "base_seeds": BASE_SEEDS,
@@ -558,12 +560,12 @@ def report():
                              "false_positive_rate_at_0_max": max(fp0) if fp0 else None,
                              "false_positive_rate_at_0_mean": float(np.mean(fp0)) if fp0 else None},
            "held_out": {k: _seal_row(r) for k, r in rows.items()},  # Amendment 5: no number of a held-out key
-           "z": {f"{a}|{k}": (None if k in held else round(v, 4)) for (a, k), v in z.items()},
+           "z": {f"{a}|{k}": (None if k in hide else round(v, 4)) for (a, k), v in z.items()},
            "moved": {a: sorted(k for k in comp if abs(z[(a, k)]) >= Z) for a in abl}}
     res["design"] = f"discrimination_v2.py docstring, Amendment 5 (all {len(abl)} arms on current code)"
     res["pinned"] = pinned
     res["defect_arms_listed"] = list(DEFECT_ARMS)
-    res["base_public"] = {str(s): {k: base[s][k] for k in comp if k not in held} for s in BASE_SEEDS}  # merge's check
+    res["base_public"] = {str(s): {k: base[s][k] for k in comp if k not in hide} for s in BASE_SEEDS}  # merge's check
     RESULT.parent.mkdir(parents=True, exist_ok=True)
     RESULT.write_text(json.dumps(res, indent=1, default=float) + "\n")
     print(json.dumps({k: (r["old"], r["new"], list(r.get("moved_by", {}))) for k, r in rows.items()}, indent=0))

@@ -66,7 +66,68 @@ def test_sealed_names_split():
     assert {k for k in stats if SK.is_sealed(k)} == set(sealed)
 
 
+def sealed_numbers(x, parent=None):
+    """Every (name, path) where a sealed statistic's name carries a number: a mapping key, or the statistic of an
+    "<arm>|<statistic>" z entry."""
+    out = []
+    if isinstance(x, dict):
+        for k, v in x.items():
+            name = k.split("|", 1)[1] if isinstance(k, str) and "|" in k else k
+            if isinstance(name, str) and SK.is_sealed(name) and numbers(v):
+                out.append(name)
+            out += sealed_numbers(v, k)
+    elif isinstance(x, list):
+        for v in x:
+            out += sealed_numbers(v, parent)
+    return out
+
+
+def test_part_report_writes_no_sealed_number():
+    """A synthetic part (base and two arms; stats: every held-out key, a sealed key that is not held out, and public
+    keys; a planted shift) through the real report(): no sealed name carries a number anywhere in the file."""
+    import hashlib
+    import os
+    import tempfile
+    import numpy as np
+    import targets_files as TF
+    reg = TF.load(D.HERE)
+    held = [e["key"] for e in reg["entries"] if e.get("role") == "held-out"]
+    names, fams = SK.load()
+    extra = sorted(n for n in names if n not in held)[:3]
+    keys = held + extra + [f"pub_{i}" for i in range(5)]
+    sha = hashlib.sha256((D.HERE / "world.py").read_bytes()).hexdigest()
+    rng = np.random.default_rng(0)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        D.RUNS, D.SEALED_RUNS, D.OUT = tmp / "runs", tmp / "sealed-runs", tmp
+        D.RESULT = tmp / "part.json"
+        os.environ["DV2_ARMS"] = "no_board,no_state"
+        A = D.arms()
+        for a in A:
+            for s in (D.BASE_SEEDS if a == "base" else D.ABL_SEEDS):
+                st_ = {k: float(rng.normal() + (5 if a == "no_board" and k in held[:3] + extra[:1] else 0)) for k in keys}
+                sealed = {k: v for k, v in st_.items() if SK.is_sealed(k)}
+                for p, body in ((D.sealed_path(a, s), {"arm": a, "seed": s, "stats": sealed}),
+                                (D.run_path(a, s), {"arm": a, "seed": s, "code": {"world.py": sha},
+                                                    "override": ",".join(filter(None, [D.BASE_OV, A[a][1]])),
+                                                    "commit": {"head": "", "dirty_py": False, "world_blob": ""},
+                                                    "noop_constants": [],
+                                                    "stats": {k: v for k, v in st_.items() if k not in sealed}})):
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_text(json.dumps(body))
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            D.report()
+        os.environ.pop("DV2_ARMS")
+        part = json.loads(D.RESULT.read_text())
+    leaks = sealed_numbers(part)
+    assert not leaks, f"sealed names carrying a number: {sorted(set(leaks))}"
+    assert any("no_board" in r.get("moved_by", {}) for r in part["held_out"].values()), "the plant was not found"
+
+
 if __name__ == "__main__":
     test_seal_row()
     test_sealed_names_split()
+    test_part_report_writes_no_sealed_number()
     print("discrimination_v2 sealing: PASS")
