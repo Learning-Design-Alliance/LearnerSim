@@ -2680,8 +2680,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 1 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: 'retired: restated as M4N_isolates (targets.RESTATED, D0071)'
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. M4_isolates is retired (restated as M4N_isolates, D0071); D0064''s fit records name it as it was fitted, and a refit names M4N_isolates. Before D0064 its role was diagnostic: retired: restated as M4N_isolates (targets.RESTATED, D0071)'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   staged: 'STAGED_OFF_AGE_1 report_only: no age source reports isolates; the harness counts any help event'
   provisional: true
 - key: M4N_isolates
@@ -4971,8 +4984,7 @@ entries:
     value: 'yes'
     basis: moved (|z| >= 3) by 6 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: tuned
-  role_basis: 'fitted: KC_HALF (constants.yaml KC_HALF fit (out/audit/rederivation-1.md)); US_RATE (constants.yaml US_RATE
-    fit (out/audit/summer-use.md)); US_G (constants.yaml US_G fit (out/audit/summer-use.md))'
+  role_basis: 'fitted: KC_HALF (constants.yaml KC_HALF fit (out/audit/rederivation-1.md)); US_RATE (constants.yaml US_RATE fit (out/audit/summer-use.md)); US_G (constants.yaml US_G fit (out/audit/summer-use.md)); and jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1, decisions/D0064-practice-observation-fit.md), whose amendment held P13 inside [.05, .35] at N 1500; G9_M1_S1 was first fitted to it alone (D0062)'
   fitted_by:
   - constant: KC_HALF
     record: constants.yaml KC_HALF fit (out/audit/rederivation-1.md)
@@ -4982,6 +4994,18 @@ entries:
   - constant: G9_R102_AS
     record: constants.yaml G9_R102_AS fit (diag/row102_g9_fit.py; diag/out/row102-g9fit/records/); a calibration on spent
       seeds, live only when G9_R102 is on (on at the release base, world.py G9_R102 = 1, D0006 and D0026)
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows; earlier fitted to this row alone by decisions/D0062-g9-m1-form.md (nearest .20)'
   fitted_by_superseded:  # off at the release base (an audit of the inert settings); kept as history
   - constant: US_RATE
     record: constants.yaml US_RATE fit (out/audit/summer-use.md)
@@ -5256,8 +5280,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 4 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: pre-review harness; HARNESS_1101B's *_1101b keys decide (targets.BANDS_1101B)
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: pre-review harness; HARNESS_1101B''s *_1101b keys decide (targets.BANDS_1101B)'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   provisional: true
 - key: P1_gain_1101b
   pattern: P1
@@ -6208,9 +6245,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 4 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: 'pattern settled as calibration (targets.SETTLED_AS_CALIBRATION: self-concept half is a calibration target (v7t2
-    review); achievement half fails (.83 vs .55–.80))'
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: pattern settled as calibration (targets.SETTLED_AS_CALIBRATION: self-concept half is a calibration target (v7t2 review); achievement half fails (.83 vs .55–.80))'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   provisional: true
   mapping_locators:
   - field: source.locator
@@ -7077,9 +7126,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 2 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: 'score.NOT_CREDITED: carried since S1 (task-class growth removed), the change P5 prompted; not credited until
-    a right-reason audit of the rich-task harness (psi''s unsourced spread n'
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: score.NOT_CREDITED: carried since S1 (task-class growth removed), the change P5 prompted; not credited until a right-reason audit of the rich-task harness (psi''s unsourced spread n'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   provisional: true
 - key: P5_rich_pt
   pattern: P5
