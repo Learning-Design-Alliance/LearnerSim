@@ -67,6 +67,12 @@ jobs:
         run: |
           python3 subsystems.py --export
           python3 mechanisms_registry.py --check
+      - name: The target registry against the code and its fit records, without the private band file (model/target_registry.py)
+        working-directory: model
+        run: |
+          # the first-read and registration timing checks read git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 target_registry.py --check
       - name: The graph analysis runs on the public registry, held-out targets' sealed harnesses skipped (model/graph_analysis.py)
         working-directory: model
         run: python3 graph_analysis.py > /dev/null
