@@ -5,6 +5,15 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- `model/claim_reader.py`, the mastery-claim readers, behind the switch `CLAIM_READER` (default `"e3"`, no model
+  output changes). `"e3"` is E3's claim as flown, read on the continuous domain curve (the crossing solved on the
+  curve, never on a fixed grid; a decision within 1e-12 of its threshold goes to review) and named as an announced
+  claim. `"lapse-rlc"` is LAPSE-RLC, an unannounced claim: on a cell whose component has a taught neighbour, a
+  logit-normal lapse to a neighbour's procedure with recency, learner, component and practice terms, fitted on
+  simulated worlds of LearnerSim at #426 (research programme study claim-lapse-recency); with no taught neighbour it is
+  E3's decision. Every claim states its condition and target (the domain score on a typical day) and leads with its
+  central credible interval at the level matching tau. `checks/test_claim_reader.py` (in CI): at the default every
+  decision is byte-identical to E3's, and LAPSE-RLC reproduces the implementation it was ported from.
 - `NO_AGE_INPUT` (default 0, no model output changes): the age-development rival "no age dependence beyond capacity"
   (#342) built behind a switch. 1 drops the cycle from `age()`, so puberty, peer weight, the optimism that fades with
   age and the sleep window's age table read the cycle-0 ages at every cycle, while capacity keeps growing. Within
