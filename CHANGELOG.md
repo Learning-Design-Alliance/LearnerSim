@@ -11,6 +11,38 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   It changes what a mastery claim says, not the simulated learners, the release base or E3's posterior; no fast-tier
   statistic, band or target moves. E3's claim as flown stays available as `reader="e3"`, named as an announced claim,
   byte-identical (`checks/test_claim_reader.py`).
+
+## 1.1.1 (tagged v1.1.1; patch on 1.1.0, research release learning-model-2026 1.1.0 unchanged)
+
+A patch (VERSIONING.md): every change since 1.1.0 that leaves the release base, the fast tier's reference and every
+number the research release prints unchanged. The one minor change made since 1.1.0, LAPSE-RLC as the default claim
+reader (D0075), is held back for 1.2.0 (above): in 1.1.1 `CLAIM_READER` stays `"e3"`, with LAPSE-RLC available by
+name. The research release read by 1.1.0 and 1.1.1 alike is learning-model-2026 1.1.0, DOI
+[10.5281/zenodo.24987476](https://doi.org/10.5281/zenodo.24987476) (published 8 Dec 2026).
+
+- Simulator commit: the release merge into `main` carrying this entry, tagged `v1.1.1`.
+- Release base digest: `c6e49e9e1f3fa037`, unchanged (`checks/reference/base.json`, checked by the fast tier's BASE
+  check).
+- Fast tier reference, unchanged: `checks/reference/release-base-n500-seed0.json`, SHA-256
+  3ece7e15370a2a6cd542460cce43144a8671339ab34f4c6f00a328284f52aea6; `checks/reference/base.json`, SHA-256
+  30a10f88dc7e0e9e9a659e438b418e9a7b66286a3eef9d8cdd591e36f705f323.
+- Target registry (`model/targets.yaml` and its parts): SHA-256 of the listing `<sha256>  <path>` of the three files,
+  sorted by path, d8e18dbdf25a88912b127450e4ab14c816e61cfa593beda2249b061f315d53c2 (1.1.0:
+  b72c183a550f14570a9a6b77a5a5460793d1edf074ea9df8dc2ab532ca78a731). It changed in three ways. The held-out targets' `discriminating` fields were rewritten (#483, band
+  reviewed). Nine rows that D0064's practice-observation fit already used in 1.1.0 are now recorded as tuned, with
+  their `fitted_by` filled (#494, band reviewed): a correction of the record, since the fit itself, its constants and
+  `score.NOT_CREDITED` are unchanged, and the eight provisional rows stay report-only or fit-band. Two post-error targets were registered before any value was read (#468). VERSIONING.md lists new
+  targets under minor. These two ship in a patch because they are registered only: neither is answerable on data held
+  or open, neither is scored, and no count or number in the research release includes them.
+- Errata: none. No published number, verdict or figure changes.
+
+- `FATIGUE` (default 0, no model output changes; #499): the stamina rival, per-learner test fatigue on top of
+  `STAMINA`, owned by effort-state. Its terms are a mean-one multiplier per learner and subject correlated `FAT_RHO`
+  across subjects, expertise (`FAT_EXP`), training by practice days in the subject or every subject (`FAT_TRAIN`,
+  `FAT_TRAIN_SCOPE`), and recovery over a break between parts (`FAT_BREAK`, `FAT_RECOVER`). It is byte-identical off,
+  and on with every term at 0; it draws from its own stream (`checks.py` `Lemmas.test_fatigue_rival_switch`). Each
+  arm's readout is in `model/diag/FATIGUE-RIVAL.md`: raw accuracy slopes correlate across subjects through shared
+  ability alone, so a data test must estimate the slopes as latent parameters.
 - `model/claim_reader.py`, the mastery-claim readers, behind the switch `CLAIM_READER` (default `"e3"`, no model
   output changes). `"e3"` is E3's claim as flown, read on the continuous domain curve (the crossing solved on the
   curve, never on a fixed grid; a decision within 1e-12 of its threshold goes to review) and named as an announced
@@ -115,7 +147,8 @@ its tuned targets and known-answer battery are read on the 1.1.0 release base (D
   30a10f88dc7e0e9e9a659e438b418e9a7b66286a3eef9d8cdd591e36f705f323.
 - Target registry (`model/targets.yaml` and its parts): SHA-256 of the file listing
   b72c183a550f14570a9a6b77a5a5460793d1edf074ea9df8dc2ab532ca78a731, as the release file records it.
-- Research release: learning-model-2026 1.1.0; its DOI is reserved when the release is published.
+- Research release: learning-model-2026 1.1.0, DOI [10.5281/zenodo.24987476](https://doi.org/10.5281/zenodo.24987476)
+  (published 8 Dec 2026).
 - Known limitations of the 1.1.0 base, stated in the research release and in D0074 rather than repaired: forgetting
   over gaps of six months or more is too fast for a taught course, while on a skill in review it is too slow after 60
   days or more (MF_longgap_drop, outside its band; D0072); the known-answer battery's B2 (spacing at equal dose) and B8 (productive
