@@ -71,6 +71,13 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   shorter home page whose dated figures come from the Progress page's generator; a Proofs page on the Lean work. The
   explorer withholds held-out targets' V1 results and passes record text through `checks/sealed_keys.redact`, and is
   rebuilt after the rival registry changed.
+- Two crashes fixed (#429, #430); no output of a run that did not crash changes. `patterns.density` returns NaN for a
+  group with no learner, so `kp_end` at `TEACHER_KNOWS` 0 or 1 (where every teacher knows a misconception, or none
+  does) reports the empty group's KP-b keys as NaN instead of stopping the run on `eigvalsh`. `patterns.fit_logistic`
+  takes a least-squares Newton step when its Hessian is singular, which happens when every fitted probability on a
+  fold saturates at 0 or 1 (the unpenalised intercept's weights underflow); the P7 level gain then reads a finite
+  log-loss instead of stopping the run. Both are tested against the functions as they stood, bitwise where nothing is
+  degenerate, in `checks/test_crash_fixes.py`, which now runs in CI with the earlier #373 fix.
 
 ## 1.1.0 (tagged v1.1.0, with research release learning-model-2026 1.1.0)
 
