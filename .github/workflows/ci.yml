@@ -38,12 +38,27 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/fast_tier.py
+      - name: The reference-logit claim mass against Monte Carlo draws (model/checks.py; backs P2 and P3 in formal/README.md)
+        working-directory: model
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks.py StateEstimator.test_reference_logit_claims_match_draws
       - name: The long-gap and day-carry statistics against constructed logs (checks/test_gap_carry.py; D0072)
         run: python3 checks/test_gap_carry.py
+      - name: The clone lab's frozen file list holds every model module its jobs import (checks/test_clone_lab_files.py)
+        run: python3 checks/test_clone_lab_files.py
+      - name: "Crash fixes (#373, #429, #430) leave every other value bitwise unchanged (checks/test_crash_fixes.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_crash_fixes.py
       - name: E3's learner and day random-effect option, off byte-identical and on reproducing its reference (checks/test_e3_re.py)
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_re.py
+      - name: The mastery-claim readers, E3's claim at the switch's default and LAPSE-RLC against its reference (checks/test_claim_reader.py)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_claim_reader.py
       - name: The mechanism registry's provisional-rung rule (D0019; model/test_mechanisms_registry.py)
         working-directory: model
         run: python3 test_mechanisms_registry.py
@@ -52,6 +67,13 @@ jobs:
         run: |
           python3 subsystems.py --export
           python3 mechanisms_registry.py --check
+      - name: The graph analysis runs on the public registry, held-out targets' sealed harnesses skipped (model/graph_analysis.py)
+        working-directory: model
+        run: python3 graph_analysis.py > /dev/null
+      - name: The committed site pages and explorer match a fresh build (tools/site/build.py, tools/build_explorer.py)
+        run: |
+          python3 tools/site/build.py --check
+          python3 tools/build_explorer.py --check
   state-estimator-smoke:
     if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
     runs-on: ubuntu-24.04
@@ -67,6 +89,41 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/estimator_smoke.py
+  spec:
+    # The Lean spec of the code (formal/supports/LearnerSimSpec/README.md): its drift guard, which fails when specified
+    # code changes and its spec is neither updated nor marked unchanged, and its property tests on the real code path.
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Spec drift guard (tools/check_spec_drift.py; standard library only)
+        run: python3 tools/check_spec_drift.py
+      - name: The drift guard's own tests, on a synthetic module (checks/test_check_spec_drift.py)
+        run: python3 checks/test_check_spec_drift.py
+      - name: Install the pinned versions and hypothesis
+        run: python3 -m pip install -r model/requirements.txt -r checks/requirements-spec.txt
+      - name: The spec's invariants as property tests on the Python (checks/test_spec_properties.py)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_spec_properties.py
+      - name: "The no-age-input rival's switch, off byte-identical and acting only past cycle 0 (checks/test_no_age_input.py; #342)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_no_age_input.py
+      - name: The no_board ablation arm nulls the leaderboard and is off at the defaults (checks/test_no_board_arm.py; LearnerSim 472)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_no_board_arm.py
+      - name: Named literals (#474) leave the code and its runs unchanged at the defaults (checks/test_named_literals.py)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_named_literals.py
+      - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
+        run: python3 checks/test_disc_v2_sealing.py
   contributor-checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

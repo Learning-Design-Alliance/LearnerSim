@@ -28,8 +28,8 @@ GROUPS = [
    "A number in the model, such as how fast memory fades. Some come from published research, some are fitted to findings, "
    "and some are the modelers' best judgment.",
    "Each setting has one of four roles: sourced (a published value), fitted (calibrated to targets), judgment, or "
-   "structural (it fixes the model's form or units). Version 1 has 583: 48 sourced, 63 fitted, 295 judgment and 177 "
-   "structural."),
+   "structural (it fixes the model's form or units). The <a href=\"progress.html#settings\">Progress page</a> counts "
+   "them by role."),
   ("base", "Version 1 base",
    "The model as version 1 releases it: its default settings and forms, the way it runs when nothing is changed.", None),
  ]),
@@ -148,6 +148,18 @@ GROUPS = [
    "records, never the simulator's hidden state.",
    "A one-factor state per learner and knowledge component, a four-parameter logistic item model, an assumed-density "
    "filter, a discount of old evidence and a term for the drop after a break."),
+  ("mastery-claim", "Mastery claim",
+   "A statement that a learner has mastered a stated set of tasks, in a stated context, over a stated time horizon, "
+   "issued when the estimator is sure enough.",
+   "The claim names the tasks and their weights, the context, the horizon, a cut on the domain score and an issuing "
+   "threshold τ; see <a href=\"proofs.html\">What is proved</a>."),
+  ("posterior-mass", "Posterior mass",
+   "The estimator's probability, after reading a learner's answers, that something is true of them, such as their "
+   "domain score being at or above the cut.",
+   "LearnerSim's estimator keeps a probability distribution over each learner's state; the mass of an event is the "
+   "share of that distribution inside it."),
+  ("claim-precision", "Precision of a claim",
+   "Of the learners a claim was issued to, the share for whom it was true.", None),
   ("flight", "Test flight",
    "A prediction registered in advance and scored once on real data that no part of the model has been tuned to, named "
    "after an aircraft's test flights.",
@@ -177,7 +189,7 @@ GROUPS = [
    "settings fitted and told apart from rivals, to tested on new data and on a second dataset. Each level needs the ones "
    "below it.",
    "Version 1 calls the levels rungs: none, C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, "
-   "C5 tested, C6 robust. See the <a href=\"status.html\">status page</a>."),
+   "C5 tested, C6 robust. See the <a href=\"progress.html#process-models\">Progress page</a>."),
  ]),
 ]
 IDS = {t[0] for g in GROUPS for t in g[1]}

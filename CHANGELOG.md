@@ -5,8 +5,130 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **Minor (1.2.0): LAPSE-RLC is the default claim reader** (D0075). `CLAIM_READER` moves from `"e3"` to
+  `"lapse-rlc"`, so a mastery claim read with no reader named is an unannounced claim: where the component has a taught
+  neighbour it allows for the learner choosing the neighbour's procedure, and elsewhere it is E3's decision unchanged.
+  It changes what a mastery claim says, not the simulated learners, the release base or E3's posterior; no fast-tier
+  statistic, band or target moves. E3's claim as flown stays available as `reader="e3"`, named as an announced claim,
+  byte-identical (`checks/test_claim_reader.py`).
+- `model/claim_reader.py`, the mastery-claim readers, behind the switch `CLAIM_READER` (default `"e3"`, no model
+  output changes). `"e3"` is E3's claim as flown, read on the continuous domain curve (the crossing solved on the
+  curve, never on a fixed grid; a decision within 1e-12 of its threshold goes to review) and named as an announced
+  claim. `"lapse-rlc"` is LAPSE-RLC, an unannounced claim: on a cell whose component has a taught neighbour, a
+  logit-normal lapse to a neighbour's procedure with recency, learner, component and practice terms, fitted on
+  simulated worlds of LearnerSim at #426 (research programme study claim-lapse-recency); with no taught neighbour it is
+  E3's decision. Every claim states its condition and target (the domain score on a typical day) and leads with its
+  central credible interval at the level matching tau. `checks/test_claim_reader.py` (in CI): at the default every
+  decision is byte-identical to E3's, and LAPSE-RLC reproduces the implementation it was ported from.
+- `NO_AGE_INPUT` (default 0, no model output changes): the age-development rival "no age dependence beyond capacity"
+  (#342) built behind a switch. 1 drops the cycle from `age()`, so puberty, peer weight, the optimism that fades with
+  age and the sleep window's age table read the cycle-0 ages at every cycle, while capacity keeps growing. Within
+  cycle 0 (every run at `AGE_CYCLES` 0) it changes nothing; property tests in `checks/test_no_age_input.py` (CI's
+  `spec` job). It is scored by a separate study.
+- The post-error target (#458) is registered as two targets before any value is read
+  (`experiments/post-error-split`): misconception-trap items, where the current form allows a positive gap
+  (`correct_error`), and other items in cued practice, where it allows at most zero. Uncued items are left out: a
+  confusion trains discrimination more than a correct choice, so the gap there has no fixed sign. Neither target is
+  answerable on data held or open (no corpus tags misconception-trap items). No model output changes.
+- E3's `decay_read` (decaying the evidence to the answer's time before the forecast) stated and tested, no model output
+  change: with one component the decayed predictive mean equals the lazy one at zero gap and is never above it when the
+  evidence sits at or above the prior mean (`E3.predictive_mean_decay_one`, `predictive_mean_decay_le`, `mk_one`;
+  property test `test_e3_decay_read_forecast`). Held-out answers did not decide between the reads (better on KDD Cup
+  Bridge to Algebra 2006-07, worse on ASSISTments 2017), so the default stays lazy.
+- `formal/supports/LearnerSimSpec/`, the Lean spec of the code at version 1.1.0 (no model output changes). Memory and
+  forgetting, the practice gain, the observation model, the school day's call structure and E3's state update are
+  Lean definitions with symbolic constants, 90 theorems proved of them (bounds, signs, fixed points, the call
+  structure), existing `formal/supports` results restated against them. Each definition names the functions it
+  specifies with their source hashes (`SPEC.json`); `tools/check_spec_drift.py` fails when one changes and its spec is
+  neither updated nor marked unchanged with a reason, and `checks/test_spec_properties.py` tests the invariants on the
+  real code path (both in CI's `spec` job). Findings: the post-error change within a sitting is not signed (a
+  misconception correction can switch the fragment off), which corrects the within-sitting reading of
+  `RivalBacklog.postErrorShift`; splitting a gap into several `decay_to` calls keeps more where the labile fall crosses
+  the floor; E3 predicts an answer from evidence not decayed to its time.
+- `DUR_FORM` (default 0, no model output changes; #440): rival forms of durable forgetting behind a switch (1 a power
+  law, 2 two-rate; 0 the hyperbolic form of the release base), byte-identical when off (`checks/test_dur_form.py`), and
+  the pre-registered study `experiments/context-forgetting-durable-form/`. Every arm returned `FLOOR FAIL: REVIEW30
+  CANNOT SEE A HALVED HALF-LIFE` (after a lesson the taught gain sits almost wholly in G9's labile trace, which the
+  durable form never acts on), so the release base keeps the hyperbolic form. `KC_HALF`'s registry entry records a
+  full-text read of Tatel & Ackerman (2025); its value and role are unchanged and its judgement range is [60, 400] days.
+- `G9_CONS` 3 (DOL), off by default (#446): its share is now the degree of learning reached at the last G9 event or
+  gain, held until the next, rather than theta at the start of each decay step, so what moves to the durable part no
+  longer depends on how often `decay_to` is called (per gap and per day agree to 1e-6 in `checks/test_g9_cons.py`).
+  The default path is unchanged.
+- A `no_board` arm in `clean_switches.SWITCHES` (#476): peer-help-networks with `VIS_COST` and `VIS_PAP` at 0, so the
+  discrimination run has an arm that removes the leaderboard. Off at the defaults (`checks/test_no_board_arm.py`).
+- Three literals named as module constants at their values (#477): `AB_SUCC` 0.5 in `attribute`, `ASSIST_STEPS` 2 and
+  `ASSIST_ETA` 0.5 in `attempt`. Runs are byte-identical (`checks/test_named_literals.py`), and the ability
+  attribution's success bias can now be set to its null by a constant. The settings count goes from 611 to 612.
+- discrimination_v2 Amendment 5 (#478, #479, #482): all 29 ablation arms, `no_board` included, re-run on the current
+  base with the statistic, threshold, floor and decision rule unchanged, held-out values sealed at write time. The run
+  is split by machine (each part runs the base seeds and its own arms; `merge` combines the parts), and a part's z map
+  and base values withhold every sealed key, not only the held-out ones (`checks/test_disc_v2_sealing.py`).
+- Each held-out target's `discriminating` {value, basis} rewritten from the Amendment 5 result (#483; band review
+  `model/reviews/2026-12-10-band-review-discriminating-v5.md`); two held-out targets that had no block gain one. Of the
+  45 held-out rows, 29 read yes, 12 no and 4 are not computable, and 17 changed; `no_board` moves no held-out
+  statistic. No band, role, type or clause changes; no model output changes.
+- Rival backlog (#456, #469): six screened rivals recorded as settled in `model/mechanisms.yaml` (`repo_evidence`,
+  each with the theorem or code it rests on) and the age-dependent comparison rival (#293) as pruned; the issue list
+  regenerated. attribution-persistence's post-error-adjustment stays open, and the post-error statistic is added as a
+  target (registered by #468, above).
+- `formal/supports`, no simulator code, band, target or output changes: Lean checks for the rival pairs, memory reach,
+  tacit and polymotive, uncertainty, parent claims and dissonance (#453) and a second round of rival pairs (#454); a
+  screen of the open rival issues (`RivalBacklog.lean`, #455); the open proofs of 8 Dec (`OpenProofs*.lean`, #464);
+  and six batches of target fingerprints (#461, #463, #465, #466, #471, #475; `TargetFingerprints*.lean` and
+  `formal/supports/tests/test_fingerprints5.py`, `test_fingerprints6.py`; README sections 20 to 26). The targets'
+  `discriminating` fields were left to the band-reviewed change above.
+- Mechanism cards (#481): state-estimation's known gaps (E3's state is pairwise, so conjunctive prerequisites among
+  three components are not represented; the lazy read may overstate the state after long gaps) and the tests run on
+  state-estimation and coupling. No model change.
+- Site (#398, #449, #451, #459, #460): a Progress page built from the registries at each site build replaces the
+  status page (`status.html` redirects, keeping its anchors; `tools/site/progress_gen.py`); a favicon on every page; a
+  shorter home page whose dated figures come from the Progress page's generator; a Proofs page on the Lean work. The
+  explorer withholds held-out targets' V1 results and passes record text through `checks/sealed_keys.redact`, and is
+  rebuilt after the rival registry changed.
+- Two crashes fixed (#429, #430); no output of a run that did not crash changes. `patterns.density` returns NaN for a
+  group with no learner, so `kp_end` at `TEACHER_KNOWS` 0 or 1 (where every teacher knows a misconception, or none
+  does) reports the empty group's KP-b keys as NaN instead of stopping the run on `eigvalsh`. `patterns.fit_logistic`
+  takes a least-squares Newton step when its Hessian is singular, which happens when every fitted probability on a
+  fold saturates at 0 or 1 (the unpenalised intercept's weights underflow); the P7 level gain then reads a finite
+  log-loss instead of stopping the run. Both are tested against the functions as they stood, bitwise where nothing is
+  degenerate, in `checks/test_crash_fixes.py`, which now runs in CI with the earlier #373 fix.
+- Checks that failed on a fresh clone now run (no model output changes): `mechanisms_registry.py --check` and
+  `graph_analysis.py` export `model/out/ledger/subsystems.json` when it is missing (`subsystems.load()`; it is generated
+  and never committed), where the first reported every mechanism as a problem and the second stopped;
+  `graph_analysis.py` skips the held-out targets whose harness is read from the private file (D0068) and lists them as
+  `targets_harness_sealed`, where it stopped on the first; and the clause grades in `target_registry.py --check` no
+  longer read a sealed band as a band of zero width (one clause failed so), checking it only with
+  `LEARNERSIM_SEALED_BANDS` set. CI now runs `graph_analysis.py`, `tools/site/build.py --check` and
+  `tools/build_explorer.py --check` on every push and pull request, so a registry change that leaves the explorer stale
+  fails its own pull request rather than the next pages deploy.
+
+## 1.1.0 (tagged v1.1.0, with research release learning-model-2026 1.1.0)
+
+V1.1, the version the research release *An Open, Bottom-Up Simulator of Learning* (learning-model-2026 1.1.0) reads:
+its tuned targets and known-answer battery are read on the 1.1.0 release base (D0063, D0064; record D0074).
+
+- Simulator commit: 650ff54dfa67c250977b18bcda8c8f59339015c1, tagged `v1.1.0`.
+- Release base digest: `c6e49e9e1f3fa037` (`checks/reference/base.json`, checked by the fast tier's BASE check).
+- Fast tier reference: `checks/reference/release-base-n500-seed0.json`, SHA-256
+  3ece7e15370a2a6cd542460cce43144a8671339ab34f4c6f00a328284f52aea6; `checks/reference/base.json`, SHA-256
+  30a10f88dc7e0e9e9a659e438b418e9a7b66286a3eef9d8cdd591e36f705f323.
+- Target registry (`model/targets.yaml` and its parts): SHA-256 of the file listing
+  b72c183a550f14570a9a6b77a5a5460793d1edf074ea9df8dc2ab532ca78a731, as the release file records it.
+- Research release: learning-model-2026 1.1.0; its DOI is reserved when the release is published.
+- Known limitations of the 1.1.0 base, stated in the research release and in D0074 rather than repaired: forgetting
+  over gaps of six months or more is too fast for a taught course, while on a skill in review it is too slow after 60
+  days or more (MF_longgap_drop, outside its band; D0072); the known-answer battery's B2 (spacing at equal dose) and B8 (productive
+  failure) fail; and accuracy falls more from a one-day to a seven- or fourteen-day gap than four tutor corpora show.
+  The candidate repair `G9_CONS` and E3's learner level and day effect (E3-A12+RE) are off by default.
+
 ### Added
 
+- Consolidation rules for G9's memory (`G9_CONS`) and the two-trace switches they build on (`G9_TT`, `G9_DL`), all
+  off by default (#445). `G9_CONS` moves a share of each fall of the labile trace into the durable part with the
+  strength conserved; it is a candidate repair for the 1.1.0 base's long-gap forgetting and is under test. The default
+  path is byte-identical (the fast tier's IDENTITY exact); checks `checks/test_g9_cons.py`, `test_g9_config.py`,
+  `test_g9_dl.py`.
 - E3-A12+RE, a learner level and a day effect in E3's state filter, off by default (`estimator.run_filter(re=...)`,
   `set_re`, `re_claim`, `fit_re`, `RE_ARMS`). Each answer's linear predictor gains a static learner level u and an AR(1)
   day effect w; `"EB"` (mode `parallel`, empirical Bayes on E3's innovations, no feedback into E3; the arm E3-A12+RE
@@ -15,6 +137,27 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   added variance of a claim-time state. Off, every E3 output is unchanged (byte-identical locally; the smoke test's
   reference unchanged); `checks/test_e3_re.py` (in CI) checks that and the option's parity with the implementation it
   was ported from on a fixed constructed world.
+- `formal/`, a Lean 4 project (Lean 4.19.0, no dependencies) built in CI with warnings as errors and an axiom
+  audit that allows only Lean's standard axioms (`.github/workflows/formal.yml`). Its top-level result,
+  `ScopedMasteryClaim.scoped_mastery_claim`, proves the scoped mastery claim **conditional on six named premises**: if
+  they hold, a claim (a versioned task pool with weights, a context, a horizon, a domain-score cut and an issuance
+  threshold τ) is true for at least τ − ε of the learners it is issued to. Lean checks only that the conclusion follows;
+  it does not check that any premise holds for LearnerSim's code or data. `formal/README.md` lists each premise with
+  its status (a modelling choice, proved in Lean, tested numerically in LearnerSim's code, an empirical premise checked by studies with
+  the result reported with the research release, or not yet supported), and gives for each a counterexample in which
+  dropping it breaks the conclusion. Retention and transfer forecasts are covered when the claim's scope names the
+  horizon and context and P4 is checked there; a competency that needs every component to pass is not covered (P2
+  fails), and `ConjunctiveCompetency` bounds it instead. The folder also holds the
+  whole-model connection audit (`formal/AUDIT.md`): five connections from learner state to a receiving readiness
+  decision, each with a Lean counterexample or small lemma (two of them trivial, and labelled so) and, where public
+  code reaches it, a synthetic replay on LearnerSim's own functions (`formal/replay/`). These smaller results are not
+  a proof of the model. The audit files were drafted with OpenAI's ChatGPT and ported and checked by Claude Code; the
+  top-level theorem was written by Claude Code. Supporting results, in a separate Mathlib package `formal/supports/`
+  (built and axiom-audited in CI), give sufficient conditions for P2 and P3, show why P4 is stated on the issuing tail
+  and that it survives a first-crossing rule for an exact posterior but can fail for a misspecified one, bound how far
+  precision carries to another population (by δ over the claimed share, not δ), and bound the chance that every claim
+  on a credential holds.
+  No model output changed.
 - Three fitting rows from KDD Cup 2010 Bridge to Algebra 2008-09, one learner half already read by another analysis,
   so development targets, never confirmatory (D0072; `model/reviews/2026-12-07-band-review-gap-carry-rows.md`):
   `MF_longgap_drop` [-0.17, -0.072] and `MF_longgap_vs_short` [-0.12, -0.049] (accuracy change over gaps of 60+
@@ -55,25 +198,7 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   READMEs), each with an `estimand_audit` block naming its reader and locator. No band, value or harness changed;
   `G2_heavy_ts` and `T2b_item_value_lrr` now have complete mappings, so their provisional flags are cleared, as the
   registry check requires. `P5_item_repeat` is left open: its registered source does not report the estimand.
-- The contributor kit (D0028): `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and pull request templates per kind and
-  per rung (`.github/`), `CODEOWNERS`, the open issue list generated from the registries (`tools/issue_list.py`,
-  `contributing/open-issues.md`), the study template (`experiments/`), the test-tier and compute guide and its runner
-  (`contributing/`), the steward kit (`steward/`), and this file and `VERSIONING.md`.
-- Three CI checks: a study's pre-registration is committed before its results (`tools/check_prereg.py`); a band,
-  target, fast target, plant or reference edit needs the `band-review` label (`tools/check_band_review.py`); the
-  figures the parameter files cite are reported against learning-wiki (`tools/check_wiki_refs.py`, report-only until
-  the reference field lands).
 
-- Two switches, off by default and byte-identical when off (`checks/test_v1_switches_identity.py`): carry-over of
-  past learning conditions (`COND_LEVEL`, `CARRY_KAPPA`, `CARRY_TAU`; D0036) and missed school days (`ABSENT_DAYS`;
-  D0037), each checked against the wrapper it was screened as (`checks/v1_switch_equivalence.py`). No model output
-  changed.
-- The test flights' scripts (`model/flights/`): flight 1's run and analysis, the re-flight's driver and scorer, the
-  floor rule version 3 that flight 2's scorer calls, and the scoring of flight 2's secondary rivals, copied from the
-  scripts that flew, with E3 read from `model/estimator.py` with the
-  forgetting term that flew (`flown_forgetting.py`). Flight 1 and the re-flight can be rerun from the KDD Cup 2010
-  files; `compare_aggregate.py` checks a rerun against the published aggregates. Flight 2's driver and scorer now find
-  these files (`layout.need`), and its pinned file lists name them. No model output changed.
 - Corrected and new statistic keys beside fourteen statistics that did not compute what their source measured (D0042):
   five behind switches that are off by default (`HARNESS_SUFIX`, `HARNESS_SU4R`, `HARNESS_A3`, `HARNESS_Z3CV`,
   `HARNESS_P10FIX`), and 18 report-only keys, among them `G2_share_time` (issue #374), `M1_prevail_ratio` and the C4G
@@ -203,17 +328,6 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   are remade on the new base (band review `model/reviews/2026-12-04-band-review-release-base-1-1-0.md`); the 1.0 forms
   stay reachable as `FORMS_OFF` in `checks/fast_tier.py`.
 
-- The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
-  `NAMECHECK_PATTERNS` (CI writes the repository secret of that name to a temporary file); CI fails without rules, a
-  local run without them checks the size limit only. The rules are unchanged.
-- The flights' E0, the prior-only arm of E3's model, is computed again as it flew in flight 1, the re-flight and flight
-  2's primary reading (`flight1_bridge06.run_e3`, `dry_flight.job_est`, `preflight2.run_e3` and the scorers' fill
-  lists). On synthetic answer logs the restored E0 equals the flown one bit for bit. Flight 2's secondaries leave out
-  the two rivals the release does not publish (`model/flights/README.md`).
-- Licences: text (the component records, documentation and the rest of the non-code files) is under CC BY 4.0
-  (`LICENSE-CC-BY-4.0`); code stays MIT.
-- The E3 smoke check is named by its role: `checks/estimator_smoke.py`, reading the current estimator from
-  `checks/state-estimator.yaml`. `checks/e3_smoke.py` still runs it, with the same output. No model output changed.
 - On-age bands for 39 existing target rows (D0044; band review `model/reviews/2026-12-04-band-review-existing-rows.md`,
   written from the sources by reviewers who saw no model value): bands move on 29 rows and `age_status` on 17, in the
   registry and in `targets.py`; M3_right_hub's sign band, which could not fail, becomes a magnitude band; clause texts
@@ -259,6 +373,17 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ### Fixed
 
+- Memory code under G9 (#445): a memory rival built on the one-store decay is refused at build with G9 on (it raised
+  at its first lesson); the two-trace chain's double count is recorded, with the conserving form to use; the
+  consolidation rules' kept share no longer rises with the gap or depends on how often a readout reads memory; and a
+  calendar day is always whole. Off-by-default paths only: the release base is unchanged.
+- The clone lab's frozen file list (`model/lab/clone_lab.py` DEFAULT_FILES) lacked `gap_carry.py`, which
+  `patterns.py` has imported since D0072, so every targets and patterns job failed in a cloned lab
+  (ModuleNotFoundError). It now also holds the other model modules its files import (`layout.py`, `targets_files.py`
+  and the registry's parts, and the three `evaluate.py` imports inside functions), and `freeze()` skips a listed file
+  absent at an older frozen commit, recording it in `lab.json` (`absent_at_commit`). `checks/test_clone_lab_files.py`
+  (in CI) fails if any model module a listed file imports is missing from the list, and plants the missing
+  `gap_carry.py` to show it can fail. No model output changes.
 - Two statistics no longer crash the run. `kp_before` skips a component on which the world drew no trap item, as
   `kp_end` does (NaN only when no domain has one; issue #373). `z3_assistance` leaves out learners with no year-2
   maths attempt (NaN when fewer than ten remain). Only runs that crashed change: the fast tier is byte-identical
@@ -276,3 +401,40 @@ V1, the version the research release *An Open, Bottom-Up Simulator of Learning* 
 - Target registry (`model/targets.yaml` and its parts): SHA-256 of the file listing
   3d59b6e963f07d8743049039f78cf24642566bc9c216309d4a6fde3bbc0c52cc, as the release file records it.
 - Research release: learning-model-2026 1.0.0, DOI [10.5281/zenodo.24693808](https://doi.org/10.5281/zenodo.24693808).
+
+### Included in 1.0.0 (listed under Unreleased when it was tagged)
+
+#### Added
+
+- The contributor kit (D0028): `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, issue and pull request templates per kind and
+  per rung (`.github/`), `CODEOWNERS`, the open issue list generated from the registries (`tools/issue_list.py`,
+  `contributing/open-issues.md`), the study template (`experiments/`), the test-tier and compute guide and its runner
+  (`contributing/`), the steward kit (`steward/`), and this file and `VERSIONING.md`.
+- Three CI checks: a study's pre-registration is committed before its results (`tools/check_prereg.py`); a band,
+  target, fast target, plant or reference edit needs the `band-review` label (`tools/check_band_review.py`); the
+  figures the parameter files cite are reported against learning-wiki (`tools/check_wiki_refs.py`, report-only until
+  the reference field lands).
+- Two switches, off by default and byte-identical when off (`checks/test_v1_switches_identity.py`): carry-over of
+  past learning conditions (`COND_LEVEL`, `CARRY_KAPPA`, `CARRY_TAU`; D0036) and missed school days (`ABSENT_DAYS`;
+  D0037), each checked against the wrapper it was screened as (`checks/v1_switch_equivalence.py`). No model output
+  changed.
+- The test flights' scripts (`model/flights/`): flight 1's run and analysis, the re-flight's driver and scorer, the
+  floor rule version 3 that flight 2's scorer calls, and the scoring of flight 2's secondary rivals, copied from the
+  scripts that flew, with E3 read from `model/estimator.py` with the
+  forgetting term that flew (`flown_forgetting.py`). Flight 1 and the re-flight can be rerun from the KDD Cup 2010
+  files; `compare_aggregate.py` checks a rerun against the published aggregates. Flight 2's driver and scorer now find
+  these files (`layout.need`), and its pinned file lists name them. No model output changed.
+
+#### Changed
+
+- The name check's rule file is no longer in the repository. `tools/namecheck.py` reads it from the file named by
+  `NAMECHECK_PATTERNS` (CI writes the repository secret of that name to a temporary file); CI fails without rules, a
+  local run without them checks the size limit only. The rules are unchanged.
+- The flights' E0, the prior-only arm of E3's model, is computed again as it flew in flight 1, the re-flight and flight
+  2's primary reading (`flight1_bridge06.run_e3`, `dry_flight.job_est`, `preflight2.run_e3` and the scorers' fill
+  lists). On synthetic answer logs the restored E0 equals the flown one bit for bit. Flight 2's secondaries leave out
+  the two rivals the release does not publish (`model/flights/README.md`).
+- Licences: text (the component records, documentation and the rest of the non-code files) is under CC BY 4.0
+  (`LICENSE-CC-BY-4.0`); code stays MIT.
+- The E3 smoke check is named by its role: `checks/estimator_smoke.py`, reading the current estimator from
+  `checks/state-estimator.yaml`. `checks/e3_smoke.py` still runs it, with the same output. No model output changed.
