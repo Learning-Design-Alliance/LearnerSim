@@ -815,6 +815,14 @@ mechanisms:
         mechanism: "comparison processes develop through elementary school (Harter; Arens & Preckel 2018 discussion), so A rises with age"
         discriminating_prediction: 'cross-path size increases from grade 2-3 to 5-6 (Ehm et al. 2014: contrast only at
                                      grade 3); part of the age-as-input item'
+        repo_evidence:
+          against:
+            - 'pruned 10 Dec 2026 (issue #293 closed): it ties with the current form at one read time (age_path_one_read_tie,
+              formal/supports OpenProofsSigns.lean) and no source can be adopted for a second read. Ehm et al. 2014 covers grades
+              1-3 only; Wan et al. 2023 (Child Development 94, 272-287) has grades 3 and 5-6 on one instrument, but at its cell
+              sizes a grade 3 vs 5-6 difference needs about .2 for 80% power, far above the rise Moller et al. 2020 (RER 90,
+              Tables 5-6) allows, so every arm would read UNANSWERABLE. Reopens with a same-cohort test-based read at grades 3
+              and 5 (e.g. ECLS-K 1998 SDQ scales)'
     tests_run:
       - '9 Nov 2026, PISA affect (a separate study): self-efficacy helps more on harder items (+0.036) (findings.yaml
           F-pisa-affect)'
