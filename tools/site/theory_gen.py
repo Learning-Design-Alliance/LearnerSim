@@ -454,8 +454,8 @@ LAYERS = [
 ]
 
 from theory_plain import PLAIN
-import progress_gen
-RUNG = {p[0]: progress_gen.R[p[3]] for p in progress_gen.PM}
+import status_gen
+RUNG = {p[0]: status_gen.R[p[3]] for p in status_gen.PM}
 
 def entry(e):
     r = "".join(f"<li>{x}</li>" for x in e["research"])
@@ -465,7 +465,7 @@ def entry(e):
     return f'''<article class="pm" id="pm-{e["id"]}" aria-labelledby="h-{e["id"]}">
   <h3 id="h-{e["id"]}">{e["name"]}</h3>
   <p class="plainsum">{PLAIN[e["id"]]}</p>
-  <p class="small muted">How far it has been checked: <a href="progress.html#s-{e["id"]}">level {lv} of 7, {progress_gen.NAME[lv].lower()}</a>.
+  <p class="small muted">How far it has been checked: <a href="status.html#s-{e["id"]}">level {lv} of 7, {status_gen.NAME[lv].lower()}</a>.
     Rival explanations recorded: {"; ".join(n.lower() if n[:2] != "No" else n.lower() for n in names)}.</p>
   <details class="depth"><summary><span class="tag">More detail</span>What it claims, and what is open</summary><div class="inner">
   <h4>What it claims</h4>

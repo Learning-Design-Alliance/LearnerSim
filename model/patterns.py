@@ -167,9 +167,7 @@ def logit(p):
 
 
 def fit_logistic(X, y, offset, ridge=1e-2, iters=50, pen=None):
-    """pen: a ridge per column of X in place of ridge. The intercept is not penalised, so where every fitted probability
-    saturates at 0 or 1 (separation, or an offset that already decides each answer) its weights underflow and H is
-    singular: the Newton step is then the least-squares one (issue #430), and every other fit is unchanged bit for bit."""
+    """pen: a ridge per column of X in place of ridge."""
     X = np.column_stack([np.ones(len(y)), X])
     b = np.zeros(X.shape[1])
     for _ in range(iters):
@@ -180,10 +178,7 @@ def fit_logistic(X, y, offset, ridge=1e-2, iters=50, pen=None):
         else:
             g = X.T @ (y - p) - np.r_[0, pen] * b
             H = (X * (p * (1 - p))[:, None]).T @ X + np.diag(np.r_[0, pen])
-        try:
-            step = np.linalg.solve(H, g)
-        except np.linalg.LinAlgError:
-            step = np.linalg.lstsq(H, g, rcond=None)[0]
+        step = np.linalg.solve(H, g)
         b += step
         if np.abs(step).max() < 1e-8:
             break
@@ -1755,11 +1750,7 @@ def trap_items(w, k, ctx=None):
 
 
 def density(kinds):
-    """Bao-Redish model density from answer types (learners x items; 0 expert, 1 intuitive, 2 other). NaN for a group
-    with no learner (issue #429: at TEACHER_KNOWS 0 or 1 every class's teacher knows, or none does, so kp_end's other
-    group is empty, and eigvalsh of the 0/0 matrix crashed the whole run)."""
-    if len(kinds) == 0:
-        return np.full(3, np.nan), np.full(3, np.nan)
+    """Bao-Redish model density from answer types (learners x items; 0 expert, 1 intuitive, 2 other)."""
     c = np.stack([(kinds == j).mean(1) for j in range(3)], 1)
     u = np.sqrt(c)
     D = u.T @ u / len(u)

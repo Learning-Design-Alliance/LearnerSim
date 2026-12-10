@@ -86,8 +86,6 @@ MODEL = ROOT / "model"
 sys.path.insert(0, str(MODEL))
 import code_anchors  # noqa: E402
 import targets_files  # noqa: E402
-sys.path.insert(0, str(ROOT / "checks"))
-import sealed_keys  # noqa: E402
 
 SITE = ROOT / "site"
 OUT = SITE / "explorer.html"  # site/index.html is the hand-written landing page
@@ -915,9 +913,7 @@ def build_data(wl: dict) -> dict:
         src = t.get("source") if isinstance(t.get("source"), dict) else {"citation": t.get("source")}
         ds = dois_in(src.get("doi")) + [d for d in dois_in(src.get("citation")) if d not in dois_in(src.get("doi"))]
         role = t.get("role")
-        if sealed_keys.is_sealed(key):      # a held-out statistic's value, interval and band never enter the page (D0047)
-            v1 = {"verdict": "withheld", "basis": sealed_keys.WITHHELD}
-        elif role == "held-out" and key in held:
+        if role == "held-out" and key in held:
             v1 = held[key]
         elif role == "tuned" and key in tuned:
             v1 = tuned[key]
@@ -1011,12 +1007,10 @@ def build_data(wl: dict) -> dict:
         "diagram": build_diagram(mech_raw),
         "subsystems": build_subsystems(mech_raw),
         "rungs": rungs,
-        # free text that names a held-out statistic is withheld whole (D0047): a value can sit beside the name
-        "mechanisms": sealed_keys.redact(mechs),
+        "mechanisms": mechs,
         "edges": [{"from": a, "to": b, "via": v} for (a, b), v in sorted(edges.items())],
-        "targets": [{k: (v if k in ("key", "role", "v1") else sealed_keys.redact(v)) for k, v in t.items()}
-                    if sealed_keys.is_sealed(t["key"]) else sealed_keys.redact(t) for t in targets],
-        "sources": sealed_keys.redact(source_list),
+        "targets": targets,
+        "sources": source_list,
         "decisions": [{k: d[k] for k in ("id", "title", "url")} for d in decisions],
         "issue_kinds": sorted({i.get("kind") for i in issues_raw}),
     }

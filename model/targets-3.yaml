@@ -438,7 +438,7 @@ entries:
   age_note: grade 8
   discriminating:
     value: 'no'
-    basis: 'moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9)'
+    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: held-out
   role_basis: banded statistic of live pattern TG, used in no fit record
   staged: 'STAGED_OFF_AGE_2 stands_disclosed_transfer: near-zero routine band; nothing at this age contradicts it'
@@ -473,7 +473,7 @@ entries:
   age_note: middle-school physical science
   discriminating:
     value: 'yes'
-    basis: 'moved (|z| >= 3) by 2 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_misconceptions, no_teacher_refute'
+    basis: moved (|z| >= 3) by 2 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: held-out
   role_basis: banded statistic of live pattern TK, used in no fit record
   staged: 'STAGED_OFF_AGE_2 stands_disclosed_transfer: source sample''s grade unread'
@@ -5683,7 +5683,7 @@ entries:
   age_note: ASSISTments vs MCAS; grade 8
   discriminating:
     value: 'yes'
-    basis: 'moved (|z| >= 3) by 2 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_parents, no_help_seeking'
+    basis: moved (|z| >= 3) by 3 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: held-out
   role_basis: banded statistic of live pattern Z3, used in no fit record
   staged: 'STAGED_OFF_AGE_2 stands_disclosed_transfer: no study below Grade 8'
@@ -5730,8 +5730,8 @@ entries:
   age_status: PART
   age_note: 8 of 27 datasets upper elementary (grades 4-6); the rest middle school to college (SI Table S1)
   discriminating:
-    value: 'yes'
-    basis: 'moved (|z| >= 3) by 4 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_misconceptions, no_peers, no_lesson_attachment, no_help_seeking'
+    value: unspecified
+    basis: 'not in out/discrimination.json: no run has computed the key'
   role: held-out
   role_basis: a firm-target candidate adopted as a held-out real test from the next registration; never used to choose anything;
     registered and graded before any model value for it was read
@@ -5774,8 +5774,8 @@ entries:
   age_status: PART
   age_note: 8 of 27 datasets upper elementary (grades 4-6); the rest middle school to college (SI Table S1)
   discriminating:
-    value: 'yes'
-    basis: 'moved (|z| >= 3) by 4 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_misconceptions, no_peers, no_lesson_attachment, no_help_seeking'
+    value: unspecified
+    basis: 'not in out/discrimination.json: no run has computed the key'
   role: held-out
   role_basis: a firm-target candidate adopted as a held-out real test from the next registration; never used to choose anything;
     registered and graded before any model value for it was read
@@ -5819,8 +5819,8 @@ entries:
   age_status: PART
   age_note: 8 of 27 datasets upper elementary (grades 4-6); the rest middle school to college (SI Table S1)
   discriminating:
-    value: 'yes'
-    basis: 'moved (|z| >= 3) by 5 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_peers, no_parents, no_item_memory, no_lesson_attachment, no_gaming'
+    value: unspecified
+    basis: 'not in out/discrimination.json: no run has computed the key'
   role: held-out
   role_basis: a firm-target candidate adopted as a held-out real test from the next registration; never used to choose anything;
     registered and graded before any model value for it was read
@@ -5863,8 +5863,8 @@ entries:
   age_status: PART
   age_note: 8 of 27 datasets upper elementary (grades 4-6); the rest middle school to college (SI Table S1)
   discriminating:
-    value: 'yes'
-    basis: 'moved (|z| >= 3) by 5 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_peers, no_parents, no_item_memory, no_lesson_attachment, no_gaming'
+    value: unspecified
+    basis: 'not in out/discrimination.json: no run has computed the key'
   role: held-out
   role_basis: a firm-target candidate adopted as a held-out real test from the next registration; never used to choose anything;
     registered and graded before any model value for it was read

@@ -66,8 +66,7 @@ Four layers, all from files already in the repo; nothing is run and no corpus is
                                           phase_split()'s docstring), their hierarchy and focus path; needs a current
                                           out/ledger/subsystems.json (tangle_classification.analyse() checks it)
 
-`mechanisms_registry.py --check` checks the two blocks against out/ledger/subsystems.json; it and graph_analysis.py
-export the file first when it is missing (load()).
+`mechanisms_registry.py --check` checks the two blocks against out/ledger/subsystems.json.
 
 Standard library, numpy, PyYAML. Reads world.py, mechanisms.yaml, constants.yaml, targets.yaml and out/ only; nothing
 unpublished is read.
@@ -2114,16 +2113,6 @@ def summary_phase(P):
     for p in P["hierarchy"]["focus_path"]:
         print(f"  {p['step']}. {p['node']} ({p['size']} units) +blocks {p['adds_blocks']} +targets {p['adds_targets'][:6]}"
               f" {p['harness_feasibility']} {p['hooks_needed']}")
-
-
-def load() -> dict:
-    """out/ledger/subsystems.json, exported first when it is missing: it is generated (2 MB, never committed), so a
-    fresh clone has none, and the scripts that read it (mechanisms_registry.py --check, graph_analysis.py) build it
-    here rather than reporting every mechanism as a problem or stopping. An existing file is read as it is."""
-    if not OUT.exists():
-        OUT.parent.mkdir(parents=True, exist_ok=True)
-        OUT.write_text(json.dumps(build(), indent=1, ensure_ascii=False) + "\n")
-    return json.load(OUT.open())
 
 
 def main():

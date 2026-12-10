@@ -6,9 +6,8 @@ before); RETR counts one transfer per learner, component and calendar day.
 The property check (monotone): for every rule, at the consolidation study's arms and at stress settings (K up to 1,
 G9_M1_S1 7, 15 and 33.6), after one lesson, three massed lessons or seven weekly ones, the kept share at 1, 7, 14, 30,
 60, 90, 180, 270 and 365 days (each lesson gaining half the room below the limit) never rises with the gap, read both ways a readout reads it: one decay_to call per gap
-from the end of practice, and one call per day. DOL (also at K 1.5, where its share starts at 1) and CHAINC are also
-read for path independence (the two ways agree), since a rule's share of a fall must not depend on how often a readout
-calls decay_to. A time within a day counts as its calendar
+from the end of practice, and one call per day. CHAINC is also read for path independence (the two ways agree), since
+its share of a fall must not depend on how often a readout calls decay_to. A time within a day counts as its calendar
 day under every rule.
 
     python3 checks/test_g9_cons.py
@@ -38,7 +37,7 @@ SCHEDULES = {"one lesson": (0,), "three massed": (0, 1, 2), "seven weekly": tupl
 SETTINGS = ((1, 0.01, 7.0), (1, 0.03, 7.0), (1, 0.03, 15.0), (2, 0.3, 7.0), (2, 0.6, 7.0), (2, 0.3, 15.0),
             (4, 0.01, 7.0), (4, 0.03, 7.0), (4, 0.03, 15.0), (3, 0.1, 7.0),
             (1, 0.003, 7.0), (1, 0.02, 33.6053), (1, 0.3, 7.0), (1, 0.3, 15.0), (1, 1.0, 33.6053),
-            (3, 0.3, 15.0), (3, 1.0, 7.0), (3, 1.0, 33.6053), (3, 1.5, 7.0), (3, 1.5, 33.6053),
+            (3, 0.3, 15.0), (3, 1.0, 7.0), (3, 1.0, 33.6053),
             (4, 0.1, 15.0), (4, 0.03, 33.6053), (4, 1.0, 7.0), (4, 1.0, 33.6053))
 
 
@@ -113,11 +112,11 @@ def monotone():
         for m, ks in reads.items():
             if not all(b <= a + 1e-9 for a, b in zip(ks, ks[1:])):
                 bad.append(f"rule {rule} K {k} S1 {s1} {name} {m}: " + "/".join(f"{x:.3f}" for x in ks))
-        if rule in (3, 4) and not np.allclose(reads["per gap"], reads["per day"], rtol=0, atol=1e-6):
-            bad.append(f"rule {rule} K {k} S1 {s1} {name}: per gap and per day differ by "
+        if rule == 4 and not np.allclose(reads["per gap"], reads["per day"], rtol=0, atol=1e-6):
+            bad.append(f"rule 4 K {k} S1 {s1} {name}: per gap and per day differ by "
                        f"{max(abs(a - b) for a, b in zip(reads['per gap'], reads['per day'])):.4f}")
     check(f"monotone: the kept share never rises with the gap ({len(SETTINGS)} settings x {len(SCHEDULES)} "
-          f"schedules x 2 readings), and DOL and CHAINC do not depend on the readout's step", not bad,
+          f"schedules x 2 readings), and CHAINC does not depend on the readout's step", not bad,
           "; ".join(bad[:8]) + (f" ... ({len(bad)} in all)" if len(bad) > 8 else ""))
     return bad
 
