@@ -1905,9 +1905,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 5 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: 'score.NOT_CREDITED: bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their
-    trap errors on the current base (full size, seeds 0-4; .29-.50 in the'
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: score.NOT_CREDITED: bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their trap errors on the current base (full size, seeds 0-4; .29-.50 in the'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   route_check:
     key: C4G_bottom
     sources:
@@ -2163,9 +2175,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 6 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: 'score.NOT_CREDITED: bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their
-    trap errors on the current base (full size, seeds 0-4; .29-.50 in the'
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: score.NOT_CREDITED: bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their trap errors on the current base (full size, seeds 0-4; .29-.50 in the'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   provisional: true
 - key: C4S_top
   pattern: C4
@@ -2412,9 +2436,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 5 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: 'score.NOT_CREDITED: bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their
-    trap errors on the current base (full size, seeds 0-4; .29-.50 in the'
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: score.NOT_CREDITED: bottom-third dispersion comes from guessed (low-effort or rapid) answers, .47-.51 of their trap errors on the current base (full size, seeds 0-4; .29-.50 in the'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   provisional: true
 - key: C4_bottom
   pattern: C4
@@ -10556,9 +10592,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 7 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: 'score.NOT_CREDITED: strong arm runs on teacher knowledge (refutation; fails without it on both seeds), not
-    the source''s teaching mode (K24)'
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: score.NOT_CREDITED: strong arm runs on teacher knowledge (refutation; fails without it on both seeds), not the source''s teaching mode (K24)'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   staged: 'STAGED_OFF_AGE_1 report_only: no FCI-style model analysis below university; Bao-Redish densities are properties
             of the item set'
   provisional: true
@@ -10797,9 +10845,21 @@ entries:
   discriminating:
     value: 'yes'
     basis: moved (|z| >= 3) by 7 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
-  role: diagnostic
-  role_basis: 'score.NOT_CREDITED: strong arm runs on teacher knowledge (refutation; fails without it on both seeds), not
-    the source''s teaching mode (K24)'
+  role: tuned
+  role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: score.NOT_CREDITED: strong arm runs on teacher knowledge (refutation; fails without it on both seeds), not the source''s teaching mode (K24)'
+  fitted_by:
+  - constant: G_PRACTICE
+    record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G_LESSON
+    record: 'constants.yaml G_LESSON fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ATT_ETA0
+    record: 'constants.yaml ATT_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: C4_ETA0
+    record: 'constants.yaml C4_ETA0 fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: ASK_DT
+    record: 'constants.yaml ASK_DT fit (decisions/D0064-practice-observation-fit.md)'
+  - constant: G9_M1_S1
+    record: 'decisions/D0064-practice-observation-fit.md: fitted jointly with the five constants above in D0064''s box [15, 60] to D0064''s ten target rows'
   haze_codes_proposed:
     codes:
     - ID
