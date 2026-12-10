@@ -173,6 +173,19 @@ functions:
   fact_u: item-memory
   fact_update_stability: item-memory
   _check_memory_config: infra:harness
+  state_sd: effort-state
+  _check_effort_state: infra:harness
+  _r407_route_time: hub
+  skip_form_terms: goals-behaviour
+  d2_dissim: discrimination
+  d2_eta: discrimination
+  d2_eta_grid: discrimination
+  _cond_eff: carry-over
+  init_absence: attendance
+  absent_today: attendance
+  _lesson_present: hub
+  _r188_known: cognitive-load
+  _r188_no_halving: cognitive-load
 ablations:
   space_v7f:
     names:
@@ -747,6 +760,7 @@ constants:
       _ic_extend: the interference clock's term/summer ratio (MEM_INTF, off)
       decay_to: decay_to locates the break to apply summer uses (SUMMER_USE, off)
       v8f_value_update: v8f's 12-week summer step for the value state (off)
+      init_absence: absences are drawn per half of the school year, split at the summer break (D0037)
   GAMMA_L:
     owner: cognitive-load
     read_in:
@@ -910,6 +924,8 @@ constants:
     read_in:
     - _r188_known
     - known
+    channels:
+      _r188_known: R188_KNOWN 4 counts a known step for M1's load by the known state's curve (row 188 follow-up)
   ROLE_AUTO_LOAD:
     owner: cognitive-load
     read_in:
@@ -2377,6 +2393,8 @@ constants:
     read_in:
     - _r188_known
     - known
+    channels:
+      _r188_known: R188_KNOWN 4 counts a known step for M1's load by the known state's curve (row 188 follow-up)
   SP_G:
     owner: spacing
     read_in:
@@ -3851,92 +3869,165 @@ constants:
     read_in:
     - _r401_sdf
   ENG_EPISODE:
+    owner: effort-state
+    reason: the 8-week engagement episode in effort's tau (effort-state's card); 0 folds its variance into the day state
     read_in:
     - _check_effort_state
     - build
     - school_day
     - state_sd
   R407_NEW:
+    owner: chunking
+    reason: 'row 407 (D0018, off): a newly found shortcut pays in time, not accuracy; chunking''s card lists it'
+    channels:
+      elements: the chunked route's level is floored at the worked route's in elements() (row 407, off)
     read_in:
     - attempt
     - elements
   SKIP_FORM:
+    owner: goals-behaviour
+    reason: 'row 412 (D0029): the skip logit''s form and its added causes (fatigue, low interest, low conscientiousness,
+      or the expected value of the work), beside SKIP_BASE and SKIP_PAV, which are goals-behaviour''s; read in skip_form_terms'
     read_in:
     - school_day
     - skip_form_terms
   SKIP_K:
+    owner: goals-behaviour
+    reason: 'row 412 (D0029): the skip logit''s form and its added causes (fatigue, low interest, low conscientiousness,
+      or the expected value of the work), beside SKIP_BASE and SKIP_PAV, which are goals-behaviour''s; read in skip_form_terms'
     read_in:
     - skip_form_terms
   IL_D1:
+    owner: discrimination
+    reason: 'IL_D1 (D0063, release base): strategy choice separated from execution, discrimination learned from juxtaposition
+      (Taylor & Rohrer 2010; Birnbaum et al. 2013); the same claim as SIM_MAX, DISC_G and DISC_ERR'
     read_in:
     - attempt
     - build
     - d2_dissim
     - test_score
   D1_C0:
+    owner: discrimination
+    reason: 'IL_D1 (D0063, release base): strategy choice separated from execution, discrimination learned from juxtaposition
+      (Taylor & Rohrer 2010; Birnbaum et al. 2013); the same claim as SIM_MAX, DISC_G and DISC_ERR'
     read_in:
     - attempt
     - test_score
   D1_SIM_MAX:
+    owner: discrimination
+    reason: 'IL_D1 (D0063, release base): strategy choice separated from execution, discrimination learned from juxtaposition
+      (Taylor & Rohrer 2010; Birnbaum et al. 2013); the same claim as SIM_MAX, DISC_G and DISC_ERR'
     read_in:
     - build
     - d2_dissim
   D1_G:
+    owner: discrimination
+    reason: 'IL_D1 (D0063, release base): strategy choice separated from execution, discrimination learned from juxtaposition
+      (Taylor & Rohrer 2010; Birnbaum et al. 2013); the same claim as SIM_MAX, DISC_G and DISC_ERR'
     read_in:
     - attempt
   IL_D2:
+    owner: discrimination
+    reason: 'IL_D2 (D0063, release base): sequential attention''s commonality, learned on blocked attempts and helping most
+      for dissimilar kinds (Carvalho & Goldstone 2014, 2017); discrimination''s card carries commonality-abstraction as
+      the account blocking and interleaving are read against, and d2_dissim reads its neighbour similarity'
     read_in:
     - attempt
     - test_score
   D2_G:
+    owner: discrimination
+    reason: 'IL_D2 (D0063, release base): sequential attention''s commonality, learned on blocked attempts and helping most
+      for dissimilar kinds (Carvalho & Goldstone 2014, 2017); discrimination''s card carries commonality-abstraction as
+      the account blocking and interleaving are read against, and d2_dissim reads its neighbour similarity'
     read_in:
     - attempt
   D2_B:
+    owner: discrimination
+    reason: 'IL_D2 (D0063, release base): sequential attention''s commonality, learned on blocked attempts and helping most
+      for dissimilar kinds (Carvalho & Goldstone 2014, 2017); discrimination''s card carries commonality-abstraction as
+      the account blocking and interleaving are read against, and d2_dissim reads its neighbour similarity'
     read_in:
     - d2_eta
     - d2_eta_grid
   COND_LEVEL:
+    owner: carry-over
+    reason: 'D0036 (off): the learning-conditions level and its carried record (carry-over''s card)'
+    channels:
+      rate: the learning rate acts at the effective conditions level, rate x exp(RATE_B eff) (D0036)
     read_in:
     - World.capacity
     - build
     - rate
   CARRY_KAPPA:
+    owner: carry-over
+    reason: 'D0036 (off): the learning-conditions level and its carried record (carry-over''s card)'
+    channels:
+      rate: the learning rate acts at the effective conditions level, rate x exp(RATE_B eff) (D0036)
     read_in:
     - World.capacity
     - _cond_eff (dead)
     - rate
     - school_day
   CARRY_TAU:
+    owner: carry-over
+    reason: 'D0036 (off): the learning-conditions level and its carried record (carry-over''s card)'
+    channels:
+      rate: the learning rate acts at the effective conditions level, rate x exp(RATE_B eff) (D0036)
     read_in:
     - school_day (dead)
   ABSENT_DAYS:
+    owner: attendance
+    reason: 'D0037 (off): school days each learner misses a year (attendance''s card)'
     read_in:
     - build
     - init_absence (dead)
     - lessons
     - school_day
   NO_AGE_INPUT:
+    owner: age-development
+    reason: 'LearnerSim #342 (off): the age-development rival with no age dependence beyond capacity (its card lists it)'
     read_in:
     - age
   ATT_ETA0:
+    owner: observation-measurement
+    reason: 'D0064 (release base): the practice observation intercept on attempt()''s response logit (1PL), how the tutor''s
+      items are pitched as attempted; _OBS is a screen applying it to the recorded outcome only'
     read_in:
     - attempt
   ATT_ETA0_OBS:
+    owner: observation-measurement
+    reason: 'D0064 (release base): the practice observation intercept on attempt()''s response logit (1PL), how the tutor''s
+      items are pitched as attempted; _OBS is a screen applying it to the recorded outcome only'
     read_in:
     - attempt
   C4S_DIAG:
+    owner: observation-measurement
+    reason: 'D0064 (release base): C4S read on its source''s instrument, a draw-free second outcome at the diagnostic quiz''s
+      own intercept; measurement, not learning'
     read_in:
     - attempt
   C4_ETA0:
+    owner: observation-measurement
+    reason: 'D0064 (release base): C4S read on its source''s instrument, a draw-free second outcome at the diagnostic quiz''s
+      own intercept; measurement, not learning'
     read_in:
     - attempt
   ASK_DT:
+    owner: help-seeking-gaming
+    reason: 'D0064 (release base): shifts the help-ask rule''s judged-success threshold and cut-off together; a behavioural
+      constant of help seeking'
     read_in:
     - attempt
   START_RHO:
+    owner: coupling
+    reason: 'row 422 (off at 1): the correlation of the starting level with the limit''s draw; the starting level''s other
+      settings (START_SCALE, START_H) are coupling''s'
     read_in:
     - build
   LESSON_PREP:
+    owner: lesson-attachment
+    reason: 'row 422 (off at 1): the power on a lesson''s prep (L / mean L) in lessons() and _lesson_targeted(); how a lesson''s
+      gain scales with the learner''s limit'
     read_in:
     - _lesson_targeted
     - build
@@ -3991,9 +4082,15 @@ constants:
     read_in:
     - fact_update_stability
   ELIM_NO_CORRECT:
+    owner: misconceptions
+    reason: 'row 250 (on): conceptual change follows only an error the fragment itself produced, not a lure option elimination
+      chose; misconceptions'' card lists it'
     read_in:
     - attempt
   OCC_PT_SD:
+    owner: task-class-rich-tasks
+    reason: 'row 263 (on): a rich task''s fit that varies by sitting (person x task x occasion); task-class-rich-tasks''
+      card lists it'
     read_in:
     - rich_score
   G9_TT:
@@ -4061,33 +4158,69 @@ constants:
     - _g9_cons_retr (dead)
     - _g9_decay (dead)
   R188_RED:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: the load,
+      its size and the halving switch'
     read_in:
     - _r188_no_halving
     - attempt
   R188_RED_C:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: the load,
+      its size and the halving switch'
     read_in:
     - attempt
   R188_NOHALF:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: the load,
+      its size and the halving switch'
     read_in:
     - _r188_no_halving
   R188_KNOWN:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: how a known
+      step is counted (H2)'
     read_in:
     - _r188_known
     - attempt
   R188_TAU:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: how a known
+      step is counted (H2)'
     read_in:
     - _r188_known (dead)
   R188_GAIN:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: H3, the
+      same cost placed on the gain (traces/cogload_rig1)'
     read_in:
     - _r188_no_halving
     - attempt
   R188_RHO:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: H3, the
+      same cost placed on the gain (traces/cogload_rig1)'
     read_in:
     - attempt (dead)
   R188_EI:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: the element-interactivity
+      weight (H2-EI)'
     read_in:
     - attempt
   R188_EI_W:
+    owner: cognitive-load
+    reason: 'row 188 (D0011, release base; D0017): M1, a redundancy load on assisted attempts for the steps the learner
+      already knows (Kalyuga et al. 2001, 2003), and its weighting rivals; cognitive load''s expertise reversal: the element-interactivity
+      weight (H2-EI)'
     read_in:
     - attempt (dead)
   R188_MOT:
