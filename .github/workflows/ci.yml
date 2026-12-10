@@ -99,6 +99,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_no_age_input.py
+      - name: The no_board ablation arm nulls the leaderboard and is off at the defaults (checks/test_no_board_arm.py; LearnerSim 472)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_no_board_arm.py
   contributor-checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
