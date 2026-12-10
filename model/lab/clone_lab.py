@@ -144,10 +144,7 @@ def _seed_ok(seed: int) -> bool:
     return seed in SPENT or (os.environ.get("LAB_SPENT_41_61") == "1" and seed in ALSO_SPENT)
 
 # The files any readout here loads: row 30's list, plus every evaluator design (run 4's eva job) and the emulator's
-# narrow entry point. Extra files a study needs are passed to freeze(). Every model module these files import, at the
-# top or inside a function, must be listed too: checks/test_clone_lab_files.py fails otherwise (patterns.py imported
-# gap_carry.py from D0072 and the list lacked it, so every targets and patterns job failed in a cloned lab). freeze()
-# skips a file absent at the frozen commit (an older commit has no gap_carry.py) and records it in lab.json.
+# narrow entry point. Extra files a study needs are passed to freeze().
 DEFAULT_FILES = [f"{WMREL}/{f}" for f in (
     "world.py", "patterns.py", "response.py", "open_tasks.py", "consolidate.py", "iafm.py", "targets.py",
     "explore_selfconcept.py", "clean_switches.py", "evaluator/levels.yaml", "principles/principles.yaml",
@@ -155,15 +152,10 @@ DEFAULT_FILES = [f"{WMREL}/{f}" for f in (
     "evaluator/designs/a-spaced-retrieval.yaml", "evaluator/designs/b-worked-examples-fading.yaml",
     "evaluator/designs/c-third-grade-leaderboard.yaml", "evaluator/designs/d-catalogue-adult-italian.yaml",
     "evaluator/designs/e-single-pack-retrieval.yaml", "emulator/emulator.py", "emulator/emulator_v2.py",
-    "emulator/fit-config.json", "sealed_bands.py",  # sealed_bands: targets.py imports it (D0068)
-    "gap_carry.py",  # patterns.py (D0072)
-    "layout.py",  # emulator.py; path-pure, so not in TREE_MODULES (this module imports the checkout's copy itself)
-    "targets_files.py", "targets.yaml", "targets-2.yaml", "targets-3.yaml",  # the registry and its parts, read whole
-    "evaluator/report.py", "rival_coupling_cc.py", "discrimination_v2.py")] + [  # evaluate.py, inside functions
-    "checks/sealed_keys.py", "checks/sealed-keys.json"]  # sealed_bands reads sealed_keys from checks/
+    "emulator/fit-config.json", "sealed_bands.py")] + [  # sealed_bands: targets.py imports it (D0068), and it reads
+    "checks/sealed_keys.py", "checks/sealed-keys.json"]  # sealed_keys from checks/
 TREE_MODULES = ("world", "patterns", "evaluate", "workarounds", "compile", "clean_switches", "explore_selfconcept",
-                "emulator", "emulator_v2", "response", "open_tasks", "consolidate", "iafm", "targets", "sealed_bands",
-                "gap_carry", "targets_files", "report", "rival_coupling_cc", "discrimination_v2")
+                "emulator", "emulator_v2", "response", "open_tasks", "consolidate", "iafm", "targets", "sealed_bands")
 SPEC_KEYS = {"set", "switch", "harness", "override", "plan"}
 KEEP_ROOT = HERE / "records"  # the default kept directory's parent (KEEP in the docstring)
 TARGET_SEEDS = (0, 1, 2, 3)
@@ -608,15 +600,8 @@ class Lab:
         """head/ and edit/ from `git show <commit>:<file>`; refuses to overwrite an existing lab."""
         if self.meta_path.exists():
             raise SystemExit(f"{self.meta_path} exists: a lab is frozen once (make a new directory for a new clone)")
-        files = list(dict.fromkeys(list(files or DEFAULT_FILES) + [f for f in extra_files]))  # an extra may be a default
+        files = list(files or DEFAULT_FILES) + [f for f in extra_files]
         sha = subprocess.check_output(["git", "rev-parse", commit], cwd=self.repo, text=True).strip()
-        present = set(subprocess.check_output(["git", "ls-tree", "-r", "--name-only", sha, "--"] + files,
-                                              cwd=self.repo, text=True).split())
-        absent = [f for f in files if f not in present]  # only a default file may be absent; one the caller named may not
-        named = [f for f in absent if f not in DEFAULT_FILES or f in extra_files]
-        if named:
-            raise SystemExit(f"not at {sha[:9]}: {named}")
-        files = [f for f in files if f in present]
         for tree in ("head", "edit"):
             for f in files:
                 data = subprocess.check_output(["git", "show", f"{sha}:{f}"], cwd=self.repo)
@@ -625,8 +610,7 @@ class Lab:
                 p.write_bytes(data)
             (self.dir / tree / WMREL / "out").mkdir(parents=True, exist_ok=True)
         h = self._hash_tree("head", files)
-        self._save({"commit": sha, "files": files, "absent_at_commit": absent, "hashes": {"head": h, "edit": dict(h)},
-                    "edits": [], "specs": {"base": {}},
+        self._save({"commit": sha, "files": files, "hashes": {"head": h, "edit": dict(h)}, "edits": [], "specs": {"base": {}},
                     "frozen_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
         return sha
 

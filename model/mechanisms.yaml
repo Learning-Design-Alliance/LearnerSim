@@ -637,12 +637,6 @@ mechanisms:
           2018, 2020), untested (S2 descriptive: latent .218 with coupling, .154 without, observed .390 in both). The
           receiver-level product form against Erbeli (K55 3.2) is a form question and is not triaged here (PROCESS 28
           audit first)'
-      - '10 Dec 2026, g share against early learning speed (a separate study, LearnerSim worlds only, N 1500, 8 worlds per
-          arm, 10 forgetting and consolidation arms; amended reading, the registered one UNANSWERABLE on a pooled positivity
-          check; a second review pending): G SHARE DOES NOT PREDICT EARLY LEARNING SPEED. Mean within-arm Spearman of g''s
-          share 180 days after the year against learning speed in the first 45 days -0.364 [-0.588, -0.140], opposite to
-          the predicted sign: worlds whose learners learn faster show a smaller g share. World level only: within a world a
-          learner''s g score correlates +0.46 to +0.59 with their own early speed (#480)'
   # added 3 Nov 2026 after an outside review of the self-concept equation
   - id: self-concept-comparison
     # subsystems.py --write-yaml (validation hierarchy, PLAYBOOK 5b)
@@ -808,27 +802,13 @@ mechanisms:
       - name: general factor plus noise (no comparison)
         mechanism: "self-concept = achievement + a general self-view + domain noise; low SC correlations from noise and a weak general factor"
         discriminating_prediction: "no negative cross-path conditional on achievement; Arens & Preckel 2018 and Guo 2018 report negative maths<->verbal cross-paths (against this rival)"
-        repo_evidence:
-          against:
-            - 'formal/supports RivalBacklog.lean (noContrast_crossPath_nonneg, noContrast_ratio_nonneg): with own achievement, a general self-view covarying equally with both achievements and classical measurement error, the population cross path and the far/matching ratio are never negative, so this rival cannot reach DC2_far''s or DC3_far_ratio''s negative far bands while they stand (rival backlog screen, 8 Dec 2026; issue #291 closed)'
       - name: suppression artefact
         mechanism: "negative cross-paths arise from regressing on highly correlated achievements (Arens & Preckel 2018 p. 29; Shieh 2006)"
         discriminating_prediction: "cross-paths vanish under experimental manipulation of one domain's feedback; experimental DCT studies (Moller & Koller 2001 type) test it"
-        repo_evidence:
-          against:
-            - 'formal/supports RivalBacklog.lean (noContrast_crossPath_nonneg with no general term): regression on correlated achievements measured with classical error gives a cross path >= 0 when there is no true contrast, so a suppression artefact cannot produce DC2_far''s or DC3_far_ratio''s negative far paths while those bands stand (rival backlog screen, 8 Dec 2026; issue #292 closed)'
       - name: age-dependent comparison
         mechanism: "comparison processes develop through elementary school (Harter; Arens & Preckel 2018 discussion), so A rises with age"
         discriminating_prediction: 'cross-path size increases from grade 2-3 to 5-6 (Ehm et al. 2014: contrast only at
                                      grade 3); part of the age-as-input item'
-        repo_evidence:
-          against:
-            - 'pruned 10 Dec 2026 (issue #293 closed): it ties with the current form at one read time (age_path_one_read_tie,
-              formal/supports OpenProofsSigns.lean) and no source can be adopted for a second read. Ehm et al. 2014 covers grades
-              1-3 only; Wan et al. 2023 (Child Development 94, 272-287) has grades 3 and 5-6 on one instrument, but at its cell
-              sizes a grade 3 vs 5-6 difference needs about .2 for 80% power, far above the rise Moller et al. 2020 (RER 90,
-              Tables 5-6) allows, so every arm would read UNANSWERABLE. Reopens with a same-cohort test-based read at grades 3
-              and 5 (e.g. ECLS-K 1998 SDQ scales)'
     tests_run:
       - '9 Nov 2026, PISA affect (a separate study): self-efficacy helps more on harder items (+0.036) (findings.yaml
           F-pisa-affect)'
@@ -2688,11 +2668,6 @@ mechanisms:
       - "no estimator for self-beliefs, value, chunks or day state from responses"
       - "an end-of-task observation mixes prior competence with within-task learning"
       - "approximation for the full state unchosen (particle filter, variational, factorised, lower-dimensional)"
-      - "pairwise state only: conjunctive (AND) prerequisites among three components, which the generator contains, are
-          not represented (three-way test on simulated worlds, 10 Dec 2026, below); not yet shown in learner data, so a
-          three-way term waits for a learner-data study (#480)"
-      - "the lazy read (decay_read off) predicts from undecayed evidence, so it may overstate the state after long gaps;
-          the long-gap effect points opposite ways on two corpora and stays a caveat until the follow-up reads (#467, #480)"
     rivals:
       - name: lower-dimensional sufficient state
         mechanism: "a few states (domain level, a general factor, an engagement state) carry nearly all forecast information"
@@ -2748,17 +2723,6 @@ mechanisms:
       - id: 'long-term L1 (a separate study)'
         date: 2026-11-09
         result: "the calibrated engine state predicts a later outcome worst of the state models tried (findings.yaml F-long-term)"
-      - id: 'three-way (k3) structure beyond the pairwise model (a separate study)'
-        date: 2026-12-10
-        result: 'simulated worlds only: a latent-conditional three-way test reads "K = 3 STRUCTURE BEYOND K16" (4 of 5 worlds
-          at N 20000; 1 of 5 at N 6000) and "CONJUNCTIVE (AND) EXCESS BEYOND K16", site excess +0.0857 [+0.0637, +0.1077];
-          floor passed at N 6000 and 20000; the raw and tree arms UNANSWERABLE, as declared. A known limit of the pairwise
-          state; no change to E3 (#480)'
-      - id: 'decay before the read (decay_read) on two corpora (#467)'
-        date: 2026-12-09
-        result: 'NO DECISION, the lazy default stays. Log-likelihood gain from decaying first: bridge06 +0.0010 overall,
-          +0.0063 at gaps of 7 days or more; assist17 -0.0008 overall, -0.0058 at 7 days or more. A fixed-forgetting-shape
-          rival and a two-timescale model are queued against it (#480)'
   # added 4 Nov 2026 (design note reviews/2026-11-04-value-form-design-note.md and Amendment 1; adversary
   # reviews/2026-11-04-adversary-value-form-design.md; decision). No value entry existed before.
   - id: value-achievement
@@ -5250,9 +5214,6 @@ mechanisms:
         through attribute()); the rival signed against is mindset-direct (C1 draft, out/audit/c1-drafts-2026-11-06/attribution-persistence.md)'
       discriminating_prediction: AT4 vanishes given attributions
       falsification_signature: none of its own (it is the form); see mindset-direct
-      repo_evidence:
-        none:
-          - 'not a rival; it restates the current form (world.py reads w.mindset only in attribute(), and only attribute()''s failure branch moves self-concept, goals or helplessness). The rival tested against the form is mindset-direct (rival backlog screen, 8 Dec 2026; issue #330 closed)'
     - id: mindset-direct
       mechanism: 'mindset acts on goals, effort beliefs and strategy directly, in success as in failure (Burnette et al. 2013),
         or on nothing (Li & Bates 2019); not through attributions for failure (proposed in the C1 draft)'
@@ -5265,17 +5226,11 @@ mechanisms:
     - id: post-error-adjustment
       mechanism: 'after an error children slow and the next answer is, at matched difficulty, more accurate (K50 RS1, RS2):
         errors bring control, not helplessness (proposed in the C1 draft)'
-      discriminating_prediction: post-error minus post-correct accuracy >= 0 at matched difficulty, on other items in cued
-        practice (target PE_gap_other, experiments/post-error-split); on misconception-trap items the form also allows a
-        positive gap (PE_gap_trap), so only the other-items sign separates them
-      falsification_signature: 'experiments/post-error-split (registered 9 Dec 2026, replacing the pooled target of #458): on
-        items that are not misconception traps, in cued practice, the form gives post-error minus post-correct accuracy on
-        the next same-band item <= 0 (effort fixed for the day; on trap items correct_error can make it positive, on uncued
-        items a confusion trains discrimination more than a correct choice); C1 draft S3 (out/audit/c1-drafts-2026-11-06/attribution-persistence.md)
-        read the pooled gap as <= 0; a positive gap on those items in an on-age sample under the same harness (no-hint
+      discriminating_prediction: post-error minus post-correct accuracy >= 0 at matched difficulty
+      falsification_signature: 'C1 draft S3 (out/audit/c1-drafts-2026-11-06/attribution-persistence.md): the form fixes effort for the day, so post-error minus post-correct
+        accuracy on the next same-band item is <= 0; a positive gap in an on-age sample under the same harness (no-hint
         attempts), with the world giving <= 0, sinks the form''s account of the next attempt in favour of
-        post-error-adjustment (Jacobs 2024: +3.3 and +3.7 points, d .28 and .34, Grades 2-3; one sample). UNANSWERABLE on
-        data held or open: no corpus tags misconception-trap items'
+        post-error-adjustment (Jacobs 2024: +3.3 and +3.7 points, d .28 and .34, Grades 2-3; one sample)'
     - id: error-run-quitting
       mechanism: quitting set by error runs, not attributions (K50)
       discriminating_prediction: quitting by error run without attribution terms
@@ -6297,9 +6252,6 @@ mechanisms:
                                  midpoint; 20 Nov, row 258: .54 and 5.3 before the source''s table was read) sinks the
                                  form in favour of occasion-instability. The published .51 (one study, n 26, no SE) points
                                  strongly against the form, recorded for C4, not counted; disclosed for V1 (row 258)'
-      repo_evidence:
-        for:
-          - 'absorbed into the current form on 20 Nov (row 263: the per-sitting fit term OCC_PT_SD), so it is no longer a rival (rival backlog screen, 8 Dec 2026; issue #339 closed)'
     certainty:
       equation: eta = A(level) - GAMMA_R overload + ZETA tau + CONTEXT_SD x + SUPPORT support + OCC_PT_SD z_(learner,
         setting, day), unautomated x 2 sigmoid(-psi); wrong turn CASCADE (world.py 2457-2488; OCC_PT_SD row 263)
@@ -6530,10 +6482,6 @@ mechanisms:
     - id: no-age-input
       mechanism: no age dependence beyond capacity
       discriminating_prediction: 'age slopes of value and self-concept (TIMSS)'
-      switch: >-
-        NO_AGE_INPUT (0 off): 1 drops the cycle from age(), so puberty, peer weight, the optimism that fades with age,
-        the sleep window's age table and the V8F_AF 4 / 1 age terms read the cycle-0 ages at every cycle; capacity
-        keeps its own clock. Within cycle 0 it changes nothing (checks/test_no_age_input.py).
     certainty:
       equation: capacity = 3 + .8 b + .25 (day + 360 cycle)/180; P = sigmoid((age - onset)/P_WIDTH) (world.py 805-806, 2156-2157)
       sources:
@@ -6756,16 +6704,10 @@ mechanisms:
         (screen candidate A2; A, against the cohort''s own mean, could not carry a cohort''s shared deficit)'
       discriminating_prediction: 'persistence of a grade-3 gap on the grade-4 test inside .20-.60; failed the screen
         (.08-.19)'
-      repo_evidence:
-        against:
-          - 'scored in the 27 Nov carry-over screen (tests_run) against persistence_1y and fell short (.08-.19 against .20-.60); a fixed reference can carry a shared deficit in direction (RivalPairs gainFixed_shift_strict) but not at the size observed (rival backlog screen, 8 Dec 2026; issue #343 closed)'
     - id: ceiling-history
       mechanism: 'a slow history of conditions raises or lowers the intrinsic ceiling (screen candidate B)'
       discriminating_prediction: 'the same persistence band; failed the screen (new content starts near zero, where the
         ceiling barely binds)'
-      repo_evidence:
-        against:
-          - 'scored in the 27 Nov carry-over screen (tests_run) against persistence_1y and fell short; formal/supports RivalBacklog.lean ceiling_sensitivity shows why: a change in the ceiling moves logistic growth only at second order in theta, so new content starting near zero barely feels it (rival backlog screen, 8 Dec 2026; issue #344 closed)'
     tests_run:
     - '27 Nov 2026, carry-over screen and amendment 1 (N 150, seeds 0-1): the slow history on the rate passes
       (persistence .405, both guards hold); readiness and ceiling candidates fail persistence'

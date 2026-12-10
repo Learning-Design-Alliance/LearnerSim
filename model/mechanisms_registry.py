@@ -374,7 +374,7 @@ def check():
     M = load_yaml(MECH)["mechanisms"]
     T, C, PS, FL = targets(), constants(), pattern_status(), flags()
     decisions = decision_ids()
-    SUB = __import__("subsystems").load()  # exported first when missing
+    SUB = json.load(SUBSYSTEMS.open()) if SUBSYSTEMS.exists() else None
     probs, legacy = [], []
     for m in M:
         i = m["id"]

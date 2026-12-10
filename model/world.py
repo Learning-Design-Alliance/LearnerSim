@@ -380,9 +380,6 @@ KC_HALF, FLOOR_FRAC = 195.0, 0.5
 SUMMER_DAYS, SUMMER_AT = 84, 180
 GAMMA_L = 0.6
 GAMMA_R = 0.5
-# LearnerSim #474: an assisted attempt's two literals, named at their values (no behaviour change): the worked steps
-# it removes from the unautomated count, and its direct lift on the response logit
-ASSIST_STEPS, ASSIST_ETA = 2, 0.5
 ZETA = 0.4
 MEM_FAST, MEM_FAST_DAYS = 1.2, 1.2
 # Row 30 candidates (diag/row30_restudy.py; all 0 = off = HEAD behaviour):
@@ -396,15 +393,6 @@ R30_FLOOR_GAIN, R30_LAB_DAYS, R30_RET_HALF = 0, 0.0, 0.0
 # R18_FB: attempt() passes feedback=True to update_stability (a failed retrieval followed by the answer is
 #   restudied, v7k's rule: stability at least FB_S x S0).
 R30_KAPPA, R18_FB = 0.0, False
-# Durable-form rivals (context-dependent forgetting, 6 Dec 2026; 0 = off = the hyperbolic form above). Each replaces the
-# share of the above-floor gain kept t calendar days after last practice, k(t) = 1 / (1 + t / h) with h the component's
-# half-life, by a form that falls faster in the first weeks and flattens later (Wixted & Ebbesen 1991; Radvansky et al.
-# 2022). decay_to applies k(t_now) / k(t_prev), so a component's loss telescopes to k(t) whatever the call pattern.
-# DUR_FORM 1 power law: k(t) = (1 + t / (DUR_PW_C h)) ** -DUR_PW_A.
-# DUR_FORM 2 two-rate:  k(t) = DUR_TR_PHI exp(-t / DUR_TR_TAU) + (1 - DUR_TR_PHI) / (1 + t / (DUR_TR_HX h)).
-DUR_FORM = 0
-DUR_PW_C, DUR_PW_A = 0.05, 0.29
-DUR_TR_PHI, DUR_TR_TAU, DUR_TR_HX = 0.3, 10.0, 2.0
 IDIO_SD = 0.35
 # Response noise structure (switch, off by default): most of an answer's noise is a persistent
 # learner-by-item state drifting over days, with fresh logistic noise of scale S_RESP per attempt; the
@@ -794,7 +782,6 @@ IL_D2, D2_G, D2_B = 1, 0.1, 0.5  # IL_D2: release base (D0063); 0 = off
 NOTICE_K, NOTICE_0, RE_C = 8.0, 2.0, 1.0  # v6a2
 # v6b: attribution and persistence (set before any v6b run)
 STYLE_GEN, STYLE_DOM, AB0, EF0, EX0, SSB = 0.3, 0.8, -1.0, 0.0, -0.5, 0.5
-AB_SUCC = 0.5  # #474: a success's base lift on the ability attribution (SSB adds to it); was a literal
 MS_W, STAB_W, TASK_W, CLIM_W = 0.6, 2.0, 2.0, 0.5
 AB_BETA, AB_PAV, HELP_TAU, EFF_TAU, EXT_VAL, HELP_DECAY = 0.02, 0.05, 0.3, 0.15, 0.01, 0.7
 Q0, Q_RUN, Q_AB, Q_PI, Q_MAP, Q_CLIM = -4.0, 0.74, 1.0, 0.5, 0.5, 0.5
@@ -868,13 +855,6 @@ AGE_CYCLES, AGE_MS = 0, 1
 # exist without the stack and carry across AGE_CYCLES pre-cycles at world defaults, where patterns.py's v8e2/v8e4/v8e5
 # statistics still read them: an AGE_CYCLES gap on the base diagnostic stack, left to that switch's owner.)
 V8_ADOL = 0
-# NO_AGE_INPUT (switch, default 0; NOT REGISTERED; LearnerSim #342, the age-development rival "no age dependence beyond
-# capacity"): 1 drops the cycle from age(), so every reader of age (puberty, peer weight, the optimism that fades with
-# age in weekly_beliefs, the sleep window's age table, v8e2_sigma and v8f_ca under V8F_AF 4 / 1) sees the cohort's
-# cycle-0 ages, 8.5 + day / 180, at every cycle. Capacity keeps its own clock (World.capacity) and still grows across
-# cycles; the curriculum, carry, school move and every other cycle effect are unchanged. 0: byte-identical. Within
-# cycle 0, so at AGE_CYCLES 0 and in an age run's first cycle, 1 changes nothing.
-NO_AGE_INPUT = 0
 # v7b: adolescence (off unless w.adol; set before any v7b run)
 ONSET_MEAN, ONSET_SD, P_WIDTH, RESIST_SLOPE = 12.0, 1.0, 0.5, 0.15
 AUT_NEED0, AUT_P, AUT_ELEM, AUT_MS, FIT_V, FIT_G = 0.0, 1.0, 0.5, -0.5, 0.004, 0.01
@@ -1093,8 +1073,7 @@ G9_DL, G9_DL_PHI, G9_DL_GAP = 0, 0.0, 14.0
 # 2 RETR (testing-effect consolidation): at the first successful retrieval of a (learner, component) on a calendar day,
 #   T = K x G after the event.
 # 3 DOL (degree of learning): a share c = min(1, K x theta / limit) of the labile fall moves as ret falls (dG = c G dret,
-#   so a step moves T = G (1 - exp(-c x (ret before - ret after)))), theta and the limit read after the last G9 event or
-#   gain (the degree of learning reached), so c is fixed between events and the share does not depend on the step.
+#   so a step moves T = G (1 - exp(-c x (ret before - ret after)))).
 # 4 CHAINC: the same with c = min(1, K x S) (CHAIN's share, with the conserving bookkeeping above). The conserving form
 #   is the one to use; CHAIN (G9_TT 1) keeps G whole after transferring, so it counts the share twice.
 G9_CONS, G9_CONS_K = 0, 0.0
@@ -2392,15 +2371,6 @@ def summer_use(w: World, c0: int, c1: int):
         w.last_prac[i, k] = d
 
 
-def dur_kept(t, half):
-    """Share of the above-floor gain kept t calendar days after last practice under DUR_FORM (1 or 2)."""
-    if DUR_FORM == 1:
-        return (1 + t / (DUR_PW_C * half)) ** -DUR_PW_A
-    if DUR_FORM == 2:
-        return DUR_TR_PHI * np.exp(-t / DUR_TR_TAU) + (1 - DUR_TR_PHI) / (1 + t / (DUR_TR_HX * half))
-    return 1 / (1 + t / half)
-
-
 def decay_to(w: World, cal: int):
     """Forgetting of each component's learned gain while unused, from the last call up to calendar day cal."""
     if cal <= w.decay_cal:
@@ -2425,8 +2395,7 @@ def decay_to(w: World, cal: int):
             kept = w.r30_lab * np.exp(-(cal - w.decay_cal) / R30_LAB_DAYS)
             w.theta = w.theta - (w.r30_lab - kept)
             w.r30_lab = kept
-        factor = dur_kept(t_now, w.half) / dur_kept(t_prev, w.half) if DUR_FORM else \
-            (1 + t_prev / w.half) / (1 + t_now / w.half)
+        factor = (1 + t_prev / w.half) / (1 + t_now / w.half)
         if R30_FLOOR_GAIN:
             floor = w.theta0 + FLOOR_FRAC * np.maximum(w.peak - w.theta0, 0)
         else:
@@ -2996,14 +2965,14 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             red = red * np.minimum(1.0, cap / np.maximum(n_un + 0.3 * n_auto, 1e-9)) ** R188_EI_W
 
     def p_of(un, boost=0.0):
-        load = np.where(assist, np.maximum(0, un - ASSIST_STEPS), un) + 0.3 * n_auto
+        load = np.where(assist, np.maximum(0, un - 2), un) + 0.3 * n_auto
         if red is not None and R188_RED == 1:
             load = load + red
         over = np.maximum(0.0, load - cap)
         if red is not None and R188_RED == 2:
             over = over + red
         eta = (item_eta_v(w, ability(level), item, var) - drop + mem + w.idio[idx, item] + ZETA * tau + v8e4_es(w, idx, d) - GAMMA_R * over
-               + ASSIST_ETA * assist + boost + (0.0 if ATT_ETA0_OBS else ATT_ETA0))
+               + 0.5 * assist + boost + (0.0 if ATT_ETA0_OBS else ATT_ETA0))
         if IL_D2:
             eta = eta + np.where(is_short, d2_eta(w, idx, k_c), 0.0)
         q = notice * respond(logistic_resp(eta), kn)
@@ -3917,8 +3886,7 @@ def weekly_belonging(w: World, z):
 
 
 def age(w: World):
-    """8.5 + 2 cycle + day / 180; under NO_AGE_INPUT the cycle term is dropped (cycle-0 ages at every cycle)."""
-    return 8.5 + (0 if NO_AGE_INPUT else 2 * w.cycle) + w.day / 180
+    return 8.5 + 2 * w.cycle + w.day / 180
 
 
 def puberty(w: World):
@@ -4083,7 +4051,7 @@ def attribute(w: World, idx, d, y, conf, p):
     """How each learner in idx explains an outcome (v6b): 0 ability, 1 effort or strategy, 2 external."""
     ms = w.mindset[idx]
     stab = STAB_W * np.where(y, conf - 0.5, 0.5 - conf)  # an expected outcome gets a stable cause
-    s = np.column_stack([AB0 + w.style[idx, d] - MS_W * ms + stab + np.where(y, AB_SUCC + SSB, 0.0),
+    s = np.column_stack([AB0 + w.style[idx, d] - MS_W * ms + stab + np.where(y, 0.5 + SSB, 0.0),
                          EF0 + 0.5 * MS_W * ms + CLIM_W * w.errclim[w.cls[idx]],
                          EX0 + np.where(y, -SSB, SSB) + TASK_W * (0.5 - p)])
     pr = np.exp(s - s.max(1, keepdims=True))
@@ -4506,7 +4474,6 @@ def _g9_init(w: World):
         w.dl_n, w.dl_last, w.dl_top = np.zeros((n, kk)), np.full((n, kk), -np.inf), w.theta.copy()
     if G9_CONS:
         w.cons_day, w.cons_cal = np.full((n, kk), -1), None
-        w.cons_c = np.zeros((n, kk))  # DOL's c (G9_CONS 3)
     _G9_FORMS[G9]['init'](w)
 
 
@@ -4557,8 +4524,6 @@ def _g9_event(w: World, i, k, kind, R, cal):
         _g9_dl_mark(w, i, k, cal)
     if G9_CONS == 2:
         _g9_cons_retr(w, i, k, np.asarray(kind), cal)
-    if G9_CONS == 3:
-        _g9_cons_dol_mark(w, i, k)
 
 
 def _g9_add(w: World, i, k, dg):
@@ -4570,8 +4535,6 @@ def _g9_add(w: World, i, k, dg):
         w.g9_G[i, k] += share * dg[up] / np.maximum(w.g9_ret[i, k], 1e-6)
         if G9_DL:
             w.dl_top[i, k] = np.maximum(w.dl_top[i, k], w.theta[i, k])
-        if G9_CONS == 3:
-            _g9_cons_dol_mark(w, i, k)
 
 
 def _g9_decay(w: World, cal):
@@ -4619,24 +4582,18 @@ def _g9_cons_move(w: World, i, k, T):
     w.g9_G[i, k] = w.g9_G[i, k] - T
 
 
-def _g9_cons_dol_mark(w: World, i, k):
-    """G9_CONS 3 (DOL): the degree of learning, c = min(1, K x theta / limit), read where learning happens (after each G9
-    event and each gain) and held until the next, so the falls between them share one c."""
-    w.cons_c[i, k] = np.minimum(1.0, G9_CONS_K * w.theta[i, k] / np.maximum(w.limit()[i, k], 1e-9))
-
-
 def _g9_cons_fall(w: World, i, k, new):
-    """G9_CONS 3, 4: ret falls to new as M1's; a share c of the fall moves to the durable part as it falls, dG = c G dret,
-    with c fixed between events (DOL: c = min(1, K x theta / limit), the degree of learning at the last event or gain,
-    _g9_cons_dol_mark; CHAINC: c = min(1, K x S)). Over the step the latent amount moved is T = G (1 - exp(-c (ret -
-    new))), the exact solution: the result does not depend on how often decay_to is called, and with c <= 1 theta never
-    rises as ret falls. (T = c x G x (ret - new), as first built, moved the whole step's fall at the step's final ret, so a
-    readout calling decay_to once per gap kept more than one calling it daily, and the kept share could rise with the gap.
-    DOL then read theta at each step's start, so its c fell with every step: a readout calling decay_to daily moved less
-    than one calling it once per gap. theta falls with the component decay as well as with ret, and the two together have
-    no closed form, so c is the degree of learning reached, not the level left.)"""
+    """G9_CONS 3, 4: ret falls to new as M1's; a share c of the fall moves to the durable part as it falls (DOL:
+    c = min(1, K x theta / limit), theta at the step's start; CHAINC: c = min(1, K x S)). Over the step dG = c G dret, so
+    the latent amount moved is T = G (1 - exp(-c (ret - new))), the exact solution: the result does not depend on how
+    often decay_to is called (CHAINC exactly, S being fixed between events), and with c <= 1 theta never rises as ret
+    falls. (T = c x G x (ret - new), as first built, moved the whole step's fall at the step's final ret, so a readout
+    calling decay_to once per gap kept more than one calling it daily, and the kept share could rise with the gap.)"""
     fall = np.maximum(w.g9_ret[i, k] - new, 0.0)
-    c = w.cons_c[i, k] if G9_CONS == 3 else np.minimum(1.0, G9_CONS_K * w.g9_S[i, k])
+    if G9_CONS == 3:
+        c = np.minimum(1.0, G9_CONS_K * w.theta[i, k] / np.maximum(w.limit()[i, k], 1e-9))
+    else:
+        c = np.minimum(1.0, G9_CONS_K * w.g9_S[i, k])
     T = w.g9_G[i, k] * -np.expm1(-c * fall)
     _g9_set_ret(w, i, k, new)  # the fall first, then the move at the new ret (the same sum, clipped at the limit less)
     _g9_cons_move(w, i, k, T)

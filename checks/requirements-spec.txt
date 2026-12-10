@@ -1,2 +1,0 @@
-# The property tests of the Lean spec (checks/test_spec_properties.py; formal/supports/LearnerSimSpec/README.md).
-hypothesis==6.170.34

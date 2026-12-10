@@ -189,13 +189,10 @@ def check_entry(k: str, e: dict) -> list:
             if not isinstance(x, dict) or x.get("grade") not in GRADES or not _set(x.get("graded_by")) \
                     or x.get("blind") not in (True, False) or _date(x.get("graded_at")) is None or not _set(x.get("basis")):
                 P.append(f"{cid}: each grade needs grade, basis, graded_by, graded_at and blind")
-        # A held-out band is read from the private file (D0068). Without it the clause's band_adequacy and the role that
-        # follows from it are checked only with LEARNERSIM_SEALED_BANDS set, never read off the missing band as [0, 0].
-        sealed = "band" not in e and "band" in (e.get("sealed_fields") or [])
-        adq = None if sealed else band_adequacy(k, c["id"], e.get("band", [0, 0]))
-        if not sealed and c.get("band_adequacy") != adq:
+        adq = band_adequacy(k, c["id"], e.get("band", [0, 0]))
+        if c.get("band_adequacy") != adq:
             P.append(f"{cid}: band_adequacy {c.get('band_adequacy')!r} but the band {e.get('band')} gives {adq}")
-        if not sealed and c.get("role") != clause_role(g, adq):
+        if c.get("role") != clause_role(g, adq):
             P.append(f"{cid}: role {c.get('role')!r} does not follow from grade {g} and band {adq} "
                      f"(must be {clause_role(g, adq)})")
         if g in ("hazy", "contested") and c.get("counterfactual_print") is not True:

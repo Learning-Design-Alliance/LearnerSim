@@ -1,6 +1,0 @@
-name = "learnersim_formal"
-defaultTargets = ["LearnerSimAudit"]
-
-[[lean_lib]]
-name = "LearnerSimAudit"
-moreLeanArgs = ["-DwarningAsError=true"]

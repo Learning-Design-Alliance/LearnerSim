@@ -276,10 +276,6 @@ ablations:
     names:
     - effort-state
     note: clean_switches.SWITCHES (H4's arm rebuilt 18 Nov 2026); IDC 0, effort-state's identity channel only
-  no_board:
-    names:
-    - peer-help-networks
-    note: clean_switches.SWITCHES (LearnerSim 472, 10 Dec 2026); VIS_COST and VIS_PAP 0, the leaderboard's effect on optional practice
   path_quit:
     names:
     - attribution-persistence
@@ -704,14 +700,6 @@ constants:
       decay_to: decay_to locates the break to apply summer uses (SUMMER_USE, off)
       v8f_value_update: v8f's 12-week summer step for the value state (off)
   GAMMA_L:
-    owner: cognitive-load
-    read_in:
-    - attempt
-  ASSIST_STEPS:
-    owner: cognitive-load
-    read_in:
-    - attempt
-  ASSIST_ETA:
     owner: cognitive-load
     read_in:
     - attempt
@@ -2055,11 +2043,6 @@ constants:
     read_in:
     - attribute
   SSB:
-    owner: attribution-persistence
-    path: attribution formation
-    read_in:
-    - attribute
-  AB_SUCC:
     owner: attribution-persistence
     path: attribution formation
     read_in:
