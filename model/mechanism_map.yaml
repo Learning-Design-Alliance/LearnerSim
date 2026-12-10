@@ -184,6 +184,9 @@ functions:
   init_absence: attendance
   absent_today: attendance
   _lesson_present: hub
+  fatigue_z: effort-state
+  fatigue_slope: effort-state
+  fatigue_position: effort-state
   _r188_kbar: cognitive-load
   _r188_known: cognitive-load
   _r188_no_halving: cognitive-load
@@ -495,6 +498,8 @@ constants:
     - age_precycles (dead)
     - board_chance
     - build
+    - fatigue_slope (dead)
+    - fatigue_z (dead)
     - lessons
     - make_friends
     - new_cycle
@@ -526,6 +531,7 @@ constants:
     read_in:
     - age_precycles (dead)
     - build
+    - fatigue_z (dead)
     - sc_group
     - school_day
     - v8e2_value_update (dead)
@@ -1488,9 +1494,58 @@ constants:
     read_in:
     - _check_effort_state
     - school_day
+  FATIGUE:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - test_score
+  FAT_SD:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_slope (dead)
+  FAT_RHO:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_z (dead)
+  FAT_EXP:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_slope (dead)
+  FAT_TRAIN:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_slope (dead)
+  FAT_TRAIN_SCOPE:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_slope (dead)
+  FAT_BREAK:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_position (dead)
+  FAT_RECOVER:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_position (dead)
   STAMINA:
     owner: effort-state
     read_in:
+    - fatigue_slope (dead)
     - school_day (dead)
     - test_score
   N_SETTINGS:
@@ -4226,23 +4281,23 @@ constants:
     - attempt (dead)
   R188_MOT:
     owner: cognitive-load
-    reason: 'row 188 (D0011, release base; D0017): H4-MOT, a motivational account of the expertise reversal (Rey
-      & Buchwald 2011) built and scored as a rival in cognitive load''s row-188 family, like H2, H3 and H2-EI; it acts
-      through effort, not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
+    reason: 'row 188 (D0011, release base; D0017): H4-MOT, a motivational account of the expertise reversal (Rey & Buchwald
+      2011) built and scored as a rival in cognitive load''s row-188 family, like H2, H3 and H2-EI; it acts through effort,
+      not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
     read_in:
     - _r188_no_halving
     - attempt
   R188_MOT_C:
     owner: cognitive-load
-    reason: 'row 188 (D0011, release base; D0017): H4-MOT, a motivational account of the expertise reversal (Rey
-      & Buchwald 2011) built and scored as a rival in cognitive load''s row-188 family, like H2, H3 and H2-EI; it acts
-      through effort, not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
+    reason: 'row 188 (D0011, release base; D0017): H4-MOT, a motivational account of the expertise reversal (Rey & Buchwald
+      2011) built and scored as a rival in cognitive load''s row-188 family, like H2, H3 and H2-EI; it acts through effort,
+      not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
     read_in:
     - attempt (dead)
   R188_MOT_M:
     owner: cognitive-load
-    reason: 'row 188 (D0011, release base; D0017): H4-MOT, a motivational account of the expertise reversal (Rey
-      & Buchwald 2011) built and scored as a rival in cognitive load''s row-188 family, like H2, H3 and H2-EI; it acts
-      through effort, not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
+    reason: 'row 188 (D0011, release base; D0017): H4-MOT, a motivational account of the expertise reversal (Rey & Buchwald
+      2011) built and scored as a rival in cognitive load''s row-188 family, like H2, H3 and H2-EI; it acts through effort,
+      not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
     read_in:
     - attempt (dead)
