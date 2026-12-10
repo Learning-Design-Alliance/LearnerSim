@@ -63,7 +63,7 @@ mechanisms:
     to: n_un = n_un + (w.item_ext[item] if EXT_ALL_ROUTES else np.where(route, 0, w.item_ext[item]))
     was: 'world.py 1489-1489 at an earlier commit'
   - fn: attempt
-    from: load = np.where(assist, np.maximum(0, un - 2), un) + 0.3 * n_auto
+    from: load = np.where(assist, np.maximum(0, un - ASSIST_STEPS), un) + 0.3 * n_auto
     to: over = np.maximum(0.0, load - cap)
     was: 'world.py 1507-1507 at an earlier commit'
   - fn: attempt
@@ -259,7 +259,7 @@ mechanisms:
     was: 'world.py 1541-1548 at an earlier commit'
   response-and-within-task-learning:
   - fn: attempt
-    from: load = np.where(assist, np.maximum(0, un - 2), un) + 0.3 * n_auto
+    from: load = np.where(assist, np.maximum(0, un - ASSIST_STEPS), un) + 0.3 * n_auto
     to: return RSP.observed(q, mc, fam_f), over, q
     was: 'world.py 1506-1511 at an earlier commit'
   - fn: ability

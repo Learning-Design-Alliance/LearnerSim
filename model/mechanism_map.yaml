@@ -707,6 +707,14 @@ constants:
     owner: cognitive-load
     read_in:
     - attempt
+  ASSIST_STEPS:
+    owner: cognitive-load
+    read_in:
+    - attempt
+  ASSIST_ETA:
+    owner: cognitive-load
+    read_in:
+    - attempt
   GAMMA_R:
     owner: cognitive-load
     read_in:
@@ -2047,6 +2055,11 @@ constants:
     read_in:
     - attribute
   SSB:
+    owner: attribution-persistence
+    path: attribution formation
+    read_in:
+    - attribute
+  AB_SUCC:
     owner: attribution-persistence
     path: attribution formation
     read_in:

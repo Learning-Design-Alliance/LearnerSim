@@ -112,10 +112,11 @@ def test_p3_untaught_domains_carry_no_structure(seed):
 
 # ---- P4: assistance ----------------------------------------------------------------------------------------------------
 def test_p4_assist_literal_on_the_logit():
-    line = next(ln for ln in SRC.splitlines() if "+ 0.5 * assist + boost" in ln)
-    assert "0.5 * assist" in line and "ASSIST" not in line
-    load = next(ln for ln in SRC.splitlines() if "load = np.where(assist, np.maximum(0, un - 2), un)" in ln)
-    assert "un - 2" in load  # a second literal: two steps removed
+    """Literals until #474 named them ASSIST_ETA and ASSIST_STEPS (defaults unchanged)."""
+    line = next(ln for ln in SRC.splitlines() if "+ ASSIST_ETA * assist + boost" in ln)
+    assert "ASSIST_ETA * assist" in line and W.ASSIST_ETA == 0.5
+    load = next(ln for ln in SRC.splitlines() if "load = np.where(assist, np.maximum(0, un - ASSIST_STEPS), un)" in ln)
+    assert "ASSIST_STEPS" in load and W.ASSIST_STEPS == 2
 
 
 # ---- M1: discussion -----------------------------------------------------------------------------------------------------

@@ -231,9 +231,27 @@ def _cats(w, idx, d, y, conf, p, state):
 
 
 def test_success_bias_literal_in_ability_column():
-    """The ability column adds 0.5 on a success as a literal (SSB adds to it): no constant removes it."""
+    """The ability column's success lift was a literal until #474 named it AB_SUCC (default unchanged)."""
     line = next(ln for ln in SRC.splitlines() if "AB0 + w.style[idx, d]" in ln)
-    assert "np.where(y, 0.5 + SSB, 0.0)" in line
+    assert "np.where(y, AB_SUCC + SSB, 0.0)" in line
+    assert W.AB_SUCC == 0.5
+
+
+@HYP
+@given(seed=st.integers(0, 3), d=st.sampled_from([0, 1, 2, 3]), s=st.integers(0, 10 ** 6))
+def test_at1_draw_ignores_outcome_with_ab_succ(seed, d, s):
+    """Since #474: with AB_SUCC = SSB = STAB_W = TASK_W = 0 the category draw does not read the outcome, so
+    attribution-persistence's constants alone null AT1_d."""
+    w = world_at(seed, 0)
+    r = np.random.default_rng(s)
+    idx = np.arange(W.N_LEARNERS)
+    state = w.rng.bit_generator.state
+    y = r.random(len(idx)) < .5
+    conf, p = r.random(len(idx)), r.random(len(idx))
+    with consts(AB_SUCC=0.0, STAB_W=0.0, SSB=0.0, TASK_W=0.0):
+        c1 = _cats(W.branch(w), idx, d, y, conf, p, state)
+        c3 = _cats(W.branch(w), idx, d, ~y, conf, p, state)
+    assert np.array_equal(c1, c3)
 
 
 @HYP

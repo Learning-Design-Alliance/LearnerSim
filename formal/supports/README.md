@@ -953,6 +953,10 @@ domain's own style and draws, so the between-domain correlation AT2_r has expect
 stays in the ability column after `SSB = 0`.
 So no constant takes the outcome contrast, AT1_d, to its null; naming the literal as a constant would
 make attribution-persistence its fingerprint (#474).
+#474 did that: the lift is now `AB_SUCC` (default unchanged, byte-identical runs, `checks/test_named_literals.py`), and
+with `AB_SUCC = SSB = STAB_W = TASK_W = 0` the category draw no longer reads the outcome
+(`test_at1_draw_ignores_outcome_with_ab_succ`), so attribution-persistence's constants alone null AT1_d. The
+assisted attempt's literals in P4's route (§26) are `ASSIST_ETA` and `ASSIST_STEPS`.
 
 **Runs.** Seed means over development seeds 0-2 (seed SE), N 1000, one school year.
 
