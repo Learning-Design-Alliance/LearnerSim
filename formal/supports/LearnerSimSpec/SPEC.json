@@ -630,5 +630,20 @@
    "GRADE_LIK": "off"
   }
  },
- "unchanged": []
+ "unchanged": [
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "c28cc7f2794fa500442f0881d0b81c29b542ec3f9a9617c15b902b9c555678bf",
+   "to": "92b2523c7c4fca010ec4280437292586bbb79e26f364f8583a8f2c741e25273b",
+   "reason": "LearnerSim #474: a literal named as a module constant at its value (ASSIST_STEPS 2, ASSIST_ETA 0.5 in attempt; AB_SUCC 0.5 in attribute); the code computes the same numbers, checked byte-identical by checks/test_named_literals.py"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attribute",
+   "from": "9d47054ccdb594a3193bce2b3879b52435bcb81e3828ff953dd267dd8f0088a4",
+   "to": "912b9e65148c71cd6be8cec17399be7d38de88e4428d9bbc375e058678f38806",
+   "reason": "LearnerSim #474: a literal named as a module constant at its value (ASSIST_STEPS 2, ASSIST_ETA 0.5 in attempt; AB_SUCC 0.5 in attribute); the code computes the same numbers, checked byte-identical by checks/test_named_literals.py"
+  }
+ ]
 }

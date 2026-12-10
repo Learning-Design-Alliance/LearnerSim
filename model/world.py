@@ -380,6 +380,9 @@ KC_HALF, FLOOR_FRAC = 195.0, 0.5
 SUMMER_DAYS, SUMMER_AT = 84, 180
 GAMMA_L = 0.6
 GAMMA_R = 0.5
+# LearnerSim #474: an assisted attempt's two literals, named at their values (no behaviour change): the worked steps
+# it removes from the unautomated count, and its direct lift on the response logit
+ASSIST_STEPS, ASSIST_ETA = 2, 0.5
 ZETA = 0.4
 MEM_FAST, MEM_FAST_DAYS = 1.2, 1.2
 # Row 30 candidates (diag/row30_restudy.py; all 0 = off = HEAD behaviour):
@@ -791,6 +794,7 @@ IL_D2, D2_G, D2_B = 1, 0.1, 0.5  # IL_D2: release base (D0063); 0 = off
 NOTICE_K, NOTICE_0, RE_C = 8.0, 2.0, 1.0  # v6a2
 # v6b: attribution and persistence (set before any v6b run)
 STYLE_GEN, STYLE_DOM, AB0, EF0, EX0, SSB = 0.3, 0.8, -1.0, 0.0, -0.5, 0.5
+AB_SUCC = 0.5  # #474: a success's base lift on the ability attribution (SSB adds to it); was a literal
 MS_W, STAB_W, TASK_W, CLIM_W = 0.6, 2.0, 2.0, 0.5
 AB_BETA, AB_PAV, HELP_TAU, EFF_TAU, EXT_VAL, HELP_DECAY = 0.02, 0.05, 0.3, 0.15, 0.01, 0.7
 Q0, Q_RUN, Q_AB, Q_PI, Q_MAP, Q_CLIM = -4.0, 0.74, 1.0, 0.5, 0.5, 0.5
@@ -2992,14 +2996,14 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             red = red * np.minimum(1.0, cap / np.maximum(n_un + 0.3 * n_auto, 1e-9)) ** R188_EI_W
 
     def p_of(un, boost=0.0):
-        load = np.where(assist, np.maximum(0, un - 2), un) + 0.3 * n_auto
+        load = np.where(assist, np.maximum(0, un - ASSIST_STEPS), un) + 0.3 * n_auto
         if red is not None and R188_RED == 1:
             load = load + red
         over = np.maximum(0.0, load - cap)
         if red is not None and R188_RED == 2:
             over = over + red
         eta = (item_eta_v(w, ability(level), item, var) - drop + mem + w.idio[idx, item] + ZETA * tau + v8e4_es(w, idx, d) - GAMMA_R * over
-               + 0.5 * assist + boost + (0.0 if ATT_ETA0_OBS else ATT_ETA0))
+               + ASSIST_ETA * assist + boost + (0.0 if ATT_ETA0_OBS else ATT_ETA0))
         if IL_D2:
             eta = eta + np.where(is_short, d2_eta(w, idx, k_c), 0.0)
         q = notice * respond(logistic_resp(eta), kn)
@@ -4079,7 +4083,7 @@ def attribute(w: World, idx, d, y, conf, p):
     """How each learner in idx explains an outcome (v6b): 0 ability, 1 effort or strategy, 2 external."""
     ms = w.mindset[idx]
     stab = STAB_W * np.where(y, conf - 0.5, 0.5 - conf)  # an expected outcome gets a stable cause
-    s = np.column_stack([AB0 + w.style[idx, d] - MS_W * ms + stab + np.where(y, 0.5 + SSB, 0.0),
+    s = np.column_stack([AB0 + w.style[idx, d] - MS_W * ms + stab + np.where(y, AB_SUCC + SSB, 0.0),
                          EF0 + 0.5 * MS_W * ms + CLIM_W * w.errclim[w.cls[idx]],
                          EX0 + np.where(y, -SSB, SSB) + TASK_W * (0.5 - p)])
     pr = np.exp(s - s.max(1, keepdims=True))

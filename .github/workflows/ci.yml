@@ -103,6 +103,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_no_board_arm.py
+      - name: Named literals (#474) leave the code and its runs unchanged at the defaults (checks/test_named_literals.py)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_named_literals.py
   contributor-checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
