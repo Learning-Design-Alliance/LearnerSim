@@ -901,6 +901,71 @@ not a strict fingerprint. The rest stay as they are.
 **Does not establish** the sizes of any channel beyond these runs, whether a statistic is estimable on a corpus, or
 the source of the two remainders above. G3_pap's departure from its null is not resolved at this run size.
 
+## 25. Target fingerprints, fifth batch: the board, attribution, refutation, the game, misconceptions, two population correlations — `tests/test_fingerprints5.py`
+
+Rows of the issue list that a reading of the code and a test on it can settle. No Lean file: each claim is about what
+the code reads, so it is checked on the code itself (`tests/test_fingerprints5.py`, N 300, a few days on a branch of a
+built world). Where a statistic needs a year, `fingerprint_runs/attribution_run.py SPEC SEED N OUTDIR` and
+`fingerprint_runs/population_run.py SPEC SEED N OUTDIR` run one at N 1000 on development seeds 0-2 and print seed means
+(seed SE) with `summary OUTDIR`. AT1_d is held out: its run value is written outside the repository and `summary`
+reports only whether its seed mean is more than three seed SEs from 0. Labels as in FORMAL-SCREEN: CODE-VERIFIED (a
+test on the code), SYMBOLIC (an identity in the definition).
+
+| target | verdict | mechanism(s) | evidence |
+|---|---|---|---|
+| N2_overall, N2_bottom | **fingerprint: peer-help-networks** (`VIS_COST = VIS_PAP = 0`) | size: goals-behaviour (`GOAL_SCALE` in the `VIS_PAP` term), `GOAL_SCALE_VIS`, `BOARD_TOP` | `test_board_read_only_in_school_day`, `test_n2_null_when_both_board_terms_off`, `test_n2_moved_by_each_board_term`; CODE-VERIFIED |
+| AT5_d | **fingerprint: attribution-persistence** (`MS_W = 0`) | size: the attribution weights downstream of ability (`AB_BETA` and the persistence terms) | `test_mindset_read_only_in_attribute`, `test_at5_null_without_ms_w`, `test_at5_moved_with_ms_w`; CODE-VERIFIED |
+| RF1_d | **fingerprint: misconceptions** (`RF_SC = RF_PRIM = 0`) | size: `MIS_K`, `MIS_PREV` and everything the case lesson moves | `test_rf1_arms_identical_without_rf_constants`, `test_rf1_each_rf_constant_moves_the_arm`; CODE-VERIFIED |
+| C4_bottom, C4_top, C4_gap | **fingerprint: misconceptions** (`ABL_MIS = 1`); not nulled by `no_misconceptions` (`MIS_PREV 0`) | size: the error and practice terms that set how many errors there are | `test_c4_null_under_the_misconception_switch`, `test_c4_not_null_under_no_misconceptions_prevalence`; CODE-VERIFIED |
+| N1_high | **fingerprint: peer-help-networks** (`PG_DAYS = 0`, the practice game off) | size: belonging-identity (`ident` sets the conformity rate) | `test_n1_null_without_game_days_and_moved_by_identity`; CODE-VERIFIED |
+| AT2_r | **fingerprint: attribution-persistence** (`STAB_W = TASK_W = MS_W = CLIM_W = STYLE_GEN = 0`) | size: `STYLE_DOM`, `AB0` | `test_attribution_inputs_static`, `test_at2_domains_independent_without_shared_terms`; run: base +.440 (.012), shared terms off +.012 (.009); CODE-VERIFIED |
+| AT1_d | single owner (attribution-persistence), **no constant nulls it**: the ability column's success bias is a literal | — | `test_success_bias_literal_in_ability_column`, `test_at1_draw_reads_outcome_through_the_literal_only`; run: more than 3 seed SEs from 0 in all three worlds, the three terms off included; CODE-VERIFIED |
+| DV1_r_maths_verbal | several; no constant tried nulls it | self-concept-comparison (`V8E2_A`, which lowers it), coupling (the shared ceiling factor, `CEIL_B`, `CEIL_H`, `C_COUPLING`), and a route not identified that leaves about +.2 | runs below |
+| V8F_TE1_r_effort_score | **fingerprint: effort-state** (`V8F_BI` → 0, a limit; at exactly 0 the motive is constant and the correlation undefined), while `V8F_BV = 0` as in the base | size: whatever sets how much test effort moves the score (`STAMINA`, the item terms) | `test_te1_trait_read_only_in_test_effort`; runs below; CODE-VERIFIED |
+| PH_intrusive, PH_supportive | several (from the code; not run) | parental-help (`PARENT_HELP`, `HINT_AI`, `ANSWER_AI`); the optional practice that sets how many help events there are; the literal `0.8` that makes intrusive parents those of weaker learners, which reaches the residual gain through test error | code reading (world.py l. 1643-1645, 3515-3520; patterns.ph_parents) |
+
+**The board (N2).** `w.board` is read once, in `school_day`'s optional-practice rate:
+`opt_rate *= exp(-VIS_COST * hide * on_board + VIS_PAP * GOAL_SCALE * GOAL_SCALE_VIS * g[:, PAP] * (1 - on_board))`.
+With `VIS_COST = VIS_PAP = 0` the exponent is 0 for every learner, so the board-on and board-off arms draw identically
+and the contrast is exactly 0 (the test compares `opt_correct` over three days, byte for byte). Each term alone moves
+it. No ablation in `consolidate.ABLATIONS` sets both; the discrimination run needs `VIS_COST=0,VIS_PAP=0` to see this
+fingerprint.
+
+**Mindset (AT5).** `w.mindset` is read only in `attribute`, through `- MS_W * ms` in the ability column. With
+`MS_W = 0` the treatment is never read: the whole world state (every array and the generator) is identical with and
+without it, so the statistic is a difference between randomised groups with expectation 0.
+
+**Refutation (RF1).** `refutation_lesson` is `case_lesson`'s tell plus the `RF_SC` edit to self-concept and the
+`RF_PRIM` scaling of the misconception set. With both 0 the two arms run the same code on the same draws.
+
+**Misconceptions by level (C4).** `fires` returns zeros under `ABL_MIS`, so no error is a misconception error and the
+bottom, top and gap shares are 0. `MIS_PREV = 0` (consolidate's `no_misconceptions`) still leaves misconception errors:
+at priority 0 a trap fires whenever the readout draw falls under .5. That is why the discrimination run did not flag
+it; the ablation should set `ABL_MIS=1`.
+
+**The practice game (N1).** `practice_game` with no game days returns 0 and writes nothing. Identity enters only as the
+conformity rate `sigmoid(2 * mean ident)`, which moves the size.
+
+**Attributions (AT1, AT2).** The style, mindset and error climate are each written once, in `build`, and
+`attr_counts` is read by no dynamics. The ability column is `AB0 + style - MS_W * ms + stab + where(y, 0.5 + SSB, 0)`.
+With the shared terms off (`STAB_W`, `TASK_W`, `MS_W`, `CLIM_W`, `STYLE_GEN`) each domain's categories read only that
+domain's own style and draws, so the between-domain correlation AT2_r has expectation 0. AT1_d (the outcome contrast)
+keeps the literal `0.5` after `SSB = 0`, so no constant takes it to its null: naming the literal as a constant would
+make attribution-persistence its fingerprint.
+
+**Runs.** Seed means over development seeds 0-2 (seed SE), N 1000, one school year.
+
+* AT2_r: base +.440 (.012); `STAB_W`, `SSB`, `TASK_W` 0 +.469 (.021); the shared terms off +.012 (.009).
+* AT1_d: held out; in all three worlds its seed mean is more than three seed SEs from 0.
+* DV1 on the latent self-concepts (the registered readout adds independent noise per domain, which scales it but cannot
+  move it off or onto 0): base +.225 (.022); `V8E2_A 0` +.270 (.020); the shared ceiling factor off (`CEIL_B`, `CEIL_H`
+  0, `C_COUPLING .05`) +.213 (.017); both +.263 (.020); `V8F_BI 0` +.225 (.022); also value's routes off (`V8F_AV`,
+  `V8F_CA`, `AB_BETA` 0) +.240 (.022). The far comparison pushes the two self-concepts apart, as Marsh's model says;
+  what holds them together at about +.2 is not one of the constants tried (a learner-level factor shared by the two
+  domains' practice accuracy is the likely route, not tested here).
+* V8F_TE1: base +.118 (.046); `V8E2_A 0` +.138 (.056); the shared ceiling factor off +.102 (.036); `V8F_BI 0`
+  undefined (constant motive), as the test says.
+
 ## Files
 
 | file | holds |
@@ -908,6 +973,7 @@ the source of the two remainders above. G3_pap's departure from its null is not 
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
 | `LearnerSimSupports/*.lean` | the twenty-seven files above |
 | `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
-| `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21); `arm_check.py`, `ld_gain_check.py` (§23); `sc_value_goal_run.py SPEC SEED [N]` (§24) |
+| `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21); `arm_check.py`, `ld_gain_check.py` (§23); `sc_value_goal_run.py SPEC SEED [N]` (§24); `attribution_run.py`, `population_run.py` (`SPEC SEED N OUTDIR`, `summary OUTDIR`; §25) |
+| `tests/` | Hypothesis and code tests: `test_open_proofs_*.py` and `z3_constant_ranges.py` (§22), `test_fingerprints5.py` (§25) |
 | `Audit.lean`, `check_axioms.py` | the axiom audit over all 461 theorems and the spec's 90, and its checker (the base project's, reading this `Audit.lean`) |
 | `LearnerSimSpec.lean`, `LearnerSimSpec/*.lean`, `LearnerSimSpec/SPEC.json`, `LearnerSimSpec/README.md` | the spec of the code at version 1.1.0: five files, the manifest the drift guard reads (`tools/check_spec_drift.py`), and what it covers |
