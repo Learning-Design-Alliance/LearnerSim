@@ -9,7 +9,7 @@ filter on the three files shows only `discriminating:`, `value:` and `basis:` li
 
 ## Source of the values
 
-- **Code and design.** `discrimination_v2.py` (Amendment 5, merged in #478, #479 and #482), on main at 7fb6cb7. It
+- **Code and design.** `discrimination_v2.py` (Amendment 5, merged in #478, #479 and #482), on main after #482. It
   ran all 29 ablation arms against the current base, including the new no_board arm. Ablations used seeds 0-4. The
   base SD came from seeds 0-9. An arm moves a statistic when |z| >= 3.
 - **Decision rule.**
