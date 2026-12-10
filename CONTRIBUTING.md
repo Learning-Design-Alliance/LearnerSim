@@ -59,7 +59,11 @@ of the issue list) ranks which next rung would matter most. A rung change needs 
 ## How a contribution gets in
 
 1. **Pick an issue, or bring your own question or article.** No assignment or approval is needed.
-2. **Work on a branch** (a fork for outside contributors). An agent may do the work; say so in the pull request.
+2. **Work on a branch** (a fork for outside contributors) and open the pull request against `dev`, not `main`. An agent
+   may do the work; say so in the pull request. `main` always holds the latest released version, so it matches the
+   published research release built on it; `dev` collects the work for the next version and merges into `main` only at
+   a release, which is tagged and published at once (decided 10 Dec 2026). A pull request against `main` is only a
+   release merge from `dev`.
 3. **Pre-register before any run.** Copy `experiments/_template/preregistration.md` to `experiments/<study-id>/`, fill
    it (arms, targets, the planted detection floor, the threshold, the verdict strings) and commit it **on its own**,
    before any result exists. A change after that is an `amendment-<n>.md`, committed before the results it governs.
