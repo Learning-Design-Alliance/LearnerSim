@@ -17,7 +17,8 @@ reads private band files); its harness calls are repeated here.
 * RF1_d (`patterns.rf1_refutation`): `refutation_lesson` is `case_lesson(.., "tell")` plus `RF_SC` and `RF_PRIM` edits.
 * AT1_d, AT2_r (`patterns.v6b_end`): `attr_counts` is written only by `attribute` and read by no dynamics. With
   `STAB_W = TASK_W = 0` the category draw reads neither the confidence nor the success chance, but the outcome stays in
-  it through a literal (`np.where(y, 0.5 + SSB, 0.0)` in the ability column), so no constant nulls AT1_d. AT2_r counts
+  it through a literal success bias in the ability column (see the test below).
+  So no constant nulls AT1_d. AT2_r counts
   failures only, where the literal is 0: with `STAB_W = TASK_W = MS_W = CLIM_W = STYLE_GEN = 0` the draw in domain d
   reads only that domain's style, and the style columns are independent.
 * N1_high (`patterns.n1_tipping`): `practice_game` reads the world's identity and classes and writes nothing; with
@@ -239,7 +240,8 @@ def test_success_bias_literal_in_ability_column():
 @given(seed=st.integers(0, 3), d=st.sampled_from([0, 1, 2, 3]), s=st.integers(0, 10 ** 6))
 def test_at1_draw_reads_outcome_through_the_literal_only(seed, d, s):
     """With STAB_W = SSB = TASK_W = 0 the draw ignores confidence and the success chance, but not the outcome: the
-    literal 0.5 keeps the outcome in it, so the three constants do not null AT1_d."""
+    literal success bias keeps the outcome in it,
+    so the three constants do not null AT1_d."""
     w = world_at(seed, 0)
     r = np.random.default_rng(s)
     idx = np.arange(W.N_LEARNERS)

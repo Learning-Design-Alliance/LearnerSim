@@ -949,9 +949,10 @@ conformity rate `sigmoid(2 * mean ident)`, which moves the size.
 **Attributions (AT1, AT2).** The style, mindset and error climate are each written once, in `build`, and
 `attr_counts` is read by no dynamics. The ability column is `AB0 + style - MS_W * ms + stab + where(y, 0.5 + SSB, 0)`.
 With the shared terms off (`STAB_W`, `TASK_W`, `MS_W`, `CLIM_W`, `STYLE_GEN`) each domain's categories read only that
-domain's own style and draws, so the between-domain correlation AT2_r has expectation 0. AT1_d (the outcome contrast)
-keeps the literal `0.5` after `SSB = 0`, so no constant takes it to its null: naming the literal as a constant would
-make attribution-persistence its fingerprint.
+domain's own style and draws, so the between-domain correlation AT2_r has expectation 0. The literal success bias
+stays in the ability column after `SSB = 0`.
+So no constant takes the outcome contrast, AT1_d, to its null; naming the literal as a constant would
+make attribution-persistence its fingerprint (#474).
 
 **Runs.** Seed means over development seeds 0-2 (seed SE), N 1000, one school year.
 
