@@ -28,8 +28,10 @@ name. The research release read by 1.1.0 and 1.1.1 alike is learning-model-2026 
   30a10f88dc7e0e9e9a659e438b418e9a7b66286a3eef9d8cdd591e36f705f323.
 - Target registry (`model/targets.yaml` and its parts): SHA-256 of the listing `<sha256>  <path>` of the three files,
   sorted by path, d8e18dbdf25a88912b127450e4ab14c816e61cfa593beda2249b061f315d53c2 (1.1.0:
-  b72c183a…). It changed in two ways. The held-out targets' `discriminating` fields were rewritten (#483, band
-  reviewed). Two post-error targets were registered before any value was read (#468). VERSIONING.md lists new
+  b72c183a550f14570a9a6b77a5a5460793d1edf074ea9df8dc2ab532ca78a731). It changed in three ways. The held-out targets' `discriminating` fields were rewritten (#483, band
+  reviewed). Nine rows that D0064's practice-observation fit already used in 1.1.0 are now recorded as tuned, with
+  their `fitted_by` filled (#494, band reviewed): a correction of the record, since the fit itself, its constants and
+  `score.NOT_CREDITED` are unchanged, and the eight provisional rows stay report-only or fit-band. Two post-error targets were registered before any value was read (#468). VERSIONING.md lists new
   targets under minor. These two ship in a patch because they are registered only: neither is answerable on data held
   or open, neither is scored, and no count or number in the research release includes them.
 - Errata: none. No published number, verdict or figure changes.
