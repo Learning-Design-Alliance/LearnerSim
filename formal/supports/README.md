@@ -967,6 +967,50 @@ make attribution-persistence its fingerprint (#474).
 * V8F_TE1: base +.118 (.046); `V8E2_A 0` +.138 (.056); the shared ceiling factor off +.102 (.036); `V8F_BI 0`
   undefined (constant motive), as the test says.
 
+## 26. Target fingerprints, sixth batch: chess against typing, formats, discussion, and the level rows — `tests/test_fingerprints6.py`
+
+The remaining rows with a built statistic. As in §25 each claim is about what the code reads and is checked on the code
+(`tests/test_fingerprints6.py`, 10 tests, N 300); P8's claim is an identity in the definition (SymPy). Almost every row
+here is held out: no statistic is computed in the tests and no run value is given. Labels as in FORMAL-SCREEN.
+
+| target | verdict | mechanism(s) | evidence |
+|---|---|---|---|
+| P3_d10 | **null by construction: no mechanism moves its expectation** | the two arms (chess, typing) are exchangeable in the code; `APT_S > 0` (coupling's broad aptitudes) is the only place that tells them apart, and only through second-order terms | `test_p3_domains_named_only_in_enumeration_and_aptitude_grouping`, `test_p3_no_domain_specific_constant_or_branch`, `test_p3_untaught_domains_carry_no_structure`; CODE-VERIFIED |
+| LA_r | **fingerprint candidate at its null of 1: familiarity-recognition** (`FAM_REC = 0`) | the true-score correlation is exactly 1 there; the statistic's split-half disattenuation is an estimator, so its value at the null is 1 up to that estimator's bias (not proven) | `test_la_formats_share_q_on_the_same_draws`, `test_la_mc_affine_in_q_without_familiarity`, `test_la_floors_keep_the_affine_map`; CODE-VERIFIED, SYMBOLIC |
+| M1_neither_gain | **null when discussion changes no state** (`ROLE_GAIN_SOCIAL = 0`, `REFUTE_DISC = 0`, `MIS_PASS_DISC = 0`): a fingerprint of discussion learning, whose constants are split between discussion-persuasion (`REFUTE_DISC`) and the shared table (`ROLE_GAIN_SOCIAL`, `MIS_PASS_DISC`) | size: discussion-persuasion's `CO_CONSTRUCT`, `SWITCH_K`, `ARG` | `test_m1_discussion_changes_no_state_without_its_learning_terms`, `test_m1_discussion_changes_state_at_release`; CODE-VERIFIED |
+| P4_novice | several; **no constant nulls it** | cognitive-load (`GAMMA_R` and capacity, with a literal two steps removed) and a literal `0.5 * assist` on the logit; the gain halving on automated components | `test_p4_assist_literal_on_the_logit`; CODE-VERIFIED |
+| P8_pre_gain | several | `cov(pre, post - pre) = cov(T1, G) - var(e1)`: observation-measurement's test error against every term that makes growth depend on the starting level (coupling's limits, the item and component terms) | `test_p8_pre_gain_covariance`; SYMBOLIC |
+| P8_pre_post_dis | several (code reading) | it estimates the latent correlation `corr(T1, T2)`: every term that makes gains differ between learners lowers it, and the reliability estimates add their own bias | — |
+| SL1_err | several (code reading) | known-state (`SLIP`, `KN_K`: the known state is a logistic in the level, so automated learners are partly in the unknown state), the response model's noise (`IDIO_SD`, effort, occasion), confusion with neighbours (`SIM_MAX`), noticing | — |
+| P1_share, P1_share_1101b | several (code reading) | a ratio of the predictive gain of a general level to that of the components; coupling (`C_COUPLING`, the shared ceiling factor) sets the general part, every component-specific term the rest | — |
+| P7_item_ratio | several (code reading) | item memory's decay, plus component learning between the first and the repeated attempt and the within-day channel §20 found | — |
+| P10_spurt, P10_var_ratio, T1_dip_share | several (code reading) | chunking (`DISC_H0`, `PK0`, `PROF0`, `IMPASSE`) and every term that makes accuracy trend with practice around the discovery day | — |
+| IAFM_theta, IAFM_theta_below_mastery, IAFM_delta, IAFM_delta_positive | several (code reading) | an intercept and a slope fitted to the attempt log: every term in the response model and every learning term | — |
+
+Not attempted: T2b_item_value_lrr (its harness, `diag/row35_sim.t2b_family`, reads the research repository's
+`triage_checks` and needs its own reading); ES_day_carry_r and persistence_1y (no fingerprint issue; persistence_1y has
+no harness function). M4N_isolates has no fingerprint issue either; its value with no help events is 1.0 by the
+harness's empty branch.
+
+**Chess against typing (P3).** `CHESS` and `TYPING` appear in `world.py` only in the domain enumeration and in the
+broad aptitudes' grouping, which is read only when `APT_S > 0` (0 in the release base). Neither domain is taught, carries
+a misconception or a composite, and no module constant is indexed by domain. Training one or the other therefore reaches
+maths and verbal by the same code with exchangeable draws, so the difference in gains has expectation 0 whatever the
+constants: the discrimination run's ablations move it only by noise. A per-seed value is not 0, because the two domains'
+component difficulties are drawn once per world.
+
+**Formats (LA).** On the same draws the multiple-choice and constructed-response tests compute the same production
+probability `q` (the test spies on `response.observed`). Multiple choice then gives `c + (1 - c)(q + (1 - q) FAM_REC fam
+(1 - lure))`; with `FAM_REC = 0` that is affine in `q`, and both floors (a disengaged guess, a confusion) keep the map
+(chance on multiple choice, 0 on constructed response). So the two true scores are linearly related and correlate 1.
+Familiarity adds a term that varies with each learner's familiarity, which is what takes the statistic below 1.
+
+**Discussion (M1).** A discussion changes a learner only in `_discussion_learning`: a gain `G_PRACTICE *
+ROLE_GAIN_SOCIAL` for a learner who moves to the right answer, a refutation of the misconception scaled by `REFUTE *
+REFUTE_DISC`, and on trap items a pass of the misconception at `MIS_PASS_DISC` (the shared `MIS_PASS` when negative).
+With the three at 0 nothing changes, so the discussion and control classes are one untreated world and the statistic is
+a difference between randomly assigned classes.
+
 ## Files
 
 | file | holds |
@@ -975,6 +1019,6 @@ make attribution-persistence its fingerprint (#474).
 | `LearnerSimSupports/*.lean` | the twenty-seven files above |
 | `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
 | `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21); `arm_check.py`, `ld_gain_check.py` (§23); `sc_value_goal_run.py SPEC SEED [N]` (§24); `attribution_run.py`, `population_run.py` (`SPEC SEED N OUTDIR`, `summary OUTDIR`; §25) |
-| `tests/` | Hypothesis and code tests: `test_open_proofs_*.py` and `z3_constant_ranges.py` (§22), `test_fingerprints5.py` (§25) |
+| `tests/` | Hypothesis and code tests: `test_open_proofs_*.py` and `z3_constant_ranges.py` (§22), `test_fingerprints5.py` (§25), `test_fingerprints6.py` (§26) |
 | `Audit.lean`, `check_axioms.py` | the axiom audit over all 461 theorems and the spec's 90, and its checker (the base project's, reading this `Audit.lean`) |
 | `LearnerSimSpec.lean`, `LearnerSimSpec/*.lean`, `LearnerSimSpec/SPEC.json`, `LearnerSimSpec/README.md` | the spec of the code at version 1.1.0: five files, the manifest the drift guard reads (`tools/check_spec_drift.py`), and what it covers |
