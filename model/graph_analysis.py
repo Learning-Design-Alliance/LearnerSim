@@ -76,6 +76,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 SUB = HERE / "out" / "ledger" / "subsystems.json"
 MECH = HERE / "mechanisms.yaml"
+NO_CONE = ("unspecified", "sealed")  # a target with no harness here: none named, or held out and sealed (D0068)
 TARGETS = HERE / "targets.yaml"
 CONSTANTS = HERE / "constants.yaml"
 DISCRIM = HERE / "out" / "discrimination-v2" / "result-fixed.json"  # the landed and fixed arms (was out/discrimination-v2/result-fixed.json, 2 Nov)
@@ -440,7 +441,7 @@ def log_writers(mechs):
 
 
 def analyse():
-    S = json.load(SUB.open())
+    S = __import__("subsystems").load()  # out/ledger/subsystems.json, exported first when missing
     mechs = load_yaml(MECH)["mechanisms"]
     T = __import__("targets_files").load(TARGETS.parent)["entries"]
     D = json.load(DISCRIM.open())
@@ -501,6 +502,10 @@ def analyse():
     passing = sorted({t for m in mechs for t in m["certainty"]["performance"].get("passing_targets") or []})
     tinfo = {}
     for e in T:
+        if "harness" not in e and "harness" in (e.get("sealed_fields") or []):
+            # D0068: a held-out record's harness is read from the private file; without it the target has no cone here
+            tinfo[e["key"]] = {"key": e["key"], "role": e["role"], "harness": "sealed"}
+            continue
         inp = H.inputs(e["harness"].get("function"))
         if inp is None:
             tinfo[e["key"]] = {"key": e["key"], "role": e["role"], "harness": "unspecified"}
@@ -531,7 +536,7 @@ def analyse():
             "ablated_but_silent": sorted(i for i in cone if i in abl_of and i not in emp),
         }
     held = sorted(k for k, v in tinfo.items() if v["role"] == "held-out")
-    held_ok = [k for k in held if tinfo[k]["harness"] != "unspecified"]
+    held_ok = [k for k in held if tinfo[k]["harness"] not in NO_CONE]
 
     def groups(sig):
         g = defaultdict(list)
@@ -656,7 +661,7 @@ def analyse():
     ev_no_code_stats = []
     for k in sorted(tinfo):
         t = tinfo[k]
-        if t["harness"] == "unspecified":
+        if t["harness"] in NO_CONE:
             continue
         for i in ids:
             z = zmech(i, k)
@@ -665,6 +670,7 @@ def analyse():
                                          "z": round(z, 2), "harness": t["harness"],
                                          "input_mechanisms": t["input_mechanisms"]})
     unmapped_stats = sorted(k for k, t in tinfo.items() if t["harness"] == "unspecified")
+    sealed_stats = sorted(k for k, t in tinfo.items() if t["harness"] == "sealed")
 
     # ---- 5. uncertainty propagation
     sup = {i: round(support_of(cert[i]["support"].get("tier"), cert[i].get("rung")), 4) for i in ids}
@@ -758,7 +764,7 @@ def analyse():
                   "buses": [b["bus"] for b in S["buses"]]},
         "cones": {
             "held_out": held, "held_out_without_harness": sorted(set(held) - set(held_ok)),
-            "targets_without_harness": unmapped_stats, "targets": [tinfo[k] for k in sorted(tinfo)],
+            "targets_without_harness": unmapped_stats, "targets_harness_sealed": sealed_stats, "targets": [tinfo[k] for k in sorted(tinfo)],
             "untestable_static": untestable, "untestable_empirical": untestable_emp,
             "cone_size": {k: {"full": len(tinfo[k]["cone"]), "private": len(tinfo[k]["cone_private"]),
                               "empirical": len(tinfo[k]["cone_empirical"])} for k in held_ok},

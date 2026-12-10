@@ -71,6 +71,15 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
   shorter home page whose dated figures come from the Progress page's generator; a Proofs page on the Lean work. The
   explorer withholds held-out targets' V1 results and passes record text through `checks/sealed_keys.redact`, and is
   rebuilt after the rival registry changed.
+- Checks that failed on a fresh clone now run (no model output changes): `mechanisms_registry.py --check` and
+  `graph_analysis.py` export `model/out/ledger/subsystems.json` when it is missing (`subsystems.load()`; it is generated
+  and never committed), where the first reported every mechanism as a problem and the second stopped;
+  `graph_analysis.py` skips the held-out targets whose harness is read from the private file (D0068) and lists them as
+  `targets_harness_sealed`, where it stopped on the first; and the clause grades in `target_registry.py --check` no
+  longer read a sealed band as a band of zero width (one clause failed so), checking it only with
+  `LEARNERSIM_SEALED_BANDS` set. CI now runs `graph_analysis.py`, `tools/site/build.py --check` and
+  `tools/build_explorer.py --check` on every push and pull request, so a registry change that leaves the explorer stale
+  fails its own pull request rather than the next pages deploy.
 
 ## 1.1.0 (tagged v1.1.0, with research release learning-model-2026 1.1.0)
 
