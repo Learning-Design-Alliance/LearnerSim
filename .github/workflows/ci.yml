@@ -51,6 +51,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_re.py
+      - name: The mastery-claim readers, E3's claim at the switch's default and LAPSE-RLC against its reference (checks/test_claim_reader.py)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_claim_reader.py
       - name: The mechanism registry's provisional-rung rule (D0019; model/test_mechanisms_registry.py)
         working-directory: model
         run: python3 test_mechanisms_registry.py
