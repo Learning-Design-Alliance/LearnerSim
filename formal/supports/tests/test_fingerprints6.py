@@ -11,8 +11,9 @@ here where needed.
   domains only in the domain enumeration and in the broad aptitudes' grouping (read only when `APT_S > 0`; 0 in the
   release base). Neither is taught, no misconception or composite is on either, and no constant is indexed by domain.
   So the two arms are exchangeable and the statistic's expectation is 0 whatever the constants: no mechanism moves it.
-* P4_novice (`patterns.p4_assistance`): an assisted attempt adds a literal `0.5 * assist` to the logit beside the load
-  route (`GAMMA_R`), so no constant takes the assistance contrast to its null.
+* P4_novice (`patterns.p4_assistance`): an assisted attempt adds a literal term to the logit
+  (`test_p4_assist_literal_on_the_logit`) beside the load route (`GAMMA_R`), so no constant takes the assistance
+  contrast to its null.
 * M1_neither_gain (`patterns.m1_m2_discussion`): discussion changes a learner's state only in `_discussion_learning`;
   with `ROLE_GAIN_SOCIAL = 0`, `REFUTE_DISC = 0` and `MIS_PASS_DISC = 0` it changes nothing, so the discussion and
   control classes are one untreated world and the statistic's expectation is 0.
