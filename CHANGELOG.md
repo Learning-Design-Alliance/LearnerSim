@@ -5,6 +5,15 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **Patch: a prerequisite order for the lesson's encoding gate, off** (`PREREQ_GATE`, default 0). Three forms the
+  methods review of a prerequisite order put to test, behind one switch: 1 P1r (the anchor over a component's direct
+  prerequisites, read at current recallability), 2 P2 (a conjunctive gate: a soft minimum over them), 3 P1 (P1r without
+  recallability, a rival). The directed graph is data: `set_prereq_graph(w, links, components)` takes a course's links,
+  each with an evidence status and a state (`a>b`, `b>a`, `either`, `exists`), and a KC-to-component map, which is how
+  a teaching order is passed; else `PREREQ_GRAPH` (a JSON file), else curriculum position. Not fitted, no band, not
+  registered. Off, every run is byte-identical (the fast tier's IDENTITY, and `checks/test_prereq_gate.py`, which also
+  carries the closed forms' invariants as Hypothesis property tests). No fast-tier statistic, band or target moves.
+
 - **Minor (1.2.0): LAPSE-RLC is the default claim reader** (D0075). `CLAIM_READER` moves from `"e3"` to
   `"lapse-rlc"`, so a mastery claim read with no reader named is an unannounced claim: where the component has a taught
   neighbour it allows for the learner choosing the neighbour's procedure, and elsewhere it is E3's decision unchanged.

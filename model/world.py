@@ -736,6 +736,25 @@ R407_NEW = 0
 RT_BASE, RT_PER_ELEM, RT_CHUNK, RT_SPEED, RT_SD, RT_HINT = 4.0, 3.0, 3.0, 40.0, 0.3, 15.0
 MIS_PER_DOMAIN, MIS_PREV, TRAP_SHARE, MIS_K, MIS_GROW, MIS_CORRECT, MIS_FLOOR = 3, 0.7, 0.4, 4.0, 0.15, 0.15, 0.3
 ENC_FLOOR, ENC_K, ENC_MID, G_UNANCHORED, ACT_DAYS, BETA_LAMBDA = 0.3, 8.0, 0.3, 1 / 8, 10.0, 1.0
+# A prerequisite order for the lesson's encoding gate (PREREQ_GATE; the methods review of a prerequisite order put P1r
+# and P2 to test first, with P1 and the release as rivals; directed coupling is the first rival to the symmetric M). NOT
+# FITTED, NOT REGISTERED, off by default and byte-identical off (checks/test_prereq_gate.py). Off (0, P0, the release):
+# the anchor is the recency-weighted share of all coupled knowledge (anchor_strength). On, a component with direct
+# prerequisites reads them alone, through a directed graph (prereq_graph): 1 P1r, the ordered anchor read at current
+# recallability, A = sum_j W_kj theta_j act_j / sum_j W_kj L_j (act the release's recency weight; Gagne 1962 p. 358,
+# transfer "zero if the lower one cannot be recalled"; on Eedi the dependant's drop tracks the prerequisite's current
+# state); 2 P2, Gagne's conjunctive gate, a weighted soft minimum over the direct prerequisites (weight >= PREREQ_P2_MIN
+# of the row's largest) of each one's share s_j = theta_j act_j / L_j, A = -log(sum_j pi_j exp(-PREREQ_SOFTMIN_K s_j)) /
+# PREREQ_SOFTMIN_K (Gagne 1962 Table 2 p. 361: no learner passed a set while failing a lower one); 3 P1, the rival
+# without recallability (act replaced by taught or not). A component with no direct prerequisite (an empty row) keeps
+# the release anchor. The graph is data: set_prereq_graph (a course's KC links, each with an evidence status, and the
+# order as a KC-to-component map), else the JSON file PREREQ_GRAPH, else curriculum position within each taught domain,
+# W = PREREQ_RHO^(q-1-j) for j < q. PREREQ_RHO, PREREQ_SOFTMIN_K and PREREQ_P2_MIN are judgement, with no source and no
+# band; PREREQ_SOFTMIN_K 20 is the smallest multiple of 5 at which one of up to four direct prerequisites at zero takes
+# the encoding chance below .40 (the review's gate floor; at 10 one of three leaves .43).
+PREREQ_GATE = 0
+PREREQ_GRAPH = ""
+PREREQ_RHO, PREREQ_SOFTMIN_K, PREREQ_P2_MIN = 0.5, 20.0, 0.5
 EXT_PROBS, MC_SHARE = (0.6, 0.3, 0.1), 0.6
 HELP_PROP, HINT_GEN, HINT_REMOVES, HINT_BOOST = 0.5, 0.8, 2, 1.0
 NONE, HINT, ANSWER_AI, HINT_AI = 0, 1, 2, 3
@@ -2645,10 +2664,89 @@ def anchor_strength(w: World, ks, L, organiser=False):
         act = np.ones_like(act)
     Mk = w.M[ks]  # (len ks, K)
     A = (w.theta * act) @ Mk.T / np.maximum(L @ Mk.T, 1e-9)
+    if PREREQ_GATE:  # a prerequisite order (P1r, P2, P1); off: the release anchor
+        A = prereq_anchor(prereq_graph(w)[ks], w.theta, act if PREREQ_GATE != 3 else (w.last_prac >= 0) * 1.0, L, A)
     if ABL_ANCHOR == 1:  # ablation: no between-learner dependence on other components, the cohort mean kept
         return np.broadcast_to(A.mean(0, keepdims=True), A.shape).copy()
     if ABL_ANCHOR == 2:  # ablation: no anchor (as C_COUPLING 0.0 makes it)
         return np.zeros_like(A)
+    return A
+
+
+PREREQ_STATUSES = ("hard", "tested", "co-variation only", "proposed direction", "unknown")
+
+
+def set_prereq_graph(w: World, links, components) -> np.ndarray:
+    """PREREQ_GATE's directed graph from a course's links, in a sequence planner's link schema: each link
+    {"pair": [a, b], "status": one of PREREQ_STATUSES, "state": "a>b" | "b>a" | "either" | "exists", "weight": > 0,
+    default 1}; components maps each KC id to the component that teaches it, so a teaching order is passed as this map
+    (the KC taught at curriculum position q of domain d is comp(d, q)). "a>b" makes a a direct prerequisite of b;
+    "exists" (co-variation only: a link with no direction) makes each a prerequisite of the other; "either" and
+    "unknown" add nothing. Stores and returns W, W[k, j] the weight of j as k's prerequisite."""
+    W = np.zeros((K, K))
+    for ln in links:
+        a, b = ln["pair"]
+        status, state, wt = ln["status"], ln["state"], float(ln.get("weight", 1.0))
+        if status not in PREREQ_STATUSES or state not in ("a>b", "b>a", "either", "exists") or not wt > 0:
+            raise ValueError(f"prerequisite link {ln}: status, state or weight outside the schema")
+        if (status == "co-variation only") != (state == "exists"):
+            raise ValueError(f"prerequisite link {ln}: 'exists' is the state of a co-variation-only link, and only its")
+        ka, kb = components[a], components[b]
+        if status == "unknown" or state == "either":
+            continue
+        if state in ("a>b", "exists"):
+            W[kb, ka] = wt
+        if state in ("b>a", "exists"):
+            W[ka, kb] = wt
+    np.fill_diagonal(W, 0.0)
+    w.prereq_W = W
+    return W
+
+
+def prereq_graph(w: World) -> np.ndarray:
+    """PREREQ_GATE's graph: the one set_prereq_graph stored, else PREREQ_GRAPH's file ({"components": {kc: k},
+    "links": [...]}), else curriculum position in each taught domain, W[comp(d, q), comp(d, j)] = PREREQ_RHO^(q-1-j)."""
+    W = getattr(w, "prereq_W", None)
+    if W is not None:
+        return W
+    if PREREQ_GRAPH:
+        import json
+        with open(PREREQ_GRAPH) as f:
+            g = json.load(f)
+        return set_prereq_graph(w, g["links"], g["components"])
+    W = np.zeros((K, K))
+    for d in TAUGHT:
+        for q in range(PER_DOMAIN):
+            for j in range(q):
+                W[comp(d, q), comp(d, j)] = PREREQ_RHO ** (q - 1 - j)
+    w.prereq_W = W
+    return W
+
+
+def prereq_anchor(Wk, theta, act, L, A0):
+    """The encoding anchor under PREREQ_GATE for components with rows Wk (len ks, K) of the prerequisite graph: rows with
+    no prerequisite keep A0 (the release anchor); the others read their direct prerequisites only. P1r and P1 (1, 3): the
+    weighted share sum_j W_kj theta_j act_j / sum_j W_kj L_j. P2 (2): the soft minimum, weights pi over the prerequisites
+    whose weight is at least PREREQ_P2_MIN of the row's largest, of s_j = theta_j act_j / L_j; it lies between the
+    smallest s_j and the pi-weighted mean, and tends to the smallest as PREREQ_SOFTMIN_K grows. Draw-free."""
+    A = A0.copy()
+    has = Wk.max(1) > 0
+    if not has.any():
+        return A
+    held = theta * act
+    if PREREQ_GATE in (1, 3):
+        r = np.flatnonzero(has)
+        A[:, r] = held @ Wk[r].T / np.maximum(L @ Wk[r].T, 1e-9)
+        return A
+    if PREREQ_GATE != 2:
+        raise ValueError(f"PREREQ_GATE {PREREQ_GATE} is not a form (0, 1 P1r, 2 P2, 3 P1)")
+    s = held / np.maximum(L, 1e-9)
+    for c in np.flatnonzero(has):
+        j = np.flatnonzero(Wk[c] >= PREREQ_P2_MIN * Wk[c].max())
+        pi = Wk[c, j] / Wk[c, j].sum()
+        sj = s[:, j]
+        m = sj.min(1)
+        A[:, c] = m - np.log(np.exp(-PREREQ_SOFTMIN_K * (sj - m[:, None])) @ pi) / PREREQ_SOFTMIN_K
     return A
 
 
