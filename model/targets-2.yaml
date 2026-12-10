@@ -828,7 +828,7 @@ entries:
   age_note: not recorded in this search
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 3 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 3 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by space_v7f, no_forgetting, no_growth_coupling'
   role: held-out
   role_basis: banded statistic of live pattern LF, used in no fit record
   mapping_record: reviews/mapping-fill/B.yaml; reviews/2026-11-04-path-items-registration-readiness.md (estimand settled)
@@ -2500,7 +2500,7 @@ entries:
   age_note: Dutch 12–14-year-olds
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 1 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 3 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_span, no_peers, no_help_seeking'
   role: held-out
   role_basis: banded statistic of live pattern M4, used in no fit record
   mapping_record: reviews/mapping-fill/C.yaml
@@ -3936,7 +3936,7 @@ entries:
   age_note: US high-school students
   discriminating:
     value: 'no'
-    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9)'
   role: held-out
   role_basis: banded statistic of live pattern N2, used in no fit record
   mapping_basis: QJE abstract (OpenAlex); NBER WP w20714 p. 7; target-ages-verified.md row N2; reviews/2026-11-03-off-age-blind-review-batch1.md
@@ -4030,7 +4030,7 @@ entries:
   age_note: pooled
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 2 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 2 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_forgetting, no_growth_coupling'
   role: held-out
   role_basis: banded statistic of live pattern NW-a, used in no fit record
   mapping_record: reviews/mapping-fill/C.yaml
@@ -4395,8 +4395,8 @@ entries:
   age_status: PART
   age_note: theory paper; data ages 4-8
   discriminating:
-    value: 'no'
-    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    value: 'unspecified'
+    basis: 'not computable: not a finite scalar on every run, or no between-seed variance in the base'
   discriminating_staged:
     value: unspecified
     basis: 'not computable: not a finite scalar on every run, or no between-seed variance in the base'
@@ -4468,8 +4468,8 @@ entries:
   age_status: PART
   age_note: theory paper; data ages 4-8
   discriminating:
-    value: 'no'
-    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    value: 'unspecified'
+    basis: 'not computable: not a finite scalar on every run, or no between-seed variance in the base'
   discriminating_staged:
     value: unspecified
     basis: 'not computable: not a finite scalar on every run, or no between-seed variance in the base'
@@ -5269,8 +5269,8 @@ entries:
   age_status: PART
   age_note: corpora as P1
   discriminating:
-    value: 'yes'
-    basis: moved (|z| >= 3) by 3 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    value: 'no'
+    basis: 'moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9)'
   role: held-out
   role_basis: banded statistic of live pattern P1, used in no fit record
   mapping_basis: a separate study lines 100-125; a separate study comparison rows GS1-GS2b; reviews/2026-11-01-p1-sl1-h1-target-review.md
@@ -5366,7 +5366,7 @@ entries:
   age_note: corpora as P1
   discriminating:
     value: 'no'
-    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9)'
   role: held-out
   role_basis: banded statistic of live pattern P1, used in no fit record
   mapping_basis: graph-state README 100-125; filter-recheck README 'The short answer' and comparison rows GS2, A3; reviews/2026-11-01-p1-sl1-h1-target-review.md
@@ -6866,7 +6866,7 @@ entries:
   age_note: chess-instruction studies, school children
   discriminating:
     value: 'no'
-    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9)'
   role: held-out
   role_basis: banded statistic of live pattern P3, used in no fit record
   mapping_basis: PMC5724589 Experimental studies and Table 1; 2016 abstract (OpenAlex); PREREGISTRATION l.17 (target definition
@@ -6894,8 +6894,8 @@ entries:
   age_status: PART
   age_note: pooled; mostly older learners
   discriminating:
-    value: 'yes'
-    basis: moved (|z| >= 3) by 7 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    value: 'no'
+    basis: 'moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9)'
   role: held-out
   role_basis: banded statistic of live pattern P4, used in no fit record
   mapping_basis: Tetzlaff 2025 abstract (OpenAlex); target-ages-verified.md row P4; PREREGISTRATION l.18 (target definition
@@ -6923,7 +6923,7 @@ entries:
   age_status: PART
   discriminating:
     value: 'no'
-    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9)'
   role: held-out
   role_basis: banded statistic of live pattern P4, used in no fit record
   mapping_basis: Tetzlaff 2025 abstract (OpenAlex); target-ages-verified.md row P4; patterns.py 207-208, 1767-1790
@@ -7717,7 +7717,7 @@ entries:
   age_note: corpora as P1
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 5 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 1 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_gaming'
   role: held-out
   role_basis: banded statistic of live pattern P7, used in no fit record
   mapping_record: reviews/mapping-fill/D.yaml
@@ -7758,8 +7758,8 @@ entries:
   age_status: PART
   age_note: pooled, mostly researcher-made tests
   discriminating:
-    value: 'no'
-    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    value: 'yes'
+    basis: 'moved (|z| >= 3) by 3 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by space_v7f, space_off, no_forgetting'
   role: held-out
   role_basis: banded statistic of live pattern P8, used in no fit record
   mapping_record: reviews/mapping-fill/D.yaml; timing_lag and mismatches[3].source from Simonsmeier et al. 2022 Supplementary
@@ -7811,6 +7811,9 @@ entries:
   wiki:
     pending: ingest
   age_status: 'ON'
+  discriminating:
+    value: 'yes'
+    basis: 'moved (|z| >= 3) by 2 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by space_v7f, space_off'
   role: held-out
   role_basis: 'D0030: P8_pre_post restated on the latent scale; the held-out role carries from it, and it is used in no fit
     record'
@@ -9116,7 +9119,7 @@ entries:
   age_note: unspecified
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 2 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 2 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_gaming, no_error_run_quit'
   role: held-out
   role_basis: 'D0031 (the final calibration pass): PS1 and PS2 are not read jointly, so PS1_spin is read alone; nothing was
     fitted to it, and it is the only sourced statistic the no_error_run_quit arm moves alone. Was diagnostic (STAT_IN_DOUBT,
@@ -11894,7 +11897,7 @@ entries:
   age_note: pooled
   discriminating:
     value: 'no'
-    basis: moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9)'
   role: held-out
   role_basis: banded statistic of live pattern RF1, used in no fit record
   mapping_basis: 'Europe PMC full text (PMC8784251): Results, Fig. 2, publication bias, Tables 2-3, read online; target-ages-verified.md
@@ -12357,7 +12360,7 @@ entries:
   age_note: undergraduates
   discriminating:
     value: 'yes'
-    basis: moved (|z| >= 3) by 2 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
+    basis: 'moved (|z| >= 3) by 1 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on seeds 0-9); moved by no_span'
   role: held-out
   role_basis: banded statistic of live pattern TF, used in no fit record
   staged: 'STAGED_OFF_AGE_2 sign_only: comparison > separate (ratio > 1) holds at Grades 5-6 (Star & Rittle-Johnson 2009,
