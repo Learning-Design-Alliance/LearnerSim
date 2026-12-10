@@ -26,12 +26,13 @@ THE CLAIM POLICY (what a scoped mastery claim says; formal/README.md premises P2
              may be read from evidence that is mostly announced only through a model that predicts unannounced
              performance and has been checked for calibration (P4) on unannounced truth: LAPSE-RLC below.
 
-THE READERS (the switch CLAIM_READER; read_claims(reader=...) overrides it per call)
+THE READERS (the switch CLAIM_READER, default "lapse-rlc" (D0075); read_claims(reader=...) overrides it per call)
   "e3"         E3's claim as flown: D = f_k(S), from every answer. Its condition is "announced": E3's posterior mixes
                the cued answers of the lesson with the rest, and nothing in it predicts a confusion of procedures.
-  "lapse-rlc"  LAPSE-RLC, an unannounced claim. On a cell whose component has a taught neighbour (nb >= 1) the learner
-               may choose a neighbour's procedure: D = (1 - pi) f_k(S) + pi phi_k, phi_k the curve's floor (a confused
-               answer scores at the floor), with a logit-normal lapse per cell independent of S,
+  "lapse-rlc"  LAPSE-RLC, an unannounced claim (the default). On a cell whose component has a taught neighbour
+               (nb >= 1) the learner may choose a neighbour's procedure: D = (1 - pi) f_k(S) + pi phi_k, phi_k the
+               curve's floor (a confused answer scores at the floor), with a logit-normal lapse per cell independent
+               of S,
                    logit pi = x' theta + sigma e,  e ~ N(0, 1),
                x = [1, nb2, NEW, OLD, LI, CI, lnu, lnn] (lapse_features), and
                    mass = E_pi P(f_k(S) >= (c - pi phi_k) / (1 - pi)),
@@ -79,8 +80,9 @@ from scipy.optimize import brentq
 from scipy.special import expit, logit
 from scipy.stats import norm
 
-# The switch: which reader read_claims uses when a call names none. "e3" leaves every claim as E3 issues it.
-CLAIM_READER = "e3"
+# The switch: which reader read_claims uses when a call names none (D0075: LAPSE-RLC, an unannounced claim). "e3"
+# gives every claim as E3 issues it, named as an announced claim.
+CLAIM_READER = "lapse-rlc"
 READERS = ("e3", "lapse-rlc")
 CONDITION = {"e3": "announced", "lapse-rlc": "unannounced"}
 CLAIM_TARGET = "domain score on a typical day (transient state at its stationary distribution), independent work"
