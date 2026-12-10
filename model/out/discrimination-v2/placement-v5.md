@@ -23,3 +23,24 @@ Restart safety. Each run writes its file when it finishes and a relaunch skips i
 copied to the research repository's checkpoint and pushed every 10 minutes, so a container replacement keeps every
 statistic except the sealed ones. The sealed half is not copied anywhere. After a replacement, only the held-out keys'
 decisions would need the runs again.
+
+## Second placement: split over rented machines (10 Dec 2026, after the local measurement; before any rented run)
+
+Measured at launch, three local runs at once took about 634 s each, so the local run would take about 9.1 h. CLAUDE.md
+says such a job goes to a rented machine when that is several times faster for a few dollars. A machine split
+(docstring, "The split by machine") gets around both blockers above. Each machine clones this repository (public) at the
+pinned commit, and computes its own part's report, so sealed halves never leave it. The research programme's launcher
+(`studies/simulation/whole-model/search/dv5/rent_dv5.py` there) creates the machines through its `rent.launch`, which
+applies the budget, the ledger and the `check_restart` gate.
+
+| part | runs | device | estimate | limit |
+|---|---|---|---|---|
+| local | base 0-9, no_growth_coupling, no_anchor_encoding (20 runs; the local run's first 20 by priority) | this machine, 3 workers | about 70 min from launch (634 s x 20 / 3) | as above |
+| rent-0 ... rent-5 | base 0-9 plus 5, 5, 5, 4, 4, 4 of the other 27 arms (30 to 35 runs each) | DigitalOcean `s-8vcpu-16gb` ($0.143 an hour; the account offered no larger CPU size on 10 Dec), 8 workers | 35 runs x about 600 s (305 s alone x 1.8 per rented vCPU, plus contention) / 8 = about 45 min, plus about 5 min boot | 8 x 1.3 GB under 16 GB; billed at most 2 h each: at most 6 x 2 x $0.143 = $1.72, under the $15 cap |
+
+Rented wall time is about 1 h, against about 8 h of local runs still to go: about 8 times faster.
+
+**Restart.** Each machine runs on its own (driver: autonomous). Every 10 minutes it pushes its public run halves, its
+log tail and at the end its part file, so results leave it at least every 15 minutes. Its sealed halves stay on it
+until its part is written. If it dies before that, its part is relaunched and the public halves already pushed show
+how far it got.
