@@ -167,6 +167,18 @@ state update; the new arm's switch is tested in checks/test_no_board_arm.py).
   nothing else is printed. `propose` rewrites each held-out entry's `discriminating` {value, basis} in the target
   registry from result-v5.json (arm names and counts only); adopting it is the band-reviewed pull request that
   commits it. Placement: out/discrimination-v2/placement-v5.md.
+  The split by machine (10 Dec 2026, before any rented run; the local run had finished 3 base runs). Measured locally,
+  155 runs take about 9.1 h, so the arms are split over several machines (placement-v5.md, second table). The held-out
+  values of a run may not leave the machine that ran it, so each machine runs all 10 base seeds and its own arms, and
+  `report` there writes a part (DV2_ARMS names the arms, DV2_RESULT the part file): the same statistic, floor and z,
+  with every number of a held-out key null as above. A key's z for an arm depends only on the base runs and that arm's
+  runs, so whether an arm moves a key is the same on whichever machine computed it. `merge <part>...` then writes
+  result-v5.json: each arm from exactly one part (all 29 covered, one code fingerprint); a held-out key is computable
+  only if every part computed it; its floor passes only if it passed in every part; moved_by is the union of the
+  parts' movers, and the decision rule is applied to that union over all 29 arms. Reported beside it, deciding
+  nothing: the Holm set is each part's own (the correction runs over that part's arms, not all 29); the floor's
+  rates and detectable shift stay null. Each part also carries its base runs' public statistics, and `merge` reports
+  the largest relative difference between parts' base runs per seed (rounding between CPUs; nothing sealed compared).
     python3 discrimination_v2.py propose   # Amendment 5: `discriminating` {value, basis} from result-v5.json
     python3 discrimination_v2.py heldout   # Amendment 4: the held-out read on the base runs
     python3 discrimination_v2.py run       # every job not yet on disk (2 workers, nice 15); resume-safe
@@ -206,7 +218,8 @@ Z = 3.0
 DELTAS = (-5.0, -4.0, -3.5, 0.0, 3.5, 4.0, 5.0)
 SWITCHES = {"no_growth_coupling": {"ABL_GROWTH_COUP": 1}, "no_anchor_encoding": {"ABL_ANCHOR": 1}}  # Amendment 1
 RESULT_LANDED = OUT / "result-landed.json"  # Amendment 1; result.json stays the 11 Nov record (discrimination_clean reads it)
-RESULT = OUT / "result-v5.json"  # Amendment 5; result-v4.json is Amendment 4's record (heldout reads it)
+RESULT = Path(os.environ["DV2_RESULT"]) if os.environ.get("DV2_RESULT") else OUT / "result-v5.json"  # Amendment 5
+# (DV2_RESULT: one machine's part); result-v4.json is Amendment 4's record (heldout reads it)
 RESULT_V4 = OUT / "result-v4.json"
 SEALED_RUNS = OUT / "sealed-runs"  # Amendment 5: each run's sealed statistics; never committed or copied
 DEFECT_ARMS = ("no_misconceptions", "no_task_class", "no_attribution", "no_belonging", "no_peers", "no_goals")  # listed as defective on 12 Nov
@@ -287,6 +300,10 @@ def arms() -> dict:
     for tag, sw in CS.SWITCHES.items():
         if tag not in out:
             out[tag] = (sw["what"], _ov(sw["set"]), None)
+    keep = [a for a in os.environ.get("DV2_ARMS", "").split(",") if a]  # Amendment 5: one machine's part
+    if keep:
+        assert set(keep) <= set(out), sorted(set(keep) - set(out))
+        out = {a: v for a, v in out.items() if a == "base" or a in keep}
     return out
 
 
@@ -493,7 +510,8 @@ def report():
                 return m
         return None
 
-    old = json.loads((HERE / "out" / "discrimination.json").read_text())
+    _old = HERE / "out" / "discrimination.json"  # the 2 Nov audit: not in this repository, so optional (Amendment 5)
+    old = json.loads(_old.read_text()) if _old.exists() else {"moved": {}, "z": {}}
     old_abl = list(old["moved"])
     rows = {}
     for k in held:
@@ -521,8 +539,9 @@ def report():
                    "near_misses": {a: round(v, 2) for a, v in sorted(near.items(), key=lambda x: -abs(x[1]))},
                    "reliably_moved_holm": {a: round(v, 2) for a, v in sorted(reliably.items(), key=lambda x: -abs(x[1]))},
                    "max_abs_z": round(max(abs(z[(a, k)]) for a in abl), 2),
-                   "coupling": {"no_growth_coupling": round(z[("no_growth_coupling", k)], 2),
-                                "no_anchor_encoding": round(z[("no_anchor_encoding", k)], 2),
+                   "coupling": {a: round(z[(a, k)], 2) for a in ("no_growth_coupling", "no_anchor_encoding")
+                                if (a, k) in z} | {
+
                                 "old_no_coupling_.05": (round(old["z"][f"no_coupling|{k}"], 2)
                                                         if f"no_coupling|{k}" in old["z"] else None)},
                    "old_moved_by": o_mv,
@@ -544,6 +563,8 @@ def report():
     res["design"] = f"discrimination_v2.py docstring, Amendment 5 (all {len(abl)} arms on current code)"
     res["pinned"] = pinned
     res["defect_arms_listed"] = list(DEFECT_ARMS)
+    res["base_public"] = {str(s): {k: base[s][k] for k in comp if k not in held} for s in BASE_SEEDS}  # merge's check
+    RESULT.parent.mkdir(parents=True, exist_ok=True)
     RESULT.write_text(json.dumps(res, indent=1, default=float) + "\n")
     print(json.dumps({k: (r["old"], r["new"], list(r.get("moved_by", {}))) for k, r in rows.items()}, indent=0))
     print(json.dumps(res["floor_summary"]))
@@ -750,6 +771,76 @@ def stage(fixed=False):
         _part.write_text("\n".join(out))
 
 
+def merge(paths):
+    """Amendment 5: result-v5.json from machine parts (docstring, "The split by machine")."""
+    parts = [json.loads(Path(p).read_text()) for p in paths]
+    allarms = [a for a in arms() if a != "base"]
+    owner = {}
+    for i, pr in enumerate(parts):
+        for a in pr["ablations"]:
+            assert a not in owner, f"arm {a} in two parts"
+            owner[a] = i
+    assert sorted(owner) == sorted(allarms), f"arms missing: {sorted(set(allarms) - set(owner))}"
+    fps = {json.dumps(pr["pinned"]["code"], sort_keys=True) for pr in parts}
+    assert len(fps) == 1, f"parts come from {len(fps)} code versions"
+    keys = sorted(set.intersection(*[set(pr["held_out"]) for pr in parts]))
+    rows = {}
+    for k in keys:
+        rs = [pr["held_out"][k] for pr in parts]
+        r0 = dict(rs[0])
+        if any("floor" not in r for r in rs):
+            r0.update(new="unspecified", basis=next(r["basis"] for r in rs if "floor" not in r))
+            for f in ("moved_by", "near_misses", "reliably_moved_holm", "coupling", "floor", "max_abs_z"):
+                r0.pop(f, None)
+            rows[k] = r0
+            continue
+        mv = [a for a in allarms if any(a in r["moved_by"] for r in rs)]
+        fpass = all(r["floor"]["pass"] for r in rs)
+        n = len(mv)
+        new, why = (("yes" if 0 < n < len(allarms) else "no"), "") if fpass else ("unspecified", "below detection floor")
+        r0.update(
+            new=new,
+            basis=(f"moved (|z| >= 3) by {n} of {len(allarms)} ablations, discrimination_v2.py Amendment 5 (all arms on "
+                   f"the current base, split over {len(parts)} machines; ablations on seeds 0-4, base SD on seeds 0-9)"
+                   + (f"; {why}" if why else "")),
+            moved_by={a: None for a in mv},
+            near_misses={a: None for a in allarms if any(a in r["near_misses"] for r in rs)},
+            reliably_moved_holm={a: None for a in allarms if any(a in r["reliably_moved_holm"] for r in rs)},
+            max_abs_z=None,
+            coupling={a: None for r in rs for a in r["coupling"]},
+            rests_on_defect_arms_only=bool(mv) and set(mv) <= set(DEFECT_ARMS),
+            defect_movers=sorted(set(mv) & set(DEFECT_ARMS)),
+            floor={"pass": fpass, "detectable_shift_sd": None, "rates": {d: None for d in rs[0]["floor"]["rates"]},
+                   "pass_by_part": [r["floor"]["pass"] for r in rs]})
+        rows[k] = r0
+    diff = {}
+    for s in map(str, BASE_SEEDS):
+        common = set.intersection(*[set(pr["base_public"][s]) for pr in parts])
+        m = 0.0
+        for k in common:
+            vs = [pr["base_public"][s][k] for pr in parts]
+            scale = max(abs(v) for v in vs)
+            if scale > 0:
+                m = max(m, (max(vs) - min(vs)) / scale)
+        diff[s] = m
+    zmap, moved = {}, {}
+    for pr in parts:
+        zmap.update(pr["z"])
+        moved.update(pr["moved"])
+    fl = [r for r in rows.values() if "floor" in r]
+    res = {"design": f"discrimination_v2.py docstring, Amendment 5 (all {len(allarms)} arms, merged from {len(parts)} parts)",
+           "base_override": BASE_OV, "base_seeds": BASE_SEEDS, "ablation_seeds": ABL_SEEDS, "threshold_z": Z,
+           "ablations": {a: parts[owner[a]]["ablations"][a] for a in allarms},
+           "parts": [{"path": str(p), "arms": list(pr["ablations"])} for p, pr in zip(paths, parts)],
+           "base_max_rel_diff_between_parts": diff,
+           "floor_summary": {"held_out_keys_with_floor": len(fl), "pass": sum(r["floor"]["pass"] for r in fl)},
+           "held_out": rows, "z": zmap, "moved": moved, "pinned": parts[0]["pinned"],
+           "defect_arms_listed": list(DEFECT_ARMS)}
+    RESULT.write_text(json.dumps(res, indent=1, default=float) + "\n")
+    print(json.dumps({k: (r["old"], r["new"], list(r.get("moved_by", {}))) for k, r in rows.items()}, indent=0))
+    print(json.dumps({"base_max_rel_diff_between_parts": diff, "floor_summary": res["floor_summary"]}))
+
+
 def propose():
     """Amendment 5: rewrite each held-out entry's `discriminating` {value, basis} in the target registry parts from
     result-v5.json (text edit, entry by entry, as `stage`; nothing else in an entry is touched). The basis names the
@@ -839,6 +930,8 @@ if __name__ == "__main__":
         stage()
     elif cmd == "propose":
         propose()
+    elif cmd == "merge":
+        merge(sys.argv[2:])
     elif cmd == "jobs-fixed":  # the job list for the pool (one JSON spec per line)
         for a, s in jobs_fixed():
             if not _current(a, s):
