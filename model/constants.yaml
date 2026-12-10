@@ -5026,6 +5026,174 @@ entries:
   audit:
   - reviews/2026-11-02-s2-review.md
   notes: Full-size pooled SM_slope -.0124 on 0-4 (band centre -.0138).
+- name: FATIGUE
+  value: 0
+  line: 718
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: n/a (a switch)
+  quantity_used: 'switch, off by default (candidate rival, stamina step 3): per-learner test fatigue on top of STAMINA; off, or on with every FAT_ term at 0, byte-identical (seed 3, a 20-item maths test: scores and the stream state equal)'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Stamina rival (effort-state mechanism, rival "per-learner fatigue with recovery and training"); not
+           adopted. Literature basis in the research programme''s stamina methods review (K50; K12 E2).'
+- name: FAT_SD
+  value: 0.0
+  line: 719
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: n/a (a switch)
+  quantity_used: 'SD of the log of a learner''s stamina multiplier (mean one), FATIGUE only'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Stamina rival (effort-state mechanism, rival "per-learner fatigue with recovery and training"); not
+           adopted. Literature basis in the research programme''s stamina methods review (K50; K12 E2).'
+- name: FAT_RHO
+  value: 0.0
+  line: 719
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: n/a (a switch)
+  quantity_used: 'correlation of a learner''s log stamina multiplier across subjects (1 trait-like, 0 none shared), FATIGUE only'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Stamina rival (effort-state mechanism, rival "per-learner fatigue with recovery and training"); not
+           adopted. Literature basis in the research programme''s stamina methods review (K50; K12 E2).'
+- name: FAT_EXP
+  value: 0.0
+  line: 719
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: n/a (a switch)
+  quantity_used: 'stamina slope scaled by exp(-FAT_EXP x standardised ability on the test''s items), the expertise arm, FATIGUE only'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Stamina rival (effort-state mechanism, rival "per-learner fatigue with recovery and training"); not
+           adopted. Literature basis in the research programme''s stamina methods review (K50; K12 E2).'
+- name: FAT_TRAIN
+  value: 0.0
+  line: 719
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: n/a (a switch)
+  quantity_used: 'stamina slope scaled by exp(-FAT_TRAIN log(1 + practice days)), the training arm, FATIGUE only'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Stamina rival (effort-state mechanism, rival "per-learner fatigue with recovery and training"); not
+           adopted. Literature basis in the research programme''s stamina methods review (K50; K12 E2).'
+- name: FAT_TRAIN_SCOPE
+  value: "domain"
+  line: 719
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: n/a (a switch)
+  quantity_used: 'which practice days train stamina: the test''s subject (domain) or every subject (general), FATIGUE only'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Stamina rival (effort-state mechanism, rival "per-learner fatigue with recovery and training"); not
+           adopted. Literature basis in the research programme''s stamina methods review (K50; K12 E2).'
+- name: FAT_BREAK
+  value: 0
+  line: 719
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: n/a (a switch)
+  quantity_used: 'items per part of a test sitting (0 no break): the fatigue count restarts at each part, FATIGUE only'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Stamina rival (effort-state mechanism, rival "per-learner fatigue with recovery and training"); not
+           adopted. Literature basis in the research programme''s stamina methods review (K50; K12 E2).'
+- name: FAT_RECOVER
+  value: 1.0
+  line: 719
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: n/a (a switch)
+  quantity_used: 'share of fatigue recovered over a break between parts, FATIGUE only'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Stamina rival (effort-state mechanism, rival "per-learner fatigue with recovery and training"); not
+           adopted. Literature basis in the research programme''s stamina methods review (K50; K12 E2).'
 - name: N_SETTINGS
   value: 24
   line: 706

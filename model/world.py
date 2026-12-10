@@ -706,6 +706,17 @@ STATE_HL_SHORT = 0.0
 # test_score call is its own sitting, so it resets between sittings. 0 = off (every run before S2). Adopted 2026-11-02
 # as a correction (PREREGISTRATION "S2: stamina adopted"): no draws, no feedback into the world, sized on TIMSS (K50 SM2).
 STAMINA = 0.2
+# FATIGUE (switch, default 0 = off; candidate rival, stamina step 3): per-learner test fatigue on top of STAMINA.
+# Each learner's slope in a subject is STAMINA times a mean-one lognormal multiplier exp(FAT_SD z - FAT_SD^2 / 2), with
+# z = sqrt(FAT_RHO) g + sqrt(1 - FAT_RHO) e_d: FAT_RHO is the correlation of a learner's log slopes across subjects
+# (1: a trait-like capacity; 0: nothing shared). FAT_EXP scales the slope by exp(-FAT_EXP x the learner's standardised
+# ability on the test's items) (expertise: the task costs less). FAT_TRAIN scales it by exp(-FAT_TRAIN log(1 +
+# practice days)), counting days in the test's subject (FAT_TRAIN_SCOPE "domain") or in every subject ("general").
+# FAT_BREAK (items per part, 0 = no break) restarts the position count at each part, carrying 1 - FAT_RECOVER of the
+# fatigue built so far. Every term is centred in the sitting as STAMINA's is, and draws come from their own stream
+# keyed on the seed alone, so the world's stream is untouched. Off, or on with every term at 0: byte-identical.
+FATIGUE = 0
+FAT_SD, FAT_RHO, FAT_EXP, FAT_TRAIN, FAT_TRAIN_SCOPE, FAT_BREAK, FAT_RECOVER = 0.0, 0.0, 0.0, 0.0, "domain", 0, 1.0
 N_SETTINGS = 24
 FAMILY = {MATHS: SCIENCE, SCIENCE: MATHS, VERBAL: HISTORY, HISTORY: VERBAL}
 CONTEXT_SD = 0.6
@@ -4164,6 +4175,44 @@ def practice_game(w: World, committed_share: float, days: int | None = None, rng
     return float(use[~committed].mean())
 
 
+def fatigue_z(seed: int) -> np.ndarray:
+    """FATIGUE: each learner's latent log-slope deviation per subject, (N_LEARNERS, N_DOMAINS), from its own stream
+    keyed on the seed alone, so it is the same whenever it is first read and draws nothing from the world."""
+    g = np.random.default_rng([seed, 5353])
+    shared = g.standard_normal(N_LEARNERS)
+    own = g.standard_normal((N_LEARNERS, N_DOMAINS))
+    return np.sqrt(FAT_RHO) * shared[:, None] + np.sqrt(1.0 - FAT_RHO) * own
+
+
+def fatigue_slope(w: World, d: int, th: np.ndarray) -> np.ndarray:
+    """FATIGUE: each learner's stamina slope (tau units per 10 items) on a test of subject d; th the learner-by-item
+    knowledge the test reads. Every factor is 1 when its constant is 0, so the slope is STAMINA exactly."""
+    mult = np.ones(N_LEARNERS)
+    if FAT_SD:
+        mult = mult * np.exp(FAT_SD * fatigue_z(w.seed)[:, d] - FAT_SD ** 2 / 2.0)
+    if FAT_EXP:
+        a = th.mean(axis=1)
+        mult = mult * np.exp(-FAT_EXP * (a - a.mean()) / (a.std() or 1.0))
+    if FAT_TRAIN:
+        days = w.prac_days[:, d] if FAT_TRAIN_SCOPE == "domain" else w.prac_days.sum(axis=1)
+        mult = mult * np.exp(-FAT_TRAIN * np.log1p(days))
+    return STAMINA * mult
+
+
+def fatigue_position(n_items: int) -> np.ndarray:
+    """FATIGUE: the fatigue position of each item. Without a break it is the item's position; with parts of FAT_BREAK
+    items the count restarts at each part from 1 - FAT_RECOVER of the fatigue built before it."""
+    pos = np.arange(n_items, dtype=float)
+    if not FAT_BREAK:
+        return pos
+    out, carry = np.empty(n_items), 0.0
+    for start in range(0, n_items, FAT_BREAK):
+        part = np.arange(min(FAT_BREAK, n_items - start), dtype=float)
+        out[start:start + len(part)] = carry + part
+        carry = (1.0 - FAT_RECOVER) * (carry + len(part))
+    return out
+
+
 def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, form: int | None = None,
                fmt: str = "cr", dist: float = 0.0, comps=None, select: bool = True, raw: bool = False, options: int = 4,
                item_table: bool = False, offset: float = 0.0, occ_cal: int | None = None):
@@ -4210,7 +4259,10 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     tau = (mot[:, None] if V8E4 else (mot + 0.4 * w.pi + w.incentive[w.cls])[:, None]) + w.rng.normal(scale=0.6, size=(n, n_items))
     if "A" in RIVAL:
         tau = tau + (w.state + w.engage + w.rng.normal(scale=TEST_SD, size=n))[:, None]
-    if STAMINA:  # S2: no draws; centred, so mean effort over the sitting is unchanged
+    if STAMINA and FATIGUE:  # stamina step 3 rival: per-learner slope, expertise, training, breaks (own stream)
+        pos = fatigue_position(n_items)
+        tau = tau - fatigue_slope(w, d, th)[:, None] * ((pos - pos.mean()) / 10.0)[None, :]
+    elif STAMINA:  # S2: no draws; centred, so mean effort over the sitting is unchanged
         pos = np.arange(n_items, dtype=float)
         tau = tau - STAMINA * ((pos - pos.mean()) / 10.0)[None, :]
     if "B" in RIVAL and dist == 0.0:

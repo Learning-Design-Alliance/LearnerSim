@@ -142,6 +142,43 @@ class Lemmas(unittest.TestCase):
         finally:
             W.STAMINA = saved
 
+    def test_fatigue_rival_switch(self):
+        """FATIGUE (stamina step 3 rival, off by default). Closed forms: on with every term at 0 the test is
+        byte-identical to the base (scores and the world's stream); with terms set, the world's stream is still untouched;
+        the log multipliers correlate FAT_RHO across subjects and the multiplier has mean one; the break position
+        restarts at each part from 1 - FAT_RECOVER of the fatigue built so far."""
+        names = ("FATIGUE", "FAT_SD", "FAT_RHO", "FAT_EXP", "FAT_TRAIN", "FAT_TRAIN_SCOPE", "FAT_BREAK", "FAT_RECOVER")
+        saved = {k: getattr(W, k) for k in names}
+        w = W.build(3)
+        try:
+            def sit():
+                b = W.branch(w)
+                return np.asarray(W.test_score(b, W.MATHS, n_items=20)), b.rng.bit_generator.state
+            base, st0 = sit()
+            W.FATIGUE = 1
+            on, st1 = sit()
+            self.assertTrue(np.array_equal(base, on))
+            self.assertEqual(st0, st1)
+            W.FAT_SD, W.FAT_RHO, W.FAT_EXP, W.FAT_TRAIN, W.FAT_BREAK, W.FAT_RECOVER = .5, .5, .3, .2, 10, .5
+            moved, st2 = sit()
+            self.assertEqual(st0, st2)
+            self.assertFalse(np.array_equal(base, moved))
+            for rho in (0.0, 0.6, 1.0):
+                W.FAT_RHO = rho
+                z = W.fatigue_z(11)
+                r = np.corrcoef(z[:, W.MATHS], z[:, W.SCIENCE])[0, 1]
+                self.assertLess(abs(r - rho), 0.08, (rho, r))
+            W.FAT_SD = 0.4
+            m = np.exp(W.FAT_SD * W.fatigue_z(11) - W.FAT_SD ** 2 / 2).mean()
+            self.assertLess(abs(m - 1.0), 0.03, m)
+            W.FAT_BREAK, W.FAT_RECOVER = 4, 0.5
+            self.assertEqual(W.fatigue_position(10).tolist(), [0, 1, 2, 3, 2, 3, 4, 5, 3, 4])
+            W.FAT_RECOVER = 0.0
+            self.assertEqual(W.fatigue_position(10).tolist(), list(range(10)))
+        finally:
+            for k, v in saved.items():
+                setattr(W, k, v)
+
 
 class Ablations(unittest.TestCase):
     def test_every_override_imports(self):
