@@ -142,6 +142,37 @@ functions:
   sit_mass: infra:calendar
   v8e_sig0: value-achievement
   family: self-concept-comparison
+  dur_kept: memory-forgetting
+  _g9_cons_dol_mark: memory-forgetting
+  _g9_cons_fall: memory-forgetting
+  _g9_cons_move: memory-forgetting
+  _g9_cons_retr: memory-forgetting
+  _cons_night: memory-forgetting
+  _g9_dl_floor: memory-forgetting
+  _g9_dl_mark: memory-forgetting
+  _g9_tt_chain: memory-forgetting
+  _g9_m1_event: memory-forgetting
+  _g9_m1_init: memory-forgetting
+  _g9_m1_ret: memory-forgetting
+  init_wd: memory-forgetting
+  _wd_now: memory-forgetting
+  _wd_per: memory-forgetting
+  stamp_seen: memory-forgetting
+  item_lag: memory-forgetting
+  item_age: memory-forgetting
+  item_short: memory-forgetting
+  _wd_sleep_age: memory-forgetting
+  init_sleep: memory-forgetting
+  _sleep_window: memory-forgetting
+  r401_parts: item-memory
+  _r401_E: item-memory
+  _r401_same_day: item-memory
+  _r401_sd: item-memory
+  _r401_sdf: item-memory
+  fact_recall_p: item-memory
+  fact_u: item-memory
+  fact_update_stability: item-memory
+  _check_memory_config: infra:harness
 ablations:
   space_v7f:
     names:
@@ -3480,25 +3511,51 @@ constants:
     - _r56_wrap
     - attempt
   DUR_FORM:
+    owner: memory-forgetting
+    reason: 'durable-form rivals (6 Dec 2026, off): the share of a component''s above-floor gain kept t days after practice,
+      k(t), read in decay_to through dur_kept; the component forgetting curve''s form'
     read_in:
     - decay_to
     - dur_kept
   DUR_PW_C:
+    owner: memory-forgetting
+    reason: 'durable-form rivals (6 Dec 2026, off): the share of a component''s above-floor gain kept t days after practice,
+      k(t), read in decay_to through dur_kept; the component forgetting curve''s form'
     read_in:
     - dur_kept (dead)
   DUR_PW_A:
+    owner: memory-forgetting
+    reason: 'durable-form rivals (6 Dec 2026, off): the share of a component''s above-floor gain kept t days after practice,
+      k(t), read in decay_to through dur_kept; the component forgetting curve''s form'
     read_in:
     - dur_kept (dead)
   DUR_TR_PHI:
+    owner: memory-forgetting
+    reason: 'durable-form rivals (6 Dec 2026, off): the share of a component''s above-floor gain kept t days after practice,
+      k(t), read in decay_to through dur_kept; the component forgetting curve''s form'
     read_in:
     - dur_kept (dead)
   DUR_TR_TAU:
+    owner: memory-forgetting
+    reason: 'durable-form rivals (6 Dec 2026, off): the share of a component''s above-floor gain kept t days after practice,
+      k(t), read in decay_to through dur_kept; the component forgetting curve''s form'
     read_in:
     - dur_kept (dead)
   DUR_TR_HX:
+    owner: memory-forgetting
+    reason: 'durable-form rivals (6 Dec 2026, off): the share of a component''s above-floor gain kept t days after practice,
+      k(t), read in decay_to through dur_kept; the component forgetting curve''s form'
     read_in:
     - dur_kept (dead)
   WD_CLOCK:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it, through item_lag, item_age
+      and stamp_seen; every other rule stays on the calendar day'
+    channels:
+      _r401_same_day: R401_SD's same-day test reads the review stamp on the clock's calendar day (row 401)
+      fact_update_stability: the fact engine's same-day review stamp reads the clock (row 401)
+      update_stability: item memory's same-day review stamp reads the clock (row 401)
     read_in:
     - _lesson_present (dead)
     - _lesson_targeted
@@ -3515,24 +3572,48 @@ constants:
     - stamp_seen
     - update_stability
   WD_DAY_START:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it: how far an event moves it
+      (judgement, unsourced)'
     read_in:
     - init_wd
     - school_day
   WD_LESSON_S:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it: how far an event moves it
+      (judgement, unsourced)'
     read_in:
     - _lesson_present (dead)
     - _lesson_targeted
     - lessons
   WD_DOMAIN_GAP_S:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it: how far an event moves it
+      (judgement, unsourced)'
     read_in:
     - school_day
   WD_RESTUDY_S:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it: how far an event moves it
+      (judgement, unsourced)'
     read_in:
     - restudy
   WD_GAP_S:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it: how far an event moves it
+      (judgement, unsourced)'
     read_in:
     - attempt
   WD_DAY_MAX:
+    owner: memory-forgetting
+    reason: 'row 401 (D0012, release base): the per-learner seconds clock wd_t, which memory-forgetting''s card lists as
+      its switch (design note 2.2); the clock moves with no draw and only item memory reads it: how far an event moves it
+      (judgement, unsourced)'
     read_in:
     - _lesson_present (dead)
     - _lesson_targeted
@@ -3541,94 +3622,192 @@ constants:
     - restudy
     - school_day
   WD_SHORT:
+    owner: memory-forgetting
+    reason: 'row 401''s short item trace (off), which memory-forgetting''s card lists as its switch (design note 2.4): WD_S_AMP
+      e^(-lag_s / WD_S_TAU) at the item, read through item_short'
+    channels:
+      fact_recall_p: the fact engine's recall adds the short trace (row 401, off)
     read_in:
     - attempt
     - build (dead)
     - fact_recall_p
   WD_S_AMP:
+    owner: memory-forgetting
+    reason: 'row 401''s short item trace (off), which memory-forgetting''s card lists as its switch (design note 2.4): WD_S_AMP
+      e^(-lag_s / WD_S_TAU) at the item, read through item_short'
+    channels:
+      fact_recall_p: the fact engine's recall adds the short trace (row 401, off)
     read_in:
     - item_short (dead)
   WD_S_TAU:
+    owner: memory-forgetting
+    reason: 'row 401''s short item trace (off), which memory-forgetting''s card lists as its switch (design note 2.4): WD_S_AMP
+      e^(-lag_s / WD_S_TAU) at the item, read through item_short'
+    channels:
+      fact_recall_p: the fact engine's recall adds the short trace (row 401, off)
     read_in:
     - item_short (dead)
   WD_SLEEP:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep re-split of item memory''s day-scale ages (off), which memory-forgetting''s card lists as
+      its switch: no decay asleep and a slower waking rate after a night (Payne et al. 2012), read through _wd_sleep_age'
     read_in:
     - build
     - item_age
     - item_lag
     - new_cycle
   WD_SL_KAPPA:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep re-split of item memory''s day-scale ages (off), which memory-forgetting''s card lists as
+      its switch: no decay asleep and a slower waking rate after a night (Payne et al. 2012), read through _wd_sleep_age'
     read_in:
     - _wd_sleep_age (dead)
   WD_SL_KEEP:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep re-split of item memory''s day-scale ages (off), which memory-forgetting''s card lists as
+      its switch: no decay asleep and a slower waking rate after a night (Payne et al. 2012), read through _wd_sleep_age'
     read_in:
     - _wd_sleep_age (dead)
   WD_SL_REF_S:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep re-split of item memory''s day-scale ages (off), which memory-forgetting''s card lists as
+      its switch: no decay asleep and a slower waking rate after a night (Payne et al. 2012), read through _wd_sleep_age'
     read_in:
     - _wd_sleep_age (dead)
   WD_SL_WAKE_S:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
     read_in:
     - init_sleep
   WD_SL_WAKE_SD_S:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
     read_in:
     - init_sleep
   WD_SL_BED_AGES:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
     read_in:
     - _sleep_window
   WD_SL_BED_S:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
     read_in:
     - _sleep_window
   WD_SL_BED_SD_S:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
     read_in:
     - init_sleep
   WD_SL_BED_CLIP:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
     read_in:
     - _sleep_window
   WD_SL_WAKE_CLIP:
+    owner: memory-forgetting
+    reason: 'row 401''s sleep window: each learner''s waking and bed times (Snell et al. 2007; Olds et al. 2010), drawn
+      in init_sleep; they exist only for the sleep terms of the clock''s item-memory reading (WD_SLEEP, and R401_CS''s bedtime)'
     read_in:
     - init_sleep
   R401_CS:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; the switch'
     read_in:
     - build
     - fact_recall_p
     - fact_update_stability
     - new_cycle
   R401_T:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
     read_in:
     - r401_parts
   R401_SIGMA:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
     read_in:
     - r401_parts
   R401_RHO:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
     read_in:
     - r401_parts
   R401_TS:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
     read_in:
     - r401_parts
   R401_IOTA:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
     read_in:
     - r401_parts
   R401_U:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
     read_in:
     - r401_parts
   R401_TAU:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
     read_in:
     - _r401_E
   R401_BRANCH:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
     read_in:
     - build
     - fact_update_stability
     - r401_parts
   R401_SIGMA_R:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
     read_in:
     - r401_parts (dead)
   R401_RHO_R:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
     read_in:
     - r401_parts (dead)
   R401_TS_R:
+    owner: item-memory
+    reason: 'row 401''s sleep form of item memory (C3-ND, D0012, release base): the fact engine''s fast term is a labile
+      part that moves to a stabilised part at bedtime (r401_parts), so it parametrises item-memory''s fast trace; its decay,
+      transfer and branch settings'
     read_in:
     - r401_parts (dead)
   R401_SD:
+    owner: item-memory
+    reason: 'row 401''s same-day rule (D0021, D0025): FSRS-6''s same-day stability for a success on an item reviewed that
+      day; item-memory''s card lists them'
     read_in:
     - _r401_same_day
     - build
@@ -3636,24 +3815,39 @@ constants:
     - new_cycle
     - update_stability
   R401_SD_W17:
+    owner: item-memory
+    reason: 'row 401''s same-day rule (D0021, D0025): FSRS-6''s same-day stability for a success on an item reviewed that
+      day; item-memory''s card lists them'
     read_in:
     - _r401_sd
     - _r401_sdf
   R401_SD_W18:
+    owner: item-memory
+    reason: 'row 401''s same-day rule (D0021, D0025): FSRS-6''s same-day stability for a success on an item reviewed that
+      day; item-memory''s card lists them'
     read_in:
     - _r401_sd
     - _r401_sdf
   R401_SD_W19:
+    owner: item-memory
+    reason: 'row 401''s same-day rule (D0021, D0025): FSRS-6''s same-day stability for a success on an item reviewed that
+      day; item-memory''s card lists them'
     read_in:
     - _r401_sd
     - _r401_sdf
   R401_SDF:
+    owner: item-memory
+    reason: 'row 401''s same-day rule for a failed review (D0029): FSRS-6''s same-day stability after a graded failure;
+      the companion of R401_SD in item memory''s stability'
     read_in:
     - _r401_sdf
     - build
     - fact_update_stability
     - update_stability
   R401_SDF_SMIN:
+    owner: item-memory
+    reason: 'row 401''s same-day rule for a failed review (D0029): FSRS-6''s same-day stability after a graded failure;
+      the companion of R401_SD in item memory''s stability'
     read_in:
     - _r401_sdf
   ENG_EPISODE:
@@ -3748,28 +3942,52 @@ constants:
     - build
     - lessons
   FACT_FIX:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
     read_in:
     - fact_recall_p
     - fact_update_stability
   FACT_S_STUDY:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
     read_in:
     - fact_update_stability
   FACT_SD:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
     read_in:
     - fact_u
   FACT_FIX_GROWTH:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
     read_in:
     - fact_update_stability
   FACT_G_S_STUDY:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
     read_in:
     - fact_update_stability
   FACT_G_STAB:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
     read_in:
     - fact_update_stability
   FACT_G_STUDY_FRAC:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
     read_in:
     - fact_update_stability
   FACT_FIX_SHOWN:
+    owner: item-memory
+    reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
+      separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
     read_in:
     - fact_update_stability
   ELIM_NO_CORRECT:
@@ -3779,17 +3997,29 @@ constants:
     read_in:
     - rich_score
   G9_TT:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s two-trace rivals (off): a durable trace beside M1''s labile one (CHAIN, SPLIT); the component
+      memory''s labile-to-durable split, as G9 and G9_M1_* are memory-forgetting''s'
     read_in:
     - _check_memory_config
     - _g9_add
     - _g9_decay
   G9_TT_MU:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s two-trace rivals (off): a durable trace beside M1''s labile one (CHAIN, SPLIT); the component
+      memory''s labile-to-durable split, as G9 and G9_M1_* are memory-forgetting''s'
     read_in:
     - _g9_tt_chain (dead)
   G9_TT_RHO:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s two-trace rivals (off): a durable trace beside M1''s labile one (CHAIN, SPLIT); the component
+      memory''s labile-to-durable split, as G9 and G9_M1_* are memory-forgetting''s'
     read_in:
     - _g9_add
   G9_DL:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s degree-of-learning floor (C6, permastore; off): a permanent share of a component''s gain after
+      distributed sessions, read by the G9 functions and decay_to'
     read_in:
     - _check_memory_config
     - _g9_add
@@ -3799,12 +4029,21 @@ constants:
     - _g9_tt_chain (dead)
     - decay_to
   G9_DL_PHI:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s degree-of-learning floor (C6, permastore; off): a permanent share of a component''s gain after
+      distributed sessions, read by the G9 functions and decay_to'
     read_in:
     - _g9_dl_floor
   G9_DL_GAP:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s degree-of-learning floor (C6, permastore; off): a permanent share of a component''s gain after
+      distributed sessions, read by the G9 functions and decay_to'
     read_in:
     - _g9_dl_mark (dead)
   G9_CONS:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s consolidation rules (off): labile-to-durable transfer on M1 (sleep, retrieval, degree of learning,
+      CHAINC)'
     read_in:
     - _check_memory_config
     - _g9_add
@@ -3813,6 +4052,9 @@ constants:
     - _g9_event
     - _g9_init
   G9_CONS_K:
+    owner: memory-forgetting
+    reason: 'G9 form 5''s consolidation rules (off): labile-to-durable transfer on M1 (sleep, retrieval, degree of learning,
+      CHAINC)'
     read_in:
     - _g9_cons_dol_mark (dead)
     - _g9_cons_fall (dead)
