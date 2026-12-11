@@ -652,6 +652,13 @@
    "from": "68c3aaf4120f2a78a20e0d15b79f8ae5d518f498790a6b0b28228f11fef13f16",
    "to": "ec367ab48b7b766353340e23137de5beb94d9ec12679cbe13c75c4c6ace1073b",
    "reason": "HELP_DAY, a branch added behind a switch that is off by default: off, the day's end is helpless *= HELP_DECAY exactly as specified (checks/test_help_day.py I1; byte-identical runs); the spec assumes HELP_DAY 0"
+  },
+  {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "4812d49bf61de49b889d1a400f97a510b49d3aa1b69123f6947c95cb3ab8d45e",
+   "to": "a80b9683cbaa45a9943091b3eed54f4492230d82a3ddf52e2c3e474931fd0293",
+   "reason": "spare_general, a branch added behind an option that is off by default (None reads m.meta, absent: False): off, every line the spec covers runs as before and the outputs are byte-identical (checks/test_e3_spare_general.py OFF); the spec assumes spare_general off"
   }
  ]
 }

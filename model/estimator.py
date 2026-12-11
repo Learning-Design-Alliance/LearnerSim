@@ -472,7 +472,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
 
 # ---------------------------------------------------------------- E3 family: the filter and its sites
 
-def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine="own", re=None):
+def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine="own", re=None, spare_general=None):
     """The coupled filter (dense prior, one factor) on the attempts: per attempt the predictive P, m, v; the history
     of every (learner, component) evidence after each update (for claim-time posteriors); the clipped-site count.
 
@@ -484,9 +484,17 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
 
     re: the learner and day random effects (E3-A12+RE; see RE_ARMS and re_claim), a dict {mode, su2, sw2, rho, qu}, or
     None to read m.meta.get("re"). None there too (the default) runs E3 unchanged: no line of the default path reads
-    it. With it, out["re"] carries the random effects' state after each answer and the answers' log predictive."""
+    it. With it, out["re"] carries the random effects' state after each answer and the answers' log predictive.
+
+    spare_general (option, off by default; None reads m.meta.get("spare_general", False)): the forecast reads the
+    general factor's posterior (mg, vg) from a second evidence store that receives the same sites but never decays,
+    and each component's own part from the decayed store as before. So forgetting reaches only the component-specific
+    part of the learner's state, not the shared factor (the e3-decay-rivals study's SPARE arm). The sites, the history
+    and every claim read the decayed store, as without it. With no time elapsed both stores are equal and the outputs
+    are E3's bit for bit; off, no line of the default path changes (checks/test_e3_spare_general.py)."""
     pr = m.prior if prior is None else prior
     decay_read = m.meta.get("decay_read", False) if decay_read is None else decay_read
+    spare_general = bool(m.meta.get("spare_general", False) if spare_general is None else spare_general)
     a, b, c, d, beta = m.items()
     K = m.K
     if engine != "own":
@@ -495,6 +503,8 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     nl = at.nl
     q, sv = np.zeros((nl, K)), np.zeros((nl, K))
     tl = np.full((nl, K), np.nan)
+    if spare_general:
+        qG, sG = np.zeros((nl, K)), np.zeros((nl, K))     # the general factor's store: same sites, never decayed
     Pout, mout, vout, Jout = np.empty(at.n), np.empty(at.n), np.empty(at.n), np.empty(at.n)
     smax = at.S.shape[1]
     hq, hs = np.zeros((at.n, smax)), np.zeros((at.n, smax))
@@ -526,9 +536,10 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         qL, sL = q[l], sv[l]
         if decay_read:
             qL, sL = qL * rr_all, sL * rr_all
-        den = 1 + D[None, :] * qL
-        phi = qL / den
-        psi = (sL - mu[None, :] * qL) / den
+        qF, sF = (qG[l], sG[l]) if spare_general else (qL, sL)
+        den = 1 + D[None, :] * qF
+        phi = qF / den
+        psi = (sF - mu[None, :] * qF) / den
         A = 1 + (phi * W * W).sum(1)
         mg, vg = (psi * W).sum(1) / A, 1 / A
         rows = np.arange(len(idx))[:, None]
@@ -574,6 +585,10 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         r_, c_ = np.nonzero(M)
         q[l[r_], Sc[r_, c_]] = qn[r_, c_]
         sv[l[r_], Sc[r_, c_]] = sn[r_, c_]
+        if spare_general:
+            qGk, sGk = qF[rows, Sc], sF[rows, Sc]
+            qG[l[r_], Sc[r_, c_]] = ((qGk + (Js / nS)[:, None]) * Mf)[r_, c_]
+            sG[l[r_], Sc[r_, c_]] = ((sGk + ((Js[:, None] * mk + gs[:, None]) / nS[:, None])) * Mf)[r_, c_]
         tl[l[r_], Sc[r_, c_]] = t[r_]
         hq[idx[r_], c_], hs[idx[r_], c_] = qn[r_, c_], sn[r_, c_]
         if fst is not None:
@@ -592,6 +607,8 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         hist[f_] = v_[fl["a"], fl["slot"]][oo]
     out = {"P": Pout, "m": mout, "v": vout, "J": Jout, "hist": hist, "clipped": int((Jout < 1e-9).sum()),
            "decay_read": bool(decay_read)}
+    if spare_general:
+        out["spare_general"] = True
     if gp is not None:
         out["h"], out["gap_days"] = hout, gout
     if rec is not None:

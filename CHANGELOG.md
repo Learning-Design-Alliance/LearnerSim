@@ -5,6 +5,14 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **Patch: E3's forecast can spare the general factor from forgetting, off** (`run_filter(spare_general=True)` or
+  `m.meta["spare_general"]`, default off). On, the forecast reads the general factor's posterior from a second evidence
+  store that receives the same sites but never decays, and each component's own part from the decayed store, so
+  forgetting reaches only the component-specific part of the learner's state. Sites, history and claims read the
+  decayed store as before. Built for a decay-rivals study (its SPARE arm). Off, every
+  output is byte-identical; with no time elapsed, or with forgetting "none", on equals off bit for bit
+  (`checks/test_e3_spare_general.py`). No default, band or target moves.
+
 - **Patch: helplessness lasts its school day, off** (`HELP_DAY`, default 0). Off (the release), learned helplessness
   decays by `HELP_DECAY` (.7) a school day with no bound, so on solvable practice its per-learner spread grows like a
   random walk in the number of ability-attributed failures and lowers the mean accuracy of any later topic in the
