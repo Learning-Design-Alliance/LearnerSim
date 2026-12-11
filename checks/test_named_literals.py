@@ -54,11 +54,20 @@ def check_source():
     marks = {m["function"]: m for m in spec["unchanged"] if "#474" in m.get("reason", "")}
     src = CSD.function_sources(MODEL / "world.py")
     for fn in ("attempt", "attribute"):
+        # a later change recorded in SPEC.json's `unchanged` chain (a branch behind a switch that is off, with its own
+        # identity test) moves the function past #474's hash; the literal check is then of the code #474 left, which
+        # the chain vouches for, and the current source must be the chain's end
+        cur, h = CSD.sha(src[fn]), marks[fn]["to"]
+        later = {m["from"]: m["to"] for m in spec["unchanged"] if m["function"] == fn and "#474" not in m.get("reason", "")}
+        while h != cur and h in later:
+            h = later[h]
+        assert h == cur, f"{fn}: changed since the #474 record, and no later unchanged record carries it"
+        if cur != marks[fn]["to"]:
+            continue
         old = src[fn]
         for name, lit in LIT.items():
             old = re.sub(rf"\b{name}\b", lit, old)
         assert CSD.sha(old) == marks[fn]["from"], f"{fn}: with the literals put back it is not the code before #474"
-        assert CSD.sha(src[fn]) == marks[fn]["to"], f"{fn}: changed since the #474 record"
 
 
 def run(mod, seed, days=8):

@@ -8,6 +8,9 @@ functions:
   age: age-development
   age_precycles: age-development
   anchor_strength: lesson-attachment
+  mn_share: lesson-attachment
+  _mn_rescue: lesson-attachment
+  mn_term: lesson-attachment
   prereq_anchor: lesson-attachment
   prereq_graph: lesson-attachment
   set_prereq_graph: lesson-attachment
@@ -1684,18 +1687,24 @@ constants:
     owner: lesson-attachment
     read_in:
     - _lesson_targeted
+    - _mn_rescue (dead)
     - lessons
+    - mn_share (dead)
   ENC_K:
     owner: lesson-attachment
     read_in:
     - _lesson_targeted
+    - _mn_rescue (dead)
     - lessons
+    - mn_share (dead)
   ENC_MID:
     owner: lesson-attachment
     read_in:
     - _lesson_present (dead)
     - _lesson_targeted
+    - _mn_rescue (dead)
     - lessons
+    - mn_share (dead)
   G_UNANCHORED:
     owner: lesson-attachment
     read_in:
@@ -2256,11 +2265,38 @@ constants:
     path: attribution->effort
     read_in:
     - school_day
+  MNEMONIC:
+    owner: lesson-attachment
+    path: lesson->item trace
+    reason: 'a provided mnemonic as a constructed anchor (MNEMONIC, off; the mnemonics candidate): not fitted, no band;
+      byte-identical off (checks/test_mnemonic_identity.py)'
+    read_in:
+    - _lesson_targeted
+    - attempt
+    - lessons
+  MN_A:
+    owner: lesson-attachment
+    path: lesson->item trace
+    reason: 'MNEMONIC (off): the constructed anchor added to A in the rescue chance; placeholder until calibration'
+    read_in:
+    - mn_share (dead)
+  MN_C:
+    owner: lesson-attachment
+    path: lesson->item trace
+    reason: 'MNEMONIC (off): the trace''s logit weight; placeholder until calibration (fixed there by a saturation rule)'
+    read_in:
+    - _mn_rescue (dead)
+  MN_HALF:
+    owner: lesson-attachment
+    path: lesson->item trace
+    reason: 'MNEMONIC (off): the trace''s half-life in days; placeholder until calibration'
+    read_in:
+    - mn_term (dead)
   HELP_DAY:
     owner: attribution-persistence
     path: attribution->effort
-    reason: 'helplessness lasts its school day (HELP_DAY, off; the order-baseline study): judgement,
-      not fitted, no band; byte-identical off (checks/test_help_day.py)'
+    reason: 'helplessness lasts its school day (HELP_DAY, off; the order-baseline study): judgement, not fitted, no band;
+      byte-identical off (checks/test_help_day.py)'
     read_in:
     - school_day
   Q0:
