@@ -65,7 +65,9 @@ pull request #426 (4 Dec 2026), in the mastery-claim set-up: 600 evaluation lear
 components in a chain, each taught for 45 days in order, claim days 30 to 180; N chosen from {1, 15, 30, 45, 60,
 90} by likelihood. Read once on fresh worlds, it held P4 on unannounced truth at tolerance .05 on first crossings, on
 the first crossings with a taught neighbour and on a fixed-day read, where E3's claim read as unannounced
-over-promised. It is conservative and narrow: few taught-neighbour claims, nearly all on the component being taught.
+over-promised. That read used N = 1, picked from fits that had not converged; refitted from several starts with a
+convergence check, every N converges and the likelihood picks N = 45, the fit below (11 Dec 2026; D0075's note). On
+the same read worlds, re-computed (not a new reading), N = 45 also holds P4, with slightly fewer claims. It is conservative and narrow: few taught-neighbour claims, nearly all on the component being taught.
 Its coefficients hold for domains shaped like the fit's (at most two in-domain neighbours, nb in {0, 1, 2});
 lapse_features refuses nb > 2. A different curriculum or cohort is a new fit, and P4 is to be checked there.
 
@@ -100,10 +102,10 @@ REVIEW_BAND = 1e-12
 # LAPSE-RLC as fitted (claim-lapse-recency; see the docstring). theta follows FEATURES.
 FEATURES = ("one", "nb2", "NEW", "OLD", "LI", "CI", "lnu", "lnn")
 LAPSE_RLC = {
-    "N": 1,
-    "theta": (-2.6256848105741515, 1.394663890109629, 0.015127471569965766, 0.31203582797305085,
-              -0.8941737392528338, 6.398378025309054, -0.5438960603423263, -0.2742357245766619),
-    "sigma": 0.5664042476873026,
+    "N": 45,
+    "theta": (-2.623819263007303, 1.3617780074288004, 0.009311053724602756, -0.610241935729853,
+              -0.8870724272281741, 6.266103409234998, -0.2996862636796487, -0.25153585466864475),
+    "sigma": 0.561109192991214,
     "m_learner": 10.0,
     "m_component": 30.0,
     "nodes": 100,
