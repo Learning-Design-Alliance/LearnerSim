@@ -147,6 +147,17 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_g9_m1_fb.py
+      - name: "The mnemonic switch (MNEMONIC), off byte-identical to the code before it (checks/test_mnemonic_identity.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the pre-switch code is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_mnemonic_identity.py
+      - name: "The mnemonic switch's invariants as property tests (checks/test_mnemonic.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_mnemonic.py
       - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
         run: python3 checks/test_disc_v2_sealing.py
   contributor-checks:

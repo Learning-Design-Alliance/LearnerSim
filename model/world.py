@@ -736,6 +736,21 @@ R407_NEW = 0
 RT_BASE, RT_PER_ELEM, RT_CHUNK, RT_SPEED, RT_SD, RT_HINT = 4.0, 3.0, 3.0, 40.0, 0.3, 15.0
 MIS_PER_DOMAIN, MIS_PREV, TRAP_SHARE, MIS_K, MIS_GROW, MIS_CORRECT, MIS_FLOOR = 3, 0.7, 0.4, 4.0, 0.15, 0.15, 0.3
 ENC_FLOOR, ENC_K, ENC_MID, G_UNANCHORED, ACT_DAYS, BETA_LAMBDA = 0.3, 8.0, 0.3, 1 / 8, 10.0, 1.0
+# A provided mnemonic as a constructed anchor for lesson attachment (MNEMONIC; the mnemonics candidate of the
+# new-mechanism process). NOT FITTED, NOT REGISTERED, off by default and byte-identical off
+# (checks/test_mnemonic_identity.py; its invariants as property tests in checks/test_mnemonic.py). On, a lesson on a
+# component whose mnemonic is given (w.mn_given[i, k], a boolean array a design sets; absent, nothing happens) and that
+# the encoding draw left unencoded rescues each covered item (the component's practice pool) with chance
+# (gate(A + MN_A) - gate(A)) / (1 - gate(A)), drawn from the mnemonic's own stream (the main stream is untouched), so
+# the expected share rescued is mn_share(A). A rescued (learner, item) carries an item-locus trace
+# MN_C (1 + t / MN_HALF)^-1 in attempt()'s logit beside item memory, t the days since it was written or last retrieved
+# with success. It is not a node of the knowledge map: theta, half, the hybrid draw and later anchors are unchanged by
+# the lesson; a success through it earns the ordinary practice gain, so it transfers only through practice. MN_A, MN_C
+# and MN_HALF are placeholders until calibration on Atkinson & Raugh (1975) Tables 2 and 4 under their study-test
+# schedule, in the accuracy gap at a control matched to theirs; MN_C is then fixed by rule (the smallest value within
+# .005 of saturation at 1 day), since it is not identified apart from MN_HALF once the trace saturates the response.
+MNEMONIC = 0
+MN_A, MN_C, MN_HALF = 1.0, 4.0, 62.0
 # A prerequisite order for the lesson's encoding gate (PREREQ_GATE; the methods review of a prerequisite order put P1r
 # and P2 to test first, with P1 and the release as rivals; directed coupling is the first rival to the symmetric M). NOT
 # FITTED, NOT REGISTERED, off by default and byte-identical off (checks/test_prereq_gate.py). Off (0, P0, the release):
@@ -2608,7 +2623,11 @@ def lessons(w: World, idx=None, ks=None):
         if away.any():
             for i in np.flatnonzero(away):
                 w.makeup[i].append(tuple(ks))
+            if MNEMONIC:  # the present only; the absent are rescued, if at all, at their makeup lesson
+                _mn_rescue(w, np.flatnonzero(~away), ks, A[~away], encoded[~away])
             return _lesson_present(w, np.flatnonzero(~away), ks, A, gain, hybrid, mu)
+    if MNEMONIC:
+        _mn_rescue(w, every, ks, A, encoded)
     for c, k in enumerate(ks):
         h = every[hybrid[:, c]]
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
@@ -2657,6 +2676,8 @@ def _lesson_targeted(w: World, idx, ks):
     gain = np.where(encoded, gain, G_UNANCHORED * gain)
     mu = np.column_stack([mis_get(w, idx, k, 0) for k in ks])
     hybrid = (mu > A) & (w.rng.random(A.shape) < 1 / (1 + np.exp(-6 * (mu - A))))
+    if MNEMONIC:
+        _mn_rescue(w, idx, ks, A, encoded)
     for c, k in enumerate(ks):
         h = idx[hybrid[:, c]]
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
@@ -2669,6 +2690,44 @@ def _lesson_targeted(w: World, idx, ks):
     w.fam[ix] += FAM_LESSON * (1 - w.fam[ix])
     w.fam_peak[ix] = np.maximum(w.fam_peak[ix], w.fam[ix])
     w.span[ix] += SPAN_CASE * (1 - w.span[ix])
+
+
+def mn_share(A):
+    """MNEMONIC: the expected share of lessons the mnemonic rescues at anchor A, gate(A + MN_A) - gate(A) (a share of all
+    lessons, in [0, 1 - ENC_FLOOR])."""
+    def gate(a):
+        return ENC_FLOOR + (1 - ENC_FLOOR) / (1 + np.exp(-ENC_K * (a - ENC_MID)))
+    return gate(A + MN_A) - gate(A)
+
+
+def _mn_rescue(w: World, rows, ks, A, encoded):
+    """MNEMONIC: for learners rows (A and encoded are their rows, one column per component of ks), each covered item of a
+    component whose mnemonic is given, on a lesson the draw left unencoded, is rescued with chance
+    mn_share(A) / (1 - gate(A)) from the mnemonic's own stream; a rescued cell's trace is set to MN_C, written today."""
+    given = getattr(w, "mn_given", None)
+    if given is None or len(rows) == 0:
+        return
+    if getattr(w, "mn_s", None) is None:
+        w.mn_s = np.zeros(w.stab.shape)
+        w.mn_t = np.zeros(w.stab.shape)
+        w.mn_rng = np.random.default_rng([int(w.seed), 6601])
+    rows = np.asarray(rows)
+    cal = calendar(w.day)
+    g = ENC_FLOOR + (1 - ENC_FLOOR) / (1 + np.exp(-ENC_K * (A - ENC_MID)))
+    r = mn_share(A) / np.maximum(1 - g, 1e-12)
+    for c, k in enumerate(ks):
+        items = w.practice_items[k, :w.practice_n[k]]
+        u = w.mn_rng.random((len(rows), len(items)))
+        m = (given[rows, k] & ~encoded[:, c])[:, None] & (u < r[:, c][:, None])
+        ii, jj = np.nonzero(m)
+        w.mn_s[rows[ii], items[jj]] = MN_C
+        w.mn_t[rows[ii], items[jj]] = cal
+
+
+def mn_term(w: World, idx, item, cal):
+    """MNEMONIC: the trace's logit term for learners idx on items item, MN_C (1 + t / MN_HALF)^-1 where written, else 0."""
+    s = w.mn_s[idx, item]
+    return np.where(s > 0, s / (1 + np.maximum(cal - w.mn_t[idx, item], 0) / MN_HALF), 0.0)
 
 
 def anchor_strength(w: World, ks, L, organiser=False):
@@ -3091,6 +3150,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     mem = MEM_FAST * np.exp(-lag / MEM_FAST_DAYS) + MEM_DUR * R
     if WD_SHORT:  # row 401: the short item trace
         mem = mem + item_short(w, idx, item, cal)
+    if MNEMONIC and getattr(w, "mn_s", None) is not None:  # the mnemonic's item-locus trace
+        mem = mem + mn_term(w, idx, item, cal)
     if tau is None:
         tau = effort(w, idx, d)
     if R188_MOT:  # rows 55/188 follow-up H4-MOT: guidance on what is known lowers effort, on what is not raises it
@@ -3516,6 +3577,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         w.wd_t[idx] = np.minimum(w.wd_t[idx] + rt + WD_GAP_S, WD_DAY_MAX)
     w.week_correct[idx, d] += y
     w.week_n[idx, d] += 1
+    if MNEMONIC and learn and getattr(w, "mn_s", None) is not None:  # a link retrieved with success is practised
+        hit = np.asarray(y, bool) & (w.mn_s[idx, item] > 0)
+        w.mn_t[idx[hit], item[hit]] = cal
     return y
 
 

@@ -940,6 +940,13 @@
    "from": "6c9a414f1b67e0b1d662e8b305136a969bfc96ebb56afcd0371ee826746e7a29",
    "to": "410b9f8d71758347ff534f08d84a24b88da832d0eaf7526cedfbc583fe4de564",
    "reason": "G9_M1_FB, a branch added behind a switch that is off by default: off, the stability update is the specified one and every output is byte-identical (checks/test_g9_m1_fb.py I1); the spec assumes G9_M1_FB 0"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "92b2523c7c4fca010ec4280437292586bbb79e26f364f8583a8f2c741e25273b",
+   "to": "4994dce59a78fba073a14d54c5f5e886cc50e9a763066079426ac67f5ab3ac38",
+   "reason": "MNEMONIC, branches added behind a switch that is off by default (the item-locus trace read beside item memory, and its clock reset on a success): off, every line the spec covers runs as before and the outputs are byte-identical (checks/test_mnemonic_identity.py); the spec assumes MNEMONIC 0"
   }
  ]
 }
