@@ -521,6 +521,25 @@ import LearnerSimSpec
 #print axioms LearnerSimSpec.E3.mk_one
 #print axioms LearnerSimSpec.E3.predictive_mean_decay_one
 #print axioms LearnerSimSpec.E3.predictive_mean_decay_le
+-- LearnerSimSpec.DecayGap: a constant log gap across delays means equal decay rates (memory and forgetting)
+#print axioms LearnerSimSpec.DecayGap.affine_two_iff
+#print axioms LearnerSimSpec.DecayGap.log_expR
+#print axioms LearnerSimSpec.DecayGap.expR_gap
+#print axioms LearnerSimSpec.DecayGap.expR_gap_two_iff
+#print axioms LearnerSimSpec.DecayGap.expR_gap_const_iff
+#print axioms LearnerSimSpec.DecayGap.expR_gap_level
+#print axioms LearnerSimSpec.DecayGap.one_add_div_pos
+#print axioms LearnerSimSpec.DecayGap.log_powR
+#print axioms LearnerSimSpec.DecayGap.log_one_add_div_ne
+#print axioms LearnerSimSpec.DecayGap.powR_gap_two_iff
+#print axioms LearnerSimSpec.DecayGap.powR_gap_level
+#print axioms LearnerSimSpec.DecayGap.hyp_gap_two_iff
+#print axioms LearnerSimSpec.DecayGap.log_ret_at
+#print axioms LearnerSimSpec.DecayGap.log_labile
+#print axioms LearnerSimSpec.DecayGap.labile_gap_two_iff
+#print axioms LearnerSimSpec.DecayGap.labile_gap_level
+#print axioms LearnerSimSpec.DecayGap.compStep_excess
+#print axioms LearnerSimSpec.DecayGap.durable_gap_two_iff
 #print axioms TargetFingerprints3.ld_null_of_flat
 #print axioms TargetFingerprints3.ld_guess_gap
 #print axioms TargetFingerprints3.ld_guess_gap_ne

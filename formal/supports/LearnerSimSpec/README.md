@@ -26,6 +26,7 @@ any definition or proof, so no value, sealed or not, can enter the spec. The cod
 | `Observation.lean` | `model/world.py` `p_of` in `attempt`, `ability`, `known`, `respond`, `fires`, `readout`, `correct_error`; `model/response.py` `observed` | `ability`, `known`, `respond`, `eta`, `q`, `observed`, `fires`, `correctChance`, `misAfter`, `scAfter` |
 | `SchoolDay.lean` | `model/world.py` `school_day`'s call structure, `effort`, `attribute` | `slots`, `domainDay`, `helpless` |
 | `E3.lean` | `model/e3_core.py` `step`; `model/estimator.py` `run_filter` | `kappa`, `Lg`, `P`, `dPdS`, `d2P`, `gO`, `JoRaw`, `vv`, `Jo`, `J`, `g`, `mk`, `vk`, `vg`, `update`, `filterStep` |
+| `DecayGap.lean` | no code of its own: theorems on `Memory.ret` and `Memory.compStep` | `expR`, `powR` (the two decay families the theorems compare) |
 
 `SPEC.json` lists, for each definition, the file, the functions it specifies, the SHA-256 of each function's source
 (all module-level definitions of the name, in file order, so `attempt`'s XFER wrapper is included), the switch
@@ -40,7 +41,7 @@ sitting (`SchoolDay.taus_fixed`, `effort_ignores_outcomes`), helplessness reachi
 one HELP_DECAY (`SchoolDay.helpless_ignores_today`, `helpless_next`), and E3's prediction of an answer read from the
 evidence its previous answer left (`E3.predictive_ignores_gap`).
 
-## What is proved (93 theorems, standard axioms only)
+## What is proved (111 theorems, standard axioms only)
 
 - **Memory.** Ret lies in (0, 1] and never rises with time (`ret_pos`, `ret_le_one`, `ret_antitone`); a fall of ret
   never raises theta and never takes it below `min(theta, theta0)`, and away from the clip moves it by exactly
@@ -54,6 +55,18 @@ evidence its previous answer left (`E3.predictive_ignores_gap`).
   stability (`newS_success_ge`); spacing changes the half-life only on a new day and never past HALF_MAX
   (`space_same_day`, `space_le_max`); after a counted retrieval ret is 1, and `tev` and `last_prac` are the day
   (`practice_ret`).
+- **A constant log gap means equal decay rates** (`DecayGap.lean`, added 11 Dec 2026). Under an exponential law
+  `a exp(-k t)` or a power law `a (1 + t / h)^(-k)`, two learners' log recall differs by the same amount at two distinct
+  delays exactly when their decay rates are equal, and the gap is then the starting-level difference `log (a₁ / a₂)`
+  (`expR_gap_two_iff`, `expR_gap_const_iff`, `expR_gap_level`, `powR_gap_two_iff`, `powR_gap_level`). On the spec's
+  definitions: the labile term `G ret` read a delay after each learner's last event has a constant log gap exactly
+  when the stabilities `S` are equal, and it is then `log (G₁ / G₂)` (`labile_gap_two_iff`, `labile_gap_level`); the
+  durable excess over the floor after `decay_to`'s step from the last practice is `(theta - floor) / (1 + t / half)`
+  (`compStep_excess`), and its log gap is constant exactly when the half-lives are equal (`durable_gap_two_iff`,
+  through `hyp_gap_two_iff`). So a gap that holds from minutes to weeks is a difference in starting level, not in decay
+  rate. These are statements about each forgetting term, not about the answer chance, which reads theta through the
+  observation model. Property tests `test_labile_log_gap` and `test_durable_log_gap` run the same statements on
+  `_g9_m1_ret` and `decay_to`.
 - **The practice gain.** Non-negative (`gain_nonneg`); rising with effort and falling with overload at fixed
   `retrieved` (`gain_mono_tau`, `gain_anti_overload`); the effort bonus falls with the predicted chance and is bounded
   (`effortBonus_anti`, `effortBonus_bounds`); the step never lowers theta, keeps it under the limit when the gain is at
@@ -142,7 +155,9 @@ the switch settings are recorded in `SPEC.json` and checked.
 ## The drift guard (`tools/check_spec_drift.py`, in CI)
 
 It fails when a specified function's source no longer has its recorded hash, a recorded switch default changes, or a
-named function or Lean definition is missing, unless the change is marked unchanged. To change specified code:
+named function or Lean definition is missing, unless the change is marked unchanged. It also fails when a definition
+names a property test that is not a function of the test file or is missing from the file's `TESTS` list, so would
+never run (added 11 Dec 2026; it found `decayTo`'s `test_school_day_calls` named and never written, now written). To change specified code:
 
 - **if the spec changes**: update the Lean definition and its proofs, then the function's hash in `SPEC.json`
   (`python3 tools/check_spec_drift.py --show` prints recorded and current hashes);
@@ -156,6 +171,16 @@ The candidate mechanisms (a tacit stage, poly-motivation, derived parent claims,
 belonging) stay in their files in `LearnerSimSupports` (`TacitPolymotive`, `ParentClaims`, `UncertaintyFaith`,
 `DissonanceBelonging`) until one is adopted into the release base; then it is specified here, in the spec of the
 version that adopts it.
+
+## Toward the spec of version 1.2.0
+
+LearnerSim 1.2.0's release base changes no specified function's behaviour: `model/release_base.py` is unchanged since
+`v1.1.0`, and every change to specified code since the tag is a branch behind a switch or option that is off by default
+(the `unchanged` records in `SPEC.json`; `DUR_FORM` and `G9_CONS` 3 before them, under "Since the tag"). LAPSE-RLC, the
+1.2.0 default claim reader, is in `model/claim_reader.py`, outside the functions this spec covers (E3's claim reader is next scope). So the 1.2.0 spec
+is this one plus `DecayGap.lean`. At the `v1.2.0` tag, in the release pull request: set `spec_version` to 1.2.0 and
+`simulator_commit` to the tag's commit, re-record every hash at that commit (`--show`) with the `unchanged` records kept
+as the history, and change this file's and the Lean headers' version line.
 
 ## Next scope
 
