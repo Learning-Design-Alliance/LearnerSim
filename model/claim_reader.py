@@ -44,7 +44,13 @@ LAPSE-RLC's features (per cell, from data available at the claim: answer counts 
          OLD = 1 when rec > N (being taught is the reference). nb2 = 1 when both in-domain neighbours are taught.
   LI     the learner's lapse index on the claim day, pooled toward the cohort: (E_l - pbar U_l) / (U_l + m_learner),
          E_l the learner's unannounced errors on every component before the claim, U_l their unannounced answers, pbar
-         the cohort's unannounced error rate that day (0 for a learner with no unannounced answer).
+         the cohort's unannounced error rate that day (0 only when the whole cohort has no unannounced answer that
+         day); LI is 0 for a learner with no unannounced answer. Its fitted coefficient is negative (-0.89): with the
+         other inputs fixed, a learner with more unannounced errors than the cohort gets a smaller lapse. LI counts
+         raw errors, so it mostly indexes a weaker learner (lower E3 skill), and the fit uses it in place of a skill
+         term the model lacks. It is not a learner lapse trait: the world's own lapse rises with LI. On the fit's own
+         worlds the term moves few claims, and every claim it adds meets the cut (research programme study
+         claim-lapse-recency, note on LI's sign, 11 Dec 2026).
   CI     the component's confusability index on the claim day, pooled over the cohort's learners on k and its in-domain
          neighbours: (O - X) / (G + m_component), O the unannounced errors, X = sum n_u (1 - f_k(s)) the errors expected
          with no lapse, G = sum n_u max(f_k(s) - phi_k, 0), f_k(s) at each learner's posterior mean.

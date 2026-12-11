@@ -180,7 +180,11 @@ its docstring gives `pbar` as "0 for a learner with no unannounced answer", but 
 is 0 only when the whole cohort has no unannounced answer that day; it is the learner's `LI` that is 0
 (`LI_no_answers`). And the fitted coefficient of `LI` is negative, so a learner with more unannounced errors than the
 cohort is given a smaller lapse and a larger mass (`LI_mono_E` with `mass_raise_neg`); the docstring states no
-direction, so this is not a contradiction, but it is the opposite of the reading the name suggests.
+direction, so this is not a contradiction, but it is the opposite of the reading the name suggests. Both are now
+written in the docstring (11 Dec 2026; the code is unchanged): the research programme traced the sign to `LI` standing
+in for a skill term the model lacks (raw errors index a weaker learner; with the logit of E3's domain score added to the
+fit, `LI`'s coefficient turns positive, as the simulated world's own lapse does), and found that on the fit's worlds the
+term adds few claims, each meeting the cut.
 
 One more property of the code, not a disagreement with an existing theorem: effort's effect on a recalled answer's
 gain is not signed. `gain` rises with `sigmoid(1.5 + tau)`, but `retrieved`'s effort bonus falls with `p`, and `p`
