@@ -5,6 +5,19 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **Spec: the claim readers, E3's claim and LAPSE-RLC** (`formal/supports/LearnerSimSpec/ClaimReader.lean`, spec of
+  version 1.2.0; no code change). Lean definitions of `decide`, `_lapse_tail`, `lapse_mass`, `lapse_features` and
+  `read_claims` with every constant a symbol, and 59 theorems, standard axioms only: bounds (masses, lapses, `LI`), the
+  sign of each input (posterior mean, each design input against its coefficient's sign, the lapse, a learner's and a
+  pair's errors), exactly when a claim is issued, sent to review or withheld, where LAPSE-RLC keeps E3's decision (no
+  taught neighbour), its fixed points (no lapse, a floor at the cut), and the rival pair with E3's claim: LAPSE-RLC's
+  mass is never above E3's, so where it issues E3 issues or reviews. `ClaimQuantile.claim_via_lower_quantile` is
+  restated on the new definitions. Property tests `test_claim_lapse_threshold`, `test_claim_lapse_mass`,
+  `test_claim_lapse_features` and `test_claim_reader_verdicts` run the same statements on the Python; `SPEC.json`
+  hashes the six functions and records `CLAIM_READER`, and the drift guard now also reads `abbrev` and `inductive`
+  definitions. Found and reported, not fixed: the docstring's `pbar` "0 for a learner with no unannounced answer" (it
+  is `LI` that is 0), and `LI`'s fitted coefficient is negative. No default, band or target moves.
+
 - **Spec: a constant log gap across delays means equal decay rates; the drift guard checks named tests**
   (`formal/supports/LearnerSimSpec/DecayGap.lean`, no code change). Proved, standard axioms only: under an exponential
   or a power decay law, two learners' log recall differs by the same amount at two distinct delays exactly when their

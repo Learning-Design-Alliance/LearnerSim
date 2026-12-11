@@ -27,6 +27,7 @@ any definition or proof, so no value, sealed or not, can enter the spec. The cod
 | `SchoolDay.lean` | `model/world.py` `school_day`'s call structure, `effort`, `attribute` | `slots`, `domainDay`, `helpless` |
 | `E3.lean` | `model/e3_core.py` `step`; `model/estimator.py` `run_filter` | `kappa`, `Lg`, `P`, `dPdS`, `d2P`, `gO`, `JoRaw`, `vv`, `Jo`, `J`, `g`, `mk`, `vk`, `vg`, `update`, `filterStep` |
 | `DecayGap.lean` | no code of its own: theorems on `Memory.ret` and `Memory.compStep` | `expR`, `powR` (the two decay families the theorems compare) |
+| `ClaimReader.lean` (1.2.0) | `model/claim_reader.py`: `decide`, `_lapse_tail`, `_nodes`, `lapse_mass`, `lapse_features`, `read_claims`; the switch `CLAIM_READER` | `mass`, `tail`, `margin`, `bandVerdict`, `never`, `e3Verdict`, `cutAdj`, `lapseScore`, `eta`, `node`, `lapseMass`, `lapseVerdict`, `verdict`, `nb2`, `isNew`, `isOld`, `pbar`, `LI`, `CI`, `features` |
 
 `SPEC.json` lists, for each definition, the file, the functions it specifies, the SHA-256 of each function's source
 (all module-level definitions of the name, in file order, so `attempt`'s XFER wrapper is included), the switch
@@ -41,7 +42,7 @@ sitting (`SchoolDay.taus_fixed`, `effort_ignores_outcomes`), helplessness reachi
 one HELP_DECAY (`SchoolDay.helpless_ignores_today`, `helpless_next`), and E3's prediction of an answer read from the
 evidence its previous answer left (`E3.predictive_ignores_gap`).
 
-## What is proved (111 theorems, standard axioms only)
+## What is proved (170 theorems, standard axioms only)
 
 - **Memory.** Ret lies in (0, 1] and never rises with time (`ret_pos`, `ret_le_one`, `ret_antitone`); a fall of ret
   never raises theta and never takes it below `min(theta, theta0)`, and away from the clip moves it by exactly
@@ -89,6 +90,36 @@ evidence its previous answer left (`E3.predictive_ignores_gap`).
   unchanged at zero gap (`predictive_mean_decay_one`) and never raises it when the evidence sits at or above the prior
   mean (`predictive_mean_decay_le`).
 
+- **The claim readers** (`ClaimReader.lean`, added 11 Dec 2026 for version 1.2.0, whose default reader is LAPSE-RLC,
+  D0075). The domain curve and the normal survival function are parameters, with the order hypotheses each theorem
+  states; every constant (the cut, `τ`, the review band, `N`, `θ`, `σ`, `m_learner`, `m_component`) is a symbol.
+  *E3's claim* (`decide`): its mass is a probability, never falls with the posterior mean and never rises with the
+  crossing (`mass_mem`, `mass_mono_s`, `mass_anti_r`, `tail_anti`); the margin rule at the lower quantile is the mass
+  rule (`e3_mass_iff_quantile`, which is `ClaimQuantile.claim_via_lower_quantile` on these definitions), so outside the
+  review band an issued claim has mass at least `τ` and a withheld one below it (`e3_issue_mass`); no answer, no claim
+  (`e3_ineligible`); a cut at or below the floor issues and a cut the curve never reaches does not (`e3_certain`,
+  `e3_never`). *LAPSE-RLC*: each node's threshold `(c - p fl) / (1 - p)` is exact, `D = (1 - p) f + p fl ≥ c` exactly
+  when `f` reaches it (`lapse_event_iff`), and `D` lies between the floor and `f` (`lapseScore_between`); the threshold
+  is the cut with no lapse or a floor at the cut, and otherwise rises with the lapse above the cut (`cutAdj_zero`,
+  `cutAdj_floor`, `cutAdj_mono`, `cutAdj_ge`, `cutAdj_gt`); every lapse lies in (0, 1) (`node_pos`, `node_lt_one`);
+  the mass is a probability, never falls with the posterior mean, never rises with the linear predictor, and raising one
+  input moves it against the sign of that input's coefficient (`lapseMass_mem`, `lapseMass_mono_s`,
+  `lapseMass_anti_eta`, `mass_raise_pos`, `mass_raise_neg`). The features: `NEW` and `OLD` never both on and both off
+  while the component is taught (`isNew_add_isOld`, `taught_reference`); `|LI| ≤ U / (U + m_learner) < 1`, LI never
+  falls with the learner's errors and is zero at the cohort's rate or with no answers (`LI_bounds`, `LI_mono_E`,
+  `LI_zero`, `LI_no_answers`); CI never falls with the pair's errors and is zero with no excess errors (`CI_mono_O`,
+  `CI_zero`). The decision: on a cell with no taught neighbour it is E3's (`lapse_nb0`); otherwise issue, review and
+  withhold are exactly the band rule on `mass - τ` for a cell with an answer (`lapse_issue_iff`, `lapse_review_iff`,
+  `lapse_is_mass_rule`), and no reader issues without an answer (`verdict_ineligible`); the default is LAPSE-RLC, an
+  unannounced claim (`default_unannounced`). **The rival pair with E3's claim**, the reader it replaced: LAPSE-RLC's mass
+  is at most E3's at the same posterior (`lapseMass_le_e3`), strictly where the floor is below the cut and the tail
+  falls past it (`lapseMass_lt_e3`), and equal when the floor is the cut (`lapseMass_floor`); so where LAPSE-RLC issues
+  a claim with a taught neighbour E3 issues it or sends it to review, never withholds it (`rival_lapse_issue_e3`), and
+  they differ only where E3 issues and LAPSE-RLC reviews or withholds. Nothing here is about calibration (P4): which
+  reader is calibrated on unannounced truth is a question for studies. Property tests `test_claim_lapse_threshold`,
+  `test_claim_lapse_mass`, `test_claim_lapse_features` and `test_claim_reader_verdicts` run the same statements on
+  `_lapse_tail`, `lapse_mass` (with the fitted `θ` and `σ`), `lapse_features` and `read_claims`.
+
 ## The existing `formal/supports` theorems, restated
 
 Restated against the spec's definitions (the old statements are kept unchanged):
@@ -107,7 +138,10 @@ Not restated: results about switches that are off on the 1.1.0 base (`MemoryM1.c
 `consKept_mono_K` for G9_CONS; `r30Half` for R30_RET_HALF; `gapDrop` and its results for GAP_DROP), the lesson
 half-life (`lessonHalf`: lessons are outside the first scope), results stated on closed forms or small models rather
 than on code (`MemoryM1.after_*`, `MemoryReach`'s regions, the rival files), and the claim-curve results
-(`DomainMonotone`, `ReviewBand`), which concern E3's claim reader, outside this scope.
+(`DomainMonotone`, `ReviewBand`), which concern E3's claim curve (`DomainMonotone` gives the increasing curve
+`ClaimReader`'s theorems take as a hypothesis; `ReviewBand` bounds the crossing's numerical error, not modelled there).
+`ClaimQuantile.claim_via_lower_quantile` is restated as `ClaimReader.e3_mass_iff_quantile`, and P3 of
+`ScopedMasteryClaim` as `e3_issue_mass` (E3) and `lapse_is_mass_rule` (LAPSE-RLC, on its unannounced event).
 
 ## Where the code and an existing theorem's assumptions disagree
 
@@ -140,6 +174,13 @@ than on code (`MemoryM1.after_*`, `MemoryReach`'s regions, the rival files), and
    at or above the prior mean, and equal at zero gap (`predictive_mean_decay_le`, `predictive_mean_decay_one`; property
    test `test_e3_decay_read_forecast`). Held-out answers did not decide between the two reads (9 Dec 2026): decaying
    first scored better on KDD Cup Bridge to Algebra 2006-07 and worse on ASSISTments 2017, so the default stays lazy.
+
+Two notes on `model/claim_reader.py`, found writing `ClaimReader.lean` (the code is unchanged; reported, not fixed):
+its docstring gives `pbar` as "0 for a learner with no unannounced answer", but `pbar` is the cohort's rate that day and
+is 0 only when the whole cohort has no unannounced answer that day; it is the learner's `LI` that is 0
+(`LI_no_answers`). And the fitted coefficient of `LI` is negative, so a learner with more unannounced errors than the
+cohort is given a smaller lapse and a larger mass (`LI_mono_E` with `mass_raise_neg`); the docstring states no
+direction, so this is not a contradiction, but it is the opposite of the reading the name suggests.
 
 One more property of the code, not a disagreement with an existing theorem: effort's effect on a recalled answer's
 gain is not signed. `gain` rises with `sigmoid(1.5 + tau)`, but `retrieved`'s effort bonus falls with `p`, and `p`
@@ -177,14 +218,15 @@ version that adopts it.
 LearnerSim 1.2.0's release base changes no specified function's behaviour: `model/release_base.py` is unchanged since
 `v1.1.0`, and every change to specified code since the tag is a branch behind a switch or option that is off by default
 (the `unchanged` records in `SPEC.json`; `DUR_FORM` and `G9_CONS` 3 before them, under "Since the tag"). LAPSE-RLC, the
-1.2.0 default claim reader, is in `model/claim_reader.py`, outside the functions this spec covers (E3's claim reader is next scope). So the 1.2.0 spec
-is this one plus `DecayGap.lean`. At the `v1.2.0` tag, in the release pull request: set `spec_version` to 1.2.0 and
+1.2.0 default claim reader, is in `model/claim_reader.py`, specified in `ClaimReader.lean` (with E3's claim decision,
+the reader it replaced; added 11 Dec 2026). So the 1.2.0 spec is this one plus `DecayGap.lean` and `ClaimReader.lean`. At the `v1.2.0` tag, in the release pull request: set `spec_version` to 1.2.0 and
 `simulator_commit` to the tag's commit, re-record every hash at that commit (`--show`) with the `unchanged` records kept
 as the history, and change this file's and the Lean headers' version line.
 
 ## Next scope
 
 Lessons (`lessons`, `_g9_study`, `_g9_wrap`, `_r56_wrap`), the motivation updates (`attribute`'s other effects, `weekly_beliefs`,
-`value_update`), quitting (`quit_chance`) and E3's claim reader (`sites_at`, `to_ref`, `gauss_summary`), in that order.
+`value_update`), quitting (`quit_chance`) and E3's claim-time posterior and curve (`sites_at`, `to_ref`, `gauss_summary`; the decision
+on them is in `ClaimReader.lean`), in that order.
 
 Written by Claude Code.
