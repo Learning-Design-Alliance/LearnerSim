@@ -530,6 +530,266 @@
    "tests": [
     "checks/test_spec_properties.py::test_e3_filter_lazy_read"
    ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.C",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "decide",
+    "read_claims",
+    "lapse_features",
+    "lapse_mass"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_reader_verdicts"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.Reader",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "read_claims"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_reader_verdicts"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.condition",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "read_claims"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_reader_verdicts"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.defaultReader",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "read_claims"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_reader_verdicts"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.Verdict",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "decide",
+    "read_claims"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_reader_verdicts"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.mass",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "decide",
+    "_lapse_tail"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_threshold",
+    "checks/test_spec_properties.py::test_claim_reader_verdicts"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.tail",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "_lapse_tail"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_threshold"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.margin",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "decide"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_reader_verdicts"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.bandVerdict",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "decide",
+    "read_claims"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_reader_verdicts"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.never",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "decide"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_reader_verdicts"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.e3Verdict",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "decide"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_reader_verdicts"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.cutAdj",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "_lapse_tail"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_threshold"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.lapseScore",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "_lapse_tail"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_threshold"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.eta",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "lapse_mass"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_mass"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.node",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "lapse_mass",
+    "_nodes"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_mass"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.lapseMass",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "lapse_mass",
+    "_lapse_tail",
+    "_nodes"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_mass"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.lapseVerdict",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "read_claims"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_reader_verdicts"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.verdict",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "read_claims"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_reader_verdicts"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.nb2",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "lapse_features"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_features"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.isNew",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "lapse_features"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_features"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.isOld",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "lapse_features"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_features"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.pbar",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "lapse_features"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_features"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.LI",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "lapse_features"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_features"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.CI",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "lapse_features"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_features"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.ClaimReader.features",
+   "file": "model/claim_reader.py",
+   "functions": [
+    "lapse_features"
+   ],
+   "tests": [
+    "checks/test_spec_properties.py::test_claim_lapse_features"
+   ]
   }
  ],
  "hashes": {
@@ -575,6 +835,14 @@
   },
   "model/estimator.py": {
    "run_filter": "4812d49bf61de49b889d1a400f97a510b49d3aa1b69123f6947c95cb3ab8d45e"
+  },
+  "model/claim_reader.py": {
+   "decide": "1a595322881f688b68bb6bedd013b4ce3b6696b666ada0cf52503dc917122d94",
+   "_nodes": "387d3a7ae8725565284eafc642e716cefc155f2ba277bbe63c778ee19730c484",
+   "lapse_features": "c34f737b1680d0a4e19c710771444200d44ec3a194160b5481fd8c0192a64fb8",
+   "_lapse_tail": "e6af953e545c15c1ed8de8efb4a0f74bc016aca0bfd363e727981dc98c690d2d",
+   "lapse_mass": "544cc440851a02574aa7a51c0cdd2c3f30b298be3c516d37ffb10a403a7b8b58",
+   "read_claims": "9ad1c05e58df6f22ae8a90d35dcf7c917d89882cb95506071facbdfc3d211f52"
   }
  },
  "switches": {
@@ -632,6 +900,9 @@
    "GRADE_FLOOR": 0.0,
    "GRADE_CEIL": 1.0,
    "GRADE_LIK": "off"
+  },
+  "model/claim_reader.py": {
+   "CLAIM_READER": "lapse-rlc"
   }
  },
  "unchanged": [

@@ -30,6 +30,7 @@ import world as W  # noqa: E402
 import response as RSP  # noqa: E402
 import e3_core as GS  # noqa: E402
 import estimator as E  # noqa: E402
+import claim_reader as CR  # noqa: E402
 
 SET = settings(max_examples=25, deadline=None, derandomize=True, database=None,
                suppress_health_check=[HealthCheck.too_slow, HealthCheck.data_too_large])
@@ -593,13 +594,167 @@ def test_e3_decay_read_forecast(mu, w, d, its, pre, gap, law):
         assert pr <= pl + 1e-12
 
 
+# ------------------------------------------------------------------------------------------------ the claim readers
+
+def _pool(seed: int):
+    """A random monotone 4PL pool (the shape claim_reader's Domain4PL takes); seeded, so derandomized with the test."""
+    rng = np.random.default_rng(seed)
+    m = 5
+    return CR.Domain4PL(rng.uniform(0.4, 2.5, m), rng.normal(0.0, 1.2, m), rng.uniform(0.0, 0.3, m),
+                        rng.uniform(0.82, 1.0, m))
+
+
+def _design(rng, n: int):
+    """Design rows in FEATURES order, in the ranges the features take (NEW and OLD never both on)."""
+    rec = rng.integers(0, 3, n)
+    return np.column_stack([np.ones(n), rng.integers(0, 2, n), (rec == 1).astype(float), (rec == 2).astype(float),
+                            rng.uniform(-0.5, 0.5, n), rng.uniform(-0.3, 0.3, n), rng.uniform(0, 4, n),
+                            rng.uniform(0, 4, n)])
+
+
+@SET
+@given(seed=st.integers(0, 10**6), s=st.floats(-4.0, 6.0),
+       p=st.lists(st.floats(1e-4, 0.999), min_size=2, max_size=8), v=st.floats(0.02, 0.5))
+def test_claim_lapse_threshold(seed, s, p, v):
+    """ClaimReader.lapse_event_iff, cutAdj_mono, cutAdj_ge, lapseScore_between on `_lapse_tail`: with no posterior
+    spread (sd 0) the node's tail at the cut is the indicator of D = (1 - p) f(s) + p floor >= cut, which lies between
+    the floor and f(s); with spread, the tail never rises with the lapse and never exceeds `decide`'s mass."""
+    d = _pool(seed)
+    cut = CR.CUT
+    if not d.low < cut < d.high:
+        return
+    p = np.sort(np.asarray(p))
+    f = float(d.score(s))
+    D = (1 - p) * f + p * d.low
+    assert ((D >= d.low - 1e-12) & (D <= f + 1e-12)).all()
+    one = np.array([s])
+    for j in range(len(p)):
+        if abs(D[j] - cut) <= 1e-7:
+            continue
+        t = float(CR._lapse_tail(d, one, np.array([0.0]), p[None, [j]], np.array([cut]))[0])
+        assert t == float(D[j] >= cut), (t, D[j])
+    sd = np.array([math.sqrt(v)])
+    tails = np.array([float(CR._lapse_tail(d, one, sd, p[None, [j]], np.array([cut]))[0]) for j in range(len(p))])
+    assert (np.diff(tails) <= 1e-12).all()
+    e3 = float(CR.decide(d, s, v, 1)["mass"])
+    assert (tails <= e3 + 1e-9).all() and ((tails >= 0) & (tails <= 1)).all()
+
+
+@SET
+@given(seed=st.integers(0, 10**6))
+def test_claim_lapse_mass(seed):
+    """ClaimReader.lapseMass_mem, node_pos, lapseMass_le_e3, lapseMass_lt_e3, lapseMass_mono_s, mass_raise_pos,
+    mass_raise_neg, lapseMass_floor on `lapse_mass` with LAPSE-RLC's fitted theta and sigma: the mass is a probability,
+    every lapse node lies in (0, 1), the mass is at most `decide`'s E3 mass at the same posterior (strictly where that
+    mass is away from 0 and 1 and the lapse away from 0), it never falls with the posterior mean, raising one design
+    input moves it against the sign of that input's coefficient, and with the cut at the floor it is E3's."""
+    rng = np.random.default_rng(seed)
+    d = _pool(seed)
+    if not d.low < CR.CUT < d.high:
+        return
+    n = 6
+    s, v = rng.normal(2.0, 1.5, n), rng.uniform(0.02, 0.4, n)
+    cells = {"k": np.zeros(n, np.int64), "s": s, "v": v}
+    X = _design(rng, n)
+    m, p = CR.lapse_mass(cells, {0: d}, X)
+    e3 = CR.decide(d, s, v)["mass"]
+    assert ((m >= 0) & (m <= 1)).all() and ((p > 0) & (p < 1)).all()
+    assert (m <= e3 + 1e-9).all()
+    away = (e3 > 0.01) & (e3 < 0.99) & (p.min(1) > 1e-3)
+    assert (m[away] < e3[away]).all()
+    m2, _ = CR.lapse_mass({**cells, "s": s + rng.uniform(0.0, 1.0, n)}, {0: d}, X)
+    assert (m2 >= m - 1e-9).all()
+    theta = np.asarray(CR.LAPSE_RLC["theta"])
+    for i in range(1, len(CR.FEATURES)):
+        X2 = X.copy()
+        X2[:, i] += rng.uniform(0.05, 1.0)
+        m3, _ = CR.lapse_mass(cells, {0: d}, X2)
+        if theta[i] > 0:
+            assert (m3 <= m + 1e-9).all(), CR.FEATURES[i]
+        elif theta[i] < 0:
+            assert (m3 >= m - 1e-9).all(), CR.FEATURES[i]
+    mf, _ = CR.lapse_mass(cells, {0: d}, X, cut=d.low)
+    ef = CR.decide(d, s, v, cut=d.low)["mass"]
+    assert np.allclose(mf, ef, atol=1e-9)
+
+
+def _cohort(seed: int):
+    import test_claim_reader as TCR
+    return TCR.world(seed=seed, nl=3, ndom=1)
+
+
+@SET
+@given(seed=st.integers(0, 10**6), cell=st.integers(0, 10**6))
+def test_claim_lapse_features(seed, cell):
+    """ClaimReader.LI_bounds, LI_mono_E, LI_no_answers, CI_mono_O, isNew_add_isOld, taught_reference, isNew_on,
+    isOld_on, nb2_mem, lcount_mono on `lapse_features` (a constructed cohort, no simulator run): |LI| < 1 and LI = 0
+    for a learner with no unannounced answer that day; NEW and OLD are never both on, both off while the component is
+    taught, NEW on for 0 <= rec <= N and OLD for rec > N; nb2 is 0 or 1; log(1 + n_u) >= 0; and one more unannounced
+    error on a cell (its answers fixed) never lowers that learner's LI that day or the cell's CI."""
+    cells, curves, nbr = _cohort(seed)
+    F = CR.lapse_features(cells, curves, nbr)
+    N = CR.LAPSE_RLC["N"]
+    rec, nu = np.asarray(cells["rec"], float), np.asarray(cells["n_u"], float)
+    assert (np.abs(F["LI"]) < 1).all()
+    key = np.stack([cells["l"], cells["day"]], 1)
+    for lk in np.unique(key, axis=0):
+        mm = (key == lk).all(1)
+        if nu[mm].sum() == 0:
+            assert (F["LI"][mm] == 0).all()
+    assert (F["NEW"] + F["OLD"] <= 1).all()
+    assert ((F["NEW"][rec < 0] == 0) & (F["OLD"][rec < 0] == 0)).all()
+    assert (F["NEW"][(rec >= 0) & (rec <= N)] == 1).all() and (F["OLD"][rec > N] == 1).all()
+    assert np.isin(F["nb2"], (0.0, 1.0)).all() and (F["lnu"] >= 0).all() and np.allclose(F["lnu"], np.log1p(nu))
+    can = np.flatnonzero(np.asarray(cells["x_u"]) >= 1)
+    if not can.size:
+        return
+    i = int(can[cell % can.size])
+    c2 = {k: np.array(x, copy=True) for k, x in cells.items()}
+    c2["x_u"] = np.asarray(c2["x_u"], float)
+    c2["x_u"][i] -= 1
+    F2 = CR.lapse_features(c2, curves, nbr)
+    same = (key == key[i]).all(1)
+    assert (F2["LI"][same] >= F["LI"][same] - 1e-12).all()
+    assert F2["CI"][i] >= F["CI"][i] - 1e-12
+
+
+@SET
+@given(seed=st.integers(0, 10**6))
+def test_claim_reader_verdicts(seed):
+    """ClaimReader.lapse_nb0, lapse_issue_iff, lapse_review_iff, verdict_ineligible, lapse_is_mass_rule,
+    rival_lapse_issue_e3, e3_issue_mass, default_unannounced on `read_claims` (a constructed cohort): with no taught
+    neighbour LAPSE-RLC's mass and decisions are E3's exactly; with one it issues exactly where the cell has an answer
+    and mass - tau clears the band, and reviews exactly where it is within the band; no cell without an answer is
+    issued or reviewed under either reader; where LAPSE-RLC issues, E3 issues or reviews; E3 issues only at mass >= tau
+    and withholds an eligible cell only below it; the default reader is LAPSE-RLC, unannounced."""
+    cells, curves, nbr = _cohort(seed)
+    lap = CR.read_claims(cells, curves, nbr, reader="lapse-rlc", interval=False)
+    e3 = CR.read_claims(cells, curves, nbr, reader="e3", interval=False)
+    assert CR.CLAIM_READER == "lapse-rlc" and lap["condition"] == "unannounced" and e3["condition"] == "announced"
+    nb, n = np.asarray(cells["nb"]), np.asarray(cells["n"], float)
+    m0 = nb == 0
+    for x in ("mass", "issue", "unresolved"):
+        assert np.array_equal(lap[x][m0], e3[x][m0])
+    m = ~m0
+    el = n >= 1
+    gap = lap["mass"] - CR.TAU
+    assert np.array_equal(lap["issue"][m], (el & (gap > CR.REVIEW_BAND))[m])
+    assert np.array_equal(lap["unresolved"][m], (el & (np.abs(gap) <= CR.REVIEW_BAND))[m])
+    for o in (lap, e3):
+        assert not (o["issue"] | o["unresolved"])[~el].any()
+    assert (e3["issue"] | e3["unresolved"])[lap["issue"] & m].all()
+    wh = el & ~e3["issue"] & ~e3["unresolved"]
+    assert (e3["mass"][e3["issue"]] >= CR.TAU - 1e-9).all() and (e3["mass"][wh] < CR.TAU + 1e-9).all()
+
+
 TESTS = [test_decay_split_above_floor, test_decay_bounds, test_ret_bounds_and_antitone, test_labile_log_gap,
          test_durable_log_gap,
          test_space_first_retrieval_only, test_practice_memory_path, test_practice_gain_bounds,
          test_observation_functions, test_answer_chance_bounds, test_correction_never_switches_on,
          test_school_day_calls, test_school_day_effort_once, test_helplessness_reaches_effort_next_day, test_e3_step,
          test_e3_filter_lazy_read,
-         test_e3_decay_read_forecast]
+         test_e3_decay_read_forecast, test_claim_lapse_threshold, test_claim_lapse_mass, test_claim_lapse_features,
+         test_claim_reader_verdicts]
 
 
 def main() -> int:

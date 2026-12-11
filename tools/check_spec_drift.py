@@ -70,13 +70,14 @@ def module_defaults(path: Path) -> dict[str, object]:
 
 
 def lean_defs() -> set[str]:
-    """Fully qualified names of the definitions in the spec's Lean files (namespace + def)."""
+    """Fully qualified names of the definitions in the spec's Lean files (namespace + def, abbrev, structure or
+    inductive)."""
     names = set()
     for f in SPEC_DIR.glob("*.lean"):
         text = f.read_text()
         ns = re.search(r"^namespace (\S+)", text, re.M)
         prefix = ns.group(1) + "." if ns else ""
-        for m in re.finditer(r"^(?:noncomputable )?(?:def|structure) (\S+)", text, re.M):
+        for m in re.finditer(r"^(?:noncomputable )?(?:def|abbrev|structure|inductive) (\S+)", text, re.M):
             names.add(prefix + m.group(1))
     return names
 
