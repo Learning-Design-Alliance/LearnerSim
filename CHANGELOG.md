@@ -5,6 +5,16 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **Patch: helplessness lasts its school day, off** (`HELP_DAY`, default 0). Off (the release), learned helplessness
+  decays by `HELP_DECAY` (.7) a school day with no bound, so on solvable practice its per-learner spread grows like a
+  random walk in the number of ability-attributed failures and lowers the mean accuracy of any later topic in the
+  domain: the order-baseline study found it is what makes teaching A before B lower B's
+  practice accuracy at the release. On (1), helplessness is cleared at the end of the school day it arises in: Diener &
+  Dweck 1978 observe the deterioration within one session of unsolvable problems and report nothing across days or
+  topics, and `HELP_TAU`, `EFF_TAU` and `HELP_DECAY` are registered unsourced. Not fitted, no band, not registered.
+  Off, every run is byte-identical (the fast tier's IDENTITY, and `checks/test_help_day.py`, which also carries the
+  switch's invariants as Hypothesis property tests). No fast-tier statistic, band or target moves.
+
 - **Patch: a prerequisite order for the lesson's encoding gate, off** (`PREREQ_GATE`, default 0). Three forms the
   methods review of a prerequisite order put to test, behind one switch: 1 P1r (the anchor over a component's direct
   prerequisites, read at current recallability), 2 P2 (a conjunctive gate: a soft minimum over them), 3 P1 (P1r without
