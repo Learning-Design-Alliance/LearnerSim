@@ -1,7 +1,7 @@
 # HELP_DAY 1 as a release-base candidate: result
 
 Plan: `preregistration.md` (committed before this result). Aggregates: `out/reading.json`, `out/fast-tier-helpday1.log`.
-Code: dev df1bc41. Fast world (500 learners), the fast tier's 16 spent SD seeds, each with `HELP_DAY` 0 and 1.
+Code: dev df1bc41556eac9a215edacd2bde1d85d3b5ea8f9. Fast world (500 learners), the fast tier's 16 spent SD seeds, each with `HELP_DAY` 0 and 1.
 
 ## Verdicts
 

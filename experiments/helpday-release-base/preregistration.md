@@ -8,7 +8,7 @@
 
 ## 1. Question
 
-On the release base at dev df1bc41, which target statistics in the target registry (`model/targets.py` `current()`;
+On the release base at dev df1bc41556eac9a215edacd2bde1d85d3b5ea8f9, which target statistics in the target registry (`model/targets.py` `current()`;
 held-out bands are not in it) move when `HELP_DAY` goes from 0 to 1, and does any leave its band? Bears on the
 learned-helplessness carry (`HELP_DAY`, `HELP_DECAY`); a pass supports the switch's C3 evidence (fits the targets it
 moves without harming others) for the monthly validation, which alone can move it into the base.
@@ -75,3 +75,6 @@ ends. Under the 30-minute ceiling.
 ## 10. Ethics and consent
 
 Simulation only, no participants.
+
+**Correction after the result (no change to the plan).** The code commit was given as a short hash, which the name
+check refuses. It is now the full hash of the same commit, df1bc41556eac9a215edacd2bde1d85d3b5ea8f9.
