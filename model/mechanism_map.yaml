@@ -2256,6 +2256,13 @@ constants:
     path: attribution->effort
     read_in:
     - school_day
+  HELP_DAY:
+    owner: attribution-persistence
+    path: attribution->effort
+    reason: 'helplessness lasts its school day (HELP_DAY, off; the order-baseline study): judgement,
+      not fitted, no band; byte-identical off (checks/test_help_day.py)'
+    read_in:
+    - school_day
   Q0:
     owner: attribution-persistence
     path: quitting base

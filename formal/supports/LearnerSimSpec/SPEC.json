@@ -619,7 +619,8 @@
    "R18_FB": false,
    "STATE_HL_SHORT": 0.0,
    "HELP_OK_SPLIT": 0,
-   "R231": 0
+   "R231": 0,
+   "HELP_DAY": 0
   },
   "model/e3_core.py": {
    "GRADE_EPS0": 0.0,
@@ -644,6 +645,13 @@
    "from": "9d47054ccdb594a3193bce2b3879b52435bcb81e3828ff953dd267dd8f0088a4",
    "to": "912b9e65148c71cd6be8cec17399be7d38de88e4428d9bbc375e058678f38806",
    "reason": "LearnerSim #474: a literal named as a module constant at its value (ASSIST_STEPS 2, ASSIST_ETA 0.5 in attempt; AB_SUCC 0.5 in attribute); the code computes the same numbers, checked byte-identical by checks/test_named_literals.py"
+  },
+  {
+   "file": "model/world.py",
+   "function": "school_day",
+   "from": "68c3aaf4120f2a78a20e0d15b79f8ae5d518f498790a6b0b28228f11fef13f16",
+   "to": "ec367ab48b7b766353340e23137de5beb94d9ec12679cbe13c75c4c6ace1073b",
+   "reason": "HELP_DAY, a branch added behind a switch that is off by default: off, the day's end is helpless *= HELP_DECAY exactly as specified (checks/test_help_day.py I1; byte-identical runs); the spec assumes HELP_DAY 0"
   }
  ]
 }

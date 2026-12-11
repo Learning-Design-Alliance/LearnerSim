@@ -827,6 +827,17 @@ STYLE_GEN, STYLE_DOM, AB0, EF0, EX0, SSB = 0.3, 0.8, -1.0, 0.0, -0.5, 0.5
 AB_SUCC = 0.5  # #474: a success's base lift on the ability attribution (SSB adds to it); was a literal
 MS_W, STAB_W, TASK_W, CLIM_W = 0.6, 2.0, 2.0, 0.5
 AB_BETA, AB_PAV, HELP_TAU, EFF_TAU, EXT_VAL, HELP_DECAY = 0.02, 0.05, 0.3, 0.15, 0.01, 0.7
+# Helplessness's carry past the school day (HELP_DAY; the order-baseline study).
+# NOT FITTED, NOT REGISTERED, off by default and byte-identical off (checks/test_help_day.py). Off (0, the release):
+# helpless decays by HELP_DECAY a school day with no bound, so on solvable practice its per-learner spread grows like a
+# random walk in the number of failures, and through effort (concave above p .5, with the rapid-guess threshold below)
+# it lowers the mean accuracy of any later topic in the domain: order-baseline found it is the whole of the release's
+# wrong-sign order effect on practice accuracy in Caruso & Resnick 1971 and Resnick et al. 1970 designs (-0.08 SD; with
+# helplessness held fixed +0.01, under HELP_DAY 1 +0.00), not the posttest one in a Sarama 2021 design. On (1): it
+# lasts the school day it arises in and is cleared at its end. Diener & Dweck 1978 (pp. 453-457) observe the deterioration
+# within one session of unsolvable problems and report nothing across days or topics; a learner's stable leaning to
+# ability causes is carried by attribute()'s style and mindset terms, not by this state.
+HELP_DAY = 0
 Q0, Q_RUN, Q_AB, Q_PI, Q_MAP, Q_CLIM = -4.0, 0.74, 1.0, 0.5, 0.5, 0.5
 # Fix-queue row 12: the quitting curve, behind QUIT_CURVE (0 off: the rule above, bit-identical; 1: position term;
 # 2: position term and the flattened error-run step; the release base sets 2, D0009). quit_chance's slot is the
@@ -3664,7 +3675,10 @@ def school_day(w: World, extra=None):
         w.yesterday_acc = np.where(n_today > 0, acc_today / np.maximum(n_today, 1), w.yesterday_acc)
     if extra is not None:
         extra(w)
-    w.helpless *= HELP_DECAY
+    if HELP_DAY:  # helplessness lasts its school day (off: the release's day-level decay)
+        w.helpless[:] = 0.0
+    else:
+        w.helpless *= HELP_DECAY
     if "C" in RIVAL:
         phi_d = 0.5 ** (1 / DRIFT_HALF)
         w.drift = phi_d * w.drift + np.sqrt(1 - phi_d ** 2) * w.rng.normal(scale=DRIFT_SD, size=n)
