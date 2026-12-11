@@ -55,6 +55,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_re.py
+      - name: E3's spare_general option, off byte-identical and equal to E3 when no time elapses (checks/test_e3_spare_general.py)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_spare_general.py
       - name: The mastery-claim readers, E3's claim at the switch's default and LAPSE-RLC against its reference (checks/test_claim_reader.py)
         env:
           OMP_NUM_THREADS: "1"
