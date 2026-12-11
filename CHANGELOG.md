@@ -5,6 +5,16 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **Spec: a constant log gap across delays means equal decay rates; the drift guard checks named tests**
+  (`formal/supports/LearnerSimSpec/DecayGap.lean`, no code change). Proved, standard axioms only: under an exponential
+  or a power decay law, two learners' log recall differs by the same amount at two distinct delays exactly when their
+  decay rates are equal, and the gap is then their starting-level difference; on the spec's memory definitions, the
+  labile term `G ret` (equal stabilities) and the durable excess over the floor (equal half-lives). Property tests
+  `test_labile_log_gap` and `test_durable_log_gap` run the same on `_g9_m1_ret` and `decay_to`. The drift guard now
+  fails when `SPEC.json` names a property test that does not exist or is not run; it found `test_school_day_calls`
+  (decay_to once per school day, at the day's time, before lessons and attempts) named and never written, now written.
+  No default, band or target moves.
+
 - **Patch: M1 can give a failure with the answer shown a retrieval-sized stability gain, off** (`G9_M1_FB`, default 0).
   Off (the release), a failed retrieval followed by the answer adds a study-sized increment to M1's stability
   (`G9_T1 x G9_R102_AS x (1 - R)`, about .11 day on a fresh trace), where a success sets it to at least 33.6 days and then

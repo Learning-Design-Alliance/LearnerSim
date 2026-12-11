@@ -115,6 +115,80 @@ def test_ret_bounds_and_antitone(S, tev, c1, dt):
     assert 0 <= r2 <= r1 <= 1
 
 
+@SET
+@given(S1=st.floats(0.05, 500), r=st.floats(0.2, 5.0), G1=st.floats(0.01, 2), G2=st.floats(0.01, 2),
+       tev1=st.floats(0, 500), tev2=st.floats(0, 500), d1=st.floats(0, 300), dd=st.floats(1.0, 300))
+def test_labile_log_gap(S1, r, G1, G2, tev1, tev2, d1, dd):
+    """DecayGap.labile_gap_two_iff, labile_gap_level on `_g9_m1_ret`: two cells read a delay d after their own last
+    event; the gap in log(G ret) is the same at two distinct delays when the stabilities are equal (and is then
+    log(G1/G2)), and differs when they are not."""
+    d2 = d1 + dd
+    if d2 / (S1 * min(r, 1.0)) > 300:                         # keep ret a normal float (exp(-300) and above)
+        return
+    for S2, same in ((S1, True), (S1 * r, abs(r - 1) < 1e-9)):
+        class Wx:
+            g9_S = np.array([[S1, S2]])
+            g9_tev = np.array([[tev1, tev2]])
+        i, k = np.array([0, 0]), np.array([0, 1])
+        G = np.array([G1, G2])
+
+        def gap(d):
+            lg = np.log(G * W._g9_m1_ret(Wx, i, k, np.array([tev1 + d, tev2 + d])))
+            return float(lg[0] - lg[1])
+        g1, g2 = gap(d1), gap(d2)
+        if same:
+            assert abs(g1 - g2) < 1e-9 and abs(g1 - math.log(G1 / G2)) < 1e-9, (g1, g2)
+        else:
+            # the slope (1/S1 - 1/S2) dd, away from rounding
+            want = abs(1 / S1 - 1 / S2) * dd
+            if want > 1e-6:
+                assert abs(abs(g1 - g2) - want) < 1e-6 * max(1.0, want), (g1, g2, want)
+
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), r=st.floats(0.3, 3.0), t1=st.integers(1, 60),
+       dt=st.integers(1, 200), pick=st.integers(0, 10_000))
+def test_durable_log_gap(seed, days, r, t1, dt, pick):
+    """DecayGap.compStep_excess, durable_gap_two_iff on `decay_to`: two practised cells above their floors, with the
+    labile part off (G 0, so `_g9_decay` leaves them alone) and last practised at the clock (t_prev 0); after a delay
+    t the excess over the floor is (theta - floor) / (1 + t / half), and the gap in log excess is the same at two
+    distinct delays when the half-lives are equal and differs when they are not."""
+    w0 = world_after(seed, days)
+    dc = float(w0.decay_cal)
+    floor = np.maximum(w0.theta0, W.FLOOR_FRAC * w0.peak)
+    cells = np.argwhere(w0.theta > floor + 1e-3)
+    if len(cells) < 2:
+        return
+    a, b = cells[pick % len(cells)], cells[(pick * 7 + 1) % len(cells)]
+    if (a == b).all():
+        return
+    (i1, k1), (i2, k2) = a, b
+    t2 = t1 + dt
+    for same in (True, False):
+        w = copy.deepcopy(w0)
+        w.last_prac[i1, k1] = w.last_prac[i2, k2] = dc
+        w.g9_G[i1, k1] = w.g9_G[i2, k2] = 0.0
+        w.half[i2, k2] = w.half[i1, k1] * (1.0 if same else r)
+        h1, h2 = float(w.half[i1, k1]), float(w.half[i2, k2])
+        logs = {}
+        for t in (t1, t2):
+            wt = copy.deepcopy(w)
+            W.decay_to(wt, dc + t)
+            e1 = float(wt.theta[i1, k1] - floor[i1, k1])
+            e2 = float(wt.theta[i2, k2] - floor[i2, k2])
+            assert abs(e1 - (w.theta[i1, k1] - floor[i1, k1]) / (1 + t / h1)) < 1e-12
+            assert abs(e2 - (w.theta[i2, k2] - floor[i2, k2]) / (1 + t / h2)) < 1e-12
+            logs[t] = math.log(e1) - math.log(e2)
+        diff = abs(logs[t1] - logs[t2])
+        if same:
+            assert diff < 1e-9, diff
+        else:
+            want = abs(math.log((1 + t1 / h1) * (1 + t2 / h2) / ((1 + t2 / h1) * (1 + t1 / h2))))
+            assert abs(diff - want) < 1e-9, (diff, want)
+            if abs(r - 1) > 1e-3:
+                assert diff > 0
+
+
 # ------------------------------------------------------------------------------------------------ memory: practice
 
 def _practised(w, k):
@@ -290,6 +364,41 @@ def test_correction_never_switches_on(seed, days, conf):
 
 
 # ------------------------------------------------------------------------------------------------ the school day
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS))
+def test_school_day_calls(seed, days):
+    """Memory.decayTo's call structure (README, "The call structure is part of the spec"): a real school day calls
+    `decay_to` once, at the day's calendar time, before any lesson or attempt; every attempt of the day runs at that
+    calendar time (so a component's practice gap is 0 after its first attempt of the day)."""
+    w = world_after(seed, days)
+    cal = W.calendar(w.day)
+    events = []
+    dec, les, att = W.decay_to, W.lessons, W.attempt
+
+    def dec_rec(w_, c):
+        events.append(("decay", c))
+        return dec(w_, c)
+
+    def les_rec(w_, *a, **kw):
+        events.append(("lesson", None))
+        return les(w_, *a, **kw)
+
+    def att_rec(w_, *a, **kw):
+        events.append(("attempt", W.calendar(w_.day)))
+        return att(w_, *a, **kw)
+    W.decay_to, W.lessons, W.attempt = dec_rec, les_rec, att_rec
+    try:
+        W.school_day(w)
+    finally:
+        W.decay_to, W.lessons, W.attempt = dec, les, att
+    kinds = [e[0] for e in events]
+    assert kinds.count("decay") == 1 and kinds[0] == "decay", kinds[:5]
+    assert events[0][1] == cal
+    assert all(c == cal for k, c in events if k == "attempt")
+    assert "attempt" in kinds
+    assert w.decay_cal == cal
+
 
 @SET
 @given(seed=st.integers(0, 1), days=st.sampled_from(DAYS))
@@ -484,10 +593,11 @@ def test_e3_decay_read_forecast(mu, w, d, its, pre, gap, law):
         assert pr <= pl + 1e-12
 
 
-TESTS = [test_decay_split_above_floor, test_decay_bounds, test_ret_bounds_and_antitone,
+TESTS = [test_decay_split_above_floor, test_decay_bounds, test_ret_bounds_and_antitone, test_labile_log_gap,
+         test_durable_log_gap,
          test_space_first_retrieval_only, test_practice_memory_path, test_practice_gain_bounds,
          test_observation_functions, test_answer_chance_bounds, test_correction_never_switches_on,
-         test_school_day_effort_once, test_helplessness_reaches_effort_next_day, test_e3_step,
+         test_school_day_calls, test_school_day_effort_once, test_helplessness_reaches_effort_next_day, test_e3_step,
          test_e3_filter_lazy_read,
          test_e3_decay_read_forecast]
 

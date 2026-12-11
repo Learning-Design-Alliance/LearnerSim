@@ -14,7 +14,8 @@
     "_g9_m1_ret"
    ],
    "tests": [
-    "checks/test_spec_properties.py::test_ret_bounds_and_antitone"
+    "checks/test_spec_properties.py::test_ret_bounds_and_antitone",
+    "checks/test_spec_properties.py::test_labile_log_gap"
    ]
   },
   {
@@ -67,7 +68,8 @@
    ],
    "tests": [
     "checks/test_spec_properties.py::test_decay_split_above_floor",
-    "checks/test_spec_properties.py::test_decay_bounds"
+    "checks/test_spec_properties.py::test_decay_bounds",
+    "checks/test_spec_properties.py::test_durable_log_gap"
    ]
   },
   {

@@ -8,7 +8,9 @@ source (formal/supports/LearnerSimSpec/SPEC.json). The spec also records the mod
   - a specified function's source no longer hashes to the recorded value and there is no `unchanged` record carrying
     the recorded hash to the current one with a reason (records chain: a -> b, b -> c);
   - a specified function, or a Lean definition the manifest names, is missing;
-  - a recorded switch setting differs from the module's current default, with no `unchanged` record for it.
+  - a recorded switch setting differs from the module's current default, with no `unchanged` record for it;
+  - a property test a definition names (`tests`: `path::name`) is not a module-level function of that file, or, where
+    the file has a module-level `TESTS` list, is not in it (so it would never run).
 
 So a change to specified code must either update the spec (the Lean definition, its proofs, and the hash here) or be
 marked unchanged with a reason (for example: a branch added behind a switch that is off by default). Standard library
@@ -79,6 +81,18 @@ def lean_defs() -> set[str]:
     return names
 
 
+def test_names(path: Path) -> tuple[set[str], set[str] | None]:
+    """Module-level function names of a test file, and the names in its module-level `TESTS` list (None: no list)."""
+    tree = ast.parse(path.read_text())
+    funcs = {n.name for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
+    listed = None
+    for n in tree.body:
+        if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "TESTS" for t in n.targets) \
+                and isinstance(n.value, (ast.List, ast.Tuple)):
+            listed = {e.id for e in n.value.elts if isinstance(e, ast.Name)}
+    return funcs, listed
+
+
 def chain_ok(recorded: str, current: str, marks: list[dict], key: tuple) -> tuple[bool, list[str]]:
     """Follow `unchanged` records for this key from the recorded hash; True if the chain reaches the current one."""
     at, reasons, seen = recorded, [], set()
@@ -129,6 +143,17 @@ def main(argv: list[str]) -> int:
                 users = sorted(x["lean"] for x in spec["definitions"] if x["file"] == d["file"] and fn in x["functions"])
                 fails.append(f"{d['file']} {fn}: source changed (recorded {recorded[:16]}, now {cur[:16]}); its spec "
                              f"({', '.join(users)}) is neither updated nor marked unchanged with a reason")
+    tests: dict[str, tuple[set[str], set[str] | None]] = {}
+    for d in spec["definitions"]:
+        for t in d.get("tests", []):
+            path, _, name = t.partition("::")
+            if path not in tests:
+                tests[path] = test_names(ROOT / path) if (ROOT / path).exists() else (set(), None)
+            funcs, listed = tests[path]
+            if name not in funcs:
+                fails.append(f"{d['lean']}: names the test {t}, which is not a module-level function of {path}")
+            elif listed is not None and name not in listed:
+                fails.append(f"{d['lean']}: names the test {t}, which is not in {path}'s TESTS list (it never runs)")
     for f, sw in spec.get("switches", {}).items():
         cur = module_defaults(ROOT / f)
         for name, want in sw.items():
