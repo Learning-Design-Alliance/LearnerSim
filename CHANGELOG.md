@@ -5,6 +5,15 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **LAPSE-RLC refitted: N = 45** (D0075's note of 11 Dec 2026; `model/claim_reader.py`, `LAPSE_RLC`). The 1.2.0
+  default claim reader's recency window was chosen from fits that had not converged (one cold start per N); refitted
+  from several starts with a convergence check, the registered rule (largest training likelihood) picks N = 45, and
+  `LAPSE_RLC` takes that fit's N, theta and sigma (theta -2.624, 1.362, .009, -.610, -.887, 6.266, -.300, -.252; sigma
+  .561; was N = 1). `checks/claim-reader-parity.json` regenerated from the reference implementation (E3's digest
+  unchanged). Re-computed on the worlds it was read on, N = 45 holds P4 as N = 1 did, with slightly fewer claims. Only
+  LAPSE-RLC's claims move; E3's claim (`reader="e3"`), every simulated learner, the release base, the fast tier and
+  every target are unchanged (band review `model/reviews/2026-12-11-band-review-lapse-rlc-n45.md`).
+
 - **Spec: the claim readers, E3's claim and LAPSE-RLC** (`formal/supports/LearnerSimSpec/ClaimReader.lean`, spec of
   version 1.2.0; no code change). Lean definitions of `decide`, `_lapse_tail`, `lapse_mass`, `lapse_features` and
   `read_claims` with every constant a symbol, and 59 theorems, standard axioms only: bounds (masses, lapses, `LI`), the
