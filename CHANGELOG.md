@@ -5,6 +5,15 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **Patch: M1 can give a failure with the answer shown a retrieval-sized stability gain, off** (`G9_M1_FB`, default 0).
+  Off (the release), a failed retrieval followed by the answer adds a study-sized increment to M1's stability
+  (`G9_T1 x G9_R102_AS x (1 - R)`, about .11 day on a fresh trace), where a success sets it to at least 33.6 days and then
+  multiplies it. On (> 0), the failure multiplies the stability by `1 + (G9_M1_FB - 1)(1 - R) / (1 - e^-1)`, as a success
+  does with `G9_M1_M`; lessons and restudy keep the study increment. Built as a rival to M1's corrected-error rule (a
+  reading on Duolingo HLR block data finds the release's corrected-error gap widening where the data's holds constant).
+  Not fitted, no band. Off, every output is byte-identical (the fast tier's IDENTITY, and `checks/test_g9_m1_fb.py`,
+  which also carries the switch's invariants as Hypothesis property tests). No default, band or target moves.
+
 - **Patch: E3's forecast can spare the general factor from forgetting, off** (`run_filter(spare_general=True)` or
   `m.meta["spare_general"]`, default off). On, the forecast reads the general factor's posterior from a second evidence
   store that receives the same sites but never decays, and each component's own part from the decayed store, so

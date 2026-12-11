@@ -620,7 +620,8 @@
    "STATE_HL_SHORT": 0.0,
    "HELP_OK_SPLIT": 0,
    "R231": 0,
-   "HELP_DAY": 0
+   "HELP_DAY": 0,
+   "G9_M1_FB": 0.0
   },
   "model/e3_core.py": {
    "GRADE_EPS0": 0.0,
@@ -659,6 +660,13 @@
    "from": "4812d49bf61de49b889d1a400f97a510b49d3aa1b69123f6947c95cb3ab8d45e",
    "to": "a80b9683cbaa45a9943091b3eed54f4492230d82a3ddf52e2c3e474931fd0293",
    "reason": "spare_general, a branch added behind an option that is off by default (None reads m.meta, absent: False): off, every line the spec covers runs as before and the outputs are byte-identical (checks/test_e3_spare_general.py OFF); the spec assumes spare_general off"
+  },
+  {
+   "file": "model/world.py",
+   "function": "_g9_m1_event",
+   "from": "6c9a414f1b67e0b1d662e8b305136a969bfc96ebb56afcd0371ee826746e7a29",
+   "to": "410b9f8d71758347ff534f08d84a24b88da832d0eaf7526cedfbc583fe4de564",
+   "reason": "G9_M1_FB, a branch added behind a switch that is off by default: off, the stability update is the specified one and every output is byte-identical (checks/test_g9_m1_fb.py I1); the spec assumes G9_M1_FB 0"
   }
  ]
 }
