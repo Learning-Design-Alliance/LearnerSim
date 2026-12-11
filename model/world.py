@@ -1104,6 +1104,11 @@ G9_GFIX = 1  # release base (D0063); 0 = the double count, as from D0005 to D006
 # P13_summer_loss on spent seeds with G9_GFIX 1; 20, 30, 45 and 90 tried, D0062; refitted jointly with the practice
 # constants to 33.6053, D0064; 30.0 from D0063 to D0064).
 G9_M1_M, G9_M1_S1 = 5.0, 33.6053
+# G9_M1_FB (0 = off = the release; M1 only; no draws). On (> 0), a failed retrieval followed by the answer (kind 0) gets a
+# multiplicative stability gain like a success's: S = S0 x (1 + (G9_M1_FB - 1)(1 - R) / (1 - e^-1)), S0 = S once the trace has an
+# event, else G9_T1, in place of the study increment; G9_M1_FB = G9_M1_M is a retrieval-sized gain for the failure. Lessons and
+# restudy passes (kinds 2, 3) keep the study increment. A rival to M1's corrected-error rule, not fitted, no band.
+G9_M1_FB = 0.0
 # G9_TT, a durable trace beside M1's labile one (two-trace memory; 0 = off = the release; built on G9 5 only; no draws).
 # Under M1 every gain enters the labile trace G and decays as exp(-t / S), so nothing taught is durable once S has passed.
 # 1 CHAIN (consolidation; Murre, Chessa & Meeter 2013's memory chain, store 1 to store 2): store 1 drains at 1 / S in
@@ -4969,6 +4974,9 @@ def _g9_m1_event(w, i, k, kind, R, cal):
     succ = kind == 1
     first = succ & ~w.g9_succ[i, k]
     study = np.where(seen, S, G9_T1) + G9_T1 * G9_R102_AS * (1 - Rt)
+    if G9_M1_FB > 0:
+        fb = np.where(seen, S, G9_T1) * (1 + (G9_M1_FB - 1) * (1 - Rt) / (1 - np.exp(-1.0)))
+        study = np.where(kind == 0, fb, study)
     w.g9_S[i, k] = np.where(first, np.maximum(S, G9_M1_S1), np.where(succ, S * sinc, study))
     w.g9_succ[i, k] = w.g9_succ[i, k] | succ
     w.g9_seen[i, k] = True

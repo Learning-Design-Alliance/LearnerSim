@@ -143,6 +143,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_help_day.py
+      - name: "M1's failure-with-answer multiplier (G9_M1_FB), off byte-identical, its invariants as property tests (checks/test_g9_m1_fb.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_g9_m1_fb.py
       - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
         run: python3 checks/test_disc_v2_sealing.py
   contributor-checks:
