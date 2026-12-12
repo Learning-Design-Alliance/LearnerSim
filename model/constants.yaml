@@ -5194,6 +5194,28 @@ entries:
   audit: []
   notes: 'Stamina rival (effort-state mechanism, rival "per-learner fatigue with recovery and training"); not
            adopted. Literature basis in the research programme''s stamina methods review (K50; K12 E2).'
+- name: FAT_SD_BY_SUBJECT
+  value: []
+  line: 724
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: n/a (a switch)
+  quantity_used: 'per-subject SD of the log of a learner''s stamina multiplier (mean one), indexed by domain; () = every subject uses FAT_SD; FATIGUE only. Off, or every entry equal to FAT_SD, byte-identical (checks/test_fatigue_subject.py)'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Stamina rival (effort-state mechanism, rival "per-learner fatigue with recovery and training"); not
+           adopted. Added after the TIMSS arms reading (one FAT_SD could not give TIMSS 2019''s maths slope SD .62 beside
+           science .40); to be tested by a rerun of that reading.'
 - name: N_SETTINGS
   value: 24
   line: 706

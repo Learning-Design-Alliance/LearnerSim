@@ -191,6 +191,7 @@ functions:
   absent_today: attendance
   _lesson_present: hub
   fatigue_z: effort-state
+  fatigue_sd: effort-state
   fatigue_slope: effort-state
   fatigue_position: effort-state
   _r188_kbar: cognitive-load
@@ -1515,7 +1516,13 @@ constants:
     reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
       it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
     read_in:
-    - fatigue_slope (dead)
+    - fatigue_sd (dead)
+  FAT_SD_BY_SUBJECT:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_sd (dead)
   FAT_RHO:
     owner: effort-state
     reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
@@ -2268,8 +2275,8 @@ constants:
   MNEMONIC:
     owner: lesson-attachment
     path: lesson->item trace
-    reason: 'a provided mnemonic as a constructed anchor (MNEMONIC, off; the mnemonics candidate): calibrated on Atkinson & Raugh 1975, no counted test, no band;
-      byte-identical off (checks/test_mnemonic_identity.py)'
+    reason: 'a provided mnemonic as a constructed anchor (MNEMONIC, off; the mnemonics candidate): calibrated on Atkinson
+      & Raugh 1975, no counted test, no band; byte-identical off (checks/test_mnemonic_identity.py)'
     read_in:
     - _lesson_targeted
     - attempt
@@ -2277,19 +2284,22 @@ constants:
   MN_A:
     owner: lesson-attachment
     path: lesson->item trace
-    reason: 'MNEMONIC (off): the constructed anchor added to A in the rescue chance; 1.0, fixed at its box top (saturation), not fitted'
+    reason: 'MNEMONIC (off): the constructed anchor added to A in the rescue chance; 1.0, fixed at its box top (saturation),
+      not fitted'
     read_in:
     - mn_share (dead)
   MN_C:
     owner: lesson-attachment
     path: lesson->item trace
-    reason: 'MNEMONIC (off): the trace''s logit weight; 3.38, fitted jointly with MN_HALF on Atkinson & Raugh 1975 Table 2 (Day-4 gap) on their schedule as printed'
+    reason: 'MNEMONIC (off): the trace''s logit weight; 3.38, fitted jointly with MN_HALF on Atkinson & Raugh 1975 Table
+      2 (Day-4 gap) on their schedule as printed'
     read_in:
     - _mn_rescue (dead)
   MN_HALF:
     owner: lesson-attachment
     path: lesson->item trace
-    reason: 'MNEMONIC (off): the trace''s half-life in days; 14.5, fitted jointly with MN_C on Atkinson & Raugh 1975 Table 4 (delayed gap) on their schedule as printed'
+    reason: 'MNEMONIC (off): the trace''s half-life in days; 14.5, fitted jointly with MN_C on Atkinson & Raugh 1975 Table
+      4 (delayed gap) on their schedule as printed'
     read_in:
     - mn_term (dead)
   HELP_DAY:
