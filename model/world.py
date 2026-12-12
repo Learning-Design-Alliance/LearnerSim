@@ -717,6 +717,11 @@ STAMINA = 0.2
 # keyed on the seed alone, so the world's stream is untouched. Off, or on with every term at 0: byte-identical.
 FATIGUE = 0
 FAT_SD, FAT_RHO, FAT_EXP, FAT_TRAIN, FAT_TRAIN_SCOPE, FAT_BREAK, FAT_RECOVER = 0.0, 0.0, 0.0, 0.0, "domain", 0, 1.0
+# FAT_SD_BY_SUBJECT (default () = off: every subject uses FAT_SD): the lognormal spread per subject, indexed by domain
+# (MATHS, SCIENCE, ...); a subject past the tuple's end uses FAT_SD. It scales only its own subject's multiplier, keeps
+# each mean one, and leaves FAT_RHO the correlation of the log slopes (the TIMSS arms reading: one FAT_SD could not
+# give TIMSS's maths slope SD .62 beside science .40). Off, or every entry equal to FAT_SD: byte-identical to FAT_SD.
+FAT_SD_BY_SUBJECT = ()
 N_SETTINGS = 24
 FAMILY = {MATHS: SCIENCE, SCIENCE: MATHS, VERBAL: HISTORY, HISTORY: VERBAL}
 CONTEXT_SD = 0.6
@@ -4374,12 +4379,19 @@ def fatigue_z(seed: int) -> np.ndarray:
     return np.sqrt(FAT_RHO) * shared[:, None] + np.sqrt(1.0 - FAT_RHO) * own
 
 
+def fatigue_sd(d: int) -> float:
+    """FATIGUE: the lognormal spread of subject d's slope multiplier: FAT_SD_BY_SUBJECT[d] where the tuple reaches d,
+    else FAT_SD (so with the tuple empty, every subject's is FAT_SD)."""
+    return FAT_SD_BY_SUBJECT[d] if d < len(FAT_SD_BY_SUBJECT) else FAT_SD
+
+
 def fatigue_slope(w: World, d: int, th: np.ndarray) -> np.ndarray:
     """FATIGUE: each learner's stamina slope (tau units per 10 items) on a test of subject d; th the learner-by-item
     knowledge the test reads. Every factor is 1 when its constant is 0, so the slope is STAMINA exactly."""
     mult = np.ones(N_LEARNERS)
-    if FAT_SD:
-        mult = mult * np.exp(FAT_SD * fatigue_z(w.seed)[:, d] - FAT_SD ** 2 / 2.0)
+    sd = fatigue_sd(d)
+    if sd:
+        mult = mult * np.exp(sd * fatigue_z(w.seed)[:, d] - sd ** 2 / 2.0)
     if FAT_EXP:
         a = th.mean(axis=1)
         mult = mult * np.exp(-FAT_EXP * (a - a.mean()) / (a.std() or 1.0))
