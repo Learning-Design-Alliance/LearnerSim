@@ -2268,7 +2268,7 @@ constants:
   MNEMONIC:
     owner: lesson-attachment
     path: lesson->item trace
-    reason: 'a provided mnemonic as a constructed anchor (MNEMONIC, off; the mnemonics candidate): not fitted, no band;
+    reason: 'a provided mnemonic as a constructed anchor (MNEMONIC, off; the mnemonics candidate): calibrated on Atkinson & Raugh 1975, no counted test, no band;
       byte-identical off (checks/test_mnemonic_identity.py)'
     read_in:
     - _lesson_targeted
@@ -2277,19 +2277,19 @@ constants:
   MN_A:
     owner: lesson-attachment
     path: lesson->item trace
-    reason: 'MNEMONIC (off): the constructed anchor added to A in the rescue chance; placeholder until calibration'
+    reason: 'MNEMONIC (off): the constructed anchor added to A in the rescue chance; 1.0, fixed at its box top (saturation), not fitted'
     read_in:
     - mn_share (dead)
   MN_C:
     owner: lesson-attachment
     path: lesson->item trace
-    reason: 'MNEMONIC (off): the trace''s logit weight; placeholder until calibration (fixed there by a saturation rule)'
+    reason: 'MNEMONIC (off): the trace''s logit weight; 4.0, the saturation rule on Atkinson & Raugh 1975 Table 2 returns its box top (not identified apart from MN_HALF)'
     read_in:
     - _mn_rescue (dead)
   MN_HALF:
     owner: lesson-attachment
     path: lesson->item trace
-    reason: 'MNEMONIC (off): the trace''s half-life in days; placeholder until calibration'
+    reason: 'MNEMONIC (off): the trace''s half-life in days; 21.2, fitted on Atkinson & Raugh 1975 Table 4 (day-43 gap) on their schedule'
     read_in:
     - mn_term (dead)
   HELP_DAY:
