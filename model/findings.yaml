@@ -118,7 +118,7 @@ findings:
 
   - id: F-pisa-affect
     source: 'a separate study'
-    verdict: "anxiety costs more on harder items (-0.022); self-efficacy helps more on harder items (+0.036); both SUPPORTED"
+    verdict: "anxiety costs more on harder items (-0.011 [-0.016, -0.007]); self-efficacy helps more on harder items (+0.005 [+0.000, +0.010]); both SUPPORTED (rescored 12 Dec 2026: the study had scored 15 two-digit-coded PISA maths items wrongly; before the fix -0.022 and +0.036)"
     bears_on: {mechanisms: [effort-state, self-concept-comparison], targets: [], e3: false}
     found: not-applied
     disposition: rival
