@@ -746,17 +746,20 @@ ENC_FLOOR, ENC_K, ENC_MID, G_UNANCHORED, ACT_DAYS, BETA_LAMBDA = 0.3, 8.0, 0.3, 
 # MN_C (1 + t / MN_HALF)^-1 in attempt()'s logit beside item memory, t the days since it was written or last retrieved
 # with success. It is not a node of the knowledge map: theta, half, the hybrid draw and later anchors are unchanged by
 # the lesson; a success through it earns the ordinary practice gain, so it transfers only through practice. MN_A, MN_C
-# and MN_HALF are calibrated (12 Dec 2026; the research programme's mnemonic-calibration study, PROCESS 9) on Atkinson &
-# Raugh (1975, doi:10.1037/0278-7393.1.2.126) run on their schedule (three study/test trials a day on Days 1-3, the
-# comprehensive test on Day 4 and again at calendar day 43; Table 2 p. 129 and Table 4 p. 131), as the keyword-control
-# accuracy gap at a control matched to theirs (.46 on Day 4), with N 1500 on spent seeds 0-4 and checked on 10 fresh
-# seeds (Day-4 gap +.261 against +.26, day-43 gap +.139 against +.15; both in A&R's 95% interval). MN_A 1.0: fixed at
-# its box top (saturation), not fitted. MN_C 4.0: the saturation rule (the smallest value within .005 of the Day-4 gap
-# at the box top) returns the box top: the gap still rises at 4, so MN_C is at its edge, not saturated, and not
-# identified apart from MN_HALF. MN_HALF 21.2 d: fitted on the day-43 gap +.15 (seed interval 15.7-25.5 d; A&R's
-# sampling interval 8.4-40.1 d; inside the bound MN_HALF <= half, 144.5 d at A = 0).
+# and MN_HALF are calibrated (12 Dec 2026, revised after an independent audit; the research programme's
+# mnemonic-calibration study, PROCESS 9, revision 2) on Atkinson & Raugh (1975, doi:10.1037/0278-7393.1.2.126) run on
+# their schedule as printed: three study/test trials a day on Days 1-3, tests without feedback (a failed test attempt
+# gains nothing: KT_FAIL_CREDIT 0 inside the tests, p. 129 "No feedback was given"), the comprehensive test on Day 4 and
+# again 30, 43 and 56 days after Day 0 (Table 2 p. 129, Table 4 p. 131), as the keyword-control accuracy gap, the
+# control matched to Table 2 by study day, N 1500, fitted on spent seeds 0-4 and checked on 10 fresh seeds (Day-4 gap
+# +.251 against +.26, delayed gap +.157 against +.15; both in A&R's 95% interval). MN_A 1.0: fixed at its box top
+# (saturation), not fitted. MN_C 3.38 logits (seed interval 2.73-4.0) and MN_HALF 14.5 d (seed interval 9.3-23.4 d) are
+# fitted jointly, MN_C on the Day-4 gap and MN_HALF on the delayed gap; the bands alone admit MN_C 2-4 and MN_HALF
+# 4-144 d. No source bounds MN_C's box [0, 4]. Conditional on the control: the base reproduces A&R's delayed control
+# (.23-.24 against .28) but not its short-term recency (Day-4 list 3 minus list 1 .04 against .30), and fitted on the
+# keyword arm's levels instead of the gaps MN_HALF is 27.2 d (MN_C 3.22).
 MNEMONIC = 0
-MN_A, MN_C, MN_HALF = 1.0, 4.0, 21.2
+MN_A, MN_C, MN_HALF = 1.0, 3.38, 14.5
 # A prerequisite order for the lesson's encoding gate (PREREQ_GATE; the methods review of a prerequisite order put P1r
 # and P2 to test first, with P1 and the release as rivals; directed coupling is the first rival to the symmetric M). NOT
 # FITTED, NOT REGISTERED, off by default and byte-identical off (checks/test_prereq_gate.py). Off (0, P0, the release):

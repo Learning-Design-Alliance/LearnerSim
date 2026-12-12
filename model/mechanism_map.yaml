@@ -2283,13 +2283,13 @@ constants:
   MN_C:
     owner: lesson-attachment
     path: lesson->item trace
-    reason: 'MNEMONIC (off): the trace''s logit weight; 4.0, the saturation rule on Atkinson & Raugh 1975 Table 2 returns its box top (not identified apart from MN_HALF)'
+    reason: 'MNEMONIC (off): the trace''s logit weight; 3.38, fitted jointly with MN_HALF on Atkinson & Raugh 1975 Table 2 (Day-4 gap) on their schedule as printed'
     read_in:
     - _mn_rescue (dead)
   MN_HALF:
     owner: lesson-attachment
     path: lesson->item trace
-    reason: 'MNEMONIC (off): the trace''s half-life in days; 21.2, fitted on Atkinson & Raugh 1975 Table 4 (day-43 gap) on their schedule'
+    reason: 'MNEMONIC (off): the trace''s half-life in days; 14.5, fitted jointly with MN_C on Atkinson & Raugh 1975 Table 4 (delayed gap) on their schedule as printed'
     read_in:
     - mn_term (dead)
   HELP_DAY:
