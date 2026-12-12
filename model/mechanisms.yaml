@@ -832,6 +832,8 @@ mechanisms:
     tests_run:
       - '9 Nov 2026, PISA affect (a separate study): self-efficacy helps more on harder items (+0.036) (findings.yaml
           F-pisa-affect)'
+      - '12 Dec 2026, PISA affect rescored (two-digit maths items scored by the OECD codebook): self-efficacy x demand
+          +0.005 [+0.000, +0.010], about a seventh of +0.036, still SUPPORTED (findings.yaml F-pisa-affect)'
     open_items:
       - "A is fitted to rows now report-only (rederivation-1.md); needs an age-10 test-based far-contrast row or a zero arm"
       - "near/far classes follow world.FAMILY, unsupported at age 10 (DC blind review)"
@@ -1060,7 +1062,7 @@ mechanisms:
                                      .07-.08 (Malmberg & Martin 2019); the short-lag form replaced it in the release base (D0029)'
       - name: "state matters more on harder items"
         mechanism: 'Withheld until the study it comes from is published; the setting stands as set.'
-        discriminating_prediction: "PISA: anxiety costs more on harder items (-0.022), self-efficacy helps more (+0.036); an additive term cannot produce a difficulty slope (findings.yaml F-pisa-affect; archived MODEL-OF-LEARNING.md P8)"
+        discriminating_prediction: "PISA: anxiety costs more on harder items (-0.011; -0.022 before a scoring fix), self-efficacy helps more (+0.005; was +0.036); an additive term cannot produce a difficulty slope (findings.yaml F-pisa-affect; archived MODEL-OF-LEARNING.md P8)"
       - name: effort and attention as two states
         mechanism: "effort (intensity, persistence; Brehm motivational intensity) and attention (sustained focus, lapses, mind-wandering; Smallwood & Schooler) vary separately: high effort with lapses, or focus with little effort"
         discriminating_prediction: "lapses widen both RT tails (McVay & Kane 2012: TUT r .304 with the slow tail, -.260 with the fastest responses) and give errors on easy items at normal or slow speed; low effort gives rapid guesses and giving up on hard items; motive moves the lapse rate (Seli 2015; Epstein 2011, children), so the two are coupled, not independent; the test is whether the slow-tail share and the rapid-guess share can rise together within one session (a single scalar cannot), on ASSISTments 2012-13 ms_first_response and Junyi 2020 RTs after a planted-effect floor (K58)"
@@ -1087,6 +1089,9 @@ mechanisms:
           the model .86; against the persistent term (findings.yaml F-effort-persistence)'
       - '9 Nov 2026, PISA affect (a separate study): anxiety costs more on harder items (-0.022), self-efficacy helps
           more (+0.036): against the additive form (findings.yaml F-pisa-affect)'
+      - '12 Dec 2026, PISA affect rescored (two-digit maths items scored by the OECD codebook): anxiety x demand -0.011
+          [-0.016, -0.007], self-efficacy x demand +0.005 [+0.000, +0.010]; both still SUPPORTED, at half and a seventh
+          of the earlier sizes: still against the additive form, more weakly (findings.yaml F-pisa-affect)'
       - '10 Nov 2026, grey-box removal batch: DRIFT_SD 0 NOT RUN. The rate drift is not in the base (world.py draws it
           only with RIVAL containing C, never adopted, v7a); the quick check changed 0 of 448 statistics. This rival removes
           nothing; recorded as an unadopted rival, corrected'
