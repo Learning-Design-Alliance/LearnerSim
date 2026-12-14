@@ -1,0 +1,79 @@
+{
+ "about": "E3's weeks-out accuracy interval layer (INFL), adopted by the research programme study e3-assimilation (dispersion; read once 14 Dec 2026, verdict ADOPT-INFL). tau2 per corpus was fitted from per-learner forecast errors of E3 as flown after gaps of 7 days or more on assist17 and bridge06; interval score improvement over RAW +.031 and +.007. The constants are the study's registered ones and every value was copied from the study by script, none typed.",
+ "source": {
+  "study": "research programme study e3-assimilation (dispersion)",
+  "verdict": "INFL ADOPTED FOR E3'S WEEKS-OUT ACCURACY INTERVALS (BETTER THAN RAW ON EVERY CORPUS, NO N-BAND STRATUM LOWER END AT OR BELOW -m)",
+  "read": "2026-12-14"
+ },
+ "alpha": 0.1,
+ "z": 1.6448536269514722,
+ "n_min": 5,
+ "eps": 1e-09,
+ "pbar_clip": 1e-06,
+ "long_gap_days": 7.0,
+ "long_gap_from": "the study's long-gap stratum: days since the learner's previous answer on the component >= long_gap_days",
+ "n_bands": [
+  [
+   5,
+   9
+  ],
+  [
+   10,
+   19
+  ],
+  [
+   20,
+   49
+  ],
+  [
+   50,
+   1000000000
+  ]
+ ],
+ "margin_m": 0.05,
+ "folds": 5,
+ "corpora": {
+  "assist17": {
+   "tau2": 0.04633669945213037,
+   "tau2_from": "the study's estimate on all five folds (E3 as flown), mean of tau2_l over learners with n >= n_min",
+   "tau2_interval_95": [
+    0.027093681128202297,
+    0.06494281251847872
+   ],
+   "n_learners_G4": 1533,
+   "reading": {
+    "IS_RAW": 0.4773402303256154,
+    "IS_INFL": 0.4460280667588665,
+    "coverage_RAW": 0.8049575994781474,
+    "coverage_INFL": 0.8825831702544031,
+    "D_INFL": 0.03131216356674883,
+    "D_INFL_interval_95": [
+     0.02298773013581945,
+     0.04010348675930423
+    ],
+    "from": "the study's reading after gaps of 7 days or more: mean interval scores, coverages and IS(RAW) - IS(INFL) with its 95% learner-bootstrap interval"
+   }
+  },
+  "bridge06": {
+   "tau2": 0.03893585112792772,
+   "tau2_from": "the study's estimate on all five folds (E3 as flown), mean of tau2_l over learners with n >= n_min",
+   "tau2_interval_95": [
+    -0.009034773481475248,
+    0.10229836201499835
+   ],
+   "n_learners_G4": 950,
+   "reading": {
+    "IS_RAW": 0.47741621027762055,
+    "IS_INFL": 0.4706788265272145,
+    "coverage_RAW": 0.8736842105263158,
+    "coverage_INFL": 0.9063157894736842,
+    "D_INFL": 0.006737383750406138,
+    "D_INFL_interval_95": [
+     0.0006207979097577082,
+     0.013036601073968196
+    ],
+    "from": "the study's reading after gaps of 7 days or more: mean interval scores, coverages and IS(RAW) - IS(INFL) with its 95% learner-bootstrap interval"
+   }
+  }
+ }
+}
