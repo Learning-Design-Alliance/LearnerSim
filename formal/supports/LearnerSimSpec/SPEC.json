@@ -954,6 +954,13 @@
    "from": "2d86894897f1df24e4dffa99ba64c69523d2b2d0ba1ff81e0e5658ee32286209",
    "to": "41b641ba8497efae3e4e9a16dfb6ff2f4020807c8ad1a246af949e1b8a96285e",
    "reason": "ATL_GROWTH, a branch added behind a switch that is off by default (the learning rate times exp(ATL_G z(pi))): off, or with ATL_G 0, every line the spec covers runs as before and the outputs are byte-identical (checks/test_atl_growth_identity.py); the spec assumes ATL_GROWTH 0"
+  },
+  {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "a80b9683cbaa45a9943091b3eed54f4492230d82a3ddf52e2c3e474931fd0293",
+   "to": "4a634589f46db2c0e77175101cfbe4d9edc73cebce9e01d7dd515dd254acfb72",
+   "reason": "K16 free item loadings, an option off by default (run_filter(loadings=...), run by run_filter_loadings): off (loadings None and absent from m.meta), the only added line is the dispatch and every line the spec covers runs as before, byte-identical (checks/test_e3_loadings.py OFF); at zero departure the option equals E3 to 1e-9 (NESTS)"
   }
  ]
 }

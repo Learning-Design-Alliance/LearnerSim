@@ -5,6 +5,8 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **Patch: K16 free item loadings in E3's filter, off** (`run_filter(loadings=...)`, `m.meta["loadings"]`; `estimator.run_filter_loadings`, `k16_identity`, `k16_std`, `k16_from_std`). On, each item's weight on the general level and on each of its components' own parts is free (multipliers eg, eu on E3's coefficients), and the filter keeps a message on (g, u_k) per learner and component in place of E3's scalar message on s_k, so an item can load on both. At zero departure it is E3 to 1e-9; off, run_filter is byte-identical (the only added line is the dispatch); built for the default path and decay_read (the gap term, random effects, spare_general and item variances are refused; no claim-time history). Six invariants as property tests (`checks/test_e3_loadings.py`: OFF, NESTS, SCALE (the scale step to K16's standardised loadings and its rescale invariance), G-ONLY, REACHES, GUARDS); `run_filter` marked unchanged for the spec. Nothing is fitted here and no default, band or target moves; the loadings are fitted by a separate study.
+
 - **Patch: approaches to learning on growth, off** (`ATL_GROWTH`, default 0; `ATL_G`). On, `rate()` (every lesson,
   practice and task gain) is multiplied by exp(ATL_G z(pi)), pi's behavioural side scaling the learning rate beyond
   its routes through effort, optional practice and quitting. The evidence is UNDECIDED (ECLS-K:2011 grades 4 to 5:

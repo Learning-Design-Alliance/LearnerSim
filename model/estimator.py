@@ -472,7 +472,8 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
 
 # ---------------------------------------------------------------- E3 family: the filter and its sites
 
-def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine="own", re=None, spare_general=None):
+def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine="own", re=None, spare_general=None,
+               loadings=None):
     """The coupled filter (dense prior, one factor) on the attempts: per attempt the predictive P, m, v; the history
     of every (learner, component) evidence after each update (for claim-time posteriors); the clipped-site count.
 
@@ -491,7 +492,15 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     and each component's own part from the decayed store as before. So forgetting reaches only the component-specific
     part of the learner's state, not the shared factor (the e3-decay-rivals study's SPARE arm). The sites, the history
     and every claim read the decayed store, as without it. With no time elapsed both stores are equal and the outputs
-    are E3's bit for bit; off, no line of the default path changes (checks/test_e3_spare_general.py)."""
+    are E3's bit for bit; off, no line of the default path changes (checks/test_e3_spare_general.py).
+
+    loadings (option, off by default; None reads m.meta.get("loadings")): K16's free item loadings, run by
+    run_filter_loadings (its docstring has the algebra). None there too runs E3 unchanged: this one dispatch is the
+    only line the default path gains (checks/test_e3_loadings.py)."""
+    lo = m.meta.get("loadings") if loadings is None else loadings
+    if lo is not None:
+        return run_filter_loadings(at, m, lo, prior=prior, adf=adf, decay_read=decay_read, engine=engine, re=re,
+                                   spare_general=spare_general)
     pr = m.prior if prior is None else prior
     decay_read = m.meta.get("decay_read", False) if decay_read is None else decay_read
     spare_general = bool(m.meta.get("spare_general", False) if spare_general is None else spare_general)
@@ -617,6 +626,148 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         out["P_point"] = Ppt                               # the same run's prediction at the item's mode
         out["P_b"] = _P_item_b(at, m, mout, vout)          # difficulty-only widening, reported (Addendum 2, 3)
     return out
+
+
+# ---------------------------------------------------------------- K16: free item loadings (option)
+# E3 gives each answer one site on its component's whole state s_k = mu_k + lambda_k g + u_k, so an item's weight on
+# the general level g is fixed at a_i lambda_k and its weight on the component's own part u_k at a_i (the N1 form of
+# research study k16-real). K16 frees both per item: the item's latent combination is
+#     x_i = sum_k mu_k / nS + sum_k (eg_i lambda_k / nS) g + sum_k (eu_ik / nS) u_k,
+# eg_i and eu_ik multipliers on N1's coefficients (all 1: N1, E3 itself). So the filter tracks g and each u_k
+# separately: each (learner, component) store is a Gaussian message on (g, u_k) (a 2 x 2 precision and a 2-vector),
+# not E3's scalar message on s_k. E3's message (q, s) is the rank-1 case, precision q v v^T and linear term
+# (s - mu_k q) v with v = (lambda_k, 1); every slot direction is v when eg = eu = 1, so K16 at zero departure is E3
+# (checks/test_e3_loadings.py, to 1e-9). The research study holds the rank-r version with a graph prior.
+# The loadings live in E3's units here; k16_std / k16_from_std are the scale step to K16's standardised loadings
+# (each latent at unit prior variance, the item's slope a_i folded in): Lg_i = a_i eg_i mean_k lambda_k,
+# Lm_ik = a_i eu_ik sqrt(D_k) / nS. Off by default (m.meta has no "loadings"): run_filter is E3 byte for byte.
+
+def k16_identity(n_items: int, smax: int) -> dict:
+    """The zero departure: every multiplier 1 (K16 equals N1, which is E3)."""
+    return {"eg": np.ones(n_items), "eu": np.ones((n_items, smax))}
+
+
+def k16_std(m: Model, lo: dict, item_slots: np.ndarray, prior=None) -> tuple:
+    """The scale step, E3 units -> K16's standardised loadings. item_slots (I x smax, -1 padded): each item's
+    components in the slot order the filter reads (Att.S's row for that item). Returns (Lg (I,), Lm (I, smax), 0 on
+    padded slots)."""
+    pr = m.prior if prior is None else prior
+    lam, D = pr.W[:, 0], pr.D
+    M = item_slots >= 0
+    Sc = np.where(M, item_slots, 0)
+    nS = np.maximum(M.sum(1), 1)
+    Lg = m.a * lo["eg"] * (np.where(M, lam[Sc], 0).sum(1) / nS)
+    Lm = np.where(M, m.a[:, None] * lo["eu"] * np.sqrt(D[Sc]) / nS[:, None], 0.0)
+    return Lg, Lm
+
+
+def k16_from_std(m: Model, Lg: np.ndarray, Lm: np.ndarray, item_slots: np.ndarray, prior=None) -> dict:
+    """The scale step's inverse: standardised loadings -> multipliers (an item whose mean lambda is 0 keeps eg 1)."""
+    pr = m.prior if prior is None else prior
+    lam, D = pr.W[:, 0], pr.D
+    M = item_slots >= 0
+    Sc = np.where(M, item_slots, 0)
+    nS = np.maximum(M.sum(1), 1)
+    gbar = m.a * (np.where(M, lam[Sc], 0).sum(1) / nS)
+    eg = np.where(np.abs(gbar) > 1e-12, Lg / np.where(np.abs(gbar) > 1e-12, gbar, 1.0), 1.0)
+    ubar = m.a[:, None] * np.sqrt(D[Sc]) / nS[:, None]
+    eu = np.where(M, Lm / np.where(M, ubar, 1.0), 1.0)
+    return {"eg": eg, "eu": eu}
+
+
+def run_filter_loadings(at: Att, m: Model, lo: dict, prior=None, adf=True, decay_read=None, engine="own", re=None,
+                        spare_general=None):
+    """E3's filter with K16's free item loadings lo = {"eg": (I,), "eu": (I, smax)} (multipliers on N1's coefficients;
+    eu's columns follow the slot order of Att.S, which is the item's for every row). Per step, for learner l:
+      each component's message (Lam_k 2 x 2, eta_k 2) on (g, u_k), decayed by the forgetting law as E3's (q, s) are
+      (lazily at the component's update, or before the read with decay_read);
+      u_k integrated out under N(0, D_k): den = 1 + D Lam22, Lam'11 = Lam11 - D Lam12^2 / den,
+      eta'1 = eta1 - D Lam12 eta2 / den; g's posterior A = 1 + sum_k Lam'11, mg = sum eta'1 / A, vg = 1/A;
+      E[u_k | g] = kap_k + al_k g, kap = D eta2 / den, al = -D Lam12 / den, Var = D / den;
+      the item's coefficients gam_k = eg lambda_k / nS on g and nu_k = eu_k / nS on u_k:
+      m = sum mu_k / nS + sum gam_k mg + sum nu_k (kap_k + al_k mg), Lg = sum (gam_k + nu_k al_k),
+      v = Lg^2 vg + sum nu_k^2 D / den;
+      the step (e3_core.step) at (m + beta x, v) gives (g~, J); slot k gets the site along d_k = nS (gam_k, nu_k):
+      Lam_k += (J / nS) d d^T, eta_k += ((J d.E[(g, u_k)] + g~) / nS) d.
+    Built for the default path and decay_read: no gap term, no random effects, no spare_general store, items at their
+    modes; any of those raises. Returns P, m, v, J, the clipped count; "hist" is None (claim-time posteriors are not
+    built for this option)."""
+    pr = m.prior if prior is None else prior
+    decay_read = m.meta.get("decay_read", False) if decay_read is None else decay_read
+    if engine != "own":
+        raise ValueError(f"engine {engine!r} is not in this repository: E3 runs on its own engine ('own')")
+    if (re is not None or m.meta.get("re") is not None or m.meta.get("gap") is not None or m.item_var is not None
+            or spare_general or m.meta.get("spare_general")):
+        raise NotImplementedError("loadings are built for E3's default path (and decay_read) only")
+    a, b, c, d, beta = m.items()
+    K = m.K
+    lam, D, mu = np.asarray(pr.W)[:, 0], pr.D, pr.mu
+    eg = np.asarray(lo["eg"], float)
+    eu = np.asarray(lo["eu"], float)
+    smax = at.S.shape[1]
+    if eu.shape[1] < smax:
+        raise ValueError("loadings['eu'] has fewer slot columns than the answers' slots")
+    eu = eu[:, :smax]
+    nl = at.nl
+    L11, L12, L22 = np.zeros((nl, K)), np.zeros((nl, K)), np.zeros((nl, K))
+    e1, e2 = np.zeros((nl, K)), np.zeros((nl, K))
+    tl = np.full((nl, K), np.nan)
+    Pout, mout, vout, Jout = np.empty(at.n), np.empty(at.n), np.empty(at.n), np.empty(at.n)
+    law = FORGET
+    fst = law.init(nl, K) if law.stateful else None
+    for idx in at.steps:
+        l = at.l[idx]
+        t = at.t[idx]
+        M = at.M[idx]
+        Mf = M.astype(float)
+        Sc = np.where(M, at.S[idx], 0)
+        rr_all = law.r_rows(fst, l, t[:, None] - tl[l], t)
+        a11, a12, a22, h1, h2 = L11[l], L12[l], L22[l], e1[l], e2[l]
+        if decay_read:
+            a11, a12, a22, h1, h2 = (z * rr_all for z in (a11, a12, a22, h1, h2))
+        den = 1 + D[None, :] * a22
+        p11 = a11 - D[None, :] * a12 * a12 / den
+        p1 = h1 - D[None, :] * a12 * h2 / den
+        A = 1 + p11.sum(1)
+        mg, vg = p1.sum(1) / A, 1 / A
+        rows = np.arange(len(idx))[:, None]
+        k11, k12, k22, k1, k2 = (z[rows, Sc] for z in (a11, a12, a22, h1, h2))
+        Dk, muk, lk = D[Sc], mu[Sc], lam[Sc]
+        denk = 1 + Dk * k22
+        kap = Dk * k2 / denk
+        al = -Dk * k12 / denk
+        resid = Dk / denk
+        nS = at.nS[idx].astype(float)
+        it = at.i[idx]
+        gam = eg[it][:, None] * lk / nS[:, None] * Mf
+        nu = eu[it] / nS[:, None] * Mf
+        Eu = kap + al * mg[:, None]
+        mm = (muk * Mf).sum(1) / nS + (gam * mg[:, None]).sum(1) + (nu * Eu).sum(1)
+        Lg = (gam + nu * al).sum(1)
+        v = Lg ** 2 * vg + (nu * nu * resid).sum(1)
+        sx = mm + beta * at.x[idx]
+        Pout[idx] = GS._probit_P(a[it], b[it], c[it], d[it], sx, v)
+        mout[idx], vout[idx] = mm, v
+        g, J = F.step(a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
+        Jout[idx] = J
+        if not decay_read:
+            rr = rr_all[rows, Sc]
+            k11, k12, k22, k1, k2 = (z * rr for z in (k11, k12, k22, k1, k2))
+        d1, d2 = nS[:, None] * gam, nS[:, None] * nu                 # the slot's direction on (g, u_k)
+        Ed = d1 * mg[:, None] + d2 * Eu
+        w = (J / nS)[:, None]
+        val = ((J[:, None] * Ed + g[:, None]) / nS[:, None])
+        n11, n12, n22 = k11 + w * d1 * d1, k12 + w * d1 * d2, k22 + w * d2 * d2
+        n1, n2 = k1 + val * d1, k2 + val * d2
+        r_, c_ = np.nonzero(M)
+        lr, kr = l[r_], Sc[r_, c_]
+        L11[lr, kr], L12[lr, kr], L22[lr, kr] = n11[r_, c_], n12[r_, c_], n22[r_, c_]
+        e1[lr, kr], e2[lr, kr] = n1[r_, c_], n2[r_, c_]
+        tl[lr, kr] = t[r_]
+        if fst is not None:
+            law.update(fst, lr, kr, t[r_], at.y[idx][r_])
+    return {"P": Pout, "m": mout, "v": vout, "J": Jout, "hist": None, "clipped": int((Jout < 1e-9).sum()),
+            "decay_read": bool(decay_read), "loadings": True}
 
 
 # ---------------------------------------------------------------- E3-A12+RE: learner and day random effects (option)

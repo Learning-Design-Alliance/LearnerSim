@@ -123,6 +123,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_spec_properties.py
+      - name: "E3's K16 free-loading option: off byte-identical, nests E3 at zero departure, scale step (checks/test_e3_loadings.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_loadings.py
       - name: "The no-age-input rival's switch, off byte-identical and acting only past cycle 0 (checks/test_no_age_input.py; #342)"
         env:
           OMP_NUM_THREADS: "1"
