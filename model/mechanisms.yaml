@@ -1990,6 +1990,11 @@ mechanisms:
                                      S3 found learner-level dynamics NOT JUSTIFIED; if the held-out targets stay in band
                                      with RATE_COMMON 1, the per-learner rate is surplus (findings.yaml F-learning-rate,
                                      F-greybox)'
+      - name: approaches to learning raise growth beyond effort
+        mechanism: "conscientiousness pi's behavioural side (attentiveness, persistence, organisation, as teachers rate approaches to learning) scales the learning rate itself, beyond pi's routes through effort, optional practice and quitting"
+        discriminating_prediction: "teacher-rated approaches to learning predict next-year maths growth beyond prior maths and working memory; on ECLS-K:2011 grades 4 to 5 they add +0.036 [+0.021, +0.051] SD per SD, above 0 but under the 0.05 margin: UNDECIDED, so a fit keeps 0 in range"
+        switch: "ATL_GROWTH (0 off; byte-identical off and on with ATL_G 0; checks/test_atl_growth_identity.py, invariants in checks/test_atl_growth.py): rate() times exp(ATL_G z(pi)); floor in experiments/sel-atl-growth-floor"
+        repo_evidence: "none: a detection floor only (experiments/sel-atl-growth-floor), no data test run"
       - name: task-specific combination rule
         mechanism: "each task has its own conjunctivity (min for essential steps, mean or max for alternatives), as in conjunctive vs compensatory knowledge-component models (AFM variants)"
         discriminating_prediction: "on multi-skill items, the weakest component predicts errors far more than the mean on conjunctive tasks and not on compensatory ones; fit both on step data and compare per task type"

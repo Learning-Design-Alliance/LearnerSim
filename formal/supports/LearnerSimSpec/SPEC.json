@@ -947,6 +947,13 @@
    "from": "92b2523c7c4fca010ec4280437292586bbb79e26f364f8583a8f2c741e25273b",
    "to": "4994dce59a78fba073a14d54c5f5e886cc50e9a763066079426ac67f5ab3ac38",
    "reason": "MNEMONIC, branches added behind a switch that is off by default (the item-locus trace read beside item memory, and its clock reset on a success): off, every line the spec covers runs as before and the outputs are byte-identical (checks/test_mnemonic_identity.py); the spec assumes MNEMONIC 0"
+  },
+  {
+   "file": "model/world.py",
+   "function": "rate",
+   "from": "2d86894897f1df24e4dffa99ba64c69523d2b2d0ba1ff81e0e5658ee32286209",
+   "to": "41b641ba8497efae3e4e9a16dfb6ff2f4020807c8ad1a246af949e1b8a96285e",
+   "reason": "ATL_GROWTH, a branch added behind a switch that is off by default (the learning rate times exp(ATL_G z(pi))): off, or with ATL_G 0, every line the spec covers runs as before and the outputs are byte-identical (checks/test_atl_growth_identity.py); the spec assumes ATL_GROWTH 0"
   }
  ]
 }

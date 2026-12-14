@@ -745,6 +745,18 @@ FAT_SD_BY_SUBJECT = ()
 # statistic on simulated sittings, and wave 7 fits them. Only test_score reads them.
 ANX_DEMAND = 0
 ANX_DC, ANX_DC2, ANX_DO, ANX_O, ANX_OMIT_P = -0.0114, 0.0, 0.0009, 0.0254, 0.0
+# ATL_GROWTH (switch, default 0 = off; the SEL approaches-to-learning candidate, TEST FIRST: its evidence is UNDECIDED).
+# NOT FITTED, NO BAND, off by default and byte-identical off (checks/test_atl_growth_identity.py; invariants as property
+# tests in checks/test_atl_growth.py). On, the learning rate (rate(), so every lesson, practice and task gain) is
+# multiplied by exp(ATL_G z(pi)), z(pi) conscientiousness standardised over the cohort (draw-free): approaches to
+# learning (attentiveness, persistence, organisation, as teachers rate them) are pi's behavioural side, and the term is
+# growth beyond what pi already does through effort, optional practice and quitting. Source: on ECLS-K:2011
+# (grade 4 to 5 maths, n 5,049), teacher-rated approaches to learning add +0.036 [+0.021, +0.051] SD of next-year maths
+# per SD beyond prior maths and working memory (an errors-in-variables regression), above 0 but under the 0.05 margin,
+# so UNDECIDED; a fit should keep 0 inside its range. ATL_G is a placeholder; the floor (experiments/sel-atl-growth-floor)
+# maps it to the study's statistic. Only rate() reads it.
+ATL_GROWTH = 0
+ATL_G = 0.05
 N_SETTINGS = 24
 FAMILY = {MATHS: SCIENCE, SCIENCE: MATHS, VERBAL: HISTORY, HISTORY: VERBAL}
 CONTEXT_SD = 0.6
@@ -2627,9 +2639,18 @@ def rate(w: World, idx=None):
         r = np.exp(RATE_B * w.b + RATE_V * w.value[:, list(TAUGHT)].mean(1) + w.engage + w.drift)
     if COND_LEVEL or CARRY_KAPPA:  # D0036
         r = r * np.exp(RATE_B * _cond_eff(w))
+    if ATL_GROWTH and ATL_G:  # approaches to learning on growth (draw-free)
+        r = r * atl_mult(w.pi)
     if RATE_COMMON:
         r = np.full_like(r, r.mean())
     return r if idx is None else r[idx]
+
+
+def atl_mult(pi) -> np.ndarray:
+    """ATL_GROWTH: the learning-rate multiplier exp(ATL_G z(pi)), z over the cohort (all 1 when pi does not vary)."""
+    pi = np.asarray(pi, float)
+    sd = pi.std()
+    return np.exp(ATL_G * ((pi - pi.mean()) / sd if sd > 0 else np.zeros_like(pi)))
 
 
 def lessons(w: World, idx=None, ks=None):

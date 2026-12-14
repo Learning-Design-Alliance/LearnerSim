@@ -173,6 +173,17 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_anx_demand.py
+      - name: "Approaches to learning on growth (ATL_GROWTH), off byte-identical to the code before it (checks/test_atl_growth_identity.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the pre-switch code is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_atl_growth_identity.py
+      - name: "Approaches to learning on growth's invariants as property tests (checks/test_atl_growth.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_atl_growth.py
       - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
         run: python3 checks/test_disc_v2_sealing.py
   contributor-checks:
