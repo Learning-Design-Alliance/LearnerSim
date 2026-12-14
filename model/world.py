@@ -722,6 +722,29 @@ FAT_SD, FAT_RHO, FAT_EXP, FAT_TRAIN, FAT_TRAIN_SCOPE, FAT_BREAK, FAT_RECOVER = 0
 # each mean one, and leaves FAT_RHO the correlation of the log slopes (the TIMSS arms reading: one FAT_SD could not
 # give TIMSS's maths slope SD .62 beside science .40). Off, or every entry equal to FAT_SD: byte-identical to FAT_SD.
 FAT_SD_BY_SUBJECT = ()
+# ANX_DEMAND (switch, default 0 = off; the SEL anxiety x item-demand candidate: findings.yaml F-pisa-affect, rescored, and
+# its conditional-form follow-up). NOT FITTED, NO BAND, off by default and byte-identical off
+# (checks/test_anx_demand_identity.py; its invariants as property tests in checks/test_anx_demand.py). On, every learner
+# carries a maths-anxiety trait a ~ N(0, 1), drawn once from its own stream keyed on the seed (independent of every other
+# state; the world's stream is untouched), and a test sitting (test_score) reads it against each item's demand: its
+# difficulty less the cohort's mean ability on its component (how hard it is for the cohort, what a test's observed
+# item difficulty measures), standardised over the sitting's cells (dz). Two channels:
+#   answer:   the logit of the observed chance of credit (after slip, guessing and familiarity; before rapid guessing
+#             and confusion, which replace it) gains (ANX_DC a + ANX_DC2 (a^2 - 1)) dz. ANX_DC is the linear anxiety x
+#             demand term (PISA 2022, rescored: -0.0114 [-0.0159, -0.0068] logit per SD of anxiety per SD of demand,
+#             with self-efficacy and belonging in the model); ANX_DC2 bends it smoothly (the follow-up's spline: the local
+#             term rises from about -0.030 at the 10th percentile of anxiety to +0.017 at the 90th; no threshold). Both
+#             terms are centred: their mean over a ~ N(0, 1) is 0 at every demand, and on a fixed form each learner's
+#             sum over the sitting's items is 0, so the sitting's mean logit is unchanged.
+#   omission: with ANX_OMIT_P > 0 an item is omitted (scored not correct) with chance
+#             logistic(logit(ANX_OMIT_P) + ANX_O a + ANX_DO a dz), from the anxiety stream; ANX_OMIT_P 0 is no omission
+#             channel at all. PISA 2022, rescored: anxiety main +0.0254 [+0.0095, +0.0414], anxiety x demand
+#             +0.0009 [-0.0074, +0.0093] on logit omission; omission rate .047.
+# Practice attempts (attempt) are not touched: the evidence is on test sittings. The constants are the study's printed
+# values as placeholders on the observed logit; the floor (experiments/sel-anx-demand-floor) reads the study's own
+# statistic on simulated sittings, and wave 7 fits them. Only test_score reads them.
+ANX_DEMAND = 0
+ANX_DC, ANX_DC2, ANX_DO, ANX_O, ANX_OMIT_P = -0.0114, 0.0, 0.0009, 0.0254, 0.0
 N_SETTINGS = 24
 FAMILY = {MATHS: SCIENCE, SCIENCE: MATHS, VERBAL: HISTORY, HISTORY: VERBAL}
 CONTEXT_SD = 0.6
@@ -4489,6 +4512,9 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     q = respond(logistic_resp(eta), known(th / Lk)) / (1 + np.exp(-(NOTICE_K * (span - dist) + NOTICE_0)))
     lure = (np.random.default_rng(form) if form is not None else w.rng).random(n_items)
     p = RSP.observed(q, fmt == "mc", FAM_REC, np.take_along_axis(w.fam, k, 1), (1 - lure), options=options)
+    if ANX_DEMAND:  # anxiety x item demand, the answer channel, on the observed credit logit (draw-free; the trait is
+        a_x, dz = anx_trait(w)[:, None], demand_z(delta - item_cohort_ability(th, k))  # drawn once, own stream)
+        p = anx_answer_p(p, a_x, dz)
     p = np.where(tau < -1.8, RSP.floor(fmt == "mc", options) if FIX_GUESS_FLOOR else RSP.CHANCE_MC, p)
     if select:
         in_pool = np.zeros(K + 1, bool)
@@ -4511,7 +4537,65 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
         confused = w.rng.random((n, n_items)) < 1 - (1 - p_l) * (1 - p_r)
         p = np.where(confused, RSP.floor(fmt == "mc", options), p)
     y = w.rng.random((n, n_items)) < p
+    if ANX_DEMAND and ANX_OMIT_P > 0:  # the omission channel: drawn from the anxiety stream, after the main draws
+        omit = w.anx_rng.random((n, n_items)) < anx_omit_p(a_x, dz)
+        y = y & ~omit
+        w.anx_omit = omit  # the last sitting's omissions, for a harness (read by no dynamics)
     return (y, k) if raw else y.mean(1)
+
+
+def anx_trait(w: World) -> np.ndarray:
+    """ANX_DEMAND: each learner's maths-anxiety trait, N(0, 1), drawn once from its own stream keyed on the seed (with
+    the omission stream beside it); the world's stream is untouched."""
+    if getattr(w, "anx", None) is None:
+        g = np.random.default_rng([int(w.seed), 7741])
+        w.anx = g.standard_normal(N_LEARNERS)
+        w.anx_rng = np.random.default_rng([int(w.seed), 7742])
+    return w.anx
+
+
+def item_cohort_ability(th, k) -> np.ndarray:
+    """ANX_DEMAND: for each cell of a sitting (components k, the learners' knowledge th, both n x items), the cohort's mean
+    ability on the cell's component, so that difficulty less it is how hard the item is for the cohort (the demand a test's
+    observed item difficulty measures)."""
+    k, a = np.asarray(k), ability(np.asarray(th))
+    s = np.zeros(K)
+    c = np.zeros(K)
+    np.add.at(s, k.ravel(), a.ravel())
+    np.add.at(c, k.ravel(), 1)
+    return (s / np.maximum(c, 1))[k]
+
+
+def demand_z(delta) -> np.ndarray:
+    """ANX_DEMAND: item demand standardised over the sitting's cells (0 when it is the same everywhere)."""
+    delta = np.asarray(delta, float)
+    sd = delta.std()
+    return (delta - delta.mean()) / sd if sd > 0 else np.zeros_like(delta)
+
+
+def anx_answer_term(a, dz):
+    """ANX_DEMAND, answer channel: (ANX_DC a + ANX_DC2 (a^2 - 1)) dz on the response logit (0 where both terms are 0)."""
+    if not ANX_DC and not ANX_DC2:
+        return 0.0
+    return (ANX_DC * a + ANX_DC2 * (a * a - 1.0)) * dz
+
+
+def anx_answer_p(p, a, dz):
+    """ANX_DEMAND, answer channel: the chance of credit p moved by anx_answer_term on its logit (p unchanged, the same
+    array, where both terms are 0)."""
+    t = anx_answer_term(a, dz)
+    if np.isscalar(t) and t == 0.0:
+        return p
+    pc = np.clip(p, 1e-12, 1 - 1e-12)
+    return 0.5 * (1.0 + np.tanh(0.5 * (np.log(pc) - np.log1p(-pc) + t)))
+
+
+def anx_omit_p(a, dz):
+    """ANX_DEMAND, omission channel: logistic(logit(ANX_OMIT_P) + ANX_O a + ANX_DO a dz); 0 when ANX_OMIT_P is 0."""
+    if ANX_OMIT_P <= 0:
+        return np.zeros(np.broadcast(a, dz).shape)
+    base = np.log(ANX_OMIT_P / (1.0 - ANX_OMIT_P))
+    return 0.5 * (1.0 + np.tanh(0.5 * (base + ANX_O * a + ANX_DO * a * dz)))  # the logistic, without overflow
 
 
 def d2_dissim(w: World, k):

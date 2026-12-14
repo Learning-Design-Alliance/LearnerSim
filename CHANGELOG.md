@@ -5,6 +5,18 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **Patch: anxiety x item demand on test sittings, off** (`ANX_DEMAND`, default 0; `ANX_DC`, `ANX_DC2`, `ANX_DO`,
+  `ANX_O`, `ANX_OMIT_P`). On, every learner carries a maths-anxiety trait (N(0, 1), its own stream, independent of
+  every other state), and `test_score` reads it against each item's demand (difficulty less the cohort's mean ability
+  on the item's component, standardised over the sitting). Answer channel: the observed credit logit gains
+  (ANX_DC a + ANX_DC2 (a^2 - 1)) dz, centred so a sitting's mean logit is unchanged. Omission channel (ANX_OMIT_P > 0):
+  an item is omitted, scored not correct, with chance logistic(logit(ANX_OMIT_P) + ANX_O a + ANX_DO a dz). The
+  constants hold PISA 2022's printed values (findings.yaml F-pisa-affect, rescored) as placeholders; nothing is fitted
+  and there is no band. Off, and on with every strength at 0, the run is byte-identical to the code before it
+  (`checks/test_anx_demand_identity.py`); eight invariants are property tests (`checks/test_anx_demand.py`); the
+  detection floor reads the study's own statistic on simulated sittings (`experiments/sel-anx-demand-floor`). Practice
+  attempts are unchanged. No default, band or target moves.
+
 - **LAPSE-RLC refitted: N = 45** (D0075's note of 11 Dec 2026; `model/claim_reader.py`, `LAPSE_RLC`). The 1.2.0
   default claim reader's recency window was chosen from fits that had not converged (one cold start per N); refitted
   from several starts with a convergence check, the registered rule (largest training likelihood) picks N = 45, and

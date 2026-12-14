@@ -1,0 +1,17 @@
+{
+ "F1_centred_mean": "0",
+ "F1": true,
+ "F2_slope": "2*a*c2 + c1",
+ "F2_iqr_contrast": "4*sqrt(2)*c2*erfinv(1/2)",
+ "F2_c2": "sqrt(2)*D/(8*erfinv(1/2))",
+ "F2_c2_values": {
+  "est": 0.00871028803372041,
+  "lo": 0.007524206258915929,
+  "hi": 0.009859304753062252
+ },
+ "F2": true,
+ "F3_partition_residual": "0",
+ "F3": true,
+ "F4_residual": "0",
+ "F4": true
+}
