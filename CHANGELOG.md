@@ -5,6 +5,15 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **Patch: approaches to learning on growth, off** (`ATL_GROWTH`, default 0; `ATL_G`). On, `rate()` (every lesson,
+  practice and task gain) is multiplied by exp(ATL_G z(pi)), pi's behavioural side scaling the learning rate beyond
+  its routes through effort, optional practice and quitting. The evidence is UNDECIDED (ECLS-K:2011 grades 4 to 5:
+  +0.036 [+0.021, +0.051] SD of next-year maths per SD of teacher-rated approaches to learning, under the 0.05 margin),
+  so this is test-first and a fit keeps 0 in range. `ATL_G` 0.05 is a placeholder; not fitted, no band. Off, and on
+  with ATL_G 0, byte-identical (`checks/test_atl_growth_identity.py`); seven invariants as property tests
+  (`checks/test_atl_growth.py`); `rate` marked unchanged for the spec; floor in `experiments/sel-atl-growth-floor`.
+  No default, band or target moves.
+
 - **Patch: anxiety x item demand on test sittings, off** (`ANX_DEMAND`, default 0; `ANX_DC`, `ANX_DC2`, `ANX_DO`,
   `ANX_O`, `ANX_OMIT_P`). On, every learner carries a maths-anxiety trait (N(0, 1), its own stream, independent of
   every other state), and `test_score` reads it against each item's demand (difficulty less the cohort's mean ability
