@@ -1063,6 +1063,8 @@ mechanisms:
       - name: "state matters more on harder items"
         mechanism: 'Withheld until the study it comes from is published; the setting stands as set.'
         discriminating_prediction: "PISA: anxiety costs more on harder items (-0.011; -0.022 before a scoring fix), self-efficacy helps more (+0.005; was +0.036); an additive term cannot produce a difficulty slope (findings.yaml F-pisa-affect; archived MODEL-OF-LEARNING.md P8)"
+        switch: "ANX_DEMAND (0 off; byte-identical off and on with ANX_DC, ANX_DC2 and ANX_OMIT_P at 0; checks/test_anx_demand_identity.py, invariants in checks/test_anx_demand.py): a maths-anxiety trait read against item demand on test sittings, on the observed credit logit and an omission channel; floor in experiments/sel-anx-demand-floor"
+        repo_evidence: "none: a detection floor only (experiments/sel-anx-demand-floor), no data test run"
       - name: effort and attention as two states
         mechanism: "effort (intensity, persistence; Brehm motivational intensity) and attention (sustained focus, lapses, mind-wandering; Smallwood & Schooler) vary separately: high effort with lapses, or focus with little effort"
         discriminating_prediction: "lapses widen both RT tails (McVay & Kane 2012: TUT r .304 with the slow tail, -.260 with the fastest responses) and give errors on easy items at normal or slow speed; low effort gives rapid guesses and giving up on hard items; motive moves the lapse rate (Seli 2015; Epstein 2011, children), so the two are coupled, not independent; the test is whether the slow-tail share and the rapid-guess share can rise together within one session (a single scalar cannot), on ASSISTments 2012-13 ms_first_response and Junyi 2020 RTs after a planted-effect floor (K58)"

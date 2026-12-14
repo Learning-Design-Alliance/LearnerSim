@@ -194,6 +194,12 @@ functions:
   fatigue_sd: effort-state
   fatigue_slope: effort-state
   fatigue_position: effort-state
+  anx_trait: effort-state
+  item_cohort_ability: effort-state
+  demand_z: effort-state
+  anx_answer_term: effort-state
+  anx_answer_p: effort-state
+  anx_omit_p: effort-state
   _r188_kbar: cognitive-load
   _r188_known: cognitive-load
   _r188_no_halving: cognitive-load
@@ -503,6 +509,7 @@ constants:
     reason: 'cohort size and class formation: world scaffolding every mechanism runs on, not a mechanism'
     read_in:
     - age_precycles (dead)
+    - anx_trait (dead)
     - board_chance
     - build
     - fatigue_slope (dead)
@@ -630,6 +637,7 @@ constants:
     - composite_item
     - d2_dissim
     - init_miss_switches (dead)
+    - item_cohort_ability (dead)
     - logged_items
     - prereq_graph (dead)
     - set_prereq_graph (dead)
@@ -1505,6 +1513,49 @@ constants:
     read_in:
     - _check_effort_state
     - school_day
+  ANX_DEMAND:
+    owner: effort-state
+    path: state->item demand
+    reason: 'anxiety x item demand (ANX_DEMAND, off; the SEL anxiety candidate, effort-state rival "state matters more on
+      harder items"): not fitted, no band; byte-identical off (checks/test_anx_demand_identity.py)'
+    read_in:
+    - test_score
+  ANX_DC:
+    owner: effort-state
+    path: state->item demand
+    reason: 'ANX_DEMAND (off): the linear anxiety x demand term on the observed credit logit; placeholder at the study''s
+      printed value until wave 7 fits it'
+    read_in:
+    - anx_answer_term (dead)
+  ANX_DC2:
+    owner: effort-state
+    path: state->item demand
+    reason: 'ANX_DEMAND (off): the smooth bend of the anxiety x demand term (anxiety^2 - 1) x demand; placeholder at the
+      study''s printed value until wave 7 fits it'
+    read_in:
+    - anx_answer_term (dead)
+  ANX_DO:
+    owner: effort-state
+    path: state->item demand
+    reason: 'ANX_DEMAND (off): anxiety x demand on logit omission; placeholder at the study''s printed value until wave
+      7 fits it'
+    read_in:
+    - anx_omit_p (dead)
+  ANX_O:
+    owner: effort-state
+    path: state->item demand
+    reason: 'ANX_DEMAND (off): the anxiety main term on logit omission; placeholder at the study''s printed value until
+      wave 7 fits it'
+    read_in:
+    - anx_omit_p (dead)
+  ANX_OMIT_P:
+    owner: effort-state
+    path: state->item demand
+    reason: 'ANX_DEMAND (off): the base omission chance; 0, the default, is no omission channel (the study''s rate is
+      .047)'
+    read_in:
+    - anx_omit_p (dead)
+    - test_score
   FATIGUE:
     owner: effort-state
     reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
