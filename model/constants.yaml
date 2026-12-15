@@ -2462,7 +2462,7 @@ entries:
     doi: 10.1016/j.learninstruc.2018.01.012
     locator: 'Table 2: within-class support G5 -> G6 r .41 (v8e registration table)'
     read_level: FULL
-  wiki: {pending: ingest, note: "lazarides-2019/support-g5-g6-r-student holds r .41, and the quantity_used .41^(1/36) is .97554, which rounds to .976, not the entry's .975 (reported, not changed)"}
+  wiki: {pending: ingest, note: "the record is right: lazarides-2019/support-g5-g6-r-student holds r .41 (Table 2, within class, support G5 -> G6), and .41^(1/36) = .97554 rounds to .976. The entry's .975 is a rounding slip in the v8e r2 registration (reviews/2026-10-31-v8e-r2-draft-registration.md prints '.41^(1/36) = .9755' and sets .975; PREREGISTRATION.md 'v8e: sources of value' carries .975 on), not a deliberate choice: no text gives a reason for .975 over .976. V8F reads it on the release base (V8F 1, D0027), so the correction to .976 is a release-base change left to the monthly validation (reported 15 Dec 2026, value not changed)"}
   quantity_measured: one-year correlation of perceived teacher support within class, grade 5 -> 6 (~10.5-12)
   quantity_used: 'weekly AR(1) coefficient of the within-class support deviation u: .41^(1/36)'
   match:
@@ -13709,13 +13709,18 @@ entries:
   - v8f-r7
   - v8g-c1
   source:
-    citation: 'Shavelson, R. J., Baxter, G. P., & Gao, X. (1993). Sampling variability of performance assessments. CSE
-      Technical Report 361 (JEM 30, 215-232); with Shavelson, Ruiz-Primo & Wiley (1999), JEM 36, 61-71, and Ruiz-Primo,
-      Baxter & Shavelson (1993), JEM 30, 41-53'
-    doi: 10.1111/j.1745-3984.1999.tb00546.x
-    locator: TR 361 Table 3 p. 12 (= SRW 1999 Table 1, p. 65); SRW 1999 Table 2, p. 66; RBS 1993 Tables 1, 3, 4 (pp. 47-49)
+    citation: 'Shavelson, R. J., Baxter, G. P., & Gao, X. (1993). Sampling variability of performance assessments. Journal
+      of Educational Measurement, 30(3), 215-232 (read as its report version, CSE Technical Report 361, March 1993). Context:
+      Shavelson, Ruiz-Primo & Wiley (1999), JEM 36, 61-71 (Table 1 reprints the figure; Table 2 is a second design), and
+      Ruiz-Primo, Baxter & Shavelson (1993), JEM 30, 41-53'
+    doi: 10.1111/j.1745-3984.1993.tb00424.x
+    doi_context: 10.1111/j.1745-3984.1999.tb00546.x; 10.1111/j.1745-3984.1993.tb00421.x
+    locator: 'TR 361 Table 3, p. 13 (person x rater x task x occasion G study, science notebooks, 26 students, two tasks,
+      occasions May and October; text p. 12): pt 0.63 (32%), pto 1.16 (59%), prto,e 0.08 (4%), so .63 / (1.16 + .08) =
+      .508; reprinted as SRW 1999 Table 1, p. 65 (whose prose misprints pt as ".063"). Context: SRW 1999 Table 2, p. 66
+      (.65 / (.79 + .47) = .52); RBS 1993 Tables 1, 3, 4 (pp. 47-49)'
     read_level: FULL
-  wiki: {pending: ingest, note: "the derivation (diag/row263_occ_task_fit.py) takes .63 / 1.24 = .508 from TR 361 Table 3 (= SRW 1999 Table 1) and the simulator's own components; shavelson-1999 holds SRW 1999 Table 2's components (.65, .79, .47), not those"}
+  wiki: {pending: ingest, note: "the figure (.508) is Shavelson, Baxter & Gao 1993's Table 3 (TR 361 p. 13, re-read 15 Dec 2026), which has no learning-wiki record yet: a record shavelson-1993 needs pt .63, pto 1.16 and prto,e .08 from that table. shavelson-1999 rightly holds its own Table 2 (.65, .79, .47), the second design named under quantity_measured, and leaves Table 1 to that record; the derivation (diag/row263_occ_task_fit.py) reads TR 361 correctly. The JEM version (doi above) was not read; TR 361 says it is the same study focused on the educational data sets"}
   quantity_measured: 'person x task over person x task x occasion (with residual) variance ratio in crossed G studies of
     hands-on science tasks, two occasions a summer apart: .63 / 1.24 = .508 (TR 361); .65 / 1.26 = .52 on a second design
     (SRW 1999 Table 2); person x occasion 0 in both'
@@ -16533,21 +16538,37 @@ entries:
 - name: G9_T1
   value: 1.7435547991921907
   line: 1049
-  role: sourced
+  role: fitted
   configs:
   - harness
   source:
-    citation: Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning. Psychological Science, 17(3), 249-255
+    citation: 'Context, not the value''s source: Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning. Psychological
+      Science, 17(3), 249-255, the source of the rule''s starting point T0 = 3.4871095983843814 (diag/g9_memory.py)'
     doi: 10.1111/j.1467-9280.2006.01693.x
     locator: Exp 2, pp. 251-253 (SSSS / STTT at 5 min and 1 week); Exp 1 p. 250
     read_level: FULL
-  wiki: {pending: ingest, note: "the entry is the release base's value (row 404, D0026), half of the 3.4871 the F1 rule in diag/g9_memory.py derives from roediger-karpicke-2006-exp2 (SSSS 83% and 40%), so it is not traceable to the record as it stands"}
-  quantity_measured: 'R&K 2006 Exp 2: SSSS recall 83% at 5 min and 40% at 1 week, read as exp(-7 / tau)'
-  quantity_used: F1 base time scale, T1 = tau_SSSS / (1 + ss), about 3.5 days
+  wiki: {simulator_doc: "decisions/D0006-storage-rates.md#G9_T1 = 1.7435547991921907"}
+  quantity_measured: 'none for the value: a calibration on spent seeds (D0006). Context: R&K 2006 Exp 2 SSSS recall 83% at
+    5 min and 40% at 1 week, read as exp(-7 / tau), gives the rule''s T0 3.4871 (roediger-karpicke-2006-exp2/mean-ssss-5min
+    and mean-ssss-1week), and the value is T0 / 2'
+  quantity_used: F1 base time scale, T1 = tau_SSSS / (1 + ss); the release base halves the rule's 3.4871 days (S16T2)
   match:
-    verdict: partial
-    reason: derived through the rule's mapping (one R&K period = one event; diag/g9_memory.py), a judgement; adults on prose,
-      not children on maths
+    verdict: n/a
+    reason: a calibration, not a source number; the rule's T0 from R&K 2006 is the grid's anchor (adults on prose, not children
+      on maths)
+  fit:
+    target_rows:
+    - B1
+    - B2
+    - P13_summer_loss
+    - SA1
+    grid: 'row 267''s thirteen rivals on the release base (scale REL, RK, PR; growth CAP8; feedback NF; refit cells S16, S0,
+      T2, T4, S16T2, S16T4, K2, K4 with G9_R102_AS in {AS0, AS0/8, 0} and G9_T1 in {T0, T0/2, T0/4}, AS0 .5, T0 3.4871);
+      re-scored in the final calibration (diag/final_rescores.py R6)'
+    selection_rule: 'pre-registered in diag/row267_storage_refit.py''s docstring: the most probable admissible rival, log L
+      = -(zB1^2 + zB2^2 + I13^2 + zSA1^2) / 2, equal priors, seed bootstrap; S16T2 P .146 [.122, .172], best in 82% of
+      resamples (D0006); re-score: default S16T2 not rejected, P .168 [.145, .195]'
+    record: decisions/D0006-storage-rates.md; diag/row267_storage_refit.py; diag/out/final-rescores/storage-refit/report.md
   drives: []
   flags:
   - derived-translation
@@ -18846,27 +18867,49 @@ entries:
   - harness
   source:
     citation: 'Richland, L. E., Kornell, N., & Kao, L. S. (2009). The pretesting effect: do unsuccessful retrieval attempts
-      enhance learning? Journal of Experimental Psychology: Applied, 15(3), 243-257; with Kornell, Hays & Bjork (2009), JEP:LMC
-      35(4), doi:10.1037/a0015729'
-    doi: 10.1037/a0016496
-    locator: Exps 1-5, equal time (diag/SOURCE-CHECKS.md 'Row 56 potentiation constant')
+      enhance learning? Journal of Experimental Psychology: Applied, 15(3), 243-257; scaled for age by St. Hilaire, K. J.,
+      Chan, J. C. K., & Ahn, D. (2024). Guessing as a learning intervention: A meta-analytic review of the prequestion effect.
+      Psychonomic Bulletin & Review, 31, 411-441; context: Kornell, Hays & Bjork (2009), JEP:LMC 35(4), doi:10.1037/a0015729'
+    doi: 10.1037/a0016496; 10.3758/s13423-023-02353-8
+    locator: 'Richland et al. Exps 1-5, equal time, tested items over extended study: 75/56 (p. 246), 71/54 (p. 247), 82/64
+      (p. 248), 55/45 (p. 249), 90/63 (p. 251), mean ratio 1.3172 (diag/SOURCE-CHECKS.md ''Row 56 potentiation constant'');
+      St. Hilaire et al. Table 2, p. 429, specific prequestion effect by age: grade-school g .22 (k 20), adults g .62 (k
+      77) (SOURCE-CHECKS.md ''Row 56: an age or task moderator'')'
     read_level: FULL
-  wiki: {pending: ingest, note: "the entry is the release base's value (row 404, D0026), not a source figure: the on-value .317 is the mean potentiation of richland-2009's experiments; not traceable to the records as it stands"}
-  quantity_measured: 'Richland, Kornell & Kao 2009 Exps 1-5, equal time: mean potentiation .317 (range 0-.429)'
-  quantity_used: 'the next same-day study''s gain x (1 + R56_POT) after a failed retrieval; registered default 0.0 = off,
-                   on-value 0.317 (row 83)'
+  wiki:
+    - {observation: richland-2009-exp1/mean-test-and-study-tested-items, claim: pretesting-enhances-retention-over-extended-study, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp1/mean-extended-study, claim: pretesting-enhances-retention-over-extended-study, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp2/mean-test-and-study-tested-items, claim: pretesting-enhances-learning, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp2/mean-extended-study, claim: pretesting-enhances-learning, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp3/mean-test-and-study-tested-items, claim: pretesting-effect-persists-with-bolded-keywords, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp3/mean-extended-study, claim: pretesting-effect-persists-with-bolded-keywords, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp4/mean-test-and-study-tested-items, claim: pretesting-effect-persists-one-week-delay, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp4/mean-extended-study, claim: pretesting-effect-persists-one-week-delay, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp5/mean-test-and-study-tested-items, claim: attempting-answers-beats-memorizing-questions, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp5/mean-extended-study, claim: attempting-answers-beats-memorizing-questions, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {pending: ingest, note: "St. Hilaire, Chan & Ahn 2024 (doi:10.3758/s13423-023-02353-8) has no learning-wiki record: one is needed for Table 2, p. 429, specific effect by age group, grade-school children g .22 [-.11, .56] (k 20) and adults g .62 [.50, .74] (k 77)"}
+  quantity_measured: 'Richland, Kornell & Kao 2009 Exps 1-5, equal time: mean potentiation .317 (from the unrounded mean ratio
+    1.3172; range .22-.43); St. Hilaire et al. 2024 prequestion effect, grade-school children over adults, .22 / .62'
+  quantity_used: 'the next same-day study''s gain x (1 + R56_POT) after a failed retrieval; the release base''s .11248 = .317
+    x .22 / .62 (D0010, diag/row56_two_forms.py AGE_POT), the age-scaled form, every simulated learner being under 12; 0.0
+    is off'
   match:
-    verdict: 'yes'
-    reason: inputs verified against the papers (diag/SOURCE-CHECKS.md); the default 0.0 is off, not the source value
+    verdict: partial
+    reason: 'a derivation from two sources, not a fit: the inputs match the papers (diag/SOURCE-CHECKS.md), the age scaling
+      rests on a moderator its authors call not robust and a judgement age cut, and the product uses .317 rounded (from the
+      unrounded 1.31723 the product is .11257; printed .1125 either way)'
   drives: []
   flags:
   - off-population
   - not-registered
   verified_by: unverified
-  audit: []
+  audit:
+  - decisions/D0010-pretesting.md
+  - diag/row56_two_forms.py
   notes: Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py's own comment, diag/SOURCE-CHECKS.md
     and the diag scripts' docstrings; replaces the port's placeholder. Not independently verified. World default set to the
-    release base's value by row 404 (D0026); it was 0.0.
+    release base's value by row 404 (D0026); it was 0.0. Role checked 15 Dec 2026 against D0010 and row56_two_forms.py
+    (the value is .317 x .22 / .62, a derivation from two sources, not a calibration), so it stays sourced.
 - name: _G9_FORMS
   value: {}
   line: 4735

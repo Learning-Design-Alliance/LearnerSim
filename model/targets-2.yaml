@@ -5004,6 +5004,9 @@ entries:
   - constant: G9_R102_AS
     record: constants.yaml G9_R102_AS fit (diag/row102_g9_fit.py; diag/out/row102-g9fit/records/); a calibration on spent
       seeds, live only when G9_R102 is on (on at the release base, world.py G9_R102 = 1, D0006 and D0026)
+  - constant: G9_T1
+    record: constants.yaml G9_T1 fit (decisions/D0006-storage-rates.md; diag/row267_storage_refit.py;
+      diag/out/final-rescores/storage-refit/report.md); a calibration on spent seeds (S16T2, half the rule's 3.4871 days)
   - constant: G_PRACTICE
     record: 'constants.yaml G_PRACTICE fit (decisions/D0064-practice-observation-fit.md)'
   - constant: G_LESSON
@@ -8094,17 +8097,29 @@ entries:
   type_basis: 'band shape: a scalar band'
   source:
     citation: 'Roediger, H. L., III, & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term
-      retention. Psychological Science, 17(3), 249-255.'
-    locator: 'Experiment 2, Tables 1-2 (K20 3.2, read FULL): recall at one week 61% (STTT) vs 40% (SSSS), d = 1.26.'
+      retention. Psychological Science, 17(3), 249-255. The band''s size: Rowland, C. A. (2014). The effect of testing versus
+      restudy on retention: A meta-analytic review of the testing effect. Psychological Bulletin, 140(6), 1432-1463; Adesope,
+      O. O., Trevisan, D. A., & Sundararajan, N. (2017). Rethinking the use of tests: A meta-analysis of practice testing.
+      Review of Educational Research, 87(3), 659-701.'
+    locator: 'R&K 2006 (re-read 15 Dec 2026, learninglab.psych.purdue.edu copy): Experiment 1, p. 251, one week, ST vs SS
+      56% vs 42%, t(39) = 6.41, d = 0.83; Experiment 2, p. 253, one week, STTT vs SSSS 61% vs 40%, t(58) = 4.78, d = 1.26,
+      SSST vs SSSS d = 0.82, STTT vs SSST d = 0.31. Rowland 2014 Table 1, p. 13: retention interval >= 1 day g .69 [.56,
+      .81], k 56. Adesope et al. 2017 Table 1, p. 672: against restudy g .51 [.47, .55]; Table 4, p. 679: 7-42 days g .69
+      [.62, .76]; Table 3, p. 677: grades 1-6 g .64 [.45, .83] (model/ontology/claims.yaml, each checked against the paper).'
     read_level: FULL
     licence: unspecified
     catalogue: unspecified
-    doi: 10.1111/j.1467-9280.2006.01693.x
+    doi: 10.1111/j.1467-9280.2006.01693.x; 10.1037/a0037559; 10.3102/0034654316689306
     read_level_basis: 'the recovery: 2, read FULL): recall at one week 61% (STTT) vs 40% (SSSS), d = 1'
     class: external-judgement
     internal: false
-    derivation: Judgement. The band does not contain the source's one-week d (1.26); no derivation is recorded. Built-in plumbing
-      check (P9), so not a test.
+    derivation: 'Judgement band for the one-week testing effect, a built-in plumbing check (P9), not a test. It holds the
+      meta-analytic delayed estimates (Rowland >= 1 day .69 [.56, .81]; Adesope 7-42 days .69 [.62, .76], against restudy
+      .51, grades 1-6 .64) and R&K''s Experiment 1 d .83 and Experiment 2 SSST d .82. It excludes R&K''s Experiment 2 STTT vs
+      SSSS d 1.26 (the contrast whose arms the harness copies: one study, then three tests or three restudies): one lab, 30
+      per cell (SE of d about .28, interval about [.70, 1.82]), above the upper end of every meta-analytic delayed interval;
+      the band keeps that study''s direction, not its size. Reviewed 15 Dec 2026 (reviews/2026-12-15-band-review-p9-testing-sources.md):
+      band unchanged.'
     recovery:
       file: out/audit/target-source-recovery-2026-11-06.yaml
       by: claude/unspecified (provenance sub-agent; not a grader)
@@ -8112,7 +8127,13 @@ entries:
       how_found: 'PREREGISTRATION.md l.23; K20-encoding-strategies.md 3.2; H2-forgetting-literature.md 4.8; H1-repo-forgetting.md
                    l.163.'
     citation_pointer_before: unspecified
-  wiki: {pending: ingest, note: "a judgement band that does not contain roediger-karpicke-2006-exp2/d-sttt-vs-ssss-1week's d 1.26 (the entry's own source says so); reported, not changed"}
+  wiki:
+    - {observation: roediger-karpicke-2006-exp1, pooled: true}
+    - {observation: roediger-karpicke-2006-exp2, pooled: true}
+    - {observation: rowland-2014/testing-vs-restudy-ri-ge-1day, pooled: true}
+    - {observation: adesope-2017/interval-7-42-days, pooled: true}
+    - {observation: adesope-2017/vs-restudy, pooled: true}
+    - {observation: adesope-2017/primary-grades-1-6, pooled: true}
   estimand:
     population_age: 'Experiment 2: 180 Washington University undergraduates aged 18-24 (course credit); 30 per cell (Experiment
       1: 120, ages 18-24)'
