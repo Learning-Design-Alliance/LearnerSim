@@ -225,7 +225,12 @@ entries:
       citation: 'Ashman, Kalyuga & Sweller 2019, https://doi.org/10.1007/s10648-019-09500-5 (Year 5); DeCaro & Rittle-Johnson 2012, https://doi.org/10.1016/j.jecp.2012.06.009 (grades 2-4); Schwartz, Chase, Oppezzo & Chin 2011, https://doi.org/10.1037/a0025140 (grade 8)'
       review: model/reviews/2026-12-04-band-review-context-rows.md
       note: 'Report-only (targets.STAT_IN_DOUBT): the sources nearest on age disagree (problem-solving first .70 [.55, .90] of instruction first; exploration first about 1), and each tests an ordering design other than the simulator''s; Schwartz''s invention design is grade 8. No source matches on age and design together. D0044''s band [.5, 2.6] is kept, reported beside the row and not counted. Rival: keep the off-age band as a counted target, refused. Missing: an on-age study with the simulator''s teach/solve ordering and its far-transfer outcome.'
-  wiki: {pending: ingest, note: "a judgement band, not derivable from one observation by a listed derivation"}
+  wiki:
+    - {observation: ashman-2019-study1, pooled: true}
+    - {observation: ashman-2019-study2, pooled: true}
+    - {observation: decaro-2012, pooled: true}
+    - {observation: schwartz-2011-study1, pooled: true}
+    - {observation: schwartz-2011-study2, pooled: true}
   estimand:
     population_age: grade 8
     unit: percent of the transfer cases a student described with a ratio (1 point per case; 4 points = 100%), a coded use-of-ratio
@@ -775,7 +780,9 @@ entries:
       citation: Putwain et al. 2019 Table 3 (now read)
       review: model/reviews/2026-12-04-band-review-existing-rows.md
       note: band unchanged
-  wiki: {pending: ingest, note: "a judgement band, not derivable from one observation by a listed derivation (Putwain 2019 Table 3 r .35, .37)"}
+  wiki:
+    - {observation: putwain-2019/expectancy-t5-achievement-latent-r, pooled: true}
+    - {pending: ingest, note: "putwain-2019 holds r .37 (T5 achievement) but not r .35 (T1 achievement); TIMSS 2015/2011 Grade 4 has no record"}
   estimand:
     population_age: about age 10
     unit: latent correlation between math expectancy of success (self-concept items) and math achievement
@@ -1118,7 +1125,7 @@ entries:
     band_review_2026_12_03:
       citation: Putwain 2019 Table 3 (derived); Lichtenfeld et al. 2023 Table S5
       review: model/reviews/2026-12-04-band-review-existing-rows.md
-  wiki: {pending: ingest, note: "the band pools several sources; no single observation holds it (Putwain 2019, Guo 2016)"}
+  wiki: {pending: ingest, note: "the band (12-03 band review) rests on Putwain 2019 Table 3 (derived) and Lichtenfeld 2023 Table S5, neither of whose DOIs the entry names"}
   estimand:
     population_age: England Year 6 (10–11); German Grade 9
     unit: standardised SEM path coefficient of value on maths achievement
@@ -1355,7 +1362,7 @@ entries:
     band_review_2026_12_03:
       citation: Putwain 2019 Table 3 (derived)
       review: model/reviews/2026-12-04-band-review-existing-rows.md
-  wiki: {pending: ingest, note: "the band pools several sources; no single observation holds it (Guo 2016 Table 4 rows)"}
+  wiki: {pending: ingest, note: "the band (12-03 band review) rests on Putwain 2019 Table 3 (derived), whose DOI the entry does not name; guo-2016 is no longer its basis"}
   estimand:
     population_age: 1,978 students with active parental consent (abstract states 1,868 participants; the paper does not reconcile
       the two), Grade 9, 82 classes in 25 academic-track Gymnasium schools, Baden-Wuerttemberg, 2012; mean age 14.62; 53.5%
@@ -1723,7 +1730,13 @@ entries:
     read_level: FULL
     licence: unspecified
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
-  wiki: {pending: ingest, note: "a judgement band, not derivable from one observation by a listed derivation spanning several RI-CLPM paths (paschke-2025)"}
+  wiki:
+    - {observation: paschke-2025-study2/iv-carryover-ri-w1-w2, pooled: true}
+    - {observation: paschke-2025-study2/iv-carryover-ri-w2-w3, pooled: true}
+    - {observation: paschke-2025-study2/iv-carryover-ri-w3-w4, pooled: true}
+    - {observation: paschke-2025-study2/iv-carryover-ri-w4-w5, pooled: true}
+    - {observation: paschke-2025-study2/iv-carryover-ri-w5-w6, pooled: true}
+    - {observation: paschke-2025-study2/iv-carryover-ri-w6-w7, pooled: true}
   estimand:
     population_age: 'Dataset 2 (MEGA): 542 Grade 2 students, 27 classes, 11 schools, Germany, mean age 7.96 (SD 0.58) at the
       first wave, followed July 2009 to July 2011 (Grades 2-4). Dataset 1: 664 students, 29 classes, NRW, Grades 2-3, mean
@@ -2492,7 +2505,7 @@ entries:
       citation: 'Lichtenfeld, Pekrun, Marsh, Nett & Reiss 2023, https://doi.org/10.1037/edu0000748, Table S5 (test paths, one-year lag)'
       review: model/reviews/2026-12-04-band-review-context-rows.md
       note: 'Restricted to the test paths over one year, as the simulator reads (a test, a one-year lag): .07 (SE .04) and .05 (SE .03); the edges are the two 95% CIs'' extremes, centre .06. Dropped: the grade paths (.12, .11, Table 4) and Garon-Carrier et al. 2016''s two-year lag (.14). Construct caveat: enjoyment, not value. Rival: D0044''s [.02, .16], centre .08, refused. The band now holds zero.'
-  wiki: {pending: ingest, note: "a judgement band, not derivable from one observation by a listed derivation (Lichtenfeld 2023 Fig. 2 paths)"}
+  wiki: {pending: ingest, note: "the band (12-04 context review) rests on Lichtenfeld 2023 Table S5's test paths (.07, .05); lichtenfeld-2023 holds the Table 4 grade paths, not S5"}
   estimand:
     population_age: Quebec Longitudinal Study of Child Development, representative birth cohort (born 1997-98); analysed 1323-1478;
       grade 1 age M 85.82 months (SD 3.06), grade 2 M 8.10 years, grade 4 M 10.14 years
@@ -3256,7 +3269,7 @@ entries:
       citation: "Putwain, Nicholson, Pekrun, Becker & Symes 2019, Table 3 (latent r T1 achievement with T2 engagement .16, n 586; with T4 engagement .07, n 433), section 2.1 (36 classes), section 3.1 (ICCs)"
       review: model/reviews/2026-12-06-band-review-prediction-intervals.md
       note: "Union of two prediction intervals at the readout (x sqrt(.80)): each on its own n, with the classroom design effect 1.08, and the field tau^2 .01 (one study). Centre .10. Without tau^2 (sampling only, the rival): [-.025, .215]."
-  wiki: {pending: ingest, note: "the band pools several sources; no single observation holds it (Lei, Cui & Zhou 2018 and others)"}
+  wiki: {pending: ingest, note: "the band (12-06 band review) rests on Putwain 2019 Table 3 (T1 achievement with T2 engagement .16, with T4 .07); putwain-2019 does not hold those correlations"}
   estimand:
     population_age: pooled
     unit: Pearson r, pooled via Fisher z
@@ -4025,7 +4038,12 @@ entries:
     catalogue: out/audit/target-ages.md (repo-memory agent, 3 Nov)
     reviewed_in: reviews/2026-11-03-g2-rvaluepre-blind-target-review.md; reviews/2026-11-04-value-family-reliabilities-blind.md
     read_level_note: Garon-Carrier SECONDARY (via K25, FULL there); Lepper FULL; TIMSS 2019 FULL; the entry carries the weakest
-  wiki: {pending: ingest, note: "the band pools several sources; no single observation holds it (Garon-Carrier, Lepper, TIMSS)"}
+  wiki:
+    - {observation: garon-carrier-2016/concurrent-r-grade-1, pooled: true}
+    - {observation: garon-carrier-2016/concurrent-r-grade-2, pooled: true}
+    - {observation: garon-carrier-2016/concurrent-r-grade-4, pooled: true}
+    - {observation: lepper-2005/intrinsic-cat5-math-r, pooled: true}
+    - {pending: ingest, note: "TIMSS 2019 Grade 4 (liking maths, median r .21) has no record"}
   estimand:
     population_age: 'Grade 4, about age 10 (Garon-Carrier .22 [.17, .27]; TIMSS G4 median .21); Grade 2 .11 sets the floor;
       Lepper pools Grades 3-8 Full-text update (2026-11-06, Garon-Carrier et al. 2016, full text): grade 4 age M 10.14 (SD
@@ -4483,7 +4501,13 @@ entries:
       citation: 'Lichtenfeld et al. 2023, https://doi.org/10.1037/edu0000748 (latent, .59-.65); Paschke, Steinmayr, Mertens, Neubauer & Spinath 2025, https://doi.org/10.1111/cdev.70028 (.51, .75)'
       review: model/reviews/2026-12-04-band-review-context-rows.md
       note: 'The simulator''s statistic is latent; restricted to the latent on-age estimates, which sit inside the band registered before D0044: [.43, .80], centre .62 (the midpoint of the latent range .51-.75). Wigfield et al. 1997''s manifest interest stabilities (.29-.47; disattenuated .33-.54) are dropped: disattenuation corrects for reliability and is not a latent model. Rival: D0044''s [.33, .78], centre .55, refused.'
-  wiki: {pending: ingest, note: "the band pools several sources; no single observation holds it (Paschke 2025, Lichtenfeld 2023, Arens 2019, Lazarides 2019)"}
+  wiki:
+    - {observation: paschke-2025-study2/iv-stability-clpm-w1-w4, pooled: true}
+    - {observation: paschke-2025-study2/iv-stability-clpm-w4-w7, pooled: true}
+    - {observation: lichtenfeld-2023/enjoyment-autoregression-y2-y3, pooled: true}
+    - {observation: lichtenfeld-2023/enjoyment-autoregression-y3-y4, pooled: true}
+    - {observation: arens-2019/math-intrinsic-value-t1-t2, pooled: true}
+    - {observation: lazarides-2019/interest-stability-student, pooled: true}
   estimand:
     population_age: band pooled over ages 8-12; Arens point at ages about 11-15 (end of Grades 5-9)
     unit: Pearson r (lag 1 year)
@@ -6315,7 +6339,9 @@ entries:
                  two blind graders read the full text (PMC12499653) on 2026-11-06; the pairing is confirmed and their
                  factual corrections are applied, each with its locator (mapping_locators, pass ''K55-a blind grades 2026-11-06'').
                  source.read_level stays SECONDARY: the other values are still the note''s'
-  wiki: {pending: ingest, note: "ratios of Fuchs 2024's effect sizes derived in a programme note; fuchs-2024 holds no observation with them"}
+  wiki:
+    - {observation: fuchs-2024/rc-int-wp-solutions-transfer, claim: rc-intervention-transfers-to-wps, field: descriptives.adjusted_mean_difference, derivation: "ratio(rc-int-wp-solutions-transfer, wp-int-wp-solutions-acquisition)", entry: band.0}
+    - {observation: fuchs-2024/wp-int-rc-notes-transfer, claim: wps-intervention-transfers-to-rc, derivation: "ratio(wp-int-rc-notes-transfer, rc-int-rc-notes-acquisition)", entry: band.1}
   estimand:
     population_age: second graders with difficulty in both reading comprehension and word-problem solving; n = 221 randomised
       individually (74 RC.INT, 74 WP.INT, 73 control; 70, 67, 70 completed)
@@ -7436,8 +7462,8 @@ entries:
       review: model/reviews/2026-12-04-band-review-further-rows.md
       note: 'new target (D0045, issue #374): gaming as a share of time, the unit of its sources; G2_share counts attempts'
   wiki:
-    pending: ingest
-    note: "the band pools several sources; no single observation holds it (Ocumpaugh 2013, Baker 2004)"
+    - {observation: baker-2004/gaming-share-of-observations, pooled: true}
+    - {pending: ingest, note: "Ocumpaugh et al. 2013 Table 1 has no record"}
   estimand:
     population_age: elementary maths classrooms (Ocumpaugh et al. 2013); middle school (Baker et al. 2004)
     unit: share of 20-s observation windows coded gaming
