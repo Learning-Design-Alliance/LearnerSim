@@ -2,10 +2,10 @@
 """Report whether the figures the parameter files cite are reflected in learning-wiki. REPORT-ONLY for now.
 
 The simulator points every sourced figure at a public learning-wiki record holding it, so anyone can read and
-correct the source of a number (D0028). The reference field, `wiki:`, is not yet in the parameter files: its form is
-still to be decided, and the wiki records it points at are still to be written. Until then this check reports and
-never fails, and CI runs it so the count is visible on every push. When the field lands, `--strict` is switched on in
-CI (a one-line change to the workflow, recorded in a D-record).
+correct the source of a number (D0028). The reference field's form was adopted on 15 Dec 2026 (D0028's note) and
+the first entries carry it; most are still `pending`, so this check reports and never fails, and CI runs it so the
+count is visible on every push. Switching `--strict` on in CI is a later decision (a one-line change to the workflow,
+recorded in a D-record).
 
 What it reads, per parameter file:
 
@@ -323,7 +323,7 @@ def main() -> int:
                                 mismatched.append(f"{f} {k}: entry {num} against the record's {want}")
                         except (ValueError, TypeError) as x:
                             mismatched.append(f"{f} {k}: {x}")
-    print("check_wiki_refs: REPORT-ONLY (D0028): the `wiki:` reference field is not yet in the parameter files")
+    print("check_wiki_refs: REPORT-ONLY (D0028): --strict is not yet on in CI")
     print(f"  sourced entries: {len(ents)} ({', '.join(f'{f} {n}' for f, n in per_file.items())})")
     print("  " + ", ".join(f"{s} {n}" for s, n in sorted(state.items())))
     if wiki:

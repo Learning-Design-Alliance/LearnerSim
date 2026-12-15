@@ -245,7 +245,7 @@ jobs:
       - name: Pre-registration committed before any result (tools/check_prereg.py; D0028)
         if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
         run: python3 tools/check_prereg.py
-      - name: Cited figures against learning-wiki, REPORT-ONLY until the reference field lands (tools/check_wiki_refs.py; D0028)
+      - name: Cited figures against learning-wiki, REPORT-ONLY until --strict is switched on (tools/check_wiki_refs.py; D0028)
         if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
         run: python3 tools/check_wiki_refs.py
       - name: The wiki-reference check's own tests, on a synthetic learning-wiki (checks/test_check_wiki_refs.py)

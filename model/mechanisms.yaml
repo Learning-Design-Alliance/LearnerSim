@@ -236,7 +236,7 @@ mechanisms:
         Fuchs et al. (2009), Fuchs et al. (2024) (K55 1.1-1.2): an untaught neighbour gains .30-.80 of direct
         teaching, only where it shares an element with what was taught; word problems in the same domain about 0.
       - The Omega memberships (.5, .6, .3), M0 .08, C_COUPLING .80 and R_INTRINSIC .002 have no source (out/audit/coupling.md).
-    wiki: {pending: ingest}
+    wiki: {pending: ingest, note: "a mechanism citing several sources with no single figure; a reference with no entry number reads as a mismatch in the checker"}
     current_form: >-
       world.py build() 796-811: Omega (48 components x 6 domains; own domain 1, three science components .5 in maths,
       three history components .6 in verbal, science/history q6-7 .3 across); A = Omega Omega^T + M0 (M0 .08 on every
@@ -1558,7 +1558,7 @@ mechanisms:
       - >-
         Semb & Ellis (1994), https://doi.org/10.3102/00346543064002253 (K57 1.6; ABSTRACT): no differential forgetting
         by ability (equated learning; reviews/2026-11-04-df1-blind-target-review.md: no two-sided bound).
-    wiki: {pending: ingest}
+    wiki: {pending: ingest, note: "a mechanism citing several sources with no single figure; a reference with no entry number reads as a mismatch in the checker"}
     current_form: >-
       world.py decay_to 1244-1265: gain above floor x (1 + t_prev/h)/(1 + t_now/h), floor max(theta0, FLOOR_FRAC peak)
       with FLOOR_FRAC .5 (376), a share of the LEVEL (with peak < 0 the component cannot decay); familiarity h x
@@ -1807,7 +1807,7 @@ mechanisms:
       - ret:respond
       - w.friends
       harness: none
-    wiki: {pending: ingest}
+    wiki: {pending: ingest, note: "a mechanism citing several sources with no single figure; a reference with no entry number reads as a mismatch in the checker"}
     certainty:  # model map record, PLAYBOOK 5b (4 Nov 2026); checked by mechanisms_registry.py
       equation: 'p_of (world.py 1506-1511): eta = A(level) - delta + mem + idio + ZETA tau + v8e4_es - GAMMA_R over + .5 assist;
         A = 1.6 log(theta/.6) (1358-1359); composite level .5 min + .5 mean (1446); q = notice x respond(logistic(eta), known);
@@ -5477,7 +5477,7 @@ mechanisms:
         (test row .12 [.06, .19]; band built the same way about [-.01, .24]); seeds 0-9 mean .289, 2 of 10 above .30.
         Isolated C2 (provisional) reverted; it returns at C2 provisional with no re-run if a blind re-derivation of
         B1_test''s band from the test row contains the reliability-matched value'
-    wiki: {pending: ingest}
+    wiki: {pending: ingest, note: "a mechanism citing several sources with no single figure; a reference with no entry number reads as a mismatch in the checker"}
     title: Belonging, identity and agency
     status: adopted
     claim: Belonging = affordance x sigmoid(appraisal); identity moves toward belonging and standing; agency moves teacher
@@ -5744,7 +5744,7 @@ mechanisms:
       - ret:composite_item
       - ret:fires
       harness: none
-    wiki: {pending: ingest}
+    wiki: {pending: ingest, note: "a mechanism citing several sources with no single figure; a reference with no entry number reads as a mismatch in the checker"}
     title: Peers, friendship and help networks
     status: adopted
     claim: Mutual friendships by similarity; help to a friend chosen by skill; friends pass misconceptions, explain or answer;

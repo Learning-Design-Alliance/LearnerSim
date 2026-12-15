@@ -50,3 +50,17 @@ the model the way a hand-kept list does. A check named by its role survives the 
 **What does not change.** No model behaviour, parameter, band, target, fast target, plant or reference. Branch
 protection, the code-owner review requirement, the labels and the GitHub issues themselves are set up by the
 repository admin.
+
+**Note, 15 Dec 2026: the `wiki:` reference form is adopted.** A sourced entry points at the learning-wiki record holding
+its figure with `wiki: {observation: <study-key>/<observation-id>, claim: <claim-slug>}`, optionally naming the
+record's `field` (estimate, ci_lower, ci_upper, standard_error, estimate_range.lower / .upper), a `derivation` from the
+checker's list (se_from_ci, half_width, ci95, range, widen(w), sign(+/-), share(a, b), ratio(a, b)) and the entry's own
+number by `entry`; an entry with several figures takes a list of references. This is the form `tools/check_wiki_refs.py`
+already reads, and it agrees with learning-wiki's ratchets (a claim slug resolves through `wiki-index.json`) and its
+observations schema (a record names its study DOI and its observation ids). The entry keeps its own DOI or citation
+beside the reference, and the DOI must be the record's study DOI. A pending entry may carry `note:` saying what the
+record lacks for its figure or where they disagree; those notes are the list of learning-wiki work. Adopted by the
+coordinating session under the programme's rule that a testable format choice is adopted without the maintainer: the
+checker, the wiki's ratchets and its observations schema already agree on it. The first 42 entries took references
+(46 figures, each matching its record); no figure in the parameter files changed. `--strict` stays off in CI: turning it
+on remains a later decision, recorded when it is made.
