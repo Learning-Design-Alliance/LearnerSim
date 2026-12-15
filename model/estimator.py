@@ -1259,6 +1259,48 @@ RE_ARMS = {
 }
 RE_DEFAULT_ARM = "EB"                                       # the arm E3-A12+RE names
 
+# The day variance scaled per corpus (DAYF; off: nothing calls these). A research study (e3-session-error) found that
+# EB with its day variance sw2 multiplied by a factor chosen on a selection set from RE_DAY_SCALE_GRID predicts held-out
+# answers better than EB as shipped on both spent corpora it read, with no stratum harmed under the rival rule; the
+# factors chosen were below 1 (the day effect, which on those corpora is almost exactly a session effect, is smaller
+# for E3-A12 than RE_ARMS' simulated fit). The selection set is the caller's: a part of the training learners, never
+# the held-out ones. Ties go to the factor nearer 1 (|log factor|; 0 is farthest), so the shipped arm wins a tie.
+RE_DAY_SCALE_GRID = (1.0, 0.0, 0.25, 0.5, 2.0, 4.0)
+
+
+def re_day_scaled(rec="EB", factor=1.0):
+    """The random-effect setting rec (an arm's name or a dict) with its day variance sw2 multiplied by factor >= 0.
+    factor 1 is rec unchanged; factor 0 removes the day effect (w stays at its prior mean 0 with variance 0)."""
+    factor = float(factor)
+    if not (factor >= 0.0 and math.isfinite(factor)):
+        raise ValueError(f"day-variance factor {factor!r}: a finite number >= 0")
+    out = dict(_re_par(rec))
+    out["sw2"] = out["sw2"] * factor
+    return out
+
+
+def _nearer_one(f):
+    return abs(math.log(f)) if f > 0 else math.inf
+
+
+def pick_day_scale(scores: dict):
+    """The factor with the lowest score (mean log loss), ties to the factor nearer 1."""
+    if not scores:
+        raise ValueError("no factor scored")
+    return min(scores, key=lambda f: (scores[f], _nearer_one(f)))
+
+
+def select_re_day_scale(at: Att, m: Model, rec="EB", grid=RE_DAY_SCALE_GRID, **filter_kw):
+    """Choose the day-variance factor on a selection set at (Att of training learners only) under model m: each
+    factor's mean per-answer log loss of the random-effect forecast (P clipped to [1e-6, 1 - 1e-6]). Returns
+    (factor, {factor: mean log loss})."""
+    y = np.asarray(at.y, float)
+    scores = {}
+    for f in grid:
+        P = np.clip(run_filter(at, m, re=re_day_scaled(rec, f), **filter_kw)["re"]["P"], 1e-6, 1 - 1e-6)
+        scores[float(f)] = float(-(y * np.log(P) + (1 - y) * np.log(1 - P)).mean())
+    return pick_day_scale(scores), scores
+
 
 def _re_par(rec):
     """A random-effect setting from an arm's name (RE_ARMS) or a dict; mode 'parallel' or 'joint'."""
