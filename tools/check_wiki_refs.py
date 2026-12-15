@@ -71,7 +71,7 @@ sys.path.insert(0, str(MODEL))
 
 
 def dois(x) -> set[str]:
-    return {d.rstrip(".").lower() for d in DOI.findall(json.dumps(x, default=str))}
+    return {d.rstrip(".:").lower() for d in DOI.findall(json.dumps(x, default=str))}
 
 
 def sourced_entries() -> list[tuple[str, str, dict]]:
@@ -138,7 +138,7 @@ class Wiki:
         if self._claim_dois is None:
             self._claim_dois = set()
             for p in (self.path / "claims").glob("*.md"):
-                self._claim_dois |= {d.rstrip(".").lower() for d in DOI.findall(p.read_text(encoding="utf-8",
+                self._claim_dois |= {d.rstrip(".:").lower() for d in DOI.findall(p.read_text(encoding="utf-8",
                                                                                             errors="replace"))}
             self._obs_dois = set()
             for p in (self.path / "observations").glob("*.yaml"):
