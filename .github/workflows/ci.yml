@@ -170,6 +170,13 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_fatigue_subject.py
+      - name: "Position drift (POS_DRIFT): off byte-identical to the code before it, and its invariants (checks/test_pos_drift.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the pre-switch code is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_pos_drift.py
       - name: "Anxiety x item demand (ANX_DEMAND), off byte-identical to the code before it (checks/test_anx_demand_identity.py)"
         env:
           OMP_NUM_THREADS: "1"
