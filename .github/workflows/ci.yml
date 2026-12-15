@@ -127,6 +127,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_loadings.py
+      - name: "E3's graph prior and K16 loading fit, options off by default: off byte-identical, w 0 is E3, TAU -> 0 keeps N1 (checks/test_e3_graph_prior.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_graph_prior.py
       - name: "E3's INFL weeks-out accuracy interval layer: off is RAW bit for bit, factor >= 1, intervals nest, point unchanged (checks/test_e3_infl.py)"
         env:
           OMP_NUM_THREADS: "1"
