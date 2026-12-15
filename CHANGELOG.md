@@ -12,13 +12,15 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 A minor release (VERSIONING.md): LAPSE-RLC becomes the default claim reader (D0075, held back from 1.1.1), which changes
 what a mastery claim says by default but not the simulated learners or the release base. Every other change since 1.1.1
 is a switch or option that is off by default, a record, a check, the Lean specification or the site, and leaves the
-release base and the fast tier's reference unchanged. The code is frozen at the merge of #522 (8bef95a); #523 to #525,
+release base and the fast tier's reference unchanged. The code is frozen at the merge of #522 (8bef95a9104643c1dfe4b8758a165d7018cd47c6); #523 to #525,
 merged into `dev` after it (E3's graph prior and unit level, both off by default, and the data requests), are not in
 1.2.0. The research release that reports 1.2.0 is learning-model-2026 1.2.0 (a new version of 1.1.0,
 [10.5281/zenodo.24987476](https://doi.org/10.5281/zenodo.24987476); its own DOI is reserved when it is lifted).
 
 - Simulator commit: the release merge into `main` carrying this entry, tagged `v1.2.0`; its code is that of `dev` at
-  8bef95a9104643c1dfe4b8758a165d7018cd47c6 with this entry and the Lean specification's cut-over.
+  8bef95a9104643c1dfe4b8758a165d7018cd47c6 with this entry, the Lean specification's cut-over and the component
+  appendix rebuilt from the registry (`model/out/release/component-appendix.md`; it was last built before ANX_DEMAND
+  and ATL_GROWTH changed `world.py`, `mechanisms.yaml` and `constants.yaml`).
 - Release base digest: `c6e49e9e1f3fa037`, unchanged since 1.1.0 (`checks/reference/base.json`, checked by the fast
   tier's BASE check).
 - Fast tier reference, unchanged: `checks/reference/release-base-n500-seed0.json`, SHA-256
@@ -26,7 +28,7 @@ merged into `dev` after it (E3's graph prior and unit level, both off by default
   30a10f88dc7e0e9e9a659e438b418e9a7b66286a3eef9d8cdd591e36f705f323.
 - Target registry: SHA-256 of the listing `<sha256>  <path>` of the three files, sorted by path,
   d8e18dbdf25a88912b127450e4ab14c816e61cfa593beda2249b061f315d53c2, unchanged since 1.1.1.
-- Lean specification: spec of version 1.2.0 (`formal/supports/LearnerSimSpec/SPEC.json`, `simulator_commit` 8bef95a);
+- Lean specification: spec of version 1.2.0 (`formal/supports/LearnerSimSpec/SPEC.json`, `simulator_commit` 8bef95a9104643c1dfe4b8758a165d7018cd47c6);
   the 1.1.0 spec plus `DecayGap.lean` and `ClaimReader.lean`; six function hashes re-recorded (`school_day`,
   `_g9_m1_event`, `attempt`, `rate`, `attribute`, `run_filter`), each carried by an `unchanged` record kept as history.
 - Default model output: unchanged, apart from the claims a mastery claim issues by default (`CLAIM_READER`
