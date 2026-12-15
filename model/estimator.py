@@ -300,7 +300,7 @@ def _d_by_freq(d, mc, at, eta, rd, cm, dm, cc, dc, n_min, calls):
 def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=print, refit_passes=2,
               decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
               item_pool=None, item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
-              gap_refit_ftol=None) -> Model:
+              gap_refit_ftol=None, graph=None, loadings_tau=None) -> Model:
     """Fit items, the population prior and the rivals' parameters on the calibration cohort's answers. item_comp: the
     short items' component tag (-1 for a composite). The filter refit uses the same filter (decay_read) the claims
     will; E3 runs on its own engine ("own"). E1 and E2 use single-component answers.
@@ -318,7 +318,13 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     Flight 2 Amendment 12 (all three default off, and off the function is the registered one byte for byte):
     d_freq_n (s30: 30) gives items with >= d_freq_n stage 1-2 rows the slip asymptote profiled on such items
     (_d_by_freq), in both calibration rounds; gap_dose_free (h1) removes the gap term's dose increments' bounds at 0;
-    gap_refit_ftol (g2: 1e-10) refits a gap pass that stopped ABNORMAL from its own start at that ftol (fit_gap)."""
+    gap_refit_ftol (g2: 1e-10) refits a gap pass that stopped ABNORMAL from its own start at that ftol (fit_gap).
+    Two options, both off by default (None; off, calibrate is unchanged and m.meta gains neither key):
+    graph ({"B": (K, R), "w"}, graph_prior) stores the graph prior in m.meta["graph"], so run_filter runs at rank
+    1 + R (stages 1-3 are E3's, as the research study calibrated them); loadings_tau (the adopted XES3G5M estimator:
+    .25) adds K16's loading fit after stage 3 (fit_loadings, under the graph prior if set): b is refitted with the
+    loadings, m.meta["loadings"] holds them and m.meta["loadings_fit"] the fit's summary. Neither is built with a
+    grading likelihood, the gap term or item variances."""
     if GS.GRADE_FLOOR or GS.GRADE_EPS0 or GS.GRADE_EPS1 or GS.GRADE_VAR or GS.GRADE_CEIL != 1.0:
         # Row 424's evidence weight is a read-time adjustment of a Bernoulli step; fitting items under it would absorb
         # its flip channel into c and d and apply it again (independent review, 26 Nov). Calibrate with it off.
@@ -438,6 +444,14 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
             gap_fits.append(info)
             log(f"  gap term pass {p + 1}: step {gap_theta[0]:+.3f}, g(28 d) {gap_at(gap_theta, 28.0):.3f}, "
                 f"converged {info['converged']}")
+    lo_fit = None
+    if graph is not None or loadings_tau is not None:
+        if lik or gap_term is not None or item_unc is not None:
+            raise ValueError("graph and loadings_tau are not built with a grading likelihood, gap_term or item_unc")
+        if loadings_tau is not None:
+            tmp.a, tmp.b, tmp.beta = a, b, float(beta)
+            b, lo_k16, summ_k16 = fit_loadings(at, tmp, loadings_tau, graph=graph, decay_read=decay_read, log=log)
+            lo_fit = (lo_k16, summ_k16)
     a_ref, b_ref = np.ones(K), np.zeros(K)
     for k in range(K):
         sel = (item_comp == k)
@@ -457,6 +471,10 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     if d_freq_n is not None or gap_dose_free or gap_refit_ftol is not None:     # Amendment 12; absent when all off
         m.meta["e3_a12"] = {"d_freq_n": d_freq_n, "gap_dose_free": bool(gap_dose_free), "gap_refit_ftol": gap_refit_ftol,
                             "d_by_freq": d_freq_calls}
+    if graph is not None:
+        m.meta["graph"] = {"B": np.asarray(graph["B"], float), "w": float(graph["w"])}
+    if lo_fit is not None:
+        m.meta["loadings"], m.meta["loadings_fit"] = lo_fit
     if gap_term is not None:
         m.meta["gap"] = gap_theta
         m.meta["gap_fit"] = {"term": gap_term, "theta": gap_theta.tolist(), "passes": gap_fits}
@@ -473,7 +491,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
 # ---------------------------------------------------------------- E3 family: the filter and its sites
 
 def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine="own", re=None, spare_general=None,
-               loadings=None):
+               loadings=None, graph=None):
     """The coupled filter (dense prior, one factor) on the attempts: per attempt the predictive P, m, v; the history
     of every (learner, component) evidence after each update (for claim-time posteriors); the clipped-site count.
 
@@ -496,7 +514,16 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
 
     loadings (option, off by default; None reads m.meta.get("loadings")): K16's free item loadings, run by
     run_filter_loadings (its docstring has the algebra). None there too runs E3 unchanged: this one dispatch is the
-    only line the default path gains (checks/test_e3_loadings.py)."""
+    only line the default path gains (checks/test_e3_loadings.py).
+
+    graph (option, off by default; None reads m.meta.get("graph")): the graph prior on the components' own parts,
+    {"B": (K, R) band kernel, "w": weight} (graph_prior), run by run_filter_graph at rank 1 + R, with the loadings if
+    they are set. None there too runs the path above unchanged: these lines are all the default path gains
+    (checks/test_e3_graph_prior.py)."""
+    gr = m.meta.get("graph") if graph is None else graph
+    if gr is not None:
+        return run_filter_graph(at, m, gr, lo=m.meta.get("loadings") if loadings is None else loadings, prior=prior,
+                                adf=adf, decay_read=decay_read, engine=engine, re=re, spare_general=spare_general)
     lo = m.meta.get("loadings") if loadings is None else loadings
     if lo is not None:
         return run_filter_loadings(at, m, lo, prior=prior, adf=adf, decay_read=decay_read, engine=engine, re=re,
@@ -768,6 +795,369 @@ def run_filter_loadings(at: Att, m: Model, lo: dict, prior=None, adf=True, decay
             law.update(fst, lr, kr, t[r_], at.y[idx][r_])
     return {"P": Pout, "m": mout, "v": vout, "J": Jout, "hist": None, "clipped": int((Jout < 1e-9).sum()),
             "decay_read": bool(decay_read), "loadings": True}
+
+
+# ---------------------------------------------------------------- the graph prior and rank-r E3 (option)
+# E3's prior on a learner's component states is s_k = mu_k + lambda_k g + u_k with the u_k independent, u_k ~ N(0, D_k).
+# The graph prior (research study e3-llm-cov-prior, adopted on XES3G5M at w .75 with an LLM similarity graph of the
+# components, model-coded) correlates the u_k along a graph while keeping every marginal variance:
+#     u ~ N(0, D^1/2 [I - w diag(BB^T) + w BB^T] D^1/2),   corr(u_j, u_k) = w <B_j, B_k>  (j != k),
+# B (K x R) the band kernel: the R smoothest non-trivial eigenvectors of the graph's normalised Laplacian, rows
+# normalised to unit length (band_kernel). In factor form W = [lambda, sqrt(w) D^1/2 B], D' = D (1 - w |B_k|^2): a
+# rank 1 + R dense prior (graph_prior), which run_filter_rank filters exactly as E3's filter does at rank 1 (the
+# general factor becomes a vector z; the components' own parts c_k = s_k - mu_k - lambda_k g are integrated out per
+# component given z). With K16's free item loadings (run_filter_loadings) it carries a 2 x 2 message on (g, c_k) per
+# (learner, component), so it is run_filter_loadings at rank r: at w 0 (rank 1) it is run_filter_loadings, and at
+# unit loadings run_filter, to 1e-9 (checks/test_e3_graph_prior.py). Off by default: m.meta has no "graph".
+
+def band_kernel(A: np.ndarray, R: int = 32) -> np.ndarray:
+    """B (K x R): the R smoothest non-trivial eigenvectors of L = I - Deg^-1/2 A Deg^-1/2, rows normalised to unit
+    length. Eigenvalues below 1e-8 (one per connected component: a level on it, which g already carries) are left
+    out. A component with no edge, or whose row is below 1e-9 in norm, gets a zero row (its u stays independent).
+    A: symmetric (K x K), non-negative, zero diagonal."""
+    A = np.asarray(A, float)
+    deg = A.sum(1)
+    di = np.where(deg > 0, 1 / np.sqrt(np.maximum(deg, 1e-12)), 0.0)
+    L = np.eye(len(A)) - di[:, None] * A * di[None, :]
+    lam, V = np.linalg.eigh(L)
+    keep = np.flatnonzero(lam > 1e-8)[:R]
+    B = V[:, keep]
+    nr = np.linalg.norm(B, axis=1)
+    B = np.where(nr[:, None] > 1e-9, B / np.maximum(nr[:, None], 1e-12), 0.0)
+    B[deg == 0] = 0.0
+    return B
+
+
+def graph_prior(pr, B: np.ndarray, w: float):
+    """E3's prior pr (dense; its first column is lambda) with the graph structure on u: W = [lambda, sqrt(w) D^1/2 B],
+    D' = D (1 - w |B_k|^2). Marginal variances are E3's; corr(u_j, u_k) = w <B_j, B_k>; positive semi-definite for
+    0 <= w <= 1 with rows of B at most unit length. w 0 returns the rank-1 prior (lambda alone)."""
+    B = np.asarray(B, float)
+    w = float(w)
+    if not 0.0 <= w <= 1.0:
+        raise ValueError(f"graph prior weight {w} outside [0, 1]")
+    if B.ndim != 2 or B.shape[0] != len(pr.mu):
+        raise ValueError("B must be (K, R), one row per component")
+    if (np.linalg.norm(B, axis=1) > 1 + 1e-9).any():
+        raise ValueError("rows of B must be at most unit length (band_kernel's are)")
+    lam = np.asarray(pr.W, float).reshape(len(pr.mu), -1)[:, :1]
+    if w == 0:
+        return GS.Prior("dense", pr.mu, pr.D.copy(), W=lam.copy(), name="E3")
+    sD = np.sqrt(pr.D)
+    W = np.concatenate([lam, math.sqrt(w) * sD[:, None] * B], 1)
+    Dp = pr.D * (1 - w * (B ** 2).sum(1))
+    return GS.Prior("dense", pr.mu, Dp, W=W, name=f"graph w={w}")
+
+
+def run_filter_graph(at: Att, m: Model, graph: dict, lo=None, prior=None, adf=True, decay_read=None, engine="own",
+                     re=None, spare_general=None, record=False):
+    """run_filter's graph option: run_filter_rank at graph_prior(prior or m.prior, graph["B"], graph["w"])."""
+    pr = m.prior if prior is None else prior
+    return run_filter_rank(at, m, graph_prior(pr, graph["B"], graph["w"]), lo=lo, adf=adf, decay_read=decay_read,
+                           engine=engine, re=re, spare_general=spare_general, record=record)
+
+
+def run_filter_rank(at: Att, m: Model, pr, lo=None, adf=True, decay_read=None, engine="own", re=None,
+                    spare_general=None, record=False):
+    """E3's filter at a rank-r dense prior pr (W: K x r, column 0 = lambda) with K16's item multipliers lo
+    ({"eg": (I,), "eu": (I, smax)}; None: all 1, E3's N1 form). Per (learner, component) a Gaussian message on
+    (g, c_k) (Lam 11, 12, 22; eta 1, 2), c_k the component's own part, decayed as run_filter_loadings decays it.
+    With W~_k = (0, W_k[1:]) and z the r factors (z_1 = g):
+      c_k integrated out: den = 1 + D Lam22; Lam'11 = Lam11 - D Lam12^2/den, Lam'12 = Lam12/den, Lam'22 = Lam22/den,
+        eta'1 = eta1 - D Lam12 eta2/den, eta'2 = eta2/den;
+      z's posterior: A = I + sum_k [Lam'11 e1 e1^T + Lam'12 (e1 W~_k^T + W~_k e1^T) + Lam'22 W~_k W~_k^T],
+        b = e1 sum eta'1 + sum eta'2 W~_k, Ez = A^-1 b, Vz = A^-1;
+      c_k | z = kap_k + al_k . z + eps, kap = D eta2/den, al = (1 - rho) W~_k - (D Lam12/den) e1, rho = D Lam22/den,
+        Var eps = D/den;
+      the item: gam_k = eg lambda_k / nS on g, nu_k = eu_k / nS on c_k; m = sum mu_k/nS + sum gam_k Ez_1
+        + sum nu_k E c_k, Lv = e1 sum gam_k + sum nu_k al_k, v = Lv^T Vz Lv + sum nu_k^2 D/den;
+      the step (e3_core.step) at (m + beta x, v) gives (g~, J); slot k gets the site along d_k = nS (gam_k, nu_k):
+      Lam_k += (J / nS) d d^T, eta_k += ((J d.E[(g, c_k)] + g~) / nS) d.
+    Invariants (checks/test_e3_graph_prior.py): at r = 1 it is run_filter_loadings, and with lo None run_filter
+    (1e-9); rotating the factors 2..r leaves every output unchanged; a learner's first answer reads the prior's exact
+    moments; record=True returns per answer E g (Eg), E c per slot (Ec, 0 on padding) and their covariance (Cv), which
+    reproduce m and v. Built for the default path and decay_read: no gap term, random effects, spare_general or item
+    variances (any raises). Returns P, m, v, J, the clipped count; "hist" is None (no claim-time history)."""
+    decay_read = m.meta.get("decay_read", False) if decay_read is None else decay_read
+    if engine != "own":
+        raise ValueError(f"engine {engine!r} is not in this repository: E3 runs on its own engine ('own')")
+    if (re is not None or m.meta.get("re") is not None or m.meta.get("gap") is not None or m.item_var is not None
+            or spare_general or m.meta.get("spare_general")):
+        raise NotImplementedError("the rank-r filter is built for E3's default path (and decay_read) only")
+    a, b, c, d, beta = m.items()
+    K = m.K
+    W = np.asarray(pr.W, float)
+    if W.ndim == 1:
+        W = W[:, None]
+    r = W.shape[1]
+    lam = W[:, 0]
+    Wt = W.copy()
+    Wt[:, 0] = 0.0
+    D, mu = pr.D, pr.mu
+    WtWt = (Wt[:, :, None] * Wt[:, None, :]).reshape(K, r * r)
+    smax = at.S.shape[1]
+    if lo is None:
+        eg = np.ones(len(a))
+        eu = np.ones((len(a), smax))
+    else:
+        eg = np.asarray(lo["eg"], float)
+        eu = np.asarray(lo["eu"], float)
+        if eu.shape[1] < smax:
+            raise ValueError("loadings['eu'] has fewer slot columns than the answers' slots")
+        eu = eu[:, :smax]
+    nl = at.nl
+    L11, L12, L22, e1, e2 = (np.zeros((nl, K)) for _ in range(5))
+    tl = np.full((nl, K), np.nan)
+    Pout, mout, vout, Jout = np.empty(at.n), np.empty(at.n), np.empty(at.n), np.empty(at.n)
+    if record:
+        Eg_o, Ec_o = np.zeros(at.n), np.zeros((at.n, smax))
+        Cv_o = np.zeros((at.n, 1 + smax, 1 + smax))
+    law = FORGET
+    fst = law.init(nl, K) if law.stateful else None
+    eye = np.eye(r)
+    for idx in at.steps:
+        l = at.l[idx]
+        t = at.t[idx]
+        M = at.M[idx]
+        Mf = M.astype(float)
+        Sc = np.where(M, at.S[idx], 0)
+        rr_all = law.r_rows(fst, l, t[:, None] - tl[l], t)
+        a11, a12, a22, h1, h2 = L11[l], L12[l], L22[l], e1[l], e2[l]
+        if decay_read:
+            a11, a12, a22, h1, h2 = (z_ * rr_all for z_ in (a11, a12, a22, h1, h2))
+        den = 1 + D[None, :] * a22
+        p11 = a11 - D[None, :] * a12 * a12 / den
+        p12 = a12 / den
+        p22 = a22 / den
+        q1 = h1 - D[None, :] * a12 * h2 / den
+        q2 = h2 / den
+        A = (p22 @ WtWt).reshape(-1, r, r) + eye
+        A[:, 0, 0] += p11.sum(1)
+        cross = p12 @ Wt
+        A[:, 0, :] += cross
+        A[:, :, 0] += cross
+        bb = q2 @ Wt
+        bb[:, 0] += q1.sum(1)
+        Vz = np.linalg.inv(A)
+        Ez = np.einsum("nij,nj->ni", Vz, bb)
+        rows = np.arange(len(idx))[:, None]
+        k11, k12, k22, k1, k2 = (z_[rows, Sc] for z_ in (a11, a12, a22, h1, h2))
+        Dk, muk, lk = D[Sc], mu[Sc], lam[Sc]
+        Wk = Wt[Sc]
+        denk = 1 + Dk * k22
+        rho = Dk * k22 / denk
+        kap = Dk * k2 / denk
+        al = (1 - rho)[:, :, None] * Wk
+        al[:, :, 0] -= Dk * k12 / denk
+        resid = Dk / denk
+        Ec = kap + np.einsum("nsr,nr->ns", al, Ez)
+        nS = at.nS[idx].astype(float)
+        it = at.i[idx]
+        gam = eg[it][:, None] * lk / nS[:, None] * Mf
+        nu = eu[it] / nS[:, None] * Mf
+        mm = (muk * Mf).sum(1) / nS + gam.sum(1) * Ez[:, 0] + (nu * Ec).sum(1)
+        Lv = (nu[:, :, None] * al).sum(1)
+        Lv[:, 0] += gam.sum(1)
+        v = np.einsum("ni,nij,nj->n", Lv, Vz, Lv) + (nu * nu * resid).sum(1)
+        sx = mm + beta * at.x[idx]
+        Pout[idx] = GS._probit_P(a[it], b[it], c[it], d[it], sx, v)
+        mout[idx], vout[idx] = mm, v
+        if record:
+            Eg_o[idx] = Ez[:, 0]
+            Ec_o[idx] = Ec * Mf
+            Va = np.einsum("nij,nsj->nis", Vz, al)
+            C = np.zeros((len(idx), 1 + smax, 1 + smax))
+            C[:, 0, 0] = Vz[:, 0, 0]
+            C[:, 0, 1:] = Va[:, 0, :]
+            C[:, 1:, 0] = Va[:, 0, :]
+            C[:, 1:, 1:] = np.einsum("nsr,nrt->nst", al, Va)
+            C[:, 1:, 1:] += resid[:, :, None] * np.eye(smax)[None]
+            C[:, 1:, 1:] *= Mf[:, :, None] * Mf[:, None, :]
+            C[:, 0, 1:] *= Mf
+            C[:, 1:, 0] *= Mf
+            Cv_o[idx] = C
+        g_, J = F.step(a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
+        Jout[idx] = J
+        if not decay_read:
+            rr = rr_all[rows, Sc]
+            k11, k12, k22, k1, k2 = (z_ * rr for z_ in (k11, k12, k22, k1, k2))
+        d1, d2 = nS[:, None] * gam, nS[:, None] * nu
+        Ed = d1 * Ez[:, :1] + d2 * Ec
+        w_ = (J / nS)[:, None]
+        val = (J[:, None] * Ed + g_[:, None]) / nS[:, None]
+        n11, n12, n22 = k11 + w_ * d1 * d1, k12 + w_ * d1 * d2, k22 + w_ * d2 * d2
+        n1, n2 = k1 + val * d1, k2 + val * d2
+        r_, c_ = np.nonzero(M)
+        lr, kr = l[r_], Sc[r_, c_]
+        L11[lr, kr], L12[lr, kr], L22[lr, kr] = n11[r_, c_], n12[r_, c_], n22[r_, c_]
+        e1[lr, kr], e2[lr, kr] = n1[r_, c_], n2[r_, c_]
+        tl[lr, kr] = t[r_]
+        if fst is not None:
+            law.update(fst, lr, kr, t[r_], at.y[idx][r_])
+    out = {"P": Pout, "m": mout, "v": vout, "J": Jout, "hist": None, "clipped": int((Jout < 1e-9).sum()),
+           "decay_read": bool(decay_read), "rank": int(r), "loadings": lo is not None}
+    if record:
+        out.update(Eg=Eg_o, Ec=Ec_o, Cv=Cv_o)
+    return out
+
+
+# ---------------------------------------------------------------- K16's loading fit (calibrate stage 3, option)
+# The loadings run_filter_loadings and run_filter_rank read are fitted the way stage 3 fits a and b (research study
+# e3-k16-port, adopted on XES3G5M at TAU .25 with the graph prior at w .75): on the filter's one-step predictive state.
+# Per pass, the filter is run at the current loadings recording each answer's posterior moments (E g, E c_k, their
+# covariance), and each item's (b, eg, eu_1..s) is fitted by penalised Fisher scoring with those moments held fixed:
+#     P = c + (d - c) sigmoid(a (mx + beta x - b) / kappa),  kappa = sqrt(1 + pi a^2 vx / 8),
+#     mx = sum mu_k / nS + eg lambda-bar E g + sum eu_k E c_k / nS,  vx = w^T Cv w,  w = (eg lambda-bar, eu_k / nS),
+# a and beta fixed at stage 3's values; priors b ~ N(stage 3's b, K16_SD_B^2) and the loadings N(N1, TAU^2) on K16's
+# standardised scale (k16_std: sd(eg) = TAU / |a lambda-bar|, sd(eu_k) = TAU nS / (a sqrt(D_k)), capped at
+# K16_SD_CAP). Items with fewer than K16_MIN_ROWS rows keep (b, 1, 1). As TAU -> 0 the loadings stay at N1.
+
+K16_SD_B = 1.0          # the difficulty's prior sd around stage 3's b
+K16_MIN_ROWS = 30       # fewer calibration rows: the item keeps N1 (E3's own MIN_AB)
+K16_PASSES = 2
+K16_STEPS = 8           # Fisher-scoring steps per pass, each clipped to +-1
+K16_SD_CAP = 50.0       # an item with lambda-bar near 0 has a free g multiplier, which reads nothing
+
+
+def item_slot_table(at: Att, n_items: int) -> np.ndarray:
+    """(I, smax) each item's component slots in the order the filter reads them (its rows of Att.S; -1 padding and
+    for items with no answer). Every answer of an item carries the item's metadata, so its rows agree."""
+    out = np.full((n_items, at.S.shape[1]), -1, np.int64)
+    it, first = np.unique(at.i, return_index=True)
+    out[it] = at.S[first]
+    return out
+
+
+def k16_prior_sd(m: Model, pr, item_slots: np.ndarray, tau: float) -> tuple:
+    """The loadings' prior sd in multiplier units, from K16's standardised scale (k16_std): (sd_eg (I,), sd_eu (I, s),
+    1 on padding, lambda-bar (I,))."""
+    lam = np.asarray(pr.W).reshape(len(pr.mu), -1)[:, 0]
+    M = item_slots >= 0
+    Sc = np.where(M, item_slots, 0)
+    nS = np.maximum(M.sum(1), 1)
+    lbar = np.where(M, lam[Sc], 0).sum(1) / nS
+    sg = np.minimum(tau / np.maximum(np.abs(m.a * lbar), 1e-9), K16_SD_CAP)
+    su = np.where(M, np.minimum(tau * nS[:, None] / np.maximum(m.a[:, None] * np.sqrt(pr.D[Sc]), 1e-9), K16_SD_CAP),
+                  1.0)
+    return sg, su, lbar
+
+
+def k16_moments(at: Att, m: Model, pr, lo, decay_read=None) -> dict:
+    """The rank-r filter at loadings lo, recording the moments the item fit holds fixed."""
+    o = run_filter_rank(at, m, pr, lo=lo, decay_read=decay_read, record=True)
+    return {"item": at.i, "x": at.x, "S": at.S, "y": at.y, "Eg": o["Eg"], "Ec": o["Ec"], "Cv": o["Cv"], "P": o["P"]}
+
+
+def k16_rows(m: Model, pr, mo: dict, b, eg, eu, lbar):
+    """Per answer at item parameters (b, eg, eu): P, the score factor gz = dll/dz, the Fisher factor fz and the design
+    X = dz/d(b, eg, eu_1..s) (0 on padded slots). The log likelihood's gradient for item i is sum over its rows of
+    gz X; k16_fit_items adds the prior."""
+    a_, _, c_, d_, beta = m.items()
+    it, x, S, y = mo["item"], mo["x"], mo["S"], mo["y"]
+    Eg, Ec, Cv = mo["Eg"], mo["Ec"], mo["Cv"]
+    M = S >= 0
+    nS = M.sum(1).astype(float)
+    Sc = np.where(M, S, 0)
+    M0 = (np.where(M, pr.mu[Sc], 0)).sum(1) / nS
+    lb_r = lbar[it]
+    ar, cr, dr_ = a_[it], c_[it], d_[it]
+    span = dr_ - cr
+    egr, eur, br = eg[it], eu[it][:, :S.shape[1]], b[it]
+    w = np.concatenate([(egr * lb_r)[:, None], eur / nS[:, None] * M], 1)
+    Cw = np.einsum("nij,nj->ni", Cv, w)
+    vx = np.maximum((w * Cw).sum(1), 0.0)
+    mx = M0 + egr * lb_r * Eg + (eur * Ec * M).sum(1) / nS
+    kap = np.sqrt(1 + math.pi * ar * ar * vx / 8)
+    u_ = mx + beta * x - br
+    z = ar * u_ / kap
+    Lz = 1 / (1 + np.exp(-np.clip(z, -30, 30)))
+    P = np.clip(cr + span * Lz, 1e-9, 1 - 1e-9)
+    dPz = span * Lz * (1 - Lz)
+    gz = (y - P) / (P * (1 - P)) * dPz
+    fz = dPz * dPz / (P * (1 - P))
+    dz_dm = ar / kap
+    dz_dv = -ar * u_ * (math.pi * ar * ar / 16) / kap ** 3
+    X = np.zeros((len(it), 2 + S.shape[1]))
+    X[:, 0] = -ar / kap
+    X[:, 1] = dz_dm * lb_r * Eg + dz_dv * 2 * Cw[:, 0] * lb_r
+    X[:, 2:] = (dz_dm[:, None] * Ec / nS[:, None] + dz_dv[:, None] * 2 * Cw[:, 1:] / nS[:, None]) * M
+    return P, gz, fz, X
+
+
+def k16_fit_items(m: Model, pr, item_slots: np.ndarray, mo: dict, lo: dict, tau: float, steps=K16_STEPS,
+                  min_rows=K16_MIN_ROWS, sd_b=K16_SD_B) -> tuple:
+    """One pass of the item fit on moments mo (held fixed), from the multipliers lo and stage 3's b (m.b, which is
+    also the difficulty prior's centre). Returns (b, {"eg", "eu"})."""
+    b0 = m.b
+    I = len(m.a)
+    sm = item_slots.shape[1]
+    it = mo["item"]
+    sg, su, lbar = k16_prior_sd(m, pr, item_slots, tau)
+    b = b0.copy()
+    eg, eu = np.asarray(lo["eg"], float).copy(), np.asarray(lo["eu"], float)[:, :sm].copy()
+    ok_i = np.bincount(it, minlength=I) >= min_rows
+    P_ = 2 + sm
+    prec = np.zeros((I, P_))
+    prec[:, 0] = 1 / sd_b ** 2
+    prec[:, 1] = 1 / sg ** 2
+    prec[:, 2:] = np.where(item_slots >= 0, 1 / su ** 2, 1.0)
+    cen = np.zeros((I, P_))
+    cen[:, 0] = b0
+    cen[:, 1:] = 1.0
+    pad = np.zeros((I, P_), bool)
+    pad[:, 2:] = item_slots < 0
+    for _ in range(steps):
+        _, gz, fz, X = k16_rows(m, pr, mo, b, eg, eu, lbar)
+        G = np.stack([np.bincount(it, gz * X[:, j], I) for j in range(P_)], 1)
+        H = np.zeros((I, P_, P_))
+        for j in range(P_):
+            for k in range(j, P_):
+                v_ = np.bincount(it, fz * X[:, j] * X[:, k], I)
+                H[:, j, k] = v_
+                H[:, k, j] = v_
+        cur = np.concatenate([b[:, None], eg[:, None], eu], 1)
+        G -= prec * (cur - cen)
+        H += prec[:, :, None] * np.eye(P_)[None]
+        G[pad] = 0.0
+        for j in range(2, P_):
+            pj = pad[:, j]
+            H[pj, j, :] = 0.0
+            H[pj, :, j] = 0.0
+            H[pj, j, j] = 1.0
+        step = np.clip(np.linalg.solve(H, G[..., None])[..., 0], -1.0, 1.0)
+        step[~ok_i] = 0.0
+        cur = cur + step
+        b, eg, eu = cur[:, 0], cur[:, 1], np.where(item_slots >= 0, cur[:, 2:], 1.0)
+    b = np.where(ok_i, b, b0)
+    return b, {"eg": np.where(ok_i, eg, 1.0), "eu": np.where(ok_i[:, None], eu, 1.0)}
+
+
+def fit_loadings(at: Att, m: Model, tau: float, graph=None, prior=None, passes=K16_PASSES, steps=K16_STEPS,
+                 min_rows=K16_MIN_ROWS, sd_b=K16_SD_B, decay_read=None, log=print) -> tuple:
+    """K16's loadings on the calibration answers at, from a stage-3 model m: `passes` rounds of (record the moments at
+    the current loadings and difficulties, k16_fit_items from stage 3's b), under the graph prior when graph is set
+    ({"B", "w"}). Returns (b, loadings, summary); the model's a, c, d, beta and prior are unchanged."""
+    import copy
+    pr = m.prior if prior is None else prior
+    if graph is not None:
+        pr = graph_prior(pr, graph["B"], graph["w"])
+    slots = item_slot_table(at, len(m.a))
+    lo = k16_identity(len(m.a), slots.shape[1])
+    mm = m
+    for p in range(passes):
+        mo = k16_moments(at, mm, pr, lo, decay_read=decay_read)
+        b, lo = k16_fit_items(m, pr, slots, mo, lo, tau, steps=steps, min_rows=min_rows, sd_b=sd_b)
+        mm = copy.copy(m)
+        mm.b = b
+        log(f"  K16 loading fit pass {p + 1} (tau {tau}, rank {np.asarray(pr.W).reshape(len(pr.mu), -1).shape[1]})")
+    M = slots >= 0
+    fitted = np.bincount(at.i, minlength=len(m.a)) >= min_rows
+    summ = {"tau": float(tau), "passes": int(passes), "steps": int(steps), "min_rows": int(min_rows),
+            "sd_b": float(sd_b), "items_fitted": int(fitted.sum()), "eg_median": float(np.median(lo["eg"])),
+            "eg_sd_log": float(np.log(np.maximum(np.abs(lo["eg"]), 1e-9)).std()),
+            "eu_median": float(np.median(lo["eu"][M])) if M.any() else 1.0,
+            "eu_sd": float(lo["eu"][M].std()) if M.any() else 0.0, "share_eg_neg": float((lo["eg"] < 0).mean())}
+    return b, lo, summ
 
 
 # ---------------------------------------------------------------- E3-A12+RE: learner and day random effects (option)
