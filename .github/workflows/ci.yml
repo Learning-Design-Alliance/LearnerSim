@@ -131,6 +131,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_graph_prior.py
+      - name: "E3's unit level, flat form, an option off by default: off unchanged, one unit per module is the module model (checks/test_e3_unit_level.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_unit_level.py
       - name: "E3's INFL weeks-out accuracy interval layer: off is RAW bit for bit, factor >= 1, intervals nest, point unchanged (checks/test_e3_infl.py)"
         env:
           OMP_NUM_THREADS: "1"

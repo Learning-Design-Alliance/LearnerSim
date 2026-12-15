@@ -300,7 +300,7 @@ def _d_by_freq(d, mc, at, eta, rd, cm, dm, cc, dc, n_min, calls):
 def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=print, refit_passes=2,
               decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
               item_pool=None, item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
-              gap_refit_ftol=None, graph=None, loadings_tau=None) -> Model:
+              gap_refit_ftol=None, graph=None, loadings_tau=None, units=None) -> Model:
     """Fit items, the population prior and the rivals' parameters on the calibration cohort's answers. item_comp: the
     short items' component tag (-1 for a composite). The filter refit uses the same filter (decay_read) the claims
     will; E3 runs on its own engine ("own"). E1 and E2 use single-component answers.
@@ -324,7 +324,13 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     1 + R (stages 1-3 are E3's, as the research study calibrated them); loadings_tau (the adopted XES3G5M estimator:
     .25) adds K16's loading fit after stage 3 (fit_loadings, under the graph prior if set): b is refitted with the
     loadings, m.meta["loadings"] holds them and m.meta["loadings_fit"] the fit's summary. Neither is built with a
-    grading likelihood, the gap term or item variances."""
+    grading likelihood, the gap term or item variances.
+    units (option, off by default: None leaves calibrate unchanged): E3's unit level in the flat form (unit_level's
+    dict). The answers are re-tagged with their items' units (units_obs) and every stage runs at unit grain: item_comp
+    and K are replaced by the units' (units_item_comp, units["K"]); m.meta["unit_level"] records the units. Filter the
+    model on units_obs(ob, units) and read modules with module_posterior."""
+    if units is not None:
+        ob, item_comp, K = units_obs(ob, units), units_item_comp(units), int(units["K"])
     if GS.GRADE_FLOOR or GS.GRADE_EPS0 or GS.GRADE_EPS1 or GS.GRADE_VAR or GS.GRADE_CEIL != 1.0:
         # Row 424's evidence weight is a read-time adjustment of a Bernoulli step; fitting items under it would absorb
         # its flip channel into c and d and apply it again (independent review, 26 Nov). Calibrate with it off.
@@ -471,6 +477,9 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     if d_freq_n is not None or gap_dose_free or gap_refit_ftol is not None:     # Amendment 12; absent when all off
         m.meta["e3_a12"] = {"d_freq_n": d_freq_n, "gap_dose_free": bool(gap_dose_free), "gap_refit_ftol": gap_refit_ftol,
                             "d_by_freq": d_freq_calls}
+    if units is not None:
+        m.meta["unit_level"] = {"form": "flat", "item_units": units["item_units"], "unit_module": units["unit_module"],
+                                "K_modules": int(units["K_modules"])}
     if graph is not None:
         m.meta["graph"] = {"B": np.asarray(graph["B"], float), "w": float(graph["w"])}
     if lo_fit is not None:
@@ -795,6 +804,71 @@ def run_filter_loadings(at: Att, m: Model, lo: dict, prior=None, adf=True, decay
             law.update(fst, lr, kr, t[r_], at.y[idx][r_])
     return {"P": Pout, "m": mout, "v": vout, "J": Jout, "hist": None, "clipped": int((Jout < 1e-9).sum()),
             "decay_read": bool(decay_read), "loadings": True}
+
+
+# ---------------------------------------------------------------- E3's unit level, flat form (option)
+# E3's components are whatever tags the items carry. The unit level runs E3 one level below a module: a unit is a
+# part of exactly one module (research study k16-nesting: the first three levels of a knowledge component's route,
+# 172 units under 53 modules on XES3G5M), and each item is tagged with its units in place of its modules. The flat
+# form (FLAT) has the units and the general factor and no module node, so a module's state is read as the mean of
+# its units' states (module_posterior). k16-nesting found the unit level adds to the module model on held-out answers
+# (+.00047 [+.00028, +.00065] nats per answer, in a static model of E3's measurement form), and the nested form (NEST:
+# units and their modules both, the named rival) not shown better than the flat one (-.00010 [-.00020, +.00000]); so
+# FLAT is the form built here, and NEST is not built. Practice (x) is counted on the item's units, as E3 counts it on
+# its components (that study's static model counted it on modules in every arm). With one unit per module, FLAT is
+# the module model relabelled: same items, prior and forecasts, and module_posterior returns each unit's posterior
+# (checks/test_e3_unit_level.py). Off by default: calibrate(units=None) is unchanged.
+
+def unit_level(item_units: np.ndarray, unit_module: np.ndarray) -> dict:
+    """The unit level's description: item_units (I, smax), each item's units (-1 padding; every item at least one);
+    unit_module (KU,), each unit's module. Checked: unit ids in range, every item tagged, modules non-negative."""
+    iu = np.asarray(item_units, np.int64)
+    if iu.ndim == 1:
+        iu = iu.reshape(-1, 1)
+    um = np.asarray(unit_module, np.int64)
+    KU = len(um)
+    if (iu >= KU).any() or (iu < -1).any():
+        raise ValueError("item_units holds a unit id outside 0..len(unit_module) - 1")
+    if not (iu >= 0).any(1).all():
+        raise ValueError("every item needs at least one unit")
+    if (um < 0).any():
+        raise ValueError("every unit needs a module (unit_module >= 0)")
+    for row in iu:
+        u = row[row >= 0]
+        if len(set(u.tolist())) != len(u):
+            raise ValueError("an item lists a unit twice")
+    return {"form": "flat", "item_units": iu, "unit_module": um, "K": KU, "K_modules": int(um.max()) + 1}
+
+
+def units_obs(ob: Obs, units: dict) -> Obs:
+    """The answers at unit grain: each row's components are its item's units (Obs.k the first)."""
+    S = units["item_units"][np.asarray(ob.i, np.int64)]
+    o = Obs(ob.l, ob.i, S[:, 0].copy(), ob.y, ob.t, ob.mc, ob.help, S=S)
+    if ob.gap is not None:
+        o.gap = ob.gap
+    return o
+
+
+def units_item_comp(units: dict) -> np.ndarray:
+    """calibrate's item_comp at unit grain: an item's unit when it has one, -1 (a composite) otherwise."""
+    iu = units["item_units"]
+    return np.where((iu >= 0).sum(1) == 1, iu[:, 0], -1)
+
+
+def module_posterior(post: dict, units: dict) -> dict:
+    """A module's state under the flat form: the mean of its units' states, from posterior()'s output at unit grain
+    (rows learners, columns units). With E3's posterior cov(s_j, s_k) = load_j load_k vg + [j = k] resid_k, the mean
+    of a module's n units has mean (1/n) sum m_k and variance ((sum load_k)^2 vg + sum resid_k) / n^2. Returns "m"
+    and "v" (learners x modules; a module with no unit gets nan)."""
+    um = units["unit_module"]
+    KM = units["K_modules"]
+    n = np.bincount(um, minlength=KM).astype(float)
+    agg = np.zeros((len(um), KM))
+    agg[np.arange(len(um)), um] = 1.0
+    with np.errstate(invalid="ignore", divide="ignore"):
+        mM = (post["m"] @ agg) / n
+        vM = ((post["load"] @ agg) ** 2 * post["vg"][:, None] + post["resid"] @ agg) / n ** 2
+    return {"m": mM, "v": vM, "n_units": n}
 
 
 # ---------------------------------------------------------------- the graph prior and rank-r E3 (option)
