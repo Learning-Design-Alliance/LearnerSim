@@ -248,3 +248,9 @@ jobs:
         run: |
           python3 steward/run.py validate steward/example-synthetic.json
           python3 steward/run.py floor steward/example-synthetic.json --verdicts steward/verdicts.example.json | grep -q '"FLOOR PASS"'
+      - name: Data-request scripts reproduce their expected output on synthetic data (steward/requests/drq.py selftest)
+        if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+        run: |
+          for r in offer-log assigned-items long-retention eedi-human-codes; do
+            python3 steward/requests/drq.py selftest "$r" | tail -1 | grep -q "SELF-TEST PASS"
+          done

@@ -1,0 +1,22 @@
+{
+ "FASTC": {
+  "floor": "FLOOR PASS",
+  "units_needed": 4.2,
+  "discriminant": 0.33712,
+  "interval": [
+   0.178737,
+   0.486024
+  ],
+  "verdict": "A SHORT CHOSEN-EXPOSURE BOOST: WITHIN STRATA OF THE SCHEDULER'S PREDICTION, CHOSEN EXPOSURES STILL DO BETTER AT SHORT GAPS"
+ },
+ "SRVS": {
+  "floor": "FLOOR PASS",
+  "units_needed": 3.9,
+  "discriminant": -0.423605,
+  "interval": [
+   -0.590017,
+   -0.24289
+  ],
+  "verdict": "SELECTION IN WHAT THE SYSTEM SERVES: WITHIN STRATA OF THE SCHEDULER'S PREDICTION, THE SHORT-GAP CHOSEN-MINUS-SERVED DIFFERENCE IS GONE"
+ }
+}

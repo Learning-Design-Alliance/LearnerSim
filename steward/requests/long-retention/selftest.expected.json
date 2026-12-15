@@ -1,0 +1,98 @@
+{
+ "TWO": {
+  "TWO|PL": {
+   "floor": "FLOOR PASS",
+   "units_needed": 29.1,
+   "discriminant": 0.584209,
+   "interval": [
+    0.353196,
+    0.823403
+   ],
+   "verdict": "TWO EXPONENTIALS, NOT A POWER LAW: THE CURVE OF ACCURACY BY GAP SITS ON THE TWO-EXPONENTIAL SIDE"
+  },
+  "RATE|SEL": {
+   "floor": "FLOOR PASS",
+   "units_needed": 21.6,
+   "discriminant": -0.436646,
+   "interval": [
+    -0.710654,
+    -0.135673
+   ],
+   "verdict": "NO ITEM-PROPERTY RATE: WITHIN A SKILL, THE TWO SIDES OF THE ITEM PROPERTY LOSE ALIKE WITH THE GAP (A RATE, IF ANY, TRAVELS WITH THE SKILL)"
+  },
+  "CASC|E1": {
+   "floor": "FLOOR PASS",
+   "units_needed": 22.3,
+   "discriminant": 2.755174,
+   "interval": [
+    2.565017,
+    2.925988
+   ],
+   "verdict": "OUTSIDE BOTH WORLDS: THE DATA LIE BEYOND BOTH PLANTED WORLDS ON THE AXIS BETWEEN THEM (SCORE INTERVAL BEYOND 1.5 FROM THE MIDPOINT); THE RESULT IS EXAMINED BEFORE IT IS READ"
+  }
+ },
+ "PL": {
+  "TWO|PL": {
+   "floor": "FLOOR PASS",
+   "units_needed": 14.2,
+   "discriminant": -0.435829,
+   "interval": [
+    -0.654496,
+    -0.256087
+   ],
+   "verdict": "A POWER LAW, NOT TWO EXPONENTIALS: THE CURVE OF ACCURACY BY GAP SITS ON THE POWER-LAW SIDE"
+  },
+  "RATE|SEL": {
+   "floor": "FLOOR PASS",
+   "units_needed": 54.3,
+   "discriminant": -0.24729,
+   "interval": [
+    -0.610005,
+    0.115405
+   ],
+   "verdict": "NOT SEPARATED: THE DATA SIT BETWEEN AN ITEM-PROPERTY RATE AND A SKILL RATE"
+  },
+  "CASC|E1": {
+   "floor": "FLOOR FAIL",
+   "units_needed": 25.3,
+   "discriminant": 0.45907,
+   "interval": [
+    0.210826,
+    0.677121
+   ],
+   "verdict": "UNANSWERABLE AT THIS SIZE: THE DATA DO NOT SEPARATE A PLANTED CASCADE FROM ITS MATCHED EXPONENTIAL ON THEIR OWN DESIGN"
+  }
+ },
+ "RATE": {
+  "TWO|PL": {
+   "floor": "FLOOR PASS",
+   "units_needed": 19.6,
+   "discriminant": 0.020184,
+   "interval": [
+    -0.223617,
+    0.324561
+   ],
+   "verdict": "NOT SEPARATED: THE CURVE SITS BETWEEN TWO EXPONENTIALS AND THEIR MATCHED POWER LAW"
+  },
+  "RATE|SEL": {
+   "floor": "FLOOR FAIL",
+   "units_needed": 19.6,
+   "discriminant": 0.300443,
+   "interval": [
+    0.10517,
+    0.526901
+   ],
+   "verdict": "UNANSWERABLE AT THIS SIZE: THE DATA DO NOT SEPARATE A PLANTED ITEM-PROPERTY RATE FROM A PLANTED SKILL RATE ON THEIR OWN DESIGN"
+  },
+  "CASC|E1": {
+   "floor": "FLOOR PASS",
+   "units_needed": 20.8,
+   "discriminant": 2.501396,
+   "interval": [
+    2.316302,
+    2.723859
+   ],
+   "verdict": "OUTSIDE BOTH WORLDS: THE DATA LIE BEYOND BOTH PLANTED WORLDS ON THE AXIS BETWEEN THEM (SCORE INTERVAL BEYOND 1.5 FROM THE MIDPOINT); THE RESULT IS EXAMINED BEFORE IT IS READ"
+  }
+ }
+}
