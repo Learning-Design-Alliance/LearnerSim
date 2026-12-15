@@ -722,6 +722,17 @@ FAT_SD, FAT_RHO, FAT_EXP, FAT_TRAIN, FAT_TRAIN_SCOPE, FAT_BREAK, FAT_RECOVER = 0
 # each mean one, and leaves FAT_RHO the correlation of the log slopes (the TIMSS arms reading: one FAT_SD could not
 # give TIMSS's maths slope SD .62 beside science .40). Off, or every entry equal to FAT_SD: byte-identical to FAT_SD.
 FAT_SD_BY_SUBJECT = ()
+# POS_DRIFT (switch, default 0 = off; candidate, stamina step 4's next): a per-learner drift of the response logit with
+# item position in a test sitting, outside effort and outside FATIGUE's lognormal multiplier (a non-fatigue source of
+# per-child position slopes: warm-up, practice within the test, item-type order). Learner i's drift in subject d is
+# POS_DRIFT_SD_BY_SUBJECT[d] u_id (logit per 10 items; a subject past the tuple's end has none), with
+# u = sqrt(POS_DRIFT_RHO) g + sqrt(1 - POS_DRIFT_RHO) e_d standard normal, so drifts are symmetric about 0 and
+# POS_DRIFT_RHO is their correlation across subjects. The logit moves by -drift x (position - mean position) / 10, so a
+# learner's mean logit over a sitting is unchanged. Draws come from their own stream keyed on the seed alone. It exists
+# because the lognormal FATIGUE read's maths slope SD saturates near .53 against TIMSS 2019's .62 (its multiplier
+# works through effort, whose floor caps late items). Off, or on with every entry 0: byte-identical.
+POS_DRIFT = 0
+POS_DRIFT_SD_BY_SUBJECT, POS_DRIFT_RHO = (), 0.0
 # ANX_DEMAND (switch, default 0 = off; the SEL anxiety x item-demand candidate: findings.yaml F-pisa-affect, rescored, and
 # its conditional-form follow-up). NOT FITTED, NO BAND, off by default and byte-identical off
 # (checks/test_anx_demand_identity.py; its invariants as property tests in checks/test_anx_demand.py). On, every learner
@@ -4445,6 +4456,27 @@ def fatigue_slope(w: World, d: int, th: np.ndarray) -> np.ndarray:
     return STAMINA * mult
 
 
+def pos_drift_u(seed: int) -> np.ndarray:
+    """POS_DRIFT: each learner's standard-normal drift deviate per subject, (N_LEARNERS, N_DOMAINS), from its own stream
+    keyed on the seed alone (draws nothing from the world); POS_DRIFT_RHO is the correlation across subjects."""
+    g = np.random.default_rng([seed, 5454])
+    shared = g.standard_normal(N_LEARNERS)
+    own = g.standard_normal((N_LEARNERS, N_DOMAINS))
+    return np.sqrt(POS_DRIFT_RHO) * shared[:, None] + np.sqrt(1.0 - POS_DRIFT_RHO) * own
+
+
+def pos_drift(w: World, d: int) -> np.ndarray:
+    """POS_DRIFT: each learner's logit drift per 10 items on a test of subject d (0 past the tuple's end or at SD 0)."""
+    sd = POS_DRIFT_SD_BY_SUBJECT[d] if d < len(POS_DRIFT_SD_BY_SUBJECT) else 0.0
+    return sd * pos_drift_u(w.seed)[:, d] if sd else np.zeros(N_LEARNERS)
+
+
+def pos_drift_eta(w: World, d: int, n_items: int) -> np.ndarray:
+    """POS_DRIFT: the (N_LEARNERS, n_items) term added to the response logit: -drift x (position - mean) / 10."""
+    pos = np.arange(n_items, dtype=float)
+    return -pos_drift(w, d)[:, None] * ((pos - pos.mean()) / 10.0)[None, :]
+
+
 def fatigue_position(n_items: int) -> np.ndarray:
     """FATIGUE: the fatigue position of each item. Without a break it is the item's position; with parts of FAT_BREAK
     items the count restarts at each part from 1 - FAT_RECOVER of the fatigue built before it."""
@@ -4522,6 +4554,8 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     if OBS_2PL:
         core = a_it * core
     eta = core + ZETA * tau + noise
+    if POS_DRIFT and any(POS_DRIFT_SD_BY_SUBJECT):  # draw-free: own stream keyed on the seed
+        eta = eta + pos_drift_eta(w, d, n_items)
     if IL_D2:
         eta = eta + d2_eta_grid(w, k)
     if OCC_SD:  # the sitting's occasion state: own stream per learner, day and domain

@@ -195,6 +195,9 @@ functions:
   fatigue_sd: effort-state
   fatigue_slope: effort-state
   fatigue_position: effort-state
+  pos_drift_u: effort-state
+  pos_drift: effort-state
+  pos_drift_eta: effort-state
   anx_trait: effort-state
   item_cohort_ability: effort-state
   demand_z: effort-state
@@ -519,6 +522,8 @@ constants:
     - make_friends
     - new_cycle
     - peer_weight
+    - pos_drift (dead)
+    - pos_drift_u (dead)
     - practice_game
     - probe_u
     - puberty
@@ -547,6 +552,7 @@ constants:
     - age_precycles (dead)
     - build
     - fatigue_z (dead)
+    - pos_drift_u (dead)
     - sc_group
     - school_day
     - v8e2_value_update (dead)
@@ -1589,6 +1595,28 @@ constants:
       it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
     read_in:
     - fatigue_sd (dead)
+  POS_DRIFT:
+    owner: effort-state
+    reason: 'stamina rival (off by default): a per-learner drift of the response logit with item position in a test sitting,
+      a non-fatigue source of per-child position slopes beside STAMINA, which effort-state owns (the TIMSS per-subject spread
+      reading: FATIGUE''s maths slope SD saturates near .53 against .62)'
+    read_in:
+    - test_score
+  POS_DRIFT_SD_BY_SUBJECT:
+    owner: effort-state
+    reason: 'stamina rival (off by default): a per-learner drift of the response logit with item position in a test sitting,
+      a non-fatigue source of per-child position slopes beside STAMINA, which effort-state owns (the TIMSS per-subject spread
+      reading: FATIGUE''s maths slope SD saturates near .53 against .62)'
+    read_in:
+    - pos_drift (dead)
+    - test_score
+  POS_DRIFT_RHO:
+    owner: effort-state
+    reason: 'stamina rival (off by default): a per-learner drift of the response logit with item position in a test sitting,
+      a non-fatigue source of per-child position slopes beside STAMINA, which effort-state owns (the TIMSS per-subject spread
+      reading: FATIGUE''s maths slope SD saturates near .53 against .62)'
+    read_in:
+    - pos_drift_u (dead)
   FAT_RHO:
     owner: effort-state
     reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
