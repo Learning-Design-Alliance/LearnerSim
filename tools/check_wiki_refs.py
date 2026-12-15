@@ -43,8 +43,30 @@ Derivations (the entry's number is computed from the record's unrounded value v,
     se_from_ci      (hi - lo) / (2 * 1.96)          half_width   (hi - lo) / 2
     range           [estimate_range.lower, .upper]  widen(w)     [lo - w, hi + w] if an interval, else [v - w, v + w]
     sign(+) / sign(-)  a one-sided band at 0 whose sign agrees with v (the entry's band must be [0, inf] / [-inf, 0])
-    share(a, b)     the record's observations a and b: estimate(a) / estimate(b)
+    share(a, b)     the record's observations a and b: estimate(a) / estimate(b) (or the named `field` of each)
     ratio(a, b)     the same, for two estimates in one record
+    difference(a, b)  estimate(a) - estimate(b), e.g. the change in an effect between two delays
+  standardised differences of two arm means a and b in the record (a - b, so the sign is a's side), each named for the
+  formula of the same name in model/ontology/check.py, which recomputes a claim's size from its computed_from:
+    d_from_means_sd(a, b)      (m_a - m_b) / sqrt((sd_a^2 + sd_b^2) / 2), the two SDs weighted equally
+    d_from_means_se(a, b, n)   the same with sd = se * sqrt(n), n a group (an argument: the entry states it)
+    d_from_means_mse(a, b, c)  (m_a - m_b) / sqrt(MSE), the MSE read from observation c's printed statistic
+  transforms, applied after the first step when `derivation` is a list (a list opening with one reads v first):
+    negate          -x; the reference must say in `sign:` what the entry's sign means in LearnerSim's terms (the
+                    record may print an effect unsigned, its direction in the arms or the interpretation)
+    scale(k)        k * x, e.g. scale(0.01) for a record in percent and an entry as a proportion
+    lower_bound     [x, inf]          upper_bound   [-inf, x]      (x rounded once, like any figure)
+  e.g. `derivation: negate`, `derivation: [half_width, negate]`, `derivation: [ratio(a, b), scale(0.9), lower_bound]`.
+
+Two reference kinds compare no single figure (each still resolves, and its DOI must be one the entry cites):
+    {observation: ..., claim: ..., derived_in: <path>[#<text>]}   the figure is derived from the record's figures by a
+        committed LearnerSim derivation, named by a file here (and, after `#`, text it contains), as `simulator_doc`;
+        with a `derivation` as well, the figure is compared too
+    [{observation: ..., pooled: true}, ...]   a pooled or judgement band, or a mechanism, drawing on several records:
+        one reference per source the entry's own source note (or its latest band review) names; never a guess at which
+        studies a band pools. A pooled reference may name the record alone (`<study-key>`) when the entry draws on a
+        table or the study as a whole; a source with no record yet stays in the list as {pending: ingest, note: ...}
+An entry with several figures names each by `entry`, a list element by its index (band.0, size.per_experiment.2).
 
     python3 tools/check_wiki_refs.py                         # report; exit 0
     python3 tools/check_wiki_refs.py --wiki ../learning-wiki # also resolve against a checkout
@@ -149,7 +171,10 @@ class Wiki:
 
 def decimals(x) -> int:
     """Decimal places as printed. A string keeps its trailing zeros ("0.50" -> 2); a float cannot, so an entry whose
-    precision matters writes the number as a string or names `precision:` on the reference."""
+    precision matters writes the number as a string or names `precision:` on the reference. A YAML integer (5) has
+    none."""
+    if isinstance(x, int) and not isinstance(x, bool):
+        return 0
     t = repr(float(x)) if not isinstance(x, str) else x
     if "e" in t.lower():
         return 12
@@ -170,7 +195,10 @@ def entry_number(f: str, e: dict, path: str | None):
     for part in (path or "").split("."):
         if not part:
             return None
-        x = x.get(part) if isinstance(x, dict) else None
+        if isinstance(x, list) and part.isdigit():   # band.0, size.per_experiment.2: one figure of a list
+            x = x[int(part)] if int(part) < len(x) else None
+        else:
+            x = x.get(part) if isinstance(x, dict) else None
     return x
 
 
@@ -181,9 +209,26 @@ def field(res: dict, name: str):
     return res.get(name)
 
 
-def expected(wiki: "Wiki", ref: dict, res: dict):
-    """The entry's number(s) as the reference says they follow from the record; raises ValueError when they cannot."""
-    d = str(ref.get("derivation") or "none").replace(" ", "")
+def steps(d) -> list[str]:
+    """A derivation as its list of steps: a string is one step, a YAML list is several, applied in order."""
+    if d is None:
+        return ["none"]
+    return [str(x).replace(" ", "") for x in (d if isinstance(d, list) else [d])] or ["none"]
+
+
+TRANSFORM = re.compile(r"negate|scale\(([-+0-9.eE]+)\)|lower_bound|upper_bound")
+MSE = re.compile(r"\bMS[Ee]\s*=\s*([0-9][0-9,]*\.?[0-9]*)")
+
+
+def obs(wiki: "Wiki", ref: dict, oid: str) -> dict:
+    key = str(ref["observation"]).partition("/")[0]
+    res = wiki.result(f"{key}/{oid.strip()}")
+    if res is None:
+        raise ValueError(f"observations/{key}.yaml has no observation {oid.strip()}")
+    return res
+
+
+def source_step(wiki: "Wiki", ref: dict, res: dict, d: str):
     v = field(res, ref.get("field") or "estimate")
     lo, hi = res.get("ci_lower"), res.get("ci_upper")
     if d == "none":
@@ -206,15 +251,68 @@ def expected(wiki: "Wiki", ref: dict, res: dict):
         if v is None or v == 0 or (v > 0) != (m.group(1) == "+"):
             raise ValueError(f"the record's estimate {v} does not have sign {m.group(1)}")
         return [0.0, float("inf")] if m.group(1) == "+" else [float("-inf"), 0.0]
-    m = re.fullmatch(r"(share|ratio)\(([^,]+),([^)]+)\)", d)
+    m = re.fullmatch(r"(share|ratio|difference)\(([^,]+),([^)]+)\)", d)
     if m:
-        key = str(ref["observation"]).partition("/")[0]
-        b = (wiki.result(f"{key}/{m.group(3)}") or {}).get("estimate")
-        a = (wiki.result(f"{key}/{m.group(2)}") or {}).get("estimate")
-        if a is None or b in (None, 0):
-            raise ValueError(f"{d}: an estimate is missing or zero")
-        return a / b
+        name = ref.get("field") or "estimate"
+        a, b = field(obs(wiki, ref, m.group(2)), name), field(obs(wiki, ref, m.group(3)), name)
+        if a is None or b is None or (b == 0 and m.group(1) != "difference"):
+            raise ValueError(f"{d}: a {name} is missing or zero")
+        return a - b if m.group(1) == "difference" else a / b
+    # Standardised differences of two arm means in one record, each named for the formula model/ontology/check.py
+    # recomputes a claim's size with (its computed_from rules of the same names): a minus b, so the sign is a's side.
+    m = re.fullmatch(r"d_from_means_sd\(([^,]+),([^)]+)\)", d)
+    if m:
+        a, b = obs(wiki, ref, m.group(1)), obs(wiki, ref, m.group(2))
+        if None in (a.get("estimate"), a.get("sd"), b.get("estimate"), b.get("sd")):
+            raise ValueError(f"{d}: a mean or SD is missing")
+        return (a["estimate"] - b["estimate"]) / ((a["sd"] ** 2 + b["sd"] ** 2) / 2) ** 0.5
+    m = re.fullmatch(r"d_from_means_se\(([^,]+),([^,]+),([0-9]+)\)", d)
+    if m:
+        a, b, n = obs(wiki, ref, m.group(1)), obs(wiki, ref, m.group(2)), int(m.group(3))
+        if None in (a.get("estimate"), a.get("standard_error"), b.get("estimate"), b.get("standard_error")):
+            raise ValueError(f"{d}: a mean or SE is missing")
+        sd = ((a["standard_error"] ** 2 * n + b["standard_error"] ** 2 * n) / 2) ** 0.5
+        return (a["estimate"] - b["estimate"]) / sd
+    m = re.fullmatch(r"d_from_means_mse\(([^,]+),([^,]+),([^)]+)\)", d)
+    if m:
+        a, b = obs(wiki, ref, m.group(1)), obs(wiki, ref, m.group(2))
+        found = MSE.findall(str(obs(wiki, ref, m.group(3)).get("statistic") or ""))
+        if len(found) != 1:
+            raise ValueError(f"{d}: observation {m.group(3)} does not print exactly one MSE")
+        if None in (a.get("estimate"), b.get("estimate")):
+            raise ValueError(f"{d}: a mean is missing")
+        return (a["estimate"] - b["estimate"]) / float(found[0].replace(",", "")) ** 0.5
     raise ValueError(f"unknown derivation {d}")
+
+
+def transform(x, d: str):
+    def each(f):
+        return [None if v is None else f(v) for v in x] if isinstance(x, list) else (None if x is None else f(x))
+    if d == "negate":
+        return each(lambda v: -v)
+    m = re.fullmatch(r"scale\(([-+0-9.eE]+)\)", d)
+    if m:
+        return each(lambda v: v * float(m.group(1)))
+    if d in ("lower_bound", "upper_bound"):
+        if isinstance(x, list) or x is None:
+            raise ValueError(f"{d} takes one value, not {x}")
+        return [x, float("inf")] if d == "lower_bound" else [float("-inf"), x]
+    raise ValueError(f"unknown derivation {d}")
+
+
+def expected(wiki: "Wiki", ref: dict, res: dict):
+    """The entry's number(s) as the reference says they follow from the record; raises ValueError when they cannot.
+    A derivation is one step or a list of steps: a first step that reads the record (none when the list opens with a
+    transform), then transforms applied in order (negate, scale(k), lower_bound, upper_bound)."""
+    st = steps(ref.get("derivation"))
+    if TRANSFORM.fullmatch(st[0]):
+        st = ["none"] + st
+    x = source_step(wiki, ref, res, st[0])
+    for d in st[1:]:
+        if not TRANSFORM.fullmatch(d):
+            raise ValueError(f"{d} reads the record and can only be the first step of a derivation")
+        x = transform(x, d)
+    return x
 
 
 def round_half_up(v: float, n: int) -> float:
@@ -246,6 +344,19 @@ def same(entry, want, precision: int | None = None) -> bool:
         if round_half_up(w2, n) != round_half_up(e, n):
             return False
     return True
+
+
+def doc_missing(spec) -> str | None:
+    """None when `<path>[#<text>]` names a file in this repository that contains the text, else why not."""
+    path, _, text = str(spec).partition("#")
+    p = (ROOT / path).resolve()
+    if ROOT.resolve() not in p.parents:
+        return f"{path} is outside the repository"
+    if not p.is_file():
+        return f"{path} does not exist"
+    if text and text not in p.read_text(encoding="utf-8", errors="replace"):
+        return f"{path} does not contain '{text}'"
+    return None
 
 
 def refs(w) -> list[dict]:
@@ -282,19 +393,30 @@ def main() -> int:
                 continue
             if "simulator_doc" in r:
                 state["simulator document"] += 1
-                path, _, text = str(r["simulator_doc"]).partition("#")
-                p = (ROOT / path).resolve()
-                if ROOT.resolve() not in p.parents:
-                    broken.append(f"{f} {k}: simulator_doc {path} is outside the repository")
-                elif not p.is_file():
-                    broken.append(f"{f} {k}: simulator_doc {path} does not exist")
-                elif text and text not in p.read_text(encoding="utf-8", errors="replace"):
-                    broken.append(f"{f} {k}: {path} does not contain '{text}'")
+                why = doc_missing(r["simulator_doc"])
+                if why:
+                    broken.append(f"{f} {k}: simulator_doc {why}")
                 continue
             state["reference"] += 1
             if not r.get("observation"):
                 broken.append(f"{f} {k}: a reference names no observation (and is not pending or a simulator_doc)")
                 continue
+            if "/" not in str(r["observation"]) and not r.get("pooled"):
+                broken.append(f"{f} {k}: {r['observation']} names a record and no observation (only a pooled reference may)")
+                continue
+            kind = "pooled" if r.get("pooled") else "derived in" if r.get("derived_in") else None
+            if r.get("pooled") and (r.get("derived_in") or r.get("derivation")):
+                broken.append(f"{f} {k}: a pooled reference names no derivation or derived_in (it is not compared)")
+                continue
+            if r.get("derived_in"):
+                why = doc_missing(r["derived_in"])
+                if why:
+                    broken.append(f"{f} {k}: derived_in {why}")
+            if "negate" in steps(r.get("derivation")) and not str(r.get("sign") or "").strip():
+                broken.append(f"{f} {k}: a negated reference states its sign convention in `sign:`")
+            if kind:
+                state[f"{kind} reference"] += 1
+            compare = not r.get("pooled") and not (r.get("derived_in") and not r.get("derivation"))
             own = dois({x: e.get(x) for x in e if x != "wiki"})
             cite = json.dumps(e.get("source") or e.get("sources") or {}, default=str)
             if not own and not re.search(r"\(\d{4}[a-z]?\)", cite):
@@ -310,7 +432,7 @@ def main() -> int:
                         broken.append(f"{f} {k}: the record states no study DOI to check the entry's against")
                     elif own and not (own & sd):
                         broken.append(f"{f} {k}: DOI {sorted(own)} is not the record's study DOI {sorted(sd)}")
-                    res = wiki.result(r["observation"])
+                    res = wiki.result(r["observation"]) if compare else None
                     num = entry_number(f, e, r.get("entry"))
                     if res is not None and num is None:
                         mismatched.append(f"{f} {k}: the entry has no number at {r.get('entry') or 'its default field'}")
