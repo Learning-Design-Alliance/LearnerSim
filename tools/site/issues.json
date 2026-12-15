@@ -1,5 +1,5 @@
 {
-"fetched_at": "2026-12-15T01:06:34Z",
+"fetched_at": "2026-12-15T21:36:23Z",
 "issues": [
 [
 3,
@@ -2569,6 +2569,66 @@
 490,
 [
 "bug"
+]
+],
+[
+526,
+[
+"help wanted",
+"kind:data-request"
+]
+],
+[
+527,
+[
+"help wanted",
+"kind:data-request"
+]
+],
+[
+528,
+[
+"help wanted",
+"kind:data-request"
+]
+],
+[
+529,
+[
+"help wanted",
+"kind:data-request"
+]
+],
+[
+531,
+[
+"help wanted",
+"kind:experiment",
+"rung:C4"
+]
+],
+[
+532,
+[
+"help wanted",
+"kind:experiment",
+"rung:C4"
+]
+],
+[
+533,
+[
+"help wanted",
+"kind:experiment",
+"rung:C4"
+]
+],
+[
+534,
+[
+"help wanted",
+"kind:experiment",
+"rung:C4"
 ]
 ]
 ]
