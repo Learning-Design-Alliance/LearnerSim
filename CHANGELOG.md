@@ -5,6 +5,53 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+(nothing yet)
+
+## 1.2.0 (tagged v1.2.0; minor, research release learning-model-2026 1.2.0)
+
+A minor release (VERSIONING.md): LAPSE-RLC becomes the default claim reader (D0075, held back from 1.1.1), which changes
+what a mastery claim says by default but not the simulated learners or the release base. Every other change since 1.1.1
+is a switch or option that is off by default, a record, a check, the Lean specification or the site, and leaves the
+release base and the fast tier's reference unchanged. The code is frozen at the merge of #522 (8bef95a); #523 to #525,
+merged into `dev` after it (E3's graph prior and unit level, both off by default, and the data requests), are not in
+1.2.0. The research release that reports 1.2.0 is learning-model-2026 1.2.0 (a new version of 1.1.0,
+[10.5281/zenodo.24987476](https://doi.org/10.5281/zenodo.24987476); its own DOI is reserved when it is lifted).
+
+- Simulator commit: the release merge into `main` carrying this entry, tagged `v1.2.0`; its code is that of `dev` at
+  8bef95a9104643c1dfe4b8758a165d7018cd47c6 with this entry and the Lean specification's cut-over.
+- Release base digest: `c6e49e9e1f3fa037`, unchanged since 1.1.0 (`checks/reference/base.json`, checked by the fast
+  tier's BASE check).
+- Fast tier reference, unchanged: `checks/reference/release-base-n500-seed0.json`, SHA-256
+  3ece7e15370a2a6cd542460cce43144a8671339ab34f4c6f00a328284f52aea6; `checks/reference/base.json`, SHA-256
+  30a10f88dc7e0e9e9a659e438b418e9a7b66286a3eef9d8cdd591e36f705f323.
+- Target registry: SHA-256 of the listing `<sha256>  <path>` of the three files, sorted by path,
+  d8e18dbdf25a88912b127450e4ab14c816e61cfa593beda2249b061f315d53c2, unchanged since 1.1.1.
+- Lean specification: spec of version 1.2.0 (`formal/supports/LearnerSimSpec/SPEC.json`, `simulator_commit` 8bef95a);
+  the 1.1.0 spec plus `DecayGap.lean` and `ClaimReader.lean`; six function hashes re-recorded (`school_day`,
+  `_g9_m1_event`, `attempt`, `rate`, `attribute`, `run_filter`), each carried by an `unchanged` record kept as history.
+- Default model output: unchanged, apart from the claims a mastery claim issues by default (`CLAIM_READER`
+  `"lapse-rlc"`).
+- Errata: none. Settings registry: 624 entries (1.1.0: 583), every added one behind a switch or option that is off.
+
+Changes merged since 1.1.1 that had no line below when the release was cut (added here):
+
+- **Patch: a provided mnemonic as a constructed anchor, off** (`MNEMONIC`, default 0; #511). On, a lesson on a component
+  whose mnemonic is given rescues unencoded items with a chance set by `MN_A`, and a rescued item carries a trace
+  `MN_C (1 + t / MN_HALF)^-1` beside item memory. Its constants were calibrated on Atkinson & Raugh (1975) (#513) and
+  recalibrated after an audit (#515: `MN_C` 3.38, `MN_HALF` 14.5 days); the switch stays off. Not a node of the knowledge
+  map; no default, band or target moves.
+- **Record: PISA 2022 affect moderators rescored** (#514). The source study had scored 15 two-digit-coded PISA 2022
+  maths items wrongly; scored by the OECD codebook, anxiety x item demand is -0.011 [-0.016, -0.007] (was -0.022) and
+  self-efficacy x demand +0.005 [+0.000, +0.010] (was +0.036), both still supported. Text only in `findings.yaml`,
+  `mechanisms.yaml` and `principles.yaml`; no setting reads them. The process-model appendix was regenerated from the
+  registry for these values, with cells naming a held-out statistic withheld (#517).
+- **Patch: a per-subject fatigue spread, off** (`FAT_SD_BY_SUBJECT`, default `()`; #516). Within `FATIGUE`, a
+  per-subject lognormal spread of the fatigue slope; off, or every entry equal to `FAT_SD`, byte-identical; invariants
+  in `checks/test_fatigue_subject.py`.
+- **Patch: a per-learner position drift of the response logit, off** (`POS_DRIFT`, default 0; #522). A symmetric drift
+  of the logit with item position, per subject, with a cross-subject correlation, from its own stream; off, or on with
+  every spread 0, byte-identical; invariants in `checks/test_pos_drift.py`. Settings 621 -> 624.
+
 - **Patch: INFL, an interval layer for E3's weeks-out accuracy, off** (`e3_intervals.INFL`, default 0; `accuracy_interval`, `shared_tau2`, `crossfit_tau2`, `inflation_factor`, `interval_score`; constants in `model/e3_infl.json`). On, the interval for a learner's accuracy over n answers after a gap of 7 days or more widens E3's independence interval pbar +- z sqrt(v) by an additive shared-error variance estimated from E3's own forecast errors: pbar +- z sqrt(v + (pbar (1 - pbar))^2 tau2), tau2 = max(mean over learners with n >= 5 of (e^2 - v) / (pbar (1 - pbar))^2, 0). Adopted by the research programme's e3-assimilation dispersion study (ADOPT-INFL: IS(RAW) - IS(INFL) assist17 +0.031 [+0.023, +0.040], bridge06 +0.007 [+0.001, +0.013]; no n band's lower end at or below -.05; 90% coverage .805 -> .883 and .874 -> .906); every constant and both corpora's tau2 (.046, .039) copied by script from the study, none typed. A layer only: E3's state update and forecasts are unchanged (the module imports nothing of the estimator; no specified function changes, so the spec is untouched). Seven invariants as property tests (`checks/test_e3_infl.py`: FACTOR, NESTS, POINT, RAW-AT-ZERO, BOUNDS, ESTIMATOR, CONSTANTS) and REPRODUCES, which recomputes the study's interval scores to 1e-12 from its input aggregates when `E3_INFL_AGG` names them (they derive from licensed corpora and are never committed here, so CI skips it). Off by default under the switch rule; no default, band or target moves.
 
 - **Patch: K16 free item loadings in E3's filter, off** (`run_filter(loadings=...)`, `m.meta["loadings"]`; `estimator.run_filter_loadings`, `k16_identity`, `k16_std`, `k16_from_std`). On, each item's weight on the general level and on each of its components' own parts is free (multipliers eg, eu on E3's coefficients), and the filter keeps a message on (g, u_k) per learner and component in place of E3's scalar message on s_k, so an item can load on both. At zero departure it is E3 to 1e-9; off, run_filter is byte-identical (the only added line is the dispatch); built for the default path and decay_read (the gap term, random effects, spare_general and item variances are refused; no claim-time history). Six invariants as property tests (`checks/test_e3_loadings.py`: OFF, NESTS, SCALE (the scale step to K16's standardised loadings and its rescale invariance), G-ONLY, REACHES, GUARDS); `run_filter` marked unchanged for the spec. Nothing is fitted here and no default, band or target moves; the loadings are fitted by a separate study.
