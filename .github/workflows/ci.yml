@@ -139,6 +139,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_infl.py
+      - name: "EB with its day variance scaled (DAYF): factor 1 is EB bit for bit, 0 removes w, E3 untouched, ties to 1 (checks/test_e3_re_day_scale.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_re_day_scale.py
       - name: "The no-age-input rival's switch, off byte-identical and acting only past cycle 0 (checks/test_no_age_input.py; #342)"
         env:
           OMP_NUM_THREADS: "1"

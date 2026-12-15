@@ -5,6 +5,8 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+- **Patch: EB with its day variance scaled per corpus, off** (`estimator.re_day_scaled`, `pick_day_scale`, `select_re_day_scale`, `RE_DAY_SCALE_GRID`). `re_day_scaled(rec, factor)` is a random-effect setting (an arm's name or a dict) with its day variance sw2 multiplied by factor >= 0; `select_re_day_scale` chooses the factor on a selection set of training learners from the grid (1, 0, .25, .5, 2, 4) by mean per-answer log loss of the random-effect forecast, ties to the factor nearer 1. A research study (e3-session-error) adopted this rival (DAYF) over EB as shipped under the rival rule on both spent corpora it read: the day effect, which on those corpora is almost exactly a session effect, is smaller for E3-A12 than RE_ARMS' simulated fit, and the factors chosen were below 1. The same study found that a separate session offset filtered jointly with E3 beside EB's parallel day effect adds nothing (its selection kept the offset's variance at 0), so no session site is added. Nothing here is a default: `RE_ARMS`, `RE_DEFAULT_ARM` and every existing path are unchanged. Seven invariants as property tests (`checks/test_e3_re_day_scale.py`: NESTS (factor 1 is EB bit for bit), ZERO-W, E3-KEEPS, SCALES, WIDENS, PICK, GUARDS). No default, band or target moves; no specified function changes.
+
 - **Contributor kit: data requests** (`steward/requests/`). Four requests to outside data holders, each with a
   standard-library script (`drq.py`) that the holder runs on its own systems and that returns aggregates only, in the
   steward kit's `steward-aggregates-v1` shape: `offer-log` (the scheduler's logged prediction at serving),
