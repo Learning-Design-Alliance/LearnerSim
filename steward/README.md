@@ -24,6 +24,12 @@ steward needs.
 | The licence, the consent basis, and whether AI processing is allowed | A platform's terms of service are not research consent |
 | A promise that the data stay unread for this purpose, by the steward and by anyone else, until the run | A held-out set read early is no longer held out |
 
+## Data requests
+
+`requests/` holds requests to particular data holders: one script (`requests/drq.py`, standard library only) that a
+holder runs on their own systems, a verdicts file per request written before any holder runs it, and a self-test on
+synthetic data. The holder returns only the aggregates file. See `requests/README.md`.
+
 ## The steps
 
     python3 steward/run.py synth --out rehearsal.json          # rehearse the whole pipeline on synthetic data first
