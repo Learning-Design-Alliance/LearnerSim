@@ -1234,6 +1234,248 @@ def fit_loadings(at: Att, m: Model, tau: float, graph=None, prior=None, passes=K
     return b, lo, summ
 
 
+# ---------------------------------------------------------------- the COVAR-neighbourhood term (option, off by default)
+# A learner's first answer on a unit they have never met (a cold unit) is forecast better when the forecast also reads
+# how the learner did on the units that co-vary with it across learners. A research study (the transfer battery, a
+# pre-registered development reading on XES3G5M's training learners) found that the COVAR hop-1
+# neighbourhood adds to g's terms and to E3 with K16's loadings and the LLM graph prior together: +.00040 [+.00029,
+# +.00052] nats per cold-unit target over 200 family-matched derangements, no worse in either pre-declared stratum.
+# Its registered decision is this term, off by default.
+#   The map (covar_map): the co-variation view on the MAP learners' answers only. Per (learner, unit) the
+#       learner's score logit((S + .5) / (N + 1)), centred on the learner's mean over the units met; the correlation of
+#       two units' centred scores over the learners who met both (unset below COVAR_MIN_CO of them); each unit's
+#       COVAR_KNN most positively correlated units as a symmetric graph; hop distances by breadth-first search.
+#   The score (covar_features): per target (a learner's row on a unit B), from that learner's answers strictly before
+#       the row, residuals against each item's MAP logit: g = sum res / (n + COVAR_KAPPA); a unit A's deviation
+#       X_A = sum_A res / (N_A + COVAR_KAPPA) - g; COVAR the mean X_A over units met at hop 1 from B, and ICOVAR its
+#       indicator (0 and 0 when none). Alongside, g's terms: g, the item's MAP logit lq, log(1 + earlier answers) lp and
+#       log(1 + earlier answers that day) ls.
+#   The forecast (covar_design, fit_combiner): a logistic model [1, g, lq, lp, ls, logit P] with P the estimator's
+#       one-step forecast (E3, with K16's loadings and the graph prior when set), plus [COVAR, ICOVAR] when the term
+#       is on (covar=True), ridge 1e-4, fitted on the caller's training targets.
+# Off (covar=False, COVAR_TERM's default) the design is [1, g, lq, lp, ls, logit P] and its forecast is unchanged; no
+# existing function reads any of this (checks/test_covar_term.py). Arithmetic as the research code's, float32 where it
+# keeps per-unit sums, so a readout on its inputs reproduces its numbers.
+COVAR_TERM = False      # the term's default: off
+COVAR_KNN = 5           # neighbours per unit in the map
+COVAR_MIN_CO = 30       # learners who met both units, for an estimable pair
+COVAR_KAPPA = 3.0       # shrinkage (pseudo-answers) of g and of each unit's mean residual
+COVAR_RIDGE = 1e-4
+COVAR_MIN_PRIOR = 20    # earlier answers before a cold-unit target (covar_targets)
+COVAR_UNREACHED = 99
+
+
+def _learner_starts(U: np.ndarray) -> np.ndarray:
+    start = np.r_[0, np.flatnonzero(np.diff(U)) + 1]
+    if not np.all(np.diff(U[start]) > 0):
+        raise ValueError("answers must be learner-contiguous, learners in increasing code order")
+    return start
+
+
+def covar_view(U: np.ndarray, RU: np.ndarray, y: np.ndarray, map_rows: np.ndarray, nu: int, n_units: int,
+               min_co: int = COVAR_MIN_CO) -> np.ndarray:
+    """(n_units, n_units) correlation of centred unit scores over the learners who met both units, from the rows in
+    map_rows only (bool, per row); NaN on the diagonal and for pairs met by fewer than min_co learners. RU: (rows, s)
+    each row's unit ids, -1 padding."""
+    m = np.asarray(map_rows, bool)
+    Um, Rm, ym = U[m], RU[m], np.asarray(y, float)[m]
+    S = np.zeros((nu, n_units))
+    N = np.zeros((nu, n_units))
+    for c in range(RU.shape[1]):
+        ok = Rm[:, c] >= 0
+        np.add.at(S, (Um[ok], Rm[ok, c]), ym[ok])
+        np.add.at(N, (Um[ok], Rm[ok, c]), 1)
+    met = N > 0
+    p = (S + .5) / (N + 1)
+    sc = np.where(met, np.log(p / (1 - p)), 0.0)
+    cnt = met.sum(1)
+    mu = np.where(cnt > 0, sc.sum(1) / np.maximum(cnt, 1), 0.0)
+    X = np.where(met, sc - mu[:, None], 0.0)
+    M = met.astype(float)
+    nab = M.T @ M
+    sa = X.T @ M
+    saa = (X ** 2).T @ M
+    sab = X.T @ X
+    with np.errstate(invalid="ignore", divide="ignore"):
+        cov = sab / nab - (sa / nab) * (sa.T / nab)
+        va = saa / nab - (sa / nab) ** 2
+        C = cov / np.sqrt(va * va.T)
+    C[nab < min_co] = np.nan
+    np.fill_diagonal(C, np.nan)
+    return C
+
+
+def covar_knn(C: np.ndarray, k: int = COVAR_KNN) -> np.ndarray:
+    """Symmetric (union) graph of each unit's k most positively correlated units (finite, > 0; ties in index order)."""
+    n = len(C)
+    S = np.where(np.isfinite(C), C, -np.inf)
+    np.fill_diagonal(S, -np.inf)
+    S = np.where(S > 0, S, -np.inf)
+    A = np.zeros((n, n), bool)
+    for i in range(n):
+        ok = np.isfinite(S[i])
+        if not ok.any():
+            continue
+        A[i, np.argsort(-S[i], kind="stable")[:min(k, int(ok.sum()))]] = True
+    return A | A.T
+
+
+def covar_hops(A: np.ndarray) -> np.ndarray:
+    """Unweighted shortest-path lengths on A (breadth-first); unreachable COVAR_UNREACHED."""
+    n = len(A)
+    Dm = np.full((n, n), COVAR_UNREACHED, np.int16)
+    nb = [np.flatnonzero(A[i]) for i in range(n)]
+    for s in range(n):
+        Dm[s, s] = 0
+        front, d = [s], 0
+        while front:
+            d += 1
+            nxt = []
+            for v in front:
+                for w in nb[v]:
+                    if Dm[s, w] == COVAR_UNREACHED:
+                        Dm[s, w] = d
+                        nxt.append(w)
+            front = nxt
+    return Dm
+
+
+def covar_map(U: np.ndarray, RU: np.ndarray, y: np.ndarray, map_learner: np.ndarray, n_units: int,
+              k: int = COVAR_KNN, min_co: int = COVAR_MIN_CO) -> dict:
+    """The COVAR map from the MAP learners' answers only (map_learner: bool per learner code): {"C", "A", "hops",
+    "edges"}. No other learner's answer is read."""
+    ml = np.asarray(map_learner, bool)
+    C = covar_view(U, RU, y, ml[U], len(ml), n_units, min_co)
+    A = covar_knn(C, k)
+    return {"C": C, "A": A, "hops": covar_hops(A), "edges": int(A.sum() // 2)}
+
+
+def covar_item_logit(Q: np.ndarray, y: np.ndarray, map_rows: np.ndarray, n_items: int) -> np.ndarray:
+    """Each item's logit proportion correct on the MAP rows, smoothed toward their mean by 2 pseudo-answers."""
+    m = np.asarray(map_rows, bool)
+    S = np.bincount(Q[m], weights=np.asarray(y, float)[m], minlength=n_items)
+    N = np.bincount(Q[m], minlength=n_items).astype(float)
+    pbar = S.sum() / N.sum()
+    p = (S + 2 * pbar) / (N + 2)
+    return np.log(p / (1 - p))
+
+
+def covar_targets(U: np.ndarray, RU: np.ndarray, eval_learner: np.ndarray,
+                  min_prior: int = COVAR_MIN_PRIOR) -> tuple:
+    """Cold-unit targets: an EVAL learner's first row on a unit B, on an item whose only unit is B, after at least
+    min_prior answers. Returns (rows, units), sorted by row."""
+    start = _learner_starts(U)
+    rows = np.arange(len(U))
+    prior = rows - start[np.searchsorted(start, rows, side="right") - 1]
+    n = int(RU.max()) + 1
+    key = np.concatenate([U[RU[:, c] >= 0].astype(np.int64) * n + RU[RU[:, c] >= 0, c] for c in range(RU.shape[1])])
+    rr = np.concatenate([rows[RU[:, c] >= 0] for c in range(RU.shape[1])])
+    o = np.lexsort((rr, key))
+    key, rr = key[o], rr[o]
+    first = np.r_[True, key[1:] != key[:-1]]
+    tr, tb = rr[first], (key[first] % n).astype(np.int64)
+    single = (RU[:, 1] < 0) if RU.shape[1] > 1 else np.ones(len(U), bool)
+    keep = np.asarray(eval_learner, bool)[U[tr]] & single[tr] & (prior[tr] >= min_prior)
+    tr, tb = tr[keep], tb[keep]
+    o = np.argsort(tr, kind="stable")
+    return tr[o], tb[o]
+
+
+def covar_features(U: np.ndarray, RU: np.ndarray, Q: np.ndarray, D: np.ndarray, y: np.ndarray, il: np.ndarray,
+                   rows: np.ndarray, units: np.ndarray, hops: np.ndarray, hop: int = 1,
+                   kappa: float = COVAR_KAPPA) -> dict:
+    """g's terms and the COVAR score at each target (rows, sorted, each with its unit B in units), from the learner's
+    answers strictly before the row. D: each row's calendar day (for ls). Returns {"g", "lq", "lp", "ls", "COVAR",
+    "ICOVAR"} (COVAR float32, ICOVAR int8). Neither the target row's answer nor any later row's is read."""
+    rows = np.asarray(rows, np.int64)
+    units = np.asarray(units, np.int64)
+    if len(rows) and np.any(np.diff(rows) < 0):
+        raise ValueError("rows must be sorted")
+    start = _learner_starts(U)
+    n = hops.shape[0]
+    pq = 1 / (1 + np.exp(-il))
+    res = np.asarray(y, float) - pq[Q]
+    lrn = np.searchsorted(start, rows, side="right") - 1
+    pos = rows - start[lrn]
+    dk = U.astype(np.int64) * 100000 + (D - D.min())
+    day_start = np.r_[0, np.flatnonzero(np.diff(dk)) + 1]
+    same = rows - day_start[np.searchsorted(day_start, rows, side="right") - 1]
+    nT = len(rows)
+    out = {"g": np.zeros(nT), "lq": il[Q[rows]], "lp": np.log1p(pos), "ls": np.log1p(same),
+           "COVAR": np.zeros(nT, np.float32), "ICOVAR": np.zeros(nT, np.int8)}
+    bounds = np.r_[0, np.flatnonzero(np.diff(lrn)) + 1, nT]
+    for p0, p1 in zip(bounds[:-1], bounds[1:]):
+        if p0 == p1:
+            continue
+        a = start[lrn[p0]]
+        rel = pos[p0:p1]
+        nrow = int(rel[-1])                    # rows before the learner's last target: nothing at or after it is read
+        rn = RU[a:a + nrow]
+        r = res[a:a + nrow]
+        oh_n = np.zeros((max(nrow, 1), n), np.float32)
+        oh_s = np.zeros((max(nrow, 1), n), np.float32)
+        for c in range(RU.shape[1]):
+            ok = rn[:, c] >= 0
+            oh_n[np.flatnonzero(ok), rn[ok, c]] = 1
+            oh_s[np.flatnonzero(ok), rn[ok, c]] = r[ok]
+        cn = np.cumsum(oh_n, 0)
+        cs = np.cumsum(oh_s, 0)
+        prev = np.maximum(rel - 1, 0)
+        Nb = np.where(rel[:, None] > 0, cn[prev], 0)
+        Sb = np.where(rel[:, None] > 0, cs[prev], 0)
+        cr = np.cumsum(r) if nrow else np.zeros(1)
+        g = np.where(rel > 0, cr[prev], 0) / (rel + kappa)
+        Xa = Sb / (Nb + kappa) - g[:, None]
+        msk = (Nb > 0) & (hops[units[p0:p1]] == hop)
+        cnt = msk.sum(1)
+        out["g"][p0:p1] = g
+        out["COVAR"][p0:p1] = np.where(cnt > 0, (Xa * msk).sum(1) / np.maximum(cnt, 1), 0)
+        out["ICOVAR"][p0:p1] = cnt > 0
+    return out
+
+
+def covar_logit(P: np.ndarray) -> np.ndarray:
+    """The estimator's one-step forecast as a logit, clipped at 1e-9."""
+    P = np.clip(np.asarray(P, float), 1e-9, 1 - 1e-9)
+    return np.log(P / (1 - P))
+
+
+def covar_design(feat: dict, base_logit=None, covar: bool = COVAR_TERM) -> np.ndarray:
+    """The forecast's design: [1, g, lq, lp, ls], then the estimator's forecast logit when given, then [COVAR, ICOVAR]
+    when the term is on. Off, the score is not read."""
+    cols = [np.ones(len(feat["g"])), feat["g"], feat["lq"], feat["lp"], feat["ls"]]
+    if base_logit is not None:
+        cols.append(np.asarray(base_logit, float))
+    if covar:
+        cols += [feat["COVAR"].astype(float), feat["ICOVAR"].astype(float)]
+    return np.column_stack(cols)
+
+
+def fit_combiner(X: np.ndarray, y: np.ndarray, ridge: float = COVAR_RIDGE, iters: int = 30) -> np.ndarray:
+    """Ridge logistic regression by Newton's method (logit clipped at +-30; stops at a step below 1e-9)."""
+    y = np.asarray(y, float)
+    b = np.zeros(X.shape[1])
+    for _ in range(iters):
+        p = 1 / (1 + np.exp(-np.clip(X @ b, -30, 30)))
+        W = p * (1 - p)
+        H = X.T @ (X * W[:, None]) + ridge * np.eye(X.shape[1])
+        st = np.linalg.solve(H, X.T @ (y - p))
+        b += st
+        if np.abs(st).max() < 1e-9:
+            break
+    return b
+
+
+def combiner_forecast(X: np.ndarray, b: np.ndarray) -> np.ndarray:
+    return 1 / (1 + np.exp(-np.clip(X @ b, -30, 30)))
+
+
+def combiner_ll(X: np.ndarray, b: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Per-target log likelihood of y under the fitted combiner."""
+    eta = np.clip(X @ b, -30, 30)
+    return np.asarray(y, float) * eta - np.log1p(np.exp(eta))
+
+
 # ---------------------------------------------------------------- E3-A12+RE: learner and day random effects (option)
 # E3's error is partly shared by every component of a learner (a lasting level) and by every component on one day. The
 # option adds both to each answer's linear predictor,
