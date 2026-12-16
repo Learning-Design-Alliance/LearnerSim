@@ -14,3 +14,16 @@ def set_earlier(M) -> None:
     for k, v in EARLIER.items():
         assert hasattr(M, k), k
         setattr(M, k, type(getattr(M, k))(v))
+
+
+# D0076 (16 Dec 2026): V8E_PHI_U .975 -> .976, the source's value rounded once. The identity tests whose pre-switch
+# code predates it (MNEMONIC, ANX_DEMAND, ATL_GROWTH, POS_DRIFT) compare at .975, so "off" means the switch's own
+# change only, as for D0029 above.
+BEFORE_D0076 = {"V8E_PHI_U": 0.975}
+
+
+def set_before_d0076(M) -> None:
+    """Set V8E_PHI_U back to its value before D0076 on a loaded world module (the current one, never the pre copy)."""
+    for k, v in BEFORE_D0076.items():
+        assert hasattr(M, k), k
+        setattr(M, k, type(getattr(M, k))(v))

@@ -35,6 +35,9 @@ os.environ.setdefault("OVERRIDE", "")
 sys.path.insert(0, str(MODEL))
 os.chdir(MODEL)
 import world as W  # noqa: E402
+from earlier_defaults import set_before_d0076  # noqa: E402
+
+set_before_d0076(W)  # D0076: the pre-switch code reads V8E_PHI_U .975
 
 NAMES = ("POS_DRIFT", "POS_DRIFT_SD_BY_SUBJECT", "POS_DRIFT_RHO")
 RESULTS = []
