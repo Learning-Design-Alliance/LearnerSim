@@ -704,7 +704,7 @@ claims:
 - id: ps-i-transfer-young-children-loibl-2017
   status: checked
   source: {key: loibl-roll-rummel-2017, citation: "Loibl, Roll & Rummel 2017, Educational Psychology Review 29(4), 693-715", doi: 10.1007/s10648-016-9379-x, design: "narrative review of 20 papers (no meta-analysis)"}
-  wiki: {pending: ingest}
+  wiki: [{observation: loibl-2017/ps-i-without-either-feature, claim: ps-i-fosters-learning-only-with-contrasting-cases-or-student-solutions, pooled: true, note: "Table 3, p. 701 and p. 703; the size is not established, so no figure is compared"}]
   X: {variable: problem solving before instruction without contrasting cases or instruction built on student solutions, index: PS-I, reference: I-PS, direction: "0"}
   C: {population: "four papers at grades 2-4 (DeCaro & Rittle-Johnson 2012; Fyfe et al. 2014; Loehr et al. 2014; Matlen & Klahr 2013)", age: "about 7-10", task: "equivalence; control of variables", setting: school studies}
   G: {outcome: transfer, horizon: not established}
@@ -958,7 +958,7 @@ claims:
 - id: expertise-reversal-kalyuga-2003
   status: checked
   source: {key: kalyuga-2003, citation: "Kalyuga, Ayres, Chandler & Sweller 2003, Educational Psychologist 38(1), 23-31 (expertise reversal)", doi: 10.1207/S15326985EP3801_4, design: narrative review}
-  wiki: {pending: ingest}
+  wiki: [{observation: kalyuga-2003/worked-examples-reverse-with-experience, pooled: true, note: "a narrative review: the sign only, no size"}]
   X: {variable: worked examples against problem solving, by expertise, index: worked examples, reference: problem solving, direction: "- (the guidance advantage shrinks, then reverses, as expertise grows)"}
   C: {population: "mechanical trade apprentices (Kalyuga et al. 2001, as reviewed); other reviewed studies adults and secondary students", age: "adults and adolescents; no children 8-11 in the reviewed worked-example studies", task: technical procedures (manufacturing, machinery, mathematics), setting: laboratory and training}
   G: {outcome: test performance and rated mental load, horizon: not established}

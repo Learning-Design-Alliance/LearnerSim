@@ -43,6 +43,10 @@ def make_wiki(d: Path) -> Path:
                {"id": "time-a", "result": {"estimate": 129.0}},
                {"id": "time-b", "result": {"estimate": 82.6}}]}
     (d / "observations" / "example-2020.yaml").write_text(yaml.safe_dump(rec))
+    thesis = {"schema_version": 2, "study": {"key": "thesis-1999", "doi": None,
+              "citation": "Thesis, T. (1999). A dissertation [Doctoral dissertation, Somewhere]."},
+              "observations": [{"id": "t1", "result": {"estimate": 0.5}}]}
+    (d / "observations" / "thesis-1999.yaml").write_text(yaml.safe_dump(thesis))
     return d
 
 
@@ -195,9 +199,19 @@ def main():
                "derivation": "ratio(den, num)", "entry": "band.1"}, "model/targets.yaml")], 0, "figure matches 1")
         expect("entry list index out of range", [entry("F4", [0.25, 4], {"observation": "example-2020/num",
                "derivation": "ratio(den, num)", "entry": "band.5"}, "model/targets.yaml")], 1, "has no number")
+        # a record of a source with no DOI is checked by citation: first author's surname and year in the entry
+        TH = [dict(R, pooled=True), {"observation": "thesis-1999/t1", "pooled": True}]
+        th = entry("T1", [0.1, 0.9], TH, "model/targets.yaml")
+        th[2]["source"]["citation"] += " And Thesis 1999, ch. 4."
+        expect("a no-DOI record named by author and year", [th], 0, "pooled reference 2")
+        expect("a no-DOI record the entry does not name fails", [entry("T2", [0.1, 0.9], TH, "model/targets.yaml")], 1,
+               "states no study DOI")
+        th3 = entry("T3", [0.1, 0.9], TH, "model/targets.yaml")
+        th3[2]["source"]["citation"] += " And Thesis 2001."
+        expect("a no-DOI record with the wrong year fails", [th3], 1, "states no study DOI")
         mech = ("model/mechanisms.yaml", "m1", {"id": "m1", "text": f"rests on doi:{DOI}", "wiki": PO})
         expect("a mechanism takes the pooled list with no entry number", [mech], 0, "pooled reference 2")
-    print("FAIL\n" + "\n".join(fails) if fails else "PASS: check_wiki_refs on a synthetic wiki (68 cases)")
+    print("FAIL\n" + "\n".join(fails) if fails else "PASS: check_wiki_refs on a synthetic wiki (71 cases)")
     return 1 if fails else 0
 
 

@@ -33,7 +33,9 @@ Given a learning-wiki checkout (--wiki PATH, or the LEARNING_WIKI environment va
     (default: constants `value`, targets `band`, claims `size.value`). The record's value is rounded once, to the
     entry's printed precision, and must equal the entry's number; signs are compared signed;
   - checks the citation beside the reference (redundancy, David 25 Nov): the entry keeps its own DOI (or, with no
-    DOI, its full citation), and a DOI must be the record's `study` DOI.
+    DOI, its full citation), and a DOI must be the record's `study` DOI. A record of a source with no DOI (a
+    dissertation, a proceedings paper or report; its `study.doi` absent or null) is checked by citation instead: the
+    entry's source must name the record's first author's surname and year.
 A source model's fitted parameters (FSRS, ACT-R, BKT, iAFM, IRT) are documented in this repository, not in
 learning-wiki (David, 25 Nov): such an entry carries `wiki: {simulator_doc: <path>[#<text>]}`, which must name an
 existing file here (and, after `#`, text that file contains).
@@ -152,6 +154,21 @@ class Wiki:
         """The study's own DOI field, or failing that its citation; not every DOI the block mentions."""
         st = (self.record(str(ref).partition("/")[0]) or {}).get("study") or {}
         return dois(st.get("doi")) or dois(st.get("citation"))
+
+    def cited_without_doi(self, ref: str, e: dict) -> bool:
+        """A record of a source with no DOI (a dissertation, a proceedings paper, a report) is checked by its citation
+        instead: True when the record states no study DOI (absent, or null: established that none exists) and the
+        entry's source text names the record's first author's surname and its year."""
+        st = (self.record(str(ref).partition("/")[0]) or {}).get("study") or {}
+        cite = str(st.get("citation") or "")
+        if dois(st.get("doi")) or not cite:
+            return False
+        m = re.match(r"\s*([^,(]+?),", cite)
+        y = re.search(r"\((\d{4})[a-z]?\)", cite)
+        if not m or not y:
+            return False
+        text = json.dumps({x: e.get(x) for x in e if x != "wiki"}, default=str, ensure_ascii=False)
+        return m.group(1).strip() in text and y.group(1) in text
 
     def claim(self, slug: str) -> str | None:
         return None if (slug in self.claims or slug in self.moved) else f"claim {slug} does not resolve"
@@ -429,7 +446,9 @@ def main() -> int:
                 if r.get("observation") and not whys[0]:
                     sd = wiki.study_dois(r["observation"])
                     if own and not sd:
-                        broken.append(f"{f} {k}: the record states no study DOI to check the entry's against")
+                        if not wiki.cited_without_doi(r["observation"], e):
+                            broken.append(f"{f} {k}: the record states no study DOI to check the entry's against, and "
+                                          f"the entry's source does not name the record's first author and year")
                     elif own and not (own & sd):
                         broken.append(f"{f} {k}: DOI {sorted(own)} is not the record's study DOI {sorted(sd)}")
                     res = wiki.result(r["observation"]) if compare else None

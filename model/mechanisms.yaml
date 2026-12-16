@@ -241,7 +241,7 @@ mechanisms:
       - {observation: bailey-2020, pooled: true}
       - {observation: erbeli-2020, pooled: true}
       - {observation: kievit-2019, pooled: true}
-      - {pending: ingest, note: "van der Maas et al. 2006 has no record"}
+      - {observation: van-der-maas-2006, pooled: true}
     current_form: >-
       world.py build() 796-811: Omega (48 components x 6 domains; own domain 1, three science components .5 in maths,
       three history components .6 in verbal, science/history q6-7 .3 across); A = Omega Omega^T + M0 (M0 .08 on every
@@ -1570,7 +1570,7 @@ mechanisms:
       - {observation: conway-1991, pooled: true}
       - {observation: semb-1994, pooled: true}
       - {observation: tatel-2025, pooled: true}
-      - {pending: ingest, note: "Custers 2010 has no record"}
+      - {observation: custers-2010, claim: two-thirds-retention-after-one-year, pooled: true}
     current_form: >-
       world.py decay_to 1244-1265: gain above floor x (1 + t_prev/h)/(1 + t_now/h), floor max(theta0, FLOOR_FRAC peak)
       with FLOOR_FRAC .5 (376), a share of the LEVEL (with peak < 0 the component cannot decay); familiarity h x
@@ -1823,7 +1823,8 @@ mechanisms:
       - {observation: cen-2008, pooled: true}
       - {observation: pavlik-2009, pooled: true}
       - {observation: koedinger-2023, pooled: true}
-      - {pending: ingest, note: "Pyc & Rawson 2009 and Heathcote, Brown & Mewhort 2000 have no records"}
+      - {observation: pyc-2009-exp2, claim: longer-isi-between-correct-retrievals-higher-final-recall, pooled: true}
+      - {observation: heathcote-2000, pooled: true}
     certainty:  # model map record, PLAYBOOK 5b (4 Nov 2026); checked by mechanisms_registry.py
       equation: 'p_of (world.py 1506-1511): eta = A(level) - delta + mem + idio + ZETA tau + v8e4_es - GAMMA_R over + .5 assist;
         A = 1.6 log(theta/.6) (1358-1359); composite level .5 min + .5 mean (1446); q = notice x respond(logistic(eta), known);
