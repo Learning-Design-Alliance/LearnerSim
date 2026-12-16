@@ -2450,19 +2450,20 @@ entries:
     earlier form or with its switch on, kept as history, not a fit on the release base (flag inert-on-stack; the role
     stays fitted, the register''s four roles having none for inert settings).'
 - name: V8E_PHI_U
-  value: 0.975
-  line: 607
+  value: 0.976
+  line: 610
   role: sourced
   configs:
+  - base
   - v8f-r7
   - v8g-c1
   source:
     citation: 'Lazarides, R., Gaspard, H., & Dicke, A.-L. (2019). Dynamics of classroom motivation: Teacher enthusiasm and
       the development of math interest and teacher support. Learning and Instruction, 60, 126-137'
     doi: 10.1016/j.learninstruc.2018.01.012
-    locator: 'Table 2: within-class support G5 -> G6 r .41 (v8e registration table)'
+    locator: 'Table 2: within-class support G5 -> G6 r .41 (v8e registration table); .41^(1/36) = .97554, rounded once to .976 (D0076; .975 until 16 Dec 2026)'
     read_level: FULL
-  wiki: {pending: ingest, note: "the record is right: lazarides-2019/support-g5-g6-r-student holds r .41 (Table 2, within class, support G5 -> G6), and .41^(1/36) = .97554 rounds to .976. The entry's .975 is a rounding slip in the v8e r2 registration (reviews/2026-10-31-v8e-r2-draft-registration.md prints '.41^(1/36) = .9755' and sets .975; PREREGISTRATION.md 'v8e: sources of value' carries .975 on), not a deliberate choice: no text gives a reason for .975 over .976. V8F reads it on the release base (V8F 1, D0027), so the correction to .976 is a release-base change left to the monthly validation (reported 15 Dec 2026, value not changed)"}
+  wiki: {observation: lazarides-2019/support-g5-g6-r-student, derived_in: "model/world.py#.41^(1/36) = .97554"}
   quantity_measured: one-year correlation of perceived teacher support within class, grade 5 -> 6 (~10.5-12)
   quantity_used: 'weekly AR(1) coefficient of the within-class support deviation u: .41^(1/36)'
   match:
