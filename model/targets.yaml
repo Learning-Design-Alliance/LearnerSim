@@ -308,7 +308,7 @@ entries:
     band_review_2026_12_03:
       citation: Marsh, Cairns, Relich, Barnes & Debus 1984, Table 4 p. 20 (248 fifth graders)
       review: model/reviews/2026-12-04-band-review-existing-rows.md
-  wiki: {pending: ingest}
+  wiki: {observation: marsh-1984-cairns/math-reading-failure-ability-correlation, note: "the 12-03 band review's basis (Table 4)", pooled: true}
   estimand:
     population_age: 'German high school students: Grade 8, n = 307, ''mean age = 14.42 years, SD = 0.61; range =
       13.25-16.50''; Grade 11, n = 235, mean age 17.53 (Method, Sample and Data Collection, p. 719)'
@@ -853,7 +853,7 @@ entries:
       citation: "Fang et al. 2018, Table 1 (the nine primary-school effect sizes) and Table 3 (primary school beta -0.21, Z -4.98)"
       review: model/reviews/2026-12-06-band-review-prediction-intervals.md
       note: "Prediction interval for one study like these: centre -.21 (Table 3), SE from its Z, tau^2 .016 (DerSimonian-Laird on the nine Fisher-z effect sizes, Q 349 on 8 df), t on 7 df. Asymmetric about -.21 on r. Admits 0. Was the CI of the stratum mean."
-  wiki: {pending: ingest}
+  wiki: {observation: fang-2018/bflpe-primary-school, note: "a prediction interval from Fang 2018's nine primary-school effect sizes about this stratum beta (12-06 band review)", pooled: true}
   estimand:
     population_age: pooled; Marsh & Hau age 15; "at primary age about 0.2"
     unit: Multilevel regression coefficient (beta) of class- or school-average achievement on academic self-concept, analysed
@@ -1419,7 +1419,7 @@ entries:
       citation: 'Guo, Marsh, Parker & Dicke 2018, https://doi.org/10.1016/j.learninstruc.2018.07.007 (grade 4)'
       review: model/reviews/2026-12-04-band-review-context-rows.md
       note: 'On-age Guo only: ratio -.68 [-.90, -.45], angle -0.597 [-0.733, -0.423] (BF2_angle = atan of the ratio on a positive denominator, D0041). Rival: the union with the registered cross-source derivation (ages pooled), ratio [-.90, -.25], angle [-0.489; -0.733, -0.245], refused (a band is the band of the sources in the simulator''s context).'
-  wiki: {pending: ingest}
+  wiki: {pending: ingest, note: "the band (12-04 context review) rests on Guo, Marsh, Parker & Dicke 2018 (grade 4), which has no record"}
   estimand:
     population_age: as BF1
     unit: dimensionless ratio, contextual coefficient over individual coefficient. No source prints it; it is derived across
@@ -7045,7 +7045,7 @@ entries:
       citation: "as G1R_pap"
       review: model/reviews/2026-12-06-band-review-prediction-intervals.md
       note: "Shares G1R_pap's band, as before (D0067)."
-  wiki: {pending: ingest}
+  wiki: {pending: ingest, note: "van-yperen-2014 holds only the mastery-approach rows; the performance-approach r .10 the band is set about is not recorded"}
   estimand:
     population_age: as G1_map (education-domain studies pooled; age n.s., Table 7; education age range not in main text)
     unit: Pearson r (zero-order), random-effects weighted mean, Fisher z back-transformed
@@ -7488,7 +7488,7 @@ entries:
       citation: "as G1R_pav"
       review: model/reviews/2026-12-06-band-review-prediction-intervals.md
       note: "Shares G1R_pav's band, as before (D0067)."
-  wiki: {pending: ingest}
+  wiki: {pending: ingest, note: "van-yperen-2014 holds only the mastery-approach rows; the performance-avoidance r -.14 the band is set about is not recorded"}
   estimand:
     population_age: 'as G1_map: education-domain studies pooled (78 of 98 papers are education; 112 samples, 33,983 participants
       over all domains). Age is a continuous moderator, approximated where a study did not report it, and not significant
@@ -7862,9 +7862,11 @@ entries:
                    G2 section (read the paper in full, author PDF); targets.py STAT_IN_DOUBT[''G2_heavy''].'
     citation_pointer_before: unspecified
     band_review_2026_12_03:
-      citation: Ocumpaugh et al. 2013 (on-age elementary rate) scaling Baker's learner shares
+      citation: Ocumpaugh et al. 2013, https://doi.org/10.1007/978-3-642-39112-5_74 (on-age elementary rate) scaling Baker's learner shares
       review: model/reviews/2026-12-04-band-review-existing-rows.md
-  wiki: {pending: ingest}
+  wiki:
+    - {observation: baker-2004/heavy-and-any-gamers-share, pooled: true}
+    - {observation: ocumpaugh-2013/gaming-share-of-observations, pooled: true, note: "the on-age rate the 12-03 band review scales Baker's shares by"}
   estimand:
     population_age: 70 students present for all phases, 5 middle-school classrooms at 2 schools in the suburbs of a medium-sized
       city in the Northeastern United States; ages "approximately 12 to 14"; a 3-year middle-school Cognitive Tutor maths
@@ -9716,8 +9718,7 @@ entries:
     read_level_note: 'FULL: Taylor & Rohrer 2010 read in full for (19 Nov 2026, the article PDF in a working copy, not committed);
       Rohrer et al. 2015 re-read the same day (ERIC/APA copy); Brunmair & Richter 2019 as checked 17 Nov (claims.yaml), not
       re-read'
-  wiki:
-    pending: ingest
+  wiki: {observation: taylor-2010/test1-interleaved-vs-blocked, claim: interleaving-improves-discrimination, derivation: 'widen(0.7)'}
   estimand:
     population_age: 'Taylor & Rohrer 2010: 24 fourth-grade students (12 boys, 12 girls) aged 10 or 11 (M 10.5, SD 0.51), one
       elementary school in St. Petersburg, Florida (p. 840)'
@@ -10179,7 +10180,9 @@ entries:
       citation: 'Steinberg & Sabella 1997, pp. 150-154; Sabella 1999, ch. 4, Tables 4-2 to 4-6'
       review: model/reviews/2026-12-04-band-review-further-rows.md
       note: 'four concepts, equal weight: mean +.089, between-concept SD .20; random-effects prediction SE .13 for a new set of components gives [-.16, +.34]; the low edge widened .04 for the graded exam and the one-week lag, both of which raise the exam side. Replaces [.20, .45], which bracketed the one +.36 pair. The staged respecification (Banerjee 2025) is unchanged.'
-  wiki: {pending: ingest}
+  wiki:
+    - {observation: steinberg-1997, note: "the first-law pair and the other concepts the 12-04 band review pools", pooled: true}
+    - {observation: sabella-1999, pooled: true, note: "ch. 4, Tables 4-2 to 4-6: three of the four concepts the 12-04 band review pools"}
   estimand:
     population_age: 'University of Maryland first-semester introductory calculus-based physics, one lecture class, spring
       1996; N 28 who completed both the FCI and the final exam (p. 150); age not reported (university undergraduates)'
@@ -11391,7 +11394,7 @@ entries:
     band_review_2026_12_03:
       review: model/reviews/2026-12-04-band-review-existing-rows.md
       note: 'band unchanged; bearing only: Falkner, Levi & Carpenter 1999 p. 236, one taught grade 1-2 class, 14/16 = .88'
-  wiki: {pending: ingest}
+  wiki: {observation: bao-2006/tutorial-post-model1-probability, pooled: true}
   estimand:
     population_age: 'Introductory calculus-based mechanics classes (Physics 161), University of Maryland, ''mostly
       engineering majors''; 14 classes, 778 students (preprint section V, p. 18). Ages not reported (searched section
@@ -11700,7 +11703,9 @@ entries:
       citation: Steinle & Stacey 2003, Fig. 3 (grades 5-6 derived density)
       review: model/reviews/2026-12-04-band-review-existing-rows.md
       note: 'haze ID: teacher knowledge not measured'
-  wiki: {pending: ingest}
+  wiki:
+    - {observation: bao-2006/traditional-post-model1-probability, pooled: true}
+    - {observation: steinle-2003, pooled: true, note: "Fig. 3, Grades 5-6 (bar heights read off; the paper prints no values)"}
   estimand:
     population_age: 'University of Maryland introductory mechanics (Physics 161) students, "mostly engineering
       majors"; ages not reported (searched: section V and abstract) (Bao & Redish 2006, Sec. V, p. 010103-11).'
@@ -12471,7 +12476,7 @@ entries:
                    K3-b; H2-forgetting-literature.md 2.3; reviews/2026-10-31-corrections-g1-kpb-lb-review.md (LB, follow-up);
                    targets.py CORRECTED[''LB_ratio_k''] comment.'
     citation_pointer_before: unspecified
-  wiki: {pending: ingest}
+  wiki: {observation: conway-1991/recognition-concepts-mean, derivation: ["ratio(recognition-concepts-mean, cued-recall-concepts-mean)", "scale(0.9)", lower_bound]}
   estimand:
     population_age: 373 former Open University students of a one-year cognitive psychology course (D303) taken in the final
       year of a part-time degree, cohorts 1978-1989; all "mature students" (over 21), typically about 25% older than 45; mean

@@ -127,10 +127,26 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_loadings.py
+      - name: "E3's graph prior and K16 loading fit, options off by default: off byte-identical, w 0 is E3, TAU -> 0 keeps N1 (checks/test_e3_graph_prior.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_graph_prior.py
+      - name: "E3's unit level, flat form, an option off by default: off unchanged, one unit per module is the module model (checks/test_e3_unit_level.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_unit_level.py
       - name: "E3's INFL weeks-out accuracy interval layer: off is RAW bit for bit, factor >= 1, intervals nest, point unchanged (checks/test_e3_infl.py)"
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_infl.py
+      - name: "EB with its day variance scaled (DAYF): factor 1 is EB bit for bit, 0 removes w, E3 untouched, ties to 1 (checks/test_e3_re_day_scale.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_re_day_scale.py
+      - name: "The COVAR-neighbourhood term for cold units, off by default: off reads no score, a zero score changes nothing, the target row is never read, the map reads MAP learners only (checks/test_covar_term.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_covar_term.py
       - name: "The no-age-input rival's switch, off byte-identical and acting only past cycle 0 (checks/test_no_age_input.py; #342)"
         env:
           OMP_NUM_THREADS: "1"
@@ -229,7 +245,7 @@ jobs:
       - name: Pre-registration committed before any result (tools/check_prereg.py; D0028)
         if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
         run: python3 tools/check_prereg.py
-      - name: Cited figures against learning-wiki, REPORT-ONLY until the reference field lands (tools/check_wiki_refs.py; D0028)
+      - name: Cited figures against learning-wiki, REPORT-ONLY until --strict is switched on (tools/check_wiki_refs.py; D0028)
         if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
         run: python3 tools/check_wiki_refs.py
       - name: The wiki-reference check's own tests, on a synthetic learning-wiki (checks/test_check_wiki_refs.py)
@@ -240,3 +256,9 @@ jobs:
         run: |
           python3 steward/run.py validate steward/example-synthetic.json
           python3 steward/run.py floor steward/example-synthetic.json --verdicts steward/verdicts.example.json | grep -q '"FLOOR PASS"'
+      - name: Data-request scripts reproduce their expected output on synthetic data (steward/requests/drq.py selftest)
+        if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+        run: |
+          for r in offer-log assigned-items long-retention eedi-human-codes; do
+            python3 steward/requests/drq.py selftest "$r" | tail -1 | grep -q "SELF-TEST PASS"
+          done

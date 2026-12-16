@@ -10,32 +10,74 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 ## 1.2.0 (tagged v1.2.0; minor, research release learning-model-2026 1.2.0)
 
 A minor release (VERSIONING.md): LAPSE-RLC becomes the default claim reader (D0075, held back from 1.1.1), which changes
-what a mastery claim says by default but not the simulated learners or the release base. Every other change since 1.1.1
-is a switch or option that is off by default, a record, a check, the Lean specification or the site, and leaves the
-release base and the fast tier's reference unchanged. The code is frozen at the merge of #522 (8bef95a9104643c1dfe4b8758a165d7018cd47c6); #523 to #525,
-merged into `dev` after it (E3's graph prior and unit level, both off by default, and the data requests), are not in
-1.2.0. The research release that reports 1.2.0 is learning-model-2026 1.2.0 (a new version of 1.1.0,
-[10.5281/zenodo.24987476](https://doi.org/10.5281/zenodo.24987476); its own DOI is reserved when it is lifted).
+what a mastery claim says by default but not the simulated learners; and one release-base correction, `V8E_PHI_U` .975
+to .976 (D0076, a value rounded twice), which moves the default outputs of the v8 value stack. 1.2.0 takes every change
+merged into `dev` before the release (maintainer, 16 Dec 2026: a version takes every correction found before its
+release), so it also carries the sourced-figure corrections of #540, the wiki references of #536 to #539 and #542, the
+data requests (#525) and four estimator options that are off by default (#523, #524, #535, #537). Every change other
+than D0076 and the claim reader is a switch or option that is off by default, a record, a check, the Lean specification
+or the site, and leaves the release base's outputs unchanged. The research release that reports 1.2.0 is
+learning-model-2026 1.2.0 (a new version of 1.1.0, [10.5281/zenodo.24987476](https://doi.org/10.5281/zenodo.24987476);
+its own DOI is reserved when it is lifted).
 
 - Simulator commit: the release merge into `main` carrying this entry, tagged `v1.2.0`; its code is that of `dev` at
-  8bef95a9104643c1dfe4b8758a165d7018cd47c6 with this entry, the Lean specification's cut-over and the component
-  appendix rebuilt from the registry (`model/out/release/component-appendix.md`; it was last built before ANX_DEMAND
-  and ATL_GROWTH changed `world.py`, `mechanisms.yaml` and `constants.yaml`).
+  8c8c713b642a5a71e47ab7ad2091da3760fee571 with this entry, the Lean specification's cut-over and the component
+  appendix rebuilt from the registry (`model/out/release/component-appendix.md`). The code was first frozen at
+  8bef95a9104643c1dfe4b8758a165d7018cd47c6 (the merge of #522); the merge of `dev` into the release branch brought in
+  every later change.
 - Release base digest: `c6e49e9e1f3fa037`, unchanged since 1.1.0 (`checks/reference/base.json`, checked by the fast
-  tier's BASE check).
-- Fast tier reference, unchanged: `checks/reference/release-base-n500-seed0.json`, SHA-256
-  3ece7e15370a2a6cd542460cce43144a8671339ab34f4c6f00a328284f52aea6; `checks/reference/base.json`, SHA-256
-  30a10f88dc7e0e9e9a659e438b418e9a7b66286a3eef9d8cdd591e36f705f323.
+  tier's BASE check): the digest covers the base's switch set, which D0076 does not change.
+- Fast tier reference, regenerated for D0076: `checks/reference/release-base-n500-seed0.json`, SHA-256
+  41dff6536cd75c1dfce357576a4c1f4bba33c0c54c657c62fafd318236cce032 (1.1.0 and 1.1.1:
+  3ece7e15370a2a6cd542460cce43144a8671339ab34f4c6f00a328284f52aea6); `checks/reference/base.json`, SHA-256
+  30a10f88dc7e0e9e9a659e438b418e9a7b66286a3eef9d8cdd591e36f705f323, unchanged. The 16-seed SDs
+  (`checks/fast-targets-sd.json`) are regenerated too.
 - Target registry: SHA-256 of the listing `<sha256>  <path>` of the three files, sorted by path,
-  d8e18dbdf25a88912b127450e4ab14c816e61cfa593beda2249b061f315d53c2, unchanged since 1.1.1.
+  29752ac091c93bbc3119f5c5d9db0243e9365923e4d1d4fcd27ed56c61d068f8 (1.1.1:
+  d8e18dbdf25a88912b127450e4ab14c816e61cfa593beda2249b061f315d53c2); only sources and wiki references changed, no band.
 - Lean specification: spec of version 1.2.0 (`formal/supports/LearnerSimSpec/SPEC.json`, `simulator_commit` 8bef95a9104643c1dfe4b8758a165d7018cd47c6);
   the 1.1.0 spec plus `DecayGap.lean` and `ClaimReader.lean`; six function hashes re-recorded (`school_day`,
   `_g9_m1_event`, `attempt`, `rate`, `attribute`, `run_filter`), each carried by an `unchanged` record kept as history.
-- Default model output: unchanged, apart from the claims a mastery claim issues by default (`CLAIM_READER`
-  `"lapse-rlc"`).
+- Default model output: changed by D0076 (`V8E_PHI_U` .976): 496 of the 739 seed-0 scalars of the fast tier's reference
+  move; every fast target stays in band; on seed 0 P2_self_concept falls to .138, below its band [.15, .60], so the P2
+  pattern check fails there (band review `model/reviews/2026-12-16-band-review-v8e-phi-u.md`). The claims a mastery claim
+  issues also change by default (`CLAIM_READER` `"lapse-rlc"`).
 - Errata: none. Settings registry: 624 entries (1.1.0: 583), every added one behind a switch or option that is off.
 
+Corrections in 1.2.0 (each a value or a source found wrong before the release):
+
+- **Release-base correction: `V8E_PHI_U` .975 to .976** (D0076). The weekly AR(1) coefficient of within-class perceived
+  support is the source's r .41 (Lazarides et al. 2019 Table 2, grade 5 to 6) taken to the 1/36 power, .97554, rounded
+  once. .975 was a second rounding of .9755. Four identity tests compare at .975, the value their pre-switch code reads
+  (`checks/earlier_defaults.py`, `BEFORE_D0076`).
+- **Sourced figures re-read** (#540; no figure, band or release-base value changes): `P9_testing`'s band [.20, .90] is
+  kept and its source note names Rowland (2014) and Adesope et al. (2017) beside Roediger & Karpicke (2006);
+  `OCC_PT_SD`'s .508 is cited to Shavelson, Baxter & Gao (1993), TR 361 Table 3, p. 13; `G9_T1`'s role is fitted (D0006,
+  row 267's S16T2), not sourced; `R56_POT` stays sourced (.317 x .22 / .62, D0010) and now cites St. Hilaire, Chan & Ahn
+  (2024) beside the ten Richland et al. (2009) means.
+
 Changes merged since 1.1.1 that had no line below when the release was cut (added here):
+
+- **Wiki references: pooled sources linked** (D0028 form; no model output, band or target moves). The pending `wiki:` references for sources that now have learning-wiki observation records point at them: Shavelson 1993 and St. Hilaire 2024 (`derived_in`), Levin 1993, Wu 2021, Custers 2010, Pyc 2009 exp 2, Loibl 2017, Sabella 1999, Zhang 2019, Heathcote 2000, van der Maas 2006, Ocumpaugh 2013, Steinle & Stacey 2003, Kalyuga 2003, Putwain 2019 Table 3 and TIMSS 2019 Grade 4 (Yin & Fishbein 2020), as pooled references; Snell 2007 Fig. 2 ages 9, 10, 12 and 13 as figure references that match. Three entries' citations gain the DOI or author-year their record is matched on (Levin 1993, Ocumpaugh 2013, Yin & Fishbein 2020). `tools/check_wiki_refs.py` accepts a pooled or figure reference to a record with no study DOI when the entry's source text names the record's first author and year (three new cases in `checks/test_check_wiki_refs.py`). Of the references in list form, one pending remains: TIMSS 2015/2011 Grade 4 in V8E2_r_sc_pre, whose entry names no table or value.
+
+- **Release-base correction: `V8E_PHI_U` .975 to .976** (D0076; listed above under Corrections). The weekly AR(1) coefficient of within-class perceived support is the source's r .41 (Lazarides et al. 2019 Table 2, grade 5 to 6) taken to the 1/36 power, .97554, rounded once. .975 was a second rounding of .9755. The release base's switch set and digest are unchanged, but the v8 value stack reads the constant on the base, so outputs move: the fast-tier reference and the 16-seed SDs are regenerated. Every fast target stays in band. On seed 0, P2_self_concept falls to .138, below its band, so the P2 pattern check fails there (band review `model/reviews/2026-12-16-band-review-v8e-phi-u.md`). The constants registry entry now lists `base` among its configurations and points its `wiki:` reference at `lazarides-2019/support-g5-g6-r-student`.
+
+- **Patch: the COVAR-neighbourhood term for cold units, off** (`estimator.covar_map`, `covar_view`, `covar_knn`, `covar_hops`, `covar_item_logit`, `covar_targets`, `covar_features`, `covar_design`, `fit_combiner`, `combiner_forecast`, `combiner_ll`, `COVAR_TERM`). A learner's first answer on a never-met unit is forecast by a logistic model on g's terms (a running residual level g, the item's logit on the MAP learners, log earlier answers, log earlier answers that day) and the estimator's own one-step forecast (E3, with K16's loadings and the graph prior when set); on, it adds the hop-1 COVAR score: the mean deviation from g over units met at hop 1 from the target unit on a co-variation map built from MAP learners only, and its indicator. A research study (the transfer battery, a pre-registered development reading on XES3G5M's training learners) found that the score adds to g's terms and E3 with K16 and the LLM graph prior together, +.00040 [+.00029, +.00052] nats per cold-unit target over 200 family-matched derangements, no worse in either pre-declared stratum; its decision was this term, off by default. Off (`COVAR_TERM = False`, the default) the design is the base's and reads no score; no existing function changes. Seven invariants as property tests (`checks/test_covar_term.py`: OFF, ZERO (a zero score leaves the forecast unchanged), NOREAD (the target row and later rows are never read), MAPONLY, BRUTE, ON, GUARDS). No default, band or target moves; no specified function changes.
+
+- **Patch: EB with its day variance scaled per corpus, off** (`estimator.re_day_scaled`, `pick_day_scale`, `select_re_day_scale`, `RE_DAY_SCALE_GRID`). `re_day_scaled(rec, factor)` is a random-effect setting (an arm's name or a dict) with its day variance sw2 multiplied by factor >= 0; `select_re_day_scale` chooses the factor on a selection set of training learners from the grid (1, 0, .25, .5, 2, 4) by mean per-answer log loss of the random-effect forecast, ties to the factor nearer 1. A research study (e3-session-error) adopted this rival (DAYF) over EB as shipped under the rival rule on both spent corpora it read: the day effect, which on those corpora is almost exactly a session effect, is smaller for E3-A12 than RE_ARMS' simulated fit, and the factors chosen were below 1. The same study found that a separate session offset filtered jointly with E3 beside EB's parallel day effect adds nothing (its selection kept the offset's variance at 0), so no session site is added. Nothing here is a default: `RE_ARMS`, `RE_DEFAULT_ARM` and every existing path are unchanged. Seven invariants as property tests (`checks/test_e3_re_day_scale.py`: NESTS (factor 1 is EB bit for bit), ZERO-W, E3-KEEPS, SCALES, WIDENS, PICK, GUARDS). No default, band or target moves; no specified function changes.
+
+- **Contributor kit: data requests** (`steward/requests/`). Four requests to outside data holders, each with a
+  standard-library script (`drq.py`) that the holder runs on its own systems and that returns aggregates only, in the
+  steward kit's `steward-aggregates-v1` shape: `offer-log` (the scheduler's logged prediction at serving),
+  `assigned-items` (items assigned at random within a skill), `long-retention` (re-tests 7 days to 2 years after
+  practice) and `eedi-human-codes` (a human reference for a rule-coded misconception proxy). Each plants both worlds
+  of its question on the holder's own design, applies the identifiability screen (version 2) at the holder's size as
+  its floor, and scores the real data on the discriminant between the two planted worlds. A synthetic self-test per
+  request reproduces `selftest.expected.json` (run in CI). No model code, default, band or target changes.
+
+- **Patch: E3's unit level in the flat form, off** (`calibrate(units=...)`; `estimator.unit_level`, `units_obs`, `units_item_comp`, `module_posterior`). On, each item is tagged with its units (parts of exactly one module) in place of its modules, and E3 runs at unit grain with the units and the general factor and no module node; a module's state is read as the mean of its units' (`module_posterior`, closed form from the posterior's loadings). A research study found the unit level adds to the module model on XES3G5M held-out answers in a static model of E3's measurement form, and the nested form (units and modules both) not shown better than the flat one; the nested form is the named rival and is not built. Practice is counted on the units. Off, `calibrate` is byte-identical to before. Six invariants as property tests (`checks/test_e3_unit_level.py`: OFF, FLAT1 (one unit per module is the module model: items, prior, forecasts and module reads, 1e-9; the identity labelling bit for bit), AGG (the module read against the brute-force joint posterior), TAGS, REACHES, GUARDS). No default, band or target moves; no specified function changes.
+
+- **Patch: E3's graph prior and K16's loading fit, both off** (`run_filter(graph=...)`, `m.meta["graph"]`; `calibrate(graph=..., loadings_tau=...)`; `estimator.band_kernel`, `graph_prior`, `run_filter_graph`, `run_filter_rank`, `fit_loadings`, `k16_fit_items`). The graph prior correlates the components' own parts along a graph and keeps every marginal variance (u ~ N(0, D^1/2 [I - w diag(BB^T) + w BB^T] D^1/2), B the band kernel of the graph's normalised Laplacian), so the filter runs at rank 1 + R; with K16's free loadings it keeps a message on (g, c_k) per learner and component, as `run_filter_loadings` does at rank 1. The loading fit is a stage after stage 3: per item (b, eg, eu) by penalised Fisher scoring on the rank-r filter's recorded predictive moments, two passes, the loadings' prior N(N1, TAU^2) on K16's standardised scale. Together, at w .75 with a model-coded LLM similarity graph and TAU .25, they are the estimator a research study adopted on XES3G5M (a development reading on a spent corpus); nothing here is a default, and the graph itself is the caller's input. Off, `run_filter` and `calibrate` are byte-identical to before (the only added lines are the dispatch and the guarded stage). Twelve invariants as property tests (`checks/test_e3_graph_prior.py`: OFF, W0 (w 0 is E3, and with loadings `run_filter_loadings`, to 1e-9), PRIOR, KERNEL, ROTATION, FIRST, MOMENTS, SCORE, TAU0 (TAU -> 0 keeps N1), REACHES, GUARDS, CALIBRATE). Built for the default path and decay_read only (the gap term, random effects, spare_general and item variances are refused; no claim-time history). `run_filter` marked unchanged for the spec.
 
 - **Patch: a provided mnemonic as a constructed anchor, off** (`MNEMONIC`, default 0; #511). On, a lesson on a component
   whose mnemonic is given rescues unencoded items with a chance set by `MN_A`, and a rescued item carries a trace

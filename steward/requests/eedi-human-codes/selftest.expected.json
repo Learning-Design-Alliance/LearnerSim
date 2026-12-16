@@ -1,0 +1,18 @@
+{
+ "AGREE80": {
+  "kappa": {
+   "value": 0.667014,
+   "interval": [
+    0.568168,
+    0.74719
+   ],
+   "interval_type": "95% percentile bootstrap over questions",
+   "n_questions": 160,
+   "agreement_share": 0.75
+  },
+  "kappa_floor_deranged": {
+   "value": -0.023933
+  },
+  "verdict": "THE RULE-CODED PROXY AGREES MODERATELY WITH THE HUMAN CODES (KAPPA INTERVAL REACHES BETWEEN .40 AND .60)"
+ }
+}

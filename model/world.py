@@ -607,7 +607,7 @@ INSTR_2C = 1  # adopted 2026-10-31 (2c, after review and implementation audit). 
 # EXT_RETAIN .7 is a placeholder with no source. Both default 0 (outputs identical to the base).
 V8E, EXT_TRANSIENT = 0, 0
 V8E_WB, V8E_WP, V8E_PHI_I = 0.13, 0.44, 0.86  # fitted (seed 0): ach -> value, within r(P, value), value stability
-V8E_PHI_U, V8E_ICC, EXT_RETAIN = 0.975, 0.21, 0.7  # Lazarides 2019 Tables 2 and 1; placeholder
+V8E_PHI_U, V8E_ICC, EXT_RETAIN = 0.976, 0.21, 0.7  # Lazarides 2019 Tables 2 and 1 (.41^(1/36) = .97554); placeholder
 # Fix-queue row 113 (heavy batch H3): the day-0 value draw's shared and per-domain SDs (build(); the v8e and v8e2 value
 # updates' innovations take the same shape). V8E_SIG0 is that draw's SD; every read goes through v8e_sig0(), which
 # scales it with the draws relative to these defaults, so a changed draw keeps its normalisation (exact at default).

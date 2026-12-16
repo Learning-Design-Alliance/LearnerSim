@@ -57,6 +57,11 @@
    "description": "a data steward's data or run"
   },
   {
+   "name": "kind:data-request",
+   "color": "1d76db",
+   "description": "a request to a data holder: run a script on your data and return only aggregates"
+  },
+  {
    "name": "kind:mechanism-rung",
    "color": "1d76db",
    "description": "evidence for a mechanism's next rung"

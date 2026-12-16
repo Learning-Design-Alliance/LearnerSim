@@ -1,0 +1,46 @@
+{
+ "PL": {
+  "CASC|E2": {
+   "floor": "FLOOR FAIL",
+   "units_needed": null,
+   "discriminant": 0.488151,
+   "interval": [
+    -0.156535,
+    1.173493
+   ],
+   "verdict": "UNANSWERABLE AT THIS SIZE: THE DATA DO NOT SEPARATE A PLANTED CASCADE FROM ITS MATCHED TWO EXPONENTIALS ON THEIR OWN DESIGN"
+  },
+  "CASC|E1": {
+   "floor": "FLOOR PASS",
+   "units_needed": 11.0,
+   "discriminant": 0.479049,
+   "interval": [
+    0.2724,
+    0.704784
+   ],
+   "verdict": "THE CASCADE (A POWER LAW), NOT ONE EXPONENTIAL"
+  }
+ },
+ "TWO": {
+  "CASC|E2": {
+   "floor": "FLOOR FAIL",
+   "units_needed": null,
+   "discriminant": 2.76907,
+   "interval": [
+    1.847123,
+    3.620925
+   ],
+   "verdict": "UNANSWERABLE AT THIS SIZE: THE DATA DO NOT SEPARATE A PLANTED CASCADE FROM ITS MATCHED TWO EXPONENTIALS ON THEIR OWN DESIGN"
+  },
+  "CASC|E1": {
+   "floor": "FLOOR FAIL",
+   "units_needed": 17.9,
+   "discriminant": 1.005863,
+   "interval": [
+    0.726274,
+    1.237408
+   ],
+   "verdict": "UNANSWERABLE AT THIS SIZE: THE DATA DO NOT SEPARATE A PLANTED CASCADE FROM ITS MATCHED EXPONENTIAL ON THEIR OWN DESIGN"
+  }
+ }
+}
