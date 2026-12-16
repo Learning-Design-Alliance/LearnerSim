@@ -33,7 +33,12 @@ that could move a target.
    - V8E_stab_value: .658 to .653.
    - v5b's H1 and v5d's W1 now pass.
    - v5c's M1 is now reported as sealed.
-5. **Held-out values.** No sealed key's value was read. `check_sealed_values.py` and `seal_bands.py --check` pass.
+5. **Identity tests.** Four tests compare a switch's off setting with code written before this change, so with
+   V8E_PHI_U at .976 they failed although the switches are unchanged: MNEMONIC, ANX_DEMAND, ATL_GROWTH and POS_DRIFT.
+   As D0029 did for its keys, `checks/earlier_defaults.py` now holds `BEFORE_D0076` (V8E_PHI_U .975), and these four
+   tests set it on the current module before their identity legs. "Off" then means the switch's own change only. All
+   four pass, as does every other test in `.github/workflows/ci.yml`, run locally. No threshold or comparison changes.
+6. **Held-out values.** No sealed key's value was read. `check_sealed_values.py` and `seal_bands.py --check` pass.
 
 ## Verdict
 
