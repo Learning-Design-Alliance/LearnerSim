@@ -7862,11 +7862,11 @@ entries:
                    G2 section (read the paper in full, author PDF); targets.py STAT_IN_DOUBT[''G2_heavy''].'
     citation_pointer_before: unspecified
     band_review_2026_12_03:
-      citation: Ocumpaugh et al. 2013 (on-age elementary rate) scaling Baker's learner shares
+      citation: Ocumpaugh et al. 2013, https://doi.org/10.1007/978-3-642-39112-5_74 (on-age elementary rate) scaling Baker's learner shares
       review: model/reviews/2026-12-04-band-review-existing-rows.md
   wiki:
     - {observation: baker-2004/heavy-and-any-gamers-share, pooled: true}
-    - {pending: ingest, note: "Ocumpaugh et al. 2013, whose on-age rate the 12-03 band review scales Baker's shares by, has no record"}
+    - {observation: ocumpaugh-2013/gaming-share-of-observations, pooled: true, note: "the on-age rate the 12-03 band review scales Baker's shares by"}
   estimand:
     population_age: 70 students present for all phases, 5 middle-school classrooms at 2 schools in the suburbs of a medium-sized
       city in the Northeastern United States; ages "approximately 12 to 14"; a 3-year middle-school Cognitive Tutor maths
@@ -10182,7 +10182,7 @@ entries:
       note: 'four concepts, equal weight: mean +.089, between-concept SD .20; random-effects prediction SE .13 for a new set of components gives [-.16, +.34]; the low edge widened .04 for the graded exam and the one-week lag, both of which raise the exam side. Replaces [.20, .45], which bracketed the one +.36 pair. The staged respecification (Banerjee 2025) is unchanged.'
   wiki:
     - {observation: steinberg-1997, note: "the first-law pair and the other concepts the 12-04 band review pools", pooled: true}
-    - {pending: ingest, note: "Sabella 1999 (dissertation, ch. 4), source of three of the four concepts the 12-04 band review pools, has no record"}
+    - {observation: sabella-1999, pooled: true, note: "ch. 4, Tables 4-2 to 4-6: three of the four concepts the 12-04 band review pools"}
   estimand:
     population_age: 'University of Maryland first-semester introductory calculus-based physics, one lecture class, spring
       1996; N 28 who completed both the FCI and the final exam (p. 150); age not reported (university undergraduates)'
@@ -11705,7 +11705,7 @@ entries:
       note: 'haze ID: teacher knowledge not measured'
   wiki:
     - {observation: bao-2006/traditional-post-model1-probability, pooled: true}
-    - {pending: ingest, note: "Steinle & Stacey 2003 Fig. 3, named by the 12-03 band review, has no record"}
+    - {observation: steinle-2003, pooled: true, note: "Fig. 3, Grades 5-6 (bar heights read off; the paper prints no values)"}
   estimand:
     population_age: 'University of Maryland introductory mechanics (Physics 161) students, "mostly engineering
       majors"; ages not reported (searched: section V and abstract) (Bao & Redish 2006, Sec. V, p. 010103-11).'

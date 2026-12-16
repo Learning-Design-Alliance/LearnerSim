@@ -1440,10 +1440,11 @@ entries:
       how_found: as M1_asymmetry.
     citation_pointer_before: unspecified
     band_review_2026_12_04:
-      citation: 'Levin & Druyan 1993, Table 4, p. 1580 (misconception problem, grades 6-10)'
+      citation: 'Levin & Druyan 1993, https://doi.org/10.2307/1131553, Table 4, p. 1580 (misconception problem, grades 6-10)'
       review: model/reviews/2026-12-04-band-review-further-rows.md
       note: 'p(1-p) q_w with q_w from the misconception-item prevail ratio (q_r/q_w .5-1.5, so q_w .40-.67, centre .56); p .15-.55, centre .30. On-context only: ordinary concept items (undergraduate peer instruction) are a different measure and are not pooled. Rival: [.02, .15], centre .08, the union over contexts. Grades unchanged (two blind grades needed).'
-  wiki: {pending: ingest, note: "the band (12-04 band review) rests on Levin & Druyan 1993 Table 4, which the entry names by no DOI and which has no record; crouch-2001/correct-to-incorrect (6%) is no longer its basis"}
+  wiki:
+    - {observation: levin-1993, claim: confidence-adherence-response-type-by-problem, pooled: true, note: "Table 4, p. 1580 (the 12-04 band review); crouch-2001/correct-to-incorrect (6%) is no longer its basis"}
   estimand:
     population_age: as M1_asymmetry (Harvard calculus-based nonmajors physics, Fall 1997; N and ages not reported for Fig.
       4)
@@ -1955,10 +1956,11 @@ entries:
       how_found: 'PREREGISTRATION.md l.124, l.1859-1862; J1-multiagent-models.md 3.2 (l.213-221), l.492; targets.py TARGET_IN_DOUBT.'
     citation_pointer_before: unspecified
     band_review_2026_12_04:
-      citation: 'Levin & Druyan 1993, Table 4, p. 1580 (misconception problem, grades 6-10)'
+      citation: 'Levin & Druyan 1993, https://doi.org/10.2307/1131553, Table 4, p. 1580 (misconception problem, grades 6-10)'
       review: model/reviews/2026-12-04-band-review-further-rows.md
       note: 'p(2 q_w - 1) - (1 - p)c with q_w .40-.67, p .15-.55, c .03-.10 (joint extremes; one at a time narrower). On-context only. Rival: [-.35, +.05], the union over contexts; replaces [-.30, -.03] from adults'' numeric networks. Caveat: Levin & Druyan''s groups often did not settle (14 of 30); the simulator''s pairs always do.'
-  wiki: {pending: ingest, note: "the band (12-04 band review) rests on Levin & Druyan 1993 Table 4, which the entry names by no DOI and which has no record; becker-2017 is no longer its basis"}
+  wiki:
+    - {observation: levin-1993, claim: confidence-adherence-response-type-by-problem, pooled: true, note: "Table 4, p. 1580 (the 12-04 band review); becker-2017 is no longer its basis"}
   estimand:
     population_age: 1,360 participants "recruited from the World Wide Web" (1,040 in 26 networks, 320 controls), each taking
       part once; age, and whether all were adults, not reported in the main text; the SI Appendix (not available) may say.
@@ -9139,7 +9141,9 @@ entries:
       stay SECONDARY). The entry still carries the weakest: SECONDARY.'
   wiki:
     - {observation: kai-2018/wheel-spinning-beck-gong-all-pairs, derivation: "scale(0.01)", entry: band.1}
-    - {pending: ingest, note: "Zhang et al. 2019 (EDM 2019, ERIC ED594575), source of the band's lower edge (.56%) and two other figures, has no record"}
+    - {observation: zhang-2019-wheel-spinning/ws-rate-three-in-a-row-cl2, pooled: true, note: "the band's lower edge (.56%, rounded down to .005)"}
+    - {observation: zhang-2019-wheel-spinning/ws-rate-three-in-a-row-cl1, pooled: true}
+    - {observation: zhang-2019-wheel-spinning/ws-rate-three-in-a-row-geometry, pooled: true}
   estimand:
     population_age: 'Kai 2018: 23,896 students from 298 middle schools using ASSISTments Skill Builders in school year 2014-2015
       (US platform; country of schools not stated); 619 Skill Builder problem sets; 287,093 student-problem set pairs. Ages
@@ -10420,7 +10424,9 @@ entries:
       citation: "Wu, Guo, Yang, Zhao & Guo 2021, Tables 2-3 and p. 1767 (childhood beta .18 [.15, .22]; Q(60) 874.78, I^2 92.21%)"
       review: model/reviews/2026-12-06-band-review-prediction-intervals.md
       note: "Prediction interval about .18, two variances (lower SD .12, upper SD .11): tau^2 .013 derived from the printed I^2 (tau^2 = I^2 x N x SE^2, N 61 studies; Wu prints no tau^2, RVE). Admits 0. Was half CI, half judgement."
-  wiki: {pending: ingest}
+  wiki:
+    - {observation: wu-2021/childhood-achievement-to-asc, claim: age-moderates-achievement-to-asc, pooled: true, note: "childhood beta .18 [.15, .22], the band's centre (12-06 band review)"}
+    - {observation: wu-2021/rve-achievement-to-asc, claim: achievement-predicts-later-asc-meta-analysis, pooled: true, note: "Q and I^2 (Table 2), the band's between-study variance"}
   estimand:
     population_age: 'Marsh 2024: PALMA, N = 3370 Bavarian secondary students (50% girls), mean age 11.7 (SD 0.7) at Year 5,
       five annual waves, Years 5-9 (record''s ''ages 11-12 to 15-16'' agrees). Three school tracks. Wu 2021: 68 longitudinal
@@ -11108,7 +11114,9 @@ entries:
       citation: "Wu, Guo, Yang, Zhao & Guo 2021, Tables 2 and 4 and p. 1767 (childhood beta .06 [.04, .08]; Q(61) 372.51, I^2 85.2%)"
       review: model/reviews/2026-12-06-band-review-prediction-intervals.md
       note: "Prediction interval about .06, two variances (SD .078 / .076): tau^2 .0054 derived from the printed I^2 (N 62). Admits 0. Was [.03, .13] about a stated centre .06."
-  wiki: {pending: ingest}
+  wiki:
+    - {observation: wu-2021/childhood-asc-to-achievement, claim: moderators-of-asc-to-achievement, pooled: true, note: "childhood beta .06 [.04, .08], the band's centre (12-06 band review)"}
+    - {observation: wu-2021/rve-asc-to-achievement, claim: asc-predicts-later-achievement-meta-analysis, pooled: true, note: "Q and I^2 (Table 2), the band's between-study variance"}
   estimand:
     population_age: 'pooled; Valentine age < 11 stratum .09–.11 Full-text update (2026-11-06, Wu et al. 2021, full text, in
       place of the abstract-level Wu statement): as RE1: 68 studies, 72 independent samples, N 43-14,985; mean age at first

@@ -782,7 +782,8 @@ entries:
       note: band unchanged
   wiki:
     - {observation: putwain-2019/expectancy-t5-achievement-latent-r, pooled: true}
-    - {pending: ingest, note: "putwain-2019 holds r .37 (T5 achievement) but not r .35 (T1 achievement); TIMSS 2015/2011 Grade 4 has no record"}
+    - {observation: putwain-2019/expectancy-t1-achievement-latent-r, pooled: true}
+    - {pending: ingest, note: "TIMSS 2015/2011 Grade 4: the entry names no table or value, and says its TIMSS component was not read"}
   estimand:
     population_age: about age 10
     unit: latent correlation between math expectancy of success (self-concept items) and math achievement
@@ -3269,7 +3270,9 @@ entries:
       citation: "Putwain, Nicholson, Pekrun, Becker & Symes 2019, Table 3 (latent r T1 achievement with T2 engagement .16, n 586; with T4 engagement .07, n 433), section 2.1 (36 classes), section 3.1 (ICCs)"
       review: model/reviews/2026-12-06-band-review-prediction-intervals.md
       note: "Union of two prediction intervals at the readout (x sqrt(.80)): each on its own n, with the classroom design effect 1.08, and the field tau^2 .01 (one study). Centre .10. Without tau^2 (sampling only, the rival): [-.025, .215]."
-  wiki: {pending: ingest, note: "the band (12-06 band review) rests on Putwain 2019 Table 3 (T1 achievement with T2 engagement .16, with T4 .07); putwain-2019 does not hold those correlations"}
+  wiki:
+    - {observation: putwain-2019/t1-achievement-t2-engagement-latent-r, pooled: true}
+    - {observation: putwain-2019/t1-achievement-t4-engagement-latent-r, pooled: true}
   estimand:
     population_age: pooled
     unit: Pearson r, pooled via Fisher z
@@ -4026,9 +4029,9 @@ entries:
   type_basis: 'band shape: a scalar band'
   source:
     citation: Garon-Carrier et al. 2016, Child Development 87(1), 165-175, doi 10.1111/cdev.12458; Lepper, Corpus & Iyengar
-      2005, JEP 97(2), 184-196, doi 10.1037/0022-0663.97.2.184; TIMSS 2019 Grade 4
+      2005, JEP 97(2), 184-196, doi 10.1037/0022-0663.97.2.184; TIMSS 2019 Grade 4 (Yin & Fishbein 2020, TIMSS 2019 technical report ch. 16)
     locator: 'Garon-Carrier Grade 1/2/4 r (K25 1.2 and addendum); Lepper Table 2 (CAT5 math .28, n 136); TIMSS 2019 Methods
-      ch. 16 App. 16A pp. 16.92-16.95 (liking with maths, median r .21) Full-text update (2026-11-06, Garon-Carrier et al.
+      ch. 16 App. 16A pp. 16.93-16.94 (liking with maths, median r .21) Full-text update (2026-11-06, Garon-Carrier et al.
       2016, full text): Table 2 (manuscript p. 21), sample correlations of intrinsic motivation with achievement in the same
       grade: grade 1 .13, grade 2 .11, grade 4 .22 ("All coefficients are significant at p < .01"); text p. 9 "r = .13 in
       grade 1 to r = .22 in grade 4". The record''s interval [.17, .27] for grade 4 is NOT printed in the source (derived
@@ -4043,7 +4046,7 @@ entries:
     - {observation: garon-carrier-2016/concurrent-r-grade-2, pooled: true}
     - {observation: garon-carrier-2016/concurrent-r-grade-4, pooled: true}
     - {observation: lepper-2005/intrinsic-cat5-math-r, pooled: true}
-    - {pending: ingest, note: "TIMSS 2019 Grade 4 (liking maths, median r .21) has no record"}
+    - {observation: yin-2020/like-learning-maths-r-international-median, pooled: true}
   estimand:
     population_age: 'Grade 4, about age 10 (Garon-Carrier .22 [.17, .27]; TIMSS G4 median .21); Grade 2 .11 sets the floor;
       Lepper pools Grades 3-8 Full-text update (2026-11-06, Garon-Carrier et al. 2016, full text): grade 4 age M 10.14 (SD
@@ -7463,7 +7466,7 @@ entries:
       note: 'new target (D0045, issue #374): gaming as a share of time, the unit of its sources; G2_share counts attempts'
   wiki:
     - {observation: baker-2004/gaming-share-of-observations, pooled: true}
-    - {pending: ingest, note: "Ocumpaugh et al. 2013 Table 1 has no record"}
+    - {observation: ocumpaugh-2013/gaming-share-of-observations, pooled: true, note: "Table 1: 2 of 296 behaviour observations"}
   estimand:
     population_age: elementary maths classrooms (Ocumpaugh et al. 2013); middle school (Baker et al. 2004)
     unit: share of 20-s observation windows coded gaming
@@ -7659,7 +7662,7 @@ entries:
         1.5, the union with ordinary concept items (undergraduate peer instruction, Miller & Brownell 1975 conservation pairs),
         refused as a union across contexts.'
   wiki:
-    pending: ingest
+  - {observation: levin-1993, claim: confidence-adherence-response-type-by-problem, pooled: true, note: Table 4, p. 1580}
   estimand:
     population_age: grades 6-10, ages 11-9 to 15-10 (Israel)
     unit: ratio of groups settling right to groups settling wrong
