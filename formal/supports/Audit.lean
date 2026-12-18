@@ -559,3 +559,14 @@ import LearnerSimSpec
 #print axioms TargetFingerprints4.any_window_zero
 #print axioms TargetFingerprints4.dc4_equal
 #print axioms TargetFingerprints4.dc4_near_shift
+
+-- KTL bound certificate assurance
+#print axioms ClaimCertificates.weighted_rows
+#print axioms ClaimCertificates.lower_bound_sound
+#print axioms ClaimCertificates.sharp_if_attained
+#print axioms ClaimCertificates.margin_dot
+#print axioms ClaimCertificates.conditional_threshold_iff
+#print axioms ClaimCertificates.guarded_conditional_sound
+#print axioms ClaimCertificates.indicator_dot_mass
+#print axioms ClaimCertificates.guarded_precision_sound
+#print axioms ClaimCertificates.same_readout_row_span
