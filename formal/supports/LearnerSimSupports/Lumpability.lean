@@ -18,7 +18,7 @@ the same mass on every fiber. Nothing in the definitions is new; this file makes
 * `push_step`, `push_iter`: then the image of **every** law after any number of steps is the coarse chain run on the
   image of the law: `φ ∘ T = T' ∘ φ` on laws. This is the sense in which a lumped grain "evolves on its own".
 * `det_lumpable_iff`: for a deterministic transition `T`, strong lumpability is exactly the commutation
-  `φ x = φ y → φ (T x) = φ (T y)`, the condition the scope follow-on's toy counts.
+  `φ x = φ y → φ (T x) = φ (T y)`, "transition commutation".
 * `toy_claim_sufficient`, `toy_not_commuting`, `toy_ambiguous_card`: in that toy (two components with three levels and
   a composability bit; the integrated target needs both at the top and the bit), the grain "sum of levels plus the bit"
   keeps the target claim, does not commute with practising one component, and 10 of the 18 states lie in a fiber that
@@ -122,7 +122,7 @@ theorem det_lumpable_iff [DecidableEq S] (φ : S → U) (T : S → S) :
 
 end Kernel
 
-/-! ## The scope follow-on's toy: average plus schema -/
+/-! ## A two-component toy: average plus schema -/
 
 section Toy
 
@@ -158,7 +158,7 @@ def ambiguous (x : St) : Bool :=
     (avgSchema (practiseA x) ≠ avgSchema (practiseA y) ∨ avgSchema (practiseB x) ≠ avgSchema (practiseB y) ∨
       avgSchema (integrate x) ≠ avgSchema (integrate y)))
 
-/-- **10 of the 18 states** lie in a fiber that some action splits (the scope follow-on's count). -/
+/-- **10 of the 18 states** lie in a fiber that some action splits. -/
 theorem toy_ambiguous_card : (univ.filter fun x : St => ambiguous x = true).card = 10 := by decide
 
 end Toy
