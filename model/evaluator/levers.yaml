@@ -96,20 +96,31 @@ levers:
     where: "world.py refutation_lesson"
     worlds: [no_misconceptions]
   feedback.none:
-    status: hole
-    hole: {id: no-feedback-off, type: UNMAPPED LEVER, remedy_class: code fix, importance: 3,
-           remedy: "add a feedback switch to attempt (no correct_error, no feedback restudy) and calibrate it on a feedback-vs-none trial"}
-    where: "world.py attempt: no feedback argument (principles.yaml feedback-timing note, L1 row 42)"
+    status: maps
+    mechanisms: [misconceptions]
+    how: "attempt(feedback='none') and the fact engine's feedback off: a failed attempt teaches nothing (no FAIL_LEARN gain, no familiarity from the answer, no correct_error, no feedback restudy); a success is unchanged"
+    where: "world.py feedback_shows_answer, attempt(feedback=), fact_update_stability(feedback=); Pashler et al. 2005 Fig. 2"
+    worlds: [no_misconceptions]
+  feedback.kr:
+    status: maps
+    mechanisms: [misconceptions]
+    how: "knowledge of result (right or wrong only) runs as feedback.none: Pashler et al. (2005) found correct/incorrect no better than no feedback at one week (Fig. 2, p. 5)"
+    where: "world.py feedback_shows_answer"
+    worlds: [no_misconceptions]
   feedback.delayed:
     status: hole
     hole: {id: no-feedback-timing, type: UNMAPPED LEVER, remedy_class: study, importance: 2,
            remedy: "find open randomised data on immediate vs delayed feedback at ages 8-11, then add a timing lever to the feedback switch"}
     where: "no code"
   feedback.explanation:
-    status: hole
-    hole: {id: no-elaborated-feedback, type: UNMAPPED LEVER, remedy_class: study, importance: 2,
-           remedy: "separate correct-answer from elaborated feedback in the model only after a source gives their difference at this age"}
-    where: "world.py: feedback type is partial (principles.yaml feedback-type: representation partial)"
+    status: approximates
+    mechanisms: [misconceptions]
+    how: "attempt(feedback='elaborated'), run as correct-answer feedback: Butler, Godbole & Marsh (2013) Exp. 1 found no retention difference (.62 vs .66, t < 1, p. 292)"
+    approximation: "the transfer gain of explanation feedback (new inference questions .45 vs .30, Exp. 1, p. 292; .37 vs .27, Exp. 2, p. 294; undergraduates) has no channel, so elaborated equals correct answer in every output"
+    where: "world.py feedback_shows_answer"
+    worlds: [no_misconceptions]
+    hole: {id: no-elaborated-feedback, type: APPROXIMATED LEVER, remedy_class: study, importance: 2,
+           remedy: "a transfer channel for elaborated feedback sized on Butler et al. (2013) Exp. 1-2, then checked at ages 8-11 (no source at this age yet)"}
   social.leaderboard:
     status: approximates
     mechanisms: [peer-help-networks]
