@@ -219,6 +219,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_atl_growth.py
+      - name: "Composability (a learner's structure state for a skill family), off by default: its invariants as property tests (checks/test_composability.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_composability.py
       - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
         run: python3 checks/test_disc_v2_sealing.py
   contributor-checks:
