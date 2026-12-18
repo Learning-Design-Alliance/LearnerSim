@@ -297,27 +297,31 @@ def _d_by_freq(d, mc, at, eta, rd, cm, dm, cc, dc, n_min, calls):
     return d
 
 
-# ---------------------------------------------------------------- E3's calibration defaults (D0077)
-# calibrate's item rule and K16 loading fit by default (from the research study e3-pool-k16's reading, 17 Dec 2026: a
-# pre-registered development reading on XES3G5M's training learners): stage 3 pools every item toward its component
-# centre by empirical Bayes (item_pool ("eb", 1), the sparse-item-pooling rule, e3_core.fit_items_filter), and K16's
-# loadings are then fitted at TAU .15 with each item's b refitted jointly with them on every item with 30+ calibration
-# rows, b's prior centred on the pooled b (fit_loadings on the pooled stage 3; items under 30 rows keep their pooled
-# (a, b) and N1). On XES3G5M with the LLM graph prior at w .75 this beat the earlier default items by +.00312 nats per
-# EVAL answer (+.00240 pooling, +.00072 K16 on the pooled items); the e3-k16-bfix reading kept the joint b refit over
-# loadings-only K16 (+.00020). The graph prior stays the caller's input (graph=None by default).
-# The earlier calibration, which every result stored before this change used, stays reachable: item_pool="centre" (or
-# None) and loadings_tau=None, collected in E3_EARLIER. Where an option is not built (a grading likelihood skips stage
-# 3, so neither applies; K16 is not built with the gap term or item variances), the default resolves to off and
-# m.meta["calibrate_defaults"] says so; an explicit request there still raises (checks/test_e3_pool_k16p.py).
+# ---------------------------------------------------------------- E3's calibration defaults (D0077, D0078)
+# calibrate's item rule by default (from the research study e3-pool-k16's reading, 17 Dec 2026: a pre-registered
+# development reading on XES3G5M's training learners): stage 3 pools every item toward its component centre by empirical
+# Bayes (item_pool ("eb", 1), the sparse-item-pooling rule, e3_core.fit_items_filter). On XES3G5M with the LLM graph
+# prior at w .75 this beat the earlier default items by +.00240 nats per EVAL answer, and a replication on a second
+# corpus read pooling better overall again.
+# K16's loading fit is off by default (D0078). D0077 also made K16 at TAU .15, with each item's b refitted jointly with
+# the loadings on the pooled items (K16P), a default; the research programme's replication on two more corpora did not
+# support it (on one it read worse overall than pooling alone, on the other its floor failed and the reading was
+# withdrawn), so it is an option again: loadings_tau=E3_K16P_TAU, or E3_POOL_K16P for D0077's whole calibration, which
+# gives D0077's fit bit for bit. The graph prior stays the caller's input (graph=None by default).
+# The earlier calibration, which every result stored before D0077 used, stays reachable: item_pool="centre" (or None)
+# and loadings_tau=None, collected in E3_EARLIER. Where an option is not built (a grading likelihood skips stage 3), the
+# default resolves to off and m.meta["calibrate_defaults"] says so; an explicit request there still raises
+# (checks/test_e3_pool_k16p.py).
 E3_ITEM_POOL = ("eb", 1)        # calibrate(item_pool="default")
-E3_LOADINGS_TAU = 0.15          # calibrate(loadings_tau="default")
+E3_LOADINGS_TAU = None          # calibrate(loadings_tau="default"): K16 off (D0078)
+E3_K16P_TAU = 0.15              # K16's TAU in D0077's calibration (K16P), an option: loadings_tau=E3_K16P_TAU
 E3_EARLIER = {"item_pool": "centre", "loadings_tau": None}   # the calibration before D0077; stored results use it
+E3_POOL_K16P = {"item_pool": E3_ITEM_POOL, "loadings_tau": E3_K16P_TAU}   # D0077's defaults (pooling and K16P)
 
 
 def e3_defaults(item_pool, loadings_tau, lik=False, gap_term=None, item_unc=None) -> tuple:
-    """Resolve calibrate's item_pool and loadings_tau: "default" to E3_ITEM_POOL / E3_LOADINGS_TAU where built (off
-    otherwise), "centre" to None (the earlier rule). Returns (item_pool, loadings_tau, notes); notes lists each default
+    """Resolve calibrate's item_pool and loadings_tau: "default" to E3_ITEM_POOL / E3_LOADINGS_TAU (None, K16 off:
+    D0078) where built (off otherwise), "centre" to None (the earlier rule). Returns (item_pool, loadings_tau, notes); notes lists each default
     resolved to off, with why."""
     notes = []
     if isinstance(item_pool, str):
@@ -337,7 +341,7 @@ def e3_defaults(item_pool, loadings_tau, lik=False, gap_term=None, item_unc=None
         why = ("a grading likelihood" if lik else "the gap term" if gap_term is not None
                else "item variances (item_unc)" if item_unc is not None else None)
         loadings_tau = None if why else E3_LOADINGS_TAU
-        if why:
+        if why and E3_LOADINGS_TAU is not None:     # no note while the default is off itself (D0078)
             notes.append(f"loadings_tau off: K16 is not built with {why}")
     return item_pool, loadings_tau, notes
 
@@ -349,10 +353,11 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     """Fit items, the population prior and the rivals' parameters on the calibration cohort's answers. item_comp: the
     short items' component tag (-1 for a composite). The filter refit uses the same filter (decay_read) the claims
     will; E3 runs on its own engine ("own"). E1 and E2 use single-component answers.
-    The defaults (D0077; "E3's calibration defaults" above): item_pool "default" is E3_ITEM_POOL,
-    ("eb", 1), and loadings_tau "default" is E3_LOADINGS_TAU, .15, so calibrate fits K16's loadings with b refitted
-    on the pooled items. **E3_EARLIER (item_pool="centre", loadings_tau=None) is the calibration every result stored
-    before that change used, byte for byte.** A default not built with the other options resolves to off (e3_defaults;
+    The defaults (D0077, D0078; "E3's calibration defaults" above): item_pool "default" is E3_ITEM_POOL, ("eb", 1),
+    and loadings_tau "default" is E3_LOADINGS_TAU, None: K16 is off. D0077's K16P (K16 at TAU .15 with b refitted on
+    the pooled items) is loadings_tau=E3_K16P_TAU, and E3_POOL_K16P is D0077's whole calibration, bit for bit.
+    **E3_EARLIER (item_pool="centre", loadings_tau=None) is the calibration every result stored before D0077 used,
+    byte for byte.** A default not built with the other options resolves to off (e3_defaults;
     m.meta["calibrate_defaults"] records it).
     item_pool: "centre" (or None; the earlier default) sets an item with < 30 rows to its component centre in the
     stage-3 refit; ("eb", s) pools every item toward the centre by empirical Bayes instead (e3_core.fit_items_filter;
@@ -371,11 +376,11 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     gap_refit_ftol (g2: 1e-10) refits a gap pass that stopped ABNORMAL from its own start at that ftol (fit_gap).
     Two options, both off by default (None; off, calibrate is unchanged and m.meta gains neither key):
     graph ({"B": (K, R), "w"}, graph_prior) stores the graph prior in m.meta["graph"], so run_filter runs at rank
-    1 + R (stages 1-3 are E3's, as the research study calibrated them); loadings_tau (the default, .15, the adopted
-    XES3G5M estimator's since the e3-k16-port study's TAU extension; .25 before it; None for no K16) adds K16's loading
-    fit after stage 3 (fit_loadings, under the graph prior if set): b is refitted with the loadings, b's prior centred
-    on stage 3's b (the pooled b under item_pool), m.meta["loadings"] holds them and m.meta["loadings_fit"] the fit's
-    summary. Neither is built with a grading likelihood, the gap term or item variances.
+    1 + R (stages 1-3 are E3's, as the research study calibrated them); loadings_tau (default None, no K16 (D0078);
+    E3_K16P_TAU .15 is the XES3G5M estimator's since the e3-k16-port study's TAU extension, .25 before it) adds K16's
+    loading fit after stage 3 (fit_loadings, under the graph prior if set): b is refitted with the loadings, b's prior
+    centred on stage 3's b (the pooled b under item_pool), m.meta["loadings"] holds them and m.meta["loadings_fit"] the
+    fit's summary. Neither is built with a grading likelihood, the gap term or item variances.
     units (option, off by default: None leaves calibrate unchanged): E3's unit level in the flat form (unit_level's
     dict). The answers are re-tagged with their items' units (units_obs) and every stage runs at unit grain: item_comp
     and K are replaced by the units' (units_item_comp, units["K"]); m.meta["unit_level"] records the units. Filter the
