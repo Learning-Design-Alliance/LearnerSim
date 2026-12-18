@@ -59,6 +59,8 @@ import LearnerSimSpec
 #print axioms MultipleClaims.union_bound_attained
 #print axioms MultipleClaims.independent_all_true
 #print axioms MultipleClaims.positive_dependence_beats_independence
+#print axioms MultipleClaims.all_true_le
+#print axioms MultipleClaims.four_claims_frechet
 #print axioms MasteryClaimTransfer.sum_count_filter
 #print axioms MasteryClaimTransfer.mass_sim_filter
 #print axioms MasteryClaimTransfer.claimed_inter_true
@@ -697,3 +699,16 @@ import LearnerSimSpec
 #print axioms ProjectionBound.sharp_inJoin
 #print axioms ProjectionBound.sharp_cost
 #print axioms ProjectionBound.full_cost
+#print axioms RouteProvenance.indep_sub_obs
+#print axioms RouteProvenance.indep_bounds
+#print axioms RouteProvenance.indep_lower_attained
+#print axioms RouteProvenance.indep_upper_attained
+#print axioms RouteProvenance.example_nine_tenths
+#print axioms RouteProvenance.correct_route_bounds
+#print axioms RouteProvenance.correct_route_cannot_do
+#print axioms RouteProvenance.indep_of_route
+#print axioms RouteProvenance.zpd_bounds
+#print axioms RouteProvenance.zpd_monotone
+#print axioms RouteProvenance.zpd_lower_attained
+#print axioms RouteProvenance.zpd_upper_attained
+#print axioms RouteProvenance.example_zpd
