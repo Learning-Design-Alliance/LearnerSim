@@ -29,3 +29,4 @@ import LearnerSimSupports.ObservationTies
 import LearnerSimSupports.MergeExactness
 import LearnerSimSupports.ProjectionBound
 import LearnerSimSupports.RouteProvenance
+import LearnerSimSupports.Lumpability

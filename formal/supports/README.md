@@ -1115,14 +1115,41 @@ unaided), both potential outcomes for one task; `zpdShare` is the share that suc
 target competence), that a scaffold is monotone, or that success with a scaffold causes later independent success
 (that needs randomised scaffold offers with a delayed unaided probe). Nothing here supports an inference of misconduct.
 
+## 29. Coarse grains: claim sufficiency and lumpability — `Lumpability.lean`
+
+**Setting.** A coarse grain is a map `φ` from fine learner states to coarse ones; a kernel `P` on the fine states is a
+transition under one action. `blockMass φ P x u` is the mass row `x` puts on the fiber of `u`. `φ` is **strongly
+(ordinarily) lumpable** for `P` when states in one fiber put equal mass on every fiber (Kemeny & Snell, *Finite Markov
+chains*, 1960, ch. 6). `stepLaw`, `push` and `coarseStep` step a law, take its image, and step a coarse law.
+
+**Statement.**
+- Lumpable exactly when the fiber masses factor through `φ`: `blockMass φ P x v = Q (φ x) v` for some coarse kernel
+  `Q` (`exists_coarse_kernel`, `lumpable_of_coarse_kernel`).
+- Then for **every** initial law and every horizon, the image of `n` fine steps is `n` coarse steps of the image
+  (`push_step`, `push_iter`): the grain evolves as a Markov chain of its own.
+- For a deterministic transition `T`, lumpable exactly when `φ x = φ y → φ (T x) = φ (T y)` (`det_lumpable_iff`,
+  `det_blockMass`).
+- In a toy with two components at levels {0, 1, 2} and a composability bit (practise either component; integration
+  turns the bit on once both are at least 1; the target needs both at 2 and the bit), the grain "sum of levels plus the
+  bit" keeps the target (`toy_claim_sufficient`), does not commute with practising one component ((0, 2, 0) and
+  (2, 0, 0): `toy_not_commuting`), and 10 of the 18 states lie in a fiber some action splits (`toy_ambiguous_card`).
+- With the gain `a (1 − l/T)` and no coupling, the chance that a random component of a skill rises is
+  `a (card − S/T)` over the card, a function of the skill's total `S` alone (`uncoupled_rise`), so the skill average is
+  lumpable for single practice. With coupling `c ≥ 0` in the limit (`2 + c l'`), the states (1, 1) and (2, 0) of one
+  total agree only at `c = 0` (`coupled_rise_eq_iff`, `a > 0`).
+
+**Does not establish** weak lumpability (Markov from some initial laws only), that a grain is lumpable for any action
+menu other than the one checked, anything about the simulator's continuous state beyond the discretised toy, or that a
+lumpable grain is the coarsest one.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the thirty-one files above |
+| `LearnerSimSupports/*.lean` | the thirty-two files above |
 | `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
 | `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21); `arm_check.py`, `ld_gain_check.py` (§23); `sc_value_goal_run.py SPEC SEED [N]` (§24); `attribution_run.py`, `population_run.py` (`SPEC SEED N OUTDIR`, `summary OUTDIR`; §25) |
 | `tests/` | Hypothesis and code tests: `test_open_proofs_*.py` and `z3_constant_ranges.py` (§22), `test_fingerprints5.py` (§25), `test_fingerprints6.py` (§26) |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 520 theorems and the spec's 90, and its checker (the base project's, reading this `Audit.lean`) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over every theorem of both libraries (716 on 18 Dec 2026), and its checker (the base project's, reading this `Audit.lean`) |
 | `LearnerSimSpec.lean`, `LearnerSimSpec/*.lean`, `LearnerSimSpec/SPEC.json`, `LearnerSimSpec/README.md` | the spec of the code at version 1.1.0: five files, the manifest the drift guard reads (`tools/check_spec_drift.py`), and what it covers |
