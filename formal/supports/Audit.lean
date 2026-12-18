@@ -712,3 +712,14 @@ import LearnerSimSpec
 #print axioms RouteProvenance.zpd_lower_attained
 #print axioms RouteProvenance.zpd_upper_attained
 #print axioms RouteProvenance.example_zpd
+#print axioms Lumpability.lumpable_of_coarse_kernel
+#print axioms Lumpability.exists_coarse_kernel
+#print axioms Lumpability.push_step
+#print axioms Lumpability.push_iter
+#print axioms Lumpability.det_blockMass
+#print axioms Lumpability.det_lumpable_iff
+#print axioms Lumpability.toy_claim_sufficient
+#print axioms Lumpability.toy_not_commuting
+#print axioms Lumpability.toy_ambiguous_card
+#print axioms Lumpability.uncoupled_rise
+#print axioms Lumpability.coupled_rise_eq_iff
