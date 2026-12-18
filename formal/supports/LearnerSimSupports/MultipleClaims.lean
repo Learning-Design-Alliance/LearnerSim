@@ -17,6 +17,10 @@ each true on an event `E i` of probability at least `τ`:
   all are true with probability `∏ P(E i) ≥ τ ^ k` (`independent_all_true`).
 * **Positive dependence.** Two claims true on the same event of probability 1/2 are both true with
   probability `1/2 > (1/2)^2` (`positive_dependence_beats_independence`).
+* **The joint claim from its marginals** (`all_true_le`, `four_claims_frechet`). All claims are true with
+  probability at most the smallest marginal, so with four claims at `9/10` the joint claim is identified only
+  to `[3/5, 9/10]`, and both ends are attained (failures disjoint; claims nested). A joint claim needs a
+  joint law or an assumption; its marginals do not entail it above `1 − k (1 − τ)`.
 -/
 
 namespace MultipleClaims
@@ -140,5 +144,55 @@ theorem positive_dependence_beats_independence :
     ext ω; rw [mem_allTrue]; fin_cases ω <;> simp [depE]
   refine ⟨fun i => by simp [prob, depE, depμ], ?_, by norm_num⟩
   rw [hall]; simp [prob, depμ]
+
+/-! ## The joint claim lies below every marginal -/
+
+section Upper
+
+variable {Ω ι : Type*} [Fintype Ω]
+
+/-- All claims in `s` are true with probability at most that of any one of them. -/
+theorem all_true_le (μ : Ω → ℝ) (hμ : ∀ ω, 0 ≤ μ ω) (s : Finset ι) (E : ι → Finset Ω) {i : ι}
+    (hi : i ∈ s) : prob μ (allTrue s E) ≤ prob μ (E i) := by
+  classical
+  unfold prob
+  apply Finset.sum_le_sum_of_subset_of_nonneg
+  · intro ω hω; exact mem_allTrue.1 hω i hi
+  · intro ω _ _; exact hμ ω
+
+end Upper
+
+/-! ## Four claims at 9/10: the joint claim is identified only to [3/5, 9/10] -/
+
+/-- Ten outcomes of probability 1/10. -/
+noncomputable def tenμ : Fin 10 → ℝ := fun _ => 1/10
+/-- Claim `i` fails on outcome `i` only: disjoint failures. -/
+def disjE : Fin 4 → Finset (Fin 10) := fun i => univ.erase (Fin.castLE (by norm_num) i)
+/-- Every claim fails on outcome 0 and nowhere else: nested (here, equal) events. -/
+def nestE : Fin 4 → Finset (Fin 10) := fun _ => univ.erase 0
+
+/-- **Four claims at 9/10.** For any law and any four events each of probability at least `9/10`, all four
+hold with probability in `[3/5, 9/10]` (the lower end needs each at least 9/10, the upper end each at most
+9/10); disjoint failures attain `3/5` and nested ones `9/10`. -/
+theorem four_claims_frechet {Ω : Type*} [Fintype Ω] :
+    (∀ (μ : Ω → ℝ), (∀ ω, 0 ≤ μ ω) → ∑ ω, μ ω = 1 → ∀ E : Fin 4 → Finset Ω,
+      (∀ i, prob μ (E i) = 9/10) →
+      3/5 ≤ prob μ (allTrue univ E) ∧ prob μ (allTrue univ E) ≤ 9/10) ∧
+    (∀ i, prob tenμ (disjE i) = 9/10) ∧ prob tenμ (allTrue univ disjE) = 3/5 ∧
+    (∀ i, prob tenμ (nestE i) = 9/10) ∧ prob tenμ (allTrue univ nestE) = 9/10 := by
+  classical
+  refine ⟨fun μ hμ htot E hE => ⟨?_, ?_⟩, ?_, ?_, ?_, ?_⟩
+  · have := all_true_union_bound μ hμ htot univ E (9/10) (fun i _ => (hE i).ge)
+    simp at this; linarith
+  · exact (all_true_le μ hμ univ E (mem_univ 0)).trans (hE 0).le
+  · intro i
+    fin_cases i <;> simp [prob, disjE, tenμ, Finset.sum_const, Finset.card_erase_of_mem] <;> norm_num
+  · have h : allTrue (univ : Finset (Fin 4)) disjE = {4, 5, 6, 7, 8, 9} := by
+      ext ω; rw [mem_allTrue]; revert ω; decide
+    rw [h]; simp [prob, tenμ]; norm_num
+  · intro i; simp [prob, nestE, tenμ, Finset.card_erase_of_mem]; norm_num
+  · have h : allTrue (univ : Finset (Fin 4)) nestE = univ.erase 0 := by
+      ext ω; rw [mem_allTrue]; simp [nestE]
+    rw [h]; simp [prob, tenμ, Finset.card_erase_of_mem]; norm_num
 
 end MultipleClaims

@@ -196,6 +196,11 @@ with probability at least τ.
   alone, all are true with probability `∏ P(E i) ≥ τ^k` (`independent_all_true`).
 - Positive dependence: two claims true on the same event of probability ½ are both true with probability ½,
   more than the ¼ of independent claims (`positive_dependence_beats_independence`).
+- Upper bound: all claims are true with probability at most that of any one (`all_true_le`).
+- The joint claim from its marginals: for any law and four events each of probability 9/10, all four hold with
+  probability in [3/5, 9/10]; disjoint failures attain 3/5 and nested events 9/10 (`four_claims_frechet`). A claim
+  that a learner succeeds in several scope cells together (contexts, delays) is therefore not entailed by per-cell
+  rates above `1 − k(1 − τ)`: it needs a joint reading or an assumption.
 
 **Does not establish** the dependence structure of any real credential's claims, or that the claims' events
 are as stated; independence is modelled only as a product space, and positive dependence only by one example.
@@ -1085,12 +1090,37 @@ the `k`-ary projections, the goal costs `n − k + 1` from the empty state, and 
 fixed-design arm count for certifying a shortest curriculum, or anything about stochastic gates, repeated offers or
 noisy projections.
 
+## 28. The route of a correct answer, and success with a scaffold but not without — `RouteProvenance.lean`
+
+**Setting.** An attempt is answered independently or through an external route (a supplied, copied or tool-generated
+answer, a guess, help that gives the answer). `RouteLaw` is a law on (route, scored outcome, independent potential
+outcome `Y_I`) with `Y = Y_I` on the independent route; `obs` is the scored success rate, `ext` the external share,
+`indep` the independent success rate `P(Y_I = 1)`. `PairLaw` is a law on (success with a defined scaffold, success
+unaided), both potential outcomes for one task; `zpdShare` is the share that succeeds with the scaffold and not without.
+
+**Statement.**
+- Whatever the dependence between route and `Y_I`, `obs − ext ≤ indep ≤ obs + ext` (`indep_bounds`), and both ends
+  are attained when `ext ≤ obs` and `obs + ext ≤ 1` (`indep_lower_attained`, `indep_upper_attained`): at 9/10
+  observed and a 1/10 external share, independent success is in [4/5, 1] (`example_nine_tenths`).
+- A route whose answers are scored correct (a lucky guess): `obs − ext ≤ indep ≤ obs` (`correct_route_bounds`); the
+  reading "a learner on that route could not have done the task" is exactly the lower end (`correct_route_cannot_do`).
+- If `Y_I` has the same rate on both routes, independent success is the independent route's success rate
+  (`indep_of_route`).
+- `max(0, s − u) ≤ zpdShare ≤ min(s, 1 − u)` from the two marginals (`zpd_bounds`), both ends attained
+  (`zpd_lower_attained`, `zpd_upper_attained`; at s = 9/10, u = 3/5: [3/10, 2/5], `example_zpd`), and
+  `zpdShare = s − u` when nobody succeeds unaided and fails with the scaffold (`zpd_monotone`).
+
+**Does not establish** that any corpus has a known external share, which routes count as external for a given claim
+(set by the claim's attribution: accessibility support is not solution assistance, and AI collaboration can be the
+target competence), that a scaffold is monotone, or that success with a scaffold causes later independent success
+(that needs randomised scaffold offers with a delayed unaided probe). Nothing here supports an inference of misconduct.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the thirty files above |
+| `LearnerSimSupports/*.lean` | the thirty-one files above |
 | `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
 | `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21); `arm_check.py`, `ld_gain_check.py` (§23); `sc_value_goal_run.py SPEC SEED [N]` (§24); `attribution_run.py`, `population_run.py` (`SPEC SEED N OUTDIR`, `summary OUTDIR`; §25) |
 | `tests/` | Hypothesis and code tests: `test_open_proofs_*.py` and `z3_constant_ranges.py` (§22), `test_fingerprints5.py` (§25), `test_fingerprints6.py` (§26) |
