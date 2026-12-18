@@ -31,6 +31,7 @@ functions:
   comp: infra:curriculum
   composite_item: infra:items
   correct_error: misconceptions
+  feedback_shows_answer: item-memory
   day_end: memory-forgetting
   day_start: memory-forgetting
   decay_to: memory-forgetting
@@ -2781,6 +2782,10 @@ constants:
     owner: item-memory
     read_in:
     - update_stability
+  FEEDBACK_TYPES:
+    owner: item-memory
+    read_in:
+    - feedback_shows_answer
   USE_KNOWN:
     owner: known-state
     read_in:
