@@ -65,8 +65,8 @@ Changes merged since 1.1.1 that had no line below when the release was cut (adde
   projection bound); `RouteProvenance.lean` and the attained upper Frechet bound in `MultipleClaims.lean` (section 28 and
   section 8: sharp bounds on unaided success when some correct answers came by another route, and the joint claim a set
   of marginal claims entails); and `Lumpability.lean` (section 29: claim sufficiency and strong lumpability of coarse
-  grains). Brought onto the release branch by cherry-picking the four `formal/`-only commits from `dev` (1bf69c3,
-  723a44c, 63083e0, 386d610); the code outside `formal/` is byte-identical to 254685d.
+  grains). Brought onto the release branch by cherry-picking the `formal/`-only commits of #548, #549 and #550 from `dev`;
+  every file outside `formal/` except this changelog is byte-identical to the release branch before it.
 
 - **Wiki references: pooled sources linked** (D0028 form; no model output, band or target moves). The pending `wiki:` references for sources that now have learning-wiki observation records point at them: Shavelson 1993 and St. Hilaire 2024 (`derived_in`), Levin 1993, Wu 2021, Custers 2010, Pyc 2009 exp 2, Loibl 2017, Sabella 1999, Zhang 2019, Heathcote 2000, van der Maas 2006, Ocumpaugh 2013, Steinle & Stacey 2003, Kalyuga 2003, Putwain 2019 Table 3 and TIMSS 2019 Grade 4 (Yin & Fishbein 2020), as pooled references; Snell 2007 Fig. 2 ages 9, 10, 12 and 13 as figure references that match. Three entries' citations gain the DOI or author-year their record is matched on (Levin 1993, Ocumpaugh 2013, Yin & Fishbein 2020). `tools/check_wiki_refs.py` accepts a pooled or figure reference to a record with no study DOI when the entry's source text names the record's first author and year (three new cases in `checks/test_check_wiki_refs.py`). Of the references in list form, one pending remains: TIMSS 2015/2011 Grade 4 in V8E2_r_sc_pre, whose entry names no table or value.
 
