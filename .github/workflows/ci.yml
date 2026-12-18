@@ -131,6 +131,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_graph_prior.py
+      - name: "E3's calibration defaults, EB item pooling and K16 at TAU .15 on the pooled items: the EB widths bounded, no-row items at their centre, s -> 0 the centre and s -> inf the unpooled fit; the default is K16 on the pooled stage 3; E3_EARLIER keeps the earlier rule (checks/test_e3_pool_k16p.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_pool_k16p.py
       - name: "E3's unit level, flat form, an option off by default: off unchanged, one unit per module is the module model (checks/test_e3_unit_level.py)"
         env:
           OMP_NUM_THREADS: "1"

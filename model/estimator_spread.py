@@ -97,7 +97,7 @@ def fit(fold):
     rws = np.flatnonzero(te)
     t0 = time.time()
     m = ES.calibrate(ob.subset(~te), item_comp, item_mc, K, log=lambda *a: None, item_pool=PF.ITEM_POOL,
-                     gap_term=RF.GAP_FORM, **PF.CAL_KW)
+                     loadings_tau=None, gap_term=RF.GAP_FORM, **PF.CAL_KW)
     t_cal = time.time() - t0
     at = ES.Att(ob.subset(te))
     assert np.array_equal(at.ob.t, df.t.values[rws]) and np.array_equal(at.ob.l, users[rws])

@@ -563,7 +563,7 @@ def readout_e3f(root, spec, seed, params):
     item_mc = w.item_mc & (item_comp >= 0)
     ob = E.observe(lg, E.item_components(item_comp, comp_items), item_mc, lambda d_: int(cal_days[d_]), composites=False)
     cal, te = ob.subset(ob.l < n // 2), ob.subset(ob.l >= n // 2)
-    m = E.calibrate(cal, item_comp, item_mc, W.K, log=lambda *a_: None)
+    m = E.calibrate(cal, item_comp, item_mc, W.K, log=lambda *a_: None, **E.E3_EARLIER)
     at, atc = E.Att(te), E.Att(cal)
     ref = E.run_filter(at, m, adf=True)
     base = filter_x(E, at, m)

@@ -297,14 +297,64 @@ def _d_by_freq(d, mc, at, eta, rd, cm, dm, cc, dc, n_min, calls):
     return d
 
 
+# ---------------------------------------------------------------- E3's calibration defaults (D0077)
+# calibrate's item rule and K16 loading fit by default (from the research study e3-pool-k16's reading, 17 Dec 2026: a
+# pre-registered development reading on XES3G5M's training learners): stage 3 pools every item toward its component
+# centre by empirical Bayes (item_pool ("eb", 1), the sparse-item-pooling rule, e3_core.fit_items_filter), and K16's
+# loadings are then fitted at TAU .15 with each item's b refitted jointly with them on every item with 30+ calibration
+# rows, b's prior centred on the pooled b (fit_loadings on the pooled stage 3; items under 30 rows keep their pooled
+# (a, b) and N1). On XES3G5M with the LLM graph prior at w .75 this beat the earlier default items by +.00312 nats per
+# EVAL answer (+.00240 pooling, +.00072 K16 on the pooled items); the e3-k16-bfix reading kept the joint b refit over
+# loadings-only K16 (+.00020). The graph prior stays the caller's input (graph=None by default).
+# The earlier calibration, which every result stored before this change used, stays reachable: item_pool="centre" (or
+# None) and loadings_tau=None, collected in E3_EARLIER. Where an option is not built (a grading likelihood skips stage
+# 3, so neither applies; K16 is not built with the gap term or item variances), the default resolves to off and
+# m.meta["calibrate_defaults"] says so; an explicit request there still raises (checks/test_e3_pool_k16p.py).
+E3_ITEM_POOL = ("eb", 1)        # calibrate(item_pool="default")
+E3_LOADINGS_TAU = 0.15          # calibrate(loadings_tau="default")
+E3_EARLIER = {"item_pool": "centre", "loadings_tau": None}   # the calibration before D0077; stored results use it
+
+
+def e3_defaults(item_pool, loadings_tau, lik=False, gap_term=None, item_unc=None) -> tuple:
+    """Resolve calibrate's item_pool and loadings_tau: "default" to E3_ITEM_POOL / E3_LOADINGS_TAU where built (off
+    otherwise), "centre" to None (the earlier rule). Returns (item_pool, loadings_tau, notes); notes lists each default
+    resolved to off, with why."""
+    notes = []
+    if isinstance(item_pool, str):
+        if item_pool == "default":
+            item_pool = None if lik else E3_ITEM_POOL
+            if lik:
+                notes.append("item_pool off: a grading likelihood skips the stage-3 refit")
+        elif item_pool == "centre":
+            item_pool = None
+        else:
+            raise ValueError(f"item_pool {item_pool!r}: 'default', 'centre', None or ('eb', s)")
+    elif item_pool is not None and not (len(item_pool) == 2 and item_pool[0] == "eb" and float(item_pool[1]) > 0):
+        raise ValueError(f"item_pool {item_pool!r}: 'default', 'centre', None or ('eb', s), s > 0")
+    if isinstance(loadings_tau, str):
+        if loadings_tau != "default":
+            raise ValueError(f"loadings_tau {loadings_tau!r}: 'default', None or a number")
+        why = ("a grading likelihood" if lik else "the gap term" if gap_term is not None
+               else "item variances (item_unc)" if item_unc is not None else None)
+        loadings_tau = None if why else E3_LOADINGS_TAU
+        if why:
+            notes.append(f"loadings_tau off: K16 is not built with {why}")
+    return item_pool, loadings_tau, notes
+
+
 def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=print, refit_passes=2,
               decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
-              item_pool=None, item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
-              gap_refit_ftol=None, graph=None, loadings_tau=None, units=None) -> Model:
+              item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
+              gap_refit_ftol=None, graph=None, loadings_tau="default", units=None) -> Model:
     """Fit items, the population prior and the rivals' parameters on the calibration cohort's answers. item_comp: the
     short items' component tag (-1 for a composite). The filter refit uses the same filter (decay_read) the claims
     will; E3 runs on its own engine ("own"). E1 and E2 use single-component answers.
-    item_pool: None (the default, every stored result) sets an item with < 30 rows to its component centre in the
+    The defaults (D0077; "E3's calibration defaults" above): item_pool "default" is E3_ITEM_POOL,
+    ("eb", 1), and loadings_tau "default" is E3_LOADINGS_TAU, .15, so calibrate fits K16's loadings with b refitted
+    on the pooled items. **E3_EARLIER (item_pool="centre", loadings_tau=None) is the calibration every result stored
+    before that change used, byte for byte.** A default not built with the other options resolves to off (e3_defaults;
+    m.meta["calibrate_defaults"] records it).
+    item_pool: "centre" (or None; the earlier default) sets an item with < 30 rows to its component centre in the
     stage-3 refit; ("eb", s) pools every item toward the centre by empirical Bayes instead (e3_core.fit_items_filter;
     the sparse-item-pooling study). Stages 1-2 are the same either way.
     item_unc: None (the default) predicts with the item's posterior mode. "ab" (or "b") requires item_pool and keeps
@@ -321,10 +371,11 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     gap_refit_ftol (g2: 1e-10) refits a gap pass that stopped ABNORMAL from its own start at that ftol (fit_gap).
     Two options, both off by default (None; off, calibrate is unchanged and m.meta gains neither key):
     graph ({"B": (K, R), "w"}, graph_prior) stores the graph prior in m.meta["graph"], so run_filter runs at rank
-    1 + R (stages 1-3 are E3's, as the research study calibrated them); loadings_tau (the adopted XES3G5M estimator:
-    .25) adds K16's loading fit after stage 3 (fit_loadings, under the graph prior if set): b is refitted with the
-    loadings, m.meta["loadings"] holds them and m.meta["loadings_fit"] the fit's summary. Neither is built with a
-    grading likelihood, the gap term or item variances.
+    1 + R (stages 1-3 are E3's, as the research study calibrated them); loadings_tau (the default, .15, the adopted
+    XES3G5M estimator's since the e3-k16-port study's TAU extension; .25 before it; None for no K16) adds K16's loading
+    fit after stage 3 (fit_loadings, under the graph prior if set): b is refitted with the loadings, b's prior centred
+    on stage 3's b (the pooled b under item_pool), m.meta["loadings"] holds them and m.meta["loadings_fit"] the fit's
+    summary. Neither is built with a grading likelihood, the gap term or item variances.
     units (option, off by default: None leaves calibrate unchanged): E3's unit level in the flat form (unit_level's
     dict). The answers are re-tagged with their items' units (units_obs) and every stage runs at unit grain: item_comp
     and K are replaced by the units' (units_item_comp, units["K"]); m.meta["unit_level"] records the units. Filter the
@@ -337,6 +388,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
         raise ValueError("item calibration with row 424's grading weight on is not supported; clear "
                          "e3_core.set_grading() first (a grading likelihood, set_grading_lik, is supported)")
     lik = GS.GRADE_LIK != "off"
+    item_pool, loadings_tau, default_notes = e3_defaults(item_pool, loadings_tau, lik, gap_term, item_unc)
     if lik and (gap_term is not None or item_pool is not None or mc_floor is not None or d_freq_n is not None):
         raise ValueError("under a grading likelihood, calibrate supports the plain stages only (no gap_term, "
                          "item_pool, mc_floor or d_freq_n)")
@@ -416,6 +468,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     assert gap_term in (None, "step+dose", "step+dose@all"), gap_term
     gap_theta, gap_fits = (None, None) if gap_term is None else (np.zeros(GAP_NP), [])
     var_carry = None                                        # item_unc "marginal": covariances across refit passes
+    pool_fit = {}                                           # item_pool's widths (none fitted without a refit pass)
     if lik and refit_passes:
         # stage 3 refits items on a probit-integrated Bernoulli; under a grading likelihood the stage-1 items stand
         log(f"  filter refit skipped under the {GS.GRADE_LIK} likelihood: items from stage 1")
@@ -474,6 +527,8 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
                     "ref_cr_only": bool(ref_cr_only)})
     if item_pool is not None:
         m.meta["item_pool"] = {"rule": item_pool[0], "s": float(item_pool[1]), **pool_fit}
+    if default_notes:      # a default resolved to off (absent otherwise, so E3_EARLIER's meta is the earlier one)
+        m.meta["calibrate_defaults"] = default_notes
     if d_freq_n is not None or gap_dose_free or gap_refit_ftol is not None:     # Amendment 12; absent when all off
         m.meta["e3_a12"] = {"d_freq_n": d_freq_n, "gap_dose_free": bool(gap_dose_free), "gap_refit_ftol": gap_refit_ftol,
                             "d_by_freq": d_freq_calls}

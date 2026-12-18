@@ -492,7 +492,7 @@ def run_e3(df, y, fold, variant, arms):
     ob = obs_from(df, y)
     t0 = time.time()
     m = ES.calibrate(ob.subset(~te), item_comp, item_mc, K, log=log, decay_read=True, engine="own",
-                     first_encounter=3, ref_cr_only=True)
+                     first_encounter=3, ref_cr_only=True, **ES.E3_EARLIER)
     t_cal = time.time() - t0
     rws = np.flatnonzero(te)
     at = ES.Att(ob.subset(te))

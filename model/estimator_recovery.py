@@ -346,7 +346,7 @@ def run_est(seed, obs, variant, probe=None):
     del ob
     model = E.calibrate(cal_ob, C["item_comp"], C["item_mc"], C["K"], log=log,
                         decay_read=V["decay_read"], engine=V["engine"], first_encounter=V.get("first_encounter", 0),
-                        mc_floor=V.get("mc_floor"), ref_cr_only=V.get("ref_cr_only", False))
+                        mc_floor=V.get("mc_floor"), ref_cr_only=V.get("ref_cr_only", False), **E.E3_EARLIER)
     del cal_ob
     import gc
     gc.collect()
@@ -387,7 +387,8 @@ def run_ccheck(seed, obs):
     del C["log"]
     ev_ob, cal_ob = ob.subset(ob.l >= N_CAL), ob.subset(ob.l < N_CAL)
     del ob
-    model = E.calibrate(cal_ob, C["item_comp"], C["item_mc"], C["K"], log=log, decay_read=True, engine="own")
+    model = E.calibrate(cal_ob, C["item_comp"], C["item_mc"], C["K"], log=log, decay_read=True, engine="own",
+                        **E.E3_EARLIER)
     del cal_ob
     cut = C["cut"]
     out = {}
@@ -438,7 +439,7 @@ def run_oracle(seed, obs=0, probe="alloffB"):
     cal = C["cal"]
     C["item_mc"] = C["item_mc"] & (C["item_comp"] >= 0)
     ob = E.observe(C["log"], C["item_comps"], C["item_mc"], lambda d_: int(cal[d_]), composites=V["composites"])
-    kw = dict(decay_read=V["decay_read"], engine=V["engine"], ref_cr_only=True)
+    kw = dict(decay_read=V["decay_read"], engine=V["engine"], ref_cr_only=True, **E.E3_EARLIER)
     m_cal = E.calibrate(ob.subset(ob.l < N_CAL), C["item_comp"], C["item_mc"], C["K"], log=log, **kw)
     w1_ob, w1_snap = C["w1"]
     m_own = E.calibrate(w1_ob, C["item_comp"], C["item_mc"], C["K"], log=log, **kw)
@@ -464,7 +465,7 @@ def run_anchored(seed, obs=0, probe="alloffB"):
     C["item_mc"] = C["item_mc"] & (C["item_comp"] >= 0)
     ob = E.observe(C["log"], C["item_comps"], C["item_mc"], lambda d_: int(cal[d_]), composites=V["composites"])
     m = E.calibrate(ob.subset(ob.l < N_CAL), C["item_comp"], C["item_mc"], C["K"], log=log,
-                    decay_read=V["decay_read"], engine=V["engine"], ref_cr_only=True)
+                    decay_read=V["decay_read"], engine=V["engine"], ref_cr_only=True, **E.E3_EARLIER)
     w1_ob, w1_snap = C["w1"]
     at = E.Att(w1_ob)
     item_comp, K = C["item_comp"], C["K"]
@@ -538,7 +539,7 @@ def run_partj(seed, obs):
         C["_cal_items"] = np.asarray(cal_ob.i, np.int64)
     model = E.calibrate(cal_ob, C["item_comp"], C["item_mc"], C["K"], log=log, decay_read=V["decay_read"],
                         engine=V["engine"], first_encounter=V["first_encounter"], mc_floor=None,
-                        ref_cr_only=V["ref_cr_only"], **_flown_kw())
+                        ref_cr_only=V["ref_cr_only"], **{**E.E3_EARLIER, **_flown_kw()})
     del cal_ob
     cut = C["cut"]
     m_off = dataclasses.replace(model, beta=0.0)

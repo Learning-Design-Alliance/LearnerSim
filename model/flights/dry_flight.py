@@ -182,7 +182,7 @@ def job_est(variant, fold):
     te = np.isin(df.user_id.values, test_users)
     t0 = time.time()
     m = ES.calibrate(obs_of(df, np.flatnonzero(~te)), item_comp, item_mc, K, log=log, decay_read=True, engine="own",
-                     first_encounter=3, ref_cr_only=True)
+                     first_encounter=3, ref_cr_only=True, **ES.E3_EARLIER)
     t_cal = time.time() - t0
     rows = np.flatnonzero(te)
     at = ES.Att(obs_of(df, rows))

@@ -75,7 +75,7 @@ def world(seed, K=3, I=12, NL=40, multi=True, split=None):
 
 def cal(ob, item_comp, K, I, **kw):
     E.set_forgetting(None)
-    return E.calibrate(ob, item_comp, np.zeros(I, bool), K, log=Q, **kw)
+    return E.calibrate(ob, item_comp, np.zeros(I, bool), K, log=Q, **{**E.E3_EARLIER, **kw})
 
 
 def test_off():
