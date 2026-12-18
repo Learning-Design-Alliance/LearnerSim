@@ -3139,7 +3139,7 @@ class StateEstimator(unittest.TestCase):
         for q, w in zip(r0, r1):
             self.assertEqual(np.asarray(q).tobytes(), np.asarray(w).tobytes())
         with self.assertRaises(AssertionError):
-            E.calibrate(None, None, None, 1, item_unc="marginal")
+            E.calibrate(None, None, None, 1, item_pool=None, item_unc="marginal")   # no pool: refused
 
         def widened(a, b, post):
             mu = m - b[it]
