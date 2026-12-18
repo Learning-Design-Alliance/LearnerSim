@@ -29,12 +29,12 @@ shows that LearnerSim's code, a fitted model or a real population meets its hypo
     lake env lean -DwarningAsError=true Audit.lean > axioms.txt
     python3 check_axioms.py axioms.txt                       # fails on a missing report or a non-standard axiom
 
-CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 461 theorems are fully proved (no
+CI runs both in the `supports` job of `.github/workflows/formal.yml`. All 520 theorems are fully proved (no
 `sorry`) and depend on Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 The package also builds `LearnerSimSpec`, the spec of the simulator's code at version 1.1.0 (its definitions name
 the code they specify and are tied to it by hash and by property tests; `LearnerSimSpec/README.md`). `Audit.lean`
-audits its 93 theorems too, 554 in all.
+audits its 93 theorems too, 613 in all.
 
 ## 1. The domain curve is strictly increasing (backs P2: a strictly increasing curve makes the domain event a latent cut) — `DomainMonotone.lean`
 
@@ -1015,14 +1015,84 @@ REFUTE_DISC`, and on trap items a pass of the misconception at `MIS_PASS_DISC` (
 With the three at 0 nothing changes, so the discussion and control classes are one untreated world and the statistic is
 a difference between randomly assigned classes.
 
+## 27. Observation ties for knowledge structures: design support, gate arity, stores, rates, self-selection, covariance, merges and projections — `ObservationTies.lean`, `MergeExactness.lean`, `ProjectionBound.lean`
+
+Each result says whether a channel under a design can separate two structures, or what a coarser description of a
+structure costs. They are statements about the small generic models defined in each file; every numeric witness is
+synthetic, and none says that a real design, corpus or fitted model meets the hypotheses.
+
+**Design support** (`ObservationTies.pathProb_congr`, `obsLaw_congr`). A design picks an action with probability
+`π t s a` (it may read the latent state: gated on mastery, self-selected, or randomised); a kernel moves the state.
+If two kernels agree at every (state, action) the design can choose with positive probability, every channel has
+the same law: whatever it reads (states, actions, a noisy grade of either) and over any number of steps.
+
+**Gate arity** (`gated_tie`, `gated_and_or_add_none_tie`, `mapA_tie`, `mapA_or_none_tie`). Three skills; the third's
+rate is a gate of the first two's mastery: AND, OR, compensatory (`r` times the share mastered) or none. A design that
+offers the third skill only when both others are mastered ties all four gates with one rate, on every channel. A
+design that waits only for the first skill ties OR with no prerequisite.
+
+**Pairwise marginals** (`and_clause_pairwise_certified`, `parity_preserves_pairs`, `or_clause_not_pairwise_certified`).
+For a law on three binary skills, adding any multiple of the parity direction (+1 on odd cells, -1 on even ones) leaves
+every pairwise marginal unchanged. So a law with at least ε > 0 on each even-parity cell (an OR clause, for one) is
+matched on all pairs by a law that puts positive mass on the dependant alone; while a law that never shows the
+dependant without the first prerequisite pins that zero in one pairwise marginal, so every nonnegative law with the
+same pairs keeps it. A pairwise structure read can certify an AND clause and cannot certify an OR clause.
+
+**Serial and parallel stores** (`serial_eq_parallel`, `transfer_eq`, `impulse_eq`, `disruption_separates`,
+`twin_weight_mem_iff`). In discrete time a fast store (retention `α`) consolidating at `γ` into a slow store (retention
+`β`) has the same summed readout as two independent stores receiving `1 - w` and `w` of the input, `w = γ / (β - α)`,
+for every input schedule. In continuous time (`a = c + lf`, `b = ls`, `w = c / (a - b)`) the transfer functions are
+equal and the serial impulse response solves the serial equations and equals the parallel one. Removing a share `q`
+of the fast store at `τ` separates them by `-q w e^{-aτ - bd}` at `τ + d`. A twin weight in [0, 1] exists exactly
+when `ls ≤ lf` (positive rates).
+
+**A product of two rates** (`product_tie`, `product_jacobian_minor`). A kernel depending on two rates only through
+their product ties every pair with the same product, on every channel; the Jacobian of any two such observables in the
+two rates has a zero 2 × 2 minor.
+
+**Self-selection** (`twin_logged_eq`, `twin_ate`, `selfselect_true_ate`, `selfselect_twin_ate`). Every world with
+strata that choose help at different rates has a one-stratum twin with the same logged (choice, outcome) law (given a
+help share strictly between 0 and 1), and the twin's effect is the naive difference of logged rates. In the example
+(two equal strata choosing help at 1/10 and 9/10) the effect is +3/20 and the twin's is -29/100.
+
+**Covariance and susceptibility** (`snapshot_twin`, `var_twin_lag0`, `var_twin_lag1`, `influence_spillover`,
+`factor_twin_lag0`, `factor_twin_lag1`, `factor_twin_lag2_separates`, `factor_twin_spillover`,
+`factor_twin_noise_posdef`). Every stationary covariance is that of a world with no influence. Any invertible lag-0
+covariance and any lag-1 covariance are matched by the autoregression `A = S1 S0⁻¹`. A common factor (loadings
+(1, 1), autocorrelation 1/2, unique variance 1/2) with no spillover is matched at lags 0 and 1 by an autoregression
+with a positive definite shock covariance and spillover 4/11; lag 2 separates them. The influence world
+`A = [[1/2, 0], [1/4, 1/2]]` has spillover 1 where its snapshot twin has 0. (`RivalPairs` §A1 gives the two-variable
+influence and common-cause tie on second moments.)
+
+**Merging two skills** (`MergeExactness`: `subset_step`, `eligible_mono`, `step_mono`, `run_mono`, `augment`,
+`reach_univ`, `exact_run`, `exact_injective`, `and_merge_not_injective`, `and_merge_not_exact`). For an antimatroid
+(learning space) on a finite skill set, with single-skill offers: eligibility is monotone; a feasible state can always
+add a skill and reach the full state using only skills it lacks. A map of states that is exact for single-skill offers
+(states with one image move to states with one image) and shows whether the full state is reached is one to one on
+feasible states. An AND merge of two distinct skills (mastered when both are) identifies the largest feasible state
+lacking both with that state plus the one it can add next, so it is never exact for single-skill offers, in any
+antimatroid. Macro offers can restore exactness for some structures; that is not covered.
+
+**What a `k`-ary map costs** (`ProjectionBound`: `cost_le`, `cost_spec`, `cost_le_of_subset`, `gap_witness`,
+`cost_gap_le`, `sharp_mem_iff`, `sharp_union_mem`, `sharp_access`, `sharp_empty_mem`, `sharp_univ_mem`,
+`sharp_inJoin`, `sharp_cost`, `full_cost`). A state is in the join of a family's `k`-ary projections when it agrees on
+every `k` skills with some feasible state. If the family is closed under union, the fewest skills to add to reach a
+state containing a goal skill exceeds that read from any family inside the join by at most `n − k` (`1 ≤ k ≤ n`). The
+bound is attained: in the learning space where the goal needs any `n − k` other skills, every state is in the join of
+the `k`-ary projections, the goal costs `n − k + 1` from the empty state, and the join reaches it in one offer.
+
+**Does not establish** a sample size for any separation, that any estimator recovers a separable quantity, the
+fixed-design arm count for certifying a shortest curriculum, or anything about stochastic gates, repeated offers or
+noisy projections.
+
 ## Files
 
 | file | holds |
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the toolchain, Mathlib `v4.19.0`, the base project `formal/` as a path dependency (for §9), the library `LearnerSimSupports` built with `-DwarningAsError=true` |
-| `LearnerSimSupports/*.lean` | the twenty-seven files above |
+| `LearnerSimSupports/*.lean` | the thirty files above |
 | `fingerprints_check.py` | checks the assumptions of §20 against `model/world.py` (run from the repository root) |
 | `fingerprint_runs/` | the short runs §20 and §21 report: `trep_run.py SPEC SEED N END` (SPEC base, nomem, noidio, nomem_noidio) and `effort_check.py SEED N` (§20); `sm_slope_check.py`, `p9_check.py`, `mf_run.py` (§21); `arm_check.py`, `ld_gain_check.py` (§23); `sc_value_goal_run.py SPEC SEED [N]` (§24); `attribution_run.py`, `population_run.py` (`SPEC SEED N OUTDIR`, `summary OUTDIR`; §25) |
 | `tests/` | Hypothesis and code tests: `test_open_proofs_*.py` and `z3_constant_ranges.py` (§22), `test_fingerprints5.py` (§25), `test_fingerprints6.py` (§26) |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 461 theorems and the spec's 90, and its checker (the base project's, reading this `Audit.lean`) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 520 theorems and the spec's 90, and its checker (the base project's, reading this `Audit.lean`) |
 | `LearnerSimSpec.lean`, `LearnerSimSpec/*.lean`, `LearnerSimSpec/SPEC.json`, `LearnerSimSpec/README.md` | the spec of the code at version 1.1.0: five files, the manifest the drift guard reads (`tools/check_spec_drift.py`), and what it covers |
