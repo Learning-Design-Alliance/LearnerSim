@@ -1106,6 +1106,35 @@ INTF_WG = float(os.environ.get("INTF_WG", "1.0"))
 TWO_STORE = os.environ.get("TWO_STORE", "0") == "1"  # v7i (off by default from v7j: see README)
 LAB_S0, CONS, LAB_G, LAB_FAIL = 2.0, 0.15, 3.0, 0.8
 FB_S = 1.0  # v7k
+# Feedback-type lever (18 Dec 2026): what a learner is shown after an attempt, per attempt() call and per fact
+# engine call. None is the model's default and is byte-identical to the code before the lever: the answer is shown.
+# 'correct_answer' (KCR) is that default. 'none' and 'kr' (knowledge of result: right or wrong only) show no answer: a
+# failed attempt then teaches nothing (no FAIL_LEARN gain, no familiarity from seeing the answer, no correct_error on a
+# trap error, no feedback restudy of item memory). A success is unchanged by type.
+#   kr = none: Pashler, Cepeda, Wixted & Rohrer (2005), JEP:LMC 31(1), 3-8, doi 10.1037/0278-7393.31.1.3, Fig. 2 panels
+#     B-C and the text beside it (p. 5): after an omission or an error, correct-answer feedback beat every other condition
+#     at one week ("increased 1-week retention by 494% as compared with the no-feedback condition"); correct/incorrect
+#     did not differ from the blank-screen (no feedback) conditions (all other ps > .05; Test 1 to 2, t(44) = 2.6, a small
+#     decrease); Fig. 2 panel A: after a correct response feedback condition made little difference (no main effect or
+#     interaction, all ps > .05). N = 258 adults, Luganda-English pairs.
+#   elaborated = correct_answer on retention: Butler, Godbole & Marsh (2013), J. Educ. Psychol. 105(2), 290-298,
+#     doi 10.1037/a0031026, Exp. 1 (p. 292, Fig. 1): repeated questions two days later .62 correct answer vs .66
+#     explanation (t < 1), both above no feedback .43. Its transfer gain (new inference questions .45 vs .30, d .90;
+#     Exp. 2, p. 294: .37 vs .27, d .50; undergraduates, prose) has no channel here: the lever records it as a hole
+#     (evaluator levers.yaml feedback.explanation), so elaborated reads as correct_answer in every output.
+#   The misconception channel (correct_error) under kr is an extension of Pashler's recall result (evidence level 0).
+FEEDBACK_TYPES = ("none", "kr", "correct_answer", "elaborated")
+
+
+def feedback_shows_answer(ftype) -> bool:
+    """True when the feedback type shows the learner the correct answer (None, the model's default, does)."""
+    if ftype is None:
+        return True
+    if ftype not in FEEDBACK_TYPES:
+        raise ValueError(f"feedback {ftype!r} not in {FEEDBACK_TYPES}")
+    return ftype in ("correct_answer", "elaborated")
+
+
 # Fix-queue row 266 (diag/row266_fact_fix.py, which carries the derivations), default 0 = the code before it,
 # bit-identical. 1 changes the FACT ENGINE only (fact_recall_p and fact_update_stability, called by patterns._facts,
 # _retrieve, sp1f_spacing, ldf_practice, p9_testing and evaluate.run_facts); skill items (attempt, restudy, and
@@ -3181,8 +3210,9 @@ def fact_update_stability(w: World, idx, item, success, p, cal, study=False, fee
 
 
 def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True, tau=None, support=None,
-            help_ok=True, cued=None, fmt=None, sel_hi=None, hints=True):
-    """One attempt per learner in idx. support: per-learner code (NONE, HINT, ANSWER_AI, HINT_AI) imposed
+            help_ok=True, cued=None, fmt=None, sel_hi=None, hints=True, feedback=None):
+    """One attempt per learner in idx. feedback: the feedback-type lever (FEEDBACK_TYPES; None = the default, answer
+    shown); a type that shows no answer leaves a failed attempt's learning out and draws nothing differently. support: per-learner code (NONE, HINT, ANSWER_AI, HINT_AI) imposed
     by a treatment; otherwise a learner may ask for a hint (help_ok). cued: whether the item's component is
     announced (default: the component being taught now); fmt forces 'mc' or 'cr'; sel_hi is the highest
     position in the domain a learner may confuse it with (default: taught so far). hints=False: no learner asks for help
@@ -3190,6 +3220,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     correctness."""
     if HELP_OK_SPLIT and not help_ok:
         help_ok, hints = True, False
+    shown = feedback_shows_answer(feedback)
     n = len(idx)
     if assist is None:
         assist = np.zeros(n, bool)
@@ -3501,6 +3532,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         else:  # rows 50, 134: a failure and a recognition-only success apart
             not_recalled = np.where(y, _part(REC_LEARN, FAIL_LEARN), _part(KT_FAIL_CREDIT, FAIL_LEARN))
         retrieved = np.where(is_short, np.where(via_recall, effort_bonus, not_recalled), 1.0)
+        if not shown:  # feedback lever: a failure with no answer shown teaches nothing (Pashler et al. 2005)
+            retrieved = np.where(is_short & ~y, 0.0, retrieved)
         if R55_WE >= 2:  # row 55: a worked example is studied: the gain of seeing the answer, no retrieval bonus
             retrieved = np.where(is_short & assist, _part(RESTUDY_LEARN, FAIL_LEARN), retrieved)
         gain = (G_PRACTICE * rate(w, idx) * (1 / (1 + np.exp(-(1.5 + tau)))) * np.exp(-GAMMA_L * overload)
@@ -3551,7 +3584,11 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                 _g9_event(w, i[ev], k[ev], g9_kind, p[is_short][ev], cal)
                 _g9_add(w, i, k, g9_dg)
                 _g9_tick(w, i, cal)
-            w.fam[i, k] += FAM_G * (1 - w.fam[i, k])  # seeing the answer still builds familiarity
+            if shown:
+                w.fam[i, k] += FAM_G * (1 - w.fam[i, k])  # seeing the answer still builds familiarity
+            else:  # feedback lever: only a success shows the answer
+                ys_ = y[is_short]
+                w.fam[i[ys_], k[ys_]] += FAM_G * (1 - w.fam[i[ys_], k[ys_]])
             w.fam_peak[i, k] = np.maximum(w.fam_peak[i, k], w.fam[i, k])
             if R56_POT:  # row 56: a failed, unassisted retrieval attempt marks the component for today
                 f_ = r & ~y[is_short] & ~guess[is_short] & ~assist[is_short]
@@ -3563,7 +3600,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
                 fix = fix & mis_read[is_short]
             if fix.any():
                 conf_fix = judged(w, i[fix], d, p0[is_short][fix])
-                correct_error(w, i[fix], k[fix], item[is_short][fix], conf_fix, L)
+                if shown:  # feedback lever: a trap error is corrected only when the answer is shown (draws unchanged)
+                    correct_error(w, i[fix], k[fix], item[is_short][fix], conf_fix, L)
         for e in np.unique(e_comp[~is_short]):
             m = (~is_short) & (e_comp == e)
             comps = list(w.hyper[e][1])
@@ -3613,7 +3651,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             st_ = keep & assist
             keep = keep & ~assist
             update_stability(w, idx[st_], item[st_], None, np.zeros(int(st_.sum())), cal, study=True)
-        update_stability(w, idx[keep], item[keep], y[keep], p[keep], cal, feedback=bool(R18_FB))
+        update_stability(w, idx[keep], item[keep], y[keep], p[keep], cal, feedback=bool(R18_FB) and shown)
     if ATT_ETA0_OBS:
         y_obs = y_obs & ~miserr
         w.att_y_obs = y_obs

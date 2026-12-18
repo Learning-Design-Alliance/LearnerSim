@@ -151,6 +151,13 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_covar_term.py
+      - name: "The feedback-type lever: default byte-identical (and to the pre-lever world.py), kr = none, draws aligned, successes untouched, failures ordered (checks/test_feedback_type.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the pre-lever world.py is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_feedback_type.py
       - name: "The no-age-input rival's switch, off byte-identical and acting only past cycle 0 (checks/test_no_age_input.py; #342)"
         env:
           OMP_NUM_THREADS: "1"

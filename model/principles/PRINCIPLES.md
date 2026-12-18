@@ -8,25 +8,25 @@ Evidence levels (roadmap): 0 conjecture; 1 supported in the literature; 2 fits o
 
 ## Summary
 
-24 principles. Represented in the simulator: 17 (level 1: 17; of which partial, the design lever absent: 7). Not represented: 7 (self-explanation, feedback-timing, redundancy, dual-coding, concrete-to-abstract, goal-setting, choice-autonomy).
+24 principles. Represented in the simulator: 17 (level 1: 17; of which partial, the design lever absent: 6). Not represented: 7 (self-explanation, feedback-timing, redundancy, dual-coding, concrete-to-abstract, goal-setting, choice-autonomy).
 
 | Principle | Wiki page (claims for/mixed/against; studies) | Mechanisms (status, rung) | Model level | Model check | Circular | Benefit | Conditions |
 |---|---|---|---|---|---|---|---|
-| Spacing (distributed practice) | `principles/spaced-learning.md` (56/42/3; 72) | spacing (adopted, C0); item-memory (adopted, C1); memory-forgetting (proposed, C1) | 1 | SP1 target in doubt | yes | delayed | 6 |
-| Retrieval practice (testing effect) | `principles/retrieval-practice.md` (73/79/10; 87) | item-memory (adopted, C1); spacing (adopted, C0) | 1 | P9 target in doubt | yes | delayed | 9 |
-| Interleaving (mixed practice) | `principles/interleaving.md` (26/29/3; 36) | discrimination (adopted, C1); spacing (adopted, C0) | 1 | IL1 failing, out of reach | yes | delayed | 7 |
+| Spacing (distributed practice) | `principles/spaced-learning.md` (56/42/3; 72) | spacing (adopted, C2); item-memory (adopted, C1); memory-forgetting (proposed, C1) | 1 | SP1 target in doubt | yes | delayed | 6 |
+| Retrieval practice (testing effect) | `principles/retrieval-practice.md` (73/79/10; 87) | item-memory (adopted, C1); spacing (adopted, C2) | 1 | P9 target in doubt | yes | delayed | 9 |
+| Interleaving (mixed practice) | `principles/interleaving.md` (26/29/3; 36) | discrimination (adopted, C1); spacing (adopted, C2) | 1 | IL1 failing, out of reach | yes | delayed | 7 |
 | Worked examples | `principles/worked-examples.md` (20/15/3; 32) | cognitive-load (proposed, C1) | 1 | P4 failing | yes | immediate | 5 |
 | Fading worked steps (backward fading, example-to-problem) | `principles/scaffolding-and-fading.md` (23/23/2; 48) | cognitive-load (proposed, C1) | 1 | P4 failing | yes | both | 3 |
 | Self-explanation prompts | `none` (no page) | not represented | - | - | n/a | both | 2 |
 | Feedback timing (immediate versus delayed) | `principles/immediate-feedback.md` (20/19/2; 44) | not represented | - | - | n/a | both | 3 |
-| Feedback type (task-level, elaborated, not about the self) | `principles/feedback-loops.md` (25/15/2; 58) | misconceptions (adopted, C1); attribution-persistence (adopted, C1) | 1 (partial) | RF1 failing, out of reach | yes | both | 4 |
+| Feedback type (task-level, elaborated, not about the self) | `principles/feedback-loops.md` (25/15/2; 58) | misconceptions (adopted, C1); attribution-persistence (adopted, C1); item-memory (adopted, C1) | 1 | RF1 failing, out of reach | yes | both | 4 |
 | Mastery learning (criterion before advance) | `principles/mastery-learning.md` (20/17/3; 36) | state-estimation (proposed, C1); known-state (adopted, C1) | 1 | P12 failing, out of reach | no | both | 4 |
 | Contingent scaffolding (hints and support) | `principles/scaffolding.md` (30/55/11; 70) | help-seeking-gaming (adopted, C2); cognitive-load (proposed, C1) | 1 | Z1 failing, out of reach; Z3 failing, out of reach | partly | both | 2 |
 | Split attention (spatial and temporal contiguity) | `principles/contiguity.md` (18/14/0; 27) | cognitive-load (proposed, C1) | 1 | D1 failing, out of reach | no | immediate | 3 |
 | Redundancy (do not duplicate words over a picture) | `principles/redundancy.md` (7/16/0; 21) | not represented | - | - | n/a | immediate | 4 |
 | Managing element interactivity (segmenting, pretraining, isolated-then-whole) | `principles/cognitive-load-management.md` (42/51/3; 81) | cognitive-load (proposed, C1) | 1 | D1 failing, out of reach | no | immediate | 3 |
-| Generation and pretesting (attempt before study) | `principles/pretesting.md` (11/20/4; 34) | response-and-within-task-learning (proposed, none) | 1 (partial) | - | unknown | delayed | 4 |
-| Desirable difficulties | `none` (no page) | item-memory (adopted, C1); spacing (adopted, C0) | 1 (partial) | P9 target in doubt; SP1 target in doubt | yes | delayed | 5 |
+| Generation and pretesting (attempt before study) | `principles/pretesting.md` (11/20/4; 34) | response-and-within-task-learning (proposed, C0) | 1 (partial) | - | unknown | delayed | 4 |
+| Desirable difficulties | `none` (no page) | item-memory (adopted, C1); spacing (adopted, C2) | 1 (partial) | P9 target in doubt; SP1 target in doubt | yes | delayed | 5 |
 | Productive failure (attempt first, then instruction) | `principles/productive-failure.md` (24/29/7; 35) | chunking (adopted, C0) | 1 (partial) | - | unknown | delayed | 5 |
 | Elaboration (elaborative interrogation) | `principles/elaborative-reasoning.md` (22/17/4; 38) | lesson-attachment (adopted, C1) | 1 (partial) | - | unknown | both | 2 |
 | Dual coding (words with pictures that show structure) | `principles/dual-coding.md` (19/12/7; 48) | not represented | - | - | n/a | both | 3 |
@@ -45,7 +45,7 @@ Evidence levels (roadmap): 0 conjecture; 1 supported in the literature; 2 fits o
 
 **Key references.** Cepeda, Pashler, Vul, Wixted & Rohrer (2006), Psychol. Bull. 132(3), https://doi.org/10.1037/0033-2909.132.3.354; Cepeda, Vul, Rohrer, Wixted & Pashler (2008), Psychol. Sci. (temporal ridgeline), https://doi.org/10.1111/j.1467-9280.2008.02209.x; Latimier, Peyre & Ramus (2021), Educ. Psychol. Rev. (spaced retrieval), https://doi.org/10.1007/s10648-020-09572-8
 
-**Model.** Level 1. `spacing` (adopted, rung C0): a later first retrieval lengthens a component's half-life more the less was retained; `item-memory` (adopted, rung C1): spaced effortful success builds item stability; `memory-forgetting` (proposed, rung C1): gain decays while unused, to a floor. Checks: SP1 target in doubt (3/5).
+**Model.** Level 1. `spacing` (adopted, rung C2): a later first retrieval lengthens a component's half-life more the less was retained; `item-memory` (adopted, rung C1): spaced effortful success builds item stability; `memory-forgetting` (proposed, rung C1): gain decays while unused, to a floor. Checks: SP1 target in doubt (3/5).
 
 **Circularity.** yes: the spacing rule (v7h over v7f) and the forgetting floor were set against the distributed-practice and very-long-retention literature (H2 sections 4.5-4.6; K57) the principle rests on
 
@@ -68,7 +68,7 @@ Evidence levels (roadmap): 0 conjecture; 1 supported in the literature; 2 fits o
 
 **Key references.** Rowland (2014), Psychol. Bull. 140(6), https://doi.org/10.1037/a0037559; Yang, Luo, Vadillo, Yu & Shanks (2021), Psychol. Bull. (classroom quizzing), https://doi.org/10.1037/bul0000309; Adesope, Trevisan & Sundararajan (2017), Rev. Educ. Res., https://doi.org/10.3102/0034654316689306
 
-**Model.** Level 1. `item-memory` (adopted, rung C1): success multiplies item stability more when recall was hard; failure halves it; `spacing` (adopted, rung C0): repeated retrieval across days. Checks: P9 target in doubt (4/5).
+**Model.** Level 1. `item-memory` (adopted, rung C1): success multiplies item stability more when recall was hard; failure halves it; `spacing` (adopted, rung C2): repeated retrieval across days. Checks: P9 target in doubt (4/5).
 
 **Circularity.** yes: P9's band comes from Roediger & Karpicke (2006), the testing-effect literature itself (targets.yaml)
 
@@ -80,7 +80,7 @@ Evidence levels (roadmap): 0 conjecture; 1 supported in the literature; 2 fits o
 | `retrieval-novice-fail` | prior_attainment = novice | - | at_risk | shrinks | 1 | learners who fail most recall attempts gain little; give a brief study pass or cues first so most attempts succeed | wiki retrieval-practice, new-to-material row [~M, ~M, +M, ~M] |
 | `retrieval-no-feedback-mc` | feedback_available = none | - | at_risk | harms_other_outcome | 1 | without corrective feedback, confident errors and multiple-choice lures can be learned as facts | wiki retrieval-practice, feedback row [+S, +M, -M]; Butler, Karpicke & Roediger 2008 (10.1037/0278-7393.34.4.918) |
 | `retrieval-anxiety` | anxiety = high | - | at_risk | shrinks | 1 | the benefit survives in anxious learners but is reduced; keep quizzes ungraded | wiki retrieval-practice, test-anxiety row [~M] |
-| `retrieval-anxiety-graded` | anxiety = high | graded | at_risk | harms_other_outcome | 3 | graded or timed quizzing for anxious learners raises item demand, where anxiety costs most and omissions rise (our PISA 2022 moderator: anxiety x demand -0.021 logit per SD on full credit; anxiety also raises omission, +0.020, a main effect) | roadmap section 3, measured moderators (one source) |
+| `retrieval-anxiety-graded` | anxiety = high | graded | at_risk | harms_other_outcome | 3 | graded or timed quizzing for anxious learners raises item demand, where anxiety costs most and omissions rise (our PISA 2022 moderator: anxiety x demand -0.011 logit per SD on full credit, rescored 12 Dec 2026; anxiety also raises omission, +0.025, a main effect) | roadmap section 3, measured moderators (one source) |
 | `retrieval-anxiety-timed` | anxiety = high | timed | at_risk | harms_other_outcome | 3 | timed recall raises demand where anxiety costs most and omissions rise (our PISA 2022 moderator, item demand only); the time-pressure literature itself is sparse | roadmap section 3, measured moderators (one source); Caviola et al. 2017 review |
 | `retrieval-no-delayed-check` | delayed_checks_planned = no | - | at_risk | looks_worse_short_term | 1 | the benefit is on a delayed test; with no delayed check it is never observed and restudy can look as good | wiki retrieval-practice, same-day row [~M, ~M]; Rowland 2014 |
 | `retrieval-young` | age_band = child_6_11 | - | at_risk | shrinks | 1 | found across ages, but smaller in elementary school than at university | wiki retrieval-practice, ages row [+M, +M, +M, +W] |
@@ -94,7 +94,7 @@ Evidence levels (roadmap): 0 conjecture; 1 supported in the literature; 2 fits o
 
 **Key references.** Brunmair & Richter (2019), Psychol. Bull. 145(11), https://doi.org/10.1037/bul0000209; Rohrer, Dedrick & Stershic (2015), J. Educ. Psychol. 107(3), https://doi.org/10.1037/edu0000001; Rohrer, Dedrick, Hartwig & Cheung (2020), J. Educ. Psychol. 112(1), https://doi.org/10.1037/edu0000367
 
-**Model.** Level 1. `discrimination` (adopted, rung C1): an item that does not announce its component may cue a similar neighbour; contrast sharpens discrimination; `spacing` (adopted, rung C0): the spacing that mixing builds in. Checks: IL1 failing, out of reach (0/5).
+**Model.** Level 1. `discrimination` (adopted, rung C1): an item that does not announce its component may cue a similar neighbour; contrast sharpens discrimination; `spacing` (adopted, rung C2): the spacing that mixing builds in. Checks: IL1 failing, out of reach (0/5).
 
 **Circularity.** yes: IL1's band comes from Rohrer et al. 2015 and Brunmair & Richter 2019 (targets.yaml)
 
@@ -197,9 +197,9 @@ Evidence levels (roadmap): 0 conjecture; 1 supported in the literature; 2 fits o
 
 **Wiki.** `principles/feedback-loops.md`: 42 claims (25 for, 15 mixed, 2 against), 58 studies (18 causal, 11 quantitative syntheses; 10 report an effect size).
 
-**Key references.** Kluger & DeNisi (1996), Psychol. Bull. 119(2), https://doi.org/10.1037/0033-2909.119.2.254; Wisniewski, Zierer & Hattie (2020), Front. Psychol. 10, https://doi.org/10.3389/fpsyg.2019.03087
+**Key references.** Kluger & DeNisi (1996), Psychol. Bull. 119(2), https://doi.org/10.1037/0033-2909.119.2.254; Wisniewski, Zierer & Hattie (2020), Front. Psychol. 10, https://doi.org/10.3389/fpsyg.2019.03087; Pashler, Cepeda, Wixted & Rohrer (2005), JEP:LMC 31(1) (the lever's kr = none: Fig. 2, p. 5), https://doi.org/10.1037/0278-7393.31.1.3; Butler, Godbole & Marsh (2013), J. Educ. Psychol. 105(2) (elaborated = correct answer on retention, Exp. 1 p. 292), https://doi.org/10.1037/a0031026
 
-**Model.** Level 1 (partial: the design lever is absent). `misconceptions` (adopted, rung C1): a trap error weakens the misconception, scaled by the correct schema's strength; `attribution-persistence` (adopted, rung C1): ability attributions of failure lower self-concept and persistence. Checks: RF1 failing, out of reach (0/5).
+**Model.** Level 1. `misconceptions` (adopted, rung C1): a trap error weakens the misconception, scaled by the correct schema's strength; `attribution-persistence` (adopted, rung C1): ability attributions of failure lower self-concept and persistence; `item-memory` (adopted, rung C1): the feedback-type lever: with no answer shown (none, knowledge of result) a failed attempt teaches nothing. Checks: RF1 failing, out of reach (0/5).
 
 **Circularity.** yes: RF1's band is the refutation-text meta-analysis (Schroeder & Kucera 2022), the corrective-feedback literature
 
@@ -321,7 +321,7 @@ Evidence levels (roadmap): 0 conjecture; 1 supported in the literature; 2 fits o
 
 **Key references.** Bertsch, Pesta, Wiscott & McDaniel (2007), Mem. Cognit. 35(2), https://doi.org/10.3758/BF03193441; Pan & Carpenter (2023), Educ. Psychol. Rev. 35(4), https://doi.org/10.1007/s10648-023-09814-5; Kornell, Hays & Bjork (2009), J. Exp. Psychol. Learn. Mem. Cogn., https://doi.org/10.1037/a0015729
 
-**Model.** Level 1 (partial: the design lever is absent). `response-and-within-task-learning` (proposed, rung none): gain scales with the share of processing the learner did (generation share); no pretest effect. Checks: none.
+**Model.** Level 1 (partial: the design lever is absent). `response-and-within-task-learning` (proposed, rung C0): gain scales with the share of processing the learner did (generation share); no pretest effect. Checks: none.
 
 **Circularity.** unknown: no model check of a generation or pretest effect exists
 
@@ -342,7 +342,7 @@ Evidence levels (roadmap): 0 conjecture; 1 supported in the literature; 2 fits o
 
 **Key references.** Bjork & Bjork (2020), J. Appl. Res. Mem. Cogn. 9(4), https://doi.org/10.1016/j.jarmac.2020.09.003; Soderstrom & Bjork (2015), Perspect. Psychol. Sci. 10(2), https://doi.org/10.1177/1745691615569000
 
-**Model.** Level 1 (partial: the design lever is absent). `item-memory` (adopted, rung C1): retrieval effort term: success when recall was hard builds more stability; `spacing` (adopted, rung C0): harder later retrieval stabilises more. Checks: P9 target in doubt (4/5); SP1 target in doubt (3/5).
+**Model.** Level 1 (partial: the design lever is absent). `item-memory` (adopted, rung C1): retrieval effort term: success when recall was hard builds more stability; `spacing` (adopted, rung C2): harder later retrieval stabilises more. Checks: P9 target in doubt (4/5); SP1 target in doubt (3/5).
 
 **Circularity.** yes: the effort term and P9's band come from the testing and spacing literature
 
@@ -351,8 +351,8 @@ Evidence levels (roadmap): 0 conjecture; 1 supported in the literature; 2 fits o
 | Condition | Intake fields | Feature | Severity | Direction | Level | Effect | Basis |
 |---|---|---|---|---|---|---|---|
 | `dd-novice` | prior_attainment = novice | - | at_risk | reverses | 1 | a difficulty the learner cannot overcome is not desirable; novices failing most attempts need support first | wiki retrieval-practice new-to-material row [~M]; cognitive-load-management retention row [~M] (reintroduce effort once material is understood) |
-| `dd-anxiety` | anxiety = high | - | at_risk | harms_other_outcome | 3 | harder, more demanding items hurt anxious learners more and raise omissions | roadmap section 3; the programme's PISA affect study: anxiety x demand -0.021 on full credit, omission main effect +0.020 (one source) |
-| `dd-low-efficacy` | self_efficacy = low | - | at_risk | shrinks | 3 | self-efficacy protects on demanding items; with low efficacy that protection is missing | roadmap section 3: PISA 2022 efficacy x demand +0.036 (one source) |
+| `dd-anxiety` | anxiety = high | - | at_risk | harms_other_outcome | 3 | harder, more demanding items hurt anxious learners more and raise omissions | roadmap section 3; the programme's PISA affect study: anxiety x demand -0.011 on full credit, omission main effect +0.025 (one source; rescored 12 Dec 2026) |
+| `dd-low-efficacy` | self_efficacy = low | - | at_risk | shrinks | 3 | self-efficacy protects on demanding items; with low efficacy that protection is missing | roadmap section 3: PISA 2022 efficacy x demand +0.005 [+0.000, +0.010] (one source; rescored 12 Dec 2026, was +0.036) |
 | `dd-horizon-immediate` | goal_horizon = immediate | - | violated | looks_worse_short_term | 1 | if only immediate performance counts, the difficulty costs and its benefit is never collected | Soderstrom & Bjork 2015 |
 | `dd-perceptual` | reading_level = low | - | at_risk | harms_other_outcome | 1 | making material harder to perceive (disfluent fonts) is not a desirable difficulty and costs weak readers most; reintroduce effort through retrieval or spacing instead | wiki cognitive-load-management, hard-to-read-font row [~W, ~W, -W] |
 

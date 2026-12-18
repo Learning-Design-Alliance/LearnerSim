@@ -71,7 +71,8 @@ PRINCIPLE_LEVERS = {
     "spacing": ["schedule"], "retrieval-practice": ["activity.retrieval"], "interleaving": ["order"],
     "worked-examples": ["activity.worked_example"], "fading": ["activity.fading"],
     "scaffolding": ["activity.worked_example", "hints"], "mastery-learning": ["mastery"],
-    "feedback-type": ["feedback.immediate_correct", "feedback.refutation", "feedback.explanation"],
+    "feedback-type": ["feedback.none", "feedback.kr", "feedback.immediate_correct", "feedback.refutation",
+                      "feedback.explanation"],
     "feedback-timing": ["feedback.immediate_correct", "feedback.delayed"], "competition-leaderboards": ["social.leaderboard"],
     "self-explanation": ["self_explanation"], "element-interactivity": ["content.element_interactivity"],
     "split-attention": [], "redundancy": [], "generation": [], "desirable-difficulties": [], "productive-failure": [],
@@ -768,8 +769,12 @@ def compile_arm(arm, engine, fmt, LV, holes: HoleLog, mapping, n_skills=2) -> tu
         ftype, ftime = fb.get("type", "immediate_correct"), fb.get("timing", "immediate")
         if ftime == "delayed":
             use("feedback.delayed", ftime, field + ".feedback.timing")
+        if ftype not in ("immediate_correct", "refutation", "explanation", "kr", "none"):
+            raise ValueError(f"{field}.feedback.type {ftype!r} not in (immediate_correct, refutation, explanation, kr, none)")
         if ftype == "none" or ftime == "none":
             use("feedback.none", "none", field + ".feedback")
+        elif ftype == "kr":
+            use("feedback.kr", ftype, field + ".feedback.type")
         elif ftype == "explanation":
             use("feedback.explanation", ftype, field + ".feedback.type")
         elif ftype == "refutation":

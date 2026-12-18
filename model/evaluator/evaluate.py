@@ -271,7 +271,7 @@ def _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopp
             assist = hrng.random(len(idx)) < op["assist"]
             y = W.attempt(b, idx, W.MATHS, np.full(len(idx), k), np.full(len(idx), -1), assist=assist,
                           tau=tau[idx] - 0.05 * gslot[0], cued=np.full(len(idx), op["order"] == "blocked"),
-                          fmt=op["fmt"], sel_hi=hi, log=True, hints=hints)
+                          fmt=op["fmt"], sel_hi=hi, log=True, hints=hints, **world_feedback(op))
             gslot[0] += 1
             rt, guess = b.log["rt"][-1], b.log["guess"][-1]
             # row 251 (the maintainer's re-baselining, 20 Nov): misconception errors only (the fragment's readout), not option elimination's landings
@@ -302,6 +302,20 @@ def _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopp
             if k in set(b.mis_comps.tolist()):
                 W.refutation_lesson(b, every, k)
     return quit_
+
+
+# The design spec's feedback types (SPEC.md) -> world.py's feedback-type lever (world.FEEDBACK_TYPES). The default
+# (immediate_correct) and refutation pass nothing, so attempt() runs as before the lever (byte-identical); refutation's
+# end-of-session lesson is applied separately. explanation maps to elaborated, which the world runs as correct_answer
+# (its transfer gain is the levers.yaml hole no-elaborated-feedback).
+SPEC_TO_WORLD_FEEDBACK = {"immediate_correct": None, "refutation": None, "explanation": "elaborated", "kr": "kr",
+                          "none": "none"}
+
+
+def world_feedback(op) -> dict:
+    """attempt()'s feedback keyword for a practice op: {} for the default, so the call is the pre-lever call."""
+    f = SPEC_TO_WORLD_FEEDBACK[op.get("feedback", "immediate_correct")]
+    return {} if f is None else {"feedback": f}
 
 
 class PopulationSettingNotApplied(ValueError):
@@ -353,7 +367,9 @@ def run_facts(plan, world_name, seed, levers) -> dict:
                     # patterns._retrieve's constructed-response path, with the outcome kept for practice accuracy
                     p = recall_p(cal, who)
                     y = b.rng.random(len(p)) < p
-                    W.fact_update_stability(b, every[who], items[who], y, p, cal, feedback=P.FEEDBACK)
+                    W.fact_update_stability(b, every[who], items[who], y, p, cal,
+                                            feedback=P.FEEDBACK and W.feedback_shows_answer(
+                                                world_feedback(op).get("feedback")))
                     W.stamp_seen(b, every[who], items[who], cal)  # row 401
                     np.add.at(att, every[who], 1)
                     np.add.at(corr, every[who][y], 1)

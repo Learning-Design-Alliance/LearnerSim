@@ -968,6 +968,13 @@
    "from": "4a634589f46db2c0e77175101cfbe4d9edc73cebce9e01d7dd515dd254acfb72",
    "to": "514b1e923cb1cb6fc084d214b302f0bf2a775d2efad29a1ad4d11f89fa6633c3",
    "reason": "The graph prior, an option off by default (run_filter(graph=...), run by run_filter_graph at rank 1 + R): off (graph None and absent from m.meta), the only added lines are the dispatch and every line the spec covers runs as before, byte-identical (checks/test_e3_graph_prior.py OFF); at w 0 the option equals E3 to 1e-9 (W0)"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "4994dce59a78fba073a14d54c5f5e886cc50e9a763066079426ac67f5ab3ac38",
+   "to": "7ead906596e9b6d10da23043267e61efa7990154891af091e70cfbe85adca338",
+   "reason": "The feedback-type lever, a keyword that is None by default (attempt(feedback=)): None shows the answer as before, so every line the spec covers runs as before and the outputs are byte-identical (checks/test_feedback_type.py I1, against the pre-lever world.py); the spec assumes feedback None. With a type that shows no answer, a failed attempt's gain, familiarity, correct_error and feedback restudy are left out"
   }
  ]
 }
