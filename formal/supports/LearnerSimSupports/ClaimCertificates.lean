@@ -70,6 +70,7 @@ theorem lower_bound_sound
     unfold dot
     apply Finset.sum_congr rfl
     intro j _
+    change z j * dot (E j) x = z j * f j
     rw [hE j]
   have hb : dot b y = dot y b := by
     unfold dot
@@ -173,6 +174,7 @@ theorem same_readout_row_span
   unfold dot
   apply Finset.sum_congr rfl
   intro i _
+  change w i * dot (M i) x = w i * dot (M i) x'
   rw [hobs i]
 
 end ClaimCertificates
