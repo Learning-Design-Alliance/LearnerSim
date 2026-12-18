@@ -58,6 +58,16 @@ Corrections in 1.2.0 (each a value or a source found wrong before the release):
 
 Changes merged since 1.1.1 that had no line below when the release was cut (added here):
 
+- **Lean supports: observation ties, route bounds and coarse grains** (formal/supports only; no simulator code, default,
+  band or target changes). Six files added to `LearnerSimSupports` from `dev` with their README sections and axiom-audit
+  entries: `ObservationTies.lean`, `MergeExactness.lean` and `ProjectionBound.lean` (README section 27: which knowledge
+  structures an observation channel can and cannot tell apart, when a conjunctive merge is exact, and the n - k
+  projection bound); `RouteProvenance.lean` and the attained upper Frechet bound in `MultipleClaims.lean` (section 28 and
+  section 8: sharp bounds on unaided success when some correct answers came by another route, and the joint claim a set
+  of marginal claims entails); and `Lumpability.lean` (section 29: claim sufficiency and strong lumpability of coarse
+  grains). Brought onto the release branch by cherry-picking the four `formal/`-only commits from `dev` (1bf69c3,
+  723a44c, 63083e0, 386d610); the code outside `formal/` is byte-identical to 254685d.
+
 - **Wiki references: pooled sources linked** (D0028 form; no model output, band or target moves). The pending `wiki:` references for sources that now have learning-wiki observation records point at them: Shavelson 1993 and St. Hilaire 2024 (`derived_in`), Levin 1993, Wu 2021, Custers 2010, Pyc 2009 exp 2, Loibl 2017, Sabella 1999, Zhang 2019, Heathcote 2000, van der Maas 2006, Ocumpaugh 2013, Steinle & Stacey 2003, Kalyuga 2003, Putwain 2019 Table 3 and TIMSS 2019 Grade 4 (Yin & Fishbein 2020), as pooled references; Snell 2007 Fig. 2 ages 9, 10, 12 and 13 as figure references that match. Three entries' citations gain the DOI or author-year their record is matched on (Levin 1993, Ocumpaugh 2013, Yin & Fishbein 2020). `tools/check_wiki_refs.py` accepts a pooled or figure reference to a record with no study DOI when the entry's source text names the record's first author and year (three new cases in `checks/test_check_wiki_refs.py`). Of the references in list form, one pending remains: TIMSS 2015/2011 Grade 4 in V8E2_r_sc_pre, whose entry names no table or value.
 
 - **Release-base correction: `V8E_PHI_U` .975 to .976** (D0076; listed above under Corrections). The weekly AR(1) coefficient of within-class perceived support is the source's r .41 (Lazarides et al. 2019 Table 2, grade 5 to 6) taken to the 1/36 power, .97554, rounded once. .975 was a second rounding of .9755. The release base's switch set and digest are unchanged, but the v8 value stack reads the constant on the base, so outputs move: the fast-tier reference and the 16-seed SDs are regenerated. Every fast target stays in band. On seed 0, P2_self_concept falls to .138, below its band, so the P2 pattern check fails there (band review `model/reviews/2026-12-16-band-review-v8e-phi-u.md`). The constants registry entry now lists `base` among its configurations and points its `wiki:` reference at `lazarides-2019/support-g5-g6-r-student`.
