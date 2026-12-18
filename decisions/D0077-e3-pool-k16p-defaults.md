@@ -1,5 +1,7 @@
 # D0077 E3's calibration defaults: empirical-Bayes item pooling, and K16's loadings at TAU .15 on the pooled items
 
+The K16 default is replaced by [D0078](D0078-e3-k16-default-off.md) (K16 off by default); item pooling stands.
+
 Recorded 18 Dec 2026, on the research programme's readings below. A minor change under VERSIONING.md: it ships in a release, not
 before; which release is the maintainers' decision.
 
