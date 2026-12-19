@@ -236,7 +236,12 @@ mechanisms:
         Fuchs et al. (2009), Fuchs et al. (2024) (K55 1.1-1.2): an untaught neighbour gains .30-.80 of direct
         teaching, only where it shares an element with what was taught; word problems in the same domain about 0.
       - The Omega memberships (.5, .6, .3), M0 .08, C_COUPLING .80 and R_INTRINSIC .002 have no source (out/audit/coupling.md).
-    wiki: {pending: ingest}
+    wiki:
+      - {observation: bailey-2018, pooled: true}
+      - {observation: bailey-2020, pooled: true}
+      - {observation: erbeli-2020, pooled: true}
+      - {observation: kievit-2019, pooled: true}
+      - {observation: van-der-maas-2006, pooled: true}
     current_form: >-
       world.py build() 796-811: Omega (48 components x 6 domains; own domain 1, three science components .5 in maths,
       three history components .6 in verbal, science/history q6-7 .3 across); A = Omega Omega^T + M0 (M0 .08 on every
@@ -832,6 +837,8 @@ mechanisms:
     tests_run:
       - '9 Nov 2026, PISA affect (a separate study): self-efficacy helps more on harder items (+0.036) (findings.yaml
           F-pisa-affect)'
+      - '12 Dec 2026, PISA affect rescored (two-digit maths items scored by the OECD codebook): self-efficacy x demand
+          +0.005 [+0.000, +0.010], about a seventh of +0.036, still SUPPORTED (findings.yaml F-pisa-affect)'
     open_items:
       - "A is fitted to rows now report-only (rederivation-1.md); needs an age-10 test-based far-contrast row or a zero arm"
       - "near/far classes follow world.FAMILY, unsupported at age 10 (DC blind review)"
@@ -1060,7 +1067,9 @@ mechanisms:
                                      .07-.08 (Malmberg & Martin 2019); the short-lag form replaced it in the release base (D0029)'
       - name: "state matters more on harder items"
         mechanism: 'Withheld until the study it comes from is published; the setting stands as set.'
-        discriminating_prediction: "PISA: anxiety costs more on harder items (-0.022), self-efficacy helps more (+0.036); an additive term cannot produce a difficulty slope (findings.yaml F-pisa-affect; archived MODEL-OF-LEARNING.md P8)"
+        discriminating_prediction: "PISA: anxiety costs more on harder items (-0.011; -0.022 before a scoring fix), self-efficacy helps more (+0.005; was +0.036); an additive term cannot produce a difficulty slope (findings.yaml F-pisa-affect; archived MODEL-OF-LEARNING.md P8)"
+        switch: "ANX_DEMAND (0 off; byte-identical off and on with ANX_DC, ANX_DC2 and ANX_OMIT_P at 0; checks/test_anx_demand_identity.py, invariants in checks/test_anx_demand.py): a maths-anxiety trait read against item demand on test sittings, on the observed credit logit and an omission channel; floor in experiments/sel-anx-demand-floor"
+        repo_evidence: "none: a detection floor only (experiments/sel-anx-demand-floor), no data test run"
       - name: effort and attention as two states
         mechanism: "effort (intensity, persistence; Brehm motivational intensity) and attention (sustained focus, lapses, mind-wandering; Smallwood & Schooler) vary separately: high effort with lapses, or focus with little effort"
         discriminating_prediction: "lapses widen both RT tails (McVay & Kane 2012: TUT r .304 with the slow tail, -.260 with the fastest responses) and give errors on easy items at normal or slow speed; low effort gives rapid guesses and giving up on hard items; motive moves the lapse rate (Seli 2015; Epstein 2011, children), so the two are coupled, not independent; the test is whether the slow-tail share and the rapid-guess share can rise together within one session (a single scalar cannot), on ASSISTments 2012-13 ms_first_response and Junyi 2020 RTs after a planted-effect floor (K58)"
@@ -1087,6 +1096,9 @@ mechanisms:
           the model .86; against the persistent term (findings.yaml F-effort-persistence)'
       - '9 Nov 2026, PISA affect (a separate study): anxiety costs more on harder items (-0.022), self-efficacy helps
           more (+0.036): against the additive form (findings.yaml F-pisa-affect)'
+      - '12 Dec 2026, PISA affect rescored (two-digit maths items scored by the OECD codebook): anxiety x demand -0.011
+          [-0.016, -0.007], self-efficacy x demand +0.005 [+0.000, +0.010]; both still SUPPORTED, at half and a seventh
+          of the earlier sizes: still against the additive form, more weakly (findings.yaml F-pisa-affect)'
       - '10 Nov 2026, grey-box removal batch: DRIFT_SD 0 NOT RUN. The rate drift is not in the base (world.py draws it
           only with RIVAL containing C, never adopted, v7a); the quick check changed 0 of 448 statistics. This rival removes
           nothing; recorded as an unadopted rival, corrected'
@@ -1551,7 +1563,14 @@ mechanisms:
       - >-
         Semb & Ellis (1994), https://doi.org/10.3102/00346543064002253 (K57 1.6; ABSTRACT): no differential forgetting
         by ability (equated learning; reviews/2026-11-04-df1-blind-target-review.md: no two-sided bound).
-    wiki: {pending: ingest}
+    wiki:
+      - {observation: bahrick-1987, pooled: true}
+      - {observation: bahrick-1991, pooled: true}
+      - {observation: bahrick-1993, pooled: true}
+      - {observation: conway-1991, pooled: true}
+      - {observation: semb-1994, pooled: true}
+      - {observation: tatel-2025, pooled: true}
+      - {observation: custers-2010, claim: two-thirds-retention-after-one-year, pooled: true}
     current_form: >-
       world.py decay_to 1244-1265: gain above floor x (1 + t_prev/h)/(1 + t_now/h), floor max(theta0, FLOOR_FRAC peak)
       with FLOOR_FRAC .5 (376), a share of the LEVEL (with peak < 0 the component cannot decay); familiarity h x
@@ -1800,7 +1819,12 @@ mechanisms:
       - ret:respond
       - w.friends
       harness: none
-    wiki: {pending: ingest}
+    wiki:
+      - {observation: cen-2008, pooled: true}
+      - {observation: pavlik-2009, pooled: true}
+      - {observation: koedinger-2023, pooled: true}
+      - {observation: pyc-2009-exp2, claim: longer-isi-between-correct-retrievals-higher-final-recall, pooled: true}
+      - {observation: heathcote-2000, pooled: true}
     certainty:  # model map record, PLAYBOOK 5b (4 Nov 2026); checked by mechanisms_registry.py
       equation: 'p_of (world.py 1506-1511): eta = A(level) - delta + mem + idio + ZETA tau + v8e4_es - GAMMA_R over + .5 assist;
         A = 1.6 log(theta/.6) (1358-1359); composite level .5 min + .5 mean (1446); q = notice x respond(logistic(eta), known);
@@ -1983,6 +2007,11 @@ mechanisms:
                                      S3 found learner-level dynamics NOT JUSTIFIED; if the held-out targets stay in band
                                      with RATE_COMMON 1, the per-learner rate is surplus (findings.yaml F-learning-rate,
                                      F-greybox)'
+      - name: approaches to learning raise growth beyond effort
+        mechanism: "conscientiousness pi's behavioural side (attentiveness, persistence, organisation, as teachers rate approaches to learning) scales the learning rate itself, beyond pi's routes through effort, optional practice and quitting"
+        discriminating_prediction: "teacher-rated approaches to learning predict next-year maths growth beyond prior maths and working memory; on ECLS-K:2011 grades 4 to 5 they add +0.036 [+0.021, +0.051] SD per SD, above 0 but under the 0.05 margin: UNDECIDED, so a fit keeps 0 in range"
+        switch: "ATL_GROWTH (0 off; byte-identical off and on with ATL_G 0; checks/test_atl_growth_identity.py, invariants in checks/test_atl_growth.py): rate() times exp(ATL_G z(pi)); floor in experiments/sel-atl-growth-floor"
+        repo_evidence: "none: a detection floor only (experiments/sel-atl-growth-floor), no data test run"
       - name: task-specific combination rule
         mechanism: "each task has its own conjunctivity (min for essential steps, mean or max for alternatives), as in conjunctive vs compensatory knowledge-component models (AFM variants)"
         discriminating_prediction: "on multi-skill items, the weakest component predicts errors far more than the mean on conjunctive tasks and not on compensatory ones; fit both on step data and compare per task type"
@@ -5465,7 +5494,7 @@ mechanisms:
         (test row .12 [.06, .19]; band built the same way about [-.01, .24]); seeds 0-9 mean .289, 2 of 10 above .30.
         Isolated C2 (provisional) reverted; it returns at C2 provisional with no re-run if a blind re-derivation of
         B1_test''s band from the test row contains the reliability-matched value'
-    wiki: {pending: ingest}
+    wiki: {observation: reeve-2013-study2, pooled: true}
     title: Belonging, identity and agency
     status: adopted
     claim: Belonging = affordance x sigmoid(appraisal); identity moves toward belonging and standing; agency moves teacher
@@ -5732,7 +5761,9 @@ mechanisms:
       - ret:composite_item
       - ret:fires
       harness: none
-    wiki: {pending: ingest}
+    wiki:
+      - {observation: poortvliet-2007-study1, pooled: true}
+      - {observation: poortvliet-2007-study2, pooled: true}
     title: Peers, friendship and help networks
     status: adopted
     claim: Mutual friendships by similarity; help to a friend chosen by skill; friends pass misconceptions, explain or answer;

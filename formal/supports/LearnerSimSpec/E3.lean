@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.BigOperators.Fin
 
 /-!
-# Spec of version 1.1.0: E3's state update (`model/e3_core.py` `step`, `model/estimator.py` `run_filter`)
+# Spec of version 1.2.0: E3's state update (`model/e3_core.py` `step`, `model/estimator.py` `run_filter`)
 
 E3's filter on one answer to a one-component (short) item, as `run_filter` runs it with its defaults
 (`adf=True`, the moment-matching step; `decay_read` False, the lazy decay; no gap term, `m.meta["gap"]` None; no

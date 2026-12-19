@@ -5,6 +5,200 @@ digest, the fast tier's reference digest, the target registry's hash and the pap
 
 ## Unreleased
 
+(nothing yet)
+
+## 1.2.0 (tagged v1.2.0; minor, research release learning-model-2026 1.2.0)
+
+A minor release (VERSIONING.md): LAPSE-RLC becomes the default claim reader (D0075, held back from 1.1.1), which changes
+what a mastery claim says by default but not the simulated learners; and one release-base correction, `V8E_PHI_U` .975
+to .976 (D0076, a value rounded twice), which moves the default outputs of the v8 value stack. 1.2.0 takes every change
+merged into `dev` before the release (maintainer, 16 Dec 2026: a version takes every correction found before its
+release), so it also carries the sourced-figure corrections of #540, the wiki references of #536 to #539 and #542, the
+data requests (#525) and four estimator options that are off by default (#523, #524, #535, #537). Every change other
+than D0076 and the claim reader is a switch or option that is off by default, a record, a check, the Lean specification
+or the site, and leaves the release base's outputs unchanged. The research release that reports 1.2.0 is
+learning-model-2026 1.2.0 (a new version of 1.1.0, [10.5281/zenodo.24987476](https://doi.org/10.5281/zenodo.24987476);
+its own DOI is reserved when it is lifted).
+
+- Simulator commit: the release merge into `main` carrying this entry, tagged `v1.2.0`; its code is that of `dev` at
+  8c8c713b642a5a71e47ab7ad2091da3760fee571 with this entry, the Lean specification's cut-over and the component
+  appendix rebuilt from the registry (`model/out/release/component-appendix.md`). The code was first frozen at
+  8bef95a9104643c1dfe4b8758a165d7018cd47c6 (the merge of #522); the merge of `dev` into the release branch brought in
+  every later change.
+- Release base digest: `c6e49e9e1f3fa037`, unchanged since 1.1.0 (`checks/reference/base.json`, checked by the fast
+  tier's BASE check): the digest covers the base's switch set, which D0076 does not change.
+- Fast tier reference, regenerated for D0076: `checks/reference/release-base-n500-seed0.json`, SHA-256
+  41dff6536cd75c1dfce357576a4c1f4bba33c0c54c657c62fafd318236cce032 (1.1.0 and 1.1.1:
+  3ece7e15370a2a6cd542460cce43144a8671339ab34f4c6f00a328284f52aea6); `checks/reference/base.json`, SHA-256
+  30a10f88dc7e0e9e9a659e438b418e9a7b66286a3eef9d8cdd591e36f705f323, unchanged. The 16-seed SDs
+  (`checks/fast-targets-sd.json`) are regenerated too.
+- Target registry: SHA-256 of the listing `<sha256>  <path>` of the three files, sorted by path,
+  29752ac091c93bbc3119f5c5d9db0243e9365923e4d1d4fcd27ed56c61d068f8 (1.1.1:
+  d8e18dbdf25a88912b127450e4ab14c816e61cfa593beda2249b061f315d53c2); only sources and wiki references changed, no band.
+- Lean specification: spec of version 1.2.0 (`formal/supports/LearnerSimSpec/SPEC.json`, `simulator_commit` 8bef95a9104643c1dfe4b8758a165d7018cd47c6);
+  the 1.1.0 spec plus `DecayGap.lean` and `ClaimReader.lean`; six function hashes re-recorded (`school_day`,
+  `_g9_m1_event`, `attempt`, `rate`, `attribute`, `run_filter`), each carried by an `unchanged` record kept as history.
+- Default model output: changed by D0076 (`V8E_PHI_U` .976): 496 of the 739 seed-0 scalars of the fast tier's reference
+  move; every fast target stays in band; on seed 0 P2_self_concept falls to .138, below its band [.15, .60], so the P2
+  pattern check fails there (band review `model/reviews/2026-12-16-band-review-v8e-phi-u.md`). The claims a mastery claim
+  issues also change by default (`CLAIM_READER` `"lapse-rlc"`).
+- Errata: none. Settings registry: 624 entries (1.1.0: 583), every added one behind a switch or option that is off.
+
+Corrections in 1.2.0 (each a value or a source found wrong before the release):
+
+- **Release-base correction: `V8E_PHI_U` .975 to .976** (D0076). The weekly AR(1) coefficient of within-class perceived
+  support is the source's r .41 (Lazarides et al. 2019 Table 2, grade 5 to 6) taken to the 1/36 power, .97554, rounded
+  once. .975 was a second rounding of .9755. Four identity tests compare at .975, the value their pre-switch code reads
+  (`checks/earlier_defaults.py`, `BEFORE_D0076`).
+- **Sourced figures re-read** (#540; no figure, band or release-base value changes): `P9_testing`'s band [.20, .90] is
+  kept and its source note names Rowland (2014) and Adesope et al. (2017) beside Roediger & Karpicke (2006);
+  `OCC_PT_SD`'s .508 is cited to Shavelson, Baxter & Gao (1993), TR 361 Table 3, p. 13; `G9_T1`'s role is fitted (D0006,
+  row 267's S16T2), not sourced; `R56_POT` stays sourced (.317 x .22 / .62, D0010) and now cites St. Hilaire, Chan & Ahn
+  (2024) beside the ten Richland et al. (2009) means.
+
+Changes merged since 1.1.1 that had no line below when the release was cut (added here):
+
+- **Lean supports: observation ties, route bounds and coarse grains** (formal/supports only; no simulator code, default,
+  band or target changes). Six files added to `LearnerSimSupports` from `dev` with their README sections and axiom-audit
+  entries: `ObservationTies.lean`, `MergeExactness.lean` and `ProjectionBound.lean` (README section 27: which knowledge
+  structures an observation channel can and cannot tell apart, when a conjunctive merge is exact, and the n - k
+  projection bound); `RouteProvenance.lean` and the attained upper Frechet bound in `MultipleClaims.lean` (section 28 and
+  section 8: sharp bounds on unaided success when some correct answers came by another route, and the joint claim a set
+  of marginal claims entails); and `Lumpability.lean` (section 29: claim sufficiency and strong lumpability of coarse
+  grains). Brought onto the release branch by cherry-picking the `formal/`-only commits of #548, #549 and #550 from `dev`;
+  every file outside `formal/` except this changelog is byte-identical to the release branch before it.
+
+- **Wiki references: pooled sources linked** (D0028 form; no model output, band or target moves). The pending `wiki:` references for sources that now have learning-wiki observation records point at them: Shavelson 1993 and St. Hilaire 2024 (`derived_in`), Levin 1993, Wu 2021, Custers 2010, Pyc 2009 exp 2, Loibl 2017, Sabella 1999, Zhang 2019, Heathcote 2000, van der Maas 2006, Ocumpaugh 2013, Steinle & Stacey 2003, Kalyuga 2003, Putwain 2019 Table 3 and TIMSS 2019 Grade 4 (Yin & Fishbein 2020), as pooled references; Snell 2007 Fig. 2 ages 9, 10, 12 and 13 as figure references that match. Three entries' citations gain the DOI or author-year their record is matched on (Levin 1993, Ocumpaugh 2013, Yin & Fishbein 2020). `tools/check_wiki_refs.py` accepts a pooled or figure reference to a record with no study DOI when the entry's source text names the record's first author and year (three new cases in `checks/test_check_wiki_refs.py`). Of the references in list form, one pending remains: TIMSS 2015/2011 Grade 4 in V8E2_r_sc_pre, whose entry names no table or value.
+
+- **Release-base correction: `V8E_PHI_U` .975 to .976** (D0076; listed above under Corrections). The weekly AR(1) coefficient of within-class perceived support is the source's r .41 (Lazarides et al. 2019 Table 2, grade 5 to 6) taken to the 1/36 power, .97554, rounded once. .975 was a second rounding of .9755. The release base's switch set and digest are unchanged, but the v8 value stack reads the constant on the base, so outputs move: the fast-tier reference and the 16-seed SDs are regenerated. Every fast target stays in band. On seed 0, P2_self_concept falls to .138, below its band, so the P2 pattern check fails there (band review `model/reviews/2026-12-16-band-review-v8e-phi-u.md`). The constants registry entry now lists `base` among its configurations and points its `wiki:` reference at `lazarides-2019/support-g5-g6-r-student`.
+
+- **Patch: the COVAR-neighbourhood term for cold units, off** (`estimator.covar_map`, `covar_view`, `covar_knn`, `covar_hops`, `covar_item_logit`, `covar_targets`, `covar_features`, `covar_design`, `fit_combiner`, `combiner_forecast`, `combiner_ll`, `COVAR_TERM`). A learner's first answer on a never-met unit is forecast by a logistic model on g's terms (a running residual level g, the item's logit on the MAP learners, log earlier answers, log earlier answers that day) and the estimator's own one-step forecast (E3, with K16's loadings and the graph prior when set); on, it adds the hop-1 COVAR score: the mean deviation from g over units met at hop 1 from the target unit on a co-variation map built from MAP learners only, and its indicator. A research study (the transfer battery, a pre-registered development reading on XES3G5M's training learners) found that the score adds to g's terms and E3 with K16 and the LLM graph prior together, +.00040 [+.00029, +.00052] nats per cold-unit target over 200 family-matched derangements, no worse in either pre-declared stratum; its decision was this term, off by default. Off (`COVAR_TERM = False`, the default) the design is the base's and reads no score; no existing function changes. Seven invariants as property tests (`checks/test_covar_term.py`: OFF, ZERO (a zero score leaves the forecast unchanged), NOREAD (the target row and later rows are never read), MAPONLY, BRUTE, ON, GUARDS). No default, band or target moves; no specified function changes.
+
+- **Patch: EB with its day variance scaled per corpus, off** (`estimator.re_day_scaled`, `pick_day_scale`, `select_re_day_scale`, `RE_DAY_SCALE_GRID`). `re_day_scaled(rec, factor)` is a random-effect setting (an arm's name or a dict) with its day variance sw2 multiplied by factor >= 0; `select_re_day_scale` chooses the factor on a selection set of training learners from the grid (1, 0, .25, .5, 2, 4) by mean per-answer log loss of the random-effect forecast, ties to the factor nearer 1. A research study (e3-session-error) adopted this rival (DAYF) over EB as shipped under the rival rule on both spent corpora it read: the day effect, which on those corpora is almost exactly a session effect, is smaller for E3-A12 than RE_ARMS' simulated fit, and the factors chosen were below 1. The same study found that a separate session offset filtered jointly with E3 beside EB's parallel day effect adds nothing (its selection kept the offset's variance at 0), so no session site is added. Nothing here is a default: `RE_ARMS`, `RE_DEFAULT_ARM` and every existing path are unchanged. Seven invariants as property tests (`checks/test_e3_re_day_scale.py`: NESTS (factor 1 is EB bit for bit), ZERO-W, E3-KEEPS, SCALES, WIDENS, PICK, GUARDS). No default, band or target moves; no specified function changes.
+
+- **Contributor kit: data requests** (`steward/requests/`). Four requests to outside data holders, each with a
+  standard-library script (`drq.py`) that the holder runs on its own systems and that returns aggregates only, in the
+  steward kit's `steward-aggregates-v1` shape: `offer-log` (the scheduler's logged prediction at serving),
+  `assigned-items` (items assigned at random within a skill), `long-retention` (re-tests 7 days to 2 years after
+  practice) and `eedi-human-codes` (a human reference for a rule-coded misconception proxy). Each plants both worlds
+  of its question on the holder's own design, applies the identifiability screen (version 2) at the holder's size as
+  its floor, and scores the real data on the discriminant between the two planted worlds. A synthetic self-test per
+  request reproduces `selftest.expected.json` (run in CI). No model code, default, band or target changes.
+
+- **Patch: E3's unit level in the flat form, off** (`calibrate(units=...)`; `estimator.unit_level`, `units_obs`, `units_item_comp`, `module_posterior`). On, each item is tagged with its units (parts of exactly one module) in place of its modules, and E3 runs at unit grain with the units and the general factor and no module node; a module's state is read as the mean of its units' (`module_posterior`, closed form from the posterior's loadings). A research study found the unit level adds to the module model on XES3G5M held-out answers in a static model of E3's measurement form, and the nested form (units and modules both) not shown better than the flat one; the nested form is the named rival and is not built. Practice is counted on the units. Off, `calibrate` is byte-identical to before. Six invariants as property tests (`checks/test_e3_unit_level.py`: OFF, FLAT1 (one unit per module is the module model: items, prior, forecasts and module reads, 1e-9; the identity labelling bit for bit), AGG (the module read against the brute-force joint posterior), TAGS, REACHES, GUARDS). No default, band or target moves; no specified function changes.
+
+- **Patch: E3's graph prior and K16's loading fit, both off** (`run_filter(graph=...)`, `m.meta["graph"]`; `calibrate(graph=..., loadings_tau=...)`; `estimator.band_kernel`, `graph_prior`, `run_filter_graph`, `run_filter_rank`, `fit_loadings`, `k16_fit_items`). The graph prior correlates the components' own parts along a graph and keeps every marginal variance (u ~ N(0, D^1/2 [I - w diag(BB^T) + w BB^T] D^1/2), B the band kernel of the graph's normalised Laplacian), so the filter runs at rank 1 + R; with K16's free loadings it keeps a message on (g, c_k) per learner and component, as `run_filter_loadings` does at rank 1. The loading fit is a stage after stage 3: per item (b, eg, eu) by penalised Fisher scoring on the rank-r filter's recorded predictive moments, two passes, the loadings' prior N(N1, TAU^2) on K16's standardised scale. Together, at w .75 with a model-coded LLM similarity graph and TAU .25, they are the estimator a research study adopted on XES3G5M (a development reading on a spent corpus); nothing here is a default, and the graph itself is the caller's input. Off, `run_filter` and `calibrate` are byte-identical to before (the only added lines are the dispatch and the guarded stage). Twelve invariants as property tests (`checks/test_e3_graph_prior.py`: OFF, W0 (w 0 is E3, and with loadings `run_filter_loadings`, to 1e-9), PRIOR, KERNEL, ROTATION, FIRST, MOMENTS, SCORE, TAU0 (TAU -> 0 keeps N1), REACHES, GUARDS, CALIBRATE). Built for the default path and decay_read only (the gap term, random effects, spare_general and item variances are refused; no claim-time history). `run_filter` marked unchanged for the spec.
+
+- **Patch: a provided mnemonic as a constructed anchor, off** (`MNEMONIC`, default 0; #511). On, a lesson on a component
+  whose mnemonic is given rescues unencoded items with a chance set by `MN_A`, and a rescued item carries a trace
+  `MN_C (1 + t / MN_HALF)^-1` beside item memory. Its constants were calibrated on Atkinson & Raugh (1975) (#513) and
+  recalibrated after an audit (#515: `MN_C` 3.38, `MN_HALF` 14.5 days); the switch stays off. Not a node of the knowledge
+  map; no default, band or target moves.
+- **Record: PISA 2022 affect moderators rescored** (#514). The source study had scored 15 two-digit-coded PISA 2022
+  maths items wrongly; scored by the OECD codebook, anxiety x item demand is -0.011 [-0.016, -0.007] (was -0.022) and
+  self-efficacy x demand +0.005 [+0.000, +0.010] (was +0.036), both still supported. Text only in `findings.yaml`,
+  `mechanisms.yaml` and `principles.yaml`; no setting reads them. The process-model appendix was regenerated from the
+  registry for these values, with cells naming a held-out statistic withheld (#517).
+- **Patch: a per-subject fatigue spread, off** (`FAT_SD_BY_SUBJECT`, default `()`; #516). Within `FATIGUE`, a
+  per-subject lognormal spread of the fatigue slope; off, or every entry equal to `FAT_SD`, byte-identical; invariants
+  in `checks/test_fatigue_subject.py`.
+- **Patch: a per-learner position drift of the response logit, off** (`POS_DRIFT`, default 0; #522). A symmetric drift
+  of the logit with item position, per subject, with a cross-subject correlation, from its own stream; off, or on with
+  every spread 0, byte-identical; invariants in `checks/test_pos_drift.py`. Settings 621 -> 624.
+
+- **Patch: INFL, an interval layer for E3's weeks-out accuracy, off** (`e3_intervals.INFL`, default 0; `accuracy_interval`, `shared_tau2`, `crossfit_tau2`, `inflation_factor`, `interval_score`; constants in `model/e3_infl.json`). On, the interval for a learner's accuracy over n answers after a gap of 7 days or more widens E3's independence interval pbar +- z sqrt(v) by an additive shared-error variance estimated from E3's own forecast errors: pbar +- z sqrt(v + (pbar (1 - pbar))^2 tau2), tau2 = max(mean over learners with n >= 5 of (e^2 - v) / (pbar (1 - pbar))^2, 0). Adopted by the research programme's e3-assimilation dispersion study (ADOPT-INFL: IS(RAW) - IS(INFL) assist17 +0.031 [+0.023, +0.040], bridge06 +0.007 [+0.001, +0.013]; no n band's lower end at or below -.05; 90% coverage .805 -> .883 and .874 -> .906); every constant and both corpora's tau2 (.046, .039) copied by script from the study, none typed. A layer only: E3's state update and forecasts are unchanged (the module imports nothing of the estimator; no specified function changes, so the spec is untouched). Seven invariants as property tests (`checks/test_e3_infl.py`: FACTOR, NESTS, POINT, RAW-AT-ZERO, BOUNDS, ESTIMATOR, CONSTANTS) and REPRODUCES, which recomputes the study's interval scores to 1e-12 from its input aggregates when `E3_INFL_AGG` names them (they derive from licensed corpora and are never committed here, so CI skips it). Off by default under the switch rule; no default, band or target moves.
+
+- **Patch: K16 free item loadings in E3's filter, off** (`run_filter(loadings=...)`, `m.meta["loadings"]`; `estimator.run_filter_loadings`, `k16_identity`, `k16_std`, `k16_from_std`). On, each item's weight on the general level and on each of its components' own parts is free (multipliers eg, eu on E3's coefficients), and the filter keeps a message on (g, u_k) per learner and component in place of E3's scalar message on s_k, so an item can load on both. At zero departure it is E3 to 1e-9; off, run_filter is byte-identical (the only added line is the dispatch); built for the default path and decay_read (the gap term, random effects, spare_general and item variances are refused; no claim-time history). Six invariants as property tests (`checks/test_e3_loadings.py`: OFF, NESTS, SCALE (the scale step to K16's standardised loadings and its rescale invariance), G-ONLY, REACHES, GUARDS); `run_filter` marked unchanged for the spec. Nothing is fitted here and no default, band or target moves; the loadings are fitted by a separate study.
+
+- **Patch: approaches to learning on growth, off** (`ATL_GROWTH`, default 0; `ATL_G`). On, `rate()` (every lesson,
+  practice and task gain) is multiplied by exp(ATL_G z(pi)), pi's behavioural side scaling the learning rate beyond
+  its routes through effort, optional practice and quitting. The evidence is UNDECIDED (ECLS-K:2011 grades 4 to 5:
+  +0.036 [+0.021, +0.051] SD of next-year maths per SD of teacher-rated approaches to learning, under the 0.05 margin),
+  so this is test-first and a fit keeps 0 in range. `ATL_G` 0.05 is a placeholder; not fitted, no band. Off, and on
+  with ATL_G 0, byte-identical (`checks/test_atl_growth_identity.py`); seven invariants as property tests
+  (`checks/test_atl_growth.py`); `rate` marked unchanged for the spec; floor in `experiments/sel-atl-growth-floor`.
+  No default, band or target moves.
+
+- **Patch: anxiety x item demand on test sittings, off** (`ANX_DEMAND`, default 0; `ANX_DC`, `ANX_DC2`, `ANX_DO`,
+  `ANX_O`, `ANX_OMIT_P`). On, every learner carries a maths-anxiety trait (N(0, 1), its own stream, independent of
+  every other state), and `test_score` reads it against each item's demand (difficulty less the cohort's mean ability
+  on the item's component, standardised over the sitting). Answer channel: the observed credit logit gains
+  (ANX_DC a + ANX_DC2 (a^2 - 1)) dz, centred so a sitting's mean logit is unchanged. Omission channel (ANX_OMIT_P > 0):
+  an item is omitted, scored not correct, with chance logistic(logit(ANX_OMIT_P) + ANX_O a + ANX_DO a dz). The
+  constants hold PISA 2022's printed values (findings.yaml F-pisa-affect, rescored) as placeholders; nothing is fitted
+  and there is no band. Off, and on with every strength at 0, the run is byte-identical to the code before it
+  (`checks/test_anx_demand_identity.py`); eight invariants are property tests (`checks/test_anx_demand.py`); the
+  detection floor reads the study's own statistic on simulated sittings (`experiments/sel-anx-demand-floor`). Practice
+  attempts are unchanged. No default, band or target moves.
+
+- **LAPSE-RLC refitted: N = 45** (D0075's note of 11 Dec 2026; `model/claim_reader.py`, `LAPSE_RLC`). The 1.2.0
+  default claim reader's recency window was chosen from fits that had not converged (one cold start per N); refitted
+  from several starts with a convergence check, the registered rule (largest training likelihood) picks N = 45, and
+  `LAPSE_RLC` takes that fit's N, theta and sigma (theta -2.624, 1.362, .009, -.610, -.887, 6.266, -.300, -.252; sigma
+  .561; was N = 1). `checks/claim-reader-parity.json` regenerated from the reference implementation (E3's digest
+  unchanged). Re-computed on the worlds it was read on, N = 45 holds P4 as N = 1 did, with slightly fewer claims. Only
+  LAPSE-RLC's claims move; E3's claim (`reader="e3"`), every simulated learner, the release base, the fast tier and
+  every target are unchanged (band review `model/reviews/2026-12-11-band-review-lapse-rlc-n45.md`).
+
+- **Spec: the claim readers, E3's claim and LAPSE-RLC** (`formal/supports/LearnerSimSpec/ClaimReader.lean`, spec of
+  version 1.2.0; no code change). Lean definitions of `decide`, `_lapse_tail`, `lapse_mass`, `lapse_features` and
+  `read_claims` with every constant a symbol, and 59 theorems, standard axioms only: bounds (masses, lapses, `LI`), the
+  sign of each input (posterior mean, each design input against its coefficient's sign, the lapse, a learner's and a
+  pair's errors), exactly when a claim is issued, sent to review or withheld, where LAPSE-RLC keeps E3's decision (no
+  taught neighbour), its fixed points (no lapse, a floor at the cut), and the rival pair with E3's claim: LAPSE-RLC's
+  mass is never above E3's, so where it issues E3 issues or reviews. `ClaimQuantile.claim_via_lower_quantile` is
+  restated on the new definitions. Property tests `test_claim_lapse_threshold`, `test_claim_lapse_mass`,
+  `test_claim_lapse_features` and `test_claim_reader_verdicts` run the same statements on the Python; `SPEC.json`
+  hashes the six functions and records `CLAIM_READER`, and the drift guard now also reads `abbrev` and `inductive`
+  definitions. Found and reported, not fixed: the docstring's `pbar` "0 for a learner with no unannounced answer" (it
+  is `LI` that is 0), and `LI`'s fitted coefficient is negative. No default, band or target moves.
+
+- **Spec: a constant log gap across delays means equal decay rates; the drift guard checks named tests**
+  (`formal/supports/LearnerSimSpec/DecayGap.lean`, no code change). Proved, standard axioms only: under an exponential
+  or a power decay law, two learners' log recall differs by the same amount at two distinct delays exactly when their
+  decay rates are equal, and the gap is then their starting-level difference; on the spec's memory definitions, the
+  labile term `G ret` (equal stabilities) and the durable excess over the floor (equal half-lives). Property tests
+  `test_labile_log_gap` and `test_durable_log_gap` run the same on `_g9_m1_ret` and `decay_to`. The drift guard now
+  fails when `SPEC.json` names a property test that does not exist or is not run; it found `test_school_day_calls`
+  (decay_to once per school day, at the day's time, before lessons and attempts) named and never written, now written.
+  No default, band or target moves.
+
+- **Patch: M1 can give a failure with the answer shown a retrieval-sized stability gain, off** (`G9_M1_FB`, default 0).
+  Off (the release), a failed retrieval followed by the answer adds a study-sized increment to M1's stability
+  (`G9_T1 x G9_R102_AS x (1 - R)`, about .11 day on a fresh trace), where a success sets it to at least 33.6 days and then
+  multiplies it. On (> 0), the failure multiplies the stability by `1 + (G9_M1_FB - 1)(1 - R) / (1 - e^-1)`, as a success
+  does with `G9_M1_M`; lessons and restudy keep the study increment. Built as a rival to M1's corrected-error rule (a
+  reading on Duolingo HLR block data finds the release's corrected-error gap widening where the data's holds constant).
+  Not fitted, no band. Off, every output is byte-identical (the fast tier's IDENTITY, and `checks/test_g9_m1_fb.py`,
+  which also carries the switch's invariants as Hypothesis property tests). No default, band or target moves.
+
+- **Patch: E3's forecast can spare the general factor from forgetting, off** (`run_filter(spare_general=True)` or
+  `m.meta["spare_general"]`, default off). On, the forecast reads the general factor's posterior from a second evidence
+  store that receives the same sites but never decays, and each component's own part from the decayed store, so
+  forgetting reaches only the component-specific part of the learner's state. Sites, history and claims read the
+  decayed store as before. Built for a decay-rivals study (its SPARE arm). Off, every
+  output is byte-identical; with no time elapsed, or with forgetting "none", on equals off bit for bit
+  (`checks/test_e3_spare_general.py`). No default, band or target moves.
+
+- **Patch: helplessness lasts its school day, off** (`HELP_DAY`, default 0). Off (the release), learned helplessness
+  decays by `HELP_DECAY` (.7) a school day with no bound, so on solvable practice its per-learner spread grows like a
+  random walk in the number of ability-attributed failures and lowers the mean accuracy of any later topic in the
+  domain: the order-baseline study found it is what makes teaching A before B lower B's
+  practice accuracy at the release. On (1), helplessness is cleared at the end of the school day it arises in: Diener &
+  Dweck 1978 observe the deterioration within one session of unsolvable problems and report nothing across days or
+  topics, and `HELP_TAU`, `EFF_TAU` and `HELP_DECAY` are registered unsourced. Not fitted, no band, not registered.
+  Off, every run is byte-identical (the fast tier's IDENTITY, and `checks/test_help_day.py`, which also carries the
+  switch's invariants as Hypothesis property tests). No fast-tier statistic, band or target moves.
+
+- **Patch: a prerequisite order for the lesson's encoding gate, off** (`PREREQ_GATE`, default 0). Three forms the
+  methods review of a prerequisite order put to test, behind one switch: 1 P1r (the anchor over a component's direct
+  prerequisites, read at current recallability), 2 P2 (a conjunctive gate: a soft minimum over them), 3 P1 (P1r without
+  recallability, a rival). The directed graph is data: `set_prereq_graph(w, links, components)` takes a course's links,
+  each with an evidence status and a state (`a>b`, `b>a`, `either`, `exists`), and a KC-to-component map, which is how
+  a teaching order is passed; else `PREREQ_GRAPH` (a JSON file), else curriculum position. Not fitted, no band, not
+  registered. Off, every run is byte-identical (the fast tier's IDENTITY, and `checks/test_prereq_gate.py`, which also
+  carries the closed forms' invariants as Hypothesis property tests). No fast-tier statistic, band or target moves.
+
 - **Minor (1.2.0): LAPSE-RLC is the default claim reader** (D0075). `CLAIM_READER` moves from `"e3"` to
   `"lapse-rlc"`, so a mastery claim read with no reader named is an unannounced claim: where the component has a taught
   neighbour it allows for the learner choosing the neighbour's procedure, and elsewhere it is E3's decision unchanged.

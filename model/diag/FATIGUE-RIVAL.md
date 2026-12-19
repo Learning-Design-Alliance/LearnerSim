@@ -37,6 +37,38 @@ The review ruled out a depleting resource as the default (K12 E2).
 - The break positions match the closed form.
 - Off by default, so the fast tier is unchanged.
 
+**Per-subject spread** (`FAT_SD_BY_SUBJECT`, `fatigue_sd`; added 12 Dec 2026). A tuple indexed by subject (`MATHS`,
+`SCIENCE`, ...) that replaces `FAT_SD` for each subject it reaches; a subject past its end uses `FAT_SD`. The default
+`()` is off. It was added because one `FAT_SD` sets both subjects' slope SD alike: on TIMSS-shaped booklets LearnerSim
+read science-to-maths SD ratios of .78-1.02, against the .64 TIMSS 2019 needs (the research programme's reading of
+FATIGUE's arms). Each multiplier keeps mean one, and `FAT_RHO` stays the correlation of the log slopes. Its invariants
+are property tests (`checks/test_fatigue_subject.py`, Hypothesis):
+- off, or with every entry equal to `FAT_SD`, slopes, scores and the world's stream are byte-identical to `FAT_SD`
+  alone;
+- each subject's slope is `STAMINA exp(s_d z_d - s_d^2 / 2)` with its own spread, and changing one entry leaves every
+  other subject bit for bit;
+- the cross-subject correlation of log slopes does not depend on the spreads;
+- the SD of a subject's log slope is proportional to its spread;
+- the world's stream is untouched.
+
+**Position drift** (`POS_DRIFT`, `POS_DRIFT_SD_BY_SUBJECT`, `POS_DRIFT_RHO`; `pos_drift_u`, `pos_drift`,
+`pos_drift_eta`; added 15 Dec 2026; off by default). A per-learner drift of the response logit with item position in
+a test sitting, outside effort and outside `FATIGUE`'s multiplier: a non-fatigue source of per-child position slopes
+(warm-up, practice within the test, item-type order). Learner i's drift in subject d is `s_d u_id` logits per 10
+items, where `s_d` is the tuple's entry (no drift past its end) and `u = sqrt(POS_DRIFT_RHO) g + sqrt(1 - POS_DRIFT_RHO)
+e_d` is standard normal from its own stream (`[seed, 5454]`). The logit moves by `-drift (position - mean) / 10`, so
+drifts are symmetric about 0 and each learner's mean logit over a sitting is unchanged. It was added because the
+research programme's per-subject spread reading found the lognormal `FATIGUE` read of the maths slope SD saturating
+near .53 against TIMSS 2019's .62: the multiplier works through effort, whose floor caps the late items. Its invariants
+are tested in `checks/test_pos_drift.py` (identity against the pre-switch code, and Hypothesis):
+- off, or on with every spread 0, the world's arrays, every sitting and the main stream are byte-identical to the
+  code before it; on, the sittings change and the arrays and stream do not;
+- the logit term is `-s_d u_d (pos - mean) / 10` exactly and sums to 0 over each learner's sitting;
+- a subject's drift is `s_d u_d`, so changing another entry leaves it bit for bit;
+- the cross-subject correlation of drifts does not depend on the spreads, and a positive drift lowers the logit of
+  later items;
+- the main stream is untouched.
+
 ## What each arm predicts (a pattern known in advance, not evidence)
 
 `diag/fatigue_rival.py --seed 0` (default 40 sittings of 40 fresh items per subject per learner, 1,500 learners,

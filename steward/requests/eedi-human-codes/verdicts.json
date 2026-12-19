@@ -1,0 +1,18 @@
+{
+ "format": "steward-verdicts-v1",
+ "id": "eedi-human-codes-v1",
+ "note": "Fixed before any holder runs. The statistic is Cohen's kappa between the rule-coded proxy (each question's most-chosen wrong option among a hash-defined half of learners) and a human coder's primary misconception option, over the coded questions.",
+ "seed": 20261215,
+ "min_cell": 20,
+ "min_questions": 50,
+ "statistics": {
+  "kappa_proxy_vs_primary": {
+   "above": 0.6,
+   "below": 0.4,
+   "if_above": "THE RULE-CODED PROXY AGREES WITH THE HUMAN CODES (KAPPA ABOVE .60)",
+   "if_below": "THE RULE-CODED PROXY DOES NOT AGREE WITH THE HUMAN CODES (KAPPA BELOW .40)",
+   "otherwise": "THE RULE-CODED PROXY AGREES MODERATELY WITH THE HUMAN CODES (KAPPA INTERVAL REACHES BETWEEN .40 AND .60)",
+   "unanswerable": "UNANSWERABLE: FEWER THAN 50 QUESTIONS CARRY BOTH A PRIMARY HUMAN CODE AND THE PROXY"
+  }
+ }
+}

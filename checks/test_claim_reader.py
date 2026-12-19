@@ -10,9 +10,10 @@ eight components in a chain, each component taught for 45 days in order, claim d
 fitted on); E3's posterior, answer counts and 4PL item pools drawn at random. Tests:
 
   SELF      the reader's self-test (crossings against an independent bisection, asymptotes, ties, no answers)
-  DEFAULT   the switch's default reader is "e3", and read_claims with no reader named gives exactly E3's claim
-            (decide per component): mass, issue and unresolved byte-identical, and their digest equals the one stored
-            in checks/claim-reader-parity.json, written from decide before the switch existed
+  DEFAULT   the switch's default reader is "lapse-rlc" (D0075), and read_claims with no reader named gives exactly
+            its output; reader "e3" (the default before D0075) still gives exactly E3's claim (decide per component):
+            mass, issue and unresolved byte-identical, their digest equal to the one stored in
+            checks/claim-reader-parity.json, written from decide before the switch existed
   CONDITION each reader names its condition: "e3" announced, "lapse-rlc" unannounced; an unknown reader is refused
   NB0       under "lapse-rlc", every cell with no taught neighbour keeps E3's decision, byte for byte
   FEATURES  LAPSE-RLC's design columns equal the reference implementation's on every cell (to 1e-12)
@@ -109,14 +110,17 @@ def main():
         ref["e3_digest"] = digest(*base)
         REF.write_text(json.dumps(ref) + "\n")
         print("wrote e3_digest")
-    out = CR.read_claims(cells, curves, nbr)
+    out = CR.read_claims(cells, curves, nbr, reader="e3")
     same = all(np.array_equal(x, y) and x.dtype == y.dtype for x, y in zip(base, (out["mass"], out["issue"],
                                                                                  out["unresolved"])))
-    check("DEFAULT", CR.CLAIM_READER == "e3" and out["reader"] == "e3" and same
-          and digest(out["mass"], out["issue"], out["unresolved"]) == ref["e3_digest"],
-          f"reader {CR.CLAIM_READER}; {int(base[1].sum())} of {len(base[1])} cells issued")
-
     lap = CR.read_claims(cells, curves, nbr, reader="lapse-rlc")
+    dflt = CR.read_claims(cells, curves, nbr)
+    as_lap = dflt["reader"] == "lapse-rlc" and all(np.array_equal(dflt[x], lap[x], equal_nan=x in ("lo", "hi"))
+                                                   for x in ("mass", "issue", "unresolved", "lo", "hi"))
+    check("DEFAULT", CR.CLAIM_READER == "lapse-rlc" and as_lap and out["reader"] == "e3" and same
+          and digest(out["mass"], out["issue"], out["unresolved"]) == ref["e3_digest"],
+          f"reader {CR.CLAIM_READER}; e3 issues {int(base[1].sum())} of {len(base[1])} cells, the default "
+          f"{int(dflt['issue'].sum())}")
     try:
         CR.read_claims(cells, curves, nbr, reader="grid")
         refused = False

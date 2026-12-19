@@ -3,3 +3,5 @@ import LearnerSimSpec.Practice
 import LearnerSimSpec.Observation
 import LearnerSimSpec.SchoolDay
 import LearnerSimSpec.E3
+import LearnerSimSpec.DecayGap
+import LearnerSimSpec.ClaimReader

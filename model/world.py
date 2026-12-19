@@ -607,7 +607,7 @@ INSTR_2C = 1  # adopted 2026-10-31 (2c, after review and implementation audit). 
 # EXT_RETAIN .7 is a placeholder with no source. Both default 0 (outputs identical to the base).
 V8E, EXT_TRANSIENT = 0, 0
 V8E_WB, V8E_WP, V8E_PHI_I = 0.13, 0.44, 0.86  # fitted (seed 0): ach -> value, within r(P, value), value stability
-V8E_PHI_U, V8E_ICC, EXT_RETAIN = 0.975, 0.21, 0.7  # Lazarides 2019 Tables 2 and 1; placeholder
+V8E_PHI_U, V8E_ICC, EXT_RETAIN = 0.976, 0.21, 0.7  # Lazarides 2019 Tables 2 and 1 (.41^(1/36) = .97554); placeholder
 # Fix-queue row 113 (heavy batch H3): the day-0 value draw's shared and per-domain SDs (build(); the v8e and v8e2 value
 # updates' innovations take the same shape). V8E_SIG0 is that draw's SD; every read goes through v8e_sig0(), which
 # scales it with the draws relative to these defaults, so a changed draw keeps its normalisation (exact at default).
@@ -717,6 +717,57 @@ STAMINA = 0.2
 # keyed on the seed alone, so the world's stream is untouched. Off, or on with every term at 0: byte-identical.
 FATIGUE = 0
 FAT_SD, FAT_RHO, FAT_EXP, FAT_TRAIN, FAT_TRAIN_SCOPE, FAT_BREAK, FAT_RECOVER = 0.0, 0.0, 0.0, 0.0, "domain", 0, 1.0
+# FAT_SD_BY_SUBJECT (default () = off: every subject uses FAT_SD): the lognormal spread per subject, indexed by domain
+# (MATHS, SCIENCE, ...); a subject past the tuple's end uses FAT_SD. It scales only its own subject's multiplier, keeps
+# each mean one, and leaves FAT_RHO the correlation of the log slopes (the TIMSS arms reading: one FAT_SD could not
+# give TIMSS's maths slope SD .62 beside science .40). Off, or every entry equal to FAT_SD: byte-identical to FAT_SD.
+FAT_SD_BY_SUBJECT = ()
+# POS_DRIFT (switch, default 0 = off; candidate, stamina step 4's next): a per-learner drift of the response logit with
+# item position in a test sitting, outside effort and outside FATIGUE's lognormal multiplier (a non-fatigue source of
+# per-child position slopes: warm-up, practice within the test, item-type order). Learner i's drift in subject d is
+# POS_DRIFT_SD_BY_SUBJECT[d] u_id (logit per 10 items; a subject past the tuple's end has none), with
+# u = sqrt(POS_DRIFT_RHO) g + sqrt(1 - POS_DRIFT_RHO) e_d standard normal, so drifts are symmetric about 0 and
+# POS_DRIFT_RHO is their correlation across subjects. The logit moves by -drift x (position - mean position) / 10, so a
+# learner's mean logit over a sitting is unchanged. Draws come from their own stream keyed on the seed alone. It exists
+# because the lognormal FATIGUE read's maths slope SD saturates near .53 against TIMSS 2019's .62 (its multiplier
+# works through effort, whose floor caps late items). Off, or on with every entry 0: byte-identical.
+POS_DRIFT = 0
+POS_DRIFT_SD_BY_SUBJECT, POS_DRIFT_RHO = (), 0.0
+# ANX_DEMAND (switch, default 0 = off; the SEL anxiety x item-demand candidate: findings.yaml F-pisa-affect, rescored, and
+# its conditional-form follow-up). NOT FITTED, NO BAND, off by default and byte-identical off
+# (checks/test_anx_demand_identity.py; its invariants as property tests in checks/test_anx_demand.py). On, every learner
+# carries a maths-anxiety trait a ~ N(0, 1), drawn once from its own stream keyed on the seed (independent of every other
+# state; the world's stream is untouched), and a test sitting (test_score) reads it against each item's demand: its
+# difficulty less the cohort's mean ability on its component (how hard it is for the cohort, what a test's observed
+# item difficulty measures), standardised over the sitting's cells (dz). Two channels:
+#   answer:   the logit of the observed chance of credit (after slip, guessing and familiarity; before rapid guessing
+#             and confusion, which replace it) gains (ANX_DC a + ANX_DC2 (a^2 - 1)) dz. ANX_DC is the linear anxiety x
+#             demand term (PISA 2022, rescored: -0.0114 [-0.0159, -0.0068] logit per SD of anxiety per SD of demand,
+#             with self-efficacy and belonging in the model); ANX_DC2 bends it smoothly (the follow-up's spline: the local
+#             term rises from about -0.030 at the 10th percentile of anxiety to +0.017 at the 90th; no threshold). Both
+#             terms are centred: their mean over a ~ N(0, 1) is 0 at every demand, and on a fixed form each learner's
+#             sum over the sitting's items is 0, so the sitting's mean logit is unchanged.
+#   omission: with ANX_OMIT_P > 0 an item is omitted (scored not correct) with chance
+#             logistic(logit(ANX_OMIT_P) + ANX_O a + ANX_DO a dz), from the anxiety stream; ANX_OMIT_P 0 is no omission
+#             channel at all. PISA 2022, rescored: anxiety main +0.0254 [+0.0095, +0.0414], anxiety x demand
+#             +0.0009 [-0.0074, +0.0093] on logit omission; omission rate .047.
+# Practice attempts (attempt) are not touched: the evidence is on test sittings. The constants are the study's printed
+# values as placeholders on the observed logit; the floor (experiments/sel-anx-demand-floor) reads the study's own
+# statistic on simulated sittings, and wave 7 fits them. Only test_score reads them.
+ANX_DEMAND = 0
+ANX_DC, ANX_DC2, ANX_DO, ANX_O, ANX_OMIT_P = -0.0114, 0.0, 0.0009, 0.0254, 0.0
+# ATL_GROWTH (switch, default 0 = off; the SEL approaches-to-learning candidate, TEST FIRST: its evidence is UNDECIDED).
+# NOT FITTED, NO BAND, off by default and byte-identical off (checks/test_atl_growth_identity.py; invariants as property
+# tests in checks/test_atl_growth.py). On, the learning rate (rate(), so every lesson, practice and task gain) is
+# multiplied by exp(ATL_G z(pi)), z(pi) conscientiousness standardised over the cohort (draw-free): approaches to
+# learning (attentiveness, persistence, organisation, as teachers rate them) are pi's behavioural side, and the term is
+# growth beyond what pi already does through effort, optional practice and quitting. Source: on ECLS-K:2011
+# (grade 4 to 5 maths, n 5,049), teacher-rated approaches to learning add +0.036 [+0.021, +0.051] SD of next-year maths
+# per SD beyond prior maths and working memory (an errors-in-variables regression), above 0 but under the 0.05 margin,
+# so UNDECIDED; a fit should keep 0 inside its range. ATL_G is a placeholder; the floor (experiments/sel-atl-growth-floor)
+# maps it to the study's statistic. Only rate() reads it.
+ATL_GROWTH = 0
+ATL_G = 0.05
 N_SETTINGS = 24
 FAMILY = {MATHS: SCIENCE, SCIENCE: MATHS, VERBAL: HISTORY, HISTORY: VERBAL}
 CONTEXT_SD = 0.6
@@ -736,6 +787,49 @@ R407_NEW = 0
 RT_BASE, RT_PER_ELEM, RT_CHUNK, RT_SPEED, RT_SD, RT_HINT = 4.0, 3.0, 3.0, 40.0, 0.3, 15.0
 MIS_PER_DOMAIN, MIS_PREV, TRAP_SHARE, MIS_K, MIS_GROW, MIS_CORRECT, MIS_FLOOR = 3, 0.7, 0.4, 4.0, 0.15, 0.15, 0.3
 ENC_FLOOR, ENC_K, ENC_MID, G_UNANCHORED, ACT_DAYS, BETA_LAMBDA = 0.3, 8.0, 0.3, 1 / 8, 10.0, 1.0
+# A provided mnemonic as a constructed anchor for lesson attachment (MNEMONIC; the mnemonics candidate of the
+# new-mechanism process). A calibrated input with no counted test, off by default and byte-identical off
+# (checks/test_mnemonic_identity.py; its invariants as property tests in checks/test_mnemonic.py). On, a lesson on a
+# component whose mnemonic is given (w.mn_given[i, k], a boolean array a design sets; absent, nothing happens) and that
+# the encoding draw left unencoded rescues each covered item (the component's practice pool) with chance
+# (gate(A + MN_A) - gate(A)) / (1 - gate(A)), drawn from the mnemonic's own stream (the main stream is untouched), so
+# the expected share rescued is mn_share(A). A rescued (learner, item) carries an item-locus trace
+# MN_C (1 + t / MN_HALF)^-1 in attempt()'s logit beside item memory, t the days since it was written or last retrieved
+# with success. It is not a node of the knowledge map: theta, half, the hybrid draw and later anchors are unchanged by
+# the lesson; a success through it earns the ordinary practice gain, so it transfers only through practice. MN_A, MN_C
+# and MN_HALF are calibrated (12 Dec 2026, revised after an independent audit; the research programme's
+# mnemonic-calibration study, PROCESS 9, revision 2) on Atkinson & Raugh (1975, doi:10.1037/0278-7393.1.2.126) run on
+# their schedule as printed: three study/test trials a day on Days 1-3, tests without feedback (a failed test attempt
+# gains nothing: KT_FAIL_CREDIT 0 inside the tests, p. 129 "No feedback was given"), the comprehensive test on Day 4 and
+# again 30, 43 and 56 days after Day 0 (Table 2 p. 129, Table 4 p. 131), as the keyword-control accuracy gap, the
+# control matched to Table 2 by study day, N 1500, fitted on spent seeds 0-4 and checked on 10 fresh seeds (Day-4 gap
+# +.251 against +.26, delayed gap +.157 against +.15; both in A&R's 95% interval). MN_A 1.0: fixed at its box top
+# (saturation), not fitted. MN_C 3.38 logits (seed interval 2.73-4.0) and MN_HALF 14.5 d (seed interval 9.3-23.4 d) are
+# fitted jointly, MN_C on the Day-4 gap and MN_HALF on the delayed gap; the bands alone admit MN_C 2-4 and MN_HALF
+# 4-144 d. No source bounds MN_C's box [0, 4]. Conditional on the control: the base reproduces A&R's delayed control
+# (.23-.24 against .28) but not its short-term recency (Day-4 list 3 minus list 1 .04 against .30), and fitted on the
+# keyword arm's levels instead of the gaps MN_HALF is 27.2 d (MN_C 3.22).
+MNEMONIC = 0
+MN_A, MN_C, MN_HALF = 1.0, 3.38, 14.5
+# A prerequisite order for the lesson's encoding gate (PREREQ_GATE; the methods review of a prerequisite order put P1r
+# and P2 to test first, with P1 and the release as rivals; directed coupling is the first rival to the symmetric M). NOT
+# FITTED, NOT REGISTERED, off by default and byte-identical off (checks/test_prereq_gate.py). Off (0, P0, the release):
+# the anchor is the recency-weighted share of all coupled knowledge (anchor_strength). On, a component with direct
+# prerequisites reads them alone, through a directed graph (prereq_graph): 1 P1r, the ordered anchor read at current
+# recallability, A = sum_j W_kj theta_j act_j / sum_j W_kj L_j (act the release's recency weight; Gagne 1962 p. 358,
+# transfer "zero if the lower one cannot be recalled"; on Eedi the dependant's drop tracks the prerequisite's current
+# state); 2 P2, Gagne's conjunctive gate, a weighted soft minimum over the direct prerequisites (weight >= PREREQ_P2_MIN
+# of the row's largest) of each one's share s_j = theta_j act_j / L_j, A = -log(sum_j pi_j exp(-PREREQ_SOFTMIN_K s_j)) /
+# PREREQ_SOFTMIN_K (Gagne 1962 Table 2 p. 361: no learner passed a set while failing a lower one); 3 P1, the rival
+# without recallability (act replaced by taught or not). A component with no direct prerequisite (an empty row) keeps
+# the release anchor. The graph is data: set_prereq_graph (a course's KC links, each with an evidence status, and the
+# order as a KC-to-component map), else the JSON file PREREQ_GRAPH, else curriculum position within each taught domain,
+# W = PREREQ_RHO^(q-1-j) for j < q. PREREQ_RHO, PREREQ_SOFTMIN_K and PREREQ_P2_MIN are judgement, with no source and no
+# band; PREREQ_SOFTMIN_K 20 is the smallest multiple of 5 at which one of up to four direct prerequisites at zero takes
+# the encoding chance below .40 (the review's gate floor; at 10 one of three leaves .43).
+PREREQ_GATE = 0
+PREREQ_GRAPH = ""
+PREREQ_RHO, PREREQ_SOFTMIN_K, PREREQ_P2_MIN = 0.5, 20.0, 0.5
 EXT_PROBS, MC_SHARE = (0.6, 0.3, 0.1), 0.6
 HELP_PROP, HINT_GEN, HINT_REMOVES, HINT_BOOST = 0.5, 0.8, 2, 1.0
 NONE, HINT, ANSWER_AI, HINT_AI = 0, 1, 2, 3
@@ -808,6 +902,17 @@ STYLE_GEN, STYLE_DOM, AB0, EF0, EX0, SSB = 0.3, 0.8, -1.0, 0.0, -0.5, 0.5
 AB_SUCC = 0.5  # #474: a success's base lift on the ability attribution (SSB adds to it); was a literal
 MS_W, STAB_W, TASK_W, CLIM_W = 0.6, 2.0, 2.0, 0.5
 AB_BETA, AB_PAV, HELP_TAU, EFF_TAU, EXT_VAL, HELP_DECAY = 0.02, 0.05, 0.3, 0.15, 0.01, 0.7
+# Helplessness's carry past the school day (HELP_DAY; the order-baseline study).
+# NOT FITTED, NOT REGISTERED, off by default and byte-identical off (checks/test_help_day.py). Off (0, the release):
+# helpless decays by HELP_DECAY a school day with no bound, so on solvable practice its per-learner spread grows like a
+# random walk in the number of failures, and through effort (concave above p .5, with the rapid-guess threshold below)
+# it lowers the mean accuracy of any later topic in the domain: order-baseline found it is the whole of the release's
+# wrong-sign order effect on practice accuracy in Caruso & Resnick 1971 and Resnick et al. 1970 designs (-0.08 SD; with
+# helplessness held fixed +0.01, under HELP_DAY 1 +0.00), not the posttest one in a Sarama 2021 design. On (1): it
+# lasts the school day it arises in and is cleared at its end. Diener & Dweck 1978 (pp. 453-457) observe the deterioration
+# within one session of unsolvable problems and report nothing across days or topics; a learner's stable leaning to
+# ability causes is carried by attribute()'s style and mindset terms, not by this state.
+HELP_DAY = 0
 Q0, Q_RUN, Q_AB, Q_PI, Q_MAP, Q_CLIM = -4.0, 0.74, 1.0, 0.5, 0.5, 0.5
 # Fix-queue row 12: the quitting curve, behind QUIT_CURVE (0 off: the rule above, bit-identical; 1: position term;
 # 2: position term and the flattened error-run step; the release base sets 2, D0009). quit_chance's slot is the
@@ -1074,6 +1179,11 @@ G9_GFIX = 1  # release base (D0063); 0 = the double count, as from D0005 to D006
 # P13_summer_loss on spent seeds with G9_GFIX 1; 20, 30, 45 and 90 tried, D0062; refitted jointly with the practice
 # constants to 33.6053, D0064; 30.0 from D0063 to D0064).
 G9_M1_M, G9_M1_S1 = 5.0, 33.6053
+# G9_M1_FB (0 = off = the release; M1 only; no draws). On (> 0), a failed retrieval followed by the answer (kind 0) gets a
+# multiplicative stability gain like a success's: S = S0 x (1 + (G9_M1_FB - 1)(1 - R) / (1 - e^-1)), S0 = S once the trace has an
+# event, else G9_T1, in place of the study increment; G9_M1_FB = G9_M1_M is a retrieval-sized gain for the failure. Lessons and
+# restudy passes (kinds 2, 3) keep the study increment. A rival to M1's corrected-error rule, not fitted, no band.
+G9_M1_FB = 0.0
 # G9_TT, a durable trace beside M1's labile one (two-trace memory; 0 = off = the release; built on G9 5 only; no draws).
 # Under M1 every gain enters the labile trace G and decays as exp(-t / S), so nothing taught is durable once S has passed.
 # 1 CHAIN (consolidation; Murre, Chessa & Meeter 2013's memory chain, store 1 to store 2): store 1 drains at 1 / S in
@@ -2540,9 +2650,18 @@ def rate(w: World, idx=None):
         r = np.exp(RATE_B * w.b + RATE_V * w.value[:, list(TAUGHT)].mean(1) + w.engage + w.drift)
     if COND_LEVEL or CARRY_KAPPA:  # D0036
         r = r * np.exp(RATE_B * _cond_eff(w))
+    if ATL_GROWTH and ATL_G:  # approaches to learning on growth (draw-free)
+        r = r * atl_mult(w.pi)
     if RATE_COMMON:
         r = np.full_like(r, r.mean())
     return r if idx is None else r[idx]
+
+
+def atl_mult(pi) -> np.ndarray:
+    """ATL_GROWTH: the learning-rate multiplier exp(ATL_G z(pi)), z over the cohort (all 1 when pi does not vary)."""
+    pi = np.asarray(pi, float)
+    sd = pi.std()
+    return np.exp(ATL_G * ((pi - pi.mean()) / sd if sd > 0 else np.zeros_like(pi)))
 
 
 def lessons(w: World, idx=None, ks=None):
@@ -2573,7 +2692,11 @@ def lessons(w: World, idx=None, ks=None):
         if away.any():
             for i in np.flatnonzero(away):
                 w.makeup[i].append(tuple(ks))
+            if MNEMONIC:  # the present only; the absent are rescued, if at all, at their makeup lesson
+                _mn_rescue(w, np.flatnonzero(~away), ks, A[~away], encoded[~away])
             return _lesson_present(w, np.flatnonzero(~away), ks, A, gain, hybrid, mu)
+    if MNEMONIC:
+        _mn_rescue(w, every, ks, A, encoded)
     for c, k in enumerate(ks):
         h = every[hybrid[:, c]]
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
@@ -2622,6 +2745,8 @@ def _lesson_targeted(w: World, idx, ks):
     gain = np.where(encoded, gain, G_UNANCHORED * gain)
     mu = np.column_stack([mis_get(w, idx, k, 0) for k in ks])
     hybrid = (mu > A) & (w.rng.random(A.shape) < 1 / (1 + np.exp(-6 * (mu - A))))
+    if MNEMONIC:
+        _mn_rescue(w, idx, ks, A, encoded)
     for c, k in enumerate(ks):
         h = idx[hybrid[:, c]]
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
@@ -2636,6 +2761,44 @@ def _lesson_targeted(w: World, idx, ks):
     w.span[ix] += SPAN_CASE * (1 - w.span[ix])
 
 
+def mn_share(A):
+    """MNEMONIC: the expected share of lessons the mnemonic rescues at anchor A, gate(A + MN_A) - gate(A) (a share of all
+    lessons, in [0, 1 - ENC_FLOOR])."""
+    def gate(a):
+        return ENC_FLOOR + (1 - ENC_FLOOR) / (1 + np.exp(-ENC_K * (a - ENC_MID)))
+    return gate(A + MN_A) - gate(A)
+
+
+def _mn_rescue(w: World, rows, ks, A, encoded):
+    """MNEMONIC: for learners rows (A and encoded are their rows, one column per component of ks), each covered item of a
+    component whose mnemonic is given, on a lesson the draw left unencoded, is rescued with chance
+    mn_share(A) / (1 - gate(A)) from the mnemonic's own stream; a rescued cell's trace is set to MN_C, written today."""
+    given = getattr(w, "mn_given", None)
+    if given is None or len(rows) == 0:
+        return
+    if getattr(w, "mn_s", None) is None:
+        w.mn_s = np.zeros(w.stab.shape)
+        w.mn_t = np.zeros(w.stab.shape)
+        w.mn_rng = np.random.default_rng([int(w.seed), 6601])
+    rows = np.asarray(rows)
+    cal = calendar(w.day)
+    g = ENC_FLOOR + (1 - ENC_FLOOR) / (1 + np.exp(-ENC_K * (A - ENC_MID)))
+    r = mn_share(A) / np.maximum(1 - g, 1e-12)
+    for c, k in enumerate(ks):
+        items = w.practice_items[k, :w.practice_n[k]]
+        u = w.mn_rng.random((len(rows), len(items)))
+        m = (given[rows, k] & ~encoded[:, c])[:, None] & (u < r[:, c][:, None])
+        ii, jj = np.nonzero(m)
+        w.mn_s[rows[ii], items[jj]] = MN_C
+        w.mn_t[rows[ii], items[jj]] = cal
+
+
+def mn_term(w: World, idx, item, cal):
+    """MNEMONIC: the trace's logit term for learners idx on items item, MN_C (1 + t / MN_HALF)^-1 where written, else 0."""
+    s = w.mn_s[idx, item]
+    return np.where(s > 0, s / (1 + np.maximum(cal - w.mn_t[idx, item], 0) / MN_HALF), 0.0)
+
+
 def anchor_strength(w: World, ks, L, organiser=False):
     """Coupled knowledge, weighted by how recently each anchor was used (or fully, with an organiser),
     as a share of what the coupled components could hold."""
@@ -2645,10 +2808,89 @@ def anchor_strength(w: World, ks, L, organiser=False):
         act = np.ones_like(act)
     Mk = w.M[ks]  # (len ks, K)
     A = (w.theta * act) @ Mk.T / np.maximum(L @ Mk.T, 1e-9)
+    if PREREQ_GATE:  # a prerequisite order (P1r, P2, P1); off: the release anchor
+        A = prereq_anchor(prereq_graph(w)[ks], w.theta, act if PREREQ_GATE != 3 else (w.last_prac >= 0) * 1.0, L, A)
     if ABL_ANCHOR == 1:  # ablation: no between-learner dependence on other components, the cohort mean kept
         return np.broadcast_to(A.mean(0, keepdims=True), A.shape).copy()
     if ABL_ANCHOR == 2:  # ablation: no anchor (as C_COUPLING 0.0 makes it)
         return np.zeros_like(A)
+    return A
+
+
+PREREQ_STATUSES = ("hard", "tested", "co-variation only", "proposed direction", "unknown")
+
+
+def set_prereq_graph(w: World, links, components) -> np.ndarray:
+    """PREREQ_GATE's directed graph from a course's links, in a sequence planner's link schema: each link
+    {"pair": [a, b], "status": one of PREREQ_STATUSES, "state": "a>b" | "b>a" | "either" | "exists", "weight": > 0,
+    default 1}; components maps each KC id to the component that teaches it, so a teaching order is passed as this map
+    (the KC taught at curriculum position q of domain d is comp(d, q)). "a>b" makes a a direct prerequisite of b;
+    "exists" (co-variation only: a link with no direction) makes each a prerequisite of the other; "either" and
+    "unknown" add nothing. Stores and returns W, W[k, j] the weight of j as k's prerequisite."""
+    W = np.zeros((K, K))
+    for ln in links:
+        a, b = ln["pair"]
+        status, state, wt = ln["status"], ln["state"], float(ln.get("weight", 1.0))
+        if status not in PREREQ_STATUSES or state not in ("a>b", "b>a", "either", "exists") or not wt > 0:
+            raise ValueError(f"prerequisite link {ln}: status, state or weight outside the schema")
+        if (status == "co-variation only") != (state == "exists"):
+            raise ValueError(f"prerequisite link {ln}: 'exists' is the state of a co-variation-only link, and only its")
+        ka, kb = components[a], components[b]
+        if status == "unknown" or state == "either":
+            continue
+        if state in ("a>b", "exists"):
+            W[kb, ka] = wt
+        if state in ("b>a", "exists"):
+            W[ka, kb] = wt
+    np.fill_diagonal(W, 0.0)
+    w.prereq_W = W
+    return W
+
+
+def prereq_graph(w: World) -> np.ndarray:
+    """PREREQ_GATE's graph: the one set_prereq_graph stored, else PREREQ_GRAPH's file ({"components": {kc: k},
+    "links": [...]}), else curriculum position in each taught domain, W[comp(d, q), comp(d, j)] = PREREQ_RHO^(q-1-j)."""
+    W = getattr(w, "prereq_W", None)
+    if W is not None:
+        return W
+    if PREREQ_GRAPH:
+        import json
+        with open(PREREQ_GRAPH) as f:
+            g = json.load(f)
+        return set_prereq_graph(w, g["links"], g["components"])
+    W = np.zeros((K, K))
+    for d in TAUGHT:
+        for q in range(PER_DOMAIN):
+            for j in range(q):
+                W[comp(d, q), comp(d, j)] = PREREQ_RHO ** (q - 1 - j)
+    w.prereq_W = W
+    return W
+
+
+def prereq_anchor(Wk, theta, act, L, A0):
+    """The encoding anchor under PREREQ_GATE for components with rows Wk (len ks, K) of the prerequisite graph: rows with
+    no prerequisite keep A0 (the release anchor); the others read their direct prerequisites only. P1r and P1 (1, 3): the
+    weighted share sum_j W_kj theta_j act_j / sum_j W_kj L_j. P2 (2): the soft minimum, weights pi over the prerequisites
+    whose weight is at least PREREQ_P2_MIN of the row's largest, of s_j = theta_j act_j / L_j; it lies between the
+    smallest s_j and the pi-weighted mean, and tends to the smallest as PREREQ_SOFTMIN_K grows. Draw-free."""
+    A = A0.copy()
+    has = Wk.max(1) > 0
+    if not has.any():
+        return A
+    held = theta * act
+    if PREREQ_GATE in (1, 3):
+        r = np.flatnonzero(has)
+        A[:, r] = held @ Wk[r].T / np.maximum(L @ Wk[r].T, 1e-9)
+        return A
+    if PREREQ_GATE != 2:
+        raise ValueError(f"PREREQ_GATE {PREREQ_GATE} is not a form (0, 1 P1r, 2 P2, 3 P1)")
+    s = held / np.maximum(L, 1e-9)
+    for c in np.flatnonzero(has):
+        j = np.flatnonzero(Wk[c] >= PREREQ_P2_MIN * Wk[c].max())
+        pi = Wk[c, j] / Wk[c, j].sum()
+        sj = s[:, j]
+        m = sj.min(1)
+        A[:, c] = m - np.log(np.exp(-PREREQ_SOFTMIN_K * (sj - m[:, None])) @ pi) / PREREQ_SOFTMIN_K
     return A
 
 
@@ -2977,6 +3219,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     mem = MEM_FAST * np.exp(-lag / MEM_FAST_DAYS) + MEM_DUR * R
     if WD_SHORT:  # row 401: the short item trace
         mem = mem + item_short(w, idx, item, cal)
+    if MNEMONIC and getattr(w, "mn_s", None) is not None:  # the mnemonic's item-locus trace
+        mem = mem + mn_term(w, idx, item, cal)
     if tau is None:
         tau = effort(w, idx, d)
     if R188_MOT:  # rows 55/188 follow-up H4-MOT: guidance on what is known lowers effort, on what is not raises it
@@ -3402,6 +3646,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         w.wd_t[idx] = np.minimum(w.wd_t[idx] + rt + WD_GAP_S, WD_DAY_MAX)
     w.week_correct[idx, d] += y
     w.week_n[idx, d] += 1
+    if MNEMONIC and learn and getattr(w, "mn_s", None) is not None:  # a link retrieved with success is practised
+        hit = np.asarray(y, bool) & (w.mn_s[idx, item] > 0)
+        w.mn_t[idx[hit], item[hit]] = cal
     return y
 
 
@@ -3566,7 +3813,10 @@ def school_day(w: World, extra=None):
         w.yesterday_acc = np.where(n_today > 0, acc_today / np.maximum(n_today, 1), w.yesterday_acc)
     if extra is not None:
         extra(w)
-    w.helpless *= HELP_DECAY
+    if HELP_DAY:  # helplessness lasts its school day (off: the release's day-level decay)
+        w.helpless[:] = 0.0
+    else:
+        w.helpless *= HELP_DECAY
     if "C" in RIVAL:
         phi_d = 0.5 ** (1 / DRIFT_HALF)
         w.drift = phi_d * w.drift + np.sqrt(1 - phi_d ** 2) * w.rng.normal(scale=DRIFT_SD, size=n)
@@ -4184,12 +4434,19 @@ def fatigue_z(seed: int) -> np.ndarray:
     return np.sqrt(FAT_RHO) * shared[:, None] + np.sqrt(1.0 - FAT_RHO) * own
 
 
+def fatigue_sd(d: int) -> float:
+    """FATIGUE: the lognormal spread of subject d's slope multiplier: FAT_SD_BY_SUBJECT[d] where the tuple reaches d,
+    else FAT_SD (so with the tuple empty, every subject's is FAT_SD)."""
+    return FAT_SD_BY_SUBJECT[d] if d < len(FAT_SD_BY_SUBJECT) else FAT_SD
+
+
 def fatigue_slope(w: World, d: int, th: np.ndarray) -> np.ndarray:
     """FATIGUE: each learner's stamina slope (tau units per 10 items) on a test of subject d; th the learner-by-item
     knowledge the test reads. Every factor is 1 when its constant is 0, so the slope is STAMINA exactly."""
     mult = np.ones(N_LEARNERS)
-    if FAT_SD:
-        mult = mult * np.exp(FAT_SD * fatigue_z(w.seed)[:, d] - FAT_SD ** 2 / 2.0)
+    sd = fatigue_sd(d)
+    if sd:
+        mult = mult * np.exp(sd * fatigue_z(w.seed)[:, d] - sd ** 2 / 2.0)
     if FAT_EXP:
         a = th.mean(axis=1)
         mult = mult * np.exp(-FAT_EXP * (a - a.mean()) / (a.std() or 1.0))
@@ -4197,6 +4454,27 @@ def fatigue_slope(w: World, d: int, th: np.ndarray) -> np.ndarray:
         days = w.prac_days[:, d] if FAT_TRAIN_SCOPE == "domain" else w.prac_days.sum(axis=1)
         mult = mult * np.exp(-FAT_TRAIN * np.log1p(days))
     return STAMINA * mult
+
+
+def pos_drift_u(seed: int) -> np.ndarray:
+    """POS_DRIFT: each learner's standard-normal drift deviate per subject, (N_LEARNERS, N_DOMAINS), from its own stream
+    keyed on the seed alone (draws nothing from the world); POS_DRIFT_RHO is the correlation across subjects."""
+    g = np.random.default_rng([seed, 5454])
+    shared = g.standard_normal(N_LEARNERS)
+    own = g.standard_normal((N_LEARNERS, N_DOMAINS))
+    return np.sqrt(POS_DRIFT_RHO) * shared[:, None] + np.sqrt(1.0 - POS_DRIFT_RHO) * own
+
+
+def pos_drift(w: World, d: int) -> np.ndarray:
+    """POS_DRIFT: each learner's logit drift per 10 items on a test of subject d (0 past the tuple's end or at SD 0)."""
+    sd = POS_DRIFT_SD_BY_SUBJECT[d] if d < len(POS_DRIFT_SD_BY_SUBJECT) else 0.0
+    return sd * pos_drift_u(w.seed)[:, d] if sd else np.zeros(N_LEARNERS)
+
+
+def pos_drift_eta(w: World, d: int, n_items: int) -> np.ndarray:
+    """POS_DRIFT: the (N_LEARNERS, n_items) term added to the response logit: -drift x (position - mean) / 10."""
+    pos = np.arange(n_items, dtype=float)
+    return -pos_drift(w, d)[:, None] * ((pos - pos.mean()) / 10.0)[None, :]
 
 
 def fatigue_position(n_items: int) -> np.ndarray:
@@ -4276,6 +4554,8 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     if OBS_2PL:
         core = a_it * core
     eta = core + ZETA * tau + noise
+    if POS_DRIFT and any(POS_DRIFT_SD_BY_SUBJECT):  # draw-free: own stream keyed on the seed
+        eta = eta + pos_drift_eta(w, d, n_items)
     if IL_D2:
         eta = eta + d2_eta_grid(w, k)
     if OCC_SD:  # the sitting's occasion state: own stream per learner, day and domain
@@ -4287,6 +4567,9 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     q = respond(logistic_resp(eta), known(th / Lk)) / (1 + np.exp(-(NOTICE_K * (span - dist) + NOTICE_0)))
     lure = (np.random.default_rng(form) if form is not None else w.rng).random(n_items)
     p = RSP.observed(q, fmt == "mc", FAM_REC, np.take_along_axis(w.fam, k, 1), (1 - lure), options=options)
+    if ANX_DEMAND:  # anxiety x item demand, the answer channel, on the observed credit logit (draw-free; the trait is
+        a_x, dz = anx_trait(w)[:, None], demand_z(delta - item_cohort_ability(th, k))  # drawn once, own stream)
+        p = anx_answer_p(p, a_x, dz)
     p = np.where(tau < -1.8, RSP.floor(fmt == "mc", options) if FIX_GUESS_FLOOR else RSP.CHANCE_MC, p)
     if select:
         in_pool = np.zeros(K + 1, bool)
@@ -4309,7 +4592,65 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
         confused = w.rng.random((n, n_items)) < 1 - (1 - p_l) * (1 - p_r)
         p = np.where(confused, RSP.floor(fmt == "mc", options), p)
     y = w.rng.random((n, n_items)) < p
+    if ANX_DEMAND and ANX_OMIT_P > 0:  # the omission channel: drawn from the anxiety stream, after the main draws
+        omit = w.anx_rng.random((n, n_items)) < anx_omit_p(a_x, dz)
+        y = y & ~omit
+        w.anx_omit = omit  # the last sitting's omissions, for a harness (read by no dynamics)
     return (y, k) if raw else y.mean(1)
+
+
+def anx_trait(w: World) -> np.ndarray:
+    """ANX_DEMAND: each learner's maths-anxiety trait, N(0, 1), drawn once from its own stream keyed on the seed (with
+    the omission stream beside it); the world's stream is untouched."""
+    if getattr(w, "anx", None) is None:
+        g = np.random.default_rng([int(w.seed), 7741])
+        w.anx = g.standard_normal(N_LEARNERS)
+        w.anx_rng = np.random.default_rng([int(w.seed), 7742])
+    return w.anx
+
+
+def item_cohort_ability(th, k) -> np.ndarray:
+    """ANX_DEMAND: for each cell of a sitting (components k, the learners' knowledge th, both n x items), the cohort's mean
+    ability on the cell's component, so that difficulty less it is how hard the item is for the cohort (the demand a test's
+    observed item difficulty measures)."""
+    k, a = np.asarray(k), ability(np.asarray(th))
+    s = np.zeros(K)
+    c = np.zeros(K)
+    np.add.at(s, k.ravel(), a.ravel())
+    np.add.at(c, k.ravel(), 1)
+    return (s / np.maximum(c, 1))[k]
+
+
+def demand_z(delta) -> np.ndarray:
+    """ANX_DEMAND: item demand standardised over the sitting's cells (0 when it is the same everywhere)."""
+    delta = np.asarray(delta, float)
+    sd = delta.std()
+    return (delta - delta.mean()) / sd if sd > 0 else np.zeros_like(delta)
+
+
+def anx_answer_term(a, dz):
+    """ANX_DEMAND, answer channel: (ANX_DC a + ANX_DC2 (a^2 - 1)) dz on the response logit (0 where both terms are 0)."""
+    if not ANX_DC and not ANX_DC2:
+        return 0.0
+    return (ANX_DC * a + ANX_DC2 * (a * a - 1.0)) * dz
+
+
+def anx_answer_p(p, a, dz):
+    """ANX_DEMAND, answer channel: the chance of credit p moved by anx_answer_term on its logit (p unchanged, the same
+    array, where both terms are 0)."""
+    t = anx_answer_term(a, dz)
+    if np.isscalar(t) and t == 0.0:
+        return p
+    pc = np.clip(p, 1e-12, 1 - 1e-12)
+    return 0.5 * (1.0 + np.tanh(0.5 * (np.log(pc) - np.log1p(-pc) + t)))
+
+
+def anx_omit_p(a, dz):
+    """ANX_DEMAND, omission channel: logistic(logit(ANX_OMIT_P) + ANX_O a + ANX_DO a dz); 0 when ANX_OMIT_P is 0."""
+    if ANX_OMIT_P <= 0:
+        return np.zeros(np.broadcast(a, dz).shape)
+    base = np.log(ANX_OMIT_P / (1.0 - ANX_OMIT_P))
+    return 0.5 * (1.0 + np.tanh(0.5 * (base + ANX_O * a + ANX_DO * a * dz)))  # the logistic, without overflow
 
 
 def d2_dissim(w: World, k):
@@ -4857,6 +5198,9 @@ def _g9_m1_event(w, i, k, kind, R, cal):
     succ = kind == 1
     first = succ & ~w.g9_succ[i, k]
     study = np.where(seen, S, G9_T1) + G9_T1 * G9_R102_AS * (1 - Rt)
+    if G9_M1_FB > 0:
+        fb = np.where(seen, S, G9_T1) * (1 + (G9_M1_FB - 1) * (1 - Rt) / (1 - np.exp(-1.0)))
+        study = np.where(kind == 0, fb, study)
     w.g9_S[i, k] = np.where(first, np.maximum(S, G9_M1_S1), np.where(succ, S * sinc, study))
     w.g9_succ[i, k] = w.g9_succ[i, k] | succ
     w.g9_seen[i, k] = True
