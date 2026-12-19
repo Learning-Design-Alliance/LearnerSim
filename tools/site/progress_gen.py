@@ -1,4 +1,4 @@
-"""The Progress page body (progress.html): where each part of LearnerSim stands now, beside version 1.0.0.
+"""The Progress page body (progress.html): where each part of LearnerSim stands now, beside version 1.2.0.
 
 Three kinds of input, each dated on the page:
 - LearnerSim's own registries, read at build time: process models (model/mechanisms.yaml), targets
@@ -8,8 +8,9 @@ Three kinds of input, each dated on the page:
   file; never edit a number in it by hand.
 - issues.json: the open issues by label, fetched by build.py with the GitHub REST API (see build.py).
 
-Version 1.0.0's column is fixed: PM below is the release's Table 2. A process model whose level now differs from it
-needs its "to move up" text rewritten in NEXT_NOW, or the build stops.
+Version 1.2.0's column is fixed: PM below is the process-model registry as released with 1.2.0 (the rungs and rivals
+of the release's component appendix; version 1.0.0's Table 2 before it). A process model whose level now differs from
+it needs its "to move up" text rewritten in NEXT_NOW, or the build stops.
 """
 import collections, json, pathlib, re, subprocess, sys
 import yaml
@@ -31,26 +32,29 @@ LEVELS = [  # (V1 rung, V1 name, plain name, plain meaning)
 ]
 R = {"none": 0, "C0": 1, "C1": 2, "C2": 3, "C3": 4, "C4": 5, "C5": 6, "C6": 7}
 NAME = {0: "Not yet stated", **{i + 1: l[2] for i, l in enumerate(LEVELS)}}
-# (id, plain name, layer, rung at 1.0.0, rivals recorded at 1.0.0, what the next level needs: V1 Table 2, in words)
+# (id, plain name, layer, rung at 1.2.0, rivals recorded at 1.2.0, what the next level needs, in words)
 PM = [
  ("coupling", "Coupling between knowledge components", "Knowledge", "C2", 9, "Settings fitted by a stated rule: its three settings are judgment, and no statistic on data already used separates coupling from a common cause."),
  ("memory-forgetting", "Forgetting", "Knowledge", "C1", 4, "Code checked: the specified form of the forgetting floor is not yet built."),
- ("spacing", "Spacing", "Knowledge", "C1", 2, "Code checked: a check of the spacing rule against a case worked out by hand, in the code's tests."),
+ ("spacing", "Spacing", "Knowledge", "C2", 2, "Fit the size of the gain from a spaced success and the cost of a failure by a rule written before "
+                                              "looking, on data already spent, or find a source for their sizes."),
  ("item-memory", "Memory for individual items", "Knowledge", "C1", 3, "Code checked: checks of how retrievable an item is, and of how its memory strengthens, against cases worked out by hand."),
  ("lesson-attachment", "Lessons attach to prior knowledge", "Knowledge", "C1", 2, "Code checked: checks of the lesson gain and of how it is kept, against cases worked out by hand."),
  ("chunking", "Chunking", "Knowledge", "C0", 2, "Rivals named: its specification did not pass the review by a second model family after three revisions."),
  ("transfer-span", "Transfer and noticing", "Knowledge", "C2", 3, "Settings fitted by a stated rule: seven settings are judgment, and its targets come from other ages and are read for direction only."),
  ("discrimination", "Telling similar problems apart", "Knowledge", "C1", 3, "Code checked: a check of the rule for confusing neighboring knowledge components against a case worked out by hand."),
  ("misconceptions", "Misconceptions and conceptual change", "Knowledge", "C1", 3, "Code checked: a check of the rule that changes a misconception against a case worked out by hand."),
- ("known-state", "Knowing, but for a slip", "Knowledge", "C1", 3, "Code checked: checks of the known state and the slip against cases worked out by hand."),
- ("response-and-within-task-learning", "Answering, and learning within an attempt", "Knowledge", "none", 3, "Stated with a source: a source for the logarithmic scale on which ability is read."),
+ ("known-state", "Knowing, but for a slip", "Knowledge", "C1", 3, "Code checked: checks of the known state and the slip against cases worked out by hand. The checks were added on 3 December 2026; the level moves once they are reviewed."),
+ ("response-and-within-task-learning", "Answering, and learning within an attempt", "Knowledge", "C0", 4, "Write the result that would count against it: a gain per attempt outside the "
+                                                                                                      "sourced range, or failed answers teaching more than successes."),
  ("task-class-rich-tasks", "Rich tasks", "Knowledge", "C1", 3, "Code checked: a check of the rich-task score against a case worked out by hand."),
  ("summer-break", "The summer break", "Knowledge", "C0", 2, "Rivals named: a finding it was not tuned to; its only target is the one its settings were fitted to."),
  ("self-concept-comparison", "Self-concept by comparison", "Beliefs and value", "C1", 7, "Code checked: a check of the weekly update's resting point."),
  ("value-achievement", "Valuing mathematics", "Beliefs and value", "C2", 5, "Settings fitted by a stated rule: no setting of the form or its rivals met its targets in three rounds of fitting."),
  ("belonging-identity", "Belonging and identity", "Beliefs and value", "C1", 8, "Code checked: checks of belonging and the weekly updates against cases worked out by hand."),
  ("attribution-persistence", "Explaining success and failure, and persisting", "Beliefs and value", "C1", 5, "Code checked: checks of attribution and of quitting against cases worked out by hand."),
- ("effort-state", "Effort and the state that day", "State that day", "none", 7, "Stated with a source: sources for the state carried from day to day and for the episodes of engagement."),
+ ("effort-state", "Effort and the state that day", "State that day", "C0", 8, "Write the result that would count against it, such as a share of effort's variation between "
+                                                                                 "lessons outside the sourced 17% to 41%, and read the sources not yet read."),
  ("cognitive-load", "Working-memory load", "State that day", "C1", 4, "Code checked: a likely defect in the route a chunked task takes, and a check against a case worked out by hand."),
  ("age-development", "Growing up", "Traits, home and growth", "C1", 2, "Code checked: checks of capacity growth and puberty against cases worked out by hand; all 18 of its settings are judgment."),
  ("parental-help", "Help from parents with homework", "Traits, home and growth", "C2", 3, "Settings fitted by a stated rule: three settings are judgment, with no fitting rule stated."),
@@ -59,30 +63,20 @@ PM = [
  ("peer-help-networks", "Friends and help between peers", "Action", "C1", 5, "Code checked: checks of friendship and of the choice of helper against cases worked out by hand."),
  ("discussion-persuasion", "Discussion between partners", "Action", "C1", 2, "Code checked: a check of how partners switch answers against a case worked out by hand."),
  ("observation-measurement", "Observation and scoring", "Observation", "C2", 2, "Settings fitted by a stated rule: the spreads of items, learners and raters on the default path are judgment."),
- ("familiarity-recognition", "Recognizing a familiar answer", "Observation", "C1", 2, "Code checked: a check of recognition on multiple choice against a case worked out by hand."),
+ ("familiarity-recognition", "Recognizing a familiar answer", "Observation", "C2", 2, "Fit how fast familiarity grows and fades by a rule written before looking, on data "
+                                                                                       "already spent."),
  ("option-elimination", "Eliminating options", "Observation", "C1", 3, "Code checked: a check of how a wrong option is picked against a case worked out by hand."),
  ("state-estimation", "Estimating what a learner knows (E3)", "Estimation", "C1", 5, "Code checked, inside the simulator: no target reads the estimate there. (Outside the simulator, the estimator has been tested on real tutor logs.)"),
 ]
 assert len(PM) == 29
-assert collections.Counter(p[3] for p in PM) == {"C1": 19, "C2": 6, "C0": 2, "none": 2}
-# Process models added since 1.0.0 (switches off by default): plain name and what the next level needs.
+assert collections.Counter(p[3] for p in PM) == {"C1": 17, "C2": 8, "C0": 4}
+# Registry entries beyond version 1's 29 (switches off by default): plain name and what the next level needs.
 NEW = {
- "carry-over": ("Carry-over of learning conditions", "Stated with a source: sources for its settings, and a decision on which events change a learner's learning conditions."),
- "attendance": ("Attendance", "Stated with a source: a check of what one missed day costs; absence concentrated in some learners, and classmates' absences, are not yet modelled."),
+ "carry-over": ("Carry-over of learning conditions", "Sources for its settings, and a decision on which events change a learner's learning conditions."),
+ "attendance": ("Attendance", "A check of what one missed day costs; absence concentrated in some learners, and classmates' absences, are not yet modelled."),
 }
-NEXT_NOW = {     # id -> plain "to move up" text, for a process model whose level differs from 1.0.0
- "spacing": "Fit the size of the gain from a spaced success and the cost of a failure by a rule written before "
-            "looking, on data already spent, or find a source for their sizes.",
- "response-and-within-task-learning": "Write the result that would count against it: a gain per attempt outside the "
-                                      "sourced range, or failed answers teaching more than successes.",
- "effort-state": "Write the result that would count against it, such as a share of effort's variation between "
-                 "lessons outside the sourced 17% to 41%, and read the sources not yet read.",
- "familiarity-recognition": "Fit how fast familiarity grows and fades by a rule written before looking, on data "
-                            "already spent.",
-}
-NOTE_NOW = {    # a step taken since 1.0.0 that has not yet moved the level
- "known-state": "The checks against cases worked out by hand were added on 3 December 2026; the level moves once they are reviewed.",
-}
+NEXT_NOW = {}   # id -> plain "to move up" text, for a process model whose level differs from 1.2.0
+NOTE_NOW = {}   # id -> a step taken since 1.2.0 that has not yet moved the level
 LAYERS = ["Knowledge", "Beliefs and value", "State that day", "Traits, home and growth", "Action", "Observation",
           "Estimation", "Off by default"]
 
@@ -103,8 +97,8 @@ def table(head, rows, num=(), caption=""):
     cls = lambda i: ' class="num"' if i in num else ""
     th = "".join(f'<th scope="col"{cls(i)}>{h}</th>' for i, h in enumerate(head))
     body = "".join("<tr>" + "".join(f"<td{cls(i)}>{c}</td>" for i, c in enumerate(r)) + "</tr>" for r in rows)
-    cap = f"<caption>{caption}</caption>" if caption else ""
-    return f'<div class="tablewrap"><table>{cap}<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
+    cap = f"<caption><span>{caption}</span></caption>" if caption else ""
+    return f'<div class="tablewrap" tabindex="0"><table>{cap}<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 def meters(rows, total, alt=False):
@@ -130,7 +124,7 @@ def process_models():
     for pid, name, layer, rung, riv, nxt in PM:
         m = ms.get(pid)
         if m is None:
-            sys.exit(f"progress_gen: {pid} is in 1.0.0's Table 2 but not in model/mechanisms.yaml")
+            sys.exit(f"progress_gen: {pid} is in 1.2.0's registry but not in model/mechanisms.yaml")
         now = m["certainty"]["rung"]
         if now != rung and pid not in NEXT_NOW:
             sys.exit(f"progress_gen: {pid} moved from {rung} to {now}; write its next step in NEXT_NOW")
@@ -166,16 +160,16 @@ def settings():
     return dict(total=len(cs), role=role, jk=jk, outside=outside, ranged=sum(1 for e in cs if e.get("range")))
 
 
-V1_SETTINGS = {"total": 605, "sourced": 44, "fitted": 69, "judgement": 304, "structural": 188}  # 1.0.0, by role
+V1_SETTINGS = {"total": 624, "sourced": 43, "fitted": 70, "judgement": 310, "structural": 201}  # 1.2.0, by role
 
 
 def since_v1(st):
-    """A sentence comparing the settings now with 1.0.0's, by role."""
+    """A sentence comparing the settings now with 1.2.0's, by role."""
     if st["total"] == V1_SETTINGS["total"] and all(st["role"][k] == v for k, v in V1_SETTINGS.items() if k != "total"):
-        return f"These are the same {n(st['total'])} as at 1.0.0, with the same roles."
+        return f"These are the same {n(st['total'])} as at 1.2.0, with the same roles."
     moved = [f'{st["role"][k] - v:+d} {k.replace("judgement", "judgment")}' for k, v in V1_SETTINGS.items()
              if k != "total" and st["role"][k] != v]
-    return (f"At 1.0.0 there were {n(V1_SETTINGS['total'])}; the change since, by role, is " + ", ".join(moved) +
+    return (f"At 1.2.0 there were {n(V1_SETTINGS['total'])}; the change since, by role, is " + ", ".join(moved) +
             ", all for switches that are off by default.")
 
 
@@ -236,12 +230,12 @@ def section_glance(pm, tg, st):
     apart; {tg["reach"][1][1]} have what they measure fully written down (<a href="#targets">targets</a>).</span></li>
   <li><span class="big">{n(st["role"]["judgement"])} of {n(st["total"])}</span><span class="what">settings still set by
     judgment; {n(st["ranged"])} now carry a range from the research or a stated judgment (<a href="#settings">settings</a>).</span></li>
-  <li><span class="big">{w3["trusted"]} of {w3["rows"]}</span><span class="what">emulators trusted in the latest search
+  <li><span class="big">{w3["trusted"]} of {w3["rows"]}</span><span class="what">emulators trusted in the third search
     wave (<a href="#search">the search</a>).</span></li>
   <li><span class="big">{n(FIG["rivals_modelled"]["value"]["rivals"])}</span><span class="what">rival explanations written
     down, {FIG["rivals_in_search"]["value"]["categorical_inputs"]} of them in the search (<a href="#rivals">rivals</a>).</span></li>
-  <li><span class="big">{ds["used"]}</span><span class="what">datasets used to date, and {ds["held out"]} held out
-    for later tests (<a href="#datasets">datasets</a>).</span></li>
+  <li><span class="big">{ds["used"]}</span><span class="what">datasets used to date for the model and its
+    tests, and {ds["held out"]} held out for later tests (<a href="#datasets">datasets</a>).</span></li>
 </ul>
 </section>'''
 
@@ -252,8 +246,8 @@ def section_pm(pm):
     tl = "".join(f'<tr><td>{i}. {NAME[i]}</td><td class="num">{c100.get(i, 0)}</td><td class="num">{cnow.get(i, 0)}</td></tr>'
                  for i in range(8))
     moved = [p for p in pm if p["r100"] is not None and p["r100"] != p["rnow"]]
-    moved_txt = ("No process model has changed level since 1.0.0." if not moved else
-                 "Changed level since 1.0.0: " + ", ".join(f'{p["name"]} ({NAME[p["r100"]].lower()} to {NAME[p["rnow"]].lower()})' for p in moved) + ".")
+    moved_txt = ("No process model has changed level since 1.2.0." if not moved else
+                 "Changed level since 1.2.0: " + ", ".join(f'{p["name"]} ({NAME[p["r100"]].lower()} to {NAME[p["rnow"]].lower()})' for p in moved) + ".")
     levels = "".join(f'<li><b>{i+1}.</b> <strong>{l[2]}</strong> <span class="muted small">(version 1 calls it {l[1]})</span><br>{l[3]}</li>'
                      for i, l in enumerate(LEVELS))
     key = '<div class="ladder-key" aria-hidden="true">' + "".join(f"<span>{l[2]}</span>" for l in LEVELS) + "</div>"
@@ -266,7 +260,7 @@ def section_pm(pm):
             r = p["rnow"]
             h = (f'<a href="theory.html#pm-{p["id"]}">{p["name"]}</a>' if p["r100"] is not None else p["name"])
             was = ("" if p["r100"] is None else
-                   f' <span class="muted small">At 1.0.0: level {p["r100"]}; rival explanations recorded then: {p["riv100"]}.</span>')
+                   f' <span class="muted small">At 1.2.0: level {p["r100"]}; rival explanations recorded then: {p["riv100"]}.</span>')
             note = f'<p class="small">{p["note"]}</p>' if p["note"] else ""
             items.append(f'''<div class="status-pm" id="s-{p["id"]}">
   <h3>{h}</h3>
@@ -275,7 +269,7 @@ def section_pm(pm):
   <p><span class="muted">To move up:</span> {p["next"]}</p>{note}
 </div>''')
         slug = layer.lower().replace(",", "").replace(" ", "-")
-        extra = ('<p class="small muted">Added since 1.0.0 as switches that are off unless a study turns them on; '
+        extra = ('<p class="small muted">In the registry beside version 1\'s 29, as switches that are off unless a study turns them on; '
                  'they have no entry on the theory page yet.</p>' if layer == "Off by default" else "")
         layers.append(f'<section aria-labelledby="st-{slug}"><h3 id="st-{slug}" style="margin-top:32px">{layer}</h3>\n{extra}'
                       + "\n".join(items) + "</section>")
@@ -289,7 +283,7 @@ def section_pm(pm):
 <div class="note"><p>This is a record, not a scoreboard. A process model low on the ladder is not wrong; it has simply not
   been checked as far yet. The ladder says how much weight a result can bear.</p></div>
 <ol class="levels">{levels}</ol>
-{table(["Level", "1.0.0", "Now"], [], num=(1, 2)).replace("<tbody></tbody>", "<tbody>" + tl + "</tbody>")}
+{table(["Level", "1.2.0", "Now"], [], num=(1, 2)).replace("<tbody></tbody>", "<tbody>" + tl + "</tbody>")}
 <p class="plain">{moved_txt} Most of the model is carefully written down, and some of its code has been checked, but
   none of its parts has yet been fitted or tested on its own. For most process models the next step needs no new data,
   only a check of the code against a case worked out by hand, or a rule for fitting settings now set by judgment. The
@@ -306,7 +300,8 @@ def section_pm(pm):
 <p>Version 1 calls the levels rungs: C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, C5 tested,
   C6 robust, with "none" below C0. The registry's checker refuses a rung for which no evidence is recorded, for that
   rung or any below it; it does not check an entry's fields against the rung's definition. A rung judged against a
-  target whose band is not yet settled is recorded as provisional. The 1.0.0 column is version 1's Table 2; the "now"
+  target whose band is not yet settled is recorded as provisional. The 1.2.0 column is the registry as released
+  with version 1.2.0, for version 1's 29 process models; the "now"
   column is read from <code>model/mechanisms.yaml</code> when this page is built, at the integrated level (each
   process model as it runs inside the simulator).</p>
 </div></details>
@@ -326,8 +321,8 @@ def section_targets(tg):
     return f'''
 <section aria-labelledby="targets">
 <h2 id="targets">Targets: the findings the model is judged against</h2>
-<p class="plain">A [[target|target]] is a published finding the simulator must reproduce, with a range of acceptable
-  values taken from the research before anyone looks at the model's answer. Targets climb their own ladder, from
+<p class="plain">A [[target|target]] is a finding the simulator must reproduce, most of them published and some computed by the
+  programme from public datasets, with a range of acceptable values taken from its source before anyone looks at the model's answer. Targets climb their own ladder, from
   "sourced" to "can tell process models apart". Each rung needs the ones before it.</p>
 <ol class="levels">{rung_def}</ol>
 {meters(rows, tot)}
@@ -339,8 +334,8 @@ def section_targets(tg):
 <p>A target reaches "what it measures is written down" only when all nine parts are established. The parts still missing,
   with the number of targets missing each: {gaps}.</p>
 <p>Age is not a rung: the simulator can be run at a study's own ages, so a finding from older learners is read at their
-  ages rather than excluded. At 1.0.0 the registry held 153 targets: 37 tuned, 46 held out and 70 diagnostic
-  (<a href="methods.html#targets">the methods page</a> has the 1.0.0 account).</p>
+  ages rather than excluded. The registry pinned with version 1.2.0 holds 161 targets: 51 tuned, 45 held out and 65
+  diagnostic (<a href="methods.html#targets">the methods page</a> has the 1.2.0 account).</p>
 </div></details>
 </section>'''
 
@@ -388,7 +383,7 @@ def section_search():
              for i, x in enumerate(t)]
     rd = FIG["region_by_wave"]["value"]
     plain_reading = [("wave 1 ", "Wave 1"), ("wave 2 as read", "Wave 2, as first read"),
-                     ("wave 2 re-read", "Wave 2, read again under the fitting rule"), ("wave 3 ", "Wave 3, the latest"),
+                     ("wave 2 re-read", "Wave 2, read again under the fitting rule"), ("wave 3 ", "Wave 3"),
                      ("wave 4 projection A-G2", "Wave 4 as designed, projected: wave-4 bands, one target group left out"),
                      ("wave 4 projection A ", "Wave 4 as designed, projected: wave-4 bands"),
                      ("wave 4 projection B0", "Wave 4 as designed, projected: wave-4 ranges, before narrowing"),
@@ -414,7 +409,8 @@ def section_search():
   times with its uncertain settings varied together, then trains a fast stand-in for each finding, called an
   <strong>emulator</strong>, that predicts what the simulator would produce at any combination of settings. An emulator
   is trusted only if it predicts runs it was not trained on well enough. The search runs in waves: each wave adds runs
-  where the previous one left the most doubt.</p>
+  where the previous one left the most doubt. This page reports waves 1 to 3, which ran on version 1.0.0's model. Later
+  waves have run since; their results are not yet published.</p>
 {table(["Wave", "Findings with an emulator", "Trusted", "Median accuracy (R²), all", "Median, trusted", "Median coverage"],
        trows, num=(1, 2, 3, 4, 5),
        caption="Accuracy is measured on runs the emulator was not trained on. Trusted means accuracy (R²) of at least 0.70 and at least 85% of those runs inside the emulator's 95% interval. Accuracy on the emulators' own training runs cannot be shown beside these: " + tr + ".")}
@@ -428,8 +424,8 @@ def section_search():
   the findings pin the settings down more. Because every reading samples the whole space, each share is already a share
   of the whole.</p>
 {table(["Reading", "Share not ruled out"], rrows, num=(1,),
-       caption="Readings made under different rules are not comparable: wave 2 re-read under the fitting rule kept far more than its first reading. Wave 4 has not been run; its shares are projections on the wave-3 emulators.")}
-<p class="plain"><strong>Why the latest share is still large.</strong> A share is a fraction, so settings that no finding
+       caption="Readings made under different rules are not comparable: wave 2 re-read under the fitting rule kept far more than its first reading. Wave 4's shares are projections on the wave-3 emulators, made before it ran.")}
+<p class="plain"><strong>Why wave 3's share is still large.</strong> A share is a fraction, so settings that no finding
   responds to neither raise nor lower it, but along those settings nothing is ruled out. Of the {sv["inputs"]} settings the
   search varies, {sv["inputs_seen"]} affect at least one of the {sv["binding_rows"]} findings that do most of the ruling
   out; the other {sv["inputs_unseen"]} affect none of them, so the region spans their full ranges. Over the
@@ -488,12 +484,14 @@ def section_worlds(fls):
 <section aria-labelledby="worlds">
 <h2 id="worlds">Simulated worlds and test flights</h2>
 <p class="plain">Each run of the simulator is one simulated world: a cohort of learners with its classes, lessons and
-  tests. The search has designed {n(wu["total_designed_or_read"])} worlds in three waves ({n(wu["w3_valid"])} of wave 3's
+  tests. The search designed {n(wu["total_designed_or_read"])} worlds in its first three waves ({n(wu["w3_valid"])} of wave 3's
   {n(wu["w3"])} ran cleanly). Before that, a screen that changed one setting at a time completed {n(su["stage3"][0])} of
   {n(su["stage3"][1])} runs and found {su["stage3_active"]} of {su["stage3_inputs"]} settings that move some finding.</p>
 <p class="plain">A <strong>test flight</strong> asks the model to predict real learners' records it never saw, with the
   prediction registered first.</p>
 {table(["Flight", "Status", "Time scale"], frows)}
+<p class="plain">The first flight failed when it was first flown. The estimator was fixed on data already used, and it
+  passed on records not used before (<a href="methods.html#flights">the flights in full</a>).</p>
 <p class="small muted">Not counted here: {FIG["flight_worlds"]["not_computed"]}; and {FIG["study_world_runs"]["not_computed"]}.</p>
 </section>'''
 
@@ -515,7 +513,7 @@ def section_graph():
 <section aria-labelledby="graph">
 <h2 id="graph">How the parts connect</h2>
 <p class="plain">The process models pass values to each other: one writes a value, such as a learner's effort that
-  day, and others read it. As a graph, version 1.0.0 has {ne["nodes"]} process models and {ne["edges"]} links:
+  day, and others read it. As a graph, the simulator now has {ne["nodes"]} process models and {ne["edges"]} links:
   {ne["same_step_edges"]} within one time step and {ne["lagged_only_edges"]} carried to the next.
   {cc["sizes"][0]} process models form one connected web; {len(cc["isolated"])} stand alone ({alone}).</p>
 <p class="plain">Most of the web is one large feedback loop. Collapsing each loop to a single point leaves {co["nodes"]}
@@ -536,7 +534,7 @@ def section_sources():
 <ul class="tally">
   <li><b>{n(sp["union"])}</b> sources behind the settings' values and ranges</li>
   <li><b>{FIG["sources_targets"]["value"]}</b> sources behind the targets' bands</li>
-  <li><b>{FIG["sources_methods"]["value"]}</b> sources behind the methods (reviews of how to search, fit and test)</li>
+  <li><b>{n(FIG["sources_methods"]["value"])}</b> sources behind the methods (reviews of how to search, fit and test, and each study's own methods review)</li>
   <li><b>{n(FIG["articles_registered"]["value"])}</b> articles in the programme's register in all</li>
 </ul>
 <p class="plain">The <a href="explorer.html">model explorer</a> lists the {ex["sources"]} sources the simulator's own
@@ -558,7 +556,8 @@ def section_wiki():
 <p class="plain">The <a href="https://github.com/Learning-Design-Alliance/learning-wiki">learning-design wiki</a> records
   the research claims, principles and patterns that the simulator's sources also feed. The simulator's lookup links
   {wl["claim_pages"]} claim pages and {sum(wl["concept_pages_by_kind"].values())} principle pages, through {wl["dois_matched"]}
-  shared DOIs; no wiki observation record is linked yet. {wm.get("pending", 0)} process models and {wc.get("pending", 0)}
+  shared DOIs. {wm.get("observation", 0)} process models and {wc.get("observation", 0)} settings also name the wiki's
+  records of the single studies they rest on. {wm.get("pending", 0)} process models and {wc.get("pending", 0)}
   settings have a wiki reference waiting for its page.</p>
 {table(["Wiki pages", "Pages citing a source the simulator cites", "Simulator sources cited"], rows, num=(1, 2))}
 </section>'''
@@ -586,10 +585,11 @@ def section_datasets():
     return f'''
 <section aria-labelledby="datasets">
 <h2 id="datasets">Datasets used and held out</h2>
-<p class="plain">The model has drawn on {c["used"]} datasets so far, and {c["held out"]} are held out: kept unopened, or
+<p class="plain">The simulator, its estimator and their tests have used {c["used"]} datasets so far, and {c["held out"]} are held out: kept unopened, or
   opened only in part, so that they can test the model later on learners it has never seen. A dataset split in two
   appears once in each list. Held-out datasets are named here with what they cover; nothing the model computes on them
-  is shown. No data are redistributed: each dataset is obtained from its provider under its own terms.</p>
+  is shown. Some studies read other public datasets that no part of the simulator rests on; the study cards in the
+  research release name them. No data are redistributed: each dataset is obtained from its provider under its own terms.</p>
 {"".join(parts)}
 </section>'''
 
@@ -686,8 +686,8 @@ def section_left():
     on the modelers' judgment rather than on measurement.</li>
   <li><strong>Fix the memory account</strong>, so the model reproduces how much spacing and interleaving help.</li>
   <li><strong>Grow beyond the first slice.</strong> Version 1 covers school mathematics at ages 8 to 11, and even there
-    most of its evidence comes from studies of other ages; its estimator was tested on one subject from one tutoring
-    program. Later versions are to add other ages, from adolescents to adults and professionals, other disciplines,
+    most of its evidence comes from studies of other ages; its estimator's test flights used one subject from one
+    tutoring program. Later versions are to add other ages, from adolescents to adults and professionals, other disciplines,
     and other settings, such as workplaces, self-study, online courses and tutoring, each tested on its own
     evidence.</li>
   <li><strong>Close the loop.</strong> The model's estimate of what a learner knows does not yet choose what they are
@@ -710,9 +710,9 @@ def progress_html():
     return f'''
 <p class="kicker">Progress · figures as of {DATA["as_of"]}</p>
 <h1>Progress</h1>
-<p class="lede">Where LearnerSim stands now, beside version 1.0.0: how far each part has been checked, what its numbers
-  rest on, how the search for its settings is going, and what it still needs. Version 1.0.0 is reported in its research
-  release; everything here labelled "now" has moved on since, and will be reported in the next one.</p>
+<p class="lede">Where LearnerSim stands now, beside version 1.2.0: how far each part has been checked, what its numbers
+  rest on, how the search for its settings is going, and what it still needs. Version 1.2.0 is reported in its research
+  release; everything here labelled "now" moves on from it, and will be reported in the next one.</p>
 <ul class="toc">{"".join(f'<li><a href="#{a}">{b}</a></li>' for a, b in toc)}</ul>
 {section_glance(pm, tg, st)}
 {section_pm(pm)}

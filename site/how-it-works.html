@@ -406,9 +406,12 @@
   <p>In the model as designed, a claim about a learner is a probability about their level in a domain, under stated
     conditions: with or without support, and for typical or best performance. No process model covers claims in
     version 1. The estimator gives the nearest thing for a single knowledge component: the probability that the
-    learner's success level exceeds a threshold, given their answers. Whether such claims predict later courses or
-    work is not known.</p>
-  <p class="samline"><strong>For Sam:</strong> A teacher or trainer might want to say “Sam has mastered this”. Version 1 does not make such claims yet.</p>
+    learner's success level exceeds a threshold, given their answers. From version 1.2.0 that probability is read, by
+    default, through a model of lapses that allows for tasks that do not announce the skill they need. On simulated
+    learners, version 1.2.0 found that the estimator's own claims promise more than the claimed learners deliver, and
+    that claims read through the lapse model keep their promise but are issued for few learners. Whether such claims
+    predict later courses or work is not known.</p>
+  <p class="samline"><strong>For Sam:</strong> A teacher or trainer might want to say “Sam has mastered this”. Version 1 can issue such a claim for one knowledge component at a time, but has not yet shown that its claims keep their promise.</p>
   <details class="depth"><summary><span class="tag">More detail</span>The process models in this step</summary><div class="inner">
     <p class="small muted">None in version 1.</p>
     <p class="small">Each links to its entry on the theory page.</p>
@@ -489,8 +492,8 @@
   <p>LearnerSim is an open simulator of learning, developed in the public repository
     <a href="https://github.com/Learning-Design-Alliance/LearnerSim">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
     are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
-  <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
-    (Porcaro, 2026). Every number on these pages is copied from that release, except the figures marked "now", on the
+  <p>Version 1.2.0 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.2.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
+    (Porcaro, 2026; DOI 10.5281/zenodo.25579774). Every number on these pages is copied from that release, except the figures marked "now", on the
     home page and the <a href="progress.html">Progress</a> page, which are dated and move on between releases, and on
     the <a href="proofs.html">Proofs</a> page and the brief <a href="all-components.html">When every part must be
     passed</a>, which name their own sources. Where this site and the release differ, the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>

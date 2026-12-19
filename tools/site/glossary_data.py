@@ -6,7 +6,7 @@ GROUPS = [
    "for help) follows a rule taken from research. Like a flight simulator, it lets people try designs safely before trying "
    "them for real; like a weather forecast, it combines many processes to predict what happens next.",
    "LearnerSim is a bottom-up, mechanistic simulator: every process is an explicit equation with sources and rivals, and "
-   "the whole is judged by whether it reproduces published findings."),
+   "the whole is judged by whether it reproduces the findings of research."),
   ("process-model", "Process model",
    "The model of one learning process, such as forgetting, spacing or self-concept: a rule written as an equation, with "
    "the research behind it and the other explanations that could replace it. LearnerSim version 1 has 29.",
@@ -35,8 +35,8 @@ GROUPS = [
  ]),
  ("Judging the model", [
   ("target", "Target",
-   "A published research finding the model must reproduce, such as how much learners forget over a summer break from school. Version 1 "
-   "is checked against 153.",
+   "A research finding the model must reproduce, such as how much learners forget over a summer break from school. Version 1.2.0 "
+   "is checked against 161: most are published, and the programme computed 27 from public datasets.",
    "Each target records its source, what the study measured, how the simulator's statistic maps onto it, the ages it "
    "applies to, a band, an evidence grade for each clause, and a role set before any fit (tuned, held out or diagnostic)."),
   ("band", "Band",
@@ -49,8 +49,8 @@ GROUPS = [
   ("held-out", "Held-out finding",
    "A finding the model never saw while it was being tuned. Only these can really test the model, the way a student is "
    "tested on questions they have not practiced.",
-   "Version 1 holds 46 held-out targets. None is yet an acceptance test, because no held-out target's evidence is graded "
-   "firm enough, so their readings describe the model."),
+   "The registry pinned with version 1.2.0 holds 45 held-out targets. Their clauses and bands are kept outside the "
+   "public repository, so that no choice that shapes the model can depend on them."),
   ("evidence-grade", "Evidence grade",
    "How firmly a source supports a finding: firm, soft, hazy, or contested (the evidence disagrees with itself).",
    "Each clause of a target is graded from the source alone, by two AI graders from different model families, blind to "

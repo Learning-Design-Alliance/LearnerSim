@@ -41,7 +41,7 @@ from progress_gen import progress_html, home_figures
 SRC = pathlib.Path(__file__).parent / "src"
 OUT = pathlib.Path(__file__).resolve().parent.parent.parent / "site"
 REPO = "https://github.com/Learning-Design-Alliance/LearnerSim"
-REPORT = "https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"
+REPORT = "https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.2.0"
 NOT_IN_NAV = {"all-components.html"}  # briefs are linked from the page that introduces them
 PAGES = [
     ("index.html", "LearnerSim", "LearnerSim: an open simulator of learning",
@@ -51,9 +51,9 @@ PAGES = [
     ("theory.html", "Theory of learning", "LearnerSim's theory of learning",
      "The theory of learning behind LearnerSim version 1: what each process model claims, the research behind it, the rival explanations recorded against it, and what is open."),
     ("progress.html", "Progress", "LearnerSim progress",
-     "Where LearnerSim stands now, beside version 1.0.0: how far each process model, target and setting has been checked, the search for settings, rivals, datasets used and held out, and what is needed next."),
+     "Where LearnerSim stands now, beside version 1.2.0: how far each process model, target and setting has been checked, the search for settings, rivals, datasets used and held out, and what is needed next."),
     ("methods.html", "Methods and results", "How LearnerSim version 1 was built and tested, and what it found",
-     "How LearnerSim version 1 was built and tested, and what it found: published targets, calibration, rival explanations, design advice and test flights on real tutor data."),
+     "How LearnerSim version 1 was built and tested, and what its release 1.2.0 found: published targets, calibration, known answers, test flights on real tutor data, mastery claims, and what the records a tutor keeps can and cannot tell apart."),
     ("proofs.html", "Proofs", "What is proved about LearnerSim's mastery claims",
      "What machine-checked proofs in Lean show about mastery claims, under which conditions, what each condition needs checked, and what the proofs do not show."),
     ("glossary.html", "Glossary", "LearnerSim glossary",
@@ -79,8 +79,8 @@ FOOT = f'''<footer class="site">
   <p>LearnerSim is an open simulator of learning, developed in the public repository
     <a href="{REPO}">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
     are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
-  <p>Version 1 is reported in the research release <a href="{REPORT}"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
-    (Porcaro, 2026). Every number on these pages is copied from that release, except the figures marked "now", on the
+  <p>Version 1.2.0 is reported in the research release <a href="{REPORT}"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
+    (Porcaro, 2026; DOI 10.5281/zenodo.25579774). Every number on these pages is copied from that release, except the figures marked "now", on the
     home page and the <a href="progress.html">Progress</a> page, which are dated and move on between releases, and on
     the <a href="proofs.html">Proofs</a> page and the brief <a href="all-components.html">When every part must be
     passed</a>, which name their own sources. Where this site and the release differ, the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
