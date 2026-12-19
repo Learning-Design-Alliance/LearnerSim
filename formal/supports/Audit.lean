@@ -570,3 +570,11 @@ import LearnerSimSpec
 #print axioms ClaimCertificates.indicator_dot_mass
 #print axioms ClaimCertificates.guarded_precision_sound
 #print axioms ClaimCertificates.same_readout_row_span
+
+-- KTL projection contracts
+#print axioms ClaimProjection.factor_iff
+#print axioms ClaimProjection.composite_preserves_only_if_first
+#print axioms ClaimProjection.compose_exact
+#print axioms ClaimProjection.fiber_bound_monotone
+#print axioms ClaimProjection.compose_approx
+#print axioms ClaimProjection.commute_comp
