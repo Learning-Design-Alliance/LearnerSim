@@ -27,8 +27,8 @@ its own DOI is reserved when it is lifted).
   every later change.
 - Release base digest: `c6e49e9e1f3fa037`, unchanged since 1.1.0 (`checks/reference/base.json`, checked by the fast
   tier's BASE check): the digest covers the base's switch set, which D0076 does not change.
-- Fast tier reference, regenerated for D0076: `checks/reference/release-base-n500-seed0.json`, SHA-256
-  41dff6536cd75c1dfce357576a4c1f4bba33c0c54c657c62fafd318236cce032 (1.1.0 and 1.1.1:
+- Fast tier reference, regenerated for D0076 and for the evaluator's day end: `checks/reference/release-base-n500-seed0.json`, SHA-256
+  538c55b3d2899e190690beb2f2cce46fbb660e50bf472820fa2970a59075a1f0 (D0076 alone: 41dff6536cd75c1dfce357576a4c1f4bba33c0c54c657c62fafd318236cce032; 1.1.0 and 1.1.1:
   3ece7e15370a2a6cd542460cce43144a8671339ab34f4c6f00a328284f52aea6); `checks/reference/base.json`, SHA-256
   30a10f88dc7e0e9e9a659e438b418e9a7b66286a3eef9d8cdd591e36f705f323, unchanged. The 16-seed SDs
   (`checks/fast-targets-sd.json`) are regenerated too.
@@ -46,6 +46,14 @@ its own DOI is reserved when it is lifted).
 
 Corrections in 1.2.0 (each a value or a source found wrong before the release):
 
+- **A delayed check ends the day of the last practice** (code fix). `evaluate.run_arm` and
+  `patterns.il_interleaving` jumped to a delayed check straight after the last practice session, so that day's end
+  (the forgetting floor's peak, helplessness, chunks, the two-store day end) was never applied and its gain was missing
+  from the floor `decay_to` forgets toward. The new `world.end_of_day` applies those updates, in `school_day`'s order,
+  without moving the clock or drawing a random number, and both now call it before `decay_to`
+  (D0079; `checks/test_end_of_day.py`; band review `model/reviews/2026-12-19-band-review-evaluator-dayend.md`). Delayed
+  evaluator readings rise slightly; on the fast tier's reference five IL statistics move (IL1_d1 .41266 to .41325,
+  IL1_d30 .23421 to .25924), and no fast target or band changes.
 - **Release-base correction: `V8E_PHI_U` .975 to .976** (D0076). The weekly AR(1) coefficient of within-class perceived
   support is the source's r .41 (Lazarides et al. 2019 Table 2, grade 5 to 6) taken to the 1/36 power, .97554, rounded
   once. .975 was a second rounding of .9755. Four identity tests compare at .975, the value their pre-switch code reads
