@@ -51,7 +51,7 @@ Corrections in 1.2.0 (each a value or a source found wrong before the release):
   (the forgetting floor's peak, helplessness, chunks, the two-store day end) was never applied and its gain was missing
   from the floor `decay_to` forgets toward. The new `world.end_of_day` applies those updates, in `school_day`'s order,
   without moving the clock or drawing a random number, and both now call it before `decay_to`
-  (`checks/test_end_of_day.py`; band review `model/reviews/2026-12-19-band-review-evaluator-dayend.md`). Delayed
+  (D0079; `checks/test_end_of_day.py`; band review `model/reviews/2026-12-19-band-review-evaluator-dayend.md`). Delayed
   evaluator readings rise slightly; on the fast tier's reference five IL statistics move (IL1_d1 .41266 to .41325,
   IL1_d30 .23421 to .25924), and no fast target or band changes.
 - **Release-base correction: `V8E_PHI_U` .975 to .976** (D0076). The weekly AR(1) coefficient of within-class perceived
