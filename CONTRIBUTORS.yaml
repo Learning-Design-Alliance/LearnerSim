@@ -1,0 +1,24 @@
+# LearnerSim's contributor registry: who has opted in to be named as an author.
+#
+# Opting in means: you are named as an author (a creator of the Zenodo record) of each daily version and milestone
+# release of LearnerSim and its study cards that ships work of yours merged here. Work of yours means a merged commit
+# GitHub links to your account, a merged pull request you opened, or one you approved. Contributing without an entry is
+# welcome; you are simply not named. To opt out, remove your entry: you are not named from the next version on
+# (versions already published keep their authors).
+#
+# To opt in, add your own entry below, in a commit from your own GitHub account or in a pull request you open from it.
+# The release job checks with GitHub that the commit (or the pull request) that last changed your entry is yours, so
+# nobody can opt someone else in; an entry someone else edited counts again once you commit it yourself.
+#
+#   github       your GitHub login
+#   name         your name as you want it cited: "Family, Given" (Zenodo's form)
+#   affiliation  optional
+#   orcid        optional, the 16-digit identifier only (0000-0002-1825-0097)
+#
+# Bots are never named, and an AI assistant is credited in the release's AI-use disclosure, never as an author.
+# The maintainer (David S. Porcaro) is accountable for every version and is always named first.
+schema: learnersim-contributors/1
+contributors:
+- github: dsporcaro
+  name: "Porcaro, David S."
+  affiliation: Learning Design Alliance
