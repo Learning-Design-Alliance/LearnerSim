@@ -1616,6 +1616,7 @@ def il_interleaving(w):
     cal = W.calendar(b.day)
     for lag in (1, 30):
         c = W.branch(b)
+        W.end_of_day(c)  # the practice day is ended before the jump, so its gain enters the forgetting floor
         W.decay_to(c, cal + lag)
         scores, per_comp = [], {}
         for j, (d, ks) in enumerate(sets):
