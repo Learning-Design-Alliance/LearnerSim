@@ -560,7 +560,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
 # ---------------------------------------------------------------- E3 family: the filter and its sites
 
 def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine="own", re=None, spare_general=None,
-               loadings=None, graph=None):
+               loadings=None, graph=None, format_offset=None):
     """The coupled filter (dense prior, one factor) on the attempts: per attempt the predictive P, m, v; the history
     of every (learner, component) evidence after each update (for claim-time posteriors); the clipped-site count.
 
@@ -588,7 +588,17 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     graph (option, off by default; None reads m.meta.get("graph")): the graph prior on the components' own parts,
     {"B": (K, R) band kernel, "w": weight} (graph_prior), run by run_filter_graph at rank 1 + R, with the loadings if
     they are set. None there too runs the path above unchanged: these lines are all the default path gains
-    (checks/test_e3_graph_prior.py)."""
+    (checks/test_e3_graph_prior.py).
+
+    format_offset (option, off by default; None reads m.meta.get("format_offset")): a learner-by-format offset, two
+    learner levels (one per answer format, at.ob.mc) on the answer's linear predictor, filtered jointly with E3 (see
+    FORMAT_OFFSET below). None there too runs E3 unchanged (checks/test_e3_format_offset.py)."""
+    fo = m.meta.get("format_offset") if format_offset is None else format_offset
+    if fo is not None and _fo_par(fo)["su2"] == 0.0:
+        fo = None                                                 # sf2 0 is E3 itself, byte for byte
+    if fo is not None and (graph is not None or loadings is not None or m.meta.get("graph") is not None
+                           or m.meta.get("loadings") is not None):
+        raise NotImplementedError("the format offset is built on E3's default path only (no graph prior, no K16)")
     gr = m.meta.get("graph") if graph is None else graph
     if gr is not None:
         return run_filter_graph(at, m, gr, lo=m.meta.get("loadings") if loadings is None else loadings, prior=prior,
@@ -618,11 +628,17 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     hf = {f: np.zeros((at.n, smax)) for f in law.hist_fields} if fst is not None else {}
     gp = m.meta.get("gap")                                  # the gap term's parameters (None: no term)
     rec = m.meta.get("re") if re is None else re
+    fidx = None
+    if fo is not None:
+        if rec is not None:
+            raise NotImplementedError("the format offset and the random-effect option are not built together")
+        rec = _fo_par(fo)
+        fidx = np.asarray(at.ob.mc, bool).astype(np.int64)        # 1: multiple choice (selected), 0: constructed
     if rec is not None:
         rec = _re_par(rec)
         if m.item_var is not None:
             raise NotImplementedError("the random-effect option is built for item modes only (item_var None)")
-        re_st = _re_init(nl, rec, at)
+        re_st = _re_init(nl if fidx is None else 2 * nl, rec, at)
     if gp is not None:
         assert engine == "own"
         gap_o = getattr(at.ob, "gap", None)
@@ -676,7 +692,8 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
             g, J = F.step(a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
             Js, gs = J, g
         else:
-            g, J, Js, gs, P_re = _re_step(re_st, rec, idx, l, a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
+            lr = l if fidx is None else 2 * l + fidx[idx]          # the format offset: one level per (learner, format)
+            g, J, Js, gs, P_re = _re_step(re_st, rec, idx, lr, a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
             if rec["mode"] == "joint":
                 Pout[idx] = P_re
         Jout[idx] = J
@@ -716,8 +733,10 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         out["spare_general"] = True
     if gp is not None:
         out["h"], out["gap_days"] = hout, gout
-    if rec is not None:
+    if rec is not None and fidx is None:
         out["re"] = {"par": rec, "hu": re_st["hu"], "day": re_st["dayi"], "P": re_st["P"], "lp": re_st["lp"]}
+    if fidx is not None:      # claims read the component posterior alone: no "re" key, so re_claim adds nothing
+        out["format_offset"] = {"sf2": rec["su2"], "hu": re_st["hu"][:, :2], "lp": re_st["lp"]}
     if unc is not None:
         out["P_point"] = Ppt                               # the same run's prediction at the item's mode
         out["P_b"] = _P_item_b(at, m, mout, vout)          # difficulty-only widening, reported (Addendum 2, 3)
@@ -1560,6 +1579,43 @@ RE_ARMS = {
     "RE-J": {"mode": "joint", "su2": 1.053, "sw2": 0.592, "rho": 0.750, "qu": 0.0},
 }
 RE_DEFAULT_ARM = "EB"                                       # the arm E3-A12+RE names
+
+# The format offset (option, off by default: m.meta has no "format_offset"). Each learner carries two levels,
+# o_{l,MC} and o_{l,CR} ~ N(0, sf2) independent, on the linear predictor of their answers in that format (Obs.mc), a
+# departure in each answer format from what the component states predict. The step is the joint mode above (RE-J) with
+# its learner level indexed by (learner, format) and no day effect (sw2 0): the predictive is N(E3's mean + E[o],
+# E3's v + Var o), the site at that predictive is shared by the component state and the offset, and E3's component
+# site becomes precision 1 / (1 / J + Var o) at E3's value net of E[o]. So the offset changes the evidence E3 stores
+# for each component, and the claims, which read the component posterior alone (nothing is added at the claim).
+# sf2 is chosen per corpus on training learners (select_format_offset); with sf2 0 the outputs are E3's (to rounding).
+FORMAT_OFFSET_GRID = (0.0, 0.0125, 0.025, 0.05, 0.1, 0.2)
+
+
+def _fo_par(fo):
+    sf2 = float(fo["sf2"] if isinstance(fo, dict) else fo)
+    if not (sf2 >= 0.0 and math.isfinite(sf2)):
+        raise ValueError(f"format offset variance {sf2!r}: a finite number >= 0")
+    return {"mode": "joint", "su2": sf2, "sw2": 0.0, "rho": 0.0, "qu": 0.0}
+
+
+def set_format_offset(m: Model, sf2=None):
+    """Turn the format offset on for model m at variance sf2 (None turns it off)."""
+    if sf2 is None:
+        m.meta.pop("format_offset", None)
+    else:
+        m.meta["format_offset"] = {"sf2": _fo_par(sf2)["su2"]}
+    return m
+
+
+def select_format_offset(at: Att, m: Model, grid=FORMAT_OFFSET_GRID, **filter_kw):
+    """Choose sf2 on a selection set at (Att of training learners only) by mean one-step log likelihood (P clipped to
+    [1e-9, 1 - 1e-9]); ties to the smaller sf2 (0 is E3). Returns (sf2, {sf2: mean log likelihood})."""
+    y = np.asarray(at.y, float)
+    scores = {}
+    for s2 in grid:
+        P = np.clip(run_filter(at, m, format_offset=s2, **filter_kw)["P"], 1e-9, 1 - 1e-9)
+        scores[float(s2)] = float((y * np.log(P) + (1 - y) * np.log(1 - P)).mean())
+    return max(scores, key=lambda k: (round(scores[k], 12), -k)), scores
 
 # The day variance scaled per corpus (DAYF; off: nothing calls these). A research study (e3-session-error) found that
 # EB with its day variance sw2 multiplied by a factor chosen on a selection set from RE_DAY_SCALE_GRID predicts held-out
