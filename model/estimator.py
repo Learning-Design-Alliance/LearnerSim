@@ -349,7 +349,8 @@ def e3_defaults(item_pool, loadings_tau, lik=False, gap_term=None, item_unc=None
 def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=print, refit_passes=2,
               decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
               item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
-              gap_refit_ftol=None, graph=None, loadings_tau="default", units=None) -> Model:
+              gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, stage2="cells", cycles=1,
+              mml_workers=1) -> Model:
     """Fit items, the population prior and the rivals' parameters on the calibration cohort's answers. item_comp: the
     short items' component tag (-1 for a composite). The filter refit uses the same filter (decay_read) the claims
     will; E3 runs on its own engine ("own"). E1 and E2 use single-component answers.
@@ -384,7 +385,58 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     units (option, off by default: None leaves calibrate unchanged): E3's unit level in the flat form (unit_level's
     dict). The answers are re-tagged with their items' units (units_obs) and every stage runs at unit grain: item_comp
     and K are replaced by the units' (units_item_comp, units["K"]); m.meta["unit_level"] records the units. Filter the
-    model on units_obs(ob, units) and read modules with module_posterior."""
+    model on units_obs(ob, units) and read modules with module_posterior.
+    stage2 and cycles (an option, off by default: stage2="cells", cycles=1 is calibrate unchanged, byte for byte, and
+    m.meta gains no key): stage2="mml" fits the population prior by marginal maximum likelihood with the items held,
+    E3's bifactor state integrated by adaptive Gauss-Hermite quadrature (e3_mml.prior_mml, started from the default
+    stage 2's prior), in place of the default stage 2's linearised cells. cycles=2 then runs one more cycle: the whole
+    calibration again with stage 1's items, beta and asymptotes replaced by the first cycle's stage-3 items, beta and
+    asymptotes (theta re-estimated at them, e3_mml.theta_at), the MML prior refitted at those items, and stage 3 run
+    again from them. m.meta["stage2"] records the rule, the cycles and each MML fit's iterations. mml_workers > 1 runs
+    the MML E-step in forked processes (same result). Supported with the plain stages, item_pool, graph and units;
+    not with a grading likelihood, mc_floor, d_freq_n, first_encounter, gap_term, item_unc or loadings_tau.
+    When to use it: on a corpus whose structure is close to E3's stated model (few items per component, many repeated
+    answers per learner and component), where the option recovers its own generator's general and local shares on
+    data drawn from E3's model with the corpus's exposure, it is a per-corpus calibration worth trying. It is not
+    recommended where that recovery check fails (for example, many sparse items per component, where the bias enters
+    through stage 1's items, which the option holds): check recovery on the corpus first. It is not a default."""
+    if stage2 != "cells" or cycles != 1:
+        if stage2 != "mml" or cycles not in (1, 2):
+            raise ValueError(f"stage2 {stage2!r}, cycles {cycles!r}: 'cells' with cycles 1, or 'mml' with cycles 1 "
+                             f"or 2")
+        lik = GS.GRADE_LIK != "off"
+        k16 = loadings_tau is not None and not (loadings_tau == "default" and E3_LOADINGS_TAU is None)
+        if (lik or mc_floor is not None or d_freq_n is not None or first_encounter or gap_term is not None
+                or item_unc is not None or k16):
+            raise ValueError("stage2='mml' is supported with the plain stages, item_pool, graph and units only (no "
+                             "grading likelihood, mc_floor, d_freq_n, first_encounter, gap_term, item_unc or "
+                             "loadings_tau)")
+        kw = dict(log=log, refit_passes=refit_passes, decay_read=decay_read, engine=engine, ref_cr_only=ref_cr_only,
+                  item_pool=item_pool, graph=graph, loadings_tau=loadings_tau, units=units)
+        fits = []
+        m = _calibrate(ob, item_comp, item_mc, K, _mml=(mml_workers, fits), _final=cycles == 1, **kw)
+        for cyc in range(cycles - 1):
+            start = (m.a, m.b, float(m.beta), (m.meta["mc_c"], m.meta["mc_d"]), (m.meta["cr_c"], m.meta["cr_d"]))
+            m = _calibrate(ob, item_comp, item_mc, K, _mml=(mml_workers, fits), _start=start,
+                           _final=cyc == cycles - 2, **kw)
+        m.meta["stage2"] = {"rule": "mml", "cycles": int(cycles), "fits": fits}
+        return m
+    return _calibrate(ob, item_comp, item_mc, K, log=log, refit_passes=refit_passes, decay_read=decay_read,
+                      engine=engine, first_encounter=first_encounter, mc_floor=mc_floor, ref_cr_only=ref_cr_only,
+                      item_pool=item_pool, item_unc=item_unc, gap_term=gap_term, d_freq_n=d_freq_n,
+                      gap_dose_free=gap_dose_free, gap_refit_ftol=gap_refit_ftol, graph=graph,
+                      loadings_tau=loadings_tau, units=units)
+
+
+def _calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=print, refit_passes=2,
+               decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
+               item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
+               gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, _mml=None, _start=None,
+               _final=True) -> Model:
+    """calibrate's body (one cycle). _mml (workers, list of fit records): stage 2 by e3_mml.prior_mml; _start (a, b,
+    beta, (mc_c, mc_d), (cr_c, cr_d)): a further cycle, stage 1 and the asymptote profile replaced by these; _final
+    False skips the BKT and Elo fits (an intermediate cycle's model is discarded). At their defaults this is
+    calibrate's body before the option, unchanged."""
     if units is not None:
         ob, item_comp, K = units_obs(ob, units), units_item_comp(units), int(units["K"])
     if GS.GRADE_FLOOR or GS.GRADE_EPS0 or GS.GRADE_EPS1 or GS.GRADE_VAR or GS.GRADE_CEIL != 1.0:
@@ -412,7 +464,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     # Under a grading likelihood the asymptotes stay at their registered starts: the graded schemes do not use them,
     # and profiling them on flipped binary grades would absorb the flip channel the likelihood already carries.
     cm, dm, cc, dc = 0.20, 0.99, 0.0, 0.99   # the registered starts, kept under a grading likelihood
-    for rd in range(0 if lik else 2):
+    for rd in range(0 if (lik or _start is not None) else 2):
         a, b, th, beta = GS.static_items(at, c, d, group, I, rounds=4, log=lambda *_: None)
         eta = a[at.i] * (th[at.l] + beta * at.x - b[at.i])
         rows_mc = mc[at.i]
@@ -423,6 +475,11 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
         if d_freq_n is not None:
             d = _d_by_freq(d, mc, at, eta, rd, cm, dm, cc, dc, d_freq_n, d_freq_calls)
         log(f"  calibration round {rd + 1}: MC c {cm:.2f} d {dm:.2f}; CR c {cc:.2f} d {dc:.2f}; beta {beta:.3f}")
+    if _start is not None:      # a further cycle (stage2 "mml", cycles 2): the previous cycle's asymptotes
+        (cm, dm), (cc, dc) = _start[3], _start[4]
+        c = np.where(mc, cm, cc)
+        d = np.where(mc, dm, dc)
+        log(f"  cycle from fitted items: MC c {cm:.2f} d {dm:.2f}; CR c {cc:.2f} d {dc:.2f}; beta {_start[2]:.3f}")
     rho = None
     if mc_floor is not None:
         # format-specific MC term (traces/estimator_recovery.md C.4a): c_MC,k = c0 + (1 - c0) rho_k, c0 a published
@@ -447,7 +504,12 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
         c = np.where(mc & (item_comp >= 0), mc_floor + (1 - mc_floor) * rho[np.maximum(item_comp, 0)], c)
         log(f"  MC term: floor {mc_floor}, recognition offset per component median {np.median(rho[rho > 0]) if (rho > 0).any() else 0:.2f}"
             f" (range {rho.min():.2f}-{rho.max():.2f})")
-    a, b, th, beta = GS.static_items(at, c, d, group, I, rounds=4, log=lambda *_: None)
+    if _start is None:
+        a, b, th, beta = GS.static_items(at, c, d, group, I, rounds=4, log=lambda *_: None)
+    else:                       # the previous cycle's items, theta re-estimated at them
+        import e3_mml
+        a, b, beta = _start[0].copy(), _start[1].copy(), float(_start[2])
+        th = e3_mml.theta_at(at, a, b, c, d, beta)
     if first_encounter:
         # the population prior at first encounter: cells from each (learner, component)'s first `first_encounter`
         # answers only (every slot's rank below it), so mu_k, lambda_k, D_k describe the state when a component is met
@@ -459,6 +521,11 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     else:
         cl = GS.cells(at, th, a, b, c, d, K, beta)
     pr, _ = GS.fit_dense(cl, 1)
+    if _mml is not None:        # stage2 "mml": the prior by marginal likelihood, started from fit_dense's prior
+        import e3_mml
+        pr, fit_info = e3_mml.prior_mml(at, a, b, c, d, K, beta, pr, log=log, workers=_mml[0])
+        _mml[1].append(fit_info)
+        log(f"  stage 2 by MML: {fit_info['iters']} iterations")
     if np.median(pr.W[:, 0]) < 0:  # the factor-sign anchor
         pr.W = -pr.W
     if at_all is not at:  # composite items' starting values: a = 1, b from their proportion correct (static_items' start)
@@ -551,6 +618,8 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
         post = GS.fit_items_filter.last_post
         m.item_var = (post["V_b"].copy(), post["V_la"].copy(), post["C_bl"].copy())
         m.meta["item_unc"] = item_unc
+    if not _final:
+        return m
     at1 = Att(ob.single()) if (at_all.nS > 1).any() else at_all
     m.bkt = fit_bkt(at1, K, log=log)
     m.elo_c = fit_elo_c(at1, m, log=log)

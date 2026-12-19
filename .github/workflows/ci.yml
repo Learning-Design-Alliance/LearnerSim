@@ -139,6 +139,13 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_unit_level.py
+      - name: "E3's MML stage 2 (calibrate(stage2='mml', cycles=1|2)), an option off by default: off byte-identical to the code before it, the synthetic static check recovers the shares within .03, parity with the reference implementation, its invariants as property tests (checks/test_e3_mml.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the pre-option code is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_e3_mml.py
       - name: "E3's INFL weeks-out accuracy interval layer: off is RAW bit for bit, factor >= 1, intervals nest, point unchanged (checks/test_e3_infl.py)"
         env:
           OMP_NUM_THREADS: "1"
