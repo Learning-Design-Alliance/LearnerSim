@@ -394,6 +394,8 @@ PHASE_LABELS = {
     "H fact_recall_p": "Outside the school day: the chance of recalling a learned fact, in a fact-recall test",
     "H _g9_wrap": "After any lesson, case lesson or restudy: the knowledge component's short-lived memory trace records the "
                   "study",
+    "H end_of_day": "Outside the school day: before a delayed check, the day of the last practice is ended (helplessness, "
+                    "the forgetting floor, chunks formed) without moving to the next day",
     "H _r56_wrap": "After any lesson, case lesson or restudy: a failed attempt on the knowledge component earlier that day makes "
                    "the study's gain larger",
 }
