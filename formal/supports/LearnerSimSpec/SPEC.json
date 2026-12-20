@@ -989,6 +989,13 @@
    "from": "025e92c96befddbefac65e0b735fcd90d829f6830ba1d6644d17e91619309648",
    "to": "d96b6a166249b7cc483ea4a8757537e7170e1424e832ba211387f8d3566a1e1f",
    "reason": "NEST by default (D0080) is set by calibrate on the model (m.meta[\"nest\"]); run_filter gains only the lines that resolve a calibrate-default NEST to off beside an option it is not built with (out[\"nest_off\"]) and keep the graph and K16 dispatch's outputs with that note. With no \"nest\" in m.meta (calibrate(nest=None), E3_EARLIER, E3_BEFORE_NEST, any model calibrated before D0080) or nest=NEST_OFF, every line the spec covers runs as before, byte-identical (checks/test_e3_nest_default.py IDENTITY, OFF; checks/test_e3_nest.py OFF, META). The spec's E3 step is the filter of a model without NEST; the NEST step is not in the Lean spec."
+  },
+  {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "d96b6a166249b7cc483ea4a8757537e7170e1424e832ba211387f8d3566a1e1f",
+   "to": "f53e77c334bff690b37c30f9c0535e4fcfac4d7c4b4ad56cf246d1e2d5799a5f",
+   "reason": "general_forgetting, an option off by default (run_filter(spare_general=True, general_forgetting=law)): the spare_general store decays by its own stateless law (two forgetting rates). Off (general_forgetting None and absent from m.meta) the added lines are skipped and every line the spec covers runs as before, byte-identical (checks/test_e3_general_forgetting.py OFF); NoForget equals spare_general alone and the law equal to FORGET equals E3 without spare_general, bit for bit (NONE-LAW, SAME-LAW). The spec's E3 step is the filter without spare_general; the option is not in the Lean spec."
   }
  ]
 }

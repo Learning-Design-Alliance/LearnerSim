@@ -131,6 +131,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_loadings.py
+      - name: "E3's general_forgetting option, off by default: off byte-identical, NoForget is spare_general, FORGET's own law is E3, variance monotone in the general time constant (checks/test_e3_general_forgetting.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_general_forgetting.py
       - name: "E3's graph prior and K16 loading fit, options off by default: off byte-identical, w 0 is E3, TAU -> 0 keeps N1 (checks/test_e3_graph_prior.py)"
         env:
           OMP_NUM_THREADS: "1"
