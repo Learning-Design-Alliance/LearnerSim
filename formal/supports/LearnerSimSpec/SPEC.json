@@ -975,6 +975,13 @@
    "from": "514b1e923cb1cb6fc084d214b302f0bf2a775d2efad29a1ad4d11f89fa6633c3",
    "to": "f8dabf0e26fcf24b308f2a5f96e801698894949d50294d0671587008e1cf4085",
    "reason": "The learner-by-format offset, an option off by default (run_filter(format_offset=...), set_format_offset): off (format_offset None and absent from m.meta) or at sf2 0, the added lines are skipped and every line the spec covers runs as before, byte-identical (checks/test_e3_format_offset.py OFF, META, ZERO)"
+  },
+  {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "f8dabf0e26fcf24b308f2a5f96e801698894949d50294d0671587008e1cf4085",
+   "to": "025e92c96befddbefac65e0b735fcd90d829f6830ba1d6644d17e91619309648",
+   "reason": "The nested learner level, an option off by default (run_filter(nest=...), set_nest): off (nest None and absent from m.meta) or at (su2, sd2) = (0, 0), the added lines are skipped and every line the spec covers runs as before, byte-identical (checks/test_e3_nest.py OFF, META); its corners equal the single learner level and the format offset exactly (CORNER-ONE, CORNER-FO)"
   }
  ]
 }

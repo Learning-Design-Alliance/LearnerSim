@@ -629,7 +629,7 @@ def _calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=
 # ---------------------------------------------------------------- E3 family: the filter and its sites
 
 def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine="own", re=None, spare_general=None,
-               loadings=None, graph=None, format_offset=None):
+               loadings=None, graph=None, format_offset=None, nest=None):
     """The coupled filter (dense prior, one factor) on the attempts: per attempt the predictive P, m, v; the history
     of every (learner, component) evidence after each update (for claim-time posteriors); the clipped-site count.
 
@@ -661,10 +661,24 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
 
     format_offset (option, off by default; None reads m.meta.get("format_offset")): a learner-by-format offset, two
     learner levels (one per answer format, at.ob.mc) on the answer's linear predictor, filtered jointly with E3 (see
-    FORMAT_OFFSET below). None there too runs E3 unchanged (checks/test_e3_format_offset.py)."""
+    FORMAT_OFFSET below). None there too runs E3 unchanged (checks/test_e3_format_offset.py).
+
+    nest (option, off by default; None reads m.meta.get("nest")): a shared learner level plus learner-by-format
+    deviations, {"su2", "sd2"}, filtered jointly with E3 (see NEST below). E3 (both 0), the single learner level (sd2 0)
+    and the format offset (su2 0) are its corners. None there too runs E3 unchanged (checks/test_e3_nest.py)."""
     fo = m.meta.get("format_offset") if format_offset is None else format_offset
     if fo is not None and _fo_par(fo)["su2"] == 0.0:
         fo = None                                                 # sf2 0 is E3 itself, byte for byte
+    ns = m.meta.get("nest") if nest is None else nest
+    if ns is not None:
+        ns = _nest_par(ns)
+        if ns["su2"] == 0.0 and ns["sd2"] == 0.0:
+            ns = None                                             # both 0 is E3 itself, byte for byte
+    if ns is not None and (fo is not None or re is not None or m.meta.get("re") is not None or graph is not None
+                           or loadings is not None or m.meta.get("graph") is not None
+                           or m.meta.get("loadings") is not None):
+        raise NotImplementedError("the nested level is built on E3's default path only (no graph prior, no K16, no "
+                                  "random-effect option, no format offset)")
     if fo is not None and (graph is not None or loadings is not None or m.meta.get("graph") is not None
                            or m.meta.get("loadings") is not None):
         raise NotImplementedError("the format offset is built on E3's default path only (no graph prior, no K16)")
@@ -708,6 +722,11 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         if m.item_var is not None:
             raise NotImplementedError("the random-effect option is built for item modes only (item_var None)")
         re_st = _re_init(nl if fidx is None else 2 * nl, rec, at)
+    if ns is not None:
+        if m.item_var is not None:
+            raise NotImplementedError("the nested level is built for item modes only (item_var None)")
+        fidx = np.asarray(at.ob.mc, bool).astype(np.int64)        # 1: multiple choice (selected), 0: constructed
+        ne_st = _nest_init(nl, ns, at)
     if gp is not None:
         assert engine == "own"
         gap_o = getattr(at.ob, "gap", None)
@@ -757,7 +776,11 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
             Ppt[idx] = Pout[idx]
             Pout[idx] = GS._probit_P(a[it], b[it], c[it], d[it], sx, _item_veff(unc, it, sx - b[it], v))
         mout[idx], vout[idx] = mm, v
-        if rec is None:
+        if ns is not None:
+            g, J, Js, gs, P_re = _nest_step(ne_st, idx, l, fidx[idx], a[it], b[it], c[it], d[it], sx, v, at.y[idx],
+                                            adf)
+            Pout[idx] = P_re
+        elif rec is None:
             g, J = F.step(a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
             Js, gs = J, g
         else:
@@ -804,7 +827,9 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         out["h"], out["gap_days"] = hout, gout
     if rec is not None and fidx is None:
         out["re"] = {"par": rec, "hu": re_st["hu"], "day": re_st["dayi"], "P": re_st["P"], "lp": re_st["lp"]}
-    if fidx is not None:      # claims read the component posterior alone: no "re" key, so re_claim adds nothing
+    if ns is not None:        # claims read the component posterior alone by default (no "re" key); nest_claim adds u
+        out["nest"] = {"par": ns, "hu": ne_st["hu"], "day": ne_st["dayi"], "P": ne_st["P"], "lp": ne_st["lp"]}
+    elif fidx is not None:    # claims read the component posterior alone: no "re" key, so re_claim adds nothing
         out["format_offset"] = {"sf2": rec["su2"], "hu": re_st["hu"][:, :2], "lp": re_st["lp"]}
     if unc is not None:
         out["P_point"] = Ppt                               # the same run's prediction at the item's mode
@@ -1685,6 +1710,109 @@ def select_format_offset(at: Att, m: Model, grid=FORMAT_OFFSET_GRID, **filter_kw
         P = np.clip(run_filter(at, m, format_offset=s2, **filter_kw)["P"], 1e-9, 1 - 1e-9)
         scores[float(s2)] = float((y * np.log(P) + (1 - y) * np.log(1 - P)).mean())
     return max(scores, key=lambda k: (round(scores[k], 12), -k)), scores
+
+# The nested learner level, NEST (option, off by default: m.meta has no "nest"). Each learner carries a shared level
+# u ~ N(0, su2) and one deviation per answer format, d_MC and d_CR ~ N(0, sd2), all independent a priori; an answer in
+# format f has the offset u + d_f on its linear predictor. The three are one Gaussian per learner (mean 3-vector,
+# covariance 3 x 3), stepped jointly with E3 as the joint random-effect mode is: the predictive is N(E3's mean + h.mu,
+# E3's v + h' P h) with h = (1, [f = CR], [f = MC]); the site at that predictive updates the learner's Gaussian (a
+# Kalman step with innovation g / J and variance v_re + 1 / J) and E3's component site becomes precision
+# 1 / (1 / J + h' P h) at E3's value net of the offset. Its corners: su2 = sd2 = 0 is E3, sd2 = 0 is the single
+# learner level (run_filter(re={"mode": "joint", "su2": su2, "sw2": 0, "rho": 0, "qu": 0})), su2 = 0 is the format
+# offset (format_offset=sd2); with every answer in one format it is the single level at su2 + sd2
+# (checks/test_e3_nest.py). Claims read the component posterior alone (as the format offset's); nest_claim gives the
+# shared level's mean and variance, to add to every component's claim-time state where a caller wants it. Both
+# variances are chosen per corpus on training learners (select_nest).
+NEST_GRID_U = (0.0, 0.0125, 0.025, 0.05, 0.1, 0.2, 0.4)
+NEST_GRID_D = (0.0, 0.0125, 0.025, 0.05, 0.1, 0.2, 0.4)
+
+
+def _nest_par(ns):
+    out = {"su2": float(ns["su2"]), "sd2": float(ns["sd2"])}
+    for k, v in out.items():
+        if not (v >= 0.0 and math.isfinite(v)):
+            raise ValueError(f"nested level variance {k} {v!r}: a finite number >= 0")
+    return out
+
+
+def set_nest(m: Model, su2=None, sd2=0.0):
+    """Turn the nested level on for model m at variances (su2, sd2) (su2 None turns it off)."""
+    if su2 is None:
+        m.meta.pop("nest", None)
+    else:
+        m.meta["nest"] = _nest_par({"su2": su2, "sd2": sd2})
+    return m
+
+
+def select_nest(at: Att, m: Model, grid_u=NEST_GRID_U, grid_d=NEST_GRID_D, **filter_kw):
+    """Choose (su2, sd2) on a selection set at (Att of training learners only) by mean one-step log likelihood (P
+    clipped to [1e-9, 1 - 1e-9]) over the grid's product; ties to the smaller su2 + sd2, then the smaller sd2 ((0, 0)
+    is E3). Returns ((su2, sd2), {(su2, sd2): mean log likelihood})."""
+    y = np.asarray(at.y, float)
+    scores = {}
+    for u2 in grid_u:
+        for d2 in grid_d:
+            P = np.clip(run_filter(at, m, nest={"su2": u2, "sd2": d2}, **filter_kw)["P"], 1e-9, 1 - 1e-9)
+            scores[(float(u2), float(d2))] = float((y * np.log(P) + (1 - y) * np.log(1 - P)).mean())
+    return pick_nest(scores), scores
+
+
+def pick_nest(scores: dict):
+    """The (su2, sd2) with the highest score (rounded to 1e-12), ties to the smaller su2 + sd2, then the smaller sd2."""
+    if not scores:
+        raise ValueError("no setting scored")
+    return max(scores, key=lambda k: (round(scores[k], 12), -(k[0] + k[1]), -k[1]))
+
+
+def _nest_init(nl, ns, at):
+    n = at.n
+    P = np.zeros((nl, 3, 3))
+    P[:, 0, 0] = ns["su2"]
+    P[:, 1, 1] = ns["sd2"]
+    P[:, 2, 2] = ns["sd2"]
+    return {"mu": np.zeros((nl, 3)), "Pc": P, "hu": np.zeros((n, 4)), "dayi": np.floor(at.t / DAY).astype(np.int64),
+            "P": np.empty(n), "lp": np.empty(n)}
+
+
+def _nest_step(st, idx, l, f, ai, bi, ci, di, sx, v, y, adf):
+    """One step of the nested level for the answers idx (one per learner; f their formats, 1 MC, 0 CR): the predictive
+    under the learner's Gaussian (u, d_CR, d_MC), the site, the Kalman update. Returns E3's (g, J), the component site
+    (Js, gs) E3's evidence takes, and the predictive P. Written so that each corner adds exact zeros only."""
+    r = np.arange(len(l))
+    j = 1 + np.asarray(f, np.int64)
+    mu, Pl = st["mu"][l], st["Pc"][l]
+    ph = Pl[r, :, 0] + Pl[r, :, j]                            # P h
+    hph = ph[:, 0] + ph[r, j]                                 # h' P h
+    m_re, v_re = sx + (mu[:, 0] + mu[r, j]), v + hph
+    P_re = GS._probit_P(ai, bi, ci, di, m_re, v_re)
+    g, J = F.step(ai, bi, ci, di, m_re, v_re, y, adf)
+    S = v_re + 1.0 / J
+    e = g / J
+    Js = 1.0 / (1.0 / J + hph)
+    gs = Js * e
+    mu = mu + ph / S[:, None] * e[:, None]
+    Pl = Pl - ph[:, :, None] * ph[:, None, :] / S[:, None, None]
+    st["mu"][l], st["Pc"][l] = mu, Pl
+    st["hu"][idx] = np.c_[mu[:, 0], Pl[:, 0, 0], mu[r, j], Pl[r, j, j]]
+    Pc = np.clip(P_re, 1e-9, 1 - 1e-9)
+    st["P"][idx] = P_re
+    st["lp"][idx] = np.where(y == 1, np.log(Pc), np.log1p(-Pc))
+    return g, J, Js, gs, P_re
+
+
+def nest_claim(o, at: Att, l_idx, T):
+    """(add_m, add_v) per row of l_idx at claim times T: the shared level u's posterior mean and variance after the
+    learner's last answer strictly before T (the prior, mean 0 and variance su2, for a learner with none), to add to
+    every component's claim-time state where a caller wants the level in its claims (re_claim's rule with no day
+    effect). Zeros when o ran without the option."""
+    if "nest" not in o:
+        n = len(np.asarray(l_idx))
+        return np.zeros(n), np.zeros(n)
+    nn = o["nest"]
+    hu = np.c_[nn["hu"][:, 0], nn["hu"][:, 1], np.zeros(len(nn["hu"])), np.zeros(len(nn["hu"]))]
+    par = {"mode": "joint", "su2": nn["par"]["su2"], "sw2": 0.0, "rho": 0.0, "qu": 0.0}
+    return re_claim({"re": {"par": par, "hu": hu, "day": nn["day"]}}, at, l_idx, T)
+
 
 # The day variance scaled per corpus (DAYF; off: nothing calls these). A research study (e3-session-error) found that
 # EB with its day variance sw2 multiplied by a factor chosen on a selection set from RE_DAY_SCALE_GRID predicts held-out
