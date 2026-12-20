@@ -215,7 +215,7 @@ def test_default(seed):
     ob, ic, mc, K = cal_world(seed)
     E.set_forgetting(None)
     md = E.calibrate(ob, ic, mc, K, log=Q)
-    mx = E.calibrate(ob, ic, mc, K, log=Q, item_pool=("eb", 1), loadings_tau=None)
+    mx = E.calibrate(ob, ic, mc, K, log=Q, item_pool=("eb", 1), loadings_tau=None)   # NEST's default on both (D0080)
     same_model(md, mx)
     assert md.meta.keys() == mx.meta.keys()
     assert md.meta["item_pool"]["rule"] == "eb" and md.meta["item_pool"]["s"] == 1.0
@@ -225,7 +225,7 @@ def test_default(seed):
     same_model(mk, mkx)
     assert mk.meta["loadings_fit"]["tau"] == .15 and mk.meta["loadings_fit"]["min_rows"] == 30
     me = E.calibrate(ob, ic, mc, K, log=Q, **E.E3_EARLIER)
-    mn = E.calibrate(ob, ic, mc, K, log=Q, item_pool=None, loadings_tau=None)
+    mn = E.calibrate(ob, ic, mc, K, log=Q, item_pool=None, loadings_tau=None, nest=None)   # NEST off: D0080
     same_model(me, mn)
     assert me.meta.keys() == mn.meta.keys() and "item_pool" not in me.meta and "loadings" not in me.meta
     assert not np.array_equal(md.b, me.b)     # the default moves the items
@@ -284,7 +284,7 @@ def test_resolve():
     assert f("default", "default") == (E.E3_ITEM_POOL, None, [])
     assert f("centre", None) == (None, None, [])
     assert f(None, .25) == (None, .25, [])
-    assert f(*E.E3_POOL_K16P.values()) == (E.E3_ITEM_POOL, .15, [])
+    assert f(E.E3_POOL_K16P["item_pool"], E.E3_POOL_K16P["loadings_tau"]) == (E.E3_ITEM_POOL, .15, [])
     p, t, n = f("default", "default", lik=True)
     assert p is None and t is None and len(n) == 1 and "item_pool" in n[0]
     for kw in ({"gap_term": "step+dose"}, {"item_unc": "ab"}):
@@ -298,12 +298,14 @@ def test_resolve():
     ob, ic, mc, K = cal_world(3)
     E.set_forgetting(None)
     m = E.calibrate(ob, ic, mc, K, log=Q, gap_term="step+dose", refit_passes=1)
-    assert "loadings" not in m.meta and m.meta["item_pool"]["rule"] == "eb" and "calibrate_defaults" not in m.meta
+    assert "loadings" not in m.meta and m.meta["item_pool"]["rule"] == "eb"
+    assert m.meta.get("calibrate_defaults") == ["nest off: NEST is not read with the gap term"]   # D0080
     GS.set_grading_lik("binary")
     try:
         if GS.GRADE_LIK != "off":
             m = E.calibrate(ob, ic, mc, K, log=Q)
-            assert "item_pool" not in m.meta and "loadings" not in m.meta and len(m.meta["calibrate_defaults"]) == 1
+            assert "item_pool" not in m.meta and "loadings" not in m.meta and len(m.meta["calibrate_defaults"]) == 2
+            assert m.meta["calibrate_defaults"][1].startswith("nest off") and "nest" not in m.meta   # D0080
             try:
                 E.calibrate(ob, ic, mc, K, log=Q, item_pool=("eb", 1), loadings_tau=None)
             except ValueError:

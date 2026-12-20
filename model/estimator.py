@@ -315,8 +315,9 @@ def _d_by_freq(d, mc, at, eta, rd, cm, dm, cc, dc, n_min, calls):
 E3_ITEM_POOL = ("eb", 1)        # calibrate(item_pool="default")
 E3_LOADINGS_TAU = None          # calibrate(loadings_tau="default"): K16 off (D0078)
 E3_K16P_TAU = 0.15              # K16's TAU in D0077's calibration (K16P), an option: loadings_tau=E3_K16P_TAU
-E3_EARLIER = {"item_pool": "centre", "loadings_tau": None}   # the calibration before D0077; stored results use it
-E3_POOL_K16P = {"item_pool": E3_ITEM_POOL, "loadings_tau": E3_K16P_TAU}   # D0077's defaults (pooling and K16P)
+E3_EARLIER = {"item_pool": "centre", "loadings_tau": None, "nest": None}   # the calibration before D0077; stored results
+E3_POOL_K16P = {"item_pool": E3_ITEM_POOL, "loadings_tau": E3_K16P_TAU, "nest": None}   # D0077's defaults (pooling, K16P)
+E3_BEFORE_NEST = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": None}   # D0078's calibration (no NEST, D0080)
 
 
 def e3_defaults(item_pool, loadings_tau, lik=False, gap_term=None, item_unc=None) -> tuple:
@@ -350,7 +351,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
               decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
               item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
               gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, stage2="cells", cycles=1,
-              mml_workers=1) -> Model:
+              mml_workers=1, nest="default", nest_select=None) -> Model:
     """Fit items, the population prior and the rivals' parameters on the calibration cohort's answers. item_comp: the
     short items' component tag (-1 for a composite). The filter refit uses the same filter (decay_read) the claims
     will; E3 runs on its own engine ("own"). E1 and E2 use single-component answers.
@@ -399,7 +400,32 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     answers per learner and component), where the option recovers its own generator's general and local shares on
     data drawn from E3's model with the corpus's exposure, it is a per-corpus calibration worth trying. It is not
     recommended where that recovery check fails (for example, many sparse items per component, where the bias enters
-    through stage 1's items, which the option holds): check recovery on the corpus first. It is not a default."""
+    through stage 1's items, which the option holds): check recovery on the corpus first. It is not a default.
+    nest (D0080; "E3's nested learner level by default" below): "default" turns NEST on for the calibrated model, at
+    the variances select_nest chooses on nest_select (an Att of selection learners, kept apart from the calibration
+    learners) when one is given, else at NEST_DEFAULT; m.meta["nest"] holds them and m.meta["nest_default"] how they
+    were set. The calibration itself is unchanged: NEST is set on the finished model, so items, prior and every other
+    field equal calibrate(nest=None)'s bit for bit. nest=None (in E3_EARLIER, E3_POOL_K16P and E3_BEFORE_NEST) is the
+    calibration before D0080 byte for byte; nest={"su2", "sd2"} sets the variances by hand. Where NEST is not built (the
+    graph prior, K16 loadings, item variances) or was not read (a grading likelihood, the gap term), "default" resolves
+    to off and m.meta["calibrate_defaults"] says so; an explicit request there raises."""
+    ns, ns_notes = e3_nest_default(nest, nest_select, lik=GS.GRADE_LIK != "off", gap_term=gap_term, item_unc=item_unc,
+                                   graph=graph, loadings_tau=loadings_tau)
+    m = _calibrate_cycles(ob, item_comp, item_mc, K, log=log, refit_passes=refit_passes, decay_read=decay_read,
+                          engine=engine, first_encounter=first_encounter, mc_floor=mc_floor, ref_cr_only=ref_cr_only,
+                          item_pool=item_pool, item_unc=item_unc, gap_term=gap_term, d_freq_n=d_freq_n,
+                          gap_dose_free=gap_dose_free, gap_refit_ftol=gap_refit_ftol, graph=graph,
+                          loadings_tau=loadings_tau, units=units, stage2=stage2, cycles=cycles,
+                          mml_workers=mml_workers)
+    return _apply_nest(m, ns, ns_notes, nest_select, log)
+
+
+def _calibrate_cycles(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=print, refit_passes=2,
+                      decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
+                      item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
+                      gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, stage2="cells", cycles=1,
+                      mml_workers=1) -> Model:
+    """calibrate before D0080 (its body unchanged): the stages, with the MML cycles where asked."""
     if stage2 != "cells" or cycles != 1:
         if stage2 != "mml" or cycles not in (1, 2):
             raise ValueError(f"stage2 {stage2!r}, cycles {cycles!r}: 'cells' with cycles 1, or 'mml' with cycles 1 "
@@ -674,9 +700,15 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         ns = _nest_par(ns)
         if ns["su2"] == 0.0 and ns["sd2"] == 0.0:
             ns = None                                             # both 0 is E3 itself, byte for byte
-    if ns is not None and (fo is not None or re is not None or m.meta.get("re") is not None or graph is not None
-                           or loadings is not None or m.meta.get("graph") is not None
-                           or m.meta.get("loadings") is not None):
+    clash = ns is not None and (fo is not None or re is not None or m.meta.get("re") is not None or graph is not None
+                                or loadings is not None or m.meta.get("graph") is not None
+                                or m.meta.get("loadings") is not None)
+    nest_off = None
+    if clash and nest is None and "nest_default" in m.meta:     # a default NEST meets an option it is not built with
+        ns, clash = None, False
+        nest_off = "the default NEST is off: it is not built with the graph prior, K16, the random-effect option or " \
+                   "the format offset"
+    if clash:
         raise NotImplementedError("the nested level is built on E3's default path only (no graph prior, no K16, no "
                                   "random-effect option, no format offset)")
     if fo is not None and (graph is not None or loadings is not None or m.meta.get("graph") is not None
@@ -684,12 +716,18 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         raise NotImplementedError("the format offset is built on E3's default path only (no graph prior, no K16)")
     gr = m.meta.get("graph") if graph is None else graph
     if gr is not None:
-        return run_filter_graph(at, m, gr, lo=m.meta.get("loadings") if loadings is None else loadings, prior=prior,
-                                adf=adf, decay_read=decay_read, engine=engine, re=re, spare_general=spare_general)
+        o = run_filter_graph(at, m, gr, lo=m.meta.get("loadings") if loadings is None else loadings, prior=prior,
+                             adf=adf, decay_read=decay_read, engine=engine, re=re, spare_general=spare_general)
+        if nest_off is not None:
+            o["nest_off"] = nest_off
+        return o
     lo = m.meta.get("loadings") if loadings is None else loadings
     if lo is not None:
-        return run_filter_loadings(at, m, lo, prior=prior, adf=adf, decay_read=decay_read, engine=engine, re=re,
-                                   spare_general=spare_general)
+        o = run_filter_loadings(at, m, lo, prior=prior, adf=adf, decay_read=decay_read, engine=engine, re=re,
+                                spare_general=spare_general)
+        if nest_off is not None:
+            o["nest_off"] = nest_off
+        return o
     pr = m.prior if prior is None else prior
     decay_read = m.meta.get("decay_read", False) if decay_read is None else decay_read
     spare_general = bool(m.meta.get("spare_general", False) if spare_general is None else spare_general)
@@ -827,7 +865,9 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         out["h"], out["gap_days"] = hout, gout
     if rec is not None and fidx is None:
         out["re"] = {"par": rec, "hu": re_st["hu"], "day": re_st["dayi"], "P": re_st["P"], "lp": re_st["lp"]}
-    if ns is not None:        # claims read the component posterior alone by default (no "re" key); nest_claim adds u
+    if nest_off is not None:
+        out["nest_off"] = nest_off
+    if ns is not None:        # no "re" key; the claim rule (claim_level, "shared" by default) adds u via nest_claim
         out["nest"] = {"par": ns, "hu": ne_st["hu"], "day": ne_st["dayi"], "P": ne_st["P"], "lp": ne_st["lp"]}
     elif fidx is not None:    # claims read the component posterior alone: no "re" key, so re_claim adds nothing
         out["format_offset"] = {"sf2": rec["su2"], "hu": re_st["hu"][:, :2], "lp": re_st["lp"]}
@@ -1737,6 +1777,7 @@ def _nest_par(ns):
 
 def set_nest(m: Model, su2=None, sd2=0.0):
     """Turn the nested level on for model m at variances (su2, sd2) (su2 None turns it off)."""
+    m.meta.pop("nest_default", None)                       # set by hand: no longer calibrate's default (D0080)
     if su2 is None:
         m.meta.pop("nest", None)
     else:
@@ -1762,6 +1803,88 @@ def pick_nest(scores: dict):
     if not scores:
         raise ValueError("no setting scored")
     return max(scores, key=lambda k: (round(scores[k], 12), -(k[0] + k[1]), -k[1]))
+
+
+# ---------------------------------------------------------------- E3's nested learner level by default (D0080)
+# The research programme's pre-registered development readings (two corpora, each spent; the 11 Dec adoption rule:
+# better overall on each corpus, and no pre-declared stratum worse than a stated margin) read NEST better than each of
+# its corners, the single learner level (sd2 0) and the learner-by-format offset (su2 0), on both corpora. So
+# calibrate turns NEST on by default (nest="default"):
+#   - the variances are chosen per corpus by select_nest on selection learners (calibrate(nest_select=...)), as the
+#     readings chose them;
+#   - with no selection set they are NEST_DEFAULT, the grid point whose smaller gain over E3 across the two corpora's
+#     selection sets was the largest (the maximin of the two corpora's grids);
+#   - claims add the shared level by default (claim_level, rule CLAIM_LEVEL "shared": nest_claim's mean and variance
+#     added to every component's claim-time state); "component" reads the component posterior alone, the rival rule.
+# The earlier behaviour stays reachable byte for byte: calibrate(nest=None) (in E3_EARLIER, E3_POOL_K16P and
+# E3_BEFORE_NEST) has no "nest" in m.meta, so run_filter is E3; run_filter(nest=NEST_OFF) runs E3 on a model that
+# has it; claim_level(rule="component") adds nothing. A model calibrated before D0080 has no "nest" and still runs E3.
+# At run time a default NEST (m.meta["nest_default"]) that meets an option it is not built with (the graph prior, K16
+# loadings, the random-effect option, the format offset) resolves to off, and the output says so (out["nest_off"]);
+# a NEST asked for explicitly still raises there (checks/test_e3_nest_default.py).
+NEST_DEFAULT = {"su2": 0.1, "sd2": 0.025}
+NEST_OFF = {"su2": 0.0, "sd2": 0.0}
+CLAIM_LEVEL = "shared"
+CLAIM_LEVEL_RULES = ("shared", "component")
+
+
+def e3_nest_default(nest, nest_select=None, lik=False, gap_term=None, item_unc=None, graph=None,
+                    loadings_tau="default") -> tuple:
+    """Resolve calibrate's nest: (spec, notes), spec None (off), "select" (select_nest on nest_select), "fallback"
+    (NEST_DEFAULT) or {"su2", "sd2"} (by hand); notes lists a default resolved to off, with why. An explicit spec where NEST is not built raises."""
+    k16 = loadings_tau is not None and not (loadings_tau == "default" and E3_LOADINGS_TAU is None)
+    built = ("the graph prior" if graph is not None else "K16 loadings" if k16
+             else "item variances (item_unc)" if item_unc is not None else None)
+    read = "a grading likelihood" if lik else "the gap term" if gap_term is not None else None
+    if nest is None:
+        return None, []
+    if isinstance(nest, str):
+        if nest != "default":
+            raise ValueError(f"nest {nest!r}: 'default', None or {{'su2', 'sd2'}}")
+        why = built or read
+        if why:
+            return None, [f"nest off: NEST is not {'built' if built else 'read'} with {why}"]
+        return ("select" if nest_select is not None else "fallback"), []
+    spec = _nest_par(nest)
+    if built and (spec["su2"] > 0 or spec["sd2"] > 0):
+        raise ValueError(f"nest {nest!r}: NEST is not built with {built}")
+    return spec, []
+
+
+def _apply_nest(m: Model, ns, notes, nest_select, log=print) -> Model:
+    """Set the resolved NEST on the finished model (nothing when off)."""
+    if notes:
+        m.meta["calibrate_defaults"] = list(m.meta.get("calibrate_defaults", [])) + list(notes)
+    if ns is None:
+        return m
+    if ns == "select":
+        best, scores = select_nest(nest_select, m)
+        m.meta["nest"] = {"su2": float(best[0]), "sd2": float(best[1])}
+        m.meta["nest_default"] = {"source": "select", "n_rows": int(nest_select.n),
+                                  "scores": {f"{k[0]}|{k[1]}": v for k, v in scores.items()}}
+        log(f"  NEST by select_nest on {int(nest_select.n)} selection answers: su2 {best[0]}, sd2 {best[1]}")
+    elif ns == "fallback":
+        m.meta["nest"] = dict(NEST_DEFAULT)
+        m.meta["nest_default"] = {"source": "fallback"}
+    else:
+        m.meta["nest"] = dict(ns)
+    return m
+
+
+def claim_level(o, at: Att, l_idx, T, rule=None):
+    """(add_m, add_v) per row of l_idx at claim times T, to add to every component's claim-time state and variance
+    (posterior()'s m and v): the claim rule. rule None reads CLAIM_LEVEL ("shared", D0080): a NEST run adds its shared
+    level (nest_claim), a random-effect run its effects (re_claim), anything else nothing. "component" adds nothing:
+    the claim reads the component posterior alone (the rule before D0080)."""
+    rule = CLAIM_LEVEL if rule is None else rule
+    if rule not in CLAIM_LEVEL_RULES:
+        raise ValueError(f"claim rule {rule!r}: one of {CLAIM_LEVEL_RULES}")
+    if rule == "shared":
+        if "nest" in o:
+            return nest_claim(o, at, l_idx, T)
+        return re_claim(o, at, l_idx, T)
+    n = len(np.asarray(l_idx))
+    return np.zeros(n), np.zeros(n)
 
 
 def _nest_init(nl, ns, at):

@@ -334,7 +334,7 @@ def test_calibrate():
     q = lambda *a: None  # noqa: E731
     E.set_forgetting(None)
     m0 = E.calibrate(ob, item_comp, mc, K, log=q, **E.E3_EARLIER)   # the calibration before 7s's defaults
-    m1 = E.calibrate(ob, item_comp, mc, K, log=q, graph=None, item_pool=None, loadings_tau=None)
+    m1 = E.calibrate(ob, item_comp, mc, K, log=q, graph=None, item_pool=None, loadings_tau=None, nest=None)
     assert "graph" not in m0.meta and "loadings" not in m0.meta and m0.meta.keys() == m1.meta.keys()
     for f in ("a", "b", "c", "d", "a_ref", "b_ref"):
         assert np.array_equal(getattr(m0, f), getattr(m1, f))
@@ -344,7 +344,8 @@ def test_calibrate():
         assert np.array_equal(getattr(m0, f), getattr(mg, f)), f
     assert m0.beta == mg.beta and np.array_equal(m0.prior.W, mg.prior.W) and np.array_equal(m0.prior.D, mg.prior.D)
     assert set(mg.meta) - set(m0.meta) == {"graph"}
-    mk = E.calibrate(ob, item_comp, mc, K, log=q, graph={"B": B, "w": .75}, item_pool="centre", loadings_tau=.25)
+    mk = E.calibrate(ob, item_comp, mc, K, log=q, graph={"B": B, "w": .75}, item_pool="centre", loadings_tau=.25,
+                     nest=None)
     assert set(mk.meta) - set(m0.meta) == {"graph", "loadings", "loadings_fit"}
     assert np.array_equal(mk.a, m0.a) and mk.beta == m0.beta
     o = E.run_filter(E.Att(ob), mk)
