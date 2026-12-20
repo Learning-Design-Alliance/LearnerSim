@@ -158,10 +158,17 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_re_day_scale.py
-      - name: "E3's nested learner level (NEST), an option off by default: off byte-identical, sd2 0 is the single learner level and su2 0 the format offset exactly, one format label is the single level at su2 + sd2, its variances only shrink (checks/test_e3_nest.py)"
+      - name: "E3's nested learner level (NEST) in the filter: off byte-identical, sd2 0 is the single learner level and su2 0 the format offset exactly, one format label is the single level at su2 + sd2, its variances only shrink (checks/test_e3_nest.py)"
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_nest.py
+      - name: "E3's nested learner level by default (D0080): calibrate(nest=None), E3_BEFORE_NEST and E3_EARLIER are the code before it byte for byte; the default is NEST_DEFAULT or select_nest's choice on selection learners, set on the finished model; its corners are the single level and the format offset exactly; the shared-level claim rule adds nest_claim's level, its variance only shrinks, claims move monotonically with it; a default beside an option it is not built with resolves to off (checks/test_e3_nest_default.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the code before the default is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_e3_nest_default.py
       - name: "The COVAR-neighbourhood term for cold units, off by default: off reads no score, a zero score changes nothing, the target row is never read, the map reads MAP learners only (checks/test_covar_term.py)"
         env:
           OMP_NUM_THREADS: "1"
