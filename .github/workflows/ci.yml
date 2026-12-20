@@ -158,6 +158,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_re_day_scale.py
+      - name: "E3's nested learner level (NEST), an option off by default: off byte-identical, sd2 0 is the single learner level and su2 0 the format offset exactly, one format label is the single level at su2 + sd2, its variances only shrink (checks/test_e3_nest.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_nest.py
       - name: "The COVAR-neighbourhood term for cold units, off by default: off reads no score, a zero score changes nothing, the target row is never read, the map reads MAP learners only (checks/test_covar_term.py)"
         env:
           OMP_NUM_THREADS: "1"
