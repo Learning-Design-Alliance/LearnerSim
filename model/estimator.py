@@ -655,7 +655,7 @@ def _calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=
 # ---------------------------------------------------------------- E3 family: the filter and its sites
 
 def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine="own", re=None, spare_general=None,
-               loadings=None, graph=None, format_offset=None, nest=None):
+               loadings=None, graph=None, format_offset=None, nest=None, general_forgetting=None):
     """The coupled filter (dense prior, one factor) on the attempts: per attempt the predictive P, m, v; the history
     of every (learner, component) evidence after each update (for claim-time posteriors); the clipped-site count.
 
@@ -676,6 +676,14 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     and every claim read the decayed store, as without it. With no time elapsed both stores are equal and the outputs
     are E3's bit for bit; off, no line of the default path changes (checks/test_e3_spare_general.py).
 
+    general_forgetting (option, off by default; None reads m.meta.get("general_forgetting")): with spare_general, a
+    second, stateless forgetting law (an e3_forgetting_laws.Law, e.g. Expo(T)) for the general factor's store, which
+    then decays by its own law instead of never decaying: two forgetting rates, the component-specific part at FORGET's
+    and the shared factor at this one's, each over the time since the (learner, component)'s last update, read the same
+    way as the decayed store (before the read with decay_read, at the update when lazy). NoForget is spare_general
+    alone, and the same law as FORGET is E3 without spare_general, bit for bit; None runs the path above unchanged
+    (checks/test_e3_general_forgetting.py). Built on the default path only (no graph prior, no K16 loadings).
+
     loadings (option, off by default; None reads m.meta.get("loadings")): K16's free item loadings, run by
     run_filter_loadings (its docstring has the algebra). None there too runs E3 unchanged: this one dispatch is the
     only line the default path gains (checks/test_e3_loadings.py).
@@ -692,6 +700,15 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     nest (option, off by default; None reads m.meta.get("nest")): a shared learner level plus learner-by-format
     deviations, {"su2", "sd2"}, filtered jointly with E3 (see NEST below). E3 (both 0), the single learner level (sd2 0)
     and the format offset (su2 0) are its corners. None there too runs E3 unchanged (checks/test_e3_nest.py)."""
+    glaw = m.meta.get("general_forgetting") if general_forgetting is None else general_forgetting
+    if glaw is not None:
+        if getattr(glaw, "stateful", False) or not hasattr(glaw, "r"):
+            raise ValueError("general_forgetting takes a stateless forgetting law (e3_forgetting_laws.Law)")
+        if not bool(m.meta.get("spare_general", False) if spare_general is None else spare_general):
+            raise ValueError("general_forgetting needs spare_general (it is the general factor's store's law)")
+        if (graph is not None or loadings is not None or m.meta.get("graph") is not None
+                or m.meta.get("loadings") is not None):
+            raise NotImplementedError("general_forgetting is built on E3's default path only (no graph prior, no K16)")
     fo = m.meta.get("format_offset") if format_offset is None else format_offset
     if fo is not None and _fo_par(fo)["su2"] == 0.0:
         fo = None                                                 # sf2 0 is E3 itself, byte for byte
@@ -784,6 +801,10 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         if decay_read:
             qL, sL = qL * rr_all, sL * rr_all
         qF, sF = (qG[l], sG[l]) if spare_general else (qL, sL)
+        if glaw is not None:
+            rG = glaw.r(t[:, None] - tl[l])                   # the general store's own discount
+            if decay_read:
+                qF, sF = qF * rG, sF * rG
         den = 1 + D[None, :] * qF
         phi = qF / den
         psi = (sF - mu[None, :] * qF) / den
@@ -839,6 +860,8 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         sv[l[r_], Sc[r_, c_]] = sn[r_, c_]
         if spare_general:
             qGk, sGk = qF[rows, Sc], sF[rows, Sc]
+            if glaw is not None and not decay_read:
+                qGk, sGk = qGk * rG[rows, Sc], sGk * rG[rows, Sc]   # lazy: decayed at the update
             qG[l[r_], Sc[r_, c_]] = ((qGk + (Js / nS)[:, None]) * Mf)[r_, c_]
             sG[l[r_], Sc[r_, c_]] = ((sGk + ((Js[:, None] * mk + gs[:, None]) / nS[:, None])) * Mf)[r_, c_]
         tl[l[r_], Sc[r_, c_]] = t[r_]
@@ -861,6 +884,8 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
            "decay_read": bool(decay_read)}
     if spare_general:
         out["spare_general"] = True
+    if glaw is not None:
+        out["general_forgetting"] = glaw.describe()
     if gp is not None:
         out["h"], out["gap_days"] = hout, gout
     if rec is not None and fidx is None:
