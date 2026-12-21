@@ -43,6 +43,11 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks.py StateEstimator.test_reference_logit_claims_match_draws
+      - name: A claim and an answer at the same time read the same decayed evidence (model/checks.py)
+        working-directory: model
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks.py StateEstimator.test_decay_before_read
       - name: The long-gap and day-carry statistics against constructed logs (checks/test_gap_carry.py; D0072)
         run: python3 checks/test_gap_carry.py
       - name: The clone lab's frozen file list holds every model module its jobs import (checks/test_clone_lab_files.py)

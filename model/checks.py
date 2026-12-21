@@ -3226,24 +3226,35 @@ class StateEstimator(unittest.TestCase):
 
     def test_decay_before_read(self):
         """With decay_read, the predictive for an answer and the claim-time posterior read every component's evidence
-        decayed to that time: a probe answer's predictive equals the closed form from the sites decayed to T; and a
-        long gap widens the posterior (the decay's direction), where the lazy filter leaves it unchanged."""
+        decayed to that time: a probe answer's predictive equals the closed form from the sites decayed to T, for T 40
+        days on (within a day and at a day boundary) and on the day of the learner's last answer (a second and some
+        hours after it); and a long gap widens the posterior (the decay's direction), where the lazy filter leaves it
+        unchanged."""
         import estimator as E
         m, ob = self._random_case(True)
         T = ob.t.max() + 40 * 86400.0
         at = E.Att(ob)
         o = E.run_filter(at, m, decay_read=True)
-        Q, Sv, _ = E.sites_at(o, np.arange(at.nl), np.full(at.nl, T), m.K)
-        p = E.posterior(m.prior, Q, Sv)
-        for kk in range(m.K):
-            ob2 = E.Obs(np.r_[ob.l, np.arange(4)], np.r_[ob.i, [16] * 4], np.r_[ob.k, [kk] * 4], np.r_[ob.y, [1] * 4],
-                        np.r_[ob.t, [T] * 4], np.zeros(len(ob.l) + 4, bool), np.zeros(len(ob.l) + 4, np.int8),
-                        np.r_[ob.S, np.tile([kk, -1, -1], (4, 1))])
-            at2 = E.Att(ob2)
-            o2 = E.run_filter(at2, m, decay_read=True)
-            for row in np.flatnonzero(at2.i == 16):
-                self.assertAlmostEqual(o2["m"][row], p["m"][at2.l[row], kk], delta=1e-8)
-                self.assertAlmostEqual(o2["v"][row], p["v"][at2.l[row], kk], delta=1e-8)
+        L = np.arange(4)
+        last = np.array([ob.t[ob.l == x].max() for x in L])
+        night = (np.floor(last / 86400.0) + 1) * 86400.0
+        times = {"a second after": last + 1.0, "later that day": last + 0.6 * (night - last),
+                 "day boundary": np.full(4, np.floor(T / 86400.0) * 86400.0), "within a day": np.full(4, T)}
+        for nm, TT in times.items():
+            Q, Sv, _ = E.sites_at(o, L, TT, m.K)
+            p = E.posterior(m.prior, Q, Sv)
+            for kk in range(m.K):
+                ob2 = E.Obs(np.r_[ob.l, L], np.r_[ob.i, [16] * 4], np.r_[ob.k, [kk] * 4], np.r_[ob.y, [1] * 4],
+                            np.r_[ob.t, TT], np.zeros(len(ob.l) + 4, bool), np.zeros(len(ob.l) + 4, np.int8),
+                            np.r_[ob.S, np.tile([kk, -1, -1], (4, 1))])
+                at2 = E.Att(ob2)
+                o2 = E.run_filter(at2, m, decay_read=True)
+                rows = np.flatnonzero(at2.i == 16)
+                self.assertEqual(len(rows), 4)
+                for row in rows:
+                    for f in ("m", "v"):
+                        self.assertAlmostEqual(o2[f][row], p[f][at2.l[row], kk], delta=1e-8, msg=f"{nm}, {f}")
+        # p is now the posterior at T ("within a day", 40 days on), the last of `times`
         ol = E.run_filter(at, m, decay_read=False)
         Ql, Svl, _ = E.sites_at(ol, np.arange(at.nl), np.full(at.nl, T), m.K, read="filter")
         pl = E.posterior(m.prior, Ql, Svl)
