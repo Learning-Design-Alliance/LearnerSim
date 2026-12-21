@@ -683,7 +683,7 @@ def evaluate(E, m, ob, snaps, cut, W, item_comp, world, seed, engine="own", infl
         nq = len(learners)
         kk = np.broadcast_to(comps, (nq, len(comps)))
         for a in ("E3", "E3-L", "E3-0"):
-            Q, Sv, N = E.sites_at(runs[a], li, T, K)
+            Q, Sv, N = E.sites_at(runs[a], li, T, K, read=E.CLAIM_READ_EARLIER)
             Q[~present], Sv[~present], N[~present] = 0, 0, 0
             post = E.posterior(priors[a], Q, Sv)
             bx = m.beta * np.log1p(N)

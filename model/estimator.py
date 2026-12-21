@@ -2192,10 +2192,24 @@ def _P_item_b(at, m, mout, vout):
     return GS._probit_P(a[it], b[it], c[it], d[it], mm, _item_veff(("b",) + tuple(m.item_var), it, mm - b[it], vout))
 
 
-def sites_at(o, l_idx, T, K):
+CLAIM_READ = "decayed"
+CLAIM_READS = ("decayed", "filter")
+CLAIM_READ_EARLIER = "filter"
+
+
+def sites_at(o, l_idx, T, K, read=None):
     """(Q, Sv, N): each component's evidence for learners l_idx (at.l indices) at claim times T, from answers strictly
-    before T, decayed to T when the filter decays before reading (else as last updated, the lazy decay); N the
-    number of answers on the component."""
+    before T; N the number of answers on the component.
+
+    read (default CLAIM_READ, D0081) sets how the evidence reaches the claim time:
+      "decayed"  decayed to T by the forgetting law (FORGET.claim) from its last update, whatever the filter did
+                 between answers: the claim reads the state at its own time.
+      "filter"   as the filter read it, the behaviour before D0081 byte for byte (CLAIM_READ_EARLIER): decayed to T
+                 when the run decays before reading (o["decay_read"]), else as last updated (the lazy read).
+    On a run with decay_read the two are the same."""
+    read = CLAIM_READ if read is None else read
+    if read not in CLAIM_READS:
+        raise ValueError(f"read must be one of {CLAIM_READS}, not {read!r}")
     ag = o["hist"]
     nq = len(l_idx)
     keys = (l_idx.astype(np.int64)[:, None] * K + np.arange(K)[None, :]).ravel()
@@ -2204,7 +2218,7 @@ def sites_at(o, l_idx, T, K):
     pos = np.searchsorted(comb, keys.astype(np.float64) * 1e9 + TT, side="left") - 1
     pp = np.maximum(pos, 0)
     ok = (pos >= 0) & (ag["key"][pp] == keys)
-    if not o.get("decay_read"):
+    if read == "filter" and not o.get("decay_read"):
         ret = 1.0
     else:
         ret = FORGET.claim(ag, pp, ok, TT)

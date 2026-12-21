@@ -169,6 +169,13 @@ jobs:
           # the code before the default is read from git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 checks/test_e3_nest_default.py
+      - name: "E3's claim read decays to the claim time by default (D0081): read='filter' is the code before it byte for byte; the default is the earlier read with decay_read set; one discount in (0, 1] on Q and Sv, N unchanged; the decayed evidence never grows later (checks/test_e3_claim_read.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the code before the default is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_e3_claim_read.py
       - name: "The COVAR-neighbourhood term for cold units, off by default: off reads no score, a zero score changes nothing, the target row is never read, the map reads MAP learners only (checks/test_covar_term.py)"
         env:
           OMP_NUM_THREADS: "1"

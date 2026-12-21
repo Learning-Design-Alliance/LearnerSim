@@ -3062,7 +3062,7 @@ class StateEstimator(unittest.TestCase):
         import estimator as E
         at = E.Att(ob)
         o = E.run_filter(at, m, adf=adf)
-        Q, Sv, N = E.sites_at(o, np.arange(at.nl), np.full(at.nl, float(T)), m.K)
+        Q, Sv, N = E.sites_at(o, np.arange(at.nl), np.full(at.nl, float(T)), m.K, read="filter")
         return E.posterior(m.prior, Q, Sv), at, o
 
     def test_one_answer_matches_exact_posterior(self):
@@ -3245,7 +3245,7 @@ class StateEstimator(unittest.TestCase):
                 self.assertAlmostEqual(o2["m"][row], p["m"][at2.l[row], kk], delta=1e-8)
                 self.assertAlmostEqual(o2["v"][row], p["v"][at2.l[row], kk], delta=1e-8)
         ol = E.run_filter(at, m, decay_read=False)
-        Ql, Svl, _ = E.sites_at(ol, np.arange(at.nl), np.full(at.nl, T), m.K)
+        Ql, Svl, _ = E.sites_at(ol, np.arange(at.nl), np.full(at.nl, T), m.K, read="filter")
         pl = E.posterior(m.prior, Ql, Svl)
         seen = Ql > 0
         self.assertTrue(np.all(p["v"][seen] > pl["v"][seen]))
