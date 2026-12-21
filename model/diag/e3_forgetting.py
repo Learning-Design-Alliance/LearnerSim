@@ -274,7 +274,7 @@ def claims(at, m, o, snaps, cut):
         T = np.full(len(learners), float(s["T"]))
         nq = len(learners)
         kk = np.broadcast_to(comps, (nq, len(comps)))
-        Q, Sv, N = E.sites_at(o, li, T, K)
+        Q, Sv, N = E.sites_at(o, li, T, K, read=E.CLAIM_READ_EARLIER)
         Q[~present], Sv[~present], N[~present] = 0, 0, 0
         post = E.posterior(m.prior, Q, Sv)
         bx = m.beta * np.log1p(N)
