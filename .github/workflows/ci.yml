@@ -127,6 +127,14 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_end_of_day.py
+      - name: "Scored statistics' definitions against independent computations on constructed inputs (checks/test_scored_statistics.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_scored_statistics.py
+      - name: "Those tests can fail: small faults planted in the lines they cover (tools/mutation_statistics.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 tools/mutation_statistics.py --survivors
       - name: "E3's K16 free-loading option: off byte-identical, nests E3 at zero departure, scale step (checks/test_e3_loadings.py)"
         env:
           OMP_NUM_THREADS: "1"
