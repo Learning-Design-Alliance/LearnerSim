@@ -109,6 +109,8 @@ class Obs:
     S: np.ndarray = None  # (n, smax) the item's components, -1 padding (None: k alone)
     gap: np.ndarray = None  # days since the previous answer on the component, OVERRIDING the filter's own gap in the
     #                         gap term (None, the default: the filter computes it; set only by a shuffled-gap control)
+    px: np.ndarray = None   # (n, smax) the nodes the practice term is counted on, -1 padding, when they are not the
+    #                         components (practice_obs; None, the default: practice is counted on the components)
 
     def __post_init__(self):
         if self.S is None:
@@ -118,6 +120,8 @@ class Obs:
         o = Obs(*(getattr(self, f)[m] for f in ("l", "i", "k", "y", "t", "mc", "help", "S")))
         if self.gap is not None:
             o.gap = self.gap[m]
+        if self.px is not None:
+            o.px = self.px[m]
         return o
 
     def single(self):
@@ -197,6 +201,8 @@ class Att:
         self.R = self.Rs[:, 0]
         self.x = (np.log1p(self.Rs) * self.M).sum(1) / self.nS
         self.cold = np.all(np.where(self.M, self.Rs == 0, True), 1) & (self.step > 0)
+        if self.ob.px is not None:                                 # practice counted on nodes of its own (option)
+            self.x = practice_count(self.l, self.ob.px)
 
 
 def rank_in_pair(l, k):
@@ -351,7 +357,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
               decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
               item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
               gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, stage2="cells", cycles=1,
-              mml_workers=1, nest="default", nest_select=None) -> Model:
+              mml_workers=1, nest="default", nest_select=None, practice=None) -> Model:
     """Fit items, the population prior and the rivals' parameters on the calibration cohort's answers. item_comp: the
     short items' component tag (-1 for a composite). The filter refit uses the same filter (decay_read) the claims
     will; E3 runs on its own engine ("own"). E1 and E2 use single-component answers.
@@ -387,6 +393,9 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     dict). The answers are re-tagged with their items' units (units_obs) and every stage runs at unit grain: item_comp
     and K are replaced by the units' (units_item_comp, units["K"]); m.meta["unit_level"] records the units. Filter the
     model on units_obs(ob, units) and read modules with module_posterior.
+    practice (option, off by default: None leaves calibrate unchanged): the nodes the practice term is counted on, each
+    item's (practice_nodes), in place of its components; with units, in place of its units. Every stage uses them and
+    m.meta["practice"] records them. Filter the model on practice_obs(ob, practice); run_filter raises if they are missing.
     stage2 and cycles (an option, off by default: stage2="cells", cycles=1 is calibrate unchanged, byte for byte, and
     m.meta gains no key): stage2="mml" fits the population prior by marginal maximum likelihood with the items held,
     E3's bifactor state integrated by adaptive Gauss-Hermite quadrature (e3_mml.prior_mml, started from the default
@@ -411,12 +420,17 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     to off and m.meta["calibrate_defaults"] says so; an explicit request there raises."""
     ns, ns_notes = e3_nest_default(nest, nest_select, lik=GS.GRADE_LIK != "off", gap_term=gap_term, item_unc=item_unc,
                                    graph=graph, loadings_tau=loadings_tau)
+    if practice is not None:
+        practice = practice_nodes(practice, len(item_comp))
+        ob = practice_obs(ob, practice)
     m = _calibrate_cycles(ob, item_comp, item_mc, K, log=log, refit_passes=refit_passes, decay_read=decay_read,
                           engine=engine, first_encounter=first_encounter, mc_floor=mc_floor, ref_cr_only=ref_cr_only,
                           item_pool=item_pool, item_unc=item_unc, gap_term=gap_term, d_freq_n=d_freq_n,
                           gap_dose_free=gap_dose_free, gap_refit_ftol=gap_refit_ftol, graph=graph,
                           loadings_tau=loadings_tau, units=units, stage2=stage2, cycles=cycles,
                           mml_workers=mml_workers)
+    if practice is not None:
+        m.meta["practice"] = practice
     return _apply_nest(m, ns, ns_notes, nest_select, log)
 
 
@@ -700,6 +714,10 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     nest (option, off by default; None reads m.meta.get("nest")): a shared learner level plus learner-by-format
     deviations, {"su2", "sd2"}, filtered jointly with E3 (see NEST below). E3 (both 0), the single learner level (sd2 0)
     and the format offset (su2 0) are its corners. None there too runs E3 unchanged (checks/test_e3_nest.py)."""
+    if m.meta.get("practice") is not None and (
+            at.ob.px is None or not np.array_equal(at.ob.px, m.meta["practice"][at.i])):
+        raise ValueError("this model counts practice on nodes of its own: filter it on Att(practice_obs(ob, "
+                         "m.meta['practice']))")
     glaw = m.meta.get("general_forgetting") if general_forgetting is None else general_forgetting
     if glaw is not None:
         if getattr(glaw, "stateful", False) or not hasattr(glaw, "r"):
@@ -1084,6 +1102,8 @@ def units_obs(ob: Obs, units: dict) -> Obs:
     o = Obs(ob.l, ob.i, S[:, 0].copy(), ob.y, ob.t, ob.mc, ob.help, S=S)
     if ob.gap is not None:
         o.gap = ob.gap
+    if ob.px is not None:
+        o.px = ob.px
     return o
 
 
@@ -1107,6 +1127,57 @@ def module_posterior(post: dict, units: dict) -> dict:
         mM = (post["m"] @ agg) / n
         vM = ((post["load"] @ agg) ** 2 * post["vg"][:, None] + post["resid"] @ agg) / n ** 2
     return {"m": mM, "v": vM, "n_units": n}
+
+
+# ---------------------------------------------------------------- practice counted on nodes of its own (option)
+# E3's practice term is beta x, x the mean over an answer's components of log(1 + the learner's earlier answers on the
+# component), one slope for all items. So the grain of the state also sets the grain of the practice count. This option
+# separates them: calibrate(practice=nodes) counts x on each item's practice nodes (a finer tagging than the
+# components, or the items themselves) and leaves the state, its prior and its forgetting on the components. A research
+# study on two public corpora found the separate count worth having where the state is kept coarse; which node is best
+# depends on the corpus, so there is no default node. An item count carries memory for the question as well as learning,
+# and it does not fade. Off by default: calibrate(practice=None) is unchanged (checks/test_e3_practice_nodes.py).
+
+def practice_nodes(item_practice: np.ndarray, n_items: int) -> np.ndarray:
+    """The option's description, checked: (I, smax), each item's practice nodes, -1 padding, any ids >= 0. For the
+    items themselves pass np.arange(I)."""
+    p = np.asarray(item_practice, np.int64)
+    if p.ndim == 1:
+        p = p.reshape(-1, 1)
+    if len(p) != n_items:
+        raise ValueError(f"practice describes {len(p)} items, not {n_items}")
+    if (p < -1).any():
+        raise ValueError("practice holds a node id below -1")
+    if not (p >= 0).any(1).all():
+        raise ValueError("every item needs at least one practice node")
+    for row in p:
+        u = row[row >= 0]
+        if len(set(u.tolist())) != len(u):
+            raise ValueError("an item lists a practice node twice")
+    return p
+
+
+def practice_obs(ob: Obs, item_practice: np.ndarray) -> Obs:
+    """The same answers with their items' practice nodes (Obs.px): Att counts practice on them."""
+    o = ob.subset(np.arange(len(ob)))
+    o.px = np.asarray(item_practice, np.int64)[np.asarray(ob.i, np.int64)]
+    return o
+
+
+def practice_count(l, px):
+    """x per answer: the mean over its practice nodes of log(1 + the learner's earlier answers on the node); rows in
+    learner-time order. Pairs are compared as pairs, not packed into one key as rank_in_pair does with room for 4,096
+    components a learner: practice nodes may be items, of which a corpus can have more."""
+    M = px >= 0
+    a_idx, slot = np.nonzero(M)
+    li, k = np.asarray(l, np.int64)[a_idx], px[a_idx, slot]
+    o = np.lexsort((k, li))
+    st = np.ones(len(o), bool)
+    st[1:] = (li[o][1:] != li[o][:-1]) | (k[o][1:] != k[o][:-1])
+    n = np.arange(len(o))
+    R = np.zeros(px.shape, np.int64)
+    R[a_idx[o], slot[o]] = n - np.maximum.accumulate(np.where(st, n, 0))
+    return (np.log1p(R) * M).sum(1) / M.sum(1)
 
 
 # ---------------------------------------------------------------- the graph prior and rank-r E3 (option)
