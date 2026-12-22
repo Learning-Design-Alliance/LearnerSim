@@ -111,6 +111,30 @@ class Firing(unittest.TestCase):
         self.assertEqual((flags["interleave-prose"]["severity"], flags["interleave-prose"]["direction"]), ("at_risk", "null"))
         self.assertNotIn("interleave-word-lists", flags)
 
+    def test_fast_fade_flags_novices_only(self):
+        # Signed: the quick fade is the risk for novices, never for mixed or advanced learners, and only when declared.
+        for prior, features, fires in (("novice", ["fast_fade"], True), ("novice", [], False),
+                                       ("mixed", ["fast_fade"], False), ("advanced", ["fast_fade"], False)):
+            with self.subTest(prior=prior, features=features):
+                res = run(one_phase("fading", features=features), {"prior_attainment": prior})
+                self.assertEqual("fade-fast-novice" in ids(res), fires)
+                self.assertEqual("fade-advanced" in ids(res), prior == "advanced")
+        flag = [f for f in run(one_phase("fading", features=["fast_fade"]), {"prior_attainment": "novice"})["flags"]
+                if f["condition"] == "fade-fast-novice"][0]
+        self.assertEqual((flag["severity"], flag["direction"], flag["evidence_level"], flag["feature"]),
+                         ("at_risk", "shrinks", 1, "fast_fade"))
+
+    def test_fast_fade_is_scoped_to_the_fading_phase(self):
+        pat = {"name": "t", "phases": [{"name": "a", "principles": ["fading"]},
+                                        {"name": "b", "principles": ["worked-examples"], "features": ["fast_fade"]}]}
+        self.assertNotIn("fade-fast-novice", ids(run(pat, {"prior_attainment": "novice"})))
+
+    def test_fast_fade_with_prior_attainment_unknown_is_asked_not_flagged(self):
+        res = run(one_phase("fading", features=["fast_fade"]), {})
+        self.assertNotIn("fade-fast-novice", ids(res))
+        asked = [a for a in res["ask_only_what_matters"] if a["field"] == "prior_attainment"][0]
+        self.assertTrue(any("fade-fast-novice" in x for x in asked["would_switch_on"]["novice"]))
+
 
 class Unknowns(unittest.TestCase):
     def test_unknown_never_fires(self):

@@ -12,6 +12,7 @@ Needs `hypothesis` (checks/requirements-spec.txt). Prints pass or fail, and coun
 """
 from __future__ import annotations
 
+import collections
 import copy
 import functools
 import math
@@ -34,7 +35,33 @@ import claim_reader as CR  # noqa: E402
 
 SET = settings(max_examples=25, deadline=None, derandomize=True, database=None,
                suppress_health_check=[HealthCheck.too_slow, HealthCheck.data_too_large])
-TOL = 1e-10
+U = 2.0 ** -53                                                # one rounding: half a unit in the last place, relative
+SLACK: dict = {}                                              # per named comparison: [most roundings used, allowed]
+
+
+SEEN: collections.Counter = collections.Counter()             # draws that reached each edge a test names
+
+
+def _slack(name, excess, scale, n):
+    used = float(np.max(np.asarray(excess) / (U * np.maximum(np.asarray(scale, float), 1e-300)), initial=0.0))
+    was = SLACK.setdefault(name, [0.0, n])
+    was[0] = max(was[0], used)
+    assert used <= n, f"{name}: {used:.3g} roundings, {n} allowed"
+
+
+def le(name, a, b, n, scale=1.0):
+    """a <= b, allowing n roundings of size U x scale, the largest number that enters the computation. A claim that is an
+    exact clamp or a monotone expression is asserted bare, with no allowance, and says so."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    assert np.isfinite(a).all() and np.isfinite(b).all(), name
+    _slack(name, a - b, scale, n)
+
+
+def eq(name, a, b, n, scale=1.0):
+    """a = b within n roundings of size U x scale."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    assert np.isfinite(a).all() and np.isfinite(b).all(), name
+    _slack(name, np.abs(a - b), scale, n)
 
 
 DAYS = (1, 4, 12, 30, 55)                                     # the school days a test may start from
@@ -52,7 +79,16 @@ def _world_after(seed: int, days: int):
 
 def world_after(seed: int, days: int):
     """A fresh copy of the world after `days` real school days from build(seed)."""
-    return copy.deepcopy(_world_after(seed, days))
+    w = copy.deepcopy(_world_after(seed, days))
+    holds_invariants(w)
+    return w
+
+
+def holds_invariants(w):
+    """The state invariants the memory tests' draws rest on, exactly: theta is at or below its running maximum `peak` (which
+    school_day and end_of_day raise at the day's end), familiarity at or below `fam_peak`, ret in (0, 1], G >= 0."""
+    assert (w.theta <= w.peak).all() and (w.fam <= w.fam_peak).all()
+    assert (w.g9_ret > 0).all() and (w.g9_ret <= 1).all() and (w.g9_G >= 0).all()
 
 
 def g9_ret_at(w, cal):
@@ -82,38 +118,121 @@ def test_decay_split_above_floor(seed, days, extra, cut):
     F = np.maximum(w0.theta0, W.FLOOR_FRAC * w0.peak)
     above = (lp >= 0) & (lp <= dc) & (G > 0) & (w0.theta + G * (n2 - ret) > F)
     assert above.any(), "no entry in the above-floor region"
-    for name in ("theta", "g9_G", "g9_ret"):
-        a, b = getattr(w1, name)[above], getattr(w2, name)[above]
-        assert np.allclose(a, b, rtol=1e-12, atol=1e-12), (name, float(np.abs(a - b).max()))
-    assert np.allclose(w1.fam, w2.fam, rtol=1e-12, atol=1e-12)
-    assert (w1.theta >= w2.theta - 1e-12).all(), float((w2.theta - w1.theta).max())
+    # ret is min(ret, exp(-t / S)) at c2 on both routes, so it is exact; G is multiplied by a ratio of two sums twice
+    # rather than once, and theta adds the fall G (new - ret) to that: some ten roundings a call, two calls against one.
+    assert np.array_equal(w1.g9_ret, w2.g9_ret)
+    eq("split G", w1.g9_G[above], w2.g9_G[above], 16, G[above])
+    scale = np.maximum(w0.theta, G)
+    eq("split theta", w1.theta[above], w2.theta[above], 24, scale[above])
+    eq("split fam", w1.fam, w2.fam, 16, w0.fam)
+    le("split never lower", w2.theta, w1.theta, 24, scale)
+
+
+EXP_ZERO = 745.13                                             # exp(-x) is 0 in float64 past x of 745.13...
+EXP_NORMAL = 708.39                                           # and subnormal past 708.39...
+
+
+def _exponent(w, cal):
+    return np.maximum(cal - w.g9_tev, 0) / np.maximum(w.g9_S, 1e-9)
 
 
 @SET
-@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), extra=st.floats(0.25, 200.0))
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), extra=st.one_of(st.floats(0.25, 200.0), st.floats(1e3, 1e5)))
 def test_decay_bounds(seed, days, extra):
-    """Memory.decayTo_θ_le, decayTo_θ0_le, setRet_fall_ge: decay never raises theta, keeps it at or above theta0 where
-    it was, never raises ret or G, and keeps G non-negative."""
+    """Memory.decayTo_θ_le, decayTo_θ0_le, setRet_fall_ge, ret_pos: decay never raises theta or familiarity, keeps theta
+    at or above theta0 where it was, never raises ret or G, and keeps G non-negative. All exact, with no allowance.
+
+    That theta never rises in floats rests on a condition the real-number proof does not need: floor + (theta - floor) x
+    factor gives theta back at factor 1 only if theta - floor is exact, which Sterbenz's lemma gives where
+    theta / 2 <= floor <= 2 theta. The floor is at least FLOOR_FRAC x peak, so theta <= peak and FLOOR_FRAC >= 1/2
+    suffice; familiarity the same with fam_peak and FLOOR_FRAC x ROLE_FLOOR_FAM. Both conditions are checked here, on the
+    drawn states and on the constants.
+
+    ret > 0 is Memory.ret_pos, true of real numbers. In float64 exp underflows to 0 past an exponent of EXP_ZERO, so
+    ret = 0 is allowed there and only there. The longer gaps are drawn to reach it."""
+    assert W.FLOOR_FRAC >= 0.5 and min(W.FLOOR_FRAC * W.ROLE_FLOOR_FAM, 1.0) >= 0.5
     w0 = world_after(seed, days)
     w = copy.deepcopy(w0)
-    W.decay_to(w, float(w0.decay_cal) + extra)
-    assert (w.theta <= w0.theta + TOL).all()
+    cal = float(w0.decay_cal) + extra
+    W.decay_to(w, cal)
+    assert (w.theta <= w0.theta).all() and (w.fam <= w0.fam).all()
     was = w0.theta >= w0.theta0
-    assert (w.theta[was] >= w0.theta0[was] - TOL).all()
-    assert (w.g9_ret <= w0.g9_ret + TOL).all() and (w.g9_ret <= 1 + TOL).all() and (w.g9_ret > 0).all()
-    assert (w.g9_G <= w0.g9_G + TOL).all() and (w.g9_G >= 0).all()
+    assert (w.theta[was] >= w0.theta0[was]).all()
+    assert (w.g9_ret <= w0.g9_ret).all() and (w.g9_ret <= 1).all() and (w.g9_ret >= 0).all()
+    zero = w.g9_ret == 0
+    x = _exponent(w0, cal)
+    assert (x[zero] > EXP_ZERO).all()
+    assert (w.g9_G <= w0.g9_G).all() and (w.g9_G >= 0).all()
+    SEEN["decay: ret underflows to 0"] += int(zero.sum())
+    SEEN["decay: ret stays above 0"] += int((~zero & (w0.g9_G > 0)).sum())
+    SEEN["decay: theta falls"] += int((w.theta < w0.theta).sum())
 
 
 @SET
-@given(S=st.floats(1e-12, 1e4), tev=st.floats(0, 1000), c1=st.floats(-10, 2000), dt=st.floats(0, 2000))
-def test_ret_bounds_and_antitone(S, tev, c1, dt):
-    """Memory.ret_pos, ret_le_one, ret_antitone on `_g9_m1_ret`."""
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), extra=st.floats(0.25, 400.0))
+def test_familiarity_decay_law(seed, days, extra):
+    """Memory.famStep's value: a practised component's familiarity above its floor falls to floor + (fam - floor) x
+    (1 + t0 / h) / (1 + t1 / h), t0 and t1 the days since practice before and after the call; the floor is the share
+    FLOOR_FRAC x ROLE_FLOOR_FAM (at most 1) of its running maximum and h is FAM_HALF_X times the component's half-life.
+    A component never practised, or at its floor, keeps its familiarity. The bounds above pass a wrong half-life or
+    floor; this does not."""
+    w0 = world_after(seed, days)
+    w = copy.deepcopy(w0)
+    cal = float(w0.decay_cal) + extra
+    W.decay_to(w, cal)
+    share = W.FLOOR_FRAC * W.ROLE_FLOOR_FAM
+    floor = w0.fam_peak * (share if share < 1 else 1)
+    h = W.FAM_HALF_X * w0.half
+    t0, t1 = (np.where(cal_ > w0.last_prac, cal_ - w0.last_prac, 0) for cal_ in (w0.decay_cal, cal))
+    falls = (w0.last_prac >= 0) & (w0.fam > floor)
+    want = np.where(falls, floor + (w0.fam - floor) * (h + t0) / (h + t1), w0.fam)
+    eq("familiarity after decay", w.fam, want, 16, np.maximum(w0.fam, 1e-3))
+    SEEN["fam: falls"] += int(falls.sum())
+    SEEN["fam: kept"] += int((~falls & (w0.fam > 0)).sum())
+
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), k=st.integers(0, 7),
+       steps=st.lists(st.sampled_from(("attempt", "gap", "day")), min_size=2, max_size=5), gap=st.floats(0.25, 60.0))
+def test_peaks_hold_across_steps(seed, days, k, steps, gap):
+    """The states the other memory tests draw are states the model holds: through practice, decay and whole school days
+    together, theta stays at or below peak and fam at or below fam_peak at every day's end, and fam within a day too.
+    Within a day a gain may take theta past peak, which the day's end raises (school_day; end_of_day before a jump):
+    the condition test_decay_bounds needs is about the state decay_to is given, so each jump here ends the day first."""
+    w = world_after(seed, days)
+    i = np.arange(0, W.N_LEARNERS, 5)
+    for a in steps:
+        if a == "attempt":
+            W.attempt(w, i, k // W.PER_DOMAIN, np.full(len(i), k), np.full(len(i), -1), hints=False)
+            SEEN["peaks: theta past peak within a day"] += int((w.theta > w.peak).sum())
+            assert (w.fam <= w.fam_peak).all()
+            W.end_of_day(w)
+        elif a == "gap":
+            W.decay_to(w, w.decay_cal + gap)
+        elif w.decay_cal <= W.calendar(w.day):
+            W.school_day(w)
+        holds_invariants(w)
+
+
+@settings(SET, max_examples=300)
+@given(S=st.floats(1e-12, 1e4), tev=st.floats(0, 1000), c1=st.floats(-10, 2000), dt=st.floats(0, 2000),
+       x=st.one_of(st.none(), st.floats(600, 800)))
+def test_ret_bounds_and_antitone(S, tev, c1, dt, x):
+    """Memory.ret_pos, ret_le_one, ret_antitone on `_g9_m1_ret`. ret_pos in floats: ret > 0 up to an exponent (time over
+    stability) of EXP_ZERO, where exp underflows, and 0 past it; a normal float up to EXP_NORMAL. Half the draws set the
+    second time by its exponent x, so that both sides of the edge are reached."""
     class Wx:
         g9_S = np.array([[S]])
         g9_tev = np.array([[tev]])
     z = np.array([0])
-    r1, r2 = float(W._g9_m1_ret(Wx, z, z, c1)[0]), float(W._g9_m1_ret(Wx, z, z, c1 + dt)[0])
+    c2 = c1 + dt if x is None else max(c1, tev + x * max(S, 1e-9))
+    r1, r2 = float(W._g9_m1_ret(Wx, z, z, c1)[0]), float(W._g9_m1_ret(Wx, z, z, c2)[0])
     assert 0 <= r2 <= r1 <= 1
+    for c, r in ((c1, r1), (c2, r2)):
+        e = max(c - tev, 0) / max(S, 1e-9)
+        assert (r > 0) if e <= EXP_ZERO else (r == 0 or e < EXP_ZERO + 0.01), (e, r)
+        assert e > EXP_NORMAL or r >= sys.float_info.min
+        SEEN["ret: normal" if e <= EXP_NORMAL else "ret: subnormal" if r > 0 else "ret: 0"] += 1
 
 
 @SET
@@ -126,7 +245,7 @@ def test_labile_log_gap(S1, r, G1, G2, tev1, tev2, d1, dd):
     d2 = d1 + dd
     if d2 / (S1 * min(r, 1.0)) > 300:                         # keep ret a normal float (exp(-300) and above)
         return
-    for S2, same in ((S1, True), (S1 * r, abs(r - 1) < 1e-9)):
+    for S2, same in ((S1, True), (S1 * r, S1 * r == S1)):
         class Wx:
             g9_S = np.array([[S1, S2]])
             g9_tev = np.array([[tev1, tev2]])
@@ -138,12 +257,17 @@ def test_labile_log_gap(S1, r, G1, G2, tev1, tev2, d1, dd):
             return float(lg[0] - lg[1])
         g1, g2 = gap(d1), gap(d2)
         if same:
-            assert abs(g1 - g2) < 1e-9 and abs(g1 - math.log(G1 / G2)) < 1e-9, (g1, g2)
+            # each log(ret) is -(tev + d - tev) / S: the clock's rounding over S, and the logarithm's own size
+            scale = (max(tev1, tev2) + d2) / S1 + d2 / S1 + abs(math.log(G1)) + abs(math.log(G2)) + 1
+            eq("log gap, one stability", [g1, g1], [g2, math.log(G1 / G2)], 8, scale)
         else:
             # the slope (1/S1 - 1/S2) dd, away from rounding
             want = abs(1 / S1 - 1 / S2) * dd
-            if want > 1e-6:
-                assert abs(abs(g1 - g2) - want) < 1e-6 * max(1.0, want), (g1, g2, want)
+            s_ = min(S1, S2)
+            scale = (max(tev1, tev2) + d2) / s_ + d2 / s_ + abs(math.log(G1)) + abs(math.log(G2)) + 1
+            eq("log gap, two stabilities", abs(g1 - g2), want, 8, scale)
+            if want > 16 * U * scale:                         # a difference the rounding cannot make
+                assert g1 != g2
 
 
 @SET
@@ -171,23 +295,103 @@ def test_durable_log_gap(seed, days, r, t1, dt, pick):
         w.g9_G[i1, k1] = w.g9_G[i2, k2] = 0.0
         w.half[i2, k2] = w.half[i1, k1] * (1.0 if same else r)
         h1, h2 = float(w.half[i1, k1]), float(w.half[i2, k2])
-        logs = {}
+        logs, small = {}, {}
         for t in (t1, t2):
             wt = copy.deepcopy(w)
             W.decay_to(wt, dc + t)
             e1 = float(wt.theta[i1, k1] - floor[i1, k1])
             e2 = float(wt.theta[i2, k2] - floor[i2, k2])
-            assert abs(e1 - (w.theta[i1, k1] - floor[i1, k1]) / (1 + t / h1)) < 1e-12
-            assert abs(e2 - (w.theta[i2, k2] - floor[i2, k2]) / (1 + t / h2)) < 1e-12
+            eq("durable excess", e1, (w.theta[i1, k1] - floor[i1, k1]) / (1 + t / h1), 8, w.theta[i1, k1])
+            eq("durable excess", e2, (w.theta[i2, k2] - floor[i2, k2]) / (1 + t / h2), 8, w.theta[i2, k2])
             logs[t] = math.log(e1) - math.log(e2)
+            small[t] = min(e1 / w.theta[i1, k1], e2 / w.theta[i2, k2])
         diff = abs(logs[t1] - logs[t2])
+        # an excess read as theta - floor carries theta's rounding, so its log carries that over the excess
+        scale = 1 / min(small.values()) + 10
         if same:
-            assert diff < 1e-9, diff
+            eq("durable log gap, one half-life", diff, 0.0, 16, scale)
         else:
             want = abs(math.log((1 + t1 / h1) * (1 + t2 / h2) / ((1 + t2 / h1) * (1 + t1 / h2))))
-            assert abs(diff - want) < 1e-9, (diff, want)
-            if abs(r - 1) > 1e-3:
+            eq("durable log gap, two half-lives", diff, want, 16, scale)
+            if want > 32 * U * scale:                         # a difference the rounding cannot make
                 assert diff > 0
+
+
+# ------------------------------------------------------------------------------------------------ memory: the limit cap
+
+class _Cells:
+    """Cells of one learner, with only the fields the updates below read. The limit is given, as the updates read it."""
+
+    def __init__(self, theta, theta0, L, G, ret):
+        self.theta, self.theta0, self._L, self.g9_G, self.g9_ret = (np.atleast_2d(np.asarray(x, float)).copy()
+                                                                    for x in (theta, theta0, L, G, ret))
+
+    def limit(self):
+        return self._L.copy()
+
+    def pairs(self):
+        k = np.arange(self.theta.shape[1])
+        return np.zeros_like(k), k
+
+
+# One rise that ended one float above the limit while the cap was written theta + min(d, L - theta): with theta < L / 2 the
+# subtraction rounds, and adding theta back can round up past L (at theta >= L / 2 it is exact: Sterbenz's lemma).
+_LIMIT_CASE = (0.1716202951907832, 0.7364428288762502)       # theta, L
+
+
+def _cap_cells(seed, n=400):
+    """n cells whose latent strength G covers the room below the limit in most: theta from 0 to above the limit (another
+    component's fall can lower a limit below theta), G from well short of the room to well past it."""
+    r = np.random.default_rng(seed)
+    L = np.exp(r.uniform(np.log(1e-3), np.log(20.0), n))
+    th = L * np.choose(r.integers(0, 4, n), [r.uniform(0, 0.5, n), r.uniform(0, 1, n), np.ones(n), r.uniform(1, 1.2, n)])
+    G = np.abs(L - th) * np.exp(r.uniform(-1.5, 2.5, n)) + 1e-6
+    th[0], L[0], G[0] = *_LIMIT_CASE, 5.0
+    return th, th * r.uniform(0, 1, n), L, G, r.uniform(0, 1, n)
+
+
+def _check_rise(th, L, rise, new):
+    """The law of a capped rise, at zero tolerance: theta moves by the rise and stops at the limit, or stays where it is if
+    it starts above it. So theta <= max(theta before, L), it never falls, and it reaches L exactly where the rise covers
+    the room."""
+    top = np.maximum(L, th)
+    assert (new <= top).all(), ("theta above the limit", float((new - top).max()))
+    assert (new >= th).all(), "a rise lowered theta"
+    free = th + rise < top
+    assert np.array_equal(new[free], (th + rise)[free]) and np.array_equal(new[~free], top[~free])
+    return free
+
+
+@settings(SET, max_examples=60)
+@given(seed=st.integers(0, 10**6))
+def test_rises_stop_at_the_limit(seed):
+    """Memory.setRet_le_limit in floats, MemoryM1.consMove_le_limit, and the savings gain's stop at the old peak: an update
+    that raises theta never takes it past the limit it read (or past where it started), at zero tolerance. The invariant
+    of the closed-form update theta' = min(theta + d, max(L, theta))."""
+    th, th0, L, G, ret = _cap_cells(seed)
+    # _g9_set_ret: a retrieval restores ret to 1
+    w = _Cells(th, th0, L, G, ret)
+    i, k = w.pairs()
+    W._g9_set_ret(w, i, k, np.ones(len(k)))
+    free = _check_rise(th, L, G * (1.0 - ret), w.theta[0])
+    assert free.any() and (~free & (th < L / 2)).any()        # reach: both sides of the cap, and theta below L / 2
+    # _g9_cons_move: all of G moves to the durable part, at half the drawn ret
+    w = _Cells(th, th0, L, G, 0.5 * ret)
+    W._g9_cons_move(w, i, k, G)
+    free = _check_rise(th, L, G * (1.0 - 0.5 * ret), w.theta[0])
+    assert free.any() and (~free & (th < L / 2)).any()
+    assert np.array_equal(w.g9_G[0], np.zeros(len(k)))
+    # _mem_gain (MEM_SAV): the savings gain stops at the old peak
+    keep = W.MEM_SAV, W.MEM_INTF
+    try:
+        W.MEM_SAV, W.MEM_INTF = 1, 0
+        w = _Cells(th, th0, np.full_like(L, 1.0), G, ret)
+        w.mem_S = 1e6 * np.ones_like(w.theta)                 # a store so large that the peak binds
+        W._mem_gain(w, np.atleast_2d(0.9 * th), np.atleast_2d(L))
+        assert (w.theta[0] <= np.maximum(L, th)).all(), "theta above the old peak"
+        assert (w.theta[0][(th < L) & (th > 0)] == L[(th < L) & (th > 0)]).mean() > 0.9
+    finally:
+        W.MEM_SAV, W.MEM_INTF = keep
 
 
 # ------------------------------------------------------------------------------------------------ memory: practice
@@ -216,7 +420,7 @@ def test_space_first_retrieval_only(seed, days, k, ok):
     want = np.minimum(W.HALF_MAX, h0 * ((1 + W.SP_G2 * (1 - R)) if ok else W.SP_FAIL))
     w1 = copy.deepcopy(w)
     W.space(w1, i, kk, cal, y)
-    assert np.allclose(w1.half[i, k], want, rtol=1e-12)
+    eq("spacing rule", w1.half[i, k], want, 4, want)
     w2 = copy.deepcopy(w)
     w2.last_prac[i, k] = cal
     W.space(w2, i, kk, cal, y)
@@ -259,11 +463,13 @@ def test_practice_memory_path(seed, days, k, tau):
     assert (w.last_prac[i, k][ev] == cal).all()
     dG = w.g9_G[i, k] - b["g9_G"]
     dth = w.theta[i, k] - b["theta"]
-    assert (dG[ev] >= -TOL).all()
-    assert (dth[ev] >= dG[ev] - 1e-9).all()
-    assert (dth[ev] <= dG[ev] + b["g9_G"][ev] * (1 - b["g9_ret"][ev]) + 1e-9).all()
+    assert (dG[ev] >= 0).all()                                # G + dg >= G, exactly
+    scale = (np.maximum(w.theta[i, k], w.g9_G[i, k]))[ev]     # differences of stored values: their own rounding
+    le("practice: at least the gain", dG[ev], dth[ev], 6, scale)
+    le("practice: at most the gain and the labile loss", dth[ev],
+       dG[ev] + b["g9_G"][ev] * (1 - b["g9_ret"][ev]), 6, scale)
     famw = b["fam"] + W.FAM_G * (1 - b["fam"])
-    assert np.allclose(w.fam[i, k], famw, rtol=1e-12)
+    eq("practice familiarity", w.fam[i, k], famw, 2)
 
 
 @SET
@@ -276,14 +482,15 @@ def test_practice_gain_bounds(seed, days, k):
     b, y, guess = _attempt_with_record(w, i, k)
     dG = w.g9_G[i, k] - b["g9_G"]
     frac = np.maximum(0, 1 - b["theta"] / b["L"])
-    assert (dG >= -TOL).all()
+    assert (dG >= 0).all()                                    # G + dg >= G, exactly
     assert (dG[frac == 0] == 0).all()
     pos = frac > 0
     g = dG[pos] / frac[pos]
-    assert (g >= -TOL).all()
     small = b["theta"][pos] <= b["L"][pos]
     small &= g <= b["L"][pos]
-    assert (b["theta"][pos][small] + dG[pos][small] <= b["L"][pos][small] + 1e-9).all()
+    assert small.any()
+    le("a gain stops short of the limit", (b["theta"][pos] + dG[pos])[small], b["L"][pos][small], 6,
+       np.maximum(w.g9_G[i, k][pos], b["L"][pos])[small])
 
 
 # ------------------------------------------------------------------------------------------------ observation
@@ -295,18 +502,21 @@ def test_observation_functions(t1, t2, f1, f2, q, q2, kn, rec, mc):
     """Observation.ability_mono, known_mono, respond_mem, observed_mem, observed_mono, known_rise_lowers_answer on the
     real `ability`, `known`, `respond` and `response.observed`."""
     lo, hi = sorted((math.exp(t1), math.exp(t2)))
-    assert W.ability(lo) <= W.ability(hi) + TOL
+    assert W.ability(lo) <= W.ability(hi)                     # monotone, exactly
     a, b_ = sorted((f1, f2))
     ka, kb = float(W.known(a)), float(W.known(b_))
-    assert 0 <= ka <= kb + TOL <= W.USE_KNOWN + 2 * TOL
+    assert 0 <= ka <= kb <= W.USE_KNOWN                       # exact: a division by 1 + exp(...) >= 1
     r = float(W.respond(q, kn))
-    assert -TOL <= r <= 1 + TOL
+    assert r >= 0
+    le("a chance", r, 1.0, 4)
     if q > 1 - W.SLIP and kn < 1:
-        assert W.respond(q, min(1.0, kn + 0.1)) <= r + TOL
+        le("knowing lowers a chance above 1 - slip", W.respond(q, min(1.0, kn + 0.1)), r, 6)
     o1, o2 = (float(RSP.observed(x, mc, rec)) for x in sorted((q, q2)))
-    assert -TOL <= o1 <= o2 + TOL <= 1 + 2 * TOL
+    assert o1 >= 0
+    le("observed is monotone", o1, o2, 6)
+    le("observed is a chance", o2, 1.0, 6)
     if mc:
-        assert o1 >= RSP.chance() - TOL
+        assert o1 >= RSP.chance()                             # c + (1 - c) x something >= 0, exactly
 
 
 @SET
@@ -330,8 +540,8 @@ def test_answer_chance_bounds(seed, days):
     assert seen
     p = np.concatenate([s[0] for s in seen])
     mc = np.concatenate([s[1] for s in seen]).astype(bool)
-    assert (p >= -TOL).all() and (p <= 1 + TOL).all()
-    assert (p[mc] >= RSP.chance() - TOL).all()
+    assert (p >= 0).all() and (p[mc] >= RSP.chance()).all()
+    le("an answer chance", p, 1.0, 6)
 
 
 @SET
@@ -361,7 +571,7 @@ def test_correction_never_switches_on(seed, days, conf):
         after = W.fires(w2, i, kk, it, frac)
         assert not (after & ~before).any()
         ok = mis0 >= W.MIS_FLOOR * pk
-        assert (W.mis_get(w2, i, kk, c)[ok] <= mis0[ok] + TOL).all()
+        assert (W.mis_get(w2, i, kk, c)[ok] <= mis0[ok]).all()   # max(floor, mis x a share <= 1), exactly
 
 
 # ------------------------------------------------------------------------------------------------ the school day
@@ -432,12 +642,11 @@ def test_school_day_effort_once(seed, days):
                 continue
             got = tau2 - tau[idx2]
             if slot == 0:
-                assert np.allclose(got, 0, atol=TOL)
+                assert (got == 0).all()                       # the day's effort itself
             else:
-                step = -got / slot
-                assert np.allclose(step, step[0], atol=1e-12)
+                step, scale = -got / slot, np.abs(tau).max() + 1
                 dec = step[0] if dec is None else dec
-                assert abs(step[0] - dec) < 1e-12
+                eq("effort falls by one constant a slot", step, dec, 8, scale)
             slot += 1
 
 
@@ -476,7 +685,7 @@ def test_helplessness_reaches_effort_next_day(seed, days, delta, d_i):
             W.effort, W.attempt = eff, att
         taus[tag] = (dict(rec), h_pre, w.helpless.copy())
     base = taus["base"][0][d]
-    assert np.allclose(taus["start"][0][d], base - delta, atol=1e-9)
+    eq("helplessness shifts effort by its change", taus["start"][0][d], base - delta, 16, np.abs(base).max() + delta + 1)
     assert np.array_equal(taus["mid"][0][d], base)
     for dd in W.TAUGHT:
         if dd != d:
@@ -484,7 +693,7 @@ def test_helplessness_reaches_effort_next_day(seed, days, delta, d_i):
     # the end of the day: h(t + 1) = HELP_DECAY (h(t) + the day's attributions); a bump in the day adds HELP_DECAY x bump
     hb, hm = taus["base"][2][:, d], taus["mid"][2][:, d]
     gap = hm - hb
-    assert np.allclose(np.median(gap), W.HELP_DECAY * delta, atol=1e-9)
+    eq("the day's end", np.median(gap), W.HELP_DECAY * delta, 8, np.abs(hm).max() + 1)
 
 
 # ------------------------------------------------------------------------------------------------ E3
@@ -503,8 +712,9 @@ def test_e3_step(a, b, c, dd, Sm, v, y):
     assert (g >= 0) if y == 1 else (g <= 0)
     post = 1 / (1 / v + J)
     Jo = J / (1 + v * J)
-    assert math.isclose(post, v - v * v * Jo, rel_tol=1e-9, abs_tol=1e-15)
-    assert (1 - 0.95) * v * (1 - 1e-9) <= post <= v
+    eq("posterior variance", post, v - v * v * Jo, 8, v)
+    le("posterior variance, below", (1 - 0.95) * v, post, 8, v)
+    assert post <= v                                          # 1 / (1/v + J) with J > 0
 
 
 def _e3_world():
@@ -589,12 +799,19 @@ def test_e3_decay_read_forecast(mu, w, d, its, pre, gap, law):
     if o["s"] - mu * o["q"] < 0:
         return
     (ml, _, pl), (mr, _, pr) = o["lazy"], o["read"]
-    assert mr <= ml + 1e-12
+    scale = abs(ml) + abs(mu) + abs(o["s"]) + 1
+    le("a decayed mean", mr, ml, 16, scale)
     if mr + m.beta * math.log(1 + len(pre)) >= m.b[1]:
-        assert pr <= pl + 1e-12
+        le("a decayed forecast", pr, pl, 16, scale)
 
 
 # ------------------------------------------------------------------------------------------------ the claim readers
+
+# The claim readers find where a curve crosses the cut by iteration (brentq in `decide`, Newton in `_lapse_tail`), and the
+# error of a root is the curve's rounding over its slope there. So two masses that are equal, or ordered, on paper are
+# compared to the solver's precision, not to a count of roundings: ROOT is that precision, not slack on the claim.
+ROOT = 1e-9
+
 
 def _pool(seed: int):
     """A random monotone 4PL pool (the shape claim_reader's Domain4PL takes); seeded, so derandomized with the test."""
@@ -626,18 +843,19 @@ def test_claim_lapse_threshold(seed, s, p, v):
     p = np.sort(np.asarray(p))
     f = float(d.score(s))
     D = (1 - p) * f + p * d.low
-    assert ((D >= d.low - 1e-12) & (D <= f + 1e-12)).all()
+    le("lapse score, below", d.low, D, 6)
+    le("lapse score, above", D, f, 6)
     one = np.array([s])
     for j in range(len(p)):
-        if abs(D[j] - cut) <= 1e-7:
+        if abs(D[j] - cut) <= 1e-7:                           # which side the root falls is the solver's question here
             continue
         t = float(CR._lapse_tail(d, one, np.array([0.0]), p[None, [j]], np.array([cut]))[0])
         assert t == float(D[j] >= cut), (t, D[j])
     sd = np.array([math.sqrt(v)])
     tails = np.array([float(CR._lapse_tail(d, one, sd, p[None, [j]], np.array([cut]))[0]) for j in range(len(p))])
-    assert (np.diff(tails) <= 1e-12).all()
+    assert (np.diff(tails) <= ROOT).all()
     e3 = float(CR.decide(d, s, v, 1)["mass"])
-    assert (tails <= e3 + 1e-9).all() and ((tails >= 0) & (tails <= 1)).all()
+    assert (tails <= e3 + ROOT).all() and ((tails >= 0) & (tails <= 1)).all()
 
 
 @SET
@@ -659,23 +877,23 @@ def test_claim_lapse_mass(seed):
     m, p = CR.lapse_mass(cells, {0: d}, X)
     e3 = CR.decide(d, s, v)["mass"]
     assert ((m >= 0) & (m <= 1)).all() and ((p > 0) & (p < 1)).all()
-    assert (m <= e3 + 1e-9).all()
+    assert (m <= e3 + ROOT).all()
     away = (e3 > 0.01) & (e3 < 0.99) & (p.min(1) > 1e-3)
     assert (m[away] < e3[away]).all()
     m2, _ = CR.lapse_mass({**cells, "s": s + rng.uniform(0.0, 1.0, n)}, {0: d}, X)
-    assert (m2 >= m - 1e-9).all()
+    assert (m2 >= m - ROOT).all()
     theta = np.asarray(CR.LAPSE_RLC["theta"])
     for i in range(1, len(CR.FEATURES)):
         X2 = X.copy()
         X2[:, i] += rng.uniform(0.05, 1.0)
         m3, _ = CR.lapse_mass(cells, {0: d}, X2)
         if theta[i] > 0:
-            assert (m3 <= m + 1e-9).all(), CR.FEATURES[i]
+            assert (m3 <= m + ROOT).all(), CR.FEATURES[i]
         elif theta[i] < 0:
-            assert (m3 >= m - 1e-9).all(), CR.FEATURES[i]
+            assert (m3 >= m - ROOT).all(), CR.FEATURES[i]
     mf, _ = CR.lapse_mass(cells, {0: d}, X, cut=d.low)
     ef = CR.decide(d, s, v, cut=d.low)["mass"]
-    assert np.allclose(mf, ef, atol=1e-9)
+    assert np.allclose(mf, ef, rtol=0, atol=ROOT)
 
 
 def _cohort(seed: int):
@@ -714,8 +932,8 @@ def test_claim_lapse_features(seed, cell):
     c2["x_u"][i] -= 1
     F2 = CR.lapse_features(c2, curves, nbr)
     same = (key == key[i]).all(1)
-    assert (F2["LI"][same] >= F["LI"][same] - 1e-12).all()
-    assert F2["CI"][i] >= F["CI"][i] - 1e-12
+    le("one more error, the learner's load", F["LI"][same], F2["LI"][same], 6)
+    le("one more error, the component's load", F["CI"][i], F2["CI"][i], 6)
 
 
 @SET
@@ -744,11 +962,18 @@ def test_claim_reader_verdicts(seed):
         assert not (o["issue"] | o["unresolved"])[~el].any()
     assert (e3["issue"] | e3["unresolved"])[lap["issue"] & m].all()
     wh = el & ~e3["issue"] & ~e3["unresolved"]
-    assert (e3["mass"][e3["issue"]] >= CR.TAU - 1e-9).all() and (e3["mass"][wh] < CR.TAU + 1e-9).all()
+    assert (e3["mass"][e3["issue"]] >= CR.TAU - ROOT).all() and (e3["mass"][wh] < CR.TAU + ROOT).all()
+
+
+# Edges a test must reach, or it fails: a claim about floats is only tested where its float edge is drawn.
+EDGES = {"test_decay_bounds": ("decay: ret underflows to 0", "decay: ret stays above 0", "decay: theta falls"),
+         "test_familiarity_decay_law": ("fam: falls", "fam: kept"),
+         "test_peaks_hold_across_steps": ("peaks: theta past peak within a day",),
+         "test_ret_bounds_and_antitone": ("ret: normal", "ret: subnormal", "ret: 0")}
 
 
 TESTS = [test_decay_split_above_floor, test_decay_bounds, test_ret_bounds_and_antitone, test_labile_log_gap,
-         test_durable_log_gap,
+         test_durable_log_gap, test_familiarity_decay_law, test_peaks_hold_across_steps, test_rises_stop_at_the_limit,
          test_space_first_retrieval_only, test_practice_memory_path, test_practice_gain_bounds,
          test_observation_functions, test_answer_chance_bounds, test_correction_never_switches_on,
          test_school_day_calls, test_school_day_effort_once, test_helplessness_reaches_effort_next_day, test_e3_step,
@@ -761,8 +986,12 @@ def main() -> int:
     bad = 0
     for t in TESTS:
         try:
+            SLACK.clear(), SEEN.clear()
             t()
-            print(f"PASS  {t.__name__}")
+            missed = [e for e in EDGES.get(t.__name__, ()) if not SEEN[e]]
+            assert not missed, f"never reached: {missed}"
+            print(f"PASS  {t.__name__}" + "".join(f"\n        {n}: {u:.2g} of {m} roundings" for n, (u, m) in SLACK.items())
+                  + "".join(f"\n        {e}: {SEEN[e]}" for e in EDGES.get(t.__name__, ())))
         except Exception:
             bad += 1
             print(f"FAIL  {t.__name__}")
