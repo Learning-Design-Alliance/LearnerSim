@@ -535,7 +535,7 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.02
+    low: 0.012
     high: 0.12
     scale: log
     kind: analogue
@@ -543,7 +543,9 @@ entries:
     basis: 'Koedinger et al. 2023 (read in full, Europe PMC text of PMC10068755): median overall learning rate .09 log odds
       per practice opportunity (M .15, 95% CI [.08, .22]) across 27 tutor datasets, after verbal instruction, at a median first-opportunity
       accuracy of 65%. The model''s gain is in level units, so the conversion goes through the model''s own response function,
-      read from world.py (no run): ability = 1.6 ln(theta/.6), so one attempt adds 1.6 dtheta/theta logits.'
+      read from world.py (no run): ability = 1.6 ln(theta/.6), so one attempt adds 1.6 dtheta/theta logits.
+      That gives [0.02, 0.12]. The low end is then taken down to 0.012, the bottom of the box the joint fit of D0064 searched
+      (0.04 x [.3, 1.1] = [0.012, 0.044]), so that the range holds the whole fit.'
     sources:
     - citation: Koedinger, K. R., Carvalho, P. F., Liu, R., & McLaughlin, E. A. (2023). An astonishing regularity in student
         learning rate. Proceedings of the National Academy of Sciences, 120(13). https://doi.org/10.1073/pnas.2221311120
@@ -551,7 +553,14 @@ entries:
       locator: Results, 'median overall learning rate (delta) across datasets is 0.09 log odds (M = 0.15, 95% CI = [0.08, 0.22])
         per opportunity'; median intercept .638 log odds = 65.42% (SI Table S1)
       read_level: FULL
-    verdict: 'CONFIRMS the centre (.04 to .05) and WIDENS upward: sourced [0.02, 0.12] against current [0.02, 0.08].'
+    verdict: 'CONFIRMS the centre (.04 to .05) and WIDENS upward: sourced [0.02, 0.12] against current [0.02, 0.08].
+      The low end of 0.012 comes from the fit, not from the source.'
+    rival_ranges:
+    - low: 0.02
+      high: 0.12
+      scale: log
+      centre: 0.05
+      reason: The sourced range alone. It leaves out the part of the D0064 fit's box below 0.02.
     replaces:
       low: 0.02
       high: 0.08
@@ -4603,18 +4612,28 @@ entries:
   drives: []
   flags:
   - unsourced
-  - value-outside-sourced-range
   range:
-    low: 0.175
+    low: 0.1
     high: 0.7
     scale: log
     kind: judgement
-    value_outside: true
-    basis: 'Judgement, default half to double. No published estimate exists: a weight inside the model''s own construction with
-      no measured counterpart. A target (gain per year) constrains it through a fit, not a source.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept): searched the
-      programme''s an earlier reading of Koedinger 2023 and the learning-rate literature (Koedinger 2023, Lee et al. 2026 abstract)
-      for a per-lesson gain as a share of the remaining gap; none is reported in those units.'
+    value_outside: false
+    basis: 'Judgement; no published estimate exists, since this is a weight inside the model''s own construction with no measured
+      counterpart. The joint fit of D0064 constrains it: the range is the union of the earlier judgement range [0.175, 0.7] and
+      the fit''s box, 0.35 x [.4, 1.1] = [0.14, 0.385]. Because the fitted value sits near the box''s lower edge, the low end
+      goes a third of the box''s log width below it: 0.14 / 2.75^(1/3) = 0.0999, rounded to 0.1.'
+    replaces:
+      low: 0.175
+      high: 0.7
+      scale: log
+      kind: judgement
+    rival_ranges:
+    - low: 0.175
+      high: 0.7
+      scale: log
+      reason: The range from before D0064, half to double the old value 0.35. It leaves out the fitted value.
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: searched the learning-rate literature (Koedinger
+      2023, Lee et al. 2026 abstract) for a per-lesson gain as a share of the remaining gap; none is reported in those units.'
   verified_by: unverified
   audit: []
   fit:
@@ -4632,7 +4651,7 @@ entries:
     - P1_gain
     - P5_item_repeat
     - M4_isolates
-  notes: 'v1 judgement (0.35) to D0064; refitted jointly with the practice-observation constants to 0.159941 (D0064), below the judgement range [0.175, 0.7] recorded for it (the fit''s box reached 0.14).'
+  notes: 'v1 judgement (0.35) to D0064; refitted jointly with the practice-observation constants to 0.159941 (D0064), below the judgement range [0.175, 0.7] recorded for it at the time (the fit''s box reached 0.14).'
 - name: RATE_B
   value: 0.3
   line: 683
@@ -4803,37 +4822,48 @@ entries:
   - value-outside-sourced-range
   range:
     low: 0.07
-    high: 0.26
+    high: 0.3
     scale: log
     kind: analogue
-    centre: 0.13
-    basis: 'Recheck of an earlier reading with each state''s persistence. Martin et al. 2015 (abstract): momentary motivation
-      and engagement over one month, four-level model: students 67%, weeks 6%, days 3%, within day 23%. Martin, Mansour & Malmberg
-      2020 (abstract): students 67%, lessons 29%, days and weeks together 2%. No new source; the conversion is redone.'
+    centre: 0.15
+    basis: 'Both papers'' tables (the earlier range came from their abstracts). They split repeated self-ratings of motivation into
+      variance within a day, between days, between weeks and between students. Scales differ, so only ratios carry over: the
+      between-day over the between-student variance, times the model''s own person variance (.38 to .6), allowing for the day
+      state''s carry-over and for engagement. Martin et al. 2015 gives .12 to .29 from the item mean and .10 to .21 from
+      persistence; sampling error alone (20 students) puts the upper limit at .28 to .31. The low end is judgement: the paper
+      is consistent with no day state at all, and a log range needs a floor. Martin et al. 2020 has about four ratings a
+      student, one a week, so it cannot separate days from lessons and does not set an edge.'
     sources:
     - citation: 'Martin, A. J., Papworth, B., Ginns, P., Malmberg, L.-E., Collie, R. J., & Calvo, R. A. (2015). Real-time motivation
         and engagement during a month at school: Every moment of every day for every student matters. Learning and Individual
         Differences, 38, 26-35. https://doi.org/10.1016/j.lindif.2015.01.014'
       doi: 10.1016/j.lindif.2015.01.014
-      locator: abstract (within day M = 23%, between days M = 3%, between weeks M = 6%, between students M = 67%), as recorded
-        in an earlier reading
-      read_level: ABSTRACT
+      locator: 'Table 1, p. 31, variance within day / between days / between weeks / between students: mean of the eight academic
+        items .24 / .03 / .07 / .68, persistence .28 / .02 (not significant) / .06 / .67; items and sample p. 30 (20 boys, 759
+        ratings)'
+      read_level: PARTIAL
     - citation: Martin, A. J., Mansour, M., & Malmberg, L.-E. (2020). What factors influence students' real-time motivation
         and engagement? An experience sampling study of high school students using mobile technology. Educational Psychology,
         40(9), 1113-1135. https://doi.org/10.1080/01443410.2018.1545997
       doi: 10.1080/01443410.2018.1545997
-      locator: abstract (students M = 67%, lessons M = 29%, days and weeks together M = 2%), as recorded in an earlier reading
-      read_level: ABSTRACT
-    verdict: 'WIDENS (downward): sourced [0.07, 0.26] against an earlier reading''s [0.10, 0.26] (current [0.225, 0.9] value
-      .45). an earlier reading''s top and centre stand; the floor falls to .07 when Martin 2020''s 2% is split between days
-      and weeks. The sources fix STATE_SD^2 x c_day(EFF_HALF) / (P - Vdom + ENGAGE_SD^2 (1 - w(ENGAGE_HALF_LIFE))): the day
-      state''s size relative to the person-level variance of tau plus the slow part of engagement, not STATE_SD alone. At the
-      defaults (.45) the model''s day share is 21% of tau''s variance, seven times the source''s 3%.'
+      locator: 'Table 2, p. 1126, variance between lessons / days / weeks / students: persistence .34 / .01 / .01 / .69; p. 1121,
+        452 ratings from 113 students; p. 1125, mean share 2% for days and 2% for weeks'
+      read_level: PARTIAL
+    verdict: 'WIDENS the top from .26 to .3 and moves the centre from .13 to .15. The earlier low end read the 2020 abstract''s 2%
+      as days and weeks together; the paper gives it for each. The value .45 stays outside. High-school self-report with
+      trait-worded items, which lowers every state''s share. The sources fix the day state''s size relative to the person-level
+      variance and engagement, not STATE_SD alone, so ranges derived from STATE_SD must be recomputed if its value moves.'
     replaces:
-      low: 0.225
-      high: 0.9
+      low: 0.07
+      high: 0.26
       scale: log
-      kind: judgement
+      kind: analogue
+    rival_ranges:
+    - low: 0.07
+      high: 0.26
+      scale: log
+      centre: 0.13
+      reason: The range from the two abstracts. The tables' item mean reaches .29 inside the same conversion.
     value_outside: true
   verified_by: unverified
   audit: []
@@ -4861,35 +4891,45 @@ entries:
   - unsourced
   range:
     low: 0.15
-    high: 0.6
+    high: 0.75
     scale: log
     kind: analogue
-    centre: 0.3
-    basis: 'Recheck of an earlier reading with each state''s persistence. Martin et al. 2015 (abstract): within-day share 23%
-      against 67% between students; Martin, Mansour & Malmberg 2020 (abstract): between lessons 29% against 67%.'
+    centre: 0.35
+    basis: 'Both papers'' tables (the earlier range came from their abstracts): the within-day or between-lesson variance over the
+      between-student variance, times the model''s own person variance (.38 to .6). Martin et al. 2015 gives .32 to .77 from the
+      item mean and .35 to .76 from persistence; Martin et al. 2020 gives .16 to .63 and .21 to .67. The 2015 items ask about
+      school in general, so the subject-specific part of effort is not subtracted from them, as it was before; the 2020 items
+      name the subject. The low end is judgement.'
     sources:
     - citation: 'Martin, A. J., Papworth, B., Ginns, P., Malmberg, L.-E., Collie, R. J., & Calvo, R. A. (2015). Real-time motivation
         and engagement during a month at school: Every moment of every day for every student matters. Learning and Individual
         Differences, 38, 26-35. https://doi.org/10.1016/j.lindif.2015.01.014'
       doi: 10.1016/j.lindif.2015.01.014
-      locator: abstract (within day M = 23%, between days M = 3%, between weeks M = 6%, between students M = 67%), as recorded
-        in an earlier reading
-      read_level: ABSTRACT
+      locator: 'Table 1, p. 31, variance within day / between days / between weeks / between students: mean of the eight academic
+        items .24 / .03 / .07 / .68, persistence .28 / .02 (not significant) / .06 / .67; items and sample p. 30 (20 boys, 759
+        ratings)'
+      read_level: PARTIAL
     - citation: Martin, A. J., Mansour, M., & Malmberg, L.-E. (2020). What factors influence students' real-time motivation
         and engagement? An experience sampling study of high school students using mobile technology. Educational Psychology,
         40(9), 1113-1135. https://doi.org/10.1080/01443410.2018.1545997
       doi: 10.1080/01443410.2018.1545997
-      locator: abstract (students M = 67%, lessons M = 29%, days and weeks together M = 2%), as recorded in an earlier reading
-      read_level: ABSTRACT
-    verdict: 'WIDENS (upward): sourced [0.15, 0.6] at the model''s half-life (full grid .03-.68) against an earlier reading''s
-      [0.15, 0.5] (current [0.225, 0.9] value .45). Carried [0.15, 0.6], centre .3. The sources fix (DAILY_SD^2 + Vdom) relative
-      to the same denominator as STATE_SD: DAILY_SD is joint with the domain-specific share of tau (value''s composition) and
-      with ENGAGE_SD and ENGAGE_HALF_LIFE.'
+      locator: 'Table 2, p. 1126, variance between lessons / days / weeks / students: persistence .34 / .01 / .01 / .69; p. 1121,
+        452 ratings from 113 students; p. 1125, mean share 2% for days and 2% for weeks'
+      read_level: PARTIAL
+    verdict: 'WIDENS the top from .6 to .75 and moves the centre from .3 to .35. These are upper readings: ratings are single items,
+      so response error sits in this level, and neither paper gives a single-item reliability. DAILY_SD is joint with the
+      domain-specific share of effort and with ENGAGE_SD and ENGAGE_HALF_LIFE.'
     replaces:
-      low: 0.225
-      high: 0.9
+      low: 0.15
+      high: 0.6
       scale: log
-      kind: judgement
+      kind: analogue
+    rival_ranges:
+    - low: 0.15
+      high: 0.6
+      scale: log
+      centre: 0.3
+      reason: The range from the two abstracts, which subtracted a subject-specific part from items that ask about school in general.
     value_outside: false
   verified_by: unverified
   audit: []
@@ -6705,7 +6745,7 @@ entries:
     rival_ranges:
     - low: 0.1
       high: 0.35
-      scale: log
+      scale: linear
       centre: 0.2
       reason: Wood & Wood 1999 also sources the fitting targets H1_bottom and H1_top.
       sources:
@@ -7196,7 +7236,7 @@ entries:
     rival_ranges:
     - low: 0.02
       high: 0.06
-      scale: linear
+      scale: log
       centre: 0.04
       reason: Van Yperen et al. 2014 also sources the G1 goal targets (G1_map, G1_pap, G1_pav).
       sources:
@@ -7232,14 +7272,37 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.05
-    high: 0.2
+    low: 0.02
+    high: 0.15
     scale: log
-    kind: judgement
-    basis: Judgement, default half to double; a rate in (0, 1). No source sizes how fast a goal state returns to its trait per
-      step.
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept); sample it with
-      the ratio GOAL_FAIL/GOAL_DECAY held under ~0.6.'
+    kind: analogue
+    centre: 0.06
+    basis: 'First source, and a weak one. Fryer & Elliot 2007: three college classes, goals for the coming exam at three waves about
+      5 weeks apart. Retests of one goal, corrected for the printed alphas and averaged over ten goals, are .854 at 5 weeks and
+      .761 at 10. For a fixed trait plus a state that decays at a constant rate, three waves bound the weekly loss on both sides:
+      .023 if there is no trait, .086 if nothing is specific to one occasion (95% .034 to .147). Less the pull of the class
+      climate, GOAL_DECAY is about 0 to .08, and up to .15 with sampling error. The low end is judgement: a log range needs a
+      floor.'
+    sources:
+    - citation: Fryer, J. W., & Elliot, A. J. (2007). Stability and change in achievement goals. Journal of Educational Psychology,
+        99(4), 700-714. https://doi.org/10.1037/0022-0663.99.4.700
+      doi: 10.1037/0022-0663.99.4.700
+      locator: 'retests and alphas: Table 1 (p. 704, retests .59 to .85), Table 4 (p. 707, .65 to .82), Table 7 (p. 709, .57 to .78)'
+      read_level: PARTIAL
+    verdict: 'SHIFTS (down): [0.02, 0.15] against the judgement range [0.05, 0.2]; the value .1 is inside. Undergraduates, and goals
+      named for one exam, which should move more than goals for a school year. Three of the ten goals give no usable value alone.
+      Sample it with the ratio GOAL_FAIL/GOAL_DECAY held under about 0.6.'
+    replaces:
+      low: 0.05
+      high: 0.2
+      scale: log
+      kind: judgement
+    rival_ranges:
+    - low: 0.05
+      high: 0.2
+      scale: log
+      reason: The judgement range, half to double the value. No source supports it, but the source for the new range is off age.
+    value_outside: false
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5b); not yet audited'
