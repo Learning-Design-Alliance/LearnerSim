@@ -128,6 +128,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_spec_properties.py
+      - name: "The durable-trace rules' shares against their documented laws, in extended precision (checks/test_g9_durable_laws.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_g9_durable_laws.py
       - name: "A delayed check ends the day of the last practice before it jumps, drawing nothing (checks/test_end_of_day.py)"
         env:
           OMP_NUM_THREADS: "1"
