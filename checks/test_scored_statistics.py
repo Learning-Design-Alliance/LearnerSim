@@ -4,8 +4,8 @@
     python3 checks/test_scored_statistics.py --list      # the cases, the keys each covers, and what it leaves out
 
 Before this file, 25 of the statistics the model is fitted to were checked only by the fast tier's IDENTITY, which says a
-value did not change, never that it was right. Each case below calls the statistic's own code in patterns.py (or
-explore_selfconcept.py) on inputs Hypothesis draws, with the simulator's calls it makes (an answer, a sitting, a
+value did not change, never that it was right, and 20 more only by worked examples that missed many planted faults. Each case
+below calls the statistic's own code in patterns.py (or explore_selfconcept.py, gap_carry.py) on inputs Hypothesis draws, with the simulator's calls it makes (an answer, a sitting, a
 discussion) replaced by scripted ones, and compares every scored key with a second computation written another way:
 a partial correlation in closed form against the code's least squares, singular values against its eigenvalues, a loop
 over learners against its array code. No world is built, so no statistic of the model is computed or printed.
@@ -22,7 +22,13 @@ WHAT IS NOT SHOWN. (1) That a definition is the source's: the thresholds asserte
 harvest share of .05, two items a component, games at 30% and above) are the code's, pinned so that a change is seen, not
 verified. (2) KPc_ratio is the leading eigenvalue over the second, and is infinite when every learner answers from one
 model: the case pins that as it is, and a statistic an emulator reads would better be undefined (NaN) there. (3) The four INLINE keys are written inside a main(): the test runs that statement as it stands in the file, so
-the formula is covered and the inputs main() gives it are not. (4) C4S_top and NWi_wicked_pooled have no case here.
+the formula is covered and the inputs main() gives it are not. (4) Eight keys have no case here (NO_CASE). Two are written inside a longer function. The other six have worked
+examples in test_readouts.py and test_proxy_block.py, and their cases wait on two fixes: H_r_ask_* should be undefined when every
+learner asks at one rate, and rounding can give a number near 0; KPbT_* is undefined when any one term has no component to
+read, where its definition says only when none has. (5) ASSUMED lists what the later cases trust.
+
+EDGES. The later cases count how many inputs land in each edge region their claim depends on (an empty log, a value exactly at a
+cut), print the counts, and fail if one is never reached.
 tools/mutation_statistics.py plants faults in the covered lines and reports which of them these cases catch.
 """
 from __future__ import annotations
@@ -567,7 +573,336 @@ def case_re4(seed, shift, edge):
     near("RE4_coef", got["RE4_coef"], mean(want), SLOPE)
 
 
-# case: (test, {file: functions it covers}, scored keys)
+# ---- the rows that had only worked examples
+REACH: dict = {}   # {case: {edge region: how many inputs landed in it}}
+NO_CASE = ("C4S_top", "NWi_wicked_pooled", "H_peer_share", "H_r_ask_map", "H_r_ask_pap", "H_r_ask_pav", "KPbT_strong", "KPbT_weak_e")
+ASSUMED = (
+    "The scripted simulator calls stand for the real ones: that a world gives an answer, a sitting or a game as scripted here is world.py's to show.",
+    "A variable a correlation reads varies across learners: a constant one gives NaN or rounding noise, and no case here draws one.",
+    "The log is in the order the answers were given: no statistic here checks it.",
+    "The definition is its source's: these tests show that the code computes what the definition says, not that the source says it.",
+)
+
+
+def reach(case, **regions):
+    """Count the edge regions this input lands in. main() fails a case one of whose regions is never reached."""
+    for k, v in regions.items():
+        REACH.setdefault(case, {}).setdefault(k, 0)
+        REACH[case][k] += bool(v)
+
+
+def nan(name, x):
+    need(isinstance(x, float) and math.isnan(x), f"{name}: undefined here, so NaN")
+
+
+def case_ae(seed, shift, edge):
+    """AE_r_*: engagement's correlation with each driver across learners within a week, averaged over the weeks kept."""
+    rng = np.random.default_rng(seed)
+    skip, kept = P.AE_SKIP, 0 if edge and seed % 2 else int(rng.integers(1, 6))
+    need(skip == 2, "the first two weeks are left out")
+    rec = [dict(zip(("ae", "gm", "gp", "val", "be", "ts", "bel"), related(rng, N, 7, shift))) for _ in range(skip + kept)]
+    got = P.ae_week_stats(rec)
+    keys = dict(AE_r_map="gm", AE_r_pap="gp", AE_r_val="val", AE_r_beta="be", AE_r_tsup="ts", AE_r_bel="bel")
+    reach("ae", no_week_left=not kept, one_week=kept == 1, several_weeks=kept > 1)
+    need(set(got) == set(keys) | {"AE_partial_tsup"}, "seven keys")
+    if not kept:
+        for k in got:
+            nan(k, got[k])
+        return
+    for k, f in keys.items():
+        near(k, got[k], mean([r_(x["ae"], x[f]) for x in rec[skip:]]), CORR)
+    flip = P.ae_week_stats([dict(x, bel=-x["bel"], val=x["val"] * 8) for x in rec])
+    equal("AE_r_bel, sign", flip["AE_r_bel"], -got["AE_r_bel"])
+    equal("AE_r_val, scale", flip["AE_r_val"], got["AE_r_val"])
+    other = P.ae_week_stats([dict(x, ae=x["gm"] - x["ae"]) for x in rec[:skip]] + rec[skip:])
+    need(other == got, "the skipped weeks are not read")
+    slopes = [_three(x["ae"], x["ts"], x["bel"], x["gm"]) for x in rec[skip:]]
+    if min(d for _, d in slopes) > 0.05:
+        near("AE_partial_tsup", got["AE_partial_tsup"], mean([b[0] for b, _ in slopes]), SLOPE)
+
+
+def case_dc4(seed, shift, edge):
+    """DC4_near_minus_far: the mean self-concept correlation of the family pairs less that of every other pair."""
+    import explore_selfconcept as X
+    rng = np.random.default_rng(seed)
+    tests, sc = related(rng, N, len(X.T), shift).T, related(rng, N, len(X.T), shift).T
+    family = W.FAMILY_FORMS[1 + seed % len(W.FAMILY_FORMS)] if edge else W.FAMILY
+    reach("dc4", default_family=not edge, rival_family=edge)
+    with patched((W, "FAMILY", dict(family))):
+        got = X.stats(tests, sc, classes(rng, N, True))["DC4_near_minus_far"]
+    pairs = {frozenset((a, b)): r_(sc[:, i], sc[:, j]) for i, a in enumerate(X.T) for j, b in enumerate(X.T) if i < j}
+    kin = {frozenset(p) for p in family.items() if set(p) <= set(X.T)}
+    need(len(kin) == 2 and len(pairs) == 6, "two near pairs of six")
+    want = mean([r for p, r in pairs.items() if p in kin]) - mean([r for p, r in pairs.items() if p not in kin])
+    near("DC4_near_minus_far", got, want, CORR)
+
+
+def case_g2(seed, shift, edge):
+    """G2_share_time: the time spent on gamed attempts over the time of all attempts under the mask."""
+    rng = np.random.default_rng(seed)
+    m = 400
+    lg = dict(rt=(rng.exponential(20, m) * 2.0 ** float(shift)).astype(np.float32), behav=rng.integers(0, 5, m).astype(np.int8))
+    mask = rng.random(m) < rng.uniform(0.1, 0.9)
+    case = seed % 4 if edge else 4
+    if case == 0:
+        mask[:] = False
+    elif case == 1:
+        lg["rt"][mask] = 0
+    elif case == 2:
+        lg["behav"][mask] = 1
+    elif case == 3:
+        lg["rt"][:] = np.float32(2.0 ** -140)   # below float32's normal range: the times are summed as doubles
+    reach("g2", no_attempt=case == 0, no_time=case == 1, all_gamed=case == 2, tiny_times=case == 3)
+    got = P.g2_time_share(lg, mask)["G2_share_time"]
+    t = [(float(a), int(b)) for a, b, k in zip(lg["rt"], lg["behav"], mask) if k]
+    total = math.fsum(a for a, _ in t)
+    if not total:
+        nan("G2_share_time", got)
+        return
+    near("G2_share_time", got, math.fsum(a for a, b in t if b == 1) / total, CORR)
+    if case == 2:
+        equal("G2_share_time, every attempt gamed", got, 1.0)
+
+
+def case_kpb(seed, shift, edge):
+    """KPb_before: the intuitive share of answers to a component's first five trap items, averaged over the subjects."""
+    rng = np.random.default_rng(seed)
+    n_items = {W.comp(d, 5): int(rng.integers(0, 8)) if edge else 5 + int(rng.integers(0, 3)) for d in W.TAUGHT}
+    if edge and seed % 3 == 0:
+        n_items = dict.fromkeys(n_items, 0)
+    form = {k: rng.choice(3, (N, 8), p=rng.dirichlet(np.ones(3))) for k in n_items}
+    log = []
+
+    def answers(b, idx, k, its, inst=None):
+        need(b == "a branch" and inst == "KP-b" and np.array_equal(idx, np.arange(N)), "every learner, on a branch, on KP-b's instrument")
+        return form[k][:, list(its)]
+    with patched((P, "trap_items", lambda b, k, ctx=None: list(range(n_items[k]))), (P, "kinds_on", answers), (P, "instrument", lambda h: h),
+                 (W, "new_sitting", lambda q: log.append("sitting")), (W, "branch", lambda q: (log.append("branch"), "a branch")[1])):
+        got = P.kp_before("the world")["KPb_before"]
+    need(log == ["sitting", "branch"], "one new sitting, then a branch")
+    x = [float((form[k][:, :min(n, 5)] == 1).sum()) / (N * min(n, 5)) for k, n in n_items.items() if n]
+    reach("kpb", no_component=not x, a_component_skipped=0 < len(x) < len(n_items), under_five_items=any(0 < n < 5 for n in n_items.values()),
+          over_five_items=any(n > 5 for n in n_items.values()))
+    near("KPb_before", got, mean(x), CORR) if x else nan("KPb_before", got)
+
+
+def case_kp_items(seed, shift, edge):
+    """What every KP key reads: a component's trap items, the answers in item order, and the instrument it sits."""
+    rng = np.random.default_rng(seed)
+    total = W.PER_DOMAIN * W.N_DOMAINS * W.ITEMS_PER_COMP
+    w = types.SimpleNamespace(item_trap=rng.random(total) < 0.5, item_ctx=rng.integers(0, 2, total))
+    last = W.PER_DOMAIN * W.N_DOMAINS - 1
+    k = int(rng.choice([0, last])) if edge else int(rng.integers(1, last))
+    mine = [i for i in range(total) if i // W.ITEMS_PER_COMP == k and w.item_trap[i]]
+    need(list(P.trap_items(w, k)) == mine, "a component's trap items")
+    for c in (0, 1):
+        need(list(P.trap_items(w, k, c)) == [i for i in mine if w.item_ctx[i] == c], "its trap items in one framing")
+    idx, seen = rng.permutation(N)[:7], []
+
+    def kind(world, who, d, item, inst):
+        seen.append((d, item, inst))
+        return who * 1000 + item, "the chance, not the answer"
+    several = ("x", "y", "z") + ("spare",) * int(rng.integers(0, 2))
+    reach("kp_items", first_component=k == 0, last_component=k == last, one_instrument=not edge, one_each=edge)
+    with patched((W, "answer_kind", kind)):
+        out = P.kinds_on(w, idx, k, [4, 2, 9], several if edge else "x")
+        short = "accepted"
+        try:
+            P.kinds_on(w, idx, k, [4, 2, 9], ("x", "y"))
+        except AssertionError:
+            short = "refused"
+    need(short == "refused", "fewer instruments than items is an error, not a shorter answer")
+    need(out.tolist() == [[int(i) * 1000 + j for j in (4, 2, 9)] for i in idx], "learners by items, in the order asked")
+    need(seen[:3] == [(k // W.PER_DOMAIN, j, a) for j, a in zip((4, 2, 9), "xyz" if edge else "xxx")], "each item on its own instrument")
+    with patched((W, "INSTR_2C", 1)):
+        need(all(P.instrument(h) is v for h, v in P.INSTRUMENT.items()), "a harness sits its source's instrument")
+    with patched((W, "INSTR_2C", 0)):
+        need(all(P.instrument(h) is None for h in P.INSTRUMENT), "or none with the switch off")
+
+
+def case_m4(seed, shift, edge):
+    """M4N_isolates: the share of a class who neither name a helper nor are named, averaged over classes. A nomination is seven
+    help events from one helper to one asker."""
+    rng = np.random.default_rng(seed)
+    need(P.M4_C == 7, "seven events")
+    cls = classes(rng, N, edge)
+    count = {(int(a), int(b)): int(c) for a, b, c in zip(rng.integers(0, N, 60), rng.integers(0, N, 60), rng.choice([1, 5, 6, 7, 8, 20], 60)) if a != b}
+    if edge and seed % 3 == 0:
+        count = {}
+    self_ = {(i, i): 9 for i in range(5)}   # helping oneself is no help event
+    ev = np.array([p for p, c in {**count, **self_}.items() for _ in range(c)], int).reshape(-1, 2)
+    ev = ev[rng.permutation(len(ev))]
+    cut = len(ev) // 3
+    w = types.SimpleNamespace(help_edges=[ev[:cut], np.empty((0, 2), int), ev[cut:]], cls=cls,
+                              friends=[np.array([(i + 1) % N, (i + 2) % N, -1]) for i in range(N)])
+    if edge and seed % 3 == 1:
+        w.help_edges, count = [np.empty((0, 2), int)], {}
+    import warnings
+    with np.errstate(all="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        got = P.m4_nominations(w)
+    named = [p for p, c in count.items() if c >= 7]
+    tied = {i for p in named for i in p}
+    events = any(len(e) for e in w.help_edges)
+    reach("m4", no_event_at_all=not events, only_self_help=events and not count, exactly_at_the_cut=7 in count.values(),
+          one_below_it=6 in count.values(), a_helper_who_names_nobody=bool({a for a, _ in named} - {b for _, b in named}))
+    by_class = [mean([float(i not in tied) for i in np.flatnonzero(cls == c)]) for c in range(int(cls.max()) + 1)]
+    near("M4N_isolates", got["M4N_isolates"], mean(by_class), CORR)
+    equal("M4_peer_help", got["M4_peer_help"], int(bool(count)))
+
+
+def case_mf(seed, shift, edge):
+    """MF_longgap_*: the change in correctness from one attempt at a component to the learner's next one, after 60 days or more,
+    and that less the change after 1 to 6 days."""
+    import gap_carry as GC
+    rng = np.random.default_rng(seed)
+    need(GC.GAP_LONG == 60 and tuple(GC.SHORT) == (1, 6), "60 days, and 1 to 6")
+    steps = [0, 1, 6, 7, 59, 60, 61, 150]
+    if edge:
+        steps = {0: [0, 7, 59], 1: [0, 1, 6, 7, 59], 2: [59, 60, 61], 3: steps}[seed % 4]
+    sparse = seed % 2 == 0   # each learner on one component, so that neighbours in the sorted log are different learners
+    only = rng.integers(0, 6, 150)
+    now, rows = {}, []
+    for _ in range(0 if edge and seed % 8 == 7 else 300):
+        i = int(rng.integers(0, 150 if sparse else 6))
+        k = (6 * i if sparse and seed % 4 else i, int(only[i]) if sparse else int(rng.integers(0, 4)))   # numbered with gaps, or not
+        now[k] = now.get(k, int(rng.integers(0, 300))) + int(rng.choice(steps))
+        rows.append((*k, now[k], int(rng.random() < 0.6)))
+    who, comp, cal, y = (np.array([r[j] for r in rows], int) for j in range(4))
+    got = GC.mf_gap_stats(who, comp, cal, y)
+    last, long_, short = {}, [], []
+    for i, c, day, right in rows:
+        if (i, c) in last:
+            d0, r0 = last[i, c]
+            (long_ if day - d0 >= 60 else short if 1 <= day - d0 <= 6 else []).append(right - r0)
+        last[i, c] = day, right
+    reach("mf", no_attempt=not rows, no_long_gap=bool(rows) and not long_, no_short_gap=bool(rows) and not short, both=bool(long_ and short),
+          learners_on_one_component=sparse)
+    L, S = (sum(v) / len(v) if v else math.nan for v in (long_, short))   # whole numbers, so the sums are exact
+    for k, x in (("MF_longgap_drop", L), ("MF_short_drop", S), ("MF_longgap_vs_short", L - S)):
+        nan(k, got[k]) if math.isnan(x) else equal(k, got[k], x)
+    need((got["MF_n_long"], got["MF_n_short"]) == (len(long_), len(short)), "the two counts")
+
+
+def case_n1low(seed, shift, edge):
+    """N1_low_mean: the mean final share over the games opened at 20% or below, the first of each and its repeats."""
+    rng = np.random.default_rng(seed)
+    first = {C: float(rng.random()) for C in ((0.1, 0.2, 0.21, 0.3) if edge else (0.1, 0.15, 0.2, 0.3, 0.35))}
+    if edge:
+        first[0.1] = 0.5   # exactly at the takeover line, which is not above it
+    reps, log = [None, 0, 3][seed % 3], []
+
+    def game(w, C, rng=None):
+        log.append((C, str(rng.bit_generator.state), float(rng.random())))
+        return log[-1][2]
+    with patched((W, "practice_game", game)):
+        got = P.n1_low_mean(None, first, reps)
+    k = P.N1_REPS if reps is None else reps
+    low = [C for C in first if C <= 0.2]
+    need(P.N1_REPS == 8, "eight further games")
+    need([C for C, _, _ in log] == [C for C in low for _ in range(k)], "each low share is replayed, and no other")
+    need(len({s for _, s, _ in log}) == len(log), "each further game on its own stream")
+    games = [first[C] for C in low] + [v for _, _, v in log]
+    reach("n1low", at_20_percent=0.2 in low, just_above_it=0.21 in first, no_repeat=k == 0, repeats=k > 0, a_share_of_exactly_half=0.5 in games)
+    near("N1_low_mean", got["N1_low_mean"], mean(games), CORR)
+    near("N1_low_mean_1game", got["N1_low_mean_1game"], mean([first[C] for C in low]), CORR)
+    need((got["N1_low_games"], got["N1_low_takeovers"]) == (len(games), sum(v > 0.5 for v in games)), "the games, and those above half")
+
+
+def case_ps_rel(seed, shift, edge):
+    """PS_rel_stop_*: of a learner's wrong answers on the easiest (hardest) fifth of items, the share after which they quit. A
+    sitting is a learner's answers in one subject on one day; one that ended without a quit was cut off, and its last error
+    is left out."""
+    rng = np.random.default_rng(seed)
+    kind = seed % 4 if edge else 4   # 0 no quit column, 1 nothing in maths, 2 an empty log, 3 nobody ever right
+    m = 0 if kind == 2 else 2500
+    lg = dict(learner=rng.integers(0, 25, m), day=np.sort(rng.choice([0, 1, 2, 3, 4, W.SCHOOL_DAYS - 1, W.SCHOOL_DAYS], m)),
+              domain=rng.integers(1 if kind == 1 else 0, W.N_DOMAINS, m), item=rng.integers(0, 10, m) + rng.choice([0, 64, 128, 640], m))
+    p = np.zeros(650) if kind == 3 else rng.uniform(0.05, 0.95, 650)   # items far apart in number, and the same in two subjects
+    lg["correct"] = rng.random(m) < p[lg["item"]]
+    if kind != 0:
+        lg["quit"] = ~lg["correct"] & (rng.random(m) < 0.5)
+    got = P.ps_rel(lg)
+    for suffix, domains in (("", (W.MATHS,)), ("_all", W.TAUGHT)):
+        sit: dict = {}
+        for j in range(m):
+            if lg["domain"][j] in domains and lg["day"][j] < W.SCHOOL_DAYS:
+                sit.setdefault((int(lg["learner"][j]), int(lg["day"][j]), int(lg["domain"][j])), []).append(j)
+        if not suffix:
+            reach("ps_rel", no_quit_column=kind == 0, nothing_in_maths=kind == 1 and not sit, empty_log=not m, nobody_ever_right=kind == 3)
+        if not sit:
+            need(f"PS_rel_stop_easy{suffix}" not in got, "no attempt, no key")
+            continue
+        first: dict = {}   # a learner's first answer to each item, in the order of sittings
+        for (i, _, d), js in sorted(sit.items()):
+            for j in js:
+                first.setdefault((d, int(lg["item"][j])), {}).setdefault(i, bool(lg["correct"][j]))
+        share = {it: sum(v.values()) / len(v) for it, v in first.items()}
+        order, cuts = sorted(share.values()), {}
+        for name, q in (("hard", 0.2), ("easy", 0.8)):
+            h = q * (len(order) - 1)
+            near(f"PS_rel cut, {name}", got[f"PS_rel_cut_{name}{suffix}"], order[int(h)] + (h - int(h)) * (order[min(int(h) + 1, len(order) - 1)] - order[int(h)]), CORR)
+            cuts[name] = got[f"PS_rel_cut_{name}{suffix}"]   # the item shares are compared with the code's own double
+        errors = []   # (learner, errors in a row, last of the sitting, quit there, item share)
+        for (i, _, d), js in sit.items():
+            run = 0
+            for j in js:
+                run = 0 if lg["correct"][j] else run + 1
+                if run:
+                    errors.append((i, min(run, 3), j == js[-1], kind != 0 and bool(lg["quit"][j]), share[d, int(lg["item"][j])]))
+
+        def reading(es, tail):
+            easy, hard = [e for e in es if e[4] >= cuts["easy"]], [e for e in es if e[4] <= cuts["hard"]]
+            for name, part in (("easy", easy), ("hard", hard)):
+                key = f"PS_rel_stop_{name}{tail}"
+                equal(key, got[key], sum(e[2] for e in part) / len(part)) if part else nan(key, got[key])
+                equal(f"errors on {name} items", got[f"PS_rel_n_{name}_err{tail}"], len(part))
+            top, bottom = [], []   # Mantel-Haenszel over learner and errors in a row; an item in both sets counts as easy
+            for s in {e[:2] for e in easy + hard}:
+                part = [(e[4] >= cuts["easy"], e[2]) for e in es if e[:2] == s and (e[4] >= cuts["easy"] or e[4] <= cuts["hard"])]
+                n = [part.count(c) for c in ((True, True), (True, False), (False, True), (False, False))]
+                top.append(n[0] * n[3] / len(part))
+                bottom.append(n[1] * n[2] / len(part))
+            key, a, b = f"PS_rel_or{tail}", math.fsum(top), math.fsum(bottom)
+            near(f"{key}, relative", got[key] * b / a, 1.0, CORR * 4) if a > 0 and b > 0 else nan(key, got[key])
+        if kind == 0:
+            for k in ("stop_easy", "stop_hard", "or"):
+                nan(k, got[f"PS_rel_{k}{suffix}"])
+            need(got[f"PS_rel_n_easy_err{suffix}"] == got[f"PS_rel_n_hard_err{suffix}"] == 0, "no quit column, nothing counted")
+        else:
+            kept = [e for e in errors if e[3] or not e[2]]
+            reading(kept, suffix)
+            equal("errors at a forced end", got[f"PS_rel_n_forced_err{suffix}"], len(errors) - len(kept))
+        if not suffix:
+            reading(errors, "_literal")
+            equal("PS_rel_quit_log", got["PS_rel_quit_log"], int(kind != 0))
+
+
+def case_sm(seed, shift, edge):
+    """SM_slope: the least-squares slope of a right answer on its place in a sitting of 40, per 10 items, averaged."""
+    rng = np.random.default_rng(seed)
+    y = rng.random((N, 40)) < np.linspace(rng.uniform(0.1, 0.9), rng.uniform(0.1, 0.9), 40)
+    if edge:
+        y[: N // 2] = True   # a learner who is always right has slope 0 and is counted
+        y[N // 2:N // 2 + 5] = np.arange(40) >= 20
+    reach("sm", a_learner_always_right=bool(y.all(1).any()), a_learner_who_steps=edge)
+
+    def sitting(b, d, n_items=40, raw=False):
+        need((b, d, n_items, raw) == ("a branch", W.MATHS, 40, True), "forty maths items on a branch, answers kept apart")
+        return y.copy(), None
+    with patched((W, "test_score", sitting), (W, "branch", lambda q: "a branch")):
+        got = P.stamina_stats(None)
+    sxx = 40 * (40 ** 2 - 1) / 12
+    slope = [10 * sum((2 * j - 39) * int(v) for j, v in enumerate(row)) / 2 / sxx for row in y.tolist()]
+    near("SM_slope", got["SM_slope"], mean(slope), CORR)
+    near("SM_t over root n, times the slopes' SD", got["SM_t"] / math.sqrt(N) * math.sqrt(var(slope, 1)), mean(slope), CORR)
+    for q in range(4):
+        equal(f"SM_q{q + 1}", got[f"SM_q{q + 1}"], int(y[:, 10 * q:10 * q + 10].sum()) / (10 * N))
+    with patched((W, "test_score", lambda *a, **k: (~y, None)), (W, "branch", lambda q: q)):
+        near("SM_slope, sign", P.stamina_stats(None)["SM_slope"], -got["SM_slope"], CORR)
+
+
+# case: (test, functions it covers (patterns.py's, or file:function), scored keys)
 CASES = {
     "v8e": (case_v8e, ["v8e_stats", "corr"], ["V8E_C2_class_support", "V8E_r_P_value_within_a70", "V8E_r_value_beta", "V8E_stab_value"]),
     "readout": (case_readout, ["readout"], []),
@@ -586,6 +921,16 @@ CASES = {
     "p13": (case_p13, [], ["P13_summer_loss"]),
     "p2": (case_p2, [], ["P2_self_concept"]),
     "re4": (case_re4, [], ["RE4_r", "RE4_coef"]),
+    "ae": (case_ae, ["ae_week_stats"], ["AE_r_bel", "AE_r_beta", "AE_r_tsup", "AE_r_val"]),
+    "dc4": (case_dc4, ["explore_selfconcept.py:stats"], ["DC4_near_minus_far"]),
+    "g2": (case_g2, ["g2_time_share"], ["G2_share_time"]),
+    "kp_items": (case_kp_items, ["trap_items", "kinds_on", "instrument"], []),
+    "kpb": (case_kpb, ["kp_before"], ["KPb_before"]),
+    "m4": (case_m4, ["m4_nominations"], ["M4N_isolates"]),
+    "mf": (case_mf, ["gap_carry.py:mf_gap_stats"], ["MF_longgap_drop", "MF_longgap_vs_short"]),
+    "n1low": (case_n1low, ["n1_low_mean"], ["N1_low_mean"]),
+    "ps_rel": (case_ps_rel, ["ps_rel", "ps_or", "ps_prep"], ["PS_rel_stop_easy", "PS_rel_stop_hard"]),
+    "sm": (case_sm, ["stamina_stats"], ["SM_slope"]),
 }
 
 
@@ -600,18 +945,22 @@ def drawn(test, examples):
 def main() -> int:
     if "--list" in sys.argv:
         for name, (f, fns, keys) in CASES.items():
-            print(f"{name:8s} {', '.join(keys) or 'the readout every V8 key draws'}  [{', '.join(fns) or 'inline in main()'}]")
-        print("no case: C4S_top, NWi_wicked_pooled")
+            print(f"{name:8s} {', '.join(keys) or 'a helper several keys share'}  [{', '.join(fns) or 'inline in main()'}]")
+        print("no case:", ", ".join(NO_CASE))
+        print("assumed, not shown:", *ASSUMED, sep="\n  ")
         return 0
     bad = []
     for name, (test, _, keys) in CASES.items():
         try:
             drawn(test, 60)()
+            missed = [k for k, v in REACH.get(name, {}).items() if not v]   # an edge no input reached is an edge not tested
+            need(not missed, f"never reached: {', '.join(missed)}")
             print(f"PASS  {name}  {', '.join(keys)}")
         except Exception as e:   # noqa: BLE001  every failure is reported by its case
             bad.append(name)
             print(f"FAIL  {name}  {type(e).__name__}: {str(e).splitlines()[0][:200] if str(e) else ''}")
     print("largest gaps, in ulps of 1: " + ", ".join(f"{k} {v:.0f}" for k, v in sorted(WORST.items())))
+    print("inputs in each edge region: " + "; ".join(f"{c}: " + ", ".join(f"{k} {v}" for k, v in r.items()) for c, r in REACH.items()))
     print("ALL PASS" if not bad else "FAILED: " + ", ".join(bad))
     return 1 if bad else 0
 
