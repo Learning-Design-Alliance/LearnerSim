@@ -16,7 +16,7 @@ Evidence levels (roadmap): 0 conjecture; 1 supported in the literature; 2 fits o
 | Retrieval practice (testing effect) | `principles/retrieval-practice.md` (73/79/10; 87) | item-memory (adopted, C1); spacing (adopted, C2) | 1 | P9 target in doubt | yes | delayed | 9 |
 | Interleaving (mixed practice) | `principles/interleaving.md` (26/29/3; 36) | discrimination (adopted, C1); spacing (adopted, C2) | 1 | IL1 failing, out of reach | yes | delayed | 9 |
 | Worked examples | `principles/worked-examples.md` (20/15/3; 32) | cognitive-load (proposed, C1) | 1 | P4 failing | yes | immediate | 5 |
-| Fading worked steps (backward fading, example-to-problem) | `principles/scaffolding-and-fading.md` (23/23/2; 48) | cognitive-load (proposed, C1) | 1 | P4 failing | yes | both | 3 |
+| Fading worked steps (backward fading, example-to-problem) | `principles/scaffolding-and-fading.md` (23/23/2; 48) | cognitive-load (proposed, C1) | 1 | P4 failing | yes | both | 4 |
 | Self-explanation prompts | `none` (no page) | not represented | - | - | n/a | both | 2 |
 | Feedback timing (immediate versus delayed) | `principles/immediate-feedback.md` (20/19/2; 44) | not represented | - | - | n/a | both | 3 |
 | Feedback type (task-level, elaborated, not about the self) | `principles/feedback-loops.md` (25/15/2; 58) | misconceptions (adopted, C1); attribution-persistence (adopted, C1); item-memory (adopted, C1) | 1 | RF1 failing, out of reach | yes | both | 4 |
@@ -140,7 +140,7 @@ Evidence levels (roadmap): 0 conjecture; 1 supported in the literature; 2 fits o
 
 **Wiki.** `principles/scaffolding-and-fading.md`: 48 claims (23 for, 23 mixed, 2 against), 48 studies (17 causal, 3 quantitative syntheses; 7 report an effect size).
 
-**Key references.** Renkl (2014), Cogn. Sci. 38(1) (example-based learning), https://doi.org/10.1111/cogs.12086; Kalyuga, Ayres, Chandler & Sweller (2003), Educ. Psychol. 38(1), https://doi.org/10.1207/S15326985EP3801_4
+**Key references.** Renkl (2014), Cogn. Sci. 38(1) (example-based learning), https://doi.org/10.1111/cogs.12086; Kalyuga, Ayres, Chandler & Sweller (2003), Educ. Psychol. 38(1), https://doi.org/10.1207/S15326985EP3801_4; Reisslein, Sullivan & Reisslein (2007), J. Eng. Educ. 96(1) (pace of fading), https://doi.org/10.1002/j.2168-9830.2007.tb00914.x
 
 **Model.** Level 1. `cognitive-load` (proposed, rung C1): assistance level trades overload against practice on automated elements. Checks: P4 failing (0/5).
 
@@ -151,7 +151,8 @@ Evidence levels (roadmap): 0 conjecture; 1 supported in the literature; 2 fits o
 | Condition | Intake fields | Feature | Severity | Direction | Level | Effect | Basis |
 |---|---|---|---|---|---|---|---|
 | `fade-single-session` | time_available = single_session | - | at_risk | shrinks | 0 | fading needs a series of problems across which steps are withdrawn; a single short session allows little of it | wiki worked-examples, several-sessions row [+M, +M] (inferred limit) |
-| `fade-advanced` | prior_attainment = advanced | - | at_risk | shrinks | 1 | advanced learners should start at the faded end; full early examples are redundant for them | wiki scaffolding-and-fading, redundant-support row [~M]; expertise reversal; Kalyuga 2007 (10.1007/s10648-007-9054-3), Table 1 pp. 516-517, reports that more knowledgeable learners did better with fast than with slow fading of worked steps |
+| `fade-advanced` | prior_attainment = advanced | - | at_risk | shrinks | 1 | learners who already answer most questions on this content should start at the faded end, and steps should be withdrawn quickly: a slow fade with more worked steps gave lower immediate scores than a quick one. A quick fade was not shown better or worse than going straight to problems | wiki scaffolding-and-fading, redundant-support row [~M]; expertise reversal; Reisslein, Sullivan & Reisslein 2007 (10.1002/j.2168-9830.2007.tb00914.x), Table 1 p. 50, learners at 10 or more of 12 on a pretest: slow minus fast fading g -0.63 [-1.24, -0.02] on problems like those practised (n 44); no difference shown at 5 to 9 of 12 (g -0.21 [-0.66, 0.24], n 76). Effects computed from the printed means and SDs. One course, one short session, immediate tests; the slow fade also had twice the worked steps |
+| `fade-fast-novice` | prior_attainment = novice | fast_fade | at_risk | shrinks | 1 | learners new to the content did better on problems like those practised when steps were withdrawn at half the pace, with more worked steps; a quick fade was not shown better than going straight to problems. No difference was shown on transfer | Reisslein, Sullivan & Reisslein 2007 (10.1002/j.2168-9830.2007.tb00914.x), Table 1 p. 50, learners at 4 or less of 12 on a pretest: slow minus fast fading g 1.48 [0.77, 2.19] (n 39); fast fading minus immediate problem solving g 0.02 [-0.60, 0.65] (n 39); transfer, slow minus fast, g 0.31 [-0.32, 0.95]. Effects computed from the printed means and SDs. One course, one short session, immediate tests; the slow fade also had twice the worked steps |
 | `fade-ai-answers` | - | ai_answers | violated | reverses | 1 | answers given during practice lowered later unassisted performance; bound the assistant to hints | wiki scaffolding-and-fading, AI-answers row [-M, ~M] |
 
 ## Self-explanation prompts (`self-explanation`)

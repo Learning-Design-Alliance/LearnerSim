@@ -9,11 +9,11 @@ costs, tensions with other principles, and whether the mechanism was tuned to th
 checker: a pattern plus an intake in, flags out.
 
 **Files.**
-- `principles.yaml`: the table (24 principles, 98 boundary conditions, 13 tensions, 2 intake-only checks, 9 catalogue
+- `principles.yaml`: the table (24 principles, 99 boundary conditions, 13 tensions, 2 intake-only checks, 9 catalogue
   patterns mapped). Its header states the coder, the sources, the level scale and the circularity rule.
 - `PRINCIPLES.md`: rendered from the table and the live model files (`python3 check_alignment.py --render`).
 - `check_alignment.py`: the checker. Its docstring is the design record.
-- `test_check_alignment.py`: 26 tests (`python3 test_check_alignment.py`).
+- `test_check_alignment.py`: 29 tests (`python3 test_check_alignment.py`).
 - `examples/`: three worked patterns with intakes; `out/`: their outputs (`out/examples.json`, `out/*.txt`).
 
 **What came back.**
@@ -23,7 +23,7 @@ checker: a pattern plus an intake in, flags out.
   Seven are not represented: self-explanation, feedback timing, redundancy, dual coding, concreteness fading, goal
   setting and choice. Of the 13 principles with a model check, 8 are circular and 2 partly so: the target band or
   mechanism form comes from the principle's own literature. Only mastery and the two load principles are not.
-- Of the 98 boundary conditions, 76 are level 1 (literature). 6 are level 3, because they use our own PISA 2022
+- Of the 99 boundary conditions, 77 are level 1 (literature). 6 are level 3, because they use our own PISA 2022
   anxiety and self-efficacy x item-demand moderators (one source, item demand only). 1 is level 2: in the programme's
   ASSISTments analysis (ATTR-1), a motivational message raised non-completion. 15 are level 0, where the wiki gives an
   untested proposal or this table extends a finding by analogy.

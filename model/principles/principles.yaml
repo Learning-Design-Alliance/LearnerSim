@@ -15,7 +15,8 @@
 # blind second coder (at least one human) has coded a sample and agreement is reported.
 #
 # Revised 22 Dec 2026 by another AI agent session from the papers themselves: interleave-word-lists narrowed and split
-# (interleave-word-lists-confusable, interleave-prose), we-expertise-reversal's scope stated, fade-advanced's basis.
+# (interleave-word-lists-confusable, interleave-prose), we-expertise-reversal's scope stated, fade-advanced's basis;
+# then fade-advanced reworded to the pace of the fade and fade-fast-novice added (Reisslein et al. 2007).
 #
 # SOURCES AND COPYING. The wiki is public, this repo is private: wiki content is paraphrased, never copied. Each
 # wiki pointer gives the page path and its evidence summary (the page's own count of claims and studies), and each
@@ -92,6 +93,7 @@ pattern_features:
   ai_answers: "an assistant that gives full answers during practice"
   mindset_message: "a stand-alone growth-mindset or motivational message"
   open_choice: "learners choose topic, order or activity from an open menu"
+  fast_fade: "worked steps are withdrawn at about one per problem or faster"
 
 # Checks on the intake alone, whatever the pattern (roadmap section 3, examples of checks).
 intake_checks:
@@ -392,6 +394,7 @@ principles:
   key_refs:
     - {cite: "Renkl (2014), Cogn. Sci. 38(1) (example-based learning)", doi: 10.1111/cogs.12086}
     - {cite: "Kalyuga, Ayres, Chandler & Sweller (2003), Educ. Psychol. 38(1)", doi: 10.1207/S15326985EP3801_4}
+    - {cite: "Reisslein, Sullivan & Reisslein (2007), J. Eng. Educ. 96(1) (pace of fading)", doi: 10.1002/j.2168-9830.2007.tb00914.x}
   mechanisms:
     - {id: cognitive-load, role: "assistance level trades overload against practice on automated elements"}
   model_check: [P4]
@@ -410,9 +413,17 @@ principles:
       when: {prior_attainment: [advanced]}
       severity: at_risk
       direction: shrinks
-      effect: "advanced learners should start at the faded end; full early examples are redundant for them"
+      effect: "learners who already answer most questions on this content should start at the faded end, and steps should be withdrawn quickly: a slow fade with more worked steps gave lower immediate scores than a quick one. A quick fade was not shown better or worse than going straight to problems"
       evidence_level: 1
-      basis: "wiki scaffolding-and-fading, redundant-support row [~M]; expertise reversal; Kalyuga 2007 (10.1007/s10648-007-9054-3), Table 1 pp. 516-517, reports that more knowledgeable learners did better with fast than with slow fading of worked steps"
+      basis: "wiki scaffolding-and-fading, redundant-support row [~M]; expertise reversal; Reisslein, Sullivan & Reisslein 2007 (10.1002/j.2168-9830.2007.tb00914.x), Table 1 p. 50, learners at 10 or more of 12 on a pretest: slow minus fast fading g -0.63 [-1.24, -0.02] on problems like those practised (n 44); no difference shown at 5 to 9 of 12 (g -0.21 [-0.66, 0.24], n 76). Effects computed from the printed means and SDs. One course, one short session, immediate tests; the slow fade also had twice the worked steps"
+    - id: fade-fast-novice
+      when: {prior_attainment: [novice]}
+      requires_feature: fast_fade
+      severity: at_risk
+      direction: shrinks
+      effect: "learners new to the content did better on problems like those practised when steps were withdrawn at half the pace, with more worked steps; a quick fade was not shown better than going straight to problems. No difference was shown on transfer"
+      evidence_level: 1
+      basis: "Reisslein, Sullivan & Reisslein 2007 (10.1002/j.2168-9830.2007.tb00914.x), Table 1 p. 50, learners at 4 or less of 12 on a pretest: slow minus fast fading g 1.48 [0.77, 2.19] (n 39); fast fading minus immediate problem solving g 0.02 [-0.60, 0.65] (n 39); transfer, slow minus fast, g 0.31 [-0.32, 0.95]. Effects computed from the printed means and SDs. One course, one short session, immediate tests; the slow fade also had twice the worked steps"
     - id: fade-ai-answers
       when: {}
       requires_feature: ai_answers
