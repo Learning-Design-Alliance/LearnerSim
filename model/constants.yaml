@@ -6895,7 +6895,10 @@ entries:
       keep .71 of the effect of one against nothing and .62 against words only studied (.10, Experiment 2). Fiechter & Benjamin
       2018, Experiments 3a to 3c, answer shown after each try: .36 with fading cues, .39 with none, .26 restudied, which is .77 to
       .92. Allowing for the effort bonus of the model, HINT_GEN is .62 to 1. Both samples are adults recalling words, so the range is
-      not narrowed.'
+      not narrowed. In children (Beck et al. 2008; 360 readers aged six to eight, help on request) three methods disagree: words were read
+      right on a later day 73% of the time after help and 83% without, which gives no ratio; learning decomposition puts help at -1.5 to -4
+      readings of the word, a HINT_GEN below 0; a Bayesian model puts the chance of learning at .088 with help and .083 without, a HINT_GEN of
+      1.06 to 1.51. The two that allow for the learner fall on opposite sides of the range, so it stays.'
     sources:
     - citation: Carpenter, S. K., & DeLosh, E. L. (2006). Impoverished cue support enhances subsequent retention. Memory & Cognition,
         34(2), 268-276. https://doi.org/10.3758/BF03193405
@@ -6907,7 +6910,12 @@ entries:
       doi: 10.3758/s13423-017-1366-9
       locator: 'Experiments 3a to 3c, Results (p. 1874)'
       read_level: PARTIAL
-    verdict: 'CONFIRMS (range kept): the sources give .62 to 1 and the value .8 is in the middle. Off age.'
+    - citation: Beck, J. E., Chang, K., Mostow, J., & Corbett, A. (2008). Does help help? Introducing the Bayesian evaluation and assessment
+        methodology. Intelligent Tutoring Systems (ITS 2008), LNCS 5091, 383-394. https://doi.org/10.1007/978-3-540-69132-7_42
+      doi: 10.1007/978-3-540-69132-7_42
+      locator: 'pages of the authors'' copy: 3 (later-day accuracy), 4 (learning decomposition), 8 (Table 1)'
+      read_level: FULL
+    verdict: 'CONFIRMS (range kept): the sources give .62 to 1 and the value .8 is in the middle. Off age: in children the one source found does not settle the ratio.'
     replaces:
       low: 0.4
       high: 1.0
@@ -10477,11 +10485,27 @@ entries:
     low: 0.15
     high: 0.6
     scale: log
-    kind: judgement
-    basis: 'Attribution weights have no source (beliefs.md section 0: no source found for AB_BETA, STAB_W, AB0/EF0/EX0, STYLE_*,
-      MS_W, TASK_W or CLIM_W). Attribution shares by outcome (AT1/AT2) are targets on the output, not sizes for these weights.
-      Default half-to-double.'
-    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). It needs the correlation between subjects of blaming failure on ability. Vispoel & Austin 1991 (ERIC ED338991, Table 13) find no ability factor that crosses subjects, which fits a small value but gives no size. Leads, not read: Bong 2004, Clem et al. 2018.'
+    kind: analogue
+    centre: 0.3
+    basis: 'First source, a low reading. Girls in the first year of one high school in Seoul (n 380, about 15 to 16) put their grade in each
+      subject down to ability on three items. Between subjects the latent correlations are .11 (Korean, English), -.01 (Korean,
+      mathematics) and .13 (English, mathematics). With the alphas (.71 to .77) that is a variance common to subjects of -.03 to .44 in
+      log-odds; less mindset (.36), a STYLE_GEN of 0, 0 and .28. It reads low: success and failure share an item, and one item compares
+      the subject with the others. So it does not lower the top, which is judgement (twice the value). Vispoel & Austin 1991 (ERIC
+      ED338991, Table 13) find no ability factor that crosses subjects. Clem et al. 2018 print no correlation between subjects.'
+    sources:
+    - citation: Bong, M. (2004). Academic motivation in self-efficacy, task value, achievement goal orientations, and attributional
+        beliefs. The Journal of Educational Research, 97(6), 287-298. https://doi.org/10.3200/JOER.97.6.287-298
+      doi: 10.3200/JOER.97.6.287-298
+      locator: 'Table 1 (p. 291, alphas); Table 3 (p. 293, latent correlations); sample and items p. 290'
+      read_level: FULL
+    verdict: 'CONFIRMS (range kept): the source gives 0 to .28, at the bottom of the range, and reads low. The value .3 is inside the range.'
+    replaces:
+      low: 0.15
+      high: 0.6
+      scale: log
+      kind: judgement
+    value_outside: false
   verified_by: unverified
   audit:
   - out/audit/beliefs.md sections 0, 4
@@ -10510,25 +10534,39 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.4
+    low: 0.2
     high: 2.2
     scale: log
     kind: analogue
     centre: 0.8
-    basis: 'First source, for the top only. Finnish students in grades 7 and 9 (n 231 and 237) ranked four causes of failure, not being
+    basis: 'One sample read two ways, and a second. Top: Finnish students in grades 7 and 9 (n 231 and 237) ranked four causes of failure, not being
       able enough among them, under two statements a subject. The two statements agree with alphas of .63 to .77, so one correlates
       .46 to .63 with the other: a person SD of 1.7 to 2.3 in log-odds. Less mindset (.36) and confidence (0 to .25), and with all
       of the rest specific to the subject, that is a STYLE_DOM of 1.5 to 2.3. It is an upper reading: the two statements are nearly
       the same sentence, and ranks are treated as the log-odds of a choice. The thesis gives the range of the alphas, not the one
-      for ability. The bottom, half the value, is judgement.'
+      for ability. Bottom: in the same students, blaming failure on ability in grade 7 correlates .26 (Finnish) and .32 (maths) with
+      the same in grade 9, measurement error removed. Taking only the part that lasts as style gives a STYLE_DOM of 0 to .68. It is a
+      lower reading, since real styles drift over two years. A log range cannot end at 0, so the earlier bottom (.4) was halved: how far
+      it falls is judgement. A second sample (Bong 2004, girls in one high school) gives 1.5 to 1.8 in one sitting, inside the range.'
     sources:
     - citation: Palosaari, A.-L. (2014). The developmental dynamics between causal attributions and self-concept of ability from 7th
         grade through 9th grade. Master's thesis, University of Jyvaskyla. https://jyx.jyu.fi/jyx/Record/jyx_123456789_43892
       doi: NONE
       locator: 'scale and alphas p. 14; sample p. 12'
       read_level: PARTIAL
-    verdict: 'WIDENS (top): [0.4, 2.2] against the judgement range [0.4, 1.6]; the value .8 is inside. The source does not rule out
-      values above 1.6. It is not evidence that the value is too low.'
+    - citation: Clem, A.-L., Aunola, K., Hirvonen, R., Määttä, S., Nurmi, J.-E., & Kiuru, N. (2018). Adolescents' domain-specific self-concepts
+        of ability predict their domain-specific causal attributions. Merrill-Palmer Quarterly, 64(4), 539-569. The same sample as Palosaari
+        (2014), so one source and not two.
+      doi: 10.13110/merrpalmquar1982.64.4.0539
+      locator: 'Table 3 (p. 552); scale and alphas pp. 548-549'
+      read_level: PARTIAL
+    - citation: Bong, M. (2004). Academic motivation in self-efficacy, task value, achievement goal orientations, and attributional
+        beliefs. The Journal of Educational Research, 97(6), 287-298. https://doi.org/10.3200/JOER.97.6.287-298
+      doi: 10.3200/JOER.97.6.287-298
+      locator: 'Table 1 (p. 291); Table 3 (p. 293)'
+      read_level: FULL
+    verdict: 'WIDENS (both ends): [0.2, 2.2] against the judgement range [0.4, 1.6]. The value .8 is below both samples read
+      in one sitting and above the reading over two years.'
     replaces:
       low: 0.4
       high: 1.6
@@ -10538,7 +10576,11 @@ entries:
     - low: 0.4
       high: 1.6
       scale: log
-      reason: The judgement range, half to double the value. No source supports its top.
+      reason: The judgement range, half to double the value. No source supports its ends.
+    - low: 0.4
+      high: 2.2
+      scale: log
+      reason: The top from one sitting, with the bottom left at judgement.
     value_outside: false
   verified_by: unverified
   audit:
