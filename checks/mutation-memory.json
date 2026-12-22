@@ -91,175 +91,175 @@
   ]
  },
  "runs": {
-  "all:3d9ebb0a53583d47": {
+  "all:123b8df7d23499c1": {
    "mutants": {
     "world.py:space:18:0": {
-     "line": 2342,
+     "line": 2371,
      "fault": "Sub->Add",
      "killed_by": "test_world_glue"
     },
     "world.py:space:34:1": {
-     "line": 2343,
+     "line": 2372,
      "fault": "GtE->LtE",
      "killed_by": "test_world_glue"
     },
     "world.py:space:36:1": {
-     "line": 2343,
+     "line": 2372,
      "fault": "GtE->LtE",
      "killed_by": "test_world_glue"
     },
     "world.py:space:53:0": {
-     "line": 2343,
+     "line": 2372,
      "fault": "constant 0 moved",
      "killed_by": "test_space_first_retrieval_only"
     },
     "world.py:space:101:0": {
-     "line": 2348,
+     "line": 2377,
      "fault": "Eq->NotEq",
      "killed_by": null
     },
     "world.py:space:140:0": {
-     "line": 2349,
+     "line": 2378,
      "fault": "Mult->Div",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:18:1": {
-     "line": 2531,
+     "line": 2560,
      "fault": "LtE->GtE",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:26:1": {
-     "line": 2541,
+     "line": 2570,
      "fault": "GtE->LtE",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:30:0": {
-     "line": 2543,
+     "line": 2572,
      "fault": "maximum->minimum",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:69:0": {
-     "line": 2541,
+     "line": 2570,
      "fault": "constant 0 moved",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:73:0": {
-     "line": 2542,
+     "line": 2571,
      "fault": "Sub->Add",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:77:0": {
-     "line": 2543,
+     "line": 2572,
      "fault": "Sub->Add",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:100:1": {
-     "line": 2564,
+     "line": 2593,
      "fault": "where arms swapped",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:170:0": {
-     "line": 2549,
+     "line": 2578,
      "fault": "Gt->GtE",
      "killed_by": null
     },
     "world.py:decay_to:180:0": {
-     "line": 2553,
+     "line": 2582,
      "fault": "Div->Mult",
      "killed_by": null
     },
     "world.py:decay_to:195:1": {
-     "line": 2561,
+     "line": 2590,
      "fault": "Gt->Lt",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:226:0": {
-     "line": 2567,
+     "line": 2596,
      "fault": "Gt->GtE",
      "killed_by": null
     },
     "world.py:decay_to:281:0": {
-     "line": 2549,
+     "line": 2578,
      "fault": "constant 0 moved",
      "killed_by": null
     },
     "world.py:_g9_set_ret:12:0": {
-     "line": 4959,
+     "line": 4997,
      "fault": "if-expression arms swapped",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_add:9:0": {
-     "line": 4979,
+     "line": 5017,
      "fault": "Gt->GtE",
      "killed_by": null
     },
     "world.py:_g9_add:21:0": {
-     "line": 4979,
+     "line": 5017,
      "fault": "constant 0 moved",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_add:32:0": {
-     "line": 4987,
+     "line": 5025,
      "fault": "Eq->NotEq",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_add:48:0": {
-     "line": 4983,
+     "line": 5021,
      "fault": "Sub->Add",
      "killed_by": null
     },
     "world.py:_g9_add:55:0": {
-     "line": 4984,
+     "line": 5022,
      "fault": "Mult->Div",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_add:63:0": {
-     "line": 4987,
+     "line": 5025,
      "fault": "constant 3 moved",
      "killed_by": null
     },
     "world.py:_g9_add:79:0": {
-     "line": 4983,
+     "line": 5021,
      "fault": "constant 1.0 moved",
      "killed_by": null
     },
     "world.py:_g9_decay:20:0": {
-     "line": 5000,
+     "line": 5038,
      "fault": "Eq->NotEq",
      "killed_by": null
     },
     "world.py:_g9_decay:36:0": {
-     "line": 4994,
+     "line": 5032,
      "fault": "Gt->GtE",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_decay:47:0": {
-     "line": 5000,
+     "line": 5038,
      "fault": "constant 1 moved",
      "killed_by": null
     },
     "world.py:_g9_decay:76:0": {
-     "line": 4994,
+     "line": 5032,
      "fault": "constant 0 moved",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_decay:157:0": {
-     "line": 5002,
+     "line": 5040,
      "fault": "constant 4 moved",
      "killed_by": null
     },
     "world.py:_g9_m1_event:21:0": {
-     "line": 5217,
+     "line": 5255,
      "fault": "Eq->NotEq",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_m1_event:22:1": {
-     "line": 5218,
+     "line": 5256,
      "fault": "Gt->Lt",
      "killed_by": null
     },
     "world.py:_g9_m1_event:48:0": {
-     "line": 5218,
+     "line": 5256,
      "fault": "constant 0 moved",
      "killed_by": null
     },
@@ -464,172 +464,172 @@
      "killed_by": "test_contracts"
     },
     "world.py:space:34:0": {
-     "line": 2343,
+     "line": 2372,
      "fault": "GtE->Gt",
      "killed_by": "test_space_first_retrieval_only"
     },
     "world.py:space:36:0": {
-     "line": 2343,
+     "line": 2372,
      "fault": "GtE->Gt",
      "killed_by": "test_world_glue"
     },
     "world.py:space:40:0": {
-     "line": 2346,
+     "line": 2375,
      "fault": "Eq->NotEq",
      "killed_by": "test_world_glue"
     },
     "world.py:space:56:0": {
-     "line": 2343,
+     "line": 2372,
      "fault": "constant 1 moved",
      "killed_by": "test_world_glue"
     },
     "world.py:space:105:0": {
-     "line": 2349,
+     "line": 2378,
      "fault": "minimum->maximum",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:18:0": {
-     "line": 2531,
+     "line": 2560,
      "fault": "LtE->Lt",
      "killed_by": null
     },
     "world.py:decay_to:26:0": {
-     "line": 2541,
+     "line": 2570,
      "fault": "GtE->Gt",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:28:0": {
-     "line": 2542,
+     "line": 2571,
      "fault": "maximum->minimum",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:47:1": {
-     "line": 2567,
+     "line": 2596,
      "fault": "where arms swapped",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:72:0": {
-     "line": 2542,
+     "line": 2571,
      "fault": "constant 0 moved",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:76:0": {
-     "line": 2543,
+     "line": 2572,
      "fault": "constant 0 moved",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:89:0": {
-     "line": 2553,
+     "line": 2582,
      "fault": "if-expression arms swapped",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:105:0": {
-     "line": 2565,
+     "line": 2594,
      "fault": "Mult->Div",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:170:1": {
-     "line": 2549,
+     "line": 2578,
      "fault": "Gt->Lt",
      "killed_by": null
     },
     "world.py:decay_to:195:0": {
-     "line": 2561,
+     "line": 2590,
      "fault": "Gt->GtE",
      "killed_by": null
     },
     "world.py:decay_to:201:1": {
-     "line": 2563,
+     "line": 2592,
      "fault": "where arms swapped",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:226:1": {
-     "line": 2567,
+     "line": 2596,
      "fault": "Gt->Lt",
      "killed_by": "test_world_glue"
     },
     "world.py:decay_to:335:0": {
-     "line": 2563,
+     "line": 2592,
      "fault": "Mult->Div",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_set_ret:21:0": {
-     "line": 4959,
+     "line": 4997,
      "fault": "maximum->minimum",
      "killed_by": null
     },
     "world.py:_g9_add:9:1": {
-     "line": 4979,
+     "line": 5017,
      "fault": "Gt->Lt",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_add:27:0": {
-     "line": 4983,
+     "line": 5021,
      "fault": "if-expression arms swapped",
      "killed_by": null
     },
     "world.py:_g9_add:47:0": {
-     "line": 4983,
+     "line": 5021,
      "fault": "Eq->NotEq",
      "killed_by": null
     },
     "world.py:_g9_add:49:0": {
-     "line": 4983,
+     "line": 5021,
      "fault": "constant 1.0 moved",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_add:57:0": {
-     "line": 4984,
+     "line": 5022,
      "fault": "constant 1e-06 moved",
      "killed_by": null
     },
     "world.py:_g9_add:78:0": {
-     "line": 4983,
+     "line": 5021,
      "fault": "constant 2 moved",
      "killed_by": null
     },
     "world.py:_g9_decay:19:0": {
-     "line": 4999,
+     "line": 5037,
      "fault": "minimum->maximum",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_decay:23:0": {
-     "line": 5006,
+     "line": 5044,
      "fault": "Eq->NotEq",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_decay:36:1": {
-     "line": 4994,
+     "line": 5032,
      "fault": "Gt->Lt",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_decay:54:0": {
-     "line": 5006,
+     "line": 5044,
      "fault": "constant 1 moved",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_decay:156:0": {
-     "line": 5002,
+     "line": 5040,
      "fault": "constant 3 moved",
      "killed_by": null
     },
     "world.py:_g9_m1_ret:12:0": {
-     "line": 5211,
+     "line": 5249,
      "fault": "constant 1e-09 moved",
      "killed_by": null
     },
     "world.py:_g9_m1_event:22:0": {
-     "line": 5218,
+     "line": 5256,
      "fault": "Gt->GtE",
      "killed_by": null
     },
     "world.py:_g9_m1_event:45:0": {
-     "line": 5217,
+     "line": 5255,
      "fault": "constant 1 moved",
      "killed_by": "test_world_glue"
     },
     "world.py:_g9_m1_event:102:0": {
-     "line": 5221,
+     "line": 5259,
      "fault": "constant 1e-09 moved",
      "killed_by": null
     },
@@ -836,83 +836,83 @@
    },
    "summary": {
     "suite": "all",
-    "source": "3d9ebb0a53583d47",
+    "source": "123b8df7d23499c1",
     "mutants": 148,
     "killed": 121,
     "score": 0.8176,
     "unreached_sites": 116,
-    "seconds": 59.8,
+    "seconds": 60.1,
     "survivors": [
      "memory_kernels.py:set_ret_theta:28:0 line 49: GtE->Gt",
-     "world.py:_g9_add:27:0 line 4983: if-expression arms swapped",
-     "world.py:_g9_add:47:0 line 4983: Eq->NotEq",
-     "world.py:_g9_add:48:0 line 4983: Sub->Add",
-     "world.py:_g9_add:57:0 line 4984: constant 1e-06 moved",
-     "world.py:_g9_add:63:0 line 4987: constant 3 moved",
-     "world.py:_g9_add:78:0 line 4983: constant 2 moved",
-     "world.py:_g9_add:79:0 line 4983: constant 1.0 moved",
-     "world.py:_g9_add:9:0 line 4979: Gt->GtE",
-     "world.py:_g9_decay:156:0 line 5002: constant 3 moved",
-     "world.py:_g9_decay:157:0 line 5002: constant 4 moved",
-     "world.py:_g9_decay:20:0 line 5000: Eq->NotEq",
-     "world.py:_g9_decay:47:0 line 5000: constant 1 moved",
-     "world.py:_g9_m1_event:102:0 line 5221: constant 1e-09 moved",
-     "world.py:_g9_m1_event:22:0 line 5218: Gt->GtE",
-     "world.py:_g9_m1_event:22:1 line 5218: Gt->Lt",
-     "world.py:_g9_m1_event:48:0 line 5218: constant 0 moved",
-     "world.py:_g9_m1_ret:12:0 line 5211: constant 1e-09 moved",
-     "world.py:_g9_set_ret:21:0 line 4959: maximum->minimum",
-     "world.py:decay_to:170:0 line 2549: Gt->GtE",
-     "world.py:decay_to:170:1 line 2549: Gt->Lt",
-     "world.py:decay_to:180:0 line 2553: Div->Mult",
-     "world.py:decay_to:18:0 line 2531: LtE->Lt",
-     "world.py:decay_to:195:0 line 2561: Gt->GtE",
-     "world.py:decay_to:226:0 line 2567: Gt->GtE",
-     "world.py:decay_to:281:0 line 2549: constant 0 moved",
-     "world.py:space:101:0 line 2348: Eq->NotEq"
+     "world.py:_g9_add:27:0 line 5021: if-expression arms swapped",
+     "world.py:_g9_add:47:0 line 5021: Eq->NotEq",
+     "world.py:_g9_add:48:0 line 5021: Sub->Add",
+     "world.py:_g9_add:57:0 line 5022: constant 1e-06 moved",
+     "world.py:_g9_add:63:0 line 5025: constant 3 moved",
+     "world.py:_g9_add:78:0 line 5021: constant 2 moved",
+     "world.py:_g9_add:79:0 line 5021: constant 1.0 moved",
+     "world.py:_g9_add:9:0 line 5017: Gt->GtE",
+     "world.py:_g9_decay:156:0 line 5040: constant 3 moved",
+     "world.py:_g9_decay:157:0 line 5040: constant 4 moved",
+     "world.py:_g9_decay:20:0 line 5038: Eq->NotEq",
+     "world.py:_g9_decay:47:0 line 5038: constant 1 moved",
+     "world.py:_g9_m1_event:102:0 line 5259: constant 1e-09 moved",
+     "world.py:_g9_m1_event:22:0 line 5256: Gt->GtE",
+     "world.py:_g9_m1_event:22:1 line 5256: Gt->Lt",
+     "world.py:_g9_m1_event:48:0 line 5256: constant 0 moved",
+     "world.py:_g9_m1_ret:12:0 line 5249: constant 1e-09 moved",
+     "world.py:_g9_set_ret:21:0 line 4997: maximum->minimum",
+     "world.py:decay_to:170:0 line 2578: Gt->GtE",
+     "world.py:decay_to:170:1 line 2578: Gt->Lt",
+     "world.py:decay_to:180:0 line 2582: Div->Mult",
+     "world.py:decay_to:18:0 line 2560: LtE->Lt",
+     "world.py:decay_to:195:0 line 2590: Gt->GtE",
+     "world.py:decay_to:226:0 line 2596: Gt->GtE",
+     "world.py:decay_to:281:0 line 2578: constant 0 moved",
+     "world.py:space:101:0 line 2377: Eq->NotEq"
     ]
    }
   }
  },
+ "ratchet": {
+  "all": 0.8176
+ },
  "latest_all": {
   "suite": "all",
-  "source": "3d9ebb0a53583d47",
+  "source": "123b8df7d23499c1",
   "mutants": 148,
   "killed": 121,
   "score": 0.8176,
   "unreached_sites": 116,
-  "seconds": 59.8,
+  "seconds": 60.1,
   "survivors": [
    "memory_kernels.py:set_ret_theta:28:0 line 49: GtE->Gt",
-   "world.py:_g9_add:27:0 line 4983: if-expression arms swapped",
-   "world.py:_g9_add:47:0 line 4983: Eq->NotEq",
-   "world.py:_g9_add:48:0 line 4983: Sub->Add",
-   "world.py:_g9_add:57:0 line 4984: constant 1e-06 moved",
-   "world.py:_g9_add:63:0 line 4987: constant 3 moved",
-   "world.py:_g9_add:78:0 line 4983: constant 2 moved",
-   "world.py:_g9_add:79:0 line 4983: constant 1.0 moved",
-   "world.py:_g9_add:9:0 line 4979: Gt->GtE",
-   "world.py:_g9_decay:156:0 line 5002: constant 3 moved",
-   "world.py:_g9_decay:157:0 line 5002: constant 4 moved",
-   "world.py:_g9_decay:20:0 line 5000: Eq->NotEq",
-   "world.py:_g9_decay:47:0 line 5000: constant 1 moved",
-   "world.py:_g9_m1_event:102:0 line 5221: constant 1e-09 moved",
-   "world.py:_g9_m1_event:22:0 line 5218: Gt->GtE",
-   "world.py:_g9_m1_event:22:1 line 5218: Gt->Lt",
-   "world.py:_g9_m1_event:48:0 line 5218: constant 0 moved",
-   "world.py:_g9_m1_ret:12:0 line 5211: constant 1e-09 moved",
-   "world.py:_g9_set_ret:21:0 line 4959: maximum->minimum",
-   "world.py:decay_to:170:0 line 2549: Gt->GtE",
-   "world.py:decay_to:170:1 line 2549: Gt->Lt",
-   "world.py:decay_to:180:0 line 2553: Div->Mult",
-   "world.py:decay_to:18:0 line 2531: LtE->Lt",
-   "world.py:decay_to:195:0 line 2561: Gt->GtE",
-   "world.py:decay_to:226:0 line 2567: Gt->GtE",
-   "world.py:decay_to:281:0 line 2549: constant 0 moved",
-   "world.py:space:101:0 line 2348: Eq->NotEq"
+   "world.py:_g9_add:27:0 line 5021: if-expression arms swapped",
+   "world.py:_g9_add:47:0 line 5021: Eq->NotEq",
+   "world.py:_g9_add:48:0 line 5021: Sub->Add",
+   "world.py:_g9_add:57:0 line 5022: constant 1e-06 moved",
+   "world.py:_g9_add:63:0 line 5025: constant 3 moved",
+   "world.py:_g9_add:78:0 line 5021: constant 2 moved",
+   "world.py:_g9_add:79:0 line 5021: constant 1.0 moved",
+   "world.py:_g9_add:9:0 line 5017: Gt->GtE",
+   "world.py:_g9_decay:156:0 line 5040: constant 3 moved",
+   "world.py:_g9_decay:157:0 line 5040: constant 4 moved",
+   "world.py:_g9_decay:20:0 line 5038: Eq->NotEq",
+   "world.py:_g9_decay:47:0 line 5038: constant 1 moved",
+   "world.py:_g9_m1_event:102:0 line 5259: constant 1e-09 moved",
+   "world.py:_g9_m1_event:22:0 line 5256: Gt->GtE",
+   "world.py:_g9_m1_event:22:1 line 5256: Gt->Lt",
+   "world.py:_g9_m1_event:48:0 line 5256: constant 0 moved",
+   "world.py:_g9_m1_ret:12:0 line 5249: constant 1e-09 moved",
+   "world.py:_g9_set_ret:21:0 line 4997: maximum->minimum",
+   "world.py:decay_to:170:0 line 2578: Gt->GtE",
+   "world.py:decay_to:170:1 line 2578: Gt->Lt",
+   "world.py:decay_to:180:0 line 2582: Div->Mult",
+   "world.py:decay_to:18:0 line 2560: LtE->Lt",
+   "world.py:decay_to:195:0 line 2590: Gt->GtE",
+   "world.py:decay_to:226:0 line 2596: Gt->GtE",
+   "world.py:decay_to:281:0 line 2578: constant 0 moved",
+   "world.py:space:101:0 line 2377: Eq->NotEq"
   ]
- },
- "ratchet": {
-  "all": 0.8176
  }
 }
