@@ -2918,6 +2918,16 @@ def score(r):
     return checks, verdict, failed, plumbing
 
 
+def summer_loss(before, after):
+    """P13_summer_loss: the fall in the cohort's mean from the spring sitting to the autumn one, in SDs (n - 1) of the spring one."""
+    return float((before.mean() - after.mean()) / before.std(ddof=1))
+
+
+def self_concept_r(beta):
+    """P2_self_concept: the correlation across learners of maths and verbal self-concept (learners x domains)."""
+    return corr(beta[:, W.MATHS], beta[:, W.VERBAL])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=0)
@@ -3007,8 +3017,8 @@ def main():
             after = W.test_score(w, W.MATHS, form=1301)
             if HARNESS_A3:
                 after_t = W.test_score(_own_stream(w, args.seed, 1), W.MATHS, form=1301, upto=taught_upto(day))
-                r["P13_summer_loss_taught"] = float((before_t.mean() - after_t.mean()) / before_t.std(ddof=1))
-            r["P13_summer_loss"] = float((before.mean() - after.mean()) / before.std(ddof=1))
+                r["P13_summer_loss_taught"] = summer_loss(before_t, after_t)
+            r["P13_summer_loss"] = summer_loss(before, after)
             th_a = w.theta[:, mcomp]
             t1, t2 = th_b.mean(1), th_a.mean(1)
             e2 = escore(w)
@@ -3116,7 +3126,7 @@ def main():
     r.update(v8e6_stats(v8, pre_maths, args.seed))
     r.update(v8f_stats(w, post_maths, args.seed))
     r["P2_achievement"] = corr(post_maths, post_verbal)
-    r["P2_self_concept"] = corr(w.beta[:, W.MATHS], w.beta[:, W.VERBAL])
+    r["P2_self_concept"] = self_concept_r(w.beta)
     r["P8_pre_post"] = corr(pre_maths, post_maths)
     r["P8_pre_gain"] = corr(pre_maths, post_maths - pre_maths)
     r.update(v8_lag_ratios(v8, pre_maths, post_maths))  # value-achievement R1's lag ratios
