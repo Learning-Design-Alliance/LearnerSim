@@ -996,6 +996,13 @@
    "from": "d96b6a166249b7cc483ea4a8757537e7170e1424e832ba211387f8d3566a1e1f",
    "to": "f53e77c334bff690b37c30f9c0535e4fcfac4d7c4b4ad56cf246d1e2d5799a5f",
    "reason": "general_forgetting, an option off by default (run_filter(spare_general=True, general_forgetting=law)): the spare_general store decays by its own stateless law (two forgetting rates). Off (general_forgetting None and absent from m.meta) the added lines are skipped and every line the spec covers runs as before, byte-identical (checks/test_e3_general_forgetting.py OFF); NoForget equals spare_general alone and the law equal to FORGET equals E3 without spare_general, bit for bit (NONE-LAW, SAME-LAW). The spec's E3 step is the filter without spare_general; the option is not in the Lean spec."
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "4994dce59a78fba073a14d54c5f5e886cc50e9a763066079426ac67f5ab3ac38",
+   "to": "7ead906596e9b6d10da23043267e61efa7990154891af091e70cfbe85adca338",
+   "reason": "The feedback-type lever, a keyword that is None by default (attempt(feedback=)): None shows the answer as before, so every line the spec covers runs as before and the outputs are byte-identical (checks/test_feedback_type.py I1, against the pre-lever world.py); the spec assumes feedback None. With a type that shows no answer, a failed attempt's gain, familiarity, correct_error and feedback restudy are left out"
   }
  ]
 }

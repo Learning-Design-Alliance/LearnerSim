@@ -29,7 +29,9 @@ How a design runs (component engine, school maths 8-11).
 - Worlds: constants (`set`), a clean switch (clean_switches.py), or rival_coupling_cc's GC/AE switches; with
   `run: {product_safe: true}` every world also runs clean_switches no_item_memory, and outputs are labelled.
 - Fact engine (word lists): the fact paradigm of patterns.py (_facts: recall from item memory only), one TYPING
-  component's 20 items as the list; checks are expected recall at the end and after each delay.
+  component's 20 items as the list; a practice op is graded retrieval (patterns._retrieve's rule) or, for a restudy
+  op, one ungraded study of every fact per round (p9_testing's restudy arm; FACT_ACTIVITY); checks are expected recall
+  at the end and after each delay.
 
 Seeds: spent development seeds only (a working note not in this repository: 0-31 spent); the job refuses any other. Compute: nice -n 15, at most
 two processes, one thread each.
@@ -74,6 +76,11 @@ R58_DESIGN_FIX = False  # diag/g9_f1_timescale.py: restudy takes time, pays effo
 # every item of the target components for the op only: integrated 0, split 2 (the world's top level: presentation,
 # visual search), split-1 1 (dial). Judgement in the mapping; ops without the key (every design before row 196) are HEAD.
 PRESENTATION_EXT = {"integrated": 0, "split": 2, "split-1": 1}
+# A design search over the worked briefs found: run_facts ran every practice op as graded retrieval with the answer shown, so a
+# restudy arm was that retrieval arm to every digit. On, a restudy op studies every fact once per round as p9_testing's
+# restudy arm does (fact_update_stability(study=True) and the seen stamp; no grade, no draw, so no practice accuracy).
+# False is the code before the fix (checks/test_fact_engine_levers.py).
+FACT_ACTIVITY = True
 OUTPUT_KEYS = ("immediate", "delayed_7", "delayed_30", "practice_accuracy", "time_on_task_min", "completion",
                "disengaged_share", "misconception_errors", "self_concept_change", "belonging_change", "curriculum_attempts")
 
@@ -273,7 +280,7 @@ def _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopp
             assist = hrng.random(len(idx)) < op["assist"]
             y = W.attempt(b, idx, W.MATHS, np.full(len(idx), k), np.full(len(idx), -1), assist=assist,
                           tau=tau[idx] - 0.05 * gslot[0], cued=np.full(len(idx), op["order"] == "blocked"),
-                          fmt=op["fmt"], sel_hi=hi, log=True, hints=hints)
+                          fmt=op["fmt"], sel_hi=hi, log=True, hints=hints, **world_feedback(op))
             gslot[0] += 1
             rt, guess = b.log["rt"][-1], b.log["guess"][-1]
             # row 251 (the maintainer's re-baselining, 20 Nov): misconception errors only (the fragment's readout), not option elimination's landings
@@ -304,6 +311,20 @@ def _practice_body(W, b, op, targets, tau, acc, hrng, hi, gslot, n, every, stopp
             if k in set(b.mis_comps.tolist()):
                 W.refutation_lesson(b, every, k)
     return quit_
+
+
+# The design spec's feedback types (SPEC.md) -> world.py's feedback-type lever (world.FEEDBACK_TYPES). The default
+# (immediate_correct) and refutation pass nothing, so attempt() runs as before the lever (byte-identical); refutation's
+# end-of-session lesson is applied separately. explanation maps to elaborated, which the world runs as correct_answer
+# (its transfer gain is the levers.yaml hole no-elaborated-feedback).
+SPEC_TO_WORLD_FEEDBACK = {"immediate_correct": None, "refutation": None, "explanation": "elaborated", "kr": "kr",
+                          "none": "none"}
+
+
+def world_feedback(op) -> dict:
+    """attempt()'s feedback keyword for a practice op: {} for the default, so the call is the pre-lever call."""
+    f = SPEC_TO_WORLD_FEEDBACK[op.get("feedback", "immediate_correct")]
+    return {} if f is None else {"feedback": f}
 
 
 class PopulationSettingNotApplied(ValueError):
@@ -347,6 +368,13 @@ def run_facts(plan, world_name, seed, levers) -> dict:
                     continue
                 m = op.get("mastery")
                 rounds = int(m["max_attempts"]) if m else op["attempts_per_skill"]
+                if FACT_ACTIVITY and op.get("activity") == "restudy":
+                    if m:
+                        raise ValueError("run_facts: a mastery rule needs graded attempts; a restudy op has none")
+                    for _ in range(rounds):  # p9_testing's restudy arm: one study of every fact, no grade, no draw
+                        W.fact_update_stability(b, every, items, None, recall_p(cal), cal, study=True)
+                        W.stamp_seen(b, every, items, cal)  # row 401
+                    continue
                 done = np.zeros(n, bool)
                 for _ in range(rounds):
                     who = ~done[every]
@@ -355,7 +383,9 @@ def run_facts(plan, world_name, seed, levers) -> dict:
                     # patterns._retrieve's constructed-response path, with the outcome kept for practice accuracy
                     p = recall_p(cal, who)
                     y = b.rng.random(len(p)) < p
-                    W.fact_update_stability(b, every[who], items[who], y, p, cal, feedback=P.FEEDBACK)
+                    W.fact_update_stability(b, every[who], items[who], y, p, cal,
+                                            feedback=P.FEEDBACK and W.feedback_shows_answer(
+                                                world_feedback(op).get("feedback")))
                     W.stamp_seen(b, every[who], items[who], cal)  # row 401
                     np.add.at(att, every[who], 1)
                     np.add.at(corr, every[who][y], 1)
