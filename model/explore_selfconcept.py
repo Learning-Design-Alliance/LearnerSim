@@ -143,6 +143,20 @@ def observed(sc, rng):
     return z(s + rng.normal(scale=np.sqrt((1 - REL) / REL), size=s.shape))
 
 
+def reciprocal_latent(t1, s1, t2, s2):
+    """RE1, RE2, RE4_coef and RE4_r from two years' tests and latent self-concepts (learners x subjects), each the mean over
+    subjects: last year's test on this year's self-concept, last year's self-concept on this year's test, and
+    self-concept's own slope with both tests held and its plain correlation."""
+    re = {"RE1": [], "RE2": [], "RE4_coef": [], "RE4_r": []}
+    for j in range(len(T)):
+        a1, a2, c1, c2 = t1[:, j], t2[:, j], z(s1[:, j]), z(s2[:, j])
+        re["RE1"].append(ols(c2, np.column_stack([c1, a1]))[1])
+        re["RE2"].append(ols(a2, np.column_stack([a1, c1]))[1])
+        re["RE4_coef"].append(ols(c2, np.column_stack([c1, a1, a2]))[0])
+        re["RE4_r"].append(np.corrcoef(c1, c2)[0, 1])
+    return {k: float(np.mean(v)) for k, v in re.items()}
+
+
 def main():
     w = W.build(SEED)
     rng = np.random.default_rng(9910 + SEED)
@@ -181,14 +195,7 @@ def main():
             "r_grade_own_test": float(np.mean([np.corrcoef(gr[:, j], _t[:, j])[0, 1] for j in range(len(T))])),
             "r_grade_near": float(np.mean([np.corrcoef(gr[:, j], gr[:, jn[j]])[0, 1] for j in range(len(T))]))}
     (t1, s1, _), (t2, s2, _) = waves
-    re = {"RE1": [], "RE2": [], "RE4_coef": [], "RE4_r": []}
-    for j in range(len(T)):
-        a1, a2, c1, c2 = t1[:, j], t2[:, j], z(s1[:, j]), z(s2[:, j])
-        re["RE1"].append(ols(c2, np.column_stack([c1, a1]))[1])
-        re["RE2"].append(ols(a2, np.column_stack([a1, c1]))[1])
-        re["RE4_coef"].append(ols(c2, np.column_stack([c1, a1, a2]))[0])
-        re["RE4_r"].append(np.corrcoef(c1, c2)[0, 1])
-    out["reciprocal_latent"] = {k: float(np.mean(v)) for k, v in re.items()}
+    out["reciprocal_latent"] = reciprocal_latent(t1, s1, t2, s2)
     # RE3: cross-domain self-concept -> achievement, maths and verbal (both directions, latent and observed)
     jm, jv = T.index(W.MATHS), T.index(W.VERBAL)
     o1 = observed(s1, rng)

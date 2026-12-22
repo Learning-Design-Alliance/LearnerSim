@@ -21,9 +21,10 @@ changes nothing; a share does not move when learners are relabelled.
 WHAT IS NOT SHOWN. (1) That a definition is the source's: the thresholds asserted here (3 right in a row, 10 tries, a
 harvest share of .05, two items a component, games at 30% and above) are the code's, pinned so that a change is seen, not
 verified. (2) KPc_ratio is the leading eigenvalue over the second, and is infinite when every learner answers from one
-model: the case pins that as it is, and a statistic an emulator reads would better be undefined (NaN) there. (3) The four INLINE keys are written inside a main(): the test runs that statement as it stands in the file, so
-the formula is covered and the inputs main() gives it are not. (4) Eight keys have no case here (NO_CASE). Two are written inside a longer function. The other six have worked
-examples in test_readouts.py and test_proxy_block.py, and their cases wait on two fixes: H_r_ask_* should be undefined when every
+model: the case pins that as it is, and a statistic an emulator reads would better be undefined (NaN) there. (3) The two INLINE keys are written inside a main(): the test runs that statement as it stands in the file, so
+the formula is covered and the inputs main() gives it are not. (4) Seven keys have no case here (NO_CASE), and their cases wait on
+three fixes. C4S_top: an accuracy exactly at the 30% or 70% cut can be placed below it, by rounding. The other six have worked
+examples in test_readouts.py and test_proxy_block.py: H_r_ask_* should be undefined when every
 learner asks at one rate, and rounding can give a number near 0; KPbT_* is undefined when any one term has no component to
 read, where its definition says only when none has. (5) ASSUMED lists what the later cases trust.
 
@@ -506,18 +507,13 @@ def case_at2(seed, shift, edge):
 
 
 # ---- keys written inside a main(): the statement itself, compiled from the file
-INLINE = {"P13_summer_loss": "patterns.py", "P2_self_concept": "patterns.py", "RE4_r": "explore_selfconcept.py",
-          "RE4_coef": "explore_selfconcept.py"}
+INLINE = {"P13_summer_loss": "patterns.py", "P2_self_concept": "patterns.py"}
 SOURCE = {f: ast.parse((MODEL / f).read_text()) for f in set(INLINE.values())}
 
 
 def inline_nodes(key, tree=None):
-    """The statements of main() that write the key: one assignment, or for RE4_* the four that build `re` and average it."""
+    """The statement of main() that writes the key."""
     main = next(n for n in (tree or SOURCE[INLINE[key]]).body if isinstance(n, ast.FunctionDef) and n.name == "main")
-    if key.startswith("RE4"):
-        i = next(i for i, s in enumerate(main.body) if isinstance(s, ast.For) and any(
-            isinstance(x, ast.Constant) and x.value == key for x in ast.walk(s)))
-        return main.body[i - 2:i + 2]
     hits = [s for s in ast.walk(main) if isinstance(s, ast.Assign) and isinstance(s.targets[0], ast.Subscript)
             and isinstance(s.targets[0].slice, ast.Constant) and s.targets[0].slice.value == key]
     need(len(hits) == 1, f"{key} is written once in main()")
@@ -560,9 +556,7 @@ def case_re4(seed, shift, edge):
     f = rng.normal(size=(N, d))
     mk = lambda: f * rng.uniform(-0.8, 0.8, d) + rng.normal(size=(N, d)) * 0.7
     t1, s1, t2, s2 = mk(), mk(), mk(), mk()
-    ns = dict(vars(X), waves=[(t1, s1, None), (t2, s2, None)], out={})
-    run_inline("RE4_r", ns, TREES.get("explore_selfconcept.py"))
-    got = ns["out"]["reciprocal_latent"]
+    got = X.reciprocal_latent(t1, s1, t2, s2)
     near("RE4_r", got["RE4_r"], mean([r_(s1[:, j], s2[:, j]) for j in range(d)]), CORR)
     want = []
     for j in range(d):
@@ -575,7 +569,7 @@ def case_re4(seed, shift, edge):
 
 # ---- the rows that had only worked examples
 REACH: dict = {}   # {case: {edge region: how many inputs landed in it}}
-NO_CASE = ("C4S_top", "NWi_wicked_pooled", "H_peer_share", "H_r_ask_map", "H_r_ask_pap", "H_r_ask_pav", "KPbT_strong", "KPbT_weak_e")
+NO_CASE = ("C4S_top", "H_peer_share", "H_r_ask_map", "H_r_ask_pap", "H_r_ask_pav", "KPbT_strong", "KPbT_weak_e")
 ASSUMED = (
     "The scripted simulator calls stand for the real ones: that a world gives an answer, a sitting or a game as scripted here is world.py's to show.",
     "A variable a correlation reads varies across learners: a constant one gives NaN or rounding noise, and no case here draws one.",
@@ -902,6 +896,47 @@ def case_sm(seed, shift, edge):
         near("SM_slope, sign", P.stamina_stats(None)["SM_slope"], -got["SM_slope"], CORR)
 
 
+def case_nwi(seed, shift, edge):
+    """NWi_wicked_pooled: raters needed for a generalisability of .8. The learner and residual variances of a crossed
+    learners-by-raters design, summed over 50 panels of ten raters on each landscape; the answer is 4 x residual / learner."""
+    import open_tasks as O
+    rng = np.random.default_rng(seed)
+    n, lands = int(rng.integers(5, 40)), int(rng.integers(1, 4))
+    flat = edge and seed % 2 == 1   # every learner's solution has one value: nothing differs but the raters' error
+    value = [np.repeat(rng.random((1, 3)), n, 0) if flat else rng.random((n, 3)) * 2.0 ** -int(shift) for _ in range(lands)]
+    scores, real = [], O.rater_components
+
+    def keep(x):
+        scores.append(x.copy())
+        return real(x)
+    finals = [(i, np.zeros((n, 10))) for i in range(lands)]
+    with patched((O, "values", lambda land, X: value[land]), (O, "rater_components", keep)):
+        got, same = O.wicked_pooled(finals, seed), O.wicked_pooled(finals, seed)
+    need(len(scores) == 100 * lands and all(x.shape == (n, 10) for x in scores), "fifty panels of ten raters on each landscape")
+    resid, learner = [], []
+    for x in scores[:50 * lands]:   # the mean squares from sums of squares, where the code takes residuals
+        v = (x - x.mean()).tolist()   # moving every score alike moves no variance, and loses no digits to the common level
+        total = math.fsum(map(math.fsum, v)) ** 2 / (10 * n)
+        rows = math.fsum(math.fsum(r) ** 2 for r in v) / 10 - total
+        cols = math.fsum(math.fsum(c) ** 2 for c in zip(*v)) / n - total
+        ms = (math.fsum(q * q for r in v for q in r) - total - rows - cols) / (9 * (n - 1))
+        resid.append(ms)
+        learner.append((rows / (n - 1) - ms) / 10)
+    r, p = math.fsum(resid), math.fsum(learner)
+    reach("nwi", learners_alike=flat, undefined=p <= 0, several_landscapes=lands > 1, small_spread=not flat and shift > 4)
+    if p < 1e-12:
+        nan("NWi_wicked_pooled", got)
+    elif p > 1e-3 * r:   # the learner variance is a difference: of a mean square and the residual one it is compared with
+        near("NWi_wicked_pooled, relative", got * p / (4 * r), 1.0, CORR * max(1.0, r / p))
+    need(same == got or (math.isnan(got) and math.isnan(same)), "its own stream: a second call gives the same number")
+    if not flat and n > 8 and shift < 1:   # what a score is: ten raters' weights on the goals, summing to one, and error of SD .02
+        fits = [np.linalg.lstsq(value[0], x, rcond=None) for x in scores[:50]]
+        w = np.concatenate([f[0] for f in fits], 1)
+        sd = math.sqrt(sum(float(f[1].sum()) for f in fits) / (500 * (n - 3)))
+        need(0.98 < w.sum(0).mean() < 1.02 and 0.018 < sd < 0.022, "weights that sum to one, and rater error of SD .02")
+        need(0.026 < float(w.var()) < 0.04, "weights spread as Dirichlet(2, 2, 2), whose variance is 2 / 63")
+
+
 # case: (test, functions it covers (patterns.py's, or file:function), scored keys)
 CASES = {
     "v8e": (case_v8e, ["v8e_stats", "corr"], ["V8E_C2_class_support", "V8E_r_P_value_within_a70", "V8E_r_value_beta", "V8E_stab_value"]),
@@ -920,7 +955,8 @@ CASES = {
     "at2": (case_at2, ["v6b_end"], ["AT2_r"]),
     "p13": (case_p13, [], ["P13_summer_loss"]),
     "p2": (case_p2, [], ["P2_self_concept"]),
-    "re4": (case_re4, [], ["RE4_r", "RE4_coef"]),
+    "re4": (case_re4, ["explore_selfconcept.py:reciprocal_latent"], ["RE4_r", "RE4_coef"]),
+    "nwi": (case_nwi, ["open_tasks.py:wicked_pooled", "open_tasks.py:rater_components"], ["NWi_wicked_pooled"]),
     "ae": (case_ae, ["ae_week_stats"], ["AE_r_bel", "AE_r_beta", "AE_r_tsup", "AE_r_val"]),
     "dc4": (case_dc4, ["explore_selfconcept.py:stats"], ["DC4_near_minus_far"]),
     "g2": (case_g2, ["g2_time_share"], ["G2_share_time"]),

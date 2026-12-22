@@ -59,6 +59,8 @@ READ = {
     "ps_or": (6, "four ways to number the strata, each still one number a stratum; two guards that act on a stratum of one "
                  "error, which adds 0 either way"),
     "ps_prep": (4, "two ways to number the items, each still one number an item; two values that stand before the first row"),
+    "wicked_pooled": (4, "stream; the raters' error added or taken away, which is the same error; two at the 1e-12 below which the "
+                         "learner variance is called none"),
     "stamina_stats": (1, "shift: the places are centred, so a learner's mean cancels"),
 }
 INPUTS = [(0, 0.0, False), (1, 10.0, True), (2, 3.0, False), (3, 1.0, True), (4, 7.0, False), (5, 0.5, True)]
@@ -99,6 +101,10 @@ def key_values(s, keys):
         t, v = s.targets[0], s.value
         pairs = zip(t.elts, v.elts) if isinstance(t, ast.Tuple) and isinstance(v, ast.Tuple) else [(t, v)]
         out += [b for a, b in pairs if isinstance(a, ast.Subscript) and isinstance(a.slice, ast.Constant) and a.slice.value in keys]
+    if isinstance(s, ast.Expr) and isinstance(s.value, ast.Call) and isinstance(s.value.func, ast.Attribute):   # out[key].append(x)
+        a = s.value.func.value
+        if isinstance(a, ast.Subscript) and isinstance(a.slice, ast.Constant) and a.slice.value in keys:
+            out += s.value.args
     return out
 
 
@@ -203,9 +209,6 @@ def sites(case, file, fn):
     tree = ast.parse((T.MODEL / file).read_text())
     if fn is None:
         nodes = [n for k in T.CASES[case][2][:1] for n in T.inline_nodes(k, tree)]
-        if case == "re4":   # RE1 and RE2 share the loop: only what RE4_* reads
-            nodes = [s for n in nodes for s in (n.body if isinstance(n, ast.For) else [n])
-                     if not any(isinstance(x, ast.Constant) and x.value in ("RE1", "RE2") for x in ast.walk(s))]
     else:
         nodes = sliced(next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == fn), keys)
     seen, out = set(), []
