@@ -183,9 +183,31 @@ class ACTR(Law):
         now, d, pl = st["_snap"]
         return {"psi": now, "dec": d, "plast": pl}
 
+    def _claim_clock(self, hist, pp, ok, TT):
+        """Psychological seconds at claim times TT: what r_rows gives an answer at TT, h x the whole days plus EV_S per
+        answer the learner gave earlier that day, on any component. An answer's psi counts the answers before it, so
+        the count is read off the learner's last answer that day: its psi + EV_S. At a day boundary this is h x TT."""
+        day = np.floor(TT / DAY)
+        now = self.h * (day * DAY)
+        K = hist["K"]
+        q = np.flatnonzero(ok & (TT > day * DAY))           # at a day boundary no answer of that day is before TT
+        if not len(q):
+            return now
+        lt, inv = np.unique(np.stack([(hist["key"][pp[q]] // K).astype(float), TT[q]], 1), axis=0, return_inverse=True)
+        keys = (lt[:, :1].astype(np.int64) * K + np.arange(K)[None, :]).ravel()
+        T = np.repeat(lt[:, 1], K)
+        comb = hist["key"].astype(np.float64) * 1e9 + hist["t"]
+        pos = np.searchsorted(comb, keys.astype(np.float64) * 1e9 + T, side="left") - 1
+        pc = np.maximum(pos, 0)
+        same = (pos >= 0) & (hist["key"][pc] == keys) & (np.floor(hist["t"][pc] / DAY) == np.floor(T / DAY))
+        last = np.where(same, hist["psi"][pc], -np.inf).reshape(-1, K).max(1)[inv.reshape(-1)]
+        now[q] = np.where(np.isfinite(last), last + self.ev, now[q])
+        return now
+
     def claim(self, hist, pp, ok, TT):
-        """m at the claim (clock: h x its time; no answers that day) from the claim's last NMAX rows of its key."""
-        now = self.h * TT
+        """m at the claim, on the clock an answer at the claim's time would have (_claim_clock), from the claim's last
+        NMAX rows of its key."""
+        now = self._claim_clock(hist, pp, ok, TT)
         tot = np.zeros(len(pp))
         key = hist["key"]
         for back in range(self.NMAX):
