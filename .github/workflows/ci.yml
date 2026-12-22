@@ -140,6 +140,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_general_forgetting.py
+      - name: "ACT-R's claim clock is an answer's: exact, on Hypothesis logs, failing on broken clocks, with its reach (checks/test_claim_clock.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_claim_clock.py
       - name: "E3's graph prior and K16 loading fit, options off by default: off byte-identical, w 0 is E3, TAU -> 0 keeps N1 (checks/test_e3_graph_prior.py)"
         env:
           OMP_NUM_THREADS: "1"
