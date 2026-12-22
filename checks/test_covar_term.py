@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""The COVAR-neighbourhood term, on by default since D0083 (estimator.covar_map, covar_targets, covar_features,
-covar_design, fit_combiner; the term is off with covar_design(..., covar=False)).
+"""The cold-unit combiner's two terms (estimator.covar_map, covar_targets, covar_features, covar_design, fit_combiner): form
+within a day, on by default since D0084, and the COVAR neighbourhood, off by default since D0084 (on under D0083).
 
     python3 checks/test_covar_term.py          # exit 1 if any test fails
 
 The invariants stated with the option, as property tests (Hypothesis draws the world: units, items with one or two
 unit tags, learners with learner-contiguous answers over calendar days, the MAP / EVAL split, the answers):
 
-  DEFAULT    COVAR_TERM is True and covar_design with no argument is covar=True, bit for bit; COVAR_TERM_EARLIER is
-             False
-  OFF        off (covar=COVAR_TERM_EARLIER, the default before D0083), the design is [1, g, lq, lp, ls, logit P] bit for bit and reads no score: the
-             forecast is unchanged, bit for bit, whatever the score holds
+  DEFAULT    covar_design with no argument is form on and the COVAR term off, bit for bit, and COMBINER_D0083 is D0083's
+             default: the COVAR term on and form off
+  OFF        with both off (the default before D0083), the design is [1, g, lq, lp, ls, logit P] bit for bit and reads
+             neither term: the forecast is unchanged, bit for bit, whatever they hold
   ZERO       a zero score adds nothing: with COVAR and ICOVAR zero, the term-on model's fitted log likelihood on held-out
              targets equals the term-off model's to 1e-6 per target, and the score's coefficients are 0 (the research
              screen's H4)
@@ -19,7 +19,9 @@ unit tags, learners with learner-contiguous answers over calendar days, the MAP 
   MAPONLY    the map is built from MAP learners only: redrawing every EVAL learner's answers leaves it unchanged
   BRUTE      the score is the mean deviation over units met at hop 1, against a direct loop in float64 (1e-5: the term
              keeps per-unit sums in float32, as the research code did); targets are first rows on single-unit items
-  ON         on, the design adds exactly the score pair after the forecast logit
+  ON         on, the design adds exactly the score pair, then exactly the form pair, after the forecast logit
+  FORM       form is the mean residual of the last 20 answers and the deviation on the unit or units answered just before,
+             against a direct loop (1e-5, for the same reason), and is exactly 0 on the first answer of a day
   GUARDS     answers that are not learner-contiguous, or targets out of row order, are refused
 """
 from __future__ import annotations
@@ -36,7 +38,7 @@ sys.path.insert(0, str(ROOT / "model"))
 import estimator as E  # noqa: E402
 
 SET = dict(max_examples=15, deadline=None, suppress_health_check=[HealthCheck.too_slow])
-TESTS = ["test_default", "test_off", "test_zero", "test_noread", "test_maponly", "test_brute", "test_on", "test_guards"]
+TESTS = ["test_default", "test_off", "test_zero", "test_noread", "test_maponly", "test_brute", "test_on", "test_form", "test_guards"]
 
 
 def world(seed, n_units=8, n_items=24, nu=60, min_co=3):
@@ -96,9 +98,12 @@ def test_default(seed):
     w = world(seed)
     _, _, rows, _, f = pipeline(w)
     bl = base_logit(w, rows, seed)
-    assert E.COVAR_TERM is True and E.COVAR_TERM_EARLIER is False
+    assert E.COVAR_TERM is False and E.FORM_TERM is True and E.COMBINER_D0083 == {"covar": True, "form": False}
     X = E.covar_design(f, bl)
-    assert X.shape[1] == 8 and np.array_equal(X, E.covar_design(f, bl, covar=True))
+    assert X.shape[1] == 8 and np.array_equal(X, E.covar_design(f, bl, covar=False, form=True))
+    old = E.covar_design(f, bl, **E.COMBINER_D0083)
+    want = np.column_stack([X[:, :6], f["COVAR"].astype(float), f["ICOVAR"].astype(float)])
+    assert old.shape == want.shape and np.array_equal(old, want)
 
 
 @settings(**SET)
@@ -107,14 +112,15 @@ def test_off(seed):
     w = world(seed)
     _, _, rows, _, f = pipeline(w)
     bl = base_logit(w, rows, seed)
-    off = E.COVAR_TERM_EARLIER
-    X = E.covar_design(f, bl, covar=off)
+    off = {"covar": E.COVAR_TERM_EARLIER, "form": False}
+    X = E.covar_design(f, bl, **off)
     want = np.column_stack([np.ones(len(rows)), f["g"], f["lq"], f["lp"], f["ls"], bl])
     assert X.shape == want.shape and np.array_equal(X, want)
     g = dict(f)
     g["COVAR"] = np.random.default_rng(seed).normal(size=len(rows)).astype(np.float32)
     g["ICOVAR"] = np.ones(len(rows), np.int8)
-    X2 = E.covar_design(g, bl, covar=off)
+    g["FORM20"] = g["FORMU"] = np.full(len(rows), np.nan)
+    X2 = E.covar_design(g, bl, **off)
     assert np.array_equal(X, X2)
     y = w["y"][rows]
     assert np.array_equal(E.combiner_forecast(X, E.fit_combiner(X, y)), E.combiner_forecast(X2, E.fit_combiner(X2, y)))
@@ -131,7 +137,7 @@ def test_zero(seed):
     f["ICOVAR"] = np.zeros(len(rows), np.int8)
     y = w["y"][rows]
     tr = np.random.default_rng(seed + 1).random(len(rows)) < .5
-    Xo, Xn = E.covar_design(f, bl, covar=False), E.covar_design(f, bl, covar=True)
+    Xo, Xn = E.covar_design(f, bl, covar=False, form=False), E.covar_design(f, bl, covar=True, form=False)
     bo, bn = E.fit_combiner(Xo[tr], y[tr]), E.fit_combiner(Xn[tr], y[tr])
     assert np.all(bn[-2:] == 0.0)
     lo, ln = E.combiner_ll(Xo[~tr], bo, y[~tr]), E.combiner_ll(Xn[~tr], bn, y[~tr])
@@ -158,7 +164,7 @@ def test_noread(seed, pick):
     w2["Q"] = w["Q"].copy()
     # the target itself keeps its row, item and unit (it is the question asked); every later row is redrawn
     f2 = E.covar_features(w2["U"], w2["RU"], w2["Q"], w2["D"], w2["y"], il, rows[j:j + 1], units[j:j + 1], mp["hops"])
-    for k in ("g", "lq", "lp", "ls", "COVAR", "ICOVAR"):
+    for k in ("g", "lq", "lp", "ls", "COVAR", "ICOVAR", "FORM20", "FORMU"):
         assert np.array_equal(f[k][j:j + 1], f2[k]), k
 
 
@@ -210,10 +216,46 @@ def test_on(seed):
     w = world(seed)
     _, _, rows, _, f = pipeline(w)
     bl = base_logit(w, rows, seed)
-    X = E.covar_design(f, bl, covar=True)
-    assert X.shape[1] == 8
-    assert np.array_equal(X[:, :6], E.covar_design(f, bl, covar=False))
+    X = E.covar_design(f, bl, covar=True, form=True)
+    assert X.shape[1] == 10
+    assert np.array_equal(X[:, :6], E.covar_design(f, bl, covar=False, form=False))
     assert np.array_equal(X[:, 6], f["COVAR"].astype(float)) and np.array_equal(X[:, 7], f["ICOVAR"].astype(float))
+    assert np.array_equal(X[:, 8], f["FORM20"]) and np.array_equal(X[:, 9], f["FORMU"])
+    assert np.array_equal(X[:, [0, 1, 2, 3, 4, 5, 8, 9]], E.covar_design(f, bl))
+
+
+SEEN = {"first of a day": 0, "later in a day": 0, "two units just before": 0}
+
+
+@settings(**SET)
+@given(SEEDS)
+def test_form_worlds(seed):
+    w = world(seed)
+    _, il, rows, _, f = pipeline(w)
+    U, RU, D = w["U"], w["RU"], w["D"]
+    res = w["y"] - (1 / (1 + np.exp(-il)))[w["Q"]]
+    for j, r in enumerate(rows):
+        prev = np.flatnonzero((U == U[r]) & (np.arange(len(U)) < r))
+        if not (D[prev] == D[r]).any():
+            SEEN["first of a day"] += 1
+            assert f["FORM20"][j] == 0 and f["FORMU"][j] == 0 and f["ls"][j] == 0
+            continue
+        SEEN["later in a day"] += 1
+        last = prev[-20:]
+        g = res[prev].sum() / (len(prev) + E.COVAR_KAPPA)
+        assert abs(f["FORM20"][j] - res[last].sum() / (len(last) + E.COVAR_KAPPA)) <= 1e-9
+        ks = [k for k in RU[prev[-1]] if k >= 0]
+        SEEN["two units just before"] += len(ks) > 1
+        xs = []
+        for A in ks:
+            on = prev[(RU[prev] == A).any(1)]
+            xs.append(res[on].sum() / (len(on) + E.COVAR_KAPPA) - g)
+        assert abs(f["FORMU"][j] - np.mean(xs)) <= 1e-5
+
+
+def test_form():
+    test_form_worlds()
+    assert all(SEEN.values()), f"the drawn worlds never held: {SEEN}"
 
 
 def test_guards():

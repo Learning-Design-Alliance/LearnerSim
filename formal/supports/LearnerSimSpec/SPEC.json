@@ -1013,6 +1013,13 @@
    "reason": "The limit cap is written min(theta + d, max(L, theta)) in place of theta + min(d, max(L - theta, 0)). The two are one function of real numbers (x + min(a, b) = min(x + a, x + b), and theta + max(L - theta, 0) = max(L, theta)), which is what setRet states; they differ in floats only, where the earlier form could end one rounding above L (checks/test_spec_properties.py test_rises_stop_at_the_limit)"
   },
   {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "f53e77c334bff690b37c30f9c0535e4fcfac4d7c4b4ad56cf246d1e2d5799a5f",
+   "to": "4ddbfa80047a98c660cc0161eae16deaca3ee203f483cbf268fc4d457390e6e5",
+   "reason": "Practice counted on nodes of its own, an option off by default (calibrate(practice=...), m.meta[\"practice\"]): off (no \"practice\" in m.meta), the one added check is skipped and every line the spec covers runs as before, byte-identical (checks/test_e3_practice_nodes.py OFF, SELF). With it, run_filter refuses answers that do not carry the model's practice nodes and otherwise computes the same update with another x"
+   },
+   {
    "file": "model/world.py",
    "function": "attempt",
    "from": "7ead906596e9b6d10da23043267e61efa7990154891af091e70cfbe85adca338",
