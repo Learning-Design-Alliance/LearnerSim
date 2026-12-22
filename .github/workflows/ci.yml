@@ -305,6 +305,30 @@ jobs:
           python3 checks/test_who_knows.py
       - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
         run: python3 checks/test_disc_v2_sealing.py
+  model-checks:
+    # The simulator's own checks, about six minutes, in a job of its own beside the others.
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions
+        run: python3 -m pip install -r model/requirements.txt
+      - name: "Every test of model/checks.py; the few that need a private band or an absent file must stop for that reason (checks/test_model_checks.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_model_checks.py
+      - name: "The effort-state switches, off byte-identical to the code without them (checks/test_effort_identity.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_effort_identity.py
+      - name: "The learning-conditions and absence switches (D0036, D0037), off byte-identical to the code without them (checks/test_v1_switches_identity.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_v1_switches_identity.py
   unit-tests:
     # The quick tests no other job ran, about two minutes together, beside the other jobs. checks/README.md lists the
     # test files CI leaves out, with the time and the reason of each.
@@ -324,6 +348,18 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_r401sdf_identity.py
+      - name: "The assessment-noise switches (row 424), off byte-identical to the code without them (checks/test_grading_identity.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_grading_identity.py
+      - name: "The grading-form switches (row 427), off byte-identical to the code without them (checks/test_grading_lik_identity.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_grading_lik_identity.py
+      - name: "The start-correlation and lesson-preparation switches (row 422), off byte-identical to the code without them (checks/test_r422_identity.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_r422_identity.py
       - name: "DC4 once per reading of the pair map, against a constructed correlation (checks/test_dc4_readings.py; D0051)"
         env:
           OMP_NUM_THREADS: "1"

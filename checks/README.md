@@ -79,12 +79,7 @@ times are one run each on one core (four-core container, up to four tests at onc
 | `model/test_clean_switches.py` | 15 min | passes | slow |
 | `checks/test_grading_item_fit.py` | over 25 min | not finished | slow; stopped at 25 minutes |
 | `model/diag/chunk1104_test.py` | about 35 min | not run | a study's run script, not a test |
-| `model/checks.py` | 4 min | 32 of 189 fail | CI runs two of its tests by name. Most failures assume a default, file or band that has since moved; not each has been traced |
-| `checks/test_effort_identity.py` | 1 s | fails | reads the code before its switch from git history, which starts at 1.0.0, after the switch |
-| `checks/test_grading_identity.py` | 1 s | fails | the same |
-| `checks/test_grading_lik_identity.py` | 2 s | fails | the same |
-| `checks/test_r422_identity.py` | 1 s | fails | the same |
-| `checks/test_v1_switches_identity.py` | 1 s | fails | the same |
+| six tests of `model/checks.py` (`SLOW=1`) | not timed | not run | slow. The other tests run in CI through `checks/test_model_checks.py`, which names seven that cannot run here: five need the private held-out bands (D0068), two a file of the earlier history |
 | `model/lab/test_clone_lab.py` | 9 s | fails | freezes a commit older than this repository's history |
 | `model/emulator/test_ensemble_switches.py` | 3 min | fails | its `disc_spacing_only` arm sets `DISC_G`, which the release base no longer reads (`IL_D1`, D0063) |
 | `checks/test_statistic_fix_keys.py` | 1 s | cannot finish | needs the private held-out bands (D0068) |

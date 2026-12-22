@@ -245,8 +245,12 @@ class Targets(unittest.TestCase):
         self.assertFalse([k for k in b if T.pattern_id(k) in T.TARGET_IN_DOUBT])
         self.assertFalse([old for old in T.RESTATED if old in b])
         self.assertFalse([k for k in T.STAT_IN_DOUBT if k in b])
-        self.assertEqual(T.current()["P8_pre_post"], T.CORRECTED["P8_pre_post"])
         self.assertEqual(b["P13_summer_loss"], T.P13)
+
+    def test_live_held_out_target(self):
+        """P8_pre_post is held out (D0068): its band is read from the private file."""
+        import targets as T
+        self.assertEqual(T.current()["P8_pre_post"], T.CORRECTED["P8_pre_post"])
 
 
 # A format formula written outside response.py (tokens joined by single spaces): the MC chance, the guessing floor,
@@ -508,7 +512,7 @@ class Instrument2C(unittest.TestCase):
                     p = np.where(True, 0.25 + 0.75 * (p + (1 - p) * W.FAM_REC), p)
                     y = b.rng.random(len(p)) < p
                     W.fact_update_stability(b, every[who], items[who], y, p, cal, feedback=P.FEEDBACK)
-                    b.last_seen[every[who], items[who]] = cal
+                    W.stamp_seen(b, every[who], items[who], cal)  # the clock's time too (WD_CLOCK, on since D0012)
             else:
                 P._retrieve(b, every, items, recall_p, cal, who, fmt="mc", k=k)
             stab.append(b.stab.copy())
@@ -599,7 +603,7 @@ class Branching(unittest.TestCase):
 
 class Harness1101(unittest.TestCase):
     """HARNESS_1101 (blind target and harness review, 2026-11-01): each fix computes what it claims on a small
-    synthetic input. Off by default; Regressions checks that off reproduces the base run."""
+    synthetic input. On by default since D0038; Regressions checks that off reproduces the base run."""
 
     @classmethod
     def setUpClass(cls):
@@ -612,12 +616,12 @@ class Harness1101(unittest.TestCase):
     def tearDown(self):
         self.P.HARNESS_1101, W.N_LEARNERS, W.branch, W.test_score = self.saved
 
-    def test_default_off_and_override(self):
-        self.assertEqual(self.P.HARNESS_1101, 0)
-        env = dict(os.environ, OVERRIDE="patterns.HARNESS_1101=1")
+    def test_default_on_and_override(self):
+        self.assertEqual(self.P.HARNESS_1101, 1)  # D0038
+        env = dict(os.environ, OVERRIDE="patterns.HARNESS_1101=0")
         out = subprocess.run([sys.executable, "-c", "import patterns; print(patterns.HARNESS_1101)"], cwd=HERE,
                              env=env, capture_output=True, text=True, check=True).stdout.strip()
-        self.assertEqual(out, "1")
+        self.assertEqual(out, "0")
 
     def test_loo_deciles_brute_force(self):
         rng = np.random.default_rng(3)
@@ -795,6 +799,21 @@ class Harness1101B(unittest.TestCase):
         self.assertAlmostEqual(out["H1_unfollowed_1101b"], 1 / 5)  # 5 engaged errors in maths year 2, one unfollowed
 
 
+# The value and motivation switches, latest first. V8E2, V8E4, VALUE_UNITS, V8E5 and V8F were off when these tests were
+# written and are on in the release base (D0027); each is built on the ones before it, so a test that turns one off, or
+# reads the state before one, sets the whole stack.
+VALUE_STACK = ("V8F_AF", "V8F", "V8E5", "VALUE_UNITS", "V8E4", "V8E2", "V8E", "SC_V7W", "EXT_TRANSIENT")
+VALUE_STACK_DEFAULTS = {k: getattr(W, k) for k in VALUE_STACK}
+
+
+def value_stack(case, *on):
+    """Exactly the named switches of VALUE_STACK on, the rest off; the defaults come back when `case` ends."""
+    assert set(on) <= set(VALUE_STACK), on
+    case.addCleanup(lambda: [setattr(W, k, v) for k, v in VALUE_STACK_DEFAULTS.items()])
+    for k in VALUE_STACK:
+        setattr(W, k, int(k in on))
+
+
 class V8E(unittest.TestCase):
     """v8e (sources of value) and EXT_TRANSIENT: defaults off, off path is the base update, own streams, bounds."""
 
@@ -806,11 +825,13 @@ class V8E(unittest.TestCase):
 
     def test_defaults_off(self):
         self.assertEqual((W.V8E, W.EXT_TRANSIENT), (0, 0))
+        value_stack(self)  # V8E2, on by default (D0027), has v8_I and v8_u of its own
         w = W.build(0)
         for a in ("v8_I", "v8_u", "v8_ri", "v8_ru", "ext_out"):
             self.assertFalse(hasattr(w, a), a)
 
     def test_off_path_is_base_update(self):
+        value_stack(self)
         w = W.build(0)
         w.beta += np.random.default_rng(1).normal(size=w.beta.shape)
         expect = w.value + W.RHO_VALUE * (w.beta - w.value)
@@ -828,21 +849,20 @@ class V8E(unittest.TestCase):
         """Switching V8E on draws nothing from the world's streams at build or in the first school week, and its
         own streams are seed + 7760 / 7761."""
         states = []
-        for on in (0, 1):
-            W.V8E = on
+        for on in ((), ("V8E",)):
+            value_stack(self, *on)
             w = W.build(3)
             states.append([w.rng.bit_generator.state, w.resp_rng.bit_generator.state])
             for _ in range(5):  # days 0-4: the first weekly update is on day 4
                 W.school_day(w)
             states[-1].append(w.rng.bit_generator.state)
         self.assertEqual(states[0], states[1])
-        W.V8E = 1
         w = W.build(3)
         self.assertTrue(np.array_equal(w.v8_u, np.random.default_rng(3 + 7761).normal(scale=w.v8_sdu, size=W.N_LEARNERS)))
         self.assertEqual(w.v8_ri.bit_generator.state, np.random.default_rng(3 + 7760).bit_generator.state)
 
     def test_support_share_by_construction(self):
-        W.V8E = 1
+        value_stack(self, "V8E")
         w = W.build(0)
         m = np.bincount(w.cls, weights=w.tsup) / np.bincount(w.cls)
         b = m[w.cls].var()
@@ -867,7 +887,7 @@ class V8E(unittest.TestCase):
             self.assertAlmostEqual(float(np.std(out)), 1.0, delta=0.02)  # 1% registered; ~.007 sampling SE here
 
     def test_ext_hits_decay(self):
-        W.EXT_TRANSIENT = 1
+        value_stack(self, "EXT_TRANSIENT")
         w = W.build(0)
         w.ext_out[0, W.MATHS] = 1000.0
         v = w.value[0, W.MATHS]
@@ -876,7 +896,7 @@ class V8E(unittest.TestCase):
         self.assertGreater(w.value[0, W.MATHS] - v, 299.0)
 
     def test_adolescence_refused(self):
-        W.V8E = 1
+        value_stack(self, "V8E")
         w = W.build(0)
         w.adol = True
         with self.assertRaises(ValueError):
@@ -884,7 +904,7 @@ class V8E(unittest.TestCase):
 
 
 class V8E2(unittest.TestCase):
-    """v8e2 (PREREGISTRATION, "v8e2: registration"): one switch, default off; own streams; RATE_V's value term gone;
+    """v8e2 (PREREGISTRATION, "v8e2: registration"): one switch, on by default (D0027); own streams; RATE_V's value term gone;
     weights per actual SD; test effort reads value only; registered ranges and grid steps (no constant at an edge)."""
     # registered ranges and steps: (low, high, step)
     RANGES = {"V8E2_LAM": (0.20, 0.80, 0.05), "V8E2_SIGMA": (0.50, 3.00, 0.25), "V8E2_TAU": (12, 72, 4),
@@ -899,8 +919,9 @@ class V8E2(unittest.TestCase):
     def tearDown(self):
         W.V8E2, W.V8E, W.SC_V7W, W.EXT_TRANSIENT = self.saved
 
-    def test_default_off_adds_no_draw_state(self):
-        self.assertEqual(W.V8E2, 0)
+    def test_default_on_and_off_adds_no_draw_state(self):
+        self.assertEqual(W.V8E2, 1)  # release base (D0027)
+        value_stack(self)
         w = W.build(0)
         for a in ("v8_I", "v8_u", "sc_rng"):
             self.assertFalse(hasattr(w, a), a)
@@ -916,8 +937,8 @@ class V8E2(unittest.TestCase):
     def test_streams(self):
         """V8E2 draws nothing from the world's streams at build; its own streams are seed + 7720 / 7760 / 7761."""
         states = []
-        for on in (0, 1):
-            W.V8E2 = on
+        for on in ((), ("V8E2",)):
+            value_stack(self, *on)
             w = W.build(3)
             states.append([w.rng.bit_generator.state, w.resp_rng.bit_generator.state])
         self.assertEqual(states[0], states[1])
@@ -959,8 +980,8 @@ class V8E2(unittest.TestCase):
 
     def test_value_update_split_support(self):
         """One weekly step equals the registered set point: SIG0 [w_B z(beta) + w_Pc z(P class) + w_Pu c z(P within)
-        + w_I c I]; nothing relaxes toward beta beyond w_B."""
-        W.V8E2 = 1
+        + w_I c I]; nothing relaxes toward beta beyond w_B. V8E2 without V8F, which replaces this update."""
+        value_stack(self, "V8E2")
         w = W.build(0)
         ri, ru = copy.deepcopy(w.v8_ri), copy.deepcopy(w.v8_ru)
         v0, I0, u0 = w.value.copy(), w.v8_I.copy(), w.v8_u.copy()
@@ -979,7 +1000,8 @@ class V8E2(unittest.TestCase):
 
     # Recorded in the calibration records: k_beta fits at 0 (v8e2; its term is absent under V8E4). w_B sat at its old bound
     # .30 (v8e4); from v8e5 its range is 0-.75 (K37) and it fits .40, interior.
-    AT_EDGE = {"V8E2_KB"}
+    # psi is 0 in the release base (D0027: .30 -> 0), the lower bound of its range.
+    AT_EDGE = {"V8E2_KB", "V8E2_PSI"}
 
     def test_no_constant_at_an_edge(self):
         """Lemma for the edge rule: every fitted V8E2 constant lies inside its registered range; those within one grid
@@ -1051,8 +1073,8 @@ class GuessNoRetrieval(unittest.TestCase):
         b = W.branch(w)
         a = W.branch(b)
         n0 = len(W.logs(a)["learner"]) if a.log else 0
-        for _ in range(3):
-            W.attempt(a, idx, 0, np.full(n, W.comp(0, 1)), np.full(n, -1), log=True)
+        for q in (1, 2, 1):  # alternating: under IL_D1 (on since D0063) only a choice that follows a different
+            W.attempt(a, idx, 0, np.full(n, W.comp(0, q)), np.full(n, -1), log=True)  # component trains discrimination
         lg = {k: v[n0:] for k, v in W.logs(a).items()}
         gamed = np.ones(n, bool)
         np.logical_and.at(gamed, lg["learner"].astype(int), lg["behav"] == 1)
@@ -1181,7 +1203,7 @@ class CopyNoRetrieval(unittest.TestCase):
 
 
 class V8E4(unittest.TestCase):
-    """v8e4 (PREREGISTRATION, "v8e4: registration"): one switch on V8E2, default off; effort and test effort read no
+    """v8e4 (PREREGISTRATION, "v8e4: registration"): one switch on V8E2, on by default (D0027); effort and test effort read no
     self-concept, pi or class incentive beyond their registered places; the identity term has no main effects; e_S 0 is
     the term's absence; the HARNESS_1101B keys have registered bands."""
 
@@ -1191,10 +1213,10 @@ class V8E4(unittest.TestCase):
     def tearDown(self):
         W.V8E2, W.V8E4, W.V8E4_ES = self.saved
 
-    def test_default_off_and_needs_v8e2(self):
-        self.assertEqual(W.V8E4, 0)
-        W.V8E2, W.V8E4 = 0, 1
-        with self.assertRaises(ValueError):
+    def test_default_on_and_needs_v8e2(self):
+        self.assertEqual(W.V8E4, 1)  # release base (D0027)
+        value_stack(self, "V8E4")
+        with self.assertRaisesRegex(ValueError, "V8E4 is built on"):
             W.build(0)
 
     def test_practice_effort_reads_no_self_concept(self):
@@ -1297,13 +1319,14 @@ class ValueUnits(unittest.TestCase):
     def tearDown(self):
         W.V8E2, W.VALUE_UNITS = self.saved
 
-    def test_default_off_is_raw(self):
-        self.assertEqual(W.VALUE_UNITS, 0)
+    def test_default_on_and_off_is_raw(self):
+        self.assertEqual(W.VALUE_UNITS, 1)  # release base (D0027)
+        value_stack(self, "V8E2")
         w = W.build(0)
         idx = np.arange(W.N_LEARNERS)
         w.value += np.random.default_rng(3).normal(size=w.value.shape)
         self.assertTrue(np.array_equal(W.value_units(w, idx, W.MATHS), w.value[:, W.MATHS]))
-        W.VALUE_UNITS = 1  # V8E2 off: still raw
+        value_stack(self, "VALUE_UNITS")  # V8E2 off: still raw
         self.assertTrue(np.array_equal(W.value_units(w, idx, [0, 1]), w.value[:, [0, 1]]))
 
     def test_on_rescales(self):
@@ -1325,7 +1348,7 @@ class ValueUnits(unittest.TestCase):
 
 
 class V8E5(unittest.TestCase):
-    """v8e5: default off; needs V8E2, V8E4 and VALUE_UNITS; with the self-concept weights 0 and the value weights at
+    """v8e5: on by default (D0027); needs V8E2, V8E4 and VALUE_UNITS; with the self-concept weights 0 and the value weights at
     V8E2_OPT / V8E2_QUIT it restates v8e4 exactly (a school day, same draws); quitting falls with either belief; the
     stats readouts equal v8e4's."""
 
@@ -1346,16 +1369,14 @@ class V8E5(unittest.TestCase):
         src = open(W.__file__).read()
         self.assertIn("V8E5_R0 * np.exp(V8E5_CPI * w.pi - V8E5_CPI ** 2 / 2 + opt_logit)", src)
 
-    def test_default_off_and_guard(self):
-        self.assertEqual(W.V8E5, 0)
-        W.V8E2 = W.V8E4 = W.V8E5 = 1
-        W.VALUE_UNITS = 0
-        with self.assertRaises(ValueError):
+    def test_default_on_and_guard(self):
+        self.assertEqual(W.V8E5, 1)  # release base (D0027)
+        value_stack(self, "V8E2", "V8E4", "V8E5")
+        with self.assertRaisesRegex(ValueError, "V8E5 is built on"):
             W.build(0)
 
     def _day(self, v8e5):
-        W.V8E2 = W.V8E4 = W.VALUE_UNITS = 1
-        W.V8E5 = v8e5
+        value_stack(self, "V8E2", "V8E4", "VALUE_UNITS", *(("V8E5",) if v8e5 else ()))  # no V8F: it needs V8E5
         w = W.build(0)
         w.day = W.SUMMER_AT
         W.school_day(w)
@@ -1433,7 +1454,7 @@ class V8E6Stats(unittest.TestCase):
 
 
 class V8F(unittest.TestCase):
-    """v8f (reviews/2026-11-01-v8f-r2-design-and-stub.md): default off; needs the stack; shares bounded; beta_sv = beta -
+    """v8f (reviews/2026-11-01-v8f-r2-design-and-stub.md): on by default (D0027); needs the stack; shares bounded; beta_sv = beta -
     beta_ach is self-concept's non-achievement part: with sigma 0 and no attribution hits it stays exactly 0, an
     attribution hit moves it (and beta_bar); the state is AR(1) with white innovations; a 12-week summer step runs once."""
     STACK = ("V8E2", "V8E4", "VALUE_UNITS", "V8E5", "V8F")
@@ -1450,14 +1471,14 @@ class V8F(unittest.TestCase):
             setattr(W, k, 1)
         W.N_LEARNERS = 300
 
-    def test_default_off_and_guards(self):
-        self.assertEqual(W.V8F, 0)
-        W.V8F = 1
-        with self.assertRaises(ValueError):
+    def test_default_on_and_guards(self):
+        self.assertEqual(W.V8F, 1)  # release base (D0027)
+        value_stack(self, "V8F")
+        with self.assertRaisesRegex(ValueError, "V8F is built on"):
             W.build(0)
         self._on()
         W.V8F_HS = 0.95
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "V8F shares exceed 1"):
             W.build(0)
 
     def test_shadow_isolates_non_achievement_part(self):
@@ -1513,11 +1534,11 @@ class V8FAF(unittest.TestCase):
 
     def test_default_and_guards(self):
         self.assertEqual(W.V8F_AF, 0)
-        W.V8F_AF = 1
-        with self.assertRaises(ValueError):
+        value_stack(self, "V8F_AF")  # V8F, on by default (D0027), off
+        with self.assertRaisesRegex(ValueError, "V8F_AF takes"):
             W.build(0)
         self._on(3)
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "V8F_AF takes"):
             W.build(0)
 
     def test_no_mode_draws(self):
@@ -1623,8 +1644,9 @@ C4E_BASE_EDITS = GAP_OBS_BASE_EDITS + (  # GAP_DROP_OBS reverted first, so the c
     u_y = w.rng.random(n)
     y = (u_y < p) & ~miserr
 """, """        miserr[trap] = fires(w, i, k, item[trap], frac)
-    y = (w.rng.random(n) < p) & ~miserr
-"""),
+    u_y = w.rng.random(n)
+    y = (u_y < p) & ~miserr
+"""),  # u_y keeps its name, the same draw: C4S_DIAG (on since D0064) reads it for the diagnostic outcome
     ("    pick = is_short & mc & w.item_trap[item] & ~(u_y < p) & ~fired & ~guess & bool(USE_ELIM)\n",
      "    pick = is_short & mc & w.item_trap[item] & ~y & ~miserr & ~guess & bool(USE_ELIM)\n"),
     ("""        miserr[pick] = w.rng.random(pick.sum()) < RSP.lure_pick(np.where(frag[pick], 0.0, fr))
@@ -2108,7 +2130,8 @@ class FragC4E(unittest.TestCase):
 # The base before PSTATE: its world.py hunks reverted (new text -> old). new_sitting, probe_u and the constant stay,
 # unread by the base's answers.
 PSTATE_BASE_EDITS = (
-    ("    w.seed, w.sitting = seed, 0  # PSTATE: U's key and the sitting token (new_sitting; copied by branch)\n", ""),
+    ("    w.seed, w.sitting = seed, 0  # PSTATE: U's key and the sitting token (new_sitting; copied by branch)\n",
+     "    w.seed = seed\n"),  # the seed stays: OCC_SD's own stream (on since D0026) is keyed on it
     ("    y = probe_u(w, idx, k) < p\n", "    y = w.rng.random(len(idx)) < p\n"),
     ("    right = probe_u(w, idx, k) < q\n", "    right = w.rng.random(len(idx)) < q\n"),
 )
@@ -2433,8 +2456,8 @@ class PState(unittest.TestCase):
 
 # The base before MISVAR: its world.py hunks reverted (new text -> old). mis_which and the constant stay, unread.
 MISVAR_BASE_EDITS = (
-    ("""                      + (("frag",) if FRAG else ()) + (("opt",) if MISVAR else ())})""",
-     """                      + (("frag",) if FRAG else ())})"""),
+    ("""                      + (("frag",) if FRAG else ()) + (("opt",) if MISVAR else ()) + (("quit",) if QUIT_LOG else ())})""",
+     """                      + (("frag",) if FRAG else ()) + (("quit",) if QUIT_LOG else ())})"""),
     ("""    mis_rng = np.random.default_rng([seed, 4545])  # c4m: made and drawn always, read only with MISVAR on
     w.mis_v, w.mis_v2 = mis_rng.random((n, K)), mis_rng.random((n, K))
 """, ""),
@@ -2571,7 +2594,7 @@ def misvar_check_pi1(M, fracs=(0.0, 0.5, 0.9)):
         assert np.array_equal(jj[kind == 1], M.mis_which(w, every, np.full(n, k), np.full(n, frac))[kind == 1])
         M.USE_ELIM = 1
         w.readout_u[:] = 1.0  # the fragment never fires: every misconception error is an elimination
-        lg = c4e_attempts(M, w, k, reps=3)
+        lg = c4e_attempts(M, w, k, reps=12)  # at frac .9 four in 100 answers are wrong since D0064 (ATT_ETA0)
         assert lg["miserr"].sum() > 100 and np.all(lg["opt"][lg["miserr"]] == 1), ("elimination", frac)
         kind, _, jj = M.answer_kind(w, every, M.MATHS, item, R.MC4, with_option=True)
         assert (kind == 1).sum() > 20 and np.all(jj[kind == 1] == 1), ("answer_kind elimination", frac)
@@ -2697,8 +2720,12 @@ class MisVar(unittest.TestCase):
         self.assertEqual((W.MISVAR, W.PSTATE, W.GUESS_NO_RETRIEVAL), (0, 1, 1))
         self.assertIn('**({"MISVAR": W.MISVAR} if W.MISVAR else {})', (HERE / "patterns.py").read_text())
         W.MISVAR = 1
-        with self.assertRaises(ValueError):  # MISVAR's C4S needs HARNESS_1101's thirds; raised before anything is read
-            self.P.v7d_end(None, None)
+        harness, self.P.HARNESS_1101 = self.P.HARNESS_1101, 0  # on by default since D0038
+        try:
+            with self.assertRaisesRegex(ValueError, "HARNESS_1101"):  # MISVAR's C4S needs its thirds; raised before
+                self.P.v7d_end(None, None)  # anything is read
+        finally:
+            self.P.HARNESS_1101 = harness
 
     def test_off_is_base(self):
         misvar_check_off(W)
@@ -3419,7 +3446,7 @@ class CouplingClosedForm(unittest.TestCase):
 class HelpSeekingClosedForm(unittest.TestCase):
     """C2 for `help-seeking-gaming` (mechanisms.yaml; V1 rung lift). judged is computed exactly:
     logit(judged) = m logit(p) + .5 (1 - m), m = .3 + .7 sigmoid(2 prior_z). The ask probability
-    min(1, HELP_PROP exp(GOAL_SCALE (HELP_MAP MAP - HELP_PAV PAV)) sigmoid(3 (.5 - judged))) with judged < .6, and the
+    min(1, HELP_PROP exp(GOAL_SCALE (HELP_MAP MAP - HELP_PAV PAV)) sigmoid(3 (.5 + ASK_DT - judged))) with judged < .6 + ASK_DT (D0064), and the
     gaming-onset logit GAME_BASE + disp + GOAL_SCALE (-GAME_VALUE v + GAME_FRUST frust - GAME_PRIOR prior_z +
     GAME_HARD (1 - p0)), are checked by a code-token match of their lines (both sit inside attempt's draws).
     GOAL_SCALE_HSG is row 222's rival scale, 1 by default. Spec only: no world behaviour is changed."""
@@ -3444,8 +3471,8 @@ class HelpSeekingClosedForm(unittest.TestCase):
         src = " ".join(code_tokens((HERE / "world.py").read_text()).split())  # line breaks inside brackets dropped
         self.assertIn("prop = HELP_PROP * np . exp ( GOAL_SCALE * GOAL_SCALE_HSG * ( HELP_MAP * g0 [ : , MAP ] - HELP_PAV * "
                       "g0 [ : , PAV ] ) )", src)
-        self.assertIn("ask = self_help & ( w . rng . random ( n ) < np . minimum ( 1 , prop / ( 1 + np . exp ( - 3 * ( 0.5 - ph ) "
-                      ") ) ) ) & ( ph < 0.6 )", src)
+        self.assertIn("ask = self_help & ( w . rng . random ( n ) < np . minimum ( 1 , prop / ( 1 + np . exp ( - 3 * ( 0.5 + ASK_DT "
+                      "- ph ) ) ) ) ) & ( ph < 0.6 + ASK_DT )", src)
         self.assertIn("start = w . rng . random ( n ) < 1 / ( 1 + np . exp ( - ( GAME_BASE + w . game_disp [ idx ] + GOAL_SCALE * "
                       "GOAL_SCALE_HSG * ( - GAME_VALUE * value_units ( w , idx , d ) + GAME_FRUST * frust - GAME_PRIOR * "
                       "prior_z ( w , idx , d ) + GAME_HARD * ( 1 - p0 ) ) ) ) )", src)
