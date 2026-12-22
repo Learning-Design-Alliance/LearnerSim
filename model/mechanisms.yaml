@@ -4104,6 +4104,15 @@ mechanisms:
         within-component cross-item and cross-framing consistency is high (the form predicts a high association within a
         shared fragment and framing-dependent answers within a component). Within-component consistency: Steinle & Stacey''s
         code stability (K43 MV6). No target yet'
+    - id: needs-some-knowledge
+      mechanism: 'a wrong idea needs some knowledge before it can pull: its option is chosen more often with level, then less
+        (Sadler 1998, Items 1 and 17: Grades 8 to 12 and older, astronomy)'
+      switch: MIS_RISE (0 at the base), with MIS_RISE_R0 and MIS_RISE_AT
+      discriminating_prediction: on trap items the share choosing the wrong idea's option rises and then falls with level; the
+        form only falls
+      falsification_signature: 'the share of all answers (not of wrong answers) that go to the wrong idea''s option, by level, on
+        items keyed to one idea, with enough learners below the peak: a share that is highest at the lowest level, its interval
+        excluding a rise, sinks this rival on those items. No target yet'
     - id: no-misconceptions
       mechanism: 'no fragments: trap errors are slips, guesses and elimination (the null)'
       discriminating_prediction: framing difference about 0 and an intuitive share near elimination's 1/3 + 2/3 x share of
