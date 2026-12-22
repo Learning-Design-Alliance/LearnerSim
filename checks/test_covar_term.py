@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""The COVAR-neighbourhood term, an option off by default (estimator.covar_map, covar_targets, covar_features,
-covar_design, fit_combiner; the term is on with covar_design(..., covar=True)).
+"""The COVAR-neighbourhood term, on by default since D0082 (estimator.covar_map, covar_targets, covar_features,
+covar_design, fit_combiner; the term is off with covar_design(..., covar=False)).
 
     python3 checks/test_covar_term.py          # exit 1 if any test fails
 
 The invariants stated with the option, as property tests (Hypothesis draws the world: units, items with one or two
 unit tags, learners with learner-contiguous answers over calendar days, the MAP / EVAL split, the answers):
 
-  OFF        COVAR_TERM is False; off, the design is [1, g, lq, lp, ls, logit P] bit for bit and reads no score: the
+  DEFAULT    COVAR_TERM is True and covar_design with no argument is covar=True, bit for bit; COVAR_TERM_EARLIER is
+             False
+  OFF        off (covar=COVAR_TERM_EARLIER, the default before D0082), the design is [1, g, lq, lp, ls, logit P] bit for bit and reads no score: the
              forecast is unchanged, bit for bit, whatever the score holds
   ZERO       a zero score adds nothing: with COVAR and ICOVAR zero, the term-on model's fitted log likelihood on held-out
              targets equals the term-off model's to 1e-6 per target, and the score's coefficients are 0 (the research
@@ -34,7 +36,7 @@ sys.path.insert(0, str(ROOT / "model"))
 import estimator as E  # noqa: E402
 
 SET = dict(max_examples=15, deadline=None, suppress_health_check=[HealthCheck.too_slow])
-TESTS = ["test_off", "test_zero", "test_noread", "test_maponly", "test_brute", "test_on", "test_guards"]
+TESTS = ["test_default", "test_off", "test_zero", "test_noread", "test_maponly", "test_brute", "test_on", "test_guards"]
 
 
 def world(seed, n_units=8, n_items=24, nu=60, min_co=3):
@@ -90,18 +92,29 @@ SEEDS = st.integers(0, 10 ** 6)
 
 @settings(**SET)
 @given(SEEDS)
+def test_default(seed):
+    w = world(seed)
+    _, _, rows, _, f = pipeline(w)
+    bl = base_logit(w, rows, seed)
+    assert E.COVAR_TERM is True and E.COVAR_TERM_EARLIER is False
+    X = E.covar_design(f, bl)
+    assert X.shape[1] == 8 and np.array_equal(X, E.covar_design(f, bl, covar=True))
+
+
+@settings(**SET)
+@given(SEEDS)
 def test_off(seed):
     w = world(seed)
     _, _, rows, _, f = pipeline(w)
     bl = base_logit(w, rows, seed)
-    assert E.COVAR_TERM is False
-    X = E.covar_design(f, bl)
+    off = E.COVAR_TERM_EARLIER
+    X = E.covar_design(f, bl, covar=off)
     want = np.column_stack([np.ones(len(rows)), f["g"], f["lq"], f["lp"], f["ls"], bl])
     assert X.shape == want.shape and np.array_equal(X, want)
     g = dict(f)
     g["COVAR"] = np.random.default_rng(seed).normal(size=len(rows)).astype(np.float32)
     g["ICOVAR"] = np.ones(len(rows), np.int8)
-    X2 = E.covar_design(g, bl)
+    X2 = E.covar_design(g, bl, covar=off)
     assert np.array_equal(X, X2)
     y = w["y"][rows]
     assert np.array_equal(E.combiner_forecast(X, E.fit_combiner(X, y)), E.combiner_forecast(X2, E.fit_combiner(X2, y)))
@@ -118,7 +131,7 @@ def test_zero(seed):
     f["ICOVAR"] = np.zeros(len(rows), np.int8)
     y = w["y"][rows]
     tr = np.random.default_rng(seed + 1).random(len(rows)) < .5
-    Xo, Xn = E.covar_design(f, bl), E.covar_design(f, bl, covar=True)
+    Xo, Xn = E.covar_design(f, bl, covar=False), E.covar_design(f, bl, covar=True)
     bo, bn = E.fit_combiner(Xo[tr], y[tr]), E.fit_combiner(Xn[tr], y[tr])
     assert np.all(bn[-2:] == 0.0)
     lo, ln = E.combiner_ll(Xo[~tr], bo, y[~tr]), E.combiner_ll(Xn[~tr], bn, y[~tr])
@@ -199,7 +212,7 @@ def test_on(seed):
     bl = base_logit(w, rows, seed)
     X = E.covar_design(f, bl, covar=True)
     assert X.shape[1] == 8
-    assert np.array_equal(X[:, :6], E.covar_design(f, bl))
+    assert np.array_equal(X[:, :6], E.covar_design(f, bl, covar=False))
     assert np.array_equal(X[:, 6], f["COVAR"].astype(float)) and np.array_equal(X[:, 7], f["ICOVAR"].astype(float))
 
 
