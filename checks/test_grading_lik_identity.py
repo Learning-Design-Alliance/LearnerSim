@@ -1,19 +1,17 @@
 """Row 427's switches at their defaults are byte-identical to the code before them.
 
   E3     e3_core.step at the defaults (GRADE_LIK "off"), and after set_grading_lik() with no arguments, gives the same
-         bytes as the pre-build e3_core.step (git show of the commit before the one that added GRADE_LIK; HEAD until it
-         is first committed) on 200,000 random rows, both steps, binary answers, and fractional answers on the
+         bytes as e3_core.step without the switches (they are older than this repository, so the reference is the current
+         file with their steps undone: checks/without_switch.py) on 200,000 random rows, both steps, binary answers, and fractional answers on the
          moment-matching step.
-  OBS    grading.grade (the anchored mode, row 424) gives the same bytes as the pre-build grading.grade for the binary,
+  OBS    grading.grade (the anchored mode, row 424) gives the same bytes as grading.grade without row 427's branches for the binary,
          categorical and partial schemes on the same stream; grade_log at SCHEME "off" is the identity and draws nothing.
 Sanity legs: the binary likelihood's quadrature step with no noise gives the posterior mean of a brute-force grid
 (6,001 points) within 1e-3 on 300 rows (today's closed-form step approximates the same posterior and is not the
 reference: it clips in the tails); row 424's weight and a scheme likelihood cannot both be set; unknown schemes raise.
     python3 checks/test_grading_lik_identity.py
 """
-import importlib.util
 import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -26,23 +24,8 @@ sys.path.insert(0, str(MODEL))
 os.chdir(MODEL)
 import e3_core as G  # noqa: E402
 import grading  # noqa: E402
-
-
-def load_pre(path, token, name):
-    add = subprocess.check_output(["git", "log", "-S", token, "--format=%H", "--", f"model/{path}"],
-                                  cwd=ROOT, text=True).split()
-    ref = f"{add[-1]}~1" if add else "HEAD"
-    src = subprocess.check_output(["git", "show", f"{ref}:model/{path}"], cwd=ROOT, text=True)
-    assert token not in src, f"the pre-build {path} already has {token}"
-    tmp = MODEL / f"_{name}_tmp.py"
-    tmp.write_text(src)
-    try:
-        spec = importlib.util.spec_from_file_location(name, tmp)
-        m = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(m)
-    finally:
-        tmp.unlink()
-    return m
+sys.path.insert(0, str(ROOT / "checks"))
+from without_switch import without  # noqa: E402
 
 
 def inputs(seed=0, n=200_000, frac=False):
@@ -62,8 +45,7 @@ def same(x, y):
 
 
 def main():
-    pre = load_pre("e3_core.py", 'GRADE_LIK = "off"', "e3_core_pre427")
-    gpre = load_pre("grading.py", 'GRADE_MODEL = "anchored"', "grading_pre427")
+    pre, gpre = without("grading_lik"), without("grading_lik_obs")
     fails = []
     for adf in (True, False):
         X = inputs(1)
@@ -85,7 +67,7 @@ def main():
         a = grading.grade(y, np.random.default_rng(9), eta=eta, scheme=scheme)[0]
         b = gpre.grade(y, np.random.default_rng(9), eta=eta, scheme=scheme)[0]
         if a.tobytes() != b.tobytes():
-            fails.append(f"OBS anchored grade differs from pre-build ({scheme})")
+            fails.append(f"OBS anchored grade differs from the code without the switches ({scheme})")
     for mod in (grading, gpre):
         mod.GRADER_REL, mod.ASSESS_REL = 1.0, 1.0
     log = {"correct": np.array([1, 0, 1], bool)}

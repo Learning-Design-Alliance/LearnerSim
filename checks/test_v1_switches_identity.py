@@ -1,17 +1,15 @@
 """The V1 default-off switches (D0036 carry-over: COND_LEVEL, CARRY_KAPPA, CARRY_TAU; D0037 attendance: ABSENT_DAYS)
 are byte-identical to the code before them at their defaults.
 
-Loads the pre-build world.py (git show of the commit before the one that added the switches, as another module) and the
-current world.py at the defaults; on world.py's defaults (the release base) and on the release base's full override,
+The switches are older than this repository, so the reference is the current world.py with their steps undone
+(checks/without_switch.py), loaded as another module; on world.py's defaults (the release base) and on the release base's full override,
 builds a world, runs 50 school days (two lesson days), then a targeted lesson, and compares every array of the world
 and the main stream's state byte for byte (so a stray draw, which would shift a stream, shows). Sanity legs show each
 switch on changes the output and that a bad ABSENT_DAYS raises ValueError. The whole-run comparison (patterns.py on
 both codes, every statistic) is recorded in D0036.
     python3 checks/test_v1_switches_identity.py
 """
-import importlib.util
 import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -25,26 +23,10 @@ for p in (MODEL / "lab", MODEL / "emulator", MODEL / "evaluator", MODEL):
 os.chdir(MODEL)
 import world as W  # noqa: E402
 import release_base  # noqa: E402
+sys.path.insert(0, str(ROOT / "checks"))
+from without_switch import without  # noqa: E402
 
 SWITCHES = {"COND_LEVEL": 0.0, "CARRY_KAPPA": 0.0, "CARRY_TAU": 360.0, "ABSENT_DAYS": 0}
-
-
-def load_pre():
-    add = subprocess.check_output(["git", "log", "-S", "ABSENT_DAYS = 0", "--format=%H", "--", "model/world.py"],
-                                  cwd=ROOT, text=True).split()
-    ref = f"{add[-1]}~1" if add else "HEAD"  # HEAD: before the switches are first committed
-    src = subprocess.check_output(["git", "show", f"{ref}:model/world.py"], cwd=ROOT, text=True)
-    assert "ABSENT_DAYS" not in src and "CARRY_KAPPA" not in src
-    tmp = MODEL / "_world_pre_tmp.py"
-    tmp.write_text(src)
-    try:
-        spec = importlib.util.spec_from_file_location("world_pre", tmp)
-        m = importlib.util.module_from_spec(spec)
-        sys.modules["world_pre"] = m
-        spec.loader.exec_module(m)
-    finally:
-        tmp.unlink()
-    return m
 
 
 def configure(M, rel):
@@ -70,15 +52,15 @@ def run(M, seed=0, n=200, days=50, shift_at=None):
 
 
 def main():
-    pre = load_pre()
+    pre = without("v1")
     for k, v in SWITCHES.items():
         assert getattr(W, k) == v, f"{k} is not at its off value"
     for rel in (False, True):
         configure(pre, rel)
         configure(W, rel)
         ref = run(pre)
-        assert run(W) == ref, f"defaults differ from the pre-build code ({'release override' if rel else 'world defaults'})"
-        assert run(pre, seed=1) == run(W, seed=1), "defaults differ from the pre-build code (seed 1)"
+        assert run(W) == ref, f"defaults differ from the code without the switches ({'release override' if rel else 'world defaults'})"
+        assert run(pre, seed=1) == run(W, seed=1), "defaults differ from the code without the switches (seed 1)"
     for name, val in (("COND_LEVEL", -1.0), ("ABSENT_DAYS", 10)):
         setattr(W, name, val)
         try:
@@ -106,7 +88,7 @@ def main():
         finally:
             W.ABSENT_DAYS = 0
     print("V1 SWITCHES IDENTITY: PASS (COND_LEVEL, CARRY_KAPPA, CARRY_TAU and ABSENT_DAYS at their defaults = "
-          "pre-build bytes, arrays and stream state, world defaults and the release override, seeds 0 and 1; "
+          "the code without them, arrays and stream state, world defaults and the release override, seeds 0 and 1; "
           "COND_LEVEL and ABSENT_DAYS on differ; CARRY_KAPPA changes nothing under steady conditions and differs after a "
           "change; a bad ABSENT_DAYS raises)")
 
