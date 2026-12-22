@@ -11146,13 +11146,35 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.5
+    low: 0.05
     high: 2
     scale: log
-    kind: judgement
-    basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
-      counterpart. Default half-to-double on a log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    kind: analogue
+    centre: 0.5
+    basis: 'One weak analogue. Bennett-Pierre et al. 2024: 150 children aged 7 and 8 failed a hard puzzle, chose between two explanations
+      twice, then said whether they would work on it again. Going back was likelier after "not enough time" than after "not good
+      enough at puzzles" (phi .17, 95% CI .01 to .32), but not after "did not work hard enough" than after "was not good at that puzzle"
+      (phi -.04, CI -.20 to .12). The paper prints no share for each answer; with shares from .2 to .8 the log-odds are .69 to
+      1.50 and -.26 to -.16. Together they include zero, so the low end is set to .05; the centre is judgement.'
+    sources:
+    - citation: Bennett-Pierre, G., Chernuta, T., Altamimi, R., & Gunderson, E. A. (2024). Effects of praise and "easy" feedback on
+        children's persistence and self-evaluations. Journal of Experimental Child Psychology, 247, 106032. https://doi.org/10.1016/j.jecp.2024.106032
+      doi: 10.1016/j.jecp.2024.106032
+      locator: 'Table 4 (author manuscript p. 28); the items, pp. 17-18'
+      read_level: PARTIAL
+    verdict: 'WIDENS (bottom): [0.05, 2] against the judgement range [0.5, 2]; the value 1 is inside. The child was stopped by the experimenter
+      and then asked, so this is a choice to go back, not a stop. It cannot lower the high end.'
+    replaces:
+      low: 0.5
+      high: 2
+      scale: log
+      kind: judgement
+    rival_ranges:
+    - low: 0.5
+      high: 2
+      scale: log
+      reason: The judgement range. It is the one to use if a choice to go back is not taken as evidence about stopping.
+    value_outside: false
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6b: attribution and persistence (set before any v6b run)); not
@@ -11181,12 +11203,44 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.25
+    low: 0.05
     high: 1.0
     scale: log
-    kind: judgement
-    basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
-      counterpart. Default half-to-double on a log scale.'
+    kind: analogue
+    centre: 0.3
+    basis: 'Two school-age studies of time on puzzles learners could leave, against a self-report scale of persistence and effort, a facet
+      of conscientiousness. Ventura & Shute 2013, grades 8 and 9, seven impossible items: r .10 (n 70) and .09 (n 84), pooled .095,
+      95% CI -.07 to .25. Porter et al. 2020, Study 1, grades 6 to 8, four hard puzzles: r .34 (n 210), CI .21 to .45. With a constant
+      chance of stopping after each failure and other learner differences of SD .3 to .65 on its log-odds, those correlations need a
+      weight per SD of .10 to .14 and .44 to .65. The low end is set to .05, where one SD moves the odds by 5%, because the first
+      interval reaches zero; the centre is judgement. The high end is not lowered: the upper limit of the second study is .81 or none,
+      depending on how time is scaled.'
+    sources:
+    - citation: Ventura, M., & Shute, V. (2013). The validity of a game-based assessment of persistence. Computers in Human Behavior,
+        29(6), 2568-2572. https://doi.org/10.1016/j.chb.2013.06.033
+      doi: 10.1016/j.chb.2013.06.033
+      locator: 'Tables 2 and 3 (p. 2571); the task, p. 2570'
+      read_level: PARTIAL
+    - citation: Porter, T., Catalan Molina, D., Blackwell, L., Roberts, S., Quirk, A., Duckworth, A. L., & Trzesniewski, K. (2020).
+        Measuring mastery behaviours at scale. The Persistence, Effort, Resilience, and Challenge-Seeking (PERC) Task. Journal of
+        Learning Analytics, 7(1), 5-18. https://doi.org/10.18608/jla.2020.71.2
+      doi: 10.18608/jla.2020.71.2
+      locator: 'Table 1 (p. 11); the task, p. 9; the items, p. 10'
+      read_level: PARTIAL
+    verdict: 'WIDENS (bottom): [0.05, 1] against the judgement range [0.25, 1]; the value .5 is inside. In 94 undergraduates, a full
+      conscientiousness scale went the other way with tries at an unsolvable puzzle, r -.14, CI -.34 to .06 (Elliott 2022, thesis,
+      Table 1).'
+    replaces:
+      low: 0.25
+      high: 1.0
+      scale: log
+      kind: judgement
+    rival_ranges:
+    - low: 0.25
+      high: 1.0
+      scale: log
+      reason: The judgement range. It leaves out the size the first study gives.
+    value_outside: false
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6b: attribution and persistence (set before any v6b run)); not
@@ -11221,7 +11275,8 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    search: 'Searched 3 and 22 Dec 2026: no source read. Sideridis & Kaplan 2011 (doi 10.1080/00220973.2010.539634) timed 96 college students
+      on unsolvable puzzles by goal group; no open copy was found.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6b: attribution and persistence (set before any v6b run)); not
@@ -11256,6 +11311,8 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). It needs the time, tries or chance of stopping after an
+      error, by class error climate. The school studies found relate climate to self-reported reactions to errors only.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6b: attribution and persistence (set before any v6b run)); not
