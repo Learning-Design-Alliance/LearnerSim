@@ -148,6 +148,20 @@ def raters_needed(scores):
     return float(4 * ms_e / var_p)
 
 
+def wicked_pooled(finals, seed):
+    """NWi_wicked_pooled: raters needed for G >= .8, over 50 ten-rater panels on each (landscape, final solutions) pair, as the
+    ratio of the summed components. NaN when learners' scores do not differ beyond the raters' error."""
+    prng = np.random.default_rng(seed + 6499)
+    se_, vp_ = 0.0, 0.0
+    for land_, X_ in finals:
+        v_ = values(land_, X_)
+        for _ in range(50):
+            rt_ = prng.dirichlet(np.full(3, RATER_ALPHA), size=10)
+            e_, p_ = rater_components(v_ @ rt_.T + prng.normal(scale=RATER_SD, size=(len(X_), 10)))
+            se_, vp_ = se_ + e_, vp_ + p_
+    return float(4 * se_ / vp_) if vp_ > 1e-12 else float("nan")
+
+
 def run(w, seed):
     rng = np.random.default_rng(seed + 6400)
     st = learner_state(w, seed)
@@ -171,15 +185,7 @@ def run(w, seed):
     # D0039: the same quantity pooled over all four wicked landscapes already searched and 50 ten-rater panels each,
     # as the ratio of summed components, on its own stream so no other key moves. NWi_wicked reads one landscape and
     # one panel, which set most of its run-to-run variance (untrusted-emulator investigation, 1 Dec 2026).
-    prng = np.random.default_rng(seed + 6499)
-    se_, vp_ = 0.0, 0.0
-    for land_, X_ in finals_all:
-        v_ = values(land_, X_)
-        for _ in range(50):
-            rt_ = prng.dirichlet(np.full(3, RATER_ALPHA), size=10)
-            e_, p_ = rater_components(v_ @ rt_.T + prng.normal(scale=RATER_SD, size=(len(X_), 10)))
-            se_, vp_ = se_ + e_, vp_ + p_
-    out["NWi_wicked_pooled"] = float(4 * se_ / vp_) if vp_ > 1e-12 else float("nan")
+    out["NWi_wicked_pooled"] = wicked_pooled(finals_all, seed)
     land1 = landscape(rng, 1, 0)
     X1, _, _, _ = search(st, land1, rng)
     sc1 = values(land1, X1) @ np.ones((1, 10)) + rng.normal(scale=RATER_SD, size=(len(X1), 10))

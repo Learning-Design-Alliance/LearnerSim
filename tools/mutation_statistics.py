@@ -13,7 +13,7 @@ branch test counts when a counted statement sits under it). On those statements 
   extreme     min and max swapped
   negation    a ~ or not dropped
   subject     mathematics read as science, or verbal as history
-Six inputs per fault (the plain and the edge one, and four seeds), stopping at the first that fails. A fault no test
+Twelve inputs per fault (the plain and the edge one, and ten seeds), stopping at the first that fails. A fault no test
 catches is an equivalent change (a different way to write the same value) or a gap in the tests, and a person says which:
 READ below records it, and a new one fails. The names printed are of the source's functions, lines and kinds of fault, never a value.
 """
@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import importlib
 import os
 import signal
 import sys
@@ -48,8 +49,23 @@ READ = {
                             "draw; the guard when nobody ended early gives 0 either way"),
     "m1_m2_discussion": (2, "stream; other: the wrong-to-right count"),
     "m3_central": (3, "stream; other: the pairs arm's counts"),
+    "ae_week_stats": (1, "shift, in the partial slope"),
+    "stats": (1, "each pair of subjects read from the other side of a symmetric matrix"),
+    "g2_time_share": (1, "a total time of 0 gives 0 / 0, which is undefined either way"),
+    "m4_nominations": (1, "the width of an empty table"),
+    "mf_gap_stats": (6, "three ways to number learner and component pairs, each still one number a pair or for an empty log; "
+                        "three values for the first row, which has no attempt before it"),
+    "n1_low_mean": (2, "stream"),
+    "ps_or": (6, "four ways to number the strata, each still one number a stratum; two guards that act on a stratum of one "
+                 "error, which adds 0 either way"),
+    "ps_prep": (4, "two ways to number the items, each still one number an item; two values that stand before the first row"),
+    "wicked_pooled": (4, "stream; the raters' error added or taken away, which is the same error; two at the 1e-12 below which the "
+                         "learner variance is called none"),
+    "stamina_stats": (1, "shift: the places are centred, so a learner's mean cancels"),
 }
 INPUTS = [(0, 0.0, False), (1, 10.0, True), (2, 3.0, False), (3, 1.0, True), (4, 7.0, False), (5, 0.5, True)]
+# a case picks its edge by its seed, so these reach the edges the six above do not (the first covered rows need none)
+INPUTS += [(s, 2.0, True) for s in (6, 7, 8, 9, 12, 15)]
 SWAP = {ast.Add: ast.Sub, ast.Sub: ast.Add, ast.Mult: ast.Div, ast.Div: ast.Mult, ast.Pow: ast.Mult}
 EDGE = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq}
 TURN = {ast.Lt: ast.Gt, ast.LtE: ast.GtE, ast.Gt: ast.Lt, ast.GtE: ast.LtE}
@@ -85,6 +101,10 @@ def key_values(s, keys):
         t, v = s.targets[0], s.value
         pairs = zip(t.elts, v.elts) if isinstance(t, ast.Tuple) and isinstance(v, ast.Tuple) else [(t, v)]
         out += [b for a, b in pairs if isinstance(a, ast.Subscript) and isinstance(a.slice, ast.Constant) and a.slice.value in keys]
+    if isinstance(s, ast.Expr) and isinstance(s.value, ast.Call) and isinstance(s.value.func, ast.Attribute):   # out[key].append(x)
+        a = s.value.func.value
+        if isinstance(a, ast.Subscript) and isinstance(a.slice, ast.Constant) and a.slice.value in keys:
+            out += s.value.args
     return out
 
 
@@ -169,11 +189,16 @@ class _Drop(ast.NodeTransformer):
         return n.operand if getattr(n, "_drop", False) else n
 
 
+def where(f):
+    """(file, function) of a covered function: patterns.py's by its name, another file's as file:function."""
+    return tuple(f.split(":")) if ":" in f else ("patterns.py", f)
+
+
 def plan():
     """[(case, file, function, index)] for every fault, over distinct nodes."""
     out = []
     for case, (_, fns, keys) in T.CASES.items():
-        for file, fn in [("patterns.py", f) for f in fns] or [(T.INLINE[keys[0]], None)]:
+        for file, fn in [where(f) for f in fns] or [(T.INLINE[keys[0]], None)]:
             out += [(case, file, fn, i) for i in range(len(sites(case, file, fn)[1]))]
     return out
 
@@ -184,9 +209,6 @@ def sites(case, file, fn):
     tree = ast.parse((T.MODEL / file).read_text())
     if fn is None:
         nodes = [n for k in T.CASES[case][2][:1] for n in T.inline_nodes(k, tree)]
-        if case == "re4":   # RE1 and RE2 share the loop: only what RE4_* reads
-            nodes = [s for n in nodes for s in (n.body if isinstance(n, ast.For) else [n])
-                     if not any(isinstance(x, ast.Constant) and x.value in ("RE1", "RE2") for x in ast.walk(s))]
     else:
         nodes = sliced(next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == fn), keys)
     seen, out = set(), []
@@ -213,7 +235,7 @@ def one(job):
     line = x.lineno
     f(x)
     tree = ast.fix_missing_locations(_Drop().visit(tree))
-    P = T.P
+    P = importlib.import_module(file[:-3])
     signal.signal(signal.SIGALRM, _alarm)
     old = getattr(P, fn) if fn else None
     caught = None
