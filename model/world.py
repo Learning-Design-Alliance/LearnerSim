@@ -356,6 +356,7 @@ import os
 from dataclasses import dataclass, field
 
 import numpy as np
+from scipy.special import ndtr, ndtri
 
 import response as RSP
 
@@ -856,6 +857,13 @@ SKIP_BASE, SKIP_WA, SKIP_PAV, SKIP_MAP = -5.36, 0.8, 0.53, 0.5
 SKIP_FORM, SKIP_K = 1, 2.0
 HARV_BASE, HARV_WA, HARV_PAP, HARV_MAP = -6.0, 1.0, 0.6, 0.8
 HELP_MAP, HELP_PAV = 0.4, 0.5
+# A stable difference between learners in how readily they ask for help (default 0 = off, bit-identical): the SD of a
+# learner's log chance of asking, before the cap at 1. The average chance is held on every attempt, so the switch spreads
+# asking and does not raise it; the score is kept for the run and independent of need, goals and level. Two sizes, both
+# derived here from published tables: 1.75, Carlson, Genin, Rau & Scheines 2013 (doi:10.1184/r1/6492731; Table 1, 290
+# pupils in grades 4-5, hints per problem: quintile cuts .06, .19, .5, 1.31, less the spread of errors); .8, Huet et al.
+# 2011 (doi:10.1016/j.chb.2010.09.003; Table 2, 49 undergraduates, need not taken out). Both include counting noise.
+HELP_DISP_SD = 0.0
 # v5c
 GAME_DISP_SD, HARV_DISP_SD = 1.2, 1.5
 N_FRIENDS, PEER_SHARE, TEACHER_KNOWS, EXPLAIN_GAIN, MIS_PASS = 4, 0.4, 0.5, 0.3, 0.10
@@ -2516,6 +2524,37 @@ def who_knows(w: World, idx, k, to_peer, L):
     return out
 
 
+def help_mean(a, s):
+    """The mean over a standard normal z of min(1, exp(a + s z)), s > 0."""
+    return np.exp(np.minimum(a + s * s / 2, 700.0)) * ndtr(-a / s - s) + ndtr(a / s)
+
+
+def help_spread(p, s, z):
+    """The chance of asking for a learner at z when the chance without spread is p: min(1, exp(a + s z)), a set by bisection so
+    that its mean over z is p. 0 stays 0 and 1 stays 1."""
+    p = np.minimum(np.asarray(p, float), 1.0)
+    out = np.where(p >= 1, 1.0, 0.0)
+    m = (p > 0) & (p < 1)
+    if m.any():
+        lp = np.log(p[m])
+        lo, hi = lp - s * s / 2 - 1e-9, lp + 40.0 * s + 1.0
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            up = help_mean(mid, s) < p[m]
+            lo, hi = np.where(up, mid, lo), np.where(up, hi, mid)
+        out[m] = np.exp(np.minimum(0.0, (lo + hi) / 2 + s * np.broadcast_to(z, p.shape)[m]))
+    return out
+
+
+def help_disp(w: World, idx, p):
+    """HELP_DISP_SD: the chance of asking with each learner's own readiness in it. The scores are the cohort's normal
+    quantiles, dealt at random once from the world's own stream [seed, 8337]; the main stream is untouched."""
+    if getattr(w, "_hd_z", None) is None:
+        n = len(w.cls)
+        w._hd_z = ndtri((np.random.default_rng([int(w.seed), 8337]).permutation(n) + 0.5) / n)
+    return help_spread(p, HELP_DISP_SD, w._hd_z[idx])
+
+
 def _explain_draw(w: World, best, d, elig, g_best, s):
     """(row 222): which eligible friends (automated, not passing) explain. EXPLAIN_PROB 0: the goal gate at scale
     s mixed with the constant rate; 1: the rate lowered by performance-approach (s EXPLAIN_PAP_W per cohort SD), no
@@ -3363,6 +3402,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         prop = HELP_PROP * np.exp(GOAL_SCALE * GOAL_SCALE_HSG * (HELP_MAP * g0[:, MAP] - HELP_PAV * g0[:, PAV]))
         if not hints:  # row 8: nobody asks (as HELP_PROP 0); the ask and peer draws are still made
             prop = np.zeros_like(prop)
+        if HELP_DISP_SD:  # prop is reset so that the chance in the next line is each learner's own
+            need = 1 + np.exp(-3 * (0.5 + ASK_DT - ph))
+            prop = help_disp(w, idx, prop / need) * need
         ask = self_help & (w.rng.random(n) < np.minimum(1, prop / (1 + np.exp(-3 * (0.5 + ASK_DT - ph))))) & (ph < 0.6 + ASK_DT)
         to_peer = ask & is_short & (w.rng.random(n) < PEER_SHARE)
         support[ask & ~to_peer] = HINT

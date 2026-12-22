@@ -130,6 +130,9 @@ functions:
   _goal_derange: goals-behaviour
   goal_shock: goals-behaviour
   _explain_draw: peer-help-networks
+  help_mean: help-seeking-gaming
+  help_spread: help-seeking-gaming
+  help_disp: help-seeking-gaming
   _who_pick: peer-help-networks
   who_knows: peer-help-networks
   _explain_record: infra:harness
@@ -2029,6 +2032,13 @@ constants:
     owner: help-seeking-gaming
     read_in:
     - attempt
+  HELP_DISP_SD:
+    owner: help-seeking-gaming
+    reason: 'a stable difference between learners in how readily they ask for help (off): the SD of the log chance of asking,
+      the average held; not fitted, no band; byte-identical off (checks/test_help_disp.py)'
+    read_in:
+    - attempt
+    - help_disp (dead)
   GAME_DISP_SD:
     owner: help-seeking-gaming
     read_in:

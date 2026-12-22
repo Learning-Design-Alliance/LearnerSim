@@ -1025,6 +1025,13 @@
    "from": "7ead906596e9b6d10da23043267e61efa7990154891af091e70cfbe85adca338",
    "to": "4e37e14fde6b2ff368965564b9800f7913521fb8428d5aebb5e0f7bd64c4395d",
    "reason": "Peer help from outside the friend list, a branch behind WHO_KNOWS, 0 by default: every peer request goes to a friend as before, every line the spec covers runs as before and the outputs are byte-identical (checks/test_who_knows.py OFF, against the pre-switch world.py). On, only who is asked changes; the spec does not cover the choice of helper"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "4e37e14fde6b2ff368965564b9800f7913521fb8428d5aebb5e0f7bd64c4395d",
+   "to": "5088676e0459da241bbae0b86c25e8cc416ff45951b9e0fa0290fc4edadc2f4e",
+   "reason": "A stable difference between learners in how readily they ask for help, a branch behind HELP_DISP_SD, 0 by default: the line that decides asking is unchanged, every line the spec covers runs as before and the outputs are byte-identical (checks/test_help_disp.py OFF, against the pre-switch world.py). On, only who asks changes; the spec does not cover the chance of asking"
   }
  ]
 }
