@@ -3915,8 +3915,7 @@ mechanisms:
         row provisional), null DISC_G 0 -.024'
     title: Discrimination between neighbouring components
     status: adopted
-    claim: When an item does not announce its component, the learner may pick a similar neighbour and answer wrong; discrimination
-      grows when the choice is made (v6a).
+    claim: When an item does not announce its component, the learner may pick a similar neighbour and answer wrong; discrimination grows when that choice follows an attempt on a different component the same day (v6a; juxtaposition, D0063).
     current_form: attempt world.py 1573-1588, 1639-1645; test_score 2391-2399
     rivals:
     - id: spacing-only
@@ -3950,8 +3949,7 @@ mechanisms:
         about -.01 (power .56 at 10 points); Patel, Liu & Koedinger 2016 Exp. 2 asymmetric (K49 DI7)'
       repo_evidence: 'weak, for: extras/confusion-errors/README.md (ds1190)'
     certainty:
-      equation: P(confuse) = 1 - (1 - sim_l sigmoid(-disc_l)) (1 - sim_r sigmoid(-disc_r)); disc += DISC_G (1 + DISC_ERR confused)
-        (world.py 1578-1588)
+      equation: P(confuse) = 1 - (1 - sim_l sigmoid(D1_C0 - disc_l)) (1 - sim_r sigmoid(D1_C0 - disc_r)), sim ~ U(0, D1_SIM_MAX); disc += D1_G (1 + DISC_ERR confused) on an uncued choice whose previous attempt that day was on a different component, 0 on any other (IL_D1 1, the release base since D0063, with D1_C0 0, D1_SIM_MAX 1 and D1_G .092). At IL_D1 0, the 1.0 form, there is no D1_C0, sim ~ U(0, SIM_MAX) and disc += DISC_G (1 + DISC_ERR confused) on every uncued choice
       sources:
       - term: discriminative contrast
         source: Taylor & Rohrer 2010; Rohrer 2012; Rohrer et al. 2014; Brunmair & Richter 2019 (manuscript) (K49)
@@ -4024,8 +4022,7 @@ mechanisms:
         level: harness
         rival: chess/typing session vs Grade 7 maths (FLAGS.yaml)
       next_step:
-        action: 'checks.py closed-form cases: P(confuse) for a planted pair (sim, disc), disc growth by DISC_G (1 + DISC_ERR)
-          on an uncued confused choice, no growth when cued or in test_score'
+        action: 'checks.py closed-form cases: P(confuse) for a planted pair (sim, disc), disc growth by D1_G (1 + DISC_ERR) on an uncued confused choice that follows a different component the same day, no growth when cued, in a blocked run or in test_score'
         rung_it_reaches: C2
         horizon: now
         needs_people: none
