@@ -1,5 +1,7 @@
 # D0083 The COVAR-neighbourhood term is on by default in the cold-unit combiner
 
+This default is replaced by [D0084](D0084-within-day-form-term.md) (form within a day on, the COVAR term off).
+
 Recorded 22 Dec 2026. Made by an agent, under the programme's rule for an agent's own pull request and the
 maintainer's standing rule that a candidate which passes the adoption rule is adopted without a further decision. A
 minor change under VERSIONING.md: a default of the state estimator's cold-unit combiner changes, not the simulated

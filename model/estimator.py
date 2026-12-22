@@ -1543,14 +1543,16 @@ def fit_loadings(at: Att, m: Model, tau: float, graph=None, prior=None, passes=K
     return b, lo, summ
 
 
-# ---------------------------------------------------------------- the COVAR-neighbourhood term (on by default, D0083)
+# ---------------------------------------------------------------- the cold-unit combiner: form within a day (on by default, D0084)
+# and the COVAR-neighbourhood term (off by default again, D0084; on under D0083)
 # A learner's first answer on a unit they have never met (a cold unit) is forecast better when the forecast also reads
 # how the learner did on the units that co-vary with it across learners. A research study (the transfer battery, a
 # pre-registered development reading on XES3G5M's training learners) found that the COVAR hop-1
 # neighbourhood adds to g's terms and to E3 with K16's loadings and the LLM graph prior together: +.00040 [+.00029,
 # +.00052] nats per cold-unit target over 200 family-matched derangements, no worse in either pre-declared stratum.
 # Its registered decision was this term, off by default. D0083 turned the default on, after pre-registered development
-# readings over the present default (NEST on, K16 off) on two public corpora.
+# readings over the present default (NEST on, K16 off) on two public corpora. D0084 turned it off again: beside form
+# within a day it passed on one of the two and could not be read on the other.
 #   The map (covar_map): the co-variation view on the MAP learners' answers only. Per (learner, unit) the
 #       learner's score logit((S + .5) / (N + 1)), centred on the learner's mean over the units met; the correlation of
 #       two units' centred scores over the learners who met both (unset below COVAR_MIN_CO of them); each unit's
@@ -1560,13 +1562,21 @@ def fit_loadings(at: Att, m: Model, tau: float, graph=None, prior=None, passes=K
 #       X_A = sum_A res / (N_A + COVAR_KAPPA) - g; COVAR the mean X_A over units met at hop 1 from B, and ICOVAR its
 #       indicator (0 and 0 when none). Alongside, g's terms: g, the item's MAP logit lq, log(1 + earlier answers) lp and
 #       log(1 + earlier answers that day) ls.
+#   Form within a day (covar_features, D0084): how the learner has just been doing, on a day they have already
+#       answered on. FORM20 the mean residual of their last FORM_WINDOW answers, sum res / (n + COVAR_KAPPA); FORMU the
+#       deviation X_A on the unit A answered just before (the mean over its units when that answer had several). Both are
+#       0 on the first answer of a calendar day (ls = 0): carried over a night, form made that answer's forecast worse.
 #   The forecast (covar_design, fit_combiner): a logistic model [1, g, lq, lp, ls, logit P] with P the estimator's
-#       one-step forecast (E3, with K16's loadings and the graph prior when set), plus [COVAR, ICOVAR] when the term
-#       is on (covar=True), ridge 1e-4, fitted on the caller's training targets.
-# Off (covar=False, the default before D0083) the design is [1, g, lq, lp, ls, logit P] and its forecast is unchanged; no
-# other function reads any of this, so the default moves no run_filter forecast and no claim (checks/test_covar_term.py). Arithmetic as the research code's, float32 where it
+#       one-step forecast (E3, with K16's loadings and the graph prior when set), plus [COVAR, ICOVAR] when that term
+#       is on (covar=True), plus [FORM20, FORMU] when form is on (form=True), ridge 1e-4, fitted on the caller's training
+#       targets.
+# With both off the design is [1, g, lq, lp, ls, logit P]. No other function reads any of this, so the defaults move no
+# run_filter forecast and no claim (checks/test_covar_term.py). Arithmetic as the research code's, float32 where it
 # keeps per-unit sums, so a readout on its inputs reproduces its numbers.
-COVAR_TERM = True       # the term's default: on (D0083)
+COVAR_TERM = False      # the COVAR term's default: off (D0084); on under D0083
+FORM_TERM = True        # form within a day: on (D0084)
+COMBINER_D0083 = {"covar": True, "form": False}   # covar_design(..., **COMBINER_D0083) is D0083's default, byte for byte
+FORM_WINDOW = 20        # answers in FORM20
 COVAR_TERM_EARLIER = False   # the default before D0083: covar_design(..., covar=COVAR_TERM_EARLIER), byte for byte
 COVAR_KNN = 5           # neighbours per unit in the map
 COVAR_MIN_CO = 30       # learners who met both units, for an estimable pair
@@ -1695,9 +1705,10 @@ def covar_targets(U: np.ndarray, RU: np.ndarray, eval_learner: np.ndarray,
 def covar_features(U: np.ndarray, RU: np.ndarray, Q: np.ndarray, D: np.ndarray, y: np.ndarray, il: np.ndarray,
                    rows: np.ndarray, units: np.ndarray, hops: np.ndarray, hop: int = 1,
                    kappa: float = COVAR_KAPPA) -> dict:
-    """g's terms and the COVAR score at each target (rows, sorted, each with its unit B in units), from the learner's
-    answers strictly before the row. D: each row's calendar day (for ls). Returns {"g", "lq", "lp", "ls", "COVAR",
-    "ICOVAR"} (COVAR float32, ICOVAR int8). Neither the target row's answer nor any later row's is read."""
+    """g's terms, the COVAR score and form within a day at each target (rows, sorted, each with its unit B in units), from
+    the learner's answers strictly before the row. D: each row's calendar day (for ls, and for the day's first answer, where
+    form is 0). Returns {"g", "lq", "lp", "ls", "COVAR", "ICOVAR", "FORM20", "FORMU"} (COVAR float32, ICOVAR int8).
+    Neither the target row's answer nor any later row's is read."""
     rows = np.asarray(rows, np.int64)
     units = np.asarray(units, np.int64)
     if len(rows) and np.any(np.diff(rows) < 0):
@@ -1713,7 +1724,7 @@ def covar_features(U: np.ndarray, RU: np.ndarray, Q: np.ndarray, D: np.ndarray, 
     same = rows - day_start[np.searchsorted(day_start, rows, side="right") - 1]
     nT = len(rows)
     out = {"g": np.zeros(nT), "lq": il[Q[rows]], "lp": np.log1p(pos), "ls": np.log1p(same),
-           "COVAR": np.zeros(nT, np.float32), "ICOVAR": np.zeros(nT, np.int8)}
+           "COVAR": np.zeros(nT, np.float32), "ICOVAR": np.zeros(nT, np.int8), "FORM20": np.zeros(nT), "FORMU": np.zeros(nT)}
     bounds = np.r_[0, np.flatnonzero(np.diff(lrn)) + 1, nT]
     for p0, p1 in zip(bounds[:-1], bounds[1:]):
         if p0 == p1:
@@ -1742,6 +1753,15 @@ def covar_features(U: np.ndarray, RU: np.ndarray, Q: np.ndarray, D: np.ndarray, 
         out["g"][p0:p1] = g
         out["COVAR"][p0:p1] = np.where(cnt > 0, (Xa * msk).sum(1) / np.maximum(cnt, 1), 0)
         out["ICOVAR"][p0:p1] = cnt > 0
+        on = np.flatnonzero(same[p0:p1] > 0)   # targets with an earlier answer the same day: form counts only there
+        if len(on):
+            q, c0 = rel[on], np.r_[0.0, cr]
+            w = np.minimum(q, FORM_WINDOW)
+            out["FORM20"][p0 + on] = (c0[q] - c0[q - w]) / (w + kappa)
+            last = rn[q - 1]                    # the units of the answer just before
+            ok = last >= 0
+            x = np.where(ok, Xa[on[:, None], np.maximum(last, 0)], 0.0)
+            out["FORMU"][p0 + on] = x.sum(1) / np.maximum(ok.sum(1), 1)
     return out
 
 
@@ -1751,14 +1771,17 @@ def covar_logit(P: np.ndarray) -> np.ndarray:
     return np.log(P / (1 - P))
 
 
-def covar_design(feat: dict, base_logit=None, covar: bool = COVAR_TERM) -> np.ndarray:
-    """The forecast's design: [1, g, lq, lp, ls], then the estimator's forecast logit when given, then [COVAR, ICOVAR]
-    when the term is on (the default, D0083). Off, the score is not read."""
+def covar_design(feat: dict, base_logit=None, covar: bool = COVAR_TERM, form: bool = FORM_TERM) -> np.ndarray:
+    """The forecast's design: [1, g, lq, lp, ls], then the estimator's forecast logit when given, then [COVAR, ICOVAR] when
+    the COVAR term is on (off by default), then [FORM20, FORMU] when form is on (the default, D0084). A term that is off is
+    not read."""
     cols = [np.ones(len(feat["g"])), feat["g"], feat["lq"], feat["lp"], feat["ls"]]
     if base_logit is not None:
         cols.append(np.asarray(base_logit, float))
     if covar:
         cols += [feat["COVAR"].astype(float), feat["ICOVAR"].astype(float)]
+    if form:
+        cols += [np.asarray(feat["FORM20"], float), np.asarray(feat["FORMU"], float)]
     return np.column_stack(cols)
 
 
