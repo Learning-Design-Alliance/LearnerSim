@@ -20,6 +20,10 @@ only (`propext`, `Classical.choice`, `Quot.sound`; no `sorry`, no added axiom).
 
 CI runs both on every push and pull request that touches `formal/` (`.github/workflows/formal.yml`).
 
+The same project builds `LearnerSimBridge` and the `memory-bridge` executable: the memory kernels as executable Lean
+(`Float`), printed from the same source as the Python `model/memory_kernels.py` and checked against it on the same
+inputs (`formal/bridge/README.md`; `checks/test_memory_kernels.py`).
+
 **Provenance.** The three audit files (`LearnerModelStress`, `MasteryDomainJointAudit`, `ClaimQuantile`) and the
 replay fixtures were drafted with OpenAI's ChatGPT. Claude Code ported them to this project (module layout, a
 Mathlib-free statement of `ClaimQuantile`, the axiom audit), reran the fixtures against this repository's public

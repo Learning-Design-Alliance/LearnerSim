@@ -357,6 +357,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
+import memory_kernels as MK  # the memory kernels, generated from formal/bridge/memory_spec.py
 import response as RSP
 
 # ---- parameters (v0, set before any run) ----
@@ -2344,6 +2345,9 @@ def space(w: World, i, k, cal, y, g=None):
         ii, kk, ok = i[new], k[new], y[new]
         if SPACE_RULE == "v7f":
             w.half[ii, kk] = np.minimum(HALF_MAX, w.half[ii, kk] * (1 + SP_G * (1 - np.exp(-gap[new] / SP_T))))
+        elif SPACE_RULE == "v7h" and not M1S and not (M1F and g is not None):
+            w.half[ii, kk] = np.minimum(HALF_MAX, w.half[ii, kk] * MK.space_mult(w.half[ii, kk], gap[new], ok, SP_G2,
+                                                                                 SP_FAIL))
         elif SPACE_RULE == "v7h":
             R = 1 / (1 + gap[new] / w.half[ii, kk])
             sat = (w.half[ii, kk] / KC_HALF) ** -MS_S if M1S else 1.0
@@ -2547,21 +2551,20 @@ def decay_to(w: World, cal: int):
             w.theta = w.theta - (w.r30_lab - kept)
             w.r30_lab = kept
         factor = dur_kept(t_now, w.half) / dur_kept(t_prev, w.half) if DUR_FORM else \
-            (1 + t_prev / w.half) / (1 + t_now / w.half)
+            MK.factor(t_prev, t_now, w.half)
         if R30_FLOOR_GAIN:
             floor = w.theta0 + FLOOR_FRAC * np.maximum(w.peak - w.theta0, 0)
         else:
-            floor = np.maximum(w.theta0, FLOOR_FRAC * w.peak)
+            floor = MK.floor_of(w.theta0, w.peak, FLOOR_FRAC)
         if G9_DL and getattr(w, 'dl_n', None) is not None:
             floor = np.maximum(floor, _g9_dl_floor(w))  # G9_DL: the component decay stops at the permanent level too
         above = used & (w.theta > floor)
         if G9 and G9_GFIX and getattr(w, 'g9_G', None) is not None:
             w.g9_G = np.where(above, w.g9_G * factor, w.g9_G)  # G9_GFIX: the labile part decays once (D0060)
-        w.theta = np.where(above, floor + (w.theta - floor) * factor, w.theta)
-    hf = FAM_HALF_X * w.half
-    factor_f = (1 + t_prev / hf) / (1 + t_now / hf)
-    floor_f = min(FLOOR_FRAC * ROLE_FLOOR_FAM, 1.0) * w.fam_peak
-    w.fam = np.where(used & (w.fam > floor_f), floor_f + (w.fam - floor_f) * factor_f, w.fam)
+        w.theta = np.where(above, MK.toward(floor, w.theta, factor), w.theta)
+    factor_f = MK.factor(t_prev, t_now, FAM_HALF_X * w.half)
+    floor_f = MK.fam_floor(FLOOR_FRAC, ROLE_FLOOR_FAM, w.fam_peak)
+    w.fam = np.where(used & (w.fam > floor_f), MK.toward(floor_f, w.fam, factor_f), w.fam)
     w.decay_cal = cal
 
 
@@ -4953,11 +4956,8 @@ def _g9_tick(w: World, i, cal):
 
 def _g9_set_ret(w: World, i, k, new):
     """Move ret to new, moving theta by G x the change (a rise is capped at the limit; a fall stops at theta0)."""
-    d = w.g9_G[i, k] * (new - w.g9_ret[i, k])
-    th = w.theta[i, k]
     lo = w.theta0[i, k] if not G9_DL else np.maximum(w.theta0[i, k], _g9_dl_floor(w, i, k))
-    w.theta[i, k] = np.where(d >= 0, th + np.minimum(d, np.maximum(w.limit()[i, k] - th, 0)),
-                             np.maximum(th + d, np.minimum(th, lo)))
+    w.theta[i, k] = MK.set_ret_theta(w.theta[i, k], lo, w.limit()[i, k], w.g9_G[i, k], w.g9_ret[i, k], new)
     w.g9_ret[i, k] = new
 
 
@@ -4981,7 +4981,7 @@ def _g9_add(w: World, i, k, dg):
         _g9_init(w)
         i, k = i[up], k[up]
         share = 1.0 - G9_TT_RHO if G9_TT == 2 else 1.0  # G9_TT 2: the durable share never enters the labile trace
-        w.g9_G[i, k] += share * dg[up] / np.maximum(w.g9_ret[i, k], 1e-6)
+        w.g9_G[i, k] = MK.g9_add(w.g9_G[i, k], share * dg[up], w.g9_ret[i, k], 1e-6)
         if G9_DL:
             w.dl_top[i, k] = np.maximum(w.dl_top[i, k], w.theta[i, k])
         if G9_CONS == 3:
@@ -5208,25 +5208,34 @@ def _g9_m1_init(w):
 
 
 def _g9_m1_ret(w, i, k, cal):
-    return np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(w.g9_S[i, k], 1e-9))
+    return MK.ret(cal, w.g9_tev[i, k], w.g9_S[i, k], 1e-9)
 
 
 def _g9_m1_event(w, i, k, kind, R, cal):
     kind = np.broadcast_to(np.asarray(kind), (len(i),))
     seen, S = w.g9_seen[i, k], w.g9_S[i, k]
+    succ = kind == 1
+    if G9_M1_FB > 0:
+        _g9_m1_event_fb(w, i, k, kind, cal, seen, S, succ)
+    else:
+        w.g9_S[i, k] = MK.new_s(S, w.g9_tev[i, k], cal, seen, w.g9_succ[i, k], succ, 1e-9, G9_T1, G9_M1_S1, G9_M1_M,
+                                G9_R102_AS)
+    w.g9_succ[i, k] = w.g9_succ[i, k] | succ
+    w.g9_seen[i, k] = True
+    w.g9_tev[i, k] = cal
+    return np.ones(len(i))
+
+
+def _g9_m1_event_fb(w, i, k, kind, cal, seen, S, succ):
+    """`_g9_m1_event`'s stability under G9_M1_FB > 0 (a failure followed by the answer gains as a retrieval)."""
     Rt = np.where(seen, np.exp(-np.maximum(cal - w.g9_tev[i, k], 0) / np.maximum(S, 1e-9)), 0.0)
     sinc = 1 + (G9_M1_M - 1) * (1 - Rt) / (1 - np.exp(-1.0))
-    succ = kind == 1
     first = succ & ~w.g9_succ[i, k]
     study = np.where(seen, S, G9_T1) + G9_T1 * G9_R102_AS * (1 - Rt)
     if G9_M1_FB > 0:
         fb = np.where(seen, S, G9_T1) * (1 + (G9_M1_FB - 1) * (1 - Rt) / (1 - np.exp(-1.0)))
         study = np.where(kind == 0, fb, study)
     w.g9_S[i, k] = np.where(first, np.maximum(S, G9_M1_S1), np.where(succ, S * sinc, study))
-    w.g9_succ[i, k] = w.g9_succ[i, k] | succ
-    w.g9_seen[i, k] = True
-    w.g9_tev[i, k] = cal
-    return np.ones(len(i))
 
 
 _G9_FORMS[5] = {'init': _g9_m1_init, 'ret': _g9_m1_ret, 'event': _g9_m1_event}
