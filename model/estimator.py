@@ -297,27 +297,32 @@ def _d_by_freq(d, mc, at, eta, rd, cm, dm, cc, dc, n_min, calls):
     return d
 
 
-# ---------------------------------------------------------------- E3's calibration defaults (D0077)
-# calibrate's item rule and K16 loading fit by default (from the research study e3-pool-k16's reading, 17 Dec 2026: a
-# pre-registered development reading on XES3G5M's training learners): stage 3 pools every item toward its component
-# centre by empirical Bayes (item_pool ("eb", 1), the sparse-item-pooling rule, e3_core.fit_items_filter), and K16's
-# loadings are then fitted at TAU .15 with each item's b refitted jointly with them on every item with 30+ calibration
-# rows, b's prior centred on the pooled b (fit_loadings on the pooled stage 3; items under 30 rows keep their pooled
-# (a, b) and N1). On XES3G5M with the LLM graph prior at w .75 this beat the earlier default items by +.00312 nats per
-# EVAL answer (+.00240 pooling, +.00072 K16 on the pooled items); the e3-k16-bfix reading kept the joint b refit over
-# loadings-only K16 (+.00020). The graph prior stays the caller's input (graph=None by default).
-# The earlier calibration, which every result stored before this change used, stays reachable: item_pool="centre" (or
-# None) and loadings_tau=None, collected in E3_EARLIER. Where an option is not built (a grading likelihood skips stage
-# 3, so neither applies; K16 is not built with the gap term or item variances), the default resolves to off and
-# m.meta["calibrate_defaults"] says so; an explicit request there still raises (checks/test_e3_pool_k16p.py).
+# ---------------------------------------------------------------- E3's calibration defaults (D0077, D0078)
+# calibrate's item rule by default (from the research study e3-pool-k16's reading, 17 Dec 2026: a pre-registered
+# development reading on XES3G5M's training learners): stage 3 pools every item toward its component centre by empirical
+# Bayes (item_pool ("eb", 1), the sparse-item-pooling rule, e3_core.fit_items_filter). On XES3G5M with the LLM graph
+# prior at w .75 this beat the earlier default items by +.00240 nats per EVAL answer, and a replication on a second
+# corpus read pooling better overall again.
+# K16's loading fit is off by default (D0078). D0077 also made K16 at TAU .15, with each item's b refitted jointly with
+# the loadings on the pooled items (K16P), a default; the research programme's replication on two more corpora did not
+# support it (on one it read worse overall than pooling alone, on the other its floor failed and the reading was
+# withdrawn), so it is an option again: loadings_tau=E3_K16P_TAU, or E3_POOL_K16P for D0077's whole calibration, which
+# gives D0077's fit bit for bit. The graph prior stays the caller's input (graph=None by default).
+# The earlier calibration, which every result stored before D0077 used, stays reachable: item_pool="centre" (or None)
+# and loadings_tau=None, collected in E3_EARLIER. Where an option is not built (a grading likelihood skips stage 3), the
+# default resolves to off and m.meta["calibrate_defaults"] says so; an explicit request there still raises
+# (checks/test_e3_pool_k16p.py).
 E3_ITEM_POOL = ("eb", 1)        # calibrate(item_pool="default")
-E3_LOADINGS_TAU = 0.15          # calibrate(loadings_tau="default")
-E3_EARLIER = {"item_pool": "centre", "loadings_tau": None}   # the calibration before D0077; stored results use it
+E3_LOADINGS_TAU = None          # calibrate(loadings_tau="default"): K16 off (D0078)
+E3_K16P_TAU = 0.15              # K16's TAU in D0077's calibration (K16P), an option: loadings_tau=E3_K16P_TAU
+E3_EARLIER = {"item_pool": "centre", "loadings_tau": None, "nest": None}   # the calibration before D0077; stored results
+E3_POOL_K16P = {"item_pool": E3_ITEM_POOL, "loadings_tau": E3_K16P_TAU, "nest": None}   # D0077's defaults (pooling, K16P)
+E3_BEFORE_NEST = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": None}   # D0078's calibration (no NEST, D0080)
 
 
 def e3_defaults(item_pool, loadings_tau, lik=False, gap_term=None, item_unc=None) -> tuple:
-    """Resolve calibrate's item_pool and loadings_tau: "default" to E3_ITEM_POOL / E3_LOADINGS_TAU where built (off
-    otherwise), "centre" to None (the earlier rule). Returns (item_pool, loadings_tau, notes); notes lists each default
+    """Resolve calibrate's item_pool and loadings_tau: "default" to E3_ITEM_POOL / E3_LOADINGS_TAU (None, K16 off:
+    D0078) where built (off otherwise), "centre" to None (the earlier rule). Returns (item_pool, loadings_tau, notes); notes lists each default
     resolved to off, with why."""
     notes = []
     if isinstance(item_pool, str):
@@ -337,7 +342,7 @@ def e3_defaults(item_pool, loadings_tau, lik=False, gap_term=None, item_unc=None
         why = ("a grading likelihood" if lik else "the gap term" if gap_term is not None
                else "item variances (item_unc)" if item_unc is not None else None)
         loadings_tau = None if why else E3_LOADINGS_TAU
-        if why:
+        if why and E3_LOADINGS_TAU is not None:     # no note while the default is off itself (D0078)
             notes.append(f"loadings_tau off: K16 is not built with {why}")
     return item_pool, loadings_tau, notes
 
@@ -345,14 +350,16 @@ def e3_defaults(item_pool, loadings_tau, lik=False, gap_term=None, item_unc=None
 def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=print, refit_passes=2,
               decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
               item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
-              gap_refit_ftol=None, graph=None, loadings_tau="default", units=None) -> Model:
+              gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, stage2="cells", cycles=1,
+              mml_workers=1, nest="default", nest_select=None) -> Model:
     """Fit items, the population prior and the rivals' parameters on the calibration cohort's answers. item_comp: the
     short items' component tag (-1 for a composite). The filter refit uses the same filter (decay_read) the claims
     will; E3 runs on its own engine ("own"). E1 and E2 use single-component answers.
-    The defaults (D0077; "E3's calibration defaults" above): item_pool "default" is E3_ITEM_POOL,
-    ("eb", 1), and loadings_tau "default" is E3_LOADINGS_TAU, .15, so calibrate fits K16's loadings with b refitted
-    on the pooled items. **E3_EARLIER (item_pool="centre", loadings_tau=None) is the calibration every result stored
-    before that change used, byte for byte.** A default not built with the other options resolves to off (e3_defaults;
+    The defaults (D0077, D0078; "E3's calibration defaults" above): item_pool "default" is E3_ITEM_POOL, ("eb", 1),
+    and loadings_tau "default" is E3_LOADINGS_TAU, None: K16 is off. D0077's K16P (K16 at TAU .15 with b refitted on
+    the pooled items) is loadings_tau=E3_K16P_TAU, and E3_POOL_K16P is D0077's whole calibration, bit for bit.
+    **E3_EARLIER (item_pool="centre", loadings_tau=None) is the calibration every result stored before D0077 used,
+    byte for byte.** A default not built with the other options resolves to off (e3_defaults;
     m.meta["calibrate_defaults"] records it).
     item_pool: "centre" (or None; the earlier default) sets an item with < 30 rows to its component centre in the
     stage-3 refit; ("eb", s) pools every item toward the centre by empirical Bayes instead (e3_core.fit_items_filter;
@@ -371,15 +378,91 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     gap_refit_ftol (g2: 1e-10) refits a gap pass that stopped ABNORMAL from its own start at that ftol (fit_gap).
     Two options, both off by default (None; off, calibrate is unchanged and m.meta gains neither key):
     graph ({"B": (K, R), "w"}, graph_prior) stores the graph prior in m.meta["graph"], so run_filter runs at rank
-    1 + R (stages 1-3 are E3's, as the research study calibrated them); loadings_tau (the default, .15, the adopted
-    XES3G5M estimator's since the e3-k16-port study's TAU extension; .25 before it; None for no K16) adds K16's loading
-    fit after stage 3 (fit_loadings, under the graph prior if set): b is refitted with the loadings, b's prior centred
-    on stage 3's b (the pooled b under item_pool), m.meta["loadings"] holds them and m.meta["loadings_fit"] the fit's
-    summary. Neither is built with a grading likelihood, the gap term or item variances.
+    1 + R (stages 1-3 are E3's, as the research study calibrated them); loadings_tau (default None, no K16 (D0078);
+    E3_K16P_TAU .15 is the XES3G5M estimator's since the e3-k16-port study's TAU extension, .25 before it) adds K16's
+    loading fit after stage 3 (fit_loadings, under the graph prior if set): b is refitted with the loadings, b's prior
+    centred on stage 3's b (the pooled b under item_pool), m.meta["loadings"] holds them and m.meta["loadings_fit"] the
+    fit's summary. Neither is built with a grading likelihood, the gap term or item variances.
     units (option, off by default: None leaves calibrate unchanged): E3's unit level in the flat form (unit_level's
     dict). The answers are re-tagged with their items' units (units_obs) and every stage runs at unit grain: item_comp
     and K are replaced by the units' (units_item_comp, units["K"]); m.meta["unit_level"] records the units. Filter the
-    model on units_obs(ob, units) and read modules with module_posterior."""
+    model on units_obs(ob, units) and read modules with module_posterior.
+    stage2 and cycles (an option, off by default: stage2="cells", cycles=1 is calibrate unchanged, byte for byte, and
+    m.meta gains no key): stage2="mml" fits the population prior by marginal maximum likelihood with the items held,
+    E3's bifactor state integrated by adaptive Gauss-Hermite quadrature (e3_mml.prior_mml, started from the default
+    stage 2's prior), in place of the default stage 2's linearised cells. cycles=2 then runs one more cycle: the whole
+    calibration again with stage 1's items, beta and asymptotes replaced by the first cycle's stage-3 items, beta and
+    asymptotes (theta re-estimated at them, e3_mml.theta_at), the MML prior refitted at those items, and stage 3 run
+    again from them. m.meta["stage2"] records the rule, the cycles and each MML fit's iterations. mml_workers > 1 runs
+    the MML E-step in forked processes (same result). Supported with the plain stages, item_pool, graph and units;
+    not with a grading likelihood, mc_floor, d_freq_n, first_encounter, gap_term, item_unc or loadings_tau.
+    When to use it: on a corpus whose structure is close to E3's stated model (few items per component, many repeated
+    answers per learner and component), where the option recovers its own generator's general and local shares on
+    data drawn from E3's model with the corpus's exposure, it is a per-corpus calibration worth trying. It is not
+    recommended where that recovery check fails (for example, many sparse items per component, where the bias enters
+    through stage 1's items, which the option holds): check recovery on the corpus first. It is not a default.
+    nest (D0080; "E3's nested learner level by default" below): "default" turns NEST on for the calibrated model, at
+    the variances select_nest chooses on nest_select (an Att of selection learners, kept apart from the calibration
+    learners) when one is given, else at NEST_DEFAULT; m.meta["nest"] holds them and m.meta["nest_default"] how they
+    were set. The calibration itself is unchanged: NEST is set on the finished model, so items, prior and every other
+    field equal calibrate(nest=None)'s bit for bit. nest=None (in E3_EARLIER, E3_POOL_K16P and E3_BEFORE_NEST) is the
+    calibration before D0080 byte for byte; nest={"su2", "sd2"} sets the variances by hand. Where NEST is not built (the
+    graph prior, K16 loadings, item variances) or was not read (a grading likelihood, the gap term), "default" resolves
+    to off and m.meta["calibrate_defaults"] says so; an explicit request there raises."""
+    ns, ns_notes = e3_nest_default(nest, nest_select, lik=GS.GRADE_LIK != "off", gap_term=gap_term, item_unc=item_unc,
+                                   graph=graph, loadings_tau=loadings_tau)
+    m = _calibrate_cycles(ob, item_comp, item_mc, K, log=log, refit_passes=refit_passes, decay_read=decay_read,
+                          engine=engine, first_encounter=first_encounter, mc_floor=mc_floor, ref_cr_only=ref_cr_only,
+                          item_pool=item_pool, item_unc=item_unc, gap_term=gap_term, d_freq_n=d_freq_n,
+                          gap_dose_free=gap_dose_free, gap_refit_ftol=gap_refit_ftol, graph=graph,
+                          loadings_tau=loadings_tau, units=units, stage2=stage2, cycles=cycles,
+                          mml_workers=mml_workers)
+    return _apply_nest(m, ns, ns_notes, nest_select, log)
+
+
+def _calibrate_cycles(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=print, refit_passes=2,
+                      decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
+                      item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
+                      gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, stage2="cells", cycles=1,
+                      mml_workers=1) -> Model:
+    """calibrate before D0080 (its body unchanged): the stages, with the MML cycles where asked."""
+    if stage2 != "cells" or cycles != 1:
+        if stage2 != "mml" or cycles not in (1, 2):
+            raise ValueError(f"stage2 {stage2!r}, cycles {cycles!r}: 'cells' with cycles 1, or 'mml' with cycles 1 "
+                             f"or 2")
+        lik = GS.GRADE_LIK != "off"
+        k16 = loadings_tau is not None and not (loadings_tau == "default" and E3_LOADINGS_TAU is None)
+        if (lik or mc_floor is not None or d_freq_n is not None or first_encounter or gap_term is not None
+                or item_unc is not None or k16):
+            raise ValueError("stage2='mml' is supported with the plain stages, item_pool, graph and units only (no "
+                             "grading likelihood, mc_floor, d_freq_n, first_encounter, gap_term, item_unc or "
+                             "loadings_tau)")
+        kw = dict(log=log, refit_passes=refit_passes, decay_read=decay_read, engine=engine, ref_cr_only=ref_cr_only,
+                  item_pool=item_pool, graph=graph, loadings_tau=loadings_tau, units=units)
+        fits = []
+        m = _calibrate(ob, item_comp, item_mc, K, _mml=(mml_workers, fits), _final=cycles == 1, **kw)
+        for cyc in range(cycles - 1):
+            start = (m.a, m.b, float(m.beta), (m.meta["mc_c"], m.meta["mc_d"]), (m.meta["cr_c"], m.meta["cr_d"]))
+            m = _calibrate(ob, item_comp, item_mc, K, _mml=(mml_workers, fits), _start=start,
+                           _final=cyc == cycles - 2, **kw)
+        m.meta["stage2"] = {"rule": "mml", "cycles": int(cycles), "fits": fits}
+        return m
+    return _calibrate(ob, item_comp, item_mc, K, log=log, refit_passes=refit_passes, decay_read=decay_read,
+                      engine=engine, first_encounter=first_encounter, mc_floor=mc_floor, ref_cr_only=ref_cr_only,
+                      item_pool=item_pool, item_unc=item_unc, gap_term=gap_term, d_freq_n=d_freq_n,
+                      gap_dose_free=gap_dose_free, gap_refit_ftol=gap_refit_ftol, graph=graph,
+                      loadings_tau=loadings_tau, units=units)
+
+
+def _calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=print, refit_passes=2,
+               decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
+               item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
+               gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, _mml=None, _start=None,
+               _final=True) -> Model:
+    """calibrate's body (one cycle). _mml (workers, list of fit records): stage 2 by e3_mml.prior_mml; _start (a, b,
+    beta, (mc_c, mc_d), (cr_c, cr_d)): a further cycle, stage 1 and the asymptote profile replaced by these; _final
+    False skips the BKT and Elo fits (an intermediate cycle's model is discarded). At their defaults this is
+    calibrate's body before the option, unchanged."""
     if units is not None:
         ob, item_comp, K = units_obs(ob, units), units_item_comp(units), int(units["K"])
     if GS.GRADE_FLOOR or GS.GRADE_EPS0 or GS.GRADE_EPS1 or GS.GRADE_VAR or GS.GRADE_CEIL != 1.0:
@@ -407,7 +490,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     # Under a grading likelihood the asymptotes stay at their registered starts: the graded schemes do not use them,
     # and profiling them on flipped binary grades would absorb the flip channel the likelihood already carries.
     cm, dm, cc, dc = 0.20, 0.99, 0.0, 0.99   # the registered starts, kept under a grading likelihood
-    for rd in range(0 if lik else 2):
+    for rd in range(0 if (lik or _start is not None) else 2):
         a, b, th, beta = GS.static_items(at, c, d, group, I, rounds=4, log=lambda *_: None)
         eta = a[at.i] * (th[at.l] + beta * at.x - b[at.i])
         rows_mc = mc[at.i]
@@ -418,6 +501,11 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
         if d_freq_n is not None:
             d = _d_by_freq(d, mc, at, eta, rd, cm, dm, cc, dc, d_freq_n, d_freq_calls)
         log(f"  calibration round {rd + 1}: MC c {cm:.2f} d {dm:.2f}; CR c {cc:.2f} d {dc:.2f}; beta {beta:.3f}")
+    if _start is not None:      # a further cycle (stage2 "mml", cycles 2): the previous cycle's asymptotes
+        (cm, dm), (cc, dc) = _start[3], _start[4]
+        c = np.where(mc, cm, cc)
+        d = np.where(mc, dm, dc)
+        log(f"  cycle from fitted items: MC c {cm:.2f} d {dm:.2f}; CR c {cc:.2f} d {dc:.2f}; beta {_start[2]:.3f}")
     rho = None
     if mc_floor is not None:
         # format-specific MC term (traces/estimator_recovery.md C.4a): c_MC,k = c0 + (1 - c0) rho_k, c0 a published
@@ -442,7 +530,12 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
         c = np.where(mc & (item_comp >= 0), mc_floor + (1 - mc_floor) * rho[np.maximum(item_comp, 0)], c)
         log(f"  MC term: floor {mc_floor}, recognition offset per component median {np.median(rho[rho > 0]) if (rho > 0).any() else 0:.2f}"
             f" (range {rho.min():.2f}-{rho.max():.2f})")
-    a, b, th, beta = GS.static_items(at, c, d, group, I, rounds=4, log=lambda *_: None)
+    if _start is None:
+        a, b, th, beta = GS.static_items(at, c, d, group, I, rounds=4, log=lambda *_: None)
+    else:                       # the previous cycle's items, theta re-estimated at them
+        import e3_mml
+        a, b, beta = _start[0].copy(), _start[1].copy(), float(_start[2])
+        th = e3_mml.theta_at(at, a, b, c, d, beta)
     if first_encounter:
         # the population prior at first encounter: cells from each (learner, component)'s first `first_encounter`
         # answers only (every slot's rank below it), so mu_k, lambda_k, D_k describe the state when a component is met
@@ -454,6 +547,11 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     else:
         cl = GS.cells(at, th, a, b, c, d, K, beta)
     pr, _ = GS.fit_dense(cl, 1)
+    if _mml is not None:        # stage2 "mml": the prior by marginal likelihood, started from fit_dense's prior
+        import e3_mml
+        pr, fit_info = e3_mml.prior_mml(at, a, b, c, d, K, beta, pr, log=log, workers=_mml[0])
+        _mml[1].append(fit_info)
+        log(f"  stage 2 by MML: {fit_info['iters']} iterations")
     if np.median(pr.W[:, 0]) < 0:  # the factor-sign anchor
         pr.W = -pr.W
     if at_all is not at:  # composite items' starting values: a = 1, b from their proportion correct (static_items' start)
@@ -546,6 +644,8 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
         post = GS.fit_items_filter.last_post
         m.item_var = (post["V_b"].copy(), post["V_la"].copy(), post["C_bl"].copy())
         m.meta["item_unc"] = item_unc
+    if not _final:
+        return m
     at1 = Att(ob.single()) if (at_all.nS > 1).any() else at_all
     m.bkt = fit_bkt(at1, K, log=log)
     m.elo_c = fit_elo_c(at1, m, log=log)
@@ -555,7 +655,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
 # ---------------------------------------------------------------- E3 family: the filter and its sites
 
 def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine="own", re=None, spare_general=None,
-               loadings=None, graph=None):
+               loadings=None, graph=None, format_offset=None, nest=None, general_forgetting=None):
     """The coupled filter (dense prior, one factor) on the attempts: per attempt the predictive P, m, v; the history
     of every (learner, component) evidence after each update (for claim-time posteriors); the clipped-site count.
 
@@ -576,6 +676,14 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     and every claim read the decayed store, as without it. With no time elapsed both stores are equal and the outputs
     are E3's bit for bit; off, no line of the default path changes (checks/test_e3_spare_general.py).
 
+    general_forgetting (option, off by default; None reads m.meta.get("general_forgetting")): with spare_general, a
+    second, stateless forgetting law (an e3_forgetting_laws.Law, e.g. Expo(T)) for the general factor's store, which
+    then decays by its own law instead of never decaying: two forgetting rates, the component-specific part at FORGET's
+    and the shared factor at this one's, each over the time since the (learner, component)'s last update, read the same
+    way as the decayed store (before the read with decay_read, at the update when lazy). NoForget is spare_general
+    alone, and the same law as FORGET is E3 without spare_general, bit for bit; None runs the path above unchanged
+    (checks/test_e3_general_forgetting.py). Built on the default path only (no graph prior, no K16 loadings).
+
     loadings (option, off by default; None reads m.meta.get("loadings")): K16's free item loadings, run by
     run_filter_loadings (its docstring has the algebra). None there too runs E3 unchanged: this one dispatch is the
     only line the default path gains (checks/test_e3_loadings.py).
@@ -583,15 +691,60 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     graph (option, off by default; None reads m.meta.get("graph")): the graph prior on the components' own parts,
     {"B": (K, R) band kernel, "w": weight} (graph_prior), run by run_filter_graph at rank 1 + R, with the loadings if
     they are set. None there too runs the path above unchanged: these lines are all the default path gains
-    (checks/test_e3_graph_prior.py)."""
+    (checks/test_e3_graph_prior.py).
+
+    format_offset (option, off by default; None reads m.meta.get("format_offset")): a learner-by-format offset, two
+    learner levels (one per answer format, at.ob.mc) on the answer's linear predictor, filtered jointly with E3 (see
+    FORMAT_OFFSET below). None there too runs E3 unchanged (checks/test_e3_format_offset.py).
+
+    nest (option, off by default; None reads m.meta.get("nest")): a shared learner level plus learner-by-format
+    deviations, {"su2", "sd2"}, filtered jointly with E3 (see NEST below). E3 (both 0), the single learner level (sd2 0)
+    and the format offset (su2 0) are its corners. None there too runs E3 unchanged (checks/test_e3_nest.py)."""
+    glaw = m.meta.get("general_forgetting") if general_forgetting is None else general_forgetting
+    if glaw is not None:
+        if getattr(glaw, "stateful", False) or not hasattr(glaw, "r"):
+            raise ValueError("general_forgetting takes a stateless forgetting law (e3_forgetting_laws.Law)")
+        if not bool(m.meta.get("spare_general", False) if spare_general is None else spare_general):
+            raise ValueError("general_forgetting needs spare_general (it is the general factor's store's law)")
+        if (graph is not None or loadings is not None or m.meta.get("graph") is not None
+                or m.meta.get("loadings") is not None):
+            raise NotImplementedError("general_forgetting is built on E3's default path only (no graph prior, no K16)")
+    fo = m.meta.get("format_offset") if format_offset is None else format_offset
+    if fo is not None and _fo_par(fo)["su2"] == 0.0:
+        fo = None                                                 # sf2 0 is E3 itself, byte for byte
+    ns = m.meta.get("nest") if nest is None else nest
+    if ns is not None:
+        ns = _nest_par(ns)
+        if ns["su2"] == 0.0 and ns["sd2"] == 0.0:
+            ns = None                                             # both 0 is E3 itself, byte for byte
+    clash = ns is not None and (fo is not None or re is not None or m.meta.get("re") is not None or graph is not None
+                                or loadings is not None or m.meta.get("graph") is not None
+                                or m.meta.get("loadings") is not None)
+    nest_off = None
+    if clash and nest is None and "nest_default" in m.meta:     # a default NEST meets an option it is not built with
+        ns, clash = None, False
+        nest_off = "the default NEST is off: it is not built with the graph prior, K16, the random-effect option or " \
+                   "the format offset"
+    if clash:
+        raise NotImplementedError("the nested level is built on E3's default path only (no graph prior, no K16, no "
+                                  "random-effect option, no format offset)")
+    if fo is not None and (graph is not None or loadings is not None or m.meta.get("graph") is not None
+                           or m.meta.get("loadings") is not None):
+        raise NotImplementedError("the format offset is built on E3's default path only (no graph prior, no K16)")
     gr = m.meta.get("graph") if graph is None else graph
     if gr is not None:
-        return run_filter_graph(at, m, gr, lo=m.meta.get("loadings") if loadings is None else loadings, prior=prior,
-                                adf=adf, decay_read=decay_read, engine=engine, re=re, spare_general=spare_general)
+        o = run_filter_graph(at, m, gr, lo=m.meta.get("loadings") if loadings is None else loadings, prior=prior,
+                             adf=adf, decay_read=decay_read, engine=engine, re=re, spare_general=spare_general)
+        if nest_off is not None:
+            o["nest_off"] = nest_off
+        return o
     lo = m.meta.get("loadings") if loadings is None else loadings
     if lo is not None:
-        return run_filter_loadings(at, m, lo, prior=prior, adf=adf, decay_read=decay_read, engine=engine, re=re,
-                                   spare_general=spare_general)
+        o = run_filter_loadings(at, m, lo, prior=prior, adf=adf, decay_read=decay_read, engine=engine, re=re,
+                                spare_general=spare_general)
+        if nest_off is not None:
+            o["nest_off"] = nest_off
+        return o
     pr = m.prior if prior is None else prior
     decay_read = m.meta.get("decay_read", False) if decay_read is None else decay_read
     spare_general = bool(m.meta.get("spare_general", False) if spare_general is None else spare_general)
@@ -613,11 +766,22 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     hf = {f: np.zeros((at.n, smax)) for f in law.hist_fields} if fst is not None else {}
     gp = m.meta.get("gap")                                  # the gap term's parameters (None: no term)
     rec = m.meta.get("re") if re is None else re
+    fidx = None
+    if fo is not None:
+        if rec is not None:
+            raise NotImplementedError("the format offset and the random-effect option are not built together")
+        rec = _fo_par(fo)
+        fidx = np.asarray(at.ob.mc, bool).astype(np.int64)        # 1: multiple choice (selected), 0: constructed
     if rec is not None:
         rec = _re_par(rec)
         if m.item_var is not None:
             raise NotImplementedError("the random-effect option is built for item modes only (item_var None)")
-        re_st = _re_init(nl, rec, at)
+        re_st = _re_init(nl if fidx is None else 2 * nl, rec, at)
+    if ns is not None:
+        if m.item_var is not None:
+            raise NotImplementedError("the nested level is built for item modes only (item_var None)")
+        fidx = np.asarray(at.ob.mc, bool).astype(np.int64)        # 1: multiple choice (selected), 0: constructed
+        ne_st = _nest_init(nl, ns, at)
     if gp is not None:
         assert engine == "own"
         gap_o = getattr(at.ob, "gap", None)
@@ -637,6 +801,10 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         if decay_read:
             qL, sL = qL * rr_all, sL * rr_all
         qF, sF = (qG[l], sG[l]) if spare_general else (qL, sL)
+        if glaw is not None:
+            rG = glaw.r(t[:, None] - tl[l])                   # the general store's own discount
+            if decay_read:
+                qF, sF = qF * rG, sF * rG
         den = 1 + D[None, :] * qF
         phi = qF / den
         psi = (sF - mu[None, :] * qF) / den
@@ -667,11 +835,16 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
             Ppt[idx] = Pout[idx]
             Pout[idx] = GS._probit_P(a[it], b[it], c[it], d[it], sx, _item_veff(unc, it, sx - b[it], v))
         mout[idx], vout[idx] = mm, v
-        if rec is None:
+        if ns is not None:
+            g, J, Js, gs, P_re = _nest_step(ne_st, idx, l, fidx[idx], a[it], b[it], c[it], d[it], sx, v, at.y[idx],
+                                            adf)
+            Pout[idx] = P_re
+        elif rec is None:
             g, J = F.step(a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
             Js, gs = J, g
         else:
-            g, J, Js, gs, P_re = _re_step(re_st, rec, idx, l, a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
+            lr = l if fidx is None else 2 * l + fidx[idx]          # the format offset: one level per (learner, format)
+            g, J, Js, gs, P_re = _re_step(re_st, rec, idx, lr, a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
             if rec["mode"] == "joint":
                 Pout[idx] = P_re
         Jout[idx] = J
@@ -687,6 +860,8 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         sv[l[r_], Sc[r_, c_]] = sn[r_, c_]
         if spare_general:
             qGk, sGk = qF[rows, Sc], sF[rows, Sc]
+            if glaw is not None and not decay_read:
+                qGk, sGk = qGk * rG[rows, Sc], sGk * rG[rows, Sc]   # lazy: decayed at the update
             qG[l[r_], Sc[r_, c_]] = ((qGk + (Js / nS)[:, None]) * Mf)[r_, c_]
             sG[l[r_], Sc[r_, c_]] = ((sGk + ((Js[:, None] * mk + gs[:, None]) / nS[:, None])) * Mf)[r_, c_]
         tl[l[r_], Sc[r_, c_]] = t[r_]
@@ -709,10 +884,18 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
            "decay_read": bool(decay_read)}
     if spare_general:
         out["spare_general"] = True
+    if glaw is not None:
+        out["general_forgetting"] = glaw.describe()
     if gp is not None:
         out["h"], out["gap_days"] = hout, gout
-    if rec is not None:
+    if rec is not None and fidx is None:
         out["re"] = {"par": rec, "hu": re_st["hu"], "day": re_st["dayi"], "P": re_st["P"], "lp": re_st["lp"]}
+    if nest_off is not None:
+        out["nest_off"] = nest_off
+    if ns is not None:        # no "re" key; the claim rule (claim_level, "shared" by default) adds u via nest_claim
+        out["nest"] = {"par": ns, "hu": ne_st["hu"], "day": ne_st["dayi"], "P": ne_st["P"], "lp": ne_st["lp"]}
+    elif fidx is not None:    # claims read the component posterior alone: no "re" key, so re_claim adds nothing
+        out["format_offset"] = {"sf2": rec["su2"], "hu": re_st["hu"][:, :2], "lp": re_st["lp"]}
     if unc is not None:
         out["P_point"] = Ppt                               # the same run's prediction at the item's mode
         out["P_b"] = _P_item_b(at, m, mout, vout)          # difficulty-only widening, reported (Addendum 2, 3)
@@ -1556,6 +1739,229 @@ RE_ARMS = {
 }
 RE_DEFAULT_ARM = "EB"                                       # the arm E3-A12+RE names
 
+# The format offset (option, off by default: m.meta has no "format_offset"). Each learner carries two levels,
+# o_{l,MC} and o_{l,CR} ~ N(0, sf2) independent, on the linear predictor of their answers in that format (Obs.mc), a
+# departure in each answer format from what the component states predict. The step is the joint mode above (RE-J) with
+# its learner level indexed by (learner, format) and no day effect (sw2 0): the predictive is N(E3's mean + E[o],
+# E3's v + Var o), the site at that predictive is shared by the component state and the offset, and E3's component
+# site becomes precision 1 / (1 / J + Var o) at E3's value net of E[o]. So the offset changes the evidence E3 stores
+# for each component, and the claims, which read the component posterior alone (nothing is added at the claim).
+# sf2 is chosen per corpus on training learners (select_format_offset); with sf2 0 the outputs are E3's (to rounding).
+FORMAT_OFFSET_GRID = (0.0, 0.0125, 0.025, 0.05, 0.1, 0.2)
+
+
+def _fo_par(fo):
+    sf2 = float(fo["sf2"] if isinstance(fo, dict) else fo)
+    if not (sf2 >= 0.0 and math.isfinite(sf2)):
+        raise ValueError(f"format offset variance {sf2!r}: a finite number >= 0")
+    return {"mode": "joint", "su2": sf2, "sw2": 0.0, "rho": 0.0, "qu": 0.0}
+
+
+def set_format_offset(m: Model, sf2=None):
+    """Turn the format offset on for model m at variance sf2 (None turns it off)."""
+    if sf2 is None:
+        m.meta.pop("format_offset", None)
+    else:
+        m.meta["format_offset"] = {"sf2": _fo_par(sf2)["su2"]}
+    return m
+
+
+def select_format_offset(at: Att, m: Model, grid=FORMAT_OFFSET_GRID, **filter_kw):
+    """Choose sf2 on a selection set at (Att of training learners only) by mean one-step log likelihood (P clipped to
+    [1e-9, 1 - 1e-9]); ties to the smaller sf2 (0 is E3). Returns (sf2, {sf2: mean log likelihood})."""
+    y = np.asarray(at.y, float)
+    scores = {}
+    for s2 in grid:
+        P = np.clip(run_filter(at, m, format_offset=s2, **filter_kw)["P"], 1e-9, 1 - 1e-9)
+        scores[float(s2)] = float((y * np.log(P) + (1 - y) * np.log(1 - P)).mean())
+    return max(scores, key=lambda k: (round(scores[k], 12), -k)), scores
+
+# The nested learner level, NEST (option, off by default: m.meta has no "nest"). Each learner carries a shared level
+# u ~ N(0, su2) and one deviation per answer format, d_MC and d_CR ~ N(0, sd2), all independent a priori; an answer in
+# format f has the offset u + d_f on its linear predictor. The three are one Gaussian per learner (mean 3-vector,
+# covariance 3 x 3), stepped jointly with E3 as the joint random-effect mode is: the predictive is N(E3's mean + h.mu,
+# E3's v + h' P h) with h = (1, [f = CR], [f = MC]); the site at that predictive updates the learner's Gaussian (a
+# Kalman step with innovation g / J and variance v_re + 1 / J) and E3's component site becomes precision
+# 1 / (1 / J + h' P h) at E3's value net of the offset. Its corners: su2 = sd2 = 0 is E3, sd2 = 0 is the single
+# learner level (run_filter(re={"mode": "joint", "su2": su2, "sw2": 0, "rho": 0, "qu": 0})), su2 = 0 is the format
+# offset (format_offset=sd2); with every answer in one format it is the single level at su2 + sd2
+# (checks/test_e3_nest.py). Claims read the component posterior alone (as the format offset's); nest_claim gives the
+# shared level's mean and variance, to add to every component's claim-time state where a caller wants it. Both
+# variances are chosen per corpus on training learners (select_nest).
+NEST_GRID_U = (0.0, 0.0125, 0.025, 0.05, 0.1, 0.2, 0.4)
+NEST_GRID_D = (0.0, 0.0125, 0.025, 0.05, 0.1, 0.2, 0.4)
+
+
+def _nest_par(ns):
+    out = {"su2": float(ns["su2"]), "sd2": float(ns["sd2"])}
+    for k, v in out.items():
+        if not (v >= 0.0 and math.isfinite(v)):
+            raise ValueError(f"nested level variance {k} {v!r}: a finite number >= 0")
+    return out
+
+
+def set_nest(m: Model, su2=None, sd2=0.0):
+    """Turn the nested level on for model m at variances (su2, sd2) (su2 None turns it off)."""
+    m.meta.pop("nest_default", None)                       # set by hand: no longer calibrate's default (D0080)
+    if su2 is None:
+        m.meta.pop("nest", None)
+    else:
+        m.meta["nest"] = _nest_par({"su2": su2, "sd2": sd2})
+    return m
+
+
+def select_nest(at: Att, m: Model, grid_u=NEST_GRID_U, grid_d=NEST_GRID_D, **filter_kw):
+    """Choose (su2, sd2) on a selection set at (Att of training learners only) by mean one-step log likelihood (P
+    clipped to [1e-9, 1 - 1e-9]) over the grid's product; ties to the smaller su2 + sd2, then the smaller sd2 ((0, 0)
+    is E3). Returns ((su2, sd2), {(su2, sd2): mean log likelihood})."""
+    y = np.asarray(at.y, float)
+    scores = {}
+    for u2 in grid_u:
+        for d2 in grid_d:
+            P = np.clip(run_filter(at, m, nest={"su2": u2, "sd2": d2}, **filter_kw)["P"], 1e-9, 1 - 1e-9)
+            scores[(float(u2), float(d2))] = float((y * np.log(P) + (1 - y) * np.log(1 - P)).mean())
+    return pick_nest(scores), scores
+
+
+def pick_nest(scores: dict):
+    """The (su2, sd2) with the highest score (rounded to 1e-12), ties to the smaller su2 + sd2, then the smaller sd2."""
+    if not scores:
+        raise ValueError("no setting scored")
+    return max(scores, key=lambda k: (round(scores[k], 12), -(k[0] + k[1]), -k[1]))
+
+
+# ---------------------------------------------------------------- E3's nested learner level by default (D0080)
+# The research programme's pre-registered development readings (two corpora, each spent; the 11 Dec adoption rule:
+# better overall on each corpus, and no pre-declared stratum worse than a stated margin) read NEST better than each of
+# its corners, the single learner level (sd2 0) and the learner-by-format offset (su2 0), on both corpora. So
+# calibrate turns NEST on by default (nest="default"):
+#   - the variances are chosen per corpus by select_nest on selection learners (calibrate(nest_select=...)), as the
+#     readings chose them;
+#   - with no selection set they are NEST_DEFAULT, the grid point whose smaller gain over E3 across the two corpora's
+#     selection sets was the largest (the maximin of the two corpora's grids);
+#   - claims add the shared level by default (claim_level, rule CLAIM_LEVEL "shared": nest_claim's mean and variance
+#     added to every component's claim-time state); "component" reads the component posterior alone, the rival rule.
+# The earlier behaviour stays reachable byte for byte: calibrate(nest=None) (in E3_EARLIER, E3_POOL_K16P and
+# E3_BEFORE_NEST) has no "nest" in m.meta, so run_filter is E3; run_filter(nest=NEST_OFF) runs E3 on a model that
+# has it; claim_level(rule="component") adds nothing. A model calibrated before D0080 has no "nest" and still runs E3.
+# At run time a default NEST (m.meta["nest_default"]) that meets an option it is not built with (the graph prior, K16
+# loadings, the random-effect option, the format offset) resolves to off, and the output says so (out["nest_off"]);
+# a NEST asked for explicitly still raises there (checks/test_e3_nest_default.py).
+NEST_DEFAULT = {"su2": 0.1, "sd2": 0.025}
+NEST_OFF = {"su2": 0.0, "sd2": 0.0}
+CLAIM_LEVEL = "shared"
+CLAIM_LEVEL_RULES = ("shared", "component")
+
+
+def e3_nest_default(nest, nest_select=None, lik=False, gap_term=None, item_unc=None, graph=None,
+                    loadings_tau="default") -> tuple:
+    """Resolve calibrate's nest: (spec, notes), spec None (off), "select" (select_nest on nest_select), "fallback"
+    (NEST_DEFAULT) or {"su2", "sd2"} (by hand); notes lists a default resolved to off, with why. An explicit spec where NEST is not built raises."""
+    k16 = loadings_tau is not None and not (loadings_tau == "default" and E3_LOADINGS_TAU is None)
+    built = ("the graph prior" if graph is not None else "K16 loadings" if k16
+             else "item variances (item_unc)" if item_unc is not None else None)
+    read = "a grading likelihood" if lik else "the gap term" if gap_term is not None else None
+    if nest is None:
+        return None, []
+    if isinstance(nest, str):
+        if nest != "default":
+            raise ValueError(f"nest {nest!r}: 'default', None or {{'su2', 'sd2'}}")
+        why = built or read
+        if why:
+            return None, [f"nest off: NEST is not {'built' if built else 'read'} with {why}"]
+        return ("select" if nest_select is not None else "fallback"), []
+    spec = _nest_par(nest)
+    if built and (spec["su2"] > 0 or spec["sd2"] > 0):
+        raise ValueError(f"nest {nest!r}: NEST is not built with {built}")
+    return spec, []
+
+
+def _apply_nest(m: Model, ns, notes, nest_select, log=print) -> Model:
+    """Set the resolved NEST on the finished model (nothing when off)."""
+    if notes:
+        m.meta["calibrate_defaults"] = list(m.meta.get("calibrate_defaults", [])) + list(notes)
+    if ns is None:
+        return m
+    if ns == "select":
+        best, scores = select_nest(nest_select, m)
+        m.meta["nest"] = {"su2": float(best[0]), "sd2": float(best[1])}
+        m.meta["nest_default"] = {"source": "select", "n_rows": int(nest_select.n),
+                                  "scores": {f"{k[0]}|{k[1]}": v for k, v in scores.items()}}
+        log(f"  NEST by select_nest on {int(nest_select.n)} selection answers: su2 {best[0]}, sd2 {best[1]}")
+    elif ns == "fallback":
+        m.meta["nest"] = dict(NEST_DEFAULT)
+        m.meta["nest_default"] = {"source": "fallback"}
+    else:
+        m.meta["nest"] = dict(ns)
+    return m
+
+
+def claim_level(o, at: Att, l_idx, T, rule=None):
+    """(add_m, add_v) per row of l_idx at claim times T, to add to every component's claim-time state and variance
+    (posterior()'s m and v): the claim rule. rule None reads CLAIM_LEVEL ("shared", D0080): a NEST run adds its shared
+    level (nest_claim), a random-effect run its effects (re_claim), anything else nothing. "component" adds nothing:
+    the claim reads the component posterior alone (the rule before D0080)."""
+    rule = CLAIM_LEVEL if rule is None else rule
+    if rule not in CLAIM_LEVEL_RULES:
+        raise ValueError(f"claim rule {rule!r}: one of {CLAIM_LEVEL_RULES}")
+    if rule == "shared":
+        if "nest" in o:
+            return nest_claim(o, at, l_idx, T)
+        return re_claim(o, at, l_idx, T)
+    n = len(np.asarray(l_idx))
+    return np.zeros(n), np.zeros(n)
+
+
+def _nest_init(nl, ns, at):
+    n = at.n
+    P = np.zeros((nl, 3, 3))
+    P[:, 0, 0] = ns["su2"]
+    P[:, 1, 1] = ns["sd2"]
+    P[:, 2, 2] = ns["sd2"]
+    return {"mu": np.zeros((nl, 3)), "Pc": P, "hu": np.zeros((n, 4)), "dayi": np.floor(at.t / DAY).astype(np.int64),
+            "P": np.empty(n), "lp": np.empty(n)}
+
+
+def _nest_step(st, idx, l, f, ai, bi, ci, di, sx, v, y, adf):
+    """One step of the nested level for the answers idx (one per learner; f their formats, 1 MC, 0 CR): the predictive
+    under the learner's Gaussian (u, d_CR, d_MC), the site, the Kalman update. Returns E3's (g, J), the component site
+    (Js, gs) E3's evidence takes, and the predictive P. Written so that each corner adds exact zeros only."""
+    r = np.arange(len(l))
+    j = 1 + np.asarray(f, np.int64)
+    mu, Pl = st["mu"][l], st["Pc"][l]
+    ph = Pl[r, :, 0] + Pl[r, :, j]                            # P h
+    hph = ph[:, 0] + ph[r, j]                                 # h' P h
+    m_re, v_re = sx + (mu[:, 0] + mu[r, j]), v + hph
+    P_re = GS._probit_P(ai, bi, ci, di, m_re, v_re)
+    g, J = F.step(ai, bi, ci, di, m_re, v_re, y, adf)
+    S = v_re + 1.0 / J
+    e = g / J
+    Js = 1.0 / (1.0 / J + hph)
+    gs = Js * e
+    mu = mu + ph / S[:, None] * e[:, None]
+    Pl = Pl - ph[:, :, None] * ph[:, None, :] / S[:, None, None]
+    st["mu"][l], st["Pc"][l] = mu, Pl
+    st["hu"][idx] = np.c_[mu[:, 0], Pl[:, 0, 0], mu[r, j], Pl[r, j, j]]
+    Pc = np.clip(P_re, 1e-9, 1 - 1e-9)
+    st["P"][idx] = P_re
+    st["lp"][idx] = np.where(y == 1, np.log(Pc), np.log1p(-Pc))
+    return g, J, Js, gs, P_re
+
+
+def nest_claim(o, at: Att, l_idx, T):
+    """(add_m, add_v) per row of l_idx at claim times T: the shared level u's posterior mean and variance after the
+    learner's last answer strictly before T (the prior, mean 0 and variance su2, for a learner with none), to add to
+    every component's claim-time state where a caller wants the level in its claims (re_claim's rule with no day
+    effect). Zeros when o ran without the option."""
+    if "nest" not in o:
+        n = len(np.asarray(l_idx))
+        return np.zeros(n), np.zeros(n)
+    nn = o["nest"]
+    hu = np.c_[nn["hu"][:, 0], nn["hu"][:, 1], np.zeros(len(nn["hu"])), np.zeros(len(nn["hu"]))]
+    par = {"mode": "joint", "su2": nn["par"]["su2"], "sw2": 0.0, "rho": 0.0, "qu": 0.0}
+    return re_claim({"re": {"par": par, "hu": hu, "day": nn["day"]}}, at, l_idx, T)
+
+
 # The day variance scaled per corpus (DAYF; off: nothing calls these). A research study (e3-session-error) found that
 # EB with its day variance sw2 multiplied by a factor chosen on a selection set from RE_DAY_SCALE_GRID predicts held-out
 # answers better than EB as shipped on both spent corpora it read, with no stratum harmed under the rival rule; the
@@ -1811,10 +2217,24 @@ def _P_item_b(at, m, mout, vout):
     return GS._probit_P(a[it], b[it], c[it], d[it], mm, _item_veff(("b",) + tuple(m.item_var), it, mm - b[it], vout))
 
 
-def sites_at(o, l_idx, T, K):
+CLAIM_READ = "decayed"
+CLAIM_READS = ("decayed", "filter")
+CLAIM_READ_EARLIER = "filter"
+
+
+def sites_at(o, l_idx, T, K, read=None):
     """(Q, Sv, N): each component's evidence for learners l_idx (at.l indices) at claim times T, from answers strictly
-    before T, decayed to T when the filter decays before reading (else as last updated, the lazy decay); N the
-    number of answers on the component."""
+    before T; N the number of answers on the component.
+
+    read (default CLAIM_READ, D0081) sets how the evidence reaches the claim time:
+      "decayed"  decayed to T by the forgetting law (FORGET.claim) from its last update, whatever the filter did
+                 between answers: the claim reads the state at its own time.
+      "filter"   as the filter read it, the behaviour before D0081 byte for byte (CLAIM_READ_EARLIER): decayed to T
+                 when the run decays before reading (o["decay_read"]), else as last updated (the lazy read).
+    On a run with decay_read the two are the same."""
+    read = CLAIM_READ if read is None else read
+    if read not in CLAIM_READS:
+        raise ValueError(f"read must be one of {CLAIM_READS}, not {read!r}")
     ag = o["hist"]
     nq = len(l_idx)
     keys = (l_idx.astype(np.int64)[:, None] * K + np.arange(K)[None, :]).ravel()
@@ -1823,7 +2243,7 @@ def sites_at(o, l_idx, T, K):
     pos = np.searchsorted(comb, keys.astype(np.float64) * 1e9 + TT, side="left") - 1
     pp = np.maximum(pos, 0)
     ok = (pos >= 0) & (ag["key"][pp] == keys)
-    if not o.get("decay_read"):
+    if read == "filter" and not o.get("decay_read"):
         ret = 1.0
     else:
         ret = FORGET.claim(ag, pp, ok, TT)

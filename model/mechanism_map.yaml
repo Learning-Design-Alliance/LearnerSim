@@ -34,6 +34,7 @@ functions:
   feedback_shows_answer: item-memory
   day_end: memory-forgetting
   day_start: memory-forgetting
+  end_of_day: hub
   decay_to: memory-forgetting
   discuss_pairs: discussion-persuasion
   _discussion_learning: discussion-persuasion
@@ -2366,6 +2367,7 @@ constants:
     owner: attribution-persistence
     path: attribution->effort
     read_in:
+    - end_of_day
     - school_day
   MNEMONIC:
     owner: lesson-attachment
@@ -2403,6 +2405,7 @@ constants:
     reason: 'helplessness lasts its school day (HELP_DAY, off; the order-baseline study): judgement, not fitted, no band;
       byte-identical off (checks/test_help_day.py)'
     read_in:
+    - end_of_day
     - school_day
   Q0:
     owner: attribution-persistence
@@ -2757,6 +2760,7 @@ constants:
     - _check_memory_config
     - _mem_check (dead)
     - _no_decay (dead)
+    - end_of_day
     - school_day
   LAB_S0:
     owner: memory-forgetting

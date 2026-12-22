@@ -210,7 +210,7 @@ def run_e3(df, y, te, gap_term, arms, variant="cur", gap_override=None, cal_kw=N
     t0 = time.time()
     try:
         m = ES.calibrate(ob.subset(~te), item_comp, item_mc, K, log=lambda *a: None, item_pool=ITEM_POOL,
-                         loadings_tau=None, gap_term=gap_term, **(CAL_KW if cal_kw is None else cal_kw))
+                         loadings_tau=None, nest=None, gap_term=gap_term, **(CAL_KW if cal_kw is None else cal_kw))
         t_cal = time.time() - t0
         at = ES.Att(ob.subset(te))
         assert np.array_equal(at.ob.t, df.t.values[rws]) and np.array_equal(at.ob.l, df.user_id.values[rws])

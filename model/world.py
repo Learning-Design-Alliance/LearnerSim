@@ -3881,6 +3881,27 @@ def school_day(w: World, extra=None):
         w.ext_out -= back
 
 
+def end_of_day(w: World):
+    """End school day w.day for a reading taken after it, without moving the clock: school_day's deterministic
+    end-of-day updates, in its order (helplessness, the forgetting floor peak, the chunk flags, TWO_STORE's day_end).
+
+    A delayed check branches the world on a day that no school_day has ended (evaluate.run_arm after its last session,
+    patterns.il_interleaving after its practice) and then jumps with decay_to. Without this the gain made that day never
+    enters peak, so decay_to forgets it toward an older, lower floor. Left out, as in a jump: the draws (the daily
+    state, RIVAL C's drift, the weekly engagement), R_INTRINSIC's growth and the weekly updates, which a day with no
+    lessons would not owe the reading and whose draws would desynchronise branches. Draws no random number."""
+    if HELP_DAY:
+        w.helpless[:] = 0.0
+    else:
+        w.helpless *= HELP_DECAY
+    w.peak = np.maximum(w.peak, w.theta)
+    new = (w.pK >= 0.5) & ~w.chunked
+    w.chunked |= new
+    w.chunk_day[new] = w.day
+    if TWO_STORE:
+        day_end(w, calendar(w.day))
+
+
 def weekly_teaching(w: World, L):
     """A teacher who knows a taught component's misconception teaches against it once a week."""
     q_cur = min(PER_DOMAIN - 1, w.day // DAYS_PER_COMP)

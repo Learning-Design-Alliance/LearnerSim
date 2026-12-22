@@ -24,7 +24,8 @@ How a design runs (component engine, school maths 8-11).
   `criterion`.
 - Checks: 40 constructed-response (or MC) items on the targets, one fixed form for every arm, at the world's own item
   difficulties (workarounds.test_score_items; W.test_score draws its own table and ignores the world's) at the design's
-  end day; delayed checks on a branch after W.decay_to (no practice in between).
+  end day; delayed checks on a branch after W.end_of_day (the day of the last session is ended: its gain enters the
+  forgetting floor) and W.decay_to (no practice in between).
 - Worlds: constants (`set`), a clean switch (clean_switches.py), or rival_coupling_cc's GC/AE switches; with
   `run: {product_safe: true}` every world also runs clean_switches no_item_memory, and outputs are labelled.
 - Fact engine (word lists): the fact paradigm of patterns.py (_facts: recall from item memory only), one TYPING
@@ -181,6 +182,7 @@ def run_arm(W, b, arm, plan, targets, seed) -> dict:
     out["immediate"] = check(W.branch(b))
     for lag in ck["delayed_days"]:
         c = W.branch(b)
+        W.end_of_day(c)  # the last session's day is ended before the jump, so its gain enters the forgetting floor
         W.decay_to(c, cal_end + lag)
         out[f"delayed_{lag}"] = check(c)
     with np.errstate(invalid="ignore", divide="ignore"):

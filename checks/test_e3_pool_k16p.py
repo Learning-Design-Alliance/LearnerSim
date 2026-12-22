@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""E3's calibration defaults (D0077): stage 3 pools items by empirical Bayes (item_pool ("eb", 1)) and K16's
-loadings are fitted at TAU .15 with b refitted jointly on the pooled items (K16P); E3_EARLIER keeps the earlier rule.
+"""E3's calibration defaults (D0077, D0078): stage 3 pools items by empirical Bayes (item_pool ("eb", 1)) and K16 is
+off by default (D0078). D0077's K16P (K16's loadings at TAU .15 with b refitted jointly on the pooled items) stays an
+option, E3_POOL_K16P; E3_EARLIER keeps the earlier rule.
 
     python3 checks/test_e3_pool_k16p.py          # exit 1 if any test fails
 
@@ -17,16 +18,17 @@ have under 30 rows and some none, the filter's predictive per row, answers, the 
              (an independent per-item Newton fit agrees to 1e-6 in b and log a; no practice term, so beta is fixed),
              and items under
              30 rows are not overwritten with the centre
-  K16P (calibrate's defaults):
-  DEFAULT    calibrate() equals calibrate(item_pool=("eb", 1), loadings_tau=.15) bit for bit (items, prior,
-             loadings); E3_EARLIER equals item_pool=None, loadings_tau=None bit for bit, meta keys included
-  COMPOSE    the default is K16 on the pooled stage 3: a, c, d, beta and the prior are the pooled calibration's bit
-             for bit; b and the loadings are fit_loadings(TAU .15) run on the pooled model, bit for bit
+  calibrate's defaults and the K16P option:
+  DEFAULT    calibrate() equals calibrate(item_pool=("eb", 1), loadings_tau=None) bit for bit (items, prior, no
+             loadings); E3_POOL_K16P equals item_pool=("eb", 1), loadings_tau=.15 bit for bit; E3_EARLIER equals
+             item_pool=None, loadings_tau=None bit for bit, meta keys included
+  COMPOSE    K16P is K16 on the pooled stage 3 (the default): a, c, d, beta and the prior are the default's bit for
+             bit; b and the loadings are fit_loadings(TAU .15) run on the default model, bit for bit
   SPARSE     items with under 30 calibration rows keep their pooled (a, b) and N1 loadings exactly
   BCENTRE    b's prior is centred on the pooled b: with sd_b -> 0 the fit leaves every b at the pooled b (1e-6), and
              at TAU -> 0 too every loading stays at N1
-  RESOLVE    a default is off where its option is not built (a grading likelihood; K16 with the gap term or item
-             variances) and m.meta["calibrate_defaults"] says so; "centre" is None; bad values are refused; an explicit
+  RESOLVE    loadings_tau "default" is None (K16 off); item_pool's default is off under a grading likelihood and
+             m.meta["calibrate_defaults"] says so; "centre" is None; bad values are refused; an explicit
              item_pool under a grading likelihood still raises
 """
 from __future__ import annotations
@@ -213,23 +215,28 @@ def test_default(seed):
     ob, ic, mc, K = cal_world(seed)
     E.set_forgetting(None)
     md = E.calibrate(ob, ic, mc, K, log=Q)
-    mx = E.calibrate(ob, ic, mc, K, log=Q, item_pool=("eb", 1), loadings_tau=.15)
+    mx = E.calibrate(ob, ic, mc, K, log=Q, item_pool=("eb", 1), loadings_tau=None)   # NEST's default on both (D0080)
     same_model(md, mx)
+    assert md.meta.keys() == mx.meta.keys()
     assert md.meta["item_pool"]["rule"] == "eb" and md.meta["item_pool"]["s"] == 1.0
-    assert md.meta["loadings_fit"]["tau"] == .15 and md.meta["loadings_fit"]["min_rows"] == 30
-    assert "calibrate_defaults" not in md.meta
+    assert "loadings" not in md.meta and "loadings_fit" not in md.meta and "calibrate_defaults" not in md.meta
+    mk = E.calibrate(ob, ic, mc, K, log=Q, **E.E3_POOL_K16P)
+    mkx = E.calibrate(ob, ic, mc, K, log=Q, item_pool=("eb", 1), loadings_tau=.15)
+    same_model(mk, mkx)
+    assert mk.meta["loadings_fit"]["tau"] == .15 and mk.meta["loadings_fit"]["min_rows"] == 30
     me = E.calibrate(ob, ic, mc, K, log=Q, **E.E3_EARLIER)
-    mn = E.calibrate(ob, ic, mc, K, log=Q, item_pool=None, loadings_tau=None)
+    mn = E.calibrate(ob, ic, mc, K, log=Q, item_pool=None, loadings_tau=None, nest=None)   # NEST off: D0080
     same_model(me, mn)
     assert me.meta.keys() == mn.meta.keys() and "item_pool" not in me.meta and "loadings" not in me.meta
     assert not np.array_equal(md.b, me.b)     # the default moves the items
 
 
 def pooled_and_default(seed):
+    """The default calibration (pooled, no K16) and D0077's K16P on it."""
     ob, ic, mc, K = cal_world(seed)
     E.set_forgetting(None)
-    mp = E.calibrate(ob, ic, mc, K, log=Q, item_pool=E.E3_ITEM_POOL, loadings_tau=None)
-    md = E.calibrate(ob, ic, mc, K, log=Q)
+    mp = E.calibrate(ob, ic, mc, K, log=Q)
+    md = E.calibrate(ob, ic, mc, K, log=Q, **E.E3_POOL_K16P)
     return ob, mp, md
 
 
@@ -240,7 +247,7 @@ def test_compose(seed):
     for f in ("a", "c", "d"):
         assert np.array_equal(getattr(mp, f), getattr(md, f)), f
     assert mp.beta == md.beta and np.array_equal(mp.prior.W, md.prior.W) and np.array_equal(mp.prior.D, md.prior.D)
-    b, lo, summ = E.fit_loadings(E.Att(ob), mp, E.E3_LOADINGS_TAU, log=Q)
+    b, lo, summ = E.fit_loadings(E.Att(ob), mp, E.E3_K16P_TAU, log=Q)
     assert np.array_equal(b, md.b)
     assert np.array_equal(lo["eg"], md.meta["loadings"]["eg"]) and np.array_equal(lo["eu"], md.meta["loadings"]["eu"])
     assert summ == md.meta["loadings_fit"]
@@ -264,7 +271,7 @@ def test_sparse(seed):
 def test_bcentre(seed):
     ob, mp, _ = pooled_and_default(seed)
     at = E.Att(ob)
-    b, lo, _ = E.fit_loadings(at, mp, E.E3_LOADINGS_TAU, sd_b=1e-9, log=Q)
+    b, lo, _ = E.fit_loadings(at, mp, E.E3_K16P_TAU, sd_b=1e-9, log=Q)
     assert np.abs(b - mp.b).max() < 1e-6
     b0, lo0, _ = E.fit_loadings(at, mp, 1e-9, sd_b=1e-9, log=Q)
     assert np.abs(b0 - mp.b).max() < 1e-6
@@ -273,15 +280,15 @@ def test_bcentre(seed):
 
 def test_resolve():
     f = E.e3_defaults
-    assert f("default", "default")[:2] == (E.E3_ITEM_POOL, E.E3_LOADINGS_TAU)
+    assert E.E3_LOADINGS_TAU is None and E.E3_K16P_TAU == .15           # D0078: K16 off by default
+    assert f("default", "default") == (E.E3_ITEM_POOL, None, [])
     assert f("centre", None) == (None, None, [])
     assert f(None, .25) == (None, .25, [])
+    assert f(E.E3_POOL_K16P["item_pool"], E.E3_POOL_K16P["loadings_tau"]) == (E.E3_ITEM_POOL, .15, [])
     p, t, n = f("default", "default", lik=True)
-    assert p is None and t is None and len(n) == 2
-    p, t, n = f("default", "default", gap_term="step+dose")
-    assert p == E.E3_ITEM_POOL and t is None and "gap term" in n[0]
-    p, t, n = f("default", "default", item_unc="ab")
-    assert p == E.E3_ITEM_POOL and t is None and "item_unc" in n[0]
+    assert p is None and t is None and len(n) == 1 and "item_pool" in n[0]
+    for kw in ({"gap_term": "step+dose"}, {"item_unc": "ab"}):
+        assert f("default", "default", **kw) == (E.E3_ITEM_POOL, None, [])
     for bad in (("pool", None), (("eb", 0), None), (("ml", 1), None), ("default", "on")):
         try:
             f(*bad)
@@ -291,12 +298,14 @@ def test_resolve():
     ob, ic, mc, K = cal_world(3)
     E.set_forgetting(None)
     m = E.calibrate(ob, ic, mc, K, log=Q, gap_term="step+dose", refit_passes=1)
-    assert "loadings" not in m.meta and m.meta["item_pool"]["rule"] == "eb" and len(m.meta["calibrate_defaults"]) == 1
+    assert "loadings" not in m.meta and m.meta["item_pool"]["rule"] == "eb"
+    assert m.meta.get("calibrate_defaults") == ["nest off: NEST is not read with the gap term"]   # D0080
     GS.set_grading_lik("binary")
     try:
         if GS.GRADE_LIK != "off":
             m = E.calibrate(ob, ic, mc, K, log=Q)
             assert "item_pool" not in m.meta and "loadings" not in m.meta and len(m.meta["calibrate_defaults"]) == 2
+            assert m.meta["calibrate_defaults"][1].startswith("nest off") and "nest" not in m.meta   # D0080
             try:
                 E.calibrate(ob, ic, mc, K, log=Q, item_pool=("eb", 1), loadings_tau=None)
             except ValueError:

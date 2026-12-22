@@ -52,7 +52,7 @@ OUT = Path(os.environ.get("EF_OUT", HERE / "out" / "e3-forgetting"))   # EF_OUT:
 FIT_WORLDS = ((2, 0), (3, 1))
 SCORE_SEEDS = (0, 1, 39, 40)
 FLOWN = dict(decay_read=True, engine="own", first_encounter=3, mc_floor=None, ref_cr_only=True, item_pool=("eb", 1),
-             gap_term="step+dose@all", loadings_tau=None)   # the flown E3 (the "accept" variant of estimator_recovery.py), as Part L
+             gap_term="step+dose@all", loadings_tau=None, nest=None)   # the flown E3 (the "accept" variant of estimator_recovery.py), as Part L
 FAMILIES = ("NONE", "POW-WE", "POW-FIT", "EXP-FIT", "ACTR", "MCM", "RSIM")
 CANDIDATES = FAMILIES
 FIT_LAWS = {"POW-FIT": ("pow", ("u", "b"), (np.log(1.0), np.log(0.10))),
@@ -274,7 +274,7 @@ def claims(at, m, o, snaps, cut):
         T = np.full(len(learners), float(s["T"]))
         nq = len(learners)
         kk = np.broadcast_to(comps, (nq, len(comps)))
-        Q, Sv, N = E.sites_at(o, li, T, K)
+        Q, Sv, N = E.sites_at(o, li, T, K, read=E.CLAIM_READ_EARLIER)
         Q[~present], Sv[~present], N[~present] = 0, 0, 0
         post = E.posterior(m.prior, Q, Sv)
         bx = m.beta * np.log1p(N)

@@ -970,6 +970,34 @@
    "reason": "The graph prior, an option off by default (run_filter(graph=...), run by run_filter_graph at rank 1 + R): off (graph None and absent from m.meta), the only added lines are the dispatch and every line the spec covers runs as before, byte-identical (checks/test_e3_graph_prior.py OFF); at w 0 the option equals E3 to 1e-9 (W0)"
   },
   {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "514b1e923cb1cb6fc084d214b302f0bf2a775d2efad29a1ad4d11f89fa6633c3",
+   "to": "f8dabf0e26fcf24b308f2a5f96e801698894949d50294d0671587008e1cf4085",
+   "reason": "The learner-by-format offset, an option off by default (run_filter(format_offset=...), set_format_offset): off (format_offset None and absent from m.meta) or at sf2 0, the added lines are skipped and every line the spec covers runs as before, byte-identical (checks/test_e3_format_offset.py OFF, META, ZERO)"
+  },
+  {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "f8dabf0e26fcf24b308f2a5f96e801698894949d50294d0671587008e1cf4085",
+   "to": "025e92c96befddbefac65e0b735fcd90d829f6830ba1d6644d17e91619309648",
+   "reason": "The nested learner level, an option off by default (run_filter(nest=...), set_nest): off (nest None and absent from m.meta) or at (su2, sd2) = (0, 0), the added lines are skipped and every line the spec covers runs as before, byte-identical (checks/test_e3_nest.py OFF, META); its corners equal the single learner level and the format offset exactly (CORNER-ONE, CORNER-FO)"
+  },
+  {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "025e92c96befddbefac65e0b735fcd90d829f6830ba1d6644d17e91619309648",
+   "to": "d96b6a166249b7cc483ea4a8757537e7170e1424e832ba211387f8d3566a1e1f",
+   "reason": "NEST by default (D0080) is set by calibrate on the model (m.meta[\"nest\"]); run_filter gains only the lines that resolve a calibrate-default NEST to off beside an option it is not built with (out[\"nest_off\"]) and keep the graph and K16 dispatch's outputs with that note. With no \"nest\" in m.meta (calibrate(nest=None), E3_EARLIER, E3_BEFORE_NEST, any model calibrated before D0080) or nest=NEST_OFF, every line the spec covers runs as before, byte-identical (checks/test_e3_nest_default.py IDENTITY, OFF; checks/test_e3_nest.py OFF, META). The spec's E3 step is the filter of a model without NEST; the NEST step is not in the Lean spec."
+  },
+  {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "d96b6a166249b7cc483ea4a8757537e7170e1424e832ba211387f8d3566a1e1f",
+   "to": "f53e77c334bff690b37c30f9c0535e4fcfac4d7c4b4ad56cf246d1e2d5799a5f",
+   "reason": "general_forgetting, an option off by default (run_filter(spare_general=True, general_forgetting=law)): the spare_general store decays by its own stateless law (two forgetting rates). Off (general_forgetting None and absent from m.meta) the added lines are skipped and every line the spec covers runs as before, byte-identical (checks/test_e3_general_forgetting.py OFF); NoForget equals spare_general alone and the law equal to FORGET equals E3 without spare_general, bit for bit (NONE-LAW, SAME-LAW). The spec's E3 step is the filter without spare_general; the option is not in the Lean spec."
+  },
+  {
    "file": "model/world.py",
    "function": "attempt",
    "from": "4994dce59a78fba073a14d54c5f5e886cc50e9a763066079426ac67f5ab3ac38",

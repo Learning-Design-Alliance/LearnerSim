@@ -1521,7 +1521,7 @@ def job_e3spread(P, fold):
     stem = f"e3spread-f{fold}"
     try:
         m = ES.calibrate(ob.subset(~te), item_comp, item_mc, K, log=lambda *a: None, item_pool=PF.ITEM_POOL,
-                         loadings_tau=None, gap_term=GAP_FORM, **PF.CAL_KW_A12)          # A12: the E3 job_e3 fits
+                         loadings_tau=None, nest=None, gap_term=GAP_FORM, **PF.CAL_KW_A12)          # A12: the E3 job_e3 fits
         at = ES.Att(ob.subset(te))
         assert np.array_equal(at.ob.t, df.t.values[rws]) and np.array_equal(at.ob.l, users[rws])
         o = ES.run_filter(at, m, adf=True, decay_read=True, engine="own")
