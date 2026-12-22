@@ -119,6 +119,10 @@ jobs:
         run: python3 checks/test_check_spec_drift.py
       - name: Install the pinned versions and hypothesis
         run: python3 -m pip install -r model/requirements.txt -r checks/requirements-spec.txt
+      - name: The memory kernels are their one source's printed text (formal/bridge/generate.py --check)
+        run: python3 formal/bridge/generate.py --check
+      - name: The memory kernels' contracts and proved relations, as doubles (checks/test_memory_kernels.py; the bridge runs in formal.yml)
+        run: python3 checks/test_memory_kernels.py
       - name: The spec's invariants as property tests on the Python (checks/test_spec_properties.py)
         env:
           OMP_NUM_THREADS: "1"

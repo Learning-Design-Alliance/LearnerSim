@@ -1,12 +1,17 @@
 # The Lean project in formal/: build it with warnings as errors (lakefile.toml), then the axiom audit, which fails
 # unless every theorem named in formal/Audit.lean depends on Lean's standard axioms only (formal/check_axioms.py).
-# The supports job does the same for formal/supports/ (with Mathlib). Runs when formal/ or this workflow changes.
+# The supports job does the same for formal/supports/ (with Mathlib). The lean job also runs the memory bridge: the
+# executable Lean kernels against the Python on the same inputs (checks/test_memory_kernels.py, BRIDGE_REQUIRED=1).
+# Runs when formal/, the memory module (model/world.py, model/memory_kernels.py) or this workflow changes, so a change
+# to a proved function's body rebuilds its proofs (tools/proof_obligations.py).
 name: formal
 on:
   push:
-    paths: ["formal/**", ".github/workflows/formal.yml"]
+    paths: ["formal/**", "model/world.py", "model/memory_kernels.py", "checks/test_memory_kernels.py",
+            ".github/workflows/formal.yml"]
   pull_request:
-    paths: ["formal/**", ".github/workflows/formal.yml"]
+    paths: ["formal/**", "model/world.py", "model/memory_kernels.py", "checks/test_memory_kernels.py",
+            ".github/workflows/formal.yml"]
 permissions:
   contents: read
 jobs:
@@ -30,6 +35,15 @@ jobs:
         run: |
           lake env lean -DwarningAsError=true Audit.lean | tee axioms.txt
           python3 check_axioms.py axioms.txt
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions and hypothesis
+        run: python3 -m pip install -r model/requirements.txt -r checks/requirements-spec.txt
+      - name: The memory bridge (executable Lean against the Python, bit for bit or within its ulp bound)
+        env:
+          BRIDGE_REQUIRED: "1"
+        run: python3 checks/test_memory_kernels.py
   supports:
     # formal/supports/: a separate package that depends on Mathlib (v4.19.0, prebuilt .olean files from its cache).
     runs-on: ubuntu-24.04
@@ -51,3 +65,30 @@ jobs:
         run: |
           lake env lean -DwarningAsError=true Audit.lean | tee axioms.txt
           python3 check_axioms.py axioms.txt
+  mutation:
+    # The memory module's mutation score (tools/mutation_memory.py): one planted fault per mutant on the lines the
+    # release base runs; fails if the share of mutants some check catches falls below the committed ratchet
+    # (checks/mutation-memory.json). Rescores from scratch whenever the code or its checks change.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+      - name: Install the pinned toolchain (formal/lean-toolchain) and build formal/ (the bridge)
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee  # v1.7.1
+        with:
+          lake-package-directory: formal
+          auto-config: false
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions and hypothesis
+        run: python3 -m pip install -r model/requirements.txt -r checks/requirements-spec.txt
+      - name: Mutation score and its ratchet
+        env:
+          OMP_NUM_THREADS: "1"
+          BRIDGE_REQUIRED: "1"
+        run: python3 tools/mutation_memory.py --check

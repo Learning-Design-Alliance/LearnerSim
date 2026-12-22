@@ -36,7 +36,8 @@
    ],
    "tests": [
     "checks/test_spec_properties.py::test_decay_split_above_floor",
-    "checks/test_spec_properties.py::test_decay_bounds"
+    "checks/test_spec_properties.py::test_decay_bounds",
+    "checks/test_memory_kernels.py::test_world_glue"
    ]
   },
   {
@@ -93,7 +94,8 @@
    "tests": [
     "checks/test_spec_properties.py::test_decay_split_above_floor",
     "checks/test_spec_properties.py::test_decay_bounds",
-    "checks/test_spec_properties.py::test_school_day_calls"
+    "checks/test_spec_properties.py::test_school_day_calls",
+    "checks/test_memory_kernels.py::test_world_glue"
    ]
   },
   {
@@ -115,7 +117,8 @@
     "_g9_set_ret"
    ],
    "tests": [
-    "checks/test_spec_properties.py::test_practice_memory_path"
+    "checks/test_spec_properties.py::test_practice_memory_path",
+    "checks/test_memory_kernels.py::test_world_glue"
    ]
   },
   {
@@ -125,7 +128,8 @@
     "_g9_add"
    ],
    "tests": [
-    "checks/test_spec_properties.py::test_practice_memory_path"
+    "checks/test_spec_properties.py::test_practice_memory_path",
+    "checks/test_memory_kernels.py::test_world_glue"
    ]
   },
   {
@@ -145,7 +149,8 @@
     "space"
    ],
    "tests": [
-    "checks/test_spec_properties.py::test_space_first_retrieval_only"
+    "checks/test_spec_properties.py::test_space_first_retrieval_only",
+    "checks/test_memory_kernels.py::test_world_glue"
    ]
   },
   {
@@ -790,6 +795,105 @@
    "tests": [
     "checks/test_spec_properties.py::test_claim_lapse_features"
    ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.ret",
+   "file": "model/memory_kernels.py",
+   "functions": [
+    "ret"
+   ],
+   "tests": [
+    "checks/test_memory_kernels.py::test_contracts",
+    "checks/test_memory_kernels.py::test_bridge"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.setRet",
+   "file": "model/memory_kernels.py",
+   "functions": [
+    "set_ret_theta"
+   ],
+   "tests": [
+    "checks/test_memory_kernels.py::test_contracts",
+    "checks/test_memory_kernels.py::test_bridge"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.factor",
+   "file": "model/memory_kernels.py",
+   "functions": [
+    "factor"
+   ],
+   "tests": [
+    "checks/test_memory_kernels.py::test_contracts",
+    "checks/test_memory_kernels.py::test_bridge"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.floorOf",
+   "file": "model/memory_kernels.py",
+   "functions": [
+    "floor_of"
+   ],
+   "tests": [
+    "checks/test_memory_kernels.py::test_contracts",
+    "checks/test_memory_kernels.py::test_bridge"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.compStep",
+   "file": "model/memory_kernels.py",
+   "functions": [
+    "toward"
+   ],
+   "tests": [
+    "checks/test_memory_kernels.py::test_contracts",
+    "checks/test_memory_kernels.py::test_bridge"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.famStep",
+   "file": "model/memory_kernels.py",
+   "functions": [
+    "fam_floor"
+   ],
+   "tests": [
+    "checks/test_memory_kernels.py::test_contracts",
+    "checks/test_memory_kernels.py::test_bridge"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.g9Add",
+   "file": "model/memory_kernels.py",
+   "functions": [
+    "g9_add"
+   ],
+   "tests": [
+    "checks/test_memory_kernels.py::test_contracts",
+    "checks/test_memory_kernels.py::test_bridge"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.spaceMult",
+   "file": "model/memory_kernels.py",
+   "functions": [
+    "space_mult"
+   ],
+   "tests": [
+    "checks/test_memory_kernels.py::test_contracts",
+    "checks/test_memory_kernels.py::test_bridge"
+   ]
+  },
+  {
+   "lean": "LearnerSimSpec.Memory.newS",
+   "file": "model/memory_kernels.py",
+   "functions": [
+    "new_s"
+   ],
+   "tests": [
+    "checks/test_memory_kernels.py::test_contracts",
+    "checks/test_memory_kernels.py::test_bridge"
+   ]
   }
  ],
  "hashes": {
@@ -843,6 +947,17 @@
    "_lapse_tail": "e6af953e545c15c1ed8de8efb4a0f74bc016aca0bfd363e727981dc98c690d2d",
    "lapse_mass": "544cc440851a02574aa7a51c0cdd2c3f30b298be3c516d37ffb10a403a7b8b58",
    "read_claims": "9ad1c05e58df6f22ae8a90d35dcf7c917d89882cb95506071facbdfc3d211f52"
+  },
+  "model/memory_kernels.py": {
+   "ret": "694f039a041be79f2e1761e81422cd0fb0e90515b7cddfd16371cb7e8d900df3",
+   "set_ret_theta": "3a68e7abc626e16b8399ed70d556d5bdae8e54d39d4bdc5fad0a0b03212f3aef",
+   "factor": "1c9b3f3a9d85eb0a21f91482481438a0203e796fc962ad91a6805053547a3c87",
+   "floor_of": "9e0c43f2c46ddfbfb59f47f9691ec4b15a9dfa7b8671e5facfe3a5305d788fc7",
+   "toward": "381a122be347772d3e926c72610618ba4b57dd77506ccb1e2fa955171e81e438",
+   "fam_floor": "e419c9c29ceddae40f841d1415cea30bd6307f0d865441fc98b6803eadb6ce56",
+   "g9_add": "d2a9dfd61ee082e410500ac62fce4689f31a5240ed2f94293d2e4c99557b987d",
+   "space_mult": "fc4cb38fd773d65f1916dccf8f65ae3b891c81c13cb68f16e5c7a54d793b3626",
+   "new_s": "24e7898fc86b415cb183202fa1f21c221782e9c1d761074b2890af6dacc3135f"
   }
  },
  "switches": {
@@ -1003,6 +1118,48 @@
    "from": "4994dce59a78fba073a14d54c5f5e886cc50e9a763066079426ac67f5ab3ac38",
    "to": "7ead906596e9b6d10da23043267e61efa7990154891af091e70cfbe85adca338",
    "reason": "The feedback-type lever, a keyword that is None by default (attempt(feedback=)): None shows the answer as before, so every line the spec covers runs as before and the outputs are byte-identical (checks/test_feedback_type.py I1, against the pre-lever world.py); the spec assumes feedback None. With a type that shows no answer, a failed attempt's gain, familiarity, correct_error and feedback restudy are left out"
+   },
+   {
+   "file": "model/world.py",
+   "function": "_g9_m1_ret",
+   "from": "dc83f05e5ff670acd2f349df11d134e9cbb7a67dd845217c8aa75b0baee0b6f1",
+   "to": "124ff1c6ed25b8bfb5c552eada8ea583bb2f5711799e513ff5c2959b49468229",
+   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against the code before the kernels; the kernels' hashes are recorded under model/memory_kernels.py"
+  },
+  {
+   "file": "model/world.py",
+   "function": "_g9_set_ret",
+   "from": "de55b0776145d6185c1a45fd9d307219d3ab44eae2ed08371ffd5a847fa6a116",
+   "to": "f577c7e0f730165b35d8bd51c35e66b6b87645e7ace6d6b704da4328200f545c",
+   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against the code before the kernels; the kernels' hashes are recorded under model/memory_kernels.py"
+  },
+  {
+   "file": "model/world.py",
+   "function": "decay_to",
+   "from": "11aa7b1035e880ebd05fa7ad3fa72fc18eca948a61562a52e1310655515c8378",
+   "to": "0e0741b942ee08b84625d1507cb434c7454a21b2564bde97ebec772c4b5a585c",
+   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against the code before the kernels; the kernels' hashes are recorded under model/memory_kernels.py"
+  },
+  {
+   "file": "model/world.py",
+   "function": "_g9_m1_event",
+   "from": "410b9f8d71758347ff534f08d84a24b88da832d0eaf7526cedfbc583fe4de564",
+   "to": "64e15a4afd030417849ed45fd8901c6dab54e421ab10e04b1806aff8fdfde031",
+   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against the code before the kernels; the kernels' hashes are recorded under model/memory_kernels.py"
+  },
+  {
+   "file": "model/world.py",
+   "function": "_g9_add",
+   "from": "6a6dd89132b3eff1fc89176333871625ee6f9a32dbaf8cfcfa2d72ab85f04c1f",
+   "to": "184dc70791546e0405889dd8829df2593c60c569cd643e853dcb270aac75d9ac",
+   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against the code before the kernels; the kernels' hashes are recorded under model/memory_kernels.py"
+  },
+  {
+   "file": "model/world.py",
+   "function": "space",
+   "from": "f169cf98ce7f8b6e8d86e74913d2de6c55df1240c9ce3ff758d967a7b0bf0417",
+   "to": "5901cd13ef4e6884175c38b124237a020ca27819097faeb9f9208deb0345fcb7",
+   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against the code before the kernels; the kernels' hashes are recorded under model/memory_kernels.py"
   }
  ]
 }

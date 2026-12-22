@@ -1,6 +1,14 @@
 name = "learnersim_formal"
-defaultTargets = ["LearnerSimAudit"]
+defaultTargets = ["LearnerSimAudit", "LearnerSimBridge", "memory-bridge"]
 
 [[lean_lib]]
 name = "LearnerSimAudit"
 moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "LearnerSimBridge"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_exe]]
+name = "memory-bridge"
+root = "LearnerSimBridge.Main"

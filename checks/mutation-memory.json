@@ -1,0 +1,918 @@
+{
+ "about": "Mutation score of the memory module (tools/mutation_memory.py). runs: rows keyed by suite and a hash of the code and its checks; baseline: the score of the spec suite on dev just before the kernels existed (world.py's memory functions only); ratchet: the floor --check enforces.",
+ "baseline": {
+  "code": "dev, before the kernels",
+  "suite": "spec",
+  "mutants": 164,
+  "killed": 83,
+  "score": 0.5061,
+  "survivors": [
+   "world.py:_g9_add:27:0 line 4983: if-expression arms swapped",
+   "world.py:_g9_add:30:0 line 4984: Div->Mult",
+   "world.py:_g9_add:48:0 line 4983: Eq->NotEq",
+   "world.py:_g9_add:49:0 line 4983: Sub->Add",
+   "world.py:_g9_add:62:0 line 4987: constant 3 moved",
+   "world.py:_g9_add:77:0 line 4983: constant 2 moved",
+   "world.py:_g9_add:78:0 line 4983: constant 1.0 moved",
+   "world.py:_g9_add:91:0 line 4984: constant 1e-06 moved",
+   "world.py:_g9_add:9:0 line 4979: Gt->GtE",
+   "world.py:_g9_decay:156:0 line 5002: constant 3 moved",
+   "world.py:_g9_decay:157:0 line 5002: constant 4 moved",
+   "world.py:_g9_decay:19:0 line 4999: minimum->maximum",
+   "world.py:_g9_decay:20:0 line 5000: Eq->NotEq",
+   "world.py:_g9_decay:36:0 line 4994: Gt->GtE",
+   "world.py:_g9_decay:36:1 line 4994: Gt->Lt",
+   "world.py:_g9_decay:47:0 line 5000: constant 1 moved",
+   "world.py:_g9_m1_event:125:0 line 5217: Div->Mult",
+   "world.py:_g9_m1_event:126:0 line 5218: Mult->Div",
+   "world.py:_g9_m1_event:128:0 line 5218: Sub->Add",
+   "world.py:_g9_m1_event:137:0 line 5221: Mult->Div",
+   "world.py:_g9_m1_event:139:0 line 5221: Sub->Add",
+   "world.py:_g9_m1_event:163:0 line 5225: Mult->Div",
+   "world.py:_g9_m1_event:207:0 line 5217: drop unary minus",
+   "world.py:_g9_m1_event:209:0 line 5217: maximum->minimum",
+   "world.py:_g9_m1_event:210:0 line 5218: Sub->Add",
+   "world.py:_g9_m1_event:212:0 line 5218: Sub->Add",
+   "world.py:_g9_m1_event:213:0 line 5218: constant 1 moved",
+   "world.py:_g9_m1_event:227:0 line 5221: constant 1 moved",
+   "world.py:_g9_m1_event:26:1 line 5217: where arms swapped",
+   "world.py:_g9_m1_event:287:0 line 5217: maximum->minimum",
+   "world.py:_g9_m1_event:28:0 line 5218: Add->Sub",
+   "world.py:_g9_m1_event:290:0 line 5217: constant 1e-09 moved",
+   "world.py:_g9_m1_event:293:0 line 5218: constant 1 moved",
+   "world.py:_g9_m1_event:294:0 line 5218: constant 1 moved",
+   "world.py:_g9_m1_event:298:0 line 5218: drop unary minus",
+   "world.py:_g9_m1_event:30:0 line 5219: Eq->NotEq",
+   "world.py:_g9_m1_event:326:0 line 5217: Sub->Add",
+   "world.py:_g9_m1_event:327:0 line 5217: constant 0 moved",
+   "world.py:_g9_m1_event:336:0 line 5218: constant 1.0 moved",
+   "world.py:_g9_m1_event:34:0 line 5221: Add->Sub",
+   "world.py:_g9_m1_event:35:0 line 5222: Gt->GtE",
+   "world.py:_g9_m1_event:35:1 line 5222: Gt->Lt",
+   "world.py:_g9_m1_event:39:1 line 5225: where arms swapped",
+   "world.py:_g9_m1_event:61:0 line 5217: constant 0.0 moved",
+   "world.py:_g9_m1_event:63:0 line 5218: constant 1 moved",
+   "world.py:_g9_m1_event:65:0 line 5218: Div->Mult",
+   "world.py:_g9_m1_event:69:0 line 5219: constant 1 moved",
+   "world.py:_g9_m1_event:75:1 line 5221: where arms swapped",
+   "world.py:_g9_m1_event:77:0 line 5221: Mult->Div",
+   "world.py:_g9_m1_event:80:0 line 5222: constant 0 moved",
+   "world.py:_g9_m1_event:90:0 line 5225: maximum->minimum",
+   "world.py:_g9_m1_event:91:1 line 5225: where arms swapped",
+   "world.py:_g9_m1_ret:20:0 line 5211: constant 1e-09 moved",
+   "world.py:_g9_set_ret:123:0 line 4959: maximum->minimum",
+   "world.py:_g9_set_ret:160:0 line 4959: Sub->Add",
+   "world.py:_g9_set_ret:161:0 line 4959: constant 0 moved",
+   "world.py:_g9_set_ret:35:0 line 4958: maximum->minimum",
+   "world.py:_g9_set_ret:40:0 line 4959: GtE->Gt",
+   "world.py:_g9_set_ret:76:0 line 4959: constant 0 moved",
+   "world.py:_g9_set_ret:82:0 line 4960: minimum->maximum",
+   "world.py:decay_to:113:0 line 2563: min->max",
+   "world.py:decay_to:175:0 line 2545: Gt->GtE",
+   "world.py:decay_to:175:1 line 2545: Gt->Lt",
+   "world.py:decay_to:185:0 line 2549: Div->Mult",
+   "world.py:decay_to:19:0 line 2527: LtE->Lt",
+   "world.py:decay_to:200:0 line 2557: Gt->GtE",
+   "world.py:decay_to:223:0 line 2563: Mult->Div",
+   "world.py:decay_to:224:0 line 2563: constant 1.0 moved",
+   "world.py:decay_to:232:0 line 2564: Gt->GtE",
+   "world.py:decay_to:232:1 line 2564: Gt->Lt",
+   "world.py:decay_to:235:0 line 2564: Mult->Div",
+   "world.py:decay_to:286:0 line 2545: constant 0 moved",
+   "world.py:decay_to:44:0 line 2561: Mult->Div",
+   "world.py:decay_to:48:0 line 2563: Mult->Div",
+   "world.py:decay_to:50:1 line 2564: where arms swapped",
+   "world.py:decay_to:79:0 line 2539: constant 0 moved",
+   "world.py:decay_to:92:0 line 2549: if-expression arms swapped",
+   "world.py:space:138:0 line 2349: Pow->Mult",
+   "world.py:space:167:0 line 2349: Div->Mult",
+   "world.py:space:169:0 line 2349: drop unary minus",
+   "world.py:space:291:0 line 2354: Mult->Div"
+  ]
+ },
+ "runs": {
+  "all:123b8df7d23499c1": {
+   "mutants": {
+    "world.py:space:18:0": {
+     "line": 2371,
+     "fault": "Sub->Add",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:space:34:1": {
+     "line": 2372,
+     "fault": "GtE->LtE",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:space:36:1": {
+     "line": 2372,
+     "fault": "GtE->LtE",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:space:53:0": {
+     "line": 2372,
+     "fault": "constant 0 moved",
+     "killed_by": "test_space_first_retrieval_only"
+    },
+    "world.py:space:101:0": {
+     "line": 2377,
+     "fault": "Eq->NotEq",
+     "killed_by": null
+    },
+    "world.py:space:140:0": {
+     "line": 2378,
+     "fault": "Mult->Div",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:18:1": {
+     "line": 2560,
+     "fault": "LtE->GtE",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:26:1": {
+     "line": 2570,
+     "fault": "GtE->LtE",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:30:0": {
+     "line": 2572,
+     "fault": "maximum->minimum",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:69:0": {
+     "line": 2570,
+     "fault": "constant 0 moved",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:73:0": {
+     "line": 2571,
+     "fault": "Sub->Add",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:77:0": {
+     "line": 2572,
+     "fault": "Sub->Add",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:100:1": {
+     "line": 2593,
+     "fault": "where arms swapped",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:170:0": {
+     "line": 2578,
+     "fault": "Gt->GtE",
+     "killed_by": null
+    },
+    "world.py:decay_to:180:0": {
+     "line": 2582,
+     "fault": "Div->Mult",
+     "killed_by": null
+    },
+    "world.py:decay_to:195:1": {
+     "line": 2590,
+     "fault": "Gt->Lt",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:226:0": {
+     "line": 2596,
+     "fault": "Gt->GtE",
+     "killed_by": null
+    },
+    "world.py:decay_to:281:0": {
+     "line": 2578,
+     "fault": "constant 0 moved",
+     "killed_by": null
+    },
+    "world.py:_g9_set_ret:12:0": {
+     "line": 4997,
+     "fault": "if-expression arms swapped",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_add:9:0": {
+     "line": 5017,
+     "fault": "Gt->GtE",
+     "killed_by": null
+    },
+    "world.py:_g9_add:21:0": {
+     "line": 5017,
+     "fault": "constant 0 moved",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_add:32:0": {
+     "line": 5025,
+     "fault": "Eq->NotEq",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_add:48:0": {
+     "line": 5021,
+     "fault": "Sub->Add",
+     "killed_by": null
+    },
+    "world.py:_g9_add:55:0": {
+     "line": 5022,
+     "fault": "Mult->Div",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_add:63:0": {
+     "line": 5025,
+     "fault": "constant 3 moved",
+     "killed_by": null
+    },
+    "world.py:_g9_add:79:0": {
+     "line": 5021,
+     "fault": "constant 1.0 moved",
+     "killed_by": null
+    },
+    "world.py:_g9_decay:20:0": {
+     "line": 5038,
+     "fault": "Eq->NotEq",
+     "killed_by": null
+    },
+    "world.py:_g9_decay:36:0": {
+     "line": 5032,
+     "fault": "Gt->GtE",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_decay:47:0": {
+     "line": 5038,
+     "fault": "constant 1 moved",
+     "killed_by": null
+    },
+    "world.py:_g9_decay:76:0": {
+     "line": 5032,
+     "fault": "constant 0 moved",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_decay:157:0": {
+     "line": 5040,
+     "fault": "constant 4 moved",
+     "killed_by": null
+    },
+    "world.py:_g9_m1_event:21:0": {
+     "line": 5255,
+     "fault": "Eq->NotEq",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_m1_event:22:1": {
+     "line": 5256,
+     "fault": "Gt->Lt",
+     "killed_by": null
+    },
+    "world.py:_g9_m1_event:48:0": {
+     "line": 5256,
+     "fault": "constant 0 moved",
+     "killed_by": null
+    },
+    "memory_kernels.py:ret:17:0": {
+     "line": 34,
+     "fault": "Div->Mult",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:ret:26:0": {
+     "line": 34,
+     "fault": "maximum->minimum",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:ret:34:0": {
+     "line": 34,
+     "fault": "Sub->Add",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:set_ret_theta:14:0": {
+     "line": 48,
+     "fault": "Mult->Div",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:set_ret_theta:26:0": {
+     "line": 48,
+     "fault": "Sub->Add",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:set_ret_theta:28:1": {
+     "line": 49,
+     "fault": "GtE->LtE",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:set_ret_theta:30:0": {
+     "line": 49,
+     "fault": "maximum->minimum",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:set_ret_theta:48:0": {
+     "line": 49,
+     "fault": "minimum->maximum",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:set_ret_theta:51:0": {
+     "line": 49,
+     "fault": "minimum->maximum",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:set_ret_theta:72:0": {
+     "line": 49,
+     "fault": "Sub->Add",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:factor:9:0": {
+     "line": 62,
+     "fault": "Div->Mult",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:factor:16:0": {
+     "line": 62,
+     "fault": "Add->Sub",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:factor:22:0": {
+     "line": 62,
+     "fault": "Div->Mult",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:factor:25:0": {
+     "line": 62,
+     "fault": "Div->Mult",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:floor_of:16:0": {
+     "line": 73,
+     "fault": "Mult->Div",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:toward:16:0": {
+     "line": 88,
+     "fault": "Mult->Div",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:fam_floor:9:0": {
+     "line": 100,
+     "fault": "Mult->Div",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:fam_floor:21:0": {
+     "line": 100,
+     "fault": "Mult->Div",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:g9_add:10:0": {
+     "line": 112,
+     "fault": "Add->Sub",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:g9_add:26:0": {
+     "line": 112,
+     "fault": "maximum->minimum",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:space_mult:20:0": {
+     "line": 125,
+     "fault": "Add->Sub",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:space_mult:32:0": {
+     "line": 125,
+     "fault": "Mult->Div",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:space_mult:39:0": {
+     "line": 125,
+     "fault": "constant 1 moved",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:space_mult:42:0": {
+     "line": 125,
+     "fault": "constant 1 moved",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:space_mult:45:0": {
+     "line": 125,
+     "fault": "constant 1 moved",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:new_s:19:1": {
+     "line": 139,
+     "fault": "where arms swapped",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:37:0": {
+     "line": 139,
+     "fault": "constant 0 moved",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:41:1": {
+     "line": 140,
+     "fault": "where arms swapped",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:new_s:68:0": {
+     "line": 140,
+     "fault": "Mult->Div",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:new_s:73:0": {
+     "line": 139,
+     "fault": "drop unary minus",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:new_s:91:0": {
+     "line": 140,
+     "fault": "Add->Sub",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:new_s:94:0": {
+     "line": 140,
+     "fault": "Mult->Div",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:new_s:108:0": {
+     "line": 140,
+     "fault": "constant 1 moved",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:new_s:115:0": {
+     "line": 140,
+     "fault": "Mult->Div",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:new_s:119:0": {
+     "line": 139,
+     "fault": "Sub->Add",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:126:0": {
+     "line": 140,
+     "fault": "Mult->Div",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:new_s:137:0": {
+     "line": 140,
+     "fault": "constant 1 moved",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:148:0": {
+     "line": 140,
+     "fault": "Sub->Add",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:161:0": {
+     "line": 140,
+     "fault": "constant 1 moved",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:166:0": {
+     "line": 140,
+     "fault": "drop unary minus",
+     "killed_by": "test_contracts"
+    },
+    "world.py:space:34:0": {
+     "line": 2372,
+     "fault": "GtE->Gt",
+     "killed_by": "test_space_first_retrieval_only"
+    },
+    "world.py:space:36:0": {
+     "line": 2372,
+     "fault": "GtE->Gt",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:space:40:0": {
+     "line": 2375,
+     "fault": "Eq->NotEq",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:space:56:0": {
+     "line": 2372,
+     "fault": "constant 1 moved",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:space:105:0": {
+     "line": 2378,
+     "fault": "minimum->maximum",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:18:0": {
+     "line": 2560,
+     "fault": "LtE->Lt",
+     "killed_by": null
+    },
+    "world.py:decay_to:26:0": {
+     "line": 2570,
+     "fault": "GtE->Gt",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:28:0": {
+     "line": 2571,
+     "fault": "maximum->minimum",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:47:1": {
+     "line": 2596,
+     "fault": "where arms swapped",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:72:0": {
+     "line": 2571,
+     "fault": "constant 0 moved",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:76:0": {
+     "line": 2572,
+     "fault": "constant 0 moved",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:89:0": {
+     "line": 2582,
+     "fault": "if-expression arms swapped",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:105:0": {
+     "line": 2594,
+     "fault": "Mult->Div",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:170:1": {
+     "line": 2578,
+     "fault": "Gt->Lt",
+     "killed_by": null
+    },
+    "world.py:decay_to:195:0": {
+     "line": 2590,
+     "fault": "Gt->GtE",
+     "killed_by": null
+    },
+    "world.py:decay_to:201:1": {
+     "line": 2592,
+     "fault": "where arms swapped",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:226:1": {
+     "line": 2596,
+     "fault": "Gt->Lt",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:decay_to:335:0": {
+     "line": 2592,
+     "fault": "Mult->Div",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_set_ret:21:0": {
+     "line": 4997,
+     "fault": "maximum->minimum",
+     "killed_by": null
+    },
+    "world.py:_g9_add:9:1": {
+     "line": 5017,
+     "fault": "Gt->Lt",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_add:27:0": {
+     "line": 5021,
+     "fault": "if-expression arms swapped",
+     "killed_by": null
+    },
+    "world.py:_g9_add:47:0": {
+     "line": 5021,
+     "fault": "Eq->NotEq",
+     "killed_by": null
+    },
+    "world.py:_g9_add:49:0": {
+     "line": 5021,
+     "fault": "constant 1.0 moved",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_add:57:0": {
+     "line": 5022,
+     "fault": "constant 1e-06 moved",
+     "killed_by": null
+    },
+    "world.py:_g9_add:78:0": {
+     "line": 5021,
+     "fault": "constant 2 moved",
+     "killed_by": null
+    },
+    "world.py:_g9_decay:19:0": {
+     "line": 5037,
+     "fault": "minimum->maximum",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_decay:23:0": {
+     "line": 5044,
+     "fault": "Eq->NotEq",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_decay:36:1": {
+     "line": 5032,
+     "fault": "Gt->Lt",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_decay:54:0": {
+     "line": 5044,
+     "fault": "constant 1 moved",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_decay:156:0": {
+     "line": 5040,
+     "fault": "constant 3 moved",
+     "killed_by": null
+    },
+    "world.py:_g9_m1_ret:12:0": {
+     "line": 5249,
+     "fault": "constant 1e-09 moved",
+     "killed_by": null
+    },
+    "world.py:_g9_m1_event:22:0": {
+     "line": 5256,
+     "fault": "Gt->GtE",
+     "killed_by": null
+    },
+    "world.py:_g9_m1_event:45:0": {
+     "line": 5255,
+     "fault": "constant 1 moved",
+     "killed_by": "test_world_glue"
+    },
+    "world.py:_g9_m1_event:102:0": {
+     "line": 5259,
+     "fault": "constant 1e-09 moved",
+     "killed_by": null
+    },
+    "memory_kernels.py:ret:24:0": {
+     "line": 34,
+     "fault": "drop unary minus",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:ret:29:0": {
+     "line": 34,
+     "fault": "maximum->minimum",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:ret:35:0": {
+     "line": 34,
+     "fault": "constant 0 moved",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:set_ret_theta:15:1": {
+     "line": 49,
+     "fault": "where arms swapped",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:set_ret_theta:28:0": {
+     "line": 49,
+     "fault": "GtE->Gt",
+     "killed_by": null
+    },
+    "memory_kernels.py:set_ret_theta:29:0": {
+     "line": 49,
+     "fault": "Add->Sub",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:set_ret_theta:45:0": {
+     "line": 49,
+     "fault": "constant 0 moved",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:set_ret_theta:50:0": {
+     "line": 49,
+     "fault": "Add->Sub",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:set_ret_theta:59:0": {
+     "line": 49,
+     "fault": "maximum->minimum",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:set_ret_theta:73:0": {
+     "line": 49,
+     "fault": "constant 0 moved",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:factor:14:0": {
+     "line": 62,
+     "fault": "Add->Sub",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:factor:20:0": {
+     "line": 62,
+     "fault": "constant 1 moved",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:factor:23:0": {
+     "line": 62,
+     "fault": "constant 1 moved",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:floor_of:9:0": {
+     "line": 73,
+     "fault": "maximum->minimum",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:toward:9:0": {
+     "line": 88,
+     "fault": "Add->Sub",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:toward:21:0": {
+     "line": 88,
+     "fault": "Sub->Add",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:fam_floor:14:0": {
+     "line": 100,
+     "fault": "minimum->maximum",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:fam_floor:22:0": {
+     "line": 100,
+     "fault": "constant 1.0 moved",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:g9_add:18:0": {
+     "line": 112,
+     "fault": "Div->Mult",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:space_mult:11:1": {
+     "line": 125,
+     "fault": "where arms swapped",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:space_mult:30:0": {
+     "line": 125,
+     "fault": "constant 1 moved",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:space_mult:37:0": {
+     "line": 125,
+     "fault": "Sub->Add",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:space_mult:41:0": {
+     "line": 125,
+     "fault": "Div->Mult",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:space_mult:44:0": {
+     "line": 125,
+     "fault": "Add->Sub",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:space_mult:47:0": {
+     "line": 125,
+     "fault": "Div->Mult",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:20:1": {
+     "line": 140,
+     "fault": "where arms swapped",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:40:0": {
+     "line": 140,
+     "fault": "maximum->minimum",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:new_s:57:0": {
+     "line": 139,
+     "fault": "Div->Mult",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:69:0": {
+     "line": 140,
+     "fault": "Add->Sub",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:new_s:75:0": {
+     "line": 139,
+     "fault": "maximum->minimum",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:92:1": {
+     "line": 140,
+     "fault": "where arms swapped",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:97:0": {
+     "line": 139,
+     "fault": "maximum->minimum",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:110:0": {
+     "line": 140,
+     "fault": "Div->Mult",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:117:0": {
+     "line": 140,
+     "fault": "Sub->Add",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:120:0": {
+     "line": 139,
+     "fault": "constant 0 moved",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:128:0": {
+     "line": 140,
+     "fault": "Sub->Add",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:146:0": {
+     "line": 140,
+     "fault": "Sub->Add",
+     "killed_by": "test_bridge"
+    },
+    "memory_kernels.py:new_s:149:0": {
+     "line": 140,
+     "fault": "constant 1 moved",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:new_s:162:0": {
+     "line": 140,
+     "fault": "constant 1 moved",
+     "killed_by": "test_contracts"
+    },
+    "memory_kernels.py:new_s:172:0": {
+     "line": 140,
+     "fault": "constant 1 moved",
+     "killed_by": "test_contracts"
+    }
+   },
+   "summary": {
+    "suite": "all",
+    "source": "123b8df7d23499c1",
+    "mutants": 148,
+    "killed": 121,
+    "score": 0.8176,
+    "unreached_sites": 116,
+    "seconds": 60.1,
+    "survivors": [
+     "memory_kernels.py:set_ret_theta:28:0 line 49: GtE->Gt",
+     "world.py:_g9_add:27:0 line 5021: if-expression arms swapped",
+     "world.py:_g9_add:47:0 line 5021: Eq->NotEq",
+     "world.py:_g9_add:48:0 line 5021: Sub->Add",
+     "world.py:_g9_add:57:0 line 5022: constant 1e-06 moved",
+     "world.py:_g9_add:63:0 line 5025: constant 3 moved",
+     "world.py:_g9_add:78:0 line 5021: constant 2 moved",
+     "world.py:_g9_add:79:0 line 5021: constant 1.0 moved",
+     "world.py:_g9_add:9:0 line 5017: Gt->GtE",
+     "world.py:_g9_decay:156:0 line 5040: constant 3 moved",
+     "world.py:_g9_decay:157:0 line 5040: constant 4 moved",
+     "world.py:_g9_decay:20:0 line 5038: Eq->NotEq",
+     "world.py:_g9_decay:47:0 line 5038: constant 1 moved",
+     "world.py:_g9_m1_event:102:0 line 5259: constant 1e-09 moved",
+     "world.py:_g9_m1_event:22:0 line 5256: Gt->GtE",
+     "world.py:_g9_m1_event:22:1 line 5256: Gt->Lt",
+     "world.py:_g9_m1_event:48:0 line 5256: constant 0 moved",
+     "world.py:_g9_m1_ret:12:0 line 5249: constant 1e-09 moved",
+     "world.py:_g9_set_ret:21:0 line 4997: maximum->minimum",
+     "world.py:decay_to:170:0 line 2578: Gt->GtE",
+     "world.py:decay_to:170:1 line 2578: Gt->Lt",
+     "world.py:decay_to:180:0 line 2582: Div->Mult",
+     "world.py:decay_to:18:0 line 2560: LtE->Lt",
+     "world.py:decay_to:195:0 line 2590: Gt->GtE",
+     "world.py:decay_to:226:0 line 2596: Gt->GtE",
+     "world.py:decay_to:281:0 line 2578: constant 0 moved",
+     "world.py:space:101:0 line 2377: Eq->NotEq"
+    ]
+   }
+  }
+ },
+ "ratchet": {
+  "all": 0.8176
+ },
+ "latest_all": {
+  "suite": "all",
+  "source": "123b8df7d23499c1",
+  "mutants": 148,
+  "killed": 121,
+  "score": 0.8176,
+  "unreached_sites": 116,
+  "seconds": 60.1,
+  "survivors": [
+   "memory_kernels.py:set_ret_theta:28:0 line 49: GtE->Gt",
+   "world.py:_g9_add:27:0 line 5021: if-expression arms swapped",
+   "world.py:_g9_add:47:0 line 5021: Eq->NotEq",
+   "world.py:_g9_add:48:0 line 5021: Sub->Add",
+   "world.py:_g9_add:57:0 line 5022: constant 1e-06 moved",
+   "world.py:_g9_add:63:0 line 5025: constant 3 moved",
+   "world.py:_g9_add:78:0 line 5021: constant 2 moved",
+   "world.py:_g9_add:79:0 line 5021: constant 1.0 moved",
+   "world.py:_g9_add:9:0 line 5017: Gt->GtE",
+   "world.py:_g9_decay:156:0 line 5040: constant 3 moved",
+   "world.py:_g9_decay:157:0 line 5040: constant 4 moved",
+   "world.py:_g9_decay:20:0 line 5038: Eq->NotEq",
+   "world.py:_g9_decay:47:0 line 5038: constant 1 moved",
+   "world.py:_g9_m1_event:102:0 line 5259: constant 1e-09 moved",
+   "world.py:_g9_m1_event:22:0 line 5256: Gt->GtE",
+   "world.py:_g9_m1_event:22:1 line 5256: Gt->Lt",
+   "world.py:_g9_m1_event:48:0 line 5256: constant 0 moved",
+   "world.py:_g9_m1_ret:12:0 line 5249: constant 1e-09 moved",
+   "world.py:_g9_set_ret:21:0 line 4997: maximum->minimum",
+   "world.py:decay_to:170:0 line 2578: Gt->GtE",
+   "world.py:decay_to:170:1 line 2578: Gt->Lt",
+   "world.py:decay_to:180:0 line 2582: Div->Mult",
+   "world.py:decay_to:18:0 line 2560: LtE->Lt",
+   "world.py:decay_to:195:0 line 2590: Gt->GtE",
+   "world.py:decay_to:226:0 line 2596: Gt->GtE",
+   "world.py:decay_to:281:0 line 2578: constant 0 moved",
+   "world.py:space:101:0 line 2377: Eq->NotEq"
+  ]
+ }
+}
