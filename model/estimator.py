@@ -72,7 +72,7 @@ FORGET = FL.make(DEFAULT_FORGETTING)
 
 def set_forgetting(law=None):
     """Install E3's evidence discount: an e3_forgetting_laws.Law, or a rival's name ("actr", "none", "pow", "exp",
-    "mcm", "rsim"); None restores the default (ACT-R)."""
+    "mcm", "rsim", "day-split"); None restores the default (ACT-R)."""
     global FORGET
     if law is None:
         law = DEFAULT_FORGETTING
