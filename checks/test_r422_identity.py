@@ -1,15 +1,13 @@
 """START_RHO 1 and LESSON_PREP 1 are byte-identical to the code before the switches (row 422, from row 411 K10 and K11).
 
-Loads the pre-build world.py (git show of the commit before the one that added the switches, as another module) and the
-current world.py at the defaults; builds a world, runs three school days and a targeted lesson, and compares every array
+The switches are older than this repository, so the reference is the current world.py with their steps undone
+(checks/without_switch.py), loaded as another module, on world.py's own defaults. Builds a world, runs three school days and a targeted lesson, and compares every array
 of the world and the main stream's state byte for byte (so a stray draw, which would shift a stream, shows). Sanity legs
 show non-default START_RHO and LESSON_PREP change the output, that START_RHO 0.5 differs from 0, and that bad inputs
 raise ValueError.
     python3 checks/test_r422_identity.py
 """
-import importlib.util
 import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -23,24 +21,7 @@ for p in (MODEL / "lab", MODEL / "emulator", MODEL / "evaluator", MODEL):
 os.chdir(MODEL)
 import world as W  # noqa: E402
 sys.path.insert(0, str(ROOT / "checks"))
-from earlier_defaults import set_earlier  # noqa: E402
-
-
-def load_pre():
-    add = subprocess.check_output(["git", "log", "-S", "LESSON_PREP = 1", "--format=%H", "--", "model/world.py"],
-                                  cwd=ROOT, text=True).split()
-    ref = f"{add[-1]}~1" if add else "HEAD"  # HEAD: before the switches are first committed
-    src = subprocess.check_output(["git", "show", f"{ref}:model/world.py"], cwd=ROOT, text=True)
-    tmp = MODEL / "_world_pre_tmp.py"
-    tmp.write_text(src)
-    try:
-        spec = importlib.util.spec_from_file_location("world_pre", tmp)
-        m = importlib.util.module_from_spec(spec)
-        sys.modules["world_pre"] = m
-        spec.loader.exec_module(m)
-    finally:
-        tmp.unlink()
-    return m
+from without_switch import without  # noqa: E402
 
 
 def run(M, seed=0, n=300):
@@ -57,11 +38,9 @@ def run(M, seed=0, n=300):
 
 
 def main():
-    pre = load_pre()
-    ref = run(pre)
-    set_earlier(W)  # the pass's other defaults back at their earlier values (checks/earlier_defaults.py)
+    ref = run(without("r422"))
     assert W.START_RHO == 1 and W.LESSON_PREP == 1
-    assert run(W) == ref, "defaults differ from the pre-build code"
+    assert run(W) == ref, "defaults differ from the code without the switches"
     for name, val in (("START_RHO", 0.0), ("START_RHO", 0.5), ("LESSON_PREP", 0.0), ("LESSON_PREP", 2.0)):
         setattr(W, name, val)
         try:
@@ -86,7 +65,7 @@ def main():
             raise AssertionError(f"{name} {val} was accepted")
         finally:
             setattr(W, name, 1.0)
-    print("ROW 422 IDENTITY: PASS (START_RHO 1 and LESSON_PREP 1 = pre-build bytes, arrays and stream state; "
+    print("ROW 422 IDENTITY: PASS (START_RHO 1 and LESSON_PREP 1 = the code without them, arrays and stream state; "
           "non-default values differ; out-of-range values raise)")
 
 
