@@ -217,8 +217,8 @@ mechanisms:
     to: SUMMER_DAYS, SUMMER_AT = 84, 180
     was: 'world.py 377-377 at an earlier commit'
   - fn: decay_to
-    from: hf = FAM_HALF_X * w.half
-    to: w.fam = np.where(used & (w.fam > floor_f), floor_f + (w.fam - floor_f) * factor_f, w.fam)
+    from: factor_f = MK.factor(t_prev, t_now, FAM_HALF_X * w.half)
+    to: w.fam = np.where(used & (w.fam > floor_f), MK.toward(floor_f, w.fam, factor_f), w.fam)
     was: 'world.py 1307-1310 at an earlier commit'
   - fn: lessons
     from: w.theta[:, ks] += np.where(hybrid, 0.5 * gain, gain)
