@@ -18,6 +18,8 @@ Laws (constants and their sources are in diag/E3-FORGETTING.md, "Sources"):
            d_i = c e^(m_(i-1)) + a, p = 1 / (1 + exp((tau - m) / s)); a .177, c .217, tau -.704, s .255, h .025.
            Age in psychological seconds: EV_S (15 s, the simulator's judgement, world.G9_EV_S) per answer the learner
            gave earlier the same day, and h x the clock time across days. r = p(now) / p(just after the last answer).
+  day-split  actr for evidence last updated earlier the same day; across days r = (1 + d / u)^-b over the whole gap,
+           u = 10 days, b = .7 (this project's choice, not a published constant). An option, off by default.
   mcm      Mozer et al. 2009 (Eqs 3, 5, 6, pp. 4-5): N leaky integrators with time constants and weights from the
            inverse-gamma mixture that equals a power curve (Eq 4), here the POW-FIT curve (u, b); an answer adds
            eps (1 - s_i) to integrator i, eps = 1 after an error, r = 9 after a correct answer (p. 7); P = min(1, s_N).
@@ -225,6 +227,50 @@ class ACTR(Law):
         return np.where(ok & np.isfinite(m), np.minimum(r, 1.0), 1.0)
 
 
+# ---------------------------------------------------------------- ACT-R within the day, one curve across days
+class DaySplit(Law):
+    """ACT-R for evidence last updated earlier the same day, and `across`, a stateless law of the whole gap, otherwise.
+    The day is ACTR.psi's, floor(t / 86400): shift the log's times to local time if days should turn at midnight there.
+    ACT-R's traces are updated on every answer, as under actr. Used with decay_read (evidence decays before it is read)."""
+    name = "day-split"
+    stateful = True
+
+    def __init__(self, across=None):
+        self.across = Power(u=10.0, b=0.7) if across is None else across
+        if self.across.stateful:
+            raise ValueError("DaySplit's across-day law must be stateless")
+        self.actr = ACTR()
+        self.hist_fields = self.actr.hist_fields
+
+    def describe(self):
+        return {"law": self.name, "within_day": self.actr.describe(), "across_days": self.across.describe()}
+
+    @staticmethod
+    def same_day(t0, t):
+        """Whether t0 and t fall on one day; False where t0 is NaN (no earlier update)."""
+        with np.errstate(invalid="ignore"):
+            return np.floor(np.asarray(t0, float) / DAY) == np.floor(np.asarray(t, float) / DAY)
+
+    def init(self, nl, K):
+        return self.actr.init(nl, K)
+
+    def r_rows(self, st, l, dt, t):
+        now = np.asarray(t, float)[:, None]
+        return np.where(self.same_day(now - dt, now), self.actr.r_rows(st, l, dt, t), self.across.r(dt))
+
+    def update(self, st, l, k, t, y):
+        self.actr.update(st, l, k, t, y)
+
+    def snap(self, st, l, k):
+        return self.actr.snap(st, l, k)
+
+    def claim(self, hist, pp, ok, TT):
+        """The discount an answer at the claim's time would have: r_rows's rule on the claim's last update."""
+        r = np.where(self.same_day(hist["t"][pp], TT), self.actr.claim(hist, pp, ok, TT),
+                     self.across.claim(hist, pp, ok, TT))
+        return np.where(ok, r, 1.0)
+
+
 # ---------------------------------------------------------------- MCM (Mozer et al. 2009)
 def invgamma_mixture(u, b, n=32, tmin=1e-4, tmax=1e5):
     """Time constants (days) and weights whose mixture of exponentials is (1 + d / u)^-b (Mozer et al. 2009 Eq 4:
@@ -386,7 +432,8 @@ def rsim_constants():
 
 
 def make(name, **kw):
-    return {"none": NoForget, "pow": Power, "exp": Expo, "actr": ACTR, "mcm": MCM, "rsim": RSim}[name](**kw)
+    return {"none": NoForget, "pow": Power, "exp": Expo, "actr": ACTR, "mcm": MCM, "rsim": RSim,
+            "day-split": DaySplit}[name](**kw)
 
 
 def selftest():
