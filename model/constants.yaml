@@ -1875,11 +1875,40 @@ entries:
   - unsourced
   range:
     low: 0.0
-    high: 0.5
+    high: 0.35
     scale: linear
-    kind: judgement
-    basis: A share in [0, 1]; the current value 0 (off) has no half-to-double, so the range runs from 0 to .5 (half the variance
-      at the broad level). No source sizes the share of a simulated ceiling factor at the broad-aptitude level.
+    kind: analogue
+    centre: 0.05
+    basis: 'First source, for the maths-and-science half. One minus the ratio of two latent correlations in one test programme:
+      between broad areas (reading with maths, reading with science) over within one (maths with science), corrected for the
+      printed alphas. New Mexico 2007, grades 3 to 8: -.01 to .06 on the tests in English (about 22,000 to 24,000 students a
+      grade), -.14 to .20 on the tests in Spanish (560 to 1,690 a grade). Connecticut 2021, grades 5 and 8, not corrected: -.02
+      and .01. The top is the largest value, .20, with half of what the subjects share put down to causes other than the ceiling
+      (home, effort), which gives .34. That half is judgement.'
+    sources:
+    - citation: Harcourt Assessment, Inc. (2007). New Mexico Standards-Based Assessment technical report, Spring 2007 administration.
+        New Mexico Public Education Department. ERIC ED500393. https://files.eric.ed.gov/fulltext/ED500393.pdf
+      doi: NONE
+      locator: 'Table 7.7 (p. 59, correlations among subjects); Tables 4.2 and 4.3 (pp. 34-35, alphas)'
+      read_level: PARTIAL
+    - citation: Connecticut State Department of Education (2021). Connecticut Next Generation Science Standards Assessment 2020-2021
+        technical report, Volume 4, Evidence of reliability and validity.
+      doi: NONE
+      locator: 'Table 10 (p. 18, correlations among overall scores, grades 5 and 8)'
+      read_level: PARTIAL
+    verdict: 'NARROWS (top): [0, 0.35] against the judgement range [0, 0.5]; the value 0 (off) is inside, at the edge. Achievement
+      stands in for the ceiling. No school-age table with history or social studies was found, so the verbal half is unread.'
+    replaces:
+      low: 0.0
+      high: 0.5
+      scale: linear
+      kind: judgement
+    rival_ranges:
+    - low: 0.0
+      high: 0.5
+      scale: linear
+      reason: The judgement range. No source supports a top above .35.
+    value_outside: false
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
@@ -1946,6 +1975,7 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. A share, so the default upper end (1.4) is cut below 1.'
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). It needs success on a composite skill at several levels of its weakest component. Lin & Kubina 2005 has the component at ceiling.'
   verified_by: unverified
   audit:
   - out/audit/chunking.md sections 2-4
@@ -6784,8 +6814,32 @@ entries:
     low: 0.4
     high: 1.0
     scale: linear
-    kind: judgement
-    basis: Judgement. A share of the learning kept on a hinted attempt, bounded by 1; lower end half.
+    kind: analogue
+    centre: 0.8
+    basis: 'The gain from cued recall over the gain from uncued recall. Carpenter & DeLosh 2006, Experiment 3: words practised from
+      their first one, two, three or four letters, assigned at random, were later recalled .42, .36, .35 and .30, so four letters
+      keep .71 of the effect of one against nothing and .62 against words only studied (.10, Experiment 2). Fiechter & Benjamin
+      2018, Experiments 3a to 3c, answer shown after each try: .36 with fading cues, .39 with none, .26 restudied, which is .77 to
+      .92. Allowing for the effort bonus of the model, HINT_GEN is .62 to 1. Both samples are adults recalling words, so the range is
+      not narrowed.'
+    sources:
+    - citation: Carpenter, S. K., & DeLosh, E. L. (2006). Impoverished cue support enhances subsequent retention. Memory & Cognition,
+        34(2), 268-276. https://doi.org/10.3758/BF03193405
+      doi: 10.3758/BF03193405
+      locator: 'Table 2 (p. 272); studied items p. 272'
+      read_level: PARTIAL
+    - citation: Fiechter, J. L., & Benjamin, A. S. (2018). Diminishing-cues retrieval practice. Psychonomic Bulletin & Review, 25(5),
+        1868-1876. https://doi.org/10.3758/s13423-017-1366-9
+      doi: 10.3758/s13423-017-1366-9
+      locator: 'Experiments 3a to 3c, Results (p. 1874)'
+      read_level: PARTIAL
+    verdict: 'CONFIRMS (range kept): the sources give .62 to 1 and the value .8 is in the middle. Off age.'
+    replaces:
+      low: 0.4
+      high: 1.0
+      scale: linear
+      kind: judgement
+    value_outside: false
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5a); not yet audited'
@@ -9377,6 +9431,7 @@ entries:
     kind: judgement
     basis: 'Judgement, default half to double. No published estimate exists: a weight inside the model''s own construction with
       no measured counterpart.'
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). It needs identity in a subject regressed on belonging and achievement together.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
@@ -9410,6 +9465,7 @@ entries:
     kind: judgement
     basis: Judgement, default half to double. Oyserman et al. 2006 give the direction (identity-congruent difficulty raises
       effort); no size in these units.
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). Smith & Oyserman 2015 (Study 2) support the direction, in college students, without a measure of identity or of the difference in success.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
@@ -10351,6 +10407,7 @@ entries:
     basis: 'Attribution weights have no source (beliefs.md section 0: no source found for AB_BETA, STAB_W, AB0/EF0/EX0, STYLE_*,
       MS_W, TASK_W or CLIM_W). Attribution shares by outcome (AT1/AT2) are targets on the output, not sizes for these weights.
       Default half-to-double.'
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). It needs the correlation between subjects of blaming failure on ability. Vispoel & Austin 1991 (ERIC ED338991, Table 13) find no ability factor that crosses subjects, which fits a small value but gives no size. Leads, not read: Bong 2004, Clem et al. 2018.'
   verified_by: unverified
   audit:
   - out/audit/beliefs.md sections 0, 4
@@ -10380,12 +10437,35 @@ entries:
   - unsourced
   range:
     low: 0.4
-    high: 1.6
+    high: 2.2
     scale: log
-    kind: judgement
-    basis: 'Attribution weights have no source (beliefs.md section 0: no source found for AB_BETA, STAB_W, AB0/EF0/EX0, STYLE_*,
-      MS_W, TASK_W or CLIM_W). Attribution shares by outcome (AT1/AT2) are targets on the output, not sizes for these weights.
-      Default half-to-double.'
+    kind: analogue
+    centre: 0.8
+    basis: 'First source, for the top only. Finnish students in grades 7 and 9 (n 231 and 237) ranked four causes of failure, not being
+      able enough among them, under two statements a subject. The two statements agree with alphas of .63 to .77, so one correlates
+      .46 to .63 with the other: a person SD of 1.7 to 2.3 in log-odds. Less mindset (.36) and confidence (0 to .25), and with all
+      of the rest specific to the subject, that is a STYLE_DOM of 1.5 to 2.3. It is an upper reading: the two statements are nearly
+      the same sentence, and ranks are treated as the log-odds of a choice. The thesis gives the range of the alphas, not the one
+      for ability. The bottom, half the value, is judgement.'
+    sources:
+    - citation: Palosaari, A.-L. (2014). The developmental dynamics between causal attributions and self-concept of ability from 7th
+        grade through 9th grade. Master's thesis, University of Jyvaskyla. https://jyx.jyu.fi/jyx/Record/jyx_123456789_43892
+      doi: NONE
+      locator: 'scale and alphas p. 14; sample p. 12'
+      read_level: PARTIAL
+    verdict: 'WIDENS (top): [0.4, 2.2] against the judgement range [0.4, 1.6]; the value .8 is inside. The source does not rule out
+      values above 1.6. It is not evidence that the value is too low.'
+    replaces:
+      low: 0.4
+      high: 1.6
+      scale: log
+      kind: judgement
+    rival_ranges:
+    - low: 0.4
+      high: 1.6
+      scale: log
+      reason: The judgement range, half to double the value. No source supports its top.
+    value_outside: false
   verified_by: unverified
   audit:
   - out/audit/beliefs.md sections 0, 4
@@ -12349,6 +12429,7 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). It needs how often the same misconception error returns after one correction, and that rate alone would not separate it from MIS_CORRECT.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v7c: conceptual change by prevalence (set before any v7c run));
