@@ -843,6 +843,9 @@ ANSWER_P_AI, ANSWER_P_FRIEND, ANSWER_P_PARENT = -1.0, -1.0, -1.0
 MAP, PAP, PAV, WA = range(4)
 GOAL_CORR = np.array([[1, .3, 0, -.3], [.3, 1, .4, 0], [0, .4, 1, .2], [-.3, 0, .2, 1]])
 GOAL_DOMAIN_SD, GOAL_FAIL, GOAL_DECAY, GOAL_CLIMATE, WA_SPREAD = 0.5, 0.08, 0.10, 0.05, 0.05
+# GOAL_SHOCK: SD of a random weekly change in each goal state (0: off, no draw). GOAL_SHOCK_SHARE: the share of its
+# variance common to all subjects (the common part carries GOAL_CORR); .8 is the goal trait's own, 1 / (1 + GOAL_DOMAIN_SD^2).
+GOAL_SHOCK, GOAL_SHOCK_SHARE = 0.0, 0.8
 GAME_BASE, GAME_VALUE, GAME_FRUST, GAME_PRIOR, GAME_BURST = -5.5, 0.8, 2.0, 0.6, 4.5
 CARELESS, CARELESS_PAP = 0.03, 0.3
 SKIP_BASE, SKIP_WA, SKIP_PAV, SKIP_MAP = -5.36, 0.8, 0.53, 0.5
@@ -4120,6 +4123,16 @@ def weekly_task(w: World):
     w.psi[:, r] += G_TASK * rate(w)
 
 
+def goal_shock(w: World):
+    """GOAL_SHOCK's weekly draw, learners x subjects x goals, from its own stream [seed, 7754]: the main stream is untouched."""
+    if getattr(w, "goal_rng", None) is None:
+        w.goal_rng = np.random.default_rng([int(w.seed), 7754])
+    n, d, g = w.goal_state.shape
+    common = w.goal_rng.normal(size=(n, g)) @ np.linalg.cholesky(GOAL_CORR).T
+    own = w.goal_rng.normal(size=(n, d, g))
+    return GOAL_SHOCK * (np.sqrt(GOAL_SHOCK_SHARE) * common[:, None, :] + np.sqrt(1 - GOAL_SHOCK_SHARE) * own)
+
+
 def weekly_beliefs(w: World):
     have = w.week_n > 0
     acc = np.where(have, w.week_correct / np.maximum(w.week_n, 1), np.nan)
@@ -4187,6 +4200,8 @@ def weekly_beliefs(w: World):
     np.add.at(class_wa, w.cls, wa)
     class_wa /= np.bincount(w.cls)[:, None]
     gs[:, :, WA] += WA_SPREAD * peer_weight(w)[:, None] * (class_wa[w.cls] - wa)
+    if GOAL_SHOCK:
+        gs += goal_shock(w)
     if w.adol:
         weekly_adolescence(w, np.nan_to_num(z))
     weekly_belonging(w, np.nan_to_num(z))

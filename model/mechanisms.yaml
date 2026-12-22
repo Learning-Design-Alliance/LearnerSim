@@ -4832,6 +4832,15 @@ mechanisms:
         Baker et al. 2008 (single-item goal read with error .5 and .7, gaming as behav 1 and 3, a whole year, learner as
         unit); the form''s latent -.19 against the rival''s 0; a world value inside [-.08, .14] (Baker 2008''s r .03) sinks
         the form on this link in favour of no-goal-harvest-link. Present evidence points against the form'
+    - id: goal-drift
+      mechanism: 'goals also change at random from week to week, whatever happens in school (Fryer & Elliot 2007, retests of
+        achievement goals); the form moves a goal state only by failure, decay, class climate and the spread of work avoidance'
+      switch: GOAL_SHOCK (0 at the base; Fryer & Elliot 2007 imply a weekly SD of about .3 to .4), GOAL_SHOCK_SHARE (.8, no source)
+      discriminating_prediction: 'retests of one goal, corrected for reliability, fall within a term to about .85 at 5 weeks
+        and .76 at 10; the form keeps them near 1'
+      falsification_signature: 'in school-age learners, reliability-corrected retests of goals for a school subject at two or
+        more lags within a year: an interval wholly above .95 at 10 weeks sinks this rival in favour of the form; one wholly
+        below .95 sinks the form. No held dataset has goals in two waves (C4)'
     - id: goals-as-readout
       mechanism: 'goals follow results (Senko & Harackiewicz 2005) and do not cause behaviour; goal-achievement r comes
         from failure -> goals (proposed in the C1 draft; the form contains this path, GOAL_FAIL, as well as the forward one)'

@@ -129,6 +129,7 @@ functions:
   _xfer: coupling
   xfer_matrix: coupling
   _goal_derange: goals-behaviour
+  goal_shock: goals-behaviour
   _explain_draw: peer-help-networks
   _who_pick: peer-help-networks
   who_knows: peer-help-networks
@@ -1927,6 +1928,7 @@ constants:
     owner: goals-behaviour
     read_in:
     - build
+    - goal_shock (dead)
   GOAL_DOMAIN_SD:
     owner: goals-behaviour
     read_in:
@@ -1943,6 +1945,18 @@ constants:
     owner: goals-behaviour
     read_in:
     - weekly_beliefs
+  GOAL_SHOCK:
+    owner: goals-behaviour
+    reason: 'the rival goal-drift (off): the SD of a random weekly change in each goal state; not fitted, no band; byte-identical
+      off (checks/test_goal_shock.py)'
+    read_in:
+    - goal_shock (dead)
+    - weekly_beliefs
+  GOAL_SHOCK_SHARE:
+    owner: goals-behaviour
+    reason: 'GOAL_SHOCK (off): the share of its variance common to all subjects; no source, copied from the goal trait'
+    read_in:
+    - goal_shock (dead)
   WA_SPREAD:
     owner: goals-behaviour
     read_in:
