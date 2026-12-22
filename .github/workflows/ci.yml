@@ -290,6 +290,93 @@ jobs:
         run: python3 checks/test_composability.py
       - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
         run: python3 checks/test_disc_v2_sealing.py
+  unit-tests:
+    # The quick tests no other job ran, about two minutes together, beside the other jobs. checks/README.md lists the
+    # test files CI leaves out, with the time and the reason of each.
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+        with:
+          fetch-depth: 0  # checks/test_r401sdf_identity.py reads 1.0.0's world.py from git history
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions, hypothesis and pytest
+        run: python3 -m pip install -r model/requirements.txt -r checks/requirements-spec.txt -r checks/requirements-unit.txt
+      - name: "The same-day failure rule (R401_SDF), off byte-identical to the code without it, forms 1 and 2 as 1.0.0 had them, form 3's floor (checks/test_r401sdf_identity.py; D0082)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_r401sdf_identity.py
+      - name: "DC4 once per reading of the pair map, against a constructed correlation (checks/test_dc4_readings.py; D0051)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_dc4_readings.py
+      - name: "The durable-form rivals (DUR_FORM), off the release's hyperbolic decay (checks/test_dur_form.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_dur_form.py
+      - name: "E3's format offset, an option off by default (checks/test_e3_format_offset.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_format_offset.py
+      - name: "G9's switch combinations are refused at the build, not at the first memory event (checks/test_g9_config.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_g9_config.py
+      - name: "G9's degree-of-learning floor (G9_DL), absent when off (checks/test_g9_dl.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_g9_dl.py
+      - name: "G9's labile part decays once (checks/test_g9_gfix.py; D0060)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_g9_gfix.py
+      - name: "G9 form 5, M1, computes its closed form event by event (checks/test_g9_m1.py; D0062)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_g9_m1.py
+      - name: "Anchored grades match the grade E3 expects (checks/test_grading_anchored.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_grading_anchored.py
+      - name: "The grading likelihoods' quadrature against a brute-force posterior (checks/test_grading_lik_quadrature.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_grading_lik_quadrature.py
+      - name: "The no-discrimination rival builds with IL_D1 on (checks/test_il_d1_no_discrimination.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_il_d1_no_discrimination.py
+      - name: "Two belonging and effort diagnostics against constructed data (checks/test_r422_diagnostics.py; D0065)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_r422_diagnostics.py
+      - name: "V8_lag_Q as an angle (checks/test_v8_lag_angle.py; D0053)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_v8_lag_angle.py
+      - name: "M1_prevail_ratio's comparison without its pole (checks/test_m1_prevail_bounded.py; D0052)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_m1_prevail_bounded.py
+      - name: "The matched readout of M3_pairs (checks/test_m3_qw.py; D0050)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_m3_qw.py
+      - name: "The evaluator's own tests (model/evaluator/test_evaluator.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 model/evaluator/test_evaluator.py
+      - name: "The principles table's evidence check and its matching rules (model/principles/test_check_alignment.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 model/principles/test_check_alignment.py
+      - name: "The open proofs on lesson attachment and discrimination, their assumptions against the real code (formal/supports/tests/test_open_proofs_ld.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 -m pytest -q formal/supports/tests/test_open_proofs_ld.py
   contributor-checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

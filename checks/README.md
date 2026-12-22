@@ -53,6 +53,42 @@ wiring (D0028). For E3 it runs DEFAULT (the forgetting law is ACT-R's), SELFTEST
 `reference/e3-smoke-actr-seed0-obs0.json` (`model/diag/E3-FORGETTING.md`). `checks/e3_smoke.py`, the old name, runs
 it unchanged.
 
+## Tests CI does not run
+
+CI's `unit-tests` job runs the quick tests that no other job ran, about two minutes together. These are left out. The
+times are one run each on one core (four-core container, up to four tests at once), so read them as rough.
+
+| test | time | result | why it is left out |
+|---|---|---|---|
+| `model/evaluator/test_workarounds.py` | 34 s | passes | over the two-minute budget |
+| `checks/test_readouts.py` | 34 s | passes | over the budget |
+| `formal/supports/tests/test_open_proofs_cl.py` | 44 s | passes | over the budget |
+| `checks/test_proxy_block.py` | 1 min | passes | over the budget |
+| `checks/test_prac_sel.py` | 1 min | passes | over the budget |
+| `checks/test_practice_switches.py` | 2 min | passes | slow |
+| `checks/test_g9_cons.py` | 2 min | passes | slow |
+| `checks/test_ps_rel.py` | 2 min | passes | slow |
+| `checks/test_quit_log.py` | 2 min | passes | slow |
+| `formal/supports/tests/test_fingerprints6.py` | 3 min | passes | slow |
+| `formal/supports/tests/test_open_proofs_signs.py` | 3 min | passes | slow |
+| `checks/test_n1_low_mean.py` | 5 min | passes | slow |
+| `checks/test_precision_subrun.py` | 5 min | passes | slow |
+| `model/test_switches.py` | 8 min | passes | slow |
+| `checks/test_design_contrast.py` | 11 min | passes | slow |
+| `formal/supports/tests/test_fingerprints5.py` | 12 min | passes | slow |
+| `model/test_clean_switches.py` | 15 min | passes | slow |
+| `checks/test_grading_item_fit.py` | over 25 min | not finished | slow; stopped at 25 minutes |
+| `model/diag/chunk1104_test.py` | about 35 min | not run | a study's run script, not a test |
+| `model/checks.py` | 4 min | 32 of 189 fail | CI runs two of its tests by name. Most failures assume a default, file or band that has since moved; not each has been traced |
+| `checks/test_effort_identity.py` | 1 s | fails | reads the code before its switch from git history, which starts at 1.0.0, after the switch |
+| `checks/test_grading_identity.py` | 1 s | fails | the same |
+| `checks/test_grading_lik_identity.py` | 2 s | fails | the same |
+| `checks/test_r422_identity.py` | 1 s | fails | the same |
+| `checks/test_v1_switches_identity.py` | 1 s | fails | the same |
+| `model/lab/test_clone_lab.py` | 9 s | fails | freezes a commit older than this repository's history |
+| `model/emulator/test_ensemble_switches.py` | 3 min | fails | its `disc_spacing_only` arm sets `DISC_G`, which the release base no longer reads (`IL_D1`, D0063) |
+| `checks/test_statistic_fix_keys.py` | 1 s | cannot finish | needs the private held-out bands (D0068) |
+
 ## The equivalence record
 
 `EQUIVALENCE.md`: the comparison showing that this repository's simulator gives the same results as the code it was
