@@ -4449,13 +4449,17 @@ entries:
   - load-bearing
   range:
     low: 0.025
-    high: 0.3
+    high: 1.0
     scale: log
     kind: analogue
     basis: 'Analogue: within-person 4-month carry-over of maths competence beliefs at ages 8-10 is .27-.69 (RI-CLPM). Relaxation
       alone toward a fixed target carries (1-rho)^n over n weeks; with a persistent target the observed carry-over is at least
-      that, so (derived) rho >= 1 - c^(1/n) = .022 (c .69, n 17) to .096 (c .27, n 13). The upper end is judgement: no source
-      sizes week-scale inertia, and achievement acts on self-concept at lag 0 (Marsh et al. 2024, not re-read).'
+      that, so (derived) rho >= 1 - c^(1/n) = .022 (c .69, n 17) to .096 (c .27, n 13). The upper end: state
+      self-concept carries .167 (95% credible interval .116 to .214) from one maths lesson to the next in grades 9 and 10 (Niepel
+      et al. 2022). Allowing for the reliability of the lesson means, the carry is at most .44, so (derived) rho is at least .56
+      even if lessons were a whole week apart, and near 1 at several lessons a week. 1 is the largest rate at which the weekly step
+      does not pass its target. At a fast rate the 4-month carry-over comes from the residual in the target (V8E2_TAU), so read the
+      two together.'
     sources:
     - citation: Paschke, P., Steinmayr, R., Mertens, A., Neubauer, A. B., & Spinath, B. (2025). Re-examination of the reciprocal
         relation between intrinsic motivation and competence beliefs in math using the random-intercept cross-lagged panel framework.
@@ -4464,8 +4468,28 @@ entries:
       locator: 'Table 5 (RI-CLPM, autoregressive model, CB -> CB): Dataset 1 .27, .46, .52; Dataset 2 (4-month lags) .32, .29,
         .45, .60, .64, .69'
       read_level: FULL
+    - citation: 'Niepel, C., Marsh, H. W., Guo, J., Pekrun, R., & Möller, J. (2022). Revealing dynamic relations between mathematics
+        self-concept and perceived achievement from lesson to lesson: An experience-sampling study. Journal of Educational Psychology,
+        114(6), 1380-1393. https://doi.org/10.1037/edu0000716'
+      doi: 10.1037/edu0000716
+      locator: 'Figure 1 (self-concept to self-concept, .167 [.116, .214]); reliability of the lesson means, p. 1385'
+      read_level: PARTIAL
+    verdict: 'WIDENS (upward): [0.025, 1] against [0.025, 0.3]; the value .1 is inside. The source for the top is older students, and
+      part of what it measures may be mood on the day.'
+    replaces:
+      low: 0.025
+      high: 0.3
+      scale: log
+      kind: analogue
+    rival_ranges:
+    - low: 0.025
+      high: 0.3
+      scale: log
+      centre: 0.1
+      reason: The earlier range. Its top was judgement, and it leaves out every rate that fits the lesson-to-lesson carry.
+    value_outside: false
     confirmed_by:
-    - result: 'CONFIRMS (range kept): lower end sourced, upper end judgement.'
+    - result: 'CONFIRMS the lower end (an earlier search, when the upper end was judgement).'
       sources:
       - citation: Paschke, P., Steinmayr, R., Mertens, A., Neubauer, A. B., & Spinath, B. (2025). Re-Examination of the Reciprocal
           Relation Between Intrinsic Motivation and Competence Beliefs in Math Using the Random-Intercept Cross-Lagged Panel
