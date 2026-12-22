@@ -1,4 +1,4 @@
-# D0082 The COVAR-neighbourhood term is on by default in the cold-unit combiner
+# D0083 The COVAR-neighbourhood term is on by default in the cold-unit combiner
 
 Recorded 22 Dec 2026. Made by an agent, under the programme's rule for an agent's own pull request and the
 maintainer's standing rule that a candidate which passes the adoption rule is adopted without a further decision. A

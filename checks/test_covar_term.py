@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The COVAR-neighbourhood term, on by default since D0082 (estimator.covar_map, covar_targets, covar_features,
+"""The COVAR-neighbourhood term, on by default since D0083 (estimator.covar_map, covar_targets, covar_features,
 covar_design, fit_combiner; the term is off with covar_design(..., covar=False)).
 
     python3 checks/test_covar_term.py          # exit 1 if any test fails
@@ -9,7 +9,7 @@ unit tags, learners with learner-contiguous answers over calendar days, the MAP 
 
   DEFAULT    COVAR_TERM is True and covar_design with no argument is covar=True, bit for bit; COVAR_TERM_EARLIER is
              False
-  OFF        off (covar=COVAR_TERM_EARLIER, the default before D0082), the design is [1, g, lq, lp, ls, logit P] bit for bit and reads no score: the
+  OFF        off (covar=COVAR_TERM_EARLIER, the default before D0083), the design is [1, g, lq, lp, ls, logit P] bit for bit and reads no score: the
              forecast is unchanged, bit for bit, whatever the score holds
   ZERO       a zero score adds nothing: with COVAR and ICOVAR zero, the term-on model's fitted log likelihood on held-out
              targets equals the term-off model's to 1e-6 per target, and the score's coefficients are 0 (the research

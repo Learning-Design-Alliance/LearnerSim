@@ -1472,13 +1472,13 @@ def fit_loadings(at: Att, m: Model, tau: float, graph=None, prior=None, passes=K
     return b, lo, summ
 
 
-# ---------------------------------------------------------------- the COVAR-neighbourhood term (on by default, D0082)
+# ---------------------------------------------------------------- the COVAR-neighbourhood term (on by default, D0083)
 # A learner's first answer on a unit they have never met (a cold unit) is forecast better when the forecast also reads
 # how the learner did on the units that co-vary with it across learners. A research study (the transfer battery, a
 # pre-registered development reading on XES3G5M's training learners) found that the COVAR hop-1
 # neighbourhood adds to g's terms and to E3 with K16's loadings and the LLM graph prior together: +.00040 [+.00029,
 # +.00052] nats per cold-unit target over 200 family-matched derangements, no worse in either pre-declared stratum.
-# Its registered decision was this term, off by default. D0082 turned the default on, after pre-registered development
+# Its registered decision was this term, off by default. D0083 turned the default on, after pre-registered development
 # readings over the present default (NEST on, K16 off) on two public corpora.
 #   The map (covar_map): the co-variation view on the MAP learners' answers only. Per (learner, unit) the
 #       learner's score logit((S + .5) / (N + 1)), centred on the learner's mean over the units met; the correlation of
@@ -1492,11 +1492,11 @@ def fit_loadings(at: Att, m: Model, tau: float, graph=None, prior=None, passes=K
 #   The forecast (covar_design, fit_combiner): a logistic model [1, g, lq, lp, ls, logit P] with P the estimator's
 #       one-step forecast (E3, with K16's loadings and the graph prior when set), plus [COVAR, ICOVAR] when the term
 #       is on (covar=True), ridge 1e-4, fitted on the caller's training targets.
-# Off (covar=False, the default before D0082) the design is [1, g, lq, lp, ls, logit P] and its forecast is unchanged; no
+# Off (covar=False, the default before D0083) the design is [1, g, lq, lp, ls, logit P] and its forecast is unchanged; no
 # other function reads any of this, so the default moves no run_filter forecast and no claim (checks/test_covar_term.py). Arithmetic as the research code's, float32 where it
 # keeps per-unit sums, so a readout on its inputs reproduces its numbers.
-COVAR_TERM = True       # the term's default: on (D0082)
-COVAR_TERM_EARLIER = False   # the default before D0082: covar_design(..., covar=COVAR_TERM_EARLIER), byte for byte
+COVAR_TERM = True       # the term's default: on (D0083)
+COVAR_TERM_EARLIER = False   # the default before D0083: covar_design(..., covar=COVAR_TERM_EARLIER), byte for byte
 COVAR_KNN = 5           # neighbours per unit in the map
 COVAR_MIN_CO = 30       # learners who met both units, for an estimable pair
 COVAR_KAPPA = 3.0       # shrinkage (pseudo-answers) of g and of each unit's mean residual
@@ -1682,7 +1682,7 @@ def covar_logit(P: np.ndarray) -> np.ndarray:
 
 def covar_design(feat: dict, base_logit=None, covar: bool = COVAR_TERM) -> np.ndarray:
     """The forecast's design: [1, g, lq, lp, ls], then the estimator's forecast logit when given, then [COVAR, ICOVAR]
-    when the term is on (the default, D0082). Off, the score is not read."""
+    when the term is on (the default, D0083). Off, the score is not read."""
     cols = [np.ones(len(feat["g"])), feat["g"], feat["lq"], feat["lp"], feat["ls"]]
     if base_logit is not None:
         cols.append(np.asarray(base_logit, float))

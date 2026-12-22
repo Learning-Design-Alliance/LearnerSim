@@ -1,5 +1,5 @@
 {
- "digest": "c6e49e9e1f3fa037",
+ "digest": "155fbc8a8add00ba",
  "REL": {
   "G9": 5,
   "G9_F1_SESS": 4,
@@ -36,7 +36,7 @@
   "V8F_BI": 0.4,
   "V8E2_PSI": 0.0,
   "V8F_CA": 0.3,
-  "R401_SDF": 2,
+  "R401_SDF": 3,
   "NOTICE_K": 8.0,
   "SKIP_PAV": 0.53,
   "Q_RUN": 0.74,
@@ -102,7 +102,7 @@
   "V8F_BI": "D0027",
   "V8E2_PSI": "D0027",
   "V8F_CA": "D0027",
-  "R401_SDF": "D0029",
+  "R401_SDF": "D0082",
   "NOTICE_K": "D0029",
   "SKIP_PAV": "D0029",
   "Q_RUN": "D0029",

@@ -746,6 +746,7 @@ constants:
   FAIL_FRAC:
     owner: item-memory
     read_in:
+    - _r401_sdf
     - fact_update_stability
     - update_stability
   STUDY_FRAC:
