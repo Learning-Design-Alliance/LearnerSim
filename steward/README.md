@@ -28,7 +28,8 @@ steward needs.
 
 `requests/` holds requests to particular data holders: one script (`requests/drq.py`, standard library only) that a
 holder runs on their own systems, a verdicts file per request written before any holder runs it, and a self-test on
-synthetic data. The holder returns only the aggregates file. See `requests/README.md`.
+synthetic data. The holder returns only the aggregates file. A second kind of request
+asks a study's authors or a platform to share data. See `requests/README.md` (its last section, `#requests-to-share-data`).
 
 ## The steps
 
