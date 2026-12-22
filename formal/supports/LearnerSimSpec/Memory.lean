@@ -159,6 +159,8 @@ noncomputable def practice (c : C) (s : St) (cal g : ℝ) (correct recalled : Bo
 
 /-! ## Bounds and signs -/
 
+/-- Ret is positive. True of reals; in float64 exp(-x) underflows to 0 past x of about 745, and the code's ret is 0 there
+(checks/test_spec_properties.py, test_ret_bounds_and_antitone). -/
 theorem ret_pos (c : C) (s : St) (cal : ℝ) : 0 < ret c s cal := exp_pos _
 
 /-- Ret is at most 1, at any time, when the guard is positive. -/
@@ -249,7 +251,9 @@ theorem compStep_le (c : C) (s : St) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) 
     linarith
   · exact le_rfl
 
-/-- **Decay never raises theta.** -/
+/-- **Decay never raises theta.** The proof needs no bound on theta. In floating point `floor + (θ - floor) * factor` can
+round above θ at a factor near 1 unless `θ - floor` is exact, which holds for θ / 2 ≤ floor ≤ θ (Sterbenz): so for
+peak ≥ θ and FLOOR_FRAC ≥ 1/2, both checked by checks/test_spec_properties.py, test_decay_bounds. -/
 theorem decayTo_θ_le (c : C) (s : St) (dc cal : ℝ) (hG : 0 ≤ s.G) (hh : 0 < s.half) :
     (decayTo c s dc cal).θ ≤ s.θ := by
   unfold decayTo
