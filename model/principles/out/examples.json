@@ -173,8 +173,8 @@
      "level": 1,
      "partial": false,
      "mechanisms": [
-      "item-memory (adopted, rung C0)",
-      "spacing (adopted, rung C0)"
+      "item-memory (adopted, rung C1)",
+      "spacing (adopted, rung C2)"
      ],
      "checks": [
       "P9: target in doubt 4/5"
@@ -186,7 +186,7 @@
      "partial": true,
      "mechanisms": [
       "self-concept-comparison (proposed, rung C1)",
-      "goals-behaviour (adopted, rung C0)"
+      "goals-behaviour (adopted, rung C1)"
      ],
      "checks": [],
      "circularity": "unknown"
@@ -196,7 +196,7 @@
      "partial": false,
      "mechanisms": [
       "state-estimation (proposed, rung C1)",
-      "known-state (adopted, rung C0)"
+      "known-state (adopted, rung C1)"
      ],
      "checks": [
       "P12: failing, out of reach 0/5"
@@ -258,14 +258,15 @@
     "condition": "interleave-word-lists",
     "severity": "violated",
     "direction": "reverses",
-    "effect": "interleaving reversed for word lists and does not help prose passages (pooled g about -0.39 for words in Brunmair & Richter)",
+    "effect": "for words sorted into kinds that are easy to tell apart (varied pronunciation rules, disparate categories), blocking beat interleaving (pooled g -0.39, 95% CI -0.64 to -0.14, 13 effect sizes from three papers)",
     "evidence_level": 1,
-    "basis": "wiki interleaving, prose and word-list rows [-M, -M]; L1 row 32",
+    "basis": "wiki interleaving, word-list row [-M]; Brunmair & Richter 2019, Table 2 p. 1043 and Fig. 6 p. 1041, who call the word result one to read with caution (few studies; p. 1047); materials: Carpenter & Mueller 2013, Sorensen & Woltz 2016 (10.3758/s13421-016-0615-x), Hausman & Kornell 2014 (10.1016/j.jarmac.2014.03.003)",
     "phases": [
      "Mixed decks"
     ],
     "driven_by": {
-     "content_type": "word_lists"
+     "content_type": "word_lists",
+     "content_confusable": "no"
     },
     "feature": null
    },
@@ -354,8 +355,8 @@
      "level": 1,
      "partial": false,
      "mechanisms": [
-      "item-memory (adopted, rung C0)",
-      "spacing (adopted, rung C0)"
+      "item-memory (adopted, rung C1)",
+      "spacing (adopted, rung C2)"
      ],
      "checks": [
       "P9: target in doubt 4/5"
@@ -366,8 +367,8 @@
      "level": 1,
      "partial": false,
      "mechanisms": [
-      "spacing (adopted, rung C0)",
-      "item-memory (adopted, rung C0)",
+      "spacing (adopted, rung C2)",
+      "item-memory (adopted, rung C1)",
       "memory-forgetting (proposed, rung C1)"
      ],
      "checks": [
@@ -380,7 +381,7 @@
      "partial": false,
      "mechanisms": [
       "discrimination (adopted, rung C1)",
-      "spacing (adopted, rung C0)"
+      "spacing (adopted, rung C2)"
      ],
      "checks": [
       "IL1: failing, out of reach 0/5"
@@ -392,7 +393,7 @@
      "partial": true,
      "mechanisms": [
       "self-concept-comparison (proposed, rung C1)",
-      "goals-behaviour (adopted, rung C0)"
+      "goals-behaviour (adopted, rung C1)"
      ],
      "checks": [],
      "circularity": "unknown"
@@ -634,7 +635,7 @@
      "partial": false,
      "mechanisms": [
       "discrimination (adopted, rung C1)",
-      "spacing (adopted, rung C0)"
+      "spacing (adopted, rung C2)"
      ],
      "checks": [
       "IL1: failing, out of reach 0/5"
@@ -645,8 +646,8 @@
      "level": 1,
      "partial": false,
      "mechanisms": [
-      "item-memory (adopted, rung C0)",
-      "spacing (adopted, rung C0)"
+      "item-memory (adopted, rung C1)",
+      "spacing (adopted, rung C2)"
      ],
      "checks": [
       "P9: target in doubt 4/5"
@@ -658,7 +659,7 @@
      "partial": false,
      "mechanisms": [
       "state-estimation (proposed, rung C1)",
-      "known-state (adopted, rung C0)"
+      "known-state (adopted, rung C1)"
      ],
      "checks": [
       "P12: failing, out of reach 0/5"
@@ -667,10 +668,11 @@
     },
     "feedback-type": {
      "level": 1,
-     "partial": true,
+     "partial": false,
      "mechanisms": [
       "misconceptions (adopted, rung C1)",
-      "attribution-persistence (adopted, rung C0)"
+      "attribution-persistence (adopted, rung C1)",
+      "item-memory (adopted, rung C1)"
      ],
      "checks": [
       "RF1: failing, out of reach 0/5"

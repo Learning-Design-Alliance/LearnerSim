@@ -8,9 +8,9 @@ FLAGS (7)
 - [violated] interleaving / interleave-not-confusable: null; level 1; driven by content_confusable=no
     if the kinds are easy to tell apart there is nothing to discriminate; keep blocks
     basis: wiki interleaving, low-similarity row [~M, ~M]; Brunmair & Richter 2019
-- [violated] interleaving / interleave-word-lists: reverses; level 1; driven by content_type=word_lists
-    interleaving reversed for word lists and does not help prose passages (pooled g about -0.39 for words in Brunmair & Richter)
-    basis: wiki interleaving, prose and word-list rows [-M, -M]; L1 row 32
+- [violated] interleaving / interleave-word-lists: reverses; level 1; driven by content_type=word_lists, content_confusable=no
+    for words sorted into kinds that are easy to tell apart (varied pronunciation rules, disparate categories), blocking beat interleaving (pooled g -0.39, 95% CI -0.64 to -0.14, 13 effect sizes from three papers)
+    basis: wiki interleaving, word-list row [-M]; Brunmair & Richter 2019, Table 2 p. 1043 and Fig. 6 p. 1041, who call the word result one to read with caution (few studies; p. 1047); materials: Carpenter & Mueller 2013, Sorensen & Woltz 2016 (10.3758/s13421-016-0615-x), Hausman & Kornell 2014 (10.1016/j.jarmac.2014.03.003)
 - [at_risk] interleaving / interleave-learner-order: shrinks; level 1; driven by sequencing_control=learner
     learners do not choose to mix; build it into materials or software
     basis: wiki interleaving, self-paced row [+S, ~M]
@@ -33,7 +33,7 @@ TENSIONS INSIDE THE PATTERN (0)
 
 MODEL
 - not represented (cannot simulate): none
-- retrieval-practice: level 1; circularity yes; item-memory (adopted, rung C0); spacing (adopted, rung C0); checks: P9: target in doubt 4/5
-- spacing: level 1; circularity yes; spacing (adopted, rung C0); item-memory (adopted, rung C0); memory-forgetting (proposed, rung C1); checks: SP1: target in doubt 3/5
-- interleaving: level 1; circularity yes; discrimination (adopted, rung C1); spacing (adopted, rung C0); checks: IL1: failing, out of reach 0/5
-- competition-leaderboards: level 1 (partial); circularity unknown; self-concept-comparison (proposed, rung C1); goals-behaviour (adopted, rung C0); checks: none
+- retrieval-practice: level 1; circularity yes; item-memory (adopted, rung C1); spacing (adopted, rung C2); checks: P9: target in doubt 4/5
+- spacing: level 1; circularity yes; spacing (adopted, rung C2); item-memory (adopted, rung C1); memory-forgetting (proposed, rung C1); checks: SP1: target in doubt 3/5
+- interleaving: level 1; circularity yes; discrimination (adopted, rung C1); spacing (adopted, rung C2); checks: IL1: failing, out of reach 0/5
+- competition-leaderboards: level 1 (partial); circularity unknown; self-concept-comparison (proposed, rung C1); goals-behaviour (adopted, rung C1); checks: none
