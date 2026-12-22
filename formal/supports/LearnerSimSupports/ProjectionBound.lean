@@ -4,20 +4,20 @@ import Mathlib.Order.ConditionallyCompleteLattice.Basic
 import Mathlib.Tactic
 
 /-!
-# What a `k`-ary map costs a planner: the `n − k` bound
+# What a `k`-ary map costs its reader: the `n − k` bound
 
 A family `F` of feasible knowledge states on `n` skills is summarised by its projections onto every set of `k` skills.
 A state is in the **join** of those projections (`InJoin`) when, on every `k`-set, it agrees with some feasible state.
-A planner that reads only the projections may use any family `H` between `F` and the join. The cost of a single skill
+A reader of the projections alone may use any family `H` between `F` and the join. The cost of a single skill
 `g` from state `S` is the fewest skills added to reach a state of the family that contains `g` (`cost`: unit-cost
 single-skill offers with persistent mastery, where a feasible superset is reachable, as in an antimatroid).
 
-* `cost_le_of_subset`: the planner's family, being larger, never costs more.
-* `gap_witness`, `cost_gap_le`: if `F` is closed under union, its cost exceeds the planner's by at most `n − k`
+* `cost_le_of_subset`: the reader's family, being larger, never costs more.
+* `gap_witness`, `cost_gap_le`: if `F` is closed under union, its cost exceeds the reader's by at most `n − k`
   (`1 ≤ k ≤ n`).
 * `sharp_mem_iff`, `sharp_union_mem`, `sharp_access`, `sharp_inJoin`, `sharp_cost`, `full_cost`: the bound is attained.
   In the learning space where `g` needs any `n − k` other skills, every state is in the join of the `k`-ary
-  projections, so the planner's cost from the empty state is 1, while the true cost is `n − k + 1`.
+  projections, so the reader's cost from the empty state is 1, while the true cost is `n − k + 1`.
 
 So a pairwise map (`k = 2`) can underestimate a goal's cost by `n − 2`. The bound is about deterministic single-skill
 offers and exact projections; it says nothing about noisy estimates of the projections or about stochastic gates.
@@ -160,7 +160,7 @@ theorem sharp_cost {g : X} {k : ℕ} (hk1 : 1 ≤ k) (hkn : k ≤ Fintype.card X
     have h2 : 1 ≤ U.card := card_pos.mpr ⟨g, hg⟩
     omega
 
-/-- A planner allowed every state (the whole join) reaches `g` from the empty state in one offer. -/
+/-- A reader allowed every state (the whole join) reaches `g` from the empty state in one offer. -/
 theorem full_cost (g : X) : cost (univ : Finset (Finset X)) ∅ g = 1 := by
   apply le_antisymm
   · calc cost (univ : Finset (Finset X)) ∅ g ≤ ({g} \ ∅ : Finset X).card :=
