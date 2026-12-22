@@ -20,13 +20,10 @@ changes nothing; a share does not move when learners are relabelled.
 
 WHAT IS NOT SHOWN. (1) That a definition is the source's: the thresholds asserted here (3 right in a row, 10 tries, a
 harvest share of .05, two items a component, games at 30% and above) are the code's, pinned so that a change is seen, not
-verified. (2) KPc_ratio is the leading eigenvalue over the second, and is infinite when every learner answers from one
-model: the case pins that as it is, and a statistic an emulator reads would better be undefined (NaN) there. (3) P13_summer_loss and P2_self_concept are computed by summer_loss() and self_concept_r(), which main() calls:
-the formulas are covered and the inputs main() gives them are not. (4) Seven keys have no case here (NO_CASE), and their cases wait on
-three fixes. C4S_top: an accuracy exactly at the 30% or 70% cut can be placed below it, by rounding. The other six have worked
-examples in test_readouts.py and test_proxy_block.py: H_r_ask_* should be undefined when every
-learner asks at one rate, and rounding can give a number near 0; KPbT_* is undefined when any one term has no component to
-read, where its definition says only when none has. (5) ASSUMED lists what the later cases trust.
+verified. (2) KPc_ratio is the leading eigenvalue over the second, and is undefined (NaN) when every learner answers from one
+model, where it was infinite before 22 Dec 2026. (3) P13_summer_loss and P2_self_concept are computed by summer_loss() and self_concept_r(), which main() calls:
+the formulas are covered and the inputs main() gives them are not. (4) Every scored key has a case (NO_CASE is empty). H_r_ask_* is undefined when every learner asks at one rate,
+KPbT_* when no term has a component to read, and C4S_top places an accuracy exactly at a cut above it (fixed 22 Dec 2026). (5) ASSUMED lists what the later cases trust.
 
 EDGES. The later cases count how many inputs land in each edge region their claim depends on (an empty log, a value exactly at a
 cut), print the counts, and fail if one is never reached.
@@ -329,10 +326,10 @@ def case_kp(seed, shift, edge):
     for c in used:
         U = np.array([[math.sqrt(row.count(j) / 5) for j in range(3)] for row in kinds[c, "all"][:, :5].tolist()])
         s = np.linalg.svd(U, compute_uv=False) ** 2 / N
-        lead.append(s[0]); ratio.append(s[0] / s[1] if s[1] > 0 else math.inf)
+        lead.append(s[0]); ratio.append(s[0] / s[1] if s[1] > 1e-12 else math.nan)
     near("KPc_l1", got["KPc_l1"], mean(lead), CORR)
     if 1 in used and edge:   # the open gap in the docstring: the ratio has a pole where every learner holds one model
-        need(math.isinf(got["KPc_ratio"]), "one model held by everyone: the ratio is infinite, not a large number")
+        nan("KPc_ratio", got["KPc_ratio"])   # one model held by everyone: no second one to compare
     else:   # the second eigenvalue is good to about an ulp of 1, so the ratio is to its own size in ulps, relative
         near("KPc_ratio, relative", got["KPc_ratio"] / mean(ratio), 1.0, 16 * max(ratio))
     need(1 / 3 - 1e-12 <= got["KPc_l1"] <= 1 + CORR * EPS, "the leading eigenvalue of a density over three models is in [1/3, 1]")
@@ -544,9 +541,172 @@ def case_re4(seed, shift, edge):
     near("RE4_coef", got["RE4_coef"], mean(want), SLOPE)
 
 
+# ---- the rows whose fixes were waiting (EMU-SYNC es1, es3; 22 Dec 2026)
+def mean0(x):   # the mean of no values is undefined
+    return mean([float(v) for v in x]) if len(x) else math.nan
+
+
+def case_h_ask(seed, shift, edge):
+    """H_peer_share: requests that go to a classmate. H_r_ask_*: a learner's year-2 maths request rate with their goals."""
+    rng = np.random.default_rng(seed)
+    kind = seed % 4 if edge else 4   # 0 a constant rate, 1 no request, 2 two learners, 3 three learners
+    who_n = {2: 2, 3: 3}.get(kind, N)
+    m = 4000
+    lg = dict(learner=rng.integers(0, who_n, m), domain=rng.integers(0, W.N_DOMAINS, m), ask=rng.choice(3, m, p=[0.6, 0.25, 0.15]),
+              day=np.where(rng.random(m) < 0.2, rng.choice([W.SUMMER_AT - 1, W.SUMMER_AT], m), rng.integers(0, 2 * W.SUMMER_AT, m)))
+    absent = rng.random(who_n) < (0.1 if who_n == N else 0)   # these make no year-2 maths attempt
+    y2 = (lg["domain"] == W.MATHS) & (lg["day"] >= W.SUMMER_AT)
+    drop = y2 & absent[lg["learner"]] if kind else y2
+    lg = {k: v[~drop] for k, v in lg.items()}
+    if kind == 0:   # every learner asks on a of b attempts: the rates are one double, whose computed SD need not be 0
+        b = int(rng.integers(3, 30))
+        a = int(rng.integers(1, b))
+        here = np.flatnonzero(~absent)
+        size = len(here) * b
+        add = dict(learner=np.repeat(here, b), domain=np.full(size, W.MATHS), day=np.full(size, W.SUMMER_AT),
+                   ask=np.tile(np.arange(b) < a, len(here)).astype(int))
+        lg = {k: np.r_[lg[k], add[k]] for k in lg}
+    if kind == 1:
+        lg["ask"] = np.zeros_like(lg["ask"])
+    goals = related(rng, who_n, 4, shift).T
+    with np.errstate(all="ignore"):
+        got = P.h_ask_route(lg, goals)
+    rows = list(zip(*(lg[k].tolist() for k in ("learner", "domain", "ask", "day"))))
+    asked = [a for _, d, a, _ in rows if d in W.TAUGHT and a in (1, 2)]
+    if asked:
+        equal("H_peer_share", got["H_peer_share"], asked.count(2) / len(asked))
+    else:
+        nan("H_peer_share", got["H_peer_share"])
+    tries, asks = [0] * who_n, [0] * who_n
+    for i, d, a, day in rows:
+        if d == W.MATHS and day >= W.SUMMER_AT:
+            tries[i] += 1
+            asks[i] += a != 0
+    on = [i for i in range(who_n) if tries[i]]
+    rate = [asks[i] / tries[i] for i in on]
+    reach("h_ask", constant_rate=kind == 0, constant_rate_whose_sd_rounds_above_0=kind == 0 and np.std(rate) > 0, no_request=kind == 1,
+          two_learners=kind == 2, three_learners=kind == 3, a_learner_with_no_attempt=len(on) < who_n)
+    for k, j in (("H_r_ask_map", W.MAP), ("H_r_ask_pap", W.PAP), ("H_r_ask_pav", W.PAV)):
+        if len(on) <= 2 or len(set(rate)) == 1:
+            nan(k, got[k])
+        else:
+            near(k, got[k], r_(rate, goals[on, j]), CORR)
+
+
+def case_kpbt(seed, shift, edge):
+    """KPbT_strong and KPbT_weak_e: the expert share among learners whose class teacher knows the misconception, and among
+    the rest, over the components at a term's end, then over terms by their number of components."""
+    rng = np.random.default_rng(seed)
+    comps = tuple(d * W.PER_DOMAIN + q for d in range(3) for q in (1, 3, 5))
+    n_items = {c: int(rng.integers(0 if edge else 2, 7)) for c in comps}
+    if edge and seed % 3 == 0:   # one term with no component to read, another with some
+        n_items.update({c: 0 for c in comps if c % W.PER_DOMAIN == 3})
+        n_items[1] = 4
+    if edge and seed % 6 == 5:
+        n_items = dict.fromkeys(comps, 1)
+    form = {c: rng.choice(3, (N, 7), p=rng.dirichlet(np.ones(3))) for c in comps}
+    knows = rng.random((4, W.PER_DOMAIN * W.N_DOMAINS)) < 0.5
+    knows[0], knows[1] = True, False   # each component's two groups hold somebody
+    if edge and seed % 3 == 1:
+        knows[:] = True   # no learner in the second group: undefined, not zero
+    w = types.SimpleNamespace(mis_comps=comps, cls=classes(rng, N, True), teacher_knows=knows)
+    sat = []
+
+    def traps(b, k, ctx=None):
+        return [k * 100 + j for j in range(n_items[k] if ctx is not None else 7)]
+
+    def answers(b, idx, k, its, inst=None):
+        if inst == "KP-b":
+            need(len(its) == 5, "five items")
+            sat.append(k)
+        return form[k][np.asarray(idx)][:, [i % 100 for i in its]]
+    copy_ = lambda q: types.SimpleNamespace(**vars(q))
+    import warnings
+    with patched((P, "trap_items", traps), (P, "kinds_on", answers), (P, "instrument", lambda h: h if h == "KP-b" else None),
+                 (W, "new_sitting", lambda q: None), (W, "branch", copy_)), np.errstate(all="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        parts = {q: P.kp_term_end(w, q) for q in (1, 3, 5)}
+    need(w.mis_comps == comps, "the world's own components are left as they were")
+    used = {q: [c for c in comps if c % W.PER_DOMAIN == q and n_items[c] >= 2] for q in parts}
+    need(sat == [c for q in used for c in used[q]], "each term reads the components at its curriculum position")
+    on = {c: knows[w.cls, c] for c in comps}
+    share = lambda c, sel: float((form[c][sel][:, :5] == 0).sum()) / (5 * int(sel.sum())) if sel.any() else math.nan
+    want = {"KPb_strong": lambda c: share(c, on[c]), "KPb_weak_e": lambda c: share(c, ~on[c])}
+    pooled = P.kp_term_pooled(list(parts.values()))
+    everything = [c for q in used for c in used[q]]
+    reach("kpbt", no_component_at_all=not everything, one_term_empty=bool(everything) and any(not used[q] for q in used),
+          a_group_with_no_learner=bool(knows.all()), terms_of_unequal_size=len({len(v) for v in used.values() if v}) > 1)
+    for k, f in want.items():
+        for q in used:
+            equal("components counted", parts[q]["n"], len(used[q]))
+            x = mean0([f(c) for c in used[q]])
+            nan(k, parts[q][k]) if math.isnan(x) else near(k, parts[q][k], x, CORR)
+        x, key = mean0([f(c) for c in everything]), k.replace("KPb_", "KPbT_")
+        nan(key, pooled[key]) if math.isnan(x) else near(key, pooled[key], x, CORR)
+
+
+def case_c4s(seed, shift, edge):
+    """C4S_top: how unevenly wrong answers spread over the wrong options, among the ablest third's. On wrong multiple-choice
+    answers to trap items of the misconception components from the summer on, m is the share that chose the misconception, a
+    guess counting a third; S = (3 m - 1) / 2. An answer's third comes from the learner's accuracy on their OTHER answers in that
+    subject that year, against the deciles of learners' accuracy: 1 to 3, 4 to 7, 8 to 10; under 20 answers, no third."""
+    from fractions import Fraction as F
+    rng = np.random.default_rng(seed)
+    m, items = 9000, W.ITEMS_PER_COMP
+    k_all = W.PER_DOMAIN * W.N_DOMAINS
+    who_n = N if not edge else 21 + seed % 10   # few learners: deciles that fall on a learner's own accuracy
+    comp = rng.integers(0, 2 * W.PER_DOMAIN, m)
+    able = rng.uniform(0.2, 0.9, N)
+    who = np.minimum(rng.geometric(1.5 / who_n, m) - 1, who_n - 1) if edge else rng.integers(0, who_n, m)   # some learners answer little
+    lg = dict(learner=who, comp=comp, domain=comp // W.PER_DOMAIN, item=comp * items + rng.integers(0, items, m), behav=rng.integers(0, 2, m),
+              help=rng.integers(0, 2, m), day=np.where(rng.random(m) < 0.1, rng.choice([W.SUMMER_AT - 1, W.SUMMER_AT], m), rng.integers(0, 2 * W.SUMMER_AT, m)))
+    right = rng.random(m) < able[who]
+    lg["correct"], lg["correct_diag"] = rng.random(m) < 0.5, right   # the diagnostic outcome is the one read
+    lg["miserr"] = ~right & (rng.random(m) < 0.5)
+    lg["miserr_elim"] = lg["miserr"] & (rng.random(m) < 0.3)
+    lg["guess"] = ~lg["miserr"] & (rng.random(m) < 0.4)
+    w = types.SimpleNamespace(limit=lambda: np.ones((N, k_all)), theta=rng.random((N, k_all)), mis_comps=(1, 5, 9),
+                              item_trap=rng.random(k_all * items) < 0.6, item_mc=rng.random(k_all * items) < 0.6)
+    import warnings
+    with patched((W, "C4S_DIAG", 1), (W, "MISVAR", 0), (P, "HARNESS_1101", 1)), np.errstate(all="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        got = P.v7d_end(lg, w)
+    year = [(int(i), int(d), bool(y)) for i, d, y, t in zip(lg["learner"], lg["domain"], right, lg["day"]) if t >= W.SUMMER_AT]
+    tally: dict = {}
+    for i, d, y in year:
+        a = tally.setdefault(d, {}).setdefault(i, [0, 0])
+        a[0] += y
+        a[1] += 1
+    cuts = {}
+    for d, t in tally.items():
+        acc = sorted(F(r, n) for r, n in t.values() if n >= 20)
+        at = [F(j * (len(acc) - 1), 10) for j in range(1, 10)]
+        cuts[d] = [acc[int(h)] + (h - int(h)) * (acc[min(int(h) + 1, len(acc) - 1)] - acc[int(h)]) for h in at]
+    picked: dict = {}
+    few = tie = 0
+    for j in range(m):
+        k, it, i, d = int(comp[j]), int(lg["item"][j]), int(who[j]), int(lg["domain"][j])
+        if k in w.mis_comps and lg["day"][j] >= W.SUMMER_AT and not right[j] and w.item_trap[it] and w.item_mc[it]:
+            r, n = tally[d][i]
+            if n < 20:
+                few += 1
+                continue
+            other = F(r, n - 1)   # this answer is wrong, so leaving it out takes one from the answers only
+            tie += other in cuts[d]
+            decile = 1 + sum(c <= other for c in cuts[d])
+            picked.setdefault(0 if decile <= 3 else 1 if decile <= 7 else 2, []).append(1.0 if lg["miserr"][j] else 1 / 3 if lg["guess"][j] else 0.0)
+    reach("c4s", a_learner_with_under_20_answers=few > 0, accuracy_exactly_at_a_cut=tie > 0, all_three_thirds=len(picked) == 3)
+    need([len(picked.get(t, [])) for t in range(3)] == got["C4S_n_by_third"], "the answers in each third")
+    S = {t: (3 * mean(v) - 1) / 2 for t, v in picked.items()}
+    for t, key in enumerate(("C4S_bottom", "C4S_middle", "C4S_top")):
+        near(key, got[key], S[t], CORR) if t in S else nan(key, got[key])
+    if 0 in S and 2 in S:
+        near("C4S_gap", got["C4S_gap"], S[2] - S[0], CORR)
+
+
 # ---- the rows that had only worked examples
 REACH: dict = {}   # {case: {edge region: how many inputs landed in it}}
-NO_CASE = ("C4S_top", "H_peer_share", "H_r_ask_map", "H_r_ask_pap", "H_r_ask_pav", "KPbT_strong", "KPbT_weak_e")
+NO_CASE: tuple = ()
 ASSUMED = (
     "The scripted simulator calls stand for the real ones: that a world gives an answer, a sitting or a game as scripted here is world.py's to show.",
     "A variable a correlation reads varies across learners: a constant one gives NaN or rounding noise, and no case here draws one.",
@@ -923,6 +1083,10 @@ CASES = {
     "v8e5": (case_v8e5, ["v8e5_stats"], ["V8E5_effort_on_value_given_sc"]),
     "v5b": (case_v5b, ["v5b_patterns"], ["G3_value", "S1_harvesters"]),
     "kp": (case_kp, ["kp_end", "density"], ["KPa_diff", "KPc_l1", "KPc_ratio"]),
+    "h_ask": (case_h_ask, ["h_ask_route"], ["H_peer_share", "H_r_ask_map", "H_r_ask_pap", "H_r_ask_pav"]),
+    "kpbt": (case_kpbt, ["kp_term_end", "kp_term_pooled"], ["KPbT_strong", "KPbT_weak_e"]),
+    "kpbt_e": (case_kpbt, ["kp_end"], ["KPb_strong", "KPb_weak_e"]),
+    "c4s": (case_c4s, ["v7d_end", "c4_loo_thirds", "loo_deciles"], ["C4S_top"]),
     "n1": (case_n1, ["n1_tipping"], ["N1_high"]),
     "lb": (case_lb, ["lb_known"], ["LB_ratio_k"]),
     "p6": (case_p6, ["p5_p6_rich"], ["P6_support"]),

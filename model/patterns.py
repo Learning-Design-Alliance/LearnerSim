@@ -151,7 +151,7 @@ def loo_deciles(s, n, i, y, min_n=EEDI_MIN_ANSWERS):
     learner's accuracy on their other answers, against decile edges of learners' accuracy (s right of n answers,
     learners with >= min_n). Deciles 1-10; 0 for learners with too few answers."""
     ok = n >= min_n
-    edges = np.quantile(s[ok] / n[ok], np.arange(0.1, 1.0, 0.1))
+    edges = np.quantile(s[ok] / n[ok], np.arange(1, 10) / 10)
     loo = (s[i] - y) / np.maximum(n[i] - 1, 1)
     return np.where(ok[i], np.searchsorted(edges, loo, side="right") + 1, 0)
 
@@ -1813,7 +1813,7 @@ def kp_term_pooled(parts):
     n = sum(p["n"] for p in parts)
     if n == 0:
         return {k.replace("KPb_", "KPbT_"): float("nan") for k in ("KPb_strong", "KPb_weak_e", "KPb_weak_n")}
-    return {k.replace("KPb_", "KPbT_"): sum(p[k] * p["n"] for p in parts) / n
+    return {k.replace("KPb_", "KPbT_"): sum(p[k] * p["n"] for p in parts if p["n"]) / n
             for k in ("KPb_strong", "KPb_weak_e", "KPb_weak_n")}
 
 
@@ -1843,7 +1843,7 @@ def kp_end(w):
         dw = density(five[~knows])[0]
         weak_e.append(dw[0]); weak_n.append(dw[1])
         diag, ev = density(five)
-        l1.append(ev[0]); ratio.append(ev[0] / ev[1])
+        l1.append(ev[0]); ratio.append(ev[0] / ev[1] if ev[1] > 1e-12 else np.nan)  # one model held by every learner: no second one to compare
         # triage 2026-11-03: the source computes density per class (report-only); classes with >= 20 learners
         for c in np.unique(w.cls):
             sel = w.cls == c
@@ -2188,7 +2188,7 @@ def h_ask_route(lg, goals_y2):
     ok = n_at > 0
     rate = n_ask[ok] / n_at[ok]
     for name, j in (("map", W.MAP), ("pap", W.PAP), ("pav", W.PAV)):
-        out[f"H_r_ask_{name}"] = corr(rate, goals_y2[ok, j]) if ok.sum() > 2 and rate.std() > 0 else nan
+        out[f"H_r_ask_{name}"] = corr(rate, goals_y2[ok, j]) if ok.sum() > 2 and np.ptp(rate) > 0 else nan
     return out
 
 
