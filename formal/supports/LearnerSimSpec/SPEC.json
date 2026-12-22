@@ -1011,6 +1011,13 @@
    "from": "de55b0776145d6185c1a45fd9d307219d3ab44eae2ed08371ffd5a847fa6a116",
    "to": "7f1fa488ed8936d5fc1c9f03262f5e8affac18bb5d6d7bec3d1282a7ecc3d833",
    "reason": "The limit cap is written min(theta + d, max(L, theta)) in place of theta + min(d, max(L - theta, 0)). The two are one function of real numbers (x + min(a, b) = min(x + a, x + b), and theta + max(L - theta, 0) = max(L, theta)), which is what setRet states; they differ in floats only, where the earlier form could end one rounding above L (checks/test_spec_properties.py test_rises_stop_at_the_limit)"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "7ead906596e9b6d10da23043267e61efa7990154891af091e70cfbe85adca338",
+   "to": "4e37e14fde6b2ff368965564b9800f7913521fb8428d5aebb5e0f7bd64c4395d",
+   "reason": "Peer help from outside the friend list, a branch behind WHO_KNOWS, 0 by default: every peer request goes to a friend as before, every line the spec covers runs as before and the outputs are byte-identical (checks/test_who_knows.py OFF, against the pre-switch world.py). On, only who is asked changes; the spec does not cover the choice of helper"
   }
  ]
 }
