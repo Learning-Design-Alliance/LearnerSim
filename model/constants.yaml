@@ -431,8 +431,9 @@ entries:
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. The meaning bounds it: limit = k + M theta has a finite fixed point only for spectral radius < 1 (amplification
       1/(1-c)), so the default upper end (1.6) is cut to .95; lower end half the current value.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept); the indirect
-      route (fit an LCS model to simulated two-wave scores against Kievit 2017 / 2019) is the way to bound it.'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). The indirect
+      route, a latent change score model fitted to simulated two-wave scores against Kievit 2017 / 2019, does not bound it either
+      (corrected 22 Dec 2026): learners with no coupling and one steady common trait can give the same two-wave paths.'
   verified_by: unverified
   audit:
   - out/audit/coupling.md section 1
