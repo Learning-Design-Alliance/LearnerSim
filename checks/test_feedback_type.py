@@ -22,6 +22,8 @@ Stated before the tests (formal screen, Build rule), each a property of the clos
      twice in a day (one graded round a day), and under R401_SDF 1 at any dose (the hole's route). In the release base a
      day of two or more graded rounds reverses it (pinned with I6b, at a massed dose of 12 rounds and in the world without
      the short boost under spacing). This is the direction Pashler et al. 2005 Fig. 2 reports.
+  I9 form 3 (R401_SDF 3, diag/row401sdf3_shown.py): a same-day failure with the answer shown is at least the one without
+     it, and equals max(.001, .355 S^.934, S x FAIL_FRAC) exactly (the FSRS rule floored at the unshown failure).
   I7 an unknown type is refused.
 Each property fails on a mutant (the sanity leg at the end flips shown and checks I5 or I1 then fails).
     python3 checks/test_feedback_type.py
@@ -164,6 +166,18 @@ def test_i6b_same_day(S, p):
     no, yes = _same_day_failure(S, p, 2, False), _same_day_failure(S, p, 2, True)
     assert np.allclose(no, np.float32(np.asarray(S) * W.FAIL_FRAC), rtol=1e-6)
     assert np.all(yes < no), "hole feedback-same-day-reversal is closed: update I6b, I8 and evaluator/levers.yaml"
+
+
+@SET
+@given(st.lists(st.floats(0.001, 60.0), min_size=4, max_size=12), st.floats(0.02, 0.98))
+def test_i9_form3_floor(S, p):
+    no, yes = _same_day_failure(S, p, 3, False), _same_day_failure(S, p, 3, True)
+    assert np.all(yes >= no), "form 3: a same-day failure with the answer below the one without"
+    s = np.asarray(S, float)
+    fsrs = np.exp(W.R401_SD_W17 * (W.R401_SD_W18 - 2.0)) * s ** (1 - W.R401_SD_W19)
+    want = np.float32(np.maximum(np.maximum(W.R401_SDF_SMIN, fsrs), s * W.FAIL_FRAC))
+    assert np.allclose(yes, want, rtol=1e-6) and np.allclose(no, np.float32(s * W.FAIL_FRAC), rtol=1e-6)
+    assert np.all(_same_day_failure(S, p, 2, True) <= yes + 1e-6)  # form 3 never below form 2
 
 
 MASSED = [(0, 12)]

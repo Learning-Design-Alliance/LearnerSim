@@ -19419,7 +19419,7 @@ entries:
     locator: NONE
     read_level: NONE
   quantity_measured: 'none: a switch (0 = off, the code before reproduced bit for bit)'
-  quantity_used: '1, every same-day graded failure on an item with S > 0 sets S'' = max(R401_SDF_SMIN, S e^(w17 (w18 - 2)) S^-w19) in place of the engine''s failure result (FSRS-6''s same-day rule for Again, py-fsrs 6.3.3 scheduler.py l. 269-284, 697-714); 2, only failures with the answer shown (feedback). Needs R401_SD > 0'
+  quantity_used: '1, every same-day graded failure on an item with S > 0 sets S'' = max(R401_SDF_SMIN, S e^(w17 (w18 - 2)) S^-w19) in place of the engine''s failure result (FSRS-6''s same-day rule for Again, py-fsrs 6.3.3 scheduler.py l. 269-284, 697-714); 2, only failures with the answer shown (feedback); 3, as 2 floored at the failure without the answer, S'' = max(R401_SDF_SMIN, S e^(w17 (w18 - 2)) S^-w19, S x FAIL_FRAC) (diag/row401sdf3_shown.py). Needs R401_SD > 0'
   match:
     verdict: n/a
     reason: 'a switch has no source number'
@@ -19442,7 +19442,7 @@ entries:
     read_level: FULL
   wiki: {pending: ingest}
   quantity_measured: 'FSRS-6''s floor on stability (days) after any update'
-  quantity_used: 'the floor of S'' under R401_SDF''s same-day failure rule (read only at R401_SDF 1, 2)'
+  quantity_used: 'the floor of S'' under R401_SDF''s same-day failure rule (read only at R401_SDF 1, 2, 3)'
   match:
     verdict: partial
     reason: 'same quantity (minimum stability) in FSRS-6''s adult flashcard scheduler; school-age, no source'

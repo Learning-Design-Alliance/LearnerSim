@@ -560,8 +560,8 @@ R401_SD_W17, R401_SD_W18, R401_SD_W19 = 0.5425, 0.0912, 0.0658
 # Row 401, FSRS-6's same-day rule for a FAILED review (py-fsrs 6.3.3 scheduler.py l. 269-284, 697-714: for any rating,
 # days_since_last_review < 1 gives S' = S e^(w17 (G - 3 + w18)) S^-w19, with no SInc >= 1 clamp for Again, then
 # STABILITY_MIN l. 56): a same-day graded failure on an item with S > 0 sets S' = max(SMIN, S e^(w17 (w18 - 2)) S^-w19)
-# in place of the engine's failure result. 0 = off (the code is bit for bit as before). 1: every same-day graded
-# failure; 2 (default, D0029): only those with the answer shown (feedback). Needs R401_SD > 0 (same-day stamp, w17-w19).
+# in place of the engine's failure result. 0 = off (bit for bit as before). 1: every same-day graded failure; 2 (default,
+# D0029): only with the answer shown; 3: as 2, floored at S x FAIL_FRAC (diag/row401sdf3_shown.py). Needs R401_SD > 0.
 R401_SDF = 2
 R401_SDF_SMIN = 0.001
 # Self-concept formation, v7w (switch, off by default): standing mixes class- and cohort-referenced z
@@ -1918,8 +1918,8 @@ def build(seed: int = 0) -> World:
         raise NotImplementedError("WD_SHORT, WD_SLEEP and R401_CS need WD_CLOCK: row 401")
     if R401_SD not in (0, 1, 2, 3):
         raise ValueError(f"R401_SD must be 0, 1, 2 or 3, got {R401_SD}")
-    if R401_SDF not in (0, 1, 2):
-        raise ValueError(f"R401_SDF must be 0, 1 or 2, got {R401_SDF}")
+    if R401_SDF not in (0, 1, 2, 3):
+        raise ValueError(f"R401_SDF must be 0, 1, 2 or 3, got {R401_SDF}")
     if R401_SDF and not R401_SD:
         raise ValueError("R401_SDF reads the same-day stamp and w17-w19 of R401_SD: it needs R401_SD > 0 (row 401)")
     if R401_SD == 3:  # row 401: the calendar day of each item's last graded review (D0024); created only at 3
@@ -3113,13 +3113,13 @@ def _r401_sd(w: World, idx, item, success, cal, S, new):
 
 
 def _r401_sdf(w: World, idx, item, success, cal, S, new, feedback):
-    """Row 401 (R401_SDF): FSRS-6's same-day rule for a failed review, on the same-day failures with S > 0 (form 2: only
-    with the answer shown); the rest as the engine left it. Read before the review's stamp is written."""
-    if R401_SDF == 2 and not feedback:
+    """Row 401 (R401_SDF): FSRS-6's same-day rule for a failed review, on the same-day failures with S > 0 (forms 2, 3:
+    only with the answer shown; 3 floors it at the failure without, S x FAIL_FRAC). Read before the stamp is written."""
+    if R401_SDF in (2, 3) and not feedback:
         return new
     sd = ~np.asarray(success, bool) & (S > 0) & _r401_same_day(w, idx, item, cal)
     fac = np.exp(R401_SD_W17 * (R401_SD_W18 - 2.0)) * np.maximum(S, 1e-12) ** -R401_SD_W19
-    return np.where(sd, np.maximum(R401_SDF_SMIN, S * fac), new)
+    return np.where(sd, np.maximum(np.maximum(R401_SDF_SMIN, S * fac), S * FAIL_FRAC if R401_SDF == 3 else 0.0), new)
 
 
 def update_stability(w: World, idx, item, success, p, cal, study=False, feedback=False):
