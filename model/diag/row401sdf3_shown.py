@@ -29,7 +29,7 @@ interaction of feedback, all ps > .05). Used here as an ORDER only (answer after
 week); its 494% is reported beside the model's ratio, not banded (adult web sample, word pairs, and the model's scale
 is not the source's).
 
-BASE: the release base on LearnerSim dev at 2264b87 (release_base.REL + HARNESS; world.py's defaults are that base,
+BASE: the release base on LearnerSim dev as of 22 Dec 2026, this branch's base (release_base.REL + HARNESS; world.py's defaults are that base,
 D0026), which reads R401_SD 3 and R401_SDF 2 (D0029).
 
 THE BUILD (the commit after this one). world.py's R401_SDF accepts 3: in both item-memory updates (update_stability and

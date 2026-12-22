@@ -1,8 +1,8 @@
 # D0082 The same-day failure rule's third form: a failure with the answer shown is floored at one without it
 
 Recorded 22 Dec 2026. Made and merged into `dev` by an agent under the programme's rule for an agent's own pull
-request, on a test registered before it ran (`model/diag/row401sdf3_shown.py`, registration commit 9819b2f, build
-94ffe8c). It replaces D0029's form of the rule (R401_SDF 2). It ships with the next release; `main` keeps R401_SDF 2
+request, on a test registered before it ran (`model/diag/row401sdf3_shown.py`, committed alone in PR #574 before the
+build and before any run). It replaces D0029's form of the rule (R401_SDF 2). It ships with the next release; `main` keeps R401_SDF 2
 until then.
 
 **What changes.** `R401_SDF` in `model/world.py` and `model/release_base.py` moves from 2 to 3. Under form 2 a graded
