@@ -859,6 +859,15 @@ N_FRIENDS, PEER_SHARE, TEACHER_KNOWS, EXPLAIN_GAIN, MIS_PASS = 4, 0.4, 0.5, 0.3,
 # Fix-queue row 50: MIS_PASS's two jobs, a friend passing a fragment while helping and a discussion partner's wrong
 # answer adopted; < 0 = MIS_PASS (bit-identical). MIS_PASS_HELP 0 is the selection-only-peers rival's setting.
 MIS_PASS_HELP, MIS_PASS_DISC = -1.0, -1.0
+# Help from outside friendship (the rival who-knows of peer-help-networks; default 0 = off, bit-identical): the share of
+# peer requests that go to a classmate who is not on the asker's friend list. Kilday & Ryan 2023 (doi:10.1177/
+# 02724316221124784; grades 5-6, one named helper each): about 20% of those who named a helper named such a classmate
+# (p. 762; 164 of 809 pairs in Table 1), and those helpers stood 1.07 class SDs above the mean in academic reputation
+# (p. 764). One name per learner does not say how a learner's requests spread, so there are two forms. WHO_FORM "tie":
+# WHO_KNOWS of the learners take every peer request to one classmate, kept until they become a friend or leave the
+# class, drawn with weight exp(WHO_REP z), z the standing in the class. "ask": each request goes to such a classmate
+# with chance WHO_KNOWS, drawn per request as a friend is (HELP_SEL on the component).
+WHO_KNOWS, WHO_FORM, WHO_REP = 0.0, "tie", 1.07
 PARENT_HELP, REFUTE = 0.5, 0.2
 SWITCH_K, CO_CONSTRUCT = 3.0, 0.15
 ARG, MIS_ARG, HELP_SEL, F_MAX, SOC_SD = 4.0, 0.5, 4.0, 12, 0.7  # v5c2
@@ -2460,6 +2469,50 @@ def _goal_derange(w: World):
     return out
 
 
+def _who_pick(rng, wgt):
+    """One column per row of wgt, with chance in proportion to it; -1 where a row is all zero."""
+    cum = np.cumsum(wgt, 1)
+    pick = (cum <= rng.random(len(wgt))[:, None] * cum[:, -1:]).sum(1)
+    return np.where(cum[:, -1] > 0, np.minimum(pick, wgt.shape[1] - 1), -1)
+
+
+def who_knows(w: World, idx, k, to_peer, L):
+    """The classmate outside the friend list each peer request goes to, or -1 (a friend). Draws from the world's own
+    stream [seed, 8336]; the main stream is untouched."""
+    if WHO_FORM not in ("tie", "ask"):
+        raise ValueError(f"WHO_FORM {WHO_FORM!r}: tie or ask")
+    out = np.full(len(idx), -1)
+    rng = getattr(w, "_who_rng", None)
+    if rng is None:
+        rng = w._who_rng = np.random.default_rng([int(w.seed), 8336])
+        w._who_u, w._who_tie = rng.random(len(w.cls)), np.full(len(w.cls), -1)
+    at = np.flatnonzero(to_peer)
+    at = at[(rng.random(len(at)) if WHO_FORM == "ask" else w._who_u[idx[at]]) < WHO_KNOWS]
+    if not len(at):
+        return out
+    a, fr = idx[at], w.friends[idx[at]]
+
+    def others(b):  # classmates who are neither the asker nor on the asker's list
+        c = w.cls[b][:, None] == w.cls[None]
+        c[np.arange(len(b)), b] = False
+        r, s = np.nonzero(w.friends[b] >= 0)
+        c[r, w.friends[b][r, s]] = False
+        return c
+    if WHO_FORM == "ask":
+        out[at] = _who_pick(rng, others(a) * np.exp(HELP_SEL * (w.theta[:, k[at]] / L[:, k[at]]).T))
+        return out
+    t = w._who_tie[a]
+    b = np.unique(a[(t < 0) | (w.cls[t] != w.cls[a]) | (fr == t[:, None]).any(1)])  # no classmate yet, or no longer one
+    if len(b):
+        lvl = (w.theta / L).mean(1)
+        n_c = np.bincount(w.cls)
+        m = np.bincount(w.cls, weights=lvl) / np.maximum(n_c, 1)
+        s = np.sqrt(np.bincount(w.cls, weights=(lvl - m[w.cls]) ** 2) / np.maximum(n_c, 1))
+        w._who_tie[b] = _who_pick(rng, others(b) * np.exp(WHO_REP * (lvl - m[w.cls]) / (s[w.cls] + 1e-9)))
+    out[at] = w._who_tie[a]
+    return out
+
+
 def _explain_draw(w: World, best, d, elig, g_best, s):
     """(row 222): which eligible friends (automated, not passing) explain. EXPLAIN_PROB 0: the goal gate at scale
     s mixed with the constant rate; 1: the rate lowered by performance-approach (s EXPLAIN_PAP_W per cohort SD), no
@@ -3312,8 +3365,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         support[ask & ~to_peer] = HINT
         if to_peer.any():
             alone = w.friends[idx, 0] < 0
-            support[to_peer & alone] = HINT  # no friends: ask the teacher
-            to_peer &= ~alone
+            who = who_knows(w, idx, k_short, to_peer, L) if WHO_KNOWS else np.full(n, -1)  # -1: a friend is asked
+            support[to_peer & alone & (who < 0)] = HINT  # no friends: ask the teacher
+            to_peer &= ~alone | (who >= 0)
         ask_to[ask] = 1
         ask_to[to_peer] = 2  # draw-free: read only by the log
         if to_peer.any():
@@ -3325,6 +3379,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             cum = np.cumsum(wgt, 1)
             pick = (cum < w.rng.random(len(ai))[:, None] * cum[:, -1:]).sum(1)
             best = fr0[np.arange(len(ai)), pick]
+            if WHO_KNOWS:
+                best = np.where(who[to_peer] >= 0, who[to_peer], best)
             frac_h = w.theta[best, ak] / L[best, ak]
             on_trap = w.item_trap[item[to_peer]]
             ctx_p = w.item_ctx[item[to_peer]]

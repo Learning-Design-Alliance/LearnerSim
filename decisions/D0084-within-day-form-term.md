@@ -1,0 +1,55 @@
+# D0084 The cold-unit combiner reads form within a day by default, and the COVAR-neighbourhood term is off again
+
+Recorded 22 Dec 2026. Made by an agent, under the programme's rule for an agent's own pull request and the
+maintainer's standing rule that a candidate which passes the adoption rule is adopted without a further decision. A
+minor change under VERSIONING.md: two defaults of the state estimator's cold-unit combiner change, not the simulated
+learners. It replaces D0083's default, and ships with D0080 and D0081 in the release after 1.2.0, not before; 1.2.0 is
+unchanged. No band, target, plant, reference or fast-tier check changes, so no band review is needed.
+
+**Decision.** `covar_design(feat, base_logit)` now returns [1, g, lq, lp, ls, forecast logit, FORM20, FORMU].
+
+- **`estimator.FORM_TERM` is `True`: form within a day.** How the learner has just been doing, on a day they have
+  already answered on. FORM20 is the mean residual of their last 20 answers (`FORM_WINDOW`), shrunk by
+  `COVAR_KAPPA`; FORMU is their deviation on the unit answered just before. Both are 0 on a day's first answer.
+- **`estimator.COVAR_TERM` is `False`:** the neighbourhood score and its indicator are left out unless `covar=True`.
+
+- **What it changes.** Only the design a caller of `covar_design` gets when `covar` and `form` are not passed. No other
+  function in this repository calls it, so `calibrate`, `run_filter`, every claim and every stored result are unchanged.
+- **What it applies to.** A learner's first answer on a never-met unit, after at least `COVAR_MIN_PRIOR` earlier answers.
+
+**The earlier defaults stay reachable byte for byte:** `covar_design(..., **COMBINER_D0083)` is D0083's design, and
+`covar_design(..., covar=False, form=False)` the one before D0083.
+
+**Evidence.** The research programme's pre-registered development readings on two public corpora, both already spent
+(development, not validation), over E3's present default (NEST on, K16 off). The adoption rule was the programme's: shown
+better overall on each corpus, and no worse than a stated margin in each pre-declared stratum: another unit of the module
+already met, none met, and a day's first answer. A planted detection floor on fresh simulated seeds was run first.
+
+- **Form within a day passed on both corpora.** An earlier reading had refused the same two columns carried over a night: they
+  helped within a day and made a day's first answer worse. Read at an earlier point of the same learner's history the
+  columns add almost nothing, so being recent is what helps.
+- **The COVAR term beside it passed on one corpus and could not be read on the other.** There, in simulated worlds where
+  form changes through the day and no ability structure exists, the term passed too often, so the reading has no verdict. The
+  rule fixed in advance was that a term must pass on both and that no verdict is not a pass. **The term is off because it
+  could not be tested there, not because it was shown to fail.**
+
+The readings and their numbers are reported with the research release that carries them.
+
+**Rivals disclosed.**
+
+- **The COVAR term on beside form** (`covar=True`): better on the corpus where it could be read. It is the first thing to
+  test again once form through the day is modelled more closely.
+- **Form that fades with the time since the last answer:** passed on one corpus; on the other it was not shown to be no worse on
+  a day's first answer. It may still be the better form within a day.
+- **Form carried over a night:** refused, above.
+- **Neither term:** the default before D0083.
+
+**Known limits.**
+
+- The claim is predictive. Drift in how a learner is doing, and practising related units one after the other, both give a gain.
+- A day is a calendar day in the caller's `D`. A sitting that runs past midnight is cut there.
+- The combiner's coefficients are fitted on the caller's own training targets; none are shipped.
+
+**Tests.** `checks/test_covar_term.py`, in CI: DEFAULT (the new default, and D0083's through `COMBINER_D0083`), OFF, ZERO, NOREAD
+(now over the form columns too), MAPONLY, BRUTE, ON, FORM (new: the columns against a direct loop, and exactly 0 on a day's first
+answer) and GUARDS. The columns also equal the research code's on both corpora's exposure with simulated answers, to 2e-6.

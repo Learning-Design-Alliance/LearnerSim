@@ -129,6 +129,8 @@ functions:
   xfer_matrix: coupling
   _goal_derange: goals-behaviour
   _explain_draw: peer-help-networks
+  _who_pick: peer-help-networks
+  who_knows: peer-help-networks
   _explain_record: infra:harness
   _g9_add: memory-forgetting
   _g9_decay: memory-forgetting
@@ -2090,6 +2092,25 @@ constants:
     owner: peer-help-networks
     read_in:
     - attempt
+    - who_knows (dead)
+  WHO_KNOWS:
+    owner: peer-help-networks
+    reason: 'the rival who-knows (off): the share of peer requests that go outside the friend list; not fitted, no band;
+      byte-identical off (checks/test_who_knows.py)'
+    read_in:
+    - attempt
+    - who_knows
+  WHO_FORM:
+    owner: peer-help-networks
+    reason: 'WHO_KNOWS (off): one steady classmate for a share of learners (tie), or a chance per request (ask)'
+    read_in:
+    - who_knows
+  WHO_REP:
+    owner: peer-help-networks
+    reason: 'WHO_KNOWS (off): how strongly the steady classmate is chosen by standing in the class; Kilday & Ryan 2023 p.
+      764'
+    read_in:
+    - who_knows
   F_MAX:
     owner: peer-help-networks
     read_in:

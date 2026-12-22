@@ -535,7 +535,7 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.02
+    low: 0.012
     high: 0.12
     scale: log
     kind: analogue
@@ -543,7 +543,9 @@ entries:
     basis: 'Koedinger et al. 2023 (read in full, Europe PMC text of PMC10068755): median overall learning rate .09 log odds
       per practice opportunity (M .15, 95% CI [.08, .22]) across 27 tutor datasets, after verbal instruction, at a median first-opportunity
       accuracy of 65%. The model''s gain is in level units, so the conversion goes through the model''s own response function,
-      read from world.py (no run): ability = 1.6 ln(theta/.6), so one attempt adds 1.6 dtheta/theta logits.'
+      read from world.py (no run): ability = 1.6 ln(theta/.6), so one attempt adds 1.6 dtheta/theta logits.
+      That gives [0.02, 0.12]. The low end is then taken down to 0.012, the bottom of the box the joint fit of D0064 searched
+      (0.04 x [.3, 1.1] = [0.012, 0.044]), so that the range holds the whole fit.'
     sources:
     - citation: Koedinger, K. R., Carvalho, P. F., Liu, R., & McLaughlin, E. A. (2023). An astonishing regularity in student
         learning rate. Proceedings of the National Academy of Sciences, 120(13). https://doi.org/10.1073/pnas.2221311120
@@ -551,7 +553,14 @@ entries:
       locator: Results, 'median overall learning rate (delta) across datasets is 0.09 log odds (M = 0.15, 95% CI = [0.08, 0.22])
         per opportunity'; median intercept .638 log odds = 65.42% (SI Table S1)
       read_level: FULL
-    verdict: 'CONFIRMS the centre (.04 to .05) and WIDENS upward: sourced [0.02, 0.12] against current [0.02, 0.08].'
+    verdict: 'CONFIRMS the centre (.04 to .05) and WIDENS upward: sourced [0.02, 0.12] against current [0.02, 0.08].
+      The low end of 0.012 comes from the fit, not from the source.'
+    rival_ranges:
+    - low: 0.02
+      high: 0.12
+      scale: log
+      centre: 0.05
+      reason: The sourced range alone. It leaves out the part of the D0064 fit's box below 0.02.
     replaces:
       low: 0.02
       high: 0.08
@@ -1866,11 +1875,40 @@ entries:
   - unsourced
   range:
     low: 0.0
-    high: 0.5
+    high: 0.35
     scale: linear
-    kind: judgement
-    basis: A share in [0, 1]; the current value 0 (off) has no half-to-double, so the range runs from 0 to .5 (half the variance
-      at the broad level). No source sizes the share of a simulated ceiling factor at the broad-aptitude level.
+    kind: analogue
+    centre: 0.05
+    basis: 'First source, for the maths-and-science half. One minus the ratio of two latent correlations in one test programme:
+      between broad areas (reading with maths, reading with science) over within one (maths with science), corrected for the
+      printed alphas. New Mexico 2007, grades 3 to 8: -.01 to .06 on the tests in English (about 22,000 to 24,000 students a
+      grade), -.14 to .20 on the tests in Spanish (560 to 1,690 a grade). Connecticut 2021, grades 5 and 8, not corrected: -.02
+      and .01. The top is the largest value, .20, with half of what the subjects share put down to causes other than the ceiling
+      (home, effort), which gives .34. That half is judgement.'
+    sources:
+    - citation: Harcourt Assessment, Inc. (2007). New Mexico Standards-Based Assessment technical report, Spring 2007 administration.
+        New Mexico Public Education Department. ERIC ED500393. https://files.eric.ed.gov/fulltext/ED500393.pdf
+      doi: NONE
+      locator: 'Table 7.7 (p. 59, correlations among subjects); Tables 4.2 and 4.3 (pp. 34-35, alphas)'
+      read_level: PARTIAL
+    - citation: Connecticut State Department of Education (2021). Connecticut Next Generation Science Standards Assessment 2020-2021
+        technical report, Volume 4, Evidence of reliability and validity.
+      doi: NONE
+      locator: 'Table 10 (p. 18, correlations among overall scores, grades 5 and 8)'
+      read_level: PARTIAL
+    verdict: 'NARROWS (top): [0, 0.35] against the judgement range [0, 0.5]; the value 0 (off) is inside, at the edge. Achievement
+      stands in for the ceiling. No school-age table with history or social studies was found, so the verbal half is unread.'
+    replaces:
+      low: 0.0
+      high: 0.5
+      scale: linear
+      kind: judgement
+    rival_ranges:
+    - low: 0.0
+      high: 0.5
+      scale: linear
+      reason: The judgement range. No source supports a top above .35.
+    value_outside: false
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
@@ -1937,6 +1975,7 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. A share, so the default upper end (1.4) is cut below 1.'
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). It needs success on a composite skill at several levels of its weakest component. Lin & Kubina 2005 has the component at ceiling.'
   verified_by: unverified
   audit:
   - out/audit/chunking.md sections 2-4
@@ -4597,12 +4636,61 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.4
-    high: 1.6
-    scale: log
-    kind: judgement
-    basis: 'Sign fixed (support raises the response logit). No published estimate of this quantity exists: it is a weight inside
-      the model''s own construction with no measured counterpart. Default half-to-double on a log scale.'
+    low: 0.0
+    high: 2.8
+    scale: linear
+    kind: analogue
+    centre: 0.8
+    basis: 'First sources. Each compares what learners produce on a school task with support and without it, during the task
+      and not on a later test. A published effect is SUPPORT plus the load that the same switch takes off (0.3 to 1.0 logit in
+      a simulated check). Conversion: a standardised difference d gives 1.81 d in log-odds, percent correct gives the
+      difference in logits; times 1.09 to 1.30 for one learner in place of the population average; less the load relief,
+      over 1.06. The range is the envelope over the papers, cut at 0, a rule fixed before any paper was opened.'
+    sources:
+    - citation: 'Lazonder, A. W., & Harmsen, R. (2016). Meta-analysis of inquiry-based learning: Effects of guidance. Review
+        of Educational Research, 86(3), 681-718. https://doi.org/10.3102/0034654315627366'
+      doi: 10.3102/0034654315627366
+      locator: 'performance success, Table 4 (p. 701): d 0.71 [0.52, 0.90], 17 studies, ages 5 to 22; 8 randomised studies 0.94
+        [0.68, 1.19]'
+      read_level: PARTIAL
+    - citation: 'Lazonder, A. W., & Wiskerke-Drost, S. (2015). Advancing scientific reasoning in upper elementary classrooms:
+        Direct instruction versus task structuring. Journal of Science Education and Technology, 24(1), 69-77. https://doi.org/10.1007/s10956-014-9522-8'
+      doi: 10.1007/s10956-014-9522-8
+      locator: 'Table 1 (p. 74): valid inferences 3.39 (task split into four questions, n 18) against 1.26 (SD 1.52, n 19), grade 5'
+      read_level: PARTIAL
+    - citation: 'MacGregor, S. K., & Lou, Y. (2004). Web-based learning: How task scaffolding and web site design support
+        knowledge acquisition. Journal of Research on Technology in Education, 37(2), 161-175. https://doi.org/10.1080/15391523.2004.10782431'
+      doi: 10.1080/15391523.2004.10782431
+      locator: 'Table 3 (p. 169): slide show with a concept-map template (n 9) or without (n 13), grade 5'
+      read_level: PARTIAL
+    - citation: Brockway, D., & James, K. (2018). Effect of scaffolding in the assessment of engineering practices for middle
+        school students (fundamental). American Society for Engineering Education. https://doi.org/10.18260/1-2--30353
+      doi: 10.18260/1-2--30353
+      locator: 'Table 2: credited recommendation 85% of 52 with support, 74% of the 54 of 67 who tried without it'
+      read_level: PARTIAL
+    - citation: Chu, J., Fyfe, E. R., & Rittle-Johnson, B. (2015). Diagrams benefit symbolic problem solving. Proceedings of
+        the Annual Meeting of the Cognitive Science Society, 37. https://escholarship.org/uc/item/4x00101v
+      doi: NONE
+      locator: 'p. 384: 48% correct with a diagram, 36% without, the same 61 pupils, grade 7'
+      read_level: PARTIAL
+    verdict: 'WIDENS (both ends): [0, 2.8] against the judgement range [0.4, 1.6]; the value 0.8 is inside, and the pooled
+      estimate converts to 0.38 to 1.29. The top is one small study whose control group scored near the floor; the bottom is
+      a diagram beside an equation. 0 means that support only lightens the load. None of these papers sources a target.'
+    replaces:
+      low: 0.4
+      high: 1.6
+      scale: log
+      kind: judgement
+    rival_ranges:
+    - low: 0.4
+      high: 1.6
+      scale: log
+      reason: 'The earlier range: half to double the value on a log scale, with no source.'
+    - low: 0.03
+      high: 1.72
+      scale: linear
+      reason: The pooled estimate of Lazonder & Harmsen 2016 over its 95% interval. Not taken, because it leaves out what some
+        studies of children found above it.
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
@@ -4627,18 +4715,28 @@ entries:
   drives: []
   flags:
   - unsourced
-  - value-outside-sourced-range
   range:
-    low: 0.175
+    low: 0.1
     high: 0.7
     scale: log
     kind: judgement
-    value_outside: true
-    basis: 'Judgement, default half to double. No published estimate exists: a weight inside the model''s own construction with
-      no measured counterpart. A target (gain per year) constrains it through a fit, not a source.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept): searched the
-      programme''s an earlier reading of Koedinger 2023 and the learning-rate literature (Koedinger 2023, Lee et al. 2026 abstract)
-      for a per-lesson gain as a share of the remaining gap; none is reported in those units.'
+    value_outside: false
+    basis: 'Judgement; no published estimate exists, since this is a weight inside the model''s own construction with no measured
+      counterpart. The joint fit of D0064 constrains it: the range is the union of the earlier judgement range [0.175, 0.7] and
+      the fit''s box, 0.35 x [.4, 1.1] = [0.14, 0.385]. Because the fitted value sits near the box''s lower edge, the low end
+      goes a third of the box''s log width below it: 0.14 / 2.75^(1/3) = 0.0999, rounded to 0.1.'
+    replaces:
+      low: 0.175
+      high: 0.7
+      scale: log
+      kind: judgement
+    rival_ranges:
+    - low: 0.175
+      high: 0.7
+      scale: log
+      reason: The range from before D0064, half to double the old value 0.35. It leaves out the fitted value.
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: searched the learning-rate literature (Koedinger
+      2023, Lee et al. 2026 abstract) for a per-lesson gain as a share of the remaining gap; none is reported in those units.'
   verified_by: unverified
   audit: []
   fit:
@@ -4656,7 +4754,7 @@ entries:
     - P1_gain
     - P5_item_repeat
     - M4_isolates
-  notes: 'v1 judgement (0.35) to D0064; refitted jointly with the practice-observation constants to 0.159941 (D0064), below the judgement range [0.175, 0.7] recorded for it (the fit''s box reached 0.14).'
+  notes: 'v1 judgement (0.35) to D0064; refitted jointly with the practice-observation constants to 0.159941 (D0064), below the judgement range [0.175, 0.7] recorded for it at the time (the fit''s box reached 0.14).'
 - name: RATE_B
   value: 0.3
   line: 683
@@ -4827,37 +4925,48 @@ entries:
   - value-outside-sourced-range
   range:
     low: 0.07
-    high: 0.26
+    high: 0.3
     scale: log
     kind: analogue
-    centre: 0.13
-    basis: 'Recheck of an earlier reading with each state''s persistence. Martin et al. 2015 (abstract): momentary motivation
-      and engagement over one month, four-level model: students 67%, weeks 6%, days 3%, within day 23%. Martin, Mansour & Malmberg
-      2020 (abstract): students 67%, lessons 29%, days and weeks together 2%. No new source; the conversion is redone.'
+    centre: 0.15
+    basis: 'Both papers'' tables (the earlier range came from their abstracts). They split repeated self-ratings of motivation into
+      variance within a day, between days, between weeks and between students. Scales differ, so only ratios carry over: the
+      between-day over the between-student variance, times the model''s own person variance (.38 to .6), allowing for the day
+      state''s carry-over and for engagement. Martin et al. 2015 gives .12 to .29 from the item mean and .10 to .21 from
+      persistence; sampling error alone (20 students) puts the upper limit at .28 to .31. The low end is judgement: the paper
+      is consistent with no day state at all, and a log range needs a floor. Martin et al. 2020 has about four ratings a
+      student, one a week, so it cannot separate days from lessons and does not set an edge.'
     sources:
     - citation: 'Martin, A. J., Papworth, B., Ginns, P., Malmberg, L.-E., Collie, R. J., & Calvo, R. A. (2015). Real-time motivation
         and engagement during a month at school: Every moment of every day for every student matters. Learning and Individual
         Differences, 38, 26-35. https://doi.org/10.1016/j.lindif.2015.01.014'
       doi: 10.1016/j.lindif.2015.01.014
-      locator: abstract (within day M = 23%, between days M = 3%, between weeks M = 6%, between students M = 67%), as recorded
-        in an earlier reading
-      read_level: ABSTRACT
+      locator: 'Table 1, p. 31, variance within day / between days / between weeks / between students: mean of the eight academic
+        items .24 / .03 / .07 / .68, persistence .28 / .02 (not significant) / .06 / .67; items and sample p. 30 (20 boys, 759
+        ratings)'
+      read_level: PARTIAL
     - citation: Martin, A. J., Mansour, M., & Malmberg, L.-E. (2020). What factors influence students' real-time motivation
         and engagement? An experience sampling study of high school students using mobile technology. Educational Psychology,
         40(9), 1113-1135. https://doi.org/10.1080/01443410.2018.1545997
       doi: 10.1080/01443410.2018.1545997
-      locator: abstract (students M = 67%, lessons M = 29%, days and weeks together M = 2%), as recorded in an earlier reading
-      read_level: ABSTRACT
-    verdict: 'WIDENS (downward): sourced [0.07, 0.26] against an earlier reading''s [0.10, 0.26] (current [0.225, 0.9] value
-      .45). an earlier reading''s top and centre stand; the floor falls to .07 when Martin 2020''s 2% is split between days
-      and weeks. The sources fix STATE_SD^2 x c_day(EFF_HALF) / (P - Vdom + ENGAGE_SD^2 (1 - w(ENGAGE_HALF_LIFE))): the day
-      state''s size relative to the person-level variance of tau plus the slow part of engagement, not STATE_SD alone. At the
-      defaults (.45) the model''s day share is 21% of tau''s variance, seven times the source''s 3%.'
+      locator: 'Table 2, p. 1126, variance between lessons / days / weeks / students: persistence .34 / .01 / .01 / .69; p. 1121,
+        452 ratings from 113 students; p. 1125, mean share 2% for days and 2% for weeks'
+      read_level: PARTIAL
+    verdict: 'WIDENS the top from .26 to .3 and moves the centre from .13 to .15. The earlier low end read the 2020 abstract''s 2%
+      as days and weeks together; the paper gives it for each. The value .45 stays outside. High-school self-report with
+      trait-worded items, which lowers every state''s share. The sources fix the day state''s size relative to the person-level
+      variance and engagement, not STATE_SD alone, so ranges derived from STATE_SD must be recomputed if its value moves.'
     replaces:
-      low: 0.225
-      high: 0.9
+      low: 0.07
+      high: 0.26
       scale: log
-      kind: judgement
+      kind: analogue
+    rival_ranges:
+    - low: 0.07
+      high: 0.26
+      scale: log
+      centre: 0.13
+      reason: The range from the two abstracts. The tables' item mean reaches .29 inside the same conversion.
     value_outside: true
   verified_by: unverified
   audit: []
@@ -4885,35 +4994,45 @@ entries:
   - unsourced
   range:
     low: 0.15
-    high: 0.6
+    high: 0.75
     scale: log
     kind: analogue
-    centre: 0.3
-    basis: 'Recheck of an earlier reading with each state''s persistence. Martin et al. 2015 (abstract): within-day share 23%
-      against 67% between students; Martin, Mansour & Malmberg 2020 (abstract): between lessons 29% against 67%.'
+    centre: 0.35
+    basis: 'Both papers'' tables (the earlier range came from their abstracts): the within-day or between-lesson variance over the
+      between-student variance, times the model''s own person variance (.38 to .6). Martin et al. 2015 gives .32 to .77 from the
+      item mean and .35 to .76 from persistence; Martin et al. 2020 gives .16 to .63 and .21 to .67. The 2015 items ask about
+      school in general, so the subject-specific part of effort is not subtracted from them, as it was before; the 2020 items
+      name the subject. The low end is judgement.'
     sources:
     - citation: 'Martin, A. J., Papworth, B., Ginns, P., Malmberg, L.-E., Collie, R. J., & Calvo, R. A. (2015). Real-time motivation
         and engagement during a month at school: Every moment of every day for every student matters. Learning and Individual
         Differences, 38, 26-35. https://doi.org/10.1016/j.lindif.2015.01.014'
       doi: 10.1016/j.lindif.2015.01.014
-      locator: abstract (within day M = 23%, between days M = 3%, between weeks M = 6%, between students M = 67%), as recorded
-        in an earlier reading
-      read_level: ABSTRACT
+      locator: 'Table 1, p. 31, variance within day / between days / between weeks / between students: mean of the eight academic
+        items .24 / .03 / .07 / .68, persistence .28 / .02 (not significant) / .06 / .67; items and sample p. 30 (20 boys, 759
+        ratings)'
+      read_level: PARTIAL
     - citation: Martin, A. J., Mansour, M., & Malmberg, L.-E. (2020). What factors influence students' real-time motivation
         and engagement? An experience sampling study of high school students using mobile technology. Educational Psychology,
         40(9), 1113-1135. https://doi.org/10.1080/01443410.2018.1545997
       doi: 10.1080/01443410.2018.1545997
-      locator: abstract (students M = 67%, lessons M = 29%, days and weeks together M = 2%), as recorded in an earlier reading
-      read_level: ABSTRACT
-    verdict: 'WIDENS (upward): sourced [0.15, 0.6] at the model''s half-life (full grid .03-.68) against an earlier reading''s
-      [0.15, 0.5] (current [0.225, 0.9] value .45). Carried [0.15, 0.6], centre .3. The sources fix (DAILY_SD^2 + Vdom) relative
-      to the same denominator as STATE_SD: DAILY_SD is joint with the domain-specific share of tau (value''s composition) and
-      with ENGAGE_SD and ENGAGE_HALF_LIFE.'
+      locator: 'Table 2, p. 1126, variance between lessons / days / weeks / students: persistence .34 / .01 / .01 / .69; p. 1121,
+        452 ratings from 113 students; p. 1125, mean share 2% for days and 2% for weeks'
+      read_level: PARTIAL
+    verdict: 'WIDENS the top from .6 to .75 and moves the centre from .3 to .35. These are upper readings: ratings are single items,
+      so response error sits in this level, and neither paper gives a single-item reliability. DAILY_SD is joint with the
+      domain-specific share of effort and with ENGAGE_SD and ENGAGE_HALF_LIFE.'
     replaces:
-      low: 0.225
-      high: 0.9
+      low: 0.15
+      high: 0.6
       scale: log
-      kind: judgement
+      kind: analogue
+    rival_ranges:
+    - low: 0.15
+      high: 0.6
+      scale: log
+      centre: 0.3
+      reason: The range from the two abstracts, which subtracted a subject-specific part from items that ask about school in general.
     value_outside: false
   verified_by: unverified
   audit: []
@@ -6729,7 +6848,7 @@ entries:
     rival_ranges:
     - low: 0.1
       high: 0.35
-      scale: log
+      scale: linear
       centre: 0.2
       reason: Wood & Wood 1999 also sources the fitting targets H1_bottom and H1_top.
       sources:
@@ -6768,8 +6887,32 @@ entries:
     low: 0.4
     high: 1.0
     scale: linear
-    kind: judgement
-    basis: Judgement. A share of the learning kept on a hinted attempt, bounded by 1; lower end half.
+    kind: analogue
+    centre: 0.8
+    basis: 'The gain from cued recall over the gain from uncued recall. Carpenter & DeLosh 2006, Experiment 3: words practised from
+      their first one, two, three or four letters, assigned at random, were later recalled .42, .36, .35 and .30, so four letters
+      keep .71 of the effect of one against nothing and .62 against words only studied (.10, Experiment 2). Fiechter & Benjamin
+      2018, Experiments 3a to 3c, answer shown after each try: .36 with fading cues, .39 with none, .26 restudied, which is .77 to
+      .92. Allowing for the effort bonus of the model, HINT_GEN is .62 to 1. Both samples are adults recalling words, so the range is
+      not narrowed.'
+    sources:
+    - citation: Carpenter, S. K., & DeLosh, E. L. (2006). Impoverished cue support enhances subsequent retention. Memory & Cognition,
+        34(2), 268-276. https://doi.org/10.3758/BF03193405
+      doi: 10.3758/BF03193405
+      locator: 'Table 2 (p. 272); studied items p. 272'
+      read_level: PARTIAL
+    - citation: Fiechter, J. L., & Benjamin, A. S. (2018). Diminishing-cues retrieval practice. Psychonomic Bulletin & Review, 25(5),
+        1868-1876. https://doi.org/10.3758/s13423-017-1366-9
+      doi: 10.3758/s13423-017-1366-9
+      locator: 'Experiments 3a to 3c, Results (p. 1874)'
+      read_level: PARTIAL
+    verdict: 'CONFIRMS (range kept): the sources give .62 to 1 and the value .8 is in the middle. Off age.'
+    replaces:
+      low: 0.4
+      high: 1.0
+      scale: linear
+      kind: judgement
+    value_outside: false
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5a); not yet audited'
@@ -7220,7 +7363,7 @@ entries:
     rival_ranges:
     - low: 0.02
       high: 0.06
-      scale: linear
+      scale: log
       centre: 0.04
       reason: Van Yperen et al. 2014 also sources the G1 goal targets (G1_map, G1_pap, G1_pav).
       sources:
@@ -7256,14 +7399,37 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.05
-    high: 0.2
+    low: 0.02
+    high: 0.15
     scale: log
-    kind: judgement
-    basis: Judgement, default half to double; a rate in (0, 1). No source sizes how fast a goal state returns to its trait per
-      step.
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept); sample it with
-      the ratio GOAL_FAIL/GOAL_DECAY held under ~0.6.'
+    kind: analogue
+    centre: 0.06
+    basis: 'First source, and a weak one. Fryer & Elliot 2007: three college classes, goals for the coming exam at three waves about
+      5 weeks apart. Retests of one goal, corrected for the printed alphas and averaged over ten goals, are .854 at 5 weeks and
+      .761 at 10. For a fixed trait plus a state that decays at a constant rate, three waves bound the weekly loss on both sides:
+      .023 if there is no trait, .086 if nothing is specific to one occasion (95% .034 to .147). Less the pull of the class
+      climate, GOAL_DECAY is about 0 to .08, and up to .15 with sampling error. The low end is judgement: a log range needs a
+      floor.'
+    sources:
+    - citation: Fryer, J. W., & Elliot, A. J. (2007). Stability and change in achievement goals. Journal of Educational Psychology,
+        99(4), 700-714. https://doi.org/10.1037/0022-0663.99.4.700
+      doi: 10.1037/0022-0663.99.4.700
+      locator: 'retests and alphas: Table 1 (p. 704, retests .59 to .85), Table 4 (p. 707, .65 to .82), Table 7 (p. 709, .57 to .78)'
+      read_level: PARTIAL
+    verdict: 'SHIFTS (down): [0.02, 0.15] against the judgement range [0.05, 0.2]; the value .1 is inside. Undergraduates, and goals
+      named for one exam, which should move more than goals for a school year. Three of the ten goals give no usable value alone.
+      Sample it with the ratio GOAL_FAIL/GOAL_DECAY held under about 0.6.'
+    replaces:
+      low: 0.05
+      high: 0.2
+      scale: log
+      kind: judgement
+    rival_ranges:
+    - low: 0.05
+      high: 0.2
+      scale: log
+      reason: The judgement range, half to double the value. No source supports it, but the source for the new range is off age.
+    value_outside: false
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5b); not yet audited'
@@ -9338,6 +9504,7 @@ entries:
     kind: judgement
     basis: 'Judgement, default half to double. No published estimate exists: a weight inside the model''s own construction with
       no measured counterpart.'
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). It needs identity in a subject regressed on belonging and achievement together.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
@@ -9371,6 +9538,7 @@ entries:
     kind: judgement
     basis: Judgement, default half to double. Oyserman et al. 2006 give the direction (identity-congruent difficulty raises
       effort); no size in these units.
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). Smith & Oyserman 2015 (Study 2) support the direction, in college students, without a measure of identity or of the difference in success.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
@@ -10312,6 +10480,7 @@ entries:
     basis: 'Attribution weights have no source (beliefs.md section 0: no source found for AB_BETA, STAB_W, AB0/EF0/EX0, STYLE_*,
       MS_W, TASK_W or CLIM_W). Attribution shares by outcome (AT1/AT2) are targets on the output, not sizes for these weights.
       Default half-to-double.'
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). It needs the correlation between subjects of blaming failure on ability. Vispoel & Austin 1991 (ERIC ED338991, Table 13) find no ability factor that crosses subjects, which fits a small value but gives no size. Leads, not read: Bong 2004, Clem et al. 2018.'
   verified_by: unverified
   audit:
   - out/audit/beliefs.md sections 0, 4
@@ -10341,12 +10510,35 @@ entries:
   - unsourced
   range:
     low: 0.4
-    high: 1.6
+    high: 2.2
     scale: log
-    kind: judgement
-    basis: 'Attribution weights have no source (beliefs.md section 0: no source found for AB_BETA, STAB_W, AB0/EF0/EX0, STYLE_*,
-      MS_W, TASK_W or CLIM_W). Attribution shares by outcome (AT1/AT2) are targets on the output, not sizes for these weights.
-      Default half-to-double.'
+    kind: analogue
+    centre: 0.8
+    basis: 'First source, for the top only. Finnish students in grades 7 and 9 (n 231 and 237) ranked four causes of failure, not being
+      able enough among them, under two statements a subject. The two statements agree with alphas of .63 to .77, so one correlates
+      .46 to .63 with the other: a person SD of 1.7 to 2.3 in log-odds. Less mindset (.36) and confidence (0 to .25), and with all
+      of the rest specific to the subject, that is a STYLE_DOM of 1.5 to 2.3. It is an upper reading: the two statements are nearly
+      the same sentence, and ranks are treated as the log-odds of a choice. The thesis gives the range of the alphas, not the one
+      for ability. The bottom, half the value, is judgement.'
+    sources:
+    - citation: Palosaari, A.-L. (2014). The developmental dynamics between causal attributions and self-concept of ability from 7th
+        grade through 9th grade. Master's thesis, University of Jyvaskyla. https://jyx.jyu.fi/jyx/Record/jyx_123456789_43892
+      doi: NONE
+      locator: 'scale and alphas p. 14; sample p. 12'
+      read_level: PARTIAL
+    verdict: 'WIDENS (top): [0.4, 2.2] against the judgement range [0.4, 1.6]; the value .8 is inside. The source does not rule out
+      values above 1.6. It is not evidence that the value is too low.'
+    replaces:
+      low: 0.4
+      high: 1.6
+      scale: log
+      kind: judgement
+    rival_ranges:
+    - low: 0.4
+      high: 1.6
+      scale: log
+      reason: The judgement range, half to double the value. No source supports its top.
+    value_outside: false
   verified_by: unverified
   audit:
   - out/audit/beliefs.md sections 0, 4
@@ -10978,13 +11170,35 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.5
+    low: 0.05
     high: 2
     scale: log
-    kind: judgement
-    basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
-      counterpart. Default half-to-double on a log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    kind: analogue
+    centre: 0.5
+    basis: 'One weak analogue. Bennett-Pierre et al. 2024: 150 children aged 7 and 8 failed a hard puzzle, chose between two explanations
+      twice, then said whether they would work on it again. Going back was likelier after "not enough time" than after "not good
+      enough at puzzles" (phi .17, 95% CI .01 to .32), but not after "did not work hard enough" than after "was not good at that puzzle"
+      (phi -.04, CI -.20 to .12). The paper prints no share for each answer; with shares from .2 to .8 the log-odds are .69 to
+      1.50 and -.26 to -.16. Together they include zero, so the low end is set to .05; the centre is judgement.'
+    sources:
+    - citation: Bennett-Pierre, G., Chernuta, T., Altamimi, R., & Gunderson, E. A. (2024). Effects of praise and "easy" feedback on
+        children's persistence and self-evaluations. Journal of Experimental Child Psychology, 247, 106032. https://doi.org/10.1016/j.jecp.2024.106032
+      doi: 10.1016/j.jecp.2024.106032
+      locator: 'Table 4 (author manuscript p. 28); the items, pp. 17-18'
+      read_level: PARTIAL
+    verdict: 'WIDENS (bottom): [0.05, 2] against the judgement range [0.5, 2]; the value 1 is inside. The child was stopped by the experimenter
+      and then asked, so this is a choice to go back, not a stop. It cannot lower the high end.'
+    replaces:
+      low: 0.5
+      high: 2
+      scale: log
+      kind: judgement
+    rival_ranges:
+    - low: 0.5
+      high: 2
+      scale: log
+      reason: The judgement range. It is the one to use if a choice to go back is not taken as evidence about stopping.
+    value_outside: false
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6b: attribution and persistence (set before any v6b run)); not
@@ -11013,12 +11227,44 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.25
+    low: 0.05
     high: 1.0
     scale: log
-    kind: judgement
-    basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
-      counterpart. Default half-to-double on a log scale.'
+    kind: analogue
+    centre: 0.3
+    basis: 'Two school-age studies of time on puzzles learners could leave, against a self-report scale of persistence and effort, a facet
+      of conscientiousness. Ventura & Shute 2013, grades 8 and 9, seven impossible items: r .10 (n 70) and .09 (n 84), pooled .095,
+      95% CI -.07 to .25. Porter et al. 2020, Study 1, grades 6 to 8, four hard puzzles: r .34 (n 210), CI .21 to .45. With a constant
+      chance of stopping after each failure and other learner differences of SD .3 to .65 on its log-odds, those correlations need a
+      weight per SD of .10 to .14 and .44 to .65. The low end is set to .05, where one SD moves the odds by 5%, because the first
+      interval reaches zero; the centre is judgement. The high end is not lowered: the upper limit of the second study is .81 or none,
+      depending on how time is scaled.'
+    sources:
+    - citation: Ventura, M., & Shute, V. (2013). The validity of a game-based assessment of persistence. Computers in Human Behavior,
+        29(6), 2568-2572. https://doi.org/10.1016/j.chb.2013.06.033
+      doi: 10.1016/j.chb.2013.06.033
+      locator: 'Tables 2 and 3 (p. 2571); the task, p. 2570'
+      read_level: PARTIAL
+    - citation: Porter, T., Catalan Molina, D., Blackwell, L., Roberts, S., Quirk, A., Duckworth, A. L., & Trzesniewski, K. (2020).
+        Measuring mastery behaviours at scale. The Persistence, Effort, Resilience, and Challenge-Seeking (PERC) Task. Journal of
+        Learning Analytics, 7(1), 5-18. https://doi.org/10.18608/jla.2020.71.2
+      doi: 10.18608/jla.2020.71.2
+      locator: 'Table 1 (p. 11); the task, p. 9; the items, p. 10'
+      read_level: PARTIAL
+    verdict: 'WIDENS (bottom): [0.05, 1] against the judgement range [0.25, 1]; the value .5 is inside. In 94 undergraduates, a full
+      conscientiousness scale went the other way with tries at an unsolvable puzzle, r -.14, CI -.34 to .06 (Elliott 2022, thesis,
+      Table 1).'
+    replaces:
+      low: 0.25
+      high: 1.0
+      scale: log
+      kind: judgement
+    rival_ranges:
+    - low: 0.25
+      high: 1.0
+      scale: log
+      reason: The judgement range. It leaves out the size the first study gives.
+    value_outside: false
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6b: attribution and persistence (set before any v6b run)); not
@@ -11053,7 +11299,8 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    search: 'Searched 3 and 22 Dec 2026: no source read. Sideridis & Kaplan 2011 (doi 10.1080/00220973.2010.539634) timed 96 college students
+      on unsolvable puzzles by goal group; no open copy was found.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6b: attribution and persistence (set before any v6b run)); not
@@ -11088,6 +11335,8 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). It needs the time, tries or chance of stopping after an
+      error, by class error climate. The school studies found relate climate to self-reported reactions to errors only.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6b: attribution and persistence (set before any v6b run)); not
@@ -12225,6 +12474,7 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). It needs how often the same misconception error returns after one correction, and that rate alone would not separate it from MIS_CORRECT.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v7c: conceptual change by prevalence (set before any v7c run));
