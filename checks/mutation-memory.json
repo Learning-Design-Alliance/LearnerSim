@@ -1,7 +1,7 @@
 {
- "about": "Mutation score of the memory module (tools/mutation_memory.py). runs: rows keyed by suite and a hash of the code and its checks; baseline: the score of the spec suite on dev a0fcffd before the kernels existed (world.py's memory functions only); ratchet: the floor --check enforces.",
+ "about": "Mutation score of the memory module (tools/mutation_memory.py). runs: rows keyed by suite and a hash of the code and its checks; baseline: the score of the spec suite on dev just before the kernels existed (world.py's memory functions only); ratchet: the floor --check enforces.",
  "baseline": {
-  "code": "dev a0fcffd",
+  "code": "dev, before the kernels",
   "suite": "spec",
   "mutants": 164,
   "killed": 83,

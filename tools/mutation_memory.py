@@ -285,7 +285,7 @@ def main() -> int:
         print("  SURVIVES", s)
     if a.check:
         floor = prev.get("ratchet", {}).get(a.suite)
-        if floor is not None and score < floor:
+        if floor is not None and round(score, 4) < floor:   # the floor is stored rounded
             print(f"MUTATION RATCHET FAIL: {score:.4f} below {floor}")
             return 1
         print("MUTATION RATCHET PASS" if floor is not None else "no ratchet recorded")

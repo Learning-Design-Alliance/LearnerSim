@@ -1117,42 +1117,42 @@
    "function": "_g9_m1_ret",
    "from": "dc83f05e5ff670acd2f349df11d134e9cbb7a67dd845217c8aa75b0baee0b6f1",
    "to": "124ff1c6ed25b8bfb5c552eada8ea583bb2f5711799e513ff5c2959b49468229",
-   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against dev a0fcffd; the kernels' hashes are recorded under model/memory_kernels.py"
+   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against the code before the kernels; the kernels' hashes are recorded under model/memory_kernels.py"
   },
   {
    "file": "model/world.py",
    "function": "_g9_set_ret",
    "from": "de55b0776145d6185c1a45fd9d307219d3ab44eae2ed08371ffd5a847fa6a116",
    "to": "f577c7e0f730165b35d8bd51c35e66b6b87645e7ace6d6b704da4328200f545c",
-   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against dev a0fcffd; the kernels' hashes are recorded under model/memory_kernels.py"
+   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against the code before the kernels; the kernels' hashes are recorded under model/memory_kernels.py"
   },
   {
    "file": "model/world.py",
    "function": "decay_to",
    "from": "11aa7b1035e880ebd05fa7ad3fa72fc18eca948a61562a52e1310655515c8378",
    "to": "0e0741b942ee08b84625d1507cb434c7454a21b2564bde97ebec772c4b5a585c",
-   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against dev a0fcffd; the kernels' hashes are recorded under model/memory_kernels.py"
+   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against the code before the kernels; the kernels' hashes are recorded under model/memory_kernels.py"
   },
   {
    "file": "model/world.py",
    "function": "_g9_m1_event",
    "from": "410b9f8d71758347ff534f08d84a24b88da832d0eaf7526cedfbc583fe4de564",
    "to": "64e15a4afd030417849ed45fd8901c6dab54e421ab10e04b1806aff8fdfde031",
-   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against dev a0fcffd; the kernels' hashes are recorded under model/memory_kernels.py"
+   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against the code before the kernels; the kernels' hashes are recorded under model/memory_kernels.py"
   },
   {
    "file": "model/world.py",
    "function": "_g9_add",
    "from": "6a6dd89132b3eff1fc89176333871625ee6f9a32dbaf8cfcfa2d72ab85f04c1f",
    "to": "184dc70791546e0405889dd8829df2593c60c569cd643e853dcb270aac75d9ac",
-   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against dev a0fcffd; the kernels' hashes are recorded under model/memory_kernels.py"
+   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against the code before the kernels; the kernels' hashes are recorded under model/memory_kernels.py"
   },
   {
    "file": "model/world.py",
    "function": "space",
    "from": "f169cf98ce7f8b6e8d86e74913d2de6c55df1240c9ce3ff758d967a7b0bf0417",
    "to": "5901cd13ef4e6884175c38b124237a020ca27819097faeb9f9208deb0345fcb7",
-   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against dev a0fcffd; the kernels' hashes are recorded under model/memory_kernels.py"
+   "reason": "The closed-form memory arithmetic moved into model/memory_kernels.py, printed from formal/bridge/memory_spec.py with the same operations in the same order (generate.py --check ties the printed text to Memory.lean's definition bodies); every line the spec covers computes the same doubles: state hashes byte-identical over 70 school days and a 400.5-day jump, seeds 0 and 1, against the code before the kernels; the kernels' hashes are recorded under model/memory_kernels.py"
   }
  ]
 }
