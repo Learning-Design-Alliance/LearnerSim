@@ -1018,6 +1018,13 @@
    "from": "f53e77c334bff690b37c30f9c0535e4fcfac4d7c4b4ad56cf246d1e2d5799a5f",
    "to": "4ddbfa80047a98c660cc0161eae16deaca3ee203f483cbf268fc4d457390e6e5",
    "reason": "Practice counted on nodes of its own, an option off by default (calibrate(practice=...), m.meta[\"practice\"]): off (no \"practice\" in m.meta), the one added check is skipped and every line the spec covers runs as before, byte-identical (checks/test_e3_practice_nodes.py OFF, SELF). With it, run_filter refuses answers that do not carry the model's practice nodes and otherwise computes the same update with another x"
+   },
+   {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "7ead906596e9b6d10da23043267e61efa7990154891af091e70cfbe85adca338",
+   "to": "4e37e14fde6b2ff368965564b9800f7913521fb8428d5aebb5e0f7bd64c4395d",
+   "reason": "Peer help from outside the friend list, a branch behind WHO_KNOWS, 0 by default: every peer request goes to a friend as before, every line the spec covers runs as before and the outputs are byte-identical (checks/test_who_knows.py OFF, against the pre-switch world.py). On, only who is asked changes; the spec does not cover the choice of helper"
   }
  ]
 }

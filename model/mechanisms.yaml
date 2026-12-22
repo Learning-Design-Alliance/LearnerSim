@@ -5826,6 +5826,7 @@ mechanisms:
     - id: who-knows
       mechanism: 'some help goes to competent non-friends (K17 proposed mechanism 2; Kilday & Ryan 2022; Araya & Gormaz
         2021; proposed in the C1 draft)'
+      switch: WHO_KNOWS (0 at the base; Kilday & Ryan 2023 give about .20), in two forms (WHO_FORM tie or ask)
       discriminating_prediction: 'a share a in [.08, .15] of help arcs between non-friends'
       falsification_signature: 'C1 draft 3.3 as revised 20 Nov (out/audit/c1-drafts-2026-11-06/peer-help-networks.md, rounds 1-5): with both layers scored as nominations
         (recall rho, rho-hat = friendship arc reciprocity / (1 - kappa_c), kappa_c .0049 from the cap, diag/c1_peer_cap.py),
