@@ -32,6 +32,17 @@ a check on a held-out band reads `sealed`. `tools/seal_bands.py --check` (CI) re
 Everything the fast tier reads is development evidence: the fast world is small, one seed, and its targets are the
 ones it passes on the reference. A nightly full run and sealed validation are separate (not built yet).
 
+## The scored statistics' definitions (every push and pull request)
+
+    python3 checks/test_scored_statistics.py
+    python3 tools/mutation_statistics.py --survivors
+
+IDENTITY says a statistic did not change. The first script says what it is: it runs the statistic's code on constructed
+inputs and compares it with a second computation written another way. The second plants small faults in the lines the
+first covers and fails if one that nobody has read goes uncaught. A change to a covered definition changes its case in the
+same pull request. What the tests do not show (that a definition is the source's, and two keys with no case) is in the
+first script's docstring.
+
 ## The state estimator's smoke test (every push and pull request)
 
     python3 checks/estimator_smoke.py
