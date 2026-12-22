@@ -2661,7 +2661,7 @@ def _mem_gain(w: World, th0, pk0):
             w.mem_S = np.zeros_like(w.theta)
         below = np.minimum(gain, np.maximum(pk0 - th0, 0))
         extra = np.minimum(SAV_K * w.mem_S / w.limit() * below, np.maximum(pk0 - w.theta, 0))
-        w.theta = w.theta + extra
+        w.theta = np.minimum(w.theta + extra, np.maximum(pk0, w.theta))  # exactly: theta + (peak - theta) can round past it
         gain = gain + extra
         w.mem_S = w.mem_S + gain
     if MEM_INTF:
@@ -4990,11 +4990,12 @@ def _g9_tick(w: World, i, cal):
 
 
 def _g9_set_ret(w: World, i, k, new):
-    """Move ret to new, moving theta by G x the change (a rise is capped at the limit; a fall stops at theta0)."""
+    """Move ret to new, moving theta by G x the change (a rise is capped at the limit; a fall stops at theta0). The cap is
+    min(theta + d, L), never theta + min(d, L - theta), which can round one float above L where theta < L / 2."""
     d = w.g9_G[i, k] * (new - w.g9_ret[i, k])
     th = w.theta[i, k]
     lo = w.theta0[i, k] if not G9_DL else np.maximum(w.theta0[i, k], _g9_dl_floor(w, i, k))
-    w.theta[i, k] = np.where(d >= 0, th + np.minimum(d, np.maximum(w.limit()[i, k] - th, 0)),
+    w.theta[i, k] = np.where(d >= 0, np.minimum(th + d, np.maximum(w.limit()[i, k], th)),
                              np.maximum(th + d, np.minimum(th, lo)))
     w.g9_ret[i, k] = new
 
@@ -5067,7 +5068,7 @@ def _g9_cons_move(w: World, i, k, T):
     """G9_CONS: move T of latent labile strength into the durable part (theta rises by T x (1 - ret))."""
     T = np.clip(T, 0.0, w.g9_G[i, k])
     th = w.theta[i, k]
-    w.theta[i, k] = th + np.minimum(T * (1.0 - w.g9_ret[i, k]), np.maximum(w.limit()[i, k] - th, 0.0))
+    w.theta[i, k] = np.minimum(th + T * (1.0 - w.g9_ret[i, k]), np.maximum(w.limit()[i, k], th))
     w.g9_G[i, k] = w.g9_G[i, k] - T
 
 

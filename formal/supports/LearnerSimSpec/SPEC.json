@@ -25,7 +25,8 @@
     "_g9_set_ret"
    ],
    "tests": [
-    "checks/test_spec_properties.py::test_decay_bounds"
+    "checks/test_spec_properties.py::test_decay_bounds",
+    "checks/test_spec_properties.py::test_rises_stop_at_the_limit"
    ]
   },
   {
@@ -1003,6 +1004,13 @@
    "from": "4994dce59a78fba073a14d54c5f5e886cc50e9a763066079426ac67f5ab3ac38",
    "to": "7ead906596e9b6d10da23043267e61efa7990154891af091e70cfbe85adca338",
    "reason": "The feedback-type lever, a keyword that is None by default (attempt(feedback=)): None shows the answer as before, so every line the spec covers runs as before and the outputs are byte-identical (checks/test_feedback_type.py I1, against the pre-lever world.py); the spec assumes feedback None. With a type that shows no answer, a failed attempt's gain, familiarity, correct_error and feedback restudy are left out"
+  },
+  {
+   "file": "model/world.py",
+   "function": "_g9_set_ret",
+   "from": "de55b0776145d6185c1a45fd9d307219d3ab44eae2ed08371ffd5a847fa6a116",
+   "to": "7f1fa488ed8936d5fc1c9f03262f5e8affac18bb5d6d7bec3d1282a7ecc3d833",
+   "reason": "The limit cap is written min(theta + d, max(L, theta)) in place of theta + min(d, max(L - theta, 0)). The two are one function of real numbers (x + min(a, b) = min(x + a, x + b), and theta + max(L - theta, 0) = max(L, theta)), which is what setRet states; they differ in floats only, where the earlier form could end one rounding above L (checks/test_spec_properties.py test_rises_stop_at_the_limit)"
   }
  ]
 }

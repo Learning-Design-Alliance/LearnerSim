@@ -190,6 +190,83 @@ def test_durable_log_gap(seed, days, r, t1, dt, pick):
                 assert diff > 0
 
 
+# ------------------------------------------------------------------------------------------------ memory: the limit cap
+
+class _Cells:
+    """Cells of one learner, with only the fields the updates below read. The limit is given, as the updates read it."""
+
+    def __init__(self, theta, theta0, L, G, ret):
+        self.theta, self.theta0, self._L, self.g9_G, self.g9_ret = (np.atleast_2d(np.asarray(x, float)).copy()
+                                                                    for x in (theta, theta0, L, G, ret))
+
+    def limit(self):
+        return self._L.copy()
+
+    def pairs(self):
+        k = np.arange(self.theta.shape[1])
+        return np.zeros_like(k), k
+
+
+# One rise that ended one float above the limit while the cap was written theta + min(d, L - theta): with theta < L / 2 the
+# subtraction rounds, and adding theta back can round up past L (at theta >= L / 2 it is exact: Sterbenz's lemma).
+_LIMIT_CASE = (0.1716202951907832, 0.7364428288762502)       # theta, L
+
+
+def _cap_cells(seed, n=400):
+    """n cells whose latent strength G covers the room below the limit in most: theta from 0 to above the limit (another
+    component's fall can lower a limit below theta), G from well short of the room to well past it."""
+    r = np.random.default_rng(seed)
+    L = np.exp(r.uniform(np.log(1e-3), np.log(20.0), n))
+    th = L * np.choose(r.integers(0, 4, n), [r.uniform(0, 0.5, n), r.uniform(0, 1, n), np.ones(n), r.uniform(1, 1.2, n)])
+    G = np.abs(L - th) * np.exp(r.uniform(-1.5, 2.5, n)) + 1e-6
+    th[0], L[0], G[0] = *_LIMIT_CASE, 5.0
+    return th, th * r.uniform(0, 1, n), L, G, r.uniform(0, 1, n)
+
+
+def _check_rise(th, L, rise, new):
+    """The law of a capped rise, at zero tolerance: theta moves by the rise and stops at the limit, or stays where it is if
+    it starts above it. So theta <= max(theta before, L), it never falls, and it reaches L exactly where the rise covers
+    the room."""
+    top = np.maximum(L, th)
+    assert (new <= top).all(), ("theta above the limit", float((new - top).max()))
+    assert (new >= th).all(), "a rise lowered theta"
+    free = th + rise < top
+    assert np.array_equal(new[free], (th + rise)[free]) and np.array_equal(new[~free], top[~free])
+    return free
+
+
+@settings(SET, max_examples=60)
+@given(seed=st.integers(0, 10**6))
+def test_rises_stop_at_the_limit(seed):
+    """Memory.setRet_le_limit in floats, MemoryM1.consMove_le_limit, and the savings gain's stop at the old peak: an update
+    that raises theta never takes it past the limit it read (or past where it started), at zero tolerance. The invariant
+    of the closed-form update theta' = min(theta + d, max(L, theta))."""
+    th, th0, L, G, ret = _cap_cells(seed)
+    # _g9_set_ret: a retrieval restores ret to 1
+    w = _Cells(th, th0, L, G, ret)
+    i, k = w.pairs()
+    W._g9_set_ret(w, i, k, np.ones(len(k)))
+    free = _check_rise(th, L, G * (1.0 - ret), w.theta[0])
+    assert free.any() and (~free & (th < L / 2)).any()        # reach: both sides of the cap, and theta below L / 2
+    # _g9_cons_move: all of G moves to the durable part, at half the drawn ret
+    w = _Cells(th, th0, L, G, 0.5 * ret)
+    W._g9_cons_move(w, i, k, G)
+    free = _check_rise(th, L, G * (1.0 - 0.5 * ret), w.theta[0])
+    assert free.any() and (~free & (th < L / 2)).any()
+    assert np.array_equal(w.g9_G[0], np.zeros(len(k)))
+    # _mem_gain (MEM_SAV): the savings gain stops at the old peak
+    keep = W.MEM_SAV, W.MEM_INTF
+    try:
+        W.MEM_SAV, W.MEM_INTF = 1, 0
+        w = _Cells(th, th0, np.full_like(L, 1.0), G, ret)
+        w.mem_S = 1e6 * np.ones_like(w.theta)                 # a store so large that the peak binds
+        W._mem_gain(w, np.atleast_2d(0.9 * th), np.atleast_2d(L))
+        assert (w.theta[0] <= np.maximum(L, th)).all(), "theta above the old peak"
+        assert (w.theta[0][(th < L) & (th > 0)] == L[(th < L) & (th > 0)]).mean() > 0.9
+    finally:
+        W.MEM_SAV, W.MEM_INTF = keep
+
+
 # ------------------------------------------------------------------------------------------------ memory: practice
 
 def _practised(w, k):
@@ -748,7 +825,7 @@ def test_claim_reader_verdicts(seed):
 
 
 TESTS = [test_decay_split_above_floor, test_decay_bounds, test_ret_bounds_and_antitone, test_labile_log_gap,
-         test_durable_log_gap,
+         test_durable_log_gap, test_rises_stop_at_the_limit,
          test_space_first_retrieval_only, test_practice_memory_path, test_practice_gain_bounds,
          test_observation_functions, test_answer_chance_bounds, test_correction_never_switches_on,
          test_school_day_calls, test_school_day_effort_once, test_helplessness_reaches_effort_next_day, test_e3_step,
