@@ -198,7 +198,7 @@ def plan():
     """[(case, file, function, index)] for every fault, over distinct nodes."""
     out = []
     for case, (_, fns, keys) in T.CASES.items():
-        for file, fn in [where(f) for f in fns] or [(T.INLINE[keys[0]], None)]:
+        for file, fn in [where(f) for f in fns]:
             out += [(case, file, fn, i) for i in range(len(sites(case, file, fn)[1]))]
     return out
 
@@ -207,10 +207,7 @@ def sites(case, file, fn):
     """A fresh tree and its faults, in a fixed order, each node and kind once."""
     keys = set(T.CASES[case][2])
     tree = ast.parse((T.MODEL / file).read_text())
-    if fn is None:
-        nodes = [n for k in T.CASES[case][2][:1] for n in T.inline_nodes(k, tree)]
-    else:
-        nodes = sliced(next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == fn), keys)
+    nodes = sliced(next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == fn), keys)
     seen, out = set(), []
     for x, kind, f in faults(nodes):
         if (id(x), kind) not in seen:
@@ -237,18 +234,15 @@ def one(job):
     tree = ast.fix_missing_locations(_Drop().visit(tree))
     P = importlib.import_module(file[:-3])
     signal.signal(signal.SIGALRM, _alarm)
-    old = getattr(P, fn) if fn else None
+    old = getattr(P, fn)
     caught = None
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         try:
-            if fn:
-                node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == fn)
-                ns: dict = {}
-                exec(compile(ast.Module(body=[node], type_ignores=[]), file, "exec"), P.__dict__, ns)
-                setattr(P, fn, ns[fn])
-            else:
-                T.TREES[file] = tree
+            node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == fn)
+            ns: dict = {}
+            exec(compile(ast.Module(body=[node], type_ignores=[]), file, "exec"), P.__dict__, ns)
+            setattr(P, fn, ns[fn])
             for a in INPUTS:
                 signal.setitimer(signal.ITIMER_REAL, 5)
                 try:
@@ -259,10 +253,8 @@ def one(job):
                 finally:
                     signal.setitimer(signal.ITIMER_REAL, 0)
         finally:
-            if fn:
-                setattr(P, fn, old)
-            T.TREES.clear()
-    return case, file, fn or "main", line, kind, caught
+            setattr(P, fn, old)
+    return case, file, fn, line, kind, caught
 
 
 def main() -> int:

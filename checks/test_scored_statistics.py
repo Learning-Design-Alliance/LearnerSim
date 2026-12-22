@@ -21,8 +21,8 @@ changes nothing; a share does not move when learners are relabelled.
 WHAT IS NOT SHOWN. (1) That a definition is the source's: the thresholds asserted here (3 right in a row, 10 tries, a
 harvest share of .05, two items a component, games at 30% and above) are the code's, pinned so that a change is seen, not
 verified. (2) KPc_ratio is the leading eigenvalue over the second, and is infinite when every learner answers from one
-model: the case pins that as it is, and a statistic an emulator reads would better be undefined (NaN) there. (3) The two INLINE keys are written inside a main(): the test runs that statement as it stands in the file, so
-the formula is covered and the inputs main() gives it are not. (4) Seven keys have no case here (NO_CASE), and their cases wait on
+model: the case pins that as it is, and a statistic an emulator reads would better be undefined (NaN) there. (3) P13_summer_loss and P2_self_concept are computed by summer_loss() and self_concept_r(), which main() calls:
+the formulas are covered and the inputs main() gives them are not. (4) Seven keys have no case here (NO_CASE), and their cases wait on
 three fixes. C4S_top: an accuracy exactly at the 30% or 70% cut can be placed below it, by rounding. The other six have worked
 examples in test_readouts.py and test_proxy_block.py: H_r_ask_* should be undefined when every
 learner asks at one rate, and rounding can give a number near 0; KPbT_* is undefined when any one term has no component to
@@ -506,45 +506,22 @@ def case_at2(seed, shift, edge):
     near("AT2_r", got, r_(share(W.MATHS), share(W.VERBAL)), CORR)
 
 
-# ---- keys written inside a main(): the statement itself, compiled from the file
-INLINE = {"P13_summer_loss": "patterns.py", "P2_self_concept": "patterns.py"}
-SOURCE = {f: ast.parse((MODEL / f).read_text()) for f in set(INLINE.values())}
-
-
-def inline_nodes(key, tree=None):
-    """The statement of main() that writes the key."""
-    main = next(n for n in (tree or SOURCE[INLINE[key]]).body if isinstance(n, ast.FunctionDef) and n.name == "main")
-    hits = [s for s in ast.walk(main) if isinstance(s, ast.Assign) and isinstance(s.targets[0], ast.Subscript)
-            and isinstance(s.targets[0].slice, ast.Constant) and s.targets[0].slice.value == key]
-    need(len(hits) == 1, f"{key} is written once in main()")
-    return hits
-
-
-def run_inline(key, ns, tree=None):
-    exec(compile(ast.Module(body=inline_nodes(key, tree), type_ignores=[]), key, "exec"), ns)
-
-
-TREES: dict = {}   # a mutated file's tree, set by tools/mutation_statistics.py
-
-
+# ---- the two formulas main() writes through a function
 def case_p13(seed, shift, edge):
     """P13_summer_loss: the fall in the cohort's mean over the summer, in SDs (n - 1) of the spring sitting."""
     rng = np.random.default_rng(seed)
     before = rng.random(N)
     after = before * (1 if edge else rng.uniform(0.5, 1)) - rng.random(N) * 0.1
-    ns = {"r": {}, "before": before, "after": after}
-    run_inline("P13_summer_loss", ns, TREES.get("patterns.py"))
+    got = P.summer_loss(before, after)
     b, a = [float(v) for v in before], [float(v) for v in after]
-    near("P13_summer_loss", ns["r"]["P13_summer_loss"], (mean(b) - mean(a)) / math.sqrt(var(b, 1)), CORR)
-    need(ns["r"]["P13_summer_loss"] > 0, "a loss is positive")
+    near("P13_summer_loss", got, (mean(b) - mean(a)) / math.sqrt(var(b, 1)), CORR)
+    need(got > 0, "a loss is positive")
 
 
 def case_p2(seed, shift, edge):
     rng = np.random.default_rng(seed)
     beta = related(rng, N, W.N_DOMAINS, shift).T
-    ns = {"r": {}, "w": types.SimpleNamespace(beta=beta), "W": W, "corr": P.corr}
-    run_inline("P2_self_concept", ns, TREES.get("patterns.py"))
-    near("P2_self_concept", ns["r"]["P2_self_concept"], r_(beta[:, W.MATHS], beta[:, W.VERBAL]), CORR)
+    near("P2_self_concept", P.self_concept_r(beta), r_(beta[:, W.MATHS], beta[:, W.VERBAL]), CORR)
 
 
 def case_re4(seed, shift, edge):
@@ -953,8 +930,8 @@ CASES = {
     "m1": (case_m1, ["m1_m2_discussion"], ["M1_switch_rw"]),
     "m3": (case_m3, ["m3_central"], ["M3_right_hub"]),
     "at2": (case_at2, ["v6b_end"], ["AT2_r"]),
-    "p13": (case_p13, [], ["P13_summer_loss"]),
-    "p2": (case_p2, [], ["P2_self_concept"]),
+    "p13": (case_p13, ["summer_loss"], ["P13_summer_loss"]),
+    "p2": (case_p2, ["self_concept_r"], ["P2_self_concept"]),
     "re4": (case_re4, ["explore_selfconcept.py:reciprocal_latent"], ["RE4_r", "RE4_coef"]),
     "nwi": (case_nwi, ["open_tasks.py:wicked_pooled", "open_tasks.py:rater_components"], ["NWi_wicked_pooled"]),
     "ae": (case_ae, ["ae_week_stats"], ["AE_r_bel", "AE_r_beta", "AE_r_tsup", "AE_r_val"]),
