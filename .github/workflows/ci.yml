@@ -310,6 +310,13 @@ jobs:
           # the pre-switch code is read from git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 checks/test_goal_shock.py
+      - name: "A stable spread in how readily learners ask for help (HELP_DISP_SD), off byte-identical to the code before it, and its invariants (checks/test_help_disp.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the pre-switch code is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_help_disp.py
       - name: "A wrong idea that needs some knowledge first (MIS_RISE), off byte-identical to the code before it, and its invariants (checks/test_mis_rise.py)"
         env:
           OMP_NUM_THREADS: "1"
