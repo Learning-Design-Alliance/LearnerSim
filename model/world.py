@@ -560,9 +560,9 @@ R401_SD_W17, R401_SD_W18, R401_SD_W19 = 0.5425, 0.0912, 0.0658
 # Row 401, FSRS-6's same-day rule for a FAILED review (py-fsrs 6.3.3 scheduler.py l. 269-284, 697-714: for any rating,
 # days_since_last_review < 1 gives S' = S e^(w17 (G - 3 + w18)) S^-w19, with no SInc >= 1 clamp for Again, then
 # STABILITY_MIN l. 56): a same-day graded failure on an item with S > 0 sets S' = max(SMIN, S e^(w17 (w18 - 2)) S^-w19)
-# in place of the engine's failure result. 0 = off (bit for bit as before). 1: every same-day graded failure; 2 (default,
-# D0029): only with the answer shown; 3: as 2, floored at S x FAIL_FRAC (diag/row401sdf3_shown.py). Needs R401_SD > 0.
-R401_SDF = 2
+# in place of the engine's failure result. 0 = off (bit for bit as before). 1: every same-day graded failure; 2 (D0029):
+# only with the answer shown; 3 (default, D0082): as 2, floored at S x FAIL_FRAC (diag/row401sdf3_shown.py). Needs R401_SD.
+R401_SDF = 3
 R401_SDF_SMIN = 0.001
 # Self-concept formation, v7w (switch, off by default): standing mixes class- and cohort-referenced z
 # (SC_LAMBDA on the class), comparison weights K = SC_A RHO and KN = SC_C RHO, and a stable residual

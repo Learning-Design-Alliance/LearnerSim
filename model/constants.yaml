@@ -19408,7 +19408,7 @@ entries:
   audit: []
   notes: 'default-off switch (D0049); off, every result is byte-identical (checks/test_quit_log.py) (added 4 Dec 2026)'
 - name: R401_SDF
-  value: 2
+  value: 3
   line: 562
   role: structural
   configs: 
@@ -19428,7 +19428,7 @@ entries:
   - not-registered
   verified_by: unverified
   audit: []
-  notes: 'Registered 26 Nov 2026 at the V1 freeze (it had been assigned in world.py without an entry). Default 2 set by D0029 (the final calibration pass); release base 2.'
+  notes: 'Registered 26 Nov 2026 at the V1 freeze (it had been assigned in world.py without an entry). Default 2 set by D0029 (the final calibration pass); default 3 set by D0082 (diag/row401sdf3_shown.py); release base 3.'
 - name: R401_SDF_SMIN
   value: 0.001
   line: 563
