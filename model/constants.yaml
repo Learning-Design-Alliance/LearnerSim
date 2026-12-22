@@ -4613,12 +4613,61 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.4
-    high: 1.6
-    scale: log
-    kind: judgement
-    basis: 'Sign fixed (support raises the response logit). No published estimate of this quantity exists: it is a weight inside
-      the model''s own construction with no measured counterpart. Default half-to-double on a log scale.'
+    low: 0.0
+    high: 2.8
+    scale: linear
+    kind: analogue
+    centre: 0.8
+    basis: 'First sources. Each compares what learners produce on a school task with support and without it, during the task
+      and not on a later test. A published effect is SUPPORT plus the load that the same switch takes off (0.3 to 1.0 logit in
+      a simulated check). Conversion: a standardised difference d gives 1.81 d in log-odds, percent correct gives the
+      difference in logits; times 1.09 to 1.30 for one learner in place of the population average; less the load relief,
+      over 1.06. The range is the envelope over the papers, cut at 0, a rule fixed before any paper was opened.'
+    sources:
+    - citation: 'Lazonder, A. W., & Harmsen, R. (2016). Meta-analysis of inquiry-based learning: Effects of guidance. Review
+        of Educational Research, 86(3), 681-718. https://doi.org/10.3102/0034654315627366'
+      doi: 10.3102/0034654315627366
+      locator: 'performance success, Table 4 (p. 701): d 0.71 [0.52, 0.90], 17 studies, ages 5 to 22; 8 randomised studies 0.94
+        [0.68, 1.19]'
+      read_level: PARTIAL
+    - citation: 'Lazonder, A. W., & Wiskerke-Drost, S. (2015). Advancing scientific reasoning in upper elementary classrooms:
+        Direct instruction versus task structuring. Journal of Science Education and Technology, 24(1), 69-77. https://doi.org/10.1007/s10956-014-9522-8'
+      doi: 10.1007/s10956-014-9522-8
+      locator: 'Table 1 (p. 74): valid inferences 3.39 (task split into four questions, n 18) against 1.26 (SD 1.52, n 19), grade 5'
+      read_level: PARTIAL
+    - citation: 'MacGregor, S. K., & Lou, Y. (2004). Web-based learning: How task scaffolding and web site design support
+        knowledge acquisition. Journal of Research on Technology in Education, 37(2), 161-175. https://doi.org/10.1080/15391523.2004.10782431'
+      doi: 10.1080/15391523.2004.10782431
+      locator: 'Table 3 (p. 169): slide show with a concept-map template (n 9) or without (n 13), grade 5'
+      read_level: PARTIAL
+    - citation: Brockway, D., & James, K. (2018). Effect of scaffolding in the assessment of engineering practices for middle
+        school students (fundamental). American Society for Engineering Education. https://doi.org/10.18260/1-2--30353
+      doi: 10.18260/1-2--30353
+      locator: 'Table 2: credited recommendation 85% of 52 with support, 74% of the 54 of 67 who tried without it'
+      read_level: PARTIAL
+    - citation: Chu, J., Fyfe, E. R., & Rittle-Johnson, B. (2015). Diagrams benefit symbolic problem solving. Proceedings of
+        the Annual Meeting of the Cognitive Science Society, 37. https://escholarship.org/uc/item/4x00101v
+      doi: NONE
+      locator: 'p. 384: 48% correct with a diagram, 36% without, the same 61 pupils, grade 7'
+      read_level: PARTIAL
+    verdict: 'WIDENS (both ends): [0, 2.8] against the judgement range [0.4, 1.6]; the value 0.8 is inside, and the pooled
+      estimate converts to 0.38 to 1.29. The top is one small study whose control group scored near the floor; the bottom is
+      a diagram beside an equation. 0 means that support only lightens the load. None of these papers sources a target.'
+    replaces:
+      low: 0.4
+      high: 1.6
+      scale: log
+      kind: judgement
+    rival_ranges:
+    - low: 0.4
+      high: 1.6
+      scale: log
+      reason: 'The earlier range: half to double the value on a log scale, with no source.'
+    - low: 0.03
+      high: 1.72
+      scale: linear
+      reason: The pooled estimate of Lazonder & Harmsen 2016 over its 95% interval. Not taken, because it leaves out what some
+        studies of children found above it.
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
