@@ -420,6 +420,13 @@ def compile_design(spec: dict, levers: dict | None = None, levels: dict | None =
                       "a contrast that differs only in order is not expressible here; an order lever needs a category "
                       "structure and time within a day in the fact paradigm, from a sourced mechanism (build queued: "
                       "fix-queue row 100)", 3)
+        acts = sorted({ph.get("activity", "retrieval") for a in (arms_in or []) for ph in (a.get("phases") or [])}
+                      - {"lesson", "retrieval", "problem_solving", "mastery_check", "restudy"})
+        if acts:  # run_facts executes retrieval and restudy only; any other activity runs as retrieval
+            holes.add("activity-not-read-by-fact-engine", "UNMAPPED LEVER",
+                      f"activity {acts} set on a fact-engine design: run_facts runs it as graded retrieval with the "
+                      "answer shown, so it is the retrieval arm", "evaluator/evaluate.py run_facts", "arms.phases.activity",
+                      "code fix", "a sourced fact-paradigm rule for the activity (a worked example of a word pair has none)", 2)
     mean_age = (lo + hi_age) / 2
     start = {"year": 1, "day": 46, "targets_from": 2} if mean_age < 9.5 else {"year": 2, "day": 181, "targets_from": 5}
     n_sk = int(content.get("skills", 2))

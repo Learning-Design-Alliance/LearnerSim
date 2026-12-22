@@ -100,12 +100,17 @@ levers:
     mechanisms: [misconceptions]
     how: "attempt(feedback='none') and the fact engine's feedback off: a failed attempt teaches nothing (no FAIL_LEARN gain, no familiarity from the answer, no correct_error, no feedback restudy); a success is unchanged"
     where: "world.py feedback_shows_answer, attempt(feedback=), fact_update_stability(feedback=); Pashler et al. 2005 Fig. 2"
+    approximation: &fb-same-day "in the fact engine, a failed retrieval on a fact already graded that day takes FSRS-6's same-day Again rule (S x .31-.36) with the answer shown and the engine's halving rule (S x .5) without it (R401_SDF 2, D0029), so after the day's first graded attempt a failure with the answer shown keeps less stability than one without; over a day with two or more graded rounds, 30-day recall with the answer is below recall without it (checks/test_feedback_type.py I6b, I8), against Pashler et al. 2005 Fig. 2"
+    hole: &fb-same-day-hole {id: feedback-same-day-reversal, type: WEAK MECHANISM, remedy_class: code fix, importance: 2,
+           remedy: "register a rival for the same-day failure rule under row 401's pass rule, with Pashler et al. 2005 Fig. 2's order added as a known-answer contrast: R401_SDF 1 (FSRS's rule on every same-day failure) restores the order (I8) but took P9_testing out of band on one seed in row 401's test (diag/out/sameday-failure); a form that floors a same-day failure with the answer shown at the failure without it is untested and moves every fact paradigm that shows the answer. Either is a release-base change with a band review"}
     worlds: [no_misconceptions]
   feedback.kr:
     status: maps
     mechanisms: [misconceptions]
     how: "knowledge of result (right or wrong only) runs as feedback.none: Pashler et al. (2005) found correct/incorrect no better than no feedback at one week (Fig. 2, p. 5)"
     where: "world.py feedback_shows_answer"
+    approximation: *fb-same-day
+    hole: *fb-same-day-hole
     worlds: [no_misconceptions]
   feedback.delayed:
     status: hole
@@ -421,8 +426,11 @@ worlds:
   above_mild:          {population: {above_factor: 0.8}, status: parameter, for: [content.difficulty_vs_population], note: "content above grade, milder (knowledge of the targets x .8)"}
   above_severe:        {population: {above_factor: 0.4}, status: parameter, for: [content.difficulty_vs_population], note: "content above grade, more severe (x .4)"}
   # fact paradigm (out-of-range word lists): parameters of the item-memory (FSRS) rule it rests on
-  g_stab_low:          {set: {G_STAB: 1.5}, status: parameter, mechanism: item-memory, for: [facts], note: "G_STAB / 2 (judgement)"}
-  g_stab_high:         {set: {G_STAB: 6.0}, status: parameter, mechanism: item-memory, for: [facts], note: "G_STAB x 2 (judgement)"}
+  # Found by a design search over the worked briefs: these set G_STAB, which the fact engine has not read since FACT_FIX_GROWTH 1 became the base
+  # (fact_update_stability reads FACT_G_STAB), so both were base to every digit. They vary FACT_G_STAB on the screen's
+  # x0.5..x2 scale around 15 (emulator_v6 EXTRA_JUDGE; diag/row403_rebase_recheck.py part 2).
+  g_stab_low:          {set: {FACT_G_STAB: 7.5}, status: parameter, mechanism: item-memory, for: [facts], note: "FACT_G_STAB / 2 (judgement; the fact engine's success growth scale)"}
+  g_stab_high:         {set: {FACT_G_STAB: 30.0}, status: parameter, mechanism: item-memory, for: [facts], note: "FACT_G_STAB x 2 (judgement; the fact engine's success growth scale)"}
 
 # ---------------------------------------------------------------- catalogue patterns
 # A catalogue entry names principles, not a schedule. When an arm gives only `catalogue:`, each principle

@@ -29,7 +29,9 @@ How a design runs (component engine, school maths 8-11).
 - Worlds: constants (`set`), a clean switch (clean_switches.py), or rival_coupling_cc's GC/AE switches; with
   `run: {product_safe: true}` every world also runs clean_switches no_item_memory, and outputs are labelled.
 - Fact engine (word lists): the fact paradigm of patterns.py (_facts: recall from item memory only), one TYPING
-  component's 20 items as the list; checks are expected recall at the end and after each delay.
+  component's 20 items as the list; a practice op is graded retrieval (patterns._retrieve's rule) or, for a restudy
+  op, one ungraded study of every fact per round (p9_testing's restudy arm; FACT_ACTIVITY); checks are expected recall
+  at the end and after each delay.
 
 Seeds: spent development seeds only (a working note not in this repository: 0-31 spent); the job refuses any other. Compute: nice -n 15, at most
 two processes, one thread each.
@@ -74,6 +76,11 @@ R58_DESIGN_FIX = False  # diag/g9_f1_timescale.py: restudy takes time, pays effo
 # every item of the target components for the op only: integrated 0, split 2 (the world's top level: presentation,
 # visual search), split-1 1 (dial). Judgement in the mapping; ops without the key (every design before row 196) are HEAD.
 PRESENTATION_EXT = {"integrated": 0, "split": 2, "split-1": 1}
+# A design search over the worked briefs found: run_facts ran every practice op as graded retrieval with the answer shown, so a
+# restudy arm was that retrieval arm to every digit. On, a restudy op studies every fact once per round as p9_testing's
+# restudy arm does (fact_update_stability(study=True) and the seen stamp; no grade, no draw, so no practice accuracy).
+# False is the code before the fix (checks/test_fact_engine_levers.py).
+FACT_ACTIVITY = True
 OUTPUT_KEYS = ("immediate", "delayed_7", "delayed_30", "practice_accuracy", "time_on_task_min", "completion",
                "disengaged_share", "misconception_errors", "self_concept_change", "belonging_change", "curriculum_attempts")
 
@@ -361,6 +368,13 @@ def run_facts(plan, world_name, seed, levers) -> dict:
                     continue
                 m = op.get("mastery")
                 rounds = int(m["max_attempts"]) if m else op["attempts_per_skill"]
+                if FACT_ACTIVITY and op.get("activity") == "restudy":
+                    if m:
+                        raise ValueError("run_facts: a mastery rule needs graded attempts; a restudy op has none")
+                    for _ in range(rounds):  # p9_testing's restudy arm: one study of every fact, no grade, no draw
+                        W.fact_update_stability(b, every, items, None, recall_p(cal), cal, study=True)
+                        W.stamp_seen(b, every, items, cal)  # row 401
+                    continue
                 done = np.zeros(n, bool)
                 for _ in range(rounds):
                     who = ~done[every]
