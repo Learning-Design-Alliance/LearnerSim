@@ -3399,10 +3399,10 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         prop = HELP_PROP * np.exp(GOAL_SCALE * GOAL_SCALE_HSG * (HELP_MAP * g0[:, MAP] - HELP_PAV * g0[:, PAV]))
         if not hints:  # row 8: nobody asks (as HELP_PROP 0); the ask and peer draws are still made
             prop = np.zeros_like(prop)
-        p_ask = np.minimum(1, prop / (1 + np.exp(-3 * (0.5 + ASK_DT - ph))))
-        if HELP_DISP_SD:
-            p_ask = help_disp(w, idx, p_ask)
-        ask = self_help & (w.rng.random(n) < p_ask) & (ph < 0.6 + ASK_DT)
+        if HELP_DISP_SD:  # prop is reset so that the chance in the next line is each learner's own
+            need = 1 + np.exp(-3 * (0.5 + ASK_DT - ph))
+            prop = help_disp(w, idx, prop / need) * need
+        ask = self_help & (w.rng.random(n) < np.minimum(1, prop / (1 + np.exp(-3 * (0.5 + ASK_DT - ph))))) & (ph < 0.6 + ASK_DT)
         to_peer = ask & is_short & (w.rng.random(n) < PEER_SHARE)
         support[ask & ~to_peer] = HINT
         if to_peer.any():

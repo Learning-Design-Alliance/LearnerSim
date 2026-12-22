@@ -1030,8 +1030,8 @@
    "file": "model/world.py",
    "function": "attempt",
    "from": "4e37e14fde6b2ff368965564b9800f7913521fb8428d5aebb5e0f7bd64c4395d",
-   "to": "d39aaed7a4d8d47d999abcbb2e1035b0ee65274a3ce0d4fbca483d5261a1de99",
-   "reason": "A stable difference between learners in how readily they ask for help, a branch behind HELP_DISP_SD, 0 by default: the chance of asking is the same expression, now named p_ask, every line the spec covers runs as before and the outputs are byte-identical (checks/test_help_disp.py OFF, against the pre-switch world.py). On, only who asks changes; the spec does not cover the chance of asking"
+   "to": "5088676e0459da241bbae0b86c25e8cc416ff45951b9e0fa0290fc4edadc2f4e",
+   "reason": "A stable difference between learners in how readily they ask for help, a branch behind HELP_DISP_SD, 0 by default: the line that decides asking is unchanged, every line the spec covers runs as before and the outputs are byte-identical (checks/test_help_disp.py OFF, against the pre-switch world.py). On, only who asks changes; the spec does not cover the chance of asking"
   }
  ]
 }
