@@ -1074,7 +1074,8 @@ class GuessNoRetrieval(unittest.TestCase):
         a = W.branch(b)
         n0 = len(W.logs(a)["learner"]) if a.log else 0
         for q in (1, 2, 1):  # alternating: under IL_D1 (on since D0063) only a choice that follows a different
-            W.attempt(a, idx, 0, np.full(n, W.comp(0, q)), np.full(n, -1), log=True)  # component trains discrimination
+            W.attempt(a, idx, 0, np.full(n, W.comp(0, q)), np.full(n, -1), log=True,  # component trains discrimination
+                      sel_hi=W.PER_DOMAIN - 1)  # both neighbours open to choice
         lg = {k: v[n0:] for k, v in W.logs(a).items()}
         gamed = np.ones(n, bool)
         np.logical_and.at(gamed, lg["learner"].astype(int), lg["behav"] == 1)
