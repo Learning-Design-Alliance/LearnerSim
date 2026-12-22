@@ -1209,6 +1209,11 @@ PSTATE = 1
 # trajectory are unchanged, nothing new is drawn, and the option is only logged (column `opt`) and returned by answer_kind
 # (with_option). 0 reproduces the base exactly.
 MISVAR = 0
+# Misconception rise (default 0 = off, byte-identical): a wrong idea needs some knowledge before it can pull. 1: the chance that the
+# intuitive fragment answers a trap item is multiplied by rise_gate(share of limit), which climbs from MIS_RISE_R0 at none to 1 at
+# MIS_RISE_AT and stays there, so the wrong option is chosen more often before it fades (Sadler 1998, Figs 1 and 2, Grades 8 to 12 and
+# older: a labelled range, not a size for younger learners). Draws nothing.
+MIS_RISE, MIS_RISE_R0, MIS_RISE_AT = 0, 0.274, 0.3
 # G9 (diag/g9_memory.py; default 0 = off; the release base sets 1, D0005): a memory level below the component. Per learner and
 # component a labile trace, G (stored labile gain) and ret (its retrievability); theta holds G x ret, so every reader
 # of theta (the check included) reads it. 1 F1 storage vs retrieval strength (Bjork & Bjork 1992), 2 F2 ACT-R
@@ -3044,11 +3049,18 @@ def short_item(w: World, k: np.ndarray, idx=None) -> np.ndarray:
     return items[np.arange(len(k)), near[np.arange(len(k)), (u * m).astype(int)]]
 
 
+def rise_gate(frac, r0, at):
+    """MIS_RISE: r0 at share of limit 0, 1 from `at` on, straight between."""
+    return np.minimum(1.0, r0 + (1.0 - r0) * np.maximum(frac, 0.0) / at)
+
+
 def fires(w: World, i, k, item, frac):
     """Whether the intuitive fragment answers trap item(s) instead of the schema: a stable readout
     threshold per learner, fragment and framing (v6c2)."""
     ctx = w.item_ctx[item]
     pr = 1 / (1 + np.exp(-MIS_K * (mis_get(w, i, k, ctx) - frac * w.sc[i, k, ctx])))
+    if MIS_RISE:
+        pr = pr * rise_gate(frac, MIS_RISE_R0, MIS_RISE_AT)
     j = np.maximum(w.prim_of[k], 0)
     if ABL_MIS:  # ablation: no fragment answers a trap, whatever its priority
         return np.zeros(np.shape(pr), bool)

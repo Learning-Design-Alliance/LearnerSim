@@ -42,6 +42,7 @@ functions:
   effort: effort-state
   elements: cognitive-load
   fires: misconceptions
+  rise_gate: misconceptions
   frag_share: misconceptions
   goals: goals-behaviour
   _ic_at: memory-forgetting
@@ -2864,6 +2865,22 @@ constants:
     owner: observation-measurement
     read_in:
     - probe_u
+  MIS_RISE:
+    owner: misconceptions
+    reason: 'the rival needs-some-knowledge (off): the fragment''s chance of answering climbs with the share of limit before it
+      falls; not fitted, no band; byte-identical off (checks/test_mis_rise.py)'
+    read_in:
+    - fires
+  MIS_RISE_R0:
+    owner: misconceptions
+    reason: 'MIS_RISE (off): the gate at no knowledge; a labelled range from Sadler 1998, students in Grades 8 to 12 and older'
+    read_in:
+    - fires (dead)
+  MIS_RISE_AT:
+    owner: misconceptions
+    reason: 'MIS_RISE (off): the share of limit from which the gate is open; the same labelled range'
+    read_in:
+    - fires (dead)
   MISVAR:
     owner: misconceptions
     read_in:

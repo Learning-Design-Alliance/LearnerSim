@@ -1032,6 +1032,13 @@
    "from": "4e37e14fde6b2ff368965564b9800f7913521fb8428d5aebb5e0f7bd64c4395d",
    "to": "5088676e0459da241bbae0b86c25e8cc416ff45951b9e0fa0290fc4edadc2f4e",
    "reason": "A stable difference between learners in how readily they ask for help, a branch behind HELP_DISP_SD, 0 by default: the line that decides asking is unchanged, every line the spec covers runs as before and the outputs are byte-identical (checks/test_help_disp.py OFF, against the pre-switch world.py). On, only who asks changes; the spec does not cover the chance of asking"
+  },
+  {
+   "file": "model/world.py",
+   "function": "fires",
+   "from": "62891ab456d3e0e1d8444ced8c24b5233028509e51fbc011ae4f081263896c3d",
+   "to": "6873711e641453041cece023963cbd5297b788dd4438efb824be1bf0e9679388",
+   "reason": "A branch behind MIS_RISE, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_mis_rise.py OFF, against the pre-switch world.py). On, the chance is multiplied by a gate in [0, 1]; the spec does not cover that form"
   }
  ]
 }
