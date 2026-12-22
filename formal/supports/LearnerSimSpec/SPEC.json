@@ -1120,8 +1120,6 @@
    "reason": "The feedback-type lever, a keyword that is None by default (attempt(feedback=)): None shows the answer as before, so every line the spec covers runs as before and the outputs are byte-identical (checks/test_feedback_type.py I1, against the pre-lever world.py); the spec assumes feedback None. With a type that shows no answer, a failed attempt's gain, familiarity, correct_error and feedback restudy are left out"
    },
    {
-   },
-   {
    "file": "model/world.py",
    "function": "_g9_m1_ret",
    "from": "dc83f05e5ff670acd2f349df11d134e9cbb7a67dd845217c8aa75b0baee0b6f1",
