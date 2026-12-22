@@ -13,15 +13,17 @@ Stated before the tests (formal screen, Build rule), each a property of the clos
   I6 fact engine, the day's first graded attempt: with feedback off a failure's stability is at most its stability with
      the answer shown; a success's is the same.
   I6b fact engine, a later graded attempt the same day (found by a design search over the worked briefs): the
-     order in I6 holds when both failures take one rule (R401_SDF 0 or 1). In the release base (R401_SDF 2, D0029) the
-     failure with the answer shown takes FSRS-6's same-day Again rule, max(.001, .355 S^.934), and the one without keeps
-     the engine's S x .5, so for S >= .01 the order REVERSES. Pinned as the evaluator hole feedback-same-day-reversal
-     (evaluator/levers.yaml): when a rule change closes it, this leg fails and the hole is removed with it.
+     order in I6 holds in the release base (R401_SDF 3, D0082) and whenever both failures take one rule (R401_SDF 0
+     or 1). Under form 2 (D0029's base) the failure with the answer shown takes FSRS-6's same-day Again rule,
+     max(.001, .355 S^.934), and the one without keeps the engine's S x .5, so for S >= .01 the order REVERSES: the
+     evaluator hole feedback-same-day-reversal, closed by D0082. The form-2 leg stays as the record of its route.
   I8 cumulative, a list of 20 facts studied once then graded (the evaluator's run_facts sequence), expected recall 30
-     days after day 14: with the answer shown it is at least without it on every seed and dose when no fact is failed
-     twice in a day (one graded round a day), and under R401_SDF 1 at any dose (the hole's route). In the release base a
-     day of two or more graded rounds reverses it (pinned with I6b, at a massed dose of 12 rounds and in the world without
-     the short boost under spacing). This is the direction Pashler et al. 2005 Fig. 2 reports.
+     days after day 14: with the answer shown it is at least without it on every seed and dose in the release base and
+     under R401_SDF 1. Under form 2 a day of two or more graded rounds reversed it (kept as a leg, at a massed dose of 12
+     rounds and in the world without the short boost under spacing). This is the direction Pashler et al. 2005 Fig. 2
+     reports.
+  I9 form 3 (R401_SDF 3, diag/row401sdf3_shown.py): a same-day failure with the answer shown is at least the one without
+     it, and equals max(.001, .355 S^.934, S x FAIL_FRAC) exactly (the FSRS rule floored at the unshown failure).
   I7 an unknown type is refused.
 Each property fails on a mutant (the sanity leg at the end flips shown and checks I5 or I1 then fails).
     python3 checks/test_feedback_type.py
@@ -158,24 +160,37 @@ def _same_day_failure(S, p, form, shown):
 @SET
 @given(st.lists(st.floats(0.01, 60.0), min_size=4, max_size=12), st.floats(0.02, 0.98))
 def test_i6b_same_day(S, p):
-    assert W.R401_SD == 3 and W.R401_SDF == 2 and W.FACT_FIX_SHOWN == 1  # the release base this test describes
-    for form in (0, 1):
+    assert W.R401_SD == 3 and W.R401_SDF == 3 and W.FACT_FIX_SHOWN == 1  # the release base this test describes (D0082)
+    for form in (0, 1, 3):
         assert np.all(_same_day_failure(S, p, form, False) <= _same_day_failure(S, p, form, True) + 1e-6), form
     no, yes = _same_day_failure(S, p, 2, False), _same_day_failure(S, p, 2, True)
     assert np.allclose(no, np.float32(np.asarray(S) * W.FAIL_FRAC), rtol=1e-6)
-    assert np.all(yes < no), "hole feedback-same-day-reversal is closed: update I6b, I8 and evaluator/levers.yaml"
+    assert np.all(yes < no), "form 2 no longer reverses the order: the record of the closed hole is wrong"
+
+
+@SET
+@given(st.lists(st.floats(0.001, 60.0), min_size=4, max_size=12), st.floats(0.02, 0.98))
+def test_i9_form3_floor(S, p):
+    no, yes = _same_day_failure(S, p, 3, False), _same_day_failure(S, p, 3, True)
+    assert np.all(yes >= no), "form 3: a same-day failure with the answer below the one without"
+    s = np.asarray(S, float)
+    fsrs = np.exp(W.R401_SD_W17 * (W.R401_SD_W18 - 2.0)) * s ** (1 - W.R401_SD_W19)
+    want = np.float32(np.maximum(np.maximum(W.R401_SDF_SMIN, fsrs), s * W.FAIL_FRAC))
+    assert np.allclose(yes, want, rtol=1e-6) and np.allclose(no, np.float32(s * W.FAIL_FRAC), rtol=1e-6)
+    assert np.all(_same_day_failure(S, p, 2, True) <= yes + 1e-6)  # form 3 never below form 2
 
 
 MASSED = [(0, 12)]
 SPACED = [(0, 3), (2, 3), (7, 3), (14, 3)]
 
 
-def recall_30(seed, days, shown, form=2, fast=True):
-    """run_facts' sequence on one world: study the list on day 0, graded rounds per (day, rounds), recall at day 44."""
+def recall_30(seed, days, shown, form=None, fast=True):
+    """run_facts' sequence on one world: study the list on day 0, graded rounds per (day, rounds), recall at day 44.
+    form None: the release base's R401_SDF."""
     import patterns as P
     W.N_LEARNERS = N
     old = (W.R401_SDF, W.MEM_FAST)
-    W.R401_SDF, W.MEM_FAST = form, (W.MEM_FAST if fast else 0.0)
+    W.R401_SDF, W.MEM_FAST = (W.R401_SDF if form is None else form), (W.MEM_FAST if fast else 0.0)
     try:
         b = W.branch(base(seed))
         every, items, _, rp = P._facts(b, W.comp(W.TYPING, 3), 2.0, 7701)
@@ -199,14 +214,17 @@ def test_i8_cumulative_direction(seed, k, spaced, fast):
     days = [(d, max(1, k // 4)) for d in (0, 2, 7, 14)] if spaced else [(0, k)]
     one_a_day = [(d, 1) for d, _ in days]
     assert recall_30(seed, one_a_day, True, 2, fast) >= recall_30(seed, one_a_day, False, 2, fast)
-    assert recall_30(seed, days, True, 1, fast) >= recall_30(seed, days, False, 1, fast)
+    for form in (None, 1):  # the release base (form 3, D0082) and form 1, at any dose
+        assert recall_30(seed, days, True, form, fast) >= recall_30(seed, days, False, form, fast), form
 
 
-def test_i8_cumulative_hole_pinned():
+def test_i8_form2_reversal_and_base_order():
     for seed in (0, 1, 2):
         for days, fast in ((MASSED, True), (MASSED, False), (SPACED, False)):
-            assert recall_30(seed, days, True, fast=fast) < recall_30(seed, days, False, fast=fast), \
-                "hole feedback-same-day-reversal is closed: update I6b, I8 and evaluator/levers.yaml"
+            assert recall_30(seed, days, True, 2, fast) < recall_30(seed, days, False, 2, fast), \
+                "form 2 no longer reverses the order: the record of the closed hole is wrong"
+            assert recall_30(seed, days, True, fast=fast) >= recall_30(seed, days, False, fast=fast), \
+                "the release base reverses the order: hole feedback-same-day-reversal is open again"
 
 
 def test_i7_unknown_refused():

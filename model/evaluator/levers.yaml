@@ -100,9 +100,7 @@ levers:
     mechanisms: [misconceptions]
     how: "attempt(feedback='none') and the fact engine's feedback off: a failed attempt teaches nothing (no FAIL_LEARN gain, no familiarity from the answer, no correct_error, no feedback restudy); a success is unchanged"
     where: "world.py feedback_shows_answer, attempt(feedback=), fact_update_stability(feedback=); Pashler et al. 2005 Fig. 2"
-    approximation: &fb-same-day "in the fact engine, a failed retrieval on a fact already graded that day takes FSRS-6's same-day Again rule (S x .31-.36) with the answer shown and the engine's halving rule (S x .5) without it (R401_SDF 2, D0029), so after the day's first graded attempt a failure with the answer shown keeps less stability than one without; over a day with two or more graded rounds, 30-day recall with the answer is below recall without it (checks/test_feedback_type.py I6b, I8), against Pashler et al. 2005 Fig. 2"
-    hole: &fb-same-day-hole {id: feedback-same-day-reversal, type: WEAK MECHANISM, remedy_class: code fix, importance: 2,
-           remedy: "register a rival for the same-day failure rule under row 401's pass rule, with Pashler et al. 2005 Fig. 2's order added as a known-answer contrast: R401_SDF 1 (FSRS's rule on every same-day failure) restores the order (I8) but took P9_testing out of band on one seed in row 401's test (diag/out/sameday-failure); a form that floors a same-day failure with the answer shown at the failure without it is untested and moves every fact paradigm that shows the answer. Either is a release-base change with a band review"}
+    approximation: &fb-same-day "in the fact engine, a failed retrieval on a fact already graded that day takes FSRS-6's same-day Again rule with the answer shown, floored at the engine's halving rule that a failure without it takes (R401_SDF 3, D0082), so a failure with the answer never keeps less stability than one without and 30-day recall with the answer is at least recall without it at any dose (checks/test_feedback_type.py I6b, I8, I9), the order of Pashler et al. 2005 Fig. 2; the size of that order is the model's, far below the source's"
     worlds: [no_misconceptions]
   feedback.kr:
     status: maps
@@ -110,7 +108,6 @@ levers:
     how: "knowledge of result (right or wrong only) runs as feedback.none: Pashler et al. (2005) found correct/incorrect no better than no feedback at one week (Fig. 2, p. 5)"
     where: "world.py feedback_shows_answer"
     approximation: *fb-same-day
-    hole: *fb-same-day-hole
     worlds: [no_misconceptions]
   feedback.delayed:
     status: hole

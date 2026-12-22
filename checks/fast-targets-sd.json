@@ -1,7 +1,7 @@
 {
  "about": "Seed-to-seed SD of each fast target in the fast world (D0023): the release base, N_LEARNERS 500, the fast tier's own run settings, one run per spent seed. sd is the sample SD (n-1) over the finite values; null (fewer than 6 finite) means every miss on that target fails.",
  "command": "python3 checks/fast_tier.py --measure-sd",
- "base_digest": "c6e49e9e1f3fa037",
+ "base_digest": "155fbc8a8add00ba",
  "N_LEARNERS": 500,
  "seeds": [
   0,

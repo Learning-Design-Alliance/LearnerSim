@@ -19408,7 +19408,7 @@ entries:
   audit: []
   notes: 'default-off switch (D0049); off, every result is byte-identical (checks/test_quit_log.py) (added 4 Dec 2026)'
 - name: R401_SDF
-  value: 2
+  value: 3
   line: 562
   role: structural
   configs: 
@@ -19419,7 +19419,7 @@ entries:
     locator: NONE
     read_level: NONE
   quantity_measured: 'none: a switch (0 = off, the code before reproduced bit for bit)'
-  quantity_used: '1, every same-day graded failure on an item with S > 0 sets S'' = max(R401_SDF_SMIN, S e^(w17 (w18 - 2)) S^-w19) in place of the engine''s failure result (FSRS-6''s same-day rule for Again, py-fsrs 6.3.3 scheduler.py l. 269-284, 697-714); 2, only failures with the answer shown (feedback). Needs R401_SD > 0'
+  quantity_used: '1, every same-day graded failure on an item with S > 0 sets S'' = max(R401_SDF_SMIN, S e^(w17 (w18 - 2)) S^-w19) in place of the engine''s failure result (FSRS-6''s same-day rule for Again, py-fsrs 6.3.3 scheduler.py l. 269-284, 697-714); 2, only failures with the answer shown (feedback); 3, as 2 floored at the failure without the answer, S'' = max(R401_SDF_SMIN, S e^(w17 (w18 - 2)) S^-w19, S x FAIL_FRAC) (diag/row401sdf3_shown.py). Needs R401_SD > 0'
   match:
     verdict: n/a
     reason: 'a switch has no source number'
@@ -19428,7 +19428,7 @@ entries:
   - not-registered
   verified_by: unverified
   audit: []
-  notes: 'Registered 26 Nov 2026 at the V1 freeze (it had been assigned in world.py without an entry). Default 2 set by D0029 (the final calibration pass); release base 2.'
+  notes: 'Registered 26 Nov 2026 at the V1 freeze (it had been assigned in world.py without an entry). Default 2 set by D0029 (the final calibration pass); default 3 set by D0082 (diag/row401sdf3_shown.py); release base 3.'
 - name: R401_SDF_SMIN
   value: 0.001
   line: 563
@@ -19442,7 +19442,7 @@ entries:
     read_level: FULL
   wiki: {pending: ingest}
   quantity_measured: 'FSRS-6''s floor on stability (days) after any update'
-  quantity_used: 'the floor of S'' under R401_SDF''s same-day failure rule (read only at R401_SDF 1, 2)'
+  quantity_used: 'the floor of S'' under R401_SDF''s same-day failure rule (read only at R401_SDF 1, 2, 3)'
   match:
     verdict: partial
     reason: 'same quantity (minimum stability) in FSRS-6''s adult flashcard scheduler; school-age, no source'
