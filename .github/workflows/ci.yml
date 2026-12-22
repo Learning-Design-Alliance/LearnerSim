@@ -156,6 +156,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_claim_clock.py
+      - name: "E3's day-split forgetting law, off by default: ACT-R within the day and the curve across days bit for bit, a claim reads what an answer would, failing on broken day rules, with its reach (checks/test_e3_day_split.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_day_split.py
       - name: "E3's graph prior and K16 loading fit, options off by default: off byte-identical, w 0 is E3, TAU -> 0 keeps N1 (checks/test_e3_graph_prior.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -168,6 +172,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_unit_level.py
+      - name: "E3's practice counted on nodes of its own, an option off by default: off unchanged, on the components it is the default bit for bit, counts equal a count by hand for node ids above 4,096, answers without the model's nodes refused (checks/test_e3_practice_nodes.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_practice_nodes.py
       - name: "E3's MML stage 2 (calibrate(stage2='mml', cycles=1|2)), an option off by default: off byte-identical to the code before it, the synthetic static check recovers the shares within .03, parity with the reference implementation, its invariants as property tests (checks/test_e3_mml.py)"
         env:
           OMP_NUM_THREADS: "1"
