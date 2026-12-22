@@ -37,6 +37,6 @@ TENSIONS INSIDE THE PATTERN (1)
 MODEL
 - not represented (cannot simulate): none
 - worked-examples: level 1; circularity yes; cognitive-load (proposed, rung C1); checks: P4: failing 0/5
-- retrieval-practice: level 1; circularity yes; item-memory (adopted, rung C0); spacing (adopted, rung C0); checks: P9: target in doubt 4/5
-- competition-leaderboards: level 1 (partial); circularity unknown; self-concept-comparison (proposed, rung C1); goals-behaviour (adopted, rung C0); checks: none
-- mastery-learning: level 1; circularity no; state-estimation (proposed, rung C1); known-state (adopted, rung C0); checks: P12: failing, out of reach 0/5
+- retrieval-practice: level 1; circularity yes; item-memory (adopted, rung C1); spacing (adopted, rung C2); checks: P9: target in doubt 4/5
+- competition-leaderboards: level 1 (partial); circularity unknown; self-concept-comparison (proposed, rung C1); goals-behaviour (adopted, rung C1); checks: none
+- mastery-learning: level 1; circularity no; state-estimation (proposed, rung C1); known-state (adopted, rung C1); checks: P12: failing, out of reach 0/5

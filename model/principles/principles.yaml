@@ -14,6 +14,9 @@
 # it may flag a design for a human to look at; it may not be used as a predictor, target or gate in a study until a
 # blind second coder (at least one human) has coded a sample and agreement is reported.
 #
+# Revised 22 Dec 2026 by another AI agent session from the papers themselves: interleave-word-lists narrowed and split
+# (interleave-word-lists-confusable, interleave-prose), we-expertise-reversal's scope stated, fade-advanced's basis.
+#
 # SOURCES AND COPYING. The wiki is public, this repo is private: wiki content is paraphrased, never copied. Each
 # wiki pointer gives the page path and its evidence summary (the page's own count of claims and studies), and each
 # boundary condition taken from a page's "Fitting the design to a situation" table gives the page's marker for its
@@ -256,6 +259,8 @@ principles:
     - {cite: "Brunmair & Richter (2019), Psychol. Bull. 145(11)", doi: 10.1037/bul0000209}
     - {cite: "Rohrer, Dedrick & Stershic (2015), J. Educ. Psychol. 107(3)", doi: 10.1037/edu0000001}
     - {cite: "Rohrer, Dedrick, Hartwig & Cheung (2020), J. Educ. Psychol. 112(1)", doi: 10.1037/edu0000367}
+    - {cite: "Carpenter & Mueller (2013), Mem. Cogn. 41(5) (pronunciation rules)", doi: 10.3758/s13421-012-0291-4}
+    - {cite: "Baxter et al. (2021), Front. Psychol. 12:688160 (similar second-language words)", doi: 10.3389/fpsyg.2021.688160}
   mechanisms:
     - {id: discrimination, role: "an item that does not announce its component may cue a similar neighbour; contrast sharpens discrimination"}
     - {id: spacing, role: "the spacing that mixing builds in"}
@@ -272,12 +277,26 @@ principles:
       evidence_level: 1
       basis: "wiki interleaving, low-similarity row [~M, ~M]; Brunmair & Richter 2019"
     - id: interleave-word-lists
-      when: {content_type: [word_lists, prose]}
+      when: {content_type: [word_lists], content_confusable: ["no"]}
       severity: violated
       direction: reverses
-      effect: "interleaving reversed for word lists and does not help prose passages (pooled g about -0.39 for words in Brunmair & Richter)"
+      effect: "for words sorted into kinds that are easy to tell apart (varied pronunciation rules, disparate categories), blocking beat interleaving (pooled g -0.39, 95% CI -0.64 to -0.14, 13 effect sizes from three papers)"
       evidence_level: 1
-      basis: "wiki interleaving, prose and word-list rows [-M, -M]; L1 row 32"
+      basis: "wiki interleaving, word-list row [-M]; Brunmair & Richter 2019, Table 2 p. 1043 and Fig. 6 p. 1041, who call the word result one to read with caution (few studies; p. 1047); materials: Carpenter & Mueller 2013, Sorensen & Woltz 2016 (10.3758/s13421-016-0615-x), Hausman & Kornell 2014 (10.1016/j.jarmac.2014.03.003)"
+    - id: interleave-word-lists-confusable
+      when: {content_type: [word_lists], content_confusable: ["yes"]}
+      severity: at_risk
+      direction: shrinks
+      effect: "whether mixing helps with look-alike words (false friends, similar characters) is not settled: the word studies that favoured blocking did not use them; do not count on the usual interleaving benefit, and check delayed recall"
+      evidence_level: 0
+      basis: "untested in the word studies pooled by Brunmair & Richter 2019; Carpenter & Mueller 2013 p. 680 name easily confused rules as future work. For: similarity between kinds raises the interleaving effect (Brunmair & Richter Table 3 p. 1043, b .22), and similar words offered side by side as answer choices were recalled better up to a week later (Baxter et al. 2021, one small study of choices, not of order). Against: words stay below paintings with similarity held constant (b -.48, same table)"
+    - id: interleave-prose
+      when: {content_type: [prose]}
+      severity: at_risk
+      direction: "null"
+      effect: "no reliable benefit on average for expository texts, and results vary widely between studies (pooled g 0.21, 95% CI -0.06 to 0.47, 25 effect sizes); not shown to be worse than blocking"
+      evidence_level: 1
+      basis: "wiki interleaving, prose row [-M]; Brunmair & Richter 2019, Table 2 p. 1043"
     - id: interleave-novice-cold
       when: {prior_attainment: [novice]}
       severity: at_risk
@@ -333,9 +352,9 @@ principles:
       when: {prior_attainment: [advanced]}
       severity: violated
       direction: reverses
-      effect: "for learners who already solve these problems the benefit falls to zero or reverses; give completion problems or independent practice"
+      effect: "for learners who already solve these problems, the benefit of full worked examples falls to zero or reverses; give completion problems or independent practice. Scope: examples kept in place. Brief examples withdrawn quickly are a different design; enter it as fading (fade-advanced)"
       evidence_level: 1
-      basis: "wiki worked-examples, already-solve row [~M, ~M]; Kalyuga et al. 2003; Tetzlaff et al. 2025"
+      basis: "wiki worked-examples, already-solve row [~M, ~M]; Kalyuga et al. 2003 pp. 26-27; Tetzlaff et al. 2025 section 7.2 (high prior knowledge, more against less assistance of any kind: d -0.43, 95% CI -0.65 to -0.21). Neither tests a brief or quickly faded dose; Kalyuga et al. p. 27 recommend fading examples out as knowledge grows"
     - id: we-mixed-class
       when: {prior_attainment: [mixed]}
       severity: at_risk
@@ -393,7 +412,7 @@ principles:
       direction: shrinks
       effect: "advanced learners should start at the faded end; full early examples are redundant for them"
       evidence_level: 1
-      basis: "wiki scaffolding-and-fading, redundant-support row [~M]; expertise reversal"
+      basis: "wiki scaffolding-and-fading, redundant-support row [~M]; expertise reversal; Kalyuga 2007 (10.1007/s10648-007-9054-3), Table 1 pp. 516-517, reports that more knowledgeable learners did better with fast than with slow fading of worked steps"
     - id: fade-ai-answers
       when: {}
       requires_feature: ai_answers

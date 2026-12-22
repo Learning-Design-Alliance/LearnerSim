@@ -89,6 +89,28 @@ class Firing(unittest.TestCase):
         res = run(one_phase("interleaving"), {"content_confusable": False})
         self.assertIn("interleave-not-confusable", ids(res))
 
+    def test_word_lists_split_on_confusability(self):
+        # The pooled word result comes from kinds that are easy to tell apart; look-alike words are at risk, untested.
+        res = run(one_phase("interleaving"), {"content_type": "word_lists", "content_confusable": "yes"})
+        flags = {f["condition"]: f for f in res["flags"]}
+        self.assertNotIn("interleave-word-lists", flags)
+        self.assertEqual(flags["interleave-word-lists-confusable"]["severity"], "at_risk")
+        self.assertEqual(flags["interleave-word-lists-confusable"]["evidence_level"], 0)
+        res = run(one_phase("interleaving"), {"content_type": "word_lists", "content_confusable": "no"})
+        self.assertIn("interleave-word-lists", ids(res))
+        self.assertNotIn("interleave-word-lists-confusable", ids(res))
+
+    def test_word_lists_ask_for_confusability(self):
+        res = run(one_phase("interleaving"), {"content_type": "word_lists"})
+        self.assertFalse({"interleave-word-lists", "interleave-word-lists-confusable"} & ids(res))
+        self.assertIn("content_confusable", {a["field"] for a in res["ask_only_what_matters"]})
+
+    def test_interleaved_prose_is_at_risk_not_violated(self):
+        res = run(one_phase("interleaving"), {"content_type": "prose"})
+        flags = {f["condition"]: f for f in res["flags"]}
+        self.assertEqual((flags["interleave-prose"]["severity"], flags["interleave-prose"]["direction"]), ("at_risk", "null"))
+        self.assertNotIn("interleave-word-lists", flags)
+
 
 class Unknowns(unittest.TestCase):
     def test_unknown_never_fires(self):
