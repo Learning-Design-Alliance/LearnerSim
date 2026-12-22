@@ -1,8 +1,9 @@
 # Data requests
 
 Each folder here is one request to an outside data holder: a question that the corpora LearnerSim can read leave
-open, and that the holder's data could settle. The holder does not send us data. The holder runs `drq.py` on its own
-systems, and the script writes one JSON file of aggregates, which the holder reads and then returns on the request's
+open, and that the holder's data could settle. There are two kinds. The second kind asks a study's authors or a
+platform to share data ([Requests to share data](#requests-to-share-data), at the end). In the first kind, which the
+rest of this page describes, the holder does not send us data. The holder runs `drq.py` on its own systems, and the script writes one JSON file of aggregates, which the holder reads and then returns on the request's
 GitHub issue (label `kind:data-request`). The format of that file is the steward kit's `steward-aggregates-v1`
 (`steward/README.md`).
 
@@ -13,7 +14,7 @@ GitHub issue (label `kind:data-request`). The format of that file is the steward
 | [`long-retention`](long-retention/README.md) | Two exponentials or a power law over 7 days to 2 years, and does an item property carry the forgetting rate? | ALEKS; ASSISTments (reassessment); other tutors with delayed re-tests | none (`z` optional) |
 | [`eedi-human-codes`](eedi-human-codes/README.md) | Does a rule-coded misconception proxy agree with human codes? | Eedi | human misconception codes per answer option |
 
-## What every request shares
+## What every `drq.py` request shares
 
 **Nothing identifying leaves your machine.** The output holds counts, means, covariances over groups of learners,
 and intervals. It holds no row, no learner, item or response id, no timestamp, and no value for any one learner. A
@@ -58,3 +59,37 @@ Times may be seconds since 1970 or ISO 8601 (a time without a zone is read as UT
 column is ignored. Then return `results.json` as a comment on the request's issue (paste it, or attach it), or in a
 pull request that adds it as `steward/requests/<request>/results/<holder>.json`. Issues and pull requests here are
 public.
+
+## Requests to share data
+
+These go to the authors of one study, or to one platform. There is no script to run and no self-test: each
+folder is a README that says what is asked, why, and what we would compute.
+
+| request | question | holder addressed |
+|---|---|---|
+| [`transfer-distance`](transfer-distance/README.md) | How much of a practice gain is left on near and far transfer problems, and does the amount of practice change that? | Schwerter, Lauermann, Dimpfl & Bernacki (2026) |
+| [`unit-test-export`](unit-test-export/README.md) | How much less does tutored practice say about an unaided test than about more practice? | ASSISTments |
+| [`answer-exposure`](answer-exposure/README.md) | Does having been shown the answer after a mistake still help a week or more later? | Eedi; Riiid (a statement only) |
+| [`topic-order`](topic-order/README.md) | Does practising one skill make another easier to learn, and does the order matter? | Prowise Learn; University of Amsterdam |
+| [`arrival-label`](arrival-label/README.md) | After a mistake, do learners act differently on exercises they picked than on suggested ones? | Junyi Academy Foundation |
+| [`work-progress`](work-progress/README.md) | Is work put off because later rewards count for less, because it is unpleasant, or because of perfectionism? | Zhang & Ma (2024) |
+| [`homework-help`](homework-help/README.md) | Is it the amount or the kind of parental homework help that goes with lower achievement? | Moroni et al. (2015) |
+| [`self-explanation-logs`](self-explanation-logs/README.md) | Does explaining a step add anything beyond the time and effort it takes? | Scheitz et al. (2025) |
+
+### How the data would be used and protected
+
+- **Only aggregates are published:** counts, estimates and their intervals, with any cell under 20 learners suppressed. No row, no learner id and no free text.
+- **The data are not redistributed.** They stay out of every repository and go to nobody else. They are kept, and deleted, as your terms say.
+- **Your terms come first,** including any agreement, ethics approval or limit on use that you set. Pseudonymous ids are enough; please send no names, schools or birth dates.
+- **AI agents write and run much of our analysis code,** in cloud sessions directed by a person. If your terms or your learners' consent rule that out, say so: we can send a script for you to run instead, and you would return only its aggregates.
+- **The analysis is written down first.** The question, the statistic and the rule for reading it are committed before any outcome is opened.
+
+### What we offer
+
+- Credit in the form you prefer: citation of your paper and dataset, and a named acknowledgement.
+- The results before anyone else sees them, with time to correct us, whichever way they come out.
+- The analysis code, open, so that you can rerun it.
+
+### How to answer
+
+Comment on the request's issue to say whether this is possible, under what terms, and how you would like to be reached. **Please do not attach data: issues are public.** A person at the Learning Design Alliance will then arrange the transfer with you privately. "Not possible", or "we never logged that", is a useful answer too.
