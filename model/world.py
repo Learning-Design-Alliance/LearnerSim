@@ -2821,7 +2821,7 @@ PREREQ_STATUSES = ("hard", "tested", "co-variation only", "proposed direction", 
 
 
 def set_prereq_graph(w: World, links, components) -> np.ndarray:
-    """PREREQ_GATE's directed graph from a course's links, in a sequence planner's link schema: each link
+    """PREREQ_GATE's directed graph from a course's links: each link
     {"pair": [a, b], "status": one of PREREQ_STATUSES, "state": "a>b" | "b>a" | "either" | "exists", "weight": > 0,
     default 1}; components maps each KC id to the component that teaches it, so a teaching order is passed as this map
     (the KC taught at curriculum position q of domain d is comp(d, q)). "a>b" makes a a direct prerequisite of b;
