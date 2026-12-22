@@ -21,3 +21,4 @@ for scheme, par, a, v, y in [("scalar", {"sd0": .1}, 2., 2.25, .7), ("scalar", {
     print(scheme, par, f"step mean {mpost:.4f} var {vpost:.4f} | brute {mb:.4f} {vb:.4f}", "OK" if good else "BAD")
 E.set_grading_lik("off")
 print("PASS" if ok else "FAIL")
+sys.exit(0 if ok else 1)

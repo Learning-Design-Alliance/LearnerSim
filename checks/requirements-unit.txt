@@ -1,0 +1,2 @@
+# The runner for the pytest-style tests CI's unit-tests job runs (formal/supports/tests/).
+pytest==9.1.1
