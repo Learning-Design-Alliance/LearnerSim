@@ -43,7 +43,7 @@ MODEL
 - split-attention: level 1; circularity no; cognitive-load (proposed, rung C1); checks: D1: failing, out of reach 0/5
 - fading: level 1; circularity yes; cognitive-load (proposed, rung C1); checks: P4: failing 0/5
 - scaffolding: level 1; circularity partly; help-seeking-gaming (adopted, rung C2); cognitive-load (proposed, rung C1); checks: Z1: failing, out of reach 0/5; Z3: failing, out of reach 0/5
-- interleaving: level 1; circularity yes; discrimination (adopted, rung C1); spacing (adopted, rung C0); checks: IL1: failing, out of reach 0/5
-- retrieval-practice: level 1; circularity yes; item-memory (adopted, rung C0); spacing (adopted, rung C0); checks: P9: target in doubt 4/5
-- mastery-learning: level 1; circularity no; state-estimation (proposed, rung C1); known-state (adopted, rung C0); checks: P12: failing, out of reach 0/5
-- feedback-type: level 1 (partial); circularity yes; misconceptions (adopted, rung C1); attribution-persistence (adopted, rung C0); checks: RF1: failing, out of reach 0/5
+- interleaving: level 1; circularity yes; discrimination (adopted, rung C1); spacing (adopted, rung C2); checks: IL1: failing, out of reach 0/5
+- retrieval-practice: level 1; circularity yes; item-memory (adopted, rung C1); spacing (adopted, rung C2); checks: P9: target in doubt 4/5
+- mastery-learning: level 1; circularity no; state-estimation (proposed, rung C1); known-state (adopted, rung C1); checks: P12: failing, out of reach 0/5
+- feedback-type: level 1; circularity yes; misconceptions (adopted, rung C1); attribution-persistence (adopted, rung C1); item-memory (adopted, rung C1); checks: RF1: failing, out of reach 0/5
