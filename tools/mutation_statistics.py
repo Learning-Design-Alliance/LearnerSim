@@ -41,7 +41,13 @@ READ = {
     "v8e_stats": (2, "stream; shift"),
     "v8e4_stats": (2, "stream; shift"),
     "v8e5_stats": (3, "stream; shift; the 1e-12 beside an SD moved by a tenth, below what a double shows at these SDs"),
-    "kp_end": (2, "other: two counts set to 0 on the line that starts the scored lists"),
+    "kp_end": (4, "other: two counts set to 0 on the line that starts the scored lists; two at the 1e-12 below which there is no "
+                  "second model"),
+    "v7d_end": (32, "other: 27 in SL1, C4t, C4m and the keys of the earlier harness, which stand on the way to C4S; a fourth third, "
+                    "which nothing reads; GAP: four in the MISVAR form, which the case leaves off"),
+    "c4_loo_thirds": (2, "the code for no third, which only has to differ from 0, 1 and 2"),
+    "loo_deciles": (3, "a tenth cut, whose decile is still in the top third; the answer left out added or taken away, which is the "
+                       "same for the wrong answers C4S reads; the guard for a learner of one answer, who has no third"),
     "n1_tipping": (1, "stream"),
     "lb_known": (1, "GAP: the guard against a recall of zero is not reached"),
     "p5_p6_rich": (3, "stream; GAP: which components a task draws; the spread of task difficulty, which cancels in P6"),
