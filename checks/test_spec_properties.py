@@ -169,6 +169,29 @@ def test_decay_bounds(seed, days, extra):
 
 
 @SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), extra=st.floats(0.25, 400.0))
+def test_familiarity_decay_law(seed, days, extra):
+    """Memory.famStep's value: a practised component's familiarity above its floor falls to floor + (fam - floor) x
+    (1 + t0 / h) / (1 + t1 / h), t0 and t1 the days since practice before and after the call; the floor is the share
+    FLOOR_FRAC x ROLE_FLOOR_FAM (at most 1) of its running maximum and h is FAM_HALF_X times the component's half-life.
+    A component never practised, or at its floor, keeps its familiarity. The bounds above pass a wrong half-life or
+    floor; this does not."""
+    w0 = world_after(seed, days)
+    w = copy.deepcopy(w0)
+    cal = float(w0.decay_cal) + extra
+    W.decay_to(w, cal)
+    share = W.FLOOR_FRAC * W.ROLE_FLOOR_FAM
+    floor = w0.fam_peak * (share if share < 1 else 1)
+    h = W.FAM_HALF_X * w0.half
+    t0, t1 = (np.where(cal_ > w0.last_prac, cal_ - w0.last_prac, 0) for cal_ in (w0.decay_cal, cal))
+    falls = (w0.last_prac >= 0) & (w0.fam > floor)
+    want = np.where(falls, floor + (w0.fam - floor) * (h + t0) / (h + t1), w0.fam)
+    eq("familiarity after decay", w.fam, want, 16, np.maximum(w0.fam, 1e-3))
+    SEEN["fam: falls"] += int(falls.sum())
+    SEEN["fam: kept"] += int((~falls & (w0.fam > 0)).sum())
+
+
+@SET
 @given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), k=st.integers(0, 7),
        steps=st.lists(st.sampled_from(("attempt", "gap", "day")), min_size=2, max_size=5), gap=st.floats(0.25, 60.0))
 def test_peaks_hold_across_steps(seed, days, k, steps, gap):
@@ -944,12 +967,13 @@ def test_claim_reader_verdicts(seed):
 
 # Edges a test must reach, or it fails: a claim about floats is only tested where its float edge is drawn.
 EDGES = {"test_decay_bounds": ("decay: ret underflows to 0", "decay: ret stays above 0", "decay: theta falls"),
+         "test_familiarity_decay_law": ("fam: falls", "fam: kept"),
          "test_peaks_hold_across_steps": ("peaks: theta past peak within a day",),
          "test_ret_bounds_and_antitone": ("ret: normal", "ret: subnormal", "ret: 0")}
 
 
 TESTS = [test_decay_split_above_floor, test_decay_bounds, test_ret_bounds_and_antitone, test_labile_log_gap,
-         test_durable_log_gap, test_peaks_hold_across_steps, test_rises_stop_at_the_limit,
+         test_durable_log_gap, test_familiarity_decay_law, test_peaks_hold_across_steps, test_rises_stop_at_the_limit,
          test_space_first_retrieval_only, test_practice_memory_path, test_practice_gain_bounds,
          test_observation_functions, test_answer_chance_bounds, test_correction_never_switches_on,
          test_school_day_calls, test_school_day_effort_once, test_helplessness_reaches_effort_next_day, test_e3_step,
