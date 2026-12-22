@@ -6,7 +6,7 @@ Inputs (SHA-256):
 
 - `model/mechanisms.yaml` 3f4df22386570ff5b3d2a3891be942c6f5c3501a8ce4f50dd6d8e3cda190408d
 - `model/code_anchors.yaml` 0fba94ffd68405ee522b45c1194f39273d2434631665890681311ee5ee882554
-- `model/constants.yaml` 7b944abd02fda08ebdb7bde3f56fd46dddd544574afd014fafdd379c9dc9fa7a
+- `model/constants.yaml` e8de20945a8948392b772dd96d5ff1a87c8da67da32e039f02b72ca32891debb
 - `model/world.py` 0c16e99bf68cca090ffb6ce42e6b82f4cc0d90d032a9347ce947d08b6fc03134
 
 31 process models (what the code calls mechanisms), in registry order, each with its entry in full: the entry in the model's registry giving its equation, sources, rival explanations and how far it has been tested. A field the registry does not hold reads "not recorded". Line numbers inside an equation are those of the code revision the equation was written against; the Code row gives the lines its anchors resolve to in the `model/world.py` above. Paths in a process model's entry are relative to the repository root, except those beginning `out/`, `traces/` or `reviews/`, which are relative to `model/`. Read levels are printed as the registry records them (FULL, ABSTRACT, SECONDARY or NONE, given per source where a term has several).

@@ -1,18 +1,16 @@
 """Row 424's switches at their defaults are byte-identical to the code before them.
 
   E3     e3_core.step at the defaults (GRADE_EPS0 0, GRADE_EPS1 0, GRADE_VAR 0), and after set_grading() with no
-         arguments, gives the same bytes as the pre-build e3_core.step (git show of the commit before the one that added
-         GRADE_VAR; HEAD until it is first committed), on 200,000 random rows, both steps (moment matching and Laplace),
-         binary answers. Fractional answers are compared on the moment-matching step only (the pre-build Laplace step
+         arguments, gives the same bytes as e3_core.step without the switches (they are older than this repository, so
+         the reference is the current e3_core.py with their step undone: checks/without_switch.py), on 200,000 random rows, both steps (moment matching and Laplace),
+         binary answers. Fractional answers are compared on the moment-matching step only (the plain Laplace step
          reads y == 1, so a fraction is not an input it was written for).
   OBS    grading.grade_log at SCHEME "off" returns the same dict object, and the caller's stream is not drawn from.
 Sanity legs: a non-default weight changes the step; the variance weight never raises the information (sign); the
-channel at eps0 = eps1 = e equals the pre-build step with c, d mapped by hand; bad settings raise ValueError.
+channel at eps0 = eps1 = e equals the plain step with c, d mapped by hand; bad settings raise ValueError.
     python3 checks/test_grading_identity.py
 """
-import importlib.util
 import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -25,23 +23,8 @@ sys.path.insert(0, str(MODEL))
 os.chdir(MODEL)
 import e3_core as G  # noqa: E402
 import grading  # noqa: E402
-
-
-def load_pre():
-    add = subprocess.check_output(["git", "log", "-S", "GRADE_VAR = 0.0", "--format=%H", "--", "model/e3_core.py"],
-                                  cwd=ROOT, text=True).split()
-    ref = f"{add[-1]}~1" if add else "HEAD"
-    src = subprocess.check_output(["git", "show", f"{ref}:model/e3_core.py"], cwd=ROOT, text=True)
-    assert "GRADE_VAR" not in src, "the pre-build reference already has the switch"
-    tmp = MODEL / "_e3_core_pre_tmp.py"
-    tmp.write_text(src)
-    try:
-        spec = importlib.util.spec_from_file_location("e3_core_pre", tmp)
-        m = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(m)
-    finally:
-        tmp.unlink()
-    return m
+sys.path.insert(0, str(ROOT / "checks"))
+from without_switch import without  # noqa: E402
 
 
 def inputs(seed=0, n=200_000, frac=False):
@@ -61,7 +44,7 @@ def same(x, y):
 
 
 def main():
-    pre = load_pre()
+    pre = without("grading")
     fails = []
     for adf in (True, False):
         X = inputs(1)
@@ -92,7 +75,7 @@ def main():
     ref = pre.step(a, b, 0.1 + 0.8 * c, 0.1 + 0.8 * d, S, v, y, True)
     got = G.step(*X, True)
     if not all(np.allclose(p, q, rtol=1e-12, atol=1e-15) for p, q in zip(ref, got)):
-        fails.append("the channel is not the pre-build step at mapped c, d")
+        fails.append("the channel is not the plain step at mapped c, d")
     G.set_grading()
     for bad in ({"eps0": 0.6}, {"var": -1.0}):
         try:
