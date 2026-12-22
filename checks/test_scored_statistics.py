@@ -300,6 +300,8 @@ def case_kp(seed, shift, edge):
     kinds = {(c, x): rng.choice(3, (N, 7), p=rng.dirichlet(np.ones(3))) for c in comps for x in ("school", "everyday", "all")}
     if edge:
         kinds[1, "all"] = np.zeros((N, 7), int)   # one model held by everyone: the second eigenvalue is 0
+    else:
+        kinds[9, "all"] = rng.integers(0, 2, (N, 7))   # two models held, the third by nobody: the ratio is still defined
 
     def traps(b, k, ctx=None):
         return [(k, "school", j) if ctx == 0 else (k, "everyday", j) if ctx == 1 else (k, "all", j)
