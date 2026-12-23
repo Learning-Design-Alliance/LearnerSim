@@ -91,6 +91,7 @@ most probable form in its family.
 | fast tier | `python3 checks/fast_tier.py` | the release base is the reference's; outputs byte-identical to the reference (to 1e-9 across CPUs); every plant found; fast targets in band (checks/README.md) |
 | state-estimator smoke | `python3 checks/estimator_smoke.py` | the current estimator (`checks/state-estimator.yaml`) reports its default, passes its self-test and reproduces its reference |
 | mechanism registry | `cd model && python3 test_mechanisms_registry.py` | the provisional-rung rule holds (D0019) |
+| plain names | `python3 checks/test_plain_names.py` and `python3 checks/test_plain_name_directions.py` | every constant, target, mechanism and known-answer test has a plain name and definition in `model/plain_names.yaml`, no held-out target has one, and each direction a definition states agrees with the code |
 | identity tests | `python3 checks/test_<switch>_identity.py` | a switch at its default gives byte-identical output |
 | pre-registration first | `python3 tools/check_prereg.py` | every result in `experiments/` was committed after its study's plan |
 | band review | `python3 tools/check_band_review.py` | a pull request that edits a band, a target's band or role, a fast target, a plant or a reference carries the `band-review` label |
