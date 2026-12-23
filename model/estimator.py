@@ -1552,7 +1552,7 @@ def fit_loadings(at: Att, m: Model, tau: float, graph=None, prior=None, passes=K
 # +.00052] nats per cold-unit target over 200 family-matched derangements, no worse in either pre-declared stratum.
 # Its registered decision was this term, off by default. D0083 turned the default on, after pre-registered development
 # readings over the present default (NEST on, K16 off) on two public corpora. D0084 turned it off again: beside form
-# within a day it passed on one of the two and could not be read on the other.
+# within a day it passes on one of the two and is not shown to add on the other, and a term must pass on both.
 #   The map (covar_map): the co-variation view on the MAP learners' answers only. Per (learner, unit) the
 #       learner's score logit((S + .5) / (N + 1)), centred on the learner's mean over the units met; the correlation of
 #       two units' centred scores over the learners who met both (unset below COVAR_MIN_CO of them); each unit's
