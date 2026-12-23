@@ -25,6 +25,11 @@ are taken from the script's location.
 | `issues.json` | open issues and their labels, as last fetched by `build.py` |
 | `glossary_data.py` | the glossary's terms: a plain definition and an optional technical note |
 
+## No design advice
+
+The site gives no design advice of its own (maintainer, 23 Dec 2026). `methods.html#advice` links to the learning-design
+wiki's pages. A new comparison of teaching designs is reported as a prediction; if it bears on guidance, link the wiki page.
+
 ## For a new version
 
 1. Update the numbers from the new release, and only from it: every number on the pages except the Progress page's

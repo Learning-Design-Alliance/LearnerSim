@@ -14,7 +14,7 @@
   <li><a href="#heldout">Findings held out from calibration</a></li>
   <li><a href="#rivals">Rival explanations</a></li>
   <li><a href="#ensemble">The world ensemble</a></li>
-  <li><a href="#advice">The design advice</a></li>
+  <li><a href="#advice">Design guidance</a></li>
   <li><a href="#flights">Test flights on real tutor data</a></li>
   <li><a href="#benchmark">Beside published knowledge-tracing models</a></li>
   <li><a href="#proofs">What is proved about mastery claims</a></li>
@@ -34,9 +34,9 @@
     27. It reproduces the direction of every settled teaching comparison it could run, but predicts far smaller
     benefits than the research shows for spacing and interleaving, and misses 13 of the 38 findings it never saw while
     being tuned. <a href="#known">Known answers</a> · <a href="#heldout">held-out findings</a></p></div>
-  <div class="card"><h3>Does its advice survive rival explanations?</h3><p>Its direction does: no rival reversed which
+  <div class="card"><h3>Do its comparisons survive rival explanations?</h3><p>Their direction does: no rival reversed which
     design comes out ahead. How much better a design is moved under some rivals.
-    <a href="#rivals">Rivals</a> · <a href="#advice">the advice</a></p></div>
+    <a href="#rivals">Rivals</a></p></div>
   <div class="card"><h3>Does it know what real students know?</h3><p>Its estimator, tested on real tutoring records of
     students it had never seen, was the only one of 12 models not to overestimate students after a break of a day or
     more. <a href="#flights">Test flights</a></p></div>
@@ -280,43 +280,23 @@
 </section>
 
 <section aria-labelledby="advice">
-<h2 id="advice">The design advice</h2>
-<p class="plain">Given the same simulated learners, the model compares two ways of teaching. Its firmest advice is that practice spread out beats practice crammed together: every version of the model agrees. Quizzing beats rereading in every version too, though not clearly in all of them. The advice is better at saying which design comes out ahead than how far ahead.</p>
-<details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
-<div class="prose">
-<p>The design advice comes from paired comparisons on the same simulated learners. A comparison is settled when its
-  interval, three standard errors either side of <em>g</em>, lies within one class: the first design ahead (g of at
-  least +0.05), no material difference, or the second design ahead (g of &minus;0.05 or less). The margin of 0.05 is a
-  judgment.</p>
-</div>
+<h2 id="advice">Design guidance</h2>
+<p class="plain">LearnerSim gives no design advice of its own. Guidance on teaching designs is kept in one place, the <a href="https://wiki.learningdesignalliance.org/">learning-design wiki</a>, where each page names the studies behind it and says what is still untested. These are its pages on the designs version 1.0.0 compared.</p>
 <div class="tablewrap">
 <table>
-  <caption>The design advice on the version 1 base (31 seeds of 400 simulated learners; 1,600 for the top third), and
-    across the eight configurations of the world ensemble, which settles signs, not sizes. The game-based comparison's
-    size is not comparable with the others'; only its direction is advice.</caption>
-  <thead><tr><th scope="col">Comparison</th><th scope="col">g on the version 1 base [three standard errors]</th><th scope="col">Advice on the base</th><th scope="col">Across the ensemble</th></tr></thead>
+  <caption>Where to find guidance on each design. Each row summarizes the wiki page as read on 23
+    December 2026; the page is the authority.</caption>
+  <thead><tr><th scope="col">Design choice</th><th scope="col">What the wiki page says, in short</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Spaced against massed retrieval practice, test at 30 days</th><td class="num">+0.366 [+0.347, +0.385]</td><td>spaced ahead</td><td>spaced ahead in all eight</td></tr>
-    <tr><th scope="row">The same, learners not free to stop</th><td class="num">+0.316 [+0.303, +0.328]</td><td>spaced ahead</td><td>spaced ahead in all eight</td></tr>
-    <tr><th scope="row">Massed restudy against massed retrieval practice, 30 days</th><td class="num">&minus;0.462 [&minus;0.492, &minus;0.432]</td><td>retrieval practice ahead</td><td>retrieval ahead in five; the same sign, not clear, in three</td></tr>
-    <tr><th scope="row">Worked examples that fade against problem solving, whole class</th><td class="num">+0.062 [+0.048, +0.076]</td><td>open, leaning to worked examples</td><td>not settled</td></tr>
-    <tr><th scope="row">The same, top third by prior attainment</th><td class="num">+0.031 [+0.018, +0.044]</td><td>no material difference</td><td>not settled</td></tr>
-    <tr><th scope="row">A leaderboard against none: attempts at the curriculum</th><td class="num">&minus;0.073 [&minus;0.089, &minus;0.057]</td><td>fewer attempts with the leaderboard</td><td>fewer attempts in all eight</td></tr>
-    <tr><th scope="row">A leaderboard against none: an immediate test</th><td class="num">&minus;0.003 [&minus;0.027, +0.021]</td><td>no material difference</td><td>not settled: near zero in all eight</td></tr>
-    <tr><th scope="row">Game-based mastery practice of facts against one session of drill, 30 days</th><td class="num">+4.258 [+4.142, +4.375]</td><td>mastery practice ahead, in direction</td><td>mastery practice ahead in all eight</td></tr>
+    <tr><th scope="row">Spread practice out, or do it all at once</th><td>Spreading the same amount of practice over several sessions can improve later recall. The best gap depends on when the knowledge is needed. <a href="https://wiki.learningdesignalliance.org/principles/spaced-learning/">Spaced learning</a>.</td></tr>
+    <tr><th scope="row">Recall the material, or study it again</th><td>Recall tends to lead to better memory later, when most attempts succeed or are corrected by feedback. On a test a few minutes afterward, studying again can do better. <a href="https://wiki.learningdesignalliance.org/principles/retrieval-practice/">Retrieval practice</a>.</td></tr>
+    <tr><th scope="row">Study worked examples, or solve problems</th><td>Worked examples first may help learners who are new to a structured kind of problem. They help less as learners come to know more, so fade the worked steps. <a href="https://wiki.learningdesignalliance.org/principles/worked-examples/">Worked examples</a> and <a href="https://wiki.learningdesignalliance.org/principles/scaffolding-and-fading/">Scaffolding and fading</a>.</td></tr>
+    <tr><th scope="row">Show a leaderboard, or not</th><td>No public ranking of individuals by default. The page has no study that compares a lasting public leaderboard with private progress, so this default is untested. <a href="https://wiki.learningdesignalliance.org/principles/gamification/">Gamification</a>.</td></tr>
+    <tr><th scope="row">Practice in a game until each level is mastered</th><td>A reusable design for skills that need much practice. The page has no study that tests the whole combination. <a href="https://wiki.learningdesignalliance.org/patterns/game-based-mastery-learning/">Game-based mastery learning</a>.</td></tr>
   </tbody>
 </table>
 </div>
-<div class="prose">
-<p>So the advice that holds across every configuration is that spaced retrieval beats massed retrieval at a month,
-  with or without the freedom to stop; that a leaderboard lowers the number of curriculum attempts; and that game-based
-  mastery practice of facts beats one session of drill. Retrieval practice over restudy holds in direction everywhere
-  but is clear in only five of eight configurations. The worked-example comparisons rest on one change to the base
-  (the removal of a halving of the gain on assisted attempts) and have changed class from reading to reading, so they
-  are not settled. The advice is better used to rank designs than to forecast how much a design will help.</p>
-</div>
-</div></details>
-<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Definitions</summary><div class="inner"><p>For each seed, <i>g</i> = (<i>&#563;</i><sub>A</sub> &minus; <i>&#563;</i><sub>B</sub>) / &radic;((<i>v</i><sub>A</sub> + <i>v</i><sub>B</sub>) / 2) on the same simulated learners, a standardized mean difference without Hedges' correction. The advice's interval is <i>g</i> plus or minus three standard errors across seeds; classes are set by a margin of 0.05.</p></div></details>
+<p class="prose">Version 1.0.0's own comparisons of these designs, with their sizes, are in <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0">its research release</a>. They are what the simulator predicts, not evidence about real learners.</p>
 </section>
 
 <section aria-labelledby="flights">
@@ -422,7 +402,7 @@
 <h2 id="limits">What the results do not show</h2>
 <div class="prose">
 <ul>
-  <li><strong>The design advice is the simulator's output</strong> under its stated assumptions, not a claim that a
+  <li><strong>The design comparisons are the simulator's output</strong> under its stated assumptions, not a claim that a
     design will cause the same difference with real learners.</li>
   <li><strong>Ages and subject.</strong> The simulator is calibrated for school mathematics at ages 8 to 11, but many of
     its targets come from other ages. Of the public datasets used, only the TIMSS 2023 Longitudinal study is of learners

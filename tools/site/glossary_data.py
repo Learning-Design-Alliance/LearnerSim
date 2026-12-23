@@ -91,7 +91,7 @@ GROUPS = [
    "The simulator's g is a standardized mean difference without Hedges' small-sample correction; published sizes are "
    "Cohen's d or Hedges' g."),
  ]),
- ("Rival explanations and advice", [
+ ("Rival explanations and comparisons", [
   ("rival", "Rival explanation",
    "Another way the same learning process might work, which could explain the same evidence. Each process model records "
    "its rivals, and the prediction that would tell each one apart.",
@@ -113,9 +113,10 @@ GROUPS = [
    "forecasts, and trusting advice only where all of them agree.",
    "Each combination of kept rival forms is a configuration; version 1 has three rival forms, so eight configurations, "
    "each history-matched on its own. Advice is judged without weights."),
-  ("design-advice", "Design advice",
-   "The model's recommendation between two ways of teaching, found by giving both to the same simulated learners. It is "
-   "a ranking to test with real learners, not a guarantee.", None),
+  ("design-advice", "Design comparison",
+   "Two ways of teaching given to the same simulated learners, to see which one the model predicts will come out ahead. "
+   "It is a prediction to test with real learners, not advice; guidance on teaching designs is in the learning-design "
+   "wiki.", None),
  ]),
  ("Learning research", [
   ("retrieval-practice", "Retrieval practice",

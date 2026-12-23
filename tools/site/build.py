@@ -53,7 +53,7 @@ PAGES = [
     ("progress.html", "Progress", "LearnerSim progress",
      "Where LearnerSim stands now, beside version 1.0.0: how far each process model, target and setting has been checked, the search for settings, rivals, datasets used and held out, and what is needed next."),
     ("methods.html", "Methods and results", "How LearnerSim version 1 was built and tested, and what it found",
-     "How LearnerSim version 1 was built and tested, and what it found: published targets, calibration, rival explanations, design advice and test flights on real tutor data."),
+     "How LearnerSim version 1 was built and tested, and what it found: published targets, calibration, rival explanations and test flights on real tutor data."),
     ("proofs.html", "Proofs", "What is proved about LearnerSim's mastery claims",
      "What machine-checked proofs in Lean show about mastery claims, under which conditions, what each condition needs checked, and what the proofs do not show."),
     ("glossary.html", "Glossary", "LearnerSim glossary",
