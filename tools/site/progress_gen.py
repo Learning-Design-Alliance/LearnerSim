@@ -176,7 +176,7 @@ def since_v1(st):
     moved = [f'{st["role"][k] - v:+d} {k.replace("judgement", "judgment")}' for k, v in V1_SETTINGS.items()
              if k != "total" and st["role"][k] != v]
     return (f"At 1.0.0 there were {n(V1_SETTINGS['total'])}; the change since, by role, is " + ", ".join(moved) +
-            ", all for switches that are off by default.")
+            ", nearly all for switches that are off by default.")
 
 
 def flights():

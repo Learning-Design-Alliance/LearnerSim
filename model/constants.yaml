@@ -6,7 +6,8 @@
 # is a finding, not a gap in the file.
 #
 # Fields
-#   name, value, line      value exactly as world.py assigns it (a literal, or the source text of the expression)
+#   name, value, line      value exactly as world.py assigns it (a literal, or the source text of the expression);
+#                          line is optional, where it was assigned when last recorded (--reline updates it; not checked)
 #   role                   sourced | fitted | judgement | structural
 #   configs                which configurations read it: base (all switches at their defaults), v8f-r7, v8g-c1 (an
 #                          opcode trace of world.py on each, N 60, seed 0, 200 school days plus a test sitting, short
@@ -20081,3 +20082,1115 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'Registered 28 Nov 2026 with the switch (D0037; off in V1). The prototype check read .0035 SD of a state test a day (.0024-.0045), UNRESOLVED; the native switch corrects a defect in that prototype and reads about .003 (D0037).'
+- name: ASSIST_STEPS
+  value: 2
+  role: judgement
+  configs:
+  - base
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source number)
+  quantity_used: how many unautomated elements an assisted attempt takes off the load (attempt)
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from pull requests #474 and #477, which named the literal at its value. Judgment, no range
+    on record. Its function reads it on every run at the defaults; the configuration trace predates the name.'
+- name: ASSIST_ETA
+  value: 0.5
+  role: judgement
+  configs:
+  - base
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source number)
+  quantity_used: logits an assisted attempt adds to the chance of a right answer (attempt)
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from pull requests #474 and #477, which named the literal at its value. Judgment, no range
+    on record. Its function reads it on every run at the defaults; the configuration trace predates the name.'
+- name: AB_SUCC
+  value: 0.5
+  role: judgement
+  configs:
+  - base
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source number)
+  quantity_used: the lift a success gives the ability attribution, before SSB is added (attribute)
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from pull requests #474 and #477, which named the literal at its value. Judgment, no range
+    on record. Its function reads it on every run at the defaults; the configuration trace predates the name.'
+- name: ANX_DEMAND
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a switch'
+  quantity_used: '1: a maths-anxiety trait is read against item demand on test sittings; 0: off, byte-identical'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on ANX_DEMAND and pull request #518.'
+- name: ANX_DC
+  value: -0.0114
+  role: sourced
+  configs: []
+  source:
+    citation: PISA 2022, rescored (findings.yaml F-pisa-affect)
+    doi: NONE
+    locator: world.py comment on ANX_DEMAND
+    read_level: NONE
+  quantity_measured: 'anxiety x item demand on credit, logit: -0.0114 [-0.0159, -0.0068]'
+  quantity_used: logits per SD of anxiety per SD of item demand, on the observed chance of credit
+  match:
+    verdict: partial
+    reason: 'a placeholder: the printed value of a regression statistic, put on the simulator''s observed credit logit, where
+      a planted term reads back at .23 to .38 of its size'
+  drives: []
+  flags:
+  - placeholder
+  range:
+    low: -0.07
+    high: 0
+    scale: linear
+    kind: sourced
+    basis: 'experiments/sel-anx-demand-floor/README.md, "Suggested fitting ranges": the interval divided by the .23 to .38
+      a planted term reads back at, widened to hold 0.'
+    sources:
+    - citation: PISA 2022, rescored (findings.yaml F-pisa-affect)
+      doi: NONE
+      locator: anxiety x demand on credit
+      read_level: NONE
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on ANX_DEMAND and pull request #518. Not fitted; no band.'
+- name: ANX_DC2
+  value: 0.0
+  role: judgement
+  configs: []
+  source:
+    citation: PISA 2022, rescored (findings.yaml F-pisa-affect)
+    doi: NONE
+    locator: world.py comment on ANX_DEMAND
+    read_level: NONE
+  quantity_measured: the local anxiety x demand term, about -0.030 at the 10th percentile of anxiety and +0.017 at the 90th
+  quantity_used: the bend of the anxiety x demand term, on (anxiety squared less 1) x demand; 0 is no bend
+  match:
+    verdict: n/a
+    reason: held at 0, so no source number is used
+  drives: []
+  flags: []
+  range:
+    low: 0
+    high: 0.045
+    scale: linear
+    kind: sourced
+    basis: 'experiments/sel-anx-demand-floor/README.md, "Suggested fitting ranges": the interval of the interquartile contrast,
+      +0.0087 [+0.0075, +0.0099], divided by the .23 to .38 a planted term reads back at, widened to hold 0.'
+    sources:
+    - citation: PISA 2022, rescored (findings.yaml F-pisa-affect)
+      doi: NONE
+      locator: spline follow-up of anxiety x demand on credit
+      read_level: NONE
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on ANX_DEMAND and pull request #518. Not fitted; no band.'
+- name: ANX_DO
+  value: 0.0009
+  role: sourced
+  configs: []
+  source:
+    citation: PISA 2022, rescored (findings.yaml F-pisa-affect)
+    doi: NONE
+    locator: world.py comment on ANX_DEMAND
+    read_level: NONE
+  quantity_measured: 'anxiety x item demand on omission, logit: +0.0009 [-0.0074, +0.0093]'
+  quantity_used: logits per SD of anxiety per SD of item demand, on the chance of omitting an item
+  match:
+    verdict: partial
+    reason: 'a placeholder: the printed value of a regression statistic, used as the simulator''s own logit weight'
+  drives: []
+  flags:
+  - placeholder
+  range:
+    low: -0.025
+    high: 0.027
+    scale: linear
+    kind: sourced
+    basis: 'experiments/sel-anx-demand-floor/README.md, "Suggested fitting ranges": the interval divided by the .5 to .8 a
+      planted term reads back at, widened twice.'
+    sources:
+    - citation: PISA 2022, rescored (findings.yaml F-pisa-affect)
+      doi: NONE
+      locator: anxiety x demand on omission
+      read_level: NONE
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on ANX_DEMAND and pull request #518. Not fitted; no band.'
+- name: ANX_O
+  value: 0.0254
+  role: sourced
+  configs: []
+  source:
+    citation: PISA 2022, rescored (findings.yaml F-pisa-affect)
+    doi: NONE
+    locator: world.py comment on ANX_DEMAND
+    read_level: NONE
+  quantity_measured: 'anxiety on omission, logit: +0.0254 [+0.0095, +0.0414]'
+  quantity_used: logits per SD of anxiety on the chance of omitting an item
+  match:
+    verdict: partial
+    reason: 'a placeholder: the printed value of a regression statistic, used as the simulator''s own logit weight'
+  drives: []
+  flags:
+  - placeholder
+  range:
+    low: -0.007
+    high: 0.058
+    scale: linear
+    kind: sourced
+    basis: 'experiments/sel-anx-demand-floor/README.md, "Suggested fitting ranges": the estimate plus or minus twice its half-interval;
+      a planted term reads back at about its size.'
+    sources:
+    - citation: PISA 2022, rescored (findings.yaml F-pisa-affect)
+      doi: NONE
+      locator: anxiety main term on omission
+      read_level: NONE
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on ANX_DEMAND and pull request #518. Not fitted; no band.'
+- name: ANX_OMIT_P
+  value: 0.0
+  role: structural
+  configs: []
+  source:
+    citation: PISA 2022, rescored (findings.yaml F-pisa-affect)
+    doi: NONE
+    locator: world.py comment on ANX_DEMAND
+    read_level: NONE
+  quantity_measured: 'omission rate on PISA 2022 maths items: .047'
+  quantity_used: the base chance of omitting an item; 0 is no omission at all
+  match:
+    verdict: n/a
+    reason: 0 is the off value; the source number is not in use
+  drives: []
+  flags: []
+  range:
+    off_value: 0.0
+    low: 0.03
+    high: 0.07
+    scale: linear
+    kind: sourced
+    basis: 'experiments/sel-anx-demand-floor/README.md, "Suggested fitting ranges": .047 held fixed with the switch on, or
+      this range. The rate belongs to the test format, not to a learner.'
+    sources:
+    - citation: PISA 2022, rescored (findings.yaml F-pisa-affect)
+      doi: NONE
+      locator: omission rate .047
+      read_level: NONE
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on ANX_DEMAND and pull request #518. Not fitted; no band.'
+- name: ATL_GROWTH
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a switch'
+  quantity_used: '1: the learning rate is multiplied by exp(ATL_G z), z being standardised conscientiousness; 0: off, byte-identical'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on ATL_GROWTH and pull request #519.'
+- name: ATL_G
+  value: 0.05
+  role: judgement
+  configs: []
+  source:
+    citation: ECLS-K:2011 (grade 4 to 5 maths, n 5,049; an errors-in-variables regression)
+    doi: NONE
+    locator: world.py comment on ATL_GROWTH
+    read_level: NONE
+  quantity_measured: 'SD of next-year maths per SD of teacher-rated approaches to learning, beyond prior maths and working
+    memory: +0.036 [+0.021, +0.051], undecided against a 0.05 margin'
+  quantity_used: the log change in the learning rate per SD of conscientiousness
+  match:
+    verdict: partial
+    reason: 'a placeholder: the source gives a year''s growth in SD, not a multiplier on the learning rate'
+  drives: []
+  flags:
+  - placeholder
+  range:
+    low: -0.3
+    high: 0.05
+    scale: linear
+    kind: analogue
+    basis: 'experiments/sel-atl-growth-floor/README.md: holds 0, the values read as matching the study''s interval, and a
+      small positive margin. The simulated statistic does not rise in a straight line with ATL_G.'
+    sources:
+    - citation: ECLS-K:2011 (grade 4 to 5 maths, n 5,049; an errors-in-variables regression)
+      doi: NONE
+      locator: world.py comment on ATL_GROWTH
+      read_level: NONE
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on ATL_GROWTH and pull request #519. Not fitted; no band. 0.05 is
+    the top of the range.'
+- name: MNEMONIC
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a switch'
+  quantity_used: '1: a provided mnemonic can rescue a lesson item that was not taken in; 0: off, byte-identical'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on MNEMONIC and pull request #511, #513 and #515.'
+- name: MN_A
+  value: 1.0
+  role: judgement
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source number); held during the calibration on Atkinson & Raugh 1975
+  quantity_used: how much anchor a mnemonic adds in the chance that a lesson item is rescued
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on MNEMONIC and pull request #511, #513 and #515. Fixed at the top
+    of its box, where the effect is saturated; not fitted. The bottom of the box is not stated: judgment, no range on record.'
+- name: MN_C
+  value: 3.38
+  role: fitted
+  configs: []
+  source:
+    citation: 'Atkinson & Raugh (1975). Journal of Experimental Psychology: Human Learning and Memory, 1(2), 126-133'
+    doi: 10.1037/0278-7393.1.2.126
+    locator: Table 2, p. 129
+    read_level: FULL
+  quantity_measured: 'keyword-control accuracy gap, Day 4: +.26'
+  quantity_used: logits a fresh mnemonic trace adds to recall of its item
+  match:
+    verdict: partial
+    reason: the source gives an accuracy gap; the logit weight is fitted to it through the simulated schedule
+  fit:
+    target_rows:
+    - 'the keyword-control accuracy gap on Day 4 (Atkinson & Raugh 1975, Table 2, p. 129): +.26'
+    grid: box [0, 4]; no source bounds it
+    selection_rule: 'fitted jointly with MN_HALF, seeds 0-4, then checked on 10 fresh seeds: Day-4 gap +.251 against +.26'
+    record: 'the comment above MNEMONIC in world.py; pull requests #513 and #515'
+  drives: []
+  flags:
+  - fitted
+  range:
+    low: 0
+    high: 4
+    scale: linear
+    kind: judgement
+    basis: The box of the calibration. No source bounds it; the calibration band alone admits 2 to 4. No scale is on record;
+      linear is the registry's plain reading.
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on MNEMONIC and pull request #511, #513 and #515. Seed interval
+    2.73 to 4.0. Fitted on the keyword group''s levels in place of the gaps it is 3.22. No counted test reads it.'
+- name: MN_HALF
+  value: 14.5
+  role: fitted
+  configs: []
+  source:
+    citation: 'Atkinson & Raugh (1975). Journal of Experimental Psychology: Human Learning and Memory, 1(2), 126-133'
+    doi: 10.1037/0278-7393.1.2.126
+    locator: Table 4, p. 131
+    read_level: FULL
+  quantity_measured: 'keyword-control accuracy gap, mean of tests at 30, 43 and 56 days: +.15'
+  quantity_used: days for a mnemonic trace to lose half its strength, as (1 + t / MN_HALF)^-1
+  match:
+    verdict: partial
+    reason: the source gives an accuracy gap; the half-life is fitted to it through the simulated schedule
+  fit:
+    target_rows:
+    - 'the keyword-control accuracy gap at 30, 43 and 56 days (Atkinson & Raugh 1975, Table 4, p. 131): +.15'
+    grid: none on record
+    selection_rule: 'fitted jointly with MN_C, seeds 0-4, then checked on 10 fresh seeds: delayed gap +.157 against +.15'
+    record: 'the comment above MNEMONIC in world.py; pull requests #513 and #515'
+  drives: []
+  flags:
+  - fitted
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on MNEMONIC and pull request #511, #513 and #515. Seed interval
+    9.3 to 23.4 days; the calibration bands alone admit 4 to 144. No search range is on record. Fitted on the keyword group''s
+    levels in place of the gaps it is 27.2; the simulator does not reproduce the control group''s short-term recency, so the
+    value is conditional on that.'
+- name: PREREQ_GATE
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a switch'
+  quantity_used: 'the form of the prerequisite anchor for a lesson: 1 the direct prerequisites read at current recallability,
+    2 a soft minimum over them, 3 form 1 without recallability; 0: off, the release anchor'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on PREREQ_GATE and pull request #502.'
+- name: PREREQ_GRAPH
+  value: ''
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a file path'
+  quantity_used: 'path of a JSON file holding the directed prerequisite graph; empty: a graph passed by the caller, else curriculum
+    position'
+  match:
+    verdict: n/a
+    reason: a file path
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on PREREQ_GATE and pull request #502.'
+- name: PREREQ_STATUSES
+  value:
+  - hard
+  - tested
+  - co-variation only
+  - proposed direction
+  - unknown
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a list of labels'
+  quantity_used: the evidence labels a prerequisite link may carry (set_prereq_graph)
+  match:
+    verdict: n/a
+    reason: a list of labels
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on set_prereq_graph and pull request #502.'
+- name: PREREQ_RHO
+  value: 0.5
+  role: judgement
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source number)
+  quantity_used: 'how fast a prerequisite''s weight falls with each step back in the curriculum: W = PREREQ_RHO^(q-1-j)'
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on PREREQ_GATE and pull request #502. Judgment, no range on record.'
+- name: PREREQ_SOFTMIN_K
+  value: 20.0
+  role: judgement
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source number)
+  quantity_used: how sharply the soft minimum follows the weakest prerequisite (form 2)
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on PREREQ_GATE and pull request #502. Judgment, no range on record.
+    20 is the smallest multiple of 5 at which one of up to four direct prerequisites at zero takes the encoding chance below
+    .40; at 10 one of three leaves .43.'
+- name: PREREQ_P2_MIN
+  value: 0.5
+  role: judgement
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source number)
+  quantity_used: the share of a component's largest prerequisite weight that a link needs to count as a direct prerequisite
+    (form 2)
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on PREREQ_GATE and pull request #502. Judgment, no range on record.'
+- name: GOAL_SHOCK
+  value: 0.0
+  role: structural
+  configs: []
+  source:
+    citation: Fryer, J. W., & Elliot, A. J. (2007). Stability and change in achievement goals. Journal of Educational Psychology,
+      99(4), 700-714. https://doi.org/10.1037/0022-0663.99.4.700
+    doi: 10.1037/0022-0663.99.4.700
+    locator: Table 1 (p. 704), Table 4 (p. 707), Table 7 (p. 709)
+    read_level: NONE
+  quantity_measured: 'reliability-corrected retests of one goal, averaged over ten goals: .854 at 5 weeks, .761 at 10'
+  quantity_used: 'SD of a random weekly change in each goal state; 0: off, no draw'
+  match:
+    verdict: n/a
+    reason: 0 is the off value; the source number is not in use
+  drives: []
+  flags: []
+  range:
+    off_value: 0.0
+    low: 0.3
+    high: 0.4
+    scale: linear
+    kind: analogue
+    basis: 'The weekly SD the retests imply for a stable trait plus a decaying state. Weak: undergraduates, goals named for
+      one exam, and three of the ten goals give no usable value alone. No scale is on record; linear is the registry''s plain
+      reading.'
+    sources:
+    - citation: Fryer, J. W., & Elliot, A. J. (2007). Stability and change in achievement goals. Journal of Educational Psychology,
+        99(4), 700-714. https://doi.org/10.1037/0022-0663.99.4.700
+      doi: 10.1037/0022-0663.99.4.700
+      locator: Table 1 (p. 704), Table 4 (p. 707), Table 7 (p. 709)
+      read_level: PARTIAL
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on GOAL_SHOCK and pull request #607. Not fitted; no band. How much
+    of the source was read is recorded as partial, on the range.'
+- name: GOAL_SHOCK_SHARE
+  value: 0.8
+  role: judgement
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source number)
+  quantity_used: the share of the weekly change's variance common to all subjects
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on GOAL_SHOCK and pull request #607. Judgment, no range on record.
+    Copies the goal trait''s own share, 1 / (1 + GOAL_DOMAIN_SD^2).'
+- name: HELP_DISP_SD
+  value: 0.0
+  role: structural
+  configs: []
+  source:
+    citation: 'Carlson, R., Genin, K., Rau, M. A., & Scheines, R. (2013). Student profiling from tutoring system log data:
+      When do multiple graphical representations matter? In Proceedings of the 6th International Conference on Educational
+      Data Mining (pp. 12-19). Carnegie Mellon University. https://doi.org/10.1184/r1/6492731'
+    doi: 10.1184/r1/6492731
+    locator: Table 1 (290 pupils in grades 4-5, hints per problem)
+    read_level: FULL
+  quantity_measured: 'spread between learners in help used: 1.75 (Carlson et al. 2013, less the spread of errors) and .8 (Huet
+    et al. 2011), both derived from the printed tables'
+  quantity_used: 'SD between learners of the log chance of asking for help; 0: off'
+  match:
+    verdict: n/a
+    reason: 0 is the off value; the source numbers are not in use
+  drives: []
+  flags: []
+  range:
+    off_value: 0.0
+    low: 0.8
+    high: 1.75
+    scale: linear
+    kind: analogue
+    basis: The two sizes derived from published tables. Both include counting noise, and neither paper shows that the spread
+      is stable. No scale is on record; linear is the registry's plain reading.
+    sources:
+    - citation: 'Carlson, R., Genin, K., Rau, M. A., & Scheines, R. (2013). Student profiling from tutoring system log data:
+        When do multiple graphical representations matter? In Proceedings of the 6th International Conference on Educational
+        Data Mining (pp. 12-19). Carnegie Mellon University. https://doi.org/10.1184/r1/6492731'
+      doi: 10.1184/r1/6492731
+      locator: Table 1 (290 pupils in grades 4-5, hints per problem)
+      read_level: FULL
+    - citation: Huet, N., Escribe, C., Dupeyrat, C., & Sakdavong, J.-C. (2011). The influence of achievement goals and perceptions
+        of online help on its actual use in an interactive learning environment. Computers in Human Behavior, 27(1), 413-420.
+        https://doi.org/10.1016/j.chb.2010.09.003
+      doi: 10.1016/j.chb.2010.09.003
+      locator: Table 2 (49 undergraduates, need not taken out)
+      read_level: FULL
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on HELP_DISP_SD and pull request #608. Not fitted; no band.'
+- name: COPY
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a switch'
+  quantity_used: '1: a practice attempt made without help may be copied from a person or the web; 0: off, byte-identical'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on COPY and pull request #620.'
+- name: COPY_SCHOOL
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a switch'
+  quantity_used: 'the school level COPY reads, set by the user and never from age: 0 a university class, 1 high school'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on COPY and pull request #620.'
+- name: COPY_BASE
+  value: -2.25
+  role: sourced
+  configs: []
+  source:
+    citation: Palazzo, D. J., Lee, Y.-J., Warnakulasooriya, R., & Pritchard, D. E. (2010). Patterns, correlates, and reduction
+      of homework copying. Physical Review Special Topics - Physics Education Research, 6(1), 010104. https://doi.org/10.1103/PhysRevSTPER.6.010104
+    doi: 10.1103/PhysRevSTPER.6.010104
+    locator: p. 3
+    read_level: FULL
+  quantity_measured: copying of graded online homework, inferred from very fast answers (undergraduates)
+  quantity_used: logit chance that a middling learner copies a piece of graded homework
+  match:
+    verdict: partial
+    reason: undergraduates' homework used for any learner the switch is turned on for; copying is inferred, not seen
+  drives: []
+  flags:
+  - off-population
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on COPY and pull request #620. No range is on record. Not fitted;
+    no band.'
+- name: COPY_DISP_SD
+  value: 1.72
+  role: sourced
+  configs: []
+  source:
+    citation: Palazzo, D. J., Lee, Y.-J., Warnakulasooriya, R., & Pritchard, D. E. (2010). Patterns, correlates, and reduction
+      of homework copying. Physical Review Special Topics - Physics Education Research, 6(1), 010104. https://doi.org/10.1103/PhysRevSTPER.6.010104
+    doi: 10.1103/PhysRevSTPER.6.010104
+    locator: p. 3
+    read_level: FULL
+  quantity_measured: the spread between students in copied homework, inferred from very fast answers (undergraduates)
+  quantity_used: SD between learners of the logit chance of copying
+  match:
+    verdict: partial
+    reason: undergraduates' homework used for any learner the switch is turned on for; copying is inferred, not seen
+  drives: []
+  flags:
+  - off-population
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on COPY and pull request #620. No range is on record. Not fitted;
+    no band.'
+- name: COPY_HS
+  value: 0.8
+  role: judgement
+  configs: []
+  source:
+    citation: Jensen et al. (2002)
+    doi: 10.1006/ceps.2001.1088
+    locator: p. 222 and Table 4 (one past year for both groups)
+    read_level: NONE
+  quantity_measured: students' reports of copying in high school and in university
+  quantity_used: logits that high school adds to the chance of copying
+  match:
+    verdict: partial
+    reason: a value chosen inside a labelled range; the sources give no single size
+  drives: []
+  flags:
+  - magnitude-unsourced
+  range:
+    low: -0.4
+    high: 2.3
+    scale: linear
+    kind: analogue
+    basis: Bottom from Christensen Hughes & McCabe 2006, top from Jensen et al. 2002; .8 lies between what the two give if
+      high school has twice the pieces of work (.3 to .6, and 1.3 to 1.6). Self-reports, US and Canada only. No scale is on
+      record; linear is the registry's plain reading.
+    sources:
+    - citation: Christensen Hughes & McCabe (2006)
+      doi: NONE
+      locator: Table 4 (coursework)
+      read_level: NONE
+    - citation: Jensen et al. (2002)
+      doi: 10.1006/ceps.2001.1088
+      locator: p. 222 and Table 4 (one past year for both groups)
+      read_level: NONE
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on COPY and pull request #620 and #622. Not fitted; no band.'
+- name: COPY_QUIZ
+  value: -0.3
+  role: judgement
+  configs: []
+  source:
+    citation: Stiles et al. (2017)
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: students' reports of cheating on quizzes and homework
+  quantity_used: logits that a quiz adds to the chance of copying, against homework
+  match:
+    verdict: partial
+    reason: a value chosen inside a labelled range; the sources give no single size
+  drives: []
+  flags:
+  - magnitude-unsourced
+  range:
+    low: -0.7
+    high: 0
+    scale: linear
+    kind: analogue
+    basis: A labelled range from self-reports. No scale is on record; linear is the registry's plain reading.
+    sources:
+    - citation: Stiles et al. (2017)
+      doi: NONE
+      locator: NONE
+      read_level: NONE
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on COPY and pull request #620. Not fitted; no band. The repository
+    holds no DOI or page for this source.'
+- name: COPY_EXAM
+  value: -1.1
+  role: judgement
+  configs: []
+  source:
+    citation: Finelli et al. (2007)
+    doi: NONE
+    locator: p. 8
+    read_level: NONE
+  quantity_measured: students' reports of cheating on tests and assignments, relative to how often they took them
+  quantity_used: logits that an exam adds to the chance of copying, against homework
+  match:
+    verdict: partial
+    reason: a value chosen inside a labelled range; the sources give no single size
+  drives: []
+  flags:
+  - magnitude-unsourced
+  range:
+    low: -2.3
+    high: 0
+    scale: linear
+    kind: analogue
+    basis: A labelled range from self-reports. No scale is on record; linear is the registry's plain reading.
+    sources:
+    - citation: Finelli et al. (2007)
+      doi: NONE
+      locator: p. 8
+      read_level: NONE
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on COPY and pull request #620. Not fitted; no band. The repository
+    holds no DOI for this source.'
+- name: COPY_RIGHT
+  value: 0.95
+  role: judgement
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source number)
+  quantity_used: the chance that a copied answer is right
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  range:
+    low: 0.8
+    high: 1
+    scale: linear
+    kind: judgement
+    basis: Judgement, as recorded with the switch. No scale is on record; linear is the registry's plain reading.
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on COPY and pull request #620. Not fitted; no band.'
+- name: COPY_LEARN
+  value: 0.0
+  role: judgement
+  configs: []
+  source:
+    citation: Rittle-Johnson & Kmicikewycz (2008)
+    doi: 10.1016/j.jecp.2008.03.001
+    locator: Fig. 1, p. 79 (read off the figure)
+    read_level: NONE
+  quantity_measured: 'what third graders gained per problem by reading a multiplication answer, as a share of working it out:
+    .33 to .56'
+  quantity_used: the share of an ordinary attempt's gain that a copied answer teaches
+  match:
+    verdict: partial
+    reason: the value 0 is judgement; the source gives an upper bound, since the children were told to read each answer and
+      then checked it
+  drives: []
+  flags:
+  - magnitude-unsourced
+  range:
+    low: 0
+    high: 0.6
+    scale: linear
+    kind: analogue
+    basis: 0 is copying that teaches nothing; the top is the most that third graders gained by reading an answer, read off
+      a figure. No scale is on record; linear is the registry's plain reading.
+    sources:
+    - citation: Rittle-Johnson & Kmicikewycz (2008)
+      doi: 10.1016/j.jecp.2008.03.001
+      locator: Fig. 1, p. 79 (read off the figure)
+      read_level: NONE
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on COPY and pull request #620 and #622. Not fitted; no band.'
+- name: WHO_KNOWS
+  value: 0.0
+  role: structural
+  configs: []
+  source:
+    citation: Kilday & Ryan (2023). Journal of Early Adolescence, 43(6), 746-783
+    doi: 10.1177/02724316221124784
+    locator: p. 762; Table 1 (164 of 809 pairs)
+    read_level: NONE
+  quantity_measured: 'pupils who named a helper and named a classmate who was not a friend: about 20% (grades 5-6, one named
+    helper each)'
+  quantity_used: 'the share of peer requests that go to a classmate who is not on the asker''s friend list; 0: off, byte-identical'
+  match:
+    verdict: n/a
+    reason: 0 is the off value; the source number is not in use
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on WHO_KNOWS and pull request #596. The source gives about .20 with
+    the switch on. No range is on record. Not fitted; no band.'
+- name: WHO_FORM
+  value: tie
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a choice of form'
+  quantity_used: 'how requests to such classmates are spread: "tie", a share of learners take every request to one classmate;
+    "ask", each request goes to one with that chance'
+  match:
+    verdict: n/a
+    reason: a choice of form; the source names one helper per pupil, which does not say how requests spread
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on WHO_KNOWS and pull request #596.'
+- name: WHO_REP
+  value: 1.07
+  role: sourced
+  configs: []
+  source:
+    citation: Kilday & Ryan (2023). Journal of Early Adolescence, 43(6), 746-783
+    doi: 10.1177/02724316221124784
+    locator: p. 764
+    read_level: NONE
+  quantity_measured: 'mean academic reputation of helpers who were not friends: 1.07 class SDs above the mean (grades 5-6)'
+  quantity_used: 'the weight on standing in the class when the one classmate is drawn: exp(WHO_REP z)'
+  match:
+    verdict: partial
+    reason: a mean standing used as a selection weight
+  drives: []
+  flags:
+  - derived-translation
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on WHO_KNOWS and pull request #596. No range is on record. Not fitted;
+    no band.'
+- name: HELP_DAY
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a switch'
+  quantity_used: '1: helplessness is cleared at the end of the school day it arises in; 0: it decays by HELP_DECAY a school
+    day'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on HELP_DAY and pull request #504. The form follows Diener & Dweck
+    1978 (doi 10.1037/0022-3514.36.5.451, pp. 453-457), who observe the deterioration within one session and report nothing
+    across days or topics.'
+- name: QUIT_SUCC
+  value: 0.0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source number)
+  quantity_used: 'the chance that a correct answer ends the sitting for the day; 0: off, a stop follows only an error'
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on QUIT_SUCC and pull request #625. No source gives a size, and
+    no range is on record. Logs show how often sittings end after a correct answer, but not whether the learner quit or had
+    finished, so a logged rate is an upper edge and never a size.'
+- name: FEEDBACK_TYPES
+  value:
+  - none
+  - kr
+  - correct_answer
+  - elaborated
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a list of labels'
+  quantity_used: the kinds of feedback an attempt can be given (attempt, feedback=)
+  match:
+    verdict: n/a
+    reason: a list of labels
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: Registered 23 Dec 2026 from world.py's comment on FEEDBACK_TYPES. What each label does follows Pashler et al. 2005
+    (doi 10.1037/0278-7393.31.1.3) and Butler, Godbole & Marsh 2013 (doi 10.1037/a0031026), as that comment states.
+- name: MIS_RISE
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none: a switch'
+  quantity_used: '1: a wrong idea needs some knowledge before it can pull; 0: off, byte-identical'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on MIS_RISE and pull request #609.'
+- name: MIS_RISE_R0
+  value: 0.274
+  role: judgement
+  configs: []
+  source:
+    citation: Sadler (1998). Journal of Research in Science Teaching, 35(3), 265-296
+    doi: 10.1002/(SICI)1098-2736(199803)35:3<265::AID-TEA3>3.0.CO;2-P
+    locator: Fig. 1 (p. 274), Fig. 2 (p. 276); curve heights read off by eye; limits on p. 288
+    read_level: NONE
+  quantity_measured: 'share choosing the leading wrong option, by ability: Item 1 about .27 rising to .41, Item 17 about .30
+    rising to .55'
+  quantity_used: the multiplier on a wrong idea's pull for a learner with no knowledge of the component
+  match:
+    verdict: partial
+    reason: a value inside a labelled range; the source is older students on two astronomy items, compared at one time
+  drives: []
+  flags:
+  - off-age
+  range:
+    low: 0
+    high: 0.67
+    scale: linear
+    kind: analogue
+    basis: 'A labelled range, not a size, from the two curves (pull request #609). No scale is on record; linear is the registry''s
+      plain reading.'
+    sources:
+    - citation: Sadler (1998). Journal of Research in Science Teaching, 35(3), 265-296
+      doi: 10.1002/(SICI)1098-2736(199803)35:3<265::AID-TEA3>3.0.CO;2-P
+      locator: Fig. 1 (p. 274), Fig. 2 (p. 276); curve heights read off by eye; limits on p. 288
+      read_level: PARTIAL
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on MIS_RISE and pull request #609. Not fitted; no band. How much
+    of the source was read is recorded as partial, on the range.'
+- name: MIS_RISE_AT
+  value: 0.3
+  role: judgement
+  configs: []
+  source:
+    citation: Sadler (1998). Journal of Research in Science Teaching, 35(3), 265-296
+    doi: 10.1002/(SICI)1098-2736(199803)35:3<265::AID-TEA3>3.0.CO;2-P
+    locator: Fig. 1 (p. 274), Fig. 2 (p. 276); curve heights read off by eye; limits on p. 288
+    read_level: NONE
+  quantity_measured: 'ability at which the leading wrong option is chosen most: -0.4 (Item 1), -0.1 (Item 17)'
+  quantity_used: the share of limit from which a wrong idea pulls in full
+  match:
+    verdict: partial
+    reason: a value inside a labelled range; the source is older students on two astronomy items, compared at one time
+  drives: []
+  flags:
+  - off-age
+  range:
+    low: 0.1
+    high: 0.6
+    scale: linear
+    kind: analogue
+    basis: 'A labelled range, not a size, from the two curves (pull request #609). No scale is on record; linear is the registry''s
+      plain reading.'
+    sources:
+    - citation: Sadler (1998). Journal of Research in Science Teaching, 35(3), 265-296
+      doi: 10.1002/(SICI)1098-2736(199803)35:3<265::AID-TEA3>3.0.CO;2-P
+      locator: Fig. 1 (p. 274), Fig. 2 (p. 276); curve heights read off by eye; limits on p. 288
+      read_level: PARTIAL
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on MIS_RISE and pull request #609. Not fitted; no band. How much
+    of the source was read is recorded as partial, on the range.'
+- name: G9_M1_FB
+  value: 0.0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (no source number)
+  quantity_used: 'the stability multiplier of a failed retrieval followed by the answer; 0: off, the release''s study-sized
+    increment'
+  match:
+    verdict: n/a
+    reason: no source number to compare
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on G9_M1_FB and pull request #506. A rival form. No range is on
+    record; G9_M1_FB equal to G9_M1_M makes the gain the size of a success''s. Not fitted; no band.'
