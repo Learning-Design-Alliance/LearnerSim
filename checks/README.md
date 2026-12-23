@@ -55,34 +55,46 @@ it unchanged.
 
 ## Tests CI does not run
 
-CI's `unit-tests` job runs the quick tests that no other job ran, about two minutes together. These are left out. The
-times are one run each on one core (four-core container, up to four tests at once), so read them as rough.
+CI's `unit-tests` job runs the quick tests that no other job ran, about two minutes together. The slow ones run once a week on
+`dev` instead (`.github/workflows/weekly.yml`, one job per test; also by hand, from the Actions page, and on a pull
+request that changes that file). GitHub starts scheduled and hand-started runs only from the default branch's copy of a
+workflow, so both begin with the first release that holds the file. The times are one run
+each: on GitHub's machine, and on one core of a four-core container with other work beside it.
 
-| test | time | result | why it is left out |
-|---|---|---|---|
-| `model/evaluator/test_workarounds.py` | 34 s | passes | over the two-minute budget |
-| `checks/test_readouts.py` | 34 s | passes | over the budget |
-| `formal/supports/tests/test_open_proofs_cl.py` | 44 s | passes | over the budget |
-| `checks/test_proxy_block.py` | 1 min | passes | over the budget |
-| `checks/test_prac_sel.py` | 1 min | passes | over the budget |
-| `checks/test_practice_switches.py` | 2 min | passes | slow |
-| `checks/test_g9_cons.py` | 2 min | passes | slow |
-| `checks/test_ps_rel.py` | 2 min | passes | slow |
-| `checks/test_quit_log.py` | 2 min | passes | slow |
-| `formal/supports/tests/test_fingerprints6.py` | 3 min | passes | slow |
-| `formal/supports/tests/test_open_proofs_signs.py` | 3 min | passes | slow |
-| `checks/test_n1_low_mean.py` | 5 min | passes | slow |
-| `checks/test_precision_subrun.py` | 5 min | passes | slow |
-| `model/test_switches.py` | 8 min | passes | slow |
-| `checks/test_design_contrast.py` | 11 min | passes | slow |
-| `formal/supports/tests/test_fingerprints5.py` | 12 min | passes | slow |
-| `model/test_clean_switches.py` | 15 min | passes | slow |
-| `checks/test_grading_item_fit.py` | over 25 min | not finished | slow; stopped at 25 minutes |
-| `model/diag/chunk1104_test.py` | about 35 min | not run | a study's run script, not a test |
-| six tests of `model/checks.py` (`SLOW=1`) | not timed | not run | slow. The other tests run in CI through `checks/test_model_checks.py`, which names seven that cannot run here: five need the private held-out bands (D0068), two a file of the earlier history |
-| `model/lab/test_clone_lab.py` | 9 s | fails | freezes a commit older than this repository's history |
-| `model/emulator/test_ensemble_switches.py` | 3 min | fails | its `disc_spacing_only` arm sets `DISC_G`, which the release base no longer reads (`IL_D1`, D0063) |
-| `checks/test_statistic_fix_keys.py` | 1 s | cannot finish | needs the private held-out bands (D0068) |
+### Run weekly
+
+| test | on GitHub, setup included | in a busy container |
+|---|---|---|
+| `model/evaluator/test_workarounds.py` | 38 s | 34 s |
+| `checks/test_readouts.py` | 35 s | 34 s |
+| `formal/supports/tests/test_open_proofs_cl.py` | 41 s | 44 s |
+| `checks/test_proxy_block.py` | 28 s | 1 min |
+| `checks/test_prac_sel.py` | 23 s | 1 min |
+| `checks/test_practice_switches.py` | 34 s | 2 min |
+| `checks/test_g9_cons.py` | 42 s | 2 min |
+| `checks/test_ps_rel.py` | 31 s | 2 min |
+| `checks/test_quit_log.py` | 34 s | 2 min |
+| `formal/supports/tests/test_fingerprints6.py` | 1 min | 3 min |
+| `formal/supports/tests/test_open_proofs_signs.py` | 1 min | 3 min |
+| `checks/test_n1_low_mean.py` | 1 min | 5 min |
+| `checks/test_precision_subrun.py` | 42 s | 5 min |
+| `model/test_switches.py` | 57 s | 8 min |
+| `checks/test_design_contrast.py` | 2 min | 11 min |
+| `formal/supports/tests/test_fingerprints5.py` | 4 min | 12 min |
+| `model/test_clean_switches.py` | 3 min | 15 min |
+| `model/emulator/test_ensemble_switches.py` | 1 min | 5 min |
+| `checks/test_grading_item_fit.py` | 8 min | over 25 min before the faster fit |
+| `FragC4E.test_c1_c2_mutants` in `model/checks.py` (`SLOW=1`) | 59 s | 3 min |
+
+### Not run anywhere
+
+| test | why |
+|---|---|
+| `model/diag/chunk1104_test.py` | a study's run script, not a test (about 35 min) |
+| `Obs2PL.test_off_reproduces_base_arm` and the four `Regressions` tests of `model/checks.py` (`SLOW=1`) | each compares with a stored output of the earlier history that is not in this repository |
+| seven named in `checks/test_model_checks.py` | five need the private held-out bands (D0068), two a file of the earlier history; CI runs every other test of `model/checks.py` |
+| `model/lab/test_clone_lab.py` | fails: it freezes a commit older than this repository's history |
+| `checks/test_statistic_fix_keys.py` | needs the private held-out bands (D0068) |
 
 ## The equivalence record
 
