@@ -1,0 +1,38 @@
+# Creates the GitHub release for a version tag, so the repository's front page always names the newest version. It runs
+# when a tag such as v1.2.1 is pushed; "Run workflow" does the same for a tag that already exists. The text comes from
+# that version's CHANGELOG.md entry (tools/release_notes.py). A version that already has a release is left alone.
+name: release
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "An existing version tag, such as v1.2.0"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+        with:
+          fetch-depth: 0
+      - name: Create the release
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::$TAG is not a version tag"; exit 1; }
+          git rev-parse -q --verify "refs/tags/$TAG" >/dev/null || { echo "::error::no tag $TAG"; exit 1; }
+          git merge-base --is-ancestor "$TAG^{commit}" origin/main || { echo "::error::$TAG is not on main"; exit 1; }
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG already has a release"; exit 0; fi
+          python3 tools/release_notes.py "$TAG" > "$RUNNER_TEMP/notes.md"
+          newest=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' --sort=-v:refname | head -1)
+          latest=false; if [ "$TAG" = "$newest" ]; then latest=true; fi
+          gh release create "$TAG" --verify-tag --title "LearnerSim ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md" --latest="$latest"
