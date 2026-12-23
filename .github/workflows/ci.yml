@@ -88,6 +88,8 @@ jobs:
       - name: Every constant in world.py is registered at its value (model/constants_registry.py)
         working-directory: model
         run: python3 constants_registry.py --check
+      - name: The evidence claims and principles pass their checker, and planted faults fail it (checks/test_ontology.py, #624)
+        run: python3 checks/test_ontology.py
       - name: The graph analysis runs on the public registry, held-out targets' sealed harnesses skipped (model/graph_analysis.py)
         working-directory: model
         run: python3 graph_analysis.py > /dev/null
