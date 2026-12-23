@@ -34,8 +34,8 @@ while `STATE_SD` is .3.
 - *In the fast world.* See "What moved" below.
 - No held-out statistic was used to choose a value or to accept one.
 
-**What moved.** A second check at full size read all 61 fitted statistics that carry a band, not only the
-scored ones, on four spent seeds (0 to 3), by a rule fixed before it ran. 40 are inside their bands before and after. **Four are
+**What moved.** A second check at full size read all 60 fitted statistics that carry a band, not only the
+scored ones, on four spent seeds (0 to 3), by a rule fixed before it ran. 39 are inside their bands before and after. **Four are
 worse with the six moved together:**
 
 | statistic | band | before | after | paired SE |
