@@ -1328,6 +1328,8 @@ def copied_gain():
     return float((w.theta - th0)[c, 0].sum())
 
 
+D("LOW_STOP", +1, lambda: float((W.low_stakes_effort(world()) > 0).mean()), lo=.05, hi=.6)
+D("LOW_EASE", +1, lambda: float(W.low_stakes_effort(world()).mean()), on={"LOW_STOP": 0.0}, lo=.1, hi=1.0)
 D("COPY_LEARN", +1, copied_gain, on={"COPY": 1, "COPY_BASE": 2.0}, lo=.1, hi=.6)
 
 # ------------------------------------------------------------------------------------------------ explaining results
