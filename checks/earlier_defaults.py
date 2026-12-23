@@ -39,3 +39,10 @@ def set_before_d0085(M) -> None:
     for k, v in BEFORE_D0085.items():
         assert hasattr(M, k), k
         setattr(M, k, v)
+
+
+def take_d0085(pre, now) -> None:
+    """The other way round: give a pre-switch module today's six values, where its test compares at today's defaults."""
+    for k in BEFORE_D0085:
+        assert hasattr(pre, k), k
+        setattr(pre, k, getattr(now, k))
