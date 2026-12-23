@@ -82,7 +82,7 @@
   computer code; the last four are about testing the idea against evidence.</p>
 <div class="note"><p>This is a record, not a scoreboard. A process model low on the ladder is not wrong; it has simply not
   been checked as far yet. The ladder says how much weight a result can bear.</p></div>
-<ol class="levels"><li><b>1.</b> <strong>Stated with a source</strong> <span class="muted small">(version 1 calls it stated)</span><br>The rule is written as an equation, and every part of it names published research.</li><li><b>2.</b> <strong>Rivals named</strong> <span class="muted small">(version 1 calls it specified)</span><br>Its rival explanations, the simplest alternative, the result that would show it wrong, and the conditions its evidence covers are written down, and two independent reviews have been answered.</li><li><b>3.</b> <strong>Code checked</strong> <span class="muted small">(version 1 calls it verified)</span><br>It runs behind an on-off switch, switching it off changes nothing else, and cases worked out by hand show the code does what the equation says.</li><li><b>4.</b> <strong>Settings fitted by a stated rule</strong> <span class="muted small">(version 1 calls it calibrated)</span><br>Its settings were fitted by a rule written before looking, and it matches the findings it is judged on without pushing any other finding out of range.</li><li><b>5.</b> <strong>Told apart from its rivals</strong> <span class="muted small">(version 1 calls it discriminated)</span><br>A pattern only it produces, or a test on public data, separates it from its rival explanations.</li><li><b>6.</b> <strong>Passed a test on new data</strong> <span class="muted small">(version 1 calls it tested)</span><br>A prediction registered in advance passed on fresh simulations or on a public dataset it never saw.</li><li><b>7.</b> <strong>Passed again on a second dataset</strong> <span class="muted small">(version 1 calls it robust)</span><br>The same test passed on a second dataset.</li></ol>
+<ol class="levels"><li><b>1.</b> <strong>Stated with a source</strong> <span class="muted small">(the repository calls it stated)</span><br>The rule is written as an equation, and every part of it names published research.</li><li><b>2.</b> <strong>Rivals named</strong> <span class="muted small">(the repository calls it specified)</span><br>Its rival explanations, the simplest alternative, the result that would show it wrong, and the conditions its evidence covers are written down, and two independent reviews have been answered.</li><li><b>3.</b> <strong>Code checked</strong> <span class="muted small">(the repository calls it verified)</span><br>It runs behind an on-off switch, switching it off changes nothing else, and cases worked out by hand show the code does what the equation says.</li><li><b>4.</b> <strong>Settings fitted by a stated rule</strong> <span class="muted small">(the repository calls it calibrated)</span><br>Its settings were fitted by a rule written before looking, and it matches the findings it is judged on without pushing any other finding out of range.</li><li><b>5.</b> <strong>Told apart from its rivals</strong> <span class="muted small">(the repository calls it discriminated)</span><br>A pattern only it produces, or a test on public data, separates it from its rival explanations.</li><li><b>6.</b> <strong>Passed a test on new data</strong> <span class="muted small">(the repository calls it tested)</span><br>A prediction registered in advance passed on fresh simulations or on a public dataset it never saw.</li><li><b>7.</b> <strong>Passed again on a second dataset</strong> <span class="muted small">(the repository calls it robust)</span><br>The same test passed on a second dataset.</li></ol>
 <div class="tablewrap" tabindex="0"><table><thead><tr><th scope="col">Level</th><th scope="col" class="num">1.2.0</th><th scope="col" class="num">Now</th></tr></thead><tbody><tr><td>0. Not yet stated</td><td class="num">0</td><td class="num">0</td></tr><tr><td>1. Stated with a source</td><td class="num">4</td><td class="num">6</td></tr><tr><td>2. Rivals named</td><td class="num">17</td><td class="num">17</td></tr><tr><td>3. Code checked</td><td class="num">8</td><td class="num">8</td></tr><tr><td>4. Settings fitted by a stated rule</td><td class="num">0</td><td class="num">0</td></tr><tr><td>5. Told apart from its rivals</td><td class="num">0</td><td class="num">0</td></tr><tr><td>6. Passed a test on new data</td><td class="num">0</td><td class="num">0</td></tr><tr><td>7. Passed again on a second dataset</td><td class="num">0</td><td class="num">0</td></tr></tbody></table></div>
 <p class="plain">No process model has changed level since 1.2.0. Most of the model is carefully written down, and some of its code has been checked, but
   none of its parts has yet been fitted or tested on its own. For most process models the next step needs no new data,
@@ -97,11 +97,11 @@
 </div></details>
 <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The rungs as the registry
   records them</summary><div class="inner">
-<p>Version 1 calls the levels rungs: C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, C5 tested,
+<p>The repository calls the levels rungs: C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, C5 tested,
   C6 robust, with "none" below C0. The registry's checker refuses a rung for which no evidence is recorded, for that
   rung or any below it; it does not check an entry's fields against the rung's definition. A rung judged against a
   target whose band is not yet settled is recorded as provisional. The 1.2.0 column is the registry as released
-  with version 1.2.0, for version 1's 29 process models; the "now"
+  with version 1.2.0, for that version's 29 process models; the "now"
   column is read from <code>model/mechanisms.yaml</code> when this page is built, at the integrated level (each
   process model as it runs inside the simulator).</p>
 </div></details>
@@ -283,7 +283,7 @@
   <p><span class="lvl">Level 2 of 7: Rivals named.</span> <span class="muted small">Rival explanations recorded: 5.</span> <span class="muted small">At 1.2.0: level 2; rival explanations recorded then: 5.</span></p>
   <p><span class="muted">To move up:</span> Code checked, inside the simulator: no target reads the estimate there. (Outside the simulator, the estimator has been tested on real tutor logs.)</p>
 </div></section><section aria-labelledby="st-off-by-default"><h3 id="st-off-by-default" style="margin-top:32px">Off by default</h3>
-<p class="small muted">In the registry beside version 1's 29, as switches that are off unless a study turns them on; they have no entry on the theory page yet.</p><div class="status-pm" id="s-carry-over">
+<p class="small muted">In the registry beside version 1.2.0's 29, as switches that are off unless a study turns them on; they have no entry on the theory page yet.</p><div class="status-pm" id="s-carry-over">
   <h3>Carry-over of learning conditions</h3>
   <div class="ladder" aria-hidden="true"><span class="on here"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
   <p><span class="lvl">Level 1 of 7: Stated with a source.</span> <span class="muted small">Rival explanations recorded: 2.</span></p>
@@ -527,13 +527,13 @@
     told apart from its rival explanations inside the simulator. About half of the model's <a class="term" href="glossary.html#setting">settings</a> rest
     on the modelers' judgment rather than on measurement.</li>
   <li><strong>Fix the memory account</strong>, so the model reproduces how much spacing and interleaving help.</li>
-  <li><strong>Grow beyond the first slice.</strong> Version 1 covers school mathematics at ages 8 to 11, and even there
+  <li><strong>Grow beyond the first slice.</strong> This version covers school mathematics at ages 8 to 11, and even there
     most of its evidence comes from studies of other ages; its estimator's test flights used one subject from one
     tutoring program. Later versions are to add other ages, from adolescents to adults and professionals, other disciplines,
     and other settings, such as workplaces, self-study, online courses and tutoring, each tested on its own
     evidence.</li>
   <li><strong>Close the loop.</strong> The model's estimate of what a learner knows does not yet choose what they are
-    offered next, and the design of instruction and the learning context (in version 1, classes, teachers and
+    offered next, and the design of instruction and the learning context (in this version, classes, teachers and
     schools) have no process model of their own.</li>
 </ul>
 <p class="plain">Each of these is broken into tasks anyone can take on: see <a href="#issues">open tasks</a> and

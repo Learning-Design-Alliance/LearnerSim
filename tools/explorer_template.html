@@ -503,13 +503,13 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   <div class="filters">
     <label for="tq">Search<input type="search" id="tq" placeholder="what it says, key, pattern, source"></label>
     <label for="trole">Role<select id="trole"><option value="">all</option><option>tuned</option><option>held-out</option><option>diagnostic</option></select></label>
-    <label for="tv1">V1 result<select id="tv1"><option value="">all</option><option value="IN">in band</option><option value="OUT">out of band</option><option value="not read">not read</option></select></label>
+    <label for="tv1">1.0.0 result<select id="tv1"><option value="">all</option><option value="IN">in band</option><option value="OUT">out of band</option><option value="not read">not read</option></select></label>
     <label for="tmech">Process model<select id="tmech"><option value="">all</option></select></label>
     <label for="twiki">Wiki page<select id="twiki"><option value="">all</option><option value="y">linked</option><option value="n">no wiki page yet</option></select></label>
     <span class="n" id="tn"></span>
   </div>
-  <div class="card tscroll"><table id="ttable"><thead><tr><th scope="col">Target</th><th scope="col">Role</th><th scope="col">Band and V1 value</th><th scope="col">V1 result</th><th scope="col">Source</th><th scope="col">Read on by</th><th scope="col">Open issues</th><th scope="col"><span class="visually-hidden">Details</span></th></tr></thead><tbody></tbody></table></div>
-  <p class="note">V1 result: a held-out target's read on the final base (<a id="lnk-heldout">heldout-v4.json</a>); a tuned
+  <div class="card tscroll"><table id="ttable"><thead><tr><th scope="col">Target</th><th scope="col">Role</th><th scope="col">Band and 1.0.0 value</th><th scope="col">1.0.0 result</th><th scope="col">Source</th><th scope="col">Read on by</th><th scope="col">Open issues</th><th scope="col"><span class="visually-hidden">Details</span></th></tr></thead><tbody></tbody></table></div>
+  <p class="note">1.0.0 result: what version 1.0.0 found, on the base used before version 1.2.0. It is a held-out target's read on the final base (<a id="lnk-heldout">heldout-v4.json</a>); a tuned
     target's value on the final base in stage C of the final calibration (<a id="lnk-stagec">stage-c.md</a>), compared with
     the band printed there. Diagnostic targets, and any target neither file reads, show "not read".</p>
 </section>
@@ -786,12 +786,12 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
     mn -= span * 0.25; mx += span * 0.25;
     var W = 130, X = function (x) { return x === -Infinity ? 0 : x === Infinity ? W : (x - mn) / (mx - mn) * W; };
     var s = '<svg class="bandg" width="' + W + '" height="26" viewBox="0 -2 ' + W + ' 28" role="img" aria-label="band ' + fmt(lo) + ' to ' + fmt(hi) +
-      (isFinite(val) ? ', V1 value ' + fmt(val) + (t.v1.verdict === "IN" ? ", in band" : ", out of band") : '') + '"><line class="ax" x1="0" y1="9" x2="' + W + '" y2="9"/>' +
+      (isFinite(val) ? ', 1.0.0 value ' + fmt(val) + (t.v1.verdict === "IN" ? ", in band" : ", out of band") : '') + '"><line class="ax" x1="0" y1="9" x2="' + W + '" y2="9"/>' +
       '<rect class="bd" x="' + X(lo).toFixed(1) + '" y="4" width="' + Math.max(1.5, X(hi) - X(lo)).toFixed(1) + '" height="10" rx="2"/>';
     if (isFinite(val)) s += t.v1.verdict === "IN" ? '<circle class="pt-in" cx="' + X(val).toFixed(1) + '" cy="9" r="4.2" stroke="var(--surface)" stroke-width="1.5"/>'
       : '<rect class="pt-out" x="' + (X(val) - 3.6).toFixed(1) + '" y="5.4" width="7.2" height="7.2" transform="rotate(45 ' + X(val).toFixed(1) + ' 9)" stroke="var(--surface)" stroke-width="1.5"/>';
     s += '<text x="0" y="25">' + esc(fmt(lo)) + '</text><text x="' + W + '" y="25" text-anchor="end">' + esc(fmt(hi)) + '</text></svg>';
-    return s + (isFinite(val) ? '<span class="mono muted" style="font-size:.76rem;white-space:nowrap">V1 ' + esc(fmt(val)) + (t.v1.se != null ? " (SE " + esc(fmt(t.v1.se)) + ")" : "") + '</span>' : '');
+    return s + (isFinite(val) ? '<span class="mono muted" style="font-size:.76rem;white-space:nowrap">1.0.0: ' + esc(fmt(val)) + (t.v1.se != null ? " (SE " + esc(fmt(t.v1.se)) + ")" : "") + '</span>' : '');
   }
   var tbody = document.querySelector("#ttable tbody"), open = {};
   function renderTargets() {
@@ -817,7 +817,7 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
           return '<li data-url="' + esc(i.url) + '" title="Double-click to search GitHub for this issue">' + ext(i.url, i.kind) + '</li>'; }).join("") + '</ul>' : '<span class="muted">none</span>') + '</td>' +
         '<td><button type="button" class="linkish" aria-expanded="' + (open[t.key] ? "true" : "false") + '" aria-controls="' + id + '" data-more="' + esc(t.key) + '">' + (open[t.key] ? "Less" : "More") + '</button></td></tr>';
       if (open[t.key]) r += '<tr class="more" id="' + id + '"><td colspan="8"><dl><dt>Statistic</dt><dd>' + txt(t.statistic) + '</dd><dt>Role basis</dt><dd>' + txt(t.role_basis) +
-        '</dd><dt>V1 basis</dt><dd>' + txt(t.v1.basis) + (t.v1.detail ? " (" + esc(t.v1.detail) + ")" : "") + (t.v1.file ? " " + ext(D.meta.blob + t.v1.file, t.v1.file) : "") +
+        '</dd><dt>1.0.0 basis</dt><dd>' + txt(t.v1.basis) + (t.v1.detail ? " (" + esc(t.v1.detail) + ")" : "") + (t.v1.file ? " " + ext(D.meta.blob + t.v1.file, t.v1.file) : "") +
         '</dd><dt>Source</dt><dd>' + txt(t.citation) + '</dd><dt>Locator</dt><dd>' + txt(t.locator) + '</dd><dt>Age match</dt><dd>' + txt(t.age_status) + '</dd><dt>Type</dt><dd>' + txt(t.type) + '</dd></dl></td></tr>';
       return r; }).join("") || '<tr><td colspan="8" class="empty">No target matches these filters.</td></tr>';
   }
