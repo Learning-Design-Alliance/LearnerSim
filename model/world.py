@@ -310,9 +310,9 @@ L1; patterns registered first):
   priority beats share of limit x schema cue. Conceptual change raises the schema's cue rather than
   only weakening the fragment (Potvin et al. 2015).
 - A teacher who knows the misconception raises the cue weekly in both framings (SC_REF, toward SC_MAX).
-  Correction after a trap error raises it in the error's framing (SC_ERR, SPILL to the other) and
-  weakens the fragment; both scale with confidence before the error, 0.5 + confidence
-  (hypercorrection; Butterfield & Metcalfe 2001).
+  Correction after a trap error raises it in the error's framing (SC_ERR, SPILL to the other; up to
+  SC_MAX, and a cue already above SC_MAX is left alone) and weakens the fragment; both scale with
+  confidence before the error, 0.5 + confidence (hypercorrection; Butterfield & Metcalfe 2001).
 - A refutation lesson (experiments) raises the cue in both framings by RF_SC and weakens the fragment by
   RF_PRIM, beside the ordinary lesson gain.
 
@@ -2445,6 +2445,12 @@ def mis_which(w: World, i, k, frac):
     return np.where(w.mis_v[i, k] < RSP.lure_pick(np.clip(frac, 0, 1)), 1, early)
 
 
+def cue_after(sc: np.ndarray, step: np.ndarray) -> np.ndarray:
+    """The schema's cue after a correction moves it by step: up to SC_MAX and no further. A cue already at or above
+    SC_MAX (a start above it) stays where it is, since a correction never weakens the right idea."""
+    return np.maximum(sc, np.minimum(SC_MAX, sc + step))
+
+
 def correct_error(w: World, i, k, item, conf, L):
     """After a trap error with feedback: the fragment weakens and the schema's cue rises in the error's
     framing, both more after a confident error (v7c)."""
@@ -2454,9 +2460,8 @@ def correct_error(w: World, i, k, item, conf, L):
     pk = w.prim_peak[i, np.maximum(w.prim_of[k], 0), c]
     mis_set(w, i, k, c, np.maximum(MIS_FLOOR * pk, mis_get(w, i, k, c) * (1 - np.minimum(1, MIS_CORRECT * frac * hyper))))
     gain = SC_ERR * hyper * (SC_MAX - w.sc[i, k, c])
-    np.add.at(w.sc, (i, k, c), gain)
-    np.add.at(w.sc, (i, k, 1 - c), SPILL * gain)
-    np.minimum(w.sc, SC_MAX, out=w.sc)
+    w.sc[i, k, c] = cue_after(w.sc[i, k, c], gain)  # these learners' cues only: a learner appears once in a call
+    w.sc[i, k, 1 - c] = cue_after(w.sc[i, k, 1 - c], SPILL * gain)
 
 
 def refutation_lesson(w: World, idx, k: int):

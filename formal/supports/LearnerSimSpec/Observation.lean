@@ -177,7 +177,9 @@ change.) -/
 noncomputable def misAfter (c : C) (mis frac hyper pk : ℝ) : ℝ :=
   max (c.misFloor * pk) (mis * (1 - min 1 (c.misCorrect * frac * hyper)))
 
-/-- `correct_error`'s schema cue: `min(SC_MAX, sc + SC_ERR hyper (SC_MAX - sc))`. -/
+/-- `correct_error`'s schema cue: `min(SC_MAX, sc + SC_ERR hyper (SC_MAX - sc))`, for a cue at or below SC_MAX (`hs` in
+the theorems below), the only case at the defaults. The code leaves a cue above SC_MAX where it is (`cue_after`), which
+this definition does not cover. -/
 noncomputable def scAfter (c : C) (sc hyper : ℝ) : ℝ := min c.scMax (sc + c.scErr * hyper * (c.scMax - sc))
 
 theorem misAfter_le (c : C) {mis frac hyper pk : ℝ} (hm : 0 ≤ mis) (hfl : c.misFloor * pk ≤ mis)
