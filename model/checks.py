@@ -3950,8 +3950,20 @@ def fr_check_gain(M, w):
 
 def fr_check_decay(M, w):
     """decay_to: familiarity forgets above its floor FLOOR_FRAC ROLE_FLOOR_FAM peak (.5 peak) on the hyperbolic curve
-    with FAM_HALF_X (3x) the component's half-life: f' = F + (f - F)(1 + t0/3h)/(1 + t1/3h), F = .5 peak. By hand at
-    h 10, from day 0 to 30 with f .8 and peak .9: .45 + .35 / 2 = .625, where recall's own factor would be 1/4."""
+    with x = FAM_HALF_X times the component's half-life: f' = F + (f - F)(1 + t0/xh)/(1 + t1/xh), F = .5 peak. By hand at
+    h 10, from day 0 to 30 with f .8 and peak .9: at the base's x 1 (D0087) .45 + .35 / 4 = .5375, and at x 3, the base
+    before it, .45 + .35 / 2 = .625. Both are checked: at x 1 alone, code that ignored the constant would pass."""
+    keep = M.FAM_HALF_X
+    try:
+        for x, by_hand in ((1.0, [0.5375, 0.5375, 0.625, 0.45, 0.3 + 0.3 / 1.15]),
+                           (3.0, [0.625, 0.625, 0.7125, 0.45, 0.3 + 0.3 / 1.05])):
+            M.FAM_HALF_X = x
+            fr_check_decay_at(M, w, x, by_hand)
+    finally:
+        M.FAM_HALF_X = keep
+
+
+def fr_check_decay_at(M, w, x, by_hand):
     w = M.branch(w)
     k, n = M.comp(M.MATHS, 3), 6
     i = np.arange(n)
@@ -3963,11 +3975,11 @@ def fr_check_decay(M, w):
     w.decay_cal = 0
     f0, p0 = w.fam.copy(), w.fam_peak.copy()
     M.decay_to(w, 12)
-    M.decay_to(w, 30)  # two steps compose into one: (1 + 12/3h)/(1 + 30/3h) x 1/(1 + 12/3h)
-    hf, F = 3.0 * w.half[i, k], 0.5 * p0[i, k]
+    M.decay_to(w, 30)  # two steps compose into one: (1 + 12/xh)/(1 + 30/xh) x 1/(1 + 12/xh)
+    hf, F = x * w.half[i, k], 0.5 * p0[i, k]
     want = np.where(f0[i, k] > F, F + (f0[i, k] - F) / (1 + 30 / hf), f0[i, k])
     np.testing.assert_allclose(w.fam[i, k], want, rtol=1e-13, atol=0)
-    np.testing.assert_allclose(w.fam[i[:5], k], [0.625, 0.625, 0.7125, 0.45, 0.3 + 0.3 / 1.05], rtol=1e-13, atol=0)
+    np.testing.assert_allclose(w.fam[i[:5], k], by_hand, rtol=1e-13, atol=0)
     assert w.fam[5, k] == 0.3  # below the floor: unchanged
     np.testing.assert_array_equal(w.fam_peak, p0)  # forgetting never moves the peak
     rest = np.ones(w.fam.shape, bool)
@@ -3981,7 +3993,7 @@ class FamiliarityClosedForm(unittest.TestCase):
     c + (1 - c)(q + (1 - q) FAM_REC f (1 - lure)) on MC and q on CR at planted q, f and lure, and answer_kind and
     answer_short wire the learner's familiarity and the item's lure into it (the attempt and test_score lines by a
     code-token match). One attempt with a copied answer (gen 0) raises f by FAM_G (1 - f) and leaves theta; forgetting
-    keeps a floor of .5 x peak and runs on 3x the component's half-life. Each check also runs on mutants of world.py and
+    keeps a floor of .5 x peak and runs on FAM_HALF_X times the component's half-life. Each check also runs on mutants of world.py and
     must fail on the one it targets. No world behaviour is changed."""
 
     @classmethod
@@ -3997,7 +4009,7 @@ class FamiliarityClosedForm(unittest.TestCase):
 
     def test_defaults(self):
         import response as R
-        self.assertEqual((W.FAM_G, W.FAM_REC, W.FAM_HALF_X, W.FLOOR_FRAC, W.ROLE_FLOOR_FAM), (0.15, 0.6, 3.0, 0.5, 1.0))
+        self.assertEqual((W.FAM_G, W.FAM_REC, W.FAM_HALF_X, W.FLOOR_FRAC, W.ROLE_FLOOR_FAM), (0.15, 0.6, 1.0, 0.5, 1.0))
         self.assertEqual((W.RESP_RECOG_KIND, W.RESP_RECOG_SHORT, W.COPY_NO_RETRIEVAL, R.GUESS), (1, 1, 1, {}))
 
     def test_observed_closed_form(self):
@@ -4020,7 +4032,7 @@ class FamiliarityClosedForm(unittest.TestCase):
         W.FAM_G = 0.4
         fr_check_gain(W, self.w)
 
-    def test_floor_and_slower_forgetting(self):
+    def test_floor_and_forgetting(self):
         fr_check_decay(W, self.w)
 
     def test_mutants_caught(self):

@@ -27,3 +27,15 @@ def set_before_d0076(M) -> None:
     for k, v in BEFORE_D0076.items():
         assert hasattr(M, k), k
         setattr(M, k, type(getattr(M, k))(v))
+
+
+# D0087 (23 Dec 2026): FAM_HALF_X 3 -> 1. An identity test whose pre-switch code predates it gives that code today's
+# value, so the two are compared on the release base as it ships and differ only by the switch under test.
+BEFORE_D0087 = {"FAM_HALF_X": 3.0}
+
+
+def take_d0087(pre, now) -> None:
+    """Give a pre-switch module (never the current one) today's FAM_HALF_X. It must hold the value before D0087."""
+    for k, v in BEFORE_D0087.items():
+        assert getattr(pre, k) == v, (k, getattr(pre, k))
+        setattr(pre, k, getattr(now, k))

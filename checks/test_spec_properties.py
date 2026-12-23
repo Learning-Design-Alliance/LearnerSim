@@ -169,20 +169,27 @@ def test_decay_bounds(seed, days, extra):
 
 
 @SET
-@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), extra=st.floats(0.25, 400.0))
-def test_familiarity_decay_law(seed, days, extra):
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), extra=st.floats(0.25, 400.0),
+       x=st.sampled_from((1.0, 3.0)))
+def test_familiarity_decay_law(seed, days, extra, x):
     """Memory.famStep's value: a practised component's familiarity above its floor falls to floor + (fam - floor) x
     (1 + t0 / h) / (1 + t1 / h), t0 and t1 the days since practice before and after the call; the floor is the share
     FLOOR_FRAC x ROLE_FLOOR_FAM (at most 1) of its running maximum and h is FAM_HALF_X times the component's half-life.
     A component never practised, or at its floor, keeps its familiarity. The bounds above pass a wrong half-life or
-    floor; this does not."""
+    floor; this does not. FAM_HALF_X is drawn at the base's 1 and at 3 (D0087): at 1 alone the law cannot see code that
+    ignores the constant."""
     w0 = world_after(seed, days)
     w = copy.deepcopy(w0)
     cal = float(w0.decay_cal) + extra
-    W.decay_to(w, cal)
+    keep = W.FAM_HALF_X
+    W.FAM_HALF_X = x
+    try:
+        W.decay_to(w, cal)
+    finally:
+        W.FAM_HALF_X = keep
     share = W.FLOOR_FRAC * W.ROLE_FLOOR_FAM
     floor = w0.fam_peak * (share if share < 1 else 1)
-    h = W.FAM_HALF_X * w0.half
+    h = x * w0.half
     t0, t1 = (np.where(cal_ > w0.last_prac, cal_ - w0.last_prac, 0) for cal_ in (w0.decay_cal, cal))
     falls = (w0.last_prac >= 0) & (w0.fam > floor)
     want = np.where(falls, floor + (w0.fam - floor) * (h + t0) / (h + t1), w0.fam)

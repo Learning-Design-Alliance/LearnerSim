@@ -331,6 +331,8 @@ what, in real performance assessments, changes from one occasion to the next. V1
 
 ## 14. Familiarity forgets three times more slowly than recall: a judgement (row 262; 21 Nov 2026)
 
+(This describes 1.x releases up to 1.2.0. D0087, 23 Dec 2026, sets the ratio to 1 on `dev`.)
+
 **Statement.** In the simulator, familiarity (what lets a learner recognise a right answer among options) fades three
 times more slowly than recall (FAM_HALF_X = 3). No source gives this size, and the literature does not settle its
 direction. Yonelinas (2002), the review the setting cites, finds that over a few seconds familiarity falls and

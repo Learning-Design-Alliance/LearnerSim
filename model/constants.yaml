@@ -38,6 +38,7 @@
 #                          and such an entry carries the flag value-outside-sourced-range), off_value (a switch's off
 #                          value, where the range is for the switch when on). A range source's read_level may also be
 #                          PARTIAL (some sections read). Added for issue #370.
+#   rival_values           optional: values tried or once used that the release base does not take, each with the reason
 #   verified_by            "unverified" unless a file shows an independent re-derivation (agent that did not set it)
 #   audit, notes           where the evidence is
 #
@@ -9998,7 +9999,7 @@ entries:
   notes: 'default entry generated from world.py (group: v6a: levels of mastery, transfer span, discrimination (set before
     any v6a run)); not yet audited'
 - name: FAM_HALF_X
-  value: 3.0
+  value: 1.0
   line: 764
   role: judgement
   configs:
@@ -10018,9 +10019,9 @@ entries:
   quantity_used: familiarity (recognition) forgets on the same hyperbola with FAM_HALF_X times the component's half-life
   match:
     verdict: partial
-    reason: 'at the world''s timescale (days to months) the source''s best-supported reading is comparable rates, i.e.
-      FAM_HALF_X about 1; the direction > 1 is where the remember/know data lean, under a floor caveat; the 3 has no
-      source (row 262)'
+    reason: 'the source reads comparable rates of forgetting at delays up to about a week, which is a ratio of 1. It is contested
+      over months: remember/know data lean above 1 with a floor caveat, one study below 1. It gives no rates, so 1 is a
+      reading of "comparable", not a number the source prints'
   drives:
   - LA_diff
   - LB_ratio
@@ -10029,11 +10030,16 @@ entries:
   - G3_value
   flags:
   - magnitude-unsourced
+  rival_values:
+  - {value: 3.0, reason: 'the base before D0087: familiarity fades three times more slowly. No source
+      gives the 3; months-long remember/know data lean this way with a floor caveat (Yonelinas 2002, pp. 462-464). The
+      simulator''s scored results do not tell 1 and 3 apart. Reach it with OVERRIDE FAM_HALF_X=3'}
   verified_by: unverified
   audit:
   - out/audit/memory.md section 5
   - 'a literature note 4.4'
-  notes: 'Direction sourced (Semb & Ellis 1994: recognition retained above recall, ABSTRACT per K57); the 3 is not. K57
+  notes: 'D0087 (23 Dec 2026): 3 to 1, the maintainer''s decision; it replaces two earlier decisions to keep 3. What follows is the
+    history of the 3. Direction sourced (Semb & Ellis 1994: recognition retained above recall, ABSTRACT per K57); the 3 is not. K57
     4.4: recognition''s floor share is ~4-5x recall''s at 8 years (derived from Bahrick & Phelps), which a shared FLOOR_FRAC
     cannot give. Row 256 (20 Nov): recognition outlasting recall (Conway et al. 1991, read in full: names
     recall reaches asymptote at 15 months against recognition 27, concepts both 39, p. 405) is about recognition, not
