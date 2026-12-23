@@ -18,7 +18,7 @@ data requests (#525) and four estimator options that are off by default (#523, #
 than D0076 and the claim reader is a switch or option that is off by default, a record, a check, the Lean specification
 or the site, and leaves the release base's outputs unchanged. The research release that reports 1.2.0 is
 learning-model-2026 1.2.0 (a new version of 1.1.0, [10.5281/zenodo.24987476](https://doi.org/10.5281/zenodo.24987476);
-its own DOI is reserved when it is lifted).
+its own DOI is [10.5281/zenodo.25579774](https://doi.org/10.5281/zenodo.25579774)).
 
 - Simulator commit: the release merge into `main` carrying this entry, tagged `v1.2.0`; its code is that of `dev` at
   8c8c713b642a5a71e47ab7ad2091da3760fee571 with this entry, the Lean specification's cut-over and the component
