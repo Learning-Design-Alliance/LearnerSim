@@ -28,17 +28,19 @@ already met, none met, and a day's first answer. A planted detection floor on fr
 - **Form within a day passed on both corpora.** An earlier reading had refused the same two columns carried over a night: they
   helped within a day and made a day's first answer worse. Read at an earlier point of the same learner's history the
   columns add almost nothing, so being recent is what helps.
-- **The COVAR term beside it passed on one corpus and could not be read on the other.** There, in simulated worlds where
-  form changes through the day and no ability structure exists, the term passed too often, so the reading has no verdict. The
-  rule fixed in advance was that a term must pass on both and that no verdict is not a pass. **The term is off because it
-  could not be tested there, not because it was shown to fail.**
+- **The COVAR term beside it passed on one corpus and did not pass on the other.** When this decision was made the second corpus
+  could not be read: in simulated worlds where form changes through the day and no ability structure exists, the term passed too
+  often. A later pre-registered reading closed that route, by asking the term to add over a fuller model of the day's form as well,
+  and its floor held. The term passed again on the first corpus and was not shown to add on the second. The rule fixed in advance
+  is that a term must pass on both. **The term is off because it was read on both and passed on one.** Not shown to add is not
+  shown to add nothing: a small gain on the second corpus remains possible. (Reason reworded 23 Dec 2026; the setting is unchanged.)
 
 The readings and their numbers are reported with the research release that carries them.
 
 **Rivals disclosed.**
 
-- **The COVAR term on beside form** (`covar=True`): better on the corpus where it could be read. It is the first thing to
-  test again once form through the day is modelled more closely.
+- **The COVAR term on beside form** (`covar=True`): better on one of the two corpora, also once form through the day is modelled
+  more closely. A caller with data like that corpus's can switch it on.
 - **Form that fades with the time since the last answer:** passed on one corpus; on the other it was not shown to be no worse on
   a day's first answer. It may still be the better form within a day.
 - **Form carried over a night:** refused, above.
