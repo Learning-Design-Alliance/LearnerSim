@@ -34,10 +34,10 @@
   <div class="card">
     <h3>The model</h3>
     <ul class="stats">
-      <li><b>{{pm_now}}</b><span>[[process-model|process models]]: version 1.2.0's {{pm_v1}}, and {{pm_off}} added since
+      <li><b><a class="open" href="progress.html#st-knowledge">{{pm_now}}</a></b><span>[[process-model|process models]]: version 1.2.0's {{pm_v1}}, and {{pm_off}} added since
         behind [[switch|switches]] that are off by default</span></li>
-      <li><b>{{subsystems}}</b><span>[[subsystem|subsystems]] for testing, from knowledge to motivation</span></li>
-      <li><b>{{set_total}}</b><span>[[setting|settings]], each with a stated role: sourced, fitted, judgment or structural</span></li>
+      <li><b><a class="open" href="explorer.html#subsystems">{{subsystems}}</a></b><span>[[subsystem|subsystems]] for testing, from knowledge to motivation</span></li>
+      <li><b><a class="open" href="progress.html#settings">{{set_total}}</a></b><span>[[setting|settings]], each with a stated role: sourced, fitted, judgment or structural</span></li>
       <li><b>1,500</b><span>learners in a standard run, followed over two school years</span></li>
     </ul>
   </div>
@@ -54,7 +54,7 @@
       <a href="progress.html#process-models">The ladder</a></p>
     <h3>Grounded in research</h3>
     <ul class="stats">
-      <li><b>{{src_named}}</b><span>sources named in the simulator's own records</span></li>
+      <li><b><a class="open" href="explorer.html#sources">{{src_named}}</a></b><span>sources named in the simulator's own records</span></li>
       <li><b>{{articles}}</b><span>articles in the programme's register</span></li>
     </ul>
   </div>
@@ -129,10 +129,11 @@
   <div class="card">
     <h3>Version 1.2.0's 161 [[target|targets]]</h3>
     <div class="stack" aria-hidden="true"><i class="k1" style="width:31.7%"></i><i class="k2" style="width:28.0%"></i><i class="k4" style="width:40.4%"></i></div>
-    <p class="key small"><span><i class="k1"></i>51 [[tuned-target|tuned]]</span>
-      <span><i class="k2"></i>45 [[held-out|held out]]</span><span><i class="k4"></i>65 reported only</span></p>
+    <p class="key small"><span><i class="k1"></i><a href="explorer.html#targets?role=tuned">51 tuned</a></span>
+      <span><i class="k2"></i><a href="explorer.html#targets?role=held-out">45 held out</a></span><span><i class="k4"></i><a href="explorer.html#targets?role=diagnostic">65 reported only</a></span></p>
     <p class="small muted">A target is a finding the model must reproduce, with a range set from its source
-      before the model is read. Most are published; the programme computed 27 of them from public datasets.</p>
+      before the model is read. Some are [[tuned-target|tuned]] and some [[held-out|held out]]. Most are published; the
+      programme computed 27 of them from public datasets. <a href="explorer.html#targets?role=">List all 161</a></p>
   </div>
   <div class="card">
     <h3>How far each of the {{tg_total}} targets is trusted now</h3>
@@ -153,12 +154,12 @@
 <p class="eyebrow">How well it fits · version 1.2.0</p>
 <h2 id="found">Calibration, known answers and rival explanations</h2>
 <ul class="stats wide">
-  <li><b>26 <small>/ 32</small></b><span>scored [[tuned-target|tuned findings]] reproduced within their ranges. A fit,
+  <li><b><a class="open" href="methods.html#calibration">26 <small>/ 32</small></a></b><span>scored [[tuned-target|tuned findings]] reproduced within their ranges. A fit,
     not a prediction: these are the findings the settings were chosen to reproduce</span></li>
-  <li><b>7 <small>/ 8</small></b><span>scored designs with a published answer that give their registered result; for
+  <li><b><a class="open" href="methods.html#known">7 <small>/ 8</small></a></b><span>scored designs with a published answer that give their registered result; for
     spacing the size is far below the published one</span></li>
-  <li><b>{{emu_trusted}} <small>/ {{emu_rows}}</small></b><span>[[emulator|emulators]] trusted in the third search
-    wave; later waves are not yet published</span></li>
+  <li><b><a class="open" href="progress.html#search">{{emu_trusted}} <small>/ {{emu_rows}}</small></a></b><span>[[emulator|emulators]] trusted in the third search
+    wave, published with version 1.0.0; the results of later waves are not yet published</span></li>
 </ul>
 <p class="small muted">Both counts were read on seeds already used to build the model, and the release rates each
   claim low. Version 1.2.0 does not carry version 1.0.0's reading of the findings held out from tuning: it was read on
