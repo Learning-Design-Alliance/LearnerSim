@@ -5034,6 +5034,15 @@ mechanisms:
       started by low value, frustration and low prior level, more on hard items (v5a-v5c, GAME_HARD).
     current_form: judged world.py 1150-1154; help block 1666-1690; gaming onset 1765-1774 (GAME_HARD 1772, off)
     rivals:
+    - id: answer-copying
+      mechanism: 'learners also copy answers from a person or the web, apart from harvesting them from the system: usually right,
+        quick, teaching little, with a chance that differs by learner, school level and stakes (Palazzo et al. 2010)'
+      switch: COPY (0 at the base), with COPY_SCHOOL, COPY_BASE, COPY_DISP_SD, COPY_HS, COPY_QUIZ, COPY_EXAM, COPY_RIGHT and COPY_LEARN
+      discriminating_prediction: practice accuracy exceeds what the same learners show on a supervised test of the same skills, most for
+        those with many quick right answers; the form gives quick wrong answers only
+      falsification_signature: 'quick right answers on unsupervised work, by learner, against a supervised test of the same skills with
+        prior level held: no shortfall for the learners with many of them, its interval excluding the size COPY gives, sinks this
+        rival for that population. No target yet'
     - id: hard-item-gaming
       mechanism: gaming concentrates on the least-known steps and the hardest problems (K59; GAME_HARD on)
       discriminating_prediction: r(problem's share of gamed attempts, problem accuracy) < 0; the item-blind form (GAME_HARD

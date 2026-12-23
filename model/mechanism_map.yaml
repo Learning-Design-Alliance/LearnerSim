@@ -135,6 +135,8 @@ functions:
   help_mean: help-seeking-gaming
   help_spread: help-seeking-gaming
   help_disp: help-seeking-gaming
+  copy_chance: help-seeking-gaming
+  copy_draws: help-seeking-gaming
   _who_pick: peer-help-networks
   who_knows: peer-help-networks
   _explain_record: infra:harness
@@ -2041,6 +2043,53 @@ constants:
     read_in:
     - attempt
     - help_disp (dead)
+  COPY:
+    owner: help-seeking-gaming
+    reason: 'answers copied from a person or the web (off): their own chance, right-answer chance and learning, by school level and stakes; not
+      fitted, no band; byte-identical off (checks/test_copy.py)'
+    read_in:
+    - attempt
+    - test_score
+  COPY_SCHOOL:
+    owner: help-seeking-gaming
+    reason: 'COPY (off): 0 a university class, 1 high school; set by the user, never read from age'
+    read_in:
+    - copy_chance (dead)
+  COPY_BASE:
+    owner: help-seeking-gaming
+    reason: 'COPY (off): the logit chance of a middling learner on graded homework (Palazzo et al. 2010, p. 3)'
+    read_in:
+    - copy_chance (dead)
+  COPY_DISP_SD:
+    owner: help-seeking-gaming
+    reason: 'COPY (off): the spread between learners on the logit (Palazzo et al. 2010, p. 3)'
+    read_in:
+    - copy_chance (dead)
+  COPY_HS:
+    owner: help-seeking-gaming
+    reason: 'COPY (off): what high school adds; a labelled range from self-reports'
+    read_in:
+    - copy_chance (dead)
+  COPY_QUIZ:
+    owner: help-seeking-gaming
+    reason: 'COPY (off): what a quiz adds to homework; a labelled range from self-reports'
+    read_in:
+    - copy_chance (dead)
+  COPY_EXAM:
+    owner: help-seeking-gaming
+    reason: 'COPY (off): what an exam adds to homework; a labelled range from self-reports'
+    read_in:
+    - copy_chance (dead)
+  COPY_RIGHT:
+    owner: help-seeking-gaming
+    reason: 'COPY (off): the chance that a copied answer is right; judgement'
+    read_in:
+    - copy_draws (dead)
+  COPY_LEARN:
+    owner: help-seeking-gaming
+    reason: 'COPY (off): the share of an attempt''s gain that a copied answer teaches; judgement'
+    read_in:
+    - attempt
   GAME_DISP_SD:
     owner: help-seeking-gaming
     read_in:
