@@ -20819,10 +20819,11 @@ entries:
       high school has twice the pieces of work (.3 to .6, and 1.3 to 1.6). Self-reports, US and Canada only. No scale is on
       record; linear is the registry's plain reading.
     sources:
-    - citation: Christensen Hughes & McCabe (2006)
-      doi: NONE
+    - citation: 'Christensen Hughes, J. M., & McCabe, D. L. (2006). Academic misconduct within higher education in Canada. Canadian
+        Journal of Higher Education, 36(2), 1-21. https://doi.org/10.47678/cjhe.v36i2.183537'
+      doi: 10.47678/cjhe.v36i2.183537
       locator: Table 4 (coursework)
-      read_level: NONE
+      read_level: PARTIAL
     - citation: Jensen et al. (2002)
       doi: 10.1006/ceps.2001.1088
       locator: p. 222 and Table 4 (one past year for both groups)
@@ -20835,9 +20836,10 @@ entries:
   role: judgement
   configs: []
   source:
-    citation: Stiles et al. (2017)
+    citation: 'Stiles, B. L., Pan, M., LaBeff, E. E., & Wong, N. (2017). The role of academic entitlement in college cheating: A
+      comparison between China and the United States. Research in Higher Education Journal, 33. ERIC EJ1178415'
     doi: NONE
-    locator: NONE
+    locator: Table 1
     read_level: NONE
   quantity_measured: students' reports of cheating on quizzes and homework
   quantity_used: logits that a quiz adds to the chance of copying, against homework
@@ -20854,22 +20856,26 @@ entries:
     kind: analogue
     basis: A labelled range from self-reports. No scale is on record; linear is the registry's plain reading.
     sources:
-    - citation: Stiles et al. (2017)
+    - citation: 'Stiles, B. L., Pan, M., LaBeff, E. E., & Wong, N. (2017). The role of academic entitlement in college cheating: A
+        comparison between China and the United States. Research in Higher Education Journal, 33. ERIC EJ1178415'
       doi: NONE
-      locator: NONE
-      read_level: NONE
+      locator: Table 1
+      read_level: PARTIAL
   verified_by: unverified
   audit: []
-  notes: 'Registered 23 Dec 2026 from world.py''s comment on COPY and pull request #620. Not fitted; no band. The repository
-    holds no DOI or page for this source.'
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on COPY and pull request #620. Not fitted; no band. No DOI is
+    registered for the source (Crossref, DataCite and ERIC searched). Not the first author''s other 2017 paper, College Cheating
+    Thirty Years Later.'
 - name: COPY_EXAM
   value: -1.1
   role: judgement
   configs: []
   source:
-    citation: Finelli et al. (2007)
-    doi: NONE
-    locator: p. 8
+    citation: 'Finelli, C. J., Harding, T. S., Carpenter, D. D., & Mayhew, M. J. (2007). Academic integrity among engineering
+      undergraduates: Seven years of research by the E^3 Team. 2007 ASEE Annual Conference & Exposition Proceedings,
+      12.161.1-12.161.13. https://doi.org/10.18260/1-2--2805'
+    doi: 10.18260/1-2--2805
+    locator: p. 12.161.8
     read_level: NONE
   quantity_measured: students' reports of cheating on tests and assignments, relative to how often they took them
   quantity_used: logits that an exam adds to the chance of copying, against homework
@@ -20886,14 +20892,15 @@ entries:
     kind: analogue
     basis: A labelled range from self-reports. No scale is on record; linear is the registry's plain reading.
     sources:
-    - citation: Finelli et al. (2007)
-      doi: NONE
-      locator: p. 8
-      read_level: NONE
+    - citation: 'Finelli, C. J., Harding, T. S., Carpenter, D. D., & Mayhew, M. J. (2007). Academic integrity among engineering
+        undergraduates: Seven years of research by the E^3 Team. 2007 ASEE Annual Conference & Exposition Proceedings,
+        12.161.1-12.161.13. https://doi.org/10.18260/1-2--2805'
+      doi: 10.18260/1-2--2805
+      locator: p. 12.161.8
+      read_level: PARTIAL
   verified_by: unverified
   audit: []
-  notes: 'Registered 23 Dec 2026 from world.py''s comment on COPY and pull request #620. Not fitted; no band. The repository
-    holds no DOI for this source.'
+  notes: 'Registered 23 Dec 2026 from world.py''s comment on COPY and pull request #620. Not fitted; no band.'
 - name: COPY_RIGHT
   value: 0.95
   role: judgement
