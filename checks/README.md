@@ -79,10 +79,14 @@ each: on GitHub's machine, and on one core of a four-core container with other w
 
 ### Not run anywhere
 
+Five tests of `model/checks.py` that compared a run with a stored output of the earlier history are gone, since neither the
+outputs nor that history is here. `checks/test_old_switches_off.py` (CI, 10 s) stands in for them. It shows that each old
+switch, when off, is absent from the code that runs and leaves the run unchanged. It does not show that the run gives the
+numbers of the version before the switch, as the old tests did.
+
 | test | why |
 |---|---|
 | `model/diag/chunk1104_test.py` | a study's run script, not a test (about 35 min) |
-| `Obs2PL.test_off_reproduces_base_arm` and the four `Regressions` tests of `model/checks.py` (`SLOW=1`) | each compares with a stored output of the earlier history that is not in this repository |
 | seven named in `checks/test_model_checks.py` | five need the private held-out bands (D0068), two a file of the earlier history; CI runs every other test of `model/checks.py` |
 | `checks/test_statistic_fix_keys.py` | needs the private held-out bands (D0068) |
 

@@ -5,7 +5,9 @@ ablation in consolidate.py can be imported), plus small lemmas about the rules t
 found only after a run (v7m's floor cannot bind; a cascade gain of 1 or more fills every store).
 
     python3 checks.py            # fast checks, seconds
-    SLOW=1 python3 checks.py     # also the regressions that build a world (minutes)
+    SLOW=1 python3 checks.py     # also the misconception mutants' full runs (minutes)
+
+Five regressions against stored outputs of the history before 1.0.0 are replaced by checks/test_old_switches_off.py.
 """
 from __future__ import annotations
 
@@ -2802,11 +2804,6 @@ class MisVar(unittest.TestCase):
         self.assertCaught(misvar_check_ee, "EE kind 1 left on the lure")
 
 
-# Statistics added after a reference was written (reported in every run, so absent from it): V8E_*, V8E2_* ..., v8f's
-# V8F_*, c4e's ES1-ES3.
-NEW_STATS = ("V8E", "V8F", "ES1_", "ES2_", "ES3_")
-
-
 class MiserrSplit(unittest.TestCase):
     """Row 226 (20 Nov 2026): world.attempt logs `miserr_elim`, the miserr entries option elimination set (USE_ELIM's
     `pick`, FRAG's `land`), beside `miserr`; miserr & ~miserr_elim is the fragment's readout. On c4e's constructed trap
@@ -2870,10 +2867,8 @@ class ScoredOn(unittest.TestCase):
 
 
 class Obs2PL(unittest.TestCase):
-    """OBS_2PL (traces/obs2pl_screen.md): off by default and byte-identical off; on, the main stream is unchanged,
+    """OBS_2PL (traces/obs2pl_screen.md): off by default (byte-identical off: checks/test_old_switches_off.py); on, the main stream is unchanged,
     the item spreads and discriminations follow the sourced constants, and only four-option one-keyed MC moves to .18."""
-    BASE = ("V8E2=1,V8E4=1,VALUE_UNITS=1,V8E5=1,V8F=1,V8F_BV=0.0,V8F_BI=0.25,V8E2_PSI=0.0,V8F_CA=0.30,V8F_BI=0.40,"
-            "GAME_HARD=2.0,GAME_BASE=-6.25,patterns.HARNESS_1101=1,patterns.HARNESS_1101B=1,patterns.HARNESS_1104=1")
 
     def tearDown(self):
         import response as R
@@ -2911,27 +2906,6 @@ class Obs2PL(unittest.TestCase):
         np.testing.assert_allclose(R.observed(q, True), 0.18 + 0.82 * q)
         np.testing.assert_allclose(R.observed(q, True, options=5), 0.2 + 0.8 * q)  # other instruments keep keyed/options
         np.testing.assert_array_equal(R.floor(True), 0.25)  # a disengaged guess stays a uniform pick
-
-    @unittest.skipUnless(SLOW, "SLOW=1")
-    def test_off_reproduces_base_arm(self):
-        """With OBS_2PL unset, patterns.py seed 0 on the vpre base arm reproduces the stored c2-gh2-gb-6.25 output, every
-        key but run time and version (about 4 minutes)."""
-        tag = "chk-obs2pl-off"
-        env = dict(os.environ, OVERRIDE=self.BASE, TAG=tag, OMP_NUM_THREADS="1")
-        env.pop("RIVAL", None)
-        subprocess.run([sys.executable, "patterns.py", "--seed", "0"], cwd=HERE, env=env, check=True,
-                       stdout=subprocess.DEVNULL)
-        f = HERE / "out" / f"patterns-v7k-ee-{tag}-seed0.json"
-        try:
-            new = json.loads(f.read_text())
-        finally:
-            f.unlink(missing_ok=True)
-        ref = json.loads((HERE / "out" / "patterns-v7k-ee-c2-gh2-gb-6.25-seed0.json").read_text())
-        for d in (new, ref):
-            d.pop("seconds"), d.pop("version")
-        self.assertEqual(set(new), set(ref))
-        for k in ref:
-            self.assertEqual(new[k], ref[k], k)
 
 
 class GapDropObs(unittest.TestCase):
@@ -3034,81 +3008,6 @@ class EmptyES1(unittest.TestCase):
         finally:
             W.new_sitting, W.branch = saved
         self.assertEqual(r, {"PSTATE_repeat": None})
-
-
-@unittest.skipUnless(SLOW, "SLOW=1")
-class Regressions(unittest.TestCase):
-    def test_facts_v7n_reproduced(self):
-        ref = HERE / "out" / "facts-v7n-seed0.json"
-        out, checks = F.fact_patterns(F.learners(W.build(0)), np.random.default_rng(7900))
-        stored = json.loads(ref.read_text())
-        self.assertEqual(checks, stored["checks"])
-        self.assertEqual(json.loads(json.dumps(out, default=float)), stored["stats"])
-
-    def test_v8e_switches_off_reproduce_reference(self):
-        """With V8E and EXT_TRANSIENT off, patterns.py at N = 500, seed 0 reproduces the step-3 reference exactly
-        (every key but run time, version and the new V8E_* statistics). The check's own output is deleted."""
-        tag = "chk-v8e-off"
-        env = dict(os.environ, OVERRIDE="N_LEARNERS=500,COPY_NO_RETRIEVAL=0,GUESS_NO_RETRIEVAL=0,PSTATE=0", TAG=tag, OMP_NUM_THREADS="1")
-        env.pop("RIVAL", None)
-        subprocess.run([sys.executable, "patterns.py", "--seed", "0"], cwd=HERE, env=env, check=True,
-                       stdout=subprocess.DEVNULL)
-        f = HERE / "out" / f"patterns-v7k-ee-{tag}-seed0.json"
-        try:
-            new = json.loads(f.read_text())
-        finally:
-            f.unlink(missing_ok=True)
-        ref = json.loads((HERE / "out" / "patterns-v7k-ee-wt500-base-seed0.json").read_text())
-        for d in (new, ref):
-            d.pop("seconds"), d.pop("version")
-            d["stats"] = {k: v for k, v in d["stats"].items() if not k.startswith(NEW_STATS)}
-        self.assertEqual(set(new), set(ref))
-        for k in ref:
-            self.assertEqual(new[k], ref[k], k)
-
-
-    def test_v8e2_off_with_harness_1101_reproduces_reference(self):
-        """With V8E2 off and HARNESS_1101 = 1, patterns.py at N = 500, seed 0 reproduces the HARNESS_1101 reference
-        exactly (every key but run time, version, V8E*_ statistics and the old-harness *_h0 keys)."""
-        tag = "chk-v8e2-off-h1101"
-        env = dict(os.environ, OVERRIDE="N_LEARNERS=500,COPY_NO_RETRIEVAL=0,GUESS_NO_RETRIEVAL=0,patterns.HARNESS_1101=1", TAG=tag, OMP_NUM_THREADS="1")
-        env.pop("RIVAL", None)
-        subprocess.run([sys.executable, "patterns.py", "--seed", "0"], cwd=HERE, env=env, check=True,
-                       stdout=subprocess.DEVNULL)
-        f = HERE / "out" / f"patterns-v7k-ee-{tag}-seed0.json"
-        try:
-            new = json.loads(f.read_text())
-        finally:
-            f.unlink(missing_ok=True)
-        ref = json.loads((HERE / "out" / "patterns-v7k-ee-wt500-h1101-seed0.json").read_text())
-        for d in (new, ref):
-            d.pop("seconds"), d.pop("version")
-            d["stats"] = {k: v for k, v in d["stats"].items() if not k.startswith(NEW_STATS) and not k.endswith("_h0")}
-        self.assertEqual(set(new), set(ref))
-        for k in ref:
-            self.assertEqual(new[k], ref[k], k)
-
-    def test_v8e4_off_with_copy_fix_default_reproduces_reference(self):
-        """With the world defaults (COPY_NO_RETRIEVAL = 1, V8E2 = V8E4 = 0), patterns.py at N = 500, seed 0 reproduces
-        the copy-fix reference exactly (every key but run time, version and V8E*_ statistics)."""
-        self.assertEqual((W.COPY_NO_RETRIEVAL, W.V8E2, W.V8E4), (1, 0, 0))
-        tag = "chk-v8e4-off-cnr"
-        env = dict(os.environ, OVERRIDE="N_LEARNERS=500,GUESS_NO_RETRIEVAL=0", TAG=tag, OMP_NUM_THREADS="1")  # W1b pinned off
-        env.pop("RIVAL", None)
-        subprocess.run([sys.executable, "patterns.py", "--seed", "0"], cwd=HERE, env=env, check=True,
-                       stdout=subprocess.DEVNULL)
-        f = HERE / "out" / f"patterns-v7k-ee-{tag}-seed0.json"
-        try:
-            new = json.loads(f.read_text())
-        finally:
-            f.unlink(missing_ok=True)
-        ref = json.loads((HERE / "out" / "patterns-v7k-ee-wt500-cnr-seed0.json").read_text())
-        for d in (new, ref):
-            d.pop("seconds"), d.pop("version")
-            d["stats"] = {k: v for k, v in d["stats"].items() if not k.startswith(NEW_STATS)}
-        self.assertEqual(set(new), set(ref))
-        for k in ref:
-            self.assertEqual(new[k], ref[k], k)
 
 
 class StateEstimator(unittest.TestCase):

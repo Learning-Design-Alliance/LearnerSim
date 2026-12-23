@@ -417,6 +417,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_r422_identity.py
+      - name: "Five old switch groups (OBS_2PL, V8E, V8E2, V8E4, facts.py's), absent from the code when off and the run unchanged (checks/test_old_switches_off.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_old_switches_off.py
       - name: "DC4 once per reading of the pair map, against a constructed correlation (checks/test_dc4_readings.py; D0051)"
         env:
           OMP_NUM_THREADS: "1"
