@@ -906,7 +906,8 @@
    "GRADE_LIK": "off"
   },
   "model/claim_reader.py": {
-   "CLAIM_READER": "lapse-rlc"
+   "CLAIM_READER": "lapse-rlc",
+   "ISSUE_RULE": "any"
   }
  },
  "unchanged": [
@@ -1070,6 +1071,13 @@
    "from": "ec367ab48b7b766353340e23137de5beb94d9ec12679cbe13c75c4c6ace1073b",
    "to": "13a7772fcb32d6ef5e87a40483b7f4c73a0cca16ed3c8f0f524f2047d2ee2b66",
    "reason": "Stopping a sitting after a correct answer, a branch behind QUIT_SUCC, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_quit_after_success.py OFF, against the pre-switch world.py). On, a correct answer can end the sitting too; the spec assumes QUIT_SUCC 0"
+  },
+  {
+   "file": "model/claim_reader.py",
+   "function": "read_claims",
+   "from": "9ad1c05e58df6f22ae8a90d35dcf7c917d89882cb95506071facbdfc3d211f52",
+   "to": "e12e6700d6f02c6cfdbd5f3c0dafb42c5c13be56dad284dfae619c92c7d5e629",
+   "reason": "The issue rule, a branch behind ISSUE_RULE, \"any\" by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_claim_issue_rule.py OFF, against the code before it). On, a claim withheld at an earlier read stays withheld until the next answer; the spec is of one read and assumes \"any\""
   }
  ]
 }

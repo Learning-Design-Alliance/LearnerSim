@@ -90,6 +90,8 @@ jobs:
       - name: Every constant in world.py is registered at its value (model/constants_registry.py)
         working-directory: model
         run: python3 constants_registry.py --check
+      - name: The evidence claims and principles pass their checker, and planted faults fail it (checks/test_ontology.py, #624)
+        run: python3 checks/test_ontology.py
       - name: The graph analysis runs on the public registry, held-out targets' sealed harnesses skipped (model/graph_analysis.py)
         working-directory: model
         run: python3 graph_analysis.py > /dev/null
@@ -438,6 +440,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_dur_form.py
+      - name: "The claim readers' issue rule (ISSUE_RULE), off by default: off the code before it byte for byte; on, no claim follows a withheld read without a new answer on the component (checks/test_claim_issue_rule.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_claim_issue_rule.py
       - name: "E3's format offset, an option off by default (checks/test_e3_format_offset.py)"
         env:
           OMP_NUM_THREADS: "1"
