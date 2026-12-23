@@ -10613,15 +10613,55 @@ entries:
   flags:
   - unsourced
   range:
-    low: -2
+    low: -4.0
     high: -0.5
     scale: linear
-    kind: judgement
-    basis: 'Attribution weights have no source (beliefs.md section 0: no source found for AB_BETA, STAB_W, AB0/EF0/EX0, STYLE_*,
-      MS_W, TASK_W or CLIM_W). Attribution shares by outcome (AT1/AT2) are targets on the output, not sizes for these weights.
-      Half to double its magnitude, sign kept (a negative intercept: ability is the less common cause at baseline).'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND independent of the targets
-      (range kept).'
+    kind: analogue
+    centre: -2.8
+    basis: 'First sources. AB0 and EX0 are solved together from shares of failures put to ability, effort and outside causes,
+      with SSB at .5 and confidence and difficulty at .5 (.3 to .7 for the edges). Boruchovitch 2004, grades 3, 5 and 7, the one
+      main cause of failing a maths exam (110 pupils): ability 2.7 percent, effort and attention 60.0, outside causes 21.8,
+      nerves 15.5 (left out). Williams et al. 2004, ages 11 to 16, open answers about language lessons (285 pupils): ability
+      16.1, effort, strategy and conduct 42.3, outside causes 25.0, interest, mood and other 16.4 (left out). Frieze & Snyder
+      1980, grades 1, 3 and 5, why another boy in a story got a low test grade (72 answers): ability 5, effort 48, outside
+      causes 2. They give -3.6, -1.3 and -2.8. The lower edge is the lowest value over the assumed confidence (Boruchovitch);
+      the top is the judgement range.'
+    sources:
+    - citation: 'Boruchovitch, E. (2004). A study of causal attributions for success and failure in mathematics among
+        Brazilian students. Interamerican Journal of Psychology, 38(1), 53-60. https://www.redalyc.org/pdf/284/28438107.pdf'
+      doi: NONE
+      locator: 'Table 4 (p. 56, the most important cause of failure)'
+      read_level: PARTIAL
+    - citation: 'Williams, M., Burden, R., Poulet, G., & Maun, I. (2004). Learners'' perceptions of their successes and
+        failures in foreign language learning. The Language Learning Journal, 30(1), 19-29.
+        https://doi.org/10.1080/09571730485200191'
+      doi: 10.1080/09571730485200191
+      locator: 'Table 4 (causes for not doing well), repository manuscript'
+      read_level: PARTIAL
+    - citation: 'Frieze, I. H., & Snyder, H. N. (1980). Children''s beliefs about the causes of success and failure in school
+        settings. Journal of Educational Psychology, 72(2), 186-196. https://doi.org/10.1037/0022-0663.72.2.186'
+      doi: 10.1037/0022-0663.72.2.186
+      locator: 'Table 2 (p. 190, test story, failure)'
+      read_level: PARTIAL
+    verdict: 'WIDENS (lower edge): [-4.0, -0.5] against the judgement range [-2, -0.5]. The low edge rests on 3 pupils of 110,
+      so it is an outer edge, not an estimate. The sources differ by more than their sampling error.'
+    rival_ranges:
+    - low: -2
+      high: -0.5
+      scale: linear
+      reason: 'The judgement range. It leaves out two of the three sources.'
+    - low: -4.0
+      high: 0.5
+      scale: linear
+      reason: 'Failure staged on a task described as a test of an ability (Song et al. 2020), or on an art task (Frieze &
+        Snyder 1980), gives ability about as often as effort: .1 and about .5. Not taken: neither gives a share for outside
+        causes.'
+    replaces:
+      low: -2
+      high: -0.5
+      scale: linear
+      kind: judgement
+    value_outside: false
   verified_by: unverified
   audit:
   - out/audit/beliefs.md sections 0, 4
@@ -10692,13 +10732,53 @@ entries:
   flags:
   - unsourced
   range:
-    low: -1.0
+    low: -4.0
     high: -0.25
     scale: linear
-    kind: judgement
-    basis: 'Attribution weights have no source (beliefs.md section 0: no source found for AB_BETA, STAB_W, AB0/EF0/EX0, STYLE_*,
-      MS_W, TASK_W or CLIM_W). Attribution shares by outcome (AT1/AT2) are targets on the output, not sizes for these weights.
-      Half to double its magnitude, sign kept.'
+    kind: analogue
+    centre: -1.6
+    basis: 'First sources. AB0 and EX0 are solved together from shares of failures put to ability, effort and outside causes,
+      with SSB at .5 and confidence and difficulty at .5 (.3 to .7 for the edges). Boruchovitch 2004, grades 3, 5 and 7, the one
+      main cause of failing a maths exam (110 pupils): ability 2.7 percent, effort and attention 60.0, outside causes 21.8,
+      nerves 15.5 (left out). Williams et al. 2004, ages 11 to 16, open answers about language lessons (285 pupils): ability
+      16.1, effort, strategy and conduct 42.3, outside causes 25.0, interest, mood and other 16.4 (left out). Frieze & Snyder
+      1980, grades 1, 3 and 5, why another boy in a story got a low test grade (72 answers): ability 5, effort 48, outside
+      causes 2. They give -1.6, -1.0 and -3.6. The lower edge is the lowest value over the assumed difficulty (Frieze & Snyder);
+      the top is the judgement range.'
+    sources:
+    - citation: 'Boruchovitch, E. (2004). A study of causal attributions for success and failure in mathematics among
+        Brazilian students. Interamerican Journal of Psychology, 38(1), 53-60. https://www.redalyc.org/pdf/284/28438107.pdf'
+      doi: NONE
+      locator: 'Table 4 (p. 56, the most important cause of failure)'
+      read_level: PARTIAL
+    - citation: 'Williams, M., Burden, R., Poulet, G., & Maun, I. (2004). Learners'' perceptions of their successes and
+        failures in foreign language learning. The Language Learning Journal, 30(1), 19-29.
+        https://doi.org/10.1080/09571730485200191'
+      doi: 10.1080/09571730485200191
+      locator: 'Table 4 (causes for not doing well), repository manuscript'
+      read_level: PARTIAL
+    - citation: 'Frieze, I. H., & Snyder, H. N. (1980). Children''s beliefs about the causes of success and failure in school
+        settings. Journal of Educational Psychology, 72(2), 186-196. https://doi.org/10.1037/0022-0663.72.2.186'
+      doi: 10.1037/0022-0663.72.2.186
+      locator: 'Table 2 (p. 190, test story, failure)'
+      read_level: PARTIAL
+    verdict: 'WIDENS (lower edge): [-4.0, -0.25] against the judgement range [-1, -0.25]. Below -2.0 it rests on 2 answers
+      about another boy in a story. A larger SSB would lower EX0 by the same amount.'
+    rival_ranges:
+    - low: -2.0
+      high: -0.25
+      scale: linear
+      reason: 'Pupils explaining their own failures only (Boruchovitch 2004; Williams et al. 2004).'
+    - low: -1.0
+      high: -0.25
+      scale: linear
+      reason: 'The judgement range. Two of the three sources lie wholly below it.'
+    replaces:
+      low: -1.0
+      high: -0.25
+      scale: linear
+      kind: judgement
+    value_outside: false
   verified_by: unverified
   audit:
   - out/audit/beliefs.md sections 0, 4
@@ -10757,13 +10837,42 @@ entries:
   flags:
   - unsourced
   range:
-    low: 0.3
+    low: 0.1
     high: 1.2
     scale: log
-    kind: judgement
-    basis: 'Attribution weights have no source (beliefs.md section 0: no source found for AB_BETA, STAB_W, AB0/EF0/EX0, STYLE_*,
-      MS_W, TASK_W or CLIM_W). Attribution shares by outcome (AT1/AT2) are targets on the output, not sizes for these weights.
-      Default half-to-double.'
+    kind: analogue
+    centre: 0.2
+    basis: 'First sources. Song et al. 2020: after a failure, pupils in grades 4 and 5 told that an ability can or cannot grow
+      chose lack of ability over lack of effort 53 to 44 (cannot) and 34 to 34 (can), with mindsets .69 to 1.21 SD apart, which
+      gives .15 (.10 to .22). Hong et al. 1999, undergraduates told they did worse than another student split 100 points over
+      four causes: ability 33.9 and effort 17.8 for those who hold ability fixed (30), 30.4 and 27.3 for those who do not (50),
+      which gives .24 (.17 to .30; 95 percent -.01 to .50). Neither study excludes zero, which a log range cannot hold, so the
+      lower edge is .1. The top is the judgement range.'
+    sources:
+    - citation: 'Song, J., Kim, S., & Bong, M. (2020). Controllability attribution as a mediator in the effect of mindset on
+        achievement goal adoption following failure. Frontiers in Psychology, 10, 2943. https://doi.org/10.3389/fpsyg.2019.02943'
+      doi: 10.3389/fpsyg.2019.02943
+      locator: 'Main Effect of Mindset (p. 5); Table 2 (manipulation check)'
+      read_level: PARTIAL
+    - citation: 'Hong, Y., Chiu, C., Dweck, C. S., Lin, D. M.-S., & Wan, W. (1999). Implicit theories, attributions, and
+        coping: A meaning system approach. Journal of Personality and Social Psychology, 77(3), 588-599.
+        https://doi.org/10.1037/0022-3514.77.3.588'
+      doi: 10.1037/0022-3514.77.3.588
+      locator: 'Study 1 (pp. 590-592)'
+      read_level: PARTIAL
+    verdict: 'WIDENS (lower edge): [0.1, 1.2] against the judgement range [0.3, 1.2]. Not shown to be above zero. Song et al.
+      assigned whole classes and Hong et al. studied adults, so the top is not lowered.'
+    rival_ranges:
+    - low: 0.3
+      high: 1.2
+      scale: log
+      reason: 'The judgement range. Both sources fall below its lower edge.'
+    replaces:
+      low: 0.3
+      high: 1.2
+      scale: log
+      kind: judgement
+    value_outside: false
   verified_by: unverified
   audit:
   - out/audit/beliefs.md sections 0, 4
@@ -10796,12 +10905,34 @@ entries:
   - unsourced
   range:
     low: 1.0
-    high: 4
+    high: 5.2
     scale: log
-    kind: judgement
-    basis: 'Attribution weights have no source (beliefs.md section 0: no source found for AB_BETA, STAB_W, AB0/EF0/EX0, STYLE_*,
-      MS_W, TASK_W or CLIM_W). Attribution shares by outcome (AT1/AT2) are targets on the output, not sizes for these weights.
-      Default half-to-double.'
+    kind: analogue
+    centre: 3.6
+    basis: 'First source. McMahan 1973: students in grades 6 and 10 and in college solved anagrams, then compared ability,
+      effort, task and luck in pairs as causes. The pairs are read by a Bradley-Terry model on the softmax''s own terms, and a 0
+      to 10 expectancy of success (means 7.7 and 3.8) as confidence. Ability is preferred more when the outcome was expected:
+      3.6 (95 percent 2.4 to 4.8), 3.8 after failure alone and 2.7 in grades 6 and 10. If the single rating is .7 reliable, 5.2,
+      which is the upper edge. The bottom is the judgement range.'
+    sources:
+    - citation: 'McMahan, I. D. (1973). Relationships between causal attributions and expectancy of success. Journal of
+        Personality and Social Psychology, 28(1), 108-114. https://doi.org/10.1037/h0035474'
+      doi: 10.1037/h0035474
+      locator: 'Table 2 (p. 110); Table 3 and mean expectancies (p. 111)'
+      read_level: PARTIAL
+    verdict: 'WIDENS (upper edge): [1, 5.2] against the judgement range [1, 4]. Expectancy was the student''s own rating, not
+      assigned, and one cell has 5 students.'
+    rival_ranges:
+    - low: 1.0
+      high: 4
+      scale: log
+      reason: 'The judgement range, half to double the value.'
+    replaces:
+      low: 1.0
+      high: 4
+      scale: log
+      kind: judgement
+    value_outside: false
   verified_by: unverified
   audit:
   - out/audit/beliefs.md sections 0, 4
@@ -10840,6 +10971,8 @@ entries:
     basis: 'Attribution weights have no source (beliefs.md section 0: no source found for AB_BETA, STAB_W, AB0/EF0/EX0, STYLE_*,
       MS_W, TASK_W or CLIM_W). Attribution shares by outcome (AT1/AT2) are targets on the output, not sizes for these weights.
       Default half-to-double.'
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). It needs causes chosen after failing a hard
+      and an easy task, with the chance of success on each.'
   verified_by: unverified
   audit:
   - out/audit/beliefs.md sections 0, 4
@@ -10878,6 +11011,9 @@ entries:
     basis: 'Attribution weights have no source (beliefs.md section 0: no source found for AB_BETA, STAB_W, AB0/EF0/EX0, STYLE_*,
       MS_W, TASK_W or CLIM_W). Attribution shares by outcome (AT1/AT2) are targets on the output, not sizes for these weights.
       Default half-to-double.'
+    search: '22 Dec 2026: no source found (ERIC, the open indexes and the web). Studies of the error climate measure reactions
+      to errors, not causes. Ames & Archer 1988 (Table 3) has r .11 between a pupil''s own view of the class as mastery-oriented
+      and failure put to low effort, which is neither an error climate nor a class effect.'
   verified_by: unverified
   audit:
   - out/audit/beliefs.md sections 0, 4
