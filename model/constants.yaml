@@ -8082,13 +8082,42 @@ entries:
   - unsourced
   range:
     low: -7.5
-    high: -4.5
+    high: -2.2
     scale: linear
-    kind: judgement
-    basis: Judgement, a logit intercept, so +/-1.5 (rate x4.5 either way) rather than half to double. No source sizes how often
-      learners harvest (copy) answers per attempt in a tutor.
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND for the level (range kept);
-      the loose upper bound is consistent with the current value.'
+    kind: analogue
+    basis: 'First source. Palazzo et al. 2010 inferred copying from very fast answers in graded online physics homework at one
+      university. In fall 2003 (428 students) about 51 percent copied under a tenth of their problems, 29 percent .1 to .3, 10
+      percent .3 to .5 and 10 percent more. A normal spread on the logit fitted to those shares has its centre at -2.25 (95 percent
+      -2.46 to -2.04). The mean rates of the four classes studied (.113, .067, .063, .026) give -3.0, -3.7, -3.8 and -4.9 at the
+      same spread. The top is the highest value over what the shares leave open (each is printed as approximate); the bottom is the
+      judgement range. Limits: adults, graded work with a weekly deadline, and copying not observed directly, so this shows that
+      such rates occur, not how often children do it. A copied answer there is nearly always right; here a harvested one is scored
+      wrong. Two errata to the paper (6, 029901 and 6, 029902) were not read.'
+    sources:
+    - citation: 'Palazzo, D. J., Lee, Y.-J., Warnakulasooriya, R., & Pritchard, D. E. (2010). Patterns, correlates, and reduction
+        of homework copying. Physical Review Special Topics - Physics Education Research, 6(1), 010104.
+        https://doi.org/10.1103/PhysRevSTPER.6.010104'
+      doi: 10.1103/PhysRevSTPER.6.010104
+      locator: 'Section III, p. 3 (shares of students by copied fraction); Table I, p. 3 (mean rates of four classes)'
+      read_level: FULL
+    verdict: 'WIDENS (upper edge): [-7.5, -2.2] against the judgement range [-7.5, -4.5]. Three of the four classes lie above the
+      old top. Provisional until the errata are read.'
+    rival_ranges:
+    - low: -7.5
+      high: -2.9
+      scale: linear
+      reason: 'The mean rate printed for fall 2003 (.113) instead of the shares, which imply about .18. The paper does not explain
+        the difference.'
+    - low: -7.5
+      high: -4.5
+      scale: linear
+      reason: 'The judgement range. Copying in graded university homework may say little about practice by children.'
+    replaces:
+      low: -7.5
+      high: -4.5
+      scale: linear
+      kind: judgement
+    value_outside: false
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5b); not yet audited'
@@ -8493,10 +8522,12 @@ entries:
     high: 3
     scale: log
     kind: judgement
-    basis: 'Judgement, default half to double. No published estimate exists: a weight inside the model''s own construction with
-      no measured counterpart.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE READ (range kept); open-access lead
-      to retry.'
+    basis: 'Judgement, default half to double. One analogue lies inside it: the shares of students by fraction of homework copied in
+      Palazzo et al. 2010 (section III, p. 3, 428 undergraduates) give 1.65 (95 percent 1.44 to 1.90) once the spread from goals is
+      taken out. It covers one term of graded work, and one analogue does not narrow a range.'
+    search: 'A literature search of 3 Dec 2026 left one open-access lead, Palazzo et al. 2010
+      (https://doi.org/10.1103/PhysRevSTPER.6.010104), read in full on 23 Dec 2026: RANGE KEPT. Two errata to the paper were not
+      read.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
