@@ -103,7 +103,7 @@ def on(**kw):
 
 # ---------------------------------------------------------------- the references
 def before(l, px):
-    """practice_count as it was before the setting (LearnerSim bc9e844), copied."""
+    """practice_count as pull request #592 added it, before the setting, copied."""
     M = px >= 0
     a_idx, slot = np.nonzero(M)
     li, k = np.asarray(l, np.int64)[a_idx], px[a_idx, slot]
