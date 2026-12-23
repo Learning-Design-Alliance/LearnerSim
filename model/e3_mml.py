@@ -62,20 +62,12 @@ def _lphi(x):
 
 
 def theta_at(at, a, b, c, d, beta, iters=THETA_ITERS):
-    """Stage 1's theta step (static_items' Newton loop, prior N(0, 2^2)) with the items held at a, b, beta and no
+    """Stage 1's theta step (e3_core.settle_theta, prior N(0, 2^2)) with the items held at a, b, beta and no
     standardisation, so theta is on the given items' scale. Used when a further cycle starts from fitted items."""
     it, y, l = at.i, at.y, at.l
     ci, di = c[it], d[it]
     th = np.zeros(at.nl)
-    for _ in range(iters):
-        z = a[it] * (th[l] + beta * at.x - b[it])
-        L = 1 / (1 + np.exp(-z))
-        P = np.clip(ci + (di - ci) * L, 1e-9, 1 - 1e-9)
-        dP = (di - ci) * a[it] * L * (1 - L)
-        g = np.bincount(l, (y - P) / (P * (1 - P)) * dP, at.nl) - th / 4.0
-        h = np.bincount(l, dP * dP / (P * (1 - P)), at.nl) + 1 / 4.0
-        th = th + np.clip(g / h, -2, 2)
-    return th
+    return GS.settle_theta(th, lambda t: GS.theta_terms(t, l, at.nl, it, y, at.x, a, b, ci, di, beta), iters)
 
 
 def prepare(l, k, i, y, x, a, b, c, d, beta, K):
