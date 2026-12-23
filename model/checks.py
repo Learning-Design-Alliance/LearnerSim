@@ -347,6 +347,50 @@ def step3_answer_short(w, idx, d, item):
     return y, W.judged(w, idx, d, p)
 
 
+class ClockStamp(unittest.TestCase):
+    """WD_CLOCK (D0012): an attempt or a restudy stamps the item it met with the calendar day and with the clock's time, so
+    the lag to the next meeting is the time between them. Without the clock's stamp a later attempt the same day reads the
+    item as never seen."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.saved = W.N_LEARNERS
+        W.N_LEARNERS = 40
+        cls.w = W.build(0)
+        for _ in range(3):
+            W.school_day(cls.w)
+
+    @classmethod
+    def tearDownClass(cls):
+        W.N_LEARNERS = cls.saved
+
+    def meet(self, how):
+        """One meeting with a short item at 10:00, the clock set to 10:10 after it: (world, learners, item met, day)."""
+        w = W.branch(self.w)
+        idx, k = np.arange(W.N_LEARNERS), W.comp(0, 1)
+        w.wd_t[:] = 36000.0
+        if how == "attempt":
+            start = len(w.log["item"])
+            W.attempt(w, idx, 0, np.full(len(idx), k), np.full(len(idx), -1), log=True)
+            item = np.concatenate(w.log["item"][start:])
+        else:
+            item = W.restudy(w, idx, k, item_memory=True)
+        w.wd_t[:] = 36600.0
+        return w, idx, item, W.calendar(w.day)
+
+    def test_a_meeting_stamps_day_and_clock(self):
+        self.assertEqual(W.WD_CLOCK, 1)  # the release base's (D0012)
+        for how in ("attempt", "restudy"):
+            w, idx, item, cal = self.meet(how)
+            np.testing.assert_array_equal(w.last_seen[idx, item], cal, how)
+            np.testing.assert_allclose(w.wd_seen[idx, item], cal + 36000 / 86400, rtol=0, atol=1e-9, err_msg=how)
+
+    def test_the_lag_is_the_time_since(self):
+        for how in ("attempt", "restudy"):
+            w, idx, item, cal = self.meet(how)
+            np.testing.assert_allclose(W.item_lag(w, idx, item, cal), 600 / 86400, rtol=0, atol=1e-9, err_msg=how)
+
+
 class Instrument2C(unittest.TestCase):
     """Instrument per harness (PREREGISTRATION, 2c): defaults are step 3 bit for bit; INSTR_2C = 0 changes nothing;
     an instrument, once set, decides format, options, keyed and lures."""
