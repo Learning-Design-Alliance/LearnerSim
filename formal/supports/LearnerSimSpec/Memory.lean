@@ -3,7 +3,7 @@ import LearnerSimSupports.MemoryReach
 import Mathlib.Data.Complex.ExponentialBounds
 
 /-!
-# Spec of version 1.1.0: memory and forgetting (`model/world.py`)
+# Spec of version 1.2.0: memory and forgetting (`model/world.py`)
 
 Each definition below specifies one function of `model/world.py` on the 1.1.0 release base (`model/release_base.py`:
 G9 5 (M1), G9_GFIX 1; and at world.py's defaults G9_TT 0, G9_DL 0, G9_CONS 0, DUR_FORM 0, R30_LAB_DAYS 0,
