@@ -58,32 +58,33 @@ it unchanged.
 CI's `unit-tests` job runs the quick tests that no other job ran, about two minutes together. The slow ones run once a week on
 `dev` instead (`.github/workflows/weekly.yml`, one job per test; also by hand, from the Actions page, and on a pull
 request that changes that file). GitHub starts scheduled and hand-started runs only from the default branch's copy of a
-workflow, so both begin with the first release that holds the file. The times are one run each on one core (four-core container, up to four tests at once), so read them as rough.
+workflow, so both begin with the first release that holds the file. The times are one run
+each: on GitHub's machine, and on one core of a four-core container with other work beside it.
 
 ### Run weekly
 
-| test | time |
-|---|---|
-| `model/evaluator/test_workarounds.py` | 34 s |
-| `checks/test_readouts.py` | 34 s |
-| `formal/supports/tests/test_open_proofs_cl.py` | 44 s |
-| `checks/test_proxy_block.py` | 1 min |
-| `checks/test_prac_sel.py` | 1 min |
-| `checks/test_practice_switches.py` | 2 min |
-| `checks/test_g9_cons.py` | 2 min |
-| `checks/test_ps_rel.py` | 2 min |
-| `checks/test_quit_log.py` | 2 min |
-| `formal/supports/tests/test_fingerprints6.py` | 3 min |
-| `formal/supports/tests/test_open_proofs_signs.py` | 3 min |
-| `checks/test_n1_low_mean.py` | 5 min |
-| `checks/test_precision_subrun.py` | 5 min |
-| `model/test_switches.py` | 8 min |
-| `checks/test_design_contrast.py` | 11 min |
-| `formal/supports/tests/test_fingerprints5.py` | 12 min |
-| `model/test_clean_switches.py` | 15 min |
-| `model/emulator/test_ensemble_switches.py` | 5 min |
-| `checks/test_grading_item_fit.py` | under 25 min |
-| `FragC4E.test_c1_c2_mutants` in `model/checks.py` (`SLOW=1`) | 3 min |
+| test | on GitHub, setup included | in a busy container |
+|---|---|---|
+| `model/evaluator/test_workarounds.py` | 38 s | 34 s |
+| `checks/test_readouts.py` | 35 s | 34 s |
+| `formal/supports/tests/test_open_proofs_cl.py` | 41 s | 44 s |
+| `checks/test_proxy_block.py` | 28 s | 1 min |
+| `checks/test_prac_sel.py` | 23 s | 1 min |
+| `checks/test_practice_switches.py` | 34 s | 2 min |
+| `checks/test_g9_cons.py` | 42 s | 2 min |
+| `checks/test_ps_rel.py` | 31 s | 2 min |
+| `checks/test_quit_log.py` | 34 s | 2 min |
+| `formal/supports/tests/test_fingerprints6.py` | F6 | 3 min |
+| `formal/supports/tests/test_open_proofs_signs.py` | 51 s | 3 min |
+| `checks/test_n1_low_mean.py` | 1 min | 5 min |
+| `checks/test_precision_subrun.py` | 42 s | 5 min |
+| `model/test_switches.py` | 57 s | 8 min |
+| `checks/test_design_contrast.py` | 2 min | 11 min |
+| `formal/supports/tests/test_fingerprints5.py` | 4 min | 12 min |
+| `model/test_clean_switches.py` | 3 min | 15 min |
+| `model/emulator/test_ensemble_switches.py` | 1 min | 5 min |
+| `checks/test_grading_item_fit.py` | 8 min | over 25 min before the faster fit |
+| `FragC4E.test_c1_c2_mutants` in `model/checks.py` (`SLOW=1`) | 59 s | 3 min |
 
 ### Not run anywhere
 

@@ -4,7 +4,7 @@ answers each, grades drawn by grading.respond from known a, b, with assessment a
 (e3_core.static_items) fitted with the scheme's likelihood installed. Pass: corr(b_hat, b) >= .95, |mean(b_hat - b)|
 <= .15, corr(a_hat, a) >= .6, for every scheme; and the Bernoulli fit of the same categorical grades shows the shift
 this fixes (|mean(b_hat - b)| > .3), so the test can see it; and with no noise the binary likelihood fits exactly
-what the Bernoulli stage fits. About 12 minutes on one core, so a manual check, not a CI step:
+what the Bernoulli stage fits. About 8 minutes on GitHub's machine, so it runs weekly (weekly.yml):
     python3 checks/test_grading_item_fit.py
 """
 import sys
