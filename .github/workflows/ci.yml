@@ -436,6 +436,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_format_offset.py
+      - name: "E3's configuration for corpora of XES3G5M's grain is the settings it names, bit for bit, and changes no default (checks/test_e3_item_count_config.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_item_count_config.py
       - name: "G9's switch combinations are refused at the build, not at the first memory event (checks/test_g9_config.py)"
         env:
           OMP_NUM_THREADS: "1"

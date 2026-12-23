@@ -326,6 +326,23 @@ E3_EARLIER = {"item_pool": "centre", "loadings_tau": None, "nest": None}   # the
 E3_POOL_K16P = {"item_pool": E3_ITEM_POOL, "loadings_tau": E3_K16P_TAU, "nest": None}   # D0077's defaults (pooling, K16P)
 E3_BEFORE_NEST = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": None}   # D0078's calibration (no NEST)
 E3_WITH_NEST = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": "on"}     # D0080's calibration (NEST on)
+# A configuration for a corpus of XES3G5M's grain, which a caller asks for and which is never a default: many questions
+# on each component, and questions that come back, some within the day and some days later. Practice is counted on the
+# questions themselves, an earlier answer's share halving every E3_ITEM_COUNT_DAYS days, with NEST on at its shipped
+# variances (NEST_DEFAULT). A pre-registered development reading on XES3G5M's training learners, which forecast each set
+# of answers that share a timestamp from its start, found this count better than the count on components, NEST on under
+# both; it has not been read with NEST off. Keep the half-life: there, a count on questions that never fades did worse on
+# questions that came back after a day or more. On a second corpus (Junyi 2015) the halving was not shown to help, so
+# another corpus needs a reading of its own. Give calibrate each question's format (item_mc), as the reading did.
+E3_ITEM_COUNT_DAYS = 2.0
+
+
+def e3_item_count(n_items: int) -> dict:
+    """calibrate's settings for a corpus of XES3G5M's grain (above):
+        m = calibrate(ob, item_comp, item_mc, K, **e3_item_count(len(item_comp)))
+        o = run_filter(Att(practice_obs(ob, m.meta["practice"], m.meta["practice_half_life"])), m)
+    nest_select given beside them chooses NEST's variances; its answers need practice_obs too."""
+    return {**E3_WITH_NEST, "practice": np.arange(n_items), "practice_half_life": E3_ITEM_COUNT_DAYS}
 
 
 def e3_defaults(item_pool, loadings_tau, lik=False, gap_term=None, item_unc=None) -> tuple:
