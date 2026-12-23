@@ -207,6 +207,8 @@ functions:
   fatigue_z: effort-state
   fatigue_sd: effort-state
   fatigue_slope: effort-state
+  lower_effort: effort-state
+  low_stakes_effort: effort-state
   fatigue_position: effort-state
   pos_drift_u: effort-state
   pos_drift: effort-state
@@ -532,6 +534,7 @@ constants:
     - fatigue_slope (dead)
     - fatigue_z (dead)
     - lessons
+    - low_stakes_effort (dead)
     - make_friends
     - new_cycle
     - peer_weight
@@ -2047,8 +2050,8 @@ constants:
     - help_disp (dead)
   COPY:
     owner: help-seeking-gaming
-    reason: 'answers copied from a person or the web (off): their own chance, right-answer chance and learning, by school level and stakes; not
-      fitted, no band; byte-identical off (checks/test_copy.py)'
+    reason: 'answers copied from a person or the web (off): their own chance, right-answer chance and learning, by school
+      level and stakes; not fitted, no band; byte-identical off (checks/test_copy.py)'
     read_in:
     - attempt
     - test_score
@@ -2082,6 +2085,22 @@ constants:
     reason: 'COPY (off): what an exam adds to homework; a labelled range from self-reports'
     read_in:
     - copy_chance (dead)
+  LOW_STAKES:
+    owner: effort-state
+    reason: 'the rival "less effort on a test that does not count" (off): learners try less on a test the caller marks so;
+      not fitted, no band; byte-identical off (checks/test_low_stakes.py)'
+    read_in:
+    - test_score
+  LOW_STOP:
+    owner: effort-state
+    reason: 'LOW_STAKES (off): the share of learners who barely try; from adults (Attali 2016), a labelled range'
+    read_in:
+    - low_stakes_effort (dead)
+  LOW_EASE:
+    owner: effort-state
+    reason: 'LOW_STAKES (off): the effort everybody else loses; no source in these units'
+    read_in:
+    - low_stakes_effort (dead)
   COPY_RIGHT:
     owner: help-seeking-gaming
     reason: 'COPY (off): the chance that a copied answer is right; judgement'
@@ -2920,13 +2939,14 @@ constants:
     - probe_u
   MIS_RISE:
     owner: misconceptions
-    reason: 'the rival needs-some-knowledge (off): the fragment''s chance of answering climbs with the share of limit before it
-      falls; not fitted, no band; byte-identical off (checks/test_mis_rise.py)'
+    reason: 'the rival needs-some-knowledge (off): the fragment''s chance of answering climbs with the share of limit before
+      it falls; not fitted, no band; byte-identical off (checks/test_mis_rise.py)'
     read_in:
     - fires
   MIS_RISE_R0:
     owner: misconceptions
-    reason: 'MIS_RISE (off): the gate at no knowledge; a labelled range from Sadler 1998, students in Grades 8 to 12 and older'
+    reason: 'MIS_RISE (off): the gate at no knowledge; a labelled range from Sadler 1998, students in Grades 8 to 12 and
+      older'
     read_in:
     - fires (dead)
   MIS_RISE_AT:
@@ -3606,8 +3626,8 @@ constants:
     - test_score (dead)
   QUIT_SUCC:
     owner: attribution-persistence
-    reason: 'the rival quit-after-success (off): a flat chance that a correct answer ends the sitting; no source for its size, not
-      fitted, no band; byte-identical off (checks/test_quit_after_success.py)'
+    reason: 'the rival quit-after-success (off): a flat chance that a correct answer ends the sitting; no source for its
+      size, not fitted, no band; byte-identical off (checks/test_quit_after_success.py)'
     path: quitting (after a correct answer)
     read_in:
     - school_day

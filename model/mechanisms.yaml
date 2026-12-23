@@ -1057,6 +1057,11 @@ mechanisms:
     claim: "One scalar per attempt (tau) carries effort and focus and drives accuracy, rapid guessing, response time and learning (world.effort; attempt; test sittings with stamina)."
     current_form: "tau = value or self-concept motive + .4 conscientiousness + class incentive + day state + engagement episode + goals + identity x difficulty - helplessness + daily noise; tests add item noise and a stamina slope"
     rivals:
+      - name: "less effort on a test that does not count"
+        mechanism: "learners try less on a test they know does not count: a few barely try and score at chance, and everybody else may ease off (Attali 2016)"
+        switch: "LOW_STAKES (0 at the base), with LOW_STOP and LOW_EASE; a caller marks such a test with test_score(counts=False)"
+        discriminating_prediction: "the same learners score lower, and more spread out, on a test that does not count than on one that does, with some near chance; the form gives the two the same scores"
+        falsification_signature: "the same learners on both kinds of test, in balanced order: a difference in means whose interval excludes the fall that LOW_STOP gives, with no more learners near chance on the test that does not count, sinks this rival for that population. No target yet"
       - name: "no rate drift"
         mechanism: "the learning rate does not drift: DRIFT_SD 0 (removal test)"
         discriminating_prediction: 'grey-box S3 found learner-level dynamics NOT JUSTIFIED; held-out targets in band with
