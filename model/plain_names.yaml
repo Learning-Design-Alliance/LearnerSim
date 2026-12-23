@@ -624,7 +624,7 @@ entries:
   name: Fresh learning fades only once
   text: >-
     When on, the fresh part of a skill is not faded twice, once quickly and once slowly. Off brings back an
-    earlier error.
+    earlier error. Two other settings share a slow loss between the fresh and the lasting part in another way.
   code: decay_to
 - id: G9_M1_FB
   kind: constant
