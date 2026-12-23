@@ -1616,6 +1616,8 @@ def fit_loadings(at: Att, m: Model, tau: float, graph=None, prior=None, passes=K
 #       answered on. FORM20 the mean residual of their last FORM_WINDOW answers, sum res / (n + COVAR_KAPPA); FORMU the
 #       deviation X_A on the unit A answered just before (the mean over its units when that answer had several). Both are
 #       0 on the first answer of a calendar day (ls = 0): carried over a night, form made that answer's forecast worse.
+#       Every row above the target is read. When a learner's answers arrive in sets, a caller forecasts each answer from the
+#       rows before its set: form still helps read that way, by less (D0084).
 #   The forecast (covar_design, fit_combiner): a logistic model [1, g, lq, lp, ls, logit P] with P the estimator's
 #       one-step forecast (E3, with K16's loadings and the graph prior when set), plus [COVAR, ICOVAR] when that term
 #       is on (covar=True), plus [FORM20, FORMU] when form is on (form=True), ridge 1e-4, fitted on the caller's training
