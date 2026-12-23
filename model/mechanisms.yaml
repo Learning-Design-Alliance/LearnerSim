@@ -5343,6 +5343,13 @@ mechanisms:
         hard-item failures to the task; P(ability | fail) .20 at p .9, .10 at p .1); <= 1.0 with the interval''s upper end
         below 1.10, on a log whose floor finds a planted 1.14, sinks the form in favour of error-run-quitting. Also S2: no
         mindset x failures interaction on next-day effort (below)'
+    - id: quit-after-success
+      mechanism: 'learners also stop assigned practice after a correct answer, not only after an error (#427)'
+      switch: QUIT_SUCC (0 at the base), a flat chance per correct answer
+      discriminating_prediction: some sittings end, with assigned work left, on a correct answer; the form ends none there
+      falsification_signature: 'on a log that records what was assigned, the share of sittings left unfinished whose last answer
+        was correct: a share of zero, with enough sittings to see a small one, sinks this rival. A log that does not record what was
+        assigned cannot say, because finished work also ends on correct answers. No target yet'
     open_items:
       - "Q_AB reads a per-learner last_attr that is stale or cross-domain on ~30% of ability reads (audit 12 Nov,
         out/audit/at4r-miss-audit-2026-11-12.md; item q-ab-last-attr-switch); inside the model AT4_r runs through

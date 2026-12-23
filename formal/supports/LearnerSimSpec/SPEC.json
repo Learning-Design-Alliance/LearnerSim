@@ -1063,6 +1063,13 @@
    "from": "5088676e0459da241bbae0b86c25e8cc416ff45951b9e0fa0290fc4edadc2f4e",
    "to": "99d96e81b9ed96c5729eefe21686eed9f1df9723de477ba04f86d1e097a5f7f7",
    "reason": "Answers copied from a person or the web, a branch behind COPY, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_copy.py OFF, against the pre-switch world.py). On, a copied attempt is a guess for memory and practice, as a harvested one is, and its gain is COPY_LEARN's; the spec does not cover that"
+  },
+  {
+   "file": "model/world.py",
+   "function": "school_day",
+   "from": "ec367ab48b7b766353340e23137de5beb94d9ec12679cbe13c75c4c6ace1073b",
+   "to": "13a7772fcb32d6ef5e87a40483b7f4c73a0cca16ed3c8f0f524f2047d2ee2b66",
+   "reason": "Stopping a sitting after a correct answer, a branch behind QUIT_SUCC, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_quit_after_success.py OFF, against the pre-switch world.py). On, a correct answer can end the sitting too; the spec assumes QUIT_SUCC 0"
   }
  ]
 }
