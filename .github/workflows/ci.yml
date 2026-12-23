@@ -473,6 +473,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_m3_qw.py
+      - name: "Being right and keeping one's answer in a pair (checks/test_pair_keep.py; D0088)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_pair_keep.py
       - name: "The evaluator's own tests (model/evaluator/test_evaluator.py)"
         env:
           OMP_NUM_THREADS: "1"
