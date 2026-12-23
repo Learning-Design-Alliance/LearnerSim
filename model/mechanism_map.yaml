@@ -81,6 +81,7 @@ functions:
   probe_u: observation-measurement
   puberty: age-development
   quit_chance: attribution-persistence
+  success_stops: attribution-persistence
   rate: response-and-within-task-learning
   atl_mult: response-and-within-task-learning
   readiness: chunking
@@ -542,6 +543,7 @@ constants:
     - rich_score
     - school_day
     - start_adolescence
+    - success_stops (dead)
     - test_score
     - to_middle_school
     - v8e2_value_update (dead)
@@ -3602,6 +3604,14 @@ constants:
     read_in:
     - attempt (dead)
     - test_score (dead)
+  QUIT_SUCC:
+    owner: attribution-persistence
+    reason: 'the rival quit-after-success (off): a flat chance that a correct answer ends the sitting; no source for its size, not
+      fitted, no band; byte-identical off (checks/test_quit_after_success.py)'
+    path: quitting (after a correct answer)
+    read_in:
+    - school_day
+    - success_stops (dead)
   QUIT_CURVE:
     owner: attribution-persistence
     reason: 'row 12 (off): the measured quitting curve in quit_chance, beside Q_RUN'

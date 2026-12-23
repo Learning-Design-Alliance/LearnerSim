@@ -332,6 +332,13 @@ jobs:
           # the pre-switch code is read from git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 checks/test_mis_rise.py
+      - name: "Stopping a sitting after a correct answer (QUIT_SUCC), off byte-identical to the code before it, and its invariants (checks/test_quit_after_success.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the pre-switch code is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_quit_after_success.py
       - name: "Answers copied from a person or the web (COPY), off byte-identical to the code before it, and its invariants (checks/test_copy.py)"
         env:
           OMP_NUM_THREADS: "1"
