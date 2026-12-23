@@ -1,6 +1,6 @@
 
 <h1>Methods and results</h1>
-<p class="lede">How version 1 was built and tested, and what its release 1.2.0 found. Each section starts in plain
+<p class="lede">How LearnerSim was built and tested, and what release 1.2.0 found. Each section starts in plain
   words; open <em>More detail</em> for the full account with version 1.2.0's numbers, and <em>For researchers and
   engineers</em> for the technical definitions.</p>
 
@@ -100,7 +100,7 @@
 <p>Each entry also records how certain the process model is, on a ladder from <em>stated</em> to <em>robust</em> (see
   <a href="theory.html#certainty">how certain each part is</a>). Every setting of the simulator has one of four roles:
   sourced, fitted, judgment or structural. About half of the settings rest on judgment; the
-  <a href="progress.html#settings">Progress page</a> counts them by role, at version 1 and now.</p>
+  <a href="progress.html#settings">Progress page</a> counts them by role, at version 1.2.0 and now.</p>
 </div>
 </div></details>
 </section>
@@ -200,7 +200,7 @@
 
 <section aria-labelledby="calibration">
 <h2 id="calibration">Joint calibration</h2>
-<p class="plain">Tuning the model means adjusting its numbers until it reproduces the findings it is tuned to, a little like tuning an instrument against a reference note. Version 1 tried a final tuning, but the best new setting would have pushed another finding out of range, so, by a rule written beforehand, it was not adopted. On version 1.2.0's base, 26 of the 32 tuned findings the calibration scores lie within their ranges.</p>
+<p class="plain">Tuning the model means adjusting its numbers until it reproduces the findings it is tuned to, a little like tuning an instrument against a reference note. A final tuning was tried, but the best new setting would have pushed another finding out of range, so, by a rule written beforehand, it was not adopted. On version 1.2.0's base, 26 of the 32 tuned findings the calibration scores lie within their ranges.</p>
 <details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
 <div class="prose">
 <p>The settings are calibrated jointly, against the tuned targets only, by a rule written before any run. Every target
@@ -227,7 +227,7 @@
   also moved the correlation between mathematics and verbal attainment from 0.214 to 0.431, out of
   its band of 0.15 to 0.35, and turned the spacing known answer from a pass to a fail. So no setting was adopted. A
   constrained refit, designed after those readings and therefore after the fact, failed its own confirmation, and the
-  version 1 base kept its earlier settings.</p>
+  base kept its earlier settings.</p>
 <p><strong>One setting corrected in version 1.2.0.</strong> How strongly a simulated student's sense of the
   teacher's support carries from one week to the next is now .976 (LearnerSim decision D0076). Its source reports a
   correlation of .41 between grades 5 and 6, a school year of 36 weeks apart
@@ -260,15 +260,15 @@
 
 <section aria-labelledby="heldout">
 <h2 id="heldout">Findings held out from calibration</h2>
-<p class="plain">The real test is findings the model never saw while it was being tuned. Version 1.0.0 read them once, on version 1's earlier base. Version 1.2.0 does not carry that reading, because it has not been read on the base this version ships on; it remains a result of versions 1.0.0 and 1.1.0.</p>
+<p class="plain">The real test is findings the model never saw while it was being tuned. Version 1.0.0 read them once, on the base used before version 1.2.0. Version 1.2.0 does not carry that reading, because it has not been read on the base this version ships on; it remains a result of versions 1.0.0 and 1.1.0.</p>
 <details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
 <div class="prose">
 <p>A held-out target is set aside from fitting, and it can test the model only if no choice that shaped the model
   could have depended on it. The registry keeps the clauses and bands of the held-out targets outside the public
   repository. The same reading measured each process model's <em>fingerprint</em>: the held-out targets that move
   clearly when the process model is switched off. A process model with no fingerprint cannot be checked against
-  held-out data, because removing it changes nothing a target can see. Those readings were made on version 1's earlier
-  base and are reported in versions 1.0.0 (DOI <a href="https://doi.org/10.5281/zenodo.24693808">10.5281/zenodo.24693808</a>)
+  held-out data, because removing it changes nothing a target can see. Those readings were made on the base used
+  before version 1.2.0 and are reported in versions 1.0.0 (DOI <a href="https://doi.org/10.5281/zenodo.24693808">10.5281/zenodo.24693808</a>)
   and 1.1.0 (DOI <a href="https://doi.org/10.5281/zenodo.24987476">10.5281/zenodo.24987476</a>).</p>
 </div>
 </div></details>
@@ -294,11 +294,11 @@
 </ul>
 <p>Where several forms of a process remain defensible, the default is chosen by testing them, not by argument. Each
   form is run on the same configuration and seeds, scored by how close its results come to every published finding it
-  affects, and given a probability of being the better form, starting from no preference. Version 1 chose three
-  defaults this way: how much one study session stores in memory, the cost of studying worked steps a learner already
+  affects, and given a probability of being the better form, starting from no preference. Three
+  defaults were chosen this way: how much one study session stores in memory, the cost of studying worked steps a learner already
   knows, and how a night of sleep acts on memory.</p>
 <p>Every rival with a built switch was then sorted against the design advice by a rule written before the run. That
-  sort was read on version 1's earlier base, and it has not been read on the base version 1.2.0 ships on, so its
+  sort was read on the base used before version 1.2.0, and it has not been read on the base version 1.2.0 ships on, so its
   results, among them version 1.1.0's statement that no rival reversed a recommendation, are not claims of version
   1.2.0. They remain in versions 1.0.0 and 1.1.0.</p>
 </div>
@@ -316,7 +316,7 @@
   2008</a>). LearnerSim does the same with rival forms. Three rival forms were carried together, each on or off, giving
   eight <em>configurations</em>: no memory of individual items; a single logistic response with no state of knowing
   but for a slip; and learners who do not get better at telling problem types apart. Each configuration was
-  history-matched on its own. This reading was made on version 1's earlier base and is not carried into version
+  history-matched on its own. This reading was made on the base used before version 1.2.0 and is not carried into version
   1.2.0.</p>
 <p>The advice is then judged without weighting any configuration, following methods that prefer a decision that holds
   across every plausible model over one that is best under a single model
@@ -330,7 +330,7 @@
 
 <section aria-labelledby="advice">
 <h2 id="advice">The design advice</h2>
-<p class="plain">Given the same simulated learners, the model compares two ways of teaching. Version 1.0.0's design advice, and its reading across the world ensemble, were read on version 1's earlier base. They have not been read on the base version 1.2.0 ships on, so they are not results of version 1.2.0; they remain in versions 1.0.0 and 1.1.0. What version 1.2.0 found about teaching designs is under <a href="#known">known answers</a> and <a href="#mastery">mastery claims</a>.</p>
+<p class="plain">Given the same simulated learners, the model compares two ways of teaching. Version 1.0.0's design advice, and its reading across the world ensemble, were read on the base used before version 1.2.0. They have not been read on the base version 1.2.0 ships on, so they are not results of version 1.2.0; they remain in versions 1.0.0 and 1.1.0. What version 1.2.0 found about teaching designs is under <a href="#known">known answers</a> and <a href="#mastery">mastery claims</a>.</p>
 <details class="depth"><summary><span class="tag">More detail</span>How a comparison is judged</summary><div class="inner">
 <div class="prose">
 <p>The design advice comes from paired comparisons on the same simulated learners. A comparison is settled when its
@@ -399,15 +399,15 @@
 <p>An earlier research release scored published knowledge-tracing models under one protocol on three tutor corpora
   (<a href="https://doi.org/10.5281/zenodo.24484160">Porcaro, 2026</a>). E3 was scored under the same protocol. On EDM
   Cup 2023 (<a href="https://doi.org/10.17605/OSF.IO/YRWUH">Heffernan &amp; Prihar, 2023</a>), a corpus not used to
-  develop it, E3 in version 1's default form, which discounts older evidence by the activation law of
+  develop it, E3 in version 1.2.0's default form, which discounts older evidence by the activation law of
   <a href="https://doi.org/10.1207/s15516709cog0000_14">Pavlik and Anderson (2005)</a>, scores a mean AUC of 0.8344
   (lowest fold 0.8317, highest 0.8379), inside the range registered for it before any run. In single unpaired fits that
   places it fourth of eight models, about .001 below the model above it (IEKT, .8353) and .005 above the one below
   (DKT, .8291), and above Best-LR. The benchmark trained its deep models for at most 20 epochs, stopping after two
   without improvement, and did not record where each fit stopped, so some of their scores may be floors and the order could
-  change with longer training. The form as flown scored 0.8320. The release rates the claim low: the version 1
+  change with longer training. The form as flown scored 0.8320. The release rates the claim low: that
   form's range was registered with the flown form's score already known, and the rank rests on a gap of about .001,
-  inside the range of the folds. Version 1's default form has not flown.</p>
+  inside the range of the folds. Version 1.2.0's default form has not flown.</p>
 <h3>Decaying old evidence before predicting</h3>
 <p>E3 discounts old evidence when it next updates. An alternative decays the evidence for the time elapsed before each
   prediction. On held-out answers after gaps of 7 days or more, the difference in log loss per answer, the current
@@ -564,7 +564,7 @@
   setting or formula changes, and a change then waits for the next registered run on fresh seeds. Runs made while
   designing the model are design history, not evidence.</p>
 <p>The research and writing were carried out by the author, David S. Porcaro, over about three months of near-daily
-  work with Claude Code (Claude Opus 5.5, Anthropic), an AI coding agent. Version 1's targets were graded by AI models,
+  work with Claude Code (Claude Opus 5.5, Anthropic), an AI coding agent. The simulator's targets were graded by AI models,
   and the reviews each process model must answer include one from a different family of AI model. The author works with
   the Learning Design Alliance, which also builds learning authoring software. The model's settings, code and records
   are published in full, and the test flights were registered and their code checked before any held-out data were
