@@ -705,8 +705,30 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). The off-event
-      lead sits below the range.'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). The
+      off-event lead sits below the range. A second search, 23 Dec 2026, with a blind range reviewer: NO RANGE
+      ADOPTED; the candidate is kept as a rival range.'
+    rival_ranges:
+    - low: 0.5
+      high: 5
+      scale: log
+      centre: 1.6
+      reason: 'Not adopted: the event differs. S0 is set by a success on an item never studied before; the MaiMemo
+        half-life is for an item already studied, taken here after one recall a day later, and gives .05 to .8 days if
+        the recall is the same session. Only the first rating in FSRS is close to the event, so one source stands. The
+        two share an author, not data, and both are mostly adults with word lists or flashcards.'
+      sources:
+      - citation: 'Open Spaced Repetition. (2026). fsrs-rs [Computer software]. GitHub.
+        https://github.com/open-spaced-repetition/fsrs-rs'
+        doi: NONE
+        locator: 'src/inference_v6.rs and src/inference_v7.rs, default parameters 1 to 4: stability in days (recall
+          .9) after a first rating of Hard 1.2931 and 2.2395, Good 2.3065 and 3.9221'
+        read_level: PARTIAL
+      - citation: 'MaiMemo. (2022). SSP-MMC [Computer software]. GitHub. https://github.com/maimemo/SSP-MMC'
+        doi: NONE
+        locator: 'model/utils.py, cal_start_halflife (half-life after first learning, -1/log2(.925 - .05 d)) and
+          cal_recall_halflife'
+        read_level: PARTIAL
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
@@ -1349,7 +1371,11 @@ entries:
     basis: 'Judgement, default half to double. No published estimate exists: a weight inside the model''s own construction with
       no measured counterpart. A person-by-item residual SD on the logit; misfit of real Rasch data would bound it but none
       was read for the model''s items.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). A
+      second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED: one source, an upper bound. College
+      students answered the same 30 physics items a week apart: 82% of right answers were right again and 19% of wrong
+      ones became right (Lasry et al., 2011, 10.1119/1.3602073, section V). That implies a lasting learner-by-item SD
+      of about 3 to 4 logits, raised by memory for the first answers and by misconceptions, which are modelled apart.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
@@ -4810,6 +4836,23 @@ entries:
           interquartile range was 0.018'; 'median interquartile ranges of 0.015 log odds for upper elementary'; median overall
           learning rate .09 log odds
         read_level: FULL
+    - low: 0.1
+      high: 0.3
+      scale: linear
+      centre: 0.17
+      reason: 'Not adopted: one complete estimate. SD of log learning speed (.34 to .37, adults) times its correlation
+        with IQ (-.46) is .16 to .17. In grades 4 to 6 the correlation of trials to criterion with IQ is .50 to .69
+        (Gettinger & White, 1979, 10.1037/0022-0663.71.4.405, abstract only), but the SDs there have not been read.'
+      sources:
+      - citation: 'Zerr, C. L., Berg, J. J., Nelson, S. M., Fishell, A. K., Savalia, N. K., & McDermott, K. B. (2018).
+        Learning efficiency: Identifying individual differences in learning rate and retention in healthy adults.
+        Psychological Science, 29(9), 1436-1450. https://doi.org/10.1177/0956797618772540'
+        doi: 10.1177/0956797618772540
+        locator: 'Study 1 results (tests to criterion M 8.3, SD 2.9, day 1; 7.6, 2.8, day 2; n 281); Study 2 method (M
+          9.3, SD 3.6, n 92); Table 5 (tests to criterion with WASI-II FSIQ-2 -.46, computation span -.11)'
+        read_level: PARTIAL
+    search: 'A second search, 23 Dec 2026, with a blind range reviewer: NO RANGE ADOPTED; the candidate is kept as a
+      rival range until the SDs of Gettinger & White (1979) are read.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
@@ -8883,6 +8926,10 @@ entries:
         locator: Method, Procedure (scale 1 'Not at all confident' to 10 'Highly confident'); Results, Table 5 (own confidence
           .22, SE .05; partner confidence -.18, SE .05) and the text above it
         read_level: FULL
+    search: 'A second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED by a source independent of
+      the targets. Adults shown an argument against a wrong answer changed it no more often when less confident: 36%
+      and 42% for the lower and upper half, n 166; 35% and 48%, n 50 (Trouche, Sander & Mercier, 2014,
+      10.1037/a0037099, Experiments 2a and 2b). That is a response to an argument, not to a bare answer.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
@@ -8957,6 +9004,10 @@ entries:
           of keeping one's answer increased 4.48 times (2.92-6.89)'); Method, Participants and Table 1 (208 students, 1657 responses,
           86 questions)
         read_level: FULL
+    search: 'A second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED, sign positive. In
+      fifth-grade groups holding a right answer it won in 6 of 6, 8 of 9 and 8 of 13 (Trouche, Sander & Mercier, 2014,
+      10.1037/a0037099, Experiment 4). No study measures the strength of a reason, or mastery, from 0 to 1, so the
+      size is set by assumption.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
@@ -9997,8 +10048,15 @@ entries:
     basis: 'Judgement. No published estimate exists: a weight inside the model''s own construction with no measured counterpart.
       A probability weight, bounded by 1; lower end half. Dual-process familiarity estimates (e.g. remember/know) are in other
       units and not mapped.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). Searched the
-      literature list (the article list) for recall-versus-recognition comparisons on the same items.'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).
+      Searched the literature list (the article list) for recall-versus-recognition comparisons on the same items. A
+      second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED. The same items open and in choice
+      form give FAM_REC times familiarity, and familiarity is unmeasured. Undergraduates: 64.7% open, 75.7% choice of
+      5 (Sangwin & Jones, 2017, 10.1007/s10649-016-9725-4, Table 4 and section 3.3), a product of .28. Eighth graders:
+      open scores are at or above choice scores corrected for guessing (Attali, Laitusis & Stone, 2016,
+      10.1177/0013164415612548, Table 2, matched content but different items; Birenbaum & Tatsuoka, 1987,
+      10.1177/014662168701100404, Table 2), which no value of 0 or more can give. Distractors built from common errors
+      pull choice scores below the guessing floor, and this form has no term for that.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6a: levels of mastery, transfer span, discrimination (set before
@@ -10165,7 +10223,12 @@ entries:
     basis: 'Bounded to [0, 1] by its update (span += x (1 - span)); the double stays inside. No published estimate of this quantity
       exists: it is a weight inside the model''s own construction with no measured counterpart. Default half-to-double on a
       log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). A
+      second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED. Undergraduates who solved before a
+      hint, over all who solved: .92 where story and problem are alike, .47 and .55 where one feature differs, .28
+      where both do (Holyoak & Koh, 1987, 10.3758/BF03197035, Table 2); at age 11, 9 and 3 of 10 (Holyoak, Junn &
+      Billman, 1984, 10.2307/1129778). No study measures distance on the scale used here, so the slope is not
+      identified, and at the start only NOTICE_K x SPAN0 + NOTICE_0 can be seen.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6a: levels of mastery, transfer span, discrimination (set before
@@ -10426,9 +10489,14 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND for the slope (current range
-      kept). The level bound (K >= ~12 at NOTICE_0 2, if remote analogs are at maximum distance) is passed to the joint calibration
-      of NOTICE_0 and NOTICE_K.'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND for the slope
+      (current range kept). The level bound (K >= ~12 at NOTICE_0 2, if remote analogs are at maximum distance) is
+      passed to the joint calibration of NOTICE_0 and NOTICE_K. A second search, 23 Dec 2026, with a blind range
+      reviewer: NO RANGE SUPPORTED. Undergraduates who solved before a hint, over all who solved: .92 where story and
+      problem are alike, .47 and .55 where one feature differs, .28 where both do (Holyoak & Koh, 1987,
+      10.3758/BF03197035, Table 2); at age 11, 9 and 3 of 10 (Holyoak, Junn & Billman, 1984, 10.2307/1129778). No
+      study measures distance on the scale used here, so the slope is not identified, and at the start only NOTICE_K x
+      SPAN0 + NOTICE_0 can be seen.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6a: levels of mastery, transfer span, discrimination (set before
@@ -10463,7 +10531,12 @@ entries:
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Half-to-double (1-4, i.e. .73-.98 noticing at distance = span); 0 (a 50% gate at the span''s edge) is a defensible
       rival read of ''span'', so the lower end could extend to 0.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). A
+      second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED. Undergraduates who solved before a
+      hint, over all who solved: .92 where story and problem are alike, .47 and .55 where one feature differs, .28
+      where both do (Holyoak & Koh, 1987, 10.3758/BF03197035, Table 2); at age 11, 9 and 3 of 10 (Holyoak, Junn &
+      Billman, 1984, 10.2307/1129778). No study measures distance on the scale used here, so the slope is not
+      identified, and at the start only NOTICE_K x SPAN0 + NOTICE_0 can be seen.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v6a: levels of mastery, transfer span, discrimination (set before
@@ -16513,7 +16586,11 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). A
+      second search, 23 Dec 2026, with a blind range reviewer: NO RANGE SUPPORTED: one source. Four pupils in each of
+      four grade 5 and 6 units knew 41% to 56% of the concepts before the unit (Nuthall, 2000, ERIC ED455205, Table 2;
+      science and social studies, no mathematics; item formats not reported). That would put this constant at .26 to
+      .69, above the range in use.'
   verified_by: unverified
   audit: []
   notes: 'Lifted from the registered literal "starting level 0.12 k-tilde exp(0.2 h)": ''no source for 0.12 or exp(0.2h)''
