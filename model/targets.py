@@ -148,9 +148,16 @@ RESTATED = {"C4_bottom": "C4S_bottom", "C4_top": "C4S_top", "C4_gap": "C4S_gap",
             # and is named by nobody under the registered count rule (D0042), in place of one help event making
             # a tie (D0071)
             "M4_isolates": "M4N_isolates",
+            # the second eigenvalue over the first, in classes not taught the misconception (D0086): the source's
+            # classes had ordinary teaching, and the inverse has no pole. Its band is the old one's, inverted (INVERTED)
+            "KPc_ratio": "KPc_second_ord",
             # P8 read on its own instrument's reliability (D0030): MAP's observed .85-.89 is at marginal reliability
             # .95-.98, which the harness's 40-item sitting cannot reach; the latent band is CORRECTED's P8_pre_post_dis
             "P8_pre_post": "P8_pre_post_dis"}
+
+
+# Restated as the inverse of the old statistic: the band goes through 1/x, so its edges swap.
+INVERTED = {"KPc_ratio"}
 
 
 def pattern_id(stat: str) -> str:
@@ -170,6 +177,10 @@ def current() -> dict:
             if old in b:  # a held-out band is absent without the private file (D0068)
                 b[new] = b[old]
         b.update(CORRECTED)  # after restating: a restated statistic may carry a corrected band
+        for old in INVERTED & set(b):  # after CORRECTED, so the band inverted is the live one
+            lo, hi = b[old]
+            assert 0 < lo < hi, old
+            b[RESTATED[old]] = (1 / hi, 1 / lo)
         public = [new for old, new in RESTATED.items() if new not in b and not _SB.held_out(new)]
         if public:  # a held-out statistic restated under a name that is not held out, with no band of its own here
             import targets_files

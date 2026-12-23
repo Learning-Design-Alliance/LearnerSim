@@ -27,3 +27,15 @@ def set_before_d0076(M) -> None:
     for k, v in BEFORE_D0076.items():
         assert hasattr(M, k), k
         setattr(M, k, type(getattr(M, k))(v))
+
+
+# D0085 (23 Dec 2026): six base values moved to the nearest edge of their sources' ranges. The identity tests whose
+# pre-switch code predates it compare at the earlier values, as for D0029 and D0076 above.
+BEFORE_D0085 = {"GAMMA_R": 0.5, "G_STAB": 3.0, "PROF0": 0.6, "SOC_SD": 0.7, "STATE_SD": 0.45, "TAKEOVER": 0.12}
+
+
+def set_before_d0085(M) -> None:
+    """Set the six back to their values before D0085 on a loaded world module (the current one, never the pre copy)."""
+    for k, v in BEFORE_D0085.items():
+        assert hasattr(M, k), k
+        setattr(M, k, v)

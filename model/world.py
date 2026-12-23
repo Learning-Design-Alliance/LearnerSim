@@ -376,11 +376,11 @@ R_INTRINSIC = 0.002
 G_PRACTICE = 0.0416837  # release base: fitted jointly (D0064); 0.04 before D0064 (v0 judgement)
 MEM_DUR = 0.3
 FSRS_C, FSRS_F = 0.5, 19 / 81
-S0, G_STAB, S_EXP, R_EFF, FAIL_FRAC, STUDY_FRAC = 1.0, 3.0, 0.17, 0.8, 0.5, 0.2
+S0, G_STAB, S_EXP, R_EFF, FAIL_FRAC, STUDY_FRAC = 1.0, 9.0, 0.17, 0.8, 0.5, 0.2
 KC_HALF, FLOOR_FRAC = 195.0, 0.5
 SUMMER_DAYS, SUMMER_AT = 84, 180
 GAMMA_L = 0.6
-GAMMA_R = 0.5
+GAMMA_R = 0.7
 # LearnerSim #474: an assisted attempt's two literals, named at their values (no behaviour change): the worked steps
 # it removes from the unautomated count, and its direct lift on the response logit
 ASSIST_STEPS, ASSIST_ETA = 2, 0.5
@@ -687,7 +687,7 @@ G_LESSON = 0.159941  # release base: fitted jointly (D0064); 0.35 before D0064 (
 RATE_B, RATE_V = 0.3, 0.3
 E_INNER = 3.0
 KAPPA_NEAR = 0.05
-STATE_SD, DAILY_SD, EFF_HALF = 0.45, 0.45, 0.44414069820090835
+STATE_SD, DAILY_SD, EFF_HALF = 0.3, 0.45, 0.44414069820090835
 # EFF_HALF: the day state's half-life in school days (D0029: ln .5/ln .21, carry-over .21; was 10; a float, so OVERRIDE sets
 # a fractional value; phi = .5^(1/EFF_HALF) per school day, and the innovation is re-scaled so the stationary SD stays
 # STATE_SD whatever the half-life). A carry-over of rho per day is EFF_HALF = ln .5 / ln rho. STATE_HL_SHORT, when > 0,
@@ -777,7 +777,7 @@ G_TASK = 0.0  # S1 (2026-11-02, PREREGISTRATION "S1: adopted"): task-class knowl
 CASCADE = 1.0
 ENGAGE_SD, ENGAGE_HALF_LIFE = 0.3, 8
 # v5a
-DISC_H0, DISC_K, IMPASSE, TAKEOVER, PK0, PROF0, PROF_RATE = 0.05, 8.0, 1.0, 0.12, 0.10, 0.60, 0.05
+DISC_H0, DISC_K, IMPASSE, TAKEOVER, PK0, PROF0, PROF_RATE = 0.05, 8.0, 1.0, 0.08, 0.10, 0.80, 0.05
 # Row 407 (D0018; NOT ADOPTED, 0 = off = the code before): a newly found shortcut pays in time, not accuracy. 1: on the
 # chunked route the level is max(mean(theta) x prof, the worked route's level), so a new route is never less accurate
 # than the old one (Siegler & Stern 1998, Table 4 p. 383: the shortcut 100% correct, computation 73-74%); its time
@@ -881,7 +881,7 @@ MIS_PASS_HELP, MIS_PASS_DISC = -1.0, -1.0
 WHO_KNOWS, WHO_FORM, WHO_REP = 0.0, "tie", 1.07
 PARENT_HELP, REFUTE = 0.5, 0.2
 SWITCH_K, CO_CONSTRUCT = 3.0, 0.15
-ARG, MIS_ARG, HELP_SEL, F_MAX, SOC_SD = 4.0, 0.5, 4.0, 12, 0.7  # v5c2
+ARG, MIS_ARG, HELP_SEL, F_MAX, SOC_SD = 4.0, 0.5, 4.0, 12, 0.5  # v5c2
 # v5d: belonging, identity, agency (set before any v5d run)
 APP_MEAN, APP_SD, AFF_MEAN, AFF_SD, STEREO_SHARE, RHO_APP = 1.0, 0.8, 1.5, 1.0, 0.3, 0.15
 BS_TEACH, BS_PEER, BS_REC, BS_STEREO = 0.5, 0.3, 0.3, 0.5

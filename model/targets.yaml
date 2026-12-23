@@ -11944,6 +11944,85 @@ entries:
   staged: 'STAGED_OFF_AGE_1 report_only: no FCI-style model analysis below university; Bao-Redish densities are properties
             of the item set'
   provisional: true
+- key: KPc_second_ord
+  pattern: KP-c
+  clauses:
+  - id: size
+    text: 'In classes with ordinary teaching, the second-largest eigenvalue of the model density is 1/5 to 1/1.3 of the
+      largest at year end.'
+    grade: hazy
+    reconciled: agree
+    band_adequacy: adequate
+    role: report-only
+    grades:
+    - grader: A
+      graded_by: 'agent:blind grader A, batch 3 (reviews/2026-11-06-blind-grades-b3-A.yaml; 6 Nov workflow)'
+      graded_at: '2026-11-06'
+      blind: true
+      grade: hazy
+      basis: The text says '3 to 4' in most cases; the post-test tutorial ratio of 5.5 lies outside the band, the traditional
+        ratio of 3.2 inside it. No interval and no pooled value. AGE, N, ID. Band excludes ratio 1 (no dominant state).
+      read_level: FULL
+      source_locator: Bao & Redish arXiv physics/0207069, Table 2 eigenvalues; text 'eigenvalue 3 to 4 times larger'
+      band_adequacy_read: adequate
+      clause_text: The ratio of the largest to the second-largest eigenvalue at year end is 3-5.
+    - grader: B
+      graded_by: 'agent:blind grader B, batch 3 (reviews/2026-11-06-blind-grades-b3-B.yaml; 6 Nov workflow)'
+      graded_at: '2026-11-06'
+      blind: true
+      grade: hazy
+      basis: Source states 3-4 in most cases; its own post-Tutorial matrix gives 5.5, outside the band, traditional post
+        3.2. No interval. Codes N, AGE.
+      read_level: FULL
+      source_locator: Bao & Redish 2006 preprint sec. IV; Table 2
+      band_adequacy_read: adequate
+      clause_text: The ratio of first to second eigenvalue lies in 3-5.
+    status: in-force
+    decision: decisions/D0086-kpc-second-ord.md (KPc_ratio's size clause, inverted; its two blind grades are of the
+      source and carry over)
+    counterfactual_print: true
+  band:
+  - 0.2
+  - 0.7692307692307692
+  band_from: targets.current
+  type: constant
+  type_basis: 'band shape: a scalar band'
+  source:
+    citation: Steinle & Stacey 2003, Fig. 3 (grades 4-6, density reconstructed)
+    locator: Fig. 3
+    read_level: unspecified
+    licence: unspecified
+    catalogue: KPc_ratio's record (D0044)
+  wiki:
+    pending: ingest
+  estimand:
+    population_age: as KP-b
+    unit: Ratio of the second-largest to the largest eigenvalue of the class model density matrix (dimensionless, 0 to 1).
+    instrument: test (catalogue code T)
+    reliability: unspecified
+    timing_lag: unspecified
+    contrast: None within the target.
+    controls: None.
+    estimator: Eigen-decomposition of the density; the inverse of KPc_ratio's ratio.
+    observed_or_latent: 'Observed: eigenstructure of an averaged response-pattern matrix.'
+  harness:
+    statistic: 'per misconception component, over the learners whose class teacher does not know the misconception: the
+      model density''s second eigenvalue over its first, on the same five answers as KPc_l1; averaged over components'
+    function: patterns.kp_end (patterns.eigen_ratio)
+    mismatches: unspecified
+  uncertainty:
+    source_se: unspecified
+    mc_se: 'unspecified: not in out/harm-reference.json (KPc_ratio''s per-seed SD there is the old statistic''s)'
+    reference_reliability: unspecified
+    declared_mismatch: unspecified
+  age_status: 'ON'
+  age_note: as KP-b
+  discriminating:
+    value: unspecified
+    basis: not in out/discrimination.json (a D0086 key, computed after that run)
+  role: diagnostic
+  role_basis: restates KPc_ratio (D0086) and keeps its role
+  provisional: true
 - key: KPc_ratio
   pattern: KP-c
   clauses:

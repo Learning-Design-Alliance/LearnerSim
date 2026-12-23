@@ -1,5 +1,5 @@
 {
- "digest": "155fbc8a8add00ba",
+ "digest": "1c133e1d56c89053",
  "REL": {
   "G9": 5,
   "G9_F1_SESS": 4,
@@ -61,7 +61,13 @@
   "C4_ETA0": 1.34405,
   "ASK_DT": 0.220698,
   "G_LESSON": 0.159941,
-  "G_PRACTICE": 0.0416837
+  "G_PRACTICE": 0.0416837,
+  "GAMMA_R": 0.7,
+  "G_STAB": 9.0,
+  "PROF0": 0.8,
+  "SOC_SD": 0.5,
+  "STATE_SD": 0.3,
+  "TAKEOVER": 0.08
  },
  "HARNESS": {
   "evaluate.R58_DESIGN_FIX": true
@@ -128,6 +134,12 @@
   "ASK_DT": "D0064",
   "G_LESSON": "D0064",
   "G_PRACTICE": "D0064",
+  "GAMMA_R": "D0085",
+  "G_STAB": "D0085",
+  "PROF0": "D0085",
+  "SOC_SD": "D0085",
+  "STATE_SD": "D0085",
+  "TAKEOVER": "D0085",
   "evaluate.R58_DESIGN_FIX": "D0002"
  },
  "N_LEARNERS": 500,

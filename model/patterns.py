@@ -1817,6 +1817,13 @@ def kp_term_pooled(parts):
             for k in ("KPb_strong", "KPb_weak_e", "KPb_weak_n")}
 
 
+def eigen_ratio(kinds):
+    """The model density's second eigenvalue over its first, in [0, 1]: 0 when every learner answers from the same mix of
+    models. The density has trace 1 over three models, so its first eigenvalue is at least 1/3 and the ratio has no pole."""
+    ev = density(kinds)[1]
+    return float(ev[1] / ev[0])
+
+
 def kp_end(w):
     W.new_sitting(w)
     b = W.branch(w)
@@ -1826,6 +1833,7 @@ def kp_end(w):
     out = {}
     acc_s, acc_e, intu, n_err = [], [], 0, 0
     strong, weak_e, weak_n, l1, ratio, within, across = [], [], [], [], [], [], []
+    second = []  # per component: the second eigenvalue over the first, classes not taught the misconception (D0086)
     l1_cls, ratio_cls = [], []  # per-class density (triage 2026-11-03)
     for k in w.mis_comps:
         sch, evd = trap_items(b, k, 0), trap_items(b, k, 1)
@@ -1844,6 +1852,8 @@ def kp_end(w):
         weak_e.append(dw[0]); weak_n.append(dw[1])
         diag, ev = density(five)
         l1.append(ev[0]); ratio.append(ev[0] / ev[1] if ev[1] > 1e-12 else np.nan)  # one model held by every learner: no second one to compare
+        if not knows.all():
+            second.append(eigen_ratio(five[~knows]))
         # triage 2026-11-03: the source computes density per class (report-only); classes with >= 20 learners
         for c in np.unique(w.cls):
             sel = w.cls == c
@@ -1860,6 +1870,7 @@ def kp_end(w):
     out["KPa_intuitive"] = float(intu / max(n_err, 1))
     out["KPb_strong"], out["KPb_weak_e"], out["KPb_weak_n"] = float(np.mean(strong)), float(np.mean(weak_e)), float(np.mean(weak_n))
     out["KPc_l1"], out["KPc_ratio"] = float(np.mean(l1)), float(np.mean(ratio))
+    out["KPc_second_ord"] = float(np.mean(second)) if second else np.nan
     out["KPc_l1_class"], out["KPc_ratio_class"] = float(np.nanmean(l1_cls)), float(np.nanmean(ratio_cls))
     out["KPg_gap"] = float(np.mean(within) - np.mean(across))
     out["KP_comps_used"] = len(acc_s)
@@ -3253,7 +3264,7 @@ def main():
         "KP-a": inside("KPa_diff", r["KPa_diff"]) and inside("KPa_intuitive", r["KPa_intuitive"]),
         "KP-b": inside("KPb_before", r["KPb_before"]) and inside("KPbT_strong", r["KPbT_strong"])  # restated 2026-10-31
                 and inside("KPbT_weak_e", r["KPbT_weak_e"]) and inside("KPbT_weak_n", r["KPbT_weak_n"]),
-        "KP-c": inside("KPc_l1", r["KPc_l1"]) and inside("KPc_ratio", r["KPc_ratio"]),
+        "KP-c": inside("KPc_l1", r["KPc_l1"]) and inside("KPc_second_ord", r["KPc_second_ord"]),  # restated D0086
         "KP-g": inside("KPg_gap", r["KPg_gap"]),
     }
     v6c_verdict = _vstr("V6C", v6c, 4)
