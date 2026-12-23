@@ -85,7 +85,7 @@ def test_score_items(W, w, d, comps, n_items=40, form=9101, fmt="cr", options=4,
     delta = np.broadcast_to(w.delta_item[item] + offset, (n, n_items))
     a_it = np.broadcast_to(w.item_a[item], (n, n_items)) if W.OBS_2PL else None
     if R30_CHECK_MEM:  # row 30 candidate S1: the check reads item memory as attempt() does (eta + mem)
-        cal = W.calendar(w.day)
+        cal = W.today(w)
         lag = W.item_lag(w, slice(None), item, cal)  # row 401: the world's accessors
         R = W.retrievability(w.stab[:, item], W.item_age(w, slice(None), item, cal))
         delta = delta - (W.MEM_FAST * np.exp(-lag / W.MEM_FAST_DAYS) + W.MEM_DUR * R)
@@ -124,7 +124,7 @@ def _score(W, w, d, k, delta, a_it, form, fmt, dist, select, raw, options, pool,
     if W.IL_D2:  # world.py test_score's IL_D2 term
         eta = eta + W.d2_eta_grid(w, k)
     if W.OCC_SD:
-        eta = eta + W.OCC_SD * np.random.default_rng([int(w.seed), 9971, int(W.calendar(w.day)), int(d)]).standard_normal(n)[:, None]
+        eta = eta + W.OCC_SD * np.random.default_rng([int(w.seed), 9971, int(W.today(w)), int(d)]).standard_normal(n)[:, None]
     if W.V8E4:
         eta = eta + W.V8E4_ES * (w.beta[:, d] / w.beta[:, d].std())[:, None]
     Lk = np.take_along_axis(w.limit(), k, 1)
@@ -180,7 +180,7 @@ def restudy(W, w, idx, k, scale=None):
         W.restudy(w, idx, k)
     else:
         W.restudy(w, idx, k, scale=scale)
-    cal = W.calendar(w.day)
+    cal = W.today(w)
     item = W.short_item(w, np.full(len(idx), k))
     W.update_stability(w, idx, item, None, np.zeros(len(idx)), cal, study=True)
     W.stamp_seen(w, idx, item, cal)  # row 401
@@ -210,7 +210,7 @@ def _lesson_direct(W, w, idx, ks):
     ix = np.ix_(idx, ks)
     w.theta[ix] += np.where(hybrid, 0.5 * gain, gain)
     w.half[ix] = W.KC_HALF * np.exp(W.BETA_LAMBDA * (A - W.ENC_MID))
-    w.last_prac[ix] = W.calendar(w.day)
+    w.last_prac[ix] = W.today(w)
     w.fam[ix] += W.FAM_LESSON * (1 - w.fam[ix])
     w.fam_peak[ix] = np.maximum(w.fam_peak[ix], w.fam[ix])
     w.span[ix] += W.SPAN_CASE * (1 - w.span[ix])

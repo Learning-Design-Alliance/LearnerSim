@@ -1070,6 +1070,13 @@
    "from": "ec367ab48b7b766353340e23137de5beb94d9ec12679cbe13c75c4c6ace1073b",
    "to": "13a7772fcb32d6ef5e87a40483b7f4c73a0cca16ed3c8f0f524f2047d2ee2b66",
    "reason": "Stopping a sitting after a correct answer, a branch behind QUIT_SUCC, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_quit_after_success.py OFF, against the pre-switch world.py). On, a correct answer can end the sitting too; the spec assumes QUIT_SUCC 0"
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "99d96e81b9ed96c5729eefe21686eed9f1df9723de477ba04f86d1e097a5f7f7",
+   "to": "d89258407b6e57c58421452c3c0f270c973163cbadfc87553a400a963a598616",
+   "reason": "The day an answer is read on is today(w), not calendar(w.day). The two are one number in the school year (checks/test_delayed_clock.py CLOCK) and differ only after decay_to has run past the world's day, in a delayed reading. The spec takes the lag and the age as parameters, so its definitions are the same"
   }
  ]
 }
