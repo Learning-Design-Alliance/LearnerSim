@@ -111,6 +111,7 @@ class Obs:
     #                         gap term (None, the default: the filter computes it; set only by a shuffled-gap control)
     px: np.ndarray = None   # (n, smax) the nodes the practice term is counted on, -1 padding, when they are not the
     #                         components (practice_obs; None, the default: practice is counted on the components)
+    ph: float = None        # that count's half-life, days (practice_obs; None, the default: it does not fade)
 
     def __post_init__(self):
         if self.S is None:
@@ -121,7 +122,7 @@ class Obs:
         if self.gap is not None:
             o.gap = self.gap[m]
         if self.px is not None:
-            o.px = self.px[m]
+            o.px, o.ph = self.px[m], self.ph
         return o
 
     def single(self):
@@ -202,7 +203,7 @@ class Att:
         self.x = (np.log1p(self.Rs) * self.M).sum(1) / self.nS
         self.cold = np.all(np.where(self.M, self.Rs == 0, True), 1) & (self.step > 0)
         if self.ob.px is not None:                                 # practice counted on nodes of its own (option)
-            self.x = practice_count(self.l, self.ob.px)
+            self.x = practice_count(self.l, self.ob.px, self.t, self.ob.ph)
 
 
 def rank_in_pair(l, k):
@@ -357,7 +358,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
               decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
               item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
               gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, stage2="cells", cycles=1,
-              mml_workers=1, nest="default", nest_select=None, practice=None) -> Model:
+              mml_workers=1, nest="default", nest_select=None, practice=None, practice_half_life=math.inf) -> Model:
     """Fit items, the population prior and the rivals' parameters on the calibration cohort's answers. item_comp: the
     short items' component tag (-1 for a composite). The filter refit uses the same filter (decay_read) the claims
     will; E3 runs on its own engine ("own"). E1 and E2 use single-component answers.
@@ -396,6 +397,10 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     practice (option, off by default: None leaves calibrate unchanged): the nodes the practice term is counted on, each
     item's (practice_nodes), in place of its components; with units, in place of its units. Every stage uses them and
     m.meta["practice"] records them. Filter the model on practice_obs(ob, practice); run_filter raises if they are missing.
+    practice_half_life (option, off by default: math.inf, a count that never fades, bit for bit the one above): the
+    half-life in days of practice's count; any finite value is the user's choice. An earlier answer on a node then
+    counts 2^(-gap / half-life) in place of 1 (practice_count). It needs practice. m.meta["practice_half_life"] records
+    a finite one: filter the model on practice_obs(ob, practice, practice_half_life); run_filter raises on another.
     stage2 and cycles (an option, off by default: stage2="cells", cycles=1 is calibrate unchanged, byte for byte, and
     m.meta gains no key): stage2="mml" fits the population prior by marginal maximum likelihood with the items held,
     E3's bifactor state integrated by adaptive Gauss-Hermite quadrature (e3_mml.prior_mml, started from the default
@@ -420,9 +425,12 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     to off and m.meta["calibrate_defaults"] says so; an explicit request there raises."""
     ns, ns_notes = e3_nest_default(nest, nest_select, lik=GS.GRADE_LIK != "off", gap_term=gap_term, item_unc=item_unc,
                                    graph=graph, loadings_tau=loadings_tau)
+    fade = practice_fade(practice_half_life)
     if practice is not None:
         practice = practice_nodes(practice, len(item_comp))
-        ob = practice_obs(ob, practice)
+        ob = practice_obs(ob, practice, fade)
+    elif fade is not None:
+        raise ValueError("practice_half_life needs practice, the nodes the count is kept on")
     m = _calibrate_cycles(ob, item_comp, item_mc, K, log=log, refit_passes=refit_passes, decay_read=decay_read,
                           engine=engine, first_encounter=first_encounter, mc_floor=mc_floor, ref_cr_only=ref_cr_only,
                           item_pool=item_pool, item_unc=item_unc, gap_term=gap_term, d_freq_n=d_freq_n,
@@ -431,6 +439,8 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
                           mml_workers=mml_workers)
     if practice is not None:
         m.meta["practice"] = practice
+        if fade is not None:
+            m.meta["practice_half_life"] = fade
     return _apply_nest(m, ns, ns_notes, nest_select, log)
 
 
@@ -718,6 +728,9 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
             at.ob.px is None or not np.array_equal(at.ob.px, m.meta["practice"][at.i])):
         raise ValueError("this model counts practice on nodes of its own: filter it on Att(practice_obs(ob, "
                          "m.meta['practice']))")
+    if m.meta.get("practice") is not None and at.ob.ph != m.meta.get("practice_half_life"):
+        raise ValueError("this model's practice count has another half-life than these answers: filter it on "
+                         "Att(practice_obs(ob, m.meta['practice'], m.meta.get('practice_half_life')))")
     glaw = m.meta.get("general_forgetting") if general_forgetting is None else general_forgetting
     if glaw is not None:
         if getattr(glaw, "stateful", False) or not hasattr(glaw, "r"):
@@ -1103,7 +1116,7 @@ def units_obs(ob: Obs, units: dict) -> Obs:
     if ob.gap is not None:
         o.gap = ob.gap
     if ob.px is not None:
-        o.px = ob.px
+        o.px, o.ph = ob.px, ob.ph
     return o
 
 
@@ -1137,6 +1150,9 @@ def module_posterior(post: dict, units: dict) -> dict:
 # study on two public corpora found the separate count worth having where the state is kept coarse; which node is best
 # depends on the corpus, so there is no default node. An item count carries memory for the question as well as learning,
 # and it does not fade. Off by default: calibrate(practice=None) is unchanged (checks/test_e3_practice_nodes.py).
+# practice_half_life (days) lets the count fade: x = log(1 + the sum, over the learner's earlier answers on the node, of
+# 2^(-gap / half-life)). It is off by default (math.inf, the count above bit for bit), and any other value is the
+# user's (checks/test_e3_practice_half_life.py).
 
 def practice_nodes(item_practice: np.ndarray, n_items: int) -> np.ndarray:
     """The option's description, checked: (I, smax), each item's practice nodes, -1 padding, any ids >= 0. For the
@@ -1157,17 +1173,32 @@ def practice_nodes(item_practice: np.ndarray, n_items: int) -> np.ndarray:
     return p
 
 
-def practice_obs(ob: Obs, item_practice: np.ndarray) -> Obs:
-    """The same answers with their items' practice nodes (Obs.px): Att counts practice on them."""
+def practice_fade(half_life):
+    """The half-life, checked: a float above 0 (days), or None where the count does not fade (None or math.inf)."""
+    if half_life is None:
+        return None
+    h = float(half_life)
+    if not h > 0:
+        raise ValueError(f"the practice half-life is a number of days above 0, or math.inf for none, not {half_life!r}")
+    return None if h == math.inf else h
+
+
+def practice_obs(ob: Obs, item_practice: np.ndarray, half_life=None) -> Obs:
+    """The same answers with their items' practice nodes (Obs.px) and the count's half-life in days (Obs.ph; None or
+    math.inf: it does not fade): Att counts practice on them."""
     o = ob.subset(np.arange(len(ob)))
     o.px = np.asarray(item_practice, np.int64)[np.asarray(ob.i, np.int64)]
+    o.ph = practice_fade(half_life)
     return o
 
 
-def practice_count(l, px):
+def practice_count(l, px, t=None, half_life=None):
     """x per answer: the mean over its practice nodes of log(1 + the learner's earlier answers on the node); rows in
     learner-time order. Pairs are compared as pairs, not packed into one key as rank_in_pair does with room for 4,096
-    components a learner: practice nodes may be items, of which a corpus can have more."""
+    components a learner: practice nodes may be items, of which a corpus can have more.
+    With a finite half_life (days) an earlier answer counts 2^(-gap / half_life) in place of 1, gap the time since it (t,
+    seconds). The count is carried from one answer on the node to the next: s' = (s + 1) 2^(-gap / half_life). An answer
+    at the same time counts in full; one more than about 1,075 half-lives old counts 0, where the power underflows."""
     M = px >= 0
     a_idx, slot = np.nonzero(M)
     li, k = np.asarray(l, np.int64)[a_idx], px[a_idx, slot]
@@ -1175,9 +1206,28 @@ def practice_count(l, px):
     st = np.ones(len(o), bool)
     st[1:] = (li[o][1:] != li[o][:-1]) | (k[o][1:] != k[o][:-1])
     n = np.arange(len(o))
-    R = np.zeros(px.shape, np.int64)
-    R[a_idx[o], slot[o]] = n - np.maximum.accumulate(np.where(st, n, 0))
+    r = n - np.maximum.accumulate(np.where(st, n, 0))
+    h = practice_fade(half_life)
+    if h is not None:
+        r = _faded(r, np.asarray(t, float)[a_idx[o]], h)
+    R = np.zeros(px.shape, r.dtype)
+    R[a_idx[o], slot[o]] = r
     return (np.log1p(R) * M).sum(1) / M.sum(1)
+
+
+def _faded(r, t, h):
+    """practice_count's fading count. Rows sorted by (learner, node), then time; r the earlier answers on the node, t
+    seconds, h days."""
+    gap = np.where(r > 0, np.diff(t, prepend=t[:1]), 0.0)
+    if not (gap >= 0).all():
+        raise ValueError("a practice count that fades needs a learner's answers on a node in time order, with no NaN gap")
+    with np.errstate(over="ignore", under="ignore"):
+        w = np.exp2(-gap / (h * DAY))
+        s = np.zeros(len(r))
+        by = np.argsort(r, kind="stable")          # the k-th answers on every node, once the (k-1)-th are done
+        for a in np.split(by, np.cumsum(np.bincount(r))[:-1])[1:]:
+            s[a] = (s[a - 1] + 1.0) * w[a]
+    return s
 
 
 # ---------------------------------------------------------------- the graph prior and rank-r E3 (option)
@@ -1552,7 +1602,7 @@ def fit_loadings(at: Att, m: Model, tau: float, graph=None, prior=None, passes=K
 # +.00052] nats per cold-unit target over 200 family-matched derangements, no worse in either pre-declared stratum.
 # Its registered decision was this term, off by default. D0083 turned the default on, after pre-registered development
 # readings over the present default (NEST on, K16 off) on two public corpora. D0084 turned it off again: beside form
-# within a day it passed on one of the two and could not be read on the other.
+# within a day it passes on one of the two and is not shown to add on the other, and a term must pass on both.
 #   The map (covar_map): the co-variation view on the MAP learners' answers only. Per (learner, unit) the
 #       learner's score logit((S + .5) / (N + 1)), centred on the learner's mean over the units met; the correlation of
 #       two units' centred scores over the learners who met both (unset below COVAR_MIN_CO of them); each unit's
