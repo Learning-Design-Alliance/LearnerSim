@@ -321,10 +321,12 @@
    "lean": "LearnerSimSpec.Observation.scAfter",
    "file": "model/world.py",
    "functions": [
-    "correct_error"
+    "correct_error",
+    "cue_after"
    ],
    "tests": [
-    "checks/test_spec_properties.py::test_correction_never_switches_on"
+    "checks/test_spec_properties.py::test_correction_never_switches_on",
+    "checks/test_cue_cap.py::test_properties"
    ]
   },
   {
@@ -822,6 +824,7 @@
    "fires": "62891ab456d3e0e1d8444ced8c24b5233028509e51fbc011ae4f081263896c3d",
    "readout": "875c12604a69dc1f668505c2c31960a5517a1358b067bfe808fe981616fef11e",
    "correct_error": "d0dd0dccb164da434d96fddbfcb704da020fcd65d16114c6abdb296cdb8a3ec9",
+   "cue_after": "149bffe4390fd01dc4dff0b782652814c36a7da6a81c7f22d703b52046411cde",
    "mis_set": "a1208f7e4c6207f26e12e82dce6e00616b7a2abbf6ff51df0defa510970dec42",
    "quit_chance": "02d750a6069ebe74e4374af33284a1aeaa901fb7054df028f158b1abd1e51db2",
    "effort": "7a45091f4c0f120d8d7b4f7651fa65e9b4136e87dc5afac4759c90b693034e83",
@@ -1039,6 +1042,13 @@
    "from": "62891ab456d3e0e1d8444ced8c24b5233028509e51fbc011ae4f081263896c3d",
    "to": "6873711e641453041cece023963cbd5297b788dd4438efb824be1bf0e9679388",
    "reason": "A branch behind MIS_RISE, 0 by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_mis_rise.py OFF, against the pre-switch world.py). On, the chance is multiplied by a gate in [0, 1]; the spec does not cover that form"
+  },
+  {
+   "file": "model/world.py",
+   "function": "correct_error",
+   "from": "d0dd0dccb164da434d96fddbfcb704da020fcd65d16114c6abdb296cdb8a3ec9",
+   "to": "91e20dddf2b7d12c946ff72230859e64a51d0f6819e6a3f2e721a1cc607709b9",
+   "reason": "The cap SC_MAX acts on the corrected learners' cues only (cue_after: max(sc, min(SC_MAX, sc + step))); before, it cut every learner's cue. For a cue at or below SC_MAX and a step of at least 0, which scAfter's theorems assume and which is the only case at the defaults, the two are one function and the outputs are byte-identical (checks/test_cue_cap.py AGREE, BASE). A cue above SC_MAX now stays where it is; the spec does not cover that case. The fragment's change (misAfter) is untouched"
   }
  ]
 }

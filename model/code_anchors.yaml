@@ -231,8 +231,11 @@ mechanisms:
     was: 'world.py 1367-1373 at an earlier commit'
   - fn: correct_error
     from: '"""After a trap error with feedback: the fragment weakens and the schema''s cue rises in the error''s'
-    to: np.minimum(w.sc, SC_MAX, out=w.sc)
+    to: w.sc[i, k, 1 - c] = cue_after(w.sc[i, k, 1 - c], SPILL * gain)
     was: 'world.py 1209-1220 at an earlier commit'
+  - fn: cue_after
+    from: '"""The schema''s cue after a correction moves it by step'
+    to: return np.maximum(sc, np.minimum(SC_MAX, sc + step))
   observation-measurement:
   - fn: build
     from: order = np.argsort(h + rng.normal(scale=1.0, size=n))
