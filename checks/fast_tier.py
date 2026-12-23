@@ -101,7 +101,8 @@ R5_OFF = ["V8E2=0", "V8E4=0", "VALUE_UNITS=0", "V8E5=0", "V8F=0", "V8F_BV=0.05",
 # off, and the three learning constants D0064 refitted back at their D0063 values. Gives the 1.1.0 base as D0063 left it.
 PRACTICE_OFF = ["ATT_ETA0=0.0", "C4S_DIAG=0", "C4_ETA0=0.0", "ASK_DT=0.0", "G_LESSON=0.35", "G_PRACTICE=0.04",
                 "G9_M1_S1=30.0"]
-FORMS_OFF = ["G9=1", "G9_GFIX=0", "IL_D1=0", "IL_D2=0"] + PRACTICE_OFF  # every 1.1.0 form off: the 1.0 base
+# FAM_HALF_X back at 3 (D0087): the 1.0 base had familiarity fade three times more slowly than recall.
+FORMS_OFF = ["G9=1", "G9_GFIX=0", "IL_D1=0", "IL_D2=0", "FAM_HALF_X=3.0"] + PRACTICE_OFF  # every later form off: the 1.0 base
 
 
 def _digest(rel: dict, harness: dict) -> str:

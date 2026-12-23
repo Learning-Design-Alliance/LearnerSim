@@ -59,6 +59,8 @@ reasons as well.
 - `checks/test_spec_properties.py` `test_familiarity_decay_law` draws the constant at 1 and at 3 for the same reason.
 - Ten tests compare today's code with code from before a switch, which has 3 as its default. They give that code today's value
   (`checks/earlier_defaults.py`, `take_d0087`), so each still compares only its own switch. No comparison or tolerance changes.
+- The state-estimator smoke runs on the 1.0 base, so `FORMS_OFF` (`checks/fast_tier.py`) now sets 3 there, as it does for
+  D0064's constants. Its reference is unchanged and still matches exactly: the estimator did not change.
 - The Lean specification holds the constant as a symbol (`famX`), so its theorems cover 1 and 3 alike and nothing in it changes.
 
 **What the change does to one planned test.** The registry's design S1 for `familiarity-recognition` (a state trace after
