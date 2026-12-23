@@ -8085,10 +8085,41 @@ entries:
     high: -4.5
     scale: linear
     kind: judgement
-    basis: Judgement, a logit intercept, so +/-1.5 (rate x4.5 either way) rather than half to double. No source sizes how often
-      learners harvest (copy) answers per attempt in a tutor.
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND for the level (range kept);
-      the loose upper bound is consistent with the current value.'
+    basis: 'Judgement, a logit intercept, so +/-1.5 (rate x4.5 either way) rather than half to double. One analogue was read and does
+      not set the range: Palazzo et al. 2010, on copying in online physics homework, inferred from very fast answers. Three of its
+      four university classes copied at rates above the top. It is not used because the students are undergraduates, the work was
+      graded with a weekly deadline, and a copied answer is nearly always right where a harvested one is scored wrong here. Its
+      ranges are kept as rivals.'
+    search: 'A literature search of 3 Dec 2026 left one open-access lead for harvesting, Palazzo et al. 2010, read in full on 23 Dec
+      2026: RANGE KEPT. No source was found on how often children harvest answers.'
+    rival_ranges:
+    - low: -7.5
+      high: -2.2
+      scale: linear
+      reason: 'PROVISIONAL: an erratum (6, 029902) and an editorial note (6, 029901) to the paper were not read. In fall 2003 (428
+        students) about 51 percent copied under a tenth of their problems, 29 percent .1 to .3, 10 percent .3 to .5 and 10 percent
+        more. A normal spread on the logit fitted to those shares has its centre at -2.25 (95 percent -2.46 to -2.04); the top is
+        the highest value over what the approximate shares leave open.'
+      sources:
+      - citation: 'Palazzo, D. J., Lee, Y.-J., Warnakulasooriya, R., & Pritchard, D. E. (2010). Patterns, correlates, and
+          reduction of homework copying. Physical Review Special Topics - Physics Education Research, 6(1), 010104.
+          https://doi.org/10.1103/PhysRevSTPER.6.010104'
+        doi: 10.1103/PhysRevSTPER.6.010104
+        locator: 'Section III, p. 3 (shares of students by copied fraction)'
+        read_level: FULL
+    - low: -7.5
+      high: -2.9
+      scale: linear
+      reason: 'PROVISIONAL, for the same reason. It uses the mean rate printed for the same class (.113) instead of the shares, which
+        imply about .18; the paper does not explain the difference. The other three classes (.067, .063, .026) give -3.7, -3.8 and
+        -4.9 at the same spread.'
+      sources:
+      - citation: 'Palazzo, D. J., Lee, Y.-J., Warnakulasooriya, R., & Pritchard, D. E. (2010). Patterns, correlates, and
+          reduction of homework copying. Physical Review Special Topics - Physics Education Research, 6(1), 010104.
+          https://doi.org/10.1103/PhysRevSTPER.6.010104'
+        doi: 10.1103/PhysRevSTPER.6.010104
+        locator: 'Table I, p. 3 (mean rates of four classes)'
+        read_level: FULL
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5b); not yet audited'
@@ -8493,10 +8524,12 @@ entries:
     high: 3
     scale: log
     kind: judgement
-    basis: 'Judgement, default half to double. No published estimate exists: a weight inside the model''s own construction with
-      no measured counterpart.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE READ (range kept); open-access lead
-      to retry.'
+    basis: 'Judgement, default half to double. One analogue lies inside it: the shares of students by fraction of homework copied in
+      Palazzo et al. 2010 (section III, p. 3, 428 undergraduates) give 1.65 (95 percent 1.44 to 1.90) once the spread from goals is
+      taken out. It covers one term of graded work, and one analogue does not narrow a range.'
+    search: 'A literature search of 3 Dec 2026 left one open-access lead, Palazzo et al. 2010
+      (https://doi.org/10.1103/PhysRevSTPER.6.010104), read in full on 23 Dec 2026: RANGE KEPT. An erratum and an editorial
+      note to the paper were not read.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
