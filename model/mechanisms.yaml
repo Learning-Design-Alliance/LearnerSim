@@ -1057,6 +1057,11 @@ mechanisms:
     claim: "One scalar per attempt (tau) carries effort and focus and drives accuracy, rapid guessing, response time and learning (world.effort; attempt; test sittings with stamina)."
     current_form: "tau = value or self-concept motive + .4 conscientiousness + class incentive + day state + engagement episode + goals + identity x difficulty - helplessness + daily noise; tests add item noise and a stamina slope"
     rivals:
+      - name: "a slope inside each block that starts again"
+        mechanism: "within a block of test questions some learners warm up and others fade, and the change starts again at the next block; POS_DRIFT and FATIGUE run over the whole test"
+        switch: "BLOCK_SLOPE (0 at the base), with BLOCK_SLOPE_SD and BLOCK_ITEMS"
+        discriminating_prediction: "the first and second halves of a learner's blocks differ the same way in every block, but the end of one block and the start of the next are no more alike than questions further apart; a slope over the whole test makes them more alike"
+        falsification_signature: "tests of two or more blocks: a covariance between the halves of different blocks whose interval excludes the size BLOCK_SLOPE_SD gives, and reaches 0, sinks this rival; answers next to a block boundary more alike across it than answers far from it favour POS_DRIFT or FATIGUE. No target yet"
       - name: "less effort on a test that does not count"
         mechanism: "learners try less on a test they know does not count: a few barely try and score at chance, and everybody else may ease off (Attali 2016)"
         switch: "LOW_STAKES (0 at the base), with LOW_STOP and LOW_EASE; a caller marks such a test with test_score(counts=False)"
@@ -2393,6 +2398,11 @@ mechanisms:
       - "no rater identity: no persistent rater severity, halo or category thresholds; our AI-grader study found +0.28 to +0.75 points (0-10 scale) of bias on identical work across six models"
       - "the page's error terms carry no indices (fixed on the page 3 Nov)"
     rivals:
+      - name: "questions on one stem are alike beyond ability"
+        mechanism: "questions that share a passage or stem share something a learner has or lacks (reading the passage, seeing the picture's point), so answers to them agree more than ability explains; the form treats all questions as separate given ability"
+        switch: "STEM_DEP (0 at the base), with STEM_VAR and STEM_VAR_BY_SUBJECT; a caller names the stems with test_score(stems=...)"
+        discriminating_prediction: "two answers on one stem stay correlated once ability is held, and more than two neighbouring answers on different stems; the form gives the two kinds of pair the same correlation"
+        falsification_signature: "a test with both kinds of pair, side by side, matched on position: a difference in residual correlation whose interval excludes the size STEM_VAR gives, and reaches 0, sinks this rival for that test. No target yet"
       - name: two-parameter items (difficulty and discrimination)
         mechanism: "items differ in how well they measure (slope), so a low-scoring item may be hard or noisy"
         discriminating_prediction: "an item's correlation with the rest score separates the two: a hard item keeps a high item-rest correlation, a poorly measuring one does not; fit 1PL vs 2PL on corpus item responses"
