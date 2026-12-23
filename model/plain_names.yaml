@@ -3135,6 +3135,29 @@ entries:
   text: >-
     How much more readily a result a learner expected is put down to ability. Higher means more.
   code: attribute
+- id: LOW_EASE
+  kind: constant
+  part: effort
+  name: Easing off on uncounted tests
+  text: >-
+    How much less hard everyone tries on a test that does not count. Higher means less effort. It counts only when
+    learners can try less on such tests.
+  code: low_stakes_effort
+- id: LOW_STAKES
+  kind: switch
+  part: effort
+  name: Trying less on uncounted tests
+  text: >-
+    When on, learners try less on a test they know does not count.
+  code: test_score
+- id: LOW_STOP
+  kind: constant
+  part: effort
+  name: Barely trying on uncounted tests
+  text: >-
+    How many learners barely try, and so only guess, on a test that does not count. Higher means more of them. It
+    counts only when learners can try less on such tests.
+  code: low_stakes_effort
 - id: STAMINA
   kind: constant
   part: effort

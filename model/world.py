@@ -885,6 +885,18 @@ COPY, COPY_SCHOOL = 0, 0
 COPY_BASE, COPY_DISP_SD = -2.25, 1.72
 COPY_HS, COPY_QUIZ, COPY_EXAM = 0.8, -0.3, -1.1
 COPY_RIGHT, COPY_LEARN = 0.95, 0.0
+# Effort on a test that does not count (default 0 = off, byte-identical). By default a learner tries equally on every test. 1: a
+# test the caller marks as not counting, test_score(counts=False), is taken with less effort (low_stakes_effort). A share LOW_STOP
+# of learners barely try and score at chance; everybody else's effort falls by LOW_EASE, in the units of tau. Who barely tries is
+# drawn anew each test day, the same on every test that day, whatever the learner's ability (at school ages low scorers are probably
+# likelier to), from a stream of its own keyed on the seed and the day. No state and no other stream moves. Copying by stakes is
+# separate (COPY). The fact engine reads no test effort, so it does not read this.
+# LOW_STOP .10: 7% to 12% of adults barely tried (Attali 2016, p. 1051 and Table 2: graduate school applicants, one sample). No
+# range is supported at school ages; one sample of 401 German fifth and sixth graders gives 5% (Lindner et al. 2019, Fig. 1). Its
+# labelled range is [.05, .12]. LOW_EASE 0: both kinds of loss are seen, but no source gives the smaller one in the units of tau.
+# Not fitted. The review of the sources: model/reviews/2026-12-23-range-review-low-stakes.md.
+LOW_STAKES = 0
+LOW_STOP, LOW_EASE = 0.1, 0.0
 # v5c
 GAME_DISP_SD, HARV_DISP_SD = 1.2, 1.5
 N_FRIENDS, PEER_SHARE, TEACHER_KNOWS, EXPLAIN_GAIN, MIS_PASS = 4, 0.4, 0.5, 0.3, 0.10
@@ -4756,16 +4768,32 @@ def fatigue_position(n_items: int) -> np.ndarray:
     return out
 
 
+def lower_effort(u, stop, ease):
+    """LOW_STAKES: what each learner's effort on a test loses when it does not count. u: each learner's standard uniform.
+    A learner with u below stop barely tries (a loss far past the guessing threshold), any other loses ease."""
+    if not (0 <= stop <= 1 and ease >= 0):
+        raise ValueError(f"LOW_STOP {stop} must lie in [0, 1] and LOW_EASE {ease} must not be negative")
+    return np.where(np.asarray(u) < stop, 1000.0, float(ease))
+
+
+def low_stakes_effort(w: World) -> np.ndarray:
+    """LOW_STAKES: the loss of effort of each learner on this day's tests that do not count (draws from no stream of w)."""
+    u = np.random.default_rng([int(w.seed), 7960, int(w.day)]).random(N_LEARNERS)
+    return lower_effort(u, LOW_STOP, LOW_EASE)
+
+
 def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, form: int | None = None,
                fmt: str = "cr", dist: float = 0.0, comps=None, select: bool = True, raw: bool = False, options: int = 4,
-               item_table: bool = False, offset: float = 0.0, occ_cal: int | None = None, stakes: str | None = None):
+               item_table: bool = False, offset: float = 0.0, occ_cal: int | None = None, stakes: str | None = None,
+               counts: bool = True):
     """A test of fresh items on the components taught so far (or comps); no learning, no memory. With form
     set, every learner gets the same items, and the same form can be given twice. fmt 'mc' or 'cr'; dist:
     distance from the taught context; select: items do not announce their component (v6a); options: on 'mc'.
     item_table: the items are the components' own items at the world's difficulties (delta_item, item_a), not a fresh
     table; offset: added to every item's difficulty (fix-queue row 9). occ_cal: the sitting's calendar day for the
     occasion draw (None: calendar(w.day)); D0022: a sitting before the day's events on another day than w.day's.
-    stakes: "homework", "quiz" or "exam" lets learners copy on it where COPY is on; None: nobody can."""
+    stakes: "homework", "quiz" or "exam" lets learners copy on it where COPY is on; None: nobody can.
+    counts: False for a test the learners know does not count; they try less on it where LOW_STAKES is on."""
     q_hi = min(PER_DOMAIN - 1, w.day // DAYS_PER_COMP) if upto is None else upto
     pool = np.arange(comp(d, 0), comp(d, q_hi) + 1) if comps is None else np.asarray(comps)
     n = N_LEARNERS
@@ -4803,6 +4831,8 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     tau = (mot[:, None] if V8E4 else (mot + 0.4 * w.pi + w.incentive[w.cls])[:, None]) + w.rng.normal(scale=0.6, size=(n, n_items))
     if "A" in RIVAL:
         tau = tau + (w.state + w.engage + w.rng.normal(scale=TEST_SD, size=n))[:, None]
+    if LOW_STAKES and not counts:
+        tau = tau - low_stakes_effort(w)[:, None]
     if STAMINA and FATIGUE:  # stamina step 3 rival: per-learner slope, expertise, training, breaks (own stream)
         pos = fatigue_position(n_items)
         tau = tau - fatigue_slope(w, d, th)[:, None] * ((pos - pos.mean()) / 10.0)[None, :]
