@@ -1,7 +1,9 @@
 """Tests for lab/clone_lab.py at small N (spent seeds 0-1, N 60 for a design or the known-answer battery, N 120 for the
-targets; about 4 minutes at one worker, nice 10). The bit-for-bit reproductions of row 30 and run 4 at full size are
-lab/repro.py (lab/out/repro.json); of known_answers.py's battery, lab/ka_repro.py (lab/out/ka-repro.json). The caller
-search (lab/callers.py, fix-queue row 40) is tested on row 30's and G9's cases and a negative control. Scratch:
+targets; about 3 minutes at one worker, nice 10). It freezes LearnerSim 1.0.0, a public commit that never changes, and
+edits it with lab/clone_test_edits.py, so it needs the repository's whole history but not today's code. The bit-for-bit
+reproductions of row 30 and run 4 at full size are lab/repro.py (lab/out/repro.json); of known_answers.py's battery,
+lab/ka_repro.py (lab/out/ka-repro.json). The caller search (lab/callers.py, fix-queue row 40) is tested on edits of row
+30's and G9's kind and a negative control. Scratch:
 $EMU_SCRATCH (else the system temp folder), removed afterwards.
 
     python3 lab/test_clone_lab.py
@@ -21,21 +23,12 @@ HERE = Path(__file__).resolve().parent
 WM = HERE.parent
 sys.path.insert(0, str(WM))
 from lab import clone_lab as CL  # noqa: E402
+from lab import clone_test_edits as TE  # noqa: E402
 from lab.clone_lab import Lab, Readout  # noqa: E402
 
-sys.path.insert(0, str(WM / "diag"))
-import row30_restudy as R30  # noqa: E402
-
 CS = CL._callers()
-
-sys.path.remove(str(WM / "diag"))
 RUN = {"workers": 1, "quiet": True}
-sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import layout; sys.path.pop(0)  # noqa: E402  (model/layout.py)
-# The commit CloneLab freezes. Row 30's EDITS, diag/row30_fix.patch and diag/g9_F1.patch are clone edits written against
-# the tree before the post-flight-2 port (18 Nov), which put both on main: on HEAD their anchors occur 0
-# times and the patches no longer apply (work queue row 253). This is the last commit on HEAD's history where all three
-# apply exactly once, so the class tests the lab on the case it was written for rather than on whatever HEAD carries.
-ROW30_BASE = layout.history('an earlier commit')
+FADE_1D, FADE_7D = {"set": {"CLT_FADE_DAYS": 1.0}}, {"set": {"CLT_FADE_DAYS": 7.0}}
 DESIGN = Readout.design("a-spaced-retrieval", n=60, schedules=CL.row30_schedules(), name="design-a-n60")
 
 
@@ -52,9 +45,9 @@ class CloneLab(unittest.TestCase):
             Path(root).mkdir(parents=True, exist_ok=True)
         cls.tmp = Path(tempfile.mkdtemp(prefix="clone-lab-test-", dir=root))
         cls.lab = Lab(cls.tmp / "a", keep=cls.tmp / "kept")
-        cls.lab.freeze(ROW30_BASE)
-        cls.lab.apply_edits(R30.EDITS, "row30")
-        cls.lab.add_spec("S2", R30.VARIANTS["S2_restudy_labile_1d"])
+        cls.lab.freeze(TE.BASE)
+        cls.lab.apply_edits(TE.FADE, "fade")
+        cls.lab.add_spec("S2", FADE_1D)
 
     @classmethod
     def tearDownClass(cls):
@@ -82,9 +75,9 @@ class CloneLab(unittest.TestCase):
         self.lab.check_hashes()
 
     def test_spec_name_is_never_rebound(self):
-        self.lab.add_spec("S2", R30.VARIANTS["S2_restudy_labile_1d"])  # same content: fine
+        self.lab.add_spec("S2", dict(FADE_1D))  # same content: fine
         with self.assertRaises(ValueError):
-            self.lab.add_spec("S2", {"set": {"R30_LAB_DAYS": 7.0}})
+            self.lab.add_spec("S2", FADE_7D)
         with self.assertRaises(AssertionError):
             self.lab.add_spec("bad", {"sett": {}})
 
@@ -101,21 +94,21 @@ class CloneLab(unittest.TestCase):
         self.lab.run([self.lab.job(DESIGN, "edit", "S2", 0)], **RUN)
         base, s2 = self.lab.load(DESIGN, "edit", "base", [0])[0], self.lab.load(DESIGN, "edit", "S2", [0])[0]
         self.assertNotEqual(base["digest"], s2["digest"])
-        # row 30's finding, in direction at N 60: the labile form takes restudy's lead away by 7 days, not at 5 minutes
+        # row 30's finding, in direction at N 60: the fading form costs restudy at 7 days, not at 5 minutes
         self.assertLess(D(s2), D(base))
         self.assertEqual(D(s2, k="immediate"), D(base, k="immediate"))
         # resumable: a second run launches nothing
         self.assertEqual(self.lab.run([self.lab.job(DESIGN, "edit", "S2", 0)], **RUN)["done"], 0)
 
     def test_stale_record_is_refused(self):
-        self.lab.add_spec("S2b", R30.VARIANTS["S2b_restudy_labile_7d"])
+        self.lab.add_spec("S2b", FADE_7D)
         rd = Readout.design("a-spaced-retrieval", n=60, schedules=[{"label": "A", "arms": None, "checks": {}}], name="stale")
         job = self.lab.job(rd, "edit", "S2b", 1)
         self.lab.run([job], **RUN)
         self.assertEqual(len(self.lab.load(rd, "edit", "S2b", [1], strict=True)), 1)
         p = Path(job["out"])
         r = json.loads(p.read_text())
-        r["spec"] = {"set": {"R30_LAB_DAYS": 99.0}}
+        r["spec"] = {"set": {"CLT_FADE_DAYS": 99.0}}
         p.write_text(json.dumps(r))
         with self.assertRaises(CL.StaleRecord):
             self.lab.run([job], **RUN)
@@ -154,7 +147,7 @@ class CloneLab(unittest.TestCase):
         self.assertTrue(kept.exists())
         # a kept record from a different variant is refused, not overwritten
         r = json.loads(kept.read_text())
-        r["spec"] = {"set": {"R30_LAB_DAYS": 99.0}}
+        r["spec"] = {"set": {"CLT_FADE_DAYS": 99.0}}
         kept.write_text(json.dumps(r))
         with self.assertRaises(CL.StaleRecord):
             self.lab.run([job], **RUN)
@@ -183,7 +176,7 @@ class CloneLab(unittest.TestCase):
         self.assertFalse((self.tmp / "kept" / "typo").exists())
 
     def test_targets_side_effects_of_a_restudy_only_edit(self):
-        """Row 30's step 4 at small N: S2 touches only restudy(), which no target calls, so all 33 are identical."""
+        """Row 30's step 4 at small N: S2 acts only after a restudy(), which no target calls, so all 33 are identical."""
         rep = self.lab.target_side_effects("S2", seeds=(0, 1), readout=Readout.targets(120), **RUN)
         self.assertEqual(rep["n_keys"], 33)
         self.assertEqual(rep["identical_keys"], 33, rep["moved_beyond_seed_sd"])
@@ -199,26 +192,31 @@ class CloneLab(unittest.TestCase):
         self.assertIn("LE_d", rep["statistics"]["direct"][0]["keys"])
         self.assertFalse(rep["statistics"]["trajectory"]["reached"])
         self.assertEqual((rep["targets"]["n_reached"], rep["targets"]["n_keys"]), (0, 33))
-        self.assertEqual([d["design"] for d in rep["evaluator"]["designs"]], ["a-spaced-retrieval"])
-        self.assertEqual([d["design"] for d in rep["known_answers"]], ["B1", "B7"])
-        # the lab's own edits (row 30's EDITS: restudy, the decay path, attempt, the evaluator) with spec S2: LE_d is
+
+        # every other component design is listed too, but by evaluate._restudy_fixed alone: its branch tests a flag beside
+        # the op's activity, which the search does not prune (a design too many, never one too few)
+        def restudying(rows):
+            return [d["design"] for d in rows if any("evaluate._restudy_fixed" not in v["chain"] for v in d["via"])]
+        self.assertEqual(restudying(rep["evaluator"]["designs"]), ["a-spaced-retrieval"])
+        self.assertEqual(restudying(rep["known_answers"]), ["B1", "B7"])
+        # the lab's own edits (FADE: restudy, the decay path, attempt, the evaluator) with spec S2: LE_d is
         # listed before any target run, with its chain
         pre = self.lab.side_effects_preflight("S2")
         self.assertIn("world.restudy", pre["edits"]["functions"])
-        self.assertIn("world.R30_LAB_DAYS", pre["edits"]["constants"])
+        self.assertIn("world.CLT_FADE_DAYS", pre["edits"]["constants"])
         le = [s for s in pre["statistics"]["direct"] if s["statistic"] == "le_transfer"]
         self.assertTrue(le and le[0]["via"][0]["chain"][0] == "patterns.le_transfer", le)
         self.assertIn("LE_d", self.lab.side_effects_preflight("S2", text=True))
 
     def test_caller_search_finds_g9s_report_only_callers(self):
-        """Row 104: G9's edits reach le_transfer (LE_d), tf_tg, il_interleaving, rf1_refutation and sp1_spacing, the
+        """Row 104: an edit of G9's kind (attempt, decay_to, every study function wrapped) reaches le_transfer (LE_d), tf_tg, il_interleaving, rf1_refutation and sp1_spacing, the
         report-only statistics that call restudy() or case_lesson() directly (diag/README G9)."""
         five = {"le_transfer", "tf_tg", "il_interleaving", "rf1_refutation", "sp1_spacing"}
         rep = CS.caller_search(self.lab.dir / "head" / CL.WMREL, {"functions": ["world.restudy", "world.case_lesson"]})
         self.assertEqual({s["statistic"] for s in rep["statistics"]["direct"]}, five)
         g9 = Lab(self.tmp / "g9", keep=False)
-        g9.freeze(ROW30_BASE)
-        g9.apply_patch(WM / "diag" / "g9_F1.patch")
+        g9.freeze(TE.BASE)
+        g9.apply_patch(HERE / "clone-test-level.patch")
         pre = g9.side_effects_preflight(designs=False)
         self.assertTrue({"world.attempt", "world.decay_to"} <= set(pre["edits"]["functions"]), pre["edits"])
         self.assertTrue(five <= {s["statistic"] for s in pre["statistics"]["direct"]})
@@ -228,7 +226,7 @@ class CloneLab(unittest.TestCase):
     def test_caller_search_negative_control(self):
         """An edit to a function nothing calls (world.schema_cue) lists nothing."""
         neg = Lab(self.tmp / "neg", keep=False)
-        neg.freeze(ROW30_BASE)
+        neg.freeze(TE.BASE)
         neg.apply_edits([("world.py", "    return np.where(w.item_ctx[item] == 1, CUE_EVERY, 1.0)\n",
                           "    return np.where(w.item_ctx[item] == 1, CUE_EVERY, 2.0)\n")], "negative control")
         pre = neg.side_effects_preflight()
@@ -241,16 +239,21 @@ class CloneLab(unittest.TestCase):
 
     # ----- known answers as a readout (fix-queue row 42)
     def test_ka_readout_flips_where_a_plant_flips_B1(self):
-        """B1 (retrieval minus restudy at 7 days) reads restudy ahead on head/ at default constants; with restudy's gain
-        gone within a day and no quitting (known_answers' F3 plant, row 30's form) it reads retrieval ahead, every seed.
+        """B1 (retrieval minus restudy at 7 days) reads retrieval ahead on head/, and restudy ahead, row 30's fault, once
+        the memory level that corrected it (G9) is off, every seed. From there, restudy's gain gone within a day and no
+        quitting (known_answers' F3 plant, by the edit's flags in world.py and evaluate.py) puts retrieval ahead again.
         B9 is NOT EXPRESSIBLE (its plan logs the unread order lever)."""
-        self.lab.add_spec("KA_PLANT", {"set": {"R30_LAB_DAYS": 0.05}, "harness": {"evaluate.R30_NO_QUIT": True}})
+        self.lab.add_spec("KA_OLD", {"set": {"G9": 0}})
+        self.lab.add_spec("KA_PLANT", {"set": {"G9": 0, "CLT_FADE_DAYS": 0.05}, "harness": {"evaluate.CLT_NO_QUIT": True}})
         rd = Readout.ka(60, name="ka-n60")
+        old = self.lab.ka_side_effects("KA_OLD", seeds=(0, 1), readout=rd, **RUN)
         rep = self.lab.ka_side_effects("KA_PLANT", seeds=(0, 1), readout=rd, **RUN)
-        hb, eb = rep["head"]["contrasts"]["B1"], rep["edit"]["contrasts"]["B1"]
-        self.assertTrue(all(v < 0 for v in hb["per_seed"]), hb["per_seed"])
+        hb, ob, eb = (x["contrasts"]["B1"] for x in (rep["head"], old["edit"], rep["edit"]))
+        self.assertTrue(all(v > 0 for v in hb["per_seed"]), hb["per_seed"])
+        self.assertTrue(all(v < 0 for v in ob["per_seed"]), ob["per_seed"])
         self.assertTrue(all(v > 0 for v in eb["per_seed"]), eb["per_seed"])
-        self.assertEqual(rep["rows"]["B1"]["change_D"]["sign"], "+")
+        self.assertEqual(old["rows"]["B1"]["change_D"]["sign"], "-")
+        self.assertEqual(CL.ka_compare(old["edit"], rep["edit"])["rows"]["B1"]["change_D"]["sign"], "+")
         self.assertEqual(rep["head"]["contrasts"]["B9"]["verdict"], "NOT EXPRESSIBLE")
         self.assertIn("z_from_published", hb)
         self.assertIn("spread", hb)
@@ -269,18 +272,18 @@ class CloneLab(unittest.TestCase):
                                                       ("world.py", "evaluator/evaluate.py", "evaluator/workarounds.py")))
         # the frozen commit is not HEAD, so the edited files have moved since: the lab must say exactly which (git's own
         # diff is the reference)
-        moved = subprocess.check_output(["git", "diff", "--name-only", ROW30_BASE, "HEAD", "--"] + rec["files"],
+        moved = subprocess.check_output(["git", "diff", "--name-only", TE.BASE, "HEAD", "--"] + rec["files"],
                                         cwd=CL.REPO, text=True).split()
         self.assertTrue(moved)
         self.assertEqual(sorted(rec["moved_since_freeze"]), sorted(moved))
         lab2 = Lab(self.tmp / "b")
-        lab2.freeze(ROW30_BASE)
+        lab2.freeze(TE.BASE)
         lab2.apply_patch(out)
         self.assertEqual(lab2.meta["hashes"]["edit"], self.lab.meta["hashes"]["edit"])
-        # and row 30's committed patch gives the same clone (pinned files unchanged since its freeze)
+        # and the committed patch gives the same clone
         lab3 = Lab(self.tmp / "c")
-        lab3.freeze(ROW30_BASE)
-        lab3.apply_patch(WM / "diag" / "row30_fix.patch")
+        lab3.freeze(TE.BASE)
+        lab3.apply_patch(HERE / "clone-test-fade.patch")
         self.assertEqual(lab3.meta["hashes"]["edit"], self.lab.meta["hashes"]["edit"])
 
 

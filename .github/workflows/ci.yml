@@ -424,6 +424,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_r422_identity.py
+      - name: "Five old switch groups (OBS_2PL, V8E, V8E2, V8E4, facts.py's), absent from the code when off and the run unchanged (checks/test_old_switches_off.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_old_switches_off.py
       - name: "DC4 once per reading of the pair map, against a constructed correlation (checks/test_dc4_readings.py; D0051)"
         env:
           OMP_NUM_THREADS: "1"
@@ -496,6 +500,68 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 -m pytest -q formal/supports/tests/test_open_proofs_ld.py
+  short-tests:
+    # Eleven tests that ran only once a week until their times on GitHub were known: 4 to 32 seconds each, about three
+    # minutes together. checks/README.md lists what still runs weekly.
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+        with:
+          fetch-depth: 0  # some tests read earlier code from git history
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions, hypothesis, pytest, sympy and z3
+        run: python3 -m pip install -r model/requirements.txt -r checks/requirements-spec.txt -r checks/requirements-unit.txt -r checks/requirements-weekly.txt
+      - name: "The evaluator's workarounds (model/evaluator/test_workarounds.py)"
+        working-directory: model/evaluator
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 test_workarounds.py
+      - name: "The read-outs (checks/test_readouts.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_readouts.py
+      - name: "The open proofs on cognitive load, against the real code (formal/supports/tests/test_open_proofs_cl.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 -m pytest -q formal/supports/tests/test_open_proofs_cl.py
+      - name: "The proxy block (checks/test_proxy_block.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_proxy_block.py
+      - name: "The practice selector (checks/test_prac_sel.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_prac_sel.py
+      - name: "The practice switches (checks/test_practice_switches.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_practice_switches.py
+      - name: "G9's consolidation (checks/test_g9_cons.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_g9_cons.py
+      - name: "The PS reliability (checks/test_ps_rel.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_ps_rel.py
+      - name: "The quit log (checks/test_quit_log.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_quit_log.py
+      - name: "N1 at a low mean (checks/test_n1_low_mean.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_n1_low_mean.py
+      - name: "model/checks.py: the misconception mutants"
+        working-directory: model
+        env:
+          OMP_NUM_THREADS: "1"
+          SLOW: "1"
+        run: python3 checks.py FragC4E.test_c1_c2_mutants
   contributor-checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

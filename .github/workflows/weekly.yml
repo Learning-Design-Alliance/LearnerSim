@@ -19,31 +19,10 @@ jobs:
       max-parallel: 6
       matrix:
         include:
-          - test: "The evaluator's workarounds"
-            run: python3 test_workarounds.py
-            dir: model/evaluator
-          - test: "The read-outs"
-            run: python3 checks/test_readouts.py
-          - test: "The open proofs on cognitive load, against the real code"
-            run: python3 -m pytest -q formal/supports/tests/test_open_proofs_cl.py
-          - test: "The proxy block"
-            run: python3 checks/test_proxy_block.py
-          - test: "The practice selector"
-            run: python3 checks/test_prac_sel.py
-          - test: "The practice switches"
-            run: python3 checks/test_practice_switches.py
-          - test: "G9's consolidation"
-            run: python3 checks/test_g9_cons.py
-          - test: "The PS reliability"
-            run: python3 checks/test_ps_rel.py
-          - test: "The quit log"
-            run: python3 checks/test_quit_log.py
           - test: "The fingerprint proofs, part 6"
             run: python3 -m pytest -q formal/supports/tests/test_fingerprints6.py
           - test: "The open proofs on signs"
             run: python3 -m pytest -q formal/supports/tests/test_open_proofs_signs.py
-          - test: "N1 at a low mean"
-            run: python3 checks/test_n1_low_mean.py
           - test: "The precision sub-run"
             run: python3 checks/test_precision_subrun.py
           - test: "Row 222's switches"
@@ -58,12 +37,10 @@ jobs:
             dir: model
           - test: "The ensemble's rival switches"
             run: python3 model/emulator/test_ensemble_switches.py
+          - test: "The clone lab, on edits of 1.0.0"
+            run: python3 model/lab/test_clone_lab.py
           - test: "Item calibration under each grading likelihood"
             run: python3 checks/test_grading_item_fit.py
-          - test: "model/checks.py: the misconception mutants"
-            run: python3 checks.py FragC4E.test_c1_c2_mutants
-            dir: model
-            slow: "1"
     name: ${{ matrix.test }}
     steps:
       - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
@@ -79,5 +56,4 @@ jobs:
         working-directory: ${{ matrix.dir || '.' }}
         env:
           OMP_NUM_THREADS: "1"
-          SLOW: ${{ matrix.slow || '0' }}
         run: ${{ matrix.run }}
