@@ -38,6 +38,7 @@ if not OFFLINE:
 from glossary_data import GROUPS, IDS
 from theory_gen import theory_html
 from progress_gen import progress_html, home_figures
+import lda
 SRC = pathlib.Path(__file__).parent / "src"
 OUT = pathlib.Path(__file__).resolve().parent.parent.parent / "site"
 REPO = "https://github.com/Learning-Design-Alliance/LearnerSim"
@@ -64,17 +65,7 @@ PAGES = [
     ("take-part.html", "Take part", "Take part in LearnerSim",
      "How to question LearnerSim's theory, propose a rival explanation, bring a source, a target or a dataset, or report a correction."),
 ]
-def nav(cur):
-    items = []
-    for f, label, *_ in PAGES:
-        if f == "index.html" or f in NOT_IN_NAV:
-            continue
-        a = ' aria-current="page"' if f == cur else ""
-        items.append(f'  <a href="{f}"{a}>{label}</a>')
-    home = ' aria-current="page"' if cur == "index.html" else ""
-    return ('<nav class="sitenav" aria-label="LearnerSim site">\n'
-            f'  <a class="home" href="index.html"{home}>LearnerSim</a>\n' + "\n".join(items) +
-            '\n  <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>\n</nav>')
+assert lda.NAV == [(f, label) for f, label, *_ in PAGES if f != "index.html" and f not in NOT_IN_NAV], "lda.NAV and PAGES differ"
 FOOT = f'''<footer class="site">
   <p>LearnerSim is an open simulator of learning, developed in the public repository
     <a href="{REPO}">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
@@ -109,6 +100,7 @@ def page(f, title, desc, body):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/lda.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -116,13 +108,15 @@ def page(f, title, desc, body):
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
+{lda.bar(f)}
 <div class="wrap">
-{nav(f)}
+{lda.menu(f)}
 <main id="main">
 {body.strip()}
 </main>
 {FOOT}
 </div>
+{lda.foot()}
 </body>
 </html>
 '''
