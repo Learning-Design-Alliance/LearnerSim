@@ -70,7 +70,7 @@ PM = [
 ]
 assert len(PM) == 29
 assert collections.Counter(p[3] for p in PM) == {"C1": 17, "C2": 8, "C0": 4}
-# Registry entries beyond version 1's 29 (switches off by default): plain name and what the next level needs.
+# Registry entries beyond version 1.2.0's 29 (switches off by default): plain name and what the next level needs.
 NEW = {
  "carry-over": ("Carry-over of learning conditions", "Sources for its settings, and a decision on which events change a learner's learning conditions."),
  "attendance": ("Attendance", "A check of what one missed day costs; absence concentrated in some learners, and classmates' absences, are not yet modelled."),
@@ -248,7 +248,7 @@ def section_pm(pm):
     moved = [p for p in pm if p["r100"] is not None and p["r100"] != p["rnow"]]
     moved_txt = ("No process model has changed level since 1.2.0." if not moved else
                  "Changed level since 1.2.0: " + ", ".join(f'{p["name"]} ({NAME[p["r100"]].lower()} to {NAME[p["rnow"]].lower()})' for p in moved) + ".")
-    levels = "".join(f'<li><b>{i+1}.</b> <strong>{l[2]}</strong> <span class="muted small">(version 1 calls it {l[1]})</span><br>{l[3]}</li>'
+    levels = "".join(f'<li><b>{i+1}.</b> <strong>{l[2]}</strong> <span class="muted small">(the repository calls it {l[1]})</span><br>{l[3]}</li>'
                      for i, l in enumerate(LEVELS))
     key = '<div class="ladder-key" aria-hidden="true">' + "".join(f"<span>{l[2]}</span>" for l in LEVELS) + "</div>"
     layers = []
@@ -269,7 +269,7 @@ def section_pm(pm):
   <p><span class="muted">To move up:</span> {p["next"]}</p>{note}
 </div>''')
         slug = layer.lower().replace(",", "").replace(" ", "-")
-        extra = ('<p class="small muted">In the registry beside version 1\'s 29, as switches that are off unless a study turns them on; '
+        extra = ('<p class="small muted">In the registry beside version 1.2.0\'s 29, as switches that are off unless a study turns them on; '
                  'they have no entry on the theory page yet.</p>' if layer == "Off by default" else "")
         layers.append(f'<section aria-labelledby="st-{slug}"><h3 id="st-{slug}" style="margin-top:32px">{layer}</h3>\n{extra}'
                       + "\n".join(items) + "</section>")
@@ -297,11 +297,11 @@ def section_pm(pm):
 </div></details>
 <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>The rungs as the registry
   records them</summary><div class="inner">
-<p>Version 1 calls the levels rungs: C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, C5 tested,
+<p>The repository calls the levels rungs: C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, C5 tested,
   C6 robust, with "none" below C0. The registry's checker refuses a rung for which no evidence is recorded, for that
   rung or any below it; it does not check an entry's fields against the rung's definition. A rung judged against a
   target whose band is not yet settled is recorded as provisional. The 1.2.0 column is the registry as released
-  with version 1.2.0, for version 1's 29 process models; the "now"
+  with version 1.2.0, for that version's 29 process models; the "now"
   column is read from <code>model/mechanisms.yaml</code> when this page is built, at the integrated level (each
   process model as it runs inside the simulator).</p>
 </div></details>
@@ -685,13 +685,13 @@ def section_left():
     told apart from its rival explanations inside the simulator. About half of the model's [[setting|settings]] rest
     on the modelers' judgment rather than on measurement.</li>
   <li><strong>Fix the memory account</strong>, so the model reproduces how much spacing and interleaving help.</li>
-  <li><strong>Grow beyond the first slice.</strong> Version 1 covers school mathematics at ages 8 to 11, and even there
+  <li><strong>Grow beyond the first slice.</strong> This version covers school mathematics at ages 8 to 11, and even there
     most of its evidence comes from studies of other ages; its estimator's test flights used one subject from one
     tutoring program. Later versions are to add other ages, from adolescents to adults and professionals, other disciplines,
     and other settings, such as workplaces, self-study, online courses and tutoring, each tested on its own
     evidence.</li>
   <li><strong>Close the loop.</strong> The model's estimate of what a learner knows does not yet choose what they are
-    offered next, and the design of instruction and the learning context (in version 1, classes, teachers and
+    offered next, and the design of instruction and the learning context (in this version, classes, teachers and
     schools) have no process model of their own.</li>
 </ul>
 <p class="plain">Each of these is broken into tasks anyone can take on: see <a href="#issues">open tasks</a> and
