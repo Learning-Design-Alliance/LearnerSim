@@ -25,7 +25,8 @@ before any was computed. Only the two inverses were steady enough to score. This
 any misconception and reads the classes the source describes. It says little that `KPc_l1` does not, so the two count as one
 piece of evidence.
 
-**What moved.** The runs that fill this paragraph are not finished.
+**What moved.** Nothing in the model: the statistic only reads its answers. The old key is still computed.
+The base moved in the same pull request (D0085), and its effects are listed there.
 
 **Rivals, not adopted.** *The log of the ratio*: it still has the pole. *One over the old average, on all classes*: also steady,
 but it keeps the wrong population. *Move `KPc_l1`, the first eigenvalue, to ordinary classes as well*: the two rows would then

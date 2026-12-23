@@ -34,7 +34,20 @@ while `STATE_SD` is .3.
 - *In the fast world.* See "What moved" below.
 - No held-out statistic was used to choose a value or to accept one.
 
-**What moved.** The runs that fill this paragraph are not finished.
+**What moved.** A second check at full size read all 61 fitted statistics that carry a band, not only the
+scored ones, on four spent seeds (0 to 3), by a rule fixed before it ran. 40 are inside their bands before and after. **Four are
+worse with the six moved together:**
+
+| statistic | band | before | after | paired SE |
+|---|---|---|---|---|
+| `G1R_pav` | -.29 to .02 | -.291 | -.312 | .010 |
+| `C4S_bottom` | .23 to .44 | .437 | .441 | .005 |
+| `M4_reciprocity` | .3 to .6 | .845 | .878 | .016 |
+| `M1_asymmetry` | at least 5 | 3.17 | 3.00 | .060 |
+
+`C4S_bottom` leaves its band by less than its own noise; the other three were outside already and move about two to three
+standard errors further out. Which of the six moves causes each is not known: the single-move runs were not made. The six
+were to be adopted together only if nothing got worse, so **this change waits for that decision.**
 
 **Rivals, not adopted.** *Keep the earlier values and declare them outside their ranges*, as now: every search of the
 parameter space then starts from a base its own ranges exclude. *Move each to its range's centre*: a larger step than the
