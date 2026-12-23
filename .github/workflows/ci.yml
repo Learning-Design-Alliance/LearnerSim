@@ -85,6 +85,9 @@ jobs:
       - name: Every constant and function has an owning mechanism, read_in lists current (model/mechanism_map.py, #488)
         working-directory: model
         run: python3 mechanism_map.py --check
+      - name: Every constant in world.py is registered at its value (model/constants_registry.py)
+        working-directory: model
+        run: python3 constants_registry.py --check
       - name: The graph analysis runs on the public registry, held-out targets' sealed harnesses skipped (model/graph_analysis.py)
         working-directory: model
         run: python3 graph_analysis.py > /dev/null

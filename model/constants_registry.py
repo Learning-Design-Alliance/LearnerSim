@@ -4,7 +4,8 @@ The constants registry for world.py (PROCESS section 20): constants.yaml, checke
     python3 constants_registry.py --check      exit 1 if a module-level UPPER_CASE constant assigned in world.py is
                                                missing from constants.yaml, a registered value differs from world.py's,
                                                a required field is empty, a range block is malformed or disagrees with
-                                               the value, or a registered literal's pattern is gone
+                                               the value, or a registered literal's pattern is gone. Entries are
+                                               matched by name and value; a moved line number is counted, not failed
     python3 constants_registry.py --flags      every flagged entry, grouped by flag
     python3 constants_registry.py --worklist   constants to re-derive independently first: fitted or sourced constants
                                                read on the v8f r7 / v8g c1 stack, ranked by how many calibration rows
@@ -180,8 +181,6 @@ def check(reg: dict, world: dict) -> list[str]:
             problems.append(f"{name}: in constants.yaml but no longer assigned in world.py")
             continue
         wv, line = world[name]
-        if isinstance(e.get("line"), int) and e["line"] != line:  # 4 Nov: 236 of 362 lines had drifted unchecked
-            problems.append(f"{name}: registered line {e['line']} but world.py assigns it at line {line}")
         if "value" not in e:
             problems.append(f"{name}: no value")
         elif not _same(e["value"], wv):
@@ -230,6 +229,13 @@ def check(reg: dict, world: dict) -> list[str]:
         if not pat or not re.search(pat, src):
             problems.append(f"literal '{lit.get('name')}': pattern {pat!r} no longer found in world.py")
     return problems
+
+
+def drifted(reg: dict, world: dict) -> list[str]:
+    """Names whose recorded `line` is not where world.py assigns them now. Reported by --check, not a failure: any edit
+    above a constant moves its line, while its name and value, which --check does test, stay the same."""
+    return [e["name"] for e in reg.get("entries") or [] if isinstance(e, dict) and isinstance(e.get("line"), int)
+            and e.get("name") in world and world[e["name"]][1] != e["line"]]
 
 
 def flags_report(reg: dict) -> str:
@@ -308,11 +314,15 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     reg = load(a.registry)
     if a.check:
-        problems = check(reg, world_constants())
+        world = world_constants()
+        problems = check(reg, world)
         for p in problems:
             print(p)
         n = len(reg.get("entries") or [])
         print(f"constants registry: {n} entries, {len(problems)} problem(s)")
+        moved = drifted(reg, world)
+        if moved:
+            print(f"note: {len(moved)} recorded line numbers have moved in world.py (not a problem; --reline updates them)")
         return 1 if problems else 0
     if a.reline:
         print(f"relined {reline(a.registry)} entr(y/ies)")
