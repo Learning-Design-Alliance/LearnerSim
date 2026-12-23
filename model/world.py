@@ -1097,6 +1097,13 @@ EXT_ALL_ROUTES = 0
 # get right (harmful gaming sits on the least-known steps, Cocea et al. 2009; problem-level r(gaming, accuracy) -.21,
 # Vanacore et al. 2024): + GAME_HARD (1 - p0) inside the goal-scaled onset logit. Magnitude unsourced; sign sourced.
 GAME_HARD = 0.0
+# Where gaming happens varies by question (default 0 = off, bit-identical): the SD, over practice items, of an item's own
+# shift of the gaming-onset log odds, beside the learner's (GAME_DISP_SD 1.2). By default no item draws more gaming than
+# another. The shift is kept for the run and unrelated to the item's difficulty; its mean is set so that the average
+# chance of starting to game stays put while that chance is small (it is about .01). It says where gaming happens, not
+# why: format, wording and position would all look like this. No source gives the SD: Baker 2007 finds more of gaming's
+# variation between lessons than between students, which is not a question-level size.
+GAME_ITEM_SD = 0.0
 # Starting level (fix-queue row 26: the literal 0.12 k_tilde exp(0.2 h) as two constants; defaults = the literal):
 START_SCALE, START_H = 0.12, 0.2
 # START_RHO (switch, default 1; NOT REGISTERED; row 422 from row 411 K10, model/diag/ROW411-PRIOR-GAIN.md, proposal P1): the
@@ -2603,6 +2610,17 @@ def copy_draws(w: World, idx, stakes="homework", items=1):
     return u[0] < copy_chance(w._cp_z[idx], stakes), u[1] < COPY_RIGHT, 5 + 10 * u[2]
 
 
+def game_item(w: World, item, is_short):
+    """GAME_ITEM_SD: each short item's shift of the gaming-onset log odds, SD z - SD^2 / 2, 0 on other work. The scores z
+    are the normal quantiles over all items in an order drawn from its own stream [seed, 8341]: the main stream is untouched."""
+    if not GAME_ITEM_SD:
+        return 0.0
+    if getattr(w, "_gi_z", None) is None:
+        n = len(w.item_dist)
+        w._gi_z = ndtri((np.random.default_rng([int(w.seed), 8341]).permutation(n) + 0.5) / n)
+    return np.where(is_short, GAME_ITEM_SD * w._gi_z[np.maximum(item, 0)] - GAME_ITEM_SD ** 2 / 2, 0.0)
+
+
 def help_disp(w: World, idx, p):
     """HELP_DISP_SD: the chance of asking with each learner's own readiness in it. The scores are the cohort's normal
     quantiles, dealt at random once from the world's own stream [seed, 8337]; the main stream is untouched."""
@@ -3639,7 +3657,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         g = goals(w, idx, d)
         free = self_help
         frust = 1 - w.yesterday_acc[idx, d]
-        start = w.rng.random(n) < 1 / (1 + np.exp(-(GAME_BASE + w.game_disp[idx] + GOAL_SCALE * GOAL_SCALE_HSG * (-GAME_VALUE * value_units(w, idx, d)
+        start = w.rng.random(n) < 1 / (1 + np.exp(-(GAME_BASE + w.game_disp[idx] + game_item(w, item, is_short) + GOAL_SCALE * GOAL_SCALE_HSG * (-GAME_VALUE * value_units(w, idx, d)
                                                        + GAME_FRUST * frust - GAME_PRIOR * prior_z(w, idx, d)
                                                        + GAME_HARD * (1 - p0)))))
         on = (w.gaming[idx, d] > 0) | start
