@@ -251,11 +251,11 @@ corpora:
     label: XES3G5M (TAL Education)
     can_test: next answers, within-session structure, new learners and new items (level 2)
     state: reserved
-    by: the generalisation study's level-2 primary test corpus, scored once after the level-2 plan is committed (David, 19 Nov 2026); nothing else may spend it
+    by: the generalisation study's level-2 primary test corpus, scored once after the level-2 plan is committed (the maintainer, 19 Nov 2026); nothing else may spend it
     ref: 'an earlier decision'
     evidence: ['a separate study', 'model/generalisation/PREREGISTRATION-DRAFT.md']
     note: 'not untouched. The residual-structure study read its outcomes on 27 Sep 2026, and the D1_trap and D1_interactivity
-            targets read its items; no state model has been tuned or scored on it, and David ruled that those unconnected
+            targets read its items; no state model has been tuned or scored on it, and the maintainer ruled that those unconnected
             reads do not spend it for this study. Licence MIT (its paper, section 3.1). No hint field.'
   - id: slepemapy
     source: slepemapy

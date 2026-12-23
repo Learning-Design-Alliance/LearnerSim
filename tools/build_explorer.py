@@ -365,14 +365,14 @@ STEP_TERMS = {
 
 TIER_ORDER = ["direct", "inferred", "insufficient"]  # strongest to weakest support
 # What a reader sees for each support tier. The keys are mechanisms.yaml's (certainty.support.tier), which checks, the
-# registry and the private repository's report read; only the label changed (David, 28-29 Nov: "insufficient" read as
+# registry and the research release's report read; only the label changed (the maintainer, 28-29 Nov: "insufficient" read as
 # a verdict on the mechanism rather than on the evidence for its constants).
 TIER_LABELS = {"direct": "direct: a test on data", "inferred": "inferred: literature and judgement",
                "insufficient": "not yet established", "none": "no process model covers it"}
 # A reader's label for each phase code the phase split prints (model/tangle_classification.py: STEP_PHASES and phase()).
 # "P..." codes are stretches of school_day() in model/world.py, split at the statements tangle_classification names;
 # "H <function>" is code that runs under that entry rather than inside school_day(). Each label was read from the code
-# it names. The page and the private repository's report read these from the page's data; the build fails on a phase
+# it names. The page and the research release's report read these from the page's data; the build fails on a phase
 # with no label.
 PHASE_LABELS = {
     "P0 day start": "Start of the school day, before forgetting: lessons missed through absence are caught up (a "

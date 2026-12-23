@@ -25,7 +25,7 @@ subsystems must reproduce.
   I could not read their intervals. Searches on learning curves, KT benchmarks, guessing and response time surfaced
   nothing I used. Koedinger 2023, Gervet 2020 and pyKT 2022 are not in the wiki. They are worth ingesting there.
 - **Data expert and repo-memory (PROCESS 23).** I could not launch either: this sub-agent has no agent-launch tool. As
-  a fallback I read `data/ATLAS.md` §1a, §2.6 and §6.4 and the target list myself. The ATLAS facts that matter here are
+  a fallback I read the maintainer's dataset index and the target list myself. The facts in it that matter here are
   under "Independence" at the end. The orchestrator should still run the data-expert pass before any of these is
   registered, because rule 1 asks for it.
 - **Sources read.** Each candidate gives its read level. FULL means I read the article's text: Koedinger 2023 from
@@ -225,7 +225,7 @@ subsystems must reproduce.
 ### C11. Personalised review > generic spacing > massed, one month after term, grade 8 — candidate; needs two blind grades
 - **Source.** Lindsey, R. V., Shroyer, J. D., Pashler, H., & Mozer, M. C. (2014). Improving students' long-term
   knowledge retention through personalized review. *Psychological Science*.
-  doi:10.1177/0956797613504302 (volume and pages not checked). Read level ABSTRACT. Listed in ATLAS §6.4 as a spacing source.
+  doi:10.1177/0956797613504302 (volume and pages not checked). Read level ABSTRACT. Listed in the maintainer's dataset index as a spacing source.
 - **Printed (abstract).** A semester-long middle-school foreign-language course, with review strategies matched for
   time. On a cumulative exam after the end of term, personalised review was +16.5% over massed study and +10.0% over
   one-size-fits-all spacing.
@@ -244,11 +244,11 @@ subsystems must reproduce.
     problem solving and negative for routine reading, and moderated by skill. Adults 16-65 (PIAAC), ABSTRACT. Its PISA
     replication at age 15 (Naumann & Goldhammer 2017) is unread.
   - Wise & Kong 2005 and Wise 2017: rapid guesses are correct at about chance. No school-age interval found.
-  Best route: compute it from data (PLAYBOOK §4.2, ATLAS C7: assist2012 `ms_first_response`, edmcup2023). Ask the data
+  Best route: compute it from data (PLAYBOOK §4.2, the maintainer's dataset index: assist2012 `ms_first_response`, edmcup2023). Ask the data
   expert first.
 - **Guessing in the observation model** (a 3PL lower asymptote for school items). TIMSS/NAEP item-parameter tables
   are a possible route. Rodriguez 2005 (doi:10.1111/j.1745-3992.2005.00006.x; 3 vs 4 options) is ABSTRACT only.
-  `guessing-gaming` G1 (ATLAS C24) is the programme's own fit, pooled across ages.
+  `guessing-gaming` G1 is the programme's own fit, pooled across ages.
 - **Retention as a function of the gap itself (1-28 days) in school practice logs.** This is the ASSISTments ARRS
   delayed retention tests at 7/14/28/56 days (Xiong, Wang & Beck, WPI 2013 and 2017). The WPI repository returned 503
   during this search. It is a strong lead, because the age is right and the gap is the estimand.
@@ -256,7 +256,7 @@ subsystems must reproduce.
   table is garbled. Rowland 2014 and Adesope 2017 as stand-alone targets: mostly adults and intervals unread. They
   stay as direction support for C8.
 
-## Independence (from ATLAS; for the orchestrator before registering)
+## Independence (from the maintainer's dataset index; for the orchestrator before registering)
 
 - `assist2012` (registered) is Gervet's assist12. `eedi-neurips2020` (on disk) is pyKT's NIPS34. `osf-pfeg4`
   (registered, sign-up) is the Rohrer interleaving trial's data. If flight 1's corpus is one of these, a target built
