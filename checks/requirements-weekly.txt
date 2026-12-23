@@ -1,0 +1,4 @@
+# Two more packages for the weekly run (.github/workflows/weekly.yml): algebra for test_fingerprints6.py, and z3 for
+# test_open_proofs_signs.py's range check, which is skipped without it.
+sympy==1.14.0
+z3-solver==5.5.0.0
