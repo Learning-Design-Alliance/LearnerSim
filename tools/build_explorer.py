@@ -1031,7 +1031,7 @@ def build_page(wl: dict) -> str:
     blob = json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     blob = blob.replace("</", "<\\/").replace("<!--", "<\\!--")
     html = TEMPLATE.read_text()
-    for mark, part in (("<!--LDA_BAR-->", lda.bar("explorer.html")), ("<!--LDA_MENU-->", lda.menu("explorer.html", theme=False)),
+    for mark, part in (("<!--LDA_BAR-->", lda.bar()), ("<!--LDA_MENU-->", lda.menu("explorer.html")),
                        ("<!--LDA_FOOT-->", lda.foot())):
         assert html.count(mark) == 1, mark
         html = html.replace(mark, part)
