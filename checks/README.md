@@ -74,8 +74,8 @@ each: on GitHub's machine, and on one core of a four-core container with other w
 | `checks/test_g9_cons.py` | 42 s | 2 min |
 | `checks/test_ps_rel.py` | 31 s | 2 min |
 | `checks/test_quit_log.py` | 34 s | 2 min |
-| `formal/supports/tests/test_fingerprints6.py` | F6 | 3 min |
-| `formal/supports/tests/test_open_proofs_signs.py` | 51 s | 3 min |
+| `formal/supports/tests/test_fingerprints6.py` | 1 min | 3 min |
+| `formal/supports/tests/test_open_proofs_signs.py` | 1 min | 3 min |
 | `checks/test_n1_low_mean.py` | 1 min | 5 min |
 | `checks/test_precision_subrun.py` | 42 s | 5 min |
 | `model/test_switches.py` | 57 s | 8 min |
