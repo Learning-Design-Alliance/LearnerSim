@@ -210,7 +210,7 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_nest.py
-      - name: "E3's nested learner level by default (D0080): calibrate(nest=None), E3_BEFORE_NEST and E3_EARLIER are the code before it byte for byte; the default is NEST_DEFAULT or select_nest's choice on selection learners, set on the finished model; its corners are the single level and the format offset exactly; the shared-level claim rule adds nest_claim's level, its variance only shrinks, claims move monotonically with it; a default beside an option it is not built with resolves to off (checks/test_e3_nest_default.py)"
+      - name: "How calibrate sets E3's nested learner level: off by default (D0089), which is calibrate(nest=None), E3_BEFORE_NEST and the code before D0080 byte for byte; nest='on' is D0080's default byte for byte, NEST_DEFAULT or select_nest's choice on selection learners, set on the finished model; its corners are the single level and the format offset exactly; the shared-level claim rule adds nest_claim's level, its variance only shrinks, claims move monotonically with it; 'on' beside an option it is not built with resolves to off (checks/test_e3_nest_default.py)"
         env:
           OMP_NUM_THREADS: "1"
         run: |
