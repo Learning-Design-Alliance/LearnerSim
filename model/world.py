@@ -720,8 +720,8 @@ FATIGUE = 0
 FAT_SD, FAT_RHO, FAT_EXP, FAT_TRAIN, FAT_TRAIN_SCOPE, FAT_BREAK, FAT_RECOVER = 0.0, 0.0, 0.0, 0.0, "domain", 0, 1.0
 # FAT_SD_BY_SUBJECT (default () = off: every subject uses FAT_SD): the lognormal spread per subject, indexed by domain
 # (MATHS, SCIENCE, ...); a subject past the tuple's end uses FAT_SD. It scales only its own subject's multiplier, keeps
-# each mean one, and leaves FAT_RHO the correlation of the log slopes (the TIMSS arms reading: one FAT_SD could not
-# give TIMSS's maths slope SD .62 beside science .40). Off, or every entry equal to FAT_SD: byte-identical to FAT_SD.
+# each mean one, and leaves FAT_RHO the correlation of the log slopes (one FAT_SD sets every subject's spread alike; the
+# TIMSS 2019 slope SDs first given as the reason are withdrawn). Off, or every entry equal to FAT_SD: byte-identical to FAT_SD.
 FAT_SD_BY_SUBJECT = ()
 # POS_DRIFT (switch, default 0 = off; candidate, stamina step 4's next): a per-learner drift of the response logit with
 # item position in a test sitting, outside effort and outside FATIGUE's lognormal multiplier (a non-fatigue source of
@@ -730,8 +730,8 @@ FAT_SD_BY_SUBJECT = ()
 # u = sqrt(POS_DRIFT_RHO) g + sqrt(1 - POS_DRIFT_RHO) e_d standard normal, so drifts are symmetric about 0 and
 # POS_DRIFT_RHO is their correlation across subjects. The logit moves by -drift x (position - mean position) / 10, so a
 # learner's mean logit over a sitting is unchanged. Draws come from their own stream keyed on the seed alone. It exists
-# because the lognormal FATIGUE read's maths slope SD saturates near .53 against TIMSS 2019's .62 (its multiplier
-# works through effort, whose floor caps late items). Off, or on with every entry 0: byte-identical.
+# because the spread of slopes FATIGUE can give saturates (its multiplier works through effort, whose floor caps late
+# items); the TIMSS 2019 maths slope SD first set against that limit is withdrawn. Off, or on with every entry 0: byte-identical.
 POS_DRIFT = 0
 POS_DRIFT_SD_BY_SUBJECT, POS_DRIFT_RHO = (), 0.0
 # ANX_DEMAND (switch, default 0 = off; the SEL anxiety x item-demand candidate: findings.yaml F-pisa-affect, rescored, and

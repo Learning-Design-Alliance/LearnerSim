@@ -5359,8 +5359,8 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'Stamina rival (effort-state mechanism, rival "per-learner fatigue with recovery and training"); not
-           adopted. Added after the TIMSS arms reading (one FAT_SD could not give TIMSS 2019''s maths slope SD .62 beside
-           science .40); to be tested by a rerun of that reading.'
+           adopted. Added because one FAT_SD sets every subject''s spread alike. The TIMSS 2019 slope SDs first given as
+           the reason are withdrawn (their split halves inflated the slope variances).'
 - name: POS_DRIFT
   value: 0
   line: 734

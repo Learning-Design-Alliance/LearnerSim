@@ -40,8 +40,8 @@ The review ruled out a depleting resource as the default (K12 E2).
 **Per-subject spread** (`FAT_SD_BY_SUBJECT`, `fatigue_sd`; added 12 Dec 2026). A tuple indexed by subject (`MATHS`,
 `SCIENCE`, ...) that replaces `FAT_SD` for each subject it reaches; a subject past its end uses `FAT_SD`. The default
 `()` is off. It was added because one `FAT_SD` sets both subjects' slope SD alike: on TIMSS-shaped booklets LearnerSim
-read science-to-maths SD ratios of .78-1.02, against the .64 TIMSS 2019 needs (the research programme's reading of
-FATIGUE's arms). Each multiplier keeps mean one, and `FAT_RHO` stays the correlation of the log slopes. Its invariants
+read science-to-maths SD ratios of .78-1.02. The TIMSS 2019 ratio first set against these is withdrawn, because the split
+halves it was read from inflated the slope variances. Each multiplier keeps mean one, and `FAT_RHO` stays the correlation of the log slopes. Its invariants
 are property tests (`checks/test_fatigue_subject.py`, Hypothesis):
 - off, or with every entry equal to `FAT_SD`, slopes, scores and the world's stream are byte-identical to `FAT_SD`
   alone;
@@ -58,8 +58,8 @@ a test sitting, outside effort and outside `FATIGUE`'s multiplier: a non-fatigue
 items, where `s_d` is the tuple's entry (no drift past its end) and `u = sqrt(POS_DRIFT_RHO) g + sqrt(1 - POS_DRIFT_RHO)
 e_d` is standard normal from its own stream (`[seed, 5454]`). The logit moves by `-drift (position - mean) / 10`, so
 drifts are symmetric about 0 and each learner's mean logit over a sitting is unchanged. It was added because the
-research programme's per-subject spread reading found the lognormal `FATIGUE` read of the maths slope SD saturating
-near .53 against TIMSS 2019's .62: the multiplier works through effort, whose floor caps the late items. Its invariants
+maths slope SD that the lognormal `FATIGUE` can give saturates near .53: the multiplier works through effort, whose
+floor caps the late items. The TIMSS 2019 SD first set against that limit is withdrawn, as above. Its invariants
 are tested in `checks/test_pos_drift.py` (identity against the pre-switch code, and Hypothesis):
 - off, or on with every spread 0, the world's arrays, every sitting and the main stream are byte-identical to the
   code before it; on, the sittings change and the arrays and stream do not;
