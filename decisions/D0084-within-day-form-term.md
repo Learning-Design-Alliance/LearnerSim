@@ -35,6 +35,15 @@ already met, none met, and a day's first answer. A planted detection floor on fr
   is that a term must pass on both. **The term is off because it was read on both and passed on one.** Not shown to add is not
   shown to add nothing: a small gain on the second corpus remains possible. (Reason reworded 23 Dec 2026; the setting is unchanged.)
 
+- **Form within a day also passed when each set of answers is forecast from its start** (added 23 Dec 2026; the setting is
+  unchanged). In one of the two corpora about half the answers share a timestamp with the one before, and most of the term's first
+  reading there came from them. Answers logged together may not have been known one by one, so that reading could have been too
+  generous. A new pre-registered reading, on the same learners, cut everything a forecast reads (the estimator's state, the base
+  and the form columns) at the start of the target's set. Its floor held a simulated world whose answers share a draw within a set
+  and have no form: the first way of reading passes that world, the new one does not. The term passed on both corpora, in every
+  stratum, for answers logged alone and for answers in a set. **Its gain on the corpus with sets is smaller read this way, and that
+  is the size to rely on.** The other corpus has almost no shared timestamps, and its result did not change.
+
 The readings and their numbers are reported with the research release that carries them.
 
 **Rivals disclosed.**
@@ -50,6 +59,10 @@ The readings and their numbers are reported with the research release that carri
 
 - The claim is predictive. Drift in how a learner is doing, and practising related units one after the other, both give a gain.
 - A day is a calendar day in the caller's `D`. A sitting that runs past midnight is cut there.
+- **Answers that arrive together need care.** `covar_features` reads every row above the target. If a learner's answers arrive in
+  sets, forecast each answer from the rows before its set, and fit the coefficients on forecasts made that way. Otherwise the
+  gain looks larger than it is.
+- A shared timestamp shows that answers were logged together. It does not show whether that is when they were opened or handed in.
 - The combiner's coefficients are fitted on the caller's own training targets; none are shipped.
 
 **Tests.** `checks/test_covar_term.py`, in CI: DEFAULT (the new default, and D0083's through `COMBINER_D0083`), OFF, ZERO, NOREAD
