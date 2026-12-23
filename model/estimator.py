@@ -1077,14 +1077,11 @@ def run_filter_loadings(at: Att, m: Model, lo: dict, prior=None, adf=True, decay
 
 # ---------------------------------------------------------------- E3's unit level, flat form (option)
 # E3's components are whatever tags the items carry. The unit level runs E3 one level below a module: a unit is a
-# part of exactly one module (research study k16-nesting: the first three levels of a knowledge component's route,
-# 172 units under 53 modules on XES3G5M), and each item is tagged with its units in place of its modules. The flat
-# form (FLAT) has the units and the general factor and no module node, so a module's state is read as the mean of
-# its units' states (module_posterior). k16-nesting found the unit level adds to the module model on held-out answers
-# (+.00047 [+.00028, +.00065] nats per answer, in a static model of E3's measurement form), and the nested form (NEST:
-# units and their modules both, the named rival) not shown better than the flat one (-.00010 [-.00020, +.00000]); so
-# FLAT is the form built here, and NEST is not built. Practice (x) is counted on the item's units, as E3 counts it on
-# its components (that study's static model counted it on modules in every arm). With one unit per module, FLAT is
+# part of exactly one module (for example, the first three levels of a knowledge component's route), and each item is
+# tagged with its units in place of its modules. The flat form (FLAT) has the units and the general factor and no
+# module node, so a module's state is read as the mean of its units' states (module_posterior). FLAT is the form built
+# here; the nested form (NEST: units and their modules both) is the named rival and is not built. Practice (x) is
+# counted on the item's units, as E3 counts it on its components. With one unit per module, FLAT is
 # the module model relabelled: same items, prior and forecasts, and module_posterior returns each unit's posterior
 # (checks/test_e3_unit_level.py). Off by default: calibrate(units=None) is unchanged.
 
