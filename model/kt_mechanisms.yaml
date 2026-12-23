@@ -25,7 +25,7 @@
 #   and X_item_rest_sd, which diag/missing_switches.py computes).
 #
 # Sources (DOIs resolved against Crossref on 16 Nov 2026; title, first author and year checked for every one):
-#   BKT       Corbett & Anderson 1995, UMUAI 4(4) 253-278, 10.1007/BF01099821. READ (journal PDF supplied by David,
+#   BKT       Corbett & Anderson 1995, UMUAI 4(4) 253-278, 10.1007/BF01099821. READ (journal PDF supplied by the maintainer,
 #             16 Nov; coordinator): p. 260 (two-state model, no forgetting, slip and guess), p. 261 (Fig. 4 parameters;
 #             Eq. 1 update, with P(T) independent of whether the action was correct), p. 263 (Eq. 2, P(correct)),
 #             p. 264 (parameters varying by rule fit far better: r .47 -> .85). The technical report CMU-CS-95-129
@@ -33,7 +33,7 @@
 #   PFA       Pavlik, Cen & Koedinger 2009, AIED, FAIA 200 531-538, 10.3233/978-1-60750-028-5-531. READ IN FULL (ERIC
 #             ED506305). Card pavlik-2009-pfa.
 #   AFM       Cen, Koedinger & Junker 2006, ITS, LNCS 4053 164-175, 10.1007/11774303_17. READ (author copy supplied by
-#             David, 16 Nov, unpaginated; coordinator): section 4.1, Eq. 2: ln(p/(1-p)) = sum alpha_i X_i + sum beta_j Y_j
+#             the maintainer, 16 Nov, unpaginated; coordinator): section 4.1, Eq. 2: ln(p/(1-p)) = sum alpha_i X_i + sum beta_j Y_j
 #             + sum gamma_j Y_j T_j, a student intercept, a skill intercept and a skill slope on opportunities. Assumption
 #             2: students learn at the same rate, stated as a simplification to cut parameters (the student slope
 #             iAFM later adds). Matches the form used below.
@@ -44,7 +44,7 @@
 #   AKT       Ghosh, Heffernan & Lan 2020, KDD 2330-2339, 10.1145/3394486.3403282. READ: sections 3.1-3.4 (Eq. 1,
 #             the context-aware distance, Rasch embeddings) and Tables 2-5 of arXiv:2007.12324. Cards ghosh-2020-akt,
 #             ghosh-2020-akt-method.
-#   HawkesKT  Wang et al. 2021, WSDM 517-525, 10.1145/3437963.3441802. READ (PDF supplied by David, 16 Nov;
+#   HawkesKT  Wang et al. 2021, WSDM 517-525, 10.1145/3437963.3441802. READ (PDF supplied by the maintainer, 16 Nov;
 #             coordinator): p. 520 Eq. 4, lambda(x_i) = lambda0 + sum_j alpha_{xj,xi} kappa(t_i - t_j), sigmoid of lambda
 #             (Eq. 7, p. 521); p. 521 Eq. 6, kappa = exp(-(1 + beta) log dt) = dt^-(1+beta), a power law; alpha and beta
 #             indexed by (source skill x response, target skill), 2|S| x |S|, as low-rank factors (Eqs. 8-10), alpha

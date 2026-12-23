@@ -1,6 +1,6 @@
 # Stages panel: mathematical lens
 
-*2026-11-10. One of seven independent reviews. **Written by a non-Claude model** (PROCESS 47): asked for `openai/gpt-6-sol` (adversary.py's default), served `openai/gpt-6-sol` by Azure, generation `gen-1794354753-CMf2dGthUM7bE0qXKYnW`, through `shared/llm.py` (provider pinned per PROVIDER, zero data retention), seed 0, temperature 0.3, max_tokens 12000; 37754 prompt and 2265 completion tokens; finish `stop`. Prompt built by `probe/run_lens.py mathematical` (sha256 4201bd583cea63b9…): the lens brief (the structure (state space, dynamics, readout, identifiability) a stage model would add), the questions (a)-(c), David's five candidates, and these texts pasted in full: README "Phase self-check", phase_selfcheck.py's docstring, RESULT.json condensed (`probe/result_condensed.txt`), out/audit/cusp-literature-2026-11-10.md, data/ATLAS.md C29, reviews/2026-11-10-p10-source-search.yaml. Read level: those texts only (no primary papers, no code beyond the docstring, no corpus, nothing from, no held-out model value). Its text follows verbatim. Advisory: findings are checked before anything changes (LEDGER.md).*
+*2026-11-10. One of seven independent reviews. **Written by a non-Claude model** (PROCESS 47): asked for `openai/gpt-6-sol` (adversary.py's default), served `openai/gpt-6-sol` by Azure, generation `gen-1794354753-CMf2dGthUM7bE0qXKYnW`, through `shared/llm.py` (provider pinned per PROVIDER, zero data retention), seed 0, temperature 0.3, max_tokens 12000; 37754 prompt and 2265 completion tokens; finish `stop`. Prompt built by `probe/run_lens.py mathematical` (sha256 4201bd583cea63b9…): the lens brief (the structure (state space, dynamics, readout, identifiability) a stage model would add), the questions (a)-(c), David's five candidates, and these texts pasted in full: README "Phase self-check", phase_selfcheck.py's docstring, RESULT.json condensed (`probe/result_condensed.txt`), out/audit/cusp-literature-2026-11-10.md, the maintainer's dataset index, reviews/2026-11-10-p10-source-search.yaml. Read level: those texts only (no primary papers, no code beyond the docstring, no corpus, nothing from, no held-out model value). Its text follows verbatim. Advisory: findings are checked before anything changes (LEDGER.md).*
 
 ## Reading
 
@@ -19,7 +19,7 @@ Sharing item effects, guess/slip rates and hazard parameters across learners is 
 
 ## (b)
 
-**XES3G5M is a density audit first, a model-comparison test second.** Its registry mean is 5,492,238 attempts / 18,066 learners ≈ **304 attempts per learner across 866 KCs**—not 304 per learner × KC. Per-KC counts have **not been counted**, **64% of rows share timestamps**, and there is **no RT** (`data/ATLAS.md`, C29). Thus even a well-fitting change point might locate a change only to a tied batch, or reflect which items were selected.
+**XES3G5M is a density audit first, a model-comparison test second.** Its registry mean is 5,492,238 attempts / 18,066 learners ≈ **304 attempts per learner across 866 KCs**—not 304 per learner × KC. Per-KC counts have **not been counted**, **64% of rows share timestamps**, and there is **no RT**. Thus even a well-fitting change point might locate a change only to a tied batch, or reflect which items were selected.
 
 An illustrative Bernoulli calculation shows the scale required. With a *prespecified* transition, independent observations, and accuracy rising from .25 to .75, a two-sided 5% comparison with roughly 80% power needs about **12 trials on each side**: \((1.96+0.84)^2[2(.25)(.75)]/(.50)^2=11.76\). For .35 to .65 it needs about **40 on each side**. These are optimistic **plateau-versus-plateau** calculations, not power for an unknown change point against a fitted logistic curve. Searching for the transition, estimating item difficulty, adaptive censoring and dependence all cost information.
 
@@ -40,9 +40,9 @@ The self-check’s discrimination is real but bounded: its pipeline labelled **2
 
 ## Findings to check
 
-1. **Usable XES3G5M series may be rare despite its size.** Tabulate untied learner × KC counts and pre/post counts under the pre-registered eligibility rule (`data/ATLAS.md`, C29).
+1. **Usable XES3G5M series may be rare despite its size.** Tabulate untied learner × KC counts and pre/post counts under the pre-registered eligibility rule.
 2. **A correctness change point may not distinguish a latent switch from class R.** Compare held-out predictions across planted step and varied-steepness R floors *after* reproducing XES3G5M’s selection and ties.
-3. **An item strategy switch may occur without a component-theta jump.** In a dataset with repeated same-item RT, compare joint accuracy/RT models against a smooth-speedup rival; XES3G5M cannot perform this check because it has no RT (`data/ATLAS.md`, C29).
+3. **An item strategy switch may occur without a component-theta jump.** In a dataset with repeated same-item RT, compare joint accuracy/RT models against a smooth-speedup rival; XES3G5M cannot perform this check because it has no RT.
 4. **An aligned spurt need not be a discontinuity.** Repeat the jump analysis with transition locations selected on separate observations and include a rapidly accelerating smooth curve; the longitudinal conservation source itself did not exclude acceleration (`reviews/2026-11-10-p10-source-search.yaml`, P10_spurt).
 
 ## Where I may be wrong

@@ -21,7 +21,7 @@ release base (release_base.assert_module) after its spec is applied. The evaluat
 
 THE SOURCE. Ginns, P. (2006). Integrating information: A meta-analysis of the spatial contiguity and temporal contiguity
 effects. Learning and Instruction 16(6), 511-525, doi:10.1016/j.learninstruc.2006.10.001. NOT RE-READ IN THIS SESSION:
-no copy is reachable here (not in data/ATLAS.md; the publisher's text is paywalled; no repository copy found), so the
+no copy is reachable here (not in the maintainer's dataset index; the publisher's text is paywalled; no repository copy found), so the
 article is listed as needed. The numbers used are those recorded from the accepted manuscript on 17 Nov
 (diag/SOURCE-CHECKS.md "Row 196"; manuscript pages) and carried in ontology/claims.yaml, which this script reads (row
 175's single source, asserted): high element interactivity d .78 [.69, .87], k 43 (Table 2, p. 32); low .28 [-.03, .58],

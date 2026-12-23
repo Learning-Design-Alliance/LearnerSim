@@ -8,7 +8,7 @@ Plan, measure and verdict rule were fixed before any answer was read (`PREREGIST
 ); the detection floor was committed before the arms were compared.
 
 **Data.** DataShop dataset 1190, "Fraction Addition and Multiplication" (PI Rony Patel), transaction export of All Data
-(supplied by David, 2 November). Licence: research use, no redistribution. Raw data stay outside the repository; `out/`
+(supplied by the maintainer, 2 November). Licence: research use, no redistribution. Raw data stay outside the repository; `out/`
 holds aggregates only. Arms as logged for Patel, Liu & Koedinger (2016) Exp. 2: interleaved (I), blocked addition →
 multiplication (AM), blocked multiplication → addition (MA); Grade 6 fraction tutor with step feedback; test items scored
 from each student's first attempt at the answer fields.

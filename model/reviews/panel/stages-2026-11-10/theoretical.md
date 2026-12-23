@@ -2,7 +2,7 @@
 
 *2026-11-10. One of seven independent reviews. Written by Claude (claude-opus-5-5, the orchestrating session), in a
 pass of its own, before any other lens file was read. Read: out/phase-selfcheck/RESULT.json and the README section
-"Phase self-check"; phase_selfcheck.py's docstring; out/audit/cusp-literature-2026-11-10.md; data/ATLAS.md C29;
+"Phase self-check"; phase_selfcheck.py's docstring; out/audit/cusp-literature-2026-11-10.md;
 reviews/2026-11-10-p10-source-search.yaml. Not opened: out/ledger/model-map.json, out/discrimination.json,
 [PREREGISTRATION.md](../../../PREREGISTRATION.md), traces/. Lens: every explanation still standing, including ones not yet falsifiable,
 each with the experiment or data that would falsify it.*
