@@ -710,7 +710,7 @@ entries:
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
 - name: G_STAB
-  value: 3.0
+  value: 9.0
   line: 378
   role: judgement
   configs:
@@ -730,7 +730,6 @@ entries:
   drives: []
   flags:
   - unsourced
-  - value-outside-sourced-range
   range:
     low: 9
     high: 41
@@ -758,9 +757,9 @@ entries:
       high: 46
       scale: log
       kind: analogue
-    value_outside: true
   verified_by: unverified
-  audit: []
+  audit:
+  - decisions/D0085-six-base-values.md (the value moved from 3.0 to the nearest edge of its range)
   notes: FSRS's default e^w8 is ~6.5 with a difficulty factor (H2 5.9); 3.0 has no recorded derivation.
 - name: S_EXP
   value: 0.17
@@ -1173,7 +1172,7 @@ entries:
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
 - name: GAMMA_R
-  value: 0.5
+  value: 0.7
   line: 382
   role: judgement
   configs:
@@ -1195,7 +1194,6 @@ entries:
   drives: []
   flags:
   - unsourced
-  - value-outside-sourced-range
   range:
     low: 0.7
     high: 2.7
@@ -1217,9 +1215,9 @@ entries:
       high: 1.0
       scale: log
       kind: judgement
-    value_outside: true
   verified_by: unverified
-  audit: []
+  audit:
+  - decisions/D0085-six-base-values.md (the value moved from 0.5 to the nearest edge of its range)
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
 - name: ZETA
   value: 0.4
@@ -1250,14 +1248,24 @@ entries:
   - load-bearing
   range:
     low: 0.2
-    high: 0.8
+    high: 1.7
     scale: log
-    kind: judgement
-    basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
-      counterpart. Default half-to-double on a log scale.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). Lead: Dirk &
-      Schmiedek 2016 (J. Educ. Psychol. 108, 722-739, doi 10.1037/edu0000076; open copy at pedocs.de, which reset the connection
-      here) reports within-person working-memory variance in grades 3-4 with its reliability, which could bound ZETA x SD(tau).'
+    kind: analogue
+    basis: "Top: children's true day-to-day swing in working-memory accuracy (SD .31 to .51 log-odds) divided by the
+      model's own day-to-day SD of effort, STATE_SD 0.3, gives 1.03 to 1.69. Counting weekly engagement as well gives
+      .73 to 1.20. Another task, so the bottom stays judgement: half the default."
+    sources:
+    - citation: "Dirk, J., & Schmiedek, F. (2016). Fluctuations in elementary school children's working memory performance
+        in the school context. Journal of Educational Psychology, 108(5), 722-739. https://doi.org/10.1037/edu0000076"
+      doi: 10.1037/edu0000076
+      locator: Tables 2 and 3
+      read_level: FULL
+    verdict: "WIDENS the top from .8 to 1.7. It holds while STATE_SD is 0.3: the reading divides by it."
+    replaces:
+      low: 0.2
+      high: 0.8
+      scale: log
+      kind: judgement
   verified_by: unverified
   audit:
   - reviews/2026-11-01-v8f-r2-design-and-stub.md (ranges, rows, selection rule; amendments 1-2)
@@ -4904,7 +4912,7 @@ entries:
   - out/audit/beliefs.md section 1.1
   notes: v1/v2 judgement; inactive on the V8E2 path.
 - name: STATE_SD
-  value: 0.45
+  value: 0.3
   line: 686
   role: judgement
   configs:
@@ -4924,7 +4932,6 @@ entries:
   drives: []
   flags:
   - unsourced
-  - value-outside-sourced-range
   range:
     low: 0.07
     high: 0.3
@@ -4969,9 +4976,9 @@ entries:
       scale: log
       centre: 0.13
       reason: The range from the two abstracts. The tables' item mean reaches .29 inside the same conversion.
-    value_outside: true
   verified_by: unverified
-  audit: []
+  audit:
+  - decisions/D0085-six-base-values.md (the value moved from 0.45 to the nearest edge of its range)
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
 - name: DAILY_SD
   value: 0.45
@@ -5818,7 +5825,7 @@ entries:
     takeover's length (~50-60 opportunities) is not matched by the rule (exactly 19). The pK update grows on every composite
     attempt, whatever route was used (defect (a), confirmed 3 Nov).
 - name: TAKEOVER
-  value: 0.12
+  value: 0.08
   line: 714
   role: judgement
   configs:
@@ -5844,7 +5851,6 @@ entries:
   - P6
   flags:
   - unsourced
-  - value-outside-sourced-range
   range:
     low: 0.03
     high: 0.08
@@ -5866,9 +5872,9 @@ entries:
       high: 0.15
       scale: log
       kind: analogue
-    value_outside: true
   verified_by: unverified
   audit:
+  - decisions/D0085-six-base-values.md (the value moved from 0.12 to the nearest edge of its range)
   - out/audit/chunking.md sections 2-4
   - out/EQUATION-AUDIT.md section 2
   notes: No constant of the chunking core is sourced; I3's priors are design suggestions. The one source number for the
@@ -5932,7 +5938,7 @@ entries:
     takeover's length (~50-60 opportunities) is not matched by the rule (exactly 19). The pK update grows on every composite
     attempt, whatever route was used (defect (a), confirmed 3 Nov).
 - name: PROF0
-  value: 0.6
+  value: 0.8
   line: 714
   role: judgement
   configs:
@@ -5958,7 +5964,6 @@ entries:
   - P6
   flags:
   - unsourced
-  - value-outside-sourced-range
   range:
     low: 0.8
     high: 1.0
@@ -5979,9 +5984,9 @@ entries:
       high: 1.0
       scale: linear
       kind: judgement
-    value_outside: true
   verified_by: unverified
   audit:
+  - decisions/D0085-six-base-values.md (the value moved from 0.6 to the nearest edge of its range)
   - out/audit/chunking.md sections 2-4
   - out/EQUATION-AUDIT.md section 2
   notes: No constant of the chunking core is sourced; I3's priors are design suggestions. The one source number for the
@@ -9039,7 +9044,7 @@ entries:
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
 - name: SOC_SD
-  value: 0.7
+  value: 0.5
   line: 756
   role: judgement
   configs: []
@@ -9057,7 +9062,6 @@ entries:
   drives: []
   flags:
   - unsourced
-  - value-outside-sourced-range
   range:
     low: 0.35
     high: 0.5
@@ -9083,9 +9087,9 @@ entries:
       high: 1.4
       scale: log
       kind: judgement
-    value_outside: true
   verified_by: unverified
-  audit: []
+  audit:
+  - decisions/D0085-six-base-values.md (the value moved from 0.7 to the nearest edge of its range)
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
 - name: APP_MEAN
   value: 1.0

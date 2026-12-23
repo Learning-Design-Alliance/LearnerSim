@@ -24,9 +24,10 @@ for p in (MODEL / "lab", MODEL / "emulator", MODEL / "evaluator", MODEL):
     sys.path.insert(0, str(p))
 os.chdir(MODEL)
 import world as W  # noqa: E402
-from earlier_defaults import set_before_d0076, take_d0087  # noqa: E402
+from earlier_defaults import set_before_d0076, set_before_d0085, take_d0087  # noqa: E402
 
 set_before_d0076(W)  # D0076: the pre-switch code reads V8E_PHI_U .975
+set_before_d0085(W)  # D0085: and the six base values before their move
 
 
 def load_pre():

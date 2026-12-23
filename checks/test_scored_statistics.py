@@ -310,6 +310,10 @@ def case_kp(seed, shift, edge):
     def answers(b, idx, k, its, inst=None):
         return np.column_stack([kinds[i[0], i[1]][idx, i[2]] for i in its])
     w = types.SimpleNamespace(mis_comps=comps, cls=classes(rng, N, True), teacher_knows=rng.random((4, W.PER_DOMAIN * W.N_DOMAINS)) < 0.5)
+    if edge and seed % 3 == 1:
+        w.teacher_knows[:] = True   # every class's teacher knows
+    elif edge and seed % 3 == 2:
+        w.teacher_knows[:, 9] = True   # one component whose every teacher knows
     ident = lambda q: q
     with patched((P, "trap_items", traps), (P, "kinds_on", answers), (P, "instrument", lambda h: None),
                  (W, "new_sitting", ident), (W, "branch", ident)), np.errstate(all="ignore"):
@@ -324,11 +328,21 @@ def case_kp(seed, shift, edge):
         return
     share = lambda c, x: float((kinds[c, x][:, :items[c]] == 0).sum()) / (N * items[c])
     near("KPa_diff", got["KPa_diff"], mean([share(c, "school") for c in used]) - mean([share(c, "everyday") for c in used]), 4)
-    lead, ratio = [], []
+    lead, ratio, second = [], [], []
     for c in used:
         U = np.array([[math.sqrt(row.count(j) / 5) for j in range(3)] for row in kinds[c, "all"][:, :5].tolist()])
         s = np.linalg.svd(U, compute_uv=False) ** 2 / N
         lead.append(s[0]); ratio.append(s[0] / s[1] if s[1] > 1e-12 else math.nan)
+        plain = np.array([not w.teacher_knows[j, c] for j in w.cls])
+        if plain.any():
+            t = np.linalg.svd(U[plain], compute_uv=False) ** 2
+            second.append(t[1] / t[0])
+    reach("kp", every_teacher_knows=not second, some_component_left_out=0 < len(second) < len(used))
+    if second:
+        near("KPc_second_ord", got["KPc_second_ord"], mean(second), CORR)
+        need(-CORR * EPS <= got["KPc_second_ord"] <= 1 + CORR * EPS, "the second eigenvalue over the first is in [0, 1]")
+    else:
+        nan("KPc_second_ord", got["KPc_second_ord"])   # no class with ordinary teaching: undefined, not zero
     near("KPc_l1", got["KPc_l1"], mean(lead), CORR)
     if 1 in used and edge:   # the open gap in the docstring: the ratio has a pole where every learner holds one model
         nan("KPc_ratio", got["KPc_ratio"])   # one model held by everyone: no second one to compare
@@ -1084,7 +1098,7 @@ CASES = {
     "v8e4": (case_v8e4, ["v8e4_stats"], ["V8E4_PF2_value_direct"]),
     "v8e5": (case_v8e5, ["v8e5_stats"], ["V8E5_effort_on_value_given_sc"]),
     "v5b": (case_v5b, ["v5b_patterns"], ["G3_value", "S1_harvesters"]),
-    "kp": (case_kp, ["kp_end", "density"], ["KPa_diff", "KPc_l1", "KPc_ratio"]),
+    "kp": (case_kp, ["kp_end", "density"], ["KPa_diff", "KPc_l1", "KPc_ratio", "KPc_second_ord"]),
     "h_ask": (case_h_ask, ["h_ask_route"], ["H_peer_share", "H_r_ask_map", "H_r_ask_pap", "H_r_ask_pav"]),
     "kpbt": (case_kpbt, ["kp_term_end", "kp_term_pooled"], ["KPbT_strong", "KPbT_weak_e"]),
     "kpbt_e": (case_kpbt, ["kp_end"], ["KPb_strong", "KPb_weak_e"]),

@@ -46,7 +46,8 @@ REL = {"G9": 5, "G9_F1_SESS": 4, "G9_F1_RTRACE": True, "G9_R102": 1, "OCC_SD": 0
        "G9_GFIX": 1, "G9_M1_M": 5.0, "G9_M1_S1": 33.6053,
        "IL_D1": 1, "D1_C0": 0.0, "D1_SIM_MAX": 1.0, "D1_G": 0.092, "IL_D2": 1, "D2_G": 0.1, "D2_B": 0.5,
        "ATT_ETA0": 3.40044, "ATT_ETA0_OBS": 0, "C4S_DIAG": 1, "C4_ETA0": 1.34405, "ASK_DT": 0.220698,
-       "G_LESSON": 0.159941, "G_PRACTICE": 0.0416837}
+       "G_LESSON": 0.159941, "G_PRACTICE": 0.0416837,
+       "GAMMA_R": 0.7, "G_STAB": 9.0, "PROF0": 0.8, "SOC_SD": 0.5, "STATE_SD": 0.3, "TAKEOVER": 0.08}
 # The evaluator flags read with it.
 HARNESS = {"evaluate.R58_DESIGN_FIX": True}
 SOURCES = {"G9": "D0063", "G9_F1_SESS": "D0005", "G9_F1_RTRACE": "D0005", "G9_R102": "D0006", "OCC_SD": "D0007",
@@ -63,6 +64,7 @@ SOURCES = {"G9": "D0063", "G9_F1_SESS": "D0005", "G9_F1_RTRACE": "D0005", "G9_R1
                                    "D2_G", "D2_B")},
            "G9_M1_S1": "D0064",
            **{k: "D0064" for k in ("ATT_ETA0", "ATT_ETA0_OBS", "C4S_DIAG", "C4_ETA0", "ASK_DT", "G_LESSON", "G_PRACTICE")},
+           **{k: "D0085" for k in ("GAMMA_R", "G_STAB", "PROF0", "SOC_SD", "STATE_SD", "TAKEOVER")},
            "evaluate.R58_DESIGN_FIX": "D0002"}
 REL_OVERRIDE = [f"{k}={int(v) if isinstance(v, bool) else v}" for k, v in REL.items()]
 

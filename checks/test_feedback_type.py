@@ -45,6 +45,9 @@ sys.path.insert(0, str(MODEL))
 os.chdir(MODEL)
 import world as W  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "checks"))
+from earlier_defaults import BEFORE_D0085, set_before_d0085  # noqa: E402
+
 N = 60
 SET = settings(max_examples=12, deadline=None, suppress_health_check=[HealthCheck.too_slow])
 
@@ -257,6 +260,18 @@ def load_pre():
 def test_i1_pre_lever_identity():
     pre = load_pre()
     assert not hasattr(pre, "FEEDBACK_TYPES")
+    now = {k: getattr(W, k) for k in BEFORE_D0085}
+    set_before_d0085(W)  # D0085: the pre-lever code has the six base values before their move
+    _BASE.clear()        # worlds built at today's values
+    try:
+        compare_with(pre)
+    finally:
+        for k, v in now.items():
+            setattr(W, k, v)
+        _BASE.clear()
+
+
+def compare_with(pre):
     for seed in (0, 1):
         for k in (0, 5):
             a, ya = run(seed, k, 3, "omit", M=pre)

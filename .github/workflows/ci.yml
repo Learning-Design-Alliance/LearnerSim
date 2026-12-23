@@ -140,6 +140,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_scored_statistics.py
+      - name: "Six base values inside their ranges, what a success does to stability, and KPc_second_ord's invariants (checks/test_base_six_values.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_base_six_values.py
       - name: "Those tests can fail: small faults planted in the lines they cover (tools/mutation_statistics.py)"
         env:
           OMP_NUM_THREADS: "1"

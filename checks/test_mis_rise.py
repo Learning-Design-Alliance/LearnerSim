@@ -27,8 +27,9 @@ for p in (MODEL / "lab", MODEL / "emulator", MODEL):
 os.chdir(MODEL)
 import numpy as np  # noqa: E402
 import world as W  # noqa: E402
+
 sys.path.insert(0, str(ROOT / "checks"))
-from earlier_defaults import take_d0087  # noqa: E402
+from earlier_defaults import take_d0085, take_d0087  # noqa: E402
 from hypothesis import HealthCheck, given, settings  # noqa: E402
 from hypothesis import strategies as st  # noqa: E402
 
@@ -52,6 +53,7 @@ def load_pre():
         take_d0087(m, W)  # D0087: the earlier code has FAM_HALF_X 3
     finally:
         tmp.unlink()
+    take_d0085(m, W)  # D0085: that code has the six base values before their move
     return m
 
 

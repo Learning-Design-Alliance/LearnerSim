@@ -29,6 +29,25 @@ def set_before_d0076(M) -> None:
         setattr(M, k, type(getattr(M, k))(v))
 
 
+# D0085 (23 Dec 2026): six base values moved to the nearest edge of their sources' ranges. The identity tests whose
+# pre-switch code predates it compare at the earlier values, as for D0029 and D0076 above.
+BEFORE_D0085 = {"GAMMA_R": 0.5, "G_STAB": 3.0, "PROF0": 0.6, "SOC_SD": 0.7, "STATE_SD": 0.45, "TAKEOVER": 0.12}
+
+
+def set_before_d0085(M) -> None:
+    """Set the six back to their values before D0085 on a loaded world module (the current one, never the pre copy)."""
+    for k, v in BEFORE_D0085.items():
+        assert hasattr(M, k), k
+        setattr(M, k, v)
+
+
+def take_d0085(pre, now) -> None:
+    """The other way round: give a pre-switch module today's six values, where its test compares at today's defaults."""
+    for k in BEFORE_D0085:
+        assert hasattr(pre, k), k
+        setattr(pre, k, getattr(now, k))
+
+
 # D0087 (23 Dec 2026): FAM_HALF_X 3 -> 1. An identity test whose pre-switch code predates it gives that code today's
 # value, so the two are compared on the release base as it ships and differ only by the switch under test.
 BEFORE_D0087 = {"FAM_HALF_X": 3.0}
