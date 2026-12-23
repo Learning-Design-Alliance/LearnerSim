@@ -28,3 +28,15 @@ state estimator. It ships in 1.2.0.
 coefficients were fitted on one curriculum shape (domains of eight components in a chain, each taught for 45 days);
 another curriculum or cohort is a new fit with its own P4 check. The component term needs a cohort working the same
 components at the same time.
+
+**Note, 11 Dec 2026: N = 45, not N = 1.** The fit this record adopted chose its recency window N (from {1, 15, 30, 45,
+60, 90}, by training likelihood) from one cold start per N. At N = 15, 45, 60 and 90 that start stopped before
+converging (a plateau, or a coefficient at its bound) and was reported converged, so N = 1 was chosen. Refitted from
+several starts per N with a convergence check (gradient norm, agreement between cold and warm starts, no coefficient at
+a bound), every N converges and the same rule picks N = 45 (log likelihood 308 above N = 60's and 765 above N = 1's).
+The maintainer decided to ship N = 45 (11 Dec: "Go with N = 45"). `LAPSE_RLC` takes that fit's N, theta and sigma, and
+`checks/claim-reader-parity.json` is regenerated from the implementation the reader was ported from. On the worlds the
+fit was read on, re-computed (not a new reading), N = 45 also holds P4 at tolerance .05 on first crossings, on those
+with a taught neighbour and on the day-120 read, with slightly fewer claims (343 first crossings with a taught
+neighbour, against 392 at N = 1). The default reader, its condition and E3's claim (`reader="e3"`) are unchanged. Band
+review: `model/reviews/2026-12-11-band-review-lapse-rlc-n45.md`.

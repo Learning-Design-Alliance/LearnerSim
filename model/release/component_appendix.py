@@ -21,6 +21,9 @@ Rules:
   - Line numbers written inside a record's equation text are those of the world.py revision the text was written
     against, and are printed as written. The "Code" row gives the lines the record's anchors resolve to in the
     world.py that was built from, whose SHA-256 the appendix header prints.
+  - A cell whose text names a held-out statistic (checks/sealed-keys.json) prints as sealed_keys.WITHHELD, as the
+    explorer does: a held-out statistic's value never enters this repository (D0047), and a record's prose can carry
+    numbers beside the name that the sealed-value check cannot tell from its value.
   - Deterministic: registry order, no dates or timestamps, inputs identified by content hash. Two builds from the
     same inputs are byte-identical.
 
@@ -42,6 +45,9 @@ import yaml
 MODEL = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(MODEL))
 import code_anchors  # noqa: E402
+
+sys.path.insert(0, str(MODEL.parent / "checks"))
+import sealed_keys  # noqa: E402
 
 MECH = MODEL / "mechanisms.yaml"
 ANCHORS = MODEL / "code_anchors.yaml"
@@ -72,6 +78,11 @@ def cell(v) -> str:
     for a, b in (("\\", "\\\\"), ("|", "\\|"), ("*", "\\*"), ("<", "&lt;"), (">", "&gt;"), ("`", "\\`")):
         s = s.replace(a, b)
     return s
+
+
+def sealed(s: str) -> str:
+    """A rendered cell, or the withheld notice when it names a held-out statistic (D0047)."""
+    return sealed_keys.WITHHELD if sealed_keys.names_sealed(s) else s
 
 
 def sha(p: Path) -> str:
@@ -170,7 +181,7 @@ def record(m, anchors, spans, consts):
     title = m.get("title")
     head = f"### {m['id']}" + (f": {cell(title)}" if title else "")
     lines = [head, "", "| Field | Entry |", "| --- | --- |"]
-    lines += [f"| {cell(k)} | {cell(v)} |" for k, v in rows]
+    lines += [f"| {cell(k)} | {sealed(cell(v))} |" for k, v in rows]
     return "\n".join(lines) + "\n"
 
 

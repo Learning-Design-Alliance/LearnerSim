@@ -8,6 +8,12 @@ functions:
   age: age-development
   age_precycles: age-development
   anchor_strength: lesson-attachment
+  mn_share: lesson-attachment
+  _mn_rescue: lesson-attachment
+  mn_term: lesson-attachment
+  prereq_anchor: lesson-attachment
+  prereq_graph: lesson-attachment
+  set_prereq_graph: lesson-attachment
   answer_kind: hub
   answer_short: hub
   apply_overrides: infra:harness
@@ -27,6 +33,7 @@ functions:
   correct_error: misconceptions
   day_end: memory-forgetting
   day_start: memory-forgetting
+  end_of_day: hub
   decay_to: memory-forgetting
   discuss_pairs: discussion-persuasion
   _discussion_learning: discussion-persuasion
@@ -72,6 +79,7 @@ functions:
   puberty: age-development
   quit_chance: attribution-persistence
   rate: response-and-within-task-learning
+  atl_mult: response-and-within-task-learning
   readiness: chunking
   readout: misconceptions
   reason: discussion-persuasion
@@ -185,8 +193,18 @@ functions:
   absent_today: attendance
   _lesson_present: hub
   fatigue_z: effort-state
+  fatigue_sd: effort-state
   fatigue_slope: effort-state
   fatigue_position: effort-state
+  pos_drift_u: effort-state
+  pos_drift: effort-state
+  pos_drift_eta: effort-state
+  anx_trait: effort-state
+  item_cohort_ability: effort-state
+  demand_z: effort-state
+  anx_answer_term: effort-state
+  anx_answer_p: effort-state
+  anx_omit_p: effort-state
   _r188_kbar: cognitive-load
   _r188_known: cognitive-load
   _r188_no_halving: cognitive-load
@@ -496,6 +514,7 @@ constants:
     reason: 'cohort size and class formation: world scaffolding every mechanism runs on, not a mechanism'
     read_in:
     - age_precycles (dead)
+    - anx_trait (dead)
     - board_chance
     - build
     - fatigue_slope (dead)
@@ -504,6 +523,8 @@ constants:
     - make_friends
     - new_cycle
     - peer_weight
+    - pos_drift (dead)
+    - pos_drift_u (dead)
     - practice_game
     - probe_u
     - puberty
@@ -532,6 +553,7 @@ constants:
     - age_precycles (dead)
     - build
     - fatigue_z (dead)
+    - pos_drift_u (dead)
     - sc_group
     - school_day
     - v8e2_value_update (dead)
@@ -550,6 +572,7 @@ constants:
     - d2_dissim
     - lessons
     - new_cycle
+    - prereq_graph (dead)
     - prior_z
     - rich_score
     - summer_use (dead)
@@ -567,6 +590,7 @@ constants:
     - lessons
     - new_cycle
     - practice_game
+    - prereq_graph (dead)
     - rate (dead)
     - school_day
     - weekly_adolescence
@@ -621,7 +645,10 @@ constants:
     - composite_item
     - d2_dissim
     - init_miss_switches (dead)
+    - item_cohort_ability (dead)
     - logged_items
+    - prereq_graph (dead)
+    - set_prereq_graph (dead)
     - test_score
     - to_middle_school
     - xfer_matrix (dead)
@@ -1447,6 +1474,21 @@ constants:
     - _lesson_targeted
     - case_lesson
     - lessons
+  ATL_GROWTH:
+    owner: response-and-within-task-learning
+    path: learner->rate
+    reason: 'approaches to learning on growth (ATL_GROWTH, off; the SEL candidate, evidence UNDECIDED): not fitted, no band;
+      byte-identical off (checks/test_atl_growth_identity.py)'
+    read_in:
+    - rate
+  ATL_G:
+    owner: response-and-within-task-learning
+    path: learner->rate
+    reason: 'ATL_GROWTH (off): the log learning-rate change per SD of conscientiousness; a placeholder until a fit, whose
+      range keeps 0'
+    read_in:
+    - atl_mult (dead)
+    - rate
   RATE_B:
     owner: response-and-within-task-learning
     read_in:
@@ -1494,6 +1536,48 @@ constants:
     read_in:
     - _check_effort_state
     - school_day
+  ANX_DEMAND:
+    owner: effort-state
+    path: state->item demand
+    reason: 'anxiety x item demand (ANX_DEMAND, off; the SEL anxiety candidate, effort-state rival "state matters more on
+      harder items"): not fitted, no band; byte-identical off (checks/test_anx_demand_identity.py)'
+    read_in:
+    - test_score
+  ANX_DC:
+    owner: effort-state
+    path: state->item demand
+    reason: 'ANX_DEMAND (off): the linear anxiety x demand term on the observed credit logit; placeholder at the study''s
+      printed value until wave 7 fits it'
+    read_in:
+    - anx_answer_term (dead)
+  ANX_DC2:
+    owner: effort-state
+    path: state->item demand
+    reason: 'ANX_DEMAND (off): the smooth bend of the anxiety x demand term (anxiety^2 - 1) x demand; placeholder at the
+      study''s printed value until wave 7 fits it'
+    read_in:
+    - anx_answer_term (dead)
+  ANX_DO:
+    owner: effort-state
+    path: state->item demand
+    reason: 'ANX_DEMAND (off): anxiety x demand on logit omission; placeholder at the study''s printed value until wave
+      7 fits it'
+    read_in:
+    - anx_omit_p (dead)
+  ANX_O:
+    owner: effort-state
+    path: state->item demand
+    reason: 'ANX_DEMAND (off): the anxiety main term on logit omission; placeholder at the study''s printed value until
+      wave 7 fits it'
+    read_in:
+    - anx_omit_p (dead)
+  ANX_OMIT_P:
+    owner: effort-state
+    path: state->item demand
+    reason: 'ANX_DEMAND (off): the base omission chance; 0, the default, is no omission channel (the study''s rate is .047)'
+    read_in:
+    - anx_omit_p (dead)
+    - test_score
   FATIGUE:
     owner: effort-state
     reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
@@ -1505,7 +1589,35 @@ constants:
     reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
       it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
     read_in:
-    - fatigue_slope (dead)
+    - fatigue_sd (dead)
+  FAT_SD_BY_SUBJECT:
+    owner: effort-state
+    reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
+      it acts on test effort tau (mechanisms.yaml effort-state rival "per-learner fatigue with recovery and training")'
+    read_in:
+    - fatigue_sd (dead)
+  POS_DRIFT:
+    owner: effort-state
+    reason: 'stamina rival (off by default): a per-learner drift of the response logit with item position in a test sitting,
+      a non-fatigue source of per-child position slopes beside STAMINA, which effort-state owns (the TIMSS per-subject spread
+      reading: FATIGUE''s maths slope SD saturates near .53 against .62)'
+    read_in:
+    - test_score
+  POS_DRIFT_SD_BY_SUBJECT:
+    owner: effort-state
+    reason: 'stamina rival (off by default): a per-learner drift of the response logit with item position in a test sitting,
+      a non-fatigue source of per-child position slopes beside STAMINA, which effort-state owns (the TIMSS per-subject spread
+      reading: FATIGUE''s maths slope SD saturates near .53 against .62)'
+    read_in:
+    - pos_drift (dead)
+    - test_score
+  POS_DRIFT_RHO:
+    owner: effort-state
+    reason: 'stamina rival (off by default): a per-learner drift of the response logit with item position in a test sitting,
+      a non-fatigue source of per-child position slopes beside STAMINA, which effort-state owns (the TIMSS per-subject spread
+      reading: FATIGUE''s maths slope SD saturates near .53 against .62)'
+    read_in:
+    - pos_drift_u (dead)
   FAT_RHO:
     owner: effort-state
     reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
@@ -1677,18 +1789,24 @@ constants:
     owner: lesson-attachment
     read_in:
     - _lesson_targeted
+    - _mn_rescue (dead)
     - lessons
+    - mn_share (dead)
   ENC_K:
     owner: lesson-attachment
     read_in:
     - _lesson_targeted
+    - _mn_rescue (dead)
     - lessons
+    - mn_share (dead)
   ENC_MID:
     owner: lesson-attachment
     read_in:
     - _lesson_present (dead)
     - _lesson_targeted
+    - _mn_rescue (dead)
     - lessons
+    - mn_share (dead)
   G_UNANCHORED:
     owner: lesson-attachment
     read_in:
@@ -2248,6 +2366,45 @@ constants:
     owner: attribution-persistence
     path: attribution->effort
     read_in:
+    - end_of_day
+    - school_day
+  MNEMONIC:
+    owner: lesson-attachment
+    path: lesson->item trace
+    reason: 'a provided mnemonic as a constructed anchor (MNEMONIC, off; the mnemonics candidate): calibrated on Atkinson
+      & Raugh 1975, no counted test, no band; byte-identical off (checks/test_mnemonic_identity.py)'
+    read_in:
+    - _lesson_targeted
+    - attempt
+    - lessons
+  MN_A:
+    owner: lesson-attachment
+    path: lesson->item trace
+    reason: 'MNEMONIC (off): the constructed anchor added to A in the rescue chance; 1.0, fixed at its box top (saturation),
+      not fitted'
+    read_in:
+    - mn_share (dead)
+  MN_C:
+    owner: lesson-attachment
+    path: lesson->item trace
+    reason: 'MNEMONIC (off): the trace''s logit weight; 3.38, fitted jointly with MN_HALF on Atkinson & Raugh 1975 Table
+      2 (Day-4 gap) on their schedule as printed'
+    read_in:
+    - _mn_rescue (dead)
+  MN_HALF:
+    owner: lesson-attachment
+    path: lesson->item trace
+    reason: 'MNEMONIC (off): the trace''s half-life in days; 14.5, fitted jointly with MN_C on Atkinson & Raugh 1975 Table
+      4 (delayed gap) on their schedule as printed'
+    read_in:
+    - mn_term (dead)
+  HELP_DAY:
+    owner: attribution-persistence
+    path: attribution->effort
+    reason: 'helplessness lasts its school day (HELP_DAY, off; the order-baseline study): judgement, not fitted, no band;
+      byte-identical off (checks/test_help_day.py)'
+    read_in:
+    - end_of_day
     - school_day
   Q0:
     owner: attribution-persistence
@@ -2602,6 +2759,7 @@ constants:
     - _check_memory_config
     - _mem_check (dead)
     - _no_decay (dead)
+    - end_of_day
     - school_day
   LAB_S0:
     owner: memory-forgetting
@@ -3484,6 +3642,12 @@ constants:
     reason: G9 form 5, M1 multiplicative stability (D0062; checks/test_g9_m1.py)
     read_in:
     - _g9_m1_event
+  G9_M1_FB:
+    owner: memory-forgetting
+    reason: 'G9 form 5, M1: a failure followed by the answer gets a multiplicative stability gain (a rival to the study
+      increment; 0 off, byte-identical; checks/test_g9_m1_fb.py)'
+    read_in:
+    - _g9_m1_event
   G9_M1_S1:
     owner: memory-forgetting
     reason: 'G9 form 5, M1: stability set by the first success (D0062; checks/test_g9_m1.py)'
@@ -4301,3 +4465,46 @@ constants:
       not load, so effort-state is the claim it parametrises (#488 owner decision, 10 Dec 2026)'
     read_in:
     - attempt (dead)
+  PREREQ_GATE:
+    owner: lesson-attachment
+    path: prerequisite order
+    reason: 'a prerequisite order for the lesson encoding gate (PREREQ_GATE, off; P1r, P2 and P1 against the release P0):
+      which coupled components the anchor reads, directed; judgement, not fitted, no band; byte-identical off (checks/test_prereq_gate.py)'
+    read_in:
+    - anchor_strength
+    - prereq_anchor (dead)
+  PREREQ_GRAPH:
+    owner: lesson-attachment
+    path: prerequisite order
+    reason: 'a prerequisite order for the lesson encoding gate (PREREQ_GATE, off; P1r, P2 and P1 against the release P0):
+      which coupled components the anchor reads, directed; judgement, not fitted, no band; byte-identical off (checks/test_prereq_gate.py)'
+    read_in:
+    - prereq_graph (dead)
+  PREREQ_RHO:
+    owner: lesson-attachment
+    path: prerequisite order
+    reason: 'a prerequisite order for the lesson encoding gate (PREREQ_GATE, off; P1r, P2 and P1 against the release P0):
+      which coupled components the anchor reads, directed; judgement, not fitted, no band; byte-identical off (checks/test_prereq_gate.py)'
+    read_in:
+    - prereq_graph (dead)
+  PREREQ_SOFTMIN_K:
+    owner: lesson-attachment
+    path: prerequisite order
+    reason: 'a prerequisite order for the lesson encoding gate (PREREQ_GATE, off; P1r, P2 and P1 against the release P0):
+      which coupled components the anchor reads, directed; judgement, not fitted, no band; byte-identical off (checks/test_prereq_gate.py)'
+    read_in:
+    - prereq_anchor (dead)
+  PREREQ_P2_MIN:
+    owner: lesson-attachment
+    path: prerequisite order
+    reason: 'a prerequisite order for the lesson encoding gate (PREREQ_GATE, off; P1r, P2 and P1 against the release P0):
+      which coupled components the anchor reads, directed; judgement, not fitted, no band; byte-identical off (checks/test_prereq_gate.py)'
+    read_in:
+    - prereq_anchor (dead)
+  PREREQ_STATUSES:
+    owner: lesson-attachment
+    path: prerequisite order
+    reason: 'a prerequisite order for the lesson encoding gate (PREREQ_GATE, off; P1r, P2 and P1 against the release P0):
+      which coupled components the anchor reads, directed; judgement, not fitted, no band; byte-identical off (checks/test_prereq_gate.py)'
+    read_in:
+    - set_prereq_graph (dead)

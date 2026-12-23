@@ -2450,19 +2450,20 @@ entries:
     earlier form or with its switch on, kept as history, not a fit on the release base (flag inert-on-stack; the role
     stays fitted, the register''s four roles having none for inert settings).'
 - name: V8E_PHI_U
-  value: 0.975
-  line: 607
+  value: 0.976
+  line: 610
   role: sourced
   configs:
+  - base
   - v8f-r7
   - v8g-c1
   source:
     citation: 'Lazarides, R., Gaspard, H., & Dicke, A.-L. (2019). Dynamics of classroom motivation: Teacher enthusiasm and
       the development of math interest and teacher support. Learning and Instruction, 60, 126-137'
     doi: 10.1016/j.learninstruc.2018.01.012
-    locator: 'Table 2: within-class support G5 -> G6 r .41 (v8e registration table)'
+    locator: 'Table 2: within-class support G5 -> G6 r .41 (v8e registration table); .41^(1/36) = .97554, rounded once to .976 (D0076; .975 until 16 Dec 2026)'
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki: {observation: lazarides-2019/support-g5-g6-r-student, derived_in: "model/world.py#.41^(1/36) = .97554"}
   quantity_measured: one-year correlation of perceived teacher support within class, grade 5 -> 6 (~10.5-12)
   quantity_used: 'weekly AR(1) coefficient of the within-class support deviation u: .41^(1/36)'
   match:
@@ -2491,7 +2492,7 @@ entries:
     doi: 10.1016/j.learninstruc.2018.01.012
     locator: 'Table 1: ICC1 of perceived teacher (learning) support, start of grade 5'
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki: {observation: lazarides-2019/support-icc1-g5, claim: classroom-membership-variance-support-interest}
   quantity_measured: ICC1 of perceived teacher learning support at the start of grade 5
   quantity_used: share of perceived support P between classes at day 0 (ICC(P) = .21 by construction)
   match:
@@ -5194,6 +5195,94 @@ entries:
   audit: []
   notes: 'Stamina rival (effort-state mechanism, rival "per-learner fatigue with recovery and training"); not
            adopted. Literature basis in the research programme''s stamina methods review (K50; K12 E2).'
+- name: FAT_SD_BY_SUBJECT
+  value: []
+  line: 724
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: n/a (a switch)
+  quantity_used: 'per-subject SD of the log of a learner''s stamina multiplier (mean one), indexed by domain; () = every subject uses FAT_SD; FATIGUE only. Off, or every entry equal to FAT_SD, byte-identical (checks/test_fatigue_subject.py)'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Stamina rival (effort-state mechanism, rival "per-learner fatigue with recovery and training"); not
+           adopted. Added after the TIMSS arms reading (one FAT_SD could not give TIMSS 2019''s maths slope SD .62 beside
+           science .40); to be tested by a rerun of that reading.'
+- name: POS_DRIFT
+  value: 0
+  line: 734
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: n/a (a switch)
+  quantity_used: 'switch, off by default (stamina rival): a per-learner drift of the response logit with item position in a test sitting, outside effort and FATIGUE; off, or on with every spread 0, byte-identical (checks/test_pos_drift.py)'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Stamina rival (a non-fatigue source of per-child position slopes; not adopted). Added after the TIMSS
+           per-subject spread reading (the lognormal FATIGUE read of the maths slope SD saturates near .53 against TIMSS
+           2019''s .62); to be tested by a rerun of that reading.'
+- name: POS_DRIFT_SD_BY_SUBJECT
+  value: []
+  line: 735
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: n/a (a switch)
+  quantity_used: 'per-subject SD of a learner''s logit drift per 10 items, indexed by domain; () or a subject past the tuple''s end = no drift; POS_DRIFT only'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Stamina rival (a non-fatigue source of per-child position slopes; not adopted). Added after the TIMSS
+           per-subject spread reading (the lognormal FATIGUE read of the maths slope SD saturates near .53 against TIMSS
+           2019''s .62); to be tested by a rerun of that reading.'
+- name: POS_DRIFT_RHO
+  value: 0.0
+  line: 735
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: n/a (a switch)
+  quantity_used: 'correlation of a learner''s drift across subjects (normal deviates), POS_DRIFT only'
+  match:
+    verdict: n/a
+    reason: a switch
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Stamina rival (a non-fatigue source of per-child position slopes; not adopted). Added after the TIMSS
+           per-subject spread reading (the lognormal FATIGUE read of the maths slope SD saturates near .53 against TIMSS
+           2019''s .62); to be tested by a rerun of that reading.'
 - name: N_SETTINGS
   value: 24
   line: 706
@@ -13375,7 +13464,9 @@ entries:
     doi: 10.1111/j.1467-9280.2006.01693.x
     locator: Fig. 1 p. 250 and text p. 251 (ST 75% at 5 min, 56% at 1 week; read FULL, diag/SOURCE-CHECKS.md row 176)
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki:
+    - {observation: roediger-karpicke-2006-exp1/mean-test-1week, claim: retrieval-practice-improves-retention, derived_in: "model/diag/row266_fact_fix.py#rr(7 d) = 56/75 = .747"}
+    - {observation: roediger-karpicke-2006-exp1/mean-test-5min, claim: retrieval-practice-improves-retention, derived_in: "model/diag/row266_fact_fix.py#rr(7 d) = 56/75 = .747"}
   quantity_measured: proportion of idea units recalled one week after one study and one free-recall test, relative to
     the 5-minute level (56/75 = .747); undergraduates, prose
   quantity_used: 'with FACT_FIX, the stability (days) a first study of a fact leaves: the value at which the engine''s
@@ -13403,7 +13494,9 @@ entries:
     doi: 10.1371/journal.pone.0042191
     locator: Table 1 p. 3 (read FULL, reviews/2026-11-21-row401-sleep-sources.md section 3a)
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki:
+    - {observation: potkin-2012/recall-mean-no-sleep, derived_in: "model/diag/row266_fact_fix.py#True-score SD = sqrt(SD^2 - p(1-p)/10)"}
+    - {observation: potkin-2012/recall-mean-sleep, derived_in: "model/diag/row266_fact_fix.py#True-score SD = sqrt(SD^2 - p(1-p)/10)"}
   quantity_measured: SD over children 10-14 of paired-associate recall out of 10 after 12 h (6.11, SD 1.60 awake;
     7.37, SD 1.74 with a night); true-score SD after removing binomial noise .043 and .104, midpoint .074
   quantity_used: 'with FACT_FIX, SD (logits) of each learner''s fact-memory term on the recall logit: the value at which
@@ -13617,13 +13710,21 @@ entries:
   - v8f-r7
   - v8g-c1
   source:
-    citation: 'Shavelson, R. J., Baxter, G. P., & Gao, X. (1993). Sampling variability of performance assessments. CSE
-      Technical Report 361 (JEM 30, 215-232); with Shavelson, Ruiz-Primo & Wiley (1999), JEM 36, 61-71, and Ruiz-Primo,
-      Baxter & Shavelson (1993), JEM 30, 41-53'
-    doi: 10.1111/j.1745-3984.1999.tb00546.x
-    locator: TR 361 Table 3 p. 12 (= SRW 1999 Table 1, p. 65); SRW 1999 Table 2, p. 66; RBS 1993 Tables 1, 3, 4 (pp. 47-49)
+    citation: 'Shavelson, R. J., Baxter, G. P., & Gao, X. (1993). Sampling variability of performance assessments. Journal
+      of Educational Measurement, 30(3), 215-232 (read as its report version, CSE Technical Report 361, March 1993). Context:
+      Shavelson, Ruiz-Primo & Wiley (1999), JEM 36, 61-71 (Table 1 reprints the figure; Table 2 is a second design), and
+      Ruiz-Primo, Baxter & Shavelson (1993), JEM 30, 41-53'
+    doi: 10.1111/j.1745-3984.1993.tb00424.x
+    doi_context: 10.1111/j.1745-3984.1999.tb00546.x; 10.1111/j.1745-3984.1993.tb00421.x
+    locator: 'TR 361 Table 3, p. 13 (person x rater x task x occasion G study, science notebooks, 26 students, two tasks,
+      occasions May and October; text p. 12): pt 0.63 (32%), pto 1.16 (59%), prto,e 0.08 (4%), so .63 / (1.16 + .08) =
+      .508; reprinted as SRW 1999 Table 1, p. 65 (whose prose misprints pt as ".063"). Context: SRW 1999 Table 2, p. 66
+      (.65 / (.79 + .47) = .52); RBS 1993 Tables 1, 3, 4 (pp. 47-49)'
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki:
+    - {observation: shavelson-1993/person-x-task-variance, derived_in: "model/diag/row263_occ_task_fit.py#SRC_RATIO = 0.63 / (1.16 + 0.08)"}
+    - {observation: shavelson-1993/person-x-task-x-occasion-variance, derived_in: "model/diag/row263_occ_task_fit.py#SRC_RATIO = 0.63 / (1.16 + 0.08)"}
+    - {observation: shavelson-1993/residual-variance, derived_in: "model/diag/row263_occ_task_fit.py#SRC_RATIO = 0.63 / (1.16 + 0.08)"}
   quantity_measured: 'person x task over person x task x occasion (with residual) variance ratio in crossed G studies of
     hands-on science tasks, two occasions a summer apart: .63 / 1.24 = .508 (TR 361); .65 / 1.26 = .52 on a second design
     (SRW 1999 Table 2); person x occasion 0 in both'
@@ -16441,21 +16542,37 @@ entries:
 - name: G9_T1
   value: 1.7435547991921907
   line: 1049
-  role: sourced
+  role: fitted
   configs:
   - harness
   source:
-    citation: Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning. Psychological Science, 17(3), 249-255
+    citation: 'Context, not the value''s source: Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning. Psychological
+      Science, 17(3), 249-255, the source of the rule''s starting point T0 = 3.4871095983843814 (diag/g9_memory.py)'
     doi: 10.1111/j.1467-9280.2006.01693.x
     locator: Exp 2, pp. 251-253 (SSSS / STTT at 5 min and 1 week); Exp 1 p. 250
     read_level: FULL
-  wiki: {pending: ingest}
-  quantity_measured: 'R&K 2006 Exp 2: SSSS recall 83% at 5 min and 40% at 1 week, read as exp(-7 / tau)'
-  quantity_used: F1 base time scale, T1 = tau_SSSS / (1 + ss), about 3.5 days
+  wiki: {simulator_doc: "decisions/D0006-storage-rates.md#G9_T1 = 1.7435547991921907"}
+  quantity_measured: 'none for the value: a calibration on spent seeds (D0006). Context: R&K 2006 Exp 2 SSSS recall 83% at
+    5 min and 40% at 1 week, read as exp(-7 / tau), gives the rule''s T0 3.4871 (roediger-karpicke-2006-exp2/mean-ssss-5min
+    and mean-ssss-1week), and the value is T0 / 2'
+  quantity_used: F1 base time scale, T1 = tau_SSSS / (1 + ss); the release base halves the rule's 3.4871 days (S16T2)
   match:
-    verdict: partial
-    reason: derived through the rule's mapping (one R&K period = one event; diag/g9_memory.py), a judgement; adults on prose,
-      not children on maths
+    verdict: n/a
+    reason: a calibration, not a source number; the rule's T0 from R&K 2006 is the grid's anchor (adults on prose, not children
+      on maths)
+  fit:
+    target_rows:
+    - B1
+    - B2
+    - P13_summer_loss
+    - SA1
+    grid: 'row 267''s thirteen rivals on the release base (scale REL, RK, PR; growth CAP8; feedback NF; refit cells S16, S0,
+      T2, T4, S16T2, S16T4, K2, K4 with G9_R102_AS in {AS0, AS0/8, 0} and G9_T1 in {T0, T0/2, T0/4}, AS0 .5, T0 3.4871);
+      re-scored in the final calibration (diag/final_rescores.py R6)'
+    selection_rule: 'pre-registered in diag/row267_storage_refit.py''s docstring: the most probable admissible rival, log L
+      = -(zB1^2 + zB2^2 + I13^2 + zSA1^2) / 2, equal priors, seed bootstrap; S16T2 P .146 [.122, .172], best in 82% of
+      resamples (D0006); re-score: default S16T2 not rejected, P .168 [.145, .195]'
+    record: decisions/D0006-storage-rates.md; diag/row267_storage_refit.py; diag/out/final-rescores/storage-refit/report.md
   drives: []
   flags:
   - derived-translation
@@ -16500,7 +16617,11 @@ entries:
     doi: 10.1111/j.1467-9280.2006.01693.x
     locator: Exp 2, pp. 251-253 (SSSS / STTT at 5 min and 1 week); Exp 1 p. 250
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki:
+    - {observation: roediger-karpicke-2006-exp2/mean-sttt-5min, claim: retrieval-practice-improves-retention, derived_in: "model/diag/g9_memory.py#A_R = (tau_STTT / T1 - 2) / (3 rbar (1 - rbar))"}
+    - {observation: roediger-karpicke-2006-exp2/mean-sttt-1week, claim: retrieval-practice-improves-retention, derived_in: "model/diag/g9_memory.py#A_R = (tau_STTT / T1 - 2) / (3 rbar (1 - rbar))"}
+    - {observation: roediger-karpicke-2006-exp2/mean-ssss-5min, claim: retrieval-practice-improves-retention, derived_in: "model/diag/g9_memory.py#A_R = (tau_STTT / T1 - 2) / (3 rbar (1 - rbar))"}
+    - {observation: roediger-karpicke-2006-exp2/mean-ssss-1week, claim: retrieval-practice-improves-retention, derived_in: "model/diag/g9_memory.py#A_R = (tau_STTT / T1 - 2) / (3 rbar (1 - rbar))"}
   quantity_measured: 'R&K 2006 Exp 2: STTT recall 71% at 5 min and 61% at 1 week'
   quantity_used: F1 storage per successful retrieval, A_R = (tau_STTT / T1 - 2) / (3 rbar (1 - rbar)), about 20
   match:
@@ -17188,7 +17309,7 @@ entries:
     doi: 10.1111/j.1467-9280.2006.01693.x
     locator: Exp 1, Fig. 1 p. 250 (testing, 5 min)
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki: {observation: roediger-karpicke-2006-exp1/mean-test-5min, claim: retrieval-practice-improves-retention, derivation: "scale(0.01)"}
   quantity_measured: 'R&K 2006 Exp 1: 75% free recall at 5 minutes after one test'
   quantity_used: 'F1 constants rule: R for a period at full retrievability'
   match:
@@ -17975,7 +18096,7 @@ entries:
     doi: 10.1371/journal.pone.0033079
     locator: p. 4 (waking forgetting after a night against straight after learning; adults, unrelated pairs); reviews/2026-11-21-row401-sleep-sources.md
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki: {observation: payne-2012/wake-forgetting-first-vs-second-12h, claim: sleep-stabilizes-memories-against-wake}
   quantity_measured: waking forgetting after a night is about half that straight after learning (adults, unrelated pairs)
   quantity_used: 'WD_SLEEP: waking time counts WD_SL_KAPPA per day of waking until the first bedtime after the stamp (band
     1.0-2.5)'
@@ -18051,7 +18172,10 @@ entries:
     doi: 10.1111/j.1467-8624.2007.00999.x; 10.1093/sleep/33.10.1381
     read_level: FULL
     locator: Snell 2007 p. 315 and Fig. 2; Olds 2010 Tables 4-5
-  wiki: {pending: ingest}
+  wiki:
+    - {observation: snell-2007/weekday-waketime-ages-6-to-15, pooled: true}
+    - {observation: olds-2010/school-day-waketime-boys-all-ages, pooled: true}
+    - {observation: olds-2010/school-day-waketime-girls-all-ages, pooled: true}
   quantity_measured: weekday wake time of US and Australian children (diaries 1997-2007)
   quantity_used: each learner's mean wake time (06:50)
   match:
@@ -18077,7 +18201,7 @@ entries:
     doi: 10.1111/j.1467-8624.2007.00999.x; 10.1093/sleep/33.10.1381
     read_level: FULL
     locator: Olds 2010 Tables 4-5, lower end of the within-age SDs
-  wiki: {pending: ingest}
+  wiki: {observation: olds-2010, note: "the lower end of the within-age SDs of Tables 4-5 (a judgement)", pooled: true}
   quantity_measured: within-age SD of wake time
   quantity_used: per-learner SD of wake time (30 min)
   match:
@@ -18111,7 +18235,7 @@ entries:
     doi: 10.1111/j.1467-8624.2007.00999.x; 10.1093/sleep/33.10.1381
     read_level: FULL
     locator: Snell 2007 p. 315 (ages 8, 11, 14)
-  wiki: {pending: ingest}
+  wiki: {pending: ingest, note: "the list of ages at which bedtimes are printed; not a figure an observation holds"}
   quantity_measured: ages at which bedtimes are printed
   quantity_used: the ages of WD_SL_BED_S (linear between)
   match:
@@ -18144,7 +18268,14 @@ entries:
     doi: 10.1111/j.1467-8624.2007.00999.x; 10.1093/sleep/33.10.1381
     read_level: FULL
     locator: Snell 2007 p. 315 text at 8, 11, 14; Fig. 2 read-off otherwise
-  wiki: {pending: ingest}
+  wiki:
+    - {observation: snell-2007/weekday-bedtime-age-8-and-under, derivation: "scale(60)", entry: value.0}
+    - {observation: snell-2007/weekday-bedtime-age-11, derivation: "scale(60)", entry: value.3}
+    - {observation: snell-2007/weekday-bedtime-age-14, derivation: "scale(60)", entry: value.6}
+    - {observation: snell-2007/weekday-bedtime-age-9, derivation: "scale(60)", entry: value.1}
+    - {observation: snell-2007/weekday-bedtime-age-10, derivation: "scale(60)", entry: value.2}
+    - {observation: snell-2007/weekday-bedtime-age-12, derivation: "scale(60)", entry: value.4}
+    - {observation: snell-2007/weekday-bedtime-age-13, derivation: "scale(60)", entry: value.5}
   quantity_measured: weekday bedtime by age 8-14
   quantity_used: each learner's mean bedtime by age (s since midnight)
   match:
@@ -18171,7 +18302,7 @@ entries:
     doi: 10.1111/j.1467-8624.2007.00999.x; 10.1093/sleep/33.10.1381
     read_level: FULL
     locator: Olds 2010 Tables 4-5
-  wiki: {pending: ingest}
+  wiki: {observation: olds-2010, note: "a within-age SD of Tables 4-5 (43-64 min) used as one", pooled: true}
   quantity_measured: within-age SD of bedtime
   quantity_used: per-learner SD of bedtime (45 min)
   match:
@@ -18743,27 +18874,50 @@ entries:
   - harness
   source:
     citation: 'Richland, L. E., Kornell, N., & Kao, L. S. (2009). The pretesting effect: do unsuccessful retrieval attempts
-      enhance learning? Journal of Experimental Psychology: Applied, 15(3), 243-257; with Kornell, Hays & Bjork (2009), JEP:LMC
-      35(4), doi:10.1037/a0015729'
-    doi: 10.1037/a0016496
-    locator: Exps 1-5, equal time (diag/SOURCE-CHECKS.md 'Row 56 potentiation constant')
+      enhance learning? Journal of Experimental Psychology: Applied, 15(3), 243-257; scaled for age by St. Hilaire, K. J.,
+      Chan, J. C. K., & Ahn, D. (2024). Guessing as a learning intervention: A meta-analytic review of the prequestion effect.
+      Psychonomic Bulletin & Review, 31, 411-441; context: Kornell, Hays & Bjork (2009), JEP:LMC 35(4), doi:10.1037/a0015729'
+    doi: 10.1037/a0016496; 10.3758/s13423-023-02353-8
+    locator: 'Richland et al. Exps 1-5, equal time, tested items over extended study: 75/56 (p. 246), 71/54 (p. 247), 82/64
+      (p. 248), 55/45 (p. 249), 90/63 (p. 251), mean ratio 1.3172 (diag/SOURCE-CHECKS.md ''Row 56 potentiation constant'');
+      St. Hilaire et al. Table 2, p. 429, specific prequestion effect by age: grade-school g .22 (k 20), adults g .62 (k
+      77) (SOURCE-CHECKS.md ''Row 56: an age or task moderator'')'
     read_level: FULL
-  wiki: {pending: ingest}
-  quantity_measured: 'Richland, Kornell & Kao 2009 Exps 1-5, equal time: mean potentiation .317 (range 0-.429)'
-  quantity_used: 'the next same-day study''s gain x (1 + R56_POT) after a failed retrieval; registered default 0.0 = off,
-                   on-value 0.317 (row 83)'
+  wiki:
+    - {observation: richland-2009-exp1/mean-test-and-study-tested-items, claim: pretesting-enhances-retention-over-extended-study, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp1/mean-extended-study, claim: pretesting-enhances-retention-over-extended-study, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp2/mean-test-and-study-tested-items, claim: pretesting-enhances-learning, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp2/mean-extended-study, claim: pretesting-enhances-learning, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp3/mean-test-and-study-tested-items, claim: pretesting-effect-persists-with-bolded-keywords, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp3/mean-extended-study, claim: pretesting-effect-persists-with-bolded-keywords, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp4/mean-test-and-study-tested-items, claim: pretesting-effect-persists-one-week-delay, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp4/mean-extended-study, claim: pretesting-effect-persists-one-week-delay, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp5/mean-test-and-study-tested-items, claim: attempting-answers-beats-memorizing-questions, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: richland-2009-exp5/mean-extended-study, claim: attempting-answers-beats-memorizing-questions, derived_in: "model/diag/row56_two_forms.py#AGE_POT = R56 * AGE_MULT"}
+    - {observation: st-hilaire-2024/specific-effect-grade-school-children, derived_in: "model/diag/row56_two_forms.py#SH = {\"children_g\": 0.22, \"adults_g\": 0.62}"}
+    - {observation: st-hilaire-2024/specific-effect-adults, derived_in: "model/diag/row56_two_forms.py#SH = {\"children_g\": 0.22, \"adults_g\": 0.62}"}
+  quantity_measured: 'Richland, Kornell & Kao 2009 Exps 1-5, equal time: mean potentiation .317 (from the unrounded mean ratio
+    1.3172; range .22-.43); St. Hilaire et al. 2024 prequestion effect, grade-school children over adults, .22 / .62'
+  quantity_used: 'the next same-day study''s gain x (1 + R56_POT) after a failed retrieval; the release base''s .11248 = .317
+    x .22 / .62 (D0010, diag/row56_two_forms.py AGE_POT), the age-scaled form, every simulated learner being under 12; 0.0
+    is off'
   match:
-    verdict: 'yes'
-    reason: inputs verified against the papers (diag/SOURCE-CHECKS.md); the default 0.0 is off, not the source value
+    verdict: partial
+    reason: 'a derivation from two sources, not a fit: the inputs match the papers (diag/SOURCE-CHECKS.md), the age scaling
+      rests on a moderator its authors call not robust and a judgement age cut, and the product uses .317 rounded (from the
+      unrounded 1.31723 the product is .11257; printed .1125 either way)'
   drives: []
   flags:
   - off-population
   - not-registered
   verified_by: unverified
-  audit: []
+  audit:
+  - decisions/D0010-pretesting.md
+  - diag/row56_two_forms.py
   notes: Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py's own comment, diag/SOURCE-CHECKS.md
     and the diag scripts' docstrings; replaces the port's placeholder. Not independently verified. World default set to the
-    release base's value by row 404 (D0026); it was 0.0.
+    release base's value by row 404 (D0026); it was 0.0. Role checked 15 Dec 2026 against D0010 and row56_two_forms.py
+    (the value is .317 x .22 / .62, a derivation from two sources, not a calibration), so it stays sourced.
 - name: _G9_FORMS
   value: {}
   line: 4735
@@ -18841,7 +18995,7 @@ entries:
     doi: 10.3389/fpsyg.2021.704269
     locator: Table 1 (r .28); Fig. 2; Hidiroglu & Sungur Table 6
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki: {observation: jiang-2021/r-agentic-engagement-mastery-approach, claim: approach-goals-positively-predict-agentic-engagement, derived_in: "model/diag/row222.py#r .28 -> W .107"}
   quantity_measured: zero-order r of agentic engagement with mastery-approach .28 [.11, .43] (632 Chinese undergraduates;
     153 Turkish 7th-graders)
   quantity_used: 'standardised weight giving r(ae, mastery) .28 at the base composition (SD of goal .854, of belonging logit
@@ -18886,7 +19040,7 @@ entries:
     doi: 10.3389/fpsyg.2021.704269
     locator: Fig. 2 (beta .21); Table 1 (r .31); Hidiroglu & Sungur Table 6
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki: {observation: jiang-2021/beta-performance-approach-to-agentic-engagement, claim: approach-goals-positively-predict-agentic-engagement}
   quantity_measured: structural beta of performance-approach on agentic engagement .21, zero-order r .31
   quantity_used: standardised weight, prior centre .21, interval [0, .31]
   match:
@@ -18930,7 +19084,7 @@ entries:
     doi: 10.1037/a0032690
     locator: Table 5 (r .44; .52 with behavioural engagement); Reeve & Tseng Table 2 (.35)
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki: {observation: reeve-2013-study2/aes-with-autonomous-motivation, claim: aes-correlates-autonomous-controlled-motivation}
   quantity_measured: r of autonomous motivation with agentic engagement .44 (248 Korean university students)
   quantity_used: standardised weight on the model's value state, prior centre .44, interval [.35, .52]
   match:
@@ -18995,7 +19149,7 @@ entries:
     doi: 10.1037/a0032690
     locator: Table 1, p. 583
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki: {observation: reeve-2013-study1/aes-item5-with-efficacy, claim: aes-correlates-autonomous-controlled-motivation}
   quantity_measured: 'r of the five retained agentic engagement items with academic efficacy: .32-.63, median .40 (271 Korean
     university students)'
   quantity_used: standardised weight on the model's self-concept, prior centre .40, interval [.32, .63]
@@ -19061,7 +19215,7 @@ entries:
     doi: 10.1037/a0032690 (Reeve 2013)
     locator: Jang et al. Results (RI-CLPM .12, CLPM .14); Reeve 2013 pp. 588-589 (beta .09, n.s.)
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki: {pending: ingest, note: "the figure .12 is Jang et al.'s RI-CLPM path; reeve-2013-study3/t1-autonomy-support-predicts-t2-aes holds .09 (n.s.)"}
   quantity_measured: cross-lagged path from autonomy support to later agentic engagement, .12 within-person (2,908 Korean
     secondary students)
   quantity_used: standardised weight on last week's support, prior centre .12, interval [0, .14]
@@ -19192,7 +19346,11 @@ entries:
     doi: 10.1177/0146167207305536
     locator: pp. 1440 (Study 1) and 1442 (Study 2)
     read_level: FULL
-  wiki: {pending: ingest}
+  wiki:
+    - {observation: poortvliet-2007-study1/openness-performance-vs-mastery, claim: performance-goals-reduce-information-giving-openness, derived_in: "model/diag/row222.py#mean etap2 .055 -> r .2345"}
+    - {observation: poortvliet-2007-study1/openness-performance-vs-no-goal, claim: performance-goals-reduce-information-giving-openness, derived_in: "model/diag/row222.py#mean etap2 .055 -> r .2345"}
+    - {observation: poortvliet-2007-study2/openness-performance-vs-mastery, claim: performance-goals-reduce-information-giving-openness, derived_in: "model/diag/row222.py#mean etap2 .055 -> r .2345"}
+    - {observation: poortvliet-2007-study2/openness-performance-vs-no-goal, claim: performance-goals-reduce-information-giving-openness, derived_in: "model/diag/row222.py#mean etap2 .055 -> r .2345"}
   quantity_measured: 'openness in information giving: performance vs mastery goal etap2 .07 and .06, vs no goal .05 and .04;
     mastery vs no goal .00 (74 and 125 Dutch university students)'
   quantity_used: 'logit slope per SD of performance-approach: r = sqrt(mean etap2 .055) = .2345, times pi/sqrt 3 over sqrt(1

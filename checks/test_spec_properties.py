@@ -30,6 +30,7 @@ import world as W  # noqa: E402
 import response as RSP  # noqa: E402
 import e3_core as GS  # noqa: E402
 import estimator as E  # noqa: E402
+import claim_reader as CR  # noqa: E402
 
 SET = settings(max_examples=25, deadline=None, derandomize=True, database=None,
                suppress_health_check=[HealthCheck.too_slow, HealthCheck.data_too_large])
@@ -113,6 +114,80 @@ def test_ret_bounds_and_antitone(S, tev, c1, dt):
     z = np.array([0])
     r1, r2 = float(W._g9_m1_ret(Wx, z, z, c1)[0]), float(W._g9_m1_ret(Wx, z, z, c1 + dt)[0])
     assert 0 <= r2 <= r1 <= 1
+
+
+@SET
+@given(S1=st.floats(0.05, 500), r=st.floats(0.2, 5.0), G1=st.floats(0.01, 2), G2=st.floats(0.01, 2),
+       tev1=st.floats(0, 500), tev2=st.floats(0, 500), d1=st.floats(0, 300), dd=st.floats(1.0, 300))
+def test_labile_log_gap(S1, r, G1, G2, tev1, tev2, d1, dd):
+    """DecayGap.labile_gap_two_iff, labile_gap_level on `_g9_m1_ret`: two cells read a delay d after their own last
+    event; the gap in log(G ret) is the same at two distinct delays when the stabilities are equal (and is then
+    log(G1/G2)), and differs when they are not."""
+    d2 = d1 + dd
+    if d2 / (S1 * min(r, 1.0)) > 300:                         # keep ret a normal float (exp(-300) and above)
+        return
+    for S2, same in ((S1, True), (S1 * r, abs(r - 1) < 1e-9)):
+        class Wx:
+            g9_S = np.array([[S1, S2]])
+            g9_tev = np.array([[tev1, tev2]])
+        i, k = np.array([0, 0]), np.array([0, 1])
+        G = np.array([G1, G2])
+
+        def gap(d):
+            lg = np.log(G * W._g9_m1_ret(Wx, i, k, np.array([tev1 + d, tev2 + d])))
+            return float(lg[0] - lg[1])
+        g1, g2 = gap(d1), gap(d2)
+        if same:
+            assert abs(g1 - g2) < 1e-9 and abs(g1 - math.log(G1 / G2)) < 1e-9, (g1, g2)
+        else:
+            # the slope (1/S1 - 1/S2) dd, away from rounding
+            want = abs(1 / S1 - 1 / S2) * dd
+            if want > 1e-6:
+                assert abs(abs(g1 - g2) - want) < 1e-6 * max(1.0, want), (g1, g2, want)
+
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS), r=st.floats(0.3, 3.0), t1=st.integers(1, 60),
+       dt=st.integers(1, 200), pick=st.integers(0, 10_000))
+def test_durable_log_gap(seed, days, r, t1, dt, pick):
+    """DecayGap.compStep_excess, durable_gap_two_iff on `decay_to`: two practised cells above their floors, with the
+    labile part off (G 0, so `_g9_decay` leaves them alone) and last practised at the clock (t_prev 0); after a delay
+    t the excess over the floor is (theta - floor) / (1 + t / half), and the gap in log excess is the same at two
+    distinct delays when the half-lives are equal and differs when they are not."""
+    w0 = world_after(seed, days)
+    dc = float(w0.decay_cal)
+    floor = np.maximum(w0.theta0, W.FLOOR_FRAC * w0.peak)
+    cells = np.argwhere(w0.theta > floor + 1e-3)
+    if len(cells) < 2:
+        return
+    a, b = cells[pick % len(cells)], cells[(pick * 7 + 1) % len(cells)]
+    if (a == b).all():
+        return
+    (i1, k1), (i2, k2) = a, b
+    t2 = t1 + dt
+    for same in (True, False):
+        w = copy.deepcopy(w0)
+        w.last_prac[i1, k1] = w.last_prac[i2, k2] = dc
+        w.g9_G[i1, k1] = w.g9_G[i2, k2] = 0.0
+        w.half[i2, k2] = w.half[i1, k1] * (1.0 if same else r)
+        h1, h2 = float(w.half[i1, k1]), float(w.half[i2, k2])
+        logs = {}
+        for t in (t1, t2):
+            wt = copy.deepcopy(w)
+            W.decay_to(wt, dc + t)
+            e1 = float(wt.theta[i1, k1] - floor[i1, k1])
+            e2 = float(wt.theta[i2, k2] - floor[i2, k2])
+            assert abs(e1 - (w.theta[i1, k1] - floor[i1, k1]) / (1 + t / h1)) < 1e-12
+            assert abs(e2 - (w.theta[i2, k2] - floor[i2, k2]) / (1 + t / h2)) < 1e-12
+            logs[t] = math.log(e1) - math.log(e2)
+        diff = abs(logs[t1] - logs[t2])
+        if same:
+            assert diff < 1e-9, diff
+        else:
+            want = abs(math.log((1 + t1 / h1) * (1 + t2 / h2) / ((1 + t2 / h1) * (1 + t1 / h2))))
+            assert abs(diff - want) < 1e-9, (diff, want)
+            if abs(r - 1) > 1e-3:
+                assert diff > 0
 
 
 # ------------------------------------------------------------------------------------------------ memory: practice
@@ -290,6 +365,41 @@ def test_correction_never_switches_on(seed, days, conf):
 
 
 # ------------------------------------------------------------------------------------------------ the school day
+
+@SET
+@given(seed=st.integers(0, 1), days=st.sampled_from(DAYS))
+def test_school_day_calls(seed, days):
+    """Memory.decayTo's call structure (README, "The call structure is part of the spec"): a real school day calls
+    `decay_to` once, at the day's calendar time, before any lesson or attempt; every attempt of the day runs at that
+    calendar time (so a component's practice gap is 0 after its first attempt of the day)."""
+    w = world_after(seed, days)
+    cal = W.calendar(w.day)
+    events = []
+    dec, les, att = W.decay_to, W.lessons, W.attempt
+
+    def dec_rec(w_, c):
+        events.append(("decay", c))
+        return dec(w_, c)
+
+    def les_rec(w_, *a, **kw):
+        events.append(("lesson", None))
+        return les(w_, *a, **kw)
+
+    def att_rec(w_, *a, **kw):
+        events.append(("attempt", W.calendar(w_.day)))
+        return att(w_, *a, **kw)
+    W.decay_to, W.lessons, W.attempt = dec_rec, les_rec, att_rec
+    try:
+        W.school_day(w)
+    finally:
+        W.decay_to, W.lessons, W.attempt = dec, les, att
+    kinds = [e[0] for e in events]
+    assert kinds.count("decay") == 1 and kinds[0] == "decay", kinds[:5]
+    assert events[0][1] == cal
+    assert all(c == cal for k, c in events if k == "attempt")
+    assert "attempt" in kinds
+    assert w.decay_cal == cal
+
 
 @SET
 @given(seed=st.integers(0, 1), days=st.sampled_from(DAYS))
@@ -484,12 +594,167 @@ def test_e3_decay_read_forecast(mu, w, d, its, pre, gap, law):
         assert pr <= pl + 1e-12
 
 
-TESTS = [test_decay_split_above_floor, test_decay_bounds, test_ret_bounds_and_antitone,
+# ------------------------------------------------------------------------------------------------ the claim readers
+
+def _pool(seed: int):
+    """A random monotone 4PL pool (the shape claim_reader's Domain4PL takes); seeded, so derandomized with the test."""
+    rng = np.random.default_rng(seed)
+    m = 5
+    return CR.Domain4PL(rng.uniform(0.4, 2.5, m), rng.normal(0.0, 1.2, m), rng.uniform(0.0, 0.3, m),
+                        rng.uniform(0.82, 1.0, m))
+
+
+def _design(rng, n: int):
+    """Design rows in FEATURES order, in the ranges the features take (NEW and OLD never both on)."""
+    rec = rng.integers(0, 3, n)
+    return np.column_stack([np.ones(n), rng.integers(0, 2, n), (rec == 1).astype(float), (rec == 2).astype(float),
+                            rng.uniform(-0.5, 0.5, n), rng.uniform(-0.3, 0.3, n), rng.uniform(0, 4, n),
+                            rng.uniform(0, 4, n)])
+
+
+@SET
+@given(seed=st.integers(0, 10**6), s=st.floats(-4.0, 6.0),
+       p=st.lists(st.floats(1e-4, 0.999), min_size=2, max_size=8), v=st.floats(0.02, 0.5))
+def test_claim_lapse_threshold(seed, s, p, v):
+    """ClaimReader.lapse_event_iff, cutAdj_mono, cutAdj_ge, lapseScore_between on `_lapse_tail`: with no posterior
+    spread (sd 0) the node's tail at the cut is the indicator of D = (1 - p) f(s) + p floor >= cut, which lies between
+    the floor and f(s); with spread, the tail never rises with the lapse and never exceeds `decide`'s mass."""
+    d = _pool(seed)
+    cut = CR.CUT
+    if not d.low < cut < d.high:
+        return
+    p = np.sort(np.asarray(p))
+    f = float(d.score(s))
+    D = (1 - p) * f + p * d.low
+    assert ((D >= d.low - 1e-12) & (D <= f + 1e-12)).all()
+    one = np.array([s])
+    for j in range(len(p)):
+        if abs(D[j] - cut) <= 1e-7:
+            continue
+        t = float(CR._lapse_tail(d, one, np.array([0.0]), p[None, [j]], np.array([cut]))[0])
+        assert t == float(D[j] >= cut), (t, D[j])
+    sd = np.array([math.sqrt(v)])
+    tails = np.array([float(CR._lapse_tail(d, one, sd, p[None, [j]], np.array([cut]))[0]) for j in range(len(p))])
+    assert (np.diff(tails) <= 1e-12).all()
+    e3 = float(CR.decide(d, s, v, 1)["mass"])
+    assert (tails <= e3 + 1e-9).all() and ((tails >= 0) & (tails <= 1)).all()
+
+
+@SET
+@given(seed=st.integers(0, 10**6))
+def test_claim_lapse_mass(seed):
+    """ClaimReader.lapseMass_mem, node_pos, lapseMass_le_e3, lapseMass_lt_e3, lapseMass_mono_s, mass_raise_pos,
+    mass_raise_neg, lapseMass_floor on `lapse_mass` with LAPSE-RLC's fitted theta and sigma: the mass is a probability,
+    every lapse node lies in (0, 1), the mass is at most `decide`'s E3 mass at the same posterior (strictly where that
+    mass is away from 0 and 1 and the lapse away from 0), it never falls with the posterior mean, raising one design
+    input moves it against the sign of that input's coefficient, and with the cut at the floor it is E3's."""
+    rng = np.random.default_rng(seed)
+    d = _pool(seed)
+    if not d.low < CR.CUT < d.high:
+        return
+    n = 6
+    s, v = rng.normal(2.0, 1.5, n), rng.uniform(0.02, 0.4, n)
+    cells = {"k": np.zeros(n, np.int64), "s": s, "v": v}
+    X = _design(rng, n)
+    m, p = CR.lapse_mass(cells, {0: d}, X)
+    e3 = CR.decide(d, s, v)["mass"]
+    assert ((m >= 0) & (m <= 1)).all() and ((p > 0) & (p < 1)).all()
+    assert (m <= e3 + 1e-9).all()
+    away = (e3 > 0.01) & (e3 < 0.99) & (p.min(1) > 1e-3)
+    assert (m[away] < e3[away]).all()
+    m2, _ = CR.lapse_mass({**cells, "s": s + rng.uniform(0.0, 1.0, n)}, {0: d}, X)
+    assert (m2 >= m - 1e-9).all()
+    theta = np.asarray(CR.LAPSE_RLC["theta"])
+    for i in range(1, len(CR.FEATURES)):
+        X2 = X.copy()
+        X2[:, i] += rng.uniform(0.05, 1.0)
+        m3, _ = CR.lapse_mass(cells, {0: d}, X2)
+        if theta[i] > 0:
+            assert (m3 <= m + 1e-9).all(), CR.FEATURES[i]
+        elif theta[i] < 0:
+            assert (m3 >= m - 1e-9).all(), CR.FEATURES[i]
+    mf, _ = CR.lapse_mass(cells, {0: d}, X, cut=d.low)
+    ef = CR.decide(d, s, v, cut=d.low)["mass"]
+    assert np.allclose(mf, ef, atol=1e-9)
+
+
+def _cohort(seed: int):
+    import test_claim_reader as TCR
+    return TCR.world(seed=seed, nl=3, ndom=1)
+
+
+@SET
+@given(seed=st.integers(0, 10**6), cell=st.integers(0, 10**6))
+def test_claim_lapse_features(seed, cell):
+    """ClaimReader.LI_bounds, LI_mono_E, LI_no_answers, CI_mono_O, isNew_add_isOld, taught_reference, isNew_on,
+    isOld_on, nb2_mem, lcount_mono on `lapse_features` (a constructed cohort, no simulator run): |LI| < 1 and LI = 0
+    for a learner with no unannounced answer that day; NEW and OLD are never both on, both off while the component is
+    taught, NEW on for 0 <= rec <= N and OLD for rec > N; nb2 is 0 or 1; log(1 + n_u) >= 0; and one more unannounced
+    error on a cell (its answers fixed) never lowers that learner's LI that day or the cell's CI."""
+    cells, curves, nbr = _cohort(seed)
+    F = CR.lapse_features(cells, curves, nbr)
+    N = CR.LAPSE_RLC["N"]
+    rec, nu = np.asarray(cells["rec"], float), np.asarray(cells["n_u"], float)
+    assert (np.abs(F["LI"]) < 1).all()
+    key = np.stack([cells["l"], cells["day"]], 1)
+    for lk in np.unique(key, axis=0):
+        mm = (key == lk).all(1)
+        if nu[mm].sum() == 0:
+            assert (F["LI"][mm] == 0).all()
+    assert (F["NEW"] + F["OLD"] <= 1).all()
+    assert ((F["NEW"][rec < 0] == 0) & (F["OLD"][rec < 0] == 0)).all()
+    assert (F["NEW"][(rec >= 0) & (rec <= N)] == 1).all() and (F["OLD"][rec > N] == 1).all()
+    assert np.isin(F["nb2"], (0.0, 1.0)).all() and (F["lnu"] >= 0).all() and np.allclose(F["lnu"], np.log1p(nu))
+    can = np.flatnonzero(np.asarray(cells["x_u"]) >= 1)
+    if not can.size:
+        return
+    i = int(can[cell % can.size])
+    c2 = {k: np.array(x, copy=True) for k, x in cells.items()}
+    c2["x_u"] = np.asarray(c2["x_u"], float)
+    c2["x_u"][i] -= 1
+    F2 = CR.lapse_features(c2, curves, nbr)
+    same = (key == key[i]).all(1)
+    assert (F2["LI"][same] >= F["LI"][same] - 1e-12).all()
+    assert F2["CI"][i] >= F["CI"][i] - 1e-12
+
+
+@SET
+@given(seed=st.integers(0, 10**6))
+def test_claim_reader_verdicts(seed):
+    """ClaimReader.lapse_nb0, lapse_issue_iff, lapse_review_iff, verdict_ineligible, lapse_is_mass_rule,
+    rival_lapse_issue_e3, e3_issue_mass, default_unannounced on `read_claims` (a constructed cohort): with no taught
+    neighbour LAPSE-RLC's mass and decisions are E3's exactly; with one it issues exactly where the cell has an answer
+    and mass - tau clears the band, and reviews exactly where it is within the band; no cell without an answer is
+    issued or reviewed under either reader; where LAPSE-RLC issues, E3 issues or reviews; E3 issues only at mass >= tau
+    and withholds an eligible cell only below it; the default reader is LAPSE-RLC, unannounced."""
+    cells, curves, nbr = _cohort(seed)
+    lap = CR.read_claims(cells, curves, nbr, reader="lapse-rlc", interval=False)
+    e3 = CR.read_claims(cells, curves, nbr, reader="e3", interval=False)
+    assert CR.CLAIM_READER == "lapse-rlc" and lap["condition"] == "unannounced" and e3["condition"] == "announced"
+    nb, n = np.asarray(cells["nb"]), np.asarray(cells["n"], float)
+    m0 = nb == 0
+    for x in ("mass", "issue", "unresolved"):
+        assert np.array_equal(lap[x][m0], e3[x][m0])
+    m = ~m0
+    el = n >= 1
+    gap = lap["mass"] - CR.TAU
+    assert np.array_equal(lap["issue"][m], (el & (gap > CR.REVIEW_BAND))[m])
+    assert np.array_equal(lap["unresolved"][m], (el & (np.abs(gap) <= CR.REVIEW_BAND))[m])
+    for o in (lap, e3):
+        assert not (o["issue"] | o["unresolved"])[~el].any()
+    assert (e3["issue"] | e3["unresolved"])[lap["issue"] & m].all()
+    wh = el & ~e3["issue"] & ~e3["unresolved"]
+    assert (e3["mass"][e3["issue"]] >= CR.TAU - 1e-9).all() and (e3["mass"][wh] < CR.TAU + 1e-9).all()
+
+
+TESTS = [test_decay_split_above_floor, test_decay_bounds, test_ret_bounds_and_antitone, test_labile_log_gap,
+         test_durable_log_gap,
          test_space_first_retrieval_only, test_practice_memory_path, test_practice_gain_bounds,
          test_observation_functions, test_answer_chance_bounds, test_correction_never_switches_on,
-         test_school_day_effort_once, test_helplessness_reaches_effort_next_day, test_e3_step,
+         test_school_day_calls, test_school_day_effort_once, test_helplessness_reaches_effort_next_day, test_e3_step,
          test_e3_filter_lazy_read,
-         test_e3_decay_read_forecast]
+         test_e3_decay_read_forecast, test_claim_lapse_threshold, test_claim_lapse_mass, test_claim_lapse_features,
+         test_claim_reader_verdicts]
 
 
 def main() -> int:

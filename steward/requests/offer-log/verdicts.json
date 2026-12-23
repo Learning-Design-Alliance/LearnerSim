@@ -1,0 +1,24 @@
+{
+ "format": "steward-verdicts-v1",
+ "id": "offer-log-v1",
+ "note": "Fixed before any holder runs. World A (FASTC): a chosen-exposure boost of 0.21 logit that fades with a 604 s time constant. World B (SRVS): no boost; served items are whatever the scheduler served. Both are planted on the holder's own design; the statistic is the real data's mean discriminant score on the within-strata channel (chosen minus served, within 20 strata of the scheduler's logged prediction, by gap group): +0.5 at world A, -0.5 at world B.",
+ "seed": 20261215,
+ "min_cell": 20,
+ "floor": {
+  "boost_logit": 0.21,
+  "boost_tau_s": 604
+ },
+ "statistics": {
+  "discriminant_within_strata": {
+   "above": 0.0,
+   "below": 0.0,
+   "if_above": "A SHORT CHOSEN-EXPOSURE BOOST: WITHIN STRATA OF THE SCHEDULER'S PREDICTION, CHOSEN EXPOSURES STILL DO BETTER AT SHORT GAPS",
+   "if_below": "SELECTION IN WHAT THE SYSTEM SERVES: WITHIN STRATA OF THE SCHEDULER'S PREDICTION, THE SHORT-GAP CHOSEN-MINUS-SERVED DIFFERENCE IS GONE",
+   "otherwise": "NOT SEPARATED: THE DATA SIT BETWEEN A CHOSEN-EXPOSURE BOOST AND SERVED-ITEM SELECTION",
+   "if_floor_fails": "UNANSWERABLE AT THIS SIZE: THE OFFER LOG DOES NOT SEPARATE A PLANTED CHOSEN-EXPOSURE BOOST FROM SERVED-ITEM SELECTION ON ITS OWN DESIGN",
+   "unanswerable": "UNANSWERABLE: NO INTERVAL (TOO FEW LEARNERS IN A CELL)",
+   "beyond": 1.5,
+   "if_beyond": "OUTSIDE BOTH WORLDS: THE DATA LIE BEYOND BOTH PLANTED WORLDS ON THE AXIS BETWEEN THEM (SCORE INTERVAL BEYOND 1.5 FROM THE MIDPOINT); THE RESULT IS EXAMINED BEFORE IT IS READ"
+  }
+ }
+}

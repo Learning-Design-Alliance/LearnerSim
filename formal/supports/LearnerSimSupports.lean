@@ -25,3 +25,8 @@ import LearnerSimSupports.OpenProofsCL
 import LearnerSimSupports.OpenProofsLD
 import LearnerSimSupports.TargetFingerprints3
 import LearnerSimSupports.TargetFingerprints4
+import LearnerSimSupports.ObservationTies
+import LearnerSimSupports.MergeExactness
+import LearnerSimSupports.ProjectionBound
+import LearnerSimSupports.RouteProvenance
+import LearnerSimSupports.Lumpability

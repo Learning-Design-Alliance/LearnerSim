@@ -35,6 +35,16 @@ noncomputable def fx (x : ℝ) : ℝ := x
 def gx (x : ℝ) : ℝ := 2 * x
 end Spec.M
 '''
+TESTS_MOD = '''def test_f():
+    pass
+
+
+def test_g():
+    pass
+
+
+TESTS = [test_f]
+'''
 
 
 def run(root: Path) -> tuple[int, str]:
@@ -49,9 +59,10 @@ def setup(tmp: Path) -> dict:
     (tmp / "spec").mkdir()
     (tmp / "m.py").write_text(MOD)
     (tmp / "spec" / "M.lean").write_text(LEAN)
+    (tmp / "t.py").write_text(TESTS_MOD)
     src = C.function_sources(tmp / "m.py")
     spec = {"spec_version": "0.0.0",
-            "definitions": [{"lean": "Spec.M.fx", "file": "m.py", "functions": ["f"]},
+            "definitions": [{"lean": "Spec.M.fx", "file": "m.py", "functions": ["f"], "tests": ["t.py::test_f"]},
                             {"lean": "Spec.M.gx", "file": "m.py", "functions": ["g"]}],
             "hashes": {"m.py": {"f": C.sha(src["f"]), "g": C.sha(src["g"])}},
             "switches": {"m.py": {"SWITCH": 0, "K2": 2.5}}, "unchanged": []}
@@ -90,6 +101,16 @@ def main() -> int:
         (tmp / "m.py").write_text(MOD.replace("def g(x)", "def h(x)"))
         code, out = run(tmp)
         results.append(("a missing function fails", code == 1 and "function not found" in out))
+        (tmp / "m.py").write_text(MOD.replace("x + K1", "x + K1 + 0"))
+        results.append(("a named test that exists and runs passes", run(tmp)[0] == 0))
+        spec["definitions"][0]["tests"] = ["t.py::test_h"]
+        (tmp / "spec" / "SPEC.json").write_text(json.dumps(spec))
+        code, out = run(tmp)
+        results.append(("a named test that does not exist fails", code == 1 and "test_h" in out))
+        spec["definitions"][0]["tests"] = ["t.py::test_g"]
+        (tmp / "spec" / "SPEC.json").write_text(json.dumps(spec))
+        code, out = run(tmp)
+        results.append(("a named test missing from TESTS fails", code == 1 and "never runs" in out))
     for name, ok in results:
         print(f"{'PASS' if ok else 'FAIL'}  {name}")
     bad = sum(not ok for _, ok in results)

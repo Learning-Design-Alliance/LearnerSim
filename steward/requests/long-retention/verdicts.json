@@ -1,0 +1,47 @@
+{
+ "format": "steward-verdicts-v1",
+ "id": "long-retention-v1",
+ "note": "Fixed before any holder runs. Each pair's two worlds are planted on the holder's own design (learner and item offsets from the data's own means, the stated forgetting law on each row's gap). The screen (identifiability screen, version 2) says whether the pair separates at the holder's size; the statistic is the real data's mean discriminant score between the two planted worlds: +0.5 at the first world, -0.5 at the second. Channels: curve (accuracy by gap bin minus the unit's mean) for the forgetting laws; zw (the within-skill contrast between the two sides of an item property, by gap band) for RATE|SEL.",
+ "seed": 20261215,
+ "min_cell": 20,
+ "pairs": [
+  "TWO|PL",
+  "RATE|SEL",
+  "CASC|E1"
+ ],
+ "statistics": {
+  "TWO|PL": {
+   "above": 0.0,
+   "below": 0.0,
+   "if_above": "TWO EXPONENTIALS, NOT A POWER LAW: THE CURVE OF ACCURACY BY GAP SITS ON THE TWO-EXPONENTIAL SIDE",
+   "if_below": "A POWER LAW, NOT TWO EXPONENTIALS: THE CURVE OF ACCURACY BY GAP SITS ON THE POWER-LAW SIDE",
+   "otherwise": "NOT SEPARATED: THE CURVE SITS BETWEEN TWO EXPONENTIALS AND THEIR MATCHED POWER LAW",
+   "if_floor_fails": "UNANSWERABLE AT THIS SIZE: THE DATA DO NOT SEPARATE PLANTED TWO EXPONENTIALS FROM THEIR MATCHED POWER LAW ON THEIR OWN DESIGN",
+   "unanswerable": "UNANSWERABLE: NO INTERVAL (TOO FEW LEARNERS IN A CELL)",
+   "beyond": 1.5,
+   "if_beyond": "OUTSIDE BOTH WORLDS: THE DATA LIE BEYOND BOTH PLANTED WORLDS ON THE AXIS BETWEEN THEM (SCORE INTERVAL BEYOND 1.5 FROM THE MIDPOINT); THE RESULT IS EXAMINED BEFORE IT IS READ"
+  },
+  "RATE|SEL": {
+   "above": 0.0,
+   "below": 0.0,
+   "if_above": "THE ITEM PROPERTY CARRIES THE FORGETTING RATE: WITHIN A SKILL, ITEMS ON THE Z = 1 SIDE LOSE MORE WITH THE GAP",
+   "if_below": "NO ITEM-PROPERTY RATE: WITHIN A SKILL, THE TWO SIDES OF THE ITEM PROPERTY LOSE ALIKE WITH THE GAP (A RATE, IF ANY, TRAVELS WITH THE SKILL)",
+   "otherwise": "NOT SEPARATED: THE DATA SIT BETWEEN AN ITEM-PROPERTY RATE AND A SKILL RATE",
+   "if_floor_fails": "UNANSWERABLE AT THIS SIZE: THE DATA DO NOT SEPARATE A PLANTED ITEM-PROPERTY RATE FROM A PLANTED SKILL RATE ON THEIR OWN DESIGN",
+   "unanswerable": "UNANSWERABLE: NO INTERVAL (TOO FEW LEARNERS IN A CELL)",
+   "beyond": 1.5,
+   "if_beyond": "OUTSIDE BOTH WORLDS: THE DATA LIE BEYOND BOTH PLANTED WORLDS ON THE AXIS BETWEEN THEM (SCORE INTERVAL BEYOND 1.5 FROM THE MIDPOINT); THE RESULT IS EXAMINED BEFORE IT IS READ"
+  },
+  "CASC|E1": {
+   "above": 0.0,
+   "below": 0.0,
+   "if_above": "THE CASCADE (A POWER LAW), NOT ONE EXPONENTIAL",
+   "if_below": "ONE EXPONENTIAL, NOT THE CASCADE",
+   "otherwise": "NOT SEPARATED: THE CURVE SITS BETWEEN THE CASCADE AND ITS MATCHED EXPONENTIAL",
+   "if_floor_fails": "UNANSWERABLE AT THIS SIZE: THE DATA DO NOT SEPARATE A PLANTED CASCADE FROM ITS MATCHED EXPONENTIAL ON THEIR OWN DESIGN",
+   "unanswerable": "UNANSWERABLE: NO INTERVAL (TOO FEW LEARNERS IN A CELL)",
+   "beyond": 1.5,
+   "if_beyond": "OUTSIDE BOTH WORLDS: THE DATA LIE BEYOND BOTH PLANTED WORLDS ON THE AXIS BETWEEN THEM (SCORE INTERVAL BEYOND 1.5 FROM THE MIDPOINT); THE RESULT IS EXAMINED BEFORE IT IS READ"
+  }
+ }
+}

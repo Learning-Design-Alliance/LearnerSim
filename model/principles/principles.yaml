@@ -215,7 +215,7 @@ principles:
       requires_feature: graded
       severity: at_risk
       direction: harms_other_outcome
-      effect: "graded or timed quizzing for anxious learners raises item demand, where anxiety costs most and omissions rise (our PISA 2022 moderator: anxiety x demand -0.021 logit per SD on full credit; anxiety also raises omission, +0.020, a main effect)"
+      effect: "graded or timed quizzing for anxious learners raises item demand, where anxiety costs most and omissions rise (our PISA 2022 moderator: anxiety x demand -0.011 logit per SD on full credit, rescored 12 Dec 2026; anxiety also raises omission, +0.025, a main effect)"
       evidence_level: 3
       basis: "roadmap section 3, measured moderators (one source)"
     - id: retrieval-anxiety-timed
@@ -782,15 +782,15 @@ principles:
       direction: harms_other_outcome
       effect: "harder, more demanding items hurt anxious learners more and raise omissions"
       evidence_level: 3
-      basis: 'roadmap section 3; the programme''s PISA affect study: anxiety x demand -0.021 on full credit, omission main effect +0.020
-               (one source)'
+      basis: 'roadmap section 3; the programme''s PISA affect study: anxiety x demand -0.011 on full credit, omission main effect +0.025
+               (one source; rescored 12 Dec 2026)'
     - id: dd-low-efficacy
       when: {self_efficacy: [low]}
       severity: at_risk
       direction: shrinks
       effect: "self-efficacy protects on demanding items; with low efficacy that protection is missing"
       evidence_level: 3
-      basis: "roadmap section 3: PISA 2022 efficacy x demand +0.036 (one source)"
+      basis: "roadmap section 3: PISA 2022 efficacy x demand +0.005 [+0.000, +0.010] (one source; rescored 12 Dec 2026, was +0.036)"
     - id: dd-horizon-immediate
       when: {goal_horizon: [immediate]}
       severity: violated

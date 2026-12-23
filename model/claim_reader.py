@@ -26,12 +26,13 @@ THE CLAIM POLICY (what a scoped mastery claim says; formal/README.md premises P2
              may be read from evidence that is mostly announced only through a model that predicts unannounced
              performance and has been checked for calibration (P4) on unannounced truth: LAPSE-RLC below.
 
-THE READERS (the switch CLAIM_READER; read_claims(reader=...) overrides it per call)
+THE READERS (the switch CLAIM_READER, default "lapse-rlc" (D0075); read_claims(reader=...) overrides it per call)
   "e3"         E3's claim as flown: D = f_k(S), from every answer. Its condition is "announced": E3's posterior mixes
                the cued answers of the lesson with the rest, and nothing in it predicts a confusion of procedures.
-  "lapse-rlc"  LAPSE-RLC, an unannounced claim. On a cell whose component has a taught neighbour (nb >= 1) the learner
-               may choose a neighbour's procedure: D = (1 - pi) f_k(S) + pi phi_k, phi_k the curve's floor (a confused
-               answer scores at the floor), with a logit-normal lapse per cell independent of S,
+  "lapse-rlc"  LAPSE-RLC, an unannounced claim (the default). On a cell whose component has a taught neighbour
+               (nb >= 1) the learner may choose a neighbour's procedure: D = (1 - pi) f_k(S) + pi phi_k, phi_k the
+               curve's floor (a confused answer scores at the floor), with a logit-normal lapse per cell independent
+               of S,
                    logit pi = x' theta + sigma e,  e ~ N(0, 1),
                x = [1, nb2, NEW, OLD, LI, CI, lnu, lnn] (lapse_features), and
                    mass = E_pi P(f_k(S) >= (c - pi phi_k) / (1 - pi)),
@@ -43,7 +44,13 @@ LAPSE-RLC's features (per cell, from data available at the claim: answer counts 
          OLD = 1 when rec > N (being taught is the reference). nb2 = 1 when both in-domain neighbours are taught.
   LI     the learner's lapse index on the claim day, pooled toward the cohort: (E_l - pbar U_l) / (U_l + m_learner),
          E_l the learner's unannounced errors on every component before the claim, U_l their unannounced answers, pbar
-         the cohort's unannounced error rate that day (0 for a learner with no unannounced answer).
+         the cohort's unannounced error rate that day (0 only when the whole cohort has no unannounced answer that
+         day); LI is 0 for a learner with no unannounced answer. Its fitted coefficient is negative (-0.89): with the
+         other inputs fixed, a learner with more unannounced errors than the cohort gets a smaller lapse. LI counts
+         raw errors, so it mostly indexes a weaker learner (lower E3 skill), and the fit uses it in place of a skill
+         term the model lacks. It is not a learner lapse trait: the world's own lapse rises with LI. On the fit's own
+         worlds the term moves few claims, and every claim it adds meets the cut (research programme study
+         claim-lapse-recency, note on LI's sign, 11 Dec 2026).
   CI     the component's confusability index on the claim day, pooled over the cohort's learners on k and its in-domain
          neighbours: (O - X) / (G + m_component), O the unannounced errors, X = sum n_u (1 - f_k(s)) the errors expected
          with no lapse, G = sum n_u max(f_k(s) - phi_k, 0), f_k(s) at each learner's posterior mean.
@@ -58,7 +65,9 @@ pull request #426 (4 Dec 2026), in the mastery-claim set-up: 600 evaluation lear
 components in a chain, each taught for 45 days in order, claim days 30 to 180; N chosen from {1, 15, 30, 45, 60,
 90} by likelihood. Read once on fresh worlds, it held P4 on unannounced truth at tolerance .05 on first crossings, on
 the first crossings with a taught neighbour and on a fixed-day read, where E3's claim read as unannounced
-over-promised. It is conservative and narrow: few taught-neighbour claims, nearly all on the component being taught.
+over-promised. That read used N = 1, picked from fits that had not converged; refitted from several starts with a
+convergence check, every N converges and the likelihood picks N = 45, the fit below (11 Dec 2026; D0075's note). On
+the same read worlds, re-computed (not a new reading), N = 45 also holds P4, with slightly fewer claims. It is conservative and narrow: few taught-neighbour claims, nearly all on the component being taught.
 Its coefficients hold for domains shaped like the fit's (at most two in-domain neighbours, nb in {0, 1, 2});
 lapse_features refuses nb > 2. A different curriculum or cohort is a new fit, and P4 is to be checked there.
 
@@ -79,8 +88,9 @@ from scipy.optimize import brentq
 from scipy.special import expit, logit
 from scipy.stats import norm
 
-# The switch: which reader read_claims uses when a call names none. "e3" leaves every claim as E3 issues it.
-CLAIM_READER = "e3"
+# The switch: which reader read_claims uses when a call names none (D0075: LAPSE-RLC, an unannounced claim). "e3"
+# gives every claim as E3 issues it, named as an announced claim.
+CLAIM_READER = "lapse-rlc"
 READERS = ("e3", "lapse-rlc")
 CONDITION = {"e3": "announced", "lapse-rlc": "unannounced"}
 CLAIM_TARGET = "domain score on a typical day (transient state at its stationary distribution), independent work"
@@ -92,10 +102,10 @@ REVIEW_BAND = 1e-12
 # LAPSE-RLC as fitted (claim-lapse-recency; see the docstring). theta follows FEATURES.
 FEATURES = ("one", "nb2", "NEW", "OLD", "LI", "CI", "lnu", "lnn")
 LAPSE_RLC = {
-    "N": 1,
-    "theta": (-2.6256848105741515, 1.394663890109629, 0.015127471569965766, 0.31203582797305085,
-              -0.8941737392528338, 6.398378025309054, -0.5438960603423263, -0.2742357245766619),
-    "sigma": 0.5664042476873026,
+    "N": 45,
+    "theta": (-2.623819263007303, 1.3617780074288004, 0.009311053724602756, -0.610241935729853,
+              -0.8870724272281741, 6.266103409234998, -0.2996862636796487, -0.25153585466864475),
+    "sigma": 0.561109192991214,
     "m_learner": 10.0,
     "m_component": 30.0,
     "nodes": 100,
