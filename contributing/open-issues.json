@@ -56,7 +56,7 @@
    "next_rung": "C2",
    "focus_score": 1656,
    "blockers": "C2: the target form (MEM_FLOOR) is specified, not built; the current form's floor is known-wrong",
-   "next_step": "flight 1 measures short-gap retention on real learners with the memory rivals carried as a flagged band (traces/memory_ensemble.md); P3 is retired, the discriminators need a designed study (COMMUNITY-STUDIES.md); the ASSISTments Longitudinal sign-up is lifted (David's Drive folder, ATLAS)"
+   "next_step": "flight 1 measures short-gap retention on real learners with the memory rivals carried as a flagged band (traces/memory_ensemble.md); P3 is retired, the discriminators need a designed study (COMMUNITY-STUDIES.md); the ASSISTments Longitudinal sign-up is lifted (obtained by the maintainer under the terms of the dataset)"
   },
   {
    "id": "mechanism-rung/spacing",
@@ -113,7 +113,7 @@
    "next_rung": "C3",
    "focus_score": 540,
    "blockers": "C3: FAM_G, FAM_LESSON and FAM_REC are judgement, with no pre-stated fitting rule on spent data; C4: S2-exp needs an experiment, S3 stem-equivalent pairs at school age (none held); a strand must read state-trace analysis (Dunn 2008) before S1 is registered. C2 residual: the closed-form cases are in checks.py FamiliarityClosedForm (4 Dec 2026); the lesson gain FAM_LESSON (1 - f) has no closed-form…",
-   "next_step": "the S2-exp world computation of D (the C1 signature's size, computed before any registration); C3 needs a pre-stated fitting rule for FAM_REC, FAM_G and FAM_LESSON on spent data. Done 4 Dec: checks.py FamiliarityClosedForm (observed() on MC and CR at planted q, f, lure; one attempt's familiarity gain FAM_G (1 - f) with gen 0 leaving theta; the familiarity floor .5 x peak and the 3x half-life; mut…"
+   "next_step": "the S2-exp world computation of D (the C1 signature's size, computed before any registration); C3 needs a pre-stated fitting rule for FAM_REC, FAM_G and FAM_LESSON on spent data. Done 4 Dec: checks.py FamiliarityClosedForm (observed() on MC and CR at planted q, f, lure; one attempt's familiarity gain FAM_G (1 - f) with gen 0 leaving theta; the familiarity floor .5 x peak and the half-life times F…"
   },
   {
    "id": "mechanism-rung/attribution-persistence",
@@ -436,7 +436,7 @@
    "next_rung": "C2",
    "focus_score": 0,
    "blockers": "C2: no checks.py closed-form case for P(confuse) and the disc update (no growth in blocked practice or in test sittings); C4: S1 needs the on-age harness and the confusion flag logged; S4 and S5 lean against the form on held data, weakly",
-   "next_step": "checks.py closed-form cases: P(confuse) for a planted pair (sim, disc), disc growth by DISC_G (1 + DISC_ERR) on an uncued confused choice, no growth when cued or in test_score"
+   "next_step": "checks.py closed-form cases: P(confuse) for a planted pair (sim, disc), disc growth by D1_G (1 + DISC_ERR) on an uncued confused choice that follows a different component the same day, no growth when cued, in a blocked run or in test_score"
   },
   {
    "id": "mechanism-rung/discussion-persuasion",
@@ -918,7 +918,7 @@
     "id": "PROF0"
    },
    "role": "judgement",
-   "value": "0.6",
+   "value": "0.8",
    "drives": 6,
    "load_bearing": false,
    "used_as": "starting proficiency of the chunked route"
@@ -975,7 +975,7 @@
     "id": "TAKEOVER"
    },
    "role": "judgement",
-   "value": "0.12",
+   "value": "0.08",
    "drives": 6,
    "load_bearing": false,
    "used_as": "logistic takeover rate of the chunked route (pK += TAKEOVER pK (1 - pK))"
@@ -1323,6 +1323,25 @@
    "used_as": "world.py: - A failure put down to ability lowers self-concept (AB_BETA), raises performance-avoidance (AB_PAV) and lowers effort in the domain by HELP_TAU, decaying by HELP_DECAY a day (helplessness;"
   },
   {
+   "id": "unsourced-constant/AB_SUCC",
+   "kind": "unsourced-constant",
+   "title": "Source AB_SUCC (judgement)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "AB_SUCC"
+   },
+   "role": "judgement",
+   "value": "0.5",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "the lift a success gives the ability attribution, before SSB is added (attribute)"
+  },
+  {
    "id": "unsourced-constant/ACT_DAYS",
    "kind": "unsourced-constant",
    "title": "Source ACT_DAYS (judgement)",
@@ -1473,6 +1492,44 @@
    "drives": 0,
    "load_bearing": false,
    "used_as": "world.py: A partner's answer persuades through confidence and through the reason that comes with it: ARG * (s_other - s_self), where s is the share of limit on the component for a right answer (an un…"
+  },
+  {
+   "id": "unsourced-constant/ASSIST_ETA",
+   "kind": "unsourced-constant",
+   "title": "Source ASSIST_ETA (judgement)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "ASSIST_ETA"
+   },
+   "role": "judgement",
+   "value": "0.5",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "logits an assisted attempt adds to the chance of a right answer (attempt)"
+  },
+  {
+   "id": "unsourced-constant/ASSIST_STEPS",
+   "kind": "unsourced-constant",
+   "title": "Source ASSIST_STEPS (judgement)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "ASSIST_STEPS"
+   },
+   "role": "judgement",
+   "value": "2",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "how many unautomated elements an assisted attempt takes off the load (attempt)"
   },
   {
    "id": "unsourced-constant/BEL_SKIP",
@@ -1682,6 +1739,25 @@
    "drives": 0,
    "load_bearing": false,
    "used_as": "choose(): share of practice on the newest component"
+  },
+  {
+   "id": "unsourced-constant/COPY_RIGHT",
+   "kind": "unsourced-constant",
+   "title": "Source COPY_RIGHT (judgement)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "COPY_RIGHT"
+   },
+   "role": "judgement",
+   "value": "0.95",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "the chance that a copied answer is right"
   },
   {
    "id": "unsourced-constant/CO_CONSTRUCT",
@@ -2324,7 +2400,7 @@
     "id": "GAMMA_R"
    },
    "role": "judgement",
-   "value": "0.5",
+   "value": "0.7",
    "drives": 0,
    "load_bearing": false,
    "used_as": "world.py: **Response.** eta = A(C) - delta + memory + idiosyncratic(learner, item) + ZETA * tau - GAMMA_R * overload + context familiarity (rich tasks) + support, with C = 0.5 min + 0.5 mean over the…"
@@ -2406,6 +2482,25 @@
    "used_as": "world.py line 521 (v5b); no description beyond the code"
   },
   {
+   "id": "unsourced-constant/GOAL_SHOCK_SHARE",
+   "kind": "unsourced-constant",
+   "title": "Source GOAL_SHOCK_SHARE (judgement)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "GOAL_SHOCK_SHARE"
+   },
+   "role": "judgement",
+   "value": "0.8",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "the share of the weekly change's variance common to all subjects"
+  },
+  {
    "id": "unsourced-constant/G_LESSON",
    "kind": "unsourced-constant",
    "title": "Source G_LESSON (fitted)",
@@ -2438,7 +2533,7 @@
     "id": "G_STAB"
    },
    "role": "judgement",
-   "value": "3.0",
+   "value": "9.0",
    "drives": 0,
    "load_bearing": false,
    "used_as": "item stability gain multiplier (replaces FSRS's e^w8 (11 - D))"
@@ -2938,6 +3033,25 @@
    "used_as": "world.py: MIS_PER_DOMAIN components per taught domain carry an intuitive misconception, held by MIS_PREV of learners at a strength mu."
   },
   {
+   "id": "unsourced-constant/MN_A",
+   "kind": "unsourced-constant",
+   "title": "Source MN_A (judgement)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "MN_A"
+   },
+   "role": "judgement",
+   "value": "1.0",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "how much anchor a mnemonic adds in the chance that a lesson item is rescued"
+  },
+  {
    "id": "unsourced-constant/NOTICE_0",
    "kind": "unsourced-constant",
    "title": "Source NOTICE_0 (judgement)",
@@ -3145,6 +3259,63 @@
    "drives": 0,
    "load_bearing": false,
    "used_as": "PRAC_SEL: SD (logit) of the teacher's error in estimating a learner's ability, own random stream"
+  },
+  {
+   "id": "unsourced-constant/PREREQ_P2_MIN",
+   "kind": "unsourced-constant",
+   "title": "Source PREREQ_P2_MIN (judgement)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "PREREQ_P2_MIN"
+   },
+   "role": "judgement",
+   "value": "0.5",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "the share of a component's largest prerequisite weight that a link needs to count as a direct prerequisite (form 2)"
+  },
+  {
+   "id": "unsourced-constant/PREREQ_RHO",
+   "kind": "unsourced-constant",
+   "title": "Source PREREQ_RHO (judgement)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "PREREQ_RHO"
+   },
+   "role": "judgement",
+   "value": "0.5",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "how fast a prerequisite's weight falls with each step back in the curriculum: W = PREREQ_RHO^(q-1-j)"
+  },
+  {
+   "id": "unsourced-constant/PREREQ_SOFTMIN_K",
+   "kind": "unsourced-constant",
+   "title": "Source PREREQ_SOFTMIN_K (judgement)",
+   "labels": [
+    "kind:source",
+    "kind:unsourced-constant"
+   ],
+   "template": "add-source.yml",
+   "entry": {
+    "file": "model/constants.yaml",
+    "id": "PREREQ_SOFTMIN_K"
+   },
+   "role": "judgement",
+   "value": "20.0",
+   "drives": 0,
+   "load_bearing": false,
+   "used_as": "how sharply the soft minimum follows the weakest prerequisite (form 2)"
   },
   {
    "id": "unsourced-constant/PROT_BASE",
@@ -3749,7 +3920,7 @@
     "id": "SOC_SD"
    },
    "role": "judgement",
-   "value": "0.7",
+   "value": "0.5",
    "drives": 0,
    "load_bearing": false,
    "used_as": "world.py: Each learner nominates Poisson(N_FRIENDS / 2, scaled by a sociability with spread SOC_SD) classmates by similarity; friends are those nominated either way."
@@ -3901,7 +4072,7 @@
     "id": "STATE_SD"
    },
    "role": "judgement",
-   "value": "0.45",
+   "value": "0.3",
    "drives": 0,
    "load_bearing": false,
    "used_as": "world.py line 494 (v0, set before any run); no description beyond the code"
@@ -4116,25 +4287,6 @@
    "used_as": "world.py line 521 (v5b); no description beyond the code"
   },
   {
-   "id": "target-fingerprint/AT1_d",
-   "kind": "target-fingerprint",
-   "title": "AT1_d: no ablation singles it out",
-   "labels": [
-    "kind:target",
-    "kind:target-fingerprint",
-    "ladder:T4"
-   ],
-   "template": "rung-c4-data-test.yml",
-   "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "AT1_d"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
    "id": "target-fingerprint/AT2_r",
    "kind": "target-fingerprint",
    "title": "AT2_r: no ablation singles it out",
@@ -4152,6 +4304,25 @@
    },
    "role": "diagnostic",
    "rung": "T2"
+  },
+  {
+   "id": "target-fingerprint/AT3_beta",
+   "kind": "target-fingerprint",
+   "title": "AT3_beta: no ablation singles it out",
+   "labels": [
+    "kind:target",
+    "kind:target-fingerprint",
+    "ladder:T4"
+   ],
+   "template": "rung-c4-data-test.yml",
+   "discriminating": "no",
+   "basis": "moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on…",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "AT3_beta"
+   },
+   "role": "held-out",
+   "rung": "none"
   },
   {
    "id": "target-estimand/AT4_r",
@@ -4183,6 +4354,25 @@
    "rung": "none"
   },
   {
+   "id": "target-fingerprint/AT4_r",
+   "kind": "target-fingerprint",
+   "title": "AT4_r: no ablation singles it out",
+   "labels": [
+    "kind:target",
+    "kind:target-fingerprint",
+    "ladder:T4"
+   ],
+   "template": "rung-c4-data-test.yml",
+   "discriminating": "no",
+   "basis": "moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on…",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "AT4_r"
+   },
+   "role": "held-out",
+   "rung": "none"
+  },
+  {
    "id": "target-fingerprint/AT5_d",
    "kind": "target-fingerprint",
    "title": "AT5_d: no ablation singles it out",
@@ -4193,7 +4383,7 @@
    ],
    "template": "rung-c4-data-test.yml",
    "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
+   "basis": "moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on…",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "AT5_d"
@@ -4574,25 +4764,6 @@
    "rung": "none"
   },
   {
-   "id": "target-fingerprint/G2_heavy_ts",
-   "kind": "target-fingerprint",
-   "title": "G2_heavy_ts: no ablation singles it out",
-   "labels": [
-    "kind:target",
-    "kind:target-fingerprint",
-    "ladder:T4"
-   ],
-   "template": "rung-c4-data-test.yml",
-   "discriminating": null,
-   "basis": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "G2_heavy_ts"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
    "id": "target-estimand/G2_partial",
    "kind": "target-estimand",
    "title": "G2_partial: state its estimand",
@@ -4614,6 +4785,25 @@
     "observed_or_latent"
    ],
    "source": "",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "G2_partial"
+   },
+   "role": "held-out",
+   "rung": "none"
+  },
+  {
+   "id": "target-fingerprint/G2_partial",
+   "kind": "target-fingerprint",
+   "title": "G2_partial: no ablation singles it out",
+   "labels": [
+    "kind:target",
+    "kind:target-fingerprint",
+    "ladder:T4"
+   ],
+   "template": "rung-c4-data-test.yml",
+   "discriminating": "unspecified",
+   "basis": "not computable: not a finite scalar on every run, or no between-seed variance in the base",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "G2_partial"
@@ -4671,8 +4861,8 @@
     "ladder:T4"
    ],
    "template": "rung-c4-data-test.yml",
-   "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
+   "discriminating": "unspecified",
+   "basis": "not computable: not a finite scalar on every run, or no between-seed variance in the base",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "G3_pap"
@@ -4768,25 +4958,6 @@
    "rung": "none"
   },
   {
-   "id": "target-fingerprint/G4_wa",
-   "kind": "target-fingerprint",
-   "title": "G4_wa: no ablation singles it out",
-   "labels": [
-    "kind:target",
-    "kind:target-fingerprint",
-    "ladder:T4"
-   ],
-   "template": "rung-c4-data-test.yml",
-   "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "G4_wa"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
    "id": "target-estimand/IAFM_delta",
    "kind": "target-estimand",
    "title": "IAFM_delta: state its estimand",
@@ -4808,25 +4979,6 @@
     "observed_or_latent"
    ],
    "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "IAFM_delta"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-fingerprint/IAFM_delta",
-   "kind": "target-fingerprint",
-   "title": "IAFM_delta: no ablation singles it out",
-   "labels": [
-    "kind:target",
-    "kind:target-fingerprint",
-    "ladder:T4"
-   ],
-   "template": "rung-c4-data-test.yml",
-   "discriminating": "unspecified",
-   "basis": "not in out/discrimination.json: no run has computed the key",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "IAFM_delta"
@@ -4864,25 +5016,6 @@
    "rung": "none"
   },
   {
-   "id": "target-fingerprint/IAFM_delta_positive",
-   "kind": "target-fingerprint",
-   "title": "IAFM_delta_positive: no ablation singles it out",
-   "labels": [
-    "kind:target",
-    "kind:target-fingerprint",
-    "ladder:T4"
-   ],
-   "template": "rung-c4-data-test.yml",
-   "discriminating": "unspecified",
-   "basis": "not in out/discrimination.json: no run has computed the key",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "IAFM_delta_positive"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
    "id": "target-estimand/IAFM_theta",
    "kind": "target-estimand",
    "title": "IAFM_theta: state its estimand",
@@ -4912,25 +5045,6 @@
    "rung": "none"
   },
   {
-   "id": "target-fingerprint/IAFM_theta",
-   "kind": "target-fingerprint",
-   "title": "IAFM_theta: no ablation singles it out",
-   "labels": [
-    "kind:target",
-    "kind:target-fingerprint",
-    "ladder:T4"
-   ],
-   "template": "rung-c4-data-test.yml",
-   "discriminating": "unspecified",
-   "basis": "not in out/discrimination.json: no run has computed the key",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "IAFM_theta"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
    "id": "target-estimand/IAFM_theta_below_mastery",
    "kind": "target-estimand",
    "title": "IAFM_theta_below_mastery: state its estimand",
@@ -4952,25 +5066,6 @@
     "observed_or_latent"
    ],
    "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "IAFM_theta_below_mastery"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-fingerprint/IAFM_theta_below_mastery",
-   "kind": "target-fingerprint",
-   "title": "IAFM_theta_below_mastery: no ablation singles it out",
-   "labels": [
-    "kind:target",
-    "kind:target-fingerprint",
-    "ladder:T4"
-   ],
-   "template": "rung-c4-data-test.yml",
-   "discriminating": "unspecified",
-   "basis": "not in out/discrimination.json: no run has computed the key",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "IAFM_theta_below_mastery"
@@ -5046,6 +5141,47 @@
    "rung": "none"
   },
   {
+   "id": "target-estimand/KPc_second_ord",
+   "kind": "target-estimand",
+   "title": "KPc_second_ord: state its estimand",
+   "labels": [
+    "kind:target",
+    "kind:target-estimand",
+    "ladder:T1"
+   ],
+   "template": "add-source.yml",
+   "missing": [
+    "reliability",
+    "timing_lag"
+   ],
+   "source": "Steinle & Stacey 2003, Fig. 3 (grades 4-6, density reconstructed)",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "KPc_second_ord"
+   },
+   "role": "diagnostic",
+   "rung": "T0"
+  },
+  {
+   "id": "target-fingerprint/KPc_second_ord",
+   "kind": "target-fingerprint",
+   "title": "KPc_second_ord: no ablation singles it out",
+   "labels": [
+    "kind:target",
+    "kind:target-fingerprint",
+    "ladder:T4"
+   ],
+   "template": "rung-c4-data-test.yml",
+   "discriminating": "unspecified",
+   "basis": "not in out/discrimination.json (a D0086 key, computed after that run)",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "KPc_second_ord"
+   },
+   "role": "diagnostic",
+   "rung": "T0"
+  },
+  {
    "id": "target-estimand/KPg_gap",
    "kind": "target-estimand",
    "title": "KPg_gap: state its estimand",
@@ -5085,7 +5221,7 @@
    ],
    "template": "rung-c4-data-test.yml",
    "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
+   "basis": "moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on…",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "LA_r"
@@ -5354,7 +5490,7 @@
    ],
    "template": "rung-c4-data-test.yml",
    "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
+   "basis": "moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on…",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "N2_bottom"
@@ -5420,8 +5556,8 @@
     "ladder:T4"
    ],
    "template": "rung-c4-data-test.yml",
-   "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
+   "discriminating": "unspecified",
+   "basis": "not computable: not a finite scalar on every run, or no between-seed variance in the base",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "P10_spurt"
@@ -5439,8 +5575,8 @@
     "ladder:T4"
    ],
    "template": "rung-c4-data-test.yml",
-   "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
+   "discriminating": "unspecified",
+   "basis": "not computable: not a finite scalar on every run, or no between-seed variance in the base",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "P10_var_ratio"
@@ -5470,6 +5606,25 @@
     "observed_or_latent"
    ],
    "source": "",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "P1_gain_1101b"
+   },
+   "role": "held-out",
+   "rung": "none"
+  },
+  {
+   "id": "target-fingerprint/P1_gain_1101b",
+   "kind": "target-fingerprint",
+   "title": "P1_gain_1101b: no ablation singles it out",
+   "labels": [
+    "kind:target",
+    "kind:target-fingerprint",
+    "ladder:T4"
+   ],
+   "template": "rung-c4-data-test.yml",
+   "discriminating": "no",
+   "basis": "moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on…",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "P1_gain_1101b"
@@ -5536,7 +5691,7 @@
    ],
    "template": "rung-c4-data-test.yml",
    "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
+   "basis": "moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on…",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "P1_share_1101b"
@@ -5555,10 +5710,29 @@
    ],
    "template": "rung-c4-data-test.yml",
    "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
+   "basis": "moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on…",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "P3_d10"
+   },
+   "role": "held-out",
+   "rung": "none"
+  },
+  {
+   "id": "target-fingerprint/P4_expert",
+   "kind": "target-fingerprint",
+   "title": "P4_expert: no ablation singles it out",
+   "labels": [
+    "kind:target",
+    "kind:target-fingerprint",
+    "ladder:T4"
+   ],
+   "template": "rung-c4-data-test.yml",
+   "discriminating": "no",
+   "basis": "moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on…",
+   "entry": {
+    "file": "model/targets.yaml (and parts)",
+    "id": "P4_expert"
    },
    "role": "held-out",
    "rung": "none"
@@ -5574,7 +5748,7 @@
    ],
    "template": "rung-c4-data-test.yml",
    "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
+   "basis": "moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on…",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "P4_novice"
@@ -5606,7 +5780,7 @@
     "file": "model/targets.yaml (and parts)",
     "id": "P5_item_repeat"
    },
-   "role": "diagnostic",
+   "role": "tuned",
    "rung": "T0"
   },
   {
@@ -5687,25 +5861,6 @@
    "rung": "none"
   },
   {
-   "id": "target-fingerprint/P8_pre_gain",
-   "kind": "target-fingerprint",
-   "title": "P8_pre_gain: no ablation singles it out",
-   "labels": [
-    "kind:target",
-    "kind:target-fingerprint",
-    "ladder:T4"
-   ],
-   "template": "rung-c4-data-test.yml",
-   "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "P8_pre_gain"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
    "id": "target-estimand/P8_pre_post",
    "kind": "target-estimand",
    "title": "P8_pre_post: state its estimand",
@@ -5756,25 +5911,6 @@
     "observed_or_latent"
    ],
    "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "P8_pre_post_dis"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-fingerprint/P8_pre_post_dis",
-   "kind": "target-fingerprint",
-   "title": "P8_pre_post_dis: no ablation singles it out",
-   "labels": [
-    "kind:target",
-    "kind:target-fingerprint",
-    "ladder:T4"
-   ],
-   "template": "rung-c4-data-test.yml",
-   "discriminating": null,
-   "basis": "",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "P8_pre_post_dis"
@@ -5926,7 +6062,7 @@
    ],
    "template": "rung-c4-data-test.yml",
    "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
+   "basis": "moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on…",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "RF1_d"
@@ -6166,7 +6302,7 @@
    ],
    "template": "rung-c4-data-test.yml",
    "discriminating": "no",
-   "basis": "moved (|z| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)",
+   "basis": "moved (|z| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on…",
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "TG_routine"
@@ -6506,6 +6642,24 @@
    "prediction": "cross-paths larger on grades than tests at a fixed age (K53 reading 1 already shows this); a grades-fed self-concept reproduces the instrument contrast, the current form does not"
   },
   {
+   "id": "rival-unscored/effort-state/less effort on a test that does not count",
+   "kind": "rival-unscored",
+   "title": "effort-state: score the rival 'less effort on a test that does not count'",
+   "labels": [
+    "kind:rival",
+    "rung:C3"
+   ],
+   "template": "propose-rival.yml",
+   "entry": {
+    "file": "model/mechanisms.yaml",
+    "id": "effort-state/less effort on a test that does not count"
+   },
+   "built": true,
+   "switch": "LOW_STAKES (0 at the base), with LOW_STOP and LOW_EASE; a caller marks such a test with test_score(counts=False)",
+   "mechanism": "learners try less on a test they know does not count: a few barely try and score at chance, and everybody else may ease off (Attali 2016)",
+   "prediction": "the same learners score lower, and more spread out, on a test that does not count than on one that does, with some near chance; the form gives the two the same scores"
+  },
+  {
    "id": "rival-unscored/effort-state/ten-day day state",
    "kind": "rival-unscored",
    "title": "effort-state: build and score the rival 'ten-day day state'",
@@ -6522,24 +6676,6 @@
    "switch": "",
    "mechanism": "the earlier form: the day state keeps a half-life of 10 school days (EFF_HALF 10, the default before D0029)",
    "prediction": "day-to-day carry-over of about .93 against the sources' .21 (Vasalampi et al. 2021) and .07-.08 (Malmberg & Martin 2019); the short-lag form replaced it in the release base (D0029)"
-  },
-  {
-   "id": "rival-unscored/effort-state/state matters more on harder items",
-   "kind": "rival-unscored",
-   "title": "effort-state: build and score the rival 'state matters more on harder items'",
-   "labels": [
-    "kind:rival",
-    "rung:C3"
-   ],
-   "template": "propose-rival.yml",
-   "entry": {
-    "file": "model/mechanisms.yaml",
-    "id": "effort-state/state matters more on harder items"
-   },
-   "built": false,
-   "switch": "",
-   "mechanism": "Withheld until the study it comes from is published; the setting stands as set.",
-   "prediction": "PISA: anxiety costs more on harder items (-0.022), self-efficacy helps more (+0.036); an additive term cannot produce a difficulty slope (findings.yaml F-pisa-affect; archived MODEL-OF-LEARNING.md P8)"
   },
   {
    "id": "rival-unscored/effort-state/effort and attention as two states",
@@ -6934,7 +7070,7 @@
    },
    "built": false,
    "switch": "",
-   "mechanism": "the relation among components is a learnable state inside each hyperedge (EQUATION-AUDIT section 2, adversary and David)",
+   "mechanism": "the relation among components is a learnable state inside each hyperedge (EQUATION-AUDIT section 2, adversary and the maintainer)",
    "prediction": "transfer to novel recombinations and order changes"
   },
   {
@@ -7008,6 +7144,24 @@
    "switch": "",
    "mechanism": "for bounded procedural maths, learners hold a rule (Steinle & Stacey's L and S decimal codes; Jansen & van der Maas's balance-scale rules; Tatsuoka's signed-number rules) applied consistently across items and framings of that component; transitions are rule switches (K1 section 2.4; K43 MV6)",
    "prediction": "high association within a component across items and framings, little across components that are different rules; agrees with coherent-theory on S2 (gap about 0) and parts from it on S3 (component-local, not domain-wide) (C1 draft S2, S3)"
+  },
+  {
+   "id": "rival-unscored/misconceptions/needs-some-knowledge",
+   "kind": "rival-unscored",
+   "title": "misconceptions: score the rival 'needs-some-knowledge'",
+   "labels": [
+    "kind:rival",
+    "rung:C3"
+   ],
+   "template": "propose-rival.yml",
+   "entry": {
+    "file": "model/mechanisms.yaml",
+    "id": "misconceptions/needs-some-knowledge"
+   },
+   "built": true,
+   "switch": "MIS_RISE (0 at the base), with MIS_RISE_R0 and MIS_RISE_AT",
+   "mechanism": "a wrong idea needs some knowledge before it can pull: its option is chosen more often with level, then less (Sadler 1998, Items 1 and 17: Grades 8 to 12 and older, astronomy)",
+   "prediction": "on trap items the share choosing the wrong idea's option rises and then falls with level; the form only falls"
   },
   {
    "id": "rival-unscored/known-state/logistic-only",
@@ -7118,6 +7272,42 @@
    "prediction": "goal-behaviour r vanishes given value"
   },
   {
+   "id": "rival-unscored/goals-behaviour/goal-drift",
+   "kind": "rival-unscored",
+   "title": "goals-behaviour: score the rival 'goal-drift'",
+   "labels": [
+    "kind:rival",
+    "rung:C3"
+   ],
+   "template": "propose-rival.yml",
+   "entry": {
+    "file": "model/mechanisms.yaml",
+    "id": "goals-behaviour/goal-drift"
+   },
+   "built": true,
+   "switch": "GOAL_SHOCK (0 at the base; Fryer & Elliot 2007 imply a weekly SD of about .3 to .4), GOAL_SHOCK_SHARE (.8, no source)",
+   "mechanism": "goals also change at random from week to week, whatever happens in school (Fryer & Elliot 2007, retests of achievement goals); the form moves a goal state only by failure, decay, class climate and the spread of work avoidance",
+   "prediction": "retests of one goal, corrected for reliability, fall within a term to about .85 at 5 weeks and .76 at 10; the form keeps them near 1"
+  },
+  {
+   "id": "rival-unscored/help-seeking-gaming/answer-copying",
+   "kind": "rival-unscored",
+   "title": "help-seeking-gaming: score the rival 'answer-copying'",
+   "labels": [
+    "kind:rival",
+    "rung:C3"
+   ],
+   "template": "propose-rival.yml",
+   "entry": {
+    "file": "model/mechanisms.yaml",
+    "id": "help-seeking-gaming/answer-copying"
+   },
+   "built": true,
+   "switch": "COPY (0 at the base), with COPY_SCHOOL, COPY_BASE, COPY_DISP_SD, COPY_HS, COPY_QUIZ, COPY_EXAM, COPY_RIGHT and COPY_LEA…",
+   "mechanism": "learners also copy answers from a person or the web, apart from harvesting them from the system: usually right, quick, teaching little, with a chance that differs by learner, school level and stakes (Palazzo et al. 2010)",
+   "prediction": "practice accuracy exceeds what the same learners show on a supervised test of the same skills, most for those with many quick right answers; the form gives quick wrong answers only"
+  },
+  {
    "id": "rival-unscored/help-seeking-gaming/boredom-onset",
    "kind": "rival-unscored",
    "title": "help-seeking-gaming: build and score the rival 'boredom-onset'",
@@ -7190,6 +7380,24 @@
    "prediction": "post-error minus post-correct accuracy >= 0 at matched difficulty, on other items in cued practice (target PE_gap_other, experiments/post-error-split); on misconception-trap items the form also allows a positive gap (PE_gap_trap), so only the other-items sign separates them"
   },
   {
+   "id": "rival-unscored/attribution-persistence/quit-after-success",
+   "kind": "rival-unscored",
+   "title": "attribution-persistence: score the rival 'quit-after-success'",
+   "labels": [
+    "kind:rival",
+    "rung:C3"
+   ],
+   "template": "propose-rival.yml",
+   "entry": {
+    "file": "model/mechanisms.yaml",
+    "id": "attribution-persistence/quit-after-success"
+   },
+   "built": true,
+   "switch": "QUIT_SUCC (0 at the base), a flat chance per correct answer",
+   "mechanism": "learners also stop assigned practice after a correct answer, not only after an error (#427)",
+   "prediction": "some sittings end, with assigned work left, on a correct answer; the form ends none there"
+  },
+  {
    "id": "rival-unscored/belonging-identity/standing-only",
    "kind": "rival-unscored",
    "title": "belonging-identity: build and score the rival 'standing-only'",
@@ -7246,7 +7454,7 @@
   {
    "id": "rival-unscored/peer-help-networks/who-knows",
    "kind": "rival-unscored",
-   "title": "peer-help-networks: build and score the rival 'who-knows'",
+   "title": "peer-help-networks: score the rival 'who-knows'",
    "labels": [
     "kind:rival",
     "rung:C3"
@@ -7256,8 +7464,8 @@
     "file": "model/mechanisms.yaml",
     "id": "peer-help-networks/who-knows"
    },
-   "built": false,
-   "switch": "",
+   "built": true,
+   "switch": "WHO_KNOWS (0 at the base; Kilday & Ryan 2023 give about .20), in two forms (WHO_FORM tie or ask)",
    "mechanism": "some help goes to competent non-friends (K17 proposed mechanism 2; Kilday & Ryan 2022; Araya & Gormaz 2021; proposed in the C1 draft)",
    "prediction": "a share a in [.08, .15] of help arcs between non-friends"
   },
@@ -7336,7 +7544,7 @@
   {
    "id": "rival-unscored/age-development/no-age-input",
    "kind": "rival-unscored",
-   "title": "age-development: build and score the rival 'no-age-input'",
+   "title": "age-development: score the rival 'no-age-input'",
    "labels": [
     "kind:rival",
     "rung:C3"
@@ -7346,8 +7554,8 @@
     "file": "model/mechanisms.yaml",
     "id": "age-development/no-age-input"
    },
-   "built": false,
-   "switch": "",
+   "built": true,
+   "switch": "NO_AGE_INPUT (0 off): 1 drops the cycle from age(), so puberty, peer weight, the optimism that fades with age, the slee…",
    "mechanism": "no age dependence beyond capacity",
    "prediction": "age slopes of value and self-concept (TIMSS)"
   },

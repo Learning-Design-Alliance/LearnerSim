@@ -767,7 +767,7 @@ mechanisms:
         action: an age-10 test-based far-contrast row (or a zero arm), then a closed-form check of the update
         rung_it_reaches: C2
         horizon: weeks
-        needs_people: "none (David answered option 1, DC rows report-only; reviews/2026-11-04-QUESTION-FOR-DAVID.md)"
+        needs_people: "none (the maintainer answered option 1, DC rows report-only; reviews/2026-11-04-QUESTION-FOR-DAVID.md)"
       focus_score: 0
       focus_inputs:
         influence: 17
@@ -1341,7 +1341,7 @@ mechanisms:
           - id: sleep
             kind: mechanism
             what: WD_SLEEP, an assumed night of sleep in every gap that crosses one, with a sleep-dependent
-              consolidation term, so a 15:00 to 09:00 gap is not read as 18 hours of waking decay (David, 21 Nov). The
+              consolidation term, so a 15:00 to 09:00 gap is not read as 18 hours of waking decay (the maintainer, 21 Nov). The
               day-level forgetting fit already absorbs an average night; the term separates sleep from wake only once
               gaps shorter than a day exist
             status: open
@@ -1517,7 +1517,7 @@ mechanisms:
       next_step:
         action: 'flight 1 measures short-gap retention on real learners with the memory rivals carried as a flagged band
                   (traces/memory_ensemble.md); P3 is retired, the discriminators need a designed study (COMMUNITY-STUDIES.md);
-                  the ASSISTments Longitudinal sign-up is lifted (David''s Drive folder, ATLAS)'
+                  the ASSISTments Longitudinal sign-up is lifted (obtained by the maintainer under the terms of the dataset)'
         rung_it_reaches: C4
         horizon: months
         needs_people: none
@@ -3599,7 +3599,7 @@ mechanisms:
     rivals:
     - id: relational-state
       mechanism: the relation among components is a learnable state inside each hyperedge (EQUATION-AUDIT section 2, adversary
-        and David)
+        and the maintainer)
       discriminating_prediction: transfer to novel recombinations and order changes
     - id: no-chunks
       mechanism: no chunk formation
