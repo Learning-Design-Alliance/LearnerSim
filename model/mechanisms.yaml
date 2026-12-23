@@ -4509,7 +4509,7 @@ mechanisms:
       falsification_signature: 'C1 specification out/audit/c1-drafts-2026-11-06/familiarity-recognition.md (6 Nov draft, 6 Nov check REVISE, revised 20 Nov, cross-family check
         PASS after sixteen rounds 20 Nov): S2-exp against single-process (a randomised fixed-state experiment), S3 against
         the null. Further designs, not counted: S1 (state trace after disuse; its direction rests on FAM_HALF_X > 1 and an
-        affine f-strength relation, both to be checked in the world first) and the ASSISTments log version of S2. LA_r
+        affine f-strength relation, both to be checked in the world first; the base is 1 since D0087, so S1 has no direction there) and the ASSISTments log version of S2. LA_r
         cannot discriminate (both forms give r near 1). Source defect for review: K3 lines 215 and 277 say familiarity
         decays faster than strength, against K3-b and the code'
       conditions:
@@ -4629,7 +4629,7 @@ mechanisms:
         action: 'the S2-exp world computation of D (the C1 signature''s size, computed before any registration); C3
           needs a pre-stated fitting rule for FAM_REC, FAM_G and FAM_LESSON on spent data. Done 4 Dec: checks.py
           FamiliarityClosedForm (observed() on MC and CR at planted q, f, lure; one attempt''s familiarity gain FAM_G (1 -
-          f) with gen 0 leaving theta; the familiarity floor .5 x peak and the 3x half-life; mutants of world.py and
+          f) with gen 0 leaving theta; the familiarity floor .5 x peak and the half-life times FAM_HALF_X; mutants of world.py and
           response.py caught)'
         rung_it_reaches: C3
         horizon: weeks
@@ -5343,6 +5343,13 @@ mechanisms:
         hard-item failures to the task; P(ability | fail) .20 at p .9, .10 at p .1); <= 1.0 with the interval''s upper end
         below 1.10, on a log whose floor finds a planted 1.14, sinks the form in favour of error-run-quitting. Also S2: no
         mindset x failures interaction on next-day effort (below)'
+    - id: quit-after-success
+      mechanism: 'learners also stop assigned practice after a correct answer, not only after an error (#427)'
+      switch: QUIT_SUCC (0 at the base), a flat chance per correct answer
+      discriminating_prediction: some sittings end, with assigned work left, on a correct answer; the form ends none there
+      falsification_signature: 'on a log that records what was assigned, the share of sittings left unfinished whose last answer
+        was correct: a share of zero, with enough sittings to see a small one, sinks this rival. A log that does not record what was
+        assigned cannot say, because finished work also ends on correct answers. No target yet'
     open_items:
       - "Q_AB reads a per-learner last_attr that is stale or cross-domain on ~30% of ability reads (audit 12 Nov,
         out/audit/at4r-miss-audit-2026-11-12.md; item q-ab-last-attr-switch); inside the model AT4_r runs through

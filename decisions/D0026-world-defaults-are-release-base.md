@@ -64,3 +64,5 @@ paired (`model/out/row404-reread/result.json`, `ka.json`; development evidence o
   `G2_share` .0613 (band [.01, .06]) and `V8E_ach_to_value` .0842 (band [.09, .14]).
 
 Both decisions are for the maintainer; this record changes no setting because of them.
+
+(FAM_HALF_X was kept at 3 then. D0087, 23 Dec 2026, sets it to 1.)

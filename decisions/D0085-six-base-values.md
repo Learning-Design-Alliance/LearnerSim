@@ -46,8 +46,18 @@ worse with the six moved together:**
 | `M1_asymmetry` | at least 5 | 3.17 | 3.00 | .060 |
 
 `C4S_bottom` leaves its band by less than its own noise; the other three were outside already and move about two to three
-standard errors further out. Which of the six moves causes each is not known: the single-move runs were not made. The six
-were to be adopted together only if nothing got worse, so **this change waits for that decision.**
+standard errors further out.
+
+A third check ran all six moves, none, and each set of five on sixteen spent seeds (0 to 15), by a rule fixed before any single-move run was
+read. On seeds 4 to 15, which had no part in picking the four statistics, none of the four shifts is confirmed. A fourth check, by a rule
+fixed before it ran, compared the six earlier values with the six new ones at `FAM_HALF_X` 1 (D0087), the base this ships on, on sixteen
+spent seeds. **Three of 60 statistics are worse once the number read is allowed for, and these costs are accepted:** `G1R_pav` (-.283 to -.308,
+past its band's edge of -.29), `G1_pav` (-.373 to -.391) and `T1_dip_share` (.187 to .177, band .6 to .9). The last two were far outside their bands
+already. The shifts are .32, .23 and .13 of the target's SD. `PS2_share` also slips past its edge of .063 (.0634 to .0619), within its noise. Inside
+their bands: 42 of 60 before, 40 after. `GAMMA_R` is the source of the two gap costs: with it back at .5 both go. But
+going back also loses the gains of `M2_ratio`, `M3_pairs` and `M4N_isolates` (gains first looked at after the check above) and leaves `LB_ratio` worse than with all six, and .5 is
+outside the published range. `T1_dip_share`'s cost comes from another of the six, not identified. Each value comes from a published range and is not undone
+for these. The check would miss shifts below about a quarter of a target's SD on half the statistics.
 
 **Rivals, not adopted.** *Keep the earlier values and declare them outside their ranges*, as now: every search of the
 parameter space then starts from a base its own ranges exclude. *Move each to its range's centre*: a larger step than the

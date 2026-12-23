@@ -21,7 +21,7 @@ for p in (MODEL / "lab", MODEL / "emulator", MODEL / "evaluator", MODEL):
 os.chdir(MODEL)
 import numpy as np  # noqa: E402
 import world as W  # noqa: E402
-from earlier_defaults import set_before_d0076, set_before_d0085  # noqa: E402
+from earlier_defaults import set_before_d0076, set_before_d0085, take_d0087  # noqa: E402
 
 set_before_d0076(W)  # D0076: the pre-switch code reads V8E_PHI_U .975
 set_before_d0085(W)  # D0085: and the six base values before their move
@@ -39,6 +39,7 @@ def load_pre():
         m = importlib.util.module_from_spec(spec)
         sys.modules["world_pre_atl"] = m
         spec.loader.exec_module(m)
+        take_d0087(m, W)  # D0087: the earlier code has FAM_HALF_X 3
     finally:
         tmp.unlink()
     return m

@@ -910,7 +910,7 @@ RHO_ID, ID_REC, IDC, BEL_SKIP = 0.03, 0.5, 0.4, 0.8
 RHO_TS, TS_AE, PROT_BASE, PROT_K = 0.3, 0.5, -8.0, 1.5
 MEMORY, VIS_COST, VIS_PAP, BOARD_TOP = 12, 1.0, 0.3, 5
 # v6a: levels of mastery, transfer span, discrimination (set before any v6a run)
-FAM_G, FAM_LESSON, FAM_REC, FAM_HALF_X, FAIL_LEARN = 0.15, 0.3, 0.6, 3.0, 0.5
+FAM_G, FAM_LESSON, FAM_REC, FAM_HALF_X, FAIL_LEARN = 0.15, 0.3, 0.6, 1.0, 0.5
 # Fix-queue rows 50 and 134: FAIL_LEARN's three jobs, each < 0 = FAIL_LEARN (bit-identical). KT_FAIL_CREDIT: a failed
 # short attempt's gain factor (the PFA rival's failure credit, kt_mechanisms.yaml K3); REC_LEARN: a success through
 # recognition alone; RESTUDY_LEARN: restudy()'s gain and a studied worked example's (R55_WE 2). Judgement.
@@ -960,6 +960,12 @@ Q0, Q_RUN, Q_AB, Q_PI, Q_MAP, Q_CLIM = -4.0, 0.74, 1.0, 0.5, 0.5, 0.5
 # attempt's 0-based position in its sitting; t = slot + 1. Odds x (max(t, QC_T0) / QC_T0) ** QC_GAMMA; Q_RUN x err_run
 # becomes Q_RUN x min(err_run, 1) + QC_KSTEP x [err_run >= 2]. The constants' reasons join when their source is
 # published (D0004).
+# Stopping after a correct answer (QUIT_SUCC). NOT FITTED, NOT REGISTERED, off by default and byte-identical off
+# (checks/test_quit_after_success.py). Off (0, the release): a stop is drawn only after an error, so no sitting is ever left
+# after a correct answer. Above 0: each correct answer in a sitting also ends it for the day with this chance, the same for
+# every learner, item and position. UNSOURCED: logs show how often sittings end after a correct answer, but not whether the
+# learner quit or had finished, so a logged rate is an upper edge and never a size. Drawn from its own stream, succ_rng.
+QUIT_SUCC = 0.0
 QUIT_CURVE, QC_GAMMA, QC_KSTEP, QC_T0 = 2, 0.433, 0.181, 6  # QUIT_CURVE 2: release base (D0009), world default (D0026)
 # v6c: knowledge in pieces (set before any v6c run)
 N_PRIM, PRIM_OF_Q, SPILL, CUE_EVERY, EVERY_SHARE = 2, {1: 0, 3: 1, 5: 0}, 0.3, 0.7, 0.5
@@ -1422,8 +1428,8 @@ EXPLAIN_LOG = 0
 # QUIT_LOG 1 (diagnostics; draws nothing): the log gains a boolean column `quit`, True on a failed attempt whose quit
 #   draw (quit_chance) ended the domain's sitting while planned slots remained. A sitting's last attempt that is not a
 #   quit ended because the day's planned slots ran out (a forced end, the school-day budget), including a failed last
-#   slot whose quit draw fired: the sitting was ending anyway. Every attempt logged outside school_day's sitting loop is
-#   False. Off, the log has no such column.
+#   slot whose quit draw fired: the sitting was ending anyway. Under QUIT_SUCC a correct attempt that ended it is marked too.
+#   Every attempt logged outside school_day's sitting loop is False. Off, the log has no such column.
 QUIT_LOG = 0
 # Defect fixes (12 Nov 2026; a working note not in this repository fix-queue rows 8-11; evaluator/HOLES.md and
 # evaluator/workarounds.py, whose tests are their acceptance tests). Each is off by default (a module switch at 0, or a
@@ -1896,6 +1902,7 @@ def build(seed: int = 0) -> World:
     w.quit_days = np.zeros((n, N_DOMAINS))
     w.prac_days = np.zeros((n, N_DOMAINS))
     w.resp_rng = np.random.default_rng(seed + 7711)
+    w.succ_rng = np.random.default_rng([seed, 7950])  # made always, drawn only with QUIT_SUCC above 0
     w.frag_rng = np.random.default_rng([seed, 4141])  # c4e; made always, drawn only with FRAG on
     w.seed, w.sitting = seed, 0  # PSTATE: U's key and the sitting token (new_sitting; copied by branch)
     mis_rng = np.random.default_rng([seed, 4545])  # c4m: made and drawn always, read only with MISVAR on
@@ -4007,6 +4014,12 @@ def school_day(w: World, extra=None):
             stopped[failed[quits]] = True
             if q_at >= 0 and len(w.log["quit"]) == q_at + 1:  # QUIT_LOG: a quit with planned slots left (no draw)
                 w.log["quit"][q_at][np.flatnonzero(~y)[quits & (count[failed] > slot + 1)]] = True
+            if QUIT_SUCC:
+                passed = idx[y]
+                left = success_stops(w, passed)
+                stopped[passed[left]] = True
+                if q_at >= 0 and len(w.log["quit"]) == q_at + 1:
+                    w.log["quit"][q_at][np.flatnonzero(y)[left & (count[passed] > slot + 1)]] = True
             acc_today[idx, d] += y
             n_today[idx, d] += 1
         if SIT_SCHED:
@@ -4618,6 +4631,13 @@ def value_units(w: World, idx, d):
         return raw
     v = w.value[:, d]
     return VU_MU + VU_SD * (raw - v.mean(0)) / (v.std(0) + 1e-9)
+
+
+def success_stops(w: World, idx):
+    """QUIT_SUCC: which of the learners idx, each just correct, stop the sitting there. One uniform per learner in the world,
+    whoever is in idx, so a higher rate stops everyone a lower one does from the same stream state."""
+    u = w.succ_rng.random(N_LEARNERS)
+    return u[idx] < QUIT_SUCC
 
 
 def quit_chance(w: World, idx, d, slot=None):
