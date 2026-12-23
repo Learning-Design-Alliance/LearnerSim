@@ -307,7 +307,7 @@ Age: no rival. No study read asks for an age term (section 2, item 5).
 ## 6. Articles that would decide between rivals
 
 Every DOI was checked against Crossref on 22 Nov, with title, first author and year matching. "Register" means it is
-in `data/ARTICLES.md`.
+on the maintainers' list of source articles.
 
 | Article | Decides | Status |
 |---|---|---|
