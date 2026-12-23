@@ -163,7 +163,7 @@ def test_kp_end():
         old, new = kp_end_with(density_old, W.branch(w)), P.kp_end(W.branch(w))
         check("kp_end bitwise unchanged at the default TEACHER_KNOWS",
               old.keys() == new.keys() and all(old[k] == new[k] for k in old) and np.isfinite(new["KPb_strong"]))
-        gone = {0: ("KPb_strong",), 1: ("KPb_weak_e", "KPb_weak_n")}
+        gone = {0: ("KPb_strong",), 1: ("KPb_weak_e", "KPb_weak_n", "KPc_second_ord")}
         for tk, empty in gone.items():
             W.TEACHER_KNOWS = tk
             w = W.build(0)

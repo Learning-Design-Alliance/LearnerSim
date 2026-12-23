@@ -30,6 +30,9 @@ os.chdir(MODEL)
 import patterns as P  # noqa: E402
 import world as W  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "checks"))
+from earlier_defaults import set_before_d0085  # noqa: E402
+
 FIRST = "f95eea9c9273cd1f43048bd72b66fe2c353238ef"  # LearnerSim 1.0.0, this repository's first commit
 N = 300
 # the switch's step in update_stability and fact_update_stability: the test and its one assignment
@@ -99,6 +102,8 @@ def main():
     first = subprocess.check_output(["git", "show", f"{FIRST}:model/world.py"], cwd=ROOT, text=True)
     pre, v1, bare = load("world_pre", without_switch(first)), load("world_v1_0_0", first), load(
         "world_bare", without_switch(cur))
+    for m in (W, bare):
+        set_before_d0085(m)  # D0085: 1.0.0 has the six base values before their move
     default = W.R401_SDF
     try:
         W.R401_SDF = 0
