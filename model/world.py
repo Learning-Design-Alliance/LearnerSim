@@ -356,7 +356,7 @@ import os
 from dataclasses import dataclass, field
 
 import numpy as np
-from scipy.special import ndtr, ndtri
+from scipy.special import expit, ndtr, ndtri
 
 import response as RSP
 
@@ -864,6 +864,20 @@ HELP_MAP, HELP_PAV = 0.4, 0.5
 # pupils in grades 4-5, hints per problem: quintile cuts .06, .19, .5, 1.31, less the spread of errors); .8, Huet et al.
 # 2011 (doi:10.1016/j.chb.2010.09.003; Table 2, 49 undergraduates, need not taken out). Both include counting noise.
 HELP_DISP_SD = 0.0
+# Copying an answer from a person or the web (default 0 = off, byte-identical). Not harvesting: a harvested answer comes from the
+# system and is scored wrong, a copied one is usually right. 1: an ordinary practice attempt made without help and with no other such
+# behaviour is copied with chance copy_chance = expit(COPY_BASE + COPY_DISP_SD z + school level + stakes), z the learner's own standing. It is right
+# with chance COPY_RIGHT, takes 5 to 15 s, is no retrieval, and teaches COPY_LEARN of an ordinary attempt's gain before any
+# retrieval bonus. A test is copied on only when the caller names its stakes: test_score(stakes="quiz" or "exam"). COPY_SCHOOL is
+# set by the user, never read from the learner's age: 0 a university class, 1 high school; no source compares younger children.
+# COPY_BASE, COPY_DISP_SD: Palazzo et al. 2010, p. 3 (undergraduates' graded online homework, copying inferred from very fast
+# answers). COPY_HS, COPY_QUIZ, COPY_EXAM: labelled ranges from self-reports, not fitted: [-.4, 1.4] (Christensen Hughes & McCabe
+# 2006, Table 4), [-.7, 0] (Stiles et al. 2017), [-2.3, 0] (Finelli et al. 2007, p. 8). COPY_RIGHT [.8, 1] and COPY_LEARN
+# [0, .3] are judgement. Draws come from the switch's own stream.
+COPY, COPY_SCHOOL = 0, 0
+COPY_BASE, COPY_DISP_SD = -2.25, 1.72
+COPY_HS, COPY_QUIZ, COPY_EXAM = 0.8, -0.3, -1.1
+COPY_RIGHT, COPY_LEARN = 0.95, 0.0
 # v5c
 GAME_DISP_SD, HARV_DISP_SD = 1.2, 1.5
 N_FRIENDS, PEER_SHARE, TEACHER_KNOWS, EXPLAIN_GAIN, MIS_PASS = 4, 0.4, 0.5, 0.3, 0.10
@@ -2556,6 +2570,25 @@ def help_spread(p, s, z):
     return out
 
 
+def copy_chance(z, stakes="homework"):
+    """COPY: the chance that a learner of standing z copies one answer on work of these stakes."""
+    if COPY_SCHOOL not in (0, 1):
+        raise ValueError("COPY_SCHOOL is 0 (university) or 1 (high school)")
+    return expit(COPY_BASE + COPY_DISP_SD * np.asarray(z, float) + COPY_HS * COPY_SCHOOL
+                 + {"homework": 0.0, "quiz": COPY_QUIZ, "exam": COPY_EXAM}[stakes])
+
+
+def copy_draws(w: World, idx, stakes="homework", items=1):
+    """Who copies, whether the copy is right and how long it takes, items by learner, from the world's own stream [seed, 8338].
+    The standings are the cohort's normal quantiles, dealt once; the main stream is untouched."""
+    if getattr(w, "_cp_z", None) is None:
+        n = len(w.cls)
+        w._cp_rng = np.random.default_rng([int(w.seed), 8338])
+        w._cp_z = ndtri((w._cp_rng.permutation(n) + 0.5) / n)
+    u = w._cp_rng.random((3, items, len(idx)))
+    return u[0] < copy_chance(w._cp_z[idx], stakes), u[1] < COPY_RIGHT, 5 + 10 * u[2]
+
+
 def help_disp(w: World, idx, p):
     """HELP_DISP_SD: the chance of asking with each learner's own readiness in it. The scores are the cohort's normal
     quantiles, dealt at random once from the world's own stream [seed, 8337]; the main stream is untouched."""
@@ -3587,6 +3620,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         land_on = np.where(fired & ~frag, mis_which(w, idx, k_c, w.theta[idx, k_c] / L[idx, k_c]), 1)
     # goal-driven behaviours (v5b), only on ordinary practice
     behav = np.zeros(n, np.int8)
+    copied = None  # COPY: who copied this answer
     if help_ok and d in TAUGHT:
         g = goals(w, idx, d)
         free = self_help
@@ -3612,6 +3646,16 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             y_diag = y_diag & (behav == 0)
         guess = guess | on | harvest | protest  # no learning, no memory update from these
         frag = frag & ~(on | harvest | protest)  # not effortful: not fragmentary (c4e)
+        if COPY:  # an answer taken from a person or the web: behaviour 5
+            who_c, right_c, rt_c = (x[0] for x in copy_draws(w, idx))
+            copied = free & (behav == 0) & (support == NONE) & who_c
+            behav[copied] = 5
+            y = np.where(copied, right_c, y)
+            if ATT_ETA0_OBS:
+                y_obs = np.where(copied, right_c, y_obs)
+            if C4S_DIAG:
+                y_diag = np.where(copied, right_c, y_diag)
+            guess, frag, miserr = guess | copied, frag & ~copied, miserr & ~copied
         if learn:
             own = free & is_short & (behav == 0)
             if own.any():
@@ -3641,6 +3685,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     rt = np.where(behav == 1, w.rng.uniform(2, 6, size=n), rt)
     rt = np.where(behav == 2, 0.6 * rt, rt)
     rt = np.where(behav == 3, w.rng.uniform(2, 4, size=n), rt)
+    if copied is not None:
+        rt = np.where(copied, rt_c, rt)
     if learn:
         gen = np.select([support == ANSWER_AI, hinted & ~bottom, bottom], [0.0, HINT_GEN, 0.0], 1.0)
         via_recall = y & (~mc | (w.rng.random(n) < q_rec / np.maximum(q_rec + (1 - q_rec) * fam_f, 1e-9)))
@@ -3656,6 +3702,9 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             retrieved = np.where(is_short & assist, _part(RESTUDY_LEARN, FAIL_LEARN), retrieved)
         gain = (G_PRACTICE * rate(w, idx) * (1 / (1 + np.exp(-(1.5 + tau)))) * np.exp(-GAMMA_L * overload)
                 * ~guess * gen * retrieved)
+        if copied is not None and COPY_LEARN:  # what reading a copied answer teaches; still no retrieval (guess is set)
+            gain = np.where(copied, COPY_LEARN * G_PRACTICE * rate(w, idx) * (1 / (1 + np.exp(-(1.5 + tau))))
+                            * np.exp(-GAMMA_L * overload), gain)
         # A copied answer is not a retrieval (COPY_NO_RETRIEVAL). prac_n counts retrievals, not time on task: it
         # speeds response times as executing the steps does, and the time spent copying is in rt.
         retr = ~((support == ANSWER_AI) & bool(COPY_NO_RETRIEVAL)) & ~(guess & bool(GUESS_NO_RETRIEVAL))
@@ -4682,13 +4731,14 @@ def fatigue_position(n_items: int) -> np.ndarray:
 
 def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, form: int | None = None,
                fmt: str = "cr", dist: float = 0.0, comps=None, select: bool = True, raw: bool = False, options: int = 4,
-               item_table: bool = False, offset: float = 0.0, occ_cal: int | None = None):
+               item_table: bool = False, offset: float = 0.0, occ_cal: int | None = None, stakes: str | None = None):
     """A test of fresh items on the components taught so far (or comps); no learning, no memory. With form
     set, every learner gets the same items, and the same form can be given twice. fmt 'mc' or 'cr'; dist:
     distance from the taught context; select: items do not announce their component (v6a); options: on 'mc'.
     item_table: the items are the components' own items at the world's difficulties (delta_item, item_a), not a fresh
     table; offset: added to every item's difficulty (fix-queue row 9). occ_cal: the sitting's calendar day for the
-    occasion draw (None: calendar(w.day)); D0022: a sitting before the day's events on another day than w.day's."""
+    occasion draw (None: calendar(w.day)); D0022: a sitting before the day's events on another day than w.day's.
+    stakes: "homework", "quiz" or "exam" lets learners copy on it where COPY is on; None: nobody can."""
     q_hi = min(PER_DOMAIN - 1, w.day // DAYS_PER_COMP) if upto is None else upto
     pool = np.arange(comp(d, 0), comp(d, q_hi) + 1) if comps is None else np.asarray(comps)
     n = N_LEARNERS
@@ -4785,6 +4835,9 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
         omit = w.anx_rng.random((n, n_items)) < anx_omit_p(a_x, dz)
         y = y & ~omit
         w.anx_omit = omit  # the last sitting's omissions, for a harness (read by no dynamics)
+    if COPY and stakes is not None:
+        who_c, right_c, _ = copy_draws(w, np.arange(n), stakes, n_items)
+        y = np.where(who_c.T, right_c.T, y)
     return (y, k) if raw else y.mean(1)
 
 
