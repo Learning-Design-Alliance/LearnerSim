@@ -8091,13 +8091,14 @@ entries:
       graded with a weekly deadline, and a copied answer is nearly always right where a harvested one is scored wrong here. Its
       ranges are kept as rivals.'
     search: 'A literature search of 3 Dec 2026 left one open-access lead for harvesting, Palazzo et al. 2010, read in full on 23 Dec
-      2026: RANGE KEPT. No source was found on how often children harvest answers.'
+      2026: RANGE KEPT. No source was found on how often children harvest answers. The paper''s editorial note (6, 029901) and
+      erratum (6, 029902) were read on 23 Dec 2026: they disclose the authors'' financial connection with the homework system
+      studied and change no number.'
     rival_ranges:
     - low: -7.5
       high: -2.2
       scale: linear
-      reason: 'PROVISIONAL: an erratum (6, 029902) and an editorial note (6, 029901) to the paper were not read. In fall 2003 (428
-        students) about 51 percent copied under a tenth of their problems, 29 percent .1 to .3, 10 percent .3 to .5 and 10 percent
+      reason: 'In fall 2003 (428 students) about 51 percent copied under a tenth of their problems, 29 percent .1 to .3, 10 percent .3 to .5 and 10 percent
         more. A normal spread on the logit fitted to those shares has its centre at -2.25 (95 percent -2.46 to -2.04); the top is
         the highest value over what the approximate shares leave open.'
       sources:
@@ -8110,7 +8111,7 @@ entries:
     - low: -7.5
       high: -2.9
       scale: linear
-      reason: 'PROVISIONAL, for the same reason. It uses the mean rate printed for the same class (.113) instead of the shares, which
+      reason: 'It uses the mean rate printed for the same class (.113) instead of the shares, which
         imply about .18; the paper does not explain the difference. The other three classes (.067, .063, .026) give -3.7, -3.8 and
         -4.9 at the same spread.'
       sources:
@@ -8528,8 +8529,8 @@ entries:
       Palazzo et al. 2010 (section III, p. 3, 428 undergraduates) give 1.65 (95 percent 1.44 to 1.90) once the spread from goals is
       taken out. It covers one term of graded work, and one analogue does not narrow a range.'
     search: 'A literature search of 3 Dec 2026 left one open-access lead, Palazzo et al. 2010
-      (https://doi.org/10.1103/PhysRevSTPER.6.010104), read in full on 23 Dec 2026: RANGE KEPT. An erratum and an editorial
-      note to the paper were not read.'
+      (https://doi.org/10.1103/PhysRevSTPER.6.010104), read in full on 23 Dec 2026: RANGE KEPT. Its erratum and editorial
+      note change no number.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
