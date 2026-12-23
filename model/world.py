@@ -871,9 +871,9 @@ HELP_DISP_SD = 0.0
 # retrieval bonus. A test is copied on only when the caller names its stakes: test_score(stakes="quiz" or "exam"). COPY_SCHOOL is
 # set by the user, never read from the learner's age: 0 a university class, 1 high school; no source compares younger children.
 # COPY_BASE, COPY_DISP_SD: Palazzo et al. 2010, p. 3 (undergraduates' graded online homework, copying inferred from very fast
-# answers). COPY_HS, COPY_QUIZ, COPY_EXAM: labelled ranges from self-reports, not fitted: [0, 2.3] (Jensen et al. 2002, p. 222 and
-# Table 4: high school and college students on the same past year; 1.3 takes high school as twice the pieces of work; Christensen
-# Hughes & McCabe 2006, Table 4, agrees in direction), [-.7, 0] (Stiles et al. 2017), [-2.3, 0] (Finelli et al. 2007, p. 8). US and
+# answers). COPY_HS, COPY_QUIZ, COPY_EXAM: labelled ranges from self-reports, not fitted: COPY_HS [-.4, 2.3], its bottom from
+# Christensen Hughes & McCabe 2006 (Table 4, coursework) and its top from Jensen et al. 2002 (p. 222 and Table 4, one past year for
+# both groups); .8 lies between what the two give if high school has twice the pieces of work (.3 to .6, and 1.3 to 1.6), [-.7, 0] (Stiles et al. 2017), [-2.3, 0] (Finelli et al. 2007, p. 8). US and
 # Canadian students only: a Japanese survey is reported to find the opposite (Jensen et al., p. 225). COPY_RIGHT .95, [.8, 1], is
 # judgement. COPY_LEARN 0 is judgement; its range [0, .6] tops out at the most that third graders gained per problem by reading a
 # multiplication answer, as a share of working it out (.33 to .56, more for those who knew more; read off Fig. 1, p. 79, of
@@ -883,7 +883,7 @@ HELP_DISP_SD = 0.0
 # varies by setting or term. Draws come from the switch's own stream.
 COPY, COPY_SCHOOL = 0, 0
 COPY_BASE, COPY_DISP_SD = -2.25, 1.72
-COPY_HS, COPY_QUIZ, COPY_EXAM = 1.3, -0.3, -1.1
+COPY_HS, COPY_QUIZ, COPY_EXAM = 0.8, -0.3, -1.1
 COPY_RIGHT, COPY_LEARN = 0.95, 0.0
 # v5c
 GAME_DISP_SD, HARV_DISP_SD = 1.2, 1.5
