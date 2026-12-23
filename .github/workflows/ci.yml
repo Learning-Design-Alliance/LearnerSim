@@ -527,3 +527,22 @@ jobs:
           for r in offer-log assigned-items long-retention eedi-human-codes; do
             python3 steward/requests/drq.py selftest "$r" | tail -1 | grep -q "SELF-TEST PASS"
           done
+  plain-names:
+    # Every id a reader meets has a plain name and a definition whose directions agree with the code. A pull request that adds
+    # a constant, target, mechanism or known-answer test adds its entry to model/plain_names.yaml.
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions
+        run: python3 -m pip install -r model/requirements.txt
+      - name: Every registry id has a plain entry, no held-out target has one, and planted faults are refused (checks/test_plain_names.py)
+        run: python3 checks/test_plain_names.py
+      - name: The directions and lengths of time the entries state, run on a small simulated world (checks/test_plain_name_directions.py)
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_plain_name_directions.py
