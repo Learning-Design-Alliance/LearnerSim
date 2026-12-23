@@ -874,8 +874,13 @@ HELP_DISP_SD = 0.0
 # answers). COPY_HS, COPY_QUIZ, COPY_EXAM: labelled ranges from self-reports, not fitted: [0, 2.3] (Jensen et al. 2002, p. 222 and
 # Table 4: high school and college students on the same past year; 1.3 takes high school as twice the pieces of work; Christensen
 # Hughes & McCabe 2006, Table 4, agrees in direction), [-.7, 0] (Stiles et al. 2017), [-2.3, 0] (Finelli et al. 2007, p. 8). US and
-# Canadian students only: a Japanese survey is reported to find the opposite (Jensen et al., p. 225). COPY_RIGHT [.8, 1] and COPY_LEARN
-# [0, .3] are judgement. Draws come from the switch's own stream.
+# Canadian students only: a Japanese survey is reported to find the opposite (Jensen et al., p. 225). COPY_RIGHT .95, [.8, 1], is
+# judgement. COPY_LEARN 0 is judgement; its range [0, .6] tops out at the most that third graders gained per problem by reading a
+# multiplication answer, as a share of working it out (.33 to .56, more for those who knew more; read off Fig. 1, p. 79, of
+# Rittle-Johnson & Kmicikewycz 2008). That is an upper bound: they were told to read each answer and then checked it. One steady
+# standing per learner, for homework and tests alike, is a simplification: a student's cheating in two periods correlated .237 (Lersch
+# 1999, p. 112), and exam and homework cheating had different predictors (Passow et al. 2006, Table 7). Its rival is a standing that
+# varies by setting or term. Draws come from the switch's own stream.
 COPY, COPY_SCHOOL = 0, 0
 COPY_BASE, COPY_DISP_SD = -2.25, 1.72
 COPY_HS, COPY_QUIZ, COPY_EXAM = 1.3, -0.3, -1.1
