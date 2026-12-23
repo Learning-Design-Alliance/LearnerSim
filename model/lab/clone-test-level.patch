@@ -1,0 +1,53 @@
+--- a/model/world.py
++++ b/model/world.py
+@@ -989,6 +989,7 @@
+ # component a labile trace, G (stored labile gain) and ret (its retrievability); theta holds G x ret, so every reader
+ # of theta (the check included) reads it. 1 F1 storage vs retrieval strength (Bjork & Bjork 1992), 2 F2 ACT-R
+ # activation (Pavlik & Anderson 2005), 3 F3 FSRS stability (the item-memory rule, at the component). No draws.
++CLT_LEVEL = 0  # the clone lab's test edit (lab/clone_test_edits.py): 1 counts events per component; 0 = off
+ G9 = 1  # release base (D0005); world default since row 404 (D0026); 0 = off
+ G9_T1, G9_AS, G9_AR = 1.7435547991921907, 1.0, 19.95272917004801  # F1: Roediger & Karpicke 2006 Exp 2; G9_T1 the base's (D0006, D0026), rule's 3.4871
+ G9_A, G9_C, G9_TAU, G9_S, G9_H = 0.177, 0.217, -0.704, 0.255, 0.025  # F2: Pavlik & Anderson 2005
+@@ -2265,6 +2266,8 @@
+     used = w.last_prac >= 0
+     t_prev = np.maximum(0, w.decay_cal - w.last_prac)
+     t_now = np.maximum(0, cal - w.last_prac)
++    if CLT_LEVEL:
++        _clt_count(w, "decay")
+     if G9:
+         _g9_decay(w, cal)
+     if MEM_FLOOR or MEM_INTF:
+@@ -3062,6 +3065,8 @@
+                 g = g * w.slope_mult[i, k]
+             g9_dg = g * np.maximum(0, 1 - w.theta[i, k] / L[i, k])
+             w.theta[i, k] += g9_dg
++            if CLT_LEVEL:
++                _clt_count(w, "attempt")
+             r = retr[is_short]
+             ir, kr, yr = i[r], k[r], y[is_short][r]
+             if R55_WE >= 2:  # row 55: a studied worked example earns no spacing credit
+@@ -4365,6 +4370,24 @@
+ 
+ lessons, case_lesson, restudy = _r56_wrap(lessons), _r56_wrap(case_lesson), _r56_wrap(restudy)  # noqa: F811
+ lessons, case_lesson, restudy = _g9_wrap(lessons), _g9_wrap(case_lesson), _g9_wrap(restudy, 3)  # noqa: F811 (3: a restudy pass)
++
++
++# ---- the clone lab's test edit (lab/clone_test_edits.py): counts events, changes no answer
++def _clt_count(w: World, what):
++    w.clt_n = getattr(w, "clt_n", {})
++    w.clt_n[what] = w.clt_n.get(what, 0) + 1
++
++
++def _clt_wrap(fn):
++    def wrapped(w: World, *a, **k):
++        if CLT_LEVEL:
++            _clt_count(w, fn.__name__)
++        return fn(w, *a, **k)
++    wrapped.__name__, wrapped.__doc__ = fn.__name__, fn.__doc__
++    return wrapped
++
++
++lessons, case_lesson, restudy = _clt_wrap(lessons), _clt_wrap(case_lesson), _clt_wrap(restudy)  # noqa: F811
+ _G9_FORMS = {}
+ # ---- G9 forms
+ # F1: storage vs retrieval strength (Bjork & Bjork 1992; constants by diag/g9_memory.py's rule)
