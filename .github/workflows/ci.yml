@@ -168,6 +168,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_e3_pool_k16p.py
+      - name: "E3's stage-1 ability step settles for every learner: a planted learner the unchecked steps never settle on, steep worlds, bit for bit where they did settle (checks/test_e3_theta_settles.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_theta_settles.py
       - name: "E3's unit level, flat form, an option off by default: off unchanged, one unit per module is the module model (checks/test_e3_unit_level.py)"
         env:
           OMP_NUM_THREADS: "1"
