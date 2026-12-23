@@ -132,6 +132,45 @@ def _logit(p):
     return np.log(p / (1 - p))
 
 
+THETA_STEPS = 6         # scoring steps every learner gets, each clipped to +-2
+THETA_TOL = 0.01        # a learner whose next step is still at least this goes on
+THETA_MAX = 200         # and one still moving after this many raises
+
+
+def settle_theta(th, terms, iters=THETA_STEPS):
+    """The learners' ability step: Fisher scoring on each learner's log posterior, checked. terms(th) returns, per
+    learner, (log posterior, its gradient, the information), prior included. A full step can overshoot: with steep
+    items and answers all on one side of the learner, unchecked steps jump between two points and never settle. So a
+    step is halved while it lowers that learner's log posterior, and a learner still moving by THETA_TOL or more after
+    `iters` steps goes on until not. A learner whose full steps never overshoot and settle in `iters` gets exactly the
+    estimate `iters` unchecked steps give."""
+    for n in range(THETA_MAX):
+        f, g, h = terms(th)
+        st = np.clip(g / h, -2, 2)
+        if n >= iters:
+            st = np.where(np.abs(st) < THETA_TOL, 0.0, st)
+            if not st.any():
+                return th
+        for _ in range(50):
+            fall = terms(th + st)[0] < f - 1e-10 * (1 + np.abs(f))
+            if not fall.any():
+                break
+            st = np.where(fall, st / 2, st)
+        th = th + st
+    raise RuntimeError(f"settle_theta: {int((np.abs(st) > 0).sum())} learners still moving after {THETA_MAX} steps")
+
+
+def theta_terms(th, l, nl, it, y, x, a, b, ci, di, beta):
+    """settle_theta's terms at items (a, b), asymptotes ci, di per row, practice slope beta and theta ~ N(0, 2^2)."""
+    z = a[it] * (th[l] + beta * x - b[it])
+    L = sigmoid(z)
+    P = np.clip(ci + (di - ci) * L, 1e-9, 1 - 1e-9)
+    dP = (di - ci) * a[it] * L * (1 - L)
+    return (np.bincount(l, y * np.log(P) + (1 - y) * np.log1p(-P), nl) - th * th / 8,
+            np.bincount(l, (y - P) / (P * (1 - P)) * dP, nl) - th / 4.0,
+            np.bincount(l, dP * dP / (P * (1 - P)), nl) + 1 / 4.0)
+
+
 def static_items(at, c, d, group, I, rounds=4, log=print):
     """JML on TRAIN attempts: linear predictor a (theta_l + beta x - b), x the attempt's practice feature.
     theta_l ~ N(0, 2^2) per learner (then standardised: the scale anchor), one global practice slope
@@ -149,14 +188,7 @@ def static_items(at, c, d, group, I, rounds=4, log=print):
     beta = 0.0
     w0 = None
     for rd in range(rounds):
-        for _ in range(6):
-            z = a[it] * (th[l] + beta * x - b[it])
-            L = sigmoid(z)
-            P = np.clip(ci + (di - ci) * L, 1e-9, 1 - 1e-9)
-            dP = (di - ci) * a[it] * L * (1 - L)
-            g = np.bincount(l, (y - P) / (P * (1 - P)) * dP, at.nl) - th / 4.0
-            h = np.bincount(l, dP * dP / (P * (1 - P)), at.nl) + 1 / 4.0
-            th = th + np.clip(g / h, -2, 2)
+        th = settle_theta(th, lambda t: theta_terms(t, l, at.nl, it, y, x, a, b, ci, di, beta))
         sd = max(th.std(), 1e-6)
         th, beta = (th - th.mean()) / sd, beta / sd       # anchors the scale (JML drifts otherwise)
         for _ in range(4):
@@ -305,12 +337,11 @@ def _static_items_lik(at, c, d, group, I, rounds=4, log=print):
     beta = 0.0
     w0 = None
     for rd in range(rounds):
-        for _ in range(6):
-            z = a[it] * (th[l] + beta * x - b[it])
-            sc, inf, _ = lik_score_info(y, z, ci, di)
-            g = np.bincount(l, sc * a[it], at.nl) - th / 4.0
-            h = np.bincount(l, inf * a[it] ** 2, at.nl) + 1 / 4.0
-            th = th + np.clip(g / h, -2, 2)
+        def terms(t):
+            sc, inf, ll = lik_score_info(y, a[it] * (t[l] + beta * x - b[it]), ci, di)
+            return (np.bincount(l, ll, at.nl) - t * t / 8, np.bincount(l, sc * a[it], at.nl) - t / 4.0,
+                    np.bincount(l, inf * a[it] ** 2, at.nl) + 1 / 4.0)
+        th = settle_theta(th, terms)
         sd = max(th.std(), 1e-6)
         th, beta = (th - th.mean()) / sd, beta / sd
         for _ in range(4):

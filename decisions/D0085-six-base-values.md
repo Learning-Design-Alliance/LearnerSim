@@ -26,8 +26,8 @@ while `STATE_SD` is .3.
 
 **Evidence.** The case for each value is its source's range. The model's own fit was used only to check for harm:
 
-- *At full size.* On four spent seeds of 1,500 learners, each move alone and all six together took no fitted statistic out
-  of its band, and none could have left within the seeds' noise. Three statistics moved in a single arm, all toward their
+- *At full size.* On four spent seeds of 1,500 learners, each move alone and all six together took none of the 45 scored statistics
+  out of its band, and none could have left within the seeds' noise. Three statistics moved in a single arm, all toward their
   targets: `M4N_isolates` and `PS_rel_stop_hard` under `GAMMA_R`, `V8E5_effort_on_value_given_sc` under `STATE_SD`.
   `PS_rel_stop_easy` was already out of its band and did not move. The adoption rule and the noise check were fixed before
   the runs.
