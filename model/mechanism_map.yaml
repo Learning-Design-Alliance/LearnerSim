@@ -543,6 +543,7 @@ constants:
     - rich_score
     - school_day
     - start_adolescence
+    - success_stops (dead)
     - test_score
     - to_middle_school
     - v8e2_value_update (dead)
