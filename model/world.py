@@ -903,7 +903,7 @@ RHO_ID, ID_REC, IDC, BEL_SKIP = 0.03, 0.5, 0.4, 0.8
 RHO_TS, TS_AE, PROT_BASE, PROT_K = 0.3, 0.5, -8.0, 1.5
 MEMORY, VIS_COST, VIS_PAP, BOARD_TOP = 12, 1.0, 0.3, 5
 # v6a: levels of mastery, transfer span, discrimination (set before any v6a run)
-FAM_G, FAM_LESSON, FAM_REC, FAM_HALF_X, FAIL_LEARN = 0.15, 0.3, 0.6, 3.0, 0.5
+FAM_G, FAM_LESSON, FAM_REC, FAM_HALF_X, FAIL_LEARN = 0.15, 0.3, 0.6, 1.0, 0.5
 # Fix-queue rows 50 and 134: FAIL_LEARN's three jobs, each < 0 = FAIL_LEARN (bit-identical). KT_FAIL_CREDIT: a failed
 # short attempt's gain factor (the PFA rival's failure credit, kt_mechanisms.yaml K3); REC_LEARN: a success through
 # recognition alone; RESTUDY_LEARN: restudy()'s gain and a studied worked example's (R55_WE 2). Judgement.

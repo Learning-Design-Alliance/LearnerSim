@@ -19,10 +19,15 @@ ARMS, paired by seed, every other setting the release base's: fam3 (FAM_HALF_X 3
         comparison, its size at 3 and at 1. Reported. evaluator/out/ is not rewritten.
 
 A change "shows" when its mean over the seeds is more than 2 seed SEs from 0. Sizes are in SDs of the fam3 seed values.
+MORE SEEDS (--more), added after the readings above were seen, because two known answers (B2, B6_reversal) read PASS at 3 and
+"no effect" at 1 and the worked-example design's advantage halved: the battery on seeds 6-11 and 13-16, and designs b and c
+on seeds 3-8. It repeats the comparison on seeds the first reading did not use; the two are not pooled.
+
 Rounded once, from the unrounded means. Every job is saved as it ends and a relaunch skips it.
 
     FAM1_SCRATCH=<dir> python3 diag/fam_half_1.py full|ka|eval [--workers 4]
     FAM1_SCRATCH=<dir> python3 diag/fam_half_1.py report          # out/fam-half-1/result.json
+    ... ka|eval|report --more                                     # out/fam-half-1/more-seeds.json
 """
 from __future__ import annotations
 
@@ -46,6 +51,7 @@ OUT = WM / "out" / "fam-half-1" / "result.json"
 ARMS = {"fam3": 3.0, "fam1": 1.0}
 FULL_SEEDS, KA_SEEDS, EVAL_SEEDS = range(8), range(6), range(3)
 LEFT_OUT = {"KPa_diff", "H1_bottom", "H1_top", "G1R_map"}
+KA_FILE = "ka.json"
 DESIGNS = sorted(p.stem for p in (WM / "evaluator" / "designs").glob("*.yaml"))
 
 
@@ -93,7 +99,7 @@ def ka(workers: int) -> None:
     for arm, v in ARMS.items():
         lab.add_spec(arm, {"set": {"FAM_HALF_X": v}})
         t[arm] = lab.known_answers(arm, "edit", list(KA_SEEDS), Readout.ka(), workers=workers)
-    save(scratch() / "ka.json", ka_compare(t["fam3"], t["fam1"]))
+    save(scratch() / KA_FILE, ka_compare(t["fam3"], t["fam1"]))
 
 
 def eval_job(design: str, arm: str, s: int) -> None:
@@ -133,21 +139,9 @@ def paired(a: list, b: list) -> dict | None:
 def report() -> None:
     r = {"rule": "model/diag/fam_half_1.py, docstring", "label": "development evidence on spent seeds",
          "release_base_digest": FT.read_digest(), "full": {}, "known_answers": {}, "evaluator": {}}
-    runs = {a: [json.loads((scratch() / "full" / f"{a}-seed{s}.json").read_text()) for s in FULL_SEEDS] for a in ARMS}
-    left, came, unread = [], [], []
-    for k, (lo, hi) in bands().items():
-        p = paired([x[k] for x in runs["fam3"]], [x[k] for x in runs["fam1"]])
-        if p is None:
-            unread.append(k)
-            continue
-        i3, i1 = lo <= p["at_3"] <= hi, lo <= p["at_1"] <= hi
-        r["full"][k] = {**p, "band": [lo, hi], "in_band_at_3": i3, "in_band_at_1": i1}
-        left += [k] if i3 and not i1 else []
-        came += [k] if i1 and not i3 else []
-    p13 = r["full"]["P13_summer_loss"]["in_band_at_1"]
-    r["verdict"] = "NO TARGET LEAVES ITS BAND" if p13 and not left else "STOP"
-    r["left_band"], r["came_into_band"], r["not_computed"] = left, came, unread
-    c = json.loads((scratch() / "ka.json").read_text())
+    if FULL_SEEDS:
+        report_full(r)
+    c = json.loads((scratch() / KA_FILE).read_text())
     r["known_answers"] = {k: {x: v.get(x) for x in ("head_verdict", "edit_verdict", "head_g", "edit_g", "change_D")}
                           for k, v in c["rows"].items()}
     sys.path.insert(0, str(WM / "evaluator"))
@@ -173,7 +167,24 @@ def report() -> None:
         r["evaluator"][d] = rows
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(r, indent=1) + "\n")
-    print(r["verdict"], "| left:", left, "| came in:", came, "| P13:", r["full"]["P13_summer_loss"])
+    print(r.get("verdict", ""), "| left:", r.get("left_band"), "| came in:", r.get("came_into_band"))
+
+
+def report_full(r: dict) -> None:
+    runs = {a: [json.loads((scratch() / "full" / f"{a}-seed{s}.json").read_text()) for s in FULL_SEEDS] for a in ARMS}
+    left, came, unread = [], [], []
+    for k, (lo, hi) in bands().items():
+        p = paired([x[k] for x in runs["fam3"]], [x[k] for x in runs["fam1"]])
+        if p is None:
+            unread.append(k)
+            continue
+        i3, i1 = lo <= p["at_3"] <= hi, lo <= p["at_1"] <= hi
+        r["full"][k] = {**p, "band": [lo, hi], "in_band_at_3": i3, "in_band_at_1": i1}
+        left += [k] if i3 and not i1 else []
+        came += [k] if i1 and not i3 else []
+    p13 = r["full"]["P13_summer_loss"]["in_band_at_1"]
+    r["verdict"] = "NO TARGET LEAVES ITS BAND" if p13 and not left else "STOP"
+    r["left_band"], r["came_into_band"], r["not_computed"] = left, came, unread
 
 
 if __name__ == "__main__":
@@ -183,6 +194,11 @@ if __name__ == "__main__":
         ap = argparse.ArgumentParser()
         ap.add_argument("stage", choices=["full", "ka", "eval", "report"])
         ap.add_argument("--workers", type=int, default=4)
+        ap.add_argument("--more", action="store_true", help="the later seeds (docstring, MORE SEEDS)")
         a = ap.parse_args()
+        if a.more:
+            assert a.stage != "full"
+            FULL_SEEDS, KA_SEEDS, EVAL_SEEDS = (), (6, 7, 8, 9, 10, 11, 13, 14, 15, 16), range(3, 9)
+            KA_FILE, OUT, DESIGNS = "ka-more.json", OUT.with_name("more-seeds.json"), DESIGNS[1:3]
         assert RB.WORLD_DEFAULTS_ARE_REL
         {"full": full, "ka": ka, "eval": evaluator, "report": lambda _: report()}[a.stage](a.workers)
