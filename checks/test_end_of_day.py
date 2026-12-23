@@ -21,7 +21,8 @@ worlds (N 200, seed 0, 30 school days); prints pass or fail per test and counts 
   E5  patterns.il_interleaving: both sittings' decay_to (lags 1 and 30) start from a branch end_of_day has ended.
   E6  the fix acts: with a lesson on the last day, a delayed check differs from one jumped without the day's end
       (end_of_day replaced by a no-op), and the difference is in the direction of the floor (theta at the check no lower
-      for any learner).
+      for any learner, higher for some). The day's end changes 0 to 3 of a check's 8,000 answers here, so on one stream
+      of answers a check can come out the same with and without it; the scores are compared on eight streams.
 """
 import copy
 import os
@@ -175,7 +176,6 @@ def e4():
     ok = (len(s.calls) == 2 and all(c["ended"] and c["floor"] for c in s.calls)
           and [c["lag"] for c in s.calls] == [7, 30] and "delayed_7" in out and "delayed_30" in out)
     check("E4 run_arm ends the last day before each delayed check", ok, f"({len(s.calls)} delayed checks)")
-    return out
 
 
 def e5():
@@ -186,18 +186,17 @@ def e5():
     check("E5 il_interleaving ends the practice day before both sittings", ok, f"({len(s.calls)} sittings)")
 
 
-def e6(fixed):
-    b = warm()
-    th = {}
-
-    def keep_theta(c, cal, dec=W.decay_to):
-        r = dec(c, cal)
-        th.setdefault(cal, c.theta.copy())
-        return r
-
-    with Spy("run_arm", end_of_day=lambda c: None):
-        unended = E.run_arm(W, b, ARM, PLAN, targets(b), 0)
-    differs = any(not np.array_equal(np.asarray(fixed[k]), np.asarray(unended[k])) for k in ("delayed_7", "delayed_30"))
+def e6():
+    differs = 0
+    for stream in range(8):
+        runs = []
+        for eod in (None, lambda c: None):
+            b = warm()
+            b.rng = np.random.default_rng([stream, 6])
+            with Spy("run_arm", end_of_day=eod):
+                runs.append(E.run_arm(W, b, ARM, PLAN, targets(b), 0))
+        assert runs[0]["immediate"] == runs[1]["immediate"], "the immediate check moved"
+        differs += any(runs[0][k] != runs[1][k] for k in ("delayed_7", "delayed_30"))
     # theta at the 30-day check, ended and unended, on fresh branches of one warm world
     lo = []
     for eod in (None, lambda c: None):
@@ -222,16 +221,16 @@ def e6(fixed):
             W.decay_to, W.end_of_day = old, eod_old
         lo.append(got["theta"])
     direction = bool(np.all(lo[0] >= lo[1] - 1e-12)) and bool(np.any(lo[0] > lo[1]))
-    check("E6 the fix acts, toward the floor", differs and direction)
+    check("E6 the fix acts, toward the floor", differs and direction, f"(scores differ on {differs} of 8 streams)")
 
 
 def main():
     e1()
     e2()
     e3()
-    fixed = e4()
+    e4()
     e5()
-    e6(fixed)
+    e6()
     bad = [n for n, ok in RESULTS if not ok]
     print(f"{len(RESULTS) - len(bad)} of {len(RESULTS)} passed")
     sys.exit(1 if bad else 0)
