@@ -926,7 +926,7 @@ def build_data(wl: dict) -> dict:
         elif role == "tuned" and key in tuned:
             v1 = tuned[key]
         else:
-            v1 = {"verdict": "not read", "basis": "no committed V1 result names this target"}
+            v1 = {"verdict": "not read", "basis": "no committed 1.0.0 result names this target"}
         harness = t.get("harness") if isinstance(t.get("harness"), dict) else {}
         # a plain name for the target: its first clause as the registry words it (what the target says), not written here
         clauses = [c for c in (t.get("clauses") or []) if isinstance(c, dict) and c.get("text")]

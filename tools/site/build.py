@@ -46,15 +46,15 @@ REPORT = "https://github.com/Learning-Design-Alliance/learning-research-reports/
 NOT_IN_NAV = {"all-components.html"}  # briefs are linked from the page that introduces them
 PAGES = [
     ("index.html", "LearnerSim", "LearnerSim: an open simulator of learning",
-     "LearnerSim is an open simulator of learning, a wind tunnel for learning designs: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. Version 1, its first slice, covers school mathematics at ages 8 to 11."),
+     "LearnerSim is an open simulator of learning, a wind tunnel for learning designs: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. This first version covers school mathematics at ages 8 to 11."),
     ("how-it-works.html", "How it works", "How LearnerSim works",
      "Follow one simulated learner through a task, a test and an estimate, step by step, with the process models behind each part."),
     ("theory.html", "Theory of learning", "LearnerSim's theory of learning",
-     "The theory of learning behind LearnerSim version 1: what each process model claims, the research behind it, the rival explanations recorded against it, and what is open."),
+     "The theory of learning behind LearnerSim: what each process model claims, the research behind it, the rival explanations recorded against it, and what is open."),
     ("progress.html", "Progress", "LearnerSim progress",
      "Where LearnerSim stands now, beside version 1.2.0: how far each process model, target and setting has been checked, the search for settings, rivals, datasets used and held out, and what is needed next."),
-    ("methods.html", "Methods and results", "How LearnerSim version 1 was built and tested, and what it found",
-     "How LearnerSim version 1 was built and tested, and what its release 1.2.0 found: published targets, calibration, known answers, test flights on real tutor data, mastery claims, and what the records a tutor keeps can and cannot tell apart."),
+    ("methods.html", "Methods and results", "How LearnerSim was built and tested, and what it found",
+     "How LearnerSim was built and tested, and what release 1.2.0 found: published targets, calibration, known answers, test flights on real tutor data, mastery claims, and what the records a tutor keeps can and cannot tell apart."),
     ("proofs.html", "Proofs", "What is proved about LearnerSim's mastery claims",
      "What machine-checked proofs in Lean show about mastery claims, under which conditions, what each condition needs checked, and what the proofs do not show."),
     ("glossary.html", "Glossary", "LearnerSim glossary",
@@ -129,8 +129,13 @@ def terms(html, fname):
         return f'<a class="term" href="{href}">{text}</a>'
     return re.sub(r"\[\[([a-z0-9-]+)\|(.+?)\]\]", rep, html)
 
+def released_version():
+    """The newest released version: the first numbered entry of CHANGELOG.md."""
+    m = re.search(r"^## (\d+\.\d+\.\d+)\b", (OUT.parent / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else sys.exit("build: CHANGELOG.md has no numbered version")
+
 def figures(html):
-    figs = home_figures()
+    figs = {**home_figures(), "version": released_version()}
     def rep(m):
         if m.group(1) not in figs:
             sys.exit(f"index.html: unknown figure {m.group(1)}")
