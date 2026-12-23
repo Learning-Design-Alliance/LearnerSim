@@ -217,14 +217,17 @@ def cells(at, th, a, b, c, d, K, beta=0.0):
 _LIK_H = 1e-4
 
 
-def lik_score_info(y, eta, c=None, d=None):
-    """(s, I) per row: d/d eta and -d2/d eta2 of log grade_lik(GRADE_LIK) at eta; I floored at 1e-9."""
+def lik_score_info(y, eta, c=None, d=None, info=True):
+    """(s, I) per row: d/d eta and -d2/d eta2 of log grade_lik(GRADE_LIK) at eta; I floored at 1e-9.
+    info=False leaves I out (None): it sums over every outcome, most of the cost, and a gradient needs only s."""
     y2 = np.asarray(y, float)[:, None]
     e = np.asarray(eta, float)[:, None] + np.array([-_LIK_H, 0.0, _LIK_H])[None, :]
     cc = None if c is None else np.asarray(c, float)[:, None]
     dd = None if d is None else np.asarray(d, float)[:, None]
     ll = np.log(np.maximum(grade_lik(GRADE_LIK, y2, e, GRADE_LIK_PAR, cc, dd), 1e-300))
     s = (ll[:, 2] - ll[:, 0]) / (2 * _LIK_H)
+    if not info:
+        return s, None, ll[:, 1]
     info = _expected_info(np.asarray(eta, float), cc, dd)
     if info is None:   # scalar: no finite outcome set; the observed information, floored
         info = -(ll[:, 2] - 2 * ll[:, 1] + ll[:, 0]) / _LIK_H ** 2
@@ -258,7 +261,7 @@ def _ab_objective_lik(w, theta, it, y, wt, c, d, I, bG, laG):
     b, la = w[:I], w[I:]
     a = np.exp(la)
     z = a[it] * (theta - b[it])
-    sc, _, ll = lik_score_info(y, z, c, d)
+    sc, _, ll = lik_score_info(y, z, c, d, info=False)
     gb = -np.bincount(it, wt * sc * a[it], I) - (b - bG) / SD_B ** 2
     gla = np.bincount(it, wt * sc * z, I) - (la - laG) / SD_LA ** 2
     lp = -((b - bG) ** 2).sum() / (2 * SD_B ** 2) - ((la - laG) ** 2).sum() / (2 * SD_LA ** 2)

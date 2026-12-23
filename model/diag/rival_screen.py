@@ -289,7 +289,7 @@ RIVALS = {
     "lesson/curriculum-ceiling": {"set": {"CURRIC_LESSON": 1}},
     "chunking/none": {"set": {"DISC_H0": 0.0}},
     "transfer/no-span": {"set": {"NOTICE_0": 50.0}},
-    "discrimination/spacing-only": {"set": {"DISC_G": 0.0}},
+    "discrimination/spacing-only": {"set": {"DISC_G": 0.0}},  # the 1.0 form (IL_D1 0) only; on the D0063 base see emulator/ensemble_switches.py SWITCHES_D1
     "discrimination/none": {"set": {"SIM_MAX": 0.0}},
     "known-state/logistic-only": {"set": {"USE_KNOWN": 0}},
     "familiarity/none": {"set": {"FAM_REC": 0.0}},

@@ -487,7 +487,7 @@ SIT_MASS, SIT_RUN = 0, 1.215
 # because quitting ends 86% of single-domain sittings): taught domains a sitting covers, 1 (the registered design) or all
 # four (a block of a quarter of the sitting in each; quitting ends a block and the sitting goes on to the next subject).
 SIT_DOMS = 1
-# Fix-queue row 401 (release base: on, D0012; diag/row401_clock.py; ROW401-TIME-WITHIN-DAY.md §2.2, option B), default 0 = the code before it.
+# Fix-queue row 401 (release base: on, D0012; diag/row401_clock.py; ROW401-TIME-WITHIN-DAY.md §2.2, option B), 0 = the code before it.
 # WD_CLOCK 1: each learner has a clock, wd_t, in seconds since the calendar day's midnight. Item memory (item_lag and
 # item_age: the fast trace's lag and retrievability's t) reads float stamps cal + wd_t / 86400 instead of whole
 # calendar days, and the log carries each attempt's start as "sec". The clock moves with no draw: WD_DAY_START at
@@ -528,7 +528,7 @@ WD_SL_BED_S = (75600.0, 76800.0, 77100.0, 77400.0, 77700.0, 78600.0, 79800.0)
 WD_SL_BED_SD_S = 2700.0
 WD_SL_BED_CLIP = (64800.0, 86340.0)  # 18:00-23:59; judgement, reached beyond 2.5 SD only
 WD_SL_WAKE_CLIP = (14400.0, 32400.0)  # 04:00-09:00 (school starts at WD_DAY_START); judgement
-# Row 401 sleep form (diag/row401_rivals.py; diag/CLOCK-SLEEP-JOINT.md section 4), default 0 =
+# Row 401 sleep form (diag/row401_rivals.py; diag/CLOCK-SLEEP-JOINT.md section 4), on by default, 0 =
 # off. R401_CS 1 (needs WD_CLOCK; refused with WD_SLEEP): the fact engine's fast term is lab + st (r401_parts). lab
 # starts at MEM_FAST when the item is seen and decays with e-folding R401_T / (1 + R401_IOTA R401_U) waking hours,
 # R401_RHO times as fast asleep; at the first bedtime a share R401_SIGMA moves to st, which decays over R401_TS clock
@@ -545,7 +545,7 @@ R401_U = 0.5  # associative novelty of the model's facts: neither related nor un
 R401_TAU = 0.0  # C3-ND (row401_rivals.py _C3): no temporal gradient
 R401_BRANCH = 0  # C3-ND (row401_rivals.py _C3): no testing branch
 R401_SIGMA_R, R401_RHO_R, R401_TS_R = 0.904, 0.017, 55.253  # C2 branch (J3P; row401_rivals.py _C2); unused at BRANCH 0
-# Row 401, the same-day rule (D0021), default 0 = off. R401_SD 1: in item memory (update_stability,
+# Row 401, the same-day rule (D0021), 3 by default, 0 = off. R401_SD 1: in item memory (update_stability,
 # fact_update_stability) a success on an item with S > 0 last reviewed the same learning day (the clock's calendar day
 # with WD_CLOCK, else rev_day) sets S' = S max(1, e^(w17 w18) S^-w19), FSRS-6's same-day rule for a Good review, in place
 # of the engine's growth; failures, studies and the day's first review keep the engine's rules.
@@ -593,7 +593,7 @@ RESP_RECOG_KIND = 1  # adopted 2026-10-31 (step 3); 0: answer_kind decides right
 # Adopted 2026-11-01 after review (reviews/2026-11-01-cnr-v8e4-prerun-review.md); 0 restores the defect and reproduces
 # the pre-fix base exactly (no draw is added or moved).
 COPY_NO_RETRIEVAL = 1
-# GUESS_NO_RETRIEVAL (W1b, candidate defect fix, default 0): an attempt flagged `guess` (rapid guess, gaming, harvesting,
+# GUESS_NO_RETRIEVAL (W1b, a defect fix, on by default): an attempt flagged `guess` (rapid guess, gaming, harvesting,
 # protest) is not a retrieval either. With 1 it leaves the spacing anchor and half-life, last_prac, day_tried/day_succ,
 # span and prac_n as they were (the same gates as COPY_NO_RETRIEVAL), so a gamed attempt no longer takes a failed-
 # retrieval spacing penalty and a rapid guess landing on the multiple-choice floor no longer earns spacing and
@@ -616,7 +616,7 @@ VALUE_SD_G, VALUE_SD_D = 0.3, 0.5
 V8E_SIG0 = float(np.hypot(VALUE_SD_G, VALUE_SD_D))  # SD of the day-0 value draw
 _VALUE_SD_REF = V8E_SIG0  # the draws' SD at the module defaults (fixed before OVERRIDE is applied)
 # v8e2: expectancy and value rewired by theory, with a drifting self-concept (PREREGISTRATION, "v8e2: registration").
-# One switch, default 0 (outputs identical to the base). Self-concept: SC_V7W's code path with V8E2_* constants (stream
+# One switch, on by default (D0027), 0 = off. Self-concept: SC_V7W's code path with V8E2_* constants (stream
 # seed + 7720). Value: v8e's sources, support split into class and within-class parts (streams seed + 7760 / 7761);
 # EXT_VAL's value hit off. EVT: practice effort reads self-concept and value per current cohort SD (v8e2_motive);
 # disengagement has a low-value route (the v0 floor on value) and a low-expectancy route (v7h's rapid guess, its
@@ -631,21 +631,21 @@ V8E2_WB, V8E2_WPC, V8E2_WPU, V8E2_PHI_I = 0.40, 0.13, 0.39, 0.86  # v8e5's poole
 V8E2_AS, V8E2_KB, V8E2_BV = 0.4, 0.0, 0.65  # a_S per SD; k_beta (v8e2's fit at its edge, 0; V8E4 drops the term); test effort per SD of value
 V8E2_AV = 0.1  # value's practice-effort weight per SD, a_S / 4 at calibration; its own constant, so an a_S = 0 arm keeps it
 V8E2_OPT, V8E2_SKIP, V8E2_QUIT = 0.12, 0.15, 0.15  # value -> optional rate, skip logit, quit logit (per SD)
-# v8e4 (PREREGISTRATION, "v8e4: registration"), on top of V8E2 = 1, one switch, default 0: practice effort reads value only
+# v8e4 (PREREGISTRATION, "v8e4: registration"), on top of V8E2 = 1, one switch, on by default (D0027): practice effort reads value only
 # (V8E4_AV per SD; self-concept leaves effort, K35 EF2); the low-value floor reads that tau; expectancy acts on performance
 # directly (V8E4_ES per SD of self-concept in the response logit of practice, single answers and tests, K35 PF; natural zero);
 # k_beta's term is absent (K35 RG3); test effort reads value only (pi and the class incentive leave the sitting); identity
 # reads difficulty as an interaction centred both ways. Constants: pooled calibration (e_S fits 0: near-null, its zero arm runs).
 V8E4 = 1
 V8E4_AV, V8E4_ES = 0.45, 0.0  # v8e4/v8e5 (v8e6, withdrawn: .35)
-# VALUE_UNITS (v8e5 candidate, default 0): v8e2 re-scaled value (base mean -.42, SD 1.05 -> mean 0, SD .59), but gaming's
+# VALUE_UNITS (from v8e5, on by default, D0027): v8e2 re-scaled value (base mean -.42, SD 1.05 -> mean 0, SD .59), but gaming's
 # start logit and whole-task effort, calibrated on the old scale, kept reading raw value, so value's per-SD effect on them
 # halved and gaming's base rate fell (v8e4 harms G2, G3 edge). With V8E2 on, those consumers read value in the old units:
 # VU_MU + VU_SD * cohort z (base pooled over the calibration seeds 1-4, 9). Off or V8E2 off: raw value.
 VALUE_UNITS = 1
 VU_MU, VU_SD = -0.42, 1.05
 # v8e5 (draft registration, reviews/2026-11-01-v8e5-draft-registration.md), on V8E2 = V8E4 = VALUE_UNITS = 1, one switch,
-# default 0. Choice and persistence follow both beliefs (EVT; K35, K37): optional practice's logit gains V8E5_OV per SD of
+# on by default (D0027). Choice and persistence follow both beliefs (EVT; K35, K37): optional practice's logit gains V8E5_OV per SD of
 # value and V8E5_OS per SD of self-concept (replacing V8E2_OPT); quitting after a failure loses V8E5_QV per SD of value
 # and V8E5_QS per SD of self-concept (replacing V8E2_QUIT). All four are natural zeros (no source has higher belief
 # lowering choice or raising quitting). Skipping keeps V8E2_SKIP. Constants: v8e5's calibration record.
@@ -656,7 +656,7 @@ V8E5 = 1
 V8E5_OV, V8E5_OS, V8E5_QV, V8E5_QS = 0.12, 0.0, 0.17, 0.17
 V8E5_CPI, V8E5_R0 = -1.0, 0.4187  # -1: v8e4's form (stub amendment 3); the c_pi form awaits v8e6
 # v8f (reviews/2026-11-01-v8f-r2-design-and-stub.md; design review), one switch on V8E2 + V8E4 + VALUE_UNITS +
-# V8E5, default 0: value = SIG0 [sqrt(h) z(T) + c_S z(resid(beta_sv | beta_bar)) + c_P z(P - P_class) + sqrt(1 - h - c_S^2 -
+# V8E5, on by default (D0027): value = SIG0 [sqrt(h) z(T) + c_S z(resid(beta_sv | beta_bar)) + c_P z(P - P_class) + sqrt(1 - h - c_S^2 -
 # c_P^2) z(S)], no relaxation of the sum. beta_sv = beta - beta_ach is self-concept's non-achievement part (beta_ach a
 # draw-free shadow of beta's update with its accuracy terms only); the trait T = w_T z(beta_bar) + w_C C + sqrt(1 - w_T^2 -
 # w_C^2) e, with beta_bar and the class part C exponential averages at half-life V8F_H updates (K40 4.1) and e a fixed
@@ -945,7 +945,7 @@ N_PRIM, PRIM_OF_Q, SPILL, CUE_EVERY, EVERY_SHARE = 2, {1: 0, 3: 1, 5: 0}, 0.3, 0
 # v7a: rival fixes for over-predictable learners, chosen by the RIVAL environment variable (A, B, C)
 RIVAL = os.environ.get("RIVAL", "")
 TEST_SD, TEST_DIST, DRIFT_SD, DRIFT_HALF = float(os.environ.get("TEST_SD", 0.8)), 0.3, 0.4, 120
-# OCC_SD (switch, default 0; 0.32 in the release base, D0007; P8 form triage 5 Nov, traces/p8_form_triage.md): a test sitting's occasion
+# OCC_SD (switch, 0.32 by default, D0007, 0 = off; P8 form triage 5 Nov, traces/p8_form_triage.md): a test sitting's occasion
 # state. Every item of one sitting shifts the learner's logit by OCC_SD z, z ~ N(0, 1) per learner, calendar day and
 # domain, from its own stream [seed, 9971, day, d], so two forms in one sitting (patterns.parallel_rel) share it and the
 # pre and post sittings do not. 0 draws nothing: byte-identical.
@@ -1155,7 +1155,7 @@ def feedback_shows_answer(ftype) -> bool:
     return ftype in ("correct_answer", "elaborated")
 
 
-# Fix-queue row 266 (diag/row266_fact_fix.py, which carries the derivations), default 0 = the code before it,
+# Fix-queue row 266 (diag/row266_fact_fix.py, which carries the derivations), on by default, 0 = the code before it,
 # bit-identical. 1 changes the FACT ENGINE only (fact_recall_p and fact_update_stability, called by patterns._facts,
 # _retrieve, sp1f_spacing, ldf_practice, p9_testing and evaluate.run_facts); skill items (attempt, restudy, and
 # workarounds' copy of attempt's memory term) are untouched:
@@ -1167,14 +1167,14 @@ def feedback_shows_answer(ftype) -> bool:
 #   (3) a per-learner fact-memory term on the recall logit, N(0, FACT_SD), from its own stream ([seed, 2664]), sized to
 #       Potkin & Bunney 2012 Table 1 p. 3 (implied true-score SD .043 awake, .104 after a night; midpoint .074).
 FACT_FIX, FACT_S_STUDY, FACT_SD = 1, 11.0, 0.46  # FACT_FIX 1: release base (D0008), world default (D0026)
-# Row 266 part 4 (diag/row266_fact_growth.py carries the derivation): FACT_FIX_GROWTH, default 0 = FACT_FIX as
+# Row 266 part 4 (diag/row266_fact_growth.py carries the derivation): FACT_FIX_GROWTH, on by default, 0 = FACT_FIX as
 # before, bit-identical; 1 needs FACT_FIX 1. Only fact_update_stability then reads FACT_G_S_STUDY (a first study),
 # FACT_G_STAB (the success growth scale) and FACT_G_STUDY_FRAC (a later study's share, also the study after a failure
 # with the answer shown) in place of FACT_S_STUDY, G_STAB and STUDY_FRAC, which keep their values, so skill items are
 # untouched. Set on a replica of the fact equations as close to Roediger & Karpicke 2006's one-week retained ratios
 # (pp. 250-253) as P9_testing's registered band allows; the restudy share is 0 because RK's ratio falls with restudy.
 FACT_FIX_GROWTH, FACT_G_S_STUDY, FACT_G_STAB, FACT_G_STUDY_FRAC = 1, 6.75, 15.0, 0.0  # 1: release base (D0008, D0026)
-# Row 266 part 5 (diag/row266_fact_shown.py carries the source and the pass rule): FACT_FIX_SHOWN, default 0 =
+# Row 266 part 5 (diag/row266_fact_shown.py carries the source and the pass rule): FACT_FIX_SHOWN, on by default, 0 =
 # FACT_FIX_GROWTH as before, bit-identical; 1 needs FACT_FIX_GROWTH 1. In fact_update_stability only: a failure with the
 # answer shown is one study from the stability before the attempt (no halving first), still capped at the success; and
 # a success on a fact with stability 0 is a first study then that success (was S0, below a first study). Kornell, Hays &
@@ -1214,7 +1214,7 @@ MISVAR = 0
 # MIS_RISE_AT and stays there, so the wrong option is chosen more often before it fades (Sadler 1998, Figs 1 and 2, Grades 8 to 12 and
 # older: a labelled range, not a size for younger learners). Draws nothing.
 MIS_RISE, MIS_RISE_R0, MIS_RISE_AT = 0, 0.274, 0.3
-# G9 (diag/g9_memory.py; default 0 = off; the release base sets 1, D0005): a memory level below the component. Per learner and
+# G9 (diag/g9_memory.py; 5 by default, D0063, 0 = off; 1 from D0005 to D0063): a memory level below the component. Per learner and
 # component a labile trace, G (stored labile gain) and ret (its retrievability); theta holds G x ret, so every reader
 # of theta (the check included) reads it. 1 F1 storage vs retrieval strength (Bjork & Bjork 1992), 2 F2 ACT-R
 # activation (Pavlik & Anderson 2005), 3 F3 FSRS stability (2 and 3 since removed), 5 M1 multiplicative
@@ -1306,7 +1306,7 @@ R188_RED_C = 32.0  # release base (D0011, D0026); 0.0 before
 # 1: removed whenever R188_RED is on (the load and the removal together). 0: kept even with R188_RED on (the load
 # alone). 2: removed with R188_RED off as well (the removal alone). R188_GAIN and R188_MOT remove it whatever this says.
 R188_NOHALF = 1
-# Rows 55/188 rivals (diag/row188_rivals.py; NOT ADOPTED, 0 = off): R188_KNOWN counts M1's known steps as
+# Rows 55/188 rivals (diag/row188_rivals.py; NOT ADOPTED but for R188_KNOWN 4, 0 = off): R188_KNOWN counts M1's known steps as
 # 0 the sum of clip(theta / L), 1 the sum of clip((theta / L - R188_TAU) / (1 - R188_TAU)), 2 their max over a
 # composite's components, 3 their mean. R188_GAIN (H3, form): an assisted attempt's per-component gain is
 # multiplied by max(0, 1 - R188_RHO x clip(theta / L)) and the 0.5 halving is removed. Grids are judgement.
@@ -1314,7 +1314,7 @@ R188_KNOWN = 4  # release base (D0011); world default since row 404 (D0026); 0 =
 R188_TAU = 0.0
 R188_GAIN = 0
 R188_RHO = 0.0
-# Rows 55/188 follow-up (diag/row188_followup.py; NOT ADOPTED, 0 = off): R188_KNOWN 4 counts a known step by the model's
+# Rows 55/188 follow-up (diag/row188_followup.py; NOT ADOPTED but for R188_KNOWN 4, D0011, 0 = off): R188_KNOWN 4 counts a known step by the model's
 # known state, 1 / (1 + exp(-KN_K (theta / L - auto_at(ROLE_AUTO_KNOW)))) (Kalyuga & Sweller 2004: a step counts once it
 # can be executed). R188_EI (H2-EI; Chen, Kalyuga & Sweller 2015, 2017): M1's load is multiplied by
 # min(1, capacity / (n_un + 0.3 n_auto)) ** R188_EI_W. R188_MOT (H4-MOT; Rey & Buchwald 2011 pp. 35-36): on an assisted
