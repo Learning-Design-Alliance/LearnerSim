@@ -1049,6 +1049,13 @@
    "from": "d0dd0dccb164da434d96fddbfcb704da020fcd65d16114c6abdb296cdb8a3ec9",
    "to": "91e20dddf2b7d12c946ff72230859e64a51d0f6819e6a3f2e721a1cc607709b9",
    "reason": "The cap SC_MAX acts on the corrected learners' cues only (cue_after: max(sc, min(SC_MAX, sc + step))); before, it cut every learner's cue. For a cue at or below SC_MAX and a step of at least 0, which scAfter's theorems assume and which is the only case at the defaults, the two are one function and the outputs are byte-identical (checks/test_cue_cap.py AGREE, BASE). A cue above SC_MAX now stays where it is; the spec does not cover that case. The fragment's change (misAfter) is untouched"
+  },
+  {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "4ddbfa80047a98c660cc0161eae16deaca3ee203f483cbf268fc4d457390e6e5",
+   "to": "446cc1e6a56504037274cd2b79e6384d00606b06595e445824fddddf0d167b7b",
+   "reason": "The half-life of practice's count, off by default (calibrate(practice_half_life=...), m.meta[\"practice_half_life\"]): the one added check compares the answers' half-life with the model's where the model counts practice on nodes of its own, and is skipped otherwise, so every line the spec covers runs as before, byte-identical (checks/test_e3_practice_half_life.py OFF). With it, run_filter refuses answers whose half-life is not the model's and otherwise computes the same update with another x"
   }
  ]
 }
