@@ -1,8 +1,8 @@
 # Articles still needed (rewritten 23 Nov 2026)
 
-This list holds only articles David has tried and could not get (David, 21 Nov). **A new article is asked for in the chat, with its full reference and DOI; it comes here only after David reports he could not get it.** Every article David has supplied is in `data/articles.json` (rendered as `data/ARTICLES.md`), the register of every article supplied, and is not repeated here. Received before 23 Nov and removed from this list: everything named in the 10 Nov version as received, the six precedence-sweep articles (11 Nov), Wu et al. 2021, Gais et al. 2006, Karpicke & Bauernschmidt 2011, Pyc & Rawson 2009, Wilhelm 2008, Snell 2007, Olds 2010 and Werchan & Gómez 2014. Received 23 Nov: Datu et al. 2025, Hagborg 1994 and Bacon & Bean 2006 (the reliability group, now empty); Van Keer 2004 (uploaded) and the five Part A PDFs, now obtained by the maintainer (Liu et al. 2016, Möller et al. 2009, Patall et al. 2008, Wu et al. 2021, Vernon et al. 2010).
+This list holds only articles David has tried and could not get (David, 21 Nov). **A new article is asked for in the chat, with its full reference and DOI; it comes here only after David reports he could not get it.** Every article David has supplied is in the maintainer's register of every article supplied (not public), and is not repeated here. Received before 23 Nov and removed from this list: everything named in the 10 Nov version as received, the six precedence-sweep articles (11 Nov), Wu et al. 2021, Gais et al. 2006, Karpicke & Bauernschmidt 2011, Pyc & Rawson 2009, Wilhelm 2008, Snell 2007, Olds 2010 and Werchan & Gómez 2014. Received 23 Nov: Datu et al. 2025, Hagborg 1994 and Bacon & Bean 2006 (the reliability group, now empty); Van Keer 2004 (uploaded) and the five Part A PDFs, now obtained by the maintainer (Liu et al. 2016, Möller et al. 2009, Patall et al. 2008, Wu et al. 2021, Vernon et al. 2010).
 
-**How this version was checked (23 Nov).** Every DOI below was run through `python3 data/find_open_copy.py` (OpenAlex; Semantic Scholar answered HTTP 429 throughout, so only OpenAlex was read) and against `data/articles.json`. Each open copy not already fetched was tried once, to a working copy only (nothing is committed), and no CAPTCHA, bot or proof-of-work challenge was answered or worked around.
+**How this version was checked (23 Nov).** Every DOI below was run through `python3 data/find_open_copy.py` (OpenAlex; Semantic Scholar answered HTTP 429 throughout, so only OpenAlex was read) and against that register. Each open copy not already fetched was tried once, to a working copy only (nothing is committed), and no CAPTCHA, bot or proof-of-work challenge was answered or worked around.
 
 ## 1. Still needed from David
 
@@ -15,9 +15,9 @@ Backhaus pp. 78-80 also decide whether Wilhelm et al. (2008) is coded as a feedb
 
 ## 2. Open copies found on 23 Nov (no longer needed from David)
 
-McMullen et al. 2015 was fetched (preprint, UTUPub). The maintainer obtained the other four on 23 Nov after the sites refused the automated fetch: Hornstra et al. 2017, Wolff et al. 2021 (the accepted manuscript), Quintero et al. 2022 and Tenison & Anderson 2016. All five are in `data/articles.json` with their open locations; nothing is owed.
+McMullen et al. 2015 was fetched (preprint, UTUPub). The maintainer obtained the other four on 23 Nov after the sites refused the automated fetch: Hornstra et al. 2017, Wolff et al. 2021 (the accepted manuscript), Quintero et al. 2022 and Tenison & Anderson 2016. All five are in that register with their open locations; nothing is owed.
 
-Also listed open, already supplied by David (in `data/articles.json`; nothing owed): Barger et al. 2019, Renkl 1997 and Xia et al. 2022.
+Also listed open, already supplied by David (in that register; nothing owed): Barger et al. 2019, Renkl 1997 and Xia et al. 2022.
 
 ## 3. Optional: not needed for V1
 
