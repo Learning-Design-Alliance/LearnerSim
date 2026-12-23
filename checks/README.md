@@ -74,7 +74,7 @@ each: on GitHub's machine, and on one core of a four-core container with other w
 | `formal/supports/tests/test_fingerprints5.py` | 4 min | 12 min |
 | `model/test_clean_switches.py` | 3 min | 15 min |
 | `model/emulator/test_ensemble_switches.py` | 1 min | 5 min |
-| `model/lab/test_clone_lab.py` | not yet run there | 6 min |
+| `model/lab/test_clone_lab.py` | 8 min | 6 min |
 | `checks/test_grading_item_fit.py` | 8 min | over 25 min before the faster fit |
 
 ### Not run anywhere

@@ -14,7 +14,7 @@ clone-test-fade.patch is FADE as a patch. The test checks that both give the sam
 """
 from __future__ import annotations
 
-BASE = "f95eea9"  # LearnerSim 1.0.0
+BASE = "f95eea9c9273cd1f43048bd72b66fe2c353238ef"  # LearnerSim 1.0.0, this repository's first commit
 
 FADE = [
     ("world.py",
