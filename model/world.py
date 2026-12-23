@@ -4636,7 +4636,8 @@ def value_units(w: World, idx, d):
 def success_stops(w: World, idx):
     """QUIT_SUCC: which of the learners idx, each just correct, stop the sitting there. One uniform per learner in the world,
     whoever is in idx, so a higher rate stops everyone a lower one does from the same stream state."""
-    return w.succ_rng.random(N_LEARNERS)[idx] < QUIT_SUCC
+    u = w.succ_rng.random(N_LEARNERS)
+    return u[idx] < QUIT_SUCC
 
 
 def quit_chance(w: World, idx, d, slot=None):
