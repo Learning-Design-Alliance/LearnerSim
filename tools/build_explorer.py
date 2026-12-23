@@ -88,6 +88,8 @@ import code_anchors  # noqa: E402
 import targets_files  # noqa: E402
 sys.path.insert(0, str(ROOT / "checks"))
 import sealed_keys  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools" / "site"))
+import lda  # noqa: E402
 
 SITE = ROOT / "site"
 OUT = SITE / "explorer.html"  # site/index.html is the hand-written landing page
@@ -1028,7 +1030,12 @@ def build_page(wl: dict) -> str:
     data = build_data(wl)
     blob = json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     blob = blob.replace("</", "<\\/").replace("<!--", "<\\!--")
-    return TEMPLATE.read_text().replace("/*__DATA__*/null", blob)
+    html = TEMPLATE.read_text()
+    for mark, part in (("<!--LDA_BAR-->", lda.bar("explorer.html")), ("<!--LDA_MENU-->", lda.menu("explorer.html", theme=False)),
+                       ("<!--LDA_FOOT-->", lda.foot())):
+        assert html.count(mark) == 1, mark
+        html = html.replace(mark, part)
+    return html.replace("/*__DATA__*/null", blob)
 
 
 def main(argv=None):

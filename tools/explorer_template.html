@@ -71,13 +71,6 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(
 a { color: var(--accent); text-underline-offset: 2px; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
 .wrap { max-width: 1320px; margin: 0 auto; }
-/* The site's shared navigation (site/assets/site.css draws the same bar on the hand-written pages). */
-.sitenav { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; padding-block: 12px 4px;
-  border-bottom: 1px solid var(--line); font-size: .92rem; }
-.sitenav a { color: var(--muted); text-decoration: none; font-weight: 600; padding-block: 4px; }
-.sitenav a:hover { color: var(--ink); text-decoration: underline; }
-.sitenav a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
-.sitenav .sitenav-home { color: var(--accent); font-family: var(--f-display); font-weight: 400; font-size: 1.35rem; margin-right: auto; }
 header.top { padding-block: 22px 8px; display: grid; gap: 6px; }
 h1 { margin: 0; font-family: var(--f-display); font-size: 2.1rem; letter-spacing: -0.01em; font-weight: 400; color: var(--accent); text-wrap: balance; }
 h1 .sub { font-family: var(--f-display); }
@@ -307,6 +300,7 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: .86rem; }
 
 </style>
+<link rel="stylesheet" href="assets/lda.css">
 </head>
 <body>
 <svg class="patdefs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -324,17 +318,9 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
       <rect width="8" height="8" style="fill: var(--tr-none-bg)"/></pattern>
   </defs>
 </svg>
+<!--LDA_BAR-->
 <div class="wrap">
-<nav class="sitenav" aria-label="LearnerSim site">
-  <a class="sitenav-home" href="index.html">LearnerSim</a>
-  <a href="how-it-works.html">How it works</a>
-  <a href="theory.html">Theory of learning</a>
-  <a href="progress.html">Progress</a>
-  <a href="methods.html">Methods and results</a>
-  <a href="glossary.html">Glossary</a>
-  <a href="explorer.html" aria-current="page">Model explorer</a>
-  <a href="take-part.html">Take part</a>
-</nav>
+<!--LDA_MENU-->
 <header class="top">
   <h1>LearnerSim <span class="sub">model explorer</span></h1>
   <p class="lede">The simulator's process models, the targets it is tested against and the sources behind them, read from the
@@ -1150,5 +1136,6 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   route();
 })();
 </script>
+<!--LDA_FOOT-->
 </body>
 </html>
