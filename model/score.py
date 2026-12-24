@@ -1299,6 +1299,7 @@ def apply_target_registry(spec, reg=None):
       choose a constant is never evidence for it;
     - a counted test on a provisional row (targets.yaml mapping incomplete) or a diagnostic one is REPORTED, NOT COUNTED:
       it moves to the report-only keys and cannot pass or fail the verdict;
+    - a counted test on a row that repeats a held-out test (target_registry.REPEAT_FIELD) is REPORTED, NOT COUNTED;
     - live patterns whose deciding rows are all provisional are named (their harm still vetoes: loosening the harm
       rule, is not this decision's to make)."""
     import dataclasses
@@ -1318,7 +1319,9 @@ def apply_target_registry(spec, reg=None):
     keep, moved, cf = {}, {}, {}  # the null, counts; fit bands and report-only keys are reported with their counterfactual
     for n, t in spec.counted.items():
         e = ents[t.key]
-        if e.get("role") == "diagnostic":
+        if e.get(TR.REPEAT_FIELD):
+            moved[n] = {"key": t.key, "why": TR.REPEAT_MARK}
+        elif e.get("role") == "diagnostic":
             moved[n] = {"key": t.key, "why": "diagnostic: " + e.get("role_basis", "")}
         elif t.key in prov:
             moved[n] = {"key": t.key, "why": "provisional mapping: " + ", ".join(TR.missing(e))}

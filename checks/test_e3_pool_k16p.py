@@ -299,13 +299,13 @@ def test_resolve():
     E.set_forgetting(None)
     m = E.calibrate(ob, ic, mc, K, log=Q, gap_term="step+dose", refit_passes=1)
     assert "loadings" not in m.meta and m.meta["item_pool"]["rule"] == "eb"
-    assert "calibrate_defaults" not in m.meta and "nest" not in m.meta     # NEST is off by default (D0089), so no note
+    assert "calibrate_defaults" not in m.meta and "nest" not in m.meta     # NEST is off by default (D0090), so no note
     GS.set_grading_lik("binary")
     try:
         if GS.GRADE_LIK != "off":
             m = E.calibrate(ob, ic, mc, K, log=Q)
             assert "item_pool" not in m.meta and "loadings" not in m.meta and len(m.meta["calibrate_defaults"]) == 1
-            assert m.meta["calibrate_defaults"][0].startswith("item_pool off") and "nest" not in m.meta   # NEST is off: D0089
+            assert m.meta["calibrate_defaults"][0].startswith("item_pool off") and "nest" not in m.meta   # NEST is off: D0090
             try:
                 E.calibrate(ob, ic, mc, K, log=Q, item_pool=("eb", 1), loadings_tau=None)
             except ValueError:

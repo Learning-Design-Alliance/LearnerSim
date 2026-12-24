@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Write the open issue list from the model's own registries, so the list stays in step with the model.
+"""Write the work tables from the model's own registries, so they stay in step with the model.
 
-Nothing here is kept by hand. Each issue is read off a registry the model already keeps, and the list is rewritten
+Nothing here is kept by hand. Each row is read off a registry the model already keeps, and the tables are rewritten
 whole on every run:
 
-  kind                 read from                                         an issue for every ...
+  kind                 read from                                         a row for every ...
   mechanism-rung       model/mechanisms.yaml, certainty.rung             mechanism below C6: its next rung, what blocks
                                                                          it (rung_blockers) and the next step it names
   unsourced-constant   model/constants.yaml                              constant flagged `unsourced` whose role is not
                                                                          structural (judgement, fitted or sourced)
   target-estimand      model/targets*.yaml (target_registry.ladder)      target short of T1: the estimand fields it has
-                                                                         not established
+                                                                         not established and nobody has settled:
+                                                                         a field recorded as not reported in a source
+                                                                         read in full is done (`settled`), and a
+                                                                         held-out row's fields are kept privately
   target-fingerprint   model/targets*.yaml, discriminating               target no ablation singles out (discriminating
                                                                          is not `yes`): no mechanism's fingerprint
   target-age           model/targets*.yaml, age_status                   target whose source is not on-age (PART, OFF
@@ -23,17 +26,18 @@ whole on every run:
                                                                          to run (the evidence already recorded for that
                                                                          rival is shown; read it before designing)
 
-The output is a file, never a GitHub issue: the maintainers decide when the list is opened as issues. Each issue has
-a stable id (`<kind>/<entry>`), so a later run that opens them can match an open issue to its entry and close it when
-the entry leaves the list.
+The output is a file, never a GitHub issue. A row becomes an issue only when contributing/backlog.yaml names it
+(tools/backlog.py), which it does for the few that matter most; a constant that moves nothing does not need one. Each row
+has a stable id (`<kind>/<entry>`), and shows its issue number where it has one. A constant's row says how far the
+targets move with it (contributing/constant-effects.json, a committed screen; nothing is run here).
 
     python3 tools/issue_list.py            # write contributing/open-issues.md and contributing/open-issues.json
     python3 tools/issue_list.py --check    # exit 1 if the committed files differ from a fresh run
     python3 tools/issue_list.py --counts   # counts per kind only
 
 The maintainers' overlay, contributing/issue-pruning.yaml, is applied last (`prune`): entries held while their work is
-under way elsewhere, entries opened as one grouped issue, and work no registry produces. Without it the list is the
-registries' alone.
+under way elsewhere, what would source a constant where a search has said, and rows no registry produces. Without it the
+list is the registries' alone.
 
 Reads only; standard library and PyYAML (and model/target_registry.py for the target ladder).
 """
@@ -41,6 +45,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -51,6 +56,9 @@ MODEL = ROOT / "model"
 OUT_MD = ROOT / "contributing" / "open-issues.md"
 OUT_JSON = ROOT / "contributing" / "open-issues.json"
 PRUNING = ROOT / "contributing" / "issue-pruning.yaml"
+EFFECTS = ROOT / "contributing" / "constant-effects.json"
+BACKLOG = ROOT / "contributing" / "backlog.yaml"
+REPO_URL = "https://github.com/Learning-Design-Alliance/LearnerSim"
 sys.path.insert(0, str(MODEL))
 
 RUNGS = ("C0", "C1", "C2", "C3", "C4", "C5", "C6")
@@ -66,8 +74,7 @@ KIND_TITLE = {
     "target-age": "Confirm a target's age match",
     "rival-unscored": "Build or score a rival",
     "experiment": "Run an experiment that separates a rival",
-    "group": "Grouped work (several registry entries, one issue)",
-    "maintenance": "Maintenance and release work",
+    "maintenance": "New targets waiting for data",
 }
 
 
@@ -102,7 +109,24 @@ def mechanism_issues(M) -> list:
     return sorted(out, key=lambda i: (-(i["focus_score"] or 0), i["id"]))
 
 
+NO_COUNTERPART = "no measured counterpart"
+
+
+def source_need(c: dict, needs: dict) -> str:
+    """What would source the constant: the search's own words where one is recorded, else what its range rests on now."""
+    if c["name"] in needs:
+        return needs[c["name"]]
+    r = c.get("range") or {}
+    if NO_COUNTERPART in " ".join(str(r.get("basis") or "").split()):
+        return "Nobody measures it directly: fit it to a published result, by a rule written first"
+    return {"sourced": "A study that gives one value (its range is already sourced)",
+            "analogue": "A study in the model's own units (its range comes from a nearby measure)",
+            }.get(r.get("kind"), "Any published measure of it (its range is a judgement)")
+
+
 def constant_issues() -> list:
+    needs = (yaml.safe_load(PRUNING.read_text(encoding="utf-8")) or {}).get("needs") or {} if PRUNING.exists() else {}
+    effects = json.loads(EFFECTS.read_text(encoding="utf-8"))["constants"] if EFFECTS.exists() else {}
     C = yaml.safe_load((MODEL / "constants.yaml").read_text(encoding="utf-8"))["entries"]
     out = []
     for c in C:
@@ -118,9 +142,22 @@ def constant_issues() -> list:
             "entry": {"file": "model/constants.yaml", "id": c["name"]},
             "role": c["role"], "value": short(c.get("value"), 80), "drives": len(drives),
             "load_bearing": "load-bearing" in flags,
-            "used_as": short(c.get("quantity_used"), 200),
+            "used_as": short(c.get("quantity_used"), 200), "line": c.get("line"),
+            "targets_moved": (effects.get(c["name"]) or {}).get("moved"),
+            "largest_move": (effects.get(c["name"]) or {}).get("largest"),
+            "would_source": source_need(c, needs),
         })
-    return sorted(out, key=lambda i: (not i["load_bearing"], -i["drives"], i["id"]))
+    return sorted(out, key=lambda i: (-1 if i["targets_moved"] is None else -i["targets_moved"] - 2, i["id"]))
+
+
+NOT_REPORTED = re.compile(r"unspecified: (as \w+\W+)?(not reported in|the source states no) ")
+
+
+def settled(e: dict, field: str) -> bool:
+    """Whether an estimand field nobody has filled is done all the same: the source was read in full and the entry records
+    that it does not report the field, which is one of the two ways CONTRIBUTING.md closes it."""
+    full = str((e.get("source") or {}).get("read_level", "")).upper().startswith("FULL")
+    return full and bool(NOT_REPORTED.match(str((e.get("estimand") or {}).get(field)) + " "))
 
 
 def target_issues() -> list:
@@ -128,7 +165,8 @@ def target_issues() -> list:
     ents = T.entries(T.load())
     out = []
     for k, e in sorted(ents.items()):
-        missing = T.estimand_unstated(e)
+        held_out = "estimand" in (e.get("sealed_fields") or [])  # recorded, but not in this repository (D0068)
+        missing = [] if held_out else [f for f in T.estimand_unstated(e) if not settled(e, f)]
         base = {"entry": {"file": "model/targets.yaml (and parts)", "id": k}, "role": e.get("role"),
                 "rung": T.LADDER[T.ladder_rung(e)].split()[0] if T.ladder_rung(e) >= 0 else "none"}
         cite = short((e.get("source") or {}).get("citation"), 160)
@@ -187,27 +225,25 @@ def build_raw() -> list:
 
 
 def prune(raw: list) -> tuple[list, list]:
-    """Apply contributing/issue-pruning.yaml, the maintainers' reviewed overlay on the generated list:
+    """Apply contributing/issue-pruning.yaml, the maintainers' reviewed overlay on the generated tables:
       held     {id: reason}  entries left out while their work is under way elsewhere (they return when removed)
-      groups   [{id, title, labels, note, members}]  several entries opened as ONE issue (members left out)
-      extra    [{id, title, labels, note}]  work no registry produces (kind `maintenance`)
-    Returns the list and the overlay ids no longer in the generated list (reported, so the overlay stays current)."""
+      extra    [{id, title, labels, note}]  rows no registry produces (kind `maintenance`)
+    Returns the list and the held ids no longer in the generated list (reported, so the overlay stays current)."""
     if not PRUNING.exists():
         return raw, []
     P = yaml.safe_load(PRUNING.read_text(encoding="utf-8")) or {}
-    ids = {i["id"] for i in raw}
     held = dict(P.get("held") or {})
-    groups = list(P.get("groups") or [])
-    member = {m for g in groups for m in g.get("members", [])}
-    named = set(held) | member
-    out = [i for i in raw if i["id"] not in named]
-    for g in groups:
-        out.append({"id": g["id"], "kind": "group", "title": g["title"], "labels": list(g.get("labels", [])),
-                    "note": short(g.get("note", ""), 600), "members": list(g["members"])})
+    out = [i for i in raw if i["id"] not in held]
     for x in P.get("extra") or []:
         out.append({"id": x["id"], "kind": "maintenance", "title": x["title"], "labels": list(x.get("labels", [])),
                     "note": short(x.get("note", ""), 1200)})
-    return out, sorted(named - ids)
+    return out, sorted(set(held) - {i["id"] for i in raw})
+
+
+def issue_numbers() -> dict:
+    """The rows that also have an open GitHub issue: {row id: number}, from contributing/backlog.yaml."""
+    rows = yaml.safe_load(BACKLOG.read_text(encoding="utf-8"))["issues"] if BACKLOG.exists() else []
+    return {r["id"]: r["issue"] for r in rows if r.get("id") and r.get("issue")}
 
 
 def build() -> list:
@@ -220,24 +256,30 @@ def cell(s) -> str:
 
 def markdown(issues: list) -> str:
     kinds = list(KIND_TITLE)
+    num = issue_numbers()
     count = {k: sum(1 for i in issues if i["kind"] == k) for k in kinds}
-    L = ["# Open issues, generated from the model's registries", "",
+    L = ["# Work tables: everything the model's registries still lack", "",
+         "**Looking for somewhere to start? Read [BACKLOG.md](BACKLOG.md)**, the short list of open issues that matter "
+         "most. This file is the full list behind it. Anyone may take any row, whether or not it has an issue, or start a "
+         "study no row names (CONTRIBUTING.md). Say which row in your pull request; no issue is needed.", "",
          "Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read off a registry the model "
-         "keeps (the tool's docstring says which), so the list moves with the model. These are not GitHub issues yet: "
-         "the maintainers open them. Anyone may take any row, or start a study no row names (CONTRIBUTING.md).", "",
-         "| kind | open | issue template |", "|---|---:|---|"]
+         "keeps (the tool's docstring says which), so the tables move with the model.", "",
+         "| kind | rows | issue template |", "|---|---:|---|"]
     tmpl = {"mechanism-rung": "per rung (`rung-c*.yml`)", "unsourced-constant": "`add-source.yml`",
             "target-estimand": "`add-source.yml`", "target-fingerprint": "`rung-c4-data-test.yml`",
             "target-age": "`add-source.yml`", "rival-unscored": "`propose-rival.yml`", "experiment": "`experiment.yml`",
-            "group": "per member's kind", "maintenance": "none"}
+            "maintenance": "none"}
     L += [f"| [{KIND_TITLE[k]}](#{k}) | {count[k]} | {tmpl[k]} |" for k in kinds]
-    L += ["", f"{len(issues)} issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.", ""]
+    L += ["", f"{len(issues)} rows in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.", ""]
     cols = {
         "mechanism-rung": [("mechanism", lambda i: i["entry"]["id"]), ("rung", "rung"), ("next", "next_rung"),
                            ("focus", "focus_score"), ("what blocks it", "blockers"), ("next step", "next_step")],
-        "unsourced-constant": [("constant", lambda i: i["entry"]["id"]), ("role", "role"),
-                               ("load-bearing", lambda i: "yes" if i["load_bearing"] else ""),
-                               ("drives", "drives"), ("used as", "used_as")],
+        "unsourced-constant": [("constant", lambda i: f"`{i['entry']['id']}`"), ("value", "value"),
+                               ("line in model/world.py", "line"), ("role", "role"),
+                               ("targets moved", lambda i: "not screened" if i["targets_moved"] is None
+                                else i["targets_moved"]),
+                               ("largest move", "largest_move"), ("used as", "used_as"),
+                               ("what would source it", "would_source")],
         "target-estimand": [("target", lambda i: i["entry"]["id"]), ("role", "role"), ("ladder", "rung"),
                             ("fields not established", lambda i: ", ".join(i["missing"])), ("source", "source")],
         "target-fingerprint": [("target", lambda i: i["entry"]["id"]), ("role", "role"),
@@ -250,8 +292,7 @@ def markdown(issues: list) -> str:
         "experiment": [("mechanism / rival", lambda i: i["entry"]["id"]), ("against", "against"),
                        ("prediction to test in data", "prediction"),
                        ("evidence already recorded", "recorded_evidence")],
-        "group": [("issue", "title"), ("entries", lambda i: len(i["members"])), ("note", "note")],
-        "maintenance": [("issue", "title"), ("note", "note")],
+        "maintenance": [("target", "title"), ("note", "note")],
     }
     for k in kinds:
         L += [f"## {KIND_TITLE[k]}", "", f'<a id="{k}"></a>', ""]
@@ -259,7 +300,12 @@ def markdown(issues: list) -> str:
         if not rows:
             L += ["None open.", ""]
             continue
-        c = cols[k]
+        if k == "unsourced-constant":
+            E = json.loads(EFFECTS.read_text(encoding="utf-8"))
+            L += [f"Sorted by how many of {E['targets']} targets move by one seed standard deviation or more when the "
+                  "constant goes to either end of its range. The largest move is in the same unit. " + E["limits"]
+                  + f" (Commit {E['simulator_commit'][:7]}.)", ""]
+        c = cols[k] + [("issue", lambda i: f"[#{num[i['id']]}]({REPO_URL}/issues/{num[i['id']]})" if i["id"] in num else "")]
         L += ["| " + " | ".join(h for h, _ in c) + " |", "|" + "---|" * len(c)]
         for i in rows:
             L.append("| " + " | ".join(cell(f(i) if callable(f) else i.get(f)) for _, f in c) + " |")
@@ -274,7 +320,7 @@ def main() -> int:
     a = ap.parse_args()
     issues, stale_overlay = prune(build_raw())
     if stale_overlay:
-        print(f"note: {len(stale_overlay)} id(s) in {PRUNING.relative_to(ROOT)} are no longer in the generated list "
+        print(f"note: {len(stale_overlay)} held id(s) in {PRUNING.relative_to(ROOT)} are no longer in the generated list "
               f"(remove them): {', '.join(stale_overlay[:8])}{' ...' if len(stale_overlay) > 8 else ''}")
     if a.counts:
         for k in KIND_TITLE:

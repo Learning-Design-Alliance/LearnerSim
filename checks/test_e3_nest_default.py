@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """How calibrate sets E3's nested learner level (estimator.calibrate(nest=..., nest_select=...), E3_NEST, NEST_DEFAULT,
-NEST_OFF, E3_BEFORE_NEST, E3_WITH_NEST, claim_level, CLAIM_LEVEL). The level is off by default (D0089). nest="on" is
+NEST_OFF, E3_BEFORE_NEST, E3_WITH_NEST, claim_level, CLAIM_LEVEL). The level is off by default (D0090). nest="on" is
 D0080's default, byte for byte: NEST on for the model calibrate returns, at the variances select_nest picks on
 selection learners, else at NEST_DEFAULT, with claims that add the shared level.
 
@@ -19,7 +19,7 @@ and the claims. Tests:
              "nest_default" (NEST is set on the finished model); m.meta["nest"] is NEST_DEFAULT (source "fallback"); with
              nest_select it is pick_nest of select_nest on those learners (source "select"), and run_filter on that model
              equals run_filter(nest=those variances) on the model without it, exactly
-  ON-D0080   (Hypothesis) calibrate(nest="on") is the calibrate() before D0089 (estimator.py at the parent of the commit
+  ON-D0080   (Hypothesis) calibrate(nest="on") is the calibrate() before D0090 (estimator.py at the parent of the commit
              that added E3_NEST; HEAD while uncommitted), byte for byte, with and without nest_select; E3_WITH_NEST likewise
   OFF        run_filter(nest=NEST_OFF) on a model with NEST on is E3 on the model without NEST, byte for byte
   CORNER-ONE (Hypothesis) a model with NEST on, at sd2 0, runs the single learner level (re joint, sw2 0) exactly
@@ -97,7 +97,7 @@ def prop(name, fn, cases, fixed, n=12):
 
 def load_pre(mark, name):
     """estimator.py before the commit that added the line starting with mark (its parent; HEAD while uncommitted):
-    "NEST_DEFAULT = " for D0080, "E3_NEST = " for D0089."""
+    "NEST_DEFAULT = " for D0080, "E3_NEST = " for D0090."""
     add = subprocess.check_output(["git", "log", "-S", mark, "--format=%H", "--", "model/estimator.py"],
                                   cwd=ROOT, text=True).split()
     ref = f"{add[-1]}~1" if add else "HEAD"
@@ -178,7 +178,7 @@ def main() -> int:
         return "nest" not in md.meta and "nest" not in E.run_filter(E.Att(ob), md), "the default model has NEST"
     prop("DEFAULT", default, [(False, True)], [(s, u) for s in (1, 2) for u in (False, True)], n=6)
 
-    # ON-D0080: nest="on" is the default before D0089
+    # ON-D0080: nest="on" is the default before D0090
     def on_d0080(seed, use_sel):
         ob, ic, mc, K = cal_world(seed)
         for Mod in (E, PRE89):

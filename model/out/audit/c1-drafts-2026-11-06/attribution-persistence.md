@@ -18,7 +18,7 @@ and S4 is written against that.
 
 Written from K4 (read in full), K50 §3 and its pattern table, I2 §2 and §4, the code that states the form
 (`world.py` docstring v6b, l.246-257; `attribute` l.2425-2448; `quit_chance` l.2460-2470; the per-day practice
-loop l.1940-1960; `effort` l.1532-1543; constants l.570-574), DATASETS.md and data/ATLAS.md. Target
+loop l.1940-1960; `effort` l.1532-1543; constants l.570-574), DATASETS.md and the maintainer's dataset index. Target
 definitions were read from `targets.yaml` (band, source, estimand, harness text), without the grading clauses.
 **No model output for this mechanism was opened**: no file under `out/` holding results, no trace, STATUS table,
 score file or ablation log.

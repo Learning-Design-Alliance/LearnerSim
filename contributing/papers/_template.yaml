@@ -1,0 +1,16 @@
+# Copy this file to contributing/papers/<first-author>-<year>.yaml and fill it in. Your own words, please: no PDF, no
+# copied table, no abstract. README.md in this folder says what may and may not be added.
+reference: ""        # Rivera, A., & Osei, B. (2021). Title of the paper. Journal, 12(3), 45-67.
+doi: ""              # 10.1234/abcd   (or null, with no_doi_reason below)
+no_doi_reason: null  # only when doi is null, for example "a school district report; it has no DOI"
+free_copy: null      # a legal free copy, if you know one: https://...
+read: ""             # full text | the parts I cite | abstract only | someone else's summary
+added_by: ""         # your GitHub name, or "anonymous"
+findings:            # one entry per result, 12 at most. Repeat the block for more.
+- says: ""           # what was found, in your own words, one or two sentences
+  number: ""         # as printed: "d = 0.42 [0.21, 0.63]". Write "none printed" if there is none.
+  where: ""          # Table 3   or   page 212   or   Figure 2
+  who: ""            # who took part, how many, their ages, the country: "184 pupils aged 9-10, Spain"
+  how: ""            # how it was measured and compared: "math test a week later; classes assigned by lottery"
+  quote: null        # only if the exact words matter, 40 words at most
+bears_on: ""         # what in the model it speaks to, in plain words. "Not sure" is fine.

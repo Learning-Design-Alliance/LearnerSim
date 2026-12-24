@@ -1,5 +1,5 @@
 name: Report or read a finding
-description: A published or contributed result that should change a mechanism, a band or a piece of advice, or a study you replicated or challenged.
+description: A published or contributed result that should change a mechanism or a band, or a study you replicated or challenged.
 title: "Finding: <short statement>"
 labels: ["kind:finding"]
 body:
@@ -13,7 +13,7 @@ body:
     id: kind
     attributes:
       label: What you propose
-      options: [a mechanism explanation, a change of form (see the rival template), a band or target change (needs a band review), an advice line, a replication or a challenge of a committed study]
+      options: [a mechanism explanation, a change of form (see the rival template), a band or target change (needs a band review), a replication or a challenge of a committed study]
     validations: {required: true}
   - type: textarea
     id: test

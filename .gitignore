@@ -4,6 +4,7 @@ __pycache__/
 model/out/patterns-*.json
 model/out/audit/iafm-floor*.json
 checks/out/
+model/ontology/out/
 # generated in CI and locally by model/subsystems.py --export (2 MB; over the namecheck size limit)
 model/out/ledger/subsystems.json
 

@@ -1,0 +1,85 @@
+--- a/model/world.py
++++ b/model/world.py
+@@ -388,6 +388,7 @@
+ #   recalled success on the component makes it durable (retrieval vs storage strength).
+ # R30_RET_HALF > 0: a recalled success multiplies the component half-life by 1 + R30_RET_HALF (1 - p) on any day.
+ R30_FLOOR_GAIN, R30_LAB_DAYS, R30_RET_HALF = 0, 0.0, 0.0
++CLT_FADE_DAYS, CLT_STUDY = 0.0, 1.0  # the clone lab's test edit (lab/clone_test_edits.py); off at these values
+ # Known-answer candidates (diag/known_answers.py; 0 / False = off = HEAD behaviour):
+ # R30_KAPPA: with R30_LAB_DAYS > 0, the share of restudy's component gain that is durable; the rest is labile.
+ # R18_FB: attempt() passes feedback=True to update_stability (a failed retrieval followed by the answer is
+@@ -2274,6 +2275,10 @@
+             kept = w.r30_lab * np.exp(-(cal - w.decay_cal) / R30_LAB_DAYS)
+             w.theta = w.theta - (w.r30_lab - kept)
+             w.r30_lab = kept
++        if CLT_FADE_DAYS > 0 and getattr(w, "clt_fade", None) is not None:
++            kept = w.clt_fade * np.exp(-(cal - w.decay_cal) / CLT_FADE_DAYS)
++            w.theta = w.theta - (w.clt_fade - kept)
++            w.clt_fade = kept
+         factor = (1 + t_prev / w.half) / (1 + t_now / w.half)
+         if R30_FLOOR_GAIN:
+             floor = w.theta0 + FLOOR_FRAC * np.maximum(w.peak - w.theta0, 0)
+@@ -3077,6 +3082,9 @@
+                     w.half[ia, ka] = np.minimum(HALF_MAX, w.half[ia, ka] * (1 + R30_RET_HALF * (1 - pr)))
+                 if R30_LAB_DAYS > 0 and getattr(w, "r30_lab", None) is not None:
+                     w.r30_lab[ia, ka] = 0.0
++            if CLT_FADE_DAYS > 0 and getattr(w, "clt_fade", None) is not None:
++                rec = via_recall[is_short][r]
++                w.clt_fade[ir[rec], kr[rec]] = 0.0
+             w.day_tried[ir, kr] = True
+             w.day_succ[ir[yr], kr[yr]] = True
+             w.last_prac[ir, kr] = cal
+@@ -4064,7 +4072,13 @@
+     gain = _part(RESTUDY_LEARN, FAIL_LEARN) * G_PRACTICE * ROLE_GAIN_FAIL * rate(w, idx) * np.maximum(0, 1 - w.theta[idx, k] / L[idx, k])
+     if scale is not None:
+         gain = gain * scale
++    if CLT_STUDY != 1:
++        gain = gain * CLT_STUDY
+     w.theta[idx, k] += gain
++    if CLT_FADE_DAYS > 0:
++        if getattr(w, "clt_fade", None) is None:
++            w.clt_fade = np.zeros_like(w.theta)
++        w.clt_fade[idx, k] += gain
+     if R30_LAB_DAYS > 0:
+         if getattr(w, "r30_lab", None) is None:
+             w.r30_lab = np.zeros_like(w.theta)
+--- a/model/evaluator/evaluate.py
++++ b/model/evaluator/evaluate.py
+@@ -73,6 +73,7 @@
+ # every item of the target components for the op only: integrated 0, split 2 (the world's top level: presentation,
+ # visual search), split-1 1 (dial). Judgement in the mapping; ops without the key (every design before row 196) are HEAD.
+ PRESENTATION_EXT = {"integrated": 0, "split": 2, "split-1": 1}
++CLT_NO_QUIT = False  # the clone lab's test edit: no quitting inside the design's blocks (off)
+ OUTPUT_KEYS = ("immediate", "delayed_7", "delayed_30", "practice_accuracy", "time_on_task_min", "completion",
+                "disengaged_share", "misconception_errors", "self_concept_change", "belonging_change", "curriculum_attempts")
+ 
+@@ -286,7 +287,7 @@
+             acc["design_logged"][idx] += 1
+             used_s[idx] += rt
+             failed = idx[~y]
+-            if len(failed) and not R30_NO_QUIT:  # row 30 candidate E1 skips the quit rule
++            if len(failed) and not R30_NO_QUIT and not CLT_NO_QUIT:  # row 30 candidate E1 skips the quit rule
+                 q = failed[b.rng.random(len(failed)) < (
+                     W.quit_chance(b, failed, W.MATHS, slot=gslot[0] - 1) if getattr(W, "QUIT_CURVE", 0)
+                     else W.quit_chance(b, failed, W.MATHS))]  # row 12: the session slot is the sitting position
+--- a/model/evaluator/workarounds.py
++++ b/model/evaluator/workarounds.py
+@@ -74,6 +74,9 @@
+ R30_CHECK_MEM = False  # row 30 candidate S1 (off = HEAD)
+ 
+ 
++CLT_CHECK = False  # the clone lab's test edit (off)
++
++
+ def test_score_items(W, w, d, comps, n_items=40, form=9101, fmt="cr", options=4, offset=0.0, select=True, raw=False):
+     """A fixed-form check whose items are the components' own items, at the world's difficulties (+ offset)."""
+     pool = np.asarray(comps)
+@@ -84,6 +87,8 @@
+     k = np.broadcast_to(k1, (n, n_items))
+     delta = np.broadcast_to(w.delta_item[item] + offset, (n, n_items))
+     a_it = np.broadcast_to(w.item_a[item], (n, n_items)) if W.OBS_2PL else None
++    if CLT_CHECK:  # the clone lab's test edit: every check item half a logit harder
++        delta = delta + 0.5
+     if R30_CHECK_MEM:  # row 30 candidate S1: the check reads item memory as attempt() does (eta + mem)
+         cal = W.calendar(w.day)
+         lag = W.item_lag(w, slice(None), item, cal)  # row 401: the world's accessors

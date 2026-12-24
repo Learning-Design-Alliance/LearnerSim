@@ -734,6 +734,27 @@ FAT_SD_BY_SUBJECT = ()
 # items); the TIMSS 2019 maths slope SD first set against that limit is withdrawn. Off, or on with every entry 0: byte-identical.
 POS_DRIFT = 0
 POS_DRIFT_SD_BY_SUBJECT, POS_DRIFT_RHO = (), 0.0
+# BLOCK_SLOPE (switch, default 0 = off; candidate beside POS_DRIFT and FATIGUE): some learners do better towards the end of a
+# block of test questions and others worse, and the change starts again at the next block (POS_DRIFT runs over the whole
+# test). A learner's slope is BLOCK_SLOPE_SD z logits a block, z standard normal, one per learner, subject and test day, the
+# same in every block. It moves the logit by slope x (place in the block - the block's middle) / BLOCK_ITEMS, so each block's
+# mean logit is unchanged, a shorter last block's too. BLOCK_ITEMS: questions in a block; 0: the whole test is one block.
+# No published study gives the spread of a slope that starts again, so BLOCK_SLOPE_SD is 0 and no size is recommended. That
+# a learner's slope is drawn afresh each day, and apart in each subject, is an assumption. BLOCK_ITEMS 12: TIMSS 2019's Grade 4
+# blocks hold about 10 to 14. Draws come from their own stream. Off, or on at spread 0: byte-identical
+# (checks/test_block_terms.py).
+BLOCK_SLOPE = 0
+BLOCK_SLOPE_SD, BLOCK_ITEMS = 0.0, 12
+# STEM_DEP (switch, default 0 = off; candidate): a test's questions that share a passage or stem are alike beyond ability. The
+# caller names them, test_score(stems=...). Every learner has one normal effect per shared stem, of variance STEM_VAR (logits
+# squared), added to the logit of each question on it and not scaled by the question's discrimination. A question that shares
+# its stem with no other has none. The effect returns when the same form is given again. STEM_VAR_BY_SUBJECT (default (): every
+# subject uses STEM_VAR), indexed by domain, sets it per subject; a subject past its end uses STEM_VAR. STEM_VAR .5 is a
+# judgement inside [.2, 1.2], the averages of published tests in maths (age 15) and science (Grades 5 and 8, age 15); single
+# stems run from 0 to 5.1 (model/reviews/2026-12-23-range-review-block-terms.md). Draws come from their own streams.
+# Off, on at variance 0, or on with no stems named: byte-identical (checks/test_block_terms.py).
+STEM_DEP = 0
+STEM_VAR, STEM_VAR_BY_SUBJECT = 0.5, ()
 # ANX_DEMAND (switch, default 0 = off; the SEL anxiety x item-demand candidate: findings.yaml F-pisa-affect, rescored, and
 # its conditional-form follow-up). NOT FITTED, NO BAND, off by default and byte-identical off
 # (checks/test_anx_demand_identity.py; its invariants as property tests in checks/test_anx_demand.py). On, every learner
@@ -1265,7 +1286,12 @@ G9_EV_S = 15.0  # seconds of psychological time per event (judgement); read by _
 # G9_GFIX (D0060; on in the release base, D0063): the component decay above multiplies theta, which holds G x ret, while the
 # level's own loss already lowers ret, so the labile part decays twice (g9_memory.py's 'small double count'; on the
 # release base G x ret reached .59 against a theta gain of .26 by day 180). 1: the decay also multiplies G by the factor
-# it applies to theta, so theta - G x ret (the durable part) and G x ret stay consistent. No draws.
+# it applies to theta, so the labile part is lost once. The two parts stay in step only while G x ret is at most theta -
+# floor: theta loses (1 - factor) x (theta - floor) and G x ret loses (1 - factor) x G x ret, so past that point the
+# durable part, theta - G x ret, rises while the learner is idle (theta itself never does). No draws.
+# Two rivals to 1, off (D0089): 2 LOSS, a step takes no more from G x ret than theta loses, so the durable part never
+# rises by the component decay, and 2 equals 1 wherever G x ret is at most theta - floor; 3 PROP, G keeps the share of
+# the gain over theta0 that theta keeps, so the labile and durable gains fall in proportion.
 G9_GFIX = 1  # release base (D0063); 0 = the double count, as from D0005 to D0063
 # G9 5, M1 multiplicative stability (D0062; the release form since D0063; F1 is G9 1): m, the stability gain of a success at
 # R = e^-1 (judgement, from B2's closed form), and S1, the stability in days set by the first success (FITTED to
@@ -1679,6 +1705,15 @@ class World:
         if ABL_GROWTH_COUP:  # growth coupling off (ablation): M is kept for lesson anchors
             return self.k_tilde.copy()
         return self.k_tilde + self.theta @ self.M.T
+
+    def below_limit(self, i, k, x):
+        """Whether every x is certainly at or below limit()[i, k], read from those cells alone (the whole matrix is a
+        product over every learner and component). The two sums round differently, by less than 1e-13 of the sum of their
+        absolute terms; 1e-9 of it is taken off here, so True is certain and False means only "read limit()"."""
+        if ABL_GROWTH_COUP:
+            return False
+        own, links = self.k_tilde[i, k], self.theta[i] * self.M[k]
+        return bool(np.all(x <= own + links.sum(1) - 1e-9 * (np.abs(own) + np.abs(links).sum(1))))
 
     def capacity(self):
         if COND_LEVEL or CARRY_KAPPA:  # D0036
@@ -2749,13 +2784,25 @@ def decay_to(w: World, cal: int):
             floor = np.maximum(floor, _g9_dl_floor(w))  # G9_DL: the component decay stops at the permanent level too
         above = used & (w.theta > floor)
         if G9 and G9_GFIX and getattr(w, 'g9_G', None) is not None:
-            w.g9_G = np.where(above, w.g9_G * factor, w.g9_G)  # G9_GFIX: the labile part decays once (D0060)
+            w.g9_G = np.where(above, w.g9_G * (factor if G9_GFIX == 1 else _gfix_kept(w, factor, floor)), w.g9_G)  # D0060
         w.theta = np.where(above, floor + (w.theta - floor) * factor, w.theta)
     hf = FAM_HALF_X * w.half
     factor_f = (1 + t_prev / hf) / (1 + t_now / hf)
     floor_f = min(FLOOR_FRAC * ROLE_FLOOR_FAM, 1.0) * w.fam_peak
     w.fam = np.where(used & (w.fam > floor_f), floor_f + (w.fam - floor_f) * factor_f, w.fam)
     w.decay_cal = cal
+
+
+def _gfix_kept(w: World, factor, floor):
+    """The share of G a component-decay step keeps under G9_GFIX 2 (LOSS) and 3 (PROP), before theta moves; read only where
+    theta is above the floor. With lab = G x ret and ex = theta - floor, theta loses (1 - factor) x ex."""
+    if G9_GFIX == 3:
+        top = np.maximum(w.theta - w.theta0, 1e-12)
+        return np.clip((floor + (w.theta - floor) * factor - w.theta0) / top, 0.0, 1.0)
+    if G9_GFIX != 2:
+        raise NotImplementedError(f"G9_GFIX {G9_GFIX}: 0, 1, 2 and 3 are built")
+    lab, ex = w.g9_G * w.g9_ret, w.theta - floor
+    return np.where(lab <= ex, factor, 1 - (1 - factor) * np.maximum(ex, 0.0) / np.maximum(lab, 1e-12))
 
 
 def _no_decay(w: World, cal: int):
@@ -4754,6 +4801,69 @@ def pos_drift_eta(w: World, d: int, n_items: int) -> np.ndarray:
     return -pos_drift(w, d)[:, None] * ((pos - pos.mean()) / 10.0)[None, :]
 
 
+def block_place(n_items: int, block: int) -> np.ndarray:
+    """BLOCK_SLOPE: each question's place from the middle of its block, in blocks (within -1/2 to 1/2). Every block sums to
+    0, a shorter last one too. block 0: the whole test is one block."""
+    if n_items < 1 or block < 0 or block != int(block):
+        raise ValueError(f"n_items {n_items} must be positive and BLOCK_ITEMS {block} a whole number, 0 or more")
+    size = int(block) or n_items
+    pos = np.arange(n_items)
+    start = pos - pos % size
+    last = np.minimum(start + size, n_items) - 1
+    return (pos - (start + last) / 2.0) / size  # halves of whole numbers: each block's sum is exact before the division
+
+
+def block_slope(w: World, d: int, day: int) -> np.ndarray:
+    """BLOCK_SLOPE: each learner's slope, logits a block, on tests of subject d on a calendar day (draws from no stream of w)."""
+    if not (np.isfinite(BLOCK_SLOPE_SD) and BLOCK_SLOPE_SD >= 0):
+        raise ValueError(f"BLOCK_SLOPE_SD {BLOCK_SLOPE_SD} must be a number, 0 or more")
+    return BLOCK_SLOPE_SD * np.random.default_rng([int(w.seed), 7970, int(day), int(d)]).standard_normal(N_LEARNERS)
+
+
+def block_slope_eta(w: World, d: int, n_items: int, day: int | None = None) -> np.ndarray:
+    """BLOCK_SLOPE: the (N_LEARNERS, n_items) term added to the response logit. day None: the world's calendar day."""
+    return block_slope(w, d, calendar(w.day) if day is None else day)[:, None] * block_place(n_items, BLOCK_ITEMS)[None, :]
+
+
+def stem_columns(stems, n_items: int) -> np.ndarray:
+    """STEM_DEP: for each question, which shared stem it is on (0, 1, ... in order of first appearance), or -1 where it
+    shares its stem with no other. stems: one label a question; None or a negative number: no stem."""
+    lab = list(stems)
+    if len(lab) != n_items:
+        raise ValueError(f"{len(lab)} stem labels for {n_items} questions")
+    lab = [None if x is None or (not isinstance(x, str) and x < 0) else x for x in lab]
+    shared = [x for x in dict.fromkeys(lab) if x is not None and lab.count(x) > 1]
+    return np.array([shared.index(x) if x in shared else -1 for x in lab], int)
+
+
+def stem_var(d: int) -> float:
+    """STEM_DEP: the variance of a shared stem's effect in subject d."""
+    v = STEM_VAR_BY_SUBJECT[d] if d < len(STEM_VAR_BY_SUBJECT) else STEM_VAR
+    if not (np.isfinite(v) and v >= 0):
+        raise ValueError(f"a stem variance of {v} must be a number, 0 or more")
+    return v
+
+
+def stem_eta(w: World, d: int, stems, n_items: int, form: int | None = None) -> np.ndarray:
+    """STEM_DEP: the (N_LEARNERS, n_items) term added to the response logit. A form's effects depend on the seed, form and
+    subject alone, so they return with the form; fresh questions draw theirs from a stream of their own."""
+    col = stem_columns(stems, n_items)
+    out = np.zeros((N_LEARNERS, n_items))
+    v = stem_var(d)
+    if not v or col.max(initial=-1) < 0:
+        return out
+    if form is not None:
+        g = np.random.default_rng([int(w.seed), 7971, int(form), int(d)])
+    else:
+        if getattr(w, "stem_rng", None) is None:
+            w.stem_rng = np.random.default_rng([int(w.seed), 7972])
+        g = w.stem_rng
+    z = np.sqrt(v) * g.standard_normal((N_LEARNERS, col.max() + 1))
+    on = col >= 0
+    out[:, on] = z[:, col[on]]
+    return out
+
+
 def fatigue_position(n_items: int) -> np.ndarray:
     """FATIGUE: the fatigue position of each item. Without a break it is the item's position; with parts of FAT_BREAK
     items the count restarts at each part from 1 - FAT_RECOVER of the fatigue built before it."""
@@ -4785,7 +4895,7 @@ def low_stakes_effort(w: World) -> np.ndarray:
 def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, form: int | None = None,
                fmt: str = "cr", dist: float = 0.0, comps=None, select: bool = True, raw: bool = False, options: int = 4,
                item_table: bool = False, offset: float = 0.0, occ_cal: int | None = None, stakes: str | None = None,
-               counts: bool = True):
+               counts: bool = True, stems=None):
     """A test of fresh items on the components taught so far (or comps); no learning, no memory. With form
     set, every learner gets the same items, and the same form can be given twice. fmt 'mc' or 'cr'; dist:
     distance from the taught context; select: items do not announce their component (v6a); options: on 'mc'.
@@ -4793,7 +4903,8 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     table; offset: added to every item's difficulty (fix-queue row 9). occ_cal: the sitting's calendar day for the
     occasion draw (None: calendar(w.day)); D0022: a sitting before the day's events on another day than w.day's.
     stakes: "homework", "quiz" or "exam" lets learners copy on it where COPY is on; None: nobody can.
-    counts: False for a test the learners know does not count; they try less on it where LOW_STAKES is on."""
+    counts: False for a test the learners know does not count; they try less on it where LOW_STAKES is on.
+    stems: one label a question; questions with the same label share a passage or stem, which counts where STEM_DEP is on."""
     q_hi = min(PER_DOMAIN - 1, w.day // DAYS_PER_COMP) if upto is None else upto
     pool = np.arange(comp(d, 0), comp(d, q_hi) + 1) if comps is None else np.asarray(comps)
     n = N_LEARNERS
@@ -4852,6 +4963,10 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     eta = core + ZETA * tau + noise
     if POS_DRIFT and any(POS_DRIFT_SD_BY_SUBJECT):  # draw-free: own stream keyed on the seed
         eta = eta + pos_drift_eta(w, d, n_items)
+    if BLOCK_SLOPE and BLOCK_SLOPE_SD:  # own stream
+        eta = eta + block_slope_eta(w, d, n_items, occ_cal)
+    if STEM_DEP and stems is not None:  # own streams
+        eta = eta + stem_eta(w, d, stems, n_items, form)
     if IL_D2:
         eta = eta + d2_eta_grid(w, k)
     if OCC_SD:  # the sitting's occasion state: own stream per learner, day and domain
@@ -5235,8 +5350,10 @@ def _g9_set_ret(w: World, i, k, new):
     d = w.g9_G[i, k] * (new - w.g9_ret[i, k])
     th = w.theta[i, k]
     lo = w.theta0[i, k] if not G9_DL else np.maximum(w.theta0[i, k], _g9_dl_floor(w, i, k))
-    w.theta[i, k] = np.where(d >= 0, np.minimum(th + d, np.maximum(w.limit()[i, k], th)),
-                             np.maximum(th + d, np.minimum(th, lo)))
+    up, rise = th + d, d > 0
+    if rise.any() and not w.below_limit(i[rise], k[rise], up[rise]):  # else the cap changes nothing
+        up = np.minimum(up, np.maximum(w.limit()[i, k], th))
+    w.theta[i, k] = np.where(d >= 0, up, np.maximum(th + d, np.minimum(th, lo)))
     w.g9_ret[i, k] = new
 
 

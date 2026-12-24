@@ -1,6 +1,6 @@
 # D0080 E3's nested learner level by default, and the shared-level claim rule
 
-**The default is replaced by [D0089](D0089-e3-nest-default-off.md): the level is off by default. The claim rule stands for a
+**The default is replaced by [D0090](D0090-e3-fading-read-and-level.md): the level is off by default. The claim rule stands for a
 model that has the level.**
 
 Recorded 20 Dec 2026. Made and merged by an agent, under the programme's rule for an agent's own pull request and the

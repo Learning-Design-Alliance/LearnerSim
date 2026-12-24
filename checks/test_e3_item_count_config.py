@@ -5,7 +5,9 @@ names, and it changes no default.
     python3 checks/test_e3_item_count_config.py       # exit 1 if any test fails
 
   NAMED     calibrate(**e3_item_count(I)) is calibrate with each setting written out, bit for bit: EB pooling, no K16,
-            NEST on at NEST_DEFAULT, practice on the questions with a half-life of 2 days
+            NEST on at NEST_DEFAULT, no fading read (fading None, decay_read False, no gap term), practice on the
+            questions with a half-life of 2 days
+  PINNED    a changed default of nest, fading, item_pool or loadings_tau does not move it: it names each one
   DEFAULTS  calibrate with nothing asked for has none of it: no practice nodes, no half-life, no nested level
   READ      the docstring's two lines run; the count is practice_count's at 2 days; answers without the count, or with one
             that never fades, are refused
@@ -44,11 +46,22 @@ def test_named(seed):
     w = world(seed)
     I = w[4]
     m = cal(w, **E.e3_item_count(I))
-    by_hand = cal(w, item_pool=("eb", 1), loadings_tau=None, nest="on", practice=np.arange(I), practice_half_life=2.0)
+    by_hand = cal(w, item_pool=("eb", 1), loadings_tau=None, nest="on", fading=None, decay_read=False,
+                  gap_term=None, practice=np.arange(I), practice_half_life=2.0)
     same(m, by_hand)
     assert m.meta.keys() == by_hand.meta.keys()
     assert m.meta["nest"] == E.NEST_DEFAULT and m.meta["practice_half_life"] == 2.0
     assert np.array_equal(m.meta["practice"], np.arange(I)[:, None])
+
+
+def test_pinned():
+    kw = E.e3_item_count(5)
+    assert (kw["item_pool"], kw["loadings_tau"], kw["nest"]) == (("eb", 1), None, "on")
+    assert kw["fading"] is None and kw["decay_read"] is False and kw["gap_term"] is None
+    defaults = {k for k, v in inspect.signature(E.calibrate).parameters.items() if v.default == "default"}
+    assert defaults <= kw.keys(), f"settings left to a default: {sorted(defaults - kw.keys())}"
+    m = cal(world(11), **E.e3_item_count(world(11)[4]))
+    assert "calibrate_defaults" not in m.meta and "fade_rate" not in m.meta and not m.meta["decay_read"]
 
 
 def test_defaults():
@@ -86,7 +99,7 @@ def test_fresh():
     assert b["nest"] == E.E3_WITH_NEST["nest"] == "on" and np.array_equal(b["practice"], np.arange(5))
 
 
-TESTS = [test_named, test_defaults, test_read, test_select, test_fresh]
+TESTS = [test_named, test_pinned, test_defaults, test_read, test_select, test_fresh]
 
 if __name__ == "__main__":
     fails = 0

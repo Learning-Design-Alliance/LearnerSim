@@ -624,7 +624,7 @@ entries:
   name: Fresh learning fades only once
   text: >-
     When on, the fresh part of a skill is not faded twice, once quickly and once slowly. Off brings back an
-    earlier error.
+    earlier error. Two other settings share a slow loss between the fresh and the lasting part in another way.
   code: decay_to
 - id: G9_M1_FB
   kind: constant
@@ -2132,6 +2132,30 @@ entries:
     When on, questions differ in how well they separate stronger from weaker learners, and multiple choice has
     its own guessing rate. When off, all questions separate learners equally well.
   code: obs_item_sd
+- id: STEM_DEP
+  kind: switch
+  part: answer
+  name: Questions that share a passage
+  text: >-
+    When on, a learner's answers to test questions about the same passage or picture are more alike than their
+    level alone explains.
+  code: test_score
+- id: STEM_VAR
+  kind: constant
+  part: answer
+  name: How alike shared-passage answers are
+  text: >-
+    How strongly a learner's answers to questions about the same passage or picture go together. Higher means more
+    alike. It counts only when shared passages count.
+  code: stem_var
+- id: STEM_VAR_BY_SUBJECT
+  kind: constant
+  part: answer
+  name: Shared passages, subject by subject
+  text: >-
+    How strongly answers about the same passage or picture go together, for each subject. Higher means more alike.
+    It counts only when shared passages count.
+  code: stem_var
 - id: OBS_ABILITY_SD
   kind: constant
   part: answer
@@ -3097,6 +3121,30 @@ entries:
   text: >-
     The label for a learner's wish not to do worse than others. A label has no higher or lower.
   code: effort
+- id: BLOCK_ITEMS
+  kind: constant
+  part: effort
+  name: Questions in a test section
+  text: >-
+    How many questions a test section holds before warming up or fading starts again. It counts only when learners
+    warm up or fade within sections.
+  code: block_slope_eta
+- id: BLOCK_SLOPE
+  kind: switch
+  part: effort
+  name: Fading within a test section
+  text: >-
+    When on, some learners get better through a section of a test and others worse, and this starts again with
+    each new section.
+  code: test_score
+- id: BLOCK_SLOPE_SD
+  kind: constant
+  part: effort
+  name: Size of fading within sections
+  text: >-
+    How much learners differ in whether they get better or worse through a section of a test. Higher means bigger
+    differences. It counts only when learners warm up or fade within sections.
+  code: block_slope
 - id: POS_DRIFT
   kind: switch
   part: effort
@@ -5245,10 +5293,10 @@ entries:
 - id: P7_item_ratio
   kind: target
   part: items
-  name: Repeat advantage fades in days
+  name: Repeat advantage after three days
   text: >-
-    Having just seen a question makes it easier when it comes back, but most of that advantage is gone within
-    three days.
+    How large the advantage of having seen a question before is after three days, as a share of what it is
+    within a day.
 - id: P9_testing
   kind: target
   part: items
@@ -5260,8 +5308,8 @@ entries:
   part: items
   name: Same question within a week
   text: >-
-    When a learner does better or worse than expected on a question, that carries over slightly when the same
-    question returns in a later session within a week.
+    How closely an unexpected right or wrong answer to a question goes with an unexpected answer when that
+    question returns in a later session within a week, if at all.
 - id: T2b_item_value_lrr
   kind: target
   part: items
@@ -5328,43 +5376,43 @@ entries:
   part: wrong
   name: Wrong-idea errors, lowest third
   text: >-
-    Of the lowest-achieving third's mistakes in practice, only a minority come from a wrong idea and not from
+    The share of the lowest-achieving third's mistakes in practice that come from a wrong idea and not from
     guessing or slips.
 - id: C4_gap
   kind: target
   part: wrong
   name: Wrong-idea errors, top minus lowest
   text: >-
-    How much larger the share of practice mistakes that come from a wrong idea is for the top third than for the
-    lowest third.
+    The difference between the top and lowest thirds in the share of practice mistakes that come from a wrong
+    idea.
 - id: C4_top
   kind: target
   part: wrong
   name: Wrong-idea errors, top third
   text: >-
-    Of the highest-achieving third's mistakes in practice, most come from a wrong idea and not from guessing or
-    slips.
+    The share of the highest-achieving third's mistakes in practice that come from a wrong idea and not from
+    guessing or slips.
 - id: C4S_bottom
   kind: target
   part: wrong
   name: Consistent quiz errors, lowest third
   text: >-
-    On diagnostic multiple-choice questions, the lowest-achieving third's wrong answers are mostly scattered;
-    only a minority settle on the same wrong idea.
+    On diagnostic multiple-choice questions, the share of the lowest-achieving third's wrong answers that settle
+    on the same wrong idea.
 - id: C4S_gap
   kind: target
   part: wrong
   name: Consistent quiz errors, top minus lowest
   text: >-
-    How much more often the top third's wrong answers on diagnostic questions share one wrong idea than the
-    lowest third's do.
+    On diagnostic multiple-choice questions, the difference between the top and lowest thirds in how often wrong
+    answers settle on the same wrong idea.
 - id: C4S_top
   kind: target
   part: wrong
   name: Consistent quiz errors, top third
   text: >-
-    On diagnostic multiple-choice questions, when the highest-achieving third get one wrong, most of them pick
-    the same wrong answer, a sign of a shared wrong idea.
+    On diagnostic multiple-choice questions, the share of the highest-achieving third's wrong answers that
+    settle on the same wrong idea.
 - id: KPa_diff
   kind: target
   part: wrong
@@ -5449,10 +5497,10 @@ entries:
 - id: P5_item_repeat
   kind: target
   part: answer
-  name: Same question, same quirk
+  name: Same question, weeks apart
   text: >-
-    A learner who does unusually well or badly on one question tends to do so again when that question returns
-    weeks later. The effect is small.
+    How much of the variation in single answers goes with the particular learner meeting the particular question
+    again weeks later.
 - id: AT2_r
   kind: target
   part: belief
@@ -5680,17 +5728,17 @@ entries:
 - id: SS1_session_carry_r
   kind: target
   part: effort
-  name: Good spells last between sessions
+  name: Surprise carried between practice sessions
   text: >-
-    When a learner does better than expected in one practice session, they tend to do slightly better than
-    expected in the next.
+    How closely a learner's unexpected right and wrong answers in one practice session go with those in their
+    next session, if at all.
 - id: SS2_momentary_lag1_r
   kind: target
   part: effort
-  name: Good spells within a session
+  name: Surprise carried between nearby questions
   text: >-
-    When a learner does better than expected on one question, they tend to do slightly better than expected on
-    the very next one.
+    How closely an unexpected right or wrong answer to one question goes with an unexpected answer to the very
+    next question of that session, if at all.
 - id: V8E_r_effort_pre
   kind: target
   part: effort
@@ -5869,10 +5917,10 @@ entries:
 - id: SS5_residual_dll_excess
   kind: target
   part: check
-  name: Unexplained pattern left in answers
+  name: Misfit of a standard answer model
   text: >-
-    How much a standard statistical description of learners' answers misses on new answers. In the learner data
-    it misses almost nothing.
+    How far a standard statistical description of learners' answers is from new answers, compared with how far
+    it would be if the description were exactly right.
 - id: coupling
   kind: mechanism
   part: growth
@@ -6211,6 +6259,14 @@ entries:
     The estimator of learners' knowledge with a quicker, rougher way of updating after each answer, used to
     check that the way of updating does not matter.
   find: "  E3-L  the same"
+- id: FADING
+  kind: model
+  part: estimate
+  name: Older answers count for less
+  text: >-
+    A part of the estimator: before each forecast, what a learner showed long ago is counted for less. How fast it
+    fades is chosen for each set of learners.
+  find: "FADE_RATES = "
 - id: K16
   kind: model
   part: estimate

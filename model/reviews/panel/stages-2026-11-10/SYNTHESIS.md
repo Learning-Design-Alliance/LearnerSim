@@ -4,7 +4,7 @@
 SMOOTH at the learner level, latent and observed, on all 5 seeds. At about 1.9 attempts a day per component, every
 observed-score detector failed its floor. The graded literature (`out/audit/cusp-literature-2026-11-10.md`) found
 conceptual change mixed, single-skill learning mixed, motivation weak, strategy shifts strong in adults at item level
-and mixed in children, and proficiency mixed. The data expert (ATLAS C29) named XES3G5M as the best first test. The
+and mixed in children, and proficiency mixed. The data expert named XES3G5M as the best first test. The
 panel asked three questions. (a) Which of David's five candidates plausibly involve stage dynamics at 8-11 in school
 maths? (b) Can the XES3G5M step-versus-gradual test be informative at its density? (c) Should the programme build a
 stage-model rival now?

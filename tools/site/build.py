@@ -38,22 +38,23 @@ if not OFFLINE:
 from glossary_data import GROUPS, IDS
 from theory_gen import theory_html
 from progress_gen import progress_html, home_figures
+import lda
 SRC = pathlib.Path(__file__).parent / "src"
 OUT = pathlib.Path(__file__).resolve().parent.parent.parent / "site"
 REPO = "https://github.com/Learning-Design-Alliance/LearnerSim"
-REPORT = "https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"
+REPORT = "https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.2.0"
 NOT_IN_NAV = {"all-components.html"}  # briefs are linked from the page that introduces them
 PAGES = [
     ("index.html", "LearnerSim", "LearnerSim: an open simulator of learning",
-     "LearnerSim is an open simulator of learning, a wind tunnel for learning designs: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. Version 1, its first slice, covers school mathematics at ages 8 to 11."),
+     "LearnerSim is an open simulator of learning, a wind tunnel for learning designs: simulated learners whose knowledge, memory, motivation, behavior and observed answers follow explicit, sourced equations. This first version covers school mathematics at ages 8 to 11."),
     ("how-it-works.html", "How it works", "How LearnerSim works",
      "Follow one simulated learner through a task, a test and an estimate, step by step, with the process models behind each part."),
     ("theory.html", "Theory of learning", "LearnerSim's theory of learning",
-     "The theory of learning behind LearnerSim version 1: what each process model claims, the research behind it, the rival explanations recorded against it, and what is open."),
+     "The theory of learning behind LearnerSim: what each process model claims, the research behind it, the rival explanations recorded against it, and what is open."),
     ("progress.html", "Progress", "LearnerSim progress",
-     "Where LearnerSim stands now, beside version 1.0.0: how far each process model, target and setting has been checked, the search for settings, rivals, datasets used and held out, and what is needed next."),
-    ("methods.html", "Methods and results", "How LearnerSim version 1 was built and tested, and what it found",
-     "How LearnerSim version 1 was built and tested, and what it found: published targets, calibration, rival explanations, design advice and test flights on real tutor data."),
+     "Where LearnerSim stands now, beside version 1.2.0: how far each process model, target and setting has been checked, the search for settings, rivals, datasets used and held out, and what is needed next."),
+    ("methods.html", "Methods and results", "How LearnerSim was built and tested, and what it found",
+     "How LearnerSim was built and tested, and what release 1.2.0 found: published targets, calibration, known answers, test flights on real tutor data, mastery claims, and what the records a tutor keeps can and cannot tell apart."),
     ("proofs.html", "Proofs", "What is proved about LearnerSim's mastery claims",
      "What machine-checked proofs in Lean show about mastery claims, under which conditions, what each condition needs checked, and what the proofs do not show."),
     ("glossary.html", "Glossary", "LearnerSim glossary",
@@ -64,23 +65,13 @@ PAGES = [
     ("take-part.html", "Take part", "Take part in LearnerSim",
      "How to question LearnerSim's theory, propose a rival explanation, bring a source, a target or a dataset, or report a correction."),
 ]
-def nav(cur):
-    items = []
-    for f, label, *_ in PAGES:
-        if f == "index.html" or f in NOT_IN_NAV:
-            continue
-        a = ' aria-current="page"' if f == cur else ""
-        items.append(f'  <a href="{f}"{a}>{label}</a>')
-    home = ' aria-current="page"' if cur == "index.html" else ""
-    return ('<nav class="sitenav" aria-label="LearnerSim site">\n'
-            f'  <a class="home" href="index.html"{home}>LearnerSim</a>\n' + "\n".join(items) +
-            '\n  <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>\n</nav>')
+assert lda.NAV == [(f, label) for f, label, *_ in PAGES if f != "index.html" and f not in NOT_IN_NAV], "lda.NAV and PAGES differ"
 FOOT = f'''<footer class="site">
   <p>LearnerSim is an open simulator of learning, developed in the public repository
     <a href="{REPO}">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
     are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
-  <p>Version 1 is reported in the research release <a href="{REPORT}"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
-    (Porcaro, 2026). Every number on these pages is copied from that release, except the figures marked "now", on the
+  <p>Version 1.2.0 is reported in the research release <a href="{REPORT}"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
+    (Porcaro, 2026; DOI 10.5281/zenodo.25579774). Every number on these pages is copied from that release, except the figures marked "now", on the
     home page and the <a href="progress.html">Progress</a> page, which are dated and move on between releases, and on
     the <a href="proofs.html">Proofs</a> page and the brief <a href="all-components.html">When every part must be
     passed</a>, which name their own sources. Where this site and the release differ, the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
@@ -109,20 +100,25 @@ def page(f, title, desc, body):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/lda-bar.css">
+<link rel="stylesheet" href="assets/lda.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script src="assets/site.js"></script>
+<script src="assets/lda-bar.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
+{lda.bar()}
 <div class="wrap">
-{nav(f)}
+{lda.menu(f)}
 <main id="main">
 {body.strip()}
 </main>
 {FOOT}
 </div>
+{lda.foot()}
 </body>
 </html>
 '''
@@ -135,8 +131,13 @@ def terms(html, fname):
         return f'<a class="term" href="{href}">{text}</a>'
     return re.sub(r"\[\[([a-z0-9-]+)\|(.+?)\]\]", rep, html)
 
+def released_version():
+    """The newest released version: the first numbered entry of CHANGELOG.md."""
+    m = re.search(r"^## (\d+\.\d+\.\d+(?:\.\d+)?)\b", (OUT.parent / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else sys.exit("build: CHANGELOG.md has no numbered version")
+
 def figures(html):
-    figs = home_figures()
+    figs = {**home_figures(), "version": released_version()}
     def rep(m):
         if m.group(1) not in figs:
             sys.exit(f"index.html: unknown figure {m.group(1)}")

@@ -1,7 +1,10 @@
-# LearnerSimSpec: the Lean specification of the simulator's code — spec of version 1.1.0
+# LearnerSimSpec: the Lean specification of the simulator's code — spec of version 1.2.0
 
-**Spec of version 1.1.0.** This library specifies LearnerSim's code at version 1.1.0 (tag `v1.1.0`, simulator
-commit `650ff54dfa67c250977b18bcda8c8f59339015c1`, the 1.1.0 release base in `model/release_base.py`). It is frozen
+**Spec of version 1.2.0.** This library specifies LearnerSim's code at version 1.2.0 (tag `v1.2.0`; `SPEC.json`'s
+`simulator_commit` is `8bef95a9104643c1dfe4b8758a165d7018cd47c6`, the code commit the release branch was cut from,
+whose specified functions the tag carries unchanged; the release base in `model/release_base.py` is 1.1.0's, digest
+`c6e49e9e1f3fa037`). The spec of version 1.1.0 was tag `v1.1.0`, simulator commit
+`650ff54dfa67c250977b18bcda8c8f59339015c1`. It is frozen
 with that release: a later release gets its own spec version, made by updating the definitions, their proofs and
 `SPEC.json` together. It is not a second simulator. Each mechanism's state update is a Lean definition that
 transcribes one code path, its invariants are proved against that definition, and the same invariants are tested on
@@ -192,7 +195,10 @@ rises with tau through `ZETA tau` in the logit. `gain_mono_tau` holds at fixed `
 
 ## Since the tag
 
-The hashes in `SPEC.json` are of `main` when the spec was written. Since `v1.1.0`, `model/world.py` gained branches
+The hashes in `SPEC.json` were re-recorded for 1.2.0 at the commit above (six functions moved since 1.1.0:
+`school_day`, `_g9_m1_event`, `attempt`, `rate` and `attribute` in `model/world.py`, and `run_filter` in
+`model/estimator.py`), and the `unchanged` records that carried each change are kept as their history. Between
+`v1.1.0` and 1.2.0, `model/world.py` gained branches
 behind switches that are off by default (`DUR_FORM` in `decay_to` through `dur_kept`; `G9_CONS` 3's marks in
 `_g9_event` and `_g9_add`). With those switches off, the specified functions compute what they computed at the tag;
 the switch settings are recorded in `SPEC.json` and checked.
@@ -217,15 +223,16 @@ belonging) stay in their files in `LearnerSimSupports` (`TacitPolymotive`, `Pare
 `DissonanceBelonging`) until one is adopted into the release base; then it is specified here, in the spec of the
 version that adopts it.
 
-## Toward the spec of version 1.2.0
+## The spec of version 1.2.0
 
 LearnerSim 1.2.0's release base changes no specified function's behaviour: `model/release_base.py` is unchanged since
 `v1.1.0`, and every change to specified code since the tag is a branch behind a switch or option that is off by default
 (the `unchanged` records in `SPEC.json`; `DUR_FORM` and `G9_CONS` 3 before them, under "Since the tag"). LAPSE-RLC, the
 1.2.0 default claim reader, is in `model/claim_reader.py`, specified in `ClaimReader.lean` (with E3's claim decision,
-the reader it replaced; added 11 Dec 2026). So the 1.2.0 spec is this one plus `DecayGap.lean` and `ClaimReader.lean`. At the `v1.2.0` tag, in the release pull request: set `spec_version` to 1.2.0 and
-`simulator_commit` to the tag's commit, re-record every hash at that commit (`--show`) with the `unchanged` records kept
-as the history, and change this file's and the Lean headers' version line.
+the reader it replaced; added 11 Dec 2026). So the 1.2.0 spec is the 1.1.0 spec plus `DecayGap.lean` and `ClaimReader.lean`. The cut-over was made in the 1.2.0
+release pull request: `spec_version` 1.2.0, `simulator_commit` the release branch's code commit, every hash
+re-recorded there (`--show`) with the `unchanged` records kept as the history, and this file's and the Lean headers'
+version lines changed.
 
 ## Next scope
 
