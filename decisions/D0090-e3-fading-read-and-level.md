@@ -13,7 +13,8 @@ or fast-tier check changes, so no band review is needed.
   (`FADING_FIT`), and the forgetting law's retention is raised to a rate chosen on the selection learners from `FADE_RATES`
   (1, .5, .25, .1, 0) by one-step log loss, ties to the larger. 1 is ACT-R's law and 0 is no fading. `m.meta["fade_rate"]` holds it.
 - **With no selection learners the default is pooled items alone** (`E3_FADING_NO_SELECT` None): the read stays as it was (lazy: a
-  forecast does not know that time has passed), byte for byte, and `calibrate` logs that forecasts do not fade.
+  forecast does not know that time has passed), byte for byte. `calibrate` logs that forecasts do
+  not fade, and the model's `m.meta["calibrate_defaults"]` says so, so that a caller cannot use the fallback unknowingly.
   A rate can be set by hand (`fading=.5`), and `fading=None` turns the read off.
 - **The nested learner level (NEST) is off by default** (`E3_NEST` None). `nest="on"` is D0080's default, byte for byte
   (`E3_WITH_NEST`).
@@ -60,6 +61,9 @@ The readings and their numbers are reported with the research release that carri
 
 **Known limits.**
 
+- **On data where nothing is forgotten the read costs a little.** `FADE_RATES` holds no step back to pooled items alone, so a rate is
+  still chosen: in simulated worlds whose evidence never fades, the read forecast slightly worse than the lazy one every time. A
+  chosen rate is therefore not evidence of how fast learners forget. All four corpora read gained from fading.
 - The readings scored forecasts, not claims. How claims at the chosen rate fare against later answers has not been read.
 - The readings calibrated with items' first encounters handled as in the programme's flights (`first_encounter` 3), not with
   `calibrate`'s default 0.

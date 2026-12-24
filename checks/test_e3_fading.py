@@ -9,7 +9,8 @@ Worlds: test_e3_pool_k16p's cal_world (Hypothesis draws the seed). The code befo
 of the commit that added FADE_RATES (HEAD while uncommitted). Tests:
 
   OFF       (Hypothesis) calibrate() with no selection learners, and fading=None, are the code before: every model field,
-            m.meta, the filter's outputs and the evidence a claim reads
+            m.meta, the filter's outputs and the evidence a claim reads. The one thing added is a note in m.meta's
+            "calibrate_defaults", for the first and not the second, that old evidence does not fade
   ON        (Hypothesis) calibrate(fade_select=...) is the code before with FADING_FIT's settings given by hand, in every
             field, plus m.meta's "fade_rate" and "fading"; the rate is the best of FADE_RATES on the selection learners;
             E3_POOL_FADING is the same calibration; a rate by hand is kept
@@ -115,6 +116,9 @@ def main() -> int:
         for Mod in (E, PRE):
             Mod.set_forgetting(None)
         mn, mp = E.calibrate(ob, ic, mc, K, log=Q, **how), PRE.calibrate(as_ob(PRE, ob), ic, mc, K, log=Q)
+        said = mn.meta.pop("calibrate_defaults", None)
+        if said != (None if how else [E.NO_SELECT_NOTE]):
+            return False, f"seed {seed} {how}: notes {said}"
         ok, why = same_fields(mn, mp)
         at, ap = E.Att(ob), as_att(PRE, ob)
         on, op = E.run_filter(at, mn), PRE.run_filter(ap, mp)
@@ -203,7 +207,7 @@ def main() -> int:
     for kw in ({"decay_read": True}, {"gap_term": "step+dose"}, {"lik": True}, {"graph": {"B": 0}}, {"loadings_tau": .15}, {"item_unc": "ab"}, {"units": [0]},
                {"practice": [0]}, {"nest": "on"}, {"nest": {"su2": .1, "sd2": 0.}}, {"stage2": "mml"}, {"cycles": 2}):
         spec, nt = E.e3_fading("default", S, **kw)
-        res.append(spec is None and len(nt) == 1 and nt[0].startswith("fading off") and E.e3_fading("default", None, **kw) == (None, [])
+        res.append(spec is None and len(nt) == 1 and nt[0].startswith("fading off") and E.e3_fading("default", None, **kw) == (None, [])      # their own reason is said elsewhere, or set by hand
                    and E.e3_fading(None, None, **kw) == (None, []))
         bad += [("on", S, kw), (.5, None, kw)]
     bad += [("on", None, {}), ("yes", S, {}), (1.5, None, {}), (-.1, None, {}), (float("nan"), None, {}), (True, None, {})]
@@ -215,7 +219,8 @@ def main() -> int:
         except ValueError:
             raised.append(True)
     plain = E.e3_fading("default", S, nest="default") == ("select", []) == E.e3_fading("on", S) and E.e3_fading(0, None) == (0.0, [])
-    check("RESOLVE", all(res) and all(raised) and plain and len(E.e3_fading(None, S)[1]) == 1, f"{res} {raised} {plain}")
+    check("RESOLVE", all(res) and all(raised) and plain and len(E.e3_fading(None, S)[1]) == 1
+          and E.e3_fading("default", None) == (None, [E.NO_SELECT_NOTE]), f"{res} {raised} {plain}")
 
     ob, ic, mc, K = cal_world(6)
     cal, sel = halves(ob)

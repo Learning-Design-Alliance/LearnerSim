@@ -334,7 +334,8 @@ def test_calibrate():
     q = lambda *a: None  # noqa: E731
     E.set_forgetting(None)
     m0 = E.calibrate(ob, item_comp, mc, K, log=q, **E.E3_EARLIER)   # the calibration before 7s's defaults
-    m1 = E.calibrate(ob, item_comp, mc, K, log=q, graph=None, item_pool=None, loadings_tau=None, nest=None)
+    m1 = E.calibrate(ob, item_comp, mc, K, log=q, graph=None, item_pool=None, loadings_tau=None, nest=None,
+                     fading=None)
     assert "graph" not in m0.meta and "loadings" not in m0.meta and m0.meta.keys() == m1.meta.keys()
     for f in ("a", "b", "c", "d", "a_ref", "b_ref"):
         assert np.array_equal(getattr(m0, f), getattr(m1, f))

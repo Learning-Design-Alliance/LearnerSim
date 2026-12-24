@@ -10,6 +10,8 @@ Worlds: test_e3_pool_k16p's cal_world (E3's own law, skewed item exposure; Hypot
 and test_e3_format_offset's fixed world (both answer formats, a learner trait on constructed answers) for the filter
 and the claims. Tests:
 
+All with fading=None, so that only the level is compared (the fading read has checks/test_e3_fading.py).
+
   IDENTITY   (Hypothesis) calibrate(nest=None) is the calibrate before D0080 (estimator.py at the parent of the commit
              that added NEST_DEFAULT; HEAD while uncommitted), byte for byte: every model field, m.meta, and
              run_filter's P, m, v, J and evidence history on the model; E3_BEFORE_NEST and E3_EARLIER likewise
@@ -148,7 +150,7 @@ def main() -> int:
         ob, ic, mc, K = cal_world(seed)
         for Mod in (E, PRE):
             Mod.set_forgetting(None)
-        pairs = ((dict(nest=None), {}), (E.E3_BEFORE_NEST, {}),
+        pairs = ((dict(nest=None, fading=None), {}), (E.E3_BEFORE_NEST, {}),
                  (E.E3_EARLIER, {"item_pool": "centre", "loadings_tau": None}))
         for kw_now, kw_pre in pairs:
             mn = E.calibrate(ob, ic, mc, K, log=Q, **kw_now)
@@ -166,12 +168,12 @@ def main() -> int:
         ob, ic, mc, K = cal_world(seed)
         for Mod in (E, PRE):
             Mod.set_forgetting(None)
-        md = E.calibrate(ob, ic, mc, K, log=Q, nest_select=E.Att(ob) if use_sel else None)
+        md = E.calibrate(ob, ic, mc, K, log=Q, fading=None, nest_select=E.Att(ob) if use_sel else None)
         if use_sel:
             nt = md.meta.pop("calibrate_defaults")
             if len(nt) != 1 or "nest_select is not used" not in nt[0]:
                 return False, f"seed {seed}: notes {nt}"
-        for what, m in (("nest=None", E.calibrate(ob, ic, mc, K, log=Q, nest=None)), ("before D0080", PRE.calibrate(as_ob(PRE, ob), ic, mc, K, log=Q))):
+        for what, m in (("nest=None", E.calibrate(ob, ic, mc, K, log=Q, nest=None, fading=None)), ("before D0080", PRE.calibrate(as_ob(PRE, ob), ic, mc, K, log=Q))):
             ok, why = same_fields(md, m)
             if not ok:
                 return False, f"seed {seed}: not {what} ({why})"
@@ -200,7 +202,7 @@ def main() -> int:
         half = np.median(np.unique(ob_all.l))
         ob, sel_ob = ob_all.subset(ob_all.l < half), ob_all.subset(ob_all.l >= half)   # calibration, selection learners
         E.set_forgetting(None)
-        m0 = E.calibrate(ob, ic, mc, K, log=Q, nest=None)
+        m0 = E.calibrate(ob, ic, mc, K, log=Q, nest=None, fading=None)
         if use_sel:
             sel = E.Att(sel_ob)
             md = E.calibrate(ob, ic, mc, K, log=Q, nest="on", nest_select=sel)

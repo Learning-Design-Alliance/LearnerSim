@@ -431,7 +431,8 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     given (an Att of selection learners, kept apart from the calibration learners) and the lazy read, as before, when it
     is not. "on" fits the settings of FADING_FIT (the evidence fades before each read; the gap term) and then chooses
     the fading rate on fade_select (select_fade_rate); m.meta["fade_rate"] holds it and m.meta["fading"] how it was set.
-    Without them "default" is E3_FADING_NO_SELECT, None, and calibrate logs it.
+    Without them "default" is E3_FADING_NO_SELECT, None; calibrate logs it and
+    m.meta["calibrate_defaults"] holds NO_SELECT_NOTE.
     A number in [0, 1] sets the rate by hand. None is the lazy read, byte for byte the calibration without this option;
     decay_read, gap_term and the settings beside them can still be given one by one, and then "default" is off. Where
     the read is not built or was not read, "default" is off and m.meta["calibrate_defaults"] says so; "on" or a rate
@@ -2017,6 +2018,7 @@ def pick_nest(scores: dict):
 # claim does not read it, as before (sites_at, posterior).
 FADE_RATES = (1.0, 0.5, 0.25, 0.1, 0.0)
 E3_FADING_NO_SELECT = None      # fading="default" with no selection learners: the lazy read on pooled items alone
+NO_SELECT_NOTE = "fading off: no selection learners (fade_select), so old evidence does not fade"
 FADING_FIT = {"decay_read": True, "gap_term": "step+dose@all", "gap_dose_free": True, "gap_refit_ftol": 1e-10}
 E3_POOL_FADING = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": None, "fading": "on"}   # with fade_select
 
@@ -2031,7 +2033,7 @@ def e3_fading(fading, fade_select=None, decay_read=False, gap_term=None, gap_dos
               lik=False, item_unc=None, graph=None, loadings_tau="default", units=None, practice=None, nest=None,
               stage2="cells", cycles=1) -> tuple:
     """Resolve calibrate's fading: (spec, notes), spec None (off), "select" (select_fade_rate on fade_select) or a rate.
-    notes lists a "default" with selection learners that resolved to off, with why."""
+    notes lists a "default" that resolved to off, with why: no selection learners, or a setting the read was not read with."""
     by_hand = decay_read or gap_term is not None or gap_dose_free or gap_refit_ftol is not None
     k16 = loadings_tau is not None and not (loadings_tau == "default" and E3_LOADINGS_TAU is None)
     nested = nest is not None and not (isinstance(nest, str) and nest == "default" and E3_NEST is None)
@@ -2047,7 +2049,7 @@ def e3_fading(fading, fade_select=None, decay_read=False, gap_term=None, gap_dos
             raise ValueError(f"fading {fading!r}: 'default', 'on', None or a rate in [0, 1]")
         if fading == "default":
             if fade_select is None:
-                return E3_FADING_NO_SELECT, []
+                return E3_FADING_NO_SELECT, ([] if why else [NO_SELECT_NOTE])
             return (None, [f"fading off: the fading read was not read with {why}"]) if why else ("select", [])
         if fade_select is None:
             raise ValueError("fading='on' chooses its rate on fade_select, an Att of selection learners; or give a rate")

@@ -200,8 +200,8 @@ def test_off():
             if forget:
                 M.set_forgetting(forget)
         try:
-            m_now = E.calibrate(obs(E, cols), ic, imc, K, nest=None, **QUIET)     # the learner level off (D0090)
-            m_cells = E.calibrate(obs(E, cols), ic, imc, K, stage2="cells", cycles=1, nest=None, **QUIET)
+            m_now = E.calibrate(obs(E, cols), ic, imc, K, nest=None, fading=None, **QUIET)     # the learner level and the fading read off (D0090)
+            m_cells = E.calibrate(obs(E, cols), ic, imc, K, stage2="cells", cycles=1, nest=None, fading=None, **QUIET)
             m_pre = PRE.calibrate(obs(PRE, cols), ic, imc, K, **QUIET)
         finally:
             for M in (E, PRE):

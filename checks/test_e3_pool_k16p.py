@@ -219,13 +219,14 @@ def test_default(seed):
     same_model(md, mx)
     assert md.meta.keys() == mx.meta.keys()
     assert md.meta["item_pool"]["rule"] == "eb" and md.meta["item_pool"]["s"] == 1.0
-    assert "loadings" not in md.meta and "loadings_fit" not in md.meta and "calibrate_defaults" not in md.meta
+    assert "loadings" not in md.meta and "loadings_fit" not in md.meta
+    assert md.meta["calibrate_defaults"] == [E.NO_SELECT_NOTE]     # no selection learners were given (D0090); no other note
     mk = E.calibrate(ob, ic, mc, K, log=Q, **E.E3_POOL_K16P)
     mkx = E.calibrate(ob, ic, mc, K, log=Q, item_pool=("eb", 1), loadings_tau=.15)
     same_model(mk, mkx)
     assert mk.meta["loadings_fit"]["tau"] == .15 and mk.meta["loadings_fit"]["min_rows"] == 30
     me = E.calibrate(ob, ic, mc, K, log=Q, **E.E3_EARLIER)
-    mn = E.calibrate(ob, ic, mc, K, log=Q, item_pool=None, loadings_tau=None, nest=None)   # NEST off: D0080
+    mn = E.calibrate(ob, ic, mc, K, log=Q, item_pool=None, loadings_tau=None, nest=None, fading=None)
     same_model(me, mn)
     assert me.meta.keys() == mn.meta.keys() and "item_pool" not in me.meta and "loadings" not in me.meta
     assert not np.array_equal(md.b, me.b)     # the default moves the items
