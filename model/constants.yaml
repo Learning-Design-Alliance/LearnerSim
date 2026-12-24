@@ -5725,6 +5725,11 @@ entries:
     kind: judgement
     basis: 'No published estimate exists: a weight inside the model''s own construction with no measured counterpart. Default
       half-to-double.'
+    search: 'A literature search of 23 Dec 2026 found one week-to-week figure and no range: RANGE KEPT. Körner et al.
+      2021 (https://doi.org/10.3390/ijerph18137090, Table 3; 205 university students, four weeks) give a lag-1 path
+      for engagement of -.21 [-.30, -.12] with each person''s mean taken out, which four waves bias downward. Sosin et
+      al. 2024 (https://doi.org/10.1037/edu0000811) hold up to 30 weekly ratings from 488 university students in open
+      data and report no lag; that record would size it for adults.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v0, set before any run); not yet audited'
@@ -6163,6 +6168,10 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
+    search: 'A literature search of 23 Dec 2026 found one source, which gives a floor and no range: RANGE KEPT.
+      Hamilton, Towse, Hitch and Hutton 2001 (technical report CDRG8, Royal Holloway, Table 1; 36 children aged 8 to
+      9, speeded sums of two to five terms) give about 1.8 s for each added term, from the midpoints of the printed
+      time bands. The steps were near-automatic and hurried.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5a); not yet audited'
@@ -6312,6 +6321,10 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
+    search: 'A literature search of 23 Dec 2026 found no range: RANGE KEPT. Aleven and Koedinger 2001 (workshop at
+      AIED 2001, PDF p. 6; 53 students, mostly 15 to 16) give 2.3 s for each hint before the last and no time for the
+      last; Muir and Conati 2012 (https://doi.org/10.1007/978-3-642-30950-2_15, Figure 3; 12 pupils in grades 5 and 6)
+      give about 1 to 4.5 s of gaze on hints mostly not asked for. Neither gives the time a question gains.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5a); not yet audited'
@@ -7028,7 +7041,11 @@ entries:
     kind: judgement
     basis: 'Judgement, default half to double. No published estimate exists: a weight inside the model''s own construction with
       no measured counterpart.'
-    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).'
+    search: 'A literature search of 3 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). A
+      second search, of 23 Dec 2026, found two studies of one tutor by one group, so no range: RANGE KEPT. Goldin et
+      al. 2012 (https://files.eric.ed.gov/fulltext/ED537206.pdf, Table 2 and Figure 2) and Aleven and Koedinger 2001
+      (workshop at AIED 2001, PDF p. 6) put an attempt after the last hint about .4 to 1.0 logits above one without a
+      hint, elements removed included and without random assignment.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5a); not yet audited'
@@ -7815,6 +7832,8 @@ entries:
     kind: judgement
     basis: Judgement, default half to double; must exceed 1 (geometric mean). No source sizes burst length in attempts; detector
       work codes clips, not runs.
+    search: 'A literature search of 23 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept). No
+      study found reports how many attempts in a row are gamed.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5b); not yet audited'
@@ -7970,6 +7989,9 @@ entries:
     kind: judgement
     basis: 'Sign fixed (work-avoidance raises skipping). No published estimate of this quantity exists: it is a weight inside
       the model''s own construction with no measured counterpart. Default half-to-double on a log scale.'
+    search: 'A literature search of 23 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).
+      Studies of work avoidance report questionnaire effort or disengagement, not work skipped. It would take
+      work-avoidance goals against logged assignments left undone, with the other goals and prior attainment held.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5b); not yet audited'
@@ -9667,11 +9689,37 @@ entries:
   - unsourced
   range:
     low: 0.4
-    high: 1.6
+    high: 2.6
     scale: log
-    kind: judgement
-    basis: 'No published estimate exists: a weight inside the model''s own construction with no measured counterpart. Default
-      half-to-double range. Sign fixed (more belonging, less skipping).'
+    kind: analogue
+    basis: 'Two longitudinal studies of truancy, not of skipping one assigned item, so they widen the earlier range and do
+      not narrow it. Read without sight of the constant, they support an odds ratio of .62 to .90 per between-pupil SD of
+      belonging, centre .75, at ages 12 to 18. Belonging here lies between 0 and 1 with an SD of .18 between learners
+      (seed 0, 60 school days), so the constant is -ln(odds ratio) / .18: .58 to 2.64, centre 1.6. The top is the
+      sources''; the bottom, .4, is the earlier judgement. The present value, .8, is an odds ratio of .87 per SD. No
+      source has the outcome at ages 8 to 11.'
+    sources:
+    - citation: 'Cameron, C., Villadsen, A., Roberts, A., Evans, J., Hill, V., Hurry, J., Johansen, T., Van Herwegen, J.,
+        & Wyse, D. (2025). School absence and (primary) school connectedness: evidence from the Millennium Cohort Study.
+        London Review of Education, 23(1), 5. https://doi.org/10.14324/LRE.23.1.05'
+      doi: 10.14324/LRE.23.1.05
+      locator: 'Table 5, PDF p. 10 (truancy at age 14, N 11,453; odds ratio per SD of school satisfaction at ages 7 and 11:
+        .67, SE .03, unadjusted; .72, SE .03, adjusted)'
+      read_level: PARTIAL
+    - citation: 'Virtanen, T. E., Räikkönen, E., Lerkkanen, M.-K., Määttä, S., & Vasalampi, K. (2020). Development of
+        participation in and identification with school: Associations with truancy. The Journal of Early Adolescence,
+        41(3), 394-423. https://doi.org/10.1177/0272431620919155'
+      doi: 10.1177/0272431620919155
+      locator: 'p. 411 (identification with school in grade 9 on truancy a year later, with participation held: beta -.12,
+        p .081); truancy measure p. 405'
+      read_level: PARTIAL
+    verdict: 'WIDENS (upward): sourced [.58, 2.64], centre 1.6, against [.4, 1.6]. The value .8 is inside.'
+    replaces:
+      low: 0.4
+      high: 1.6
+      scale: log
+      kind: judgement
+    value_outside: false
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
@@ -9830,6 +9878,8 @@ entries:
     kind: judgement
     basis: 'No published estimate of this quantity exists: it is a weight inside the model''s own construction with no measured
       counterpart. Default half-to-double on a log scale.'
+    search: 'A literature search of 23 Dec 2026 found no source to set this range: NO SOURCE FOUND (range kept).
+      Untruthful answers on surveys are studied; deliberate wrong answers on school work, against belonging, are not.'
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5d: belonging, identity, agency (set before any v5d run)); not
