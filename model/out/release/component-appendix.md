@@ -6,10 +6,10 @@ Inputs (SHA-256):
 
 - `model/mechanisms.yaml` baab49ee177d084c6192a653283fb15e47ce617451c0559e98d3cb57b718fc94
 - `model/code_anchors.yaml` 133cfcab6a506439b6bb87d35b00b342921a79b4bd48aea9d49d4a4bcbb2f503
-- `model/constants.yaml` f0f00d2227869fa7d86651aa933c9a2e967e4eff5eaa1288d8e16234e0258a0e
+- `model/constants.yaml` 081b86a8f0b4b11825b66e3579fe8ae33ab1d3051e3b030375edf8952d63a5ea
 - `model/world.py` 14a6d5aa9a74c68320c5598d9586cc4af8159bbcf67c8ec6be2a31377aa841b2
 
-31 process models (what the code calls mechanisms), in registry order, each with its entry in full: the entry in the model's registry giving its equation, sources, rival explanations and how far it has been tested. A field the registry does not hold reads "not recorded". Line numbers inside an equation are those of the code revision the equation was written against; the Code row gives the lines its anchors resolve to in the `model/world.py` above. Paths in a process model's entry are relative to the repository root, except those beginning `out/`, `traces/` or `reviews/`, which are relative to `model/`. Read levels are printed as the registry records them (FULL, ABSTRACT, SECONDARY or NONE, given per source where a term has several).
+31 process models (what the code calls mechanisms), in registry order, each with its entry in full: the entry in the model's registry giving its equation, sources, rival explanations and how far it has been tested. A field the registry does not hold reads "not recorded". Line numbers inside an equation are those of the code revision the equation was written against; the Code row gives the lines its anchors resolve to in the `model/world.py` above. Paths in a process model's entry are relative to the repository root, except those beginning `out/`, `traces/` or `reviews/`, which are relative to `model/`. Read levels are printed as the registry records them (FULL, PARTIAL, ABSTRACT, SECONDARY or NONE, given per source where a term has several).
 
 | Process model | Status | Validation rung |
 | --- | --- | --- |
@@ -272,7 +272,7 @@ Inputs (SHA-256):
 | Claim | A component's learned gain is forgotten while unused down to a floor that is a share f of the GAIN, with f set by the number and spacing of sessions (and separately for recall and recognition); the effective half-life under non-use matches the source's definition; a failure followed by the answer does not shorten the trace. Meant to produce: the Bahrick spacing-by-sessions retention table (probe), Tatel & Ackerman's effective half-life (probe, off-population check), layer-3 retention of a year's unrehearsed gain (RF-4, .6-.8 at 1 year), maintenance by later use (RF-3), P13r and SU5 on the second-summer instrument; without the ability-linked durability factor SP_FAIL builds into P2. |
 | Equation | decay_to (world.py 1290-1311): gain above floor x (1 + t_prev/h) / (1 + t_now/h), floor max(theta0, FLOOR_FRAC peak), FLOOR_FRAC .5 (377); familiarity on FAM_HALF_X h (1307-1310); h reset at a lesson to KC_HALF exp(BETA_LAMBDA (A - ENC_MID)) (1339). |
 | Code | model/world.py 2779-2818 (decay_to); model/world.py 381 (&lt;module&gt;); model/world.py 2814-2817 (decay_to); model/world.py 2968 (lessons) |
-| Constants | KC_HALF = 195.0 (fitted; source read FULL); FLOOR_FRAC = 0.5 (judgement; source read NONE); FAM_HALF_X = 1.0 (judgement; source read FULL); ROLE_FLOOR_FAM = 1.0 (structural; source read NONE); BETA_LAMBDA = 1.0 (judgement; source read NONE) |
+| Constants | KC_HALF = 195.0 (fitted; source read PARTIAL); FLOOR_FRAC = 0.5 (judgement; source read NONE); FAM_HALF_X = 1.0 (judgement; source read FULL); ROLE_FLOOR_FAM = 1.0 (structural; source read NONE); BETA_LAMBDA = 1.0 (judgement; source read NONE) |
 | Source: hyperbolic loss while unused, half-life | Tatel & Ackerman 2025, Psych Bull (H2 3.2); its 6.5 months is when a linear meta-regression's mean loss reaches half the acquisition gain (abstract and Discussion), not a fitted half-life of a hyperbolic curve (full text read 27 Nov 2026) (read: ABSTRACT) |
 | Source: floor (permastore) | Bahrick & Phelps 1987; Bahrick et al. 1993 (K57 1.2-1.3) (read: FULL) |
 | Source: floor as a share of the level, not the gain | none; contradicted (design note section 1) (read: NONE) |

@@ -31,7 +31,7 @@ WORLD = os.path.join(HERE, "world.py")
 REGISTRY = os.path.join(HERE, "constants.yaml")
 
 ROLES = {"sourced", "fitted", "judgement", "structural"}
-READ_LEVELS = {"FULL", "ABSTRACT", "SECONDARY", "NONE"}
+READ_LEVELS = {"FULL", "PARTIAL", "ABSTRACT", "SECONDARY", "NONE"}  # PARTIAL: some sections read
 VERDICTS = {"yes", "no", "partial", "n/a"}
 STACK = {"v8f-r7", "v8g-c1"}
 REQUIRED = ("name", "role", "quantity_measured", "quantity_used", "verified_by")
@@ -142,8 +142,8 @@ def check_range(name: str, e: dict, rng) -> list[str]:
     for s in rng.get("sources") or []:
         if not isinstance(s, dict) or any(_empty(s.get(k)) for k in SOURCE_REQUIRED):
             p.append(f"{name}: each range.sources entry needs {SOURCE_REQUIRED}")
-        elif s.get("read_level") not in READ_LEVELS | {"PARTIAL"}:
-            p.append(f"{name}: range source read_level {s.get('read_level')!r} not in {sorted(READ_LEVELS | {'PARTIAL'})}")
+        elif s.get("read_level") not in READ_LEVELS:
+            p.append(f"{name}: range source read_level {s.get('read_level')!r} not in {sorted(READ_LEVELS)}")
     for r in rng.get("rival_ranges") or []:
         if not isinstance(r, dict) or _empty(r.get("reason")) or not all(
                 isinstance(r.get(k), (int, float)) for k in ("low", "high")) or r["low"] > r["high"]:
