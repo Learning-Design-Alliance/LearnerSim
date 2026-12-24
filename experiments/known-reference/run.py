@@ -14,7 +14,8 @@ The plan is preregistration.md, committed before this file. When this file was c
 Design. This file adds two settings to two existing programs and nothing else.
 Part A is experiments/coupling-membership-trial/trial.py's job(): the arms KR1 and KR2 are added to its ARMS as the
 release base plus KNOWN_REF 1 or 2, and its output folder is pointed here. BASE is the trial's own COUPLED arm, read from
-its stored runs. Part B is experiments/code-corrections/study.py's one(), judge() and read(), with its arms replaced.
+its stored runs. Part B is experiments/code-corrections/study.py's one(), judge() and read(), with its arms replaced;
+amendment 1's marks are added to its result file afterwards (mark).
 Each run is saved as it ends (out/runs/ for the trial, cache/ for the targets, which git ignores) and is not repeated.
 
 Controls. `check` shows that this runner changes only the override: COUPLED on seed 0 gives the stored T, B and T_non to
@@ -38,6 +39,7 @@ OUT, RUNS = HERE / "out", HERE / "out" / "runs"
 KR = {"KR1": "KNOWN_REF=1", "KR2": "KNOWN_REF=2"}
 SEEDS = list(range(10))
 STATS = ("T", "B", "T_non", "B_non")
+READS_L = ("SL1_", "R1_misfit", "EE1_", "EE3_")  # amendment 1: statistics whose definition selects by theta / L in the harness
 
 
 def load_module(name, path):
@@ -157,6 +159,17 @@ def study_module():
     return ST
 
 
+def mark(stage):
+    """Amendment 1: in the stage's result, name the targets whose definition reads L, and count the LEAVES without them."""
+    f = OUT / f"stage{stage}.json"
+    res = json.loads(f.read_text())
+    for arm, r in res["reading"].items():
+        r["definition_reads_L"] = [k for k in r["rows"] if k.startswith(READS_L)]
+        r["leaves_without_them"] = [k for k in r["leaves"] if not k.startswith(READS_L)]
+        print(arm, "| definition reads L:", r["definition_reads_L"], "| leaves:", len(r["leaves"]), "without them:", len(r["leaves_without_them"]))
+    f.write_text(json.dumps(res, indent=1) + "\n")
+
+
 def selftest():
     """The reading's arithmetic on made-up pooled results: one case for each verdict string of section 7, part A."""
     def r(lo, hi):
@@ -176,6 +189,7 @@ def selftest():
     ST = study_module()
     assert list(ST.ARMS) == ["BASE", "KR1", "KR2"] and ST.ARMS["KR2"] == ["KNOWN_REF=2"] and ST.HERE == HERE
     assert all(s["arms"] == ["BASE", "KR1", "KR2"] for s in ST.STAGE.values()) and 0 not in ST.STAGE[1]["seeds"]
+    assert "SL1_err".startswith(READS_L) and "EE1_peak_decile".startswith(READS_L) and not "P2_achievement".startswith(READS_L)
     TR = trial_module()
     assert TR.override("KR1", 1.0) == ("KNOWN_REF=1", 0) and TR.RUNS == RUNS and TR.VERDICT_SEEDS == SEEDS
     print("selftest ok")
@@ -203,3 +217,4 @@ if __name__ == "__main__":
             list(ex.map(lambda a: ST.one(stage, *a), [(a, s) for s in ST.STAGE[stage]["seeds"] for a in ST.STAGE[stage]["arms"]]))
     else:
         study_module().read(int(sys.argv[3]))
+        mark(int(sys.argv[3]))
