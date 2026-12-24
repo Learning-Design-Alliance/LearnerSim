@@ -331,10 +331,11 @@ E3_WITH_NEST = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": "on", "
 # questions themselves, an earlier answer's share halving every E3_ITEM_COUNT_DAYS days, with NEST on at its shipped
 # variances (NEST_DEFAULT). A pre-registered development reading on XES3G5M's training learners, which forecast each set
 # of answers that share a timestamp from its start, found this count better than the count on components, NEST on under
-# both; it has not been read with NEST off, nor with the fading read (D0090), so both are named here as they were read and
-# neither default moves it. Keep the half-life: there, a count on questions that never fades did worse on
-# questions that came back after a day or more. On a second corpus (Junyi 2015) the halving was not shown to help, so
-# another corpus needs a reading of its own. Give calibrate each question's format (item_mc), as the reading did.
+# both. It has not been read with NEST off, with the fading read (D0090) or with first_encounter 3, which D0090's
+# readings used; each is named here as it was read, so no default moves it. Keep the half-life: there, a count on
+# questions that never fades did worse on questions that came back after a day or more. On a second corpus (Junyi 2015)
+# the halving was not shown to help, so another corpus needs a reading of its own. Give calibrate each question's format
+# (item_mc), as the reading did.
 E3_ITEM_COUNT_DAYS = 2.0
 
 
@@ -343,8 +344,8 @@ def e3_item_count(n_items: int) -> dict:
         m = calibrate(ob, item_comp, item_mc, K, **e3_item_count(len(item_comp)))
         o = run_filter(Att(practice_obs(ob, m.meta["practice"], m.meta["practice_half_life"])), m)
     nest_select given beside them chooses NEST's variances; its answers need practice_obs too."""
-    return {**E3_WITH_NEST, "decay_read": False, "gap_term": None, "practice": np.arange(n_items),
-            "practice_half_life": E3_ITEM_COUNT_DAYS}
+    return {**E3_WITH_NEST, "decay_read": False, "gap_term": None, "first_encounter": 0,
+            "practice": np.arange(n_items), "practice_half_life": E3_ITEM_COUNT_DAYS}
 
 
 def e3_defaults(item_pool, loadings_tau, lik=False, gap_term=None, item_unc=None) -> tuple:

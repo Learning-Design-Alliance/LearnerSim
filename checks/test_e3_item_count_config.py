@@ -5,8 +5,8 @@ names, and it changes no default.
     python3 checks/test_e3_item_count_config.py       # exit 1 if any test fails
 
   NAMED     calibrate(**e3_item_count(I)) is calibrate with each setting written out, bit for bit: EB pooling, no K16,
-            NEST on at NEST_DEFAULT, no fading read (fading None, decay_read False, no gap term), practice on the
-            questions with a half-life of 2 days
+            NEST on at NEST_DEFAULT, no fading read (fading None, decay_read False, no gap term), the prior from
+            every answer (first_encounter 0), practice on the questions with a half-life of 2 days
   PINNED    a changed default of nest, fading, item_pool or loadings_tau does not move it: it names each one
   DEFAULTS  calibrate with nothing asked for has none of it: no practice nodes, no half-life, no nested level
   READ      the docstring's two lines run; the count is practice_count's at 2 days; answers without the count, or with one
@@ -47,7 +47,7 @@ def test_named(seed):
     I = w[4]
     m = cal(w, **E.e3_item_count(I))
     by_hand = cal(w, item_pool=("eb", 1), loadings_tau=None, nest="on", fading=None, decay_read=False,
-                  gap_term=None, practice=np.arange(I), practice_half_life=2.0)
+                  gap_term=None, first_encounter=0, practice=np.arange(I), practice_half_life=2.0)
     same(m, by_hand)
     assert m.meta.keys() == by_hand.meta.keys()
     assert m.meta["nest"] == E.NEST_DEFAULT and m.meta["practice_half_life"] == 2.0
@@ -57,7 +57,7 @@ def test_named(seed):
 def test_pinned():
     kw = E.e3_item_count(5)
     assert (kw["item_pool"], kw["loadings_tau"], kw["nest"]) == (("eb", 1), None, "on")
-    assert kw["fading"] is None and kw["decay_read"] is False and kw["gap_term"] is None
+    assert kw["fading"] is None and kw["decay_read"] is False and kw["gap_term"] is None and kw["first_encounter"] == 0
     defaults = {k for k, v in inspect.signature(E.calibrate).parameters.items() if v.default == "default"}
     assert defaults <= kw.keys(), f"settings left to a default: {sorted(defaults - kw.keys())}"
     m = cal(world(11), **E.e3_item_count(world(11)[4]))
