@@ -1,9 +1,9 @@
-"""KW_change and its companions (model/week_kept.py): what is left of a new skill six weeks after practice against one week after.
+"""KW_change and KW_change_same (model/week_kept.py): what is left of a new skill weeks after practice.
 
     python3 checks/test_week_kept.py
 
 The arithmetic is checked by hand. A built world (200 learners) checks the design (the same practice in both arms, tests on days
-7 and 42, no test that teaches or is remembered, the world handed in left as it was) and that the reading can fail: a loss planted between
+7 and 35, or 7 and 42 for learners tested twice, no test that teaches or is remembered, the world handed in left as it was) and that the reading can fail: a loss planted between
 the tests is found, fading switched off reads as no loss, and fading that is over within days is shown to escape it.
 """
 import copy
@@ -40,7 +40,7 @@ def warm():
 def test_arithmetic():
     lo = lambda p: np.log(p / (1 - p))  # noqa: E731
     a = [(np.array([.1, .1]), np.array([.4, .6]), np.array([.2, .4])), (np.array([.1, .1]), np.array([.5, .7]), np.array([.6, .6]))]
-    check("the change is the mean over arms of log odds at six weeks less one week",
+    check("the change is the mean over arms of log odds, later test less first",
           abs(KW.change(a) - ((lo(.3) - lo(.5)) + (lo(.6) - lo(.6))) / 2) < 1e-12)
     check("a loss is negative", KW.change(a[:1]) < 0)
     check("nobody right: no finite value", np.isnan(KW.change([(a[0][0], np.zeros(2), np.array([.2, .4]))])))
@@ -60,7 +60,7 @@ def test_design(w):
 
     def spy_attempt(b, idx, d, kk, *a, **kw):
         if len(idx) and np.all(np.asarray(kk) == k):
-            tries.append((W.calendar(b.day), len(idx)))
+            tries.append((W.calendar(b.day), len(idx), kw.get("feedback")))
         return attempt(b, idx, d, kk, *a, **kw)
 
     def spy_lessons(b, idx=None, ks=None):
@@ -71,18 +71,23 @@ def test_design(w):
     KW._share, W.attempt, W.lessons = spy_share, spy_attempt, spy_lessons
     try:
         got = {}
-        for name, plan in (("one day", (9, 0, 0)), ("three days", (3, 3, 3))):
+        for name, plan, same in (("one day", (9, 0, 0), False), ("three days", (3, 3, 3), False), ("tested twice", (3, 3, 3), True)):
             seen.clear(), tries.clear(), lessons.clear()
-            KW.arm(w, plan)
+            KW.arm(w, plan, same)
             got[name] = (list(seen), list(tries), list(lessons))
     finally:
         KW._share, W.attempt, W.lessons = share, attempt, teach
     last = W.calendar(w.day + KW.PRACTICE[-1])
     for name, (s, t, le) in got.items():
-        check(f"{name}: tested before, and 7 and 42 days after the last practice day", [x[0] - last for x in s][1:] == [7, 42] and len(s) == 3)
+        twice = name == "tested twice"
+        later = 42 if twice else 35
+        check(f"{name}: tested before, and 7 and {later} days after the last practice day", [x[0] - last for x in s][1:] == [7, later] and len(s) == 3)
         check(f"{name}: a test teaches nothing, moves no stream and repeats exactly", all(x[1] and x[2] for x in s))
-        check(f"{name}: nine attempts by every learner", len(t) == 9 and all(x[1] == W.N_LEARNERS for x in t), str(len(t)))
+        n = 12 if twice else 9
+        check(f"{name}: {n} attempts by every learner, {'no answer' if twice else 'the answer'} shown",
+              len(t) == n and all(x[1] == W.N_LEARNERS and x[2] == ("none" if twice else None) for x in t), str(len(t)))
         check(f"{name}: two lessons on the skill", len(le) == 2)
+    check("tested twice: the three extra attempts are on the first test's day", [x[0] - last for x in got["tested twice"][1]][9:] == [7] * 3)
     check("the three practice days follow one another", [x[0] for x in got["three days"][1]][::3] == [last - 2, last - 1, last])
     check("the first practice is 5 to 7 days after the second lesson", 5 <= W.calendar(w.day + KW.PRACTICE[0]) - W.calendar(w.day + KW.LESSONS[1]) <= 7)
     same = all(np.array_equal(getattr(before, a), getattr(w, a)) for a in ("theta", "last_prac", "fam", "span"))
@@ -125,6 +130,7 @@ def test_can_fail():
           c["half"] < c["base"] - .2 and r["half"]["KW_week1"] == r["base"]["KW_week1"])
     check("fading over weeks made faster: a larger loss", c["slow"] < c["base"])
     check("fading switched off in the window: no loss, so the reading can also find none", c["none"] > -.05)
+    check("half taken away is found in learners tested twice as well", r["half"]["KW_change_same"] < r["base"]["KW_change_same"] - .2)
     # what the reading cannot see, kept as a test so that nobody reads a small loss as "nothing was forgotten"
     check("fading over days is over before the first test: that test is lower and the change is not larger",
           r["fast"]["KW_week1"] < r["slow"]["KW_week1"] and c["fast"] > c["slow"])
