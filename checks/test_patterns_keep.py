@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A pattern run without the experiments nobody asked for gives every other statistic unchanged (model/patterns_keep.py).
 
-    python3 checks/test_patterns_keep.py                       # about a minute; exit 1 if any check fails
+    python3 checks/test_patterns_keep.py                       # under a minute; exit 1 if any check fails
     python3 checks/test_patterns_keep.py --runs --seeds 0-3    # whole runs too, full against kept (about 3 minutes each)
 
   ASIDE     on a small classroom, each experiment in EXPERIMENTS leaves the classroom and the module settings exactly as
@@ -64,8 +64,10 @@ def aside():
     W = P.W
     W.N_LEARNERS = 100
     w = W.build(0)
-    while w.day < W.SCHOOL_DAYS - 15:  # late, so that the experiments that run to the year's end are short
-        W.school_day(w)
+    for day in (0, W.SCHOOL_DAYS - 25):  # ten days of the first weeks, then ten near the end: the calendar is moved on, so
+        w.day = day                      # that the experiments that run to the year's end are short
+        for _ in range(10):
+            W.school_day(w)
     pre, mods = W.test_score(W.branch(w), W.MATHS), (W, P, O)
     args = {"n2_board": [(pre,)], "z1_src": [(s,) for s in P.Z1_SHIFTS], "open_tasks.run": [(0,)]}
     moved, wrong = [], []
