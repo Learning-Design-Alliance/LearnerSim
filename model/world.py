@@ -810,6 +810,15 @@ R407_NEW = 0
 RT_BASE, RT_PER_ELEM, RT_CHUNK, RT_SPEED, RT_SD, RT_HINT = 4.0, 3.0, 3.0, 40.0, 0.3, 15.0
 MIS_PER_DOMAIN, MIS_PREV, TRAP_SHARE, MIS_K, MIS_GROW, MIS_CORRECT, MIS_FLOOR = 3, 0.7, 0.4, 4.0, 0.15, 0.15, 0.3
 ENC_FLOOR, ENC_K, ENC_MID, G_UNANCHORED, ACT_DAYS, BETA_LAMBDA = 0.3, 8.0, 0.3, 1 / 8, 10.0, 1.0
+# What a lesson does to the half-life of a skill already practised or taught (LESSON_KEEPS_HALF; a defect fix, OFF by default and
+# byte-identical off: checks/test_lesson_keeps_half.py). Not fitted, not registered. Off (0): every lesson sets the half-life to
+# KC_HALF exp(BETA_LAMBDA (A - ENC_MID)), so teaching a skill again throws away what spaced practice had earned (1500 days become
+# 144.5 at A = 0). On (1): the larger of the two. A skill never practised or taught (last_prac < 0) takes the lesson's value
+# on and off: its half-life is only the array's starting value, KC_HALF, and a maximum with that would switch off the shorter
+# half-life of a weakly attached first lesson, which is BETA_LAMBDA's rule and no defect.
+# The ordinary school year teaches each skill once, before any practice of it, so there the switch changes nothing: it acts where
+# a design or an evaluator teaches a skill again.
+LESSON_KEEPS_HALF = 0
 # A provided mnemonic as a constructed anchor for lesson attachment (MNEMONIC; the mnemonics candidate of the
 # new-mechanism process). A calibrated input with no counted test, off by default and byte-identical off
 # (checks/test_mnemonic_identity.py; its invariants as property tests in checks/test_mnemonic.py). On, a lesson on a
@@ -922,6 +931,12 @@ LOW_STOP, LOW_EASE = 0.1, 0.0
 # v5c
 GAME_DISP_SD, HARV_DISP_SD = 1.2, 1.5
 N_FRIENDS, PEER_SHARE, TEACHER_KNOWS, EXPLAIN_GAIN, MIS_PASS = 4, 0.4, 0.5, 0.3, 0.10
+# What a friend gains who explains one skill to several askers in the same call of attempt (EXPLAIN_EACH; a defect fix, OFF by
+# default and byte-identical off: checks/test_explain_each.py). Not fitted, not registered. Off (0): one explanation's gain however
+# many asked, because numpy's += writes a repeated index once; help_given counts them all. On (1): one gain for each explanation,
+# each at the level the one before it left, as if the askers had come one at a time. Not np.add.at, which would give every
+# explanation the first one's gain: the gain shrinks as the level nears the limit, and equal gains could carry it past.
+EXPLAIN_EACH = 0
 # Fix-queue row 50: MIS_PASS's two jobs, a friend passing a fragment while helping and a discussion partner's wrong
 # answer adopted; < 0 = MIS_PASS (bit-identical). MIS_PASS_HELP 0 is the selection-only-peers rival's setting.
 MIS_PASS_HELP, MIS_PASS_DISC = -1.0, -1.0
@@ -949,6 +964,16 @@ FAM_G, FAM_LESSON, FAM_REC, FAM_HALF_X, FAIL_LEARN = 0.15, 0.3, 0.6, 1.0, 0.5
 # short attempt's gain factor (the PFA rival's failure credit, kt_mechanisms.yaml K3); REC_LEARN: a success through
 # recognition alone; RESTUDY_LEARN: restudy()'s gain and a studied worked example's (R55_WE 2). Judgement.
 KT_FAIL_CREDIT, REC_LEARN, RESTUDY_LEARN = -1.0, -1.0, -1.0
+# Which correct answers on a short item count as recalled (RECALL_SPLIT; a defect fix, OFF by default and byte-identical off:
+# checks/test_recall_split.py). Not fitted, not registered. A recalled answer earns the retrieval bonus and is a recall for G9.
+# Off (0): a correct multiple-choice answer is recalled with chance q / (q + (1 - q) fam), q the chance of producing it and fam of
+# recognising it. That leaves out the lucky guess, and it still reads q where the learner's own chance was not used: a skill taken
+# for another one, a disengaged guess, a handed or copied answer. On (1): q / p, p = c + (1 - c)(q + (1 - q) fam) the chance of
+# a correct answer (response.observed, whose c may come from GUESS); and never a recall where that chance was replaced, in either
+# format. A constructed answer that was not replaced is always recalled (p = q). q and p are the ones learning reads, so
+# ATT_ETA0_OBS, which shifts only the record, changes nothing here. GAP_DROP_OBS lowers the chance of a correct answer without
+# saying which route it takes from, so the split of those that remain stays q / p. The same draws on and off.
+RECALL_SPLIT = 0
 APPLY_SHARE, SPAN0, SPAN_G = 0.3, 0.3, 0.05
 SPAN_CASE, SPAN_CMP, SPAN_INV = 0.05, 0.25, 0.25
 SIM_MAX, DISC_G, DISC_ERR = 0.6, 0.08, 2.0
@@ -1260,6 +1285,13 @@ USE_KNOWN, USE_ELIM, SPACE_RULE = 1, 1, "v7h"  # switches for ablation (consolid
 # the fragment's own errors (miserr & mis_read), not on a wrong MC answer that option elimination put on the lure;
 # 0 = the code before it.
 ELIM_NO_CORRECT = 1
+# Whose elimination error a handed answer is (ELIM_OWN_ONLY; a defect fix, OFF by default and byte-identical off:
+# checks/test_elim_own_only.py). Not fitted, not registered. Off (0): a wrong multiple-choice answer to a trap question that a friend
+# or the system handed over (support == ANSWER_AI) can be put on the lure by option elimination and logged as the learner's own
+# error (miserr, miserr_elim), though the misconception's own mask leaves handed answers out. On (1): it cannot. The learner's
+# state moves only under ELIM_NO_CORRECT 0, where the logged error would also correct a wrong idea. The elimination draw is made over
+# the same answers and dropped for the handed ones, so the main stream is the same on and off.
+ELIM_OWN_ONLY = 0
 # Fix-queue row 263 (diag/row263_occ_task_fit.py; on by default since 20 Nov): a rich task's fit that varies by
 # sitting (person x task x occasion; Shavelson, Baxter & Gao 1993; Ruiz-Primo, Baxter & Shavelson 1993), own stream per
 # learner, setting and day. 4.79 sets var(p x t) / var(p x t x o, e) to the source's .508 (formula, size.json); 0 = before.
@@ -2937,6 +2969,12 @@ def atl_mult(pi) -> np.ndarray:
     return np.exp(ATL_G * ((pi - pi.mean()) / sd if sd > 0 else np.zeros_like(pi)))
 
 
+def earned_half(w: World, at):
+    """LESSON_KEEPS_HALF: the half-lives at the index at that a lesson may not shorten; 0 where the skill was never practised or
+    taught."""
+    return np.where(w.last_prac[at] >= 0, w.half[at], 0.0)
+
+
 def lessons(w: World, idx=None, ks=None):
     """The curriculum's lesson on its schedule; with ks given, the same attachment path for learners idx (default every
     learner) on components ks, on any day (fix-queue row 11; _lesson_targeted)."""
@@ -2974,7 +3012,10 @@ def lessons(w: World, idx=None, ks=None):
         h = every[hybrid[:, c]]
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
     w.theta[:, ks] += np.where(hybrid, 0.5 * gain, gain)
+    had = earned_half(w, np.s_[:, ks]) if LESSON_KEEPS_HALF else None
     w.half[:, ks] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
+    if had is not None:
+        w.half[:, ks] = np.maximum(w.half[:, ks], had)
     w.last_prac[:, ks] = calendar(w.day)
     if WD_CLOCK:  # row 401: the lesson takes WD_LESSON_S
         w.wd_t = np.minimum(w.wd_t + WD_LESSON_S, WD_DAY_MAX)
@@ -2992,7 +3033,10 @@ def _lesson_present(w: World, rows, ks, A, gain, hybrid, mu):
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
     ix = np.ix_(rows, ks)
     w.theta[ix] += np.where(hybrid, 0.5 * gain, gain)
+    had = earned_half(w, ix) if LESSON_KEEPS_HALF else None
     w.half[ix] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
+    if had is not None:
+        w.half[ix] = np.maximum(w.half[ix], had)
     w.last_prac[ix] = calendar(w.day)
     if WD_CLOCK:
         w.wd_t[rows] = np.minimum(w.wd_t[rows] + WD_LESSON_S, WD_DAY_MAX)
@@ -3025,7 +3069,10 @@ def _lesson_targeted(w: World, idx, ks):
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
     ix = np.ix_(idx, ks)
     w.theta[ix] += np.where(hybrid, 0.5 * gain, gain)
+    had = earned_half(w, ix) if LESSON_KEEPS_HALF else None
     w.half[ix] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
+    if had is not None:
+        w.half[ix] = np.maximum(w.half[ix], had)
     w.last_prac[ix] = calendar(w.day)
     if WD_CLOCK:  # row 401: the lesson takes WD_LESSON_S
         w.wd_t[idx] = np.minimum(w.wd_t[idx] + WD_LESSON_S, WD_DAY_MAX)
@@ -3484,6 +3531,15 @@ def fact_update_stability(w: World, idx, item, success, p, cal, study=False, fee
         add[idx, item], n[idx, item] = fact_add_step(add[idx, item], n[idx, item], seen, not study)
 
 
+def explain_again(w: World, eb, ek, L):
+    """EXPLAIN_EACH: the gains of the second and later explanations by the same friend of the same skill in one call (eb, ek: who
+    explained which skill, one entry an asker), one after another; the first is already in w.theta."""
+    pairs, times = np.unique(np.column_stack([eb, ek]), axis=0, return_counts=True)
+    for t in range(2, times.max(initial=0) + 1):
+        b, k = pairs[times >= t].T
+        w.theta[b, k] += EXPLAIN_GAIN * G_PRACTICE * ROLE_GAIN_SOCIAL * np.maximum(0, 1 - w.theta[b, k] / L[b, k])
+
+
 def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True, tau=None, support=None,
             help_ok=True, cued=None, fmt=None, sel_hi=None, hints=True, feedback=None):
     """One attempt per learner in idx. feedback: the feedback-type lever (FEEDBACK_TYPES; None = the default, answer
@@ -3632,6 +3688,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             if learn:
                 eb, ek = best[explains], ak[explains]
                 w.theta[eb, ek] += EXPLAIN_GAIN * G_PRACTICE * ROLE_GAIN_SOCIAL * np.maximum(0, 1 - w.theta[eb, ek] / L[eb, ek])
+                if EXPLAIN_EACH:
+                    explain_again(w, eb, ek, L)
                 if w.day >= SUMMER_AT:
                     w.help_edges.append(np.column_stack([best, ai]))
     hinted = (support == HINT) | (support == HINT_AI)
@@ -3748,6 +3806,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     land = frag & fired & ~y & mc & bool(USE_ELIM)
     if land.any():
         miserr[land] = u_frag[1][land] < RSP.lure_pick(0.0)
+    if ELIM_OWN_ONLY:  # a handed answer is in pick only: the misconception's mask, and so land, leaves it out
+        miserr[pick & (support == ANSWER_AI)] = False
     if MISVAR:  # c4m: the option a misconception error would land on, fixed before learning moves frac: the fragment's
         # own answers (readout's fired & ~frag) on j, elimination and FRAG's landing on the lure (j = 1)
         land_on = np.where(fired & ~frag, mis_which(w, idx, k_c, w.theta[idx, k_c] / L[idx, k_c]), 1)
@@ -3822,7 +3882,11 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         rt = np.where(copied, rt_c, rt)
     if learn:
         gen = np.select([support == ANSWER_AI, hinted & ~bottom, bottom], [0.0, HINT_GEN, 0.0], 1.0)
-        via_recall = y & (~mc | (w.rng.random(n) < q_rec / np.maximum(q_rec + (1 - q_rec) * fam_f, 1e-9)))
+        if RECALL_SPLIT:  # guess holds the disengaged, the gamed and the copied; p_pre is p before any replacement
+            replaced = guess | confused | (support == ANSWER_AI)
+            via_recall = y & ~replaced & (~mc | (w.rng.random(n) < q_rec / np.maximum(p_pre, 1e-9)))
+        else:
+            via_recall = y & (~mc | (w.rng.random(n) < q_rec / np.maximum(q_rec + (1 - q_rec) * fam_f, 1e-9)))
         effort_bonus = (1 + RE_C * (1 - p)) / (1 + RE_C / 2)
         if KT_FAIL_CREDIT < 0 and REC_LEARN < 0:
             not_recalled = FAIL_LEARN

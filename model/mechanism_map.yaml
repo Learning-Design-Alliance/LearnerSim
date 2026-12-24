@@ -4,6 +4,8 @@
 # '(dead)' when every read there is under a switch that is off at world.py's defaults.
 version: 1
 functions:
+  explain_again: peer-help-networks
+  earned_half: lesson-attachment
   ability: observation-measurement
   age: age-development
   age_precycles: age-development
@@ -738,6 +740,7 @@ constants:
     read_in:
     - _discussion_learning
     - attempt
+    - explain_again (dead)
     - restudy
   MEM_DUR:
     owner: item-memory
@@ -1026,6 +1029,7 @@ constants:
     read_in:
     - _discussion_learning
     - attempt
+    - explain_again (dead)
   ROLE_GAIN_FAIL:
     owner: response-and-within-task-learning
     read_in:
@@ -2184,6 +2188,13 @@ constants:
       to_middle_school: teachers re-drawn at the middle-school move (adolescence, off by default)
   EXPLAIN_GAIN:
     owner: peer-help-networks
+    read_in:
+    - attempt
+    - explain_again (dead)
+  EXPLAIN_EACH:
+    owner: peer-help-networks
+    reason: 'defect fix, off by default: a friend who explains one skill to several askers in a call gains from each explanation,
+      in turn; byte-identical off (checks/test_explain_each.py)'
     read_in:
     - attempt
   MIS_PASS:
@@ -3655,6 +3666,12 @@ constants:
     read_in:
     - attempt (dead)
     - restudy
+  RECALL_SPLIT:
+    owner: response-and-within-task-learning
+    reason: 'defect fix, off by default: the chance that a correct answer was recalled, q / p with the lucky guess counted,
+      and no recall where p was replaced; byte-identical off (checks/test_recall_split.py)'
+    read_in:
+    - attempt
   R231:
     owner: discrimination
     reason: 'row 231 rival form (off): an uncued item''s component choice as a learned skill'
@@ -4451,6 +4468,14 @@ constants:
     - _lesson_targeted
     - build
     - lessons
+  LESSON_KEEPS_HALF:
+    owner: lesson-attachment
+    reason: 'defect fix, off by default: a lesson on a skill already practised or taught never shortens its half-life; byte-identical
+      off (checks/test_lesson_keeps_half.py)'
+    read_in:
+    - _lesson_present (dead)
+    - _lesson_targeted
+    - lessons
   FACT_ADD:
     owner: item-memory
     reason: 'added recall in the fact engine (fact_add_step, fact_recall_p, fact_update_stability), off by default: off
@@ -4534,6 +4559,12 @@ constants:
     owner: misconceptions
     reason: 'row 250 (on): conceptual change follows only an error the fragment itself produced, not a lure option elimination
       chose; misconceptions'' card lists it'
+    read_in:
+    - attempt
+  ELIM_OWN_ONLY:
+    owner: misconceptions
+    reason: 'defect fix, off by default: a wrong answer that was handed over is not the learner''s own option elimination;
+      byte-identical off (checks/test_elim_own_only.py)'
     read_in:
     - attempt
   OCC_PT_SD:

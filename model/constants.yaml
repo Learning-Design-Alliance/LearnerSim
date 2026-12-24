@@ -8921,6 +8921,26 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'default entry generated from world.py (group: v5c); not yet audited'
+- name: EXPLAIN_EACH
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: 'what a learner gains who explains the same skill to several askers in one call; 0: off, one explanation''s gain; 1: each explanation''s, one after another'
+  match:
+    verdict: n/a
+    reason: a switch has no source number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band. Off, outputs are byte-identical (checks/test_explain_each.py). On, each explanation takes the shipped gain at the level the one before it left, so the level never passes the limit.'
 - name: MIS_PASS
   value: 0.1
   line: 750
@@ -14761,6 +14781,26 @@ entries:
   notes: 'Added 20 Nov 2026. Off is bit-identical to the code before it on seed 0 (patterns.main C2 N 1500, the 33 targets,
            the known-answer battery; out/row250-elim-correct/result.json P1). Adopted as the default 20 Nov (the maintainer): a
            re-baseline with the on-arm values of out/row250-elim-correct/result.json.'
+- name: ELIM_OWN_ONLY
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: 'whether a wrong answer handed over by a friend or the system can be logged as the learner''s own elimination error; 0: off, it can; 1: it cannot'
+  match:
+    verdict: n/a
+    reason: a switch has no source number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band. Off, outputs are byte-identical (checks/test_elim_own_only.py). On, the main random stream is unchanged: the elimination draw is made over the same answers and dropped for the handed ones.'
 - name: SPACE_RULE
   value: v7h
   line: 1014
@@ -16790,6 +16830,26 @@ entries:
   audit: []
   notes: 'Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py''s own comment, diag/SOURCE-CHECKS.md
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
+- name: RECALL_SPLIT
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: 'which correct answers on a short item count as recalled; 0: off, chance q / (q + (1 - q) fam) on multiple choice, no lucky guess and no check that the learner''s own chance was used; 1: q / p, and never where that chance was replaced'
+  match:
+    verdict: n/a
+    reason: a switch has no source number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band. Off, outputs are byte-identical (checks/test_recall_split.py). On, the share is Bayes'' rule on response.observed; no size is assumed.'
 - name: R231
   value: 0
   line: 774
@@ -20493,6 +20553,26 @@ entries:
   verified_by: unverified
   audit: []
   notes: 'Registered 26 Nov 2026 at the V1 freeze. Row 422 from row 411 K11 (proposal P2, held). world.py''s comment still says NOT REGISTERED (a pinned file, not edited).'
+- name: LESSON_KEEPS_HALF
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: 'what a lesson does to the half-life of a skill the learner has already practised or been taught; 0: off, it is set to KC_HALF exp(BETA_LAMBDA (A - ENC_MID)) again; 1: it keeps the larger of the two'
+  match:
+    verdict: n/a
+    reason: a switch has no source number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band. Off, outputs are byte-identical (checks/test_lesson_keeps_half.py). A first lesson is the same on and off: the half-life before it is only the array''s starting value.'
 - name: COND_LEVEL
   value: 0.0
   line: 827

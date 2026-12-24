@@ -140,6 +140,14 @@ entries:
     How much a learner gains from explaining something to a friend, as a share of practicing it. Higher means
     more.
   code: attempt
+- id: EXPLAIN_EACH
+  kind: switch
+  part: help
+  name: Every explanation teaches the explainer
+  text: >-
+    When on, a learner who explains the same skill to several classmates at once gains from each
+    explanation. When off, only one counts.
+  code: attempt
 - id: FAIL_LEARN
   kind: constant
   part: growth
@@ -193,6 +201,14 @@ entries:
   text: >-
     How much more learners who can get further in a skill gain from a lesson on it. Higher means bigger
     differences between learners; at zero, how far they can get makes no difference.
+  code: lessons
+- id: LESSON_KEEPS_HALF
+  kind: switch
+  part: growth
+  name: Reteaching never speeds forgetting
+  text: >-
+    When on, a new lesson on a skill the learner has already practised never makes it fade faster than
+    before. When off, the lesson resets how fast it fades.
   code: lessons
 - id: M0
   kind: constant
@@ -373,6 +389,14 @@ entries:
   text: >-
     Sets the gain from rereading separately. Higher means more is learned. Below zero, the shared setting for
     failed recall is used.
+  code: attempt
+- id: RECALL_SPLIT
+  kind: switch
+  part: growth
+  name: Lucky answers are not recall
+  text: >-
+    When on, a right answer that came from a lucky guess, a mix-up of skills or a given answer does not
+    count as recalling it. When off, some of these count.
   code: attempt
 - id: SLOPE_HET
   kind: switch
@@ -1839,6 +1863,14 @@ entries:
   name: Correct only real wrong ideas
   text: >-
     When on, a mistake made by ruling out options does not count as correcting a wrong idea.
+  code: attempt
+- id: ELIM_OWN_ONLY
+  kind: switch
+  part: wrong
+  name: Handed answers show no elimination
+  text: >-
+    When on, a wrong answer that someone else gave the learner is not recorded as the learner's own mistake
+    in ruling out options. When off, it can be.
   code: attempt
 - id: EVERY_SHARE
   kind: constant
