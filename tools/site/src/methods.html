@@ -14,7 +14,7 @@
   <li><a href="#heldout">Findings held out from calibration</a></li>
   <li><a href="#rivals">Rival explanations</a></li>
   <li><a href="#ensemble">The world ensemble</a></li>
-  <li><a href="#advice">The design advice</a></li>
+  <li><a href="#advice">Design guidance</a></li>
   <li><a href="#flights">Test flights on real tutor data</a></li>
   <li><a href="#benchmark">Beside published knowledge-tracing models</a></li>
   <li><a href="#structure">What the estimator can miss</a></li>
@@ -329,18 +329,23 @@
 </section>
 
 <section aria-labelledby="advice">
-<h2 id="advice">The design advice</h2>
-<p class="plain">Given the same simulated learners, the model compares two ways of teaching. Version 1.0.0's design advice, and its reading across the world ensemble, were read on the base used before version 1.2.0. They have not been read on the base version 1.2.0 ships on, so they are not results of version 1.2.0; they remain in versions 1.0.0 and 1.1.0. What version 1.2.0 found about teaching designs is under <a href="#known">known answers</a> and <a href="#mastery">mastery claims</a>.</p>
-<details class="depth"><summary><span class="tag">More detail</span>How a comparison is judged</summary><div class="inner">
-<div class="prose">
-<p>The design advice comes from paired comparisons on the same simulated learners. A comparison is settled when its
-  interval, three standard errors either side of <em>g</em>, lies within one class: the first design ahead (g of at
-  least +0.05), no material difference, or the second design ahead (g of &minus;0.05 or less). The margin of 0.05 is a
-  judgment. A recommendation stands only when every surviving configuration of the world ensemble gives the same clear
-  sign.</p>
+<h2 id="advice">Design guidance</h2>
+<p class="plain">LearnerSim gives no design advice of its own. Guidance on teaching designs is kept in one place, the <a href="https://wiki.learningdesignalliance.org/">learning-design wiki</a>, where each page names the studies behind it and says what is still untested. These are its pages on the designs version 1.0.0 compared.</p>
+<div class="tablewrap">
+<table>
+  <caption>Where to find guidance on each design. Each row summarizes the wiki page as read on 23
+    December 2026; the page is the authority.</caption>
+  <thead><tr><th scope="col">Design choice</th><th scope="col">What the wiki page says, in short</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Spread practice out, or do it all at once</th><td>Spreading the same amount of practice over several sessions can improve later recall. The best gap depends on when the knowledge is needed. <a href="https://wiki.learningdesignalliance.org/principles/spaced-learning/">Spaced learning</a>.</td></tr>
+    <tr><th scope="row">Recall the material, or study it again</th><td>Recall tends to lead to better memory later, when most attempts succeed or are corrected by feedback. On a test a few minutes afterward, studying again can do better. <a href="https://wiki.learningdesignalliance.org/principles/retrieval-practice/">Retrieval practice</a>.</td></tr>
+    <tr><th scope="row">Study worked examples, or solve problems</th><td>Worked examples first may help learners who are new to a structured kind of problem. They help less as learners come to know more, so fade the worked steps. <a href="https://wiki.learningdesignalliance.org/principles/worked-examples/">Worked examples</a> and <a href="https://wiki.learningdesignalliance.org/principles/scaffolding-and-fading/">Scaffolding and fading</a>.</td></tr>
+    <tr><th scope="row">Show a leaderboard, or not</th><td>No public ranking of individuals by default. The page has no study that compares a lasting public leaderboard with private progress, so this default is untested. <a href="https://wiki.learningdesignalliance.org/principles/gamification/">Gamification</a>.</td></tr>
+    <tr><th scope="row">Practice in a game until each level is mastered</th><td>A reusable design for skills that need much practice. The page has no study that tests the whole combination. <a href="https://wiki.learningdesignalliance.org/patterns/game-based-mastery-learning/">Game-based mastery learning</a>.</td></tr>
+  </tbody>
+</table>
 </div>
-</div></details>
-<details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Definitions</summary><div class="inner"><p>For each seed, <i>g</i> = (<i>&#563;</i><sub>A</sub> &minus; <i>&#563;</i><sub>B</sub>) / &radic;((<i>v</i><sub>A</sub> + <i>v</i><sub>B</sub>) / 2) on the same simulated learners, a standardized mean difference without Hedges' correction. The advice's interval is <i>g</i> plus or minus three standard errors across seeds; classes are set by a margin of 0.05.</p></div></details>
+<p class="prose">Version 1.0.0's own comparisons of these designs, with their sizes, are in <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0">its research release</a>. They are what the simulator predicts, not evidence about real learners. They were read on the base used before version 1.2.0, so they are not results of version 1.2.0. What version 1.2.0 found about teaching designs is under <a href="#known">known answers</a> and <a href="#mastery">mastery claims</a>.</p>
 </section>
 
 <section aria-labelledby="flights">
