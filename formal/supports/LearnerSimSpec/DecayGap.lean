@@ -143,7 +143,7 @@ theorem hyp_gap_two_iff {E₁ E₂ h₁ h₂ t₁ t₂ : ℝ} (hE₁ : 0 < E₁)
     rw [he]
     ring
 
-/-! ## The spec instances (`Memory.lean`, spec of version 1.1.0) -/
+/-! ## The spec instances (`Memory.lean`, spec of version 1.2.0) -/
 
 /-- `_g9_m1_ret` a delay `d ≥ 0` after the last event, with the guard below the stability: `log ret = -d / S`. -/
 theorem log_ret_at (c : C) (s : St) {d : ℝ} (hd : 0 ≤ d) (hS : c.eps ≤ s.S) :

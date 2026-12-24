@@ -350,10 +350,10 @@ saw 60 of the 151 entries without saying so. Every reader now goes through `targ
 every part (`targets_files.sha256()`). `tools/check_targets_reads.py`, run in CI, fails on any script that builds the
 path to `targets.yaml` itself.
 
-- `target_registry.load()`: 151 entries (was 60), as in the private repository's unsplit file.
-- `subsystems.py --export` here against the private code's export from a clean copy of its current head: the same five
+- `target_registry.load()`: 151 entries (was 60), as in the unsplit file before the split.
+- `subsystems.py --export` here against the export of the development copy it was ported from: the same five
   blocks with the same members and the same targets. The static statement and edge counts differ by the two world.py
-  switches the private repository holds and this one does not yet (fix-queue rows 406 and 407), not by this change.
+  switches that copy holds and this one does not yet (fix-queue rows 406 and 407), not by this change.
 - The fast tier passes, unchanged (376 values exact, 41 of 41 targets).
 
 ## 8. The summer sittings' occasion draws (added 24 Nov 2026, D0022)

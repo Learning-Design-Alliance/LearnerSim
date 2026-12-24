@@ -1,4 +1,4 @@
-# D0089 E3's nested learner level is off by default
+# D0090 E3's nested learner level is off by default
 
 Recorded 23 Dec 2026. Replaces the default set in [D0080](D0080-e3-nest-default.md); its claim rule stands for a model that
 has the level. Made by an agent, under the programme's rule for an agent's own pull request. A minor change under VERSIONING.md:

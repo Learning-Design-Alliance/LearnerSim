@@ -45,6 +45,7 @@ functions:
   fires: misconceptions
   rise_gate: misconceptions
   frag_share: misconceptions
+  _gfix_kept: memory-forgetting
   goals: goals-behaviour
   _ic_at: memory-forgetting
   _ic_extend: memory-forgetting
@@ -3783,8 +3784,9 @@ constants:
     - _g9_f1_event
   G9_GFIX:
     owner: memory-forgetting
-    reason: 'G9''s labile part decays once: the component decay also shrinks G (D0060); 0 off, byte-identical (checks/test_g9_gfix.py)'
+    reason: 'G9''s labile part decays once: the component decay also shrinks G (D0060); 0 off, byte-identical (checks/test_g9_gfix.py); 2 and 3 split the loss another way (D0089, checks/test_g9_split_laws.py)'
     read_in:
+    - _gfix_kept
     - decay_to
   G9_M1_M:
     owner: memory-forgetting

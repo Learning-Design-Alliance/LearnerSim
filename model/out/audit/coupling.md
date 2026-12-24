@@ -21,7 +21,7 @@ trace when the stub is committed). Six runs in all, at most two at once.
 - **Conjunctive (AND) structure exists.** XES3G5M: 2,425 of 11,203 triples SUPPORTED (21.6%), median interaction
   +0.100 (`conjunctive/STAGE3.md` l.3, 39–46). There is no shrinking of the interaction with expertise
   (`conjunctive/CHUNKING.md`).
-- Positivity: 1 edge supported, 5 contradicted, 13,114 unknown across eight corpora (`overlap/ATLAS.md`).
+- Positivity: 1 edge supported, 5 contradicted, 13,114 unknown across eight corpora (the overlap study).
 
 **(b) Home, SES, school change.**
 - H-MOVE (`a separate study`): the pre-registered CONTEXT-RELATIVE verdict on Eedi does not

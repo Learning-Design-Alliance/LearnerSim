@@ -416,7 +416,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     data drawn from E3's model with the corpus's exposure, it is a per-corpus calibration worth trying. It is not
     recommended where that recovery check fails (for example, many sparse items per component, where the bias enters
     through stage 1's items, which the option holds): check recovery on the corpus first. It is not a default.
-    nest (D0080, D0089; "E3's nested learner level: how calibrate sets it" below): "default" is E3_NEST, which is None:
+    nest (D0080, D0090; "E3's nested learner level: how calibrate sets it" below): "default" is E3_NEST, which is None:
     the level is off. "on" is D0080's calibration (E3_WITH_NEST): it turns NEST on for the calibrated model, at the
     variances select_nest chooses on nest_select (an Att of selection learners, kept apart from the calibration
     learners) when one is given, else at NEST_DEFAULT; m.meta["nest"] holds them and m.meta["nest_default"] how they
@@ -1979,7 +1979,7 @@ def pick_nest(scores: dict):
 
 
 # ---------------------------------------------------------------- E3's nested learner level: how calibrate sets it
-# OFF BY DEFAULT since D0089 (E3_NEST None). Later pre-registered development readings, on other public corpora, found it
+# OFF BY DEFAULT since D0090 (E3_NEST None). Later pre-registered development readings, on other public corpora, found it
 # better overall and worse on a learner's first answers on a component on some of them, which the adoption rule does not
 # allow. What follows is D0080's default, which calibrate(nest="on") still gives byte for byte (E3_WITH_NEST).
 # The research programme's pre-registered development readings (two corpora, each spent; the 11 Dec adoption rule:
@@ -1998,7 +1998,7 @@ def pick_nest(scores: dict):
 # At run time a NEST turned on that way (m.meta["nest_default"]) that meets an option it is not built with (the graph prior, K16
 # loadings, the random-effect option, the format offset) resolves to off, and the output says so (out["nest_off"]);
 # a NEST whose variances are set by hand still raises there (checks/test_e3_nest_default.py).
-E3_NEST = None                                    # calibrate(nest="default"): off (D0089); "on" is D0080's default
+E3_NEST = None                                    # calibrate(nest="default"): off (D0090); "on" is D0080's default
 NEST_DEFAULT = {"su2": 0.1, "sd2": 0.025}         # nest="on" with no selection learners
 NEST_OFF = {"su2": 0.0, "sd2": 0.0}
 CLAIM_LEVEL = "shared"
@@ -2008,7 +2008,7 @@ CLAIM_LEVEL_RULES = ("shared", "component")
 def e3_nest_default(nest, nest_select=None, lik=False, gap_term=None, item_unc=None, graph=None,
                     loadings_tau="default") -> tuple:
     """Resolve calibrate's nest: (spec, notes), spec None (off), "select" (select_nest on nest_select), "fallback"
-    (NEST_DEFAULT) or {"su2", "sd2"} (by hand). "default" is E3_NEST (None, off: D0089). notes lists an "on" resolved
+    (NEST_DEFAULT) or {"su2", "sd2"} (by hand). "default" is E3_NEST (None, off: D0090). notes lists an "on" resolved
     to off, with why, and selection learners the level being off leaves unused. A spec by hand where NEST is not built raises."""
     k16 = loadings_tau is not None and not (loadings_tau == "default" and E3_LOADINGS_TAU is None)
     built = ("the graph prior" if graph is not None else "K16 loadings" if k16

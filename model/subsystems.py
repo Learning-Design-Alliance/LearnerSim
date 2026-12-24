@@ -1,5 +1,5 @@
 """
-The whole-learner simulator's subsystem map (David, 4 Nov 2026: "how self-contained parts of the system are (holons)
+The whole-learner simulator's subsystem map (the maintainer, 4 Nov 2026: "how self-contained parts of the system are (holons)
 ... subsystems with fewer dependencies we can get right before integrating them"). PLAYBOOK §5b, "Validation
 hierarchy".
 
@@ -54,7 +54,7 @@ Four layers, all from files already in the repo; nothing is run and no corpus is
    phase blocks: each mechanism split by the step phase its statements run in (tangle_classification.py), causal
    routes only, and the strongly connected components of the same-step graph taken as blocks; boundary inputs are
    lagged inputs, same-step inputs from upstream blocks and buses, each with how it can be driven (planted state, a
-   fixed schedule, or real data named from data/ATLAS.md). Written to its own file; the mechanism-level export is
+   fixed schedule, or real data named from the registered datasets). Written to its own file; the mechanism-level export is
    unchanged.
 
     python3 subsystems.py --export        out/ledger/subsystems.json (nodes, static and empirical edges, blocks,
@@ -1757,7 +1757,7 @@ def summary_hierarchy(S):
 # ----------------------------------------------------------------------------------------------- phase-split mode
 
 OUT_PHASE = HERE / "out" / "ledger" / "subsystems-phase.json"
-# Real data that can drive a boundary input of a phase block (data/ATLAS.md, registered datasets; capability index in
+# Real data that can drive a boundary input of a phase block (registered datasets; capability index in
 # brackets). Keyed by the variable (a world attribute or a function's return), read by hand 4 Nov 2026 against what the
 # variable holds in world.py. A variable with no entry has no dataset that observes it at its grain.
 PHASE_DATA = {
@@ -1814,7 +1814,7 @@ def phase_split():
     attempt, day, week or harness call), same-step edges from upstream blocks (the condensation is acyclic, so these
     come from blocks that finish first in the step), and the buses its mechanisms read with writers outside it (bus
     reads are at mechanism grain: the route record keeps private routes only). Each is driven by planted state, a
-    fixed schedule, or real data (PHASE_DATA names the data/ATLAS.md dataset where one observes the variable). A
+    fixed schedule, or real data (PHASE_DATA names the registered dataset where one observes the variable). A
     member mechanism's own state written in its other phases is also an input, at the same grain (the route record
     has no route within one mechanism). Targets judgeable on a node alone: hierarchy()'s rule (every reader and every
     ablation mover of the target is a member mechanism) at phase grain, so each of those mechanisms must have ALL its
@@ -2085,7 +2085,7 @@ def phase_split():
                    "out/ledger/subsystems.json", "tangle_classification.py (routes, phases; run here, not read from "
                    "its JSON)"],
         "rule": " ".join(phase_split.__doc__.split()),
-        "phase_data_source": "data/ATLAS.md (registered datasets, capability index), read by hand 4 Nov 2026",
+        "phase_data_source": "registered datasets (capability index), read by hand 4 Nov 2026",
         "summary": {"units": len(units), "same_step_edges": len(same), "lagged_edges": len(lag),
                     "blocks": len(blocks), "multi_unit_blocks": [b["size"] for b in multi],
                     "within_block_edges": sum(len(b["within_edges"]) for b in blocks),
