@@ -17,6 +17,9 @@ jobs:
       - name: Name check (tools/namecheck.py; its rules are the NAMECHECK_PATTERNS secret, never in the repository)
         env:
           RULES: ${{ secrets.NAMECHECK_PATTERNS }}
+          # GitHub gives no secret to a pull request from a fork, or to a fork's own runs. There the check covers file sizes
+          # only and says so; a maintainer runs it with the rules before merging (contributing/TRIAGE.md).
+          NAMECHECK_FORK: ${{ github.repository != 'Learning-Design-Alliance/LearnerSim' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) }}
         run: |
           rules="$(mktemp)"
           printf '%s\n' "$RULES" > "$rules"
@@ -150,6 +153,14 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_spec_properties.py
+      - name: "Idle time in one call or in several leaves the same state, in every built memory form; #665 is a strict known failure (checks/test_step_invariance.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_step_invariance.py
+      - name: "An event leaves the learners who took no part unchanged, byte for byte (checks/test_locality.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_locality.py
       - name: "The durable-trace rules' shares against their documented laws, in extended precision (checks/test_g9_durable_laws.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -174,83 +185,6 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 tools/mutation_statistics.py --survivors
-      - name: "E3's K16 free-loading option: off byte-identical, nests E3 at zero departure, scale step (checks/test_e3_loadings.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_e3_loadings.py
-      - name: "E3's general_forgetting option, off by default: off byte-identical, NoForget is spare_general, FORGET's own law is E3, variance monotone in the general time constant (checks/test_e3_general_forgetting.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_e3_general_forgetting.py
-      - name: "ACT-R's claim clock is an answer's: exact, on Hypothesis logs, failing on broken clocks, with its reach (checks/test_claim_clock.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_claim_clock.py
-      - name: "E3's day-split forgetting law, off by default: ACT-R within the day and the curve across days bit for bit, a claim reads what an answer would, failing on broken day rules, with its reach (checks/test_e3_day_split.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_e3_day_split.py
-      - name: "E3's graph prior and K16 loading fit, options off by default: off byte-identical, w 0 is E3, TAU -> 0 keeps N1 (checks/test_e3_graph_prior.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_e3_graph_prior.py
-      - name: "E3's calibration defaults, EB item pooling with K16 off (D0078): the EB widths bounded, no-row items at their centre, s -> 0 the centre and s -> inf the unpooled fit; the default is the pooled stage 3 without K16; E3_POOL_K16P is K16 on the pooled stage 3; E3_EARLIER keeps the earlier rule (checks/test_e3_pool_k16p.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_e3_pool_k16p.py
-      - name: "E3's stage-1 ability step settles for every learner: a planted learner the unchecked steps never settle on, steep worlds, bit for bit where they did settle (checks/test_e3_theta_settles.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_e3_theta_settles.py
-      - name: "E3's unit level, flat form, an option off by default: off unchanged, one unit per module is the module model (checks/test_e3_unit_level.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_e3_unit_level.py
-      - name: "E3's practice counted on nodes of its own, an option off by default: off unchanged, on the components it is the default bit for bit, counts equal a count by hand for node ids above 4,096, answers without the model's nodes refused (checks/test_e3_practice_nodes.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_e3_practice_nodes.py
-      - name: "The half-life of that count, off by default: off unchanged bit for bit, the count within its derived rounding bound of exact arithmetic down to subnormal values, each planted fault caught (checks/test_e3_practice_half_life.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_e3_practice_half_life.py
-      - name: "E3's MML stage 2 (calibrate(stage2='mml', cycles=1|2)), an option off by default: off byte-identical to the code before it, the synthetic static check recovers the shares within .03, parity with the reference implementation, its invariants as property tests (checks/test_e3_mml.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: |
-          # the pre-option code is read from git history, which a shallow checkout cuts
-          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
-          python3 checks/test_e3_mml.py
-      - name: "E3's INFL weeks-out accuracy interval layer: off is RAW bit for bit, factor >= 1, intervals nest, point unchanged (checks/test_e3_infl.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_e3_infl.py
-      - name: "EB with its day variance scaled (DAYF): factor 1 is EB bit for bit, 0 removes w, E3 untouched, ties to 1 (checks/test_e3_re_day_scale.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_e3_re_day_scale.py
-      - name: "E3's nested learner level (NEST) in the filter: off byte-identical, sd2 0 is the single learner level and su2 0 the format offset exactly, one format label is the single level at su2 + sd2, its variances only shrink (checks/test_e3_nest.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_e3_nest.py
-      - name: "E3's nested learner level by default (D0080): calibrate(nest=None), E3_BEFORE_NEST and E3_EARLIER are the code before it byte for byte; the default is NEST_DEFAULT or select_nest's choice on selection learners, set on the finished model; its corners are the single level and the format offset exactly; the shared-level claim rule adds nest_claim's level, its variance only shrinks, claims move monotonically with it; a default beside an option it is not built with resolves to off (checks/test_e3_nest_default.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: |
-          # the code before the default is read from git history, which a shallow checkout cuts
-          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
-          python3 checks/test_e3_nest_default.py
-      - name: "E3's claim read decays to the claim time by default (D0081): read='filter' is the code before it byte for byte; the default is the earlier read with decay_read set; one discount in (0, 1] on Q and Sv, N unchanged; the decayed evidence never grows later (checks/test_e3_claim_read.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: |
-          # the code before the default is read from git history, which a shallow checkout cuts
-          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
-          python3 checks/test_e3_claim_read.py
-      - name: "The cold-unit combiner (D0084): form within a day is on by default and 0 on the first answer of a day, the COVAR-neighbourhood term is off, a term that is off is not read, a zero score changes nothing, the target row is never read, the map reads MAP learners only (checks/test_covar_term.py)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_covar_term.py
       - name: "The feedback-type lever: default byte-identical (and to the pre-lever world.py), kr = none, draws aligned, successes untouched, failures ordered on the day's first attempt, the same-day reversal pinned as a hole, the cumulative direction (checks/test_feedback_type.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -262,10 +196,6 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_fact_engine_levers.py
-      - name: "The no-age-input rival's switch, off byte-identical and acting only past cycle 0 (checks/test_no_age_input.py; #342)"
-        env:
-          OMP_NUM_THREADS: "1"
-        run: python3 checks/test_no_age_input.py
       - name: The no_board ablation arm nulls the leaderboard and is off at the defaults (checks/test_no_board_arm.py; LearnerSim 472)
         env:
           OMP_NUM_THREADS: "1"
@@ -399,6 +329,101 @@ jobs:
           python3 checks/test_cue_cap.py
       - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
         run: python3 checks/test_disc_v2_sealing.py
+  # The state estimator's own tests, apart from `spec` so that the two run at once.
+  spec-estimator:
+    # The Lean spec of the code (formal/supports/LearnerSimSpec/README.md): its drift guard, which fails when specified
+    # code changes and its spec is neither updated nor marked unchanged, and its property tests on the real code path.
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions and hypothesis
+        run: python3 -m pip install -r model/requirements.txt -r checks/requirements-spec.txt
+      - name: "E3's K16 free-loading option: off byte-identical, nests E3 at zero departure, scale step (checks/test_e3_loadings.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_loadings.py
+      - name: "E3's general_forgetting option, off by default: off byte-identical, NoForget is spare_general, FORGET's own law is E3, variance monotone in the general time constant (checks/test_e3_general_forgetting.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_general_forgetting.py
+      - name: "ACT-R's claim clock is an answer's: exact, on Hypothesis logs, failing on broken clocks, with its reach (checks/test_claim_clock.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_claim_clock.py
+      - name: "E3's day-split forgetting law, off by default: ACT-R within the day and the curve across days bit for bit, a claim reads what an answer would, failing on broken day rules, with its reach (checks/test_e3_day_split.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_day_split.py
+      - name: "E3's graph prior and K16 loading fit, options off by default: off byte-identical, w 0 is E3, TAU -> 0 keeps N1 (checks/test_e3_graph_prior.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_graph_prior.py
+      - name: "E3's calibration defaults, EB item pooling with K16 off (D0078): the EB widths bounded, no-row items at their centre, s -> 0 the centre and s -> inf the unpooled fit; the default is the pooled stage 3 without K16; E3_POOL_K16P is K16 on the pooled stage 3; E3_EARLIER keeps the earlier rule (checks/test_e3_pool_k16p.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_pool_k16p.py
+      - name: "E3's stage-1 ability step settles for every learner: a planted learner the unchecked steps never settle on, steep worlds, bit for bit where they did settle (checks/test_e3_theta_settles.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_theta_settles.py
+      - name: "E3's unit level, flat form, an option off by default: off unchanged, one unit per module is the module model (checks/test_e3_unit_level.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_unit_level.py
+      - name: "E3's practice counted on nodes of its own, an option off by default: off unchanged, on the components it is the default bit for bit, counts equal a count by hand for node ids above 4,096, answers without the model's nodes refused (checks/test_e3_practice_nodes.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_practice_nodes.py
+      - name: "The half-life of that count, off by default: off unchanged bit for bit, the count within its derived rounding bound of exact arithmetic down to subnormal values, each planted fault caught (checks/test_e3_practice_half_life.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_practice_half_life.py
+      - name: "E3's MML stage 2 (calibrate(stage2='mml', cycles=1|2)), an option off by default: off byte-identical to the code before it, the synthetic static check recovers the shares within .03, parity with the reference implementation, its invariants as property tests (checks/test_e3_mml.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the pre-option code is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_e3_mml.py
+      - name: "E3's INFL weeks-out accuracy interval layer: off is RAW bit for bit, factor >= 1, intervals nest, point unchanged (checks/test_e3_infl.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_infl.py
+      - name: "EB with its day variance scaled (DAYF): factor 1 is EB bit for bit, 0 removes w, E3 untouched, ties to 1 (checks/test_e3_re_day_scale.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_re_day_scale.py
+      - name: "E3's nested learner level (NEST) in the filter: off byte-identical, sd2 0 is the single learner level and su2 0 the format offset exactly, one format label is the single level at su2 + sd2, its variances only shrink (checks/test_e3_nest.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_nest.py
+      - name: "E3's nested learner level by default (D0080): calibrate(nest=None), E3_BEFORE_NEST and E3_EARLIER are the code before it byte for byte; the default is NEST_DEFAULT or select_nest's choice on selection learners, set on the finished model; its corners are the single level and the format offset exactly; the shared-level claim rule adds nest_claim's level, its variance only shrinks, claims move monotonically with it; a default beside an option it is not built with resolves to off (checks/test_e3_nest_default.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the code before the default is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_e3_nest_default.py
+      - name: "E3's claim read decays to the claim time by default (D0081): read='filter' is the code before it byte for byte; the default is the earlier read with decay_read set; one discount in (0, 1] on Q and Sv, N unchanged; the decayed evidence never grows later (checks/test_e3_claim_read.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the code before the default is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_e3_claim_read.py
+      - name: "The cold-unit combiner (D0084): form within a day is on by default and 0 on the first answer of a day, the COVAR-neighbourhood term is off, a term that is off is not read, a zero score changes nothing, the target row is never read, the map reads MAP learners only (checks/test_covar_term.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_covar_term.py
+      - name: "The no-age-input rival's switch, off byte-identical and acting only past cycle 0 (checks/test_no_age_input.py; #342)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_no_age_input.py
   model-checks:
     # The simulator's own checks, about six minutes, in a job of its own beside the others.
     if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
@@ -638,6 +663,15 @@ jobs:
       - name: The wiki-reference check's own tests, on a synthetic learning-wiki (checks/test_check_wiki_refs.py)
         if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
         run: python3 checks/test_check_wiki_refs.py
+      - name: Every test file and test function is run by a workflow, or says why not (checks/test_ci_wiring.py)
+        if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+        run: python3 checks/test_ci_wiring.py
+      - name: A new iterative answer says whether it settled (tools/check_settles.py)
+        if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+        run: |
+          python3 checks/test_check_settles.py
+          # on a pull request HEAD is the merge commit, so its first parent is the branch it merges into
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then python3 tools/check_settles.py --against HEAD^1; fi
       - name: Steward kit rehearsal on its synthetic file (steward/run.py)
         if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
         run: |
@@ -649,6 +683,23 @@ jobs:
           for r in offer-log assigned-items long-retention eedi-human-codes; do
             python3 steward/requests/drq.py selftest "$r" | tail -1 | grep -q "SELF-TEST PASS"
           done
+  contributions:
+    # The small files contributors add (papers, datasets, summaries, rival rules) and the tools they use. It needs no
+    # secret, so it runs the same on a fork. A DOI registry that cannot be reached is reported and does not fail.
+    if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0  # v6.0.3
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned versions and hypothesis
+        run: python3 -m pip install -r model/requirements.txt -r checks/requirements-spec.txt
+      - name: Papers, datasets, summaries and rival rules in contributing/ (tools/check_entries.py)
+        run: python3 tools/check_entries.py --rivals
+      - name: Those tools accept what is right and refuse what is not (checks/test_contributing.py)
+        run: python3 checks/test_contributing.py
   plain-names:
     # Every id a reader meets has a plain name and a definition whose directions agree with the code. A pull request that adds
     # a constant, target, mechanism or known-answer test adds its entry to model/plain_names.yaml.

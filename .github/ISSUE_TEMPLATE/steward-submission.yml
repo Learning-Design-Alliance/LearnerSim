@@ -1,5 +1,5 @@
-name: Data steward - offer data or return a run
-description: You hold data the maintainers cannot read, and will run the sealed scorer on it and return aggregates only.
+name: Data steward - run the model's full scorer on data you hold
+description: For a formal test on data we have never seen. To send a few totals instead, use "Add a dataset or a summary".
 title: "Steward: <dataset name>"
 labels: ["kind:steward", "rung:C6"]
 body:
@@ -28,8 +28,8 @@ body:
   - type: textarea
     id: governance
     attributes:
-      label: Licence and consent
-      description: The licence, the consent basis, whether AI processing is allowed, and who approved the research use.
+      label: License and consent
+      description: The license, the consent basis, whether AI processing is allowed, and who approved the research use.
     validations: {required: true}
   - type: checkboxes
     id: promises
