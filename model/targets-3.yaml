@@ -6655,21 +6655,13 @@ entries:
     - 0.0279
     - 0.0452
     at: '2026-11-10'
-    how: the source's printed 95% interval on the lag-1 session-mean excess, +0.0370 [+0.02795, +0.04518] (out/xes-result.json
-      R2.sessions.lag1), rounded once and outward to 4 dp; no conversion
-  band_basis: 'XES3G5M R2 across sessions: excess correlation of session-mean Pearson residuals between a learner''s consecutive
-    qualifying sessions (>= 5 answers; a session ends at a gap > 30 min), point +0.0370, 95% learner-bootstrap interval [+0.02795,
-    +0.04518], 91,925 session pairs (README R2 table: +0.037 [+0.028, +0.045]). Band = that interval, rounded outward once.
-    SIGN: positive; the interval excludes 0, so ''does not carry'' is the pre-registered THRESHOLD verdict (CARRIES needs
-    >= 0.05 with CI lower > 0; DOES NOT CARRY when CI upper < 0.05), not a null: a good or bad session predicts the next one
-    weakly but reliably. A world with exactly no carry-over (0) fails this band, and so does one that carries >= .05.'
+    how: 'the source''s 95% interval on this statistic, rounded once and outward to 4 dp; no conversion'
+  band_basis: 'The band is the source''s 95% learner-bootstrap interval for the lag-1 correlation of session-mean residuals between a learner''s consecutive qualifying sessions (at least 5 answers; a session ends at a gap over 30 minutes), in XES3G5M, rounded once and outward. The estimate and the verdict are not shown: withheld until the study it comes from is published; the setting stands as set.'
   type: constant
-  type_basis: one printed estimate with a 95% interval for one statistic in one corpus (PLAYBOOK 4.1); lags 2-5 (+0.031, +0.018,
-    +0.012, +0.002) are printed too, and a decision may make it a function over session lag
+  type_basis: 'one estimate with a 95% interval for one statistic in one corpus (PLAYBOOK 4.1); later lags are printed too, and a decision may make it a function over session lag'
   source:
     citation: 'Withheld until the study it comes from is published; the setting stands as set.'
-    locator: residual-structure README, R2 table row 'session-mean correlation, next session'; out/xes-result.json R2.sessions.lag1
-      and R2.across_sessions_verdict (DOES NOT CARRY); residuals.py docstring R2 'Across sessions'
+    locator: 'the study''s README, R2 table row ''session-mean correlation, next session'''
     read_level: FULL
     licence: 'XES3G5M: repository MIT, data licence unstated; treated as research use, non-redistributable (data/data-sources.json
       xes3g5m); only aggregates are committed'
@@ -6723,16 +6715,11 @@ entries:
       handling: declared
       conversion: none
   uncertainty:
-    source_se: '95% learner-bootstrap interval [+0.02795, +0.04518] on +0.0370 (500 resamples), 91,925 session pairs. One
-      corpus only: the replication corpus is reserved, so no between-corpus spread enters the band'
+    source_se: '95% learner-bootstrap interval (500 resamples), 91,925 session pairs. One corpus only: the replication corpus is reserved, so no between-corpus spread enters the band'
     mc_se: 'unspecified: no harness computes the key'
     reference_reliability: 'unspecified: a residual correlation has no test-retest reference; the study''s ceiling is its
       own model-world null (see estimand.estimator)'
-    declared_mismatch: 'DETECTION FLOOR GAP: the synthetic floor planted no carry-over. W2 (AR(1) state reset each session)
-      checked only that the instrument does NOT read CARRIES when nothing carries; no world planted carry across sessions,
-      so the instrument''s power to read CARRIES (>= .05) is not established. The point and interval are what the data gave;
-      the THRESHOLD verdict ''does not carry'' rests on an uncalibrated positive side. One corpus; the band is a sampling
-      interval only.'
+    declared_mismatch: 'DETECTION FLOOR GAP: the synthetic floor planted no carry-over between sessions, so the instrument''s power to detect one is not established. One corpus; the band is a sampling interval only.'
   age_status: unspecified
   age_note: XES3G5M is a primary-school mathematics platform (TAL Education); learner ages are not in the corpus; not in the
     age catalogue
@@ -6749,14 +6736,11 @@ entries:
   staged: 'targets.STAGED_DRAFT_1 (draft): adopted by no registration; a decision moves it'
   mechanism:
   - effort-state
-  sign: 'positive: excess r > 0 (interval excludes 0) and below the pre-registered .05 carry threshold; a negative or zero
-    value fails, and so does >= .05'
+  sign: 'Withheld until the study it comes from is published; the setting stands as set.'
   mapping_basis: 'a separate study and residuals.py docstring (estimand, verdict rules, CHANGES 1-5); out/xes-result.json'
   mapping_record: 'this entry (10 Nov 2026, draft; item finding-session-structure)'
   provisional: true
-  grading: 'ungraded (no `clauses:` block, so --grade-worklist --blind lists the key): the clause ids and texts for the two
-    blind graders are in out/audit/session-structure-blind-inputs-2026-11-10/CLAUSES.yaml, grade-free. Clauses: dir (positive,
-    small), size (below .05: does not carry).'
+  grading: 'ungraded (no `clauses:` block, so --grade-worklist --blind lists the key). The clause texts for the two blind graders: withheld until the study it comes from is published; the setting stands as set.'
 - key: SS2_momentary_lag1_r
   pattern: SS2
   band:
@@ -6774,26 +6758,13 @@ entries:
     - 0.0403
     - 0.0488
     at: '2026-11-10'
-    how: the source's printed 95% interval on the next-submission same-session lag-1 excess, +0.0449 [+0.04030, +0.04878]
-      (out/xes-batches.json next_submission), rounded once and outward to 4 dp; no conversion
-  band_basis: 'XES3G5M excess lag-1 residual correlation between consecutive answers in the same session that were SUBMITTED
-    SEPARATELY (different millisecond timestamps): point +0.0449, 95% learner-bootstrap interval [+0.04030, +0.04878], 387,565
-    pairs (out/xes-batches.json, README ''Exploratory''). Chosen over the pre-registered all-pairs figure, excess lag-1 +0.1054
-    [+0.1018, +0.1089] (R2 STREAKS LOCAL), because 51% of XES3G5M''s consecutive answers share one timestamp (one submitted
-    set), whose pairs read +0.142 and confound a sitting''s state with within-set item dependence (testlets); a simulator
-    with no submitted sets cannot be read against that. CAVEAT for the graders: the split is EXPLORATORY, written after the
-    real R2 was read and carrying no verdict (a forking-path risk); the pre-registered alternatives are excess lag-1 +0.1054
-    [+0.1018, +0.1089] and LOCAL lag-1 (session mean removed) +0.0353 [+0.0330, +0.0376]. SIGN: positive (adjacent answers
-    share a surprise). The decay is printed too: excess lag 2/5/10 +0.081/+0.046/+0.016 (all pairs); LOCAL turns negative
-    from lag 5.'
+    how: 'the source''s 95% interval on this statistic, rounded once and outward to 4 dp; no conversion'
+  band_basis: 'The band is the source''s 95% learner-bootstrap interval for the lag-1 residual correlation between consecutive answers in the same session that were submitted separately (different timestamps), in XES3G5M. It is used instead of the all-pairs figure because answers submitted together share a timestamp, which confounds a state in the sitting with dependence between questions of one set; a simulator with no submitted sets cannot be read against that. CAVEAT for the graders: the split is EXPLORATORY, written after the pre-registered figure was read (a forking-path risk), rounded once and outward. The estimate and the verdict are not shown: withheld until the study it comes from is published; the setting stands as set.'
   type: constant
-  type_basis: one printed estimate with a 95% interval (PLAYBOOK 4.1); the lag profile is printed for the all-pairs statistic
-    only, so a function target over lag would rest on the confounded pairs
+  type_basis: 'one estimate with a 95% interval (PLAYBOOK 4.1); a lag profile is printed for the all-pairs statistic only, so a function target over lag would rest on the confounded pairs'
   source:
     citation: 'Withheld until the study it comes from is published; the setting stands as set.'
-    locator: 'residual-structure README, ''Exploratory, not pre-registered: answers submitted together (batches.py)'' table,
-      row ''next submission, same session''; out/xes-batches.json next_submission; README R2 table and out/xes-result.json
-      R2.lags.lag1 for the pre-registered alternatives'
+    locator: 'the study''s README, ''Exploratory, not pre-registered: answers submitted together'' table, row ''next submission, same session''; the R2 table for the pre-registered alternatives'
     read_level: FULL
     licence: 'XES3G5M: repository MIT, data licence unstated; treated as research use, non-redistributable (data/data-sources.json
       xes3g5m); only aggregates are committed'
@@ -6831,8 +6802,7 @@ entries:
     mismatches:
     - field: estimand (submitted sets)
       harness: the simulator has no submitted sets of answers, so every within-session pair is a next-submission pair
-      source: XES3G5M pairs restricted to different submissions; 51% of consecutive answers share a timestamp and are excluded
-        from this figure
+      source: 'XES3G5M pairs restricted to different submissions; answers sharing a timestamp are excluded from this figure'
       handling: declared
       conversion: none
     - field: estimator (base model)
@@ -6846,15 +6816,11 @@ entries:
       handling: declared
       conversion: none
   uncertainty:
-    source_se: 95% learner-bootstrap interval [+0.04030, +0.04878] on +0.0449 (500 resamples), 387,565 pairs; exploratory
-      statistic (no pre-registered verdict). One corpus only
+    source_se: '95% learner-bootstrap interval (500 resamples), 387,565 pairs; exploratory statistic (no pre-registered verdict). One corpus only'
     mc_se: 'unspecified: no harness computes the key'
     reference_reliability: 'unspecified: a residual correlation has no test-retest reference; the study''s ceiling is its
       own model-world null (see estimand.estimator)'
-    declared_mismatch: The band's statistic is exploratory, chosen after the pre-registered figure was read (FORK risk for
-      the graders to weigh). The synthetic floor's W2 (AR(1) within-session state) was read by the pre-registered lag-1 statistic
-      as STREAKS LOCAL (+0.023), so the instrument detects a planted within-session state; the next-submission split itself
-      had no floor. A sampling interval only; one corpus.
+    declared_mismatch: 'The band''s statistic is exploratory, chosen after the pre-registered figure was read (FORK risk for the graders to weigh). The synthetic floor planted a within-session state for the pre-registered lag-1 statistic; the next-submission split itself had no floor. A sampling interval only; one corpus.'
   age_status: unspecified
   age_note: XES3G5M is a primary-school mathematics platform (TAL Education); learner ages are not in the corpus; not in the
     age catalogue
@@ -6871,14 +6837,12 @@ entries:
   staged: 'targets.STAGED_DRAFT_1 (draft): adopted by no registration; a decision moves it'
   mechanism:
   - effort-state
-  sign: 'positive: excess lag-1 r > 0 (adjacent answers in a sitting share a surprise); zero or negative fails'
+  sign: 'Withheld until the study it comes from is published; the setting stands as set.'
   mapping_basis: 'a separate study and residuals.py docstring (estimand, verdict rules, CHANGES 1-5); out/xes-result.json
                    and out/xes-batches.json (batches.py)'
   mapping_record: 'this entry (10 Nov 2026, draft; item finding-session-structure)'
   provisional: true
-  grading: 'ungraded (no `clauses:` block, so --grade-worklist --blind lists the key): the clause ids and texts for the two
-    blind graders are in out/audit/session-structure-blind-inputs-2026-11-10/CLAUSES.yaml, grade-free. Clauses: dir (positive),
-    size (about +.045 on separately submitted consecutive answers).'
+  grading: 'ungraded (no `clauses:` block, so --grade-worklist --blind lists the key). The clause texts for the two blind graders: withheld until the study it comes from is published; the setting stands as set.'
 - key: SS3_item_stability_r
   pattern: SS3
   band:
@@ -6896,21 +6860,13 @@ entries:
     - 0.0104
     - 0.045
     at: '2026-11-10'
-    how: the source's printed 95% interval on the same-item across-session excess, +0.0281 [+0.01040, +0.04493] (out/xes-result.json
-      R1.types.item_across), rounded once and outward to 4 dp; no conversion
-  band_basis: 'XES3G5M R1: excess correlation of Pearson residuals for a learner meeting the SAME item again in a later session
-    within 7 days (median gap 6.4 h), point +0.0281, 95% learner-bootstrap interval [+0.01040, +0.04493], 24,528 pairs (README
-    R1 pair table: +0.028 [+0.010, +0.045]; the residual budget''s ''stable learner x item'' 2.8% [1.0, 4.5]). This is the
-    learner x item residual itself. The pre-registered verdict statistic is the contrast item_across - skill_across, +0.0661
-    [+0.0477, +0.0842] DETECTED; it is NOT used for the band because 0.038 of its 0.066 is the negative same-skill-across
-    term (-0.0380 [-0.0434, -0.0328], NEGATIVE), which the README reads as over-correction or between-session learning, a
-    different mechanism. SIGN: positive (a learner''s surprise on an item recurs on the same item).'
+    how: 'the source''s 95% interval on this statistic, rounded once and outward to 4 dp; no conversion'
+  band_basis: 'The band is the source''s 95% learner-bootstrap interval for the residual correlation for a learner meeting the same item again in a later session within 7 days, in XES3G5M. The pre-registered statistic is a contrast with same-skill pairs; it is not used for the band because it mixes in a different mechanism, rounded once and outward. The estimate and the verdict are not shown: withheld until the study it comes from is published; the setting stands as set.'
   type: constant
   type_basis: one printed estimate with a 95% interval for one pair type (PLAYBOOK 4.1)
   source:
     citation: 'Withheld until the study it comes from is published; the setting stands as set.'
-    locator: residual-structure README, R1 pair table row 'same item, across sessions' and residual budget row 'stable learner
-      x item'; out/xes-result.json R1.types.item_across and R1.contrasts.item_specific; residuals.py docstring R1
+    locator: 'the study''s README, R1 pair table row ''same item, across sessions'' and residual budget row ''stable learner x item'''
     read_level: FULL
     licence: 'XES3G5M: repository MIT, data licence unstated; treated as research use, non-redistributable (data/data-sources.json
       xes3g5m); only aggregates are committed'
@@ -6929,7 +6885,7 @@ entries:
     instrument: correct / incorrect on platform maths exercises; residuals against cross-fitted held-out p from variance.py's
       base model, whose item and learner x skill effects are in p
     reliability: 'unspecified: a residual correlation has no reliability coefficient'
-    timing_lag: the next answer by the same learner is the same item, in a later session, within 7 days (median gap 6.4 h)
+    timing_lag: 'the next answer by the same learner is the same item, in a later session, within 7 days'
     contrast: same-item across-session pairs vs the learner-shuffled null
     controls: 'excess = real statistic minus the within-learner shuffled null, minus the mean of the same statistic in 2 model
       worlds (y* ~ Bernoulli(p*) from the study''s own base model, variance.py''s Model, with its effects drawn from their
@@ -6960,13 +6916,11 @@ entries:
       handling: declared
       conversion: none
   uncertainty:
-    source_se: 95% learner-bootstrap interval [+0.01040, +0.04493] on +0.0281 (500 resamples), 24,528 pairs. One corpus only
+    source_se: '95% learner-bootstrap interval (500 resamples), 24,528 pairs. One corpus only'
     mc_se: 'unspecified: no harness computes the key'
     reference_reliability: 'unspecified: a residual correlation has no test-retest reference; the study''s ceiling is its
       own model-world null (see estimand.estimator)'
-    declared_mismatch: The synthetic floor's W1 (learner x item effect, variance 0.5) was detected by the pre-registered contrast
-      (+0.072), not reported for item_across alone; the band uses item_across because the contrast mixes in the negative same-skill
-      term. Observational repeats; one corpus; a sampling interval only.
+    declared_mismatch: 'The synthetic floor''s learner x item world was read by the pre-registered contrast, not by the same-item figure alone; the band uses the same-item figure because the contrast mixes in the same-skill term. Observational repeats; one corpus; a sampling interval only.'
   age_status: unspecified
   age_note: XES3G5M is a primary-school mathematics platform (TAL Education); learner ages are not in the corpus; not in the
     age catalogue
@@ -6983,13 +6937,11 @@ entries:
   staged: 'targets.STAGED_DRAFT_1 (draft): adopted by no registration; a decision moves it'
   mechanism:
   - item-memory
-  sign: 'positive: excess r > 0 for same-item repeats across sessions; zero or negative fails'
+  sign: 'Withheld until the study it comes from is published; the setting stands as set.'
   mapping_basis: 'a separate study and residuals.py docstring (estimand, verdict rules, CHANGES 1-5); out/xes-result.json'
   mapping_record: 'this entry (10 Nov 2026, draft; item finding-session-structure)'
   provisional: true
-  grading: 'ungraded (no `clauses:` block, so --grade-worklist --blind lists the key): the clause ids and texts for the two
-    blind graders are in out/audit/session-structure-blind-inputs-2026-11-10/CLAUSES.yaml, grade-free. Clauses: dir (positive),
-    size (about +.03).'
+  grading: 'ungraded (no `clauses:` block, so --grade-worklist --blind lists the key). The clause texts for the two blind graders: withheld until the study it comes from is published; the setting stands as set.'
 - key: SS5_residual_dll_excess
   pattern: SS5
   band:
@@ -7007,24 +6959,13 @@ entries:
     - -0.002
     - 0.0032
     at: '2026-11-10'
-    how: the source's printed 95% interval on D_LL minus the model worlds, +0.00066 [-0.00197, +0.00312] (out/xes-result.json
-      R0.d_ll_excess_over_model_world), rounded once and outward to 4 dp; no conversion
-  band_basis: 'XES3G5M R0: held-out log loss minus its expectation under the model''s own p (D_LL, +0.0074 [+0.0052, +0.0095]
-    nats per answer), minus the same in the model worlds, where the base model is true by construction: point +0.00066, 95%
-    learner-bootstrap interval [-0.00197, +0.00312] (README R0 table: +0.0007 [-0.0020, +0.0031]), pre-registered verdict
-    NOISE AS THE MODEL EXPECTS (CI inside +-0.005). Band = that interval, rounded outward once: a NO-EFFECT clause (the residual
-    is Bernoulli noise at the model''s own p; excess misfit 0). SIGN: two-sided around 0; a positive excess is misfit beyond
-    noise. The variance shares that state the target in words carry NO interval and are not banded here: Var(y) split 23.1%
-    explained by p / 76.9% Bernoulli / 0.03% remainder, and the residual budget''s noise share 96.7%; a share target needs
-    its interval re-derived (bootstrap) before it can be banded. Also: XES3G5M''s own R0 noise-floor verdict is MARGINAL (lowest
-    decile under-predicted, gap 0.024 > 0.02).'
+    how: 'the source''s 95% interval on this statistic, rounded once and outward to 4 dp; no conversion'
+  band_basis: 'The band is the source''s 95% learner-bootstrap interval for held-out log loss minus its expectation under the base model''s own probabilities, minus the same in model worlds where that base model is true by construction, in XES3G5M. The study''s shares of variance carry no interval and are not banded here; a share target needs its interval derived (bootstrap) before it can be banded, rounded once and outward. The estimate and the verdict are not shown: withheld until the study it comes from is published; the setting stands as set.'
   type: constant
   type_basis: one printed estimate with a 95% interval for one statistic in one corpus (PLAYBOOK 4.1)
   source:
     citation: 'Withheld until the study it comes from is published; the setting stands as set.'
-    locator: 'residual-structure README, R0 table rows ''D_LL'' and ''D_LL minus model worlds'', ''Var(y)'' split and
-               residual budget; out/xes-result.json R0; residuals.py docstring R0; MODEL-OF-LEARNING P1 as the statement
-               this row targets'
+    locator: 'the study''s README, R0 table rows ''D_LL'' and ''D_LL minus model worlds'''
     read_level: FULL
     licence: 'XES3G5M: repository MIT, data licence unstated; treated as research use, non-redistributable (data/data-sources.json
       xes3g5m); only aggregates are committed'
@@ -7068,15 +7009,11 @@ entries:
       handling: declared
       conversion: none
   uncertainty:
-    source_se: 95% learner-bootstrap interval [-0.00197, +0.00312] on +0.00066 nats per answer (500 resamples), 270,300 held-out
-      answers. One corpus only
+    source_se: '95% learner-bootstrap interval in nats per answer (500 resamples), 270,300 held-out answers. One corpus only'
     mc_se: 'unspecified: no harness computes the key'
     reference_reliability: 'unspecified: a residual correlation has no test-retest reference; the study''s ceiling is its
       own model-world null (see estimand.estimator)'
-    declared_mismatch: 'A no-effect clause: its band holds the null by construction, so it can fail only a world with misfit
-      beyond the model''s noise. The floor''s W0 read D_LL excess clean only after CHANGE 1 (-0.015 before it), so the statistic
-      is sensitive to how the model worlds are drawn. The share statements (76.9% Bernoulli; 96.7% noise) have no interval.
-      One corpus.'
+    declared_mismatch: 'The statistic is sensitive to how the model worlds are drawn (the floor''s no-effect world read clean only after CHANGE 1). The study''s variance shares have no interval. One corpus.'
   age_status: unspecified
   age_note: XES3G5M is a primary-school mathematics platform (TAL Education); learner ages are not in the corpus; not in the
     age catalogue
@@ -7093,14 +7030,11 @@ entries:
   staged: 'targets.STAGED_DRAFT_1 (draft): adopted by no registration; a decision moves it'
   mechanism:
   - observation-measurement
-  sign: 'null: excess misfit 0 (two-sided band); a positive excess beyond +0.0032 is structure the base model misses, a negative
-    one below -0.0020 is answers less noisy than the model''s p'
+  sign: 'Withheld until the study it comes from is published; the setting stands as set.'
   mapping_basis: 'a separate study and residuals.py docstring (estimand, verdict rules, CHANGES 1-5); out/xes-result.json'
   mapping_record: 'this entry (10 Nov 2026, draft; item finding-session-structure)'
   provisional: true
-  grading: 'ungraded (no `clauses:` block, so --grade-worklist --blind lists the key): the clause ids and texts for the two
-    blind graders are in out/audit/session-structure-blind-inputs-2026-11-10/CLAUSES.yaml, grade-free. Clauses: no-effect
-    (noise at the model''s own p).'
+  grading: 'ungraded (no `clauses:` block, so --grade-worklist --blind lists the key). The clause texts for the two blind graders: withheld until the study it comes from is published; the setting stands as set.'
 - key: TREP1_same_day_repeat_adv
   pattern: TREP
   band:

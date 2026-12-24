@@ -35,7 +35,7 @@ findings:
 
   - id: F-greybox
     source: 'a separate study'
-    verdict: "static general level JUSTIFIED; its dynamics, a per-sitting shift, learner-level dynamics and observed traces NOT JUSTIFIED (uncalibrated); item memory NOT JUSTIFIED (calibrated)"
+    verdict: 'static general level JUSTIFIED; its dynamics and learner-level dynamics NOT JUSTIFIED (uncalibrated); item memory NOT JUSTIFIED (calibrated); the rest is withheld until the study it comes from is published'
     bears_on: {mechanisms: [coupling, item-memory, response-and-within-task-learning, effort-state], targets: [], e3: true}
     found: applied-e3-only
     disposition: rival
@@ -47,11 +47,11 @@ findings:
 
   - id: F-gap-term
     source: 'a separate study'
-    verdict: "GAP DOSE ON bridge06 ONLY; a session-start step plus a monotone forgetting dose; every model misses short-gap forgetting"
+    verdict: 'GAP DOSE ON bridge06 ONLY; a session-start step plus a monotone forgetting dose; the rest is withheld until the study it comes from is published'
     bears_on: {mechanisms: [memory-forgetting], targets: [], e3: true}
     found: applied-e3-only
     disposition: apply
-    next: "design a session-start and short-gap form for memory-forgetting in the simulator, or carry the miss as a target with its own item; first test whether the loss is transient or lasting"
+    next: 'design a session-start and short-gap form for memory-forgetting in the simulator, or carry it as a target with its own item; first test whether the loss is transient or lasting'
     item: finding-gap-term-simulator
     flight2: "the primary claim reads E3's gap term, already applied"
 
@@ -128,7 +128,7 @@ findings:
 
   - id: F-mastery-specific
     source: 'a separate study'
-    verdict: "GENERAL ONLY (floor passed); the per-skill percent-correct profile beats every state model on a later state test"
+    verdict: 'GENERAL ONLY (floor passed); the rest is withheld until the study it comes from is published'
     bears_on: {mechanisms: [state-estimation], targets: [], e3: true}
     found: not-applied
     disposition: scope
@@ -148,11 +148,11 @@ findings:
 
   - id: F-residual-structure
     source: 'a separate study'
-    verdict: "state does not carry across sessions; a momentary state DETECTED (+0.095 on XES3G5M); item-specific stability DETECTED"
+    verdict: 'Withheld until the study it comes from is published; the setting stands as set.'
     bears_on: {mechanisms: [item-memory, effort-state], targets: [], e3: false}
     found: partly
     disposition: target
-    next: "register targets for no carry-over across sessions, the momentary state and item-specific stability, for effort-state and item-memory"
+    next: "register targets for carry-over between sessions, within-session state and item-specific stability, for effort-state and item-memory"
     item: finding-session-structure
     flight2: "no"
 
@@ -169,13 +169,11 @@ findings:
   - id: F-two-channel
     source: 'a separate study'
     source_checked: 2026-11-11  # figures read against the 24 Sep re-issue and per-bundle correction banners
-    verdict: 'READS THE ITEMS (re-issued 24 Sep, per-bundle latency): speed adds nothing beyond the items (continuous
-               +0.00012 against a null 97.5th percentile of +0.0047; corr(accuracy, speed) -0.163, no interval). The earlier
-               ''rushing, r +0.056'' reading was superseded (corrected 10 Nov)'
+    verdict: 'Withheld until the study it comes from is published; the setting stands as set.'
     bears_on: {mechanisms: [effort-state, help-seeking-gaming], targets: [], e3: false}
     found: partly
     disposition: scope
-    next: "no rushing target from this study (underpowered at 503 learners, not refuted); a rapid-guessing target for effort-state needs a corpus with per-question latency and a floor that plants rushing"
+    next: 'no rushing target from this study; a rapid-guessing target for effort-state needs a corpus with per-question latency and a floor that plants rushing'
     item: finding-session-structure
     flight2: "no"
 
@@ -191,7 +189,7 @@ findings:
 
   - id: F-attribution
     source: 'a separate study'
-    verdict: "NONE DETECTED; the attributable fraction is bounded"
+    verdict: 'Withheld until the study it comes from is published; the setting stands as set.'
     bears_on: {mechanisms: [], targets: [], e3: false}
     found: not-applied
     disposition: scope
@@ -245,19 +243,17 @@ findings:
 
   - id: F-state-structure
     source: 'a separate study'
-    verdict: 'cross-skill structure beyond the general level UNIDENTIFIED (UNCALIBRATED): S1''s floor failed; S1-PC shows
-               the instrument over-produces structure on EdNet''s known split (a false section factor in 2 of 3 null worlds);
-               S1-DIAG (a separate study) removed the double counting but still fails both floors'
+    verdict: 'S1-PC: the structure instrument over-produces structure on EdNet''s known split (UNCALIBRATED); the rest is withheld until the study it comes from is published'
     bears_on: {mechanisms: [coupling, state-estimation], targets: [], e3: true}
     found: not-applied
     disposition: scope
-    next: "no structured cross-skill component or E3 factor beyond g rests on S1's shares; the maths shares are biased toward structure and were never re-run with the fix; state-estimation's lower-dimensional-state rival keeps graph-state's one-factor result"
+    next: 'no structured cross-skill component or E3 factor beyond g rests on this study; state-estimation''s lower-dimensional-state rival keeps graph-state''s one-factor result'
     item: finding-state-structure
     flight2: "no"
 
   - id: F-affect-detectors
     source: 'a separate study'
-    verdict: "detected frustration, confusion and boredom are largely unexplained by every recorded facet: log-derived affect detectors are near-noise observations of a hidden state"
+    verdict: 'Withheld until the study it comes from is published; the setting stands as set.'
     bears_on: {mechanisms: [effort-state, help-seeking-gaming], targets: [], e3: false}
     found: not-applied
     disposition: scope
@@ -268,7 +264,7 @@ findings:
   - id: F-intervention-effects
     source: 'a separate study'
     source_checked: 2026-11-11  # read against the 6 Oct correction (Study 2 regrouped, policy gain withdrawn)
-    verdict: "randomised ASSISTments experiments: small effects on assignment completion either way, no between-experiment heterogeneity; the personalisation gain is withdrawn (its cross-fit estimator fails its planted-gain floor)"
+    verdict: 'Withheld until the study it comes from is published; the setting stands as set.'
     bears_on: {mechanisms: [], targets: [], e3: false}
     found: not-applied
     disposition: scope
@@ -279,7 +275,7 @@ findings:
 
   - id: F-innovation-audit
     source: 'a separate study'
-    verdict: "CONTEXT MISSPECIFICATION: CLASS; the flat filter's innovations cluster by class on a learner's first 20 answers (tau 0.230 logits), fading to 0.079 after 100; sitting UNANSWERABLE (floor); time in the year below substantive size"
+    verdict: 'CONTEXT MISSPECIFICATION: CLASS; the flat filter''s innovations cluster by class on a learner''s first 20 answers (tau 0.230 logits), fading to 0.079 after 100; the rest is withheld until the study it comes from is published'
     bears_on: {mechanisms: [state-estimation, coupling], targets: [], e3: true}
     found: not-applied
     disposition: rival
@@ -290,13 +286,10 @@ findings:
   - id: F-dkt2-published-auc
     source: 'the state-estimator benchmark'
     source_checked: 2026-11-13
-    verdict: 'the authors'' unmodified DKT2 code on today''s libraries (torch 2.15+cu132, xlstm 1.0.8) with their preprocessing
-               matched exactly reads assist17 AUC .7328 over 5 folds (SD .0053) against their published .7042, about +.03;
-               their README command runs dropout 0.2 though their config says 0.1 (at 0.1: .7293)'
+    verdict: 'Withheld until the study it comes from is published; the setting stands as set.'
     bears_on: {mechanisms: [state-estimation], targets: [], e3: false}
     found: not-applied
     disposition: decide
-    next: 'DKT2''s gate re-anchored on the authors'' loop (AMENDMENT-2-DRAFT section 4 addendum); published KT numbers
-            are not reproduction anchors without a re-run of the authors'' code'
+    next: 'decide what DKT2''s gate is anchored on, the published number or a re-run of the authors'' code (AMENDMENT-2-DRAFT section 4 addendum)'
     item: bench-dkt2-reanchor
     flight2: "no"

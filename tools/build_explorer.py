@@ -85,6 +85,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODEL = ROOT / "model"
 sys.path.insert(0, str(MODEL))
 import code_anchors  # noqa: E402
+import plain_names  # noqa: E402
 import targets_files  # noqa: E402
 sys.path.insert(0, str(ROOT / "checks"))
 import sealed_keys  # noqa: E402
@@ -928,10 +929,16 @@ def build_data(wl: dict) -> dict:
         else:
             v1 = {"verdict": "not read", "basis": "no committed 1.0.0 result names this target"}
         harness = t.get("harness") if isinstance(t.get("harness"), dict) else {}
-        # a plain name for the target: its first clause as the registry words it (what the target says), not written here
+        # a plain name for the target: its first clause as the registry words it (what the target says), else its entry in
+        # plain_names.yaml, never written here. A held-out one has none: the registry withholds what it says (sealed_fields).
+        # One whose study is not published shows its plain entry, which says what is measured and not how it came out.
         clauses = [c for c in (t.get("clauses") or []) if isinstance(c, dict) and c.get("text")]
+        sealed = sealed_keys.is_sealed(key)
+        if key in plain_names.withheld_rows():
+            clauses = []
+        plain = None if sealed or clauses else (plain_names.lookup(key) or {}).get("text")
         targets.append({
-            "key": key, "name": clauses[0]["text"] if clauses else None, "pattern": t.get("pattern"), "role": role, "role_basis": t.get("role_basis"),
+            "key": key, "name": None if sealed else clauses[0]["text"] if clauses else plain, "plain": bool(plain), "pattern": t.get("pattern"), "role": role, "role_basis": t.get("role_basis"),
             "band": clean(t.get("band")), "type": t.get("type"), "provisional": t.get("provisional"),
             "age_status": t.get("age_status"), "statistic": harness.get("statistic"),
             "citation": src.get("citation"), "short": short_citation(src.get("citation")),

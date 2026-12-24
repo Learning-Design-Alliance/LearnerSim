@@ -12,9 +12,9 @@
    "const:world.SP_G2",
    "const:world.HALF_MAX"
   ],
-  "hash": "fd5158cfd89bc058",
-  "checked_at": "2026-11-19",
-  "note": "Carried on 27 Nov 2026 from the record kept with the research repository at the move, unchanged except this note; the text was last read against the code there on 2026-11-19."
+  "hash": "501be973e7f8265c",
+  "checked_at": "2026-12-23",
+  "note": "Read against the page's row on 24 Dec 2026: theta's decay is unchanged: its floor, half-life and hyperbola are as described. #420 (G9_GFIX, on; and its rivals in #660) changes only how the short-lived part of an item's gain is counted; #445 (G9_DL) and #440 (DUR_FORM) are off by default."
  },
  {
   "doc": "model",
@@ -58,9 +58,9 @@
    "func:world.weekly_beliefs",
    "const:world.RHO_SELF"
   ],
-  "hash": "985e6656818b65a7",
-  "checked_at": "2026-11-19",
-  "note": "Carried on 27 Nov 2026 from the record kept with the research repository at the move, unchanged except this note; the text was last read against the code there on 2026-11-19."
+  "hash": "65a963bc9b64c42f",
+  "checked_at": "2026-12-23",
+  "note": "Read against the page's row on 24 Dec 2026: #607 (GOAL_SHOCK) adds a random weekly change to goals, not to self-beliefs, and is off by default; the update described is unchanged."
  },
  {
   "doc": "model",
@@ -102,9 +102,9 @@
    "func:world.decay_to",
    "const:world.KC_HALF"
   ],
-  "hash": "a403eaaf2a0c7201",
-  "checked_at": "2026-11-19",
-  "note": "Carried on 27 Nov 2026 from the record kept with the research repository at the move, unchanged except this note; the text was last read against the code there on 2026-11-19."
+  "hash": "5d4169f7445624f8",
+  "checked_at": "2026-12-23",
+  "note": "Read against the section on 24 Dec 2026: the text reports studies of practice and forgetting, and theta's decay is unchanged: its floor, half-life and hyperbola are as described. #420 (G9_GFIX, on; and its rivals in #660) changes only how the short-lived part of an item's gain is counted; #445 (G9_DL) and #440 (DUR_FORM) are off by default."
  },
  {
   "doc": "theory",

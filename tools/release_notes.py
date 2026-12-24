@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 REPO = "https://github.com/Learning-Design-Alliance/LearnerSim"
-TAG = re.compile(r"v(\d+\.\d+\.\d+)")
+TAG = re.compile(r"v(\d+\.\d+\.\d+(?:\.\d+)?)")
 
 
 def notes(tag: str, changelog: str) -> str:

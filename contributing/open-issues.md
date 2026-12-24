@@ -6,15 +6,15 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 |---|---:|---|
 | [Help a mechanism climb a rung](#mechanism-rung) | 31 | per rung (`rung-c*.yml`) |
 | [Source a constant](#unsourced-constant) | 194 | `add-source.yml` |
-| [Fill a target's estimand (T1)](#target-estimand) | 31 | `add-source.yml` |
+| [Fill a target's estimand (T1)](#target-estimand) | 6 | `add-source.yml` |
 | [Give a target a fingerprint](#target-fingerprint) | 75 | `rung-c4-data-test.yml` |
 | [Confirm a target's age match](#target-age) | 0 | `add-source.yml` |
-| [Build or score a rival](#rival-unscored) | 57 | `propose-rival.yml` |
+| [Build or score a rival](#rival-unscored) | 59 | `propose-rival.yml` |
 | [Run an experiment that separates a rival](#experiment) | 21 | `experiment.yml` |
 | [Grouped work (several registry entries, one issue)](#group) | 2 | per member's kind |
 | [Maintenance and release work](#maintenance) | 8 | none |
 
-419 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
+396 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
 
 ## Help a mechanism climb a rung
 
@@ -261,36 +261,11 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 
 | target | role | ladder | fields not established | source |
 |---|---|---|---|---|
-| AT4_r | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| D1_interactivity | held-out | T0 | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |
-| D1_trap | held-out | T0 | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |
-| G2_heavy_ts | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| G2_partial | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | G2_share_time | diagnostic | T0 | reliability | Ocumpaugh, J., Baker, R. S. J. d., Gaudino, S., Labrum, M. J., & Dezendorf, T. (2013). Field observations of engagement in Reasoning Mind. In Artificial Intell… |
-| G4_map | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| G4_skip | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| G4_wa | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| IAFM_delta | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| IAFM_delta_positive | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| IAFM_theta | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| IAFM_theta_below_mastery | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| KPa_intuitive | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | KPc_second_ord | diagnostic | T0 | reliability, timing_lag | Steinle & Stacey 2003, Fig. 3 (grades 4-6, density reconstructed) |
-| KPg_gap | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| LC_rho | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | M1_prevail_ratio | diagnostic | T0 | reliability | Levin, I., & Druyan, S. (1993). When sociocognitive transaction among peers fails: The case of misconceptions in science. Child Development, 64(5), 1571-1591.… |
-| N2_bottom | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| NWa_r | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P1_gain_1101b | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P1_share_1101b | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | P5_item_repeat | tuned | T0 | unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |
-| P7_level_ratio | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P8_pre_gain | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P8_pre_post | diagnostic | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P8_pre_post_dis | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | SM_slope | tuned | T0 | reliability | TIMSS & PIRLS International Study Center (2020). Methods and Procedures: TIMSS 2019 Technical Report, chapter 10 (Exhibit 10.7, p. 10.15) and Appendix 10D (pp.… |
-| TF_ratio | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| TK_trap | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | persistence_1y | diagnostic | T0 | reliability | Chetty, R., Friedman, J. N., & Rockoff, J. E. (2014). Measuring the impacts of teachers II: Teacher value-added and student outcomes in adulthood. American Eco… |
 
 ## Give a target a fingerprint
@@ -391,6 +366,7 @@ None open.
 | self-concept-comparison/learner-specific perceived similarity | not built | each learner holds their own map of which domains are alike (maths-music-poetry as near for one, art and maths as compatible for another); comparisons contrast across domains the learner sees as unlike and assimilate across those they see as alike (Helm et al. 2016; DCT, Moller & Marsh 2013) | cross-paths vary with each learner's rated similarity of the pair; the current form (one fixed FAMILY map) predicts no such moderation; needs data with similarity ratings or an experiment manipulating perceived similarity |
 | self-concept-comparison/general self-concept anchor (top-down) | not built | a stable general academic self-concept (Marsh/Shavelson hierarchy, top) pulls every domain self-concept toward it, beyond relative performance; current form has only a small random general residual (phi .15, AR over 36 weeks), not a trait anchor with a top-down weight | domain self-concepts share a stable person factor that predicts later domain self-concept beyond achievement (top-down vs bottom-up cross-lagged models); a learner high in general SC keeps domain SC after a poor term |
 | self-concept-comparison/feedback and reflected appraisal | not built | self-concept follows grades and teacher or parent feedback, not the learner's own comparison of accuracies | cross-paths larger on grades than tests at a fixed age (K53 reading 1 already shows this); a grades-fed self-concept reproduces the instrument contrast, the current form does not |
+| effort-state/a slope inside each block that starts again | switch built | within a block of test questions some learners warm up and others fade, and the change starts again at the next block; POS_DRIFT and FATIGUE run over the whole test | the first and second halves of a learner's blocks differ the same way in every block, but the end of one block and the start of the next are no more alike than questions further apart; a slope over the whole test makes them more alike |
 | effort-state/less effort on a test that does not count | switch built | learners try less on a test they know does not count: a few barely try and score at chance, and everybody else may ease off (Attali 2016) | the same learners score lower, and more spread out, on a test that does not count than on one that does, with some near chance; the form gives the two the same scores |
 | effort-state/ten-day day state | not built | the earlier form: the day state keeps a half-life of 10 school days (EFF_HALF 10, the default before D0029) | day-to-day carry-over of about .93 against the sources' .21 (Vasalampi et al. 2021) and .07-.08 (Malmberg & Martin 2019); the short-lag form replaced it in the release base (D0029) |
 | effort-state/effort and attention as two states | not built | effort (intensity, persistence; Brehm motivational intensity) and attention (sustained focus, lapses, mind-wandering; Smallwood & Schooler) vary separately: high effort with lapses, or focus with little effort | lapses widen both RT tails (McVay & Kane 2012: TUT r .304 with the slow tail, -.260 with the fastest responses) and give errors on easy items at normal or slow speed; low effort gives rapid guesses and giving up on hard items; motive moves the lapse rate (Seli 2015; Epstein 2011, children), so the… |
@@ -402,6 +378,7 @@ None open.
 | cognitive-load/significance moderates whether demand is productive | not built | task demand is not experienced load: experienced load is an interaction of demand, state, how the activity is organised, context and possibly how much the result matters to the learner. Bjork's desirable difficulty is desirable because it improves later retention and transfer; that significance sep… | with demand held equal and a manipulable framing or choice randomised (never do(S) directly), the cost of high element interactivity on later retention shrinks or reverses when measured significance is high; the current form predicts the same load cost whatever the framing. Untestable on held data:… |
 | response-and-within-task-learning/task-specific combination rule | not built | each task has its own conjunctivity (min for essential steps, mean or max for alternatives), as in conjunctive vs compensatory knowledge-component models (AFM variants) | on multi-skill items, the weakest component predicts errors far more than the mean on conjunctive tasks and not on compensatory ones; fit both on step data and compare per task type |
 | response-and-within-task-learning/process model of an attempt (steps and repairs) | not built | an attempt is a sequence of steps with impasses, partial solutions and repairs; learning accrues per step and from repairs, so a failed attempt can teach more than a fluent success (productive failure, Kapur; impasse-driven learning, VanLehn) | step-level logs: learning after failed attempts with many repairs exceeds learning after failed attempts without; final correctness predicts later performance less than the step trajectory does |
+| observation-measurement/questions on one stem are alike beyond ability | switch built | questions that share a passage or stem share something a learner has or lacks (reading the passage, seeing the picture's point), so answers to them agree more than ability explains; the form treats all questions as separate given ability | two answers on one stem stay correlated once ability is held, and more than two neighbouring answers on different stems; the form gives the two kinds of pair the same correlation |
 | observation-measurement/two-parameter items (difficulty and discrimination) | not built | items differ in how well they measure (slope), so a low-scoring item may be hard or noisy | an item's correlation with the rest score separates the two: a hard item keeps a high item-rest correlation, a poorly measuring one does not; fit 1PL vs 2PL on corpus item responses |
 | state-estimation/lower-dimensional sufficient state | not built | a few states (domain level, a general factor, an engagement state) carry nearly all forecast information | adding self-belief or chunk estimates does not improve held-out forecasts; graph-state found one domain level carries nearly all of the coupling gain |
 | state-estimation/within-task process observations | not built | steps, hints and repairs within an attempt are observed and update the state during the task | step-level updates forecast later performance better than end-of-attempt correctness (DataShop step logs) |
@@ -479,8 +456,8 @@ None open.
 
 | issue | entries | note |
 |---|---|---|
-| Import the estimands and age matches established for 226 target-ladder entries | 72 | Each of these targets has had its estimand fields and its age match established from its source, recorded outside the registry so far. Import them into the target registry (a band review where a band would move), and these entries leave the list. |
-| 78 unsourced constants move no fitting target (low priority) | 77 | A one-at-a-time screen moved each of these constants across a plausible range and no fitting target moved beyond the screen's threshold. A source for any of them is welcome but will not change the calibration, so they are one issue rather than one each. KN_K joined on 3 Dec 2026 (issue 140). Across 6 to 24 it moves the accuracy of a learner who knows the item by under .001. |
+| State the estimand fields still open for 25 targets | 25 | Each target here has at least one field that says what its source measured and is still empty. Fill it from the cited paper, with its page, or record that the paper does not report it. The fields established earlier are in the registry, and a field recorded as not reported in a source read in full is no longer listed. |
+| 76 unsourced constants move no fitting target (low priority) | 76 | A one-at-a-time screen moved each of these constants across a plausible range and no fitting target moved beyond the screen's threshold. A source for any of them is welcome but will not change the calibration, so they are one issue rather than one each. KN_K joined on 3 Dec 2026 (issue 140). Across 6 to 24 it moves the accuracy of a learner who knows the item by under .001. |
 
 ## Maintenance and release work
 

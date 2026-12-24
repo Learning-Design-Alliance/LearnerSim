@@ -74,7 +74,8 @@ def install_hints_switch(W):
 R30_CHECK_MEM = False  # row 30 candidate S1 (off = HEAD)
 
 
-def test_score_items(W, w, d, comps, n_items=40, form=9101, fmt="cr", options=4, offset=0.0, select=True, raw=False, counts=True):
+def test_score_items(W, w, d, comps, n_items=40, form=9101, fmt="cr", options=4, offset=0.0, select=True, raw=False, counts=True,
+                     stems=None):
     """A fixed-form check whose items are the components' own items, at the world's difficulties (+ offset)."""
     pool = np.asarray(comps)
     n = W.N_LEARNERS
@@ -91,10 +92,10 @@ def test_score_items(W, w, d, comps, n_items=40, form=9101, fmt="cr", options=4,
         delta = delta - (W.MEM_FAST * np.exp(-lag / W.MEM_FAST_DAYS) + W.MEM_DUR * R)
         if W.WD_SHORT:  # row 401: the short item trace
             delta = delta - W.item_short(w, slice(None), item, cal)
-    return _score(W, w, d, k, delta, a_it, form, fmt, 0.0, select, raw, options, pool, counts)
+    return _score(W, w, d, k, delta, a_it, form, fmt, 0.0, select, raw, options, pool, counts, stems)
 
 
-def _score(W, w, d, k, delta, a_it, form, fmt, dist, select, raw, options, pool, counts=True):
+def _score(W, w, d, k, delta, a_it, form, fmt, dist, select, raw, options, pool, counts=True, stems=None):
     """world.py test_score after its difficulty draw, copied unchanged (test_workarounds checks bit-identity)."""
     n, n_items = k.shape
     K = W.K
@@ -121,6 +122,10 @@ def _score(W, w, d, k, delta, a_it, form, fmt, dist, select, raw, options, pool,
     if W.OBS_2PL:
         core = a_it * core
     eta = core + W.ZETA * tau + noise
+    if W.BLOCK_SLOPE and W.BLOCK_SLOPE_SD:
+        eta = eta + W.block_slope_eta(w, d, n_items)
+    if W.STEM_DEP and stems is not None:
+        eta = eta + W.stem_eta(w, d, stems, n_items, form)
     if W.IL_D2:  # world.py test_score's IL_D2 term
         eta = eta + W.d2_eta_grid(w, k)
     if W.OCC_SD:
@@ -156,7 +161,7 @@ def _score(W, w, d, k, delta, a_it, form, fmt, dist, select, raw, options, pool,
     return (y, k) if raw else y.mean(1)
 
 
-def test_score_form_reference(W, w, d, comps, n_items=40, form=9101, fmt="cr", options=4, counts=True):
+def test_score_form_reference(W, w, d, comps, n_items=40, form=9101, fmt="cr", options=4, counts=True, stems=None):
     """test_score's own fixed-form difficulty draw fed through _score: must equal W.test_score (the copy's test)."""
     pool = np.asarray(comps)
     n = W.N_LEARNERS
@@ -169,7 +174,7 @@ def test_score_form_reference(W, w, d, comps, n_items=40, form=9101, fmt="cr", o
     if W.OBS_2PL:
         a_it = np.broadcast_to(np.exp(W.obs_loga_sd(fmt == "mc") * np.random.default_rng([form, 2203]).standard_normal(n_items)),
                                (n, n_items))
-    return _score(W, w, d, k, delta, a_it, form, fmt, 0.0, True, False, options, pool, counts)
+    return _score(W, w, d, k, delta, a_it, form, fmt, 0.0, True, False, options, pool, counts, stems)
 
 
 # ------------------------------------------------------------------------------------------------ (c) restudy

@@ -34,7 +34,7 @@ registries, so it moves with the model and is never a hand-kept wish list. Each 
 | Build or score a rival | rivals with no recorded evidence | a switch, off by default and byte-identical when off; a pre-registered rival test | Propose or test a rival |
 | Run an experiment | rivals' data predictions | a study design run with real learners, aggregates returned | Experiment |
 | Bring an article | an issue you open | registered; mapped to mechanisms, targets and rivals; a study plan | Add an article or source |
-| Read a finding | a study's result | a proposed explanation, mechanism or advice line, with what would test it | Report or read a finding |
+| Read a finding | a study's result | a proposed explanation or mechanism, with what would test it (guidance on teaching designs goes to learning-wiki) | Report or read a finding |
 | Replicate or challenge a study | any committed study | a re-run from its folder; mismatches with sign and size | Replicate |
 | Run the scorer on your data | you hold data we cannot read | aggregates only (`steward/README.md`) | Data steward |
 

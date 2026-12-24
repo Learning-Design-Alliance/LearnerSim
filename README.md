@@ -14,6 +14,9 @@ International (`LICENSE-CC-BY-4.0`).
 
 Website: `site/`, served by GitHub Pages. `site/index.html` is the landing page, with `how-it-works.html`, `theory.html`, `progress.html`, `methods.html`, `glossary.html` and `take-part.html` beside it, static pages sharing `site/assets/`, built by `python3 tools/site/build.py` (`--check` checks they are current; `tools/site/README.md`). The model explorer, `site/explorer.html`, is one page showing the mechanisms, targets and sources from the registries (open it as a file; `python3 tools/build_explorer.py` rebuilds it, `--check` checks it is current).
 
+Guidance on teaching designs is kept in the [learning-design wiki](https://wiki.learningdesignalliance.org/), not here.
+LearnerSim's comparisons of designs are predictions to test, and its website links to the wiki's pages.
+
 ## Layout
 
 | folder | what |
