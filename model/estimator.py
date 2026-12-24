@@ -321,12 +321,13 @@ def _d_by_freq(d, mc, at, eta, rd, cm, dm, cc, dc, n_min, calls):
 # default resolves to off and m.meta["calibrate_defaults"] says so; an explicit request there still raises
 # (checks/test_e3_pool_k16p.py).
 E3_ITEM_POOL = ("eb", 1)        # calibrate(item_pool="default")
+E3_PRIOR_FIT = "40 steps"       # calibrate(prior_fit="default"): e3_core.fit_dense's `how`; "settled" is the repaired fit
 E3_LOADINGS_TAU = None          # calibrate(loadings_tau="default"): K16 off (D0078)
 E3_K16P_TAU = 0.15              # K16's TAU in D0077's calibration (K16P), an option: loadings_tau=E3_K16P_TAU
-E3_EARLIER = {"item_pool": "centre", "loadings_tau": None, "nest": None, "fading": None}   # the calibration before D0077; stored results
-E3_POOL_K16P = {"item_pool": E3_ITEM_POOL, "loadings_tau": E3_K16P_TAU, "nest": None, "fading": None}   # D0077's defaults (pooling, K16P)
-E3_BEFORE_NEST = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": None, "fading": None}   # D0078's calibration (no NEST)
-E3_WITH_NEST = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": "on", "fading": None}     # D0080's calibration (NEST on)
+E3_EARLIER = {"item_pool": "centre", "loadings_tau": None, "nest": None, "fading": None, "prior_fit": "40 steps"}   # the calibration before D0077; stored results
+E3_POOL_K16P = {"item_pool": E3_ITEM_POOL, "loadings_tau": E3_K16P_TAU, "nest": None, "fading": None, "prior_fit": "40 steps"}   # D0077's defaults (pooling, K16P)
+E3_BEFORE_NEST = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": None, "fading": None, "prior_fit": "40 steps"}   # D0078's calibration (no NEST)
+E3_WITH_NEST = {"item_pool": E3_ITEM_POOL, "loadings_tau": None, "nest": "on", "fading": None, "prior_fit": "40 steps"}     # D0080's calibration (NEST on)
 # A configuration for a corpus of XES3G5M's grain, which a caller asks for and which is never a default: many questions
 # on each component, and questions that come back, some within the day and some days later. Practice is counted on the
 # questions themselves, an earlier answer's share halving every E3_ITEM_COUNT_DAYS days, with NEST on at its shipped
@@ -381,7 +382,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
               item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
               gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, stage2="cells", cycles=1,
               mml_workers=1, nest="default", nest_select=None, practice=None, practice_half_life=math.inf, fading="default",
-              fade_select=None) -> Model:
+              fade_select=None, prior_fit="default") -> Model:
     """Fit items, the population prior and the rivals' parameters on the calibration cohort's answers. item_comp: the
     short items' component tag (-1 for a composite). The filter refit uses the same filter (decay_read) the claims
     will; E3 runs on its own engine ("own"). E1 and E2 use single-component answers.
@@ -461,7 +462,10 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
     first_encounter: the population prior is fitted on each learner's first `first_encounter` answers on a component, 0 on
     all of them. "default" is FADING_FIT's 3 with the fading read, the setting it was read with, and 0 without it, as
     before (D0090). m.meta["first_encounter"] holds it. At 0, learners who practise one component each give too narrow a
-    prior, and claims then promise too much: calibrate says so (ONE_COMPONENT_NOTE)."""
+    prior, and claims then promise too much: calibrate says so (ONE_COMPONENT_NOTE).
+    prior_fit: how the population prior is fitted (e3_core.fit_dense's `how`). "default" is E3_PRIOR_FIT, "40 steps", the
+    earlier fit. "settled" pulls each component's own variance toward a centre that does not drift, runs until the fit
+    stops moving and raises if it does not; m.meta["prior_fit"] holds the steps it took."""
     fade_spec, fade_notes = e3_fading(fading, fade_select, decay_read=decay_read, gap_term=gap_term,
                                       gap_dose_free=gap_dose_free, gap_refit_ftol=gap_refit_ftol,
                                       lik=GS.GRADE_LIK != "off", item_unc=item_unc, graph=graph,
@@ -489,7 +493,7 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
                           item_pool=item_pool, item_unc=item_unc, gap_term=gap_term, d_freq_n=d_freq_n,
                           gap_dose_free=gap_dose_free, gap_refit_ftol=gap_refit_ftol, graph=graph,
                           loadings_tau=loadings_tau, units=units, stage2=stage2, cycles=cycles,
-                          mml_workers=mml_workers)
+                          mml_workers=mml_workers, prior_fit=E3_PRIOR_FIT if prior_fit == "default" else prior_fit)
     if practice is not None:
         m.meta["practice"] = practice
         if fade is not None:
@@ -505,7 +509,7 @@ def _calibrate_cycles(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: in
                       decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
                       item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
                       gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, stage2="cells", cycles=1,
-                      mml_workers=1) -> Model:
+                      mml_workers=1, prior_fit="40 steps") -> Model:
     """calibrate before D0080 (its body unchanged): the stages, with the MML cycles where asked."""
     if stage2 != "cells" or cycles != 1:
         if stage2 != "mml" or cycles not in (1, 2):
@@ -519,7 +523,7 @@ def _calibrate_cycles(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: in
                              "grading likelihood, mc_floor, d_freq_n, first_encounter, gap_term, item_unc or "
                              "loadings_tau)")
         kw = dict(log=log, refit_passes=refit_passes, decay_read=decay_read, engine=engine, ref_cr_only=ref_cr_only,
-                  item_pool=item_pool, graph=graph, loadings_tau=loadings_tau, units=units)
+                  item_pool=item_pool, graph=graph, loadings_tau=loadings_tau, units=units, prior_fit=prior_fit)
         fits = []
         m = _calibrate(ob, item_comp, item_mc, K, _mml=(mml_workers, fits), _final=cycles == 1, **kw)
         for cyc in range(cycles - 1):
@@ -532,14 +536,14 @@ def _calibrate_cycles(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: in
                       engine=engine, first_encounter=first_encounter, mc_floor=mc_floor, ref_cr_only=ref_cr_only,
                       item_pool=item_pool, item_unc=item_unc, gap_term=gap_term, d_freq_n=d_freq_n,
                       gap_dose_free=gap_dose_free, gap_refit_ftol=gap_refit_ftol, graph=graph,
-                      loadings_tau=loadings_tau, units=units)
+                      loadings_tau=loadings_tau, units=units, prior_fit=prior_fit)
 
 
 def _calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=print, refit_passes=2,
                decay_read=False, engine="own", first_encounter=0, mc_floor=None, ref_cr_only=False,
                item_pool="default", item_unc=None, gap_term=None, d_freq_n=None, gap_dose_free=False,
                gap_refit_ftol=None, graph=None, loadings_tau="default", units=None, _mml=None, _start=None,
-               _final=True) -> Model:
+               _final=True, prior_fit="40 steps") -> Model:
     """calibrate's body (one cycle). _mml (workers, list of fit records): stage 2 by e3_mml.prior_mml; _start (a, b,
     beta, (mc_c, mc_d), (cr_c, cr_d)): a further cycle, stage 1 and the asymptote profile replaced by these; _final
     False skips the BKT and Elo fits (an intermediate cycle's model is discarded). At their defaults this is
@@ -627,7 +631,7 @@ def _calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=
         cl = GS.cells(sub, th, a, b, c, d, K, beta)
     else:
         cl = GS.cells(at, th, a, b, c, d, K, beta)
-    pr, _ = GS.fit_dense(cl, 1)
+    pr, prior_steps = GS.fit_dense(cl, 1, how=prior_fit)
     if _mml is not None:        # stage2 "mml": the prior by marginal likelihood, started from fit_dense's prior
         import e3_mml
         pr, fit_info = e3_mml.prior_mml(at, a, b, c, d, K, beta, pr, log=log, workers=_mml[0])
@@ -704,6 +708,8 @@ def _calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=
                     "first_encounter": int(first_encounter),
                     "mc_floor": mc_floor, "mc_rho": None if rho is None else rho.tolist(),
                     "ref_cr_only": bool(ref_cr_only)})
+    if prior_fit != "40 steps":                               # absent otherwise, so a stored model's meta is the earlier one
+        m.meta["prior_fit"] = {"how": prior_fit, "steps": len(prior_steps)}
     if item_pool is not None:
         m.meta["item_pool"] = {"rule": item_pool[0], "s": float(item_pool[1]), **pool_fit}
     if default_notes:      # a default resolved to off (absent otherwise, so E3_EARLIER's meta is the earlier one)
