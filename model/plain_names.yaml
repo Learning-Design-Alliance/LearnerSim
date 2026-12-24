@@ -209,7 +209,7 @@ entries:
   text: >-
     When on, a new lesson on a skill the learner has already been taught never makes it fade faster than
     before. When off, the lesson resets how fast it fades.
-  code: lessons
+  code: earned_half
 - id: M0
   kind: constant
   part: growth
