@@ -90,6 +90,8 @@ jobs:
           python3 target_registry.py --check
       - name: Every target that states what its source measured names that source (checks/test_target_sources.py, #368)
         run: python3 checks/test_target_sources.py
+      - name: A tuned target that repeats a held-out test is not scored and chooses nothing (checks/test_repeats.py, D0092)
+        run: python3 checks/test_repeats.py
       - name: Every constant and function has an owning mechanism, read_in lists current (model/mechanism_map.py, #488)
         working-directory: model
         run: python3 mechanism_map.py --check
