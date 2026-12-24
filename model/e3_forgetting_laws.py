@@ -156,8 +156,9 @@ class ACTR(Law):
     def _m(self, tp, td, now):
         age = now[..., None] - tp
         ok = ~np.isnan(tp) & (age > 0)
-        terms = np.where(ok, np.maximum(age, 1e-9), 1.0) ** (-np.where(ok, td, 0.0))
-        tot = np.where(ok, terms, 0.0).sum(-1)
+        terms = np.zeros(ok.shape)          # a power for each kept trace only: most slots are empty
+        terms[ok] = np.maximum(age[ok], 1e-9) ** (-np.broadcast_to(td, ok.shape)[ok])
+        tot = terms.sum(-1)
         return np.where(tot > 0, np.log(np.maximum(tot, 1e-300)), -np.inf)
 
     def r_rows(self, st, l, dt, t):
@@ -165,9 +166,12 @@ class ACTR(Law):
         day = np.floor(t / DAY).astype(np.int64)
         cnt = np.where(st["day"][l] == day, st["cnt"][l], 0)
         now = self.h * DAY * day + self.ev * cnt
-        m = self._m(st["tp"][l], st["td"][l], np.repeat(now[:, None], st["K"], 1))
-        r = self.p(m) / np.maximum(st["plast"][l], 1e-300)
-        return np.where(np.isfinite(m) & (np.asarray(dt) > 0), np.minimum(r, 1.0), 1.0)
+        out = np.ones((len(l), st["K"]))        # 1 where the learner has no trace on the component: most of the grid
+        i, k = np.nonzero(~np.isnan(st["tp"][l, :, -1]))
+        m = self._m(st["tp"][l[i], k], st["td"][l[i], k], now[i])
+        r = self.p(m) / np.maximum(st["plast"][l[i], k], 1e-300)
+        out[i, k] = np.where(np.isfinite(m) & (np.asarray(dt)[i, k] > 0), np.minimum(r, 1.0), 1.0)
+        return out
 
     def update(self, st, l, k, t, y):
         now = self.psi(st, l, t)
