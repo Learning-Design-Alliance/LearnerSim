@@ -2,7 +2,8 @@
 matrix M ties to it, and does that reading tell the coupled world from a common cause matched to it?
 
     cd model && OMP_NUM_THREADS=1 python3 ../experiments/coupling-membership-trial/trial.py selfcheck
-    ... trial.py match                      # the matched arm's multiplier c (seeds 14, 15), written to out/match.json
+    ... trial.py match                      # the matched arm's multiplier c (seeds 14, 15): out/match-stage1.json
+    ... trial.py match2                     # amendment 1: the multiplier r on RATE_B at c = 1: out/match.json
     ... trial.py run --seeds 0 1            # every arm on these seeds, two processes; a restart skips finished runs
     ... trial.py report --seeds 0 1 ... 11  # out/result.json: reads, intervals, the fixed verdict strings
     ... trial.py job ARM SEED               # one world (used by run; ARM may be COMMON@1.25 for the matching runs)
@@ -63,18 +64,21 @@ ARMS = {  # name: (OVERRIDE, planted multiplier, takes the matched c)
     "PLANT1": (COMMON, 1, True),
     "PLANT4": (COMMON, 4, True),
 }
-CEIL_B, CEIL_H = 0.25, 0.15   # world.py's values, pinned (job() asserts them)
+CEIL_B, CEIL_H, RATE_B = 0.25, 0.15, 0.3   # world.py's values, pinned (job() asserts them)
 N, PRACTICE_DAYS, DAY_A, DAY_B, PER_DAY = 1500, 135, 135, 180, 8
 MATCH_SEEDS, MATCH_GRID, MATCH_TOL, C_BOX = (14, 15), (1.0, 1.25, 1.5), 0.01, (0.5, 2.0)
+R_GRID, R_BOX = (1.5, 2.0, 3.0), (1.0, 4.0)  # amendment 1: multipliers on RATE_B, at c = 1
 MANIP_MIN = 0.5               # the practised subject's summed theta must lead by this much (section 5)
 FORM = 880100
 VERDICT_SEEDS = list(range(10))  # the verdict is read once, on these together (section 4)
 
 
-def override(arm, c):
+def override(arm, c, r=1.0):
     ov, mult, takes_c = ARMS[arm]
     if takes_c:
         ov += f",CEIL_B={CEIL_B * c!r},CEIL_H={CEIL_H * c!r}"
+        if r != 1.0:  # amendment 1: the second lever, capacity's loading on the learning rate
+            ov += f",RATE_B={RATE_B * r!r}"
     return ov, mult
 
 
@@ -96,11 +100,12 @@ def plant(W, w, mult):
     W.World.limit = lambda self: self.k_tilde + self.theta @ self.P.T
 
 
-def job(arm, seed, n=N, stop=DAY_B, c=1.0, write=True):
+def job(arm, seed, n=N, stop=DAY_B, c=1.0, r=1.0, write=True):
     name = arm
-    if "@" in arm:  # a matching run: COMMON at a given c
-        arm, c = "MATCHED", float(arm.split("@")[1])
-    ov, mult = override(arm, c)
+    if "@" in arm:  # a matching run: COMMON at a given c (and, amendment 1, a given r: COMMON@c@r)
+        part = arm.split("@")
+        arm, c, r = "MATCHED", float(part[1]), float(part[2]) if len(part) > 2 else 1.0
+    ov, mult = override(arm, c, r)
     os.environ["OVERRIDE"] = ov
     os.chdir(MODEL)
     sys.path.insert(0, str(MODEL))
@@ -109,7 +114,7 @@ def job(arm, seed, n=N, stop=DAY_B, c=1.0, write=True):
     import stats as S
     assert (CEIL_B, CEIL_H) == (0.25, 0.15) and (W.C_COUPLING, W.M0, W.DAYS_PER_COMP) == (0.80, 0.08, 45)
     if not ARMS[arm][2]:
-        assert (W.CEIL_B, W.CEIL_H) == (CEIL_B, CEIL_H)
+        assert (W.CEIL_B, W.CEIL_H, W.RATE_B) == (CEIL_B, CEIL_H, RATE_B)
     t0 = time.time()
     W.N_LEARNERS = n
     w = W.build(seed)
@@ -156,7 +161,7 @@ def job(arm, seed, n=N, stop=DAY_B, c=1.0, write=True):
     def gmean(x):
         return [float(x[g == 0].mean()), float(x[g == 1].mean())]
 
-    out = {"arm": name, "seed": seed, "n": n, "override": ov, "plant": mult, "c": c}
+    out = {"arm": name, "seed": seed, "n": n, "override": ov, "plant": mult, "c": c, "r": r}
     for day in range(stop + 1):
         if day == DAY_A:
             a = sit(day)
@@ -228,7 +233,8 @@ def selfcheck():
 
 
 def read_c():
-    return json.loads((OUT / "match.json").read_text())["c"]
+    m = json.loads((OUT / "match.json").read_text())
+    return m["c"], m.get("r", 1.0)
 
 
 def spawn(arm, seed, extra=()):
@@ -279,15 +285,58 @@ def match():
            "R": r, "tries": tries, "seeds": list(MATCH_SEEDS), "tolerance": MATCH_TOL,
            "fit": {"slope": float(slope), "intercept": float(icpt)},
            "means_135": {a: [load(a, s)["means_135"] for s in MATCH_SEEDS] for a in ("COUPLED", name)}}
-    (OUT / "match.json").write_text(json.dumps(res, indent=1) + "\n")
+    (OUT / "match-stage1.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps({k: res[k] for k in ("c", "R_coupled", "R_matched", "matched", "R")}, indent=1))
 
 
+def match2():
+    """Amendment 1's rule: c stays 1; r multiplies RATE_B. Runs stop at day 135. Stage 1's file is kept beside it."""
+    import numpy as np
+    stop = ("--stop", str(DAY_A))
+    stage1 = json.loads((OUT / "match-stage1.json").read_text())
+    target = stage1["R_coupled"]
+    r_of = {1.0: stage1["R"]["COMMON@1.0"]}
+
+    def read(r):
+        name = f"COMMON@1.0@{r}"
+        run_many([(name, s) for s in MATCH_SEEDS], extra=stop)
+        r_of[r] = float(np.mean([load(name, s)["R"] for s in MATCH_SEEDS]))
+
+    for r in R_GRID:
+        read(r)
+    grid = sorted(r_of)
+    above = [r for r in grid if r_of[r] >= target]
+    lo, hi = (max(r for r in grid if r < above[0]), above[0]) if above and above[0] > 1.0 else (grid[-2], grid[-1])
+    if above and above[0] == 1.0:
+        r = 1.0
+    else:
+        slope = (r_of[hi] - r_of[lo]) / (hi - lo)
+        r = round(float(np.clip(lo + (target - r_of[lo]) / slope, *R_BOX)), 3) if slope > 0 else grid[int(
+            np.argmin([abs(r_of[x] - target) for x in grid]))]
+        tries = [r]
+        for _ in range(2):  # the check run, and one secant step if it misses
+            if r not in r_of:
+                read(r)
+            if abs(r_of[r] - target) <= MATCH_TOL or not slope > 0:
+                break
+            r = round(float(np.clip(r + (target - r_of[r]) / slope, *R_BOX)), 3)
+            tries.append(r)
+        if r not in r_of:
+            read(r)
+    name = f"COMMON@1.0@{r}"
+    res = {"c": 1.0, "r": r, "R_coupled": target, "R_matched": r_of[r], "matched": bool(abs(r_of[r] - target) <= MATCH_TOL),
+           "R_by_r": {str(k): v for k, v in sorted(r_of.items())}, "seeds": list(MATCH_SEEDS), "tolerance": MATCH_TOL,
+           "stage1_R_by_c": stage1["R"],
+           "means_135": {a: [load(a, s)["means_135"] for s in MATCH_SEEDS] for a in ("COUPLED", name) if r != 1.0 or a == "COUPLED"}}
+    (OUT / "match.json").write_text(json.dumps(res, indent=1) + "\n")
+    print(json.dumps({k: res[k] for k in ("c", "r", "R_coupled", "R_matched", "matched", "R_by_r")}, indent=1))
+
+
 def run(seeds, procs):
-    c = read_c()
+    c, r = read_c()
     for s in seeds:
         assert s not in MATCH_SEEDS and s != 16 and s != 12 and 0 <= s <= 15
-    run_many([(a, s) for s in seeds for a in ARMS], procs=procs, extra=("--c", repr(c)))
+    run_many([(a, s) for s in seeds for a in ARMS], procs=procs, extra=("--c", repr(c), "--r", repr(r)))
 
 
 def report(seeds, name):
@@ -295,7 +344,7 @@ def report(seeds, name):
     import stats as S
     runs = {a: [load(a, s) for s in seeds] for a in ARMS}
     stats_ = ("T", "B", "T_non", "B_non", "T_180")
-    res = {"seeds": list(seeds), "n_per_world": N, "c": read_c(), "arms": {}, "contrasts": {}, "verdict": {}}
+    res = {"seeds": list(seeds), "n_per_world": N, "c_r": list(read_c()), "arms": {}, "contrasts": {}, "verdict": {}}
     for a, rs in runs.items():
         assert all(r["n"] == N for r in rs)
         res["arms"][a] = {k: S.pool([r[k]["value"] for r in rs], [r[k]["se"] for r in rs]) for k in stats_}
@@ -338,13 +387,14 @@ def report(seeds, name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("selfcheck", "match", "run", "report", "job"))
+    ap.add_argument("cmd", choices=("selfcheck", "match", "match2", "run", "report", "job"))
     ap.add_argument("args", nargs="*")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1])
     ap.add_argument("--procs", type=int, default=2)
     ap.add_argument("--n", type=int, default=N)
     ap.add_argument("--stop", type=int, default=DAY_B)
     ap.add_argument("--c", type=float, default=1.0)
+    ap.add_argument("--r", type=float, default=1.0)
     ap.add_argument("--name", default="result.json")
     ap.add_argument("--nowrite", action="store_true")
     a = ap.parse_args()
@@ -352,12 +402,14 @@ def main():
         selfcheck()
     elif a.cmd == "match":
         match()
+    elif a.cmd == "match2":
+        match2()
     elif a.cmd == "run":
         run(a.seeds, a.procs)
     elif a.cmd == "report":
         report(a.seeds, a.name)
     else:
-        out = job(a.args[0], int(a.args[1]), n=a.n, stop=a.stop, c=a.c, write=not a.nowrite)
+        out = job(a.args[0], int(a.args[1]), n=a.n, stop=a.stop, c=a.c, r=a.r, write=not a.nowrite)
         if a.nowrite:  # a smoke run: the keys and whether every number is finite, never the numbers
             import numpy as np
             flat = json.dumps(out)
