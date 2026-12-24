@@ -8,22 +8,32 @@ THE RULE  goal = the learner's lasting level + this week's state. With s = GOAL_
               optional practice  rate x e^(s (.4 M - .4 A))
               careless, chance   CARELESS e^(s CARELESS_PAP P), once the skill is automatic
               harvesting, logit  HARV_BASE + the learner's own leaning + s (HARV_WA A + HARV_PAP P - HARV_MAP M)
+          Once a week the week's state moves, in this order. With z the week's accuracy against the class and f = max(0, -z):
+              M - GOAL_FAIL f,  V + GOAL_FAIL f;   then every state x (1 - GOAL_DECAY)
+              M toward the class's mastery climate, P and V toward its performance climate, each by GOAL_CLIMATE (2 / (1 + e^(-2 identity)) - .5)
+              of the distance from the whole goal;   A toward the class's mean A by WA_SPREAD of the distance.
 
+Goals, leanings and the other inputs differ by learner and by subject, so a rule that reads the wrong one gives a wrong answer.
 The functions run as they are. A chance worked out inside attempt() or school_day() is read where the code compares it with its uniform
 draw, or hands it to the binomial or Poisson draw, so no chance is estimated by sampling.
 
 EFFORT    one unit of each goal, and a mixture, held half as a lasting level and half as a weekly state.
-SKIP      the whole skip logit at planted inputs, and what each goal adds to it, in every taught subject.
-OPTIONAL  the optional rate's ratio to the same learner's with no goals.
-CARELESS  the chance for each goal: only performance moves it, and it is not used where the skill is not automatic.
-HARVEST   the logit for each goal, a mixture, and with a leaning of .7.
-OUTCOME   a learner who harvests is marked as harvesting and scored wrong; one given help from outside does none of these.
-SPREAD    the logit's correlation with M is -.190 and with A +.253, by hand from the variances; a built world of 2,000 agrees within .06.
+SKIP      the whole skip logit at planted inputs, what each goal adds to it, and the number of questions it is drawn for, in every
+          taught subject.
+OPTIONAL  the whole optional rate, and the ratio each goal gives.
+CARELESS  the chance for each goal: only performance moves it. A careless try is scored wrong; none is made where the skill is not automatic.
+HARVEST   the logit for each goal and a mixture, at three leanings.
+OUTCOME   a learner who harvests is marked as harvesting, scored wrong and taught nothing; one given help from outside does none of these.
+WEEKLY    each goal's state after one week, for learners who did well, badly or no work, at two identities, in two classes; and that
+          school_day does this every fifth day.
+SPREAD    the logit's correlation with M is -.190 and with A +.253, by hand from the variances. Ten built worlds of 2,000 agree within .02
+          (their means have standard errors of .002 to .008), and hold the variances the hand sum starts from. HARVEST ties the logit to
+          the code; here it is worked out from the built goals and leanings.
 SWITCH    clean_switches' no_goals (GOAL_SCALE_GB 0): each of the five reads the same whatever the goals. Help-seeking keeps its own.
 FAULTS    each fault planted in the functions' own source fails at least one of these; the same source with no fault passes all.
 
-Not covered: how goals change from week to week (failure, decay, class climate, the spread of work avoidance), goals in who explains and
-in engagement, SKIP_FORM 2, and the size of any constant. The goal terms in asking for help, gaming and stopping belong to other mechanisms.
+Not covered: weekly goal change in adolescence and under GOAL_SHOCK, goals in who explains and in engagement, SKIP_FORM 2, and the size of
+any constant. The goal terms in asking for help, gaming and stopping belong to other mechanisms.
 
     python3 checks/test_goal_rule.py
 """
@@ -44,18 +54,26 @@ import world as W  # noqa: E402
 
 SETTINGS = dict(GOAL_SCALE=.3, GOAL_SCALE_GB=1.0, GOAL_SCALE_HSG=1.0, SKIP_BASE=-5.36, SKIP_WA=.8, SKIP_PAV=.53, SKIP_MAP=.5, SKIP_FORM=1,
                 SKIP_K=2.0, BEL_SKIP=.8, V8E2=1, V8E2_SKIP=.15, CARELESS=.03, CARELESS_PAP=.3, HARV_BASE=-6.0, HARV_WA=1.0, HARV_PAP=.6,
-                HARV_MAP=.8, HARV_DISP_SD=1.5, GOAL_DOMAIN_SD=.5, GAME_BASE=-5.5, PROT_BASE=-8.0, HELP_PROP=.5)
-FUNCS = ("effort", "school_day", "_attempt_direct", "goals")
+                HARV_MAP=.8, HARV_DISP_SD=1.5, GOAL_DOMAIN_SD=.5, GAME_BASE=-5.5, PROT_BASE=-8.0, HELP_PROP=.5,
+                GOAL_FAIL=.08, GOAL_DECAY=.10, GOAL_CLIMATE=.05, WA_SPREAD=.05, GOAL_SHOCK=0.0, V8E5=1, V8E5_OV=.12, V8E5_OS=0.0, V8E5_CPI=-1.0)
+FUNCS = ("effort", "school_day", "_attempt_direct", "goals", "skip_form_terms", "weekly_beliefs")
 REAL = {k: getattr(W, k) for k in (*SETTINGS, *FUNCS, "N_LEARNERS")}
-N, D = 12, W.MATHS
+N, D = 12, W.SCIENCE
 ALL = np.arange(N)
+WHO = np.array([2, 5, 7])
 NONE = (0, 0, 0, 0)
 M, P, V, A = (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)
 MIX = (.5, -1, 2, 1.5)  # mastery, performance, avoidance, work avoidance
+CASES = np.array([NONE, M, P, V, A, MIX], float)
+TURN = (ALL[:, None] + np.arange(W.N_DOMAINS)) % 6  # which case each learner has in each subject, for a whole day
+TAUGHT = list(W.TAUGHT)
 
 W.N_LEARNERS = N
 WORLD = W.build(0)
 W.lessons(WORLD)  # the memory rule makes its arrays at the first lesson
+size, W.CLASS_SIZE = W.CLASS_SIZE, 6
+TWO = W.build(0)  # the same learners in two classes of six
+W.N_LEARNERS, W.CLASS_SIZE = REAL["N_LEARNERS"], size
 TEXT = {}  # a function's code object -> its source lines
 
 
@@ -83,7 +101,7 @@ class Draws:
         return np.zeros(k["size"]) if self.zero else self.rng.normal(*a, **k)
 
     def binomial(self, n, p):
-        self.binom.append(np.array(p))
+        self.binom.append((np.array(n), np.array(p)))
         return self.rng.binomial(n, p)
 
     def poisson(self, lam):
@@ -95,9 +113,16 @@ class Draws:
 
 
 def planted(goal, zero=False):
+    """WHO's goals in subject D (one row each), or every learner's in every subject; whatever is not given holds other numbers."""
     w = W.branch(WORLD)
-    w.goal_trait[:], w.goal_state[:] = .5 * np.array(goal, float), .5 * np.array(goal, float)
-    w.harv_disp[:] = 0
+    other = np.random.default_rng(4)
+    goal, g = np.asarray(goal, float), other.uniform(-2, 2, w.goal_trait.shape)
+    if goal.ndim == 3:
+        g[:] = goal
+    else:
+        g[WHO, D] = goal
+    w.goal_trait[:], w.goal_state[:] = .5 * g, .5 * g
+    w.harv_disp[:] = other.uniform(-2, 2, N)
     w.rng = Draws(w.rng, zero)
     return w
 
@@ -110,81 +135,159 @@ def logit(p):
     return np.log(p / (1 - p))
 
 
+def threes():
+    """The six cases in threes, each learner of WHO with another one."""
+    for at in range(6):
+        yield [(at + i) % 6 for i in range(3)]
+
+
 def effort():
     def tau(goal):
-        return W.effort(planted(goal, zero=True), ALL, D)
-    base = tau(NONE)
-    #   .3 x .2 = .06, .3 x .1, .3 x -.05, .3 x -.15; mixture .3 (.1 - .1 - .1 - .225) = -.0975
-    for goal, add in ((M, .06), (P, .03), (V, -.015), (A, -.045), (MIX, -.0975)):
-        near(tau(goal) - base, add)
+        return W.effort(planted(goal, zero=True), WHO, D)
+    #               none; .3 x .2; .3 x .1; .3 x -.05; .3 x -.15; mixture .3 (.1 - .1 - .1 - .225)
+    add = np.array([0, .06, .03, -.015, -.045, -.0975])
+    for c in threes():
+        near(tau(CASES[c]) - tau(NONE), add[c])
 
 
 def day(goal):
-    """The skip logits and optional rates of one school day, a row per taught subject."""
+    """One school day: the skip logits, the questions they are drawn for and the optional rates, a row per taught subject."""
     w = planted(goal)
-    high = ALL % 2 == 1
-    w.value[:] = np.where(high, 1.5, .5)[:, None]                        # SD .5: 3 and 1 SDs above 0; z +1 and -1
-    w.state[:], w.pi[:] = .5, .5                                         # no spread: z 0
-    w.afford[:], w.app_trait[:], w.app_state[:] = 1.5, 0, 0              # belonging 1.5 x 1/2 = .75
+    n, d = ALL[:, None], np.arange(W.N_DOMAINS)
+    w.value[:] = np.where((n + d) % 2 == 1, 1.5, .5)                     # SD .5: 3 and 1 SDs above 0; z +1 and -1
+    w.state[:], w.pi[:] = np.where(ALL // 2 % 2, .75, .25), np.where(ALL // 6, .75, .25)   # z +1 and -1
+    w.afford[:], w.app_state[:] = 1, 0
+    w.app_trait[:] = np.where(d % 2, 1.098612288668110, 0)               # belonging 3 / 4 in odd subjects, else 1 / 2
+    w.yesterday_acc[:] = np.where((n + d) % 3 == 0, .5, .9)
     r = w.rng
     W.school_day(w)
-    assert len(r.binom) == len(r.poiss) == len(W.TAUGHT)
-    return logit(np.array(r.binom)), np.array(r.poiss)
+    assert len(r.binom) == len(r.poiss) == len(TAUGHT)
+    return logit(np.array([p for _, p in r.binom])), np.array([k for k, _ in r.binom]), np.array(r.poiss)
+
+
+def by_subject(x):
+    """A learners x subjects table as day() gives it: a row per taught subject."""
+    return x[:, TAUGHT].T
+
+
+NO_GOALS = np.zeros((N, W.N_DOMAINS, 4))
 
 
 def skip():
-    base, _ = day(NONE)
-    # -5.36 - .8 x .25 - .15 x 1 + 2 / 1.7320508 = -4.5552995; -5.36 - .2 - .15 x 3 - 1.1547005 = -7.1647005
-    near(base, np.where(ALL % 2 == 1, -7.1647005, -4.5552995), 1e-7)
-    #   .3 x -.5 = -.15; performance none; .3 x .53 = .159; .3 x .8 = .24; mixture .3 (1.2 + 1.06 - .25) = .603
-    for goal, add in ((M, -.15), (P, 0), (V, .159), (A, .24), (MIX, .603)):
-        near(day(goal)[0] - base, add)
+    base, asked, _ = day(NO_GOALS)
+    for row, d in enumerate(TAUGHT):
+        for i in ALL:
+            ups = (i + d) % 2 + i // 2 % 2 + i // 6                      # how many of value, day state and pi are high
+            # -5.36, - .8 x .25 where belonging is 3 / 4, - .15 x 1 or 3, and 2 / 1.7320508 for each low one, minus it for each high one
+            want = -5.36 - .2 * (d % 2) - (.45 if (i + d) % 2 else .15) + (3.464101615, 1.154700538, -1.154700538, -3.464101615)[ups]
+            near(base[row, i], want, 1e-7)
+            assert asked[row, i] == (4 if (i + d) % 3 == 0 else 2), "two questions, four after a day under .55"
+    #               none; .3 x -.5; performance none; .3 x .53; .3 x .8; mixture .3 (1.2 + 1.06 - .25)
+    add = np.array([0, -.15, 0, .159, .24, .603])
+    near(day(CASES[TURN])[0] - base, by_subject(add[TURN]))
 
 
 def optional():
-    _, base = day(NONE)
-    assert (base > 0).all()
-    #   e^(.3 x .4) = e^.12; e^-.12; mixture .12 (.5 - 1.5) = -.12
-    for goal, ratio in ((M, 1.127496852), (P, 1), (V, 1), (A, .886920437), (MIX, .886920437)):
-        near(day(goal)[1] / base, ratio, 1e-8)
+    base = day(NO_GOALS)[2]
+    # .6 pi + .3 = .45 or .75, times e^(.12 x 1) = 1.127496852 or e^(.12 x 3) = 1.433329415 for value
+    high = (ALL[:, None] + np.arange(W.N_DOMAINS)) % 2 == 1
+    near(base, by_subject(np.where(ALL // 6, .75, .45)[:, None] * np.where(high, 1.433329415, 1.127496852)), 1e-8)
+    #                 none; e^(.3 x .4) = e^.12; 1; 1; e^-.12; mixture .12 (.5 - 1.5) = -.12
+    ratio = np.array([1, 1.127496852, 1, 1, .886920437, .886920437])
+    near(day(CASES[TURN])[2] / base, by_subject(ratio[TURN]), 1e-8)
 
 
-def tries(goal, lean=0.0, share=.99, **kw):
-    """One attempt each on the first component: the chances of a careless and of a harvesting try, and what happened."""
+def tries(goal, lean=0.0, share=.99, idx=WHO, support=None):
+    """One attempt each on the subject's first component: the chances of a careless and of a harvesting try, and what happened."""
     w = planted(goal)
-    w.harv_disp[:] = lean
+    w.harv_disp[WHO] = lean
     k = W.comp(D, 0)
     w.theta[:, k] = share * w.limit()[:, k]
+    before = w.theta[idx, k].copy()
     Uniform.seen = []
-    y = W.attempt(w, ALL, D, np.full(N, k), np.full(N, -1), **kw)
+    y = W.attempt(w, idx, D, np.full(len(idx), k), np.full(len(idx), -1), support=support)
     got = {name: [p for line, p in Uniform.seen if line.startswith(name + " =")] for name in ("careless", "harvest")}
     assert len(got["careless"]) == len(got["harvest"]) == 1, "attempt no longer draws these on lines of their own"
-    return got["careless"][0], got["harvest"][0], y, w.log["behav"][-1]
+    return got["careless"][0], got["harvest"][0], y, w.log["behav"][-1], w.theta[idx, k] - before
+
+
+HELPED = np.where(ALL % 2 == 0, -1, W.HINT)  # every second learner is given a hint from outside
 
 
 def careless():
-    #   .03; .03 e^(.3 x .3) = .03 x 1.094174284; mixture .03 e^-.09 = .03 x .913931185
-    for goal, p in ((NONE, .03), (M, .03), (P, .03282522851), (V, .03), (A, .03), (MIX, .02741793556)):
-        near(tries(goal)[0], p, 1e-10)
+    #             .03 whatever the goal, but .03 e^(.3 x .3) = .03 x 1.094174284 for performance; mixture .03 e^-.09 = .03 x .913931185
+    p = np.array([.03, .03, .03282522851, .03, .03, .02741793556])
+    for c in threes():
+        near(tries(CASES[c])[0], p[c], 1e-10)
     W.CARELESS, W.HARV_BASE, W.PROT_BASE, W.GAME_BASE = 5.0, -50.0, -50.0, -50.0
-    free = np.full(N, W.HINT)
-    free[::2] = -1
-    assert (tries(NONE, support=free)[3] == np.where(ALL % 2 == 0, 2, 0)).all() and (tries(NONE, share=.5)[3] == 0).all()
+    _, _, y, did, _ = tries(NO_GOALS, idx=ALL, support=HELPED)
+    assert (did == np.where(ALL % 2 == 0, 2, 0)).all() and not y[::2].any() and y[1::2].any()
+    assert (tries(NO_GOALS, idx=ALL, share=.5)[3] == 0).all()
+    W.HARV_BASE = 50.0                                                   # careless comes first: such a try is no harvest and still teaches
+    _, _, _, did, gain = tries(NO_GOALS, idx=ALL)
+    assert (did == 2).all() and (gain > 0).all()
 
 
 def harvest():
-    #   -6 - .3 x .8 = -6.24; -6 + .3 x .6 = -5.82; avoidance none; -6 + .3 = -5.7; mixture -6 + .3 (1.5 - .6 - .4) = -5.85
-    for goal, l in ((NONE, -6), (M, -6.24), (P, -5.82), (V, -6), (A, -5.7), (MIX, -5.85)):
-        near(logit(tries(goal)[1]), l)
-        near(logit(tries(goal, lean=.7)[1]), l + .7)
+    #             none; -6 - .3 x .8; -6 + .3 x .6; avoidance none; -6 + .3; mixture -6 + .3 (1.5 - .6 - .4)
+    l = np.array([-6, -6.24, -5.82, -6, -5.7, -5.85])
+    lean = np.array([.7, 0, -.4])
+    for c in threes():
+        near(logit(tries(CASES[c], lean)[1]), l[c] + lean)
 
 
 def outcome():
     W.HARV_BASE, W.CARELESS, W.GAME_BASE, W.HELP_PROP = 50.0, 0.0, -50.0, 0.0
-    free = np.full(N, W.HINT)
-    free[::2] = -1
-    _, _, y, did = tries(NONE, support=free)
-    assert (did == np.where(ALL % 2 == 0, 3, 0)).all() and not y[::2].any() and y[1::2].any()
+    _, _, y, did, gain = tries(NO_GOALS, idx=ALL, share=.5, support=HELPED)
+    assert (did == np.where(ALL % 2 == 0, 3, 0)).all() and not y[::2].any()
+    assert (gain[::2] == 0).all() and (gain[1::2] > 0).any()
+    assert tries(NO_GOALS, idx=ALL, support=HELPED)[2][1::2].any(), "nobody was right, so being wrong shows nothing"
+
+
+def weekly():
+    """Lasting goals: M .5, P .4, V .3, and A 1 or 0 (class 0), 2 or 0 (class 1). States: .2, .1, -.1, .2. Climates (mastery, performance):
+    .5 and -.5 in class 0, 0 and 1 in class 1. Four of each six have worked, two right on 8 of 10 and two on 4 of 10, so z = 1 and -1.
+    Identity log(3) / 2 gives a pull of .05 (2 x .75 - .5) = .05, and 0 gives .05 (1 - .5) = .025.
+        M  after a bad week .9 (.2 - .08) = .108, whole goal .608;  otherwise .18, whole .68
+        V  after a bad week .9 (-.1 + .08) = -.018, whole .282;     otherwise -.09, whole .21
+        P  .09, whole .49 whatever the week
+        A  .18; whole 1.18 and .18, mean .68, so - and + .025 in class 0; 2.18 and .18, mean 1.18, so - and + .05 in class 1"""
+    #         class, bad week, full pull: M, V            the pulls
+    states = {(0, 1, 1): (.1026, -.0571),              # .05 x -.108; .05 x -.782
+              (0, 1, 0): (.1053, -.03755),             # half those
+              (0, 0, 1): (.171, -.1255),               # .05 x -.18; .05 x -.71
+              (0, 0, 0): (.1755, -.10775),
+              (1, 1, 1): (.0776, .0179),               # .05 x -.608; .05 x .718
+              (1, 1, 0): (.0928, -.00005),
+              (1, 0, 1): (.146, -.0505),               # .05 x -.68; .05 x .79
+              (1, 0, 0): (.163, -.07025)}
+    perf = {(0, 1): .0405, (0, 0): .06525, (1, 1): .1155, (1, 0): .10275}   # P: .09 + .05 x -.99, half that; .09 + .05 x .51, half that
+    w = W.branch(TWO)
+    want = np.zeros((N, W.N_DOMAINS, 4))
+    w.goal_trait[:], w.goal_state[:] = (.5, .4, .3, 0), (.2, .1, -.1, .2)
+    w.climate[:] = (.5, -.5), (0, 1)
+    for c in (0, 1):
+        members = np.flatnonzero(w.cls == c)
+        assert len(members) == 6
+        for rank, i in enumerate(members):
+            for d in range(W.N_DOMAINS):
+                worked, bad, full, avoids = rank < 4, rank < 4 and (rank + d) % 2, (rank // 2 + d) % 2, (rank < 3) != d % 2
+                w.week_n[i, d], w.week_correct[i, d] = (10, 4 if bad else 8) if worked else (0, 0)
+                w.ident[i, d] = .549306144334055 if full else 0
+                w.goal_trait[i, d, W.WA] = (1, 2)[c] if avoids else 0
+                m, v = states[c, int(bad), full]
+                want[i, d] = m, perf[c, full], v, ((.155, .205), (.13, .23))[c][not avoids]
+    W.weekly_beliefs(w)
+    near(w.goal_state, want, 1e-6)                                       # z is 1 / (1 + 5e-6)
+    days, rule = [], W.weekly_beliefs
+    W.weekly_beliefs = lambda w: (days.append(int(w.day)), rule(w))[1]
+    try:
+        w = W.branch(WORLD)
+        for _ in range(11):
+            W.school_day(w)
+    finally:
+        W.weekly_beliefs = rule
+    assert days == [4, 9], days
 
 
 def spread():
@@ -195,25 +298,23 @@ def spread():
         var of the logit .09 x 2.692 + 1.5^2 = 2.49228, SD 1.578696; the goal's SD 1.118034
         r with M  .3 x -1.12 / (1.118034 x 1.578696) = -.1904        with A  .3 x 1.49 / 1.765036 = .2533"""
     W.N_LEARNERS = 2000
-    w = W.build(0)
-    w.rng = Draws(w.rng)
-    Uniform.seen = []
-    everyone = np.arange(2000)
     r = []
-    for d in W.TAUGHT:
-        W.attempt(w, everyone, d, np.full(2000, W.comp(d, 0)), np.full(2000, -1))
-        l = logit([p for line, p in Uniform.seen if line.startswith("harvest =")][-1])
-        r.append([np.corrcoef(l, W.goals(w, everyone, d)[:, g])[0, 1] for g in (W.MAP, W.WA)])
-    near(np.mean(r, 0), (-.1904, .2533), .06)
+    for seed in range(10):
+        w = W.build(seed)
+        g = w.goal_trait
+        for d in TAUGHT:
+            l = W.GOAL_SCALE * (W.HARV_WA * g[:, d, W.WA] + W.HARV_PAP * g[:, d, W.PAP] - W.HARV_MAP * g[:, d, W.MAP]) + w.harv_disp
+            r.append([np.corrcoef(l, g[:, d, W.MAP])[0, 1], np.corrcoef(l, g[:, d, W.WA])[0, 1], g[:, d].std(), w.harv_disp.std(),
+                      np.corrcoef(g[:, d, W.MAP], g[:, (d + 1) % 4, W.MAP])[0, 1]])
+    near(np.mean(r, 0), (-.1904, .2533, 1.1180, 1.5, .8), .02)           # the last: 1 / 1.25, one goal in two subjects
 
 
 def switch():
     for k, v in clean_switches.SWITCHES["no_goals"]["set"].items():
         setattr(W, k, v)
-    a, b = (W.effort(planted(g, zero=True), ALL, D) for g in (NONE, MIX))
+    a, b = (W.effort(planted(g, zero=True), WHO, D) for g in (NONE, MIX))
     assert np.array_equal(a, b)
-    (s0, o0), (s1, o1) = day(NONE), day(MIX)
-    assert np.array_equal(s0, s1) and np.array_equal(o0, o1)
+    assert all(np.array_equal(a, b) for a, b in zip(day(NO_GOALS), day(CASES[TURN])))
     near(tries(MIX)[0], .03)
     near(logit(tries(MIX)[1]), -6)
     asked = []
@@ -223,7 +324,7 @@ def switch():
     assert (asked[1] > asked[0]).all(), "help-seeking's goal term went too"
 
 
-CHECKS = (effort, skip, optional, careless, harvest, outcome, spread, switch)
+CHECKS = (effort, skip, optional, careless, harvest, outcome, weekly, spread, switch)
 
 # ----------------------------------------------------------------------------------------------------------- the faults
 GB = "GOAL_SCALE * GOAL_SCALE_GB * "
@@ -249,6 +350,29 @@ FAULTS = {
     "harvest: the scale over the learner's leaning too": ("_attempt_direct", "w.harv_disp[idx] + " + GB + "(HARV_WA",
                                                          GB + "(w.harv_disp[idx] + HARV_WA"),
     "harvest: helped learners too": ("_attempt_direct", "harvest & free", "harvest"),
+    "goals read from maths in every subject": ("goals", "w.goal_trait[idx, d] + w.goal_state[idx, d]",
+                                              "w.goal_trait[idx, MATHS] + w.goal_state[idx, MATHS]"),
+    "effort: another learner's goals": ("effort", "goals(w, idx, d)", "goals(w, idx[::-1], d)"),
+    "skip: the day state's sign": ("skip_form_terms", "SKIP_K * (-z(w.state) - z(w.value[:, d]) - z(w.pi))",
+                                   "SKIP_K * (z(w.state) - z(w.value[:, d]) - z(w.pi))"),
+    "skip: pi dropped": ("skip_form_terms", " - z(w.pi))", ")"),
+    "skip: belonging read from maths": ("school_day", "belonging(w)[:, d]", "belonging(w)[:, MATHS]"),
+    "skip: a question too many": ("school_day", "w.rng.binomial(base, p_skip)", "w.rng.binomial(base + 1, p_skip)"),
+    "optional: value's sign": ("school_day", "opt_logit + (V8E5_OV", "opt_logit - (V8E5_OV"),
+    "careless: scored as answered": ("_attempt_direct", "y = y & (behav == 0)", "y = y & (behav != 1) & (behav != 3) & (behav != 4)"),
+    "harvest: another learner's leaning": ("_attempt_direct", "w.harv_disp[idx]", "w.harv_disp[::-1][idx]"),
+    "harvest: a careless try too": ("_attempt_direct", "harvest = ~on & ~careless & (", "harvest = ("),
+    "harvest: teaches": ("_attempt_direct", "guess = guess | on | harvest | protest", "guess = guess | on | protest"),
+    "weekly: failure raises mastery": ("weekly_beliefs", "gs[:, :, MAP] -= GOAL_FAIL * fail", "gs[:, :, MAP] += GOAL_FAIL * fail"),
+    "weekly: success moves it too": ("weekly_beliefs", "fail = np.maximum(0, -zz)", "fail = -zz"),
+    "weekly: only the share lost is kept": ("weekly_beliefs", "gs *= 1 - GOAL_DECAY", "gs *= GOAL_DECAY"),
+    "weekly: the lasting goal decays too": ("weekly_beliefs", "total = w.goal_trait + gs", "total = (1 - GOAL_DECAY) * w.goal_trait + gs"),
+    "weekly: identity ignored": ("weekly_beliefs", "np.exp(-2 * w.ident)", "np.exp(-2 * 0 * w.ident)"),
+    "weekly: the climates swapped": ("weekly_beliefs", "clim[:, None, 0] - total[:, :, MAP]", "clim[:, None, 1] - total[:, :, MAP]"),
+    "weekly: the climate of the first class": ("weekly_beliefs", "clim = w.climate[w.cls]", "clim = w.climate[0 * w.cls]"),
+    "weekly: work avoidance away from the class": ("weekly_beliefs", "(class_wa[w.cls] - wa)", "(wa - class_wa[w.cls])"),
+    "weekly: every class's mean": ("weekly_beliefs", "(class_wa[w.cls] - wa)", "(class_wa.mean(0) - wa)"),
+    "weekly: a day early": ("school_day", "if w.day % 5 == 4:", "if w.day % 5 == 3:"),
     "harvest: scored as answered": ("_attempt_direct", "y = y & (behav == 0)", "y = y & (behav != 1)"),
 }
 
