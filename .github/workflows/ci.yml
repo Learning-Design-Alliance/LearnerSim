@@ -88,6 +88,8 @@ jobs:
           # the first-read and registration timing checks read git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 target_registry.py --check
+      - name: Every target that states what its source measured names that source (checks/test_target_sources.py, #368)
+        run: python3 checks/test_target_sources.py
       - name: Every constant and function has an owning mechanism, read_in lists current (model/mechanism_map.py, #488)
         working-directory: model
         run: python3 mechanism_map.py --check
