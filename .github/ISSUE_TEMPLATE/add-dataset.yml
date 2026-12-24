@@ -1,0 +1,43 @@
+name: Add a dataset or a summary
+description: Point to data anyone can get, or send totals from data you cannot share. Never the data itself.
+title: "Data: <name>"
+labels: ["kind:source"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please do not attach or paste any learner's records, not even with names removed.** This page is public and permanent.
+
+        If you cannot share your data, one script makes a safe summary on your own computer: [how to do it](https://github.com/Learning-Design-Alliance/LearnerSim/blob/dev/contributing/summaries/README.md).
+  - type: dropdown
+    id: route
+    attributes:
+      label: Which is it?
+      options:
+        - A dataset anyone can get (by download, by signing up, or by asking its owner)
+        - A summary I made on my own computer
+        - I have data and I am not sure what I may do with it
+    validations: {required: true}
+  - type: textarea
+    id: dataset
+    attributes:
+      label: What are the data, and who are the learners?
+      description: Ages, setting, country, about how many learners, and what was recorded. For a public dataset, add the link.
+    validations: {required: true}
+  - type: input
+    id: license
+    attributes:
+      label: The license, or who gave permission
+      description: "For a public dataset: the license's name and where it is stated, or \"not stated\". For a summary: who agreed that it may be public."
+    validations: {required: true}
+  - type: textarea
+    id: summary
+    attributes:
+      label: The summary, if you made one
+      description: Paste the whole file that steward/summarize.py wrote, after you have read it and its check says it passes.
+      render: json
+  - type: textarea
+    id: useful_for
+    attributes:
+      label: What might it help us find out?
+      description: Plain words. "Not sure" is fine.

@@ -152,7 +152,7 @@ ceiling region.
 |---|---|
 | `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | the pinned toolchain and an empty dependency manifest; the library `LearnerSimAudit`, built with `-DwarningAsError=true` |
 | `LearnerSimAudit.lean` | the library root |
-| `LearnerSimAudit/*.lean` | the four files above: `ScopedMasteryClaim` and the three audit files |
-| `Audit.lean`, `check_axioms.py` | the axiom audit over all 23 theorems, and its checker |
+| `LearnerSimAudit/*.lean` | the four files above, `ScopedMasteryClaim` and the three audit files, and `Example`, the worked example for a first contribution (`contributing/proofs.md`; nothing rests on it) |
+| `Audit.lean`, `check_axioms.py` | the axiom audit over all 26 theorems, and its checker |
 | `AUDIT.md` | the whole-model connection audit: five connections, each with its exact limit and its replay |
 | `replay/replay_public.py`, `replay/results.json` | the replays on public functions, and their output |
