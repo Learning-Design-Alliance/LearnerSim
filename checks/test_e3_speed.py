@@ -5,8 +5,9 @@
     python3 checks/test_e3_speed.py --seeds 24      # more made-up logs per setting
     python3 checks/test_e3_speed.py --bench         # seconds before and after, on one larger log
 
-Five functions were rewritten to do less work for the same result: e3_core's sigmoid, _scoring, settle_theta (with
-theta_terms) and fit_items_filter, and ACT-R's r_rows and _m in e3_forgetting_laws. The code before is read from git
+Six functions were rewritten to do less work for the same result: e3_core's sigmoid, _scoring, settle_theta (with
+theta_terms) and fit_items_filter, and ACT-R's r_rows and _m in e3_forgetting_laws. Where evidence fades only at its next
+update, the filter then asks the law for the answered components alone (r_at), not for every one the learner has practised. The code before is read from git
 (the parent of the commit that added this file), and its functions are put in the new ones' place for the "before" side of each comparison.
 
   PARTS     each function on made-up inputs, the edges included (both signs of zero, infinities, NaN, logits past the
@@ -75,6 +76,7 @@ class Before:
     def __enter__(self):
         self.ps = [mock.patch.object(GS, f, getattr(OLD, f)) for f in CORE]
         self.ps += [mock.patch.object(FL.ACTR, f, getattr(OLD_FL.ACTR, f)) for f in ("r_rows", "_m")]
+        self.ps += [mock.patch.object(FL.ACTR, "r_at", FL.Law.r_at)]  # every component's row, then the ones asked for
         for p in self.ps:
             p.start()
 
@@ -135,13 +137,24 @@ def parts():
             l = np.sort(q.choice(nl, int(q.integers(1, nl + 1)), replace=False))
             t[l] += q.choice([0.0, 20.0, 4000.0, 86400.0, 3e6], len(l))
             dt = t[l][:, None] - tl[l]
-            good &= same(law.r_rows(st, l, dt, t[l]), old_law.r_rows(so, l, dt, t[l]))
+            want = old_law.r_rows(so, l, dt, t[l])
+            good &= same(law.r_rows(st, l, dt, t[l]), want)
+            slots = q.integers(0, K, (len(l), 2))
+            good &= same(law.r_at(st, l, slots, tl[l], t[l]), want[np.arange(len(l))[:, None], slots])
             k = np.minimum(q.integers(0, K, len(l)), K - 2) // int(q.integers(1, 3))
             law.update(st, l, k, t[l], None)
             old_law.update(so, l, k, t[l], None)
             tl[l, k] = t[l]
         cells += int((~np.isnan(st["tp"][..., 0])).sum())
         ok += good and same({k: v for k, v in st.items() if k != "_snap"}, {k: v for k, v in so.items() if k != "_snap"})
+
+    class Halved(FL.ACTR):
+        def r_rows(self, st, l, dt, t):
+            return super().r_rows(st, l, dt, t) / 2
+    ls, k = np.arange(nl), np.zeros((nl, 1), int)
+    now = t + 5e5
+    want = law.r_rows(st, ls, now[:, None] - tl, now)[:, :1] / 2
+    check("a law that changes r_rows alone is read through it", same(Halved().r_at(st, ls, k, tl, now), want))
     check("ACT-R's rows", ok == 20 and cells > 0, f"{ok} of 20 logs, {cells} components with every trace slot full")
 
 
@@ -179,13 +192,15 @@ SETTINGS = {
     "gap term": dict(gap_term="step+dose"),
     "MML stage 2": dict(stage2="mml"),
     "day-split forgetting": dict(law="day"),
+    "a slower fade": dict(rate=.4),
+    "a slower fade, before the read": dict(rate=.4, decay_read=True),
 }
 
 
 def fit(kw, seed, **shape):
     ob, comp, mc, K = log(seed, **shape)
     kw = dict(kw(K) if callable(kw) else kw)
-    law = kw.pop("law", None)
+    law, rate = kw.pop("law", None), kw.pop("rate", None)
     keep = E.FORGET
     if law:
         E.set_forgetting(FL.DaySplit())
@@ -193,7 +208,7 @@ def fit(kw, seed, **shape):
         t0 = time.perf_counter()
         m = E.calibrate(ob, comp, mc, K, log=QUIET, **kw)
         t1 = time.perf_counter()
-        o = E.run_filter(E.Att(ob), m)
+        o = E.run_filter(E.Att(ob), m, fade_rate=rate)
         return m, o, t1 - t0, time.perf_counter() - t1
     finally:
         E.set_forgetting(keep)
