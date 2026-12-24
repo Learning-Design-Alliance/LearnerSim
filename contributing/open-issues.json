@@ -5917,6 +5917,24 @@
    "prediction": "cross-paths larger on grades than tests at a fixed age (K53 reading 1 already shows this); a grades-fed self-concept reproduces the instrument contrast, the current form does not"
   },
   {
+   "id": "rival-unscored/effort-state/a slope inside each block that starts again",
+   "kind": "rival-unscored",
+   "title": "effort-state: score the rival 'a slope inside each block that starts again'",
+   "labels": [
+    "kind:rival",
+    "rung:C3"
+   ],
+   "template": "propose-rival.yml",
+   "entry": {
+    "file": "model/mechanisms.yaml",
+    "id": "effort-state/a slope inside each block that starts again"
+   },
+   "built": true,
+   "switch": "BLOCK_SLOPE (0 at the base), with BLOCK_SLOPE_SD and BLOCK_ITEMS",
+   "mechanism": "within a block of test questions some learners warm up and others fade, and the change starts again at the next block; POS_DRIFT and FATIGUE run over the whole test",
+   "prediction": "the first and second halves of a learner's blocks differ the same way in every block, but the end of one block and the start of the next are no more alike than questions further apart; a slope over the whole test makes them more alike"
+  },
+  {
    "id": "rival-unscored/effort-state/less effort on a test that does not count",
    "kind": "rival-unscored",
    "title": "effort-state: score the rival 'less effort on a test that does not count'",
@@ -6113,6 +6131,24 @@
    "switch": "",
    "mechanism": "an attempt is a sequence of steps with impasses, partial solutions and repairs; learning accrues per step and from repairs, so a failed attempt can teach more than a fluent success (productive failure, Kapur; impasse-driven learning, VanLehn)",
    "prediction": "step-level logs: learning after failed attempts with many repairs exceeds learning after failed attempts without; final correctness predicts later performance less than the step trajectory does"
+  },
+  {
+   "id": "rival-unscored/observation-measurement/questions on one stem are alike beyond ability",
+   "kind": "rival-unscored",
+   "title": "observation-measurement: score the rival 'questions on one stem are alike beyond ability'",
+   "labels": [
+    "kind:rival",
+    "rung:C3"
+   ],
+   "template": "propose-rival.yml",
+   "entry": {
+    "file": "model/mechanisms.yaml",
+    "id": "observation-measurement/questions on one stem are alike beyond ability"
+   },
+   "built": true,
+   "switch": "STEM_DEP (0 at the base), with STEM_VAR and STEM_VAR_BY_SUBJECT; a caller names the stems with test_score(stems=...)",
+   "mechanism": "questions that share a passage or stem share something a learner has or lacks (reading the passage, seeing the picture's point), so answers to them agree more than ability explains; the form treats all questions as separate given ability",
+   "prediction": "two answers on one stem stay correlated once ability is held, and more than two neighbouring answers on different stems; the form gives the two kinds of pair the same correlation"
   },
   {
    "id": "rival-unscored/observation-measurement/two-parameter items (difficulty and discrimination)",
