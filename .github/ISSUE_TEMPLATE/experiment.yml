@@ -1,5 +1,5 @@
-name: Experiment - a study design ready to run
-description: A study that would separate two forms of the model in real learners, close to ready for a researcher to adapt and run.
+name: Experiment - a full study design, for a researcher ready to run it
+description: The long form, ten sections. For a first idea use "Suggest an experiment", five plain questions.
 title: "Experiment: <mechanism id> - <current form> vs <rival>"
 labels: ["kind:experiment", "rung:C4"]
 body:
@@ -62,7 +62,7 @@ body:
     id: data_return
     attributes:
       label: 9. Data return
-      description: "Aggregates only, in the steward format (steward/README.md): one object per statistic with value, interval, n and seed. Or, where the consent and licence allow, per-learner data published with a licence."
+      description: "Aggregates only, in the steward format (steward/README.md): one object per statistic with value, interval, n and seed. Or, where the consent and license allow, per-learner data published with a license."
   - type: textarea
     id: ethics
     attributes:

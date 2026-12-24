@@ -1,0 +1,25 @@
+# A finished example.
+reference: >-
+  Van Yperen, N. W., Blaga, M., & Postmes, T. (2014). A Meta-Analysis of Self-Reported Achievement Goals and
+  Nonself-Report Performance across Three Achievement Domains (Work, Sports, and Education). PLoS ONE, 9(4), e93594.
+doi: 10.1371/journal.pone.0093594
+no_doi_reason: null
+free_copy: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0093594
+read: the parts I cite
+added_by: maintainers
+findings:
+- says: >-
+    People who say they want to learn and improve do slightly better on measures they did not report themselves, such
+    as grades or test scores. The link is real but small.
+  number: r = .14
+  where: Table 2 (all three domains together)
+  who: 98 papers, 33,983 people, mostly from the United States and Canada
+  how: A meta-analysis of correlations. It cannot say that the goal causes the performance.
+  quote: null
+- says: People who say they want to avoid doing worse than others do slightly worse.
+  number: r = -.13
+  where: Table 2 (all three domains together)
+  who: the same papers
+  how: The same meta-analysis.
+  quote: null
+bears_on: How strongly a learner's goals should be tied to how well they do.
