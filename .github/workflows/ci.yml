@@ -471,6 +471,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_g9_gfix.py
+      - name: "The growth limit is read only where it could stop a rise, byte-identical to always reading it (checks/test_limit_read.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_limit_read.py
       - name: "G9 form 5, M1, computes its closed form event by event (checks/test_g9_m1.py; D0062)"
         env:
           OMP_NUM_THREADS: "1"
