@@ -33,7 +33,7 @@ the form:
 - `quit_chance` l.2460-2470;
 - constants l.545-551 and 677.
 
-I also read DATASETS.md, data/ATLAS.md, and the target definitions for G1, G1R, G3 and G4 in `targets.yaml` (band,
+I also read DATASETS.md, the maintainer's dataset index, and the target definitions for G1, G1R, G3 and G4 in `targets.yaml` (band,
 source, estimand, harness text), without the grading clauses.
 **No model output for this mechanism was opened**: nothing under `out/` holding results, no trace, STATUS table or
 score file, and not `traces/goal_harvest_ablation.md`.

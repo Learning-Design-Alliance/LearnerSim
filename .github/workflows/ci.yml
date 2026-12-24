@@ -52,6 +52,12 @@ jobs:
         run: python3 checks/test_gap_carry.py
       - name: The clone lab's frozen file list holds every model module its jobs import (checks/test_clone_lab_files.py)
         run: python3 checks/test_clone_lab_files.py
+      - name: The held-out budget is consistent, and its check catches planted faults (shared/holdout.py; checks/test_holdout.py)
+        run: |
+          python3 shared/holdout.py --check
+          python3 checks/test_holdout.py
+      - name: The GitHub release text comes from the version's changelog entry (checks/test_release_notes.py)
+        run: python3 checks/test_release_notes.py
       - name: "Crash fixes (#373, #429, #430) leave every other value bitwise unchanged (checks/test_crash_fixes.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -82,12 +88,16 @@ jobs:
           # the first-read and registration timing checks read git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 target_registry.py --check
+      - name: Every target that states what its source measured names that source (checks/test_target_sources.py, #368)
+        run: python3 checks/test_target_sources.py
       - name: Every constant and function has an owning mechanism, read_in lists current (model/mechanism_map.py, #488)
         working-directory: model
         run: python3 mechanism_map.py --check
       - name: Every constant in world.py is registered at its value (model/constants_registry.py)
         working-directory: model
         run: python3 constants_registry.py --check
+      - name: The evidence claims and principles pass their checker, and planted faults fail it (checks/test_ontology.py, #624)
+        run: python3 checks/test_ontology.py
       - name: The graph analysis runs on the public registry, held-out targets' sealed harnesses skipped (model/graph_analysis.py)
         working-directory: model
         run: python3 graph_analysis.py > /dev/null
@@ -95,6 +105,7 @@ jobs:
         run: |
           python3 tools/site/build.py --check
           python3 tools/build_explorer.py --check
+          python3 checks/test_site_targets.py
   state-estimator-smoke:
     if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
     runs-on: ubuntu-24.04
@@ -135,6 +146,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_g9_durable_laws.py
+      - name: "The slow step's split between the labile and the durable part against its documented laws (checks/test_g9_split_laws.py; D0060, D0089)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_g9_split_laws.py
       - name: "A delayed check ends the day of the last practice before it jumps, drawing nothing (checks/test_end_of_day.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -436,6 +451,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_dur_form.py
+      - name: "The claim readers' issue rule (ISSUE_RULE), off by default: off the code before it byte for byte; on, no claim follows a withheld read without a new answer on the component (checks/test_claim_issue_rule.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_claim_issue_rule.py
       - name: "E3's format offset, an option off by default (checks/test_e3_format_offset.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -488,6 +507,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_pair_keep.py
+      - name: "The gain passed to an untaught neighbour, the read-out of K55a_near_ratio_dm (checks/test_near_transfer.py, #375)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_near_transfer.py
       - name: "The evaluator's own tests (model/evaluator/test_evaluator.py)"
         env:
           OMP_NUM_THREADS: "1"

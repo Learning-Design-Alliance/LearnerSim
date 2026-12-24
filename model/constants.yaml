@@ -13175,7 +13175,7 @@ entries:
   - out/GENERAL-FACTOR-TRACE.txt
   notes: 'Known-wrong in form: no source, and K7, K11 and the model''s own item layer (v7k, v7l) contradict it (a failure
     followed by the answer is at least a study). It builds a memory-durability factor shared by all subjects (P2 .82 ->
-    .70 at SP_FAIL = 1) and collapses the median half-life to ~20 days. Kept as a disclosed compensating constant (David,
+    .70 at SP_FAIL = 1) and collapses the median half-life to ~20 days. Kept as a disclosed compensating constant (the maintainer,
     3 Nov 2026; EQUATION-AUDIT ''Memory: SP_FAIL kept''): M1F loses AT3, M3 and N2 on both spent seeds. In sensitivity.SKIP,
     never mapped.'
 - name: RG0
@@ -14001,7 +14001,7 @@ entries:
   verified_by: unverified
   audit:
   - diag/row266_fact_fix.py
-  notes: default off; adoption is David's World default set to the release base's value by row 404 (D0026); it was 0.
+  notes: default off; adoption is the maintainer's World default set to the release base's value by row 404 (D0026); it was 0.
 - name: FACT_S_STUDY
   value: 11.0
   line: 1000
@@ -14085,7 +14085,7 @@ entries:
   verified_by: unverified
   audit:
   - diag/row266_fact_growth.py
-  notes: default off; adoption is David's World default set to the release base's value by row 404 (D0026); it was 0.
+  notes: default off; adoption is the maintainer's World default set to the release base's value by row 404 (D0026); it was 0.
 - name: FACT_G_S_STUDY
   value: 6.75
   line: 1007
@@ -14200,7 +14200,7 @@ entries:
   verified_by: unverified
   audit:
   - diag/row266_fact_shown.py
-  notes: default off; adoption is David's World default set to the release base's value by row 404 (D0026); it was 0.
+  notes: default off; adoption is the maintainer's World default set to the release base's value by row 404 (D0026); it was 0.
 - name: USE_KNOWN
   value: 1
   line: 1014
@@ -14294,7 +14294,7 @@ entries:
   audit:
   - diag/row263_occ_task_fit.py
   - out/row263-occ-task-fit/result.json
-  notes: 'Added and adopted 20 Nov 2026 (-; David). The default reproduces the tested on arm exactly (patterns.main C2
+  notes: 'Added and adopted 20 Nov 2026 (-; the maintainer). The default reproduces the tested on arm exactly (patterns.main C2
            N 1500 seed 0). Descriptive breakdown on seed 0 (full-breakdown-seed0.json): p 12.6%, pt 27.7%, pto,e 57.4%,
            po 0, against SRW 1999 Table 2 13.1 / 25.8 / 50.1 / 0.'
 - name: ELIM_NO_CORRECT
@@ -14324,7 +14324,7 @@ entries:
   audit:
   - diag/row250_elim_correct.py
   notes: 'Added 20 Nov 2026. Off is bit-identical to the code before it on seed 0 (patterns.main C2 N 1500, the 33 targets,
-           the known-answer battery; out/row250-elim-correct/result.json P1). Adopted as the default 20 Nov (David): a
+           the known-answer battery; out/row250-elim-correct/result.json P1). Adopted as the default 20 Nov (the maintainer): a
            re-baseline with the on-arm values of out/row250-elim-correct/result.json.'
 - name: SPACE_RULE
   value: v7h
@@ -17195,7 +17195,7 @@ entries:
     locator: NONE
     read_level: NONE
   quantity_measured: none (a switch)
-  quantity_used: '1: the component decay multiplies G9''s stored labile gain G by the factor it applies to theta above the floor, so the labile part is lost once (by the level''s ret) and not again by the component decay; 0: G is left alone (the release)'
+  quantity_used: '1: the component decay multiplies G9''s stored labile gain G by the factor it applies to theta above the floor, so the labile part is lost once (by the level''s ret) and not again by the component decay; 0: G is left alone; 2 and 3 (rivals, D0089): the labile part loses at most what theta loses, or keeps the share of the gain over theta0 that theta keeps'
   match:
     verdict: n/a
     reason: a switch, scale or unit, not a sourced number

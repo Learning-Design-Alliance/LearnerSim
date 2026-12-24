@@ -6,10 +6,10 @@ GROUPS = [
    "for help) follows a rule taken from research. Like a flight simulator, it lets people try designs safely before trying "
    "them for real; like a weather forecast, it combines many processes to predict what happens next.",
    "LearnerSim is a bottom-up, mechanistic simulator: every process is an explicit equation with sources and rivals, and "
-   "the whole is judged by whether it reproduces published findings."),
+   "the whole is judged by whether it reproduces the findings of research."),
   ("process-model", "Process model",
    "The model of one learning process, such as forgetting, spacing or self-concept: a rule written as an equation, with "
-   "the research behind it and the other explanations that could replace it. LearnerSim version 1 has 29.",
+   "the research behind it and the other explanations that could replace it. LearnerSim 1.2.0 has 29.",
    "In the code a process model is called a mechanism. Each has one entry in a checked registry holding its claim, "
    "equation, sources, rivals, null, falsification signature, conditions and tests."),
   ("knowledge-component", "Knowledge component",
@@ -22,7 +22,7 @@ GROUPS = [
    "day; their traits, home and growth; how they act; how they are observed; and the estimate of what they know.",
    "Layers are a way of sorting the process models for readers; the model itself does not record them."),
   ("subsystem", "Subsystem",
-   "A group of process models that work together to produce one kind of behavior and are tested together. Version 1 has "
+   "A group of process models that work together to produce one kind of behavior and are tested together. This version has "
    "ten.", None),
   ("setting", "Setting",
    "A number in the model, such as how fast memory fades. Some come from published research, some are fitted to findings, "
@@ -30,13 +30,13 @@ GROUPS = [
    "Each setting has one of four roles: sourced (a published value), fitted (calibrated to targets), judgment, or "
    "structural (it fixes the model's form or units). The <a href=\"progress.html#settings\">Progress page</a> counts "
    "them by role."),
-  ("base", "Version 1 base",
-   "The model as version 1 releases it: its default settings and forms, the way it runs when nothing is changed.", None),
+  ("base", "Release base",
+   "The model as a version releases it: its default settings and forms, the way it runs when nothing is changed.", None),
  ]),
  ("Judging the model", [
   ("target", "Target",
-   "A published research finding the model must reproduce, such as how much learners forget over a summer break from school. Version 1 "
-   "is checked against 153.",
+   "A research finding the model must reproduce, such as how much learners forget over a summer break from school. Version 1.2.0 "
+   "is checked against 161: most are published, and the programme computed 27 from public datasets.",
    "Each target records its source, what the study measured, how the simulator's statistic maps onto it, the ages it "
    "applies to, a band, an evidence grade for each clause, and a role set before any fit (tuned, held out or diagnostic)."),
   ("band", "Band",
@@ -49,8 +49,8 @@ GROUPS = [
   ("held-out", "Held-out finding",
    "A finding the model never saw while it was being tuned. Only these can really test the model, the way a student is "
    "tested on questions they have not practiced.",
-   "Version 1 holds 46 held-out targets. None is yet an acceptance test, because no held-out target's evidence is graded "
-   "firm enough, so their readings describe the model."),
+   "The registry pinned with version 1.2.0 holds 45 held-out targets. Their clauses and bands are kept outside the "
+   "public repository, so that no choice that shapes the model can depend on them."),
   ("evidence-grade", "Evidence grade",
    "How firmly a source supports a finding: firm, soft, hazy, or contested (the evidence disagrees with itself).",
    "Each clause of a target is graded from the source alone, by two AI graders from different model families, blind to "
@@ -58,7 +58,7 @@ GROUPS = [
   ("calibration", "Calibration",
    "Adjusting the model's settings until it reproduces the findings it is tuned to, like tuning an instrument against a "
    "reference note.",
-   "Version 1 is calibrated jointly, against the tuned targets only, by a rule written before any run; every target is "
+   "This version is calibrated jointly, against the tuned targets only, by a rule written before any run; every target is "
    "read after every change, and moving one out of its band counts as harm."),
   ("history-matching", "History matching",
    "A way of calibrating that, instead of picking one best setting, rules out the settings that cannot reproduce the "
@@ -68,7 +68,7 @@ GROUPS = [
   ("emulator", "Emulator",
    "A fast statistical stand-in for the slow simulator, fitted to a set of its runs, that predicts what it would output "
    "and how sure that prediction is.",
-   "Version 1 uses Gaussian processes (Kennedy &amp; O'Hagan, 2001)."),
+   "This version uses Gaussian processes (Kennedy &amp; O'Hagan, 2001)."),
   ("seed", "Seed",
    "The number that starts the simulator's random draws. The same settings with the same seed always give the same "
    "result; different seeds show how much a result varies by chance.",
@@ -111,7 +111,7 @@ GROUPS = [
   ("ensemble", "World ensemble",
    "Running the model in every version that the evidence has not ruled out, the way weather forecasters run many "
    "forecasts, and trusting advice only where all of them agree.",
-   "Each combination of kept rival forms is a configuration; version 1 has three rival forms, so eight configurations, "
+   "Each combination of kept rival forms is a configuration; this version has three rival forms, so eight configurations, "
    "each history-matched on its own. Advice is judged without weights."),
   ("design-advice", "Design advice",
    "The model's recommendation between two ways of teaching, found by giving both to the same simulated learners. It is "
@@ -188,7 +188,7 @@ GROUPS = [
    "How far a process model has been checked, on a ladder from stated with a source, through rivals named, code checked, "
    "settings fitted and told apart from rivals, to tested on new data and on a second dataset. Each level needs the ones "
    "below it.",
-   "Version 1 calls the levels rungs: none, C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, "
+   "The repository calls the levels rungs: none, C0 stated, C1 specified, C2 verified, C3 calibrated, C4 discriminated, "
    "C5 tested, C6 robust. See the <a href=\"progress.html#process-models\">Progress page</a>."),
  ]),
 ]

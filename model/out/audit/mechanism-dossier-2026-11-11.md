@@ -10,7 +10,7 @@ Written for David ("say something researched about individual mechanisms, not th
 - **Target fields** from targets.yaml via target_registry.py: `role`; `age_status` (live) and `age_match_staged.age_status_when_adopted` (staged); staged `age_match_staged.grades_reconciled` (dir, size) or, where absent, the live in-force clauses (grade/role); `construct_uncertainty.level`; `discriminating_staged.value`; **test-capable** = `target_registry.test_capable` applied to the single key (no construct uncertainty, and every staged reconciled dir/size clause firm or soft, else every live band clause acceptance or fit-band). Fitted constants per tuned row from `target_registry.tuned_by` (targets.yaml `fitted_by`); mechanism constants from `certainty.support.constant_names`.
 - **Not used**: no held-out model value, no band comparison and no pass/miss record is used. Disclosure: while listing the fields of the spacing record, this audit printed its `certainty.performance` (which names passing and missing targets) once; out/ledger/model-map.json was not read. Nothing below depends on that print, but the author is not blind to spacing's pass/miss status. z is an ablation shift in base-SD units; it says what an arm changes, not whether the model fits. Where a cited file quotes model values (e.g. out/audit/c2-ablations.txt) only its verdicts are used.
 - **On-age** means ages 8-11 (out/audit/age-match-rule-2026-11-09.md); "on-age (live or staged)" counts a staged ON that a registration has not adopted yet.
-- **Data feasibility: the data-expert agent was not consulted.** This session had no tool to launch a sub-agent, so the one data-expert request the brief asked for could not be made. The per-mechanism "On-age data we hold" lines are this audit's own reading of data/ATLAS.md (sections 1, 3 C1-C29, 4, 5) and data/data-sources.json ids, **provisional until the data-expert answers**. The question to send it is in section 4.
+- **Data feasibility: the data-expert agent was not consulted.** This session had no tool to launch a sub-agent, so the one data-expert request the brief asked for could not be made. The per-mechanism "On-age data we hold" lines are this audit's own reading of the maintainer's dataset index (sections 1, 3 C1-C29, 4, 5) and data/data-sources.json ids, **provisional until the data-expert answers**. The question to send it is in section 4.
 
 ## 1. Ranked table: distance to a defensible single-mechanism claim
 
@@ -149,7 +149,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Diagnostic targets moved**: none. Unregistered statistics moved: 7.
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: standing-only named; no-belonging is the ablation (out/PARSIMONY.md). No verdict.
-- **On-age data we hold** (section 0 caveat): No on-age source held (PISA is age 15; ECLS-K:2011 G5 belonging is a candidate, ATLAS C15).
+- **On-age data we hold** (section 0 caveat): No on-age source held (PISA is age 15; ECLS-K:2011 G5 belonging is a candidate).
 - **Distance to a claim**: B1_test moved alone by `no_belonging` at [sealed], on-age once staged evidence is adopted. Missing: adoption of the staged age match; a firmer size clause (staged size hazy) or a direction-only claim (staged direction soft); the standing-only rival implemented; a switch that leaves effort-state's IDC on.
 
 ### 4. discrimination (adopted)
@@ -168,7 +168,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Diagnostic targets moved**: none. Unregistered statistics moved: 2.
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: no-discrimination is the ablation (out/PARSIMONY.md); spacing-only (interleaving pays through spacing) named, not implemented.
-- **On-age data we hold** (section 0 caveat): Partly. `kremer-bbs0sh` (interleaved vs blocked, Nigerian primary, cluster RCT, CC0) is on-age, but its fade test was below floor (power .53; ATLAS 1a). `osf-pfeg4` is G7.
+- **On-age data we hold** (section 0 caveat): Partly. `kremer-bbs0sh` (interleaved vs blocked, Nigerian primary, cluster RCT, CC0) is on-age, but its fade test was below floor (power .53). `osf-pfeg4` is G7.
 - **Distance to a claim**: IL1_d1 moved alone, on-age once staged. Missing: firmer grades (staged direction and size both hazy); a stronger arm effect (-3.4 is borderline, a working note not in this repository s7); the spacing-only rival implemented.
 
 ### 5. effort-state (proposed)
@@ -187,8 +187,8 @@ Coupling's only own move is through growth coupling; everything it moves, forget
   Calibrated against them: **yes**, through its own V8F_AV.
 - **Diagnostic targets moved**: none. Unregistered statistics moved: 7.
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): RE2 (V8E2_AS); V8E4_PF2_value_direct (V8F_BV); V8E5_effort_on_value_given_sc (V8E4_AV, V8F_AV); V8E_r_effort_pre (V8F_AV); V8F_TE1_r_effort_score (V8F_BI, V8F_BV); V8F_TE3_effort_given_sc (V8F_BI, V8F_BV).
-- **Rivals tested and verdicts**: Two rivals named (effort and attention as two states; task-level value), not implemented; `tests_run` empty. Data check `a separate study` (quop-l2, week scale) failed its floor (data/ATLAS.md C27 item 2).
-- **On-age data we hold** (section 0 caveat): Partly. eTIMSS 2019 G4 screen times (registered route, age ~10; ATLAS C8, 6.0 rank 3) for test-taking effort; `quop-l2` (G2, ages 7-8) failed its week-scale floor (C27); `assist2012` day lags are G6-8 (off-age).
+- **Rivals tested and verdicts**: Two rivals named (effort and attention as two states; task-level value), not implemented; `tests_run` empty. Data check `a separate study` (quop-l2, week scale) failed its floor.
+- **On-age data we hold** (section 0 caveat): Partly. eTIMSS 2019 G4 screen times (registered route, age ~10) for test-taking effort; `quop-l2` (G2, ages 7-8) failed its week-scale floor (C27); `assist2012` day lags are G6-8 (off-age).
 - **Distance to a claim**: P7_level_ratio moved alone by `no_state`, on-age once staged. Missing: the target is descriptive (a working note not in this repository s3: its instrument must be recomputed on simulated logs), size hazy; mechanism still proposed with unsourced constants; rivals not implemented. On-age data: eTIMSS 2019 G4 screen times.
 
 ### 6. goals-behaviour (adopted)
@@ -210,7 +210,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Diagnostic targets moved**: 2 (G2_heavy (alone), G3_value (alone)). Unregistered statistics moved: 5.
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): G1R_map (GOAL_SCALE); G1R_pap (GOAL_SCALE); G1R_pav (GOAL_SCALE); G2_share (GOAL_SCALE); H1_bottom (GOAL_SCALE); H1_top (GOAL_SCALE); S1_harvesters (GOAL_SCALE).
 - **Rivals tested and verdicts**: no-goal-harvest-link **tested** (traces/goal_harvest_ablation.md, out/audit/goal-harvest-ablation.txt; `tests_run`): no gated harm; carries G4_map and G4_wa only. value-common-cause named, not a switch (out/audit/core-candidates-2026-11-10.md, G4_skip column).
-- **On-age data we hold** (section 0 caveat): No on-age source held: goals and mindset data are PISA (15) or candidates (ATLAS C15); G3 is a gap.
+- **On-age data we hold** (section 0 caveat): No on-age source held: goals and mindset data are PISA (15) or candidates; G3 is a gap.
 - **Distance to a claim**: G4_map (staged ON) and G4_wa (PART) moved alone by `no_goals`, both hazy; the goal-harvest test shows both are carried by the goal-to-harvesting link. Missing: firmer sizes; an arm that separates goals from help-seeking-gaming (they share `no_goals`); the value-common-cause rival; G4_skip's band decision is David's (reviews/2026-11-11-g4-skip-decision.yaml).
 
 ### 7. transfer-span (adopted)
@@ -229,7 +229,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Diagnostic targets moved**: 1 (TG_ratio (alone)). Unregistered statistics moved: 7.
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: no-span is the ablation (out/PARSIMONY.md: needed); tap (transfer-appropriate processing) named, not implemented.
-- **On-age data we hold** (section 0 caveat): No held on-age source. The Gilbert item-level RCT collection (candidate, ATLAS C18) is the route.
+- **On-age data we hold** (section 0 caveat): No held on-age source. The Gilbert item-level RCT collection (candidate) is the route.
 - **Distance to a claim**: TF_ratio moved alone at [sealed] but off-age (OFF) with hazy grades. Missing: an on-age source (none held); firmer grades; the tap rival.
 
 ### 8. misconceptions (adopted)
@@ -252,7 +252,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Diagnostic targets moved**: 14 (C4S_bottom, C4S_top, KPa_diff, KPbT_strong, KPbT_weak_e, KPbT_weak_n, KPb_before, KPb_strong, KPb_weak_e, KPb_weak_n, KPc_l1, KPc_ratio, M3_pairs, M3_wrong_hub). Unregistered statistics moved: [sealed]
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: coherent-theory, coherent-rule and no-misconceptions carry written falsification signatures on existing targets (KPg_gap, KPa_diff; out/audit/c1-drafts-2026-11-06/misconceptions.md); none run.
-- **On-age data we hold** (section 0 caveat): No held source with learner-level misconception tags over time at 8-11; `eedi-neurips2020` is spent (ATLAS C9, C29 item 2). TIMSS 2019 G4 ASA gives the option chosen (untagged).
+- **On-age data we hold** (section 0 caveat): No held source with learner-level misconception tags over time at 8-11; `eedi-neurips2020` is spent. TIMSS 2019 G4 ASA gives the option chosen (untagged).
 - **Distance to a claim**: TK_trap (OFF, hazy) and D1_trap (ON, construct uncertainty high) are alone. Missing: a human reference for D1's item coding (impossible on Chinese items now) or an on-age misconception corpus (none held); running the written falsification signatures.
 
 ### 9. peer-help-networks (adopted)
@@ -278,7 +278,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Diagnostic targets moved**: 2 (M4_isolates (alone), P5_item_repeat). Unregistered statistics moved: 23.
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: teacher-only and nominations named; no verdict.
-- **On-age data we hold** (section 0 caveat): No: help nominations at 8-11 are a listed gap (ATLAS C16, s4 gap 4).
+- **On-age data we hold** (section 0 caveat): No: help nominations at 8-11 are a listed gap.
 - **Distance to a claim**: M4_density alone but off-age and hazy; the four IAFM keys it moves are test-capable but shared with familiarity. Missing: an on-age help-network source (a listed gap); a rival switch.
 
 ### 10. help-seeking-gaming (adopted)
@@ -300,7 +300,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Diagnostic targets moved**: 2 (G2_heavy (alone), G3_value (alone)). Unregistered statistics moved: 5.
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): G2_share (GAME_BASE).
 - **Rivals tested and verdicts**: Five rivals with falsification signatures in out/audit/c1-drafts-2026-11-06/help-seeking-gaming.md (hard-item, content-placed, boredom-onset, competence-threat, error-triggered help); none run. Gaming detectors for real logs reviewed in reviews/2026-11-07-gaming-detectors.md (data, not a rival verdict).
-- **On-age data we hold** (section 0 caveat): Off-age only: `assist2012`, `edmcup2023` (G6-8) and KDD Cup tutor logs (~G9) (ATLAS C6, C28).
+- **On-age data we hold** (section 0 caveat): Off-age only: `assist2012`, `edmcup2023` (G6-8) and KDD Cup tutor logs (~G9).
 - **Distance to a claim**: No own ablation: it shares `no_goals`, so its fingerprint cannot be told from goals-behaviour's. Missing: its own switch (GAME_*, help monitoring); then the five signature tests, which need on-age logs (only G6-9 held).
 
 ### 11. familiarity-recognition (adopted)
@@ -327,7 +327,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Diagnostic targets moved**: 9 (KPa_diff, KPbT_strong, KPbT_weak_e, KPbT_weak_n, KPb_strong, KPb_weak_e, LB_ratio, LB_ratio_k, M1_switch_rw). Unregistered statistics moved: 23.
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: single-process named; no-familiarity is the ablation (out/PARSIMONY.md).
-- **On-age data we hold** (section 0 caveat): Weak. `xes3g5m` has MC and fill-in but not stem-equivalent (ATLAS C11); no stem-equivalent pairs after a delay are open.
+- **On-age data we hold** (section 0 caveat): Weak. `xes3g5m` has MC and fill-in but not stem-equivalent; no stem-equivalent pairs after a delay are open.
 - **Distance to a claim**: Moves five test-capable keys (four IAFM, LA_diff; all PART) but none alone. Missing: a target only it moves (IAFM keys also move with `no_peers`, opposite sign on IAFM_delta); an on-age recall/recognition contrast.
 
 ### 12. memory-forgetting (proposed)
@@ -353,8 +353,8 @@ Coupling's only own move is through growth coupling; everything it moves, forget
   Calibrated against them: no; none of these rows was fitted with one of its constants (`certainty.support.constant_names`).
 - **Diagnostic targets moved**: 16 (G1_pav, KPbT_strong, KPbT_weak_e, KPbT_weak_n, KPb_strong, KPb_weak_e, KPb_weak_n, LB_ratio, LB_ratio_k, M1_asymmetry, M1_switch_rw, M2_ratio, M3_pairs, M3_right_hub, M3_wrong_hub, P5_rich_pt). Unregistered statistics moved: [sealed]
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): P13_summer_loss (KC_HALF).
-- **Rivals tested and verdicts**: Four rivals with proposed switches (power-no-floor MEM_FLOOR/MEM_C, storage-retrieval MEM_SAV, interference MEM_INTF, forgetting-trait MEM_TRAIT; `rivals[].switch`); PROCESS 27 prune step kept R1-R3 (`prune_check`, traces/memory_ensemble.md s3); screen arms floor0/floor25/spfail1/mem25sp1 in `out/audit/c2-ablations.txt` (screen, not a verdict). The discriminators A/B/C1 need designed or unavailable data (data/ATLAS.md C26). Flight 2 (retention on KDD half B, rivals R1-R11 in `flight2_rivals.py`) is held at gate G7 (a working note not in this repository); it tests a forgetting term on real logs, not this mechanism's rivals inside the simulator.
-- **On-age data we hold** (section 0 caveat): Partly. `xes3g5m` (primary maths, ms timestamps, ordered) can give same-KC retention by gap at primary age, with no record of feedback shown (ATLAS C29 item 1, C1 'Cannot'); `eedi-neurips2020` summer vs term at construct level, ages 8-11, positivity not done (C26 item 8), but the corpus is spent for misconceptions. The rival discriminators (A, B, C1) have no on-age source (ATLAS s4 gaps 1-2).
+- **Rivals tested and verdicts**: Four rivals with proposed switches (power-no-floor MEM_FLOOR/MEM_C, storage-retrieval MEM_SAV, interference MEM_INTF, forgetting-trait MEM_TRAIT; `rivals[].switch`); PROCESS 27 prune step kept R1-R3 (`prune_check`, traces/memory_ensemble.md s3); screen arms floor0/floor25/spfail1/mem25sp1 in `out/audit/c2-ablations.txt` (screen, not a verdict). The discriminators A/B/C1 need designed or unavailable data. Flight 2 (retention on KDD half B, rivals R1-R11 in `flight2_rivals.py`) is held at gate G7 (a working note not in this repository); it tests a forgetting term on real logs, not this mechanism's rivals inside the simulator.
+- **On-age data we hold** (section 0 caveat): Partly. `xes3g5m` (primary maths, ms timestamps, ordered) can give same-KC retention by gap at primary age, with no record of feedback shown; `eedi-neurips2020` summer vs term at construct level, ages 8-11, positivity not done (C26 item 8), but the corpus is spent for misconceptions. The rival discriminators (A, B, C1) have no on-age source.
 - **Distance to a claim**: Moves eight held-out keys, none alone (all shared with spacing); LA_diff is the only test-capable one. Missing: a target that separates forgetting from spacing; the rival switches built and refitted; discriminating data (A, B, C1) at 8-11.
 
 ### 13. coupling (proposed)
@@ -378,7 +378,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Diagnostic targets moved**: 12 (C4S_top, C4_gap (alone), KPb_weak_e, KPb_weak_n, LB_ratio_k, M1_asymmetry, M1_switch_rw, M2_ratio, M3_pairs, P5_rich_pt, P6_support, T1_pass_share). Unregistered statistics moved: [sealed]
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: Common cause (growth coupling off, anchor encoding kept): `rival_coupling_cc.py` factorial stopped by its own rule, growth coupling produces no near transfer to an untaught neighbour; `rival_coupling_fadeout.py` **RIVAL-NOT-FITTABLE** (`out/rival-coupling-fadeout/RESULT.json` `verdict`); `rival_coupling_widebox.py` **GO NOT FOUND (screen coverage failed)** (`out/rival-coupling-widebox/RESULT.json` `verdict`). Both are bounded searches on tuned rows, not exclusions (a working note not in this repository s1a). Older common-cause evidence (`traces/intervention_response.py` common_cause_only, `traces/c2_ablations.py` coup0, `out/audit/c2-ablations.txt`) comes from exact-zero arms that also switch off anchor encoding, so it is confounded (a working note not in this repository s1b). Directed, signed, conjunctive, shared-opportunity, overlap, motivation and measurement-overlap rivals have proposed switches only (mechanisms.yaml coupling `rivals[].switch`); data tests in `a separate study` bear on directed/conjunctive (`rivals[].repo_evidence`), and Eedi forward reinforcement read NOT LINK-SPECIFIC (`tests_run`). Refitted-rival separation is the open condition (out/audit/core-candidates-2026-11-10.md, revisions).
-- **On-age data we hold** (section 0 caveat): Partly. `timss2023-longitudinal-g45` (G4->G5, ages ~9.5-11, maths and science PVs, registered, used) gives a two-wave cross-domain lag at the target age; two waves cannot carry an RI-CLPM, and rival_coupling_cc found observed-score cross-lags uninformative (a working note not in this repository s1a). `xes3g5m` (primary) already used for conjunctive/antisymmetry (ATLAS C21). The decisive statistics (fade-out persistence, size of a direct tutoring effect) need trial pre/post data at 8-11 we do not hold (ATLAS C12: ECLS-K:2011 candidate).
+- **On-age data we hold** (section 0 caveat): Partly. `timss2023-longitudinal-g45` (G4->G5, ages ~9.5-11, maths and science PVs, registered, used) gives a two-wave cross-domain lag at the target age; two waves cannot carry an RI-CLPM, and rival_coupling_cc found observed-score cross-lags uninformative (a working note not in this repository s1a). `xes3g5m` (primary) already used for conjunctive/antisymmetry. The decisive statistics (fade-out persistence, size of a direct tutoring effect) need trial pre/post data at 8-11 we do not hold (the maintainer's dataset index: ECLS-K:2011 candidate).
 - **Distance to a claim**: Growth coupling moves five held-out keys, none alone; anchor encoding moves none; growth coupling produced no near transfer. Missing: a separating statistic (fade-out persistence or direct tutoring size) at the source's N with refitted rivals; trial data at 8-11; C_COUPLING and M0 never fitted.
 
 ### 14. option-elimination (adopted)
@@ -397,7 +397,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Diagnostic targets moved**: 7 (C4S_bottom, C4S_gap, C4S_top, KPbT_weak_n, KPb_before, KPb_weak_n, KPc_l1). Unregistered statistics moved: [sealed]
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: misconception-only: "none found: not separable from misconceptions" (`rivals[0]`, out/PARSIMONY.md); format (K51) named.
-- **On-age data we hold** (section 0 caveat): Yes, likely. TIMSS 2019 G4 ASA MC responses with keys (age ~10; ATLAS C24 item 1): option dispersion by attainment, the format rival's prediction.
+- **On-age data we hold** (section 0 caveat): Yes, likely. TIMSS 2019 G4 ASA MC responses with keys (age ~10): option dispersion by attainment, the format rival's prediction.
 - **Distance to a claim**: KPa_intuitive only, shared with five arms; declared not separable from misconceptions (out/PARSIMONY.md). Missing: a target only it moves (TIMSS 2019 G4 option dispersion is a feasible on-age data study).
 
 ### 15. parental-help (adopted)
@@ -454,7 +454,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Ablation(s)**: **none** in consolidate.ABLATIONS or discrimination_v2.py (`certainty.inputs.ablations` empty or not in the v2 set).
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): V8E6_VS6_within_ar (V8F_H, V8F_PHI_S); V8E_C2_class_support (V8F_WC); V8E_ach_to_value (V8F_CA); V8E_r_P_value_within_a70 (V8F_CP); V8E_r_value_beta (V8F_CS, V8F_WT); V8E_r_value_pre (V8F_CA, V8F_CA95); V8E_stab_value (V8F_H, V8F_HS); V8F_EY4_within_r (V8F_CS).
 - **Rivals tested and verdicts**: R0-R4 run on spent seeds: R0, R1, R2 against; R3 not separated from the current form (P); R4 against on TIMSS reliabilities (`rivals[].repo_evidence`, traces/v8faf_fit.md, `tests_run`). Status screened.
-- **On-age data we hold** (section 0 caveat): Partly, already used: `timss2023-longitudinal-g45` (floor failed, prior-value control needs a latent model; ATLAS C25 item 1) and `timss2019-idb-student`. A re-analysis with a latent model is feasible; TIMSS 2015/2023 IDBs would be an unspent replication (candidates, ATLAS C14 item 2).
+- **On-age data we hold** (section 0 caveat): Partly, already used: `timss2023-longitudinal-g45` (floor failed, prior-value control needs a latent model) and `timss2019-idb-student`. A re-analysis with a latent model is feasible; TIMSS 2015/2023 IDBs would be an unspent replication (candidates).
 - **Distance to a claim**: No ablation; its rivals R0-R4 were run on spent seeds against tuned rows (screened). Missing: an ablation in the discrimination set; a held-out target; the latent-model TIMSS 2023 Longitudinal re-analysis.
 
 ### 19. observation-measurement (proposed)
@@ -464,7 +464,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Ablation(s)**: **none** in consolidate.ABLATIONS or discrimination_v2.py (`certainty.inputs.ablations` empty or not in the v2 set).
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: Two rivals named (2PL items; many-facet raters). The 2PL form is partly in the model as a switch (OBS_2PL, used in the estimator tests, mechanisms.yaml state-estimation `tests_run`); no rival verdict recorded for this mechanism.
-- **On-age data we hold** (section 0 caveat): Yes. TIMSS 2019 G4 item responses (ASA) and published IRT item parameters on the registered TIMSS route, age ~10, fetch only (ATLAS C24 item 1).
+- **On-age data we hold** (section 0 caveat): Yes. TIMSS 2019 G4 item responses (ASA) and published IRT item parameters on the registered TIMSS route, age ~10, fetch only.
 - **Distance to a claim**: No ablation; a prerequisite of every performance claim. Missing: a switch (1PL vs 2PL is partly there as OBS_2PL) in the discrimination set; the TIMSS 2019 G4 item-response study (feasible, fetch only).
 
 ### 20. self-concept-comparison (proposed)
@@ -474,7 +474,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Ablation(s)**: **none** in consolidate.ABLATIONS or discrimination_v2.py (`certainty.inputs.ablations` empty or not in the v2 set).
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): BF1_context (V8E2_LAM); BF2_ratio (V8E2_LAM); DC1_near (V8E2_A); DC2_far (V8E2_A); DC2_gap (V8E2_A); DC3_far_ratio (V8E2_A); DC3_near_ratio (V8E2_A); DC4_near_minus_far (V8E2_PSI); DV1_r_maths_verbal (V8E2_PHI); P2_self_concept (V8E2_PHI); RE1 (V8E2_SIGMA, V8E2_TAU); RE4_coef (V8E2_SIGMA, V8E2_TAU); RE4_r (V8E2_SIGMA, V8E2_TAU); V8E2_r_sc_pre (V8E2_SIGMA, V8E2_TAU).
 - **Rivals tested and verdicts**: Seven rivals named with discriminating predictions (mechanisms.yaml `rivals[].name`), none implemented or tested; `tests_run` empty.
-- **On-age data we hold** (section 0 caveat): Yes, likely. `timss2019-idb-student` G4 (age ~10, maths and science confidence, class id; registered, ATLAS C13 item 4) supports an I/E cross-path at age 10; `timss2023-longitudinal-g45` carries confidence in both waves (ATLAS C25).
+- **On-age data we hold** (section 0 caveat): Yes, likely. `timss2019-idb-student` G4 (age ~10, maths and science confidence, class id; registered) supports an I/E cross-path at age 10; `timss2023-longitudinal-g45` carries confidence in both waves.
 - **Distance to a claim**: No ablation; all its targets are tuned or diagnostic. Missing: an ablation; a held-out on-age row (TIMSS 2019 G4 I/E cross-path is feasible).
 
 ### 21. state-estimation (proposed)
@@ -484,7 +484,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Ablation(s)**: **none** in consolidate.ABLATIONS or discrimination_v2.py (`certainty.inputs.ablations` empty or not in the v2 set).
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: Two rivals named (lower-dimensional state; within-task process observations), not implemented. Its own recovery tests ran: W0 RECOVERED, W1/W2 NOT RECOVERED (`tests_run`, traces/estimator_recovery.md).
-- **On-age data we hold** (section 0 caveat): Yes, as a forecast test: `xes3g5m` held-out forecasts at primary age (ATLAS C29 density note). Step-level updates (second rival) need step logs not held at 8-11.
+- **On-age data we hold** (section 0 caveat): Yes, as a forecast test: `xes3g5m` held-out forecasts at primary age. Step-level updates (second rival) need step logs not held at 8-11.
 - **Distance to a claim**: No ablation (an estimator, not a world mechanism); recovery W1/W2 not recovered. Missing: recovery first; then an xes3g5m forecast comparison against the lower-dimensional rival.
 
 ### 22. lesson-attachment (adopted)
@@ -494,7 +494,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Ablation(s)**: **none** in consolidate.ABLATIONS or discrimination_v2.py (`certainty.inputs.ablations` empty or not in the v2 set).
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: curriculum-ceiling and rate-only compared in out/FAN-ABLATION.md on P8b (`rivals[].discriminating_prediction`): a trace on a diagnostic row, not a refitted rival.
-- **On-age data we hold** (section 0 caveat): Possibly. `timss2023-longitudinal-g45` maths PVs at G4 and G5 give r(pre, gain) at the target age (the curriculum-ceiling vs rate-only prediction is on P8b), with the PV-imputation caveat in ATLAS C25 item 1.
+- **On-age data we hold** (section 0 caveat): Possibly. `timss2023-longitudinal-g45` maths PVs at G4 and G5 give r(pre, gain) at the target age (the curriculum-ceiling vs rate-only prediction is on P8b), with the PV-imputation caveat in the maintainer's dataset index.
 - **Distance to a claim**: No ablation in the set (FAN-ABLATION arms only, on a diagnostic row). Missing: an ablation; a held-out r(pre, gain) row (TIMSS 2023 Longitudinal could supply one).
 
 ### 23. chunking (adopted)
@@ -504,7 +504,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Ablation(s)**: **none** in consolidate.ABLATIONS or discrimination_v2.py (`certainty.inputs.ablations` empty or not in the v2 set). Only a trace: out/NOCHUNKS-R5.txt.
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: no-chunks: out/NOCHUNKS-R5.txt (P10, T1 events vanish; no credited harm); relational-state named only.
-- **On-age data we hold** (section 0 caveat): Possibly. `xes3g5m` step-vs-gradual per learner x KC at primary age, after a per-KC density check (ATLAS C29 item 1); the simulator's own observed-score detectors failed their floor at ~2 attempts a day (a working note not in this repository s6).
+- **On-age data we hold** (section 0 caveat): Possibly. `xes3g5m` step-vs-gradual per learner x KC at primary age, after a per-KC density check; the simulator's own observed-score detectors failed their floor at ~2 attempts a day (a working note not in this repository s6).
 - **Distance to a claim**: Only a trace ablation (out/NOCHUNKS-R5.txt), not in discrimination v2; its P10 targets are not discriminating. Missing: the arm in the set; dense per-KC data (xes3g5m density check); the model cannot produce stage-like change (phase self-check).
 
 ### 24. response-and-within-task-learning (proposed)
@@ -514,7 +514,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Ablation(s)**: **none** in consolidate.ABLATIONS or discrimination_v2.py (`certainty.inputs.ablations` empty or not in the v2 set).
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: Two rivals named (task-specific combination rule; process model of an attempt), not implemented (out/audit/core-candidates-2026-11-10.md, P1_gain_1101b column, condition 4).
-- **On-age data we hold** (section 0 caveat): Yes, as a data study. `xes3g5m` multi-KC items: conjunctive vs compensatory per task type (mechanisms.yaml `next_step`; triples already read, a separate study). Steps and repairs (the second rival) need step logs at 8-11: none held (ATLAS C23 lists DataShop, G6+).
+- **On-age data we hold** (section 0 caveat): Yes, as a data study. `xes3g5m` multi-KC items: conjunctive vs compensatory per task type (mechanisms.yaml `next_step`; triples already read, a separate study). Steps and repairs (the second rival) need step logs at 8-11: none held (the maintainer's dataset index lists DataShop, G6+).
 - **Distance to a claim**: No ablation. Missing: rivals implemented; an ablation; the xes3g5m conjunctive-vs-compensatory data study (feasible).
 
 ### 25. summer-break (adopted)
@@ -524,7 +524,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Ablation(s)**: **none** in consolidate.ABLATIONS or discrimination_v2.py (`certainty.inputs.ablations` empty or not in the v2 set).
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): P13_summer_loss (US_G, US_RATE).
 - **Rivals tested and verdicts**: summer-use (out/audit/summer-use.md) and measurement-artefact named; no switch in discrimination v2.
-- **On-age data we hold** (section 0 caveat): Partly: `eedi-neurips2020` summer at construct level, ages 8-11 (ATLAS C26 item 8, not counted; corpus spent for misconceptions); ECLS-K:2011 is the open candidate (ATLAS C3, s5 rank 1).
+- **On-age data we hold** (section 0 caveat): Partly: `eedi-neurips2020` summer at construct level, ages 8-11 (not counted; corpus spent for misconceptions); ECLS-K:2011 is the open candidate.
 - **Distance to a claim**: No ablation (summer loss is read through memory-forgetting arms). Missing: a switch; an on-age summer source (Eedi construct level, uncounted; ECLS-K:2011 not held).
 
 ### 26. item-memory (adopted)
@@ -534,7 +534,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Ablation(s)**: **none** in consolidate.ABLATIONS or discrimination_v2.py (`certainty.inputs.ablations` empty or not in the v2 set).
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: multiscale and v7p5 named; no switch in discrimination v2, no verdict.
-- **On-age data we hold** (section 0 caveat): No: the same item twice without feedback has no open source (ATLAS C4).
+- **On-age data we hold** (section 0 caveat): No: the same item twice without feedback has no open source.
 - **Distance to a claim**: No ablation; no on-age data (same item twice without feedback is a gap). Missing: everything above the claim.
 
 ### 27. cognitive-load (proposed)
@@ -554,7 +554,7 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Ablation(s)**: **none** in consolidate.ABLATIONS or discrimination_v2.py (`certainty.inputs.ablations` empty or not in the v2 set).
 - **Tuned rows fitted with its own constants** (any, moved or not; targets.yaml `fitted_by`): none.
 - **Rivals tested and verdicts**: confidence-only and truth-wins with falsification signatures (out/audit/c1-drafts-2026-11-06/discussion-persuasion.md); none run; no ablation exists.
-- **On-age data we hold** (section 0 caveat): No: answers before and after peer discussion at school age is a gap (ATLAS C17).
+- **On-age data we hold** (section 0 caveat): No: answers before and after peer discussion at school age is a gap.
 - **Distance to a claim**: No ablation, no school-age data (gap). Missing: a switch and a source.
 
 ### 29. age-development (proposed)
@@ -568,6 +568,6 @@ Coupling's only own move is through growth coupling; everything it moves, forget
 - **Distance to a claim**: No ablation, no targets read (`certainty.influence` 0), constants unsourced. Missing: everything; step 2 (run at the sources' ages) comes first.
 ## 4. Answered: the data-expert question (11 Nov 2026)
 
-**Answered** in [mechanism-data-2026-11-11.md](mechanism-data-2026-11-11.md) (ranked data studies, one row per mechanism, corrections to section 3's provisional "On-age data we hold" lines in its section 4; atlas index C31). The question as asked: *For each mechanism below, which corpus we hold (data/data-sources.json) or could get (data/ATLAS.md) yields a new held-out target at ages 8-11 that the mechanism's ablation alone would move: the statistic, grain, verified fields, positivity, and the blocker. The 27 mechanisms without a test-capable on-age fingerprint target are: belonging-identity, discrimination, effort-state, goals-behaviour, transfer-span, misconceptions, peer-help-networks, help-seeking-gaming, familiarity-recognition, memory-forgetting, coupling, option-elimination, parental-help, known-state, task-class-rich-tasks, value-achievement, observation-measurement, self-concept-comparison, state-estimation, lesson-attachment, chunking, response-and-within-task-learning, summer-break, item-memory, cognitive-load, discussion-persuasion, age-development.*
+**Answered** in [mechanism-data-2026-11-11.md](mechanism-data-2026-11-11.md) (ranked data studies, one row per mechanism, corrections to section 3's provisional "On-age data we hold" lines in its section 4; atlas index C31). The question as asked: *For each mechanism below, which corpus we hold (data/data-sources.json) or could get (the maintainer's dataset index) yields a new held-out target at ages 8-11 that the mechanism's ablation alone would move: the statistic, grain, verified fields, positivity, and the blocker. The 27 mechanisms without a test-capable on-age fingerprint target are: belonging-identity, discrimination, effort-state, goals-behaviour, transfer-span, misconceptions, peer-help-networks, help-seeking-gaming, familiarity-recognition, memory-forgetting, coupling, option-elimination, parental-help, known-state, task-class-rich-tasks, value-achievement, observation-measurement, self-concept-comparison, state-estimation, lesson-attachment, chunking, response-and-within-task-learning, summer-break, item-memory, cognitive-load, discussion-persuasion, age-development.*
 
-This audit's provisional reading of the atlas (section 3, "On-age data we hold") finds the most promising held sources to be TIMSS 2019 G4 (registered route; item responses and IRT parameters for observation-measurement, option choice for option-elimination, maths/science confidence for self-concept-comparison, screen times for effort-state), `timss2023-longitudinal-g45` (G4->G5: r(pre, gain) for lesson-attachment, value-achievement re-analysis), `xes3g5m` (primary: conjunctive vs compensatory items, slip-vs-spread errors, per-KC step change, same-KC retention by gap) and `kremer-bbs0sh` (interleaving at primary age, underpowered). Gaps with no held source: help nominations, peer discussion, belonging and goals at 8-11, misconception tags over time, same item twice without feedback, summer vs term at component level (data/ATLAS.md section 4).
+This audit's provisional reading of the atlas (section 3, "On-age data we hold") finds the most promising held sources to be TIMSS 2019 G4 (registered route; item responses and IRT parameters for observation-measurement, option choice for option-elimination, maths/science confidence for self-concept-comparison, screen times for effort-state), `timss2023-longitudinal-g45` (G4->G5: r(pre, gain) for lesson-attachment, value-achievement re-analysis), `xes3g5m` (primary: conjunctive vs compensatory items, slip-vs-spread errors, per-KC step change, same-KC retention by gap) and `kremer-bbs0sh` (interleaving at primary age, underpowered). Gaps with no held source: help nominations, peer discussion, belonging and goals at 8-11, misconception tags over time, same item twice without feedback, summer vs term at component level.

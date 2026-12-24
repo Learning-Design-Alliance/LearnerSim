@@ -5,16 +5,16 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | kind | open | issue template |
 |---|---:|---|
 | [Help a mechanism climb a rung](#mechanism-rung) | 31 | per rung (`rung-c*.yml`) |
-| [Source a constant](#unsourced-constant) | 185 | `add-source.yml` |
-| [Fill a target's estimand (T1)](#target-estimand) | 30 | `add-source.yml` |
-| [Give a target a fingerprint](#target-fingerprint) | 78 | `rung-c4-data-test.yml` |
+| [Source a constant](#unsourced-constant) | 194 | `add-source.yml` |
+| [Fill a target's estimand (T1)](#target-estimand) | 6 | `add-source.yml` |
+| [Give a target a fingerprint](#target-fingerprint) | 75 | `rung-c4-data-test.yml` |
 | [Confirm a target's age match](#target-age) | 0 | `add-source.yml` |
-| [Build or score a rival](#rival-unscored) | 53 | `propose-rival.yml` |
+| [Build or score a rival](#rival-unscored) | 57 | `propose-rival.yml` |
 | [Run an experiment that separates a rival](#experiment) | 21 | `experiment.yml` |
 | [Grouped work (several registry entries, one issue)](#group) | 2 | per member's kind |
 | [Maintenance and release work](#maintenance) | 8 | none |
 
-408 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
+394 issues in all. Ids are stable (`<kind>/<entry>`); `open-issues.json` holds every field.
 
 ## Help a mechanism climb a rung
 
@@ -24,10 +24,10 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 |---|---|---|---|---|---|
 | state-estimation | C1 | C2 | 4100 | C2 integrated: no harness target reads the estimator (STATE_SOURCE switch not built). Isolated C3/C4: W1 NOT RECOVERED (over-confident, biased up +0.3 to +0.75 as answers grow; 80% of the 16+ bias is MC guessing and recognition read as competence, W3 probe; the over-confidence, slope 0.65, is no probed term), W2 NOT RECOVERED (pooled prior biased about +0.9; a first-encounter prior takes E0 to +0… | triage stopped (traces/estimator_recovery.md D.6): with every nuisance term and the known-state switch off, W1 coverage at 16+ is .25 (bias +0.04), so the over-confidence is not the state form. Next, a form/calibration diagnosis: W1-B scored with items and prior re-fitted on its own answers (oracle calibration). The known-state mixture form (pi_k(s)(1-slip) + (1-pi_k(s)) sigmoid(a(s-b))) is propo… |
 | observation-measurement | C2 | C3 | 3075 | C3: on the default path IDIO_SD, the item SDs and the rater SD are judgement (OBS_2PL carries sourced item SDs, discrimination and MC asymptote; screened and flown from, but not the default path; IDIO_SD only bounded < .35); C5 needs validation for each task distribution and context a performance claim names | fit 1PL vs 2PL on a held corpus's item responses and size IDIO_SD and the item SDs by a pre-stated rule (C3) |
-| memory-forgetting | C1 | C2 | 1656 | C2: the target form (MEM_FLOOR) is specified, not built; the current form's floor is known-wrong | flight 1 measures short-gap retention on real learners with the memory rivals carried as a flagged band (traces/memory_ensemble.md); P3 is retired, the discriminators need a designed study (COMMUNITY-STUDIES.md); the ASSISTments Longitudinal sign-up is lifted (David's Drive folder, ATLAS) |
+| memory-forgetting | C1 | C2 | 1656 | C2: the target form (MEM_FLOOR) is specified, not built; the current form's floor is known-wrong | flight 1 measures short-gap retention on real learners with the memory rivals carried as a flagged band (traces/memory_ensemble.md); P3 is retired, the discriminators need a designed study (COMMUNITY-STUDIES.md); the ASSISTments Longitudinal sign-up is lifted (obtained by the maintainer under the terms of the dataset) |
 | spacing | C2 | C3 | 1056 | C3: 1 of 10 constants sourced; SP_G2 and SP_FAIL are judgement and SP_FAIL a suspected compensating constant. C4: S1-S3 (out/audit/c1-drafts-2026-11-24/spacing.md) need a review design with two post-review delays; no such school-maths data are held. C2 residual: the closed-form cases are in checks.py SpacingClosedForm (4 Dec 2026); the null space_off is an ablation, with no byte-identity run of i… | C3: a pre-stated fitting rule for SP_G2 and SP_FAIL on spent data (development only), or a source for their sizes; spacing still rides with the memory rivals' flagged band. Done 4 Dec: checks.py SpacingClosedForm (the success multiplier 1 + SP_G2 gap/(gap + h), capped at HALF_MAX, the failure multiplier SP_FAIL, no change within a day or before a first practice, at planted h and gap and at S1-S3'… |
 | misconceptions | C1 | C2 | 700 | C2: checks.py covers the readout (c4e checks on fires, intuitive_fires, FRAG_H) but has no closed-form case for the change rule (correct_error priority and cue update, SPILL, refutation_lesson, weekly teacher cue); C4: S3 has no target or analysis (Eedi 2024 labels untried), S5 no sized source | checks.py closed-form cases for correct_error, SPILL and refutation_lesson on planted fragments; then a study of whether the Eedi 2024 misconception labels link questions (S3) and the item-level KP-a statistic |
-| familiarity-recognition | C2 | C3 | 540 | C3: FAM_G, FAM_LESSON and FAM_REC are judgement, with no pre-stated fitting rule on spent data; C4: S2-exp needs an experiment, S3 stem-equivalent pairs at school age (none held); a strand must read state-trace analysis (Dunn 2008) before S1 is registered. C2 residual: the closed-form cases are in checks.py FamiliarityClosedForm (4 Dec 2026); the lesson gain FAM_LESSON (1 - f) has no closed-form… | the S2-exp world computation of D (the C1 signature's size, computed before any registration); C3 needs a pre-stated fitting rule for FAM_REC, FAM_G and FAM_LESSON on spent data. Done 4 Dec: checks.py FamiliarityClosedForm (observed() on MC and CR at planted q, f, lure; one attempt's familiarity gain FAM_G (1 - f) with gen 0 leaving theta; the familiarity floor .5 x peak and the 3x half-life; mut… |
+| familiarity-recognition | C2 | C3 | 540 | C3: FAM_G, FAM_LESSON and FAM_REC are judgement, with no pre-stated fitting rule on spent data; C4: S2-exp needs an experiment, S3 stem-equivalent pairs at school age (none held); a strand must read state-trace analysis (Dunn 2008) before S1 is registered. C2 residual: the closed-form cases are in checks.py FamiliarityClosedForm (4 Dec 2026); the lesson gain FAM_LESSON (1 - f) has no closed-form… | the S2-exp world computation of D (the C1 signature's size, computed before any registration); C3 needs a pre-stated fitting rule for FAM_REC, FAM_G and FAM_LESSON on spent data. Done 4 Dec: checks.py FamiliarityClosedForm (observed() on MC and CR at planted q, f, lure; one attempt's familiarity gain FAM_G (1 - f) with gen 0 leaving theta; the familiarity floor .5 x peak and the half-life times F… |
 | attribution-persistence | C1 | C2 | 460 | C2: no checks.py closed-form case for attribute() (the softmax probabilities, the helplessness increments HELP_TAU and -EFF_TAU, no success effect) or quit_chance; C4: S1 and S6 need the within-learner ASSISTments harness with a floor; S2 needs mindset beside logged practice (no dataset held); S4 needs NSLM access | checks.py closed-form cases: attribute() probabilities at planted inputs (P(ability \| fail) .155 / .28 / .08 at mindset 0 / -1 / +1), helpless += HELP_TAU and -= EFF_TAU, nothing moved by a success; quit_chance against its logit; then fix the AT5 dose (.33 SD) |
 | peer-help-networks | C1 | C2 | 352 | C2: no checks.py closed-form case for make_friends (mutual below the cap), helper selection exp(HELP_SEL share) and the explain/answer/pass rule; C4: no help-nomination dataset is held or open (every network signature rests on published tables at ages 11-14), no corpus logs who explains | checks.py closed-form cases: make_friends mutual below F_MAX, the helper-choice weights exp(4 share), the explain gate on eligible events; then narrow the M4 band to the mean's uncertainty |
 | coupling | C2 | C3 | 153 | C3: C_COUPLING, M0 and R_INTRINSIC are judgement (no pre-stated fitting rule, and no spent statistic identifies rho(M) apart from the common cause k_tilde; NWa_r suspected cause). C2 residual: no byte-identity run for an off switch (no_coupling is C_COUPLING .05, not 0; ABL_GROWTH_COUP 1 + ABL_ANCHOR 2 restates C_COUPLING 0 by the code comment, not by a run) | C3 needs a statistic that identifies the coupling strength apart from the common cause (a within-learner cross-component growth statistic on spent step data, rule written first); then the K55-a joint stub. Done 20 Nov: checks.py CouplingClosedForm (rho(M) = C_COUPLING, zero diagonal, symmetric, M proportional to Omega Omega^T + M0, L = k_tilde + M theta, rest point (I - M)^-1 k_tilde on one learn… |
@@ -44,7 +44,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | age-development | C1 | C2 | 0 | C2: no checks.py closed-form case for capacity, puberty() or the weekly fit term. C3: 18 of 18 constants judgement, no target reads the mechanism (influence 0). C4: S1 needs surveys with a pubertal rating by school type, S2 self-concept at fixed standing across ages, S3 accuracy on overloaded items at matched knowledge across ages (out/audit/c1-drafts-2026-11-24/age-development.md); none register… | a checks.py closed-form case for capacity (3 + .8 b + .25 (age - 8.5)), puberty() and the weekly fit term (S1's -.144 and -.072 per year), then register adolescence.py rows in targets.yaml |
 | attendance | C0 | C1 | 0 | C1: a falsification signature is not written. Carried from C0 to C3: the per-day cost check is UNRESOLVED (a calibration item); the fixed count per learner contradicts the sources' spread; chronic absence concentrated in some learners and classmates' absences are not modelled; the cost rises about fourfold from grade 3 to grade 5 in North Carolina (Aucejo & Romano Table 10), where the model has n… | write the falsification signature (a within-student cost a day outside .004-.010 SD, or one not linear in days missed, counts against the make-up form); then a per-learner distribution of absence and a registered check against the same band (C3) |
 | carry-over | C0 | C1 | 0 | C1: a falsification signature is not written. Carried to C3: both routes rest on analogues; Carroll's interaction (poor conditions cost most for learners low in ability to understand instruction) is not modelled; CARRY_KAPPA and CARRY_TAU are to be fitted to Chetty, Friedman & Rockoff 2014b Appendix Table 10 t+1 to t+4 | write the falsification signature (a persistence profile at t+1 to t+4 outside Appendix Table 10's, or no fade toward about 25%, counts against the form); fit CARRY_KAPPA and CARRY_TAU to it (C3); a fresh held-out check; then switched on and validated in the next release |
-| discrimination | C1 | C2 | 0 | C2: no checks.py closed-form case for P(confuse) and the disc update (no growth in blocked practice or in test sittings); C4: S1 needs the on-age harness and the confusion flag logged; S4 and S5 lean against the form on held data, weakly | checks.py closed-form cases: P(confuse) for a planted pair (sim, disc), disc growth by DISC_G (1 + DISC_ERR) on an uncued confused choice, no growth when cued or in test_score |
+| discrimination | C1 | C2 | 0 | C2: no checks.py closed-form case for P(confuse) and the disc update (no growth in blocked practice or in test sittings); C4: S1 needs the on-age harness and the confusion flag logged; S4 and S5 lean against the form on held data, weakly | checks.py closed-form cases: P(confuse) for a planted pair (sim, disc), disc growth by D1_G (1 + DISC_ERR) on an uncued confused choice that follows a different component the same day, no growth when cued, in a blocked run or in test_score |
 | discussion-persuasion | C1 | C2 | 0 | C2: no checks.py closed-form case for the switch probability, forced agreement or co-construction rate (the rig-1 isolation harness, item discussion-persuasion-rig1, is an isolation test, not C2 integrated); signatures 3.2 and 3.3 wait on an item-stratified M1 and the re-specified M2 (Tudge 1986) being registered | checks.py closed-form cases for discuss_pairs/revise (switch probability on planted pairs, ARG 0 byte-identity, co-construction rate); register the stratified M1 and the Tudge 1986 M2; read Trouche et al. 2014 Exp. 4's rates (sizes 3.1 at school age) |
 | item-memory | C1 | C2 | 0 | C2: no checks.py closed-form case for retrievability, update_stability and the mem line (the isolated C2 is provisional); C3: MEM_FAST_DAYS above the floor-corrected XES3G5M half-life; C4: 3.2 needs a new paired spacing design, TC1 a registration, and v7p5 implemented for the test | checks.py closed-form cases: retrievability (1 + F t/S)^-C, the success and failure stability updates, and the mem line at planted lags; then port v7p5 for TC1 |
 | known-state | C1 | C2 | 0 | C2: the closed-form cases for known() and respond() are in checks.py KnownRespondClosedForm (3 Dec 2026, issue #28); the rung is not yet moved. C3: SLIP's spread (per skill, per learner) is a parameterisation question (S3, S3p); C4: no discriminating target yet (S1b, S3, S3p need registering on held logs, positivity first: tutors stop at mastery) | positivity counts for S1b and S3p on ASSISTments 2009-10; done 3 Dec: checks.py KnownRespondClosedForm (known(frac) = USE_KNOWN sigmoid(KN_K (frac - AUTOMATED)) and respond(q, kn) at planted values) |
@@ -98,6 +98,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | R_INTRINSIC | judgement |  | 1 | intrinsic mutualism growth per school day r theta (1 - theta / L) |
 | V8E2_SKIP | judgement |  | 1 | value -> skip logit per SD (kept under V8E5) |
 | AB_PAV | judgement |  | 0 | world.py: - A failure put down to ability lowers self-concept (AB_BETA), raises performance-avoidance (AB_PAV) and lowers effort in the domain by HELP_TAU, decaying by HELP_DECAY a day (helplessness; |
+| AB_SUCC | judgement |  | 0 | the lift a success gives the ability attribution, before SSB is added (attribute) |
 | ACT_DAYS | judgement |  | 0 | world.py line 511 (v5a); no description beyond the code |
 | AFF_MEAN | judgement |  | 0 | world.py line 534 (v5d: belonging, identity, agency (set before any v5d run)); no description beyond the code |
 | AFF_SD | judgement |  | 0 | world.py line 534 (v5d: belonging, identity, agency (set before any v5d run)); no description beyond the code |
@@ -106,6 +107,8 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | APP_SD | judgement |  | 0 | world.py line 534 (v5d: belonging, identity, agency (set before any v5d run)); no description beyond the code |
 | APT_S | judgement |  | 0 | world.py line 393 comment: share of the learner-level ceiling variance moved to broad aptitudes (quantitative, verbal); own stream |
 | ARG | judgement |  | 0 | world.py: A partner's answer persuades through confidence and through the reason that comes with it: ARG * (s_other - s_self), where s is the share of limit on the component for a right answer (an un… |
+| ASSIST_ETA | judgement |  | 0 | logits an assisted attempt adds to the chance of a right answer (attempt) |
+| ASSIST_STEPS | judgement |  | 0 | how many unautomated elements an assisted attempt takes off the load (attempt) |
 | BEL_SKIP | judgement |  | 0 | world.py line 536 (v5d: belonging, identity, agency (set before any v5d run)); no description beyond the code |
 | BS_PEER | judgement |  | 0 | world.py: The appraisal has a stable part and a weekly part pulled toward BS_TEACH * the teacher's support for the learner + BS_PEER * help received from friends that week + BS_REC * standing in clas… |
 | BS_REC | judgement |  | 0 | world.py: The appraisal has a stable part and a weekly part pulled toward BS_TEACH * the teacher's support for the learner + BS_PEER * help received from friends that week + BS_REC * standing in clas… |
@@ -117,6 +120,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | CEIL_H | judgement |  | 0 | h's weight in the ceiling's shared factor |
 | CHOOSE_COMPOSITE | judgement |  | 0 | choose(): share of composite items |
 | CHOOSE_NEWEST | judgement |  | 0 | choose(): share of practice on the newest component |
+| COPY_RIGHT | judgement |  | 0 | the chance that a copied answer is right |
 | CO_CONSTRUCT | judgement |  | 0 | world.py: Partners who are both wrong reach the right answer together with probability CO_CONSTRUCT times their mean share of limit. |
 | CUE_EVERY | judgement |  | 0 | world.py: A share EVERY_SHARE of each misconception component's trap items is framed in everyday terms, and everyday framing cues the correct schema less (its share of limit counts CUE_EVERY times). |
 | D2_B | judgement |  | 0 | IL_D2: logits of execution per unit of commonality r x (1 - s) |
@@ -155,6 +159,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | GOAL_DECAY | judgement |  | 0 | world.py line 521 (v5b); no description beyond the code |
 | GOAL_DOMAIN_SD | judgement |  | 0 | world.py line 521 (v5b); no description beyond the code |
 | GOAL_FAIL | judgement |  | 0 | world.py line 521 (v5b); no description beyond the code |
+| GOAL_SHOCK_SHARE | judgement |  | 0 | the share of the weekly change's variance common to all subjects |
 | G_LESSON | fitted |  | 0 | lesson gain G_LESSON * rate * (L_k / mean L_k) (1 - theta / L) |
 | G_STAB | judgement |  | 0 | item stability gain multiplier (replaces FSRS's e^w8 (11 - D)) |
 | G_TASK | judgement |  | 0 | world.py: Each learner knows how to do each of N_TASK_CLASSES kinds of whole task (the procedure, materials and how the parts fit): psi, standard normal at the start (experience outside school), fixe… |
@@ -183,6 +188,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | MIS_K | judgement |  | 0 | world.py: On a trap item the misconception answers instead of the correct schema with probability sigmoid(MIS_K (mu - share of limit)); feedback on a trap error weakens mu in proportion to the correc… |
 | MIS_PASS | judgement |  | 0 | world.py line 529 (v5c); no description beyond the code |
 | MIS_PREV | judgement |  | 0 | world.py: MIS_PER_DOMAIN components per taught domain carry an intuitive misconception, held by MIS_PREV of learners at a strength mu. |
+| MN_A | judgement |  | 0 | how much anchor a mnemonic adds in the chance that a lesson item is rescued |
 | NOTICE_0 | judgement |  | 0 | world.py: Beyond the taught context the learner must first notice that the component applies: success x sigmoid(NOTICE_K (span - distance) + NOTICE_0), replacing v6a's graded penalty. |
 | NOTICE_K | judgement |  | 0 | world.py: Beyond the taught context the learner must first notice that the component applies: success x sigmoid(NOTICE_K (span - distance) + NOTICE_0), replacing v6a's graded penalty. |
 | OMEGA_HIST_SCI | judgement |  | 0 | the argument components q6-7: history on science |
@@ -194,6 +200,9 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | PG_DAYS | judgement |  | 0 | days the class practice game runs (patterns n1_tipping) |
 | PRAC_M | judgement |  | 0 | PRAC_SEL: the number of items nearest the target among which one is drawn (keeps item variety) |
 | PRAC_NOISE | judgement |  | 0 | PRAC_SEL: SD (logit) of the teacher's error in estimating a learner's ability, own random stream |
+| PREREQ_P2_MIN | judgement |  | 0 | the share of a component's largest prerequisite weight that a link needs to count as a direct prerequisite (form 2) |
+| PREREQ_RHO | judgement |  | 0 | how fast a prerequisite's weight falls with each step back in the curriculum: W = PREREQ_RHO^(q-1-j) |
+| PREREQ_SOFTMIN_K | judgement |  | 0 | how sharply the soft minimum follows the weakest prerequisite (form 2) |
 | PROT_BASE | judgement |  | 0 | world.py: - Protest: on self-directed attempts, a deliberate wrong answer with logit PROT_BASE - PROT_K * belonging logit (behaviour code 4; teaches nothing). |
 | PROT_K | judgement |  | 0 | world.py: - Protest: on self-directed attempts, a deliberate wrong answer with logit PROT_BASE - PROT_K * belonging logit (behaviour code 4; teaches nothing). |
 | Q0 | judgement |  | 0 | world.py: After each error a learner stops that domain's practice for the day with chance sigmoid(Q0 + Q_RUN x error run + Q_AB x [ability attribution] - Q_PI x conscientiousness - Q_MAP x mastery go… |
@@ -252,35 +261,11 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 
 | target | role | ladder | fields not established | source |
 |---|---|---|---|---|
-| AT4_r | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| D1_interactivity | held-out | T0 | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |
-| D1_trap | held-out | T0 | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |
-| G2_heavy_ts | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| G2_partial | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | G2_share_time | diagnostic | T0 | reliability | Ocumpaugh, J., Baker, R. S. J. d., Gaudino, S., Labrum, M. J., & Dezendorf, T. (2013). Field observations of engagement in Reasoning Mind. In Artificial Intell… |
-| G4_map | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| G4_skip | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| G4_wa | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| IAFM_delta | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| IAFM_delta_positive | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| IAFM_theta | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| IAFM_theta_below_mastery | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| KPa_intuitive | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| KPg_gap | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| LC_rho | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
+| KPc_second_ord | diagnostic | T0 | reliability, timing_lag | Steinle & Stacey 2003, Fig. 3 (grades 4-6, density reconstructed) |
 | M1_prevail_ratio | diagnostic | T0 | reliability | Levin, I., & Druyan, S. (1993). When sociocognitive transaction among peers fails: The case of misconceptions in science. Child Development, 64(5), 1571-1591.… |
-| N2_bottom | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| NWa_r | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P1_gain_1101b | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P1_share_1101b | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P5_item_repeat | diagnostic | T0 | unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |
-| P7_level_ratio | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P8_pre_gain | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P8_pre_post | diagnostic | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| P8_pre_post_dis | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
+| P5_item_repeat | tuned | T0 | unit, reliability, timing_lag, contrast, controls, estimator, observed_or_latent | Withheld until the study it comes from is published; the setting stands as set. |
 | SM_slope | tuned | T0 | reliability | TIMSS & PIRLS International Study Center (2020). Methods and Procedures: TIMSS 2019 Technical Report, chapter 10 (Exhibit 10.7, p. 10.15) and Appendix 10D (pp.… |
-| TF_ratio | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
-| TK_trap | held-out | none | population_age, unit, instrument, reliability, timing_lag, contrast, controls, estimator, observed_or_latent |  |
 | persistence_1y | diagnostic | T0 | reliability | Chetty, R., Friedman, J. N., & Rockoff, J. E. (2014). Measuring the impacts of teachers II: Teacher value-added and student outcomes in adulthood. American Eco… |
 
 ## Give a target a fingerprint
@@ -289,9 +274,10 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 
 | target | role | discriminating | basis |
 |---|---|---|---|
-| AT1_d | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
 | AT2_r | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
-| AT5_d | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
+| AT3_beta | held-out | no | moved (\|z\| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on… |
+| AT4_r | held-out | no | moved (\|z\| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on… |
+| AT5_d | held-out | no | moved (\|z\| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on… |
 | BF1_context | tuned | unspecified | statistic not in out/discrimination.json (2 Nov base) |
 | BF2_ratio | tuned | unspecified | statistic not in out/discrimination.json (2 Nov base) |
 | C4_bottom | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
@@ -307,17 +293,13 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | ES_day_carry_r | tuned | unspecified | no ablation or rival test recorded here for this row |
 | G1R_pap | tuned | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
 | G1_pap | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
-| G2_heavy_ts | held-out |  |  |
+| G2_partial | held-out | unspecified | not computable: not a finite scalar on every run, or no between-seed variance in the base |
 | G2_share_time | diagnostic | unspecified | out/discrimination.json not found |
-| G3_pap | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
-| G4_wa | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
-| IAFM_delta | held-out | unspecified | not in out/discrimination.json: no run has computed the key |
-| IAFM_delta_positive | held-out | unspecified | not in out/discrimination.json: no run has computed the key |
-| IAFM_theta | held-out | unspecified | not in out/discrimination.json: no run has computed the key |
-| IAFM_theta_below_mastery | held-out | unspecified | not in out/discrimination.json: no run has computed the key |
+| G3_pap | held-out | unspecified | not computable: not a finite scalar on every run, or no between-seed variance in the base |
 | K55a_near_d | diagnostic | unspecified | not in out/discrimination.json: no run has computed the key |
 | K55a_near_ratio_dm | diagnostic | unspecified | not in out/discrimination.json: no run has computed the key |
-| LA_r | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
+| KPc_second_ord | diagnostic | unspecified | not in out/discrimination.json (a D0086 key, computed after that run) |
+| LA_r | held-out | no | moved (\|z\| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on… |
 | LD_high | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
 | LD_low | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
 | LE_d | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
@@ -327,17 +309,17 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | MF_longgap_drop | tuned | unspecified | no ablation or rival test recorded here for this row |
 | MF_longgap_vs_short | tuned | unspecified | no ablation or rival test recorded here for this row |
 | N1_high | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
-| N2_bottom | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
+| N2_bottom | held-out | no | moved (\|z\| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on… |
 | N2_overall | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
-| P10_spurt | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
-| P10_var_ratio | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
+| P10_spurt | held-out | unspecified | not computable: not a finite scalar on every run, or no between-seed variance in the base |
+| P10_var_ratio | held-out | unspecified | not computable: not a finite scalar on every run, or no between-seed variance in the base |
+| P1_gain_1101b | held-out | no | moved (\|z\| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on… |
 | P1_share | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
-| P1_share_1101b | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
-| P3_d10 | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
-| P4_novice | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
+| P1_share_1101b | held-out | no | moved (\|z\| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on… |
+| P3_d10 | held-out | no | moved (\|z\| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on… |
+| P4_expert | held-out | no | moved (\|z\| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on… |
+| P4_novice | held-out | no | moved (\|z\| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on… |
 | P7_item_ratio | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
-| P8_pre_gain | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
-| P8_pre_post_dis | held-out |  |  |
 | P9_testing | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
 | PH_intrusive | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
 | PH_supportive | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
@@ -345,7 +327,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | RE2 | tuned | unspecified | statistic not in out/discrimination.json (2 Nov base) |
 | RE4_coef | tuned | unspecified | statistic not in out/discrimination.json (2 Nov base) |
 | RE4_r | tuned | unspecified | statistic not in out/discrimination.json (2 Nov base) |
-| RF1_d | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
+| RF1_d | held-out | no | moved (\|z\| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on… |
 | S1_harvesters | tuned | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
 | SL1_err | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
 | SM_slope | tuned | unspecified | out/discrimination.json not found |
@@ -355,7 +337,7 @@ Written by `python3 tools/issue_list.py`; do not edit by hand. Every row is read
 | SS5_residual_dll_excess | diagnostic | unspecified | not in out/discrimination.json: no run has computed the key |
 | T1_dip_share | diagnostic | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
 | T2b_item_value_lrr | diagnostic | no | row 35's readout: blind to no_item_memory (+0.095 +/- 0.058) and no_chunks (+0.085 +/- 0.075), seeds 0-2 |
-| TG_routine | held-out | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
+| TG_routine | held-out | no | moved (\|z\| >= 3) by 0 of 29 ablations, discrimination_v2.py Amendment 5, out/discrimination-v2/result-v5.json (all arms on the current base, split over 10 machines; ablations on seeds 0-4, base SD on… |
 | TREP0_same_day_repeat_adv | diagnostic | unspecified | row 35's readout: no_item_memory -0.092 +/- 0.001, no_chunks -0.001 +/- 0.006 |
 | TREP1_same_day_repeat_adv | diagnostic | unspecified | not in out/discrimination.json; row 35's readout: no_item_memory moves it -0.121 +/- 0.006 (seeds 0-2), no_chunks -0.007 +/- 0.003 |
 | V8E2_r_sc_pre | tuned | no | moved (\|z\| >= 3) by 0 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1) |
@@ -384,8 +366,8 @@ None open.
 | self-concept-comparison/learner-specific perceived similarity | not built | each learner holds their own map of which domains are alike (maths-music-poetry as near for one, art and maths as compatible for another); comparisons contrast across domains the learner sees as unlike and assimilate across those they see as alike (Helm et al. 2016; DCT, Moller & Marsh 2013) | cross-paths vary with each learner's rated similarity of the pair; the current form (one fixed FAMILY map) predicts no such moderation; needs data with similarity ratings or an experiment manipulating perceived similarity |
 | self-concept-comparison/general self-concept anchor (top-down) | not built | a stable general academic self-concept (Marsh/Shavelson hierarchy, top) pulls every domain self-concept toward it, beyond relative performance; current form has only a small random general residual (phi .15, AR over 36 weeks), not a trait anchor with a top-down weight | domain self-concepts share a stable person factor that predicts later domain self-concept beyond achievement (top-down vs bottom-up cross-lagged models); a learner high in general SC keeps domain SC after a poor term |
 | self-concept-comparison/feedback and reflected appraisal | not built | self-concept follows grades and teacher or parent feedback, not the learner's own comparison of accuracies | cross-paths larger on grades than tests at a fixed age (K53 reading 1 already shows this); a grades-fed self-concept reproduces the instrument contrast, the current form does not |
+| effort-state/less effort on a test that does not count | switch built | learners try less on a test they know does not count: a few barely try and score at chance, and everybody else may ease off (Attali 2016) | the same learners score lower, and more spread out, on a test that does not count than on one that does, with some near chance; the form gives the two the same scores |
 | effort-state/ten-day day state | not built | the earlier form: the day state keeps a half-life of 10 school days (EFF_HALF 10, the default before D0029) | day-to-day carry-over of about .93 against the sources' .21 (Vasalampi et al. 2021) and .07-.08 (Malmberg & Martin 2019); the short-lag form replaced it in the release base (D0029) |
-| effort-state/state matters more on harder items | not built | Withheld until the study it comes from is published; the setting stands as set. | PISA: anxiety costs more on harder items (-0.022), self-efficacy helps more (+0.036); an additive term cannot produce a difficulty slope (findings.yaml F-pisa-affect; archived MODEL-OF-LEARNING.md P8) |
 | effort-state/effort and attention as two states | not built | effort (intensity, persistence; Brehm motivational intensity) and attention (sustained focus, lapses, mind-wandering; Smallwood & Schooler) vary separately: high effort with lapses, or focus with little effort | lapses widen both RT tails (McVay & Kane 2012: TUT r .304 with the slow tail, -.260 with the fastest responses) and give errors on easy items at normal or slow speed; low effort gives rapid guesses and giving up on hard items; motive moves the lapse rate (Seli 2015; Epstein 2011, children), so the… |
 | effort-state/task-level value (situated expectancy-value) | not built | value and interest vary by task within a domain (situational interest triggered by task features; situated EVT, Eccles & Wigfield 2020); the domain value is a slow summary of task-level states (F3 5.1, Fryer et al. 2021) | within a child, task interest predicts that task's quiz score (beta .078-.100) while survey domain value predicts it at about zero; 46-55% of task-rated interest and utility varies between tasks within a child, Grades 3-5 (Rutherford et al. 2023, K58); the current form attributes all within-domain… |
 | effort-state/momentary state enters the slip asymptote | not built | the day state lowers the ceiling d (more slips when tired or distracted) instead of shifting ability; one of three forms the system frame listed for the momentary term (additive, scaled by demand, in the asymptote; archived SYSTEM-MODEL.md section 7) | a low day state raises errors on easy items about as much as on hard ones (a ceiling effect), where the demand-scaled rival raises them mostly on hard items and the additive form shifts every item's logit alike; fit the three forms to within-sitting accuracy by item difficulty (ASSISTments 2012-13,… |
@@ -407,30 +389,34 @@ None open.
 | item-memory/v7p5 | not built | persistent recall state validated standalone (STATUS modules) | TC1, J1, J2 on the facts harness |
 | lesson-attachment/curriculum-ceiling | not built | lesson gain G r max(0, 1 - theta/T), T the component's mean limit; prep dropped (K21 stage 1) | P8b r(pre, gain): FAN-ABLATION's curric arm |
 | lesson-attachment/rate-only | not built | the learner rate alone carries prior-level effects | FAN-ABLATION: the rate arm moves P8b +.362 to +.140; prep and anchor hardly |
-| chunking/relational-state | not built | the relation among components is a learnable state inside each hyperedge (EQUATION-AUDIT section 2, adversary and David) | transfer to novel recombinations and order changes |
+| chunking/relational-state | not built | the relation among components is a learnable state inside each hyperedge (EQUATION-AUDIT section 2, adversary and the maintainer) | transfer to novel recombinations and order changes |
 | transfer-span/tap | not built | transfer-appropriate processing (K3) | transfer depends on match of processing, not a span per component |
 | discrimination/spacing-only | not built | interleaving pays through spacing, not discriminative contrast (L1) | interleaving benefit grows with similarity only under discriminative contrast (K49 2.1) |
 | misconceptions/coherent-theory | not built | a framework theory (Vosniadou; Chi's ontological categories): one latent presupposition per learner x domain sets all its intuitive answers together; inconsistency is a transitional by-product of instruction (K1) | within-framing minus cross-framing agreement about 0 (the form predicts clearly positive, KP-g); strong cross-fragment association within a domain (the form predicts about 0 given attainment); change spreads domain-wide (C1 draft S2, S3, S5) |
 | misconceptions/coherent-rule | not built | for bounded procedural maths, learners hold a rule (Steinle & Stacey's L and S decimal codes; Jansen & van der Maas's balance-scale rules; Tatsuoka's signed-number rules) applied consistently across items and framings of that component; transitions are rule switches (K1 section 2.4; K43 MV6) | high association within a component across items and framings, little across components that are different rules; agrees with coherent-theory on S2 (gap about 0) and parts from it on S3 (component-local, not domain-wide) (C1 draft S2, S3) |
+| misconceptions/needs-some-knowledge | switch built | a wrong idea needs some knowledge before it can pull: its option is chosen more often with level, then less (Sadler 1998, Items 1 and 17: Grades 8 to 12 and older, astronomy) | on trap items the share choosing the wrong idea's option rises and then falls with level; the form only falls |
 | known-state/logistic-only | not built | a logistic response with no known state | masters' errors are spread, not slips (K49) |
 | known-state/bkt-slip | not built | a BKT slip fitted per skill | slip rates vary by skill |
 | known-state/per-person-slip | not built | a known state whose slip differs by learner (Corbett & Anderson 1995 as recorded in SL1_err: slip varies persistently across students); specified with logit slip ~ N(logit SLIP, omega^2) independent of level, slip SD >= .02 (omega >= .43) (C1 revision, rounds 11-14) | a learner-specific slip |
 | familiarity-recognition/single-process | not built | one strength signal for recall and recognition (K3), read through format-specific logistic response functions with their own slopes and thresholds (one-dimensional IRT), so logit P_MC = alpha + beta logit P_CR for every learner and time (C1 draft, out/audit/c1-drafts-2026-11-06/familiarity-recognit… | no recognition advantage beyond strength |
 | option-elimination/ordered-partial-knowledge | not built | options ordered by level (naive -> partial -> correct; Sadler 1998, Herrmann-Abell & DeBoer 2011-16, K45 DC5, K51 verdict iii): on an item whose keyed misconception is partial-level, the bottom third's errors go mainly to an earlier, naive option (proposed in the C1 draft) | on most partial-key items the bottom third's modal wrong option is non-target; the form gives the lure the lead in every band |
 | goals-behaviour/value-common-cause | not built | value drives both goals and behaviours (g2-gaming item) | goal-behaviour r vanishes given value |
+| goals-behaviour/goal-drift | switch built | goals also change at random from week to week, whatever happens in school (Fryer & Elliot 2007, retests of achievement goals); the form moves a goal state only by failure, decay, class climate and the spread of work avoidance | retests of one goal, corrected for reliability, fall within a term to about .85 at 5 weeks and .76 at 10; the form keeps them near 1 |
+| help-seeking-gaming/answer-copying | switch built | learners also copy answers from a person or the web, apart from harvesting them from the system: usually right, quick, teaching little, with a chance that differs by learner, school level and stakes (Palazzo et al. 2010) | practice accuracy exceeds what the same learners show on a supervised test of the same skills, most for those with many quick right answers; the form gives quick wrong answers only |
 | help-seeking-gaming/boredom-onset | not built | moment to moment, boredom and low challenge precede gaming, not frustration (Baker, D'Mello et al. 2010) | within learner, onset rises after a run of 3 correct on easy items and not with yesterday's failure; the form predicts the reverse (C1 draft S3) |
 | attribution-persistence/content-driven quitting | not built | learners quit because of the content in front of them, not mainly their attributions | multi-outcome: problem templates carry 23% of session ends and 36% of assignment exits; the quit rate should vary by template far more than the attribution term allows (findings.yaml F-multi-outcome) |
 | attribution-persistence/mindset-direct | not built | mindset acts on goals, effort beliefs and strategy directly, in success as in failure (Burnette et al. 2013), or on nothing (Li & Bates 2019); not through attributions for failure (proposed in the C1 draft) | a mindset effect that does not depend on how much failure a learner meets |
 | attribution-persistence/post-error-adjustment | not built | after an error children slow and the next answer is, at matched difficulty, more accurate (K50 RS1, RS2): errors bring control, not helplessness (proposed in the C1 draft) | post-error minus post-correct accuracy >= 0 at matched difficulty, on other items in cued practice (target PE_gap_other, experiments/post-error-split); on misconception-trap items the form also allows a positive gap (PE_gap_trap), so only the other-items sign separates them |
+| attribution-persistence/quit-after-success | switch built | learners also stop assigned practice after a correct answer, not only after an error (#427) | some sittings end, with assigned work left, on a correct answer; the form ends none there |
 | belonging-identity/standing-only | not built | belonging is standing in class | B1 given standing |
 | belonging-identity/additive | not built | appraisal and affordance add rather than multiply (named in the sources; proposed in the C1 draft) | an appraisal intervention moves belonging equally at low- and high-affordance sites |
 | peer-help-networks/nominations | not built | ties are nominations, not help events (M4N) | reciprocity of nominations |
-| peer-help-networks/who-knows | not built | some help goes to competent non-friends (K17 proposed mechanism 2; Kilday & Ryan 2022; Araya & Gormaz 2021; proposed in the C1 draft) | a share a in [.08, .15] of help arcs between non-friends |
+| peer-help-networks/who-knows | switch built | some help goes to competent non-friends (K17 proposed mechanism 2; Kilday & Ryan 2022; Araya & Gormaz 2021; proposed in the C1 draft) | a share a in [.08, .15] of help arcs between non-friends |
 | parental-help/selection | not built | parents help more when and because the child struggles; the negative frequency-achievement correlation is reverse causation (Barger et al. 2019, the authors' reading; Hill & Tyson 2009; Moroni et al. 2015; Silinskas et al. 2013, not read) | a negative lagged path prior achievement -> later help frequency, help at t1 controlled; the form predicts exactly 0 for the help rate (type and presence fixed at entry) and >= 0 for a count (C1 draft 3a). The cross-sectional r(help, achievement) < 0 is predicted by the form too (intrusive help fix… |
 | parental-help/frequency-harm | not built | help harms in proportion to its amount, whatever its kind (dependence, less own retrieval) (Moroni et al. 2015; Patall et al. 2008 against) | a negative frequency coefficient with help quality and prior achievement held; the form predicts about 0, all harm running through the intrusive type (C1 draft 3c) |
 | summer-break/summer-use | not built | out-of-school maths use by home (out/audit/summer-use.md) | spread of summer change and its SES link (K15) |
 | age-development/grade-not-puberty | not built | grade and school change, not puberty (K5) | K-8 schools vs middle-school transition |
-| age-development/no-age-input | not built | no age dependence beyond capacity | age slopes of value and self-concept (TIMSS) |
+| age-development/no-age-input | switch built | no age dependence beyond capacity | age slopes of value and self-concept (TIMSS) |
 | attendance/lost-lesson | not built | the missed lesson is never given (the screen's secondary variant) | a larger and more lasting cost per day than the made-up lesson |
 | attendance/marker-of-circumstances | not built | absence marks the circumstances behind it, which cost learning on their own; the days themselves cost little | across districts chronic absence lines up with lower standing several times more than the lost days explain; within-student designs give the per-day cost |
 
@@ -468,8 +454,8 @@ None open.
 
 | issue | entries | note |
 |---|---|---|
-| Import the estimands and age matches established for 226 target-ladder entries | 72 | Each of these targets has had its estimand fields and its age match established from its source, recorded outside the registry so far. Import them into the target registry (a band review where a band would move), and these entries leave the list. |
-| 78 unsourced constants move no fitting target (low priority) | 77 | A one-at-a-time screen moved each of these constants across a plausible range and no fitting target moved beyond the screen's threshold. A source for any of them is welcome but will not change the calibration, so they are one issue rather than one each. KN_K joined on 3 Dec 2026 (issue 140). Across 6 to 24 it moves the accuracy of a learner who knows the item by under .001. |
+| State the estimand fields still open for 25 targets | 25 | Each target here has at least one field that says what its source measured and is still empty. Fill it from the cited paper, with its page, or record that the paper does not report it. The fields established earlier are in the registry, and a field recorded as not reported in a source read in full is no longer listed. |
+| 76 unsourced constants move no fitting target (low priority) | 76 | A one-at-a-time screen moved each of these constants across a plausible range and no fitting target moved beyond the screen's threshold. A source for any of them is welcome but will not change the calibration, so they are one issue rather than one each. KN_K joined on 3 Dec 2026 (issue 140). Across 6 to 24 it moves the accuracy of a learner who knows the item by under .001. |
 
 ## Maintenance and release work
 

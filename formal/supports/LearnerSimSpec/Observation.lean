@@ -2,7 +2,7 @@ import LearnerSimSpec.Practice
 import LearnerSimSupports.RivalsRound2
 
 /-!
-# Spec of version 1.1.0: the observation model (`model/world.py` `attempt`'s `p_of`, `known`, `respond`,
+# Spec of version 1.2.0: the observation model (`model/world.py` `attempt`'s `p_of`, `known`, `respond`,
 `ability`, `fires`; `model/response.py` `observed`)
 
 The chance that an attempt on a short item is answered correctly, on the 1.1.0 release base (RESP_PERSIST off,
