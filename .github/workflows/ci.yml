@@ -464,6 +464,14 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_v1_switches_identity.py
+      - name: "Pattern runs that leave out the side experiments nobody asked for: each leaves the main classroom exactly as it was, and nothing else in the code calls one (checks/test_patterns_keep.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_patterns_keep.py
+      - name: "The pattern run's repeated work done once: a copy of the classroom, a learner's standing and the open-task search equal their plain definitions to the last bit (checks/test_world_speed.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_world_speed.py
   unit-tests:
     # The quick tests no other job ran, about two minutes together, beside the other jobs. checks/README.md lists the
     # test files CI leaves out, with the time and the reason of each.

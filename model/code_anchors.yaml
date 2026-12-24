@@ -50,10 +50,11 @@ mechanisms:
     was: 'world.py 1705-1717 at an earlier commit'
   cognitive-load:
   - fn: attempt
-    from: eta = (item_eta_v(w, ability(level), item, var)
-    to: eta = (item_eta_v(w, ability(level), item, var)
+    from: eta = eta0 - GAMMA_R * over
+    to: eta = eta0 - GAMMA_R * over
     was: 'world.py 1508 at an earlier commit (p_of''s eta, re-anchored by hand 5 Nov after its text changed; again 10
-           Nov for Part M''s item_eta_v, which is item_eta when SPARSE_ITEMS is off)'
+           Nov for Part M''s item_eta_v, which is item_eta when SPARSE_ITEMS is off; again 24 Dec, when the terms load
+           does not move were summed once, before p_of)'
   - fn: elements
     from: '"""Levels and overload for each attempt at the learner''s own grain. k_short: component (or -1);'
     to: return level, n_un, n_auto, route

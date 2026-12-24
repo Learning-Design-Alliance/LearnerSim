@@ -77,9 +77,10 @@ def search(st, land, rng, steps=40, start=None, entrench=False, idx=None):
     temp = 1 / (1 + np.exp(-(EXP0 + st["trait"][idx] + W.GOAL_SCALE * (EXP_MAP * st["g"][idx, W.MAP]
                                                                         - EXP_PAV * st["g"][idx, W.PAV]) - ent)))
     X = rng.integers(0, 2, size=(n, N_CHOICE)) if start is None else np.tile(start, (n, 1))
-    v = values(land, X).mean(1)
+    _, allv = all_values(land)  # every solution's value: a solution's row is read off by its bits, not worked out again
+    bit = 1 << np.arange(N_CHOICE)
+    v = allv[X @ bit]
     best = v.copy()
-    _, allv = all_values(land)
     accept = np.quantile(allv, ACCEPT_Q)
     seen = [set() for _ in range(n)]
     for j in np.flatnonzero(v >= accept):
@@ -88,14 +89,13 @@ def search(st, land, rng, steps=40, start=None, entrench=False, idx=None):
     for t_ in range(int(my_steps.max())):
         live = t_ < my_steps
         jump = rng.random(n) < temp
-        Y = X.copy()
         k_flip = np.where(jump, JUMP, 1)
-        unknown_flipped = np.zeros(n)
-        for j in range(n):
-            bits = rng.choice(N_CHOICE, k_flip[j], replace=False)
-            Y[j, bits] ^= 1
-            unknown_flipped[j] = (~know[j, bits]).sum()
-        vy = values(land, Y).mean(1)
+        flips = np.zeros((n, N_CHOICE), bool)
+        flips[np.repeat(np.arange(n), k_flip),
+              np.concatenate([rng.choice(N_CHOICE, k, replace=False) for k in k_flip.tolist()])] = True
+        Y = X ^ flips
+        unknown_flipped = (flips & ~know).sum(1)
+        vy = allv[Y @ bit]
         seen_better = live & (vy - v + noise * np.sqrt(unknown_flipped) * rng.normal(size=n) > 0)
         X = np.where(seen_better[:, None], Y, X)
         v = np.where(seen_better, vy, v)
