@@ -28,9 +28,9 @@ LearnerSim's comparisons of designs are predictions to test, and its website lin
 | `formal/` | machine-checked proofs in Lean 4 (no Mathlib): the scoped mastery claim, proved conditional on named premises, with the lemmas and counterexamples that support it and the Lean specification of the simulator's functions; `formal/README.md` says what is proved and what is not, and how to build and check it (`lake build`, then the axiom audit `check_axioms.py`); CI runs both on any change under `formal/` |
 | `decisions/` | the decision log, D0001 onwards: each setting's reason in plain words, with sources |
 | `checks/` | the fast tier run on every push and pull request, its reference outputs, and the equivalence record |
-| `tools/` | `namecheck.py` (its rules are kept privately), run by the pre-commit hook and by CI; the contributor checks (`check_prereg.py`, `check_band_review.py`, `check_wiki_refs.py`) and the issue-list generator (`issue_list.py`) |
+| `tools/` | `namecheck.py` (its rules are kept privately), run by the pre-commit hook and by CI; `check_my_change.py`, the one command that checks a change before a pull request; the contributor checks (`check_entries.py`, `check_prereg.py`, `check_band_review.py`, `check_wiki_refs.py`) and the issue-list generator (`issue_list.py`) |
 | `experiments/` | contributed studies, one folder each, pre-registration first (`experiments/README.md`) |
-| `contributing/` | the generated open issue list, the test-tier and compute guide, and the job runner |
+| `contributing/` | papers, datasets, summaries and rival rules people have added, each with an example and a template; how proofs are checked; the generated open issue list, the test-tier and compute guide, and the job runner |
 | `steward/` | the steward kit: the data shape, the helper that validates and scores on the steward's own machine, and the aggregates-only return format |
 | `.githooks/`, `.github/workflows/` | the pre-commit hook and the CI workflow |
 
@@ -49,8 +49,9 @@ A run writes `model/out/patterns-<version>-seed<seed>.json`. `OVERRIDE="NAME=val
 
 ## Contributing
 
-Anyone may take an issue or start a study, without approval: see CONTRIBUTING.md (and CODE_OF_CONDUCT.md,
-VERSIONING.md, CHANGELOG.md).
+There are five doors, and none needs approval first: question a mechanism, check the math, add a paper, add data or a
+safe summary of it, suggest an experiment. CONTRIBUTING.md starts with them, one screen each. See also CODE_OF_CONDUCT.md,
+VERSIONING.md and CHANGELOG.md.
 
 ## Checks
 

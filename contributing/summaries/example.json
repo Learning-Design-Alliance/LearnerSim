@@ -1,0 +1,61 @@
+{
+ "format": "learnersim-summary-v1",
+ "about": {
+  "title": "Made-up data, to show the format",
+  "learners": "300 made-up learners in grades 3 to 6. They do not exist.",
+  "outcome": "Four questions each, marked right (1) or wrong (0)",
+  "groups": "Program: every second learner was put in the new one. Grade: the learner's school year.",
+  "permission": "None needed: the data are made up by steward/summarize.py",
+  "added_by": "maintainers"
+ },
+ "smallest_group": 20,
+ "outcomes": [
+  {
+   "name": "score",
+   "everyone": {
+    "group": "everyone",
+    "learners": 300,
+    "average": 0.475,
+    "spread": 0.261
+   },
+   "by": [
+    {
+     "column": "grade",
+     "groups": [
+      {
+       "group": "grade 4",
+       "learners": 97,
+       "average": 0.456,
+       "spread": 0.253
+      },
+      {
+       "group": "grade 5",
+       "learners": 97,
+       "average": 0.523,
+       "spread": 0.287
+      }
+     ],
+     "left_out": 2
+    },
+    {
+     "column": "program",
+     "groups": [
+      {
+       "group": "new",
+       "learners": 150,
+       "average": 0.517,
+       "spread": 0.277
+      },
+      {
+       "group": "usual",
+       "learners": 150,
+       "average": 0.433,
+       "spread": 0.236
+      }
+     ],
+     "left_out": 0
+    }
+   ]
+  }
+ ]
+}

@@ -538,11 +538,15 @@ def to_settings(u):
     return {k: float(lo + x * (hi - lo)) for (k, (lo, hi, _)), x in zip(FREE.items(), u)}
 
 
-def rows_scored():
-    """{row: record} for the tuned rows in target_uncertainty.build() (live), the scored forms only."""
+def rows_scored(with_repeats=False):
+    """{row: record} for the tuned rows in target_uncertainty.build() (live), the scored forms only.
+
+    Amendment, 24 Dec 2026 (D0092), after every stage above had been read: a row marked `repeats_held_out` is left out,
+    so no later fit or score uses it. with_repeats=True gives the rows as every stage read them, for the count alone."""
     import target_uncertainty as TU
     import targets_files as TF
-    tuned = {e["key"] for e in TF.load()["entries"] if e.get("role") == "tuned"}
+    tuned = {e["key"] for e in TF.load()["entries"]
+             if e.get("role") == "tuned" and (with_repeats or not e.get("repeats_held_out"))}
     recs_ = TU.build()
     recs_ = recs_["targets"] if isinstance(recs_, dict) and "targets" in recs_ else recs_
     out = {}
@@ -622,6 +626,18 @@ def stat_of(L, name, seeds):
     out.update(stat_kind(L, "W423", name, seeds))
     out.update(stat_kind(L, "TGT", name, seeds))
     return out
+
+
+def repeats_line(L, names, terms):
+    """How many tuned rows lie in their bands at each point, without and with the rows that repeat a held-out test."""
+    import target_registry as TR
+    ents = TR.entries(TR.load())
+    every = {**terms, **{k: t for k, t in score_terms(rows_scored(with_repeats=True)).items() if k not in terms}}
+    out = []
+    for nm in names:
+        c = TR.inside_counts({k: r["mean"] for k, r in _direct(L, nm, every)[0].items() if k != "SIMON"}, ents)
+        out.append("{} {} of {} (with the rows that repeat a held-out test, {} of {})".format(nm, *c["scored"], *c["with_repeats"]))
+    return "  tuned rows inside their bands: " + "; ".join(out)
 
 
 def score_terms(rows):
@@ -920,6 +936,7 @@ def c_report():
                (False, False): "STAYS OUT OF"}[(ib, it)]
         lines.append(f"  {k} B1 {dB[k]['mean']:.4f} -> THETA {dT[k]['mean']:.4f} [{lo:g}, {hi:g}]: {how} ITS BAND "
                      f"(I {dB[k]['I']:+.2f} -> {dT[k]['I']:+.2f})")
+    lines.append(repeats_line(L, ("B1", "THETA"), terms))
     CL = _CL()
     ka = {nm: CL.ka_table(recs(L, "KA", nm, WSEEDS)) for nm in ("B1", "THETA")}
     for cid in sorted(ka["B1"]["contrasts"]):

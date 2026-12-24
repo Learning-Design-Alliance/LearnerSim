@@ -11,7 +11,9 @@ The maintainers keep it privately. The script reads it from the file given with 
 the file named by the environment variable NAMECHECK_PATTERNS. In CI the workflow writes the GitHub
 Actions secret NAMECHECK_PATTERNS to a temporary file and names it there; with no rules in CI (the
 variable unset, the file missing or holding no rule) the check fails. Run locally without the rules,
-it prints a notice, applies the size limit only, and exits 0 unless a file is too large.
+it prints a notice, applies the size limit only, and exits 0 unless a file is too large. GitHub gives no secret
+to a run on a fork, so there the workflow sets NAMECHECK_FORK=true and the check does the same, with a notice on
+the pull request; a maintainer runs it with the rules before merging (contributing/TRIAGE.md).
 
 Rule file format: one rule per line, `<label><TAB><regular expression>`; blank lines and lines starting
 with `#` are ignored; `@max_bytes <n>` sets the size limit. A rule's expression may be stored as
@@ -158,12 +160,17 @@ def main() -> int:
     rules, max_bytes = load_patterns(pattern_file) if pattern_file else ([], DEFAULT_MAX_BYTES)
     if not rules:
         why = f"{pattern_file} holds no rule" if pattern_file else f"no rule file (--patterns or ${ENV_VAR})"
-        if in_ci():
+        if in_ci() and os.environ.get("NAMECHECK_FORK", "").lower() == "true":
+            print("::notice title=Name check::Nothing for you to do. Part of this check needs a private list, which GitHub does "
+                  "not give to a pull request from a fork. A maintainer runs that part before merging. Only file sizes were "
+                  "checked here.")
+        elif in_ci():
             print(f"namecheck: FAIL: {why}. In CI the rules come from the {ENV_VAR} secret, written to a "
                   f"file named by ${ENV_VAR}; the check cannot pass without them.", file=sys.stderr)
             return 2
-        print(f"namecheck: NOTICE: {why}, so only the size limit ({max_bytes} bytes) is checked. The rules "
-              f"are kept privately by the maintainers; CI runs them on every push.", file=sys.stderr)
+        else:
+            print(f"namecheck: NOTICE: {why}, so only the size limit ({max_bytes} bytes) is checked. The rules "
+                  f"are kept privately by the maintainers, who run them before merging.", file=sys.stderr)
     args = list(a.paths)
     if a.list:
         args += [l.strip() for l in a.list.read_text(encoding="utf-8").splitlines() if l.strip()]

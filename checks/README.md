@@ -24,7 +24,9 @@ held-out stage, so the fast tier never stores, prints or gates on them (D0047): 
 RULE and TARGETS skip any listed as a fast target and print how many they skipped, and a plant on one prints its
 verdict alone. `tools/check_sealed_values.py` (CI) refuses any new held-out name within 80 characters of a number, and
 any held-out key holding a number in JSON or YAML, against the hits that predate it (`sealed-baseline.json`); it
-prints the path, the lines and the name, never the value. A new held-out set replaces `sealed-keys.json`; then
+prints the path, the lines and the name, never the value. A stricter
+check reads comments at any distance and on the lines above and below: a hit a change adds fails, and those already
+here are a notice, listed by `--comments`, until a reader has gone through them. A new held-out set replaces `sealed-keys.json`; then
 `python3 tools/seal_reference.py` drops its keys from the fast tier's files. Held-out bands, target values and registry records are not stored here
 (D0068): `model/sealed_bands.py` reads them from the private file named by `LEARNERSIM_SEALED_BANDS`, and without it
 a check on a held-out band reads `sealed`. `tools/seal_bands.py --check` (CI) refuses any that comes back.
@@ -52,6 +54,17 @@ is named by its role and a new estimator version changes that file, its pipeline
 wiring (D0028). For E3 it runs DEFAULT (the forgetting law is ACT-R's), SELFTEST and IDENTITY against
 `reference/e3-smoke-actr-seed0-obs0.json` (`model/diag/E3-FORGETTING.md`). `checks/e3_smoke.py`, the old name, runs
 it unchanged.
+
+## Faults of four kinds (every push and pull request)
+
+| check | refuses |
+|---|---|
+| `checks/test_step_invariance.py` | a state update that takes a time and gives a different state when an idle gap is cut up. `KNOWN` lists the open cases, each strict: fix one and the test fails until its entry goes. A new function that takes a time and writes state must be listed there |
+| `checks/test_locality.py` | an event that changes a learner who took no part |
+| `tools/check_settles.py` (pull requests) | a changed function that gains a fixed-step loop feeding on its own result, or a scipy fit, and does not say whether it settled |
+| `checks/test_ci_wiring.py` | a test file no workflow runs and this page does not list, or a test function its file never calls |
+
+A failure that is accepted for now is written as a strict known failure with its issue number, never as a narrower test.
 
 ## Tests CI does not run
 

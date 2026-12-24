@@ -1240,6 +1240,20 @@ FACT_FIX_GROWTH, FACT_G_S_STUDY, FACT_G_STAB, FACT_G_STUDY_FRAC = 1, 6.75, 15.0,
 # a success on a fact with stability 0 is a first study then that success (was S0, below a first study). Kornell, Hays &
 # Bjork 2009 (pp. 991-995): a failed attempt then the answer >= reading it; items answered correctly do better still.
 FACT_FIX_SHOWN = 1  # release base (D0008); world default since row 404 (D0026); 0 = off
+# FACT_ADD (default 0 = off, byte-identical; the fact engine only, needs FACT_FIX 1): added recall. By default a second study
+# of a fact on the same day changes nothing, and a wrong guess before the answer teaches no more than reading it. On, each
+# time a fact's answer is in mind (a study, a recall, or a failure with the answer shown) after the first, its recall gains
+# FACT_ADD_STUDY log-odds, shrinking by FACT_ADD_RATIO with each earlier time; trying to recall it first gains
+# FACT_ADD_GUESS as well, shrinking in the same way. A failure with no answer shown gains nothing. The gain is on recall, not
+# on stability: one extra study adds about the same log-odds after 30 seconds, a day and a week (.86, .89, .83: Hopper &
+# Huber 2019 Fig. 5; Butler & Roediger 2008 Table 2). It does not fade: no source read follows it past a week. Second
+# graders gain .63 to 1.13 (Toppino 1991 Table 1). FACT_ADD_RATIO rests on one adult laboratory: it is solved from
+# six extra studies after one (Racsmany et al. 2020 Exp. 1, Fig. 2), which add little after three and nothing after six
+# (Exps 2, 3). FACT_ADD_GUESS rests on adults: related material, the answer shown at once (Kornell, Hays & Bjork 2009;
+# Grimaldi & Karpicke 2012); 0 for unrelated pairs or a delayed answer. Ranges: study [.63, 1.13], ratio [.3, .9], guess
+# [0, .9]. Giving a recall both gains is a modelling choice, not a measured size: without them a restudy could overtake a
+# recall. Not fitted; no draws (checks/test_fact_add.py).
+FACT_ADD, FACT_ADD_STUDY, FACT_ADD_RATIO, FACT_ADD_GUESS = 0, 0.86, 0.6, 0.45
 USE_KNOWN, USE_ELIM, SPACE_RULE = 1, 1, "v7h"  # switches for ablation (consolidate.py)
 # Fix-queue row 250 (diag/row250_elim_correct.py; on by default since 20 Nov): 1 runs correct_error only on
 # the fragment's own errors (miserr & mis_read), not on a wrong MC answer that option elimination put on the lure;
@@ -1758,9 +1772,20 @@ def _check_memory_config():
         raise ConfigError(f'G9_CONS {G9_CONS}: 1-4 are built, on G9 5 (M1), without G9_TT or G9_DL')
 
 
+def _check_fact_add():
+    """FACT_ADD's settings, refused when the world is built."""
+    if FACT_ADD not in (0, 1):
+        raise ConfigError(f"FACT_ADD {FACT_ADD}: 0 (off) and 1 are built")
+    if FACT_ADD and not FACT_FIX:
+        raise ConfigError("FACT_ADD needs FACT_FIX 1")
+    if FACT_ADD and not (0 <= FACT_ADD_RATIO < 1 and 0 <= FACT_ADD_STUDY < np.inf and 0 <= FACT_ADD_GUESS < np.inf):
+        raise ConfigError("FACT_ADD needs 0 <= FACT_ADD_RATIO < 1 and finite gains of 0 or more")
+
+
 def build(seed: int = 0) -> World:
     _check_effort_state()
     _check_memory_config()
+    _check_fact_add()
     rng = np.random.default_rng(seed)
     n = N_LEARNERS
     b, pi, h = rng.normal(size=n), rng.normal(size=n), rng.normal(size=n)
@@ -3372,6 +3397,21 @@ def fact_u(w: World):
     return FACT_SD * np.random.default_rng([int(w.seed), 2664]).standard_normal(w.theta.shape[0])
 
 
+def fact_add_step(add, n, seen, tried):
+    """FACT_ADD: one event on facts with added recall `add` and n earlier times their answer was in mind. seen: the answer
+    was in mind (a study, a recall, or a failure with the answer shown); tried: the learner tried to recall it first."""
+    gain = np.where(n >= 1, FACT_ADD_STUDY * FACT_ADD_RATIO ** np.maximum(n - 1.0, 0.0), 0.0)
+    gain = gain + (FACT_ADD_GUESS * FACT_ADD_RATIO ** n if tried else 0.0)
+    return np.where(seen, add + gain, add), np.where(seen, n + 1.0, n)
+
+
+def _fact_add_state(w: World):
+    """FACT_ADD: the added recall and the count, per learner and item, made when first used."""
+    if getattr(w, "fact_add", None) is None:
+        w.fact_add, w.fact_n = np.zeros(w.stab.shape), np.zeros(w.stab.shape)
+    return w.fact_add, w.fact_n
+
+
 def fact_recall_p(w: World, every, items, diff, cal, who=None):
     """The fact engine's recall: sigmoid(logit R + fast boost - difficulty), R clipped to [.02, .95]; with FACT_FIX,
     plus the learner's fact_u. The one copy every fact paradigm calls (patterns._facts, p9_testing)."""
@@ -3382,6 +3422,8 @@ def fact_recall_p(w: World, every, items, diff, cal, who=None):
         boost = sum(r401_parts(w, every[m], items[m], cal))
     if WD_SHORT:  # row 401: the short item trace
         boost = boost + item_short(w, every[m], items[m], cal)
+    if FACT_ADD:
+        boost = boost + _fact_add_state(w)[0][every[m], items[m]]
     if not FACT_FIX:
         return 1 / (1 + np.exp(-(np.log(R / (1 - R)) + boost - diff[m])))
     return 1 / (1 + np.exp(-(np.log(R / (1 - R)) + boost - diff[m] + fact_u(w)[every[m]])))
@@ -3393,7 +3435,8 @@ def fact_update_stability(w: World, idx, item, success, p, cal, study=False, fee
     shown is S x FAIL_FRAC then one study (p 0, as the fact paradigms' studies pass), never above the success at that p.
     FACT_FIX_GROWTH 1 (row 266 part 4): the same rules with FACT_G_S_STUDY, FACT_G_STAB and FACT_G_STUDY_FRAC.
     FACT_FIX_SHOWN 1 (part 5): the failure with the answer shown starts from S, not S x FAIL_FRAC; a success at S 0 is
-    FACT_G_S_STUDY x grow(FACT_G_S_STUDY, p) in place of S0."""
+    FACT_G_S_STUDY x grow(FACT_G_S_STUDY, p) in place of S0.
+    FACT_ADD 1: also the added recall (fact_add_step)."""
     if FACT_FIX_GROWTH and not FACT_FIX:
         raise ValueError("FACT_FIX_GROWTH needs FACT_FIX 1")
     if FACT_FIX_SHOWN and not FACT_FIX_GROWTH:
@@ -3429,6 +3472,10 @@ def fact_update_stability(w: World, idx, item, success, p, cal, study=False, fee
         w.r401_grev[idx, item] = cal
     if R401_CS and R401_BRANCH:  # row 401 rivals (C2): this event an unaided success, or not
         w.r401_un[idx, item] = False if study else (np.asarray(success, bool) & (not feedback))
+    if FACT_ADD:
+        add, n = _fact_add_state(w)
+        seen = True if study or feedback else np.asarray(success, bool)
+        add[idx, item], n[idx, item] = fact_add_step(add[idx, item], n[idx, item], seen, not study)
 
 
 def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True, tau=None, support=None,
@@ -4592,6 +4639,7 @@ def new_cycle(w: World):
         w.wd_seen[:], w.wd_rev[:] = -999.0, 0.0
     if R401_SD == 3:  # row 401 (D0024)
         w.r401_grev[:] = -2 ** 30
+    w.fact_add = w.fact_n = None  # FACT_ADD: a new curriculum's facts are new
     for a in (w.chunked, w.disc, w.last_fail):
         a[:] = False
     for a in (w.together, w.pK, w.prof):

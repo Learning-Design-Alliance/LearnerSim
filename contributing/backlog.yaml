@@ -1,0 +1,496 @@
+# The issues that are open on purpose. One rule: somebody could act on it now, and acting would change a prediction that
+# matters, a decision, or a contributor's way in. Everything else the registries know is missing is a row in
+# contributing/open-issues.md (written by tools/issue_list.py), not an issue.
+#
+# Each row: issue (GitHub number; leave it out until tools/load_issues.py opens it), id (the registry entry, where there
+# is one), title, why, done, size (S: hours; M: days; L: weeks or longer), start, and pick: first or help for the few
+# best for a newcomer. `tools/backlog.py` writes the "At a glance" block at the top of each issue and
+# contributing/BACKLOG.md from this file; edit here, never there.
+cap: 80
+pick_cap: 15
+issues:
+# --- ways in: one issue for each table of small, similar pieces of work
+- issue: 369
+  group: ways-in
+  title: 'Source a constant: pick any row of the table'
+  labels: [kind:source, kind:unsourced-constant]
+  pick: first
+  why: Every constant without a published source is a guess the model's predictions carry.
+  done: One constant has a source in model/constants.yaml, with the table or page the number came from, or a note of the search that found none.
+  size: S
+  start: The constants table in contributing/open-issues.md, those the results lean on most first. Take one whose last column names a study you know.
+- issue: 670
+  id: group/closed-form-cases
+  group: ways-in
+  title: 'Check a mechanism by hand: write closed-form cases for one still at C1'
+  labels: [kind:mechanism-rung, 'rung:C2']
+  pick: first
+  why: A mechanism whose code nobody has compared with its equation can be wrong without any test failing.
+  done: model/checks.py has a class for one mechanism that compares the code with answers worked out by hand, and it fails when a sign or a factor is changed.
+  size: M
+  start: The mechanisms table in contributing/open-issues.md lists the cases each one needs. Copy the shape of CouplingClosedForm in model/checks.py.
+- issue: 671
+  id: group/score-a-rival
+  group: ways-in
+  title: 'Build or score a rival: pick any row of the table'
+  labels: [kind:rival, 'rung:C3']
+  why: A mechanism is only as believable as the alternatives it has been tested against.
+  done: One rival runs behind a switch that is off by default, or a study reports whether data tell it from the current form.
+  size: L
+  start: The rivals table in contributing/open-issues.md gives each rival's idea and what would tell it apart. Say on this issue which one you are taking.
+- issue: 672
+  id: group/target-fingerprint
+  group: ways-in
+  title: 'Give a target a fingerprint: find a result only one mechanism can produce'
+  labels: [kind:target, kind:target-fingerprint, 'ladder:T4']
+  why: Most targets can be met by several mechanisms, so meeting them does not show which mechanism is right.
+  done: One target is shown to move when one mechanism is switched off and to stay when each of the others is, or a new target with that property is proposed with its source.
+  size: M
+  start: The fingerprints table in contributing/open-issues.md, then model/discrimination_clean.py, which does the switching off.
+- issue: 368
+  group: ways-in
+  title: State the estimand fields still open for the targets listed
+  labels: [kind:target, kind:target-estimand]
+  pick: first
+  why: A target whose source, sample or measure is only half described can be compared with the wrong number.
+  done: One field of one target is filled from the cited paper with its page, or recorded as not reported there.
+  size: S
+  start: The estimands table in contributing/open-issues.md. Choose a target whose paper you can open.
+# --- constants whose value matters most
+- issue: 35
+  group: constants
+  title: 'Does a failed recall shorten a memory? Source SP_FAIL'
+  id: unsourced-constant/SP_FAIL
+  pick: help
+  why: It decides whether a failed recall shortens a memory, which sets when a learner should be tested again. The sources on it point the other way from the current value.
+  done: A delayed test that compares a failed attempt followed by the answer with no practice at all gives the factor a size.
+  size: M
+  start: The papers named in the comments (Kornell et al. 2009; Rowland 2014), then studies that cite them and add a no-practice group.
+- issue: 116
+  group: constants
+  title: 'How much accuracy falls when a task overloads working memory: source GAMMA_R'
+  id: unsourced-constant/GAMMA_R
+  why: It sets how much accuracy falls when a task asks for more than a learner can hold in mind.
+  done: A study with school-age children gives the fall in accuracy for each added element, with its source and page.
+  size: M
+  start: Halford et al. (2005), already on the entry, measured adults. Look for the same design with children.
+- issue: 115
+  group: constants
+  title: 'How much learning is lost when practice overloads working memory: source GAMMA_L'
+  id: unsourced-constant/GAMMA_L
+  why: It sets how much less a learner gains from practice that overloads them, and so how fast hard practice brings mastery.
+  done: A study that varies the load of practice and tests later gives the loss of learning, with its source and page.
+  size: M
+  start: Trials of high and low element interactivity in school mathematics that report a later test.
+- issue: 130
+  group: constants
+  title: 'How many days a loss of effort lasts after a failure: source HELP_DECAY'
+  id: unsourced-constant/HELP_DECAY
+  why: It sets how many days a drop in effort lasts after a failure a learner blames on ability.
+  done: A study that measures effort or persistence on at least two later days gives the rate of recovery.
+  size: M
+  start: Learned-helplessness and failure-feedback studies with children that include a next-day or next-week session.
+- issue: 109
+  group: constants
+  title: 'How often learners guess or click through: source GAME_BASE'
+  id: unsourced-constant/GAME_BASE
+  why: It sets how often learners guess or click through, which makes their answers a poor sign of what they know.
+  done: A share of attempts, not of time, that learners game in a tutor for this age group, with its source.
+  size: M
+  start: Baker et al. (2004), on the entry, reports a share of observation windows. Open tutor logs with gaming labels can give a share of attempts.
+- issue: 37
+  group: constants
+  title: 'How much of a skill survives a long absence: source FLOOR_FRAC'
+  id: unsourced-constant/FLOOR_FRAC
+  pick: help
+  why: It sets how much of a skill survives a long absence, and so whether mastery shown in June holds in September.
+  done: Long-gap retention of school mathematics in children gives the surviving share.
+  size: M
+  start: The papers in the comments (Bahrick and colleagues) are on adults' memory over years. Look for retests of children after several months.
+- issue: 38
+  group: constants
+  title: 'How much a well-spaced review lengthens a memory: source SP_G2'
+  id: unsourced-constant/SP_G2
+  why: It sets how much a well-spaced review lengthens a memory, which every spacing recommendation rests on.
+  done: A study with assigned gaps and a delayed test, on skills and not only vocabulary, gives the gain.
+  size: M
+  start: The two fits in the comments (Ye et al. 2022; Su et al. 2023), then experiments that assign the gap.
+- issue: 105
+  group: constants
+  title: 'How much a wrong answer with feedback teaches: source FAIL_LEARN'
+  id: unsourced-constant/FAIL_LEARN
+  why: It sets how much a learner gains from a wrong answer followed by feedback, compared with a right one.
+  done: A study reports later performance after a failed and a successful attempt on comparable items, with feedback.
+  size: M
+  start: Kornell et al. (2009) and Rowland (2014), on the entry, suggest the two are about equal. The model uses half.
+- issue: 36
+  group: constants
+  title: 'How strongly skills help each other grow: source C_COUPLING'
+  id: unsourced-constant/C_COUPLING
+  why: It sets how much growth in one skill helps another, and so whether practice on one can count towards mastery of the next.
+  done: Kievit et al.'s two-wave model is fitted to simulated scores and the coupling that matches their paths is reported, or an experiment assigns practice in one skill and tests another.
+  size: M
+  start: The paper named in the comments (Kievit et al. 2017) for the method, then the same model on simulated scores from two waves.
+- issue: 39
+  group: constants
+  title: 'How much a good or bad day moves answers: source ZETA'
+  id: unsourced-constant/ZETA
+  pick: help
+  why: It sets how much a good or bad day moves a learner's answers, and so how far one day's check can be trusted.
+  done: The day-to-day part of children's accuracy on mathematics practice is separated from the stable part and reported.
+  size: M
+  start: Any practice log with several days for each learner. The comments give the method from Dirk and Schmiedek (2016).
+- issue: 40
+  group: constants
+  title: 'Does earlier knowledge slow the forgetting of new lessons? Source BETA_LAMBDA'
+  id: unsourced-constant/BETA_LAMBDA
+  why: It decides whether learners who start with more knowledge forget new lessons more slowly.
+  done: The same content is taught to learners whose earlier knowledge was measured, with tests at two or more delays.
+  size: M
+  start: Semb and Ellis (1994), named in the comments, lists classroom studies of long-term retention.
+# --- mechanisms a mastery claim rests on
+- issue: 3
+  group: mechanisms
+  title: 'Make the estimate of what a learner knows as sure as it should be (state-estimation, C1 to C2)'
+  id: mechanism-rung/state-estimation
+  why: This is the part that turns answers into a statement about what a learner knows. At present it is too sure of itself.
+  done: The registry's next step is run and reported, and the estimate's 95% ranges hold the true value about 95% of the time on simulated learners.
+  size: L
+  start: model/estimator.py and model/estimator_recovery.py, which compares the estimate with the simulated truth.
+- issue: 4
+  group: mechanisms
+  title: 'Test whether questions differ in how well they measure (observation-measurement, C2 to C3)'
+  id: mechanism-rung/observation-measurement
+  pick: help
+  why: If some questions measure better than others and the model treats them alike, every estimate from a short test is off.
+  done: Models with one and with two parameters for each item are fitted to an open set of item responses, and the item spreads are set by a rule written first.
+  size: M
+  start: The switch OBS_2PL already holds the two-parameter form. Any open item-response dataset with a few hundred learners will do.
+- issue: 5
+  group: mechanisms
+  title: 'Work the forgetting rule out by hand and check the code against it (memory-forgetting, C1 to C2)'
+  id: mechanism-rung/memory-forgetting
+  why: Every statement about whether learning lasts depends on this mechanism.
+  done: The forgetting rule has cases worked out by hand in model/checks.py, and the registry records which floor the code uses.
+  size: M
+  start: decay_to in model/world.py, and issue 665, which shows a case where the current rule gives two answers.
+- issue: 8
+  group: mechanisms
+  title: 'Settle what a refutation lesson does to a misconception (misconceptions, C1 to C2)'
+  id: mechanism-rung/misconceptions
+  why: The code and the written specification disagree about what a refutation lesson does, so nobody can say which is being tested.
+  done: One of the two is corrected with a reason, and hand-worked cases for the change rule pass.
+  size: S
+  start: The comment on this issue gives the two formulas and the numbers they produce.
+- issue: 11
+  group: mechanisms
+  title: 'Find a statistic that separates skills helping each other from general ability (coupling, C2 to C3)'
+  id: mechanism-rung/coupling
+  why: The model says skills help each other grow, and no statistic it uses can tell that from learners simply differing in general ability.
+  done: A statistic that separates the two is written down and tried on simulated learners with the coupling on and off.
+  size: L
+  start: The blockers listed below, and issue 355 for the matching question in data.
+- issue: 12
+  group: mechanisms
+  title: 'Work the gain from a lesson out by hand and check the code against it (lesson-attachment, C1 to C2)'
+  id: mechanism-rung/lesson-attachment
+  why: It sets how much a lesson teaches a learner who is missing what came before it.
+  done: model/checks.py has hand-worked cases for the gain from a lesson and for the strength of its anchor.
+  size: M
+  start: The next step below names the inputs to use. lessons() and anchor_strength() are in model/world.py.
+- issue: 27
+  group: mechanisms
+  title: 'Hand-check how a learner comes to remember one question (item-memory, C1 to C2)'
+  id: mechanism-rung/item-memory
+  why: A learner can remember a question without having the skill. This mechanism keeps the two apart in a mastery check.
+  done: model/checks.py has hand-worked cases for recall, for the change after a success and after a failure, and for the effect on an answer.
+  size: M
+  start: The next step below gives the formula for recall. FamiliarityClosedForm in model/checks.py is a close example.
+- issue: 28
+  group: mechanisms
+  title: 'Review the hand-worked cases for when a skill counts as known (known-state, C1 to C2)'
+  id: mechanism-rung/known-state
+  why: It says when a skill counts as known, and slips by learners who know it are what a mastery rule must allow for.
+  done: The hand-worked cases already in the repository are reviewed and the mechanism's level is moved to C2, or the review says what is missing.
+  size: S
+  start: KnownRespondClosedForm in model/checks.py, then the C2 review template.
+- issue: 32
+  group: mechanisms
+  title: 'Register a published far-transfer result as a target (transfer-span, C2 to C3)'
+  id: mechanism-rung/transfer-span
+  why: It sets how far a skill carries to problems that look different, which is what most people mean by mastery.
+  done: A published far-transfer result for school-age learners is registered as a target, with a rule for fitting to it written first.
+  size: M
+  start: The next step below names a paper to read in full and what to record from it.
+# --- rivals somebody could test now
+- issue: 307
+  group: rivals
+  title: 'Do steps and hints say more than the final answer? Score the rival within-task observations'
+  id: rival-unscored/state-estimation/within-task process observations
+  why: If steps and hints say more than the final answer, a tutor could judge mastery from fewer questions.
+  done: On open step logs, forecasts that use each step are compared with forecasts from the final answer, on learners not used for fitting.
+  size: L
+  start: A step-level dataset from DataShop, and model/e3_core.py for the current forecast.
+- issue: 312
+  group: rivals
+  title: 'Does a failed review with feedback lengthen a memory? Score the spacing rivals'
+  id: rival-unscored/spacing/M1F
+  pick: help
+  why: In the current form a failed review shortens a memory. If it lengthens it, some review schedules are the wrong way round.
+  done: The current form, a rule that reads only the gap (v7f) and this one are compared on a delayed test after failures that were followed by the answer.
+  size: M
+  start: Kornell, Hays and Bjork (2009) gives the design to simulate. The switches are in model/world.py.
+- issue: 315
+  group: rivals
+  title: 'Do lessons teach less to learners who already know the topic? Score the lesson rivals'
+  id: rival-unscored/lesson-attachment/curriculum-ceiling
+  why: It decides whether a lesson teaches anything to learners who already know most of it, and so whether to skip it.
+  done: The rival, and the simpler one in which only the learner's rate matters, are built behind switches and compared on gain by starting level.
+  size: M
+  start: Engel, Claessens and Finch (2013) reports gains by starting level. lessons() in model/world.py is the code to change.
+- issue: 319
+  group: rivals
+  title: 'Does mixing topics help beyond spacing them? Score the rival spacing-only'
+  id: rival-unscored/discrimination/spacing-only
+  pick: help
+  why: If mixing topics works only because it spaces them, mixing similar topics is no better than spacing alone.
+  done: The benefit of mixing is compared for similar and dissimilar topics with spacing held equal, in the simulator or in an open dataset.
+  size: M
+  start: Set the similarity of topics to zero in the simulator and see what is left of the benefit. SIM_MAX in model/world.py controls it.
+- issue: 323
+  group: rivals
+  title: 'Are some skills easier to slip on than others? Score the rival slip rates'
+  id: rival-unscored/known-state/bkt-slip
+  pick: help
+  why: If some skills are easy to slip on even when known, one pass mark is too strict for them and too lax for others.
+  done: Error rates of learners who know a skill are compared across skills and across learners, on written answers, and one shared slip rate is kept or replaced.
+  size: L
+  start: Find or collect typed answers tagged to one skill each, with both very easy and very hard items for every skill. Multiple choice will not do, because a guess hides the slip.
+- issue: 325
+  group: rivals
+  title: 'Is recognizing an answer the same as knowing it? Score the rival single-process'
+  id: rival-unscored/familiarity-recognition/single-process
+  why: Recognizing an answer may not mean the learner could produce it. That decides whether multiple choice can show mastery.
+  done: The same learners answer the same content as multiple choice and as open questions, before and after seeing the answers.
+  size: L
+  start: Look for a dataset with both formats on the same learners. If there is none, the experiment template fits.
+# --- experiments and studies
+- issue: 347
+  group: experiments
+  title: 'Does learning a prerequisite help the later skill, or only go with it?'
+  id: experiment/coupling/directed/2
+  why: Whether learning a prerequisite helps the later skill, or only goes with it, decides whether order matters.
+  done: A study varies which of two skills is taught first, tests both before and after, and reports each contrast listed in the comments.
+  size: L
+  start: The comments list the contrasts gathered here. Issue 531 has a full design to copy.
+- issue: 355
+  group: experiments
+  id: experiment/coupling/common-cause/1
+  title: 'Why do skills rise together?'
+  why: Skills may rise together because one helps the other, because they share lessons, or because learners differ. Only the first lets practice on one count for another.
+  done: A study assigns practice on one skill, tests an untaught neighbour before and after, and says which explanations remain.
+  size: L
+  start: The rivals of coupling in model/mechanisms.yaml. This issue covers all of them except prerequisites, which are in issue 347.
+- issue: 531
+  group: experiments
+  title: 'Experiment: teach two neighbouring topics in either order'
+  pick: help
+  why: Courses fix their topic order by habit. This would show whether the order changes what is learned.
+  done: The design below is run with random assignment, and the result is filed whatever it shows.
+  size: L
+  start: The design below is complete. Any course with two adjacent topics that can be swapped will do.
+- issue: 532
+  group: experiments
+  title: 'Experiment: can a strong prerequisite make up for a weak one?'
+  why: It decides whether a learner must be strong in every prerequisite or can make up for a weak one.
+  done: Learners get unequal review of two prerequisites at random, and the later topic is tested.
+  size: L
+  start: The design below, and the brief on the site, "When every part must be passed".
+- issue: 533
+  group: experiments
+  title: 'Experiment: how forgetting slows down over weeks, with random retest delays'
+  pick: help
+  why: How forgetting slows down over weeks decides when to check again that mastery has held.
+  done: Retest delays from days to months are assigned at random, and the two forgetting curves are compared.
+  size: L
+  start: The design below. A platform that schedules its own reviews can run it by changing only the delay.
+- issue: 534
+  group: experiments
+  title: 'Experiment: does a weak prerequisite spoil the lesson, the answer or the practice?'
+  why: A weak prerequisite could spoil the lesson, the answer or the practice. Each calls for a different repair.
+  done: The state of one prerequisite is set at random before practice on the next topic, and the pattern of results is matched to one form.
+  size: L
+  start: The table of predictions below shows which measurement tells the forms apart.
+- issue: 376
+  group: experiments
+  title: 'Why does a learner''s old deficit not reach new content in the model?'
+  why: In the model a child who falls behind catches up on new content. Studies of children say they mostly do not.
+  done: A change to the model makes an old deficit reach new content at about the size seen in the studies, without breaking other targets.
+  size: L
+  start: Part one below needs only the simulator.
+- issue: 377
+  group: experiments
+  title: 'Does knowledge of untaught content grow on its own during the school term?'
+  why: The model lets skills grow a little without teaching. If they do not, it gives some designs too much credit.
+  done: A topic nobody has taught is checked at the start and end of a term, and the change is reported.
+  size: L
+  start: The short check described below can be added to any course that has a topic scheduled for later.
+- issue: 399
+  group: experiments
+  title: 'When a peer helps, does the helper''s goal decide whether they explain or give the answer?'
+  why: It decides whether peer help teaches or only passes on answers.
+  done: Helpers' goals and what they do when asked for help are recorded for the same children, and the correlation is reported.
+  size: L
+  start: The request below lists the fields. Existing recordings of peer tutoring may be enough.
+- issue: 427
+  group: experiments
+  title: 'Do learners stop after a right answer as well as after a wrong one?'
+  why: The model lets a learner give up only after an error, so it misreads why practice ends. A switch for the other case exists but has no size.
+  done: The share of practice sessions that end after a right answer is read from an open log, with stops forced by a bell or a limit set apart.
+  size: M
+  start: QUIT_SUCC in model/world.py is the switch. Any log with session times and answers will do.
+# --- data only its holder can share
+- issue: 526
+  group: data
+  title: 'Data request (Riiid): the scheduler''s logged prediction when it served each question'
+  why: Without the scheduler's own prediction, the effect of choosing a topic cannot be told from which questions were served.
+  done: Riiid shares the logged prediction, or says that it was not kept.
+  size: M
+  start: The fields are listed below. If you know someone at Riiid, pass this on.
+- issue: 527
+  group: data
+  title: 'Data request (ALEKS, ASSISTments and others): retests 7 days to 2 years after practice'
+  pick: help
+  why: Few logs return to a skill after months, so how long mastery lasts is mostly a guess.
+  done: Retests from 7 days to 2 years after practice are shared, or the counts for each delay.
+  size: M
+  start: The fields are listed below. Any platform with spaced retests can answer, not only the two named.
+- issue: 528
+  group: data
+  title: 'Data request (ASSISTments E-TRIALS): items assigned at random within a skill'
+  why: Items given at random remove the main doubt about forgetting curves read from logs.
+  done: An E-TRIALS dataset with randomly assigned items is named or shared.
+  size: M
+  start: The request below. If you have run an E-TRIALS study, yours may fit.
+- issue: 529
+  group: data
+  title: 'Data request (Eedi): human codes for which misconception each wrong option shows'
+  why: The open answers do not say which misconception each wrong option shows, so rules that guess it cannot be checked.
+  done: Human codes for at least 50 of the questions are shared.
+  size: M
+  start: The request below. A teacher could code 50 questions as a second route.
+- issue: 577
+  group: data
+  title: 'Data request (Schwerter et al. 2026): quiz answers by student and question'
+  why: It would show how much of a practice gain is left on problems further from what was practised.
+  done: The authors share answers by student and question, or a table of the same.
+  size: S
+  start: The request below. The authors' preprint says that the data will be made available.
+- issue: 578
+  group: data
+  title: 'Data request (ASSISTments): practice linked to later unit tests, on a larger scale'
+  pick: help
+  why: Practice with hints is what tutors see, and an unaided test is what mastery means. Few datasets hold both.
+  done: An export that links practice to later unit tests, larger than the public one, is shared.
+  size: M
+  start: The request below. A school or platform with its own unit tests could answer too.
+- issue: 579
+  group: data
+  title: 'Data request (Eedi, Riiid): what a learner saw after a wrong answer, with a later attempt'
+  why: Learning from a mistake cannot be measured unless the log says what the learner saw after it.
+  done: What was shown after a wrong answer is shared for learners who tried again a week or more later.
+  size: M
+  start: The fields are listed below.
+- issue: 580
+  group: data
+  title: 'Data request (Prowise Learn, University of Amsterdam): Math Garden practice with order or access set at random'
+  why: Order or access set by chance shows whether practice on one skill helps another.
+  done: The holders name or share a period in which order or access was random.
+  size: M
+  start: The request below.
+- issue: 581
+  group: data
+  title: 'Data request (Junyi Academy): whether the learner or the platform picked each exercise'
+  why: Learners who choose an exercise differ from those who are given it. The public log does not say when its label was written.
+  done: Junyi answers one question about when the label is written.
+  size: S
+  start: The short question at the end of the request comes first.
+- issue: 582
+  group: data
+  title: 'Data request (Zhang & Ma 2024): a licence for the open files, and when each unit of work was done'
+  why: Without a licence and times the open files cannot be used to test why learners put work off.
+  done: The authors add a licence and the time of each unit of work.
+  size: S
+  start: The request below.
+- issue: 583
+  group: data
+  title: 'Data request (Moroni et al. 2015): how often parents help and how well, in one model'
+  why: It would show whether frequent help with homework harms, or only the wrong kind of help.
+  done: A table of correlations, or one model with both the amount and the kind of help, is shared.
+  size: S
+  start: The request below. A table is enough.
+- issue: 584
+  group: data
+  title: 'Data request (Scheitz et al. 2025): time stamps and answers by problem from the tablet practice'
+  why: Problem-level answers with times would show how practice on tablets turns into lasting skill.
+  done: The authors share time stamps and answers by problem.
+  size: S
+  start: The request below.
+- issue: 627
+  group: data
+  title: 'Data request (Dutch Progress Test of Medicine and others): how course knowledge fades over several delays'
+  why: New questions at several delays are the cleanest test of how long a course's knowledge lasts.
+  done: Scores by delay on questions new to the student are shared, or a table of them.
+  size: M
+  start: The request below. Any university or school system with repeated tests can answer.
+- issue: 667
+  group: data
+  title: 'Data request (Michou et al. 2021): how much of one week''s felt support from a teacher carries to the next'
+  why: It sets how quickly a change in a teacher's support fades, which no study read so far measures week by week.
+  done: The authors share a table of week-to-week correlations.
+  size: S
+  start: The request below. No student data are needed.
+# --- the simulator's code and its checks
+- issue: 665
+  group: code
+  title: 'Make forgetting over a gap the same however the days are counted'
+  pick: first
+  why: The same absence gives two different levels of skill, depending on how the days are counted. Delayed mastery checks read that level.
+  done: One call over a gap and many calls over its days give the same skill, and a test holds it there.
+  size: S
+  start: The script below shows the difference. decay_to in model/world.py is the function to change.
+- issue: 371
+  group: code
+  title: 'Speed up the simulator''s hot loops without changing what they compute'
+  why: Running costs limit how many learners and designs a study can try.
+  done: A full run is measurably faster and every statistic is the same to the last byte.
+  size: M
+  start: Profile one run. world.limit and world.attempt take the largest shares.
+- issue: 372
+  group: code
+  title: 'Let one simulated world serve every readout'
+  why: Each readout builds its own world, so a study pays for the same learners several times.
+  done: One world serves every readout, and statistics read before the summer break do not change.
+  size: L
+  start: patterns.main and explore_selfconcept.main in model/.
+- issue: 375
+  group: code
+  title: 'Write the readout for SS5_residual_dll_excess'
+  why: A target that no code computes cannot test the model.
+  done: SS5_residual_dll_excess is computed from a run, unchanged by an unrelated edit and moved by a planted one. The other target named here now has its code.
+  size: M
+  start: model/near_transfer.py and checks/test_near_transfer.py, which did this for the other target.
+- issue: 490
+  group: code
+  title: 'Run the maintainer-only checks before each release'
+  why: Some checks need a file that only maintainers hold, so automatic checks skip them.
+  done: A maintainer runs the listed checks before each release and records that they passed.
+  size: S
+  start: For maintainers only.
+- issue: 654
+  group: code
+  title: 'Use role names in the target registries'' decision notes'
+  why: The target files credit decisions in an older style than every other registry, which confuses a reader looking for who decided.
+  done: Text fields name the role and the date, and no band, value or key changes.
+  size: S
+  start: The scope below, at the next minor version.

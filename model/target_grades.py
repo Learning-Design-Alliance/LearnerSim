@@ -55,7 +55,7 @@ NULL_VALUE = _SB.restore("model/target_grades.py:NULL_VALUE", {
               # N1_low claims the committed minority FAILS to overturn the convention: the null it rules out is the
               # source's 50% success line (Centola et al. 2018), not 0 (claim type from the blind re-derivation, 9 Nov)
               "N1_low": 0.5})
-EDGE_EPS = 1e-6  # a one-sided band whose edge sits at the null (TK_trap's [sealed]) admits it: a null passes half the time
+EDGE_EPS = 1e-6  # a one-sided band whose edge sits at the null admits it: a null passes half the time
 HAZE = ("NOINT", "CI0", "N", "ID", "AGE", "FORK", "QUAL", "NULL")
 
 

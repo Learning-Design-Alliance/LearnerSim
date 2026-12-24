@@ -234,8 +234,8 @@ def build() -> str:
         f"\"{NR}\". Line numbers inside an equation are those of the code revision the equation was written "
         "against; the Code row gives the lines its anchors resolve to in the `model/world.py` above. Paths in a "
         "process model's entry are relative to the repository root, except those beginning `out/`, `traces/` or `reviews/`, "
-        "which are relative to `model/`. Read levels are printed as the registry records them (FULL, ABSTRACT, "
-        "SECONDARY or NONE, given per source where a term has several).",
+        "which are relative to `model/`. Read levels are printed as the registry records them (FULL, PARTIAL, "
+        "ABSTRACT, SECONDARY or NONE, given per source where a term has several).",
         "",
         "| Process model | Status | Validation rung |",
         "| --- | --- | --- |",

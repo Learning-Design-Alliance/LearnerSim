@@ -47,6 +47,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -62,6 +63,7 @@ OUT = HERE / "out"
 sys.path.insert(0, str(MODEL))
 sys.path.insert(0, str(HERE))
 import compile as C  # noqa: E402
+import start_worlds as SW  # noqa: E402
 import workarounds as WA  # noqa: E402
 
 SPENT_SEEDS = set(range(0, 32)) - {12}  # a working note not in this repository: 0-31 spent; 12 avoided (patterns.py es1_answers fault at small N)
@@ -130,9 +132,7 @@ def group_masks(W, w, subset: str) -> dict:
 def run_component(plan, world_name, seed, levers) -> dict:
     W = install(world_name, plan["run"]["n_learners"], levers, plan.get("product_safe", False), seed)
     ws = levers["worlds"][world_name]
-    w = W.build(seed)
-    while w.day < plan["start"]["day"]:
-        W.school_day(w)
+    w = SW.start_world(W, seed, plan["start"]["day"])  # simulated, or read back where EVALUATOR_WORLDS names a folder
     targets = [W.comp(W.MATHS, q) for q in plan["start"]["targets"]]
     ps = plan["population_settings"]
     f_above = (ws.get("population") or {}).get("above_factor", ps["above_factor"])
@@ -421,6 +421,15 @@ def job(spec_path, world_name, seed):
 # ------------------------------------------------------------------------------------------------ run all
 
 def run_all(specs, workers=2):
+    """Every job not yet run. Jobs that start from the same classroom share it (start_worlds.py), in EVALUATOR_WORLDS or
+    in a temporary folder."""
+    if os.environ.get(SW.ENV):
+        return _run_all(specs, workers)
+    with tempfile.TemporaryDirectory(prefix="evaluator-worlds-") as d:
+        return _run_all(specs, workers, dict(os.environ, **{SW.ENV: d}))
+
+
+def _run_all(specs, workers, env=None):
     todo = []
     for sp in specs:
         plan = C.compile_design(C.load_spec(sp))
@@ -437,7 +446,7 @@ def run_all(specs, workers=2):
             sp, wn, s = todo.pop(0)
             log = open(RUNS / "logs" / f"{Path(sp).stem}-{wn}-seed{s}.txt", "w")
             live.append((subprocess.Popen(["nice", "-n", "15", sys.executable, str(HERE / "evaluate.py"), "job", str(sp), wn,
-                                           str(s)], cwd=HERE, stdout=log, stderr=subprocess.STDOUT), sp, wn, s))
+                                           str(s)], cwd=HERE, env=env, stdout=log, stderr=subprocess.STDOUT), sp, wn, s))
         time.sleep(0.5)
         for p, sp, wn, s in list(live):
             if p.poll() is not None:
