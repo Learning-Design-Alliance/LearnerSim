@@ -1,7 +1,11 @@
-"""Memory for one question, worked by hand: how it fades, what a review does to it, and what it adds to an answer.
+"""Memory for one skill question, worked by hand: how it fades, what a review does to it, and what it adds to an answer.
 
 world.retrievability, world.update_stability and the line of world.attempt that adds item memory to the answer's logit. A learner
 holds, for each question, a stability S in days and two stamps: when they last saw it and when they last reviewed it.
+
+What is claimed is the skill-question path: attempt and restudy. Facts follow other rules as shipped (FACT_FIX, FACT_FIX_GROWTH and
+FACT_FIX_SHOWN are 1: fact_update_stability and fact_recall_p). They share only recall and the same-day rules with this path, and have
+their own hand cases in checks/test_fact_memory_rule.py.
 
 THE RULE  recall      R = (1 + F t / S)^-C, t the days since the last review; 0 with no stability
           success     S -> S g,  g = 1 + G S^-E (e^(H (1 - p)) - 1), p the chance of a right answer;  S0 on a question with no stability
@@ -17,14 +21,15 @@ SAMEDAY   the same-day rule for a success and a failure, and that a study neithe
 ANSWER    in attempt, the logit less the logit of the same draw with no item memory, at planted lags, for a skill question and a composite.
           Other learners' and other questions' memories are planted differently, so reading the wrong one shows.
 WEEKEND   a question answered on Friday noon and met on Monday noon has a lag of three days, not one.
-WRITES    what attempt writes: an effortful answer is a review, a gamed one only a sighting; a failure halves S with the answer shown
-          (R18_FB off, the default), and with R18_FB on it leaves at least FB_S S0. restudy(item_memory=True) is a study.
-TESTS     a test (test_score) and a probe (answer_short, answer_kind) read no item memory: planting it moves no logit at all.
+WRITES    what attempt writes, with who games the question, who is handed the answer and the chance p = .7 all planted: an answer
+          tried for is a review at that p; a gamed or copied one, right or wrong, only a sighting. A failure halves S though the answer
+          is shown (R18_FB off, the default); with R18_FB on it leaves at least FB_S S0. restudy(item_memory=True) is a study at p 0.
+UNREAD    a test (test_score) and a probe (answer_short, answer_kind) read no item memory: planting it moves no logit at all.
 OFF       MEM_FAST 0 and MEM_DUR 0 (clean_switches no_item_memory): no answer in attempt reads the memory, at any lag, though S is
           still kept. A run of school days then equals, byte for byte, one of the code with the memory line taken out.
 FAULTS    each fault planted in a copy of world.py is caught by the check named beside it; a copy with none passes them all.
 
-Not covered: the fact engine's own rules (fact_update_stability, fact_recall_p, whose fast term has the sleep form), the clock's
+Not covered here: the fact engine's own rules (above), the clock's
 sleep forms, the mnemonic and short traces (off), and which day an answer reads after a jump made by decay_to: no case here jumps, and
 the calendar day is always school day w.day's. Whether the same-day failure rule should also keep the FB_S S0 floor is open and no case
 tests it. The rules are checked as code; that people's memory follows them is not.
@@ -78,14 +83,14 @@ def recall(M):
     near(M.retrievability(np.array([2., 12.]), np.array([12., 2.])), [1 / 16, 144 / 169])  # 4^-2 and (13/12)^-2
 
 
-def review(M, S, success, p=0.0, graded=-99, cal=30, **kw):
-    """update_stability on the second of two questions of the first of two learners; the new S. graded: the day of its last grade."""
+def review(M, S, success, p=0.0, graded=-99, cal=30, rule="update_stability", **kw):
+    """update_stability (or the fact engine's rule) on the second of two questions of the first of two learners; the new S. graded: the day of its last grade."""
     w = M.World.__new__(M.World)
     w.stab = np.array([[77., S], [77., 77.]])
     w.rev_day, w.wd_rev = np.full((2, 2), 3), np.full((2, 2), 3.)
     w.wd_t, w.r401_grev = np.array([NOON, 0.]), np.full((2, 2), graded)
     one = np.array([0]), np.array([1])
-    M.update_stability(w, *one, None if success is None else np.array([success]), np.array([p]), cal, study=success is None, **kw)
+    getattr(M, rule)(w, *one, None if success is None else np.array([success]), np.array([p]), cal, study=success is None, **kw)
     rest = np.array([[True, False], [True, True]])
     assert (w.stab[rest] == 77).all() and (w.wd_rev[rest] == 3).all() and (w.rev_day[rest] == 3).all(), "another memory moved"
     assert w.rev_day[0, 1] == cal and w.wd_rev[0, 1] == cal + .5, "the review's stamp"
@@ -101,6 +106,7 @@ def rules(M):
     for S, success, p, kw, want in [
             (1., True, P2, {}, 10.),                             # 1 + 9 x 1 x (2 - 1)
             (S_HALF, True, P2, {}, S_HALF * 5.5),                # 1 + 9 x 1/2 x (2 - 1)
+            (1 / S_HALF, True, P2, {}, 19 / S_HALF),             # under a day S^-.17 is over 1, here 2: 1 + 9 x 2 x (2 - 1)
             (1., True, .5, {}, 5.426422278771433),               # 1 + 9 (e^.4 - 1), e^.4 = 1.4918246976412703
             (S_HALF, True, .5, {}, 189.54133896496704),          # S (1 + 4.5 (e^.4 - 1))
             (1., True, 1., {}, 1.), (40., True, 1., {}, 40.),    # a certain answer teaches nothing
@@ -224,37 +230,45 @@ def answer_second(M):
 
 
 def fixed(M, item):
-    """attempt meets this question whatever is drawn (the draw is still made)."""
+    """attempt meets this question whatever is drawn (the draw is still made). Returns the function replaced."""
     real = M.short_item
     M.short_item = lambda *a, **k: real(*a, **k) * 0 + item
     return real
 
 
-def practise(M, w):
-    """One ordinary attempt by everyone; the learners whose answer was a review, and which of those were right."""
-    kept, real, ks_e = [], M.update_stability, asked(M, "skill")
+GAMED, COPIED = IDX % 3 == 0, IDX % 6 == 1  # planted: effort far below the guessing line; the answer handed over
 
-    def f(w_, idx, item, success, *a, **k):
-        kept.append(idx.copy())
-        return real(w_, idx, item, success, *a, **k)
-    M.update_stability = f
+
+def practise(M, w, item, **kw):
+    """One attempt by everyone at this multiple-choice question; who was right. A third game it (effort -5; they are right one time in
+    four), a sixth are given the answer, the rest try. The logit's chance is planted at .6, with the question noticed, no known state
+    and no familiarity, so that a learner who tries is right with chance .25 + .75 x .6 = .7."""
+    ks, e = asked(M, "skill")
+    w.span[:], w.fam[:] = 100., 0.
+    old = {k: getattr(M, k) for k in ("USE_KNOWN", "logistic_resp", "short_item")}
+    M.USE_KNOWN, M.logistic_resp = 0, lambda eta: np.full(np.shape(eta), .6)
+    fixed(M, item)
     try:
-        y = np.asarray(M.attempt(w, IDX, M.MATHS, *ks_e, log=False), bool)
+        y = M.attempt(w, IDX, M.MATHS, ks, e, log=False, help_ok=False, fmt="mc", cued=np.ones(N, bool), tau=np.where(GAMED, -5., 0.),
+                      support=np.where(COPIED, M.ANSWER_AI, M.NONE), **kw)
     finally:
-        M.update_stability = real
-    who = np.isin(IDX, kept[0])
-    right, wrong = who & y, who & ~y
-    assert right.sum() > 5 and wrong.sum() > 5 and (~right & ~wrong).any(), "the case needs right, wrong and gamed answers"
-    return right, wrong
+        for k, v in old.items():
+            setattr(M, k, v)
+    y = np.asarray(y, bool)
+    for who in (GAMED, ~GAMED & ~COPIED):
+        assert (who & y).sum() > 1 and (who & ~y).sum() > 1, "the case needs right and wrong answers, gamed and not"
+    assert (COPIED & y).any()
+    return y
 
 
 def weekend(M):
     put(M)
     w = world(M, day=4)
     item = int(w.practice_items[M.comp(M.MATHS, 0), 0])
-    real = fixed(M, item)
+    real = M.short_item
+    right = practise(M, w, item) & ~GAMED & ~COPIED
     try:
-        right, _ = practise(M, w)
+        fixed(M, item)
         w.day, w.wd_t[:] = 5, NOON
         got = ask(M, w, "skill")[0][0]
         forget(w)
@@ -267,28 +281,31 @@ def weekend(M):
 def writes(M):
     put(M)
     base = world(M)
-    item = int(base.practice_items[M.comp(M.MATHS, 0), 0])
-    real = fixed(M, item)
-    try:
-        for const, S, failed in [({}, 8., 4.), ({}, .5, .25), (dict(R18_FB=True), 8., 4.), (dict(R18_FB=True), .5, 1.)]:
-            put(M, **const)
-            w = copy.deepcopy(base)
-            w.stab[:, item], w.wd_rev[:, item], w.wd_seen[:, item] = S, 2., 2.
-            right, wrong = practise(M, w)
-            got = w.stab[:, item]
-            assert (got[wrong] == failed).all() and (got[right] > S).all() and (got[~right & ~wrong] == S).all(), (const, S)
-            assert (w.wd_rev[:, item] == np.where(right | wrong, 7.5, 2.)).all() and (w.wd_seen[:, item] == 7.5).all()
-            assert not np.delete(w.stab, item, 1).any(), "another question's memory was written"
-    finally:
-        M.short_item = real
+    items = base.practice_items[M.comp(M.MATHS, 0)]
+    item = int(items[~base.item_trap[items]][0])
+    shown = dict(R18_FB=True)
+    # p .7, so g = 1 + 9 S^-.17 (e^.24 - 1), e^.24 = 1.2712491503214047
+    for const, kw, S, won, failed in [({}, {}, 1., 3.4412423528926423, .5), ({}, {}, 8., 21.714361251818571, 4.),
+                                      ({}, {}, .5, 1.8732702111517699, .25), (shown, {}, 8., 21.714361251818571, 4.),
+                                      (shown, {}, .5, 1.8732702111517699, 1.), (shown, dict(feedback="none"), .5, 1.8732702111517699, .25)]:
+        put(M, **const)
+        w = copy.deepcopy(base)
+        w.stab[:, item], w.wd_rev[:, item], w.wd_seen[:, item] = S, 2., 2.
+        y, reviewed = practise(M, w, item, **kw), ~GAMED & ~COPIED
+        near(w.stab[:, item], np.where(reviewed, np.where(y, won, failed), S), 1e-6)  # S is single precision
+        assert (w.wd_rev[:, item] == np.where(reviewed, 7.5, 2.)).all() and (w.wd_seen[:, item] == 7.5).all()
+        assert not np.delete(w.stab, item, 1).any(), "another question's memory was written"
     put(M)
-    w = copy.deepcopy(base)
-    got = M.restudy(w, IDX, M.comp(M.MATHS, 0), item_memory=True)
-    assert (w.stab[IDX, got] == np.float32(.2)).all() and (w.wd_seen[IDX, got] == 7.5).all() and (w.wd_rev[IDX, got] == 7.5).all()
-    assert (w.stab > 0).sum() == N
+    for S, want in [(0., .2), (1., 3.205973671286442)]:  # a study at p 0: .2 S0, and 1 + 1.8 (e^.8 - 1)
+        w = copy.deepcopy(base)
+        w.stab[:] = S
+        got = M.restudy(w, IDX, M.comp(M.MATHS, 0), item_memory=True)
+        near(w.stab[IDX, got], want, 1e-6)
+        assert (w.wd_seen[IDX, got] == 7.5).all() and (w.wd_rev[IDX, got] == 7.5).all()
+        assert (w.stab != np.float32(S)).sum() == N
 
 
-def tests(M):
+def unread(M):
     put(M)
     w = world(M)
     item = int(w.practice_items[M.comp(M.MATHS, 0), 0])
@@ -318,6 +335,7 @@ READ_R = "    R = retrievability(w.stab[idx, item], item_age(w, idx, item, cal))
 READ_LAG = "    lag = item_lag(w, idx, item, cal)  # row 401: off, cal - w.last_seen[idx, item]\n"
 DAY = "    cal = today(w)\n" if hasattr(W, "today") else "    cal = calendar(w.day)\n"  # attempt's calendar day, under either name
 END = "    update_stability(w, idx[keep], item[keep], y[keep], p[keep], cal, feedback=bool(R18_FB) and shown)\n"
+KEEP = "        keep = ~guess & retr\n"
 FAILED = "        new = np.where(success, np.where(S > 0, S * grow, S0), S * FAIL_FRAC)\n"
 FLOOR = "            new = np.where(success, new, np.maximum(new, FB_S * S0))\n"
 
@@ -365,14 +383,22 @@ FAULTS = {
     "answer: memory left out of the logit": (answer, ("- drop + mem + w.idio[idx, item]", "- drop + w.idio[idx, item]")),
     "answer: memory taken off": (answer, ("- drop + mem + w.idio[idx, item]", "- drop - mem + w.idio[idx, item]")),
     "school days for calendar days": (weekend, swap(DAY + READ_LAG, DAY, "    cal = w.day\n")),
-    "a gamed answer is a review": (writes, ("        keep = ~guess & retr\n", "        keep = np.ones(n, bool)\n")),
+    "a gamed answer is a review": (writes, (KEEP, "        keep = np.ones(n, bool)\n")),
     "R18_FB is not read": (writes, swap(END, "bool(R18_FB) and shown", "False")),
     "the answer always counts as shown": (writes, swap(END, "bool(R18_FB) and shown", "shown")),
+    "R18_FB ignores the feedback type": (writes, swap(END, " and shown", "")),
+    "attempt passes p 0": (writes, swap(END, "p[keep]", "0 * p[keep]")),
+    "attempt passes 1 - p": (writes, swap(END, "p[keep]", "1 - p[keep]")),
+    "a copied answer is a review": (writes, (KEEP, "        keep = ~guess\n")),
+    "a gamed right answer is a review": (writes, (KEEP, "        keep = ~guess & retr | guess & y\n")),
+    "a gamed wrong answer halves S": (writes, (KEEP, "        keep = ~guess & retr | guess & ~y\n")),
+    "restudy passes p 1": (writes, ("None, np.zeros(len(idx)), cal, study=True)", "None, np.ones(len(idx)), cal, study=True)")),
+    "growth reads S under a day as a day": (rules, swap(GROW, "np.maximum(S, 1e-6)", "np.maximum(S, 1.0)")),
     "right and wrong change places": (writes, swap(END, "y[keep]", "~y[keep]")),
-    "a test reads item memory": (tests, ("    eta = core + ZETA * tau + noise\n", "    eta = core + ZETA * tau + noise + MEM_DUR * w.stab.max(1)[:, None]\n")),
+    "a test reads item memory": (unread, ("    eta = core + ZETA * tau + noise\n", "    eta = core + ZETA * tau + noise + MEM_DUR * w.stab.max(1)[:, None]\n")),
     "whole-day age reads the last sighting": (whole_days, ("        return cal - w.rev_day[idx, item]\n", "        return cal - w.last_seen[idx, item]\n")),
 }
-CHECKS = (recall, rules, sameday, answer, answer_second, weekend, writes, tests, whole_days)
+CHECKS = (recall, rules, sameday, answer, answer_second, weekend, writes, unread, whole_days)
 
 
 def state(w):
