@@ -3443,6 +3443,7 @@ constants:
     owner: memory-forgetting
     reason: 'row 30 candidates (off): the decay floor''s base and restudy''s labile, fading gain; parameters of forgetting'
     read_in:
+    - _check_memory_config
     - attempt
     - decay_to
     - restudy
