@@ -11,9 +11,12 @@ PICK      4 options: 1/3 at 0, 1/2 at a quarter, 3/4 at five eighths, 1 at the l
 IN_PRACTICE  the same numbers in an attempt, for learners who cannot do the item and miss it.
 SINGLE    the same in answer_kind, and with the options of a given instrument.
 NO_PICK   no such pick on a right answer, a constructed answer, an item no misconception has an option for, or a rapid guess. An answer the
-          learner's own misconception gave is logged apart from these (miserr_elim).
+          learner's own misconception gave is logged apart from these (miserr_elim), and in answer_kind stands over a right answer too.
 OFF       USE_ELIM 0 (the no_elimination arm): only the learner's own misconception lands there.
 FAULTS    each planted fault fails at least one of the above; an unchanged copy passes them all.
+
+Two settings are not the release's. USE_KNOWN is 0: at 1 a learner at the limit nearly always answers right, and too few would be wrong.
+PSTATE is 0: at 1 a single answer's uniform comes from its own stream, which cannot be planted. Neither is read in the draw checked here.
 
 Not covered: fragmentary attempts (FRAG) and which of several misconceptions (MISVAR), which model/checks.py has; a wrong answer handed over
 by someone else, which today is drawn like the learner's own; and whether pupils' wrong answers follow the rule.
@@ -111,6 +114,10 @@ def no_pick(M):
     w.readout_u[:] = 0.0
     w.prim[:, w.prim_of[k]] = 1.0
     assert practice(M, w, k) == ([False] * 2, [True] * 2, [False] * 2)
+    w, k = world(M, .5, [.1, .9])  # the same in answer_kind: one who would be right, and one the pick would pass by
+    w.readout_u[:], w.sc[:, k], w.item_mc[:] = 0.0, 0.0, True
+    w.prim[:, w.prim_of[k]] = 1.0
+    assert M.answer_kind(w, np.arange(2), k // 8, k * M.ITEMS_PER_COMP)[0].tolist() == [1, 1]
     w, k = world(M, .5, u, trap=False)
     w.item_mc[:] = True
     assert M.answer_kind(w, np.arange(2), k // 8, k * M.ITEMS_PER_COMP)[0].tolist() == [2, 2]
@@ -168,6 +175,8 @@ FAULTS = {
         "items without the misconception's option too": [("w.item_trap[item] and mc and USE_ELIM", "mc and USE_ELIM")],
         "USE_ELIM not read": [("w.item_trap[item] and mc and USE_ELIM", "w.item_trap[item] and mc")],
         "right answers too": [("fired |= ~right & (", "fired |= (")],
+        "the learner's own misconception lost": [("fired |= ~right & (", "fired = ~right & (")],
+        "a right answer stands over the misconception": [("np.where(fired, 1, np.where(right, 0, 2))", "np.where(right, 0, np.where(fired, 1, 2))")],
         "the instrument's lures not passed": [("dict(opt, lures=inst.lures)", "opt")],
         "the instrument's options not passed": [("dict(opt, lures=inst.lures)", "dict(lures=inst.lures)")]},
 }
