@@ -76,6 +76,7 @@ folder is a README that says what is asked, why, and what we would compute.
 | [`homework-help`](homework-help/README.md) | Is it the amount or the kind of parental homework help that goes with lower achievement? | Moroni et al. (2015) |
 | [`self-explanation-logs`](self-explanation-logs/README.md) | Does explaining a step add anything beyond the time and effort it takes? | Scheitz et al. (2025) |
 | [`course-forgetting`](course-forgetting/README.md) | How fast does course knowledge fade over several delays, on questions new to the student, and what protects it? | The schools of the Dutch Progress Test of Medicine; others that re-test course content |
+| [`weekly-support`](weekly-support/README.md) | How much of one week's felt support from a teacher carries to the next week? | Michou et al. (2021) |
 
 ### How the data would be used and protected
 
