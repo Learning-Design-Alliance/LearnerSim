@@ -72,88 +72,41 @@ groups:
   - kind:target
   - kind:target-estimand
   - kind:target-age
-  title: Import the estimands and age matches established for 226 target-ladder entries
-  note: Each of these targets has had its estimand fields and its age match established from its source, recorded outside
-    the registry so far. Import them into the target registry (a band review where a band would move), and these entries leave
-    the list.
+  title: State the estimand fields still open for 25 targets
+  note: Each target here has at least one field that says what its source measured and is still empty. Fill it from the cited paper,
+    with its page, or record that the paper does not report it. The fields established earlier are in the registry, and a field
+    recorded as not reported in a source read in full is no longer listed.
   members:
-  - target-estimand/AT1_d
-  - target-estimand/AT3_beta
-  - target-estimand/AT3_quit
-  - target-estimand/AT5_d
   - target-estimand/B1_test
-  - target-estimand/BF2_ratio
   - target-estimand/C4_top
-  - target-estimand/DV1_r_maths_verbal
-  - target-estimand/G1R_map
-  - target-estimand/G1R_pap
-  - target-estimand/G1R_pav
-  - target-estimand/G1_map
-  - target-estimand/G1_pap
-  - target-estimand/G1_pav
   - target-estimand/G3_pap
-  - target-estimand/H1_bottom
-  - target-estimand/H1_bottom_1101b
-  - target-estimand/H1_top
-  - target-estimand/H1_top_1101b
-  - target-estimand/IL1_d1
   - target-estimand/KPbT_strong
   - target-estimand/KPbT_weak_e
   - target-estimand/KPbT_weak_n
   - target-estimand/KPb_weak_n
-  - target-estimand/LA_diff
-  - target-estimand/LA_r
-  - target-estimand/LB_ratio
-  - target-estimand/LB_ratio_k
   - target-estimand/LE_d
   - target-estimand/LF_rt
-  - target-estimand/M1_asymmetry
   - target-estimand/M1_neither_gain
-  - target-estimand/M1_switch_rw
-  - target-estimand/M3_pairs
-  - target-estimand/M3_right_hub
-  - target-estimand/M3_wrong_hub
-  - target-estimand/M4_density
   - target-estimand/M4_downhill
   - target-estimand/M4_reciprocity
-  - target-estimand/N1_high
-  - target-estimand/N1_low
-  - target-estimand/N2_overall
   - target-estimand/NWc_gap_sd
   - target-estimand/P10_spurt
   - target-estimand/P10_var_ratio
-  - target-estimand/P2-SC
-  - target-estimand/P2_achievement
-  - target-estimand/P2_self_concept
-  - target-estimand/P3_d10
-  - target-estimand/P4_expert
-  - target-estimand/P4_novice
   - target-estimand/P5_rich_pt
-  - target-estimand/PH_intrusive
-  - target-estimand/PH_supportive
-  - target-estimand/PS1_spin
-  - target-estimand/PS2_quit
-  - target-estimand/PS2_share
-  - target-estimand/RF1_d
-  - target-estimand/SL1_err
   - target-estimand/SS1_session_carry_r
   - target-estimand/SS2_momentary_lag1_r
   - target-estimand/SS3_item_stability_r
   - target-estimand/SS5_residual_dll_excess
   - target-estimand/T1_dip_share
   - target-estimand/T1_pass_share
-  - target-estimand/TG_ratio
-  - target-estimand/TG_routine
   - target-estimand/TREP0_same_day_repeat_adv
   - target-estimand/TREP1_same_day_repeat_adv
-  - target-estimand/V8E_r_effort_pre
   - target-estimand/Z1_answer_test
-  - target-estimand/Z3_increase
 - id: group/unsourced-constants-no-fitting-target
   labels:
   - kind:source
   - kind:unsourced-constant
-  title: 78 unsourced constants move no fitting target (low priority)
+  title: 76 unsourced constants move no fitting target (low priority)
   note: A one-at-a-time screen moved each of these constants across a plausible range and no fitting target moved beyond the
     screen's threshold. A source for any of them is welcome but will not change the calibration, so they are one issue rather
     than one each. KN_K joined on 3 Dec 2026 (issue 140). Across 6 to 24 it moves the accuracy of a learner who
@@ -224,7 +177,6 @@ groups:
   - unsourced-constant/S_RESP
   - unsourced-constant/TEST_DIST
   - unsourced-constant/TEST_SD
-  - unsourced-constant/TR_COST
   - unsourced-constant/TV_W
   - unsourced-constant/US_RH
   - unsourced-constant/US_SD

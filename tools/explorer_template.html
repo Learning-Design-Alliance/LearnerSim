@@ -812,7 +812,8 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
     document.getElementById("tn").textContent = rows.length + " of " + D.targets.length + " targets";
     tbody.innerHTML = rows.map(function (t) {
       var id = "t-" + t.key.replace(/[^\w-]/g, "_");
-      var r = '<tr><td>' + (t.name ? '<span class="tname">' + esc(t.name) + '</span><br>' : '<span class="muted">no description in the registry</span><br>') +
+      var r = '<tr><td>' + (t.name ? '<span class="tname"' + (t.plain ? ' title="A plain description, written by an AI model from the registry entry"' : '') + '>' + esc(t.name) + '</span><br>' :
+        '<span class="muted">' + (t.v1 && t.v1.verdict === "withheld" ? "description withheld until its test" : "no description in the registry") + '</span><br>') +
         '<span class="tkey">' + esc(t.key) + '</span><br><span class="muted" style="font-size:.78rem">pattern ' + esc(t.pattern) +
         (t.provisional ? " &middot; provisional" : "") + '</span></td><td>' + esc(t.role) + '</td><td>' + bandGlyph(t) + '</td><td>' + v1chip(t.v1) + '</td>' +
         '<td style="min-width:220px;max-width:340px">' + esc(t.short || NR) + '<div class="row" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px">' + rlchip(t.read_level) +

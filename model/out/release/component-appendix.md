@@ -6,8 +6,8 @@ Inputs (SHA-256):
 
 - `model/mechanisms.yaml` 7b4f673a7a8bfbe241146daee5f78be622eef783d873b08cee95e9b441451d53
 - `model/code_anchors.yaml` 133cfcab6a506439b6bb87d35b00b342921a79b4bd48aea9d49d4a4bcbb2f503
-- `model/constants.yaml` 6eba8502f5a4507211b6c2571acf16276506a41b335ec0207dca994032a0161a
-- `model/world.py` 8121a2bd97827862655fd838036b46603a9be8330646f40cc97a78af06a0e84f
+- `model/constants.yaml` 357a9bcdf9ea9392d27a9e05d95c64bc25289692f262da67b545eaa0cc0982e5
+- `model/world.py` f6aa398df91df69f543d08d1e1fcfe1b6535a19e4409407b55f042014edbba62
 
 31 process models (what the code calls mechanisms), in registry order, each with its entry in full: the entry in the model's registry giving its equation, sources, rival explanations and how far it has been tested. A field the registry does not hold reads "not recorded". Line numbers inside an equation are those of the code revision the equation was written against; the Code row gives the lines its anchors resolve to in the `model/world.py` above. Paths in a process model's entry are relative to the repository root, except those beginning `out/`, `traces/` or `reviews/`, which are relative to `model/`. Read levels are printed as the registry records them (FULL, ABSTRACT, SECONDARY or NONE, given per source where a term has several).
 
@@ -52,7 +52,7 @@ Inputs (SHA-256):
 | Status | proposed |
 | Claim | withheld: names a held-out statistic (checks/sealed_keys.py) |
 | Equation | M = c (Omega Omega^T + M0) / rho, zero diagonal (world.py 819-830); L = k_tilde + M theta (802-803); intrinsic growth R_INTRINSIC theta (1 - theta/L) each school day (1824-1825); the factor (1 - theta/L) on every lesson and practice gain (1331, 1674, 1697); lesson prep L / mean L (1327); anchors read M (1347-1355). XFER (2521-2556) off. |
-| Code | model/world.py 1738-1749 (build); model/world.py 1681 (World); model/world.py 4062-4063 (school_day); model/world.py 2878 (lessons); model/world.py 3751-3752 (attempt); model/world.py 3809 (attempt); model/world.py 2869 (lessons); model/world.py 2996-3010 (anchor_strength); model/world.py 5133-5141 (xfer_matrix); model/world.py 5144 (&lt;module&gt;); model/world.py 5148-5150 (_xfer) |
+| Code | model/world.py 1743-1754 (build); model/world.py 1686 (World); model/world.py 4079-4080 (school_day); model/world.py 2895 (lessons); model/world.py 3768-3769 (attempt); model/world.py 3826 (attempt); model/world.py 2886 (lessons); model/world.py 3013-3027 (anchor_strength); model/world.py 5150-5158 (xfer_matrix); model/world.py 5161 (&lt;module&gt;); model/world.py 5165-5167 (_xfer) |
 | Constants | C_COUPLING = 0.8 (judgement; source read NONE); M0 = 0.08 (judgement; source read NONE); R_INTRINSIC = 0.002 (judgement; source read NONE); XFER = 0 (structural; source read NONE); XFER_TAU = 1.0 (judgement; source read NONE); APT_S = 0.0 (judgement; source read NONE) |
 | Source: product form L = K + M theta, logistic intrinsic growth | van der Maas et al. 2006, Psychological Review 113(4) (F1 1.1) (read: FULL) |
 | Source: additive cross-domain coupling sizes (rival form) | Kievit et al. 2017, 2019 (F1 1.2-1.3) (read: unspecified) |
@@ -115,7 +115,7 @@ Inputs (SHA-256):
 | Status | proposed |
 | Claim | Weekly self-concept follows class- and cohort-referenced standing in the domain and is lowered by better standing in far domains (dimensional comparison, I/E model), producing low cross-domain self-concept correlations despite correlated achievement (P2, DV1, DC rows, BF1/BF2). |
 | Equation | weekly_beliefs (world.py 1994-2036): zs = lambda z_class + (1 - lambda) z_cohort of the week's practice accuracy (2016-2021); beta += rho (s (own + sigma resid) - beta) - s [k_far (mean far - own) - k_near (near - own)] (2028-2031); near domain from FAMILY (391). |
-| Code | model/world.py 4265-4306 (weekly_beliefs); model/world.py 4286-4291 (weekly_beliefs); model/world.py 4298-4300 (weekly_beliefs); model/world.py 571 (&lt;module&gt;) |
+| Code | model/world.py 4282-4323 (weekly_beliefs); model/world.py 4303-4308 (weekly_beliefs); model/world.py 4315-4317 (weekly_beliefs); model/world.py 571 (&lt;module&gt;) |
 | Constants | RHO_SELF = 0.1 (judgement; source read NONE); KAPPA_SELF = 0.15 (judgement; source read NONE); KAPPA_NEAR = 0.05 (judgement; source read NONE); SC_V7W = 0 (structural; source read NONE); SC_LAMBDA = 0.45 (judgement; source read NONE); SC_A = 0.296 (judgement; source read FULL); SC_C = 0.062 (judgement; source read FULL); SC_SIGMA = 1.0 (judgement; source read NONE); SC_PHI = 0.4 (judgement; source read NONE); SC_SCALE = 1.0 (judgement; source read NONE); SC_RESID_TAU = 0.0 (judgement; source read NONE); SC_PSI = 0.0 (judgement; source read NONE); V8E2_LAM = 0.5 (fitted; source read NONE); V8E2_SIGMA = 2.0 (fitted; source read NONE); V8E2_TAU = 36.0 (fitted; source read NONE); V8E2_S = 0.57 (fitted; source read NONE); V8E2_A = 0.4 (fitted; source read NONE); V8E2_C = 0.0 (judgement; source read NONE); V8E2_PHI = 0.15 (fitted; source read NONE); V8E2_PSI = 0.0 (fitted; source read NONE); FAMILY = {MATHS: SCIENCE, SCIENCE: MATHS, VERBAL: HISTORY, HISTORY: VERBAL} (structural; source read NONE) |
 | Source: internal/external and dimensional comparison (far contrast, near assimilation) | Moller & Marsh 2013 (K14); Marsh, Kuyper et al. 2014; Guo et al. 2018 (K53) (read: unspecified) |
 | Source: class-referenced standing (BFLPE) | Marsh & Hau; Fang et al. 2018 (K14) (read: unspecified) |
@@ -164,7 +164,7 @@ Inputs (SHA-256):
 | Status | proposed |
 | Claim | One scalar per attempt (tau) carries effort and focus and drives accuracy, rapid guessing, response time and learning (world.effort; attempt; test sittings with stamina). |
 | Equation | tau = motive + .4 pi + class incentive + state + engagement + GOAL_SCALE goals + IDC identity x difficulty - helplessness + N(0, DAILY_SD) (effort(), world.py 2523-2534); state AR(1), carry-over .21 a school day (EFF_HALF .444 = ln .5 / ln .21, D0029; 3357-3358); engagement AR(1), half-life 8 weeks (3369-3370); rapid guess when tau &lt; -1.8 or sigmoid(RG0 + RG_K (.4 - judged)) (2900-2903); test effort with stamina (test_score()). |
-| Code | model/world.py 3144-3154 (effort); model/world.py 4060-4061 (school_day); model/world.py 4072-4073 (school_day); model/world.py 3538-3549 (attempt); model/world.py 4827-4844 (test_score) |
+| Code | model/world.py 3161-3171 (effort); model/world.py 4077-4078 (school_day); model/world.py 4089-4090 (school_day); model/world.py 3555-3566 (attempt); model/world.py 4844-4861 (test_score) |
 | Constants | ZETA = 0.4 (judgement; source read NONE); STATE_SD = 0.3 (judgement; source read NONE); DAILY_SD = 0.45 (judgement; source read NONE); EFF_HALF = 0.44414069820090835 (judgement; source read NONE); ENGAGE_SD = 0.3 (judgement; source read NONE); ENGAGE_HALF_LIFE = 8 (judgement; source read NONE); STAMINA = 0.2 (fitted; source read FULL); RG0 = -3.0 (judgement; source read NONE); RG_K = 4.0 (judgement; source read NONE); IDC = 0.4 (judgement; source read NONE); V8E4_AV = 0.45 (fitted; source read NONE); V8F_AV = 0.35 (fitted; source read NONE); V8F_BV = 0.0 (fitted; source read NONE); V8F_BI = 0.4 (fitted; source read NONE); V8E2_AV = 0.1 (judgement; source read NONE); V8E2_AS = 0.4 (fitted; source read NONE); TEST_SD = float(os.environ.get("TEST_SD", 0.8)) (judgement; source read NONE); DRIFT_SD = 0.4 (judgement; source read NONE); DRIFT_HALF = 120 (judgement; source read NONE) |
 | Source: value motive | Eccles expectancy-value (K25, K35) (read: unspecified) |
 | Source: conscientiousness | K38 (read: unspecified) |
@@ -229,7 +229,7 @@ Inputs (SHA-256):
 | Status | proposed |
 | Claim | Overload = unautomated elements + .3 x automated elements - capacity lowers accuracy and learning gain (exp(-GAMMA_L overload)); support, hints and chunks lower the count; this produces P4 (expertise reversal), split attention and overload patterns. |
 | Equation | elements(): per unautomated component 1 + E_INNER (1 - theta/L) (world.py 1425-1452); item_ext added unless chunked (1489); overload = max(0, unautomated (-2 if assisted) + .3 automated - capacity) (1507); response -GAMMA_R overload (1508); gain x exp(-GAMMA_L overload) (1666); capacity 3 + .8 b + growth with age (805-806). |
-| Code | model/world.py 3462-3463 (attempt); model/world.py 3189-3222 (elements); model/world.py 3407 (attempt); model/world.py 3456-3459 (attempt); model/world.py 3729-3730 (attempt); model/world.py 1686 (World) |
+| Code | model/world.py 3479-3480 (attempt); model/world.py 3206-3239 (elements); model/world.py 3424 (attempt); model/world.py 3473-3476 (attempt); model/world.py 3746-3747 (attempt); model/world.py 1691 (World) |
 | Constants | GAMMA_L = 0.6 (judgement; source read NONE); GAMMA_R = 0.7 (judgement; source read NONE); E_INNER = 3.0 (judgement; source read NONE); AUTOMATED = 0.75 (judgement; source read NONE); ROLE_AUTO_LOAD = 1.0 (structural; source read NONE); SUPPORT = 0.8 (judgement; source read NONE); EXT_PROBS = [0.6, 0.3, 0.1] (judgement; source read NONE); EXT_ALL_ROUTES = 0 (structural; source read NONE); HINT_REMOVES = 2 (structural; source read NONE) |
 | Source: element interactivity, intrinsic and extraneous load | Sweller, Ayres & Kalyuga 2011 (J3) (read: unspecified) |
 | Source: elements inside a component | a separate study (model, not a source) (read: NONE) |
@@ -268,7 +268,7 @@ Inputs (SHA-256):
 | Status | proposed |
 | Claim | A component's learned gain is forgotten while unused down to a floor that is a share f of the GAIN, with f set by the number and spacing of sessions (and separately for recall and recognition); the effective half-life under non-use matches the source's definition; a failure followed by the answer does not shorten the trace. Meant to produce: the Bahrick spacing-by-sessions retention table (probe), Tatel & Ackerman's effective half-life (probe, off-population check), layer-3 retention of a year's unrehearsed gain (RF-4, .6-.8 at 1 year), maintenance by later use (RF-3), P13r and SU5 on the second-summer instrument; without the ability-linked durability factor SP_FAIL builds into P2. |
 | Equation | decay_to (world.py 1290-1311): gain above floor x (1 + t_prev/h) / (1 + t_now/h), floor max(theta0, FLOOR_FRAC peak), FLOOR_FRAC .5 (377); familiarity on FAM_HALF_X h (1307-1310); h reset at a lesson to KC_HALF exp(BETA_LAMBDA (A - ENC_MID)) (1339). |
-| Code | model/world.py 2719-2758 (decay_to); model/world.py 381 (&lt;module&gt;); model/world.py 2754-2757 (decay_to); model/world.py 2896 (lessons) |
+| Code | model/world.py 2724-2763 (decay_to); model/world.py 381 (&lt;module&gt;); model/world.py 2759-2762 (decay_to); model/world.py 2913 (lessons) |
 | Constants | KC_HALF = 195.0 (fitted; source read FULL); FLOOR_FRAC = 0.5 (judgement; source read NONE); FAM_HALF_X = 1.0 (judgement; source read FULL); ROLE_FLOOR_FAM = 1.0 (structural; source read NONE); BETA_LAMBDA = 1.0 (judgement; source read NONE) |
 | Source: hyperbolic loss while unused, half-life | Tatel & Ackerman 2025, Psych Bull (H2 3.2); its 6.5 months is when a linear meta-regression's mean loss reaches half the acquisition gain (abstract and Discussion), not a fitted half-life of a hyperbolic curve (full text read 27 Nov 2026) (read: ABSTRACT) |
 | Source: floor (permastore) | Bahrick & Phelps 1987; Bahrick et al. 1993 (K57 1.2-1.3) (read: FULL) |
@@ -309,7 +309,7 @@ Inputs (SHA-256):
 | Status | proposed |
 | Claim | One response per attempt from a half-conjunctive, half-compensatory combination of components, difficulty, a learner x item effect, overload and state; learning per attempt is a gain scaled by effort and overload, with a fixed share on failure. |
 | Equation | p_of (world.py 1506-1511): eta = A(level) - delta + mem + idio + ZETA tau + v8e4_es - GAMMA_R over + .5 assist; A = 1.6 log(theta/.6) (1358-1359); composite level .5 min + .5 mean (1446); q = notice x respond(logistic(eta), known); gain = G_PRACTICE rate sigmoid(1.5 + tau) exp(-GAMMA_L over) x retrieved (1662-1667), FAIL_LEARN on a failed single item (1665). |
-| Code | model/world.py 3456-3467 (attempt); model/world.py 3091 (ability); model/world.py 3212 (elements); model/world.py 3717-3730 (attempt); model/world.py 3720-3724 (attempt) |
+| Code | model/world.py 3473-3484 (attempt); model/world.py 3108 (ability); model/world.py 3229 (elements); model/world.py 3734-3747 (attempt); model/world.py 3737-3741 (attempt) |
 | Constants | G_PRACTICE = 0.0416837 (fitted; source read NONE); FAIL_LEARN = 0.5 (judgement; source read NONE); RE_C = 1.0 (judgement; source read NONE); ROLE_GAIN_FAIL = 1.0 (structural; source read NONE); RATE_B = 0.3 (judgement; source read NONE); RATE_V = 0.3 (judgement; source read NONE); RT_BASE = 4.0 (judgement; source read NONE); RT_PER_ELEM = 3.0 (judgement; source read NONE); RT_SPEED = 40.0 (judgement; source read NONE); RT_SD = 0.3 (judgement; source read NONE) |
 | Source: logistic response, a sum of learner, item and component terms on the logit | Additive Factor Model (sum of skill logits plus student theta) and Conjunctive Factor Model, Cen, Koedinger & Junker 2008, doi 10.1007/978-3-540-69132-7_111; PFA, Pavlik, Cen & Koedinger 2009, doi 10.3233/978-1-60750-028-5-531 (a literature note A8, A9) (read: FULL (author PDF; ERIC full text)) |
 | Source: .5 min + .5 mean blend of components | min (conjunctive) and sum (compensatory) are named common choices in Almond et al. 2001, AISTATS (FULL; a literature note 3.1); a mixed product-and-sum form with a per-item compensation parameter, Spray et al. 1990 (sirt documentation read, the ACT report not read; strand1 2.4); weakest-skill and average rules compared in KT (strand2). The blend's form is sourced; its weight .5, one fixed for every item, is a judgement (XES3G5M: 21.6% of triples conjunctive, a separate study) (read: FULL (Almond et al. 2001); SECONDARY (Spray et al. 1990, via sirt documentation)) |
@@ -355,7 +355,7 @@ Inputs (SHA-256):
 | Status | proposed |
 | Claim | Observed scores are the response passed through the instrument: item difficulty, a persistent learner x item term, occasion noise on tests and rich-task ratings, multiple-choice guessing and recognition. |
 | Equation | delta_item = component offset N(0,.3) + N(0,.6) per item (world.py 845-849); idio N(0, .35) per learner x item (850); response.observed: MC guessing and recognition P = .25 + .75 (q + (1 - q) FAM_REC f (1 - lure)) (response.py 44-56); test_score fresh items per sitting (2347-2400); rich_score rater error N(0, .3) (2488). Switch OBS_2PL (off): total delta SD = OBS_B_RATIO x OBS_ABILITY_SD (.61 x 1.28 = .78; component .3 kept, item term .72), per-item a = exp(N(0, .31)) (.25 constructed response) multiplying ability - delta (world.item_eta), four-option MC lower asymptote .18 (response.GUESS). |
-| Code | model/world.py 1733-1736 (build); model/world.py 1738 (build) |
+| Code | model/world.py 1738-1741 (build); model/world.py 1743 (build) |
 | Constants | IDIO_SD = 0.35 (judgement; source read NONE); RESP_PERSIST = 0 (structural; source read NONE); S_RESP = 0.3 (judgement; source read NONE); RESP_TAU = 3.0 (judgement; source read NONE); MC_SHARE = 0.6 (judgement; source read NONE); FIX_GUESS_FLOOR = 1 (structural; source read NONE); RESP_RECOG_SHORT = 1 (structural; source read NONE); RESP_RECOG_KIND = 1 (structural; source read NONE); INSTR_2C = 1 (structural; source read NONE); ITEMS_PER_COMP = 20 (structural; source read NONE); PSTATE = 1 (structural; source read NONE); COMPOSITE_CR = 1 (structural; source read NONE); OBS_2PL = 0 (structural; source read NONE); OBS_ABILITY_SD = 1.28 (structural; source read FULL); OBS_B_RATIO = 0.61 (sourced; source read FULL); OBS_COMP_SD = 0.3 (judgement; source read NONE); OBS_LOGA_SD = 0.31 (sourced; source read FULL); OBS_LOGA_SD_CR = 0.25 (sourced; source read FULL); OBS_C_MC = 0.18 (sourced; source read FULL) |
 | Source: MC guessing floor and recognition | K3 (dual-process recognition, MC vs CR); K51 (read: unspecified) |
 | Source: rater error | Hass, Rivera & Silvia 2018 (K54) (read: unspecified) |
@@ -443,7 +443,7 @@ Inputs (SHA-256):
 | Status | screened |
 | Claim | Maths task value (V8F) takes a direct, between-person achievement input whose weight rises with age (P), so that r(value, maths) sits at the age-9.5 centre (.21, V8E_r_value_pre), rises with age as the latent reliability-corrected correlation does in TIMSS 2019 (+.020 a year within class), and value at the end of year 2 correlates with the year-old pre-test about as strongly as value did at the time of that test (the Q of the design note section 1, which ach_to_value .09-.14 needs). Self-concept -&gt; value (beta_bar and the residual r) is unchanged. |
 | Equation | v8f_value (world.py 1037-1050): value/SIG0 = sqrt(HS) z(T) + c_S z(r) + c_P z(P - P_class) + c_A z(f_bach) + rest z(S); c_A from v8f_ca (1030-1034): constant, or P's clip(c_A95 [1 + kappa (age - 9.5)], 0, max). Off at world defaults (V8F 0); value_update 2080-2110 relaxes value toward beta on the base. |
-| Code | model/world.py 2306-2317 (v8f_value); model/world.py 2299-2302 (v8f_ca); model/world.py 4353-4381 (value_update); model/world.py 2342-2345 (v8f_value_update); model/world.py 4472-4474 (weekly_adolescence); model/world.py 4480-4481 (weekly_adolescence) |
+| Code | model/world.py 2311-2322 (v8f_value); model/world.py 2304-2307 (v8f_ca); model/world.py 4370-4398 (value_update); model/world.py 2347-2350 (v8f_value_update); model/world.py 4489-4491 (weekly_adolescence); model/world.py 4497-4498 (weekly_adolescence) |
 | Constants | V8F_CA = 0.3 (fitted; source read NONE); V8F_AF = 0 (structural; source read NONE); V8F_CA95 = 0.15 (fitted; source read NONE); V8F_CA_K = 0.152 (sourced; source read FULL); V8F_CA_MAX = 0.3 (judgement; source read FULL); V8F_HA = 36.0 (judgement; source read SECONDARY); V8F_R1_INIT = 0 (structural; source read NONE); V8F_SIG_NU = 0.036 (sourced; source read FULL); V8F_H = 42.0 (fitted; source read FULL); V8F_HS = 0.5 (fitted; source read NONE); V8F_WT = 0.76 (fitted; source read NONE); V8F_WC = 0.12 (fitted; source read NONE); V8F_CS = 0.2 (fitted; source read NONE); V8F_CP = 0.3 (fitted; source read NONE); V8F_PHI_S = 0.82 (fitted; source read NONE); RHO_VALUE = 0.05 (judgement; source read NONE) |
 | Source: achievement -&gt; value cross-lag | Garon-Carrier et al. 2016 (K25 1.2) (read: FULL) |
 | Source: age-rising weight | Withheld until the study it comes from is published; the setting stands as set. (read: FULL) |
@@ -487,7 +487,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | A new day's first retrieval of a component lengthens its half-life more the less was retained (v7h); a failed one shrinks it (SP_FAIL). |
 | Equation | h &lt;- min(HALF_MAX, h x (1 + SP_G2 (1 - R)) \| SP_FAIL), R = 1/(1 + gap/h) (world.py 1154-1171; constants 576) |
-| Code | model/world.py 2432-2448 (space); model/world.py 1079 (&lt;module&gt;) |
+| Code | model/world.py 2437-2453 (space); model/world.py 1079 (&lt;module&gt;) |
 | Constants | SP_G = 0.15 (judgement; source read NONE); SP_T = 10.0 (judgement; source read NONE); HALF_MAX = 2000.0 (judgement; source read NONE); SP_G2 = 2.0 (judgement; source read NONE); SP_FAIL = 0.85 (judgement; source read NONE); M1F = 0 (structural; source read NONE); EPS_F = 0.15 (judgement; source read SECONDARY); M1S = 0 (structural; source read NONE); MS_S = 0.17 (sourced; source read FULL); SPACE_RULE = v7h (structural; source read NONE) |
 | Source: retrieval-difficulty lengthening, gain rising as R at review falls (1 + SP_G2 (1 - R)) | FSRS stability-increase rule, SInc rises as R falls (Ye, Su & Cao 2022; Su et al. 2023; py-fsrs source and the FSRS algorithm wiki: a literature note 2.5, H2-forgetting-literature.md 5.9); SuperMemo SInc = SIncMax e^(-Gain R) (K11 2.5); Cepeda et al. 2008 ridgeline (H2 4.6); Pyc & Rawson 2009 (K7, K11) (read: FULL (FSRS wiki and py-fsrs source; Cepeda et al. 2008); ABSTRACT (Ye et al. 2022, Su et al. 2023)) |
 | Source: retrievability at review R = 1/(1 + gap/h) | power-family retrievability R(t, S) = (1 + F t/S)^-c (FSRS-4.5 c = .5, FSRS-6 c = .154; K11 2.5, H2 5.9); the world uses the exponent-1 (hyperbolic) member, Rubin & Wenzel 1996 and Wixted & Ebbesen 1991 (H2 1.2, 1.3) (read: FULL (FSRS); ABSTRACT (Rubin & Wenzel; Wixted & Ebbesen)) |
@@ -521,7 +521,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | Each item has a short boost (days) and an FSRS-form stability built by effortful success (v4, v7k); the durable store adds at most MEM_DUR logits. |
 | Equation | R = (1 + F t/S)^-C; S &lt;- S (1 + G_STAB S^-S_EXP (exp(R_EFF (1 - p)) - 1)) on success, S FAIL_FRAC on failure (world.py 673-675, 1461-1474) |
-| Code | model/world.py 1546 (retrievability); model/world.py 3297-3312 (update_stability); model/world.py 2198-2213 (r401_parts); model/world.py 2174-2192 (_r401_E) |
+| Code | model/world.py 1551 (retrievability); model/world.py 3314-3329 (update_stability); model/world.py 2203-2218 (r401_parts); model/world.py 2179-2197 (_r401_E) |
 | Constants | MEM_DUR = 0.3 (judgement; source read NONE); FSRS_C = 0.5 (sourced; source read FULL); FSRS_F = 19 / 81 (sourced; source read FULL); S0 = 1.0 (judgement; source read NONE); G_STAB = 9.0 (judgement; source read NONE); S_EXP = 0.17 (sourced; source read FULL); R_EFF = 0.8 (sourced; source read FULL); FAIL_FRAC = 0.5 (judgement; source read NONE); STUDY_FRAC = 0.2 (judgement; source read NONE); MEM_FAST = 1.2 (sourced; source read SECONDARY); MEM_FAST_DAYS = 1.2 (sourced; source read SECONDARY); FB_S = 1.0 (judgement; source read NONE); R401_SD = 3 (structural; source read NONE); R401_SD_W17 = 0.5425 (sourced; source read FULL); R401_SD_W18 = 0.0912 (sourced; source read FULL); R401_SD_W19 = 0.0658 (sourced; source read FULL) |
 | Source: FSRS stability and retrievability | FSRS (H2 5.9; K11) (read: unspecified) |
 | Source: fast trace | Withheld until the study it comes from is published; the setting stands as set. (read: unspecified) |
@@ -557,7 +557,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | A lesson's gain scales with coupled prior knowledge (prep) and is encoded with a chance rising with anchor strength; anchored knowledge forgets more slowly (v1, v5a). |
 | Equation | gain = G_LESSON rate prep (1 - theta/L), prep = L/mean L; encoded with p = ENC_FLOOR + (1 - ENC_FLOOR) sigmoid(ENC_K (A - ENC_MID)), else G_UNANCHORED x; h = KC_HALF exp(BETA_LAMBDA (A - ENC_MID)) (world.py 1322-1344) |
-| Code | model/world.py 2865-2903 (lessons) |
+| Code | model/world.py 2882-2920 (lessons) |
 | Constants | G_LESSON = 0.159941 (fitted; source read NONE); ENC_FLOOR = 0.3 (judgement; source read NONE); ENC_K = 8.0 (judgement; source read NONE); ENC_MID = 0.3 (judgement; source read NONE); G_UNANCHORED = 1 / 8 (judgement; source read NONE); ACT_DAYS = 10.0 (judgement; source read NONE); DAYS_PER_COMP = 45 (structural; source read NONE) |
 | Source: attachment to anchors, retention by congruence | I3 (Ausubel-style anchoring) (read: unspecified) |
 | Source: capacity sets the rate | Stern 2017 (world.py docstring v1) (read: unspecified) |
@@ -589,7 +589,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | When a hyperedge's components are ready and practised together, a discovery event opens a chunked route that takes over logistically; a chunked item poses one automated element (v3, v5a). |
 | Equation | readiness = min frac / CHUNK_LEVEL x min(1, together/CHUNK_COUNT); hazard = DISC_H0 sigmoid(DISC_K (ready - 1)) (1 + IMPASSE last_fail); pK += TAKEOVER pK (1 - pK) (world.py 1455-1458, 1705-1717) |
-| Code | model/world.py 3238-3240 (readiness); model/world.py 3827-3839 (attempt) |
+| Code | model/world.py 3255-3257 (readiness); model/world.py 3844-3856 (attempt) |
 | Constants | CHUNK_LEVEL = 0.7 (judgement; source read NONE); CHUNK_COUNT = 25 (judgement; source read NONE); DISC_H0 = 0.05 (judgement; source read NONE); DISC_K = 8.0 (judgement; source read NONE); IMPASSE = 1.0 (judgement; source read NONE); TAKEOVER = 0.08 (judgement; source read NONE); PK0 = 0.1 (judgement; source read NONE); PROF0 = 0.8 (judgement; source read NONE); PROF_RATE = 0.05 (judgement; source read NONE); CHUNK_1104 = 0 (structural; source read NONE); HYPER = [[0, 1], [1, 2, 3], [3, 4], [4, 5, 6], [5, 6, 7]] (structural; source read NONE); RT_CHUNK = 3.0 (judgement; source read NONE); R407_NEW = 0 (structural; source read NONE) |
 | Source: chunks and schemas | Chase & Simon 1973; Chi 1981; Gobet 2001 (I3, I3b) (read: unspecified) |
 | Source: discovery hazard, takeover, proficiency | none (I3 priors are design suggestions) (read: NONE) |
@@ -620,7 +620,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | Beyond the taught context a learner must notice that a component applies; span widens with success at distance and with compared or invented cases (v6a, v6a2). |
 | Equation | P(success) x sigmoid(NOTICE_K (span - distance) + NOTICE_0); span += SPAN_G distance (1 - span) after a success at distance (world.py 1495, 1684-1685) |
-| Code | model/world.py 3415 (attempt); model/world.py 3789-3790 (attempt) |
+| Code | model/world.py 3432 (attempt); model/world.py 3806-3807 (attempt) |
 | Constants | APPLY_SHARE = 0.3 (judgement; source read NONE); SPAN0 = 0.3 (judgement; source read NONE); SPAN_G = 0.05 (judgement; source read NONE); SPAN_CASE = 0.05 (judgement; source read NONE); SPAN_CMP = 0.25 (judgement; source read NONE); SPAN_INV = 0.25 (judgement; source read NONE); NOTICE_K = 8.0 (judgement; source read NONE); NOTICE_0 = 2.0 (judgement; source read NONE); TEST_DIST = 0.3 (judgement; source read NONE) |
 | Source: comparison of cases | Gentner et al. (K3) (read: unspecified) |
 | Source: invention with contrasting cases | K3 (Schwartz et al.) (read: unspecified) |
@@ -656,7 +656,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | When an item does not announce its component, the learner may pick a similar neighbour and answer wrong; discrimination grows when that choice follows an attempt on a different component the same day (v6a; juxtaposition, D0063). |
 | Equation | P(confuse) = 1 - (1 - sim_l sigmoid(D1_C0 - disc_l)) (1 - sim_r sigmoid(D1_C0 - disc_r)), sim ~ U(0, D1_SIM_MAX); disc += D1_G (1 + DISC_ERR confused) on an uncued choice whose previous attempt that day was on a different component, 0 on any other (IL_D1 1, the release base since D0063, with D1_C0 0, D1_SIM_MAX 1 and D1_G .092). At IL_D1 0, the 1.0 form, there is no D1_C0, sim ~ U(0, SIM_MAX) and disc += DISC_G (1 + DISC_ERR confused) on every uncued choice |
-| Code | model/world.py 3566-3601 (attempt); model/world.py 3689-3698 (attempt) |
+| Code | model/world.py 3583-3618 (attempt); model/world.py 3706-3715 (attempt) |
 | Constants | SIM_MAX = 0.6 (judgement; source read NONE); DISC_G = 0.08 (judgement; source read NONE); DISC_ERR = 2.0 (judgement; source read NONE) |
 | Source: discriminative contrast | Taylor & Rohrer 2010; Rohrer 2012; Rohrer et al. 2014; Brunmair & Richter 2019 (manuscript) (K49) (read: FULL (C1 draft, notes for the record); Carvalho & Goldstone 2014 ABSTRACT) |
 | Rival: spacing-only | interleaving pays through spacing, not discriminative contrast (L1) |
@@ -690,7 +690,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | Fragments cued by components answer trap items when their priority beats the schema's cue; correction, teachers and refutation raise the cue (v5a, v6c, v7c). |
 | Equation | fires if sigmoid(MIS_K (mu - frac x cue)) &gt; u, u drawn once per learner x fragment x framing (world.py 1519, 2045); N_PRIM 2 fragments per domain shared across misconception components (PRIM_OF_Q), held with p MIS_PREV, mu ~ .9 Beta(2, 2) (940-966); after a trap error mu x (1 - MIS_CORRECT frac (.5 + conf)), cue += SC_ERR (.5 + conf)(SC_MAX - cue), SPILL to the other framing (correct_error 1282), only after an error the fragment itself produced (an option-elimination error corrects nothing, ELIM_NO_CORRECT 1, row 250); refutation RF_SC, RF_PRIM (1296); teacher cue weekly (1997) |
-| Code | model/world.py 3122-3131 (fires); model/world.py 2495-2504 (correct_error); model/world.py 2489-2491 (cue_after) |
+| Code | model/world.py 3139-3148 (fires); model/world.py 2500-2509 (correct_error); model/world.py 2494-2496 (cue_after) |
 | Constants | MIS_PER_DOMAIN = 3 (structural; source read NONE); MIS_PREV = 0.7 (judgement; source read NONE); TRAP_SHARE = 0.4 (judgement; source read NONE); MIS_K = 4.0 (judgement; source read NONE); MIS_GROW = 0.15 (judgement; source read NONE); MIS_CORRECT = 0.15 (judgement; source read NONE); MIS_FLOOR = 0.3 (judgement; source read NONE); N_PRIM = 2 (structural; source read NONE); PRIM_OF_Q = {1: 0, 3: 1, 5: 0} (structural; source read NONE); SPILL = 0.3 (judgement; source read NONE); CUE_EVERY = 0.7 (judgement; source read NONE); EVERY_SHARE = 0.5 (judgement; source read NONE); SC_MAX = 1.6 (judgement; source read NONE); SC_REF = 0.04 (judgement; source read NONE); SC_ERR = 0.1 (judgement; source read NONE); RF_SC = 0.3 (judgement; source read NONE); RF_PRIM = 0.4 (judgement; source read NONE); TEACHER_KNOWS = 0.5 (judgement; source read NONE); REFUTE = 0.2 (judgement; source read NONE); MIS_PASS = 0.1 (judgement; source read NONE); FRAG = 0 (structural; source read NONE); FRAG_H = 0.0 (judgement; source read NONE); MISVAR = 0 (structural; source read NONE) |
 | Source: knowledge in pieces, framing | diSessa, Gillespie & Esterly 2004 (FULL section 4.2 via target-ages-verified); Smith & Wittmann 2008 FULL (K1) (read: ABSTRACT) |
 | Source: framing difference on isomorphic items | Steinberg & Sabella 1997 via Bao & Redish 2006 (FULL preprint) (K1) (read: SECONDARY) |
@@ -730,7 +730,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | Past the automation threshold a learner is in a known state answered right but for a slip (v7d). |
 | Equation | P = kappa (1 - SLIP) + (1 - kappa) q, kappa = sigmoid(KN_K (frac - AUTOMATED)) (world.py 1174-1180) |
-| Code | model/world.py 2452-2453 (known); model/world.py 2457 (respond) |
+| Code | model/world.py 2457-2458 (known); model/world.py 2462 (respond) |
 | Constants | SLIP = 0.05 (judgement; source read NONE); KN_K = 12.0 (judgement; source read NONE); USE_KNOWN = 1 (structural; source read NONE); ROLE_AUTO_KNOW = 1.0 (structural; source read NONE) |
 | Source: known state and slip | BKT (K49 masters' slips) (read: unspecified) |
 | Rival: logistic-only | a logistic response with no known state |
@@ -830,7 +830,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | Four goals (trait + weekly state) move effort, skipping, careless errors and harvesting; every link scaled by GOAL_SCALE .3 (v5b, v5b2). |
 | Equation | behaviour logits = base + GOAL_SCALE (w_MAP MAP + w_PAP PAP + w_PAV PAV + w_WA WA) (world.py 1626-1628, 1767-1774) |
-| Code | model/world.py 3662-3664 (attempt); model/world.py 3951-3965 (school_day) |
+| Code | model/world.py 3679-3681 (attempt); model/world.py 3968-3982 (school_day) |
 | Constants | GOAL_CORR = np.array([[1, .3, 0, -.3], [.3, 1, .4, 0], [0, .4, 1, .2], [-.3, 0, .2, 1]]) (judgement; source read NONE); GOAL_DOMAIN_SD = 0.5 (judgement; source read NONE); GOAL_FAIL = 0.08 (judgement; source read NONE); GOAL_DECAY = 0.1 (judgement; source read NONE); GOAL_CLIMATE = 0.05 (judgement; source read NONE); WA_SPREAD = 0.05 (judgement; source read NONE); CARELESS = 0.03 (judgement; source read NONE); CARELESS_PAP = 0.3 (judgement; source read NONE); SKIP_BASE = -5.36 (judgement; source read NONE); SKIP_WA = 0.8 (judgement; source read NONE); SKIP_PAV = 0.53 (judgement; source read NONE); SKIP_MAP = 0.5 (judgement; source read NONE); HARV_BASE = -6.0 (judgement; source read NONE); HARV_WA = 1.0 (judgement; source read NONE); HARV_PAP = 0.6 (judgement; source read NONE); HARV_MAP = 0.8 (judgement; source read NONE); GOAL_SCALE = 0.3 (judgement; source read NONE); HARV_DISP_SD = 1.5 (judgement; source read NONE) |
 | Source: goals and behaviours | I2 (achievement goal meta-analyses; Fritz et al. 2023) (read: unspecified) |
 | Source: goal -&gt; harvesting (HARV_WA, HARV_PAP, HARV_MAP) | withheld: names a held-out statistic (checks/sealed_keys.py) |
@@ -872,7 +872,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | Learners ask for hints when success looks unlikely (monitoring), ask friends or the teacher; gaming comes in bursts started by low value, frustration and low prior level, more on hard items (v5a-v5c, GAME_HARD). |
 | Equation | ask if judged &lt; .6 with p = min(1, HELP_PROP exp(GOAL_SCALE (HELP_MAP MAP - HELP_PAV PAV)) sigmoid(3 (.5 - judged))), judged by logit(judged) = m logit(p) + .5 (1 - m), m = .3 + .7 sigmoid(2 prior_z) (world.py 1150-1154, 1666-1690); gaming onset logit GAME_BASE + disp + GOAL_SCALE (-GAME_VALUE v + GAME_FRUST frust - GAME_PRIOR prior_z + GAME_HARD (1 - p0)), frust = 1 - yesterday's accuracy, geometric bursts (mean 4.5) (1765-1774) |
-| Code | model/world.py 3478-3484 (attempt); model/world.py 3654-3656 (attempt) |
+| Code | model/world.py 3495-3501 (attempt); model/world.py 3671-3673 (attempt) |
 | Constants | HELP_PROP = 0.5 (judgement; source read NONE); HINT_GEN = 0.8 (judgement; source read NONE); HINT_BOOST = 1.0 (judgement; source read NONE); HELP_MAP = 0.4 (judgement; source read NONE); HELP_PAV = 0.5 (judgement; source read NONE); GAME_BASE = -5.5 (judgement; source read NONE); GAME_VALUE = 0.8 (judgement; source read NONE); GAME_FRUST = 2.0 (judgement; source read NONE); GAME_PRIOR = 0.6 (judgement; source read NONE); GAME_BURST = 4.5 (judgement; source read NONE); GAME_DISP_SD = 1.2 (judgement; source read NONE); GAME_HARD = 0.0 (judgement; source read FULL); ANSWER_AI_P = 0.95 (judgement; source read NONE); RT_HINT = 15.0 (judgement; source read NONE) |
 | Source: help-seeking as monitoring | Aleven et al. 2006; Wood & Wood 1999 (J2) (read: FULL) |
 | Source: help and self-efficacy or threat (HELP_PAV; competence-threat rival) | Ryan & Shin 2011; Middleton & Midgley 1997 (J2, K17) (read: ABSTRACT) |
@@ -919,7 +919,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | Outcomes are explained by ability, effort or external causes; ability attributions of failure lower self-concept and effort; quitting after errors (v6b, v7j). |
 | Equation | softmax over (AB0 + style - MS_W ms + stab + success bias, EF0 + MS_W ms/2 + CLIM_W climate, EX0 +- SSB + TASK_W (.5 - p)); quit logit Q0 + Q_RUN run + Q_AB ability - Q_PI pi - ... (world.py attribute 2725-2748, quit_chance 2760-2771) |
-| Code | model/world.py 4614-4636 (attribute); model/world.py 4658-4672 (quit_chance) |
+| Code | model/world.py 4631-4653 (attribute); model/world.py 4675-4689 (quit_chance) |
 | Constants | STYLE_GEN = 0.3 (judgement; source read NONE); STYLE_DOM = 0.8 (judgement; source read NONE); AB0 = -1.0 (judgement; source read NONE); EF0 = 0.0 (judgement; source read NONE); EX0 = -0.5 (judgement; source read NONE); SSB = 0.5 (judgement; source read NONE); MS_W = 0.6 (judgement; source read NONE); STAB_W = 2.0 (judgement; source read NONE); TASK_W = 2.0 (judgement; source read NONE); CLIM_W = 0.5 (judgement; source read NONE); AB_BETA = 0.02 (judgement; source read NONE); AB_PAV = 0.05 (judgement; source read NONE); HELP_TAU = 0.3 (judgement; source read NONE); EFF_TAU = 0.15 (judgement; source read NONE); EXT_VAL = 0.01 (judgement; source read NONE); HELP_DECAY = 0.7 (judgement; source read NONE); Q0 = -4.0 (judgement; source read NONE); Q_RUN = 0.74 (judgement; source read FULL); Q_AB = 1.0 (judgement; source read NONE); Q_PI = 0.5 (judgement; source read NONE); Q_MAP = 0.5 (judgement; source read NONE); Q_CLIM = 0.5 (judgement; source read NONE) |
 | Source: attributions and self-serving bias | Weiner; Mezulis et al. 2004 (K4) (read: ABSTRACT) |
 | Source: helplessness | Diener & Dweck 1978 (K4) (read: unspecified) |
@@ -963,7 +963,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | Belonging = affordance x sigmoid(appraisal); identity moves toward belonging and standing; agency moves teacher support (v5d, v7g). |
 | Equation | belonging = afford sigmoid(app_trait + app_state); app_state += RHO_APP (BS_TEACH tsup + BS_PEER peer + BS_REC z - BS_STEREO stereo low - app_state) (world.py 1239-1241, 2140-2141) |
-| Code | model/world.py 2659-2660 (belonging); model/world.py 4415-4416 (weekly_belonging) |
+| Code | model/world.py 2664-2665 (belonging); model/world.py 4432-4433 (weekly_belonging) |
 | Constants | APP_MEAN = 1.0 (judgement; source read NONE); APP_SD = 0.8 (judgement; source read NONE); AFF_MEAN = 1.5 (judgement; source read NONE); AFF_SD = 1.0 (judgement; source read NONE); STEREO_SHARE = 0.3 (judgement; source read NONE); RHO_APP = 0.15 (judgement; source read NONE); BS_TEACH = 0.5 (judgement; source read NONE); BS_PEER = 0.3 (judgement; source read NONE); BS_REC = 0.3 (judgement; source read NONE); BS_STEREO = 0.5 (judgement; source read NONE); RHO_ID = 0.03 (judgement; source read NONE); ID_REC = 0.5 (judgement; source read NONE); BEL_SKIP = 0.8 (judgement; source read NONE); RHO_TS = 0.3 (judgement; source read NONE); TS_AE = 0.5 (judgement; source read NONE); PROT_BASE = -8.0 (judgement; source read NONE); PROT_K = 1.5 (judgement; source read NONE); RELATIONAL = os.environ.get("RELATIONAL", "1") == "1" (structural; source read NONE) |
 | Source: belonging | Walton et al. 2023; Walton & Cohen 2007; Good et al. 2012 (I2) (read: unspecified) |
 | Source: agentic engagement | Reeve 2013 (I2) (read: unspecified) |
@@ -1018,7 +1018,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | Mutual friendships by similarity; help to a friend chosen by skill; friends pass misconceptions, explain or answer; practices spread (v5c, v5c2, v5d). |
 | Equation | help weight exp(HELP_SEL frac_friend) (world.py 1534); pass if the friend's fragment fires, explain if automated and mastery, else answer (1541-1548) |
-| Code | model/world.py 3499 (attempt); model/world.py 3508-3522 (attempt) |
+| Code | model/world.py 3516 (attempt); model/world.py 3525-3539 (attempt) |
 | Constants | N_FRIENDS = 4 (structural; source read NONE); PEER_SHARE = 0.4 (judgement; source read NONE); EXPLAIN_GAIN = 0.3 (judgement; source read NONE); HELP_SEL = 4.0 (judgement; source read NONE); F_MAX = 12 (structural; source read NONE); SOC_SD = 0.5 (judgement; source read NONE); MEMORY = 12 (structural; source read NONE); VIS_COST = 1.0 (judgement; source read NONE); VIS_PAP = 0.3 (judgement; source read NONE); BOARD_TOP = 5 (structural; source read NONE); ROLE_GAIN_SOCIAL = 1.0 (structural; source read NONE); ROLE_AUTO_BEHAV = 1.0 (structural; source read NONE); CLASS_SIZE = 25 (structural; source read NONE) |
 | Source: help-seeking networks | K17; van Rijsewijk et al. 2018 (J1) (read: unspecified) |
 | Source: complex contagion of practices | Centola et al. 2018 (I2) (read: unspecified) |
@@ -1061,7 +1061,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | Partners who disagree end on one answer, moved by confidence and by reasons the listener can follow (v5c, v5c2, v5c3). |
 | Equation | pull = SWITCH_K (c_b - c_a) + ARG follow (R_b - R_a), follow the pair's mean share of limit, forced agreement; R = share of limit if right, MIS_ARG x misconception strength if wrong on a trap item, 0 otherwise; co-construction CO_CONSTRUCT x mean share when both are wrong (world.py reason 2087, revise 2095, discuss_pairs 2108-2127, _discussion_learning 2128) |
-| Code | model/world.py 4217-4233 (discuss_pairs) |
+| Code | model/world.py 4234-4250 (discuss_pairs) |
 | Constants | SWITCH_K = 3.0 (judgement; source read NONE); CO_CONSTRUCT = 0.15 (judgement; source read NONE); ARG = 4.0 (judgement; source read NONE); MIS_ARG = 0.5 (judgement; source read NONE) |
 | Source: confidence and reasons | K6 (Laughlin & Ellis 1986; Tudge 1992) (read: unspecified) |
 | Rival: confidence-only | the more confident partner wins; reasons carry no weight (ARG = 0) (K6; v5c) |
@@ -1092,7 +1092,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | A parent helps with optional homework with probability rising with home resources; help is intrusive (answers) more for low prior level (v5c). |
 | Equation | a helping parent with p sigmoid(.5 h), intrusive with p sigmoid(-.8 z(starting level)), the starting level being the mean of k_tilde over components (lvl = k_tilde.mean(1)), else supportive, fixed at entry (world.py 998-1000); help only on optional attempts (slots after the assigned ones) with p PARENT_HELP; support ANSWER_AI if intrusive (no retrieval, COPY_NO_RETRIEVAL), HINT_AI if supportive (1952-1955) |
-| Code | model/world.py 4008-4009 (school_day) |
+| Code | model/world.py 4025-4026 (school_day) |
 | Constants | PARENT_HELP = 0.5 (judgement; source read NONE) |
 | Source: intrusive vs supportive help | Barger et al. 2019 (K49) (read: unspecified) |
 | Source: help amount and quality (frequency-harm rival; observational partner of 3b) | Moroni et al. 2015; Dumont et al. 2012 (J2 5.3) (read: ABSTRACT) |
@@ -1130,7 +1130,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | A rich task's score reads components, the learner's familiarity with its setting, task-class knowledge (a chunked schema), overload, state and rater error (v2, v3, S1). |
 | Equation | eta = A(level) - GAMMA_R overload + ZETA tau + CONTEXT_SD x + SUPPORT support + OCC_PT_SD z_(learner, setting, day), unautomated x 2 sigmoid(-psi); wrong turn CASCADE (world.py 2457-2488; OCC_PT_SD row 263) |
-| Code | model/world.py 5062-5096 (rich_score) |
+| Code | model/world.py 5079-5113 (rich_score) |
 | Constants | N_SETTINGS = 24 (structural; source read NONE); CONTEXT_SD = 0.6 (judgement; source read NONE); N_TASK_CLASSES = 12 (structural; source read NONE); G_TASK = 0.0 (judgement; source read NONE); CASCADE = 1.0 (judgement; source read NONE) |
 | Source: person x task variance | C-task (generalisability studies; Shavelson, Baxter & Gao 1993 p x r x t x o study) (read: unspecified) |
 | Source: person x task x occasion term (OCC_PT_SD 4.79) | Shavelson, Baxter & Gao 1993, CSE Technical Report 361, Table 3, p. 12 (pt .63, pto 1.16, prto,e .08: ratio .508, the size); Shavelson, Ruiz-Primo & Wiley 1999, JEM 36, 61-71, Table 2, p. 66 (.65 / 1.26 = .52, person x occasion 0); Ruiz-Primo, Baxter & Shavelson 1993, JEM 30, 41-53, Table 4, p. 49 (procedures agree 24-60% across occasions: the reading as a per-sitting approach) (read: FULL) |
@@ -1167,7 +1167,7 @@ Inputs (SHA-256):
 | Status | adopted |
 | Claim | A break of SUMMER_DAYS calendar days with no school input; components decay; optional out-of-school use (SUMMER_USE, off). |
 | Equation | calendar(day) = day + 2 (day // 5) + SUMMER_DAYS if day &gt;= SUMMER_AT (world.py 642-643) |
-| Code | model/world.py 1483 (calendar) |
+| Code | model/world.py 1488 (calendar) |
 | Constants | SUMMER_DAYS = 84 (judgement; source read NONE); SUMMER_AT = 180 (structural; source read NONE); SUMMER_USE = 0 (structural; source read NONE); US_RH = 0.25 (judgement; source read NONE); US_SD = 1.0 (judgement; source read NONE); US_RATE = 4.0 (fitted; source read NONE); US_G = 0.05 (fitted; source read NONE) |
 | Source: summer loss | Cooper et al. 1996; von Hippel et al. 2018; Workman et al. 2023 (K15) (read: unspecified) |
 | Rival: summer-use | out-of-school maths use by home (out/audit/summer-use.md) |
@@ -1197,7 +1197,7 @@ Inputs (SHA-256):
 | Status | proposed |
 | Claim | Capacity grows with age; under adolescence, puberty, stage-environment fit, peer weight and the middle-school move change motivation (v7b); age as an input. |
 | Equation | capacity = 3 + .8 b + .25 (day + 360 cycle)/180; P = sigmoid((age - onset)/P_WIDTH) (world.py 805-806, 2156-2157) |
-| Code | model/world.py 1686 (World); model/world.py 4456 (puberty); model/world.py 4580-4599 (age_precycles); model/world.py 4549-4550 (new_cycle) |
+| Code | model/world.py 1691 (World); model/world.py 4473 (puberty); model/world.py 4597-4616 (age_precycles); model/world.py 4566-4567 (new_cycle) |
 | Constants | ONSET_MEAN = 12.0 (judgement; source read NONE); ONSET_SD = 1.0 (judgement; source read NONE); P_WIDTH = 0.5 (judgement; source read NONE); RESIST_SLOPE = 0.15 (judgement; source read NONE); AUT_NEED0 = 0.0 (judgement; source read NONE); AUT_P = 1.0 (judgement; source read NONE); AUT_ELEM = 0.5 (judgement; source read NONE); AUT_MS = -0.5 (judgement; source read NONE); FIT_V = 0.004 (judgement; source read NONE); FIT_G = 0.01 (judgement; source read NONE); TV_W = 0.004 (judgement; source read NONE); LOW_W = 1.0 (judgement; source read NONE); FRIEND_V = 0.02 (judgement; source read NONE); OPT0 = 0.2 (judgement; source read NONE); OPT_SLOPE = 0.04 (judgement; source read NONE); WARM_DROP = 0.6 (judgement; source read NONE); CLIM_SHIFT = 0.5 (judgement; source read NONE); CARRY = 0.4 (judgement; source read NONE) |
 | Source: stage-environment fit | Eccles et al.; Simmons & Blyth (K5) (read: unspecified) |
 | Source: capacity growth with age (.25 per 180 school days) | Cowan 2014, Educational Psychology Review 26(2), 197-223, doi 10.1007/s10648-013-9246-y: age differences in working-memory capacity "may be primary rather than derived from another process" (held with slow presentation and rehearsal suppressed); Kail 1991 (general developmental change, fast in childhood, slower in adolescence) (a literature note 2.1, 2.2). The direction and the form (capacity rising with age) are sourced; the rate .25 per half-year is a judgement (no source sizes it in the world's units) (read: FULL (Cowan 2014, PMC4207727); ABSTRACT (Kail 1991)) |

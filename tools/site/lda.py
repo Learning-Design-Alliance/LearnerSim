@@ -17,4 +17,4 @@ def menu(cur: str) -> str:
 
 
 def foot() -> str:
-    return lda_bar.footer("simulator", "index.html")
+    return lda_bar.footer("simulator", "index.html", '<a href="https://lazuli.design">Lazuli</a>')
