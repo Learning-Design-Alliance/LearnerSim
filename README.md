@@ -25,6 +25,7 @@ LearnerSim's comparisons of designs are predictions to test, and its website lin
 | `model/flights/` | the scripts that ran and scored the three test flights on the KDD Cup 2010 files, as they flew less two of flight 2's secondary rivals the release does not publish (`model/flights/README.md`); flight 2's driver and scorer are `model/flight2.py` and `model/score_flight2.py` |
 | `shared/` | helpers more than one script needs (statistics, data locations) |
 | `data/` | `data-sources.json`: where each open corpus comes from, its licence and how to fetch it. No data is committed |
+| `formal/` | machine-checked proofs in Lean 4 (no Mathlib): the scoped mastery claim, proved conditional on named premises, with the lemmas and counterexamples that support it and the Lean specification of the simulator's functions; `formal/README.md` says what is proved and what is not, and how to build and check it (`lake build`, then the axiom audit `check_axioms.py`); CI runs both on any change under `formal/` |
 | `decisions/` | the decision log, D0001 onwards: each setting's reason in plain words, with sources |
 | `checks/` | the fast tier run on every push and pull request, its reference outputs, and the equivalence record |
 | `tools/` | `namecheck.py` (its rules are kept privately), run by the pre-commit hook and by CI; the contributor checks (`check_prereg.py`, `check_band_review.py`, `check_wiki_refs.py`) and the issue-list generator (`issue_list.py`) |

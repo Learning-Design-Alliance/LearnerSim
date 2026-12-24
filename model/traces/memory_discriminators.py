@@ -2,7 +2,7 @@
 separate the memory trio from its rivals at the real corpora's sample sizes, before any corpus is sought or read?
 
 Simulator output only. No corpus is read: the only corpus-derived inputs are learner and event counts printed in
-a separate study (positivity counts) and data/ATLAS.md (corpus sizes), which set the
+a separate study (positivity counts) and the maintainer's dataset index (corpus sizes), which set the
 sample sizes. The rule, the closed forms and the verdict were written first in traces/memory_discriminators.md
 (committed before this script existed).
 

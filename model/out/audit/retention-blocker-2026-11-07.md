@@ -6,7 +6,7 @@ recompute's predictions was written before the recompute. A parallel session's c
 and pushed it before the recompute ran. Inputs read: the item moves in `out/ledger/items.ndjson`; decisions,
 -; `a separate study`; the `retention`, `floor` and
 `forgetting_sensitivity` blocks of `out/reflight-RESULT.json`; both floor audits of 7 Nov; `flight.yaml`
-(retention-weeks); `data/ATLAS.md`; and `data/data-sources.json`. The data were Algebra I 2006-07 half A only, which is
+(retention-weeks); the maintainer's dataset index; and `data/data-sources.json`. The data were Algebra I 2006-07 half A only, which is
 spent, read from the re-flight's row cache and sealed E3 predictions in the working copy. Half B, every untouched
 KDD file and a private research file of the programme were not opened.
 
@@ -100,7 +100,7 @@ drops after a break, was explicitly not built (README, "Transient, not a state c
 relearning endpoint (answers 2-5 after a long return), the transient form makes a falsifiable prediction there. That
 prediction is part of the read, and it is not a missing form.
 
-**Corpora our model was never fitted to, with gaps of weeks or more** (from `data/ATLAS.md` and `data-sources.json`;
+**Corpora our model was never fitted to, with gaps of weeks or more** (from the maintainer's dataset index and `data-sources.json`;
 no data opened):
 
 | corpus | gaps (as stated) | standing |

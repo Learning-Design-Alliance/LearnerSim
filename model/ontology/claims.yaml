@@ -12,9 +12,15 @@
 # A value computed from printed numbers says so in `computed_from`; ontology/check.py recomputes it.
 #
 # primary_check is an agent's read of the primary source: machine-confirmed in the wiki's trust tiers, never a
-# human `verified:` (only David writes that). `status: checked` requires a location; `status: not-checked` marks a
+# human `verified:` (only the maintainer writes that). `status: checked` requires a location; `status: not-checked` marks a
 # source the simulator uses whose primary has not been read (CLAUDE.md: "wiki-sourced, unverified"); those are listed
 # at the end so the gap is visible, not hidden.
+#
+# X.direction starts with +, - or 0 (or is `not applicable`), the sign of index minus reference on G. X.effect says what
+# that sign is of: `main` (the default, when the field is absent), the effect of the index arm itself; or `interaction`,
+# how that effect CHANGES as X.moderator rises, or between the levels index and reference name. A "-" on an interaction
+# does not say that the index arm does harm: Kalyuga et al. 2003 is "- by expertise", worked examples helping novices and
+# losing that advantage as expertise grows. check.py refuses an interaction with no moderator.
 #
 # used_by kinds: known-answer (diag/known_answers.py PUBLISHED / PUBLISHED_SENS / PUBLISHED_A0, CONTRASTS),
 # constant (a literal in a named file, read by AST), rival (rival_audit.yaml id), candidate-known-answer (a fix-queue
@@ -217,7 +223,7 @@ claims:
   primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "p. 842, Fig. 2A; sample p. 840", tier: machine-confirmed}
   used_by:
     - {kind: known-answer, ref: B5, table: PUBLISHED, size: 1.21, spread: 0.45, spread_basis: "SE of d about .44",
-       tau2: 0.23, tau_basis: '(row 230 (c), David 19 Nov): the mathematics between-study variance of Brunmair & Richter
+       tau2: 0.23, tau_basis: '(row 230 (c), the maintainer, 19 Nov): the mathematics between-study variance of Brunmair & Richter
                                 2019 (tau^2 .23, p. 1041; claim interleaved-vs-blocked-overall-brunmair-richter-2019),
                                 added in quadrature to the spread: B5 is one maths study inside that distribution (known_answers
                                 SOURCE AMENDMENT 4)',
@@ -229,7 +235,7 @@ claims:
   status: checked
   source: {key: taylor-rohrer-2010, citation: "Taylor & Rohrer 2010, Applied Cognitive Psychology 24, 837-848", doi: 10.1002/acp.1598, design: "randomised experiment, two groups"}
   wiki: {observation: taylor-2010/practice-partial-phase-accuracy, claim: interleaving-improves-discrimination, derivation: negate, sign: "negative: interleaved practice is less accurate than blocked (the record prints d 2.02 unsigned; its descriptives: blocked 99%, interleaved 68%)"}
-  X: {variable: practice order with spacing held equal, index: interleaved, reference: blocked, direction: '(a file not in this repository)'}
+  X: {variable: practice order with spacing held equal, index: interleaved, reference: blocked, direction: "-"}
   C: {population: as interleaved-vs-blocked-maths-children-taylor-rohrer-2010, age: "10-11", task: four prism formulas, setting: school}
   G: {outcome: accuracy during practice, horizon: during practice}
   size: {value: -2.02, type: d, n: 24, printed: "practice accuracy 68% vs 99% (d 2.02) and 79% vs 98% (d 1.20); the two practice measures as SOURCE-CHECKS lists them",
@@ -244,7 +250,7 @@ claims:
   status: checked
   source: {key: brunmair-richter-2019, citation: "Brunmair & Richter 2019, Psychological Bulletin 145(11), 1029-1052", doi: 10.1037/bul0000209, design: meta-analysis}
   wiki: {observation: brunmair-2019/interleaving-words, claim: interleaving-limited-for-math-texts-and-words}
-  X: {variable: practice order, index: interleaved, reference: blocked, direction: '(a file not in this repository)'}
+  X: {variable: practice order, index: interleaved, reference: blocked, direction: "-"}
   C: {population: pooled, age: not established, task: "words: names in conceptual categories, pronunciation rules or translations (category learning with words, not word lists; p. 1035)", setting: not established}
   G: {outcome: category learning test, horizon: not established (pooled)}
   size: {value: -0.39, type: g, interval: [-0.64, -0.14], interval_type: 95% CI, se: 0.128, k: 13, computed_from: {se_from_ci: [-0.64, -0.14]}}
@@ -252,7 +258,7 @@ claims:
   primary_check: {by: claude/unspecified (coordinator session), at: 2026-11-16, location: "Table 2, p. 1043", tier: machine-confirmed}
   used_by:
     - {kind: known-answer, ref: B9, table: PUBLISHED, size: -0.39, spread: 0.128, spread_source: claim, spread_basis: "CI half-width / 1.96 (row 175; the judgement .15 it replaces)",
-       widening: 0.30, widening_reason: "adults, fact engine (judgement)", expectation: '(a file not in this repository)', check: delayed_7,
+       widening: 0.30, widening_reason: "adults, fact engine (judgement)", expectation: "-", check: delayed_7,
        basis: "Brunmair & Richter 2019 Table 2 p. 1043: words g -.39 [-.64, -.14], k 13; spread = CI half-width / 1.96; widening .30 (adults, fact engine; judgement). Checked against the paper (SOURCE-CHECKS.md)"}
   note: B9 stays NOT EXPRESSIBLE until the fact engine has categories (row 100).
 
@@ -369,7 +375,7 @@ claims:
   status: checked
   source: {key: rau-aleven-rummel-2010, citation: "Rau, Aleven & Rummel 2010, Intelligent Tutoring Systems (LNCS 6094), 413-422", doi: 10.1007/978-3-642-13388-6_45, design: "experiment, four practice sequences in an intelligent tutoring system"}
   wiki: {pending: ingest, note: "a difference of Table 1 relative means (.51 vs .29); rau-2010 holds the condition-by-prior-knowledge test, not these means"}
-  X: {variable: practice order of multiple graphical representations of one concept (fractions), index: interleaved, reference: blocked, direction: '(a file not in this repository)'}
+  X: {variable: practice order of multiple graphical representations of one concept (fractions), index: interleaved, reference: blocked, direction: "-"}
   C: {population: "269 students in grades 5 and 6 (the abstract says 296; the Method, p. 417, and the chi-square N say 269), 215 analysed; the low-prior-knowledge subgroup (median split on the pre-test)", age: "grades 5-6 (about 10-12)", task: "fractions with multiple graphical representations (representations of one concept, not problem types needing different strategies)", setting: school, intelligent tutoring system}
   G: {outcome: delayed representational knowledge, horizon: 7 days}
   size: {value: -0.22, type: difference, se: not established, n: "215 analysed (low-prior-knowledge subgroup size not recorded)",
@@ -384,7 +390,7 @@ claims:
   status: checked
   source: {key: rohrer-dedrick-stershic-2015, citation: "Rohrer, Dedrick & Stershic 2015, Journal of Educational Psychology 107(3), 900-908", doi: 10.1037/edu0000001, design: "two-way ANOVA, schedule within student x delay between students"}
   wiki: {observation: rohrer-2015/test-30day-d, claim: interleaving-benefit-by-problem-type-and-delay, derivation: "difference(test-30day-d, test-1day-d)"}
-  X: {variable: test delay, as a moderator of the interleaving effect, index: 30 days, reference: 1 day, direction: "+"}
+  X: {variable: test delay, as a moderator of the interleaving effect, index: 30 days, reference: 1 day, direction: "+", effect: interaction, moderator: test delay}
   C: {population: as interleaved-vs-blocked-maths-1day-rohrer-dedrick-stershic-2015, age: "nearly every student 12", task: graph and slope problems, setting: school classrooms}
   G: {outcome: interleaving effect on the test (d at 30 days minus d at 1 day), horizon: 30 days against 1 day}
   size: {value: 0.37, type: difference, se: 0.257, n: "126 (63 per delay)",
@@ -401,7 +407,7 @@ claims:
   status: checked
   source: {key: brunmair-richter-2019, citation: "Brunmair & Richter 2019, Psychological Bulletin 145(11), 1029-1052", doi: 10.1037/bul0000209, design: "meta-analysis, multilevel mixed-effect metaregression"}
   wiki: {observation: brunmair-2019/retention-interval-moderator, claim: interleaving-null-moderators-retention-test-presentation}
-  X: {variable: retention interval, as a moderator of the interleaving effect, index: "longer than 20 min", reference: "short (< 20 min)", direction: "0"}
+  X: {variable: retention interval, as a moderator of the interleaving effect, index: "longer than 20 min", reference: "short (< 20 min)", direction: "0", effect: interaction, moderator: retention interval}
   C: {population: pooled (238 effect sizes), age: not established, task: pooled across materials, setting: not established}
   G: {outcome: interleaving effect (Hedges' g), horizon: "dummy-coded: < 20 min vs longer (most studies did not report the exact interval; p. 1034)"}
   size: {value: -0.13, type: difference, se: not established, n: "238 effect sizes",
@@ -416,7 +422,7 @@ claims:
   status: checked
   source: {key: taylor-rohrer-2010, citation: "Taylor & Rohrer 2010, Applied Cognitive Psychology 24, 837-848", doi: 10.1002/acp.1598, design: "randomised experiment, two groups"}
   wiki: {pending: ingest, note: "a difference of error shares (46% blocked vs 10% interleaved); taylor-2010 holds only the error-type interaction (partial eta squared .21), not the shares"}
-  X: {variable: practice order with spacing held equal, index: interleaved, reference: blocked, direction: '(a file not in this repository)'}
+  X: {variable: practice order with spacing held equal, index: interleaved, reference: blocked, direction: "-"}
   C: {population: as interleaved-vs-blocked-maths-children-taylor-rohrer-2010, age: "10-11", task: four prism formulas, setting: school}
   G: {outcome: "share of Test 1 problems with a discrimination error (a formula from another kind)", horizon: 1 day after practice}
   size: {value: -0.36, type: difference, se: not established, n: 24 (12 a group),
@@ -527,7 +533,7 @@ claims:
   status: checked
   source: {key: delgado-2018, citation: "Delgado, Vargas, Ackerman & Salmeron 2018, Educational Research Review 25, 23-38", doi: 10.1016/j.edurev.2018.09.003, design: "meta-analysis, 54 studies 2000-2017 (38 between, 16 within participants)", copy: authors' preprint (page numbers the preprint's)}
   wiki: {observation: delgado-2018/digital-vs-paper-between-pooled, claim: paper-advantage-between-participants-meta-analysis}
-  X: {variable: reading medium, index: screen (digital), reference: paper, direction: '(a file not in this repository)'}
+  X: {variable: reading medium, index: screen (digital), reference: paper, direction: "-"}
   C: {population: "171,055 participants; educational level not a significant moderator", age: not established, task: reading comprehension, setting: pooled}
   G: {outcome: reading comprehension, horizon: not established}
   size: {value: -0.21, type: g, interval: [-0.28, -0.14], interval_type: 95% CI, se: 0.036, k: 56, n: 171055, computed_from: {se_from_ci: [-0.28, -0.14]}}
@@ -548,7 +554,7 @@ claims:
   status: checked
   source: {key: clinton-2019, citation: "Clinton 2019, Journal of Research in Reading 42(2), 288-325", doi: 10.1111/1467-9817.12269, design: "meta-analysis of randomised experiments, 2008-2018"}
   wiki: {observation: clinton-2019/reading-performance-overall, claim: screen-reading-performance-disadvantage}
-  X: {variable: reading medium, index: screen, reference: paper, direction: '(a file not in this repository)'}
+  X: {variable: reading medium, index: screen, reference: paper, direction: "-"}
   C: {population: pooled (n 2,799), age: not established, task: reading, setting: pooled}
   G: {outcome: reading performance, horizon: not established}
   size: {value: -0.25, type: g, se: 0.06, interval: [-0.37, -0.12], interval_type: 95% CI, k: 33, n: 2799}
@@ -593,7 +599,7 @@ claims:
   status: checked
   source: {key: foroughi-2015, citation: "Foroughi, Werner, Barragan & Boehm-Davis 2015, JEP: General 144(3), 704-709", doi: 10.1037/xge0000074, design: "three within-participant experiments, 24 each", copy: "the copy at interruptions.net (not committed)"}
   wiki: {observation: foroughi-2015-study3/comprehension-interruption-vs-none, claim: interruptions-disrupt-reading-comprehension, derivation: negate, sign: "negative: comprehension is lower with an interruption (the record prints d 1.51 unsigned; interruption M 4.54 against none 5.63)"}
-  X: {variable: an interruption (a short maths task hiding the passage between paragraphs), index: interrupted, reference: not interrupted, direction: '(a file not in this repository)'}
+  X: {variable: an interruption (a short maths task hiding the passage between paragraphs), index: interrupted, reference: not interrupted, direction: "-"}
   C: {population: undergraduates, age: not established, task: reading prose with no time limit, setting: laboratory}
   G: {outcome: comprehension needing information connected across the passage, horizon: not established (questions after the passage)}
   size: {value: -1.51, type: paired_d, n: 24, printed: "Exp 3: interrupted M 4.54 (SD 1.47) vs not interrupted M 5.63 (SD 1.61), t(23) = 7.42, d = 1.51",
@@ -835,7 +841,7 @@ claims:
   note: Exp 2 (p. 308), where each source is intelligible alone, shows no benefit (conventional marginally better, F(1,26) 1.76), the boundary condition. Exp 6 (Year 9 biology, p. 327) gives d about 1.0-1.4 on Problems 1-3.
 
 # ------------------------------------------------------------------------------------------------ row 176 (17 Nov): the settings read
-# These five sources were "used, primary not read" until David supplied the papers on 17 Nov; each was read that day and
+# These five sources were "used, primary not read" until the maintainer supplied the papers on 17 Nov; each was read that day and
 # is recorded in diag/SOURCE-CHECKS.md "Row 176". The claim ids are kept where a claim was flipped to checked.
 - id: testing-vs-restudy-roediger-karpicke-2006-exp1
   status: checked
@@ -860,7 +866,7 @@ claims:
   status: checked
   source: {key: roediger-karpicke-2006, citation: "Roediger & Karpicke 2006, Psychological Science 17(3), 249-255, Exp 1", doi: 10.1111/j.1467-9280.2006.01693.x, design: "learning condition within subjects, delay between subjects (40 a delay)"}
   wiki: {observation: roediger-karpicke-2006-exp1/d-test-vs-restudy-5min, claim: retrieval-practice-improves-retention, derivation: negate, sign: "negative: at 5 minutes the tested arm recalls less than the restudied arm (the record prints d .52 favouring restudy; restudy 81% against test 75%)"}
-  X: {variable: retrieval practice (testing), index: testing, reference: restudy, direction: '(a file not in this repository)'}
+  X: {variable: retrieval practice (testing), index: testing, reference: restudy, direction: "-"}
   C: {population: 40 undergraduates (the 5-minute group), age: undergraduates, task: prose passages, free recall, no feedback, setting: laboratory}
   G: {outcome: final free recall, horizon: 5 minutes}
   size: {value: -0.52, type: paired_d, n: 40, printed: "restudy 81% vs test 75%, t(39) 3.22, d .52; Exp 2 at 5 min SSSS 83%, SSST 78%, STTT 71% (p. 252)"}
@@ -915,7 +921,7 @@ claims:
   status: checked
   source: {key: sinha-kapur-2021, citation: "Sinha & Kapur 2021, Review of Educational Research 91(5), 761-798", doi: 10.3102/00346543211019105, design: "three-level meta-analysis, 166 comparisons from 53 studies; subgroup analysis"}
   wiki: {observation: sinha-2021/conceptual-transfer-grades-2-5, claim: psi-effect-increases-with-grade-level}
-  X: {variable: problem solving before instruction, index: PS-I, reference: I-PS, direction: '(a file not in this repository)'}
+  X: {variable: problem solving before instruction, index: PS-I, reference: I-PS, direction: "-"}
   C: {population: "2nd to 5th graders: 25 of 166 comparisons", age: "grades 2-5 (about 7-11)", task: pooled (mostly mathematics and science), setting: pooled}
   G: {outcome: conceptual knowledge and transfer, horizon: not established}
   size: {value: -0.09, type: g, k: 25, printed: "2nd to 5th graders g -0.09 [-0.92, -0.16] (Table 4); the printed interval does not contain its point estimate, so it cannot be read as this subgroup's CI; subgroup difference marked ** (p < .01)"}
@@ -959,14 +965,14 @@ claims:
   status: checked
   source: {key: kalyuga-2003, citation: "Kalyuga, Ayres, Chandler & Sweller 2003, Educational Psychologist 38(1), 23-31 (expertise reversal)", doi: 10.1207/S15326985EP3801_4, design: narrative review}
   wiki: [{observation: kalyuga-2003/worked-examples-reverse-with-experience, pooled: true, note: "a narrative review: the sign only, no size"}]
-  X: {variable: worked examples against problem solving, by expertise, index: worked examples, reference: problem solving, direction: "- (the guidance advantage shrinks, then reverses, as expertise grows)"}
+  X: {variable: worked examples against problem solving, by expertise, index: worked examples, reference: problem solving, direction: "- (the guidance advantage shrinks, then reverses, as expertise grows)", effect: interaction, moderator: expertise}
   C: {population: "mechanical trade apprentices (Kalyuga et al. 2001, as reviewed); other reviewed studies adults and secondary students", age: "adults and adolescents; no children 8-11 in the reviewed worked-example studies", task: technical procedures (manufacturing, machinery, mathematics), setting: laboratory and training}
   G: {outcome: test performance and rated mental load, horizon: not established}
   size: {type: d, value: unreported}
   location: "p. 27 (worked examples and expertise, Kalyuga, Chandler, Tuovinen & Sweller 2001); pp. 25-28 (redundancy, split-attention and modality reversals)"
-  primary_check: {status: checked, by: claude/unspecified, at: 2026-11-17, location: "p. 27", note: "Read 17 Nov (PDF supplied by David). A narrative review: it states the sign (worked examples help novices; with more experience the advantage disappears and problem solving becomes superior) but prints no effect sizes, so B6_reversal's sign is supported and no size is. The reviewed worked-example evidence is from apprentices and adults, not children 8-11, so the reversal at the simulator's ages is an extrapolation and needs a wide widening. Kalyuga, Chandler, Tuovinen & Sweller 2001 (J Educ Psychol 93(3), 579-588) is the primary study with sizes."}
+  primary_check: {status: checked, by: claude/unspecified, at: 2026-11-17, location: "p. 27", note: "Read 17 Nov (PDF supplied by the maintainer). A narrative review: it states the sign (worked examples help novices; with more experience the advantage disappears and problem solving becomes superior) but prints no effect sizes, so B6_reversal's sign is supported and no size is. The reviewed worked-example evidence is from apprentices and adults, not children 8-11, so the reversal at the simulator's ages is an extrapolation and needs a wide widening. Kalyuga, Chandler, Tuovinen & Sweller 2001 (J Educ Psychol 93(3), 579-588) is the primary study with sizes."}
   used_by:
-    - {kind: known-answer, ref: B6_reversal, table: CONTRASTS, expectation: '(a file not in this repository)', check: delayed_7}
+    - {kind: known-answer, ref: B6_reversal, table: CONTRASTS, expectation: "-", check: delayed_7}
 # Kalyuga et al. 2001, split at row 175 (17 Nov) into the two estimates the simulator uses (one claim per estimate);
 # both carry every stage's d, recomputed from the printed means and SDs (pooled SD, 12 a group).
 - id: worked-examples-novices-kalyuga-2001
@@ -988,7 +994,7 @@ claims:
                                            exp2_stage2: {m1: 8.2, sd1: 3.2, m2: 10.6, sd2: 1.7}},
                          mean_of_stages: [exp1_stage1, exp1_stage2]}}
   location: "Table 1, p. 583 and tests p. 584 (Exp 1)"
-  primary_check: {status: checked, by: claude/unspecified, at: 2026-11-17, location: "Table 1, p. 583; p. 584", note: "Read from page images of the scanned PDF supplied by David. d computed from printed means and SDs. Adults, same-session tests, n 12 per group: widen for ages 8-11 and a 7-day check."}
+  primary_check: {status: checked, by: claude/unspecified, at: 2026-11-17, location: "Table 1, p. 583; p. 584", note: "Read from page images of the scanned PDF supplied by the maintainer. d computed from printed means and SDs. Adults, same-session tests, n 12 per group: widen for ages 8-11 and a 7-day check."}
   used_by:
     - {kind: known-answer, ref: B6_novice, table: PUBLISHED, size: 0.789, size_source: claim, spread: 0.42, spread_source: claim, spread_basis: "SE of one stage's d (judgement: not reduced by averaging)",
        widening: 0.50, widening_reason: "wide (judgement): adult apprentices on technical procedures, n 12, same-session tests, against ages 8-11 maths checked at 7 days",
@@ -1004,7 +1010,7 @@ claims:
     - {observation: kalyuga-2001-exp2/test-score-stage1-worked-examples, derivation: "d_from_means_sd(test-score-stage1-worked-examples, test-score-stage1-problem-solving)", entry: size.by_stage.exp2_stage1}
     - {observation: kalyuga-2001-exp2/test-score-stage2-worked-examples, derivation: "d_from_means_sd(test-score-stage2-worked-examples, test-score-stage2-problem-solving)", entry: size.by_stage.exp2_stage2}
     - {observation: kalyuga-2001-exp2/test-score-stage2-worked-examples, claim: worked-example-advantage-disappears-with-experience, derived_in: "model/ontology/check.py#stage_minus_mean"}
-  X: {variable: "worked examples' advantage over problem solving, experienced minus novice (expertise reversal)", index: experienced (Exp 2 stage 2), reference: novices (Exp 1 stages 1-2), direction: '(a file not in this repository)'}
+  X: {variable: "worked examples' advantage over problem solving, experienced minus novice (expertise reversal)", index: experienced (Exp 2 stage 2), reference: novices (Exp 1 stages 1-2), direction: "-", effect: interaction, moderator: expertise}
   C: {population: trade apprentices (Year 10 or more), age: adults, task: PLC programming (Exp 1), Boolean switching equations (Exp 2), setting: workplace training centres, n: "12 per group"}
   G: {outcome: 12-item test score, horizon: same session as instruction}
   size: {type: d, value: -1.726, se: 0.594, by_stage: {exp1_stage1: 0.609, exp1_stage2: 0.970, exp1_stage3: 0.239, exp2_stage1: -0.293, exp2_stage2: -0.937},
@@ -1016,10 +1022,10 @@ claims:
                                            exp2_stage2: {m1: 8.2, sd1: 3.2, m2: 10.6, sd2: 1.7}},
                          stage_minus_mean: {stage: exp2_stage2, minus_mean_of: [exp1_stage1, exp1_stage2]}, se_of_difference: [0.42, 0.42]}}
   location: "Table 1, p. 583 (Exp 1); Table 2, p. 586 (Exp 2)"
-  primary_check: {status: checked, by: claude/unspecified, at: 2026-11-17, location: "Tables 1-2, pp. 583-586", note: "Read from page images of the scanned PDF supplied by David. d computed from printed means and SDs. Adults, same-session tests, n 12 per group: widen for ages 8-11 and a 7-day check."}
+  primary_check: {status: checked, by: claude/unspecified, at: 2026-11-17, location: "Tables 1-2, pp. 583-586", note: "Read from page images of the scanned PDF supplied by the maintainer. d computed from printed means and SDs. Adults, same-session tests, n 12 per group: widen for ages 8-11 and a 7-day check."}
   used_by:
     - {kind: known-answer, ref: B6_reversal, table: PUBLISHED, size: -1.726, size_source: claim, spread: 0.594, spread_source: claim, spread_basis: "SE of the difference (two stage SEs as independent; judgement)",
        widening: 0.75, widening_reason: "wider (judgement): as B6_novice, and the simulator's prior terciles within one class span far less expertise than a training programme's stages",
-       expectation: '(a file not in this repository)', check: delayed_7,
+       expectation: "-", check: delayed_7,
        basis: "Kalyuga, Chandler, Tuovinen & Sweller 2001 Tables 1-2 pp. 583-586: worked examples vs problem solving d -.94 for the experienced (Exp 2 stage 2) minus +.79 for novices (Exp 1 stages 1-2), -1.73 (derived); spread .59 (two SEs as independent); widening .75 (adults, same-session tests, terciles span less expertise; judgement). Kalyuga et al. 2003 gives the sign only. Checked against the paper (SOURCE-CHECKS.md)"}
   note: "Kalyuga et al. 2003 (expertise-reversal-kalyuga-2003) supports the sign and prints no size. Tested in the same session; B6 checks at 7 days."

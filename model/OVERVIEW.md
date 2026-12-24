@@ -136,7 +136,7 @@ carried as flags (§5.5), nonergodicity (PREREGISTRATION.md P11).
 
 - **Authority for where each corpus comes from, its licence, checksum and how to fetch it:** `data/data-sources.json`
   (`python3 data/data_sources.py --check | --status | --fetch <id>`).
-- **Authority for what each corpus holds and can answer:** `data/ATLAS.md`, kept by the data-expert agent.
+- **Authority for what each corpus holds and can answer:** an index kept by the maintainer's data-expert agent (not public).
 - **Authority for spent, held-out and reserved status, and for simulator seeds:** `holdout.yaml`
   (`python3 ../shared/holdout.py --check | (no flag: the table)`), read by `shared/semisynth.py` and
   `data/data_sources.py`; PROCESS.md §39 states the rules, and each test flight's `corpus` in `flight.yaml` names what it
@@ -503,7 +503,7 @@ how many of those are fully mapped.
 | Running work | `out/ledger/work-in-flight.json`; a working note not in this repository "running" | |
 | What waits on the maintainer | a working note not in this repository "FOR DAVID" | |
 | Seeds and corpora: spent, reserved | `holdout.yaml` | `../shared/holdout.py --check`, in the pre-commit hook |
-| Data sources and contents | `data/data-sources.json`, `data/ATLAS.md` | |
+| Data sources and contents | `data/data-sources.json` | |
 | Rules | PROCESS.md; PLAYBOOK.md for the route | |
 | Setup and machines | SETUP.md | |
 

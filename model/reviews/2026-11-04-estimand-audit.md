@@ -10,7 +10,7 @@ Read: PLAYBOOK §1, §4.1, §5b; the ten `targets.yaml` entries; `targets.py` ST
 in `patterns.py` (z3_assistance, v5b_patterns, p3_far_transfer, kp_end and helpers, la_formats/halves, v6b_end,
 at5_mindset, v8e_stats, the P8 lines and the day-180 snapshot) and `world.py` (test_score, the quit counters);
 the adversary ruling; [`reviews/2026-11-04-mapping-flags-ruling.md`](2026-11-04-mapping-flags-ruling.md) for its citations and proposed bands;
-`data/ATLAS.md`. Not opened: out/ (except as below), traces/, STATUS.md, a working note not in this repository, RESULT files,
+the maintainer's dataset index. Not opened: out/ (except as below), traces/, STATUS.md, a working note not in this repository, RESULT files,
 a separate study.
 
 **Two exposures, disclosed.** (1) ledger text (named in the brief) quotes two simulator values for
@@ -118,7 +118,7 @@ academic rules" in Fritz's definition is not settled by the source.
 and the music and WM intervals are a different intervention family; their union (-.07, .15) transfers a family,
 not an estimand. Report the harness value beside the one active-control chess study (0.10, no interval) and the
 two active-control intervals as context. Data that would produce the target: a randomised chess-instruction trial
-with an active control at ages 8-11, a maths outcome and a stated duration. ATLAS.md lists none (C18 has no chess
+with an active control at ages 8-11, a maths outcome and a stated duration. The maintainer's dataset index lists none (C18 has no chess
 trial). Jerrim et al. 2017, J. Human Resources (10.3368/jhr.53.4.0516.7952r), a chess RCT in England, is the
 candidate to read; I could not reach its abstract and state nothing about it.
 
@@ -138,7 +138,7 @@ candidate to read; I could not reach its abstract and state nothing about it.
 verify: the proposed floor .50 (a Wilson bound on about 10 of 13, reproduced as [.50, .92]) rests on that N. The
 most the source supports is an ordering, "intuitive answer above the chance share among errors (1/4 with four wrong
 options)", still OFF-age. Data that would produce a matched target: option-level answers at ages 8-11 with an
-intuitive-lure label per item, computed per item as a distribution. ATLAS C9: `eedi-neurips2020` (on disk) carries
+intuitive-lure label per item, computed per item as a distribution. The maintainer's dataset index: `eedi-neurips2020` (on disk) carries
 the option chosen; the labels would come from the Eedi Misconceptions Graph (licence UNVERIFIED in the atlas), and
 any coding of "intuitive" needs a validated coder per CLAUDE.md before it is a target.
 
@@ -170,7 +170,7 @@ above .95), the form's split-half reliability at both waves, and the true-score 
 theta_pre) as the diagnostic that separates learning from coupling. **Band (-.69, .62)**, the printed PI: it
 constrains almost nothing, so the row is in practice **diagnostic**. The CI (-.15, .03) would be the band only under
 mean-matching, which an I2 of 96.9% argues against. If the AG statistic is kept, its mean-matching band is
-(-.37, -.15), SECONDARY. Data: ATLAS C12 lists ECLS-K:2011 (IRT thetas, no fixed maximum, so AG only) and
+(-.37, -.15), SECONDARY. Data: the maintainer's dataset index lists ECLS-K:2011 (IRT thetas, no fixed maximum, so AG only) and
 `clements-sarama-lt` (preK-K).
 
 ## [sealed] AT3_quit
@@ -216,7 +216,7 @@ SD; median split on the prior test; the effect in the lower half compared with Y
 **Band for the lower half ([sealed], [sealed])** (derived: B's CI times .11/[sealed]); upper half ([sealed], [sealed]). AT5_d overall has no
 Yeager overall estimate in the main text; against Sisk (.02, .14) it is mean-matching with no dose behind it.
 Declared: GPA is not a test (grades also reflect work completed), grade 9 is OFF-age, and the dose is applied
-mid-year, not at the year's start. Data: ATLAS C15 lists the National Study of Learning Mindsets (candidate;
+mid-year, not at the year's start. Data: the maintainer's dataset index lists the National Study of Learning Mindsets (candidate;
 Yeager's trial).
 
 ## [sealed] LA_r
@@ -233,7 +233,7 @@ Yeager's trial).
 **Verdict: NO-MATCHABLE-SOURCE until the full text is read (report-only).** The estimand matches in structure
 (stem-equivalent, disattenuated), so once Rodriguez's printed stem-equivalent mean and interval are read it becomes
 MATCH with that CI as band. ">= .90" is a reading of a phrase. Breuer 2023's uncorrected .85 would compare with
-LA_r_raw, not LA_r. ATLAS C11 lists no stem-equivalent dataset (a gap); the route is the article itself, a library
+LA_r_raw, not LA_r. The maintainer's dataset index lists no stem-equivalent dataset (a gap); the route is the article itself, a library
 request.
 
 ## 9. V8E_r_value_pre
@@ -283,7 +283,7 @@ at both waves at about .78 (ESMS alpha), the observed pre-test at about .8, no a
 the envelope of the two derived CIs (lag-matched G1 -> G2, age-matched G2 -> G4). Latent route, if the harness has a
 nonverbal-ability analogue to control: latent value both waves, latent achievement (level_y2 is stored), ability
 controlled; envelope (.09, .14) of two point estimates, no interval. The current pairing (band from the latent path,
-statistic from the mixed one) should not be scored. Data: ATLAS C14 (TIMSS 2023 Longitudinal, ECLS-K:2011 grade 3
+statistic from the mixed one) should not be scored. Data: the maintainer's dataset index (TIMSS 2023 Longitudinal, ECLS-K:2011 grade 3
 interest) for a cross-lag at the model's age.
 
 ---

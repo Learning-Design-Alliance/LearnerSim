@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How LearnerSim version 1 was built and tested, and what it found</title>
-<meta name="description" content="How LearnerSim version 1 was built and tested, and what it found: published targets, calibration, rival explanations and test flights on real tutor data.">
+<title>How LearnerSim was built and tested, and what it found</title>
+<meta name="description" content="How LearnerSim was built and tested, and what release 1.2.0 found: published targets, calibration, known answers, test flights on real tutor data, mastery claims, and what the records a tutor keeps can and cannot tell apart.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LearnerSim">
-<meta property="og:title" content="How LearnerSim version 1 was built and tested, and what it found">
-<meta property="og:description" content="How LearnerSim version 1 was built and tested, and what it found: published targets, calibration, rival explanations and test flights on real tutor data.">
+<meta property="og:title" content="How LearnerSim was built and tested, and what it found">
+<meta property="og:description" content="How LearnerSim was built and tested, and what release 1.2.0 found: published targets, calibration, known answers, test flights on real tutor data, mastery claims, and what the records a tutor keeps can and cannot tell apart.">
 <meta property="og:url" content="https://sim.learningdesignalliance.org/methods.html">
 <meta property="og:image" content="https://sim.learningdesignalliance.org/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -20,16 +20,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=DM+Mono&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/lda-bar.css">
+<link rel="stylesheet" href="assets/lda.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script src="assets/site.js"></script>
+<script src="assets/lda-bar.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
+<header class="lda-bar is-simulator"><a class="mark" href="https://www.learningdesignalliance.org" aria-label="Learning Design Alliance"><svg aria-hidden="true" focusable="false" width="157" height="68" viewBox="35 40 157 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M156.697 100C157.088 100 157.444 100.228 157.606 100.584L160.353 106.584C160.655 107.246 160.171 108 159.442 108H139.303C138.912 108 138.556 107.772 138.394 107.416L135.648 101.416C135.345 100.754 135.829 100 136.558 100H156.697ZM53.4473 40C54.4823 40.0001 54.9531 40.3765 54.9531 41.0352C54.9531 41.694 54.6705 41.9767 54.0117 42.4473L51.0938 44.6113C50.0585 45.3643 49.9648 45.6474 49.9648 47.1533V97.7881H69.0703C73.8702 97.7881 75.2818 96.9407 77.1641 93.835L79.7998 89.5996C80.1365 89.0104 80.3981 88.6483 80.9883 88.5781V47.1533C80.9883 45.6474 80.8937 45.3643 79.8584 44.6113L76.9414 42.4473C76.2826 41.9767 76 41.694 76 41.0352C76.0001 40.3764 76.4706 40 77.5059 40H103.671C122.871 40.0002 136.235 53.0826 136.235 72C136.235 90.9174 122.871 104 103.671 104H36.5059C35.4708 104 35.0002 103.623 35 102.965C35 102.306 35.2826 102.023 35.9414 101.553L38.8584 99.3877C39.8937 98.6348 39.9883 98.3526 39.9883 96.8467V47.1533C39.9883 45.6474 39.8937 45.3643 38.8584 44.6113L35.9414 42.4473C35.2826 41.9767 35 41.694 35 41.0352C35.0001 40.3764 35.4707 40 36.5059 40H53.4473ZM145.312 40C146.169 40 146.456 40.2792 146.885 41.1855L176.27 102.536C176.77 103.512 176.127 104 175.197 104H167.619C166.69 104 166.475 103.651 166.046 102.814L136.589 41.4639C136.16 40.5577 136.733 40 137.662 40H145.312ZM160.867 40C161.725 40 162.011 40.2792 162.44 41.1855L191.825 102.536C192.326 103.512 191.682 104 190.753 104H183.175C182.245 104 182.031 103.651 181.602 102.814L152.145 41.4639C151.716 40.5577 152.288 40 153.218 40H160.867ZM90.9648 97.9766H100.847C115.058 97.9766 125.694 90.0704 125.694 72C125.694 53.9295 115.058 46.0234 100.847 46.0234H90.9648V97.9766Z" fill="currentColor"/>
+</svg></a><a class="name" href="index.html">LearnerSim</a><nav class="sites" aria-label="Learning Design Alliance sites"><a href="https://reports.learningdesignalliance.org">Reports</a><a href="index.html" aria-current="true">Simulator</a><a href="https://wiki.learningdesignalliance.org">Wiki</a></nav><span class="tools"><a href="https://github.com/Learning-Design-Alliance/LearnerSim" aria-label="LearnerSim on GitHub" title="GitHub"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg></a><button type="button" class="lda-theme" hidden><svg class="system" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/></svg><svg class="sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button></span></header>
 <div class="wrap">
 <nav class="sitenav" aria-label="LearnerSim site">
-  <a class="home" href="index.html">LearnerSim</a>
   <a href="how-it-works.html">How it works</a>
   <a href="theory.html">Theory of learning</a>
   <a href="progress.html">Progress</a>
@@ -38,13 +43,12 @@
   <a href="glossary.html">Glossary</a>
   <a href="explorer.html">Model explorer</a>
   <a href="take-part.html">Take part</a>
-  <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" hidden>Dark theme</button>
 </nav>
 <main id="main">
 <h1>Methods and results</h1>
-<p class="lede">How version 1 was built and tested, and what it found. Each section starts in plain words; open
-  <em>More detail</em> for the full account with version 1's numbers, and <em>For researchers and engineers</em> for
-  the technical definitions.</p>
+<p class="lede">How LearnerSim was built and tested, and what release 1.2.0 found. Each section starts in plain
+  words; open <em>More detail</em> for the full account with version 1.2.0's numbers, and <em>For researchers and
+  engineers</em> for the technical definitions.</p>
 
 <ul class="toc">
   <li><a href="#results">Results at a glance</a></li>
@@ -59,6 +63,9 @@
   <li><a href="#advice">Design guidance</a></li>
   <li><a href="#flights">Test flights on real tutor data</a></li>
   <li><a href="#benchmark">Beside published knowledge-tracing models</a></li>
+  <li><a href="#structure">What the estimator can miss</a></li>
+  <li><a href="#mastery">When a mastery claim may be made</a></li>
+  <li><a href="#observability">What a tutor's records can tell apart</a></li>
   <li><a href="#proofs">What is proved about mastery claims</a></li>
   <li><a href="#limits">What the results do not show</a></li>
   <li><a href="#how">How the work was done</a></li>
@@ -66,23 +73,33 @@
 
 <section aria-labelledby="results">
 <h2 id="results">Results at a glance</h2>
-<p class="plain">Version 1 asked four questions. Here are the answers in plain words; each links to the section with
-  the full account.</p>
+<p class="plain">Version 1.2.0 reports its results as study cards, one per study, and argues 19 claims from them. Each
+  claim's certainty is rated from its evidence: six are rated moderate, ten low and three very low, and none high,
+  most often because a claim reads the simulator or small stated worlds rather than learners, reads one corpus, or
+  rests on seeds or data already used. The claims answer four questions; each links to the section with the full
+  account.</p>
 <div class="cards">
-  <div class="card"><h3>What does each part claim, and how sure is it?</h3><p>All 29 parts state a claim, and most
-    have their rival explanations written down, but none has yet been fitted or tested on its own, and about half of the
-    model's numbers are judgment. <a href="progress.html#process-models">The Progress page</a> shows each part.</p></div>
-  <div class="card"><h3>Does the whole reproduce the research?</h3><p>Mostly, for the findings it was tuned to: 22 of
-    27. It reproduces the direction of every settled teaching comparison it could run, but predicts far smaller
-    benefits than the research shows for spacing and interleaving, and misses 13 of the 38 findings it never saw while
-    being tuned. <a href="#known">Known answers</a> · <a href="#heldout">held-out findings</a></p></div>
-  <div class="card"><h3>Do its comparisons survive rival explanations?</h3><p>Their direction does: no rival reversed which
-    design comes out ahead. How much better a design is moved under some rivals.
-    <a href="#rivals">Rivals</a></p></div>
-  <div class="card"><h3>Does it know what real students know?</h3><p>Its estimator, tested on real tutoring records of
-    students it had never seen, was the only one of 12 models not to overestimate students after a break of a day or
-    more. <a href="#flights">Test flights</a></p></div>
+  <div class="card"><h3>Does the whole reproduce the research?</h3><p>It fits 26 of the 32 findings it was tuned to,
+    and gives the registered result for seven of eight teaching comparisons with a published answer, but both are
+    fits on data already used. It does not reproduce the size of the spacing effect, on simulated children or on
+    simulated adults built to match the source's students, and why is not shown.
+    <a href="#calibration">Calibration</a> · <a href="#known">known answers</a></p></div>
+  <div class="card"><h3>Does it know what real students know?</h3><p>On real tutoring records of students it had never
+    seen, its estimator left no detected drop in accuracy after a break of a day or more, where a standard logistic
+    model missed one. On another tutor's records it ranks fourth of eight models at predicting the next answer, under one
+    training protocol.
+    <a href="#flights">Test flights</a> · <a href="#structure">what it can miss</a></p></div>
+  <div class="card"><h3>When may it say a learner has mastered something?</h3><p>Not yet with the guarantee the proof
+    gives: on simulated learners its mastery claims promise more than the claimed learners deliver. Claims read
+    through a model of lapses keep their promise, but are issued for few learners.
+    <a href="#mastery">Mastery claims</a></p></div>
+  <div class="card"><h3>What can a tutor's records tell apart?</h3><p>In small stated worlds, several distinctions a
+    design depends on cannot be told apart from the records a tutor usually keeps, however many learners there are.
+    Changing what is observed can separate them. <a href="#observability">What records can show</a></p></div>
 </div>
+<p class="small muted">Each part of the model states a claim, and most have their rival explanations written down,
+  but none has yet been fitted or tested on its own; <a href="progress.html#process-models">the Progress page</a>
+  shows each part.</p>
 </section>
 
 <section aria-labelledby="approach">
@@ -129,26 +146,29 @@
 <p>Each entry also records how certain the process model is, on a ladder from <em>stated</em> to <em>robust</em> (see
   <a href="theory.html#certainty">how certain each part is</a>). Every setting of the simulator has one of four roles:
   sourced, fitted, judgment or structural. About half of the settings rest on judgment; the
-  <a href="progress.html#settings">Progress page</a> counts them by role, at version 1 and now.</p>
+  <a href="progress.html#settings">Progress page</a> counts them by role, at version 1.2.0 and now.</p>
 </div>
 </div></details>
 </section>
 
 <section aria-labelledby="targets">
 <h2 id="targets">Targets: what the model is judged against</h2>
-<p class="plain">Version 1, in its first setting of school mathematics at about ages 8 to 11, is checked against 153 published research findings. For each one, a range of acceptable values is taken from the research itself, before anyone looks at the model's answer. Most of these findings come from studies of children of other ages than the model simulates.</p>
+<p class="plain">Version 1.2.0, in its first setting of school mathematics at about ages 8 to 11, is checked against 161 published research findings. For each one, a range of acceptable values is taken from the research itself, before anyone looks at the model's answer. Most of these findings come from studies of learners of other ages than the model simulates.</p>
 <details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
 <div class="prose">
-<p>A <a class="term" href="glossary.html#target"><strong>target</strong></a> is a published finding the simulator must reproduce. Each is recorded with its source,
+<p>A <a class="term" href="glossary.html#target"><strong>target</strong></a> is a finding the simulator must reproduce: a published one or, for 27
+  of the 161, one the programme computed from public datasets. Each is recorded with its source,
   what the study measured, how the simulator's statistic maps onto it, the ages it applies to, and a
   <strong>band</strong>: the range within which the simulator's value counts as reproducing the finding. The band's edges
   come from the source, usually its confidence interval, and are set before the simulator's value is read. Each target
   also has a role, set before any fit. A <a class="term" href="glossary.html#tuned-target"><em>tuned</em></a> target has been used to set settings; a <a class="term" href="glossary.html#held-out"><em>held-out</em></a>
   target has not, and only a held-out target can test the model; a <em>diagnostic</em> target is reported without a
   verdict.</p>
-<p>At version 1 the registry holds 153 targets: 37 tuned, 46 held out and 70 diagnostic. Only 15 come from studies
-  whose learners match the simulated ages of about 8 to 11; 48 match in part, 48 do not, and 42 do not record the
-  ages.</p>
+<p>The registry pinned with version 1.2.0 holds 161 targets: 51 tuned, 45 held out and 65 diagnostic. (Version
+  1.0.0's held 153: 37 tuned, 46 held out and 70 diagnostic. Since then bands, roles and age matches changed after
+  reviews of their sources, some bands were widened to prediction intervals, and targets were added.) Only 33 come
+  from studies whose learners match the simulated ages of about 8 to 11; 45 match in part, 47 do not, and 36 do not
+  record the ages.</p>
 <p>Each thing a source is taken to say (its direction, its size, a null result, or an interaction) is given an
   evidence grade from the source alone: <em>firm</em> (strong, well-measured), <em>soft</em> (usable but less certain),
   <em>hazy</em> (weak, such as small samples or marginal results) or <em>contested</em> (the evidence disagrees with
@@ -156,11 +176,12 @@
   hazy targets are reported and never counted, and contested ones are reported with both readings.</p>
 </div>
 <div class="note caution">
-<p><strong>The grades were assigned by AI models.</strong> The bands of 146 of the 153 targets were graded by two
-  graders from different model families, each blind to the model's output: agents built on Claude (Anthropic) and
-  OpenAI's GPT-6 Sol. Their grades were reconciled by a fixed rule; in the blind grading they agreed on 153 of the 176
-  clauses both graded (87%). No human reference sample has been graded, so every result that rests on these grades is
-  read with lowered confidence.</p>
+<p><strong>The grades were assigned by AI models.</strong> Of the 116 targets that are not held out, 88 carry a grade
+  in force, each set by two graders from different model families who had seen no model output: agents built on Claude
+  (Anthropic) and OpenAI's GPT-6 Sol. Their grades were reconciled by a fixed rule; in the blind grading they agreed on
+  153 of the 176 clauses both graded (87%). The clauses of the held-out targets are kept outside the public
+  repository. No human reference sample has been graded, so every result that rests on these grades is read with
+  lowered confidence.</p>
 </div>
 </div></details>
 <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Definitions</summary><div class="inner"><p>A finite band is read as the source's 95% interval: its center is the published value and its standard deviation its half-width divided by 1.96, widened where the source's measure is unreliable or its learners are of other ages. Clause grades are reconciled by a fixed rule: agreement stands; one step apart, the weaker stands; contested against firm or soft gives contested. A target's role is that of its weakest band clause.</p></div></details>
@@ -168,45 +189,64 @@
 
 <section aria-labelledby="known">
 <h2 id="known">Known answers</h2>
-<p class="plain">Research has settled some questions about teaching, such as whether quizzing yourself beats rereading. These known answers were run through the simulator. It picked the same direction as the research every time it could run the comparison, but it predicts much smaller benefits than the research shows for spacing and interleaving.</p>
+<p class="plain">Research has settled some questions about teaching, such as whether quizzing yourself beats rereading. These known answers were run through the simulator. On version 1.2.0's base it gives the registered result for seven of the eight it can score, but it predicts a much smaller benefit from spacing than the research shows, and it turns problem solving before instruction into a small benefit where the research finds none.</p>
 <details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
 <div class="prose">
 <p>A second set of tests asks whether the simulator gives the published answer on comparisons of teaching designs
   whose real effect is established by a meta-analysis or a well-replicated experiment. Each design is run on the same
   simulated learners both ways, and the difference is read as <em>g</em>: the difference in outcome in standard
-  deviations of the learners' scores, so that it can be compared with published effect sizes. The bands were written
-  from the sources before the battery was run, and each was widened by judgment for the difference between the
-  source's learners and the simulated ones.</p>
+  deviations of the learners' scores, so that it can be compared with published effect sizes. Each design's expected
+  result was registered before any run, and each published size was read against its primary source and widened by
+  judgment for the difference between the source's learners and the simulated ones.</p>
 </div>
-<div class="tablewrap">
+<div class="tablewrap" tabindex="0">
 <table>
-  <caption>The known answers on the version 1 base, on ten seeds of 400 simulated learners. The interval is a 95%
-    interval across seeds. Interleaving word categories could not be expressed, because the simulator's memory for facts
-    does not read the order in which items are practiced.</caption>
-  <thead><tr><th scope="col">Design compared</th><th scope="col">Published answer</th><th scope="col">Simulator's <a class="term" href="glossary.html#effect-size">g</a> [95%]</th><th scope="col">Result</th></tr></thead>
+  <caption><span>The known answers on version 1.2.0's release base, over spent seeds 0 to 9 of 400 simulated learners; the
+    interval is a 95% interval over the ten seeds. The release prints <em>g</em> for spacing and productive failure; for
+    the others it reports whether the registered result was given.</span></caption>
+  <thead><tr><th scope="col">Design compared</th><th scope="col">Published answer</th><th scope="col">On version 1.2.0's base</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Retrieval practice against restudy, test 7 days later</th><td>retrieval ahead; g = 0.69 [0.56, 0.81] (<a href="https://doi.org/10.1037/a0037559">Rowland, 2014</a>); band 0.25 to 0.80</td><td class="num">+0.570 [+0.531, +0.608]</td><td>right direction and size</td></tr>
-    <tr><th scope="row">Spaced against massed practice, equal dose</th><td>spaced ahead; d = 0.62 (<a href="https://doi.org/10.1007/s11251-007-9015-8">Rohrer &amp; Taylor, 2007</a>); band 0.4 to 1.5</td><td class="num">+0.040 [+0.013, +0.066]</td><td>right direction; the model's benefit is far smaller than published</td></tr>
-    <tr><th scope="row">Heavy against light massed practice (overlearning)</th><td>no difference; d = 0.08 (Rohrer &amp; Taylor, 2007)</td><td class="num">+0.102 [+0.067, +0.137]</td><td>met</td></tr>
-    <tr><th scope="row">An expanding against a uniform schedule of retrieval</th><td>no difference; g = 0.034 [&minus;0.10, 0.17] (<a href="https://doi.org/10.1007/s10648-020-09572-8">Latimier et al., 2021</a>)</td><td class="num">+0.010 [&minus;0.005, +0.025]</td><td>met</td></tr>
-    <tr><th scope="row">Interleaved against blocked practice, spacing equal, fourth graders</th><td>interleaved ahead; d = 1.21 (<a href="https://doi.org/10.1002/acp.1598">Taylor &amp; Rohrer, 2010</a>); band 0.4 to 2.0</td><td class="num">+0.145 [+0.091, +0.200]</td><td>right direction; the model's benefit is far smaller than published</td></tr>
-    <tr><th scope="row">Worked examples against problem solving, novices</th><td>worked examples ahead (<a href="https://doi.org/10.1037/0022-0663.93.3.579">Kalyuga et al., 2001</a>)</td><td class="num">+0.285 [+0.214, +0.357]</td><td>met</td></tr>
-    <tr><th scope="row">The expertise reversal: the same, top third against bottom third</th><td>a smaller benefit for the most knowledgeable (<a href="https://doi.org/10.1207/S15326985EP3801_4">Kalyuga et al., 2003</a>)</td><td class="num">&minus;0.243 [&minus;0.302, &minus;0.185]</td><td>met</td></tr>
-    <tr><th scope="row">A pretest before the lesson against extra study time</th><td>pretest ahead (<a href="https://doi.org/10.1037/a0016496">Richland, Kornell &amp; Kao, 2009</a>)</td><td class="num">+0.339 [+0.299, +0.378]</td><td>met</td></tr>
-    <tr><th scope="row">Problem solving before instruction against instruction first, ages 8 to 11</th><td>no benefit, or a small cost (<a href="https://doi.org/10.3102/00346543211019105">Sinha &amp; Kapur, 2021</a>)</td><td class="num">&minus;0.066 [&minus;0.083, &minus;0.049]</td><td>met</td></tr>
-    <tr><th scope="row">Interleaved against blocked practice of categories learned through words</th><td>blocked ahead; g = &minus;0.39 [&minus;0.64, &minus;0.14] (<a href="https://doi.org/10.1037/bul0000209">Brunmair &amp; Richter, 2019</a>)</td><td>not expressible</td><td>not read</td></tr>
+    <tr><th scope="row">Retrieval practice against restudy, test 7 days later</th><td>retrieval ahead; g = 0.69 [0.56, 0.81] (<a href="https://doi.org/10.1037/a0037559">Rowland, 2014</a>)</td><td>registered direction; scored on its sign only, because it lies above its size band</td></tr>
+    <tr><th scope="row">Spaced against massed practice, test a week later</th><td>spaced ahead; d = 0.62 (<a href="https://doi.org/10.1007/s11251-007-9015-8">Rohrer &amp; Taylor, 2007</a>)</td><td>registered direction, <span class="num"><a class="term" href="glossary.html#effect-size">g</a> +0.036 [+0.018, +0.054]</span>, far below its band of 0.4 to 1.5</td></tr>
+    <tr><th scope="row">Heavy against light massed practice (overlearning)</th><td>no difference; d = 0.08 (Rohrer &amp; Taylor, 2007)</td><td>registered null</td></tr>
+    <tr><th scope="row">An expanding against a uniform schedule of retrieval</th><td>no difference; g = 0.034 [&minus;0.10, 0.17] (<a href="https://doi.org/10.1007/s10648-020-09572-8">Latimier et al., 2021</a>)</td><td>registered null</td></tr>
+    <tr><th scope="row">Interleaved against blocked practice, spacing equal, fourth graders</th><td>interleaved ahead; d = 1.21 (<a href="https://doi.org/10.1002/acp.1598">Taylor &amp; Rohrer, 2010</a>)</td><td>registered direction</td></tr>
+    <tr><th scope="row">Worked examples against problem solving, by prior attainment</th><td>helps novices, and helps the most knowledgeable less (<a href="https://doi.org/10.1037/0022-0663.93.3.579">Kalyuga et al., 2001</a>; <a href="https://doi.org/10.1207/S15326985EP3801_4">Kalyuga et al., 2003</a>)</td><td>registered direction</td></tr>
+    <tr><th scope="row">A pretest before the lesson against extra study time</th><td>pretest ahead (<a href="https://doi.org/10.1037/a0016496">Richland, Kornell &amp; Kao, 2009</a>)</td><td>registered direction</td></tr>
+    <tr><th scope="row">Problem solving before instruction against instruction first, ages 8 to 11</th><td>no benefit, or a small cost (<a href="https://doi.org/10.3102/00346543211019105">Sinha &amp; Kapur, 2021</a>)</td><td>wrong sign: a small benefit, <span class="num">g +0.034 [+0.016, +0.052]</span></td></tr>
+    <tr><th scope="row">Interleaved against blocked practice of categories learned through words</th><td>blocked ahead; g = &minus;0.39 [&minus;0.64, &minus;0.14] (<a href="https://doi.org/10.1037/bul0000209">Brunmair &amp; Richter, 2019</a>)</td><td>not among the eight scored</td></tr>
   </tbody>
 </table>
 </div>
-<p class="prose">These results show that the simulator reproduces the published direction of these designs. They do not
+<div class="prose">
+<p>On version 1.1.0's base spacing showed no detectable effect, +0.026 [&minus;0.005, +0.058]; the two
+  corrections of version 1.2.0 (<a href="#calibration">below</a>) moved it by +0.010, inside that interval, so its change
+  of verdict is small, and the battery still does not reproduce spacing's size. The battery runs at a floor: test accuracy is .12 to .37, against
+  .42 to .81 in its sources, which compresses every contrast, so the two null results and spacing's small effect say
+  little. The release rates this claim low.</p>
+<h3>Spacing on simulated adults</h3>
+<p>Rohrer and Taylor's (2007) college students who spread the same problems over two sessions were ahead by g .617 at
+  one week. To read that test as the source's, the release built simulated adults (age 19.5 after five simulated school
+  years), with and without a prerequisite course. In every population the one-week g is +0.006 to +0.024, and the
+  four-week g +0.008 to +0.023, far below the source's .617. The simulated adults also answer the first problems after
+  the lesson less accurately than the source's students did, so the test is not read as the source's. Adults who know
+  the prerequisites and are taught with a changed lesson form do reach that accuracy, and still show almost none of
+  the effect: +0.005 [&minus;0.021, +0.031] at one week and +0.006 [&minus;0.021, +0.033] at four, so spaced practice is
+  not shown to help them at either delay. So the cause of the miss is not shown. The release rates the
+  claim moderate.</p>
+<p>The changed lesson form, adopted in the programme's studies, raises the adults' accuracy on the first problems over
+  the release lesson by +0.093 [+0.046, +0.139]. It is not part of LearnerSim or of its release base; a change to the
+  base needs a review of its bands and a refit, and is left to a later version.</p>
+<p>These results show that the simulator reproduces the published direction of most of these designs. They do not
   validate its advice about other designs, and because most process models were built from the same literature,
   agreement with it is not independent evidence.</p>
+</div>
 </div></details>
 </section>
 
 <section aria-labelledby="calibration">
 <h2 id="calibration">Joint calibration</h2>
-<p class="plain">Tuning the model means adjusting its numbers until it reproduces the findings it is tuned to, a little like tuning an instrument against a reference note. Version 1 tried a final tuning, but the best new setting would have pushed another finding out of range, so, by a rule written beforehand, it was not adopted.</p>
+<p class="plain">Tuning the model means adjusting its numbers until it reproduces the findings it is tuned to, a little like tuning an instrument against a reference note. A final tuning was tried, but the best new setting would have pushed another finding out of range, so, by a rule written beforehand, it was not adopted. On version 1.2.0's base, 26 of the 32 tuned findings the calibration scores lie within their ranges.</p>
 <details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
 <div class="prose">
 <p>The settings are calibrated jointly, against the tuned targets only, by a rule written before any run. Every target
@@ -229,17 +269,36 @@
   motivation to behavior. The best setting found improved the fit as a whole, mostly by fitting the correlation between
   prior knowledge and gain (<a href="https://doi.org/10.1080/00461520.2021.1939700">Simonsmeier et al., 2022</a>). But
   the adoption rule, written in advance, also required that no other finding be pushed out of its range, and the best
-  setting failed it: the share of the gain from coupling that one general factor accounts for read 1.148, against a band
-  of 0.85 to 1.05. It also moved the correlation between mathematics and verbal attainment from 0.214 to 0.431, out of
+  setting failed it: the share of the gain from coupling that one general factor accounts for lay outside its band. It
+  also moved the correlation between mathematics and verbal attainment from 0.214 to 0.431, out of
   its band of 0.15 to 0.35, and turned the spacing known answer from a pass to a fail. So no setting was adopted. A
   constrained refit, designed after those readings and therefore after the fact, failed its own confirmation, and the
-  version 1 base kept its earlier settings.</p>
-<p><strong>Result.</strong> On the version 1 base, the calibration's rule scores 27 of the 37 tuned targets (the other
-  ten have contested evidence or are not computed by its readout), and 22 of the 27 lie inside their bands. Three of
-  the five misses are the correlations of the three kinds of achievement goal with performance, all from one
-  meta-analysis; the other two miss narrowly (help-seeking after an error among learners of low prior attainment, and
-  the correlation between valuing mathematics and attainment). The correlation between prior knowledge and the gain
-  from a lesson reads +0.188, against the published interval of &minus;0.150 to +0.034.</p>
+  base kept its earlier settings.</p>
+<p><strong>One setting corrected in version 1.2.0.</strong> How strongly a simulated student's sense of the
+  teacher's support carries from one week to the next is now .976 (LearnerSim decision D0076). Its source reports a
+  correlation of .41 between grades 5 and 6, a school year of 36 weeks apart
+  (<a href="https://doi.org/10.1016/j.learninstruc.2018.01.012">Lazarides, Gaspard &amp; Dicke, 2019</a>), and .41 to
+  the power 1/36 is .97554, which rounds to .976; version 1.1.0 read .975, a value rounded twice. The setting changes
+  the simulated learners' motivation, and through it what they practice, so the results read on the release base were
+  read again.</p>
+<p><strong>The last day of practice, corrected in version 1.2.0.</strong> When the simulator reads a design at a delay,
+  it copies the simulated world after the last session and lets the copy forget up to the day of the check. It used to
+  skip the steps that close that last school day; it now runs them first (decision D0079). Every result that reads a
+  delayed check this way was read again on the same seeds. The two sizes printed in the
+  <a href="#known">known answers</a> table moved, and no verdict class, count or certainty rating changed.</p>
+<p><strong>Result.</strong> On version 1.2.0's release base, 26 of the 32 tuned findings the calibration scores lie
+  inside their ranges. Version 1.1.0 scored 28 of these and found 27 inside; on this base 24 of those 28 are inside.
+  Three fall just outside after the correction, each by less than .01: the correlations of effort and of the value a
+  learner places on mathematics with achievement, and the association of performance-avoidance goals with
+  achievement. The big-fish-little-pond ratio lies outside, as before. Of the four findings newly scored, two lie
+  inside and two outside: interleaving's advantage on the first test, below its range by .005, and the fall in
+  accuracy after a long gap, above its range by .023. The correlation between prior knowledge and the gain from a lesson
+  stays above the interval <a href="https://doi.org/10.1080/00461520.2021.1939700">Simonsmeier et al. (2022)</a>
+  report.</p>
+<p>The count is a fit, not a prediction: these are the findings the calibration chose its settings to reproduce. It
+  also depends on the ranges. Seven ranges were widened to prediction intervals after version 1.1.0's readings were
+  made; under the earlier ranges 22 of the 28 are inside. No count was registered in advance, so the release rates
+  this claim low.</p>
 </div>
 </div></details>
 <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Definitions</summary><div class="inner"><p>The implausibility of target <i>k</i> at setting <i>x</i> is |<i>z</i><sub>k</sub> &minus; E[<i>f</i><sub>k</sub>(<i>x</i>)]| / &radic;(<i>V</i><sub>obs,k</sub> + <i>V</i><sub>disc,k</sub> + <i>V</i><sub>em,k</sub>(<i>x</i>)): the distance between the published value and the emulator's prediction, over the combined variance of the observation, the model's structural error and the emulator. A setting is kept when the largest implausibility is below 3 (Pukelsheim, 1994). Stage J used a maximin Latin hypercube of 64 points over six settings and Gaussian-process emulators; the adoption rules required a better overall fit, no implausible target, the reliability-matched fall-to-spring correlation in range, and no other finding pushed out of its band.</p></div></details>
@@ -247,19 +306,16 @@
 
 <section aria-labelledby="heldout">
 <h2 id="heldout">Findings held out from calibration</h2>
-<p class="plain">The real test is findings the model never saw while it was being tuned. Of 38 such findings with a range to check against, the model reproduces 25 and misses 13. Because the evidence for these findings is not yet graded firm enough, the readings describe the model rather than pass or fail it.</p>
+<p class="plain">The real test is findings the model never saw while it was being tuned. Version 1.0.0 read them once, on the base used before version 1.2.0. Version 1.2.0 does not carry that reading, because it has not been read on the base this version ships on; it remains a result of versions 1.0.0 and 1.1.0.</p>
 <details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
 <div class="prose">
-<p>The held-out targets were read once on the version 1 base. Of the 46, 38 have a band, and 25 of those lie inside
-  it; 13 lie outside, among them interleaving's advantage on the first test, the benefit of worked examples for
-  novices, the benefit of refutation texts, the size of the self-serving bias, and sudden jumps in performance near a
-  transition between stages. None of these readings is a passed or failed test: no held-out target's evidence is yet
-  firm enough to count as one, so the readings describe the model. Every one of the 42 held-out targets with a detection
-  floor passed it.</p>
-<p>The same run measured each process model's <em>fingerprint</em>: the held-out targets that move clearly when the
-  process model is switched off. A process model with no fingerprint cannot be checked against held-out data, because
-  removing it changes nothing a target can see. Removing a process model moved 28 of the 46 held-out targets; 14 were
-  moved by no process model.</p>
+<p>A held-out target is set aside from fitting, and it can test the model only if no choice that shaped the model
+  could have depended on it. The registry keeps the clauses and bands of the held-out targets outside the public
+  repository. The same reading measured each process model's <em>fingerprint</em>: the held-out targets that move
+  clearly when the process model is switched off. A process model with no fingerprint cannot be checked against
+  held-out data, because removing it changes nothing a target can see. Those readings were made on the base used
+  before version 1.2.0 and are reported in versions 1.0.0 (DOI <a href="https://doi.org/10.5281/zenodo.24693808">10.5281/zenodo.24693808</a>)
+  and 1.1.0 (DOI <a href="https://doi.org/10.5281/zenodo.24987476">10.5281/zenodo.24987476</a>).</p>
 </div>
 </div></details>
 <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Definitions</summary><div class="inner"><p>A held-out target moves under an ablation when the mean over seeds of the paired difference, in units of the base's seed standard deviation, is at least 3 in size. The detection floor plants shifts in pseudo-ablation splits of the base seeds and requires a planted shift of four standard deviations to be found with the right sign in at least 80% of splits.</p></div></details>
@@ -267,7 +323,7 @@
 
 <section aria-labelledby="rivals">
 <h2 id="rivals">Rival explanations</h2>
-<p class="plain">For each process, there are other explanations that might fit the same evidence. The team built 39 of them into the simulator and checked whether any would change the advice. None reversed which teaching design comes out ahead; a few changed by how much.</p>
+<p class="plain">For each process, there are other explanations that might fit the same evidence. Many are built into the simulator as switches, so they can be run against the same targets. Version 1.0.0 sorted them against its design advice; that sort was read on an earlier base and is not a result of version 1.2.0.</p>
 <details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
 <div class="prose">
 <p>Each process model is tested against its rivals, not only against the model without it. A rival is screened in one
@@ -284,17 +340,13 @@
 </ul>
 <p>Where several forms of a process remain defensible, the default is chosen by testing them, not by argument. Each
   form is run on the same configuration and seeds, scored by how close its results come to every published finding it
-  affects, and given a probability of being the better form, starting from no preference. Version 1 chose three
-  defaults this way: how much one study session stores in memory, the cost of studying worked steps a learner already
+  affects, and given a probability of being the better form, starting from no preference. Three
+  defaults were chosen this way: how much one study session stores in memory, the cost of studying worked steps a learner already
   knows, and how a night of sleep acts on memory.</p>
-<p>Every rival with a built switch was then sorted against the design advice by a rule written before the run. A rival
-  changes the advice if switching it in moves a comparison clearly and a second, independent set of seeds confirms the
-  move. <strong>Of the 39 rivals sorted, 32 do not change the advice and 2 do not reach the base at all. No rival
-  reverses which design is ahead.</strong> Two rivals change the size of a comparison: when all learners share one
-  learning rate, or when a lesson's gain is capped by the curriculum, spaced retrieval's lead at 30 days grows. The
-  targets that separate these rivals move away from their published values under them, so version 1 keeps its default
-  forms. One rival with no target able to separate it, a form of coupling without growth of its own, changes the size
-  of the comparison of restudy with retrieval practice, which keeps its direction with a wider lead.</p>
+<p>Every rival with a built switch was then sorted against the design advice by a rule written before the run. That
+  sort was read on the base used before version 1.2.0, and it has not been read on the base version 1.2.0 ships on, so its
+  results, among them version 1.1.0's statement that no rival reversed a recommendation, are not claims of version
+  1.2.0. They remain in versions 1.0.0 and 1.1.0.</p>
 </div>
 </div></details>
 <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Definitions</summary><div class="inner"><p>A target separates a rival from the base when its move, divided by the target's own standard deviation, exceeds 1 and is at least three paired standard errors. A rival changes the advice when, on a search set of seeds, the paired difference is at least four standard errors and either at least 0.05 or a change of class, and a disjoint confirmation set repeats it with the same sign at three standard errors (a split-half rule).</p></div></details>
@@ -310,7 +362,8 @@
   2008</a>). LearnerSim does the same with rival forms. Three rival forms were carried together, each on or off, giving
   eight <em>configurations</em>: no memory of individual items; a single logistic response with no state of knowing
   but for a slip; and learners who do not get better at telling problem types apart. Each configuration was
-  history-matched on its own. All eight survived, the version 1 base among them.</p>
+  history-matched on its own. This reading was made on the base used before version 1.2.0 and is not carried into version
+  1.2.0.</p>
 <p>The advice is then judged without weighting any configuration, following methods that prefer a decision that holds
   across every plausible model over one that is best under a single model
   (<a href="https://doi.org/10.1145/3051457.3051463">Doroudi, Aleven &amp; Brunskill, 2017</a>;
@@ -338,12 +391,12 @@
   </tbody>
 </table>
 </div>
-<p class="prose">Version 1.0.0's own comparisons of these designs, with their sizes, are in <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0">its research release</a>. They are what the simulator predicts, not evidence about real learners.</p>
+<p class="prose">Version 1.0.0's own comparisons of these designs, with their sizes, are in <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0">its research release</a>. They are what the simulator predicts, not evidence about real learners. They were read on the base used before version 1.2.0, so they are not results of version 1.2.0. What version 1.2.0 found about teaching designs is under <a href="#known">known answers</a> and <a href="#mastery">mastery claims</a>.</p>
 </section>
 
 <section aria-labelledby="flights">
 <h2 id="flights">Test flights on real tutor data</h2>
-<p class="plain">The part of the model that estimates what a learner knows was tested on real tutoring records from students it had never seen, with every rule written down beforehand. It failed its first test, was fixed and passed. On the second test it was the only one of 12 models that correctly expected students to do a little worse after a break of a day or more.</p>
+<p class="plain">The part of the model that estimates what a learner knows was tested on real tutoring records from students it had never seen, with every rule written down beforehand. It failed its first test and was fixed. On the second test it left no detected drop in accuracy after a break of a day or more, where a standard logistic model left one.</p>
 <details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
 <div class="prose">
 <p>A <a class="term" href="glossary.html#flight"><strong>test flight</strong></a> is a prediction registered in advance and scored once on a public dataset that no
@@ -365,49 +418,25 @@
   (<a href="http://educationaldatamining.org/EDM2011/wp-content/uploads/proc/edm2011_paper5_full_Qiu.pdf">Qiu et al.,
   2011</a>).</p>
 <h3>Flight 1: failed, fixed, and flown again</h3>
-<p>On its first flight, on Bridge to Algebra 2006-07, E3 fell outside its registered bound: its AUC was 0.0202 below
-  Best-LR's, and its probabilities failed the calibration criterion. Every model left a drop after a break unpredicted.
-  The failure was diagnosed on data already used, and two changes were adopted, each checked against its own detection
-  floor first: items with few answers were pulled toward the average for their knowledge component, and a term was
-  added for the drop in accuracy after a break. Flown again on one half of Algebra I 2006-07, E3 passed: its AUC was
-  0.0024 below Best-LR's, within the bound of 0.02, and 0.065 above IRT's, and its probabilities were well calibrated
-  (expected calibration error 0.0054, against a limit of 0.02). Passing means E3 was within 0.02 of Best-LR, not that it
-  matched it.</p>
+<p>On its first flight, on Bridge to Algebra 2006-07, E3 failed, and the form of E3 flown then missed the drop after
+  a break. The failure was triaged and fixed on data already used: items with few answers
+  were pulled toward the average for their knowledge component, and a term was added for the drop in accuracy after a
+  break. E3 was then flown again on one half of Algebra I 2006-07.</p>
 <h3>Flight 2: retention over weeks</h3>
-<p>On the other half of Algebra I 2006-07, held untouched until then and scored on learners each model had not been
-  fitted on, E3 left no detected drop after a break of a day or more. Its <i>T</i> was +0.003 [&minus;0.003, +0.008];
-  Best-LR left a drop of &minus;0.063 [&minus;0.068, &minus;0.058] and IRT one of &minus;0.078 [&minus;0.084,
-  &minus;0.073]. Without its gap term, E3's <i>T</i> was &minus;0.067, close to Best-LR's. On next answers E3 and
-  Best-LR were close (AUC 0.802 against 0.801 on all answers). Among the published models scored beside it, two
-  attention-based deep models ranked next answers better, and every model other than E3 whose drop after a break was
-  measured left one.</p>
-</div>
-<div class="tablewrap">
-<table>
-  <caption>Flight 2, five learner folds. Next-answer AUC is shown as each model's difference from E3 on all answers;
-    <i>T</i> is read on answers not preceded by a request for a hint. The deep models' <i>T</i> is reported only.</caption>
-  <thead><tr><th scope="col">Model</th><th scope="col">AUC minus E3's [95%]</th><th scope="col"><i>T</i> [95%]</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">AKT</th><td class="num">+0.0107 [+0.0095, +0.0119]</td><td class="num">&minus;0.031 [&minus;0.037, &minus;0.027]</td></tr>
-    <tr><th scope="row">simpleKT</th><td class="num">+0.0060 [+0.0048, +0.0071]</td><td class="num">&minus;0.034 [&minus;0.039, &minus;0.030]</td></tr>
-    <tr><th scope="row">E3</th><td class="num">0 (reference)</td><td class="num">+0.003 [&minus;0.003, +0.008]</td></tr>
-    <tr><th scope="row">IEKT</th><td class="num">&minus;0.0003 [&minus;0.0015, +0.0010]</td><td class="num">&minus;0.041 [&minus;0.047, &minus;0.036]</td></tr>
-    <tr><th scope="row">Best-LR</th><td class="num">&minus;0.0017 [&minus;0.0026, &minus;0.0006]</td><td class="num">&minus;0.063 [&minus;0.068, &minus;0.058]</td></tr>
-    <tr><th scope="row">LPKT</th><td class="num">&minus;0.0024 [&minus;0.0035, &minus;0.0013]</td><td class="num">&minus;0.040 [&minus;0.045, &minus;0.035]</td></tr>
-    <tr><th scope="row">DKT</th><td class="num">&minus;0.0091 [&minus;0.0103, &minus;0.0078]</td><td class="num">&minus;0.042 [&minus;0.048, &minus;0.036]</td></tr>
-    <tr><th scope="row">Elo with a general level</th><td class="num">&minus;0.0131 [&minus;0.0139, &minus;0.0123]</td><td class="num">&minus;0.069 [&minus;0.074, &minus;0.064]</td></tr>
-    <tr><th scope="row">BKT</th><td class="num">&minus;0.0537 [&minus;0.0554, &minus;0.0516]</td><td class="num">&minus;0.081 [&minus;0.087, &minus;0.076]</td></tr>
-    <tr><th scope="row">PFA</th><td class="num">&minus;0.0548 [&minus;0.0564, &minus;0.0528]</td><td class="num">&minus;0.083 [&minus;0.088, &minus;0.077]</td></tr>
-    <tr><th scope="row">Running proportion correct</th><td class="num">&minus;0.0740 [&minus;0.0762, &minus;0.0721]</td><td class="num">&minus;0.090 [&minus;0.096, &minus;0.084]</td></tr>
-    <tr><th scope="row">IRT</th><td class="num">&minus;0.0759 [&minus;0.0798, &minus;0.0717]</td><td class="num">&minus;0.078 [&minus;0.084, &minus;0.073]</td></tr>
-  </tbody>
-</table>
+<p>On the other half of Algebra I 2006-07, held untouched until then and scored with five learner folds, so that every
+  model was scored on learners it had not been fitted on, E3 left no detected drop after a break of a day or more. Its
+  <i>T</i> was +0.003 [&minus;0.003, +0.008], inside the registered band of &plusmn;.03, where Best-LR left a drop of
+  &minus;0.063 [&minus;0.068, &minus;0.058] unpredicted. The registration was written before the held-out half was
+  opened, gave a pass a prior chance of .13, and the held-out answers were read once. Version 1.2.0 carries this result
+  unchanged from version 1.1.0, whose Table 6 gives the other models scored beside them; the release rates it
+  moderate.</p>
 </div>
 <div class="prose">
 <p><strong>What the pass does and does not show.</strong> It shows that a term for the drop after a break predicts that
   drop on this corpus. It does not show that the drop is forgetting: three other explanations (the learner's position
-  in the curriculum, effects of the day, and the weekday, time of day or point in the term) were not excluded as the
-  whole drop, and seven more could not be tested on these data.</p>
+  in the curriculum, the day and the time) were excluded only as the whole drop. It reads one corpus, one subject and
+  one tutor, and no break longer than that corpus's longest. E3 also counts a learner's answers within a session as
+  independent; whether that moves the result has not been read.</p>
 </div>
 </div></details>
 <details class="depth tech"><summary><span class="tag">For researchers and engineers</span>Definitions</summary><div class="inner"><p><i>T</i> is computed within strata of answer kind and first try: for each learner, the mean residual (answer minus predicted chance) of answers a day or more after the previous answer on the same knowledge-component combination, minus the mean residual of answers within the same sitting; <i>T</i> is the mean over learners, with a 95% percentile bootstrap over learners. The registered comparisons are read on answers not preceded by a request for a hint, because the tutor's files score a hint-first step as a wrong first attempt.</p></div></details>
@@ -415,19 +444,131 @@
 
 <section aria-labelledby="benchmark">
 <h2 id="benchmark">Beside published knowledge-tracing models</h2>
-<p class="plain">Compared with published models on records from a different tutoring program, the estimator ranked fourth of eight at predicting the next answer.</p>
+<p class="plain">Compared with published models on records from a different tutoring program, the estimator ranked fourth of eight at predicting the next answer. The rank is not a tested difference, and it could change if the other models were trained for longer.</p>
 <details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
 <div class="prose">
 <p>An earlier research release scored published knowledge-tracing models under one protocol on three tutor corpora
   (<a href="https://doi.org/10.5281/zenodo.24484160">Porcaro, 2026</a>). E3 was scored under the same protocol. On EDM
-  Cup 2023 (<a href="https://doi.org/10.17605/OSF.IO/YRWUH">Heffernan &amp; Prihar, 2023</a>), the one corpus on which E3
-  made no design choice, its mean AUC of 0.8320 was the fourth highest of eight models, 0.0062 below AKT's and above
-  DKT's and every logistic model's. On the two corpora on which it was developed, it was below Best-LR. These are
-  readings of single fits, not tested differences.</p>
-<p>After the flights, version 1 changed how E3 discounts older evidence: it now follows the activation law of
-  <a href="https://doi.org/10.1207/s15516709cog0000_14">Pavlik and Anderson (2005)</a>, chosen by comparing seven forms of
-  forgetting on simulated learners. In that form E3 scored a mean AUC of 0.8344 on EDM Cup 2023, still fourth. That
-  form has not flown, so whether it also leaves no drop after a break unpredicted has not been tested.</p>
+  Cup 2023 (<a href="https://doi.org/10.17605/OSF.IO/YRWUH">Heffernan &amp; Prihar, 2023</a>), a corpus not used to
+  develop it, E3 in version 1.2.0's default form, which discounts older evidence by the activation law of
+  <a href="https://doi.org/10.1207/s15516709cog0000_14">Pavlik and Anderson (2005)</a>, scores a mean AUC of 0.8344
+  (lowest fold 0.8317, highest 0.8379), inside the range registered for it before any run. In single unpaired fits that
+  places it fourth of eight models, about .001 below the model above it (IEKT, .8353) and .005 above the one below
+  (DKT, .8291), and above Best-LR. The benchmark trained its deep models for at most 20 epochs, stopping after two
+  without improvement, and did not record where each fit stopped, so some of their scores may be floors and the order could
+  change with longer training. The form as flown scored 0.8320. The release rates the claim low: that
+  form's range was registered with the flown form's score already known, and the rank rests on a gap of about .001,
+  inside the range of the folds. Version 1.2.0's default form has not flown.</p>
+<h3>Decaying old evidence before predicting</h3>
+<p>E3 discounts old evidence when it next updates. An alternative decays the evidence for the time elapsed before each
+  prediction. On held-out answers after gaps of 7 days or more, the difference in log loss per answer, the current
+  read's minus the alternative's, is &minus;0.0058 [&minus;0.0076, &minus;0.0041] on ASSISTments 2017 and +0.0063
+  [+0.0037, +0.0088] on Bridge to Algebra 2006-07: decaying first helps on one corpus and hurts on the other, so it was
+  not adopted. The default stays,
+  with a caveat for long gaps. Both corpora were used in developing E3; the release rates the claim moderate.</p>
+<h3>How long a unit's evidence stays informative</h3>
+<p>On one tutoring corpus (XES3G5M, already used in developing E3), a learner's standing on a unit predicts the first
+  attempt at a new item of that unit less well the longer the unit has gone unpracticed: the weight of a term that
+  halves every 30 days is +0.739 [+0.451, +1.027]. Fitted as an
+  exponential, the weight's half-life is about 21 days, with a learner bootstrap of 15 to 45 days; no half-life was
+  registered, so that value is reported, not tested. The
+  reading is not by itself evidence of fading: a drift in the learner's general level from day to day, as measured on
+  this corpus, can produce a fall of this size with no fading at all, and the study's checks held no world with such a
+  drift. It does not set how fast E3 lets old evidence decay, and it does not show whether the learner forgets. The
+  release rates the claim very low.</p>
+</div>
+</div></details>
+</section>
+
+<section aria-labelledby="structure">
+<h2 id="structure">What the estimator can miss</h2>
+<p class="plain">E3 relates skills in pairs. In the simulator's own generator, that form misses prerequisites of a kind where a skill depends partly on the weaker of two others. Whether real learners show that structure has been tested once, on one corpus, and it was not detected.</p>
+<details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
+<div class="prose">
+<p>A test for structure that pairs cannot represent finds this kind of conjunctive structure beyond E3's pairwise
+  model in LearnerSim's generator at 20,000 learners. The three-way excess over the pairwise model is +0.086 [+0.064,
+  +0.108]. Matched worlds without such structure read +0.030 [&minus;0.012, +0.071] on the same test, so the excess beyond
+  them is +0.056 [+0.015, +0.097]. The release rates this moderate: it is read only at 20,000 learners, and in four of
+  five worlds. On the training learners of a public
+  tutoring corpus (XES3G5M), read at the grain of curriculum modules, the same kind of test detected no conjunctive or
+  disjunctive structure: the registered pooled excess over 13 module pairs is &minus;0.039 [&minus;0.105, +0.026]. For
+  one of the 13 the question could not be answered; without it, read after the fact, the excess is &minus;0.051
+  [&minus;0.127, +0.026].</p>
+<p>A second reading, on half of one tutor's logs (KDD Cup 2010 Bridge to Algebra 2008-09, half A, already used in an
+  earlier flight), asked how learners do on their first attempt at a set of skills they have not used together. 1,106
+  learners made 8,088 such attempts. They were answered better than the product of the parts predicts, by +0.49
+  logits [+0.43, +0.55], and were only weakly tied to the parts, with a slope of +0.25 [+0.14, +0.36]. In a simulated
+  world that follows the product on the same record, the same statistics read +0.207 to +0.330 and 0.93 to 1.18. So
+  the product of the parts is not that half's law for such attempts, though which law it follows is not shown. The
+  release rates the claim low.</p>
+<p>A study asked whether, across simulated worlds, the share of what learners know carried by a general factor
+  predicts faster early learning. On version 1.2.0's base its detection floor fails, so the question is unanswered
+  (rated very low).</p>
+</div>
+</div></details>
+</section>
+
+<section aria-labelledby="mastery">
+<h2 id="mastery">When a mastery claim may be made</h2>
+<p class="plain">A <a class="term" href="glossary.html#mastery-claim">mastery claim</a> promises that most of the learners it is issued to really have mastered the skill. On simulated learners, whose true level is known, E3's claims do not yet keep that promise within the tolerance the proof allows. None of these results has been read on real learners.</p>
+<details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
+<div class="prose">
+<p><strong>E3's scoped claims over-promise when they are issued.</strong> Of the learners E3 issues a claim to, the
+  share who meet the cut should be at least the claims' mean probability less a tolerance of .05. Read at the first
+  claim for each learner and skill, it falls short by +0.069 [+0.064, +0.072], above the tolerance. A held-out check of
+  a different statistic agrees in direction: claims expected to hold at .976 held at .872. So the proof's guarantee does
+  not yet license claims at a threshold of .95 from E3 as it stands. The release records this claim as contradicted,
+  rated low.</p>
+<p><strong>A model of lapses keeps the promise, for few learners.</strong> A claim that covers tasks which do not
+  announce the skill they need can be read through a model that predicts how learners do on such tasks. LAPSE-RLC, a
+  lapse model with terms for recency, the learner and the skill, does this. On fresh simulated worlds its claims keep
+  their promise: on claims next to a skill taught earlier, the shortfall is &minus;0.054 [&minus;0.071, &minus;0.043],
+  on the safe side. But it claims only 0.7% of the learner-skills next to a skill taught earlier, and .123 [.120, .127]
+  of all eligible learner-skills. From version 1.2.0 LearnerSim reads a mastery claim this way by default (decision
+  D0075). The release rates the claim moderate.</p>
+<p><strong>What a claim states.</strong> A mastery claim states the learner's score on a typical day with its
+  interval, and names the task condition it covers, unannounced by default. The evidence: E3's miss on the day a claim
+  is made comes from the change of cue when the curriculum switches to a new skill, not from forgetting; announcing the
+  skill removes the whole pattern (the share removed is 1.03 [1.02, 1.04]). Rated low.</p>
+<p><strong>Mixed practice after a switch: recommendation withdrawn.</strong> Replacing part of the practice after each
+  curriculum switch with unannounced items of earlier skills (S30) still raises learning on unannounced tasks in the
+  simulated course. But its gain in claims did not hold when read again on the corrected base: .027 [.025, .029]
+  against .029 without it, a difference of &minus;0.0013 [&minus;0.0034, +0.0005]. Its model of lapses did not
+  converge, nor did the standard repair registered before it ran, so the recommendation is withdrawn. S30 stays a
+  switch that is off by default. The release records the claim as contradicted, rated very low.</p>
+</div>
+</div></details>
+</section>
+
+<section aria-labelledby="observability">
+<h2 id="observability">What a tutor's records can tell apart</h2>
+<p class="plain">Some questions a designer needs answered cannot be answered from the records a tutor usually keeps, however many learners there are, because two different worlds produce exactly the same records. Version 1.2.0 works these out exactly in small stated worlds, proves several in Lean, and names the changes in what is observed that separate them.</p>
+<details class="depth"><summary><span class="tag">More detail</span>The full account</summary><div class="inner">
+<div class="prose">
+<ul>
+  <li><strong>Both prerequisites, or either?</strong> When a curriculum offers a skill only after both of its
+    prerequisites are mastered, a snapshot of mastery, an answer log and the joint rates of every pair of skills give
+    the same records whether the skill needs both, either one, a weighted sum of them, or neither. Proved in Lean.</li>
+  <li><strong>Spillover or a common cause?</strong> A log read at one lag cannot tell a factor common to two domains
+    from a world in which one domain spills over into the other; the twin reads a spillover of 4/11 where there is
+    none. A second lag separates them. Both proved in Lean.</li>
+  <li><strong>Help learners choose.</strong> When learners choose help for reasons the log does not record, the logged
+    difference can have the opposite sign to help's effect: in the stated world help raises success by +0.15 on
+    average, and the logged difference is &minus;0.29 (both proved in Lean). From the log alone, help's effect is
+    bounded only by [&minus;0.645, +0.355]. Assigning help at random, or a pretest, separates the two worlds with 76
+    and 15 learners.</li>
+  <li><strong>A better forecast is not transfer.</strong> A gain in forecasting a learner's first answer on a new unit,
+    of the size one added term gave on a tutoring corpus (XES3G5M), is not evidence that success on a neighboring unit transfers to it, nor a
+    mastery claim: the neighbor's effect is bounded only by [&minus;0.49, +0.52].</li>
+  <li><strong>Four claims at 90% each.</strong> When each of four claims about a skill (two contexts, two delays) holds
+    for 90% of learners, the share for whom all four hold is fixed only within [0.60, 0.90], at the exact law; knowing
+    every pair narrows it to [0.63, 0.66]. The bound from four rates is proved in Lean.</li>
+</ul>
+<p>These are results about the stated worlds, not about whether real learners take those forms. In LearnerSim's
+  simulation of seven observation designs, items never seen in practice and probes before and after practice were the
+  cheapest designs for three targets: probes before and after practice separated a spillover from a common cause with
+  41 [37, 45] learners. But an assigned order, run only for the two targets on prerequisites, was the weakest design, no design separated a gate's form at all, and
+  none separated a prerequisite's direction at 1,500 learners. The release rates each of these claims low.</p>
 </div>
 </div></details>
 </section>
@@ -436,21 +577,28 @@
 <h2 id="proofs">What is proved about mastery claims</h2>
 <p class="plain">A machine-checked proof in Lean shows that if six stated conditions hold, a
   <a class="term" href="glossary.html#mastery-claim">mastery claim</a> is right for at least the share of learners it promises, less a stated margin. It
-  does not show that the conditions hold. The <a href="proofs.html">Proofs page</a> sets out each condition, what it
-  needs checked, the supporting results and what they do not show.</p>
+  does not show that the conditions hold, and on version 1.2.0's simulated learners one of them, the estimator's
+  calibration on the learners it claims, is not met. Version 1.2.0 adds proofs about what a tutor's records can tell
+  apart, and a specification of its claim readers. The <a href="proofs.html">Proofs page</a> sets out each condition,
+  what it needs checked, the supporting results and what they do not show.</p>
 </section>
 
 <section aria-labelledby="limits">
 <h2 id="limits">What the results do not show</h2>
 <div class="prose">
 <ul>
-  <li><strong>The design comparisons are the simulator's output</strong> under its stated assumptions, not a claim that a
-    design will cause the same difference with real learners.</li>
+  <li><strong>The simulator's results are the simulator's output</strong> under its stated assumptions, not a claim
+    that a design will cause the same difference with real learners. Of version 1.2.0's 19 claims, none is rated high
+    certainty.</li>
   <li><strong>Ages and subject.</strong> The simulator is calibrated for school mathematics at ages 8 to 11, but many of
-    its targets come from other ages. Of the public datasets used, only the TIMSS 2023 Longitudinal study is of learners
-    in the simulated range. The flights used algebra courses whose files do not record the learners' grades.</li>
+    its targets come from other ages. Of the datasets in the release's table of datasets, three hold learners in
+    the simulated range: the TIMSS 2023 Longitudinal study, XES3G5M (third-grade students, as its provider describes them)
+    and the part of the Eedi data answered at ages 8.0 to 11.99. The flights used algebra courses whose files do not record the learners' grades.</li>
   <li><strong>One corpus for the flights.</strong> Both flights used one subject, one tutor and one era of learners. A
     pass there does not show that E3 predicts retention on other platforms, subjects or ages.</li>
+  <li><strong>Mastery claims on simulated learners only.</strong> Every result on mastery claims reads the simulator,
+    whose learners are not shown to stand for real ones. E3 counts a learner's answers within a session as
+    independent, so on real learners whose answers share error its intervals are narrower than the data support.</li>
   <li><strong>Small numbers of seeds.</strong> Simulator readings are means over a few seeds. A difference smaller than
     about three seed standard errors is reported as no clear change, not as no change.</li>
   <li><strong>Model-graded evidence.</strong> The targets' evidence grades come from AI graders with no human reference.</li>
@@ -467,14 +615,14 @@
   setting or formula changes, and a change then waits for the next registered run on fresh seeds. Runs made while
   designing the model are design history, not evidence.</p>
 <p>The research and writing were carried out by the author, David S. Porcaro, over about three months of near-daily
-  work with Claude Code (Claude Opus 5.5, Anthropic), an AI coding agent. Version 1's targets were graded by AI models,
+  work with Claude Code (Claude Opus 5.5, Anthropic), an AI coding agent. The simulator's targets were graded by AI models,
   and the reviews each process model must answer include one from a different family of AI model. The author works with
   the Learning Design Alliance, which also builds learning authoring software. The model's settings, code and records
   are published in full, and the test flights were registered and their code checked before any held-out data were
   read.</p>
 <p>No dataset is redistributed with the release. The simulator itself reads no data, so every simulator result can be
   recomputed from the code and the seeds alone, and the release ships a script that reruns each analysis and compares
-  its output with the published one. The pages of this site were also drafted with an AI agent, from the version 1
+  its output with the published one. The pages of this site were also drafted with an AI agent, from the version 1.2.0
   release and the LearnerSim repository.</p>
 </div>
 </section>
@@ -483,12 +631,15 @@
   <p>LearnerSim is an open simulator of learning, developed in the public repository
     <a href="https://github.com/Learning-Design-Alliance/LearnerSim">LearnerSim on GitHub</a>. Its code is under the MIT License; its text, records and documentation
     are under the Creative Commons Attribution 4.0 International license (CC BY 4.0).</p>
-  <p>Version 1 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.0.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
-    (Porcaro, 2026). Every number on these pages is copied from that release, except the figures marked "now", on the
+  <p>Version 1.2.0 is reported in the research release <a href="https://github.com/Learning-Design-Alliance/learning-research-reports/tree/main/learning-model-2026/1.2.0"><cite>An Open, Bottom-Up Simulator of Learning</cite></a>
+    (Porcaro, 2026; DOI 10.5281/zenodo.25579774). Every number on these pages is copied from that release, except the figures marked "now", on the
     home page and the <a href="progress.html">Progress</a> page, which are dated and move on between releases, and on
     the <a href="proofs.html">Proofs</a> page and the brief <a href="all-components.html">When every part must be
     passed</a>, which name their own sources. Where this site and the release differ, the release is the authority. Terms are defined in the <a href="glossary.html">glossary</a>.</p>
 </footer>
 </div>
+<footer class="lda-foot is-simulator"><nav aria-label="Learning Design Alliance"><a class="mark" href="https://www.learningdesignalliance.org" aria-label="Learning Design Alliance"><svg aria-hidden="true" focusable="false" width="157" height="68" viewBox="35 40 157 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M156.697 100C157.088 100 157.444 100.228 157.606 100.584L160.353 106.584C160.655 107.246 160.171 108 159.442 108H139.303C138.912 108 138.556 107.772 138.394 107.416L135.648 101.416C135.345 100.754 135.829 100 136.558 100H156.697ZM53.4473 40C54.4823 40.0001 54.9531 40.3765 54.9531 41.0352C54.9531 41.694 54.6705 41.9767 54.0117 42.4473L51.0938 44.6113C50.0585 45.3643 49.9648 45.6474 49.9648 47.1533V97.7881H69.0703C73.8702 97.7881 75.2818 96.9407 77.1641 93.835L79.7998 89.5996C80.1365 89.0104 80.3981 88.6483 80.9883 88.5781V47.1533C80.9883 45.6474 80.8937 45.3643 79.8584 44.6113L76.9414 42.4473C76.2826 41.9767 76 41.694 76 41.0352C76.0001 40.3764 76.4706 40 77.5059 40H103.671C122.871 40.0002 136.235 53.0826 136.235 72C136.235 90.9174 122.871 104 103.671 104H36.5059C35.4708 104 35.0002 103.623 35 102.965C35 102.306 35.2826 102.023 35.9414 101.553L38.8584 99.3877C39.8937 98.6348 39.9883 98.3526 39.9883 96.8467V47.1533C39.9883 45.6474 39.8937 45.3643 38.8584 44.6113L35.9414 42.4473C35.2826 41.9767 35 41.694 35 41.0352C35.0001 40.3764 35.4707 40 36.5059 40H53.4473ZM145.312 40C146.169 40 146.456 40.2792 146.885 41.1855L176.27 102.536C176.77 103.512 176.127 104 175.197 104H167.619C166.69 104 166.475 103.651 166.046 102.814L136.589 41.4639C136.16 40.5577 136.733 40 137.662 40H145.312ZM160.867 40C161.725 40 162.011 40.2792 162.44 41.1855L191.825 102.536C192.326 103.512 191.682 104 190.753 104H183.175C182.245 104 182.031 103.651 181.602 102.814L152.145 41.4639C151.716 40.5577 152.288 40 153.218 40H160.867ZM90.9648 97.9766H100.847C115.058 97.9766 125.694 90.0704 125.694 72C125.694 53.9295 115.058 46.0234 100.847 46.0234H90.9648V97.9766Z" fill="currentColor"/>
+</svg></a><a class="lda" href="https://www.learningdesignalliance.org">Learning Design Alliance</a><a href="https://reports.learningdesignalliance.org">Research reports</a><a href="index.html" aria-current="true">Simulator</a><a href="https://wiki.learningdesignalliance.org">Wiki</a></nav></footer>
 </body>
 </html>
