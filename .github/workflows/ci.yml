@@ -106,6 +106,8 @@ jobs:
       - name: Every constant in world.py is registered at its value (model/constants_registry.py)
         working-directory: model
         run: python3 constants_registry.py --check
+      - name: How far a source was read takes five words and no others, PARTIAL included (checks/test_constants_read_level.py)
+        run: python3 checks/test_constants_read_level.py
       - name: The evidence claims and principles pass their checker, and planted faults fail it (checks/test_ontology.py, #624)
         run: python3 checks/test_ontology.py
       - name: The graph analysis runs on the public registry, held-out targets' sealed harnesses skipped (model/graph_analysis.py)
