@@ -398,6 +398,12 @@ jobs:
           # the code before the switch is read from git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 checks/test_elim_own_only.py
+      - name: "The coupling membership trial's arithmetic (experiments/coupling-membership-trial/test_stats.py, trial.py selfcheck)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          python3 experiments/coupling-membership-trial/test_stats.py
+          python3 experiments/coupling-membership-trial/trial.py selfcheck
       - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
         run: python3 checks/test_disc_v2_sealing.py
   # The state estimator's own tests, apart from `spec` so that the two run at once.
