@@ -1,0 +1,12 @@
+# Copy this file to contributing/datasets/<short-name>.yaml and fill it in. A pointer only: never add data here.
+name: ""
+link: ""             # the dataset's own page: https://...
+owner: ""            # who publishes it
+license: ""          # its name, as the page gives it: "CC BY 4.0". Write "not stated" if there is none.
+license_link: null   # where the license or terms are stated
+how_to_get: ""       # download | sign up | ask the owner
+who: ""              # who the learners are: ages, setting, country, how many
+what: ""             # what one row is, and what was recorded: "one row per answer, with the time and the question"
+ai_allowed: ""       # may AI tools process it? yes | no | not stated
+useful_for: ""       # what in the model it could test, in plain words. "Not sure" is fine.
+added_by: ""         # your GitHub name, or "anonymous"

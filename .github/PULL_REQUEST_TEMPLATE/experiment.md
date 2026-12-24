@@ -2,28 +2,13 @@
 
 Closes #<issue>
 
-- experiments/<id>/preregistration.md committed in an earlier commit than any result:
-- Power run behind N:
-- Ethics approval and consent protocol (not a platform's terms of service):
-- Aggregates returned (no row-level data):
+- `experiments/<id>/preregistration.md`, committed before any result:
+- How the number of learners was chosen (the simulator run behind it):
+- Ethics approval and consent (a platform's terms of service are not consent):
+- [ ] Totals only; no row of data.
 
-## Checks (CI runs all of these; run them locally first)
+## Checks
 
-- [ ] `python3 tools/namecheck.py .` finds nothing
-- [ ] `python3 tools/check_targets_reads.py` passes
-- [ ] `python3 checks/fast_tier.py` passes (IDENTITY byte-identical unless this change says why not)
-- [ ] `python3 checks/estimator_smoke.py` passes
-- [ ] `python3 tools/check_prereg.py` passes (a study's plan was committed before its results)
-- [ ] `python3 tools/check_band_review.py` lists no guarded change, or a band review is linked below
-- [ ] `python3 tools/check_wiki_refs.py` run; any figure this change cites has, or is getting, its learning-wiki record
+- [ ] `python3 tools/check_my_change.py` says Ready. If something is left, say what: asking here is fine.
 
-## Band review (only if a band, target, fast target, plant or reference changes)
-
-Link: <!-- an issue or document with the review; a maintainer adds the band-review label -->
-
-## Model outputs
-
-- [ ] This change moves no model output (defaults byte-identical), **or** it is a switch that is off by default
-- [ ] If it would move the release base: it says so here; it waits for the monthly validation and needs a D-record
-
-Who did the work (a person, or an agent and who ran it):
+**Who did the work, and how to credit them** (a person; or an AI tool, and who ran it):
