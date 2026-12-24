@@ -1685,6 +1685,15 @@ class World:
             return self.k_tilde.copy()
         return self.k_tilde + self.theta @ self.M.T
 
+    def below_limit(self, i, k, x):
+        """Whether every x is certainly at or below limit()[i, k], read from those cells alone (the whole matrix is a
+        product over every learner and component). The two sums round differently, by less than 1e-13 of the sum of their
+        absolute terms; 1e-9 of it is taken off here, so True is certain and False means only "read limit()"."""
+        if ABL_GROWTH_COUP:
+            return False
+        own, links = self.k_tilde[i, k], self.theta[i] * self.M[k]
+        return bool(np.all(x <= own + links.sum(1) - 1e-9 * (np.abs(own) + np.abs(links).sum(1))))
+
     def capacity(self):
         if COND_LEVEL or CARRY_KAPPA:  # D0036
             return 0.8 * _cond_eff(self) + (3.0 + 0.8 * self.b + 0.25 * (self.day + 360 * self.cycle) / 180)
@@ -5252,8 +5261,10 @@ def _g9_set_ret(w: World, i, k, new):
     d = w.g9_G[i, k] * (new - w.g9_ret[i, k])
     th = w.theta[i, k]
     lo = w.theta0[i, k] if not G9_DL else np.maximum(w.theta0[i, k], _g9_dl_floor(w, i, k))
-    w.theta[i, k] = np.where(d >= 0, np.minimum(th + d, np.maximum(w.limit()[i, k], th)),
-                             np.maximum(th + d, np.minimum(th, lo)))
+    up, rise = th + d, d > 0
+    if rise.any() and not w.below_limit(i[rise], k[rise], up[rise]):  # else the cap changes nothing
+        up = np.minimum(up, np.maximum(w.limit()[i, k], th))
+    w.theta[i, k] = np.where(d >= 0, up, np.maximum(th + d, np.minimum(th, lo)))
     w.g9_ret[i, k] = new
 
 

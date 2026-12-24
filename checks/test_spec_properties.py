@@ -336,6 +336,9 @@ class _Cells:
     def limit(self):
         return self._L.copy()
 
+    def below_limit(self, i, k, x):
+        return False                                         # certain of nothing, so the updates read limit()
+
     def pairs(self):
         k = np.arange(self.theta.shape[1])
         return np.zeros_like(k), k
