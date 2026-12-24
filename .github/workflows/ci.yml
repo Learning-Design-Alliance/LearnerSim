@@ -587,6 +587,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_world_speed.py
+      - name: "Pattern runs that leave out the side experiments nobody asked for: each leaves the main classroom exactly as it was, and nothing else in the code calls one (checks/test_patterns_keep.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_patterns_keep.py
       - name: "The quit log (checks/test_quit_log.py)"
         env:
           OMP_NUM_THREADS: "1"
