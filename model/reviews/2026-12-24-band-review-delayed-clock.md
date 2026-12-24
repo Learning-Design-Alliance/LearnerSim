@@ -36,6 +36,8 @@ stored reference is regenerated, because delayed statistics move, so it is revie
 
    The band column is filled where the registry holds a numeric band. The stability reading `ST3` is not computed by
    this run, so its move was not measured.
-5. **Held-out statistics** were dropped before anything was saved or printed. Whether any moved was not looked at.
+5. **The state estimator's smoke reference** (`checks/reference/e3-smoke-actr-seed0-obs0.json`) is remade too. One float moves,
+   `W2/ece_minus_oracle`, .0538 to .0581: the 30-day test E3's claims are scored against is a delayed test. E3 is unchanged.
+6. **Held-out statistics** were dropped before anything was saved or printed. Whether any moved was not looked at.
 
 **Verdict.** A code defect is fixed. No band is set or changed, no target enters or leaves its band, and nothing is re-tuned.

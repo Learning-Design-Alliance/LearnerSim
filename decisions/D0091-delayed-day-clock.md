@@ -23,6 +23,10 @@ example designs, delayed scores moved by about .002 or less; one of 16 passed 2 
 effect to pass and "problems before teaching" (B8) from pass to fail on seeds 0 to 5; on ten further seeds, run because of
 that, no verdict differed. Both comparisons sit near the 2 standard error line.
 
+**The state estimator's smoke reference** moves in one float, `W2/ece_minus_oracle`, .0538 to .0581: E3's 30-day claims are
+scored against a delayed test, which now draws the delayed day's occasion state. E3 itself is unchanged. The stored recovery
+results behind E3 (`estimator_recovery.py`) were made before this fix and are not re-run here.
+
 **Not changed.** Working-memory capacity still grows with the count of school days, so a delayed answer is read at the
 practice day's capacity (.007 low after a week). Streams keyed on the school day itself (`probe_u`, `LOW_STAKES`) stay so.
 A jump still runs no school day: no lessons, daily state or weekly beliefs. No band, constant or default is re-tuned.
