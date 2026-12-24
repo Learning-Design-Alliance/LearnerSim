@@ -17145,7 +17145,7 @@ entries:
     locator: NONE
     read_level: NONE
   quantity_measured: none (a switch)
-  quantity_used: '1: the component decay multiplies G9''s stored labile gain G by the factor it applies to theta above the floor, so the labile part is lost once (by the level''s ret) and not again by the component decay; 0: G is left alone (the release)'
+  quantity_used: '1: the component decay multiplies G9''s stored labile gain G by the factor it applies to theta above the floor, so the labile part is lost once (by the level''s ret) and not again by the component decay; 0: G is left alone; 2 and 3 (rivals, D0089): the labile part loses at most what theta loses, or keeps the share of the gain over theta0 that theta keeps'
   match:
     verdict: n/a
     reason: a switch, scale or unit, not a sourced number

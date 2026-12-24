@@ -140,6 +140,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_g9_durable_laws.py
+      - name: "The slow step's split between the labile and the durable part against its documented laws (checks/test_g9_split_laws.py; D0060, D0089)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_g9_split_laws.py
       - name: "A delayed check ends the day of the last practice before it jumps, drawing nothing (checks/test_end_of_day.py)"
         env:
           OMP_NUM_THREADS: "1"
@@ -497,6 +501,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_pair_keep.py
+      - name: "The gain passed to an untaught neighbour, the read-out of K55a_near_ratio_dm (checks/test_near_transfer.py, #375)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_near_transfer.py
       - name: "The evaluator's own tests (model/evaluator/test_evaluator.py)"
         env:
           OMP_NUM_THREADS: "1"

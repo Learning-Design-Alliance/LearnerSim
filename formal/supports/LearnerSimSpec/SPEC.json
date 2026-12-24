@@ -913,6 +913,13 @@
  "unchanged": [
   {
    "file": "model/world.py",
+   "function": "decay_to",
+   "from": "11aa7b1035e880ebd05fa7ad3fa72fc18eca948a61562a52e1310655515c8378",
+   "to": "e30b8ffb25c3dc9e7871d3230ac03b7f15712c9e43a00299dc571a7e19391cf1",
+   "reason": "G9_GFIX 2 and 3 (D0089), two other splits of the component decay's loss between the labile and the durable part, computed by _gfix_kept: at 1, the default, G is multiplied by the same factor as before, every line the spec covers runs as before and the outputs are byte-identical (the fast tier). The spec's compStep is form 1"
+  },
+  {
+   "file": "model/world.py",
    "function": "attempt",
    "from": "c28cc7f2794fa500442f0881d0b81c29b542ec3f9a9617c15b902b9c555678bf",
    "to": "92b2523c7c4fca010ec4280437292586bbb79e26f364f8583a8f2c741e25273b",
