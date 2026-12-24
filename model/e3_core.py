@@ -38,13 +38,11 @@ D_LO, D_HI = 0.01, 25.0
 
 
 def sigmoid(z):
+    """1 / (1 + e^-z) where z >= 0 and e^z / (1 + e^z) below: both are over 1 + e^-|z|, so one exponential serves the
+    whole array, with the same bits as taking the two halves apart (checks/test_e3_speed.py)."""
     z = np.asarray(z, float)
-    out = np.empty_like(z)
-    pos = z >= 0
-    out[pos] = 1.0 / (1.0 + np.exp(-z[pos]))
-    ez = np.exp(z[~pos])
-    out[~pos] = ez / (1.0 + ez)
-    return out
+    e = np.exp(-np.abs(z))
+    return np.where(z >= 0, 1.0, e) / (1.0 + e)
 
 # ---------------------------------------------------------------- the penalised item fit (stage 1)
 MIN_AB = 30                                   # an item with fewer rows sits at its group centre
@@ -75,19 +73,20 @@ def _scoring(w, theta, it, y, wt, c, d, I, bG, laG, iters=100, tol=1e-7):
     b, la = w[:I].copy(), w[I:].copy()
     span = d - c
     for _ in range(iters):
-        a = np.exp(la)
-        z = a[it] * (theta - b[it])
+        ar = np.exp(la)[it]
+        z = ar * (theta - b[it])
         L = sigmoid(z)
         P = np.clip(c + span * L, 1e-9, 1 - 1e-9)
         dPz = span * L * (1 - L)
-        g = wt * (y - P) / (P * (1 - P)) * dPz
-        fz = wt * dPz * dPz / (P * (1 - P))
-        ar = a[it]
+        pq = P * (1 - P)
+        g = wt * (y - P) / pq * dPz
+        fz = wt * dPz * dPz / pq
+        fa = fz * ar
         gb = -np.bincount(it, g * ar, I) - (b - bG) / SD_B ** 2
         gl = np.bincount(it, g * z, I) - (la - laG) / SD_LA ** 2
-        hbb = np.bincount(it, fz * ar * ar, I) + 1 / SD_B ** 2
+        hbb = np.bincount(it, fa * ar, I) + 1 / SD_B ** 2
         hll = np.bincount(it, fz * z * z, I) + 1 / SD_LA ** 2
-        hbl = -np.bincount(it, fz * ar * z, I)
+        hbl = -np.bincount(it, fa * z, I)
         det = hbb * hll - hbl * hbl
         sb = (hll * gb - hbl * gl) / det
         sl = (hbb * gl - hbl * gb) / det
@@ -144,18 +143,22 @@ def settle_theta(th, terms, iters=THETA_STEPS):
     step is halved while it lowers that learner's log posterior, and a learner still moving by THETA_TOL or more after
     `iters` steps goes on until not. A learner whose full steps never overshoot and settle in `iters` gets exactly the
     estimate `iters` unchecked steps give."""
+    now = terms(th)
     for n in range(THETA_MAX):
-        f, g, h = terms(th)
+        f, g, h = now
         st = np.clip(g / h, -2, 2)
         if n >= iters:
             st = np.where(np.abs(st) < THETA_TOL, 0.0, st)
             if not st.any():
                 return th
         for _ in range(50):
-            fall = terms(th + st)[0] < f - 1e-10 * (1 + np.abs(f))
-            if not fall.any():
+            now = terms(th + st)
+            fall = now[0] < f - 1e-10 * (1 + np.abs(f))
+            if not fall.any():      # the step is taken, so these are the next pass's terms
                 break
             st = np.where(fall, st / 2, st)
+        else:
+            now = terms(th + st)
         th = th + st
     raise RuntimeError(f"settle_theta: {int((np.abs(st) > 0).sum())} learners still moving after {THETA_MAX} steps")
 
@@ -166,9 +169,10 @@ def theta_terms(th, l, nl, it, y, x, a, b, ci, di, beta):
     L = sigmoid(z)
     P = np.clip(ci + (di - ci) * L, 1e-9, 1 - 1e-9)
     dP = (di - ci) * a[it] * L * (1 - L)
+    pq = P * (1 - P)
     return (np.bincount(l, y * np.log(P) + (1 - y) * np.log1p(-P), nl) - th * th / 8,
-            np.bincount(l, (y - P) / (P * (1 - P)) * dP, nl) - th / 4.0,
-            np.bincount(l, dP * dP / (P * (1 - P)), nl) + 1 / 4.0)
+            np.bincount(l, (y - P) / pq * dP, nl) - th / 4.0,
+            np.bincount(l, dP * dP / pq, nl) + 1 / 4.0)
 
 
 def static_items(at, c, d, group, I, rounds=4, log=print):
@@ -562,24 +566,27 @@ def fit_items_filter(m, v, x, it, y, wt, c, d, group, I, a0, b0, beta, iters=60,
             # the item-marginal predictive's extra variance per row, held for this pass (Addendum 3)
             mu0 = m + beta * x - b[it]
             v = v_base + np.maximum(var[0][it] + mu0 * mu0 * var[1][it] - 2 * mu0 * var[2][it], 0.0)
+        mm = m + beta * x
         for _ in range(iters):
             a = np.exp(la)
             ar, br = a[it], b[it]
             kap = np.sqrt(1 + math.pi * ar * ar * v / 8)
-            mm = m + beta * x
-            z = ar * (mm - br) / kap
+            az = ar * (mm - br)
+            z = az / kap
             L = sigmoid(z)
             P = np.clip(ci + span * L, 1e-9, 1 - 1e-9)
             dPz = span * L * (1 - L)
-            gz = wt * (y - P) / (P * (1 - P)) * dPz
-            fz = wt * dPz * dPz / (P * (1 - P))
+            pq = P * (1 - P)
+            gz = wt * (y - P) / pq * dPz
+            fz = wt * dPz * dPz / pq
             zb = -ar / kap
-            zl = ar * (mm - br) / kap ** 3
+            zl = az / kap ** 3
             gb = np.bincount(it, gz * zb, I) - (b - bG[group]) / sdb ** 2
             gl = np.bincount(it, gz * zl, I) - (la - laG[group]) / sdl ** 2
-            hbb = np.bincount(it, fz * zb * zb, I) + 1 / sdb ** 2
+            fb = fz * zb
+            hbb = np.bincount(it, fb * zb, I) + 1 / sdb ** 2
             hll = np.bincount(it, fz * zl * zl, I) + 1 / sdl ** 2
-            hbl = np.bincount(it, fz * zb * zl, I)
+            hbl = np.bincount(it, fb * zl, I)
             det = hbb * hll - hbl * hbl
             sb = (hll * gb - hbl * gl) / det
             sl = (hbb * gl - hbl * gb) / det

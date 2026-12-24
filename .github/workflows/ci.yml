@@ -495,6 +495,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_grading_lik_quadrature.py
+      - name: "E3's faster arithmetic: the fit and the filter give the earlier code's numbers bit for bit, under every option tried, and a last-bit change is caught (checks/test_e3_speed.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_e3_speed.py
       - name: "The no-discrimination rival builds with IL_D1 on (checks/test_il_d1_no_discrimination.py)"
         env:
           OMP_NUM_THREADS: "1"
