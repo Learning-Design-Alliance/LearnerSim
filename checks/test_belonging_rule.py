@@ -16,8 +16,9 @@ PRODUCT   .8 x sigmoid(ln 3) = .8 x .75 = .6. The parts of the appraisal add up;
 WEEK      four learners in two classes, every number worked out beside it, in one subject where help was given and one where none was.
           The help tallies move into the year's and start again; the week is kept for the harnesses.
 STILL     a learner whose appraisal and identity are where the rule sends them does not move.
-SKIP      two worlds that differ in belonging alone: the logit of skipping differs by -BEL_SKIP x the difference.
-PROTEST   belonging .2: a deliberate wrong answer with chance sigmoid(PROT_BASE + PROT_K ln 4).
+SKIP      two worlds that differ in belonging alone: in each subject the logit of each learner's skipping differs by -BEL_SKIP x the
+          difference in that learner's belonging there. At belonging .5 it is what it is with BEL_SKIP 0.
+PROTEST   belonging .2 and .3: a deliberate wrong answer with chance sigmoid(PROT_BASE + PROT_K ln 4), and with ln (7/3).
 OFF       the no_belonging arm: with the sources at 0 and ABL_BELONGING 1 the appraisal only fades, identity starts at the cohort's mean and
           stays, engagement has the cohort's mean in place of the learner's belonging, and skipping and protest do not read it.
 FAULTS    each fault planted in world.py's source fails at least one of the above; an unchanged copy passes them all.
@@ -119,11 +120,12 @@ STATE = np.column_stack([[-.17, .075, -.44, .85]] + [[-.1475, .0525, -.4625, .87
 def week(M):
     # lasting appraisals that make belonging .8 x 3/4 = .6, .8 x 2/3, none and .9 x 1/3 = .3 once the current one has moved
     trait = np.array([[LN3], [LN2], [-99], [-LN2]]) - STATE
+    trait[:, 4:] += 3  # belonging in the two subjects that are not taught, which engagement must not read
     w = four(M, app_trait=trait, ident=cols(.2, 0, 0, -.847297860387))
     M.weekly_belonging(w, Z.copy())
     assert near(w.app_state, STATE, 1e-6)
     #   0: ln 1.5 - 1 = -.594534891892, from .2;  1: ln (8/7) + .5;  2: ln (1/999) - .5;  3: ln (3/7), where they are already
-    assert near(w.ident, cols(.176163953243, .019005941779, -.222202643359, -.847297860387), 1e-6)
+    assert near(w.ident[:, :4], cols(.176163953243, .019005941779, -.222202643359, -.847297860387)[:, :4], 1e-6)
     # the teachers: .5 + .1 from .4; .5 - .2 from -.2; -.1 + .5 from .4; -.1 from 0
     assert near(w.tsup, [.46, -.05, .4, -.03])
     # .4 + ln 1.5 / 2 + .1;  -.2 + ln (8/7) / 2 - .1;  ln (1/999) / 2;  .5 + ln (3/7) / 2 + .2
@@ -149,12 +151,12 @@ def still(M):
 
 
 class Told(np.random.Generator):
-    """numpy's stream; the first skipping chances it is asked for are kept, and uniforms for `u` learners are planted."""
+    """numpy's stream; the skipping chances it is asked for are kept, and uniforms for `u` learners are planted."""
     kept = u = None
 
     def binomial(self, n, p, size=None):
-        if self.kept is None:
-            self.kept = np.array(p)
+        if self.kept is not None:
+            self.kept.append(np.array(p))
         return super().binomial(n, p, size)
 
     def random(self, size=None, *a, **k):
@@ -169,38 +171,55 @@ def world(M):
     return w
 
 
-def skip_logit(M, share):
+PLACE = (np.arange(N)[:, None] + np.arange(4)) % 4  # which of four appraisals a learner has in a subject: neighbours in either differ
+
+
+def skip_logit(M, share, trait):
+    """One school day. The logit of skipping, a row a learner and a column a taught subject."""
     w = world(M)
-    w.afford[:], w.app_trait[:], w.app_state[:] = share, 0, 0
+    w.afford[:], w.app_trait[:], w.app_state[:] = share, 4.0, 0
+    w.app_trait[:, :4] = trait
     w.rng = Told(np.random.PCG64(1))
+    w.rng.kept = []
     M.school_day(w)
-    return np.log(w.rng.kept / (1 - w.rng.kept))
+    p = np.column_stack(w.rng.kept)
+    assert p.shape == (N, 4)
+    return np.log(p / (1 - p))
 
 
 def skip(M):
-    assert near(skip_logit(M, .9) - skip_logit(M, .3), [-.24] * N)  # belonging .45 and .15: -.8 x .3
-    at_half = skip_logit(M, .999999999) - skip_logit(M, .5)
-    assert near(at_half, [-.2] * N, 1e-8)                            # .5 and .25
+    trait = np.array([LN3, 0, -LN3, LN2])[PLACE]  # sigmoids 3/4, 1/2, 1/4 and 2/3
+    moved = skip_logit(M, .9, trait) - skip_logit(M, .3, trait)
+    assert near(moved, np.array([-.36, -.24, -.12, -.32])[PLACE])  # -.8 x .6 x the sigmoid
+    at_half = skip_logit(M, 1.0, 0)
+    M.BEL_SKIP = 0.0
+    assert near(at_half, skip_logit(M, .3, 0))
 
 
-def protest_at(M, u):
+def protest_at(M, u, d=0):
+    """Learner 0 has belonging .2 in subject d, logit -ln 4; learner 1 has .3, logit -ln (7/3)."""
     w = world(M)
-    w.afford[:], w.app_trait[:], w.app_state[:] = .4, 0, 0  # belonging .2, logit -ln 4
+    k = M.comp(d, 0)
+    w.afford[:], w.app_trait[:], w.app_state[:] = .4, 4.0, 0
+    w.app_trait[:, d] = 0
+    w.app_trait[1, d] = LN3
     w.game_disp[:], w.harv_disp[:] = -99, -99
-    w.theta[:, 0] = .3 * w.limit()[:, 0]
+    w.theta[:, k] = .3 * w.limit()[:, k]
     w.rng = Told(np.random.PCG64(1))
     w.rng.u = np.array(u)
     n = len(u)
-    M.attempt(w, np.arange(n), 0, np.zeros(n, int), np.full(n, -1), tau=np.zeros(n))
+    M.attempt(w, np.arange(n), d, np.full(n, k), np.full(n, -1), tau=np.zeros(n))
     return w.log["behav"][-1].tolist()
 
 
 def protest(M):
-    # -2 + 1.5 ln 4 = .079441541680: .519849947; -8 + 1.5 ln 4 = -5.920558458320: .002676518
+    # -2 + 1.5 ln 4 = .079441541680: .519849947; -2 + 1.5 ln (7/3) = -.729053209419: .325402528
     M.PROT_BASE = -2.0
-    assert protest_at(M, [.5198, .5199]) == [4, 0]
-    M.PROT_BASE = -8.0
-    assert protest_at(M, [.00267, .00268]) == [4, 0]
+    for d in (0, 1):
+        assert protest_at(M, [.5198, .3255], d) == [4, 0]
+        assert protest_at(M, [.5199, .3253], d) == [0, 4]
+    M.PROT_BASE = -8.0  # -8 + 1.5 ln 4 = -5.920558458320: .002676518
+    assert protest_at(M, [.00267, .5]) == [4, 0] and protest_at(M, [.00268, .5]) == [0, 0]
 
 
 def off(M):
@@ -211,7 +230,7 @@ def off(M):
     assert near(v.ident, np.tile(w.ident.mean(0), (N, 1))) and v.app_trait.tobytes() == w.app_trait.tobytes()
     for k, x in ARM.items():
         setattr(M, k, x)
-    assert near(skip_logit(M, .9), skip_logit(M, .3))
+    assert near(skip_logit(M, .9, 0), skip_logit(M, .3, LN3))
     M.PROT_BASE = -2.0
     assert protest_at(M, [.1192, .1193]) == [4, 0]  # sigmoid(-2) = .119202922, whatever the belonging
     ident = cols(.2, .2, .2, .2)
@@ -275,6 +294,7 @@ FAULTS = {
         "support does not fade": [(TSUP, TSUP.replace(" - w.tsup)", ")"))],
         "support answers this week's engagement": [(TSUP, ""), ("    w.ae = ae_now\n", "    w.ae = ae_now\n" + TSUP)],
         "engagement adds up all six subjects": [("bel_ae = bel_logit(w)[:, list(TAUGHT)].mean(1)", "bel_ae = bel_logit(w).sum(1)")],
+        "engagement averages all six subjects": [("bel_ae = bel_logit(w)[:, list(TAUGHT)].mean(1)", "bel_ae = bel_logit(w).mean(1)")],
         "engagement ignores belonging": [("ae_now = 0.5 * g_map + 0.5 * bel_ae + w.rng", "ae_now = 0.5 * g_map + w.rng")],
         "engagement reads every subject's goal": [("[:, list(TAUGHT), MAP].mean(1)", "[:, :, MAP].mean(1)")],
         "the week's help kept for the next": [("    w.help_given[:] = 0\n", "")],
@@ -285,9 +305,14 @@ FAULTS = {
         "identity starts at 0": [("    w.ident = bel_logit(w)\n", "    w.ident = 0 * bel_logit(w)\n")]},
     "school_day": {
         "belonging raises skipping": [("- BEL_SKIP * (belonging(w)[:, d] - 0.5)", "+ BEL_SKIP * (belonging(w)[:, d] - 0.5)")],
+        "skipping centred at 0": [("belonging(w)[:, d] - 0.5", "belonging(w)[:, d]")],
+        "skipping reads the first subject": [("belonging(w)[:, d] - 0.5", "belonging(w)[:, 0] - 0.5")],
+        "skipping reads the cohort's mean": [("belonging(w)[:, d] - 0.5", "belonging(w)[:, d].mean() - 0.5")],
         "skipping reads the logit": [("belonging(w)[:, d] - 0.5", "bel_logit(w)[:, d] - 0.5")]},
     "attempt": {
         "belonging raises protest": [("PROT_BASE - PROT_K * bel_logit", "PROT_BASE + PROT_K * bel_logit")],
+        "protest reads the first subject": [("PROT_K * bel_logit(w)[idx, d]", "PROT_K * bel_logit(w)[idx, 0]")],
+        "protest reads the first learner": [("PROT_K * bel_logit(w)[idx, d]", "PROT_K * bel_logit(w)[0, d]")],
         "protest reads belonging, not its logit": [("PROT_K * bel_logit(w)", "PROT_K * belonging(w)")]},
 }
 
