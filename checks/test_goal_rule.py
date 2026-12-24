@@ -24,8 +24,8 @@ OPTIONAL  the whole optional rate, and the ratio each goal gives.
 CARELESS  the chance for each goal: only performance moves it. A careless try is scored wrong; none is made where the skill is not automatic.
 HARVEST   the logit for each goal and a mixture, at three leanings.
 OUTCOME   a learner who harvests is marked as harvesting, scored wrong and taught nothing; one given help from outside does none of these.
-WEEKLY    each goal's state after one week, for learners who did well, badly or no work, at two identities, in two classes; and that
-          school_day does this every fifth day.
+WEEKLY    each goal's state after one week, for learners at five distances from their class's mean or with no work, at two identities, in
+          two classes of unequal size; that the week's tally is cleared; and that school_day does this every fifth day.
 SPREAD    the logit's correlation with M is -.190 and with A +.253, by hand from the variances. Ten built worlds of 2,000 agree within .02
           (their means have standard errors of .002 to .008), and hold the variances the hand sum starts from. HARVEST ties the logit to
           the code; here it is worked out from the built goals and leanings.
@@ -56,7 +56,7 @@ SETTINGS = dict(GOAL_SCALE=.3, GOAL_SCALE_GB=1.0, GOAL_SCALE_HSG=1.0, SKIP_BASE=
                 SKIP_K=2.0, BEL_SKIP=.8, V8E2=1, V8E2_SKIP=.15, CARELESS=.03, CARELESS_PAP=.3, HARV_BASE=-6.0, HARV_WA=1.0, HARV_PAP=.6,
                 HARV_MAP=.8, HARV_DISP_SD=1.5, GOAL_DOMAIN_SD=.5, GAME_BASE=-5.5, PROT_BASE=-8.0, HELP_PROP=.5,
                 GOAL_FAIL=.08, GOAL_DECAY=.10, GOAL_CLIMATE=.05, WA_SPREAD=.05, GOAL_SHOCK=0.0, V8E5=1, V8E5_OV=.12, V8E5_OS=0.0, V8E5_CPI=-1.0)
-FUNCS = ("effort", "school_day", "_attempt_direct", "goals", "skip_form_terms", "weekly_beliefs")
+FUNCS = ("effort", "school_day", "_attempt_direct", "goals", "skip_form_terms", "weekly_beliefs", "build")
 REAL = {k: getattr(W, k) for k in (*SETTINGS, *FUNCS, "N_LEARNERS")}
 N, D = 12, W.SCIENCE
 ALL = np.arange(N)
@@ -72,7 +72,7 @@ W.N_LEARNERS = N
 WORLD = W.build(0)
 W.lessons(WORLD)  # the memory rule makes its arrays at the first lesson
 size, W.CLASS_SIZE = W.CLASS_SIZE, 6
-TWO = W.build(0)  # the same learners in two classes of six
+TWO = W.build(0)  # the same learners in two classes
 W.N_LEARNERS, W.CLASS_SIZE = REAL["N_LEARNERS"], size
 TEXT = {}  # a function's code object -> its source lines
 
@@ -246,39 +246,56 @@ def outcome():
 
 def weekly():
     """Lasting goals: M .5, P .4, V .3, and A 1 or 0 (class 0), 2 or 0 (class 1). States: .2, .1, -.1, .2. Climates (mastery, performance):
-    .5 and -.5 in class 0, 0 and 1 in class 1. Four of each six have worked, two right on 8 of 10 and two on 4 of 10, so z = 1 and -1.
-    Identity log(3) / 2 gives a pull of .05 (2 x .75 - .5) = .05, and 0 gives .05 (1 - .5) = .025.
-        M  after a bad week .9 (.2 - .08) = .108, whole goal .608;  otherwise .18, whole .68
-        V  after a bad week .9 (-.1 + .08) = -.018, whole .282;     otherwise -.09, whole .21
-        P  .09, whole .49 whatever the week
-        A  .18; whole 1.18 and .18, mean .68, so - and + .025 in class 0; 2.18 and .18, mean 1.18, so - and + .05 in class 1"""
-    #         class, bad week, full pull: M, V            the pulls
-    states = {(0, 1, 1): (.1026, -.0571),              # .05 x -.108; .05 x -.782
-              (0, 1, 0): (.1053, -.03755),             # half those
-              (0, 0, 1): (.171, -.1255),               # .05 x -.18; .05 x -.71
+    .5 and -.5 in class 0, 0 and 1 in class 1. Identity log(3) / 2 gives a pull of .05 (2 x .75 - .5) = .05, and 0 gives .025.
+    The class's scores move up or down together from subject to subject, which changes no z:
+        class 0, four learners: 8, 8, 8 and 4 right of 10; mean 7, SD sqrt 3: z .57735 and -1.7320508
+        class 1, eight: 2, 3, 3 and 6 right, and four who did no work; mean 3.5, SD 1.5: z -1, -1/3, -1/3 and 5/3
+    f is how far below 0 z is.   M before the pull is .9 (.2 - .08 f), V is .9 (-.1 + .08 f), P is .09 and A is .18."""
+    low = 1.7320508
+    #         class, f, full pull: M, V                    M and V before the pull; the full pull's change in each (the other is half)
+    states = {(0, 0, 1): (.171, -.1255),                 # .18, -.09; .05 (.5 - .68), .05 (-.5 - .21)
               (0, 0, 0): (.1755, -.10775),
-              (1, 1, 1): (.0776, .0179),               # .05 x -.608; .05 x .718
+              (0, low, 1): (.052527725, -.007027725),    # .055292342, .034707658; .05 (.5 - .555292342), .05 (-.5 - .334707658)
+              (0, low, 0): (.053910033, .013839967),
+              (1, 0, 1): (.146, -.0505),                 # .18, -.09; .05 (0 - .68), .05 (1 - .21)
+              (1, 0, 0): (.163, -.07025),
+              (1, 1, 1): (.0776, .0179),                 # .108, -.018; .05 (0 - .608), .05 (1 - .282)
               (1, 1, 0): (.0928, -.00005),
-              (1, 0, 1): (.146, -.0505),               # .05 x -.68; .05 x .79
-              (1, 0, 0): (.163, -.07025)}
+              (1, 1 / 3, 1): (.1232, -.0277),            # .156, -.066; .05 (0 - .656), .05 (1 - .234)
+              (1, 1 / 3, 0): (.1396, -.04685)}
     perf = {(0, 1): .0405, (0, 0): .06525, (1, 1): .1155, (1, 0): .10275}   # P: .09 + .05 x -.99, half that; .09 + .05 x .51, half that
+    #   right of 10 and f; None: no work
+    week = [[(8, 0), (8, 0), (8, 0), (4, low)], [(2, 1), (3, 1 / 3), (3, 1 / 3), (6, 0), None, None, None, None]]
+    level = [(0, 1, -1, 2, -2, -3), (0, 1, 3, -1, 4, 2)]                 # added to every score of the class, by subject
+    # How many of the class have the high lasting A, by subject. With k of 4 at 1, an avoider's whole goal is 1 - k/4 above the class's
+    # mean and anyone else's k/4 below, so A ends at .18 - .05 (1 - k/4) or .18 + .05 k/4. With k of 8 at 2: .18 - .1 (1 - k/8), .18 + .1 k/8.
+    avoiders = [(2, 1, 3, 4, 0, 1), (3, 6, 1, 5, 7, 2)]
+    avoid = [{0: (None, .18), 1: (.1425, .1925), 2: (.155, .205), 3: (.1675, .2175), 4: (.18, None)},
+             {1: (.0925, .1925), 2: (.105, .205), 3: (.1175, .2175), 5: (.1425, .2425), 6: (.155, .255), 7: (.1675, .2675)}]
+    # who has the higher identity: a row a subject, a column a learner; no two rows or columns are alike
+    identity = ("110100101100", "011010010111", "100111001010", "001011100101", "010101111000", "111000010011")
     w = W.branch(TWO)
-    want = np.zeros((N, W.N_DOMAINS, 4))
+    w.cls = np.array([1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 1, 1])
+    want, met = np.zeros((N, W.N_DOMAINS, 4)), set()
     w.goal_trait[:], w.goal_state[:] = (.5, .4, .3, 0), (.2, .1, -.1, .2)
     w.climate[:] = (.5, -.5), (0, 1)
     for c in (0, 1):
         members = np.flatnonzero(w.cls == c)
-        assert len(members) == 6
+        assert len(members) == len(week[c])
         for rank, i in enumerate(members):
             for d in range(W.N_DOMAINS):
-                worked, bad, full, avoids = rank < 4, rank < 4 and (rank + d) % 2, (rank // 2 + d) % 2, (rank < 3) != d % 2
-                w.week_n[i, d], w.week_correct[i, d] = (10, 4 if bad else 8) if worked else (0, 0)
+                did, full, k = week[c][(rank + d) % len(members)], int(identity[d][i]), avoiders[c][d]
+                other = (rank + 2 * d) % len(members) >= k
+                w.week_n[i, d], w.week_correct[i, d] = (10, did[0] + level[c][d]) if did else (0, 0)
                 w.ident[i, d] = .549306144334055 if full else 0
-                w.goal_trait[i, d, W.WA] = (1, 2)[c] if avoids else 0
-                m, v = states[c, int(bad), full]
-                want[i, d] = m, perf[c, full], v, ((.155, .205), (.13, .23))[c][not avoids]
+                w.goal_trait[i, d, W.WA] = 0 if other else (1, 2)[c]
+                case = c, did[1] if did else 0, full
+                met.add(case)
+                want[i, d] = states[case][0], perf[c, full], states[case][1], avoid[c][k][other]
+    assert met == set(states), "a case is worked by hand but never met"
     W.weekly_beliefs(w)
-    near(w.goal_state, want, 1e-6)                                       # z is 1 / (1 + 5e-6)
+    near(w.goal_state, want, 2e-6)                                       # the code adds 1e-6 to an SD of .15 or more
+    assert not w.week_n.any() and not w.week_correct.any(), "the week's tally is not cleared"
     days, rule = [], W.weekly_beliefs
     W.weekly_beliefs = lambda w: (days.append(int(w.day)), rule(w))[1]
     try:
@@ -370,8 +387,21 @@ FAULTS = {
     "weekly: identity ignored": ("weekly_beliefs", "np.exp(-2 * w.ident)", "np.exp(-2 * 0 * w.ident)"),
     "weekly: the climates swapped": ("weekly_beliefs", "clim[:, None, 0] - total[:, :, MAP]", "clim[:, None, 1] - total[:, :, MAP]"),
     "weekly: the climate of the first class": ("weekly_beliefs", "clim = w.climate[w.cls]", "clim = w.climate[0 * w.cls]"),
+    "weekly: the climate of another learner's class": ("weekly_beliefs", "clim = w.climate[w.cls]", "clim = w.climate[w.cls[::-1]]"),
     "weekly: work avoidance away from the class": ("weekly_beliefs", "(class_wa[w.cls] - wa)", "(wa - class_wa[w.cls])"),
     "weekly: every class's mean": ("weekly_beliefs", "(class_wa[w.cls] - wa)", "(class_wa.mean(0) - wa)"),
+    "weekly: any shortfall counts the same": ("weekly_beliefs", "fail = np.maximum(0, -zz)", "fail = (zz < 0) * 1.0"),
+    "weekly: the shortfall squared": ("weekly_beliefs", "fail = np.maximum(0, -zz)", "fail = np.maximum(0, -zz) ** 2"),
+    "weekly: z against the whole school": ("weekly_beliefs", "np.nanmean(a, 0), np.nanstd(a, 0)", "np.nanmean(acc, 0), np.nanstd(acc, 0)"),
+    "weekly: z over all subjects": ("weekly_beliefs", "np.nanmean(a, 0), np.nanstd(a, 0)", "np.nanmean(a), np.nanstd(a)"),
+    "weekly: identity from two subjects on": ("weekly_beliefs", "np.exp(-2 * w.ident)", "np.exp(-2 * np.roll(w.ident, 2, 1))"),
+    "weekly: another subject's class mean": ("weekly_beliefs", "(class_wa[w.cls] - wa)", "(class_wa[w.cls][:, ::-1] - wa)"),
+    "weekly: a class mean over subjects": ("weekly_beliefs", "(class_wa[w.cls] - wa)", "(class_wa[w.cls].mean(1, keepdims=True) - wa)"),
+    "weekly: every class taken as the same size": ("weekly_beliefs", "np.bincount(w.cls)[:, None]", "(len(w.cls) / 2)"),
+    "weekly: the tally kept": ("weekly_beliefs", "    w.week_n[:] = 0\n", ""),
+    "built: goals unrelated": ("build", "@ np.linalg.cholesky(GOAL_CORR).T", "@ np.eye(4)"),
+    "built: one goal for every subject": ("build", "GOAL_DOMAIN_SD * rng.normal", "0 * rng.normal"),
+    "built: leanings too wide": ("build", "scale=HARV_DISP_SD", "scale=1.3 * HARV_DISP_SD"),
     "weekly: a day early": ("school_day", "if w.day % 5 == 4:", "if w.day % 5 == 3:"),
     "harvest: scored as answered": ("_attempt_direct", "y = y & (behav == 0)", "y = y & (behav != 1)"),
 }
@@ -425,7 +455,7 @@ def test_faults():
     assert all(holds(c, **same) for c in CHECKS), "the rebuilt functions fail with no fault planted"
     for name, (fn, old, new) in FAULTS.items():
         f = variant(fn, old, new)
-        by = [c.__name__.upper() for c in quick if not holds(c, **{fn: f})]
+        by = [c.__name__.upper() for c in ([spread] if fn == "build" else quick) if not holds(c, **{fn: f})]
         assert by, f"nothing catches: {name}"
         print(f"  {name}: {', '.join(by)}")
 
