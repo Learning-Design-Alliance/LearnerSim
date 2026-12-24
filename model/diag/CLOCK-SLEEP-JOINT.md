@@ -307,7 +307,7 @@ Age: no rival. No study read asks for an age term (section 2, item 5).
 ## 6. Articles that would decide between rivals
 
 Every DOI was checked against Crossref on 22 Nov, with title, first author and year matching. "Register" means it is
-in `data/ARTICLES.md`.
+on the maintainers' list of source articles.
 
 | Article | Decides | Status |
 |---|---|---|
@@ -321,7 +321,7 @@ in `data/ARTICLES.md`.
 | Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. *Psychological Science, 17*(3), 249-255. doi:10.1111/j.1467-9280.2006.01693.x | The size of theta from a source, not from Gais | not read; request |
 | Diekelmann, S., & Born, J. (2010). The memory function of sleep. *Nature Reviews Neuroscience, 11*(2), 114-126. doi:10.1038/nrn2762 | A review: frames the active-consolidation (C1 and C2) against opportunistic (C4) accounts; decides nothing by itself | not read; low priority |
 | Wilhelm, I., Rose, M., Imhof, K. I., Rasch, B., Büchel, C., & Born, J. (2013). The sleeping child outplays the adult's capacity to convert implicit into explicit knowledge. *Nature Neuroscience, 16*(4), 391-393. doi:10.1038/nn.3343 | Not retention; children's sleep transforms implicit knowledge. Not decisive for these rivals. | not read; low priority |
-| Wilhelm, Diekelmann & Born 2008, doi:10.1101/lm.803708 | Whether feedback was given at learning: decision (b) | **In the register (Drive copy)**; the methods (p. 373) do not say, so the question is for its authors |
+| Wilhelm, Diekelmann & Born 2008, doi:10.1101/lm.803708 | Whether feedback was given at learning: decision (b) | **Read (copy obtained by the maintainer)**; the methods (p. 373) do not say, so the question is for its authors |
 | Tucker, M. A., & Fishbein, W. (2008). Enhancement of declarative memory performance following a daytime nap is contingent on strength of initial task acquisition. *Sleep, 31*(2), 197-203. doi:10.1093/sleep/31.2.197 | C2 and set S | read in full (PMC2225575) |
 | Bailes, C., Caldwell, M., Wamsley, E. J., & Tucker, M. A. (2020). Does sleep protect memories against interference? A failure to replicate. *PLoS ONE, 15*(2). doi:10.1371/journal.pone.0220419 | Set I; fitted | read in full |
 | Ellenbogen, J. M., Hulbert, J. C., Jiang, Y., & Stickgold, R. (2009). The sleeping brain's influence on verbal memory: Boosting resistance to interference. *PLoS ONE, 4*(1), e4117. doi:10.1371/journal.pone.0004117 | Set I; fitted | read in full |

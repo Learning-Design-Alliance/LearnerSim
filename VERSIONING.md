@@ -14,6 +14,9 @@ Each tag's entry in `CHANGELOG.md` records, so that a version can be rebuilt and
 - the paper's release version and DOI (each published version is a new release with its own DOI, superseding the
   last, plus the concept DOI that always points at the latest).
 
+Pushing the tag also creates the version's GitHub release (`.github/workflows/release.yml`), with its text taken from
+that changelog entry by `tools/release_notes.py`, so the entry must be on `main` before the tag is pushed.
+
 ## What kind of change moves which number
 
 | version | what moves it | what else it needs |

@@ -802,7 +802,7 @@ several hours. Junyi's fields were unverified. ASSISTments' bottom-out hint was 
 answer request. ASSISTments Longitudinal needed a sign-up. TIMSS was never registered. David: "a lot of the spinning
 last night was not being fully aware of what data we had access to, what shape it was in, how we could access and
 use it, and what alternative datasets exist that we don't have."
-The `data-expert` agent (the session's data-expert settings (not in this repository)) holds that knowledge and keeps `data/ATLAS.md`: one row per
+The `data-expert` agent (the session's data-expert settings (not in this repository)) holds that knowledge and keeps an index of datasets (not public): one row per
 dataset, registered or candidate, with grain, field-verification status, access, licence and prior use, plus a
 capability index from construct to ranked datasets. Rules:
 1. **Before any data study, target search, positivity check, data-backed design, or any question data might answer**,
@@ -913,7 +913,7 @@ retired as the default if under 20% useful after 10 logged searches.
 When a study, target search or review uses a published source the learning-wiki lacks, a background `article-ingest`
 agent adds it to the public wiki (one pull request per article, the wiki's own rules, DOIs resolved), so the wiki
 fills where the programme actually needs it. Only what the article says goes in: never a model result, target name,
-grade or anything else from this private repository. The heartbeat queues any source used in the last day that the
+grade or anything else unpublished. The heartbeat queues any source used in the last day that the
 wiki search did not find. The wiki trial counts a search as useful only for sources that were already there.
 Merging is not ours or David's: the agent that manages learning-wiki reviews and merges PRs on its own cadence (David,
 5 Nov 2026). An ingest agent opens its PR and stops; no wiki PR is ever listed under FOR DAVID.

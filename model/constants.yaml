@@ -13198,7 +13198,7 @@ entries:
   - out/GENERAL-FACTOR-TRACE.txt
   notes: 'Known-wrong in form: no source, and K7, K11 and the model''s own item layer (v7k, v7l) contradict it (a failure
     followed by the answer is at least a study). It builds a memory-durability factor shared by all subjects (P2 .82 ->
-    .70 at SP_FAIL = 1) and collapses the median half-life to ~20 days. Kept as a disclosed compensating constant (David,
+    .70 at SP_FAIL = 1) and collapses the median half-life to ~20 days. Kept as a disclosed compensating constant (the maintainer,
     3 Nov 2026; EQUATION-AUDIT ''Memory: SP_FAIL kept''): M1F loses AT3, M3 and N2 on both spent seeds. In sensitivity.SKIP,
     never mapped.'
 - name: RG0
@@ -14024,7 +14024,7 @@ entries:
   verified_by: unverified
   audit:
   - diag/row266_fact_fix.py
-  notes: default off; adoption is David's World default set to the release base's value by row 404 (D0026); it was 0.
+  notes: default off; adoption is the maintainer's World default set to the release base's value by row 404 (D0026); it was 0.
 - name: FACT_S_STUDY
   value: 11.0
   line: 1000
@@ -14108,7 +14108,7 @@ entries:
   verified_by: unverified
   audit:
   - diag/row266_fact_growth.py
-  notes: default off; adoption is David's World default set to the release base's value by row 404 (D0026); it was 0.
+  notes: default off; adoption is the maintainer's World default set to the release base's value by row 404 (D0026); it was 0.
 - name: FACT_G_S_STUDY
   value: 6.75
   line: 1007
@@ -14223,7 +14223,7 @@ entries:
   verified_by: unverified
   audit:
   - diag/row266_fact_shown.py
-  notes: default off; adoption is David's World default set to the release base's value by row 404 (D0026); it was 0.
+  notes: default off; adoption is the maintainer's World default set to the release base's value by row 404 (D0026); it was 0.
 - name: USE_KNOWN
   value: 1
   line: 1014
@@ -14317,7 +14317,7 @@ entries:
   audit:
   - diag/row263_occ_task_fit.py
   - out/row263-occ-task-fit/result.json
-  notes: 'Added and adopted 20 Nov 2026 (-; David). The default reproduces the tested on arm exactly (patterns.main C2
+  notes: 'Added and adopted 20 Nov 2026 (-; the maintainer). The default reproduces the tested on arm exactly (patterns.main C2
            N 1500 seed 0). Descriptive breakdown on seed 0 (full-breakdown-seed0.json): p 12.6%, pt 27.7%, pto,e 57.4%,
            po 0, against SRW 1999 Table 2 13.1 / 25.8 / 50.1 / 0.'
 - name: ELIM_NO_CORRECT
@@ -14347,7 +14347,7 @@ entries:
   audit:
   - diag/row250_elim_correct.py
   notes: 'Added 20 Nov 2026. Off is bit-identical to the code before it on seed 0 (patterns.main C2 N 1500, the 33 targets,
-           the known-answer battery; out/row250-elim-correct/result.json P1). Adopted as the default 20 Nov (David): a
+           the known-answer battery; out/row250-elim-correct/result.json P1). Adopted as the default 20 Nov (the maintainer): a
            re-baseline with the on-arm values of out/row250-elim-correct/result.json.'
 - name: SPACE_RULE
   value: v7h
@@ -17222,7 +17222,7 @@ entries:
     locator: NONE
     read_level: NONE
   quantity_measured: none (a switch)
-  quantity_used: '1: the component decay multiplies G9''s stored labile gain G by the factor it applies to theta above the floor, so the labile part is lost once (by the level''s ret) and not again by the component decay; 0: G is left alone (the release)'
+  quantity_used: '1: the component decay multiplies G9''s stored labile gain G by the factor it applies to theta above the floor, so the labile part is lost once (by the level''s ret) and not again by the component decay; 0: G is left alone; 2 and 3 (rivals, D0089): the labile part loses at most what theta loses, or keeps the share of the gain over theta0 that theta keeps'
   match:
     verdict: n/a
     reason: a switch, scale or unit, not a sourced number
@@ -21228,6 +21228,147 @@ entries:
   audit: []
   notes: 'Registered 23 Dec 2026 with LOW_STAKES. The sources show a smaller loss among people who did keep trying (.17 to .18 SD of
     the score in Attali 2016, Table 2, once those under 5 minutes are left out), but none gives it in the units of effort.'
+- name: BLOCK_SLOPE
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none (a switch)'
+  quantity_used: 'whether some learners warm up and others fade inside each block of a test, starting again at the next; 0: off'
+  match:
+    verdict: n/a
+    reason: 'a switch has no source number'
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with the switch. Off, outputs are byte-identical (checks/test_block_terms.py).'
+- name: BLOCK_SLOPE_SD
+  value: 0.0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none (no source estimates a slope that starts again)'
+  quantity_used: 'SD over learners of the change in the response logit through one block; 0: none'
+  match:
+    verdict: n/a
+    reason: 'no source number to compare'
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with BLOCK_SLOPE. A review that was shown no proposal and no simulated value found no range
+    (model/reviews/2026-12-23-range-review-block-terms.md). Published slopes run over the whole booklet, .09 to .29 logits
+    a block of 12, and are neither an upper nor a lower bound on this one.'
+- name: BLOCK_ITEMS
+  value: 12
+  role: structural
+  configs: []
+  source:
+    citation: 'Martin, M. O., Mullis, I. V. S., & Foy, P. (2017). TIMSS 2019 assessment design. In TIMSS 2019 assessment frameworks.
+      TIMSS & PIRLS International Study Center. https://timssandpirls.bc.edu/timss2019/frameworks/framework-chapters/assessment-design/student-booklet-design/index.html'
+    doi: NONE
+    locator: Student booklet design
+    read_level: FULL
+  quantity_measured: 'about 10 to 14 items a block at Grade 4, 12 to 18 at Grade 8'
+  quantity_used: 'questions in a block of a test; 0: the whole test is one block'
+  match:
+    verdict: 'yes'
+    reason: 'the middle of the Grade 4 design'
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with BLOCK_SLOPE. A property of the test, not of learners: set it to the blocks of the test simulated.'
+- name: STEM_DEP
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none (a switch)'
+  quantity_used: 'whether questions that a caller says share a stem are alike beyond ability; 0: off'
+  match:
+    verdict: n/a
+    reason: 'a switch has no source number'
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with the switch. Off, outputs are byte-identical (checks/test_block_terms.py).'
+- name: STEM_VAR
+  value: 0.5
+  role: judgement
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a judgement inside the range below)
+  quantity_used: 'variance over learners, in logits squared, of the effect shared by the questions on one stem'
+  match:
+    verdict: n/a
+    reason: no single source number; .5 is a judgement inside the range
+  drives: []
+  flags:
+  - off-population
+  range:
+    low: 0.2
+    high: 1.2
+    scale: linear
+    kind: analogue
+    basis: The lowest and highest average over a test's stems, in maths (age 15) and science (Grades 5 and 8, age 15). Reading passages
+      give .2 to .55 of the ability variance. Linear is the registry's plain reading.
+    sources:
+    - citation: 'Ayan, C., & Baris Pekmezci, F. (2021). The unit testlet dilemma: PISA sample. International Journal of Assessment
+        Tools in Education, 8(3), 613-632. https://doi.org/10.21449/ijate.948734'
+      doi: 10.21449/ijate.948734
+      locator: Tables B2 and B6
+      read_level: PARTIAL
+    - citation: 'Brandt, S. (2012). Robustness of multidimensional analyses against local item dependence. Psychological Test and
+        Assessment Modeling, 54(1), 36-53.'
+      doi: NONE
+      locator: Table 1, p. 39
+      read_level: PARTIAL
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with STEM_DEP. Not fitted; no band. Range derived by a review that was shown no proposal and no
+    simulated value (model/reviews/2026-12-23-range-review-block-terms.md). Single stems spread far more, 0 to 5.1. No range is
+    supported in maths below age 15.'
+- name: STEM_VAR_BY_SUBJECT
+  value: []
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none (an override of STEM_VAR)'
+  quantity_used: 'STEM_VAR for each subject, indexed by domain; a subject past the end uses STEM_VAR'
+  match:
+    verdict: n/a
+    reason: 'no source number to compare'
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with STEM_DEP. The review found maths averages of .2 to 1.2 and science averages of .2 to .9, which overlap.'
 - name: FEEDBACK_TYPES
   value:
   - none

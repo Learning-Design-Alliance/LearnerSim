@@ -72,7 +72,7 @@ learners, the same attempt timing and missingness, the same item difficulties an
 outcomes are simulated, as in conjunctive/STAGE3 §2. The floor also includes a world in which the rival produces the
 same marginal pattern. The simulator itself can serve as the planting source: run world.py with a switch on, sample its
 logs through the corpus's own observation process, and confirm that the instrument recovers the switch. Before any fit,
-positivity is checked (overlap/ATLAS): the learners who hold estimates for both skills in at least three windows, and
+positivity is checked (the overlap study): the learners who hold estimates for both skills in at least three windows, and
 for the asymmetry test, in both orders. Controls are learner-deranged and family-matched. Permutation is by learner,
 the unit at which practice was "assigned".
 

@@ -10,7 +10,7 @@ One section per core equation:
 - the next step.
 
 Inputs: repo-memory reports, same-family reviews and the cross-model adversary (`adversary.py`; the reviewer model is
-recorded in each review file). Structural points raised by David (with ChatGPT's coaching) are marked (D).
+recorded in each review file). Structural points raised by the maintainer (with ChatGPT's coaching) are marked (D).
 
 ## 1. Coupling: M = scale·(ΩΩᵀ + M0), L = K + Mθ, intrinsic growth r·θ·(1 − θ/L)
 
@@ -85,20 +85,20 @@ are "design suggestions".
 **Next.**
 - Verify (a)–(c) on a spent seed: are they intended? Defects get a correction stub; design choices are documented.
 - Add a chunk ablation (`no_chunks`) to measure what chunking carries.
-- Then a redesign stub. The adversary and David agree on its core: **the relation among the components is a learnable
+- Then a redesign stub. The adversary and the maintainer agree on its core: **the relation among the components is a learnable
   state inside each hyperedge**, separate from item retrieval and from component proficiency. It is tested on transfer
   to novel recombinations, including order changes and overlaps.
 
 ## Cross-cutting: the theory document has drifted from the code
 
-ChatGPT's coaching (via David) audits the theory document's equations. Some of its findings are model limitations;
+ChatGPT's coaching (via the maintainer) audits the theory document's equations. Some of its findings are model limitations;
 others are only places where the document no longer describes the code. From now on every section records: **what the
 code does**, **what the document says**, and **whether they agree**. The code is the model, and the document is corrected
 to match it ([page/theory.md](../page/theory.md), page/model.html).
 
 ## 8 (inputs, 4 Nov). Self-belief: the weekly β update (world.py ~1880–1912, `weekly_beliefs`)
 
-Points from David (via ChatGPT), checked against the code:
+Points from the maintainer (via ChatGPT), checked against the code:
 
 | Point | Code | Document | Agree? |
 |---|---|---|---|
@@ -111,8 +111,8 @@ Points from David (via ChatGPT), checked against the code:
 | Context sensitivity | fixed near and far domains whatever the activity; no recognition by source (teacher, peers, parents) | compressed | **a real simplification** |
 
 Ties in:
-- **perceived performance from grades** (option b of the DC fork, David's grades notes);
-- **feedback weight by level and permanence, moderated by attribution** (David, 4 Nov);
+- **perceived performance from grades** (option b of the DC fork, the maintainer's grades notes);
+- **feedback weight by level and permanence, moderated by attribution** (the maintainer, 4 Nov);
 - **the self-concept structure at age 10** (Guo 2018: science pairs with reading, not maths).
 
 
@@ -132,23 +132,23 @@ Three rows of the model page's equation table described superseded or never-buil
 Also corrected: the theory document's summer figure ([page/theory.md](../page/theory.md) 264, "loss .06 SD" → the base's ≈ .18, P13). Still
 to audit: the response and state-that-day rows were not audited yet (sections 5 and 9).
 
-## Memory: SP_FAIL kept as a disclosed compensating constant (David, 4 Nov 2026)
+## Memory: SP_FAIL kept as a disclosed compensating constant (the maintainer, 4 Nov 2026)
 
 The failure shrink (SP_FAIL .85) is known-wrong in form (memory.md §2–7) and stays for now because other patterns depend
 on it (M1F loses AT3, M3 and N2 on both spent seeds). It is replaced once the instrument carries prior-knowledge spread
 and the summer targets can be read as the sources read them (decision B).
 
-## §1 addendum: coupling, five points from David via ChatGPT (3 Nov 2026), checked against world.py 794–797
+## §1 addendum: coupling, five points from the maintainer via ChatGPT (3 Nov 2026), checked against world.py 794–797
 
 | Point | Code | Verdict and action |
 |---|---|---|
 | M₀ couples every pair, so a general factor arises partly by construction | `raw = omega @ omega.T + M0` (M0 .08 on every pair) | valid. The model also has a common cause (k̃'s shared .25b + .15h). **Queued: an M₀ = 0 ablation and a k̃-common-cause ablation**, reading P2 (cross-domain r) and the first-component share, to measure what each carries |
-| M symmetric: no directional prerequisite | symmetric by construction | valid (already §1). XFER's S is row-normalised (asymmetric only by partner count), not ordered. **Queued: a directed-coupling item**, sourced from the identifiability programme's prerequisite findings (repo-memory first: small but present, per David) |
+| M symmetric: no directional prerequisite | symmetric by construction | valid (already §1). XFER's S is row-normalised (asymmetric only by partner count), not ordered. **Queued: a directed-coupling item**, sourced from the identifiability programme's prerequisite findings (repo-memory first: small but present, per the maintainer) |
 | Zeroing the diagonal after normalising breaks ρ(M) = c | the diagonal is zeroed *before* normalising, so ρ(M) = c = .80 exactly | **code correct; the page had the order wrong** (my 3 Nov rewrite). Page corrected and republished |
 | (I − M)⁻¹ may not exist | c = .80 < 1 → ρ(M) < 1, the inverse exists and the Neumann series converges | holds; now stated on the page |
 | The equilibrium is only the positive branch; forgetting is left out; the network amplifies baseline differences | true of the simplified form | caveats added to the page; the amplification (up to 1/(1 − .8) = 5× along the leading direction) is why mutual influence vs common cause vs accumulated history needs an identification check (RI-CLPM, Bailey 2020), already a planned XFER report row |
 
-## §1 addendum 2: what the coupling predicts, and how to tell mutualism from shared history (David via ChatGPT, 3 Nov 2026)
+## §1 addendum 2: what the coupling predicts, and how to tell mutualism from shared history (the maintainer via ChatGPT, 3 Nov 2026)
 
 Predictions of the simplified autonomous growth equation at ρ(M) = .8: (1) connected components settle above their own
 ceilings, θ* = (I − M)⁻¹K; (2) baseline differences are amplified, up to 1/(1 − ρ) = 5× along the leading direction;

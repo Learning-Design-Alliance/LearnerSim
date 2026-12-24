@@ -10,7 +10,7 @@ below was read.
 **Read:** registration DRAFT s1-s5, s4.2-s4.8, A2.4 and A2.6 (the side file), and the headers of A1-A4;
 `flight1_bridge06.py` (`build_rows`, `rows`, `sets`, `planted_world`, `stat`, `summarise`, `retention_steps`);
 `retention_v2.Ctx` and `stat_v3`; `reflight_floor_v3_longbins.contexts`; `kt_check.encode` (what Best-LR sees);
-`data/ATLAS.md` on the KDD files; `out/reflight-halfb-structure-algebra0607.json` (structure only: no outcome field);
+the maintainer's dataset index on the KDD files; `out/reflight-halfb-structure-algebra0607.json` (structure only: no outcome field);
 decisions -.
 
 **Verdict: `RIVALS LISTED: 8 answerable, 3 not answerable`** (14 rivals besides SETTLING IN: 8 answerable, 3

@@ -624,7 +624,7 @@ entries:
   name: Fresh learning fades only once
   text: >-
     When on, the fresh part of a skill is not faded twice, once quickly and once slowly. Off brings back an
-    earlier error.
+    earlier error. Two other settings share a slow loss between the fresh and the lasting part in another way.
   code: decay_to
 - id: G9_M1_FB
   kind: constant
@@ -2132,6 +2132,30 @@ entries:
     When on, questions differ in how well they separate stronger from weaker learners, and multiple choice has
     its own guessing rate. When off, all questions separate learners equally well.
   code: obs_item_sd
+- id: STEM_DEP
+  kind: switch
+  part: answer
+  name: Questions that share a passage
+  text: >-
+    When on, a learner's answers to test questions about the same passage or picture are more alike than their
+    level alone explains.
+  code: test_score
+- id: STEM_VAR
+  kind: constant
+  part: answer
+  name: How alike shared-passage answers are
+  text: >-
+    How strongly a learner's answers to questions about the same passage or picture go together. Higher means more
+    alike. It counts only when shared passages count.
+  code: stem_var
+- id: STEM_VAR_BY_SUBJECT
+  kind: constant
+  part: answer
+  name: Shared passages, subject by subject
+  text: >-
+    How strongly answers about the same passage or picture go together, for each subject. Higher means more alike.
+    It counts only when shared passages count.
+  code: stem_var
 - id: OBS_ABILITY_SD
   kind: constant
   part: answer
@@ -3097,6 +3121,30 @@ entries:
   text: >-
     The label for a learner's wish not to do worse than others. A label has no higher or lower.
   code: effort
+- id: BLOCK_ITEMS
+  kind: constant
+  part: effort
+  name: Questions in a test section
+  text: >-
+    How many questions a test section holds before warming up or fading starts again. It counts only when learners
+    warm up or fade within sections.
+  code: block_slope_eta
+- id: BLOCK_SLOPE
+  kind: switch
+  part: effort
+  name: Fading within a test section
+  text: >-
+    When on, some learners get better through a section of a test and others worse, and this starts again with
+    each new section.
+  code: test_score
+- id: BLOCK_SLOPE_SD
+  kind: constant
+  part: effort
+  name: Size of fading within sections
+  text: >-
+    How much learners differ in whether they get better or worse through a section of a test. Higher means bigger
+    differences. It counts only when learners warm up or fade within sections.
+  code: block_slope
 - id: POS_DRIFT
   kind: switch
   part: effort

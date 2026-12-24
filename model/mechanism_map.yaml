@@ -45,6 +45,7 @@ functions:
   fires: misconceptions
   rise_gate: misconceptions
   frag_share: misconceptions
+  _gfix_kept: memory-forgetting
   goals: goals-behaviour
   _ic_at: memory-forgetting
   _ic_extend: memory-forgetting
@@ -126,6 +127,7 @@ functions:
   weekly_belonging: belonging-identity
   weekly_task: task-class-rich-tasks
   weekly_teaching: misconceptions
+  World.below_limit: coupling
   World.capacity: hub
   World.limit: coupling
   _xfer: coupling
@@ -213,6 +215,12 @@ functions:
   pos_drift_u: effort-state
   pos_drift: effort-state
   pos_drift_eta: effort-state
+  block_place: effort-state
+  block_slope: effort-state
+  block_slope_eta: effort-state
+  stem_columns: observation-measurement
+  stem_var: observation-measurement
+  stem_eta: observation-measurement
   anx_trait: effort-state
   item_cohort_ability: effort-state
   demand_z: effort-state
@@ -529,6 +537,7 @@ constants:
     read_in:
     - age_precycles (dead)
     - anx_trait (dead)
+    - block_slope (dead)
     - board_chance
     - build
     - fatigue_slope (dead)
@@ -546,6 +555,7 @@ constants:
     - rich_score
     - school_day
     - start_adolescence
+    - stem_eta (dead)
     - success_stops (dead)
     - test_score
     - to_middle_school
@@ -1635,6 +1645,39 @@ constants:
       reading: FATIGUE''s maths slope SD saturates near .53 against .62)'
     read_in:
     - pos_drift_u (dead)
+  BLOCK_SLOPE:
+    owner: effort-state
+    reason: 'the rival "a slope inside each block that starts again" (off): beside POS_DRIFT and FATIGUE; not fitted, no
+      band; byte-identical off (checks/test_block_terms.py)'
+    read_in:
+    - test_score
+  BLOCK_SLOPE_SD:
+    owner: effort-state
+    reason: 'BLOCK_SLOPE (off): how much learners differ in the slope, logits a block'
+    read_in:
+    - block_slope (dead)
+    - test_score
+  BLOCK_ITEMS:
+    owner: effort-state
+    reason: 'BLOCK_SLOPE (off): questions in a block; from the TIMSS 2019 design at Grade 4'
+    read_in:
+    - block_slope_eta (dead)
+  STEM_DEP:
+    owner: observation-measurement
+    reason: 'the rival "questions on one stem are alike beyond ability" (off): the caller names the stems; not fitted, no
+      band; byte-identical off (checks/test_block_terms.py)'
+    read_in:
+    - test_score
+  STEM_VAR:
+    owner: observation-measurement
+    reason: 'STEM_DEP (off): the variance over learners of the effect that questions on one stem share, logits squared'
+    read_in:
+    - stem_var (dead)
+  STEM_VAR_BY_SUBJECT:
+    owner: observation-measurement
+    reason: 'STEM_DEP (off): the same variance set subject by subject'
+    read_in:
+    - stem_var (dead)
   FAT_RHO:
     owner: effort-state
     reason: 'stamina step 3 rival (off by default): per-learner test fatigue on top of STAMINA, which effort-state owns;
@@ -3135,6 +3178,7 @@ constants:
     reason: 'ablation switch (world.py); default off, byte-identical when off (traces/ablation_switch_tests.py): World.limit
       returns k_tilde (growth coupling off; M kept for lesson anchors)'
     read_in:
+    - World.below_limit
     - World.limit
   ABL_ANCHOR:
     owner: lesson-attachment
@@ -3783,8 +3827,10 @@ constants:
     - _g9_f1_event
   G9_GFIX:
     owner: memory-forgetting
-    reason: 'G9''s labile part decays once: the component decay also shrinks G (D0060); 0 off, byte-identical (checks/test_g9_gfix.py)'
+    reason: 'G9''s labile part decays once: the component decay also shrinks G (D0060); 0 off, byte-identical (checks/test_g9_gfix.py);
+      2 and 3 split the loss another way (D0089, checks/test_g9_split_laws.py)'
     read_in:
+    - _gfix_kept
     - decay_to
   G9_M1_M:
     owner: memory-forgetting

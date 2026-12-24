@@ -2,8 +2,9 @@
 
 `build.py` writes the hand-written pages of the website in `site/`: `index.html`, `how-it-works.html`, `theory.html`,
 `progress.html`, `methods.html`, `proofs.html`, `glossary.html`, `take-part.html` and the brief `all-components.html` (linked from `methods.html`, not in the navigation) (`status.html` is a redirect to `progress.html`). The model explorer, `site/explorer.html`, is built
-separately by `tools/build_explorer.py`. The shared style and theme toggle are `site/assets/site.css` and
-`site/assets/site.js`, edited directly.
+separately by `tools/build_explorer.py`. The shared style is `site/assets/site.css` and
+`site/assets/lda.css`, edited directly. The header, footer and theme button are `lda_bar.py` here and `lda-bar.css` and
+`lda-bar.js` in `site/assets/`: the same three files as in learning-research-reports and learning-wiki, changed together.
 
     python3 tools/site/build.py           # fetch the open issues (gh api), then write the pages
     python3 tools/site/build.py --offline # write the pages from the committed issues.json
@@ -24,6 +25,11 @@ are taken from the script's location.
 | `progress_data.json` | the programme's counts for the Progress page (the search, rivals, sources, datasets, open questions), exported by the programme without private paths, record ids or sealed values and name-checked before it is copied here; replace the whole file, never edit a number |
 | `issues.json` | open issues and their labels, as last fetched by `build.py` |
 | `glossary_data.py` | the glossary's terms: a plain definition and an optional technical note |
+
+## No design advice
+
+The site gives no design advice of its own (maintainer, 23 Dec 2026). `methods.html#advice` links to the learning-design
+wiki's pages. A new comparison of teaching designs is reported as a prediction; if it bears on guidance, link the wiki page.
 
 ## For a new version
 

@@ -85,9 +85,12 @@ ROOT = Path(__file__).resolve().parent.parent
 MODEL = ROOT / "model"
 sys.path.insert(0, str(MODEL))
 import code_anchors  # noqa: E402
+import plain_names  # noqa: E402
 import targets_files  # noqa: E402
 sys.path.insert(0, str(ROOT / "checks"))
 import sealed_keys  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools" / "site"))
+import lda  # noqa: E402
 
 SITE = ROOT / "site"
 OUT = SITE / "explorer.html"  # site/index.html is the hand-written landing page
@@ -363,14 +366,14 @@ STEP_TERMS = {
 
 TIER_ORDER = ["direct", "inferred", "insufficient"]  # strongest to weakest support
 # What a reader sees for each support tier. The keys are mechanisms.yaml's (certainty.support.tier), which checks, the
-# registry and the private repository's report read; only the label changed (David, 28-29 Nov: "insufficient" read as
+# registry and the research release's report read; only the label changed (the maintainer, 28-29 Nov: "insufficient" read as
 # a verdict on the mechanism rather than on the evidence for its constants).
 TIER_LABELS = {"direct": "direct: a test on data", "inferred": "inferred: literature and judgement",
                "insufficient": "not yet established", "none": "no process model covers it"}
 # A reader's label for each phase code the phase split prints (model/tangle_classification.py: STEP_PHASES and phase()).
 # "P..." codes are stretches of school_day() in model/world.py, split at the statements tangle_classification names;
 # "H <function>" is code that runs under that entry rather than inside school_day(). Each label was read from the code
-# it names. The page and the private repository's report read these from the page's data; the build fails on a phase
+# it names. The page and the research release's report read these from the page's data; the build fails on a phase
 # with no label.
 PHASE_LABELS = {
     "P0 day start": "Start of the school day, before forgetting: lessons missed through absence are caught up (a "
@@ -924,12 +927,15 @@ def build_data(wl: dict) -> dict:
         elif role == "tuned" and key in tuned:
             v1 = tuned[key]
         else:
-            v1 = {"verdict": "not read", "basis": "no committed V1 result names this target"}
+            v1 = {"verdict": "not read", "basis": "no committed 1.0.0 result names this target"}
         harness = t.get("harness") if isinstance(t.get("harness"), dict) else {}
-        # a plain name for the target: its first clause as the registry words it (what the target says), not written here
+        # a plain name for the target: its first clause as the registry words it (what the target says), else its entry in
+        # plain_names.yaml, never written here. A held-out one has none: the registry withholds what it says (sealed_fields).
         clauses = [c for c in (t.get("clauses") or []) if isinstance(c, dict) and c.get("text")]
+        sealed = sealed_keys.is_sealed(key)
+        plain = None if sealed or clauses else (plain_names.lookup(key) or {}).get("text")
         targets.append({
-            "key": key, "name": clauses[0]["text"] if clauses else None, "pattern": t.get("pattern"), "role": role, "role_basis": t.get("role_basis"),
+            "key": key, "name": None if sealed else clauses[0]["text"] if clauses else plain, "plain": bool(plain), "pattern": t.get("pattern"), "role": role, "role_basis": t.get("role_basis"),
             "band": clean(t.get("band")), "type": t.get("type"), "provisional": t.get("provisional"),
             "age_status": t.get("age_status"), "statistic": harness.get("statistic"),
             "citation": src.get("citation"), "short": short_citation(src.get("citation")),
@@ -1028,7 +1034,12 @@ def build_page(wl: dict) -> str:
     data = build_data(wl)
     blob = json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     blob = blob.replace("</", "<\\/").replace("<!--", "<\\!--")
-    return TEMPLATE.read_text().replace("/*__DATA__*/null", blob)
+    html = TEMPLATE.read_text()
+    for mark, part in (("<!--LDA_BAR-->", lda.bar()), ("<!--LDA_MENU-->", lda.menu("explorer.html")),
+                       ("<!--LDA_FOOT-->", lda.foot())):
+        assert html.count(mark) == 1, mark
+        html = html.replace(mark, part)
+    return html.replace("/*__DATA__*/null", blob)
 
 
 def main(argv=None):
