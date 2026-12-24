@@ -14285,6 +14285,134 @@ entries:
   audit:
   - 'PREREGISTRATION.md ''v7k'''
   notes: '(a file not in this repository)'
+- name: FACT_ADD
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: 'whether studying a fact again, recalling it, or guessing it before the answer adds to its recall; 0: off'
+  match:
+    verdict: n/a
+    reason: a switch has no source number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 24 Dec 2026 with the switch. Off, outputs are byte-identical (checks/test_fact_add.py).'
+- name: FACT_ADD_STUDY
+  value: 0.86
+  role: sourced
+  configs: []
+  source:
+    citation: 'Hopper, W. J., & Huber, D. E. (2019). Testing the primary and convergent retrieval model of recall: Recall practice produces faster recall success but also faster recall failure. Memory & Cognition, 47(4), 816-841. https://doi.org/10.3758/s13421-019-00903-x'
+    doi: 10.3758/s13421-019-00903-x
+    locator: 'Fig. 5, read by eye: 65 to 81.5% at 30 s, 6.5 to 14.5% at a day'
+    read_level: FULL
+  quantity_measured: 'cued recall of word pairs studied once or twice, no test between; adults'
+  quantity_used: 'the log-odds of recall that the second time a fact is in mind adds'
+  match:
+    verdict: partial
+    reason: 'proportions turned into log-odds; two values read from a figure; giving it to recalls too is a modelling choice'
+  drives: []
+  flags:
+  - off-population
+  range:
+    low: 0.63
+    high: 1.13
+    scale: linear
+    kind: analogue
+    centre: 0.86
+    basis: 'Log-odds gains of one more study over one: second graders, +.63 massed and +1.13 spaced by 3 to 5 items (free recall of pictures, minutes); adults, +.86 at 30 s, +.89 at a day, +.83 at a week. The range is their span. Children of 3 and 4 gained +.02 to +.77.'
+    sources:
+    - citation: 'Toppino, T. C. (1991). The spacing effect in young children''s free recall: Support for automatic-process explanations. Memory & Cognition, 19(2), 159-167. https://doi.org/10.3758/BF03197112'
+      doi: 10.3758/bf03197112
+      locator: 'Table 1 p. 161 (Grade Two, 2P lists); Table 2 p. 163 for ages 3 and 4'
+      read_level: PARTIAL
+    - citation: 'Hopper, W. J., & Huber, D. E. (2019). Testing the primary and convergent retrieval model of recall: Recall practice produces faster recall success but also faster recall failure. Memory & Cognition, 47(4), 816-841. https://doi.org/10.3758/s13421-019-00903-x'
+      doi: 10.3758/s13421-019-00903-x
+      locator: 'Fig. 5'
+      read_level: PARTIAL
+    - citation: 'Butler, A. C., & Roediger, H. L. (2008). Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing. Memory & Cognition, 36(3), 604-616. https://doi.org/10.3758/MC.36.3.604'
+      doi: 10.3758/mc.36.3.604
+      locator: 'Table 2, no-test column (.11, .22), one week'
+      read_level: PARTIAL
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 24 Dec 2026 with FACT_ADD. Not fitted; no band. The source''s methods and results were read, not every section. No source read follows the gain past a week; the term does not fade.'
+- name: FACT_ADD_RATIO
+  value: 0.6
+  role: sourced
+  configs: []
+  source:
+    citation: 'Racsmány, M., Szőllősi, Á., & Marián, M. (2020). Reversing the testing effect by feedback is a matter of performance criterion at practice. Memory & Cognition, 48(7), 1161-1170. https://doi.org/10.3758/s13421-020-01041-5'
+    doi: 10.3758/s13421-020-01041-5
+    locator: 'Fig. 2a (baseline, read by eye) and p. 1168 (16%): Experiment 1'
+    read_level: FULL
+  quantity_measured: 'recall a week later of word pairs studied once, with and without six more studies; adults'
+  quantity_used: 'what is left of each gain at each further time the fact is in mind'
+  match:
+    verdict: partial
+    reason: 'solved, not measured: the ratio at which six gains starting at .86 sum to Experiment 1''s +2.05'
+  drives: []
+  flags:
+  - off-population
+  range:
+    low: 0.3
+    high: 0.9
+    scale: linear
+    kind: analogue
+    centre: 0.6
+    basis: 'The ratio that makes six shrinking gains sum to +2.05 log-odds is .75, .60 or .45 for a first gain of .63, .86 or 1.13. One adult laboratory, so the range is widened by half its width on each side. Experiments 2 and 3 agree in direction: six more studies add +.44 after three, and nothing after six.'
+    sources:
+    - citation: 'Racsmány, M., Szőllősi, Á., & Marián, M. (2020). Reversing the testing effect by feedback is a matter of performance criterion at practice. Memory & Cognition, 48(7), 1161-1170. https://doi.org/10.3758/s13421-020-01041-5'
+      doi: 10.3758/s13421-020-01041-5
+      locator: 'Fig. 2a to 2c; pp. 1166-1168'
+      read_level: PARTIAL
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 24 Dec 2026 with FACT_ADD. Not fitted; no band. The source''s methods and results were read, not every section. '
+- name: FACT_ADD_GUESS
+  value: 0.45
+  role: sourced
+  configs: []
+  source:
+    citation: 'Kornell, N., Hays, M. J., & Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. Journal of Experimental Psychology: Learning, Memory, and Cognition, 35(4), 989-998. https://doi.org/10.1037/a0015729'
+    doi: 10.1037/a0015729
+    locator: 'Exps 1 to 6, pp. 991-995'
+    read_level: FULL
+  quantity_measured: 'cued recall after a failed attempt and then the answer, against reading it; items guessed right left out; adults, 5 min and 38 h'
+  quantity_used: 'the log-odds of recall that trying first adds, when the answer is then in mind'
+  match:
+    verdict: partial
+    reason: 'holds for related material and an answer shown at once; giving it to recalls too is a modelling choice'
+  drives: []
+  flags:
+  - off-population
+  range:
+    low: 0
+    high: 0.9
+    scale: linear
+    kind: analogue
+    centre: 0.45
+    basis: '0 for unrelated word pairs and for a delayed answer (Grimaldi & Karpicke 2012), and for trivia at equal total time (Experiment 2); +.39 to +.90 for related pairs. The value is the middle. Elementary-school children gain too, with no size read. Unrelated pairs can also lose (-.18), a rival below the range.'
+    sources:
+    - citation: 'Kornell, N., Hays, M. J., & Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. Journal of Experimental Psychology: Learning, Memory, and Cognition, 35(4), 989-998. https://doi.org/10.1037/a0015729'
+      doi: 10.1037/a0015729
+      locator: 'Exps 1 to 6, pp. 991-995'
+      read_level: PARTIAL
+    - citation: 'Grimaldi, P. J., & Karpicke, J. D. (2012). When and why do retrieval attempts enhance subsequent encoding? Memory & Cognition, 40(4), 505-513. https://doi.org/10.3758/s13421-011-0174-0'
+      doi: 10.3758/s13421-011-0174-0
+      locator: 'Exps 1 to 3, pp. 508-511'
+      read_level: PARTIAL
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 24 Dec 2026 with FACT_ADD. Not fitted; no band. The source''s methods and results were read, not every section. 0 turns this part off.'
 - name: FACT_FIX
   value: 1
   line: 1000

@@ -191,6 +191,9 @@ functions:
   _r401_same_day: item-memory
   _r401_sd: item-memory
   _r401_sdf: item-memory
+  _check_fact_add: infra:harness
+  _fact_add_state: item-memory
+  fact_add_step: item-memory
   fact_recall_p: item-memory
   fact_u: item-memory
   fact_update_stability: item-memory
@@ -4447,11 +4450,41 @@ constants:
     - _lesson_targeted
     - build
     - lessons
+  FACT_ADD:
+    owner: item-memory
+    reason: 'added recall in the fact engine (fact_add_step, fact_recall_p, fact_update_stability), off by default: off
+      or on'
+    read_in:
+    - _check_fact_add
+    - fact_recall_p
+    - fact_update_stability
+  FACT_ADD_STUDY:
+    owner: item-memory
+    reason: 'added recall in the fact engine (fact_add_step, fact_recall_p, fact_update_stability), off by default: the
+      gain from one more study'
+    read_in:
+    - _check_fact_add
+    - fact_add_step (dead)
+  FACT_ADD_RATIO:
+    owner: item-memory
+    reason: 'added recall in the fact engine (fact_add_step, fact_recall_p, fact_update_stability), off by default: what
+      is left of each gain at each further study'
+    read_in:
+    - _check_fact_add
+    - fact_add_step (dead)
+  FACT_ADD_GUESS:
+    owner: item-memory
+    reason: 'added recall in the fact engine (fact_add_step, fact_recall_p, fact_update_stability), off by default: the
+      gain from trying first'
+    read_in:
+    - _check_fact_add
+    - fact_add_step (dead)
   FACT_FIX:
     owner: item-memory
     reason: 'row 266 (D0008, release base): the fact engine''s item memory (fact_recall_p, fact_update_stability, fact_u),
       separate settings for facts beside G_STAB, STUDY_FRAC and S0, which skill items keep'
     read_in:
+    - _check_fact_add
     - fact_recall_p
     - fact_update_stability
   FACT_S_STUDY:
