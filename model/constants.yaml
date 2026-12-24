@@ -21151,6 +21151,147 @@ entries:
   audit: []
   notes: 'Registered 23 Dec 2026 with LOW_STAKES. The sources show a smaller loss among people who did keep trying (.17 to .18 SD of
     the score in Attali 2016, Table 2, once those under 5 minutes are left out), but none gives it in the units of effort.'
+- name: BLOCK_SLOPE
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none (a switch)'
+  quantity_used: 'whether some learners warm up and others fade inside each block of a test, starting again at the next; 0: off'
+  match:
+    verdict: n/a
+    reason: 'a switch has no source number'
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with the switch. Off, outputs are byte-identical (checks/test_block_terms.py).'
+- name: BLOCK_SLOPE_SD
+  value: 0.0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none (no source estimates a slope that starts again)'
+  quantity_used: 'SD over learners of the change in the response logit through one block; 0: none'
+  match:
+    verdict: n/a
+    reason: 'no source number to compare'
+  drives: []
+  flags:
+  - unsourced
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with BLOCK_SLOPE. A review that was shown no proposal and no simulated value found no range
+    (model/reviews/2026-12-23-range-review-block-terms.md). Published slopes run over the whole booklet, .09 to .29 logits
+    a block of 12, and are neither an upper nor a lower bound on this one.'
+- name: BLOCK_ITEMS
+  value: 12
+  role: structural
+  configs: []
+  source:
+    citation: 'Martin, M. O., Mullis, I. V. S., & Foy, P. (2017). TIMSS 2019 assessment design. In TIMSS 2019 assessment frameworks.
+      TIMSS & PIRLS International Study Center. https://timssandpirls.bc.edu/timss2019/frameworks/framework-chapters/assessment-design/student-booklet-design/index.html'
+    doi: NONE
+    locator: Student booklet design
+    read_level: FULL
+  quantity_measured: 'about 10 to 14 items a block at Grade 4, 12 to 18 at Grade 8'
+  quantity_used: 'questions in a block of a test; 0: the whole test is one block'
+  match:
+    verdict: 'yes'
+    reason: 'the middle of the Grade 4 design'
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with BLOCK_SLOPE. A property of the test, not of learners: set it to the blocks of the test simulated.'
+- name: STEM_DEP
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none (a switch)'
+  quantity_used: 'whether questions that a caller says share a stem are alike beyond ability; 0: off'
+  match:
+    verdict: n/a
+    reason: 'a switch has no source number'
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with the switch. Off, outputs are byte-identical (checks/test_block_terms.py).'
+- name: STEM_VAR
+  value: 0.5
+  role: judgement
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a judgement inside the range below)
+  quantity_used: 'variance over learners, in logits squared, of the effect shared by the questions on one stem'
+  match:
+    verdict: n/a
+    reason: no single source number; .5 is a judgement inside the range
+  drives: []
+  flags:
+  - off-population
+  range:
+    low: 0.2
+    high: 1.2
+    scale: linear
+    kind: analogue
+    basis: The lowest and highest average over a test's stems, in maths (age 15) and science (Grades 5 and 8, age 15). Reading passages
+      give .2 to .55 of the ability variance. Linear is the registry's plain reading.
+    sources:
+    - citation: 'Ayan, C., & Baris Pekmezci, F. (2021). The unit testlet dilemma: PISA sample. International Journal of Assessment
+        Tools in Education, 8(3), 613-632. https://doi.org/10.21449/ijate.948734'
+      doi: 10.21449/ijate.948734
+      locator: Tables B2 and B6
+      read_level: PARTIAL
+    - citation: 'Brandt, S. (2012). Robustness of multidimensional analyses against local item dependence. Psychological Test and
+        Assessment Modeling, 54(1), 36-53.'
+      doi: NONE
+      locator: Table 1, p. 39
+      read_level: PARTIAL
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with STEM_DEP. Not fitted; no band. Range derived by a review that was shown no proposal and no
+    simulated value (model/reviews/2026-12-23-range-review-block-terms.md). Single stems spread far more, 0 to 5.1. No range is
+    supported in maths below age 15.'
+- name: STEM_VAR_BY_SUBJECT
+  value: []
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: 'none (an override of STEM_VAR)'
+  quantity_used: 'STEM_VAR for each subject, indexed by domain; a subject past the end uses STEM_VAR'
+  match:
+    verdict: n/a
+    reason: 'no source number to compare'
+  drives: []
+  flags: []
+  verified_by: unverified
+  audit: []
+  notes: 'Registered 23 Dec 2026 with STEM_DEP. The review found maths averages of .2 to 1.2 and science averages of .2 to .9, which overlap.'
 - name: FEEDBACK_TYPES
   value:
   - none

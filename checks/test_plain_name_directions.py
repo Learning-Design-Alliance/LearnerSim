@@ -919,6 +919,10 @@ D("FAT_EXP", -1, lambda: tired("exp"), on=TIRE, lo=.1, hi=.5)
 D("FAT_TRAIN", -1, lambda: tired("mean"), on=TIRE, lo=.1, hi=.5)
 D("FAT_RECOVER", -1, lambda: float(W.fatigue_position(20)[10]), on={"FATIGUE": 1, "FAT_BREAK": 10}, lo=.2, hi=.9)
 D("POS_DRIFT_SD_BY_SUBJECT", +1, lambda: float(W.pos_drift(world(), 0).std()), on={"POS_DRIFT": 1}, lo=(.1,), hi=(.5,))
+D("BLOCK_SLOPE_SD", +1, lambda: float(W.block_slope_eta(world(), 0, 24).std()), on={"BLOCK_SLOPE": 1}, lo=.1, hi=.5)
+D("STEM_VAR", +1, lambda: float(np.mean(np.prod(W.stem_eta(world(), 0, [0, 0], 2, 5), axis=1))), on={"STEM_DEP": 1}, lo=.1, hi=2.0)
+D("STEM_VAR_BY_SUBJECT", +1, lambda: float(np.mean(np.prod(W.stem_eta(world(), 0, [0, 0], 2, 5), axis=1))), on={"STEM_DEP": 1},
+  lo=(.1,), hi=(2.0,))
 D("POS_DRIFT_RHO", +1, lambda: corr(*W.pos_drift_u(3).T[:2]), lo=.1, hi=.9)
 
 # ------------------------------------------------------------------------------------------------ self-belief and interest
