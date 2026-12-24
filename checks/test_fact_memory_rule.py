@@ -15,9 +15,10 @@ REVIEW    each rule at the shipped settings, and at a second set where every ans
 SAMEDAY   the same-day rule on facts.
 RECALL    the chance where 1 + F t / S is a square, at both ends of R's range, with a difficulty and a learner term planted.
 BOOST     hours after a sighting the same day, across one night and two, after a sighting later than bedtime, and never seen; then with
-          half-measures planted (a share .25 settles, .25 of the waking rate asleep, a novelty term).
-LEARNER   the learner's own term is one draw a learner, the same at every call, and scales with FACT_SD.
-OLD       FACT_FIX 0 gives the skill question's rule (a first study .2), and no learner term.
+          half-measures planted (a share .25 settles, .25 of the waking rate asleep, a novelty term). Each learner has their own waking
+          day and clock and all are read in one call, so another learner's would show.
+LEARNER   the learner's own term is one draw a learner, the same at every call, other in another world, normal, and scales with FACT_SD.
+OLD       FACT_FIX 0 gives the skill question's rule (a first study .2), and no learner term; the boost stays.
 FAULTS    each fault planted in a copy of world.py is caught by the check named beside it; a copy with none passes them all.
 
 Not covered: which reviews and which p the fact paradigms pass in, the forms that are off (FACT_ADD, R401_BRANCH, R401_TAU, WD_SHORT,
@@ -79,26 +80,26 @@ def sameday(M):
     for S, success, kw, want in [
             (1., True, {}, 1.0507203746232235), (10., True, {}, 10.),  # e^(.5425 x .0912); and never a fall
             (0., True, {}, 96.43941888578958),  # 6.75 (1 + 15 x 6.75^-.17 (e^.8 - 1)): a new fact, the ordinary rule
-            (8., False, {}, 4.), (8., False, SHOWN, 4.), (.005, False, SHOWN, .0025156801268233), (0., False, SHOWN, 6.75),
+            (8., False, {}, 4.), (8., False, SHOWN, 4.), (.005, False, SHOWN, .0025156801268233),
+            (.005, False, {}, .0025), (.001, False, SHOWN, .001), (0., False, SHOWN, 6.75),
             (3., STUDY, {}, 3.)]:
         near(after(M, S, success, 0., graded=30, **kw), want)
 
 
 # --------------------------------------------------------------------------------------------------------------- the chance
-def chance(M, S, age, seen, now=7.5, diff=0.0, who=None, term=0.0):
-    """Learners whose day runs from 07:00 to 21:00, on question 1 of 2; seen: the stamp of the last sighting, in days."""
-    S, age, seen, diff, term = (np.array(x, float) for x in np.broadcast_arrays(S, age, seen, diff, term))
-    n = S.size
+def chance(M, S, age, seen, clock=12, diff=0.0, who=None, term=0.0, wake=7, bed=21):
+    """One learner a row, on question 1 of 2 on calendar day 7. clock, wake, bed: hours after midnight, each learner's own; seen: the
+    stamp of the last sighting, in days."""
+    S, age, seen, clock, diff, term, wake, bed = (np.array(x, float, ndmin=1) for x in np.broadcast_arrays(S, age, seen, clock, diff, term, wake, bed))
+    n, cal, now = S.size, 7, 7 + clock / 24
     w = M.World.__new__(M.World)
-    cal = int(now)
-    w.wd_t = np.full(n, round((now - cal) * 86400))
-    w.wd_bd, w.wd_wk = np.full(n, 75600.), np.full(n, 25200.)
-    w.stab, w.wd_rev, w.wd_seen = (np.column_stack([np.full(n, bad), x.ravel()]) for bad, x in ((500., S), (now, now - age), (now, seen)))
+    w.wd_t, w.wd_bd, w.wd_wk = 3600 * clock, 3600 * bed, 3600 * wake
+    w.stab, w.wd_rev, w.wd_seen = (np.column_stack([np.broadcast_to(bad, n), x]) for bad, x in ((500., S), (now, now - age), (now, seen)))
     w.last_seen = w.rev_day = np.full((n, 2), -1)
     real = M.fact_u
-    M.fact_u = lambda w_: term.ravel()
+    M.fact_u = lambda w_: term
     try:
-        return M.fact_recall_p(w, np.arange(n), np.ones(n, int), diff.ravel(), cal, who)
+        return M.fact_recall_p(w, np.arange(n), np.ones(n, int), diff, cal, who)
     finally:
         M.fact_u = real
 
@@ -117,22 +118,32 @@ def recall(M):
     near(chance(M, S, age, NEVER, diff=hard, term=good, who=np.array([1, 2])), [1 / 7, 27 / 28])  # who: only these rows, each its own
 
 
+DAYS = [  # wake, bed, last seen (in days; noon is .5), clock on day 7, the boost
+    (7, 21, 7.5, 12, 1.2), (7, 21, NEVER, 12, 0.),
+    (7, 21, 7.5, 18, .7731585918355308),            # 6 h awake: 1.2 e^(-6 / 13.649)
+    (7, 21, 6.5, 12, .44632461309953158),           # 9 h to bed, then 15 h: 1.2 e^(-9 / 13.649) e^(-(15 / 24) / 1.896)
+    (7, 21, 5.5, 12, .26338592683330547),           # and a day more: 39 h
+    (7, 21, 6 + 23 / 24, 12, .8319311061778361),    # seen at 23:00: asleep to 07:00, 5 h awake, no bedtime yet
+    (6, 20, 6.5, 12, .4698135293980707),            # 8 h to bed, then 16 h
+    (6, 20, 6.875, 10, .8951712788745754),          # seen at 21:00: asleep to 06:00, 4 h awake
+    (8, 22, 6.5, 9, .452906380564889),              # 10 h to bed, then 11 h
+    (6, 20, 7.25, 19, .462953263758497)]            # 13 h awake
+
+
+def lift(M, rows):
+    """The boost of each row, all in one call: R is 1/2, so the logit is the boost."""
+    wake, bed, seen, clock = np.array(rows, float).T[:4]
+    p = chance(M, 19., 243., seen, clock, wake=wake, bed=bed)
+    return np.log(p / (1 - p))
+
+
 def boost(M):
     put(M)
-
-    def b(seen, now):
-        p = chance(M, 19., 243., seen, now)  # R is 1/2, so the logit is the boost
-        return np.log(p / (1 - p))
-    for seen, now, want in [
-            (7.5, 7.5, 1.2), (NEVER, 7.5, 0.),
-            (7.5, 7.75, .7731585918355308),            # 6 h awake: 1.2 e^(-6 / 13.649)
-            (6.5, 7.5, .44632461309953158),            # 9 h to bed, then 15 h: 1.2 e^(-9 / 13.649) e^(-.625 / 1.896)
-            (5.5, 7.5, .26338592683330547),            # and a day more: e^(-1.625 / 1.896)
-            (6 + 23 / 24, 7.5, .8319311061778361)]:    # seen at 23:00: asleep to 07:00, 5 h awake, no bedtime yet
-        near(b(seen, now), want, 1e-9)
+    near(lift(M, DAYS), [d[-1] for d in DAYS], 1e-9)
     put(M, R401_T=10.0, R401_SIGMA=.25, R401_RHO=.25, R401_TS=2.0, R401_IOTA=.4)  # e-folding 10 / (1 + .4 x .5) hours
-    # pre = 1.2 e^-1.08; kept .75 pre e^(-(5 + 10 / 4) x .12) = .1242623; settled .25 pre e^(-.625 / 2) = .0745360
-    near(b(6.5, 7.5), .1242623135798035 + .0745360182246563, 1e-9)
+    # bed at 21:00: pre = 1.2 e^-1.08; kept .75 pre e^(-(5 + 10 / 4) x .12), settled .25 pre e^(-(15 / 24) / 2)
+    # bed at 20:00: pre = 1.2 e^-.96;  kept .75 pre e^(-(4 + 10 / 4) x .12), settled .25 pre e^(-(14 / 24) / 2)
+    near(lift(M, [(7, 21, 6.5, 12), (6, 20, 6.5, 10)]), [.1242623135798035 + .0745360182246563, .1579683605552972 + .0858083059703327], 1e-9)
 
 
 def learner(M):
@@ -143,6 +154,11 @@ def learner(M):
     assert one.shape == (50,) and len(set(one)) == 50 and (M.fact_u(w) == one).all()
     M.FACT_SD = .92
     near(M.fact_u(w), 2 * one)
+    w.seed = 4
+    assert not np.isin(M.fact_u(w), 2 * one).any(), "two worlds share their learners' terms"
+    M.FACT_SD, w.theta = 1.0, np.zeros((20000, 2))
+    u = M.fact_u(w)  # a normal draw: mean 0 (SE .007), and 2.3% beyond 2 on either side (SE .1%); a uniform one of SD 1 has none
+    assert abs(u.mean()) < .03 and abs((u > 2).mean() - .02275) < .005 and abs((u < -2).mean() - .02275) < .005
 
 
 def old(M):
@@ -150,6 +166,7 @@ def old(M):
     for S, success, kw, want in [(0., STUDY, {}, .2), (1., True, {}, 10.), (0., True, {}, 1.), (1.5, False, SHOWN, 1.)]:
         near(after(M, S, success, 0. if success is None else P2, **kw), want)
     near(chance(M, 19., 243., NEVER, term=L3), .5)
+    near(lift(M, DAYS), [d[-1] for d in DAYS], 1e-9)  # the boost is the same rule
 
 
 CHECKS = (review, sameday, recall, boost, learner, old)
@@ -167,6 +184,8 @@ FAST = "        boost = sum(r401_parts(w, every[m], items[m], cal))\n"
 PRE = "MEM_FAST * np.exp(-_r401_E(w, idx, s, np.where(slept, fb, now), s, tw, rho)), 0.0)"
 KEPT = "    lab = np.where(slept, (1.0 - sig) * pre * np.exp(-_r401_E("
 SETTLED = "    st = np.where(slept, sig * pre * np.exp(-np.maximum(now - fb, 0.0) / ts), 0.0)\n"
+DAY = "    bd, wk = _wd_per(w.wd_bd, idx, s) / 86400.0, _wd_per(w.wd_wk, idx, s) / 86400.0\n"
+SIGHT = "    s = w.wd_seen[idx, item]\n    now = np.maximum(_wd_now(w, idx, cal, s), s)\n"
 FAULTS = {
     "growth reads p, not 1 - p": (review, swap(GROW, "(1 - p)", "p")),
     "growth reads S under a day as a day": (review, swap(GROW, "np.maximum(S, 1e-6)", "np.maximum(S, 1.0)")),
@@ -184,6 +203,8 @@ FAULTS = {
     "the shown answer without the cap": (review, swap(SEEN, "np.minimum(shown, win)", "shown")),
     "the shown answer lifts a success": (review, swap(SEEN, "np.where(success, win, np.minimum(shown, win))", "np.maximum(win, shown)")),
     "a same-day success may shrink S": (sameday, ("    fac = np.maximum(1.0, np.exp(R401_SD_W17 * R401_SD_W18)", "    fac = np.maximum(0.0, np.exp(R401_SD_W17 * R401_SD_W18)")),
+    "the same-day failure rule with no answer shown": (sameday, ("    if R401_SDF in (2, 3) and not feedback:\n        return new\n", "")),
+    "a same-day failure under the least stability": (sameday, ("np.maximum(R401_SDF_SMIN, S * fac)", "S * fac")),
     "a same-day failure under half": (sameday, ("S * FAIL_FRAC if R401_SDF == 3 else 0.0", "0.0")),
     "recall is not held under .95": (recall, swap(CLIP, "0.95", "1 - 1e-9")),
     "recall is not held over .02": (recall, swap(CLIP, "0.02", "1e-9")),
@@ -199,9 +220,16 @@ FAULTS = {
     "nothing leaves the unsettled part": (boost, swap(KEPT, "(1.0 - sig) * ", "")),
     "the settled part does not fade": (boost, swap(SETTLED, " * np.exp(-np.maximum(now - fb, 0.0) / ts)", "")),
     "all of it settles": (boost, swap(SETTLED, "sig * ", "")),
+    "the first learner's bedtime": (boost, ("    bd = _wd_per(w.wd_bd, idx, s) / 86400.0\n    c_s", "    bd = _wd_per(w.wd_bd, 0 * idx, s) / 86400.0\n    c_s")),
+    "the first learner's waking day": (boost, (DAY, DAY.replace("idx", "0 * idx"))),
+    "the first learner's clock": (boost, ("    t = np.asarray(w.wd_t[idx], dtype=float)\n", "    t = np.asarray(w.wd_t[0 * idx], dtype=float)\n")),
+    "the first learner's sighting": (boost, (SIGHT, SIGHT.replace("[idx,", "[0 * idx,"))),
     "sleep counts as waking": (boost, ("        return (wake_h + rho * ((b - a) * 24.0 - wake_h)) / tw\n", "        return (b - a) * 24.0 / tw\n")),
     "novelty slows the fading": (boost, ("R401_T / (1.0 + R401_IOTA * R401_U)", "R401_T * (1.0 + R401_IOTA * R401_U)")),
     "the learner's term drawn anew": (learner, ("np.random.default_rng([int(w.seed), 2664])", "np.random.default_rng()")),
+    "the learner's term the same in every world": (learner, ("np.random.default_rng([int(w.seed), 2664])", "np.random.default_rng([2664])")),
+    "the learner's term is uniform": (learner, ("2664]).standard_normal(w.theta.shape[0])", "2664]).uniform(-3 ** .5, 3 ** .5, w.theta.shape[0])")),
+    "the boost needs FACT_FIX": (old, ("    if R401_CS:  # row 401 rivals: lab + st in place of the fast term\n", "    if R401_CS and FACT_FIX:\n")),
     "FACT_SD is not read": (learner, ("    return FACT_SD * np.random", "    return .46 * np.random")),
     "FACT_FIX is not read by the update": (old, ("    if not FACT_FIX:\n        return update_stability(", "    if False:\n        return update_stability(")),
     "FACT_FIX is not read by recall": (old, ("    if not FACT_FIX:\n        return 1 / (1", "    if False:\n        return 1 / (1")),
