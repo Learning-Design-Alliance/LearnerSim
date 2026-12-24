@@ -16915,7 +16915,8 @@ entries:
   wiki: {pending: unpublished}
   quantity_measured: 'odds of quitting by position in the sitting: floor-calibrated gamma .43277 [.41724, .44962] (ASSISTments
     2012-13); EdNet KT1 bound .188 (never a default)'
-  quantity_used: quit odds x (max(t, QC_T0) / QC_T0) ** QC_GAMMA
+  quantity_used: quit log-odds + QC_GAMMA x log2(max(t, QC_T0) / QC_T0), so each doubling of position past QC_T0 multiplies the
+    odds by e^QC_GAMMA = 1.54
   match:
     verdict: 'yes'
     reason: the value is the study's estimate, rounded to .433

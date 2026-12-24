@@ -991,7 +991,7 @@ HELP_DAY = 0
 Q0, Q_RUN, Q_AB, Q_PI, Q_MAP, Q_CLIM = -4.0, 0.74, 1.0, 0.5, 0.5, 0.5
 # Fix-queue row 12: the quitting curve, behind QUIT_CURVE (0 off: the rule above, bit-identical; 1: position term;
 # 2: position term and the flattened error-run step; the release base sets 2, D0009). quit_chance's slot is the
-# attempt's 0-based position in its sitting; t = slot + 1. Odds x (max(t, QC_T0) / QC_T0) ** QC_GAMMA; Q_RUN x err_run
+# attempt's 0-based position in its sitting; t = slot + 1. Log-odds + QC_GAMMA log2(max(t, QC_T0) / QC_T0); Q_RUN x err_run
 # becomes Q_RUN x min(err_run, 1) + QC_KSTEP x [err_run >= 2]. The constants' reasons join when their source is
 # published (D0004).
 # Stopping after a correct answer (QUIT_SUCC). NOT FITTED, NOT REGISTERED, off by default and byte-identical off
