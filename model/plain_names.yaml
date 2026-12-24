@@ -1864,6 +1864,14 @@ entries:
   text: >-
     When on, a mistake made by ruling out options does not count as correcting a wrong idea.
   code: attempt
+- id: ELIM_OWN_ONLY
+  kind: switch
+  part: wrong
+  name: Handed answers show no elimination
+  text: >-
+    When on, a wrong answer that someone else gave the learner is not recorded as the learner's own mistake
+    in ruling out options. When off, it can be.
+  code: attempt
 - id: EVERY_SHARE
   kind: constant
   part: wrong

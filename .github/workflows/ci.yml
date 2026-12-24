@@ -383,6 +383,13 @@ jobs:
           # the code before the switch is read from git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 checks/test_explain_each.py
+      - name: "A wrong answer handed over is not the learner's own elimination error (ELIM_OWN_ONLY), off byte-identical to the code before it, and against hand-worked cases (checks/test_elim_own_only.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the code before the switch is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_elim_own_only.py
       - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
         run: python3 checks/test_disc_v2_sealing.py
   # The state estimator's own tests, apart from `spec` so that the two run at once.

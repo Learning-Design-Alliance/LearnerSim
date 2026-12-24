@@ -4561,6 +4561,12 @@ constants:
       chose; misconceptions'' card lists it'
     read_in:
     - attempt
+  ELIM_OWN_ONLY:
+    owner: misconceptions
+    reason: 'defect fix, off by default: a wrong answer that was handed over is not the learner''s own option elimination;
+      byte-identical off (checks/test_elim_own_only.py)'
+    read_in:
+    - attempt
   OCC_PT_SD:
     owner: task-class-rich-tasks
     reason: 'row 263 (on): a rich task''s fit that varies by sitting (person x task x occasion); task-class-rich-tasks''

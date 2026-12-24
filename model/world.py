@@ -1285,6 +1285,13 @@ USE_KNOWN, USE_ELIM, SPACE_RULE = 1, 1, "v7h"  # switches for ablation (consolid
 # the fragment's own errors (miserr & mis_read), not on a wrong MC answer that option elimination put on the lure;
 # 0 = the code before it.
 ELIM_NO_CORRECT = 1
+# Whose elimination error a handed answer is (ELIM_OWN_ONLY; a defect fix, OFF by default and byte-identical off:
+# checks/test_elim_own_only.py). Not fitted, not registered. Off (0): a wrong multiple-choice answer to a trap question that a friend
+# or the system handed over (support == ANSWER_AI) can be put on the lure by option elimination and logged as the learner's own
+# error (miserr, miserr_elim), though the misconception's own mask leaves handed answers out. On (1): it cannot. The learner's
+# state moves only under ELIM_NO_CORRECT 0, where the logged error would also correct a wrong idea. The elimination draw is made over
+# the same answers and dropped for the handed ones, so the main stream is the same on and off.
+ELIM_OWN_ONLY = 0
 # Fix-queue row 263 (diag/row263_occ_task_fit.py; on by default since 20 Nov): a rich task's fit that varies by
 # sitting (person x task x occasion; Shavelson, Baxter & Gao 1993; Ruiz-Primo, Baxter & Shavelson 1993), own stream per
 # learner, setting and day. 4.79 sets var(p x t) / var(p x t x o, e) to the source's .508 (formula, size.json); 0 = before.
@@ -3799,6 +3806,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     land = frag & fired & ~y & mc & bool(USE_ELIM)
     if land.any():
         miserr[land] = u_frag[1][land] < RSP.lure_pick(0.0)
+    if ELIM_OWN_ONLY:  # a handed answer is in pick only: the misconception's mask, and so land, leaves it out
+        miserr[pick & (support == ANSWER_AI)] = False
     if MISVAR:  # c4m: the option a misconception error would land on, fixed before learning moves frac: the fragment's
         # own answers (readout's fired & ~frag) on j, elimination and FRAG's landing on the lure (j = 1)
         land_on = np.where(fired & ~frag, mis_which(w, idx, k_c, w.theta[idx, k_c] / L[idx, k_c]), 1)

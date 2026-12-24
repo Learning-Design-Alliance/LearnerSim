@@ -133,8 +133,7 @@ FAULTS = {
     "the last one dropped": [(LOOP, LOOP.replace(" + 1)", ")"), 1)],
     "one extra at most": [(LOOP, "for t in [2]:", 1)],
     "only those asked exactly so often": [("pairs[times >= t]", "pairs[times == t]", 1)],
-    "the skill forgotten": [("np.column_stack([eb, ek]), axis=0, return_counts=True)\n    for", "np.column_stack([eb, ek[:1].repeat(len(ek))]), "
-                             "axis=0, return_counts=True)\n    for", 1)],
+    "the skill forgotten": [("np.unique(np.column_stack([eb, ek])", "np.unique(np.column_stack([eb, ek[:1].repeat(len(ek))])", 1)],
     "half the gain": [(AGAIN, AGAIN.replace("+= ", "+= .5 * "), 1)],
     "no limit": [(AGAIN, AGAIN.split(" * np.maximum")[0] + "\n", 1)],
     "the first learner's limit": [(AGAIN, AGAIN.replace("L[b, k]", "L[0, k]"), 1)],

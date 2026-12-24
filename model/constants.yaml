@@ -14781,6 +14781,26 @@ entries:
   notes: 'Added 20 Nov 2026. Off is bit-identical to the code before it on seed 0 (patterns.main C2 N 1500, the 33 targets,
            the known-answer battery; out/row250-elim-correct/result.json P1). Adopted as the default 20 Nov (the maintainer): a
            re-baseline with the on-arm values of out/row250-elim-correct/result.json.'
+- name: ELIM_OWN_ONLY
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: 'whether a wrong answer handed over by a friend or the system can be logged as the learner''s own elimination error; 0: off, it can; 1: it cannot'
+  match:
+    verdict: n/a
+    reason: a switch has no source number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band. Off, outputs are byte-identical (checks/test_elim_own_only.py). On, the main random stream is unchanged: the elimination draw is made over the same answers and dropped for the handed ones.'
 - name: SPACE_RULE
   value: v7h
   line: 1014

@@ -22,8 +22,8 @@ draws     one call uses the same random numbers on and off.
 faults    each planted fault fails at least one of these, and an unchanged copy passes them all.
 
 Which learners recalled is read from R30_RET_HALF, a switch that lengthens the half-life after a recall and does nothing else; the test
-turns it on, with the spacing rule stubbed out. q is planted by standing in for logistic_resp. Not covered: whether learners split this way, and
-composite questions, which have no such split.
+turns it on, with the spacing rule stubbed out. q is planted by standing in for logistic_resp. Not covered: whether learners split this
+way, and composite questions, which have no such split.
 
     python3 checks/test_recall_split.py
 """
@@ -67,30 +67,6 @@ CASES = {
              ((.4, 1., .0, MC), .4 / .82)]}        # f .6:  .25 + .75 (.4 + .6 x .6 = .76) = .82
 PLAIN = dict(NOTICE_0=100., USE_KNOWN=0, FAM_REC=.6, R30_RET_HALF=.5, GUESS_NO_RETRIEVAL=0, COPY_NO_RETRIEVAL=0, G9=0, FAIL_LEARN=.5,
              RE_C=1.0, KT_FAIL_CREDIT=-1.0, REC_LEARN=-1.0, OBS_2PL=0, XFER=0, MEM_SAV=0, MEM_INTF=0)
-
-
-class Script:
-    """A stand-in for the main stream: each random(n) call returns the next planted value, .999 past their end."""
-
-    def __init__(self, *values):
-        self.values, self.calls = list(values), 0
-
-    def random(self, size=None):
-        v = self.values[self.calls] if self.calls < len(self.values) else .999
-        self.calls += 1
-        return np.broadcast_to(np.asarray(v, float), () if size is None else (size,)).copy()
-
-    def normal(self, loc=0., scale=1., size=None):
-        return np.zeros(size)
-
-    def uniform(self, lo, hi, size=None):
-        return np.full(size, (lo + hi) / 2)
-
-    def integers(self, lo, hi, size=None):
-        return np.full(size, lo)
-
-    def geometric(self, p, size=None):
-        return np.ones(size, int)
 
 
 def subject(M, name):
@@ -159,7 +135,7 @@ def base(M):
 
 # the random(n) calls of an attempt with help_ok False: confusion, correctness, recall
 def drawn(recall, confusion=.999, right=0.):
-    return Script(confusion, right, recall)
+    return T.Script(confusion, right, recall)
 
 
 def shares(M):
@@ -188,10 +164,10 @@ def replaced(M):
     for name, kw, mc, rng in (("handed", handed, half, lambda: drawn(0.)), ("disengaged", gamed, half, lambda: drawn(0.)),
                               ("confused", confused, MC, lambda: drawn(0., confusion=0.)), ("copied", copies, half, None)):
         if rng is None:  # an ordinary practice attempt draws more often; the recall draw is the last
-            count = Script()
+            count = T.Script()
             ask(M, base(M), d, q, .5, 0., mc, count, **kw)
             last = [.999] * (count.calls - 1) + [0.]
-            rng = (lambda v: lambda: Script(*v))(last)
+            rng = (lambda v: lambda: T.Script(*v))(last)
         off, on = (ask(M, base(M), d, q, .5, 0., mc, rng(), on=v, **kw) for v in (0, 1))
         assert off[0].all() and on[0].all(), f"{name}: the answers were to be right"
         assert off[1].all(), f"{name}: off, every one of these counts as recalled"

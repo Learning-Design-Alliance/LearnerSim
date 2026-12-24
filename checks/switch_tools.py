@@ -1,6 +1,6 @@
 """Shared by the tests of a defect fix that sits behind a switch of world.py (test_recall_split.py, test_lesson_keeps_half.py,
-test_explain_each.py, test_elim_own_only.py): the code before the switch, copies of the code with a fault planted, and a byte-for-byte
-reading of a run. Nothing is written to disk.
+test_explain_each.py, test_elim_own_only.py): the code before the switch, copies of the code with a fault planted, a byte-for-byte reading
+of a run, and a planted random stream. Nothing is written to disk.
 """
 import subprocess
 import sys
@@ -60,6 +60,31 @@ def days(M, n=300, start=0, count=12, **settings):
     finally:
         vars(M).update(keep)
     return state(w)
+
+
+class Script:
+    """A stand-in for the main stream: each random(n) call returns the next planted value, .999 past their end."""
+
+    def __init__(self, *values):
+        self.values, self.calls = list(values), 0
+
+    def random(self, size=None):
+        v = self.values[self.calls] if self.calls < len(self.values) else .999
+        self.calls += 1
+        assert np.ndim(v) == 0 or np.shape(v) == (size,), f"a draw of {size} where {np.shape(v)} were planned"
+        return np.full(() if size is None else (size,), v, float)
+
+    def normal(self, loc=0., scale=1., size=None):
+        return np.zeros(size)
+
+    def uniform(self, lo, hi, size=None):
+        return np.full(size, (lo + hi) / 2)
+
+    def integers(self, lo, hi, size=None):
+        return np.full(size, lo)
+
+    def geometric(self, p, size=None):
+        return np.ones(size, int)
 
 
 def catches(tests, M):
