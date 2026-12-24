@@ -501,8 +501,8 @@ how many of those are fully mapped.
 | Verdicts from outside this folder, and what is done with each | `findings.yaml` | `findings_registry.py --check` |
 | Open items and their states | `out/ledger/items.ndjson` | `items.py` |
 | Running work | `out/ledger/work-in-flight.json`; a working note not in this repository "running" | |
-| What waits on the maintainer | a working note not in this repository "FOR DAVID" | |
-| Seeds and corpora: spent, reserved | `holdout.yaml` | `../shared/holdout.py --check`, in the pre-commit hook |
+| What waits on the maintainer | a working note not in this repository | |
+| Seeds and corpora: spent, reserved | `holdout.yaml` | `../shared/holdout.py --check`, in CI |
 | Data sources and contents | `data/data-sources.json` | |
 | Rules | PROCESS.md; PLAYBOOK.md for the route | |
 | Setup and machines | SETUP.md | |
@@ -583,7 +583,7 @@ the items it could; what is listed here remains.
    layer in §3 is recorded as a named part of it in a checked file. If not, §3.1 is removed and §3's layers stand
    alone.
 3. ~~**Seeds and corpora:** move a working note not in this repository's ledgers into a checked registry that `semisynth.py` and the scorers read?~~
-   Done 10 Nov: `holdout.yaml`, checked by `shared/holdout.py` in the pre-commit hook.
+   Done 10 Nov: `holdout.yaml`, checked by `shared/holdout.py --check`, in CI since Dec 2026.
 4. ~~Unapplied verdicts and the system frame's drifts.~~ Answered 10 Nov: the simulator may be richer than a
    forecasting model, each kept term carrying the grey-box verdict as a rival; graded observations deferred
    with a named blocker; intervention claims out of scope until the attribution gate passes; the loop

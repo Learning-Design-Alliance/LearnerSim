@@ -52,6 +52,10 @@ jobs:
         run: python3 checks/test_gap_carry.py
       - name: The clone lab's frozen file list holds every model module its jobs import (checks/test_clone_lab_files.py)
         run: python3 checks/test_clone_lab_files.py
+      - name: The held-out budget is consistent, and its check catches planted faults (shared/holdout.py; checks/test_holdout.py)
+        run: |
+          python3 shared/holdout.py --check
+          python3 checks/test_holdout.py
       - name: The GitHub release text comes from the version's changelog entry (checks/test_release_notes.py)
         run: python3 checks/test_release_notes.py
       - name: "Crash fixes (#373, #429, #430) leave every other value bitwise unchanged (checks/test_crash_fixes.py)"
@@ -84,6 +88,8 @@ jobs:
           # the first-read and registration timing checks read git history, which a shallow checkout cuts
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
           python3 target_registry.py --check
+      - name: Every target that states what its source measured names that source (checks/test_target_sources.py, #368)
+        run: python3 checks/test_target_sources.py
       - name: Every constant and function has an owning mechanism, read_in lists current (model/mechanism_map.py, #488)
         working-directory: model
         run: python3 mechanism_map.py --check

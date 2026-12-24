@@ -4325,35 +4325,6 @@
    "rung": "none"
   },
   {
-   "id": "target-estimand/AT4_r",
-   "kind": "target-estimand",
-   "title": "AT4_r: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "AT4_r"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
    "id": "target-fingerprint/AT4_r",
    "kind": "target-fingerprint",
    "title": "AT4_r: no ablation singles it out",
@@ -4484,64 +4455,6 @@
     "id": "C4_top"
    },
    "role": "diagnostic",
-   "rung": "T0"
-  },
-  {
-   "id": "target-estimand/D1_interactivity",
-   "kind": "target-estimand",
-   "title": "D1_interactivity: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "Withheld until the study it comes from is published; the setting stands as set.",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "D1_interactivity"
-   },
-   "role": "held-out",
-   "rung": "T0"
-  },
-  {
-   "id": "target-estimand/D1_trap",
-   "kind": "target-estimand",
-   "title": "D1_trap: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "Withheld until the study it comes from is published; the setting stands as set.",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "D1_trap"
-   },
-   "role": "held-out",
    "rung": "T0"
   },
   {
@@ -4735,64 +4648,6 @@
    "rung": "T0"
   },
   {
-   "id": "target-estimand/G2_heavy_ts",
-   "kind": "target-estimand",
-   "title": "G2_heavy_ts: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "G2_heavy_ts"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/G2_partial",
-   "kind": "target-estimand",
-   "title": "G2_partial: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "G2_partial"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
    "id": "target-fingerprint/G2_partial",
    "kind": "target-fingerprint",
    "title": "G2_partial: no ablation singles it out",
@@ -4871,209 +4726,6 @@
    "rung": "none"
   },
   {
-   "id": "target-estimand/G4_map",
-   "kind": "target-estimand",
-   "title": "G4_map: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "G4_map"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/G4_skip",
-   "kind": "target-estimand",
-   "title": "G4_skip: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "G4_skip"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/G4_wa",
-   "kind": "target-estimand",
-   "title": "G4_wa: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "G4_wa"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/IAFM_delta",
-   "kind": "target-estimand",
-   "title": "IAFM_delta: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "IAFM_delta"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/IAFM_delta_positive",
-   "kind": "target-estimand",
-   "title": "IAFM_delta_positive: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "IAFM_delta_positive"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/IAFM_theta",
-   "kind": "target-estimand",
-   "title": "IAFM_theta: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "IAFM_theta"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/IAFM_theta_below_mastery",
-   "kind": "target-estimand",
-   "title": "IAFM_theta_below_mastery: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "IAFM_theta_below_mastery"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
    "id": "target-fingerprint/K55a_near_d",
    "kind": "target-fingerprint",
    "title": "K55a_near_d: no ablation singles it out",
@@ -5110,35 +4762,6 @@
    },
    "role": "diagnostic",
    "rung": "T2"
-  },
-  {
-   "id": "target-estimand/KPa_intuitive",
-   "kind": "target-estimand",
-   "title": "KPa_intuitive: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "KPa_intuitive"
-   },
-   "role": "held-out",
-   "rung": "none"
   },
   {
    "id": "target-estimand/KPc_second_ord",
@@ -5182,35 +4805,6 @@
    "rung": "T0"
   },
   {
-   "id": "target-estimand/KPg_gap",
-   "kind": "target-estimand",
-   "title": "KPg_gap: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "KPg_gap"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
    "id": "target-fingerprint/LA_r",
    "kind": "target-fingerprint",
    "title": "LA_r: no ablation singles it out",
@@ -5225,35 +4819,6 @@
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "LA_r"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/LC_rho",
-   "kind": "target-estimand",
-   "title": "LC_rho: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "LC_rho"
    },
    "role": "held-out",
    "rung": "none"
@@ -5451,35 +5016,6 @@
    "rung": "T0"
   },
   {
-   "id": "target-estimand/N2_bottom",
-   "kind": "target-estimand",
-   "title": "N2_bottom: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "N2_bottom"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
    "id": "target-fingerprint/N2_bottom",
    "kind": "target-fingerprint",
    "title": "N2_bottom: no ablation singles it out",
@@ -5515,35 +5051,6 @@
     "id": "N2_overall"
    },
    "role": "diagnostic",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/NWa_r",
-   "kind": "target-estimand",
-   "title": "NWa_r: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "NWa_r"
-   },
-   "role": "held-out",
    "rung": "none"
   },
   {
@@ -5585,35 +5092,6 @@
    "rung": "none"
   },
   {
-   "id": "target-estimand/P1_gain_1101b",
-   "kind": "target-estimand",
-   "title": "P1_gain_1101b: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "P1_gain_1101b"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
    "id": "target-fingerprint/P1_gain_1101b",
    "kind": "target-fingerprint",
    "title": "P1_gain_1101b: no ablation singles it out",
@@ -5649,35 +5127,6 @@
     "id": "P1_share"
    },
    "role": "diagnostic",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/P1_share_1101b",
-   "kind": "target-estimand",
-   "title": "P1_share_1101b: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "P1_share_1101b"
-   },
-   "role": "held-out",
    "rung": "none"
   },
   {
@@ -5801,122 +5250,6 @@
    },
    "role": "diagnostic",
    "rung": "T2"
-  },
-  {
-   "id": "target-estimand/P7_level_ratio",
-   "kind": "target-estimand",
-   "title": "P7_level_ratio: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "P7_level_ratio"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/P8_pre_gain",
-   "kind": "target-estimand",
-   "title": "P8_pre_gain: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "P8_pre_gain"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/P8_pre_post",
-   "kind": "target-estimand",
-   "title": "P8_pre_post: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "P8_pre_post"
-   },
-   "role": "diagnostic",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/P8_pre_post_dis",
-   "kind": "target-estimand",
-   "title": "P8_pre_post_dis: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "P8_pre_post_dis"
-   },
-   "role": "held-out",
-   "rung": "none"
   },
   {
    "id": "target-fingerprint/P9_testing",
@@ -6263,35 +5596,6 @@
    "rung": "T1"
   },
   {
-   "id": "target-estimand/TF_ratio",
-   "kind": "target-estimand",
-   "title": "TF_ratio: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "TF_ratio"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
    "id": "target-fingerprint/TG_routine",
    "kind": "target-fingerprint",
    "title": "TG_routine: no ablation singles it out",
@@ -6306,35 +5610,6 @@
    "entry": {
     "file": "model/targets.yaml (and parts)",
     "id": "TG_routine"
-   },
-   "role": "held-out",
-   "rung": "none"
-  },
-  {
-   "id": "target-estimand/TK_trap",
-   "kind": "target-estimand",
-   "title": "TK_trap: state its estimand",
-   "labels": [
-    "kind:target",
-    "kind:target-estimand",
-    "ladder:T1"
-   ],
-   "template": "add-source.yml",
-   "missing": [
-    "population_age",
-    "unit",
-    "instrument",
-    "reliability",
-    "timing_lag",
-    "contrast",
-    "controls",
-    "estimator",
-    "observed_or_latent"
-   ],
-   "source": "",
-   "entry": {
-    "file": "model/targets.yaml (and parts)",
-    "id": "TK_trap"
    },
    "role": "held-out",
    "rung": "none"
@@ -7997,92 +7272,45 @@
   {
    "id": "group/import-estimands-and-ages",
    "kind": "group",
-   "title": "Import the estimands and age matches established for 226 target-ladder entries",
+   "title": "State the estimand fields still open for 25 targets",
    "labels": [
     "kind:target",
     "kind:target-estimand",
     "kind:target-age"
    ],
-   "note": "Each of these targets has had its estimand fields and its age match established from its source, recorded outside the registry so far. Import them into the target registry (a band review where a band would move), and these entries leave the list.",
+   "note": "Each target here has at least one field that says what its source measured and is still empty. Fill it from the cited paper, with its page, or record that the paper does not report it. The fields established earlier are in the registry, and a field recorded as not reported in a source read in full is no longer listed.",
    "members": [
-    "target-estimand/AT1_d",
-    "target-estimand/AT3_beta",
-    "target-estimand/AT3_quit",
-    "target-estimand/AT5_d",
     "target-estimand/B1_test",
-    "target-estimand/BF2_ratio",
     "target-estimand/C4_top",
-    "target-estimand/DV1_r_maths_verbal",
-    "target-estimand/G1R_map",
-    "target-estimand/G1R_pap",
-    "target-estimand/G1R_pav",
-    "target-estimand/G1_map",
-    "target-estimand/G1_pap",
-    "target-estimand/G1_pav",
     "target-estimand/G3_pap",
-    "target-estimand/H1_bottom",
-    "target-estimand/H1_bottom_1101b",
-    "target-estimand/H1_top",
-    "target-estimand/H1_top_1101b",
-    "target-estimand/IL1_d1",
     "target-estimand/KPbT_strong",
     "target-estimand/KPbT_weak_e",
     "target-estimand/KPbT_weak_n",
     "target-estimand/KPb_weak_n",
-    "target-estimand/LA_diff",
-    "target-estimand/LA_r",
-    "target-estimand/LB_ratio",
-    "target-estimand/LB_ratio_k",
     "target-estimand/LE_d",
     "target-estimand/LF_rt",
-    "target-estimand/M1_asymmetry",
     "target-estimand/M1_neither_gain",
-    "target-estimand/M1_switch_rw",
-    "target-estimand/M3_pairs",
-    "target-estimand/M3_right_hub",
-    "target-estimand/M3_wrong_hub",
-    "target-estimand/M4_density",
     "target-estimand/M4_downhill",
     "target-estimand/M4_reciprocity",
-    "target-estimand/N1_high",
-    "target-estimand/N1_low",
-    "target-estimand/N2_overall",
     "target-estimand/NWc_gap_sd",
     "target-estimand/P10_spurt",
     "target-estimand/P10_var_ratio",
-    "target-estimand/P2-SC",
-    "target-estimand/P2_achievement",
-    "target-estimand/P2_self_concept",
-    "target-estimand/P3_d10",
-    "target-estimand/P4_expert",
-    "target-estimand/P4_novice",
     "target-estimand/P5_rich_pt",
-    "target-estimand/PH_intrusive",
-    "target-estimand/PH_supportive",
-    "target-estimand/PS1_spin",
-    "target-estimand/PS2_quit",
-    "target-estimand/PS2_share",
-    "target-estimand/RF1_d",
-    "target-estimand/SL1_err",
     "target-estimand/SS1_session_carry_r",
     "target-estimand/SS2_momentary_lag1_r",
     "target-estimand/SS3_item_stability_r",
     "target-estimand/SS5_residual_dll_excess",
     "target-estimand/T1_dip_share",
     "target-estimand/T1_pass_share",
-    "target-estimand/TG_ratio",
-    "target-estimand/TG_routine",
     "target-estimand/TREP0_same_day_repeat_adv",
     "target-estimand/TREP1_same_day_repeat_adv",
-    "target-estimand/V8E_r_effort_pre",
-    "target-estimand/Z1_answer_test",
-    "target-estimand/Z3_increase"
+    "target-estimand/Z1_answer_test"
    ]
   },
   {
    "id": "group/unsourced-constants-no-fitting-target",
    "kind": "group",
-   "title": "78 unsourced constants move no fitting target (low priority)",
+   "title": "76 unsourced constants move no fitting target (low priority)",
    "labels": [
     "kind:source",
     "kind:unsourced-constant"
@@ -8154,7 +7382,6 @@
     "unsourced-constant/S_RESP",
     "unsourced-constant/TEST_DIST",
     "unsourced-constant/TEST_SD",
-    "unsourced-constant/TR_COST",
     "unsourced-constant/TV_W",
     "unsourced-constant/US_RH",
     "unsourced-constant/US_SD",
