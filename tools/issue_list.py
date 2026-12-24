@@ -10,7 +10,10 @@ whole on every run:
   unsourced-constant   model/constants.yaml                              constant flagged `unsourced` whose role is not
                                                                          structural (judgement, fitted or sourced)
   target-estimand      model/targets*.yaml (target_registry.ladder)      target short of T1: the estimand fields it has
-                                                                         not established
+                                                                         not established and nobody has settled:
+                                                                         a field recorded as not reported in a source
+                                                                         read in full is done (`settled`), and a
+                                                                         held-out row's fields are kept privately
   target-fingerprint   model/targets*.yaml, discriminating               target no ablation singles out (discriminating
                                                                          is not `yes`): no mechanism's fingerprint
   target-age           model/targets*.yaml, age_status                   target whose source is not on-age (PART, OFF
@@ -41,6 +44,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -123,12 +127,23 @@ def constant_issues() -> list:
     return sorted(out, key=lambda i: (not i["load_bearing"], -i["drives"], i["id"]))
 
 
+NOT_REPORTED = re.compile(r"unspecified: (as \w+\W+)?(not reported in|the source states no) ")
+
+
+def settled(e: dict, field: str) -> bool:
+    """Whether an estimand field nobody has filled is done all the same: the source was read in full and the entry records
+    that it does not report the field, which is one of the two ways CONTRIBUTING.md closes it."""
+    full = str((e.get("source") or {}).get("read_level", "")).upper().startswith("FULL")
+    return full and bool(NOT_REPORTED.match(str((e.get("estimand") or {}).get(field)) + " "))
+
+
 def target_issues() -> list:
     import target_registry as T
     ents = T.entries(T.load())
     out = []
     for k, e in sorted(ents.items()):
-        missing = T.estimand_unstated(e)
+        held_out = "estimand" in (e.get("sealed_fields") or [])  # recorded, but not in this repository (D0068)
+        missing = [] if held_out else [f for f in T.estimand_unstated(e) if not settled(e, f)]
         base = {"entry": {"file": "model/targets.yaml (and parts)", "id": k}, "role": e.get("role"),
                 "rung": T.LADDER[T.ladder_rung(e)].split()[0] if T.ladder_rung(e) >= 0 else "none"}
         cite = short((e.get("source") or {}).get("citation"), 160)
