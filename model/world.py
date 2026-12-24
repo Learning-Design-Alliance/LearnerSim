@@ -949,6 +949,16 @@ FAM_G, FAM_LESSON, FAM_REC, FAM_HALF_X, FAIL_LEARN = 0.15, 0.3, 0.6, 1.0, 0.5
 # short attempt's gain factor (the PFA rival's failure credit, kt_mechanisms.yaml K3); REC_LEARN: a success through
 # recognition alone; RESTUDY_LEARN: restudy()'s gain and a studied worked example's (R55_WE 2). Judgement.
 KT_FAIL_CREDIT, REC_LEARN, RESTUDY_LEARN = -1.0, -1.0, -1.0
+# Which correct answers on a short item count as recalled (RECALL_SPLIT; a defect fix, OFF by default and byte-identical off:
+# checks/test_recall_split.py). Not fitted, not registered. A recalled answer earns the retrieval bonus and is a recall for G9.
+# Off (0): a correct multiple-choice answer is recalled with chance q / (q + (1 - q) fam), q the chance of producing it and fam of
+# recognising it. That leaves out the lucky guess, and it still reads q where the learner's own chance was not used: a skill taken
+# for another one, a disengaged guess, a handed or copied answer. On (1): q / p, p = c + (1 - c)(q + (1 - q) fam) the chance of
+# a correct answer (response.observed, whose c may come from GUESS); and never a recall where that chance was replaced, in either
+# format. A constructed answer that was not replaced is always recalled (p = q). q and p are the ones learning reads, so
+# ATT_ETA0_OBS, which shifts only the record, changes nothing here. GAP_DROP_OBS lowers the chance of a correct answer without
+# saying which route it takes from, so the split of those that remain stays q / p. The same draws on and off.
+RECALL_SPLIT = 0
 APPLY_SHARE, SPAN0, SPAN_G = 0.3, 0.3, 0.05
 SPAN_CASE, SPAN_CMP, SPAN_INV = 0.05, 0.25, 0.25
 SIM_MAX, DISC_G, DISC_ERR = 0.6, 0.08, 2.0
@@ -3822,7 +3832,11 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
         rt = np.where(copied, rt_c, rt)
     if learn:
         gen = np.select([support == ANSWER_AI, hinted & ~bottom, bottom], [0.0, HINT_GEN, 0.0], 1.0)
-        via_recall = y & (~mc | (w.rng.random(n) < q_rec / np.maximum(q_rec + (1 - q_rec) * fam_f, 1e-9)))
+        if RECALL_SPLIT:  # guess holds the disengaged, the gamed and the copied; p_pre is p before any replacement
+            replaced = guess | confused | (support == ANSWER_AI)
+            via_recall = y & ~replaced & (~mc | (w.rng.random(n) < q_rec / np.maximum(p_pre, 1e-9)))
+        else:
+            via_recall = y & (~mc | (w.rng.random(n) < q_rec / np.maximum(q_rec + (1 - q_rec) * fam_f, 1e-9)))
         effort_bonus = (1 + RE_C * (1 - p)) / (1 + RE_C / 2)
         if KT_FAIL_CREDIT < 0 and REC_LEARN < 0:
             not_recalled = FAIL_LEARN

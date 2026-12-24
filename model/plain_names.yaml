@@ -374,6 +374,14 @@ entries:
     Sets the gain from rereading separately. Higher means more is learned. Below zero, the shared setting for
     failed recall is used.
   code: attempt
+- id: RECALL_SPLIT
+  kind: switch
+  part: growth
+  name: Lucky answers are not recall
+  text: >-
+    When on, a right answer that came from a lucky guess, a mix-up of skills or a given answer does not
+    count as recalling it. When off, some of these count.
+  code: attempt
 - id: SLOPE_HET
   kind: switch
   part: growth

@@ -3655,6 +3655,12 @@ constants:
     read_in:
     - attempt (dead)
     - restudy
+  RECALL_SPLIT:
+    owner: response-and-within-task-learning
+    reason: 'defect fix, off by default: the chance that a correct answer was recalled, q / p with the lucky guess counted,
+      and no recall where p was replaced; byte-identical off (checks/test_recall_split.py)'
+    read_in:
+    - attempt
   R231:
     owner: discrimination
     reason: 'row 231 rival form (off): an uncued item''s component choice as a learned skill'

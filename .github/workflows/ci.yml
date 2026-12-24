@@ -362,6 +362,13 @@ jobs:
           python3 checks/test_item_memory_rule.py
           python3 checks/test_fact_memory_rule.py
           python3 checks/test_known_state_off.py
+      - name: "Which correct answers count as recalled (RECALL_SPLIT), off byte-identical to the code before it, and against hand-worked cases and a direct simulation (checks/test_recall_split.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: |
+          # the code before the switch is read from git history, which a shallow checkout cuts
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch -q --unshallow origin; fi
+          python3 checks/test_recall_split.py
       - name: discrimination_v2 Amendment 5 writes no number of a held-out key (checks/test_disc_v2_sealing.py)
         run: python3 checks/test_disc_v2_sealing.py
   # The state estimator's own tests, apart from `spec` so that the two run at once.

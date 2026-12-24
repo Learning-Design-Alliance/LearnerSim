@@ -16790,6 +16790,26 @@ entries:
   audit: []
   notes: 'Registered 18 Nov 2026 on branch post-flight2-fixes (open item) from world.py''s own comment, diag/SOURCE-CHECKS.md
            and the diag scripts'' docstrings; replaces the port''s placeholder. Not independently verified.'
+- name: RECALL_SPLIT
+  value: 0
+  role: structural
+  configs: []
+  source:
+    citation: NONE
+    doi: NONE
+    locator: NONE
+    read_level: NONE
+  quantity_measured: none (a switch)
+  quantity_used: 'which correct answers on a short item count as recalled; 0: off, chance q / (q + (1 - q) fam) on multiple choice, no lucky guess and no check that the learner''s own chance was used; 1: q / p, and never where that chance was replaced'
+  match:
+    verdict: n/a
+    reason: a switch has no source number
+  drives: []
+  flags:
+  - unregistered-switch
+  verified_by: unverified
+  audit: []
+  notes: 'Entered 24 Dec 2026 with the switch. Not fitted; no band. Off, outputs are byte-identical (checks/test_recall_split.py). On, the share is Bayes'' rule on response.observed; no size is assumed.'
 - name: R231
   value: 0
   line: 774
