@@ -12,7 +12,7 @@ shares    six learners in each of three subjects, each with their own q, f and f
           above the hand value of q / p, and the answer is recalled below it and not above it. Also at another c (response.GUESS).
 replaced  a right answer whose chance was replaced is never a recall, on multiple choice and on constructed response, also where the
           replacing chance happens to equal the learner's own. Off, each of these can be one: that is the fault, reproduced.
-served    a hint changes q; the split reads the q after it. ATT_ETA0_OBS (the record's own chance) does not move the split, and under
+served    a hint or a worked step (assist) changes q; the split reads the q after it. ATT_ETA0_OBS (the record's own chance) does not move the split, and under
           GAP_DROP_OBS (fewer correct answers on a day's return) those that remain keep it.
 gain      the learning that follows: 1.7533 times a guess's at p = .685; off, a right answer to a mistaken skill gains 2.3333 times
           too much; the memory rule (G9) is told of a recall exactly where there was one.
@@ -183,7 +183,8 @@ def served(M):
     d, q0, q1 = M.TAUGHT[1], np.array([.1, .2, .3, .1, .2, .3]), np.array([.4, .6, .9, .4, .6, .9])
     want = np.array([.4 / .685, .6 / .79, .9 / .9475] * 2)  # f .3: .25 + .75 x (.58, .72, .93)
     late = np.full(N, .97)
-    for name, kw in (("a hint", dict(support=np.full(N, M.HINT))),
+    for name, kw in (("a worked step", dict(assist=np.ones(N, bool))),
+                     ("a hint", dict(support=np.full(N, M.HINT))),
                      ("the record's chance", dict(settings=dict(ATT_ETA0_OBS=1)))):
         for side in (-1e-9, 1e-9):
             y, got, _ = ask(M, base(M), d, q0, .5, 0., MC, drawn(want + side), served=[q1, late, late], **kw)
@@ -270,6 +271,7 @@ FAULTS = {
     "guesses forgotten": [(MASK, "replaced = confused | (support == ANSWER_AI)", 1)],
     "handed answers forgotten": [(MASK, "replaced = guess | confused", 1)],
     "replacement read from the value": [(MASK, "replaced = p != p_pre", 1)],
+    "a worked step taken for a replacement": [(MASK, MASK + " | assist", 1)],
     "replacement on multiple choice only": [(MASK, "replaced = mc & (guess | confused | (support == ANSWER_AI))", 1)],
     "constructed answers split too": [("via_recall = y & ~replaced & (~mc | (", "via_recall = y & ~replaced & ((", 1),
                                       (SHARE, "q_rec / np.maximum(RSP.observed(q_rec, True, fam_f), 1e-9)", 1)],
