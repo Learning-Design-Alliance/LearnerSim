@@ -95,6 +95,8 @@ jobs:
           python3 tools/issue_list.py --check
           python3 tools/backlog.py --check
           python3 checks/test_backlog.py
+      - name: A tuned target that repeats a held-out test is not scored and chooses nothing (checks/test_repeats.py, D0092)
+        run: python3 checks/test_repeats.py
       - name: Every constant and function has an owning mechanism, read_in lists current (model/mechanism_map.py, #488)
         working-directory: model
         run: python3 mechanism_map.py --check
