@@ -10,9 +10,11 @@ unpinned flight loaders `require` the state they rely on before they read.
     python3 shared/holdout.py             the budget as a table
 
 What --check holds to: closed state vocabularies; seed ranges contiguous from 0, non-overlapping, one open range last;
-every evidence path exists; every `source` is a data/data-sources.json id; file stems unique; and every seed a
+every `evidence` path exists here; every `source` is a data/data-sources.json id; file stems unique; and every seed a
 whole-model script names in a COUNTED_SEEDS or SEALED_SEEDS constant lies in a range that records a use (not `free`), so
-a counted test on new seeds cannot be written without the ledger saying so.
+a counted test on new seeds cannot be written without the ledger saying so. A record this repository does not hold is
+marked (`evidence_not_here`, `source_not_here: true`): --check counts it and does not fail on it, but fails on a mark
+whose record is here after all.
 """
 from __future__ import annotations
 
@@ -91,6 +93,19 @@ def _exists(p: str) -> bool:
     return (WM / p).exists() or (ROOT / p).exists()
 
 
+def _evidence(rec: dict, where: str) -> list[str]:
+    """Problems with one record's evidence: a path that is not here and not marked so, or a mark that is wrong."""
+    return [f"{where}: evidence {e} does not exist" for e in rec.get("evidence", []) if not _exists(e)] + [
+        f"{where}: evidence {e} is marked not here, but it exists" for e in rec.get("evidence_not_here", []) if _exists(e)]
+
+
+def not_here(reg: dict | None = None) -> tuple[int, int]:
+    """(evidence records, corpus source ids) the registry marks as not held in this repository."""
+    reg = reg or load()
+    recs = reg["seeds"]["ranges"] + [r for c in reg["corpora"] for r in [c] + c.get("parts", [])]
+    return sum(len(r.get("evidence_not_here", [])) for r in recs), sum(bool(c.get("source_not_here")) for c in reg["corpora"])
+
+
 def seeds_named_in_code() -> dict[int, list[str]]:
     """Seeds in COUNTED_SEEDS / SEALED_SEEDS constants of whole-model scripts (top level and traces/)."""
     rx = re.compile(r"^(?:COUNTED_SEEDS|SEALED_SEEDS)\s*=\s*[\[(]([0-9,\s]+)[\])]", re.M)
@@ -120,9 +135,7 @@ def check(reg: dict | None = None) -> list[str]:
             if r["last"] < r["first"]:
                 probs.append(f"seeds {r['first']}-{r['last']}: last before first")
             nxt = r["last"] + 1
-        for e in r.get("evidence", []):
-            if not _exists(e):
-                probs.append(f"seeds {r['first']}-{r['last']}: evidence {e} does not exist")
+        probs += _evidence(r, f"seeds {r['first']}-{r['last']}")
     if rs and rs[-1]["last"] is not None:
         probs.append("seeds: the last range must be open (last: null), so every seed has a state")
     for s, files in sorted(seeds_named_in_code().items()):
@@ -147,16 +160,17 @@ def check(reg: dict | None = None) -> list[str]:
                 probs.append(f"corpus {c['id']}: unknown state {st!r}")
         if c.get("parts") and "state" in c:
             probs.append(f"corpus {c['id']}: state is given per part; drop the corpus-level state")
-        if c.get("source") and sources is not None and c["source"] not in sources:
-            probs.append(f"corpus {c['id']}: source {c['source']!r} is not a data/data-sources.json id")
+        if c.get("source") and sources is not None:
+            if c["source"] not in sources and not c.get("source_not_here"):
+                probs.append(f"corpus {c['id']}: source {c['source']!r} is not a data/data-sources.json id")
+            if c["source"] in sources and c.get("source_not_here"):
+                probs.append(f"corpus {c['id']}: source {c['source']!r} is marked not here, but data/data-sources.json has it")
         if c.get("file_stem"):
             if c["file_stem"] in stems:
                 probs.append(f"corpus {c['id']}: file stem {c['file_stem']} is listed twice")
             stems.add(c["file_stem"])
         for rec in [c] + c.get("parts", []):
-            for e in rec.get("evidence", []):
-                if not _exists(e):
-                    probs.append(f"corpus {c['id']}: evidence {e} does not exist")
+            probs += _evidence(rec, f"corpus {c['id']}")
             if rec.get("sealed") and rec.get("state") != "reserved":
                 probs.append(f"corpus {c['id']}: a sealed part must be reserved")
     return probs
@@ -186,5 +200,7 @@ if __name__ == "__main__":
             print(f"  FAIL  {x}")
         print(f"held-out budget: {len(load()['seeds']['ranges'])} seed ranges, {len(load()['corpora'])} corpora; "
               f"{len(p)} problem(s)")
+        ev, src = not_here()
+        print(f"not checked: {ev} evidence record(s) and {src} corpus source(s) marked as not in this repository")
         sys.exit(1 if p else 0)
     print(table())
