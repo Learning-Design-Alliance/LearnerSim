@@ -880,9 +880,10 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         M = at.M[idx]
         Mf = M.astype(float)
         Sc = np.where(M, at.S[idx], 0)
-        rr_all = law.r_rows(fst, l, t[:, None] - tl[l], t)
-        if kap != 1.0:
-            rr_all = rr_all ** kap
+        if decay_read:
+            rr_all = law.r_rows(fst, l, t[:, None] - tl[l], t)
+            if kap != 1.0:
+                rr_all = rr_all ** kap
         qL, sL = q[l], sv[l]
         if decay_read:
             qL, sL = qL * rr_all, sL * rr_all
@@ -937,7 +938,9 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
         if decay_read:
             qb, sb = qk, sk                                   # already decayed to t
         else:
-            rr = rr_all[rows, Sc]
+            rr = law.r_at(fst, l, Sc, tl[l], t)               # only these components fade now: the others wait
+            if kap != 1.0:
+                rr = rr ** kap
             qb, sb = qk * rr, sk * rr                         # lazy: decayed at the update
         qn = (qb + (Js / nS)[:, None]) * Mf
         sn = (sb + ((Js[:, None] * mk + gs[:, None]) / nS[:, None])) * Mf
@@ -1091,7 +1094,8 @@ def run_filter_loadings(at: Att, m: Model, lo: dict, prior=None, adf=True, decay
         M = at.M[idx]
         Mf = M.astype(float)
         Sc = np.where(M, at.S[idx], 0)
-        rr_all = law.r_rows(fst, l, t[:, None] - tl[l], t)
+        if decay_read:
+            rr_all = law.r_rows(fst, l, t[:, None] - tl[l], t)
         a11, a12, a22, h1, h2 = L11[l], L12[l], L22[l], e1[l], e2[l]
         if decay_read:
             a11, a12, a22, h1, h2 = (z * rr_all for z in (a11, a12, a22, h1, h2))
@@ -1121,7 +1125,7 @@ def run_filter_loadings(at: Att, m: Model, lo: dict, prior=None, adf=True, decay
         g, J = F.step(a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
         Jout[idx] = J
         if not decay_read:
-            rr = rr_all[rows, Sc]
+            rr = law.r_at(fst, l, Sc, tl[l], t)
             k11, k12, k22, k1, k2 = (z * rr for z in (k11, k12, k22, k1, k2))
         d1, d2 = nS[:, None] * gam, nS[:, None] * nu                 # the slot's direction on (g, u_k)
         Ed = d1 * mg[:, None] + d2 * Eu
@@ -1416,7 +1420,8 @@ def run_filter_rank(at: Att, m: Model, pr, lo=None, adf=True, decay_read=None, e
         M = at.M[idx]
         Mf = M.astype(float)
         Sc = np.where(M, at.S[idx], 0)
-        rr_all = law.r_rows(fst, l, t[:, None] - tl[l], t)
+        if decay_read:
+            rr_all = law.r_rows(fst, l, t[:, None] - tl[l], t)
         a11, a12, a22, h1, h2 = L11[l], L12[l], L22[l], e1[l], e2[l]
         if decay_read:
             a11, a12, a22, h1, h2 = (z_ * rr_all for z_ in (a11, a12, a22, h1, h2))
@@ -1474,7 +1479,7 @@ def run_filter_rank(at: Att, m: Model, pr, lo=None, adf=True, decay_read=None, e
         g_, J = F.step(a[it], b[it], c[it], d[it], sx, v, at.y[idx], adf)
         Jout[idx] = J
         if not decay_read:
-            rr = rr_all[rows, Sc]
+            rr = law.r_at(fst, l, Sc, tl[l], t)
             k11, k12, k22, k1, k2 = (z_ * rr for z_ in (k11, k12, k22, k1, k2))
         d1, d2 = nS[:, None] * gam, nS[:, None] * nu
         Ed = d1 * Ez[:, :1] + d2 * Ec

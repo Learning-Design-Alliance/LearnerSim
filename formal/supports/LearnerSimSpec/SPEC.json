@@ -1113,6 +1113,13 @@
    "from": "a32e87414dfe55317399b984189ca6899cb77671896a2dae5580227c1e9326db",
    "to": "0a85c09dd2fc72e0d9c383434a1506b2323d0f35f204af568c84815c90b89cdb",
    "reason": "A check of the finished output (item_check, e3_item_bank.py): it warns or raises when the question difficulties look fitted on another set of questions, and returns the output it was given. Every line the spec covers runs as before and the output is byte-identical (checks/test_e3_item_bank.py UNCHANGED)"
+  },
+  {
+   "file": "model/estimator.py",
+   "function": "run_filter",
+   "from": "0a85c09dd2fc72e0d9c383434a1506b2323d0f35f204af568c84815c90b89cdb",
+   "to": "43d85c4907f65b598cca65570de28de4b9c8f1d0099daa4e3656976365af408e",
+   "reason": "Speed only. Where evidence fades at a component's next update (decay_read off), the law's retention is read for the answered components alone (Law.r_at) and no longer for every component first: the same cells of the same function, read before the law's state moves as before. Byte-identical (checks/test_e3_speed.py WHOLE)"
   }
  ]
 }

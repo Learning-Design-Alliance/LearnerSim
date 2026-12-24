@@ -77,6 +77,10 @@ class Law:
     def r_rows(self, st, l, dt, t):
         return self.r(dt)
 
+    def r_at(self, st, l, k, tl, t):
+        """r_rows at components k alone (n x slots): learners l answering at t, tl their rows of last updates."""
+        return self.r_rows(st, l, t[:, None] - tl, t)[np.arange(len(l))[:, None], k]
+
     def update(self, st, l, k, t, y):
         pass
 
@@ -162,16 +166,28 @@ class ACTR(Law):
         return np.where(tot > 0, np.log(np.maximum(tot, 1e-300)), -np.inf)
 
     def r_rows(self, st, l, dt, t):
+        out = np.ones((len(l), st["K"]))        # 1 where the learner has no trace on the component: most of the grid
+        i, k = np.nonzero(~np.isnan(st["tp"][l, :, -1]))
+        out[i, k] = self._r_cells(st, l, i, k, np.asarray(dt)[i, k], t)
+        return out
+
+    def r_at(self, st, l, k, tl, t):            # the sums of these cells and no others
+        if getattr(self.r_rows, "__func__", None) is not ACTR.r_rows:
+            return super().r_at(st, l, k, tl, t)  # a law that changes r_rows alone is read through its own r_rows
+        out = np.ones(k.shape)
+        i, j = np.nonzero(~np.isnan(st["tp"][l[:, None], k, -1]))
+        out[i, j] = self._r_cells(st, l, i, k[i, j], t[i] - tl[i, k[i, j]], t)
+        return out
+
+    def _r_cells(self, st, l, i, k, dt, t):
+        """The discount of component k[c] for answer i[c]'s learner, dt[c] since its last update (l, t: all the answers')."""
         # the clock of these answers: the learners' next psi (not advanced here; update advances it)
         day = np.floor(t / DAY).astype(np.int64)
         cnt = np.where(st["day"][l] == day, st["cnt"][l], 0)
         now = self.h * DAY * day + self.ev * cnt
-        out = np.ones((len(l), st["K"]))        # 1 where the learner has no trace on the component: most of the grid
-        i, k = np.nonzero(~np.isnan(st["tp"][l, :, -1]))
         m = self._m(st["tp"][l[i], k], st["td"][l[i], k], now[i])
         r = self.p(m) / np.maximum(st["plast"][l[i], k], 1e-300)
-        out[i, k] = np.where(np.isfinite(m) & (np.asarray(dt)[i, k] > 0), np.minimum(r, 1.0), 1.0)
-        return out
+        return np.where(np.isfinite(m) & (dt > 0), np.minimum(r, 1.0), 1.0)
 
     def update(self, st, l, k, t, y):
         now = self.psi(st, l, t)
