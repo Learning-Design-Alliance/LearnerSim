@@ -27,7 +27,7 @@ LearnerSim's comparisons of designs are predictions to test, and its website lin
 | `data/` | `data-sources.json`: where each open corpus comes from, its licence and how to fetch it. No data is committed |
 | `formal/` | machine-checked proofs in Lean 4 (no Mathlib): the scoped mastery claim, proved conditional on named premises, with the lemmas and counterexamples that support it and the Lean specification of the simulator's functions; `formal/README.md` says what is proved and what is not, and how to build and check it (`lake build`, then the axiom audit `check_axioms.py`); CI runs both on any change under `formal/` |
 | `decisions/` | the decision log, D0001 onwards: each setting's reason in plain words, with sources |
-| `checks/` | the fast tier run on every push and pull request, its reference outputs, and the equivalence record |
+| `checks/` | the fast tier run on every pull request and every push to `dev` and `main`, its reference outputs, and the equivalence record |
 | `tools/` | `namecheck.py` (its rules are kept privately), run by the pre-commit hook and by CI; `check_my_change.py`, the one command that checks a change before a pull request; the contributor checks (`check_entries.py`, `check_prereg.py`, `check_band_review.py`, `check_wiki_refs.py`) and the issue-list generator (`issue_list.py`) |
 | `experiments/` | contributed studies, one folder each, pre-registration first (`experiments/README.md`) |
 | `contributing/` | papers, datasets, summaries and rival rules people have added, each with an example and a template; how proofs are checked; the generated open issue list, the test-tier and compute guide, and the job runner |

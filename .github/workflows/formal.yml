@@ -1,14 +1,19 @@
 # The Lean project in formal/: build it with warnings as errors (lakefile.toml), then the axiom audit, which fails
 # unless every theorem named in formal/Audit.lean depends on Lean's standard axioms only (formal/check_axioms.py).
-# The supports job does the same for formal/supports/ (with Mathlib). Runs when formal/ or this workflow changes.
+# The supports job does the same for formal/supports/ (with Mathlib). Runs when formal/ or this workflow changes, on pull
+# requests and on pushes to dev and main. A newer commit on a pull request cancels the older one's run; dev and main never.
 name: formal
 on:
   push:
+    branches: [dev, main]
     paths: ["formal/**", ".github/workflows/formal.yml"]
   pull_request:
     paths: ["formal/**", ".github/workflows/formal.yml"]
 permissions:
   contents: read
+concurrency:
+  group: formal-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   lean:
     runs-on: ubuntu-24.04
