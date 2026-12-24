@@ -1,6 +1,6 @@
 # Checks
 
-## The fast tier (every push and pull request)
+## The fast tier (every pull request, and pushes to `dev` and `main`)
 
     python3 checks/fast_tier.py
 
@@ -34,7 +34,7 @@ a check on a held-out band reads `sealed`. `tools/seal_bands.py --check` (CI) re
 Everything the fast tier reads is development evidence: the fast world is small, one seed, and its targets are the
 ones it passes on the reference. A nightly full run and sealed validation are separate (not built yet).
 
-## The scored statistics' definitions (every push and pull request)
+## The scored statistics' definitions (every pull request, and pushes to `dev` and `main`)
 
     python3 checks/test_scored_statistics.py
     python3 tools/mutation_statistics.py --survivors
@@ -45,7 +45,7 @@ first covers and fails if one that nobody has read goes uncaught. A change to a 
 same pull request. What the tests do not show (that a definition is the source's, and seven keys with no case) is in the
 first script's docstring.
 
-## The state estimator's smoke test (every push and pull request)
+## The state estimator's smoke test (every pull request, and pushes to `dev` and `main`)
 
     python3 checks/estimator_smoke.py
 
@@ -55,7 +55,7 @@ wiring (D0028). For E3 it runs DEFAULT (the forgetting law is ACT-R's), SELFTEST
 `reference/e3-smoke-actr-seed0-obs0.json` (`model/diag/E3-FORGETTING.md`). `checks/e3_smoke.py`, the old name, runs
 it unchanged.
 
-## Faults of four kinds (every push and pull request)
+## Faults of four kinds (every pull request, and pushes to `dev` and `main`)
 
 | check | refuses |
 |---|---|
