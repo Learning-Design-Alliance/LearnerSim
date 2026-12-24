@@ -162,7 +162,7 @@ DEFAULT_FILES = [f"{WMREL}/{f}" for f in (
     "targets_files.py", "targets.yaml", "targets-2.yaml", "targets-3.yaml",  # the registry and its parts, read whole
     "evaluator/report.py", "rival_coupling_cc.py", "discrimination_v2.py")] + [  # evaluate.py, inside functions
     "checks/sealed_keys.py", "checks/sealed-keys.json"]  # sealed_bands reads sealed_keys from checks/
-TREE_MODULES = ("world", "patterns", "evaluate", "workarounds", "compile", "clean_switches", "explore_selfconcept",
+TREE_MODULES = ("world", "patterns", "evaluate", "start_worlds", "workarounds", "compile", "clean_switches", "explore_selfconcept",
                 "emulator", "emulator_v2", "response", "open_tasks", "consolidate", "iafm", "targets", "sealed_bands",
                 "gap_carry", "targets_files", "report", "rival_coupling_cc", "discrimination_v2")
 SPEC_KEYS = {"set", "switch", "harness", "override", "plan"}
