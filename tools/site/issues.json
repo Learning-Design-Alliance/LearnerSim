@@ -1,5 +1,5 @@
 {
-"fetched_at": "2026-12-23T22:08:00Z",
+"fetched_at": "2026-12-24T06:20:20Z",
 "issues": [
 [
 3,
@@ -2512,6 +2512,48 @@
 [
 "help wanted",
 "kind:data-request"
+]
+],
+[
+654,
+[
+"target-version:minor"
+]
+],
+[
+665,
+[
+"bug"
+]
+],
+[
+667,
+[
+"help wanted",
+"kind:data-request"
+]
+],
+[
+670,
+[
+"good first issue",
+"kind:mechanism-rung",
+"rung:C2"
+]
+],
+[
+671,
+[
+"kind:rival",
+"rung:C3"
+]
+],
+[
+672,
+[
+"kind:target",
+"kind:target-fingerprint",
+"ladder:T4"
 ]
 ]
 ]
