@@ -3900,15 +3900,14 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             m = (~is_short) & (e_comp == e)
             comps = list(w.hyper[e][1])
             i = idx[m]
-            ix = np.ix_(i, comps)
-            th, Lm = w.theta[ix], L[ix]
+            th, Lm = w.theta[np.ix_(i, comps)], L[np.ix_(i, comps)]
             automated = th / Lm > auto_at(ROLE_AUTO_LOAD)
             mult = np.where(assist[m][:, None] & automated & (not _r188_no_halving()), 0.5, 1.0)  # rows 188, 406
             if R188_GAIN:  # rows 55/188 H3: graded gain cost per component on an assisted attempt
                 mult = mult * np.where(assist[m][:, None], np.maximum(0.0, 1 - R188_RHO * np.clip(th / Lm, 0.0, 1.0)), 1.0)
             if SLOPE_HET:
-                mult = mult * w.slope_mult[ix]
-            w.theta[ix] = th + 0.7 * gain[m][:, None] * mult * np.maximum(0, 1 - th / Lm)
+                mult = mult * w.slope_mult[np.ix_(i, comps)]
+            w.theta[np.ix_(i, comps)] = th + 0.7 * gain[m][:, None] * mult * np.maximum(0, 1 - th / Lm)
             if G9:
                 ev = retr[m] & ~guess[m]
                 for c_, kc in enumerate(comps):
@@ -3923,9 +3922,8 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
             sp_m = retr[m] & ~(assist[m] & (R55_WE >= 2))  # row 55: a studied worked example earns no spacing credit
             for c_ in comps:
                 space(w, i[sp_m], np.full(int(sp_m.sum()), c_), cal, y[m][sp_m], gain[m][sp_m])
-            ix_r = np.ix_(ir, comps)
-            w.last_prac[ix_r] = cal
-            w.prac_n[ix_r] += 1
+            w.last_prac[np.ix_(ir, comps)] = cal
+            w.prac_n[np.ix_(ir, comps)] += 1
             # discovery of the chunked route, and its takeover once discovered
             found = w.disc[i, e]
             ready = readiness(w, i, e, L)

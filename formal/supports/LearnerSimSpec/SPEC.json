@@ -1104,8 +1104,8 @@
    "file": "model/world.py",
    "function": "attempt",
    "from": "99d96e81b9ed96c5729eefe21686eed9f1df9723de477ba04f86d1e097a5f7f7",
-   "to": "db77d1dc434f92ffb1cc49741d008d1d14af596df791c705fe32efe3d819de7f",
-   "reason": "Speed only. The terms of the answer's logit that neither help nor load moves are summed once and kept for p_of's later calls: nothing between the calls changes them (level is read before the first), and they are the leading terms of the same left-to-right sum, so each result is the same float. A composite item's index grids are built once in place of two to four times. Byte-identical (the fast tier's IDENTITY; checks/fast_tier.py)"
+   "to": "a10995e12c822eb06cf78ccf09d7b4ceeaa763a45d479ccdd073ff6b0704cb90",
+   "reason": "Speed only. The terms of the answer's logit that neither help nor load moves are summed once and kept for p_of's later calls: nothing between the calls changes them (level is read before the first), and they are the leading terms of the same left-to-right sum, so each result is the same float. Byte-identical (the fast tier's IDENTITY; checks/fast_tier.py)"
   }
  ]
 }
