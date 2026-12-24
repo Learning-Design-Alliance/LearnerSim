@@ -14,7 +14,7 @@ or fast-tier check changes, so no band review is needed.
   (1, .5, .25, .1, 0) by one-step log loss, ties to the larger. 1 is ACT-R's law and 0 is no fading. `m.meta["fade_rate"]` holds it.
 - **The fading read takes its starting point from learners' first three answers on a component** (`first_encounter` 3, in
   `FADING_FIT`), the setting it was read with. `first_encounter="default"` is 3 with the read and 0, as before, without it; a number
-  given to `calibrate` wins. This is the cautious choice: see "The starting point" below.
+  given to `calibrate` wins. See "The starting point" below.
 - **`calibrate` warns when learners practise one component each and `first_encounter` is 0** (`ONE_COMPONENT_NOTE`, also in
   `m.meta["calibrate_defaults"]`): claims can then promise too much.
 - **With no selection learners the default is pooled items alone** (`E3_FADING_NO_SELECT` None): the read stays as it was (lazy: a
@@ -73,14 +73,19 @@ The readings and their numbers are reported with the research release that carri
   pre-registered paired reading on the same four corpora then compared the two. With 0 forecasts were better over all answers on three
   corpora and level on the fourth, and worse on a learner's first answer on a component on all four. On three of them that loss
   was not shown to stay inside the stated margin, so the setting that had passed ships. On simulated learners whose knowledge is known, 0 gave better mastery claims when they practised two or six
-  components, and 3 when they practised one. **So 3 is cautious: it makes fewer wrong claims, and withholds more claims that would
-  have been right.** Neither setting won: over all answers 3 was not shown as good as 0 either, and it ships because it was the fallback fixed in advance.
-- **Claims are not better than 1.2.0's in ordinary courses.** On simulated learners who practise several components and forget very
-  little, this default withholds many more right claims than 1.2.0's, whose claims do not fade at all; with one component it makes far
-  fewer wrong ones. Learners who forget faster have not been read. Pass
+  components, and 3 when they practised one. There 3 is the cautious setting: it makes fewer wrong claims, and withholds
+  more claims that would have been right. Neither setting won: over all answers 3 was not shown as good as 0 either, and it ships because it was the fallback fixed in advance.
+- **Claims against 1.2.0's.** On simulated learners who practise several components and forget very little, this default withholds many
+  more right claims than 1.2.0's, whose claims do not fade at all; with one component it makes far fewer wrong ones. On the logs of two
+  real courses, development learners already used, it made more claims than 1.2.0's on one and fewer on the other, and promised a
+  little less too much on both. Every version read there promises more than learners show on their return, and more after a long
+  break: a claim's evidence fades with time, which makes E3 less sure and hardly lowers its estimate, and a claim does not read the
+  gap term. Simulated learners who forget faster have not been read. Pass
   `first_encounter=0` where withheld claims matter more than first answers, and not with one component a learner.
-- Claims at the chosen rate were read on simulated learners only, and with `first_encounter` 0, where they lost less than claims fading at ACT-R's own rate. How
-  they fare against real learners' later answers has not been read.
+- Claims at the chosen rate were read on simulated learners only, and with `first_encounter` 0, where they lost less than claims fading at ACT-R's own rate.
+- **The prior's fit is stopped, not settled.** `e3_core.fit_dense` takes 40 steps whatever happens. Each component's own variance is pulled toward the median of
+  them all, a centre that falls with them, so where answers say little it can go on falling, and the fit gets no better for it. Whether
+  that may stand is being decided. Results so far were all scored with 40 steps.
 - The rate is chosen by one-step forecasts, which read the earlier answers of a set that shares a timestamp.
 - D0080's own evidence has a limit that was found after it. On one of its two corpora the level's gain over a single learner level
   sits on answers logged together, and at `NEST_DEFAULT`'s variances its gain over the format offset was not shown there.
