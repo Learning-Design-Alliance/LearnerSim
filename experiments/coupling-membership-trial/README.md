@@ -1,7 +1,8 @@
 # The membership trial: telling coupling from a matched common cause
 
 Issue 11. Plan: `preregistration.md` (committed alone, before any run), `amendment-1.md` (the matched arm's second
-lever, committed before any run on a study seed). Code: `trial.py`, `stats.py`, `test_stats.py`. Results: `out/`.
+lever, committed before any run on a study seed). Code: `trial.py`, `stats.py`, `test_stats.py`; `readout_check.py`
+is exploratory and was added after the result. Results: `out/`.
 Simulation only.
 
 ## Question
@@ -81,6 +82,13 @@ COUPLED world. COUPLED's T is -0.094 of a member score's SD (.206); N80 is 1,388
 `SEPARATES: THE COUPLED WORLD READS LOWER THAN THE MATCHED COMMON CAUSE` |
 `THE CEILING TERM IS SEEN ON ITS OWN` | `NON-MEMBER CONTROL CLEAN`
 
+Two of the fixed strings say more than the numbers do, and are to be read with these riders:
+
+- `NON-MEMBER CONTROL CLEAN` means only that the non-member reading is under half the member reading (the plan's
+  rule). For T it is not 0: T_non is -0.0080 [-0.0134, -0.0027] in COUPLED, and its interval excludes 0 (Limits).
+- `FEASIBLE AS A TRIAL` holds only at this dose (1,080 extra attempts a learner) and only for telling COUPLED's T from
+  0. At a quarter of the dose T is -0.0018 (SE .0029, six seeds; exploratory, below): not told from 0.
+
 Calls made beforehand: T separates (.5): right. Its sign positive (.55): wrong. Latent theta contrast positive (.85):
 right. theta / L contrast negative (.6): right. Ceiling term seen on its own (.35): it was. B separates (.35): it did.
 Feasible as a trial given T separates (.2): it was, at this dose.
@@ -103,23 +111,68 @@ through the readout, not through growth passing between skills. PLANT1 (member l
 reproduces the coupled reading, and GROWTH_ONLY reads a little lower than COUPLED because the lesson-anchor route
 pushes the other way (+0.008 against MATCHED).
 
-On real data the three outcomes mean different things: T about 0 is a common cause (or an effect below the trial's
-floor); T below 0 is this simulator's ceiling-with-ratio-readout form; T above 0 is skills helping each other in a
-form the simulator does not have. Published near-transfer results are zero or positive, not negative (the registry's
-K55 sources), so a real trial is more likely to count against the present form than for it. That is a statement about
-the model's form for the lead to weigh; nothing here was fitted or compared with data.
+### A direct test of that reading (exploratory, run after the result)
+
+The paragraph above was inferred from arm means. `readout_check.py` tests it on the same ten COUPLED worlds: the state
+at day 135 is sat again with the same test draws, changing only what the answer rule reads
+(`out/exploratory-readout.json`; between-seed standard errors). This was not in the plan and changes no verdict. Its
+design and first run came from an independent review of this study; the numbers here are from the committed script.
+
+| what the sitting reads | T, full dose (seeds 0-9) | T, quarter dose (seeds 0-5) |
+|---|---|---|
+| as shipped | -0.0193 (.0024) | -0.0018 (.0029) |
+| no known state at the sitting (`USE_KNOWN` 0) | +0.0191 (.0022) | +0.0020 (.0027) |
+| ceiling read as k_tilde (same mean), theta kept | +0.0268 (.0023) | +0.0025 (.0029) |
+
+With the known state taken out of the answer rule, or with the ceiling it reads made blind to what was practised,
+the same learners in the same state read **positive**, by about as much as they read negative as shipped. So the
+negative sign is the theta / L readout, and under it the growth route is there and positive.
+
+One learner, theta fixed, the ceiling raised 10% (from 1.46, the members' mean), an item of average difficulty and
+nothing else in the logit (`readout_check.py table`):
+
+| theta / L | P(correct) | P(correct), ceiling up 10% | change |
+|---|---|---|---|
+| .40 | .496 | .494 | -.002 |
+| .50 | .595 | .588 | -.007 |
+| .60 | .690 | .671 | -.019 |
+| .65 | .739 | .711 | -.028 |
+| .70 | .789 | .752 | -.038 |
+| .75 | .837 | .793 | -.044 |
+| .80 | .877 | .833 | -.044 |
+| .90 | .926 | .897 | -.028 |
+
+A learner whose own skill has not changed answers worse when a linked subject improves. **The repository has not
+decided whether this is intended.** It follows from two written choices taken together (the ceiling L = k_tilde +
+M theta, and the known state read from theta / L); no record found here says the consequence was wanted or checked.
+It is reported for the lead to decide; nothing was changed.
+
+### What T's sign would mean on real data
+
+- T below 0: this simulator's form (ceiling coupling read through theta / L).
+- T above 0: skills helping each other with the growth route winning. The simulator can give this too: ANCHOR_ONLY
+  reads +0.0049 [+0.0000, +0.0098] at day 135 and +0.0076 [+0.0025, +0.0126] at day 180, and the coupled world reads
+  about +0.019 once the known state is out of the answer rule. An earlier draft of this file said a positive T was a
+  form the simulator does not have; that was wrong.
+- T about 0: **not** evidence for a common cause on its own. The theta route (up) and the theta / L route (down)
+  oppose, and a model between the two forms, or a smaller dose, can cancel to 0 with coupling present. Only a
+  T different from 0 is informative; 0 is also what a trial below its floor reads.
+
+Published near-transfer results are zero or positive, not negative (the registry's K55 sources), so a real trial is
+more likely to count against the as-shipped readout than for it. Nothing here was fitted or compared with data.
 
 ## Limits
 
 - **The dose is very large:** 1,080 extra attempts a learner over three terms, ahead of the curriculum. The effect
   should shrink roughly with the lead in the practised subject. At the dose of the design read (6 attempts on 3 days
   in 5, taught skills only) the lead was about a seventh of this one, which would put N80 near 50 times higher. That
-  is arithmetic, not a run.
+  is arithmetic, not a run. The one run there is (exploratory): at a quarter of the attempts T is -0.0018 (SE .0029,
+  six seeds), a tenth of the full-dose reading and not told from 0.
 - **The non-member control is not flat.** T_non is -0.0080 in COUPLED and its interval excludes 0. It is .41 of T, under
   the half share the plan set, so the fixed string is CLEAN. It also reads -0.0061 in PLANT1, where science q3 and
-  history q3 have no link to anything. So part of it is a knock-on of the member effect (lower member scores, then
-  lower later learning in the subject), not a direct link. The plan's "a seventh of a member's" was wrong about its
-  size.
+  history q3 have no link to anything, so a direct link cannot be all of it. What does cause it was not tested. A
+  conjecture: a knock-on of the member effect (lower member scores, then lower later learning in the subject).
+  The plan's "a seventh of a member's" was wrong about its size.
 - **B has a baseline that is not 0.** In COMMON, B is +0.010 (interval includes 0) and B_non is +0.022 (it does not);
   ANCHOR_ONLY reads +0.016. The profile slope picks up something that is not coupling. It separates here by the
   paired contrast, with one seed of ten on the other side. A common cause with a factor shaped like Omega's
@@ -134,11 +187,19 @@ the model's form for the lead to weigh; nothing here was fitted or compared with
 - **One base, one age.** The release base, days 0-180 of the first simulated year, constructed response only.
 - **Not covered by tests:** the extra practice and the sittings in `trial.py` are exercised by runs, not by a unit
   test; `selfcheck` covers the planted link against hand arithmetic, `test_stats.py` the arithmetic.
+  `readout_check.py` asserts that its unchanged sitting equals the study's T on every seed, and nothing more.
 
 ## What went wrong
 
 - The plan's matching lever could not raise the correlation; amendment 1 replaced it before any study run.
 - The first commit of `trial.py` had a syntax error from a late edit; it was fixed before any run.
+- **The stage-1 matching file held enough to compute T before amendment 1 was written.** `out/match-stage1.json`
+  carries COUPLED's mean member scores by group on seeds 14 and 15, and T follows from them by subtraction: -0.024
+  and -0.013. Those means were printed on the screen when the matching result was read, before the amendment. T was
+  not computed from them then and its sign was not noticed, but it could have been, so the amendment's "no statistic
+  of section 6 has been read" is true only in that narrow sense. What limits the harm: the amendment changed the
+  MATCHED arm only, which cannot move COUPLED's T, and seeds 14 and 15 are not in the verdict. The matching runs
+  should have written R alone.
 - The matching runs are noisy: r = 1.278 read R .641 and r = 1.273 read .620 on the same two seeds. The rule accepted
   the second. On the ten study seeds MATCHED's R is .634 against .631.
 
