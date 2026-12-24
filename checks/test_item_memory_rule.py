@@ -84,15 +84,18 @@ def recall(M):
 
 
 def review(M, S, success, p=0.0, graded=-99, cal=30, rule="update_stability", **kw):
-    """update_stability (or the fact engine's rule) on the second of two questions of the first of two learners; the new S. graded: the day of its last grade."""
+    """update_stability (or the fact engine's rule) on the second of two questions of the first of two learners;
+    the new S. graded: the day of its last grade. The other cells say the opposite (today, if this one was not graded today), so that a
+    grade read from another cell shows."""
     w = M.World.__new__(M.World)
     w.stab = np.array([[77., S], [77., 77.]])
     w.rev_day, w.wd_rev = np.full((2, 2), 3), np.full((2, 2), 3.)
-    w.wd_t, w.r401_grev = np.array([NOON, 0.]), np.full((2, 2), graded)
+    w.wd_t, w.r401_grev = np.array([NOON, 0.]), np.full((2, 2), -99 if graded == cal else cal)
+    w.r401_grev[0, 1], other = graded, w.r401_grev[1, 0]
     one = np.array([0]), np.array([1])
     getattr(M, rule)(w, *one, None if success is None else np.array([success]), np.array([p]), cal, study=success is None, **kw)
     rest = np.array([[True, False], [True, True]])
-    assert (w.stab[rest] == 77).all() and (w.wd_rev[rest] == 3).all() and (w.rev_day[rest] == 3).all(), "another memory moved"
+    assert (w.stab[rest] == 77).all() and (w.wd_rev[rest] == 3).all() and (w.rev_day[rest] == 3).all() and (w.r401_grev[rest] == other).all(), "another memory moved"
     assert w.rev_day[0, 1] == cal and w.wd_rev[0, 1] == cal + .5, "the review's stamp"
     assert w.r401_grev[0, 1] == (graded if success is None else cal), "the graded review's stamp"
     return w.stab[0, 1]
@@ -369,6 +372,7 @@ FAULTS = {
     "the shown answer lifts a success": (rules, swap(FLOOR, "np.where(success, new, np.maximum(new, FB_S * S0))", "np.maximum(new, FB_S * S0)")),
     "a same-day success may shrink S": (sameday, ("    fac = np.maximum(1.0, np.exp(R401_SD_W17 * R401_SD_W18)", "    fac = np.maximum(0.0, np.exp(R401_SD_W17 * R401_SD_W18)")),
     "the same-day success rule every day": (sameday, ("sd = np.asarray(success, bool) & (S > 0) & _r401_same_day(w, idx, item, cal)", "sd = np.asarray(success, bool) & (S > 0)")),
+    "the same day read from the question before": (sameday, ("        return w.r401_grev[idx, item] == cal\n", "        return w.r401_grev[idx, item - 1] == cal\n")),
     "a same-day failure under half": (sameday, ("S * FAIL_FRAC if R401_SDF == 3 else 0.0", "0.0")),
     "answer: no fast trace": (answer, swap(LINE, "MEM_FAST * np.exp(-lag / MEM_FAST_DAYS) + ", "")),
     "answer: the fast trace grows": (answer, swap(LINE, "-lag", "lag / 1e3")),
