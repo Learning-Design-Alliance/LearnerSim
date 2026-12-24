@@ -147,6 +147,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_end_of_day.py
+      - name: "A delayed reading reads the delayed day: item memory, occasion and stamps, weekends and the summer included, failing on broken clocks (checks/test_delayed_clock.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_delayed_clock.py
       - name: "Scored statistics' definitions against independent computations on constructed inputs (checks/test_scored_statistics.py)"
         env:
           OMP_NUM_THREADS: "1"

@@ -1085,6 +1085,13 @@
    "from": "9ad1c05e58df6f22ae8a90d35dcf7c917d89882cb95506071facbdfc3d211f52",
    "to": "e12e6700d6f02c6cfdbd5f3c0dafb42c5c13be56dad284dfae619c92c7d5e629",
    "reason": "The issue rule, a branch behind ISSUE_RULE, \"any\" by default: every line the spec covers runs as before and the outputs are byte-identical (checks/test_claim_issue_rule.py OFF, against the code before it). On, a claim withheld at an earlier read stays withheld until the next answer; the spec is of one read and assumes \"any\""
+  },
+  {
+   "file": "model/world.py",
+   "function": "attempt",
+   "from": "99d96e81b9ed96c5729eefe21686eed9f1df9723de477ba04f86d1e097a5f7f7",
+   "to": "d89258407b6e57c58421452c3c0f270c973163cbadfc87553a400a963a598616",
+   "reason": "The day an answer is read on is today(w), not calendar(w.day). The two are one number in the school year (checks/test_delayed_clock.py CLOCK) and differ only after decay_to has run past the world's day, in a delayed reading. The spec takes the lag and the age as parameters, so its definitions are the same"
   }
  ]
 }

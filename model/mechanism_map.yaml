@@ -26,6 +26,7 @@ functions:
   branch: infra:harness
   build: hub
   calendar: summer-break
+  today: infra:harness
   case_lesson: hub
   choose: infra:curriculum
   comp: infra:curriculum

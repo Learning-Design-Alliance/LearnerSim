@@ -1488,6 +1488,16 @@ def calendar(day: int) -> int:
     return day + 2 * (day // 5) + (SUMMER_DAYS if day >= SUMMER_AT else 0)
 
 
+def today(w) -> int:
+    """The calendar day the world is on: the day of school day w.day, or the later day decay_to has taken it to.
+
+    A delayed reading branches the world and calls decay_to(b, calendar(b.day) + 7): forgetting then stands a week on,
+    while b.day is still the practice day (the target need not be a school day, so day cannot always name it). Every
+    answer, test, lesson stamp and occasion draw reads the clock here, so all of them fall on the delayed day. In the
+    school year school_day calls decay_to for its own day, never a later one, and today(w) is calendar(w.day)."""
+    return max(calendar(w.day), int(w.decay_cal))
+
+
 def v8e_sig0():
     """V8E_SIG0 scaled by the day-0 value draw's SD relative to its defaults (row 113): V8E_SIG0 at default."""
     return V8E_SIG0 * (float(np.hypot(VALUE_SD_G, VALUE_SD_D)) / _VALUE_SD_REF)
@@ -2848,7 +2858,7 @@ def _mem_gain(w: World, th0, pk0):
     if MEM_INTF:
         if w.ic_gain is None:
             _ic_extend(w, 0)
-        d = calendar(w.day)
+        d = today(w)
         w.ic_gain[d] = w.ic_gain.get(d, 0) + gain.sum(1)
         w.ic_upto = min(w.ic_upto, d)  # a gain on a day the clock already passed: recompute from it
 
@@ -2912,7 +2922,7 @@ def lessons(w: World, idx=None, ks=None):
         mis_set(w, h, k, 0, mu[hybrid[:, c], c] + MIS_GROW * (1 - mu[hybrid[:, c], c]))
     w.theta[:, ks] += np.where(hybrid, 0.5 * gain, gain)
     w.half[:, ks] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
-    w.last_prac[:, ks] = calendar(w.day)
+    w.last_prac[:, ks] = today(w)
     if WD_CLOCK:  # row 401: the lesson takes WD_LESSON_S
         w.wd_t = np.minimum(w.wd_t + WD_LESSON_S, WD_DAY_MAX)
     w.fam[:, ks] += FAM_LESSON * (1 - w.fam[:, ks])
@@ -2930,7 +2940,7 @@ def _lesson_present(w: World, rows, ks, A, gain, hybrid, mu):
     ix = np.ix_(rows, ks)
     w.theta[ix] += np.where(hybrid, 0.5 * gain, gain)
     w.half[ix] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
-    w.last_prac[ix] = calendar(w.day)
+    w.last_prac[ix] = today(w)
     if WD_CLOCK:
         w.wd_t[rows] = np.minimum(w.wd_t[rows] + WD_LESSON_S, WD_DAY_MAX)
     w.fam[ix] += FAM_LESSON * (1 - w.fam[ix])
@@ -2963,7 +2973,7 @@ def _lesson_targeted(w: World, idx, ks):
     ix = np.ix_(idx, ks)
     w.theta[ix] += np.where(hybrid, 0.5 * gain, gain)
     w.half[ix] = KC_HALF * np.exp(BETA_LAMBDA * (A - ENC_MID))
-    w.last_prac[ix] = calendar(w.day)
+    w.last_prac[ix] = today(w)
     if WD_CLOCK:  # row 401: the lesson takes WD_LESSON_S
         w.wd_t[idx] = np.minimum(w.wd_t[idx] + WD_LESSON_S, WD_DAY_MAX)
     w.fam[ix] += FAM_LESSON * (1 - w.fam[ix])
@@ -2991,7 +3001,7 @@ def _mn_rescue(w: World, rows, ks, A, encoded):
         w.mn_t = np.zeros(w.stab.shape)
         w.mn_rng = np.random.default_rng([int(w.seed), 6601])
     rows = np.asarray(rows)
-    cal = calendar(w.day)
+    cal = today(w)
     g = ENC_FLOOR + (1 - ENC_FLOOR) / (1 + np.exp(-ENC_K * (A - ENC_MID)))
     r = mn_share(A) / np.maximum(1 - g, 1e-12)
     for c, k in enumerate(ks):
@@ -3012,7 +3022,7 @@ def mn_term(w: World, idx, item, cal):
 def anchor_strength(w: World, ks, L, organiser=False):
     """Coupled knowledge, weighted by how recently each anchor was used (or fully, with an organiser),
     as a share of what the coupled components could hold."""
-    cal = calendar(w.day)
+    cal = today(w)
     act = np.where(w.last_prac >= 0, np.exp(-(cal - w.last_prac) / ACT_DAYS), 0.0)
     if organiser:
         act = np.ones_like(act)
@@ -3432,7 +3442,7 @@ def attempt(w: World, idx, d, k_short, e_comp, assist=None, learn=True, log=True
     notice = np.where(is_short, 1 / (1 + np.exp(-(NOTICE_K * (w.span[idx, k_c] - w.item_dist[item]) + NOTICE_0))), 1.0)
     fam_f = FAM_REC * w.fam[idx, k_c] * (1 - w.lure[item])
     kn = np.where(is_short, known(w.theta[idx, k_c] / L[idx, k_c]), 0.0)
-    cal = calendar(w.day)
+    cal = today(w)
     lag = item_lag(w, idx, item, cal)  # row 401: off, cal - w.last_seen[idx, item]
     R = retrievability(w.stab[idx, item], item_age(w, idx, item, cal))  # off, cal - w.rev_day[idx, item]
     mem = MEM_FAST * np.exp(-lag / MEM_FAST_DAYS) + MEM_DUR * R
@@ -4808,7 +4818,7 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     distance from the taught context; select: items do not announce their component (v6a); options: on 'mc'.
     item_table: the items are the components' own items at the world's difficulties (delta_item, item_a), not a fresh
     table; offset: added to every item's difficulty (fix-queue row 9). occ_cal: the sitting's calendar day for the
-    occasion draw (None: calendar(w.day)); D0022: a sitting before the day's events on another day than w.day's.
+    occasion draw (None: today(w)); D0022: a sitting before the day's events on another day than w.day's.
     stakes: "homework", "quiz" or "exam" lets learners copy on it where COPY is on; None: nobody can.
     counts: False for a test the learners know does not count; they try less on it where LOW_STAKES is on."""
     q_hi = min(PER_DOMAIN - 1, w.day // DAYS_PER_COMP) if upto is None else upto
@@ -4872,7 +4882,7 @@ def test_score(w: World, d: int, n_items: int = 40, upto: int | None = None, for
     if IL_D2:
         eta = eta + d2_eta_grid(w, k)
     if OCC_SD:  # the sitting's occasion state: own stream per learner, day and domain
-        oc = calendar(w.day) if occ_cal is None else occ_cal
+        oc = today(w) if occ_cal is None else occ_cal
         eta = eta + OCC_SD * np.random.default_rng([int(w.seed), 9971, int(oc), int(d)]).standard_normal(n)[:, None]
     if V8E4:  # expectancy's direct term (as the pre-check: added last)
         eta = eta + V8E4_ES * (w.beta[:, d] / w.beta[:, d].std())[:, None]
@@ -5011,7 +5021,7 @@ def case_lesson(w: World, idx, k: int, kind: str):
     w.span[idx, k] += add * (1 - w.span[idx, k])
     w.fam[idx, k] += FAM_LESSON * (1 - w.fam[idx, k])
     w.fam_peak[idx, k] = np.maximum(w.fam_peak[idx, k], w.fam[idx, k])
-    w.last_prac[idx, k] = calendar(w.day)
+    w.last_prac[idx, k] = today(w)
 
 
 def restudy(w: World, idx, k: int, item_memory: bool = False, scale=None):
@@ -5030,10 +5040,10 @@ def restudy(w: World, idx, k: int, item_memory: bool = False, scale=None):
         w.r30_lab[idx, k] += (1 - R30_KAPPA) * gain
     w.fam[idx, k] += FAM_G * (1 - w.fam[idx, k])
     w.fam_peak[idx, k] = np.maximum(w.fam_peak[idx, k], w.fam[idx, k])
-    w.last_prac[idx, k] = calendar(w.day)
+    w.last_prac[idx, k] = today(w)
     if item_memory:
         idx = np.asarray(idx)
-        cal = calendar(w.day)
+        cal = today(w)
         item = short_item(w, np.full(len(idx), k))
         update_stability(w, idx, item, None, np.zeros(len(idx)), cal, study=True)
         stamp_seen(w, idx, item, cal)
@@ -5106,7 +5116,7 @@ def rich_score(w: World, idx, task_comps, context, support=False, task_class=Non
            + SUPPORT * support)
     if OCC_PT_SD:  # row 263: this sitting's approach to this task; own stream per learner, setting and day
         eta = eta + OCC_PT_SD * np.random.default_rng(
-            [int(w.seed), 9977, int(calendar(w.day)), int(context)]).standard_normal(N_LEARNERS)[idx]
+            [int(w.seed), 9977, int(today(w)), int(context)]).standard_normal(N_LEARNERS)[idx]
     if task_class is not None:
         wrong_turn = w.rng.random(len(idx)) < 1 / (1 + np.exp(eta))
         eta = eta - CASCADE * wrong_turn
@@ -5387,7 +5397,7 @@ def _g9_study(w: World, th0, g9_kind=2):
         return
     _g9_init(w)
     R = 1 / (1 + np.exp(-(ability(th0[i, k]) - w.g9_dbar[k])))
-    cal = calendar(w.day)
+    cal = today(w)
     _g9_event(w, i, k, np.full(len(i), g9_kind), R, cal)
     _g9_add(w, i, k, dg[i, k])
     _g9_tick(w, i, cal)
@@ -5423,7 +5433,7 @@ def _r56_apply(w: World, th0):
     gain more (capped at the limit); the mark is used up."""
     if getattr(w, 'r56_day', None) is None:
         return
-    pot = (w.r56_day == calendar(w.day)) & (w.theta > th0)
+    pot = (w.r56_day == today(w)) & (w.theta > th0)
     if not pot.any():
         return
     i, k = np.nonzero(pot)
