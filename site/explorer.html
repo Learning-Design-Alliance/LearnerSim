@@ -84,6 +84,7 @@ h1 .sub { color: var(--muted); font-weight: 500; }
 .counts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0 0; padding: 0; list-style: none;
   font-variant-numeric: tabular-nums; }
 .counts b { font-size: 1.05rem; }
+.counts a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 nav.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 14px; overflow-x: auto; }
 nav.tabs a { padding: 9px 14px; text-decoration: none; color: var(--muted); font-weight: 600; border-bottom: 3px solid transparent;
   white-space: nowrap; }
@@ -300,7 +301,9 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: .86rem; }
 
 </style>
+<link rel="stylesheet" href="assets/lda-bar.css">
 <link rel="stylesheet" href="assets/lda.css">
+<script src="assets/lda-bar.js"></script>
 </head>
 <body>
 <svg class="patdefs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -318,16 +321,11 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
       <rect width="8" height="8" style="fill: var(--tr-none-bg)"/></pattern>
   </defs>
 </svg>
-<nav class="lda-top" aria-label="Learning Design Alliance sites">
-  <span class="l"><a href="index.html">LearnerSim</a></span>
-  <a class="mark" href="https://www.learningdesignalliance.org" aria-label="Learning Design Alliance"><svg aria-hidden="true" focusable="false" width="157" height="68" viewBox="35 40 157 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<header class="lda-bar is-simulator"><a class="mark" href="https://www.learningdesignalliance.org" aria-label="Learning Design Alliance"><svg aria-hidden="true" focusable="false" width="157" height="68" viewBox="35 40 157 68" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M156.697 100C157.088 100 157.444 100.228 157.606 100.584L160.353 106.584C160.655 107.246 160.171 108 159.442 108H139.303C138.912 108 138.556 107.772 138.394 107.416L135.648 101.416C135.345 100.754 135.829 100 136.558 100H156.697ZM53.4473 40C54.4823 40.0001 54.9531 40.3765 54.9531 41.0352C54.9531 41.694 54.6705 41.9767 54.0117 42.4473L51.0938 44.6113C50.0585 45.3643 49.9648 45.6474 49.9648 47.1533V97.7881H69.0703C73.8702 97.7881 75.2818 96.9407 77.1641 93.835L79.7998 89.5996C80.1365 89.0104 80.3981 88.6483 80.9883 88.5781V47.1533C80.9883 45.6474 80.8937 45.3643 79.8584 44.6113L76.9414 42.4473C76.2826 41.9767 76 41.694 76 41.0352C76.0001 40.3764 76.4706 40 77.5059 40H103.671C122.871 40.0002 136.235 53.0826 136.235 72C136.235 90.9174 122.871 104 103.671 104H36.5059C35.4708 104 35.0002 103.623 35 102.965C35 102.306 35.2826 102.023 35.9414 101.553L38.8584 99.3877C39.8937 98.6348 39.9883 98.3526 39.9883 96.8467V47.1533C39.9883 45.6474 39.8937 45.3643 38.8584 44.6113L35.9414 42.4473C35.2826 41.9767 35 41.694 35 41.0352C35.0001 40.3764 35.4707 40 36.5059 40H53.4473ZM145.312 40C146.169 40 146.456 40.2792 146.885 41.1855L176.27 102.536C176.77 103.512 176.127 104 175.197 104H167.619C166.69 104 166.475 103.651 166.046 102.814L136.589 41.4639C136.16 40.5577 136.733 40 137.662 40H145.312ZM160.867 40C161.725 40 162.011 40.2792 162.44 41.1855L191.825 102.536C192.326 103.512 191.682 104 190.753 104H183.175C182.245 104 182.031 103.651 181.602 102.814L152.145 41.4639C151.716 40.5577 152.288 40 153.218 40H160.867ZM90.9648 97.9766H100.847C115.058 97.9766 125.694 90.0704 125.694 72C125.694 53.9295 115.058 46.0234 100.847 46.0234H90.9648V97.9766Z" fill="currentColor"/>
-</svg></a>
-  <span class="r"><a href="https://reports.learningdesignalliance.org">Reports <span aria-hidden="true">↗</span></a><a href="https://wiki.learningdesignalliance.org">Wiki <span aria-hidden="true">↗</span></a><a href="https://github.com/Learning-Design-Alliance/LearnerSim">GitHub <span aria-hidden="true">↗</span></a></span>
-</nav>
+</svg></a><a class="name" href="index.html">LearnerSim</a><nav class="sites" aria-label="Learning Design Alliance sites"><a href="https://reports.learningdesignalliance.org">Reports</a><a href="index.html" aria-current="true">Simulator</a><a href="https://wiki.learningdesignalliance.org">Wiki</a></nav><span class="tools"><a href="https://github.com/Learning-Design-Alliance/LearnerSim" aria-label="LearnerSim on GitHub" title="GitHub"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z"/></svg></a><button type="button" class="lda-theme" hidden><svg class="system" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/></svg><svg class="sun" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="moon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button></span></header>
 <div class="wrap">
 <nav class="sitenav" aria-label="LearnerSim site">
-  <a class="home" href="index.html">LearnerSim</a>
   <a href="how-it-works.html">How it works</a>
   <a href="theory.html">Theory of learning</a>
   <a href="progress.html">Progress</a>
@@ -519,7 +517,7 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   <div class="filters">
     <label for="tq">Search<input type="search" id="tq" placeholder="what it says, key, pattern, source"></label>
     <label for="trole">Role<select id="trole"><option value="">all</option><option>tuned</option><option>held-out</option><option>diagnostic</option></select></label>
-    <label for="tv1">1.0.0 result<select id="tv1"><option value="">all</option><option value="IN">in band</option><option value="OUT">out of band</option><option value="not read">not read</option></select></label>
+    <label for="tv1">1.0.0 result<select id="tv1"><option value="">all</option><option value="IN">in band</option><option value="OUT">out of band</option><option value="not read">not read</option><option value="withheld">withheld</option></select></label>
     <label for="tmech">Process model<select id="tmech"><option value="">all</option></select></label>
     <label for="twiki">Wiki page<select id="twiki"><option value="">all</option><option value="y">linked</option><option value="n">no wiki page yet</option></select></label>
     <span class="n" id="tn"></span>
@@ -571,6 +569,7 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   function rungVar(r) { var m = /^C(\d)/.exec(r || ""); if (!m) return "var(--rung-none)"; return "var(--rung-" + Math.min(3, +m[1]) + ")"; }
   function v1chip(v) {
     if (!v) return '<span class="chip nr">&ndash; not read</span>';
+    if (v.verdict === "withheld") return '<span class="chip nr" title="A held-out result is not shown, so that no choice about the model can rest on it">&ndash; withheld</span>';
     if (v.verdict === "IN") return '<span class="chip in" title="' + esc(v.basis) + '">&#10003; in band</span>';
     if (v.verdict === "OUT") return '<span class="chip out" title="' + esc(v.detail || v.basis) + '">&#10005; out of band</span>';
     return '<span class="chip nr" title="' + esc(v.detail || v.basis) + '">&ndash; not read</span>';
@@ -603,11 +602,12 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   var c = D.meta.counts, held = D.targets.filter(function (t) { return t.role === "held-out"; });
   function cnt(list, v) { return list.filter(function (t) { return t.v1.verdict === v; }).length; }
   document.getElementById("counts").innerHTML = [
-    "<li><b>" + c.mechanisms + "</b> process models</li>", "<li><b>" + c.targets + "</b> targets</li>",
-    "<li><b>" + c.constants + "</b> constants</li>", "<li><b>" + c.sources + "</b> sources</li>",
+    "<li><a href=\"#mechanisms\"><b>" + c.mechanisms + "</b> process models</a></li>", "<li><a href=\"#targets?role=\"><b>" + c.targets + "</b> targets</a></li>",
+    "<li><b>" + c.constants + "</b> constants</li>", "<li><a href=\"#sources\"><b>" + c.sources + "</b> sources</a></li>",
     "<li><b>" + c.issues + "</b> open issues</li>",
-    "<li>Held-out targets on the final base: <b>" + cnt(held, "IN") + "</b> in band, <b>" + cnt(held, "OUT") +
-    "</b> out, <b>" + cnt(held, "not read") + "</b> not read</li>"].join("");
+    "<li>Held-out targets on the final base: " + [["IN", "in band"], ["OUT", "out"], ["not read", "not read"],
+      ["withheld", "withheld until their test"]].filter(function (v) { return cnt(held, v[0]); }).map(function (v) {
+      return '<a href="#targets?role=held-out&amp;v1=' + encodeURIComponent(v[0]) + '"><b>' + cnt(held, v[0]) + "</b> " + v[1] + "</a>"; }).join(", ") + "</li>"].join("");
   document.getElementById("graphrule").textContent = D.meta.graph_rule;
   document.getElementById("lnk-heldout").href = D.meta.blob + "model/out/discrimination-v2/heldout-v4.json";
   document.getElementById("lnk-stagec").href = D.meta.blob + "model/diag/out/final-calibration/stage-c.md";
@@ -819,7 +819,7 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
       if (mech && t.mechanisms.indexOf(mech) < 0) return false;
       if (wk === "y" && !t.wiki.links.length) return false; if (wk === "n" && t.wiki.links.length) return false;
       if (q && (t.key + " " + (t.name || "") + " " + t.pattern + " " + (t.citation || "") + " " + t.dois.join(" ")).toLowerCase().indexOf(q) < 0) return false;
-      return true; });
+      return true; }).sort(function (a, b) { return !a.name - !b.name; });     // the described ones first
     document.getElementById("tn").textContent = rows.length + " of " + D.targets.length + " targets";
     tbody.innerHTML = rows.map(function (t) {
       var id = "t-" + t.key.replace(/[^\w-]/g, "_");
@@ -1136,7 +1136,13 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   /* routing */
   var views = ["how", "subsystems", "mechanisms", "targets", "sources"];
   function route() {
-    var h = (location.hash || "").slice(1), view = "how", mech = null;
+    // "#targets?role=tuned&v1=IN&mech=spacing" opens the list with those filters set; a filter left out is cleared.
+    var parts = (location.hash || "").slice(1).split("?"), h = parts[0], view = "how", mech = null;
+    if (h === "targets" && parts.length > 1) {
+      var want = new URLSearchParams(parts[1]);
+      [["tq", "q"], ["trole", "role"], ["tv1", "v1"], ["tmech", "mech"], ["twiki", "wiki"]].forEach(function (f) {
+        document.getElementById(f[0]).value = want.get(f[1]) || ""; });
+    }
     if (h.indexOf("m-") === 0 && M[h.slice(2)]) { mech = h.slice(2); view = "mechanisms"; }
     else if (views.indexOf(h) >= 0) view = h;
     views.forEach(function (v) { document.getElementById("v-" + v).hidden = v !== view; });
@@ -1145,15 +1151,18 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
     if (view === "how") { hShow(hCur); fitHText(); } else hPause();
     if (view === "subsystems") { drawSmap(); showSub(); }
     if (view === "mechanisms") { drawGraph(); showMech(mech || selected || D.mechanisms[0].id); }
-    if (view === "targets") renderTargets();
+    if (view === "targets") {
+      renderTargets();
+      if (parts.length > 1) document.getElementById("v-targets").scrollIntoView();
+    }
     if (view === "sources") renderSources();
   }
   window.addEventListener("hashchange", route);
   route();
 })();
 </script>
-<footer class="lda-foot"><nav aria-label="Learning Design Alliance"><a class="mark" href="https://www.learningdesignalliance.org" aria-label="Learning Design Alliance"><svg aria-hidden="true" focusable="false" width="157" height="68" viewBox="35 40 157 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<footer class="lda-foot is-simulator"><nav aria-label="Learning Design Alliance"><a class="mark" href="https://www.learningdesignalliance.org" aria-label="Learning Design Alliance"><svg aria-hidden="true" focusable="false" width="157" height="68" viewBox="35 40 157 68" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M156.697 100C157.088 100 157.444 100.228 157.606 100.584L160.353 106.584C160.655 107.246 160.171 108 159.442 108H139.303C138.912 108 138.556 107.772 138.394 107.416L135.648 101.416C135.345 100.754 135.829 100 136.558 100H156.697ZM53.4473 40C54.4823 40.0001 54.9531 40.3765 54.9531 41.0352C54.9531 41.694 54.6705 41.9767 54.0117 42.4473L51.0938 44.6113C50.0585 45.3643 49.9648 45.6474 49.9648 47.1533V97.7881H69.0703C73.8702 97.7881 75.2818 96.9407 77.1641 93.835L79.7998 89.5996C80.1365 89.0104 80.3981 88.6483 80.9883 88.5781V47.1533C80.9883 45.6474 80.8937 45.3643 79.8584 44.6113L76.9414 42.4473C76.2826 41.9767 76 41.694 76 41.0352C76.0001 40.3764 76.4706 40 77.5059 40H103.671C122.871 40.0002 136.235 53.0826 136.235 72C136.235 90.9174 122.871 104 103.671 104H36.5059C35.4708 104 35.0002 103.623 35 102.965C35 102.306 35.2826 102.023 35.9414 101.553L38.8584 99.3877C39.8937 98.6348 39.9883 98.3526 39.9883 96.8467V47.1533C39.9883 45.6474 39.8937 45.3643 38.8584 44.6113L35.9414 42.4473C35.2826 41.9767 35 41.694 35 41.0352C35.0001 40.3764 35.4707 40 36.5059 40H53.4473ZM145.312 40C146.169 40 146.456 40.2792 146.885 41.1855L176.27 102.536C176.77 103.512 176.127 104 175.197 104H167.619C166.69 104 166.475 103.651 166.046 102.814L136.589 41.4639C136.16 40.5577 136.733 40 137.662 40H145.312ZM160.867 40C161.725 40 162.011 40.2792 162.44 41.1855L191.825 102.536C192.326 103.512 191.682 104 190.753 104H183.175C182.245 104 182.031 103.651 181.602 102.814L152.145 41.4639C151.716 40.5577 152.288 40 153.218 40H160.867ZM90.9648 97.9766H100.847C115.058 97.9766 125.694 90.0704 125.694 72C125.694 53.9295 115.058 46.0234 100.847 46.0234H90.9648V97.9766Z" fill="currentColor"/>
-</svg></a><a href="https://www.learningdesignalliance.org">Learning Design Alliance</a><a href="https://reports.learningdesignalliance.org">Research reports</a><a href="index.html">Simulator</a><a href="https://wiki.learningdesignalliance.org">Wiki</a></nav></footer>
+</svg></a><a class="lda" href="https://www.learningdesignalliance.org">Learning Design Alliance</a><a href="https://reports.learningdesignalliance.org">Research reports</a><a href="index.html" aria-current="true">Simulator</a><a href="https://wiki.learningdesignalliance.org">Wiki</a></nav></footer>
 </body>
 </html>
