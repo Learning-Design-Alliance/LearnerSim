@@ -538,6 +538,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_g9_config.py
+      - name: "Rereading alone never leaves a learner below where they began, under every pair of forgetting switches; R30_LAB_DAYS with G9 0 is a named open failure (checks/test_reread_never_harms.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_reread_never_harms.py
       - name: "G9's degree-of-learning floor (G9_DL), absent when off (checks/test_g9_dl.py)"
         env:
           OMP_NUM_THREADS: "1"
