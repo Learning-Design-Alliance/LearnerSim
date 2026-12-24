@@ -24,7 +24,7 @@ with no on-age source, a judgement constant nothing measures) and close as discl
 targets are added. So the report also gives the load-bearing subset (label `load-bearing`) per kind, and the measured
 mode shows whether each kind's open count is falling.
 
-    python3 tools/backlog_metrics.py                      # from contributing/open-issues.json and the coefficients
+    python3 tools/backlog_metrics.py                      # every row of the work tables, contributing/open-issues.json
     python3 tools/backlog_metrics.py --sessions 2 --contributors 10
     python3 tools/backlog_metrics.py --github --weeks 4   # measure lambda and mu from GitHub (needs gh)
 
