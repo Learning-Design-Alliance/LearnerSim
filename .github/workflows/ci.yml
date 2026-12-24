@@ -1,13 +1,20 @@
-# The name check, the fast tier, the state-estimator smoke test and the contributor checks, on every push and pull
-# request. A pull request's label change re-runs only the band-review check (the other jobs skip on `labeled` and
-# `unlabeled`, which change no file).
+# The name check, the fast tier, the state-estimator smoke test and the contributor checks, on every pull request and on
+# every push to dev and main. A branch is tested once it has a pull request. A pull request's label change re-runs only
+# the band-review check (the other jobs skip on `labeled` and `unlabeled`, which change no file).
+# A newer commit on a pull request cancels the older commit's run. Label changes have a group of their own: a skipped job
+# counts as passed, so a label must never cancel the tests of the commit it is put on. Each push to dev or main is a group
+# by itself, so nothing there is ever cancelled.
 name: ci
 on:
   push:
+    branches: [dev, main]
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && format('{0}-{1}', github.event.pull_request.number, contains(github.event.action, 'labeled') && 'labels' || 'commits') || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   namecheck:
     if: github.event.action != 'labeled' && github.event.action != 'unlabeled'
