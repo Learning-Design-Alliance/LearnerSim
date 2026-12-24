@@ -1,4 +1,4 @@
-name: Rung C4 - a discriminating data test
+name: "For a listed issue: evidence for rung C4, a discriminating data test"
 description: 'Supply the evidence for rung C4: public data show something only this form predicts.'
 title: 'C4: <mechanism id> - <what>'
 labels:
@@ -25,7 +25,7 @@ body:
 - type: textarea
   id: data
   attributes:
-    label: The corpus (id in data/data-sources.json, or a new entry with its licence) and the rows used
+    label: The corpus (id in data/data-sources.json, or a new entry with its license) and the rows used
   validations:
     required: true
 - type: textarea

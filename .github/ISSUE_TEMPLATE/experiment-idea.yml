@@ -1,0 +1,47 @@
+name: Suggest an experiment
+description: Five plain questions. No design skills needed.
+title: "Experiment idea: <in a few words>"
+labels: ["kind:experiment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A rough idea is welcome. We put it into the simulator, once for each explanation it has of the same behavior, and answer here with three things: whether your study could tell those explanations apart, about how many learners it would need, and what might hide the answer. If they would all predict the same result, we say so, and what to change.
+  - type: textarea
+    id: question
+    attributes:
+      label: 1. What do you want to find out?
+      placeholder: "Does letting learners pick their own practice help them remember, or do the keen ones simply pick more?"
+    validations: {required: true}
+  - type: textarea
+    id: who
+    attributes:
+      label: 2. Who would take part, and where?
+      placeholder: "Two sixth-grade classes at my school. Or: adults learning Spanish with an app."
+    validations: {required: true}
+  - type: textarea
+    id: groups
+    attributes:
+      label: 3. What would different learners do differently?
+      placeholder: "Half would choose their practice questions. Half would get the same questions without choosing."
+    validations: {required: true}
+  - type: textarea
+    id: measure
+    attributes:
+      label: 4. What would you measure, and when?
+      placeholder: "A ten-question quiz the same day, and another three weeks later."
+    validations: {required: true}
+  - type: textarea
+    id: expect
+    attributes:
+      label: 5. What do you expect, and what result would change your mind?
+      placeholder: "I expect choosers to do better at three weeks. If the two groups score the same, I am wrong."
+    validations: {required: true}
+  - type: dropdown
+    id: run
+    attributes:
+      label: Could you run it?
+      options: ["Yes", "Maybe, with help", "No, it is an idea for someone else"]
+  - type: markdown
+    attributes:
+      value: A study with real learners needs its own ethics approval and their consent. We cannot give either. Please name no school, teacher or learner here.
