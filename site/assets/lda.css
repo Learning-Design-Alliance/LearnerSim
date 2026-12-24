@@ -1,46 +1,23 @@
-/* The Learning Design Alliance's top bar, the site menu and the floating footer, on every LearnerSim page and the model
-   explorer. After reports.learningdesignalliance.org; the markup is tools/site/lda.py. Colours come from each page's tokens. */
-:root { --lda-fg: #122fb2; --lda-rule: rgba(18,47,178,.85); --lda-orange: #f37434; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lda-fg: #c9c2ff; --lda-rule: rgba(201,194,255,.6); --lda-orange: #5a2a1c; } }
-:root[data-theme="dark"] { --lda-fg: #c9c2ff; --lda-rule: rgba(201,194,255,.6); --lda-orange: #5a2a1c; }
+/* The page ground and the site menu, on every LearnerSim page and the model explorer. The header and footer are lda-bar.css;
+   the markup is tools/site/lda.py. Colours come from each page's tokens. */
+:root { --lda-fg: #122fb2; --lda-glow: #fff0a8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --lda-fg: #c9c2ff; --lda-glow: #17308f; } }
+:root[data-theme="dark"] { --lda-fg: #c9c2ff; --lda-glow: #17308f; }
 html { background: var(--bg); }
-body { background: none; padding-bottom: 44px; }
+body { background: none; }
+/* The simulator's glow: lavender and butter. The reports' is pink and the wiki's lavender, so the sites are told apart. */
 body::before { background:
     radial-gradient(60vw 50vh at 100% 0%, var(--lda-lavender), transparent 70%),
-    radial-gradient(55vw 55vh at 0% 100%, var(--lda-pink), transparent 70%),
-    radial-gradient(30vw 30vh at 0% 100%, color-mix(in srgb, var(--lda-orange) 35%, transparent), transparent 70%), var(--bg); }
+    radial-gradient(55vw 55vh at 0% 100%, var(--lda-glow), transparent 70%), var(--bg); }
 
-.lda-top, .sitenav, .lda-foot { font-family: "DM Mono", ui-monospace, Menlo, monospace; letter-spacing: .07em; text-transform: uppercase; }
-.lda-top a, .sitenav a, .lda-foot a { color: var(--lda-fg); text-decoration: none; font-weight: 400; overflow-wrap: normal; }
-.lda-top a:hover, .sitenav a:hover, .lda-foot a:hover { color: var(--lda-fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* The header runs the width of the window, past the body's side padding. */
+.lda-bar { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
 
-.lda-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 22px 24px; font-size: 12.5px; line-height: 1.5;
-  border-bottom: 1px solid var(--lda-rule); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px))); }
-.lda-top .r { justify-self: end; display: flex; gap: 28px; white-space: nowrap; }
-.lda-top .mark svg { height: 28px; width: auto; display: block; color: var(--lda-fg); }
-
-.sitenav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-block: 12px; font-size: 12px; line-height: 1.5;
-  border-bottom: 1px solid color-mix(in srgb, var(--lda-fg) 25%, transparent); }
-.sitenav a { padding-block: 3px; }
-.sitenav .home { display: none; }
+.sitenav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-block: 12px; font: 400 12px/1.5 "DM Mono", ui-monospace, Menlo, monospace;
+  letter-spacing: .07em; text-transform: uppercase; border-bottom: 1px solid color-mix(in srgb, var(--lda-fg) 25%, transparent); }
+.sitenav a { color: var(--lda-fg); text-decoration: none; font-weight: 400; overflow-wrap: normal; padding-block: 3px; }
+.sitenav a:hover { color: var(--lda-fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .sitenav a[aria-current="page"] { box-shadow: inset 0 -1.5px 0 var(--lda-fg); }
 .sitenav a[aria-current="page"]:hover { text-decoration: none; }
-.sitenav .theme-btn { margin-left: auto; font: inherit; letter-spacing: inherit; color: var(--lda-fg); border: 1px solid var(--lda-rule); padding: 3px 12px; }
-.sitenav .theme-btn:hover { background: color-mix(in srgb, var(--lda-fg) 12%, transparent); color: var(--lda-fg); border-color: var(--lda-rule); }
-
-.lda-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0; padding: 7px 16px calc(7px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--lda-rule);
-  background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 11.5px; line-height: 1.4; }
-.lda-foot nav { display: flex; align-items: center; gap: 6px 22px; max-width: 1240px; margin: 0 auto; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
-.lda-foot .mark svg { height: 15px; width: auto; display: block; color: var(--lda-fg); }
-
-@media (max-width: 640px) {
-  .lda-top { grid-template-columns: auto 1fr; padding: 16px; }
-  .lda-top .l { display: none; }
-  .lda-top .r { gap: 14px; }
-  .sitenav { gap: 4px 16px; }
-  .sitenav .home { display: inline; }
-  .sitenav .theme-btn { margin-left: 0; }
-  .lda-foot nav { gap: 6px 16px; }
-  .lda-foot nav a:nth-child(2) { display: none; }
-}
-@media print { .lda-top, .sitenav, .lda-foot { display: none; } }
+@media (max-width: 640px) { .sitenav { gap: 4px 16px; } }
+@media print { .sitenav { display: none; } }

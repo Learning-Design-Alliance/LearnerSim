@@ -84,6 +84,7 @@ h1 .sub { color: var(--muted); font-weight: 500; }
 .counts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0 0; padding: 0; list-style: none;
   font-variant-numeric: tabular-nums; }
 .counts b { font-size: 1.05rem; }
+.counts a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 nav.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 14px; overflow-x: auto; }
 nav.tabs a { padding: 9px 14px; text-decoration: none; color: var(--muted); font-weight: 600; border-bottom: 3px solid transparent;
   white-space: nowrap; }
@@ -300,7 +301,9 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: .86rem; }
 
 </style>
+<link rel="stylesheet" href="assets/lda-bar.css">
 <link rel="stylesheet" href="assets/lda.css">
+<script src="assets/lda-bar.js"></script>
 </head>
 <body>
 <svg class="patdefs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -503,7 +506,7 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   <div class="filters">
     <label for="tq">Search<input type="search" id="tq" placeholder="what it says, key, pattern, source"></label>
     <label for="trole">Role<select id="trole"><option value="">all</option><option>tuned</option><option>held-out</option><option>diagnostic</option></select></label>
-    <label for="tv1">1.0.0 result<select id="tv1"><option value="">all</option><option value="IN">in band</option><option value="OUT">out of band</option><option value="not read">not read</option></select></label>
+    <label for="tv1">1.0.0 result<select id="tv1"><option value="">all</option><option value="IN">in band</option><option value="OUT">out of band</option><option value="not read">not read</option><option value="withheld">withheld</option></select></label>
     <label for="tmech">Process model<select id="tmech"><option value="">all</option></select></label>
     <label for="twiki">Wiki page<select id="twiki"><option value="">all</option><option value="y">linked</option><option value="n">no wiki page yet</option></select></label>
     <span class="n" id="tn"></span>
@@ -555,6 +558,7 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   function rungVar(r) { var m = /^C(\d)/.exec(r || ""); if (!m) return "var(--rung-none)"; return "var(--rung-" + Math.min(3, +m[1]) + ")"; }
   function v1chip(v) {
     if (!v) return '<span class="chip nr">&ndash; not read</span>';
+    if (v.verdict === "withheld") return '<span class="chip nr" title="A held-out result is not shown, so that no choice about the model can rest on it">&ndash; withheld</span>';
     if (v.verdict === "IN") return '<span class="chip in" title="' + esc(v.basis) + '">&#10003; in band</span>';
     if (v.verdict === "OUT") return '<span class="chip out" title="' + esc(v.detail || v.basis) + '">&#10005; out of band</span>';
     return '<span class="chip nr" title="' + esc(v.detail || v.basis) + '">&ndash; not read</span>';
@@ -587,11 +591,12 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   var c = D.meta.counts, held = D.targets.filter(function (t) { return t.role === "held-out"; });
   function cnt(list, v) { return list.filter(function (t) { return t.v1.verdict === v; }).length; }
   document.getElementById("counts").innerHTML = [
-    "<li><b>" + c.mechanisms + "</b> process models</li>", "<li><b>" + c.targets + "</b> targets</li>",
-    "<li><b>" + c.constants + "</b> constants</li>", "<li><b>" + c.sources + "</b> sources</li>",
+    "<li><a href=\"#mechanisms\"><b>" + c.mechanisms + "</b> process models</a></li>", "<li><a href=\"#targets?role=\"><b>" + c.targets + "</b> targets</a></li>",
+    "<li><b>" + c.constants + "</b> constants</li>", "<li><a href=\"#sources\"><b>" + c.sources + "</b> sources</a></li>",
     "<li><b>" + c.issues + "</b> open issues</li>",
-    "<li>Held-out targets on the final base: <b>" + cnt(held, "IN") + "</b> in band, <b>" + cnt(held, "OUT") +
-    "</b> out, <b>" + cnt(held, "not read") + "</b> not read</li>"].join("");
+    "<li>Held-out targets on the final base: " + [["IN", "in band"], ["OUT", "out"], ["not read", "not read"],
+      ["withheld", "withheld until their test"]].filter(function (v) { return cnt(held, v[0]); }).map(function (v) {
+      return '<a href="#targets?role=held-out&amp;v1=' + encodeURIComponent(v[0]) + '"><b>' + cnt(held, v[0]) + "</b> " + v[1] + "</a>"; }).join(", ") + "</li>"].join("");
   document.getElementById("graphrule").textContent = D.meta.graph_rule;
   document.getElementById("lnk-heldout").href = D.meta.blob + "model/out/discrimination-v2/heldout-v4.json";
   document.getElementById("lnk-stagec").href = D.meta.blob + "model/diag/out/final-calibration/stage-c.md";
@@ -803,7 +808,7 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
       if (mech && t.mechanisms.indexOf(mech) < 0) return false;
       if (wk === "y" && !t.wiki.links.length) return false; if (wk === "n" && t.wiki.links.length) return false;
       if (q && (t.key + " " + (t.name || "") + " " + t.pattern + " " + (t.citation || "") + " " + t.dois.join(" ")).toLowerCase().indexOf(q) < 0) return false;
-      return true; });
+      return true; }).sort(function (a, b) { return !a.name - !b.name; });     // the described ones first
     document.getElementById("tn").textContent = rows.length + " of " + D.targets.length + " targets";
     tbody.innerHTML = rows.map(function (t) {
       var id = "t-" + t.key.replace(/[^\w-]/g, "_");
@@ -1120,7 +1125,13 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   /* routing */
   var views = ["how", "subsystems", "mechanisms", "targets", "sources"];
   function route() {
-    var h = (location.hash || "").slice(1), view = "how", mech = null;
+    // "#targets?role=tuned&v1=IN&mech=spacing" opens the list with those filters set; a filter left out is cleared.
+    var parts = (location.hash || "").slice(1).split("?"), h = parts[0], view = "how", mech = null;
+    if (h === "targets" && parts.length > 1) {
+      var want = new URLSearchParams(parts[1]);
+      [["tq", "q"], ["trole", "role"], ["tv1", "v1"], ["tmech", "mech"], ["twiki", "wiki"]].forEach(function (f) {
+        document.getElementById(f[0]).value = want.get(f[1]) || ""; });
+    }
     if (h.indexOf("m-") === 0 && M[h.slice(2)]) { mech = h.slice(2); view = "mechanisms"; }
     else if (views.indexOf(h) >= 0) view = h;
     views.forEach(function (v) { document.getElementById("v-" + v).hidden = v !== view; });
@@ -1129,7 +1140,10 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
     if (view === "how") { hShow(hCur); fitHText(); } else hPause();
     if (view === "subsystems") { drawSmap(); showSub(); }
     if (view === "mechanisms") { drawGraph(); showMech(mech || selected || D.mechanisms[0].id); }
-    if (view === "targets") renderTargets();
+    if (view === "targets") {
+      renderTargets();
+      if (parts.length > 1) document.getElementById("v-targets").scrollIntoView();
+    }
     if (view === "sources") renderSources();
   }
   window.addEventListener("hashchange", route);
