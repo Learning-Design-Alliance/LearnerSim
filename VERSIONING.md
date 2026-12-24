@@ -32,6 +32,14 @@ not one release per fix. Until then they sit in the changelog's "Unreleased" sec
 held-out data with no model change need no version: the board records them, dated against the version they were
 judged on, and they join the paper at the next minor version.
 
+## Daily versions
+
+Between the numbered versions, a **daily version** may come out on a day when something changed. Its number is its date:
+`2026.12.27`, tagged `v2026.12.27`; a second one that day is `2026.12.27.1`. It is published with that day's version of the
+open learning model (`learning-model-living` in the learning-research-reports repository), which has its own DOI, not with
+a paper. Its `CHANGELOG.md` entry says what changed since the last version of either kind. The table above still decides the
+next numbered version, counting every change since the last numbered one.
+
 ## Issues and pull requests
 
 A pull request that should ship in a particular version carries a `target-version:` label: `target-version:patch`,
