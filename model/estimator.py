@@ -61,6 +61,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import e3_core as GS  # noqa: E402
 import e3_forgetting_laws as FL  # noqa: E402
+import e3_item_bank as IB  # noqa: E402
 
 F = GS   # the filter step (F.step) lives in e3_core beside the calibration stages
 DAY = GS.DAY
@@ -642,7 +643,7 @@ def _calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=
         tmp.a, tmp.b, tmp.beta = a, b, float(beta)
         if gap_term is not None:
             tmp.meta["gap"] = gap_theta
-        o = run_filter(at, tmp, adf=True, decay_read=decay_read, engine=engine)
+        o = run_filter(at, tmp, adf=True, decay_read=decay_read, engine=engine, item_check="off")   # items unsettled
         m_fit = o["m"] if gap_term is None else o["m"] - o["h"]
         if item_pool is None:
             a, b, beta, ok = GS.fit_items_filter(m_fit, o["v"], at.x, at.i, at.y, np.ones(at.n), c, d, group, I, a, b,
@@ -723,7 +724,8 @@ def _calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=
 # ---------------------------------------------------------------- E3 family: the filter and its sites
 
 def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine="own", re=None, spare_general=None,
-               loadings=None, graph=None, format_offset=None, nest=None, general_forgetting=None, fade_rate=None):
+               loadings=None, graph=None, format_offset=None, nest=None, general_forgetting=None, fade_rate=None,
+               item_check="warn"):
     """The coupled filter (dense prior, one factor) on the attempts: per attempt the predictive P, m, v; the history
     of every (learner, component) evidence after each update (for claim-time posteriors); the clipped-site count.
 
@@ -770,7 +772,10 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     and the format offset (su2 0) are its corners. None there too runs E3 unchanged (checks/test_e3_nest.py).
     fade_rate (None reads m.meta.get("fade_rate"), 1 when absent): the forgetting law's retention raised to this power,
     in [0, 1], wherever the evidence decays: 1 is the law, 0 no fading. A run at a rate below 1 reports it in
-    out["fade_rate"], and its claims decay the same way (sites_at)."""
+    out["fade_rate"], and its claims decay the same way (sites_at).
+    item_check ("warn", "refuse" or "off"): after the run, notice question difficulties that were fitted on another set
+    of questions (e3_item_bank.py). It reads the output and changes nothing in it. calibrate, the select_ functions
+    and fit_re turn it off for the settings they only try."""
     kap = fade_rate_of(m.meta.get("fade_rate", 1.0) if fade_rate is None else fade_rate)
     if m.meta.get("practice") is not None and (
             at.ob.px is None or not np.array_equal(at.ob.px, m.meta["practice"][at.i])):
@@ -816,14 +821,14 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
                              adf=adf, decay_read=decay_read, engine=engine, re=re, spare_general=spare_general)
         if nest_off is not None:
             o["nest_off"] = nest_off
-        return o
+        return _item_checked(o, at, item_check)
     lo = m.meta.get("loadings") if loadings is None else loadings
     if lo is not None:
         o = run_filter_loadings(at, m, lo, prior=prior, adf=adf, decay_read=decay_read, engine=engine, re=re,
                                 spare_general=spare_general)
         if nest_off is not None:
             o["nest_off"] = nest_off
-        return o
+        return _item_checked(o, at, item_check)
     pr = m.prior if prior is None else prior
     decay_read = m.meta.get("decay_read", False) if decay_read is None else decay_read
     spare_general = bool(m.meta.get("spare_general", False) if spare_general is None else spare_general)
@@ -982,6 +987,14 @@ def run_filter(at: Att, m: Model, prior=None, adf=True, decay_read=None, engine=
     if unc is not None:
         out["P_point"] = Ppt                               # the same run's prediction at the item's mode
         out["P_b"] = _P_item_b(at, m, mout, vout)          # difficulty-only widening, reported (Addendum 2, 3)
+    return _item_checked(out, at, item_check)
+
+
+def _item_checked(out, at: Att, mode):
+    """run_filter's output, unchanged, after e3_item_bank's check on the answers given without help."""
+    if mode != "off" and at.n:
+        m = np.asarray(at.ob.help) == 0
+        IB.check(at.i[m], at.y[m], out["P"][m], mode=mode)
     return out
 
 
@@ -1966,6 +1979,7 @@ def set_format_offset(m: Model, sf2=None):
 def select_format_offset(at: Att, m: Model, grid=FORMAT_OFFSET_GRID, **filter_kw):
     """Choose sf2 on a selection set at (Att of training learners only) by mean one-step log likelihood (P clipped to
     [1e-9, 1 - 1e-9]); ties to the smaller sf2 (0 is E3). Returns (sf2, {sf2: mean log likelihood})."""
+    filter_kw = {"item_check": "off", **filter_kw}
     y = np.asarray(at.y, float)
     scores = {}
     for s2 in grid:
@@ -2011,6 +2025,7 @@ def select_nest(at: Att, m: Model, grid_u=NEST_GRID_U, grid_d=NEST_GRID_D, **fil
     """Choose (su2, sd2) on a selection set at (Att of training learners only) by mean one-step log likelihood (P
     clipped to [1e-9, 1 - 1e-9]) over the grid's product; ties to the smaller su2 + sd2, then the smaller sd2 ((0, 0)
     is E3). Returns ((su2, sd2), {(su2, sd2): mean log likelihood})."""
+    filter_kw = {"item_check": "off", **filter_kw}
     y = np.asarray(at.y, float)
     scores = {}
     for u2 in grid_u:
@@ -2081,6 +2096,7 @@ def e3_fading(fading, fade_select=None, decay_read=False, gap_term=None, gap_dos
 
 def select_fade_rate(at: Att, m: Model, rates=FADE_RATES, **filter_kw):
     """(rate, scores): each rate's mean one-step log likelihood on at, and the best, ties to the larger rate."""
+    filter_kw = {"item_check": "off", **filter_kw}
     scores = {}
     for k in rates:
         P = np.clip(run_filter(at, m, fade_rate=k, **filter_kw)["P"], 1e-9, 1 - 1e-9)
@@ -2276,6 +2292,7 @@ def select_re_day_scale(at: Att, m: Model, rec="EB", grid=RE_DAY_SCALE_GRID, **f
     """Choose the day-variance factor on a selection set at (Att of training learners only) under model m: each
     factor's mean per-answer log loss of the random-effect forecast (P clipped to [1e-6, 1 - 1e-6]). Returns
     (factor, {factor: mean log loss})."""
+    filter_kw = {"item_check": "off", **filter_kw}
     y = np.asarray(at.y, float)
     scores = {}
     for f in grid:
@@ -2394,7 +2411,8 @@ def fit_re(ats, models, mode="parallel", x0=None, maxfev=60, log=print):
         return {"mode": mode, "su2": math.exp(x[0]), "sw2": math.exp(x[1]), "rho": 1 / (1 + math.exp(-x[2])), "qu": 0.0}
 
     def ll(p):
-        return sum(float(run_filter(at, m, adf=True, re=p)["re"]["lp"].sum()) for at, m in zip(ats, models))
+        return sum(float(run_filter(at, m, adf=True, re=p, item_check="off")["re"]["lp"].sum())
+                   for at, m in zip(ats, models))
 
     def f(x):
         v = ll(par(x))
