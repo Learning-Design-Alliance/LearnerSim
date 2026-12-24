@@ -583,6 +583,10 @@ jobs:
         env:
           OMP_NUM_THREADS: "1"
         run: python3 checks/test_ps_rel.py
+      - name: "The pattern run's repeated work done once: a copy of the classroom, a learner's standing and the open-task search equal their plain definitions to the last bit (checks/test_world_speed.py)"
+        env:
+          OMP_NUM_THREADS: "1"
+        run: python3 checks/test_world_speed.py
       - name: "The quit log (checks/test_quit_log.py)"
         env:
           OMP_NUM_THREADS: "1"
