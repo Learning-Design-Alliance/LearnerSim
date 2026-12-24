@@ -74,8 +74,12 @@ The readings and their numbers are reported with the research release that carri
   corpora and level on the fourth, and worse on a learner's first answer on a component on all four. On three of them that loss
   was not shown to stay inside the stated margin, so the setting that had passed ships. On simulated learners whose knowledge is known, 0 gave better mastery claims when they practised two or six
   components, and 3 when they practised one. **So 3 is cautious: it makes fewer wrong claims, and withholds more claims that would
-  have been right.** Pass `first_encounter=0` where that matters more than first answers, and not with one component a learner.
-- Claims at the chosen rate were read on simulated learners only, where they lost less than claims fading at ACT-R's own rate. How
+  have been right.** Neither setting won: over all answers 3 was not shown as good as 0 either, and it ships because it was the fallback fixed in advance.
+- **Claims are not better than 1.2.0's in ordinary courses.** On simulated learners who practise several components and forget very
+  little, this default withholds many more right claims than 1.2.0's, whose claims do not fade at all; with one component it makes far
+  fewer wrong ones. Learners who forget faster have not been read. Pass
+  `first_encounter=0` where withheld claims matter more than first answers, and not with one component a learner.
+- Claims at the chosen rate were read on simulated learners only, and with `first_encounter` 0, where they lost less than claims fading at ACT-R's own rate. How
   they fare against real learners' later answers has not been read.
 - The rate is chosen by one-step forecasts, which read the earlier answers of a set that shares a timestamp.
 - D0080's own evidence has a limit that was found after it. On one of its two corpora the level's gain over a single learner level

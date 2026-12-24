@@ -476,9 +476,6 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
         if first_encounter != "default":
             raise ValueError(f"first_encounter must be 'default' or a number of answers, not {first_encounter!r}")
         first_encounter = 0 if fade_spec is None else FADING_FIT["first_encounter"]
-    if not first_encounter and one_component(ob):
-        fade_notes = [*fade_notes, ONE_COMPONENT_NOTE]
-        log("  " + ONE_COMPONENT_NOTE)
     ns, ns_notes = e3_nest_default(nest, nest_select, lik=GS.GRADE_LIK != "off", gap_term=gap_term, item_unc=item_unc,
                                    graph=graph, loadings_tau=loadings_tau)
     fade = practice_fade(practice_half_life)
@@ -497,6 +494,9 @@ def calibrate(ob: Obs, item_comp: np.ndarray, item_mc: np.ndarray, K: int, log=p
         m.meta["practice"] = practice
         if fade is not None:
             m.meta["practice_half_life"] = fade
+    if not first_encounter and one_component(ob):            # after the fit, so that a refused setting is refused first
+        fade_notes = [*fade_notes, ONE_COMPONENT_NOTE]
+        log("  " + ONE_COMPONENT_NOTE)
     m = _apply_nest(m, ns, ns_notes, nest_select, log)
     return _apply_fading(m, fade_spec, fade_notes, fade_select, log)
 
