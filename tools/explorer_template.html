@@ -572,9 +572,9 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
     return w.links.map(function (l) { return l.url ? ext(l.url, l.label) : esc(l.label); }).join("<br>");
   }
   function issuesHtml(list) {
-    if (!list || !list.length) return '<p class="empty">No open issues.</p>';
+    if (!list || !list.length) return '<p class="empty">No open work.</p>';
     return '<ul class="issues">' + list.map(function (i) {
-      return '<li data-url="' + esc(i.url) + '" title="Double-click to search GitHub for this issue"><span>' + esc(i.title) +
+      return '<li data-url="' + esc(i.url) + '" title="Double-click to open it on GitHub"><span>' + esc(i.title) +
         '</span><span class="k">' + esc(i.kind) + '</span>' + ext(i.url, "find on GitHub") + '</li>'; }).join("") + '</ul>';
   }
   document.addEventListener("dblclick", function (e) {
@@ -593,7 +593,7 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
   document.getElementById("counts").innerHTML = [
     "<li><a href=\"#mechanisms\"><b>" + c.mechanisms + "</b> process models</a></li>", "<li><a href=\"#targets?role=\"><b>" + c.targets + "</b> targets</a></li>",
     "<li><b>" + c.constants + "</b> constants</li>", "<li><a href=\"#sources\"><b>" + c.sources + "</b> sources</a></li>",
-    "<li><b>" + c.issues + "</b> open issues</li>",
+    "<li><b>" + c.issues + "</b> open pieces of work</li>",
     "<li>Held-out targets on the final base: " + [["IN", "in band"], ["OUT", "out"], ["not read", "not read"],
       ["withheld", "withheld until their test"]].filter(function (v) { return cnt(held, v[0]); }).map(function (v) {
       return '<a href="#targets?role=held-out&amp;v1=' + encodeURIComponent(v[0]) + '"><b>' + cnt(held, v[0]) + "</b> " + v[1] + "</a>"; }).join(", ") + "</li>"].join("");
@@ -749,7 +749,7 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
       m.constants.map(function (k) {
         if (k.missing) return '<tr><td class="mono">' + esc(k.name) + '</td><td colspan="3" class="muted">not in constants.yaml</td></tr>';
         var val = typeof k.value === "object" ? JSON.stringify(k.value) : String(k.value);
-        return '<tr><td class="mono">' + (k.code ? ext(k.code, k.name) : esc(k.name)) + (k.issues.length ? ' <span class="muted">(' + k.issues.length + ' issue' + (k.issues.length > 1 ? 's' : '') + ')</span>' : '') +
+        return '<tr><td class="mono">' + (k.code ? ext(k.code, k.name) : esc(k.name)) + (k.issues.length ? ' <span class="muted">(' + k.issues.length + ' open)</span>' : '') +
           '</td><td class="num">' + esc(val.length > 28 ? val.slice(0, 28) + "..." : val) + '</td><td>' + esc(k.role || NR) + '</td><td>' + esc(k.read_level) + '</td></tr>'; }).join("") +
       '</tbody></table></div>' : '<p class="empty">' + NR + '</p>');
     var rt = m.reads_on.map(function (k) { return T[k] ? {k: k, t: T[k]} : {k: k, t: null}; });
@@ -770,7 +770,7 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
     h += sec("History", '<dl><dt>Decisions</dt><dd>' + (m.decisions.length ? m.decisions.map(function (d) {
         var r = D.decisions.filter(function (x) { return x.id === d; })[0]; return ext(r.url, r.title); }).join("<br>") : '<span class="muted">no decision in the log names it or its constants</span>') + '</dd></dl>' +
       ((m.tests_run || []).length ? "<details><summary>Tests run (" + m.tests_run.length + ")</summary><ul>" + m.tests_run.map(function (t) { return "<li>" + txt(t) + "</li>"; }).join("") + "</ul></details>" : '<p class="empty">No tests run recorded.</p>'));
-    h += sec("Open issues (" + m.issues.length + ")", issuesHtml(m.issues));
+    h += sec("Open work (" + m.issues.length + ")", issuesHtml(m.issues));
     panel.innerHTML = h;
   }
 
@@ -820,7 +820,7 @@ h2.vh { font-size: 1.2rem; margin: 26px 0 6px; }
         t.dois.map(function (d) { return ext("https://doi.org/" + d, "doi"); }).join(" ") + '</div><div style="font-size:.8rem">' + wikiHtml(t.wiki) + '</div></td>' +
         '<td style="min-width:140px">' + (t.mechanisms.length ? t.mechanisms.map(mchip).join(" ") : '<span class="muted">none recorded</span>') + '</td>' +
         '<td style="min-width:150px">' + (t.issues.length ? '<ul class="issues">' + t.issues.map(function (i) {
-          return '<li data-url="' + esc(i.url) + '" title="Double-click to search GitHub for this issue">' + ext(i.url, i.kind) + '</li>'; }).join("") + '</ul>' : '<span class="muted">none</span>') + '</td>' +
+          return '<li data-url="' + esc(i.url) + '" title="Double-click to open it on GitHub">' + ext(i.url, i.kind) + '</li>'; }).join("") + '</ul>' : '<span class="muted">none</span>') + '</td>' +
         '<td><button type="button" class="linkish" aria-expanded="' + (open[t.key] ? "true" : "false") + '" aria-controls="' + id + '" data-more="' + esc(t.key) + '">' + (open[t.key] ? "Less" : "More") + '</button></td></tr>';
       if (open[t.key]) r += '<tr class="more" id="' + id + '"><td colspan="8"><dl><dt>Statistic</dt><dd>' + txt(t.statistic) + '</dd><dt>Role basis</dt><dd>' + txt(t.role_basis) +
         '</dd><dt>1.0.0 basis</dt><dd>' + txt(t.v1.basis) + (t.v1.detail ? " (" + esc(t.v1.detail) + ")" : "") + (t.v1.file ? " " + ext(D.meta.blob + t.v1.file, t.v1.file) : "") +

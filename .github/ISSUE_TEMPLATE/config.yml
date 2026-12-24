@@ -3,6 +3,6 @@ contact_links:
   - name: Start here - five ways to take part
     url: https://github.com/Learning-Design-Alliance/LearnerSim/blob/dev/CONTRIBUTING.md
     about: Question a mechanism, check the math, add a paper, add data, or suggest an experiment. No approval is needed to begin.
-  - name: The open issue list
-    url: https://github.com/Learning-Design-Alliance/LearnerSim/blob/main/contributing/open-issues.md
-    about: Every gap the model's own records show, with the form to use for each.
+  - name: What to work on
+    url: https://github.com/Learning-Design-Alliance/LearnerSim/blob/dev/contributing/BACKLOG.md
+    about: The short list of open issues, with why each matters, its size and where to start.

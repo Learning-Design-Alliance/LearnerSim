@@ -77,7 +77,6 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from urllib.parse import quote
 
 import yaml
 
@@ -91,6 +90,8 @@ sys.path.insert(0, str(ROOT / "checks"))
 import sealed_keys  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools" / "site"))
 import lda  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+import issue_list  # noqa: E402
 
 SITE = ROOT / "site"
 OUT = SITE / "explorer.html"  # site/index.html is the hand-written landing page
@@ -724,8 +725,11 @@ def build_subsystems(mech_raw) -> dict:
 
 # ---------------------------------------------------------------- the data block
 
-def issue_url(iid: str) -> str:
-    return REPO + "/issues?q=" + quote(f'"issue-id: {iid}"', safe="")
+def issue_url(iid: str, numbers: dict) -> str:
+    """The open issue for a piece of work where it has one (contributing/backlog.yaml), else its table."""
+    if iid in numbers:
+        return f"{REPO}/issues/{numbers[iid]}"
+    return f"{BLOB}contributing/open-issues.md#{iid.split('/')[0]}"
 
 
 def short_citation(text: str) -> str:
@@ -795,10 +799,11 @@ def build_data(wl: dict) -> dict:
             readers_of.setdefault(k, []).append(mid)
 
     # issues
+    numbers = issue_list.issue_numbers()
     issues_by_entry: dict[tuple, list] = {}
     for it in issues_raw:
         e = it.get("entry") or {}
-        rec = {"id": it["id"], "kind": it.get("kind"), "title": it.get("title"), "url": issue_url(it["id"])}
+        rec = {"id": it["id"], "kind": it.get("kind"), "title": it.get("title"), "url": issue_url(it["id"], numbers)}
         issues_by_entry.setdefault((e.get("file"), str(e.get("id"))), []).append(rec)
         if it.get("mechanism") and it.get("kind") == "rival-unscored" and e.get("file") != "model/mechanisms.yaml":
             issues_by_entry.setdefault(("model/mechanisms.yaml", it["mechanism"]), []).append(rec)

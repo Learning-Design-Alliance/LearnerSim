@@ -11,7 +11,8 @@ help find where. There are five doors. **None needs approval first, and each has
 | [4. Add data, or a summary of data](#4-add-data-or-a-summary-of-data) | [form](https://github.com/Learning-Design-Alliance/LearnerSim/issues/new?template=add-dataset.yml) | one short text file |
 | [5. Suggest an experiment](#5-suggest-an-experiment) | [form](https://github.com/Learning-Design-Alliance/LearnerSim/issues/new?template=experiment-idea.yml) | the form is enough |
 
-An AI agent may do the work for you; say so in the pull request. Please read the [Code of Conduct](CODE_OF_CONDUCT.md).
+Want a task instead? [What to work on](contributing/BACKLOG.md) is the short list: why each issue matters, its size, and where to
+start. An AI agent may do the work for you; say so in the pull request. Please read the [Code of Conduct](CODE_OF_CONDUCT.md).
 Something else? Use the form for
 [reporting a finding](https://github.com/Learning-Design-Alliance/LearnerSim/issues/new?template=report-finding.yml).
 
@@ -158,8 +159,8 @@ Every run sets `OMP_NUM_THREADS=1`. Outside contributors work on a fork; maintai
 
 ## What you can pick up
 
-The open issue list, `contributing/open-issues.md`, is written by `tools/issue_list.py` from the model's own
-registries, so it moves with the model and is never a hand-kept wish list. Each kind has an issue template.
+The short list of open issues is `contributing/BACKLOG.md`. The full tables, `contributing/open-issues.md`, are written by `tools/issue_list.py` from the model's own
+registries, so they move with the model. Each kind has an issue template.
 
 | kind | read from | done looks like | template |
 |---|---|---|---|
