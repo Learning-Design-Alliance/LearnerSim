@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""E3's nested learner level by default (D0080; estimator.calibrate(nest="default", nest_select=...), NEST_DEFAULT,
-NEST_OFF, E3_BEFORE_NEST, claim_level, CLAIM_LEVEL): calibrate turns NEST on for the model it returns, at the variances
-select_nest picks on selection learners, else at NEST_DEFAULT, and claims add the shared level by default. The
-behaviour before D0080 stays reachable byte for byte.
+"""How calibrate sets E3's nested learner level (estimator.calibrate(nest=..., nest_select=...), E3_NEST, NEST_DEFAULT,
+NEST_OFF, E3_BEFORE_NEST, E3_WITH_NEST, claim_level, CLAIM_LEVEL). The level is off by default (D0090). nest="on" is
+D0080's default, byte for byte: NEST on for the model calibrate returns, at the variances select_nest picks on
+selection learners, else at NEST_DEFAULT, with claims that add the shared level.
 
     python3 checks/test_e3_nest_default.py          # exit 1 if any test fails
 
@@ -13,22 +13,27 @@ and the claims. Tests:
   IDENTITY   (Hypothesis) calibrate(nest=None) is the calibrate before D0080 (estimator.py at the parent of the commit
              that added NEST_DEFAULT; HEAD while uncommitted), byte for byte: every model field, m.meta, and
              run_filter's P, m, v, J and evidence history on the model; E3_BEFORE_NEST and E3_EARLIER likewise
-  DEFAULT    (Hypothesis) calibrate() equals calibrate(nest=None) in every field but m.meta's "nest" and "nest_default"
-             (NEST is set on the finished model); m.meta["nest"] is NEST_DEFAULT (source "fallback"); with nest_select
-             it is pick_nest of select_nest on those learners (source "select"), and run_filter on the default model
+  DEFAULT    (Hypothesis) calibrate() is calibrate(nest=None) and the calibrate() before D0080, byte for byte: every field,
+             m.meta and the filter. With nest_select it differs only by a note that the learners were not used
+  ON         (Hypothesis) calibrate(nest="on") equals calibrate(nest=None) in every field but m.meta's "nest" and
+             "nest_default" (NEST is set on the finished model); m.meta["nest"] is NEST_DEFAULT (source "fallback"); with
+             nest_select it is pick_nest of select_nest on those learners (source "select"), and run_filter on that model
              equals run_filter(nest=those variances) on the model without it, exactly
-  OFF        run_filter(nest=NEST_OFF) on a default model is E3 on the model without NEST, byte for byte
-  CORNER-ONE (Hypothesis) a default model at sd2 0 runs the single learner level (re joint, sw2 0) exactly
-  CORNER-FO  (Hypothesis) a default model at su2 0 runs the format offset exactly
+  ON-D0080   (Hypothesis) calibrate(nest="on") is the calibrate() before D0090 (estimator.py at the parent of the commit
+             that added E3_NEST; HEAD while uncommitted), byte for byte, with and without nest_select; E3_WITH_NEST likewise
+  OFF        run_filter(nest=NEST_OFF) on a model with NEST on is E3 on the model without NEST, byte for byte
+  CORNER-ONE (Hypothesis) a model with NEST on, at sd2 0, runs the single learner level (re joint, sw2 0) exactly
+  CORNER-FO  (Hypothesis) a model with NEST on, at su2 0, runs the format offset exactly
   SHRINK     (Hypothesis) the default claim rule's added variance lies in [0, su2] and never grows with the claim time
              for a learner; before any answer it is su2 with mean 0
   CLAIM-MONO (Hypothesis) the default claim rule adds nest_claim's level exactly ("component" adds nothing, a run without
              NEST adds re_claim's); the claim probability P(s^ > cut) rises with the added mean and, for a claim
              above its cut on average, falls as the added variance rises
-  RESOLVE    "default" resolves to off with a note under the graph prior, K16, item variances, a grading likelihood and
-             the gap term; an explicit NEST where it is not built raises; at run time a default NEST beside the format
-             offset, the random-effect option or K16 resolves to off (out["nest_off"]) and equals
-             that option on the model without NEST, while an explicit NEST there still raises
+  RESOLVE    "default" is off with no note, beside every option; "on" resolves to off with a note under the graph prior,
+             K16, item variances, a grading likelihood and the gap term; variances set by hand where NEST is not built
+             raise, and so does an unknown word; at run time a NEST turned on by "on" beside the format offset, the
+             random-effect option or K16 resolves to off (out["nest_off"]) and equals that option on the model
+             without NEST, while variances set by hand there still raise
   GRID       NEST_DEFAULT is a point of select_nest's grid, and NEST_OFF is E3's corner
 Prints pass or fail and differences only.
 """
@@ -90,19 +95,20 @@ def prop(name, fn, cases, fixed, n=12):
         check(name, all(r[0] for r in res), f"hypothesis not installed: {len(fixed)} fixed cases")
 
 
-def load_pre():
-    """estimator.py before D0080 (the parent of the commit that added NEST_DEFAULT; HEAD while uncommitted)."""
-    add = subprocess.check_output(["git", "log", "-S", "NEST_DEFAULT = ", "--format=%H", "--", "model/estimator.py"],
+def load_pre(mark, name):
+    """estimator.py before the commit that added the line starting with mark (its parent; HEAD while uncommitted):
+    "NEST_DEFAULT = " for D0080, "E3_NEST = " for D0090."""
+    add = subprocess.check_output(["git", "log", "-S", mark, "--format=%H", "--", "model/estimator.py"],
                                   cwd=ROOT, text=True).split()
     ref = f"{add[-1]}~1" if add else "HEAD"
     src = subprocess.check_output(["git", "show", f"{ref}:model/estimator.py"], cwd=ROOT, text=True)
-    assert "NEST_DEFAULT = " not in src, "the estimator before D0080 holds the default"
-    tmp = MODEL / "_estimator_pre_nest_default_tmp.py"
+    assert mark not in src, f"the earlier estimator holds {mark}"
+    tmp = MODEL / f"_{name}_tmp.py"
     tmp.write_text(src)
     try:
-        spec = importlib.util.spec_from_file_location("estimator_pre_nest_default", tmp)
+        spec = importlib.util.spec_from_file_location(name, tmp)
         mod = importlib.util.module_from_spec(spec)
-        sys.modules["estimator_pre_nest_default"] = mod
+        sys.modules[name] = mod
         spec.loader.exec_module(mod)
     finally:
         tmp.unlink()
@@ -125,12 +131,17 @@ def same_fields(m1, m2, meta=True):
     return True, ""
 
 
+def as_ob(Mod, ob):
+    return Mod.Obs(ob.l, ob.i, ob.k, ob.y, ob.t, ob.mc, ob.help, ob.S, ob.gap)
+
+
 def as_att(Mod, ob):
-    return Mod.Att(Mod.Obs(ob.l, ob.i, ob.k, ob.y, ob.t, ob.mc, ob.help, ob.S, ob.gap))
+    return Mod.Att(as_ob(Mod, ob))
 
 
 def main() -> int:
-    PRE = load_pre()
+    PRE = load_pre("NEST_DEFAULT = ", "estimator_pre_nest_default")
+    PRE89 = load_pre("E3_NEST = ", "estimator_pre_nest_off")
 
     # IDENTITY: nest=None, E3_BEFORE_NEST and E3_EARLIER against the estimator before D0080
     def identity(seed):
@@ -150,8 +161,41 @@ def main() -> int:
         return True, ""
     prop("IDENTITY", lambda seed, _: identity(seed), [(0,)], [(s, 0) for s in (1, 2, 3)], n=5)
 
-    # DEFAULT: the fallback and the selection
+    # DEFAULT: off, and the calibration before D0080
     def default(seed, use_sel):
+        ob, ic, mc, K = cal_world(seed)
+        for Mod in (E, PRE):
+            Mod.set_forgetting(None)
+        md = E.calibrate(ob, ic, mc, K, log=Q, nest_select=E.Att(ob) if use_sel else None)
+        if use_sel:
+            nt = md.meta.pop("calibrate_defaults")
+            if len(nt) != 1 or "nest_select is not used" not in nt[0]:
+                return False, f"seed {seed}: notes {nt}"
+        for what, m in (("nest=None", E.calibrate(ob, ic, mc, K, log=Q, nest=None)), ("before D0080", PRE.calibrate(as_ob(PRE, ob), ic, mc, K, log=Q))):
+            ok, why = same_fields(md, m)
+            if not ok:
+                return False, f"seed {seed}: not {what} ({why})"
+        return "nest" not in md.meta and "nest" not in E.run_filter(E.Att(ob), md), "the default model has NEST"
+    prop("DEFAULT", default, [(False, True)], [(s, u) for s in (1, 2) for u in (False, True)], n=6)
+
+    # ON-D0080: nest="on" is the default before D0090
+    def on_d0080(seed, use_sel):
+        ob, ic, mc, K = cal_world(seed)
+        for Mod in (E, PRE89):
+            Mod.set_forgetting(None)
+        mp = PRE89.calibrate(as_ob(PRE89, ob), ic, mc, K, log=Q, nest_select=as_att(PRE89, ob) if use_sel else None)
+        for kw in ({"nest": "on"}, E.E3_WITH_NEST):
+            mn = E.calibrate(ob, ic, mc, K, log=Q, nest_select=E.Att(ob) if use_sel else None, **kw)
+            ok, why = same_fields(mn, mp)
+            if not ok or "nest" not in mn.meta:
+                return False, f"seed {seed} {kw}: {why or 'NEST is not on'}"
+            if not same(E.run_filter(E.Att(ob), mn), PRE89.run_filter(as_att(PRE89, ob), mp)):
+                return False, f"seed {seed} {kw}: run_filter differs"
+        return True, ""
+    prop("ON-D0080", on_d0080, [(False, True)], [(1, False), (2, True)], n=4)
+
+    # ON: the fallback and the selection
+    def on(seed, use_sel):
         ob_all, ic, mc, K = cal_world(seed)
         half = np.median(np.unique(ob_all.l))
         ob, sel_ob = ob_all.subset(ob_all.l < half), ob_all.subset(ob_all.l >= half)   # calibration, selection learners
@@ -159,11 +203,11 @@ def main() -> int:
         m0 = E.calibrate(ob, ic, mc, K, log=Q, nest=None)
         if use_sel:
             sel = E.Att(sel_ob)
-            md = E.calibrate(ob, ic, mc, K, log=Q, nest_select=sel)
+            md = E.calibrate(ob, ic, mc, K, log=Q, nest="on", nest_select=sel)
             best, _ = E.select_nest(sel, m0)
             want, src = {"su2": best[0], "sd2": best[1]}, "select"
         else:
-            md = E.calibrate(ob, ic, mc, K, log=Q)
+            md = E.calibrate(ob, ic, mc, K, log=Q, nest="on")
             want, src = E.NEST_DEFAULT, "fallback"
         ok, why = same_fields(md, m0, meta=False)
         rest = {k: v for k, v in md.meta.items() if k not in ("nest", "nest_default")}
@@ -173,9 +217,9 @@ def main() -> int:
             return False, f"seed {seed}: {md.meta['nest']} {md.meta['nest_default']['source']}, want {want} {src}"
         at = E.Att(ob)
         if not same(E.run_filter(at, md), E.run_filter(at, m0, nest=want)):
-            return False, f"seed {seed}: the default model's filter is not NEST at its variances"
+            return False, f"seed {seed}: the model's filter is not NEST at its variances"
         return True, ""
-    prop("DEFAULT", default, [(False, True)], [(s, u) for s in (1, 2) for u in (False, True)], n=6)
+    prop("ON", on, [(False, True)], [(s, u) for s in (1, 2) for u in (False, True)], n=6)
 
     E.set_forgetting(FL.make("pow", u=10.0, b=0.5))
     at, m0 = world()
@@ -249,8 +293,9 @@ def main() -> int:
     for kw in ({"graph": {"B": np.zeros((2, 1)), "w": .5}}, {"loadings_tau": .15}, {"item_unc": "ab"},
                {"lik": True}, {"gap_term": "step+dose"}):
         lik = kw.pop("lik", False)
-        spec, nt = E.e3_nest_default("default", None, lik=lik, **kw)
+        spec, nt = E.e3_nest_default("on", None, lik=lik, **kw)
         notes.append(spec is None and len(nt) == 1 and nt[0].startswith("nest off"))
+        notes.append(E.e3_nest_default("default", None, lik=lik, **kw) == (None, []))
     raised = []
     for kw in ({"graph": {"B": np.zeros((2, 1)), "w": .5}}, {"loadings_tau": .15}, {"item_unc": "ab"}):
         try:
@@ -258,8 +303,14 @@ def main() -> int:
             raised.append(False)
         except ValueError:
             raised.append(True)
-    ok_defaults = (E.e3_nest_default("default")[0] == "fallback" and
-                   E.e3_nest_default("default", nest_select=at)[0] == "select" and E.e3_nest_default(None) == (None, []))
+    for word in ("off", "select", ""):
+        try:
+            E.e3_nest_default(word)
+            raised.append(False)
+        except ValueError:
+            raised.append(True)
+    ok_defaults = (E.e3_nest_default("on") == ("fallback", []) and E.e3_nest_default("on", nest_select=at) == ("select", [])
+                   and E.e3_nest_default(None) == (None, []) and E.e3_nest_default("default") == (None, []))
     rt = []
     for kw in ({"format_offset": .1}, {"re": one(.1)}):
         o = E.run_filter(at, md, **kw)
@@ -277,7 +328,7 @@ def main() -> int:
           f"notes {notes} raised {raised} defaults {ok_defaults} run time {rt}")
 
     check("GRID", E.NEST_DEFAULT["su2"] in E.NEST_GRID_U and E.NEST_DEFAULT["sd2"] in E.NEST_GRID_D
-          and E.NEST_OFF == {"su2": 0.0, "sd2": 0.0} and E.CLAIM_LEVEL == "shared")
+          and E.NEST_OFF == {"su2": 0.0, "sd2": 0.0} and E.CLAIM_LEVEL == "shared" and E.E3_NEST is None)
 
     bad = [n for n, ok in RESULTS if not ok]
     print(f"\n{len(RESULTS) - len(bad)} of {len(RESULTS)} pass" + (f"; FAILED: {bad}" if bad else ""))
