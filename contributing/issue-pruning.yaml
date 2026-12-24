@@ -1,6 +1,7 @@
-# The maintainers' overlay on the generated issue list (tools/issue_list.py applies it last).
-# held: entries left out while their work is under way elsewhere; groups: several entries opened as one issue;
-# extra: work no registry produces. Edit here, then run tools/issue_list.py; never edit open-issues.* by hand.
+# The maintainers' overlay on the generated work tables (tools/issue_list.py applies it last).
+# held: entries left out while their work is under way elsewhere; needs: what would source a constant, where a search has
+# said; extra: rows no registry produces. Edit here, then run tools/issue_list.py; never edit open-issues.* by hand.
+# Which entries also have a GitHub issue is decided in contributing/backlog.yaml, not here.
 held:
   rival-unscored/attribution-persistence/error-run-quitting: Switch built; being scored in a calibration search against the
     fitting targets. Reopens if that search does not decide it.
@@ -66,178 +67,18 @@ held:
     targets. Reopens if that search does not decide it.
   rival-unscored/transfer-span/no-span: Switch built; being scored in a calibration search against the fitting targets. Reopens
     if that search does not decide it.
-groups:
-- id: group/import-estimands-and-ages
-  labels:
-  - kind:target
-  - kind:target-estimand
-  - kind:target-age
-  title: State the estimand fields still open for 25 targets
-  note: Each target here has at least one field that says what its source measured and is still empty. Fill it from the cited paper,
-    with its page, or record that the paper does not report it. The fields established earlier are in the registry, and a field
-    recorded as not reported in a source read in full is no longer listed.
-  members:
-  - target-estimand/B1_test
-  - target-estimand/C4_top
-  - target-estimand/G3_pap
-  - target-estimand/KPbT_strong
-  - target-estimand/KPbT_weak_e
-  - target-estimand/KPbT_weak_n
-  - target-estimand/KPb_weak_n
-  - target-estimand/LE_d
-  - target-estimand/LF_rt
-  - target-estimand/M1_neither_gain
-  - target-estimand/M4_downhill
-  - target-estimand/M4_reciprocity
-  - target-estimand/NWc_gap_sd
-  - target-estimand/P10_spurt
-  - target-estimand/P10_var_ratio
-  - target-estimand/P5_rich_pt
-  - target-estimand/SS1_session_carry_r
-  - target-estimand/SS2_momentary_lag1_r
-  - target-estimand/SS3_item_stability_r
-  - target-estimand/SS5_residual_dll_excess
-  - target-estimand/T1_dip_share
-  - target-estimand/T1_pass_share
-  - target-estimand/TREP0_same_day_repeat_adv
-  - target-estimand/TREP1_same_day_repeat_adv
-  - target-estimand/Z1_answer_test
-- id: group/unsourced-constants-no-fitting-target
-  labels:
-  - kind:source
-  - kind:unsourced-constant
-  title: 76 unsourced constants move no fitting target (low priority)
-  note: A one-at-a-time screen moved each of these constants across a plausible range and no fitting target moved beyond the
-    screen's threshold. A source for any of them is welcome but will not change the calibration, so they are one issue rather
-    than one each. KN_K joined on 3 Dec 2026 (issue 140). Across 6 to 24 it moves the accuracy of a learner who
-    knows the item by under .001.
-  members:
-  - unsourced-constant/AUT_ELEM
-  - unsourced-constant/AUT_MS
-  - unsourced-constant/AUT_NEED0
-  - unsourced-constant/AUT_P
-  - unsourced-constant/CARRY
-  - unsourced-constant/CASCADE
-  - unsourced-constant/CLIM_SHIFT
-  - unsourced-constant/CONS
-  - unsourced-constant/CONTEXT_SD
-  - unsourced-constant/DRIFT_HALF
-  - unsourced-constant/DRIFT_SD
-  - unsourced-constant/EF0
-  - unsourced-constant/EXT_PROBS
-  - unsourced-constant/EXT_RETAIN
-  - unsourced-constant/EXT_VAL
-  - unsourced-constant/FB_S
-  - unsourced-constant/FIT_G
-  - unsourced-constant/FIT_V
-  - unsourced-constant/FRAG_H
-  - unsourced-constant/FRIEND_V
-  - unsourced-constant/G9_EV_S
-  - unsourced-constant/GOAL_CORR
-  - unsourced-constant/HALF_MAX
-  - unsourced-constant/INTF_WG
-  - unsourced-constant/KAPPA_NEAR
-  - unsourced-constant/KAPPA_SELF
-  - unsourced-constant/KN_K
-  - unsourced-constant/LAB_FAIL
-  - unsourced-constant/LAB_G
-  - unsourced-constant/LAB_S0
-  - unsourced-constant/LOW_W
-  - unsourced-constant/MEM_C
-  - unsourced-constant/MEM_FLOOR
-  - unsourced-constant/MEM_INTF
-  - unsourced-constant/MEM_SAV
-  - unsourced-constant/OBS_COMP_SD
-  - unsourced-constant/ONSET_MEAN
-  - unsourced-constant/ONSET_SD
-  - unsourced-constant/OPT0
-  - unsourced-constant/OPT_SLOPE
-  - unsourced-constant/P_WIDTH
-  - unsourced-constant/R231_C0
-  - unsourced-constant/R231_G
-  - unsourced-constant/R30_KAPPA
-  - unsourced-constant/R30_LAB_DAYS
-  - unsourced-constant/RATE_V
-  - unsourced-constant/RESIST_SLOPE
-  - unsourced-constant/RESP_TAU
-  - unsourced-constant/RF_PRIM
-  - unsourced-constant/RF_SC
-  - unsourced-constant/RHO_VALUE
-  - unsourced-constant/SAV_K
-  - unsourced-constant/SC_LAMBDA
-  - unsourced-constant/SC_PHI
-  - unsourced-constant/SC_PSI
-  - unsourced-constant/SC_RESID_TAU
-  - unsourced-constant/SC_SCALE
-  - unsourced-constant/SC_SIGMA
-  - unsourced-constant/SPAN_CMP
-  - unsourced-constant/SP_G
-  - unsourced-constant/SP_T
-  - unsourced-constant/STUDY_FRAC
-  - unsourced-constant/S_RESP
-  - unsourced-constant/TEST_DIST
-  - unsourced-constant/TEST_SD
-  - unsourced-constant/TV_W
-  - unsourced-constant/US_RH
-  - unsourced-constant/US_SD
-  - unsourced-constant/V8E2_AV
-  - unsourced-constant/V8E2_BV
-  - unsourced-constant/V8E2_OPT
-  - unsourced-constant/V8E2_QUIT
-  - unsourced-constant/VIS_COST
-  - unsourced-constant/VIS_PAP
-  - unsourced-constant/WARM_DROP
-  - unsourced-constant/XFER_TAU
+needs:
+  RHO_SELF: A week-by-week measure of self-concept in children. The search is in issue 34.
+  ZETA: The day-to-day part of children's accuracy on mathematics practice, apart from the stable part. The search is in issue 39.
+  BETA_LAMBDA: The same content taught to learners whose earlier knowledge was measured, tested at two or more delays. The search is in issue 40.
+  EFF_TAU: A study that assigns the reason given for a failure and varies how many failures come in a row. The search is in issue 41.
+  HELP_TAU: A study that assigns the reason given for a failure, varies how many come in a row, and tests the next day. The search is in issue 42.
+  M0: Assigned practice in one skill, with tests of a related and an unrelated skill. The search is in issue 43.
+  SP_FAIL: A delayed test that compares a failed attempt plus the answer with no practice. The search is in issue 35.
+  C_COUPLING: Kievit et al.'s (2017) two-wave model fitted to simulated scores, or assigned practice in one skill and a test of another. The search is in issue 36.
+  FLOOR_FRAC: Retention of school mathematics in children after several months. The search is in issue 37.
+  SP_G2: Assigned gaps with a delayed test, on skills and not only vocabulary. The search is in issue 38.
 extra:
-- id: maintenance/record-constant-ranges
-  labels:
-  - kind:source
-  - kind:unsourced-constant
-  title: Record a plausible range and its basis with every unsourced constant
-  note: Give each unsourced constant a range (low, high, scale) with its basis (an analogue source or a stated judgement),
-    so its provenance shows how far the value is pinned without a source and calibration has a defined space to search.
-- id: maintenance/speed-up-world
-  labels:
-  - enhancement
-  - target-version:patch
-  title: Speed up world.py's hot loops without changing what they compute
-  note: A profile of one full run puts almost all of its time in world simulation, with world.limit (called from the general
-    level's update) and the per-attempt loop in world.attempt the largest shares. Start there. Every statistic must stay byte-identical
-    on fixed configurations and seeds; a difference is a bug, not a tolerance.
-- id: maintenance/one-world-observers
-  labels:
-  - enhancement
-  - target-version:patch
-  title: One world loop with observers instead of one world per readout
-  note: 'patterns.main and explore_selfconcept.main each build and simulate their own world. Move to one world per run, with
-    each readout declaring the days it observes and recording on branches. Note: patterns.main gives its summer tests on the
-    main world, which draws from w.rng, so readouts after the summer break are a different realisation from a fresh world
-    (the same model). Statistics read before the first main-world draw must stay byte-identical; after it, no systematic difference
-    over seeds.'
-- id: maintenance/kp-before-no-trap-item
-  labels:
-  - bug
-  - target-version:patch
-  title: patterns.kp_before crashes on a world with no trap item on a component
-  note: A world that draws no trap item on a component kp_before reads (possible at low TRAP_SHARE) crashes the whole pattern
-    run (np.column_stack of nothing) and loses every other statistic. Skip such a component, as kp_end already does, and return
-    NaN only when no domain has one. Unchanged wherever every domain has a trap item.
-- id: maintenance/gaming-share-unit
-  labels:
-  - kind:target
-  - target-version:patch
-  title: 'G2_share: compare gaming in the same unit as its source'
-  note: The source reports gaming as a share of twenty-second observation windows; the simulator reads a share of attempts,
-    so the band is probably too low. Derive an attempt-level band (state the actions-per-window assumption and widen the band),
-    with a band review, then refit and re-check the targets.
-- id: maintenance/readouts-k55a-ss5
-  labels:
-  - kind:target
-  - enhancement
-  title: Readouts for K55a_near_ratio_dm and SS5_residual_dll_excess
-  note: Both are fitting targets with a band but no code that computes them from a run, so no calibration can use them. Each
-    readout passes an identity check (other statistics unchanged) and a sensitivity check (a planted change moves it beyond
-    seed noise).
 - id: target-new/attribution-persistence/post-error-accuracy-other
   labels:
   - kind:target

@@ -5296,6 +5296,7 @@ entries:
     value: 'yes'
     basis: moved (|z| >= 3) by 4 of 19 ablations, out/discrimination.json (2 Nov base, seeds 0-1)
   role: tuned
+  repeats_held_out: 'repeats a held-out test: not scored, and may not choose, size or refuse anything'
   role_basis: 'fitted: jointly by D0064 (G_PRACTICE, G_LESSON, ATT_ETA0, C4_ETA0, ASK_DT and G9_M1_S1; one of the ten rows of its objective, rule (ii) of the inference stance); a target fitted by these constants never counts as a pass for a change to them. Before D0064 its role was diagnostic: pre-review harness; HARNESS_1101B''s *_1101b keys decide (targets.BANDS_1101B)'
   fitted_by:
   - constant: G_PRACTICE

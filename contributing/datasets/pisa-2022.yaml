@@ -1,0 +1,12 @@
+# A finished example.
+name: PISA 2022, student questionnaire and test files
+link: https://www.oecd.org/en/data/datasets/pisa-2022-database.html
+owner: OECD
+license: OECD terms, free to use with attribution
+license_link: https://www.oecd.org/en/data/datasets/pisa-2022-database.html
+how_to_get: download
+who: 15-year-olds in 81 countries and economies, about 690,000 students
+what: One row per student, with answers to survey questions, and one row per student with answers to test questions
+ai_allowed: not stated
+useful_for: How confidence, worry and belonging go with math results in many countries
+added_by: maintainers

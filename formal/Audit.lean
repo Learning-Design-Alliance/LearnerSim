@@ -1,6 +1,6 @@
 import LearnerSimAudit
 
-/-! The axiom audit: every theorem in the library (23), checked by `check_axioms.py` in CI. -/
+/-! The axiom audit: every theorem in the library (26), checked by `check_axioms.py` in CI. -/
 
 #print axioms ScopedMasteryClaim.scoped_mastery_claim
 #print axioms ScopedMasteryClaim.reader_is_claim_rule
@@ -25,3 +25,6 @@ import LearnerSimAudit
 #print axioms MasteryDomainJointAudit.marginal_bounds
 #print axioms MasteryDomainJointAudit.identical_task_means_different_claim
 #print axioms MasteryDomainJointAudit.marginals_cannot_determine_issuance
+#print axioms Example.lesson_never_lowers
+#print axioms Example.lesson_stays_under_limit
+#print axioms Example.two_lessons_are_one
